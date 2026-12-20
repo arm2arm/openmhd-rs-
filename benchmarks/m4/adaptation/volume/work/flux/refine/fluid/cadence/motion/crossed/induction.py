@@ -129,7 +129,10 @@ def measure(case, raw, original=None, *, side=N, norms=False, subdivisions=1):
     motion, clock, force = case
     require(case in CASES, "registered control")
     require(side in (8, 16, 32) and (side == N or original is None), "induction resolution")
-    require(subdivisions in (1, 4) and (subdivisions == 1 or original is None), "induction clock")
+    require(subdivisions in (1, 4, 8, 16) and (subdivisions == 1 or original is None),
+            "induction clock")
+    require(subdivisions <= 4 or (motion == "fixed" and force == "off"),
+            "time refinement control")
     count_cells = side**3
     sites = coordinate(side)+.5/side
     rows = iter(raw.decode("ascii").splitlines())
@@ -217,7 +220,7 @@ if __name__ == "__main__":
     parser.add_argument("--original", type=Path)
     parser.add_argument("--side", type=int, choices=(8, 16, 32), default=N)
     parser.add_argument("--norms", action="store_true")
-    parser.add_argument("--subdivisions", type=int, choices=(1, 4), default=1)
+    parser.add_argument("--subdivisions", type=int, choices=(1, 4, 8, 16), default=1)
     args = parser.parse_args()
     print(json.dumps(measure(tuple(args.case), args.trace.read_bytes(), args.original,
                              side=args.side, norms=args.norms, subdivisions=args.subdivisions),

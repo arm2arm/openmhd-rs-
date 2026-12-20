@@ -122,10 +122,13 @@ impl Smooth {
         side: usize,
         motion: &str,
         fast: bool,
-        subcycle: bool,
+        subdivisions: usize,
     ) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
         if !matches!(side, 8 | 16 | 32) {
             return Err("unregistered induction resolution".into());
+        }
+        if !matches!(subdivisions, 1 | 4 | 8 | 16) {
+            return Err("unregistered induction subdivisions".into());
         }
         let mut case = Self::parse("crossb-fluid-spectral-g8p16-sub1")?;
         match motion {
@@ -140,9 +143,7 @@ impl Smooth {
         // Change only the gas resolution. Preserve the 8³ particle sample,
         // 16³ force grid, physical interval and plane update cadence.
         case.gas_side = side;
-        if subcycle {
-            case.windows = Some(4);
-        }
+        case.windows = Some(subdivisions);
         case.initialize(H / 2., fast)
     }
 

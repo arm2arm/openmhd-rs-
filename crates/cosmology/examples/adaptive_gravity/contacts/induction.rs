@@ -100,7 +100,7 @@ fn snapshot_field(s: &PeriodicMhd3, step: usize, side: usize) -> Result<()> {
 }
 
 pub(crate) fn run(motion: &str, clocks: &str, gravity: &str) -> Result<()> {
-    run_grid(8, motion, clocks, gravity, false)
+    run_grid(8, motion, clocks, gravity, 1)
 }
 
 pub(crate) fn run_grid(
@@ -108,7 +108,7 @@ pub(crate) fn run_grid(
     motion: &str,
     clocks: &str,
     gravity: &str,
-    subcycle: bool,
+    subdivisions: usize,
 ) -> Result<()> {
     let fast = match clocks {
         "mixed" => false,
@@ -120,14 +120,16 @@ pub(crate) fn run_grid(
         "off" => false,
         _ => return Err("expected live or off".into()),
     };
-    let subdivisions = if subcycle { 4 } else { 1 };
+    if subdivisions > 4 && (motion != "fixed" || live) {
+        return Err("time refinement requires fixed cells without gravity".into());
+    }
+    let (mut gas, mut dm) = smooth::Smooth::induction(side, motion, fast, subdivisions)?;
     let dt = DT / subdivisions as f64;
-    let (mut gas, mut dm) = smooth::Smooth::induction(side, motion, fast, subcycle)?;
     if dm.len() != 512 {
         return Err("unexpected particle count".into());
     }
     let mesh = ParticleMesh::new(16, 1.)?;
-    if side != 8 || subcycle {
+    if side != 8 || subdivisions != 1 {
         println!("GRID {side} 16 8");
     }
     println!("INDUCTION {motion} {clocks} {gravity} {dt:.17e}");
@@ -219,15 +221,25 @@ mod tests {
     #[test]
     fn rejects_unknown_controls() {
         for side in [0, 4, 9, 64, usize::MAX] {
-            assert!(run_grid(side, "fixed", "mixed", "live", false).is_err());
+            assert!(run_grid(side, "fixed", "mixed", "live", 1).is_err());
         }
         assert!(run("prescribed", "fast", "live").is_err());
         assert!(run("fluid", "synchronized", "live").is_err());
         assert!(run("fixed", "mixed", "particles").is_err());
     }
     #[test]
+    fn time_refinement_rejects_unregistered_or_confounding_cases() {
+        for sub in [0, 2, 5, 32, usize::MAX] {
+            assert!(run_grid(8, "fixed", "mixed", "off", sub).is_err());
+        }
+        for sub in [8, 16] {
+            assert!(run_grid(8, "fluid", "fast", "off", sub).is_err());
+            assert!(run_grid(8, "fixed", "mixed", "live", sub).is_err());
+        }
+    }
+    #[test]
     fn initial_cube_checks_the_centered_symbol() -> Result<()> {
-        let (gas, _) = smooth::Smooth::induction(8, "fixed", true, false)?;
+        let (gas, _) = smooth::Smooth::induction(8, "fixed", true, 1)?;
         assert!(snapshot_field(gas.synchronized(), 0, 16).is_err());
         snapshot_field(gas.synchronized(), 0, 8)
     }
