@@ -4,7 +4,36 @@ use mhd_core::Primitive;
 use moving_mesh::three_d::fit::SampleKey3;
 
 #[test]
-fn streamed_gas_samples_match_full_receivers_on_empty_and_second_word_ranks() -> Result<()> {
+fn streamed_face_cursors_follow_the_immutable_curve_order() -> Result<()> {
+    use parallel::partition::Curve;
+    use std::num::NonZeroUsize;
+
+    for irregular in [false, true] {
+        let sim = cloud(irregular, false)?;
+        let mesh = sim.epoch.magnetic.samples().mesh();
+        for curve in [Curve::Morton, Curve::PeanoHilbert] {
+            for size in [1, 64, 65, 96, 129] {
+                let ranks = NonZeroUsize::new(size).unwrap();
+                let expected = stage::distributed::moment_owners(sim.geometry(), ranks, curve)?;
+                let initial = stage::distributed::face_owners(mesh, ranks, curve)?;
+                let mut partial = initial.clone();
+                let split = expected.len() / 3;
+                assert!(
+                    partial
+                        .by_ref()
+                        .take(split)
+                        .eq(expected[..split].iter().copied())
+                );
+                assert!(initial.eq(expected.iter().copied()));
+                assert!(partial.eq(expected[split..].iter().copied()));
+            }
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn streamed_gas_samples_match_full_receivers_on_empty_and_wide_ranks() -> Result<()> {
     use parallel::{layout::Layout, partition::Curve};
     use stage::stencil::Stencil;
     use std::{num::NonZeroUsize, result::Result as StdResult};
@@ -34,9 +63,14 @@ fn streamed_gas_samples_match_full_receivers_on_empty_and_second_word_ranks() ->
             (1, Curve::Morton),
             (4, Curve::PeanoHilbert),
             (67, Curve::PeanoHilbert),
+            (96, Curve::PeanoHilbert),
+            (129, Curve::Morton),
         ] {
             let owners: Vec<usize> = (0..64).map(|i| (i * 7 + 1) % size).collect();
-            for rank in [0, 1, 3, 63, 64, 65, 66].into_iter().filter(|&r| r < size) {
+            for rank in [0, 1, 3, 63, 64, 65, 66, 95, 127, 128]
+                .into_iter()
+                .filter(|&r| r < size)
+            {
                 let layout = Mock(rank, NonZeroUsize::new(size).unwrap(), curve);
                 let (full, global) = Stencil::for_rank(&sim.epoch, &owners, &layout, rank)?;
                 let mut words = 0;

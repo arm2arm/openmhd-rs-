@@ -175,14 +175,26 @@ impl Stencil {
         let mut delivery = None;
         let mut traces = Vec::new();
         let mut gas = Vec::new();
+        // The curve partition is immutable for this stencil only. Replay
+        // the cursor array for preceding receiver words and consume the
+        // original on the last one. A single word needs no cursor copy.
+        let mut start = Some(distributed::face_owners(
+            mesh,
+            layout.rank_count(),
+            layout.rank_curve(),
+        )?);
+        let last_word = (size - 1) / 64;
         let mut endpoints = vec![0u64; n];
         let plan =
             RowRoutes::cell_masks(rank, size, owners, |word, masks| {
                 endpoints.fill(0);
                 let bit = |r: usize| if r / 64 == word { 1u64 << (r % 64) } else { 0 };
-                let producers =
-                    distributed::face_owners(mesh, layout.rank_count(), layout.rank_curve())
-                        .map_err(|e| e.to_string())?;
+                let producers = if word == last_word {
+                    start.take()
+                } else {
+                    start.clone()
+                }
+                .ok_or("repeated final gas receiver word")?;
                 let pairs = mesh.face_endpoints().zip(producers).enumerate().map(
                     |(j, (face, producer))| {
                         let l = face.left;
