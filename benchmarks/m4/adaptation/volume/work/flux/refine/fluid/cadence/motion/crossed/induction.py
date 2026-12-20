@@ -125,7 +125,7 @@ def compare_baseline(path, fields, maxima):
     near(endpoints, maxima[::2], "baseline diagnostics")
 
 
-def measure(case, raw, original=None, *, side=N, norms=False, subdivisions=1):
+def measure(case, raw, original=None, *, side=N, norms=False, subdivisions=1, observe=None):
     motion, clock, force = case
     require(case in CASES, "registered control")
     require(side in (8, 16, 32) and (side == N or original is None), "induction resolution")
@@ -203,6 +203,8 @@ def measure(case, raw, original=None, *, side=N, norms=False, subdivisions=1):
         if norms:
             frames[-1].update(l1=(vol@np.abs(reported)).tolist(),
                               l2=np.sqrt(vol@(reported**2)).tolist())
+        if observe is not None:
+            observe(step, a.reshape(shape), b.reshape(shape), reported.reshape(shape))
         fields.append(b)
     require(next(rows, None) is None, "trailing rows")
     if original is not None and clock == "mixed" and motion != "fixed" and force == "live":
