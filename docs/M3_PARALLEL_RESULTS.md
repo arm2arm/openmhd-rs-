@@ -115,6 +115,8 @@ excludes geometry, rates, temporary arrays and allocation overhead.
 
 [Moving face routes](../benchmarks/m3/peer-faces/README.md) assign each flux to a single producer and keep only local jobs and deliveries. The 8³ eight-rank case used at most 19,488 bytes per rank for the lists, including spare capacity. The old owner array and per-face headers alone required 129,952 bytes. On one worker, grouping magnetic requests with 96 synthetic receiver labels reduced median paired planning time by 84.62%. These measurements do not establish an end-to-end speedup. Global face scans, gas receiver lists and the full accepted mesh still consume resources on each rank.
 
+The [8³ mixed-clock comparison](../benchmarks/m3/incident-clocks/README.md) reduced each of the two posting passes on eight ranks from 4,061 to at most 1,042 visits per rank and tick. The magnetic delivery lists peaked at 14,208 bytes per rank against a previous minimum of 16,384. The four-rank migration check rejected a one-tick error and preserved the pending checkpoint. The magnetic transfer rejected a change of row identity even with equal counts. The two comparisons retain the full schedule at setup and the gas receiver graph.
+
 ## Moving MHD on two nodes
 
 In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),

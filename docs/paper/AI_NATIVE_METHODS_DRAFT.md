@@ -1,6 +1,6 @@
 # OpenMHD-RS and the limits of evidence in AI-assisted astrophysical software development
 
-**Working manuscript · 19 December 2026 · RAS Techniques and Instruments**
+**Working manuscript · 20 December 2026 · RAS Techniques and Instruments**
 
 A. Khalatyan, Leibniz Institute for Astrophysics Potsdam (AIP). The author list and contributions await confirmation. This draft has not been submitted.
 
@@ -16,7 +16,7 @@ A successful build can coexist with a poor magnetic solution. A simulation movie
 2. Which changes in computational work survive comparison at fixed numerical output and resource layout?
 3. How much of the path from an expert decision to a result can the public history identify?
 
-We use the [16 December graph](../KNOWLEDGE_GRAPH.md) as a fixed sampling frame for development activity. We follow the numerical and performance evidence through the [19 December integration](https://github.com/arm2arm/openmhd-rs-/commit/0acf02198d9d9192ae975f766b146f8eb431e4cf). Each experiment retains its own source revision. The archived results span several executables and cannot be pooled as repeated runs of one solver.
+We use the [16 December graph](../KNOWLEDGE_GRAPH.md) as a fixed sampling frame for development activity. We use the [19 December integration](https://github.com/arm2arm/openmhd-rs-/commit/0acf02198d9d9192ae975f766b146f8eb431e4cf) as a reference and include separately identified experiments through 20 December 2026. Each experiment retains its own source revision. The archived results span several executables and cannot be pooled as repeated runs of one solver.
 
 ## 2. Numerical framework
 
@@ -163,6 +163,10 @@ In the [trajectory halo experiment](../../benchmarks/m3/trajectory-halo/README.m
 ### 5.4 Storage and setup costs
 
 In a [separate comparison](../../benchmarks/m3/peer-faces/README.md), the 8³ Lloyd restart on eight MPI ranks used at most 19,488 bytes per rank for the moving face delivery lists. The previous owner array and per-face headers alone required at least 129,952 bytes. Both versions assigned one solve per face and reproduced the serial final checkpoint within each build. A single-process test on an 8³ periodic grid grouped magnetic sample requests by receiver. With 96 synthetic receiver labels the median time per plan changed from 2983.51 to 458.59 µs (-84.62% median paired change over eight rounds). This measurement excludes MPI communication, numerical fits and the advance. The label count describes the request graph. Inter-node performance still requires a distributed run.
+
+The [individual timestep comparison](../../benchmarks/m3/incident-clocks/README.md) counted visits in two loops that apply committed and predicted fluxes. For the 8³ restart on eight MPI ranks, each loop visited at most 1,042 of 4,061 faces per rank and tick. The rank histories and the numerical contents of the checkpoints were unchanged. The global list of endpoints is still needed to construct the schedule.
+
+On the same eight-rank layout, the peak allocation per rank for the [magnetic sample delivery lists](../../benchmarks/m3/incident-clocks/README.md#magnetic-samples) was 14,208 bytes. The earlier global owner array and recipient headers alone required 16,384 bytes. This counts the lists used to transfer the vector potential and cleaning scalar between synchronizations. It excludes planning buffers and the underlying gas and mesh data.
 
 ## 6. Can a simulation be attributed to an agent?
 

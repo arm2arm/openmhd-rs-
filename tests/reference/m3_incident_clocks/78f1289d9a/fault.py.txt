@@ -1,0 +1,52 @@
+"""Verify rollback and retry after a damaged migration on four ranks."""
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def child(rank, cmd):
+    for fd, extension in ((1, "txt"), (2, "log")):
+        with open(f"run-{rank}.{extension}", "xb") as stream:
+            os.dup2(stream.fileno(), fd)
+    os.execv(cmd[0], cmd)
+
+
+def run():
+    from mpi_runtime import environment
+    case = json.loads(Path("case.json").read_bytes())
+    unpacked = gzip.decompress(b"".join(Path(f"binary-{i}").read_bytes() for i in range(case["parts"])))
+    if sha(unpacked) != case["binary"]:
+        raise ValueError("changed driver")
+    exe = Path("/tmp/driver")
+    exe.write_bytes(unpacked)
+    exe.chmod(0o700)
+    env = environment("/tmp/mpienv", dict(os.environ, RAYON_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1"))
+    ranks, workers = case["ranks"], case["workers"]
+    wave, mode = case["wave"],case["mode"]
+    control=mode=="control"
+    if control:
+        mode="restart"
+    if mode=="fault":
+        args=["mpiexec","-n",str(ranks),sys.executable,"-B",__file__,str(exe)]
+        process=subprocess.run(args,env=env,timeout=2350)
+        if process.returncode:
+            for path in sorted(Path(".").glob("run-*.log")):print(path,path.read_text()[-480:],flush=True)
+            raise ValueError("fault driver failed")
+        logs=[Path(f"run-{rank}.txt").read_text().splitlines() for rank in range(ranks)]
+        for rank,lines in enumerate(logs):
+            if lines!=[f"METRIC {rank} field mean action retry", f"WORK {rank} mismatch", f"ASSEMBLY {rank} scale row column retry", f"PASSED {rank} idle summary row column product sum gas fold field moment face rate history writer retry"]:raise ValueError("migration rollback")
+        Path("receipt.json").write_text(json.dumps(dict(case=case,faults=logs),allow_nan=False,indent=2)+"\n")
+        return
+    raise ValueError("invalid mode")
+
+if __name__=="__main__":
+    if len(sys.argv)>1:child(int(os.environ.get("PMI_RANK","0")),sys.argv[1:])
+    else:run()
