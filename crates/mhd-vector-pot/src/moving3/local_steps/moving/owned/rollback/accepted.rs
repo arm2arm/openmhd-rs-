@@ -173,6 +173,9 @@ impl Parent {
         if let Some(census) = work.profile.as_mut().and_then(|p| p.close_field.as_mut()) {
             census[4] = subset.as_ref().unwrap_or(&sim.closure.b).len();
         }
+        if let Some(profile) = &mut work.profile {
+            profile.accepted_surfaces = Some(sim.geometry().surface_storage());
+        }
         snapshot.accepted = Some(Box::new(Accepted {
             reuse,
             seed: opening::Seed::from(&*sim),

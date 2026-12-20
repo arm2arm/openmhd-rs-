@@ -812,6 +812,34 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 if p.close_cell_blocks.is_some() != (owner_slopes && p.close_field.is_some()) {
                     return Err("missing or unexpected owner cell intervals".into());
                 }
+                if p.close_cell_blocks.is_some() {
+                    let [
+                        n,
+                        cap,
+                        slot,
+                        tensors,
+                        fans,
+                        detail,
+                        header,
+                        polygons,
+                        arrays,
+                    ] = p.accepted_surfaces.ok_or("missing accepted surfaces")?;
+                    if n != p.sweep_global
+                        || cap < n
+                        || slot == 0
+                        || detail == 0
+                        || fans > p.support_faces
+                        || tensors > n
+                        || tensors < p.support_faces
+                        || polygons < 72 * p.support_faces
+                        || arrays < 80 * fans
+                    {
+                        return Err("inconsistent accepted surfaces".into());
+                    }
+                    eprintln!(
+                        "SURFACES {rank} {step} {n} {cap} {slot} {tensors} {fans} {detail} {header} {polygons} {arrays}"
+                    );
+                }
                 if let Some([n, own, temporary, witness, kept]) = p.close_field {
                     let [total, cells, _, _, union, _] = p.close_gas.ok_or("missing field cut")?;
                     let dense = rank == 0 && !owner_slopes;

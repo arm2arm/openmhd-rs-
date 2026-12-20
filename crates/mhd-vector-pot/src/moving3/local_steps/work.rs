@@ -46,6 +46,9 @@ pub struct MovingProfile3 {
     /// Ordered cell witness intervals, peak packed rows, peak sealed
     /// packet bytes including the local block and remote bytes received.
     pub close_cell_blocks: Option<[usize; 4]>,
+    /// Primary face catalogue on this rank at acceptance, as reported by
+    /// ValidatedGeometry3::surface_storage. Only sampled on profiled runs.
+    pub accepted_surfaces: Option<[usize; 9]>,
     /// Owned rate rows, rows assembled here, global cells, incoming sealed
     /// rate bytes and incoming summary bytes, excluding transport framing.
     pub close_rates: Option<[usize; 5]>,

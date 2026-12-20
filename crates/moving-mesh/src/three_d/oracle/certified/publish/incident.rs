@@ -73,7 +73,7 @@ fn manifests(
         if n > 256
             || patch.support.planes[j].planes.len() != n
             || f.polygon.iter().flatten().any(|x| !x.is_finite())
-            || f.local_fan.as_ref().is_some_and(|fan| {
+            || f.local_fan().is_some_and(|fan| {
                 fan.offsets.len() != n
                     || fan.triangle_areas.len() != n - 2
                     || fan

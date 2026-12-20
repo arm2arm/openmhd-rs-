@@ -425,7 +425,7 @@ fn shared_cell_closure(
         }
         minimum_distance = minimum_distance.min(distance);
         if face.polygon.len() < 3 {
-            if !owner_radii || !face.polygon.is_empty() || face.local_fan.is_some() {
+            if !owner_radii || !face.polygon.is_empty() || face.local_fan().is_some() {
                 return Err(GeometryError3::InvalidTopology("missing shared polygon"));
             }
             complete = false;
