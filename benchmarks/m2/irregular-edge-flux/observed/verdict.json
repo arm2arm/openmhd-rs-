@@ -1,0 +1,15 @@
+{
+  "decreasing": {
+    "xy": {
+      "cell_ls": false,
+      "face_mean": false,
+      "face_limited": false
+    },
+    "xyz": {
+      "cell_ls": false,
+      "face_mean": false,
+      "face_limited": false
+    }
+  },
+  "whole_cf_space": false
+}
