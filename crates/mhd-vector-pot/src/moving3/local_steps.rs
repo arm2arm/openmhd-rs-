@@ -144,12 +144,21 @@ impl Schedule {
     }
 
     fn from_limits(epoch: &Epoch, limits: &[f64], caps: &[f64], width: f64) -> Option<Self> {
+        let bounds = limits
+            .iter()
+            .zip(caps)
+            .map(|(&cfl, &cap)| (CFL_RESERVE_FACTOR * cfl).min(cap));
+        Self::from_bounds(epoch, bounds, width)
+    }
+
+    fn from_bounds(epoch: &Epoch, bounds: impl Iterator<Item = f64>, width: f64) -> Option<Self> {
         let faces = epoch
             .magnetic
             .samples()
             .mesh()
-            .faces()
-            .iter()
+            // Connectivity alone suffices. Requesting the projected face
+            // slice here would materialize every metric on every rank.
+            .face_endpoints()
             .map(|face| [face.left, face.right.expect("periodic MHD face")])
             .collect::<Vec<_>>();
         // Share the limiter and face catalogue with the MPI work forecast.
@@ -159,14 +168,8 @@ impl Schedule {
             .geometry()
             .cells()
             .iter()
-            .zip(limits)
-            .zip(caps)
-            .map(|((cell, &cfl), &cap)| {
-                (
-                    cell.generator.id.entity(),
-                    (CFL_RESERVE_FACTOR * cfl).min(cap).min(width),
-                )
-            })
+            .zip(bounds)
+            .map(|(cell, bound)| (cell.generator.id.entity(), bound.min(width)))
             .collect::<Vec<_>>();
         let work = parallel::time_bins::dyadic_work(width, MAX_BIN, &cells, &faces).ok()?;
         let bins = work.iter().map(|plan| plan.bin()).collect::<Vec<_>>();
@@ -723,6 +726,7 @@ impl Hierarchy {
             let endpoints = || work.compute(|| origin.path.endpoints(sim.velocity, elapsed));
             let mut drift_sites = None;
             let mut drift_assembly = None;
+            let mut flux_jobs = None;
             let (support, clipping) = if clipped {
                 let layout = ranks.ok_or("missing clipping layout")?;
                 let owners = &local.ok_or("missing clipping owners")?.owner;
@@ -773,7 +777,10 @@ impl Hierarchy {
                                 if cut && work.replay_planes {
                                     match flux {
                                         Some(part) if work.closing_samples.owner_incidences() => {
-                                            metric::DriftCut::Owned(part)
+                                            metric::DriftCut::Owned(
+                                                part,
+                                                work.closing_samples == ClosingSamples::OwnerSlopes,
+                                            )
                                         }
                                         Some(part)
                                             if work.closing_samples
@@ -792,6 +799,8 @@ impl Hierarchy {
                             )?;
                         drift_sites = Some(result.sites);
                         drift_assembly = result.assembly;
+                        // Also clear the first attempt's jobs on a dense retry.
+                        flux_jobs = result.jobs;
                         return Ok((result.support, result.clipping));
                     };
                     if cut {
@@ -867,7 +876,7 @@ impl Hierarchy {
                         sim.params.methods.correction,
                         targets.ok_or("missing motion owners")?,
                         route,
-                        metric::Assembly::Drift(time),
+                        metric::Assembly::Drift(time, flux_jobs),
                     )?)
                 } else {
                     None

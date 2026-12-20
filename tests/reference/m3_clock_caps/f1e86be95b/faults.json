@@ -1,0 +1,106 @@
+[
+  {
+    "receipt": {
+      "case": {
+        "binary": "0623a7c1cb2797cd20364ca8feafa11432ad13b39248dce6425bc2c4cf4585f6",
+        "parts": 5,
+        "ranks": 2,
+        "runner": "37de1f90dd6a9ead29ad486c4d771dd66a464a53f452e6d00c7b413b8530db33",
+        "side": 4,
+        "source": "f1e86be95be5dab118fb8a121f61b64b3fdb9a6c",
+        "workers": 1
+      },
+      "rows": [
+        [
+          "CLOCKFAULTS",
+          "0",
+          "invalid",
+          "rollback",
+          "veto",
+          "368",
+          "recertified",
+          "2",
+          "checkpoints",
+          "16"
+        ],
+        [
+          "CLOCKFAULTS",
+          "1",
+          "invalid",
+          "rollback",
+          "veto",
+          "368",
+          "recertified",
+          "2",
+          "checkpoints",
+          "16"
+        ]
+      ]
+    },
+    "workflow": "aab2b953-207c-42d0-bf26-700b4a447c07"
+  },
+  {
+    "receipt": {
+      "case": {
+        "binary": "0623a7c1cb2797cd20364ca8feafa11432ad13b39248dce6425bc2c4cf4585f6",
+        "parts": 5,
+        "ranks": 4,
+        "runner": "37de1f90dd6a9ead29ad486c4d771dd66a464a53f452e6d00c7b413b8530db33",
+        "side": 4,
+        "source": "f1e86be95be5dab118fb8a121f61b64b3fdb9a6c",
+        "workers": 1
+      },
+      "rows": [
+        [
+          "CLOCKFAULTS",
+          "0",
+          "invalid",
+          "rollback",
+          "veto",
+          "720",
+          "recertified",
+          "2",
+          "checkpoints",
+          "16"
+        ],
+        [
+          "CLOCKFAULTS",
+          "1",
+          "invalid",
+          "rollback",
+          "veto",
+          "720",
+          "recertified",
+          "2",
+          "checkpoints",
+          "16"
+        ],
+        [
+          "CLOCKFAULTS",
+          "2",
+          "invalid",
+          "rollback",
+          "veto",
+          "720",
+          "recertified",
+          "2",
+          "checkpoints",
+          "16"
+        ],
+        [
+          "CLOCKFAULTS",
+          "3",
+          "invalid",
+          "rollback",
+          "veto",
+          "720",
+          "recertified",
+          "2",
+          "checkpoints",
+          "16"
+        ]
+      ]
+    },
+    "workflow": "a302d340-2b77-4f2a-970b-f921c381ba73"
+  }
+]

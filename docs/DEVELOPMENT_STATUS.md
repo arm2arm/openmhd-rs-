@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**17 December 2026 UTC · M0–M5 first**
+**20 December 2026 UTC · M0–M5 first**
 
 The immediate target is a conservative 3D vector-potential MHD step that
 gives the same physical answer with different clocks and rank layouts.
@@ -15,7 +15,7 @@ A production cosmological or galaxy-merger run is premature.
 
 ## Roadmap at a glance
 
-On 17 December 2026 the [roadmap](ROADMAP.md) has **96 of 141 items
+On 20 December 2026 the [roadmap](ROADMAP.md) has **96 of 141 items
 checked**. M0–M5 have 80 of 92 checked (87.0%) and 12 open (13.0%).
 The [Slurm schedule](M5_GEOMETRY_RELEASE.md) ran all ten release-scale
 geometry cases twice. Ordinary CI verifies the archived outputs.
@@ -41,6 +41,15 @@ compare the same solver with a tighter distance bound. Across three 8³ reopenin
 The [distributed path index](../benchmarks/m3/trajectory-halo/README.md)
 matched every per-cell verdict across five REANA comparisons.
 At 32³ on eight ranks the largest search index held 10,400 of 32,768 trajectories (31.74%).
+The [clock and magnetic comparisons](../benchmarks/m3/clock-caps/README.md)
+reproduced all twelve mixed-clock continuations. On eight ranks the 8³
+run avoided 104,832 bytes of limit packets over three reopenings and
+reused 56,854 face assignments across 14 ticks. Fixed-size collectives
+remain. In the [six-round study](paper/AI_NATIVE_METHODS_DRAFT.md#53-separating-magnetic-reconstruction-from-the-neighbour-search)
+of earlier revisions, owner slopes alone changed paired median advance
+time by −1.9% on four ranks and +2.1% on eight. The tighter search
+shortened all twelve comparisons with owner slopes. The distributed
+catalogue and inter-node qualification remain open.
 See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
 The [constant-gauge and magnetic-mean review](../tests/reference/m2c_oblique_wave/b01-gauge-w92-20261216/README.md)
 covers 552 frame windows through 71.875% of the period. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)

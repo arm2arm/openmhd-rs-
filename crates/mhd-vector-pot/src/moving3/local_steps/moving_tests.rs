@@ -1019,6 +1019,7 @@ enum ClosingCut {
     FirstRingKeys,
     AuditFaces,
     OwnerSlopes,
+    CapClock,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1103,6 +1104,11 @@ fn first_ring_keys_preserve_reopen_restart_and_common_clocks() -> Result<()> {
 #[test]
 fn owner_slopes_survive_mixed_restart_rollback_and_reopening() -> Result<()> {
     check_closing_cut(ClosingCut::OwnerSlopes)
+}
+
+#[test]
+fn voted_clock_reopens_a_mixed_lloyd_window_and_preserves_every_checkpoint() -> Result<()> {
+    check_closing_cut(ClosingCut::CapClock)
 }
 
 #[test]
@@ -1376,6 +1382,11 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     let mut run = parent
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
+    // A window rollback preserves the configured execution options.
+    // Probe the missing prerequisite only on the unconfigured runner.
+    if cut == ClosingCut::CapClock {
+        assert!(run.enable_cap_clock().is_err());
+    }
     let enable = |run: &mut DistributedMovingSteps3<'_, LocalLayout, true>| match cut {
         ClosingCut::Incident => run.enable_incident_close(),
         ClosingCut::Parent => run.enable_owner_parent(),
@@ -1395,6 +1406,11 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         ClosingCut::FirstRingKeys => run.enable_first_ring_keys(),
         ClosingCut::AuditFaces => run.enable_shared_operator_faces(true),
         ClosingCut::OwnerSlopes => run.enable_owner_slopes(),
+        ClosingCut::CapClock => {
+            let enabled = run.enable_owner_slopes()?;
+            run.enable_cap_clock()?;
+            Ok(enabled)
+        }
     };
     assert!(enable(&mut run)?);
     let mut windows = 0;
@@ -1408,7 +1424,8 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             (cut >= ClosingCut::RankMetrics).then_some([1, 0, 0, 0])
         );
         if cut >= ClosingCut::SparseSetup {
-            if cut == ClosingCut::OwnerSlopes {
+            if cut >= ClosingCut::OwnerSlopes {
+                assert_eq!(p.reused_flux_jobs, Some(p.sweep_global));
                 assert_eq!(p.limited_slopes, Some([64, 64, 0, 0]));
                 assert_eq!(p.reopening_slopes, p.opening_rows.map(|_| [64, 64, 0, 0]));
                 assert_eq!(p.reused_fits, p.opening_rows.map(|_| 64));
@@ -1422,7 +1439,8 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
                 }
                 assert_eq!(p.operator_faces.unwrap()[1], 0);
             }
-            if cut != ClosingCut::OwnerSlopes {
+            if cut < ClosingCut::OwnerSlopes {
+                assert_eq!(p.reused_flux_jobs, None);
                 assert_eq!(p.reused_fits, None);
                 assert_eq!(p.sample_work, None);
                 assert_eq!(p.reopening_sample_work, None);
@@ -1519,6 +1537,10 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             assert!(rows > 0);
             assert_eq!([remote, peers, sent, received, bytes], [0; 5]);
         }
+        assert_eq!(
+            p.clock_caps_certified,
+            (cut == ClosingCut::CapClock && p.opening_rows.is_some()).then_some(true)
+        );
         assert_eq!(
             p.opening_rows,
             (stencil_open && p.reopened_faces.is_some()).then_some([64, 64, 64, 64, 0])

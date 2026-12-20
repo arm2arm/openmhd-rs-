@@ -100,6 +100,27 @@ fn agree<T>(layout: &dyn Exchange, x: Result<T>) -> Result<T> {
     x
 }
 
+// Every rank already has the same width and cap vector. When all owners
+// certify min(cap, width) <= reserve * CFL, the exact inputs to dyadic_work
+// are known everywhere. Inspect all limits even after a veto so that an
+// invalid row on the same rank still fails the collective.
+fn clock_vote(ids: &[usize], limits: &[f64], caps: &[f64], width: f64) -> [i64; 2] {
+    if ids.len() != limits.len() || !width.is_finite() || width <= 0. {
+        return [1, 0];
+    }
+    let mut tighter = false;
+    for (&i, &limit) in ids.iter().zip(limits) {
+        let Some(&cap) = caps.get(i) else {
+            return [1, 0];
+        };
+        if !limit.is_finite() || limit <= 0. || cap.is_nan() || cap <= 0. {
+            return [1, 0];
+        }
+        tighter |= CFL_RESERVE_FACTOR * limit < cap.min(width);
+    }
+    [0, i64::from(tighter)]
+}
+
 fn publish(key: &[u8; 32], rank: usize, limits: &[f64]) -> Vec<u8> {
     let mut w = Encoder::new();
     w.bytes(key);
@@ -303,24 +324,53 @@ impl Local<'_> {
         )?;
         drop(shadow);
         let solves = staged.riemann_solves;
-        // The dyadic limiter uses the complete graph. Publish one bound
-        // per cell in the closing order, never the rates or physical state.
+        // The limiter still uses the complete graph. The checkpoint and
+        // collective setter bind the caps. Bind the current parent and
+        // attempted width here, including when a retry changes the width.
         let key = digest(&[
             b"opening-cfl-v1",
             self.parent,
             &width.to_bits().to_le_bytes(),
         ]);
-        let ranks: Vec<_> = (0..layout.rank_count().get()).collect();
-        let own = publish(&key, plan.rank, &staged.cell_timestep_limits);
-        let wires = unanimous(layout, layout.exchange(&ranks, &|_| Ok(own.clone())))?;
-        let valid = wires.len() == ranks.len() && wires[plan.rank] == own;
-        layout.agree_bytes(&[u8::from(valid)])?;
-        if !valid {
-            return Err("changed Lloyd clock block".into());
-        }
-        let limits = unpack(&key, previous.cells, &wires)?;
-        if let Some(p) = &mut work.profile {
+        let certified = if work.cap_clock {
+            let transport = work.sweeps.ok_or("missing Lloyd clock transport")?;
+            layout.agree_bytes(&key)?;
+            let vote = if run.cell_caps.len() == previous.cells.len() {
+                clock_vote(ids, &staged.cell_timestep_limits, &run.cell_caps, width)
+            } else {
+                [1, 0]
+            };
+            let [invalid, tighter] = transport.clock_votes(vote);
+            if invalid != 0 {
+                return Err("invalid Lloyd opening limit or ceiling".into());
+            }
+            tighter == 0
+        } else {
+            false
+        };
+        let (schedule, bytes) = if certified {
+            (
+                Schedule::from_bounds(&epoch, run.cell_caps.iter().copied(), width),
+                0,
+            )
+        } else {
+            let ranks: Vec<_> = (0..layout.rank_count().get()).collect();
+            let own = publish(&key, plan.rank, &staged.cell_timestep_limits);
+            let wires = unanimous(layout, layout.exchange(&ranks, &|_| Ok(own.clone())))?;
+            let valid = wires.len() == ranks.len() && wires[plan.rank] == own;
+            layout.agree_bytes(&[u8::from(valid)])?;
+            if !valid {
+                return Err("changed Lloyd clock block".into());
+            }
+            let limits = unpack(&key, previous.cells, &wires)?;
             let bytes = wires.iter().map(Vec::len).sum::<usize>() - own.len();
+            (
+                Schedule::from_limits(&epoch, &limits, &run.cell_caps, width),
+                bytes,
+            )
+        };
+        if let Some(p) = &mut work.profile {
+            p.clock_caps_certified = work.cap_clock.then_some(certified);
             p.magnetic_inputs = stencil.input_counts();
             p.reopening_slopes = staged.limited_slopes;
             p.reopening_sample_work = epoch.magnetic.sample_work();
@@ -333,7 +383,7 @@ impl Local<'_> {
             p.reopened_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());
             p.reopened_operator_faces = Some(epoch.magnetic.samples().mesh().face_storage());
             p.opening_rows = Some([
-                limits.len(),
+                previous.cells.len(),
                 ids.len(),
                 stencil.gas.len(),
                 stencil.a.len(),
@@ -341,7 +391,7 @@ impl Local<'_> {
             ]);
         }
         work.finish(stage, |p, t| p.restaging += t);
-        let Some(schedule) = Schedule::from_limits(&epoch, &limits, &run.cell_caps, width) else {
+        let Some(schedule) = schedule else {
             return Ok((Attempt::Retry(width * 0.5), solves));
         };
         if !schedule.mixed() {
@@ -419,6 +469,23 @@ impl Local<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn owner_clock_observes_exact_boundaries_and_empty_owners() {
+        let caps = [f64::INFINITY, 0.5, 0.875];
+        assert_eq!(clock_vote(&[], &[], &caps, 1.), [0, 0]);
+        assert_eq!(clock_vote(&[0, 2], &[2., 1.], &caps, 1.), [0, 0]);
+        let below = f64::from_bits(1_f64.to_bits() - 1);
+        assert_eq!(clock_vote(&[2], &[below], &caps, 1.), [0, 1]);
+        assert_eq!(clock_vote(&[0], &[1.], &caps, 1.), [0, 1]);
+        assert_eq!(clock_vote(&[0], &[1.], &caps, 0.5), [0, 0]);
+        assert_eq!(clock_vote(&[0], &[], &caps, 1.), [1, 0]);
+        assert_eq!(clock_vote(&[3], &[1.], &caps, 1.), [1, 0]);
+        for bad in [0., -1., f64::NAN, f64::INFINITY] {
+            assert_eq!(clock_vote(&[0, 2], &[1., bad], &caps, 1.), [1, 0]);
+            assert_eq!(clock_vote(&[0], &[1.], &caps, bad), [1, 0]);
+        }
+    }
+
     #[test]
     fn opening_clock_checks_generation_order_width_count_and_empty_ranks() -> Result<()> {
         let key = digest(&[b"trial"]);

@@ -272,6 +272,20 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// After enabling stencil opening, certify the common ceilings against
+    /// owner-local CFL limits before exchanging any per-cell limits. A tighter
+    /// limit on even one rank selects the original exchange on every rank.
+    pub fn enable_cap_clock(&mut self) -> Result<()> {
+        self.layout.agree(b"lloyd-cap-clock-v1")?;
+        let ready = self.stencil_open && self.sweep_transport.is_some();
+        self.layout.agree(&[u8::from(ready)])?;
+        if !ready {
+            return Err("clock voting requires distributed Lloyd stencil opening".into());
+        }
+        self.cap_clock = true;
+        Ok(())
+    }
+
     /// Number of global and resident magnetic rows for the distributed close.
     pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
         if self.run.active.is_some() {

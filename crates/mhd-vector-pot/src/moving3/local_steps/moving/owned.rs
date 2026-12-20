@@ -68,6 +68,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     closing_samples: ClosingSamples,
     tight_path: bool,
     path_halo: bool,
+    cap_clock: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -859,6 +860,7 @@ impl MovingSteps3 {
             closing_samples: ClosingSamples::Gathered,
             tight_path: false,
             path_halo: false,
+            cap_clock: false,
             placement,
         })
     }
@@ -943,6 +945,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             closing_samples: self.closing_samples,
             tight_path: self.tight_path,
             path_halo: self.path_halo,
+            cap_clock: self.cap_clock,
             gas_halo: None,
             ..Work::default()
         }
