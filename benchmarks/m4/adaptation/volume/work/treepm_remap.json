@@ -1,0 +1,156 @@
+{
+  "revision": "45d6e18a9ac9abff02e79044a4c13a763d2beffb",
+  "tree": "cdc7db9fa770c4145b7a524fb839f3eeda830eba",
+  "archive_sha256": "f770af0b691723b03a05c87b8c05eef2d0d6d28ee85e07932a3aa5c545abe60a",
+  "toolchain": "Rust 1.85.1, Cargo 1.85.1, Clippy 0.1.85",
+  "resource": "nnewl2 Slurm, 1 task × 5 cores, 18 GiB, inner threads 1, pilot time limit 15 min",
+  "draft_preflight": {
+    "protocol": "cc7f1459569fcd67b6f80b46ad965d4aab4b6811",
+    "overlay_sha256": "a242b4c768d8a42dc869178232702850a08773663f4ac3acee3f916b21c130f2",
+    "job": 7745,
+    "started_utc": "Sun Dec 20 22:43:08 UTC 2026",
+    "finished_utc": "Sun Dec 20 22:45:21 UTC 2026",
+    "status": "COMPLETE 7745",
+    "build_sha256": "7a2f65e79b74bd940bbf74e29e707eb0187e1d47281598bed63e09d37c8f818c",
+    "release_check": {
+      "sha256": "cecac59ba7697c575cf1e8d6863caaedd9ade4401a0fba25bdf202c84f01dd3d",
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 1.41s"
+      ]
+    },
+    "focused": {
+      "sha256": "f2cb3713c5bdaefd8043ed43ea32262b58b12c5c3fe022a778e4c577df01690f",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 1m 52s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 1:52.76",
+        "Maximum resident set size (kbytes): 2345440",
+        "MIXED_REMAP Split 9 000000000000002a0000000000000000 0.0000000000000000e0 1.0000000000000000e0",
+        "MIXED_REMAP Merge 8 000000000000002a0000000000000000 0.0000000000000000e0 1.0000000000000000e0",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 76 filtered out; finished in 0.17s",
+        "rollback_preserves_the_allocator_and_rejoin ... ok"
+      ]
+    }
+  },
+  "controls": {
+    "job": 7748,
+    "started_utc": "Sun Dec 20 22:46:20 UTC 2026",
+    "finished_utc": "Sun Dec 20 22:46:54 UTC 2026",
+    "status": "COMPLETE 7748",
+    "build_sha256": "ee450888a85ee720d58e2e5240ecef6834da50d8caba2d56a8b04c3298b9900f",
+    "cosmology_clippy": {
+      "sha256": "4ea615e9eff99e88c829b4be78429ff8b1727b6ac0219accbe19a0ff3563eb4d",
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 9.78s"
+      ]
+    },
+    "focused": {
+      "sha256": "9e5fcdd32e6e3d2286e2307b65a9331924ef0aa8236cab2067f1d26dd5eabf11",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 14.62s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:19.59",
+        "Maximum resident set size (kbytes): 501584",
+        "MIXED_REMAP Split 9 000000000000002a0000000000000000 0.0000000000000000e0 1.0000000000000000e0",
+        "MIXED_REMAP Merge 8 000000000000002a0000000000000000 0.0000000000000000e0 1.0000000000000000e0",
+        "MIXED_DERIVATIVES 2499211 [6.02190519671808e-12, 3.9053826839108297e-10] -4.1882618142238387e-1 -1.7056835617576840e-1",
+        "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 77 filtered out; finished in 4.95s",
+        "rejects_unrepresentable_pair_counts ... ok",
+        "rejects_stale_maps_bad_inputs_and_unaffordable_pairs ... ok",
+        "rollback_preserves_the_allocator_and_rejoin ... ok",
+        "binding_derivatives_and_retry ... ok"
+      ]
+    }
+  },
+  "pilot": {
+    "job": 7749,
+    "started_utc": "Sun Dec 20 22:47:14 UTC 2026",
+    "finished_utc": "Sun Dec 20 22:47:33 UTC 2026",
+    "status": "COMPLETE 7749",
+    "build_sha256": "e7c435143d73f16b1f80a35d7089f614922c2157304722714b2d3f7f5d8e59e1",
+    "focused": {
+      "sha256": "a51b6bc1cee9e202335e9876ae242b4883550b5449ac64faeedd9fed76291def",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 0.17s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.38",
+        "Maximum resident set size (kbytes): 33024",
+        "MIXED_GAS 8 [8.0, 0.0, 0.0, 0.0, 12.328124999999998] 1.0000000000000000e0 0.0000000000000000e0 [0.0, 0.0, 0.0]",
+        "MIXED_BINDING 8 46656 6764490 [-0.5073362314580346, -0.41882618142238387, -0.5724010541229086, -0.08586015811843636, -0.1705683561757684, -0.9173396184527641] 1.3947176746853529e-15 1.4543921622589551e-14",
+        "MIXED_CONTROL 8 5.4400928206632670e-15 7.1054273576010019e-15",
+        "MIXED_GAS 9 [8.0, 0.0, 0.0, 0.0, 12.328124999999998] 1.0000000000000000e0 0.0000000000000000e0 [0.0, 2.4671622769447922e-17, 2.4671622769447922e-17]",
+        "MIXED_BINDING 9 64232 40801415 [-0.5073362314580375, -0.41882618142238387, -0.5724010541229235, -0.08586015811843638, -0.1705683561757684, -0.9173396184527819] 3.0617869350990645e-15 1.4210854715202004e-14",
+        "MIXED_CONTROL 9 2.3203661214665772e-14 1.8957058145474548e-14",
+        "MIXED_EDIT 8 9 [0.0, 8.05020113070487e-18, 1.7763568394002505e-14, 8.86096751528953e-15, 9.353628982466944e-15, 1.8957058145474548e-14] -1.7763568394002505e-14",
+        "MIXED_GAS 8 [8.0, 0.0, 0.0, 0.0, 12.328124999999998] 1.0000000000000000e0 0.0000000000000000e0 [0.0, 0.0, 0.0]",
+        "MIXED_BINDING 8 46656 6764490 [-0.5073362314580346, -0.41882618142238387, -0.5724010541229086, -0.08586015811843636, -0.1705683561757684, -0.9173396184527641] 1.3947176746853529e-15 1.4543921622589551e-14",
+        "MIXED_CONTROL 8 5.4400928206632670e-15 7.1054273576010019e-15",
+        "MIXED_EDIT 9 8 [0.0, 8.05020113070487e-18, 1.7763568394002505e-14, 8.86096751528953e-15, 9.353628982466944e-15, 1.8957058145474548e-14] 1.7763568394002505e-14",
+        "MIXED_REJOIN [0.0, 0.0, 0.0]",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 80 filtered out; finished in 14.18s",
+        "split_and_rejoin ... ok"
+      ]
+    }
+  },
+  "regression": {
+    "job": 7750,
+    "started_utc": "Sun Dec 20 22:47:55 UTC 2026",
+    "finished_utc": "Sun Dec 20 22:57:43 UTC 2026",
+    "status": "COMPLETE 7750",
+    "build_sha256": "32d2057f3304c18bc19b6f9144d068c1808e8e2c1ba456f11f555e731668a891",
+    "cosmology_clippy": {
+      "sha256": "6b1c8cbe0bd9cb3b12baa322a9182419af04da4050d3affc7c9798b1b46e30b5",
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 0.21s"
+      ]
+    },
+    "cosmology_tests": {
+      "sha256": "1f1a1dd0898aefff7d40acc37dacd1cb5affb00355f3440b1386a1f90c490c53",
+      "passed": 75,
+      "failed": 0,
+      "ignored": 6,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 0.20s"
+      ]
+    },
+    "direct_ladder": {
+      "sha256": "3b7326c9912a2a4b480b6347d9dd912f0d5a0a1c6a607d6f12d15dc079d287d6",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 0.15s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.16",
+        "Maximum resident set size (kbytes): 33024",
+        "OCTANT 0 193 2.0335718218130433e-1 -1.4310026353072600e-1 [0.20319559698055015, 0.14302965468623666, 20.080037351326318]",
+        "OCTANT 1 1537 2.0335718218130433e-1 -1.4310026353072600e-1 [0.15281661252838366, 0.10789305404718705, 2.3863653995989424]",
+        "OCTANT 2 12289 2.0335718218130433e-1 -1.4310026353072600e-1 [0.06806555075073334, 0.03607781307330914, 0.2565162639612013]"
+      ]
+    },
+    "workspace_clippy": {
+      "sha256": "13959259c13270a981c5056a34a6bd75b12bc861995a45ded8cdaf3a0a371e83",
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 13.98s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.24",
+        "Maximum resident set size (kbytes): 628836"
+      ]
+    },
+    "workspace_tests": {
+      "sha256": "9a9a8fc94b9428e6e2ee309c12afc0c96d8bcbe8ce72acd7ebc8a66289e7604f",
+      "passed": 1175,
+      "failed": 0,
+      "ignored": 16,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 2m 53s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 9:22.76",
+        "Maximum resident set size (kbytes): 2496452"
+      ]
+    }
+  }
+}
