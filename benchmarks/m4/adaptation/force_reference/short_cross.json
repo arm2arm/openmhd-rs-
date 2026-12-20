@@ -1,0 +1,98 @@
+{
+  "revision": "9f65711f6ce1da9bada5cbe8e4cd9ccdc7810370",
+  "tree": "5e81cf7493750035fe50fadef60ad26238041eaf",
+  "archive_sha256": "82053a8702fa7b4842b1767bb5b12ad8af0af904791e55056581f9f2944262d6",
+  "toolchain": "Rust 1.85.1, Cargo 1.85.1, Clippy 0.1.85",
+  "resource": "nnewl2 Slurm, one task, 8 cores, 18 GiB, Rayon and BLAS single threaded",
+  "compile_preflight": 7584,
+  "controls_job": {
+    "job": 7595,
+    "log_sha256": "7866f1cd9fa2fff72526364110bb0c38256f29aac42d6588d2137ccabc48f7b6",
+    "started_utc": "Sun Dec 20 21:53:00 UTC 2026",
+    "finished_utc": "Sun Dec 20 21:54:41 UTC 2026",
+    "completion": "COMPLETE 7595"
+  },
+  "controls": {
+    "sha256": "63b057005245cd52a66146843e2eef43dd537dcf92ffc6c9bbe5bce1436e7d48",
+    "passed": 5,
+    "failed": 0,
+    "ignored": 0,
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 1m 35s",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss): 1:36.04",
+      "Maximum resident set size (kbytes): 2682728",
+      "budget_overflow_and_exact_retry ... ok",
+      "shell_force_at_face_edge_and_corner ... ok",
+      "periodic_images_and_uniform_irregular_partition ... ok",
+      "fixed_shape_mass_and_position_derivatives ... ok",
+      "asymmetric_translation_and_panel_refinement ... ok",
+      "BUDGET 45888",
+      "CONTACT 1 0 174640 8.2212014973492842e-13 1.3045120539345589e-15",
+      "UNIFORM 1 146688 1.4155343563970746e-15",
+      "CONTACT 1 1 674912 8.2078788210537823e-13 9.1593399531575415e-16",
+      "CONTACT 2 0 132608 4.1128211947238924e-13 1.3600232051658168e-15",
+      "CONTACT 2 1 517120 4.1039394105268912e-13 8.3266726846886741e-16",
+      "CONTACT 3 0 45888 2.0564105973619462e-13 1.4432899320127035e-15",
+      "CONTACT 3 1 177792 2.0519697052634456e-13 8.3266726846886741e-16",
+      "UNIFORM 8 1316848 1.4155343563970746e-15",
+      "DERIVATIVES 6.7387831426124478e-12",
+      "ASYMMETRIC shift 509736 509736 7.2164496600635175e-16",
+      "ASYMMETRIC fine 509736 1935952 2.4980018054066022e-16"
+    ]
+  },
+  "workspace_job": {
+    "job": 7606,
+    "log_sha256": "175830792bdda8a870d77dd8860ee3e73b502dc1bdf07a8f3af3d26571e7e368",
+    "started_utc": "Sun Dec 20 21:54:58 UTC 2026",
+    "finished_utc": "Sun Dec 20 22:02:46 UTC 2026",
+    "completion": "COMPLETE 7606"
+  },
+  "cosmology_clippy": {
+    "sha256": "811680de152146273d4ae1673c2bf46d8603dc47562c663706150d371cb30d41",
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 9.76s"
+    ]
+  },
+  "cosmology_tests": {
+    "sha256": "cd4222ef13dcfd88823852ae11b5d3a89b06c90ad6c47e6e07c686eed9f47319",
+    "passed": 68,
+    "failed": 0,
+    "ignored": 1,
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 0.26s"
+    ]
+  },
+  "direct_ladder": {
+    "sha256": "b1120463fe0a62cd86414208799d37441985a9be70f417492844eca9fab02338",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 0.18s",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.26",
+      "Maximum resident set size (kbytes): 32256",
+      "OCTANT 0 193 2.0335718218130433e-1 -1.4310026353072600e-1 [0.20319559698055015, 0.14302965468623666, 20.080037351326318]",
+      "OCTANT 1 1537 2.0335718218130433e-1 -1.4310026353072600e-1 [0.15281661252838366, 0.10789305404718705, 2.3863653995989424]",
+      "OCTANT 2 12289 2.0335718218130433e-1 -1.4310026353072600e-1 [0.06806555075073334, 0.03607781307330914, 0.2565162639612013]"
+    ]
+  },
+  "workspace_clippy": {
+    "sha256": "f584f855f66f0c2e0e33e77484f99fac2cf9242bbee0dfbf745543c1e297a707",
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 13.86s",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.11",
+      "Maximum resident set size (kbytes): 630748"
+    ]
+  },
+  "workspace_tests": {
+    "sha256": "1f6e3159d842e8a63563f9b0f1e1d9e84b48e10f1ad15d836ae7293d7af54d64",
+    "passed": 1168,
+    "failed": 0,
+    "ignored": 11,
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 1m 54s",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss): 7:11.93",
+      "Maximum resident set size (kbytes): 3187824"
+    ]
+  }
+}
