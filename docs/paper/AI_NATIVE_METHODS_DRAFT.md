@@ -150,6 +150,10 @@ Each row compares modes within one allocation. We report the median of six maxim
 | 4 × 2 | T → H | 13.091 | 13.147 | -1.0% | 4/6 |
 | 8 × 1 | T → H | 13.472 | 13.654 | +0.9% | 3/6 |
 
+![Six paired changes in advance time for each MPI layout and each of four comparisons](paired-times.svg)
+
+**Figure S2.** Each point compares the maximum rank time in the second mode with that in the first mode in the same round. The change is 100 × (second / first − 1). The upper row shows changes around zero. The lower row uses a different vertical scale to resolve the reductions from the tighter search. The comparisons S → M, M → T and S → T reuse the same three timings in a round. A round number records execution order within one allocation. It does not pair different layouts or studies.
+
 On eight ranks M reduced drift fits from 49,714 to 27,902. The median paired change was −1.9% on four ranks and +2.1% on eight. The more selective search in T reduced candidate visits from 158,382 to 52,860 and shortened all twelve comparisons with M. The distributed index in H still needed all 512 trajectories on every rank at this size. On eight ranks it increased recorded receives by 1.32 MiB per continuation.
 
 Each experiment used one eight-core, 8 GiB allocation per layout, with MPICH 4.3.2. The 60 continuations represent four allocations. Balancing run order controls for position in the sequence. Host load, inter-node behaviour and larger coupled meshes remain sources of uncertainty. The T measurements in the two experiments used different builds and allocations. We keep the comparisons separate. The [reduction script](rounds.py) checks all 60 histories against the archived references.
