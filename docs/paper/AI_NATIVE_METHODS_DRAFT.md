@@ -6,7 +6,7 @@ A. Khalatyan, Leibniz Institute for Astrophysics Potsdam (AIP). The author list 
 
 ## Abstract
 
-What can a public software repository establish about scientific work performed with coding agents? We examine OpenMHD-RS, an independent Rust implementation of vector-potential magnetohydrodynamics on moving Voronoi meshes. We connect a development history to three different tests of reliability. First, a specialized geometric construction allowed a previously stalled magnetic-helix experiment to reach 32³ cells. The final relative magnetic error fell from 7.66% to 0.216% over three resolutions on a separably deforming mesh. Independent oblique waves retained substantial errors despite passing gauge and mean-field checks. Second, distributed replay reduced the median time to resume and finish a small moving-mesh case from 125.46 to 26.09 seconds at a fixed 96 MPI ranks, with identical final checkpoints. Third, the direction of changes in commit counts around two researcher interventions depended on the observation window. These records support specific numerical and computational claims. Estimating the effect of expert guidance or model choice requires additional evidence. We describe a controlled replication study that crosses model deployment with access to a frozen literature and code graph.
+What can a public software repository establish about scientific work performed with coding agents? We examine OpenMHD-RS, an independent Rust implementation of vector-potential magnetohydrodynamics on moving Voronoi meshes. We connect a development history to three different tests of reliability. First, a specialized geometric construction allowed a previously stalled magnetic-helix experiment to reach 32³ cells. The final relative magnetic error fell from 7.66% to 0.216% over three resolutions on a separably deforming mesh. Independent oblique waves retained substantial errors despite passing gauge and mean-field checks. Second, distributed replay reduced the median time to resume and finish a small moving-mesh case from 125.46 to 26.09 seconds at a fixed 96 MPI ranks, with identical final checkpoints. In a separate campaign, the interval between attempts after a storage error exceeded the time required for the preceding 50 simulation windows combined. Third, the direction of changes in commit counts around two researcher interventions depended on the observation window. These records support specific numerical and computational claims. Estimating the effect of expert guidance or model choice requires additional evidence. We describe a controlled replication study that crosses model deployment with access to a frozen literature and code graph.
 
 ## 1. What can be reconstructed?
 
@@ -170,6 +170,30 @@ The [individual timestep comparison](../../benchmarks/m3/incident-clocks/README.
 
 On the same eight-rank layout, the peak allocation per rank for the [magnetic sample delivery lists](../../benchmarks/m3/incident-clocks/README.md#magnetic-samples) was 14,208 bytes. The earlier global owner array and recipient headers alone required 16,384 bytes. This counts the lists used to transfer the vector potential and cleaning scalar between synchronizations. It excludes planning buffers and the underlying gas and mesh data.
 
+### 5.5 Where validation lost time
+
+High-performance computing (HPC) affected how quickly a numerical change could be evaluated. We examined 50 consecutive windows of an 8³ moving-mesh Alfvén-wave experiment. Each window ran one standing and one travelling wave in each of three reference frames, with all six runs eligible to execute concurrently. The next window required both families to pass their checkpoint reviews. We measured wall time between successive releases from the [stored timing records](VALIDATION_LATENCY.md). This interval includes scheduling, execution, file operations and review.
+
+**Table 4.** Elapsed time in the wave campaign. Windows 45–94 each contribute one interval. The two observations for window 95 describe a single interruption and its recovery.
+
+<!-- wave-latency -->
+| Measurement | Elapsed time |
+| --- | ---: |
+| 50 consecutive windows, 45–94 | 32.46 h |
+| Per window, median (range) | 41.6 min (30.4–44.6) |
+| Later review to next release, median | 4 s |
+| Window 95, first release to second release | 100.53 h |
+| Window 95, second release to window 96 | 33.6 min |
+<!-- wave-latency -->
+
+![The two attempts at window 95 began 100.53 hours apart. The preceding 50 windows took 32.46 hours in total.](validation-latency.svg)
+
+**Figure S3.** Panel a shows elapsed hours between the three releases and marks the first recorded storage error. Panel b shows the 50 consecutive window durations and the completed retry, each ending at the next release. The gap in panel a includes the interrupted attempt.
+
+After the first release of window 95, a review process recorded a storage input/output error. The interval between attempts was 3.10 times as long as all 50 preceding windows combined. Before resuming, we verified the input and output checksums for all six trajectories at window 94 and regenerated the six sets of window 95 inputs identically. Both reviews passed on the second attempt. These checks establish continuity of the calculation. Full-period wave accuracy remains a separate question.
+
+This example identifies a dependency of AI-assisted development on reliable storage, observable job dependencies and restartable HPC workflows. All six outputs had to be readable before the next window could start. Additional cores alone could not supply a missing checkpoint. The interval includes a reported cluster outage, detection and recovery. Historical scheduler accounting was unavailable, so we cannot partition the delay or estimate the effect of adding nodes. The [companion analysis](../../paper/AI_ASSISTED_DEVELOPMENT_DRAFT.md#where-development-time-went) separates this event from build, integration and assistant activity.
+
 ## 6. Can a simulation be attributed to an agent?
 
 The [isolated encounter](../../benchmarks/galaxy/isolated-merger/README.md) illustrates the difference between reproducing an output and attributing an action. Each progenitor starts with 10,000 isothermal moving Voronoi gas cells constrained to a plane and 10,000 collisionless halo particles moving in three dimensions. The initial separation is 780 kpc. Both gas pressure substeps of 1 Myr run on all cells within each shared 2 Myr gravity step. Two MPI ranks with 48 workers each ran to 7.70 Gyr. Two ranks with 24 workers each continued to 10 Gyr. The two published frame digest lists agree at the shared restart, giving 501 distinct outputs.
@@ -192,11 +216,13 @@ Before opening the held-out results we would register the task set, replication 
 
 The geometric specialization changed whether a convergence study could be performed. The field errors and coarse controls then determined its scientific scope. The restart experiment used exact same-build replay to separate a change in algorithm from a change in output. The history experiment exposed how branch structure can reverse the apparent direction of progress. Each conclusion depends on a different observable.
 
+In the wave experiment, the median wait for the next release after both reviews finished was four seconds. The long interruption occurred before a complete set of results could be reviewed. For this class of dependent calculation, a useful measure of HPC performance is time to the next verified checkpoint, including recovery from a failed attempt.
+
 The case study selected well-documented results from one project. Missing agent traces, incomplete physical validation and retrospective selection preclude an estimate of autonomous development success. A useful next experiment would compare successful and failed tasks under the same validation budget, with separate records of researcher intervention, queue delay and computation.
 
 ## Data and software availability
 
-The [reproduction guide](README.md) links the Git revisions, acceptance decisions, benchmark scripts, archived reductions and checks for the four manuscript tables. The [evidence register](EVIDENCE_AUDIT_2026-12-17.md) distinguishes checks on published records from new simulations. The encounter archive includes frame digests and selected media. Reproducing the raw frame sequence requires the documented rerun. Private session logs and model-serving records are outside the public dataset.
+The [reproduction guide](README.md) links the Git revisions, acceptance decisions, benchmark scripts, archived reductions and checks for the four main tables and three supplementary tables. The [evidence register](EVIDENCE_AUDIT_2026-12-17.md) distinguishes checks on published records from new simulations. The encounter archive includes frame digests and selected media. Reproducing the raw frame sequence requires the documented rerun. The [timing supplement](VALIDATION_LATENCY.md) provides redacted timestamps and aggregate counts. Raw cluster logs, private session records and model-serving records are outside the public dataset.
 
 ## AI use and author review
 
