@@ -72,3 +72,27 @@ d=benchmarks/m4/adaptation/force_reference
 python3 -B "$d/test_coupled_energy.py" -v
 python3 -B "$d/test_coupled_energy.py" --report
 ```
+
+## Check on the integrated solver
+
+Build 7385 at `ecdbe6b372` includes the unpaired overflow fix,
+the same paired assignment and the 16-block geometry replay.
+Formatting, strict release Clippy and 38 MPI tests passed.
+[All nine repeat records](../../../../tests/reference/m4_adaptation/ecdbe6b372/coupled.zip)
+use that executable. The verification command above now checks both
+sets. Job 7447 repeated all 18 comparisons. It required identical
+physical records and owner schedules between the builds, as well as
+identical native files within each build and schedule. The executable
+identity in a checkpoint changes between builds.
+
+| Jobs | Result |
+| --- | --- |
+| 7386–7392 | All six block-one comparisons passed, including the fine gravity schedule. |
+| 7409 | Serial mixed, 263.973 s over four blocks. |
+| 7410 | Four ranks, 84.256 s over four blocks with 88 pending entries transferred. |
+| 7411 | Restart from 7388 on four ranks, 64.224 s for blocks 2–4. |
+| 7412 | All three four-block endpoints agreed exactly, with the same energy defect as before. |
+
+The two MPI layouts used two nodes. These two observations of the
+same small case provide a repeatability check. They establish neither
+strong scaling nor a change in the physical acceptance criteria.
