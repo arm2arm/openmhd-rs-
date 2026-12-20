@@ -1,0 +1,163 @@
+{
+  "toolchain": "Rust 1.85.1, Cargo 1.85.1, Clippy 0.1.85",
+  "resource": "nnewl2 Slurm, one task, 6 cores, 18 GiB, Rayon and BLAS single threaded",
+  "baseline": {
+    "job": 7461,
+    "revision": "3949a7a845c7d80aa7bb88c9f8c19089cacacc83"
+  },
+  "preflight": 7509,
+  "controls": {
+    "revision": "1bf14e2c6325609bb59b555b6a520f672698d84b",
+    "tree": "3f3b8d7c1b67ab09962e9ac6aedb011c8500d671",
+    "archive_sha256": "cd96cf23bfc544b689af9cb53a6c85270ec729fe67095bbec769ab03420a401a",
+    "job": 7540,
+    "build_sha256": "eee3ca531f6b5ddb98eebe18f9a297b76704314f51c34fa2c4222bf9b3dd9515",
+    "started_utc": "Sun Dec 20 21:21:01 UTC 2026",
+    "finished_utc": "Sun Dec 20 21:23:09 UTC 2026",
+    "completion": "COMPLETE 7540",
+    "ladder": {
+      "sha256": "9d73e3f3d821bc06ac956456d21bbbc3eb37885055f3bdc3531c4472c61b265b",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 0.28s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.34",
+        "Maximum resident set size (kbytes): 33024",
+        "OCTANT 0 193 2.0335718218130433e-1 -1.4310026353072600e-1 [0.20319559698055015, 0.14302965468623666, 20.080037351326318]",
+        "OCTANT 1 1537 2.0335718218130433e-1 -1.4310026353072600e-1 [0.15281661252838366, 0.10789305404718705, 2.3863653995989424]",
+        "OCTANT 2 12289 2.0335718218130433e-1 -1.4310026353072600e-1 [0.06806555075073334, 0.03607781307330914, 0.2565162639612013]"
+      ]
+    },
+    "targeted": {
+      "sha256": "124e7fe391316ca3d375e85db41c3b3d134ecd9f66099f95932db15e80e54a9e",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 1,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 1m 45s",
+        "one_cell_keeps_the_finite_gas_diagonal ... ok",
+        "octant_components_point_toward_the_periodic_corner ... ok",
+        "short_rejects_bad_inputs_before_the_walk ... ok",
+        "reciprocal_short_force_energy_and_seams ... ok",
+        "mass_and_position_derivatives ... ok"
+      ]
+    }
+  },
+  "workspace": {
+    "revision": "1bf14e2c6325609bb59b555b6a520f672698d84b",
+    "tree": "3f3b8d7c1b67ab09962e9ac6aedb011c8500d671",
+    "archive_sha256": "cd96cf23bfc544b689af9cb53a6c85270ec729fe67095bbec769ab03420a401a",
+    "job": 7542,
+    "cosmology_clippy": {
+      "sha256": "656b2d277b3dcf9d449375f38362f366f8e90e11e1c5c661e4d7b3b1131466ce",
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 14.55s"
+      ]
+    },
+    "cosmology_tests": {
+      "sha256": "2018f5f18f679247a1530ff8d3cd89bdd0bbabb29f22e023c760f90329373dff",
+      "passed": 63,
+      "failed": 0,
+      "ignored": 1,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 1m 37s"
+      ]
+    },
+    "build_sha256": "eb09ae12bb196b6ad2439ee1811ec044527714e6e848b8e4659345464c5754d1",
+    "started_utc": "Sun Dec 20 21:23:25 UTC 2026",
+    "finished_utc": "Sun Dec 20 21:34:51 UTC 2026",
+    "completion": "COMPLETE 7542",
+    "workspace_clippy": {
+      "sha256": "d692796814e657eed65f9b517bae8137300ff9a24349b82293deec76416b251d",
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 20.87s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:21.20",
+        "Maximum resident set size (kbytes): 630292"
+      ]
+    },
+    "workspace": {
+      "sha256": "844668187e9fa13495c969a29f07a06c3b22849600ca4c1c5c67959c9e364eb8",
+      "passed": 1163,
+      "failed": 0,
+      "ignored": 11,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 3m 01s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 8:55.17",
+        "Maximum resident set size (kbytes): 2408752"
+      ]
+    }
+  },
+  "repeat": {
+    "revision": "fe18c3795acc001aa5f33956de3cbe9e7e0919a9",
+    "tree": "e8fd1f22d85d5a17a48ca0c922aee2baf146a37f",
+    "archive_sha256": "4890a34e034011f597766f006546eb88819aa6b66a22a151ca82e31f0a679c49",
+    "job": 7558,
+    "cosmology_clippy": {
+      "sha256": "5a84ae4f046e4699cf139f3c3186d1916afbbe812904c6f2e644be3398eac174",
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 2.47s"
+      ]
+    },
+    "cosmology_tests": {
+      "sha256": "3d2b59dd8d32d771d76eaa32589489f589bc3652291188d92707dba6ac3b4bf7",
+      "passed": 63,
+      "failed": 0,
+      "ignored": 1,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 0.23s"
+      ]
+    },
+    "build_sha256": "7216c2f70ccdea0b7e929c1e5cc2424badea4da94073357aa78db98ec461e941",
+    "started_utc": "Sun Dec 20 21:34:52 UTC 2026",
+    "finished_utc": "Sun Dec 20 21:41:17 UTC 2026",
+    "completion": "COMPLETE 7558",
+    "ladder": {
+      "sha256": "ef9a8f4666c6704d6fad70668405c5316a70a04a882f056735407bfdaaa8b07a",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 0.25s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.32",
+        "Maximum resident set size (kbytes): 33408",
+        "OCTANT 0 193 2.0335718218130433e-1 -1.4310026353072600e-1 [0.20319559698055015, 0.14302965468623666, 20.080037351326318]",
+        "OCTANT 1 1537 2.0335718218130433e-1 -1.4310026353072600e-1 [0.15281661252838366, 0.10789305404718705, 2.3863653995989424]",
+        "OCTANT 2 12289 2.0335718218130433e-1 -1.4310026353072600e-1 [0.06806555075073334, 0.03607781307330914, 0.2565162639612013]"
+      ]
+    },
+    "targeted": {
+      "sha256": "566c85bc2d78d5496dbe4fa42cd9570253c1414430069ce109f09908825d7ef9",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 1,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 10.95s",
+        "one_cell_keeps_the_finite_gas_diagonal ... ok",
+        "octant_components_point_toward_the_periodic_corner ... ok",
+        "short_rejects_bad_inputs_before_the_walk ... ok",
+        "reciprocal_short_force_energy_and_seams ... ok",
+        "mass_and_position_derivatives ... ok"
+      ]
+    },
+    "workspace_clippy": {
+      "sha256": "6bb41afa256037f0bea61544544524eeca335158201719c052bed8ec34ae4c2d",
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 2.33s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.57",
+        "Maximum resident set size (kbytes): 220412"
+      ]
+    },
+    "workspace": {
+      "sha256": "3c9bb44643608c013e283b2620ba4f704a60219f77be7cd47dcaa406d180e407",
+      "passed": 1163,
+      "failed": 0,
+      "ignored": 11,
+      "records": [
+        "Finished `release` profile [optimized] target(s) in 0.34s",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss): 5:55.74",
+        "Maximum resident set size (kbytes): 933832"
+      ]
+    }
+  }
+}
