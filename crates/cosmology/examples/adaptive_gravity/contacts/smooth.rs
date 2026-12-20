@@ -6,6 +6,13 @@ use mhd_vector_pot::moving3::{CellState3, MeshMotion3, Model3, local_steps::Movi
 use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3, LloydConfig3, fit::SampleKey3};
 use std::f64::consts::{PI, TAU};
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Pattern {
+    Longitudinal,
+    CrossedGas,
+    CrossedMagnetic,
+}
+
 #[derive(Clone, Copy)]
 pub(super) struct Smooth {
     pub(super) rule: Option<FaceMomentum>,
@@ -16,12 +23,20 @@ pub(super) struct Smooth {
     pub(super) windows: Option<usize>,
     /// Halve local caps without reopening the affine path at mid-interval.
     pub(super) hold: bool,
+    pattern: Pattern,
     motion: MeshMotion3,
     speed: f64,
 }
 
 impl Smooth {
     pub(super) fn parse(case: &str) -> Result<Self> {
+        let (pattern, case) = if let Some(case) = case.strip_prefix("cross-") {
+            (Pattern::CrossedGas, case)
+        } else if let Some(case) = case.strip_prefix("crossb-") {
+            (Pattern::CrossedMagnetic, case)
+        } else {
+            (Pattern::Longitudinal, case)
+        };
         let hold = case.ends_with("-hold2");
         let (name, windows) = if let Some(name) = case.strip_suffix("-hold2") {
             (name, Some(1))
@@ -45,7 +60,12 @@ impl Smooth {
             Some((f, "g8p16d16")) if windows.is_some() => (f, 8, 16, 16),
             _ => return Err("unregistered smooth grids".into()),
         };
-        if (windows == Some(1) || motion == "advect")
+        if pattern != Pattern::Longitudinal
+            && (windows.is_none() || !matches!(motion, "fluid" | "advect"))
+        {
+            return Err("crossed waves require a registered plane schedule".into());
+        }
+        if (pattern != Pattern::Longitudinal || windows == Some(1) || motion == "advect")
             && (gas_side != 8
                 || force_side != 16
                 || force != "spectral"
@@ -74,6 +94,7 @@ impl Smooth {
             _ => return Err("unregistered smooth force".into()),
         };
         Ok(Self {
+            pattern,
             speed,
             motion,
             hold,
@@ -110,7 +131,10 @@ impl Smooth {
             width: [1.; 3],
             boundary: Boundary3::Periodic,
         };
-        let field = [0.25, 0., 0.];
+        let field = match self.pattern {
+            Pattern::CrossedGas => [0.; 3],
+            _ => [0.25, 0., 0.],
+        };
         let eos = IdealGas::new(5. / 3.)?;
         let mut sites = Vec::new();
         let mut particles = Vec::new();
@@ -120,9 +144,17 @@ impl Smooth {
         let count = self.dm_side.pow(3);
         for i in 0..count {
             let node = node(i, self.dm_side);
+            let density = if self.pattern == Pattern::Longitudinal {
+                1. + 0.25 * (TAU * node[0]).cos()
+            } else {
+                let [x, y, z] = node;
+                1. + 0.12 * (TAU * (x + y)).cos()
+                    + 0.08 * (TAU * (y - z)).sin()
+                    + 0.05 * (TAU * z).cos()
+            };
             particles.push(Particle::from_canonical_momentum(
                 ParticleId::new(EntityId::new(98, i as u64)),
-                (1. + 0.25 * (TAU * node[0]).cos()) / count as f64,
+                density / count as f64,
                 node,
                 [0.; 3],
             )?);
@@ -152,10 +184,25 @@ impl Smooth {
             |c| {
                 let x = c.generator.position[0] + c.centroid_offset[0];
                 let wave = (TAU * x).sin() * phase.sin() / phase;
+                let (density, velocity) = if self.pattern == Pattern::Longitudinal {
+                    (1. + 0.12 * wave, [0.125 - 0.06 * wave, 0., 0.])
+                } else {
+                    let y = c.generator.position[1] + c.centroid_offset[1];
+                    let z = c.generator.position[2] + c.centroid_offset[2];
+                    let sinc = phase.sin() / phase;
+                    // Integrate each primitive Fourier mode on the initial cube.
+                    // The oblique mode couples axes while the plane means drive
+                    // independent, nonuniform x, y and z motions.
+                    let tilted = (TAU * (x - y + z)).sin() * sinc.powi(3);
+                    let rho = 1. + 0.08 * wave + 0.04 * tilted;
+                    let vy = 0.04 * (TAU * y).cos() * sinc;
+                    let vz = -0.02 * (TAU * z).sin() * sinc;
+                    (rho, [0.125 - 0.06 * wave, vy, vz])
+                };
                 let gas = Primitive {
-                    density: 1. + 0.12 * wave,
+                    density,
                     pressure: 1.,
-                    velocity: [0.125 - 0.06 * wave, 0., 0.],
+                    velocity,
                     magnetic: field,
                 };
                 Ok(CellState3 {

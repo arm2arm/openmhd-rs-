@@ -387,6 +387,8 @@ mod tests {
         }
         let matched = law("fluid-spectral-g8p16-sub1", 2)?.pack(b"one window");
         for (case, level) in [
+            ("cross-fluid-spectral-g8p16-sub1", 2),
+            ("crossb-fluid-spectral-g8p16-sub1", 2),
             ("fluid-spectral-g8p16-sub2", 2),
             ("fluid-spectral-g8p16-sub1", 1),
             ("drift-spectral-g8p16-sub1", 2),
@@ -397,6 +399,66 @@ mod tests {
         assert!(run_smooth("fluid-spectral-g8p16-sub1", 1).is_err());
         assert!(run_smooth("fixed-unknown", 1).is_err());
         assert!(run_smooth("drift-spectral", 4).is_err());
+        let crossed = law("cross-fluid-spectral-g8p16-sub1", 2)?.pack(b"crossed");
+        assert!(
+            law("crossb-fluid-spectral-g8p16-sub1", 2)?
+                .unpack(&crossed)
+                .is_err()
+        );
+        for invalid in [
+            "cross-drift-spectral-g8p16-sub1",
+            "cross-fluid-spectral-g4p8-sub2",
+            "crossb-fluid-spectral-g8p8-sub2",
+            "crossb-fixed-spectral-g8p16",
+            "cross-advect-linear-g8p16-sub2",
+            "cross-cross-fluid-spectral-g8p16-sub1",
+        ] {
+            assert!(smooth::Smooth::parse(invalid).is_err());
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn crossed_waves_move_three_planes_and_preserve_both_masses() -> Result<()> {
+        let regular = "cross-fluid-spectral-g8p16-sub1";
+        let case = smooth::Smooth::parse(regular)?;
+        let dt = H / 2.;
+        let (mut gas, mut dm) = case.initial(dt)?;
+        let magnetic = smooth::Smooth::parse("crossb-fluid-spectral-g8p16-sub1")?;
+        let (reference, particles) = magnetic.initial(dt)?;
+        let a = gas.synchronized();
+        let b = reference.synchronized();
+        assert_eq!(a.cells().len(), 512);
+        assert!((a.cells().iter().map(|q| q.conserved[0]).sum::<f64>() - 1.).abs() < 1e-12);
+        assert!((dm.iter().map(|p| p.mass()).sum::<f64>() - 1.).abs() < 1e-12);
+        for (u, v) in a.primitives().iter().zip(b.primitives()) {
+            assert_eq!(u.density, v.density);
+            assert_eq!(u.velocity, v.velocity);
+            assert_eq!(u.magnetic, [0.; 3]);
+            assert_eq!(v.magnetic, [0.25, 0., 0.]);
+        }
+        for (p, q) in dm.iter().zip(particles) {
+            assert_eq!(p.mass(), q.mass());
+            assert_eq!(p.position(), q.position());
+        }
+        let law = Gravity {
+            method: regular.into(),
+            refinement: 2,
+            tree: None,
+            flows: true,
+            smooth: Some(case),
+        };
+        let mesh = ParticleMesh::new(case.force_side, 1.)?;
+        window(&mut gas, &mut dm, &mesh, "live", 0, Some(&law))?;
+        let state = gas.synchronized();
+        assert_eq!(state.time(), dt);
+        for k in 0..3 {
+            let mut values = state.generator_velocities().values().map(|v| v[k]);
+            let first = values.next().ok_or("missing generator")?;
+            assert!(values.any(|x| (x - first).abs() > 0.01));
+        }
+        assert!((state.cells().iter().map(|q| q.conserved[0]).sum::<f64>() - 1.).abs() < 1e-12);
+        assert!((dm.iter().map(|p| p.mass()).sum::<f64>() - 1.).abs() < 1e-12);
         Ok(())
     }
 
