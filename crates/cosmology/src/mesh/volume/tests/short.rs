@@ -286,5 +286,6 @@ fn octant_sampling_ladder() {
     }
 }
 
+mod coupled;
 mod cross;
 mod gas;
