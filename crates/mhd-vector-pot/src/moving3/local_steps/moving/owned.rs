@@ -305,7 +305,7 @@ impl CellMap {
         let slot = parallel::ordinals::OrdinalIndex::new(&global, owner.len())
             .ok_or("invalid cell ordinals")?;
         let incident = routed
-            .then(|| Incident::new(&t.h.schedule.faces, &owner, rank))
+            .then(|| t.h.schedule.faces.incident(&owner, rank))
             .transpose()?;
         Ok(Self {
             owner,
@@ -493,6 +493,14 @@ impl Trial {
                 .iter()
                 .map(|&j| self.h.face_sample[j])
                 .collect();
+        }
+        if work.closing_samples.first_ring() {
+            let schedule = &mut self.h.schedule;
+            let shared = schedule
+                .faces
+                .share(&self.start.origin.keys, schedule.bins.len());
+            layout.agree_bytes(&[u8::from(shared.is_ok())])?;
+            schedule.faces = shared?;
         }
         self.map = Some(map);
         Ok(())
@@ -1049,9 +1057,10 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             .filter(|&&i| old.owner[i] != rank)
             .count();
         // Stage every transfer before installing any part of the new cut.
-        let history = old.migrate_faces(self.layout, &t.h, &t.metric, &next)?;
+        let faces = t.h.schedule.faces.migration();
+        let history = old.migrate_faces(self.layout, &t.h, &t.metric, &next, &faces)?;
         t.metric
-            .migrate_supports(self.layout, &t.h, &old.owner, &next.owner)?;
+            .migrate_supports(self.layout, t.h.tick, &faces, &old.owner, &next.owner)?;
         if let Some(records) = history {
             t.metric.replace(records.install(&mut t.h));
         }

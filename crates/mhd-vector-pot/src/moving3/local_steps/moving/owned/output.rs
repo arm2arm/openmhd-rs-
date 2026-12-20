@@ -23,8 +23,8 @@ impl Output {
             let sources =
                 t.h.schedule
                     .faces
-                    .iter()
-                    .map(|&[left, _]| map.owner[left])
+                    .pairs()
+                    .map(|[left, _]| map.owner[left])
                     .collect();
             layout.halo_rows("output-faces", &plan(sources)?, |j| {
                 history::encode(&t.h, &t.metric, set, j)
@@ -54,11 +54,16 @@ impl Output {
         }
         let records = if routed {
             let mut records = history::Records::with_capacity(self.faces.len());
-            for (j, (key, row)) in self.faces.into_iter().enumerate() {
+            for (j, ((key, row), pair)) in self
+                .faces
+                .into_iter()
+                .zip(h.schedule.faces.pairs())
+                .enumerate()
+            {
                 if j != key {
                     return Err("misrouted writer face".into());
                 }
-                records.push(history::decode(h, &t.metric, j, &row)?);
+                records.push(history::decode(h, &t.metric, j, pair, &row)?);
             }
             Some(records)
         } else {

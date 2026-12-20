@@ -187,6 +187,7 @@ fn reopened_routes_retry_finite_damage_and_preserve_every_native_image() -> Resu
         }
         let (step, p) = run.advance_profiled(None)?;
         assert_eq!(p.reopened_routes.is_some(), opening);
+        assert_eq!(p.clock_pairs, Some([p.sweep_global, 0, 0]));
         if let Some([total, local, bytes]) = p.reopened_routes {
             assert_eq!(local, total);
             assert!(local > 0 && bytes >= local * size_of::<usize>());
@@ -199,5 +200,77 @@ fn reopened_routes_retry_finite_damage_and_preserve_every_native_image() -> Resu
     run.set_cell_step_caps(vec![CLOSE_DT; 64])?;
     assert!(run.advance()?.event.synchronized && run.is_finished());
     assert_eq!(run.checkpoint_bytes(&tag)?, REFERENCE.final_image);
+    Ok(())
+}
+
+#[test]
+fn shared_clock_catalogue_preserves_every_subscription_and_refuses_changed_order() -> Result<()> {
+    for irregular in [false, true] {
+        let sim = cloud(irregular, false)?;
+        let field = sim.epoch.magnetic.samples();
+        let explicit = field.stencil_keys()?;
+        let keys = explicit.first_ring()?;
+        let dense = ClockFaces::Dense(
+            field
+                .mesh()
+                .face_endpoints()
+                .map(|f| [f.left, f.right.unwrap()])
+                .collect(),
+        );
+        let n = sim.geometry().cells().len();
+        let shared = dense.share(&keys, n)?;
+        assert_eq!(shared.storage(), [dense.len(), 0, 0]);
+        assert!(matches!(&shared, ClockFaces::Shared { keys: k, .. } if Arc::ptr_eq(k, &keys)));
+        assert_eq!(dense.migration(), shared.migration());
+        for (j, pair) in dense.pairs().enumerate() {
+            assert_eq!(shared.at(sim.geometry(), j), pair);
+        }
+        assert!(dense.share(&explicit, n).is_err());
+        assert!(dense.share(&keys, n + 1).is_err());
+        let mut damaged = dense.migration().into_owned();
+        damaged.rotate_left(1);
+        assert!(ClockFaces::Dense(damaged).share(&keys, n).is_err());
+        let missing = ClockFaces::Dense(dense.pairs().skip(1).collect());
+        assert!(missing.share(&keys, n).is_err());
+        for size in [4, 96] {
+            let owners: Vec<_> = (0..n).map(|i| (7 * i + 1) % size).collect();
+            for rank in 0..size {
+                let reference = dense.incident(&owners, rank)?;
+                let set = shared.incident(&owners, rank)?;
+                assert_eq!(reference.ordinals, set.ordinals);
+                for i in 0..n {
+                    assert_eq!(reference.left(i), set.left(i));
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn pending_clock_catalogue_survives_migration_and_both_checkpoint_writers() -> Result<()> {
+    let layout = Direct {
+        rank: 0,
+        size: NonZeroUsize::MIN,
+        damage: Cell::new(false),
+    };
+    let pending = &REFERENCE.mixed[1].image;
+    let (parent, tag) = MovingSteps3::from_checkpoint(pending)?;
+    let mut run = parent
+        .distribute_partitioned_gas(&layout, None)?
+        .with_owner_rollback::<true>()?;
+    assert!(run.enable_owner_slopes()?);
+    assert!(run.local_pending_cells() > 0);
+    for expected in &REFERENCE.mixed[2..4] {
+        let before = run.checkpoint_bytes(&tag)?;
+        assert_eq!(run.rebalance()?, Migration3::default());
+        assert_eq!(run.checkpoint_bytes(&tag)?, before);
+        assert_eq!(run.checkpoint_on_rank(&tag, 0)?, Some(before));
+        let (step, p) = run.advance_profiled(None)?;
+        assert_eq!(step, expected.step);
+        assert_eq!(p.clock_pairs, Some([p.sweep_global, 0, 0]));
+        assert!(p.sweep_global > 0);
+        assert_eq!(run.checkpoint_bytes(&tag)?, expected.image);
+    }
     Ok(())
 }

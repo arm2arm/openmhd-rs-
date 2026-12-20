@@ -231,14 +231,20 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
                 .run
                 .active
                 .as_ref()
-                .map(|t| t.start.origin.keys.first_ring())
+                .map(|t| -> Result<_> {
+                    let keys = t.start.origin.keys.first_ring()?;
+                    let schedule = &t.h.schedule;
+                    let faces = schedule.faces.share(&keys, schedule.bins.len())?;
+                    Ok((keys, faces))
+                })
                 .transpose();
             self.layout.agree(&[
                 u8::from(self.run.active.is_some()),
                 u8::from(restored.is_ok()),
             ])?;
-            if let (Some(t), Some(keys)) = (&mut self.run.active, restored?) {
+            if let (Some(t), Some((keys, faces))) = (&mut self.run.active, restored?) {
                 t.start.origin.keys = keys;
+                t.h.schedule.faces = faces;
             }
             self.closing_samples = ClosingSamples::FirstRingKeys;
         }
