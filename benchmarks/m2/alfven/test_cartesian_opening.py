@@ -1,10 +1,14 @@
 """Independent controls for the Cartesian B01 opening analysis."""
 
+import json
 import math
 import struct
 import unittest
 
-from cartesian_opening import K, LIMIT, dot, predictions, review, symbol
+from cartesian_opening import (
+    AMPLITUDE, ARCHIVE, DIGEST, K, LIMIT, OPS, ROOT, SIZES, SUMMARY,
+    dot, pilot, predictions, review, sha, symbol,
+)
 
 
 def reference():
@@ -39,6 +43,41 @@ class CartesianControls(unittest.TestCase):
         rows[-1] = b" ".join(damaged)
         with self.assertRaisesRegex(ValueError, "independent cell comparison"):
             review(b"\n".join(rows), 8, "travelling", 0)
+
+    def test_native_archive_against_harmonic(self):
+        raw = (ROOT / "curl-control-20261220/diagnosis.json").read_bytes()
+        self.assertEqual(sha(raw), "07988fb42d5da3f6a2b02ca63ce886d2116bcc5da588bba17d7947f4301d11a4")
+        data = json.loads(raw)
+        self.assertEqual(data["controls"], [SUMMARY, DIGEST])
+        self.assertIs(data["whole_C02"], False)
+        self.assertEqual(data["stage"], "initial")
+        self.assertLessEqual(data["max_field_frame"], 1e-8)
+        compact = pilot(ARCHIVE, DIGEST)
+        cases = data["cases"]
+        self.assertEqual(set(cases), {"n8-"+k for k in compact} |
+                         {"n16-travelling-0", "n32-travelling-0"})
+        self.assertEqual([x["n"] for x in data["ladder"]], list(SIZES))
+        for row in data["ladder"]:
+            n = row["n"]
+            values = predictions(n)
+            l1 = math.fsum(math.dist(t, b) for _, t, b, _ in values)/(n*AMPLITUDE)
+            centered = math.sqrt(math.fsum(d*d for _, _, _, d in values)/n)
+            self.assertAlmostEqual(row["candidate"], l1, delta=LIMIT)
+            self.assertLess(l1, min(row["compact"], row["original"]))
+            for name in compact if n == 8 else ("travelling-0",):
+                case = cases[f"n{n}-{name}"]
+                self.assertEqual(case["cells"], n**3)
+                self.assertAlmostEqual(case["L1_over_amplitude"], l1, delta=LIMIT)
+                self.assertLessEqual(case["gas_budget"], 1e-10)
+                self.assertLessEqual(case["scaled_mean_drift"], 1e-9)
+                self.assertLessEqual(case["max_cell_error"], LIMIT)
+                self.assertGreater(case["minimum_pressure"], 0.)
+                for op in OPS:
+                    value = case["divergence_rms"][op]
+                    if op != "face_limited":
+                        self.assertAlmostEqual(value, centered, delta=LIMIT)
+                    if n == 8:
+                        self.assertGreater(value, compact[name]["compact"]["initial"]["divergence_rms"][op])
 
 
 if __name__ == "__main__":
