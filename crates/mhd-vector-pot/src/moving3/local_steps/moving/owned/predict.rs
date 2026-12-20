@@ -198,9 +198,15 @@ impl Fold<'_> {
     }
 }
 
+#[derive(Clone, Copy)]
+enum GasPlan<'a> {
+    Global(&'a HaloPlan),
+    Local(&'a parallel::halo::RowRoutes, &'a mean::Hits),
+}
+
 struct FieldRequest<'a> {
     stencil: &'a Stencil,
-    plan: &'a HaloPlan,
+    plan: GasPlan<'a>,
     tick: u32,
     root: usize,
     partitioned_time: Option<f64>,
@@ -255,26 +261,62 @@ impl CellMap {
         let predicted = agreed(layout, predicted)?;
         let ranks = layout.rank_count().get();
         let split = if let Some(time) = partitioned_time {
-            plan.validate(ranks)?;
-            Some((mean::Review::new(plan, ranks, root), time))
+            let review = match plan {
+                GasPlan::Global(p) => {
+                    p.validate(ranks)?;
+                    mean::Review::new(p, ranks, root)
+                }
+                GasPlan::Local(_, hits) => hits.review(root),
+            };
+            Some((review, time))
         } else {
             None
         };
-        let needs = (0..n).flat_map(|i| {
-            plan.receivers(i)
-                .iter()
-                .copied()
-                .chain([split
-                    .as_ref()
-                    .map_or(root, |(review, _)| review.receiver(i))])
-                .map(move |r| (i, r))
-        });
-        let delivery = HaloPlan::new(self.owner.clone(), needs)?;
-        let rows = layout.predict_field(&delivery, &|i| {
+        let reviewer = |i| {
+            split
+                .as_ref()
+                .map_or(root, |(review, _)| review.receiver(i))
+        };
+        let compute = |i: usize| -> std::result::Result<[f64; 5], String> {
             let k = self.slot[i].ok_or("magnetic prediction from non-owner")?;
             let [x, y, z] = add(predicted[k], model.mean_field);
             Ok([i as f64, f64::from(tick), x, y, z])
-        })?;
+        };
+        let rows = match plan {
+            GasPlan::Global(p) => {
+                let needs = (0..n).flat_map(|i| {
+                    p.receivers(i)
+                        .iter()
+                        .copied()
+                        .chain([reviewer(i)])
+                        .map(move |r| (i, r))
+                });
+                let delivery = HaloPlan::new(self.owner.clone(), needs)?;
+                layout.predict_field(&delivery, &compute)?
+            }
+            GasPlan::Local(p, _) => {
+                let delivery = parallel::halo::RowRoutes::cell_masks(
+                    layout.local_rank(),
+                    ranks,
+                    &self.owner,
+                    |word, masks| {
+                        for (i, bits) in masks.iter_mut().enumerate() {
+                            let r = reviewer(i);
+                            if r / 64 == word {
+                                *bits = 1u64 << (r % 64);
+                            }
+                        }
+                        Ok(())
+                    },
+                )
+                .and_then(|mut delivery| {
+                    delivery.include(p)?;
+                    Ok(delivery)
+                });
+                layout
+                    .predict_local_field(&agreed(layout, delivery.map_err(Into::into))?, &compute)?
+            }
+        };
         let fields = (|| -> Result<_> {
             let rank = layout.local_rank();
             let review = split.is_none() && rank == root;
@@ -291,7 +333,7 @@ impl CellMap {
             let mut all = Vec::new();
             for (&i, r) in &rows {
                 if i >= n
-                    || (split.is_some() && !delivery.wanted(i, rank))
+                    || (stencil.slot(i) == usize::MAX && reviewer(i) != rank)
                     || r[0] != i as f64
                     || r[1] != f64::from(tick)
                     || !r.iter().all(|x| x.is_finite())
@@ -307,7 +349,7 @@ impl CellMap {
                 {
                     checked += 1;
                 }
-                if plan.wanted(i, layout.local_rank()) {
+                if stencil.slot(i) != usize::MAX {
                     field.push(b);
                 }
             }
@@ -334,7 +376,7 @@ impl CellMap {
     fn gas_halo(
         &self,
         layout: &dyn Transport,
-        plan: &HaloPlan,
+        plan: GasPlan<'_>,
         tick: u32,
         cells: &[CellState3],
         epoch: &Epoch,
@@ -343,14 +385,18 @@ impl CellMap {
         b: &[Vec3],
     ) -> Result<(Vec<CellState3>, Vec<mhd_core::Primitive>)> {
         let mesh = epoch.magnetic.samples().mesh();
-        let rows = layout.predict_gas(plan, &|i| {
+        let compute = |i: usize| -> std::result::Result<[f64; 7], String> {
             let s = self.slot[i].ok_or("gas row requested from non-owner")?;
             let mut r = [0.; 7];
             r[0] = i as f64;
             r[1] = f64::from(tick);
             r[2..].copy_from_slice(&cells[s].conserved);
             Ok(r)
-        })?;
+        };
+        let rows = match plan {
+            GasPlan::Global(p) => layout.predict_gas(p, &compute)?,
+            GasPlan::Local(p, _) => layout.predict_local_gas(p, &compute)?,
+        };
         let recovered = (|| -> Result<_> {
             if rows.len() != stencil.gas.len() {
                 return Err("missing gas predictor".into());
@@ -417,7 +463,7 @@ impl CellMap {
             self.predict_potential(
                 layout,
                 epoch.magnetic.samples(),
-                &plan,
+                GasPlan::Global(&plan),
                 0,
                 cells,
                 &mut stencil,
@@ -428,7 +474,16 @@ impl CellMap {
         } else {
             stencil.gas.iter().map(|&i| field[i]).collect()
         };
-        let (state, gas) = self.gas_halo(layout, &plan, 0, cells, epoch, model, &stencil, &b)?;
+        let (state, gas) = self.gas_halo(
+            layout,
+            GasPlan::Global(&plan),
+            0,
+            cells,
+            epoch,
+            model,
+            &stencil,
+            &b,
+        )?;
         let valid = inputs::opening_digest(&stencil, &state, reuse.owner_field.then_some(&b), None)
             == reuse.halo;
         layout.agree_bytes(&[u8::from(valid)])?;
@@ -463,7 +518,23 @@ impl CellMap {
         partitioned_gas: bool,
         team: Option<&parallel::RankTeam>,
     ) -> Result<Prediction> {
-        let (mut stencil, plan) = Stencil::build(epoch, &self.owner, layout)?;
+        let (local, global, hits);
+        let (mut stencil, plan) = if layout.local_face_routes() {
+            let mut counts = mean::Hits::new(self.owner.len(), layout.rank_count().get());
+            let (s, p) = agreed(
+                layout,
+                Stencil::mixed(epoch, &self.owner, layout, |word, bits| {
+                    counts.record(word, bits)
+                }),
+            )?;
+            local = p;
+            hits = counts;
+            (s, GasPlan::Local(&local, &hits))
+        } else {
+            let (s, p) = Stencil::build(epoch, &self.owner, layout)?;
+            global = p;
+            (s, GasPlan::Global(&global))
+        };
         let potential_plan = if local_potential
             && distributed_field
             && epoch.magnetic.samples().targets().is_some()
@@ -471,7 +542,7 @@ impl CellMap {
             self.predict_potential(
                 layout,
                 epoch.magnetic.samples(),
-                &plan,
+                plan,
                 tick,
                 cells,
                 &mut stencil,
@@ -493,7 +564,7 @@ impl CellMap {
                 model,
                 FieldRequest {
                     stencil: &stencil,
-                    plan: &plan,
+                    plan,
                     tick,
                     root,
                     partitioned_time,
@@ -507,17 +578,13 @@ impl CellMap {
             epoch.check_mean(model, &full)?;
             (stencil.gas.iter().map(|&i| full[i]).collect(), [0; 2])
         };
-        let (shadow, gas) =
-            self.gas_halo(layout, &plan, tick, cells, epoch, model, &stencil, &b)?;
+        let (shadow, gas) = self.gas_halo(layout, plan, tick, cells, epoch, model, &stencil, &b)?;
         // Exactly reproduce the serial order, including for non-contiguous
         // Hilbert cuts. Rotate the accumulator over the common tick grid.
         let review = partitioned_gas
             .then(|| mean::Review::gas(&self.owner, layout.rank_count().get(), root));
-        let plan = HaloPlan::new(
-            self.owner.clone(),
-            (0..self.owner.len()).map(|i| (i, review.as_ref().map_or(root, |r| r.receiver(i)))),
-        )?;
-        let inputs = layout.fold_input(&plan, &|i| {
+        let receiver = |i| review.as_ref().map_or(root, |r| r.receiver(i));
+        let compute = |i: usize| -> std::result::Result<[f64; 12], String> {
             let s = self.slot[i].ok_or("budget requested from non-owner")?;
             let posted: Conservative =
                 std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
@@ -533,7 +600,25 @@ impl CellMap {
             row[10] = q.density;
             row[11] = q.pressure;
             Ok(row)
-        })?;
+        };
+        let inputs = if layout.local_face_routes() {
+            let routes = agreed(
+                layout,
+                mean::fold_routes(
+                    layout.local_rank(),
+                    layout.rank_count().get(),
+                    &self.owner,
+                    receiver,
+                ),
+            )?;
+            layout.local_fold_input(&routes, &compute)?
+        } else {
+            let plan = HaloPlan::new(
+                self.owner.clone(),
+                (0..self.owner.len()).map(|i| (i, receiver(i))),
+            )?;
+            layout.fold_input(&plan, &compute)?
+        };
         let fold = Fold {
             epoch,
             origin: h.origin,

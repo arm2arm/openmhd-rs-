@@ -95,6 +95,11 @@ impl MpiLayout<'_> {
         self.traffic.borrow().get("moving-potential")?.face_storage
     }
 
+    /// Current producer and peer list sizes for a direct cell exchange.
+    pub fn last_cell_storage(&self, stage: &str) -> Option<[usize; 2]> {
+        self.traffic.borrow().get(stage)?.face_storage
+    }
+
     /// Cumulative successful exchanges for one stage, including idle calls.
     pub fn halo_calls(&self, stage: &str) -> u64 {
         self.traffic.borrow().get(stage).map_or(0, |t| t.calls)

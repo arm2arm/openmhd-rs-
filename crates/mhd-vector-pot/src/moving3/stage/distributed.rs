@@ -4,7 +4,7 @@ use super::{FaceRateSample, OperatorMesh3, Result, Vec3};
 use mhd_io::{Decoder, Encoder};
 use moving_mesh::parallel::{
     layout::Exchange,
-    partition::{Partition, Site},
+    partition::{EntityId, Partition, Site},
 };
 use std::num::NonZeroUsize;
 
@@ -28,7 +28,7 @@ pub(in super::super) fn face_owners(
     mesh: &OperatorMesh3,
     ranks: NonZeroUsize,
     curve: moving_mesh::parallel::partition::Curve,
-) -> Result<impl ExactSizeIterator<Item = usize> + '_> {
+) -> Result<impl ExactSizeIterator<Item = usize> + Clone + '_> {
     let mut cut = assign(
         mesh.domain(),
         mesh.cells().iter().map(|c| (c.id.entity(), c.centroid)),
@@ -36,9 +36,13 @@ pub(in super::super) fn face_owners(
         ranks,
         curve,
     )?;
-    Ok(mesh
-        .face_endpoints()
-        .map(move |f| cut.next(f.left, f.right.expect("validated periodic face"))))
+    // A replay of this iterator copies only the per-cell ordinal cursors.
+    // The operator owns the immutable IDs, seam charts and face order.
+    Ok((0..mesh.face_count()).map(move |j| {
+        let f = mesh.endpoints_at(j);
+        let right = f.right.expect("validated periodic face");
+        cut.take(producer(f.left, right, |i| mesh.cells()[i].id.entity()))
+    }))
 }
 
 /// Plan the same ordered flux jobs before assembling the reconstruction mesh.
@@ -65,38 +69,27 @@ pub(in super::super) fn moment_owners(
     Ok(g.faces()
         .iter()
         .map(|f| {
-            cut.next(
+            cut.take(producer(
                 f.left as usize,
                 f.right.expect("validated periodic face") as usize,
-            )
+                |i| g.cells()[i].generator.id.entity(),
+            ))
         })
         .collect())
 }
 
-// Count first, then stream jobs in the exact same immutable face order.
-// Only cell-sized arrays survive the first pass, even for an idle rank.
-struct FaceCut {
-    sites: Vec<Site>,
-    slots: FaceSlots,
+fn producer(l: usize, r: usize, id: impl Fn(usize) -> EntityId) -> usize {
+    if id(l) <= id(r) { l } else { r }
 }
 
-fn producer(sites: &[Site], l: usize, r: usize) -> usize {
-    if sites[l].id <= sites[r].id { l } else { r }
-}
-
-impl FaceCut {
-    fn next(&mut self, l: usize, r: usize) -> usize {
-        self.slots.take(producer(&self.sites, l, r))
-    }
-}
-
+// Discard the temporary site catalogue once the cell offsets are known.
 fn assign(
     domain: moving_mesh::three_d::Domain3,
-    centers: impl Iterator<Item = (moving_mesh::parallel::partition::EntityId, Vec3)>,
+    centers: impl Iterator<Item = (EntityId, Vec3)>,
     faces: impl ExactSizeIterator<Item = (usize, Option<usize>)>,
     ranks: NonZeroUsize,
     curve: moving_mesh::parallel::partition::Curve,
-) -> Result<FaceCut> {
+) -> Result<FaceSlots> {
     let sites: Vec<_> = centers
         .map(|(id, centroid)| Site {
             id,
@@ -123,7 +116,7 @@ fn assign(
         if left >= sites.len() || right >= sites.len() {
             return Err("invalid moving face endpoints".into());
         }
-        counts[producer(&sites, left, right)] += 1;
+        counts[producer(left, right, |i| sites[i].id)] += 1;
     }
     // A unit-weight partition with one slot per site gives the exact
     // curve ordinal (with ID tie-break) independently of the MPI size.
@@ -133,14 +126,12 @@ fn assign(
         .iter()
         .map(|s| order.owner(s.id))
         .collect::<std::result::Result<Vec<_>, _>>()?;
-    Ok(FaceCut {
-        sites,
-        slots: FaceSlots::new(&positions, &counts, ranks),
-    })
+    Ok(FaceSlots::new(&positions, &counts, ranks))
 }
 
 /// Expand curve-ordered cells into unit face jobs. A rank boundary can
 /// bisect a large cell's face list. The local cursor is indexed by cell.
+#[derive(Clone)]
 struct FaceSlots {
     next: Vec<usize>,
     ranks: NonZeroUsize,

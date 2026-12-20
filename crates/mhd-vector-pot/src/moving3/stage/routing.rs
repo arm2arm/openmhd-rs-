@@ -97,6 +97,11 @@ pub(in super::super) trait Transport: Exchange {
         plan: &HaloPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 6]> + Send + Sync),
     ) -> PacketResult<HaloRows<6>>;
+    fn predict_local_field(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 5]> + Send + Sync),
+    ) -> PacketResult<HaloRows<5>>;
     fn predict_field(
         &self,
         plan: &HaloPlan,
@@ -113,6 +118,11 @@ pub(in super::super) trait Transport: Exchange {
         plan: &HaloPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 1]> + Send + Sync),
     ) -> PacketResult<HaloRows<1>>;
+    fn predict_local_gas(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 7]> + Send + Sync),
+    ) -> PacketResult<HaloRows<7>>;
     fn predict_gas(
         &self,
         plan: &HaloPlan,
@@ -127,6 +137,11 @@ pub(in super::super) trait Transport: Exchange {
     fn fold_input(
         &self,
         plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
+    ) -> PacketResult<HaloRows<12>>;
+    fn local_fold_input(
+        &self,
+        plan: &FaceRoutes,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
     ) -> PacketResult<HaloRows<12>>;
     fn deliver(
@@ -185,6 +200,13 @@ impl<L: Layout> Transport for L {
     ) -> PacketResult<HaloRows<6>> {
         self.halo_rows("moving-potential", plan, compute)
     }
+    fn predict_local_field(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 5]> + Send + Sync),
+    ) -> PacketResult<HaloRows<5>> {
+        self.face_rows("moving-field", plan, compute)
+    }
     fn predict_field(
         &self,
         plan: &HaloPlan,
@@ -223,6 +245,13 @@ impl<L: Layout> Transport for L {
     ) -> PacketResult<HaloRows<1>> {
         self.halo_rows("moving-closed-phi", plan, compute)
     }
+    fn predict_local_gas(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 7]> + Send + Sync),
+    ) -> PacketResult<HaloRows<7>> {
+        self.face_rows("moving-gas", plan, compute)
+    }
     fn predict_gas(
         &self,
         plan: &HaloPlan,
@@ -244,6 +273,13 @@ impl<L: Layout> Transport for L {
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
     ) -> PacketResult<HaloRows<12>> {
         self.halo_rows("moving-fold", plan, compute)
+    }
+    fn local_fold_input(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
+    ) -> PacketResult<HaloRows<12>> {
+        self.face_rows("moving-fold", plan, compute)
     }
     fn deliver(
         &self,

@@ -1,0 +1,15 @@
+# Gas requests during mixed ticks
+
+20 December 2026 UTC · [Predecessor](../incident-clocks/PLAN.md)
+
+The direct sparse path keeps only peer lists for the predicted gas and magnetic field. Process one word of 64 receivers at a time. Include the two endpoint states used by the moving-volume correction, local cells, line stencils, face fits, and the first ring needed by every local producer. Retain the order and multiplicity of physical incidences. Use per-block receiver hit counts for the ordered magnetic mean, breaking ties in the same rotating order. Combine the local lists with the potential and magnetic review requests before exchange. The dense and node-relay paths and the separate opening and synchronized stages retain their global receiver tables.
+
+Before interpreting results, run formatting, strict Clippy, workspace and MPI tests on REANA. Compare the receiver words, trace cells and remote sends against independent global requests on regular and irregular 4³ meshes. Include Morton and Peano–Hilbert layouts, idle ranks, a partial second word, and all rotations of the ordered reviewer on uneven blocks. Test shared rows and mismatched producers in the list union.
+
+Repeat all twelve independent REANA cases from the [clock and magnetic suite](../incident-clocks/PLAN.md) with the same resources, physical setup and failure stops. Require every serial and per-rank diagnostic history, the checkpoint bytes within each build and the physical payload across builds. Verify clock, face, potential, gas and field inventories. Match every field request against the predecessor and every gas count against the independently logged mixed halo. Check total production, retention and peer conservation for each exchange. At 4³ and 8³ report the maximum allocated list capacity per rank for the gas and field, including vector headers. Compare against just the earlier global owner array and recipient headers. Include regressions. These isolated counts exclude temporary receiver words, nonempty block counts, allocation overhead, solver storage and elapsed time. The global geometry and index scans still require work.
+
+## Follow-up after the 8³ prefix
+
+Source 6bf824bccf appended the gas and potential lists before sorting and removing duplicates. In the 8³ prefix the second rank retained 24,672 bytes of potential lists, up from 14,432 in 78f1289d9a, with unchanged deliveries. Keep this first run. For a second source, count missing ordinals, reserve only their slots and merge backwards. Compare all pairs of subsets of seven rows, including empty and repeated unions, and check that adding a subset leaves the allocation in place.
+
+Repeat the twelve workflows and the original checks. Compare each rank and mixed tick to both earlier builds. The potential delivery lists must use no more capacity than 78f1289d9a on every rank and tick of these fixtures. Neither the field nor the gas lists may exceed the corresponding allocation of 6bf824bccf. Keep both sets of measured peaks, including any regression, and compare the numerical data across all three builds.
