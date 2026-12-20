@@ -38,3 +38,106 @@ The accepted geometry, weights and energy checks remain replicated.
 These controls measure correctness and storage. The full adaptive
 trajectory, particle-mesh energy distribution, physical convergence
 and scaling remain separate gates.
+
+## Results on 20 December 2026
+
+All four layouts reproduced the serial gas and particle fields on
+both grids. Each completed thirteen masked solves in five samples.
+The largest number of stored slow vectors on any rank was 22, 8, 6
+and 4 at 1, 3, 4 and 9 ranks, respectively. Three ranks used two
+workers apiece. The other runs used one worker each. Each multi-rank
+trial rejected all three clock, mass and interior exchange faults
+on each grid. Retrying the same tick reproduced every serial bit.
+
+In the adaptive problem the mixed and uniform schedules each matched
+their own serial trace and checkpoint after the first merge. The
+mixed run continued through three merges and a split, leaving 62 gas
+cells and 64 live particles. Its direct four-rank run and restart from
+two ranks reproduced all four serial blocks and the final native bytes.
+A one-grid restart attempt rejected the two-grid checkpoint before
+writing an output. The same numerical traces also matched the original
+[interlaced records](INTERLACE.md), including the work and field errors.
+
+| Slurm job | Schedule and interval | Ranks | Elapsed s | RSS KiB | Slow vectors | Solve bytes | Gather bytes | Pending transfers |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 7191 | Mixed 0–1 | serial | 70.675 | 31,784 | — | — | — | — |
+| 7192 | Mixed 0–1 | 2 | 73.477 | 180,496 | 128 | 870,984 | 16,960 | 8 |
+| 7193 | Fine 0–1 | serial | 70.695 | 31,788 | — | — | — | — |
+| 7194 | Fine 0–1 | 2 | 73.386 | 180,572 | 0 | 334,920 | 16,960 | 8 |
+| 7200 | Mixed 0–4 | serial | 265.976 | 31,920 | — | — | — | — |
+| 7201 | Mixed 0–4 | 4 | 274.214 | 183,824 | 64 | 6,970,504 | 222,720 | 88 |
+| 7202 | Mixed 1–4 | 4 | 204.621 | 183,100 | 64 | 5,228,584 | 166,680 | 68 |
+
+The intervals use block boundaries. Every distributed
+adaptive case used two nodes with one worker per rank. Time includes
+process startup. Time, peak resident memory and persistent slow
+vectors are maxima over ranks. Bytes are sums of the application
+receive counters across all ranks during the masked solves and final
+weighted gathers. They exclude consensus reductions and unrelated
+fluid communication. The held vectors are local, while the input
+catalogues, transported weights, energy calculation and final kick
+remain replicated. The uniform clock needs five solves per block.
+The mixed clock needs thirteen on this small fixture. The timings
+show no speedup.
+
+The mixed path preserved positive pressure (minimum 0.997810).
+The maximum absolute mechanical work residual was 5.23e−16 and the
+largest geometric conservation defect was 2.36e−15. The final joint
+mass and momentum defect was 4.34e−18. Cell least-squares, face-mean
+and limited-face divergence readings peaked at 0.01215, 0.01629 and
+0.01985. All three still exceed 1e−10. These are short fixed-scale
+PM runs with cutoff 3, a grid of 8³, 64 initial gas cells, 64
+particles, G = 1 and γ = 5/3. No short-range force or expansion is
+included. Physical qualification remains open.
+
+## Reproduction
+
+Rust 1.85.1, Open MPI 5.0.10, binary64 and the locked MPI manifest
+at `adc73aac3a368d991405c570d723be7d22f595fb` produced these results.
+Slurm 7174 checked the library at `395eaba5c0` (1,150 tests passed,
+10 release-scale tests ignored), and 7183 checked the MPI build
+(37 tests passed). Both passed formatting and strict release Clippy.
+Jobs 7187–7190 ran the small matrix. Jobs 7195 and 7203 checked
+native traces and checkpoint bytes before archive review 7209.
+
+The [archive](../../../../tests/reference/m4_adaptation/adc73aac3a/held.zip)
+contains raw numerical output, resource records, rank logs, build
+hashes and the seven native endpoints. The verifier also reads the
+previous 16-block archive, recomputes its mass decisions, matches each
+tested prefix, decodes the new checkpoints and audits the gas ledger.
+
+```sh
+d=benchmarks/m4/adaptation/force_reference
+python3 -B "$d/test_held_archive.py" -v
+python3 -B "$d/test_held_archive.py" --report
+```
+
+For native reproduction run each command in its own suitable allocation.
+Use a fresh output directory and the same executable throughout. Set
+`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` to one.
+Pin ranks to distinct cores. Set `RAYON_NUM_THREADS` to the workers per
+rank. Run the small matrix before the adaptive cases.
+
+```sh
+cargo build --release --locked --manifest-path apps/openmhd-mpi/Cargo.toml \
+    --example pm-slabs --example adaptive-mpi
+p=apps/openmhd-mpi/target/release/examples
+exe="$p/adaptive-mpi"
+out=$(mktemp -d)
+# Also use one, four and nine ranks with one worker each.
+mpiexec -n 3 "$p/pm-slabs" 2 --held
+# Repeat both commands with fine in place of mixed and fresh destinations.
+"$exe" serial new owner-density-live8-pair3-mixed-one "$out/serial-one"
+mpiexec -n 2 "$exe" 1 new owner-density-slabs-live8-pair3-mixed-one "$out/prefix"
+cmp "$out/serial-one" "$out/prefix"
+"$exe" serial new owner-density-live8-pair3-mixed-four "$out/serial"
+mpiexec -n 4 "$exe" 1 new owner-density-slabs-live8-pair3-mixed-four "$out/direct"
+mpiexec -n 4 "$exe" 1 "$out/prefix" owner-density-slabs-live8-pair3-mixed-four "$out/restored"
+cmp "$out/serial" "$out/direct"
+cmp "$out/serial" "$out/restored"
+```
+
+To reproduce the rejected restart, use the same prefix with
+`serial` and `owner-density-live8-single3-mixed-four`. Require the
+wrong-assignment error and an absent destination. Independently built
+executables carry their own fingerprints in native checkpoint bytes.
