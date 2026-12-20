@@ -212,5 +212,5 @@ class SerialWorkflowTest(unittest.TestCase):
             (guard, "env:", "CARGO_PROFILE_DEV_DEBUG: 'line-tables-only'", "run: cargo build --workspace --locked"),
             (guard, "env:", "CARGO_PROFILE_TEST_OPT_LEVEL: '1'", "CARGO_PROFILE_TEST_DEBUG: 'line-tables-only'",
              "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS: 'true'", "CARGO_PROFILE_TEST_OVERFLOW_CHECKS: 'true'",
-             "run: cargo test --workspace --locked"),
+             "CARGO_PROFILE_TEST_INCREMENTAL: 'false'", "run: cargo test --workspace --locked"),
         ])
