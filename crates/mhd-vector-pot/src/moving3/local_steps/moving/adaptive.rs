@@ -120,6 +120,21 @@ impl AdaptiveSteps3 {
             .advance_kdk_block_with_owners(width, depth, layout, migrate, force)
     }
 
+    /// Keep a fixed inventory during the block and distribute Lloyd
+    /// prediction, path certification and geometric clipping to the owners.
+    pub fn advance_kdk_block_with_local_geometry<L: parallel::layout::Layout>(
+        &mut self,
+        width: f64,
+        depth: u8,
+        layout: &L,
+        migrate: bool,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+    ) -> Result<Vec<MovingKdk3<OwnerTick3>>> {
+        layout.agree(&mhd_io::digest(&[&self.allocator_bytes()]))?;
+        self.inner
+            .advance_kdk_block_with_local_geometry(width, depth, layout, migrate, force)
+    }
+
     pub fn advance_kdk_block_resolving_events(
         &mut self,
         width: f64,

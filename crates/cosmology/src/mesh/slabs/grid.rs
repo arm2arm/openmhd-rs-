@@ -51,12 +51,14 @@ fn finite(grid: &[Complex64]) -> Result<()> {
 // The spectral slab is indexed by (local y,z,x). In the paired case the
 // inverse directory maps the reflected y plane back into the same slab.
 // Visit each nonzero conjugate pair in the serial orientation (z,y,x).
-fn prepare(cut: &Cut, grid: &mut [Complex64], transfer: &interlace::Transfer<'_>) {
+fn combine(cut: &Cut, grid: &mut [Complex64], transfer: &interlace::Transfer<'_>) {
     let n = cut.n;
-    if cut.local().first() == Some(&0) {
-        grid[0] = Complex64::default();
-    }
+    // The serial paired transform drops DC during unpacking. For unpaired
+    // energy keep it until the squared norm is checked, even at zero weight.
     if let Some(pair) = &transfer.pair {
+        if cut.local().first() == Some(&0) {
+            grid[0] = Complex64::default();
+        }
         let neg = |j| if j == 0 { 0 } else { n - j };
         for (i, &y) in cut.local().iter().enumerate() {
             let (rank, j) = cut.address[neg(y)];
@@ -81,6 +83,13 @@ fn prepare(cut: &Cut, grid: &mut [Complex64], transfer: &interlace::Transfer<'_>
             }
         }
     }
+}
+
+fn apply_weights(cut: &Cut, grid: &mut [Complex64], transfer: &interlace::Transfer<'_>) {
+    let n = cut.n;
+    if cut.local().first() == Some(&0) {
+        grid[0] = Complex64::default();
+    }
     if let Some(filter) = transfer.filter {
         for (i, &y) in cut.local().iter().enumerate() {
             for z in 0..n {
@@ -94,17 +103,15 @@ fn prepare(cut: &Cut, grid: &mut [Complex64], transfer: &interlace::Transfer<'_>
 }
 
 impl ParticleMesh {
-    pub(super) fn slab_grid<L: Reductions>(
+    pub(super) fn slab_spectrum<L: Reductions>(
         &self,
         route: &Route<'_, L>,
         outer: &Cut,
         middle: &Cut,
         mut input: Vec<Complex64>,
         transfer: &interlace::Transfer<'_>,
-        scale: f64,
-    ) -> Result<[Vec<Complex64>; 3]> {
+    ) -> Result<Vec<Complex64>> {
         let l = route.layout;
-        let n = self.side;
         // The transform order matters even though the axes commute in
         // exact arithmetic. Both directions use x, then y, then z.
         joined(
@@ -117,7 +124,57 @@ impl ParticleMesh {
             l.with_local_team(|| {
                 transform_planes(&mut mass, self.forward.as_ref(), Lines::Outer);
                 finite(&mass)?;
-                prepare(middle, &mut mass, transfer);
+                combine(middle, &mut mass, transfer);
+                finite(&mass)
+            })
+            .and_then(|r| r),
+        )?;
+
+        Ok(mass)
+    }
+
+    pub(super) fn inverse_kernel<L: Reductions>(
+        &self,
+        route: &Route<'_, L>,
+        outer: &Cut,
+        middle: &Cut,
+        mut kernel: Vec<Complex64>,
+    ) -> Result<Vec<Complex64>> {
+        let l = route.layout;
+        joined(
+            l,
+            l.with_local_team(|| {
+                transform_planes(&mut kernel, self.inverse.as_ref(), Lines::Inner)
+            }),
+        )?;
+        let mut out = transpose(route, middle, outer, kernel, Some(3))?;
+        joined(
+            l,
+            l.with_local_team(|| {
+                transform_planes(&mut out, self.inverse.as_ref(), Lines::Both);
+                finite(&out)
+            })
+            .and_then(|r| r),
+        )?;
+        Ok(out)
+    }
+
+    pub(super) fn slab_grid<L: Reductions>(
+        &self,
+        route: &Route<'_, L>,
+        outer: &Cut,
+        middle: &Cut,
+        input: Vec<Complex64>,
+        transfer: &interlace::Transfer<'_>,
+        scale: f64,
+    ) -> Result<[Vec<Complex64>; 3]> {
+        let l = route.layout;
+        let n = self.side;
+        let mut mass = self.slab_spectrum(route, outer, middle, input, transfer)?;
+        joined(
+            l,
+            l.with_local_team(|| {
+                apply_weights(middle, &mut mass, transfer);
                 finite(&mass)
             })
             .and_then(|r| r),

@@ -257,7 +257,106 @@ fn held(
     Ok(())
 }
 
-fn gas(l: &MpiLayout<'_>, check_clocks: bool) -> Check<()> {
+// Retain the serial energy as an independent comparison. No shared FFT
+// grid or serial potential is passed to the distributed diagnostic.
+fn binding(
+    l: &MpiLayout<'_>,
+    geometry: &moving_mesh::three_d::ValidatedGeometry3,
+    weights: &cosmology::VolumeCic<'_>,
+    all: &[ComovingParticle],
+    m: [f64; 8],
+    case: &str,
+    n: usize,
+) -> Check<()> {
+    let count = m.len() + all.len();
+    let slice = &all[slab_range(all.len(), l)];
+    let reference = weights.energy(geometry, &m, all, 1.3)?;
+    let same = |e: cosmology::SlabBinding| {
+        e.deposited.to_bits() == reference.deposited.to_bits()
+            && e.particle_diagonal.to_bits() == reference.particle_diagonal.to_bits()
+    };
+    if case == "gas-only" {
+        let huge = [2.0e153; 8];
+        let serial_failed = weights.energy(geometry, &huge, &[], 1.3).is_err();
+        let distributed_failed = weights
+            .distributed_binding(l, geometry, &huge, &[], 1.3)
+            .is_err();
+        rejected(l, serial_failed && distributed_failed)?;
+        if l.rank() == 0 {
+            println!("OVERFLOW {n} unpaired");
+        }
+    }
+    if case == "interlaced" && l.ranks().get() > 1 {
+        for mass in [f64::NAN, 0.5] {
+            let mut bad = m;
+            if l.rank() == 1 {
+                bad[2] = mass;
+            }
+            rejected(
+                l,
+                weights
+                    .distributed_binding(l, geometry, &bad, slice, 1.3)
+                    .is_err(),
+            )?;
+        }
+        // Two deposit phases, the forward transpose, the return of
+        // scalar contributions and the inverse self kernel.
+        for target in 0..5 {
+            let fault = Damaged {
+                layout: l,
+                target,
+                call: Cell::new(0),
+            };
+            let failed = weights
+                .distributed_binding(&fault, geometry, &m, slice, 1.3)
+                .is_err();
+            rejected(l, failed && fault.call.get() == target + 1)?;
+            let (e, _) = weights.distributed_binding(l, geometry, &m, slice, 1.3)?;
+            if l.sum_words([i64::from(!same(e))]) != [0] {
+                return Err("PM binding retry changed energy".into());
+            }
+        }
+        if l.rank() == 0 {
+            println!("REJECTBIND {n} 2 5 5");
+        }
+    }
+    let before = l.bytes_received.get();
+    let start = std::time::Instant::now();
+    let (e, w) = weights.distributed_binding(l, geometry, &m, slice, 1.3)?;
+    let elapsed = start.elapsed().as_secs_f64();
+    let rx = l.bytes_received.get() - before;
+    let global = l.sum_words([
+        w.sources as i64,
+        w.deposited_nodes as i64,
+        w.spectral_nodes as i64,
+        w.inverse_nodes as i64,
+        w.fft_lines as i64,
+        i64::from(!same(e) || w.sampled_nodes != n.min(5).pow(3)),
+        rx as i64,
+    ]);
+    let cube = n.pow(3) as i64;
+    if global[..6] != [count as i64, cube, cube, cube, (6 * n * n) as i64, 0] {
+        return Err(format!("PM binding mismatch for {case} at {n}, {global:?}").into());
+    }
+    let peak = l.maxima([w.deposited_nodes as f64, w.spectral_nodes as f64, elapsed]);
+    if l.rank() == 0 {
+        println!(
+            "BIND {case} {n} {count} {} {:016x} {:016x} {} {} {} {} {} {}",
+            l.ranks(),
+            e.deposited.to_bits(),
+            e.particle_diagonal.to_bits(),
+            peak[0],
+            peak[1],
+            w.sampled_nodes,
+            global[4],
+            global[6],
+            peak[2]
+        );
+    }
+    Ok(())
+}
+
+fn gas(l: &MpiLayout<'_>, check_clocks: bool, check_binding: bool) -> Check<()> {
     let p = points(3)?;
     let local = slab_range(p.len(), l);
     let box3 = Domain3 {
@@ -300,6 +399,9 @@ fn gas(l: &MpiLayout<'_>, check_clocks: bool) -> Check<()> {
             } else {
                 (&p[..], &p[local.clone()], local.clone())
             };
+            if check_binding {
+                binding(l, &geometry, &map, all, m, name, side)?;
+            }
             if name == "interlaced" && check_clocks {
                 held(l, &geometry, &map, all, m)?;
             }
@@ -360,10 +462,17 @@ fn run(l: &MpiLayout<'_>, threads: usize) -> Check<()> {
     dark(l)?;
     let clocks = std::env::args().nth(2);
     l.agree(clocks.as_deref().unwrap_or("").as_bytes())?;
-    if clocks.as_deref().is_some_and(|s| s != "--held") {
-        return Err("expected --held".into());
+    if clocks
+        .as_deref()
+        .is_some_and(|s| !matches!(s, "--held" | "--binding"))
+    {
+        return Err("expected --held or --binding".into());
     }
-    gas(l, clocks.is_some())?;
+    gas(
+        l,
+        clocks.as_deref() == Some("--held"),
+        clocks.as_deref() == Some("--binding"),
+    )?;
     if l.rank() == 0 {
         println!("PASS {} {threads}", l.ranks());
     }
