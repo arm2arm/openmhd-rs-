@@ -105,6 +105,21 @@ impl AdaptiveSteps3 {
         self.inner.advance_kdk_block(width, depth, force)
     }
 
+    /// Fixed site inventory and allocator for a full block of gravity
+    /// kicks. The intervening gas ledgers may migrate between ranks.
+    pub fn advance_kdk_block_with_owners<L: parallel::layout::Layout>(
+        &mut self,
+        width: f64,
+        depth: u8,
+        layout: &L,
+        migrate: bool,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+    ) -> Result<Vec<MovingKdk3<OwnerTick3>>> {
+        layout.agree(&mhd_io::digest(&[&self.allocator_bytes()]))?;
+        self.inner
+            .advance_kdk_block_with_owners(width, depth, layout, migrate, force)
+    }
+
     pub fn advance_kdk_block_resolving_events(
         &mut self,
         width: f64,
@@ -124,6 +139,16 @@ impl AdaptiveSteps3 {
         force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
     ) -> Result<MovingKdk3> {
         self.inner.advance_kdk(dt, force)
+    }
+
+    /// Equal gas steps on one plane path, with the allocator held fixed.
+    pub fn advance_kdk_on_plane_path(
+        &mut self,
+        width: f64,
+        depth: u8,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3> {
+        self.inner.advance_kdk_on_plane_path(width, depth, force)
     }
 
     /// As in MovingSteps3. Edit only before or after this complete window.
@@ -174,6 +199,20 @@ impl AdaptiveSteps3 {
         layout.agree_bytes(&mhd_io::digest(&[&self.allocator_bytes()]))?;
         self.inner
             .advance_kdk_with_distributed_faces(dt, layout, force)
+    }
+
+    /// Bind the adaptive allocator to the same rank agreement as the gas.
+    /// Rebuild the owner map from the current sites after each mesh edit.
+    pub fn advance_kdk_with_owners<L: parallel::layout::Layout>(
+        &mut self,
+        dt: f64,
+        layout: &L,
+        migrate: bool,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3<OwnerTick3>> {
+        layout.agree(&mhd_io::digest(&[&self.allocator_bytes()]))?;
+        self.inner
+            .advance_kdk_with_owners(dt, layout, migrate, force)
     }
 
     pub fn advance_reviewed_event(

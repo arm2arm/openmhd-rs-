@@ -6,6 +6,12 @@ van Leer reconstruction. Both results apply to the fixed 64³ fixture.
 The source patches here document the experiments. The solver defaults
 remain unchanged.
 
+The [later Drift comparison](../../../m4/drift-steps/scale/RESULTS.md)
+checked both fixed and rigid-rest frames with shared and individual
+steps. Each endpoint passed all 13 frozen CT128 checks. Each clock
+pair also passed all 13 direct comparisons. These results address
+#105 while preserving the original failures on `9770fd00`.
+
 ### Archive scope
 
 Node labels and run roots are anonymized in the preflight, parity, execution

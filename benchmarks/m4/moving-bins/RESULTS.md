@@ -219,7 +219,7 @@ open until the magnetized solver wins at equal accuracy.
 
 The full export checks source revisions, executable and math-library
 hashes, arguments and workflow outputs. Run the [offline verifier](replay.py) from the repository root with
-Python and NumPy. It recomputes the numerical decisions from the
+Python 3.12 and NumPy 2.5.5. It recomputes the numerical decisions from the
 archived streams, compares both solver revisions, reconstructs the
 compression profile and checks the recorded rank counts and restart
 digests. The original 20/21 decision is a required historical control.
@@ -228,8 +228,18 @@ driver. Full per-rank dumps and build logs stay in the run directories.
 
 ```sh
 p=benchmarks/m4/moving-bins
+python3 -B "$p/test_mean.py"
 python3 -B "$p/replay.py"
 ```
+
+In the irregular runs, the original volume sum used a fused multiply-add
+in cell order. Separate binary64 products on x86 gave a relative residual
+of 2.78348e−16 instead of the archived 2.42271e−16 in all four cases.
+The [reader](review_irregular.py) now requests a single rounding explicitly.
+On Python before 3.13 it rounds an exact rational sum for these small
+arrays. NumPy 1.26.4 also differed by 2.65e−17 in one 64-cell wave
+integral. Use the version above to reproduce the archived quadrature.
+The measured histories, error thresholds and archive comparison are unchanged.
 
 The minimal replay needs this benchmark directory, the
 [analytical reader](../../m2/planar-motion/compare.py) and the

@@ -45,6 +45,12 @@ jobs:
           python3 -B "$d/runtime_restart.py"
       - run: python3 -B scripts/test_geometry3_exact_polygon.py -v
       - run: python3 -B scripts/test_review_mhd_issues.py -v
+      - name: Replay adaptive MPI checkpoints and preserve the two-rank coverage miss
+        run: |
+          d=benchmarks/m4/adaptation
+          python3 -B "$d/test_owners.py" -v
+          python3 -B "$d/test_density.py" -v
+          python3 -B "$d/test_migration_archive.py" -v
       - run: python3 -B benchmarks/galaxy/isolated-merger/test_reproduce.py -v
       - run: python3 -B scripts/test_b01_gauge.py -v
       - run: python3 -B scripts/test_b01_extension.py -v

@@ -918,6 +918,10 @@ impl MovingSteps3 {
 }
 
 impl<L: Layout> DistributedMovingSteps3<'_, L> {
+    pub(super) fn into_synchronized(self) -> Result<PeriodicMhd3> {
+        self.run.into_synchronized()
+    }
+
     /// Most recent accepted common-time state on this rank. During a mixed
     /// window this is the rollback parent, without any pending updates.
     pub fn synchronized(&self) -> &PeriodicMhd3 {

@@ -1,0 +1,3104 @@
+{
+  "checkpoints": {
+    "pilot": "fdf681d6bc3ec5054ac2ed72b7bee7a7d4aaad510efe07f2b4a451ccb50a4f37",
+    "pilot-mpi": "fdf681d6bc3ec5054ac2ed72b7bee7a7d4aaad510efe07f2b4a451ccb50a4f37",
+    "pilot-fine": "9e5347eddc613bea609ae2da64a90c53f8af49ac2b29c6771c3b7019d44ba7f2",
+    "prefix": "8b9dad9258a1e318c04d39e7d2882bf3f5a05429e5e6d6269b8bb45837fa0a5e",
+    "direct": "e635e921c3f73f8b97be5d71e9c75d082e46138402d2c88471640e2feea9e2c1",
+    "restart": "e635e921c3f73f8b97be5d71e9c75d082e46138402d2c88471640e2feea9e2c1",
+    "serial": "e635e921c3f73f8b97be5d71e9c75d082e46138402d2c88471640e2feea9e2c1",
+    "fine": "7047d99dc3a7a902527e57843cff39fdc19a83ba4f5ea3f4d45fbcfd0a278faf"
+  },
+  "segments": {
+    "pilot-mpi": {
+      "commits": [
+        112,
+        108,
+        64,
+        96
+      ],
+      "windows": [
+        {
+          "window": 0,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 1,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 2,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 3,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 19,
+          "sent_pending": 8
+        }
+      ]
+    },
+    "prefix": {
+      "commits": [
+        1780,
+        1328
+      ],
+      "windows": [
+        {
+          "window": 0,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 1,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 2,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 3,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 4,
+          "due": [
+            0,
+            32,
+            0,
+            62
+          ],
+          "pending": 30,
+          "sent": 8,
+          "sent_pending": 0
+        },
+        {
+          "window": 5,
+          "due": [
+            0,
+            32,
+            0,
+            62
+          ],
+          "pending": 30,
+          "sent": 8,
+          "sent_pending": 0
+        },
+        {
+          "window": 6,
+          "due": [
+            0,
+            32,
+            0,
+            62
+          ],
+          "pending": 30,
+          "sent": 8,
+          "sent_pending": 0
+        },
+        {
+          "window": 7,
+          "due": [
+            0,
+            32,
+            0,
+            62
+          ],
+          "pending": 30,
+          "sent": 8,
+          "sent_pending": 0
+        },
+        {
+          "window": 8,
+          "due": [
+            0,
+            32,
+            0,
+            61
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 9,
+          "due": [
+            0,
+            32,
+            0,
+            61
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 10,
+          "due": [
+            0,
+            32,
+            0,
+            61
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 11,
+          "due": [
+            0,
+            32,
+            0,
+            61
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 12,
+          "due": [
+            0,
+            33,
+            0,
+            62
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 13,
+          "due": [
+            0,
+            33,
+            0,
+            62
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 14,
+          "due": [
+            0,
+            33,
+            0,
+            62
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 15,
+          "due": [
+            0,
+            33,
+            0,
+            62
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 16,
+          "due": [
+            0,
+            34,
+            0,
+            63
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 17,
+          "due": [
+            0,
+            34,
+            0,
+            63
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 18,
+          "due": [
+            0,
+            34,
+            0,
+            63
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 19,
+          "due": [
+            0,
+            34,
+            0,
+            63
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 20,
+          "due": [
+            0,
+            35,
+            0,
+            64
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 21,
+          "due": [
+            0,
+            35,
+            0,
+            64
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 22,
+          "due": [
+            0,
+            35,
+            0,
+            64
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 23,
+          "due": [
+            0,
+            35,
+            0,
+            64
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 24,
+          "due": [
+            0,
+            36,
+            0,
+            65
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 25,
+          "due": [
+            0,
+            36,
+            0,
+            65
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 26,
+          "due": [
+            0,
+            36,
+            0,
+            65
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 27,
+          "due": [
+            0,
+            36,
+            0,
+            65
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 28,
+          "due": [
+            0,
+            37,
+            0,
+            66
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 29,
+          "due": [
+            0,
+            37,
+            0,
+            66
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 30,
+          "due": [
+            0,
+            37,
+            0,
+            66
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        },
+        {
+          "window": 31,
+          "due": [
+            0,
+            37,
+            0,
+            66
+          ],
+          "pending": 29,
+          "sent": 7,
+          "sent_pending": 0
+        }
+      ]
+    },
+    "direct": {
+      "commits": [
+        1892,
+        1896,
+        1256,
+        1624
+      ],
+      "windows": [
+        {
+          "window": 0,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 1,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 2,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 3,
+          "due": [
+            0,
+            32,
+            0,
+            63
+          ],
+          "pending": 31,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 4,
+          "due": [
+            0,
+            32,
+            0,
+            62
+          ],
+          "pending": 30,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 5,
+          "due": [
+            0,
+            32,
+            0,
+            62
+          ],
+          "pending": 30,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 6,
+          "due": [
+            0,
+            32,
+            0,
+            62
+          ],
+          "pending": 30,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 7,
+          "due": [
+            0,
+            32,
+            0,
+            62
+          ],
+          "pending": 30,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 8,
+          "due": [
+            0,
+            32,
+            0,
+            61
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 9,
+          "due": [
+            0,
+            32,
+            0,
+            61
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 10,
+          "due": [
+            0,
+            32,
+            0,
+            61
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 11,
+          "due": [
+            0,
+            32,
+            0,
+            61
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 12,
+          "due": [
+            0,
+            33,
+            0,
+            62
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 13,
+          "due": [
+            0,
+            33,
+            0,
+            62
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 14,
+          "due": [
+            0,
+            33,
+            0,
+            62
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 15,
+          "due": [
+            0,
+            33,
+            0,
+            62
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 16,
+          "due": [
+            0,
+            34,
+            0,
+            63
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 17,
+          "due": [
+            0,
+            34,
+            0,
+            63
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 18,
+          "due": [
+            0,
+            34,
+            0,
+            63
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 19,
+          "due": [
+            0,
+            34,
+            0,
+            63
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 20,
+          "due": [
+            0,
+            35,
+            0,
+            64
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 9
+        },
+        {
+          "window": 21,
+          "due": [
+            0,
+            35,
+            0,
+            64
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 9
+        },
+        {
+          "window": 22,
+          "due": [
+            0,
+            35,
+            0,
+            64
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 9
+        },
+        {
+          "window": 23,
+          "due": [
+            0,
+            35,
+            0,
+            64
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 9
+        },
+        {
+          "window": 24,
+          "due": [
+            0,
+            36,
+            0,
+            65
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 9
+        },
+        {
+          "window": 25,
+          "due": [
+            0,
+            36,
+            0,
+            65
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 9
+        },
+        {
+          "window": 26,
+          "due": [
+            0,
+            36,
+            0,
+            65
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 9
+        },
+        {
+          "window": 27,
+          "due": [
+            0,
+            36,
+            0,
+            65
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 9
+        },
+        {
+          "window": 28,
+          "due": [
+            0,
+            37,
+            0,
+            66
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 29,
+          "due": [
+            0,
+            37,
+            0,
+            66
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 30,
+          "due": [
+            0,
+            37,
+            0,
+            66
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 31,
+          "due": [
+            0,
+            37,
+            0,
+            66
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 8
+        },
+        {
+          "window": 32,
+          "due": [
+            0,
+            38,
+            0,
+            67
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 33,
+          "due": [
+            0,
+            38,
+            0,
+            67
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 34,
+          "due": [
+            0,
+            38,
+            0,
+            67
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 35,
+          "due": [
+            0,
+            38,
+            0,
+            67
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 36,
+          "due": [
+            0,
+            39,
+            0,
+            68
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 37,
+          "due": [
+            0,
+            39,
+            0,
+            68
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 38,
+          "due": [
+            0,
+            39,
+            0,
+            68
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 39,
+          "due": [
+            0,
+            39,
+            0,
+            68
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 40,
+          "due": [
+            0,
+            40,
+            0,
+            69
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 41,
+          "due": [
+            0,
+            40,
+            0,
+            69
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 42,
+          "due": [
+            0,
+            40,
+            0,
+            69
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 43,
+          "due": [
+            0,
+            40,
+            0,
+            69
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 44,
+          "due": [
+            0,
+            41,
+            0,
+            70
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 7
+        },
+        {
+          "window": 45,
+          "due": [
+            0,
+            41,
+            0,
+            70
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 7
+        },
+        {
+          "window": 46,
+          "due": [
+            0,
+            41,
+            0,
+            70
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 7
+        },
+        {
+          "window": 47,
+          "due": [
+            0,
+            41,
+            0,
+            70
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 7
+        },
+        {
+          "window": 48,
+          "due": [
+            0,
+            42,
+            0,
+            71
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 49,
+          "due": [
+            0,
+            42,
+            0,
+            71
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 50,
+          "due": [
+            0,
+            42,
+            0,
+            71
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 51,
+          "due": [
+            0,
+            42,
+            0,
+            71
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 52,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 53,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 54,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 55,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 56,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 57,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 58,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 59,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 60,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 61,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 62,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 63,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        }
+      ]
+    },
+    "restart": {
+      "commits": [
+        1000,
+        1008,
+        704,
+        848
+      ],
+      "windows": [
+        {
+          "window": 32,
+          "due": [
+            0,
+            38,
+            0,
+            67
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 33,
+          "due": [
+            0,
+            38,
+            0,
+            67
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 34,
+          "due": [
+            0,
+            38,
+            0,
+            67
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 35,
+          "due": [
+            0,
+            38,
+            0,
+            67
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 36,
+          "due": [
+            0,
+            39,
+            0,
+            68
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 37,
+          "due": [
+            0,
+            39,
+            0,
+            68
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 38,
+          "due": [
+            0,
+            39,
+            0,
+            68
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 39,
+          "due": [
+            0,
+            39,
+            0,
+            68
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 40,
+          "due": [
+            0,
+            40,
+            0,
+            69
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 41,
+          "due": [
+            0,
+            40,
+            0,
+            69
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 42,
+          "due": [
+            0,
+            40,
+            0,
+            69
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 43,
+          "due": [
+            0,
+            40,
+            0,
+            69
+          ],
+          "pending": 29,
+          "sent": 19,
+          "sent_pending": 8
+        },
+        {
+          "window": 44,
+          "due": [
+            0,
+            41,
+            0,
+            70
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 7
+        },
+        {
+          "window": 45,
+          "due": [
+            0,
+            41,
+            0,
+            70
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 7
+        },
+        {
+          "window": 46,
+          "due": [
+            0,
+            41,
+            0,
+            70
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 7
+        },
+        {
+          "window": 47,
+          "due": [
+            0,
+            41,
+            0,
+            70
+          ],
+          "pending": 29,
+          "sent": 18,
+          "sent_pending": 7
+        },
+        {
+          "window": 48,
+          "due": [
+            0,
+            42,
+            0,
+            71
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 49,
+          "due": [
+            0,
+            42,
+            0,
+            71
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 50,
+          "due": [
+            0,
+            42,
+            0,
+            71
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 51,
+          "due": [
+            0,
+            42,
+            0,
+            71
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 52,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 53,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 54,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 55,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 56,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 57,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 58,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 59,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 60,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 61,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 62,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        },
+        {
+          "window": 63,
+          "due": [
+            0,
+            43,
+            0,
+            72
+          ],
+          "pending": 29,
+          "sent": 20,
+          "sent_pending": 7
+        }
+      ]
+    }
+  },
+  "histories": {
+    "serial": {
+      "blocks": [
+        {
+          "action": "Merge",
+          "target": "0000000000000028000000000000002b",
+          "site": "0000000000000028000000000000002b",
+          "cells": 63,
+          "min_mass": 0.004394095426235893,
+          "max_mass": 0.02754529883397687,
+          "mechanical": [
+            1.5470138134694449,
+            1.547013813469445,
+            1.5470137135254236
+          ],
+          "potential": [
+            0.4335063247345562,
+            0.4338987770680722,
+            0.43389886979214815
+          ],
+          "divergence": [
+            [
+              0.011029388485504941,
+              0.01510412040950543,
+              0.01640077766947259
+            ],
+            [
+              0.010917984172387084,
+              0.015011761149246499,
+              0.016175231341668487
+            ],
+            [
+              0.010917979236830657,
+              0.015011769189922052,
+              0.016175230831008164
+            ]
+          ],
+          "pressure": 0.9978636359779204,
+          "gcl": 1.5366534356085934e-15,
+          "work": [
+            -9.996648600908962e-08,
+            2.2463537205667252e-11
+          ],
+          "residual": 9.686218558664572e-16,
+          "edit_energy": 0.00039245233351620223,
+          "evolution_energy": -7.219945530323457e-09
+        },
+        {
+          "action": "Merge",
+          "target": "00000000000000280000000000000026",
+          "site": "00000000000000280000000000000026",
+          "cells": 62,
+          "min_mass": 0.00455384083856753,
+          "max_mass": 0.027545286475550965,
+          "mechanical": [
+            1.5470137135254236,
+            1.5470137135254234,
+            1.5470136139550918
+          ],
+          "potential": [
+            0.43389886979214815,
+            0.4345338241405163,
+            0.43453391499814836
+          ],
+          "divergence": [
+            [
+              0.010917979236830657,
+              0.015011769189922052,
+              0.016175230831008164
+            ],
+            [
+              0.010711731344488228,
+              0.014800890871401637,
+              0.015822444559912538
+            ],
+            [
+              0.01071172388296518,
+              0.014800897931297748,
+              0.015822427162892158
+            ]
+          ],
+          "pressure": 0.9978097598604818,
+          "gcl": 1.4342096927867519e-15,
+          "work": [
+            -9.96376694926991e-08,
+            6.733956555097775e-11
+          ],
+          "residual": -1.6082553828223304e-15,
+          "edit_energy": 0.000634954348367911,
+          "evolution_energy": -8.71269945079689e-09
+        },
+        {
+          "action": "Merge",
+          "target": "0000000000000028000000000000003a",
+          "site": "0000000000000028000000000000003a",
+          "cells": 61,
+          "min_mass": 0.004977341632939733,
+          "max_mass": 0.027545274142624237,
+          "mechanical": [
+            1.5470136139550918,
+            1.547013613955092,
+            1.5470135145539414
+          ],
+          "potential": [
+            0.43453391499814836,
+            0.4350066340656152,
+            0.43500672498335213
+          ],
+          "divergence": [
+            [
+              0.01071172388296518,
+              0.014800897931297748,
+              0.015822427162892158
+            ],
+            [
+              0.012150058567491927,
+              0.01629469348045096,
+              0.019845587396101858
+            ],
+            [
+              0.01215005742638324,
+              0.01629470937710317,
+              0.019845563296900855
+            ]
+          ],
+          "pressure": 0.9978294628629808,
+          "gcl": 2.0488696375313507e-15,
+          "work": [
+            -9.951332126936365e-08,
+            1.1216984076694054e-10
+          ],
+          "residual": 7.847114922825909e-16,
+          "edit_energy": 0.0004727190674670423,
+          "evolution_energy": -8.483413693749497e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000001",
+          "site": "000000000000004d0000000000000000",
+          "cells": 62,
+          "min_mass": 0.005738845410097563,
+          "max_mass": 0.027545262358585582,
+          "mechanical": [
+            1.5470135145539414,
+            1.5470135145539412,
+            1.547013415624317
+          ],
+          "potential": [
+            0.43500672498335213,
+            0.4350072084170329,
+            0.43500730271322596
+          ],
+          "divergence": [
+            [
+              0.01215005742638324,
+              0.01629470937710317,
+              0.019845563296900855
+            ],
+            [
+              0.010289718711828676,
+              0.015163066001587368,
+              0.01688984131551067
+            ],
+            [
+              0.010289695051614575,
+              0.015162925157753727,
+              0.016889816470159854
+            ]
+          ],
+          "pressure": 0.9978487880897926,
+          "gcl": 1.8537392643726755e-15,
+          "work": [
+            -9.908663711966697e-08,
+            1.5701356074053724e-10
+          ],
+          "residual": -7.114565504258356e-16,
+          "edit_energy": 4.834336805314976e-07,
+          "evolution_energy": -4.633431194278614e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000021",
+          "site": "000000000000004d0000000000000001",
+          "cells": 63,
+          "min_mass": 0.005738845770035562,
+          "max_mass": 0.0275396319205714,
+          "mechanical": [
+            1.547013415624317,
+            1.5470134156243172,
+            1.5470133167870335
+          ],
+          "potential": [
+            0.43500730271322596,
+            0.4351076010759245,
+            0.4351076958768442
+          ],
+          "divergence": [
+            [
+              0.010289695051614575,
+              0.015162925157753727,
+              0.016889816470159854
+            ],
+            [
+              0.010402380410980724,
+              0.01526366819625632,
+              0.017165485536960342
+            ],
+            [
+              0.010402353389688736,
+              0.01526365703370683,
+              0.01716545273530825
+            ]
+          ],
+          "pressure": 0.9978789360206266,
+          "gcl": 1.8537384416631802e-15,
+          "work": [
+            -9.903911573215991e-08,
+            2.0183085339614115e-10
+          ],
+          "residual": 1.1880079312540645e-15,
+          "edit_energy": 0.00010029836269875858,
+          "evolution_energy": -4.036363965287393e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000001",
+          "site": "000000000000004d0000000000000002",
+          "cells": 64,
+          "min_mass": 0.005738846127307553,
+          "max_mass": 0.0275396254841608,
+          "mechanical": [
+            1.5470133167870335,
+            1.5470133167870337,
+            1.547013218245211
+          ],
+          "potential": [
+            0.4351076958768442,
+            0.43512879174019736,
+            0.43512888489335383
+          ],
+          "divergence": [
+            [
+              0.010402353389688736,
+              0.01526365703370683,
+              0.01716545273530825
+            ],
+            [
+              0.011873339727754367,
+              0.01896747987413357,
+              0.021235181828239358
+            ],
+            [
+              0.01187331142314665,
+              0.018967352036869622,
+              0.021235138426109097
+            ]
+          ],
+          "pressure": 0.9977045535163076,
+          "gcl": 2.317171285251397e-15,
+          "work": [
+            -9.878848523045184e-08,
+            2.466626979617463e-10
+          ],
+          "residual": -1.6925751154874573e-16,
+          "edit_energy": 2.109586335335978e-05,
+          "evolution_energy": -5.388666235450756e-09
+        },
+        {
+          "action": "Split",
+          "target": "0000000000000028000000000000002d",
+          "site": "000000000000004d0000000000000003",
+          "cells": 65,
+          "min_mass": 0.005738846423321786,
+          "max_mass": 0.027539616350400302,
+          "mechanical": [
+            1.547013218245211,
+            1.547013218245211,
+            1.547013120006321
+          ],
+          "potential": [
+            0.43512888489335383,
+            0.43511876161543145,
+            0.43511885535021866
+          ],
+          "divergence": [
+            [
+              0.01187331142314665,
+              0.018967352036869622,
+              0.021235138426109097
+            ],
+            [
+              0.011222020729415881,
+              0.021854660323140696,
+              0.018713667682071996
+            ],
+            [
+              0.011221960344501198,
+              0.021854611885032443,
+              0.01871355824462312
+            ]
+          ],
+          "pressure": 0.9977015879787624,
+          "gcl": 2.317170248749115e-15,
+          "work": [
+            -9.853039162607269e-08,
+            2.915018704628238e-10
+          ],
+          "residual": -1.5617377980245704e-16,
+          "edit_energy": -1.0123277922380325e-05,
+          "evolution_energy": -4.504102701918811e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000019",
+          "site": "000000000000004d0000000000000004",
+          "cells": 66,
+          "min_mass": 0.00573884671868476,
+          "max_mass": 0.027539607259912953,
+          "mechanical": [
+            1.547013120006321,
+            1.547013120006321,
+            1.5470130221856224
+          ],
+          "potential": [
+            0.43511885535021866,
+            0.43534229379677636,
+            0.4353423873649877
+          ],
+          "divergence": [
+            [
+              0.011221960344501198,
+              0.021854611885032443,
+              0.01871355824462312
+            ],
+            [
+              0.01153372425226397,
+              0.021822505115648757,
+              0.018539199698918856
+            ],
+            [
+              0.011533631577001015,
+              0.02182245717390956,
+              0.018539084956660127
+            ]
+          ],
+          "pressure": 0.9976964072642273,
+          "gcl": 1.7378769186656486e-15,
+          "work": [
+            -9.815699949836673e-08,
+            3.363025938889673e-10
+          ],
+          "residual": -1.7479066451207835e-15,
+          "edit_energy": 0.00022343844655769995,
+          "evolution_energy": -4.252487306732888e-09
+        },
+        {
+          "action": "Split",
+          "target": "0000000000000028000000000000001d",
+          "site": "000000000000004d0000000000000005",
+          "cells": 67,
+          "min_mass": 0.005738846694184664,
+          "max_mass": 0.0275395978927159,
+          "mechanical": [
+            1.5470130221856224,
+            1.5470130221856222,
+            1.5470129247892774
+          ],
+          "potential": [
+            0.4353423873649877,
+            0.43543938250541453,
+            0.4354394754546239
+          ],
+          "divergence": [
+            [
+              0.011533631577001015,
+              0.02182245717390956,
+              0.018539084956660127
+            ],
+            [
+              0.01384759593527968,
+              0.019813468987495742,
+              0.01853994297246037
+            ],
+            [
+              0.013847518628663347,
+              0.019813386046983454,
+              0.01853994789247942
+            ]
+          ],
+          "pressure": 0.9977155603883578,
+          "gcl": 2.2013102979207384e-15,
+          "work": [
+            -9.777745850818301e-08,
+            3.811126428286647e-10
+          ],
+          "residual": 1.0983342646683367e-15,
+          "edit_energy": 9.69951404266034e-05,
+          "evolution_energy": -4.4471353821684545e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000000",
+          "site": "000000000000004d0000000000000006",
+          "cells": 68,
+          "min_mass": 0.005738846675990648,
+          "max_mass": 0.02753958802437171,
+          "mechanical": [
+            1.5470129247892774,
+            1.5470129247892779,
+            1.5470128280252031
+          ],
+          "potential": [
+            0.4354394754546239,
+            0.43554802718422386,
+            0.43554812225647027
+          ],
+          "divergence": [
+            [
+              0.013847518628663347,
+              0.019813386046983454,
+              0.01853994789247942
+            ],
+            [
+              0.014256511057166585,
+              0.01977981380041729,
+              0.018861927035473357
+            ],
+            [
+              0.014256429455894806,
+              0.019779732977625863,
+              0.018862044740219533
+            ]
+          ],
+          "pressure": 0.9975543417286212,
+          "gcl": 2.3262540074259385e-15,
+          "work": [
+            -9.718990350590855e-08,
+            4.25828936883392e-10
+          ],
+          "residual": -1.838723412705827e-16,
+          "edit_energy": 0.00010855172960039239,
+          "evolution_energy": -1.6918283440858772e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000008",
+          "site": "000000000000004d0000000000000007",
+          "cells": 69,
+          "min_mass": 0.005738846655622433,
+          "max_mass": 0.027539575771917017,
+          "mechanical": [
+            1.5470128280252031,
+            1.5470128280252031,
+            1.5470127317333606
+          ],
+          "potential": [
+            0.43554812225647027,
+            0.4356430444239226,
+            0.4356431385009922
+          ],
+          "divergence": [
+            [
+              0.014256429455894806,
+              0.019779732977625863,
+              0.018862044740219533
+            ],
+            [
+              0.014332115582257707,
+              0.019885207173934924,
+              0.019227709526542736
+            ],
+            [
+              0.014332038335967578,
+              0.019885129019512372,
+              0.019227828083833613
+            ]
+          ],
+          "pressure": 0.9975622577083902,
+          "gcl": 1.6801998651207253e-15,
+          "work": [
+            -9.676240098459934e-08,
+            4.705584667861925e-10
+          ],
+          "residual": 1.8216934937348162e-17,
+          "edit_energy": 9.492216745232707e-05,
+          "evolution_energy": -2.214772920616781e-09
+        },
+        {
+          "action": "Split",
+          "target": "0000000000000028000000000000001c",
+          "site": "000000000000004d0000000000000008",
+          "cells": 70,
+          "min_mass": 0.005738845447468856,
+          "max_mass": 0.027539563963953066,
+          "mechanical": [
+            1.5470127317333606,
+            1.5470127317333608,
+            1.5470126357945881
+          ],
+          "potential": [
+            0.4356431385009922,
+            0.43596511261708326,
+            0.43596520619013224
+          ],
+          "divergence": [
+            [
+              0.014332038335967578,
+              0.019885129019512372,
+              0.019227828083833613
+            ],
+            [
+              0.013213397707094125,
+              0.02082561787193535,
+              0.018026280274208974
+            ],
+            [
+              0.0132133149353728,
+              0.02082553874859593,
+              0.01802612428562965
+            ]
+          ],
+          "pressure": 0.9975504490444447,
+          "gcl": 2.0679365977064785e-15,
+          "work": [
+            -9.645389791219355e-08,
+            5.151254584628032e-10
+          ],
+          "residual": -2.5024325321832935e-16,
+          "edit_energy": 0.0003219741160913059,
+          "evolution_energy": -2.3657237280261256e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000011",
+          "site": "000000000000004d0000000000000009",
+          "cells": 71,
+          "min_mass": 0.005738842662490943,
+          "max_mass": 0.026346083157128317,
+          "mechanical": [
+            1.5470126357945881,
+            1.5470126357945884,
+            1.5470125400833705
+          ],
+          "potential": [
+            0.43596520619013224,
+            0.4360683800533438,
+            0.43606847301559526
+          ],
+          "divergence": [
+            [
+              0.0132133149353728,
+              0.02082553874859593,
+              0.01802612428562965
+            ],
+            [
+              0.012111748550838642,
+              0.019403241681897082,
+              0.01693986029801544
+            ],
+            [
+              0.012111656000342655,
+              0.019403172165059983,
+              0.01693972951339637
+            ]
+          ],
+          "pressure": 0.997564534194552,
+          "gcl": 1.2924592832364405e-15,
+          "work": [
+            -9.627102403172513e-08,
+            5.598063584843951e-10
+          ],
+          "residual": -1.668924138904697e-16,
+          "edit_energy": 0.00010317386321179178,
+          "evolution_energy": -2.7489663878554893e-09
+        },
+        {
+          "action": "Split",
+          "target": "0000000000000028000000000000001c",
+          "site": "000000000000004d000000000000000a",
+          "cells": 72,
+          "min_mass": 0.005738839128334396,
+          "max_mass": 0.02398837375573107,
+          "mechanical": [
+            1.5470125400833705,
+            1.5470125400833705,
+            1.5470124447942926
+          ],
+          "potential": [
+            0.43606847301559526,
+            0.4361239103114184,
+            0.43612400374531357
+          ],
+          "divergence": [
+            [
+              0.012111656000342655,
+              0.019403172165059983,
+              0.01693972951339637
+            ],
+            [
+              0.011929491536587938,
+              0.01960203701572707,
+              0.017673428965426057
+            ],
+            [
+              0.011929392906130728,
+              0.019601970435305753,
+              0.017673412460871132
+            ]
+          ],
+          "pressure": 0.9975258693189306,
+          "gcl": 2.584916624010024e-15,
+          "work": [
+            -9.589357319946514e-08,
+            6.04494346168275e-10
+          ],
+          "residual": 8.917723381023188e-16,
+          "edit_energy": 5.543729582313528e-05,
+          "evolution_energy": -1.855182785170939e-09
+        },
+        {
+          "action": "Keep",
+          "target": "-",
+          "site": "-",
+          "cells": 72,
+          "min_mass": 0.005738835324703144,
+          "max_mass": 0.022483521599684326,
+          "mechanical": [
+            1.5470124447942926,
+            1.5470124447942926,
+            1.5470123495552865
+          ],
+          "potential": [
+            0.43612400374531357,
+            0.43612400374531357,
+            0.43612409714285083
+          ],
+          "divergence": [
+            [
+              0.011929392906130728,
+              0.019601970435305753,
+              0.017673412460871132
+            ],
+            [
+              0.011929392906130728,
+              0.019601970435305753,
+              0.017673412460871132
+            ],
+            [
+              0.01192929427659652,
+              0.019601903856884224,
+              0.01767339595579438
+            ]
+          ],
+          "pressure": 0.9975252479595651,
+          "gcl": 2.1971789590703066e-15,
+          "work": [
+            -9.588823522465079e-08,
+            6.492291383316463e-10
+          ],
+          "residual": 7.13836313195041e-17,
+          "edit_energy": 0.0,
+          "evolution_energy": -1.8414687552592568e-09
+        },
+        {
+          "action": "Keep",
+          "target": "-",
+          "site": "-",
+          "cells": 72,
+          "min_mass": 0.0057388315210039256,
+          "max_mass": 0.022483511256088377,
+          "mechanical": [
+            1.5470123495552865,
+            1.5470123495552865,
+            1.5470122543663523
+          ],
+          "potential": [
+            0.43612409714285083,
+            0.43612409714285083,
+            0.43612419050403306
+          ],
+          "divergence": [
+            [
+              0.01192929427659652,
+              0.019601903856884224,
+              0.01767339595579438
+            ],
+            [
+              0.01192929427659652,
+              0.019601903856884224,
+              0.01767339595579438
+            ],
+            [
+              0.011929195647985218,
+              0.01960183728046462,
+              0.017673379450196227
+            ]
+          ],
+          "pressure": 0.997524626633052,
+          "gcl": 1.8094393998557353e-15,
+          "work": [
+            -9.588289726976983e-08,
+            6.93963914865147e-10
+          ],
+          "residual": -9.35486424622405e-16,
+          "edit_energy": 0.0,
+          "evolution_energy": -1.8277520608123154e-09
+        }
+      ],
+      "counts": {
+        "Merge": 3,
+        "Split": 11,
+        "Keep": 2
+      },
+      "retirement_age_blocks": [],
+      "next_block_retirements": 0,
+      "min_pressure": 0.997524626633052,
+      "max_gcl": 2.584916624010024e-15,
+      "max_budget": 1.7479066451207835e-15,
+      "peak_divergence": {
+        "cell_ls": 0.014332115582257707,
+        "face_mean": 0.021854660323140696,
+        "face_limited": 0.021235181828239358
+      },
+      "exceedances": {
+        "cell_ls": 48,
+        "face_mean": 48,
+        "face_limited": 48
+      },
+      "sum_edit": 0.002616372890324681,
+      "sum_evolution": -6.622394044253355e-08
+    },
+    "fine": {
+      "blocks": [
+        {
+          "action": "Merge",
+          "target": "0000000000000028000000000000002b",
+          "site": "0000000000000028000000000000002b",
+          "cells": 63,
+          "min_mass": 0.004394095426235893,
+          "max_mass": 0.02754529883397687,
+          "mechanical": [
+            1.5470138134694449,
+            1.547013813469445,
+            1.5470137135254236
+          ],
+          "potential": [
+            0.4335063247345562,
+            0.4338987770680722,
+            0.43389886979214815
+          ],
+          "divergence": [
+            [
+              0.011029388485504941,
+              0.01510412040950543,
+              0.01640077766947259
+            ],
+            [
+              0.010917984172387084,
+              0.015011761149246499,
+              0.016175231341668487
+            ],
+            [
+              0.010917979236830643,
+              0.015011769189921994,
+              0.016175230831008164
+            ]
+          ],
+          "pressure": 0.9978636359779204,
+          "gcl": 1.5366534508738737e-15,
+          "work": [
+            -9.996648600897905e-08,
+            2.246353720558096e-11
+          ],
+          "residual": 9.68511377888801e-16,
+          "edit_energy": 0.00039245233351620223,
+          "evolution_energy": -7.219945530323457e-09
+        },
+        {
+          "action": "Merge",
+          "target": "00000000000000280000000000000026",
+          "site": "00000000000000280000000000000026",
+          "cells": 62,
+          "min_mass": 0.00455384083856753,
+          "max_mass": 0.027545286475550965,
+          "mechanical": [
+            1.5470137135254236,
+            1.5470137135254232,
+            1.5470136139550918
+          ],
+          "potential": [
+            0.43389886979214815,
+            0.4345338241405163,
+            0.43453391499814836
+          ],
+          "divergence": [
+            [
+              0.010917979236830643,
+              0.015011769189921994,
+              0.016175230831008164
+            ],
+            [
+              0.010711731344488218,
+              0.014800890871401637,
+              0.015822444559912538
+            ],
+            [
+              0.010711723882965188,
+              0.014800897931297918,
+              0.01582242716289219
+            ]
+          ],
+          "pressure": 0.9978097598604818,
+          "gcl": 1.4342096714153624e-15,
+          "work": [
+            -9.963766949258799e-08,
+            6.73395655507188e-11
+          ],
+          "residual": -1.3863216390728365e-15,
+          "edit_energy": 0.0006349543483676889,
+          "evolution_energy": -8.712699228752285e-09
+        },
+        {
+          "action": "Merge",
+          "target": "0000000000000028000000000000003a",
+          "site": "0000000000000028000000000000003a",
+          "cells": 61,
+          "min_mass": 0.004977341632939733,
+          "max_mass": 0.027545274142624237,
+          "mechanical": [
+            1.5470136139550918,
+            1.5470136139550918,
+            1.5470135145539412
+          ],
+          "potential": [
+            0.43453391499814836,
+            0.4350066340656152,
+            0.43500672498335213
+          ],
+          "divergence": [
+            [
+              0.010711723882965188,
+              0.014800897931297918,
+              0.01582242716289219
+            ],
+            [
+              0.012150058567491925,
+              0.01629469348045096,
+              0.019845587396101858
+            ],
+            [
+              0.01215005742638324,
+              0.01629470937710317,
+              0.019845563296900855
+            ]
+          ],
+          "pressure": 0.9978294628629808,
+          "gcl": 2.04886966195578e-15,
+          "work": [
+            -9.951332126925212e-08,
+            1.1216984076650891e-10
+          ],
+          "residual": 7.846003934864979e-16,
+          "edit_energy": 0.00047271906746682024,
+          "evolution_energy": -8.483413693749497e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000001",
+          "site": "000000000000004d0000000000000000",
+          "cells": 62,
+          "min_mass": 0.005738845410097563,
+          "max_mass": 0.027545262358585582,
+          "mechanical": [
+            1.5470135145539412,
+            1.547013514553941,
+            1.547013415624317
+          ],
+          "potential": [
+            0.43500672498335213,
+            0.4350072084170329,
+            0.4350073027132261
+          ],
+          "divergence": [
+            [
+              0.01215005742638324,
+              0.01629470937710317,
+              0.019845563296900855
+            ],
+            [
+              0.010289718711828669,
+              0.015163066001587368,
+              0.01688984131551067
+            ],
+            [
+              0.010289695051614606,
+              0.015162925157754099,
+              0.016889816470159885
+            ]
+          ],
+          "pressure": 0.9978487880897926,
+          "gcl": 1.8537392643726755e-15,
+          "work": [
+            -9.908663711954961e-08,
+            1.57013560739931e-10
+          ],
+          "residual": -4.895287062577174e-16,
+          "edit_energy": 4.834336805314976e-07,
+          "evolution_energy": -4.633430861211707e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000021",
+          "site": "000000000000004d0000000000000001",
+          "cells": 63,
+          "min_mass": 0.005738845770035562,
+          "max_mass": 0.0275396319205714,
+          "mechanical": [
+            1.547013415624317,
+            1.5470134156243172,
+            1.5470133167870332
+          ],
+          "potential": [
+            0.4350073027132261,
+            0.4351076010759245,
+            0.4351076958768443
+          ],
+          "divergence": [
+            [
+              0.010289695051614606,
+              0.015162925157754099,
+              0.016889816470159885
+            ],
+            [
+              0.010402380410980728,
+              0.015263668196256262,
+              0.01716548553696061
+            ],
+            [
+              0.010402353389688755,
+              0.015263657033706773,
+              0.0171654527353079
+            ]
+          ],
+          "pressure": 0.9978789360206266,
+          "gcl": 1.8537384347574662e-15,
+          "work": [
+            -9.903911573204146e-08,
+            2.018308533953616e-10
+          ],
+          "residual": 9.658456536054948e-16,
+          "edit_energy": 0.00010029836269864756,
+          "evolution_energy": -4.0363641318208465e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000001",
+          "site": "000000000000004d0000000000000002",
+          "cells": 64,
+          "min_mass": 0.005738846127307553,
+          "max_mass": 0.0275396254841608,
+          "mechanical": [
+            1.5470133167870332,
+            1.5470133167870335,
+            1.5470132182452112
+          ],
+          "potential": [
+            0.4351076958768443,
+            0.43512879174019736,
+            0.4351288848933538
+          ],
+          "divergence": [
+            [
+              0.010402353389688755,
+              0.015263657033706773,
+              0.0171654527353079
+            ],
+            [
+              0.011873339727754362,
+              0.01896747987413357,
+              0.02123518182823922
+            ],
+            [
+              0.01187331142314666,
+              0.018967352036869622,
+              0.021235138426109038
+            ]
+          ],
+          "pressure": 0.9977045535163076,
+          "gcl": 2.6647465410705545e-15,
+          "work": [
+            -9.878848523033336e-08,
+            2.4666269796079345e-10
+          ],
+          "residual": 2.7471417242818656e-16,
+          "edit_energy": 2.1095863353304267e-05,
+          "evolution_energy": -5.388665846872698e-09
+        },
+        {
+          "action": "Split",
+          "target": "0000000000000028000000000000002d",
+          "site": "000000000000004d0000000000000003",
+          "cells": 65,
+          "min_mass": 0.005738846423321786,
+          "max_mass": 0.027539616350400302,
+          "mechanical": [
+            1.5470132182452112,
+            1.5470132182452114,
+            1.5470131200063206
+          ],
+          "potential": [
+            0.4351288848933538,
+            0.4351187616154313,
+            0.43511885535021877
+          ],
+          "divergence": [
+            [
+              0.01187331142314666,
+              0.018967352036869622,
+              0.021235138426109038
+            ],
+            [
+              0.01122202072941595,
+              0.02185466032314087,
+              0.018713667682072055
+            ],
+            [
+              0.011221960344501198,
+              0.021854611885032443,
+              0.01871355824462312
+            ]
+          ],
+          "pressure": 0.9977015879787624,
+          "gcl": 2.2013117332040922e-15,
+          "work": [
+            -9.853039162595437e-08,
+            2.9150187046169653e-10
+          ],
+          "residual": -1.0444693921253233e-15,
+          "edit_energy": -1.0123277922269303e-05,
+          "evolution_energy": -4.504103312541474e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000019",
+          "site": "000000000000004d0000000000000004",
+          "cells": 66,
+          "min_mass": 0.00573884671868476,
+          "max_mass": 0.027539607259912953,
+          "mechanical": [
+            1.5470131200063206,
+            1.5470131200063206,
+            1.547013022185622
+          ],
+          "potential": [
+            0.43511885535021877,
+            0.43534229379677636,
+            0.4353423873649878
+          ],
+          "divergence": [
+            [
+              0.011221960344501198,
+              0.021854611885032443,
+              0.01871355824462312
+            ],
+            [
+              0.01153372425226397,
+              0.021822505115648726,
+              0.01853919969891862
+            ],
+            [
+              0.01153363157700105,
+              0.0218224571739098,
+              0.018539084956660484
+            ]
+          ],
+          "pressure": 0.9976964072642273,
+          "gcl": 2.201310798632048e-15,
+          "work": [
+            -9.815699949824714e-08,
+            3.363025938876662e-10
+          ],
+          "residual": -1.7480249344816192e-15,
+          "edit_energy": 0.00022343844655758893,
+          "evolution_energy": -4.252487195710586e-09
+        },
+        {
+          "action": "Split",
+          "target": "0000000000000028000000000000001d",
+          "site": "000000000000004d0000000000000005",
+          "cells": 67,
+          "min_mass": 0.005738846694184664,
+          "max_mass": 0.0275395978927159,
+          "mechanical": [
+            1.547013022185622,
+            1.5470130221856222,
+            1.5470129247892774
+          ],
+          "potential": [
+            0.4353423873649878,
+            0.43543938250541464,
+            0.4354394754546238
+          ],
+          "divergence": [
+            [
+              0.01153363157700105,
+              0.0218224571739098,
+              0.018539084956660484
+            ],
+            [
+              0.013847595935279752,
+              0.01981346898749571,
+              0.01853994297246021
+            ],
+            [
+              0.013847518628663343,
+              0.019813386046983582,
+              0.01853994789247906
+            ]
+          ],
+          "pressure": 0.9977155603883578,
+          "gcl": 1.6220177143863838e-15,
+          "work": [
+            -9.77774585080644e-08,
+            3.8111264282719e-10
+          ],
+          "residual": 1.0982171282421785e-15,
+          "edit_energy": 9.699514042704749e-05,
+          "evolution_energy": -4.4471356042130594e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000000",
+          "site": "000000000000004d0000000000000006",
+          "cells": 68,
+          "min_mass": 0.005738846675990647,
+          "max_mass": 0.02753958802437171,
+          "mechanical": [
+            1.5470129247892774,
+            1.5470129247892779,
+            1.5470128280252031
+          ],
+          "potential": [
+            0.4354394754546238,
+            0.435548027184224,
+            0.4355481222564705
+          ],
+          "divergence": [
+            [
+              0.013847518628663343,
+              0.019813386046983582,
+              0.01853994789247906
+            ],
+            [
+              0.014256511057166585,
+              0.01977981380041742,
+              0.018861927035473357
+            ],
+            [
+              0.014256429455894816,
+              0.019779732977625992,
+              0.01886204474021957
+            ]
+          ],
+          "pressure": 0.9975543417286208,
+          "gcl": 2.4554896236235376e-15,
+          "work": [
+            -9.718990350579126e-08,
+            4.258289368817337e-10
+          ],
+          "residual": -1.839879705736648e-16,
+          "edit_energy": 0.00010855172960061443,
+          "evolution_energy": -1.6918282330635748e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000008",
+          "site": "000000000000004d0000000000000007",
+          "cells": 69,
+          "min_mass": 0.005738846655622432,
+          "max_mass": 0.027539575771917017,
+          "mechanical": [
+            1.5470128280252031,
+            1.5470128280252027,
+            1.5470127317333606
+          ],
+          "potential": [
+            0.4355481222564705,
+            0.4356430444239226,
+            0.43564313850099234
+          ],
+          "divergence": [
+            [
+              0.014256429455894816,
+              0.019779732977625992,
+              0.01886204474021957
+            ],
+            [
+              0.014332115582257707,
+              0.019885207173934924,
+              0.019227709526542854
+            ],
+            [
+              0.014332038335967547,
+              0.019885129019512372,
+              0.019227828083833613
+            ]
+          ],
+          "pressure": 0.9975622577083898,
+          "gcl": 1.9386921674697164e-15,
+          "work": [
+            -9.676240098448192e-08,
+            4.705584667843576e-10
+          ],
+          "residual": 4.621905597384914e-16,
+          "edit_energy": 9.492216745166093e-05,
+          "evolution_energy": -2.2147723099941174e-09
+        },
+        {
+          "action": "Split",
+          "target": "0000000000000028000000000000001c",
+          "site": "000000000000004d0000000000000008",
+          "cells": 70,
+          "min_mass": 0.005738845447468855,
+          "max_mass": 0.027539563963953066,
+          "mechanical": [
+            1.5470127317333606,
+            1.5470127317333608,
+            1.5470126357945884
+          ],
+          "potential": [
+            0.43564313850099234,
+            0.43596511261708315,
+            0.43596520619013224
+          ],
+          "divergence": [
+            [
+              0.014332038335967547,
+              0.019885129019512372,
+              0.019227828083833613
+            ],
+            [
+              0.013213397707094125,
+              0.020825617871935515,
+              0.01802628027420904
+            ],
+            [
+              0.01321331493537284,
+              0.020825538748595964,
+              0.018026124285629525
+            ]
+          ],
+          "pressure": 0.9975504490444442,
+          "gcl": 2.3264292707849998e-15,
+          "work": [
+            -9.645389791207671e-08,
+            5.151254584607944e-10
+          ],
+          "residual": -2.831347709234235e-17,
+          "edit_energy": 0.00032197411609102833,
+          "evolution_energy": -2.3657233949592182e-09
+        },
+        {
+          "action": "Split",
+          "target": "00000000000000280000000000000011",
+          "site": "000000000000004d0000000000000009",
+          "cells": 71,
+          "min_mass": 0.005738842662490942,
+          "max_mass": 0.02634608315712832,
+          "mechanical": [
+            1.5470126357945884,
+            1.5470126357945881,
+            1.5470125400833705
+          ],
+          "potential": [
+            0.43596520619013224,
+            0.4360683800533438,
+            0.43606847301559526
+          ],
+          "divergence": [
+            [
+              0.01321331493537284,
+              0.020825538748595964,
+              0.018026124285629525
+            ],
+            [
+              0.012111748550838668,
+              0.01940324168189702,
+              0.016939860298015214
+            ],
+            [
+              0.012111656000342665,
+              0.019403172165060274,
+              0.016939729513396406
+            ]
+          ],
+          "pressure": 0.9975645341945516,
+          "gcl": 1.2924598516107093e-15,
+          "work": [
+            -9.627102403160532e-08,
+            5.598063584822097e-10
+          ],
+          "residual": 5.50345742232627e-17,
+          "edit_energy": 0.0001031738632113477,
+          "evolution_energy": -2.7489661658108844e-09
+        },
+        {
+          "action": "Split",
+          "target": "0000000000000028000000000000001c",
+          "site": "000000000000004d000000000000000a",
+          "cells": 72,
+          "min_mass": 0.005738839128334395,
+          "max_mass": 0.023988373755731072,
+          "mechanical": [
+            1.5470125400833705,
+            1.5470125400833703,
+            1.5470124447942926
+          ],
+          "potential": [
+            0.43606847301559526,
+            0.4361239103114184,
+            0.4361240037453135
+          ],
+          "divergence": [
+            [
+              0.012111656000342665,
+              0.019403172165060274,
+              0.016939729513396406
+            ],
+            [
+              0.011929491536587903,
+              0.01960203701572707,
+              0.017673428965426133
+            ],
+            [
+              0.011929392906130688,
+              0.01960197043530562,
+              0.017673412460871132
+            ]
+          ],
+          "pressure": 0.9975258693189306,
+          "gcl": 2.3264249685423084e-15,
+          "work": [
+            -9.589357319934458e-08,
+            6.044943461659135e-10
+          ],
+          "residual": 1.1136987479134055e-15,
+          "edit_energy": 5.5437295822913235e-05,
+          "evolution_energy": -1.8551826186374853e-09
+        },
+        {
+          "action": "Keep",
+          "target": "-",
+          "site": "-",
+          "cells": 72,
+          "min_mass": 0.005738835324703143,
+          "max_mass": 0.022483521599684326,
+          "mechanical": [
+            1.5470124447942926,
+            1.5470124447942926,
+            1.5470123495552863
+          ],
+          "potential": [
+            0.4361240037453135,
+            0.4361240037453135,
+            0.43612409714285066
+          ],
+          "divergence": [
+            [
+              0.011929392906130688,
+              0.01960197043530562,
+              0.017673412460871132
+            ],
+            [
+              0.011929392906130688,
+              0.01960197043530562,
+              0.017673412460871132
+            ],
+            [
+              0.011929294276596518,
+              0.019601903856884418,
+              0.017673395955794147
+            ]
+          ],
+          "pressure": 0.997525247959565,
+          "gcl": 2.5849164546097277e-15,
+          "work": [
+            -9.588823522453025e-08,
+            6.492291383291088e-10
+          ],
+          "residual": -1.5077897950190676e-16,
+          "edit_energy": 0.0,
+          "evolution_energy": -1.8414690883261642e-09
+        },
+        {
+          "action": "Keep",
+          "target": "-",
+          "site": "-",
+          "cells": 72,
+          "min_mass": 0.005738831521003925,
+          "max_mass": 0.022483511256088377,
+          "mechanical": [
+            1.5470123495552863,
+            1.5470123495552863,
+            1.5470122543663525
+          ],
+          "potential": [
+            0.43612409714285066,
+            0.43612409714285066,
+            0.436124190504033
+          ],
+          "divergence": [
+            [
+              0.011929294276596518,
+              0.019601903856884418,
+              0.017673395955794147
+            ],
+            [
+              0.011929294276596518,
+              0.019601903856884418,
+              0.017673395955794147
+            ],
+            [
+              0.011929195647985242,
+              0.01960183728046478,
+              0.01767337945019646
+            ]
+          ],
+          "pressure": 0.9975246266330517,
+          "gcl": 2.197176421814178e-15,
+          "work": [
+            -9.58828972696493e-08,
+            6.939639148624338e-10
+          ],
+          "residual": -4.91515031657952e-16,
+          "edit_energy": 0.0,
+          "evolution_energy": -1.8277515057008031e-09
+        }
+      ],
+      "counts": {
+        "Merge": 3,
+        "Split": 11,
+        "Keep": 2
+      },
+      "retirement_age_blocks": [],
+      "next_block_retirements": 0,
+      "min_pressure": 0.9975246266330517,
+      "max_gcl": 2.6647465410705545e-15,
+      "max_budget": 1.7480249344816192e-15,
+      "peak_divergence": {
+        "cell_ls": 0.014332115582257707,
+        "face_mean": 0.02185466032314087,
+        "face_limited": 0.02123518182823922
+      },
+      "exceedances": {
+        "cell_ls": 48,
+        "face_mean": 48,
+        "face_limited": 48
+      },
+      "sum_edit": 0.0026163728903231265,
+      "sum_evolution": -6.622393872168786e-08
+    }
+  },
+  "pending_coverage": {
+    "pilot-mpi": true,
+    "prefix": false,
+    "direct": true,
+    "restart": true
+  }
+}

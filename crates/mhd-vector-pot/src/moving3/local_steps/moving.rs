@@ -7,7 +7,7 @@ mod coupling;
 mod opening;
 mod owned;
 pub use adaptive::AdaptiveSteps3;
-pub use coupling::{MovingAdvance3, MovingKdk3, MovingKick3};
+pub use coupling::{MovingAdvance3, MovingKdk3, MovingKick3, OwnerTick3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 pub(super) use owned::CellMap;
 use owned::Parent;

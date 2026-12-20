@@ -5,6 +5,8 @@ mod blocks;
 pub(super) use blocks::run_blocks;
 #[path = "contacts/flow.rs"]
 mod flow;
+#[path = "contacts/induction.rs"]
+pub(super) mod induction;
 #[path = "contacts/live.rs"]
 mod live;
 #[path = "contacts/smooth.rs"]

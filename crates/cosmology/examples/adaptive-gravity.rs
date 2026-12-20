@@ -105,6 +105,13 @@ fn execute(mode: &str, retain: bool) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [mode, motion, clocks, force, threads] = args.as_slice() {
+        if mode == "induction" {
+            return moving_mesh::parallel::with_threads(threads.parse()?, || {
+                contacts::induction::run(motion, clocks, force)
+            })?;
+        }
+    }
     if let [case, mode, threads] = args.as_slice() {
         if case == "contact" {
             return moving_mesh::parallel::with_threads(threads.parse()?, || contacts::run(mode))?;

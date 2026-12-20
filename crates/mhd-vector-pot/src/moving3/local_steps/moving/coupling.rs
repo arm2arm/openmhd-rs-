@@ -26,6 +26,16 @@ pub struct MovingKdk3<E = MovingEvent3> {
     pub closing: MovingKick3,
 }
 
+/// Per-rank work of an accepted tick in an owner-partitioned gravity window.
+/// Commits count actual ledger writes. Pending counts precede any migration.
+#[derive(Clone, Debug, PartialEq)]
+pub struct OwnerTick3 {
+    pub tick: MovingEvent3,
+    pub local_commits: usize,
+    pub local_pending: usize,
+    pub migration: Option<Migration3>,
+}
+
 fn kick(sim: &mut PeriodicMhd3, acceleration: &[Vec3], duration: f64) -> Result<MovingKick3> {
     let before = sim.state.clone();
     sim.kick_instantaneous(acceleration, duration, None)?;
@@ -142,6 +152,53 @@ impl MovingSteps3 {
         self.advance_kdk_on(dt, force, None, Self::advance)
     }
 
+    /// Equal-clock reference for plane subcycling. Select the plane velocities
+    /// once, after the opening kick, over the whole force interval. Require
+    /// exactly 2^depth synchronized gas steps on that path. The usual CFL,
+    /// per-owner and geometry checks still apply. Stage callback side effects
+    /// privately until both kicks and all gas steps have succeeded.
+    pub fn advance_kdk_on_plane_path(
+        &mut self,
+        width: f64,
+        depth: u8,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3> {
+        self.check_window(width)?;
+        if !matches!(self.motion, MeshMotion3::Planes(_)) || depth > MAX_BIN {
+            return Err("expected plane motion and a supported gas depth".into());
+        }
+        let n = 1u32 << depth;
+        let start = self.synchronized().time;
+        let dt = Self::dyadic_duration(start, width, n)?;
+        if dt > self.cap || self.cell_caps.iter().any(|&cap| dt > cap) {
+            return Err("plane reference exceeds a gas ceiling".into());
+        }
+        let mut i = 0;
+        self.advance_kdk_on(width, force, None, |inner| {
+            let mut opening = 0;
+            if i == 0 {
+                let trial = inner.synchronized().motion_trial(inner.motion, width)?;
+                opening = trial.staged.riemann_solves;
+                inner.parent = trial.into();
+                inner.motion = MeshMotion3::Prescribed;
+                inner.cap = dt;
+            }
+            let mut tick = inner.advance()?;
+            i += 1;
+            if !tick.event.synchronized
+                || tick.event.rejected_trials != 0
+                || tick.event.committed_cells != inner.cell_caps.len()
+                || tick.event.time != start + f64::from(i) * dt
+                || (i == n) != inner.is_finished()
+            {
+                return Err("plane reference left the requested gas clock".into());
+            }
+            tick.restaging_solves += opening;
+            tick.event.riemann_solves += opening;
+            Ok(tick)
+        })
+    }
+
     /// Capture the actual corrected transfers, keyed by periodic image.
     /// Only accepted posts count, including those deferred to a slower cell.
     /// A rejected hydro step or closing force discards the entire record.
@@ -213,6 +270,62 @@ impl MovingSteps3 {
         })
     }
 
+    /// Partition the mixed-clock gas ledger and route face histories to
+    /// incident owners. With migration enabled, switch to dyadic work
+    /// weights at the midpoint of each mixed window. All ranks
+    /// still supply the same synchronized parent and endpoint forces.
+    /// Keep external particle updates private until this call succeeds.
+    pub fn advance_kdk_with_owners<L: parallel::layout::Layout>(
+        &mut self,
+        dt: f64,
+        layout: &L,
+        migrate: bool,
+        mut force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3<OwnerTick3>> {
+        self.advance_kdk_block_with_owners(dt, 0, layout, migrate, |s, _| force(s))?
+            .pop()
+            .ok_or_else(|| "empty owner gravity window".into())
+    }
+
+    /// Keep a full dyadic force block private across successive changes of
+    /// gas ownership. Each interior boundary is evaluated only once, on
+    /// the actual synchronized gas. A failure discards every subinterval.
+    pub fn advance_kdk_block_with_owners<L: parallel::layout::Layout>(
+        &mut self,
+        width: f64,
+        depth: u8,
+        layout: &L,
+        migrate: bool,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+    ) -> Result<Vec<MovingKdk3<OwnerTick3>>> {
+        let start = self.checkpoint_bytes(&width.to_le_bytes())?;
+        layout.agree(&mhd_io::digest(&[&start, &[depth, u8::from(migrate)]]))?;
+        self.kdk_block_evolve(width, depth, force, Some(layout), |inner| {
+            let mut distributed = inner.distribute_routed(layout, None)?;
+            let mut events = Vec::new();
+            while !distributed.is_finished() {
+                let tick = distributed.advance()?;
+                let local_commits = distributed.local_commits();
+                let local_pending = distributed.local_pending_cells();
+                let migration = if migrate
+                    && tick.event.tick * 2 == tick.event.ticks
+                    && !tick.event.synchronized
+                {
+                    Some(distributed.rebalance()?)
+                } else {
+                    None
+                };
+                events.push(OwnerTick3 {
+                    tick,
+                    local_commits,
+                    local_pending,
+                    migration,
+                });
+            }
+            Ok((distributed.into_synchronized()?, events))
+        })
+    }
+
     /// One force evaluation per dyadic boundary. The callback returns
     /// effective accelerations for a half finest interval, depending on
     /// mass and position only. The two half kicks at an interior boundary
@@ -242,20 +355,8 @@ impl MovingSteps3 {
         })
     }
 
-    fn kdk_block<E>(
-        &mut self,
-        width: f64,
-        depth: u8,
-        mut force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
-        mut advance: impl FnMut(&mut Self) -> Result<E>,
-    ) -> Result<Vec<MovingKdk3<E>>> {
-        self.check_window(width)?;
-        if depth > 16 {
-            return Err("gravity block depth above sixteen".into());
-        }
-        let n = 1u32 << depth;
+    fn dyadic_duration(start: f64, width: f64, n: u32) -> Result<f64> {
         let dt = width / f64::from(n);
-        let start = self.synchronized().time;
         // A rounded-away substep or a drifting block endpoint would attach
         // a pair impulse to the wrong gas epoch. Check before any callbacks.
         let mut time = start;
@@ -267,12 +368,44 @@ impl MovingSteps3 {
             }
             time = end;
         }
+        if time != start + width {
+            return Err("unrepresentable dyadic endpoint".into());
+        }
+        Ok(dt)
+    }
+
+    fn kdk_block<E>(
+        &mut self,
+        width: f64,
+        depth: u8,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+        mut advance: impl FnMut(&mut Self) -> Result<E>,
+    ) -> Result<Vec<MovingKdk3<E>>> {
+        self.kdk_block_evolve(width, depth, force, None, |inner| {
+            inner.integrate_ticks(&mut advance)
+        })
+    }
+
+    fn kdk_block_evolve<E>(
+        &mut self,
+        width: f64,
+        depth: u8,
+        mut force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+        layout: Option<&dyn parallel::layout::Exchange>,
+        mut evolve: impl FnMut(Self) -> Result<(PeriodicMhd3, Vec<E>)>,
+    ) -> Result<Vec<MovingKdk3<E>>> {
+        self.check_window(width)?;
+        if depth > 16 {
+            return Err("gravity block depth above sixteen".into());
+        }
+        let n = 1u32 << depth;
+        let dt = Self::dyadic_duration(self.synchronized().time, width, n)?;
         let mut staged = None;
         let mut cached = None;
         let mut reports = Vec::with_capacity(n as usize);
         for i in 0..n {
             let from = staged.as_ref().unwrap_or_else(|| self.synchronized());
-            let (next, report) = self.kdk_candidate(
+            let (next, report) = self.kdk_evolve(
                 from,
                 dt,
                 |s, opening| {
@@ -291,8 +424,8 @@ impl MovingSteps3 {
                     }
                     Ok(field)
                 },
-                None,
-                &mut advance,
+                layout,
+                &mut evolve,
             )?;
             staged = Some(next);
             reports.push(report);
@@ -309,24 +442,35 @@ impl MovingSteps3 {
         advance: impl FnMut(&mut Self) -> Result<E>,
     ) -> Result<MovingKdk3<E>> {
         self.check_window(dt)?;
-        let (sim, report) = self.kdk_candidate(
+        let (sim, report) = self.kdk_evolve(
             self.synchronized(),
             dt,
             |sim, _| force(sim),
             layout,
-            advance,
+            |inner| inner.integrate_ticks(advance),
         )?;
         self.parent = sim.into();
         Ok(report)
     }
 
-    fn kdk_candidate<E>(
+    fn integrate_ticks<E>(
+        mut self,
+        mut advance: impl FnMut(&mut Self) -> Result<E>,
+    ) -> Result<(PeriodicMhd3, Vec<E>)> {
+        let mut events = Vec::new();
+        while !self.is_finished() {
+            events.push(advance(&mut self)?);
+        }
+        Ok((self.into_synchronized()?, events))
+    }
+
+    fn kdk_evolve<E>(
         &self,
         start: &PeriodicMhd3,
         dt: f64,
         mut force: impl FnMut(&PeriodicMhd3, bool) -> Result<Vec<Vec3>>,
         layout: Option<&dyn parallel::layout::Exchange>,
-        mut advance: impl FnMut(&mut Self) -> Result<E>,
+        evolve: impl FnOnce(Self) -> Result<(PeriodicMhd3, Vec<E>)>,
     ) -> Result<(PeriodicMhd3, MovingKdk3<E>)> {
         let mut evaluate = |sim: &PeriodicMhd3, opening: bool| -> Result<Vec<Vec3>> {
             let result = force(sim, opening);
@@ -347,13 +491,12 @@ impl MovingSteps3 {
         let end = sim.time + dt;
         let g = evaluate(&sim, true)?;
         let opening = kick(&mut sim, &g, 0.5 * dt)?;
-        let mut inner = Self::new(sim, self.motion, end, self.cap, self.budget)?
+        let inner = Self::new(sim, self.motion, end, self.cap, self.budget)?
             .with_cell_step_caps(self.cell_caps.clone())?;
-        let mut events = Vec::new();
-        while !inner.is_finished() {
-            events.push(advance(&mut inner)?);
+        let (mut sim, events) = evolve(inner)?;
+        if sim.time != end {
+            return Err("gravity window missed the closing epoch".into());
         }
-        let mut sim = inner.into_synchronized()?;
         let g = evaluate(&sim, false)?;
         let closing = kick(&mut sim, &g, 0.5 * dt)?;
         if let Some(l) = layout {
