@@ -118,7 +118,14 @@ impl Smooth {
         self.initialize(h, false)
     }
 
-    pub(super) fn induction(motion: &str, fast: bool) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
+    pub(super) fn induction(
+        side: usize,
+        motion: &str,
+        fast: bool,
+    ) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
+        if !matches!(side, 8 | 16 | 32) {
+            return Err("unregistered induction resolution".into());
+        }
         let mut case = Self::parse("crossb-fluid-spectral-g8p16-sub1")?;
         match motion {
             "fixed" => {
@@ -129,6 +136,9 @@ impl Smooth {
             "fluid" => {}
             _ => return Err("expected fixed, advect or fluid".into()),
         }
+        // Change only the gas resolution. Preserve the 8³ particle sample,
+        // 16³ force grid, physical interval and plane update cadence.
+        case.gas_side = side;
         case.initialize(H / 2., fast)
     }
 
