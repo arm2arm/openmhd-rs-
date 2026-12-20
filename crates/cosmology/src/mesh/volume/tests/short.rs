@@ -153,6 +153,24 @@ fn one_cell_keeps_the_finite_gas_diagonal() {
     let zero = -1. / 0.01 + FRAC_2_SQRT_PI / (3. / 16.) + libm::erfc(4.) / 0.75;
     check(v.energy(), off + 0.5 * G * zero / 24.);
     check(v.gas_potential[0], 2. * v.energy());
+    let seam = [point(0, 0.5, [0.; 3]), point(1, 0.25, [2.; 3])];
+    let both = map.direct_short(&g, &[1.], &seam, G, 0, 26).unwrap();
+    check(both.interactions.particle_pairs, 0.125 * G * zero);
+    assert_eq!(both.interactions.from_particles.particles, [[0.; 3]; 2]);
+    let single = map.direct_short(&g, &[1.], &seam[..1], G, 0, 25).unwrap();
+    assert_eq!(single.interactions.particle_pairs, 0.);
+    assert_eq!(single.interactions.from_particles.particles, [[0.; 3]]);
+    // Finite inputs can still overflow the gas binding or a pair force.
+    assert_eq!(
+        map.direct_short(&g, &[1e155], &[], G, 0, 24),
+        Err(Error::Nonrepresentable("short binding"))
+    );
+    let heavy = [point(0, 1e153, [0.; 3]), point(1, 1e153, [0.01, 0., 0.])];
+    assert_eq!(
+        map.direct_short(&g, &[1.], &heavy, G, 0, 26),
+        Err(Error::Nonrepresentable("short acceleration"))
+    );
+    assert_eq!(map.direct_short(&g, &[1.], &[], G, 0, 24).unwrap(), v);
 }
 
 #[test]
