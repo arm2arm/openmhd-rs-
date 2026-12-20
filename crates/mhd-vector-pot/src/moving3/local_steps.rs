@@ -1044,9 +1044,8 @@ impl Hierarchy {
             } else {
                 None
             };
-            let result = work.compute(|| {
-                path.drift(Arc::new(prepared?), dt, incident, distributed.as_ref())
-            });
+            let result = work
+                .compute(|| path.drift(Arc::new(prepared?), dt, incident, distributed.as_ref()));
             if owned_metric || clipped {
                 // All owners must reach the same predictor or roll back.
                 agree(result.is_ok())?;
