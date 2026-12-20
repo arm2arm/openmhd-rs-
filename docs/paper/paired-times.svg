@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" role="img">
+  <title>Advance time changes in six rounds on each MPI layout</title>
+  <desc>Each mark shows 100 times the second advance time divided by the first, minus 100. Only the tighter search consistently reduces time on both layouts. The upper panels span −10 to +15 percent and the lower panels −55 to −40 percent.</desc>
+  <rect width="1100" height="800" fill="white" />
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="32" y="38" fill="#102d46" font-size="26" text-anchor="start" font-weight="bold">Change in advance time within a round</text>
+    <text x="32" y="70" fill="#43586b" font-size="17" text-anchor="start" font-weight="normal">Negative values indicate a shorter advance. Each marker represents one comparison.</text>
+    <circle cx="756" cy="30.000" r="6" fill="#006998" />
+    <text x="772" y="36" fill="#102d46" font-size="18" text-anchor="start" font-weight="bold">4 MPI × 2</text>
+    <path d="M938 22.000l7 8-7 8-7-8z" fill="#b44114" />
+    <text x="954" y="36" fill="#102d46" font-size="18" text-anchor="start" font-weight="bold">8 MPI × 1</text>
+    <text x="52" y="118" fill="#102d46" font-size="22" text-anchor="start" font-weight="bold">Owner-limited slopes</text>
+    <text x="508" y="118" fill="#43586b" font-size="20" text-anchor="end" font-weight="normal">S → M</text>
+    <text x="52" y="147" fill="#43586b" font-size="17" text-anchor="start" font-weight="normal">Median change</text>
+    <line x1="106" x2="508" y1="365.000" y2="365.000" stroke="#ccd8e1" />
+    <text x="93" y="371" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−10%</text>
+    <line x1="106" x2="508" y1="325.800" y2="325.800" stroke="#ccd8e1" />
+    <text x="93" y="332" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−5%</text>
+    <line x1="106" x2="508" y1="286.600" y2="286.600" stroke="#526778" />
+    <text x="93" y="293" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">0%</text>
+    <line x1="106" x2="508" y1="247.400" y2="247.400" stroke="#ccd8e1" />
+    <text x="93" y="253" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">5%</text>
+    <line x1="106" x2="508" y1="208.200" y2="208.200" stroke="#ccd8e1" />
+    <text x="93" y="214" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">10%</text>
+    <line x1="106" x2="508" y1="169.000" y2="169.000" stroke="#ccd8e1" />
+    <text x="93" y="175" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">15%</text>
+    <circle cx="232" cy="141.000" r="6" fill="#006998" />
+    <text x="247" y="147" fill="#006998" font-size="18" text-anchor="start" font-weight="bold">−1.9%</text>
+    <circle cx="129" cy="296.722" r="6" fill="#006998" />
+    <text x="137" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">1</text>
+    <circle cx="197" cy="288.813" r="6" fill="#006998" />
+    <text x="205" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">2</text>
+    <circle cx="265" cy="304.607" r="6" fill="#006998" />
+    <text x="273" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">3</text>
+    <circle cx="333" cy="305.847" r="6" fill="#006998" />
+    <text x="341" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">4</text>
+    <circle cx="401" cy="298.775" r="6" fill="#006998" />
+    <text x="409" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">5</text>
+    <circle cx="469" cy="307.795" r="6" fill="#006998" />
+    <text x="477" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">6</text>
+    <path d="M389 133.000l7 8-7 8-7-8z" fill="#b44114" />
+    <text x="404" y="147" fill="#b44114" font-size="18" text-anchor="start" font-weight="bold">+2.1%</text>
+    <path d="M145 205.601l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M213 250.244l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M281 267.628l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M349 295.832l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M417 297.402l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M485 256.868l7 8-7 8-7-8z" fill="#b44114" />
+    <text x="307" y="417" fill="#102d46" font-size="16" text-anchor="middle" font-weight="normal">Round</text>
+    <text x="586" y="118" fill="#102d46" font-size="22" text-anchor="start" font-weight="bold">Trajectory halo</text>
+    <text x="1042" y="118" fill="#43586b" font-size="20" text-anchor="end" font-weight="normal">T → H</text>
+    <text x="586" y="147" fill="#43586b" font-size="17" text-anchor="start" font-weight="normal">Median change</text>
+    <line x1="640" x2="1042" y1="365.000" y2="365.000" stroke="#ccd8e1" />
+    <text x="627" y="371" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−10%</text>
+    <line x1="640" x2="1042" y1="325.800" y2="325.800" stroke="#ccd8e1" />
+    <text x="627" y="332" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−5%</text>
+    <line x1="640" x2="1042" y1="286.600" y2="286.600" stroke="#526778" />
+    <text x="627" y="293" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">0%</text>
+    <line x1="640" x2="1042" y1="247.400" y2="247.400" stroke="#ccd8e1" />
+    <text x="627" y="253" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">5%</text>
+    <line x1="640" x2="1042" y1="208.200" y2="208.200" stroke="#ccd8e1" />
+    <text x="627" y="214" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">10%</text>
+    <line x1="640" x2="1042" y1="169.000" y2="169.000" stroke="#ccd8e1" />
+    <text x="627" y="175" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">15%</text>
+    <circle cx="766" cy="141.000" r="6" fill="#006998" />
+    <text x="781" y="147" fill="#006998" font-size="18" text-anchor="start" font-weight="bold">−1.0%</text>
+    <circle cx="663" cy="288.832" r="6" fill="#006998" />
+    <text x="671" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">1</text>
+    <circle cx="731" cy="261.097" r="6" fill="#006998" />
+    <text x="739" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">2</text>
+    <circle cx="799" cy="305.300" r="6" fill="#006998" />
+    <text x="807" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">3</text>
+    <circle cx="867" cy="330.770" r="6" fill="#006998" />
+    <text x="875" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">4</text>
+    <circle cx="935" cy="271.401" r="6" fill="#006998" />
+    <text x="943" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">5</text>
+    <circle cx="1003" cy="299.595" r="6" fill="#006998" />
+    <text x="1011" y="391" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">6</text>
+    <path d="M923 133.000l7 8-7 8-7-8z" fill="#b44114" />
+    <text x="938" y="147" fill="#b44114" font-size="18" text-anchor="start" font-weight="bold">+0.9%</text>
+    <path d="M679 292.939l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M747 192.304l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M815 299.421l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M883 291.383l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M951 251.045l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M1019 223.349l7 8-7 8-7-8z" fill="#b44114" />
+    <text x="841" y="417" fill="#102d46" font-size="16" text-anchor="middle" font-weight="normal">Round</text>
+    <text x="52" y="448" fill="#102d46" font-size="22" text-anchor="start" font-weight="bold">Tighter search</text>
+    <text x="508" y="448" fill="#43586b" font-size="20" text-anchor="end" font-weight="normal">M → T</text>
+    <text x="52" y="477" fill="#43586b" font-size="17" text-anchor="start" font-weight="normal">Median change</text>
+    <line x1="106" x2="508" y1="695.000" y2="695.000" stroke="#ccd8e1" />
+    <text x="93" y="701" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−55%</text>
+    <line x1="106" x2="508" y1="629.667" y2="629.667" stroke="#ccd8e1" />
+    <text x="93" y="636" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−50%</text>
+    <line x1="106" x2="508" y1="564.333" y2="564.333" stroke="#ccd8e1" />
+    <text x="93" y="570" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−45%</text>
+    <line x1="106" x2="508" y1="499.000" y2="499.000" stroke="#ccd8e1" />
+    <text x="93" y="505" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−40%</text>
+    <circle cx="232" cy="471.000" r="6" fill="#006998" />
+    <text x="247" y="477" fill="#006998" font-size="18" text-anchor="start" font-weight="bold">−45.1%</text>
+    <circle cx="129" cy="559.207" r="6" fill="#006998" />
+    <text x="137" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">1</text>
+    <circle cx="197" cy="569.969" r="6" fill="#006998" />
+    <text x="205" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">2</text>
+    <circle cx="265" cy="562.383" r="6" fill="#006998" />
+    <text x="273" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">3</text>
+    <circle cx="333" cy="549.793" r="6" fill="#006998" />
+    <text x="341" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">4</text>
+    <circle cx="401" cy="567.848" r="6" fill="#006998" />
+    <text x="409" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">5</text>
+    <circle cx="469" cy="582.608" r="6" fill="#006998" />
+    <text x="477" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">6</text>
+    <path d="M389 463.000l7 8-7 8-7-8z" fill="#b44114" />
+    <text x="404" y="477" fill="#b44114" font-size="18" text-anchor="start" font-weight="bold">−47.5%</text>
+    <path d="M145 587.452l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M213 619.012l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M281 543.867l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M349 578.229l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M417 619.527l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M485 591.095l7 8-7 8-7-8z" fill="#b44114" />
+    <text x="307" y="747" fill="#102d46" font-size="16" text-anchor="middle" font-weight="normal">Round</text>
+    <text x="586" y="448" fill="#102d46" font-size="22" text-anchor="start" font-weight="bold">Slopes and tighter search</text>
+    <text x="1042" y="448" fill="#43586b" font-size="20" text-anchor="end" font-weight="normal">S → T</text>
+    <text x="586" y="477" fill="#43586b" font-size="17" text-anchor="start" font-weight="normal">Median change</text>
+    <line x1="640" x2="1042" y1="695.000" y2="695.000" stroke="#ccd8e1" />
+    <text x="627" y="701" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−55%</text>
+    <line x1="640" x2="1042" y1="629.667" y2="629.667" stroke="#ccd8e1" />
+    <text x="627" y="636" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−50%</text>
+    <line x1="640" x2="1042" y1="564.333" y2="564.333" stroke="#ccd8e1" />
+    <text x="627" y="570" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−45%</text>
+    <line x1="640" x2="1042" y1="499.000" y2="499.000" stroke="#ccd8e1" />
+    <text x="627" y="505" fill="#43586b" font-size="16" text-anchor="end" font-weight="normal">−40%</text>
+    <circle cx="766" cy="471.000" r="6" fill="#006998" />
+    <text x="781" y="477" fill="#006998" font-size="18" text-anchor="start" font-weight="bold">−45.9%</text>
+    <circle cx="663" cy="568.552" r="6" fill="#006998" />
+    <text x="671" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">1</text>
+    <circle cx="731" cy="571.982" r="6" fill="#006998" />
+    <text x="739" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">2</text>
+    <circle cx="799" cy="578.934" r="6" fill="#006998" />
+    <text x="807" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">3</text>
+    <circle cx="867" cy="567.793" r="6" fill="#006998" />
+    <text x="875" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">4</text>
+    <circle cx="935" cy="578.954" r="6" fill="#006998" />
+    <text x="943" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">5</text>
+    <circle cx="1003" cy="601.542" r="6" fill="#006998" />
+    <text x="1011" y="721" fill="#43586b" font-size="16" text-anchor="middle" font-weight="normal">6</text>
+    <path d="M923 463.000l7 8-7 8-7-8z" fill="#b44114" />
+    <text x="938" y="477" fill="#b44114" font-size="18" text-anchor="start" font-weight="bold">−47.0%</text>
+    <path d="M679 523.433l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M747 595.286l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M815 533.635l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M883 593.543l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M951 635.247l7 8-7 8-7-8z" fill="#b44114" />
+    <path d="M1019 572.138l7 8-7 8-7-8z" fill="#b44114" />
+    <text x="841" y="747" fill="#102d46" font-size="16" text-anchor="middle" font-weight="normal">Round</text>
+    <text x="550" y="783" fill="#43586b" font-size="17" text-anchor="middle" font-weight="normal">8³ Lloyd shear   ·   14 ticks   ·   The vertical scale changes between rows.</text>
+  </g>
+</svg>

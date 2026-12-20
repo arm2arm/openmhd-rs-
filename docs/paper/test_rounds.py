@@ -1,6 +1,9 @@
 """Corruption controls for the fixed-layout experiments."""
 from copy import deepcopy
 import unittest
+from xml.etree import ElementTree as xml
+
+import plot_rounds
 
 import rounds
 
@@ -16,6 +19,34 @@ class MatchedTrials(unittest.TestCase):
         self.assertEqual(len(rows), 10)
         self.assertEqual(article.count("\n".join(rows)), 1)
         self.assertEqual(sum(len(x["rows"]) for group in self.jobs for x in group), 60)
+
+    def test_figure(self):
+        image = plot_rounds.render()
+        self.assertEqual(plot_rounds.DEST.read_bytes(), image)
+        tree = xml.fromstring(image)
+        # 24 observations per layout plus the header key and four median keys.
+        self.assertEqual(len(tree.findall(".//{*}circle")), 29)
+        self.assertEqual(len(tree.findall(".//{*}path")), 29)
+        article = (rounds.HERE / "AI_NATIVE_METHODS_DRAFT.md").read_text(encoding="utf-8")
+        self.assertEqual(article.count("](paired-times.svg)"), 1)
+
+    def test_order_and_denominator_of_each_point(self):
+        records = {(a+b, n): d for n, a, b, _, _, d in rounds.observations()}
+        self.assertEqual(len(records), 8)
+        for group in self.jobs:
+            for job in group:
+                n = job["job"]["case"]["ranks"]
+                for (modes, ranks), changes in records.items():
+                    if n != ranks or modes[0] not in job["rows"][0]["order"]:
+                        continue
+                    a, b = modes
+                    if b not in job["rows"][0]["order"]:
+                        continue
+                    self.assertEqual(len(changes), 6)
+                    for trial, delta in enumerate(changes, 1):
+                        pair = {item["mode"]: max(r["advance"] for r in item["ranks"])
+                                for item in job["rows"] if item["trial"] == trial}
+                        self.assertAlmostEqual(delta, (pair[b]-pair[a])*100/pair[a])
 
     def test_incomplete_round(self):
         for i in (0, 1):
