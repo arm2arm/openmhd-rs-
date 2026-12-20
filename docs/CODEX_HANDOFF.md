@@ -116,17 +116,17 @@ review and boost links for both waves. The last clock is capped at
 T = 1/√14. Only a complete joined replay can establish gauge coverage.
 Review the nonconstant scalar, field transport and accuracy separately.
 
-The [scalar replay through window 92](../tests/reference/m2c_oblique_wave/b01-cleaning-w92-20261220/README.md)
-links the six window 36 endpoints to 336 later runs over 86,282 intervals.
+The [scalar replay through window 96](../tests/reference/m2c_oblique_wave/b01-cleaning-w96-20261220/README.md)
+links the six window 36 endpoints to 360 later runs over 92,438 intervals.
 Use the [continuation checker](../benchmarks/m2/alfven/cleaning/CONTINUATION.md#batch-verification-in-ci)
 to verify the four-window batches in order. Continue from the exact
-recorder and physical parents at W92. Verify the W94 restart links. Preserve
+recorder and physical parents at W96. Retain the W94 restart links and
 both fit decisions.
 The [early replay](../tests/reference/m2c_oblique_wave/b01-early-w35-20261215/README.md)
 matched the parents of W36. It leaves the opening sensitivity issue unresolved.
 
-The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w92-20261220/README.md)
-matched the original 336 endpoints over W37–92. All 24 new endpoints
+The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w96-20261220/README.md)
+matched the original 360 endpoints over W37–96. All 24 new endpoints
 distinguished both velocity controls. Preserve both
 wrapped positions and signed windings. Continue once the next scalar
 histories pass review. The observed window boundaries alone cannot
