@@ -1032,6 +1032,15 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     }
                     if let Some([made, got, local, remote]) = a.metric_blocks {
                         eprintln!("BLOCKS {rank} {step} {made} {got} {local} {remote}");
+                        if let Some([resident, omitted]) = a.owner_cell_moments {
+                            if !owner_slopes
+                                || resident != a.owned_cells
+                                || !(49 * resident..=73 * resident).contains(&omitted)
+                            {
+                                return Err("invalid owner second moment inventory".into());
+                            }
+                            eprintln!("CELLMOMENT {rank} {step} {} {resident} {omitted}", p.cells);
+                        }
                         let [count, sides, slots, width] = a.incidence_storage;
                         let cells = if owner_incidences {
                             a.owned_cells

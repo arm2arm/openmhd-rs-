@@ -1541,6 +1541,14 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         );
         if cut >= ClosingCut::SparseSetup {
             if cut >= ClosingCut::OwnerSlopes {
+                let [stored, bytes] = p
+                    .drift_assembly
+                    .as_ref()
+                    .unwrap()
+                    .owner_cell_moments
+                    .ok_or("missing local second moment inventory")?;
+                assert_eq!(stored, 64);
+                assert!((49 * stored..=73 * stored).contains(&bytes));
                 assert_eq!(p.reused_flux_jobs, Some(p.sweep_global));
                 assert_eq!(p.limited_slopes, Some([64, 64, 0, 0]));
                 assert_eq!(p.reopening_slopes, p.opening_rows.map(|_| [64, 64, 0, 0]));

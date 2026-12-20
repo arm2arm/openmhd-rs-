@@ -64,7 +64,7 @@ fn oblique_transform(permutation: [usize; 3], length: f64, translation: Vec3) {
                     -169.0 / 18432.0
                 };
                 close(
-                    cell.central_second_moment[a][b],
+                    cell.central_second_moment().unwrap()[a][b],
                     length.powi(5) * base,
                     expected_volume * length * length,
                 );
@@ -122,7 +122,7 @@ fn cuboid_permutation(p: [usize; 3]) {
         );
         for b in 0..3 {
             close(
-                g.cells()[0].central_second_moment[a][b],
+                g.cells()[0].central_second_moment().unwrap()[a][b],
                 if a == b { original_j[p[a]] } else { 0.0 },
                 384.0,
             );
@@ -178,8 +178,12 @@ fn input_permutation_is_canonical() {
             y.centroid_offset.map(f64::to_bits)
         );
         assert_eq!(
-            x.central_second_moment.map(|r| r.map(f64::to_bits)),
-            y.central_second_moment.map(|r| r.map(f64::to_bits))
+            x.central_second_moment()
+                .unwrap()
+                .map(|r| r.map(f64::to_bits)),
+            y.central_second_moment()
+                .unwrap()
+                .map(|r| r.map(f64::to_bits))
         );
     }
     for (x, y) in a.faces().iter().zip(b.faces()) {

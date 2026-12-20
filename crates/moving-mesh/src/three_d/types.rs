@@ -127,8 +127,9 @@ pub struct CellGeometry3 {
     pub generator: Generator3,
     pub volume: f64,
     pub centroid_offset: Vec3,
-    /// Volume-integrated central second moment, not covariance J/V.
-    pub central_second_moment: Tensor3,
+    // Only the owner has this integral on a linear owner-moment drift.
+    // Box it so absent cells have no inline 3-by-3 payload.
+    pub(crate) central_second_moment: Option<Box<Tensor3>>,
     pub surface_area: f64,
     pub bounding_radius: f64,
     pub minimum_generator_face_distance: f64,
@@ -138,6 +139,17 @@ pub struct CellGeometry3 {
 }
 
 impl CellGeometry3 {
+    /// Volume-integrated central second moment J, in units of length^5.
+    /// Full meshes provide J for every cell. The owner-moment drift
+    /// provides it only for cells with a local closed incidence fan.
+    /// Divide by the cell volume to obtain the covariance.
+    pub fn central_second_moment(&self) -> Result<Tensor3, GeometryError3> {
+        self.central_second_moment
+            .as_deref()
+            .copied()
+            .ok_or(GeometryError3::InvalidLocalIndex)
+    }
+
     /// Complete ordered sides, including both sides of any periodic self-face.
     /// No closed three-dimensional cell can have fewer than four sides.
     pub fn checked_incidences(&self) -> Result<&[FaceIncidence3], GeometryError3> {
@@ -276,6 +288,9 @@ pub struct DriftAssembly3 {
     /// Nonempty cell lists, live sides, allocated slots and bytes per slot
     /// in the published geometry. Excludes the separate operator adjacency.
     pub incidence_storage: [usize; 4],
+    /// For an owner-moment drift, resident second moments and bytes
+    /// omitted from this rank's outgoing metric blocks before fan-out.
+    pub owner_cell_moments: Option<[usize; 2]>,
     pub wide_retry: bool,
 }
 
