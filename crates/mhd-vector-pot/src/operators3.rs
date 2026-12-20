@@ -5,6 +5,8 @@ mod cubic_face_motion;
 pub use cubic_face_motion::{CubicCurlEvaluation3, MovingCubicFaceCurl3};
 mod cubic_face_curl;
 pub use cubic_face_curl::{CUBIC_SAMPLES, CubicFaceCurl3};
+mod edge_flux;
+pub use edge_flux::periodic_cubic_face_fluxes;
 mod flux;
 pub use flux::conservative_rates_on;
 mod motion;
