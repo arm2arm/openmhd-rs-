@@ -29,6 +29,13 @@ class Tests(unittest.TestCase):
                     subdivisions=4)
         with self.assertRaisesRegex(ValueError, "induction clock"):
             measure(case, b"", subdivisions=2)
+        for sub in (8, 16):
+            for other in (("fixed", "fast", "live"), ("advect", "mixed", "off")):
+                with self.assertRaisesRegex(ValueError, "time refinement control"):
+                    measure(other, b"", subdivisions=sub)
+            with self.assertRaisesRegex(ValueError, "wrong case"):
+                measure(case, b"GRID 8 16 8\nINDUCTION fixed mixed off 0.00048828125\n",
+                        subdivisions=sub)
 
     def test_exact_field_has_independent_divergence(self):
         diagnostic, flux = exact()

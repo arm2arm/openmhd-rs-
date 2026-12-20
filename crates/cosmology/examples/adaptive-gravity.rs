@@ -106,15 +106,16 @@ fn execute(mode: &str, retain: bool) -> Result<()> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if let [mode, side, motion, clocks, force, threads] = args.as_slice() {
-        if matches!(mode.as_str(), "induction-grid" | "induction-grid-sub4") {
+        let subdivisions = match mode.as_str() {
+            "induction-grid" => Some(1),
+            "induction-grid-sub4" => Some(4),
+            "induction-grid-sub8" => Some(8),
+            "induction-grid-sub16" => Some(16),
+            _ => None,
+        };
+        if let Some(subdivisions) = subdivisions {
             return moving_mesh::parallel::with_threads(threads.parse()?, || {
-                contacts::induction::run_grid(
-                    side.parse()?,
-                    motion,
-                    clocks,
-                    force,
-                    mode == "induction-grid-sub4",
-                )
+                contacts::induction::run_grid(side.parse()?, motion, clocks, force, subdivisions)
             })?;
         }
     }
