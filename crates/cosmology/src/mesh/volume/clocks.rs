@@ -1,9 +1,11 @@
 //! Reciprocal PM impulses on dyadic gravity clocks at fixed scale factor.
 //! Bin zero has one step per block. A pair uses the shorter of the two
 //! intervals, even when only one member is in the fast bin.
+mod distributed;
 use super::{ComovingParticle, Error, ValidatedGeometry3, VolumeCic, VolumeForces};
 use crate::ParticleId;
 use crate::Vec3;
+pub use distributed::SlabKicks;
 use moving_mesh::three_d::operator_mesh::CellId;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -134,30 +136,85 @@ impl VolumeCic<'_> {
         gravity: f64,
         bins: &VolumeKickBins,
         tick: u32,
-        mut add: impl FnMut(usize, u8, Vec3),
+        add: impl FnMut(usize, u8, Vec3),
     ) -> Result<usize, Error> {
-        let active = bins.depth.saturating_sub(tick.trailing_zeros() as u8);
-        let group = |level: u8| if level < active { 0 } else { level };
-        let sources: BTreeSet<_> = bins.levels.iter().map(|&level| group(level)).collect();
         let mut mask = vec![0.; masses.len()];
+        bins.visit(
+            tick,
+            0..masses.len(),
+            0..particles.len(),
+            |group| {
+                group.fill(&mut mask, masses);
+                let point_masses = particles
+                    .iter()
+                    .enumerate()
+                    .map(|(i, p)| group.mass(masses.len() + i, p.mass()));
+                self.gather(&mask, particles, point_masses, gravity)
+            },
+            add,
+        )
+    }
+}
+
+struct Group<'a> {
+    bins: &'a VolumeKickBins,
+    active: u8,
+    source: u8,
+}
+
+impl Group<'_> {
+    fn mass(&self, index: usize, value: f64) -> f64 {
+        if self.bins.group(index, self.active) == self.source {
+            value
+        } else {
+            0.
+        }
+    }
+
+    fn fill(&self, mask: &mut [f64], masses: &[f64]) {
+        for (i, v) in mask.iter_mut().enumerate() {
+            *v = self.mass(i, masses[i]);
+        }
+    }
+}
+
+impl VolumeKickBins {
+    fn group(&self, i: usize, active: u8) -> u8 {
+        if self.levels[i] < active {
+            0
+        } else {
+            self.levels[i]
+        }
+    }
+
+    // Every rank visits the same sources in the same order. Only targets
+    // in the two supplied catalogue ranges accumulate the field.
+    fn visit<E>(
+        &self,
+        tick: u32,
+        gas: std::ops::Range<usize>,
+        dark: std::ops::Range<usize>,
+        mut solve: impl FnMut(&Group<'_>) -> Result<VolumeForces, E>,
+        mut add: impl FnMut(usize, u8, Vec3),
+    ) -> Result<usize, E> {
+        let active = self.depth.saturating_sub(tick.trailing_zeros() as u8);
+        let sources: BTreeSet<_> = (0..self.levels.len())
+            .map(|i| self.group(i, active))
+            .collect();
         for &source in &sources {
-            let include = |i: usize, mass: f64| {
-                if group(bins.levels[i]) == source {
-                    mass
-                } else {
-                    0.
-                }
-            };
-            for (i, v) in mask.iter_mut().enumerate() {
-                *v = include(i, masses[i]);
-            }
-            let point_masses = particles
-                .iter()
+            let field = solve(&Group {
+                bins: self,
+                active,
+                source,
+            })?;
+            debug_assert_eq!(field.gas.len(), gas.len());
+            debug_assert_eq!(field.particles.len(), dark.len());
+            let indices = gas.clone().chain(dark.clone().map(|j| self.gas.len() + j));
+            for (i, (global, a)) in indices
+                .zip(field.gas.into_iter().chain(field.particles))
                 .enumerate()
-                .map(|(i, p)| include(i + masses.len(), p.mass()));
-            let field = self.gather(&mask, particles, point_masses, gravity)?;
-            for (i, &a) in field.gas.iter().chain(&field.particles).enumerate() {
-                let pair = bins.levels[i].max(source);
+            {
+                let pair = self.levels[global].max(source);
                 if pair >= active {
                     add(i, pair, a);
                 }
@@ -231,6 +288,32 @@ impl HeldVolumeKicks<'_> {
         tick: u32,
     ) -> Result<VolumeKick, Error> {
         let bins = self.bins;
+        let law = self.boundary(weights, gravity, tick)?;
+        let kick = if bins.uniform() {
+            weights.block_kick(geometry, masses, particles, gravity, bins, tick)?
+        } else {
+            weights.validate(geometry, masses)?;
+            bins.check(geometry, particles, tick)?;
+            let mut terms = Terms::new(bins.levels.len());
+            let solves =
+                weights.visit_pairs(masses, particles, gravity, bins, tick, |i, level, a| {
+                    terms.add(bins.depth, i, level, a)
+                })?;
+            let kick = self.close(&mut terms, masses, particles, tick, solves)?;
+            self.held.append(&mut terms.fresh);
+            kick
+        };
+        self.law = Some(law);
+        self.next += 1;
+        Ok(kick)
+    }
+
+    fn boundary(
+        &self,
+        weights: &VolumeCic<'_>,
+        gravity: f64,
+        tick: u32,
+    ) -> Result<ForceLaw, Error> {
         let law = ForceLaw {
             side: weights.mesh.side,
             length: weights.mesh.box_length,
@@ -242,67 +325,84 @@ impl HeldVolumeKicks<'_> {
         if tick != self.next || self.law.is_some_and(|old| old != law) {
             return Err(Error::Invalid("held gravity clock or force law"));
         }
-        let kick = if bins.uniform() {
-            weights.block_kick(geometry, masses, particles, gravity, bins, tick)?
-        } else {
-            weights.validate(geometry, masses)?;
-            bins.check(geometry, particles, tick)?;
-            let n = bins.levels.len();
-            let mut rows = vec![[0.; 3]; n];
-            let mut fresh = BTreeMap::new();
-            let solves =
-                weights.visit_pairs(masses, particles, gravity, bins, tick, |i, level, a| {
-                    let out = if level == bins.depth {
-                        &mut rows[i]
-                    } else {
-                        &mut fresh.entry(level).or_insert_with(|| vec![[0.; 3]; n])[i]
-                    };
-                    for (value, g) in out.iter_mut().zip(a) {
-                        *value += g;
-                    }
-                })?;
-            let mass = |i: usize| {
-                if i < masses.len() {
-                    masses[i]
-                } else {
-                    particles[i - masses.len()].mass()
-                }
-            };
-            for (level, forces) in &self.held {
-                if !fresh.contains_key(level) {
-                    for (i, force) in forces.iter().enumerate() {
-                        for (a, f) in rows[i].iter_mut().zip(force) {
-                            *a += f / mass(i);
-                        }
-                    }
-                }
+        Ok(law)
+    }
+
+    fn close(
+        &self,
+        terms: &mut Terms,
+        masses: &[f64],
+        particles: &[ComovingParticle],
+        tick: u32,
+        solves: usize,
+    ) -> Result<VolumeKick, Error> {
+        let bins = self.bins;
+        let mut rows = std::mem::take(&mut terms.rows);
+        let fresh = &mut terms.fresh;
+        let mass = |i: usize| {
+            if i < masses.len() {
+                masses[i]
+            } else {
+                particles[i - masses.len()].mass()
             }
-            for (&level, field) in &mut fresh {
-                let stride = 1u32 << (bins.depth - level);
-                // Across s intervals of width h, replace s*h*F0 with
-                // s*h*(F0+F1)/2. At the final boundary only one h/2
-                // impulse remains. Interior boundaries share two halves.
-                let correction =
-                    f64::from(stride - 1) * if tick == bins.intervals() { 1. } else { 0.5 };
-                let old = self.held.get(&level);
-                for (i, force) in field.iter_mut().enumerate() {
-                    let m = mass(i);
-                    for (k, f) in force.iter_mut().enumerate() {
-                        *f *= m;
-                        let applied = match old {
-                            Some(prev) => *f + correction * (*f - prev[i][k]),
-                            None => *f,
-                        };
-                        rows[i][k] += applied / m;
-                    }
-                }
-            }
-            let kick = finish(rows, masses.len(), solves)?;
-            self.held.append(&mut fresh);
-            kick
         };
-        self.law = Some(law);
-        self.next += 1;
-        Ok(kick)
+        for (level, forces) in &self.held {
+            if !fresh.contains_key(level) {
+                for (i, force) in forces.iter().enumerate() {
+                    for (a, f) in rows[i].iter_mut().zip(force) {
+                        *a += f / mass(i);
+                    }
+                }
+            }
+        }
+        for (&level, field) in fresh {
+            let stride = 1u32 << (bins.depth - level);
+            // Across s intervals of width h, replace s*h*F0 with
+            // s*h*(F0+F1)/2. At the final boundary only one h/2
+            // impulse remains. Interior boundaries share two halves.
+            let correction =
+                f64::from(stride - 1) * if tick == bins.intervals() { 1. } else { 0.5 };
+            let old = self.held.get(&level);
+            for (i, force) in field.iter_mut().enumerate() {
+                let m = mass(i);
+                for (k, f) in force.iter_mut().enumerate() {
+                    *f *= m;
+                    let applied = match old {
+                        Some(prev) => *f + correction * (*f - prev[i][k]),
+                        None => *f,
+                    };
+                    rows[i][k] += applied / m;
+                }
+            }
+        }
+        finish(rows, masses.len(), solves)
+    }
+}
+
+// Staged forces for this boundary only. The history is untouched until
+// the whole solve, including the peer error vote, has succeeded.
+struct Terms {
+    rows: Vec<Vec3>,
+    fresh: BTreeMap<u8, Vec<Vec3>>,
+}
+
+impl Terms {
+    fn new(n: usize) -> Self {
+        Self {
+            rows: vec![[0.; 3]; n],
+            fresh: BTreeMap::new(),
+        }
+    }
+
+    fn add(&mut self, depth: u8, i: usize, level: u8, a: Vec3) {
+        let n = self.rows.len();
+        let out = if level == depth {
+            &mut self.rows[i]
+        } else {
+            &mut self.fresh.entry(level).or_insert_with(|| vec![[0.; 3]; n])[i]
+        };
+        for (value, g) in out.iter_mut().zip(a) {
+            *value += g;
+        }
     }
 }

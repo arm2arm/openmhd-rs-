@@ -125,6 +125,66 @@ fn packed_force_potential_and_diagonal_match_signed_sum() {
 }
 
 #[test]
+fn slab_history_preserves_partial_masks_and_retry_order() {
+    use mhd_parallel::layout::LocalLayout;
+    let g = geometry(2, 0.04, [0.; 3]);
+    let dark = dm();
+    let pm = ParticleMesh::new(5, 2.).unwrap();
+    let weights = pm
+        .volume_cic(&g, 100_000)
+        .unwrap()
+        .with_interlaced_band(2)
+        .unwrap();
+    let other = pm.volume_cic(&g, 100_000).unwrap();
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    for (gas_bins, dm_bins) in [
+        ([0, 0, 0, 0, 0, 0, 0, 0], [1, 2, 1]),
+        ([2; 8], [2; 3]),
+        ([0, 1, 2, 1, 2, 0, 1, 1], [2, 0, 1]),
+    ] {
+        let bins = VolumeKickBins::new(&g, &gas_bins, &dark, &dm_bins).unwrap();
+        let mut serial = bins.held_kicks();
+        let mut trial = bins.slab_kicks(&layout);
+        assert_eq!(trial.retained_rows(), 0);
+        for tick in 0..=bins.intervals() {
+            let mut m = [0.125; 8];
+            m[2] += f64::from(tick) * 0.01;
+            m[7] -= f64::from(tick) * 0.01;
+            let old = trial.retained_rows();
+            assert!(
+                trial
+                    .evaluate(&weights, &g, &m, &dark, 1., tick + 1)
+                    .is_err()
+            );
+            assert!(
+                trial
+                    .evaluate(&weights, &g, &[0.; 8], &dark, 1., tick)
+                    .is_err()
+            );
+            if tick > 0 {
+                assert!(trial.evaluate(&other, &g, &m, &dark, 1., tick).is_err());
+            }
+            assert_eq!(trial.retained_rows(), old);
+            let want = serial.evaluate(&weights, &g, &m, &dark, 1., tick).unwrap();
+            let got = trial.evaluate(&weights, &g, &m, &dark, 1., tick).unwrap();
+            assert_eq!(got, want);
+            if gas_bins == [2; 8] {
+                assert_eq!(got.solves, 1);
+                assert_eq!(trial.retained_rows(), 0);
+            } else {
+                assert_eq!(got.solves, if tick % 2 == 0 { 3 } else { 2 });
+                assert_eq!(trial.retained_rows(), 22);
+            }
+        }
+        assert!(
+            trial
+                .evaluate(&weights, &g, &[0.125; 8], &dark, 1., 5)
+                .is_err()
+        );
+    }
+}
+
+#[test]
 fn held_pairs_are_reciprocal_and_cannot_change_lattice() {
     let g = geometry(2, 0.04, [0.; 3]);
     let dm = dm();
