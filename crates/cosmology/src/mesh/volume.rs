@@ -10,9 +10,24 @@ pub use adjoint::FaceMomentum;
 pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
 pub use clocks::{HeldVolumeKicks, VolumeKick, VolumeKickBins};
 
-use super::{ComovingParticle, Error, ParticleMesh, Vec3, positive};
+use super::{ComovingParticle, Error, ParticleMesh, Vec3, allocate, positive};
 use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};
 use std::num::NonZeroUsize;
+
+/// Treatment of the matched scatter and gather windows inside a finite band.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CicWindow {
+    /// Leave the CIC window in both operations.
+    Raw,
+    /// Divide out the unaliased CIC response of both operations.
+    Compensated,
+}
+
+struct Band {
+    limit: usize,
+    window: CicWindow,
+    filter: Vec<f64>,
+}
 
 /// Sparse assignment in geometry order. Remake after every motion or edit.
 /// Node numbers use x as the fastest axis. Images of the same node are summed.
@@ -23,6 +38,7 @@ pub struct VolumeCic<'a> {
     epoch: GeometryEpoch3,
     rows: Vec<Vec<(usize, f64)>>,
     nodes: usize,
+    band: Option<Band>,
 }
 
 #[derive(Debug, PartialEq)]
@@ -120,11 +136,53 @@ impl ParticleMesh {
             epoch: geometry.epoch(),
             rows,
             nodes,
+            band: None,
         })
     }
 }
 
 impl VolumeCic<'_> {
+    /// Restrict this gas and particle solve to a cube of signed Fourier
+    /// modes, with each component at most `limit` in absolute value.
+    /// Exclude the zero mode and all Nyquist planes. This replaces any
+    /// earlier selection on the same weights. Reapply after rebuilding.
+    ///
+    /// Optional compensation inverts the two CIC hats in the principal
+    /// band. Aliases and distortions from transported weights remain.
+    /// No short-range contribution is supplied by this diagnostic.
+    pub fn with_band(mut self, limit: usize, window: CicWindow) -> Result<Self, Error> {
+        let n = self.mesh.side;
+        if limit == 0 || limit > (n - 1) / 2 {
+            return Err(Error::Invalid("volume CIC mode bound"));
+        }
+        let mut filter = allocate(n, 0.)?;
+        filter[0] = 1.;
+        for i in 1..=limit {
+            let x = std::f64::consts::PI * i as f64 / n as f64;
+            let w = match window {
+                CicWindow::Raw => 1.,
+                CicWindow::Compensated => (x / x.sin()).powi(4),
+            };
+            filter[i] = w;
+            filter[n - i] = w;
+        }
+        self.band = Some(Band {
+            limit,
+            window,
+            filter,
+        });
+        Ok(self)
+    }
+
+    /// None selects the original unfiltered volume-CIC solve.
+    pub fn band(&self) -> Option<(usize, CicWindow)> {
+        self.band.as_ref().map(|b| (b.limit, b.window))
+    }
+
+    fn filter(&self) -> Option<&[f64]> {
+        self.band.as_ref().map(|b| b.filter.as_slice())
+    }
+
     fn point_stencil(&self, x: Vec3) -> [(usize, f64); 8] {
         self.mesh
             .stencil(std::array::from_fn(|k| x[k] - self.offset[k]))
@@ -183,7 +241,9 @@ impl VolumeCic<'_> {
             .chain(points.iter().map(|p| p.as_slice()))
             .collect();
         let m = masses.iter().copied().chain(point_masses);
-        let mut gas = self.mesh.assigned_forces(&rows, m, gravity)?;
+        let mut gas = self
+            .mesh
+            .assigned_forces(&rows, m, gravity, self.filter())?;
         if gas.iter().flatten().any(|g| !g.is_finite()) {
             return Err(Error::Nonrepresentable("volume CIC acceleration"));
         }
@@ -218,6 +278,7 @@ impl VolumeCic<'_> {
             |x| self.point_stencil(x),
             &self.rows,
             &zero,
+            self.filter(),
         )?;
         let gas_particle: f64 = masses.iter().zip(on_gas).map(|(m, phi)| m * phi).sum();
         if !gas_particle.is_finite() {
@@ -248,6 +309,7 @@ impl VolumeCic<'_> {
             |x| self.point_stencil(x),
             &self.rows,
             masses,
+            self.filter(),
         )?;
         Ok(VolumeEnergy {
             deposited: e.deposited,

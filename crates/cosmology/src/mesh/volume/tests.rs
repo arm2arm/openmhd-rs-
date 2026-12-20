@@ -1,4 +1,5 @@
 mod adjoint;
+mod band;
 mod clocks;
 mod transport;
 

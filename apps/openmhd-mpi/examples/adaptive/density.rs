@@ -229,7 +229,8 @@ fn block(
 }
 
 pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str) -> Result<()> {
-    let probe = mode.strip_prefix("probe-");
+    let bands = mode.strip_prefix("bands-");
+    let probe = bands.or_else(|| mode.strip_prefix("probe-"));
     let mode = probe.unwrap_or(mode);
     let (law, side, mode) = Law::parse(mode);
     if probe.is_some() && (layout.is_some() || law != Law::Transport) {
@@ -299,7 +300,15 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
         if root {
             if probe.is_some() {
                 let mut out = std::io::stdout().lock();
-                probe::record(&mut out, &mesh, &pm, gas.synchronized(), &dm, index)?;
+                probe::record(
+                    &mut out,
+                    &mesh,
+                    &pm,
+                    gas.synchronized(),
+                    &dm,
+                    index,
+                    bands.is_some(),
+                )?;
             }
             if law == Law::Transport {
                 let [ag, ad] = pm.comparison(gas.synchronized(), &dm)?;

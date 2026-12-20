@@ -195,6 +195,15 @@ impl VolumeKickBins {
     }
 }
 
+#[derive(Clone, Copy, PartialEq)]
+struct ForceLaw {
+    side: usize,
+    length: f64,
+    offset: Vec3,
+    gravity: f64,
+    band: Option<(usize, super::CicWindow)>,
+}
+
 /// Opt-in slow-force sampling for one block, in fixed physical units.
 /// Between two samples of a slow interaction use its opening force at
 /// every fine step, then correct its accumulated impulse at the close.
@@ -203,7 +212,7 @@ impl VolumeKickBins {
 pub struct HeldVolumeKicks<'a> {
     bins: &'a VolumeKickBins,
     next: u32,
-    law: Option<(usize, f64, Vec3, f64)>,
+    law: Option<ForceLaw>,
     held: BTreeMap<u8, Vec<Vec3>>,
 }
 
@@ -221,12 +230,13 @@ impl HeldVolumeKicks<'_> {
         tick: u32,
     ) -> Result<VolumeKick, Error> {
         let bins = self.bins;
-        let law = (
-            weights.mesh.side,
-            weights.mesh.box_length,
-            weights.offset,
+        let law = ForceLaw {
+            side: weights.mesh.side,
+            length: weights.mesh.box_length,
+            offset: weights.offset,
             gravity,
-        );
+            band: weights.band(),
+        };
         if tick != self.next || self.law.is_some_and(|old| old != law) {
             return Err(Error::Invalid("held gravity clock or force law"));
         }

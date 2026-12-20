@@ -166,6 +166,9 @@ impl VolumeCic<'_> {
             &mut tile,
         );
         grid[0] = zero;
+        if let Some(filter) = self.filter() {
+            crate::mesh::apply_filter(n, filter, &mut grid);
+        }
         for (i, z) in grid.iter_mut().enumerate().skip(1) {
             let k2 = [i % n, i / n % n, i / n / n]
                 .into_iter()
