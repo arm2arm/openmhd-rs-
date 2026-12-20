@@ -244,7 +244,8 @@ jobs:
       - run: python3 -B benchmarks/m3/accepted-rings/verify.py
       - run: python3 -B benchmarks/m3/operator-cells/verify.py
       - run: python3 -B benchmarks/m3/owner-witness/verify.py
-      - run: python3 -B benchmarks/m3/local-surfaces/verify.py
+      # The routed comparison also replays the complete local-surfaces control.
+      - run: python3 -B benchmarks/m3/owner-metrics/verify.py
       - run: python3 -B benchmarks/m3/operator-faces/test_views.py -v
       - run: python3 -B benchmarks/m3/owner-slopes/test_slopes.py -v
       - run: python3 -B benchmarks/m3/swept-cover/test_cover.py -v
