@@ -73,11 +73,9 @@ impl Plan<'_> {
         if work.compute(|| smooth_path(g, velocity, dt).is_ok()) {
             return Ok(None);
         }
-        let mut directory = Vec::with_capacity(self.owners.len());
         let mut local = Vec::new();
         for (c, &rank) in g.cells().iter().zip(&self.owners) {
             let site = c.generator;
-            directory.push((site.id, rank));
             if rank == self.rank {
                 local.push((site, velocity[&site.id]));
             }
@@ -86,17 +84,17 @@ impl Plan<'_> {
             layout: self.layout,
             rank: self.rank,
         };
-        let index = OwnedKineticIndex3::discover(
-            g.domain(),
+        let index = OwnedKineticIndex3::discover_on_mesh(
+            g,
             epoch,
-            &directory,
+            &self.owners,
             &local,
-            velocity[&directory[0].0],
+            velocity[&g.cells()[0].generator.id],
             dt,
             &route,
         )?;
         if let Some(p) = &mut work.profile {
-            p.path_index[0] += directory.len();
+            p.path_index[0] += self.owners.len();
             p.path_index[1] += index.retained();
         }
         Ok(Some(Search::Halo(Box::new(index))))

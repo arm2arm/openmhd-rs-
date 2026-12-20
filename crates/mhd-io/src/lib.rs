@@ -16,6 +16,30 @@ pub fn digest(parts: &[&[u8]]) -> [u8; 32] {
     hash.finalize().into()
 }
 
+/// Hash a header and an ordered sequence of encoded rows without retaining
+/// their concatenation. Chunk boundaries do not enter the wire format.
+/// Scratch storage is bounded by the flush threshold plus one encoded row.
+pub fn digest_rows<T>(
+    header: &[&[u8]],
+    rows: impl IntoIterator<Item = T>,
+    mut encode: impl FnMut(&mut Encoder, T),
+) -> [u8; 32] {
+    let mut hash = Sha256::new();
+    for piece in header {
+        hash.update(piece);
+    }
+    let mut block = Encoder::new();
+    for row in rows {
+        encode(&mut block, row);
+        if block.data.len() >= 16 * 1024 {
+            hash.update(&block.data);
+            block.data.clear();
+        }
+    }
+    hash.update(&block.data);
+    hash.finalize().into()
+}
+
 #[derive(Default)]
 pub struct Encoder {
     data: Vec<u8>,
@@ -221,6 +245,25 @@ mod tests {
         assert_eq!(fs::read_dir(&dir).unwrap().count(), 1);
         fs::remove_dir_all(&dir).unwrap();
     }
+    #[test]
+    fn streamed_directory_bytes_match_dense_encoding_across_flushes() {
+        let row = |w: &mut Encoder, i: u64| {
+            w.u64(i);
+            w.float(-0.);
+            w.float(f64::from_bits(i));
+        };
+        for n in [0, 1, 682, 683, 2049] {
+            let mut dense = Encoder::new();
+            for i in 0..n {
+                row(&mut dense, i);
+            }
+            assert_eq!(
+                digest_rows(&[b"sites", b"v1"], 0..n, row),
+                digest(&[b"sitesv1", &dense.finish()])
+            );
+        }
+    }
+
     #[test]
     fn exact_bits_and_checked_envelope() {
         let mut w = Encoder::new();

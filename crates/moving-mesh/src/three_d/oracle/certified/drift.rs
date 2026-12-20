@@ -64,13 +64,6 @@ impl Drift<'_> {
         wide: bool,
     ) -> Wire<(IndexedPeriodicFaces3, [u8; 32])> {
         let rank = layout.rank();
-        let directory: Vec<_> = self
-            .path
-            .sites()
-            .iter()
-            .zip(owners)
-            .map(|(g, &r)| (g.id, r))
-            .collect();
         let indices: Vec<_> = owners
             .iter()
             .enumerate()
@@ -85,11 +78,15 @@ impl Drift<'_> {
             }),
         )?;
         let domain = self.path.domain();
-        let cloud = if wide {
-            HalfSpaceOracle3::distributed_index(domain, key, &directory, &local, layout)?
-        } else {
-            HalfSpaceOracle3::narrow_index(domain, key, &directory, &local, layout)?
-        };
+        let cloud = HalfSpaceOracle3::drift_index(
+            domain,
+            key,
+            self.path.sites(),
+            owners,
+            &local,
+            layout,
+            wide,
+        )?;
         agree(
             layout,
             on_team(team, || self.verify(&cloud.0.clipping(true))),
