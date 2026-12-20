@@ -31,6 +31,7 @@ jobs:
           python3 -B "$d/test_split_projection.py" -v
           python3 -B "$d/test_split_projection_archive.py" -v
           python3 -B "$d/test_split_symbol.py" -v
+          python3 -B "$d/test_cartesian_opening.py" -v
           python3 -B "$d/test_split_symbol_archive.py" -v
           python3 -B "$d/test_compact_split.py" -v
           python3 -B "$d/test_compact_split_archive.py" -v
