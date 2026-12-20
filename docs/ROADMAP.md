@@ -16,6 +16,8 @@ the [paper-to-code review](SOLVER_REVIEW.md).
 
 ## Current progress, 20 December 2026
 
+[Current engineering goal](../codex/CURRENT_GOAL.md) · [Weekly scorecard](paper/engineering/README.md)
+
 **Core solver and release first.** Preserve M0 and M1 as regression
 references. Finish the moving-wave, field-transport and contact checks
 in M2 alongside the local-clock and gravity controls in M4. M3 can

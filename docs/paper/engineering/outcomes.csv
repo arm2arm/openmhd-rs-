@@ -1,0 +1,4 @@
+kind,pr,outcome,scope,evidence,failed_utc,verified_utc
+solver,323,Distributed PM field solution,Gas and particles with rank-local FFT slabs and a 64³ static comparison,benchmarks/cosmology/treepm/SLABS.md,,
+solver,327,Bounded checkpoint face packets,Owner-certified Lloyd close with byte-identical rank-changing restarts,benchmarks/m3/flux-witness/README.md,,
+solver,328,Partitioned held gravity forces,Three-level PM kicks through edits and a two-to-four rank restart,benchmarks/m4/adaptation/force_reference/HELD_SLABS.md,,
