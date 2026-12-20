@@ -952,7 +952,13 @@ mod tests {
             reference.checkpoint_bytes(b"fresh")?
         );
         for sim in [&mut trial, &mut reference] {
-            sim.step(2_f64.powi(-22))?;
+            // The product-grid guard must reject this irregular path without
+            // changing the accepted state. Advance with a vertex-support proof.
+            let dt = 2_f64.powi(-22);
+            let accepted = sim.checkpoint_bytes(b"before")?;
+            assert!(sim.step(dt).is_err());
+            assert_eq!(sim.checkpoint_bytes(b"before")?, accepted);
+            sim.step_with_certified_predictor(dt, 100_000)?;
         }
         assert_eq!(
             trial.checkpoint_bytes(b"step")?,
