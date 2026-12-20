@@ -13,7 +13,7 @@ pub use galaxy_types::{EntityId, ParticleId};
 pub use mesh::{
     CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, MeshEnergy,
     ParticleMesh, RemapReport, SlabBinding, SlabKicks, SlabWork, VolumeCic, VolumeEnergy,
-    VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins, slab_range,
+    VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins, VolumeShort, slab_range,
 };
 pub use mhd_core::Vec3;
 pub use periodic_reference::periodic_point_pair;

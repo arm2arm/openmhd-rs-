@@ -5,11 +5,14 @@ mod adjoint;
 mod balance;
 mod clocks;
 mod integrate;
+mod short;
 use super::interlace::{Pair, Shift, Transfer};
 
 pub use adjoint::FaceMomentum;
 pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
 pub use clocks::{HeldVolumeKicks, SlabKicks, VolumeKick, VolumeKickBins};
+
+pub use short::VolumeShort;
 
 use super::{ComovingParticle, Error, ParticleMesh, Vec3, allocate, positive};
 use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};
@@ -49,9 +52,9 @@ pub struct VolumeForces {
     pub particles: Vec<Vec3>,
 }
 
-/// Contributions of the two sources on one common volume-CIC grid.
+/// Contributions of the two sources under one gravity law.
 /// Both fields are accelerations, in the same target order as `forces`.
-/// The three energies sum to deposited energy less the particle diagonal.
+/// The three energies sum to the binding energy with point self terms removed.
 #[derive(Debug, PartialEq)]
 pub struct VolumeInteractions {
     pub from_gas: VolumeForces,
