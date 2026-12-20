@@ -1,6 +1,8 @@
 """Audit the measured geometry and state of each independently moved generator."""
 import gzip
 import json
+import math
+from fractions import Fraction
 from pathlib import Path
 import sys
 import zipfile
@@ -8,6 +10,24 @@ import zipfile
 import numpy as np
 import archive
 import review
+
+
+def _rounded_product_sum(x, y, z):
+    """Round x*y+z once on Python versions without math.fma."""
+    return float(Fraction(x)*Fraction(y) + Fraction(z))
+
+
+def volume_mean(volume, field):
+    """Use the archived fused accumulation order, independent of CPU dispatch."""
+    fma = getattr(math, "fma", _rounded_product_sum)
+    means = []
+    for weights, vectors in zip(volume, field, strict=True):
+        mean = [0., 0., 0.]
+        for weight, vector in zip(weights, vectors, strict=True):
+            for k, value in enumerate(vector):
+                mean[k] = fma(float(weight), float(value), mean[k])
+        means.append(mean)
+    return np.array(means)
 
 
 def measure(job, raw, uid, seconds):
@@ -47,7 +67,7 @@ def measure(job, raw, uid, seconds):
     b0 = np.array([0.125, -0.0625, 0.25])
     volume = history[:, :, 3]
     b = history[:, :, 9:12]
-    average = np.einsum("ti,tik->tk", volume, b)
+    average = volume_mean(volume, b)
     report.update(path_error=float(abs(offset).max()), correction_max=float(ratio.max()),
                   mean_error=float(np.linalg.norm(average-b0, axis=1).max()/np.linalg.norm(b0)),
                   volume_change=float(abs(volume[-1]-volume[0]).max()),
