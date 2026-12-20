@@ -3,6 +3,7 @@
 import unittest
 import numpy as np
 
+from attribute import losses, masks
 from audit_screen import compare, reconstruct
 from m2c_reduce_localized_refinement import DIVERGENCES
 from joint import Operators, TOL
@@ -56,6 +57,21 @@ class Energy(unittest.TestCase):
         f, stats = self.problem.solve()
         self.assertLess(stats["final"], stats["initial"])
         self.assertTrue(np.all(np.isfinite(delivered(self.ops, self.initial, f))))
+
+    def test_directional_cost_at_exact_matches(self):
+        mesh = dict(left=np.array([0, 1, 2]), right=np.array([1, 2, 3]))
+        sampled = np.zeros((4, 3))
+        sampled[1, 2] = 1.
+        groups = masks(mesh, sampled)
+        np.testing.assert_array_equal(groups["adjacent"], [True, False, True, False])
+        base = np.tile(self.mean, (4, 1))
+        field = base.copy()
+        field[:, 0] += 1.
+        result = losses(np.ones(4)/4, sampled, base, field, groups)
+        self.assertAlmostEqual(result["total"]["right_slope"], .75)
+        self.assertAlmostEqual(result["total"]["physical_l1_change"], (.75+(np.sqrt(2.)-1.)/4))
+        with self.assertRaises(ValueError):
+            losses(np.ones(4)/4, sampled, base, field, dict(groups, overlap=groups["other"]))
 
     def test_strict_comparisons(self):
         a = dict(physical_l1=.4, rms=dict.fromkeys(DIVERGENCES, .5))
