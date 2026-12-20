@@ -104,6 +104,8 @@ fn restore(saved: &[u8], fine: bool) -> Result<(usize, AdaptiveSteps3, Vec<Parti
     Ok((i, gas, dm))
 }
 
+pub(super) const LOCAL_GEOMETRY: &str = "local-slabs-";
+
 #[derive(Clone, Copy, PartialEq)]
 enum Route {
     SharedGravity,
@@ -273,7 +275,7 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
     if mode == "timing" && layout.is_none() {
         return timing::run(source, dest);
     }
-    let (route, mode) = if let Some(name) = mode.strip_prefix("local-slabs-") {
+    let (route, mode) = if let Some(name) = mode.strip_prefix(LOCAL_GEOMETRY) {
         (Route::LocalGeometry, name)
     } else if let Some(name) = mode.strip_prefix("slabs-") {
         (Route::Slabs, name)

@@ -54,3 +54,11 @@ benchmark's irregular sites and interval of 2⁻²⁰ with the same
 single-site split. The closing callback was reached, the failure
 restored the parent and the retry matched four serial events and the
 native endpoint. This does not resolve a non-simple moving vertex.
+
+The next pilot used the normal adaptive MPI transport. Jobs 7273,
+7275 and 7277 stopped at the direct communication plan check before
+any accepted endpoint. The original owner driver enabled peer halos
+but selected a dense transport. The local Lloyd path also needs
+sparse delivery for its restricted projection. The new selector now
+requests both settings, preserving the original routes. No validity
+check or physical threshold changed.
