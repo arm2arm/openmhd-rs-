@@ -280,9 +280,9 @@ mod tests {
                 send,
                 receive: vec![vec![]; 96],
             };
-            let build = |rows: &[usize]| {
+            let build = |owners: &[usize]| {
                 Plan::stream(rows(&repeated), cut, [42; 32], 96, |emit| {
-                    rows.iter().copied().for_each(emit);
+                    owners.iter().copied().for_each(emit);
                     Ok(())
                 })
             };
