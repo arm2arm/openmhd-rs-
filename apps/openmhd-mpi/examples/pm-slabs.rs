@@ -159,6 +159,61 @@ fn rejected(l: &MpiLayout<'_>, failed: bool) -> Check<()> {
     Ok(())
 }
 
+fn gas_geometry(step: usize) -> Check<moving_mesh::three_d::ValidatedGeometry3> {
+    let box3 = Domain3 {
+        anchor: [0.; 3],
+        width: [1.; 3],
+        boundary: Boundary3::Periodic,
+    };
+    let sites: Vec<_> = (0..8)
+        .map(|i| {
+            let position = std::array::from_fn(|k| {
+                let v = ((i >> k) & 1) as f64;
+                (0.25
+                    + 0.5 * v
+                    + 0.031 * ((i * 23 + k * 101) as f64).cos()
+                    + 0.007 * (step * i) as f64)
+                    .rem_euclid(1.)
+            });
+            Generator3 {
+                id: SampleKey3::from_words(40, i as u64, Image3::ZERO).owner,
+                position,
+                winding: Image3::ZERO,
+            }
+        })
+        .collect();
+    Ok(HalfSpaceOracle3::build(box3, &sites)?)
+}
+
+fn treepm_long(l: &MpiLayout<'_>) -> Check<()> {
+    let g = gas_geometry(0)?;
+    let p = points(3)?;
+    let masses = [0.31, 0.61, 0.39, 0.41, 0.73, 0.35, 0.1, 0.33];
+    let side = 32;
+    let pm = ParticleMesh::gaussian_split(side, 1., 0.01)?;
+    let map = pm.treepm_volume_long(&g, 300_000)?;
+    let local = slab_range(p.len(), l);
+    let slice = &p[local.clone()];
+    if l.ranks().get() > 1 {
+        // The long kernels are identical. The complementary short laws differ.
+        let other = ParticleMesh::gaussian_split(side, 1., 0.02)?;
+        let changed = other.treepm_volume_long(&g, 300_000)?;
+        let wrong = if l.rank() == 1 { &changed } else { &map };
+        rejected(
+            l,
+            wrong
+                .distributed_forces(l, &g, &masses, slice, 1.3)
+                .is_err(),
+        )?;
+    }
+    let want = map.forces(&g, &masses, &p, 1.3)?;
+    let (got, work) = map.distributed_forces(l, &g, &masses, slice, 1.3)?;
+    let equal = bits(&got.gas, &want.gas[slab_range(masses.len(), l)])
+        && bits(&got.particles, &want.particles[local]);
+    confirm(l, "treepm-long", side, masses.len() + p.len(), work, equal)?;
+    held(l, &g, &map, &p, masses)
+}
+
 // Interrupt the second masked solve of an interior close after both
 // levels have stored forces. The retry must not consume another tick.
 fn held(
@@ -260,32 +315,10 @@ fn held(
 fn gas(l: &MpiLayout<'_>, check_clocks: bool) -> Check<()> {
     let p = points(3)?;
     let local = slab_range(p.len(), l);
-    let box3 = Domain3 {
-        anchor: [0.; 3],
-        width: [1.; 3],
-        boundary: Boundary3::Periodic,
-    };
     let m = [0.31, 0.61, 0.39, 0.41, 0.73, 0.35, 0.1, 0.33];
     let own = slab_range(m.len(), l);
     for (step, side) in [5, 8].into_iter().enumerate() {
-        let sites: Vec<_> = (0..8)
-            .map(|i| {
-                let position = std::array::from_fn(|k| {
-                    let v = ((i >> k) & 1) as f64;
-                    (0.25
-                        + 0.5 * v
-                        + 0.031 * ((i * 23 + k * 101) as f64).cos()
-                        + 0.007 * (step * i) as f64)
-                        .rem_euclid(1.)
-                });
-                Generator3 {
-                    id: SampleKey3::from_words(40, i as u64, Image3::ZERO).owner,
-                    position,
-                    winding: Image3::ZERO,
-                }
-            })
-            .collect();
-        let geometry = HalfSpaceOracle3::build(box3, &sites)?;
+        let geometry = gas_geometry(step)?;
         let pm = ParticleMesh::new(side, 1.)?;
         for name in ["volume", "compensated", "interlaced", "gas-only"] {
             let map = pm.volume_cic_at(&geometry, [0.012, 0.34, -0.05], 100_000)?;
@@ -356,6 +389,15 @@ fn run(l: &MpiLayout<'_>, threads: usize) -> Check<()> {
     l.agree(&threads.to_le_bytes())?;
     if l.with_local_team(mhd_parallel::team_size)? != threads {
         return Err("inactive PM team".into());
+    }
+    let gaussian = std::env::args().nth(2).as_deref() == Some("--treepm-long");
+    l.agree(&[u8::from(gaussian)])?;
+    if gaussian {
+        treepm_long(l)?;
+        if l.rank() == 0 {
+            println!("PASS {} {threads}", l.ranks());
+        }
+        return Ok(());
     }
     dark(l)?;
     let clocks = std::env::args().nth(2);

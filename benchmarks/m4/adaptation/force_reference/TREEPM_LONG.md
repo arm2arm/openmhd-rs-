@@ -43,3 +43,14 @@ controls on nnewl2.
 A full gas plus particle TreePM model still needs a compatible short
 force and potential for the extended gas masses, followed by coupled
 tests of conservation, refinement, convergence and restart.
+
+## MPI control after the serial checks
+
+Use the same 32³ split, eight gas cells and three particles in a
+periodic unit cube. Use one, three, four and nine ranks. Use two
+workers per rank on three ranks and one elsewhere. Require exact
+binary64 forces, one copy of each FFT grid across all ranks and 13
+solves across all five boundaries of the three-level held clock.
+Check rejection of differing softenings, bins and particle histories
+and one corrupted interior response. Require collective failure and
+an unchanged, recoverable clock. Stop if any prerequisite fails.
