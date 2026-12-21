@@ -70,8 +70,8 @@ original 8³–32³ ladder still fails on accuracy as well as raw divergence.
 
 **The Rust cubic curl passed on three new seeds** with the limits fixed in
 advance. All six 16³–64³ ladders satisfy the joint rule
-([measurements](rust_curl.json)). For the O02 field the finest accuracy
-orders are 3.12 and the paired orders 1.97 to 2.01. For the oblique wave
+([measurements](rust_curl.json)). For the O02 field the three-grid
+accuracy orders are 3.12 and the paired orders 1.97 to 2.01. For the oblique wave
 they are 3.55 to 3.56 and 1.88 to 2.06. The raw strict rule passes on these
 six smooth ladders too, so they do not separate the two rules. The
 synthetic errors above do. The localized fields still need new seeds.
