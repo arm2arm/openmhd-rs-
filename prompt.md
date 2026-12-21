@@ -2975,3 +2975,7 @@ Question 1 asked to push, open and merge the M2 curl guard and M3 owner-demand b
 **22:31:30 · Claude Code (user, in this session, approximate UTC)**
 
 > Fix M2 3D moving-mesh MHD	34/39	Blocked	Accuracy on irregular and deforming meshes
+
+**23:04:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the current status is the bug with TreePM fixed? or M3 done? or M2?
