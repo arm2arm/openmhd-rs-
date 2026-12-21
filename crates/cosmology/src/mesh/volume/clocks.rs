@@ -71,7 +71,7 @@ impl VolumeKickBins {
         1 << self.depth
     }
 
-    fn check(
+    pub(super) fn check(
         &self,
         geometry: &ValidatedGeometry3,
         particles: &[ComovingParticle],

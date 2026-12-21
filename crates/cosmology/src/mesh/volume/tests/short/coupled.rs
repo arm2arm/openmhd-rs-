@@ -408,3 +408,5 @@ fn split_and_rejoin() -> Result<()> {
     assert!(error.iter().all(|v| *v < 1e-10));
     Ok(())
 }
+
+mod kicks;
