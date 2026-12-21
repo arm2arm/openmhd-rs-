@@ -19,6 +19,8 @@ use std::io::Write;
 use std::time::Instant;
 
 const AMPLITUDE: f64 = 0.1;
+/// The candidate count bounds work, not accuracy. A macro interval spans many
+/// more contacts than one capped window.
 const LIMITS: CertifiedEventLimits3 = CertifiedEventLimits3 {
     max_owner_images: 100_000,
     topology: FaceTopologyLimits3 {
@@ -27,7 +29,7 @@ const LIMITS: CertifiedEventLimits3 = CertifiedEventLimits3 {
         max_root_occurrences: 100_000,
         max_basis_checks: 50_000_000,
     },
-    max_candidate_clouds: 64,
+    max_candidate_clouds: 16_384,
 };
 
 struct Case {
@@ -411,8 +413,48 @@ fn compare(paths: [&str; 2]) -> Result<()> {
     Ok(())
 }
 
+/// Count contacts on the opening mesh without a fluid step.
+fn plan([n, mesh, macros, threads]: [&str; 4]) -> Result<()> {
+    let args = [
+        "standing",
+        n,
+        mesh,
+        "deforming",
+        "averages",
+        macros,
+        "3",
+        "1",
+        threads,
+        "-",
+    ];
+    let case = parse(&args.map(str::to_owned))?;
+    moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
+        let sim = start(&case)?;
+        let duration = ObliqueWave3::end_time() / case.macros as f64;
+        let clock = Instant::now();
+        let plan = sim
+            .plan_certified_event_indexed_witnesses(DyadicClock3::new(0., duration, 1.)?, LIMITS)?;
+        print!(
+            "PLAN {n} {mesh} {macros} {:.2} {} {}",
+            clock.elapsed().as_secs_f64(),
+            plan.witnesses().len(),
+            plan.candidate_clouds()
+        );
+        for base in 3..=7 {
+            print!(" {}", plan.coarse_knots(base)?.len() - 1);
+        }
+        println!(" {}", plan.refinement_intervals(8)?);
+        Ok(())
+    })?
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [mode, n, mesh, macros, threads] = args.as_slice() {
+        if mode == "plan" {
+            return plan([n, mesh, macros, threads]);
+        }
+    }
     if let [mode, a, b] = args.as_slice() {
         if mode == "compare" {
             return compare([a, b]);
