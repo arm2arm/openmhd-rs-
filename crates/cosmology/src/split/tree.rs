@@ -2,6 +2,7 @@
 //! The opening criterion is symmetric. Both forces are derivatives of one
 //! approximate interaction energy. See docs/C1_TREEPM.md.
 mod isolated;
+mod lanes;
 use super::{GaussianSplit, ShortRangeKernel};
 use crate::{ComovingParticle, Error, Vec3, finite_vector, positive, wrap};
 pub use isolated::{isolated_share, isolated_share_with_lanes};
@@ -35,10 +36,25 @@ pub struct ShortForces {
     pub covered_pairs: u64,
 }
 
+impl ShortForces {
+    fn empty(n: usize, nodes: usize) -> Self {
+        Self {
+            acceleration: vec![[0.; 3]; n],
+            potential: vec![0.; n],
+            energy: 0.,
+            nodes,
+            accepted_groups: 0,
+            exact_pairs: 0,
+            covered_pairs: 0,
+        }
+    }
+}
+
 #[derive(Clone, Copy)]
 pub(crate) struct Opening {
     theta: f64,
     order: Multipole,
+    pub(crate) lanes: NonZeroUsize,
 }
 
 impl Opening {
@@ -46,7 +62,11 @@ impl Opening {
         if !(0.0..=0.7).contains(&theta) {
             return Err(Error::Invalid("octree opening parameter"));
         }
-        Ok(Self { theta, order })
+        Ok(Self {
+            theta,
+            order,
+            lanes: NonZeroUsize::MIN,
+        })
     }
 }
 
@@ -323,7 +343,7 @@ struct Walk<'a> {
 }
 
 impl Walk<'_> {
-    fn exact(&mut self, i: usize, j: usize) {
+    fn exact(&mut self, i: usize, j: usize, left: usize, right: usize) {
         let t = self.tree;
         if t.bins
             .is_some_and(|(bins, target)| bins[i].max(bins[j]) != target)
@@ -346,16 +366,16 @@ impl Walk<'_> {
             )
         };
         let (a, b) = (t.particles[i].mass(), t.particles[j].mass());
-        add_scaled(&mut self.out.acceleration[i], b * f, delta);
-        add_scaled(&mut self.out.acceleration[j], -a * f, delta);
-        self.out.potential[i] += b * k;
-        self.out.potential[j] += a * k;
+        add_scaled(&mut self.out.acceleration[left], b * f, delta);
+        add_scaled(&mut self.out.acceleration[right], -a * f, delta);
+        self.out.potential[left] += b * k;
+        self.out.potential[right] += a * k;
         self.out.energy += a * b * k;
         self.out.exact_pairs += 1;
         self.out.covered_pairs += 1;
     }
 
-    fn interaction(&mut self, i: usize, j: usize, r: Vec3, d: f64) {
+    fn interaction(&mut self, i: usize, j: usize, r: Vec3, d: f64, target: &impl lanes::Target) {
         let (a, b) = (&self.tree.nodes[i], &self.tree.nodes[j]);
         let (k, f) = if self.tree.isolated {
             (-1. / d, 1. / d.powi(3))
@@ -398,7 +418,7 @@ impl Walk<'_> {
             (i, a.mass, b.mass, half_b, 1.),
             (j, b.mass, a.mass, half_a, -1.),
         ] {
-            let field = &mut self.local[id];
+            let field = &mut self.local[target.node(id)];
             field.phi += g * (other * k + half_other);
             add_scaled(&mut field.accel, sign / m, force);
             for (row, h) in field.hessian.iter_mut().zip(hessian) {
@@ -411,6 +431,10 @@ impl Walk<'_> {
     }
 
     fn visit(&mut self, i: usize, j: usize) {
+        self.descend(i, j, &mut ());
+    }
+
+    fn descend(&mut self, i: usize, j: usize, target: &mut impl lanes::Target) {
         let tree = self.tree;
         let (a, b) = (&tree.nodes[i], &tree.nodes[j]);
         let mut uniform = true;
@@ -423,6 +447,9 @@ impl Walk<'_> {
             uniform = low == high;
         }
         if i == j {
+            if target.defer(self, i, j) {
+                return;
+            }
             if let Some(front) = &mut self.frontier {
                 if a.members.len() <= front.limit || a.children.is_empty() {
                     let n = a.members.len() as u64;
@@ -433,13 +460,14 @@ impl Walk<'_> {
             if a.children.is_empty() {
                 for p in a.members.clone() {
                     for q in p + 1..a.members.end {
-                        self.exact(tree.order[p], tree.order[q]);
+                        let (u, v) = (tree.order[p], tree.order[q]);
+                        self.exact(u, v, target.particle(p, u), target.particle(q, v));
                     }
                 }
             } else {
                 for (p, &left) in a.children.iter().enumerate() {
                     for &right in &a.children[p..] {
-                        self.visit(left, right);
+                        self.descend(left, right, target);
                     }
                 }
             }
@@ -449,6 +477,9 @@ impl Walk<'_> {
         let d = dot(r, r).sqrt();
         let span = a.radius + b.radius + 128. * f64::EPSILON * tree.length;
         if d - span >= self.kernel.cutoff {
+            return;
+        }
+        if target.defer(self, i, j) {
             return;
         }
         let leaves = a.children.is_empty() && b.children.is_empty();
@@ -476,20 +507,21 @@ impl Walk<'_> {
         if leaves && !accept {
             for p in a.members.clone() {
                 for q in b.members.clone() {
-                    self.exact(tree.order[p], tree.order[q]);
+                    let (u, v) = (tree.order[p], tree.order[q]);
+                    self.exact(u, v, target.particle(p, u), target.particle(q, v));
                 }
             }
         } else if accept {
             // All pairs lie in one smooth radial branch and share one
             // periodic image, because the cutoff is below half a box.
-            self.interaction(i, j, r, d);
+            self.interaction(i, j, r, d, target);
         } else if b.children.is_empty() || (!a.children.is_empty() && a.radius >= b.radius) {
             for &child in &a.children {
-                self.visit(child, j);
+                self.descend(child, j, target);
             }
         } else {
             for &child in &b.children {
-                self.visit(i, child);
+                self.descend(i, child, target);
             }
         }
     }
@@ -566,17 +598,13 @@ pub(crate) fn calculate(
         opening,
         shift,
         local: vec![Field::default(); nodes],
-        out: ShortForces {
-            acceleration: vec![[0.; 3]; n],
-            potential: vec![0.; n],
-            energy: 0.,
-            nodes,
-            accepted_groups: 0,
-            exact_pairs: 0,
-            covered_pairs: 0,
-        },
+        out: ShortForces::empty(n, nodes),
     };
-    walk.visit(root, root);
+    if shard.is_none() && opening.lanes.get() > 1 && n > LEAF {
+        lanes::run(&mut walk, root, opening.lanes);
+    } else {
+        walk.visit(root, root);
+    }
     if let Some((rank, ranks)) = shard {
         let front = walk
             .frontier
@@ -616,6 +644,7 @@ pub(crate) fn calculate(
 
 #[cfg(test)]
 mod tests {
+    mod batched;
     use super::*;
     use crate::{EntityId, ParticleId, ParticleMesh};
     use mhd_core::cross;

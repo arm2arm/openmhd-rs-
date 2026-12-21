@@ -5,6 +5,7 @@ use std::{
     error::Error,
     fs,
     io::{self, BufWriter, Write},
+    num::NonZeroUsize,
     path::Path,
 };
 
@@ -101,7 +102,7 @@ enum ForceProfile {
     Planar,
     GaussianCic(f64),
     GaussianTsc(f64),
-    TreeTsc(f64, f64),
+    TreeTsc(f64, f64, Option<NonZeroUsize>),
 }
 
 #[derive(Clone, Copy)]
@@ -116,8 +117,14 @@ fn force_mesh(side: usize, length: f64, profile: ForceProfile) -> Result<Particl
         ForceProfile::ParticleMesh => ParticleMesh::new(side, length)?,
         ForceProfile::Planar => ParticleMesh::planar(side, length)?,
         ForceProfile::GaussianCic(eps) => ParticleMesh::gaussian_split(side, length, eps)?,
-        ForceProfile::TreeTsc(eps, theta) => ParticleMesh::gaussian_split_tsc(side, length, eps)?
-            .with_octree(theta, Multipole::Quadrupole)?,
+        ForceProfile::TreeTsc(eps, theta, lanes) => {
+            let mesh = ParticleMesh::gaussian_split_tsc(side, length, eps)?
+                .with_octree(theta, Multipole::Quadrupole)?;
+            match lanes {
+                Some(n) => mesh.with_tree_lanes(n)?,
+                None => mesh,
+            }
+        }
         ForceProfile::GaussianTsc(eps) => ParticleMesh::gaussian_split_tsc(side, length, eps)?,
     })
 }
@@ -127,7 +134,12 @@ fn run(args: &[String]) -> Result<()> {
         Some("--treepm-quadrupole") => {
             let eps = args.get(1).ok_or("missing TreePM softening")?.parse()?;
             let theta = args.get(2).ok_or("missing opening parameter")?.parse()?;
-            (ForceProfile::TreeTsc(eps, theta), &args[3..])
+            let (lanes, rest) = match &args[3..] {
+                [flag, n, rest @ ..] if flag == "--tree-lanes" => (Some(n.parse()?), rest),
+                [flag] if flag == "--tree-lanes" => return Err("missing tree lane count".into()),
+                rest => (None, rest),
+            };
+            (ForceProfile::TreeTsc(eps, theta, lanes), rest)
         }
         Some("--planar-pm") => (ForceProfile::Planar, &args[1..]),
         Some(option @ ("--gaussian-split" | "--gaussian-split-tsc")) => {
@@ -182,7 +194,7 @@ fn run(args: &[String]) -> Result<()> {
     ] = args
     else {
         return Err(concat!(
-            "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING | --treepm-quadrupole SOFTENING THETA] ",
+            "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING | --treepm-quadrupole SOFTENING THETA [--tree-lanes N]] ",
             "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN] ",
             "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
@@ -217,10 +229,15 @@ fn run(args: &[String]) -> Result<()> {
             header,
             "model=flat-lambda-cdm-gaussian-split-v1\nsoftening_comoving={eps:.17e}"
         )?,
-        ForceProfile::TreeTsc(eps, theta) => writeln!(
-            header,
-            "model=flat-lambda-cdm-treepm-quadrupole-tsc-v1\nsoftening_comoving={eps:.17e}\nopening_theta={theta:.17e}"
-        )?,
+        ForceProfile::TreeTsc(eps, theta, lanes) => {
+            writeln!(
+                header,
+                "model=flat-lambda-cdm-treepm-quadrupole-tsc-v1\nsoftening_comoving={eps:.17e}\nopening_theta={theta:.17e}"
+            )?;
+            if let Some(n) = lanes {
+                writeln!(header, "tree_lanes={n}")?;
+            }
+        }
         ForceProfile::GaussianTsc(eps) => writeln!(
             header,
             "model=flat-lambda-cdm-gaussian-split-tsc-v1\nsoftening_comoving={eps:.17e}"
@@ -337,7 +354,7 @@ fn initial_forces(args: &[String], profile: ForceProfile) -> Result<()> {
     ] = args
     else {
         return Err(concat!(
-            "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING | --treepm-quadrupole SOFTENING THETA] ",
+            "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING | --treepm-quadrupole SOFTENING THETA [--tree-lanes N]] ",
             "--initial-forces INPUT BOX_LENGTH MESH_SIDE ",
             "OMEGA_M H0 G INITIAL_A SHIFT_X SHIFT_Y SHIFT_Z"
         )

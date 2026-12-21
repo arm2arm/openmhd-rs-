@@ -149,6 +149,18 @@ impl ParticleMesh {
         Ok(self)
     }
 
+    /// Opt in to bounded, ordered batches of reciprocal short-tree jobs.
+    /// Choose the same virtual width on restart, independently of the
+    /// number of Rayon workers. One lane preserves serial addition order.
+    /// The separate Peano–Hilbert rank-share protocol is unchanged.
+    pub fn with_tree_lanes(mut self, lanes: std::num::NonZeroUsize) -> Result<Self, Error> {
+        self.opening
+            .as_mut()
+            .ok_or(Error::Invalid("tree lanes require an octree"))?
+            .lanes = lanes;
+        Ok(self)
+    }
+
     /// Diagnostic for the screened short-range correction, excluding PM.
     pub fn tree_short(
         &self,
