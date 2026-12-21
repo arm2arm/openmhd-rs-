@@ -15,7 +15,7 @@ pub use adjoint::FaceMomentum;
 pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
 pub use clocks::{HeldVolumeKicks, SlabKicks, VolumeKick, VolumeKickBins};
 
-pub use reference::VolumeTreePm;
+pub use reference::{TreePmKick, TreePmKicks, VolumeTreePm};
 pub use short::VolumeShort;
 pub use short_cross::ShortCross;
 pub use short_gas::ShortGas;
@@ -123,9 +123,9 @@ impl ParticleMesh {
     }
 
     /// Long part alone of the CIC Gaussian split, on the same origin as
-    /// the particle mesh. All forces, energies and kicks on these rows
-    /// exclude the short component. In particular, adding `tree_short`
-    /// for the points still leaves both short interactions with gas open.
+    /// the particle mesh. The ordinary force, energy and block kick
+    /// functions exclude short interactions. Use `treepm_reference`
+    /// or `TreePmKicks` for the matched volume and point corrections.
     pub fn treepm_volume_long(
         &self,
         geometry: &ValidatedGeometry3,
