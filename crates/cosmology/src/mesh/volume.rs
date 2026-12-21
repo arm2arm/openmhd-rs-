@@ -5,6 +5,7 @@ mod adjoint;
 mod balance;
 mod clocks;
 mod integrate;
+mod reference;
 mod short;
 mod short_cross;
 mod short_gas;
@@ -14,6 +15,7 @@ pub use adjoint::FaceMomentum;
 pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
 pub use clocks::{HeldVolumeKicks, SlabKicks, VolumeKick, VolumeKickBins};
 
+pub use reference::VolumeTreePm;
 pub use short::VolumeShort;
 pub use short_cross::ShortCross;
 pub use short_gas::ShortGas;
