@@ -1,5 +1,9 @@
 # TreePM force and clock comparisons
 
+The [50 Mpc/h pair tests](pair-response/README.md) compare CIC PM and
+TreePM against a periodic point-force reference. The bare PM case
+reverses the force on four selected grid-aligned pairs.
+
 The [distributed FFT experiment](SLABS.md) compares the original
 rank-zero PM path with a four-rank slab solve on the static force cases.
 
