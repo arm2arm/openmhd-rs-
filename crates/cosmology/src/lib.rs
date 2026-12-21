@@ -130,7 +130,7 @@ pub struct ComovingSystem {
     scale_factor: f64,
     particles: Vec<ComovingParticle>,
     force: Vec<Vec3>,
-    block_mesh_force: Option<Vec<Vec3>>,
+    block_mesh_force: Option<block::Endpoint>,
     block_short_range: Option<std::sync::Arc<split::ShortRange>>,
 }
 
@@ -162,14 +162,15 @@ impl ComovingSystem {
         for particle in &mut particles {
             particle.position = particle.position.map(|x| wrap(x, mesh.box_length()));
         }
-        let force = mesh.forces(&particles, background.gravitational_constant())?;
+        let (force, block_mesh_force) =
+            block::Endpoint::initial(&mesh, &particles, background.gravitational_constant())?;
         Ok(Self {
             background,
             mesh,
             scale_factor,
             particles,
             force,
-            block_mesh_force: None,
+            block_mesh_force,
             block_short_range: None,
         })
     }

@@ -226,3 +226,8 @@ original 64³ receipt as `tree-large.json`. Submit the archived
 field digest and the per-rank work against the original distributed
 output. Repeated evaluation at one epoch does not test time evolution
 or eliminate the need for domain-local state and a distributed FFT.
+
+## Particle evolution at 128³
+
+See the [50 Mpc/h TreePM pilot](box128/README.md) for early-time accuracy,
+worker counts, synchronized restart and the limits of the measurements.
