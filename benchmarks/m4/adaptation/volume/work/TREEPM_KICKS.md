@@ -88,3 +88,60 @@ The edit inventory is 27 → 28 → 27. Report the maximum absolute A and B
 components at block ends and edits. Require that a rejected edit
 preserves the checkpoint. Stop on failure. A pass cannot supersede the
 failed 2³ test.
+
+## Odd lattice results
+
+The [raw three-site control](treepm_kicks_3.json) at `1f3548e628`
+passed the registered rollback, matched-block and adaptive replay
+checks. Slurm 7913 stopped after all seven guard tests passed because
+single-threaded libtest prepended the test name to three of the
+15 lines. Jobs 7914–7916 had no scientific output. Slurm 7921
+verified the binary and input digests again and stripped only the
+`test path ... ` prefixes. All 15 sorted records matched the prior
+run byte for byte. Jobs 7922–7924 used that same release binary.
+
+| Quantity | First block | After split, second block |
+| --- | ---: | ---: |
+| Gas cells | 27 | 28 |
+| Mixed-clock face commits | 216 | 232 |
+| Long solves | 6 | 6 |
+| Short interactions evaluated | 84,944,046 | 213,014,152 |
+| Maximum absolute net force | 1.32e−15 | 4.83e−15 |
+| Maximum geometric conservation residual | 0 | 2.86e−21 |
+| Gas work | 2.82574e−6 | 8.48485e−6 |
+| Particle work | 5.86965e−4 | 7.97988e−4 |
+| Gas energy minus work, change | 5.66e−15 | −4.81e−15 |
+| Particle kinetic energy minus work, change | −2.40e−17 | −1.39e−17 |
+| Total energy change including binding | 3.43879e−5 | 3.91654e−5 |
+
+The split and merge changed instantaneous binding by +1.64028e−8 and
++8.95878e−8. The largest absolute change in any conserved gas or
+particle total at an edit was 2.67e−15 or less. Pressure stayed above
+0.99998. After the second block, maximum independent divergence was
+1.04e−7 (linear cell least squares), 2.18e−7 (arithmetic face mean)
+and 3.54e−7 (limited face reconstruction). After the merge the last
+measure reached 4.28e−7. The split checkpoint had 5,611 bytes. Reopening
+it reproduced the second block, selected the same child for retirement
+and returned all 5,443 final bytes unchanged.
+
+The mixed and all-fine first blocks differ by at most 5.93e−8 in gas
+integrals, 3.49e−10 in particle position and 4.85e−8 in specific canonical
+momentum. The all-fine variant uses three long solves. This short test
+establishes neither a speed advantage nor convergence. The nonzero
+energy residual with binding, the independent divergence trends and
+the two-site failure remain open. This test has prescribed translation,
+fixed physical scale and one process.
+
+To reproduce the three-site experiment after the original controls,
+use the pinned source with the project toolchain and run the following
+tests in order, stopping on failure.
+
+```sh
+set -eu
+for case_name in rollback matched_first_block split_restart_merge
+do
+  cargo test --release --locked -p cosmology --lib \
+    "mesh::volume::tests::short::coupled::evolve::odd_${case_name}" \
+    -- --ignored --exact --nocapture
+done
+```
