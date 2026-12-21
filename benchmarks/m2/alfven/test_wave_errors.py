@@ -1,8 +1,9 @@
 """Reject incomplete or altered physical histories before the six-frame extraction."""
 from copy import deepcopy
+import json
 import unittest
 
-from wave_errors import GUIDE, campaign, check, extract
+from wave_errors import GUIDE, campaign, check, exact_prefix, extract
 
 
 def sample(time, step):
@@ -40,6 +41,18 @@ class Histories(unittest.TestCase):
         self.assertEqual(data["initial"], .1)
         self.assertAlmostEqual(data["last"], .12)
         self.assertEqual(data["divergence_max"]["face_limited"], .3)
+
+    def test_exact_physical_prefix(self):
+        body = json.dumps(self.records[:1], sort_keys=True, allow_nan=False).encode()
+        exact_prefix(body, self.records, 1)
+        for field, value in (("step", 0.), ("volume", 1), ("gas_budget", -0.)):
+            changed = deepcopy(self.records)
+            changed[0]["before"][field] = value
+            self.assertEqual(changed, self.records)
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "changed physical prefix"):
+                exact_prefix(body, changed, 1)
+        with self.assertRaises(ValueError):
+            exact_prefix(body, [], 1)
 
     def test_bad_review_digest(self):
         with self.assertRaisesRegex(ValueError, "original review"):

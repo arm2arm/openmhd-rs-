@@ -1,0 +1,368 @@
+{
+  "families": {
+    "xy": {
+      "changes": {
+        "cell_ls": {
+          "fine_orthogonal_rms": 0.3988333322258964,
+          "raw_change": 0.27971846426370767,
+          "resolved": {
+            "analytic": 0.14669631667344327,
+            "gain": 0.03112018777315562,
+            "orthogonal": 0.10190195981710871
+          },
+          "signed": {
+            "analytic_power": 0.8697057461458036,
+            "error_power": 0.3604165128881911,
+            "interaction": -0.9504037947702867
+          },
+          "strictly_decreasing": false
+        },
+        "face_limited": {
+          "fine_orthogonal_rms": 0.6840600571247065,
+          "raw_change": 0.4418131011702464,
+          "resolved": {
+            "analytic": 0.1142465785469015,
+            "gain": 0.03527797741481987,
+            "orthogonal": 0.29228854520852515
+          },
+          "signed": {
+            "analytic_power": 1.0040226783939916,
+            "error_power": 0.6653552446299132,
+            "interaction": -1.2275648218536586
+          },
+          "strictly_decreasing": false
+        },
+        "face_mean": {
+          "fine_orthogonal_rms": 0.45426963034622825,
+          "raw_change": 0.35594158820597604,
+          "resolved": {
+            "analytic": 0.1922856236273355,
+            "gain": 0.0480454919256193,
+            "orthogonal": 0.11561047265302124
+          },
+          "signed": {
+            "analytic_power": 0.9462579548020992,
+            "error_power": 0.3444497134952995,
+            "interaction": -0.9347660800914226
+          },
+          "strictly_decreasing": false
+        }
+      },
+      "levels": [
+        {
+          "cells": 512,
+          "checks": {
+            "analytic": {
+              "scaled_arithmetic_gap": 1.2434497875801752e-15,
+              "signed_means": {
+                "cell_ls": -0.005472030213164505,
+                "face_limited": -2.658592899458913e-17,
+                "face_mean": 4.685489140934761e-17
+              }
+            },
+            "cubic": {
+              "scaled_arithmetic_gap": 1.5348833315442788e-15,
+              "signed_means": {
+                "cell_ls": -0.004728621559272273,
+                "face_limited": 2.1281702799764296e-18,
+                "face_mean": 1.866860615748478e-18
+              }
+            }
+          },
+          "faces": 4067,
+          "mean_error": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metric_sha256": "ec94b1dcc453975deb20138db8cf94fbdc80c00a6cec9bc875069cda94f96b73",
+          "n": 8,
+          "operators": {
+            "cell_ls": {
+              "analytic_power": 0.3197157072400503,
+              "error_power": 0.18361574802181038,
+              "gain": 0.3854307158299989,
+              "interaction": -0.3929749066728467,
+              "orthogonal_power": 0.0628605944764582,
+              "outside_arithmetic_rms": 0.09814069951691134,
+              "raw": 0.3321995613919651,
+              "scaled_residual": 0.01876904840835667
+            },
+            "face_limited": {
+              "analytic_power": 0.739926692475437,
+              "error_power": 0.4476948324688314,
+              "gain": 0.3123318408167409,
+              "interaction": -1.0176480530902823,
+              "orthogonal_power": 0.09779275078632044,
+              "outside_arithmetic_rms": 0.2535812203718538,
+              "raw": 0.412278391204276,
+              "scaled_residual": 0.02922214447581078
+            },
+            "face_mean": {
+              "analytic_power": 0.3881530539779868,
+              "error_power": 0.20914373189773536,
+              "gain": 0.4170540643578446,
+              "interaction": -0.4525444904471151,
+              "orthogonal_power": 0.07723924619603739,
+              "outside_arithmetic_rms": 0.0,
+              "raw": 0.3804632642300792,
+              "scaled_residual": 0.02001321958654097
+            }
+          },
+          "physical_L1": 0.07514514413903903,
+          "relative_L1": 0.49913882509398355,
+          "scaled_reference_uncertainty": 1.8277769539621946e-09
+        },
+        {
+          "cells": 4096,
+          "checks": {
+            "analytic": {
+              "scaled_arithmetic_gap": 5.284661597215745e-15,
+              "signed_means": {
+                "cell_ls": 2.8904138808921564e-05,
+                "face_limited": 6.6554042044227075e-18,
+                "face_mean": -8.061137506567093e-18
+              }
+            },
+            "cubic": {
+              "scaled_arithmetic_gap": 8.393286066166183e-15,
+              "signed_means": {
+                "cell_ls": -0.0013782002397689124,
+                "face_limited": -6.545109779052899e-18,
+                "face_mean": -2.564439589186656e-17
+              }
+            }
+          },
+          "faces": 32229,
+          "mean_error": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metric_sha256": "14d0e7bf45b610f0565616d85cda548f5e056705822fc45355d03303975e6214",
+          "n": 16,
+          "operators": {
+            "cell_ls": {
+              "analytic_power": 1.140820197732692,
+              "error_power": 0.5238913165019332,
+              "gain": 0.43449991213487693,
+              "interaction": -1.2902678441122883,
+              "orthogonal_power": 0.15906802689441224,
+              "outside_arithmetic_rms": 0.20431555306610366,
+              "raw": 0.6119180256556728,
+              "scaled_residual": 0.01580436194619206
+            },
+            "face_limited": {
+              "analytic_power": 2.0113907748237096,
+              "error_power": 1.2902806761493577,
+              "gain": 0.36059188353094357,
+              "interaction": -2.572199173626528,
+              "orthogonal_power": 0.46793816175345676,
+              "outside_arithmetic_rms": 0.5937908781063752,
+              "raw": 0.8540914923745224,
+              "scaled_residual": 0.02485595918880467
+            },
+            "face_mean": {
+              "analytic_power": 1.4449983938381554,
+              "error_power": 0.5938486346954202,
+              "gain": 0.48216035110353683,
+              "interaction": -1.4965549218422074,
+              "orthogonal_power": 0.20636089705489888,
+              "outside_arithmetic_rms": 0.0,
+              "raw": 0.7364048524360552,
+              "scaled_residual": 0.016825746840601227
+            }
+          },
+          "physical_L1": 0.03312896937835319,
+          "relative_L1": 0.19095412020362468,
+          "scaled_reference_uncertainty": 1.1878758667290682e-08
+        }
+      ]
+    },
+    "xyz": {
+      "changes": {
+        "cell_ls": {
+          "fine_orthogonal_rms": 0.1035275698754158,
+          "raw_change": 0.06940852019836725,
+          "resolved": {
+            "analytic": 0.020110396806003582,
+            "gain": 0.02262276507078184,
+            "orthogonal": 0.02667535832158181
+          },
+          "signed": {
+            "analytic_power": 0.10498186817016103,
+            "error_power": 0.03130606693867115,
+            "interaction": -0.06687941491046492
+          },
+          "strictly_decreasing": false
+        },
+        "face_limited": {
+          "fine_orthogonal_rms": 0.16906993863450287,
+          "raw_change": 0.07694667865936117,
+          "resolved": {
+            "analytic": 0.02358494018621309,
+            "gain": 0.004785539369483895,
+            "orthogonal": 0.04857619910366415
+          },
+          "signed": {
+            "analytic_power": 0.12595128623886626,
+            "error_power": 0.08286094321852482,
+            "interaction": -0.13186555079802986
+          },
+          "strictly_decreasing": false
+        },
+        "face_mean": {
+          "fine_orthogonal_rms": 0.12016171241806334,
+          "raw_change": 0.09518473167490021,
+          "resolved": {
+            "analytic": 0.03305684140862522,
+            "gain": 0.0320809436162509,
+            "orthogonal": 0.030046946650024123
+          },
+          "signed": {
+            "analytic_power": 0.14230623971287698,
+            "error_power": 0.034796626489030286,
+            "interaction": -0.08191813452700702
+          },
+          "strictly_decreasing": false
+        }
+      },
+      "levels": [
+        {
+          "cells": 512,
+          "checks": {
+            "analytic": {
+              "scaled_arithmetic_gap": 7.820133429703447e-16,
+              "signed_means": {
+                "cell_ls": -0.0001172499418349011,
+                "face_limited": 1.2746538910809394e-18,
+                "face_mean": -2.290158713693911e-18
+              }
+            },
+            "cubic": {
+              "scaled_arithmetic_gap": 7.722988915048745e-16,
+              "signed_means": {
+                "cell_ls": 0.00011016482974097311,
+                "face_limited": 6.6308915484618834e-18,
+                "face_mean": 3.839004779862705e-18
+              }
+            }
+          },
+          "faces": 4067,
+          "mean_error": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metric_sha256": "353f94c1e1adfd35513674f0a8bd07b381aa501040a33c4dd7c42a7483a7a46a",
+          "n": 8,
+          "operators": {
+            "cell_ls": {
+              "analytic_power": 0.03453673352883154,
+              "error_power": 0.017974487386057225,
+              "gain": 0.36274859115898744,
+              "interaction": -0.04401716419602907,
+              "orthogonal_power": 0.003949487437504371,
+              "outside_arithmetic_rms": 0.026059476817726062,
+              "raw": 0.09216320696926562,
+              "scaled_residual": 0.005880579805857282
+            },
+            "face_limited": {
+              "analytic_power": 0.07998687344475341,
+              "error_power": 0.036470781312233504,
+              "gain": 0.4223498771833076,
+              "interaction": -0.09240885453817009,
+              "orthogonal_power": 0.009780788225571596,
+              "outside_arithmetic_rms": 0.08505170825235525,
+              "raw": 0.15507675589467568,
+              "scaled_residual": 0.008395782527975598
+            },
+            "face_mean": {
+              "analytic_power": 0.04082112898848648,
+              "error_power": 0.02026444978748891,
+              "gain": 0.3916552031433716,
+              "interaction": -0.04966664284391806,
+              "orthogonal_power": 0.005157227911771887,
+              "outside_arithmetic_rms": 0.0,
+              "raw": 0.10685942135374554,
+              "scaled_residual": 0.006244136806686865
+            }
+          },
+          "physical_L1": 0.021375558104449188,
+          "relative_L1": 0.5318328437057555,
+          "scaled_reference_uncertainty": 2.21952574996003e-09
+        },
+        {
+          "cells": 4096,
+          "checks": {
+            "analytic": {
+              "scaled_arithmetic_gap": 2.0983215165415457e-15,
+              "signed_means": {
+                "cell_ls": -0.0006980371704460798,
+                "face_limited": 1.3791810899100104e-17,
+                "face_mean": 3.4189106159092027e-18
+              }
+            },
+            "cubic": {
+              "scaled_arithmetic_gap": 1.8516375367957372e-15,
+              "signed_means": {
+                "cell_ls": -0.0004527977055828022,
+                "face_limited": -1.4835439677553388e-17,
+                "face_mean": -1.191281430867398e-17
+              }
+            }
+          },
+          "faces": 32229,
+          "mean_error": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "metric_sha256": "d7708ba7a31ce97c31185f50d2af93e96ccb4ae8e34d0ff70e76871ec886b38e",
+          "n": 16,
+          "operators": {
+            "cell_ls": {
+              "analytic_power": 0.06117430093455591,
+              "error_power": 0.025917930218826286,
+              "gain": 0.5015324474349636,
+              "interaction": -0.0609868081334502,
+              "orthogonal_power": 0.010717957724309099,
+              "outside_arithmetic_rms": 0.06531690479811753,
+              "raw": 0.16157172716763288,
+              "scaled_residual": 0.003509425249900839
+            },
+            "face_limited": {
+              "analytic_power": 0.12874264033507885,
+              "error_power": 0.06854626821288441,
+              "gain": 0.44286510672631996,
+              "interaction": -0.14345403436571183,
+              "orthogonal_power": 0.028584644149874567,
+              "outside_arithmetic_rms": 0.15977246980406987,
+              "raw": 0.23202343455403684,
+              "scaled_residual": 0.0057226185493091395
+            },
+            "face_mean": {
+              "analytic_power": 0.08478003509271158,
+              "error_power": 0.031013252086399365,
+              "gain": 0.557847273098774,
+              "interaction": -0.07497144740604811,
+              "orthogonal_power": 0.014438837131241358,
+              "outside_arithmetic_rms": 0.0,
+              "raw": 0.20204415302864576,
+              "scaled_residual": 0.0038400892585783103
+            }
+          },
+          "physical_L1": 0.009635270036047923,
+          "relative_L1": 0.20426491409179937,
+          "scaled_reference_uncertainty": 4.790243511418777e-09
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "all-analytic-divergence/original-three-operator-response.tar.gz": "6800b9cc15b03abbb83657d467f59f10fa7bebe8432f2030c65a6ae8dc92fa11",
+    "cubic-support/original-cubic-support-study.tar.gz": "0ad2c13326100080d442a8a4bd2bf85b81174fd5376f201155dc7e0001ec0e77",
+    "paired-divergence-residuals/original/verification.json": "2aa4c901af52da9d99671757d4ced3affb6ba814bea97effbf50cffd75512a4c",
+    "refinement-references/observed-localized-references.tar.gz": "3a33d223d0f1c2d94aff8e06441868c07efe6b88ea4c83fef290362eb233c219"
+  }
+}

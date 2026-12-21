@@ -1,0 +1,72 @@
+{
+  "family": "xy",
+  "n": 8,
+  "faces": 4067,
+  "edges": 7110,
+  "metric": "ec94b1dcc453975deb20138db8cf94fbdc80c00a6cec9bc875069cda94f96b73",
+  "cubic": "a02350d4960ad5acf3d7e2bc9ecfbca216b0ffce13437bd3a8cf7c650edbcb76",
+  "reference": "f0b9e7a4970cd0049a02af22056a682fdaaec9c0c6d38a2685bf4bedd960c74f",
+  "packet": "3d550e24db0c65a60bdde86f67bc51e17be2cee5fb72b5b473bf8a57ef61ae8c",
+  "output": "4d85ac076c7521a704d15ada0941a417064b846fbd0f883c767677d2d267415e",
+  "reference_checks": {
+    "scaled_line_bound": 8.818808826878716e-12,
+    "scaled_surface_gap": 5.636862182498594e-11,
+    "scaled_embedded_change": 5.1776201788061395e-09,
+    "scaled_normal_gap_max": 2.114321680467979e-08
+  },
+  "scaled_closure": {
+    "full": 3.4841531810427777e-15,
+    "fluctuation": 2.223417043343845e-15,
+    "line": 1.482278028895897e-15
+  },
+  "arithmetic_split": {
+    "exact_cells_rms": 0.6230193046591631,
+    "reconstruction_rms": 0.45732235009644484,
+    "total_rms": 0.3804632642300794,
+    "cosine": -0.7941588059299268,
+    "scaled_replay_gap": 3.861010632304901e-15
+  },
+  "scores": {
+    "candidate": {
+      "relative": 0.6819545535671346,
+      "lower": 0.6819545529640825,
+      "upper": 0.6819545541701868,
+      "scaled_l1": 0.016773542842794434,
+      "scaled_normal_max": 0.7276862536597325,
+      "scaled_normal_uncertainty_max": 5.991809723016497e-07
+    },
+    "sampled": {
+      "relative": 0.802365193766172,
+      "lower": 0.8023651931199475,
+      "upper": 0.8023651944123965,
+      "scaled_l1": 0.0197351962572958,
+      "scaled_normal_max": 82.26544300350598,
+      "scaled_normal_uncertainty_max": 5.991809723016497e-07
+    },
+    "zero": {
+      "relative": 1.0,
+      "lower": 0.999999999282915,
+      "upper": 1.000000000717085,
+      "scaled_l1": 0.02459627662144963,
+      "scaled_normal_max": 1.0039339588821607,
+      "scaled_normal_uncertainty_max": 5.991809723016497e-07
+    },
+    "arithmetic": {
+      "relative": 0.7106909148655144,
+      "lower": 0.710690914252159,
+      "upper": 0.7106909154788698,
+      "scaled_l1": 0.0174803503343833,
+      "scaled_normal_max": 0.8107308737682862,
+      "scaled_normal_uncertainty_max": 5.991809723016497e-07
+    },
+    "analytic_cells": {
+      "relative": 0.5152181241122247,
+      "lower": 0.5152181235689547,
+      "upper": 0.5152181246554947,
+      "scaled_l1": 0.012672447501048645,
+      "scaled_normal_max": 0.6470101447217543,
+      "scaled_normal_uncertainty_max": 5.991809723016497e-07
+    }
+  },
+  "better": true
+}

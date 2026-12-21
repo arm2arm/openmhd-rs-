@@ -65,7 +65,66 @@ fn add_scaled(a: &mut Vec3, scale: f64, b: Vec3) {
     }
 }
 
+fn minimum_image(a: Vec3, b: Vec3, length: f64) -> Vec3 {
+    sub(b, a).map(|d| d - length * (d / length).round())
+}
+
+/// Same shifted short law as an exact tree pair. Split the radial panels
+/// at the spline joins, Gaussian length scales and support boundary.
+pub(crate) struct ShortPotential {
+    pub knots: [f64; 8],
+    pub cutoff: f64,
+    kernel: ShortRangeKernel,
+    shift: f64,
+}
+
+impl ShortPotential {
+    pub fn value(&self, r: f64) -> f64 {
+        if r >= self.cutoff {
+            0.
+        } else {
+            self.kernel.potential(r, self.shift)
+        }
+    }
+}
+
+impl GaussianSplit {
+    pub(crate) fn short_potential(&self) -> ShortPotential {
+        let k = self.kernel;
+        let s = k.spline_radius;
+        let d = k.inv_diameter.recip();
+        let mut knots = [0.5 * s, s, 0.5 * d, d, 2. * d, 3. * d, 4. * d, k.cutoff];
+        knots.sort_unstable_by(f64::total_cmp);
+        ShortPotential {
+            knots,
+            cutoff: k.cutoff,
+            kernel: k,
+            shift: k.shift(),
+        }
+    }
+
+    // Pair of unit masses, G = 1. Both sites must already be wrapped.
+    pub(crate) fn direct_pair(&self, length: f64) -> impl Fn(Vec3, Vec3) -> Option<(Vec3, f64)> {
+        let k = self.kernel;
+        let shift = k.shift();
+        move |a, b| {
+            let d = minimum_image(a, b, length);
+            let square = dot(d, d);
+            if square >= k.cutoff * k.cutoff {
+                return None;
+            }
+            let r = square.sqrt();
+            let factor = k.radial_factor(r);
+            Some((d.map(|v| factor * v), k.potential(r, shift)))
+        }
+    }
+}
+
 impl ShortRangeKernel {
+    fn shift(self) -> f64 {
+        libm::erfc(self.cutoff * self.inv_diameter) / self.cutoff
+    }
+
     // Integral of r * radial_factor(r), continuous at both spline joins.
     fn potential(self, r: f64, shift: f64) -> f64 {
         let t = self.inv_diameter * r;
@@ -198,7 +257,7 @@ impl Tree<'_> {
         if self.isolated {
             return sub(b, a);
         }
-        sub(b, a).map(|d| d - self.length * (d / self.length).round())
+        minimum_image(a, b, self.length)
     }
 }
 
@@ -490,7 +549,7 @@ pub(crate) fn calculate(
     let root = tree.build(0..n, [0.5 * length; 3], length, 0)?;
     let nodes = tree.nodes.len();
     let kernel = split.kernel;
-    let shift = libm::erfc(kernel.cutoff * kernel.inv_diameter) / kernel.cutoff;
+    let shift = kernel.shift();
     if shard.is_some_and(|(rank, ranks)| rank >= ranks.get()) {
         return Err(Error::Invalid("octree rank"));
     }

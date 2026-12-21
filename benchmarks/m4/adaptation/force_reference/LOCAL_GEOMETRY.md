@@ -154,3 +154,52 @@ mpiexec -n 4 "$exe" 1 "$out/start" owner-density-local-slabs-live8-pair3-mixed-f
 cmp "$out/serial" "$out/local"
 cmp "$out/local" "$out/retry"
 ```
+
+## Sixteen-block results
+
+The direct runs used the same executable, numerical settings and
+sampling schedule. Rank-changing recovery used the two-rank opening
+from 7285. Slurm 7325 matched the full 16-block diagnostic trace
+to the independently checked slab control. All five final native
+files agreed byte for byte. The gas ended at 72 cells after 3 merges,
+11 splits and two blocks without an edit. The maximum final joint
+defect was 5.21e−18 or less.
+
+| Job | Ranks | Elapsed s | Serial / elapsed | Peak rank KiB | Solver bytes | Assembly bytes | Pending transfers |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 7320 | serial | 1,141.32 | 1.00 | 34,088 | 0 | 0 | 0 |
+| 7321 | 2 | 578.64 | 1.97 | 179,332 | 15,153,240 | 278,440 | 212 |
+| 7322 | 4 | 353.84 | 3.23 | 184,844 | 30,934,592 | 917,880 | 516 |
+| 7323 | 8 | 231.66 | 4.93 | 188,912 | 52,549,656 | 2,527,000 | 988 |
+| 7324 | 2 → 8 | 218.81 | — | 188,732 | 49,516,808 | 2,372,160 | 928 |
+
+The last time covers blocks 2–16 only. The MPI cases spanned two
+nodes with one worker per rank. Each time is a single maximum across
+ranks. Solver and assembly bytes count gravity traffic across ranks
+and exclude the moving mesh. No conclusion about production scaling,
+large problems or the speed of hierarchical clocks follows. Replicated
+state still limits memory scaling. The unchanged divergence peaks of
+0.01433, 0.02185 and 0.02124 still exceed the 1e−10 criterion.
+
+[The archive](../../../../tests/reference/m4_adaptation/6f7f9daa9b/geometry16.zip)
+stores native endpoints and per-rank logs. Replay 7373 checks every
+gas commit and kick, each scientific row and the native restart. It
+also rejects a damaged file and the wrong starting point. Run
+`python3 -B benchmarks/m4/adaptation/force_reference/test_geometry_recovery.py -v`
+or use `--report` for the table inputs.
+
+For fresh trajectories use the previous block-one checkpoint and
+same build. Run the independent cases in separate allocations and
+compare only after they all finish.
+
+```sh
+"$exe" serial new owner-density-live8-pair3-mixed-end "$out/serial16"
+mpiexec -n 2 "$exe" 1 new owner-density-local-slabs-live8-pair3-mixed-end "$out/two16"
+mpiexec -n 4 "$exe" 1 new owner-density-local-slabs-live8-pair3-mixed-end "$out/four16"
+mpiexec -n 8 "$exe" 1 new owner-density-local-slabs-live8-pair3-mixed-end "$out/eight16"
+mpiexec -n 8 "$exe" 1 "$out/start" owner-density-local-slabs-live8-pair3-mixed-end "$out/retry16"
+for f in two16 four16 eight16 retry16
+do
+  cmp "$out/serial16" "$out/$f"
+done
+```

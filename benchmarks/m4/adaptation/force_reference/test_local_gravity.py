@@ -49,9 +49,9 @@ def read_run(data, job, r, local, profile):
     return out, kicks, float(elapsed), int(kib), phases
 
 
-def trajectory(data, ref, job, mode, clock, ranks, begin, end, profile=False):
+def trajectory(data, ref, job, mode, clock, ranks, begin, end, profile=False, executable=CANDIDATE):
     gas, trace = ref[clock]
-    exe = PROFILE if profile else CANDIDATE
+    exe = PROFILE if profile else executable
     stats = inspect_state(data[f"{job}/end.bin"], 8, True, clock == "fine", gas[:end], exe,
                           band=(3, True))
     owners = []
