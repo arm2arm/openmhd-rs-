@@ -172,6 +172,25 @@ fn write_face<const MODE: u8>(
     Ok(())
 }
 
+fn read_distance(
+    input: &mut Decoder<'_>,
+    packed: bool,
+    centroid: Vec3,
+    normal: Vec3,
+) -> Wire<(f64, bool)> {
+    let explicit = !packed || input.boolean()?;
+    let distance = if explicit {
+        positive(input)?
+    } else {
+        let d = moments::dot(centroid, normal);
+        if !d.is_finite() || d <= 0. {
+            return Err("invalid replayed plane distance".into());
+        }
+        d
+    };
+    Ok((distance, explicit))
+}
+
 fn read_face<const MODE: u8>(
     input: &mut Decoder<'_>,
     motion: &Drift<'_>,
@@ -213,16 +232,7 @@ fn read_face<const MODE: u8>(
         (vector(input)?, positive(input)?, vector(input)?)
     };
     let centroid_offset = vector(input)?;
-    let explicit = !grouped(MODE) || input.boolean()?;
-    let plane_distance = if explicit {
-        positive(input)?
-    } else {
-        let d = moments::dot(centroid_offset, normal);
-        if !d.is_finite() || d <= 0. {
-            return Err("invalid replayed plane distance".into());
-        }
-        d
-    };
+    let (plane_distance, explicit) = read_distance(input, grouped(MODE), centroid_offset, normal)?;
     let covariance = match MODE {
         FLUX | REPLAY_FLUX | BLOCKS | OWNED | LOCAL_MOMENTS => None,
         VERTICES | REPLAY => Some(incident::read_tensor(input)?),
@@ -340,10 +350,10 @@ struct Inventory<const MODE: u8> {
 impl<const MODE: u8> Inventory<MODE> {
     #[cfg(test)]
     fn new(pair: &patch::Paired, index: (usize, bool)) -> Self {
-        Self::prepare(pair, index, false)
+        Self::prepare(pair, index, false, TILE)
     }
 
-    fn prepare(pair: &patch::Paired, index: (usize, bool), compact: bool) -> Self {
+    fn prepare(pair: &patch::Paired, index: (usize, bool), compact: bool, tile: usize) -> Self {
         let c = pair.cost;
         Self {
             cells: Vec::with_capacity(c.global_cells),
@@ -352,7 +362,9 @@ impl<const MODE: u8> Inventory<MODE> {
             } else {
                 Vec::with_capacity(c.global_faces)
             },
-            publication: compact.then(|| Publication::new(c.global_faces, c.incident_faces)),
+            publication: compact.then(|| {
+                Publication::new(c.global_faces, c.incident_faces, c.global_cells <= tile)
+            }),
             incidence: if owner_fans(MODE) {
                 Vec::new()
             } else {
@@ -432,7 +444,7 @@ impl<const MODE: u8> Inventory<MODE> {
             *cut.owners.get(index).ok_or("drift owner index")? == cut.rank,
             packet.len(),
         );
-        self.append_cell(&mut input, motion, patch, cut)?;
+        self.append_cell(&mut input, motion, patch, cut, 0)?;
         input.finish()
     }
 
@@ -442,6 +454,7 @@ impl<const MODE: u8> Inventory<MODE> {
         motion: &Drift<'_>,
         patch: &LocalSupportedGeometry3,
         cut: SupportCut<'_>,
+        base: usize,
     ) -> Wire<()> {
         let index = self.cells.len();
         let generator = motion.at(index)?;
@@ -485,6 +498,7 @@ impl<const MODE: u8> Inventory<MODE> {
             self.report.published_faces += count;
         }
         for _ in 0..count {
+            let offset = base + input.consumed().len();
             let raw = if grouped(MODE) {
                 None
             } else {
@@ -542,7 +556,7 @@ impl<const MODE: u8> Inventory<MODE> {
                 // Both incident owners verified this face above. Reuse their
                 // existing sides after the final global face index is known.
                 if let Some(rows) = &mut self.publication {
-                    mesh(rows.push(&face, local))?;
+                    mesh(rows.push(&face, local, offset))?;
                 } else {
                     u32::try_from(self.faces.len()).map_err(|_| "drift face overflow")?;
                     self.faces.push(face);
@@ -668,7 +682,7 @@ impl<const MODE: u8> Inventory<MODE> {
 }
 
 impl patch::Paired {
-    pub(super) fn publish<const MODE: u8>(
+    pub(super) fn publish<const MODE: u8, const CELLS_PER_TILE: usize>(
         self,
         motion: &Drift<'_>,
         cut: SupportCut<'_>,
@@ -696,12 +710,12 @@ impl patch::Paired {
                 Err("invalid owner patch".into())
             },
         )?;
-        let mut state = Inventory::<MODE>::prepare(&self, index, compact);
+        let mut state = Inventory::<MODE>::prepare(&self, index, compact, CELLS_PER_TILE);
         if MODE != FULL {
             state.report.polygon_check_bytes = incident::compare(&self.patch, cut, layout, team)?;
         }
-        for (tile, placement) in owners.chunks(TILE).enumerate() {
-            let start = tile * TILE;
+        for (tile, placement) in owners.chunks(CELLS_PER_TILE).enumerate() {
+            let start = tile * CELLS_PER_TILE;
             let grouped = grouped(MODE).then(|| blocks::Tile::new(start, placement));
             let placement = grouped
                 .as_ref()
@@ -764,6 +778,10 @@ impl patch::Paired {
                 decoded?;
             } else {
                 agree(layout, decoded)?;
+            }
+            if let (Some(rows), Some(group)) = (&mut state.publication, grouped) {
+                let own = group.ranks.iter().position(|&r| r == cut.rank);
+                state.report.deferred_publication = rows.retain_tile(packets, group.slots, own);
             }
         }
         agree(layout, on_team(team, || state.finish(self, length)))

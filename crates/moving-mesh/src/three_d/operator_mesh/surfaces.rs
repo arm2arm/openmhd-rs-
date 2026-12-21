@@ -38,7 +38,7 @@ pub(super) fn project(g: &ValidatedGeometry3, j: usize) -> OperatorFace3 {
     from_row(g, &f)
 }
 
-fn from_row(g: &ValidatedGeometry3, f: &super::super::SharedFace3) -> OperatorFace3 {
+pub(super) fn from_row(g: &ValidatedGeometry3, f: &super::super::SharedFace3) -> OperatorFace3 {
     OperatorFace3 {
         left: f.left as usize,
         right: f.right.map(|i| i as usize),
