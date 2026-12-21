@@ -2971,3 +2971,7 @@ Question 1 asked to push, open and merge the M2 curl guard and M3 owner-demand b
 **22:28:00 · Claude Code (user, in this session, approximate UTC)**
 
 > can you review all project and make milestones status, which is most show stopper?
+
+**22:31:30 · Claude Code (user, in this session, approximate UTC)**
+
+> Fix M2 3D moving-mesh MHD	34/39	Blocked	Accuracy on irregular and deforming meshes
