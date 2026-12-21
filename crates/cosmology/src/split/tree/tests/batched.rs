@@ -65,6 +65,69 @@ fn compare(points: &[ComovingParticle], a: &ShortForces, b: &ShortForces) {
 }
 
 #[test]
+fn uniform_fine_bin_preserves_every_node_moment_and_inherited_field() {
+    let particles = fixture();
+    let n = particles.len();
+    let levels = vec![3; n];
+    let split = GaussianSplit::new(&[], 1. / 32., 1., 0.008, 6).unwrap();
+    let kernel = split.kernel;
+    let expansion = |uniform: bool, width| {
+        let mut order: Vec<_> = (0..n).collect();
+        order.sort_unstable_by_key(|&i| particles[i].id());
+        let mut tree = Tree {
+            particles: &particles,
+            positions: particles
+                .iter()
+                .map(|p| p.position().map(|x| wrap(x, 1.)))
+                .collect(),
+            order,
+            nodes: Vec::new(),
+            length: 1.,
+            isolated: false,
+            bins: uniform.then_some((&levels, 3)),
+        };
+        let root = tree.build(0..n, [0.5; 3], 1., 0).unwrap();
+        let nodes = tree.nodes.len();
+        let mut walk = Walk {
+            frontier: None,
+            tree: &tree,
+            kernel,
+            gravity: 1.,
+            opening: Opening::new(0.5, Multipole::Quadrupole).unwrap(),
+            shift: kernel.shift(),
+            local: vec![Field::default(); nodes],
+            out: ShortForces::empty(n, nodes),
+        };
+        if width == 1 {
+            walk.visit(root, root);
+        } else {
+            lanes::run(&mut walk, root, count(width));
+        }
+        walk.distribute(root);
+        assert!(walk.out.accepted_groups > 0);
+        let mut bits = Vec::new();
+        for (node, field) in tree.nodes.iter().zip(walk.local) {
+            let level = if uniform { 3 } else { 0 };
+            assert_eq!((node.low, node.high), (level, level));
+            let values = [node.mass, node.radius, field.phi]
+                .into_iter()
+                .chain(node.center)
+                .chain(node.second.into_iter().flatten())
+                .chain(field.accel)
+                .chain(field.hessian.into_iter().flatten());
+            bits.extend(values.map(f64::to_bits));
+        }
+        (bits, walk.out)
+    };
+    for width in [1, 3, 19, 144, usize::MAX] {
+        let (reference, unbinned) = expansion(false, width);
+        let (fine, binned) = mhd_parallel::with_team(count(4), || expansion(true, width)).unwrap();
+        assert_eq!(reference, fine);
+        identical(&unbinned, &binned);
+    }
+}
+
+#[test]
 fn periodic_lanes_preserve_uniform_clocks_and_rank_shares() {
     let points = fixture();
     let uniform = vec![3; points.len()];

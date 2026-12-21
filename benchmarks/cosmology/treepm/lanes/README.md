@@ -96,6 +96,10 @@ Use a fresh Linux build and output directory. Set `OMP_NUM_THREADS`,
 [tree tests](../../../../crates/cosmology/src/split/tree/tests/batched.rs)
 include uniform level 3 versus unbinned bitwise agreement, mixed-bin
 direct counts, rank shares, momentum, potential closure and rollback.
+The follow-up in job 7960 compares the internal node centers, masses,
+radii, second moments and inherited potential, acceleration and Hessian
+bitwise at widths 1, 3, 19, 144 and `usize::MAX`. Only the test source
+changed after the timings.
 
 ```bash
 set -euo pipefail
