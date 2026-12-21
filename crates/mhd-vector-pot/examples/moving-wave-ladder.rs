@@ -9,7 +9,7 @@ use mhd_vector_pot::{
     operators3::independent_divergence,
 };
 use moving_mesh::three_d::{
-    Boundary3, Domain3, Generator3, Image3, Vec3,
+    Boundary3, Domain3, Generator3, Image3, ValidatedGeometry3, Vec3,
     fit::{FitOrder3, SampleKey3},
     kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
     operator_mesh::OperatorMesh3,
@@ -154,16 +154,30 @@ fn start(case: &Case) -> Result<PeriodicMhd3> {
             (g.id, w)
         })
         .collect();
+    let initial = |g: &ValidatedGeometry3, owner| {
+        let sample = case.wave.sample(g, owner, 0.)?;
+        Ok((sample.state, sample.mean_field))
+    };
+    let model = case.wave.model()?;
+    if case.methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters {
+        // The resolved limiters are defined on the split translated path.
+        return PeriodicMhd3::from_projected_integrals_with_split_methods(
+            domain,
+            &sites,
+            velocity,
+            [0.; 3],
+            model,
+            case.methods,
+            initial,
+        );
+    }
     PeriodicMhd3::from_conserved_integrals_with_projected_field(
         domain,
         &sites,
         velocity,
-        case.wave.model()?,
+        model,
         case.methods,
-        |g, owner| {
-            let sample = case.wave.sample(g, owner, 0.)?;
-            Ok((sample.state, sample.mean_field))
-        },
+        initial,
     )
 }
 
