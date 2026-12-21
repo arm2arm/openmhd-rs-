@@ -286,7 +286,9 @@ impl HalfSpaceOracle3 {
         )
     }
 
-    /// Stage only incident rows and compact measurements until assignment.
+    /// Stage incident rows and ordered topology until assignment. For
+    /// one tile the original blocks supply demanded measurements. Larger
+    /// drifts stage compact measurements and release each tile promptly.
     /// The callback uses cell geometry and face endpoints. It must not
     /// request a dense export. Finish with distribute_owner_faces after
     /// checking that this drift admits a restricted operator.
@@ -346,8 +348,14 @@ impl HalfSpaceOracle3 {
                 owners,
                 rank: layout.rank(),
             };
-            let (mut result, cost, mut report) =
-                paired.publish::<MODE>(&motion, cut, layout, team, length, ((n, wide), compact))?;
+            let (mut result, cost, mut report) = paired.publish::<MODE, TILE>(
+                &motion,
+                cut,
+                layout,
+                team,
+                length,
+                ((n, wide), compact),
+            )?;
             if let Some(assign) = producers {
                 report.flux_moments = Some(publish::flux::complete(
                     &mut result.geometry,

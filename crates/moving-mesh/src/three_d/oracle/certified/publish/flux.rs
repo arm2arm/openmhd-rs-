@@ -197,10 +197,10 @@ pub(in super::super) fn complete(
     let received = agree(layout, layout.direct_messages(&sent))?;
     let imported = agree(layout, on_team(team, || plan.read(&received)))?;
     let returned = agree(layout, layout.direct_messages(&receipts(&received)))?;
-    agree(
+    let projections = agree(
         layout,
-        if returned == receipts(&sent) && geometry.accepts_tensors(&imported) {
-            Ok(())
+        if returned == receipts(&sent) {
+            mesh(geometry.prepare_tensors(&imported))
         } else {
             Err("flux moment receipt mismatch".into())
         },
@@ -212,7 +212,7 @@ pub(in super::super) fn complete(
             .map(Vec::len)
             .sum::<usize>();
     let count = imported.len();
-    geometry.install_tensors(imported);
+    geometry.install_tensors(imported, projections);
     let resident = geometry.faces.iter().filter(|f| f.detail.is_some()).count();
     Ok([resident, plan.send.iter().map(Vec::len).sum(), count, bytes])
 }

@@ -119,10 +119,16 @@ fn exercise_routes(distributed: bool, compact: bool) -> Wire<()> {
                 let [patch, extra, entries, projection, _, assigned_slots] =
                     report.publication_storage.unwrap();
                 assert!(patch >= report.incident_faces);
-                assert_eq!(
-                    (extra, entries, projection),
-                    (0, n, n - report.incident_faces)
-                );
+                assert_eq!((extra, entries, projection), (0, n, 0));
+                assert_eq!(report.deferred_publication.is_some(), layout.id != 0);
+                if let Some([all, kept, headers, slots, tile, hash, extra]) =
+                    report.deferred_publication
+                {
+                    assert_eq!(kept, all);
+                    assert!(kept >= report.imported_bytes && headers >= size_of::<Vec<u8>>());
+                    assert_eq!(slots, sites.len() * size_of::<usize>());
+                    assert!(tile > 0 && hash > 0 && extra > 0);
+                }
                 assert_eq!(assigned_slots, patch.max(report.flux_moments.unwrap()[0]));
                 cut = staged;
                 assert_eq!(cut.geometry.surface_routing()[8], 0);
@@ -231,6 +237,106 @@ fn exercise_routes(distributed: bool, compact: bool) -> Wire<()> {
         assert_eq!(format!("{expected:?}"), format!("{:?}", g.faces()));
         assert_eq!(g.surface_routing()[8], count);
         assert!(std::ptr::eq(g.faces(), g.faces()));
+        Ok(())
+    };
+    std::thread::scope(|s| {
+        let tasks: Vec<_> = Rank::network(3)
+            .into_iter()
+            .map(|r| s.spawn(move || run(r)))
+            .collect();
+        for job in tasks {
+            job.join().unwrap()?;
+        }
+        Ok(())
+    })
+}
+
+#[test]
+fn single_tile_replay_matches_forced_eager_tiles_and_dense_promotion() -> Wire<()> {
+    let (domain, sites) = super::super::super::tests::fixture();
+    let start = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+    let path = GeneratorPath3::new(start.geometry());
+    let velocities = sites.iter().map(|g| (g.id, [0.; 3])).collect();
+    let motion = Drift {
+        path: &path,
+        velocities: &velocities,
+        dt: 0.25,
+    };
+    let owners = [0, 1, 0, 1, 0, 1, 0, 1];
+    let run = |layout: Rank| -> Wire<()> {
+        let cut = SupportCut {
+            owners: &owners,
+            rank: layout.id,
+        };
+        let epoch = [22; 32];
+        let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
+        let work = cloud.clipping(true);
+        let pair = || {
+            work.paired(&epoch, &owners, layout.id, &layout, None, true)?
+                .ok_or_else(|| String::from("unexpected retry"))
+        };
+        let (mut eager, cost, before) = pair()?.publish::<LOCAL_MOMENTS, 3>(
+            &motion,
+            cut,
+            &layout,
+            None,
+            work.length,
+            ((8, false), true),
+        )?;
+        let (mut next, checked, after) = pair()?.publish::<LOCAL_MOMENTS, 8>(
+            &motion,
+            cut,
+            &layout,
+            None,
+            work.length,
+            ((8, false), true),
+        )?;
+        let n = eager.geometry.face_count();
+        assert_eq!(cost, checked);
+        assert_eq!(before.deferred_publication, None);
+        assert_eq!(
+            before.publication_storage.unwrap()[3],
+            n - before.incident_faces
+        );
+        assert_eq!(after.publication_storage.unwrap()[3], 0);
+        assert_eq!(
+            after.deferred_publication.is_some(),
+            n > after.incident_faces
+        );
+        if let Some([all, kept, ..]) = after.deferred_publication {
+            assert_eq!(all > kept, layout.id != 2);
+        }
+        let jobs = |g: &ValidatedGeometry3, emit: &mut dyn FnMut(usize)| {
+            for _ in 0..g.face_count() {
+                emit(2);
+            }
+            Ok(())
+        };
+        let deliver = |support: &mut SupportedGeometry3| {
+            flux::complete(
+                &mut support.geometry,
+                cut,
+                flux::Assignment::Compact(&jobs),
+                epoch,
+                &layout,
+                None,
+            )
+        };
+        assert_eq!(deliver(&mut eager)?, deliver(&mut next)?);
+        let assigned: Vec<_> = (0..n).filter(|_| layout.id == 2).collect();
+        mesh(eager.distribute_owner_faces(&assigned))?;
+        mesh(next.distribute_owner_faces(&assigned))?;
+        assert_eq!(
+            eager.geometry.surface_routing(),
+            next.geometry.surface_routing()
+        );
+        if layout.id == 2 {
+            assert_eq!(next.geometry.surface_routing()[0], 0);
+        }
+        assert_eq!(
+            format!("{:?}", eager.geometry.faces()),
+            format!("{:?}", next.geometry.faces())
+        );
         Ok(())
     };
     std::thread::scope(|s| {
