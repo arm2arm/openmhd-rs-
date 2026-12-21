@@ -20,7 +20,7 @@ type Entry = (usize, f64);
 
 /// Logical counts for this rank. Staging buffers and the process high-water
 /// mark are separate from the number of grid nodes owned at each phase.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub struct SlabWork {
     pub sources: usize,
     pub deposited_nodes: usize,

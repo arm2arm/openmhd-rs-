@@ -244,6 +244,10 @@ impl ParticleMesh {
         self.side
     }
 
+    pub(crate) fn short_kernel(&self) -> Option<crate::split::ShortRangeKernel> {
+        self.split.as_ref().map(|split| split.kernel)
+    }
+
     pub(crate) fn comoving_softening(&self) -> Option<f64> {
         self.split.as_ref().map(|split| split.softening)
     }
@@ -404,7 +408,7 @@ impl ParticleMesh {
             .transpose()
     }
 
-    pub(super) fn combine_tree(short: &[Vec3], long: &[Vec3]) -> Result<Vec<Vec3>, Error> {
+    pub(crate) fn combine_tree(short: &[Vec3], long: &[Vec3]) -> Result<Vec<Vec3>, Error> {
         if short.len() != long.len() {
             return Err(Error::Invalid("inconsistent TreePM force lengths"));
         }

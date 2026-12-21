@@ -76,6 +76,57 @@ impl Endpoint {
     }
 }
 
+/// Dyadic bin in ln(a) from the synchronized starting acceleration.
+pub(crate) struct BinRule {
+    log_width: f64,
+    log_limit_scale: f64,
+    maximum: u8,
+}
+
+impl BinRule {
+    pub(crate) fn new(
+        background: FlatLambdaCdm,
+        scale_start: f64,
+        scale_end: f64,
+        eta: f64,
+        softening: f64,
+        maximum: u8,
+    ) -> Result<Self, Error> {
+        positive(eta, "block timestep accuracy")?;
+        if maximum > 16 {
+            return Err(Error::Invalid("block timestep depth above sixteen"));
+        }
+        let start = scale_start.ln();
+        let end = positive(scale_end, "ending scale factor")?.ln();
+        let width = positive(end - start, "advancing block timestep interval")?;
+        let ceiling_hubble = background.hubble(scale_end)?;
+        Ok(Self {
+            log_width: width.ln(),
+            log_limit_scale: ceiling_hubble.ln()
+                + 0.5 * (std::f64::consts::LN_2 + eta.ln() + softening.ln() + 3.0 * start),
+            maximum,
+        })
+    }
+
+    pub(crate) fn bin(&self, [x, y, z]: Vec3) -> Result<u8, Error> {
+        let norm = x.hypot(y).hypot(z);
+        let mut bin = 0;
+        if norm > 0.0 {
+            positive(norm, "initial acceleration for block timestep")?;
+            let limit = self.log_limit_scale - 0.5 * norm.ln();
+            let mut log_interval = self.log_width;
+            while log_interval > limit {
+                if bin == self.maximum {
+                    return Err(Error::Invalid("block timestep requires a finer bin"));
+                }
+                bin += 1;
+                log_interval -= std::f64::consts::LN_2;
+            }
+        }
+        Ok(bin)
+    }
+}
+
 impl ComovingSystem {
     /// Advance the Gaussian-split gravity system with adaptive block steps.
     ///
@@ -97,29 +148,19 @@ impl ComovingSystem {
         let softening = self.mesh.comoving_softening().ok_or(Error::Invalid(
             "block timestep without Gaussian-split gravity",
         ))?;
-        let start = self.scale_factor.ln();
-        let end = positive(scale_end, "ending scale factor")?.ln();
-        let width = positive(end - start, "advancing block timestep interval")?;
-        let ceiling_hubble = self.background.hubble(scale_end)?;
-        let log_limit_scale = ceiling_hubble.ln()
-            + 0.5 * (std::f64::consts::LN_2 + eta.ln() + softening.ln() + 3.0 * start);
+        let rule = BinRule::new(
+            self.background,
+            self.scale_factor,
+            scale_end,
+            eta,
+            softening,
+            maximum_bin,
+        )?;
+        let (start, end) = (self.scale_factor.ln(), scale_end.ln());
         let mut bins = vec![Vec::new(); usize::from(maximum_bin) + 1];
         let mut particle_bins = Vec::with_capacity(self.particles.len());
-        for (index, &[x, y, z]) in self.force.iter().enumerate() {
-            let norm = x.hypot(y).hypot(z);
-            let mut bin = 0;
-            if norm > 0.0 {
-                positive(norm, "initial acceleration for block timestep")?;
-                let limit = log_limit_scale - 0.5 * norm.ln();
-                let mut log_interval = width.ln();
-                while log_interval > limit {
-                    if bin == maximum_bin {
-                        return Err(Error::Invalid("block timestep requires a finer bin"));
-                    }
-                    bin += 1;
-                    log_interval -= std::f64::consts::LN_2;
-                }
-            }
+        for (index, &force) in self.force.iter().enumerate() {
+            let bin = rule.bin(force)?;
             particle_bins.push(bin);
             bins[usize::from(bin)].push(index);
         }

@@ -2959,3 +2959,9 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **09:39:40 · Codex (user, in this session, approximate UTC)**
 
 > check if nnewl2 cluster can run jobs,  its back to production
+
+## 2026-12-21
+
+**23:09:00 · Claude Code (user, in this session, approximate UTC)**
+
+> the parallel treePM algorithm looks like not implemented in parallel manner, what about peano hylbert curves loadbalancing and bhtree or kdtree for short ranges forces? I think we discussed long time ago to  implement it, and there where amyn imßlementations trials, go head and fix M3 we want to carry large scale cosmological simulations soon.

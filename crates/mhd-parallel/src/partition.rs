@@ -25,6 +25,16 @@ pub enum Curve {
 }
 
 const BITS: u32 = 21;
+/// Bits per axis of a three-dimensional curve key.
+pub const KEY_BITS: u32 = BITS;
+
+/// Position of a cell of the 2^21-per-axis grid on the Peano–Hilbert curve.
+/// Every octree cell at depth d is one contiguous key range: the leading 3d
+/// bits of the key are the position of that cell on the curve of depth d.
+pub fn hilbert_key(cell: [u64; 3]) -> u64 {
+    debug_assert!(cell.iter().all(|&x| x < 1 << BITS));
+    hilbert(cell)
+}
 
 fn grid(position: [f64; 3], origin: [f64; 3], width: [f64; 3]) -> Result<[u64; 3], String> {
     let mut axes = [0; 3];
@@ -233,6 +243,23 @@ mod tests {
         }
         assert_eq!(hilbert([0, 0, 0]), 0);
         assert_eq!(hilbert([(1 << BITS) - 1, 0, 0]), u64::MAX >> 1);
+    }
+
+    #[test]
+    fn octree_cells_are_contiguous_key_ranges() {
+        let mut state = 0x9e37_79b9_7f4a_7c15u64;
+        for _ in 0..2000 {
+            let cell: [u64; 3] = std::array::from_fn(|_| {
+                state = state.wrapping_mul(0xd129_0ddb_53c4_3e49).wrapping_add(1);
+                state >> (64 - BITS)
+            });
+            let key = hilbert_key(cell);
+            for depth in 0..=BITS {
+                let low = BITS - depth;
+                let corner = hilbert_key(cell.map(|x| x >> low << low));
+                assert_eq!(key >> (3 * low), corner >> (3 * low));
+            }
+        }
     }
 
     #[test]

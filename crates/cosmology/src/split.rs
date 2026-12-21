@@ -9,14 +9,14 @@ const CUTOFF_WIDTHS: f64 = 8.0;
 pub(crate) struct GaussianSplit {
     pub(crate) filter: Vec<f64>,
     pub(crate) softening: f64,
-    kernel: ShortRangeKernel,
+    pub(crate) kernel: ShortRangeKernel,
 }
 
 #[derive(Clone, Copy)]
-struct ShortRangeKernel {
-    cutoff: f64,
+pub(crate) struct ShortRangeKernel {
+    pub(crate) cutoff: f64,
     inv_diameter: f64,
-    spline_radius: f64,
+    pub(crate) spline_radius: f64,
     inv_spline_cube: f64,
 }
 
@@ -70,7 +70,7 @@ impl GaussianSplit {
 }
 
 impl ShortRangeKernel {
-    fn radial_factor(&self, distance: f64) -> f64 {
+    pub(crate) fn radial_factor(&self, distance: f64) -> f64 {
         let t = distance * self.inv_diameter;
         let tail = FRAC_2_SQRT_PI * t * (-t * t).exp();
         if distance >= self.spline_radius {
