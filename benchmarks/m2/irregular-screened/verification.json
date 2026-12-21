@@ -1,0 +1,326 @@
+{
+  "archive_sha256": "9ca74836a436b815f654025a8b6d4be7dc8eaf05da264d77edadd28091028ca8",
+  "cases": [
+    {
+      "binary_sha256": "f5e3928366e3177c72b3921ef00c581f8dcd0c63cc257bdf35e21e9c4e9e9921",
+      "controls": {
+        "condition": 10.83222896339642,
+        "defect": 9.897898473054667e-15,
+        "largest": 82,
+        "smallest": 47
+      },
+      "eligible": false,
+      "family": "xy",
+      "generator_sha256": "f9c983c92b1c7a031e23ffe2f547f0dbdb5a46e984dceffc1f5cc93556758109",
+      "mean": 1.6537313270695963e-19,
+      "metric_input_sha256": "ec94b1dcc453975deb20138db8cf94fbdc80c00a6cec9bc875069cda94f96b73",
+      "n": 8,
+      "operator_gap": 8.548717289613706e-16,
+      "output_sha256": "e896a481daeb42fdd5fad90869c7eba58f8f61d54797c6f0a79fdee4a8ccbe68",
+      "regions": {
+        "adjacent": {
+          "cosine": -0.6192411811441877,
+          "observed_rms": 0.08577922389498853,
+          "predicted_rms": 0.07567917800643353,
+          "slopes": {
+            "screened": {
+              "observed": -0.0029975746143657196,
+              "predicted": 0.001300396175312774,
+              "same_sign": false
+            }
+          }
+        },
+        "nonzero": {
+          "cosine": 0.5810579394408528,
+          "observed_rms": 0.12386127026104873,
+          "predicted_rms": 0.11492244576893272,
+          "slopes": {
+            "screened": {
+              "observed": 0.0020045263217410942,
+              "predicted": 0.00267037578857662,
+              "same_sign": true
+            }
+          }
+        },
+        "other": {
+          "cosine": -0.5001797858019235,
+          "observed_rms": 0.011490254642431124,
+          "predicted_rms": 0.01964511213855643,
+          "slopes": {
+            "screened": {
+              "observed": 0.00024654127786196973,
+              "predicted": 0.0005137047259043103,
+              "same_sign": true
+            }
+          }
+        }
+      },
+      "residual_sha256": "f3e0e4d786e86c88c742f57c5469194c286a2257ace7bcb76a402fcddf63b93e",
+      "signed": 3.383181940231684e-18,
+      "third_moment_input_sha256": "b4aa73f54f3f8656bf339184b42dd008e69ed65ddf1245b82f4af023b4d50a72",
+      "total": {
+        "cosine": 0.19703069516829966,
+        "observed_rms": 0.15110167263950136,
+        "predicted_rms": 0.13899797464775948,
+        "slopes": {
+          "screened": {
+            "observed": -0.0007465070147626556,
+            "predicted": 0.004484476689793704,
+            "same_sign": false
+          }
+        }
+      }
+    },
+    {
+      "binary_sha256": "f5e3928366e3177c72b3921ef00c581f8dcd0c63cc257bdf35e21e9c4e9e9921",
+      "controls": {
+        "condition": 10.233257513804768,
+        "defect": 1.1138842398363685e-14,
+        "largest": 84,
+        "smallest": 44
+      },
+      "eligible": false,
+      "family": "xy",
+      "generator_sha256": "fe2f5084c69b3a88fae037fbe55a8b6cb6b6c51c9b3c02708201b0177a1f22ca",
+      "mean": 6.39317807859649e-20,
+      "metric_input_sha256": "14d0e7bf45b610f0565616d85cda548f5e056705822fc45355d03303975e6214",
+      "n": 16,
+      "operator_gap": 2.4868995751603505e-15,
+      "output_sha256": "b127c09ddac0d88a36bf2ba6d2305218b9245c238466bd2e64b9c093e5df533e",
+      "regions": {
+        "adjacent": {
+          "cosine": 0.32476322445948547,
+          "observed_rms": 0.03991443468544075,
+          "predicted_rms": 0.054301282806199544,
+          "slopes": {
+            "axial_with_reference": {
+              "observed": -0.0023748496469564173,
+              "predicted": 0.0011057081975641755,
+              "same_sign": false
+            },
+            "screened": {
+              "observed": -0.0007106270055676578,
+              "predicted": 0.0022696285650559075,
+              "same_sign": false
+            }
+          }
+        },
+        "nonzero": {
+          "cosine": 0.5618019813974932,
+          "observed_rms": 0.07613154630118721,
+          "predicted_rms": 0.10376630760626127,
+          "slopes": {
+            "axial_with_reference": {
+              "observed": -0.0015250446309860984,
+              "predicted": 0.0018875226948625891,
+              "same_sign": false
+            },
+            "screened": {
+              "observed": 0.003237546286181115,
+              "predicted": 0.005394538453953806,
+              "same_sign": true
+            }
+          }
+        },
+        "other": {
+          "cosine": -0.10721944635604061,
+          "observed_rms": 0.004693367763996425,
+          "predicted_rms": 0.0132868435327769,
+          "slopes": {
+            "axial_with_reference": {
+              "observed": -0.0009833895903130735,
+              "predicted": 0.000553286025624011,
+              "same_sign": false
+            },
+            "screened": {
+              "observed": 0.0004995302461333328,
+              "predicted": 0.0005104433884085888,
+              "same_sign": true
+            }
+          }
+        }
+      },
+      "residual_sha256": "b6e9f80e331882a6d896343f844f23ee459794f3681933be5e3b46167cef394f",
+      "signed": 3.790272781703462e-19,
+      "third_moment_input_sha256": "0cdcf02d5ce346dbd02df7c617bed185dc0c92e38b1a0a8ef68c27dfd283cca6",
+      "total": {
+        "cosine": 0.506099961077211,
+        "observed_rms": 0.08608833916063341,
+        "predicted_rms": 0.11786694243807545,
+        "slopes": {
+          "axial_with_reference": {
+            "observed": -0.004883283868255589,
+            "predicted": 0.0035465169180507756,
+            "same_sign": false
+          },
+          "screened": {
+            "observed": 0.00302644952674679,
+            "predicted": 0.008174610407418303,
+            "same_sign": true
+          }
+        }
+      }
+    },
+    {
+      "binary_sha256": "f5e3928366e3177c72b3921ef00c581f8dcd0c63cc257bdf35e21e9c4e9e9921",
+      "controls": {
+        "condition": 10.83222896339642,
+        "defect": 9.897898473054667e-15,
+        "largest": 82,
+        "smallest": 47
+      },
+      "eligible": true,
+      "family": "xyz",
+      "generator_sha256": "f9c983c92b1c7a031e23ffe2f547f0dbdb5a46e984dceffc1f5cc93556758109",
+      "mean": 3.6859664403730444e-20,
+      "metric_input_sha256": "353f94c1e1adfd35513674f0a8bd07b381aa501040a33c4dd7c42a7483a7a46a",
+      "n": 8,
+      "operator_gap": 3.885780586188048e-16,
+      "output_sha256": "b68fa6dd3cc1c42c8524f97e8e5ade55e95046bf2a68a93ccf13e3392a7af6d9",
+      "regions": {
+        "adjacent": {
+          "cosine": -0.4489627256746609,
+          "observed_rms": 0.017045218808904656,
+          "predicted_rms": 0.020775672824596,
+          "slopes": {
+            "screened": {
+              "observed": -0.0006629022646201347,
+              "predicted": 0.0006031672922739666,
+              "same_sign": false
+            }
+          }
+        },
+        "nonzero": {
+          "cosine": 0.7010593982188047,
+          "observed_rms": 0.03660074988495153,
+          "predicted_rms": 0.042902960301263476,
+          "slopes": {
+            "screened": {
+              "observed": 0.0007306745869951183,
+              "predicted": 0.001500054109501259,
+              "same_sign": true
+            }
+          }
+        },
+        "other": {
+          "cosine": -0.5870186499304213,
+          "observed_rms": 0.002445574267112303,
+          "predicted_rms": 0.00539373097580964,
+          "slopes": {
+            "screened": {
+              "observed": -3.705363096410588e-05,
+              "predicted": 0.00015710794351904734,
+              "same_sign": false
+            }
+          }
+        }
+      },
+      "residual_sha256": "89471f3af3189e8e3d8d2e15a44548c6d943aa63b8e6063805685150ade4e762",
+      "signed": 2.608676189086033e-19,
+      "third_moment_input_sha256": "b4aa73f54f3f8656bf339184b42dd008e69ed65ddf1245b82f4af023b4d50a72",
+      "total": {
+        "cosine": 0.48139532398998186,
+        "observed_rms": 0.04044916822235259,
+        "predicted_rms": 0.04797275182607159,
+        "slopes": {
+          "screened": {
+            "observed": 3.07186914108778e-05,
+            "predicted": 0.002260329345294273,
+            "same_sign": true
+          }
+        }
+      }
+    },
+    {
+      "binary_sha256": "f5e3928366e3177c72b3921ef00c581f8dcd0c63cc257bdf35e21e9c4e9e9921",
+      "controls": {
+        "condition": 10.233257513804768,
+        "defect": 1.1138842398363685e-14,
+        "largest": 84,
+        "smallest": 44
+      },
+      "eligible": false,
+      "family": "xyz",
+      "generator_sha256": "fe2f5084c69b3a88fae037fbe55a8b6cb6b6c51c9b3c02708201b0177a1f22ca",
+      "mean": 1.9898448137173924e-20,
+      "metric_input_sha256": "d7708ba7a31ce97c31185f50d2af93e96ccb4ae8e34d0ff70e76871ec886b38e",
+      "n": 16,
+      "operator_gap": 7.771561172376096e-16,
+      "output_sha256": "14e40de676f44df718a8d7e623a382772190ef381f4ce3922fb0b7daaf30cdf0",
+      "regions": {
+        "adjacent": {
+          "cosine": 0.2965632452415824,
+          "observed_rms": 0.010963099396667413,
+          "predicted_rms": 0.014837469454915623,
+          "slopes": {
+            "axial_with_reference": {
+              "observed": -0.0006268260039759664,
+              "predicted": 0.0003009249775486478,
+              "same_sign": false
+            },
+            "screened": {
+              "observed": -0.00016435875148319623,
+              "predicted": 0.0006297645731319503,
+              "same_sign": false
+            }
+          }
+        },
+        "nonzero": {
+          "cosine": 0.6564571372790552,
+          "observed_rms": 0.022664773497853074,
+          "predicted_rms": 0.03312075147839308,
+          "slopes": {
+            "axial_with_reference": {
+              "observed": -0.0005388502122305244,
+              "predicted": 0.00040666707398709975,
+              "same_sign": false
+            },
+            "screened": {
+              "observed": 0.000585559906780371,
+              "predicted": 0.001431379050234408,
+              "same_sign": true
+            }
+          }
+        },
+        "other": {
+          "cosine": -0.09910644201113988,
+          "observed_rms": 0.001085603007191289,
+          "predicted_rms": 0.0035762244352216697,
+          "slopes": {
+            "axial_with_reference": {
+              "observed": -0.0002486587328804484,
+              "predicted": 0.00013733803360501987,
+              "same_sign": false
+            },
+            "screened": {
+              "observed": 0.0002453211266068351,
+              "predicted": 0.00014174371747948067,
+              "same_sign": true
+            }
+          }
+        }
+      },
+      "residual_sha256": "50dd6e7e48d2a3524487d6076ff6bf6e07539c843e08469702a066a8790b64fb",
+      "signed": 1.8308734153134455e-19,
+      "third_moment_input_sha256": "0cdcf02d5ce346dbd02df7c617bed185dc0c92e38b1a0a8ef68c27dfd283cca6",
+      "total": {
+        "cosine": 0.5882856479034393,
+        "observed_rms": 0.025200397615502322,
+        "predicted_rms": 0.03646812388278438,
+        "slopes": {
+          "axial_with_reference": {
+            "observed": -0.0014143349490869392,
+            "predicted": 0.0008449300851407674,
+            "same_sign": false
+          },
+          "screened": {
+            "observed": 0.0006665222819040098,
+            "predicted": 0.002202887340845839,
+            "same_sign": true
+          }
+        }
+      }
+    }
+  ],
+  "eligible": false
+}

@@ -102,7 +102,7 @@ impl<'a> Endpoint<'a> {
             .into_iter()
             .map(|j| {
                 let flux = rates.face(mesh.face_ref(j)?)?.volume_flux;
-                let f = &mesh.faces()[j];
+                let f = mesh.local_face(j)?;
                 Ok((j, f, Some((f.area, flux))))
             })
             .collect::<Result<_>>()?;

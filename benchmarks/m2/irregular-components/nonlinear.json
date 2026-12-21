@@ -1,0 +1,106 @@
+{
+  "xy": {
+    "decomposition": {
+      "cell_ls": {
+        "full_minus_cap": -0.03289729132473501,
+        "full_rms": 0.2993022700672301,
+        "interaction": -0.06376659038013582,
+        "plane_minus_cap": 0.033609641331618756,
+        "plane_rms": 0.36580920272358386,
+        "vertical_rms": 0.1397571695844936
+      },
+      "face_limited": {
+        "full_minus_cap": -0.001967744676538763,
+        "full_rms": 0.41031064652773724,
+        "interaction": -0.06884027846974297,
+        "plane_minus_cap": 0.02726848191943465,
+        "plane_rms": 0.43954687312371066,
+        "vertical_rms": 0.2097466363280262
+      },
+      "face_mean": {
+        "full_minus_cap": -0.0183011221039015,
+        "full_rms": 0.3621621421261777,
+        "interaction": -0.10236940334663379,
+        "plane_minus_cap": 0.07921697132030758,
+        "plane_rms": 0.4596802355503868,
+        "vertical_rms": 0.14908018506963427
+      }
+    },
+    "family": "xy",
+    "full_relative_l1": 0.1909038543281487,
+    "observer": "f5e3928366e3177c72b3921ef00c581f8dcd0c63cc257bdf35e21e9c4e9e9921",
+    "operator_gaps": {
+      "additivity": 8.58271786974285e-15,
+      "full": 8.237854842718662e-15,
+      "plane": 6.8389738316909644e-15,
+      "z": 3.108624468950438e-16
+    },
+    "plane": {
+      "gap": 5.71209746169643e-15,
+      "input": "c85ba6e54d812196bc1db514c93ff18ff0a6e338c2bbedbdf6f7874ff903f503",
+      "output": "4f4c18f6312f88e0999fae6b83aa056262ab7c402c5f69aabbca9eff94b6af64"
+    },
+    "plane_relative_l1": 0.18409124414742878,
+    "sha256": "b81a19c530b357b2c4d650472c435b956aa280af6dd54096bc58758942132106",
+    "study": "irregular-nonlinear",
+    "vertical": {
+      "gap": 1.1657341758564144e-16,
+      "input": "81eebc909df43a47b3282c32043a8e17d1683887e23d34991a14cf68b273cb39",
+      "output": "d9df2cbac943b3bc2163cd346ad2f293f4e06622fe02c157ac23a8f31df9a2c9"
+    },
+    "vertical_max": 0.12066125925210591,
+    "vertical_rms": 0.014235658821051631
+  },
+  "xyz": {
+    "decomposition": {
+      "cell_ls": {
+        "full_minus_cap": -0.008708108379386986,
+        "full_rms": 0.08345509858987865,
+        "interaction": -0.005541326488259017,
+        "plane_minus_cap": 0.012435949752708564,
+        "plane_rms": 0.1045991567219742,
+        "vertical_rms": 0.03956129904284315
+      },
+      "face_limited": {
+        "full_minus_cap": -0.023668111418401194,
+        "full_rms": 0.1314086444762745,
+        "interaction": -0.00690791641835487,
+        "plane_minus_cap": -0.011524615062382282,
+        "plane_rms": 0.14355214083229342,
+        "vertical_rms": 0.05974053166747163
+      },
+      "face_mean": {
+        "full_minus_cap": -3.698860690558303e-05,
+        "full_rms": 0.10682243274683995,
+        "interaction": -0.0088663376201053,
+        "plane_minus_cap": 0.029143587028937004,
+        "plane_rms": 0.13600300838268253,
+        "vertical_rms": 0.042196581246807544
+      }
+    },
+    "family": "xyz",
+    "full_relative_l1": 0.20424448760050667,
+    "observer": "f5e3928366e3177c72b3921ef00c581f8dcd0c63cc257bdf35e21e9c4e9e9921",
+    "operator_gaps": {
+      "additivity": 2.6229018956769323e-15,
+      "full": 3.166911177743259e-15,
+      "plane": 2.944579259242519e-15,
+      "z": 7.771561172376095e-17
+    },
+    "plane": {
+      "gap": 1.981748098955904e-15,
+      "input": "0a82293328ed5a9f114d02007aef5322c343167b38b3359358f86c7c52f5c35e",
+      "output": "07b4ba60b0eb9331d561b85f616249a6499667d6c1a5e20c739afa74f0137331"
+    },
+    "plane_relative_l1": 0.19628515492161672,
+    "sha256": "047f3cbe66ece68d889e6fc1525c7c6773d838d6e985c4c1a81deabeccfa56be",
+    "study": "irregular-nonlinear",
+    "vertical": {
+      "gap": 3.8857805861880476e-17,
+      "input": "a94b2e9409e20ce64185c7e34d380e509e677f8d61f185987887e71c779a1050",
+      "output": "12b1ecc7bb90d97f54455f8808a06fbe2c954f32e59cb2f00d96cebd8b41b31a"
+    },
+    "vertical_max": 0.026568461371701435,
+    "vertical_rms": 0.003740570101840934
+  }
+}

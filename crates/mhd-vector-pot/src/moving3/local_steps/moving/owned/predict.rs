@@ -151,7 +151,7 @@ impl Fold<'_> {
     }
     fn reduce(&self, rows: &parallel::halo::HaloRows<12>) -> Result<Vec<u8>> {
         let mesh = self.epoch.magnetic.samples().mesh();
-        let samples = self.samples(rows, 0..mesh.cells().len())?;
+        let samples = self.samples(rows, 0..mesh.cell_count())?;
         let mut totals = gas::Totals::default();
         totals.extend(rows, &samples);
         let (total, bulk, minimum) = totals.finish()?;
@@ -322,7 +322,9 @@ impl CellMap {
         })();
         let fields = agreed(layout, fields)?;
         if let Some((review, time)) = split {
-            review.check(layout, epoch, model, (tick, time), &rows)?;
+            review.check(layout, epoch, model, (tick, time), &rows, |r| {
+                [r[2], r[3], r[4]]
+            })?;
         }
         Ok(fields)
     }
@@ -364,7 +366,7 @@ impl CellMap {
                 }
                 let conserved: Conservative = row[2..].try_into().unwrap();
                 gas.push(model.eos.recover(
-                    conserved.map(|x| x / mesh.cells()[i].volume),
+                    conserved.map(|x| x / mesh.cell_at(i).volume),
                     b[shadow.len()],
                 )?);
                 shadow.push(CellState3 {

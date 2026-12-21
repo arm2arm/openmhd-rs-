@@ -81,7 +81,7 @@ impl Stencil {
         local_faces: bool,
     ) -> Result<(Self, HaloPlan)> {
         let mesh = epoch.magnetic.samples().mesh();
-        let n = mesh.cells().len();
+        let n = mesh.cell_count();
         if n != owners.len() {
             return Err("predictor catalogue size mismatch".into());
         }
@@ -200,7 +200,7 @@ impl Stencil {
         mut census: impl FnMut(usize, &[u64]),
     ) -> Result<(Self, RowRoutes)> {
         let mesh = epoch.magnetic.samples().mesh();
-        let n = mesh.cells().len();
+        let n = mesh.cell_count();
         let size = layout.rank_count().get();
         if n != owners.len() {
             return Err("predictor catalogue size mismatch".into());

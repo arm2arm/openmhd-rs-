@@ -207,7 +207,7 @@ impl PrescribedPolygonRates3 {
             std::num::NonZeroUsize::MIN,
             |slot| {
                 let i = ordinals.map_or(slot, |ids| ids[slot]);
-                let f = &g.faces()[i];
+                let f = g.local_face(i)?;
                 f.checked_polygon()?;
                 let left = f.left as usize;
                 if rigid {
@@ -299,7 +299,7 @@ impl PrescribedPolygonRates3 {
                     };
                     velocities.push(v);
                 }
-                let x: Vec<_> = match &f.local_fan {
+                let x: Vec<_> = match f.local_fan() {
                     Some(fan) => fan.offsets.iter().map(|p| sub(*p, fan.centroid)).collect(),
                     None => f
                         .polygon
@@ -749,10 +749,14 @@ mod tests {
             let (domain, moved, velocities) = registered_shear_endpoint();
             let support = HalfSpaceOracle3::build_supported_periodic(domain, &moved).unwrap();
             let geometry = support.geometry();
+            let storage = geometry.surface_storage();
+            println!("DENSE_FACES {storage:?}");
+            assert_eq!(storage[0], storage[3]);
+            assert!(storage[4] > 0 && storage[8] >= 80 * storage[4]);
             let mut collapsed = 0;
             let mut area_residual = 0.0_f64;
             for face in geometry.faces() {
-                if let Some(fan) = &face.local_fan {
+                if let Some(fan) = face.local_fan() {
                     let x: Vec<_> = fan.offsets.iter().map(|p| sub(*p, fan.centroid)).collect();
                     let mut area = Sum::default();
                     for (edge, &weight) in x[1..].windows(2).zip(fan.triangle_areas.iter()) {

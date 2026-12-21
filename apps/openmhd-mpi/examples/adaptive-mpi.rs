@@ -123,6 +123,13 @@ fn threaded<T: Send>(workers: usize, work: impl FnOnce() -> Result<T> + Send) ->
     })?
 }
 
+// Distributed Lloyd iterations request direct peer plans. Face routing
+// alone also works with the original collective transport.
+fn sparse_geometry(mode: &str) -> bool {
+    mode.strip_prefix("owner-density-")
+        .is_some_and(|s| s.starts_with(density::LOCAL_GEOMETRY))
+}
+
 fn main() -> Result<()> {
     let mut args = std::env::args().skip(1);
     let kind = args.next().ok_or("expected serial or thread count")?;
@@ -142,7 +149,8 @@ fn main() -> Result<()> {
         .parse::<NonZeroUsize>()
         .unwrap_or_else(|_| world.abort(2));
     let team = RankTeam::new(threads).unwrap_or_else(|_| world.abort(2));
-    let layout = MpiLayout::new(&world, team, false).with_curve(Curve::PeanoHilbert);
+    let sparse = args.get(1).is_some_and(|s| sparse_geometry(s));
+    let layout = MpiLayout::new(&world, team, sparse).with_curve(Curve::PeanoHilbert);
     let layout = if args.get(1).is_some_and(|s| s.starts_with("owner-")) {
         layout.with_peer_halos()
     } else {
@@ -172,4 +180,19 @@ mod tests {
         }
         Ok(())
     }
+}
+
+#[test]
+fn only_local_geometry_requests_sparse_peer_plans() {
+    assert!(sparse_geometry(
+        "owner-density-local-slabs-live8-pair3-mixed-one"
+    ));
+    assert!(sparse_geometry(
+        "owner-density-local-slabs-live8-pair3-fine-four"
+    ));
+    assert!(!sparse_geometry(
+        "owner-density-slabs-live8-pair3-mixed-one"
+    ));
+    assert!(!sparse_geometry("owner-density-live8-pair3-fine-four"));
+    assert!(!sparse_geometry("owner-gravity"));
 }

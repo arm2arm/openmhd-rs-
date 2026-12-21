@@ -1,0 +1,153 @@
+{
+  "files": {
+    "standing-0": {
+      "bytes": 22968,
+      "sha256": "720467df3b0d642d20b520e116aac0368ae769307d54aef623e353aa726ad745"
+    },
+    "standing-1": {
+      "bytes": 22916,
+      "sha256": "4ed03effce0e900949493eb92fab8099d45410ce440647e1e6e81b7e5720a40b"
+    },
+    "standing-2": {
+      "bytes": 23086,
+      "sha256": "27a0aad757de5f5c734566a3d3cd503f74d9c2fd013981a3121939b31602e5b4"
+    },
+    "travelling-0": {
+      "bytes": 26531,
+      "sha256": "c1d55d242c34e98dc27fb1dbd5e5dfc60cd8f796de60f99a64ec9b6d1458cd49"
+    },
+    "travelling-1": {
+      "bytes": 23080,
+      "sha256": "6e80b6a28cece5789cb1f61bc50e1b297b657a3315a4fcb2aa46aa7429385bbb"
+    },
+    "travelling-2": {
+      "bytes": 22948,
+      "sha256": "c7e81ea45af05e1c4ea10da1f852e4f11ec59ae48bd12f8f400bf72b6d808745"
+    }
+  },
+  "frames": {
+    "standing-0": {
+      "divergence_max": {
+        "cell_ls": 0.001692397255944623,
+        "face_limited": 0.0018949185219189581,
+        "face_mean": 0.001692397255944628
+      },
+      "initial": 0.6925674753606357,
+      "intervals": 27758,
+      "last": 0.6884906095171568,
+      "maxima": {
+        "B_L1_over_amplitude": 0.6925674753606357,
+        "gas_budget": 7.656710514656253e-16,
+        "scaled_mean_drift": 1.657069798394177e-16
+      },
+      "minima": {
+        "minimum_density": 0.9898038224855817,
+        "minimum_pressure": 0.09818317700606342
+      }
+    },
+    "standing-1": {
+      "divergence_max": {
+        "cell_ls": 0.001692397255944623,
+        "face_limited": 0.0018949185219189581,
+        "face_mean": 0.001692397255944628
+      },
+      "initial": 0.6925674753606357,
+      "intervals": 27714,
+      "last": 0.6884906095171565,
+      "maxima": {
+        "B_L1_over_amplitude": 0.6925674753606357,
+        "gas_budget": 1.0609189735391863e-15,
+        "scaled_mean_drift": 1.657069798394177e-16
+      },
+      "minima": {
+        "minimum_density": 0.9898038224855835,
+        "minimum_pressure": 0.09818317700604744
+      }
+    },
+    "standing-2": {
+      "divergence_max": {
+        "cell_ls": 0.001692397255944623,
+        "face_limited": 0.0018949185219189581,
+        "face_mean": 0.001692397255944628
+      },
+      "initial": 0.6925674753606357,
+      "intervals": 27759,
+      "last": 0.6884906095171568,
+      "maxima": {
+        "B_L1_over_amplitude": 0.6925674753606357,
+        "gas_budget": 6.753492831667996e-16,
+        "scaled_mean_drift": 1.657069798394177e-16
+      },
+      "minima": {
+        "minimum_density": 0.9898038224855171,
+        "minimum_pressure": 0.09818317700580793
+      }
+    },
+    "travelling-0": {
+      "divergence_max": {
+        "cell_ls": 0.001692397255944623,
+        "face_limited": 0.0018949185219189581,
+        "face_mean": 0.001692397255944628
+      },
+      "initial": 0.6925674753606357,
+      "intervals": 27758,
+      "last": 0.6901361270615078,
+      "maxima": {
+        "B_L1_over_amplitude": 0.6925674753606357,
+        "gas_budget": 6.661338147750939e-16,
+        "scaled_mean_drift": 1.657069798394177e-16
+      },
+      "minima": {
+        "minimum_density": 0.988877918615345,
+        "minimum_pressure": 0.10004333042114914
+      }
+    },
+    "travelling-1": {
+      "divergence_max": {
+        "cell_ls": 0.001692397255944623,
+        "face_limited": 0.0018949185219189581,
+        "face_mean": 0.001692397255944628
+      },
+      "initial": 0.6925674753606357,
+      "intervals": 27714,
+      "last": 0.6901361270615078,
+      "maxima": {
+        "B_L1_over_amplitude": 0.6925674753606357,
+        "gas_budget": 6.661338147750939e-16,
+        "scaled_mean_drift": 1.657069798394177e-16
+      },
+      "minima": {
+        "minimum_density": 0.988877918615321,
+        "minimum_pressure": 0.10004333042114914
+      }
+    },
+    "travelling-2": {
+      "divergence_max": {
+        "cell_ls": 0.001692397255944623,
+        "face_limited": 0.0018949185219189581,
+        "face_mean": 0.001692397255944628
+      },
+      "initial": 0.6925674753606357,
+      "intervals": 27759,
+      "last": 0.6901361270615078,
+      "maxima": {
+        "B_L1_over_amplitude": 0.6925674753606357,
+        "gas_budget": 1.1102230246251565e-15,
+        "scaled_mean_drift": 1.657069798394177e-16
+      },
+      "minima": {
+        "minimum_density": 0.9888779186154556,
+        "minimum_pressure": 0.10004333042162254
+      }
+    }
+  },
+  "full_period": false,
+  "intervals": 166462,
+  "prefix": {
+    "bytes": 3639,
+    "sha256": "f52a93a5a1070952a0ba339ded514d95abb21e40b41342d434b59e8d920d620b"
+  },
+  "reviews": 648,
+  "schema": "m2c-b01-wave-error-history-v1",
+  "through": 108
+}

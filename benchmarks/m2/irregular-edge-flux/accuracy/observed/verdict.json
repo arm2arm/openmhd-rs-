@@ -1,0 +1,14 @@
+{
+  "comparisons": {
+    "xy": {
+      "decreasing": true,
+      "beats_controls": true
+    },
+    "xyz": {
+      "decreasing": true,
+      "beats_controls": true
+    }
+  },
+  "recommend_further_tests": true,
+  "spatial_acceptance": false
+}

@@ -55,7 +55,7 @@ impl Plan {
                 .ok_or("moment right owner")?;
             let incident = a == cut.rank || b == cut.rank;
             if dest >= size
-                || incident != f.covariance.is_some()
+                || incident != f.detail.is_some()
                 || incident != f.checked_polygon().is_ok()
             {
                 return Err("inconsistent flux moment ownership".into());
@@ -205,9 +205,9 @@ pub(in super::super) fn complete(
             .sum::<usize>();
     let count = imported.len();
     for (j, value) in imported {
-        faces[j].covariance = Some(Box::new(value));
+        faces[j].detail = Some(SharedFace3::details(value, None));
     }
-    let resident = faces.iter().filter(|f| f.covariance.is_some()).count();
+    let resident = faces.iter().filter(|f| f.detail.is_some()).count();
     Ok([resident, plan.send.iter().map(Vec::len).sum(), count, bytes])
 }
 
@@ -295,9 +295,8 @@ mod tests {
                 .iter()
                 .cloned()
                 .map(|mut f| {
-                    f.covariance = None;
+                    f.detail = None;
                     f.polygon.clear();
-                    f.local_fan = None;
                     f
                 })
                 .collect();
@@ -334,9 +333,8 @@ mod tests {
         let producer = Plan::build(faces, cut, &jobs, [43; 32], 3)?;
         let mut remote = faces.to_vec();
         for f in &mut remote {
-            f.covariance = None;
+            f.detail = None;
             f.polygon.clear();
-            f.local_fan = None;
         }
         let other = SupportCut { rank: 1, ..cut };
         let consumer = Plan::build(&remote, other, &jobs, [43; 32], 3)?;

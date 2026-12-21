@@ -176,14 +176,33 @@ pub struct SharedFace3 {
     /// incident-polygon drift can omit nonlocal vertices. In that case
     /// this vector is empty and checked_polygon() reports an error.
     pub polygon: Vec<Vec3>,
-    /// Surface-average central second moment, units length squared.
-    pub(crate) covariance: Option<Box<Tensor3>>,
-    /// Physical offsets and checked triangle areas when rounded vertices
-    /// cannot certify the fan weights.
-    pub(crate) local_fan: Option<LocalFaceFan>,
+    /// Only incident and assigned flux faces retain this on a routed drift.
+    pub(super) detail: Option<Box<FaceDetails3>>,
+}
+
+#[derive(Clone, Debug)]
+pub(super) struct FaceDetails3 {
+    covariance: Tensor3,
+    /// Only incident polygons can require a second chart. Keep its header
+    /// with the exact offsets and weights, out of the global surface table.
+    local_fan: Option<Box<LocalFaceFan>>,
 }
 
 impl SharedFace3 {
+    pub(super) fn details(
+        covariance: Tensor3,
+        local_fan: Option<LocalFaceFan>,
+    ) -> Box<FaceDetails3> {
+        Box::new(FaceDetails3 {
+            covariance,
+            local_fan: local_fan.map(Box::new),
+        })
+    }
+
+    pub(super) fn local_fan(&self) -> Option<&LocalFaceFan> {
+        self.detail.as_ref()?.local_fan.as_deref()
+    }
+
     /// A remote face can provide valid surface metrics without a local fan.
     pub fn checked_polygon(&self) -> Result<&[Vec3], GeometryError3> {
         if self.polygon.len() < 3 {
@@ -196,9 +215,9 @@ impl SharedFace3 {
     /// provide it for every face. The routed drift supplies incident faces and
     /// the flux jobs requested by this rank. Other lookups fail explicitly.
     pub fn covariance(&self) -> Result<Tensor3, GeometryError3> {
-        self.covariance
-            .as_deref()
-            .copied()
+        self.detail
+            .as_ref()
+            .map(|detail| detail.covariance)
             .ok_or(GeometryError3::InvalidLocalIndex)
     }
 
@@ -218,11 +237,12 @@ impl SharedFace3 {
     pub fn same_metrics(&self, other: &Self) -> bool {
         self.same_surface(other)
             && self
-                .covariance
-                .as_deref()
-                .zip(other.covariance.as_deref())
+                .detail
+                .as_ref()
+                .zip(other.detail.as_ref())
                 .is_some_and(|(x, y)| {
-                    x.map(|r| r.map(f64::to_bits)) == y.map(|r| r.map(f64::to_bits))
+                    x.covariance.map(|r| r.map(f64::to_bits))
+                        == y.covariance.map(|r| r.map(f64::to_bits))
                 })
     }
 }
@@ -358,7 +378,7 @@ impl SupportedGeometry3 {
         if self.support_ordinals.is_some() || next.support_ordinals.is_some() {
             return Err(GeometryError3::InvalidLocalIndex);
         }
-        self.matches_supports(next, 0..self.geometry.faces.len())
+        self.matches_supports(next, 0..self.geometry.face_count())
     }
 
     /// Check every local face against a complete parent in its continuous
@@ -390,17 +410,13 @@ impl SupportedGeometry3 {
             .iter()
             .map(|c| c.generator.id)
             .ne(new.cells.iter().map(|c| c.generator.id))
-            || old
-                .faces
-                .iter()
-                .map(|f| f.key)
-                .ne(new.faces.iter().map(|f| f.key))
+            || old.face_keys().ne(new.face_keys())
         {
             return Ok(false);
         }
         for i in faces {
-            if self.lifted_vertex_supports(i, &old.faces[i])?
-                != next.lifted_vertex_supports(i, &new.faces[i])?
+            if self.lifted_vertex_supports(i, old.local_face(i)?)?
+                != next.lifted_vertex_supports(i, new.local_face(i)?)?
             {
                 return Ok(false);
             }
@@ -465,6 +481,7 @@ pub struct ValidatedGeometry3 {
     pub(crate) domain: Domain3,
     pub(crate) cells: Vec<CellGeometry3>,
     pub(crate) faces: Vec<SharedFace3>,
+    pub(super) routing: Option<Box<super::routed_faces::Directory>>,
     pub(crate) quality: GeometryQuality3,
 }
 
@@ -478,8 +495,34 @@ impl ValidatedGeometry3 {
     pub fn cells(&self) -> &[CellGeometry3] {
         &self.cells
     }
-    pub fn faces(&self) -> &[SharedFace3] {
-        &self.faces
+    /// Face count, full-record capacity, bytes per slot, tensor and exact
+    /// fan counts, heap bytes per tensor and fan descriptor, allocated
+    /// polygon bytes and exact-chart array bytes. Excludes allocator overhead.
+    pub fn surface_storage(&self) -> [usize; 9] {
+        let mut tensors = 0;
+        let mut fans = 0;
+        let mut polygons = 0;
+        let mut chart_arrays = 0;
+        for face in &self.faces {
+            tensors += usize::from(face.detail.is_some());
+            polygons += face.polygon.capacity() * size_of::<Vec3>();
+            if let Some(fan) = face.local_fan() {
+                fans += 1;
+                chart_arrays += std::mem::size_of_val(&*fan.offsets)
+                    + std::mem::size_of_val(&*fan.triangle_areas);
+            }
+        }
+        [
+            self.face_count(),
+            self.faces.capacity(),
+            size_of::<SharedFace3>(),
+            tensors,
+            fans,
+            size_of::<FaceDetails3>(),
+            size_of::<LocalFaceFan>(),
+            polygons,
+            chart_arrays,
+        ]
     }
     pub fn quality(&self) -> &GeometryQuality3 {
         &self.quality
@@ -506,7 +549,7 @@ impl ValidatedGeometry3 {
     }
 
     pub fn face_ref(&self, index: usize) -> Result<FaceRef3, GeometryError3> {
-        if index >= self.faces.len() {
+        if index >= self.face_count() {
             return Err(GeometryError3::InvalidLocalIndex);
         }
         Ok(FaceRef3 {
@@ -528,9 +571,9 @@ impl ValidatedGeometry3 {
         if reference.epoch != self.epoch {
             return Err(GeometryError3::EpochMismatch);
         }
-        self.faces
-            .get(reference.index as usize)
-            .ok_or(GeometryError3::InvalidLocalIndex)
+        let j = reference.index as usize;
+        self.local_face(j)
+            .or_else(|_| self.faces().get(j).ok_or(GeometryError3::InvalidLocalIndex))
     }
 }
 

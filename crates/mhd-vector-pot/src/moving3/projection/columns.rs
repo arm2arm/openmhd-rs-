@@ -110,7 +110,7 @@ impl Exchange<'_> {
     /// route depends on no remote floating-point coefficients or covariances.
     fn expected(&self, field: &SharedFaceCurl3) -> Result<Vec<Vec<(usize, usize)>>> {
         let mesh = field.mesh();
-        if self.cells.len() != mesh.cells().len() {
+        if self.cells.len() != mesh.cell_count() {
             return Err("projection catalogue changed".into());
         }
         let mut expected = vec![Vec::new(); self.size];

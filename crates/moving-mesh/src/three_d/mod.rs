@@ -20,6 +20,7 @@ mod oriented;
 mod persistent_vertex;
 mod polygon_motion;
 mod remap;
+mod routed_faces;
 pub mod sweeps;
 #[cfg(test)]
 mod test_ranks;

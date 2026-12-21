@@ -417,7 +417,7 @@ impl Route<'_> {
         solve: impl Fn(usize) -> Result<distributed::Solution> + Send + Sync,
         mut scatter: impl FnMut(usize, Result<distributed::Solution>) -> Result<()>,
     ) -> Result<Vec<Counts>> {
-        if self.cells.len() != mesh.cells().len() || mesh.face_count() as u64 > 1 << 53 {
+        if self.cells.len() != mesh.cell_count() || mesh.face_count() as u64 > 1 << 53 {
             return Err("incompatible moving face catalogue".into());
         }
         let tick = self.tick;

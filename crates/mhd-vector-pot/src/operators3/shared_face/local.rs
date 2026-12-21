@@ -96,9 +96,8 @@ impl Row {
                 },
             };
             let j = geometry
-                .faces()
-                .binary_search_by_key(&key, |f| f.key)
-                .map_err(|_| FitError3::MissingNeighbour)?;
+                .face_ordinal(key)
+                .ok_or(FitError3::MissingNeighbour)?;
             out.push((j, forward));
         }
         // Sample keys and canonical face keys order self-pairs differently.
@@ -121,8 +120,7 @@ impl Row {
                 |(k, (sample, &owner))| {
                     self.images.get(k) == Some(sample.key.image)
                         && mesh
-                            .cells()
-                            .get(owner)
+                            .get_cell(owner)
                             .is_some_and(|c| c.id == sample.key.owner)
                 },
             )
@@ -135,6 +133,21 @@ pub(crate) struct StencilKeys3 {
 }
 
 impl StencilKeys3 {
+    /// Resolve a checked first ring on the new epoch, never a face ordinal
+    /// from the prior one. Topological keys carry the trajectory image.
+    pub(crate) fn read_ring(
+        &self,
+        geometry: &ValidatedGeometry3,
+        i: usize,
+        out: &mut Vec<(usize, bool)>,
+    ) -> Result<(), FitError3> {
+        let row = self.rows.get(i).ok_or(FitError3::MissingNeighbour)?;
+        if geometry.cells().get(i).map(|c| c.generator.id) != Some(row.center) {
+            return Err(FitError3::InvalidSample);
+        }
+        row.read_ring(geometry, out)
+    }
+
     /// Stored sample ordinals, image bytes and direct-slot bytes. With
     /// first-ring keys all stored neighbours are direct and need no slots.
     pub(crate) fn key_storage(&self) -> [usize; 3] {
@@ -150,7 +163,7 @@ impl StencilKeys3 {
         totals
     }
     pub(crate) fn matches(&self, next: &SharedFaceCurl3, smooth: bool) -> bool {
-        if self.rows.len() != next.mesh.cells().len() {
+        if self.rows.len() != next.mesh.cell_count() {
             return false;
         }
         if let Some(cut) = &next.cut {
@@ -163,7 +176,7 @@ impl StencilKeys3 {
                 .rows
                 .iter()
                 .zip(next.fits.iter())
-                .zip(next.mesh.cells())
+                .zip(next.mesh.cell_metrics())
                 .enumerate()
                 .all(|(i, ((row, fit), cell))| {
                     row.center == cell.id
@@ -183,12 +196,12 @@ impl SharedFaceCurl3 {
 
     pub(crate) fn window_keys(&self, first_ring: bool) -> Result<Arc<StencilKeys3>, FitError3> {
         let fits = self.full_fits()?;
-        if fits.len() != self.mesh.cells().len() {
+        if fits.len() != self.mesh.cell_count() {
             return Err(FitError3::InvalidSample);
         }
         let rows = fits
             .iter()
-            .zip(self.mesh.cells())
+            .zip(self.mesh.cell_metrics())
             .enumerate()
             .map(|(i, (fit, cell))| {
                 let mut row = Row {
@@ -291,7 +304,7 @@ impl SharedFaceCurl3 {
         owner_columns: bool,
         owner_slopes: bool,
     ) -> Result<Self, FitError3> {
-        let n = mesh.cells().len();
+        let n = mesh.cell_count();
         let bad =
             |v: &[usize]| v.windows(2).any(|p| p[0] >= p[1]) || v.last().is_some_and(|&i| i >= n);
         if bad(ids)
@@ -304,10 +317,9 @@ impl SharedFaceCurl3 {
                 .iter()
                 .any(|f| f.rings == 0 || (!owner_columns && f.extent.is_some()))
             || mesh.domain().boundary != Boundary3::Periodic
-            || geometry.faces().len() != mesh.face_count()
+            || geometry.face_count() != mesh.face_count()
             || !mesh
-                .cells()
-                .iter()
+                .cell_metrics()
                 .zip(parent.rows.iter())
                 .all(|(a, b)| a.id == b.center)
         {
@@ -377,7 +389,9 @@ impl SharedFaceCurl3 {
         let mut covariances = Vec::with_capacity(count);
         for slot in 0..count {
             let j = moment_faces.as_ref().map_or(slot, |v| v[slot]);
-            let cov = geometry.faces()[j]
+            let cov = geometry
+                .local_face(j)
+                .map_err(|_| FitError3::InvalidSample)?
                 .covariance()
                 .map_err(|_| FitError3::InvalidSample)?;
             validate_face_covariance(&cov, &mesh.face_at(j))?;
@@ -395,7 +409,7 @@ impl SharedFaceCurl3 {
             let i = selected[s];
             let fresh = if mesh.restricted_setup() {
                 mesh.fit_with_rings(i, FitOrder3::Quadratic, |from, scratch| {
-                    parent.rows[from].read_ring(geometry, scratch)
+                    parent.read_ring(geometry, from, scratch)
                 })?
             } else {
                 mesh.fit(i, FitOrder3::Quadratic)?
@@ -611,10 +625,16 @@ mod tests {
                     }
                 }
             }
-            let next = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+            let next =
+                Arc::new(HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap());
             let g = next.geometry();
             let dense = SharedFaceCurl3::from_validated(g)?;
-            let mesh = OperatorMesh3::from_validated_for(g, &vec![false; sites.len()])?;
+            let build = |keys: &StencilKeys3| {
+                OperatorMesh3::from_supported_rings(&next, &vec![false; sites.len()], |i, out| {
+                    keys.read_ring(g, i, out)
+                })
+            };
+            let mesh = build(&graph)?;
             let read = |i: usize, keys: &StencilKeys3| {
                 mesh.fit_with_rings(i, FitOrder3::Quadratic, |from, out| {
                     keys.rows[from].read_ring(g, out)
@@ -678,6 +698,11 @@ mod tests {
             };
             images[usize::from(row.direct[0])][1] += 8;
             assert!(read(0, &stale).is_err());
+            assert!(build(&stale).is_err());
+            let mut missing = full.window_keys(true)?;
+            let row = &mut Arc::get_mut(&mut missing).unwrap().rows[0];
+            row.owners = row.owners[1..].into();
+            assert!(build(&missing).is_err());
             assert_eq!(
                 mesh.incidence_storage(),
                 [0, 0, 0, std::mem::size_of::<(usize, bool)>(), 0]

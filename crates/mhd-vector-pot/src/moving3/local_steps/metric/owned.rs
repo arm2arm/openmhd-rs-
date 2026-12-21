@@ -128,12 +128,12 @@ fn sparse_field(
     // The drift and reopening have the same closed incident inventory.
     // Other rows are required only for this rank's own Riemann solves.
     for &j in incident {
-        let f = &g.faces()[j];
+        let f = g.local_face(j)?;
         keep[f.left as usize] = true;
         keep[f.right.ok_or("incomplete periodic sparse face")? as usize] = true;
     }
     for &j in assigned {
-        let f = &g.faces()[j];
+        let f = g.local_face(j)?;
         let l = f.left as usize;
         let r = f.right.ok_or("incomplete periodic sparse face")? as usize;
         endpoints[l] = true;
@@ -164,6 +164,11 @@ fn sparse_field(
         return Ok((Arc::clone(field), traces));
     }
     let mesh = match samples.face_view() {
+        Some(false) if samples == ClosingSamples::OwnerSlopes => {
+            operator_mesh::OperatorMesh3::from_supported_rings(support, &keep, |i, ring| {
+                parent.read_ring(g, i, ring)
+            })?
+        }
         Some(audit) => operator_mesh::OperatorMesh3::from_supported_for(support, &keep, audit)?,
         None => operator_mesh::OperatorMesh3::from_validated_for(g, &keep)?,
     };

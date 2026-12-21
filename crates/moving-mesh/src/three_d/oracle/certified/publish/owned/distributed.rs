@@ -4,6 +4,125 @@ use super::*;
 use crate::three_d::test_ranks::Rank;
 
 #[test]
+fn routed_metrics_preserve_ordered_closure_and_exact_export() -> Wire<()> {
+    use crate::three_d::operator_mesh::OperatorMesh3;
+    use std::sync::Arc;
+    let (mut domain, sites) = super::super::super::tests::fixture();
+    domain.width = [1.25, 1.5, 1.];
+    let start = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+    let path = GeneratorPath3::new(start.geometry());
+    let v = sites
+        .iter()
+        .enumerate()
+        .map(|(i, g)| (g.id, [2.73 + i as f64 * 0.0013, -1.915, 0.892]))
+        .collect();
+    let run = |layout: Rank| -> Wire<()> {
+        // Rank zero retains every fan. Rank one has only an assigned flux
+        // and its transport neighbours. Rank two only verifies closure.
+        let flux = |g: &ValidatedGeometry3, emit: &mut dyn FnMut(usize)| {
+            for j in 0..g.face_count() {
+                emit(usize::from(j == 0));
+            }
+            Ok(())
+        };
+        let (mut cut, _, _) = HalfSpaceOracle3::build_local_moment_drift_periodic(
+            &path, &v, 1., &[0; 8], &layout, None, &flux,
+        )?;
+        let expected = cut.geometry().faces().to_vec();
+        let n = expected.len();
+        let assigned: Vec<_> = (0..n)
+            .filter(|&j| usize::from(j == 0) == layout.id)
+            .collect();
+        assert!(cut.route_owner_faces(&[n]).is_err());
+        assert!(cut.route_owner_faces(&[0, 0]).is_err());
+        if layout.id == 1 {
+            assert!(cut.route_owner_faces(&[]).is_err());
+        }
+        if layout.id == 2 {
+            let old = cut.geometry.faces[0].normal[0];
+            cut.geometry.faces[0].normal[0] = f64::from_bits(old.to_bits() ^ 1);
+            assert!(cut.route_owner_faces(&[]).is_err());
+            cut.geometry.faces[0].normal[0] = old;
+        }
+        assert_eq!(
+            format!("{expected:?}"),
+            format!("{:?}", cut.geometry().faces())
+        );
+        mesh(cut.route_owner_faces(&assigned))?;
+        let support = Arc::new(cut);
+        let g = support.geometry();
+        let [count, _, full, traces, _, remote, _, _, cached] = g.surface_routing();
+        assert_eq!(cached, 0);
+        assert_eq!(full + traces + remote, n);
+        assert_eq!(count, if layout.id == 0 { 0 } else { n });
+        if layout.id == 1 {
+            assert!(full == 1 && traces > 0 && remote > 0);
+        }
+        if layout.id == 2 {
+            assert_eq!(remote, n);
+        }
+        let mut keep = vec![false; sites.len()];
+        for (j, f) in expected.iter().enumerate() {
+            assert_eq!(g.face_key_at(j), f.key);
+            assert_eq!(g.face_ordinal(f.key), Some(j));
+            let e = g.face_endpoints_at(j);
+            assert_eq!(
+                (e.left as u32, e.right.map(|k| k as u32), e.right_image),
+                (f.left, f.right, f.right_wrapped_image)
+            );
+            assert_eq!(g.local_face(j).is_ok(), f.covariance().is_ok());
+            if g.local_face(j).is_ok() {
+                keep[e.left] = true;
+                keep[e.right.unwrap()] = true;
+            }
+        }
+        assert!(g.face(mesh(start.geometry().face_ref(0))?).is_err());
+        let read = |i, out: &mut Vec<_>| {
+            for (j, f) in expected.iter().enumerate() {
+                if f.left as usize == i {
+                    out.push((j, true));
+                }
+                if f.right == Some(i as u32) {
+                    out.push((j, false));
+                }
+            }
+            Ok(())
+        };
+        let op = OperatorMesh3::from_supported_rings(&support, &keep, read)
+            .map_err(|e| e.to_string())?;
+        assert_eq!(op.face_count(), n);
+        if layout.id == 2 {
+            assert!(OperatorMesh3::from_supported_rings(&support, &[true; 8], read).is_err());
+            assert!(
+                OperatorMesh3::from_supported_rings(&support, &keep, |i, out| {
+                    read(i, out)?;
+                    if i == 0 {
+                        out.pop();
+                    }
+                    Ok(())
+                })
+                .is_err()
+            );
+        }
+        assert_eq!(g.surface_routing()[8], 0);
+        assert_eq!(format!("{expected:?}"), format!("{:?}", g.faces()));
+        assert_eq!(g.surface_routing()[8], count);
+        assert!(std::ptr::eq(g.faces(), g.faces()));
+        Ok(())
+    };
+    std::thread::scope(|s| {
+        let tasks: Vec<_> = Rank::network(3)
+            .into_iter()
+            .map(|r| s.spawn(move || run(r)))
+            .collect();
+        for job in tasks {
+            job.join().unwrap()?;
+        }
+        Ok(())
+    })
+}
+
+#[test]
 fn owner_cell_moments_follow_repartition_and_leave_idle_rank_empty() -> Wire<()> {
     let (mut domain, sites) = super::super::super::tests::fixture();
     domain.width = [1.25, 1.5, 1.];

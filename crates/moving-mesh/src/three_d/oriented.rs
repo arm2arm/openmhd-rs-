@@ -43,7 +43,7 @@ impl OrientedFace3<'_> {
     /// reversed order on the other side. The two generators have the same
     /// perpendicular distance to their bisector.
     pub fn retained_tetrahedron_volume(&self, triangle: usize) -> Option<f64> {
-        let areas = &self.shared.local_fan.as_ref()?.triangle_areas;
+        let areas = &self.shared.local_fan()?.triangle_areas;
         let area = if self.incidence.sign < 0 {
             areas.iter().rev().nth(triangle)
         } else {
@@ -63,14 +63,17 @@ impl ValidatedGeometry3 {
         let incidences = self.cell(owner)?.checked_incidences()?;
         // Never expose a partial volume fan as a valid surface integral.
         for incidence in incidences {
-            self.faces()[incidence.face as usize].checked_polygon()?;
+            self.local_face(incidence.face as usize)?
+                .checked_polygon()?;
         }
         Ok(incidences.iter().map(move |incidence| OrientedFace3 {
             handle: FaceRef3 {
                 epoch: self.epoch(),
                 index: incidence.face,
             },
-            shared: &self.faces()[incidence.face as usize],
+            shared: self
+                .local_face(incidence.face as usize)
+                .expect("checked incidence"),
             incidence,
         }))
     }

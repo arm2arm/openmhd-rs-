@@ -276,20 +276,19 @@ fn cell_rate(
     geometry: &[SharedFace3],
     faces: &[FaceMotionRate3],
 ) -> Result<CellMotionRate3, MotionRateError3> {
-    cell_rate_with(cell, geometry, |i| Ok(faces[i]))
+    cell_rate_with(cell, |i| Ok((geometry[i].centroid_offset, faces[i])))
 }
 
 fn cell_rate_with(
     cell: &super::CellGeometry3,
-    geometry: &[SharedFace3],
-    lookup: impl Fn(usize) -> Result<FaceMotionRate3, MotionRateError3>,
+    lookup: impl Fn(usize) -> Result<(Vec3, FaceMotionRate3), MotionRateError3>,
 ) -> Result<CellMotionRate3, MotionRateError3> {
     let mut volume = Sum::default();
     let mut moment = [Sum::default(); 3];
     for inc in &cell.incidences {
         let i = inc.face as usize;
-        let rate = lookup(i)?;
-        let local_face = add(geometry[i].centroid_offset, inc.chart_translation);
+        let (offset, rate) = lookup(i)?;
+        let local_face = add(offset, inc.chart_translation);
         let arm = sub(local_face, cell.centroid_offset);
         let sign = f64::from(inc.sign);
         volume.add(sign * rate.volume_flux);

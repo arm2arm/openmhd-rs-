@@ -462,7 +462,7 @@ impl FacePartition {
     fn jobs(self, mesh: &operator_mesh::OperatorMesh3) -> Result<(Vec<usize>, Vec<usize>)> {
         let mut assigned = Vec::new();
         let producers = stage::distributed::face_owners(mesh, self.size, self.curve)?;
-        let mut selected = vec![false; mesh.cells().len()];
+        let mut selected = vec![false; mesh.cell_count()];
         for (j, (face, owner)) in mesh.face_endpoints().zip(producers).enumerate() {
             if owner == self.rank {
                 assigned.push(j);
@@ -618,12 +618,7 @@ impl Epoch {
         {
             return Err("cell owners changed on smooth path".into());
         }
-        if old
-            .faces()
-            .iter()
-            .map(|f| f.key)
-            .ne(new.faces().iter().map(|f| f.key))
-        {
+        if old.face_keys().ne(new.face_keys()) {
             return Err("face keys changed on smooth path".into());
         }
         if let Some(start) = window {
@@ -909,9 +904,11 @@ struct StageUpdate<'a> {
 }
 
 /// Only present between a mixed Lloyd synchronization and owner retention.
-/// Cell bounds remain in owner order. Only the writer has the full vectors.
+/// Cell bounds remain in owner order. With owner slopes the same applies
+/// to the rate vectors until the ordered witness is complete.
 #[derive(Clone)]
 struct ClosingRates {
+    owner_witness: bool,
     bounds: [f64; 2],
     commitment: [u8; 32],
     inventory: [usize; 5],

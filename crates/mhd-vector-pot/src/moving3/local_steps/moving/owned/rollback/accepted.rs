@@ -157,7 +157,10 @@ impl Parent {
         }
         // Only the writer held a dense transient for the witness. Select
         // its true rows in ordinal order and drop the dense allocation.
-        let subset = if work.field_key.is_some() && rank == close::WRITER {
+        let subset = if work.field_key.is_some()
+            && rank == close::WRITER
+            && !sim.staged.closing.as_ref().is_some_and(|c| c.owner_witness)
+        {
             Some(
                 map.global
                     .iter()
@@ -169,6 +172,10 @@ impl Parent {
         };
         if let Some(census) = work.profile.as_mut().and_then(|p| p.close_field.as_mut()) {
             census[4] = subset.as_ref().unwrap_or(&sim.closure.b).len();
+        }
+        if let Some(profile) = &mut work.profile {
+            profile.accepted_surfaces = Some(sim.geometry().surface_storage());
+            profile.accepted_routing = Some(sim.geometry().surface_routing());
         }
         snapshot.accepted = Some(Box::new(Accepted {
             reuse,

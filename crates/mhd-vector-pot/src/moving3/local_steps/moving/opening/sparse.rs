@@ -397,6 +397,7 @@ impl Local<'_> {
                 .map(|field| field.fit_count());
             p.reopened_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());
             p.reopened_operator_faces = Some(epoch.magnetic.samples().mesh().face_storage());
+            p.reopened_operator_cells = Some(epoch.magnetic.samples().mesh().cell_storage());
             p.opening_rows = Some([
                 previous.cells.len(),
                 ids.len(),
@@ -477,6 +478,9 @@ impl Local<'_> {
             map: Some(map),
         };
         trial.distribute(placement, layout, Some(previous.cells), work)?;
+        if let Some(profile) = &mut work.profile {
+            profile.reopened_routing = Some(g.surface_routing());
+        }
         Ok((Attempt::Mixed(Box::new(trial), solve.true_residual), solves))
     }
 }

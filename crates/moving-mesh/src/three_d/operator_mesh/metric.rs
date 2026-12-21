@@ -196,7 +196,7 @@ impl<'a> MetricSupport3<'a> {
                         continue;
                     };
                     for &peer in bucket {
-                        let c = self.mesh.cells[peer];
+                        let c = self.mesh.cell_at(peer);
                         let image_axis = |k: usize| {
                             position[k]
                                 .div_euclid(self.size)

@@ -89,11 +89,8 @@ impl ClockFaces {
         match self {
             Self::Dense(v) => v[j],
             Self::Shared { .. } => {
-                let f = &stage.faces()[j];
-                [
-                    f.left as usize,
-                    f.right.expect("periodic MHD face") as usize,
-                ]
+                let f = stage.face_endpoints_at(j);
+                [f.left, f.right.expect("periodic MHD face")]
             }
         }
     }

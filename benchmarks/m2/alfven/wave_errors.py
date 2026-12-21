@@ -8,11 +8,14 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/"scripts"))
-from check_b01_extension import SERIES, verified_prefix
+from check_b01_extension import SERIES, verified_prefix, verified_prefixes
 from check_b01_gauge import GUIDE, LABELS, ROOT, digest, require
 
 
 DEFAULT = ROOT/"b01-errors-w52-20261215"
+HISTORIES = {52: DEFAULT, 84: ROOT/"b01-errors-w84-20261216", 88: ROOT/"b01-errors-w88-20261216",
+             92: ROOT/"b01-errors-w92-20261216", 96: ROOT/"b01-errors-w96-20261220",
+             104: ROOT/"b01-errors-w104-20261220", 108: ROOT/"b01-errors-w108-20261220"}
 OPERATORS = ("cell_ls", "face_mean", "face_limited")
 BUDGET, MEAN, LOCAL = 1.e-10, 1.e-9, 2.e-11
 EXTREMA = ("minimum_pressure", "minimum_density")
@@ -139,16 +142,44 @@ def collect(roots, label, trajectory):
     return records
 
 
-def review(directory, through):
-    frames, _ = verified_prefix(through)
+def exact_prefix(body, rows, end):
+    """Compare the original JSON bytes, including signed zeros and numeric types."""
+    require(len(rows) >= end and body == json.dumps(rows[:end], sort_keys=True, allow_nan=False).encode(),
+            f"changed physical prefix through window {end}")
+
+
+def _review(directory, through, frames, latest=None):
     pins, results = {}, {}
     for label in LABELS:
         raw = (directory/(label+".json.gz")).read_bytes()
         pins[label] = digest(raw)
-        results[label] = check(json.loads(gzip.decompress(raw)), frames[label]["windows"])
+        body = gzip.decompress(raw)
+        if latest is not None:
+            exact_prefix(body, latest[label], through)
+        results[label] = check(json.loads(body), frames[label]["windows"])
     return dict(schema="m2c-b01-wave-error-history-v1", through=through, full_period=through == 128,
                 reviews=through*len(LABELS), prefix=digest((SERIES[through]/"verification.json").read_bytes()),
                 intervals=sum(r["intervals"] for r in results.values()), files=pins, frames=results)
+
+
+def review(directory, through):
+    frames, _ = verified_prefix(through)
+    return _review(directory, through, frames)
+
+
+def check_prefixes(directory, through):
+    """Recheck each historical summary and all six JSON histories in one gauge traversal."""
+    latest = {k: json.loads(gzip.decompress((directory/f"{k}.json.gz").read_bytes())) for k in LABELS}
+    expected = {end: folder for end, folder in HISTORIES.items() if end < through}
+    expected[through] = directory
+    for end, frames, _ in verified_prefixes(through):
+        if end in expected:
+            folder = expected.pop(end)
+            summary = _review(folder, end, frames, latest)
+            require(summary == json.loads((folder/"verification.json").read_bytes()),
+                    f"changed physical summary through window {end}")
+            print("Checked all six histories through window", end)
+    require(not expected, "missing gauge prefix for a physical archive")
 
 
 if __name__ == "__main__":
@@ -158,10 +189,14 @@ if __name__ == "__main__":
     modes = cli.add_mutually_exclusive_group()
     modes.add_argument("--collect", choices=LABELS)
     modes.add_argument("--record", action="store_true")
+    modes.add_argument("--check-prefixes", action="store_true",
+                       help="also replay and compare every earlier physical archive byte for byte")
     cli.add_argument("--root", type=Path)
     cli.add_argument("--inventory", type=Path)
     args = cli.parse_args()
-    if args.collect:
+    if args.check_prefixes:
+        check_prefixes(args.directory, args.through)
+    elif args.collect:
         require(args.root and args.inventory, "archive and location index")
         histories, _ = verified_prefix(args.through)
         rows = collect((args.root, args.inventory), args.collect, histories[args.collect]["windows"])
