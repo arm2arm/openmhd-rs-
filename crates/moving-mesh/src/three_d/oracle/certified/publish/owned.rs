@@ -28,7 +28,7 @@ pub(super) fn adopt<const MODE: u8>(
     cells: &mut [CellGeometry3],
     patch: &mut LocalSupportedGeometry3,
     incident: &[usize],
-    faces: &[SharedFace3],
+    faces: Option<&[SharedFace3]>,
 ) -> Wire<Option<[usize; 2]>> {
     let mut omitted = 0;
     if !owner_fans(MODE)
@@ -65,7 +65,13 @@ pub(super) fn adopt<const MODE: u8>(
             let j = *incident
                 .get(side.face as usize)
                 .ok_or("missing incident face")?;
-            let face = faces.get(j).ok_or("invalid global incidence")?;
+            let face = match faces {
+                Some(full) => full.get(j),
+                // Publication compared the complete surface, including both
+                // endpoints, before binding this incident slot to j.
+                None => patch.faces.get(side.face as usize),
+            }
+            .ok_or("invalid global incidence")?;
             let owner = match side.sign {
                 1 => Some(face.left),
                 -1 => face.right,
@@ -152,18 +158,18 @@ mod tests {
         let faces = patch.faces.clone();
         let order: Vec<_> = (0..faces.len()).collect();
         let mut cells = patch.cells.clone();
-        assert!(adopt::<LOCAL_MOMENTS>(&mut cells, &mut patch, &order, &faces).is_err());
+        assert!(adopt::<LOCAL_MOMENTS>(&mut cells, &mut patch, &order, Some(&faces)).is_err());
         let x = &mut cells[0].central_second_moment.as_mut().unwrap()[0][0];
         *x = f64::from_bits(x.to_bits() ^ 1);
-        assert!(adopt::<OWNED>(&mut cells, &mut patch, &order, &faces).is_err());
+        assert!(adopt::<OWNED>(&mut cells, &mut patch, &order, Some(&faces)).is_err());
         for cell in &mut cells {
             cell.central_second_moment = None;
         }
         let mut original = patch.cells[0].central_second_moment.take().unwrap();
-        assert!(adopt::<LOCAL_MOMENTS>(&mut cells, &mut patch, &order, &faces).is_err());
+        assert!(adopt::<LOCAL_MOMENTS>(&mut cells, &mut patch, &order, Some(&faces)).is_err());
         original[0][0] = f64::NAN;
         patch.cells[0].central_second_moment = Some(original);
-        assert!(adopt::<LOCAL_MOMENTS>(&mut cells, &mut patch, &order, &faces).is_err());
+        assert!(adopt::<LOCAL_MOMENTS>(&mut cells, &mut patch, &order, Some(&faces)).is_err());
         Ok(())
     }
 
@@ -197,13 +203,13 @@ mod tests {
         let first = &mut cells[0];
         let area = first.surface_area;
         first.surface_area = f64::from_bits(area.to_bits() ^ 1);
-        assert!(adopt::<OWNED>(&mut cells, &mut patch, &order, &faces).is_err());
+        assert!(adopt::<OWNED>(&mut cells, &mut patch, &order, Some(&faces)).is_err());
         cells[0].surface_area = area;
         order.swap(0, 1);
-        assert!(adopt::<OWNED>(&mut cells, &mut patch, &order, &faces).is_err());
+        assert!(adopt::<OWNED>(&mut cells, &mut patch, &order, Some(&faces)).is_err());
         order.swap(0, 1);
         patch.cells[0].incidences[0].sign = 0;
-        assert!(adopt::<OWNED>(&mut cells, &mut patch, &order, &faces).is_err());
+        assert!(adopt::<OWNED>(&mut cells, &mut patch, &order, Some(&faces)).is_err());
         Ok(())
     }
 }

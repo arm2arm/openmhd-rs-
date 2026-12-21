@@ -1,8 +1,9 @@
-//! Materialize the legacy global metric view from paired owner patches.
+//! Publish ordered drift metrics from paired owner patches.
 //! Receivers decode measured binary64 quantities, never exact clipping
 //! certificates for cells outside the incident halo. Publication is tiled
 //! in permanent ID order and does not change the local incidence order.
 use super::*;
+use crate::three_d::routed_faces::publication::Publication;
 use std::sync::OnceLock;
 
 mod blocks;
@@ -327,6 +328,7 @@ impl patch::Paired {
 struct Inventory<const MODE: u8> {
     cells: Vec<CellGeometry3>,
     faces: Vec<SharedFace3>,
+    publication: Option<Publication>,
     incidence: Vec<Vec<FaceIncidence3>>,
     incident: Vec<usize>,
     planes: Option<Encoder>,
@@ -336,11 +338,21 @@ struct Inventory<const MODE: u8> {
 }
 
 impl<const MODE: u8> Inventory<MODE> {
+    #[cfg(test)]
     fn new(pair: &patch::Paired, index: (usize, bool)) -> Self {
+        Self::prepare(pair, index, false)
+    }
+
+    fn prepare(pair: &patch::Paired, index: (usize, bool), compact: bool) -> Self {
         let c = pair.cost;
         Self {
             cells: Vec::with_capacity(c.global_cells),
-            faces: Vec::with_capacity(c.global_faces),
+            faces: if compact {
+                Vec::new()
+            } else {
+                Vec::with_capacity(c.global_faces)
+            },
+            publication: compact.then(|| Publication::new(c.global_faces, c.incident_faces)),
             incidence: if owner_fans(MODE) {
                 Vec::new()
             } else {
@@ -494,8 +506,8 @@ impl<const MODE: u8> Inventory<MODE> {
                 return Err("duplicate or unordered paired face".into());
             }
             let right = face.right.ok_or("drift face without right owner")? as usize;
-            if cut.incident(index, right) {
-                let s = self.incident.len();
+            let local = cut.incident(index, right).then_some(self.incident.len());
+            if let Some(s) = local {
                 let expected = patch.faces.get(s).ok_or("extra incident drift face")?;
                 // Independently check both omitted vectors on both incident
                 // owners, including signed zeros. Other ranks agree on the
@@ -512,7 +524,11 @@ impl<const MODE: u8> Inventory<MODE> {
                 {
                     return Err("paired drift face differs on its incident owner".into());
                 }
-                self.incident.push(self.faces.len());
+                self.incident.push(
+                    self.publication
+                        .as_ref()
+                        .map_or(self.faces.len(), Publication::len),
+                );
             }
             if let Some(planes) = &mut self.planes {
                 planes.floats(&right_translation);
@@ -525,8 +541,12 @@ impl<const MODE: u8> Inventory<MODE> {
             if owner_fans(MODE) {
                 // Both incident owners verified this face above. Reuse their
                 // existing sides after the final global face index is known.
-                u32::try_from(self.faces.len()).map_err(|_| "drift face overflow")?;
-                self.faces.push(face);
+                if let Some(rows) = &mut self.publication {
+                    mesh(rows.push(&face, local))?;
+                } else {
+                    u32::try_from(self.faces.len()).map_err(|_| "drift face overflow")?;
+                    self.faces.push(face);
+                }
                 continue;
             }
             let closed = assembly::ClosedFace {
@@ -546,15 +566,23 @@ impl<const MODE: u8> Inventory<MODE> {
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
         let mut patch = pair.patch;
         if self.cells.len() != pair.cost.global_cells
-            || self.faces.len() != pair.cost.global_faces
+            || self
+                .publication
+                .as_ref()
+                .map_or(self.faces.len(), Publication::len)
+                != pair.cost.global_faces
             || self.incident.len() != patch.faces.len()
             || self.incident.len() != patch.support.planes.len()
         {
             return Err("incomplete drift metric inventory".into());
         }
         if owner_fans(MODE) {
-            self.report.owner_cell_moments =
-                owned::adopt::<MODE>(&mut self.cells, &mut patch, &self.incident, &self.faces)?;
+            self.report.owner_cell_moments = owned::adopt::<MODE>(
+                &mut self.cells,
+                &mut patch,
+                &self.incident,
+                self.publication.is_none().then_some(&self.faces),
+            )?;
             if self
                 .report
                 .owner_cell_moments
@@ -574,7 +602,18 @@ impl<const MODE: u8> Inventory<MODE> {
             storage[2] += cell.incidences.capacity();
         }
         self.report.incidence_storage = storage;
-        if MODE != FULL {
+        if let Some(rows) = &self.publication {
+            let [entries, transport] = rows.capacities();
+            self.report.publication_storage = Some([
+                patch.faces.capacity(),
+                self.faces.capacity(),
+                entries,
+                transport,
+                size_of::<Option<Publication>>(),
+                0,
+            ]);
+            self.faces = patch.faces;
+        } else if MODE != FULL {
             // Ordered metric equality and mutual fan digests have already
             // been checked. Move the owned polygons, avoiding a second copy.
             for (&j, source) in self.incident.iter().zip(patch.faces) {
@@ -595,7 +634,7 @@ impl<const MODE: u8> Inventory<MODE> {
         } else {
             self.faces.len()
         };
-        let geometry = if owner_fans(MODE) {
+        let mut geometry = if owner_fans(MODE) {
             mesh(publish_checked_cells(
                 patch.domain,
                 self.cells,
@@ -612,6 +651,9 @@ impl<const MODE: u8> Inventory<MODE> {
                 MODE != FULL,
             ))?
         };
+        if let Some(rows) = self.publication {
+            mesh(rows.install(&mut geometry))?;
+        }
         Ok((
             SupportedGeometry3 {
                 geometry,
@@ -633,7 +675,7 @@ impl patch::Paired {
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
         length: f64,
-        index: (usize, bool),
+        (index, compact): ((usize, bool), bool),
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
         let owners = cut.owners;
         agree(
@@ -642,6 +684,11 @@ impl patch::Paired {
                 && self.patch.site_count == owners.len()
                 && (MODE != LOCAL_MOMENTS || owned::same_owners(&self.patch.indices, cut))
                 && self.cost.global_cells == owners.len()
+                && (!compact
+                    || (owner_fans(MODE)
+                        && self.cost.global_faces <= u32::MAX as usize
+                        && self.cost.global_faces >= self.cost.incident_faces
+                        && self.cost.incident_faces == self.patch.faces.len()))
                 && self.patch.support.translations.len() == self.patch.faces.len()
             {
                 Ok(())
@@ -649,7 +696,7 @@ impl patch::Paired {
                 Err("invalid owner patch".into())
             },
         )?;
-        let mut state = Inventory::<MODE>::new(&self, index);
+        let mut state = Inventory::<MODE>::prepare(&self, index, compact);
         if MODE != FULL {
             state.report.polygon_check_bytes = incident::compare(&self.patch, cut, layout, team)?;
         }

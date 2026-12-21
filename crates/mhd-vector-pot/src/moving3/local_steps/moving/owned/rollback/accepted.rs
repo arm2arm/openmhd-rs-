@@ -9,6 +9,7 @@ pub(super) struct Accepted {
     seed: opening::Seed,
     field: Vec<Vec3>,
     field_key: Option<[u8; 32]>,
+    distribute_faces: bool,
     cfl: f64,
     pub(super) owners: Box<[usize]>,
     expected: Vec<[u8; 32]>,
@@ -186,6 +187,7 @@ impl Parent {
             ),
             field: subset.unwrap_or(sim.closure.b),
             field_key: work.field_key,
+            distribute_faces: work.closing_samples == ClosingSamples::OwnerSlopes,
             owners,
             expected: hashes,
         }));
@@ -227,13 +229,21 @@ impl Parent {
     pub(in super::super) fn collect_field(
         &self,
         layout: &dyn Exchange,
+        rank: usize,
     ) -> Result<Option<(f64, &ValidatedGeometry3, Vec<Vec3>)>> {
-        let Some(a) = self.accepted() else {
+        let Self::Local(snapshot) = self else {
+            return Ok(None);
+        };
+        let Some(a) = snapshot.accepted.as_deref() else {
             return Ok(None);
         };
         let key = a.field_key.ok_or("no distributed closing field")?;
         let values = field::gather(layout, &a.owners, &a.field, &key)?;
-        Ok(Some((a.seed.time, a.seed.support.geometry(), values)))
+        let geometry = a.seed.support.geometry();
+        if a.distribute_faces {
+            geometry.collect_owner_faces(layout, rank, &a.owners, &snapshot.parent)?;
+        }
+        Ok(Some((a.seed.time, geometry, values)))
     }
 
     pub(in super::super::super) fn open(

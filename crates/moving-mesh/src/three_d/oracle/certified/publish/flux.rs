@@ -16,6 +16,7 @@ pub(in super::super) type Stream<'a> =
 pub(in super::super) enum Assignment<'a> {
     Rows(&'a Producers<'a>),
     Stream(&'a Stream<'a>),
+    Compact(&'a Stream<'a>),
 }
 
 const TENSORS: u64 = 0x564f_524f_434c_000a;
@@ -28,8 +29,8 @@ struct Plan {
 }
 
 impl Plan {
-    fn stream(
-        faces: &[SharedFace3],
+    fn stream<'a>(
+        mut faces: impl ExactSizeIterator<Item = (usize, Option<usize>, Option<&'a SharedFace3>)>,
         cut: SupportCut<'_>,
         epoch: [u8; 32],
         size: usize,
@@ -42,21 +43,22 @@ impl Plan {
         let mut receive = vec![vec![]; size];
         let mut generation = digest(&[b"face-moment-jobs-v1", &epoch]);
         let mut labels = Encoder::new();
+        let n = faces.len();
         let mut count = 0;
         // An emitter has no control over validation. Even an ignored extra
         // or invalid producer must poison this attempt before agreement.
         let mut push = |dest: usize| -> Wire<()> {
             let j = count;
-            let f = faces.get(j).ok_or("too many flux producers")?;
-            let a = *cut.owners.get(f.left as usize).ok_or("moment left owner")?;
+            let (left, right, row) = faces.next().ok_or("too many flux producers")?;
+            let a = *cut.owners.get(left).ok_or("moment left owner")?;
             let b = *cut
                 .owners
-                .get(f.right.ok_or("moment boundary")? as usize)
+                .get(right.ok_or("moment boundary")?)
                 .ok_or("moment right owner")?;
             let incident = a == cut.rank || b == cut.rank;
             if dest >= size
-                || incident != f.detail.is_some()
-                || incident != f.checked_polygon().is_ok()
+                || incident != row.is_some_and(|f| f.detail.is_some())
+                || incident != row.is_some_and(|f| f.checked_polygon().is_ok())
             {
                 return Err("inconsistent flux moment ownership".into());
             }
@@ -71,7 +73,7 @@ impl Plan {
             }
 
             count += 1;
-            if count % TILE == 0 || count == faces.len() {
+            if count % TILE == 0 || count == n {
                 let tile = std::mem::take(&mut labels);
                 generation = digest(&[&generation, &tile.finish()]);
             }
@@ -84,7 +86,7 @@ impl Plan {
             }
         })?;
         checked?;
-        if count != faces.len() {
+        if count != n {
             return Err("missing flux producers".into());
         }
         Ok(Self {
@@ -95,7 +97,7 @@ impl Plan {
         })
     }
 
-    fn pack(&self, faces: &[SharedFace3]) -> Wire<Vec<Vec<u8>>> {
+    fn pack<'a>(&self, local: impl Fn(usize) -> Wire<&'a SharedFace3>) -> Wire<Vec<Vec<u8>>> {
         self.send
             .iter()
             .enumerate()
@@ -110,7 +112,7 @@ impl Plan {
                 w.usize(ordinals.len());
                 for &j in ordinals {
                     w.usize(j);
-                    incident::write_tensor(&mut w, &mesh(faces[j].covariance())?);
+                    incident::write_tensor(&mut w, &mesh(local(j)?.covariance())?);
                 }
                 Ok(seal(TENSORS, &w.finish()))
             })
@@ -174,24 +176,30 @@ pub(in super::super) fn complete(
     let plan = agree(
         layout,
         on_team(team, || {
-            Plan::stream(&geometry.faces, cut, generation, size, |emit| match jobs {
+            let faces = geometry
+                .face_endpoints()
+                .enumerate()
+                .map(|(j, e)| (e.left, e.right, geometry.local_face(j).ok()));
+            Plan::stream(faces, cut, generation, size, |emit| match jobs {
                 Assignment::Rows(assign) => {
                     assign(geometry)?.into_iter().for_each(emit);
                     Ok(())
                 }
-                Assignment::Stream(assign) => assign(geometry, emit),
+                Assignment::Stream(assign) | Assignment::Compact(assign) => assign(geometry, emit),
             })
         }),
     )?;
-    let faces = &mut geometry.faces;
     layout.agree_bytes(&plan.generation)?;
-    let sent = agree(layout, on_team(team, || plan.pack(faces)))?;
+    let sent = agree(
+        layout,
+        on_team(team, || plan.pack(|j| mesh(geometry.local_face(j)))),
+    )?;
     let received = agree(layout, layout.direct_messages(&sent))?;
     let imported = agree(layout, on_team(team, || plan.read(&received)))?;
     let returned = agree(layout, layout.direct_messages(&receipts(&received)))?;
     agree(
         layout,
-        if returned == receipts(&sent) {
+        if returned == receipts(&sent) && geometry.accepts_tensors(&imported) {
             Ok(())
         } else {
             Err("flux moment receipt mismatch".into())
@@ -204,10 +212,8 @@ pub(in super::super) fn complete(
             .map(Vec::len)
             .sum::<usize>();
     let count = imported.len();
-    for (j, value) in imported {
-        faces[j].detail = Some(SharedFace3::details(value, None));
-    }
-    let resident = faces.iter().filter(|f| f.detail.is_some()).count();
+    geometry.install_tensors(imported);
+    let resident = geometry.faces.iter().filter(|f| f.detail.is_some()).count();
     Ok([resident, plan.send.iter().map(Vec::len).sum(), count, bytes])
 }
 
@@ -215,6 +221,14 @@ pub(in super::super) fn complete(
 mod tests {
     use super::super::super::tests::fixture;
     use super::*;
+
+    fn rows(
+        faces: &[SharedFace3],
+    ) -> impl ExactSizeIterator<Item = (usize, Option<usize>, Option<&SharedFace3>)> {
+        faces
+            .iter()
+            .map(|f| (f.left as usize, f.right.map(|k| k as usize), Some(f)))
+    }
 
     impl Plan {
         fn build(
@@ -224,7 +238,7 @@ mod tests {
             epoch: [u8; 32],
             size: usize,
         ) -> Wire<Self> {
-            Self::stream(faces, cut, epoch, size, |emit| {
+            Self::stream(rows(faces), cut, epoch, size, |emit| {
                 jobs.iter().copied().for_each(emit);
                 Ok(())
             })
@@ -266,9 +280,9 @@ mod tests {
                 send,
                 receive: vec![vec![]; 96],
             };
-            let build = |rows: &[usize]| {
-                Plan::stream(&repeated, cut, [42; 32], 96, |emit| {
-                    rows.iter().copied().for_each(emit);
+            let build = |owners: &[usize]| {
+                Plan::stream(rows(&repeated), cut, [42; 32], 96, |emit| {
+                    owners.iter().copied().for_each(emit);
                     Ok(())
                 })
             };
@@ -276,7 +290,10 @@ mod tests {
             assert_eq!(streamed.generation, old.generation);
             assert_eq!(streamed.send, old.send);
             assert_eq!(streamed.receive, old.receive);
-            assert_eq!(streamed.pack(&repeated)?, old.pack(&repeated)?);
+            assert_eq!(
+                streamed.pack(|j| Ok(&repeated[j]))?,
+                old.pack(|j| Ok(&repeated[j]))?
+            );
             assert!(build(&labels[1..]).is_err());
             let mut invalid = labels.clone();
             invalid.push(0);
@@ -285,7 +302,7 @@ mod tests {
             invalid[n / 2] = 96;
             assert!(build(&invalid).is_err());
             assert!(
-                Plan::stream(&repeated, cut, [42; 32], 96, |emit| {
+                Plan::stream(rows(&repeated), cut, [42; 32], 96, |emit| {
                     labels.iter().copied().for_each(emit);
                     Err("failed after emission".into())
                 })
@@ -301,14 +318,14 @@ mod tests {
                 })
                 .collect();
             let receiver = SupportCut { rank: 65, ..cut };
-            let peer = Plan::stream(&remote, receiver, [42; 32], 96, |emit| {
+            let peer = Plan::stream(rows(&remote), receiver, [42; 32], 96, |emit| {
                 labels.iter().copied().for_each(emit);
                 Ok(())
             })?;
             assert_eq!(peer.receive[0], streamed.send[65]);
             assert_eq!(peer.generation, streamed.generation);
             assert!(
-                Plan::stream(&remote, cut, [42; 32], 96, |emit| {
+                Plan::stream(rows(&remote), cut, [42; 32], 96, |emit| {
                     labels.iter().copied().for_each(emit);
                     Ok(())
                 })
@@ -338,7 +355,7 @@ mod tests {
         }
         let other = SupportCut { rank: 1, ..cut };
         let consumer = Plan::build(&remote, other, &jobs, [43; 32], 3)?;
-        let packets = producer.pack(faces)?;
+        let packets = producer.pack(|j| Ok(&faces[j]))?;
         let mut wire = vec![packets[1].clone(), vec![], vec![]];
         let imported = consumer.read(&wire)?;
         assert_eq!(imported.len(), n);

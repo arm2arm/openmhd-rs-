@@ -304,7 +304,9 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     }
 
     /// Collective. Return the complete field at a common clock after
-    /// verifying each rank's contribution. Does not change resident storage.
+    /// verifying each rank's contribution. The field stays distributed.
+    /// On owner slopes the explicit request also collects and caches the
+    /// ordered face slice on each routed rank after unanimous verification.
     /// With owner close tensors, geometry has all surfaces for divergence,
     /// but covariance() is available only on incident ranks and flux producers.
     #[allow(clippy::type_complexity)]
@@ -315,7 +317,9 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         if self.run.active.is_some() {
             return Ok(None);
         }
-        self.run.parent.collect_field(self.layout)
+        self.run
+            .parent
+            .collect_field(self.layout, self.layout.rank())
     }
 
     /// Borrow the dense view only when it is already resident. With

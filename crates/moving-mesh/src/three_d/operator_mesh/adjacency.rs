@@ -28,6 +28,7 @@ impl Adjacency {
         let mut index = Vec::with_capacity(rows);
         let mut sides = Vec::with_capacity(entries);
         let mut ring = Vec::with_capacity(degrees.iter().max().copied().unwrap_or(0) as usize);
+        let streamed = matches!(faces, Surfaces::Shared { support, .. } if support.geometry().verified_surface_closure());
         for (i, &selected) in keep.iter().enumerate() {
             ring.clear();
             read(i, &mut ring)?;
@@ -35,6 +36,11 @@ impl Adjacency {
             // both signs of a self-image. Ordering preserves the exact
             // addition sequence of the dense reference for this cell.
             check_ring(faces, degrees[i], i, &ring)?;
+            // A complete, strictly sorted ring with matching signed
+            // endpoints is the unique sequence certified before packing.
+            if streamed && !selected {
+                continue;
+            }
             let mut closure = [0.; 3];
             let mut area = 0.;
             for &(j, forward) in &ring {
@@ -48,9 +54,7 @@ impl Adjacency {
                 }
                 add_side(&f, forward, &mut closure, &mut area);
             }
-            if closure.iter().any(|x| x.abs() > 1e-9 * area) {
-                return Err(FitError3::InvalidSample);
-            }
+            check_closure(closure, area)?;
             if selected {
                 index.push((i, sides.len()));
                 sides.extend_from_slice(&ring);
@@ -85,6 +89,13 @@ impl Adjacency {
             Self::Packed { index, sides } => [index.len(), sides.len(), sides.len()],
         }
     }
+}
+
+pub(super) fn check_closure(closure: Vec3, area: f64) -> Result<(), FitError3> {
+    if closure.iter().any(|x| x.abs() > 1e-9 * area) {
+        return Err(FitError3::InvalidSample);
+    }
+    Ok(())
 }
 
 pub(super) fn check_ring(

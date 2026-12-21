@@ -8,6 +8,8 @@ use super::{
 };
 use GeometryError3::InvalidLocalIndex;
 use std::{borrow::Cow, sync::OnceLock};
+mod export;
+pub(super) mod publication;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Kind {
@@ -33,11 +35,30 @@ struct Measure {
     plane_distance: f64,
 }
 
+impl From<&SharedFace3> for Measure {
+    fn from(f: &SharedFace3) -> Self {
+        Self {
+            area: f.area,
+            centroid_offset: f.centroid_offset,
+            plane_distance: f.plane_distance,
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+enum Remote {
+    // All non-incident measurements are available until assignment,
+    // including slots promoted to full records by the tensor exchange.
+    Published,
+    Stored(Box<[Measure]>),
+    Distributed([u8; 32]),
+}
+
 #[derive(Clone, Debug)]
 pub(super) struct Directory {
     entries: Box<[Entry]>,
     transport: Box<[(Measure, Vec3)]>,
-    remote: Box<[Measure]>,
+    remote: Remote,
     export: OnceLock<Box<[SharedFace3]>>,
 }
 
@@ -63,6 +84,21 @@ impl Entry {
         )?;
         Ok(moments::normal_and_axis(&d)?.0)
     }
+
+    fn projected(self, g: &ValidatedGeometry3, measure: Measure, normal: Vec3) -> SharedFace3 {
+        SharedFace3 {
+            key: self.key(g),
+            left: self.left,
+            right: Some(self.right),
+            right_wrapped_image: self.image(),
+            area: measure.area,
+            normal,
+            centroid_offset: measure.centroid_offset,
+            plane_distance: measure.plane_distance,
+            polygon: Vec::new(),
+            detail: None,
+        }
+    }
 }
 
 impl Directory {
@@ -77,21 +113,14 @@ impl Directory {
         let (measure, normal) = match e.kind {
             Kind::Full => return Ok(Cow::Borrowed(&g.faces[k])),
             Kind::Transport => self.transport[k],
-            Kind::Remote if replay => (self.remote[k], e.normal(g)?),
+            Kind::Remote if replay => match &self.remote {
+                Remote::Published => return Err(InvalidLocalIndex),
+                Remote::Stored(rows) => (rows[k], e.normal(g)?),
+                Remote::Distributed(_) => return Ok(Cow::Borrowed(&g.try_faces()?[j])),
+            },
             Kind::Remote => return Err(InvalidLocalIndex),
         };
-        Ok(Cow::Owned(SharedFace3 {
-            key: e.key(g),
-            left: e.left,
-            right: Some(e.right),
-            right_wrapped_image: e.image(),
-            area: measure.area,
-            normal,
-            centroid_offset: measure.centroid_offset,
-            plane_distance: measure.plane_distance,
-            polygon: Vec::new(),
-            detail: None,
-        }))
+        Ok(Cow::Owned(e.projected(g, measure, normal)))
     }
 }
 
@@ -100,13 +129,25 @@ impl SupportedGeometry3 {
     /// two independent ordinal lists must cover exactly the resident details.
     /// No row is moved until every index, image, key and replay is checked.
     pub fn route_owner_faces(&mut self, assigned: &[usize]) -> Result<(), GeometryError3> {
+        self.route(assigned, false)
+    }
+
+    /// Validate every signed area sum before discarding off-cut payloads.
+    /// Use collect_owner_faces to export them from their original owners.
+    pub fn distribute_owner_faces(&mut self, assigned: &[usize]) -> Result<(), GeometryError3> {
+        self.route(assigned, true)
+    }
+
+    fn route(&mut self, assigned: &[usize], distributed: bool) -> Result<(), GeometryError3> {
         let incident = self.support_ordinals.as_deref().ok_or(InvalidLocalIndex)?;
         let g = &mut self.geometry;
-        let n = g.faces.len();
+        let n = g.face_count();
+        let pending = distributed && g.published();
         let valid = |ids: &[usize]| {
             ids.windows(2).all(|p| p[0] < p[1]) && ids.last().is_none_or(|&j| j < n)
         };
-        if g.routing.is_some()
+        if (g.routing.is_some() && !pending)
+            || g.routing.as_ref().is_some_and(|d| d.export.get().is_some())
             || g.domain.boundary != Boundary3::Periodic
             || n > u32::MAX as usize
             || !valid(incident)
@@ -117,7 +158,9 @@ impl SupportedGeometry3 {
         }
         let mut endpoints = vec![false; g.cells.len()];
         let mut full = 0;
-        for (j, f) in g.faces.iter().enumerate() {
+        let mut last = None;
+        for j in 0..n {
+            let f = g.metric_row(j, false)?;
             let l = f.left as usize;
             let r = f.right.ok_or(InvalidLocalIndex)? as usize;
             let image = f.right_wrapped_image;
@@ -127,7 +170,7 @@ impl SupportedGeometry3 {
                 || r >= endpoints.len()
                 || image.0.iter().any(|a| !(-1..=1).contains(a))
                 || oracle::key(g.cells[l].generator, g.cells[r].generator, image)? != (f.key, 1)
-                || (j > 0 && g.faces[j - 1].key >= f.key)
+                || last.is_some_and(|key| key >= f.key)
                 || f.detail.is_some() != needed
                 || if local {
                     f.checked_polygon().is_err()
@@ -137,6 +180,7 @@ impl SupportedGeometry3 {
             {
                 return Err(InvalidLocalIndex);
             }
+            last = Some(f.key);
             if needed {
                 full += 1;
                 endpoints[l] = true;
@@ -147,8 +191,20 @@ impl SupportedGeometry3 {
         if n * size_of::<Entry>() + size_of::<Directory>()
             >= (n - full) * (size_of::<SharedFace3>() - size_of::<(Measure, Vec3)>())
         {
+            if pending {
+                g.restore_dense();
+            }
             return Ok(());
         }
+        let seal = if distributed {
+            super::operator_mesh::check_streamed_closure(g)?;
+            if pending {
+                return g.finish_publication(&endpoints);
+            }
+            Some(export::seal(&g.faces))
+        } else {
+            None
+        };
         let mut entries = Vec::with_capacity(n);
         let mut transport = Vec::new();
         let mut remote = Vec::new();
@@ -165,11 +221,7 @@ impl SupportedGeometry3 {
             if f.detail.is_some() {
                 kept += 1;
             } else {
-                let m = Measure {
-                    area: f.area,
-                    centroid_offset: f.centroid_offset,
-                    plane_distance: f.plane_distance,
-                };
+                let m = Measure::from(f);
                 if endpoints[f.left as usize] || endpoints[right as usize] {
                     e.kind = Kind::Transport;
                     e.slot = transport.len() as u32;
@@ -181,8 +233,10 @@ impl SupportedGeometry3 {
                         return Err(InvalidLocalIndex);
                     }
                     e.kind = Kind::Remote;
-                    e.slot = remote.len() as u32;
-                    remote.push(m);
+                    if !distributed {
+                        e.slot = remote.len() as u32;
+                        remote.push(m);
+                    }
                 }
             }
             entries.push(e);
@@ -192,7 +246,10 @@ impl SupportedGeometry3 {
         g.routing = Some(Box::new(Directory {
             entries: entries.into_boxed_slice(),
             transport: transport.into_boxed_slice(),
-            remote: remote.into_boxed_slice(),
+            remote: match seal {
+                Some(key) => Remote::Distributed(key),
+                None => Remote::Stored(remote.into_boxed_slice()),
+            },
             export: OnceLock::new(),
         }));
         Ok(())
@@ -200,21 +257,17 @@ impl SupportedGeometry3 {
 }
 
 impl ValidatedGeometry3 {
-    /// Complete ordered view for callers explicitly requesting the full
-    /// slice. A routed epoch materializes it once, without communication.
+    /// Complete ordered view. Call try_faces to handle indexed-oracle
+    /// resource limits on a distributed epoch before collective export.
     pub fn faces(&self) -> &[SharedFace3] {
-        let Some(d) = &self.routing else {
-            return &self.faces;
-        };
-        d.export.get_or_init(|| {
-            (0..d.entries.len())
-                .map(|j| {
-                    d.row(self, j, true)
-                        .expect("validated periodic export")
-                        .into_owned()
-                })
-                .collect()
-        })
+        self.try_faces()
+            .expect("face export unavailable; use collect_owner_faces or try_faces")
+    }
+
+    pub(super) fn verified_surface_closure(&self) -> bool {
+        self.routing
+            .as_deref()
+            .is_some_and(|d| matches!(d.remote, Remote::Distributed(_)))
     }
 
     pub fn face_count(&self) -> usize {
@@ -297,10 +350,23 @@ impl ValidatedGeometry3 {
             d.map_or(0, |d| d.entries.len()),
             size_of::<Entry>(),
             self.faces.len(),
-            d.map_or(0, |d| d.transport.len()),
+            d.map_or(0, |d| match d.remote {
+                Remote::Published => d.entries.len() - self.faces.len(),
+                _ => d.transport.len(),
+            }),
             size_of::<(Measure, Vec3)>(),
-            d.map_or(0, |d| d.remote.len()),
-            size_of::<Measure>(),
+            d.map_or(0, |d| {
+                if matches!(d.remote, Remote::Published) {
+                    0
+                } else {
+                    d.entries.len() - self.faces.len() - d.transport.len()
+                }
+            }),
+            if self.verified_surface_closure() {
+                0
+            } else {
+                size_of::<Measure>()
+            },
             size_of::<Option<Box<Directory>>>() + d.map_or(0, std::mem::size_of_val),
             d.and_then(|d| d.export.get()).map_or(0, |all| all.len()),
         ]
