@@ -66,6 +66,13 @@ impl CertifiedEventPlan3 {
     }
 
     fn refinement_ticks(&self, level: u8) -> Result<Vec<u32>> {
+        self.distinct_ticks(|w| Ok(w.refinement_knots(self.clock, level)?))
+    }
+
+    fn distinct_ticks(
+        &self,
+        knots: impl Fn(&PeriodicFaceWitness3) -> Result<Vec<u32>>,
+    ) -> Result<Vec<u32>> {
         let mut components = BTreeSet::new();
         let mut ticks = BTreeSet::new();
         for witness in &self.witnesses {
@@ -76,7 +83,7 @@ impl CertifiedEventPlan3 {
                 witness.root_fraction_bits,
                 witness.stage.tick,
             )) {
-                ticks.extend(witness.refinement_knots(self.clock, level)?);
+                ticks.extend(knots(witness)?);
             }
         }
         Ok(ticks.into_iter().collect())
@@ -88,6 +95,13 @@ impl CertifiedEventPlan3 {
             .branch(level, &self.refinement_ticks(level)?)?
             .len()
             - 1)
+    }
+
+    /// Knots of the opt-in schedule: a base grid of 2^base intervals plus the
+    /// birth, death and compulsory node of every certified face component.
+    pub fn coarse_knots(&self, base: u8) -> Result<Vec<u32>> {
+        let ticks = self.distinct_ticks(|w| Ok(w.coarse_knots(self.clock, base)?))?;
+        Ok(self.clock.coarse_branch(base, &ticks)?)
     }
 }
 
@@ -266,6 +280,37 @@ impl PeriodicMhd3 {
         level: u8,
         plan: &'a CertifiedEventPlan3,
     ) -> Result<FrozenEventBranch3<'a>> {
+        self.check_plan(plan)?;
+        let ticks = plan.refinement_ticks(level)?;
+        let knots = plan.clock.branch(level, &ticks)?;
+        self.start_certified(plan, knots)
+    }
+
+    /// Follow the same certified plan on a base grid below level 8. Every
+    /// interval still has to satisfy the CFL limit of its own old stage, and
+    /// every compulsory face sample is still checked. This is not one of the
+    /// registered refinement levels.
+    pub fn certified_coarse_branch<'a>(
+        &'a self,
+        base: u8,
+        plan: &'a CertifiedEventPlan3,
+    ) -> Result<FrozenEventBranch3<'a>> {
+        self.check_plan(plan)?;
+        let knots = plan.coarse_knots(base)?;
+        self.start_certified(plan, knots)
+    }
+
+    fn start_certified<'a>(
+        &'a self,
+        plan: &'a CertifiedEventPlan3,
+        knots: Vec<u32>,
+    ) -> Result<FrozenEventBranch3<'a>> {
+        let mut branch = self.start_event_branch(plan.clock, knots)?;
+        branch.required = Some(&plan.required);
+        Ok(branch)
+    }
+
+    fn check_plan(&self, plan: &CertifiedEventPlan3) -> Result<()> {
         if self.geometry().epoch() != plan.epoch {
             return Err("event plan belongs to a different geometry epoch".into());
         }
@@ -282,10 +327,7 @@ impl PeriodicMhd3 {
         {
             return Err("event plan belongs to a different prescribed velocity".into());
         }
-        let ticks = plan.refinement_ticks(level)?;
-        let mut branch = self.start_event_branch(plan.clock, level, &ticks)?;
-        branch.required = Some(&plan.required);
-        Ok(branch)
+        Ok(())
     }
 
     /// Start a private dyadic trial from this accepted state. The finest-branch
@@ -299,14 +341,14 @@ impl PeriodicMhd3 {
         if self.epoch.translation.is_some() {
             return Err("split translation requires a certified event plan".into());
         }
-        self.start_event_branch(clock, level, witnesses)
+        let knots = clock.branch(level, witnesses)?;
+        self.start_event_branch(clock, knots)
     }
 
     fn start_event_branch(
         &self,
         clock: DyadicClock3,
-        level: u8,
-        witnesses: &[u32],
+        knots: Vec<u32>,
     ) -> Result<FrozenEventBranch3<'_>> {
         let original = self.geometry();
         if original.cells().len() > HalfSpaceOracle3::MAX_INDEXED_GENERATORS {
@@ -317,7 +359,6 @@ impl PeriodicMhd3 {
             .into());
         }
         self.check_event_start(clock)?;
-        let knots = clock.branch(level, witnesses)?;
         let sites = event_cloud(original, &self.velocity, 0., self.epoch.translation)?;
         if !original.cells().iter().zip(&sites).all(|(c, s)| {
             c.generator.id == s.id
@@ -345,6 +386,15 @@ impl FrozenEventBranch3<'_> {
     }
     pub fn knots(&self) -> &[u32] {
         &self.knots
+    }
+
+    /// Take the synchronized state at the end of the macro interval. A branch
+    /// with intervals left cannot be published.
+    pub fn finish(self) -> Result<PeriodicMhd3> {
+        if self.cursor + 1 != self.knots.len() {
+            return Err("event branch has unfinished intervals".into());
+        }
+        Ok(self.trial)
     }
 
     /// Advance one exact clock interval. A rejection preserves the trial at its

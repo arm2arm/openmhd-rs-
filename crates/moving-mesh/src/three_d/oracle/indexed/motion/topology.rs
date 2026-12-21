@@ -47,6 +47,19 @@ impl PeriodicFaceWitness3 {
             self.stage.tick,
         )
     }
+
+    /// The same certificate on the opt-in schedule with a coarse base grid.
+    pub fn coarse_knots(&self, clock: DyadicClock3, base: u8) -> Result<Vec<u32>> {
+        if clock.stage(self.stage.tick)? != self.stage {
+            return Err(GeometryError3::EpochMismatch);
+        }
+        clock.coarse_component_knots(
+            base,
+            self.root_bounds,
+            self.root_fraction_bits,
+            self.stage.tick,
+        )
+    }
 }
 
 impl KineticPeriodicIndex3 {

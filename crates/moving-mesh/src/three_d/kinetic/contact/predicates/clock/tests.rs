@@ -432,3 +432,51 @@ fn capped_window_resolves_a_roundoff_sized_terminal_tail() {
     assert_eq!(ordinary.stage(ordinary.ticks()).unwrap().elapsed_arg, limit);
     assert!(DyadicClock3::capped(end, limit, end, 1.).is_err());
 }
+
+#[test]
+fn coarse_schedule_keeps_every_contact_without_filling_long_lifetimes() {
+    let clock = DyadicClock3::new(0., 1., 1.).unwrap();
+    let grid = u64::from(clock.ticks());
+    let bounds = |left: u64, right: u64| {
+        [
+            [16 * left + 2, 16 * left + 3],
+            [16 * right - 7, 16 * right - 6],
+        ]
+    };
+    // Born in the first third and alive at the end of the macro interval.
+    let born = 333_333;
+    let tail = [[16 * born + 2, 16 * born + 3], [16 * grid; 2]];
+    let witness = 700_001;
+    let long = clock.coarse_component_knots(3, tail, 24, witness).unwrap();
+    assert!(long.binary_search(&(born as u32)).is_ok());
+    assert!(long.binary_search(&witness).is_ok());
+    let knots = clock.coarse_branch(3, &long).unwrap();
+    assert_eq!(knots.len() - 1, 10);
+    let fine = clock.component_knots(8, tail, 24, witness).unwrap();
+    assert!(clock.branch(8, &fine).unwrap().len() - 1 >= 257);
+
+    // A transient component is still resolved between its own guards.
+    let (left, right, middle) = (100_001, 101_301, 100_653);
+    let mut previous: Vec<u32> = Vec::new();
+    for base in 3..=7 {
+        let added = clock
+            .coarse_component_knots(base, bounds(left, right), 24, middle)
+            .unwrap();
+        assert_eq!(added.first().copied(), Some(left as u32));
+        assert_eq!(added.last().copied(), Some(right as u32));
+        assert!(added.binary_search(&middle).is_ok());
+        let widest = added.windows(2).map(|p| p[1] - p[0]).max().unwrap();
+        assert!(widest <= (right - left) as u32 / (1 << (base - 1)));
+        assert!(previous.iter().all(|k| added.binary_search(k).is_ok()));
+        previous = added;
+    }
+    for base in [0, 2, 8] {
+        assert!(clock.coarse_branch(base, &[]).is_err());
+        assert!(
+            clock
+                .coarse_component_knots(base, tail, 24, witness)
+                .is_err()
+        );
+    }
+    assert!(clock.coarse_branch(3, &[0]).is_err());
+}
