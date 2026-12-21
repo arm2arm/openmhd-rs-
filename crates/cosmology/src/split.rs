@@ -69,6 +69,13 @@ impl GaussianSplit {
     }
 }
 
+impl GaussianSplit {
+    pub(crate) fn truncate(&mut self, widths: f64) {
+        let smoothing = 0.5 / self.kernel.inv_diameter;
+        self.kernel.cutoff = (widths * smoothing).max(self.kernel.spline_radius);
+    }
+}
+
 impl ShortRangeKernel {
     pub(crate) fn radial_factor(&self, distance: f64) -> f64 {
         let t = distance * self.inv_diameter;

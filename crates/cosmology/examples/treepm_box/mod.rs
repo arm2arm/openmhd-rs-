@@ -45,11 +45,12 @@ struct Model {
     hubble: f64,
     gravity: f64,
     softening: f64,
+    cutoff: f64,
     theta: f64,
 }
 
 impl Model {
-    fn words(&self, a: f64, count: u64) -> [u64; 9] {
+    fn words(&self, a: f64, count: u64) -> [u64; 10] {
         [
             count,
             a.to_bits(),
@@ -59,6 +60,7 @@ impl Model {
             self.hubble.to_bits(),
             self.gravity.to_bits(),
             self.softening.to_bits(),
+            self.cutoff.to_bits(),
             self.theta.to_bits(),
         ]
     }
@@ -247,6 +249,7 @@ pub fn run<L: Reductions>(l: &L, args: &[String]) -> Result<()> {
         hubble,
         gravity,
         softening,
+        cutoff,
         theta,
         initial,
         cap,
@@ -256,7 +259,7 @@ pub fn run<L: Reductions>(l: &L, args: &[String]) -> Result<()> {
         output,
     ] = args
     else {
-        return Err("expected INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G SOFTENING THETA INITIAL_A MAX_LOG_STEP ETA MAX_BIN OUTPUT_EPOCHS OUTPUT_DIRECTORY".into());
+        return Err("expected INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G SOFTENING CUTOFF_WIDTHS THETA INITIAL_A MAX_LOG_STEP ETA MAX_BIN OUTPUT_EPOCHS OUTPUT_DIRECTORY".into());
     };
     let model = Model {
         length: length.parse()?,
@@ -265,6 +268,7 @@ pub fn run<L: Reductions>(l: &L, args: &[String]) -> Result<()> {
         hubble: hubble.parse()?,
         gravity: gravity.parse()?,
         softening: softening.parse()?,
+        cutoff: cutoff.parse()?,
         theta: theta.parse()?,
     };
     let (a, cap, eta, depth) = (
@@ -299,6 +303,7 @@ pub fn run<L: Reductions>(l: &L, args: &[String]) -> Result<()> {
         }
     };
     let mesh = ParticleMesh::gaussian_split_tsc(model.side, model.length, model.softening)?
+        .with_short_cutoff(model.cutoff)?
         .with_octree(model.theta, Multipole::Quadrupole)?;
     let read = start.elapsed().as_secs_f64();
     let mut state = DistributedTreePm::new(l, background, mesh, a, particles)?;
