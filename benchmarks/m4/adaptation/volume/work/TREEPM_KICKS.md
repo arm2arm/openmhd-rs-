@@ -53,3 +53,38 @@ Never substitute a clock-weighted field for a mass derivative.
    stage on failure. Use independent Slurm jobs with no requeue and
    at most five workers each. No collapse, adaptive cosmological
    evolution or production performance is inferred from this check.
+
+## Initial result and failure
+
+The [eight-cell trial](treepm_kicks_2.json) at `77098ab6b8` passes the
+frozen impulse and rollback checks. The moving first block has 32
+mixed-clock face commits. Compared with all-fine gravity, the largest
+absolute differences are 6.68e−10 in gas integrals, 5.87e−10 in particle
+position and 1.07e−7 in canonical momentum. The mixed first block has a
+3.36e−5 energy change including binding even though the mechanical
+work residuals are below 1.2e−15. Neither result establishes convergence.
+
+The trajectory **fails** at the first split. A diagnostic rebuild
+logged the fields around `trial_site_change` and the rejected primitive
+without changing any state operations. Before the split, max |Aᵢ| is
+1.54e8 while max |Bᵢ| is 0.25. On the proposed nine-cell geometry
+max |Bᵢ| becomes 1.54e7 and the first recovered pressure is −9.75e12.
+The solver correctly rejects that trial. At two sites per periodic axis,
+opposite samples on the regular grid have the same owner. Large vector
+potential components can be invisible to the initial curl and visible
+after a topology change. The cause of amplification in the discrete
+projection requires a separate operator test. No pressure floor, energy
+repair or divergence correction was applied.
+
+## Independent odd lattice control
+
+Before inspecting its results, register the same rollback, matched
+first block and split/restart/merge experiment on 3³ generators. This
+is the smallest regular cubic lattice with distinct plus and minus
+face neighbours. Use exactly the same cube, total gas mass, magnetic
+field, hydro and gravity clocks, particles and every error limit above.
+Use the same 0.95 and 0.7 multiples of initial cell mass, now 8/27.
+The edit inventory is 27 → 28 → 27. Report the maximum absolute A and B
+components at block ends and edits. Require that a rejected edit
+preserves the checkpoint. Stop on failure. A pass cannot supersede the
+failed 2³ test.

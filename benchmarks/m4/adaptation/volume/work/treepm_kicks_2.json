@@ -1,0 +1,53 @@
+{
+  "source": "77098ab6b8767552a408a9e974431c383b9890e8",
+  "jobs": [
+    7885,
+    7886,
+    7887,
+    7888
+  ],
+  "logs": {
+    "guard.log": [
+      "TREEPM_FROZEN 6 1.40165656858926013e-15 2.99760216648792266e-15",
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 79 filtered out; finished in 14.52s"
+    ],
+    "rollback.log": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 85 filtered out; finished in 5.96s",
+      "elapsed=5.96 rss=20736"
+    ],
+    "matched_first_block.log": [
+      "TREEPM_BLOCK false Block { cells: 8, mixed_faces: 32, solves: 6, short_work: 20293470, max_net: 5.641320743876577e-15, gcl: 0.0, work: [9.144276524169249e-7, 0.0005869656998620246], work_error: [1.1808020449551211e-15, -3.2526065174565133e-19], binding: [-0.9173396184527641, -0.917893904305239], total_change: 3.35942750407936e-5, diagnostics: [0.9999998967913295, 4.656612873077393e-10, 2.307193833914823e-24, 0.0, 0.0] }",
+      "TREEPM_BLOCK true Block { cells: 8, mixed_faces: 32, solves: 3, short_work: 20293470, max_net: 5.667341596016229e-15, gcl: 0.0, work: [9.145334311658448e-7, 0.0005869641954624512], work_error: [9.289546916600657e-16, 2.3744027577432547e-17], binding: [-0.9173396184527641, -0.9178939039239796], total_change: 3.35932576790432e-5, diagnostics: [0.9999998967893686, 4.656612873077393e-10, 1.7583144618078742e-24, 0.0, 0.0] }",
+      "TREEPM_COMPARE 6.67566267672711766e-10 5.86738324592772642e-10 1.06673070821017291e-7",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 85 filtered out; finished in 11.83s",
+      "elapsed=11.84 rss=20736"
+    ],
+    "split_restart_merge.log": [
+      "TREEPM_BLOCK false Block { cells: 8, mixed_faces: 32, solves: 6, short_work: 20293470, max_net: 5.641320743876577e-15, gcl: 0.0, work: [9.144276524169249e-7, 0.0005869656998620246], work_error: [1.1808020449551211e-15, -3.2526065174565133e-19], binding: [-0.9173396184527641, -0.917893904305239], total_change: 3.35942750407936e-5, diagnostics: [0.9999998967913295, 4.656612873077393e-10, 2.307193833914823e-24, 0.0, 0.0] }",
+      "Error: \"primitive state requires finite values, positive density and pressure\"",
+      "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 5.85s",
+      "elapsed=5.85 rss=5692"
+    ]
+  },
+  "probe": {
+    "job": 7898,
+    "diagnosis_sha256": "d1784a6a32bfecd3caa6076dee197c2f468956c7326fdc1a40d895015fbd716c",
+    "rejection": "REJECT Primitive { density: 0.9999999693830943, velocity: [-0.00020553682812516738, 6.250443676347743e-5, -0.00037009900565463516], pressure: -9745001247015.17, magnetic: [3259346.5737811155, 4211437.254890968, 935660.141903197] }",
+    "max_component": {
+      "PRE": {
+        "A": 154045641.2040453,
+        "B": 0.25
+      },
+      "POST": {
+        "A": 154045641.2040453,
+        "B": 15351167.450654084
+      }
+    },
+    "changes": "Temporary PRE and POST dumps in remap.rs and primitive validation backtrace in mhd-core. Same numerical operations, configuration and rejection.",
+    "max_component_definition": "Largest absolute vector component across all gas cells immediately before and immediately after remap, before publication.",
+    "gas_cells": [
+      8,
+      9
+    ]
+  }
+}
