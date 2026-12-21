@@ -107,3 +107,20 @@ control record the decision with the raw strict rule in place of the
 paired rule. Adopt v2 as the recommendation only if all six decisions are
 correct on all three seeds. Repeat the prediction that the arithmetic face
 order on exact samples from 32³ to 64³ is below 0.5 on every seed.
+
+## Third registration: the Rust curl on new meshes, 21 December 2026 UTC
+
+The second candidate made all 18 synthetic decisions correctly. Apply it
+without change to `periodic-shared-face-cubic-curl-v1` with the 2.5-width
+metric support, built from this commit. Use the M2b mesh builder with the
+unused seeds 2026122201, 2026122202 and 2026122203 at 16³, 32³ and 64³. Use
+the O02 field with mean (0.3, −0.2, 0.4) and the oblique wave of amplitude
+0.1 with its guide field. Compare with independently integrated cell
+averages. Require a reference bound at most 1e-5, a mean error at most 1e-9
+and a signed face sum at most 1e-12, all in units of the field scale. The
+Rust diagnostics and the Python evaluator must agree within 2e-11 there.
+
+Relative L1 uses the analytic fluctuation. All six ladders must pass the
+joint rule. Record the raw strict result beside it. A failed ladder stops
+the recommendation. Passing covers smooth static fields only. The localized
+fields, moving meshes and evolution remain separate.
