@@ -87,6 +87,28 @@ impl CubicFaceMoments3 {
     }
 }
 
+pub(super) fn metric_jets(
+    mesh: &OperatorMesh3,
+    samples: &[Vec3],
+    radius: MetricRadius3,
+) -> Result<Vec<[[f64; 20]; 3]>, FitError3> {
+    let support = MetricSupport3::with_radius(mesh, radius)?;
+    parallel::map(mesh.cells().len(), |i| {
+        let fit = support.fit_cubic(i)?;
+        let apply = |k| {
+            fit.fit.apply_cubic(
+                &fit.owners
+                    .iter()
+                    .map(|&j| samples[j][k])
+                    .collect::<Vec<_>>(),
+            )
+        };
+        Ok([apply(0)?, apply(1)?, apply(2)?])
+    })
+    .into_iter()
+    .collect()
+}
+
 /// Recover cubic point polynomials and take one potential average per shared
 /// face. Opposite incidences use one extensive Stokes exchange. This map
 /// returns the fluctuating cell-average field on a static periodic epoch.
@@ -109,21 +131,7 @@ pub fn periodic_metric_cubic_curl(
         validate_face_covariance(&moment.covariance, f)?;
         moment.validate_third(f.normal)?;
     }
-    let support = MetricSupport3::with_radius(mesh, radius)?;
-    let jets = parallel::map(mesh.cells().len(), |i| {
-        let fit = support.fit_cubic(i)?;
-        let apply = |k| {
-            fit.fit.apply_cubic(
-                &fit.owners
-                    .iter()
-                    .map(|&j| samples[j][k])
-                    .collect::<Vec<_>>(),
-            )
-        };
-        Ok([apply(0)?, apply(1)?, apply(2)?])
-    })
-    .into_iter()
-    .collect::<Result<Vec<_>, FitError3>>()?;
+    let jets = metric_jets(mesh, samples, radius)?;
     let face_values = parallel::map(mesh.faces().len(), |j| {
         let f = &mesh.faces()[j];
         let r = f.right.expect("validated periodic face");

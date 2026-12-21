@@ -1,0 +1,138 @@
+{
+  "revision": "10e01e188948edb553ae60e21d214ffed51a4e00",
+  "tree": "205b4d589d6384569e8b6051d9530aa210cc7b26",
+  "archive_sha256": "32e6647d7d253781c62900842d4b416aa75ecefab935839126a6a8b29dcc72d6",
+  "toolchain": "Rust 1.85.1, Cargo 1.85.1, Clippy 0.1.85",
+  "resource": "nnewl2 Slurm, one task, 5 cores, 18 GiB, Rayon and BLAS single threaded",
+  "compile_preflight": 7655,
+  "initial_controls": {
+    "revision": "38c1ed82db43769f837aac78e1fe1c4f8b4f237a",
+    "tree": "950efafd138fab488276018d958cdd9e1c9f72b4",
+    "archive_sha256": "86ec7fb2457089e5545b35dab3bd048fea5e857cac593ca08bf57957e1bdc016",
+    "job": 7662,
+    "log_sha256": "9e5d2d1ab525bda65fdcadedc6559a6ac16368e925fc5ca85db0e48ef0e39a6b",
+    "passed": 6,
+    "failed": 1,
+    "records": [
+      "GAS_IMAGE 0 0 221016 -1.1507055350369892e-1 -1.1507055350374061e-1 0.0000000000000000e0 -3.6646033430010054e-18 -7.0473141211557788e-19 6.1827875942453647e-2",
+      "GAS_IMAGE 0 1 66520 -4.2925991905712483e-3 -4.2925991905833445e-3 6.1827875941336034e-2 1.6913553890773871e-18 2.2551405187698493e-18 6.1827875942453647e-2",
+      "GAS_IMAGE 0 2 25944 -1.8384395657130944e-4 -1.8384395656490017e-4 2.3301435523232395e-3 2.3301435520027532e-3 -3.3827107781547741e-18 6.1827875942453647e-2",
+      "GAS_IMAGE 0 3 17880 -8.4984255956039104e-6 -8.4984255883162371e-6 1.0042040367845666e-4 1.0042040385097477e-4 1.0042040402351120e-4 6.1827875942453647e-2",
+      "GAS_DERIVATIVE 6.1827875942466727e-2 6.1827875942688584e-2",
+      "GAS_IMAGE 1 0 882264 -1.1507055350374332e-1 -1.1507055350374061e-1 -5.6378512969246232e-19 7.0473141211557788e-19 2.8189256484623116e-19 6.1827875942453647e-2",
+      "GAS_IMAGE 1 1 264280 -4.2925991905829915e-3 -4.2925991905833445e-3 6.1827875942466727e-2 1.6913553890773871e-18 -1.1275702593849246e-18 6.1827875942453647e-2",
+      "GAS_IMAGE 1 2 101976 -1.8384395656494655e-4 -1.8384395656490017e-4 2.3301435518503590e-3 2.3301435518533419e-3 -7.8929918156944720e-18 6.1827875942453647e-2",
+      "GAS_IMAGE 1 3 69720 -8.4984255884167782e-6 -8.4984255883162371e-6 1.0042040387377889e-4 1.0042040387228698e-4 1.0042040387078857e-4 6.1827875942453647e-2",
+      "GAS_BUDGET 2227699 -5.7240105412290609e-1 -5.7240105412290399e-1",
+      "GAS_PERIODIC 0 uniform 6354316 -5.7240105412290876e-1 -5.7240105412290410e-1 1.2212453270876722e-15 6.0254535735881909e-17",
+      "GAS_PERIODIC 0 unequal 6354316 -1.0698882353302003e-1 -1.0698882353303146e-1 3.2706476416066721e-14 3.8732743141284279e-17",
+      "GAS_IRREGULAR [0.0, 0.0, 0.0] 0 0 true 44986202 -5.7239985307458996e-1 1.7542248568934434e-5",
+      "assertion failed: force < 2e-6 && (v.energy - 4. * phi).abs() < 2e-6",
+      "GAS_PERIODIC 1 uniform 25219468 -5.7240105412291120e-1 -5.7240105412290410e-1 1.7763568394002505e-15 3.5481299600064345e-17",
+      "GAS_PERIODIC 1 unequal 25219468 -1.0698882353303307e-1 -1.0698882353303146e-1 1.9984014443252818e-15 1.3174518798082316e-17",
+      "test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 69 filtered out; finished in 18.70s"
+    ]
+  },
+  "controls_job": {
+    "job": 7664,
+    "log_sha256": "b0f7713755fa3e04c829e0e1d28f4e99d67d261d4d80a6a53df7694fca084f8e",
+    "started_utc": "Sun Dec 20 22:22:51 UTC 2026",
+    "finished_utc": "Sun Dec 20 22:26:12 UTC 2026",
+    "completion": "COMPLETE 7664"
+  },
+  "controls": {
+    "sha256": "6e84d84ba6f4014f32d99c9803ce4f6003e47792f9747547dda1dfc180b14ddb",
+    "passed": 7,
+    "failed": 0,
+    "ignored": 0,
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 13.12s",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss): 3:15.96",
+      "Maximum resident set size (kbytes): 491384",
+      "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 69 filtered out; finished in 182.81s",
+      "invalid_inputs_and_budget_rejected_without_work ... ok",
+      "primitives_match_direct_integrals_across_softening_scales ... ok",
+      "force_is_derivative_of_rigid_face_separation ... ok",
+      "same_cell_and_positive_images_match_cube_overlap ... ok",
+      "periodic_self_binding_keeps_half_energy_and_retries ... ok",
+      "full_periodic_cubes_match_overlap_at_both_levels ... ok",
+      "irregular_translation_refinement_and_mass_derivative ... ok",
+      "GAS_IMAGE 0 0 221016 -1.1507055350369892e-1 -1.1507055350374061e-1 0.0000000000000000e0 -3.6646033430010054e-18 -7.0473141211557788e-19 6.1827875942453647e-2",
+      "GAS_IMAGE 0 1 66520 -4.2925991905712483e-3 -4.2925991905833445e-3 6.1827875941336034e-2 1.6913553890773871e-18 2.2551405187698493e-18 6.1827875942453647e-2",
+      "GAS_IMAGE 0 2 25944 -1.8384395657130944e-4 -1.8384395656490017e-4 2.3301435523232395e-3 2.3301435520027532e-3 -3.3827107781547741e-18 6.1827875942453647e-2",
+      "GAS_IMAGE 0 3 17880 -8.4984255956039104e-6 -8.4984255883162371e-6 1.0042040367845666e-4 1.0042040385097477e-4 1.0042040402351120e-4 6.1827875942453647e-2",
+      "GAS_DERIVATIVE 6.1827875942466727e-2 6.1827875942688584e-2",
+      "GAS_IMAGE 1 0 882264 -1.1507055350374332e-1 -1.1507055350374061e-1 -5.6378512969246232e-19 7.0473141211557788e-19 2.8189256484623116e-19 6.1827875942453647e-2",
+      "GAS_IMAGE 1 1 264280 -4.2925991905829915e-3 -4.2925991905833445e-3 6.1827875942466727e-2 1.6913553890773871e-18 -1.1275702593849246e-18 6.1827875942453647e-2",
+      "GAS_IMAGE 1 2 101976 -1.8384395656494655e-4 -1.8384395656490017e-4 2.3301435518503590e-3 2.3301435518533419e-3 -7.8929918156944720e-18 6.1827875942453647e-2",
+      "GAS_IMAGE 1 3 69720 -8.4984255884167782e-6 -8.4984255883162371e-6 1.0042040387377889e-4 1.0042040387228698e-4 1.0042040387078857e-4 6.1827875942453647e-2",
+      "GAS_BUDGET 2227699 -5.7240105412290609e-1 -5.7240105412290399e-1",
+      "GAS_PERIODIC 0 uniform 6354316 -5.7240105412290876e-1 -5.7240105412290410e-1 1.2212453270876722e-15 6.0254535735881909e-17",
+      "GAS_PERIODIC 0 unequal 6354316 -1.0698882353302003e-1 -1.0698882353303146e-1 3.2706476416066721e-14 3.8732743141284279e-17",
+      "GAS_PERIODIC 1 uniform 25219468 -5.7240105412291120e-1 -5.7240105412290410e-1 1.7763568394002505e-15 3.5481299600064345e-17",
+      "GAS_PERIODIC 1 unequal 25219468 -1.0698882353303307e-1 -1.0698882353303146e-1 1.9984014443252818e-15 1.3174518798082316e-17",
+      "GAS_IRREGULAR [0.0, 0.0, 0.0] 0 0 true 83417306 -5.7240105412339926e-1 1.1777004675835975e-13",
+      "GAS_IRREGULAR [0.0, 0.0, 0.0] 0 0 false 83417306 -1.5841230190373805e-2 5.8809668733921384e-4",
+      "GAS_IRREGULAR [2.25, -0.5, -1.25] 0 0 false 83677210 -1.5841230190373794e-2 5.8809668733916256e-4",
+      "GAS_IRREGULAR [0.0, 0.0, 0.0] 1 0 false 332576090 -1.5841230190364815e-2 5.8809668739102385e-4",
+      "GAS_IRREGULAR [0.0, 0.0, 0.0] 0 0.00001 false 83417306 -1.5841511495087401e-2 5.8812332607164990e-4",
+      "GAS_IRREGULAR [0.0, 0.0, 0.0] 0 -0.00001 false 83417306 -1.5840948889911711e-2 5.8807004860677735e-4",
+      "GAS_CHANGE [6.591949208711867e-17, 5.756234993325136e-14, 3.2199937161081493e-14]"
+    ]
+  },
+  "workspace_job": {
+    "job": 7692,
+    "log_sha256": "2844c37cc43d09556efb401d41a1bc83ef1dcf4141ac350fcd8b59940b72ceaa",
+    "started_utc": "Sun Dec 20 22:26:13 UTC 2026",
+    "finished_utc": "Sun Dec 20 22:36:11 UTC 2026",
+    "completion": "COMPLETE 7692"
+  },
+  "cosmology_clippy": {
+    "sha256": "f71536d63ed7da7b70a2913338a7a94e42fb54560e08b8cf8ef69b2a21b6c5da",
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 9.85s"
+    ]
+  },
+  "cosmology_tests": {
+    "sha256": "d551371c4c1bd32e93525214a0c62c41e28dac9d3d3383fe2bbf2850f4cea521",
+    "passed": 72,
+    "failed": 0,
+    "ignored": 4,
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 0.28s"
+    ]
+  },
+  "direct_ladder": {
+    "sha256": "82582b950a4b7eeecfa6c4e5a34aa658eae236e6c9f2d991fa08e7dcf9bf546f",
+    "passed": 1,
+    "failed": 0,
+    "ignored": 0,
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 0.22s",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.31",
+      "Maximum resident set size (kbytes): 33408",
+      "OCTANT 0 193 2.0335718218130433e-1 -1.4310026353072600e-1 [0.20319559698055015, 0.14302965468623666, 20.080037351326318]",
+      "OCTANT 1 1537 2.0335718218130433e-1 -1.4310026353072600e-1 [0.15281661252838366, 0.10789305404718705, 2.3863653995989424]",
+      "OCTANT 2 12289 2.0335718218130433e-1 -1.4310026353072600e-1 [0.06806555075073334, 0.03607781307330914, 0.2565162639612013]"
+    ]
+  },
+  "workspace_clippy": {
+    "sha256": "87f3359f751657327fa617f62cf778e586c5dd1238e22802ea951da4f715bf34",
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 14.33s",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.60",
+      "Maximum resident set size (kbytes): 629912"
+    ]
+  },
+  "workspace_tests": {
+    "sha256": "3be962dff04078a789562cf130e9b847b8d9b46f359dc5b85d35b3c7f59e479a",
+    "passed": 1172,
+    "failed": 0,
+    "ignored": 14,
+    "records": [
+      "Finished `release` profile [optimized] target(s) in 2m 52s",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss): 9:21.77",
+      "Maximum resident set size (kbytes): 2495452"
+    ]
+  }
+}

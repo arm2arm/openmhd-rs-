@@ -51,16 +51,33 @@ fn totals(s: &PeriodicMhd3, dm: &[Particle]) -> [f64; 5] {
     total
 }
 
-fn diagnostics(s: &PeriodicMhd3, dm: &[Particle], source: &Source<'_>) -> Result<[f64; 4]> {
+fn diagnostics(
+    s: &PeriodicMhd3,
+    dm: &[Particle],
+    source: &Source<'_>,
+    slabs: Option<&MpiLayout<'_>>,
+) -> Result<[f64; 4]> {
     let g = s.geometry();
     let m = masses(s);
-    let e = source.weights(s, &m)?.energy(g, &m, dm, 1.)?;
+    let weights = source.weights(s, &m);
+    let binding = if let Some(l) = slabs {
+        // Match the source preparation decision before a collective solve.
+        // Each live particle contributes on exactly one rank. Gas is still
+        // replicated at the input, with deposition partitioned internally.
+        l.agree(&[u8::from(weights.is_ok())])?;
+        let local = &dm[cosmology::slab_range(dm.len(), l)];
+        let (energy, _) = weights?.distributed_binding(l, g, &m, local, 1.)?;
+        energy.binding()
+    } else {
+        let e = weights?.energy(g, &m, dm, 1.)?;
+        e.deposited - e.particle_diagonal
+    };
     let op = OperatorMesh3::from_validated(g)?;
     let fits = (0..s.cells().len())
         .map(|i| op.fit(i, FitOrder3::Linear))
         .collect::<std::result::Result<Vec<_>, _>>()?;
     let div = independent_divergence(&op, s.field(), &fits)?;
-    let mut out = [e.deposited - e.particle_diagonal, 0., 0., 0.];
+    let mut out = [binding, 0., 0., 0.];
     for (x, v) in out[1..]
         .iter_mut()
         .zip([div.cell_ls, div.face_mean, div.face_limited])
@@ -323,7 +340,8 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
     if let Some(l) = layout {
         l.agree(&digest(&[&bytes]))?;
     }
-    let mut previous = diagnostics(gas.synchronized(), &dm, &pm)?;
+    let energy_slabs = layout.filter(|_| route != Route::SharedGravity);
+    let mut previous = diagnostics(gas.synchronized(), &dm, &pm, energy_slabs)?;
     for index in begin..end {
         let start = totals(gas.synchronized(), &dm);
         let before = masses(gas.synchronized());
@@ -345,13 +363,17 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
         if (0..5).any(|k| !post[k].is_finite() || (post[k] - start[k]).abs() > 1e-10) {
             return Err("edit altered joint totals".into());
         }
+        if let Some(l) = energy_slabs {
+            // The after-edit energy is a collective only when there was an edit.
+            l.agree(&[u8::from(edits.is_empty())])?;
+        }
         let after = if edits.is_empty() {
             previous
         } else {
-            diagnostics(gas.synchronized(), &dm, &pm)?
+            diagnostics(gas.synchronized(), &dm, &pm, energy_slabs)?
         };
         let (work, defect) = block(layout, &pm, route, index, fine, &mut gas, &mut dm)?;
-        let next = diagnostics(gas.synchronized(), &dm, &pm)?;
+        let next = diagnostics(gas.synchronized(), &dm, &pm, energy_slabs)?;
         bytes = pm.checkpoint(&gas, &dm, index + 1, fine)?;
         if let Some(l) = layout {
             l.agree(&digest(&[&bytes]))?;

@@ -37,6 +37,9 @@ jobs:
           python3 -B "$d/test_compact_split_archive.py" -v
           python3 -B "$d/test_compact_divergence.py" -v
           python3 -B "$d/test_opening_divergence.py" -v
+          export PYTHONPATH="$PWD/$d:$PYTHONPATH"
+          python3 -B "$d/opening_factors/test_factor.py" -v
+          python3 -B "$d/centroid_fit/test_centroid.py" -v
       - run: python3 -B benchmarks/m2/alfven/test_translated_cover.py -v
       - name: Verify the two fresh B01 cross-runtime restarts
         run: |
@@ -58,11 +61,15 @@ jobs:
           python3 -B "$d/test_live_archive.py" -v
           python3 -B "$d/force_reference/test_probe_archive.py" -v
           python3 -B "$d/force_reference/test_band_archive.py" -v
+          python3 -B "$d/force_reference/test_short_cross.py" -v
+          python3 -B "$d/force_reference/test_short_gas.py" -v
           python3 -B "$d/force_reference/test_sampling_archive.py" -v
           python3 -B "$d/force_reference/test_interlaced_archive.py" -v
           python3 -B "$d/force_reference/test_held_archive.py" -v
           python3 -B "$d/force_reference/test_held_trajectory.py" -v
           python3 -B "$d/force_reference/test_local_gravity.py" -v
+          python3 -B "$d/force_reference/test_geometry_recovery.py" -v
+          python3 -B "$d/force_reference/test_coupled_energy.py" -v
           python3 -B "$d/test_migration_archive.py" -v
       - run: python3 -B benchmarks/galaxy/isolated-merger/test_reproduce.py -v
       - run: python3 -B scripts/test_b01_gauge.py -v
@@ -70,10 +77,7 @@ jobs:
       - name: Check physical errors on the deforming waves
         run: |
           python3 -B benchmarks/m2/alfven/test_wave_errors.py -v
-          python3 -B benchmarks/m2/alfven/wave_errors.py
-          python3 -B benchmarks/m2/alfven/wave_errors.py tests/reference/m2c_oblique_wave/b01-errors-w84-20261216 --through 84
-          python3 -B benchmarks/m2/alfven/wave_errors.py tests/reference/m2c_oblique_wave/b01-errors-w88-20261216 --through 88
-          python3 -B benchmarks/m2/alfven/wave_errors.py tests/reference/m2c_oblique_wave/b01-errors-w96-20261220 --through 96
+          python3 -B benchmarks/m2/alfven/wave_errors.py tests/reference/m2c_oblique_wave/b01-errors-w108-20261220 --through 108 --check-prefixes
       - run: python3 -B benchmarks/m2/events/check_guarded_archive.py --check tests/reference/m2c_oblique_wave/p28-census-20261215.json
       - name: Check both transient contacts across three temporal levels
         run: |
@@ -244,8 +248,8 @@ jobs:
       - run: python3 -B benchmarks/m3/accepted-rings/verify.py
       - run: python3 -B benchmarks/m3/operator-cells/verify.py
       - run: python3 -B benchmarks/m3/owner-witness/verify.py
-      # The export replay also verifies owner-metrics and local-surfaces.
-      - run: python3 -B benchmarks/m3/surface-export/verify.py
+      # This replay also runs surface-export, owner-metrics and local-surfaces.
+      - run: python3 -B benchmarks/m3/owner-publication/verify.py
       - run: python3 -B benchmarks/m3/operator-faces/test_views.py -v
       - run: python3 -B benchmarks/m3/owner-slopes/test_slopes.py -v
       - run: python3 -B benchmarks/m3/swept-cover/test_cover.py -v

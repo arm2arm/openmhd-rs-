@@ -1,0 +1,1714 @@
+{
+  "files": {
+    "standing-0.residuals.json.gz": {
+      "bytes": 3276,
+      "sha256": "4fca35fbc1a62ab1898948dbc16dadc173b0d43d93ccb49a389612dcdd62afc1"
+    },
+    "standing-0.xz": {
+      "bytes": 285112,
+      "sha256": "b776f8cf0d8d044590aef8c67d2d7d08b910f3ffbf1438dd756930aa1064917b"
+    },
+    "standing-1.residuals.json.gz": {
+      "bytes": 3238,
+      "sha256": "3d1c4dc1d88d7a1c16f7d41974cc8b3c3792b5819a997b8c7a005aa3dd1f07a3"
+    },
+    "standing-1.xz": {
+      "bytes": 324528,
+      "sha256": "f7dd387a6f71d5128b327f6e021e71c8ffe86c1ddeb9298a770282f33eb86db3"
+    },
+    "standing-2.residuals.json.gz": {
+      "bytes": 3240,
+      "sha256": "850bb564b0b0ac94da3af615b8211ae42b5df2a698f13f71cdfe546b24468dfa"
+    },
+    "standing-2.xz": {
+      "bytes": 324172,
+      "sha256": "8e7db42f40e19a1789b6c8313164d9c7cb6c4c680a749f909574145cc6d96dbd"
+    },
+    "travelling-0.residuals.json.gz": {
+      "bytes": 3696,
+      "sha256": "3d3548514d06f7bb22de4c9c063f64f72fca5b46c51fddd1a590bcead7510a21"
+    },
+    "travelling-0.xz": {
+      "bytes": 292440,
+      "sha256": "4db22c806a8f8da978208e014104b2595e010db85dded4c55779b09d799aa618"
+    },
+    "travelling-1.residuals.json.gz": {
+      "bytes": 3684,
+      "sha256": "44d254901a574b8e1102638ddcb2f0a19aff8309d0d6795f6f32566f7aaf2b84"
+    },
+    "travelling-1.xz": {
+      "bytes": 329408,
+      "sha256": "9f24cee0ed6e7bab8ca572155228c82a6f0d778f89e51b5dbe420eca5ca246e3"
+    },
+    "travelling-2.residuals.json.gz": {
+      "bytes": 3725,
+      "sha256": "860796ecb73fdec35611fd548e3d72e3c4a5c67e0980d5174cca237196724e83"
+    },
+    "travelling-2.xz": {
+      "bytes": 328412,
+      "sha256": "95d2f913c9692315881b5bbeea7cac64c5c63a41ead2c91ac419ceb5d2711365"
+    }
+  },
+  "frames": {
+    "standing-0": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.004732428345344365,
+            "replay": 2.6019841413992697e-17,
+            "spatial": 0.6929851034044856
+          },
+          "l1": 0.6884906095171568,
+          "parts_squared": {
+            "potential": 2.3873215604965593e-05,
+            "replay": 2.2869341893236018e-32,
+            "spatial": 0.48032567970877116,
+            "spatial_potential": -0.006224055608670107,
+            "with_replay": 9.68618980883325e-19
+          },
+          "rms_squared": 0.47412549731570597,
+          "signed": {
+            "potential": -0.004492997526271008,
+            "replay": 7.0452722768544725e-19,
+            "spatial": 0.6929836070434279
+          }
+        },
+        "constant_max": 9.855614588327732e-15,
+        "divergence": {
+          "frozen": {
+            "limited_components": 1191,
+            "rms": {
+              "cell_ls": 0.0014108833541869343,
+              "face_limited": 0.00164145084034144,
+              "face_mean": 0.0014705931992528723
+            }
+          },
+          "native": {
+            "limited_components": 681,
+            "rms": {
+              "cell_ls": 7.490435131798513e-05,
+              "face_limited": 0.00025848658911613705,
+              "face_mean": 7.308487112874613e-05
+            }
+          },
+          "target": {
+            "limited_components": 1202,
+            "rms": {
+              "cell_ls": 0.19024972109883348,
+              "face_limited": 0.21596964986239758,
+              "face_mean": 0.19882456594429185
+            }
+          }
+        },
+        "faces": 3099,
+        "job": "7472",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 0.030189922277221216,
+            "in_phase": -0.0018555668399208277,
+            "parts_squared": {
+              "axial": 0.00017710526695920866,
+              "gain": 0.9405315868526624,
+              "phase": 0.06409097823428407,
+              "transverse": 0.0006685830221790113
+            },
+            "phase_radians": -1.6322982118922398,
+            "quadrature": -0.030132843855289266,
+            "relative_error_squared": 1.0054682533760846,
+            "relative_residual_rms": 0.029080720230733968,
+            "target_rms": 0.004253594774724057
+          },
+          "frozen": {
+            "amplitude_ratio": 0.0065329307665469545,
+            "in_phase": -0.0065329307665469545,
+            "parts_squared": {
+              "axial": 1.0220349354649756e-07,
+              "gain": 0.9869768176513066,
+              "phase": 0.026131723066187818,
+              "transverse": 5.144247714118204e-08
+            },
+            "phase_radians": -3.141592653589791,
+            "quadrature": -1.573546739434786e-17,
+            "relative_error_squared": 1.0131086943634653,
+            "relative_residual_rms": 0.00039197700275357943,
+            "target_rms": 0.06885569746590707
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.00014762756054862588,
+            "in_phase": -1.1886037154424361e-05,
+            "parts_squared": {
+              "axial": 5.970403762071699e-07,
+              "gain": 0.9997047666727994,
+              "phase": 0.0003190271954061004,
+              "transverse": 6.804261290097717e-06
+            },
+            "phase_radians": 1.6513972423208483,
+            "quadrature": 0.00014714828831590888,
+            "relative_error_squared": 1.000031195169872,
+            "relative_residual_rms": 0.0027205333422520087,
+            "target_rms": 0.06885569746590707
+          },
+          "potential": {
+            "amplitude_ratio": 0.030189922098070303,
+            "in_phase": -0.0018555673029268726,
+            "parts_squared": {
+              "axial": 0.00017711138285813658,
+              "gain": 0.9405315872001471,
+              "phase": 0.06409097880199434,
+              "transverse": 0.0006774139593151335
+            },
+            "phase_radians": -1.6322982276231555,
+            "quadrature": -0.030132843647287296,
+            "relative_error_squared": 1.0054770913443145,
+            "relative_residual_rms": 0.029232265430056394,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "7c24685ab18a4b1b1fb8cb4511331c687f256b7692b9720d5eff8d1d8570cad4",
+        "replay_max": 1.1102230246251565e-16,
+        "review": {
+          "bytes": 1034565,
+          "sha256": "3f4ba017027778efa235da283bd383f87ea346dc091fc69bda2aacdf296c8edf"
+        },
+        "signed_peak_error": {
+          "cell_ls": 1.0923336887791457e-17,
+          "face_limited": 8.681694686069052e-15,
+          "face_mean": 5.717485946493683e-15
+        },
+        "slivers": {
+          "certified": 63,
+          "max_centroid_shift": 2.2692179096647844e-06,
+          "rounded_limited_max": 5.065611354725585e-10,
+          "rounded_limited_misses": 38
+        },
+        "snapshot": {
+          "bytes": 2412878,
+          "sha256": "9a8142a697c5a88f288db5bb3b104229d3f648c9504200f38f9cef4b2e324919"
+        },
+        "step": 257,
+        "time": 0.22550167286360845
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 6.253252903746605e-16,
+            "spatial": 0.6925674753606358
+          },
+          "l1": 0.6925674753606357,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 7.312515257595286e-31,
+            "spatial": 0.47964970792740536,
+            "spatial_potential": 0.0,
+            "with_replay": -1.171899447054095e-16
+          },
+          "rms_squared": 0.47964970792740524,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.460543239929762e-17,
+            "spatial": 0.6925674753606358
+          }
+        },
+        "constant_max": 4.904930628324422e-15,
+        "divergence": {
+          "frozen": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.00169239725594469,
+              "face_limited": 0.001894918521918999,
+              "face_mean": 0.0016923972559448578
+            }
+          },
+          "native": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.0016923972559446227,
+              "face_limited": 0.0018949185219189553,
+              "face_mean": 0.0016923972559447372
+            }
+          },
+          "target": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.2251825445075814,
+              "face_limited": 0.24257688930692536,
+              "face_mean": 0.22518254450758138
+            }
+          }
+        },
+        "faces": 1536,
+        "job": "815",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          },
+          "frozen": {
+            "amplitude_ratio": 0.006590836711994204,
+            "in_phase": -0.006590836711994204,
+            "parts_squared": {
+              "axial": 8.596468981193125e-08,
+              "gain": 0.9868617657045757,
+              "phase": 0.026363346847976817,
+              "transverse": 1.0462213520226656e-31
+            },
+            "phase_radians": 3.141592653589782,
+            "quadrature": 7.455384825158277e-17,
+            "relative_error_squared": 1.0132251985172422,
+            "relative_residual_rms": 0.0002931973564204344,
+            "target_rms": 0.06880327345749226
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "c8c6c828b5cb10be0b2e96dca762dfbb946272ca69860b50093976c87a4cc779",
+        "replay_max": 2.220446049250313e-16,
+        "review": {
+          "bytes": 1032255,
+          "sha256": "43ca3e9fcd44d0981ccb5546009ba8a20c47648dc58ee1e306ee046aef3a6cf2"
+        },
+        "signed_peak_error": {
+          "cell_ls": 2.6020852139652106e-18,
+          "face_limited": 4.440892098500626e-15,
+          "face_mean": 3.552713678800501e-15
+        },
+        "slivers": {
+          "certified": 0,
+          "max_centroid_shift": 0.0,
+          "rounded_limited_max": 4.440892098500626e-15,
+          "rounded_limited_misses": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "58bcf88e8ede40d61350b4a9785a4afe87bbbd4439858111b5597dc1a5fa97cf"
+        },
+        "step": 0,
+        "time": 0.0
+      }
+    },
+    "standing-1": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.00473242834534492,
+            "replay": 1.0842115354466621e-17,
+            "spatial": 0.6929851034044856
+          },
+          "l1": 0.6884906095171567,
+          "parts_squared": {
+            "potential": 2.38732156049787e-05,
+            "replay": 9.629753338039206e-33,
+            "spatial": 0.48032567970877116,
+            "spatial_potential": -0.00622405560867023,
+            "with_replay": 1.7411329333919498e-18
+          },
+          "rms_squared": 0.4741254973157059,
+          "signed": {
+            "potential": -0.004492997526271122,
+            "replay": 1.2631938185148495e-18,
+            "spatial": 0.6929836070434278
+          }
+        },
+        "constant_max": 1.0241807402167069e-14,
+        "divergence": {
+          "frozen": {
+            "limited_components": 1195,
+            "rms": {
+              "cell_ls": 0.0014108833541868623,
+              "face_limited": 0.0016377689703880377,
+              "face_mean": 0.0014705931992529842
+            }
+          },
+          "native": {
+            "limited_components": 678,
+            "rms": {
+              "cell_ls": 7.49043513182131e-05,
+              "face_limited": 0.0002582138647768407,
+              "face_mean": 7.308487112893026e-05
+            }
+          },
+          "target": {
+            "limited_components": 1208,
+            "rms": {
+              "cell_ls": 0.19024972109882787,
+              "face_limited": 0.2154990000934205,
+              "face_mean": 0.19882456594428716
+            }
+          }
+        },
+        "faces": 3119,
+        "job": "7473",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 0.03018992227722965,
+            "in_phase": -0.0018555668399430744,
+            "parts_squared": {
+              "axial": 0.00017710526695928548,
+              "gain": 0.9405315868526459,
+              "phase": 0.06409097823434544,
+              "transverse": 0.0006685830221812356
+            },
+            "phase_radians": -1.632298211892961,
+            "quadrature": -0.030132843855296347,
+            "relative_error_squared": 1.0054682533761319,
+            "relative_residual_rms": 0.029080720230773533,
+            "target_rms": 0.004253594774724056
+          },
+          "frozen": {
+            "amplitude_ratio": 0.006532930766546901,
+            "in_phase": -0.006532930766546901,
+            "parts_squared": {
+              "axial": 1.0220349354649345e-07,
+              "gain": 0.9869768176513066,
+              "phase": 0.026131723066187603,
+              "transverse": 5.144247714132094e-08
+            },
+            "phase_radians": -3.1415926535897905,
+            "quadrature": -1.6925063341511072e-17,
+            "relative_error_squared": 1.0131086943634648,
+            "relative_residual_rms": 0.00039197700275375133,
+            "target_rms": 0.06885569746590707
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.00014762756054869964,
+            "in_phase": -1.1886037154321641e-05,
+            "parts_squared": {
+              "axial": 5.970403761922175e-07,
+              "gain": 0.9997047666727994,
+              "phase": 0.00031902719540604247,
+              "transverse": 6.804261290135594e-06
+            },
+            "phase_radians": 1.65139724232011,
+            "quadrature": 0.00014714828831599117,
+            "relative_error_squared": 1.0000311951698715,
+            "relative_residual_rms": 0.002720533342256222,
+            "target_rms": 0.06885569746590707
+          },
+          "potential": {
+            "amplitude_ratio": 0.03018992209807874,
+            "in_phase": -0.0018555673029491196,
+            "parts_squared": {
+              "axial": 0.0001771113828582134,
+              "gain": 0.9405315872001306,
+              "phase": 0.06409097880205572,
+              "transverse": 0.0006774139593172887
+            },
+            "phase_radians": -1.6322982276238764,
+            "quadrature": -0.030132843647294377,
+            "relative_error_squared": 1.0054770913443616,
+            "relative_residual_rms": 0.029232265430094575,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "df79c2daa8f5b3da3b8946c98e5725a63efebefcf632246e7edf870f4dfed14e",
+        "replay_max": 1.1102230246251565e-16,
+        "review": {
+          "bytes": 1034607,
+          "sha256": "f2709088c5fca203b726dd641066da2062187c920099d4d388b44983f5d8c84b"
+        },
+        "signed_peak_error": {
+          "cell_ls": 2.3418766925686896e-17,
+          "face_limited": 7.54970630283125e-15,
+          "face_mean": 6.715399178576498e-15
+        },
+        "slivers": {
+          "certified": 83,
+          "max_centroid_shift": 4.226870519186683e-05,
+          "rounded_limited_max": 5.537437910822524e-10,
+          "rounded_limited_misses": 48
+        },
+        "snapshot": {
+          "bytes": 2435357,
+          "sha256": "9d38d0e0f3ad33649a67d35991ab89f68586145510ce8b280811b0c7c8769de5"
+        },
+        "step": 257,
+        "time": 0.22550167286360845
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 6.253252903746605e-16,
+            "spatial": 0.6925674753606358
+          },
+          "l1": 0.6925674753606357,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 7.312515257595286e-31,
+            "spatial": 0.47964970792740536,
+            "spatial_potential": 0.0,
+            "with_replay": -1.171899447054095e-16
+          },
+          "rms_squared": 0.47964970792740524,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.460543239929762e-17,
+            "spatial": 0.6925674753606358
+          }
+        },
+        "constant_max": 4.904930628324422e-15,
+        "divergence": {
+          "frozen": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.00169239725594469,
+              "face_limited": 0.001894918521918999,
+              "face_mean": 0.0016923972559448578
+            }
+          },
+          "native": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.0016923972559446227,
+              "face_limited": 0.0018949185219189553,
+              "face_mean": 0.0016923972559447372
+            }
+          },
+          "target": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.2251825445075814,
+              "face_limited": 0.24257688930692536,
+              "face_mean": 0.22518254450758138
+            }
+          }
+        },
+        "faces": 1536,
+        "job": "816",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          },
+          "frozen": {
+            "amplitude_ratio": 0.006590836711994204,
+            "in_phase": -0.006590836711994204,
+            "parts_squared": {
+              "axial": 8.596468981193125e-08,
+              "gain": 0.9868617657045757,
+              "phase": 0.026363346847976817,
+              "transverse": 1.0462213520226656e-31
+            },
+            "phase_radians": 3.141592653589782,
+            "quadrature": 7.455384825158277e-17,
+            "relative_error_squared": 1.0132251985172422,
+            "relative_residual_rms": 0.0002931973564204344,
+            "target_rms": 0.06880327345749226
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "e79f0ccb04db43548d63e693bbd7c5882c21f1de3a506a1e3d321e52b7c456fa",
+        "replay_max": 2.220446049250313e-16,
+        "review": {
+          "bytes": 1032365,
+          "sha256": "a36371e550164cfe3d7c136093ed13ff34b262ba4ccf74cb03a971b70803a446"
+        },
+        "signed_peak_error": {
+          "cell_ls": 2.6020852139652106e-18,
+          "face_limited": 4.440892098500626e-15,
+          "face_mean": 3.552713678800501e-15
+        },
+        "slivers": {
+          "certified": 0,
+          "max_centroid_shift": 0.0,
+          "rounded_limited_max": 4.440892098500626e-15,
+          "rounded_limited_misses": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "456b625232fe1f12660ed04eb54f2a5864ffa5af6aa1f2458869df549fa76cf6"
+        },
+        "step": 0,
+        "time": 0.0
+      }
+    },
+    "standing-2": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.004732428345333967,
+            "replay": 1.8431181372815444e-17,
+            "spatial": 0.6929851034044858
+          },
+          "l1": 0.6884906095171568,
+          "parts_squared": {
+            "potential": 2.387321560494132e-05,
+            "replay": 1.625007059938875e-32,
+            "spatial": 0.4803256797087714,
+            "spatial_potential": -0.0062240556086700935,
+            "with_replay": 1.3105456608728801e-18
+          },
+          "rms_squared": 0.4741254973157063,
+          "signed": {
+            "potential": -0.004492997526271198,
+            "replay": 9.82340971295244e-19,
+            "spatial": 0.6929836070434279
+          }
+        },
+        "constant_max": 9.717053550684085e-15,
+        "divergence": {
+          "frozen": {
+            "limited_components": 1185,
+            "rms": {
+              "cell_ls": 0.001410883354186886,
+              "face_limited": 0.0016421349243286463,
+              "face_mean": 0.0014705931992531522
+            }
+          },
+          "native": {
+            "limited_components": 682,
+            "rms": {
+              "cell_ls": 7.490435131549576e-05,
+              "face_limited": 0.00025887271370886214,
+              "face_mean": 7.308487112512404e-05
+            }
+          },
+          "target": {
+            "limited_components": 1198,
+            "rms": {
+              "cell_ls": 0.19024972109883193,
+              "face_limited": 0.2160171698925581,
+              "face_mean": 0.19882456594429063
+            }
+          }
+        },
+        "faces": 3120,
+        "job": "7474",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 0.03018992227726375,
+            "in_phase": -0.001855566839914748,
+            "parts_squared": {
+              "axial": 0.00017710526695940285,
+              "gain": 0.9405315868525796,
+              "phase": 0.064090978234357,
+              "transverse": 0.0006685830221850507
+            },
+            "phase_radians": -1.6322982118919513,
+            "quadrature": -0.030132843855332256,
+            "relative_error_squared": 1.0054682533760813,
+            "relative_residual_rms": 0.029080720230841146,
+            "target_rms": 0.004253594774724056
+          },
+          "frozen": {
+            "amplitude_ratio": 0.006532930766546917,
+            "in_phase": -0.006532930766546917,
+            "parts_squared": {
+              "axial": 1.0220349354650549e-07,
+              "gain": 0.9869768176513066,
+              "phase": 0.02613172306618767,
+              "transverse": 5.144247714123779e-08
+            },
+            "phase_radians": -3.141592653589791,
+            "quadrature": -1.5561657180175526e-17,
+            "relative_error_squared": 1.013108694363465,
+            "relative_residual_rms": 0.00039197700275366064,
+            "target_rms": 0.06885569746590708
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.00014762756054749538,
+            "in_phase": -1.1886037154483918e-05,
+            "parts_squared": {
+              "axial": 5.970403760902097e-07,
+              "gain": 0.9997047666728016,
+              "phase": 0.0003190271954039586,
+              "transverse": 6.804261290146857e-06
+            },
+            "phase_radians": 1.6513972423218717,
+            "quadrature": 0.0001471482883147699,
+            "relative_error_squared": 1.000031195169872,
+            "relative_residual_rms": 0.0027205333422395447,
+            "target_rms": 0.06885569746590708
+          },
+          "potential": {
+            "amplitude_ratio": 0.03018992209811283,
+            "in_phase": -0.0018555673029207924,
+            "parts_squared": {
+              "axial": 0.00017711138285833055,
+              "gain": 0.9405315872000646,
+              "phase": 0.06409097880206724,
+              "transverse": 0.0006774139593209344
+            },
+            "phase_radians": -1.6322982276228668,
+            "quadrature": -0.03013284364733028,
+            "relative_error_squared": 1.005477091344311,
+            "relative_residual_rms": 0.02923226543015893,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "c50e33b671f098e4216832f6f5e3c95e7ce3489e0273bd1e61fdf4da4e14ef72",
+        "replay_max": 1.1102230246251565e-16,
+        "review": {
+          "bytes": 1033620,
+          "sha256": "6f19fa9f2bb3cfa722f64c129dda6b360f02146027f06ce0f327534a7960db9c"
+        },
+        "signed_peak_error": {
+          "cell_ls": 2.0491421059976034e-17,
+          "face_limited": 7.43990372781278e-15,
+          "face_mean": 8.809623766158764e-15
+        },
+        "slivers": {
+          "certified": 84,
+          "max_centroid_shift": 2.683430944356061e-06,
+          "rounded_limited_max": 8.334302792714111e-11,
+          "rounded_limited_misses": 18
+        },
+        "snapshot": {
+          "bytes": 2436544,
+          "sha256": "ba9de6bca112c815277e72ec992022cf0c18e8835128c7c5d3b82c8400b2d718"
+        },
+        "step": 256,
+        "time": 0.22550167286360845
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 6.253252903746605e-16,
+            "spatial": 0.6925674753606358
+          },
+          "l1": 0.6925674753606357,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 7.312515257595286e-31,
+            "spatial": 0.47964970792740536,
+            "spatial_potential": 0.0,
+            "with_replay": -1.171899447054095e-16
+          },
+          "rms_squared": 0.47964970792740524,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.460543239929762e-17,
+            "spatial": 0.6925674753606358
+          }
+        },
+        "constant_max": 4.904930628324422e-15,
+        "divergence": {
+          "frozen": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.00169239725594469,
+              "face_limited": 0.001894918521918999,
+              "face_mean": 0.0016923972559448578
+            }
+          },
+          "native": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.0016923972559446227,
+              "face_limited": 0.0018949185219189553,
+              "face_mean": 0.0016923972559447372
+            }
+          },
+          "target": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.2251825445075814,
+              "face_limited": 0.24257688930692536,
+              "face_mean": 0.22518254450758138
+            }
+          }
+        },
+        "faces": 1536,
+        "job": "817",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          },
+          "frozen": {
+            "amplitude_ratio": 0.006590836711994204,
+            "in_phase": -0.006590836711994204,
+            "parts_squared": {
+              "axial": 8.596468981193125e-08,
+              "gain": 0.9868617657045757,
+              "phase": 0.026363346847976817,
+              "transverse": 1.0462213520226656e-31
+            },
+            "phase_radians": 3.141592653589782,
+            "quadrature": 7.455384825158277e-17,
+            "relative_error_squared": 1.0132251985172422,
+            "relative_residual_rms": 0.0002931973564204344,
+            "target_rms": 0.06880327345749226
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "7da450b47cce01f3e60ced194ab5c0413ecbc3e7b42ca665ba36499ceb2a20a7",
+        "replay_max": 2.220446049250313e-16,
+        "review": {
+          "bytes": 1032297,
+          "sha256": "b30797635a684c3d343eb6ce6fd7bf7ac3c28105a31c830955ba3464dd9877a6"
+        },
+        "signed_peak_error": {
+          "cell_ls": 2.6020852139652106e-18,
+          "face_limited": 4.440892098500626e-15,
+          "face_mean": 3.552713678800501e-15
+        },
+        "slivers": {
+          "certified": 0,
+          "max_centroid_shift": 0.0,
+          "rounded_limited_max": 4.440892098500626e-15,
+          "rounded_limited_misses": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "8dd881dd19632c0f70d6cd5717c42c6fbdc10ea6fb8f41f3dfb55afb74c5ae06"
+        },
+        "step": 0,
+        "time": 0.0
+      }
+    },
+    "travelling-0": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.005103700374531665,
+            "replay": 3.862955592561281e-16,
+            "spatial": 0.6929851033865461
+          },
+          "l1": 0.690136127061508,
+          "parts_squared": {
+            "potential": 3.049990344259154e-05,
+            "replay": 4.038335644425002e-31,
+            "spatial": 0.48032567968392614,
+            "spatial_potential": -0.003940812858947708,
+            "with_replay": 2.409144054294052e-17
+          },
+          "rms_squared": 0.4764153667284211,
+          "signed": {
+            "potential": -0.0028363190489822357,
+            "replay": 1.704862478717496e-17,
+            "spatial": 0.6929724461104902
+          }
+        },
+        "constant_max": 9.855614588327732e-15,
+        "divergence": {
+          "frozen": {
+            "limited_components": 1176,
+            "rms": {
+              "cell_ls": 0.0014107823459942608,
+              "face_limited": 0.0016436368995335132,
+              "face_mean": 0.0014705921592513224
+            }
+          },
+          "native": {
+            "limited_components": 768,
+            "rms": {
+              "cell_ls": 0.001235083884199629,
+              "face_limited": 0.0015195898880979804,
+              "face_mean": 0.0012713581656354995
+            }
+          },
+          "target": {
+            "limited_components": 1185,
+            "rms": {
+              "cell_ls": 0.19023143044572474,
+              "face_limited": 0.21665400576878702,
+              "face_mean": 0.19882437933391306
+            }
+          }
+        },
+        "faces": 3099,
+        "job": "7476",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 0.8377979737495749,
+            "in_phase": 0.35427142115744514,
+            "parts_squared": {
+              "axial": 0.001488069612903326,
+              "gain": 0.0263094973197436,
+              "phase": 0.9670531051842591,
+              "transverse": 0.015343273826825637
+            },
+            "phase_radians": 1.1341970446579788,
+            "quadrature": 0.7592082750931903,
+            "relative_error_squared": 1.0101939459437321,
+            "relative_residual_rms": 0.12973566756959692,
+            "target_rms": 0.004253594774724057
+          },
+          "frozen": {
+            "amplitude_ratio": 0.006532930766546924,
+            "in_phase": -0.006532930766546924,
+            "parts_squared": {
+              "axial": 1.0215109038403139e-07,
+              "gain": 0.9869768176513066,
+              "phase": 0.026131723066187697,
+              "transverse": 5.1442477141194306e-08
+            },
+            "phase_radians": -3.1415926535897922,
+            "quadrature": -6.8379562937379225e-18,
+            "relative_error_squared": 1.0131086943110619,
+            "relative_residual_rms": 0.00039191015236304566,
+            "target_rms": 0.06885569746590707
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.005436037041059336,
+            "in_phase": -0.0024044496878165857,
+            "parts_squared": {
+              "axial": 1.2257705471160545e-06,
+              "gain": 0.9891574764165931,
+              "phase": 0.01568097345775184,
+              "transverse": 2.1339601194007043e-05
+            },
+            "phase_radians": -2.028976429310205,
+            "quadrature": -0.004875358490462816,
+            "relative_error_squared": 1.004861015246086,
+            "relative_residual_rms": 0.004750302278921111,
+            "target_rms": 0.06885569746590707
+          },
+          "potential": {
+            "amplitude_ratio": 0.8377979736000619,
+            "in_phase": 0.35427142100345915,
+            "parts_squared": {
+              "axial": 0.001489957179785995,
+              "gain": 0.02630949736824621,
+              "phase": 0.9670531051932053,
+              "transverse": 0.015344383894349778
+            },
+            "phase_radians": 1.1341970447775283,
+            "quadrature": 0.7592082750000555,
+            "relative_error_squared": 1.0101969436355875,
+            "relative_residual_rms": 0.12974721990908236,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "b2e61c73db2e331b1fd5c1a4b1abda9948ded2d81b9870ec80b8373d23807cc0",
+        "replay_max": 1.1102230246251565e-16,
+        "review": {
+          "bytes": 1034319,
+          "sha256": "bce30aeadcdb2220b424b3ae3b5f6a51b70471289488ef446975fe1569d618fb"
+        },
+        "signed_peak_error": {
+          "cell_ls": 5.442694905877232e-17,
+          "face_limited": 7.69046284987418e-15,
+          "face_mean": 7.320099387753132e-15
+        },
+        "slivers": {
+          "certified": 63,
+          "max_centroid_shift": 2.2692179096647844e-06,
+          "rounded_limited_max": 4.394843415838484e-09,
+          "rounded_limited_misses": 65
+        },
+        "snapshot": {
+          "bytes": 2412878,
+          "sha256": "bbbf654c94d6fd72d1e67e39c66c34db3dd9166419a786557e37eeda0df0c72b"
+        },
+        "step": 257,
+        "time": 0.22550167286360845
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 6.253252903746605e-16,
+            "spatial": 0.6925674753606358
+          },
+          "l1": 0.6925674753606357,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 7.312515257595286e-31,
+            "spatial": 0.47964970792740536,
+            "spatial_potential": 0.0,
+            "with_replay": -1.171899447054095e-16
+          },
+          "rms_squared": 0.47964970792740524,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.460543239929762e-17,
+            "spatial": 0.6925674753606358
+          }
+        },
+        "constant_max": 4.904930628324422e-15,
+        "divergence": {
+          "frozen": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.00169239725594469,
+              "face_limited": 0.001894918521918999,
+              "face_mean": 0.0016923972559448578
+            }
+          },
+          "native": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.0016923972559446227,
+              "face_limited": 0.0018949185219189553,
+              "face_mean": 0.0016923972559447372
+            }
+          },
+          "target": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.2251825445075814,
+              "face_limited": 0.24257688930692536,
+              "face_mean": 0.22518254450758138
+            }
+          }
+        },
+        "faces": 1536,
+        "job": "737",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          },
+          "frozen": {
+            "amplitude_ratio": 0.006590836711994204,
+            "in_phase": -0.006590836711994204,
+            "parts_squared": {
+              "axial": 8.596468981193125e-08,
+              "gain": 0.9868617657045757,
+              "phase": 0.026363346847976817,
+              "transverse": 1.0462213520226656e-31
+            },
+            "phase_radians": 3.141592653589782,
+            "quadrature": 7.455384825158277e-17,
+            "relative_error_squared": 1.0132251985172422,
+            "relative_residual_rms": 0.0002931973564204344,
+            "target_rms": 0.06880327345749226
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "b49e39cc4be262bec85eaa89306c42121836f3478cd9ea82b725a2b52c7853db",
+        "replay_max": 2.220446049250313e-16,
+        "review": {
+          "bytes": 1032040,
+          "sha256": "7a08bb01c70ef169be529e76d0612c97326609dd4a91aa22512992c66fe696ec"
+        },
+        "signed_peak_error": {
+          "cell_ls": 2.6020852139652106e-18,
+          "face_limited": 4.440892098500626e-15,
+          "face_mean": 3.552713678800501e-15
+        },
+        "slivers": {
+          "certified": 0,
+          "max_centroid_shift": 0.0,
+          "rounded_limited_max": 4.440892098500626e-15,
+          "rounded_limited_misses": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "2e42007787c3f8615ebf6cdfc450fe02436510aa94fbc9f1669d73673bf71b92"
+        },
+        "step": 0,
+        "time": 0.0
+      }
+    },
+    "travelling-1": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0051037003745299046,
+            "replay": 3.7959422789418043e-16,
+            "spatial": 0.6929851033865462
+          },
+          "l1": 0.6901361270615078,
+          "parts_squared": {
+            "potential": 3.049990344255781e-05,
+            "replay": 3.9842162815360035e-31,
+            "spatial": 0.48032567968392625,
+            "spatial_potential": -0.003940812858947675,
+            "with_replay": -6.33839907671773e-17
+          },
+          "rms_squared": 0.47641536672842105,
+          "signed": {
+            "potential": -0.002836319048982217,
+            "replay": -4.5982910107541324e-17,
+            "spatial": 0.6929724461104901
+          }
+        },
+        "constant_max": 1.0241807402167069e-14,
+        "divergence": {
+          "frozen": {
+            "limited_components": 1182,
+            "rms": {
+              "cell_ls": 0.0014107823459942165,
+              "face_limited": 0.0016428955509566528,
+              "face_mean": 0.0014705921592516335
+            }
+          },
+          "native": {
+            "limited_components": 772,
+            "rms": {
+              "cell_ls": 0.0012350838841995327,
+              "face_limited": 0.0015196790533497804,
+              "face_mean": 0.0012713581656355346
+            }
+          },
+          "target": {
+            "limited_components": 1190,
+            "rms": {
+              "cell_ls": 0.19023143044571916,
+              "face_limited": 0.21662859429881656,
+              "face_mean": 0.19882437933390867
+            }
+          }
+        },
+        "faces": 3119,
+        "job": "7477",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 0.8377979737495812,
+            "in_phase": 0.35427142115745924,
+            "parts_squared": {
+              "axial": 0.001488069612903108,
+              "gain": 0.026309497319741547,
+              "phase": 0.9670531051842441,
+              "transverse": 0.015343273826823534
+            },
+            "phase_radians": 1.1341970446579637,
+            "quadrature": 0.7592082750931908,
+            "relative_error_squared": 1.010193945943712,
+            "relative_residual_rms": 0.12973566756958796,
+            "target_rms": 0.004253594774724056
+          },
+          "frozen": {
+            "amplitude_ratio": 0.00653293076654695,
+            "in_phase": -0.00653293076654695,
+            "parts_squared": {
+              "axial": 1.021510903840933e-07,
+              "gain": 0.9869768176513066,
+              "phase": 0.0261317230661878,
+              "transverse": 5.144247714133174e-08
+            },
+            "phase_radians": 3.1415926535897913,
+            "quadrature": 1.2646823522429976e-17,
+            "relative_error_squared": 1.0131086943110619,
+            "relative_residual_rms": 0.00039191015236329996,
+            "target_rms": 0.06885569746590707
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.005436037041059416,
+            "in_phase": -0.0024044496878165445,
+            "parts_squared": {
+              "axial": 1.2257705471108095e-06,
+              "gain": 0.9891574764165929,
+              "phase": 0.01568097345775192,
+              "transverse": 2.13396011939372e-05
+            },
+            "phase_radians": -2.028976429310189,
+            "quadrature": -0.004875358490462924,
+            "relative_error_squared": 1.004861015246086,
+            "relative_residual_rms": 0.004750302278913206,
+            "target_rms": 0.06885569746590707
+          },
+          "potential": {
+            "amplitude_ratio": 0.8377979736000684,
+            "in_phase": 0.35427142100347325,
+            "parts_squared": {
+              "axial": 0.0014899571797857753,
+              "gain": 0.02630949736824412,
+              "phase": 0.96705310519319,
+              "transverse": 0.015344383894347797
+            },
+            "phase_radians": 1.1341970447775132,
+            "quadrature": 0.7592082750000559,
+            "relative_error_squared": 1.0101969436355676,
+            "relative_residual_rms": 0.12974721990907387,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "bdae7c1382f7fec518052c2060c812e6e453852a5b7d472f71036f728ecf997b",
+        "replay_max": 1.1102230246251565e-16,
+        "review": {
+          "bytes": 1034275,
+          "sha256": "c216ee950b0e277324df49bf3b630dd201bc84b0de6fa92f3a27e21c212e9655"
+        },
+        "signed_peak_error": {
+          "cell_ls": 3.426078865054194e-17,
+          "face_limited": 6.59845442174678e-15,
+          "face_mean": 6.71815034158918e-15
+        },
+        "slivers": {
+          "certified": 83,
+          "max_centroid_shift": 4.226870519186683e-05,
+          "rounded_limited_max": 8.65096384350221e-09,
+          "rounded_limited_misses": 83
+        },
+        "snapshot": {
+          "bytes": 2435357,
+          "sha256": "b875e0a963a8a0e6e7ea9f60df59e52252617ec248761b1f19f375906184354e"
+        },
+        "step": 257,
+        "time": 0.22550167286360845
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 6.253252903746605e-16,
+            "spatial": 0.6925674753606358
+          },
+          "l1": 0.6925674753606357,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 7.312515257595286e-31,
+            "spatial": 0.47964970792740536,
+            "spatial_potential": 0.0,
+            "with_replay": -1.171899447054095e-16
+          },
+          "rms_squared": 0.47964970792740524,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.460543239929762e-17,
+            "spatial": 0.6925674753606358
+          }
+        },
+        "constant_max": 4.904930628324422e-15,
+        "divergence": {
+          "frozen": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.00169239725594469,
+              "face_limited": 0.001894918521918999,
+              "face_mean": 0.0016923972559448578
+            }
+          },
+          "native": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.0016923972559446227,
+              "face_limited": 0.0018949185219189553,
+              "face_mean": 0.0016923972559447372
+            }
+          },
+          "target": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.2251825445075814,
+              "face_limited": 0.24257688930692536,
+              "face_mean": 0.22518254450758138
+            }
+          }
+        },
+        "faces": 1536,
+        "job": "738",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          },
+          "frozen": {
+            "amplitude_ratio": 0.006590836711994204,
+            "in_phase": -0.006590836711994204,
+            "parts_squared": {
+              "axial": 8.596468981193125e-08,
+              "gain": 0.9868617657045757,
+              "phase": 0.026363346847976817,
+              "transverse": 1.0462213520226656e-31
+            },
+            "phase_radians": 3.141592653589782,
+            "quadrature": 7.455384825158277e-17,
+            "relative_error_squared": 1.0132251985172422,
+            "relative_residual_rms": 0.0002931973564204344,
+            "target_rms": 0.06880327345749226
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "d3c925c95ab67862f1e7fb934fed53ad87398093765bc822ff5528a26ef4cd43",
+        "replay_max": 2.220446049250313e-16,
+        "review": {
+          "bytes": 1031883,
+          "sha256": "2966d8d393b5d44b5b3f721c6e995e5ccd3546e3d00d8f9a9dc1fe725f15c9d8"
+        },
+        "signed_peak_error": {
+          "cell_ls": 2.6020852139652106e-18,
+          "face_limited": 4.440892098500626e-15,
+          "face_mean": 3.552713678800501e-15
+        },
+        "slivers": {
+          "certified": 0,
+          "max_centroid_shift": 0.0,
+          "rounded_limited_max": 4.440892098500626e-15,
+          "rounded_limited_misses": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "6cc73178029f1325219a63c2622be6507aaf836f51e6b4e04a9a5c756b9d53bd"
+        },
+        "step": 0,
+        "time": 0.0
+      }
+    },
+    "travelling-2": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0051037003745206845,
+            "replay": 3.922122803164893e-16,
+            "spatial": 0.6929851033865463
+          },
+          "l1": 0.690136127061508,
+          "parts_squared": {
+            "potential": 3.049990344249275e-05,
+            "replay": 4.014284918438607e-31,
+            "spatial": 0.4803256796839265,
+            "spatial_potential": -0.003940812858948588,
+            "with_replay": -1.0698189096242813e-17
+          },
+          "rms_squared": 0.47641536672842033,
+          "signed": {
+            "potential": -0.0028363190489823988,
+            "replay": -7.588859713807019e-18,
+            "spatial": 0.6929724461104904
+          }
+        },
+        "constant_max": 9.717053550684085e-15,
+        "divergence": {
+          "frozen": {
+            "limited_components": 1181,
+            "rms": {
+              "cell_ls": 0.0014107823459942187,
+              "face_limited": 0.0016446840457958426,
+              "face_mean": 0.0014705921592513774
+            }
+          },
+          "native": {
+            "limited_components": 772,
+            "rms": {
+              "cell_ls": 0.0012350838841992012,
+              "face_limited": 0.001519728628381779,
+              "face_mean": 0.00127135816563533
+            }
+          },
+          "target": {
+            "limited_components": 1192,
+            "rms": {
+              "cell_ls": 0.19023143044572333,
+              "face_limited": 0.2168112460117546,
+              "face_mean": 0.19882437933391217
+            }
+          }
+        },
+        "faces": 3120,
+        "job": "7478",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 0.8377979737495251,
+            "in_phase": 0.3542714211573688,
+            "parts_squared": {
+              "axial": 0.001488069612897854,
+              "gain": 0.026309497319759737,
+              "phase": 0.9670531051843124,
+              "transverse": 0.015343273826743827
+            },
+            "phase_radians": 1.1341970446580516,
+            "quadrature": 0.7592082750931711,
+            "relative_error_squared": 1.0101939459437144,
+            "relative_residual_rms": 0.12973566756926053,
+            "target_rms": 0.004253594774724056
+          },
+          "frozen": {
+            "amplitude_ratio": 0.006532930766546907,
+            "in_phase": -0.006532930766546907,
+            "parts_squared": {
+              "axial": 1.0215109038406881e-07,
+              "gain": 0.9869768176513066,
+              "phase": 0.026131723066187627,
+              "transverse": 5.1442477141239324e-08
+            },
+            "phase_radians": -3.1415926535897913,
+            "quadrature": -1.1653326322816422e-17,
+            "relative_error_squared": 1.0131086943110619,
+            "relative_residual_rms": 0.0003919101523631509,
+            "target_rms": 0.06885569746590708
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.0054360370410589925,
+            "in_phase": -0.0024044496878156095,
+            "parts_squared": {
+              "axial": 1.2257705470599299e-06,
+              "gain": 0.9891574764165938,
+              "phase": 0.015680973457749207,
+              "transverse": 2.1339601193892026e-05
+            },
+            "phase_radians": -2.0289764293100356,
+            "quadrature": -0.004875358490462914,
+            "relative_error_squared": 1.0048610152460837,
+            "relative_residual_rms": 0.004750302278903097,
+            "target_rms": 0.06885569746590708
+          },
+          "potential": {
+            "amplitude_ratio": 0.8377979736000124,
+            "in_phase": 0.3542714210033828,
+            "parts_squared": {
+              "axial": 0.0014899571797805196,
+              "gain": 0.026309497368262273,
+              "phase": 0.9670531051932588,
+              "transverse": 0.015344383894268487
+            },
+            "phase_radians": 1.134197044777601,
+            "quadrature": 0.7592082750000364,
+            "relative_error_squared": 1.0101969436355704,
+            "relative_residual_rms": 0.129747219908748,
+            "target_rms": 0.004253594774724118
+          }
+        },
+        "native": "585d59048731864686795f1871b344ca9c4dca0efe14e600351cd4519d20772d",
+        "replay_max": 1.1102230246251565e-16,
+        "review": {
+          "bytes": 1033221,
+          "sha256": "8fe3855572c39632dbc5cdbcbd1b54d55bcb96c77ed6e11052bcdded75c6adf6"
+        },
+        "signed_peak_error": {
+          "cell_ls": 3.9898639947466563e-17,
+          "face_limited": 7.864802559209849e-15,
+          "face_mean": 6.038030318789023e-15
+        },
+        "slivers": {
+          "certified": 84,
+          "max_centroid_shift": 2.683430944356061e-06,
+          "rounded_limited_max": 2.060964959024053e-09,
+          "rounded_limited_misses": 47
+        },
+        "snapshot": {
+          "bytes": 2436544,
+          "sha256": "961a1b0b3fa01641eaa7728142929aedc3fae2f6e0fd5bb4ee9274392e4c97f6"
+        },
+        "step": 256,
+        "time": 0.22550167286360845
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 6.253252903746605e-16,
+            "spatial": 0.6925674753606358
+          },
+          "l1": 0.6925674753606357,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 7.312515257595286e-31,
+            "spatial": 0.47964970792740536,
+            "spatial_potential": 0.0,
+            "with_replay": -1.171899447054095e-16
+          },
+          "rms_squared": 0.47964970792740524,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.460543239929762e-17,
+            "spatial": 0.6925674753606358
+          }
+        },
+        "constant_max": 4.904930628324422e-15,
+        "divergence": {
+          "frozen": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.00169239725594469,
+              "face_limited": 0.001894918521918999,
+              "face_mean": 0.0016923972559448578
+            }
+          },
+          "native": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.0016923972559446227,
+              "face_limited": 0.0018949185219189553,
+              "face_mean": 0.0016923972559447372
+            }
+          },
+          "target": {
+            "limited_components": 896,
+            "rms": {
+              "cell_ls": 0.2251825445075814,
+              "face_limited": 0.24257688930692536,
+              "face_mean": 0.22518254450758138
+            }
+          }
+        },
+        "faces": 1536,
+        "job": "736",
+        "modes": {
+          "centered_potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          },
+          "frozen": {
+            "amplitude_ratio": 0.006590836711994204,
+            "in_phase": -0.006590836711994204,
+            "parts_squared": {
+              "axial": 8.596468981193125e-08,
+              "gain": 0.9868617657045757,
+              "phase": 0.026363346847976817,
+              "transverse": 1.0462213520226656e-31
+            },
+            "phase_radians": 3.141592653589782,
+            "quadrature": 7.455384825158277e-17,
+            "relative_error_squared": 1.0132251985172422,
+            "relative_residual_rms": 0.0002931973564204344,
+            "target_rms": 0.06880327345749226
+          },
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "potential": {
+            "amplitude_ratio": 1.0000000000000002,
+            "in_phase": 1.0000000000000002,
+            "parts_squared": {
+              "axial": 0.0,
+              "gain": 4.930380657631324e-32,
+              "phase": 0.0,
+              "transverse": 6.237054683774918e-32
+            },
+            "phase_radians": 0.0,
+            "quadrature": 0.0,
+            "relative_error_squared": 0.0,
+            "relative_residual_rms": 2.4974095947150763e-16,
+            "target_rms": 0.0042535947747241185
+          }
+        },
+        "native": "22bf82e129835e537342ac87b9ab3419d34a18db94152f4cb559fd4bdf9f8021",
+        "replay_max": 2.220446049250313e-16,
+        "review": {
+          "bytes": 1031878,
+          "sha256": "0e777a75313d48867324a5f4fff4f50c38ab1f67dd3f2cce38b1559057e8a1e9"
+        },
+        "signed_peak_error": {
+          "cell_ls": 2.6020852139652106e-18,
+          "face_limited": 4.440892098500626e-15,
+          "face_mean": 3.552713678800501e-15
+        },
+        "slivers": {
+          "certified": 0,
+          "max_centroid_shift": 0.0,
+          "rounded_limited_max": 4.440892098500626e-15,
+          "rounded_limited_misses": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "acd3fcfc31f2da06e11d9ddf17bc47d05a972c1eac9192f0ec6feceaffbe96d2"
+        },
+        "step": 0,
+        "time": 0.0
+      }
+    }
+  },
+  "full_period": false,
+  "physical": "fcd2a3cd75f99edb350c50ffb86737e3e1e3e68daa730fb196db8774142b1497",
+  "schema": "b01-deforming-curl-modes-v1",
+  "through": 108
+}

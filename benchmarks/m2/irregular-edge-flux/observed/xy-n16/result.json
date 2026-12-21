@@ -1,0 +1,33 @@
+{
+  "n": 16,
+  "family": "xy",
+  "native": "6afdbcea49ecedbd96d0bc6d3ea08aaef9714d4befbdb8ea35d772275fc9400d",
+  "metric": "14d0e7bf45b610f0565616d85cda548f5e056705822fc45355d03303975e6214",
+  "support": "1345476a229f5e61bb0583a31163c12a0cedc72847542c87ef982ab1488e5d62",
+  "trace": "350da1c9da675b60110cc1e9814bfb29b55e19541b8d1ce48fb998492ed6d864",
+  "native_rms": {
+    "cell_ls": 0.6119180256556728,
+    "face_mean": 0.7364048524360552,
+    "face_limited": 0.8540914923745224
+  },
+  "scaled_stokes_gap": 8.1601392309949e-16,
+  "scaled_arithmetic_gap": 8.417572194829858e-15,
+  "scaled_pairing": 5.729132159013251e-19,
+  "vertices": 28133,
+  "edges": 56266,
+  "faces": 32229,
+  "triangles": 168798,
+  "maximum_flux_change": 0.006431330339505428,
+  "sampled": {
+    "scaled_field_gap": 2.3314683517128287e-15,
+    "scaled_max_balance": 1.5840105092678237e-14,
+    "flux_balance_rms": 8.034349962896714e-15,
+    "scaled_mean_error": 3.460108456746695e-18
+  },
+  "zero": {
+    "scaled_field_gap": 9.092726571680031e-15,
+    "scaled_max_balance": 1.52723005916378e-14,
+    "flux_balance_rms": 8.313247718831708e-15,
+    "scaled_mean_error": 3.2585820044123807e-18
+  }
+}
