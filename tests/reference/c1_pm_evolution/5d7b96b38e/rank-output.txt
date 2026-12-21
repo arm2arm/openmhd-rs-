@@ -1,0 +1,237 @@
+first
+pm rank=0 rows=527344 steps=1 grid_nodes=4194304 fft_lines=196608 a=1.56875000000000001e-2
+pm-complete rank=0 ranks=4 workers=4 received=505311952 elapsed_s=22.507964224
+pm rank=1 rows=524623 steps=1 grid_nodes=4194304 fft_lines=196608 a=1.56875000000000001e-2
+pm-complete rank=1 ranks=4 workers=4 received=506544216 elapsed_s=22.508056942
+pm rank=2 rows=521970 steps=1 grid_nodes=4194304 fft_lines=196608 a=1.56875000000000001e-2
+pm-complete rank=2 ranks=4 workers=4 received=506168656 elapsed_s=22.506764566
+pm rank=3 rows=523215 steps=1 grid_nodes=4194304 fft_lines=196608 a=1.56875000000000001e-2
+pm-complete rank=3 ranks=4 workers=4 received=504642008 elapsed_s=22.507031863
+restart
+pm rank=0 rows=131695 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=0 ranks=16 workers=1 received=397110096 elapsed_s=16.469619978
+pm rank=1 rows=131391 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=1 ranks=16 workers=1 received=397486240 elapsed_s=16.469590501
+pm rank=2 rows=131475 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=2 ranks=16 workers=1 received=397953488 elapsed_s=16.472917936
+pm rank=3 rows=131501 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=3 ranks=16 workers=1 received=398149864 elapsed_s=16.469536529
+pm rank=4 rows=131373 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=4 ranks=16 workers=1 received=399397616 elapsed_s=16.469557575
+pm rank=5 rows=131309 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=5 ranks=16 workers=1 received=399741168 elapsed_s=16.469549975
+pm rank=6 rows=131262 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=6 ranks=16 workers=1 received=400889976 elapsed_s=16.469583979
+pm rank=7 rows=131037 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=7 ranks=16 workers=1 received=401625856 elapsed_s=16.469595918
+pm rank=8 rows=130700 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=8 ranks=16 workers=1 received=400826240 elapsed_s=16.456774581
+pm rank=9 rows=130699 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=9 ranks=16 workers=1 received=399711664 elapsed_s=16.456787236
+pm rank=10 rows=130675 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=10 ranks=16 workers=1 received=399622864 elapsed_s=16.456700574
+pm rank=11 rows=130748 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=11 ranks=16 workers=1 received=400015864 elapsed_s=16.456736531
+pm rank=12 rows=130833 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=12 ranks=16 workers=1 received=398737280 elapsed_s=16.456704136
+pm rank=13 rows=130805 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=13 ranks=16 workers=1 received=398020592 elapsed_s=16.456761366
+pm rank=14 rows=130833 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=14 ranks=16 workers=1 received=397898808 elapsed_s=16.456754657
+pm rank=15 rows=130816 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=15 ranks=16 workers=1 received=397060464 elapsed_s=16.456695795
+local16
+pm rank=0 rows=131695 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=0 ranks=16 workers=1 received=397110096 elapsed_s=17.445106004
+pm rank=1 rows=131391 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=1 ranks=16 workers=1 received=397486240 elapsed_s=17.444986669
+pm rank=2 rows=131475 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=2 ranks=16 workers=1 received=397953488 elapsed_s=17.445001534
+pm rank=3 rows=131501 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=3 ranks=16 workers=1 received=398149864 elapsed_s=17.449547379
+pm rank=4 rows=131373 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=4 ranks=16 workers=1 received=399397616 elapsed_s=17.450189886
+pm rank=5 rows=131309 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=5 ranks=16 workers=1 received=399741168 elapsed_s=17.452065237
+pm rank=6 rows=131262 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=6 ranks=16 workers=1 received=400889976 elapsed_s=17.445102722
+pm rank=7 rows=131037 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=7 ranks=16 workers=1 received=401625856 elapsed_s=17.444983719
+pm rank=8 rows=130700 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=8 ranks=16 workers=1 received=400826240 elapsed_s=17.445207685
+pm rank=9 rows=130699 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=9 ranks=16 workers=1 received=399711664 elapsed_s=17.445099185
+pm rank=10 rows=130675 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=10 ranks=16 workers=1 received=399622864 elapsed_s=17.445142820
+pm rank=11 rows=130748 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=11 ranks=16 workers=1 received=400015864 elapsed_s=17.445185184
+pm rank=12 rows=130833 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=12 ranks=16 workers=1 received=398737280 elapsed_s=17.444890114
+pm rank=13 rows=130805 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=13 ranks=16 workers=1 received=398020592 elapsed_s=17.444943821
+pm rank=14 rows=130833 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=14 ranks=16 workers=1 received=397898808 elapsed_s=17.444946567
+pm rank=15 rows=130816 steps=4 grid_nodes=1048576 fft_lines=49152 a=1.60000000000000003e-2
+pm-complete rank=15 ranks=16 workers=1 received=397060464 elapsed_s=17.445022706
+local32
+pm rank=0 rows=65852 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=0 ranks=32 workers=1 received=207348800 elapsed_s=8.557664150
+pm rank=1 rows=65843 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=1 ranks=32 workers=1 received=207433736 elapsed_s=8.557927098
+pm rank=2 rows=65688 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=2 ranks=32 workers=1 received=207481496 elapsed_s=8.558025070
+pm rank=3 rows=65703 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=3 ranks=32 workers=1 received=207494144 elapsed_s=8.557497895
+pm rank=4 rows=65722 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=4 ranks=32 workers=1 received=207941760 elapsed_s=8.557657514
+pm rank=5 rows=65753 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=5 ranks=32 workers=1 received=207665672 elapsed_s=8.558192349
+pm rank=6 rows=65772 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=6 ranks=32 workers=1 received=207774520 elapsed_s=8.557762740
+pm rank=7 rows=65729 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=7 ranks=32 workers=1 received=208418344 elapsed_s=8.557591518
+pm rank=8 rows=65694 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=8 ranks=32 workers=1 received=208839336 elapsed_s=8.558315092
+pm rank=9 rows=65679 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=9 ranks=32 workers=1 received=209460800 elapsed_s=8.557769287
+pm rank=10 rows=65659 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=10 ranks=32 workers=1 received=209468368 elapsed_s=8.557610313
+pm rank=11 rows=65650 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=11 ranks=32 workers=1 received=210020440 elapsed_s=8.557523819
+pm rank=12 rows=65641 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=12 ranks=32 workers=1 received=210402800 elapsed_s=8.557507155
+pm rank=13 rows=65621 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=13 ranks=32 workers=1 received=211269024 elapsed_s=8.557789664
+pm rank=14 rows=65626 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=14 ranks=32 workers=1 received=211439040 elapsed_s=8.558084486
+pm rank=15 rows=65411 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=15 ranks=32 workers=1 received=211564632 elapsed_s=8.557511768
+pm rank=16 rows=65358 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=16 ranks=32 workers=1 received=210885760 elapsed_s=8.557523983
+pm rank=17 rows=65342 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=17 ranks=32 workers=1 received=210501112 elapsed_s=8.557488900
+pm rank=18 rows=65350 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=18 ranks=32 workers=1 received=209677856 elapsed_s=8.557868650
+pm rank=19 rows=65349 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=19 ranks=32 workers=1 received=209217704 elapsed_s=8.558003221
+pm rank=20 rows=65331 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=20 ranks=32 workers=1 received=209664464 elapsed_s=8.557411350
+pm rank=21 rows=65344 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=21 ranks=32 workers=1 received=209728440 elapsed_s=8.557666997
+pm rank=22 rows=65360 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=22 ranks=32 workers=1 received=209746760 elapsed_s=8.557451412
+pm rank=23 rows=65388 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=23 ranks=32 workers=1 received=209834600 elapsed_s=8.557618027
+pm rank=24 rows=65412 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=24 ranks=32 workers=1 received=209565432 elapsed_s=8.557569299
+pm rank=25 rows=65421 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=25 ranks=32 workers=1 received=208440192 elapsed_s=8.557470958
+pm rank=26 rows=65403 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=26 ranks=32 workers=1 received=208283184 elapsed_s=8.562303619
+pm rank=27 rows=65402 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=27 ranks=32 workers=1 received=208307960 elapsed_s=8.557533841
+pm rank=28 rows=65415 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=28 ranks=32 workers=1 received=208015824 elapsed_s=8.558225345
+pm rank=29 rows=65418 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=29 ranks=32 workers=1 received=208064448 elapsed_s=8.557816861
+pm rank=30 rows=65409 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=30 ranks=32 workers=1 received=207607136 elapsed_s=8.557413760
+pm rank=31 rows=65407 steps=4 grid_nodes=524288 fft_lines=24576 a=1.60000000000000003e-2
+pm-complete rank=31 ranks=32 workers=1 received=207110696 elapsed_s=8.558204605
+local48
+pm rank=0 rows=43888 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=0 ranks=48 workers=1 received=159460544 elapsed_s=7.689062488
+pm rank=1 rows=43955 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=1 ranks=48 workers=1 received=165848888 elapsed_s=7.689246843
+pm rank=2 rows=43852 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=2 ranks=48 workers=1 received=171978320 elapsed_s=7.689689611
+pm rank=3 rows=43802 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=3 ranks=48 workers=1 received=178573256 elapsed_s=7.689343421
+pm rank=4 rows=43785 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=4 ranks=48 workers=1 received=184798472 elapsed_s=7.689138155
+pm rank=5 rows=43804 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=5 ranks=48 workers=1 received=191339432 elapsed_s=7.689913830
+pm rank=6 rows=43822 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=6 ranks=48 workers=1 received=197100952 elapsed_s=7.689164601
+pm rank=7 rows=43819 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=7 ranks=48 workers=1 received=202142432 elapsed_s=7.690030080
+pm rank=8 rows=43834 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=8 ranks=48 workers=1 received=207831848 elapsed_s=7.689985449
+pm rank=9 rows=43869 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=9 ranks=48 workers=1 received=209283664 elapsed_s=7.689634053
+pm rank=10 rows=43838 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=10 ranks=48 workers=1 received=208938496 elapsed_s=7.689329013
+pm rank=11 rows=43794 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=11 ranks=48 workers=1 received=208745528 elapsed_s=7.689072594
+pm rank=12 rows=43818 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=12 ranks=48 workers=1 received=209011936 elapsed_s=7.690145499
+pm rank=13 rows=43787 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=13 ranks=48 workers=1 received=208892240 elapsed_s=7.689265902
+pm rank=14 rows=43768 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=14 ranks=48 workers=1 received=208826760 elapsed_s=7.689830206
+pm rank=15 rows=43792 steps=4 grid_nodes=393216 fft_lines=18432 a=1.60000000000000003e-2
+pm-complete rank=15 ranks=48 workers=1 received=208657568 elapsed_s=7.689917549
+pm rank=16 rows=43766 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=16 ranks=48 workers=1 received=181084488 elapsed_s=7.689146767
+pm rank=17 rows=43751 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=17 ranks=48 workers=1 received=181276056 elapsed_s=7.688976337
+pm rank=18 rows=43780 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=18 ranks=48 workers=1 received=181464864 elapsed_s=7.689720390
+pm rank=19 rows=43750 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=19 ranks=48 workers=1 received=181256264 elapsed_s=7.689530411
+pm rank=20 rows=43732 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=20 ranks=48 workers=1 received=181203824 elapsed_s=7.689737712
+pm rank=21 rows=43762 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=21 ranks=48 workers=1 received=181430936 elapsed_s=7.689337363
+pm rank=22 rows=43723 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=22 ranks=48 workers=1 received=181275016 elapsed_s=7.689557618
+pm rank=23 rows=43552 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=23 ranks=48 workers=1 received=180721432 elapsed_s=7.689279386
+pm rank=24 rows=43590 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=24 ranks=48 workers=1 received=181167840 elapsed_s=7.689156073
+pm rank=25 rows=43559 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=25 ranks=48 workers=1 received=181150408 elapsed_s=7.689268111
+pm rank=26 rows=43551 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=26 ranks=48 workers=1 received=181021712 elapsed_s=7.689003843
+pm rank=27 rows=43587 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=27 ranks=48 workers=1 received=181093560 elapsed_s=7.688964268
+pm rank=28 rows=43562 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=28 ranks=48 workers=1 received=181012416 elapsed_s=7.690195850
+pm rank=29 rows=43550 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=29 ranks=48 workers=1 received=180683160 elapsed_s=7.689043145
+pm rank=30 rows=43579 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=30 ranks=48 workers=1 received=180850144 elapsed_s=7.690105931
+pm rank=31 rows=43539 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=31 ranks=48 workers=1 received=179473968 elapsed_s=7.689055325
+pm rank=32 rows=43557 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=32 ranks=48 workers=1 received=179935624 elapsed_s=7.688937824
+pm rank=33 rows=43597 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=33 ranks=48 workers=1 received=177565472 elapsed_s=7.689473068
+pm rank=34 rows=43568 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=34 ranks=48 workers=1 received=175224512 elapsed_s=7.690036995
+pm rank=35 rows=43583 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=35 ranks=48 workers=1 received=175313064 elapsed_s=7.689537222
+pm rank=36 rows=43630 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=36 ranks=48 workers=1 received=169797032 elapsed_s=7.689070379
+pm rank=37 rows=43602 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=37 ranks=48 workers=1 received=167710512 elapsed_s=7.689329791
+pm rank=38 rows=43601 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=38 ranks=48 workers=1 received=164513856 elapsed_s=7.689184679
+pm rank=39 rows=43625 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=39 ranks=48 workers=1 received=161550688 elapsed_s=7.689002145
+pm rank=40 rows=43592 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=40 ranks=48 workers=1 received=158246208 elapsed_s=7.689140692
+pm rank=41 rows=43588 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=41 ranks=48 workers=1 received=154950024 elapsed_s=7.688692536
+pm rank=42 rows=43627 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=42 ranks=48 workers=1 received=151574112 elapsed_s=7.689860946
+pm rank=43 rows=43606 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=43 ranks=48 workers=1 received=148313904 elapsed_s=7.689034884
+pm rank=44 rows=43600 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=44 ranks=48 workers=1 received=145291416 elapsed_s=7.690034143
+pm rank=45 rows=43614 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=45 ranks=48 workers=1 received=141899320 elapsed_s=7.689390087
+pm rank=46 rows=43599 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=46 ranks=48 workers=1 received=140142280 elapsed_s=7.690200254
+pm rank=47 rows=43603 steps=4 grid_nodes=327680 fft_lines=15360 a=1.60000000000000003e-2
+pm-complete rank=47 ranks=48 workers=1 received=136799216 elapsed_s=7.689052502

@@ -41,7 +41,7 @@ fn block(count: usize, rank: usize, ranks: usize) -> Range<usize> {
     begin..begin + width + usize::from(rank < extra)
 }
 
-pub(super) fn joined<T>(l: &impl Reductions, local: Result<T>) -> Result<T> {
+pub(crate) fn joined<T>(l: &impl Reductions, local: Result<T>) -> Result<T> {
     if l.sum_words([i64::from(local.is_err())])[0] != 0 {
         return Err(local
             .err()
