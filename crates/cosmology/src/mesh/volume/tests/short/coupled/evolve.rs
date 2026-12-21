@@ -13,8 +13,8 @@ struct Run {
 }
 
 impl Run {
-    fn new() -> Result<Self> {
-        let (domain, sites) = fixture(2, 0., [0.; 3]);
+    fn new(side: usize) -> Result<Self> {
+        let (domain, sites) = fixture(side, 0., [0.; 3]);
         let velocity = sites.iter().map(|g| (g.id, VELOCITY)).collect();
         let eos = IdealGas::new(5. / 3.)?;
         let model = Model3 {
@@ -36,7 +36,7 @@ impl Run {
                 phi: 0.,
             })
         })?;
-        let caps = (0..8)
+        let caps = (0..sites.len())
             .map(|i| if i % 2 == 0 { WIDTH / 2. } else { WIDTH / 4. })
             .collect();
         let steps = MovingSteps3::new(
@@ -110,6 +110,13 @@ impl Run {
 
 fn diagnostics(s: &PeriodicMhd3) -> Result<[f64; 5]> {
     let g = s.geometry();
+    let max_a = max_abs(s.cells().iter().flat_map(|c| c.potential));
+    let max_b = max_abs(s.field().iter().flatten().copied());
+    eprintln!(
+        "TREEPM_FIELD {} {:.17e} {max_a:.17e} {max_b:.17e}",
+        g.cells().len(),
+        s.time()
+    );
     let ops = OperatorMesh3::from_validated(g)?;
     let fits = (0..g.cells().len())
         .map(|i| ops.fit(i, FitOrder3::Linear))
@@ -286,12 +293,15 @@ impl Run {
 
     fn edit(&mut self, pm: &ParticleMesh, insert: bool, old: f64) -> Result<(Generator3, f64)> {
         let before = self.totals();
+        let initial_count = self.gas.synchronized().cells().len() - usize::from(!insert);
+        let unit = 8. / initial_count as f64;
         let (low, high, kind) = if insert {
-            (0., 0.95, CellAction3::Split)
+            (0., 0.95 * unit, CellAction3::Split)
         } else {
-            (0.7, f64::INFINITY, CellAction3::Merge)
+            (0.7 * unit, f64::INFINITY, CellAction3::Merge)
         };
-        let (changes, prepared) = self.gas.adapt_mass_coupled(low, high, 1, |a, b| {
+        let checkpoint = self.save()?;
+        let result = self.gas.adapt_mass_coupled(low, high, 1, |a, b| {
             assert_eq!(a.time(), b.time());
             let g = b.geometry();
             let field = pm.treepm_volume_long(g, NODES)?.treepm_reference(
@@ -303,7 +313,11 @@ impl Run {
                 WORK,
             )?;
             Ok(field.energy())
-        })?;
+        });
+        if result.is_err() {
+            assert_eq!(self.save()?, checkpoint);
+        }
+        let (changes, prepared) = result?;
         let new = prepared.ok_or("missing companion on edit")?;
         assert_eq!(changes.len(), 1);
         assert_eq!(changes[0].action, kind);
@@ -317,7 +331,17 @@ impl Run {
 #[test]
 #[ignore = "abort a complete mixed TreePM block at its final kick"]
 fn rollback() -> Result<()> {
-    let mut run = Run::new()?;
+    check_rollback(2)
+}
+
+#[test]
+#[ignore = "independent three-site periodic volume TreePM trajectory"]
+fn odd_rollback() -> Result<()> {
+    check_rollback(3)
+}
+
+fn check_rollback(side: usize) -> Result<()> {
+    let mut run = Run::new(side)?;
     let old = run.save()?;
     let e = run.advance(&mesh(), false, true).unwrap_err();
     assert_eq!(e.to_string(), "injected final TreePM failure");
@@ -328,8 +352,18 @@ fn rollback() -> Result<()> {
 #[test]
 #[ignore = "matched all-fine and mixed TreePM gravity on the same gas clocks"]
 fn matched_first_block() -> Result<()> {
+    check_matched_first_block(2)
+}
+
+#[test]
+#[ignore = "independent three-site periodic volume TreePM trajectory"]
+fn odd_matched_first_block() -> Result<()> {
+    check_matched_first_block(3)
+}
+
+fn check_matched_first_block(side: usize) -> Result<()> {
     let pm = mesh();
-    let mut mixed = Run::new()?;
+    let mut mixed = Run::new(side)?;
     let mut fine = Run::open(&mixed.save()?)?;
     let a = mixed.advance(&pm, false, false)?;
     let b = fine.advance(&pm, true, false)?;
@@ -365,20 +399,31 @@ fn matched_first_block() -> Result<()> {
 #[test]
 #[ignore = "split and rejoin on the moving, two-bin mixed TreePM trajectory"]
 fn split_restart_merge() -> Result<()> {
+    check_split_restart_merge(2)
+}
+
+#[test]
+#[ignore = "independent three-site periodic volume TreePM trajectory"]
+fn odd_split_restart_merge() -> Result<()> {
+    check_split_restart_merge(3)
+}
+
+fn check_split_restart_merge(side: usize) -> Result<()> {
     let pm = mesh();
-    let mut run = Run::new()?;
+    let mut run = Run::new(side)?;
     let first = run.advance(&pm, false, false)?;
-    assert_eq!(first.cells, 8);
+    let count = side.pow(3);
+    assert_eq!(first.cells, count);
     let (site, split) = run.edit(&pm, true, first.binding[1])?;
     let saved = run.save()?;
     let mut copy = Run::open(&saved)?;
     let finish = |r: &mut Run| -> Result<_> {
         let second = r.advance(&pm, false, false)?;
-        assert_eq!(second.cells, 9);
+        assert_eq!(second.cells, count + 1);
         assert_eq!(second.binding[0], split);
         let (retired, binding) = r.edit(&pm, false, second.binding[1])?;
         assert_eq!(retired.id, site.id);
-        assert_eq!(r.gas.synchronized().cells().len(), 8);
+        assert_eq!(r.gas.synchronized().cells().len(), count);
         assert!(r.gas.is_finished() && r.gas.is_synchronized());
         assert_eq!(r.gas.synchronized().time(), 2. * WIDTH);
         Ok((second, binding, r.save()?))
