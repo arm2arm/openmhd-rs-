@@ -126,7 +126,7 @@ fn exercise_routes(distributed: bool, compact: bool) -> Wire<()> {
                 {
                     assert_eq!(kept, all);
                     assert!(kept >= report.imported_bytes && headers >= size_of::<Vec<u8>>());
-                    assert_eq!(slots, 8 * size_of::<usize>());
+                    assert_eq!(slots, sites.len() * size_of::<usize>());
                     assert!(tile > 0 && hash > 0 && extra > 0);
                 }
                 assert_eq!(assigned_slots, patch.max(report.flux_moments.unwrap()[0]));
