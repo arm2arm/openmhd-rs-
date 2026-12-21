@@ -7,7 +7,7 @@ pub(super) struct Tile {
     pub(super) ranks: Vec<usize>,
     start: usize,
     groups: Vec<Vec<usize>>,
-    slots: Vec<usize>,
+    pub(super) slots: Vec<usize>,
 }
 
 impl Tile {
@@ -97,7 +97,11 @@ impl Tile {
         }
         let mut readers = Vec::with_capacity(packets.len());
         for (slot, (packet, &rank)) in packets.iter().zip(&self.ranks).enumerate() {
-            let mut input = Decoder::new(unseal(packet, tag(MODE))?);
+            let payload = unseal(packet, tag(MODE))?;
+            // unseal borrows a subslice. Keep offsets relative to the
+            // original allocation without assuming a fixed envelope size.
+            let base = payload.as_ptr().addr() - packet.as_ptr().addr();
+            let mut input = Decoder::new(payload);
             let n = self.groups[slot].len();
             if input.bytes()? != patch.generation
                 || input.usize()? != self.start
@@ -108,15 +112,36 @@ impl Tile {
             }
             state.charge(&mut input, n)?;
             state.measure_packet(rank == cut.rank, packet.len());
-            readers.push(input);
+            readers.push((input, base));
         }
         for &slot in &self.slots {
-            state.append_cell(&mut readers[slot], motion, patch, cut)?;
+            let (input, base) = &mut readers[slot];
+            state.append_cell(input, motion, patch, cut, *base)?;
         }
-        for input in readers {
+        for (input, _) in readers {
             input.finish()?;
         }
         Ok(())
+    }
+}
+
+impl crate::three_d::routed_faces::publication::Packed {
+    // Same grouped wire fields as read_face for OWNED and LOCAL_MOMENTS.
+    // The global ordinal already identifies the positive-side cell.
+    pub(in crate::three_d) fn read_block_face(
+        bytes: &[u8],
+        right: u32,
+        image: Image3,
+        normal: Vec3,
+    ) -> Wire<(f64, Vec3, f64)> {
+        let mut input = Decoder::new(bytes);
+        if incident::read_pair(&mut input)? != (right as usize, image) {
+            return Err("misplaced deferred owner surface".into());
+        }
+        let area = positive(&mut input)?;
+        let centroid = vector(&mut input)?;
+        let (distance, _) = read_distance(&mut input, true, centroid, normal)?;
+        Ok((area, centroid, distance))
     }
 }
 
@@ -227,6 +252,18 @@ mod tests {
             input.finish()?;
             assert_eq!(sent, explicit);
             assert!(got.same_surface(&face));
+            let packed = crate::three_d::routed_faces::publication::Packed::read_block_face;
+            let right = face.right.unwrap();
+            let image = face.right_wrapped_image;
+            let (area, centroid, d) = packed(&bytes, right, image, face.normal)?;
+            assert_eq!(area.to_bits(), face.area.to_bits());
+            assert_eq!(
+                centroid.map(f64::to_bits),
+                face.centroid_offset.map(f64::to_bits)
+            );
+            assert_eq!(d.to_bits(), face.plane_distance.to_bits());
+            assert!(packed(&bytes, right + 1, image, face.normal).is_err());
+            assert!(packed(&bytes[..bytes.len() - 1], right, image, face.normal).is_err());
         }
         Ok(())
     }

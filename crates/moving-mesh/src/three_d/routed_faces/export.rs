@@ -71,6 +71,15 @@ impl ValidatedGeometry3 {
                 Remote::Stored(_) | Remote::Published => (0..d.entries.len())
                     .map(|j| d.row(self, j, true).map(Cow::into_owned))
                     .collect::<Result<_, _>>()?,
+                Remote::Packed(tile) => {
+                    let rows: Vec<_> = (0..d.entries.len())
+                        .map(|j| d.row(self, j, true).map(Cow::into_owned))
+                        .collect::<Result<_, _>>()?;
+                    if seal(&rows) != tile.expected {
+                        return Err(InvalidLocalIndex);
+                    }
+                    rows.into_boxed_slice()
+                }
                 Remote::Distributed(key) => d.rebuild(self, key)?,
             };
             // Concurrent readers can publish only equivalent exact views.
@@ -187,7 +196,7 @@ impl ValidatedGeometry3 {
             }
             let expected = match self.routing.as_deref().map(|d| &d.remote) {
                 Some(Remote::Distributed(key)) => *key,
-                Some(Remote::Stored(_) | Remote::Published) => {
+                Some(Remote::Stored(_) | Remote::Published | Remote::Packed(_)) => {
                     return Err("already stored owner surface route".into());
                 }
                 None => seal(&self.faces),

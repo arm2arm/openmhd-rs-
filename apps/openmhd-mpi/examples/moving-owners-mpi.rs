@@ -1326,6 +1326,20 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         eprintln!(
                             "PUBLICATION {rank} {step} {patch} {dense} {entries} {staged} {builder} {assigned}"
                         );
+                        if let Some([all, kept, packet_slots, cells, tile, hash, field]) =
+                            a.deferred_publication
+                        {
+                            if dense != 0
+                                || staged != 0
+                                || kept > all
+                                || all < a.imported_bytes + a.published_bytes
+                            {
+                                return Err("invalid deferred owner publication".into());
+                            }
+                            eprintln!(
+                                "DEFERRED {rank} {step} {all} {kept} {packet_slots} {cells} {tile} {hash} {field}"
+                            );
+                        }
                     }
                     if let Some([kept, sent, received, bytes]) = a.flux_moments {
                         if kept != a.incident_faces + received || kept > p.sweep_global {

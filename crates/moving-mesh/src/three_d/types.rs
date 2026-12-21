@@ -306,6 +306,10 @@ pub struct DriftAssembly3 {
     /// slots, directory and staged projections, then inline builder bytes
     /// and full slot capacity after assignment, before routing.
     pub publication_storage: Option<[usize; 6]>,
+    /// Single-tile byte capacities. All and retained sealed bodies, outer
+    /// packet headers, cell-to-block slots, boxed tile, opening digest
+    /// object (excluding scratch) and this optional report field.
+    pub deferred_publication: Option<[usize; 7]>,
     /// Grouped drift publication counts. Local and imported blocks, then
     /// local and imported faces carrying an explicit plane distance.
     pub metric_blocks: Option<[usize; 4]>,
