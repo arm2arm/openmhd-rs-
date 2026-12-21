@@ -2,6 +2,7 @@
 //! rank owning their part of the Peano–Hilbert curve and are written in curve
 //! order. A snapshot holds the same bytes for any number of ranks, and is
 //! also the restart file.
+#[allow(dead_code, reason = "CSV output is used by the PM driver only")]
 #[path = "../box_io/mod.rs"]
 mod box_io;
 use cosmology::{
@@ -334,6 +335,9 @@ pub fn run<L: Reductions>(l: &L, args: &[String]) -> Result<()> {
             Ok(())
         })?;
     }
-    say(format!("END steps={steps} wall_s={:.3}", start.elapsed().as_secs_f64()));
+    say(format!(
+        "END steps={steps} wall_s={:.3}",
+        start.elapsed().as_secs_f64()
+    ));
     Ok(())
 }

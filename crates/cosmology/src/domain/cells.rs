@@ -36,7 +36,7 @@ impl Body {
         let id = self.p.id.entity();
         let [x, y, z] = self.p.position.map(f64::to_bits);
         let [u, v, w] = self.p.canonical_momentum.map(f64::to_bits);
-        let work = u64::from(self.cost) << 32 | u64::from(self.spent);
+        let work = (u64::from(self.cost) << 32) | u64::from(self.spent);
         for word in [
             self.key,
             id.namespace(),
@@ -86,7 +86,7 @@ pub(super) fn locate(position: Vec3, length: f64) -> u64 {
         let (mut mid, mut width, mut cell) = (0.5 * length, length, 0);
         for _ in 0..KEY_BITS {
             let up = x >= mid;
-            cell = cell << 1 | u64::from(up);
+            cell = (cell << 1) | u64::from(up);
             mid += if up { 0.25 * width } else { -0.25 * width };
             width *= 0.5;
         }
@@ -159,8 +159,8 @@ fn refine(l: &impl Reductions, bodies: &[Body], length: f64, total: u64) -> Resu
             let t = &tops[i];
             let low = KEY_BITS - t.depth - 1;
             for slot in 0..8usize {
-                let bit = |k: usize| slot >> k & 1;
-                let corner = std::array::from_fn(|k| t.corner[k] | (bit(k) as u64) << low);
+                let bit = |k: usize| (slot >> k) & 1;
+                let corner = std::array::from_fn(|k| t.corner[k] | ((bit(k) as u64) << low));
                 let first = hilbert_key(corner) >> (3 * low) << (3 * low);
                 next.push(Top {
                     parent: Some(i),

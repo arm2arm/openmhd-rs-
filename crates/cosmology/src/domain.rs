@@ -9,6 +9,7 @@
 mod cells;
 mod evolve;
 mod forest;
+mod law;
 mod walk;
 
 pub use evolve::{DistributedTreePm, TreePmLoad, TreePmSeconds};

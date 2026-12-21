@@ -15,7 +15,7 @@ pub(crate) struct GaussianSplit {
 #[derive(Clone, Copy)]
 pub(crate) struct ShortRangeKernel {
     pub(crate) cutoff: f64,
-    inv_diameter: f64,
+    pub(crate) inv_diameter: f64,
     pub(crate) spline_radius: f64,
     inv_spline_cube: f64,
 }

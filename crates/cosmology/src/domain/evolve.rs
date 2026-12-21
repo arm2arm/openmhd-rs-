@@ -1,5 +1,5 @@
 //! Synchronized and block KDK on rank-owned particles.
-use super::{Result, cells::*, forest::*, text, walk::*};
+use super::{Result, cells::*, forest::*, law::Law, text, walk::*};
 use crate::{
     BlockStepReport, ComovingParticle, FlatLambdaCdm, ParticleMesh, SlabWork, Vec3, block::BinRule,
     finite_vector, mesh::joined, positive, wrap,
@@ -160,11 +160,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         let mut state = Self {
             layout,
             background,
-            law: Law {
-                kernel,
-                opening,
-                gravity: background.gravitational_constant(),
-            },
+            law: Law::new(kernel, opening, background.gravitational_constant()),
             mesh,
             scale: scale_factor,
             count,

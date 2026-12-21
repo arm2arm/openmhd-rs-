@@ -78,7 +78,7 @@ fn share_moments(
         for (w, x) in row.iter_mut().zip(floats) {
             *w = x.to_bits() as i64;
         }
-        row[14] = i64::from(n.low) << 8 | i64::from(n.high);
+        row[14] = (i64::from(n.low) << 8) | i64::from(n.high);
     }
     l.sum_slice(&mut words);
     let mut cell = vec![usize::MAX; domain.tops.len()];

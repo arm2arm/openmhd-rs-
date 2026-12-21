@@ -1,25 +1,16 @@
 //! One-sided tree walk for each owned cell. It visits the pairs of the serial
 //! mutual walk and keeps only the field on its own particles, so cells are
 //! independent jobs. A pair of two cells is evaluated once for each of them.
-use super::{Result, forest::*};
+use super::{Result, forest::*, law::*};
 use crate::{
     Vec3,
-    split::{
-        ShortRangeKernel,
-        tree::{Field, Node, Opening, Side, add_scaled, minimum_image, sub},
-    },
+    split::tree::{Field, Node, Side, add_scaled, sub},
 };
 use mhd_core::dot;
 use mhd_parallel::reduction::Reductions;
 
 pub(super) const CLOCKS: usize = 17;
-
-#[derive(Clone, Copy)]
-pub(super) struct Law {
-    pub kernel: ShortRangeKernel,
-    pub opening: Opening,
-    pub gravity: f64,
-}
+const BATCH: usize = 16;
 
 /// Factor of every pair, or a factor for each pair clock. A pair follows the
 /// faster of its two members.
@@ -195,7 +186,7 @@ impl<'a> Walk<'a> {
         }
         self.cost += 4;
         let (a, b) = if left { (t, s) } else { (s, t) };
-        let r = minimum_image(a.center, b.center, self.f.length);
+        let r = nearest(a.center, b.center, self.f.length);
         let d = dot(r, r).sqrt();
         let span = a.radius + b.radius + 128. * f64::EPSILON * self.f.length;
         let kernel = self.law.kernel;
@@ -286,32 +277,37 @@ impl<'a> Walk<'a> {
             let (x, bin) = (tree.position[p], tree.bin[p]);
             let mut sum = [0.; 3];
             let mut phi = 0.;
-            for q in s.members.clone() {
-                if same && p == q {
-                    continue;
+            let mut first = s.members.start;
+            // Select the pairs inside the cutoff first, then apply the law.
+            while first < s.members.end {
+                let last = (first + BATCH).min(s.members.end);
+                let mut row = [([0.; 3], 0.); BATCH];
+                for (slot, &y) in row.iter_mut().zip(&source.position[first..last]) {
+                    let d = nearest(x, y, self.f.length);
+                    *slot = (d, dot(d, d));
                 }
-                let delta = minimum_image(x, source.position[q], self.f.length);
-                let square = dot(delta, delta);
-                if square >= square_cutoff {
-                    continue;
+                for (q, &(delta, square)) in (first..last).zip(&row) {
+                    if square >= square_cutoff || same && p == q {
+                        continue;
+                    }
+                    let clock = bin.max(source.bin[q]);
+                    let g = self.law.gravity * self.factor(clock);
+                    if g == 0. {
+                        continue;
+                    }
+                    near += 1;
+                    let m = g * source.mass[q];
+                    add_scaled(&mut sum, m * self.law.radial(square), delta);
+                    if self.potential {
+                        phi += m * kernel.potential(square.sqrt(), self.shift);
+                    }
+                    if left && (!same || q > p) {
+                        self.counts.exact += 1;
+                        let slot = self.slot(clock);
+                        self.counts.covered[slot] += 1;
+                    }
                 }
-                let clock = bin.max(source.bin[q]);
-                let g = self.law.gravity * self.factor(clock);
-                if g == 0. {
-                    continue;
-                }
-                near += 1;
-                let radius = square.sqrt();
-                let m = g * source.mass[q];
-                add_scaled(&mut sum, m * kernel.radial_factor(radius), delta);
-                if self.potential {
-                    phi += m * kernel.potential(radius, self.shift);
-                }
-                if left && (!same || q > p) {
-                    self.counts.exact += 1;
-                    let slot = self.slot(clock);
-                    self.counts.covered[slot] += 1;
-                }
+                first = last;
             }
             add_scaled(&mut self.accel[p], 1., sum);
             self.phi[p] += phi;
@@ -398,7 +394,6 @@ impl Forest {
         self.trees[c].as_ref().map_or(k, |t| t.order[k])
     }
 
-    #[expect(clippy::type_complexity)]
     fn cell(
         &self,
         home: usize,
