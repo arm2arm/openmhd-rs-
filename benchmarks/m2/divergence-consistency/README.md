@@ -68,8 +68,15 @@ accuracy orders are 2.084 and 2.056. They would pass. Those numbers were
 known when 0.8 was chosen, so they are not independent evidence. The
 original 8³–32³ ladder still fails on accuracy as well as raw divergence.
 
-Before this test closes any criterion, run the actual Rust curl on new
-seeds with the limits fixed in advance. The test needs a known solution,
+**The Rust cubic curl passed on three new seeds** with the limits fixed in
+advance. All six 16³–64³ ladders satisfy the joint rule
+([measurements](rust_curl.json)). For the O02 field the finest accuracy
+orders are 3.12 and the paired orders 1.97 to 2.01. For the oblique wave
+they are 3.55 to 3.56 and 1.88 to 2.06. The raw strict rule passes on these
+six smooth ladders too, so they do not separate the two rules. The
+synthetic errors above do. The localized fields still need new seeds.
+
+The test needs a known solution,
 so it applies to waves and advection. Shocks and collapse need the existing
 scaled divergence limits. It says nothing about time evolution yet.
 
@@ -81,7 +88,7 @@ RMS was 1.3e−13.
 ## Replay
 
 Slurm arrays 8002 and 8020 ran one thread per mesh with 14 GiB. Reductions
-were 8003 and 8021. Protocols `42392457` and `692cd6bb` preceded them.
+were 8003 and 8021. The Rust curl ran in array 8032, reduced by 8033. Protocols `42392457` and `692cd6bb` preceded them.
 
 ```sh
 export PYTHONPATH="$PWD/reana:$PWD/benchmarks/m2/irregular-quartic:$PWD/benchmarks/m2/irregular-quartic-fields:$PWD/benchmarks/m2/alfven:$PWD/benchmarks/m2/quintic-stokes"
