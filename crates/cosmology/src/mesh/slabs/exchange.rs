@@ -32,9 +32,13 @@ impl<'a, L: Reductions> Route<'a, L> {
     /// Keep the local block in its original rank slot. This also preserves
     /// the order of sums when an assignment straddles the partition.
     pub fn send(&self, phase: u8, writers: Vec<Encoder>) -> Result<Vec<Vec<u8>>> {
+        self.send_bytes(phase, writers.into_iter().map(Encoder::finish).collect())
+    }
+
+    /// `send` for payloads without an encoder.
+    pub fn send_bytes(&self, phase: u8, mut out: Vec<Vec<u8>>) -> Result<Vec<Vec<u8>>> {
         let rank = self.layout.rank();
         let size = self.layout.ranks().get();
-        let mut out: Vec<_> = writers.into_iter().map(Encoder::finish).collect();
         let local = std::mem::take(&mut out[rank]);
         for (r, buf) in out.iter_mut().enumerate() {
             if r != rank {

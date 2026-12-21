@@ -123,10 +123,11 @@ mod tests {
         }
     }
 
+    // At exactly half a box both images are equally near and beyond the cutoff.
     #[test]
     fn nearest_image_keeps_the_bits_of_the_serial_rule() {
         let l = 50.;
-        for a in [0., 0.1, 24.9, 49.999] {
+        for a in [0., 0.1, 24.8, 49.999] {
             for b in [0., 12.3, 30.1, 49.9] {
                 let (x, y) = ([a, b, a], [b, a, b]);
                 let bits = |v: Vec3| v.map(f64::to_bits);

@@ -2,6 +2,7 @@
 //! The caller owns disjoint source rows in rank-major order. MPI is called
 //! only from the calling thread, never inside a rank's Rayon team.
 mod binding;
+mod bulk;
 mod exchange;
 mod grid;
 mod rows;

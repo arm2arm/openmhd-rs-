@@ -295,9 +295,10 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
     fn solve_mesh(&mut self) -> Result<()> {
         let l = self.layout;
         let particles: Vec<_> = self.bodies.iter().map(|b| b.p).collect();
+        let forest = self.forest.as_ref().ok_or("incomplete TreePM state")?;
         let (long, slabs) = timed(&mut self.seconds.mesh, || {
             self.mesh
-                .distributed_mesh_forces(l, &particles, self.law.gravity)
+                .grouped_mesh_forces(l, &particles, &forest.domain.starts, self.law.gravity)
         })?;
         (self.long, self.slabs) = (long, slabs);
         Ok(())
