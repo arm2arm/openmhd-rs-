@@ -113,6 +113,15 @@ fn parse(args: &[String]) -> Result<Case> {
     Ok(case)
 }
 
+/// sin(2πx) with reflected planes evaluated at the same reduced argument, as
+/// in the registered catalogues. Unequal roundings on mirror planes would
+/// open faces that no rounded cloud contains.
+fn cyclic_sine(x: f64) -> f64 {
+    let half = if x < 0.5 { x } else { x - 0.5 };
+    let value = (TAU * half.min(0.5 - half)).sin();
+    if x < 0.5 { value } else { -value }
+}
+
 /// The M02 shear on regular sites or on a fixed pseudorandom displacement of
 /// at most 0.15 cell widths per coordinate.
 fn sites(n: usize, jitter: bool) -> Vec<Generator3> {
@@ -148,7 +157,7 @@ fn start(case: &Case) -> Result<PeriodicMhd3> {
         .map(|g| {
             let w: Vec3 = std::array::from_fn(|k| {
                 if case.deforming {
-                    0.05 * (TAU * g.position[(k + 1) % 3]).sin()
+                    0.05 * cyclic_sine(g.position[(k + 1) % 3])
                 } else {
                     0.
                 }
@@ -501,6 +510,18 @@ mod tests {
                     .zip(&again)
                     .all(|(a, b)| a.position == b.position)
             );
+        }
+    }
+
+    #[test]
+    fn mirror_planes_have_exactly_opposite_shear() {
+        for n in [8, 16, 32, 64] {
+            let x = |i: usize| (i as f64 + 0.5) / n as f64;
+            for i in 0..n {
+                assert_eq!(cyclic_sine(x(i)), -cyclic_sine(x(n - 1 - i)));
+                assert_eq!(cyclic_sine(x(i)), -cyclic_sine(x((i + n / 2) % n)));
+                assert!((cyclic_sine(x(i)) - (TAU * x(i)).sin()).abs() < 1e-15);
+            }
         }
     }
 
