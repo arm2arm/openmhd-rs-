@@ -328,10 +328,19 @@ impl Run {
         Ok((changes[0].site, new))
     }
 }
+/// The two faces between opposite samples cancel on a 2³ lattice. Before
+/// the solver rejected this curl, the block passed and left |A| near 1.5e8,
+/// which the first split exposed. TREEPM_KICKS.md records that failure.
 #[test]
-#[ignore = "abort a complete mixed TreePM block at its final kick"]
-fn rollback() -> Result<()> {
-    check_rollback(2)
+fn two_site_block_rejects_the_unresolved_curl() -> Result<()> {
+    for fine in [false, true] {
+        let mut run = Run::new(2)?;
+        let old = run.save()?;
+        let error = run.advance(&mesh(), fine, false).unwrap_err();
+        assert!(error.to_string().contains("unresolved curl"), "{error}");
+        assert_eq!(old, run.save()?);
+    }
+    Ok(())
 }
 
 #[test]
@@ -347,12 +356,6 @@ fn check_rollback(side: usize) -> Result<()> {
     assert_eq!(e.to_string(), "injected final TreePM failure");
     assert_eq!(old, run.save()?);
     Ok(())
-}
-
-#[test]
-#[ignore = "matched all-fine and mixed TreePM gravity on the same gas clocks"]
-fn matched_first_block() -> Result<()> {
-    check_matched_first_block(2)
 }
 
 #[test]
@@ -394,12 +397,6 @@ fn check_matched_first_block(side: usize) -> Result<()> {
     );
     eprintln!("TREEPM_COMPARE {gas:.17e} {position:.17e} {momentum:.17e}");
     Ok(())
-}
-
-#[test]
-#[ignore = "split and rejoin on the moving, two-bin mixed TreePM trajectory"]
-fn split_restart_merge() -> Result<()> {
-    check_split_restart_merge(2)
 }
 
 #[test]
