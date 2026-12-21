@@ -453,7 +453,7 @@ fn coarse_schedule_keeps_every_contact_without_filling_long_lifetimes() {
     let knots = clock.coarse_branch(3, &long).unwrap();
     assert_eq!(knots.len() - 1, 10);
     let fine = clock.component_knots(8, tail, 24, witness).unwrap();
-    assert!(clock.branch(8, &fine).unwrap().len() - 1 >= 257);
+    assert!(clock.branch(8, &fine).unwrap().len() > 257);
 
     // A transient component is still resolved between its own guards.
     let (left, right, middle) = (100_001, 101_301, 100_653);
