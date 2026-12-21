@@ -65,3 +65,45 @@ Recommend the candidate only if all four decisions are correct on all three
 seeds. A failed prediction or control is retained and reported.
 
 Run one Slurm task per mesh with one numerical thread.
+
+## Second registration, 21 December 2026 UTC
+
+The first run is in [v1.json](v1.json). Both jittered predictions held.
+The candidate **failed**: it accepted the first-order control on all three
+seeds, whose residual falls slightly toward a constant. The regular grid
+was at roundoff as allowed above, but the reducer omitted that clause and
+recorded `false`. `paired-divergence-residual-v1` is withdrawn.
+
+If the physical field error has order p, a first derivative of it has order
+p − 1. The existing accuracy requirement p ≥ 1.8 therefore implies 0.8. The
+second candidate, `paired-divergence-residual-v2`, requires together:
+
+* physical volume-weighted L1 order at least 1.8 over the finest three
+  grids and relative L1 at most 0.1 on the finest, as already registered;
+* for all three operators, an RMS of D(B) − D(T) that falls at both
+  refinements with order at least 0.8 over the finest three grids.
+
+The order is log2(r16/r64)/2. The retained localized shared-face ladders
+give 0.816 to 0.914 by this formula, which was known when 0.8 was chosen.
+They cannot count as an independent confirmation.
+
+Use the new seeds 2026122101, 2026122102 and 2026122103 at 16³, 32³ and
+64³, and a new field from A = (sin 4πz sin 2πy, 0, sin 2πx sin 4πy) with
+zero mean. Its shortest wavelength is one half. Write T for its centroid
+samples and P for the smooth compressive field plus noise defined above.
+
+| Control | Field | Correct joint decision |
+| --- | --- | --- |
+| rough second order | T + h² P | accept |
+| rough order 1.5 | T + h^1.5 P/4 | reject |
+| smooth first order | T + h times the smooth part of P | reject |
+| sparse spikes | T + 2π noise in round(N³h²) random cells | reject |
+| decaying amplitude | T times 1, 0.7, 0.45 | reject |
+| recovering amplitude | T (1 − 128 h²) | accept |
+
+The sparse field has second-order L1 error, so only the divergence part can
+reject it. The recovering field loses half its amplitude at 16³. For each
+control record the decision with the raw strict rule in place of the
+paired rule. Adopt v2 as the recommendation only if all six decisions are
+correct on all three seeds. Repeat the prediction that the arithmetic face
+order on exact samples from 32³ to 64³ is below 0.5 on every seed.
