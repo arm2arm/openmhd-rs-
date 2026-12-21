@@ -1,5 +1,6 @@
 """Audit one immutable prediction on the native geometry and real limiter."""
 import argparse
+import gzip
 from hashlib import sha256
 import json
 import math
@@ -10,6 +11,7 @@ import tempfile
 
 import numpy as np
 
+from archived import replay
 from audit_screen import cubic_words, reconstruct
 from direction import VERTICES, alignment, gram, signs
 from freeze import HERE, estimate, freeze, replies
@@ -52,7 +54,7 @@ def correction(ops, base, path, archive_pin, prefix, row, axial=False):
     return field, response, budget
 
 
-def audit(family, n, seal, program):
+def audit(family, n, seal, program=None, save=None):
     require(seal == freeze(family, n), "sealed prediction")
     base, dc, high, dq, trace, _ = replies(family, n)
     proxy = np.frombuffer(estimate(base, high), dtype="<f8").reshape(-1, 3)
@@ -69,7 +71,7 @@ def audit(family, n, seal, program):
             == withheld["metric_input_sha256"] and source["cubic"]["archived_reference"] == ref["observations_sha256"]
             and source["cubic"]["output"] == level["cubic_output_sha256"] == seal["cubic"]
             and source["quintic"]["output"] == seal["quintic"] and quintic["archive_sha256"] == seal["archive"]
-            and sha(program) == level["binary_sha256"] == withheld["binary_sha256"]
+            and level["binary_sha256"] == withheld["binary_sha256"]
             and np.array_equal(base, cubic["field"]) and np.array_equal(dc, cubic["divergence"]),
             "identical sampled inputs, observer and controls")
     require(trace.shape == (len(ops.l), 3) and not trace[:, :2].any(), "axial quintic trace")
@@ -88,12 +90,22 @@ def audit(family, n, seal, program):
     require(abs(allowance-source["difference_allowance"]) <= TOL and ref["reference_uncertainty"] <= 1e-5,
             "uncertainty on physical L1")
 
-    Path("curl-profiles").symlink_to(program)
+    if program is not None:
+        require(sha(program) == level["binary_sha256"], "pinned observer")
+        Path("curl-profiles").symlink_to(program)
+    interior_file = f"{family}-n{n}.bin.gz"
 
     def evaluate(label, field, expected=None):
         require(field[:, 2].tobytes() == base[:, 2].tobytes() and np.all(base[:, 2] == BACKGROUND[2]),
                 "constant vertical field")
-        response, _, receipt = observe(mesh, cov, case, field, label)
+        if program is None:
+            response, receipt = replay(mesh, cov, n, field, expected, HERE/interior_file)
+        else:
+            response, _, receipt = observe(mesh, cov, case, field, label)
+            if label == "interior" and save is not None:
+                raw = Path("interior-native.bin").read_bytes()
+                with (save/interior_file).open("xb") as out:
+                    out.write(gzip.compress(raw, mtime=0))
         row = metrics(field, response, ops.v, target["average"])
         verify_metrics(v, field, response, target["average"], row)
         row["observation"] = receipt
@@ -126,7 +138,7 @@ def audit(family, n, seal, program):
                 "original physical derivative and finite change")
         return scores
 
-    result = dict(seal=seal, observer=sha(program), metric=source["metric"],
+    result = dict(seal=seal, observer=level["binary_sha256"], metric=source["metric"],
                   reference=ref["observations_sha256"], difference_allowance=allowance,
                   region_cosines=regions, fixed=fixed, signed_grams=matrices,
                   limited_interpolation_gap_rms=deviation, quintic_replay_gap=stokes_gap,
@@ -152,14 +164,19 @@ if __name__ == "__main__":
     cli.add_argument("family", choices=MONOMIALS)
     cli.add_argument("n", type=int, choices=(8, 16))
     cli.add_argument("seal", type=Path)
-    cli.add_argument("program", type=Path)
+    cli.add_argument("program", type=Path, nargs="?", help="omit for archived replay")
+    cli.add_argument("--save", type=Path, help="empty output directory for the new native interior record")
     args = cli.parse_args()
-    binary, sealed = args.program.resolve(strict=True), read(args.seal)
+    if args.save and not args.program:
+        cli.error("--save requires a native observer")
+    binary = args.program.resolve(strict=True) if args.program else None
+    save = args.save.resolve(strict=True) if args.save else None
+    sealed = read(args.seal)
     old = Path.cwd()
     with tempfile.TemporaryDirectory() as work:
         try:
             os.chdir(work)
-            result = audit(args.family, args.n, sealed, binary)
+            result = audit(args.family, args.n, sealed, binary, save)
         finally:
             os.chdir(old)
     print(json.dumps(result, indent=2, allow_nan=False, sort_keys=True))

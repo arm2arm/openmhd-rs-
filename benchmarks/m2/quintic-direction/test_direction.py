@@ -1,11 +1,14 @@
 """Small controls for the registered sign and triangle test."""
 from fractions import Fraction
+import gzip
+import struct
 from pathlib import Path
 import tempfile
 import unittest
 
 import numpy as np
 
+from archived import replay
 from audit_direction import members
 from direction import VERTICES, alignment, bound, gram, minimum, signs
 from freeze import estimate
@@ -51,6 +54,16 @@ class Control(unittest.TestCase):
             path.write_bytes(b"changed")
             with self.assertRaisesRegex(ValueError, "archive identity"):
                 members(path, "0"*64, "screen-native.bin")
+
+    def test_altered_interior_field(self):
+        tags = (b"periodic-external-field-divergence-v1", b"external", b"delivered-b-v1")
+        header = b"".join(struct.pack("<Q", len(tag))+tag for tag in tags)
+        raw = header+struct.pack("<Q6d", 1, 0., 0., .4, 0., 0., 0.)
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work)/"interior.bin.gz"
+            path.write_bytes(gzip.compress(raw))
+            with self.assertRaisesRegex(ValueError, "archived field bytes"):
+                replay({}, None, 1, np.array([[0., 1.e-14, .4]]), None, path)
 
     def test_hull_edge_vertex_and_interior(self):
         self.assertEqual(minimum([[1, 0, 2], [0, 1, 2], [2, 2, 5]]), Fraction(1, 2))
