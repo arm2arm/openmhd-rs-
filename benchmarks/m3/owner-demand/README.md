@@ -4,7 +4,7 @@
 
 Use the [compact publication](../owner-publication/README.md) at
 `86dea2a6` as the eager control. Application and solver sources match
-`f3741f00`. Compare with `7c9f7466e0c999aaf657bff23d3b193e2fe2e974` using the
+`f3741f00`. Compare with `f477a908d442a6db101230ccd45fe5a1360223f9` using the
 same irregular periodic mixed Lloyd fixtures, binary64 ideal MHD,
 unit permeability, γ = 5/3 and code units. Use the same one-worker
 driver, flags and explicit surface export on both builds.
@@ -58,3 +58,13 @@ available.
 Global cell measurements, ordered topology, original packet traffic,
 the plane receipt and all-cell closure still scale with the global
 mesh. This is a bounded change to temporary surface storage.
+
+## Validation history
+
+On the first source pin `7c9f7466`, release job 7852 passed the
+17 targeted regressions. Strict workspace Clippy flagged a test
+expression for eight slot widths as a manual bit count. The dependency
+stop prevented the trajectory runs. MPI build and test 7853 passed.
+Only that test expression changed for `f477a908`. It now reads the
+site count from the fixture. The second release campaign repeats both
+builds, preserving the original gates.
