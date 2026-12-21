@@ -100,3 +100,104 @@ count and byte checks, work totals, requested rank layout and memory
 measurements for each launch. Stop on any failure. A single elapsed time
 per layout includes MPI launch, reads and writes. The measurements can
 guide pilot selection but cannot establish production scaling.
+
+## Measurements on 20–21 December 2026 UTC
+
+The cluster built solver source `5d7b96b38e` with Rust 1.85.1 and Open MPI
+5.0.10. Job 7783 passed both formatting checks, strict targeted Clippy,
+three distributed PM tests and two serial example tests. Job 7784 passed
+the [small comparisons](../../../tests/reference/c1_pm_evolution/5d7b96b38e/small.json),
+including the 2 → 4 restart and all five rejections. Jobs 7816–7818
+checked the initial step with the comparator at `9fd3e45eeb`.
+Jobs 7827–7829 checked the 4 → 16 restart with `2e40940da7`.
+Job 7830 checked each one-node replay with the extended comparator in
+this directory. The hash of each verifier is in the
+[measurements](../../../tests/reference/c1_pm_evolution/5d7b96b38e/measurements.json).
+The [rank logs](../../../tests/reference/c1_pm_evolution/5d7b96b38e/rank-output.txt)
+record local work for the last force solve and cumulative transport
+counters for the invocation. Expand each `result` with Python
+`json.dumps(result, indent=2) + "\n"` and hash its UTF-8 bytes to check
+the original standalone JSON digest. The per-run log digest covers its
+two lines per rank in rank order, excluding the label line.
+
+Both snapshots and the index were byte-identical to the corresponding
+serial files in all five MPI runs. The first snapshot also matched the
+original archived initial state. The first segment ended at a = 0.0156875
+and the four-step continuation ended at a = 0.016 (z = 61.5). Every final
+force evaluation covered 2,097,152 particles, 16,777,216 nodes and 786,432
+FFT lines. The restart segment reads independent serial and MPI copies
+of the same checkpoint. All one-node replays use that MPI checkpoint
+and the same serial reference from job 7827.
+
+| Interval | Nodes | Processes × workers | Elapsed s | Largest process RSS MiB | Received GB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First step | 1 | 1 × 16 serial | 18.25 | 1216.5 | — |
+| First step | 2 | 4 × 4 | 26.16 | 1288.1 | 2.023 |
+| Restart, four steps | 1 | 1 × 16 serial | 21.82 | 1229.6 | — |
+| Restart, four steps | 2 | 16 × 1 | 19.98 | 536.0 | 6.384 |
+| Restart, four steps | 1 | 16 × 1 | 20.77 | 525.6 | 6.384 |
+| Restart, four steps | 1 | 32 × 1 | 12.94 | 385.9 | 6.689 |
+| Restart, four steps | 1 | 48 × 1 | 13.17 | 355.8 | 8.566 |
+
+Elapsed time includes Slurm step launch, input, initial force construction,
+advancement and both CSV writes. It excludes queue time, preliminary
+input hashing and the separate file comparison. RSS is each solver
+process's Linux high-water mark, maximized across ranks. Received GB
+sums the MPI layout's application counters across ranks, including
+same-node exchanges. Network wire bytes and total job RSS were not
+measured. At fixed four-step work, 32 ranks on one node achieved 1.61× the
+throughput of 16 ranks on one node. The extra 16 ranks increased counted
+bytes by 28% with no observed time saving. Each layout was timed once.
+
+These results cover synchronous PM during early evolution. They do
+not validate the full 840-step trajectory, nonlinear clustering,
+short-range gravity, adaptive clocks, or scaling to hundreds of ranks.
+
+
+## Reproducing the two-node comparisons
+
+After the small test passes, set `IC` to the immutable particle CSV and
+`bench` to the absolute path of this directory. Use one fresh shared
+directory per interval. In each, run the two commands marked by their
+allocation sizes as separate jobs. The comparison depends on both jobs
+succeeding. Paths to the executables and inputs must be absolute. Set
+`SLURM_CPUS_PER_TASK` with `--cpus-per-task` on each allocation. Keep
+the OpenMP and BLAS limits above. The harness launches the job steps.
+Use the same PMIx plugin as the small test.
+
+```sh
+# First interval. Use a new directory in a common parent.
+mkdir first
+cd first
+unset PM_RESUME PM_ONE_NODE_RANKS
+echo 0.0156875 > epoch.txt
+# 1 node, 1 task, 16 CPUs per task
+python3 -B "$bench/compare_box.py" run serial "$bin/cosmology-box" "$IC"
+# 2 nodes, 2 tasks per node, 4 CPUs per task
+python3 -B "$bench/compare_box.py" run mpi "$bin/cosmology-box-mpi" "$IC"
+# 1 task, only after both jobs pass
+python3 -B "$bench/compare_box.py" compare
+```
+
+```sh
+# From the common parent, after the first comparison passes.
+mkdir resume
+cd resume
+unset PM_ONE_NODE_RANKS
+export PM_RESUME=1
+echo 0.016 > epoch.txt
+# 1 node, 1 task, 16 CPUs per task
+python3 -B "$bench/compare_box.py" run serial "$bin/cosmology-box" \
+    "$PWD/../first/serial/out/particles-0001.csv"
+# 2 nodes, 8 tasks per node, 1 CPU per task
+python3 -B "$bench/compare_box.py" run mpi "$bin/cosmology-box-mpi" \
+    "$PWD/../first/mpi/out/particles-0001.csv"
+# 1 task, only after both jobs pass
+python3 -B "$bench/compare_box.py" compare
+```
+
+For each matched one-node comparison, start in a fresh sibling directory.
+Use the second interval with `PM_RESUME=1` and set `PM_ONE_NODE_RANKS` to
+the allocated number of tasks (16, 32 or 48) with one CPU per task.
+Link the verified serial output with `ln -s ../resume/serial serial`.
+Repeat only the MPI and comparison commands. Keep all result files.

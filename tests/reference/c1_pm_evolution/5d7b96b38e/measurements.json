@@ -1,0 +1,366 @@
+{
+  "solver": "5d7b96b38eb58eb9abf500b09f8977837cca5fc8",
+  "toolchain": [
+    "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "mpirun (Open MPI) 5.0.10",
+    "Python 3.9.25"
+  ],
+  "source_tar_gz_sha256": "e1b122a918aaaf8530150501009495cfd2c3544b718f3f6f2b603dd07c77e358",
+  "small_sha256": "1f334cb34ca244d42ca6cb0369800ee43223c52e93baaf982ddf83183bf3e72d",
+  "build_job": 7783,
+  "small_job": 7784,
+  "runs": [
+    {
+      "name": "first",
+      "comparison_job": 7818,
+      "result_sha256": "aeba3ad8fa1a15c2fe09fd05e5cb42319daf7839ef604ecfd0528dd08bf73e17",
+      "rank_log_sha256": "f2a588e1610c68eee677ae92b545eccd4574c03d15d37dbb08f8c97bf4e38c3b",
+      "result": {
+        "verifier_sha256": "8814dfbf10d9e695372b55769f0322d0c657ed5b1b80989e4965f04c3fd268e1",
+        "index_sha256": "c43bf1f91b156197e77b91a6d9ec8885511a8a7b49beb783c5ced13bf4098d1f",
+        "snapshots": [
+          {
+            "a": 0.015625,
+            "step": 0,
+            "particles": 2097152,
+            "bytes": 491628406,
+            "sha256": "618a25421bb060f34b73902ea642f1feb3249a75b8ee2cdcbe295d006ffc88ff"
+          },
+          {
+            "a": 0.0156875,
+            "step": 1,
+            "particles": 2097152,
+            "bytes": 491618090,
+            "sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735"
+          }
+        ],
+        "serial": {
+          "job": 7816,
+          "nodes": 1,
+          "ranks": 1,
+          "elapsed_s": 18.252927747000058,
+          "binary_sha256": "bab38adbfb814e25e36a0e0b6a845c7879ee3cfa8d96941a87b57348ed81ef4f",
+          "input_sha256": "47bf5ff4615bc96c91deba8f7d54ba794fc0b49187660829ed0c3f8a43969aca",
+          "tasks": [
+            {"rank": 0, "node": 0, "workers": 16, "elapsed_s": 18.05749604699986, "max_rss_kib": 1245656}
+          ]
+        },
+        "mpi": {
+          "job": 7817,
+          "nodes": 2,
+          "ranks": 4,
+          "elapsed_s": 26.162299200999996,
+          "binary_sha256": "f7b77922de7645c011647b9570dcd45fe1af1550f52b7ca97f9ce24ffca2b6ab",
+          "input_sha256": "47bf5ff4615bc96c91deba8f7d54ba794fc0b49187660829ed0c3f8a43969aca",
+          "tasks": [
+            {"rank": 0, "node": 0, "workers": 4, "elapsed_s": 25.87038945800009, "max_rss_kib": 1311732, "particles": 527344, "nodes": 4194304, "fft_lines": 196608, "received_bytes": 505311952, "solver_s": 22.507964224},
+            {"rank": 1, "node": 0, "workers": 4, "elapsed_s": 25.870999439999878, "max_rss_kib": 1310048, "particles": 524623, "nodes": 4194304, "fft_lines": 196608, "received_bytes": 506544216, "solver_s": 22.508056942},
+            {"rank": 2, "node": 1, "workers": 4, "elapsed_s": 24.727804648999836, "max_rss_kib": 1318964, "particles": 521970, "nodes": 4194304, "fft_lines": 196608, "received_bytes": 506168656, "solver_s": 22.506764566},
+            {"rank": 3, "node": 1, "workers": 4, "elapsed_s": 24.72302509499991, "max_rss_kib": 1306776, "particles": 523215, "nodes": 4194304, "fft_lines": 196608, "received_bytes": 504642008, "solver_s": 22.507031863}
+          ]
+        }
+      }
+    },
+    {
+      "name": "restart",
+      "comparison_job": 7829,
+      "result_sha256": "2af3f79a5dac66d61c97f511150573c04df5e24a3273a2cdf85843afa53d7540",
+      "rank_log_sha256": "7ecccc5409095238a8e42a0ba5edb4599b8d7bfb8fed3144c01c536b4c006068",
+      "result": {
+        "verifier_sha256": "b6bfd9bbab2807c794fb8ff2d7e45751ca025a4ea1a0a917eb33b13200e13d2e",
+        "index_sha256": "76e1efb3e4f8ddecd6ce5eb33d7b37d85c5f706df09e5fc141d8980cd8421a91",
+        "snapshots": [
+          {
+            "a": 0.0156875,
+            "step": 0,
+            "particles": 2097152,
+            "bytes": 491618090,
+            "sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735"
+          },
+          {
+            "a": 0.016,
+            "step": 4,
+            "particles": 2097152,
+            "bytes": 491564857,
+            "sha256": "02743dbfcb598acbab938e8c6a2309e49b62036fe7912eba488e5ca5fe762014"
+          }
+        ],
+        "serial": {
+          "job": 7827,
+          "nodes": 1,
+          "ranks": 1,
+          "elapsed_s": 21.818706179999936,
+          "binary_sha256": "bab38adbfb814e25e36a0e0b6a845c7879ee3cfa8d96941a87b57348ed81ef4f",
+          "input_sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735",
+          "tasks": [
+            {"rank": 0, "node": 0, "workers": 16, "elapsed_s": 21.64454943099986, "max_rss_kib": 1259140}
+          ]
+        },
+        "mpi": {
+          "job": 7828,
+          "nodes": 2,
+          "ranks": 16,
+          "elapsed_s": 19.98042485499991,
+          "binary_sha256": "f7b77922de7645c011647b9570dcd45fe1af1550f52b7ca97f9ce24ffca2b6ab",
+          "input_sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735",
+          "tasks": [
+            {"rank": 0, "node": 0, "workers": 1, "elapsed_s": 19.69899984599988, "max_rss_kib": 523708, "particles": 131695, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 397110096, "solver_s": 16.469619978},
+            {"rank": 1, "node": 0, "workers": 1, "elapsed_s": 19.699692466999977, "max_rss_kib": 524576, "particles": 131391, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 397486240, "solver_s": 16.469590501},
+            {"rank": 2, "node": 0, "workers": 1, "elapsed_s": 19.672059311999874, "max_rss_kib": 547356, "particles": 131475, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 397953488, "solver_s": 16.472917936},
+            {"rank": 3, "node": 0, "workers": 1, "elapsed_s": 19.691689015000065, "max_rss_kib": 524840, "particles": 131501, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 398149864, "solver_s": 16.469536529},
+            {"rank": 4, "node": 0, "workers": 1, "elapsed_s": 19.701507269000103, "max_rss_kib": 547644, "particles": 131373, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 399397616, "solver_s": 16.469557575},
+            {"rank": 5, "node": 0, "workers": 1, "elapsed_s": 19.663564893000057, "max_rss_kib": 527508, "particles": 131309, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 399741168, "solver_s": 16.469549975},
+            {"rank": 6, "node": 0, "workers": 1, "elapsed_s": 19.698552834999873, "max_rss_kib": 526284, "particles": 131262, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 400889976, "solver_s": 16.469583979},
+            {"rank": 7, "node": 0, "workers": 1, "elapsed_s": 19.66491704200007, "max_rss_kib": 526292, "particles": 131037, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 401625856, "solver_s": 16.469595918},
+            {"rank": 8, "node": 1, "workers": 1, "elapsed_s": 19.050482444999943, "max_rss_kib": 548872, "particles": 130700, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 400826240, "solver_s": 16.456774581},
+            {"rank": 9, "node": 1, "workers": 1, "elapsed_s": 19.053476978999925, "max_rss_kib": 520932, "particles": 130699, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 399711664, "solver_s": 16.456787236},
+            {"rank": 10, "node": 1, "workers": 1, "elapsed_s": 19.047516936999955, "max_rss_kib": 523356, "particles": 130675, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 399622864, "solver_s": 16.456700574},
+            {"rank": 11, "node": 1, "workers": 1, "elapsed_s": 19.053998145999913, "max_rss_kib": 524196, "particles": 130748, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 400015864, "solver_s": 16.456736531},
+            {"rank": 12, "node": 1, "workers": 1, "elapsed_s": 19.050897977999966, "max_rss_kib": 523584, "particles": 130833, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 398737280, "solver_s": 16.456704136},
+            {"rank": 13, "node": 1, "workers": 1, "elapsed_s": 19.014144967999982, "max_rss_kib": 521088, "particles": 130805, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 398020592, "solver_s": 16.456761366},
+            {"rank": 14, "node": 1, "workers": 1, "elapsed_s": 19.055537960000038, "max_rss_kib": 521764, "particles": 130833, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 397898808, "solver_s": 16.456754657},
+            {"rank": 15, "node": 1, "workers": 1, "elapsed_s": 19.01683404000005, "max_rss_kib": 548740, "particles": 130816, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 397060464, "solver_s": 16.456695795}
+          ]
+        }
+      }
+    },
+    {
+      "name": "local16",
+      "comparison_job": 7830,
+      "result_sha256": "2d75842a6abbcbedf1c67be6fb6f6aa7fcb433c39baf398a30877d2739acf426",
+      "rank_log_sha256": "c2f7fb6206fa1ef12eaa6fb0fbe52698660b23270e092b2bc5392a8d0ba4d25e",
+      "result": {
+        "verifier_sha256": "a32af4e7bb595e970a2c904f8b5b65bcec27377ed6a17157186ed55a738ea89a",
+        "index_sha256": "76e1efb3e4f8ddecd6ce5eb33d7b37d85c5f706df09e5fc141d8980cd8421a91",
+        "snapshots": [
+          {
+            "a": 0.0156875,
+            "step": 0,
+            "particles": 2097152,
+            "bytes": 491618090,
+            "sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735"
+          },
+          {
+            "a": 0.016,
+            "step": 4,
+            "particles": 2097152,
+            "bytes": 491564857,
+            "sha256": "02743dbfcb598acbab938e8c6a2309e49b62036fe7912eba488e5ca5fe762014"
+          }
+        ],
+        "serial": {
+          "job": 7827,
+          "nodes": 1,
+          "ranks": 1,
+          "elapsed_s": 21.818706179999936,
+          "binary_sha256": "bab38adbfb814e25e36a0e0b6a845c7879ee3cfa8d96941a87b57348ed81ef4f",
+          "input_sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735",
+          "tasks": [
+            {"rank": 0, "node": 0, "workers": 16, "elapsed_s": 21.64454943099986, "max_rss_kib": 1259140}
+          ]
+        },
+        "mpi": {
+          "job": 7830,
+          "nodes": 1,
+          "ranks": 16,
+          "elapsed_s": 20.77168097999993,
+          "binary_sha256": "f7b77922de7645c011647b9570dcd45fe1af1550f52b7ca97f9ce24ffca2b6ab",
+          "input_sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735",
+          "tasks": [
+            {"rank": 0, "node": 0, "workers": 1, "elapsed_s": 20.486281209000026, "max_rss_kib": 535704, "particles": 131695, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 397110096, "solver_s": 17.445106004},
+            {"rank": 1, "node": 0, "workers": 1, "elapsed_s": 20.54514249099998, "max_rss_kib": 529408, "particles": 131391, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 397486240, "solver_s": 17.444986669},
+            {"rank": 2, "node": 0, "workers": 1, "elapsed_s": 20.530382650999854, "max_rss_kib": 530780, "particles": 131475, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 397953488, "solver_s": 17.445001534},
+            {"rank": 3, "node": 0, "workers": 1, "elapsed_s": 20.546600978000015, "max_rss_kib": 530880, "particles": 131501, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 398149864, "solver_s": 17.449547379},
+            {"rank": 4, "node": 0, "workers": 1, "elapsed_s": 20.47931952099998, "max_rss_kib": 515464, "particles": 131373, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 399397616, "solver_s": 17.450189886},
+            {"rank": 5, "node": 0, "workers": 1, "elapsed_s": 20.542357746000107, "max_rss_kib": 530488, "particles": 131309, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 399741168, "solver_s": 17.452065237},
+            {"rank": 6, "node": 0, "workers": 1, "elapsed_s": 20.544187845999886, "max_rss_kib": 538164, "particles": 131262, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 400889976, "solver_s": 17.445102722},
+            {"rank": 7, "node": 0, "workers": 1, "elapsed_s": 20.52986650700018, "max_rss_kib": 533300, "particles": 131037, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 401625856, "solver_s": 17.444983719},
+            {"rank": 8, "node": 0, "workers": 1, "elapsed_s": 20.539152768999884, "max_rss_kib": 528828, "particles": 130700, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 400826240, "solver_s": 17.445207685},
+            {"rank": 9, "node": 0, "workers": 1, "elapsed_s": 20.466078079, "max_rss_kib": 529452, "particles": 130699, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 399711664, "solver_s": 17.445099185},
+            {"rank": 10, "node": 0, "workers": 1, "elapsed_s": 20.536722357000144, "max_rss_kib": 530316, "particles": 130675, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 399622864, "solver_s": 17.44514282},
+            {"rank": 11, "node": 0, "workers": 1, "elapsed_s": 20.548700686000075, "max_rss_kib": 529252, "particles": 130748, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 400015864, "solver_s": 17.445185184},
+            {"rank": 12, "node": 0, "workers": 1, "elapsed_s": 20.47034918899999, "max_rss_kib": 529992, "particles": 130833, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 398737280, "solver_s": 17.444890114},
+            {"rank": 13, "node": 0, "workers": 1, "elapsed_s": 20.454050000000052, "max_rss_kib": 530584, "particles": 130805, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 398020592, "solver_s": 17.444943821},
+            {"rank": 14, "node": 0, "workers": 1, "elapsed_s": 20.54008503199998, "max_rss_kib": 528760, "particles": 130833, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 397898808, "solver_s": 17.444946567},
+            {"rank": 15, "node": 0, "workers": 1, "elapsed_s": 20.456016524000006, "max_rss_kib": 528612, "particles": 130816, "nodes": 1048576, "fft_lines": 49152, "received_bytes": 397060464, "solver_s": 17.445022706}
+          ]
+        }
+      }
+    },
+    {
+      "name": "local32",
+      "comparison_job": 7830,
+      "result_sha256": "af6b9e187bd871da0e5a666d4863b09497ed5b223f6f43d4087952ea6d85a619",
+      "rank_log_sha256": "2a8ed114e1d37910fb6851ebad78499786c3c16f7016c39da2f338ac79ba5e33",
+      "result": {
+        "verifier_sha256": "a32af4e7bb595e970a2c904f8b5b65bcec27377ed6a17157186ed55a738ea89a",
+        "index_sha256": "76e1efb3e4f8ddecd6ce5eb33d7b37d85c5f706df09e5fc141d8980cd8421a91",
+        "snapshots": [
+          {
+            "a": 0.0156875,
+            "step": 0,
+            "particles": 2097152,
+            "bytes": 491618090,
+            "sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735"
+          },
+          {
+            "a": 0.016,
+            "step": 4,
+            "particles": 2097152,
+            "bytes": 491564857,
+            "sha256": "02743dbfcb598acbab938e8c6a2309e49b62036fe7912eba488e5ca5fe762014"
+          }
+        ],
+        "serial": {
+          "job": 7827,
+          "nodes": 1,
+          "ranks": 1,
+          "elapsed_s": 21.818706179999936,
+          "binary_sha256": "bab38adbfb814e25e36a0e0b6a845c7879ee3cfa8d96941a87b57348ed81ef4f",
+          "input_sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735",
+          "tasks": [
+            {"rank": 0, "node": 0, "workers": 16, "elapsed_s": 21.64454943099986, "max_rss_kib": 1259140}
+          ]
+        },
+        "mpi": {
+          "job": 7830,
+          "nodes": 1,
+          "ranks": 32,
+          "elapsed_s": 12.94095692499991,
+          "binary_sha256": "f7b77922de7645c011647b9570dcd45fe1af1550f52b7ca97f9ce24ffca2b6ab",
+          "input_sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735",
+          "tasks": [
+            {"rank": 0, "node": 0, "workers": 1, "elapsed_s": 12.603220921999991, "max_rss_kib": 389712, "particles": 65852, "nodes": 524288, "fft_lines": 24576, "received_bytes": 207348800, "solver_s": 8.55766415},
+            {"rank": 1, "node": 0, "workers": 1, "elapsed_s": 12.604800337999905, "max_rss_kib": 383620, "particles": 65843, "nodes": 524288, "fft_lines": 24576, "received_bytes": 207433736, "solver_s": 8.557927098},
+            {"rank": 2, "node": 0, "workers": 1, "elapsed_s": 12.603417948000015, "max_rss_kib": 393700, "particles": 65688, "nodes": 524288, "fft_lines": 24576, "received_bytes": 207481496, "solver_s": 8.55802507},
+            {"rank": 3, "node": 0, "workers": 1, "elapsed_s": 12.455563575000042, "max_rss_kib": 392312, "particles": 65703, "nodes": 524288, "fft_lines": 24576, "received_bytes": 207494144, "solver_s": 8.557497895},
+            {"rank": 4, "node": 0, "workers": 1, "elapsed_s": 12.602875194000035, "max_rss_kib": 388988, "particles": 65722, "nodes": 524288, "fft_lines": 24576, "received_bytes": 207941760, "solver_s": 8.557657514},
+            {"rank": 5, "node": 0, "workers": 1, "elapsed_s": 12.60406484300006, "max_rss_kib": 387816, "particles": 65753, "nodes": 524288, "fft_lines": 24576, "received_bytes": 207665672, "solver_s": 8.558192349},
+            {"rank": 6, "node": 0, "workers": 1, "elapsed_s": 12.602552609999975, "max_rss_kib": 387068, "particles": 65772, "nodes": 524288, "fft_lines": 24576, "received_bytes": 207774520, "solver_s": 8.55776274},
+            {"rank": 7, "node": 0, "workers": 1, "elapsed_s": 12.602023734000113, "max_rss_kib": 393484, "particles": 65729, "nodes": 524288, "fft_lines": 24576, "received_bytes": 208418344, "solver_s": 8.557591518},
+            {"rank": 8, "node": 0, "workers": 1, "elapsed_s": 12.603597489999856, "max_rss_kib": 391064, "particles": 65694, "nodes": 524288, "fft_lines": 24576, "received_bytes": 208839336, "solver_s": 8.558315092},
+            {"rank": 9, "node": 0, "workers": 1, "elapsed_s": 12.59649949300001, "max_rss_kib": 387492, "particles": 65679, "nodes": 524288, "fft_lines": 24576, "received_bytes": 209460800, "solver_s": 8.557769287},
+            {"rank": 10, "node": 0, "workers": 1, "elapsed_s": 12.583087662000025, "max_rss_kib": 387420, "particles": 65659, "nodes": 524288, "fft_lines": 24576, "received_bytes": 209468368, "solver_s": 8.557610313},
+            {"rank": 11, "node": 0, "workers": 1, "elapsed_s": 12.605625571000019, "max_rss_kib": 394228, "particles": 65650, "nodes": 524288, "fft_lines": 24576, "received_bytes": 210020440, "solver_s": 8.557523819},
+            {"rank": 12, "node": 0, "workers": 1, "elapsed_s": 12.602689616999896, "max_rss_kib": 388872, "particles": 65641, "nodes": 524288, "fft_lines": 24576, "received_bytes": 210402800, "solver_s": 8.557507155},
+            {"rank": 13, "node": 0, "workers": 1, "elapsed_s": 12.602968613999792, "max_rss_kib": 386760, "particles": 65621, "nodes": 524288, "fft_lines": 24576, "received_bytes": 211269024, "solver_s": 8.557789664},
+            {"rank": 14, "node": 0, "workers": 1, "elapsed_s": 12.60422797000001, "max_rss_kib": 393032, "particles": 65626, "nodes": 524288, "fft_lines": 24576, "received_bytes": 211439040, "solver_s": 8.558084486},
+            {"rank": 15, "node": 0, "workers": 1, "elapsed_s": 12.586693420999836, "max_rss_kib": 387684, "particles": 65411, "nodes": 524288, "fft_lines": 24576, "received_bytes": 211564632, "solver_s": 8.557511768},
+            {"rank": 16, "node": 0, "workers": 1, "elapsed_s": 12.603776115999835, "max_rss_kib": 387228, "particles": 65358, "nodes": 524288, "fft_lines": 24576, "received_bytes": 210885760, "solver_s": 8.557523983},
+            {"rank": 17, "node": 0, "workers": 1, "elapsed_s": 12.597120779000079, "max_rss_kib": 384460, "particles": 65342, "nodes": 524288, "fft_lines": 24576, "received_bytes": 210501112, "solver_s": 8.5574889},
+            {"rank": 18, "node": 0, "workers": 1, "elapsed_s": 12.60251206099997, "max_rss_kib": 386480, "particles": 65350, "nodes": 524288, "fft_lines": 24576, "received_bytes": 209677856, "solver_s": 8.55786865},
+            {"rank": 19, "node": 0, "workers": 1, "elapsed_s": 12.589592781000192, "max_rss_kib": 385272, "particles": 65349, "nodes": 524288, "fft_lines": 24576, "received_bytes": 209217704, "solver_s": 8.558003221},
+            {"rank": 20, "node": 0, "workers": 1, "elapsed_s": 12.588703879999912, "max_rss_kib": 393240, "particles": 65331, "nodes": 524288, "fft_lines": 24576, "received_bytes": 209664464, "solver_s": 8.55741135},
+            {"rank": 21, "node": 0, "workers": 1, "elapsed_s": 12.601550627000051, "max_rss_kib": 395140, "particles": 65344, "nodes": 524288, "fft_lines": 24576, "received_bytes": 209728440, "solver_s": 8.557666997},
+            {"rank": 22, "node": 0, "workers": 1, "elapsed_s": 12.60457414800021, "max_rss_kib": 386248, "particles": 65360, "nodes": 524288, "fft_lines": 24576, "received_bytes": 209746760, "solver_s": 8.557451412},
+            {"rank": 23, "node": 0, "workers": 1, "elapsed_s": 12.596113345999811, "max_rss_kib": 394444, "particles": 65388, "nodes": 524288, "fft_lines": 24576, "received_bytes": 209834600, "solver_s": 8.557618027},
+            {"rank": 24, "node": 0, "workers": 1, "elapsed_s": 12.605422967000095, "max_rss_kib": 393564, "particles": 65412, "nodes": 524288, "fft_lines": 24576, "received_bytes": 209565432, "solver_s": 8.557569299},
+            {"rank": 25, "node": 0, "workers": 1, "elapsed_s": 12.603811465000035, "max_rss_kib": 388856, "particles": 65421, "nodes": 524288, "fft_lines": 24576, "received_bytes": 208440192, "solver_s": 8.557470958},
+            {"rank": 26, "node": 0, "workers": 1, "elapsed_s": 12.599077134000026, "max_rss_kib": 392536, "particles": 65403, "nodes": 524288, "fft_lines": 24576, "received_bytes": 208283184, "solver_s": 8.562303619},
+            {"rank": 27, "node": 0, "workers": 1, "elapsed_s": 12.60300116999997, "max_rss_kib": 388020, "particles": 65402, "nodes": 524288, "fft_lines": 24576, "received_bytes": 208307960, "solver_s": 8.557533841},
+            {"rank": 28, "node": 0, "workers": 1, "elapsed_s": 12.590796773999955, "max_rss_kib": 389392, "particles": 65415, "nodes": 524288, "fft_lines": 24576, "received_bytes": 208015824, "solver_s": 8.558225345},
+            {"rank": 29, "node": 0, "workers": 1, "elapsed_s": 12.60145989900002, "max_rss_kib": 387472, "particles": 65418, "nodes": 524288, "fft_lines": 24576, "received_bytes": 208064448, "solver_s": 8.557816861},
+            {"rank": 30, "node": 0, "workers": 1, "elapsed_s": 12.598468395000054, "max_rss_kib": 384720, "particles": 65409, "nodes": 524288, "fft_lines": 24576, "received_bytes": 207607136, "solver_s": 8.55741376},
+            {"rank": 31, "node": 0, "workers": 1, "elapsed_s": 12.596935686000052, "max_rss_kib": 393144, "particles": 65407, "nodes": 524288, "fft_lines": 24576, "received_bytes": 207110696, "solver_s": 8.558204605}
+          ]
+        }
+      }
+    },
+    {
+      "name": "local48",
+      "comparison_job": 7830,
+      "result_sha256": "65ce77c9098b1007b3f4a6853bea16ba10a3fae0511e6cace0bd093eb037703a",
+      "rank_log_sha256": "c36287149e8a755bafbff35ed5f91b4db09321ec4308e7853e29b3fe7372dcaf",
+      "result": {
+        "verifier_sha256": "a32af4e7bb595e970a2c904f8b5b65bcec27377ed6a17157186ed55a738ea89a",
+        "index_sha256": "76e1efb3e4f8ddecd6ce5eb33d7b37d85c5f706df09e5fc141d8980cd8421a91",
+        "snapshots": [
+          {
+            "a": 0.0156875,
+            "step": 0,
+            "particles": 2097152,
+            "bytes": 491618090,
+            "sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735"
+          },
+          {
+            "a": 0.016,
+            "step": 4,
+            "particles": 2097152,
+            "bytes": 491564857,
+            "sha256": "02743dbfcb598acbab938e8c6a2309e49b62036fe7912eba488e5ca5fe762014"
+          }
+        ],
+        "serial": {
+          "job": 7827,
+          "nodes": 1,
+          "ranks": 1,
+          "elapsed_s": 21.818706179999936,
+          "binary_sha256": "bab38adbfb814e25e36a0e0b6a845c7879ee3cfa8d96941a87b57348ed81ef4f",
+          "input_sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735",
+          "tasks": [
+            {"rank": 0, "node": 0, "workers": 16, "elapsed_s": 21.64454943099986, "max_rss_kib": 1259140}
+          ]
+        },
+        "mpi": {
+          "job": 7830,
+          "nodes": 1,
+          "ranks": 48,
+          "elapsed_s": 13.166503612000042,
+          "binary_sha256": "f7b77922de7645c011647b9570dcd45fe1af1550f52b7ca97f9ce24ffca2b6ab",
+          "input_sha256": "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735",
+          "tasks": [
+            {"rank": 0, "node": 0, "workers": 1, "elapsed_s": 12.74917390099995, "max_rss_kib": 340060, "particles": 43888, "nodes": 393216, "fft_lines": 18432, "received_bytes": 159460544, "solver_s": 7.689062488},
+            {"rank": 1, "node": 0, "workers": 1, "elapsed_s": 12.759838887000114, "max_rss_kib": 335856, "particles": 43955, "nodes": 393216, "fft_lines": 18432, "received_bytes": 165848888, "solver_s": 7.689246843},
+            {"rank": 2, "node": 0, "workers": 1, "elapsed_s": 12.753967244000023, "max_rss_kib": 339968, "particles": 43852, "nodes": 393216, "fft_lines": 18432, "received_bytes": 171978320, "solver_s": 7.689689611},
+            {"rank": 3, "node": 0, "workers": 1, "elapsed_s": 12.758301748000122, "max_rss_kib": 342164, "particles": 43802, "nodes": 393216, "fft_lines": 18432, "received_bytes": 178573256, "solver_s": 7.689343421},
+            {"rank": 4, "node": 0, "workers": 1, "elapsed_s": 12.778578508999999, "max_rss_kib": 346560, "particles": 43785, "nodes": 393216, "fft_lines": 18432, "received_bytes": 184798472, "solver_s": 7.689138155},
+            {"rank": 5, "node": 0, "workers": 1, "elapsed_s": 12.791512365000017, "max_rss_kib": 340744, "particles": 43804, "nodes": 393216, "fft_lines": 18432, "received_bytes": 191339432, "solver_s": 7.68991383},
+            {"rank": 6, "node": 0, "workers": 1, "elapsed_s": 12.796669272999907, "max_rss_kib": 341064, "particles": 43822, "nodes": 393216, "fft_lines": 18432, "received_bytes": 197100952, "solver_s": 7.689164601},
+            {"rank": 7, "node": 0, "workers": 1, "elapsed_s": 12.802334226000085, "max_rss_kib": 353820, "particles": 43819, "nodes": 393216, "fft_lines": 18432, "received_bytes": 202142432, "solver_s": 7.69003008},
+            {"rank": 8, "node": 0, "workers": 1, "elapsed_s": 12.798666587999833, "max_rss_kib": 363220, "particles": 43834, "nodes": 393216, "fft_lines": 18432, "received_bytes": 207831848, "solver_s": 7.689985449},
+            {"rank": 9, "node": 0, "workers": 1, "elapsed_s": 12.740203012999928, "max_rss_kib": 364376, "particles": 43869, "nodes": 393216, "fft_lines": 18432, "received_bytes": 209283664, "solver_s": 7.689634053},
+            {"rank": 10, "node": 0, "workers": 1, "elapsed_s": 12.805121939999935, "max_rss_kib": 353136, "particles": 43838, "nodes": 393216, "fft_lines": 18432, "received_bytes": 208938496, "solver_s": 7.689329013},
+            {"rank": 11, "node": 0, "workers": 1, "elapsed_s": 12.818352042000015, "max_rss_kib": 354636, "particles": 43794, "nodes": 393216, "fft_lines": 18432, "received_bytes": 208745528, "solver_s": 7.689072594},
+            {"rank": 12, "node": 0, "workers": 1, "elapsed_s": 12.805457063999938, "max_rss_kib": 351944, "particles": 43818, "nodes": 393216, "fft_lines": 18432, "received_bytes": 209011936, "solver_s": 7.690145499},
+            {"rank": 13, "node": 0, "workers": 1, "elapsed_s": 12.80943986599982, "max_rss_kib": 351408, "particles": 43787, "nodes": 393216, "fft_lines": 18432, "received_bytes": 208892240, "solver_s": 7.689265902},
+            {"rank": 14, "node": 0, "workers": 1, "elapsed_s": 12.793559365999954, "max_rss_kib": 346476, "particles": 43768, "nodes": 393216, "fft_lines": 18432, "received_bytes": 208826760, "solver_s": 7.689830206},
+            {"rank": 15, "node": 0, "workers": 1, "elapsed_s": 12.738382344999991, "max_rss_kib": 343776, "particles": 43792, "nodes": 393216, "fft_lines": 18432, "received_bytes": 208657568, "solver_s": 7.689917549},
+            {"rank": 16, "node": 0, "workers": 1, "elapsed_s": 12.781840532999922, "max_rss_kib": 348408, "particles": 43766, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181084488, "solver_s": 7.689146767},
+            {"rank": 17, "node": 0, "workers": 1, "elapsed_s": 12.81728788700002, "max_rss_kib": 345604, "particles": 43751, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181276056, "solver_s": 7.688976337},
+            {"rank": 18, "node": 0, "workers": 1, "elapsed_s": 12.792983857999843, "max_rss_kib": 353424, "particles": 43780, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181464864, "solver_s": 7.68972039},
+            {"rank": 19, "node": 0, "workers": 1, "elapsed_s": 12.810719596999888, "max_rss_kib": 345292, "particles": 43750, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181256264, "solver_s": 7.689530411},
+            {"rank": 20, "node": 0, "workers": 1, "elapsed_s": 12.795549888000096, "max_rss_kib": 341736, "particles": 43732, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181203824, "solver_s": 7.689737712},
+            {"rank": 21, "node": 0, "workers": 1, "elapsed_s": 12.814195108000149, "max_rss_kib": 346824, "particles": 43762, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181430936, "solver_s": 7.689337363},
+            {"rank": 22, "node": 0, "workers": 1, "elapsed_s": 12.799039752999988, "max_rss_kib": 343692, "particles": 43723, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181275016, "solver_s": 7.689557618},
+            {"rank": 23, "node": 0, "workers": 1, "elapsed_s": 12.811826067000084, "max_rss_kib": 346640, "particles": 43552, "nodes": 327680, "fft_lines": 15360, "received_bytes": 180721432, "solver_s": 7.689279386},
+            {"rank": 24, "node": 0, "workers": 1, "elapsed_s": 12.793678596000063, "max_rss_kib": 344992, "particles": 43590, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181167840, "solver_s": 7.689156073},
+            {"rank": 25, "node": 0, "workers": 1, "elapsed_s": 12.81135451199998, "max_rss_kib": 339724, "particles": 43559, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181150408, "solver_s": 7.689268111},
+            {"rank": 26, "node": 0, "workers": 1, "elapsed_s": 12.49411172200007, "max_rss_kib": 345132, "particles": 43551, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181021712, "solver_s": 7.689003843},
+            {"rank": 27, "node": 0, "workers": 1, "elapsed_s": 12.79109910200009, "max_rss_kib": 342868, "particles": 43587, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181093560, "solver_s": 7.688964268},
+            {"rank": 28, "node": 0, "workers": 1, "elapsed_s": 12.804168664000144, "max_rss_kib": 344728, "particles": 43562, "nodes": 327680, "fft_lines": 15360, "received_bytes": 181012416, "solver_s": 7.69019585},
+            {"rank": 29, "node": 0, "workers": 1, "elapsed_s": 12.816801453999915, "max_rss_kib": 341800, "particles": 43550, "nodes": 327680, "fft_lines": 15360, "received_bytes": 180683160, "solver_s": 7.689043145},
+            {"rank": 30, "node": 0, "workers": 1, "elapsed_s": 12.792771735000088, "max_rss_kib": 338332, "particles": 43579, "nodes": 327680, "fft_lines": 15360, "received_bytes": 180850144, "solver_s": 7.690105931},
+            {"rank": 31, "node": 0, "workers": 1, "elapsed_s": 12.79593920000002, "max_rss_kib": 347624, "particles": 43539, "nodes": 327680, "fft_lines": 15360, "received_bytes": 179473968, "solver_s": 7.689055325},
+            {"rank": 32, "node": 0, "workers": 1, "elapsed_s": 12.77657764599985, "max_rss_kib": 341780, "particles": 43557, "nodes": 327680, "fft_lines": 15360, "received_bytes": 179935624, "solver_s": 7.688937824},
+            {"rank": 33, "node": 0, "workers": 1, "elapsed_s": 12.814754224999888, "max_rss_kib": 346244, "particles": 43597, "nodes": 327680, "fft_lines": 15360, "received_bytes": 177565472, "solver_s": 7.689473068},
+            {"rank": 34, "node": 0, "workers": 1, "elapsed_s": 12.744312306999973, "max_rss_kib": 344568, "particles": 43568, "nodes": 327680, "fft_lines": 15360, "received_bytes": 175224512, "solver_s": 7.690036995},
+            {"rank": 35, "node": 0, "workers": 1, "elapsed_s": 12.494245730000102, "max_rss_kib": 347476, "particles": 43583, "nodes": 327680, "fft_lines": 15360, "received_bytes": 175313064, "solver_s": 7.689537222},
+            {"rank": 36, "node": 0, "workers": 1, "elapsed_s": 12.774057620000121, "max_rss_kib": 346120, "particles": 43630, "nodes": 327680, "fft_lines": 15360, "received_bytes": 169797032, "solver_s": 7.689070379},
+            {"rank": 37, "node": 0, "workers": 1, "elapsed_s": 12.79279335000001, "max_rss_kib": 339384, "particles": 43602, "nodes": 327680, "fft_lines": 15360, "received_bytes": 167710512, "solver_s": 7.689329791},
+            {"rank": 38, "node": 0, "workers": 1, "elapsed_s": 12.768594081999936, "max_rss_kib": 337328, "particles": 43601, "nodes": 327680, "fft_lines": 15360, "received_bytes": 164513856, "solver_s": 7.689184679},
+            {"rank": 39, "node": 0, "workers": 1, "elapsed_s": 12.614260312999932, "max_rss_kib": 338388, "particles": 43625, "nodes": 327680, "fft_lines": 15360, "received_bytes": 161550688, "solver_s": 7.689002145},
+            {"rank": 40, "node": 0, "workers": 1, "elapsed_s": 12.76259022599993, "max_rss_kib": 333164, "particles": 43592, "nodes": 327680, "fft_lines": 15360, "received_bytes": 158246208, "solver_s": 7.689140692},
+            {"rank": 41, "node": 0, "workers": 1, "elapsed_s": 12.779861324999956, "max_rss_kib": 333076, "particles": 43588, "nodes": 327680, "fft_lines": 15360, "received_bytes": 154950024, "solver_s": 7.688692536},
+            {"rank": 42, "node": 0, "workers": 1, "elapsed_s": 12.742885109000099, "max_rss_kib": 330988, "particles": 43627, "nodes": 327680, "fft_lines": 15360, "received_bytes": 151574112, "solver_s": 7.689860946},
+            {"rank": 43, "node": 0, "workers": 1, "elapsed_s": 12.776455427999963, "max_rss_kib": 326376, "particles": 43606, "nodes": 327680, "fft_lines": 15360, "received_bytes": 148313904, "solver_s": 7.689034884},
+            {"rank": 44, "node": 0, "workers": 1, "elapsed_s": 12.747354888000018, "max_rss_kib": 332316, "particles": 43600, "nodes": 327680, "fft_lines": 15360, "received_bytes": 145291416, "solver_s": 7.690034143},
+            {"rank": 45, "node": 0, "workers": 1, "elapsed_s": 12.762761722999812, "max_rss_kib": 326880, "particles": 43614, "nodes": 327680, "fft_lines": 15360, "received_bytes": 141899320, "solver_s": 7.689390087},
+            {"rank": 46, "node": 0, "workers": 1, "elapsed_s": 12.748771490000081, "max_rss_kib": 330892, "particles": 43599, "nodes": 327680, "fft_lines": 15360, "received_bytes": 140142280, "solver_s": 7.690200254},
+            {"rank": 47, "node": 0, "workers": 1, "elapsed_s": 12.754216364000058, "max_rss_kib": 332244, "particles": 43603, "nodes": 327680, "fft_lines": 15360, "received_bytes": 136799216, "solver_s": 7.689052502}
+          ]
+        }
+      }
+    }
+  ]
+}

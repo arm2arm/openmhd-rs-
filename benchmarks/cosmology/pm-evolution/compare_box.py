@@ -17,6 +17,7 @@ IC = "47bf5ff4615bc96c91deba8f7d54ba794fc0b49187660829ed0c3f8a43969aca"
 INITIAL = "618a25421bb060f34b73902ea642f1feb3249a75b8ee2cdcbe295d006ffc88ff"
 
 STEPS = 1
+LOCAL = int(os.environ.get("PM_ONE_NODE_RANKS", "0"))
 if os.environ.get("PM_RESUME") == "1":
     START, END, STEPS = 0.0156875, 0.016, 4
     IC = INITIAL = "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735"
@@ -105,7 +106,8 @@ def metrics(label):
     if label == "mpi":
         require(ranks >= 2, "MPI needs multiple ranks")
         if STEPS == 4:
-            require(ranks == 16 and job["nodes"] == 2 and
+            require(LOCAL in (0, 16, 32, 48) and ranks == (LOCAL or 16) and
+                    job["nodes"] == (1 if LOCAL else 2) and
                     all(t["workers"] == 1 for t in tasks), "restart layout")
         for key, value in [("particles", N), ("nodes", SIDE**3), ("fft_lines", 12*SIDE**2)]:
             require(sum(t[key] for t in tasks) == value, key)
@@ -138,6 +140,10 @@ def compare():
         state.append(dict(a=a, step=i * STEPS, particles=N, bytes=left.stat().st_size, sha256=digest))
     require(state[0]["sha256"] == INITIAL and state[1]["sha256"] != INITIAL,
             "initial state or motion")
+    if LOCAL:
+        require(STEPS == 4 and state[-1]["sha256"] ==
+                "02743dbfcb598acbab938e8c6a2309e49b62036fe7912eba488e5ca5fe762014",
+                "restart endpoint changed")
     write(Path("result.json"), dict(
         verifier_sha256=fingerprint(Path(__file__)), index_sha256=hashlib.sha256(index).hexdigest(),
         snapshots=state, serial=metrics("serial"), mpi=metrics("mpi")))
