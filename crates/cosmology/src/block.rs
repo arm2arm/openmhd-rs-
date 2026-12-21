@@ -15,6 +15,67 @@ pub struct BlockStepReport {
     pub mesh_evaluations: u8,
 }
 
+// A force at a synchronized boundary depends only on positions and fixed
+// masses. Keep the two terms separate: subtracting the PM field from a
+// rounded total would change the kick. Never reuse a partial bin as a total.
+pub(super) struct Endpoint {
+    long: Vec<Vec3>,
+    tree: Option<Arc<TreeImpulse>>,
+}
+
+struct TreeImpulse {
+    acceleration: Vec<Vec3>,
+    covered_pairs: u64,
+}
+
+impl TreeImpulse {
+    fn ensure<'a>(
+        slot: &'a mut Option<Arc<Self>>,
+        mesh: &ParticleMesh,
+        particles: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<&'a Self, Error> {
+        match slot {
+            Some(force) => Ok(force),
+            None => Ok(slot.insert(Self::evaluate(mesh, particles, gravity)?)),
+        }
+    }
+
+    fn evaluate(
+        mesh: &ParticleMesh,
+        particles: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<Arc<Self>, Error> {
+        let field = mesh.tree_short(particles, gravity)?;
+        Ok(Arc::new(Self {
+            acceleration: field.acceleration,
+            covered_pairs: field.covered_pairs,
+        }))
+    }
+}
+
+impl Endpoint {
+    pub(super) fn initial(
+        mesh: &ParticleMesh,
+        particles: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<(Vec<Vec3>, Option<Self>), Error> {
+        if mesh.opening.is_none() {
+            return Ok((mesh.forces(particles, gravity)?, None));
+        }
+        let long = mesh.mesh_forces(particles, gravity)?;
+        let tree = TreeImpulse::evaluate(mesh, particles, gravity)?;
+        let force = ParticleMesh::combine_tree(&tree.acceleration, &long)?;
+        Ok((
+            force,
+            Some(Self {
+                long,
+                tree: Some(tree),
+            }),
+        ))
+    }
+}
+
 impl ComovingSystem {
     /// Advance the Gaussian-split gravity system with adaptive block steps.
     ///
@@ -72,8 +133,8 @@ impl ComovingSystem {
             2
         };
         let uncached;
-        let mesh_at_start = if let Some(force) = &self.block_mesh_force {
-            force
+        let mesh_at_start = if let Some(endpoint) = &self.block_mesh_force {
+            &endpoint.long
         } else {
             uncached = self.mesh.mesh_forces(&self.particles, gravity)?;
             &uncached
@@ -88,11 +149,13 @@ impl ComovingSystem {
             bins: &bins,
             pair_kicks: vec![0; bins.len()],
             short_range: self.block_short_range.clone(),
+            tree: self.block_mesh_force.as_ref().and_then(|e| e.tree.clone()),
             pending_kicks: vec![(0.0, 0); bins.len()],
         };
         integrator.advance(0, start, end)?;
         integrator.flush_kicks()?;
         let short_range = integrator.short_range;
+        let mut tree = integrator.tree;
         let report = BlockStepReport {
             particles_per_bin: bins.iter().map(Vec::len).collect(),
             pair_kicks_per_bin: integrator.pair_kicks,
@@ -102,7 +165,8 @@ impl ComovingSystem {
         let mesh_at_end = self.mesh.mesh_forces(&next, gravity)?;
         mesh_kick(&mut next, &mesh_at_end, last_kick)?;
         let force = if self.mesh.opening.is_some() {
-            self.mesh.complete_forces(&next, gravity, &mesh_at_end)?
+            let impulse = TreeImpulse::ensure(&mut tree, &self.mesh, &next, gravity)?;
+            ParticleMesh::combine_tree(&impulse.acceleration, &mesh_at_end)?
         } else {
             ParticleMesh::complete_forces_with_index(
                 &next,
@@ -114,7 +178,10 @@ impl ComovingSystem {
         self.scale_factor = scale_end;
         self.particles = next;
         self.force = force;
-        self.block_mesh_force = Some(mesh_at_end);
+        self.block_mesh_force = Some(Endpoint {
+            long: mesh_at_end,
+            tree,
+        });
         self.block_short_range = short_range;
         Ok(report)
     }
@@ -138,6 +205,7 @@ struct BlockIntegrator<'a> {
     bins: &'a [Vec<usize>],
     pair_kicks: Vec<u64>,
     short_range: Option<Arc<ShortRange>>,
+    tree: Option<Arc<TreeImpulse>>,
     pending_kicks: Vec<(f64, u64)>,
 }
 
@@ -169,6 +237,7 @@ impl BlockIntegrator<'_> {
             };
             if changed {
                 self.short_range = None;
+                self.tree = None;
             }
         } else {
             let midpoint = (start + end) / 2.0;
@@ -205,6 +274,19 @@ impl BlockIntegrator<'_> {
             return Ok(());
         }
         if self.mesh.opening.is_some() {
+            if active.len() == self.particles.len() {
+                // All pairs belong to this clock, including when the only
+                // occupied bin is finer than the PM bin.
+                let tree = TreeImpulse::ensure(
+                    &mut self.tree,
+                    self.mesh,
+                    self.particles,
+                    self.background.gravitational_constant(),
+                )?;
+                mesh_kick(self.particles, &tree.acceleration, factor)?;
+                let pairs = tree.covered_pairs;
+                return self.record_pairs(bin, pairs, multiplicity);
+            }
             // The faster member owns the pair clock. Nodes containing
             // different pair clocks must open before applying this kick.
             let field = self.mesh.tree_bin(
@@ -268,3 +350,6 @@ impl BlockIntegrator<'_> {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod endpoint_tests;

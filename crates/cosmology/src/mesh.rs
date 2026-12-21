@@ -391,6 +391,19 @@ impl ParticleMesh {
             .transpose()
     }
 
+    pub(super) fn combine_tree(short: &[Vec3], long: &[Vec3]) -> Result<Vec<Vec3>, Error> {
+        if short.len() != long.len() {
+            return Err(Error::Invalid("inconsistent TreePM force lengths"));
+        }
+        short
+            .iter()
+            .zip(long)
+            .map(|(a, b)| {
+                finite_vector(std::array::from_fn(|k| a[k] + b[k]), "TreePM acceleration")
+            })
+            .collect()
+    }
+
     pub(crate) fn complete_forces(
         &self,
         particles: &[ComovingParticle],
@@ -399,14 +412,7 @@ impl ParticleMesh {
     ) -> Result<Vec<Vec3>, Error> {
         if self.opening.is_some() {
             let short = self.tree_short(particles, gravitational_constant)?;
-            return short
-                .acceleration
-                .into_iter()
-                .zip(long_range)
-                .map(|(a, b)| {
-                    finite_vector(std::array::from_fn(|k| a[k] + b[k]), "TreePM acceleration")
-                })
-                .collect();
+            return Self::combine_tree(&short.acceleration, long_range);
         }
         let short = self.short_range(particles)?;
         Self::complete_forces_with_index(
