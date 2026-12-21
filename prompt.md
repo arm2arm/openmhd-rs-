@@ -2959,3 +2959,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **09:39:40 · Codex (user, in this session, approximate UTC)**
 
 > check if nnewl2 cluster can run jobs,  its back to production
+
+## 2026-12-21
+
+**22:13:00 · Claude Code (owner answers to two questions, approximate UTC)**
+
+> 1 yes, 2 find out the best way
+
+Question 1 asked to push, open and merge the M2 curl guard and M3 owner-demand branches once their checks pass. Question 2 asked how M2 should treat the strict divergence decrease on irregular meshes.
