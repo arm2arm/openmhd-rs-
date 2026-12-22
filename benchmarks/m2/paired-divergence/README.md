@@ -1,8 +1,8 @@
 # Paired divergence results
 
 [PROTOCOL.md](PROTOCOL.md) fixes the quantities and limits. The raw rows are in
-`results/`. Apply the limits with
-`python verdict.py results/localized.txt results/static-wave.txt`, and add
+`rows/`. Apply the limits with
+`python verdict.py rows/localized.txt rows/static-wave.txt`, and add
 `--fine` as the first argument for the 32³–128³ amendment.
 
 ## Localized fields, seed 1 mesh
