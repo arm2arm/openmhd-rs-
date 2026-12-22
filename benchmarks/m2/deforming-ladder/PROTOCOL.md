@@ -121,3 +121,13 @@ are kept. The equations, solver, tolerance, time steps and criteria are
 unchanged. Before any 64³ run, `path` moves the 64³ meshes through a period. It
 evaluates the sites of every stage, and builds cells and closes volumes on every
 stage of the first macro interval and at the end of each later one.
+
+**C3, 64³, registered 22 December 2026 before any 64³ run.** The owner approved
+the long runs on this day. All twelve families run at 64³ with 128 macro
+intervals and the executable of the second amendment, unchanged. The 32³ matrix
+was still running. The `path` check concerns meshes that deform: a displaced or
+regular `sampled` case starts only after the 64³ `path` of its mesh has finished.
+Fixed and rigid meshes do not move in the frame of the evolution, so they start
+without it. Two displaced or deforming cases share a node with 24 threads each.
+A case resumes from its last macro interval at a time limit. A case that reports
+an error stops and is not retried. The C02 criteria are unchanged.
