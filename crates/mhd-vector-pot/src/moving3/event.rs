@@ -10,7 +10,7 @@ use moving_mesh::three_d::{
     kinetic::{
         clock::{DyadicClock3, HeunInterval3, StageTime3},
         contact::{KineticPeriodicIndex3, PeriodicFaceWitness3, topology::FaceTopologyLimits3},
-        frozen_periodic_cloud3, frozen_translated_periodic_cloud3,
+        frozen_periodic_cloud3, frozen_translated_periodic_cloud3, sampled_periodic_cloud3,
     },
     operator_mesh::CellId,
 };
@@ -31,6 +31,8 @@ pub struct FrozenEventBranch3<'a> {
     cursor: usize,
     registers: Option<EventRegisters>,
     required: Option<&'a BTreeMap<u32, BTreeSet<FaceKey3>>>,
+    /// No contact is certified, so a seam crossing may be rounded.
+    sampled: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -326,13 +328,16 @@ impl PeriodicMhd3 {
     /// contacts. Both stages of an interval use exact cells, and the volume
     /// correction closes each cell when faces change in between. A face that
     /// lives inside one interval is not sampled, so this branch certifies no
-    /// contact exposure. Compare it with a certified branch before use.
+    /// contact exposure. Compare it with a certified branch before use. A site
+    /// that crosses the lower seam of a unit box is rounded once there.
     pub fn sampled_coarse_branch(
         &self,
         base: u8,
         clock: DyadicClock3,
     ) -> Result<FrozenEventBranch3<'_>> {
-        self.start_event_branch(clock, clock.coarse_branch(base, &[])?)
+        let mut branch = self.start_event_branch(clock, clock.coarse_branch(base, &[])?)?;
+        branch.sampled = true;
+        Ok(branch)
     }
 
     fn start_certified<'a>(
@@ -411,6 +416,7 @@ impl PeriodicMhd3 {
             cursor: 0,
             registers: None,
             required: None,
+            sampled: false,
         })
     }
 }
@@ -462,12 +468,12 @@ impl FrozenEventBranch3<'_> {
         let end = if let Some(parent) = shared {
             Arc::clone(&parent.trial.epoch)
         } else {
-            let sites = event_cloud(
-                self.base.geometry(),
-                &self.base.velocity,
-                interval.end.elapsed_arg,
-                self.base.epoch.translation,
-            )?;
+            let (from, velocity) = (self.base.geometry(), &self.base.velocity);
+            let elapsed = interval.end.elapsed_arg;
+            let sites = match self.base.epoch.translation {
+                None if self.sampled => sampled_periodic_cloud3(from, velocity, elapsed),
+                shift => event_cloud(from, velocity, elapsed, shift),
+            }?;
             Arc::new(Epoch::new_with_translation(
                 self.base.geometry().domain(),
                 &sites,

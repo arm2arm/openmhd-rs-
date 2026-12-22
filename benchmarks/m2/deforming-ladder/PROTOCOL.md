@@ -104,3 +104,15 @@ The new build uses the correction `MeshScaledResidualOnePass`. It reads the
 projection matrix once per solver iteration and groups the sums of the
 transpose differently, so results may differ from the first build by rounding. The
 equations, solver, tolerance, time steps and criteria are unchanged.
+
+**Second amendment to C2, 22 December 2026.** At 32³ both displaced `sampled`
+waves stopped after 52 of 64 macro intervals with `periodic cloud recenter`. A
+site drifted from just above the lower face of the box to just below it, where
+its wrapped position has no exact binary64 value. 8³ and 16³ sites never reach
+the face. At 64³ regular sites would reach it too. `sampled` now rounds that
+position once, by at most 2⁻⁵⁴. Every position accepted before is unchanged, and
+certified branches keep the exact rule. The matrix restarts from 8³ with this
+build, because C2 requires one executable. The stopped runs are kept. The
+equations, solver, tolerance, time steps and criteria are unchanged. Before any
+64³ run, `path` moves the 64³ meshes through a period and builds the cells of
+every stage.

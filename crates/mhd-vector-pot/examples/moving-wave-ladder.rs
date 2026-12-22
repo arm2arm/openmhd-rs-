@@ -9,16 +9,24 @@ use mhd_vector_pot::{
     operators3::independent_divergence,
 };
 use moving_mesh::three_d::{
-    Boundary3, Domain3, Generator3, Image3, ValidatedGeometry3, Vec3,
+    Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, ValidatedGeometry3, Vec3,
     fit::{FitOrder3, SampleKey3},
-    kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
-    operator_mesh::OperatorMesh3,
+    kinetic::{
+        clock::DyadicClock3, contact::topology::FaceTopologyLimits3, sampled_periodic_cloud3,
+    },
+    operator_mesh::{CellId, OperatorMesh3},
 };
 use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
 use std::f64::consts::TAU;
 use std::io::Write;
 use std::time::Instant;
 
+const DOMAIN: Domain3 = Domain3 {
+    anchor: [0.; 3],
+    width: [1.; 3],
+    boundary: Boundary3::Periodic,
+};
 const AMPLITUDE: f64 = 0.1;
 /// The registered velocity of the rigid C02 meshes.
 const RIGID_VELOCITY: Vec3 = [2., -1., 0.5];
@@ -51,6 +59,17 @@ struct Case {
     /// At most 8: values 3 through 7 use the coarse clock and 8 the registered one.
     level: u8,
     stop: usize,
+}
+
+impl Case {
+    /// End of one macro interval.
+    fn end(&self, index: usize, period: f64) -> f64 {
+        if index + 1 == self.macros {
+            period
+        } else {
+            period * (index + 1) as f64 / self.macros as f64
+        }
+    }
 }
 
 fn usage() -> Box<dyn std::error::Error + Send + Sync> {
@@ -173,26 +192,23 @@ fn sites(n: usize, jitter: bool) -> Vec<Generator3> {
         .collect()
 }
 
-fn start(case: &Case) -> Result<PeriodicMhd3> {
-    let domain = Domain3 {
-        anchor: [0.; 3],
-        width: [1.; 3],
-        boundary: Boundary3::Periodic,
-    };
-    let sites = sites(case.n, case.jitter);
-    let velocity = sites
-        .iter()
-        .map(|g| {
-            let w: Vec3 = std::array::from_fn(|k| {
-                if case.deforming {
-                    0.05 * cyclic_sine(g.position[(k + 1) % 3])
-                } else {
-                    0.
-                }
-            });
-            (g.id, w)
+fn velocities(case: &Case, sites: &[Generator3]) -> BTreeMap<CellId, Vec3> {
+    let speed = |g: &Generator3| {
+        std::array::from_fn(|k| {
+            if case.deforming {
+                0.05 * cyclic_sine(g.position[(k + 1) % 3])
+            } else {
+                0.
+            }
         })
-        .collect();
+    };
+    sites.iter().map(|g| (g.id, speed(g))).collect()
+}
+
+fn start(case: &Case) -> Result<PeriodicMhd3> {
+    let domain = DOMAIN;
+    let sites = sites(case.n, case.jitter);
+    let velocity = velocities(case, &sites);
     let initial = |g: &ValidatedGeometry3, owner| {
         let sample = case.wave.sample_boosted(g, owner, 0., case.boost)?;
         Ok((sample.state, sample.mean_field))
@@ -347,11 +363,7 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
     let before = totals(&sim);
     for index in first..case.stop {
         let mut checks = Checks::default();
-        let end = if index + 1 == case.macros {
-            period
-        } else {
-            period * (index + 1) as f64 / case.macros as f64
-        };
+        let end = case.end(index, period);
         let clock = Instant::now();
         let mut planning = 0.;
         let mut intervals = 0;
@@ -495,8 +507,59 @@ fn plan([n, mesh, macros, threads]: [&str; 4]) -> Result<()> {
     })?
 }
 
+/// Move the deforming mesh through a period without a fluid step. Build the
+/// exact cells of every stage, so that a mesh failure shows before a long run.
+fn path([n, mesh, macros, level, threads]: [&str; 5]) -> Result<()> {
+    let args = [
+        "standing", n, mesh, "sampled", "averages", macros, level, macros, threads, "-",
+    ];
+    let case = parse(&args.map(str::to_owned))?;
+    let build = |sites: &[Generator3]| -> Result<ValidatedGeometry3> {
+        if let Some(product) = HalfSpaceOracle3::try_supported_product(DOMAIN, sites)? {
+            return Ok(product.geometry().clone());
+        }
+        Ok(HalfSpaceOracle3::build_indexed_periodic(DOMAIN, sites)?)
+    };
+    moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
+        let sites = sites(case.n, case.jitter);
+        let speed = velocities(&case, &sites);
+        let mut mesh = build(&sites)?;
+        let period = ObliqueWave3::end_time();
+        let (mut time, mut worst) = (0., 0_f64);
+        for index in 0..case.macros {
+            let end = case.end(index, period);
+            let macro_clock = DyadicClock3::new(time, end - time, 1.)?;
+            let mut next = None;
+            for &knot in &macro_clock.coarse_branch(case.level, &[])?[1..] {
+                let elapsed = macro_clock.stage(knot)?.elapsed_arg;
+                let stage = build(&sampled_periodic_cloud3(&mesh, &speed, elapsed)?)?;
+                let volume: f64 = stage.cells().iter().map(|c| c.volume).sum();
+                worst = worst.max((volume - 1.).abs());
+                next = Some(stage);
+            }
+            mesh = next.ok_or("empty macro interval")?;
+            time = end;
+            let wrapped = mesh.cells().iter();
+            let wrapped = wrapped.filter(|c| c.generator.winding != Image3::ZERO);
+            println!(
+                "PATH {} {time:.10e} {} {} {worst:.3e}",
+                index + 1,
+                mesh.faces().len(),
+                wrapped.count()
+            );
+        }
+        println!("END {}", case.macros);
+        Ok(())
+    })?
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [mode, n, mesh, macros, level, threads] = args.as_slice() {
+        if mode == "path" {
+            return path([n, mesh, macros, level, threads]);
+        }
+    }
     if let [mode, n, mesh, macros, threads] = args.as_slice() {
         if mode == "plan" {
             return plan([n, mesh, macros, threads]);

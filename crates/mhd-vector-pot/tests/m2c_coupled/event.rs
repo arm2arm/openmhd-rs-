@@ -850,3 +850,79 @@ fn one_pass_projection_agrees_with_two_passes_on_deforming_cells_and_restarts() 
     );
     assert_eq!(restored.checkpoint_bytes(b"one pass").unwrap(), saved);
 }
+
+/// A site drifts from slightly above the lower seam to slightly below it. Its
+/// exact position has no binary64 value there, so only the sampled branch
+/// continues. The same wave moved by half a box crosses nothing.
+#[test]
+fn sampled_intervals_cross_the_lower_seam_like_the_displaced_wave() {
+    let mut s = sites();
+    for (i, g) in s.iter_mut().enumerate() {
+        for (k, x) in g.position.iter_mut().enumerate() {
+            *x += 0.015 * (((5 * i + 3 * k) % 7) as f64 - 3.) / 3.;
+        }
+        g.position[0] -= 0.108;
+    }
+    let mut velocity = flow(&s);
+    for w in velocity.values_mut() {
+        *w = [0.1 * w[1] - 0.5, 0.1 * w[2], 0.1 * w[0]];
+    }
+    let clock = |k| DyadicClock3::new(k as f64 / 16., 1. / 16., 1.).unwrap();
+    let wave = |x: f64| 0.05 * (std::f64::consts::TAU * x).sin();
+    let start = |shift: f64| {
+        let mut moved = s.clone();
+        for g in &mut moved {
+            g.position[0] += shift;
+            if g.position[0] >= 1. {
+                g.position[0] -= 1.;
+            }
+        }
+        let initial = |c: &CellGeometry3| {
+            let mut state = init(c)?;
+            let x = c.generator.position;
+            state.potential = [wave(x[1]), wave(x[2]), wave(x[0] - shift)].map(|a| a * c.volume);
+            Ok(state)
+        };
+        PeriodicMhd3::new(domain(), &moved, velocity.clone(), model(), initial).unwrap()
+    };
+    let run = |mut sim: PeriodicMhd3| {
+        for k in 0..2 {
+            let mut branch = sim.sampled_coarse_branch(4, clock(k)).unwrap();
+            while let Some(step) = branch.advance().unwrap() {
+                for stage in [&step.report.predictor, &step.report.corrector] {
+                    assert!(stage.max_gcl_residual <= 1e-12);
+                }
+            }
+            let end = branch.finish().unwrap();
+            let saved = end.checkpoint_bytes(b"seam").unwrap();
+            sim = PeriodicMhd3::from_checkpoint(&saved).unwrap().0;
+            assert_eq!(sim.checkpoint_bytes(b"seam").unwrap(), saved);
+        }
+        sim
+    };
+    let base = start(0.);
+    let mut strict = base.event_branch(clock(0), 8, &[]).unwrap();
+    let stopped = loop {
+        match strict.advance() {
+            Ok(Some(_)) => (),
+            Ok(None) => panic!("no site crossed the seam"),
+            Err(e) => break e.to_string(),
+        }
+    };
+    assert!(stopped.contains("periodic cloud recenter"), "{stopped}");
+    let crossed = run(base);
+    let control = run(start(0.5));
+    let winding = |sim: &PeriodicMhd3| -> usize {
+        let cells = sim.geometry().cells().iter();
+        cells.filter(|c| c.generator.winding.0[0] == -1).count()
+    };
+    assert!(winding(&crossed) >= 5);
+    assert_eq!(winding(&control), 0);
+    for (p, q) in crossed.primitives().iter().zip(control.primitives()) {
+        assert!((p.density - q.density).abs() < 1e-9 && (p.pressure - q.pressure).abs() < 1e-9);
+        for k in 0..3 {
+            assert!((p.velocity[k] - q.velocity[k]).abs() < 1e-9);
+            assert!((p.magnetic[k] - q.magnetic[k]).abs() < 1e-9);
+        }
+    }
+}
