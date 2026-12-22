@@ -4,7 +4,7 @@ use mhd_vector_pot::{
     benchmarks::oblique3::ObliqueWave3,
     moving3::{
         CoupledMethods3, FaceReconstruction3, InductionCorrection3, MagneticReconstruction3,
-        PeriodicMhd3, Result, StepReport3, event::CertifiedEventLimits3,
+        Model3, PeriodicMhd3, Result, StepReport3, event::CertifiedEventLimits3,
     },
     operators3::independent_divergence,
 };
@@ -23,6 +23,9 @@ use std::collections::BTreeMap;
 use std::f64::consts::TAU;
 use std::io::Write;
 use std::time::Instant;
+
+#[path = "moving_wave_ladder/gauge.rs"]
+mod gauge;
 
 const DOMAIN: Domain3 = Domain3 {
     anchor: [0.; 3],
@@ -55,6 +58,8 @@ struct Case {
     /// Joint velocity of the fluid and the mesh relative to the original
     /// frame. Rigid motion is evolved in the rest frame of the mesh.
     boost: Vec3,
+    /// Size of ∇χ added to the initial potential. Zero outside the gauge check.
+    gradient: f64,
     methods: CoupledMethods3,
     /// Macro intervals per wave period. Each one has its own certified plan.
     macros: usize,
@@ -119,6 +124,7 @@ fn parse(args: &[String]) -> Result<Case> {
         } else {
             [0.; 3]
         },
+        gradient: 0.,
         methods: CoupledMethods3 {
             magnetic: MagneticReconstruction3::PeriodicMetricCompact,
             face: match profile.as_str() {
@@ -207,18 +213,32 @@ fn velocities(case: &Case, sites: &[Generator3]) -> BTreeMap<CellId, Vec3> {
     sites.iter().map(|g| (g.id, speed(g))).collect()
 }
 
+/// The model in the frame of the evolution.
+fn boosted_model(case: &Case) -> Result<Model3> {
+    let mut model = case.wave.model()?;
+    for (reference, b) in model.reference_velocity.iter_mut().zip(case.boost) {
+        *reference += b;
+    }
+    Ok(model)
+}
+
 fn start(case: &Case) -> Result<PeriodicMhd3> {
     let domain = DOMAIN;
     let sites = sites(case.n, case.jitter);
     let velocity = velocities(case, &sites);
     let initial = |g: &ValidatedGeometry3, owner| {
-        let sample = case.wave.sample_boosted(g, owner, 0., case.boost)?;
+        let mut sample = case.wave.sample_boosted(g, owner, 0., case.boost)?;
+        if case.gradient != 0. {
+            let c = g.cell(owner)?;
+            let centroid = std::array::from_fn(|k| c.generator.position[k] + c.centroid_offset[k]);
+            let extra = gauge::pure_gradient(centroid);
+            for (a, x) in sample.state.potential.iter_mut().zip(extra) {
+                *a += case.gradient * x;
+            }
+        }
         Ok((sample.state, sample.mean_field))
     };
-    let mut model = case.wave.model()?;
-    for (reference, b) in model.reference_velocity.iter_mut().zip(case.boost) {
-        *reference += b;
-    }
+    let model = boosted_model(case)?;
     if case.methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters {
         // The resolved limiters are defined on the split translated path.
         return PeriodicMhd3::from_projected_integrals_with_split_methods(
@@ -312,13 +332,18 @@ struct Checks {
     iterations: usize,
     density: Option<f64>,
     pressure: Option<f64>,
+    /// Largest component drift of the volume mean of B from its target.
+    mean: f64,
 }
 
 impl Checks {
-    fn add(&mut self, report: &StepReport3) -> Result<()> {
+    fn add(&mut self, report: &StepReport3, model: &Model3) -> Result<()> {
         for stage in [&report.predictor, &report.corrector] {
             self.gcl = self.gcl.max(stage.max_gcl_residual);
             self.solve = self.solve.max(stage.solve.true_residual);
+            for (b, target) in stage.mean_field.iter().zip(model.mean_field) {
+                self.mean = self.mean.max((b - target).abs() / model.field_scale);
+            }
             self.iterations += stage.solve.iterations;
             let least = |old: Option<f64>, x: f64| Some(old.map_or(x, |y| y.min(x)));
             self.density = least(self.density, stage.min_density);
@@ -344,7 +369,13 @@ fn totals(sim: &PeriodicMhd3) -> [f64; 5] {
     })
 }
 
-fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> Result<()> {
+fn execute(
+    case: &Case,
+    identity: &[u8],
+    output: &str,
+    parent: Option<&str>,
+    trace: Option<&str>,
+) -> Result<()> {
     let clock = Instant::now();
     let (mut sim, first) = if let Some(path) = parent {
         let (sim, metadata) = PeriodicMhd3::from_checkpoint(&std::fs::read(path)?)?;
@@ -362,7 +393,14 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
         observe(&sim, case, 0)?;
     }
     let period = ObliqueWave3::end_time();
+    let model = boosted_model(case)?;
     let before = totals(&sim);
+    let mut trace = trace
+        .map(|path| -> Result<_> {
+            let file = std::io::BufWriter::new(std::fs::File::create(path)?);
+            gauge::Trace::new(file, &sim, case)
+        })
+        .transpose()?;
     for index in first..case.stop {
         let mut checks = Checks::default();
         let end = case.end(index, period);
@@ -384,8 +422,21 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
                 Some(plan) if case.level == 8 => sim.certified_event_branch(8, plan)?,
                 Some(plan) => sim.certified_coarse_branch(case.level, plan)?,
             };
-            while let Some(step) = branch.advance()? {
-                checks.add(&step.report)?;
+            for k in 0.. {
+                let opening = match (&trace, branch.knots().get(k..k + 2)) {
+                    (Some(trace), Some(&[from, to])) => {
+                        let dt = macro_clock.interval(from, to)?.step_arg;
+                        Some((dt, trace.open(branch.state(), dt)?))
+                    }
+                    _ => None,
+                };
+                let Some(step) = branch.advance()? else {
+                    break;
+                };
+                if let (Some(trace), Some((dt, opening))) = (&mut trace, opening) {
+                    trace.close(opening, &branch, dt, &step.predictor)?;
+                }
+                checks.add(&step.report, &model)?;
                 intervals += 1;
             }
             sim = branch.finish()?;
@@ -398,7 +449,7 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
                 } else {
                     origin + (end - origin) * k as f64 / steps as f64
                 };
-                checks.add(&sim.step(target - sim.time())?)?;
+                checks.add(&sim.step(target - sim.time())?, &model)?;
                 intervals += 1;
             }
         }
@@ -423,6 +474,7 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
             .map(|((a, b), s)| ((a - b) / s).abs())
             .fold(0., f64::max);
         println!("BUDGET {} {drift:.3e}", index + 1);
+        println!("MEAN {} {:.3e}", index + 1, checks.mean);
         if drift > 1e-10 {
             return Err("gas budget check failed".into());
         }
@@ -432,6 +484,9 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
         std::fs::write(&temporary, sim.checkpoint_bytes(&metadata)?)?;
         std::fs::rename(&temporary, output)?;
         std::io::stdout().flush()?;
+    }
+    if let Some(trace) = trace {
+        trace.finish()?;
     }
     println!("END {}", case.stop);
     Ok(())
@@ -567,6 +622,9 @@ fn path([n, mesh, macros, level, threads]: [&str; 5]) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.first().is_some_and(|mode| mode == "gauge") {
+        return gauge::run(&args[1..]);
+    }
     if let [mode, n, mesh, macros, level, threads] = args.as_slice() {
         if mode == "path" {
             return path([n, mesh, macros, level, threads]);
@@ -581,6 +639,9 @@ fn main() -> Result<()> {
         if mode == "compare" {
             return compare([a, b]);
         }
+        if mode == "gap" {
+            return gauge::gap([a, b]);
+        }
     }
     let (own, parent) = match args.len() {
         10 => (&args[..], None),
@@ -592,7 +653,7 @@ fn main() -> Result<()> {
     let identity = own[..7].join(" ").into_bytes();
     println!("LADDER {}", own[..9].join(" "));
     moving_mesh::parallel::with_threads(own[8].parse()?, || {
-        execute(&case, &identity, &own[9], parent)
+        execute(&case, &identity, &own[9], parent, None)
     })?
 }
 
