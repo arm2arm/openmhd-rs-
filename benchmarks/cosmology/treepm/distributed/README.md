@@ -19,7 +19,7 @@ The older `treepm-mpi` and `cosmology-box-mpi` programs are unchanged.
 | B. Same bits on 1–8 ranks and 1–4 workers | passed on in-process ranks |
 | C. Same block and shared trajectory as the serial solver | passed on in-process ranks |
 | D. Real MPI at 64³ and 128³ | passed on two clusters: every layout gives the same file |
-| E. 256³ step | same file on four layouts; load balance needs work |
+| E. 256³ step | same file on four layouts; balance improved, 14 s of 75 s still waiting |
 
 "Same file" holds within one cluster. Between the two machine types the
 positions agree exactly. About 1.1% of the momenta differ, by at most
@@ -79,6 +79,36 @@ many threads per rank. The step fell from 7.41 to 4.27 s for 1×48 and from
 At 96 ranks the busiest rank has 1.33 times the mean interaction cost, and
 an average rank waits for 31 s of the 82 s. Dense cells of up to 2048
 particles are too coarse to share evenly.
+
+### Load balance at 256³
+
+The first layout charged each cell its counted pairs. The counts agreed
+between ranks to 1%, but measured walk times differed by about 25%, because
+processors and memory do not run at one speed. Ranks now scale the count by
+their own measured pace, limited to 0.5–2 and used only when a mean walk takes
+longer than 50 ms. Positions and momenta do not depend on this choice. Three
+steps on 96 ranks and 2 nodes, same final file for both:
+
+| Step | Counted pairs | Measured pace | Gain |
+| ---: | ---: | ---: | ---: |
+| 1 | 82.0 s | 79.6 s | 1.03× |
+| 2 | 83.2 s | 75.6 s | 1.10× |
+| 3 | 84.4 s | 75.5 s | 1.12× |
+
+The first step has no earlier measurement, so its difference is noise.
+In steps 2 and 3 the mean wait fell from about 22 s to 14 s per step.
+
+Smaller cells were tried first and did not help. They import fewer particles
+but build more trees. One step on the same 96 ranks:
+
+| Particles per cell, at most | Cells | Largest import | Step |
+| ---: | ---: | ---: | ---: |
+| 2048 | 31,620 | 753,945 | 73.3 s |
+| 512 | 120,394 | 464,006 | 75.5 s |
+| 128 | 482,014 | 312,837 | 86.6 s |
+
+The limit stays at 2048. The cell size changes the trees, so the three final
+files differ within the opening error.
 
 ## Cost on one process
 
