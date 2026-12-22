@@ -563,7 +563,7 @@ impl HalfSpaceOracle3 {
         let mut assembly = assembly::PeriodicAssembly::default();
         // Give each worker several independent owners before the ordered
         // assembly barrier. Clipping budgets vary substantially by owner.
-        let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap();
+        let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(16)).unwrap();
         crate::parallel::visit_ordered(
             cloud.sites.len(),
             batch,

@@ -5,7 +5,10 @@ use moving_mesh::three_d::{
     SupportedGeometry3, Tensor3, ValidatedGeometry3, Vec3, fit::FitError3,
     operator_mesh::MetricRadius3,
 };
-use std::{collections::BTreeMap, sync::Arc};
+use std::{collections::BTreeMap, num::NonZeroUsize, sync::Arc};
+
+/// Faces whose weights and rates are stored at one time.
+const FACE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
 
 pub(super) fn basis_rate(d: Vec3, v: Vec3, c: &Tensor3) -> [f64; 10] {
     let [x, y, z] = d;
@@ -282,9 +285,6 @@ impl MovingSharedFaceCurl3 {
                 })
                 .collect::<Result<Vec<_>, _>>()?
         };
-        let batch =
-            std::num::NonZeroUsize::new(moving_mesh::parallel::team_size().saturating_mul(4))
-                .unwrap();
         // A sample's displacement, velocity, polynomial and weight rates
         // are independent of the evaluation face. Bound their lifetime to
         // a contiguous group of local moments and preserve accumulation order.
@@ -338,10 +338,10 @@ impl MovingSharedFaceCurl3 {
             work[2] += ids.len();
             work[4] += live;
             work[5] = work[5].max(live);
-            moving_mesh::parallel::visit_ordered(
+            moving_mesh::parallel::accumulate_ordered(
+                &mut rows,
                 len,
-                batch,
-                std::num::NonZeroUsize::MIN,
+                FACE_BATCH,
                 |k| {
                     let j = ordinal(k);
                     let ends = mesh.endpoints_at(j);
@@ -390,26 +390,30 @@ impl MovingSharedFaceCurl3 {
                     Ok::<_, FitError3>(Some((weights, wdot, rate.area_vector_rate)))
                 },
                 |k, computed| {
-                    let j = ordinal(k);
-                    let Some((weights, wdot, area_vector_rate)) = computed? else {
+                    let ends = mesh.endpoints_at(ordinal(k));
+                    [Some(ends.left), ends.right]
+                        .map(|end| computed.as_ref().and(end).and_then(|i| slot(targets, i)))
+                },
+                |k, computed, local, row| {
+                    let Some((weights, wdot, area_vector_rate)) = computed else {
                         return Ok(());
                     };
-                    let f = &mesh.face_at(j);
-                    let l = f.left;
+                    let f = &mesh.face_at(ordinal(k));
                     let r = f.right.expect("validated periodic face");
-                    let ends = [(l, slot(targets, l), 1.), (r, slot(targets, r), -1.)];
-                    for (&owner, w) in &weights {
+                    let (target, sign) = if slot(targets, f.left) == Some(local) {
+                        (f.left, 1.)
+                    } else {
+                        (r, -1.)
+                    };
+                    let vol = mesh.cell_at(target).volume;
+                    let dilation = cell(target)?.volume_rate / vol;
+                    for (&owner, w) in weights {
                         let dw = wdot.get(&owner).copied().unwrap_or(0.);
-                        for (target, local, sign) in ends {
-                            let Some(local) = local else { continue };
-                            let vol = mesh.cell_at(target).volume;
-                            let dilation = cell(target)?.volume_rate / vol;
-                            let row = rows[local].entry(owner).or_default();
-                            for (k, b) in row.iter_mut().enumerate() {
-                                *b += sign / vol
-                                    * (area_vector_rate[k] * w
-                                        + f.area * f.normal[k] * (dw - dilation * w));
-                            }
+                        let sum = row.entry(owner).or_default();
+                        for (k, b) in sum.iter_mut().enumerate() {
+                            *b += sign / vol
+                                * (area_vector_rate[k] * w
+                                    + f.area * f.normal[k] * (dw - dilation * w));
                         }
                     }
                     Ok::<(), FitError3>(())

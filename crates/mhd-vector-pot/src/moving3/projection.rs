@@ -32,7 +32,7 @@ pub(super) struct ScreenedCurl {
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
-const FACE_BATCH: NonZeroUsize = NonZeroUsize::new(1024).unwrap();
+const FACE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
 const SOLVE_TOLERANCE: f64 = 1e-11;
 
 fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
@@ -135,10 +135,10 @@ impl ScreenedCurl {
         let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
         // Evaluate each shared-face row once. Accumulate its two oriented
         // contributions in face order, including across batch boundaries.
-        parallel::visit_ordered(
+        parallel::accumulate_ordered(
+            &mut cell_rows,
             op.moment_count(),
             FACE_BATCH,
-            NonZeroUsize::MIN,
             |slot| -> Result<_> {
                 let j = op.moment_face(slot);
                 let f = mesh.endpoints_at(j);
@@ -156,24 +156,27 @@ impl ScreenedCurl {
                 }
                 Ok(Some((right, op.face_weights(j)?)))
             },
-            |slot, computed| -> Result<()> {
-                let j = op.moment_face(slot);
-                let Some((right, weights)) = computed? else {
+            |slot, computed| {
+                let left = mesh.endpoints_at(op.moment_face(slot)).left;
+                let right = computed.as_ref().map(|(right, _)| *right);
+                [right.and(Some(left)), right]
+            },
+            |slot, computed, i, row| -> Result<()> {
+                let Some((_, weights)) = computed else {
                     return Ok(());
                 };
-                let f = &mesh.face_at(j);
-                for (i, oriented_area) in [(f.left, f.area), (right, -f.area)] {
-                    for (&source, &weight) in &weights {
-                        if mask
-                            .as_ref()
-                            .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
-                        {
-                            continue;
-                        }
-                        let g = cell_rows[i].entry(source).or_default();
-                        for (x, n) in g.iter_mut().zip(f.normal) {
-                            *x += oriented_area * n * weight;
-                        }
+                let f = &mesh.face_at(op.moment_face(slot));
+                let oriented_area = if i == f.left { f.area } else { -f.area };
+                for (&source, &weight) in weights {
+                    if mask
+                        .as_ref()
+                        .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
+                    {
+                        continue;
+                    }
+                    let g = row.entry(source).or_default();
+                    for (x, n) in g.iter_mut().zip(f.normal) {
+                        *x += oriented_area * n * weight;
                     }
                 }
                 Ok(())
@@ -227,27 +230,37 @@ impl ScreenedCurl {
         method: InductionCorrection3,
         keep: Option<&[bool]>,
     ) -> Result<Self> {
-        let mut diagonal = vec![[0.; 3]; volumes.len()];
+        let kept = |j: usize| keep.is_none_or(|mask| mask[j]);
+        let mut rows: Vec<Vec<_>> = parallel::map_indexed(cell_rows.len(), CELL_GRAIN, |i| {
+            let v = volumes[i];
+            let row = cell_rows[i].iter();
+            row.map(|(&j, w)| (j, w.map(|x| x / v))).collect()
+        });
+        parallel::discard(cell_rows);
         let mut incoming = vec![0; volumes.len()];
-        let mut rows: Vec<Vec<_>> = cell_rows
-            .into_iter()
-            .zip(&volumes)
-            .map(|(row, &v)| {
-                row.into_iter()
-                    .map(|(j, w)| {
-                        let g = w.map(|x| x / v);
-                        if keep.is_some_and(|mask| !mask[j]) {
-                            return (j, g);
-                        }
-                        incoming[j] += 1;
-                        for (k, d) in diagonal[j].iter_mut().enumerate() {
-                            *d += v * (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2));
-                        }
-                        (j, g)
-                    })
-                    .collect()
+        for &(j, _) in rows.iter().flatten() {
+            incoming[j] += usize::from(kept(j));
+        }
+        let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
+        for (i, row) in rows.iter_mut().enumerate() {
+            for &(j, gradient) in row.iter() {
+                if kept(j) {
+                    transpose[j].push((i, gradient));
+                }
+            }
+            if !kept(i) {
+                *row = Vec::new();
+            }
+        }
+        // Columns list their rows in ascending order, the order of the sum.
+        let diagonal = parallel::map_indexed(volumes.len(), CELL_GRAIN, |j| {
+            transpose[j].iter().fold([0.; 3], |mut sum, (i, g)| {
+                for (k, d) in sum.iter_mut().enumerate() {
+                    *d += volumes[*i] * (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2));
+                }
+                sum
             })
-            .collect();
+        });
         let peak = diagonal.iter().flatten().copied().fold(0., f64::max);
         if diagonal
             .iter()
@@ -282,17 +295,6 @@ impl ScreenedCurl {
         } else {
             None
         };
-        let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
-        for (i, row) in rows.iter_mut().enumerate() {
-            for &(j, gradient) in row.iter() {
-                if keep.is_none_or(|mask| mask[j]) {
-                    transpose[j].push((i, gradient));
-                }
-            }
-            if keep.is_some_and(|mask| !mask[i]) {
-                *row = Vec::new();
-            }
-        }
         Ok(Self {
             restricted: None,
             pending: None,
