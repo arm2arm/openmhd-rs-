@@ -139,6 +139,22 @@ impl ParticleMesh {
         Ok(mesh)
     }
 
+    /// Truncate the short force at a chosen number of Gaussian widths r_s
+    /// instead of the default 8. The pair count grows with the cube of it.
+    /// The screened force omitted at 6 widths is 4.4e-4 of the point force.
+    pub fn with_short_cutoff(mut self, widths: f64) -> Result<Self, Error> {
+        if !(4.0..=8.0).contains(&widths) {
+            return Err(Error::Invalid(
+                "short cutoff outside 4 to 8 Gaussian widths",
+            ));
+        }
+        self.split
+            .as_mut()
+            .ok_or(Error::Invalid("short cutoff requires a Gaussian split"))?
+            .truncate(widths);
+        Ok(self)
+    }
+
     /// Select a mutual octree for just the local part of a 3D Gaussian split.
     /// Theta is the sum of bounding radii divided by center separation at
     /// opening. Zero opens every pair. The direct bucket solver is the default.
@@ -242,6 +258,10 @@ impl ParticleMesh {
 
     pub fn cells_per_axis(&self) -> usize {
         self.side
+    }
+
+    pub(crate) fn short_kernel(&self) -> Option<crate::split::ShortRangeKernel> {
+        self.split.as_ref().map(|split| split.kernel)
     }
 
     pub(crate) fn comoving_softening(&self) -> Option<f64> {
@@ -404,7 +424,7 @@ impl ParticleMesh {
             .transpose()
     }
 
-    pub(super) fn combine_tree(short: &[Vec3], long: &[Vec3]) -> Result<Vec<Vec3>, Error> {
+    pub(crate) fn combine_tree(short: &[Vec3], long: &[Vec3]) -> Result<Vec<Vec3>, Error> {
         if short.len() != long.len() {
             return Err(Error::Invalid("inconsistent TreePM force lengths"));
         }

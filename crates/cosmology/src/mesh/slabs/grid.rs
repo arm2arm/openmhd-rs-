@@ -41,6 +41,23 @@ fn transform_planes(grid: &mut [Complex64], fft: &dyn Fft<f64>, lines: Lines) {
     }
 }
 
+/// Independent planes. The work on one plane does not depend on the team.
+fn each_plane(
+    grid: &mut [Complex64],
+    area: usize,
+    work: impl Fn(usize, &mut [Complex64]) + Sync + Send,
+) {
+    if mhd_parallel::team_size() > 1 {
+        grid.par_chunks_exact_mut(area)
+            .enumerate()
+            .for_each(|(i, plane)| work(i, plane));
+    } else {
+        for (i, plane) in grid.chunks_exact_mut(area).enumerate() {
+            work(i, plane);
+        }
+    }
+}
+
 fn finite(grid: &[Complex64]) -> Result<()> {
     if grid.iter().any(|a| !a.re.is_finite() || !a.im.is_finite()) {
         return Err("nonfinite distributed PM field".into());
@@ -91,14 +108,15 @@ fn apply_weights(cut: &Cut, grid: &mut [Complex64], transfer: &interlace::Transf
         grid[0] = Complex64::default();
     }
     if let Some(filter) = transfer.filter {
-        for (i, &y) in cut.local().iter().enumerate() {
+        each_plane(grid, n * n, |i, plane| {
+            let y = cut.local()[i];
             for z in 0..n {
                 let w = filter[y] * filter[z];
                 for x in 0..n {
-                    grid[(i * n + z) * n + x] *= w * filter[x];
+                    plane[z * n + x] *= w * filter[x];
                 }
             }
-        }
+        });
     }
 }
 
@@ -189,7 +207,8 @@ impl ParticleMesh {
             joined(
                 l,
                 l.with_local_team(|| {
-                    for (i, &y) in middle.local().iter().enumerate() {
+                    each_plane(&mut work, n * n, |i, plane| {
+                        let y = middle.local()[i];
                         for z in 0..n {
                             for x in 0..n {
                                 let j = (i * n + z) * n + x;
@@ -198,10 +217,10 @@ impl ParticleMesh {
                                     value *=
                                         1. + Complex64::new(0., 1.) * pair.shift.factor([x, y, z]);
                                 }
-                                work[j] = value;
+                                plane[z * n + x] = value;
                             }
                         }
-                    }
+                    });
                     transform_planes(&mut work, self.inverse.as_ref(), Lines::Inner);
                 }),
             )?;

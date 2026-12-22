@@ -2979,3 +2979,39 @@ Question 1 asked to push, open and merge the M2 curl guard and M3 owner-demand b
 **23:04:00 · Claude Code (user, in this session, approximate UTC)**
 
 > what is the current status is the bug with TreePM fixed? or M3 done? or M2?
+
+**23:09:00 · Claude Code (user, in this session, approximate UTC)**
+
+> the parallel treePM algorithm looks like not implemented in parallel manner, what about peano hylbert curves loadbalancing and bhtree or kdtree for short ranges forces? I think we discussed long time ago to  implement it, and there where amyn imßlementations trials, go head and fix M3 we want to carry large scale cosmological simulations soon.
+
+**23:33:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the progress of development?
+
+## 2026-12-22
+
+**00:16:00 · Claude Code (user, in this session, approximate UTC)**
+
+> as usual cluster you can access over [private endpoints redacted]
+
+**00:20:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what about using nnewl2 cluster?
+
+**00:21:00 · Claude Code (user, in this session, approximate UTC)**
+
+> no , u can use both
+
+**00:46:00 · Claude Code (user, in this session, approximate UTC)**
+
+> consider to speedup development,  improve  dev steps,  show also speedup of new  developments
+
+**00:50:00 · Claude Code (user, in this session, approximate UTC)**
+
+> follow all milestones  m2-m5, go one by one and solve them
+
+**06:33:00 · Claude Code (owner answer to two questions, approximate UTC)**
+
+> 2
+
+Question 1 asked for approval of the 64³ M2 runs. Question 2 asked to push and merge the divergence, coarse event clock, distributed TreePM and faster-check branches through pull requests. The answer was taken as yes to question 2 only.
