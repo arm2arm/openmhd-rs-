@@ -650,7 +650,6 @@ impl PeriodicSitePatch3 {
             width: grid.width,
             length: domain.width.into_iter().fold(0.0, f64::max),
             bins,
-            last_left_owner: None,
         })
     }
 }
