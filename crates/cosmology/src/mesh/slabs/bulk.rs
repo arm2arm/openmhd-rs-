@@ -2,7 +2,10 @@
 //! sums its own patch before the exchange, and a needed field node is sent to
 //! a rank once. The caller's groups and their order must not depend on the
 //! rank count: then the deposited sums do not either.
-use super::{exchange::Route, *};
+use super::{
+    exchange::{Route, blocks},
+    *,
+};
 
 const RUN: usize = 1 << 20;
 
@@ -168,26 +171,44 @@ impl ParticleMesh {
         )?;
         joined(
             l,
-            (|| {
-                for packet in packets {
-                    let mut row = words(&packet);
-                    while let Some(head) = row.next() {
-                        let (first, count) = (head as usize / RUN, head as usize % RUN);
-                        let target = mass
-                            .get_mut(first..first + count)
-                            .ok_or("nonlocal PM contribution")?;
-                        for m in target {
-                            m.re += f64::from_bits(row.next().ok_or("short PM deposit")?);
-                            if !m.re.is_finite() {
-                                return Err("nonfinite deposited PM mass".into());
-                            }
+            (move || {
+                // Order the runs of each plane by rank, then add the planes
+                // independently. This keeps the order of every node sum.
+                let area = n * n;
+                let mut runs = vec![Vec::new(); cut.local().len()];
+                for (r, packet) in packets.iter().enumerate() {
+                    let mut at = 0;
+                    while at < packet.len() {
+                        let head = packet.get(at..at + 8).and_then(|w| words(w).next());
+                        let head = head.ok_or("short PM deposit")? as usize;
+                        let (first, count) = (head / RUN, head % RUN);
+                        at += 8;
+                        if at + 8 * count > packet.len() || first % area + count > area {
+                            return Err("short PM deposit".into());
                         }
+                        runs.get_mut(first / area)
+                            .ok_or("nonlocal PM contribution")?
+                            .push((r, at, first % area, count));
+                        at += 8 * count;
                     }
                 }
-                Ok(())
+                mass = l.with_local_team(|| {
+                    blocks(&mut mass, area, |z, plane| {
+                        for &(r, at, first, count) in &runs[z] {
+                            let values = words(&packets[r][at..at + 8 * count]);
+                            for (m, x) in plane[first..first + count].iter_mut().zip(values) {
+                                m.re += f64::from_bits(x);
+                            }
+                        }
+                    });
+                    mass
+                })?;
+                if mass.iter().any(|m| !m.re.is_finite()) {
+                    return Err("nonfinite deposited PM mass".into());
+                }
+                Ok(mass)
             })(),
-        )?;
-        Ok(mass)
+        )
     }
 
     fn gather_nodes<L: Reductions, const N: usize>(
@@ -263,21 +284,37 @@ impl ParticleMesh {
         let reply = joined(
             l,
             (|| {
-                let mut reply = vec![Vec::new(); requests.len()];
-                for (packet, writer) in requests.iter().zip(&mut reply) {
-                    for head in words(packet) {
-                        let (first, count) = (head as usize / RUN, head as usize % RUN);
-                        if first + count > cut.len() {
-                            return Err("invalid PM field request".into());
-                        }
-                        for j in first..first + count {
-                            for axis in grid {
-                                put(writer, axis[j].re.to_bits());
-                            }
-                        }
-                    }
+                let run = |head: u64| (head as usize / RUN, head as usize % RUN);
+                if requests
+                    .iter()
+                    .any(|p| words(p).map(run).any(|(first, m)| first + m > cut.len()))
+                {
+                    return Err("invalid PM field request".into());
                 }
-                Ok(reply)
+                l.with_local_team(|| {
+                    requests
+                        .iter()
+                        .map(|packet| {
+                            let parts: Vec<_> = packet.chunks(8 * 1024).collect();
+                            mhd_parallel::map_indexed(
+                                parts.len(),
+                                std::num::NonZeroUsize::MIN,
+                                |i| {
+                                    let mut out = Vec::new();
+                                    for (first, m) in words(parts[i]).map(run) {
+                                        for j in first..first + m {
+                                            for axis in grid {
+                                                put(&mut out, axis[j].re.to_bits());
+                                            }
+                                        }
+                                    }
+                                    out
+                                },
+                            )
+                            .concat()
+                        })
+                        .collect::<Vec<_>>()
+                })
             })(),
         )?;
         drop(requests);
@@ -290,13 +327,20 @@ impl ParticleMesh {
                 .then_some(())
                 .ok_or_else(|| "missing PM field nodes".into()),
         )?;
-        let mut field = Vec::with_capacity(marks.count);
-        for packet in packets {
-            field.extend(packet.chunks_exact(24).map(|row| {
-                let mut w = words(row).map(f64::from_bits);
-                std::array::from_fn::<f64, 3, _>(|_| w.next().unwrap_or(f64::NAN))
-            }));
-        }
+        let field = l.with_local_team(|| {
+            packets
+                .iter()
+                .flat_map(|packet| {
+                    mhd_parallel::map(packet.len() / 24, |i| {
+                        let row = &packet[24 * i..24 * i + 24];
+                        std::array::from_fn::<f64, 3, _>(|k| {
+                            f64::from_le_bytes(std::array::from_fn(|m| row[8 * k + m]))
+                        })
+                    })
+                })
+                .collect::<Vec<_>>()
+        })?;
+        drop(packets);
         let values = l.with_local_team(|| {
             mhd_parallel::try_map(local.len(), |i| {
                 let row = stencil(local[i].position()).map(|(j, w)| (marks.slot(turned(j)), w));
