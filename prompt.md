@@ -2965,3 +2965,13 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:09:00 · Claude Code (user, in this session, approximate UTC)**
 
 > the parallel treePM algorithm looks like not implemented in parallel manner, what about peano hylbert curves loadbalancing and bhtree or kdtree for short ranges forces? I think we discussed long time ago to  implement it, and there where amyn imßlementations trials, go head and fix M3 we want to carry large scale cosmological simulations soon.
+
+**23:33:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the progress of development?
+
+## 2026-12-22
+
+**00:16:00 · Claude Code (user, in this session, approximate UTC)**
+
+> as usual cluster you can access over [private endpoints redacted]
