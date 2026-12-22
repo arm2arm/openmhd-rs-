@@ -281,6 +281,8 @@ jobs:
         run: cargo test -p mhd-vector-pot --doc --locked
 
   tests:
+    # The router looks for this exact name. The default lists every matrix value.
+    name: tests (${{ matrix.shard }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

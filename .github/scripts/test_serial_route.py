@@ -253,6 +253,8 @@ class SerialWorkflowTest(unittest.TestCase):
         ))
         shards = dict(re.findall(r"- shard: (\S+)\n +select: (.+)", self.source))
         self.assertEqual(tuple(shards), serial_route.SHARDS)
+        # Without a name GitHub lists every matrix value and no base could match.
+        self.assertIn("\n    name: tests (${{ matrix.shard }})\n", self.source)
         self.assertEqual(shards["workspace"], "--workspace --exclude mhd-vector-pot")
         self.assertEqual(shards["potential-programs"], "-p mhd-vector-pot --bins --test *")
         # One filter kept in one shard and skipped in the other.
