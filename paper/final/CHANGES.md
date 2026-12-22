@@ -1,0 +1,41 @@
+# CHANGES — finalization pass to paper/final (v4 draft → v5, plain article format)
+
+Baseline: `openmhd-rs-paper/main.tex` + `sections/` (18 Dec 2026, v4). Target: `paper/final/`.
+All edits below were made only inside `paper/final/`; the original draft and data are untouched.
+No equations were changed; no reported measurement was changed (one wording alignment, C8).
+No bibliography entries were added or removed (92 cited keys before and after).
+
+| # | Section | Before (v4) | After (v5, paper/final) | Reason |
+|---|---|---|---|---|
+| C1 | Abstract (front matter) | 430-word structured abstract with bold run-ins `\textbf{Context.}` … `\textbf{Scope.}` and a `\citet{springel2026moving}` citation | Single-paragraph 241-word abstract (247 tokens in rendered PDF), no citation commands; same claims and numbers (214/58, 252, 2.57, 7.66→0.216%, 2.63–2.97, 36, 4.09×, 14.5–36.2%, 87.5%, 125.46→26.09 s, 4.4×10⁻¹⁵, 1.82×10⁻¹⁶, 32³/64³, 96 ranks, 10 Gyr) | Self-imposed abstract cap ≤ 250 words, single paragraph, no references (issue R4) |
+| C2 | Front matter, after abstract | No keywords | Added `Key words: magnetohydrodynamics (MHD) -- methods: numerical -- methods: data analysis -- galaxies: interactions -- software: development` | Standard astronomy front matter; optional in article format (issues R3, R14) |
+| C3 | Title page, author footnote | `Coauthors to be confirmed.` | `Coauthors to be confirmed; [TODO: confirm the final author list and contributions before submission.]` | No coauthors invented; submission needs final list (issue R1) |
+| C4 | Title page, date line | `Working manuscript --- 18 December 2026 (revised edition, v3)` | `Manuscript draft --- 19 December 2026 (v5)` | Version/date bookkeeping, no journal label (issues R3, R10) |
+| C5 | Front matter | `\tableofcontents` present (2 pages) | Table of contents removed | Not needed in a plain article manuscript; reduces length (issue R11) |
+| C6 | Back matter | No conflict-of-interest statement | Added `Conflict of Interest` section: "The author declares no conflict of interest." | Standard statement; kept from the earlier pass (issue R12) |
+| C7 | Back matter, section heading | `\section*{Data and software availability}` (+ matching `\addcontentsline`) | `\section*{Data Availability}` (+ matching `\addcontentsline`); body text unchanged | Standard "Data Availability" naming (issue R12) |
+| C8 | Abstract; §1.2 finding 7; Table 5 (gates); Figure 16 caption (§5.1); §9 conclusion 4 | Summary phrase "better than $1.8\times10^{-16}$" (and `<1.8×10⁻¹⁶` in Table 5) | "at or below $1.82\times10^{-16}$" (`\le1.82\times10^{-16}` in Table 5) | Consistency with the measured maximum 1.82×10⁻¹⁶ quoted in §5.1; the measured value is unchanged (issue R6) |
+| C9 | Acknowledgements | Funding sentence ended "…ErUM-Data initiative and the ErUM-Data-Hub." | Inserted `[TODO: insert the BMFTR grant number and the ErUM-Data-Hub project reference before submission]` after that sentence | No grant number available/verified for PhysicsLLM; not invented (issue R5) |
+| C10 | Build / metadata files | article-class v4 build only | Added `verify_checks.py`; `journal_template/` holds the unused official `rasti.cls`/`rasti.bst` copy with a README | Reproducible checks; leftover reference material only (issue R13) |
+| C11 | Document class / target framing | `article` 11pt (v4); previous pass had targeted a journal class | `article` 11pt, plain publisher-neutral format; header comment describes generic article constraints only; the class-file conversion attempt (which failed upstream under TeX Live 2023) is dropped | User asked for a simple article format (issue R3) |
+| C12 | Start of `main.tex` (comment block) | Comment block said "prepared for submission to RAS Techniques and Instruments (RASTI) … RASTI content conventions" | Comment block now reads "Final manuscript in plain LaTeX article format (11pt, a4paper) …" with the self-imposed constraints listed | Same as C11 (issue R3) |
+
+| C13 | §5 Cosmological experiments, opening paragraph | Section went straight into §5.1 (no statement of scope or resolution) | Added a bold "Scope and resolution caveat" paragraph: the box runs are low-resolution demonstrations (cell width = softening length: 1.56 / 0.78 Mpc/h at 32³/64³ in 50 Mpc/h; 96³/192³ PM; 453 / 701 steps to z=0; no convergence study; smoothed display maps) and support no quantitative clustering statement; references the matched-box gravity failures in §3.6 | Author's assessment (19 Dec) that the box simulations are under-resolved in smoothing and evolution (issue R2) |
+| C14 | §5.1 first sentence; §5.2 first sentence | "Before any realistic initial condition ..."; "The first realistic pilot used the fixed comoving grid with 32³ gas cells ..." | "Before any cosmological initial condition ..."; "The first box pilot used the fixed comoving grid with 32³ gas cells ..." | "realistic" overstated what the low-resolution boxes show (issue R2) |
+| C15 | Figure 21 caption (§5.4, 25 Mpc/h snapshot) | "The higher resolution in physical units resolves smaller filaments and nodes than the 50 Mpc/h boxes." | "Its cell width (0.39 Mpc/h) is half that of the 64³ 50 Mpc/h box; the resolution caveat stated at the start of this section applies equally." | Removes a resolution overclaim (issue R2) |
+| C16 | §5.6 item (iv) | "32³ truncates most of the linear variance of a ΛCDM field: phases and morphology are meaningful, the amount of small-scale structure is not." | "the boxes are under-resolved: ... at 32³ and 64³ the cell width equals the softening length, and neither the growth amplitude nor the amount of small-scale structure is converged; the panels illustrate the pipeline and morphology only." | States that 64³ is under-resolved too, and that growth amplitude is not converged (issue R2) |
+| C17 | §8 limitation (iii); §9 conclusion 4; §1.2 finding 7; §1.1 bullet 3; abstract | Claimed "production-capable at 64³", "ΛCDM boxes reach z=0"; no resolution caveat in the summaries | §8 adds one sentence on under-resolution (softening = cell width, no convergence test, smoothed maps, no cosmological result claimed); §9 item 4 heading now "conservative and runs at 64³" plus one caveat sentence; §1.2 finding 7 and §1.1 carry "low-resolution ... demonstrations, not converged cosmological results"; abstract says "low-resolution 32³ and 64³ ΛCDM boxes" | Same as C13; applied consistently to every summary that quoted the box runs (issue R2) |
+
+## Not changed (deliberate)
+
+- Equations (62 numbered), figures (27), tables (11), algorithm floats (4).
+- All reported measurements, scopes, limitation statements and `[TODO]`-free claims.
+- `references.bib`, `references_kg.bib`, `kg_keys.json`, `figures/` (identical copies).
+- Section prose, including the "Principal findings" list (§1.2) and the six numbered
+  conclusions (§9), save the boundary phrase in C8 and the scope/caveat wording in C13–C17.
+
+## Verification after changes
+
+`python verify_checks.py` (inside `paper/final/`): 0 LaTeX errors, 0 undefined
+references/citations, 0 overfull boxes, 54 pages (cap 55), abstract 241 source words,
+128 labels / 70 refs / 0 missing, 92 citations / 92 bibitems / 0 missing.

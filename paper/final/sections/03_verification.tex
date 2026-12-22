@@ -1,0 +1,433 @@
+\section{The verification ladder}
+\label{sec:verification}
+
+\subsection{M0 and M1: the paper-to-code specification and the 2.5D reference}
+
+The project began with an equation-by-equation specification of
+\citet{springel2026moving}, including page and equation numbers, dimensional audits, and
+explicit flags for unresolved details. This specification is not a validation, but it fixed
+the meaning of every symbol before implementation.
+
+The principal accepted numerical result is the named configuration
+\texttt{bulk-frame-heun-}\allowbreak\texttt{quadratic-v1} with projection screening, the HLLD
+pressure Riemann solver and the smooth-extrema potential limiter, evolved with an iterative
+projection. On 22 November 2026 it was accepted for the registered periodic, single-process,
+\emph{fixed/rigid} 2.5D reference: all 214 fresh cases, 58 checks, 238 input identities,
+99 boost pairs and eight spatial gates passed, together with a 174-method metadata suite
+executed as independent REANA workflows. The default configuration was not changed, and the
+acceptance is explicitly restricted to fixed/rigid motion in a 2.5D periodic setting.
+
+Table~\ref{tab:m1-checks} compares the registered checks for the default and the accepted
+profile. The validation matrix has 214 evolutions, each its own REANA workflow: Alfv\'en waves
+at $N=32$--$256$ on regular and jittered meshes, fixed and comoving, each also run with a
+joint Galilean boost; coupled and prescribed-flow field loops, a mean-field ladder and
+temporal ladders; the Brio--Wu shock tube at $n_x=256$--$1024$ and the Orszag--Tang vortex at
+$N=64$--$256$ against a pinned Athena++ reference \citep{stone2020athenapp}.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Registered M1 checks for the default \texttt{paper-global-v2} profile and the
+  accepted candidate. A convergence order $p$ means the error falls roughly as $N^{-p}$;
+  at second order it drops fourfold when the resolution doubles.}
+  \label{tab:m1-checks}
+  \begin{tabular}{@{}p{5.0cm}p{4.2cm}p{5.0cm}@{}}
+    \toprule
+    Registered check & Default & Accepted profile \\
+    \midrule
+    Alfv\'en spatial order (8 ladders, order $\ge 1.8$) & 3/8 pass &
+      \textbf{8/8 pass} (orders $1.88$--$1.96$) \\
+    Alfv\'en boost pairs & 13/32 pass & \textbf{32/32 pass} \\
+    Field-loop boost pairs & 16/16 pass & 16/16 pass \\
+    Brio--Wu and Orszag--Tang reference and boost gates & jittered Brio--Wu loses positive
+      pressure (issue \#20) & \textbf{all pass}, 15/15 boost pairs \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Figure~\ref{fig:alfven} shows the eight accepted Alfv\'en ladders (fitted orders
+$1.883$--$1.959$ in campaign A at $t=1$), and Figure~\ref{fig:briowu} the Brio--Wu shock tube
+against the pinned Athena++ reference. The accepted profile pays a measured price for its
+limiter: fixed-mesh passive-loop transport errors rise by $3$--$10\%$. The historical default
+keeps its recorded failures, and general Galilean invariance is not claimed.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figures/m1_alfven_ladders.png}
+  \caption{Alfv\'en-wave magnetic-field errors against resolution on regular and jittered
+  meshes for the accepted candidate: all eight ladders meet the registered order threshold
+  of $1.8$, with fitted orders $1.883$--$1.959$ (campaign A, $t=1$). Repository figure,
+  \texttt{docs/images/overview/alfven\_ladders.png}.}
+  \label{fig:alfven}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/m1_brio_wu.png}
+  \caption{Brio--Wu shock tube at $t=0.1$ on a regular $1024\times4$ Voronoi mesh against the
+  pinned 8192-cell Athena++ reference. Repository figure,
+  \texttt{docs/images/overview/brio\_wu.png}.}
+  \label{fig:briowu}
+\end{figure}
+
+The M1 acceptance is restricted to fixed or rigidly translated 2.5D meshes. A later 3D configuration with an
+irregular mesh shows that a boost test can expose the mean-field coupling: the default retains
+a mean-field boost discrepancy, and a new $256^3$ standing-wave boost case and five of eight
+spatial gates still fail. Figure~\ref{fig:m1maps} shows the error maps for an irregular-wave
+experiment; the lesson is that gas conservation and a stable run do not by themselves
+establish a validated unstructured divergence-free operator.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/m1_error_maps.png}
+  \caption{Maps of the wave error in the irregular-mesh experiments of the M1 completion
+  campaign. These runs motivate the explicit boost and spatial gates; they are not a
+  demonstration of general Galilean invariance. The accepted 22 November 2026 result applies
+  only to the registered fixed/rigid 2.5D reference configuration.}
+  \label{fig:m1maps}
+\end{figure}
+
+\paragraph{Reference solutions used by the 2.5D tests.}
+The oblique Alfv\'en test uses wavenumber $\mathbf k=(1,2,3)$, $\mathbf n=\mathbf k/\sqrt{14}$,
+$\mathbf e_1=(2,-1,0)/\sqrt5$, $\mathbf e_2=\mathbf n\times\mathbf e_1$ and amplitude $a=0.1$,
+with
+\begin{equation}
+  \theta = 2\pi[\mathbf k\cdot\bx + \sqrt{14}(1-u)t],\qquad
+  \mathbf b = a(\mathbf e_1\sin\theta+\mathbf e_2\cos\theta),
+  \label{eq:oblique-wave}
+\end{equation}
+\begin{equation}
+  \bB = \mathbf n+\mathbf b,\qquad
+  \bv = u\mathbf n+\mathbf b,\qquad
+  \bA = \mathbf b/(2\pi\sqrt{14}),\qquad
+  \phi=0,
+  \label{eq:oblique-state}
+\end{equation}
+and uniform energy density $E = p/(\gamma-1) + (u^2+1)/2 + a^2$ with $\rho=1$, $p=0.1$,
+$\gamma=5/3$; $u=0$ gives the travelling wave and $u=1$ the standing wave, with common endpoint
+$T=1/\sqrt{14}$. Cell averages of the phase factor are computed exactly through
+\begin{equation}
+  \left\langle e^{i\theta}\right\rangle
+   = \sum_{m=0}^{\infty}\frac{6\,i^m}{(m+3)!}\,
+     h_m(z_0,z_1,z_2,z_3),
+  \label{eq:tet-mean}
+\end{equation}
+where $h_m$ is the complete homogeneous polynomial of degree $m$ in the barycentric phases
+$z_j$; the truncated series is bounded and rounded outward to 128 fractional bits. The coupled
+solver stores $E = p/(\gamma-1) + (v_\parallel^2+1)/2 + 0.1^2$ and recovers pressure with the
+field of the shared-face curl, which preserves the analytic total energy. The deforming meshes
+use the prescribed shear
+\begin{equation}
+  \bw = 0.05\left(\sin(2\pi y_0),\;\sin(2\pi z_0),\;\sin(2\pi x_0)\right),
+  \label{eq:prescribed-shear}
+\end{equation}
+where $(x_0,y_0,z_0)$ is the generator's initial position.
+
+\subsection{Static 3D geometry (M2a)}
+\label{sec:m2a}
+
+The geometry oracle at revision \texttt{ea6b219} passed the registered G00--G04 campaign on
+bounded and periodic fixtures up to 512 generators: 252 independent irregular and difficult
+geometry comparisons with eleven metrics each, covering a maximum of 512 cells and
+4\,063 shared faces, including clustered contacts and periodic seams. Of 240 reproducibility
+pairs, 231 passed strictly and nine were certified zero-area contacts. The reference uses the
+exact predicates of \S\ref{sec:method} and outward 160-bit dyadic enclosures, so agreement is
+established independently of the Rust candidate. The repaired build exported all 252
+registered meshes and passed every independent comparison.
+
+\subsection{Static 3D operators (M2b)}
+\label{sec:m2b}
+
+The static operator qualification (revision~2 decision, 27 November 2026) measures the
+quadratic periodic point curl and auxiliary controls. The test potential is a periodic Fourier
+mode sampled at the actual centroids of $N^3$ cells, for $N=8,16,32$, on a Cartesian grid and
+on one jittered by up to $15\%$ of the spacing:
+\begin{equation}
+  \bA = \left(\sin 2\pi y\,\sin 2\pi z,\;
+              \sin 2\pi z\,\sin 2\pi x,\;
+              \sin 2\pi x\,\sin 2\pi y\right).
+  \label{eq:fourier-A}
+\end{equation}
+The linear basis has a free intercept and three first derivatives; the quadratic basis adds
+six second-derivative terms; a column-pivoted Householder QR solves the weighted system. With
+the curvature-corrected one-ring gradient and the shared face value of Eq.~(\ref{eq:face-B}),
+the curl reached orders $1.963$--$1.967$ on the irregular meshes with finest relative errors
+below $0.86\%$. The production quadratic curl reached at most $3.81\%$ relative field error on
+the three jittered $32^3$ meshes, and all 24 required divergence sequences decrease from $8^3$
+to $32^3$ (Figure~\ref{fig:m2bdiv}).
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{figures/m2b_fourier_field.png}
+  \caption{The periodic Fourier field of Eq.~(\ref{eq:fourier-A}) recovered on a $32^3$
+  jittered Voronoi mesh: 125 sampled cell directions (equal-length arrows) coloured by the
+  signed $B_z$. The production quadratic curl reached at most $3.81\%$ relative field error on
+  the three jittered $32^3$ meshes. Repository figure
+  \texttt{docs/images/m2b\_operators/fourier\_field.png}.}
+  \label{fig:m2bfield}
+\end{figure}
+
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figures/m2b_divergence.png}
+  \caption{Volume-weighted RMS of the magnetic divergence against resolution for three
+  irregular 3D mesh families (revision 2): raw linear, quadratic and curvature-corrected fits
+  with arithmetic or face-centroid sampling. All 24 required sequences decrease from $8^3$ to
+  $32^3$. Repository figure \texttt{docs/images/m2b\_operators/irregular\_divergence\_v2.png}.}
+  \label{fig:m2bdiv}
+\end{figure}
+
+\subsection{Coupled MHD on moving 3D meshes (M2c)}
+\label{sec:m2c}
+
+\paragraph{Moving-field spatial convergence.}
+The clearest positive moving-mesh result is a spatial refinement ladder for a translating,
+force-free magnetic helix on a smooth separable periodic deformation. With
+$\mathbf k=(1,1,2)$, $\mathbf e=(1,-1,0)/\sqrt2$, $\mathbf f=(1,1,-1)/\sqrt3$,
+$\varphi=2\pi\mathbf k\cdot\bx$ and amplitude $b=0.05$, the exact solution is
+\begin{equation}
+  \bB = b(\mathbf e\cos\varphi+\mathbf f\sin\varphi),\qquad
+  \bA = -\frac{\bB}{2\pi|\mathbf k|}.
+  \label{eq:helix}
+\end{equation}
+The curl of $\bB$ is $-2\pi|\mathbf k|\bB$, so the Lorentz force vanishes, and constant
+pressure with zero velocity solves the ideal equations; a translating version carries the
+helix with the flow. The common final time is $1/32$. Table~\ref{tab:m2c} and
+Figures~\ref{fig:m2cconv}--\ref{fig:m2cfield} report the measurements; the initial error itself
+falls from $5.82\%$ at $8^3$ to $0.0561\%$ at $32^3$.
+
+\begin{table}[t]
+  \centering
+  \caption{Smooth periodic helix refinement on the moving mesh (registered M2c experiment,
+  revision \texttt{04013e0}, REANA). Columns: cell count; steps (primary / half timestep);
+  final relative $L_1$ magnetic-field error (primary / half timestep); native wall time in
+  seconds; peak child RSS in MiB. The fitted spatial order is $2.57$ (separate orders
+  $2.89$ and $2.26$ for $8^3\!\to\!16^3$ and $16^3\!\to\!32^3$), against a registered
+  requirement of order $\ge 1.8$ and finest error $\le 10\%$.}
+  \label{tab:m2c}
+  \begin{tabular}{rrrrr}
+    \toprule
+    Cells & Steps & Final $L_1$ error (primary / half) & Wall time (s) & Peak RSS (MiB) \\
+    \midrule
+    512    & 16 / 32   & 7.65559\% / 7.65533\%   & 2.70  & 29 \\
+    4\,096 & 32 / 64   & 1.03379\% / 1.03387\%   & 43.8  & 208 \\
+    32\,768& 64 / 128  & 0.215881\% / 0.215907\% & 758   & 1\,692 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/m2c_convergence.png}
+  \caption{Left: relative $L_1$ magnetic-field error versus resolution for the smooth helix on
+  the moving mesh (points at $8^3$, $16^3$ and $32^3$). Right: the RMS field difference when
+  the timestep is halved at each resolution, which separates the timestep contribution from
+  the spatial error. Reproduced from the archived M2c results (revision \texttt{04013e0}).}
+  \label{fig:m2cconv}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/m2c_field.png}
+  \caption{Final vertical magnetic field of the evolved helix on the $32^3$ moving mesh,
+  compared with the analytic cell-average field, with the signed difference on its own
+  colour scale (right panel). All three panels show the actual cell averages of the final
+  state.}
+  \label{fig:m2cfield}
+\end{figure}
+
+The original all-pairs 512-cell attempt failed after $207.93$~s on a geometry
+predicate-operation budget and emitted no accepted steps. A specialised Cartesian-product
+implementation removed that bottleneck: on the 27- and 64-cell deforming helix it reduced
+run time from $17.70$~s to $0.238$~s and from $101.75$~s to $0.476$~s, with a maximum absolute
+difference of $6.2\times10^{-17}$ in the compared outputs. With the fluid initially at rest,
+the stationary helix reaches $0.522\%$ error at $32^3$; comparing it with a reference shifted
+by the other run's fluid velocity gives $19.6\%$ instead, so the measurement resolves the
+laboratory-frame phase.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{figures/m2c_shared_face_field.png}
+  \caption{Normalised periodic magnetic mean and relative field error of the shared-face curl
+  on 3D meshes. The experimental shared-face curl preserves the periodic mean to a normalised
+  error of $1.77\times10^{-17}$ and its cell-average field converges with orders $2.48$--$2.50$
+  on six irregular mesh families. Repository figure
+  \texttt{docs/images/m2c\_moving/shared-face-field.png}.}
+  \label{fig:sharedfacecurl}
+\end{figure}
+
+\paragraph{One box crossing: magnetic transport (F01).}
+The F01 benchmark carries a periodic potential once across the box. For cyclic indices
+$(i,j,k)$, $y=\bx-\bv t$, $s_i=\sin(2\pi y_i)$ and $c_i=\cos(2\pi y_i)$,
+\begin{equation}
+  a_i = s_j s_k + t\,[(\bv-\mathbf V_{\mathrm{ref}})\times\bB_0]_i,\qquad
+  B_i = B_{0,i} + 2\pi s_i(c_j-c_k).
+  \label{eq:f01}
+\end{equation}
+The comparison uses the point potential at the volume centroid and the volume-averaged field
+from the shared-face curl. The original transport visibly damped the field on coarse deforming
+meshes: the whole-volume relative error was $0.796$ at $8^3$ and $0.230$ at $16^3$ after one
+crossing (121 steps).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{figures/f01_deforming_n8.png}
+  \caption{F01 after one box crossing of an $8^3$ jittered, deforming Voronoi mesh: evolved
+  magnetic field, analytic cell averages and the vector-error magnitude on three sections.
+  The field is visibly damped after 121 steps; the whole-volume relative error is $0.796$.
+  Repository figure \texttt{docs/images/m2c\_moving/f01-deforming-n8.png}.}
+  \label{fig:f01deforming}
+\end{figure}
+ Five transport pilots followed; the last,
+\texttt{low-dissipation-point-v1}, keeps an upwind dissipation fraction $\sigma=1/32$ through
+the downstream weight $31/64$ of Eq.~(\ref{eq:blend-3164}). It reached whole-volume relative
+$L_1$ error $0.004$ after 534 Heun steps on a $32^3$ deforming mesh.
+
+On 1 December 2026 this profile received a scoped qualification,
+\texttt{openmhd-f01-}\allowbreak\texttt{periodic-}\allowbreak\texttt{kinematic-}\allowbreak\texttt{low-}\allowbreak\texttt{dissipation-v1}, covering 24 families and 72
+endpoints at $8^3$, $16^3$ and $32^3$ cells (Table~\ref{tab:f01}). On the four Cartesian
+families two divergence estimators reduce to a centred difference that vanishes in exact
+arithmetic, so they measure only roundoff, bounded by
+\begin{equation}
+  128\,\epsilon_{64}\left[(2\pi+\|\overline{\bB}\|_2)/h + 1/h^2\right];
+  \label{eq:roundoff-budget}
+\end{equation}
+over the twelve qualified Cartesian endpoints the largest RMS was $0.527\%$ of this bound. The
+registered strict F01 gate stays open, and the qualification makes no claim for gas, coupled
+moving MHD or M2c as a whole.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Scoped qualification of \texttt{low-dissipation-point-v1} on the periodic F01
+  crossing (1 December 2026): 24 families, 72 endpoints at $8^3$, $16^3$ and $32^3$.}
+  \label{tab:f01}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Motion & Strict ladders passed & Finest-three field order & $32^3$ field $L_1$ \\
+    \midrule
+    Fixed & 6 of 6 irregular & $2.63$--$2.64$ & $0.559$--$0.563\%$ \\
+    Rigid comoving & 6 of 6 irregular & $2.48$--$2.49$ & $0.544$--$0.545\%$ \\
+    Deforming & 8 of 8 & $2.85$--$2.97$ & $0.286$--$0.400\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The field error can be split into the transport error of the centroid potential seen through
+the released curl $C_g$ and the curl's own error on the analytic potential,
+\begin{equation}
+  \bB_h-\bar\bB_* = C_g(\mathbf a_h-\mathbf a_*)
+   + \big(C_g(\mathbf a_*)-\bar\bB_*\big);
+  \label{eq:error-split}
+\end{equation}
+for the $16^3$ deforming crossing the total relative error $0.22955$ has a transport term of
+$0.21844$ and a curl term of $0.01989$. On the translating vortex the normalized RMS of the
+three divergence operators was $0.02580$ for the cell least-squares and face-mean operators and
+$0.02704$ for the limited-face operator.
+
+\paragraph{Open gate: full-period accuracy of 3D oblique waves.}
+The M2 oblique-wave campaign remains the main open scientific gate. In the 16 December
+configuration both waves passed the gauge and magnetic-mean checks across three frames through
+92 of 128 windows, but at $8^3$ the magnetic errors still reached $68.84\%$ and $68.71\%$ of
+the perturbation amplitude. The registered full-period accuracy, transport, curl and repeated
+nonlinear-change checks are therefore not passed, and the M2 milestone was closed with six
+failed physical gates on 9 December 2026. The regular fixed and rigid C02 wave families hold a
+scoped qualification with $64^3$ magnetic errors of $0.169$--$1.423\%$ and orders $2.61$--$2.91$,
+but the jittered and deforming families lack completed ladders, and the jittered rigid
+travelling family exceeded the $2\%$ threshold at $64^3$. Figure~\ref{fig:oblique-phase}
+shows the measured travelling-wave phase lag used by the residual-correction study.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.65\linewidth]{figures/oblique_wave_phase.png}
+  \caption{Measured travelling-wave phase lag at $16^3$ and $32^3$ in the oblique-wave study
+  (repository figure \texttt{tests/reference/m2c\_oblique\_wave/}. Version \texttt{c02} with
+  screened residual correction reduced the $64^3$ magnetic error from $2.254\%$ to $1.658\%$
+  on a fixed Cartesian grid, but the deforming families remain open.)}
+  \label{fig:oblique-phase}
+\end{figure}
+
+\paragraph{Six 3D tests recovered by the opt-in Drift scheme.}
+The 9 December campaign missed six checks. An opt-in method called Drift---a projected initial
+field and a revised face calculation---passed all six in one 28-case REANA campaign covering a
+transported sphere, a blast and an Orszag--Tang vortex, each on a fixed grid and on a grid in
+uniform translation. The closest result was the translating vortex: its $x$-momentum error was
+$0.014684$ against a limit of $0.014969$ (margin $1.9\%$) and its magnetic-spectrum error
+$0.003059$ against $0.003334$. All 13 checkpoint hashes agreed in an independent run on a
+second machine. This recovery is a registered campaign, not a general gate closure: the
+original 9 December failures remain part of the record.
+
+\subsection{Adaptive moving mesh with live dark matter (diagnostic)}
+\label{sec:gravity-diag}
+
+A small nonexpanding diagnostic exercises the coupling of a Lloyd-regularised moving mesh
+with individual hydro clocks and live collisionless particles: a $4^3$ irregular periodic
+MHD grid (64 cells, 65 after a split), 64 dark-matter particles, an $8^3$ PM mesh, fixed
+scale factor $a=1$, and four gravity intervals of $2^{-20}$ in code units. All seven serial
+traces passed the repository's gravity verifier: the mixed and resumed traces are
+byte-identical, the matched-clock case agrees to $2.2\times10^{-16}$ (requirement
+$\le10^{-9}$), and all mass, momentum and energy-minus-work residuals are below $10^{-10}$
+with positive pressures and GCL, projection and mean-field gates satisfied. Distributed runs
+at 2, 4 and 96 ranks reproduce the serial checkpoint byte for byte (SHA-256 prefix
+\texttt{fe84fa3d}); at 96 ranks the job took $287.2$~s with per-rank face work $80$--$96$,
+maximum GCL $1.95\times10^{-15}$ and minimum pressure $0.99786$. This verifies the
+diagnostic internals only: it is not an expanding cosmological calculation.
+
+\subsection{Gravity verification}
+\label{sec:gravity-verification}
+
+Two gravity comparisons matter for the cosmological path. First, a configuration of 262\,144
+dark-matter particles on a $128^3$ force mesh gives an acceleration field on 96 ranks that
+differs from the serial version by $2.18\times10^{-16}$ in relative $L_2$ norm; agreement
+between layouts is a reproducibility statement, not an accuracy statement. Second, the
+matched-box replay compares the force and growth against GADGET-4
+\citep{springel2021gadget4}: the archived power-spectrum and halo-count verdicts are
+reproduced, and the $32^3$ and $64^3$ dark-matter campaigns both retain their failed verdicts.
+In the separate matched-box comparison at $64^3$, only 6 of 12 power-spectrum bands passed, and
+just 1 of 12 passed the timestep comparison. These errors must be separated before structure
+growth in a coupled 3D box can be interpreted.
+
+\subsection{Summary of the evidence status}
+
+Table~\ref{tab:gates} collects the current status. We stress again that a scoped
+qualification (L2) is attached to a named configuration and a named problem.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Verification status of the principal OpenMHD-RS campaigns at the time of writing.
+  ``Level'' follows the convention of \S\ref{sec:intro}.}
+  \label{tab:gates}
+  \begin{tabular}{p{3.6cm}p{1.1cm}p{7.6cm}}
+    \toprule
+    Campaign & Level & Scope and measured outcome \\
+    \midrule
+    M0 specification & --- & Equation-by-equation transcription of \citet{springel2026moving};
+    not a validation. \\
+    M1 2.5D fixed/rigid & L2 & Accepted 22 Nov 2026: 214 cases, 58 checks, 238 input
+    identities, 99 boost pairs, eight spatial gates. 2.5D, fixed/rigid only. \\
+    M2a static 3D geometry & L2 & 252 comparisons, 11 metrics each, up to 512 cells and
+    4\,063 shared faces; 231 strict + 9 zero-area reproducibility pairs. \\
+    M2b static operators & L2 & Quadratic periodic point curl and auxiliary controls on
+    Fourier fixtures (revision 2); orders $1.963$--$1.967$, errors $<0.86\%$. \\
+    M2c helix & L2 & Orders $2.57$ (translating) and $3.04$ (stationary); $L_1$ error
+    $7.66\%\to0.216\%$ from $8^3$ to $32^3$. Smooth separable deformation only. \\
+    F01 low-dissipation transport & L2$^\dagger$ & 24 families, 72 endpoints; orders
+    $2.63$--$2.97$; $32^3$ field $L_1$ $0.286$--$0.563\%$. Kinematic, periodic. \\
+    M2 oblique waves (3D) & L1 & 92/128 windows pass gauge/mean checks; $8^3$ magnetic error
+    up to $68.8\%$. Full-period accuracy open. \\
+    Drift 3D recovery & L1 & 28-case campaign recovers six 9 Dec checks; 13 checkpoint hashes
+    match on a second machine. \\
+    Adaptive mesh + live DM & L1 & $4^3$ diagnostic: byte-identical serial/MPI restarts at
+    2, 4 and 96 ranks. Nonexpanding. \\
+    MPI/Rayon moving MHD & L1 & 36 trials reproduce the serial reference; $4.09\times$ at
+    $16^3$; weak efficiency $14.5$--$36.2\%$. \\
+    Coupled-box gas+DM & L1 & $8^3$ box: conservation to $\sim10^{-15}$, cross-layout
+    $\le1.82\times10^{-16}$; fixed grid, one clock. \\
+    $\Lambda$CDM $32^3$/$64^3$ pilots & L1 & Fixed comoving grid; conservation verified;
+    Eulerian, no cooling, no magnetic field. \\
+    \bottomrule
+  \end{tabular}
+  \\[2pt]
+  \footnotesize $^\dagger$Scoped qualification of a kinematic periodic transport profile.
+\end{table}

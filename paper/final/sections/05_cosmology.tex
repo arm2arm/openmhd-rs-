@@ -1,0 +1,253 @@
+\section{Cosmological experiments on the coupled driver}
+\label{sec:cosmo}
+
+\textbf{Scope and resolution caveat.} The box calculations of this section are
+low-resolution demonstrations that exercise the coupled gas-plus-dark-matter driver and its
+conservation diagnostics on an expanding background; they are not converged cosmological
+simulations and support no quantitative clustering statement. In the $50\,\mathrm{Mpc}/h$
+boxes the cell width ($1.56\,\mathrm{Mpc}/h$ at $32^3$, $0.78\,\mathrm{Mpc}/h$ at
+$64^3$) equals the Plummer softening length ($0.03125$ and $0.015625$ of the box), the
+$96^3$ and $192^3$ particle-mesh meshes do not refine the force resolution, and no
+resolution, softening or timestep convergence study of these coupled box runs is recorded.
+Display maps are additionally smoothed for rendering. As the project's own sensitivity
+notes state, these diagnostics cannot establish cosmological convergence; together with the
+matched-box gravity comparison of \S\ref{sec:gravity-verification} (6 of 12
+power-spectrum bands and 1 of 12 timestep checks at $64^3$) this is why the box results are
+presented as a driver and pipeline qualification only.
+
+\subsection{Verification box at $8^3$}
+
+Before any cosmological initial condition, the coupled gas plus dark-matter path was validated
+on an $8^3$ gas plus $8^3$ particle Einstein--de Sitter expanding box with a growing mode
+($a=0.25\to0.3125$, eight steps, PM $32^3$), run as seven layout and restart cases. The
+driver enforces all registered checks. Maximum residuals over all runs were: gas mass
+$4.44\times10^{-15}$, dark-matter mass $1.13\times10^{-14}$, momentum $3.88\times10^{-21}$,
+net force $1.46\times10^{-19}$, face mass balance $1.14\times10^{-18}$, kick residual
+$9.92\times10^{-24}$, potential identity $1.73\times10^{-17}$, against thresholds of
+$10^{-10}$. Minimum density was $1.91\times10^{-2}$ and minimum pressure $4.58\times10^{-8}$,
+both positive; the maximum CFL was $3.18\times10^{-2}$. The raw energy defect peaked at
+$3.0\times10^{-5}$ of the initial gas energy (limit $0.1\%$), and the maximum absolute
+cross-layout difference against serial was $1.82\times10^{-16}$ in gas and
+$5.01\times10^{-19}$ in dark matter; a $2\to4$ rank restart agreed to $1.82\times10^{-16}$
+and $3.23\times10^{-19}$, and a $96\times1\to8\times12$ restart to $1.82\times10^{-16}$ and
+$4.59\times10^{-19}$.
+
+For this parity problem the 96-rank driver wall time ($7.37$~s) is dominated by launch
+overhead and exceeds the hybrid layout ($2.77$~s); the work per rank is exactly balanced and
+the short-range pair counts equal the serial covered-pair inventory (1\,084\,160). Figure
+\ref{fig:coupled8} shows the final gas and dark-matter density profiles.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\linewidth]{figures/coupled8_profiles.png}
+  \caption{Gas and dark-matter density-contrast profiles at $a=0.3125$ in the $8^3$ coupled
+  validation box. The final Fourier amplitudes are $1.213\times10^{-3}$ (gas),
+  $1.249\times10^{-3}$ (particle displacement) and $1.217\times10^{-3}$ (CIC map), and every
+  layout reproduces the serial result to at or below $1.82\times10^{-16}$.}
+  \label{fig:coupled8}
+\end{figure}
+
+\subsection{$\Lambda$CDM on $32^3$ cells and particles: the $100$ and $50\,\mathrm{Mpc}/h$ boxes}
+
+The first box pilot used the fixed comoving grid with $32^3$ gas cells and $32^3$
+dark-matter particles in a $100\,\mathrm{Mpc}/h$ box, started at $a=1/21$ ($z=20$) from
+Zel'dovich displacements \citep{zeldovich1970} built from an Eisenstein--Hu transfer
+function \citep{eisenstein1998} with $n_s=0.965$, $\sigma_8=0.8$ and seed 20261214. It ran
+245 steps to $z=0$ with the supercomoving KDK integrator, gas fraction $0.16$, adiabatic
+index $5/3$, 3D drift-HLLD and a $96^3$ periodic PM mesh with comoving softening
+$3.1\,\mathrm{Mpc}/h$. The gas contrast grew from $\sigma=0.115$ at $z=20$ to $0.458$ at
+$z=0$ with maximum speed $360\,\mathrm{km/s}$. A first attempt with a cooler gas
+($c_s=100\,\mathrm{km/s}$) died at $z=0.055$ on a primitive-state failure, and that failed
+run is kept in the project record; the production run uses a warmer $200\,\mathrm{km/s}$
+intergalactic medium.
+
+A second pilot moved to a $50\,\mathrm{Mpc}/h$ box with the same $32^3$ resolution (cell size
+$1.56\,\mathrm{Mpc}/h$), the same baryon fraction and sound speed, and a set of 36 log-spaced
+epochs. This run (revision \texttt{82cd5af2}, 96 MPI ranks on two nodes, Slurm
+elapsed $2226$~s, driver $2193$~s, about $4.84$~s per step) completed 453 steps. Gas mass
+($5.72957795131\times10^{-3}$) and dark-matter mass ($3.008028424276\times10^{-2}$) show no
+drift at reported precision; the maximum gas and dark-matter momentum norms are
+$1.01\times10^{-8}$ and equal-opposite; minimum density $1.417\times10^{-3}$; minimum pressure
+$1.655\times10^{-8}$; maximum CFL $0.2984$; final gas $\sigma = 0.5470$. The gas contrast as a
+function of redshift is shown in Figure~\ref{fig:cosmo32}, and the final projected maps in
+Figure~\ref{fig:lcdm32z0}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/lcdm32_evolution.png}
+  \caption{Gas (top) and dark-matter (bottom) projected density contrast at $z\approx20$,
+  $6.4$, $1.0$ and $0$ for the $32^3$ $\Lambda$CDM box of $50\,\mathrm{Mpc}/h$ (453 steps to
+  $a=1$). Per-frame colour scales are stretched to each epoch, so the panels show
+  morphology; growth of the gas variance is quantified in the text
+  ($\sigma_{\delta}=0.547$ at $z=0$).}
+  \label{fig:cosmo32}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/lcdm32_z0_gas.png}\\[2pt]
+  \includegraphics[width=0.86\linewidth]{figures/lcdm32_z0_dm.png}
+  \caption{Final $z=0$ gas density-ratio slice and projection (top) and dark-matter density
+  ratio (bottom) for the $32^3$ $50\,\mathrm{Mpc}/h$ box. The gas sits on a fixed comoving
+  grid, so it is Eulerian and cannot follow collapse to halo centres; the dark-matter field
+  is TSC-deposited on $64^3$ and Gaussian-smoothed by $1.3$ cells for display.}
+  \label{fig:lcdm32z0}
+\end{figure}
+
+\subsection{$\Lambda$CDM on $64^3$ cells and particles: $50\,\mathrm{Mpc}/h$ completed}
+
+Doubling the resolution requires 262\,144 generators, above the default geometry budget of
+32\,768; a release build with the \texttt{large-geometry-budget} feature supports $64^3$.
+The initial conditions use the same $\Lambda$CDM realisation (Eisenstein--Hu $P(k)$,
+$n_s=0.965$, $\sigma_8=0.8$, seed 20261214) on a $50\,\mathrm{Mpc}/h$ box with a $192^3$ PM
+mesh, softening $0.0156$ of the box ($0.78\,\mathrm{Mpc}/h$), multipole opening angle
+$\theta=0.4$ and CFL $0.45$.
+
+The run exposed a practical scheduling limit. At 96 MPI ranks (48 per node, one thread per
+task), the measured cost was about $82$~s per step and an estimated $14$--$21$~h to $z=0$,
+while the \texttt{wrap} partition enforces a 12-hour wall limit; peak memory is $8.2$~GB per
+rank, i.e.\ $\sim394$~GB per node at 48 ranks, fitted within a 600~GB per-node request. The
+calculation was therefore executed in two jobs using the driver's native \texttt{--resume}
+checkpoint path: the first wrote snapshots 0--12, and the second resumed from
+\texttt{checkpoint-0012.chk} and wrote snapshots 13--35. Merging the two output sets gives
+36 snapshots and 701 steps to $a=1$.
+
+At $z=0$ the gas and dark-matter masses show no drift at reported precision; the maximum gas
+and dark-matter momentum norms are $2.658\times10^{-8}$; minimum gas density
+$9.618\times10^{-4}$; minimum pressure $8.996\times10^{-9}$; maximum CFL $0.4385$; and final
+gas $\sigma = 0.844944170$. Figure~\ref{fig:lcdm64} shows the projected gas and dark-matter
+evolution, and Figure~\ref{fig:lcdm64z0} the final maps.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/lcdm64_evolution.png}
+  \caption{Projected gas (top) and dark-matter (bottom) density contrast for the $64^3$
+  $\Lambda$CDM $50\,\mathrm{Mpc}/h$ box at $z\approx20$, $6.4$, $1.0$ and $0$. The run was
+  executed in two checkpointed segments and reached $a=1$ after 701 steps with final gas
+  $\sigma_\delta = 0.845$.}
+  \label{fig:lcdm64}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/lcdm64_z0_stack.png}
+  \caption{Final $z=0$ gas density-ratio map (top) and dark-matter density-ratio map (bottom)
+  for the $64^3$ $50\,\mathrm{Mpc}/h$ box. As for the $32^3$ pilot the gas is Eulerian on a
+  fixed comoving grid. Small-scale power is still truncated by the $64^3$ resolution.}
+  \label{fig:lcdm64z0}
+\end{figure}
+
+\subsection{$\Lambda$CDM on $64^3$ in a $25\,\mathrm{Mpc}/h$ box: run in progress}
+
+A higher-resolution-in-physical-units run is under way: $64^3$ gas cells plus $64^3$
+particles in a $25\,\mathrm{Mpc}/h$ box (cell size $0.39\,\mathrm{Mpc}/h$), same cosmology
+($\Omega_m=0.3$, $\Omega_\Lambda=0.7$, $H_0=1$, $G=1$ in code units), gas fraction $0.16$,
+sound speed $0.04$ box units, $n_s=0.965$, $\sigma_8=0.8$, seed 8, start $a=1/21$, 36
+log-spaced epochs, $192^3$ PM mesh, softening $0.004$ of the box ($0.1\,\mathrm{Mpc}/h$),
+$\theta=0.4$ and CFL $0.45$. The initial density field on the grid has
+$\delta_{\mathrm{rms}}=3.90$ with peak $\delta=17.1$ and minimum $-15.9$, and an RMS
+Zel'dovich displacement of $0.271\,\mathrm{Mpc}/h$.
+
+Because a single job cannot reach $z=0$ within the wall limit, the calculation proceeds as a
+chain of per-snapshot restarts across 96-rank jobs (segments 1--4 so far). At the time of
+writing (18 December 2026, 23:42 UTC) the chain had written 34 of the 36 epochs, the last
+being snapshot 33 at $z=0.190$. Figure~\ref{fig:lcdm25} shows the projected density field at
+that epoch.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/lcdm25_snapshot33.png}
+  \caption{Projected density field of the $64^3$ $25\,\mathrm{Mpc}/h$ run at snapshot 33
+  ($z=0.190$), produced by the chained restart workflow while the final epochs were still
+  pending. Its cell width ($0.39\,\mathrm{Mpc}/h$) is half that of the $64^3$
+  $50\,\mathrm{Mpc}/h$ box; the resolution caveat stated at the start of this section
+  applies equally.}
+  \label{fig:lcdm25}
+\end{figure}
+
+\subsection{A two-dimensional expanding run with live mesh refinement}
+\label{sec:cosmo-planar}
+
+The only coupled calculation so far that combines an expanding background, live dark matter
+and a refining moving mesh is a two-dimensional planar run. Its periodic square is
+$50\,\mathrm{Mpc}/h$ across; the initial density varies in two directions and repeats
+unchanged along the third; $16\%$ of the mass is gas and the rest is 4\,096 dark-matter
+particles; both components enter the same $64^2$ particle-mesh gravity calculation; the gas is
+adiabatic ($\gamma=5/3$, initial mean-density physical sound speed $15\,\mathrm{km/s}$) with no
+magnetic field, cooling or star formation; and the evolution uses first-order ALE HLL with one
+shared flux per face (maximum face Courant sum $0.85$, maximum $\Delta\ln a=0.02$) and one
+simultaneous predictive Lloyd correction at the advected endpoints capped at half the local
+sound speed. The run starts at redshift 49 and reaches $z=0$; the movie uses 73 outputs.
+
+The predictive Lloyd correction nudged each generator towards its cell centroid; in this run
+the mean offset fell by only $0.27\%$. Refinement had a larger visible effect. The first
+insertion occurred at $z=6.37$. A comparison keeps the initial conditions and mesh motion the
+same and changes only whether cells can be added (Table~\ref{tab:refine}). The gas count rose
+from 4\,096 to 4\,918 cells; in a $2\,\mathrm{Mpc}/h$ square the median cell width, measured
+as the square root of polygon area, fell from $0.118$ to $0.077\,\mathrm{Mpc}/h$ at $z=0$.
+The adaptive run took ten successful retries and the relative gas-mass drift stayed below
+$3\times10^{-14}$.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{The three planar expanding runs (same initial conditions and mesh motion). Fourier
+  modes refer to the large-scale gas-density modes with $0<|n|\le 8$; halving the step cap
+  changed them by $0.030\%$ in relative $L_2$ norm, while holding the cell count fixed changed
+  them by $1.13\%$.}
+  \label{tab:refine}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Run & Final cells & Steps & Peak gas density / mean \\
+    \midrule
+    Fixed count & 4\,096 & 820 & 114.95 \\
+    Adaptive & 4\,918 & 982 & 138.57 \\
+    Adaptive, half the step cap & 4\,920 & 1\,091 & 138.59 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+These are checks on this first-order planar model, whose supercomoving variables account for
+expansion. The next question is whether the same structures survive changes in force
+resolution, timestep and dimensionality. Figure~\ref{fig:refinement} shows the mesh during
+the refinement replay of the Orszag--Tang vortex, which demonstrates the split/merge machinery
+on a prescribed flow (the polygons replay recorded velocities and the fluxes are evolved on a
+fixed grid in that visualisation).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/refinement_snapshots.png}
+  \caption{Four stills of the local-refinement replay of the Orszag--Tang vortex: both meshes
+  start from the same 1\,152 generators (left, fixed count; right, adaptive), and at
+  $t=0.768$ the median cell area in the red (coarse) circle is $11.45$ times that in the blue
+  (fine) one. The polygons replay recorded velocities; gas and magnetic fluxes were evolved on
+  the fixed grid. Repository figure
+  \texttt{docs/images/orszag\_tang\_mesh/refinement-snapshots.png}.}
+  \label{fig:refinement}
+\end{figure}
+
+\subsection{Visualisation methodology and interpretation limits}
+
+The cosmological movies (e.g.\ Figure~\ref{fig:cosmo32strip} for the $32^3$
+$50\,\mathrm{Mpc}/h$ box) use two rendering passes over the same snapshot data: a volume
+emission--absorption ray marcher and a particle/dot splatting pass. Four methodological constraints apply to every frame shown here and are recorded with the
+animations. (i) Each frame is contrast
+stretched to its own 99th percentile, with a brightness ramp over the first epochs, so
+brightness is not comparable between frames; what grows is the morphology. (ii) The density
+fields are smoothed for display (dark matter TSC-deposited and Gaussian filtered; gas
+upsampled and lightly filtered). (iii) The gas grid is fixed in comoving coordinates, so
+the gas panel shows a stationary lattice whose brightness changes rather than moving cells.
+(iv) the boxes are under-resolved: at $32^3$ in $50\,\mathrm{Mpc}/h$ the grid truncates
+most of the linear variance of a $\Lambda$CDM field, at $32^3$ and $64^3$ the cell width
+equals the softening length, and neither the growth amplitude nor the amount of small-scale
+structure is converged; the panels illustrate the pipeline and morphology only.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/cosmo32_strip.png}
+  \caption{Six-epoch strip of the $32^3$ $50\,\mathrm{Mpc}/h$ $\Lambda$CDM movie
+  ($z=20\to0$). The strip is a visual summary of the simulation; the quantitative content of
+  the run is the conservation record of \S\ref{sec:cosmo} and the gas-variance growth tabulated
+  in the project report.}
+  \label{fig:cosmo32strip}
+\end{figure}

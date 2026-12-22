@@ -1,0 +1,661 @@
+\section{The method and its implementation}
+\label{sec:method}
+
+This section states the equations and algorithms that the code actually implements. Each
+formula is labelled in the repository's paper-to-code specification as stated in
+\citet{springel2026moving} (P), derived there (D), an engineering choice (E), or left
+unspecified by the paper (U); the specification cites the paper's page and equation number
+for every formula. We follow that labelling in words where it matters.
+
+The complete literature catalogue is reproduced in Appendix~\ref{app:literature}. The
+principal ingredients used here are the moving Voronoi mesh of \citet{springel2010arepo}
+with its earlier moving-mesh MHD formulations \citep{pakmor2011,pakmor2013mhd}, unstructured
+constrained transport \citep{mocz2014,mocz2016}, centroidal Lloyd regularisation
+\citep{lloyd1982,mocz2015}, the HLLD Riemann solver \citep{miyoshi2005hlld} and its
+low-dissipation variant \citep{minoshima2021}, HLL and Rusanov fallbacks
+\citep{harten1983,rusanov1961}, monotonicity-preserving and smooth-extrema limiters
+\citep{suresh1997,colella2008}, positivity-preserving constructions
+\citep{wu2019,pang2024}, the Heun integrator \citep{heun1900}, and the Brio--Wu and
+Orszag--Tang benchmarks \citep{brio1988,orszag1979}. The Athena++ reference code is
+\citet{stone2020athenapp}; TreePM and multipole gravity follow
+\citet{springel2005gadget2,springel2021gadget4} and \citet{dehnen2000}; the supercomoving
+variables are those of \citet{martel1998}; and the encounter model uses the
+Navarro--Frenk--White halo \citep{navarro1997} with Plummer softening \citep{plummer1911}.
+
+\subsection{Governing equations, state and units}
+
+The continuum target is ideal MHD in Lorentz--Heaviside units ($\mu_0=1$) with an ideal gas
+of adiabatic index $\gamma$. The conserved state and equation of state are
+\begin{equation}
+  \mathbf U = (\rho,\;\rho\bv,\;E), \qquad
+  E = \frac{p}{\gamma-1} + \frac{\rho|\bv|^2}{2} + \frac{|\bB|^2}{2},
+  \label{eq:state}
+\end{equation}
+and the system is $\partial_t \mathbf U + \nabla\cdot\mathbf F(\mathbf U,\bB)=0$ with
+\begin{equation}
+  \mathbf F = \left(\rho\bv,\;\;\rho\bv\bv + p_t\mathbf I - \bB\bB,\;\;
+  (E+p_t)\bv - (\bv\cdot\bB)\bB\right)^{\!\mathsf T}, \qquad
+  p_t = p + \frac{|\bB|^2}{2},
+  \label{eq:fluxes}
+\end{equation}
+which reproduces Eqs.~(1)--(3) of \S\ref{sec:intro} in conservative form. The ideal-gas
+relation is $p = (\gamma-1)\rho u_{\mathrm{th}}$ and the specific entropy used for diagnostics
+is $s = p/\rho^{\gamma}$ with conserved $m s$. The adiabatic index is fixed per benchmark
+($5/3$ in the Alfv\'en, loop, blast and vortex tests; $2$ in the Brio--Wu shock tube), and all
+quantities are stored in \texttt{f64}.
+
+On the mesh, the conserved quantity of cell $i$ is the volume integral
+$\bQ_i = V_i(\rho_i,\,\rho_i\bv_i,\,E_i)^{\mathsf T}$, and the finite-volume update is a sum
+of face exchanges,
+\begin{equation}
+  \frac{\dd \bQ_i}{\dd t} = -\sum_{j\in\mathcal N(i)} a_{ij}\widehat{\bF}_{ij},
+  \qquad
+  \widehat{\bF}_{ji} = -\widehat{\bF}_{ij},
+  \label{eq:fv-update}
+\end{equation}
+with $a_{ij}$ the area of the shared face. Because each shared face gives equal and opposite
+contributions, mass, momentum and energy change only by exchange; periodic budgets stay within
+$10^{-10}$ in every validation run (measured conservation is often at machine precision, see
+\S\ref{sec:cosmo}).
+
+In \emph{2.5D} all quantities depend on $(x,y)$ but retain three vector components: $A_z$
+carries the in-plane field and $A_x, A_y$ carry $B_z$. This reduction underlies the M1
+reference solver.
+
+\subsection{Vector potential, gauge and cleaning}
+
+Instead of evolving $\bB$ directly, the scheme evolves a cell-centred vector potential
+$\bA$ (a point value at the geometric centre $\bc_i$ of cell $i$) and defines
+\begin{equation}
+  \bB = \bB_0 + \nabla\times\bA ,
+  \label{eq:B-from-A}
+\end{equation}
+where $\bB_0$ is a fixed periodic mean field. With mesh velocity $\bw$ the potential obeys
+\begin{equation}
+  \frac{D_w\bA}{Dt}
+   = (\bv-\bu)\times\bB - \mathsf H^{\mathsf T}\bA
+   + \big[(\bw-\bu)\cdot\nabla\big]\bA
+   - \eta\bJ + \nabla\phi + \bu\times\bB_0,
+  \label{eq:A-evol}
+\end{equation}
+where $\bu$ is a smooth auxiliary velocity that defines the gauge $\psi=\bu\cdot\bA$,
+$\mathsf H_{ab}=\partial_b u_a$ (so the component $b$ of $\mathsf H^{\mathsf T}\bA$ is
+$\sum_a A_a\partial_b u_a$), $\phi$ is a cleaning scalar, $\bJ=\nabla\times\bB$, and $\eta$ is
+a resistivity that is zero in every run reported here. The cleaning scalar evolves as
+\begin{equation}
+  \frac{D_w\phi}{Dt} = \alpha\,c_s^2\,\nabla\cdot\bA
+   - \beta\,\frac{c_s}{r_{\mathrm{cell}}}\,\phi ,
+  \label{eq:phi-evol}
+\end{equation}
+with $\alpha=1$ and $\beta=0.15$ and a clearing timescale $\tau=r_{\mathrm{cell}}/c_s$.
+The cleaning terms also impose two explicit timestep bounds,
+$\Delta t < r_{\mathrm{cell}}/(\alpha c_s')$ and $\Delta t < r_{\mathrm{cell}}^2/D_{\mathrm{clean}}'$
+with $D_{\mathrm{clean}}=\alpha c_s r_{\mathrm{cell}}/\beta$, where primes denote optionally
+smoothed transport coefficients. This is not Dedner cleaning of $\bB$ and not a Powell
+source-term scheme: $\phi$ damps $\nabla\cdot\bA$, and its gradient enters
+Eq.~(\ref{eq:A-evol}).
+
+In Eulerian form (with the optional resistivity restored) the same equation reads
+\begin{equation}
+  \partial_t\bA = \bv\times\bB - \nabla(\bu\cdot\bA)
+   + \nabla\phi - \eta\bJ .
+  \label{eq:A-euler}
+\end{equation}
+The mean-field term $\bu\times\bB_0$ in Eq.~(\ref{eq:A-evol}) is what makes the Eulerian
+identity exact under a uniform velocity shift: for uniform $\bv=\bu=\bw$ and constant $\bA$,
+$\dot\bA=\bv\times\bB_0$ while $\dot\bB=0$. Tests with a mean field therefore compare the
+physical field $\bB$, not the raw potential.
+
+The auxiliary velocity $\bu$ is a $C^1$ bicubic Hermite field on a periodic Cartesian grid, a
+two-dimensional reduction of the paper's adaptive tricubic construction (Eq.~68 of
+\citet{springel2026moving}); the optional projection of the induction rate is described in
+\S\ref{sec:profiles}. For a fixed mean field $\bB_0$ the gauge scalar is $\psi=\bu\cdot\bA$;
+no separate $\psi$ equation is integrated.
+
+\subsection{Discrete curl from weighted least squares}
+
+For each component $k$ of $\bA$, a linear fit with a free intercept and gradient is performed
+over the direct face neighbours $j$ of cell $i$, using the geometric centres $\bc_i$ and
+face-area weights $a_{ij}$:
+\begin{equation}
+  X_{ij} = (1,\boldsymbol\delta_{ij})^{\mathsf T}, \quad
+  \boldsymbol\delta_{ij} = \bc_j-\bc_i, \qquad
+  M_i = \sum_j a_{ij} X_{ij}X_{ij}^{\mathsf T}, \qquad
+  M_i\,\chi_{i,k} = \sum_j a_{ij}A_{j,k}X_{ij}.
+  \label{eq:lsq}
+\end{equation}
+Here $\chi_{i,k}=(\overline{A}_{i,k},\,\partial_x A_k,\,\partial_y A_k,\,\partial_z A_k)^{\mathsf T}$;
+the fitted intercept $\overline{A}_{i,k}$ need not equal the stored point value $A_{i,k}$.
+With the unlimited gradient matrix $G_{k b}=\partial_b A_k$ (field component first, coordinate
+second) the field is
+\begin{equation}
+  \bB_i = \bB_0 + (G_{zy}-G_{yz},\; G_{xz}-G_{zx},\; G_{yx}-G_{xy}),
+  \label{eq:curl-lsq}
+\end{equation}
+and $\nabla\cdot\bA=\mathrm{tr}\,G$. The same unlimited gradients are used for the current;
+a separately limited copy reconstructs $\bA$ at faces for upwind transport.
+
+An optional quadratic fit uses neighbours plus neighbours of neighbours with the ten-term
+basis
+\begin{equation}
+  \mathbf X = (1,\,d_x,d_y,d_z,\,
+  d_x^2/2,\,d_y^2/2,\,d_z^2/2,\,d_x d_y,\,d_x d_z,\,d_y d_z)^{\mathsf T},
+  \label{eq:quad-basis}
+\end{equation}
+giving an intercept, gradient and symmetric Hessian per component. The implementation solves
+the weighted system with a column-pivoted Householder QR factorisation and records rank and
+conditioning failures rather than silently inserting a pseudo-inverse. The direct-neighbour
+fit stays the default construction for $\bB$ because the wider stencil broadens sharp
+features; the quadratic fit is used for the potential derivatives of the opt-in profile.
+
+The fitted curl converges at second order: initial three-component $L_1$ and $L_2$ errors on
+regular and $15\%$ jittered meshes at $N=8,16,32$ follow a dotted $N^{-2}$ guide
+(Figure~\ref{fig:curlconv}). Nevertheless, a cell-centred least-squares curl is \emph{not}
+machine-precision constrained transport. The solver therefore reports three independent
+discrete divergence measures of $\bB$---from the least-squares fit, the shared-face sum, and
+the limited-face sum---rather than claiming that $\nabla\cdot\bB$ vanishes.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figures/curl_convergence.png}
+  \caption{Initial three-component curl $L_1$ and $L_2$ errors against resolution on regular
+  and $15\%$ jittered meshes, with a second-order guide (repository figure,
+  \texttt{docs/images/vector\_potential/curl\_convergence.png}).}
+  \label{fig:curlconv}
+\end{figure}
+
+\paragraph{Shared face values and curvature-corrected gradients.}
+Revision~2 of the static operators adds a curvature-corrected one-ring gradient and a shared
+field value at the physical face centroid,
+\begin{equation}
+  B_f^{s} = \frac{B_L+B_R}{2}
+   + \frac{(J_L+J_R)\,[x_f-(x_L+x_R)/2]}{2},
+  \label{eq:face-B}
+\end{equation}
+where $J$ is the independent linear fit to neighbouring recovered field samples. The same
+face value enters both cells as one flux with opposite signs. The curvature-corrected curl
+reached orders $1.963$--$1.967$ on irregular meshes with finest relative errors below
+$0.86\%$ (\S\ref{sec:m2b}).
+
+\subsection{Static 3D Voronoi geometry and exact predicates}
+
+Cell volumes, centroids and face moments are computed with exact predicates. All input
+coordinates are dyadic rationals; with a common power-of-two denominator and integer
+generator coordinates $P$, every neighbour image gives an exact constraint in owner-local
+integer coordinates $\bu$,
+\begin{equation}
+  2\,\mathbf d\cdot\bu \leq \mathbf d\cdot\mathbf d,
+  \qquad \mathbf d = P_j + kL - P_i .
+  \label{eq:voronoi-ineq}
+\end{equation}
+Tetrahedra with vertices $0,a,b,c$ are integrated independently:
+\begin{equation}
+  V = \frac{\det(a,b,c)}{6}, \qquad
+  \int x\,\dd V = \frac{V}{4}(a+b+c),
+  \label{eq:tet-volume}
+\end{equation}
+\begin{equation}
+  \int xx^{\mathsf T}\dd V
+   = \frac{V}{20}\Big(aa^{\mathsf T}+bb^{\mathsf T}+cc^{\mathsf T}
+     +(a+b+c)(a+b+c)^{\mathsf T}\Big).
+  \label{eq:tet-moment}
+\end{equation}
+With vertex coordinates $X_i=N_i/D_i$ and a determinant $K$, area and volume weights are formed
+in exact dyadic arithmetic and converted to binary64 only after cancellation; rational results
+receive outward 160-bit dyadic enclosures, so the reference uncertainty does not depend on
+agreement with the candidate.
+
+For a moving rebuild the exact pruning bound is
+\begin{equation}
+  R^2 = \sum_{k=1}^{3}\max(b_{k,-},\,b_{k,+})^2,
+  \label{eq:prune}
+\end{equation}
+where $b_{k,\pm}$ are the six closest axis-aligned bisector distances: a bisector at separation
+$d$ with $|d|^2/2>2R^2$ cannot reach the cell and is removed, while equality is kept so that
+contacts at a box corner remain eligible. Across 54 periodic paths the box test ruled out
+$93.89\%$ of other-generator image planes for the whole timestep, while the pair that briefly
+shared a face survived in both orientations on every path.
+
+For an independent check of the moving-cell rates, a planar bisector
+$x=a-P(y-\tfrac12)-Q(z-\tfrac12)$ splitting a unit cube has the exact volume and first moment
+\begin{equation}
+  V_L=a,\qquad
+  I_L=\int_L \bx\,\dd V
+   = \left(\tfrac12\left[a^2+(P^2+Q^2)/12\right],\;
+     a/2-P/12,\; a/2-Q/12\right).
+  \label{eq:planar-bisector}
+\end{equation}
+The quotient rule on $I_L/V_L$ gives both centroid velocities without the candidate operator.
+
+For a complete periodic Cartesian product the squared Euclidean distance is a sum of three
+independent one-dimensional distances; each positive Voronoi face lies halfway to the next
+plane on its axis and each rectangular vertex has eight nearest periodic sites. A specialised
+builder enumerates the seven bisectors explicitly, retaining both persistent IDs and wrapped
+image shifts, and evaluates cell and face second moments from the rectangular intervals. In
+the M2c mapping it replaced the all-pairs construction (see \S\ref{sec:m2c}).
+
+\subsection{Moving cells: volume and centroid rates}
+
+Consider a shared face of area $A_f$ with unit normal $\mathbf n$ from the left generator to
+the right one, generator separation $d$, face midpoint $\mathbf m$ and area centroid
+$\mathbf f$. With generator velocities $\bw_L,\bw_R$ the normal speed is affine across the
+face; its value at the centroid and its tangential gradient are
+\begin{equation}
+  u_f = \tfrac12(\bw_L+\bw_R)\cdot\mathbf n
+        + (\bw_L-\bw_R)\cdot(\mathbf f-\mathbf m)/d,
+  \qquad
+  \boldsymbol\gamma_f = \frac{(I-\mathbf n\mathbf n^T)(\bw_L-\bw_R)}{d}.
+  \label{eq:face-velocity}
+\end{equation}
+Integrating the face motion with incidence signs $s_{if}$ and the face covariance $M_f$ gives
+the cell volume rate and centroid velocity
+\begin{equation}
+  \dot V_i = \sum_f s_{if}A_f u_f, \qquad
+  \dot{\bc}_i = \frac{1}{V_i}\sum_f s_{if}A_f
+   \Big[(\mathbf f_i-\bc_i)u_f + M_f\boldsymbol\gamma_f\Big].
+  \label{eq:centroid-rates}
+\end{equation}
+For a rotating face shared by two cells, halving the time offset $h$ reduces both the
+volume-rate and centroid-velocity errors about fourfold (minimum observed orders $1.999952$
+and $2.000001$); the 42 oblique cases covered six axis permutations and eight additional
+controls passed (Figure~\ref{fig:centroid-rates}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figures/centroid_rates.png}
+  \caption{Errors in the rate of change of volume and centroid position for a rotating Voronoi
+  face shared by two cells: halving the time offset reduces both errors about fourfold
+  (minimum observed orders $1.999952$ and $2.000001$). Repository figure,
+  \texttt{docs/images/m2c\_centroid/rates.png}.}
+  \label{fig:centroid-rates}
+\end{figure}
+
+For a vertex of the moving mesh, three planes give $\Delta=\det A$ and Cramer numerators $N_k$;
+the slack of the vertex $N/\Delta$ against another plane is a polynomial in time of degree at
+most five stored with exact dyadic coefficients,
+\begin{equation}
+  P_j = b_j\Delta - a_j\cdot N .
+  \label{eq:vertex-slack}
+\end{equation}
+Small new faces are built from homogeneous coordinates before rounding: each vertex
+displacement from the first vertex is
+\begin{equation}
+  d_i = \frac{N_i D_0 - N_0 D_i}{D_i D_0 L},
+  \label{eq:small-face}
+\end{equation}
+so that a tiny polygon far from its generators keeps its shape.
+
+\subsection{Transient faces and the moving-mesh curl}
+
+On a moving mesh a face can appear and vanish inside one timestep and still carry mass, so
+its lifetime is decided exactly. With normalised time $s\in[0,1]$, step $h$, integer image
+offsets $n_j$ and box width $L$, five sites lie on a common sphere when $P(s)=0$ with
+\begin{equation}
+  \mathbf d_j(s) = (\bx_j-\bx_0) + (n_j-n_0)L + s\,h\,(\bw_j-\bw_0),
+  \label{eq:transient-d}
+\end{equation}
+\begin{equation}
+  P(s) = \det\begin{bmatrix}
+    d_{1x} & d_{1y} & d_{1z} & \mathbf d_1\cdot\mathbf d_1\\
+    d_{2x} & d_{2y} & d_{2z} & \mathbf d_2\cdot\mathbf d_2\\
+    d_{3x} & d_{3y} & d_{3z} & \mathbf d_3\cdot\mathbf d_3\\
+    d_{4x} & d_{4y} & d_{4z} & \mathbf d_4\cdot\mathbf d_4
+  \end{bmatrix}.
+  \label{eq:transient-p}
+\end{equation}
+Three columns are linear in $s$ and one is quadratic, so $P$ has degree at most five; all
+binary64 inputs are treated as exact dyadic numbers. The exact reference enclosed the
+time-integrated area of a transient triangular face on all 108 paths, and all six axis
+permutations gave identical rational bounds. On the 36 narrowest paths even 4\,096 uniform
+subdivisions of the step missed the contact, while 8\,192 caught it; the native event
+calculation located both ends of the contact on every path.
+
+For the cell-average field perturbation $\mathbf b$, canonical oriented face area vectors
+$\mathbf S$ and incidence signs $\sigma$, the moving shared-face curl differentiates each
+face exchange once:
+\begin{equation}
+  V_i\,\dot{\mathbf b}_i
+   = \sum_{f\in i}\sigma_{if}
+     \Big(\dot{\mathbf S}_f\times\overline{\bA}_f
+       + \mathbf S_f\times\dot{\overline{\bA}}_f\Big)
+     - \dot V_i\,\mathbf b_i .
+  \label{eq:moving-curl}
+\end{equation}
+The experimental shared-face curl preserves the periodic magnetic mean to a normalised error
+of $1.77\times10^{-17}$, and its cell-average field converges with orders $2.48$--$2.50$ on
+six irregular mesh families.
+
+\subsection{Face fluxes, moving frames and conservation}
+
+Each face moves with velocity $\bw_f$. An HLLD Riemann problem \citep{miyoshi2005hlld} is
+solved in the face's rest frame, and its flux $f'$ is transformed to the laboratory frame:
+\begin{equation}
+  f^{\mathrm{lab}}_{\mathbf p} = f'_{\mathbf p} + \bw_f f_m,
+  \qquad
+  f^{\mathrm{lab}}_E = f'_E + \bw_f\cdot f'_{\mathbf p}
+   + \tfrac12|\bw_f|^2 f_m .
+  \label{eq:galilean-flux}
+\end{equation}
+In components, with $v_n=\bv\cdot\mathbf n$, $w_n=\bw\cdot\mathbf n$,
+$B_n=\bB\cdot\mathbf n$ and $p_t=p+|\bB|^2/2$, the fluxes per unit area are
+\begin{equation}
+  \begin{aligned}
+    F_\rho &= \rho(v_n-w_n),\\
+    \mathbf F_m &= \rho\bv(v_n-w_n) + p_t\mathbf n - B_n\bB,\\
+    F_E &= E(v_n-w_n) + p_t v_n - B_n(\bv\cdot\bB),\\
+    \mathbf F_B &= \bB(v_n-w_n) + B_n(\bu-\bv).
+  \end{aligned}
+  \label{eq:flux-components}
+\end{equation}
+Each shared face adds $-\Delta t\,a_f\,f^{\mathrm{lab}}$ to one cell and
+$+\Delta t\,a_f\,f^{\mathrm{lab}}$ to the other (Eq.~\ref{eq:fv-update}). In the analytic
+two-cell exchange control, measured rates must match Eq.~(\ref{eq:flux-components}) within
+$10^{-10}\max(1,|\mathbf F|)$, and one replayed face must give its two owners exactly opposite
+values in all eight channels.
+
+When a face is transient, the same fluxes are sampled at the actual polygon centroid; the
+exchange rate can be written directly from the site separation $\mathbf d=E-D$ between the two
+sites, $L=\bv\cdot\mathbf d-S$ and $S=|\mathbf d|w_n$, as the eight components multiplied by
+$|\mathbf d|$,
+\begin{equation}
+  \rho L,\qquad
+  \rho\bv L + p_t\mathbf d - (\bB\cdot\mathbf d)\bB,\qquad
+  eL + p_t(\bv\cdot\mathbf d) - (\bB\cdot\mathbf d)(\bv\cdot\bB),\qquad
+  L\bB .
+  \label{eq:flux-rate-d}
+\end{equation}
+The difference between the mean of $g=\rho L$ over a triangular face and its value at the
+centroid $\bc$ is bounded by
+\begin{equation}
+  \tfrac12\left(\max_{\mathrm{face}}|L|\,\|\nabla^2\rho\|
+    + 2\|\bw_E\|\,\|\nabla\rho\|\right)
+  \frac{\sum_{j=1}^3\|\bv_j-\bc\|^2}{12},
+  \label{eq:triangle-bound}
+\end{equation}
+which with directed rounding encloses the mass carried through a transient face. In a
+comparison bin of width $\Delta$ whose interpolated endpoint rates $u,v$ have opposite signs,
+the absolute exchange is
+\begin{equation}
+  J_{\mathrm{net}} = \frac{\Delta}{2}\,\frac{|u|^2+|v|^2}{|u|+|v|}.
+  \label{eq:exchange-bin}
+\end{equation}
+
+Auxiliary origin and frame completion: the volume-weighted gas velocity advances the origin
+with the same two-stage weights as the solver,
+\begin{equation}
+  \bu_V = \frac{\sum_i V_i\,\mathbf P_i/M_i}{\sum_i V_i}, \qquad
+  \mathbf o_* = \mathbf o_n + h\bu_{V,n}, \qquad
+  \mathbf o_{n+1} = \mathbf o_n + \tfrac12 h(\bu_{V,n}+\bu_{V,*}),
+  \label{eq:origin}
+\end{equation}
+and the prescribed frame completion with $\mathbf V_{\mathrm{ref}}=\bv$ adds the last term
+$(\bv_n-w_n)\bB$ of Eq.~(\ref{eq:flux-components}) in the cosmological planar variant
+(see Appendix~\ref{app:equations}).
+
+\subsection{Time integration, stability and the transport profiles}
+\label{sec:profiles}
+
+The default profile (\texttt{paper-global-v2}) advances the gas with the paper's globally
+synchronised two-stage endpoint sequence and rebuilds the mesh when its generators move. The
+opt-in profile accepted for the M1 reference is a method-of-lines Heun update in which every
+rate is re-evaluated, with a least-squares projection of the comoving induction rate (damping
+$\kappa=1$, Jacobi-preconditioned conjugate gradients; a cached sparse-Cholesky preconditioner
+gives the same results to solver tolerance), a double-neighbour quadratic fit for the
+derivatives of $\bA$ and $\phi$, an HLLD/HLL blend weighted by a pressure sensor, and a
+smooth-extrema limiter on $\bA$. Table~\ref{tab:profiles} summarises the differences.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{The two solver profiles. Each element of the opt-in candidate is an explicitly
+  named engineering choice beyond the paper's text.}
+  \label{tab:profiles}
+  \begin{tabular}{@{}p{3.0cm}p{5.6cm}p{6.4cm}@{}}
+    \toprule
+    & Default \texttt{paper-global-v2} & Accepted M1 profile
+      \texttt{bulk-frame-heun-quadratic-v1} \\
+    \midrule
+    Gauge & $\psi=\bu\cdot\bA$ & Bulk frame $\bA=\mathbf a+\mathbf C$,
+      $\dot{\mathbf C}=\mathbf V_{\mathrm{ref}}\times\bB_0$ \\
+    Time integration & Two-stage endpoint sequence & Method-of-lines Heun, every rate
+      re-evaluated \\
+    Rate of $\bA$ & As in the paper & Least-squares projection of the comoving induction
+      rate, damping $\kappa=1$ \\
+    Projection solve & --- & Jacobi-preconditioned CG (standard since 19 Nov 2026) \\
+    $\bA$, $\phi$ derivatives & Direct-neighbour linear fit & Double-neighbour quadratic fit \\
+    Flux & HLLD with HLL fallback & HLLD/HLL blend weighted by a pressure sensor \\
+    Limiter on $\bA$ & Neighbour extrema & Bounds widened where two cells confirm curvature \\
+    Mesh motion & Fixed, rigid, fluid-following or prescribed & Fixed or rigid only \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The most consequential element of the candidate is the limiter, and it came from a measured
+diagnosis. The default limiter clips smooth extrema of $\bA$ that the $\mathbf b\cdot\nabla\bA$
+transport carries through a fixed mesh; that caps the standing Alfv\'en wave's convergence
+order near $1.66$. With the limiter off, or with the smooth-extrema candidate (which
+coincides with ``off'' on the smooth case), the order recovers. The accepted profile pays a
+measured price elsewhere: its smooth-extrema limiter raised fixed-mesh passive-loop transport
+errors by $3$--$10\%$ \citep{khalatyan2026equations}.
+
+\paragraph{Time accuracy on a deforming mesh.}
+Halving the timestep cuts the final magnetic error about fourfold with the covariant Heun
+update (measured orders $2.00$--$2.01$ on $6^3$ cells); the older finite-endpoint update
+reached final orders of only $1.00$--$1.19$ even though its first predictor was second order
+(Figure~\ref{fig:temporal}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/m2c_temporal.png}
+  \caption{Magnetic-field timestep error for the translating and stationary helices on
+  deforming cells. Halving the timestep reduces the final error about fourfold; the older
+  finite-endpoint update reached final orders of only $1.00$--$1.19$. Each curve uses the same
+  spatial equations and a separately integrated RK4 reference. Repository figure
+  \texttt{results/m2c\_temporal/9d1c92a4f8/temporal-6.png}.}
+  \label{fig:temporal}
+\end{figure}
+
+\paragraph{Stability of the blended upwind point transport.}
+For the quadratic face-transport family the increment from a centroid to a face displaced by
+$\mathbf d$ is built from the gradient and Hessian of the periodic quadratic fit,
+\begin{equation}
+  p_i(\mathbf d) = \mathbf g_i\cdot\mathbf d + q_i(\mathbf d), \qquad
+  q_i(\mathbf d) = \tfrac12\mathbf d^{\mathsf T}H_i\mathbf d,
+  \label{eq:quad-transport}
+\end{equation}
+with one smooth-extrema multiplier $\theta_i$ scaling both terms. The receiver input is
+\begin{equation}
+  r_{if} = (a_j-a_i) + \theta_j p_j(\mathbf d_{jf}) - \theta_i q_i(\mathbf d_{if}),
+  \label{eq:receiver-input}
+\end{equation}
+and a compact donor slope removes broad-stencil curvature,
+\begin{equation}
+  a_j - \tfrac12\mathbf d_{ij}^{\mathsf T}H_i\mathbf d_{ij},
+  \label{eq:compact-donor}
+\end{equation}
+so that a linear face fit recovers the exact gradient of quadratic data on unequal cells. A
+compact upwind point increment uses centroid chords $\mathbf r=\bc_p-\bc_j$,
+\begin{equation}
+  s_{jf} = \mathbf g_j\cdot\mathbf d_j + q_j(\mathbf d_j)
+   - \tfrac14 q_j(\mathbf r)
+   + \tfrac16(a_p-a_j-\mathbf g_j\cdot\mathbf r),
+  \label{eq:compact-upwind}
+\end{equation}
+and the receiver's linear-fit input becomes
+\begin{equation}
+  (a_j-a_i) + \theta_j s_{jf}
+   - \theta_i\left(q_i(\mathbf d_i)-\tfrac1{12}q_i(\mathbf r)\right),
+  \qquad \mathbf d_i=\bx_f-\bc_i .
+  \label{eq:receiver-input2}
+\end{equation}
+Two blended upwind points were studied. With $\beta=\tfrac{7}{16}\min(\theta_u,\theta_d)$
+the downstream weight gives a centred sample with one-eighth of the original upwind
+dissipation; the low-dissipation point profile keeps a fraction $\sigma=1/32$ of upwind
+dissipation through a downstream weight $31/64$:
+\begin{align}
+  p_f &= p_u + \tfrac{7}{16}\min(\theta_u,\theta_d)\,(p_d-p_u),
+  \label{eq:blend-716}\\
+  p_f &= p_u + \tfrac{31}{64}\min(\theta_u,\theta_d)\,(p_d-p_u).
+  \label{eq:blend-3164}
+\end{align}
+For the uniform orthogonal lattice with $z=-x+iy$, the Heun amplification satisfies
+\begin{equation}
+  |1+z+z^2/2|^2 = 1-2x+2x^2-x^3-xy^2+\tfrac14(x^2+y^2)^2 \le 1,
+  \label{eq:heun-amplification}
+\end{equation}
+and with face-weight limit $C\le 0.15$ the bound holds, which proves the unrestricted uniform
+operator stable (irregular geometry and active limiting are checked numerically). For the
+low-dissipation blend the same bound gives
+\begin{equation}
+  x \le 0.00625, \qquad
+  y^4 \le (13\,C^3/\sigma)\,x \le 1.404\,x,
+  \label{eq:low-diss-bound}
+\end{equation}
+so the existing timestep limit suffices.
+
+\subsection{Mesh motion, Lloyd regularisation and refinement}
+
+Three classes of motion are implemented: fixed or rigidly transported (the validation
+family), fluid-following with a smooth auxiliary velocity, and prescribed generator paths.
+Lloyd-type centroidal corrections \citep{lloyd1982} improve cell quality through a predictive
+correction: each generator velocity is corrected towards the centroid $\bc_i^{(k)}$ of a
+freshly built predicted mesh,
+\begin{equation}
+  \mathbf d_i = \bc_i^{(k)} - (\mathbf r_i + \Delta t\,\bv_i),
+  \qquad
+  \bw_i^{(k+1)} = \bv_i
+   + \frac{\mathbf d_i}{\Delta t}
+     \min\!\left(1,\; \frac{f\,c_{s,i}\Delta t}{\|\mathbf d_i\|}\right),
+  \label{eq:lloyd}
+\end{equation}
+limited to a fraction $f$ of the local sound speed; the opt-in default takes up to five
+iterations with $f=0.1$, and the cosmological planar experiment caps the correction at half
+the local sound speed.
+
+Cell refinement inserts a new site when a dense cell carries enough mass. In the registered
+planar experiment ($64^2$ sites, \S\ref{sec:cosmo-planar}) the rule marks cells above four
+times the mean gas density and $0.75$ times the initial gas mass per cell, selects
+non-adjacent parents in descending density-times-mass order (ties by persistent id) up to
+$N_{\mathrm{initial}}/64$, keeps the parent site and inserts the new site at $70\%$ of the way
+to its farthest vertex, clips the new polygon against every possible old donor in a periodic
+chart, and transfers each overlapping fraction of the donor's full conserved vector once with
+coverage checks on both sides. No deletions were performed in that experiment.
+
+\subsection{Individual (dyadic) time bins}
+
+When neighbouring cells advance at different rates, both must receive the same flux with
+opposite signs; the slower cell stores its share as a pending deposit until it advances.
+Time bins are dyadic multiples of a base step. A restart test stops while some deposits are
+still pending: on a registered two-level schedule, halving the timestep reduced the magnetic
+error by about a factor of four.
+
+Letting the fluid select its own schedule exposed a failure mode: the local wave speed can
+change after a cell has chosen its step. Both initial runs needed retries, and reserving one
+eighth of each starting Courant limit left enough room in the two $16^3$ tests; the fixed and
+translating vortices then completed 10 and 11 mixed intervals without a retry, ending at
+$t=1/64$. A restart with individual clocks is accepted only if the resumed state matches the
+original run bit for bit (\S\ref{sec:hpc}). A long run with local timesteps on a deforming
+grid remains open.
+
+\subsection{Cosmological variables, gravity and the coupled driver}
+\label{sec:cosmo-method}
+
+For the cosmological experiments of \S\ref{sec:cosmo} the solver uses supercomoving variables,
+\begin{equation}
+  \dd\tau = \frac{\dd t}{a^2},\qquad
+  \mathbf q = a\,\bv_{\mathrm{pec}},\qquad
+  \rho_{\mathrm{sc}} = a^3\rho,\qquad
+  P_{\mathrm{sc}} = a^5 P,
+  \label{eq:supercomoving}
+\end{equation}
+in which a uniform adiabatic expansion with $\gamma=5/3$ is stationary; the source kick uses
+$\int \dd t/a$ and thermal energy is kept unchanged in each kick. A synchronous
+kick--drift--kick (KDK) update advances gas and particles with the same kick factors before and
+after each simultaneous hydro step and drift.
+
+The long-range force uses a periodic particle-mesh (PM) solve (TSC assignment, Fourier filter,
+gather), which is compensated by a short-range octree force \citep{barneshut1986} with Gaussian
+split. The tree implementation follows the mutual-interaction requirement
+\citep{dehnen2000}: particles are sorted in stable
+particle-ID order and split at geometric midplanes down to 16 particles per leaf, a
+coincident-coordinate stop, or depth 48. Each node stores mass $M$, centre of mass
+$\mathbf R$, enclosing radius and the full second moment
+$\mathbf S=\sum_i m_i\mathbf d_i\mathbf d_i^{\mathsf T}$, $\mathbf d_i=\bx_i-\mathbf R$. For
+disjoint nodes $A,B$, with $\mathbf r=\mathrm{minimum\_image}(\mathbf R_B-\mathbf R_A)$,
+$s=|\mathbf r|$ and $b=\mathrm{radius}_A+\mathrm{radius}_B$ plus a round-off guard, the walk
+prunes $s-b\ge c$ (at the Gaussian cutoff), accepts a group only if $b<\theta s$, $s-b$ exceeds
+the spline radius and $s+b<c$ (the last condition ensures a unique common image), and opens
+otherwise; $\theta=0$ fully opens the tree. Exact leaf pairs use the same shifted potential
+$K(s)=-\mathrm{erfc}(\alpha s)/s+\mathrm{erfc}(\alpha c)/c$ with
+$\alpha=1/(2\,\text{smoothing length})$. For accepted groups with monopole and quadrupole
+terms the radial force factor $f=K'(s)/s$ and its derivatives are
+\begin{equation}
+  D = \frac{4\alpha^3 e^{-\alpha^2 s^2}}{\sqrt{\pi}},\qquad
+  h = \frac{f'(s)}{s}=-\frac{3f+D}{s^2},\qquad
+  j = \frac{h'(s)}{s}=\frac{2\alpha^2 D-5h}{s^2},
+  \label{eq:tree-derivs}
+\end{equation}
+\begin{equation}
+  \mathbf H = f\mathbf I + h\,\mathbf r\mathbf r^{\mathsf T},\qquad
+  \mathbf T = M_B\mathbf S_A + M_A\mathbf S_B,
+  \label{eq:tree-hessian}
+\end{equation}
+\begin{equation}
+  U = G\left[M_A M_B K + \tfrac12(\mathbf T:\mathbf H)\right],\qquad
+  \mathbf F_A = G\left[\left(M_A M_B f + \tfrac12(h\,\mathrm{tr}\mathbf T
+    + j\,\mathbf r^{\mathsf T}\mathbf T\mathbf r)\right)\mathbf r + h\,\mathbf T\mathbf r\right],
+  \label{eq:tree-force}
+\end{equation}
+with $\mathbf F_B=-\mathbf F_A$. The trace contributes because the screened potential has a
+non-zero Laplacian. Differentiating $U$ gives the acceleration and potential of a member of
+$A$,
+\begin{equation}
+  \mathbf a_i = \frac{\mathbf F_A}{M_A} - G M_B\mathbf H\mathbf d,\qquad
+  \phi_i = G\left[M_B K + \tfrac12(\mathbf S_B:\mathbf H)
+    + \tfrac12 M_B\mathbf d^{\mathsf T}\mathbf H\mathbf d\right]
+    - \frac{\mathbf F_A}{M_A}\cdot\mathbf d .
+  \label{eq:tree-accel}
+\end{equation}
+Internal tidal torque is $+G h\,\mathbf r\times(\mathbf T\mathbf r)$, cancelling the orbital
+contribution $-\mathbf r\times\mathbf F_A$ in the common chart. The implementation is a
+serial reference walk; the shared PM field acts on the coarse clock and a short pair belongs
+to the larger bin index of its two members.
+
+For resolved galaxy encounters the halo is a live truncated Navarro--Frenk--White halo and
+the gas disc is exponential; projected densities are computed with the softened kernel
+\begin{equation}
+  \Sigma_\epsilon(x,y) = \sum_i
+  \frac{m_i\epsilon^2}{\pi\left[(x-x_i)^2+(y-y_i)^2+\epsilon^2\right]^2}.
+  \label{eq:softened-kernel}
+\end{equation}
+The collisionless 100-particle-per-galaxy merger uses direct pair forces and a fixed Plummer
+softening; at its final time the innermost 100 particles include 49 from one progenitor and
+51 from the other, and a run with half the timestep reproduces the sustained core overlap.
+
+\subsection{Software architecture}
+\label{sec:architecture}
+
+OpenMHD-RS is written in Rust 2024 with \texttt{f64} scientific state and is released under
+the MIT licence. The Cargo workspace separates the equation-level kernels from the
+orchestration layers (crate contents as summarised in the repository overview):
+\begin{itemize}
+  \item \texttt{mhd-core}: ideal-gas states, HLLD/HLL/Rusanov fluxes in moving face frames;
+  \item \texttt{moving-mesh}: periodic 2D and bounded or periodic 3D Voronoi geometry,
+        reconstruction stencils, moving-cell geometry and Lloyd regularisation;
+  \item \texttt{mhd-vector-pot}: 2.5D vector-potential evolution and checkpointing, 3D
+        reconstruction, the shared-face curl and its smooth-motion derivative;
+  \item \texttt{mhd-planar}: planar coupled reference supply (used by the vortex movie);
+  \item \texttt{gravity}: direct collisionless gravity and kick--drift--kick evolution;
+  \item \texttt{cosmology}: expanding-box variables and coupled gas plus dark-matter drivers,
+        including the TreePM examples;
+  \item \texttt{mhd-io}: checkpoint codec and atomic writes;
+  \item \texttt{apps/openmhd}, \texttt{apps/openmhd-mpi}, \texttt{apps/field-loop}: command
+        line drivers, including MPI and hybrid executables; \texttt{mhd-parallel} carries MPI
+        ownership.
+\end{itemize}
+Parallelism is two-dimensional: MPI ranks own cells and faces, and Rayon threads execute the
+local kernels. Checkpoint/restart is native and includes the pending-state bookkeeping needed
+by individual clocks; content hashes are checked, and a restart is accepted only if the
+resumed state matches the original run bit for bit or within the registered tolerance. Long
+validation campaigns run as independent REANA workflows, one per benchmark case, submitted
+concurrently with declared threads and memory.
