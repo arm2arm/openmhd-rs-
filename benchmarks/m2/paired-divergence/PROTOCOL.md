@@ -91,6 +91,25 @@ scaled differences of the *cubic* stencil at 64³ were also known. Not seen:
 the compact stencil on localized fields at 64³, the static wave, the largest
 cell values and any 64³ family on displaced or deforming cells.
 
+## Amendment, 22 December 2026: 128³ localized fields
+
+Written after the first localized result and before any 128³ run.
+
+On 16³–64³ the compact stencil failed. The paired orders were 1.62–1.78 and
+the `xyz` field order was 1.785, all below 1.8. The `xy` field order was
+1.803, and every size limit passed. **This verdict stays failed.**
+
+At 16³ the field error is 28% and 31%, so that mesh does not resolve the
+cutoff. Between 32³ and 64³ alone the paired orders are near 1.9. The
+registered gate fits the finest three meshes, so the same limits are applied
+once more to 32³, 64³ and 128³, with sizes read at 128³. This is a second,
+separately labelled verdict. It closes nothing if any order is below 1.8.
+
+The 128³ averages come from the same surface and volume integrals, split over
+processes by `reference.py`. That script must first reproduce the certified
+64³ averages to 1e-12 of the field scale. The two integrals must agree within
+the unchanged 1e-5 uncertainty limit.
+
 ## References
 
 - V. Springel, A. C. Mayer, R. Pakmor, 2026, [arXiv:2609.35989v1](https://arxiv.org/abs/2609.35989v1)

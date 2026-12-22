@@ -1,14 +1,16 @@
 """Paired divergence of the compact shared-face curl on one localized field.
 
-usage: localized.py xy|xyz N REFERENCE.npz PROFILES THREADS WORKDIR
-REFERENCE is the certified average on seed 1, PROFILES the built
-`m2c-curl-profiles`. Prints the same rows as `moving-wave-ladder static`.
+usage: localized.py xy|xyz N REFERENCE.npz PROFILES THREADS WORKDIR [PROCESSES]
+REFERENCE is the certified average on seed 1. It is computed there first if
+the file does not exist. PROFILES is the built `m2c-curl-profiles`. Prints the same rows as `moving-wave-ladder static`.
 """
 from pathlib import Path
 import subprocess
 import sys
 
 import numpy as np
+
+from reference import average
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "reana"))
 from m2b_periodic_geometry import irregular_with_ridges  # noqa: E402
@@ -21,10 +23,12 @@ LENGTH = 1 / B_SCALE
 EXPONENTS = {"xy": (1, 1, 0), "xyz": (1, 1, 1)}
 
 
-def main(name, n, reference, program, threads, folder):
+def main(name, n, reference, program, threads, folder, processes="1"):
     n, folder = int(n), Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     mesh, vertices, groups = irregular_with_ridges(n, positions(n, "seed1"))
+    if not Path(reference).exists():
+        average(mesh, vertices, groups, EXPONENTS[name], int(processes), reference)
     known = np.load(reference)
     gaps = [float(np.max(np.abs(known["volume"]/mesh["vol"] - 1))),
             float(np.max(np.abs(known["centroids"] - mesh["cell"])))*n]

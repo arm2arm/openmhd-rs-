@@ -1,4 +1,6 @@
-"""Apply PROTOCOL.md to FIELD and PAIR rows. usage: verdict.py FILE..."""
+"""Apply PROTOCOL.md to FIELD and PAIR rows. usage: verdict.py [--fine] FILE...
+
+--fine reads 32³, 64³ and 128³ for the localized amendment."""
 import re
 import sys
 
@@ -16,12 +18,14 @@ def family(label):
     return "-".join(["evolved", parts[0], *parts[2:4]]), int(parts[1])
 
 
-def slope(errors):
-    return float(np.polyfit(-np.log(MESHES[:len(errors)]), np.log(errors), 1)[0])
+def slope(meshes, errors):
+    return float(np.polyfit(-np.log(meshes), np.log(errors), 1)[0])
 
 
 def main(paths):
     fields, pairs = {}, {}
+    fine = paths[:1] == ["--fine"]
+    paths, meshes = (paths[1:], (32, 64, 128)) if fine else (paths, MESHES)
     for path in paths:
         for line in open(path):
             words = line.split()
@@ -34,15 +38,17 @@ def main(paths):
     for name in sorted({key[0] for key in pairs}):
         local = name.startswith("localized")
         limit = .10 if local else .02
-        done = [n for n in MESHES if (name, n) in fields]
-        complete = done == list(MESHES)
+        if fine and not local:
+            continue
+        done = [n for n in meshes if (name, n) in fields]
+        complete = done == list(meshes)
         checks = {}
         if len(done) > 1:
             absolute, error = zip(*(fields[name, n] for n in done))
             print(f"\n{name}: field L1 " + " ".join(f"{e:.3%}" for e in error)
-                  + f", order {slope(absolute):.3f}")
+                  + f", order {slope(done, absolute):.3f}")
             if complete and local:
-                checks["field order"] = slope(absolute) >= 1.8
+                checks["field order"] = slope(done, absolute) >= 1.8
                 checks["field error"] = error[-1] <= limit
         for operator in OPERATORS:
             if len(done) < 2:
@@ -54,7 +60,7 @@ def main(paths):
             print(f"  {operator:12} raw " + " ".join(f"{v:.4f}" for v in raw)
                   + " | exact " + " ".join(f"{v:.4f}" for v in exact)
                   + " | pair " + " ".join(f"{v:.4f}" for v in pair)
-                  + f" | order {slope(scaled):.2f} | relative {relative[-1]:.3%}"
+                  + f" | order {slope(done, scaled):.2f} | relative {relative[-1]:.3%}"
                   + f" | max {max(largest[-1:]):.1e} | injected {bad[-1]:.2%}"
                   + f" | strict {'pass' if strict else 'fail'}")
             checks[f"{operator} falls"] = falls
@@ -63,7 +69,7 @@ def main(paths):
             if operator == "face_mean":
                 checks["global sum"] = max(total) <= 1e-12
             if complete:
-                checks[f"{operator} order"] = slope(scaled) >= 1.8
+                checks[f"{operator} order"] = slope(done, scaled) >= 1.8
                 checks[f"{operator} size"] = relative[-1] <= limit
                 if not local:
                     checks[f"{operator} largest"] = largest[-1] <= 1e-2
