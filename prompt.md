@@ -2962,6 +2962,24 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 ## 2026-12-21
 
+**22:13:00 · Claude Code (owner answers to two questions, approximate UTC)**
+
+> 1 yes, 2 find out the best way
+
+Question 1 asked to push, open and merge the M2 curl guard and M3 owner-demand branches once their checks pass. Question 2 asked how M2 should treat the strict divergence decrease on irregular meshes.
+
+**22:28:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can you review all project and make milestones status, which is most show stopper?
+
+**22:31:30 · Claude Code (user, in this session, approximate UTC)**
+
+> Fix M2 3D moving-mesh MHD	34/39	Blocked	Accuracy on irregular and deforming meshes
+
+**23:04:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the current status is the bug with TreePM fixed? or M3 done? or M2?
+
 **23:09:00 · Claude Code (user, in this session, approximate UTC)**
 
 > the parallel treePM algorithm looks like not implemented in parallel manner, what about peano hylbert curves loadbalancing and bhtree or kdtree for short ranges forces? I think we discussed long time ago to  implement it, and there where amyn imßlementations trials, go head and fix M3 we want to carry large scale cosmological simulations soon.
@@ -2991,3 +3009,9 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **00:50:00 · Claude Code (user, in this session, approximate UTC)**
 
 > follow all milestones  m2-m5, go one by one and solve them
+
+**06:33:00 · Claude Code (owner answer to two questions, approximate UTC)**
+
+> 2
+
+Question 1 asked for approval of the 64³ M2 runs. Question 2 asked to push and merge the divergence, coarse event clock, distributed TreePM and faster-check branches through pull requests. The answer was taken as yes to question 2 only.

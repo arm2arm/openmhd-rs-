@@ -1,0 +1,1083 @@
+{
+ "cases": [
+  {
+   "n": 16,
+   "seed": 2026122101,
+   "signed": 1.231653667943533e-15,
+   "exact": {
+    "cell_ls": 3.675905011060254,
+    "face_mean": 6.078318693945326,
+    "face_limited": 7.35361057384743
+   },
+   "controls": {
+    "rough second order": {
+     "l1": 0.005240267364704648,
+     "raw": {
+      "cell_ls": 3.7034416049460166,
+      "face_mean": 6.097984484810989,
+      "face_limited": 7.359355232775249
+     },
+     "residual": {
+      "cell_ls": 0.4368415931190314,
+      "face_mean": 0.45527594320394676,
+      "face_limited": 0.7012351412318584
+     }
+    },
+    "rough order 1.5": {
+     "l1": 0.005240267364704648,
+     "raw": {
+      "cell_ls": 3.7034416049460166,
+      "face_mean": 6.097984484810989,
+      "face_limited": 7.359355232775249
+     },
+     "residual": {
+      "cell_ls": 0.4368415931190314,
+      "face_mean": 0.45527594320394676,
+      "face_limited": 0.7012351412318584
+     }
+    },
+    "smooth first order": {
+     "l1": 0.05040046451232205,
+     "raw": {
+      "cell_ls": 4.704753584742667,
+      "face_mean": 6.754070382308547,
+      "face_limited": 7.906155259909142
+     },
+     "residual": {
+      "cell_ls": 2.948079281360879,
+      "face_mean": 2.949393759958826,
+      "face_limited": 3.078328083732503
+     }
+    },
+    "sparse spikes": {
+     "l1": 0.003807773589580859,
+     "raw": {
+      "cell_ls": 6.687803381797669,
+      "face_mean": 8.50695388802261,
+      "face_limited": 11.437331164895237
+     },
+     "residual": {
+      "cell_ls": 5.544763063225221,
+      "face_mean": 5.895068720428771,
+      "face_limited": 8.830890918165899
+     }
+    },
+    "decaying amplitude": {
+     "l1": 0.0,
+     "raw": {
+      "cell_ls": 3.675905011060254,
+      "face_mean": 6.078318693945326,
+      "face_limited": 7.35361057384743
+     },
+     "residual": {
+      "cell_ls": 0.0,
+      "face_mean": 0.0,
+      "face_limited": 0.0
+     }
+    },
+    "recovering amplitude": {
+     "l1": 0.5,
+     "raw": {
+      "cell_ls": 1.837952505530127,
+      "face_mean": 3.039159346972663,
+      "face_limited": 3.676805286923715
+     },
+     "residual": {
+      "cell_ls": 1.837952505530127,
+      "face_mean": 3.039159346972663,
+      "face_limited": 3.676805286923715
+     }
+    }
+   }
+  },
+  {
+   "n": 16,
+   "seed": 2026122102,
+   "signed": 7.719519468096792e-16,
+   "exact": {
+    "cell_ls": 3.6543418308768003,
+    "face_mean": 6.02259758264768,
+    "face_limited": 7.3828299304271265
+   },
+   "controls": {
+    "rough second order": {
+     "l1": 0.005192259927807903,
+     "raw": {
+      "cell_ls": 3.690307055777985,
+      "face_mean": 6.0435768204498235,
+      "face_limited": 7.402077299597049
+     },
+     "residual": {
+      "cell_ls": 0.42750060705718185,
+      "face_mean": 0.44650089307525,
+      "face_limited": 0.6903302230675872
+     }
+    },
+    "rough order 1.5": {
+     "l1": 0.005192259927807903,
+     "raw": {
+      "cell_ls": 3.690307055777985,
+      "face_mean": 6.0435768204498235,
+      "face_limited": 7.402077299597049
+     },
+     "residual": {
+      "cell_ls": 0.42750060705718185,
+      "face_mean": 0.44650089307525,
+      "face_limited": 0.6903302230675872
+     }
+    },
+    "smooth first order": {
+     "l1": 0.050400704334007694,
+     "raw": {
+      "cell_ls": 4.695724342008252,
+      "face_mean": 6.70739782097412,
+      "face_limited": 7.88602537298135
+     },
+     "residual": {
+      "cell_ls": 2.9479380620484594,
+      "face_mean": 2.9494070361093367,
+      "face_limited": 3.0818732254227137
+     }
+    },
+    "sparse spikes": {
+     "l1": 0.004589211761324044,
+     "raw": {
+      "cell_ls": 7.884956233231203,
+      "face_mean": 9.649258814373665,
+      "face_limited": 12.993334810077044
+     },
+     "residual": {
+      "cell_ls": 7.004826236364521,
+      "face_mean": 7.600610318660613,
+      "face_limited": 10.683122132132935
+     }
+    },
+    "decaying amplitude": {
+     "l1": 0.0,
+     "raw": {
+      "cell_ls": 3.6543418308768003,
+      "face_mean": 6.02259758264768,
+      "face_limited": 7.3828299304271265
+     },
+     "residual": {
+      "cell_ls": 0.0,
+      "face_mean": 0.0,
+      "face_limited": 0.0
+     }
+    },
+    "recovering amplitude": {
+     "l1": 0.5,
+     "raw": {
+      "cell_ls": 1.8271709154384002,
+      "face_mean": 3.01129879132384,
+      "face_limited": 3.6914149652135633
+     },
+     "residual": {
+      "cell_ls": 1.8271709154384002,
+      "face_mean": 3.01129879132384,
+      "face_limited": 3.6914149652135633
+     }
+    }
+   }
+  },
+  {
+   "n": 16,
+   "seed": 2026122103,
+   "signed": 4.2327252813834093e-16,
+   "exact": {
+    "cell_ls": 3.6272801893975197,
+    "face_mean": 5.93036043574496,
+    "face_limited": 7.488027837714516
+   },
+   "controls": {
+    "rough second order": {
+     "l1": 0.005180370790457509,
+     "raw": {
+      "cell_ls": 3.655842589374478,
+      "face_mean": 5.9465165640728825,
+      "face_limited": 7.485627673966977
+     },
+     "residual": {
+      "cell_ls": 0.42512881213965514,
+      "face_mean": 0.4439960175656444,
+      "face_limited": 0.6963052687869014
+     }
+    },
+    "rough order 1.5": {
+     "l1": 0.005180370790457509,
+     "raw": {
+      "cell_ls": 3.655842589374478,
+      "face_mean": 5.9465165640728825,
+      "face_limited": 7.485627673966977
+     },
+     "residual": {
+      "cell_ls": 0.42512881213965514,
+      "face_mean": 0.4439960175656444,
+      "face_limited": 0.6963052687869014
+     }
+    },
+    "smooth first order": {
+     "l1": 0.05039760386569105,
+     "raw": {
+      "cell_ls": 4.675153168510103,
+      "face_mean": 6.625336442367234,
+      "face_limited": 7.988494123542315
+     },
+     "residual": {
+      "cell_ls": 2.9482850619531518,
+      "face_mean": 2.9492552204900346,
+      "face_limited": 3.082827790079727
+     }
+    },
+    "sparse spikes": {
+     "l1": 0.003965248796571463,
+     "raw": {
+      "cell_ls": 7.176854426358442,
+      "face_mean": 8.8122227032246,
+      "face_limited": 12.080484936304712
+     },
+     "residual": {
+      "cell_ls": 6.212042184395729,
+      "face_mean": 6.507245233702129,
+      "face_limited": 9.856430284985597
+     }
+    },
+    "decaying amplitude": {
+     "l1": 0.0,
+     "raw": {
+      "cell_ls": 3.6272801893975197,
+      "face_mean": 5.93036043574496,
+      "face_limited": 7.488027837714516
+     },
+     "residual": {
+      "cell_ls": 0.0,
+      "face_mean": 0.0,
+      "face_limited": 0.0
+     }
+    },
+    "recovering amplitude": {
+     "l1": 0.5,
+     "raw": {
+      "cell_ls": 1.8136400946987599,
+      "face_mean": 2.96518021787248,
+      "face_limited": 3.744013918857258
+     },
+     "residual": {
+      "cell_ls": 1.8136400946987599,
+      "face_mean": 2.96518021787248,
+      "face_limited": 3.744013918857258
+     }
+    }
+   }
+  },
+  {
+   "n": 32,
+   "seed": 2026122101,
+   "signed": 3.5136824005910228e-15,
+   "exact": {
+    "cell_ls": 1.4395425963045891,
+    "face_mean": 4.662120418932116,
+    "face_limited": 2.179860644946214
+   },
+   "controls": {
+    "rough second order": {
+     "l1": 0.001301802597681112,
+     "raw": {
+      "cell_ls": 1.4532594344793637,
+      "face_mean": 4.667608238188044,
+      "face_limited": 2.19303072033753
+     },
+     "residual": {
+      "cell_ls": 0.20008021318068764,
+      "face_mean": 0.2099354707520692,
+      "face_limited": 0.3257362835335365
+     }
+    },
+    "rough order 1.5": {
+     "l1": 0.0018410268891731543,
+     "raw": {
+      "cell_ls": 1.4669182917818724,
+      "face_mean": 4.672642897942072,
+      "face_limited": 2.2086901758890525
+     },
+     "residual": {
+      "cell_ls": 0.2829561510426288,
+      "face_mean": 0.29689358996075815,
+      "face_limited": 0.46044878153525587
+     }
+    },
+    "smooth first order": {
+     "l1": 0.025225581233423007,
+     "raw": {
+      "cell_ls": 2.081173122920237,
+      "face_mean": 4.898138755597847,
+      "face_limited": 2.63390871440829
+     },
+     "residual": {
+      "cell_ls": 1.5016760439886134,
+      "face_mean": 1.5021836091757255,
+      "face_limited": 1.5185505289711752
+     }
+    },
+    "sparse spikes": {
+     "l1": 0.0010931931854176093,
+     "raw": {
+      "cell_ls": 6.468637566760716,
+      "face_mean": 8.051259285342377,
+      "face_limited": 9.63628095162897
+     },
+     "residual": {
+      "cell_ls": 6.303755156223193,
+      "face_mean": 6.555666446568488,
+      "face_limited": 9.387413497776556
+     }
+    },
+    "decaying amplitude": {
+     "l1": 0.30000000000000004,
+     "raw": {
+      "cell_ls": 1.0076798174132147,
+      "face_mean": 3.2634842932524726,
+      "face_limited": 1.525902451462346
+     },
+     "residual": {
+      "cell_ls": 0.43186277889137725,
+      "face_mean": 1.3986361256796311,
+      "face_limited": 0.6539581934838619
+     }
+    },
+    "recovering amplitude": {
+     "l1": 0.125,
+     "raw": {
+      "cell_ls": 1.2595997717665148,
+      "face_mean": 4.079355366565606,
+      "face_limited": 1.9073780643279343
+     },
+     "residual": {
+      "cell_ls": 0.17994282453807403,
+      "face_mean": 0.582765052366513,
+      "face_limited": 0.2724825806182766
+     }
+    }
+   }
+  },
+  {
+   "n": 32,
+   "seed": 2026122102,
+   "signed": 9.743724924127228e-16,
+   "exact": {
+    "cell_ls": 1.4312484916378545,
+    "face_mean": 4.611851209256984,
+    "face_limited": 2.1727213900720543
+   },
+   "controls": {
+    "rough second order": {
+     "l1": 0.001295957117808796,
+     "raw": {
+      "cell_ls": 1.4435515828767445,
+      "face_mean": 4.61521930295865,
+      "face_limited": 2.1893162876045134
+     },
+     "residual": {
+      "cell_ls": 0.2011003724303386,
+      "face_mean": 0.21099196640713952,
+      "face_limited": 0.3239409477455472
+     }
+    },
+    "rough order 1.5": {
+     "l1": 0.0018327601322591458,
+     "raw": {
+      "cell_ls": 1.4567709023775393,
+      "face_mean": 4.619437174125039,
+      "face_limited": 2.2064413770771547
+     },
+     "residual": {
+      "cell_ls": 0.2843988740892654,
+      "face_mean": 0.29838770044474444,
+      "face_limited": 0.4580532000356264
+     }
+    },
+    "smooth first order": {
+     "l1": 0.025225691637734467,
+     "raw": {
+      "cell_ls": 2.0730080885047486,
+      "face_mean": 4.850476728188702,
+      "face_limited": 2.6243294635837193
+     },
+     "residual": {
+      "cell_ls": 1.5016882119035424,
+      "face_mean": 1.5021771012257288,
+      "face_limited": 1.5186971849434905
+     }
+    },
+    "sparse spikes": {
+     "l1": 0.00111991102214297,
+     "raw": {
+      "cell_ls": 6.9792697165026505,
+      "face_mean": 8.505205427395063,
+      "face_limited": 10.072279319829299
+     },
+     "residual": {
+      "cell_ls": 6.839418929854123,
+      "face_mean": 7.192730563783335,
+      "face_limited": 9.8530358427994
+     }
+    },
+    "decaying amplitude": {
+     "l1": 0.30000000000000004,
+     "raw": {
+      "cell_ls": 1.0018739441464983,
+      "face_mean": 3.2282958464798757,
+      "face_limited": 1.520904973050436
+     },
+     "residual": {
+      "cell_ls": 0.4293745474913566,
+      "face_mean": 1.383555362777092,
+      "face_limited": 0.6518164170216171
+     }
+    },
+    "recovering amplitude": {
+     "l1": 0.125,
+     "raw": {
+      "cell_ls": 1.252342430183126,
+      "face_mean": 4.03536980809985,
+      "face_limited": 1.9011312163130487
+     },
+     "residual": {
+      "cell_ls": 0.17890606145473206,
+      "face_mean": 0.5764814011571241,
+      "face_limited": 0.27159017375900685
+     }
+    }
+   }
+  },
+  {
+   "n": 32,
+   "seed": 2026122103,
+   "signed": 3.1313113994096975e-16,
+   "exact": {
+    "cell_ls": 1.4402361108109538,
+    "face_mean": 4.610236176125911,
+    "face_limited": 2.18057147783312
+   },
+   "controls": {
+    "rough second order": {
+     "l1": 0.001295952399779994,
+     "raw": {
+      "cell_ls": 1.455388835376985,
+      "face_mean": 4.613231552660401,
+      "face_limited": 2.198833620303737
+     },
+     "residual": {
+      "cell_ls": 0.20031353886084746,
+      "face_mean": 0.2101642659332471,
+      "face_limited": 0.32300042330874335
+     }
+    },
+    "rough order 1.5": {
+     "l1": 0.001832753459958826,
+     "raw": {
+      "cell_ls": 1.4696380267783697,
+      "face_mean": 4.617274386795564,
+      "face_limited": 2.216722361022622
+     },
+     "residual": {
+      "cell_ls": 0.28328612338396053,
+      "face_mean": 0.29721715520898384,
+      "face_limited": 0.45672440875125525
+     }
+    },
+    "smooth first order": {
+     "l1": 0.02522568146105964,
+     "raw": {
+      "cell_ls": 2.079154822923449,
+      "face_mean": 4.8486174174413215,
+      "face_limited": 2.636443663431265
+     },
+     "residual": {
+      "cell_ls": 1.5016884813532423,
+      "face_mean": 1.5021673953332897,
+      "face_limited": 1.5184200413199425
+     }
+    },
+    "sparse spikes": {
+     "l1": 0.0010356455602265524,
+     "raw": {
+      "cell_ls": 6.173316018715922,
+      "face_mean": 7.816991211585647,
+      "face_limited": 9.109328096725923
+     },
+     "residual": {
+      "cell_ls": 5.998261407768076,
+      "face_mean": 6.319457836075236,
+      "face_limited": 8.839002401693012
+     }
+    },
+    "decaying amplitude": {
+     "l1": 0.3,
+     "raw": {
+      "cell_ls": 1.0081652775676722,
+      "face_mean": 3.227165323288121,
+      "face_limited": 1.5264000344831785
+     },
+     "residual": {
+      "cell_ls": 0.43207083324328566,
+      "face_mean": 1.3830708528377698,
+      "face_limited": 0.6541714433499322
+     }
+    },
+    "recovering amplitude": {
+     "l1": 0.125,
+     "raw": {
+      "cell_ls": 1.2602065969595841,
+      "face_mean": 4.033956654110172,
+      "face_limited": 1.9080000431039672
+     },
+     "residual": {
+      "cell_ls": 0.18002951385136923,
+      "face_mean": 0.5762795220157372,
+      "face_limited": 0.27257143472914047
+     }
+    }
+   }
+  },
+  {
+   "n": 64,
+   "seed": 2026122101,
+   "signed": 1.4058307469533293e-15,
+   "exact": {
+    "cell_ls": 0.6572432685115943,
+    "face_mean": 4.3984468822857945,
+    "face_limited": 0.6230471236403425
+   },
+   "controls": {
+    "rough second order": {
+     "l1": 0.00032406607967127926,
+     "raw": {
+      "cell_ls": 0.6642104779581383,
+      "face_mean": 4.3995459187765045,
+      "face_limited": 0.641806743945258
+     },
+     "residual": {
+      "cell_ls": 0.09807250654018808,
+      "face_mean": 0.10313284246569193,
+      "face_limited": 0.15777897555521364
+     }
+    },
+    "rough order 1.5": {
+     "l1": 0.0006481321593425585,
+     "raw": {
+      "cell_ls": 0.6852874120637645,
+      "face_mean": 4.40306102307776,
+      "face_limited": 0.694090803313018
+     },
+     "residual": {
+      "cell_ls": 0.19614501308037532,
+      "face_mean": 0.20626568493138442,
+      "face_limited": 0.31546679768595054
+     }
+    },
+    "smooth first order": {
+     "l1": 0.012613276552993493,
+     "raw": {
+      "cell_ls": 1.0005674949328762,
+      "face_mean": 4.462701840625707,
+      "face_limited": 0.9761685422108511
+     },
+     "residual": {
+      "cell_ls": 0.7543217677821379,
+      "face_mean": 0.7545487295929401,
+      "face_limited": 0.7564289172000701
+     }
+    },
+    "sparse spikes": {
+     "l1": 0.0002468869019900207,
+     "raw": {
+      "cell_ls": 5.96323451543067,
+      "face_mean": 7.662251895739085,
+      "face_limited": 8.155601868796925
+     },
+     "residual": {
+      "cell_ls": 5.925107030113689,
+      "face_mean": 6.265342785623818,
+      "face_limited": 8.13092149423962
+     }
+    },
+    "decaying amplitude": {
+     "l1": 0.5499999999999999,
+     "raw": {
+      "cell_ls": 0.2957594708302182,
+      "face_mean": 1.9793010970286167,
+      "face_limited": 0.280371205638153
+     },
+     "residual": {
+      "cell_ls": 0.3614837976813784,
+      "face_mean": 2.4191457852571476,
+      "face_limited": 0.3426759180021885
+     }
+    },
+    "recovering amplitude": {
+     "l1": 0.03125,
+     "raw": {
+      "cell_ls": 0.6367044163706,
+      "face_mean": 4.260995417214357,
+      "face_limited": 0.6035769010265855
+     },
+     "residual": {
+      "cell_ls": 0.020538852140987447,
+      "face_mean": 0.13745146507143163,
+      "face_limited": 0.01947022261376031
+     }
+    }
+   }
+  },
+  {
+   "n": 64,
+   "seed": 2026122102,
+   "signed": 1.0408340855860843e-15,
+   "exact": {
+    "cell_ls": 0.6563511352661866,
+    "face_mean": 4.4023753607883025,
+    "face_limited": 0.623524437518315
+   },
+   "controls": {
+    "rough second order": {
+     "l1": 0.00032408047161626847,
+     "raw": {
+      "cell_ls": 0.6636808835784027,
+      "face_mean": 4.403395539746809,
+      "face_limited": 0.6410582271115131
+     },
+     "residual": {
+      "cell_ls": 0.0982843020805211,
+      "face_mean": 0.10336274229022886,
+      "face_limited": 0.1580677200475246
+     }
+    },
+    "rough order 1.5": {
+     "l1": 0.0006481609432325372,
+     "raw": {
+      "cell_ls": 0.6851769302600045,
+      "face_mean": 4.406840529748627,
+      "face_limited": 0.6927934226311414
+     },
+     "residual": {
+      "cell_ls": 0.19656860416104277,
+      "face_mean": 0.20672548458045814,
+      "face_limited": 0.3160785077856289
+     }
+    },
+    "smooth first order": {
+     "l1": 0.012613277792550587,
+     "raw": {
+      "cell_ls": 0.9998173211620031,
+      "face_mean": 4.466633192046178,
+      "face_limited": 0.9770097215473477
+     },
+     "residual": {
+      "cell_ls": 0.7543213681198261,
+      "face_mean": 0.7545494094420051,
+      "face_limited": 0.756417889498893
+     }
+    },
+    "sparse spikes": {
+     "l1": 0.00025184834536044135,
+     "raw": {
+      "cell_ls": 6.086335918168558,
+      "face_mean": 7.82473466839359,
+      "face_limited": 8.424415404716209
+     },
+     "residual": {
+      "cell_ls": 6.048804990631267,
+      "face_mean": 6.4643737343292305,
+      "face_limited": 8.401228802212426
+     }
+    },
+    "decaying amplitude": {
+     "l1": 0.55,
+     "raw": {
+      "cell_ls": 0.2953580108697828,
+      "face_mean": 1.981068912354732,
+      "face_limited": 0.28058599688324437
+     },
+     "residual": {
+      "cell_ls": 0.3609931243964009,
+      "face_mean": 2.421306448433525,
+      "face_limited": 0.3429384406350719
+     }
+    },
+    "recovering amplitude": {
+     "l1": 0.03125,
+     "raw": {
+      "cell_ls": 0.635840162289123,
+      "face_mean": 4.264801130763695,
+      "face_limited": 0.6040392988458634
+     },
+     "residual": {
+      "cell_ls": 0.0205109729770685,
+      "face_mean": 0.13757423002463412,
+      "face_limited": 0.019485138672447482
+     }
+    }
+   }
+  },
+  {
+   "n": 64,
+   "seed": 2026122103,
+   "signed": 1.7368105651588417e-15,
+   "exact": {
+    "cell_ls": 0.6601160531457967,
+    "face_mean": 4.414707774741962,
+    "face_limited": 0.6252401854519815
+   },
+   "controls": {
+    "rough second order": {
+     "l1": 0.0003245963616906272,
+     "raw": {
+      "cell_ls": 0.6676022840253824,
+      "face_mean": 4.416092576160127,
+      "face_limited": 0.6439105973975658
+     },
+     "residual": {
+      "cell_ls": 0.09808155898311968,
+      "face_mean": 0.10316809033378763,
+      "face_limited": 0.15779812382610126
+     }
+    },
+    "rough order 1.5": {
+     "l1": 0.0006491927233812544,
+     "raw": {
+      "cell_ls": 0.6891098606725665,
+      "face_mean": 4.419885728816106,
+      "face_limited": 0.6961684131616416
+     },
+     "residual": {
+      "cell_ls": 0.1961631179662398,
+      "face_mean": 0.20633618066757461,
+      "face_limited": 0.3154979968676281
+     }
+    },
+    "smooth first order": {
+     "l1": 0.012613271480269925,
+     "raw": {
+      "cell_ls": 1.002231071405905,
+      "face_mean": 4.478730003187515,
+      "face_limited": 0.9777353087499612
+     },
+     "residual": {
+      "cell_ls": 0.7543214710045899,
+      "face_mean": 0.7545489122626011,
+      "face_limited": 0.756423061884733
+     }
+    },
+    "sparse spikes": {
+     "l1": 0.0002776755371499188,
+     "raw": {
+      "cell_ls": 6.363172070706145,
+      "face_mean": 7.98053866846599,
+      "face_limited": 8.773207114685585
+     },
+     "residual": {
+      "cell_ls": 6.329044129526812,
+      "face_mean": 6.664092180540571,
+      "face_limited": 8.750912214904261
+     }
+    },
+    "decaying amplitude": {
+     "l1": 0.5499999999999998,
+     "raw": {
+      "cell_ls": 0.2970522239156041,
+      "face_mean": 1.986618498633915,
+      "face_limited": 0.2813580834533896
+     },
+     "residual": {
+      "cell_ls": 0.3630638292301848,
+      "face_mean": 2.428089276108087,
+      "face_limited": 0.34388210199858715
+     }
+    },
+    "recovering amplitude": {
+     "l1": 0.03125,
+     "raw": {
+      "cell_ls": 0.6394874264849838,
+      "face_mean": 4.276748156781397,
+      "face_limited": 0.6057014296566093
+     },
+     "residual": {
+      "cell_ls": 0.020628626660806195,
+      "face_mean": 0.13795961796068615,
+      "face_limited": 0.019538755795374646
+     }
+    }
+   }
+  }
+ ],
+ "arithmetic_orders": [
+  0.0839920791522915,
+  0.06706380918448575,
+  0.0625227159491908
+ ],
+ "plateau": true,
+ "decisions": {
+  "rough second order": [
+   {
+    "l1_order": 2.0076402481818705,
+    "residual_orders": {
+     "cell_ls": 1.0775947853315582,
+     "face_mean": 1.0711186999190223,
+     "face_limited": 1.0759966603743818
+    },
+    "accurate": true,
+    "paired": true,
+    "joint": true,
+    "joint_raw": true
+   },
+   {
+    "l1_order": 2.000969306321952,
+    "residual_orders": {
+     "cell_ls": 1.0604467775494728,
+     "face_mean": 1.0554734047774816,
+     "face_limited": 1.06337193565076
+    },
+    "accurate": true,
+    "paired": true,
+    "joint": true,
+    "joint_raw": true
+   },
+   {
+    "l1_order": 1.998168314844028,
+    "residual_orders": {
+     "cell_ls": 1.0579231110255025,
+     "face_mean": 1.0527749595141045,
+     "face_limited": 1.0708199438844779
+    },
+    "accurate": true,
+    "paired": true,
+    "joint": true,
+    "joint_raw": true
+   }
+  ],
+  "rough order 1.5": [
+   {
+    "l1_order": 1.5076402481818705,
+    "residual_orders": {
+     "cell_ls": 0.5775947853315611,
+     "face_mean": 0.5711186999190204,
+     "face_limited": 0.5762050620172938
+    },
+    "accurate": false,
+    "paired": false,
+    "joint": false,
+    "joint_raw": false
+   },
+   {
+    "l1_order": 1.5009693063219518,
+    "residual_orders": {
+     "cell_ls": 0.5604467775494707,
+     "face_mean": 0.5554734047774802,
+     "face_limited": 0.5635018536333738
+    },
+    "accurate": false,
+    "paired": false,
+    "joint": false,
+    "joint_raw": false
+   },
+   {
+    "l1_order": 1.498168314844028,
+    "residual_orders": {
+     "cell_ls": 0.5579231110255009,
+     "face_mean": 0.5527749595141067,
+     "face_limited": 0.5710445472967971
+    },
+    "accurate": false,
+    "paired": false,
+    "joint": false,
+    "joint_raw": false
+   }
+  ],
+  "smooth first order": [
+   {
+    "l1_order": 0.9992469683980113,
+    "residual_orders": {
+     "cell_ls": 0.9832616793002485,
+     "face_mean": 0.9833662315509644,
+     "face_limited": 1.0124352892849107
+    },
+    "accurate": false,
+    "paired": true,
+    "joint": false,
+    "joint_raw": false
+   },
+   {
+    "l1_order": 0.9992503299045873,
+    "residual_orders": {
+     "cell_ls": 0.9832275065729122,
+     "face_mean": 0.9833688286216505,
+     "face_limited": 1.0132760640267402
+    },
+    "accurate": false,
+    "paired": true,
+    "joint": false,
+    "joint_raw": false
+   },
+   {
+    "l1_order": 0.9992063148560315,
+    "residual_orders": {
+     "cell_ls": 0.9833123125441432,
+     "face_mean": 0.9833321728541892,
+     "face_limited": 1.013494523601756
+    },
+    "accurate": false,
+    "paired": true,
+    "joint": false,
+    "joint_raw": false
+   }
+  ],
+  "sparse spikes": [
+   {
+    "l1_order": 1.973512746838352,
+    "residual_orders": {
+     "cell_ls": -0.047857700925335415,
+     "face_mean": -0.043942406183115235,
+     "face_limited": 0.05957006427723066
+    },
+    "accurate": true,
+    "paired": false,
+    "joint": false,
+    "joint_raw": true
+   },
+   {
+    "l1_order": 2.0938096106616984,
+    "residual_orders": {
+     "cell_ls": 0.1058495566422372,
+     "face_mean": 0.11680233025392854,
+     "face_limited": 0.173330535628617
+    },
+    "accurate": true,
+    "paired": false,
+    "joint": false,
+    "joint_raw": true
+   },
+   {
+    "l1_order": 1.9179697006306813,
+    "residual_orders": {
+     "cell_ls": -0.013460000147312043,
+     "face_mean": -0.017180716140213777,
+     "face_limited": 0.08581591202343411
+    },
+    "accurate": true,
+    "paired": false,
+    "joint": false,
+    "joint_raw": false
+   }
+  ],
+  "decaying amplitude": [
+   {
+    "l1_order": null,
+    "residual_orders": {
+     "cell_ls": null,
+     "face_mean": null,
+     "face_limited": null
+    },
+    "accurate": false,
+    "paired": false,
+    "joint": false,
+    "joint_raw": false
+   },
+   {
+    "l1_order": null,
+    "residual_orders": {
+     "cell_ls": null,
+     "face_mean": null,
+     "face_limited": null
+    },
+    "accurate": false,
+    "paired": false,
+    "joint": false,
+    "joint_raw": false
+   },
+   {
+    "l1_order": null,
+    "residual_orders": {
+     "cell_ls": null,
+     "face_mean": null,
+     "face_limited": null
+    },
+    "accurate": false,
+    "paired": false,
+    "joint": false,
+    "joint_raw": false
+   }
+  ],
+  "recovering amplitude": [
+   {
+    "l1_order": 2.0,
+    "residual_orders": {
+     "cell_ls": 3.241800060265521,
+     "face_mean": 2.233339064844102,
+     "face_limited": 3.780519794031877
+    },
+    "accurate": true,
+    "paired": true,
+    "joint": true,
+    "joint_raw": false
+   },
+   {
+    "l1_order": 2.0,
+    "residual_orders": {
+     "cell_ls": 3.2385359253977954,
+     "face_mean": 2.2260518524767656,
+     "face_limited": 3.782827958022194
+    },
+    "accurate": true,
+    "paired": true,
+    "joint": true,
+    "joint_raw": false
+   },
+   {
+    "l1_order": 2.0,
+    "residual_orders": {
+     "cell_ls": 3.2290483013044904,
+     "face_mean": 2.2129009238627235,
+     "face_limited": 3.7910516934886207
+    },
+    "accurate": true,
+    "paired": true,
+    "joint": true,
+    "joint_raw": false
+   }
+  ]
+ },
+ "accepted": true,
+ "raw_correct": {
+  "rough second order": [
+   true,
+   true,
+   true
+  ],
+  "rough order 1.5": [
+   true,
+   true,
+   true
+  ],
+  "smooth first order": [
+   true,
+   true,
+   true
+  ],
+  "sparse spikes": [
+   false,
+   false,
+   true
+  ],
+  "decaying amplitude": [
+   true,
+   true,
+   true
+  ],
+  "recovering amplitude": [
+   false,
+   false,
+   false
+  ]
+ }
+}
