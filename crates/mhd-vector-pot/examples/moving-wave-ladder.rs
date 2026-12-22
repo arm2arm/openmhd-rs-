@@ -14,11 +14,14 @@ use moving_mesh::three_d::{
     kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
     operator_mesh::OperatorMesh3,
 };
+use sha2::{Digest, Sha256};
 use std::f64::consts::TAU;
 use std::io::Write;
 use std::time::Instant;
 
 const AMPLITUDE: f64 = 0.1;
+/// The registered velocity of the rigid C02 meshes.
+const RIGID_VELOCITY: Vec3 = [2., -1., 0.5];
 /// The candidate count bounds work, not accuracy. A macro interval spans many
 /// more contacts than one capped window.
 const LIMITS: CertifiedEventLimits3 = CertifiedEventLimits3 {
@@ -37,6 +40,11 @@ struct Case {
     n: usize,
     jitter: bool,
     deforming: bool,
+    /// Deform on uniform intervals without locating contacts.
+    sampled: bool,
+    /// Joint velocity of the fluid and the mesh relative to the original
+    /// frame. Rigid motion is evolved in the rest frame of the mesh.
+    boost: Vec3,
     methods: CoupledMethods3,
     /// Macro intervals per wave period. Each one has its own certified plan.
     macros: usize,
@@ -46,7 +54,7 @@ struct Case {
 }
 
 fn usage() -> Box<dyn std::error::Error + Send + Sync> {
-    "expected WAVE N regular|jitter fixed|deforming limited|averages MACROS LEVEL STOP THREADS \
+    "expected WAVE N regular|jitter fixed|rigid|deforming|sampled limited|averages MACROS LEVEL STOP THREADS \
      CHECKPOINT [PARENT]"
         .into()
 }
@@ -80,9 +88,15 @@ fn parse(args: &[String]) -> Result<Case> {
             _ => return Err(usage()),
         },
         deforming: match motion.as_str() {
-            "fixed" => false,
-            "deforming" => true,
+            "fixed" | "rigid" => false,
+            "deforming" | "sampled" => true,
             _ => return Err(usage()),
+        },
+        sampled: motion == "sampled",
+        boost: if motion == "rigid" {
+            RIGID_VELOCITY.map(|w| -w)
+        } else {
+            [0.; 3]
         },
         methods: CoupledMethods3 {
             magnetic: MagneticReconstruction3::PeriodicMetricCompact,
@@ -106,7 +120,8 @@ fn parse(args: &[String]) -> Result<Case> {
         || case.macros == 0
         || case.stop == 0
         || case.stop > case.macros
-        || !(3..=8).contains(&case.level)
+        || (case.boost != [0.; 3] && profile != "averages")
+        || !(3..=if case.sampled { 7 } else { 8 }).contains(&case.level)
     {
         return Err(usage());
     }
@@ -122,23 +137,36 @@ fn cyclic_sine(x: f64) -> f64 {
     if x < 0.5 { value } else { -value }
 }
 
-/// The M02 shear on regular sites or on a fixed pseudorandom displacement of
-/// at most 0.15 cell widths per coordinate.
+/// One registered displaced coordinate, `reana/m2b_periodic_geometry.py`. The
+/// SHA-256 word moves a cell centre by at most 0.15 widths, and the exact
+/// rational result is rounded once.
+fn displaced(n: usize, index: [usize; 3], axis: usize) -> f64 {
+    let [i, j, k] = index;
+    let key = format!("openmhd-m2a-jitter-sha256-v1/20261122/{n}/{i}/{j}/{k}/{axis}");
+    let digest = Sha256::digest(key.as_bytes());
+    let word = u64::from_be_bytes(std::array::from_fn(|b| digest[b]));
+    // x n 20 2^63 = 10 (2i + 1) 2^63 + 3 (word - 2^63), then divide by 5 with
+    // a sticky bit so that the conversion to f64 is the only rounding.
+    let scaled = ((20 * index[axis] as u128 + 7) << 63) + 3 * u128::from(word);
+    let quotient = (scaled << 48) / 5;
+    let sticky = u128::from((scaled << 48) % 5 != 0);
+    (quotient | sticky) as f64 * 2_f64.powi(-(48 + 2 + 63)) / n as f64
+}
+
+/// The registered C02 sites in catalogue order, regular or displaced.
 fn sites(n: usize, jitter: bool) -> Vec<Generator3> {
-    let mut word = 0x3271_a6bd_u32;
     (0..n.pow(3))
         .map(|i| {
-            let position = [i % n, (i / n) % n, i / (n * n)].map(|j| {
-                let mut x = j as f64 + 0.5;
-                if jitter {
-                    word = word.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
-                    x += 0.15 * (f64::from(word >> 16) / 32_768. - 1.);
-                }
-                x / n as f64
-            });
+            let index = [i / (n * n), (i / n) % n, i % n];
             Generator3 {
                 id: SampleKey3::from_words(73, i as u64, Image3::ZERO).owner,
-                position,
+                position: std::array::from_fn(|axis| {
+                    if jitter {
+                        displaced(n, index, axis)
+                    } else {
+                        (index[axis] as f64 + 0.5) / n as f64
+                    }
+                }),
                 winding: Image3::ZERO,
             }
         })
@@ -166,10 +194,13 @@ fn start(case: &Case) -> Result<PeriodicMhd3> {
         })
         .collect();
     let initial = |g: &ValidatedGeometry3, owner| {
-        let sample = case.wave.sample(g, owner, 0.)?;
+        let sample = case.wave.sample_boosted(g, owner, 0., case.boost)?;
         Ok((sample.state, sample.mean_field))
     };
-    let model = case.wave.model()?;
+    let mut model = case.wave.model()?;
+    for (reference, b) in model.reference_velocity.iter_mut().zip(case.boost) {
+        *reference += b;
+    }
     if case.methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters {
         // The resolved limiters are defined on the split translated path.
         return PeriodicMhd3::from_projected_integrals_with_split_methods(
@@ -202,7 +233,10 @@ fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
         .map(|i| mesh.fit(i, FitOrder3::Linear))
         .collect::<std::result::Result<Vec<_>, _>>()?;
     let exact = moving_mesh::parallel::map(count, |i| -> Result<Vec3> {
-        Ok(case.wave.sample(g, g.cell_ref(i)?, sim.time())?.mean_field)
+        let wave = case.wave;
+        Ok(wave
+            .sample_boosted(g, g.cell_ref(i)?, sim.time(), case.boost)?
+            .mean_field)
     })
     .into_iter()
     .collect::<Result<Vec<_>>>()?;
@@ -324,13 +358,17 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
         let mut witnesses = 0;
         if case.deforming {
             let macro_clock = DyadicClock3::new(sim.time(), end - sim.time(), 1.)?;
-            let plan = sim.plan_certified_event_indexed_witnesses(macro_clock, LIMITS)?;
-            planning = clock.elapsed().as_secs_f64();
-            witnesses = plan.witnesses().len();
-            let mut branch = if case.level == 8 {
-                sim.certified_event_branch(8, &plan)?
+            let plan = if case.sampled {
+                None
             } else {
-                sim.certified_coarse_branch(case.level, &plan)?
+                Some(sim.plan_certified_event_indexed_witnesses(macro_clock, LIMITS)?)
+            };
+            planning = clock.elapsed().as_secs_f64();
+            witnesses = plan.as_ref().map_or(0, |p| p.witnesses().len());
+            let mut branch = match &plan {
+                None => sim.sampled_coarse_branch(case.level, macro_clock)?,
+                Some(plan) if case.level == 8 => sim.certified_event_branch(8, plan)?,
+                Some(plan) => sim.certified_coarse_branch(case.level, plan)?,
             };
             while let Some(step) = branch.advance()? {
                 checks.add(&step.report)?;
@@ -503,13 +541,51 @@ mod tests {
                     .zip(&moved)
                     .any(|(a, b)| a.position != b.position)
             );
-            let again = sites(n, true);
-            assert!(
-                moved
-                    .iter()
-                    .zip(&again)
-                    .all(|(a, b)| a.position == b.position)
-            );
+        }
+    }
+
+    #[test]
+    fn jitter_matches_the_registered_catalogue_words() {
+        // Printed by generators(n, True) in reana/m2b_periodic_geometry.py.
+        for (n, i, words) in [
+            (
+                8,
+                0,
+                [
+                    0x3fa9_6be9_5864_6e29,
+                    0x3fa8_5632_610b_21e7,
+                    0x3fa9_4db9_c59c_a00e,
+                ],
+            ),
+            (
+                8,
+                301,
+                [
+                    0x3fe2_3583_3498_2ba9,
+                    0x3fe6_7dd3_c1d1_1999,
+                    0x3fe6_2b50_a522_092a,
+                ],
+            ),
+            (
+                16,
+                4095,
+                [
+                    0x3fee_cb86_afc1_c067,
+                    0x3fee_e9ad_10cd_6579,
+                    0x3fee_b778_425a_1275,
+                ],
+            ),
+            (
+                64,
+                123456,
+                [
+                    0x3fde_910b_a4fc_2ffd,
+                    0x3fc3_0b90_1eef_180a,
+                    0x3f76_934a_eda1_005a,
+                ],
+            ),
+        ] {
+            assert_eq!(sites(n, true)[i].position.map(f64::to_bits), words);
         }
     }
 
@@ -535,6 +611,8 @@ mod tests {
             "standing 8 regular deforming limited 16 2 2 4 state.bin",
             "standing 8 regular deforming limited 16 3 17 4 state.bin",
             "standing 8 regular rigid limited 16 3 2 4 state.bin",
+            "standing 8 regular shaken averages 16 3 2 4 state.bin",
+            "standing 8 regular sampled averages 16 8 2 4 state.bin",
         ] {
             assert!(parse(&words(bad)).is_err());
         }

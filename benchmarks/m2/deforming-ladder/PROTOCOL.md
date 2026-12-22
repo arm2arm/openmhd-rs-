@@ -63,3 +63,35 @@ as such. No divergence criterion is changed here.
 
 Keep all failures. The jittered deforming family is outside this stage: its
 contacts occur at distinct times and their number grows with the cell count.
+
+## Stage C, uniform steps and the complete C02 matrix
+
+Registered 22 December 2026 UTC. Two things were known at that time. The
+regular 8³ and fixed 16³ waves of Stage B had finished. One trial on an
+unregistered displaced 8³ mesh had compared uniform steps with the certified
+branch over T/16: the largest difference was 4.6e−6 with 8 intervals, against
+112 certified ones. The runs below are new.
+
+On displaced cells contacts occur at distinct times. The certified branch puts
+a node on each one, and their number grows with the cell count, so a displaced
+32³ period would need about 10⁵ global intervals. `sampled` follows the same
+prescribed path on 2^b uniform intervals. Both stages use exact cells and the
+volume correction closes every cell. It does not locate contacts and makes no
+claim about their exposure. The certified branch stays available and unchanged.
+
+**C1, accuracy of uniform steps.** On registered regular and displaced 8³ cells,
+both waves, take one interval of T/16 with b = 3, 4, 5 and compare each endpoint
+with the certified branch at b = 5. Repeat the standing displaced case at 16³
+over T/32 with b = 3 and 4 against certified b = 3. The mode passes if at b = 3
+no component of density, velocity, pressure and magnetic field differs by more
+than 1e−4, the existing event refinement limit, and if the largest difference
+falls from b = 3 to b = 4 on every 8³ case.
+
+**C2, the matrix.** One executable, profile `averages`, b = 3 and 2N macro
+intervals, a cap of T/(16N). Two waves × regular or displaced sites × fixed,
+rigid or `sampled` deforming motion at 8³, 16³ and 32³. Displaced sites are the
+registered catalogue, key 20261122. Rigid meshes move at (2, −1, 0.5) and are
+evolved in their rest frame. The C02 criteria are unchanged: order at least 1.8
+on the finest three grids of 8³–64³, magnetic error at most 2% at 64³, budgets
+within 1e−10 and positive states. No family can pass before its 64³ run. Runs
+of a day or longer need the owner's approval first.

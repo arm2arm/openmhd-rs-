@@ -21,5 +21,8 @@ mhd-io = { path = "../mhd-io" }
 rayon = "=1.10.0"
 rustfft = { version = "=6.4.1", default-features = false }
 
+[dev-dependencies]
+sha2 = "=0.10.9"
+
 [lints]
 workspace = true

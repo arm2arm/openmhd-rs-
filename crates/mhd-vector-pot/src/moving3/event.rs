@@ -322,6 +322,19 @@ impl PeriodicMhd3 {
         self.start_certified(plan, knots)
     }
 
+    /// Follow the prescribed path on 2^base uniform intervals without locating
+    /// contacts. Both stages of an interval use exact cells, and the volume
+    /// correction closes each cell when faces change in between. A face that
+    /// lives inside one interval is not sampled, so this branch certifies no
+    /// contact exposure. Compare it with a certified branch before use.
+    pub fn sampled_coarse_branch(
+        &self,
+        base: u8,
+        clock: DyadicClock3,
+    ) -> Result<FrozenEventBranch3<'_>> {
+        self.start_event_branch(clock, clock.coarse_branch(base, &[])?)
+    }
+
     fn start_certified<'a>(
         &'a self,
         plan: &'a CertifiedEventPlan3,

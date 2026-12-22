@@ -755,3 +755,36 @@ fn kick_event_windows_preserve_ordinary_hydro_and_roll_back_contact_failure() ->
     assert_eq!(parent, crossing.checkpoint_bytes(b"original")?);
     Ok(())
 }
+
+/// Displaced sites change neighbours inside the coarse intervals. The volume
+/// correction must still close every cell and keep a uniform state uniform,
+/// and the endpoint must be the one the certified branch reaches.
+#[test]
+fn sampled_intervals_cross_contacts_without_disturbing_a_uniform_state() {
+    let mut s = sites();
+    for (i, g) in s.iter_mut().enumerate() {
+        for (k, x) in g.position.iter_mut().enumerate() {
+            *x += 0.015 * (((5 * i + 3 * k) % 7) as f64 - 3.) / 3.;
+        }
+    }
+    let base = PeriodicMhd3::new(domain(), &s, flow(&s), model(), init).unwrap();
+    let clock = DyadicClock3::new(0., 1. / 16., 1.).unwrap();
+    assert!(base.sampled_coarse_branch(8, clock).is_err());
+    let mut branch = base.sampled_coarse_branch(4, clock).unwrap();
+    let mut steps = 0;
+    while let Some(step) = branch.advance().unwrap() {
+        for stage in [&step.report.predictor, &step.report.corrector] {
+            assert!(stage.max_gcl_residual <= 1e-12);
+        }
+        steps += 1;
+    }
+    assert_eq!(steps, 16);
+    let end = branch.finish().unwrap();
+    let keys = |sim: &PeriodicMhd3| -> std::collections::BTreeSet<_> {
+        sim.geometry().faces().iter().map(|f| f.key).collect()
+    };
+    assert_ne!(keys(&base), keys(&end));
+    for p in end.primitives() {
+        assert!((p.density - 1.).abs() < 1e-10 && (p.pressure - 1.).abs() < 1e-10);
+    }
+}
