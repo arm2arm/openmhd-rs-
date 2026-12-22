@@ -10,10 +10,12 @@ use GeometryError3::InvalidLocalIndex;
 use std::{borrow::Cow, sync::OnceLock};
 mod export;
 pub(super) mod publication;
+use publication::Packed;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Kind {
     Full,
+    Packed,
     Transport,
     Remote,
 }
@@ -50,6 +52,9 @@ enum Remote {
     // All non-incident measurements are available until assignment,
     // including slots promoted to full records by the tensor exchange.
     Published,
+    // On a single tile the nonincident slots are offsets into the
+    // original sealed blocks until flux and transport demand is final.
+    Packed(Box<Packed>),
     Stored(Box<[Measure]>),
     Distributed([u8; 32]),
 }
@@ -111,10 +116,16 @@ impl Directory {
         let e = *self.entries.get(j).ok_or(InvalidLocalIndex)?;
         let k = e.slot as usize;
         let (measure, normal) = match e.kind {
-            Kind::Full => return Ok(Cow::Borrowed(&g.faces[k])),
-            Kind::Transport => self.transport[k],
+            Kind::Full => return g.faces.get(k).map(Cow::Borrowed).ok_or(InvalidLocalIndex),
+            Kind::Transport => *self.transport.get(k).ok_or(InvalidLocalIndex)?,
+            Kind::Packed => {
+                let Remote::Packed(tile) = &self.remote else {
+                    return Err(InvalidLocalIndex);
+                };
+                tile.read(g, e)?
+            }
             Kind::Remote if replay => match &self.remote {
-                Remote::Published => return Err(InvalidLocalIndex),
+                Remote::Published | Remote::Packed(_) => return Err(InvalidLocalIndex),
                 Remote::Stored(rows) => (rows[k], e.normal(g)?),
                 Remote::Distributed(_) => return Ok(Cow::Borrowed(&g.try_faces()?[j])),
             },
@@ -160,17 +171,39 @@ impl SupportedGeometry3 {
         let mut full = 0;
         let mut last = None;
         for j in 0..n {
-            let f = g.metric_row(j, false)?;
-            let l = f.left as usize;
-            let r = f.right.ok_or(InvalidLocalIndex)? as usize;
-            let image = f.right_wrapped_image;
+            let e = g.face_endpoints_at(j);
+            let l = e.left;
+            let r = e.right.ok_or(InvalidLocalIndex)?;
+            let image = e.right_image;
             let local = incident.binary_search(&j).is_ok();
             let needed = local || assigned.binary_search(&j).is_ok();
             if l >= endpoints.len()
                 || r >= endpoints.len()
                 || image.0.iter().any(|a| !(-1..=1).contains(a))
-                || oracle::key(g.cells[l].generator, g.cells[r].generator, image)? != (f.key, 1)
-                || last.is_some_and(|key| key >= f.key)
+            {
+                return Err(InvalidLocalIndex);
+            }
+            let (key, sign) = oracle::key(g.cells[l].generator, g.cells[r].generator, image)?;
+            if sign != 1 || last.is_some_and(|previous| previous >= key) {
+                return Err(InvalidLocalIndex);
+            }
+            last = Some(key);
+            // A packed face has no detail or polygon. Its measurement
+            // is replayed exactly once in the ordered closure below.
+            if g.routing
+                .as_ref()
+                .is_some_and(|d| d.entries[j].kind == Kind::Packed)
+            {
+                if needed {
+                    return Err(InvalidLocalIndex);
+                }
+                continue;
+            }
+            let f = g.metric_row(j, false)?;
+            if f.key != key
+                || f.left as usize != l
+                || f.right.map(|k| k as usize) != Some(r)
+                || f.right_wrapped_image != image
                 || f.detail.is_some() != needed
                 || if local {
                     f.checked_polygon().is_err()
@@ -180,7 +213,6 @@ impl SupportedGeometry3 {
             {
                 return Err(InvalidLocalIndex);
             }
-            last = Some(f.key);
             if needed {
                 full += 1;
                 endpoints[l] = true;
@@ -188,16 +220,22 @@ impl SupportedGeometry3 {
             }
         }
         // Full or nearly full ranks would only gain a second index.
-        if n * size_of::<Entry>() + size_of::<Directory>()
-            >= (n - full) * (size_of::<SharedFace3>() - size_of::<(Measure, Vec3)>())
+        let dense = n * size_of::<Entry>() + size_of::<Directory>()
+            >= (n - full) * (size_of::<SharedFace3>() - size_of::<(Measure, Vec3)>());
+        if g.routing
+            .as_ref()
+            .is_some_and(|d| matches!(d.remote, Remote::Packed(_)))
         {
+            return g.finish_packed(&endpoints, dense);
+        }
+        if dense {
             if pending {
                 g.restore_dense();
             }
             return Ok(());
         }
         let seal = if distributed {
-            super::operator_mesh::check_streamed_closure(g)?;
+            super::operator_mesh::check_streamed_closure(g, |_, _| {})?;
             if pending {
                 return g.finish_publication(&endpoints);
             }

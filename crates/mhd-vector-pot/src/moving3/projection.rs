@@ -331,6 +331,17 @@ impl ScreenedCurl {
         }
         Ok(())
     }
+    /// The diagonal screen scales as Cᵀ V C. A relative column check cannot
+    /// detect a curl made entirely of cancellation noise. On a regular periodic
+    /// 2³ lattice the two opposite faces see the same owners and their exact
+    /// contributions cancel. Do not invert roundoff on such a row.
+    fn resolves_curl(&self, i: usize) -> bool {
+        let h = self.volumes[i].cbrt();
+        self.rows[i]
+            .iter()
+            .any(|(_, g)| g.iter().any(|x| h * x.abs() > 64. * f64::EPSILON))
+    }
+
     fn curl_row(&self, x: &[Vec3], i: usize) -> Vec3 {
         self.rows[i]
             .iter()
@@ -480,12 +491,18 @@ pub(super) trait Normal {
             .collect();
         let norm = self.product(&b, &b)?.sqrt();
         let consistent = b.iter().enumerate().all(|(i, row)| {
+            let j = self.global(i);
+            // Even a zero adjoint RHS can hide a nonzero request. The input
+            // may be a rate or an increment, with no absolute field scale.
+            if interval != 0. && defect[i] != [0.; 3] && !self.screen().resolves_curl(j) {
+                return false;
+            }
             row.iter()
-                .zip(self.screen().diagonal[self.global(i)])
+                .zip(self.screen().diagonal[j])
                 .all(|(&x, d)| d != 0. || x == 0.)
         });
         if !norm.is_finite() || !self.check(consistent)? {
-            return Err("inconsistent screened induction RHS".into());
+            return Err("inconsistent screened induction RHS or unresolved curl".into());
         }
         let mut x = vec![[0.; 3]; b.len()];
         if norm <= 1e-30 {
@@ -618,6 +635,104 @@ mod tests {
         let original = measure(InductionCorrection3::RefineResidual, 1.);
         let scaled = measure(InductionCorrection3::MeshScaledResidual, h * h);
         assert!(scaled < 0.01 * original);
+    }
+
+    #[test]
+    fn unresolved_curl_rejects_induction_and_preserves_uniform_translation() -> Result<()> {
+        use mhd_core::Primitive;
+
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [2.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let eos = IdealGas::new(5. / 3.)?;
+        let mean_field = [0.125, -0.0625, 0.25];
+        let model = Model3 {
+            eos,
+            mean_field,
+            reference_velocity: [0.; 3],
+            field_scale: 1.,
+        };
+        let dt = 1. / 4096.;
+        let translation = [0.125, -0.0625, 0.03125];
+        for n in [2_usize, 3] {
+            let sites: Vec<_> = (0..n.pow(3))
+                .map(|i| Generator3 {
+                    id: SampleKey3::from_words(1, i as u64, Image3::ZERO).owner,
+                    position: [i % n, i / n % n, i / n / n]
+                        .map(|j| (j as f64 + 0.5) * 2. / n as f64),
+                    winding: Image3::ZERO,
+                })
+                .collect();
+            let start = |motion, flow: Vec3, jump| {
+                let mesh = sites.iter().map(|g| (g.id, motion)).collect();
+                PeriodicMhd3::new(domain, &sites, mesh, model, |cell| {
+                    let mut velocity = flow;
+                    if cell.generator.position[0] < 1. {
+                        velocity[0] += jump;
+                    }
+                    let gas = Primitive {
+                        velocity,
+                        density: 1.,
+                        pressure: 1.,
+                        magnetic: mean_field,
+                    };
+                    Ok(CellState3 {
+                        conserved: eos.conservative(gas)?.map(|x| x * cell.volume),
+                        potential: [0.; 3],
+                        phi: 0.,
+                    })
+                })
+            };
+            let zero = [0.; 3];
+            for (motion, flow) in [
+                (zero, zero),
+                (translation, zero),
+                (translation, translation),
+            ] {
+                let mut uniform = start(motion, flow, 0.)?;
+                uniform.step(dt)?;
+                assert!(
+                    uniform
+                        .field()
+                        .iter()
+                        .all(|&b| sub(b, mean_field).iter().all(|x| x.abs() < 1e-14))
+                );
+            }
+
+            let mut perturbed = start(translation, zero, 1e-4)?;
+            let defect = &perturbed.staged.defect;
+            let peak = defect.iter().flatten().map(|x| x.abs()).fold(0., f64::max);
+            assert!(peak > 1e-12, "missing physical induction drive: {peak}");
+            let screen = &perturbed.epoch.screen;
+            let (idle, _) = screen.correction(defect, 0.)?;
+            assert!(idle.iter().all(|&x| x == zero));
+            if n == 2 {
+                let layout = parallel::layout::LocalLayout(NonZeroUsize::MIN);
+                let ids: Vec<_> = (0..sites.len()).collect();
+                let owned = Partitioned::new(screen, None, &layout, &[0; 8], &ids, 0)?;
+                assert!(owned.correction(defect, dt).is_err());
+                drop(owned);
+                assert!(screen.correction(&[[f64::EPSILON; 3]; 8], dt).is_err());
+                let error = perturbed.step(dt).unwrap_err();
+                assert!(error.to_string().contains("unresolved curl"), "{error}");
+                assert_eq!(perturbed.time(), 0.);
+                assert!(perturbed.cells().iter().all(|s| s.potential == [0.; 3]));
+            } else {
+                let (increment, report) = screen.correction(defect, dt)?;
+                assert!(report.iterations > 0);
+                assert!(increment.iter().flatten().any(|&x| x != 0.));
+                assert!(
+                    increment
+                        .iter()
+                        .flatten()
+                        .all(|x| x.abs() < 64. * dt * peak)
+                );
+                perturbed.step(dt)?;
+            }
+        }
+        Ok(())
     }
 
     pub(super) fn shuffled_geometry(n: usize) -> SupportedGeometry3 {

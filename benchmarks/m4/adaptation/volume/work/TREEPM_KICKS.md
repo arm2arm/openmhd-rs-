@@ -76,6 +76,31 @@ after a topology change. The cause of amplification in the discrete
 projection requires a separate operator test. No pressure floor, energy
 repair or divergence correction was applied.
 
+### Operator diagnosis and guard
+
+On a regular periodic 2³ lattice the two opposite faces of a cell join
+the same pair of owners. Their exact curl contributions cancel and only
+rounding remains. The screen in the normal equation is built from that
+rounding, scales as its square and leaves an inverse gain proportional
+to 1/ε. The residual of the perturbed system stays small, so the solve
+used to succeed and store the large invisible potential seen above.
+
+The [projection](../../../../../crates/mhd-vector-pot/src/moving3/projection.rs)
+now rejects a nonzero induction request on any row whose largest scaled
+coefficient h|g| is at most 64ε. It changes no coefficient or target.
+A uniform state and a zero request still pass. With the guard at
+`854aef7f` Slurm 8001 stopped all three eight-cell controls in the first
+block, **including the rollback and matched-block controls that had
+passed**. Those two passes held an unphysical potential and do not
+support the method. Their records remain in `treepm_kicks_2.json` and
+the tests can be rerun at `77098ab6b8`. A regression now requires the
+rejection with an unchanged checkpoint.
+
+The three controls on 3³ passed with the same build. Their 18 printed
+field, block, edit, comparison and restart records match the runs below
+exactly. The guard does not measure accuracy on 3³ or show that the
+irregular divergence tests pass.
+
 ## Independent odd lattice control
 
 Before inspecting its results, register the same rollback, matched
