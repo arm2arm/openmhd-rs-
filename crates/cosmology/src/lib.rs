@@ -12,7 +12,7 @@ mod split;
 pub use background::FlatLambdaCdm;
 pub use block::BlockStepReport;
 pub use distributed::DistributedPm;
-pub use domain::{DistributedTreePm, TreePmLoad, TreePmSeconds};
+pub use domain::{DistributedTreePm, TreePmBalance, TreePmLoad, TreePmSeconds};
 pub use galaxy_types::{EntityId, ParticleId};
 pub use mesh::{
     CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, MeshEnergy,

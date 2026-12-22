@@ -12,7 +12,7 @@ mod forest;
 mod law;
 mod walk;
 
-pub use evolve::{DistributedTreePm, TreePmLoad, TreePmSeconds};
+pub use evolve::{DistributedTreePm, TreePmBalance, TreePmLoad, TreePmSeconds};
 
 type Result<T> = std::result::Result<T, String>;
 

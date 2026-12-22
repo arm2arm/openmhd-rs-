@@ -38,6 +38,16 @@ pub struct TreePmLoad {
     pub mesh: SlabWork,
 }
 
+/// What rank boundaries equalise. Forces and trajectories are the same.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TreePmBalance {
+    /// Counted work scaled by the measured pace of each rank.
+    #[default]
+    Measured,
+    /// Counted work alone. Boundaries then repeat exactly from run to run.
+    Counted,
+}
+
 /// Periodic TreePM on particles owned along a Peano–Hilbert curve. All ranks
 /// enter construction and every step together. After an error the state is
 /// incomplete and later calls fail: continue from the last snapshot.
@@ -55,6 +65,7 @@ pub struct DistributedTreePm<'a, L: Reductions> {
     short: Option<Pull>,
     slabs: SlabWork,
     seconds: TreePmSeconds,
+    balance: TreePmBalance,
     /// Walk seconds already used for the rank boundaries.
     charged: f64,
     failed: bool,
@@ -149,6 +160,19 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         scale_factor: f64,
         particles: Vec<ComovingParticle>,
     ) -> Result<Self> {
+        let balance = TreePmBalance::default();
+        Self::with_balance(layout, background, mesh, scale_factor, particles, balance)
+    }
+
+    /// As `new`, with an explicit choice for the rank boundaries.
+    pub fn with_balance(
+        layout: &'a L,
+        background: FlatLambdaCdm,
+        mesh: ParticleMesh,
+        scale_factor: f64,
+        particles: Vec<ComovingParticle>,
+        balance: TreePmBalance,
+    ) -> Result<Self> {
         let opening = mesh.opening.ok_or("distributed TreePM needs an octree")?;
         let kernel = mesh.short_kernel().ok_or("missing Gaussian split")?;
         let length = mesh.box_length();
@@ -159,6 +183,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         key.floats(&[length, kernel.cutoff, kernel.spline_radius, opening.theta]);
         key.boolean(opening.order == crate::Multipole::Quadrupole);
         key.float(scale_factor);
+        key.boolean(balance == TreePmBalance::Measured);
         layout.agree(&key.finish())?;
         background.hubble(scale_factor).map_err(text)?;
         let expected = positive(
@@ -187,6 +212,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             short: None,
             slabs: SlabWork::default(),
             seconds: TreePmSeconds::default(),
+            balance,
             charged: 0.,
             failed: false,
         };
@@ -312,7 +338,8 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         self.charged = self.seconds.walk;
         let [all_micros, all_spent] = self.layout.sum_words([micros as i64, spent as i64]);
         // Milliseconds are mostly noise, and then the balance does not matter.
-        let enough = all_micros > SHORTEST_WALK_MICROS * self.layout.ranks().get() as i64;
+        let enough = self.balance == TreePmBalance::Measured
+            && all_micros > SHORTEST_WALK_MICROS * self.layout.ranks().get() as i64;
         let factor = if enough {
             pace(micros, spent as f64, all_micros as f64, all_spent as f64)
         } else {

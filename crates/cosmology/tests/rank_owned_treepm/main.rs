@@ -2,7 +2,7 @@
 mod threads;
 use cosmology::{
     ComovingParticle, ComovingSystem, DistributedTreePm, EntityId, FlatLambdaCdm, Multipole,
-    ParticleId, ParticleMesh, Vec3,
+    ParticleId, ParticleMesh, TreePmBalance, Vec3,
 };
 use std::collections::BTreeMap;
 use threads::run;
@@ -258,12 +258,15 @@ fn trajectories_keep_every_bit_for_any_rank_and_worker_count() {
 fn ranks_hold_only_their_part_and_its_neighbourhood() {
     // The cutoff is 12 of 128 mesh cells. Each of 8 ranks owns about one
     // octant, and the import stays within the cutoff and one cell of it.
+    // Counted work repeats exactly. Measured time depends on other programs.
     let n = 20_000;
     let p = catalogue("uniform", n);
     let loads = run(8, 1, |l| {
         let local = slice(&p, l_rank(l), 8);
-        let s = DistributedTreePm::new(l, background(), mesh(128, 0.5), 0.5, local).unwrap();
-        s.load().unwrap()
+        let counted = TreePmBalance::Counted;
+        let s =
+            DistributedTreePm::with_balance(l, background(), mesh(128, 0.5), 0.5, local, counted);
+        s.unwrap().load().unwrap()
     });
     assert_eq!(loads.iter().map(|l| l.particles).sum::<usize>(), n);
     assert_eq!(
@@ -277,6 +280,27 @@ fn ranks_hold_only_their_part_and_its_neighbourhood() {
     let largest = loads.iter().map(|l| l.cost).max().unwrap() as f64;
     let mean = loads.iter().map(|l| l.cost).sum::<u64>() as f64 / 8.;
     assert!(largest < 1.05 * mean, "{largest} {mean}");
+}
+
+#[test]
+fn measured_and_counted_boundaries_give_the_same_forces() {
+    let p = catalogue("clustered", 6_000);
+    let forces = |balance| {
+        let rows = run(4, 1, |l| {
+            let local = slice(&p, l_rank(l), 4);
+            let mesh = mesh(64, 0.5);
+            let s = DistributedTreePm::with_balance(l, background(), mesh, 0.5, local, balance);
+            let s = s.unwrap();
+            let forces = s.forces().unwrap();
+            let ids = s.particles().map(|p| p.id());
+            ids.zip(forces.into_iter().map(|f| f.map(f64::to_bits)))
+                .collect::<Vec<_>>()
+        });
+        rows.into_iter().flatten().collect::<BTreeMap<_, _>>()
+    };
+    let counted = forces(TreePmBalance::Counted);
+    assert_eq!(counted.len(), p.len());
+    assert!(counted == forces(TreePmBalance::Measured));
 }
 
 #[test]

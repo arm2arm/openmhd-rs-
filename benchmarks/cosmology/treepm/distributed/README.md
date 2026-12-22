@@ -85,7 +85,9 @@ The first layout charged each cell its counted pairs. The counts agreed
 between ranks to 1%, but measured walk times differed by about 25%, because
 processors and memory do not run at one speed. Ranks now scale the count by
 their own measured pace, limited to 0.5–2 and used only when a mean walk takes
-longer than 50 ms. Positions and momenta do not depend on this choice. Three
+longer than 50 ms. `TreePmBalance::Counted` turns the measurement off, so that
+boundaries repeat from run to run. Positions and momenta do not depend on this
+choice. Three
 steps on 96 ranks and 2 nodes, same final file for both:
 
 | Step | Counted pairs | Measured pace | Gain |
