@@ -3345,3 +3345,7 @@ This answered the request to approve the 64³ C02 wave runs, about four nodes fo
 **13:04:00 · Claude Code (user, in this session, approximate UTC)**
 
 > we have 2 ways to go to cluster direct ssh [private endpoint redacted] or over [private endpoint redacted], but if both doesnot work, use [private endpoint redacted]
+
+**15:31:00 · Claude Code (user, in this session, approximate UTC)**
+
+> you can also connect over [private route redacted] for another cluster to run tests
