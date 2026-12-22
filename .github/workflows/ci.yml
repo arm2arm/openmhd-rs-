@@ -14,8 +14,10 @@ permissions:
   actions: read
   contents: read
 
+# The archive replays, the lints and the test shards run side by side. The
+# protected branch requires the job named check, which needs all of them.
 jobs:
-  check:
+  archives:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -83,30 +85,6 @@ jobs:
         run: |
           python3 -B benchmarks/m2/events/test_two_contact_summary.py -v
           python3 -B benchmarks/m2/events/check_two_contact_summary.py
-      - name: Select serial check route
-        id: route
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/serial_route.py
-      - name: Install pinned Rust toolchain
-        if: steps.route.outputs.docs_only != 'true'
-        run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
-      - if: steps.route.outputs.docs_only != 'true'
-        run: cargo fmt --check
-      - if: steps.route.outputs.docs_only != 'true'
-        run: cargo clippy --all-targets --all-features -- -D warnings
-      - if: steps.route.outputs.docs_only != 'true'
-        env:
-          CARGO_PROFILE_DEV_DEBUG: 'line-tables-only'
-        run: cargo build --workspace --locked
-      - if: steps.route.outputs.docs_only != 'true'
-        env:
-          CARGO_PROFILE_TEST_OPT_LEVEL: '1'
-          CARGO_PROFILE_TEST_DEBUG: 'line-tables-only'
-          CARGO_PROFILE_TEST_DEBUG_ASSERTIONS: 'true'
-          CARGO_PROFILE_TEST_OVERFLOW_CHECKS: 'true'
-          CARGO_PROFILE_TEST_INCREMENTAL: 'false'
-        run: cargo test --workspace --locked
       - run: python3 scripts/check_m0_spec.py
       - run: python3 scripts/check_reference_packet.py
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_replay.py -v
@@ -275,3 +253,82 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/metric/test_metric.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/assembly/test_assembly.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/assembly/work/test_work.py -v
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Select serial check route
+        id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/serial_route.py
+      - name: Install pinned Rust toolchain
+        if: steps.route.outputs.docs_only != 'true'
+        run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
+      - if: steps.route.outputs.docs_only != 'true'
+        run: cargo fmt --check
+      - if: steps.route.outputs.docs_only != 'true'
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - if: steps.route.outputs.docs_only != 'true'
+        env:
+          CARGO_PROFILE_DEV_DEBUG: 'line-tables-only'
+        run: cargo build --workspace --lib --bins --examples --locked
+      - if: steps.route.outputs.docs_only != 'true'
+        run: cargo test -p mhd-vector-pot --doc --locked
+
+  tests:
+    # The router looks for this exact name. The default lists every matrix value.
+    name: tests (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Together these select every test of cargo test --workspace once.
+        # .github/scripts/shard_inventory.py compares the inventories.
+        # The lint job runs the documentation tests of mhd-vector-pot.
+        include:
+          - shard: workspace
+            select: --workspace --exclude mhd-vector-pot
+          - shard: potential-programs
+            select: -p mhd-vector-pot --bins --test *
+          - shard: potential-local-steps
+            select: -p mhd-vector-pot --lib -- moving3::local_steps::moving_tests
+          - shard: potential-library
+            select: -p mhd-vector-pot --lib -- --skip moving3::local_steps::moving_tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Select serial check route
+        id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/serial_route.py
+      - name: Install pinned Rust toolchain
+        if: steps.route.outputs.docs_only != 'true'
+        run: rustup toolchain install 1.85.1 --profile minimal
+      - name: Run the selected tests
+        if: steps.route.outputs.docs_only != 'true'
+        env:
+          CARGO_PROFILE_TEST_OPT_LEVEL: '1'
+          CARGO_PROFILE_TEST_DEBUG: 'line-tables-only'
+          CARGO_PROFILE_TEST_DEBUG_ASSERTIONS: 'true'
+          CARGO_PROFILE_TEST_OVERFLOW_CHECKS: 'true'
+          CARGO_PROFILE_TEST_INCREMENTAL: 'false'
+          SELECT: ${{ matrix.select }}
+        run: set -f; cargo test --locked $SELECT
+
+  check:
+    if: always()
+    needs: [archives, lint, tests]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job
+        env:
+          RESULTS: ${{ needs.archives.result }} ${{ needs.lint.result }} ${{ needs.tests.result }}
+        run: test "$RESULTS" = "success success success"
