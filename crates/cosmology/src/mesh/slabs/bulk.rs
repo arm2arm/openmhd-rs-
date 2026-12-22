@@ -1,0 +1,425 @@
+//! Deposit and gather for many rank-owned particles. Each group of particles
+//! sums its own patch before the exchange, and a needed field node is sent to
+//! a rank once. The caller's groups and their order must not depend on the
+//! rank count: then the deposited sums do not either.
+use super::{
+    exchange::{Route, blocks},
+    *,
+};
+
+const RUN: usize = 1 << 20;
+
+/// Nodes of a z-owned slab: a start and a length, then the values.
+struct Patches {
+    out: Vec<Vec<u8>>,
+}
+
+/// Nodes needed by this rank in XZY order, one bit each, with the number of
+/// earlier set bits for every word.
+struct Needed {
+    words: Vec<u64>,
+    before: Vec<u32>,
+    count: usize,
+}
+
+impl Needed {
+    fn slot(&self, j: usize) -> usize {
+        let below = self.words[j / 64] & ((1u64 << (j % 64)) - 1);
+        self.before[j / 64] as usize + below.count_ones() as usize
+    }
+
+    /// Runs of set bits inside a range of nodes.
+    fn runs(&self, range: Range<usize>) -> Vec<(usize, usize)> {
+        let mut runs: Vec<(usize, usize)> = Vec::new();
+        let mut j = range.start;
+        while j < range.end {
+            let word = self.words[j / 64] >> (j % 64);
+            if word == 0 {
+                j = (j / 64 + 1) * 64;
+                continue;
+            }
+            j += word.trailing_zeros() as usize;
+            if j >= range.end {
+                break;
+            }
+            let ones = (!(self.words[j / 64] >> (j % 64))).trailing_zeros() as usize;
+            let n = ones.min(64 - j % 64).min(range.end - j);
+            match runs.last_mut() {
+                Some((a, m)) if *a + *m == j && *m + n < RUN => *m += n,
+                _ => runs.push((j, n)),
+            }
+            j += n;
+        }
+        runs
+    }
+}
+
+fn put(out: &mut Vec<u8>, word: u64) {
+    out.extend_from_slice(&word.to_le_bytes());
+}
+
+fn words(bytes: &[u8]) -> impl Iterator<Item = u64> + '_ {
+    bytes
+        .chunks_exact(8)
+        .map(|w| u64::from_le_bytes(std::array::from_fn(|k| w[k])))
+}
+
+impl ParticleMesh {
+    /// `distributed_mesh_forces` for particles in consecutive groups.
+    /// `starts` holds the first particle of every group and the end.
+    pub(crate) fn grouped_mesh_forces(
+        &self,
+        layout: &impl Reductions,
+        local: &[ComovingParticle],
+        starts: &[usize],
+        gravity: f64,
+    ) -> Result<(Vec<Vec3>, SlabWork)> {
+        layout.agree(b"pm-slab-groups-v1")?;
+        match self.assignment {
+            Assignment::Cic => self.grouped(layout, local, starts, gravity, |x| self.stencil(x)),
+            Assignment::Tsc => {
+                self.grouped(layout, local, starts, gravity, |x| self.tsc_stencil(x))
+            }
+        }
+    }
+
+    fn grouped<const N: usize>(
+        &self,
+        l: &impl Reductions,
+        local: &[ComovingParticle],
+        starts: &[usize],
+        gravity: f64,
+        stencil: impl Fn(Vec3) -> [Entry; N] + Sync + Send,
+    ) -> Result<(Vec<Vec3>, SlabWork)> {
+        let sources = Sources {
+            gas: &[],
+            points: Vec::new(),
+            transfer: interlace::Transfer::single(self.split.as_ref().map(|s| s.filter.as_slice())),
+            volume: None,
+        };
+        let (route, scale) = self.slab_plan(l, gravity, &sources, b"pm-slab-groups-v1")?;
+        let z = Cut::new(self.side, l, false);
+        let y = Cut::new(self.side, l, false);
+        let covered = starts.first() == Some(&0)
+            && starts.last() == Some(&local.len())
+            && starts.windows(2).all(|w| w[0] <= w[1]);
+        joined(
+            l,
+            covered
+                .then_some(())
+                .ok_or_else(|| "PM particle groups".into()),
+        )?;
+        let input = self.deposit_groups(&route, &z, local, starts, &stencil)?;
+        let field = self.slab_grid(&route, &z, &y, input, &sources.transfer, scale)?;
+        let (values, sampled_nodes) = self.gather_nodes(&route, &z, &field, local, &stencil)?;
+        let work = SlabWork {
+            sources: values.len(),
+            deposited_nodes: z.len(),
+            spectral_nodes: y.len(),
+            inverse_nodes: z.len(),
+            sampled_nodes,
+            fft_lines: (2 * z.len() + y.len() + 3 * (y.len() + 2 * z.len())) / self.side,
+        };
+        Ok((values, work))
+    }
+
+    fn deposit_groups<L: Reductions, const N: usize>(
+        &self,
+        route: &Route<'_, L>,
+        cut: &Cut,
+        local: &[ComovingParticle],
+        starts: &[usize],
+        stencil: &(impl Fn(Vec3) -> [Entry; N] + Sync + Send),
+    ) -> Result<Vec<Complex64>> {
+        let l = route.layout;
+        let n = self.side;
+        let groups = starts.len() - 1;
+        // Several groups per job limit the number of small buffers.
+        let jobs = groups.div_ceil(16);
+        let packed = l.with_local_team(|| {
+            mhd_parallel::map_indexed(jobs, std::num::NonZeroUsize::MIN, |job| {
+                let mut patches = Patches {
+                    out: vec![Vec::new(); cut.planes.len()],
+                };
+                let mut entries = Vec::new();
+                for g in 16 * job..(16 * job + 16).min(groups) {
+                    entries.clear();
+                    for p in &local[starts[g]..starts[g + 1]] {
+                        entries.extend(stencil(p.position()).map(|(j, w)| (j, p.mass() * w)));
+                    }
+                    // A stable sort keeps the particle order within a node.
+                    entries.sort_by_key(|&(j, _)| j);
+                    patches.add(cut, n, &entries);
+                }
+                patches.out
+            })
+        })?;
+        let out = (0..cut.planes.len())
+            .map(|r| {
+                let mut row = Vec::with_capacity(packed.iter().map(|job| job[r].len()).sum());
+                for job in &packed {
+                    row.extend_from_slice(&job[r]);
+                }
+                row
+            })
+            .collect();
+        drop(packed);
+        let packets = route.send_bytes(0, out)?;
+        let mut mass = joined(
+            l,
+            allocate(cut.len(), Complex64::default()).map_err(|e| e.to_string()),
+        )?;
+        joined(
+            l,
+            (move || {
+                // Order the runs of each plane by rank, then add the planes
+                // independently. This keeps the order of every node sum.
+                let area = n * n;
+                let mut runs = vec![Vec::new(); cut.local().len()];
+                for (r, packet) in packets.iter().enumerate() {
+                    let mut at = 0;
+                    while at < packet.len() {
+                        let head = packet.get(at..at + 8).and_then(|w| words(w).next());
+                        let head = head.ok_or("short PM deposit")? as usize;
+                        let (first, count) = (head / RUN, head % RUN);
+                        at += 8;
+                        if at + 8 * count > packet.len() || first % area + count > area {
+                            return Err("short PM deposit".into());
+                        }
+                        runs.get_mut(first / area)
+                            .ok_or("nonlocal PM contribution")?
+                            .push((r, at, first % area, count));
+                        at += 8 * count;
+                    }
+                }
+                mass = l.with_local_team(|| {
+                    blocks(&mut mass, area, |z, plane| {
+                        for &(r, at, first, count) in &runs[z] {
+                            let values = words(&packets[r][at..at + 8 * count]);
+                            for (m, x) in plane[first..first + count].iter_mut().zip(values) {
+                                m.re += f64::from_bits(x);
+                            }
+                        }
+                    });
+                    mass
+                })?;
+                if mass.iter().any(|m| !m.re.is_finite()) {
+                    return Err("nonfinite deposited PM mass".into());
+                }
+                Ok(mass)
+            })(),
+        )
+    }
+
+    fn gather_nodes<L: Reductions, const N: usize>(
+        &self,
+        route: &Route<'_, L>,
+        cut: &Cut,
+        grid: &[Vec<Complex64>; 3],
+        local: &[ComovingParticle],
+        stencil: &(impl Fn(Vec3) -> [Entry; N] + Sync + Send),
+    ) -> Result<(Vec<Vec3>, usize)> {
+        let l = route.layout;
+        let n = self.side;
+        // Whole x planes of one owner are contiguous in this order.
+        let turned = move |node: usize| {
+            let (x, y, z) = (node % n, node / n % n, node / (n * n));
+            (x * n + z) * n + y
+        };
+        let chunk = local
+            .len()
+            .div_ceil(4 * mhd_parallel::MAX_CLI_THREADS)
+            .max(4096);
+        let marks = l.with_local_team(|| {
+            let parts = mhd_parallel::map_indexed(
+                local.len().div_ceil(chunk),
+                std::num::NonZeroUsize::MIN,
+                |c| {
+                    let mut nodes: Vec<usize> = local
+                        [c * chunk..((c + 1) * chunk).min(local.len())]
+                        .iter()
+                        .flat_map(|p| stencil(p.position()).map(|(j, _)| turned(j)))
+                        .collect();
+                    nodes.sort_unstable();
+                    nodes.dedup();
+                    nodes
+                },
+            );
+            let mut words = vec![0u64; (n * n * n).div_ceil(64)];
+            for j in parts.into_iter().flatten() {
+                words[j / 64] |= 1 << (j % 64);
+            }
+            let mut count = 0usize;
+            let before = words
+                .iter()
+                .map(|w| {
+                    let first = count as u32;
+                    count += w.count_ones() as usize;
+                    first
+                })
+                .collect();
+            Needed {
+                words,
+                before,
+                count,
+            }
+        })?;
+        joined(
+            l,
+            (marks.count < u32::MAX as usize)
+                .then_some(())
+                .ok_or_else(|| "too many PM nodes on one rank".into()),
+        )?;
+        let mut out = vec![Vec::new(); cut.planes.len()];
+        let area = n * n;
+        for (planes, writer) in cut.planes.iter().zip(&mut out) {
+            let (Some(&first), Some(&last)) = (planes.first(), planes.last()) else {
+                continue;
+            };
+            for (j, m) in marks.runs(first * area..(last + 1) * area) {
+                put(writer, ((j - first * area) * RUN + m) as u64);
+            }
+        }
+        let requests = route.send_bytes(7, out)?;
+        let reply = joined(
+            l,
+            (|| {
+                let run = |head: u64| (head as usize / RUN, head as usize % RUN);
+                if requests
+                    .iter()
+                    .any(|p| words(p).map(run).any(|(first, m)| first + m > cut.len()))
+                {
+                    return Err("invalid PM field request".into());
+                }
+                l.with_local_team(|| {
+                    requests
+                        .iter()
+                        .map(|packet| {
+                            let parts: Vec<_> = packet.chunks(8 * 1024).collect();
+                            mhd_parallel::map_indexed(
+                                parts.len(),
+                                std::num::NonZeroUsize::MIN,
+                                |i| {
+                                    let mut out = Vec::new();
+                                    for (first, m) in words(parts[i]).map(run) {
+                                        for j in first..first + m {
+                                            for axis in grid {
+                                                put(&mut out, axis[j].re.to_bits());
+                                            }
+                                        }
+                                    }
+                                    out
+                                },
+                            )
+                            .concat()
+                        })
+                        .collect::<Vec<_>>()
+                })
+            })(),
+        )?;
+        drop(requests);
+        // Owners hold ascending planes, so the packets follow the slots.
+        let packets = route.send_bytes(8, reply)?;
+        let bytes: usize = packets.iter().map(Vec::len).sum();
+        joined(
+            l,
+            (bytes == 24 * marks.count)
+                .then_some(())
+                .ok_or_else(|| "missing PM field nodes".into()),
+        )?;
+        let field = l.with_local_team(|| {
+            packets
+                .iter()
+                .flat_map(|packet| {
+                    mhd_parallel::map(packet.len() / 24, |i| {
+                        let row = &packet[24 * i..24 * i + 24];
+                        std::array::from_fn::<f64, 3, _>(|k| {
+                            f64::from_le_bytes(std::array::from_fn(|m| row[8 * k + m]))
+                        })
+                    })
+                })
+                .collect::<Vec<_>>()
+        })?;
+        drop(packets);
+        let values = l.with_local_team(|| {
+            mhd_parallel::try_map(local.len(), |i| {
+                let row = stencil(local[i].position()).map(|(j, w)| (marks.slot(turned(j)), w));
+                let g: Vec3 =
+                    std::array::from_fn(|d| row.iter().map(|&(s, w)| w * field[s][d]).sum());
+                if g.iter().all(|x| x.is_finite()) {
+                    Ok(g)
+                } else {
+                    Err("nonfinite distributed PM force".into())
+                }
+            })
+        });
+        Ok((joined(l, values.and_then(|v| v))?, marks.count))
+    }
+}
+
+impl Patches {
+    /// Merge equal nodes and write runs within one mesh row.
+    fn add(&mut self, cut: &Cut, n: usize, entries: &[Entry]) {
+        let mut row: Vec<f64> = Vec::with_capacity(n);
+        let (mut first, mut last) = (usize::MAX, usize::MAX);
+        let mut write = |first: usize, row: &mut Vec<f64>| {
+            if row.is_empty() {
+                return;
+            }
+            let area = n * n;
+            let (owner, plane) = cut.address[first / area];
+            let out = &mut self.out[owner];
+            put(
+                out,
+                ((plane * area + first % area) * RUN + row.len()) as u64,
+            );
+            for &m in row.iter() {
+                put(out, m.to_bits());
+            }
+            row.clear();
+        };
+        for &(j, m) in entries {
+            if j == last {
+                if let Some(x) = row.last_mut() {
+                    *x += m;
+                }
+                continue;
+            }
+            if last == usize::MAX || j != last + 1 || j % n == 0 {
+                write(first, &mut row);
+                first = j;
+            }
+            row.push(m);
+            last = j;
+        }
+        write(first, &mut row);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn needed_nodes_have_consecutive_slots_and_exact_runs() {
+        let set = [0usize, 1, 2, 63, 64, 65, 190, 191, 192, 255];
+        let mut words = vec![0u64; 4];
+        for j in set {
+            words[j / 64] |= 1 << (j % 64);
+        }
+        let before = (0..4)
+            .map(|i| words[..i].iter().map(|w: &u64| w.count_ones()).sum())
+            .collect();
+        let needed = Needed {
+            words,
+            before,
+            count: set.len(),
+        };
+        for (i, j) in set.into_iter().enumerate() {
+            assert_eq!(needed.slot(j), i);
+        }
+        assert_eq!(needed.runs(0..256), [(0, 3), (63, 3), (190, 3), (255, 1)]);
+        assert_eq!(needed.runs(1..64), [(1, 2), (63, 1)]);
+        assert!(needed.runs(66..190).is_empty());
+    }
+}

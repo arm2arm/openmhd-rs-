@@ -52,8 +52,8 @@ impl ShortForces {
 
 #[derive(Clone, Copy)]
 pub(crate) struct Opening {
-    theta: f64,
-    order: Multipole,
+    pub(crate) theta: f64,
+    pub(crate) order: Multipole,
     pub(crate) lanes: NonZeroUsize,
 }
 
@@ -70,7 +70,7 @@ impl Opening {
     }
 }
 
-fn sub(a: Vec3, b: Vec3) -> Vec3 {
+pub(crate) fn sub(a: Vec3, b: Vec3) -> Vec3 {
     from_fn(|k| a[k] - b[k])
 }
 fn multiply(m: Matrix, d: Vec3) -> Vec3 {
@@ -79,13 +79,13 @@ fn multiply(m: Matrix, d: Vec3) -> Vec3 {
 fn trace(m: Matrix) -> f64 {
     m[0][0] + m[1][1] + m[2][2]
 }
-fn add_scaled(a: &mut Vec3, scale: f64, b: Vec3) {
+pub(crate) fn add_scaled(a: &mut Vec3, scale: f64, b: Vec3) {
     for (x, y) in a.iter_mut().zip(b) {
         *x += scale * y;
     }
 }
 
-fn minimum_image(a: Vec3, b: Vec3, length: f64) -> Vec3 {
+pub(crate) fn minimum_image(a: Vec3, b: Vec3, length: f64) -> Vec3 {
     sub(b, a).map(|d| d - length * (d / length).round())
 }
 
@@ -141,12 +141,12 @@ impl GaussianSplit {
 }
 
 impl ShortRangeKernel {
-    fn shift(self) -> f64 {
+    pub(crate) fn shift(self) -> f64 {
         libm::erfc(self.cutoff * self.inv_diameter) / self.cutoff
     }
 
     // Integral of r * radial_factor(r), continuous at both spline joins.
-    fn potential(self, r: f64, shift: f64) -> f64 {
+    pub(crate) fn potential(self, r: f64, shift: f64) -> f64 {
         let t = self.inv_diameter * r;
         if r >= self.spline_radius {
             return shift - libm::erfc(t) / r;
@@ -168,18 +168,18 @@ impl ShortRangeKernel {
     }
 }
 
-struct Node {
-    members: Range<usize>,
-    children: Vec<usize>,
-    center: Vec3,
-    radius: f64,
-    mass: f64,
-    second: Matrix,
-    low: u8,
-    high: u8,
+pub(crate) struct Node {
+    pub(crate) members: Range<usize>,
+    pub(crate) children: Vec<usize>,
+    pub(crate) center: Vec3,
+    pub(crate) radius: f64,
+    pub(crate) mass: f64,
+    pub(crate) second: Matrix,
+    pub(crate) low: u8,
+    pub(crate) high: u8,
 }
 
-struct Tree<'a> {
+pub(crate) struct Tree<'a> {
     particles: &'a [ComovingParticle],
     positions: Vec<Vec3>,
     order: Vec<usize>,
@@ -189,7 +189,33 @@ struct Tree<'a> {
     bins: Option<(&'a [u8], u8)>,
 }
 
-impl Tree<'_> {
+impl<'a> Tree<'a> {
+    /// The subtree of one octant, with the particle order it settles on. The
+    /// root comes last. Positions must already be wrapped into the box.
+    pub(crate) fn grow(
+        particles: &'a [ComovingParticle],
+        bins: &'a [u8],
+        length: f64,
+        mid: Vec3,
+        width: f64,
+        depth: usize,
+    ) -> Result<(Vec<Node>, Vec<usize>), Error> {
+        if particles.is_empty() || bins.len() != particles.len() {
+            return Err(Error::Invalid("octree particle or bin count"));
+        }
+        let mut tree = Self {
+            particles,
+            positions: particles.iter().map(|p| p.position).collect(),
+            order: (0..particles.len()).collect(),
+            nodes: Vec::new(),
+            length,
+            isolated: false,
+            bins: Some((bins, 0)),
+        };
+        tree.build(0..particles.len(), mid, width, depth)?;
+        Ok((tree.nodes, tree.order))
+    }
+
     fn build(
         &mut self,
         members: Range<usize>,
@@ -284,14 +310,14 @@ impl Tree<'_> {
 // Local polynomial at the node center: phi(d)=phi0-a0.d+d.H.d/2.
 // Accumulate accepted interactions here, then shift once per tree edge.
 #[derive(Clone, Copy, Default)]
-struct Field {
-    phi: f64,
-    accel: Vec3,
-    hessian: Matrix,
+pub(crate) struct Field {
+    pub(crate) phi: f64,
+    pub(crate) accel: Vec3,
+    pub(crate) hessian: Matrix,
 }
 
 impl Field {
-    fn evaluate(self, d: Vec3) -> (f64, Vec3) {
+    pub(crate) fn evaluate(self, d: Vec3) -> (f64, Vec3) {
         let hd = multiply(self.hessian, d);
         (
             self.phi - dot(self.accel, d) + 0.5 * dot(hd, d),
@@ -299,12 +325,115 @@ impl Field {
         )
     }
 
-    fn inherit(&mut self, parent: Field, d: Vec3) {
+    pub(crate) fn inherit(&mut self, parent: Field, d: Vec3) {
         let (phi, accel) = parent.evaluate(d);
         self.phi += phi;
         add_scaled(&mut self.accel, 1., accel);
         for (row, h) in self.hessian.iter_mut().zip(parent.hessian) {
             add_scaled(row, 1., h);
+        }
+    }
+}
+
+/// Which member of an ordered node pair receives the field.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Side {
+    Left,
+    Right,
+}
+
+/// One accepted pair of mass distributions for G = 1. Both sides follow from
+/// the same numbers, so two ranks evaluating one side each stay reciprocal.
+pub(crate) struct Coupling {
+    potential: f64,
+    // Without the leading monopole term, which carries G in its first factor.
+    radial: f64,
+    direction: Vec3,
+    correction: Option<Correction>,
+}
+
+struct Correction {
+    hessian: Matrix,
+    half: [f64; 2],
+    along: f64,
+    across: f64,
+    moment: Vec3,
+}
+
+impl ShortRangeKernel {
+    #[expect(clippy::too_many_arguments)]
+    pub(crate) fn couple(
+        self,
+        order: Multipole,
+        isolated: bool,
+        shift: f64,
+        a: &Node,
+        b: &Node,
+        r: Vec3,
+        d: f64,
+    ) -> Coupling {
+        let (k, f) = if isolated {
+            (-1. / d, 1. / d.powi(3))
+        } else {
+            (self.potential(d, shift), self.radial_factor(d))
+        };
+        let correction = (order == Multipole::Quadrupole).then(|| {
+            // H = f I + h rr^T, h = f'/d and j3 = h'/d. The Gaussian
+            // source has nonzero Laplacian: retain the trace of S.
+            let alpha = self.inv_diameter;
+            let source = 2. * FRAC_2_SQRT_PI * alpha.powi(3) * (-(alpha * d).powi(2)).exp();
+            let h = -(3. * f + source) / (d * d);
+            let j3 = (2. * alpha * alpha * source - 5. * h) / (d * d);
+            let half = |s| 0.5 * (f * trace(s) + h * dot(r, multiply(s, r)));
+            let moment: Matrix =
+                from_fn(|m| from_fn(|n| b.mass * a.second[m][n] + a.mass * b.second[m][n]));
+            let mr = multiply(moment, r);
+            Correction {
+                hessian: from_fn(|m| from_fn(|n| h * r[m] * r[n] + if m == n { f } else { 0. })),
+                half: [half(a.second), half(b.second)],
+                along: h * trace(moment) + j3 * dot(r, mr),
+                across: h,
+                moment: mr,
+            }
+        });
+        Coupling {
+            potential: k,
+            radial: f,
+            direction: r,
+            correction,
+        }
+    }
+}
+
+impl Coupling {
+    fn energy(&self, g: f64, a: &Node, b: &Node) -> f64 {
+        let mut energy = g * a.mass * b.mass * self.potential;
+        if let Some(c) = &self.correction {
+            energy += g * (b.mass * c.half[0] + a.mass * c.half[1]);
+        }
+        energy
+    }
+
+    /// Add the local polynomial of the chosen side.
+    pub(crate) fn act(&self, g: f64, a: &Node, b: &Node, side: Side, field: &mut Field) {
+        let mut force = self
+            .direction
+            .map(|v| g * a.mass * b.mass * self.radial * v);
+        if let Some(c) = &self.correction {
+            add_scaled(&mut force, 0.5 * g * c.along, self.direction);
+            add_scaled(&mut force, g * c.across, c.moment);
+        }
+        let (m, other, sign, index) = match side {
+            Side::Left => (a.mass, b.mass, 1., 1),
+            Side::Right => (b.mass, a.mass, -1., 0),
+        };
+        let half = self.correction.as_ref().map_or(0., |c| c.half[index]);
+        field.phi += g * (other * self.potential + half);
+        add_scaled(&mut field.accel, sign / m, force);
+        if let Some(c) = &self.correction {
+            for (row, h) in field.hessian.iter_mut().zip(c.hessian) {
+                add_scaled(row, g * other, h);
+            }
         }
     }
 }
@@ -377,55 +506,21 @@ impl Walk<'_> {
 
     fn interaction(&mut self, i: usize, j: usize, r: Vec3, d: f64, target: &impl lanes::Target) {
         let (a, b) = (&self.tree.nodes[i], &self.tree.nodes[j]);
-        let (k, f) = if self.tree.isolated {
-            (-1. / d, 1. / d.powi(3))
-        } else {
-            (
-                self.kernel.potential(d, self.shift),
-                self.kernel.radial_factor(d),
-            )
-        };
-        let g = self.gravity;
-        let mut force = r.map(|v| g * a.mass * b.mass * f * v);
-        let mut energy = g * a.mass * b.mass * k;
-        let mut hessian = [[0.; 3]; 3];
-        let mut half_a = 0.;
-        let mut half_b = 0.;
-        if self.opening.order == Multipole::Quadrupole {
-            // H = f I + h rr^T, h = f'/d and j3 = h'/d. The Gaussian
-            // source has nonzero Laplacian: retain the trace of S.
-            let alpha = self.kernel.inv_diameter;
-            let source = 2. * FRAC_2_SQRT_PI * alpha.powi(3) * (-(alpha * d).powi(2)).exp();
-            let h = -(3. * f + source) / (d * d);
-            let j3 = (2. * alpha * alpha * source - 5. * h) / (d * d);
-            hessian = from_fn(|m| from_fn(|n| h * r[m] * r[n] + if m == n { f } else { 0. }));
-            let half = |s| 0.5 * (f * trace(s) + h * dot(r, multiply(s, r)));
-            half_a = half(a.second);
-            half_b = half(b.second);
-            energy += g * (b.mass * half_a + a.mass * half_b);
-            let moment: Matrix =
-                from_fn(|m| from_fn(|n| b.mass * a.second[m][n] + a.mass * b.second[m][n]));
-            let mr = multiply(moment, r);
-            add_scaled(
-                &mut force,
-                0.5 * g * (h * trace(moment) + j3 * dot(r, mr)),
-                r,
-            );
-            add_scaled(&mut force, g * h, mr);
-        }
+        let c = self.kernel.couple(
+            self.opening.order,
+            self.tree.isolated,
+            self.shift,
+            a,
+            b,
+            r,
+            d,
+        );
         // Derivatives with respect to the center and internal offsets.
-        for (id, m, other, half_other, sign) in [
-            (i, a.mass, b.mass, half_b, 1.),
-            (j, b.mass, a.mass, half_a, -1.),
-        ] {
+        for (id, side) in [(i, Side::Left), (j, Side::Right)] {
             let field = &mut self.local[target.node(id)];
-            field.phi += g * (other * k + half_other);
-            add_scaled(&mut field.accel, sign / m, force);
-            for (row, h) in field.hessian.iter_mut().zip(hessian) {
-                add_scaled(row, g * other, h);
-            }
+            c.act(self.gravity, a, b, side, field);
         }
-        self.out.energy += energy;
+        self.out.energy += c.energy(self.gravity, a, b);
         self.out.accepted_groups += 1;
         self.out.covered_pairs += a.members.len() as u64 * b.members.len() as u64;
     }

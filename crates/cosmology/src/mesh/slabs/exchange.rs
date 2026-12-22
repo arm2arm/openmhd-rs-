@@ -2,10 +2,31 @@
 //! phase, sender and recipient. Never enter the next MPI operation on just
 //! the ranks that accepted a packet.
 use super::*;
+use rayon::prelude::*;
+
+const SEAL_BLOCK: usize = 1 << 18;
 
 pub(super) struct Route<'a, L> {
     pub layout: &'a L,
     key: [u8; 32],
+}
+
+/// Call inside the local team. Large packets hash independent blocks first.
+fn seal(key: &[u8; 32], phase: u8, from: usize, to: usize, data: &[u8]) -> [u8; 32] {
+    let blocks = mhd_parallel::map_indexed(
+        data.len().div_ceil(SEAL_BLOCK),
+        std::num::NonZeroUsize::MIN,
+        |i| digest(&[&data[i * SEAL_BLOCK..((i + 1) * SEAL_BLOCK).min(data.len())]]),
+    )
+    .concat();
+    digest(&[
+        key,
+        &[phase],
+        &(from as u64).to_le_bytes(),
+        &(to as u64).to_le_bytes(),
+        &(data.len() as u64).to_le_bytes(),
+        &blocks,
+    ])
 }
 
 impl<'a, L: Reductions> Route<'a, L> {
@@ -19,28 +40,27 @@ impl<'a, L: Reductions> Route<'a, L> {
             .collect()
     }
 
-    fn seal(&self, phase: u8, from: usize, to: usize, data: &[u8]) -> [u8; 32] {
-        digest(&[
-            &self.key,
-            &[phase],
-            &(from as u64).to_le_bytes(),
-            &(to as u64).to_le_bytes(),
-            data,
-        ])
-    }
-
     /// Keep the local block in its original rank slot. This also preserves
     /// the order of sums when an assignment straddles the partition.
     pub fn send(&self, phase: u8, writers: Vec<Encoder>) -> Result<Vec<Vec<u8>>> {
+        self.send_bytes(phase, writers.into_iter().map(Encoder::finish).collect())
+    }
+
+    /// `send` for payloads without an encoder.
+    pub fn send_bytes(&self, phase: u8, mut out: Vec<Vec<u8>>) -> Result<Vec<Vec<u8>>> {
         let rank = self.layout.rank();
         let size = self.layout.ranks().get();
-        let mut out: Vec<_> = writers.into_iter().map(Encoder::finish).collect();
         let local = std::mem::take(&mut out[rank]);
-        for (r, buf) in out.iter_mut().enumerate() {
-            if r != rank {
-                buf.extend(self.seal(phase, rank, r, buf));
+        let key = self.key;
+        let out = self.layout.with_local_team(|| {
+            let seals = mhd_parallel::map_indexed(size, std::num::NonZeroUsize::MIN, |r| {
+                (r != rank).then(|| seal(&key, phase, rank, r, &out[r]))
+            });
+            for (buf, seal) in out.iter_mut().zip(seals) {
+                buf.extend(seal.into_iter().flatten());
             }
-        }
+            out
+        })?;
         let incoming = self.layout.peer_messages(&out);
         drop(out);
         joined(
@@ -50,15 +70,22 @@ impl<'a, L: Reductions> Route<'a, L> {
                 if rows.len() != size || !rows[rank].is_empty() {
                     return Err("PM peer table".into());
                 }
+                rows = self.layout.with_local_team(|| {
+                    let valid = mhd_parallel::map_indexed(size, std::num::NonZeroUsize::MIN, |r| {
+                        let Some(n) = rows[r].len().checked_sub(32) else {
+                            return r == rank;
+                        };
+                        r != rank && rows[r][n..] == seal(&key, phase, r, rank, &rows[r][..n])
+                    });
+                    if valid.contains(&false) {
+                        return Err("PM route or payload changed".to_string());
+                    }
+                    Ok(rows)
+                })??;
                 for (r, bytes) in rows.iter_mut().enumerate() {
-                    if r == rank {
-                        continue;
+                    if r != rank {
+                        bytes.truncate(bytes.len() - 32);
                     }
-                    let n = bytes.len().checked_sub(32).ok_or("short PM packet")?;
-                    if bytes[n..] != self.seal(phase, r, rank, &bytes[..n]) {
-                        return Err("PM route or payload changed".into());
-                    }
-                    bytes.truncate(n);
                 }
                 rows[rank] = local;
                 Ok(rows)
@@ -99,36 +126,75 @@ pub(super) fn transpose_block<L: Reductions>(
             (local * n + other) * n + k
         }
     };
-    let mut out = route.writers();
-    for (writer, planes) in out.iter_mut().zip(&to.planes) {
-        for a in 0..from.local().len() {
-            for &b in planes {
-                for k in 0..n {
-                    let x = field[at(a, b, k)];
-                    writer.floats(&[x.re, x.im]);
-                }
-            }
-        }
-    }
+    const WIDTH: usize = 16;
+    let row = n * WIDTH;
+    let out = route.layout.with_local_team(|| {
+        to.planes
+            .iter()
+            .map(|planes| {
+                let mut bytes = vec![0u8; from.local().len() * planes.len() * row];
+                let pack = |a: usize, part: &mut [u8]| {
+                    for (&b, line) in planes.iter().zip(part.chunks_exact_mut(row)) {
+                        for (k, slot) in line.chunks_exact_mut(WIDTH).enumerate() {
+                            let x = field[at(a, b, k)];
+                            slot[..8].copy_from_slice(&x.re.to_bits().to_le_bytes());
+                            slot[8..].copy_from_slice(&x.im.to_bits().to_le_bytes());
+                        }
+                    }
+                };
+                blocks(&mut bytes, planes.len() * row, pack);
+                bytes
+            })
+            .collect::<Vec<_>>()
+    })?;
     drop(field);
-    let incoming = route.send(phase, out)?;
+    let incoming = route.send_bytes(phase, out)?;
     joined(
         route.layout,
         (|| {
             let mut result = allocate(to.len(), Complex64::default()).map_err(|e| e.to_string())?;
+            let width = to.local().len() * row;
             for (packet, planes) in incoming.iter().zip(&from.planes) {
-                let mut reader = Decoder::new(packet);
-                for &a in planes {
-                    for b in 0..to.local().len() {
-                        for k in 0..n {
-                            let [re, im] = reader.floats()?;
-                            result[at(b, a, k)] = Complex64::new(re, im);
+                if packet.len() != planes.len() * width {
+                    return Err("invalid PM transpose width".into());
+                }
+            }
+            route.layout.with_local_team(|| {
+                blocks(&mut result, n * n, |b, plane| {
+                    for (packet, planes) in incoming.iter().zip(&from.planes) {
+                        for (i, &a) in planes.iter().enumerate() {
+                            let line = &packet[i * width + b * row..][..row];
+                            for (k, x) in line.chunks_exact(WIDTH).enumerate() {
+                                let word = |j: usize| {
+                                    f64::from_le_bytes(std::array::from_fn(|m| x[j + m]))
+                                };
+                                plane[at(0, a, k)] = Complex64::new(word(0), word(8));
+                            }
                         }
                     }
-                }
-                reader.finish()?;
-            }
-            Ok(result)
+                });
+                result
+            })
         })(),
     )
+}
+
+/// Fill equal blocks independently of the size of the local team.
+pub(super) fn blocks<T: Send>(
+    data: &mut [T],
+    width: usize,
+    work: impl Fn(usize, &mut [T]) + Sync + Send,
+) {
+    if width == 0 {
+        return;
+    }
+    if mhd_parallel::team_size() > 1 {
+        data.par_chunks_exact_mut(width)
+            .enumerate()
+            .for_each(|(i, part)| work(i, part));
+    } else {
+        for (i, part) in data.chunks_exact_mut(width).enumerate() {
+            work(i, part);
+        }
+    }
 }
