@@ -24,6 +24,8 @@ use std::f64::consts::TAU;
 use std::io::Write;
 use std::time::Instant;
 
+#[path = "moving_wave_ladder/divergence.rs"]
+mod divergence;
 #[path = "moving_wave_ladder/gauge.rs"]
 mod gauge;
 
@@ -261,6 +263,19 @@ fn start(case: &Case) -> Result<PeriodicMhd3> {
     )
 }
 
+/// Exact cell averages of B at one time in the frame of the evolution.
+fn exact_field(g: &ValidatedGeometry3, case: &Case, time: f64) -> Result<Vec<Vec3>> {
+    moving_mesh::parallel::map(g.cells().len(), |i| -> Result<Vec3> {
+        let cell = g.cell_ref(i)?;
+        Ok(case
+            .wave
+            .sample_boosted(g, cell, time, case.boost)?
+            .mean_field)
+    })
+    .into_iter()
+    .collect()
+}
+
 /// Volume-weighted magnetic L1 over the amplitude, transverse gain, and the
 /// raw and paired RMS divergences for the three independent operators.
 fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
@@ -270,14 +285,7 @@ fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
     let fits = (0..count)
         .map(|i| mesh.fit(i, FitOrder3::Linear))
         .collect::<std::result::Result<Vec<_>, _>>()?;
-    let exact = moving_mesh::parallel::map(count, |i| -> Result<Vec3> {
-        let wave = case.wave;
-        Ok(wave
-            .sample_boosted(g, g.cell_ref(i)?, sim.time(), case.boost)?
-            .mean_field)
-    })
-    .into_iter()
-    .collect::<Result<Vec<_>>>()?;
+    let exact = exact_field(g, case, sim.time())?;
     let mean = case.wave.model()?.mean_field;
     let (mut l1, mut cross, mut power, mut volume) = (0., 0., 0., 0.);
     for ((cell, b), t) in g.cells().iter().zip(sim.field()).zip(&exact) {
@@ -564,6 +572,13 @@ fn plan([n, mesh, macros, threads]: [&str; 4]) -> Result<()> {
     })?
 }
 
+fn build(sites: &[Generator3]) -> Result<ValidatedGeometry3> {
+    if let Some(product) = HalfSpaceOracle3::try_supported_product(DOMAIN, sites)? {
+        return Ok(product.geometry().clone());
+    }
+    Ok(HalfSpaceOracle3::build_indexed_periodic(DOMAIN, sites)?)
+}
+
 /// Move the deforming mesh through a period without a fluid step, so that a
 /// mesh failure shows before a long run. Evaluate the sites of every stage.
 /// Build the exact cells and close their swept volumes on every stage of the
@@ -573,12 +588,6 @@ fn path([n, mesh, macros, level, threads]: [&str; 5]) -> Result<()> {
         "standing", n, mesh, "sampled", "averages", macros, level, macros, threads, "-",
     ];
     let case = parse(&args.map(str::to_owned))?;
-    let build = |sites: &[Generator3]| -> Result<ValidatedGeometry3> {
-        if let Some(product) = HalfSpaceOracle3::try_supported_product(DOMAIN, sites)? {
-            return Ok(product.geometry().clone());
-        }
-        Ok(HalfSpaceOracle3::build_indexed_periodic(DOMAIN, sites)?)
-    };
     moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
         let sites = sites(case.n, case.jitter);
         let speed = velocities(&case, &sites);
@@ -622,8 +631,11 @@ fn path([n, mesh, macros, level, threads]: [&str; 5]) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args.first().is_some_and(|mode| mode == "gauge") {
-        return gauge::run(&args[1..]);
+    match args.first().map(String::as_str) {
+        Some("gauge") => return gauge::run(&args[1..]),
+        Some("divergence") => return divergence::stored(&args[1..]),
+        Some("static") => return divergence::exact_potential(&args[1..]),
+        _ => {}
     }
     if let [mode, n, mesh, macros, level, threads] = args.as_slice() {
         if mode == "path" {
