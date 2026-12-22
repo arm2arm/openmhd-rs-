@@ -18,8 +18,67 @@ The older `treepm-mpi` and `cosmology-box-mpi` programs are unchanged.
 | A. Same pairs and force as the serial tree | passed on in-process ranks |
 | B. Same bits on 1–8 ranks and 1–4 workers | passed on in-process ranks |
 | C. Same block and shared trajectory as the serial solver | passed on in-process ranks |
-| D. Real MPI at 64³ and 128³ | not run yet |
-| E. 256³ step | not run yet |
+| D. Real MPI at 64³ and 128³ | passed on two clusters: every layout gives the same file |
+| E. 256³ step | same file on four layouts; load balance needs work |
+
+"Same file" holds within one cluster. Between the two machine types the
+positions agree exactly. About 1.1% of the momenta differ, by at most
+2.4e-16 of the RMS momentum.
+
+## Speed on the clusters
+
+Single observations. Machine A has 24-core processors, machine B has 48
+cores per node. Layouts are ranks × threads. Tables of this kind come from
+`speedup.py`.
+
+### Clustered 128³ box, z = 7.0 to 6.46
+
+This repeats one segment of the running 128³ dark matter run: 14 steps with
+four occupied time bins, from its saved state.
+
+| Solver | Cores | Wall time | Speed | Speed per core |
+| --- | --- | ---: | ---: | ---: |
+| earlier solver | 24, machine A | 2,880.9 s | 1× | 1× |
+| rank-owned, 8 widths | 96, two nodes of B | 165.0 s | 17.5× | 4.4× |
+| rank-owned, 6 widths | 96, two nodes of B | 107.3 s | 26.8× | 6.7× |
+
+The two rows of cores are different machines, so the last column is only
+indicative. At 8 widths the settings are those of the earlier solver. The
+bins and pair counts match, positions differ by at most 7.2e-16 of the box
+and momenta by 4.1e-15 RMS and 1.0e-12 at most. At 6 widths positions differ
+by 7.8e-10 of the box RMS and 6.9e-8 at most, momenta by 9.5e-7 RMS and
+7.9e-5 at most, and one particle ends in another time bin.
+
+### One 128³ step at z = 63, 6 widths
+
+| Machine | Layout | Step | Speed |
+| --- | --- | ---: | ---: |
+| A | 1×1 | 92.3 s | 1.0× |
+| A | 2×1 | 51.4 s | 1.8× |
+| A | 4×1 | 27.9 s | 3.3× |
+| A | 8×1 | 14.7 s | 6.3× |
+| B, one node | 48×1 | 3.44 s | |
+| B, two nodes | 96×1 | 1.68 s | 2.0× one node |
+
+The machine B one-node row predates the parallel mesh packing, which
+changed 96×1 only from 1.70 to 1.68 s.
+
+Packing, checking and adding the mesh messages in parallel helps runs with
+many threads per rank. The step fell from 7.41 to 4.27 s for 1×48 and from
+5.30 to 2.12 s for 4×24. One rank per core remains fastest.
+
+### One 256³ step, 512³ mesh, 6 widths, three time bins
+
+| Layout on B | Step | Speed | Peak per rank |
+| --- | ---: | ---: | ---: |
+| 48×1, one node | 145.6 s | 1.0× | 879 MiB |
+| 8×6, one node | 132.7 s | 1.1× | 3,473 MiB |
+| 16×6, two nodes | 80.0 s | 1.8× | 2,294 MiB |
+| 96×1, two nodes | 81.9 s | 1.8× | 636 MiB |
+
+At 96 ranks the busiest rank has 1.33 times the mean interaction cost, and
+an average rank waits for 31 s of the 82 s. Dense cells of up to 2048
+particles are too coarse to share evenly.
 
 ## Cost on one process
 
@@ -54,8 +113,8 @@ relative to 8 widths with every node opened, on the same 64³ pattern:
 | 6 | 0.5 | 6.88e7 | 2.13e-3 | 5.7e-3 | 1.6e-2 |
 
 At 6 widths the opening angle still sets the error, with half the pairs.
-This pattern is only mildly clustered. The choice must be checked again on
-an evolved box. The default stays at 8.
+This pattern is only mildly clustered. The segment above is the first check
+on an evolved box. The default stays at 8.
 
 ## Limits
 
@@ -63,6 +122,7 @@ an evolved box. The default stays at 8.
   with 2048 particles or fewer per cell in large runs.
 - All particles drift, and all trees are rebuilt, at every finest substep.
 - A pair of two cells is evaluated twice, once for each cell.
+- The 256³ run used the lattice pattern, not cosmological initial conditions.
 - FFT slabs allow at most one rank per mesh plane.
 - Dark matter only. Gas, the energy balance and the comparison of power
   spectra and halos with a reference code are separate gates.

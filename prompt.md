@@ -2975,3 +2975,19 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **00:16:00 · Claude Code (user, in this session, approximate UTC)**
 
 > as usual cluster you can access over [private endpoints redacted]
+
+**00:20:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what about using nnewl2 cluster?
+
+**00:21:00 · Claude Code (user, in this session, approximate UTC)**
+
+> no , u can use both
+
+**00:46:00 · Claude Code (user, in this session, approximate UTC)**
+
+> consider to speedup development,  improve  dev steps,  show also speedup of new  developments
+
+**00:50:00 · Claude Code (user, in this session, approximate UTC)**
+
+> follow all milestones  m2-m5, go one by one and solve them
