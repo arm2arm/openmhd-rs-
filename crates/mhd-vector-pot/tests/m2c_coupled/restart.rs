@@ -103,6 +103,42 @@ fn valid_outer_checksum_cannot_hide_an_inconsistent_rebuild_witness() {
 }
 
 #[test]
+fn another_build_can_be_measured_but_not_continued() {
+    let mut sim = simulation();
+    sim.step(1. / 512.).unwrap();
+    let bytes = sim.checkpoint_bytes(b"case").unwrap();
+    let version = u64::from_le_bytes(bytes[16..24].try_into().unwrap());
+    let own = PeriodicMhd3::inspect_checkpoint(&bytes).unwrap();
+    let mut payload = mhd_io::unseal(&bytes, version).unwrap().to_vec();
+    let executable = own.writer[1];
+    let at = payload
+        .windows(32)
+        .position(|word| word == executable)
+        .unwrap();
+    payload[at] ^= 1;
+    let foreign = mhd_io::seal(version, &payload);
+    let error = PeriodicMhd3::from_checkpoint(&foreign).err().unwrap();
+    assert!(
+        error.to_string().contains("fingerprint mismatch"),
+        "{error}"
+    );
+    let view = PeriodicMhd3::inspect_checkpoint(&foreign).unwrap();
+    assert_ne!(view.writer, own.writer);
+    assert_eq!(view.metadata, b"case");
+    assert_eq!(view.time().to_bits(), sim.time().to_bits());
+    let words = |b: &[[f64; 3]]| -> Vec<_> { b.iter().flatten().map(|x| x.to_bits()).collect() };
+    assert_eq!(words(view.field()), words(sim.field()));
+    // A changed state no longer reproduces the stored derived digest.
+    *payload.last_mut().unwrap() ^= 1;
+    let changed = mhd_io::seal(version, &payload);
+    let error = PeriodicMhd3::inspect_checkpoint(&changed).err().unwrap();
+    assert!(
+        error.to_string().contains("derived-state mismatch"),
+        "{error}"
+    );
+}
+
+#[test]
 fn compact_metric_restart_continues_nonuniform_moving_step() {
     use mhd_vector_pot::moving3::{CoupledMethods3, MagneticReconstruction3};
     let points = sites();

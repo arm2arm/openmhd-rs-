@@ -184,6 +184,30 @@ fn get_face_methods(
     })
 }
 
+/// A stored state for measurement only. It may come from another build, so it
+/// gives no way to take a step or to write a checkpoint.
+pub struct StoredState3 {
+    state: PeriodicMhd3,
+    /// Source and executable digests of the build that wrote the state.
+    pub writer: [[u8; 32]; 2],
+    pub metadata: Vec<u8>,
+}
+
+impl StoredState3 {
+    pub fn time(&self) -> f64 {
+        self.state.time
+    }
+    pub fn geometry(&self) -> &ValidatedGeometry3 {
+        self.state.geometry()
+    }
+    pub fn field(&self) -> &[Vec3] {
+        self.state.field()
+    }
+    pub fn cells(&self) -> &[CellState3] {
+        self.state.cells()
+    }
+}
+
 /// Fully parsed before any communicator enters geometry construction.
 struct DecodedParent {
     domain: Domain3,
@@ -196,6 +220,7 @@ struct DecodedParent {
     states: BTreeMap<CellId, CellState3>,
     metadata: Vec<u8>,
     expected: [u8; 32],
+    writer: [[u8; 32]; 2],
 }
 
 impl PeriodicMhd3 {
@@ -460,10 +485,29 @@ impl PeriodicMhd3 {
         Self::from_local_parent_checkpoint(bytes, None)
     }
 
+    /// Rebuild a state written by any build, for measurement only. The stored
+    /// digest of the derived cells, field and rates must match every bit of
+    /// the state this build derives. Use [Self::from_checkpoint] to continue.
+    pub fn inspect_checkpoint(bytes: &[u8]) -> Result<StoredState3> {
+        let parent = Self::decode_any_parent(bytes, 0.)?;
+        let writer = parent.writer;
+        let (state, metadata) = Self::rebuild_parent(parent, None)?;
+        Ok(StoredState3 {
+            state,
+            writer,
+            metadata,
+        })
+    }
+
     pub(super) fn from_local_parent_checkpoint(
         bytes: &[u8],
         dual: Option<DualState3>,
     ) -> Result<(Self, Vec<u8>)> {
+        let parent = Self::decode_parent(bytes, dual.as_ref().map_or(0., |d| d.injected))?;
+        Self::rebuild_parent(parent, dual)
+    }
+
+    fn rebuild_parent(parent: DecodedParent, dual: Option<DualState3>) -> Result<(Self, Vec<u8>)> {
         let DecodedParent {
             domain,
             sites,
@@ -475,7 +519,8 @@ impl PeriodicMhd3 {
             states,
             metadata,
             expected,
-        } = Self::decode_parent(bytes, dual.as_ref().map_or(0., |d| d.injected))?;
+            writer: _,
+        } = parent;
         let mut restored = Self::assemble_integrals(
             domain,
             &sites,
@@ -494,7 +539,16 @@ impl PeriodicMhd3 {
         Ok((restored, metadata))
     }
 
+    /// Every restart decodes here, so it accepts only this executable's files.
     fn decode_parent(bytes: &[u8], injected_energy: f64) -> Result<DecodedParent> {
+        let parent = Self::decode_any_parent(bytes, injected_energy)?;
+        if parent.writer != [Simulation::restart_fingerprint(), executable_fingerprint()?] {
+            return Err("3D restart source or executable fingerprint mismatch".into());
+        }
+        Ok(parent)
+    }
+
+    fn decode_any_parent(bytes: &[u8], injected_energy: f64) -> Result<DecodedParent> {
         let cell_average = CELL_AVERAGE_FORMATS.into_iter().find_map(|(format, face)| {
             mhd_io::unseal(bytes, format)
                 .ok()
@@ -625,11 +679,11 @@ impl PeriodicMhd3 {
                 },
             )
         };
-        if r.bytes()? != Simulation::restart_fingerprint()
-            || r.bytes()? != executable_fingerprint()?
-        {
-            return Err("3D restart source or executable fingerprint mismatch".into());
-        }
+        let mut digest = || -> Result<[u8; 32]> {
+            let bytes = r.bytes()?.try_into();
+            bytes.map_err(|_| "invalid 3D restart fingerprint length".into())
+        };
+        let writer = [digest()?, digest()?];
         let metadata = r.bytes()?.to_vec();
         let domain = Domain3 {
             anchor: r.floats()?,
@@ -702,6 +756,7 @@ impl PeriodicMhd3 {
             states,
             metadata,
             expected,
+            writer,
         })
     }
 

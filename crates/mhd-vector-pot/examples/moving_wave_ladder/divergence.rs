@@ -95,7 +95,8 @@ pub(super) fn stored(args: &[String]) -> Result<()> {
     };
     moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
         for path in paths {
-            let (sim, metadata) = PeriodicMhd3::from_checkpoint(&std::fs::read(path)?)?;
+            let sim = PeriodicMhd3::inspect_checkpoint(&std::fs::read(path)?)?;
+            let metadata = &sim.metadata;
             let split = metadata.len().checked_sub(8).ok_or("short metadata")?;
             let identity = std::str::from_utf8(&metadata[..split])?;
             let done = u64::from_le_bytes(metadata[split..].try_into()?);

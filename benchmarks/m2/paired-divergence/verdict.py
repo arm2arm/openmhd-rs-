@@ -26,7 +26,8 @@ def main(paths):
         for line in open(path):
             words = line.split()
             if words[:1] == ["FIELD"]:
-                fields[family(words[1])] = float(words[-1])
+                # The order uses the absolute error, as in the registered gate.
+                fields[family(words[1])] = float(words[3]), float(words[-1])
             elif words[:1] == ["PAIR"]:
                 pairs[(*family(words[1]), words[2])] = [float(x) for x in words[3:]]
     failures = 0
@@ -37,11 +38,11 @@ def main(paths):
         complete = done == list(MESHES)
         checks = {}
         if len(done) > 1:
-            error = [fields[name, n] for n in done]
+            absolute, error = zip(*(fields[name, n] for n in done))
             print(f"\n{name}: field L1 " + " ".join(f"{e:.3%}" for e in error)
-                  + f", order {slope(error):.2f}")
+                  + f", order {slope(absolute):.3f}")
             if complete and local:
-                checks["field order"] = slope(error) >= 1.8
+                checks["field order"] = slope(absolute) >= 1.8
                 checks["field error"] = error[-1] <= limit
         for operator in OPERATORS:
             if len(done) < 2:

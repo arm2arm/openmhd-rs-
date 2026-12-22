@@ -4,7 +4,7 @@
 mod cartesian;
 pub mod characteristic;
 mod checkpoint;
-pub use checkpoint::{ParentAssembly3, ParentWork3};
+pub use checkpoint::{ParentAssembly3, ParentWork3, StoredState3};
 pub mod event;
 mod fluid_motion;
 mod gauge_rates;
