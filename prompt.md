@@ -3319,3 +3319,7 @@ This approved a review of nine old local branches, with private details removed 
 **10:15:00 · Claude Code (user, in this session, approximate UTC)**
 
 > Yes, add the new divergence limit, keep the old failure recorded; if it follows the scientific results accuracy, check literature and make the most sophisticated decisions.
+
+**09:27:00 · Claude Code (user, in this session, approximate UTC)**
+
+> ok wait for the 32³ results, then show me the errors
