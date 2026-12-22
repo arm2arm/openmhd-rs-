@@ -66,6 +66,11 @@ const FINITE_GRAIN: std::num::NonZeroUsize = std::num::NonZeroUsize::MIN;
 /// Minimum rows per task for the per-face and per-owner exchange passes.
 const EXCHANGE_GRAIN: std::num::NonZeroUsize = std::num::NonZeroUsize::new(1024).unwrap();
 
+/// Largest accepted volume defect of a cell relative to its volume.
+const CLOSURE: f64 = 1e-12;
+/// Corrections of the remainder, only where one graph solve misses the limit.
+const REFINEMENTS: usize = 2;
+
 #[derive(Clone, Copy, Debug)]
 pub struct FaceSweep3 {
     /// Signed volume swept outward from the canonical left cell.
@@ -408,7 +413,7 @@ impl SharedSweeps3 {
         end: &ValidatedGeometry3,
         dt: f64,
     ) -> Result<Self, SweepError3> {
-        Self::build::<LocalLayout>(start, old, end, None, dt, None)
+        Self::build::<LocalLayout>(start, old, end, None, dt, None, CLOSURE)
     }
     /// Endpoint trapezoid on the canonical face-key union for the final state.
     pub fn heun(
@@ -418,7 +423,7 @@ impl SharedSweeps3 {
         new: &MotionRates3,
         dt: f64,
     ) -> Result<Self, SweepError3> {
-        Self::build::<LocalLayout>(start, old, end, Some(new), dt, None)
+        Self::build::<LocalLayout>(start, old, end, Some(new), dt, None, CLOSURE)
     }
     /// Rank-owned endpoint flux quadrature and graph-edge corrections.
     /// Supply endpoint rates for Heun or omit them for Euler. The small grounded
@@ -432,7 +437,7 @@ impl SharedSweeps3 {
         owners: &Partition,
         layout: &L,
     ) -> Result<Self, SweepError3> {
-        Self::build(start, old, end, new, dt, Some((owners, layout)))
+        Self::build(start, old, end, new, dt, Some((owners, layout)), CLOSURE)
     }
 
     pub fn faces(&self) -> &BTreeMap<FaceKey3, FaceSweep3> {
@@ -446,6 +451,7 @@ impl SharedSweeps3 {
         new: Option<&MotionRates3>,
         dt: f64,
         execution: Option<(&Partition, &L)>,
+        refine_above: f64,
     ) -> Result<Self, SweepError3> {
         if !dt.is_finite() || dt <= 0.0 {
             return Err(SweepError3::InvalidTimestep);
@@ -564,17 +570,70 @@ impl SharedSweeps3 {
             .zip(&cell_scales)
             .map(|(r, v)| r.abs() / v)
             .fold(0.0, f64::max);
+        let graph_rows = |lambda: &[f64]| {
+            face_rows(
+                edges.len(),
+                |i| edges[i].key,
+                execution,
+                |i| {
+                    let e = &edges[i];
+                    Ok([e.weight * (lambda[e.left] - lambda[e.right])])
+                },
+            )
+        };
         let (lambda, components) = solve_components(&owners, &defect, &scales, &edges)?;
-        let mut corrected_flux = vec![Sum::default(); n];
-        let corrections = face_rows(
-            edges.len(),
-            |i| edges[i].key,
-            execution,
-            |i| {
-                let e = &edges[i];
-                Ok([e.weight * (lambda[e.left] - lambda[e.right])])
-            },
-        )?;
+        let mut corrections = graph_rows(&lambda)?;
+        let mut refinements = 0;
+        let max_corrected_relative_defect = loop {
+            let mut corrected_flux = vec![Sum::default(); n];
+            for (e, [correction]) in edges.iter().zip(&corrections) {
+                let sweep = faces[&e.key].raw + correction;
+                corrected_flux[e.left].add(sweep);
+                corrected_flux[e.right].add(-sweep);
+            }
+            let mut remainder: Vec<_> = volumes
+                .iter()
+                .zip(corrected_flux)
+                .map(|(v, f)| v - f.get())
+                .collect();
+            let mut worst = 0.0_f64;
+            let mut open = None;
+            for (i, r) in remainder.iter().enumerate() {
+                let relative = r.abs() / cell_scales[i];
+                if !relative.is_finite() || relative > CLOSURE {
+                    open = open.or(Some(SweepError3::UnclosedCell {
+                        owner: owners[i],
+                        relative,
+                    }));
+                }
+                worst = worst.max(relative);
+            }
+            // A face correction is a small difference of potentials that grow
+            // with the mesh, so the first solve leaves more on larger meshes.
+            // Solve again for the remainder and add it to the faces.
+            if (open.is_none() && worst <= refine_above)
+                || refinements == REFINEMENTS
+                || !worst.is_finite()
+            {
+                match open {
+                    Some(error) => return Err(error),
+                    None => break worst,
+                }
+            }
+            refinements += 1;
+            if let [component] = components.as_slice() {
+                // Rounded cell volumes need not add up exactly. The grounded
+                // solve would leave the whole excess in one cell.
+                let share = sum(remainder.iter().copied()) / component.count as f64;
+                for r in &mut remainder {
+                    *r -= share;
+                }
+            }
+            let (lambda, _) = solve_components(&owners, &remainder, &scales, &edges)?;
+            for ([total], [more]) in corrections.iter_mut().zip(graph_rows(&lambda)?) {
+                *total += more;
+            }
+        };
         let mut max_relative_face_correction = 0.0_f64;
         for (e, [correction]) in edges.iter().zip(corrections) {
             let row = faces.get_mut(&e.key).expect("edge from face union");
@@ -586,20 +645,6 @@ impl SharedSweeps3 {
                 .min(end.cells()[e.right].volume);
             max_relative_face_correction =
                 max_relative_face_correction.max(correction.abs() / volume);
-            let sweep = row.raw + row.correction;
-            corrected_flux[e.left].add(sweep);
-            corrected_flux[e.right].add(-sweep);
-        }
-        let mut max_corrected_relative_defect = 0.0_f64;
-        for (i, f) in corrected_flux.into_iter().enumerate() {
-            let relative = (volumes[i] - f.get()).abs() / cell_scales[i];
-            if !relative.is_finite() || relative > 1e-12 {
-                return Err(SweepError3::UnclosedCell {
-                    owner: owners[i],
-                    relative,
-                });
-            }
-            max_corrected_relative_defect = max_corrected_relative_defect.max(relative);
         }
         let incidence = Incidence::new(&faces, &index)?;
         let endpoint_faces = sources.into_values().collect();
@@ -747,6 +792,58 @@ mod tests {
         assert!(
             matches!(result,Err(SweepError3::IncompatibleComponent{anchor,residual,..}) if anchor==id(0) && residual==0.125)
         );
+    }
+
+    /// Defects of one Heun interval of the registered shear, first with one
+    /// solve and then with its remainder corrected.
+    fn shear_defects(n: usize, dt: f64) -> [f64; 2] {
+        use crate::three_d::{
+            Boundary3, Domain3, Generator3, HalfSpaceOracle3, generator_endpoints3,
+            prescribed_motion_rates3,
+        };
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let at = |j: usize| (j as f64 + 0.5) / n as f64;
+        let sine = |j: usize| {
+            let k = j % (n / 2);
+            let half = (std::f64::consts::TAU * at(k.min(n / 2 - 1 - k))).sin();
+            0.05 * if j < n / 2 { half } else { -half }
+        };
+        let cells = |i: usize| [i % n, (i / n) % n, i / (n * n)];
+        let sites: Vec<_> = (0..n.pow(3))
+            .map(|i| Generator3 {
+                id: id(i as u64),
+                position: cells(i).map(at),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let speeds = sites
+            .iter()
+            .enumerate()
+            .map(|(i, s)| {
+                let [x, y, z] = cells(i).map(sine);
+                (s.id, [y, z, x])
+            })
+            .collect();
+        let build = |s: &[_]| HalfSpaceOracle3::build_indexed_periodic(domain, s).unwrap();
+        let start = build(&sites);
+        let end = build(&generator_endpoints3(&start, &speeds, dt).unwrap());
+        let old = prescribed_motion_rates3(&start, &speeds, [0.; 3]).unwrap();
+        let new = prescribed_motion_rates3(&end, &speeds, [0.; 3]).unwrap();
+        [CLOSURE, 0.].map(|above| {
+            let (new, local) = (Some(&new), None::<(&Partition, &LocalLayout)>);
+            let sweep = SharedSweeps3::build(&start, &old, &end, new, dt, local, above).unwrap();
+            sweep.max_corrected_relative_defect
+        })
+    }
+
+    #[test]
+    fn correcting_the_remainder_closes_cells_more_tightly() {
+        let [first, refined] = shear_defects(8, 1. / 400.);
+        assert!(refined < 0.1 * first, "{first:.3e} {refined:.3e}");
     }
 
     #[test]

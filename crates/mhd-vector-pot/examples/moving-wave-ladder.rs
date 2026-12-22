@@ -15,6 +15,8 @@ use moving_mesh::three_d::{
         clock::DyadicClock3, contact::topology::FaceTopologyLimits3, sampled_periodic_cloud3,
     },
     operator_mesh::{CellId, OperatorMesh3},
+    prescribed_motion_rates3,
+    sweeps::SharedSweeps3,
 };
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
@@ -507,8 +509,10 @@ fn plan([n, mesh, macros, threads]: [&str; 4]) -> Result<()> {
     })?
 }
 
-/// Move the deforming mesh through a period without a fluid step. Build the
-/// exact cells of every stage, so that a mesh failure shows before a long run.
+/// Move the deforming mesh through a period without a fluid step, so that a
+/// mesh failure shows before a long run. Evaluate the sites of every stage.
+/// Build the exact cells and close their swept volumes on every stage of the
+/// first macro interval and at the end of each later one.
 fn path([n, mesh, macros, level, threads]: [&str; 5]) -> Result<()> {
     let args = [
         "standing", n, mesh, "sampled", "averages", macros, level, macros, threads, "-",
@@ -529,13 +533,21 @@ fn path([n, mesh, macros, level, threads]: [&str; 5]) -> Result<()> {
         for index in 0..case.macros {
             let end = case.end(index, period);
             let macro_clock = DyadicClock3::new(time, end - time, 1.)?;
-            let mut next = None;
-            for &knot in &macro_clock.coarse_branch(case.level, &[])?[1..] {
+            let knots = macro_clock.coarse_branch(case.level, &[])?;
+            let (mut next, mut since) = (None::<ValidatedGeometry3>, 0.);
+            for (k, &knot) in knots.iter().enumerate().skip(1) {
                 let elapsed = macro_clock.stage(knot)?.elapsed_arg;
-                let stage = build(&sampled_periodic_cloud3(&mesh, &speed, elapsed)?)?;
-                let volume: f64 = stage.cells().iter().map(|c| c.volume).sum();
-                worst = worst.max((volume - 1.).abs());
-                next = Some(stage);
+                let sites = sampled_periodic_cloud3(&mesh, &speed, elapsed)?;
+                if index > 0 && k + 1 < knots.len() {
+                    continue;
+                }
+                let stage = build(&sites)?;
+                let from = next.as_ref().unwrap_or(&mesh);
+                let old = prescribed_motion_rates3(from, &speed, [0.; 3])?;
+                let new = prescribed_motion_rates3(&stage, &speed, [0.; 3])?;
+                let sweep = SharedSweeps3::heun(from, &old, &stage, &new, elapsed - since)?;
+                worst = worst.max(sweep.max_corrected_relative_defect);
+                (next, since) = (Some(stage), elapsed);
             }
             mesh = next.ok_or("empty macro interval")?;
             time = end;

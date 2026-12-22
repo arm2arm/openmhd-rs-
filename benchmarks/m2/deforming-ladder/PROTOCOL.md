@@ -111,8 +111,13 @@ site drifted from just above the lower face of the box to just below it, where
 its wrapped position has no exact binary64 value. 8³ and 16³ sites never reach
 the face. At 64³ regular sites would reach it too. `sampled` now rounds that
 position once, by at most 2⁻⁵⁴. Every position accepted before is unchanged, and
-certified branches keep the exact rule. The matrix restarts from 8³ with this
-build, because C2 requires one executable. The stopped runs are kept. The
+certified branches keep the exact rule. The same build corrects the
+remainder of the swept volumes. One graph solve left a volume defect of 3.6e−14,
+1.6e−13 and 9.9e−13 on regular 8³, 16³ and 32³ cells, so 64³ would probably miss
+the limit of 1e−12. Up to two more solves now follow, only where the first one
+misses that limit. The limit and every result within it are unchanged. The
+matrix restarts from 8³ with this build, because C2 requires one executable. The stopped runs are kept. The
 equations, solver, tolerance, time steps and criteria are unchanged. Before any
-64³ run, `path` moves the 64³ meshes through a period and builds the cells of
-every stage.
+64³ run, `path` moves the 64³ meshes through a period. It evaluates the sites of
+every stage, and builds cells and closes volumes on every stage of the first
+macro interval and at the end of each later one.
