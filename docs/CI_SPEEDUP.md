@@ -250,6 +250,10 @@ the two unit-test shards use one filter, kept in one and skipped in the other.
 The documentation route still needs a verified full run of the same base
 commit, now with every required step in every job.
 
-Expected duration from the measured parts: 12–14 minutes, set by the
-`mhd-vector-pot` shards. Total runner time rises because each shard compiles
-its own dependencies. The first hosted run will replace this estimate.
+The [first hosted run](https://github.com/arm2arm/openmhd-rs-/actions/runs/50991837109)
+took 9m 54s from creation to the last job. The eight runs of the single job
+before it took 16–28 minutes, 23.5 in the median. The slowest part was
+`potential-local-steps` at 9m 37s, then `potential-library` at 7m 25s. The four shards
+reported 1,206 passes and 20 ignored tests, the same 1,226 as the listing.
+Total job time was about 40 minutes, because each shard compiles its own
+dependencies.

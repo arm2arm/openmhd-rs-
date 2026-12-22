@@ -316,8 +316,8 @@ impl Normal for Partitioned<'_> {
     fn screen(&self) -> &ScreenedCurl {
         self.operator
     }
-    fn global(&self, i: usize) -> usize {
-        self.indices[i]
+    fn owners(&self) -> Option<&[usize]> {
+        Some(self.indices)
     }
     fn check(&self, valid: bool) -> Result<bool> {
         self.layout.agree_bytes(&[u8::from(valid)])?;

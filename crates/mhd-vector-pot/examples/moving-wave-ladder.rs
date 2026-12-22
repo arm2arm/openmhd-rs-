@@ -1,0 +1,695 @@
+//! Full-period oblique waves on fixed and deforming cells with one compact
+//! curl and the opt-in coarse event clock. See benchmarks/m2/deforming-ladder.
+use mhd_vector_pot::{
+    benchmarks::oblique3::ObliqueWave3,
+    moving3::{
+        CoupledMethods3, FaceReconstruction3, InductionCorrection3, MagneticReconstruction3,
+        PeriodicMhd3, Result, StepReport3, event::CertifiedEventLimits3,
+    },
+    operators3::independent_divergence,
+};
+use moving_mesh::three_d::{
+    Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, ValidatedGeometry3, Vec3,
+    fit::{FitOrder3, SampleKey3},
+    kinetic::{
+        clock::DyadicClock3, contact::topology::FaceTopologyLimits3, sampled_periodic_cloud3,
+    },
+    operator_mesh::{CellId, OperatorMesh3},
+    prescribed_motion_rates3,
+    sweeps::SharedSweeps3,
+};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
+use std::f64::consts::TAU;
+use std::io::Write;
+use std::time::Instant;
+
+const DOMAIN: Domain3 = Domain3 {
+    anchor: [0.; 3],
+    width: [1.; 3],
+    boundary: Boundary3::Periodic,
+};
+const AMPLITUDE: f64 = 0.1;
+/// The registered velocity of the rigid C02 meshes.
+const RIGID_VELOCITY: Vec3 = [2., -1., 0.5];
+/// The candidate count bounds work, not accuracy. A macro interval spans many
+/// more contacts than one capped window.
+const LIMITS: CertifiedEventLimits3 = CertifiedEventLimits3 {
+    max_owner_images: 100_000,
+    topology: FaceTopologyLimits3 {
+        fraction_bits: 60,
+        max_minors: 120_000,
+        max_root_occurrences: 100_000,
+        max_basis_checks: 50_000_000,
+    },
+    max_candidate_clouds: 16_384,
+};
+
+struct Case {
+    wave: ObliqueWave3,
+    n: usize,
+    jitter: bool,
+    deforming: bool,
+    /// Deform on uniform intervals without locating contacts.
+    sampled: bool,
+    /// Joint velocity of the fluid and the mesh relative to the original
+    /// frame. Rigid motion is evolved in the rest frame of the mesh.
+    boost: Vec3,
+    methods: CoupledMethods3,
+    /// Macro intervals per wave period. Each one has its own certified plan.
+    macros: usize,
+    /// At most 8: values 3 through 7 use the coarse clock and 8 the registered one.
+    level: u8,
+    stop: usize,
+}
+
+impl Case {
+    /// End of one macro interval.
+    fn end(&self, index: usize, period: f64) -> f64 {
+        if index + 1 == self.macros {
+            period
+        } else {
+            period * (index + 1) as f64 / self.macros as f64
+        }
+    }
+}
+
+fn usage() -> Box<dyn std::error::Error + Send + Sync> {
+    "expected WAVE N regular|jitter fixed|rigid|deforming|sampled limited|averages MACROS LEVEL STOP THREADS \
+     CHECKPOINT [PARENT]"
+        .into()
+}
+
+fn parse(args: &[String]) -> Result<Case> {
+    let [
+        wave,
+        n,
+        mesh,
+        motion,
+        profile,
+        macros,
+        level,
+        stop,
+        _threads,
+        _output,
+    ] = args
+    else {
+        return Err(usage());
+    };
+    let case = Case {
+        wave: match wave.as_str() {
+            "standing" => ObliqueWave3::Standing,
+            "travelling" => ObliqueWave3::Travelling,
+            _ => return Err(usage()),
+        },
+        n: n.parse()?,
+        jitter: match mesh.as_str() {
+            "regular" => false,
+            "jitter" => true,
+            _ => return Err(usage()),
+        },
+        deforming: match motion.as_str() {
+            "fixed" | "rigid" => false,
+            "deforming" | "sampled" => true,
+            _ => return Err(usage()),
+        },
+        sampled: motion == "sampled",
+        boost: if motion == "rigid" {
+            RIGID_VELOCITY.map(|w| -w)
+        } else {
+            [0.; 3]
+        },
+        methods: CoupledMethods3 {
+            magnetic: MagneticReconstruction3::PeriodicMetricCompact,
+            face: match profile.as_str() {
+                "limited" => FaceReconstruction3::LimitedLinearResolvedLimiters,
+                "averages" => FaceReconstruction3::CompactCellAverages,
+                _ => return Err(usage()),
+            },
+            correction: if profile == "averages" {
+                InductionCorrection3::MeshScaledResidualOnePass
+            } else {
+                InductionCorrection3::Screened
+            },
+            ..CoupledMethods3::default()
+        },
+        macros: macros.parse()?,
+        level: level.parse()?,
+        stop: stop.parse()?,
+    };
+    if !matches!(case.n, 8 | 16 | 32 | 64)
+        || case.macros == 0
+        || case.stop == 0
+        || case.stop > case.macros
+        || (case.boost != [0.; 3] && profile != "averages")
+        || !(3..=if case.sampled { 7 } else { 8 }).contains(&case.level)
+    {
+        return Err(usage());
+    }
+    Ok(case)
+}
+
+/// sin(2πx) with reflected planes evaluated at the same reduced argument, as
+/// in the registered catalogues. Unequal roundings on mirror planes would
+/// open faces that no rounded cloud contains.
+fn cyclic_sine(x: f64) -> f64 {
+    let half = if x < 0.5 { x } else { x - 0.5 };
+    let value = (TAU * half.min(0.5 - half)).sin();
+    if x < 0.5 { value } else { -value }
+}
+
+/// One registered displaced coordinate, `reana/m2b_periodic_geometry.py`. The
+/// SHA-256 word moves a cell centre by at most 0.15 widths, and the exact
+/// rational result is rounded once.
+fn displaced(n: usize, index: [usize; 3], axis: usize) -> f64 {
+    let [i, j, k] = index;
+    let key = format!("openmhd-m2a-jitter-sha256-v1/20261122/{n}/{i}/{j}/{k}/{axis}");
+    let digest = Sha256::digest(key.as_bytes());
+    let word = u64::from_be_bytes(std::array::from_fn(|b| digest[b]));
+    // x n 20 2^63 = 10 (2i + 1) 2^63 + 3 (word - 2^63), then divide by 5 with
+    // a sticky bit so that the conversion to f64 is the only rounding.
+    let scaled = ((20 * index[axis] as u128 + 7) << 63) + 3 * u128::from(word);
+    let quotient = (scaled << 48) / 5;
+    let sticky = u128::from((scaled << 48) % 5 != 0);
+    (quotient | sticky) as f64 * 2_f64.powi(-(48 + 2 + 63)) / n as f64
+}
+
+/// The registered C02 sites in catalogue order, regular or displaced.
+fn sites(n: usize, jitter: bool) -> Vec<Generator3> {
+    (0..n.pow(3))
+        .map(|i| {
+            let index = [i / (n * n), (i / n) % n, i % n];
+            Generator3 {
+                id: SampleKey3::from_words(73, i as u64, Image3::ZERO).owner,
+                position: std::array::from_fn(|axis| {
+                    if jitter {
+                        displaced(n, index, axis)
+                    } else {
+                        (index[axis] as f64 + 0.5) / n as f64
+                    }
+                }),
+                winding: Image3::ZERO,
+            }
+        })
+        .collect()
+}
+
+fn velocities(case: &Case, sites: &[Generator3]) -> BTreeMap<CellId, Vec3> {
+    let speed = |g: &Generator3| {
+        std::array::from_fn(|k| {
+            if case.deforming {
+                0.05 * cyclic_sine(g.position[(k + 1) % 3])
+            } else {
+                0.
+            }
+        })
+    };
+    sites.iter().map(|g| (g.id, speed(g))).collect()
+}
+
+fn start(case: &Case) -> Result<PeriodicMhd3> {
+    let domain = DOMAIN;
+    let sites = sites(case.n, case.jitter);
+    let velocity = velocities(case, &sites);
+    let initial = |g: &ValidatedGeometry3, owner| {
+        let sample = case.wave.sample_boosted(g, owner, 0., case.boost)?;
+        Ok((sample.state, sample.mean_field))
+    };
+    let mut model = case.wave.model()?;
+    for (reference, b) in model.reference_velocity.iter_mut().zip(case.boost) {
+        *reference += b;
+    }
+    if case.methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters {
+        // The resolved limiters are defined on the split translated path.
+        return PeriodicMhd3::from_projected_integrals_with_split_methods(
+            domain,
+            &sites,
+            velocity,
+            [0.; 3],
+            model,
+            case.methods,
+            initial,
+        );
+    }
+    PeriodicMhd3::from_conserved_integrals_with_projected_field(
+        domain,
+        &sites,
+        velocity,
+        model,
+        case.methods,
+        initial,
+    )
+}
+
+/// Volume-weighted magnetic L1 over the amplitude, transverse gain, and the
+/// raw and paired RMS divergences for the three independent operators.
+fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
+    let g = sim.geometry();
+    let mesh = OperatorMesh3::from_validated(g)?;
+    let count = g.cells().len();
+    let fits = (0..count)
+        .map(|i| mesh.fit(i, FitOrder3::Linear))
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let exact = moving_mesh::parallel::map(count, |i| -> Result<Vec3> {
+        let wave = case.wave;
+        Ok(wave
+            .sample_boosted(g, g.cell_ref(i)?, sim.time(), case.boost)?
+            .mean_field)
+    })
+    .into_iter()
+    .collect::<Result<Vec<_>>>()?;
+    let mean = case.wave.model()?.mean_field;
+    let (mut l1, mut cross, mut power, mut volume) = (0., 0., 0., 0.);
+    for ((cell, b), t) in g.cells().iter().zip(sim.field()).zip(&exact) {
+        let v = cell.volume;
+        let square: f64 = (0..3).map(|k| (b[k] - t[k]).powi(2)).sum();
+        l1 += v * square.sqrt();
+        cross += v
+            * (0..3)
+                .map(|k| (b[k] - mean[k]) * (t[k] - mean[k]))
+                .sum::<f64>();
+        power += v * (0..3).map(|k| (t[k] - mean[k]).powi(2)).sum::<f64>();
+        volume += v;
+    }
+    let measured = independent_divergence(&mesh, sim.field(), &fits)?;
+    let target = independent_divergence(&mesh, &exact, &fits)?;
+    let rms = |a: &[f64], b: Option<&[f64]>| {
+        let sum: f64 = g
+            .cells()
+            .iter()
+            .enumerate()
+            .map(|(i, c)| c.volume * (a[i] - b.map_or(0., |b| b[i])).powi(2))
+            .sum();
+        (sum / volume).sqrt()
+    };
+    print!(
+        "STATE {index} {:.17e} {} {:.10e} {:.10e}",
+        sim.time(),
+        g.faces().len(),
+        l1 / volume / AMPLITUDE,
+        cross / power
+    );
+    for (a, b) in [
+        (&measured.cell_ls, &target.cell_ls),
+        (&measured.face_mean, &target.face_mean),
+        (&measured.face_limited, &target.face_limited),
+    ] {
+        print!(
+            " {:.6e} {:.6e} {:.6e}",
+            rms(a, None),
+            rms(b, None),
+            rms(a, Some(b))
+        );
+    }
+    println!();
+    Ok(())
+}
+
+#[derive(Default)]
+struct Checks {
+    gcl: f64,
+    solve: f64,
+    iterations: usize,
+    density: Option<f64>,
+    pressure: Option<f64>,
+}
+
+impl Checks {
+    fn add(&mut self, report: &StepReport3) -> Result<()> {
+        for stage in [&report.predictor, &report.corrector] {
+            self.gcl = self.gcl.max(stage.max_gcl_residual);
+            self.solve = self.solve.max(stage.solve.true_residual);
+            self.iterations += stage.solve.iterations;
+            let least = |old: Option<f64>, x: f64| Some(old.map_or(x, |y| y.min(x)));
+            self.density = least(self.density, stage.min_density);
+            self.pressure = least(self.pressure, stage.min_pressure);
+            if !(stage.max_gcl_residual <= 1e-12
+                && stage.solve.true_residual <= 1e-9
+                && stage.min_density > 0.
+                && stage.min_pressure > 0.)
+            {
+                return Err("volume, solve or positivity check failed".into());
+            }
+        }
+        Ok(())
+    }
+}
+
+fn totals(sim: &PeriodicMhd3) -> [f64; 5] {
+    sim.cells().iter().fold([0.; 5], |mut sum, cell| {
+        for (s, q) in sum.iter_mut().zip(cell.conserved) {
+            *s += q;
+        }
+        sum
+    })
+}
+
+fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> Result<()> {
+    let clock = Instant::now();
+    let (mut sim, first) = if let Some(path) = parent {
+        let (sim, metadata) = PeriodicMhd3::from_checkpoint(&std::fs::read(path)?)?;
+        let split = metadata.len().checked_sub(8).ok_or("short metadata")?;
+        if &metadata[..split] != identity {
+            return Err("checkpoint belongs to a different ladder case".into());
+        }
+        let done = u64::from_le_bytes(metadata[split..].try_into()?);
+        (sim, usize::try_from(done)?)
+    } else {
+        (start(case)?, 0)
+    };
+    println!("START {first} {:.3}", clock.elapsed().as_secs_f64());
+    if first == 0 {
+        observe(&sim, case, 0)?;
+    }
+    let period = ObliqueWave3::end_time();
+    let before = totals(&sim);
+    for index in first..case.stop {
+        let mut checks = Checks::default();
+        let end = case.end(index, period);
+        let clock = Instant::now();
+        let mut planning = 0.;
+        let mut intervals = 0;
+        let mut witnesses = 0;
+        if case.deforming {
+            let macro_clock = DyadicClock3::new(sim.time(), end - sim.time(), 1.)?;
+            let plan = if case.sampled {
+                None
+            } else {
+                Some(sim.plan_certified_event_indexed_witnesses(macro_clock, LIMITS)?)
+            };
+            planning = clock.elapsed().as_secs_f64();
+            witnesses = plan.as_ref().map_or(0, |p| p.witnesses().len());
+            let mut branch = match &plan {
+                None => sim.sampled_coarse_branch(case.level, macro_clock)?,
+                Some(plan) if case.level == 8 => sim.certified_event_branch(8, plan)?,
+                Some(plan) => sim.certified_coarse_branch(case.level, plan)?,
+            };
+            while let Some(step) = branch.advance()? {
+                checks.add(&step.report)?;
+                intervals += 1;
+            }
+            sim = branch.finish()?;
+        } else {
+            let steps = 1usize << case.level;
+            let origin = sim.time();
+            for k in 1..=steps {
+                let target = if k == steps {
+                    end
+                } else {
+                    origin + (end - origin) * k as f64 / steps as f64
+                };
+                checks.add(&sim.step(target - sim.time())?)?;
+                intervals += 1;
+            }
+        }
+        println!(
+            "MACRO {} {:.17e} {intervals} {witnesses} {} {:.3} {:.3} {:.3e} {:.3e} {:.6e} {:.6e}",
+            index + 1,
+            sim.time(),
+            checks.iterations,
+            planning,
+            clock.elapsed().as_secs_f64(),
+            checks.gcl,
+            checks.solve,
+            checks.density.ok_or("empty macro interval")?,
+            checks.pressure.ok_or("empty macro interval")?,
+        );
+        observe(&sim, case, index + 1)?;
+        let scales = sim.conservation_scales();
+        let drift = totals(&sim)
+            .iter()
+            .zip(before)
+            .zip(scales)
+            .map(|((a, b), s)| ((a - b) / s).abs())
+            .fold(0., f64::max);
+        println!("BUDGET {} {drift:.3e}", index + 1);
+        if drift > 1e-10 {
+            return Err("gas budget check failed".into());
+        }
+        let mut metadata = identity.to_vec();
+        metadata.extend((index as u64 + 1).to_le_bytes());
+        let temporary = format!("{output}.partial");
+        std::fs::write(&temporary, sim.checkpoint_bytes(&metadata)?)?;
+        std::fs::rename(&temporary, output)?;
+        std::io::stdout().flush()?;
+    }
+    println!("END {}", case.stop);
+    Ok(())
+}
+
+/// Largest absolute component differences between two states at one time.
+/// Print density, velocity, pressure, magnetic field and potential in order.
+fn compare(paths: [&str; 2]) -> Result<()> {
+    let [a, b] = paths.map(|p| -> Result<PeriodicMhd3> {
+        Ok(PeriodicMhd3::from_checkpoint(&std::fs::read(p)?)?.0)
+    });
+    let (a, b) = (a?, b?);
+    let ids = |s: &PeriodicMhd3| -> Vec<_> {
+        let cells = s.geometry().cells().iter();
+        cells.map(|c| c.generator.id).collect()
+    };
+    if a.time() != b.time() || ids(&a) != ids(&b) {
+        return Err("states differ in time or owners".into());
+    }
+    let mut most = [0_f64; 5];
+    let mut raise = |k: usize, d: f64| most[k] = most[k].max(d.abs());
+    for (p, q) in a.primitives().iter().zip(b.primitives()) {
+        raise(0, p.density - q.density);
+        raise(2, p.pressure - q.pressure);
+        for k in 0..3 {
+            raise(1, p.velocity[k] - q.velocity[k]);
+            raise(3, p.magnetic[k] - q.magnetic[k]);
+        }
+    }
+    for (p, q) in a.cells().iter().zip(b.cells()) {
+        for k in 0..3 {
+            raise(4, p.potential[k] - q.potential[k]);
+        }
+    }
+    let [density, velocity, pressure, field, potential] = most;
+    println!(
+        "DIFFERENCE {:.17e} {density:.3e} {velocity:.3e} {pressure:.3e} {field:.3e} {potential:.3e}",
+        a.time()
+    );
+    Ok(())
+}
+
+/// Count contacts on the opening mesh without a fluid step.
+fn plan([n, mesh, macros, threads]: [&str; 4]) -> Result<()> {
+    let args = [
+        "standing",
+        n,
+        mesh,
+        "deforming",
+        "averages",
+        macros,
+        "3",
+        "1",
+        threads,
+        "-",
+    ];
+    let case = parse(&args.map(str::to_owned))?;
+    moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
+        let sim = start(&case)?;
+        let duration = ObliqueWave3::end_time() / case.macros as f64;
+        let clock = Instant::now();
+        let plan = sim
+            .plan_certified_event_indexed_witnesses(DyadicClock3::new(0., duration, 1.)?, LIMITS)?;
+        print!(
+            "PLAN {n} {mesh} {macros} {:.2} {} {}",
+            clock.elapsed().as_secs_f64(),
+            plan.witnesses().len(),
+            plan.candidate_clouds()
+        );
+        for base in 3..=7 {
+            print!(" {}", plan.coarse_knots(base)?.len() - 1);
+        }
+        println!(" {}", plan.refinement_intervals(8)?);
+        Ok(())
+    })?
+}
+
+/// Move the deforming mesh through a period without a fluid step, so that a
+/// mesh failure shows before a long run. Evaluate the sites of every stage.
+/// Build the exact cells and close their swept volumes on every stage of the
+/// first macro interval and at the end of each later one.
+fn path([n, mesh, macros, level, threads]: [&str; 5]) -> Result<()> {
+    let args = [
+        "standing", n, mesh, "sampled", "averages", macros, level, macros, threads, "-",
+    ];
+    let case = parse(&args.map(str::to_owned))?;
+    let build = |sites: &[Generator3]| -> Result<ValidatedGeometry3> {
+        if let Some(product) = HalfSpaceOracle3::try_supported_product(DOMAIN, sites)? {
+            return Ok(product.geometry().clone());
+        }
+        Ok(HalfSpaceOracle3::build_indexed_periodic(DOMAIN, sites)?)
+    };
+    moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
+        let sites = sites(case.n, case.jitter);
+        let speed = velocities(&case, &sites);
+        let mut mesh = build(&sites)?;
+        let period = ObliqueWave3::end_time();
+        let (mut time, mut worst) = (0., 0_f64);
+        for index in 0..case.macros {
+            let end = case.end(index, period);
+            let macro_clock = DyadicClock3::new(time, end - time, 1.)?;
+            let knots = macro_clock.coarse_branch(case.level, &[])?;
+            let (mut next, mut since) = (None::<ValidatedGeometry3>, 0.);
+            for (k, &knot) in knots.iter().enumerate().skip(1) {
+                let elapsed = macro_clock.stage(knot)?.elapsed_arg;
+                let sites = sampled_periodic_cloud3(&mesh, &speed, elapsed)?;
+                if index > 0 && k + 1 < knots.len() {
+                    continue;
+                }
+                let stage = build(&sites)?;
+                let from = next.as_ref().unwrap_or(&mesh);
+                let old = prescribed_motion_rates3(from, &speed, [0.; 3])?;
+                let new = prescribed_motion_rates3(&stage, &speed, [0.; 3])?;
+                let sweep = SharedSweeps3::heun(from, &old, &stage, &new, elapsed - since)?;
+                worst = worst.max(sweep.max_corrected_relative_defect);
+                (next, since) = (Some(stage), elapsed);
+            }
+            mesh = next.ok_or("empty macro interval")?;
+            time = end;
+            let wrapped = mesh.cells().iter();
+            let wrapped = wrapped.filter(|c| c.generator.winding != Image3::ZERO);
+            println!(
+                "PATH {} {time:.10e} {} {} {worst:.3e}",
+                index + 1,
+                mesh.faces().len(),
+                wrapped.count()
+            );
+        }
+        println!("END {}", case.macros);
+        Ok(())
+    })?
+}
+
+fn main() -> Result<()> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [mode, n, mesh, macros, level, threads] = args.as_slice() {
+        if mode == "path" {
+            return path([n, mesh, macros, level, threads]);
+        }
+    }
+    if let [mode, n, mesh, macros, threads] = args.as_slice() {
+        if mode == "plan" {
+            return plan([n, mesh, macros, threads]);
+        }
+    }
+    if let [mode, a, b] = args.as_slice() {
+        if mode == "compare" {
+            return compare([a, b]);
+        }
+    }
+    let (own, parent) = match args.len() {
+        10 => (&args[..], None),
+        11 => (&args[..10], Some(args[10].as_str())),
+        _ => return Err(usage()),
+    };
+    let case = parse(own)?;
+    // The stopping point, thread count and paths may change across a restart.
+    let identity = own[..7].join(" ").into_bytes();
+    println!("LADDER {}", own[..9].join(" "));
+    moving_mesh::parallel::with_threads(own[8].parse()?, || {
+        execute(&case, &identity, &own[9], parent)
+    })?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn jitter_stays_inside_its_bound_and_is_reproducible() {
+        for n in [8, 16] {
+            let (base, moved) = (sites(n, false), sites(n, true));
+            assert_eq!(base.len(), n.pow(3));
+            for (a, b) in base.iter().zip(&moved) {
+                assert_eq!(a.id, b.id);
+                for k in 0..3 {
+                    assert!((a.position[k] - b.position[k]).abs() <= 0.1501 / n as f64);
+                }
+            }
+            assert!(
+                base.iter()
+                    .zip(&moved)
+                    .any(|(a, b)| a.position != b.position)
+            );
+        }
+    }
+
+    #[test]
+    fn jitter_matches_the_registered_catalogue_words() {
+        // Printed by generators(n, True) in reana/m2b_periodic_geometry.py.
+        for (n, i, words) in [
+            (
+                8,
+                0,
+                [
+                    0x3fa9_6be9_5864_6e29,
+                    0x3fa8_5632_610b_21e7,
+                    0x3fa9_4db9_c59c_a00e,
+                ],
+            ),
+            (
+                8,
+                301,
+                [
+                    0x3fe2_3583_3498_2ba9,
+                    0x3fe6_7dd3_c1d1_1999,
+                    0x3fe6_2b50_a522_092a,
+                ],
+            ),
+            (
+                16,
+                4095,
+                [
+                    0x3fee_cb86_afc1_c067,
+                    0x3fee_e9ad_10cd_6579,
+                    0x3fee_b778_425a_1275,
+                ],
+            ),
+            (
+                64,
+                123456,
+                [
+                    0x3fde_910b_a4fc_2ffd,
+                    0x3fc3_0b90_1eef_180a,
+                    0x3f76_934a_eda1_005a,
+                ],
+            ),
+        ] {
+            assert_eq!(sites(n, true)[i].position.map(f64::to_bits), words);
+        }
+    }
+
+    #[test]
+    fn mirror_planes_have_exactly_opposite_shear() {
+        for n in [8, 16, 32, 64] {
+            let x = |i: usize| (i as f64 + 0.5) / n as f64;
+            for i in 0..n {
+                assert_eq!(cyclic_sine(x(i)), -cyclic_sine(x(n - 1 - i)));
+                assert_eq!(cyclic_sine(x(i)), -cyclic_sine(x((i + n / 2) % n)));
+                assert!((cyclic_sine(x(i)) - (TAU * x(i)).sin()).abs() < 1e-15);
+            }
+        }
+    }
+
+    #[test]
+    fn selections_outside_the_ladder_are_rejected() {
+        let good = "standing 8 regular deforming limited 16 3 2 4 state.bin";
+        let words = |s: &str| s.split(' ').map(str::to_owned).collect::<Vec<_>>();
+        assert!(parse(&words(good)).is_ok());
+        for bad in [
+            "standing 12 regular deforming limited 16 3 2 4 state.bin",
+            "standing 8 regular deforming limited 16 2 2 4 state.bin",
+            "standing 8 regular deforming limited 16 3 17 4 state.bin",
+            "standing 8 regular rigid limited 16 3 2 4 state.bin",
+            "standing 8 regular shaken averages 16 3 2 4 state.bin",
+            "standing 8 regular sampled averages 16 8 2 4 state.bin",
+        ] {
+            assert!(parse(&words(bad)).is_err());
+        }
+    }
+}

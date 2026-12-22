@@ -155,6 +155,7 @@ impl Retained {
             periodic: None,
             method,
             require_true_residual: self.require_true_residual,
+            one_pass: Arc::default(),
         })
     }
 }

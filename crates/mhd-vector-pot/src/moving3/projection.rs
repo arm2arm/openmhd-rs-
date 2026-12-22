@@ -5,6 +5,7 @@ use mhd_core::cross;
 mod columns;
 pub(super) use columns::ColumnExchange;
 mod distributed;
+mod one_pass;
 mod retained;
 pub(super) use retained::Retained;
 type Coefficients = Arc<[Vec<(usize, Vec3)>]>;
@@ -29,10 +30,13 @@ pub(super) struct ScreenedCurl {
     periodic: Option<PeriodicScreen>,
     method: InductionCorrection3,
     pub(super) require_true_residual: bool,
+    one_pass: one_pass::Cached,
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
-const FACE_BATCH: NonZeroUsize = NonZeroUsize::new(1024).unwrap();
+const FACE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
+/// Cells per task of the elementwise updates in one solver iteration.
+const VECTOR_GRAIN: NonZeroUsize = NonZeroUsize::new(1024).unwrap();
 const SOLVE_TOLERANCE: f64 = 1e-11;
 
 fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
@@ -63,6 +67,7 @@ impl ScreenedCurl {
             periodic: None,
             method,
             require_true_residual: false,
+            one_pass: Arc::clone(&self.one_pass),
         })
     }
 
@@ -89,7 +94,7 @@ impl ScreenedCurl {
         method: InductionCorrection3,
         mut volumes: impl Iterator<Item = f64>,
     ) -> bool {
-        method != InductionCorrection3::MeshScaledResidual
+        !method.mesh_scaled()
             || volumes
                 .next()
                 .is_some_and(|first| volumes.any(|v| (v / first - 1.).abs() > 64. * f64::EPSILON))
@@ -110,6 +115,9 @@ impl ScreenedCurl {
             ids.windows(2).any(|p| p[0] >= p[1]) || ids.last().is_some_and(|&i| i >= volumes.len())
         }) {
             return Err("invalid moving matrix owner order".into());
+        }
+        if indices.is_some() && method == InductionCorrection3::MeshScaledResidualOnePass {
+            return Err("the one-pass normal product needs the complete matrix".into());
         }
         // A uniform-volume metric can admit an FFT. Keep the complete
         // matrix for its unmodified spectral eligibility check.
@@ -135,10 +143,10 @@ impl ScreenedCurl {
         let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
         // Evaluate each shared-face row once. Accumulate its two oriented
         // contributions in face order, including across batch boundaries.
-        parallel::visit_ordered(
+        parallel::accumulate_ordered(
+            &mut cell_rows,
             op.moment_count(),
             FACE_BATCH,
-            NonZeroUsize::MIN,
             |slot| -> Result<_> {
                 let j = op.moment_face(slot);
                 let f = mesh.endpoints_at(j);
@@ -156,24 +164,27 @@ impl ScreenedCurl {
                 }
                 Ok(Some((right, op.face_weights(j)?)))
             },
-            |slot, computed| -> Result<()> {
-                let j = op.moment_face(slot);
-                let Some((right, weights)) = computed? else {
+            |slot, computed| {
+                let left = mesh.endpoints_at(op.moment_face(slot)).left;
+                let right = computed.as_ref().map(|(right, _)| *right);
+                [right.and(Some(left)), right]
+            },
+            |slot, computed, i, row| -> Result<()> {
+                let Some((_, weights)) = computed else {
                     return Ok(());
                 };
-                let f = &mesh.face_at(j);
-                for (i, oriented_area) in [(f.left, f.area), (right, -f.area)] {
-                    for (&source, &weight) in &weights {
-                        if mask
-                            .as_ref()
-                            .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
-                        {
-                            continue;
-                        }
-                        let g = cell_rows[i].entry(source).or_default();
-                        for (x, n) in g.iter_mut().zip(f.normal) {
-                            *x += oriented_area * n * weight;
-                        }
+                let f = &mesh.face_at(op.moment_face(slot));
+                let oriented_area = if i == f.left { f.area } else { -f.area };
+                for (&source, &weight) in weights {
+                    if mask
+                        .as_ref()
+                        .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
+                    {
+                        continue;
+                    }
+                    let g = row.entry(source).or_default();
+                    for (x, n) in g.iter_mut().zip(f.normal) {
+                        *x += oriented_area * n * weight;
                     }
                 }
                 Ok(())
@@ -195,6 +206,7 @@ impl ScreenedCurl {
                 periodic: None,
                 method,
                 require_true_residual: false,
+                one_pass: Arc::default(),
             });
         }
         let mut operator = Self::finish(volumes, cell_rows, method, mask.as_deref())?;
@@ -227,27 +239,37 @@ impl ScreenedCurl {
         method: InductionCorrection3,
         keep: Option<&[bool]>,
     ) -> Result<Self> {
-        let mut diagonal = vec![[0.; 3]; volumes.len()];
+        let kept = |j: usize| keep.is_none_or(|mask| mask[j]);
+        let mut rows: Vec<Vec<_>> = parallel::map_indexed(cell_rows.len(), CELL_GRAIN, |i| {
+            let v = volumes[i];
+            let row = cell_rows[i].iter();
+            row.map(|(&j, w)| (j, w.map(|x| x / v))).collect()
+        });
+        parallel::discard(cell_rows);
         let mut incoming = vec![0; volumes.len()];
-        let mut rows: Vec<Vec<_>> = cell_rows
-            .into_iter()
-            .zip(&volumes)
-            .map(|(row, &v)| {
-                row.into_iter()
-                    .map(|(j, w)| {
-                        let g = w.map(|x| x / v);
-                        if keep.is_some_and(|mask| !mask[j]) {
-                            return (j, g);
-                        }
-                        incoming[j] += 1;
-                        for (k, d) in diagonal[j].iter_mut().enumerate() {
-                            *d += v * (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2));
-                        }
-                        (j, g)
-                    })
-                    .collect()
+        for &(j, _) in rows.iter().flatten() {
+            incoming[j] += usize::from(kept(j));
+        }
+        let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
+        for (i, row) in rows.iter_mut().enumerate() {
+            for &(j, gradient) in row.iter() {
+                if kept(j) {
+                    transpose[j].push((i, gradient));
+                }
+            }
+            if !kept(i) {
+                *row = Vec::new();
+            }
+        }
+        // Columns list their rows in ascending order, the order of the sum.
+        let diagonal = parallel::map_indexed(volumes.len(), CELL_GRAIN, |j| {
+            transpose[j].iter().fold([0.; 3], |mut sum, (i, g)| {
+                for (k, d) in sum.iter_mut().enumerate() {
+                    *d += volumes[*i] * (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2));
+                }
+                sum
             })
-            .collect();
+        });
         let peak = diagonal.iter().flatten().copied().fold(0., f64::max);
         if diagonal
             .iter()
@@ -256,7 +278,7 @@ impl ScreenedCurl {
         {
             return Err("screened curl has a nonfinite or poorly scaled column".into());
         }
-        let screen_scales = if method == InductionCorrection3::MeshScaledResidual {
+        let screen_scales = if method.mesh_scaled() {
             let total: f64 = volumes.iter().sum();
             if !total.is_finite() || total <= 0. {
                 return Err("invalid box volume for mesh-scaled curl screen".into());
@@ -282,17 +304,6 @@ impl ScreenedCurl {
         } else {
             None
         };
-        let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
-        for (i, row) in rows.iter_mut().enumerate() {
-            for &(j, gradient) in row.iter() {
-                if keep.is_none_or(|mask| mask[j]) {
-                    transpose[j].push((i, gradient));
-                }
-            }
-            if keep.is_some_and(|mask| !mask[i]) {
-                *row = Vec::new();
-            }
-        }
         Ok(Self {
             restricted: None,
             pending: None,
@@ -304,6 +315,7 @@ impl ScreenedCurl {
             periodic: None,
             method,
             require_true_residual: false,
+            one_pass: Arc::default(),
         })
     }
     pub(super) fn storage(&self) -> (bool, usize, usize) {
@@ -353,14 +365,17 @@ impl ScreenedCurl {
             self.dual_column(&weighted, j)
         })
     }
+    /// Add the screen to the column sums `y` of the normal product.
+    fn screened(&self, x: &[Vec3], i: usize, y: Vec3) -> Vec3 {
+        let scale = self.screen_scales.as_ref().map_or(1., |scales| scales[i]);
+        std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[i][k])
+    }
     fn normal_into(&self, x: &[Vec3], weighted: &mut [Vec3], output: &mut [Vec3]) {
         parallel::fill_indexed(weighted, CELL_GRAIN, |i| {
             self.curl_row(x, i).map(|b| self.volumes[i] * b)
         });
         parallel::fill_indexed(output, CELL_GRAIN, |i| {
-            let y = self.dual_column(weighted, i);
-            let scale = self.screen_scales.as_ref().map_or(1., |scales| scales[i]);
-            std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[i][k])
+            self.screened(x, i, self.dual_column(weighted, i))
         });
     }
 
@@ -373,8 +388,8 @@ impl Normal for ScreenedCurl {
     fn screen(&self) -> &ScreenedCurl {
         self
     }
-    fn global(&self, i: usize) -> usize {
-        i
+    fn owners(&self) -> Option<&[usize]> {
+        None
     }
     fn product(&self, a: &[Vec3], b: &[Vec3]) -> Result<f64> {
         Ok(inner(a, b))
@@ -389,6 +404,13 @@ impl Normal for ScreenedCurl {
     }
     fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()> {
         self.complete()?;
+        if self.method == InductionCorrection3::MeshScaledResidualOnePass {
+            let blocks = self
+                .one_pass
+                .get_or_init(|| one_pass::OnePass::new(&self.rows));
+            blocks.apply(x, &self.volumes, out, |i, y| self.screened(x, i, y));
+            return Ok(());
+        }
         self.normal_into(x, weighted, out);
         Ok(())
     }
@@ -401,7 +423,11 @@ impl Normal for ScreenedCurl {
 /// convergence checks, residual replacement and optional second solve.
 pub(super) trait Normal {
     fn screen(&self) -> &ScreenedCurl;
-    fn global(&self, i: usize) -> usize;
+    /// Global cell of each local entry, or `None` if they coincide.
+    fn owners(&self) -> Option<&[usize]>;
+    fn global(&self, i: usize) -> usize {
+        self.owners().map_or(i, |list| list[i])
+    }
     fn product(&self, a: &[Vec3], b: &[Vec3]) -> Result<f64>;
     fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
     fn adjoint(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
@@ -421,18 +447,15 @@ pub(super) trait Normal {
         Ok(self.product(work, work)?.sqrt())
     }
     fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
-        for (k, (slot, r)) in output.iter_mut().zip(x).enumerate() {
-            let i = self.global(k);
-            let column = self.screen().diagonal[i];
-            let d = self
-                .screen()
-                .screen_scales
-                .as_ref()
-                .map_or(column, |scales| {
-                    column.map(|value| value + scales[i] * value)
-                });
+        let (screen, owners) = (self.screen(), self.owners());
+        parallel::update_indexed(output, VECTOR_GRAIN, |k, slot| {
+            let (i, r) = (owners.map_or(k, |list| list[k]), x[k]);
+            let column = screen.diagonal[i];
+            let d = screen.screen_scales.as_ref().map_or(column, |scales| {
+                column.map(|value| value + scales[i] * value)
+            });
             *slot = std::array::from_fn(|k| if d[k] == 0. { 0. } else { r[k] / d[k] });
-        }
+        });
     }
     fn correction(&self, defect: &[Vec3], interval: f64) -> Result<(Vec<Vec3>, SolveReport)> {
         let (mut correction, report) = self.solve(defect, interval)?;
@@ -523,10 +546,8 @@ pub(super) trait Normal {
                 return Err("invalid screened induction curvature".into());
             }
             let alpha = rz / curvature;
-            for i in 0..x.len() {
-                x[i] = axpy(x[i], alpha, p[i]);
-                r[i] = axpy(r[i], -alpha, hp[i]);
-            }
+            parallel::update_indexed(&mut x, VECTOR_GRAIN, |i, x| *x = axpy(*x, alpha, p[i]));
+            parallel::update_indexed(&mut r, VECTOR_GRAIN, |i, r| *r = axpy(*r, -alpha, hp[i]));
             if self.product(&r, &r)?.sqrt() <= SOLVE_TOLERANCE * norm {
                 let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / norm;
                 if !true_residual.is_finite() || true_residual > 1e-9 {
@@ -551,9 +572,8 @@ pub(super) trait Normal {
             }
             self.precondition_into(&r, &mut z);
             let next = self.product(&r, &z)?;
-            for (direction, &v) in p.iter_mut().zip(&z) {
-                *direction = axpy(v, next / rz, *direction);
-            }
+            let ratio = next / rz;
+            parallel::update_indexed(&mut p, VECTOR_GRAIN, |i, p| *p = axpy(z[i], ratio, *p));
             rz = next;
         }
         Err("screened induction iteration limit".into())

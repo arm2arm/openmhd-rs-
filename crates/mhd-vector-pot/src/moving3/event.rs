@@ -6,11 +6,11 @@ pub use clocks::EventClockStep3;
 pub(super) use clocks::EventRegisters;
 use moving_mesh::three_d::{
     Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, HalfSpaceOracle3,
-    IndexedPeriodicFaces3, ValidatedGeometry3, Vec3,
+    IndexedPeriodicFaces3, LeftOwner3, ValidatedGeometry3, Vec3,
     kinetic::{
-        clock::{DyadicClock3, HeunInterval3},
+        clock::{DyadicClock3, HeunInterval3, StageTime3},
         contact::{KineticPeriodicIndex3, PeriodicFaceWitness3, topology::FaceTopologyLimits3},
-        frozen_periodic_cloud3, frozen_translated_periodic_cloud3,
+        frozen_periodic_cloud3, frozen_translated_periodic_cloud3, sampled_periodic_cloud3,
     },
     operator_mesh::CellId,
 };
@@ -19,7 +19,7 @@ pub use refinement::{
     EventRefinementRejection3, EventRefinementReport3,
 };
 use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 /// An isolated branch of the S-EVENT experiment. Each returned ledger comes
 /// from the two Riemann stages that actually advance the branch state.
@@ -31,6 +31,8 @@ pub struct FrozenEventBranch3<'a> {
     cursor: usize,
     registers: Option<EventRegisters>,
     required: Option<&'a BTreeMap<u32, BTreeSet<FaceKey3>>>,
+    /// No contact is certified, so a seam crossing may be rounded.
+    sampled: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -66,6 +68,13 @@ impl CertifiedEventPlan3 {
     }
 
     fn refinement_ticks(&self, level: u8) -> Result<Vec<u32>> {
+        self.distinct_ticks(|w| Ok(w.refinement_knots(self.clock, level)?))
+    }
+
+    fn distinct_ticks(
+        &self,
+        knots: impl Fn(&PeriodicFaceWitness3) -> Result<Vec<u32>>,
+    ) -> Result<Vec<u32>> {
         let mut components = BTreeSet::new();
         let mut ticks = BTreeSet::new();
         for witness in &self.witnesses {
@@ -76,7 +85,7 @@ impl CertifiedEventPlan3 {
                 witness.root_fraction_bits,
                 witness.stage.tick,
             )) {
-                ticks.extend(witness.refinement_knots(self.clock, level)?);
+                ticks.extend(knots(witness)?);
             }
         }
         Ok(ticks.into_iter().collect())
@@ -88,6 +97,13 @@ impl CertifiedEventPlan3 {
             .branch(level, &self.refinement_ticks(level)?)?
             .len()
             - 1)
+    }
+
+    /// Knots of the opt-in schedule: a base grid of 2^base intervals plus the
+    /// birth, death and compulsory node of every certified face component.
+    pub fn coarse_knots(&self, base: u8) -> Result<Vec<u32>> {
+        let ticks = self.distinct_ticks(|w| Ok(w.coarse_knots(self.clock, base)?))?;
+        Ok(self.clock.coarse_branch(base, &ticks)?)
     }
 }
 
@@ -136,7 +152,7 @@ impl PeriodicMhd3 {
                     .map(|face| face.key)
                     .collect::<BTreeSet<_>>())
             },
-            |faces, key| Ok(faces.contains(&key)),
+            |faces, _, key| Ok(faces.contains(&key)),
         )
     }
 
@@ -209,38 +225,60 @@ impl PeriodicMhd3 {
             limits,
             IndexedPeriodicFaces3::new,
             // Keep the translated B01 path on the query it was validated with.
-            |faces: &mut IndexedPeriodicFaces3, key| faces.positive_face(key),
+            |faces: &IndexedPeriodicFaces3, _, key| faces.positive_face(key),
         )
     }
 
-    fn plan_event_geometry_using<T>(
+    fn plan_event_geometry_using<T: Send + Sync>(
         base: &ValidatedGeometry3,
         velocity: &BTreeMap<CellId, Vec3>,
         translation: Option<Vec3>,
         clock: DyadicClock3,
         limits: CertifiedEventLimits3,
-        build: impl Fn(Domain3, &[Generator3]) -> std::result::Result<T, GeometryError3>,
-        positive: impl Fn(&mut T, FaceKey3) -> std::result::Result<bool, GeometryError3>,
+        build: impl Fn(Domain3, &[Generator3]) -> std::result::Result<T, GeometryError3> + Send + Sync,
+        positive: impl Fn(&T, &mut LeftOwner3, FaceKey3) -> std::result::Result<bool, GeometryError3>
+        + Send
+        + Sync,
     ) -> Result<CertifiedEventPlan3> {
         let cloud: Vec<_> = base.cells().iter().map(|cell| cell.generator).collect();
         let duration = clock.stage(clock.ticks())?.elapsed_arg;
         let index = KineticPeriodicIndex3::new(base.domain(), &cloud, velocity, duration)?;
         let topology = index.paired_face_topology(limits.max_owner_images, limits.topology)?;
-        let mut candidate_clouds = BTreeMap::<u32, T>::new();
-        let witnesses = topology.witnesses(clock, |t, key| {
-            let below_limit = candidate_clouds.len() < limits.max_candidate_clouds;
-            let faces = match candidate_clouds.entry(t.tick) {
-                Entry::Occupied(entry) => entry.into_mut(),
-                Entry::Vacant(entry) => {
-                    if !below_limit {
-                        return Err(GeometryError3::ResourceLimit("materialized event clouds"));
-                    }
-                    let catalog = event_cloud(base, velocity, t.elapsed_arg, translation)?;
-                    entry.insert(build(base.domain(), &catalog)?)
+        let candidate_clouds = Mutex::new(BTreeMap::<u32, Arc<T>>::new());
+        let lock = || {
+            candidate_clouds
+                .lock()
+                .map_err(|_| GeometryError3::InvalidTopology("event cloud worker stopped"))
+        };
+        let cloud_at = |t: StageTime3| {
+            if let Some(faces) = lock()?.get(&t.tick) {
+                return Ok(Arc::clone(faces));
+            }
+            // Build outside the lock. Workers that miss together build equal
+            // clouds, and the first one is kept.
+            let catalog = event_cloud(base, velocity, t.elapsed_arg, translation)?;
+            let faces = Arc::new(build(base.domain(), &catalog)?);
+            let mut clouds = lock()?;
+            let below_limit = clouds.len() < limits.max_candidate_clouds;
+            match clouds.entry(t.tick) {
+                Entry::Occupied(entry) => Ok(Arc::clone(entry.get())),
+                Entry::Vacant(_) if !below_limit => {
+                    Err(GeometryError3::ResourceLimit("materialized event clouds"))
                 }
-            };
-            positive(faces, key)
-        })?;
+                Entry::Vacant(entry) => Ok(Arc::clone(entry.insert(faces))),
+            }
+        };
+        let witnesses = topology.shared_witnesses(
+            clock,
+            |near: &mut BTreeMap<u32, (Arc<T>, LeftOwner3)>, t, key| {
+                let (faces, last) = match near.entry(t.tick) {
+                    Entry::Occupied(entry) => entry.into_mut(),
+                    Entry::Vacant(entry) => entry.insert((cloud_at(t)?, LeftOwner3::default())),
+                };
+                positive(faces, last, key)
+            },
+        )?;
+        let candidate_clouds = lock()?.len();
         let mut required = BTreeMap::<_, BTreeSet<_>>::new();
         for witness in &witnesses {
             required
@@ -255,7 +293,7 @@ impl PeriodicMhd3 {
             clock,
             witnesses,
             required,
-            candidate_clouds: candidate_clouds.len(),
+            candidate_clouds,
         })
     }
 
@@ -266,6 +304,53 @@ impl PeriodicMhd3 {
         level: u8,
         plan: &'a CertifiedEventPlan3,
     ) -> Result<FrozenEventBranch3<'a>> {
+        self.check_plan(plan)?;
+        let ticks = plan.refinement_ticks(level)?;
+        let knots = plan.clock.branch(level, &ticks)?;
+        self.start_certified(plan, knots)
+    }
+
+    /// Follow the same certified plan on a base grid below level 8. Every
+    /// interval still has to satisfy the CFL limit of its own old stage, and
+    /// every compulsory face sample is still checked. This is not one of the
+    /// registered refinement levels.
+    pub fn certified_coarse_branch<'a>(
+        &'a self,
+        base: u8,
+        plan: &'a CertifiedEventPlan3,
+    ) -> Result<FrozenEventBranch3<'a>> {
+        self.check_plan(plan)?;
+        let knots = plan.coarse_knots(base)?;
+        self.start_certified(plan, knots)
+    }
+
+    /// Follow the prescribed path on 2^base uniform intervals without locating
+    /// contacts. Both stages of an interval use exact cells, and the volume
+    /// correction closes each cell when faces change in between. A face that
+    /// lives inside one interval is not sampled, so this branch certifies no
+    /// contact exposure. Compare it with a certified branch before use. A site
+    /// that crosses the lower seam of a unit box is rounded once there.
+    pub fn sampled_coarse_branch(
+        &self,
+        base: u8,
+        clock: DyadicClock3,
+    ) -> Result<FrozenEventBranch3<'_>> {
+        let mut branch = self.start_event_branch(clock, clock.coarse_branch(base, &[])?)?;
+        branch.sampled = true;
+        Ok(branch)
+    }
+
+    fn start_certified<'a>(
+        &'a self,
+        plan: &'a CertifiedEventPlan3,
+        knots: Vec<u32>,
+    ) -> Result<FrozenEventBranch3<'a>> {
+        let mut branch = self.start_event_branch(plan.clock, knots)?;
+        branch.required = Some(&plan.required);
+        Ok(branch)
+    }
+
+    fn check_plan(&self, plan: &CertifiedEventPlan3) -> Result<()> {
         if self.geometry().epoch() != plan.epoch {
             return Err("event plan belongs to a different geometry epoch".into());
         }
@@ -282,10 +367,7 @@ impl PeriodicMhd3 {
         {
             return Err("event plan belongs to a different prescribed velocity".into());
         }
-        let ticks = plan.refinement_ticks(level)?;
-        let mut branch = self.start_event_branch(plan.clock, level, &ticks)?;
-        branch.required = Some(&plan.required);
-        Ok(branch)
+        Ok(())
     }
 
     /// Start a private dyadic trial from this accepted state. The finest-branch
@@ -299,14 +381,14 @@ impl PeriodicMhd3 {
         if self.epoch.translation.is_some() {
             return Err("split translation requires a certified event plan".into());
         }
-        self.start_event_branch(clock, level, witnesses)
+        let knots = clock.branch(level, witnesses)?;
+        self.start_event_branch(clock, knots)
     }
 
     fn start_event_branch(
         &self,
         clock: DyadicClock3,
-        level: u8,
-        witnesses: &[u32],
+        knots: Vec<u32>,
     ) -> Result<FrozenEventBranch3<'_>> {
         let original = self.geometry();
         if original.cells().len() > HalfSpaceOracle3::MAX_INDEXED_GENERATORS {
@@ -317,7 +399,6 @@ impl PeriodicMhd3 {
             .into());
         }
         self.check_event_start(clock)?;
-        let knots = clock.branch(level, witnesses)?;
         let sites = event_cloud(original, &self.velocity, 0., self.epoch.translation)?;
         if !original.cells().iter().zip(&sites).all(|(c, s)| {
             c.generator.id == s.id
@@ -335,6 +416,7 @@ impl PeriodicMhd3 {
             cursor: 0,
             registers: None,
             required: None,
+            sampled: false,
         })
     }
 }
@@ -345,6 +427,15 @@ impl FrozenEventBranch3<'_> {
     }
     pub fn knots(&self) -> &[u32] {
         &self.knots
+    }
+
+    /// Take the synchronized state at the end of the macro interval. A branch
+    /// with intervals left cannot be published.
+    pub fn finish(self) -> Result<PeriodicMhd3> {
+        if self.cursor + 1 != self.knots.len() {
+            return Err("event branch has unfinished intervals".into());
+        }
+        Ok(self.trial)
     }
 
     /// Advance one exact clock interval. A rejection preserves the trial at its
@@ -377,12 +468,12 @@ impl FrozenEventBranch3<'_> {
         let end = if let Some(parent) = shared {
             Arc::clone(&parent.trial.epoch)
         } else {
-            let sites = event_cloud(
-                self.base.geometry(),
-                &self.base.velocity,
-                interval.end.elapsed_arg,
-                self.base.epoch.translation,
-            )?;
+            let (from, velocity) = (self.base.geometry(), &self.base.velocity);
+            let elapsed = interval.end.elapsed_arg;
+            let sites = match self.base.epoch.translation {
+                None if self.sampled => sampled_periodic_cloud3(from, velocity, elapsed),
+                shift => event_cloud(from, velocity, elapsed, shift),
+            }?;
             Arc::new(Epoch::new_with_translation(
                 self.base.geometry().domain(),
                 &sites,

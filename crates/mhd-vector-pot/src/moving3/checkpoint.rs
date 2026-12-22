@@ -33,6 +33,7 @@ const CARTESIAN_DRIFT_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0016;
 const PERIODIC_WIDE_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0017;
 const PERIODIC_COMPACT_METRIC_FORMAT: u64 = 0x4d32_4333_0000_0018;
 const SPLIT_COMPACT_METRIC_FORMAT: u64 = 0x4d32_4333_0000_0019;
+const MESH_SCALED_ONE_PASS_FORMAT: u64 = 0x4d32_4333_0000_001a;
 pub(super) const RECORD_BYTES: usize = 20 * 8;
 
 /// The small, common sections of an accepted native image. Metadata
@@ -258,6 +259,7 @@ impl PeriodicMhd3 {
             InductionCorrection3::Screened => {}
             InductionCorrection3::RefineResidual => w.u64(REFINED_CORRECTION_FORMAT),
             InductionCorrection3::MeshScaledResidual => w.u64(MESH_SCALED_RESIDUAL_FORMAT),
+            InductionCorrection3::MeshScaledResidualOnePass => w.u64(MESH_SCALED_ONE_PASS_FORMAT),
         }
         w.bytes(
             &self
@@ -344,7 +346,7 @@ impl PeriodicMhd3 {
                 }
                 _ => SPLIT_TRANSLATED_METRIC_FORMAT,
             }
-        } else if self.methods.correction == InductionCorrection3::MeshScaledResidual {
+        } else if self.methods.correction.mesh_scaled() {
             w.u64(face_format.unwrap_or(FORMAT));
             w.u64(magnetic_format(self.methods.magnetic));
             w.u64(match self.methods.induction {
@@ -352,7 +354,11 @@ impl PeriodicMhd3 {
                 InductionTransport3::LowDissipationPoint => 1,
                 InductionTransport3::DirectionalUpwind => 2,
             });
-            MESH_SCALED_RESIDUAL_FORMAT
+            if self.methods.correction == InductionCorrection3::MeshScaledResidual {
+                MESH_SCALED_RESIDUAL_FORMAT
+            } else {
+                MESH_SCALED_ONE_PASS_FORMAT
+            }
         } else if self.methods.induction == InductionTransport3::DirectionalUpwind {
             w.u64(face_format.unwrap_or(FORMAT));
             w.u64(magnetic_format(self.methods.magnetic));
@@ -513,7 +519,19 @@ impl PeriodicMhd3 {
             let mut reader = Decoder::new(payload);
             translation = Some(reader.floats()?);
             (reader, methods)
-        } else if let Ok(payload) = mhd_io::unseal(bytes, MESH_SCALED_RESIDUAL_FORMAT) {
+        } else if let Some((payload, correction)) = [
+            (
+                MESH_SCALED_RESIDUAL_FORMAT,
+                InductionCorrection3::MeshScaledResidual,
+            ),
+            (
+                MESH_SCALED_ONE_PASS_FORMAT,
+                InductionCorrection3::MeshScaledResidualOnePass,
+            ),
+        ]
+        .into_iter()
+        .find_map(|(format, method)| Some((mhd_io::unseal(bytes, format).ok()?, method)))
+        {
             let mut reader = Decoder::new(payload);
             let face = get_face(&mut reader)?;
             let magnetic = get_full_magnetic(&mut reader)?;
@@ -529,7 +547,7 @@ impl PeriodicMhd3 {
                     induction,
                     magnetic,
                     face,
-                    correction: InductionCorrection3::MeshScaledResidual,
+                    correction,
                 },
             )
         } else if let Ok(payload) = mhd_io::unseal(bytes, DIRECTIONAL_UPWIND_FORMAT) {

@@ -505,6 +505,7 @@ dependencies = [
  "moving-mesh",
  "rayon",
  "rustfft",
+ "sha2",
 ]
 
 [[package]]

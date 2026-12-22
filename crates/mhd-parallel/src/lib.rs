@@ -63,6 +63,15 @@ pub fn map_indexed<T: Send>(
     }
 }
 
+/// Turn every value into its result, in input order.
+pub fn map_owned<A: Send, T: Send>(values: Vec<A>, work: impl Fn(A) -> T + Sync + Send) -> Vec<T> {
+    if team_size() > 1 {
+        values.into_par_iter().map(work).collect()
+    } else {
+        values.into_iter().map(work).collect()
+    }
+}
+
 /// Write one independent result per index into caller-owned storage.
 pub fn fill_indexed<T: Send>(
     output: &mut [T],
@@ -82,8 +91,30 @@ pub fn fill_indexed<T: Send>(
     }
 }
 
+/// Update each entry of `values` in place, independently of the others.
+pub fn update_indexed<T: Send>(
+    values: &mut [T],
+    min_grain: std::num::NonZeroUsize,
+    work: impl Fn(usize, &mut T) + Sync + Send,
+) {
+    if team_size() > 1 {
+        values
+            .par_iter_mut()
+            .with_min_len(min_grain.get())
+            .enumerate()
+            .for_each(|(i, value)| work(i, value));
+    } else {
+        for (i, value) in values.iter_mut().enumerate() {
+            work(i, value);
+        }
+    }
+}
+
 /// Compute independent entries concurrently; commit in ascending ordinal
 /// order with bounded temporary storage. The one-thread path streams directly.
+/// A team computes the next batch while the calling thread commits the last
+/// one, so at most two batches are stored. After a failed commit the entries of
+/// the next batch may have been computed, but they are never committed.
 pub fn visit_ordered<T: Send, E>(
     len: usize,
     batch: std::num::NonZeroUsize,
@@ -96,13 +127,85 @@ pub fn visit_ordered<T: Send, E>(
             commit(i, compute(i))?;
         }
     } else {
+        let part = |start: usize| {
+            let n = len.saturating_sub(start).min(batch.get());
+            map_indexed(n, min_grain, |j| compute(start + j))
+        };
+        let mut completed = part(0);
         for start in (0..len).step_by(batch.get()) {
-            let n = (len - start).min(batch.get());
-            let completed = map_indexed(n, min_grain, |j| compute(start + j));
-            for (j, item) in completed.into_iter().enumerate() {
-                commit(start + j, item)?;
+            let mut store = || {
+                let entries = std::mem::take(&mut completed).into_iter().enumerate();
+                for (j, item) in entries {
+                    commit(start + j, item)?;
+                }
+                Ok(())
+            };
+            let next = start.saturating_add(batch.get());
+            if next < len {
+                let (following, stored) = overlap(|| part(next), store);
+                stored?;
+                completed = following;
+            } else {
+                store()?;
             }
         }
+    }
+    Ok(())
+}
+
+/// Compute independent entries, then let each entry add to its rows. Every row
+/// receives its contributions in ascending entry order, as in a serial loop
+/// over the entries, so the sums do not depend on the team. `targets` names at
+/// most two different rows. One batch of entries is stored at a time.
+pub fn accumulate_ordered<T, R, E>(
+    rows: &mut [R],
+    len: usize,
+    batch: std::num::NonZeroUsize,
+    compute: impl Fn(usize) -> Result<T, E> + Sync + Send,
+    targets: impl Fn(usize, &T) -> [Option<usize>; 2] + Sync + Send,
+    add: impl Fn(usize, &T, usize, &mut R) -> Result<(), E> + Sync + Send,
+) -> Result<(), E>
+where
+    T: Send + Sync,
+    R: Default + Send,
+    E: Send,
+{
+    let grain = std::num::NonZeroUsize::MIN;
+    for start in (0..len).step_by(batch.get()) {
+        let n = (len - start).min(batch.get());
+        let entries = map_indexed(n, grain, |k| compute(start + k))
+            .into_iter()
+            .collect::<Result<Vec<_>, _>>()?;
+        let mut pairs: Vec<_> = entries
+            .iter()
+            .enumerate()
+            .flat_map(|(k, entry)| {
+                let [a, b] = targets(start + k, entry);
+                debug_assert!(a.is_none() || a != b);
+                [a, b].into_iter().flatten().map(move |row| (row, k))
+            })
+            .collect();
+        pairs.sort_unstable();
+        let mut touched: Vec<_> = pairs
+            .chunk_by(|a, b| a.0 == b.0)
+            .map(|run| (run, std::mem::take(&mut rows[run[0].0]), Ok(())))
+            .collect();
+        let work = |(run, row, result): &mut (&[(usize, usize)], R, Result<(), E>)| {
+            *result = run
+                .iter()
+                .try_for_each(|&(target, k)| add(start + k, &entries[k], target, row));
+        };
+        if team_size() > 1 {
+            touched.par_iter_mut().for_each(work);
+        } else {
+            touched.iter_mut().for_each(work);
+        }
+        for (run, row, result) in touched {
+            rows[run[0].0] = row;
+            result?;
+        }
+        // Entries may own several heap blocks each; free them on the team.
+        map_owned(entries, drop);
     }
     Ok(())
 }
@@ -201,4 +304,102 @@ pub fn run_cli<T: Send, E: std::fmt::Display>(
         (std::num::NonZeroUsize::MIN, args)
     };
     with_team(threads, || run(rest).map_err(|error| error.to_string()))?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::num::NonZeroUsize;
+
+    const LEN: usize = 1_000;
+
+    #[test]
+    fn overlapped_batches_commit_in_order_and_stop_at_the_first_error() {
+        for threads in [1, 2, 5] {
+            for batch in [1, 7, LEN, 2 * LEN] {
+                let batch = NonZeroUsize::new(batch).unwrap();
+                let visit = |stop: usize| {
+                    let mut seen = Vec::new();
+                    let end = with_threads(threads, || {
+                        visit_ordered(
+                            LEN,
+                            batch,
+                            NonZeroUsize::MIN,
+                            |i| 3 * i,
+                            |i, x| {
+                                if i == stop {
+                                    return Err(i);
+                                }
+                                seen.push((i, x));
+                                Ok(())
+                            },
+                        )
+                    });
+                    (seen, end.unwrap())
+                };
+                for stop in [0, 6, 7, 500, LEN] {
+                    let (seen, end) = visit(stop);
+                    assert!(seen.into_iter().eq((0..stop).map(|i| (i, 3 * i))));
+                    assert_eq!(end, if stop < LEN { Err(stop) } else { Ok(()) });
+                }
+            }
+        }
+        visit_ordered(
+            0,
+            NonZeroUsize::MIN,
+            NonZeroUsize::MIN,
+            |i| i,
+            |_, _| Err(()),
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn rows_add_their_entries_in_serial_order() {
+        let ends = |i: usize| [(7 * i) % 37, (11 * i + 1) % 41];
+        let value = |i: usize| 1. / (i as f64 + 0.3) - 0.01;
+        let mut serial = vec![0.1_f64; 41];
+        for i in 0..LEN {
+            let [a, b] = ends(i);
+            if a != b {
+                serial[a] += value(i);
+                serial[b] -= value(i);
+            }
+        }
+        for threads in [1, 2, 5] {
+            for batch in [1, 13, 256, 2 * LEN] {
+                let mut rows = vec![0.1_f64; 41];
+                let sum = |stop: usize, rows: &mut [f64]| {
+                    accumulate_ordered(
+                        rows,
+                        LEN,
+                        NonZeroUsize::new(batch).unwrap(),
+                        |i| if i < stop { Ok(value(i)) } else { Err(i) },
+                        |i, _| {
+                            let [a, b] = ends(i);
+                            if a == b {
+                                [None; 2]
+                            } else {
+                                [Some(a), Some(b)]
+                            }
+                        },
+                        |i, x, row, sum| {
+                            *sum += if row == ends(i)[0] { *x } else { -x };
+                            Ok(())
+                        },
+                    )
+                };
+                with_threads(threads, || {
+                    sum(LEN, &mut rows).unwrap();
+                    assert_eq!(sum(700, &mut [0.; 41]), Err(700));
+                })
+                .unwrap();
+                assert!(
+                    rows.iter()
+                        .zip(&serial)
+                        .all(|(a, b)| a.to_bits() == b.to_bits())
+                );
+            }
+        }
+    }
 }

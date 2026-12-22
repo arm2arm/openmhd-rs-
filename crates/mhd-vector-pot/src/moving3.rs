@@ -237,6 +237,19 @@ pub enum InductionCorrection3 {
     RefineResidual,
     /// Scale the normal-matrix screen by the squared cell-to-box length ratio.
     MeshScaledResidual,
+    /// The same equations with one pass over the matrix in each iteration.
+    /// Sums are grouped differently, so results agree up to rounding. Serial
+    /// (one rank, any team) only.
+    MeshScaledResidualOnePass,
+}
+
+impl InductionCorrection3 {
+    pub fn mesh_scaled(self) -> bool {
+        matches!(
+            self,
+            Self::MeshScaledResidual | Self::MeshScaledResidualOnePass
+        )
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -2854,12 +2867,13 @@ impl PeriodicMhd3 {
             accepted.entropy.clone_from(&stage.entropy);
             accepted.injected += stage.injected;
         }
-        // The replaced rates hold large keyed maps; free them off this thread.
+        // The replaced rates, sweeps and epoch hold large keyed maps; free
+        // them off this thread.
         parallel::discard(std::mem::replace(&mut self.staged, staged));
         parallel::discard(predicted);
         self.time = end_time;
         if let Some(end) = rebuilt {
-            self.epoch = end;
+            parallel::discard(std::mem::replace(&mut self.epoch, end));
         }
         if stationary {
             self.stationary_sweeps = Some(StationarySweeps {
@@ -2868,6 +2882,8 @@ impl PeriodicMhd3 {
                 euler: predictor_sweep,
                 heun: heun_sweep,
             });
+        } else {
+            parallel::discard((predictor_sweep, heun_sweep));
         }
         self.state = state;
         self.closure = closure;

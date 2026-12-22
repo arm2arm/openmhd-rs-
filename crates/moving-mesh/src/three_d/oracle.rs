@@ -925,7 +925,7 @@ mod certified;
 pub use certified::{ClipCensus3, LloydCensus3, LloydSchedule3, LocalSupportedGeometry3};
 mod distributed;
 pub(super) mod indexed;
-pub use indexed::{IndexedPeriodicFaces3, PeriodicSitePatch3};
+pub use indexed::{IndexedPeriodicFaces3, LeftOwner3, PeriodicSitePatch3};
 mod product;
 pub use product::{
     CartesianDeparture3, CubicCartesianDeparture3, DepartureSide3, OrientedFaceMomentRate3,

@@ -4,17 +4,21 @@ use super::{Edge, SweepError3, sum};
 use std::collections::BTreeMap;
 
 pub(super) struct GroundedGraph {
-    edges: Vec<(usize, usize, f64)>,
+    /// The edges of each row in edge order: (peer, weight, row is the left end).
+    rows: Vec<Vec<(usize, f64, bool)>>,
     diagonal: Vec<f64>,
     pub(super) norm_inf: f64,
 }
+
+/// Smallest number of rows worth one task of a matrix product.
+const ROW_GRAIN: std::num::NonZeroUsize = std::num::NonZeroUsize::new(1024).unwrap();
 
 impl GroundedGraph {
     pub(super) fn new(index: &BTreeMap<usize, usize>, edges: &[Edge]) -> Result<Self, SweepError3> {
         let m = index.len();
         // Index m represents the zero-potential anchor. Edges in other
         // components have neither endpoint in this component's unknowns.
-        let mut rows = Vec::new();
+        let mut rows = vec![Vec::new(); m];
         let mut diagonal = vec![0.; m];
         let mut off_diagonal = vec![0.; m];
         for edge in edges {
@@ -26,15 +30,15 @@ impl GroundedGraph {
             if !edge.weight.is_finite() || edge.weight <= 0. {
                 return Err(SweepError3::SingularGraph);
             }
-            for (row, peer) in [(i, j), (j, i)] {
+            for (row, peer, left) in [(i, j, true), (j, i, false)] {
                 if row < m {
+                    rows[row].push((peer, edge.weight, left));
                     diagonal[row] += edge.weight;
                     if peer < m {
                         off_diagonal[row] += edge.weight;
                     }
                 }
             }
-            rows.push((i, j, edge.weight));
         }
         if !diagonal.iter().all(|d| d.is_finite() && *d > 0.) {
             return Err(SweepError3::SingularGraph);
@@ -48,7 +52,7 @@ impl GroundedGraph {
             return Err(SweepError3::NonFinite);
         }
         Ok(Self {
-            edges: rows,
+            rows,
             diagonal,
             norm_inf,
         })
@@ -76,16 +80,18 @@ impl Matrix for GroundedGraph {
     }
 
     fn apply(&self, x: &[f64], out: &mut [f64]) -> Result<(), SweepError3> {
-        out.fill(0.);
-        for &(i, j, w) in &self.edges {
-            let flux = w * (x.get(i).copied().unwrap_or(0.) - x.get(j).copied().unwrap_or(0.));
-            if let Some(a) = out.get_mut(i) {
-                *a += flux;
-            }
-            if let Some(a) = out.get_mut(j) {
-                *a -= flux;
-            }
-        }
+        // Each row adds the fluxes of its edges in edge order, with the signs
+        // of a loop over the edges.
+        mhd_parallel::fill_indexed(out, ROW_GRAIN, |row| {
+            self.rows[row].iter().fold(0., |sum, &(peer, w, left)| {
+                let peer = x.get(peer).copied().unwrap_or(0.);
+                if left {
+                    sum + w * (x[row] - peer)
+                } else {
+                    sum - w * (peer - x[row])
+                }
+            })
+        });
         Ok(())
     }
 }

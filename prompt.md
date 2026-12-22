@@ -2960,7 +2960,241 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > check if nnewl2 cluster can run jobs,  its back to production
 
+**10:05:22 · Codex (user, in this session, approximate UTC)**
+
+> what did u have in M5?
+
+**10:06:22 · Codex (user, in this session, approximate UTC)**
+
+> code goes in MIT license and add cutayion file
+
+**10:12:26 · Codex (user, in this session, approximate UTC)**
+
+> is M4 has obstacles? why it is not finalized?
+
+**10:30:56 · Codex (user, in this session, approximate UTC)**
+
+> soo many pr why not mr ?
+
+**10:39:31 · Codex (owner decision in this session, approximate UTC)**
+
+> Yes, merge #290–#309 when green
+
+**11:07:45 · Codex (user, in this session, approximate UTC)**
+
+> can u complete M4 as soon as possible make it high priority
+
+**11:33:31 · Codex (user, in this session, approximate UTC)**
+
+> can u close/solve this is it ready? https://github.com/arm2arm/openmhd-rs-/issues/105
+
+**11:34:12 · Codex (user, in this session, approximate UTC)**
+
+> when we will be able to run tests on topic O.Gressels pappers: protoplanetary disks?
+
+**11:35:12 · Codex (user, in this session, approximate UTC)**
+
+> is code able to run gressels tasks or some physics devs are missing in the code?
+
+**11:36:20 · Codex (owner decision in this session, approximate UTC)**
+
+> ok finilize all m2-m5 then go fo4 gressels tasks
+
+**11:38:51 · Codex (user, in this session, approximate UTC)**
+
+> go over other issues if already done close them: https://github.com/arm2arm/openmhd-rs-/issues
+
+**12:19 · Codex (user, in this session, approximate UTC)**
+
+> can u estimate full amount of tikens used on this project?
+
+**12:57:50 · Codex (user, in this session, approximate UTC)**
+
+> add usage and current status report to my blog
+
+**13:44:30 · Codex (user, in this session, approximate UTC)**
+
+> Make an analysis to find out which part of AI-driven development is a bottleneck, and how to improve development progress speed?
+
+**14:07:18 · Codex (user, in this session, approximate UTC)**
+
+> put Where we are losing time into our paper findings as example that hpc infrastructure is important
+
+**17:08:13 · Codex (user, in this session, approximate UTC)**
+
+> can u merge all if green and all is ok: https://github.com/arm2arm/openmhd-rs-/pulls
+
+**17:55:45 · Codex (user, in this session, approximate UTC)**
+
+> what is current situation?
+
+**17:59:29 · Codex (user, in this session, approximate UTC)**
+
+> why M3 — MPI + Rayon is not 100% implemented,  what is left?
+
+**18:00:47 · Codex (user, in this session, approximate UTC)**
+
+> should we change goal formulation to speedup development?
+
+**18:15:23 · Codex (user, in this session, approximate UTC)**
+
+> show the new goal with engineering targeted to dec speed
+
+**18:17:00 · Codex (user, in this session, approximate UTC)**
+
+> can u add it as current  goal?
+
+**18:23:37 · Codex (user, in this session, approximate UTC)**
+
+> # OpenMHD-RS current engineering goal
+>
+> Adopted 20 December 2026 · [Roadmap](https://github.com/arm2arm/openmhd-rs-/blob/main/docs/ROADMAP.md) · [Baseline measurements](https://github.com/arm2arm/openmhd-rs-/blob/4004c9063c502e1fed37d0f8ff13b3a122f17e00/paper/AI_ASSISTED_DEVELOPMENT_DRAFT.md#where-development-time-went)
+>
+> Complete M2–M5 and deliver a scientifically validated moving Voronoi mesh MHD solver in Rust with distributed MPI storage, Rayon, self-gravity and hierarchical individual timesteps. Target **2–3× the weekly rate of scientifically validated development** by shortening the time from identifying a problem to integrating its verified solution. Preserve all scientific acceptance thresholds and historical failures.
+>
+> ## Parallel work
+>
+> | Priority | Track | Outcome |
+> | --- | --- | --- |
+> | P0 | M2 · Numerical methods | Diagnose magnetic reconstruction error at initialization, then qualify divergence, wave convergence and changes of mesh topology. |
+> | P0 | M3 · Distributed computing | Distribute accepted geometry and synchronized state, verify recovery across rank layouts and measure memory and scaling across nodes. |
+> | P1 | M4 · Adaptive gravity | Advance TreePM, local kicks, adaptive refinement and gas plus dark matter collapse wherever independent of M2 and M3. |
+> | Continuous | M5 · Engineering and release | Automate validation, profile bottlenecks, accelerate CI and archive reproducible evidence as work lands. |
+>
+> Use independent parallel agents in isolated Git worktrees for non-overlapping tasks. Agree on shared interfaces before concurrent implementation. Keep the M0 and M1 references under regression tests. Defer unrelated applications, visualization projects and additional physics until the core is qualified.
+>
+> ## Weekly engineering scorecard
+>
+> | Measure | Baseline | Target |
+> | --- | ---: | ---: |
+> | Scientifically validated development throughput | 1× | 2–3× |
+> | Median PR open to merge | 63.6 min | ≤30 min |
+> | Median duration of final CI | 25.7 min | ≤15 min |
+> | Median end of CI to merge | 31.7 min | ≤10 min |
+> | Repetitive status queries | Baseline rate | 80% fewer |
+>
+> These figures are targets to test. Record the baseline period and compare like-for-like work. Count independently verified solver improvements and roadmap criteria completed each week alongside PR statistics. Use consistent definitions for status queries and distinguish useful checks from repeated polling. Report the time from a reproducible failure to a verified fix. Retain failed trials and explain changes in workload or infrastructure that affect comparisons.
+>
+> ## Execution
+>
+> - Diagnose root causes before parameter sweeps and profile before optimizing. Run targeted regression tests first. Reuse compatible binaries, dependency caches, fixtures and verified checkpoints with recorded provenance.
+> - Run independent tests concurrently. Use nnewl2 first (two nodes, 96 CPU cores), then REANA for overflow and independent validation. Respect available resources, preflight dependencies, checkpoint requirements and failure stops.
+> - Automate scheduling, dependency tracking, failure detection, verified recovery and result collection. Prefer event-driven monitoring. Continue independent work during simulations. Record elapsed time, memory, communication and scaling.
+> - Keep fast PR checks and expensive HPC campaigns separate while preserving every required gate. Keep PRs small, coherent and independently tested. Resolve failures and conflicts promptly and integrate passing changes within owner authorization. Keep main reproducible.
+> - Minimize duplicated work, redundant documentation and unnecessary branch chains. Maintain concise handoffs and a roadmap linked to evidence.
+>
+> ## Completion
+>
+> Require conservation, convergence, independent divergence checks, restart across rank layouts, distributed correctness, multi-node scaling and adaptive gas and dark matter evolution with multilevel timesteps. Preserve reproducible configurations, reference data and result tables. Close a criterion only when its registered evidence passes.
+>
+> During autonomous execution, continue through M2–M5 and escalate genuine scientific, infrastructure or authorization blockers. Report progress by milestone, implemented functionality, running and completed experiments, diagnosed failures, measured engineering improvements and remaining dependencies.
+
+**18:54:57 · Codex (owner approval, approximate UTC, #322–325, M2 curl control, M3 checkpoint and M4 gravity clocks following head, dependency, CI and review checks)**
+
+> Yes, merge these seven when green
+
+**20:23:56 · Codex (owner approval, approximate UTC, #329–334, shared geometry #337 and distributed binding energy #338 following head, dependency, review, CI and merge checks)**
+
+> Yes, merge this batch when green
+
+**20:29:45 · Codex (owner message, approximate UTC)**
+
+> sho current status
+
+**20:36:20 · Codex (owner message, approximate UTC)**
+
+> All six irregular-mesh divergence trends still fail, so no additional milestone has closed. Elaborate more so we can check why this takes so much effort to implement.
+
+**22:32:20 · Codex (owner message, approximate UTC)**
+
+> why none of the  milestones  are not finished?
+
+**22:41:10 · Codex (owner message, approximate UTC)**
+
+> can u merge all green PRs make mr close
+
+**22:54:40 · Codex (owner reply on #354 at 023009f9, approximate UTC)**
+
+> Yes, merge #354 if that commit is still green
+
+**23:11:58 · Codex (owner message, approximate UTC)**
+
+> mak3 a review what can code do now?? what physics tasks and simulations we can run productive
+
+**23:35:20 · Codex (owner message, approximate UTC)**
+
+> can we run 128^3 box 50 Mpc/h dm only simulation on 780 mpi cores?
+
 ## 2026-12-21
+
+**00:08:05 · Codex (owner message, approximate UTC)**
+
+> what is the softenin size how did u calculated gravity?
+
+**00:11:05 · Codex (owner message, approximate UTC)**
+
+> so gravity is not implemented using bhtree or kdtree gravity hybrid solver??
+
+**00:30:02 · Codex (owner message, approximate UTC)**
+
+> how usual choice for dm minimal  softening?
+
+**00:33:00 · Codex (owner message, approximate UTC)**
+
+> btw on [cluster login redacted] we have strong nodes idle u can run 128^3 job on debug26      up   12:00:00      2   idle [compute nodes redacted]
+> [private shell prompt redacted]
+
+**08:20:24 · Codex (owner message, approximate UTC)**
+
+> what process stil implementing?
+
+**08:26:44 · Codex (owner message, approximate UTC)**
+
+> forget 780mpi run, i was a just for quick test, but if its too complex we can leave,  the 128^3 can run what ever nodes are free
+
+**08:39:30 · Codex (owner message, approximate UTC)**
+
+> we have 7 pr can u mr?
+
+**14:32:00 · Codex (owner message, approximate UTC)**
+
+> 128^3 how is that simulation ?
+
+**16:13:05 · Codex (owner message, approximate UTC)**
+
+> check on [cluster login redacted] cluster on [cluster login redacted] is my job runing or done ?
+
+**16:17:20 · Codex (owner message, approximate UTC)**
+
+> can u show slice projection of simulation ?
+
+**16:22:48 · Codex (owner message, approximate UTC)**
+
+> make slice 5Mpc/h thick in z
+
+**16:24:01 · Codex (owner message, approximate UTC)**
+
+> can u run to z=0
+
+**21:49:54 · Codex (owner message, approximate UTC)**
+
+> is run already finished
+
+**21:51:21 · Codex (owner message, approximate UTC)**
+
+> show most recent slice
+
+**21:58:59 · Codex (owner message, approximate UTC)**
+
+> render with dots
+
+**22:00:31 · Codex (owner message, approximate UTC)**
+
+> are all developments for goal in git ?
+
+**22:03:34 · Codex (owner message, approximate UTC)**
+
+> we want to handoff to Opus
 
 **22:13:00 · Claude Code (owner answers to two questions, approximate UTC)**
 
@@ -2998,20 +3232,72 @@ Question 1 asked to push, open and merge the M2 curl guard and M3 owner-demand b
 
 > what about using nnewl2 cluster?
 
+**00:20:21 · Codex (owner message, approximate UTC)**
+
+> is our 128^3 run over?
+
 **00:21:00 · Claude Code (user, in this session, approximate UTC)**
 
 > no , u can use both
+
+**00:21:54 · Codex (owner message, approximate UTC)**
+
+> show last slice using dots
+
+**00:33:04 · Codex (owner message, approximate UTC)**
+
+> when the run woll finish
+
+**00:35:36 · Codex (owner message, approximate UTC)**
+
+> can u render slice using colors  based on local voronoy dencity estimatin for the dark matter?
+
+**00:40:16 · Codex (owner message, approximate UTC)**
+
+> render cells instadd og dots
+
+**00:44:07 · Codex (owner message, approximate UTC)**
+
+> can we have regularized voronoi grid?
 
 **00:46:00 · Claude Code (user, in this session, approximate UTC)**
 
 > consider to speedup development,  improve  dev steps,  show also speedup of new  developments
 
+**00:46:53 · Codex (owner message, approximate UTC)**
+
+> make a plots in one figure
+
 **00:50:00 · Claude Code (user, in this session, approximate UTC)**
 
 > follow all milestones  m2-m5, go one by one and solve them
+
+**00:50:09 · Codex (owner message, approximate UTC)**
+
+> Put nice plots and a review on my blog as a new post on progress.
+
+**00:57:59 · Codex (owner message, approximate UTC)**
+
+> make a short LinkedIn post on this blog so i can put on my posts,
 
 **06:33:00 · Claude Code (owner answer to two questions, approximate UTC)**
 
 > 2
 
 Question 1 asked for approval of the 64³ M2 runs. Question 2 asked to push and merge the divergence, coarse event clock, distributed TreePM and faster-check branches through pull requests. The answer was taken as yes to question 2 only.
+
+**06:36:14 · Codex (owner message, approximate UTC)**
+
+> any new snaüshot?
+
+**07:36:00 · Claude Code (user, in this session, approximate UTC)**
+
+> where the runs are running? nnewl2, nnewl1 or reana?
+
+**07:43:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is yhe progress??
+
+**08:55:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u sync local and git developments, PR and MR

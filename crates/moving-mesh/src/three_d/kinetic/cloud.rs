@@ -79,6 +79,21 @@ pub fn frozen_periodic_cloud3(
     })
 }
 
+/// The same path for samples that certify no contact. A small negative lift
+/// has more digits than the upper end of a unit chart can hold, so its
+/// remainder is rounded once there, by at most 2^-54. Every position that
+/// `frozen_periodic_cloud3` accepts is returned unchanged. Other charts still
+/// need an exact remainder.
+pub fn sampled_periodic_cloud3(
+    original: &ValidatedGeometry3,
+    velocity: &BTreeMap<CellId, Vec3>,
+    elapsed: f64,
+) -> Result<Vec<Generator3>> {
+    evaluate_cloud(original, velocity, elapsed, true, |start, w, _| {
+        Ok(start + w * elapsed)
+    })
+}
+
 /// Evaluate each exact sum `r0 + elapsed * (deformation + translation)` with
 /// one binary64 rounding before periodic recentering. The affine separation
 /// of two owners depends only on their deformation velocities. The
@@ -248,6 +263,41 @@ mod tests {
                 "rounded endpoint chord speed"
             ))
         ));
+    }
+
+    #[test]
+    fn sampled_path_rounds_only_what_the_exact_chart_rejects() {
+        let geometry = product(0.0625);
+        let cloud = |sampled: bool, w: f64| {
+            let cells = geometry.cells().iter();
+            let motion = cells.map(|c| (c.generator.id, [w, 0., 0.])).collect();
+            if sampled {
+                sampled_periodic_cloud3(&geometry, &motion, 0.5)
+            } else {
+                frozen_periodic_cloud3(&geometry, &motion, 0.5)
+            }
+        };
+        let words = |sites: Vec<Generator3>| -> Vec<_> {
+            let word = |s: Generator3| (s.position.map(f64::to_bits), s.winding);
+            sites.into_iter().map(word).collect()
+        };
+        for w in [0., 0.7, -0.1, -0.125, -0.25, 1.9, -2.] {
+            assert_eq!(
+                words(cloud(true, w).unwrap()),
+                words(cloud(false, w).unwrap())
+            );
+        }
+        let w = -0.126_f64;
+        assert!(matches!(
+            cloud(false, w),
+            Err(GeometryError3::Unrepresentable("periodic cloud recenter"))
+        ));
+        let lift = 0.0625 + w * 0.5;
+        for site in cloud(true, w).unwrap() {
+            assert_eq!(site.winding, Image3([-1, 0, 0]));
+            assert_eq!(site.position[0].to_bits(), (1. + lift).to_bits());
+            assert!((site.position[0] - 1. - lift).abs() <= 2_f64.powi(-54));
+        }
     }
 
     #[test]

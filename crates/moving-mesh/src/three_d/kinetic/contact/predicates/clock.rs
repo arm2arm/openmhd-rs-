@@ -59,6 +59,10 @@ pub struct HeunInterval3 {
     pub endpoint_weight: f64,
 }
 
+/// Base levels of the opt-in coarse schedule. The registered refinement
+/// triplet starts at level 8 and does not use them.
+const COARSE_LEVELS: std::ops::RangeInclusive<u8> = 3..=7;
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DyadicClock3 {
     start: f64,
@@ -220,10 +224,55 @@ impl DyadicClock3 {
         Ok(refine_guarded_interval(*self, level, witness, left, right))
     }
 
+    /// Opt-in guards for a uniform grid below the registered level 8. Birth,
+    /// death and the compulsory witness are kept on the same quantum. A
+    /// component shorter than a few base strides is split into at least
+    /// 2^(base - 1) parts, unless the clock quantum is reached first. A longer
+    /// one takes the base stride, so its interior adds no fine nodes.
+    pub(crate) fn coarse_component_knots(
+        &self,
+        base: u8,
+        bounds: [[u64; 2]; 2],
+        root_bits: u8,
+        witness: u32,
+    ) -> Result<Vec<u32>> {
+        if !COARSE_LEVELS.contains(&base) {
+            return Err(GeometryError3::InvalidTopology("invalid coarse base level"));
+        }
+        let (left, right) = component_guards(self.ticks(), bounds, root_bits, witness)?;
+        if left == 0 && right == self.ticks() {
+            return Ok(vec![witness]);
+        }
+        let parts = 1u32 << (base - 1);
+        let limit = ((right - left) / parts).clamp(1, self.ticks() >> base);
+        Ok(guarded_knots(
+            self.ticks(),
+            1 << limit.ilog2(),
+            witness,
+            left,
+            right,
+        ))
+    }
+
+    /// Uniform nodes below level 8 with every supplied event node retained.
+    pub fn coarse_branch(&self, base: u8, witnesses: &[u32]) -> Result<Vec<u32>> {
+        if !COARSE_LEVELS.contains(&base) {
+            return Err(GeometryError3::InvalidTopology("invalid coarse base level"));
+        }
+        self.uniform_with(base, witnesses)
+    }
+
     pub fn branch(&self, level: u8, witnesses: &[u32]) -> Result<Vec<u32>> {
-        if !(8..=self.bits).contains(&level)
-            || witnesses.iter().any(|&k| k == 0 || k >= self.ticks())
-        {
+        if !(8..=self.bits).contains(&level) {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid physical branch level or witness",
+            ));
+        }
+        self.uniform_with(level, witnesses)
+    }
+
+    fn uniform_with(&self, level: u8, witnesses: &[u32]) -> Result<Vec<u32>> {
+        if witnesses.iter().any(|&k| k == 0 || k >= self.ticks()) {
             return Err(GeometryError3::InvalidTopology(
                 "invalid physical branch level or witness",
             ));
@@ -556,7 +605,10 @@ fn refine_guarded_interval(
     // and earlier knots then survive level doubling, including saturation.
     let intervals = 32u32 << (level - 8);
     let stride_limit = ((right - left) / intervals).clamp(1, grid >> level);
-    let stride = 1 << stride_limit.ilog2();
+    guarded_knots(grid, 1 << stride_limit.ilog2(), witness, left, right)
+}
+
+fn guarded_knots(grid: u32, stride: u32, witness: u32, left: u32, right: u32) -> Vec<u32> {
     let mut knots = vec![left, witness, right];
     knots.extend((left.next_multiple_of(stride)..right).step_by(stride as usize));
     knots.retain(|&k| k != 0 && k != grid);
