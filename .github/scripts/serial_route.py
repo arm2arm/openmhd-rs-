@@ -19,12 +19,19 @@ MEDIA = re.compile(rb"docs/images/rotating_voronoi_disk/[a-z0-9][a-z0-9-]*\.(jpg
 SHA = re.compile(r"[0-9a-f]{40}")
 RAW_FILE = re.compile(rb"(:(?:100644|000000)) 100644 [0-9a-f]{40} [0-9a-f]{40} ([MA])")
 # Keep these names in sync with ci.yml so a skipped Rust step cannot prove a base.
+TOOLCHAIN = "Install pinned Rust toolchain"
+SHARDS = ("workspace", "potential-programs", "potential-local-steps", "potential-library")
 RUST_STEPS = {
-    "Install pinned Rust toolchain",
-    "Run cargo fmt --check",
-    "Run cargo clippy --all-targets --all-features -- -D warnings",
-    "Run cargo build --workspace --locked",
-    "Run cargo test --workspace --locked",
+    "lint": {
+        TOOLCHAIN,
+        "Run cargo fmt --check",
+        "Run cargo clippy --all-targets --all-features -- -D warnings",
+        "Run cargo build --workspace --lib --bins --examples --locked",
+        "Run cargo test -p mhd-vector-pot --doc --locked",
+    },
+    **{f"tests ({name})": {TOOLCHAIN, "Run the selected tests"} for name in SHARDS},
+    "archives": set(),
+    "check": {"Require every job"},
 }
 
 
@@ -75,12 +82,13 @@ def green_baseline(base_sha, repository):
             continue
         run_id = int(run["id"])
         attempt = int(run["run_attempt"])
-        jobs = actions_get(f"runs/{run_id}/attempts/{attempt}/jobs")["jobs"]
-        for job in jobs:
-            if job["name"] == "check" and job["conclusion"] == "success":
-                passed = {step["name"] for step in job["steps"] if step["conclusion"] == "success"}
-                if RUST_STEPS <= passed:
-                    return run_id, attempt
+        jobs = actions_get(f"runs/{run_id}/attempts/{attempt}/jobs?per_page=100")["jobs"]
+        passed = {
+            job["name"]: {step["name"] for step in job["steps"] if step["conclusion"] == "success"}
+            for job in jobs if job["conclusion"] == "success"
+        }
+        if all(name in passed and steps <= passed[name] for name, steps in RUST_STEPS.items()):
+            return run_id, attempt
     return None
 
 

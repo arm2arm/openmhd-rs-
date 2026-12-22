@@ -1,4 +1,5 @@
 import os
+import re
 import subprocess
 import tempfile
 import unittest
@@ -150,17 +151,25 @@ class BaselineTest(unittest.TestCase):
             "path": ".github/workflows/ci.yml", "head_repository": {"full_name": REPO},
             "id": 7, "run_attempt": 3,
         }
-        steps = [{"name": name, "conclusion": "success"} for name in serial_route.RUST_STEPS]
-        job = {"name": "check", "conclusion": "success", "steps": steps}
-        with patch("serial_route.actions_get", side_effect=[{"workflow_runs": [run]}, {"jobs": [job]}]) as get:
-            self.assertEqual(serial_route.green_baseline(BASE, REPO), (7, 3))
-            self.assertEqual(get.call_args.args, ("runs/7/attempts/3/jobs",))
-        for step in steps:
-            for result in ("skipped", "failure", "cancelled"):
-                with self.subTest(name=step["name"], result=result), patch.dict(step, conclusion=result), patch(
-                    "serial_route.actions_get", side_effect=[{"workflow_runs": [run]}, {"jobs": [job]}]
-                ):
-                    self.assertIsNone(serial_route.green_baseline(BASE, REPO))
+        jobs = [{"name": name, "conclusion": "success", "steps": [
+            {"name": step, "conclusion": "success"} for step in sorted(steps)
+        ]} for name, steps in serial_route.RUST_STEPS.items()]
+
+        def baseline(jobs):
+            with patch("serial_route.actions_get", side_effect=[{"workflow_runs": [run]}, {"jobs": jobs}]) as get:
+                result = serial_route.green_baseline(BASE, REPO)
+                self.assertEqual(get.call_args.args, ("runs/7/attempts/3/jobs?per_page=100",))
+            return result
+
+        self.assertEqual(baseline(jobs), (7, 3))
+        for job in jobs:
+            with self.subTest(missing=job["name"]):
+                self.assertIsNone(baseline([other for other in jobs if other is not job]))
+            for item in (job, *job["steps"]):
+                for result in ("skipped", "failure", "cancelled"):
+                    with self.subTest(job=job["name"], item=item["name"], result=result), \
+                            patch.dict(item, conclusion=result):
+                        self.assertIsNone(baseline(jobs))
         for field, value in (("event", "pull_request"), ("head_branch", "feature"), ("head_sha", "2" * 40)):
             with self.subTest(field=field), patch(
                 "serial_route.actions_get", return_value={"workflow_runs": [dict(run, **{field: value})]}
@@ -172,45 +181,86 @@ class BaselineTest(unittest.TestCase):
 class SerialWorkflowTest(unittest.TestCase):
     """Keep the routed step names in sync with the authenticated baseline."""
 
+    GUARD = "if: steps.route.outputs.docs_only != 'true'"
+
     def setUp(self):
         workflow = Path(__file__).resolve().parents[1] / "workflows/ci.yml"
         self.source = workflow.read_text(encoding="utf-8")
         # Match the checked-in block style without a YAML package on the runner.
-        self.steps = [
-            tuple(line.strip() for line in block.strip().splitlines())
-            for block in self.source.split("\n      - ")[1:]
-        ]
+        head, *jobs = re.split(r"\n  (?=[a-z]+:\n    )", self.source.split("\njobs:", 1)[1])
+        self.assertEqual(head, "")
+        self.jobs = {}
+        for job in jobs:
+            name, body = job.split(":\n", 1)
+            header, *steps = body.split("\n      - ")
+            header, first = header.split("    steps:", 1) if "    steps:" in header else (header, "")
+            self.assertEqual(first, "")
+            self.jobs[name] = header, [
+                tuple(line.strip() for line in block.strip().splitlines()) for block in steps
+            ]
 
     def test_read_only_checkout_and_unconditional_gates(self):
-        self.assertIn("\npermissions:\n  actions: read\n  contents: read\n\njobs:\n  check:\n", self.source)
+        self.assertIn("\npermissions:\n  actions: read\n  contents: read\n", self.source)
         self.assertEqual(self.source.count("permissions:"), 1)
-        self.assertEqual(self.steps[0], (
-            "uses: actions/checkout@v4", "with:", "fetch-depth: 2", "persist-credentials: false",
-        ))
         self.assertNotIn("continue-on-error:", self.source)
+        self.assertEqual(list(self.jobs), ["archives", "lint", "tests", "check"])
+        checkout = ("uses: actions/checkout@v4", "with:", "fetch-depth: 2", "persist-credentials: false")
+        for name in ("archives", "lint", "tests"):
+            self.assertEqual(self.jobs[name][1][0], checkout)
+        header, steps = self.jobs["archives"]
+        self.assertNotIn("if:", header)
+        self.assertFalse([step for step in steps if any(line.startswith("if:") for line in step)])
         for gate in ("-m unittest discover -s .github/scripts", "scripts/check_m0_spec.py",
                      "scripts/check_reference_packet.py", "benchmarks/m2/c03/check_freeze.py"):
-            self.assertIn((f"run: python3 {gate}",), self.steps)
+            self.assertIn((f"run: python3 {gate}",), steps)
 
-    def test_full_rust_route(self):
-        guard = "if: steps.route.outputs.docs_only != 'true'"
-        rust = [step for step in self.steps if guard in step]
-        self.assertEqual(len(rust), 5)
-        route = next(step for step in self.steps if "id: route" in step)
-        self.assertEqual(route[-1], "run: python3 .github/scripts/serial_route.py")
-        self.assertLess(self.steps.index(route), self.steps.index(rust[0]))
-        self.assertEqual(rust[0], (
-            "name: Install pinned Rust toolchain", guard,
+    def test_required_check_needs_every_job(self):
+        header, steps = self.jobs["check"]
+        self.assertEqual(header.split("\n"), [
+            "    if: always()", "    needs: [archives, lint, tests]", "    runs-on: ubuntu-latest", "",
+        ])
+        self.assertEqual(steps, [(
+            "name: Require every job", "env:",
+            "RESULTS: ${{ needs.archives.result }} ${{ needs.lint.result }} ${{ needs.tests.result }}",
+            'run: test "$RESULTS" = "success success success"',
+        )])
+
+    def rust(self, job):
+        steps = self.jobs[job][1]
+        route = next(i for i, step in enumerate(steps) if "id: route" in step)
+        self.assertEqual(steps[route][-1], "run: python3 .github/scripts/serial_route.py")
+        self.assertEqual(route, 1)
+        self.assertTrue(all(self.GUARD in step for step in steps[route + 1:]))
+        return steps[route + 1:]
+
+    def test_lint_route(self):
+        install, *rest = self.rust("lint")
+        self.assertEqual(install, (
+            "name: Install pinned Rust toolchain", self.GUARD,
             "run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy",
         ))
-        names = [rust[0][0].removeprefix("name: ")]
-        names.extend("Run " + step[-1].removeprefix("run: ") for step in rust[1:])
-        self.assertCountEqual(names, serial_route.RUST_STEPS)
-        self.assertEqual(rust[1:], [
-            (guard, "run: cargo fmt --check"),
-            (guard, "run: cargo clippy --all-targets --all-features -- -D warnings"),
-            (guard, "env:", "CARGO_PROFILE_DEV_DEBUG: 'line-tables-only'", "run: cargo build --workspace --locked"),
-            (guard, "env:", "CARGO_PROFILE_TEST_OPT_LEVEL: '1'", "CARGO_PROFILE_TEST_DEBUG: 'line-tables-only'",
-             "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS: 'true'", "CARGO_PROFILE_TEST_OVERFLOW_CHECKS: 'true'",
-             "CARGO_PROFILE_TEST_INCREMENTAL: 'false'", "run: cargo test --workspace --locked"),
-        ])
+        names = {"Run " + step[-1].removeprefix("run: ") for step in rest}
+        self.assertEqual(names | {serial_route.TOOLCHAIN}, serial_route.RUST_STEPS["lint"])
+
+    def test_shards_partition_the_workspace_tests(self):
+        install, select = self.rust("tests")
+        self.assertEqual(install[0], f"name: {serial_route.TOOLCHAIN}")
+        self.assertEqual(select, (
+            "name: Run the selected tests", self.GUARD, "env:", "CARGO_PROFILE_TEST_OPT_LEVEL: '1'",
+            "CARGO_PROFILE_TEST_DEBUG: 'line-tables-only'", "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS: 'true'",
+            "CARGO_PROFILE_TEST_OVERFLOW_CHECKS: 'true'", "CARGO_PROFILE_TEST_INCREMENTAL: 'false'",
+            "SELECT: ${{ matrix.select }}", "run: set -f; cargo test --locked $SELECT",
+        ))
+        shards = dict(re.findall(r"- shard: (\S+)\n +select: (.+)", self.source))
+        self.assertEqual(tuple(shards), serial_route.SHARDS)
+        # Without a name GitHub lists every matrix value and no base could match.
+        self.assertIn("\n    name: tests (${{ matrix.shard }})\n", self.source)
+        self.assertEqual(shards["workspace"], "--workspace --exclude mhd-vector-pot")
+        self.assertEqual(shards["potential-programs"], "-p mhd-vector-pot --bins --test *")
+        # One filter kept in one shard and skipped in the other.
+        kept = shards["potential-local-steps"].removeprefix("-p mhd-vector-pot --lib -- ")
+        self.assertEqual(shards["potential-library"], f"-p mhd-vector-pot --lib -- --skip {kept}")
+
+
+if __name__ == "__main__":
+    unittest.main()
