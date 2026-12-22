@@ -22,37 +22,47 @@ component does not: in the regular standing case the last one reported rises
 from 3.10e−6 to 3.38e−6. Over a full period on regular 16³ cells the magnetic
 errors are 11.72392% (certified) and 11.72389% (uniform steps).
 
-## C2: 8³ and 16³ from the first build
+## C2: 8³ to 32³ from the second build
 
 Magnetic error in units of the wave amplitude after one period, and the order
-between the two grids. `sampled` is deforming motion on uniform steps.
+between grids. `sampled` is deforming motion on uniform steps. Source
+`0516cf65`, executable SHA-256 `5c819515…`.
 
-| Wave | Sites | Motion | 8³ | 16³ | Order |
-| --- | --- | --- | ---: | ---: | ---: |
-| standing | regular | fixed | 39.30% | 9.93% | 1.98 |
-| standing | regular | rigid | 65.01% | 35.30% | 0.88 |
-| standing | regular | sampled | 41.34% | 11.72% | 1.82 |
-| standing | displaced | fixed | 41.06% | 12.62% | 1.70 |
-| standing | displaced | rigid | 67.17% | 47.51% | 0.50 |
-| standing | displaced | sampled | 42.58% | 13.87% | 1.62 |
-| travelling | regular | fixed | 70.32% | 43.24% | 0.70 |
-| travelling | regular | rigid | 71.08% | 54.66% | 0.38 |
-| travelling | regular | sampled | 70.58% | 46.17% | 0.61 |
-| travelling | displaced | fixed | 70.61% | 51.98% | 0.44 |
-| travelling | displaced | rigid | 69.52% | 64.04% | 0.12 |
-| travelling | displaced | sampled | 70.63% | 52.13% | 0.44 |
+| Wave | Sites | Motion | 8³ | 16³ | 32³ | 8³→16³ | 16³→32³ |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| standing | regular | fixed | 39.30% | 9.93% | 1.35% | 1.98 | 2.88 |
+| standing | regular | rigid | 65.01% | 35.30% | 5.82% | 0.88 | 2.60 |
+| standing | regular | sampled | 41.34% | 11.72% | 1.61% | 1.82 | 2.86 |
+| standing | displaced | fixed | 41.06% | 12.62% | 1.80% | 1.70 | 2.81 |
+| standing | displaced | rigid | 67.17% | 47.51% | 9.08% | 0.50 | 2.39 |
+| standing | displaced | sampled | 42.58% | 13.87% | 52/64 | 1.62 | – |
+| travelling | regular | fixed | 70.32% | 43.24% | 7.62% | 0.70 | 2.51 |
+| travelling | regular | rigid | 71.08% | 54.66% | 10.75% | 0.38 | 2.35 |
+| travelling | regular | sampled | 70.58% | 46.17% | 8.35% | 0.61 | 2.47 |
+| travelling | displaced | fixed | 70.61% | 51.98% | 10.11% | 0.44 | 2.36 |
+| travelling | displaced | rigid | 69.52% | 64.04% | 14.31% | 0.12 | 2.16 |
+| travelling | displaced | sampled | 70.63% | 52.13% | 52/64 | 0.44 | – |
 
-All 24 periods finished with volume defects up to 1.6e−13, solver residuals up
-to 1.0e−11 and positive states. Deformation adds 0.2 to 2.9 percentage points
-to the error of the fixed mesh at 16³. These grids are too coarse to judge the
-order: the four qualified regular families start in the same way and reach
-orders of 2.6 to 2.9 on 16³–64³.
+34 periods finished, with positive states and solver residuals up to 1.0e−11.
+Their 8³ and 16³ errors agree with the first build to all printed digits. On
+regular 32³ cells deformation adds 0.3 and 0.7 percentage points to the error
+of the fixed mesh. Between 16³ and 32³ every finished family converges faster
+than the required order of 1.8. The gate needs that order on 16³–64³.
 
-**Known risk.** Before this work the displaced rigid travelling wave was
-projected at 2.1–3.3% for 64³, above the 2% limit. It is again the worst
-family here.
+**Two mesh failures, both fixed.** The displaced `sampled` waves stopped at
+52 of 64 intervals, when a site first drifted across the lower box face. On
+regular `sampled` cells the volume defect grew to 9.9e−13, just inside the limit
+of 1e−12, so 64³ would probably have stopped too. The second amendment
+describes both changes. The displaced 32³ mesh now passes the whole period in
+`path`. In a test on regular 32³ cells a second solve reduced the defect from
+8.7e−13 to 2.7e−17.
 
-The matrix now restarts with the build named in the amendment.
+**Known risk.** The displaced rigid travelling wave is again the worst family,
+with 14.31% at 32³. It was projected at 2.1–3.3% for 64³ before this work. The
+qualified regular family fell 7.6 times from 32³ to 64³. The same factor here
+would give 1.9%, but this family has converged more slowly so far.
+
+The matrix restarts from 8³ with the build of the second amendment.
 `summary.py DIRECTORY` tabulates the logs.
 
 ## Speed
