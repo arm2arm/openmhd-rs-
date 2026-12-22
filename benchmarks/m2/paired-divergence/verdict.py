@@ -42,17 +42,17 @@ def main(paths):
             continue
         done = [n for n in meshes if (name, n) in fields]
         complete = done == list(meshes)
+        if len(done) < 2:
+            print(f"\nNO VERDICT {name} meshes={done}")
+            continue
         checks = {}
-        if len(done) > 1:
-            absolute, error = zip(*(fields[name, n] for n in done))
-            print(f"\n{name}: field L1 " + " ".join(f"{e:.3%}" for e in error)
-                  + f", order {slope(done, absolute):.3f}")
-            if complete and local:
-                checks["field order"] = slope(done, absolute) >= 1.8
-                checks["field error"] = error[-1] <= limit
+        absolute, error = zip(*(fields[name, n] for n in done))
+        print(f"\n{name}: field L1 " + " ".join(f"{e:.3%}" for e in error)
+              + f", order {slope(done, absolute):.3f}")
+        if complete and local:
+            checks["field order"] = slope(done, absolute) >= 1.8
+            checks["field error"] = error[-1] <= limit
         for operator in OPERATORS:
-            if len(done) < 2:
-                break
             rows = [pairs[name, n, operator] for n in done]
             raw, exact, pair, scaled, relative, largest, total, bad, gain, corr = zip(*rows)
             falls = all(a > b for a, b in zip(pair, pair[1:]))
