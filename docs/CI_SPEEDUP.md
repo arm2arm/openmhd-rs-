@@ -225,3 +225,31 @@ Load varied and [Cargo's default code generation units](https://doc.rust-lang.or
 also change with incrementality. The later workflow base `4122d133`
 has new tests. Run its full inventory and measure hosted latency
 separately. The historical inventory never selects or skips tests.
+
+## Parallel jobs, 22 December 2026 UTC
+
+In three hosted runs (50690944707, 50690877664, 50691002481) `cargo test`
+took 1,242–1,468 s of about 30 minutes. In the first one 716 s were
+compilation and 695 s test execution, of which one program, the
+`mhd-vector-pot` unit tests, used 590 s. The archive replays run for a few
+minutes on one core.
+
+The workflow now runs these jobs side by side:
+
+| Job | Content |
+| --- | --- |
+| `archives` | every Python replay, in the previous order |
+| `lint` | format, Clippy, build with examples, documentation tests of `mhd-vector-pot` |
+| `tests` | four shards of `cargo test --workspace` |
+| `check` | passes only if all jobs above succeeded; the protected branch requires it |
+
+[`shard_inventory.py`](../.github/scripts/shard_inventory.py) lists the tests
+of the single command and of the shards. All 1,226 tests appeared in exactly
+one shard. Run it again after changing the shards. A router test checks that
+the two unit-test shards use one filter, kept in one and skipped in the other.
+The documentation route still needs a verified full run of the same base
+commit, now with every required step in every job.
+
+Expected duration from the measured parts: 12–14 minutes, set by the
+`mhd-vector-pot` shards. Total runner time rises because each shard compiles
+its own dependencies. The first hosted run will replace this estimate.
