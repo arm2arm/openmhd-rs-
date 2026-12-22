@@ -32,7 +32,8 @@ pub struct TreePmLoad {
     pub exported: usize,
     /// Particles sent to a new owner by the last decomposition.
     pub moved: usize,
-    /// Work units of the last complete step.
+    /// Work units of the last complete step, scaled by the measured pace of
+    /// the rank that did the work if its walk was long enough.
     pub cost: u64,
     pub mesh: SlabWork,
 }
@@ -54,17 +55,33 @@ pub struct DistributedTreePm<'a, L: Reductions> {
     short: Option<Pull>,
     slabs: SlabWork,
     seconds: TreePmSeconds,
+    /// Walk seconds already used for the rank boundaries.
+    charged: f64,
     failed: bool,
 }
 
 // Fixed work per particle and step outside the tree walk, in walk units.
 const BASE_COST: u64 = 400;
 
+/// Mean walk per rank from which its measured time counts for the balance.
+const SHORTEST_WALK_MICROS: i64 = 50_000;
+
 fn timed<T>(slot: &mut f64, work: impl FnOnce() -> T) -> T {
     let start = Instant::now();
     let value = work();
     slot.add_assign(start.elapsed().as_secs_f64());
     value
+}
+
+/// Time per work unit of one rank relative to all ranks. The bounds keep a
+/// disturbed measurement from moving many particles.
+fn pace(time: f64, work: f64, all_time: f64, all_work: f64) -> f64 {
+    let pace = (time * all_work) / (work * all_time);
+    if pace.is_finite() {
+        pace.clamp(0.5, 2.)
+    } else {
+        1.
+    }
 }
 
 /// Count, mass and unique IDs without a global list.
@@ -170,6 +187,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             short: None,
             slabs: SlabWork::default(),
             seconds: TreePmSeconds::default(),
+            charged: 0.,
             failed: false,
         };
         // Start from equal particle counts, then balance the measured work.
@@ -284,10 +302,24 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         Ok(())
     }
 
-    /// Use the work since the last call for the next rank boundaries.
+    /// Use the work since the last call for the next rank boundaries. Work
+    /// units ignore caches and the speed of a core, so each rank scales them by
+    /// its measured walk time per unit, relative to all ranks. Forces do not
+    /// depend on the boundaries, hence not on this measurement.
     fn charge(&mut self) {
+        let spent: u64 = self.bodies.iter().map(|b| u64::from(b.spent)).sum();
+        let micros = 1e6 * (self.seconds.walk - self.charged);
+        self.charged = self.seconds.walk;
+        let [all_micros, all_spent] = self.layout.sum_words([micros as i64, spent as i64]);
+        // Milliseconds are mostly noise, and then the balance does not matter.
+        let enough = all_micros > SHORTEST_WALK_MICROS * self.layout.ranks().get() as i64;
+        let factor = if enough {
+            pace(micros, spent as f64, all_micros as f64, all_spent as f64)
+        } else {
+            1.
+        };
         for b in &mut self.bodies {
-            b.cost = b.spent.saturating_add(BASE_COST as u32);
+            b.cost = ((f64::from(b.spent) * factor) as u32).saturating_add(BASE_COST as u32);
             b.spent = 0;
         }
     }
@@ -511,5 +543,21 @@ impl Clock {
         let (sum, count) = &mut self.pending[bin];
         *sum += factor;
         *count += 1;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::pace;
+
+    #[test]
+    fn pace_is_relative_and_bounded() {
+        assert_eq!(pace(3., 10., 12., 40.), 1.);
+        assert_eq!(pace(3., 10., 8., 40.), 1.5);
+        assert_eq!(pace(30., 10., 12., 40.), 2.);
+        assert_eq!(pace(0., 10., 12., 40.), 0.5);
+        for idle in [pace(0., 0., 12., 40.), pace(0., 0., 0., 0.)] {
+            assert_eq!(idle, 1.);
+        }
     }
 }
