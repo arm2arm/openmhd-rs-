@@ -1,0 +1,304 @@
+# standing-16-boosted-0
+CASE cells=4096 steps=256 time=2.67261241912424397e-01 boosted=1
+ERROR velocity 5.551e-15 2e-13 pass
+ERROR jacobian 4.869e-14 2e-12 pass
+ERROR guide 4.389e-15 2e-13 pass
+ERROR distortion 2.263e-16 2e-13 pass
+ERROR raw 4.372e-15 2e-13 pass
+ERROR potential 4.337e-18 2e-13 pass
+ERROR phi 4.337e-19 2e-13 pass
+ERROR origin 1.110e-16 1e-12 pass
+ERROR mean 4.640e-15 1e-09 pass
+ERROR offset 3.956e-15 1e-12 pass
+CONTROL no_gradient 8.298e-05 2e-12 detected
+CONTROL reverse_distortion 9.253e-06 2e-12 detected
+CONTROL transpose 4.173e-06 2e-12 detected
+CONTROL no_reference 1.470e+00 2e-12 detected
+CONTROL no_divergence 4.603e-06 2e-12 detected
+CONTROL no_damping 1.159e-08 2e-12 detected
+RESULT pass
+# standing-16-boosted-1
+CASE cells=4096 steps=256 time=2.67261241912424397e-01 boosted=1
+ERROR velocity 5.329e-15 2e-13 pass
+ERROR jacobian 3.983e-14 2e-12 pass
+ERROR guide 4.389e-15 2e-13 pass
+ERROR distortion 2.857e-16 2e-13 pass
+ERROR raw 4.337e-15 2e-13 pass
+ERROR potential 4.337e-18 2e-13 pass
+ERROR phi 4.337e-19 2e-13 pass
+ERROR origin 1.110e-16 1e-12 pass
+ERROR mean 4.087e-15 1e-09 pass
+ERROR offset 3.956e-15 1e-12 pass
+CONTROL no_gradient 1.366e-04 2e-12 detected
+CONTROL reverse_distortion 1.305e-05 2e-12 detected
+CONTROL transpose 5.497e-06 2e-12 detected
+CONTROL no_reference 1.470e+00 2e-12 detected
+CONTROL no_divergence 8.214e-06 2e-12 detected
+CONTROL no_damping 1.715e-08 2e-12 detected
+RESULT pass
+# standing-16-rest-0
+CASE cells=4096 steps=256 time=2.67261241912424397e-01 boosted=0
+ERROR velocity 2.554e-15 2e-13 pass
+ERROR jacobian 1.821e-14 2e-12 pass
+ERROR guide 1.601e-15 2e-13 pass
+ERROR distortion 8.764e-17 2e-13 pass
+ERROR raw 1.596e-15 2e-13 pass
+ERROR potential 3.469e-18 2e-13 pass
+ERROR phi 4.337e-19 2e-13 pass
+ERROR origin 2.776e-17 1e-12 pass
+ERROR mean 4.308e-15 1e-09 pass
+ERROR offset 0.000e+00 1e-12 pass
+CONTROL no_gradient 8.377e-05 2e-12 detected
+CONTROL reverse_distortion 1.184e-05 2e-12 detected
+CONTROL transpose 6.728e-06 2e-12 detected
+CONTROL no_reference 6.625e-16 - absent
+CONTROL no_divergence 5.610e-06 2e-12 detected
+CONTROL no_damping 1.159e-08 2e-12 detected
+RESULT pass
+# standing-16-rest-1
+CASE cells=4096 steps=256 time=2.67261241912424397e-01 boosted=0
+ERROR velocity 2.554e-15 2e-13 pass
+ERROR jacobian 1.769e-14 2e-12 pass
+ERROR guide 1.597e-15 2e-13 pass
+ERROR distortion 9.374e-17 2e-13 pass
+ERROR raw 1.583e-15 2e-13 pass
+ERROR potential 3.469e-18 2e-13 pass
+ERROR phi 4.337e-19 2e-13 pass
+ERROR origin 2.776e-17 1e-12 pass
+ERROR mean 3.756e-15 1e-09 pass
+ERROR offset 0.000e+00 1e-12 pass
+CONTROL no_gradient 1.374e-04 2e-12 detected
+CONTROL reverse_distortion 1.797e-05 2e-12 detected
+CONTROL transpose 9.402e-06 2e-12 detected
+CONTROL no_reference 6.481e-16 - absent
+CONTROL no_divergence 8.229e-06 2e-12 detected
+CONTROL no_damping 1.715e-08 2e-12 detected
+RESULT pass
+# standing-8-boosted-0
+CASE cells=512 steps=128 time=2.67261241912424397e-01 boosted=1
+ERROR velocity 2.887e-15 2e-13 pass
+ERROR jacobian 2.336e-14 2e-12 pass
+ERROR guide 2.448e-15 2e-13 pass
+ERROR distortion 4.077e-16 2e-13 pass
+ERROR raw 2.470e-15 2e-13 pass
+ERROR potential 6.939e-18 2e-13 pass
+ERROR phi 4.879e-19 2e-13 pass
+ERROR origin 5.551e-17 1e-12 pass
+ERROR mean 1.878e-15 1e-09 pass
+ERROR offset 1.130e-15 1e-12 pass
+CONTROL no_gradient 2.312e-04 2e-12 detected
+CONTROL reverse_distortion 3.820e-05 2e-12 detected
+CONTROL transpose 2.270e-05 2e-12 detected
+CONTROL no_reference 1.470e+00 2e-12 detected
+CONTROL no_divergence 5.179e-06 2e-12 detected
+CONTROL no_damping 5.020e-08 2e-12 detected
+RESULT pass
+# standing-8-boosted-1
+CASE cells=512 steps=128 time=2.67261241912424397e-01 boosted=1
+ERROR velocity 3.331e-15 2e-13 pass
+ERROR jacobian 2.545e-14 2e-12 pass
+ERROR guide 2.790e-15 2e-13 pass
+ERROR distortion 3.805e-16 2e-13 pass
+ERROR raw 2.762e-15 2e-13 pass
+ERROR potential 6.939e-18 2e-13 pass
+ERROR phi 4.811e-19 2e-13 pass
+ERROR origin 1.110e-16 1e-12 pass
+ERROR mean 1.657e-15 1e-09 pass
+ERROR offset 1.130e-15 1e-12 pass
+CONTROL no_gradient 2.582e-04 2e-12 detected
+CONTROL reverse_distortion 5.398e-05 2e-12 detected
+CONTROL transpose 2.570e-05 2e-12 detected
+CONTROL no_reference 1.470e+00 2e-12 detected
+CONTROL no_divergence 8.059e-06 2e-12 detected
+CONTROL no_damping 6.606e-08 2e-12 detected
+RESULT pass
+# standing-8-rest-0
+CASE cells=512 steps=128 time=2.67261241912424397e-01 boosted=0
+ERROR velocity 1.554e-15 2e-13 pass
+ERROR jacobian 1.003e-14 2e-12 pass
+ERROR guide 1.069e-15 2e-13 pass
+ERROR distortion 1.442e-16 2e-13 pass
+ERROR raw 1.069e-15 2e-13 pass
+ERROR potential 1.388e-17 2e-13 pass
+ERROR phi 8.674e-19 2e-13 pass
+ERROR origin 1.388e-17 1e-12 pass
+ERROR mean 1.326e-15 1e-09 pass
+ERROR offset 0.000e+00 1e-12 pass
+CONTROL no_gradient 2.327e-04 2e-12 detected
+CONTROL reverse_distortion 1.523e-04 2e-12 detected
+CONTROL transpose 1.066e-04 2e-12 detected
+CONTROL no_reference 5.045e-16 - absent
+CONTROL no_divergence 1.356e-05 2e-12 detected
+CONTROL no_damping 5.017e-08 2e-12 detected
+RESULT pass
+# standing-8-rest-1
+CASE cells=512 steps=128 time=2.67261241912424397e-01 boosted=0
+ERROR velocity 1.554e-15 2e-13 pass
+ERROR jacobian 1.060e-14 2e-12 pass
+ERROR guide 1.062e-15 2e-13 pass
+ERROR distortion 1.539e-16 2e-13 pass
+ERROR raw 1.065e-15 2e-13 pass
+ERROR potential 6.939e-18 2e-13 pass
+ERROR phi 8.674e-19 2e-13 pass
+ERROR origin 2.776e-17 1e-12 pass
+ERROR mean 1.547e-15 1e-09 pass
+ERROR offset 0.000e+00 1e-12 pass
+CONTROL no_gradient 2.598e-04 2e-12 detected
+CONTROL reverse_distortion 1.515e-04 2e-12 detected
+CONTROL transpose 1.206e-04 2e-12 detected
+CONTROL no_reference 5.070e-16 - absent
+CONTROL no_divergence 1.770e-05 2e-12 detected
+CONTROL no_damping 6.609e-08 2e-12 detected
+RESULT pass
+# travelling-16-boosted-0
+CASE cells=4096 steps=256 time=2.67261241912424397e-01 boosted=1
+ERROR velocity 5.995e-15 2e-13 pass
+ERROR jacobian 4.207e-14 2e-12 pass
+ERROR guide 4.626e-15 2e-13 pass
+ERROR distortion 1.999e-16 2e-13 pass
+ERROR raw 4.621e-15 2e-13 pass
+ERROR potential 4.770e-18 2e-13 pass
+ERROR phi 1.626e-19 2e-13 pass
+ERROR origin 1.110e-16 1e-12 pass
+ERROR mean 4.529e-15 1e-09 pass
+ERROR offset 3.391e-15 1e-12 pass
+CONTROL no_gradient 8.178e-05 2e-12 detected
+CONTROL reverse_distortion 3.684e-06 2e-12 detected
+CONTROL transpose 1.789e-06 2e-12 detected
+CONTROL no_reference 1.470e+00 2e-12 detected
+CONTROL no_divergence 3.278e-06 2e-12 detected
+CONTROL no_damping 1.159e-08 2e-12 detected
+RESULT pass
+# travelling-16-boosted-1
+CASE cells=4096 steps=256 time=2.67261241912424397e-01 boosted=1
+ERROR velocity 5.551e-15 2e-13 pass
+ERROR jacobian 4.252e-14 2e-12 pass
+ERROR guide 4.392e-15 2e-13 pass
+ERROR distortion 2.889e-16 2e-13 pass
+ERROR raw 4.382e-15 2e-13 pass
+ERROR potential 4.770e-18 2e-13 pass
+ERROR phi 4.337e-19 2e-13 pass
+ERROR origin 1.110e-16 1e-12 pass
+ERROR mean 4.419e-15 1e-09 pass
+ERROR offset 3.391e-15 1e-12 pass
+CONTROL no_gradient 1.355e-04 2e-12 detected
+CONTROL reverse_distortion 7.498e-06 2e-12 detected
+CONTROL transpose 3.597e-06 2e-12 detected
+CONTROL no_reference 1.470e+00 2e-12 detected
+CONTROL no_divergence 7.351e-06 2e-12 detected
+CONTROL no_damping 1.715e-08 2e-12 detected
+RESULT pass
+# travelling-16-rest-0
+CASE cells=4096 steps=256 time=2.67261241912424397e-01 boosted=0
+ERROR velocity 4.398e-18 2e-13 pass
+ERROR jacobian 2.946e-17 2e-12 pass
+ERROR guide 5.248e-17 2e-13 pass
+ERROR distortion 2.355e-19 2e-13 pass
+ERROR raw 5.378e-17 2e-13 pass
+ERROR potential 1.735e-18 2e-13 pass
+ERROR phi 2.168e-19 2e-13 pass
+ERROR origin 3.388e-21 1e-12 pass
+ERROR mean 4.640e-15 1e-09 pass
+ERROR offset 0.000e+00 1e-12 pass
+CONTROL no_gradient 8.300e-05 2e-12 detected
+CONTROL reverse_distortion 3.717e-06 2e-12 detected
+CONTROL transpose 1.833e-06 2e-12 detected
+CONTROL no_reference 2.572e-18 - absent
+CONTROL no_divergence 2.020e-06 2e-12 detected
+CONTROL no_damping 1.159e-08 2e-12 detected
+RESULT pass
+# travelling-16-rest-1
+CASE cells=4096 steps=256 time=2.67261241912424397e-01 boosted=0
+ERROR velocity 4.232e-18 2e-13 pass
+ERROR jacobian 2.561e-17 2e-12 pass
+ERROR guide 1.596e-16 2e-13 pass
+ERROR distortion 3.297e-19 2e-13 pass
+ERROR raw 1.596e-16 2e-13 pass
+ERROR potential 3.469e-18 2e-13 pass
+ERROR phi 4.337e-19 2e-13 pass
+ERROR origin 3.388e-21 1e-12 pass
+ERROR mean 4.750e-15 1e-09 pass
+ERROR offset 0.000e+00 1e-12 pass
+CONTROL no_gradient 1.366e-04 2e-12 detected
+CONTROL reverse_distortion 6.673e-06 2e-12 detected
+CONTROL transpose 3.005e-06 2e-12 detected
+CONTROL no_reference 2.711e-18 - absent
+CONTROL no_divergence 5.371e-06 2e-12 detected
+CONTROL no_damping 1.714e-08 2e-12 detected
+RESULT pass
+# travelling-8-boosted-0
+CASE cells=512 steps=128 time=2.67261241912424397e-01 boosted=1
+ERROR velocity 3.553e-15 2e-13 pass
+ERROR jacobian 2.873e-14 2e-12 pass
+ERROR guide 2.877e-15 2e-13 pass
+ERROR distortion 3.472e-16 2e-13 pass
+ERROR raw 2.887e-15 2e-13 pass
+ERROR potential 1.388e-17 2e-13 pass
+ERROR phi 4.337e-19 2e-13 pass
+ERROR origin 1.110e-16 1e-12 pass
+ERROR mean 1.326e-15 1e-09 pass
+ERROR offset 1.837e-15 1e-12 pass
+CONTROL no_gradient 2.282e-04 2e-12 detected
+CONTROL reverse_distortion 1.272e-05 2e-12 detected
+CONTROL transpose 8.622e-06 2e-12 detected
+CONTROL no_reference 1.470e+00 2e-12 detected
+CONTROL no_divergence 5.317e-06 2e-12 detected
+CONTROL no_damping 5.018e-08 2e-12 detected
+RESULT pass
+# travelling-8-boosted-1
+CASE cells=512 steps=128 time=2.67261241912424397e-01 boosted=1
+ERROR velocity 3.553e-15 2e-13 pass
+ERROR jacobian 2.453e-14 2e-12 pass
+ERROR guide 2.790e-15 2e-13 pass
+ERROR distortion 3.319e-16 2e-13 pass
+ERROR raw 2.788e-15 2e-13 pass
+ERROR potential 6.939e-18 2e-13 pass
+ERROR phi 4.608e-19 2e-13 pass
+ERROR origin 1.110e-16 1e-12 pass
+ERROR mean 1.657e-15 1e-09 pass
+ERROR offset 1.837e-15 1e-12 pass
+CONTROL no_gradient 2.565e-04 2e-12 detected
+CONTROL reverse_distortion 2.451e-05 2e-12 detected
+CONTROL transpose 1.414e-05 2e-12 detected
+CONTROL no_reference 1.470e+00 2e-12 detected
+CONTROL no_divergence 7.782e-06 2e-12 detected
+CONTROL no_damping 6.597e-08 2e-12 detected
+RESULT pass
+# travelling-8-rest-0
+CASE cells=512 steps=128 time=2.67261241912424397e-01 boosted=0
+ERROR velocity 7.630e-18 2e-13 pass
+ERROR jacobian 4.337e-17 2e-12 pass
+ERROR guide 6.505e-17 2e-13 pass
+ERROR distortion 1.572e-18 2e-13 pass
+ERROR raw 6.505e-17 2e-13 pass
+ERROR potential 6.939e-18 2e-13 pass
+ERROR phi 4.337e-19 2e-13 pass
+ERROR origin 4.970e-21 1e-12 pass
+ERROR mean 1.547e-15 1e-09 pass
+ERROR offset 0.000e+00 1e-12 pass
+CONTROL no_gradient 2.302e-04 2e-12 detected
+CONTROL reverse_distortion 4.636e-05 2e-12 detected
+CONTROL transpose 2.664e-05 2e-12 detected
+CONTROL no_reference 3.198e-18 - absent
+CONTROL no_divergence 1.035e-05 2e-12 detected
+CONTROL no_damping 5.012e-08 2e-12 detected
+RESULT pass
+# travelling-8-rest-1
+CASE cells=512 steps=128 time=2.67261241912424397e-01 boosted=0
+ERROR velocity 7.247e-18 2e-13 pass
+ERROR jacobian 4.467e-17 2e-12 pass
+ERROR guide 1.050e-16 2e-13 pass
+ERROR distortion 1.484e-18 2e-13 pass
+ERROR raw 1.058e-16 2e-13 pass
+ERROR potential 6.939e-18 2e-13 pass
+ERROR phi 8.674e-19 2e-13 pass
+ERROR origin 4.970e-21 1e-12 pass
+ERROR mean 1.547e-15 1e-09 pass
+ERROR offset 0.000e+00 1e-12 pass
+CONTROL no_gradient 2.583e-04 2e-12 detected
+CONTROL reverse_distortion 4.526e-05 2e-12 detected
+CONTROL transpose 2.886e-05 2e-12 detected
+CONTROL no_reference 4.228e-18 - absent
+CONTROL no_divergence 1.765e-05 2e-12 detected
+CONTROL no_damping 6.600e-08 2e-12 detected
+RESULT pass
