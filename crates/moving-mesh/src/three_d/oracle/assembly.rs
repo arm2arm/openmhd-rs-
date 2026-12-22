@@ -146,19 +146,74 @@ impl ClosedFace {
     }
 }
 
+/// Both sides of a face with the generators of their owners, in arrival order.
+struct MatchedFace {
+    key: FaceKey3,
+    sides: [RawFace; 2],
+    sites: [Option<Generator3>; 2],
+}
+
 /// Consume owners in persistent-ID order. The first side retains its exact
 /// polygon only until the opposite owner checks it in the same periodic chart.
+/// A team checks matched sides in runs of [`MATCHED_FACES`]; the faces, their
+/// order and the first error are those of one check after the other.
 #[derive(Default)]
 pub(super) struct PeriodicAssembly {
     cells: Vec<CellGeometry3>,
     pending: BTreeMap<FaceKey3, RawFace>,
     pending_vertices: usize,
-    closed: BTreeMap<FaceKey3, ClosedFace>,
+    matched: Vec<MatchedFace>,
+    /// Exact box width and length scale of the matched sides.
+    chart: Option<([D; 3], f64)>,
+    closed: Vec<ClosedFace>,
+    /// Position of every matched face in `closed` followed by `matched`.
+    order: BTreeMap<FaceKey3, usize>,
     tile: Budget,
     quality: GeometryQuality3,
 }
 
+const MATCHED_FACES: usize = 1024;
+
 impl PeriodicAssembly {
+    /// Compare the exact polygons of all matched sides.
+    fn close_matched(&mut self) -> Result<()> {
+        let Some((width, length)) = &self.chart else {
+            return Ok(());
+        };
+        let matched = std::mem::take(&mut self.matched);
+        let closed = mhd_parallel::map_owned(matched, |face| {
+            let first = face.sides[0].owner;
+            let [a, b] = face.sites;
+            let site = |i: usize| if i == first { a } else { b };
+            ClosedFace::from_lookup(face.key, face.sides.into(), site, width, *length)
+        });
+        for face in closed {
+            self.closed.push(face?);
+        }
+        Ok(())
+    }
+
+    /// All matched faces in key order.
+    fn take_closed(&mut self) -> Result<Vec<ClosedFace>> {
+        self.close_matched()?;
+        if let Some((&key, _)) = self.pending.first_key_value() {
+            return Err(GeometryError3::FaceMismatch { key });
+        }
+        let mut closed: Vec<_> = std::mem::take(&mut self.closed)
+            .into_iter()
+            .map(Some)
+            .collect();
+        std::mem::take(&mut self.order)
+            .into_iter()
+            .map(|(key, i)| {
+                closed
+                    .get_mut(i)
+                    .and_then(Option::take)
+                    .ok_or(GeometryError3::FaceMismatch { key })
+            })
+            .collect()
+    }
+
     pub(super) fn append(
         &mut self,
         owner: usize,
@@ -177,6 +232,26 @@ impl PeriodicAssembly {
         sites: Option<&[Generator3]>,
         width: &[D; 3],
         length: f64,
+    ) -> Result<()> {
+        self.chart.get_or_insert_with(|| (width.clone(), length));
+        let matched = self.match_sides(owner, piece, sites);
+        let run = if mhd_parallel::team_size() > 1 {
+            MATCHED_FACES
+        } else {
+            1
+        };
+        if matched.is_err() || self.matched.len() >= run {
+            // An earlier pair that disagrees is reported before this error.
+            self.close_matched()?;
+        }
+        matched
+    }
+
+    fn match_sides(
+        &mut self,
+        owner: usize,
+        piece: OwnerAssembly,
+        sites: Option<&[Generator3]>,
     ) -> Result<()> {
         // The fixed all-pairs work limit applies to each 512-owner tile.
         if owner % HalfSpaceOracle3::MAX_GENERATORS == 0 {
@@ -219,17 +294,20 @@ impl PeriodicAssembly {
         };
         for (key, sides) in piece.raw {
             for side in sides {
-                if self.closed.contains_key(&key) {
+                if self.order.contains_key(&key) {
                     return Err(GeometryError3::FaceMismatch { key });
                 }
                 if let Some(other) = self.pending.remove(&key) {
                     self.pending_vertices -= other.points.len();
-                    if self.closed.len() >= 4_194_304 {
+                    if self.order.len() >= 4_194_304 {
                         return Err(GeometryError3::ResourceLimit("indexed shared faces"));
                     }
-                    let face =
-                        ClosedFace::from_lookup(key, vec![other, side], site, width, length)?;
-                    self.closed.insert(key, face);
+                    self.order.insert(key, self.order.len());
+                    self.matched.push(MatchedFace {
+                        key,
+                        sites: [site(other.owner), site(side.owner)],
+                        sides: [other, side],
+                    });
                 } else {
                     self.pending_vertices += side.points.len();
                     if self.pending_vertices > 16 * MAX_RAW_VERTICES {
@@ -252,14 +330,12 @@ impl PeriodicAssembly {
         length: f64,
         mut support: Option<&mut LocalSupport3>,
     ) -> Result<(Vec<CellGeometry3>, Vec<SharedFace3>)> {
-        if let Some((&key, _)) = self.pending.first_key_value() {
-            return Err(GeometryError3::FaceMismatch { key });
-        }
+        let closed = self.take_closed()?;
         if self.cells.len() != indices.len() {
             return Err(GeometryError3::InvalidTopology("local Lloyd cell count"));
         }
-        let mut faces = Vec::with_capacity(self.closed.len());
-        for face in self.closed.into_values() {
+        let mut faces = Vec::with_capacity(closed.len());
+        for face in closed {
             if let Some(output) = support.as_mut() {
                 output.translations.push(face.right_translation);
             }
@@ -290,14 +366,12 @@ impl PeriodicAssembly {
         length: f64,
         mut support: Option<&mut Vec<FaceSupport3>>,
     ) -> Result<ValidatedGeometry3> {
-        if let Some((&key, _)) = self.pending.first_key_value() {
-            return Err(GeometryError3::FaceMismatch { key });
-        }
-        let mut faces = Vec::with_capacity(self.closed.len());
+        let closed = self.take_closed()?;
+        let mut faces = Vec::with_capacity(closed.len());
         if let Some(output) = &mut support {
-            output.reserve(self.closed.len());
+            output.reserve(closed.len());
         }
-        for face in self.closed.into_values() {
+        for face in closed {
             face.publish(&mut self.cells, &mut faces, support.as_deref_mut())?;
         }
         publish_geometry(domain, self.cells, faces, length, self.quality)

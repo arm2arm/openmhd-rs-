@@ -324,7 +324,10 @@ fn solve_components(
             let b: Vec<_> = nodes[1..].iter().map(|&i| defect[i]).collect();
             let (x, norm, row_sums) = if m > 127 {
                 let graph = sparse::GroundedGraph::new(&index, edges)?;
-                (graph.solve(&b)?, graph.norm_inf, graph.solve(&vec![1.; m])?)
+                let ones = vec![1.; m];
+                let (row_sums, x) =
+                    mhd_parallel::overlap(|| graph.solve(&ones), || graph.solve(&b));
+                (x?, graph.norm_inf, row_sums?)
             } else {
                 let mut a = vec![vec![0.0; m]; m];
                 for edge in edges {

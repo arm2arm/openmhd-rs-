@@ -561,9 +561,9 @@ impl HalfSpaceOracle3 {
         let cloud = IndexedPeriodicFaces3::new(domain, sites)?;
         let work = cloud.clipping(support.is_some());
         let mut assembly = assembly::PeriodicAssembly::default();
-        // Give each worker several independent owners before the ordered
+        // Give each worker many independent owners before the ordered
         // assembly barrier. Clipping budgets vary substantially by owner.
-        let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(16)).unwrap();
+        let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(64)).unwrap();
         crate::parallel::visit_ordered(
             cloud.sites.len(),
             batch,
@@ -582,6 +582,67 @@ impl HalfSpaceOracle3 {
 mod tests {
     use super::*;
     use galaxy_types::EntityId;
+
+    /// Displaced sites of a 5³ box in the unit cube.
+    fn displaced() -> (Domain3, Vec<Generator3>) {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = (0..125_usize)
+            .map(|i| {
+                let shift = |k: usize| ((37 * i + 11 * k) % 64) as f64 / 640.;
+                let cell = [i / 25, (i / 5) % 5, i % 5];
+                let position = std::array::from_fn(|k| (cell[k] as f64 + 0.3) / 5. + shift(k) / 5.);
+                Generator3 {
+                    id: CellId::new(EntityId::new(4, i as u64)),
+                    position,
+                    winding: Image3::ZERO,
+                }
+            })
+            .collect();
+        (domain, sites)
+    }
+
+    #[test]
+    fn teams_report_the_first_disagreeing_pair_of_a_serial_assembly() {
+        let (domain, sites) = displaced();
+        let cloud = IndexedPeriodicFaces3::new(domain, &sites).unwrap();
+        // `altered` owners return faces of a slightly different area; `cut`
+        // truncates the catalogue so that the unmatched sides are an error too.
+        let assemble = |altered: &[usize], cut: usize| {
+            let work = cloud.clipping(false);
+            let mut assembly = assembly::PeriodicAssembly::default();
+            for owner in 0..cut {
+                let mut piece = OwnerAssembly::default();
+                work.append_owner(owner, &mut piece)?;
+                if altered.contains(&owner) {
+                    for side in piece.raw.values_mut().flatten() {
+                        side.integral.area *= 1. + 1e-6;
+                    }
+                }
+                assembly.append(owner, piece, &cloud.sites, &cloud.width, cloud.length)?;
+            }
+            assembly.finish(domain, cloud.length, None)
+        };
+        let team = |altered: &[usize], cut| {
+            crate::parallel::with_threads(4, || assemble(altered, cut)).unwrap()
+        };
+        // Every build has its own epoch number; the contents must agree.
+        let contents = |mesh: ValidatedGeometry3| {
+            let quality = format!("{:?}", mesh.quality());
+            (format!("{:?} {:?}", mesh.cells(), mesh.faces()), quality)
+        };
+        let serial = contents(assemble(&[], 125).unwrap());
+        assert!(serial == contents(team(&[], 125).unwrap()));
+        for (altered, cut) in [(&[40, 90][..], 125), (&[90], 125), (&[40], 100), (&[], 100)] {
+            let expected = assemble(altered, cut).unwrap_err();
+            assert!(matches!(expected, GeometryError3::FaceMismatch { .. }));
+            let found = team(altered, cut).unwrap_err();
+            assert_eq!(format!("{expected:?}"), format!("{found:?}"));
+        }
+    }
 
     #[test]
     fn shifted_cover_keeps_fine_search_bins_through_a_rigid_translation() {

@@ -63,6 +63,15 @@ pub fn map_indexed<T: Send>(
     }
 }
 
+/// Turn every value into its result, in input order.
+pub fn map_owned<A: Send, T: Send>(values: Vec<A>, work: impl Fn(A) -> T + Sync + Send) -> Vec<T> {
+    if team_size() > 1 {
+        values.into_par_iter().map(work).collect()
+    } else {
+        values.into_iter().map(work).collect()
+    }
+}
+
 /// Write one independent result per index into caller-owned storage.
 pub fn fill_indexed<T: Send>(
     output: &mut [T],
@@ -78,6 +87,25 @@ pub fn fill_indexed<T: Send>(
     } else {
         for (i, slot) in output.iter_mut().enumerate() {
             *slot = work(i);
+        }
+    }
+}
+
+/// Update each entry of `values` in place, independently of the others.
+pub fn update_indexed<T: Send>(
+    values: &mut [T],
+    min_grain: std::num::NonZeroUsize,
+    work: impl Fn(usize, &mut T) + Sync + Send,
+) {
+    if team_size() > 1 {
+        values
+            .par_iter_mut()
+            .with_min_len(min_grain.get())
+            .enumerate()
+            .for_each(|(i, value)| work(i, value));
+    } else {
+        for (i, value) in values.iter_mut().enumerate() {
+            work(i, value);
         }
     }
 }
@@ -176,6 +204,8 @@ where
             rows[run[0].0] = row;
             result?;
         }
+        // Entries may own several heap blocks each; free them on the team.
+        map_owned(entries, drop);
     }
     Ok(())
 }

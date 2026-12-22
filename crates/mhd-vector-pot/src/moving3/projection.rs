@@ -33,6 +33,8 @@ pub(super) struct ScreenedCurl {
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
 const FACE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
+/// Cells per task of the elementwise updates in one solver iteration.
+const VECTOR_GRAIN: NonZeroUsize = NonZeroUsize::new(1024).unwrap();
 const SOLVE_TOLERANCE: f64 = 1e-11;
 
 fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
@@ -364,8 +366,8 @@ impl Normal for ScreenedCurl {
     fn screen(&self) -> &ScreenedCurl {
         self
     }
-    fn global(&self, i: usize) -> usize {
-        i
+    fn owners(&self) -> Option<&[usize]> {
+        None
     }
     fn product(&self, a: &[Vec3], b: &[Vec3]) -> Result<f64> {
         Ok(inner(a, b))
@@ -392,7 +394,11 @@ impl Normal for ScreenedCurl {
 /// convergence checks, residual replacement and optional second solve.
 pub(super) trait Normal {
     fn screen(&self) -> &ScreenedCurl;
-    fn global(&self, i: usize) -> usize;
+    /// Global cell of each local entry, or `None` if they coincide.
+    fn owners(&self) -> Option<&[usize]>;
+    fn global(&self, i: usize) -> usize {
+        self.owners().map_or(i, |list| list[i])
+    }
     fn product(&self, a: &[Vec3], b: &[Vec3]) -> Result<f64>;
     fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
     fn adjoint(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
@@ -412,18 +418,15 @@ pub(super) trait Normal {
         Ok(self.product(work, work)?.sqrt())
     }
     fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
-        for (k, (slot, r)) in output.iter_mut().zip(x).enumerate() {
-            let i = self.global(k);
-            let column = self.screen().diagonal[i];
-            let d = self
-                .screen()
-                .screen_scales
-                .as_ref()
-                .map_or(column, |scales| {
-                    column.map(|value| value + scales[i] * value)
-                });
+        let (screen, owners) = (self.screen(), self.owners());
+        parallel::update_indexed(output, VECTOR_GRAIN, |k, slot| {
+            let (i, r) = (owners.map_or(k, |list| list[k]), x[k]);
+            let column = screen.diagonal[i];
+            let d = screen.screen_scales.as_ref().map_or(column, |scales| {
+                column.map(|value| value + scales[i] * value)
+            });
             *slot = std::array::from_fn(|k| if d[k] == 0. { 0. } else { r[k] / d[k] });
-        }
+        });
     }
     fn correction(&self, defect: &[Vec3], interval: f64) -> Result<(Vec<Vec3>, SolveReport)> {
         let (mut correction, report) = self.solve(defect, interval)?;
@@ -508,10 +511,8 @@ pub(super) trait Normal {
                 return Err("invalid screened induction curvature".into());
             }
             let alpha = rz / curvature;
-            for i in 0..x.len() {
-                x[i] = axpy(x[i], alpha, p[i]);
-                r[i] = axpy(r[i], -alpha, hp[i]);
-            }
+            parallel::update_indexed(&mut x, VECTOR_GRAIN, |i, x| *x = axpy(*x, alpha, p[i]));
+            parallel::update_indexed(&mut r, VECTOR_GRAIN, |i, r| *r = axpy(*r, -alpha, hp[i]));
             if self.product(&r, &r)?.sqrt() <= SOLVE_TOLERANCE * norm {
                 let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / norm;
                 if !true_residual.is_finite() || true_residual > 1e-9 {
@@ -536,9 +537,8 @@ pub(super) trait Normal {
             }
             self.precondition_into(&r, &mut z);
             let next = self.product(&r, &z)?;
-            for (direction, &v) in p.iter_mut().zip(&z) {
-                *direction = axpy(v, next / rz, *direction);
-            }
+            let ratio = next / rz;
+            parallel::update_indexed(&mut p, VECTOR_GRAIN, |i, p| *p = axpy(z[i], ratio, *p));
             rz = next;
         }
         Err("screened induction iteration limit".into())
