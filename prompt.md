@@ -3315,3 +3315,7 @@ This approved a review of nine old local branches, with private details removed 
 **09:50:00 · Claude Code (user, in this session, approximate UTC)**
 
 > start the M2 field and gauge check now,  we want to finalize M2
+
+**10:15:00 · Claude Code (user, in this session, approximate UTC)**
+
+> Yes, add the new divergence limit, keep the old failure recorded; if it follows the scientific results accuracy, check literature and make the most sophisticated decisions.
