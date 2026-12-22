@@ -1,0 +1,145 @@
+\section{Parallel performance and reproducibility}
+\label{sec:hpc}
+
+\subsection{The hybrid layout and the reproducibility baseline}
+
+Parallelism is two-dimensional: MPI ranks own cells and faces through a weighted
+Peano--Hilbert ordering, and Rayon worker threads execute the local kernels. All 21 measured
+problem families match serial output on one, two and four MPI ranks; Alfv\'en-wave and gravity
+checkpoints resume on a different rank count; and every tested thread count reproduces the
+single-thread scientific files.
+
+Two micro-benchmarks show where threads help and where they do not (repository overview
+measurements, REANA). Building the 64-cell Voronoi mesh took $1.072$~s on one Rayon thread and
+$0.174$~s on 16. Direct gravity for 2\,048 particles was fastest on one thread ($3.216$~s,
+against $3.914$~s on 16). With the Alfv\'en-wave workload fixed at 64 cells per rank, elapsed
+time rose from $0.251$~s on one rank to $0.275$~s on four; the 3D mesh, at 27 cells per rank,
+rose from $1.182$~s to $4.434$~s, because each rank still holds a full copy of the geometry
+(Figure~\ref{fig:rayon-mpi}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/rayon_mpi_scaling.png}
+  \caption{Rayon strong scaling of the 3D mesh and direct gravity, and MPI weak scaling on
+  one, two and four ranks for the 2.5D Alfv\'en wave and the 3D mesh. Every thread count
+  reproduced the single-thread scientific files; the 3D mesh slows with rank count because
+  each rank still holds a full copy of the geometry. Repository figure
+  \texttt{docs/images/m3\_parallel/scaling.png}.}
+  \label{fig:rayon-mpi}
+\end{figure}
+
+The 14 December 2026 Slurm campaign ran the moving-MHD wave benchmark on two nodes with hybrid
+MPI/Rayon layouts. All 36 MPI trials reproduced the serial wave reference, including the
+ordered divergence diagnostics and the final checkpoint. At $16^3$ cells, four ranks with
+eight workers each advanced in $12.36$~s against $50.51$~s in serial, a case-specific speedup
+of $4.09\times$. At fixed cells per core, weak efficiency ranged from $14.5\%$ to $36.2\%$.
+Figure~\ref{fig:scaling} shows the measured strong scaling, rank-layout comparison and weak
+scaling.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/scaling.png}
+  \caption{Measured hybrid MPI/Rayon performance for the moving-MHD wave benchmark
+  (14 December 2026 two-node campaign): strong scaling, rank layouts and weak scaling. All
+  36 MPI trials reproduced their serial reference, including divergence diagnostics and the
+  final checkpoint. At $16^3$, four ranks with eight workers required $12.36$~s versus
+  $50.51$~s serial ($4.09\times$); at fixed cells per core, weak efficiency was
+  $14.5$--$36.2\%$. Replicated geometry and rollback state limit scaling.}
+  \label{fig:scaling}
+\end{figure}
+
+A planar gas calculation makes the cost of copying explicit: $216.28$~s on one core,
+$92.44$--$92.82$~s on 96 ranks, and $69.62$--$69.81$~s with eight ranks and twelve threads
+each on the same 96 cores. The hybrid layout cut the total data received by all ranks from
+$306.22$ to $22.55$~GiB (the count includes transfers within a node). This small box makes
+the cost of copying data evident.
+
+\subsection{What each rank keeps: measured memory ownership}
+
+A rank's owner stores the oriented faces of its cells; the gas and magnetic updates need a
+second list of neighbouring cells; building the field from the vector potential can require
+neighbours up to three cells away. Measuring these lists on the $8^3$ problem at eight ranks
+at the first synchronised step gives the savings in Table~\ref{tab:ownership}; all 16 steps
+matched the serial calculation.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Memory allocated across eight ranks for the $8^3$ problem at the first synchronised
+  step, before and after limiting each rank to the entries it needs. The last two rows measure
+  the same operator lists at different stages; their savings cannot be added or applied to
+  total memory.}
+  \label{tab:ownership}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    List and stage & Before (MB) & After (MB) & Saved \\
+    \midrule
+    Cell faces & 7.37 & 0.92 & $87.5\%$ \\
+    Operator neighbours during transport & 1.47 & 0.51 & $65.4\%$ \\
+    Operator neighbours during setup & 1.47 & 0.53 & $64.2\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Sending two more measurements per cell increased the bytes received by the application by
+$0.31\%$, from $296.36$ to $297.28$\,MB; neither change to the operator lists added traffic.
+In a follow-up on 17 December each rank kept only the rows it needed for transport and looked
+up more distant neighbours while fitting the field; the $0.53$\,MB includes $16\,384$\,bytes
+to check that no neighbour went missing. On the same eight-rank $8^3$ run this took $205$~s
+against $187$~s for the control, and each rank still holds a copy of the face measurements and
+the identities of the samples used in each fit. Repeated runs on the same nodes are needed to
+measure the effect on speed and peak memory.
+
+Two communication reductions were measured on the same problem. First, sending the face
+measurements needed for flux calculations only to the ranks that use them reduced total
+received bytes by $1.60\%$ at the tested revision. Second, dividing the ordered cell list
+into sets of up to 512 entries and sending one record per owned set reduced the number of
+records from 8\,192 to 128 over 16 steps; the mesh measurements fell by $40.71\%$, which
+translated into $5.64\%$ fewer bytes received overall, from $314.06$ to $296.36$\,MB, with
+every step matching the serial calculation. The first-ring option reduced storage for
+periodic stencil indices and images by $80.7\%$ on eight ranks.
+
+\subsection{Bottleneck operations and paired timings}
+
+Several targeted optimisations improved specific bottlenecks without changing results, and
+each was evaluated with paired runs because order-dependent timings are common at this size.
+The first-ring option reduced periodic stencil-index storage by $80.7\%$ on eight ranks. The
+owner limiter cut quadratic drift fits from 49\,714 to 27\,902 at $8^3$ on eight ranks
+($75.4\%$ fewer sample preparations) with a $25.0\%$ median advance-time reduction on eight
+ranks but a $3.4\%$ increase on four ranks, so no general speedup is claimed. The
+swept-cover filter reduced candidate visits from 158\,382 to 52\,860 and proof time by
+$52.9\%$ at four and $44.2\%$ at eight ranks.
+
+Timing the moving-mesh contact check itself separates the check from the rest of the step.
+Over a timestep a face can appear and disappear even when the cells have the same neighbours
+at both ends; an integer bound can quickly prove that a vertex stays clear of a potential
+face, and only an inconclusive bound requires the exact polynomial check of
+Eq.~(\ref{eq:transient-p}). On an $8^3$ mesh with four MPI ranks and two workers per rank,
+six paired REANA allocations (alternating order) gave median neighbour-check time $134.4$~s
+without the bound and $39.7$~s with it, and whole-run median $198.8$~s versus $64.4$~s. The
+neighbour check was faster in all six pairs and the whole run in five; in the remaining pair
+the elapsed time rose from $103.7$ to $195.6$~s even though the check itself was slightly
+faster. Both versions produced the same physical state at each of the 16 steps in every pair.
+Scaling across multiple nodes remains open.
+
+\subsection{Restart with individual clocks}
+
+The 17 December comparison resumed an $8^3$ Lloyd shear with 128 pending cells. On 96 ranks
+the median time spent restoring the state fell from $104.81$~s to $6.28$~s, and the median
+end-to-end time fell from $125.46$~s on eight ranks to $26.09$~s (three-run medians). All
+12 timed runs reproduced the serial diagnostics and final bytes. The parent-reconstruction
+comparison reduced the 96-rank median rebuild time from $2.328$~s to $1.187$~s. The face-metric
+comparison saved $422\,344$~bytes of duplicate face data per rank per drift and reopening,
+with essentially unchanged run time.
+
+Rank-count changes also preserve pending deposits. In a $4^3$ test a checkpoint written on two
+ranks resumed on four with 32 cells still waiting for their next update; all 14 remaining
+steps matched the serial calculation and the final checkpoint matched byte for byte. In the
+synchronised test, four $8^3$ blast and vortex restarts matched serial output byte for byte
+when switching from 96 MPI ranks to eight ranks with twelve threads each.
+
+These numbers require a precise interpretation: a ratio of
+$125.46/26.09\approx4.8$ is a restart-workload comparison at fixed small problem size, not an
+ideal strong-scaling efficiency and not a general scalability claim. The limiting factor is
+distributed state---every rank still holds the full cell state and repeats reconstruction and
+projection---which remains future work.

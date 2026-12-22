@@ -1,0 +1,173 @@
+\section{The AI-assisted development record}
+\label{sec:ai}
+
+\subsection{An auditable loop}
+
+The repository is organised so that a coding agent can find the task, the constraints and the
+acceptance criteria without human intervention, and so that a human can audit what happened.
+Four artefacts carry this structure: (i) \texttt{AGENTS.md}, which states the scientific
+mission, the evidence rules, the owner's execution policy (all new tests on REANA, one
+workflow per case, concurrent submission) and the rule that no claim may exceed its
+registered scope; (ii) \texttt{prompt.md}, a version-controlled log of the researcher's
+requests, backfilled with 275 distinct human submissions between 3 and 28 November 2026
+across three agent interfaces; (iii) named, frozen acceptance gates with machine-readable
+results, so that a change that fails is still recorded as a failure; and (iv) a
+literature-to-code knowledge graph whose snapshot is frozen by commit.
+
+The loop itself is shown schematically in Figure~\ref{fig:workflow}: a scientific objective
+and acceptance criteria are translated by the researcher into a task; an agent assisted by a
+language model reads the repository, edits code and prepares run configurations; execution
+happens on REANA or on a Slurm cluster; independent numerical checks decide whether the
+objective is met; and the verdict, whether pass or fail, returns to the researcher who sets
+the next task.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+                  minimum height=1.15cm, text width=2.35cm, inner sep=2.5pt},
+      arr/.style={-{Latex[length=2mm]}, thick},
+      lab/.style={font=\scriptsize\itshape}
+    ]
+    \node[box] (res) {Researcher\\ objectives, literature,\\ acceptance criteria};
+    \node[box, right=0.42cm of res] (agent) {Coding agent\\ + language model\\ (Hermes, hosted)};
+    \node[box, right=0.42cm of agent] (repo) {OpenMHD-RS repository\\ code, gates,\\ prompt log, graph};
+    \node[box, right=0.42cm of repo] (exec) {Execution\\ REANA workflows,\\ Slurm 96 ranks};
+    \node[box, right=0.42cm of exec] (val) {Validation\\ conservation,\\ convergence, restart};
+    \draw[arr] (res) -- (agent);
+    \draw[arr] (agent) -- (repo);
+    \draw[arr] (repo) -- (exec);
+    \draw[arr] (exec) -- (val);
+    \draw[arr] (val.south) -- ++(0,-0.42) -| node[pos=0.25, below, lab]
+      {scoped verdict, failures kept; next task} (res.south);
+  \end{tikzpicture}
+  \caption{The human--agent--code--validation loop used in the OpenMHD-RS project. Solid
+  arrows are task and data flow. The dashed provenance from an individual agent session to a
+  specific run is only partially archived: exact model versions, session transcripts and
+  prompt-to-commit links are not yet complete (\S\ref{sec:ai-limits}).}
+  \label{fig:workflow}
+\end{figure}
+
+\subsection{What the frozen record measures}
+
+At the frozen snapshot of 16 December 2026 (commit \texttt{06e73001}), the knowledge-graph
+pipeline reconstructed 2\,657 reachable commits (including 292 merges) and reproduced 2\,921
+selected text files byte for byte. Table~\ref{tab:growth} lists the growth of the tracked
+inventory. The graph catalogues 79 works and named methods (69 cited works and ten contextual
+named methods), 42 tracked components, and links them to source files; the 50 works with
+arXiv records had their metadata checked against arXiv. The milestone table at the same
+snapshot records M0 7/7, M1 9/9, M2 34/39, M3 15/16, M4 11/15 and M5 4/6 checks---80 of 92 for
+the core and release checks (87.0\%), and 96 of 141 (68.1\%) including cosmology and the
+planned disc experiments. Each checklist item counts once; the effort behind items varies
+greatly.
+
+\begin{table}[t]
+  \centering
+  \caption{Development-record inventory at three snapshots of the knowledge graph.
+  These are activity and inventory measures, \emph{not} measures of AI contribution or
+  scientific correctness.}
+  \label{tab:growth}
+  \begin{tabular}{lrrr}
+    \toprule
+    Metric & 30 Nov 2026 & 12 Dec 2026 & 16 Dec 2026 \\
+    \midrule
+    Reachable commits            & 731   & 1\,587 & 2\,657 \\
+    Rust lines (crates + apps)   & 58\,389 & 92\,566 & 138\,694 \\
+    3D mesh and MHD lines        & 25\,631 & 51\,624 & 81\,934 \\
+    Works and named methods      & 56    & 74    & 79 \\
+    Tracked components           & 27    & 37    & 42 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.93\linewidth]{figures/knowledge_graph.png}
+  \caption{The OpenMHD-RS literature-and-source knowledge graph at the 16 December 2026
+  snapshot: 69 cited works and ten contextual named methods across seven areas, with links to
+  the source files that reference them. A link indicates a citation in the repository, not
+  proof that a particular agent read or used the work in a given change.}
+  \label{fig:kg}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[height=0.88\textheight,keepaspectratio]{figures/development_timeline.png}
+  \caption{Development timeline at the same snapshot: repository milestones, lines of Rust by
+  subsystem, commits per day, an implementation map of 42 algorithm and physics components
+  (each tick is a commit touching the component; bands run from first to last commit; stars
+  mark accepted milestones), and first appearance of each cited work. A tick records a file
+  change, not a passing scientific test.}
+  \label{fig:timeline}
+\end{figure}
+
+\subsection{Limits of the attribution}
+\label{sec:ai-limits}
+
+Three limits must be stated plainly. First, the development was driven by \emph{hosted}
+frontier models through coding-agent interfaces; the project's own records refer to hosted
+systems and the exact model identifiers and version numbers are not yet archived. Second,
+the \texttt{prompt.md} backfill is a log of human requests, not a complete set of agent
+transcripts: session identifiers, tool calls, intermediate failures and the mapping from a
+prompt to a specific commit are incomplete. Third, commit volume and code growth cannot be
+converted into a measure of autonomous contribution, and we do not attempt that conversion.
+The knowledge graph links a publication to a source file; that is evidence of a citation,
+not of comprehension.
+
+What the record does support is narrower and still useful: a demanding numerical code was
+built and verified in a documented loop in which failures were retained, accepted claims were
+frozen with their scope, and a human made the scientific priority decisions. We regard the
+retention of failed gates as the decisive methodological feature of the record, because it is
+what distinguishes a registered qualification from an untested claim.
+
+\subsection{A protocol for a controlled comparison}
+
+The repository defines an infrastructure that can be used prospectively. A future study can
+draw a fixed set of tasks from the versioned history (for example a benchmark implementation,
+a bug repair, a restart workflow), freeze tools, budgets and acceptance criteria, and ask
+different models---including self-hosted open-weight models---to attempt the same tasks, with
+and without the knowledge graph. The outcome measures should be: success at the registered
+gate, wall-clock time, tool calls, test regressions and the number of human corrections.
+Such a study has not yet been performed; we present it as the natural next experiment, and
+we make no claim about its outcome here.
+
+OpenMHD-RS is part of the PhysicsLLM project, funded by the German Federal Ministry for
+Research, Technology and Space (BMFTR) through the ErUM-Data initiative and the
+ErUM-Data-Hub, which develops open datasets, retrieval services and agent tooling for physics
+research. Within that programme the frozen repository and its acceptance gates provide a
+concrete benchmark on which retrieval-augmented and self-hosted models can be evaluated under
+the protocol above.
+
+\subsection{Verification versus consensus}
+
+In a companion essay \citep{khalatyan2026redefining} the project's author argues that the
+central risk of agentic research is not that machines produce wrong answers but that they
+remove the struggle through which scientific judgement is acquired. A student who can obtain
+a plausible Hertzsprung--Russell diagram---or a converged-looking simulation---without
+understanding extinction, selection, softening or resolution may become a \emph{scientific
+parrot}: able to repeat a plausible explanation without the reasoning that makes it credible.
+The essay's sharpest point for numerical work is that agreement between several AI systems is
+not independent evidence: agents may share assumptions, blind spots or systematic errors, so
+an impressive consensus can rest on a flawed premise. The test that counts connects a claim
+to independent observations, robust methods, meaningful uncertainty estimates and predictions
+that could prove it wrong.
+
+This is exactly the role the verification ladder plays here. The accepted M1 profile is not
+accepted because an agent said it was right; it is accepted because 214 fresh cases passed 58
+pre-registered checks, while the historical default kept its recorded failures and the
+deformable 3D families stayed open. The probe of that principle in this project is the
+pair of opposite answers obtained on 16 December: an MPI restart reproduced the serial motion
+byte for byte, while a magnetic wave still lost accuracy on the same kind of mesh. Agreement
+across layouts and physical correctness are different questions, and the paper reports them
+separately. The essay also proposes a two-level approach to training: protected opportunities
+to acquire foundations without an assistant, followed by critical collaboration with agents---
+asking an AI to propose methods, then identifying assumptions, comparing independent
+implementations, designing falsification tests and reproducing results.
+
+\subsection{Related context}
+
+The use of program search with language models has produced verifiable mathematical results
+\citep{romera2024funsearch}; in computational physics the question is harder because the
+verdict is not a checker but an independent physical solution. OpenMHD-RS is an attempt to
+make the verdict itself auditable: frozen configurations, archived failures, byte-level
+restart checks and named scopes.

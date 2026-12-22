@@ -1,0 +1,128 @@
+\section{Introduction}
+\label{sec:intro}
+
+Moving-mesh hydrodynamics has become an established tool for astrophysical fluid dynamics.
+The AREPO method \citep{springel2010arepo} replaces a fixed Eulerian grid by a space-filling
+Voronoi tessellation that moves with the fluid, combining the Galilean invariance of
+Lagrangian methods with the accuracy of finite-volume Godunov schemes. Extending the approach
+to magnetic fields is delicate: the solenoidal constraint $\nabla\cdot\bB=0$ must be respected
+by the discrete operator, and moving faces introduce geometric source terms that have to
+satisfy a discrete geometric conservation law (GCL). Several formulations exist, including
+the constrained-transport/vector-potential choice in AREPO \citep{pakmor2013mhd} and its
+refinement in \citet{pakmor2016arepo}, mesh-free alternatives such as GIZMO
+\citep{hopkins2015gizmo}, and fixed-mesh adaptive codes such as Athena++
+\citep{stone2020athenapp}. Most recently, \citet{springel2026moving} proposed a
+divergence-free ideal-MHD scheme on a moving mesh built around a cell-centred vector potential
+supplemented by gauge and cleaning equations.
+
+This paper concerns \textbf{OpenMHD-RS}, an independent Rust implementation of that method.
+The project has two intertwined goals. The first is scientific: to determine whether the
+vector-potential moving-mesh scheme can be reproduced, verified and pushed to cosmological
+application. The second is methodological: to ask how contemporary AI coding agents can
+contribute to the construction of demanding simulation software, and what an auditable record
+of that contribution would need to look like. We report both, and we keep them clearly
+separated: the numerical evidence stands on its own, and the development record is presented
+as an observational case study with explicitly stated gaps in provenance.
+
+\subsection{What this paper contributes}
+
+\begin{enumerate}
+  \item A complete account of the implemented method (\S\ref{sec:method}): the continuum
+        equations with vector potential, gauge and cleaning; the face-area-weighted
+        least-squares curl and its three divergence measures; exact dyadic Voronoi geometry and
+        moving-cell rates; transient-face event detection and the moving-mesh curl; the HLLD
+        moving-face fluxes and their Galilean transform; the two integrator profiles; the
+        low-dissipation transport family; predictive Lloyd regularisation; dyadic individual
+        time bins; supercomoving cosmological variables and hybrid particle-mesh plus octree
+        gravity; refinement rules and the galaxy-encounter model.
+  \item A verification ladder with four evidence levels (\S\ref{sec:verification}) and the
+        measured results of the named acceptance campaigns, including the exact numbers, the
+        scoped qualifications, and the failures that remain open.
+  \item A measured performance and reproducibility study of hybrid MPI/Rayon execution, memory
+        ownership, chunked exchange and distributed checkpoint restart (\S\ref{sec:hpc}).
+  \item The first cosmological experiments run with the validated fixed-comoving-grid coupled
+        driver: an $8^3$ verification box, low-resolution $32^3$ and $64^3$ $\Lambda$CDM
+        demonstration boxes at 96 MPI ranks, a $25\,\mathrm{Mpc}/h$ box still in progress,
+        and a two-dimensional expanding run with live mesh refinement (\S\ref{sec:cosmo}).
+  \item Isolated galaxy-encounter experiments at $10^4$, $5\times10^4$ and $10^5$ gas cells
+        per galaxy with live dark-matter halos, integrated to $10$~Gyr across job boundaries
+        with native checkpoint/restart (\S\ref{sec:merger}).
+  \item An analysis of the AI-assisted development record (\S\ref{sec:ai}) and a prospective
+        protocol for controlled hosted-versus-self-hosted replication studies.
+\end{enumerate}
+
+\subsection{Principal findings}
+
+The quantitative results reported in this paper can be summarised as follows. Each statement
+is scoped to the configuration registered for it; the qualification level (L2) follows the conventions below and the open
+gates are collected in Table~\ref{tab:gates}.
+
+\begin{enumerate}
+  \item \textbf{Fixed/rigid 2.5D MHD reference (L2).} The named configuration
+        \texttt{bulk-frame-heun-}\allowbreak\texttt{quadratic-v1} passes all 214 fresh cases,
+        58 checks, 238 input identities, 99 boost pairs and eight spatial gates; the eight
+        Alfv\'en ladders reach fitted orders $1.88$--$1.96$.
+  \item \textbf{Exact 3D geometry and static operators (L2).} The dyadic geometry oracle
+        passes 252 comparisons with eleven metrics each, up to 512 cells and 4\,063 shared
+        faces (231 strict and nine certified zero-area reproducibility pairs); the revised
+        quadratic curl reaches orders $1.96$ on irregular meshes with relative errors below
+        $0.86\%$.
+  \item \textbf{Moving-mesh field convergence (L2).} For a smooth translating helix the
+        relative $L_1$ magnetic error falls from $7.66\%$ at $8^3$ to $1.03\%$ at $16^3$ and
+        $0.216\%$ at $32^3$, with fitted spatial order $2.57$; the stationary counterpart
+        gives $0.522\%$ at $32^3$, and the laboratory-frame phase is resolved.
+  \item \textbf{Low-dissipation periodic transport (scoped L2).} The 1 December 2026
+        qualification covers 24 families and 72 endpoints at $8^3$--$32^3$, with field orders
+        $2.63$--$2.97$ and $32^3$ errors of $0.286$--$0.563\%$; the original transport
+        damped the field by $79.6\%$ after one box crossing at $8^3$.
+  \item \textbf{Recovered 3D checks and the remaining gate.} An opt-in Drift scheme passed
+        all six 3D tests missed on 9 December in a 28-case campaign, while full-period
+        oblique-wave accuracy remains open with magnetic errors up to $68.8\%$ of the
+        perturbation amplitude at $8^3$.
+  \item \textbf{Parallel reproducibility and memory.} All 36 MPI/Rayon trials reproduce the
+        serial reference; the $16^3$ wave reaches $4.09\times$ on four ranks with eight
+        workers each at weak efficiency $14.5$--$36.2\%$; ownership lowers per-rank cell-face
+        storage by $87.5\%$; and the $8^3$ Lloyd-shear restart falls from a median $125.46$~s
+        on eight ranks to $26.09$~s on 96 ranks, bit-identically.
+  \item \textbf{Coupled gas and dark matter on the fixed comoving grid (L1).} The $8^3$ box
+        conserves gas mass to $4.4\times10^{-15}$ with cross-layout agreement at or below
+        $1.82\times10^{-16}$; $32^3$ and $64^3$ $\Lambda$CDM boxes in $50$ and
+        $25\,\mathrm{Mpc}/h$ evolve to $z=0$ (the $64^3$ box in 701 steps across two
+        checkpointed jobs); a two-dimensional expanding run refines from 4\,096 to 4\,918 gas
+        cells at $z=49\to0$; and the $64^3$ matched-box gravity comparison passes only
+        6 of 12 power-spectrum bands and 1 of 12 timestep checks. The box runs are
+        low-resolution demonstrations, not converged cosmological results.
+  \item \textbf{Galaxy encounters (L1).} Encounters at $10^4$, $5\times10^4$ and $10^5$ gas
+        cells plus live halos per galaxy are integrated to $10$~Gyr over 501 verified frames;
+        the $10^4$ baseline resolves coalescence under explicit centre-distance criteria,
+        while the pressure-softening scale exceeds the size of $44.6\%$ of cells near
+        coalescence and an isolated-disc control contracts substantially on its own.
+  \item \textbf{Auditable development record.} At the frozen snapshot the repository records
+        2\,657 commits, 138\,694 lines of Rust, 79 catalogued works and 42 tracked components
+        (Appendix~\ref{app:literature}); these are activity measures, not measures of
+        scientific correctness or autonomous AI contribution.
+\end{enumerate}
+
+\subsection{Evidence conventions}
+
+Every quantitative statement in this paper is traceable to a repository path, a commit SHA, or
+an archived run report; the appendix lists them. We use four evidence levels throughout:
+\begin{itemize}
+  \item[\textbf{L0}] \emph{Implemented}: code exists and compiles.
+  \item[\textbf{L1}] \emph{Reproducible}: a test runs and reproduces identical results across
+        layouts (serial, MPI ranks, thread counts) or across a restart.
+  \item[\textbf{L2}] \emph{Qualified}: a registered reference problem meets pre-declared
+        numerical thresholds within an explicit scope.
+  \item[\textbf{L3}] \emph{Validated application}: a physically complete coupled problem is
+        converged and independently checked.
+\end{itemize}
+The distinction matters. A passing regression at L1 is not a statement about physical
+correctness, and an L2 qualification is deliberately scoped to the registered configuration.
+The repository's own roadmap records 80 of 92 checklist items for milestones M0--M5
+(96 of 141 overall) at the frozen 16 December 2026 snapshot; checklist counts are not
+validation metrics.
+
+A companion public report \citep{khalatyan2026progress} and an illustrated equation and plot
+atlas \citep{khalatyan2026equations} describe intermediate checkpoints of the same project.
+This manuscript consolidates their content---all formulas, algorithms and findings---together
+with the numerical campaigns executed up to 18 December 2026.
