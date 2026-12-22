@@ -95,3 +95,12 @@ evolved in their rest frame. The C02 criteria are unchanged: order at least 1.8
 on the finest three grids of 8³–64³, magnetic error at most 2% at 64³, budgets
 within 1e−10 and positive states. No family can pass before its 64³ run. Runs
 of a day or longer need the owner's approval first.
+
+**Amendment to C2, 22 December 2026, before any 32³ period had finished.** The
+matrix restarts from 8³ with a faster executable, so that one build can cover
+all sizes up to 64³. The first build finished all 24 periods at 8³ and 16³;
+they are kept as a cross-check, and its unfinished 32³ periods are stopped.
+The new build uses the correction `MeshScaledResidualOnePass`. It reads the
+projection matrix once per solver iteration and groups the sums of the
+transpose differently, so results may differ from the first build by rounding. The
+equations, solver, tolerance, time steps and criteria are unchanged.

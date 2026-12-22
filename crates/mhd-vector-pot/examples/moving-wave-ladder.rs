@@ -106,7 +106,7 @@ fn parse(args: &[String]) -> Result<Case> {
                 _ => return Err(usage()),
             },
             correction: if profile == "averages" {
-                InductionCorrection3::MeshScaledResidual
+                InductionCorrection3::MeshScaledResidualOnePass
             } else {
                 InductionCorrection3::Screened
             },

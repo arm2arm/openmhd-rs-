@@ -447,7 +447,8 @@ fn induction_rates(
                 InductionCorrection3::RefineResidual => {
                     "m2c-oblique-induction-compact-residual-donor-v1"
                 }
-                InductionCorrection3::MeshScaledResidual => {
+                InductionCorrection3::MeshScaledResidual
+                | InductionCorrection3::MeshScaledResidualOnePass => {
                     return Err(
                         "donor comparison is not registered for the mesh-scaled screen".into(),
                     );
@@ -487,6 +488,9 @@ fn induction_rates(
                     }
                     InductionCorrection3::MeshScaledResidual => {
                         "m2c-oblique-induction-compact-cell-averages-mesh-scaled-residual-v1"
+                    }
+                    InductionCorrection3::MeshScaledResidualOnePass => {
+                        return Err("unregistered one-pass Alfvén rate profile".into());
                     }
                 },
                 FaceReconstruction3::BlendedCellAverages => {
@@ -1185,6 +1189,9 @@ fn calibrate_compact(
         InductionCorrection3::RefineResidual => "m2c-oblique-compact-residual-calibration-v1",
         InductionCorrection3::MeshScaledResidual => {
             "m2c-oblique-compact-mesh-scaled-residual-calibration-v1"
+        }
+        InductionCorrection3::MeshScaledResidualOnePass => {
+            return Err("unregistered one-pass calibration profile".into());
         }
     };
     writeln!(

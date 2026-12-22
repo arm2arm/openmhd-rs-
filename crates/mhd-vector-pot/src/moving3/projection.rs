@@ -5,6 +5,7 @@ use mhd_core::cross;
 mod columns;
 pub(super) use columns::ColumnExchange;
 mod distributed;
+mod one_pass;
 mod retained;
 pub(super) use retained::Retained;
 type Coefficients = Arc<[Vec<(usize, Vec3)>]>;
@@ -29,6 +30,7 @@ pub(super) struct ScreenedCurl {
     periodic: Option<PeriodicScreen>,
     method: InductionCorrection3,
     pub(super) require_true_residual: bool,
+    one_pass: one_pass::Cached,
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
@@ -65,6 +67,7 @@ impl ScreenedCurl {
             periodic: None,
             method,
             require_true_residual: false,
+            one_pass: Arc::clone(&self.one_pass),
         })
     }
 
@@ -91,7 +94,7 @@ impl ScreenedCurl {
         method: InductionCorrection3,
         mut volumes: impl Iterator<Item = f64>,
     ) -> bool {
-        method != InductionCorrection3::MeshScaledResidual
+        !method.mesh_scaled()
             || volumes
                 .next()
                 .is_some_and(|first| volumes.any(|v| (v / first - 1.).abs() > 64. * f64::EPSILON))
@@ -112,6 +115,9 @@ impl ScreenedCurl {
             ids.windows(2).any(|p| p[0] >= p[1]) || ids.last().is_some_and(|&i| i >= volumes.len())
         }) {
             return Err("invalid moving matrix owner order".into());
+        }
+        if indices.is_some() && method == InductionCorrection3::MeshScaledResidualOnePass {
+            return Err("the one-pass normal product needs the complete matrix".into());
         }
         // A uniform-volume metric can admit an FFT. Keep the complete
         // matrix for its unmodified spectral eligibility check.
@@ -200,6 +206,7 @@ impl ScreenedCurl {
                 periodic: None,
                 method,
                 require_true_residual: false,
+                one_pass: Arc::default(),
             });
         }
         let mut operator = Self::finish(volumes, cell_rows, method, mask.as_deref())?;
@@ -271,7 +278,7 @@ impl ScreenedCurl {
         {
             return Err("screened curl has a nonfinite or poorly scaled column".into());
         }
-        let screen_scales = if method == InductionCorrection3::MeshScaledResidual {
+        let screen_scales = if method.mesh_scaled() {
             let total: f64 = volumes.iter().sum();
             if !total.is_finite() || total <= 0. {
                 return Err("invalid box volume for mesh-scaled curl screen".into());
@@ -308,6 +315,7 @@ impl ScreenedCurl {
             periodic: None,
             method,
             require_true_residual: false,
+            one_pass: Arc::default(),
         })
     }
     pub(super) fn storage(&self) -> (bool, usize, usize) {
@@ -346,14 +354,17 @@ impl ScreenedCurl {
             self.dual_column(&weighted, j)
         })
     }
+    /// Add the screen to the column sums `y` of the normal product.
+    fn screened(&self, x: &[Vec3], i: usize, y: Vec3) -> Vec3 {
+        let scale = self.screen_scales.as_ref().map_or(1., |scales| scales[i]);
+        std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[i][k])
+    }
     fn normal_into(&self, x: &[Vec3], weighted: &mut [Vec3], output: &mut [Vec3]) {
         parallel::fill_indexed(weighted, CELL_GRAIN, |i| {
             self.curl_row(x, i).map(|b| self.volumes[i] * b)
         });
         parallel::fill_indexed(output, CELL_GRAIN, |i| {
-            let y = self.dual_column(weighted, i);
-            let scale = self.screen_scales.as_ref().map_or(1., |scales| scales[i]);
-            std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[i][k])
+            self.screened(x, i, self.dual_column(weighted, i))
         });
     }
 
@@ -382,6 +393,13 @@ impl Normal for ScreenedCurl {
     }
     fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()> {
         self.complete()?;
+        if self.method == InductionCorrection3::MeshScaledResidualOnePass {
+            let blocks = self
+                .one_pass
+                .get_or_init(|| one_pass::OnePass::new(&self.rows));
+            blocks.apply(x, &self.volumes, out, |i, y| self.screened(x, i, y));
+            return Ok(());
+        }
         self.normal_into(x, weighted, out);
         Ok(())
     }

@@ -237,6 +237,19 @@ pub enum InductionCorrection3 {
     RefineResidual,
     /// Scale the normal-matrix screen by the squared cell-to-box length ratio.
     MeshScaledResidual,
+    /// The same equations with one pass over the matrix in each iteration.
+    /// Sums are grouped differently, so results agree up to rounding. Serial
+    /// (one rank, any team) only.
+    MeshScaledResidualOnePass,
+}
+
+impl InductionCorrection3 {
+    pub fn mesh_scaled(self) -> bool {
+        matches!(
+            self,
+            Self::MeshScaledResidual | Self::MeshScaledResidualOnePass
+        )
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

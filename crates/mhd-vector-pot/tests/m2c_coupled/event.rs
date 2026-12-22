@@ -788,3 +788,65 @@ fn sampled_intervals_cross_contacts_without_disturbing_a_uniform_state() {
         assert!((p.density - 1.).abs() < 1e-10 && (p.pressure - 1.).abs() < 1e-10);
     }
 }
+
+#[test]
+fn one_pass_projection_agrees_with_two_passes_on_deforming_cells_and_restarts() {
+    use mhd_vector_pot::moving3::{CoupledMethods3, InductionCorrection3};
+    let mut s = sites();
+    for (i, g) in s.iter_mut().enumerate() {
+        for (k, x) in g.position.iter_mut().enumerate() {
+            *x += 0.015 * (((5 * i + 3 * k) % 7) as f64 - 3.) / 3.;
+        }
+    }
+    let wave = |x: f64| 0.05 * (std::f64::consts::TAU * x).sin();
+    let run = |correction, threads| {
+        moving_mesh::parallel::with_threads(threads, || {
+            let methods = CoupledMethods3 {
+                correction,
+                ..CoupledMethods3::default()
+            };
+            let start = PeriodicMhd3::from_conserved_integrals_with_methods(
+                domain(),
+                &s,
+                flow(&s),
+                model(),
+                methods,
+                |g, h| {
+                    let c = &g.cells()[h.index() as usize];
+                    let mut state = init(c)?;
+                    let x = c.generator.position;
+                    state.potential = [wave(x[1]), wave(x[2]), wave(x[0])].map(|a| a * c.volume);
+                    Ok(state)
+                },
+            )
+            .unwrap();
+            let clock = DyadicClock3::new(0., 1. / 64., 1.).unwrap();
+            let mut branch = start.sampled_coarse_branch(3, clock).unwrap();
+            let mut iterations = 0;
+            while let Some(step) = branch.advance().unwrap() {
+                iterations += step.report.corrector.solve.iterations;
+            }
+            (branch.finish().unwrap(), iterations)
+        })
+        .unwrap()
+    };
+    let (two, _) = run(InductionCorrection3::MeshScaledResidual, 1);
+    let (one, iterations) = run(InductionCorrection3::MeshScaledResidualOnePass, 1);
+    let (team, _) = run(InductionCorrection3::MeshScaledResidualOnePass, 4);
+    assert!(iterations > 0);
+    let peak = |f: &[[f64; 3]]| f.iter().flatten().fold(0_f64, |a, x| a.max(x.abs()));
+    for (a, b) in one.field().iter().zip(two.field()) {
+        for (x, y) in a.iter().zip(b) {
+            assert!((x - y).abs() <= 1e-9 * peak(two.field()), "{x} {y}");
+        }
+    }
+    let saved = one.checkpoint_bytes(b"one pass").unwrap();
+    assert_eq!(saved, team.checkpoint_bytes(b"one pass").unwrap());
+    let (restored, metadata) = PeriodicMhd3::from_checkpoint(&saved).unwrap();
+    assert_eq!(metadata, b"one pass");
+    assert_eq!(
+        restored.induction_correction(),
+        InductionCorrection3::MeshScaledResidualOnePass
+    );
+    assert_eq!(restored.checkpoint_bytes(b"one pass").unwrap(), saved);
+}
