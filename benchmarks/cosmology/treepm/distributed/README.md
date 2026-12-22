@@ -77,8 +77,7 @@ many threads per rank. The step fell from 7.41 to 4.27 s for 1×48 and from
 | 96×1, two nodes | 81.9 s | 1.8× | 636 MiB |
 
 At 96 ranks the busiest rank has 1.33 times the mean interaction cost, and
-an average rank waits for 31 s of the 82 s. Dense cells of up to 2048
-particles are too coarse to share evenly.
+an average rank waits for 31 s of the 82 s. The next section reduces this.
 
 ### Load balance at 256³
 
@@ -108,7 +107,7 @@ but build more trees. One step on the same 96 ranks:
 | 128 | 482,014 | 312,837 | 86.6 s |
 
 The limit stays at 2048. The cell size changes the trees, so the three final
-files differ within the opening error.
+files are not identical. Their difference was not measured.
 
 ## Cost on one process
 
