@@ -3395,3 +3395,7 @@ These answer three questions: merge PRs #371 and #373–#375, close F01 with its
 **17:59:00 · Claude Code (user, in this session, approximate UTC)**
 
 > yes, tick the M4 self-gravity item
+
+**18:01:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes, merge #377 once checks pass
