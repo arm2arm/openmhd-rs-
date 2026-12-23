@@ -3403,3 +3403,11 @@ These answer three questions: merge PRs #371 and #373–#375, close F01 with its
 **20:07:00 · Claude Code (user, in this session, approximate UTC)**
 
 > yes, merge #378 once checks pass
+
+**21:20:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the progress on the scaling tests?
+
+**22:35:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what are you doing
