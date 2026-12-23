@@ -13,6 +13,7 @@ from pathlib import Path
 
 NAME = re.compile(r"(strong|strong-standing)-(flow|control|half)-(\d+)\.(\d+)\.log")
 SIZES = (8, 16, 32)
+USED = ("LADDER", "STATE", "GAS", "FACES", "FLOW", "MACRO", "BUDGET", "MEAN")
 
 
 def read(paths):
@@ -23,7 +24,7 @@ def read(paths):
     for path in paths:
         for line in path.read_text().splitlines():
             word = line.split()
-            if not word:
+            if not word or word[0] not in USED:
                 continue
             value = [float(w) for w in word[2:]] if word[0] != "LADDER" else []
             if word[0] == "LADDER":
