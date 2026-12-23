@@ -1,0 +1,153 @@
+//! Results per index computed by all peers and stored by each of them.
+use super::{Peers, current, share, timed};
+use crate::map_indexed;
+use std::num::NonZeroUsize;
+use std::ops::Range;
+
+/// Consecutive entries packed together.
+const BLOCK: usize = 64;
+
+/// The entries of process `rank` out of `size`.
+pub fn range(rank: usize, size: usize, len: usize) -> Range<usize> {
+    len * rank / size..len * (rank + 1) / size
+}
+
+/// Reader of a packed entry.
+pub struct Words<'a>(&'a [f64]);
+
+impl<'a> Words<'a> {
+    pub fn take(&mut self, count: usize) -> Option<&'a [f64]> {
+        let (taken, rest) = self.0.split_at_checked(count)?;
+        self.0 = rest;
+        Some(taken)
+    }
+    pub fn float(&mut self) -> Option<f64> {
+        self.take(1).map(|v| v[0])
+    }
+    pub fn floats<const N: usize>(&mut self) -> Option<[f64; N]> {
+        self.take(N)?.try_into().ok()
+    }
+    /// A whole number written with [`Vec::push`] as binary64.
+    pub fn index(&mut self) -> Option<usize> {
+        self.float().map(|v| v as usize)
+    }
+}
+
+/// Give every process the entries of all. `own` holds those of [`range`], or
+/// `None` after an error. Returns `None` in every process if one had an error
+/// or a message is not complete. Call on the communicating thread.
+pub fn share_rows<T: Send + Sync>(
+    peers: &dyn Peers,
+    len: usize,
+    own: Option<Vec<T>>,
+    write: impl Fn(&T, &mut Vec<f64>) + Sync + Send,
+    read: impl Fn(&mut Words<'_>) -> Option<T> + Sync + Send,
+) -> Option<Vec<T>> {
+    let (rank, size) = (peers.rank(), peers.size());
+    let grain = NonZeroUsize::MIN;
+    // Block lengths, then blocks. A message without lengths marks an error.
+    let message = own.as_ref().map_or_else(Vec::new, |own| {
+        let blocks = map_indexed(own.len().div_ceil(BLOCK), grain, |b| {
+            let mut words = Vec::new();
+            let end = own.len().min((b + 1) * BLOCK);
+            own[b * BLOCK..end]
+                .iter()
+                .for_each(|x| write(x, &mut words));
+            words
+        });
+        let mut message = Vec::with_capacity(blocks.iter().map(|b| b.len() + 1).sum::<usize>() + 1);
+        message.push(blocks.len() as f64);
+        message.extend(blocks.iter().map(|b| b.len() as f64));
+        blocks.iter().for_each(|b| message.extend_from_slice(b));
+        message
+    });
+    let messages = timed(Some(peers), "row messages", || share(peers, message)).ok()?;
+    if messages.iter().any(Vec::is_empty) {
+        return None;
+    }
+    let mut own = own;
+    let mut all = Vec::with_capacity(len);
+    for (r, message) in messages.iter().enumerate() {
+        if r == rank {
+            all.append(own.as_mut()?);
+            continue;
+        }
+        let mut words = Words(message);
+        let count = words.index()?;
+        let entries = range(r, size, len).len();
+        if count != entries.div_ceil(BLOCK) {
+            return None;
+        }
+        let lengths = words.take(count)?;
+        let blocks: Option<Vec<_>> = lengths.iter().map(|&n| words.take(n as usize)).collect();
+        let blocks = blocks?;
+        let decoded = map_indexed(count, grain, |b| -> Option<Vec<T>> {
+            let mut words = Words(blocks[b]);
+            let entries = entries.min((b + 1) * BLOCK) - b * BLOCK;
+            let found = (0..entries)
+                .map(|_| read(&mut words))
+                .collect::<Option<_>>()?;
+            words.0.is_empty().then_some(found)
+        });
+        for block in decoded {
+            all.append(&mut block?);
+        }
+    }
+    Some(all)
+}
+
+/// Compute `len` entries, shared by the current peers if there are any. The
+/// result and the first error are those of one process. Call on the
+/// communicating thread of every peer.
+pub fn try_map_shared<T: Send + Sync, E: Send>(
+    len: usize,
+    work: impl Fn(usize) -> Result<T, E> + Sync + Send,
+    write: impl Fn(&T, &mut Vec<f64>) + Sync + Send,
+    read: impl Fn(&mut Words<'_>) -> Option<T> + Sync + Send,
+) -> Result<Vec<T>, E> {
+    let compute = |range: Range<usize>| -> Result<Vec<T>, E> {
+        map_indexed(range.len(), NonZeroUsize::MIN, |k| work(range.start + k))
+            .into_iter()
+            .collect()
+    };
+    if let Some(peers) = current().filter(|p| p.size() > 1) {
+        let own = compute(range(peers.rank(), peers.size(), len)).ok();
+        if let Some(all) = share_rows(&*peers, len, own, write, read) {
+            return Ok(all);
+        }
+    }
+    compute(0..len)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::local;
+    use super::*;
+
+    #[test]
+    fn peers_share_entries_and_errors() {
+        let write = |x: &Vec<f64>, out: &mut Vec<f64>| {
+            out.push(x.len() as f64);
+            out.extend(x);
+        };
+        let read = |words: &mut Words<'_>| {
+            let n = words.index()?;
+            words.take(n).map(<[f64]>::to_vec)
+        };
+        let entry = |i: usize| vec![1. / (1. + i as f64); i % 5];
+        for len in [0, 1, 200, 1000] {
+            let expected: Vec<_> = (0..len).map(entry).collect();
+            for size in [1, 2, 3] {
+                for found in local::run(size, |_| {
+                    let good = try_map_shared(len, |i| Ok::<_, usize>(entry(i)), write, read);
+                    // The second half of the entries fails.
+                    let check = |i| if 2 * i < len { Ok(entry(i)) } else { Err(i) };
+                    (good, try_map_shared(len, check, write, read))
+                }) {
+                    assert_eq!(found.0.as_ref(), Ok(&expected));
+                    assert_eq!(found.1.err(), (len > 1).then(|| len.div_ceil(2)));
+                }
+            }
+        }
+    }
+}

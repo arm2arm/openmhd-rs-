@@ -1,6 +1,8 @@
 //! S10–S12. Cache the shared-face curl rows for both actions in each normal solve.
 use super::*;
+use crate::operators3::{read_row, write_row};
 use mhd_core::cross;
+use std::ops::Range;
 
 mod columns;
 pub(super) use columns::ColumnExchange;
@@ -144,56 +146,71 @@ impl ScreenedCurl {
                     .map(|k| op.routing_owners(k).any(|i| selected[i]))
                     .collect::<Vec<_>>()
             });
-        let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
-        // Evaluate each shared-face row once. Accumulate its two oriented
-        // contributions in face order, including across batch boundaries.
-        parallel::accumulate_ordered(
-            &mut cell_rows,
-            op.moment_count(),
-            FACE_BATCH,
-            |slot| -> Result<_> {
-                let j = op.moment_face(slot);
-                let f = mesh.endpoints_at(j);
-                let right = f.right.ok_or("periodic face without neighbour")?;
-                if f.left == right {
-                    return Ok(None);
-                }
-                if let (Some(keep), Some(touches)) = (&mask, &relevant) {
-                    if !keep[f.left] && !keep[right] {
-                        if !touches[f.left] && !touches[right] {
-                            return Ok(None);
+        // Rows of the cells in `own`. The others stay empty.
+        let assemble = |own: Range<usize>| -> Result<Vec<BTreeMap<usize, Vec3>>> {
+            let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
+            // Evaluate each shared-face row once. Accumulate its two oriented
+            // contributions in face order, including across batch boundaries.
+            parallel::accumulate_ordered(
+                &mut cell_rows,
+                op.moment_count(),
+                FACE_BATCH,
+                |slot| -> Result<_> {
+                    let j = op.moment_face(slot);
+                    let f = mesh.endpoints_at(j);
+                    let right = f.right.ok_or("periodic face without neighbour")?;
+                    if f.left == right || !(own.contains(&f.left) || own.contains(&right)) {
+                        return Ok(None);
+                    }
+                    if let (Some(keep), Some(touches)) = (&mask, &relevant) {
+                        if !keep[f.left] && !keep[right] {
+                            if !touches[f.left] && !touches[right] {
+                                return Ok(None);
+                            }
+                            return Ok(Some((right, op.weights_for(j, Some(keep))?)));
                         }
-                        return Ok(Some((right, op.weights_for(j, Some(keep))?)));
                     }
-                }
-                Ok(Some((right, op.face_weights(j)?)))
-            },
-            |slot, computed| {
-                let left = mesh.endpoints_at(op.moment_face(slot)).left;
-                let right = computed.as_ref().map(|(right, _)| *right);
-                [right.and(Some(left)), right]
-            },
-            |slot, computed, i, row| -> Result<()> {
-                let Some((_, weights)) = computed else {
-                    return Ok(());
-                };
-                let f = &mesh.face_at(op.moment_face(slot));
-                let oriented_area = if i == f.left { f.area } else { -f.area };
-                for (&source, &weight) in weights {
-                    if mask
-                        .as_ref()
-                        .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
-                    {
-                        continue;
+                    Ok(Some((right, op.face_weights(j)?)))
+                },
+                |slot, computed| {
+                    let left = mesh.endpoints_at(op.moment_face(slot)).left;
+                    let right = computed.as_ref().map(|(right, _)| *right);
+                    [right.and(Some(left)), right].map(|i| i.filter(|i| own.contains(i)))
+                },
+                |slot, computed, i, row| -> Result<()> {
+                    let Some((_, weights)) = computed else {
+                        return Ok(());
+                    };
+                    let f = &mesh.face_at(op.moment_face(slot));
+                    let oriented_area = if i == f.left { f.area } else { -f.area };
+                    for (&source, &weight) in weights {
+                        if mask
+                            .as_ref()
+                            .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
+                        {
+                            continue;
+                        }
+                        let g = row.entry(source).or_default();
+                        for (x, n) in g.iter_mut().zip(f.normal) {
+                            *x += oriented_area * n * weight;
+                        }
                     }
-                    let g = row.entry(source).or_default();
-                    for (x, n) in g.iter_mut().zip(f.normal) {
-                        *x += oriented_area * n * weight;
-                    }
-                }
-                Ok(())
-            },
-        )?;
+                    Ok(())
+                },
+            )?;
+            Ok(cell_rows)
+        };
+        let peers = parallel::peers::current().filter(|p| p.size() > 1 && indices.is_none());
+        let shared = peers.and_then(|peers| {
+            let own = parallel::peers::range(peers.rank(), peers.size(), volumes.len());
+            let mine = assemble(own.clone()).map(|mut rows| rows.drain(own).collect());
+            let (write, read) = (write_row, read_row);
+            parallel::peers::share_rows(&*peers, volumes.len(), mine.ok(), write, read)
+        });
+        let cell_rows = match shared {
+            Some(rows) => rows,
+            None => assemble(0..volumes.len())?,
+        };
         if op.owner_columns() {
             return Ok(Self {
                 restricted: Some(
@@ -836,6 +853,49 @@ mod tests {
 
     fn shuffled_operator(n: usize) -> SharedFaceCurl3 {
         SharedFaceCurl3::from_validated(shuffled_geometry(n).geometry()).unwrap()
+    }
+
+    #[test]
+    fn peers_build_the_moving_curl_and_matrix_of_one_process() {
+        let (n, cells) = (5, 125);
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..cells)
+            .map(|i| Generator3 {
+                id: SampleKey3::from_words(7, i as u64, Image3::ZERO).owner,
+                position: std::array::from_fn(|k| {
+                    let shift = ((37 * i + 11 * k) % 64) as f64 / 320.;
+                    ([i / 25, i / 5 % 5, i % 5][k] as f64 + 0.3 + shift) / n as f64
+                }),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let support = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+        let wave = |x: Vec3| [x[1], x[2], x[0]].map(|v| 0.1 * (std::f64::consts::TAU * v).sin());
+        let velocity: BTreeMap<_, _> = sites.iter().map(|s| (s.id, wave(s.position))).collect();
+        let a: Vec<_> = sites.iter().map(|s| wave(s.position)).collect();
+        let build = || {
+            let radius = MagneticReconstruction3::Topological;
+            let (stage, _) = MagneticStage::build(&support, &velocity, radius, None, None).unwrap();
+            let screen = stage
+                .screen(InductionCorrection3::MeshScaledResidualLattice)
+                .unwrap();
+            let fits: Vec<_> = (0..cells)
+                .map(|i| stage.samples().fit(i).unwrap())
+                .collect();
+            let rate = stage.rate(&support, &velocity, &a).unwrap();
+            // Debug output of binary64 names every value uniquely.
+            format!("{fits:?} {:?} {:?} {rate:?}", screen.rows, screen.transpose)
+        };
+        let alone = build();
+        for size in [2, 3] {
+            for found in parallel::peers::local::run(size, |_| build()) {
+                assert!(found == alone);
+            }
+        }
     }
 
     #[test]

@@ -90,6 +90,9 @@ pub fn current() -> Option<Arc<dyn Peers>> {
     CURRENT.with(|slot| slot.borrow().clone())
 }
 
+mod rows;
+pub use rows::{Words, range, share_rows, try_map_shared};
+
 /// Peers inside one process, one thread each, for tests.
 pub mod local {
     use super::*;

@@ -13,6 +13,7 @@ use super::{Image3, Tensor3, Vec3};
 pub use average::{CellAverageFit3, CellAveragePolynomial3};
 use bounds::Bound as B;
 use galaxy_types::CellId;
+use mhd_parallel::peers::Words;
 use qr::{Qr, length};
 use std::collections::BTreeMap;
 
@@ -53,6 +54,30 @@ impl std::fmt::Display for FitError3 {
     }
 }
 impl std::error::Error for FitError3 {}
+
+impl FitError3 {
+    const ALL: [Self; 13] = [
+        Self::InvalidVolume,
+        Self::InvalidSample,
+        Self::DuplicateSample,
+        Self::InsufficientSamples,
+        Self::RankDeficient,
+        Self::IllConditioned,
+        Self::PeriodicFitDecisionUnresolved,
+        Self::NonFinite,
+        Self::ImageOverflow,
+        Self::MissingNeighbour,
+        Self::UnsupportedBoundary,
+        Self::MotionMismatch,
+        Self::SampleLimit,
+    ];
+    pub(super) fn code(self) -> u8 {
+        self as u8
+    }
+    pub(super) fn from_code(code: u8) -> Option<Self> {
+        Self::ALL.get(usize::from(code)).copied()
+    }
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct SampleKey3 {
@@ -293,6 +318,105 @@ impl PointFit3 {
         })
     }
 
+    /// All values as words for [`Self::read`]. The identities of the sampled
+    /// cells are left out.
+    pub(super) fn write(&self, out: &mut Vec<f64>) {
+        out.push(match self.order {
+            FitOrder3::Linear => 1.,
+            FitOrder3::Quadratic => 2.,
+            FitOrder3::Cubic => 3.,
+        });
+        let some = |out: &mut Vec<f64>, value: Option<f64>| {
+            out.extend([f64::from(u8::from(value.is_some())), value.unwrap_or(0.)]);
+        };
+        let list = |out: &mut Vec<f64>, values: &[f64]| {
+            out.push(values.len() as f64);
+            out.extend(values);
+        };
+        some(out, self.metric_radius_factor);
+        let areas = self.samples.iter().any(|s| s.face_area.is_some());
+        out.push(f64::from(u8::from(areas)));
+        for sample in &self.samples {
+            out.extend(sample.key.image.0.map(|v| v as f64));
+            out.extend(sample.displacement);
+            if areas {
+                some(out, sample.face_area);
+            }
+        }
+        list(out, &self.weights);
+        for table in [&self.triangular, &self.map] {
+            out.push(table.len() as f64);
+            table.iter().for_each(|row| list(out, row));
+        }
+        let q = &self.quality;
+        out.extend([q.samples as f64, q.rank as f64, q.h]);
+        let permutation: Vec<_> = q.permutation.iter().map(|&i| i as f64).collect();
+        for values in [
+            &q.scales,
+            &permutation,
+            &q.positive_diagonal,
+            &q.coefficient_l1,
+        ] {
+            list(out, values);
+        }
+        out.extend([q.kappa1_r, q.inverse_r_norm1]);
+        out.extend(q.kappa1_bounds);
+        out.extend(q.pivot_ratio_bounds);
+    }
+
+    pub(super) fn read(words: &mut Words<'_>, owners: &[CellId]) -> Option<Self> {
+        fn some(words: &mut Words<'_>) -> Option<Option<f64>> {
+            let [present, value] = words.floats()?;
+            Some((present != 0.).then_some(value))
+        }
+        fn list(words: &mut Words<'_>) -> Option<Vec<f64>> {
+            let count = words.index()?;
+            words.take(count).map(<[f64]>::to_vec)
+        }
+        fn table(words: &mut Words<'_>) -> Option<Vec<Vec<f64>>> {
+            (0..words.index()?).map(|_| list(words)).collect()
+        }
+        let order = match words.index()? {
+            1 => FitOrder3::Linear,
+            2 => FitOrder3::Quadratic,
+            3 => FitOrder3::Cubic,
+            _ => return None,
+        };
+        let metric_radius_factor = some(words)?;
+        let areas = words.index()? != 0;
+        let samples = owners.iter().map(|&owner| {
+            Some(StencilSample3 {
+                key: SampleKey3 {
+                    owner,
+                    image: Image3(words.floats()?.map(|v: f64| v as i64)),
+                },
+                displacement: words.floats()?,
+                face_area: if areas { some(words)? } else { None },
+            })
+        });
+        Some(Self {
+            order,
+            samples: samples.collect::<Option<_>>()?,
+            weights: list(words)?,
+            triangular: table(words)?,
+            map: table(words)?,
+            quality: FitQuality3 {
+                samples: words.index()?,
+                rank: words.index()?,
+                h: words.float()?,
+                scales: list(words)?,
+                permutation: list(words)?.into_iter().map(|i| i as usize).collect(),
+                positive_diagonal: list(words)?,
+                coefficient_l1: list(words)?,
+                kappa1_r: words.float()?,
+                inverse_r_norm1: words.float()?,
+                kappa1_bounds: words.floats()?,
+                pivot_ratio_bounds: words.floats()?,
+            },
+            metric_radius_factor,
+        })
+    }
+
     pub fn samples(&self) -> &[StencilSample3] {
         &self.samples
     }
@@ -377,6 +501,19 @@ impl SampleKey3 {
         Self {
             owner: CellId::new(galaxy_types::EntityId::new(namespace, counter)),
             image,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn error_codes_name_their_error() {
+        for (code, &error) in FitError3::ALL.iter().enumerate() {
+            assert_eq!(usize::from(error.code()), code);
+            assert_eq!(FitError3::from_code(code as u8), Some(error));
         }
     }
 }

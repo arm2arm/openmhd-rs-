@@ -1,5 +1,6 @@
 //! Fixed-sample derivative of the shared-face cell-average curl (F5–F9).
 use super::{SharedFaceCurl3, cross, sub};
+use moving_mesh::parallel::peers::{self, Words, noted};
 use moving_mesh::three_d::{
     CartesianDeparture3, DepartureSide3, GeometryEpoch3, PrescribedPolygonRates3,
     SupportedGeometry3, Tensor3, ValidatedGeometry3, Vec3, fit::FitError3,
@@ -48,6 +49,24 @@ fn centered_moment_rates(raw: &[Vec3; 10], c: Vec3) -> [Vec3; 10] {
         second(0, 2, 6, 1.),
         second(1, 2, 8, 1.),
     ]
+}
+
+/// A matrix row as words: its length, then source and weights.
+pub(crate) fn write_row(row: &BTreeMap<usize, Vec3>, out: &mut Vec<f64>) {
+    out.push(row.len() as f64);
+    for (&source, &[x, y, z]) in row {
+        out.extend([source as f64, x, y, z]);
+    }
+}
+
+pub(crate) fn read_row(words: &mut Words<'_>) -> Option<BTreeMap<usize, Vec3>> {
+    let count = words.index()?;
+    let entries = words.take(4 * count)?.chunks_exact(4);
+    Some(
+        entries
+            .map(|e| (e[0] as usize, [e[1], e[2], e[3]]))
+            .collect(),
+    )
 }
 
 fn slot(targets: Option<&[usize]>, i: usize) -> Option<usize> {
@@ -235,11 +254,42 @@ impl MovingSharedFaceCurl3 {
         Ok(map)
     }
 
+    /// The rows of all cells. Peers assemble them jointly.
     fn assemble_with<F: Into<Arc<SharedFaceCurl3>>>(
         s: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
         departure_side: Option<DepartureSide3>,
         field_at: impl FnOnce(&ValidatedGeometry3) -> Result<F, FitError3>,
+        targets: Option<&[usize]>,
+    ) -> Result<Self, FitError3> {
+        let field: Arc<SharedFaceCurl3> =
+            noted("quadratic fits", || field_at(s.geometry()))?.into();
+        let assemble = |targets: Option<&[usize]>| {
+            Self::assemble_rows(s, motion, departure_side, Arc::clone(&field), targets)
+        };
+        let peers = peers::current().filter(|p| {
+            p.size() > 1 && targets.is_none() && field.targets().is_none() && !field.owner_slopes()
+        });
+        if let Some(peers) = peers {
+            let count = field.mesh().cell_count();
+            let own: Vec<_> = peers::range(peers.rank(), peers.size(), count).collect();
+            let mut mine = assemble(Some(&own)).ok();
+            let rows = mine.as_mut().map(|op| std::mem::take(&mut op.rows));
+            let all = peers::share_rows(&*peers, count, rows, write_row, read_row);
+            if let (Some(mut op), Some(rows)) = (mine, all) {
+                op.rows = rows;
+                op.targets = None;
+                return Ok(op);
+            }
+        }
+        assemble(targets)
+    }
+
+    fn assemble_rows(
+        s: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        departure_side: Option<DepartureSide3>,
+        field: Arc<SharedFaceCurl3>,
         targets: Option<&[usize]>,
     ) -> Result<Self, FitError3> {
         let g = s.geometry();
@@ -253,7 +303,6 @@ impl MovingSharedFaceCurl3 {
         }) {
             return Err(FitError3::InvalidSample);
         }
-        let field: Arc<SharedFaceCurl3> = field_at(g)?.into();
         let mesh = field.mesh();
         let count = mesh.cell_count();
         let cell = |i: usize| {
@@ -275,15 +324,29 @@ impl MovingSharedFaceCurl3 {
         let velocities = if local {
             Vec::new()
         } else {
-            (0..count)
-                .map(|i| {
-                    if (rates.is_restricted() && !field.donor(i)) || field.local_fit(i).is_none() {
-                        Ok(Vec::new())
-                    } else {
-                        relative(i)
+            // Both cells of a face enter its rate.
+            let mut needed = vec![targets.is_none(); count];
+            if targets.is_some() {
+                for ends in mesh.face_endpoints() {
+                    let right = ends.right.ok_or(FitError3::UnsupportedBoundary)?;
+                    let pair = [ends.left, right];
+                    if pair.iter().any(|&i| slot(targets, i).is_some()) {
+                        pair.map(|i| needed[i] = true);
                     }
-                })
-                .collect::<Result<Vec<_>, _>>()?
+                }
+            }
+            moving_mesh::parallel::map(count, |i| {
+                if !needed[i]
+                    || (rates.is_restricted() && !field.donor(i))
+                    || field.local_fit(i).is_none()
+                {
+                    Ok(Vec::new())
+                } else {
+                    relative(i)
+                }
+            })
+            .into_iter()
+            .collect::<Result<Vec<_>, _>>()?
         };
         // A sample's displacement, velocity, polynomial and weight rates
         // are independent of the evaluation face. Bound their lifetime to

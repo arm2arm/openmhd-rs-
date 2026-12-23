@@ -3,6 +3,7 @@
 use super::fit::{FitError3, FitOrder3, PointFit3, SampleKey3, StencilSample3};
 use super::{Boundary3, Domain3, Image3, SupportedGeometry3, ValidatedGeometry3, Vec3};
 pub use galaxy_types::CellId;
+use mhd_parallel::peers::Words;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, OnceLock};
 mod surfaces;
@@ -79,6 +80,39 @@ pub struct MeshFit3 {
     pub owners: Vec<usize>,
     pub rings: u8,
     pub rejected_supports: Vec<(u8, FitError3)>,
+}
+impl MeshFit3 {
+    /// All values as words for [`Self::read`], without the cell identities.
+    pub fn write(&self, out: &mut Vec<f64>) {
+        out.push(self.owners.len() as f64);
+        out.extend(self.owners.iter().map(|&i| i as f64));
+        out.push(f64::from(self.rings));
+        out.push(self.rejected_supports.len() as f64);
+        for &(ring, error) in &self.rejected_supports {
+            out.extend([f64::from(ring), f64::from(error.code())]);
+        }
+        self.fit.write(out);
+    }
+
+    /// The fit from its words. `id` is the identity of a cell of the mesh.
+    pub fn read(words: &mut Words<'_>, id: impl Fn(usize) -> Option<CellId>) -> Option<Self> {
+        let count = words.index()?;
+        let owners: Vec<_> = words.take(count)?.iter().map(|&i| i as usize).collect();
+        let rings = words.index()? as u8;
+        let rejected = words.index()?;
+        let rejected = (0..rejected).map(|_| {
+            let ring = words.index()? as u8;
+            Some((ring, FitError3::from_code(words.index()? as u8)?))
+        });
+        let rejected_supports = rejected.collect::<Option<_>>()?;
+        let ids = owners.iter().map(|&i| id(i)).collect::<Option<Vec<_>>>()?;
+        Some(Self {
+            fit: PointFit3::read(words, &ids)?,
+            owners,
+            rings,
+            rejected_supports,
+        })
+    }
 }
 fn image_sum(a: Image3, b: Image3) -> Result<Image3, FitError3> {
     let mut v = [0; 3];

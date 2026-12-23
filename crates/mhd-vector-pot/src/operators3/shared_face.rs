@@ -196,17 +196,16 @@ impl SharedFaceCurl3 {
         let support = metric_radius
             .map(|radius| MetricSupport3::with_radius(&mesh, radius))
             .transpose()?;
-        let fits =
-            parallel::map_indexed(
-                mesh.cell_count(),
-                std::num::NonZeroUsize::MIN,
-                |i| match &support {
-                    Some(metric) => metric.fit(i),
-                    None => mesh.fit(i, FitOrder3::Quadratic),
-                },
-            )
-            .into_iter()
-            .collect::<Result<_, _>>()?;
+        let fits = parallel::peers::try_map_shared(
+            mesh.cell_count(),
+            |i| match &support {
+                Some(metric) => metric.fit(i),
+                None => mesh.fit(i, FitOrder3::Quadratic),
+            },
+            MeshFit3::write,
+            |words| MeshFit3::read(words, |i| mesh.get_cell(i).map(|c| c.id)),
+        )?
+        .into();
         Ok(Self {
             mesh,
             covariances,
