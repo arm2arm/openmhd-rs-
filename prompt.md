@@ -3399,3 +3399,7 @@ These answer three questions: merge PRs #371 and #373–#375, close F01 with its
 **18:01:00 · Claude Code (user, in this session, approximate UTC)**
 
 > yes, merge #377 once checks pass
+
+**20:07:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes, merge #378 once checks pass
