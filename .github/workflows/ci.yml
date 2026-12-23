@@ -258,8 +258,7 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/assembly/work/test_work.py -v
 
   replays:
-    # The versions of the original measurements. Some replays compare bits, and
-    # newer runner images no longer offer this Python.
+    # Newer images no longer offer the Python of the bitwise replays.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -270,7 +269,13 @@ jobs:
         with:
           python-version: '3.9'
       - run: python3 -m pip install numpy==1.26.4 scipy==1.11.3
-      - name: Replay committed evidence that needs NumPy and SciPy
+      - name: Replay the bitwise checks with their original versions
+        run: python3 -B benchmarks/replay_archives.py --bitwise
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.5.5 scipy==1.18.1
+      - name: Replay the other evidence that needs NumPy and SciPy
         run: python3 -B benchmarks/replay_archives.py
 
   lint:

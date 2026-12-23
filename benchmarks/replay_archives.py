@@ -5,7 +5,11 @@ Each entry runs a documented command of a results page without compiled
 programs or network access, in its own process. An entry with a file compares
 the printed output with it byte for byte.
 
-usage: replay_archives.py [--list] [NAME...]
+Without names it runs all but the BITWISE entries. Those compare single bits
+with the original measurement and pass only with its versions: Python 3.9.25,
+NumPy 1.26.4 and SciPy 1.11.3 on x86-64. The others need Python 3.10 or later.
+
+usage: replay_archives.py [--list | --bitwise | NAME...]
 """
 
 import os
@@ -67,6 +71,8 @@ CASES = {
     "contact-work": ("m4/topology-clocks/GRAVITY.md", (), [f"{M4}/topology-clocks/pm_work.py", f"{CONTACT}/traces.json.gz"], None),
 }
 
+BITWISE = ("witness", "nonlinear", "screened", "prediction", "axial")
+
 # Some replays start workers and rely on fork, which newer Pythons no longer
 # choose. Everything else runs as with `python3 SCRIPT`.
 START = """
@@ -96,14 +102,17 @@ def main(names):
         for name, (page, _, command, _) in CASES.items():
             print(f"{name:24} {page:44} {' '.join(command)}")
         return 0
+    if names == ["--bitwise"]:
+        names = BITWISE
+    names = names or [name for name in CASES if name not in BITWISE]
     failed = []
-    for name in names or CASES:
+    for name in names:
         start = time.monotonic()
         page, *case = CASES[name]
         wrong = replay(*case)
         failed += [name] if wrong else []
         print(f"{'FAIL' if wrong else 'pass'} {time.monotonic() - start:6.1f} s  {name}  ({page})", wrong or "", flush=True)
-    print(f"{len(names or CASES)} replays, {len(failed)} failed")
+    print(f"{len(names)} replays, {len(failed)} failed")
     return bool(failed)
 
 
