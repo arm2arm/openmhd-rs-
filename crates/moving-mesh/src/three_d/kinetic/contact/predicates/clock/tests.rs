@@ -471,12 +471,16 @@ fn coarse_schedule_keeps_every_contact_without_filling_long_lifetimes() {
         previous = added;
     }
     for base in [0, 2, 8] {
-        assert!(clock.coarse_branch(base, &[]).is_err());
+        assert!(clock.coarse_branch(base, &[1]).is_err());
         assert!(
             clock
                 .coarse_component_knots(base, tail, 24, witness)
                 .is_err()
         );
     }
+    // A uniform grid without events may be coarser.
+    assert_eq!(clock.coarse_branch(1, &[]).unwrap().len(), 3);
+    assert!(clock.coarse_branch(0, &[]).is_err());
+    assert!(clock.coarse_branch(8, &[]).is_err());
     assert!(clock.coarse_branch(3, &[0]).is_err());
 }

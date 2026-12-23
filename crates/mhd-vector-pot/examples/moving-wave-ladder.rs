@@ -4,13 +4,15 @@ use mhd_vector_pot::{
     benchmarks::oblique3::ObliqueWave3,
     moving3::{
         CoupledMethods3, FaceReconstruction3, InductionCorrection3, MagneticReconstruction3,
-        Model3, PeriodicMhd3, Result, StepReport3, event::CertifiedEventLimits3,
+        Model3, PeriodicMhd3, Result, StepReport3,
+        event::{CertifiedEventLimits3, FrozenEventBranch3},
+        midpoint::MeshMotionLaw3,
     },
     operators3::independent_divergence,
 };
 use moving_mesh::parallel::peers;
 use moving_mesh::three_d::{
-    Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, ValidatedGeometry3, Vec3,
+    Boundary3, Domain3, FaceKey3, Generator3, HalfSpaceOracle3, Image3, ValidatedGeometry3, Vec3,
     fit::{FitOrder3, SampleKey3},
     kinetic::{
         clock::DyadicClock3, contact::topology::FaceTopologyLimits3, sampled_periodic_cloud3,
@@ -20,7 +22,7 @@ use moving_mesh::three_d::{
     sweeps::SharedSweeps3,
 };
 use sha2::{Digest, Sha256};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::TAU;
 use std::io::Write;
 use std::time::Instant;
@@ -35,7 +37,6 @@ const DOMAIN: Domain3 = Domain3 {
     width: [1.; 3],
     boundary: Boundary3::Periodic,
 };
-const AMPLITUDE: f64 = 0.1;
 /// The registered velocity of the rigid C02 meshes.
 const RIGID_VELOCITY: Vec3 = [2., -1., 0.5];
 /// The candidate count bounds work, not accuracy. A macro interval spans many
@@ -58,6 +59,8 @@ struct Case {
     deforming: bool,
     /// Deform on uniform intervals without locating contacts.
     sampled: bool,
+    /// Take new site velocities from the computed flow in every macro interval.
+    flow: bool,
     /// Joint velocity of the fluid and the mesh relative to the original
     /// frame. Rigid motion is evolved in the rest frame of the mesh.
     boost: Vec3,
@@ -83,8 +86,9 @@ impl Case {
 }
 
 fn usage() -> Box<dyn std::error::Error + Send + Sync> {
-    "expected WAVE N regular|jitter fixed|rigid|deforming|sampled limited|averages|lattice MACROS LEVEL STOP THREADS \
-     CHECKPOINT [PARENT]"
+    "expected standing|travelling|strong|strong-standing N regular|jitter \
+     fixed|rigid|deforming|sampled|flow|flow-certified limited|averages|lattice \
+     MACROS LEVEL STOP THREADS CHECKPOINT [PARENT]"
         .into()
 }
 
@@ -108,6 +112,8 @@ fn parse(args: &[String]) -> Result<Case> {
         wave: match wave.as_str() {
             "standing" => ObliqueWave3::Standing,
             "travelling" => ObliqueWave3::Travelling,
+            "strong" => ObliqueWave3::Strong,
+            "strong-standing" => ObliqueWave3::StrongStanding,
             _ => return Err(usage()),
         },
         n: n.parse()?,
@@ -118,10 +124,11 @@ fn parse(args: &[String]) -> Result<Case> {
         },
         deforming: match motion.as_str() {
             "fixed" | "rigid" => false,
-            "deforming" | "sampled" => true,
+            "deforming" | "sampled" | "flow" | "flow-certified" => true,
             _ => return Err(usage()),
         },
-        sampled: motion == "sampled",
+        sampled: matches!(motion.as_str(), "sampled" | "flow"),
+        flow: motion.starts_with("flow"),
         boost: if motion == "rigid" {
             RIGID_VELOCITY.map(|w| -w)
         } else {
@@ -146,12 +153,15 @@ fn parse(args: &[String]) -> Result<Case> {
         level: level.parse()?,
         stop: stop.parse()?,
     };
+    // The registered cases use at least 3. The half step of a flow-following
+    // interval has to satisfy the CFL limit too, so its intervals are shorter.
+    let least = if case.flow && case.sampled { 1 } else { 3 };
     if !matches!(case.n, 8 | 16 | 32 | 64)
         || case.macros == 0
         || case.stop == 0
         || case.stop > case.macros
         || (case.boost != [0.; 3] && profile == "limited")
-        || !(3..=if case.sampled { 7 } else { 8 }).contains(&case.level)
+        || !(least..=if case.sampled { 7 } else { 8 }).contains(&case.level)
     {
         return Err(usage());
     }
@@ -206,7 +216,7 @@ fn sites(n: usize, jitter: bool) -> Vec<Generator3> {
 fn velocities(case: &Case, sites: &[Generator3]) -> BTreeMap<CellId, Vec3> {
     let speed = |g: &Generator3| {
         std::array::from_fn(|k| {
-            if case.deforming {
+            if case.deforming && !case.flow {
                 0.05 * cyclic_sine(g.position[(k + 1) % 3])
             } else {
                 0.
@@ -315,7 +325,7 @@ fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
         "STATE {index} {:.17e} {} {:.10e} {:.10e}",
         sim.time(),
         g.faces().len(),
-        l1 / volume / AMPLITUDE,
+        l1 / volume / case.wave.amplitude(),
         cross / power
     );
     for (a, b) in [
@@ -331,7 +341,68 @@ fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
         );
     }
     println!();
+    if case.flow || strong(case.wave) {
+        gas(sim, case, index)?;
+    }
     Ok(())
+}
+
+fn strong(wave: ObliqueWave3) -> bool {
+    matches!(wave, ObliqueWave3::Strong | ObliqueWave3::StrongStanding)
+}
+
+/// Volume-weighted L1 of the velocity over the wave amplitude, and of the
+/// density and pressure over their uniform exact values.
+fn gas(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
+    let g = sim.geometry();
+    let exact = moving_mesh::parallel::map(g.cells().len(), |i| {
+        let cell = g.cell_ref(i)?;
+        case.wave.sample_boosted(g, cell, sim.time(), case.boost)
+    })
+    .into_iter()
+    .collect::<Result<Vec<_>>>()?;
+    let (mut sums, mut volume) = ([0.; 3], 0.);
+    for ((cell, q), exact) in g.cells().iter().zip(sim.primitives()).zip(&exact) {
+        let v = cell.volume;
+        let [mass, x, y, z, _] = exact.state.conserved;
+        let speed = [x, y, z].map(|p| p / mass);
+        let square: f64 = (0..3).map(|k| (q.velocity[k] - speed[k]).powi(2)).sum();
+        sums[0] += v * square.sqrt() / case.wave.amplitude();
+        sums[1] += v * (q.density - mass / v).abs() / (mass / v);
+        sums[2] += v * (q.pressure - case.wave.pressure()).abs() / case.wave.pressure();
+        volume += v;
+    }
+    let [velocity, density, pressure] = sums.map(|s| s / volume);
+    println!("GAS {index} {velocity:.10e} {density:.10e} {pressure:.10e}");
+    Ok(())
+}
+
+/// Faces that appear or vanish between the stored stages of a run.
+struct Faces {
+    now: BTreeSet<FaceKey3>,
+    born: usize,
+    died: usize,
+}
+
+impl Faces {
+    fn keys(sim: &PeriodicMhd3) -> BTreeSet<FaceKey3> {
+        sim.geometry().faces().iter().map(|f| f.key).collect()
+    }
+
+    fn new(sim: &PeriodicMhd3) -> Self {
+        Self {
+            now: Self::keys(sim),
+            born: 0,
+            died: 0,
+        }
+    }
+
+    fn add(&mut self, branch: &FrozenEventBranch3<'_>) {
+        let next = Self::keys(branch.state());
+        self.born += next.difference(&self.now).count();
+        self.died += self.now.difference(&next).count();
+        self.now = next;
+    }
 }
 
 #[derive(Default)]
@@ -401,7 +472,7 @@ fn execute(
     if first == 0 {
         observe(&sim, case, 0)?;
     }
-    let period = ObliqueWave3::end_time();
+    let period = case.wave.period();
     let model = boosted_model(case)?;
     let before = totals(&sim);
     let mut trace = trace
@@ -419,6 +490,10 @@ fn execute(
         let mut witnesses = 0;
         if case.deforming {
             let macro_clock = DyadicClock3::new(sim.time(), end - sim.time(), 1.)?;
+            if case.flow {
+                sim = follow(&sim, case, macro_clock, index)?;
+            }
+            let mut faces = case.flow.then(|| Faces::new(&sim));
             let plan = if case.sampled {
                 None
             } else {
@@ -446,9 +521,15 @@ fn execute(
                     trace.close(opening, &branch, dt, &step.predictor)?;
                 }
                 checks.add(&step.report, &model)?;
+                if let Some(faces) = &mut faces {
+                    faces.add(&branch);
+                }
                 intervals += 1;
             }
             sim = branch.finish()?;
+            if let Some(faces) = faces {
+                println!("FACES {} {} {}", index + 1, faces.born, faces.died);
+            }
         } else {
             let steps = 1usize << case.level;
             let origin = sim.time();
@@ -504,6 +585,28 @@ fn execute(
     Ok(())
 }
 
+/// Give the sites the velocities that the flow at the middle of the interval
+/// prescribes. Print the longest site path of the interval in mean cell widths.
+fn follow(
+    sim: &PeriodicMhd3,
+    case: &Case,
+    clock: DyadicClock3,
+    index: usize,
+) -> Result<PeriodicMhd3> {
+    let law = MeshMotionLaw3::CentroidRegularized;
+    let (bound, middle) = sim.with_midpoint_velocity(clock, law)?;
+    if middle.max_gcl_residual > 1e-12 || middle.solve.true_residual > 1e-9 {
+        return Err("volume or solve check of the half step failed".into());
+    }
+    let fastest = middle.frozen_velocity.values().map(|w| {
+        let square: f64 = w.iter().map(|x| x * x).sum();
+        square.sqrt()
+    });
+    let path = fastest.fold(0., f64::max) * clock.stage(clock.ticks())?.elapsed_arg;
+    println!("FLOW {} {:.4}", index + 1, path * case.n as f64);
+    Ok(bound)
+}
+
 /// One macro interval without a record of its steps.
 fn advance(
     sim: &mut PeriodicMhd3,
@@ -514,6 +617,9 @@ fn advance(
 ) -> Result<()> {
     let model = boosted_model(case)?;
     let (origin, end) = (sim.time(), case.end(index, period));
+    if case.flow {
+        return Err("the gauge check has no flow-following mesh".into());
+    }
     if case.sampled {
         let clock = DyadicClock3::new(origin, end - origin, 1.)?;
         let mut branch = sim.sampled_coarse_branch(case.level, clock)?;
