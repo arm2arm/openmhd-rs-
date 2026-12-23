@@ -17,7 +17,7 @@ mod magnetic;
 pub mod midpoint;
 mod projection;
 mod remap;
-pub use remap::{CellAction3, CellEdit3};
+pub use remap::{CellAction3, CellEdit3, SeparatedEdits3};
 mod stage;
 mod time_reference;
 use crate::operators3::{SharedFaceCurl3, StencilKeys3};
@@ -724,9 +724,10 @@ impl Epoch {
     ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
         match HalfSpaceOracle3::try_supported_product(domain, sites)? {
             Some(product) => Ok(product),
-            // Use the occupied-bin cover at the largest nonseparable size
-            // served by the all-pairs oracle as well as above its limit.
-            None if sites.len() >= HalfSpaceOracle3::MAX_GENERATORS => {
+            // The occupied-bin cover also serves the counts between 7³ and 8³
+            // that remain when an 8³ mesh loses cells. The all-pairs oracle
+            // runs out of its budget there.
+            None if sites.len() > 343 => {
                 HalfSpaceOracle3::build_supported_indexed_periodic_with(domain, sites, peers)
             }
             None => HalfSpaceOracle3::build_supported_periodic(domain, sites),

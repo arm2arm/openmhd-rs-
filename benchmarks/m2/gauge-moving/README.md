@@ -33,6 +33,8 @@ residuals below 1.01e-11.
 Difference in B between the two starting gauges after one period, over 0.1.
 The last column is the remaining difference in A over the wave potential.
 
+<!-- replay: python3 table.py rows/gap.txt -->
+
 | Wave | Frame | 8³ | 16³ | 32³ | Order 8³–16³ | Order 16³–32³ | Verdict | A, 32³ |
 |---|---|---:|---:|---:|---:|---:|---|---:|
 | standing | rest | 0.1168% | 0.0489% | 0.0135% | 1.26 | 1.86 | pass | 0.66 |

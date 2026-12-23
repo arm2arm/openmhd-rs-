@@ -29,6 +29,15 @@ impl ValidatedGeometry3 {
         target: CellRef3,
         id: CellId,
     ) -> Result<Generator3, GeometryError3> {
+        let (site, displacement) = self.farthest_vertex(target, id)?;
+        advance::drift(self.domain(), site, displacement, 1.)
+    }
+
+    fn farthest_vertex(
+        &self,
+        target: CellRef3,
+        id: CellId,
+    ) -> Result<(Generator3, super::Vec3), GeometryError3> {
         if self.domain().boundary != Boundary3::Periodic {
             return Err(GeometryError3::InvalidDomain);
         }
@@ -51,7 +60,35 @@ impl ValidatedGeometry3 {
         let (_, displacement) =
             best.ok_or(GeometryError3::InvalidTopology("no refinement vertex"))?;
         site.id = id;
-        advance::drift(self.domain(), site, displacement, 1.)
+        Ok((site, displacement))
+    }
+
+    /// The same site rounded to a multiple of 2^-44 in the unit box. It then
+    /// has an exact lift in every image that a later motion can ask for, also
+    /// next to a seam.
+    pub fn rounded_refinement_site(
+        &self,
+        target: CellRef3,
+        id: CellId,
+    ) -> Result<Generator3, GeometryError3> {
+        const GRID: f64 = (1_u64 << 44) as f64;
+        let domain = self.domain();
+        if domain.anchor != [0.; 3] || domain.width != [1.; 3] {
+            return Err(GeometryError3::InvalidDomain);
+        }
+        let (mut site, displacement) = self.farthest_vertex(target, id)?;
+        for (k, d) in displacement.into_iter().enumerate() {
+            let x = ((site.position[k] + d) * GRID).round() / GRID;
+            let turns = x.floor();
+            if !x.is_finite() || turns.abs() > 1. {
+                return Err(GeometryError3::Unrepresentable("refinement site"));
+            }
+            site.position[k] = x - turns;
+            site.winding.0[k] = site.winding.0[k]
+                .checked_add(turns as i64)
+                .ok_or(GeometryError3::ImageOverflow)?;
+        }
+        Ok(site)
     }
 
     /// Call on the mesh containing the extra site, also for removal. Neither

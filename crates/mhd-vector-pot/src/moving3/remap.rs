@@ -3,6 +3,9 @@
 use super::*;
 use moving_mesh::three_d::fit::{FitOrder3, PointFit3, SampleKey3, StencilSample3};
 
+mod separated;
+pub use separated::SeparatedEdits3;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum CellAction3 {
     Keep,

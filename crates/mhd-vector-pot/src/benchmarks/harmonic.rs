@@ -56,6 +56,35 @@ pub fn tetra_harmonic(origin: f64, offsets: [f64; 4]) -> Result<[f64; 2]> {
     Ok([s * re + c * im, c * re - s * im])
 }
 
+/// As [`tetra_harmonic`] for any spread. The edge with the largest phase
+/// difference is halved until the series applies.
+fn wide_harmonic(origin: f64, offsets: [f64; 4]) -> Result<[f64; 2]> {
+    let (mut low, mut high) = (0, 0);
+    for k in 1..4 {
+        if offsets[k] < offsets[low] {
+            low = k;
+        }
+        if offsets[k] > offsets[high] {
+            high = k;
+        }
+    }
+    let spread = offsets[high] - offsets[low];
+    if !spread.is_finite() || spread <= 1.9 {
+        return tetra_harmonic(origin, offsets);
+    }
+    if spread > 1e3 {
+        return Err("too many wavelengths in one cell".into());
+    }
+    let middle = 0.5 * (offsets[low] + offsets[high]);
+    let half = |k: usize| {
+        let mut part = offsets;
+        part[k] = middle;
+        wide_harmonic(origin, part)
+    };
+    let (a, b) = (half(low)?, half(high)?);
+    Ok([0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1])])
+}
+
 /// Integrals of sin and cos of `turns + wave · x` over one cell, with x from
 /// its generator, and the volume they were summed on. Face offsets belong to
 /// the generator's local chart, also across periodic seams.
@@ -84,7 +113,7 @@ pub fn cell_harmonic(
                 return Err("invalid oriented volume in C02 cell".into());
             }
             if dv > 0. {
-                let [s, co] = tetra_harmonic(turns, [0., ka, kb, kc])?;
+                let [s, co] = wide_harmonic(turns, [0., ka, kb, kc])?;
                 sine += dv * s;
                 cosine += dv * co;
                 volume += dv;
@@ -117,5 +146,26 @@ mod tests {
             }
         }
         assert!(tetra_harmonic(f64::NAN, [0.; 4]).is_err());
+    }
+
+    #[test]
+    fn wide_tetrahedra_match_the_divided_differences() {
+        // For distinct phases x the mean of exp(ix) is 6/i³ times the sum of
+        // exp(ix_j) over the products of x_j - x_k.
+        for scale in [0.3, 1., 4., 9.] {
+            let turns = [0., 0.41, 0.77, 1.].map(|x| scale * x);
+            let x = turns.map(|t| TAU * t);
+            let mut sum = [0.; 2];
+            for j in 0..4 {
+                let product: f64 = (0..4).filter(|&k| k != j).map(|k| x[j] - x[k]).product();
+                sum[0] += x[j].cos() / product;
+                sum[1] += x[j].sin() / product;
+            }
+            // 6/i³ = 6i.
+            let [s, c] = wide_harmonic(0., turns).unwrap();
+            assert!((c + 6. * sum[1]).abs() < 1e-12, "{scale}");
+            assert!((s - 6. * sum[0]).abs() < 1e-12, "{scale}");
+        }
+        assert!(wide_harmonic(0., [0., 2e3, 0., 0.]).is_err());
     }
 }
