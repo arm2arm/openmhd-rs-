@@ -82,7 +82,7 @@ impl Case {
 }
 
 fn usage() -> Box<dyn std::error::Error + Send + Sync> {
-    "expected WAVE N regular|jitter fixed|rigid|deforming|sampled limited|averages MACROS LEVEL STOP THREADS \
+    "expected WAVE N regular|jitter fixed|rigid|deforming|sampled limited|averages|lattice MACROS LEVEL STOP THREADS \
      CHECKPOINT [PARENT]"
         .into()
 }
@@ -131,13 +131,13 @@ fn parse(args: &[String]) -> Result<Case> {
             magnetic: MagneticReconstruction3::PeriodicMetricCompact,
             face: match profile.as_str() {
                 "limited" => FaceReconstruction3::LimitedLinearResolvedLimiters,
-                "averages" => FaceReconstruction3::CompactCellAverages,
+                "averages" | "lattice" => FaceReconstruction3::CompactCellAverages,
                 _ => return Err(usage()),
             },
-            correction: if profile == "averages" {
-                InductionCorrection3::MeshScaledResidualOnePass
-            } else {
-                InductionCorrection3::Screened
+            correction: match profile.as_str() {
+                "averages" => InductionCorrection3::MeshScaledResidualOnePass,
+                "lattice" => InductionCorrection3::MeshScaledResidualLattice,
+                _ => InductionCorrection3::Screened,
             },
             ..CoupledMethods3::default()
         },
@@ -149,7 +149,7 @@ fn parse(args: &[String]) -> Result<Case> {
         || case.macros == 0
         || case.stop == 0
         || case.stop > case.macros
-        || (case.boost != [0.; 3] && profile != "averages")
+        || (case.boost != [0.; 3] && profile == "limited")
         || !(3..=if case.sampled { 7 } else { 8 }).contains(&case.level)
     {
         return Err(usage());

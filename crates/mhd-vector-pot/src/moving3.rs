@@ -241,13 +241,26 @@ pub enum InductionCorrection3 {
     /// Sums are grouped differently, so results agree up to rounding. Serial
     /// (one rank, any team) only.
     MeshScaledResidualOnePass,
+    /// One pass, with a Fourier preconditioner from the lattice average of the
+    /// operator. The iterates differ, so results agree to the solver tolerance.
+    MeshScaledResidualLattice,
 }
 
 impl InductionCorrection3 {
     pub fn mesh_scaled(self) -> bool {
         matches!(
             self,
-            Self::MeshScaledResidual | Self::MeshScaledResidualOnePass
+            Self::MeshScaledResidual
+                | Self::MeshScaledResidualOnePass
+                | Self::MeshScaledResidualLattice
+        )
+    }
+
+    /// Whether the normal product reads the matrix once per iteration.
+    pub(crate) fn one_pass(self) -> bool {
+        matches!(
+            self,
+            Self::MeshScaledResidualOnePass | Self::MeshScaledResidualLattice
         )
     }
 }

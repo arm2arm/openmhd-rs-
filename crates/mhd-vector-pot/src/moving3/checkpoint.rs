@@ -34,6 +34,7 @@ const PERIODIC_WIDE_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0017;
 const PERIODIC_COMPACT_METRIC_FORMAT: u64 = 0x4d32_4333_0000_0018;
 const SPLIT_COMPACT_METRIC_FORMAT: u64 = 0x4d32_4333_0000_0019;
 const MESH_SCALED_ONE_PASS_FORMAT: u64 = 0x4d32_4333_0000_001a;
+const MESH_SCALED_LATTICE_FORMAT: u64 = 0x4d32_4333_0000_001b;
 pub(super) const RECORD_BYTES: usize = 20 * 8;
 
 /// The small, common sections of an accepted native image. Metadata
@@ -285,6 +286,7 @@ impl PeriodicMhd3 {
             InductionCorrection3::RefineResidual => w.u64(REFINED_CORRECTION_FORMAT),
             InductionCorrection3::MeshScaledResidual => w.u64(MESH_SCALED_RESIDUAL_FORMAT),
             InductionCorrection3::MeshScaledResidualOnePass => w.u64(MESH_SCALED_ONE_PASS_FORMAT),
+            InductionCorrection3::MeshScaledResidualLattice => w.u64(MESH_SCALED_LATTICE_FORMAT),
         }
         w.bytes(
             &self
@@ -379,10 +381,10 @@ impl PeriodicMhd3 {
                 InductionTransport3::LowDissipationPoint => 1,
                 InductionTransport3::DirectionalUpwind => 2,
             });
-            if self.methods.correction == InductionCorrection3::MeshScaledResidual {
-                MESH_SCALED_RESIDUAL_FORMAT
-            } else {
-                MESH_SCALED_ONE_PASS_FORMAT
+            match self.methods.correction {
+                InductionCorrection3::MeshScaledResidual => MESH_SCALED_RESIDUAL_FORMAT,
+                InductionCorrection3::MeshScaledResidualLattice => MESH_SCALED_LATTICE_FORMAT,
+                _ => MESH_SCALED_ONE_PASS_FORMAT,
             }
         } else if self.methods.induction == InductionTransport3::DirectionalUpwind {
             w.u64(face_format.unwrap_or(FORMAT));
@@ -581,6 +583,10 @@ impl PeriodicMhd3 {
             (
                 MESH_SCALED_ONE_PASS_FORMAT,
                 InductionCorrection3::MeshScaledResidualOnePass,
+            ),
+            (
+                MESH_SCALED_LATTICE_FORMAT,
+                InductionCorrection3::MeshScaledResidualLattice,
             ),
         ]
         .into_iter()

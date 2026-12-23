@@ -5,6 +5,7 @@ use mhd_core::cross;
 mod columns;
 pub(super) use columns::ColumnExchange;
 mod distributed;
+mod lattice;
 mod one_pass;
 mod retained;
 pub(super) use retained::Retained;
@@ -31,6 +32,7 @@ pub(super) struct ScreenedCurl {
     method: InductionCorrection3,
     pub(super) require_true_residual: bool,
     one_pass: one_pass::Cached,
+    lattice: lattice::Cached,
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
@@ -68,6 +70,7 @@ impl ScreenedCurl {
             method,
             require_true_residual: false,
             one_pass: Arc::clone(&self.one_pass),
+            lattice: Arc::clone(&self.lattice),
         })
     }
 
@@ -116,7 +119,7 @@ impl ScreenedCurl {
         }) {
             return Err("invalid moving matrix owner order".into());
         }
-        if indices.is_some() && method == InductionCorrection3::MeshScaledResidualOnePass {
+        if indices.is_some() && method.one_pass() {
             return Err("the one-pass normal product needs the complete matrix".into());
         }
         // A uniform-volume metric can admit an FFT. Keep the complete
@@ -207,6 +210,7 @@ impl ScreenedCurl {
                 method,
                 require_true_residual: false,
                 one_pass: Arc::default(),
+                lattice: Arc::default(),
             });
         }
         let mut operator = Self::finish(volumes, cell_rows, method, mask.as_deref())?;
@@ -316,6 +320,7 @@ impl ScreenedCurl {
             method,
             require_true_residual: false,
             one_pass: Arc::default(),
+            lattice: Arc::default(),
         })
     }
     pub(super) fn storage(&self) -> (bool, usize, usize) {
@@ -379,6 +384,17 @@ impl ScreenedCurl {
         });
     }
 
+    /// The Fourier preconditioner of a complete operator, if its method asks
+    /// for one and the cells admit it.
+    fn lattice(&self) -> Option<&lattice::Lattice> {
+        if self.method != InductionCorrection3::MeshScaledResidualLattice {
+            return None;
+        }
+        self.lattice
+            .get_or_init(|| lattice::Lattice::new(self))
+            .as_ref()
+    }
+
     pub(super) fn uses_fourier(&self) -> bool {
         self.periodic.is_some()
     }
@@ -404,7 +420,7 @@ impl Normal for ScreenedCurl {
     }
     fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()> {
         self.complete()?;
-        if self.method == InductionCorrection3::MeshScaledResidualOnePass {
+        if self.method.one_pass() {
             let blocks = self
                 .one_pass
                 .get_or_init(|| one_pass::OnePass::new(&self.rows));
@@ -448,6 +464,9 @@ pub(super) trait Normal {
     }
     fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
         let (screen, owners) = (self.screen(), self.owners());
+        if let (None, Some(lattice)) = (owners, screen.lattice()) {
+            return lattice.apply(x, output);
+        }
         parallel::update_indexed(output, VECTOR_GRAIN, |k, slot| {
             let (i, r) = (owners.map_or(k, |list| list[k]), x[k]);
             let column = screen.diagonal[i];
