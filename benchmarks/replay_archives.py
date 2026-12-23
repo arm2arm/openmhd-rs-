@@ -85,10 +85,13 @@ runpy.run_path(sys.argv[0], run_name="__main__")
 """
 
 
-def replay(paths, command, expected):
+def replay(paths, command, expected, bitwise):
     """What went wrong, or None."""
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(str(ROOT / p) for p in paths))
     env.update({f"{name}_NUM_THREADS": "1" for name in ("OMP", "MKL", "OPENBLAS", "RAYON")})
+    if bitwise:
+        # This OpenBLAS falls back to other loops on processors it does not know.
+        env["OPENBLAS_CORETYPE"] = "SkylakeX"
     done = subprocess.run([sys.executable, "-B", "-c", START, *command], cwd=ROOT, env=env, capture_output=True)
     if done.returncode:
         lines = done.stderr.decode(errors="replace").strip().splitlines() or ["no message"]
@@ -118,7 +121,7 @@ def main(names):
     for name in [name for name in names if name not in skipped]:
         start = time.monotonic()
         page, *case = CASES[name]
-        wrong = replay(*case)
+        wrong = replay(*case, name in BITWISE)
         failed += [name] if wrong else []
         print(f"{'FAIL' if wrong else 'pass'} {time.monotonic() - start:6.1f} s  {name}  ({page})", wrong or "", flush=True)
     print(f"{len(names)} replays, {len(failed)} failed, {len(skipped)} skipped")
