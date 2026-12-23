@@ -31,5 +31,17 @@ The 128³ reference program reproduced the certified 64³ averages to 9.3e-16
 
 All four wave and mesh combinations pass on 16³–64³.
 
-These are static fields. They do not close C02, which needs the evolved 64³
-waves.
+## Evolved waves
+
+States of the C02 matrix after one full period, `rows/evolved.txt`.
+
+| Families | Meshes | Verdict |
+|---|---|---|
+| regular cells, fixed and rigid (4) | 16³, 32³, 64³ | passed |
+| regular cells deforming, all displaced cells (8) | 16³, 32³ | no verdict, all checks passed so far |
+
+The normalized paired error at 64³ is 0.008–0.019%, against a limit of 2%. The
+older strict rule fails for `face_limited` in three of the four families.
+
+At 32³ the largest single-cell value on displaced cells reaches 1.2e-2. The
+limit of 1e-2 applies at 64³.
