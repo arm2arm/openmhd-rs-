@@ -3391,3 +3391,7 @@ This answered the request to approve the 64³ C02 wave runs, about four nodes fo
 > 3) yes make scale tests on nnewl4
 
 These answer three questions: merge PRs #371 and #373–#375, close F01 with its four failed cases kept on record, and use 4–8 nodes for a short scaling test.
+
+**17:59:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes, tick the M4 self-gravity item
