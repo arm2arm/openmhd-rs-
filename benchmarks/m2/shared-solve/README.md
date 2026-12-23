@@ -3,12 +3,19 @@
 The 64³ wave runs spend most of their time in the linear solve that corrects the
 vector potential. That solve is limited by memory bandwidth, so more cores in
 one node barely help. Here every MPI rank keeps the complete state and the
-ranks split the two slowest parts:
+ranks split the slowest parts:
 
 - The solve. Each rank takes a range of lattice planes, and the Fourier
   preconditioner is transposed between ranks.
-- The clipping of the Voronoi cells. Each rank clips a share of the cells and
-  sends certificates. Every rank checks all of them.
+- The Voronoi cells. Each rank clips one contiguous range of cells and closes
+  the faces whose left cell is in its range. Ranks send the exact polygons of
+  faces between two ranges, so both sides are compared as before, and then the
+  finished faces.
+- The operators. Each rank computes the quadratic fits, the rows of the moving
+  curl and the rows of the curl matrix for its range and sends them.
+
+If a rank meets an error, every rank repeats that part alone and reports the
+error of a run without MPI.
 
 - Program: `apps/openmhd-mpi/examples/moving-wave-mpi.rs`, with the arguments
   of `moving-wave-ladder` and profile `lattice`.
@@ -43,7 +50,7 @@ files. After the first comparison showed this, check 1 was changed to:
 
 | Check | Result |
 |---|---|
-| 1. Equal states at 16³, fixed and deforming, on 1, 2, 4 and 8 ranks | All eight pass, with the solve alone (`34b36f62`) and with shared clipping (`e09e6b93`) |
+| 1. Equal states at 16³, fixed and deforming, on 1, 2, 4 and 8 ranks | All eight pass, with the solve alone (`34b36f62`), with shared clipping (`e09e6b93`), with shared faces and operators (`c84d9240`) and with merged sweeps (`dc73fd1a`) |
 | 2. Equal SHA-256 on all ranks after each interval | Passed in every run |
 | 3. Same errors at 64³ as the registered solver | Equal in all printed digits after one interval, fixed and deforming |
 
@@ -59,25 +66,35 @@ node. A full period has 128 intervals.
 | Shared solve, `34b36f62` | 1 × 2 × 23 | 19,200 | 525 s | |
 | Shared solve, `34b36f62` | 2 × 4 × 11 | 19,200 | 383 s | |
 | Shared solve and clipping, `e09e6b93` | 2 × 2 × 23 | 19,200 | 349 s | 1,054 s |
+| and shared faces and operators, `c84d9240` | 2 × 2 × 23 | 19,200 | | 832 s |
+| and merged sweeps, `dc73fd1a` | 2 × 2 × 23 | 19,200 | | 798 s |
 
 The columns give nodes, ranks per node and threads per rank. Each number is
 one run.
 
-Where the time goes in the last row, for rank 0 over the initial solve and one
-interval:
+Where the time goes for rank 0 over the initial solve and one interval, in
+seconds. The first two columns are `e09e6b93`. Its deforming column was measured
+again with more timers in `7fc44d88`, which took 1,052 s:
 
-| Part | Fixed | Deforming |
-|---|---:|---:|
-| Solve | 346 s | 356 s |
-| of it Fourier preconditioner, with transposes | 108 s | 110 s |
-| of it transposes | 54 s | 56 s |
-| of it halo exchange | 40 s | 33 s |
-| Cells | 28 s | 343 s |
-| of it shared clipping | 10 s | 132 s |
-| Curl and fit operators | 26 s | 264 s |
+| Part | Fixed | Deforming, before | Deforming, `dc73fd1a` |
+|---|---:|---:|---:|
+| Solve | 346 | 352 | 357 |
+| of it Fourier preconditioner, with transposes | 108 | 110 | 111 |
+| of it halo exchange | 40 | 33 | 37 |
+| Cells | 28 | 345 | 206 |
+| of it clipping | 10 | 132 | 159 |
+| of it joining cells and faces | | 178 | 13 |
+| of it messages | | 2 | 16 |
+| Operators | 26 | 261 | 181 |
+| of it fits and rows of the curl | | 167 | 100 |
+| of it curl matrix | | 61 | 50 |
+| Sweeps | | 98 | 61 |
+| Face ledger | | 37 | 24 |
 
-On deforming cells two thirds of the time is now work that every rank repeats:
-checking and joining the cells, and fitting the operators.
+The clipping time now includes closing the own faces. The rows and fits need
+44 s of messages, because every rank stores all of them. What each rank still
+repeats is the graph solve of the sweeps, the last steps of the curl matrix
+and the fits of the gas averages.
 
 ### Search boxes left empty by moving cells
 
