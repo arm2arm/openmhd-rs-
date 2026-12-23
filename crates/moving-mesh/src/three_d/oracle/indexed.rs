@@ -2,7 +2,7 @@
 //! Every point of a true owner cell lies within that radius of its generator.
 //! A bisector at distance greater than the radius cannot support even a vertex.
 use super::*;
-use mhd_parallel::peers::Peers;
+use mhd_parallel::peers::{Peers, timed};
 use std::num::NonZeroUsize;
 mod discovery;
 pub use discovery::{OwnedKineticIndex3, PeriodicSitePatch3};
@@ -631,7 +631,9 @@ impl HalfSpaceOracle3 {
         support: Option<&mut Vec<FaceSupport3>>,
         peers: Option<&dyn Peers>,
     ) -> Result<ValidatedGeometry3> {
-        let cloud = IndexedPeriodicFaces3::new(domain, sites)?;
+        let cloud = timed(peers, "cell search", || {
+            IndexedPeriodicFaces3::new(domain, sites)
+        })?;
         let work = cloud.clipping(support.is_some());
         let shared = peers
             .filter(|p| p.size() > 1)
@@ -642,20 +644,26 @@ impl HalfSpaceOracle3 {
         // Give each worker many independent owners before the ordered
         // assembly barrier. Clipping budgets vary substantially by owner.
         let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(64)).unwrap();
-        crate::parallel::visit_ordered(
-            cloud.sites.len(),
-            batch,
-            NonZeroUsize::MIN,
-            |owner| match &shared {
-                Some(clips) => clips.piece(&work, owner),
-                None => {
-                    let mut piece = OwnerAssembly::default();
-                    work.append_owner(owner, &mut piece).map(|()| piece)
-                }
-            },
-            |owner, piece| assembly.append(owner, piece?, &cloud.sites, &cloud.width, cloud.length),
-        )?;
-        assembly.finish(domain, cloud.length, support)
+        timed(peers, "cell joining", || {
+            crate::parallel::visit_ordered(
+                cloud.sites.len(),
+                batch,
+                NonZeroUsize::MIN,
+                |owner| match &shared {
+                    Some(clips) => clips.piece(&work, owner),
+                    None => {
+                        let mut piece = OwnerAssembly::default();
+                        work.append_owner(owner, &mut piece).map(|()| piece)
+                    }
+                },
+                |owner, piece| {
+                    assembly.append(owner, piece?, &cloud.sites, &cloud.width, cloud.length)
+                },
+            )
+        })?;
+        timed(peers, "cell faces", || {
+            assembly.finish(domain, cloud.length, support)
+        })
     }
 }
 

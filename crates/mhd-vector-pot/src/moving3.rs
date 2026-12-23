@@ -24,6 +24,7 @@ use crate::operators3::{SharedFaceCurl3, StencilKeys3};
 use magnetic::MagneticStage;
 use mhd_core::{Conservative, IdealGas, cross, dot};
 use moving_mesh::parallel;
+use moving_mesh::parallel::peers::{noted, timed};
 use moving_mesh::three_d::kinetic::contact::KineticPeriodicIndex3;
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
 use projection::{Normal, ScreenedCurl};
@@ -713,9 +714,8 @@ impl Epoch {
         // communicates.
         let peers = parallel::peers::current();
         let peers = peers.as_deref();
-        let support =
-            parallel::peers::timed(peers, "cells", || Self::support_with(domain, sites, peers))?;
-        parallel::peers::timed(peers, "operators", || {
+        let support = timed(peers, "cells", || Self::support_with(domain, sites, peers))?;
+        timed(peers, "operators", || {
             Self::from_support(support, velocity, methods, translation)
         })
     }
@@ -830,14 +830,16 @@ impl Epoch {
             endpoints = Some(traces);
             (MagneticStage::local(&support, velocity, ids, field)?, None)
         } else {
-            MagneticStage::build(&support, velocity, methods.magnetic, translation, targets)?
+            noted("curl fits", || {
+                MagneticStage::build(&support, velocity, methods.magnetic, translation, targets)
+            })?
         };
         let mut screen = if let Some(screen) = precomputed {
             screen
         } else if assembly.is_some() && magnetic.restricted_rows().is_some() {
             ScreenedCurl::assemble(magnetic.samples(), methods.correction, targets)?
         } else {
-            magnetic.screen(methods.correction)?
+            noted("curl matrix", || magnetic.screen(methods.correction))?
         };
         // A periodic spectral candidate retains the shared global solve.
         // Recreate both one-sided derivatives on the same validated support.
@@ -858,7 +860,7 @@ impl Epoch {
             };
             ids.zip(endpoints.as_deref())
         });
-        let fits = LinearFits::build(mesh, local)?;
+        let fits = noted("linear fits", || LinearFits::build(mesh, local))?;
         let uses_cell_averages =
             methods.face != FaceReconstruction3::LimitedLinear && !use_resolved_faces;
         let face_fits = uses_cell_averages
@@ -867,7 +869,9 @@ impl Epoch {
                     Some(ids) => Some(ids),
                     None => assembly.map(|cut| cut.endpoints(mesh)).transpose()?,
                 };
-                CellAverageFaceFits::build(support.geometry(), sampler, methods.face, traces)
+                noted("face fits", || {
+                    CellAverageFaceFits::build(support.geometry(), sampler, methods.face, traces)
+                })
             })
             .transpose()?;
         let lines = matches!(
@@ -2725,7 +2729,9 @@ impl PeriodicMhd3 {
         let end_g = end.support.geometry();
         let predictor_sweep = match &reused {
             Some(cached) => Arc::clone(&cached.euler),
-            None => Arc::new(SharedSweeps3::euler(g, old_motion, end_g, dt)?),
+            None => Arc::new(noted("sweeps", || {
+                SharedSweeps3::euler(g, old_motion, end_g, dt)
+            })?),
         };
         observe(StepPhase::HeunPhaseStart);
         let predictor_increment = if FINITE_ENDPOINT {
@@ -2736,37 +2742,41 @@ impl PeriodicMhd3 {
         observe(StepPhase::PredictorProjection);
         let bg = self.field_on_epoch(end)?;
         let op = self.origin.shifted(domain, self.closure.bulk, dt)?;
-        let (trial, closure_p, predictor) = self.trial_stage(
-            end,
-            dt,
-            &bg,
-            StageUpdate {
-                clocks: clocks.as_deref_mut(),
-                next: None,
-                sweep: &predictor_sweep,
-                increment: predictor_increment.as_ref(),
-                origin: op,
-            },
-        )?;
+        let (trial, closure_p, predictor) = noted("update", || {
+            self.trial_stage(
+                end,
+                dt,
+                &bg,
+                StageUpdate {
+                    clocks: clocks.as_deref_mut(),
+                    next: None,
+                    sweep: &predictor_sweep,
+                    increment: predictor_increment.as_ref(),
+                    origin: op,
+                },
+            )
+        })?;
         // The Heun quadrature approaches the endpoint from this interval.
         let arrival = end.stage_geometry(DepartureSide3::Past);
         observe(StepPhase::HeunPhaseStart);
-        let predicted = arrival.rates_scheduled::<true>(
-            &trial,
-            &closure_p,
-            &self.model,
-            &self.velocity,
-            self.methods.induction,
-            self.dual
-                .as_ref()
-                .zip(predictor.dual.as_ref())
-                .map(|(d, p)| (p.entropy.as_slice(), d.params)),
-            ranks,
-            None,
-            None,
-            None,
-            |_, _| {},
-        )?;
+        let predicted = noted("rates", || {
+            arrival.rates_scheduled::<true>(
+                &trial,
+                &closure_p,
+                &self.model,
+                &self.velocity,
+                self.methods.induction,
+                self.dual
+                    .as_ref()
+                    .zip(predictor.dual.as_ref())
+                    .map(|(d, p)| (p.entropy.as_slice(), d.params)),
+                ranks,
+                None,
+                None,
+                None,
+                |_, _| {},
+            )
+        })?;
         observe(StepPhase::PredictorRates);
         let face_reconstruction_fallbacks = [
             old.face_reconstruction_fallbacks,
@@ -2784,13 +2794,15 @@ impl PeriodicMhd3 {
         }
         let heun_sweep = match &reused {
             Some(cached) => Arc::clone(&cached.heun),
-            None => Arc::new(SharedSweeps3::heun(
-                g,
-                old_motion,
-                end_g,
-                arrival.magnetic.rates.cells_and_faces(),
-                dt,
-            )?),
+            None => Arc::new(noted("sweeps", || {
+                SharedSweeps3::heun(
+                    g,
+                    old_motion,
+                    end_g,
+                    arrival.magnetic.rates.cells_and_faces(),
+                    dt,
+                )
+            })?),
         };
         let sweep_dt = match &reused {
             Some(cached) => cached.dt,
@@ -2818,39 +2830,42 @@ impl PeriodicMhd3 {
             add(self.closure.bulk, closure_p.bulk).map(|x| 0.5 * x),
             dt,
         )?;
-        let (state, closure, corrector) = self.trial_stage(
-            end,
-            dt,
-            &bg,
-            StageUpdate {
-                clocks: clocks.as_deref_mut(),
-                next: Some(&predicted),
-                sweep: &heun_sweep,
-                increment: corrector_increment.as_ref(),
-                origin,
-            },
-        )?;
+        let (state, closure, corrector) = noted("update", || {
+            self.trial_stage(
+                end,
+                dt,
+                &bg,
+                StageUpdate {
+                    clocks: clocks.as_deref_mut(),
+                    next: Some(&predicted),
+                    sweep: &heun_sweep,
+                    increment: corrector_increment.as_ref(),
+                    origin,
+                },
+            )
+        })?;
         let offset = self.gauge_offset_after(dt)?;
         // Recompute the accepted right-hand side for the next interval.
         observe(StepPhase::HeunPhaseStart);
-        let staged = end
-            .stage_geometry(DepartureSide3::Future)
-            .rates_scheduled::<true>(
-                &state,
-                &closure,
-                &self.model,
-                &self.velocity,
-                self.methods.induction,
-                self.dual
-                    .as_ref()
-                    .zip(corrector.dual.as_ref())
-                    .map(|(d, c)| (c.entropy.as_slice(), d.params)),
-                ranks,
-                None,
-                None,
-                None,
-                |_, _| {},
-            )?;
+        let staged = noted("rates", || {
+            end.stage_geometry(DepartureSide3::Future)
+                .rates_scheduled::<true>(
+                    &state,
+                    &closure,
+                    &self.model,
+                    &self.velocity,
+                    self.methods.induction,
+                    self.dual
+                        .as_ref()
+                        .zip(corrector.dual.as_ref())
+                        .map(|(d, c)| (c.entropy.as_slice(), d.params)),
+                    ranks,
+                    None,
+                    None,
+                    None,
+                    |_, _| {},
+                )
+        })?;
         observe(StepPhase::AcceptedRates);
         let riemann_solves = predicted.riemann_solves + staged.riemann_solves;
         if dt > staged.timestep_limit {

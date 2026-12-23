@@ -29,6 +29,11 @@ pub fn timed<T>(peers: Option<&dyn Peers>, kernel: &'static str, work: impl FnOn
     value
 }
 
+/// As [`timed`], for the peers of the calling thread.
+pub fn noted<T>(kernel: &'static str, work: impl FnOnce() -> T) -> T {
+    timed(current().as_deref(), kernel, work)
+}
+
 thread_local! {
     static CURRENT: RefCell<Option<Arc<dyn Peers>>> = const { RefCell::new(None) };
 }

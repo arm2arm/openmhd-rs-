@@ -4,6 +4,7 @@ mod refinement;
 use super::{Epoch, PeriodicMhd3, PredictorState3, Result, StepReport3, ledger::HeunFaceLedger3};
 pub use clocks::EventClockStep3;
 pub(super) use clocks::EventRegisters;
+use moving_mesh::parallel::peers::noted;
 use moving_mesh::three_d::{
     Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, HalfSpaceOracle3,
     IndexedPeriodicFaces3, LeftOwner3, ValidatedGeometry3, Vec3,
@@ -498,8 +499,11 @@ impl FrozenEventBranch3<'_> {
             },
             |_| {},
             |s| {
-                let ledger =
-                    HeunFaceLedger3::capture(s)?.on_clock(clock, interval, parent_epoch)?;
+                let ledger = noted("ledger", || HeunFaceLedger3::capture(s))?.on_clock(
+                    clock,
+                    interval,
+                    parent_epoch,
+                )?;
                 if let Some(required) = required {
                     for (tick, predicted) in
                         [(interval.begin.tick, false), (interval.end.tick, true)]
