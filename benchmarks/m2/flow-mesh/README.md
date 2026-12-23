@@ -52,6 +52,10 @@ the wave that crosses the mesh is 3.5 times larger at 32³. On this smooth wave
 the following mesh has no smaller error than fixed sites: 0.95% against 0.84%
 and 0.24%.
 
+The pressure is the least accurate quantity. At 32³ its error is still 4.7%,
+about the same as on fixed sites that move against the wave. It only had to
+fall at both refinements.
+
 ## Contacts: passed
 
 Largest difference between uniform steps and steps that locate every contact.
