@@ -129,6 +129,7 @@ impl PeriodicMhd3 {
             mut states,
             metadata,
             expected,
+            writer: _,
         } = data;
         let start = Instant::now();
         let (support, clips) = HalfSpaceOracle3::build_supported_owned_periodic(

@@ -1,0 +1,160 @@
+FIELD standing-8-jitter-fixed-averages-16-3 512 4.1064345869e-1
+PAIR standing-8-jitter-fixed-averages-16-3 cell_ls 4.766933e-2 1.627228e-1 1.202665e-1 1.500575e-1 5.115650e-2 1.517728e-2 3.945e-4 6.646204e-2 0.9027 0.9996
+PAIR standing-8-jitter-fixed-averages-16-3 face_mean 5.605881e-2 1.830027e-1 1.325733e-1 1.654504e-1 5.639131e-2 1.836661e-2 8.001e-16 7.061900e-2 0.9047 0.9992
+PAIR standing-8-jitter-fixed-averages-16-3 face_limited 5.981468e-2 2.011876e-1 1.549774e-1 1.937756e-1 6.592109e-2 2.284384e-2 3.703e-16 8.220309e-2 1.0183 0.9843
+FIELD standing-8-jitter-rigid-averages-16-3 512 6.7168050968e-1
+PAIR standing-8-jitter-rigid-averages-16-3 cell_ls 6.598479e-3 1.622943e-1 1.596710e-1 1.987782e-1 6.791759e-2 2.784201e-3 6.351e-4 8.031429e-2 0.9027 0.9996
+PAIR standing-8-jitter-rigid-averages-16-3 face_mean 7.554464e-3 1.814723e-1 1.783715e-1 2.221153e-1 7.587199e-2 3.021083e-3 6.952e-17 8.722626e-2 0.9047 0.9992
+PAIR standing-8-jitter-rigid-averages-16-3 face_limited 9.533456e-3 1.986184e-1 1.966265e-1 2.452883e-1 8.363695e-2 4.336390e-3 1.675e-16 9.652423e-2 1.0255 0.9935
+FIELD standing-8-jitter-sampled-averages-16-3 512 4.2579772001e-1
+PAIR standing-8-jitter-sampled-averages-16-3 cell_ls 4.532627e-2 1.571723e-1 1.170990e-1 1.460761e-1 4.980915e-2 1.435469e-2 7.408e-4 6.540853e-2 0.9033 0.9996
+PAIR standing-8-jitter-sampled-averages-16-3 face_mean 5.375503e-2 1.788237e-1 1.306184e-1 1.629903e-1 5.555976e-2 1.746339e-2 4.429e-16 6.990691e-2 0.9053 0.9992
+PAIR standing-8-jitter-sampled-averages-16-3 face_limited 5.906305e-2 2.006721e-1 1.550544e-1 1.937372e-1 6.595386e-2 2.302271e-2 6.343e-17 8.210021e-2 1.0187 0.9853
+FIELD standing-8-regular-fixed-averages-16-3 512 3.9296986662e-1
+PAIR standing-8-regular-fixed-averages-16-3 cell_ls 4.097815e-2 2.251825e-1 1.851811e-1 2.314763e-1 7.876852e-2 7.004839e-3 2.575e-18 8.951975e-2 0.9003 1.0000
+PAIR standing-8-regular-fixed-averages-16-3 face_mean 4.097815e-2 2.251825e-1 1.851811e-1 2.314763e-1 7.876852e-2 7.004839e-3 3.643e-16 8.951975e-2 0.9003 1.0000
+PAIR standing-8-regular-fixed-averages-16-3 face_limited 4.080558e-2 2.425769e-1 2.188912e-1 2.736140e-1 9.310746e-2 1.002686e-2 2.862e-16 1.073776e-1 1.0197 0.9597
+FIELD standing-8-regular-rigid-averages-16-3 512 6.5010960009e-1
+PAIR standing-8-regular-rigid-averages-16-3 cell_ls 1.111222e-2 2.251825e-1 2.159404e-1 2.699255e-1 9.185228e-2 1.962598e-3 2.372e-18 1.012233e-1 0.9003 1.0000
+PAIR standing-8-regular-rigid-averages-16-3 face_mean 1.111222e-2 2.251825e-1 2.159404e-1 2.699255e-1 9.185228e-2 1.962598e-3 3.990e-16 1.012233e-1 0.9003 1.0000
+PAIR standing-8-regular-rigid-averages-16-3 face_limited 9.072299e-3 2.362951e-1 2.310890e-1 2.888612e-1 9.829590e-2 2.084128e-3 4.337e-17 1.095747e-1 1.0255 0.9893
+FIELD standing-8-regular-sampled-averages-16-3 512 4.1343160649e-1
+PAIR standing-8-regular-sampled-averages-16-3 cell_ls 3.414930e-2 1.847597e-1 1.515598e-1 1.894498e-1 6.446738e-2 7.962999e-3 5.206e-5 7.729997e-2 0.9027 1.0000
+PAIR standing-8-regular-sampled-averages-16-3 face_mean 3.655076e-2 1.943617e-1 1.586794e-1 1.983493e-1 6.749579e-2 8.059268e-3 1.496e-16 7.980222e-2 0.9011 1.0000
+PAIR standing-8-regular-sampled-averages-16-3 face_limited 3.826192e-2 2.122015e-1 1.862977e-1 2.328722e-1 7.924350e-2 1.049366e-2 8.023e-17 9.407474e-2 1.0184 0.9762
+FIELD travelling-8-jitter-fixed-averages-16-3 512 7.0613333882e-1
+PAIR travelling-8-jitter-fixed-averages-16-3 cell_ls 1.064752e-2 1.627228e-1 1.609688e-1 2.007690e-1 6.846960e-2 4.106848e-3 2.274e-4 8.058490e-2 0.9027 0.9996
+PAIR travelling-8-jitter-fixed-averages-16-3 face_mean 1.145720e-2 1.830027e-1 1.818354e-1 2.268446e-1 7.734540e-2 4.537748e-3 6.641e-17 8.825296e-2 0.9047 0.9992
+PAIR travelling-8-jitter-fixed-averages-16-3 face_limited 1.710016e-2 2.011876e-1 1.976436e-1 2.469101e-1 8.406958e-2 7.135411e-3 2.896e-16 9.733500e-2 1.0246 0.9922
+FIELD travelling-8-jitter-rigid-averages-16-3 512 6.9518853254e-1
+PAIR travelling-8-jitter-rigid-averages-16-3 cell_ls 2.716720e-3 1.622943e-1 1.630403e-1 2.029483e-1 6.935073e-2 1.207332e-3 2.894e-5 8.152910e-2 0.9027 0.9996
+PAIR travelling-8-jitter-rigid-averages-16-3 face_mean 3.099855e-3 1.814723e-1 1.824247e-1 2.271499e-1 7.759606e-2 1.259029e-3 1.416e-16 8.872697e-2 0.9047 0.9992
+PAIR travelling-8-jitter-rigid-averages-16-3 face_limited 4.332076e-3 1.986184e-1 1.992879e-1 2.485612e-1 8.476900e-2 1.718685e-3 5.374e-17 9.772459e-2 1.0189 0.9838
+FIELD travelling-8-jitter-sampled-averages-16-3 512 7.0627365847e-1
+PAIR travelling-8-jitter-sampled-averages-16-3 cell_ls 9.736867e-3 1.571723e-1 1.565328e-1 1.951875e-1 6.658271e-2 4.179825e-3 1.466e-4 7.894668e-2 0.9033 0.9996
+PAIR travelling-8-jitter-sampled-averages-16-3 face_mean 1.053009e-2 1.788237e-1 1.787898e-1 2.230024e-1 7.604992e-2 4.630997e-3 4.282e-17 8.705243e-2 0.9053 0.9992
+PAIR travelling-8-jitter-sampled-averages-16-3 face_limited 1.541139e-2 2.006721e-1 1.986736e-1 2.480478e-1 8.450769e-2 7.220624e-3 7.725e-16 9.762367e-2 1.0258 0.9939
+FIELD travelling-8-regular-fixed-averages-16-3 512 7.0320473802e-1
+PAIR travelling-8-regular-fixed-averages-16-3 cell_ls 7.214277e-3 2.251825e-1 2.274106e-1 2.842633e-1 9.673126e-2 1.258044e-3 4.235e-18 1.056705e-1 0.9003 1.0000
+PAIR travelling-8-regular-fixed-averages-16-3 face_mean 7.214277e-3 2.251825e-1 2.274106e-1 2.842633e-1 9.673126e-2 1.258044e-3 6.332e-16 1.056705e-1 0.9003 1.0000
+PAIR travelling-8-regular-fixed-averages-16-3 face_limited 4.411537e-3 2.425769e-1 2.425422e-1 3.031777e-1 1.031676e-1 1.003899e-3 6.072e-17 1.140520e-1 1.0247 0.9884
+FIELD travelling-8-regular-rigid-averages-16-3 512 7.1078516077e-1
+PAIR travelling-8-regular-rigid-averages-16-3 cell_ls 5.588262e-3 2.251825e-1 2.298633e-1 2.873291e-1 9.777452e-2 9.238519e-4 4.066e-19 1.066263e-1 0.9003 1.0000
+PAIR travelling-8-regular-rigid-averages-16-3 face_mean 5.588262e-3 2.251825e-1 2.298633e-1 2.873291e-1 9.777452e-2 9.238519e-4 1.214e-16 1.066263e-1 0.9003 1.0000
+PAIR travelling-8-regular-rigid-averages-16-3 face_limited 3.435809e-3 2.362951e-1 2.390191e-1 2.987738e-1 1.016690e-1 6.124592e-4 1.475e-16 1.128689e-1 1.0183 0.9805
+FIELD travelling-8-regular-sampled-averages-16-3 512 7.0575433972e-1
+PAIR travelling-8-regular-sampled-averages-16-3 cell_ls 5.296262e-3 1.847597e-1 1.871067e-1 2.338835e-1 7.958761e-2 1.187380e-3 4.957e-6 9.029675e-2 0.9027 1.0000
+PAIR travelling-8-regular-sampled-averages-16-3 face_mean 5.739908e-3 1.943617e-1 1.968564e-1 2.460705e-1 8.373473e-2 1.319869e-3 2.692e-16 9.393730e-2 0.9011 1.0000
+PAIR travelling-8-regular-sampled-averages-16-3 face_limited 4.153786e-3 2.122015e-1 2.124687e-1 2.655860e-1 9.037558e-2 1.298894e-3 2.846e-17 1.026696e-1 1.0249 0.9906
+FIELD standing-16-jitter-fixed-averages-32-3 4096 1.2618846604e-1
+PAIR standing-16-jitter-fixed-averages-32-3 cell_ls 6.593272e-2 8.445950e-2 2.951265e-2 1.840711e-2 1.255349e-2 1.420650e-2 2.265e-4 4.777551e-2 0.9754 0.9999
+PAIR standing-16-jitter-fixed-averages-32-3 face_mean 9.700941e-2 1.182423e-1 3.275578e-2 2.042333e-2 1.393298e-2 2.154074e-2 5.111e-16 4.816316e-2 0.9756 0.9996
+PAIR standing-16-jitter-fixed-averages-32-3 face_limited 1.679652e-1 1.920788e-1 4.596198e-2 2.872587e-2 1.955036e-2 2.478817e-2 6.368e-16 5.260976e-2 1.0015 0.9820
+FIELD standing-16-jitter-rigid-averages-32-3 4096 4.7510775589e-1
+PAIR standing-16-jitter-rigid-averages-32-3 cell_ls 3.815062e-2 8.555749e-2 5.210838e-2 3.251299e-2 2.216479e-2 8.761475e-3 3.235e-4 5.111511e-2 0.9754 0.9999
+PAIR standing-16-jitter-rigid-averages-32-3 face_mean 5.530251e-2 1.193768e-1 6.809934e-2 4.245046e-2 2.896670e-2 1.288894e-2 4.311e-16 5.447598e-2 0.9756 0.9996
+PAIR standing-16-jitter-rigid-averages-32-3 face_limited 9.000995e-2 1.929035e-1 1.124792e-1 7.032846e-2 4.784411e-2 1.578625e-2 4.384e-17 6.967602e-2 1.0056 0.9881
+FIELD standing-16-jitter-sampled-averages-32-3 4096 1.3871607496e-1
+PAIR standing-16-jitter-sampled-averages-32-3 cell_ls 6.387300e-2 8.267901e-2 2.867908e-2 1.789935e-2 1.219892e-2 1.373207e-2 1.010e-3 4.769879e-2 0.9757 0.9999
+PAIR standing-16-jitter-sampled-averages-32-3 face_mean 9.486195e-2 1.170219e-1 3.229133e-2 2.013950e-2 1.373542e-2 2.122125e-2 3.020e-16 4.811854e-2 0.9757 0.9996
+PAIR standing-16-jitter-sampled-averages-32-3 face_limited 1.642024e-1 1.914838e-1 4.660891e-2 2.915317e-2 1.982554e-2 2.651623e-2 1.057e-17 5.283673e-2 1.0020 0.9822
+FIELD standing-16-regular-fixed-averages-32-3 4096 9.9339959449e-2
+PAIR standing-16-regular-fixed-averages-32-3 cell_ls 6.460397e-2 9.897750e-2 3.480568e-2 2.175355e-2 1.480492e-2 5.671068e-3 1.992e-17 4.836239e-2 0.9745 1.0000
+PAIR standing-16-regular-fixed-averages-32-3 face_mean 6.460397e-2 9.897750e-2 3.480568e-2 2.175355e-2 1.480492e-2 5.671068e-3 1.019e-16 4.836239e-2 0.9745 1.0000
+PAIR standing-16-regular-fixed-averages-32-3 face_limited 1.302247e-1 1.360386e-1 3.207753e-2 2.004846e-2 1.364448e-2 1.199467e-2 2.667e-16 5.083030e-2 1.0110 0.9731
+FIELD standing-16-regular-rigid-averages-32-3 4096 3.5302065531e-1
+PAIR standing-16-regular-rigid-averages-32-3 cell_ls 4.540299e-2 9.897750e-2 5.369807e-2 3.356130e-2 2.284098e-2 3.985411e-3 1.101e-17 5.139499e-2 0.9745 1.0000
+PAIR standing-16-regular-rigid-averages-32-3 face_mean 4.540299e-2 9.897750e-2 5.369807e-2 3.356130e-2 2.284098e-2 3.985411e-3 2.201e-16 5.139499e-2 0.9745 1.0000
+PAIR standing-16-regular-rigid-averages-32-3 face_limited 7.930446e-2 1.316348e-1 6.352068e-2 3.970042e-2 2.701912e-2 7.519925e-3 6.505e-18 5.628790e-2 1.0109 0.9858
+FIELD standing-16-regular-sampled-averages-32-3 4096 1.1723889345e-1
+PAIR standing-16-regular-sampled-averages-32-3 cell_ls 5.226537e-2 8.151895e-2 2.975821e-2 1.859890e-2 1.265794e-2 6.706486e-3 1.108e-4 4.777756e-2 0.9751 1.0000
+PAIR standing-16-regular-sampled-averages-32-3 face_mean 5.556694e-2 8.570964e-2 3.057177e-2 1.910737e-2 1.300399e-2 6.483709e-3 3.795e-17 4.785157e-2 0.9747 1.0000
+PAIR standing-16-regular-sampled-averages-32-3 face_limited 1.661091e-1 1.815919e-1 3.041798e-2 1.901124e-2 1.293858e-2 2.052247e-2 1.255e-16 5.012617e-2 1.0028 0.9862
+FIELD travelling-16-jitter-fixed-averages-32-3 4096 5.1975011189e-1
+PAIR travelling-16-jitter-fixed-averages-32-3 cell_ls 3.497310e-2 8.445950e-2 5.278130e-2 3.291935e-2 2.245103e-2 7.668236e-3 1.038e-4 5.133879e-2 0.9754 0.9999
+PAIR travelling-16-jitter-fixed-averages-32-3 face_mean 5.134694e-2 1.182423e-1 7.023995e-2 4.378288e-2 2.987723e-2 1.178411e-2 1.285e-16 5.492493e-2 0.9756 0.9996
+PAIR travelling-16-jitter-fixed-averages-32-3 face_limited 8.311186e-2 1.920788e-1 1.268899e-1 7.938060e-2 5.397382e-2 1.438605e-2 1.376e-16 7.413070e-2 1.0066 0.9894
+FIELD travelling-16-jitter-rigid-averages-32-3 4096 6.4040934769e-1
+PAIR travelling-16-jitter-rigid-averages-32-3 cell_ls 2.478901e-2 8.555749e-2 6.414132e-2 4.000001e-2 2.728312e-2 5.739689e-3 1.811e-4 5.352271e-2 0.9754 0.9999
+PAIR travelling-16-jitter-rigid-averages-32-3 face_mean 3.620312e-2 1.193768e-1 8.637830e-2 5.382424e-2 3.674183e-2 8.265976e-3 4.350e-17 5.898843e-2 0.9756 0.9996
+PAIR travelling-16-jitter-rigid-averages-32-3 face_limited 5.757962e-2 1.929035e-1 1.531757e-1 9.578406e-2 6.515473e-2 9.908260e-3 3.686e-17 8.241529e-2 1.0083 0.9930
+FIELD travelling-16-jitter-sampled-averages-32-3 4096 5.2128245239e-1
+PAIR travelling-16-jitter-sampled-averages-32-3 cell_ls 3.412238e-2 8.267901e-2 5.186809e-2 3.233927e-2 2.206258e-2 7.846537e-3 1.120e-4 5.118869e-2 0.9757 0.9999
+PAIR travelling-16-jitter-sampled-averages-32-3 face_mean 5.074723e-2 1.170219e-1 6.965023e-2 4.339446e-2 2.962639e-2 1.138895e-2 5.597e-17 5.480932e-2 0.9757 0.9996
+PAIR travelling-16-jitter-sampled-averages-32-3 face_limited 8.137860e-2 1.914838e-1 1.280737e-1 8.008098e-2 5.447736e-2 1.552467e-2 2.263e-17 7.452191e-2 1.0066 0.9897
+FIELD travelling-16-regular-fixed-averages-32-3 4096 4.3244306789e-1
+PAIR travelling-16-regular-fixed-averages-32-3 cell_ls 3.961591e-2 9.897750e-2 5.960699e-2 3.725437e-2 2.535440e-2 3.551497e-3 2.351e-17 5.256025e-2 0.9745 1.0000
+PAIR travelling-16-regular-fixed-averages-32-3 face_mean 3.961591e-2 9.897750e-2 5.960699e-2 3.725437e-2 2.535440e-2 3.551497e-3 3.816e-16 5.256025e-2 0.9745 1.0000
+PAIR travelling-16-regular-fixed-averages-32-3 face_limited 7.643745e-2 1.360386e-1 6.672096e-2 4.170060e-2 2.838039e-2 6.674524e-3 4.022e-16 5.656728e-2 1.0106 0.9859
+FIELD travelling-16-regular-rigid-averages-32-3 4096 5.4659340637e-1
+PAIR travelling-16-regular-rigid-averages-32-3 cell_ls 3.168264e-2 9.897750e-2 6.765159e-2 4.228224e-2 2.877624e-2 2.847708e-3 1.569e-17 5.429371e-2 0.9745 1.0000
+PAIR travelling-16-regular-rigid-averages-32-3 face_mean 3.168264e-2 9.897750e-2 6.765159e-2 4.228224e-2 2.877624e-2 2.847708e-3 1.084e-18 5.429371e-2 0.9745 1.0000
+PAIR travelling-16-regular-rigid-averages-32-3 face_limited 5.601777e-2 1.316348e-1 9.249037e-2 5.780648e-2 3.934166e-2 4.777986e-3 1.008e-16 6.298459e-2 1.0102 0.9896
+FIELD travelling-16-regular-sampled-averages-32-3 4096 4.6168231922e-1
+PAIR travelling-16-regular-sampled-averages-32-3 cell_ls 3.064619e-2 8.151895e-2 5.122054e-2 3.201287e-2 2.178714e-2 3.933884e-3 6.155e-5 5.096159e-2 0.9751 1.0000
+PAIR travelling-16-regular-sampled-averages-32-3 face_mean 3.265882e-2 8.570964e-2 5.340220e-2 3.337640e-2 2.271513e-2 3.896554e-3 2.006e-16 5.134828e-2 0.9747 1.0000
+PAIR travelling-16-regular-sampled-averages-32-3 face_limited 9.048650e-2 1.815919e-1 1.015041e-1 6.344007e-2 4.317573e-2 1.252093e-2 4.533e-17 6.630819e-2 1.0070 0.9915
+FIELD standing-32-jitter-fixed-averages-64-3 32768 1.7956294388e-2
+PAIR standing-32-jitter-fixed-averages-64-3 cell_ls 3.732365e-2 3.686455e-2 8.873713e-3 2.768191e-3 3.774518e-3 4.507405e-3 4.989e-4 4.710601e-2 0.9938 1.0000
+PAIR standing-32-jitter-fixed-averages-64-3 face_mean 8.686767e-2 8.831453e-2 9.557150e-3 2.980250e-3 4.065224e-3 1.190176e-2 1.773e-16 4.714556e-2 0.9939 0.9997
+PAIR standing-32-jitter-fixed-averages-64-3 face_limited 1.119111e-1 1.152009e-1 1.593208e-2 4.977778e-3 6.776862e-3 1.033973e-2 8.095e-17 4.821067e-2 1.0018 0.9918
+FIELD standing-32-jitter-rigid-averages-64-3 32768 9.0768122184e-2
+PAIR standing-32-jitter-rigid-averages-64-3 cell_ls 3.440775e-2 3.701927e-2 9.849872e-3 3.076502e-3 4.189736e-3 4.611132e-3 1.354e-4 4.713847e-2 0.9938 1.0000
+PAIR standing-32-jitter-rigid-averages-64-3 face_mean 8.015003e-2 8.813888e-2 1.277308e-2 3.983157e-3 5.433151e-3 1.006905e-2 2.571e-16 4.728333e-2 0.9939 0.9997
+PAIR standing-32-jitter-rigid-averages-64-3 face_limited 1.044872e-1 1.159676e-1 2.001703e-2 6.265151e-3 8.514433e-3 9.622971e-3 1.959e-16 4.853488e-2 1.0019 0.9920
+FIELD standing-32-jitter-sampled-averages-64-3 32768 1.9989226059e-2
+PAIR standing-32-jitter-sampled-averages-64-3 cell_ls 3.722623e-2 3.688199e-2 8.493369e-3 2.649998e-3 3.612735e-3 4.718618e-3 5.448e-5 4.709573e-2 0.9939 1.0000
+PAIR standing-32-jitter-sampled-averages-64-3 face_mean 8.675096e-2 8.834798e-2 9.171445e-3 2.860069e-3 3.901161e-3 1.222302e-2 5.960e-17 4.713466e-2 0.9939 0.9997
+PAIR standing-32-jitter-sampled-averages-64-3 face_limited 1.124747e-1 1.160775e-1 1.530393e-2 4.783521e-3 6.509674e-3 9.606729e-3 1.556e-16 4.817768e-2 1.0018 0.9918
+FIELD standing-32-regular-fixed-averages-64-3 32768 1.3462699496e-2
+PAIR standing-32-regular-fixed-averages-64-3 cell_ls 2.560892e-2 2.836023e-2 2.766713e-3 8.645979e-4 1.176848e-3 1.123116e-3 3.642e-18 4.695732e-2 0.9936 1.0000
+PAIR standing-32-regular-fixed-averages-64-3 face_mean 2.560892e-2 2.836023e-2 2.766713e-3 8.645979e-4 1.176848e-3 1.123116e-3 1.176e-16 4.695732e-2 0.9936 1.0000
+PAIR standing-32-regular-fixed-averages-64-3 face_limited 8.216400e-2 8.382117e-2 3.381358e-3 1.056674e-3 1.438293e-3 5.191869e-3 1.334e-16 4.766274e-2 1.0030 0.9947
+FIELD standing-32-regular-rigid-averages-64-3 32768 5.8150970985e-2
+PAIR standing-32-regular-rigid-averages-64-3 cell_ls 2.444837e-2 2.836023e-2 3.931479e-3 1.228587e-3 1.672292e-3 1.076158e-3 1.722e-17 4.697234e-2 0.9936 1.0000
+PAIR standing-32-regular-rigid-averages-64-3 face_mean 2.444837e-2 2.836023e-2 3.931479e-3 1.228587e-3 1.672292e-3 1.076158e-3 2.111e-16 4.697234e-2 0.9936 1.0000
+PAIR standing-32-regular-rigid-averages-64-3 face_limited 8.102685e-2 8.570486e-2 5.454540e-3 1.704544e-3 2.320140e-3 5.328707e-3 1.927e-16 4.775334e-2 1.0030 0.9938
+FIELD standing-32-regular-sampled-averages-64-3 32768 1.6141029483e-2
+PAIR standing-32-regular-sampled-averages-64-3 cell_ls 2.103717e-2 2.341304e-2 2.411207e-3 7.535027e-4 1.025630e-3 1.386539e-3 3.906e-5 4.696133e-2 0.9937 1.0000
+PAIR standing-32-regular-sampled-averages-64-3 face_mean 2.217933e-2 2.459551e-2 2.442992e-3 7.634354e-4 1.039150e-3 1.330000e-3 3.125e-16 4.695662e-2 0.9936 1.0000
+PAIR standing-32-regular-sampled-averages-64-3 face_limited 1.088826e-1 1.105746e-1 3.138383e-3 9.807446e-4 1.334941e-3 9.176400e-3 1.171e-16 4.755757e-2 1.0020 0.9957
+FIELD travelling-32-jitter-fixed-averages-64-3 32768 1.0108379224e-1
+PAIR travelling-32-jitter-fixed-averages-64-3 cell_ls 3.442532e-2 3.686455e-2 9.352960e-3 2.917598e-3 3.978370e-3 4.286109e-3 4.391e-4 4.712382e-2 0.9938 1.0000
+PAIR travelling-32-jitter-fixed-averages-64-3 face_mean 8.085168e-2 8.831453e-2 1.208274e-2 3.764053e-3 5.139507e-3 1.083663e-2 2.426e-16 4.725023e-2 0.9939 0.9997
+PAIR travelling-32-jitter-fixed-averages-64-3 face_limited 1.025844e-1 1.152009e-1 2.061034e-2 6.467629e-3 8.766803e-3 9.107626e-3 2.385e-16 4.856797e-2 1.0019 0.9922
+FIELD travelling-32-jitter-rigid-averages-64-3 32768 1.4310808406e-1
+PAIR travelling-32-jitter-rigid-averages-64-3 cell_ls 3.259884e-2 3.701927e-2 1.087253e-2 3.399149e-3 4.624734e-3 4.177133e-3 1.488e-4 4.717986e-2 0.9938 1.0000
+PAIR travelling-32-jitter-rigid-averages-64-3 face_mean 7.586996e-2 8.813888e-2 1.613152e-2 5.029712e-3 6.861694e-3 9.751069e-3 2.260e-17 4.746860e-2 0.9939 0.9997
+PAIR travelling-32-jitter-rigid-averages-64-3 face_limited 9.873480e-2 1.159676e-1 2.460110e-2 7.712457e-3 1.046431e-2 9.435381e-3 1.300e-16 4.891528e-2 1.0019 0.9923
+FIELD travelling-32-jitter-sampled-averages-64-3 32768 1.0154250934e-1
+PAIR travelling-32-jitter-sampled-averages-64-3 cell_ls 3.446017e-2 3.688199e-2 9.245434e-3 2.884099e-3 3.932633e-3 4.412393e-3 2.755e-5 4.712197e-2 0.9939 1.0000
+PAIR travelling-32-jitter-sampled-averages-64-3 face_mean 8.086879e-2 8.834798e-2 1.201191e-2 3.742132e-3 5.109381e-3 1.135875e-2 1.509e-17 4.724904e-2 0.9939 0.9997
+PAIR travelling-32-jitter-sampled-averages-64-3 face_limited 1.029162e-1 1.160775e-1 2.094711e-2 6.573613e-3 8.910052e-3 9.129213e-3 1.628e-16 4.860825e-2 1.0019 0.9920
+FIELD travelling-32-regular-fixed-averages-64-3 32768 7.6152773152e-2
+PAIR travelling-32-regular-fixed-averages-64-3 cell_ls 2.403168e-2 2.836023e-2 4.338806e-3 1.355877e-3 1.845552e-3 1.059872e-3 1.118e-18 4.697883e-2 0.9936 1.0000
+PAIR travelling-32-regular-fixed-averages-64-3 face_mean 2.403168e-2 2.836023e-2 4.338806e-3 1.355877e-3 1.845552e-3 1.059872e-3 4.581e-17 4.697883e-2 0.9936 1.0000
+PAIR travelling-32-regular-fixed-averages-64-3 face_limited 7.749029e-2 8.382117e-2 6.856630e-3 2.142697e-3 2.916533e-3 4.884952e-3 1.285e-16 4.773657e-2 1.0030 0.9949
+FIELD travelling-32-regular-rigid-averages-64-3 32768 1.0746517128e-1
+PAIR travelling-32-regular-rigid-averages-64-3 cell_ls 2.328064e-2 2.836023e-2 5.099885e-3 1.593714e-3 2.169284e-3 1.031353e-3 4.217e-17 4.699266e-2 0.9936 1.0000
+PAIR travelling-32-regular-rigid-averages-64-3 face_mean 2.328064e-2 2.836023e-2 5.099885e-3 1.593714e-3 2.169284e-3 1.031353e-3 1.962e-16 4.699266e-2 0.9936 1.0000
+PAIR travelling-32-regular-rigid-averages-64-3 face_limited 7.747517e-2 8.570486e-2 9.242031e-3 2.888135e-3 3.931186e-3 5.208402e-3 2.548e-17 4.784484e-2 1.0030 0.9945
+FIELD travelling-32-regular-sampled-averages-64-3 32768 8.3501257467e-2
+PAIR travelling-32-regular-sampled-averages-64-3 cell_ls 1.962202e-2 2.341304e-2 3.810414e-3 1.190756e-3 1.620796e-3 1.301698e-3 3.592e-5 4.697802e-2 0.9937 1.0000
+PAIR travelling-32-regular-sampled-averages-64-3 face_mean 2.069365e-2 2.459551e-2 3.917397e-3 1.224187e-3 1.666302e-3 1.231831e-3 4.106e-17 4.697468e-2 0.9936 1.0000
+PAIR travelling-32-regular-sampled-averages-64-3 face_limited 1.010746e-1 1.105746e-1 1.004705e-2 3.139702e-3 4.273610e-3 8.482003e-3 1.327e-17 4.773222e-2 1.0021 0.9960
+FIELD standing-64-regular-fixed-averages-128-3 262144 1.7002615336e-3
+PAIR standing-64-regular-fixed-averages-128-3 cell_ls 7.157777e-3 7.333971e-3 1.766525e-4 2.760195e-5 7.514082e-5 1.573297e-4 5.188e-20 4.716976e-2 0.9984 1.0000
+PAIR standing-64-regular-fixed-averages-128-3 face_mean 7.157777e-3 7.333971e-3 1.766525e-4 2.760195e-5 7.514082e-5 1.573297e-4 7.318e-18 4.716976e-2 0.9984 1.0000
+PAIR standing-64-regular-fixed-averages-128-3 face_limited 2.235964e-2 2.238679e-2 2.815846e-4 4.399759e-5 1.197747e-4 8.961559e-4 4.520e-17 4.733476e-2 1.0008 0.9989
+FIELD standing-64-regular-rigid-averages-128-3 262144 7.5383815852e-3
+PAIR standing-64-regular-rigid-averages-128-3 cell_ls 7.116519e-3 7.333971e-3 2.190602e-4 3.422816e-5 9.317934e-5 1.566359e-4 1.584e-17 4.716979e-2 0.9984 1.0000
+PAIR standing-64-regular-rigid-averages-128-3 face_mean 7.116519e-3 7.333971e-3 2.190602e-4 3.422816e-5 9.317934e-5 1.566359e-4 1.451e-16 4.716979e-2 0.9984 1.0000
+PAIR standing-64-regular-rigid-averages-128-3 face_limited 2.307090e-2 2.322861e-2 2.777989e-4 4.340608e-5 1.181644e-4 9.693254e-4 3.144e-17 4.733619e-2 1.0008 0.9989
+FIELD travelling-64-regular-fixed-averages-128-3 262144 9.9761245715e-3
+PAIR travelling-64-regular-fixed-averages-128-3 cell_ls 7.101337e-3 7.333971e-3 2.336633e-4 3.650989e-5 9.939090e-5 1.560826e-4 5.612e-20 4.716981e-2 0.9984 1.0000
+PAIR travelling-64-regular-fixed-averages-128-3 face_mean 7.101337e-3 7.333971e-3 2.336633e-4 3.650989e-5 9.939090e-5 1.560826e-4 3.910e-17 4.716981e-2 0.9984 1.0000
+PAIR travelling-64-regular-fixed-averages-128-3 face_limited 2.218600e-2 2.238679e-2 2.993878e-4 4.677934e-5 1.273474e-4 8.910013e-4 1.853e-16 4.733421e-2 1.0008 0.9989
+FIELD travelling-64-regular-rigid-averages-128-3 262144 1.4325205183e-2
+PAIR travelling-64-regular-rigid-averages-128-3 cell_ls 7.072985e-3 7.333971e-3 2.637702e-4 4.121409e-5 1.121971e-4 1.557312e-4 5.586e-17 4.716983e-2 0.9984 1.0000
+PAIR travelling-64-regular-rigid-averages-128-3 face_mean 7.072985e-3 7.333971e-3 2.637702e-4 4.121409e-5 1.121971e-4 1.557312e-4 2.033e-18 4.716983e-2 0.9984 1.0000
+PAIR travelling-64-regular-rigid-averages-128-3 face_limited 2.291281e-2 2.322861e-2 4.447674e-4 6.949491e-5 1.891860e-4 9.665859e-4 6.214e-17 4.733637e-2 1.0008 0.9989

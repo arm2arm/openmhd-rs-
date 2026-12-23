@@ -1,6 +1,9 @@
 use super::{domain, flow, init, model, sites};
 use mhd_core::{cross, dot};
-use mhd_vector_pot::moving3::{CellState3, CoupledMethods3, MagneticReconstruction3, PeriodicMhd3};
+use mhd_vector_pot::moving3::{
+    CellState3, CoupledMethods3, FaceReconstruction3, InductionCorrection3,
+    MagneticReconstruction3, PeriodicMhd3,
+};
 use mhd_vector_pot::operators3::SharedFaceCurl3;
 use moving_mesh::three_d::{
     Vec3,
@@ -52,12 +55,20 @@ fn stencil(
 }
 
 fn check(magnetic: MagneticReconstruction3, dt: f64, amplitude: f64) {
+    check_methods(
+        CoupledMethods3 {
+            magnetic,
+            ..CoupledMethods3::default()
+        },
+        dt,
+        amplitude,
+    );
+}
+
+fn check_methods(methods: CoupledMethods3, dt: f64, amplitude: f64) {
+    let magnetic = methods.magnetic;
     let seeds = sites();
     let gas = model();
-    let methods = CoupledMethods3 {
-        magnetic,
-        ..CoupledMethods3::default()
-    };
     let mut evolved = PeriodicMhd3::from_conserved_integrals_with_methods(
         domain(),
         &seeds,
@@ -295,6 +306,20 @@ fn nonconstant_cleaning_on_the_periodic_metric_stencil() {
 fn nonconstant_cleaning_on_the_compact_metric_stencil() {
     check(
         MagneticReconstruction3::PeriodicMetricCompact,
+        1. / 1024.,
+        0.2,
+    );
+}
+
+#[test]
+fn nonconstant_cleaning_with_the_wave_ladder_methods() {
+    check_methods(
+        CoupledMethods3 {
+            magnetic: MagneticReconstruction3::PeriodicMetricCompact,
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::MeshScaledResidualOnePass,
+            ..CoupledMethods3::default()
+        },
         1. / 1024.,
         0.2,
     );

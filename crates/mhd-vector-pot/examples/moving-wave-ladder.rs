@@ -4,7 +4,7 @@ use mhd_vector_pot::{
     benchmarks::oblique3::ObliqueWave3,
     moving3::{
         CoupledMethods3, FaceReconstruction3, InductionCorrection3, MagneticReconstruction3,
-        PeriodicMhd3, Result, StepReport3, event::CertifiedEventLimits3,
+        Model3, PeriodicMhd3, Result, StepReport3, event::CertifiedEventLimits3,
     },
     operators3::independent_divergence,
 };
@@ -23,6 +23,11 @@ use std::collections::BTreeMap;
 use std::f64::consts::TAU;
 use std::io::Write;
 use std::time::Instant;
+
+#[path = "moving_wave_ladder/divergence.rs"]
+mod divergence;
+#[path = "moving_wave_ladder/gauge.rs"]
+mod gauge;
 
 const DOMAIN: Domain3 = Domain3 {
     anchor: [0.; 3],
@@ -55,6 +60,8 @@ struct Case {
     /// Joint velocity of the fluid and the mesh relative to the original
     /// frame. Rigid motion is evolved in the rest frame of the mesh.
     boost: Vec3,
+    /// Size of ∇χ added to the initial potential. Zero outside the gauge check.
+    gradient: f64,
     methods: CoupledMethods3,
     /// Macro intervals per wave period. Each one has its own certified plan.
     macros: usize,
@@ -119,6 +126,7 @@ fn parse(args: &[String]) -> Result<Case> {
         } else {
             [0.; 3]
         },
+        gradient: 0.,
         methods: CoupledMethods3 {
             magnetic: MagneticReconstruction3::PeriodicMetricCompact,
             face: match profile.as_str() {
@@ -207,18 +215,32 @@ fn velocities(case: &Case, sites: &[Generator3]) -> BTreeMap<CellId, Vec3> {
     sites.iter().map(|g| (g.id, speed(g))).collect()
 }
 
+/// The model in the frame of the evolution.
+fn boosted_model(case: &Case) -> Result<Model3> {
+    let mut model = case.wave.model()?;
+    for (reference, b) in model.reference_velocity.iter_mut().zip(case.boost) {
+        *reference += b;
+    }
+    Ok(model)
+}
+
 fn start(case: &Case) -> Result<PeriodicMhd3> {
     let domain = DOMAIN;
     let sites = sites(case.n, case.jitter);
     let velocity = velocities(case, &sites);
     let initial = |g: &ValidatedGeometry3, owner| {
-        let sample = case.wave.sample_boosted(g, owner, 0., case.boost)?;
+        let mut sample = case.wave.sample_boosted(g, owner, 0., case.boost)?;
+        if case.gradient != 0. {
+            let c = g.cell(owner)?;
+            let centroid = std::array::from_fn(|k| c.generator.position[k] + c.centroid_offset[k]);
+            let extra = gauge::pure_gradient(centroid);
+            for (a, x) in sample.state.potential.iter_mut().zip(extra) {
+                *a += case.gradient * x;
+            }
+        }
         Ok((sample.state, sample.mean_field))
     };
-    let mut model = case.wave.model()?;
-    for (reference, b) in model.reference_velocity.iter_mut().zip(case.boost) {
-        *reference += b;
-    }
+    let model = boosted_model(case)?;
     if case.methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters {
         // The resolved limiters are defined on the split translated path.
         return PeriodicMhd3::from_projected_integrals_with_split_methods(
@@ -241,6 +263,19 @@ fn start(case: &Case) -> Result<PeriodicMhd3> {
     )
 }
 
+/// Exact cell averages of B at one time in the frame of the evolution.
+fn exact_field(g: &ValidatedGeometry3, case: &Case, time: f64) -> Result<Vec<Vec3>> {
+    moving_mesh::parallel::map(g.cells().len(), |i| -> Result<Vec3> {
+        let cell = g.cell_ref(i)?;
+        Ok(case
+            .wave
+            .sample_boosted(g, cell, time, case.boost)?
+            .mean_field)
+    })
+    .into_iter()
+    .collect()
+}
+
 /// Volume-weighted magnetic L1 over the amplitude, transverse gain, and the
 /// raw and paired RMS divergences for the three independent operators.
 fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
@@ -250,14 +285,7 @@ fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
     let fits = (0..count)
         .map(|i| mesh.fit(i, FitOrder3::Linear))
         .collect::<std::result::Result<Vec<_>, _>>()?;
-    let exact = moving_mesh::parallel::map(count, |i| -> Result<Vec3> {
-        let wave = case.wave;
-        Ok(wave
-            .sample_boosted(g, g.cell_ref(i)?, sim.time(), case.boost)?
-            .mean_field)
-    })
-    .into_iter()
-    .collect::<Result<Vec<_>>>()?;
+    let exact = exact_field(g, case, sim.time())?;
     let mean = case.wave.model()?.mean_field;
     let (mut l1, mut cross, mut power, mut volume) = (0., 0., 0., 0.);
     for ((cell, b), t) in g.cells().iter().zip(sim.field()).zip(&exact) {
@@ -312,13 +340,18 @@ struct Checks {
     iterations: usize,
     density: Option<f64>,
     pressure: Option<f64>,
+    /// Largest component drift of the volume mean of B from its target.
+    mean: f64,
 }
 
 impl Checks {
-    fn add(&mut self, report: &StepReport3) -> Result<()> {
+    fn add(&mut self, report: &StepReport3, model: &Model3) -> Result<()> {
         for stage in [&report.predictor, &report.corrector] {
             self.gcl = self.gcl.max(stage.max_gcl_residual);
             self.solve = self.solve.max(stage.solve.true_residual);
+            for (b, target) in stage.mean_field.iter().zip(model.mean_field) {
+                self.mean = self.mean.max((b - target).abs() / model.field_scale);
+            }
             self.iterations += stage.solve.iterations;
             let least = |old: Option<f64>, x: f64| Some(old.map_or(x, |y| y.min(x)));
             self.density = least(self.density, stage.min_density);
@@ -344,7 +377,13 @@ fn totals(sim: &PeriodicMhd3) -> [f64; 5] {
     })
 }
 
-fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> Result<()> {
+fn execute(
+    case: &Case,
+    identity: &[u8],
+    output: &str,
+    parent: Option<&str>,
+    trace: Option<&str>,
+) -> Result<()> {
     let clock = Instant::now();
     let (mut sim, first) = if let Some(path) = parent {
         let (sim, metadata) = PeriodicMhd3::from_checkpoint(&std::fs::read(path)?)?;
@@ -362,7 +401,14 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
         observe(&sim, case, 0)?;
     }
     let period = ObliqueWave3::end_time();
+    let model = boosted_model(case)?;
     let before = totals(&sim);
+    let mut trace = trace
+        .map(|path| -> Result<_> {
+            let file = std::io::BufWriter::new(std::fs::File::create(path)?);
+            gauge::Trace::new(file, &sim, case)
+        })
+        .transpose()?;
     for index in first..case.stop {
         let mut checks = Checks::default();
         let end = case.end(index, period);
@@ -384,8 +430,21 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
                 Some(plan) if case.level == 8 => sim.certified_event_branch(8, plan)?,
                 Some(plan) => sim.certified_coarse_branch(case.level, plan)?,
             };
-            while let Some(step) = branch.advance()? {
-                checks.add(&step.report)?;
+            for k in 0.. {
+                let opening = match (&trace, branch.knots().get(k..k + 2)) {
+                    (Some(trace), Some(&[from, to])) => {
+                        let dt = macro_clock.interval(from, to)?.step_arg;
+                        Some((dt, trace.open(branch.state(), dt)?))
+                    }
+                    _ => None,
+                };
+                let Some(step) = branch.advance()? else {
+                    break;
+                };
+                if let (Some(trace), Some((dt, opening))) = (&mut trace, opening) {
+                    trace.close(opening, &branch, dt, &step.predictor)?;
+                }
+                checks.add(&step.report, &model)?;
                 intervals += 1;
             }
             sim = branch.finish()?;
@@ -398,7 +457,7 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
                 } else {
                     origin + (end - origin) * k as f64 / steps as f64
                 };
-                checks.add(&sim.step(target - sim.time())?)?;
+                checks.add(&sim.step(target - sim.time())?, &model)?;
                 intervals += 1;
             }
         }
@@ -423,6 +482,7 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
             .map(|((a, b), s)| ((a - b) / s).abs())
             .fold(0., f64::max);
         println!("BUDGET {} {drift:.3e}", index + 1);
+        println!("MEAN {} {:.3e}", index + 1, checks.mean);
         if drift > 1e-10 {
             return Err("gas budget check failed".into());
         }
@@ -432,6 +492,9 @@ fn execute(case: &Case, identity: &[u8], output: &str, parent: Option<&str>) -> 
         std::fs::write(&temporary, sim.checkpoint_bytes(&metadata)?)?;
         std::fs::rename(&temporary, output)?;
         std::io::stdout().flush()?;
+    }
+    if let Some(trace) = trace {
+        trace.finish()?;
     }
     println!("END {}", case.stop);
     Ok(())
@@ -509,6 +572,13 @@ fn plan([n, mesh, macros, threads]: [&str; 4]) -> Result<()> {
     })?
 }
 
+fn build(sites: &[Generator3]) -> Result<ValidatedGeometry3> {
+    if let Some(product) = HalfSpaceOracle3::try_supported_product(DOMAIN, sites)? {
+        return Ok(product.geometry().clone());
+    }
+    Ok(HalfSpaceOracle3::build_indexed_periodic(DOMAIN, sites)?)
+}
+
 /// Move the deforming mesh through a period without a fluid step, so that a
 /// mesh failure shows before a long run. Evaluate the sites of every stage.
 /// Build the exact cells and close their swept volumes on every stage of the
@@ -518,12 +588,6 @@ fn path([n, mesh, macros, level, threads]: [&str; 5]) -> Result<()> {
         "standing", n, mesh, "sampled", "averages", macros, level, macros, threads, "-",
     ];
     let case = parse(&args.map(str::to_owned))?;
-    let build = |sites: &[Generator3]| -> Result<ValidatedGeometry3> {
-        if let Some(product) = HalfSpaceOracle3::try_supported_product(DOMAIN, sites)? {
-            return Ok(product.geometry().clone());
-        }
-        Ok(HalfSpaceOracle3::build_indexed_periodic(DOMAIN, sites)?)
-    };
     moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
         let sites = sites(case.n, case.jitter);
         let speed = velocities(&case, &sites);
@@ -567,6 +631,12 @@ fn path([n, mesh, macros, level, threads]: [&str; 5]) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    match args.first().map(String::as_str) {
+        Some("gauge") => return gauge::run(&args[1..]),
+        Some("divergence") => return divergence::stored(&args[1..]),
+        Some("static") => return divergence::exact_potential(&args[1..]),
+        _ => {}
+    }
     if let [mode, n, mesh, macros, level, threads] = args.as_slice() {
         if mode == "path" {
             return path([n, mesh, macros, level, threads]);
@@ -581,6 +651,9 @@ fn main() -> Result<()> {
         if mode == "compare" {
             return compare([a, b]);
         }
+        if mode == "gap" {
+            return gauge::gap([a, b]);
+        }
     }
     let (own, parent) = match args.len() {
         10 => (&args[..], None),
@@ -592,7 +665,7 @@ fn main() -> Result<()> {
     let identity = own[..7].join(" ").into_bytes();
     println!("LADDER {}", own[..9].join(" "));
     moving_mesh::parallel::with_threads(own[8].parse()?, || {
-        execute(&case, &identity, &own[9], parent)
+        execute(&case, &identity, &own[9], parent, None)
     })?
 }
 

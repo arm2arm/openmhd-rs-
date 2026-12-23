@@ -3301,3 +3301,67 @@ Question 1 asked for approval of the 64³ M2 runs. Question 2 asked to push and 
 **08:55:00 · Claude Code (user, in this session, approximate UTC)**
 
 > can u sync local and git developments, PR and MR
+
+**09:35:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes do it
+
+This approved a review of nine old local branches, with private details removed and pull requests for anything still useful. Nothing useful was left to publish.
+
+**09:45:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what about milestones progress? where we are?
+
+**09:50:00 · Claude Code (user, in this session, approximate UTC)**
+
+> start the M2 field and gauge check now,  we want to finalize M2
+
+**10:15:00 · Claude Code (user, in this session, approximate UTC)**
+
+> Yes, add the new divergence limit, keep the old failure recorded; if it follows the scientific results accuracy, check literature and make the most sophisticated decisions.
+
+**09:27:00 · Claude Code (user, in this session, approximate UTC)**
+
+> ok wait for the 32³ results, then show me the errors
+
+**09:28:00 · Claude Code (user, in this session, approximate UTC)**
+
+> ok i approve long running jobs
+
+This answered the request to approve the 64³ C02 wave runs, about four nodes for four to five days on nnewl4.
+
+**11:03:00 · Claude Code (user, in this session, approximate UTC)**
+
+> push the gauge branch and open a PR: is this finished?
+
+**11:08:00 · Claude Code (user, in this session, approximate UTC)**
+
+> check if the cluster is back and show the gauge results
+
+**13:02:00 · Claude Code (user, in this session, approximate UTC)**
+
+> any developlment progress?
+
+**13:04:00 · Claude Code (user, in this session, approximate UTC)**
+
+> we have 2 ways to go to cluster direct ssh [private endpoint redacted] or over [private endpoint redacted], but if both doesnot work, use [private endpoint redacted]
+
+**15:31:00 · Claude Code (user, in this session, approximate UTC)**
+
+> you can also connect over [private route redacted] for another cluster to run tests
+
+**16:33:00 · Claude Code (user, in this session, approximate UTC)**
+
+> the estimates are very wrong, why so loong? if you use mustiple CPUs it must be a matter of hours
+
+**21:54:00 · Claude Code (user, in this session, approximate UTC)**
+
+> all runs using newton cluster nnewl2 and nnewl4  must use storage  [cluster folder redacted] folder not [home folder redacted]
+
+**22:00:00 · Claude Code (user, in this session, approximate UTC)**
+
+> review development status, show milestones  completness
+
+**22:05:00 · Claude Code (user, in this session, approximate UTC)**
+
+> /goal finalize milestones

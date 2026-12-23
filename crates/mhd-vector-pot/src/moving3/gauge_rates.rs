@@ -1,6 +1,6 @@
 //! Read-only replay for checking the two advective gauge stages.
 use super::projection::Normal;
-use super::{DepartureSide3, InductionCorrection3, PeriodicMhd3, PredictorState3, Result, Vec3};
+use super::{DepartureSide3, PeriodicMhd3, PredictorState3, Result, Vec3};
 use crate::auxiliary3::Velocity3;
 
 /// One cell in the same order as `PeriodicMhd3::cells`. All rates are
@@ -34,7 +34,8 @@ impl PeriodicMhd3 {
     /// call on its accepted endpoint to replay the incoming stage instead.
     /// Pass the full positive interval dt in either case. For the Heun
     /// update add half the opening correction and the predictor correction.
-    /// This diagnostic only covers the globally stepped screened method.
+    /// The correction uses the selected solve, including its second pass. This
+    /// diagnostic only covers globally stepped single-energy states.
     pub fn gauge_rates(
         &self,
         dt: f64,
@@ -61,8 +62,8 @@ impl PeriodicMhd3 {
         predictor: Option<&PredictorState3>,
         screen: Option<&mut Vec<ScreenRate3>>,
     ) -> Result<Vec<GaugeRate3>> {
-        if self.dual.is_some() || self.induction_correction() != InductionCorrection3::Screened {
-            return Err("gauge replay requires single-energy screened induction".into());
+        if self.dual.is_some() {
+            return Err("gauge replay requires a single total energy".into());
         }
         let rebuilt;
         let (cells, closure, side, scale) = if let Some(p) = predictor {
