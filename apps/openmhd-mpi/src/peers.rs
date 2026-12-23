@@ -13,11 +13,13 @@ use std::sync::{
 
 type Table = Vec<Vec<f64>>;
 type Reply = Result<Table, String>;
+/// The rows for each peer and the number of words expected from each.
+type Request = (Table, Vec<usize>);
 
 struct Link {
     rank: usize,
     size: usize,
-    ends: Mutex<(Sender<(Table, Vec<usize>)>, Receiver<Reply>)>,
+    ends: Mutex<(Sender<Request>, Receiver<Reply>)>,
     times: Arc<Times>,
 }
 
