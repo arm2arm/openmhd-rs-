@@ -1,6 +1,9 @@
 //! Gauge check on displaced deforming cells. See benchmarks/m2/gauge-moving.
 use super::*;
-use mhd_vector_pot::moving3::{CellState3, GaugeRate3, PredictorState3, event::FrozenEventBranch3};
+use mhd_vector_pot::moving3::{CellState3, GaugeRate3, PredictorState3};
+
+/// The gauge check is registered for the two C02 waves only.
+const AMPLITUDE: f64 = 0.1;
 
 /// RMS of the physical wave potential, 0.1 / (2π√14).
 fn wave_potential() -> f64 {
@@ -155,6 +158,9 @@ pub(super) fn run(args: &[String]) -> Result<()> {
         wave, n, "jitter", "sampled", "averages", macros, level, stop, threads, output,
     ];
     let mut case = parse(&own.map(|s: &str| s.to_owned()))?;
+    if case.flow || strong(case.wave) {
+        return Err(usage());
+    }
     case.boost = match frame.as_str() {
         "rest" => [0.; 3],
         "boosted" => RIGID_VELOCITY.map(|w| -w),
@@ -287,6 +293,9 @@ pub(super) fn series(args: &[String]) -> Result<()> {
     ];
     let cases = [0., 1.].map(|gradient| -> Result<Case> {
         let mut case = parse(&own.map(|s: &str| s.to_owned()))?;
+        if case.flow || strong(case.wave) {
+            return Err(usage());
+        }
         if frame == "boosted" && motion == "sampled" {
             case.boost = RIGID_VELOCITY.map(|w| -w);
         } else if frame != "rest" {

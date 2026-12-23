@@ -62,6 +62,8 @@ pub struct HeunInterval3 {
 /// Base levels of the opt-in coarse schedule. The registered refinement
 /// triplet starts at level 8 and does not use them.
 const COARSE_LEVELS: std::ops::RangeInclusive<u8> = 3..=7;
+/// Uniform nodes alone need no room for guards around an event.
+const UNIFORM_LEVELS: std::ops::RangeInclusive<u8> = 1..=7;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DyadicClock3 {
@@ -256,7 +258,12 @@ impl DyadicClock3 {
 
     /// Uniform nodes below level 8 with every supplied event node retained.
     pub fn coarse_branch(&self, base: u8, witnesses: &[u32]) -> Result<Vec<u32>> {
-        if !COARSE_LEVELS.contains(&base) {
+        let allowed = if witnesses.is_empty() {
+            UNIFORM_LEVELS
+        } else {
+            COARSE_LEVELS
+        };
+        if !allowed.contains(&base) {
             return Err(GeometryError3::InvalidTopology("invalid coarse base level"));
         }
         self.uniform_with(base, witnesses)

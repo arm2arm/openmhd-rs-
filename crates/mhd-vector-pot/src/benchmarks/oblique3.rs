@@ -16,6 +16,21 @@ pub enum ObliqueWave3 {
     Travelling,
     Standing,
     TravellingLowBeta,
+    /// Amplitude 0.5 along (1, 1, 1) in the rest frame of the guide direction.
+    /// A circular wave with uniform density and pressure is an exact solution
+    /// at any amplitude.
+    Strong,
+    /// The strong wave in the frame where the pattern stands still and the
+    /// gas streams through it.
+    StrongStanding,
+}
+
+struct Shape {
+    wave: Vec3,
+    amplitude: f64,
+    pressure: f64,
+    /// Gas speed along the guide field.
+    parallel: f64,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -26,24 +41,58 @@ pub struct WaveCell3 {
 }
 
 impl ObliqueWave3 {
+    /// One period of the registered C02 waves.
     pub fn end_time() -> f64 {
         1. / 14_f64.sqrt()
     }
 
-    fn parallel_speed(self) -> f64 {
-        match self {
-            Self::Travelling | Self::TravellingLowBeta => 0.,
-            Self::Standing => 1.,
+    fn shape(self) -> Shape {
+        let (wave, amplitude) = match self {
+            Self::Strong | Self::StrongStanding => ([1.; 3], 0.5),
+            _ => (WAVE, AMPLITUDE),
+        };
+        Shape {
+            wave,
+            amplitude,
+            pressure: match self {
+                Self::TravellingLowBeta => LOW_BETA_PRESSURE,
+                _ => PRESSURE,
+            },
+            parallel: match self {
+                Self::Standing | Self::StrongStanding => 1.,
+                _ => 0.,
+            },
         }
     }
 
+    /// Transverse amplitude of B and of the gas velocity.
+    pub fn amplitude(self) -> f64 {
+        self.shape().amplitude
+    }
+
+    /// Uniform gas pressure of the exact solution.
+    pub fn pressure(self) -> f64 {
+        self.shape().pressure
+    }
+
+    /// Wavelengths per unit length. The Alfvén speed along the wave is one.
+    pub fn wavenumber(self) -> f64 {
+        let wave = self.shape().wave;
+        dot(wave, wave).sqrt()
+    }
+
+    pub fn period(self) -> f64 {
+        1. / self.wavenumber()
+    }
+
     pub fn model(self) -> Result<Model3> {
-        let guide = WAVE.map(|x| x / 14_f64.sqrt());
+        let shape = self.shape();
+        let guide = shape.wave.map(|x| x / self.wavenumber());
         Ok(Model3 {
             eos: IdealGas::new(GAMMA)?,
             mean_field: guide,
-            reference_velocity: guide.map(|b| self.parallel_speed() * b),
-            field_scale: (1. + AMPLITUDE * AMPLITUDE).sqrt(),
+            reference_velocity: guide.map(|b| shape.parallel * b),
+            field_scale: (1. + shape.amplitude * shape.amplitude).sqrt(),
         })
     }
 
@@ -75,12 +124,17 @@ impl ObliqueWave3 {
             return Err("the C02 wave requires the periodic unit cube".into());
         }
         let cell = geometry.cell(owner)?;
-        let parallel = self.parallel_speed();
-        let wavenumber = 14_f64.sqrt();
-        let mut turns = dot(WAVE, cell.generator.position) + wavenumber * (1. - parallel) * time;
+        let Shape {
+            wave,
+            amplitude,
+            pressure,
+            parallel,
+        } = self.shape();
+        let wavenumber = self.wavenumber();
+        let mut turns = dot(wave, cell.generator.position) + wavenumber * (1. - parallel) * time;
         let boosted = boost != [0.; 3];
         if boosted {
-            turns -= dot(WAVE, boost) * time;
+            turns -= dot(wave, boost) * time;
         }
         if !turns.is_finite() {
             return Err("nonfinite C02 phase".into());
@@ -92,13 +146,13 @@ impl ObliqueWave3 {
             let mut vertices = face.vertices();
             let a = vertices.next().ok_or("missing wave-cell face pivot")?;
             let mut b = vertices.next().ok_or("missing wave-cell face edge")?;
-            let ka = dot(WAVE, a);
-            let mut kb = dot(WAVE, b);
+            let ka = dot(wave, a);
+            let mut kb = dot(wave, b);
             for (i, c) in vertices.enumerate() {
                 let dv = face
                     .retained_tetrahedron_volume(i)
                     .unwrap_or_else(|| dot(a, cross(b, c)) / 6.);
-                let kc = dot(WAVE, c);
+                let kc = dot(wave, c);
                 if !dv.is_finite() || dv < 0. {
                     return Err("invalid oriented volume in C02 cell".into());
                 }
@@ -116,23 +170,20 @@ impl ObliqueWave3 {
         {
             return Err("C02 tetrahedra do not reproduce the cell volume".into());
         }
-        let guide = WAVE.map(|x| x / wavenumber);
-        let e1 = [2. / 5_f64.sqrt(), -1. / 5_f64.sqrt(), 0.];
+        let guide = wave.map(|x| x / wavenumber);
+        let across = (wave[0] * wave[0] + wave[1] * wave[1]).sqrt();
+        let e1 = [wave[1] / across, -wave[0] / across, 0.];
         let e2 = cross(guide, e1);
         let transverse = |s: f64, c: f64| -> Vec3 {
-            std::array::from_fn(|k| AMPLITUDE * (e1[k] * s + e2[k] * c))
+            std::array::from_fn(|k| amplitude * (e1[k] * s + e2[k] * c))
         };
         let mean = transverse(sine / volume, cosine / volume);
-        let centroid_turns = turns + dot(WAVE, cell.centroid_offset);
+        let centroid_turns = turns + dot(wave, cell.centroid_offset);
         let (point_s, point_c) = phase_sin_cos(centroid_turns);
         let potential = transverse(point_s, point_c).map(|x| x / (TAU * wavenumber));
         let velocity: Vec3 = std::array::from_fn(|k| parallel * guide[k] + mean[k]);
-        let pressure = match self {
-            Self::TravellingLowBeta => LOW_BETA_PRESSURE,
-            Self::Travelling | Self::Standing => PRESSURE,
-        };
         let energy =
-            pressure / (GAMMA - 1.) + (parallel * parallel + 1.) / 2. + AMPLITUDE * AMPLITUDE;
+            pressure / (GAMMA - 1.) + (parallel * parallel + 1.) / 2. + amplitude * amplitude;
         let mut conserved =
             [1., velocity[0], velocity[1], velocity[2], energy].map(|q| cell.volume * q);
         if boosted {

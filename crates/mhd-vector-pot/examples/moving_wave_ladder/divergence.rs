@@ -13,7 +13,14 @@ fn operators(d: &IndependentDivergence3) -> [&[f64]; 3] {
 /// pair over the amplitude, RMS of the pair over the physical gradient, the
 /// largest h|D(B)|/|B|, the volume sum over the amplitude, then for the
 /// injected field its paired RMS over the gradient, the gain and correlation.
-fn report(label: &str, g: &ValidatedGeometry3, field: &[Vec3], exact: &[Vec3]) -> Result<()> {
+fn report(
+    label: &str,
+    case: &Case,
+    g: &ValidatedGeometry3,
+    field: &[Vec3],
+    exact: &[Vec3],
+) -> Result<()> {
+    let amplitude = case.wave.amplitude();
     let mesh = OperatorMesh3::from_validated(g)?;
     let fits = moving_mesh::parallel::map(g.cells().len(), |i| mesh.fit(i, FitOrder3::Linear))
         .into_iter()
@@ -32,7 +39,7 @@ fn report(label: &str, g: &ValidatedGeometry3, field: &[Vec3], exact: &[Vec3]) -
         let c = &g.cells()[i];
         c.generator.position[0] + c.centroid_offset[0]
     };
-    let wave = |i: usize| 0.25 * AMPLITUDE * (TAU * x(i)).sin();
+    let wave = |i: usize| 0.25 * amplitude * (TAU * x(i)).sin();
     let shift = average(&wave);
     let injected: Vec<Vec3> = field
         .iter()
@@ -44,11 +51,11 @@ fn report(label: &str, g: &ValidatedGeometry3, field: &[Vec3], exact: &[Vec3]) -
     println!(
         "FIELD {label} {} {:.10e}",
         g.cells().len(),
-        error / AMPLITUDE
+        error / amplitude
     );
     let of = |b: &[Vec3]| independent_divergence(&mesh, b, &fits);
     let (raw, reference, changed) = (of(field)?, of(exact)?, of(&injected)?);
-    let gradient = TAU * 14_f64.sqrt() * AMPLITUDE;
+    let gradient = TAU * case.wave.wavenumber() * amplitude;
     let rows = operators(&raw)
         .into_iter()
         .zip(operators(&reference))
@@ -62,7 +69,7 @@ fn report(label: &str, g: &ValidatedGeometry3, field: &[Vec3], exact: &[Vec3]) -
             .fold(0., f64::max);
         let (response, model) = (
             |i: usize| changed[i] - raw[i],
-            |i: usize| 0.25 * AMPLITUDE * TAU * (TAU * x(i)).cos(),
+            |i: usize| 0.25 * amplitude * TAU * (TAU * x(i)).cos(),
         );
         let power = average(&|i| model(i).powi(2));
         let cross = average(&|i| response(i) * model(i));
@@ -71,7 +78,7 @@ fn report(label: &str, g: &ValidatedGeometry3, field: &[Vec3], exact: &[Vec3]) -
             rms(&|i| raw[i]),
             rms(&|i| exact[i]),
             rms(&pair),
-            rms(&|i| h(i) * pair(i)) / AMPLITUDE,
+            rms(&|i| h(i) * pair(i)) / amplitude,
             rms(&pair) / gradient,
             volume
                 .iter()
@@ -79,7 +86,7 @@ fn report(label: &str, g: &ValidatedGeometry3, field: &[Vec3], exact: &[Vec3]) -
                 .map(|(v, d)| v * d)
                 .sum::<f64>()
                 .abs()
-                / AMPLITUDE,
+                / amplitude,
             rms(&|i| changed[i] - exact[i]) / gradient,
             cross / power,
             cross / (power.sqrt() * rms(&response)),
@@ -106,7 +113,7 @@ pub(super) fn stored(args: &[String]) -> Result<()> {
             let label = identity.replace(' ', "-");
             println!("STORED {label} {done} {:.17e}", sim.time());
             let exact = exact_field(sim.geometry(), &case, sim.time())?;
-            report(&label, sim.geometry(), sim.field(), &exact)?;
+            report(&label, &case, sim.geometry(), sim.field(), &exact)?;
         }
         Ok(())
     })?
@@ -138,6 +145,12 @@ pub(super) fn exact_potential(args: &[String]) -> Result<()> {
             .into_iter()
             .map(|b| std::array::from_fn(|k| b[k] + mean[k]))
             .collect();
-        report(&format!("static-{wave}-{n}-{mesh}"), &g, &field, &exact)
+        report(
+            &format!("static-{wave}-{n}-{mesh}"),
+            &case,
+            &g,
+            &field,
+            &exact,
+        )
     })?
 }

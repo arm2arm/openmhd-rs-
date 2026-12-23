@@ -10,7 +10,7 @@ use moving_mesh::three_d::{
     Generator3, GeometryEpoch3, ValidatedGeometry3, Vec3,
     kinetic::{
         clock::{DyadicClock3, StageTime3},
-        frozen_periodic_cloud3, rounded_endpoint_velocities3,
+        frozen_periodic_cloud3, rounded_endpoint_velocities3, sampled_periodic_cloud3,
     },
     operator_mesh::CellId,
     sweeps::SharedSweeps3,
@@ -35,6 +35,16 @@ impl MidpointPath3 {
             Self::RoundedEndpoint => ROUNDED_ENDPOINT_PROFILE,
         }
     }
+}
+
+/// How the discarded half step places its sites.
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum Half {
+    Frozen,
+    /// One Cartesian product with x-directed motion.
+    Planar,
+    /// Uniform steps without a certificate, rounded once at the lower seam.
+    Sampled,
 }
 
 /// SM1 with alpha=1/4, or the separately named alpha=0 control.
@@ -185,7 +195,21 @@ impl PeriodicMhd3 {
         clock: DyadicClock3,
         law: MeshMotionLaw3,
     ) -> Result<MidpointPrediction3> {
-        self.predict_motion(clock, law, false)
+        self.predict_motion(clock, law, Half::Frozen)
+    }
+
+    /// This accepted state with the mesh velocities that the flow at the middle
+    /// of `clock` prescribes. Follow it on the same clock with
+    /// `sampled_coarse_branch` or a certified branch. Nothing here certifies
+    /// contacts or compares refinements.
+    pub fn with_midpoint_velocity(
+        &self,
+        clock: DyadicClock3,
+        law: MeshMotionLaw3,
+    ) -> Result<(Self, MidpointPrediction3)> {
+        let prediction = self.predict_motion(clock, law, Half::Sampled)?;
+        let bound = self.rebuild_midpoint_base(prediction.frozen_velocity.clone())?;
+        Ok((bound, prediction))
     }
 
     /// One product-mesh step for a periodic, x-directed planar flow in code units.
@@ -199,7 +223,7 @@ impl PeriodicMhd3 {
         if !self.epoch.support.is_cartesian_product() {
             return Err("planar midpoint requires a periodic Cartesian product".into());
         }
-        let prediction = self.predict_motion(clock, law, true)?;
+        let prediction = self.predict_motion(clock, law, Half::Planar)?;
         let mut trial = self.rebuild_midpoint_base(prediction.frozen_velocity.clone())?;
         let report = trial.step(clock.interval(0, clock.ticks())?.step_arg)?;
         *self = trial;
@@ -210,8 +234,9 @@ impl PeriodicMhd3 {
         &self,
         clock: DyadicClock3,
         law: MeshMotionLaw3,
-        planar: bool,
+        half: Half,
     ) -> Result<MidpointPrediction3> {
+        let planar = half == Half::Planar;
         if self.epoch.translation.is_some() {
             return Err("split translation requires a prescribed event trajectory".into());
         }
@@ -228,7 +253,11 @@ impl PeriodicMhd3 {
         let base = self.rebuild_midpoint_base(w0)?;
         base.check_interval(dt, interval.end.time_arg)?;
         let old_geometry = base.geometry();
-        let sites = frozen_periodic_cloud3(old_geometry, &base.velocity, interval.end.elapsed_arg)?;
+        let elapsed = interval.end.elapsed_arg;
+        let sites = match half {
+            Half::Sampled => sampled_periodic_cloud3(old_geometry, &base.velocity, elapsed)?,
+            _ => frozen_periodic_cloud3(old_geometry, &base.velocity, elapsed)?,
+        };
         let end = Epoch::new(old_geometry.domain(), &sites, &base.velocity, base.methods)?;
         let midpoint_geometry = end.support.geometry();
         let sweep = SharedSweeps3::euler(
@@ -718,5 +747,136 @@ mod tests {
             sim.checkpoint_bytes(CHECKPOINT).unwrap(),
             reviewed_checkpoint.unwrap()
         );
+    }
+
+    /// Displaced sites with a strong wave on the compact profile.
+    fn strong_wave(wave: crate::benchmarks::oblique3::ObliqueWave3) -> PeriodicMhd3 {
+        use crate::moving3::{FaceReconstruction3, InductionCorrection3};
+        // The indexed cell builder starts at this size and is much faster.
+        const SIDE: usize = 8;
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..SIDE.pow(3))
+            .map(|i| {
+                let index = [i / (SIDE * SIDE), i / SIDE % SIDE, i % SIDE];
+                Generator3 {
+                    id: CellId::new(
+                        format!("{:016x}{:016x}", 305_u64, i as u64 + 1)
+                            .parse()
+                            .unwrap(),
+                    ),
+                    position: std::array::from_fn(|k| {
+                        let shift = ((i * 37 + k * 53) % 64) as f64 / 64. - 0.5;
+                        (index[k] as f64 + 0.5 + 0.25 * shift) / SIDE as f64
+                    }),
+                    winding: Image3::ZERO,
+                }
+            })
+            .collect();
+        PeriodicMhd3::from_conserved_integrals_with_projected_field(
+            domain,
+            &sites,
+            sites.iter().map(|g| (g.id, [0.; 3])).collect(),
+            wave.model().unwrap(),
+            CoupledMethods3 {
+                magnetic: MagneticReconstruction3::PeriodicMetricCompact,
+                face: FaceReconstruction3::CompactCellAverages,
+                correction: InductionCorrection3::MeshScaledResidualLattice,
+                ..CoupledMethods3::default()
+            },
+            |g, owner| {
+                let sample = wave.sample(g, owner, 0.)?;
+                Ok((sample.state, sample.mean_field))
+            },
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn a_new_velocity_on_the_same_cells_matches_a_complete_build() {
+        let sim = strong_wave(crate::benchmarks::oblique3::ObliqueWave3::Strong);
+        let sites: Vec<_> = sim.geometry().cells().iter().map(|c| c.generator).collect();
+        let speeds: BTreeMap<_, _> = sites
+            .iter()
+            .map(|g| (g.id, [0.3 * g.position[1], -0.2 * g.position[2], 0.1]))
+            .collect();
+        assert!(sim.epoch.with_velocity(&speeds, sim.methods).is_some());
+        let quick = sim.rebuild_for_velocity(&sites, speeds.clone()).unwrap();
+        let state = sim.state.clone();
+        let complete = PeriodicMhd3::assemble_integrals(
+            sim.geometry().domain(),
+            &sites,
+            (speeds, None),
+            sim.model,
+            sim.methods,
+            Some(crate::moving3::Continuation {
+                time: sim.time,
+                origin: sim.origin,
+                gauge_offset: sim.gauge_offset,
+                initial_totals: sim.initial_totals,
+                injected_energy: 0.,
+            }),
+            |g, owner| Ok(state[g.cell(owner).map(|_| owner.index() as usize)?]),
+        )
+        .unwrap();
+        assert!(std::sync::Arc::ptr_eq(
+            &quick.epoch.support,
+            &sim.epoch.support
+        ));
+        let bytes = |sim: &PeriodicMhd3| sim.checkpoint_bytes(b"velocity").unwrap();
+        assert_eq!(bytes(&quick), bytes(&complete));
+        let clock = DyadicClock3::new(0., 1. / 512., 1.).unwrap();
+        let ends = [quick, complete].map(|sim| {
+            let mut branch = sim.sampled_coarse_branch(1, clock).unwrap();
+            while branch.advance().unwrap().is_some() {}
+            bytes(&branch.finish().unwrap())
+        });
+        assert_eq!(ends[0], ends[1]);
+    }
+
+    #[test]
+    fn a_mesh_that_follows_the_strong_wave_keeps_its_budgets_in_both_frames() {
+        use crate::benchmarks::oblique3::ObliqueWave3;
+        let clock = DyadicClock3::new(0., 1. / 512., 1.).unwrap();
+        let guide = ObliqueWave3::Strong.model().unwrap().mean_field;
+        let ends = [ObliqueWave3::Strong, ObliqueWave3::StrongStanding].map(|wave| {
+            let sim = strong_wave(wave);
+            let law = MeshMotionLaw3::CentroidRegularized;
+            let (bound, middle) = sim.with_midpoint_velocity(clock, law).unwrap();
+            assert_eq!(bound.velocity, middle.frozen_velocity);
+            assert_eq!(bound.time(), 0.);
+            let mut branch = bound.sampled_coarse_branch(1, clock).unwrap();
+            while let Some(step) = branch.advance().unwrap() {
+                assert!(step.report.corrector.max_gcl_residual <= 1e-12);
+            }
+            let end = branch.finish().unwrap();
+            for ((a, b), scale) in crate::moving3::totals(&end.state)
+                .into_iter()
+                .zip(sim.initial_totals)
+                .zip(sim.conservation_scales())
+            {
+                assert!((a - b).abs() <= 1e-13 * scale);
+            }
+            end
+        });
+        // The same mesh and field in a frame that moves along the guide field.
+        for (i, (a, b)) in ends[0]
+            .primitives()
+            .iter()
+            .zip(ends[1].primitives())
+            .enumerate()
+        {
+            assert!((a.density - b.density).abs() <= 1e-10, "{i}");
+            for (k, stream) in guide.iter().enumerate() {
+                assert!(
+                    (a.velocity[k] + stream - b.velocity[k]).abs() <= 1e-10,
+                    "{i}"
+                );
+                assert!((a.magnetic[k] - b.magnetic[k]).abs() <= 1e-10, "{i}");
+            }
+        }
     }
 }

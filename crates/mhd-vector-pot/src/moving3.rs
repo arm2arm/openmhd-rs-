@@ -557,7 +557,7 @@ struct Epoch {
     incoming: Option<MagneticStage>,
     screen: ScreenedCurl,
     fits: Arc<LinearFits>,
-    face_fits: Option<CellAverageFaceFits>,
+    face_fits: Option<Arc<CellAverageFaceFits>>,
     lines: Option<cartesian::Lines>,
     gas_limiter_faces: Option<Vec<bool>>,
     limit_potential_on_resolved_faces: bool,
@@ -626,6 +626,42 @@ impl Epoch {
                     && current.winding == next.winding
                     && current.position.map(f64::to_bits) == next.position.map(f64::to_bits)
             })
+    }
+
+    /// The epoch of the same cells under other prescribed velocities. Only the
+    /// face motion and the derivative of the curl depend on them. `None` when
+    /// this epoch cannot share its static part.
+    fn with_velocity(
+        &self,
+        velocity: &BTreeMap<CellId, Vec3>,
+        methods: CoupledMethods3,
+    ) -> Option<Self> {
+        let shared = self.translation.is_none()
+            && self.incoming.is_none()
+            && self.lines.is_none()
+            && self.gas_limiter_faces.is_none()
+            && !self.limit_potential_on_resolved_faces
+            && self.support.support_ordinals().is_none()
+            && self.magnetic.restricted_rows().is_none()
+            && !self.fits.restricted();
+        if !shared {
+            return None;
+        }
+        let screen = self.screen.share_complete(methods.correction)?;
+        // A departure with two time sides takes the complete path.
+        let magnetic = self.magnetic.refresh_full(&self.support, velocity).ok()?;
+        Some(Self {
+            support: Arc::clone(&self.support),
+            translation: None,
+            magnetic,
+            incoming: None,
+            screen,
+            fits: Arc::clone(&self.fits),
+            face_fits: self.face_fits.clone(),
+            lines: None,
+            gas_limiter_faces: None,
+            limit_potential_on_resolved_faces: false,
+        })
     }
 
     /// Face keys include the trajectory image. Equality is transitive over
@@ -906,7 +942,7 @@ impl Epoch {
             incoming,
             screen,
             fits: Arc::new(fits),
-            face_fits,
+            face_fits: face_fits.map(Arc::new),
             lines,
             gas_limiter_faces,
             limit_potential_on_resolved_faces: methods.face
@@ -2347,6 +2383,23 @@ impl PeriodicMhd3 {
             initial_totals: self.initial_totals,
             injected_energy: 0.,
         };
+        let refreshed = if self.epoch.same_generators(sites) {
+            self.epoch.with_velocity(&velocity, self.methods)
+        } else {
+            None
+        };
+        if let Some(epoch) = refreshed {
+            let field = self.field_on_epoch(&epoch)?;
+            return Self::finish_assembly(
+                Arc::new(epoch),
+                velocity,
+                self.model,
+                self.methods,
+                Some(saved),
+                self.state.clone(),
+                field,
+            );
+        }
         Self::assemble_integrals(
             original.domain(),
             sites,

@@ -1091,10 +1091,7 @@ impl Hierarchy {
                 p.local_linear = current.fits.restricted();
                 p.local_fits = field.targets().is_some();
                 (p.local_matrix, p.matrix_rows, p.matrix_columns) = current.screen.storage();
-                p.gas_fits = current
-                    .face_fits
-                    .as_ref()
-                    .map_or(0, CellAverageFaceFits::len);
+                p.gas_fits = current.face_fits.as_ref().map_or(0, |fits| fits.len());
             });
         }
         let epoch = sim.stage(moving.as_deref())?;
