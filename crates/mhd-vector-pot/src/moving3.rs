@@ -636,7 +636,10 @@ impl Epoch {
         velocity: &BTreeMap<CellId, Vec3>,
         methods: CoupledMethods3,
     ) -> Option<Self> {
-        let shared = self.translation.is_none()
+        // The topological profile has its own refresh in `full_opening`, and this
+        // path stays the complete build that checks it.
+        let shared = methods.magnetic != MagneticReconstruction3::Topological
+            && self.translation.is_none()
             && self.incoming.is_none()
             && self.lines.is_none()
             && self.gas_limiter_faces.is_none()

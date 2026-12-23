@@ -1,6 +1,7 @@
-"""Apply PROTOCOL.md to FIELD and PAIR rows. usage: verdict.py [--fine] FILE...
+"""Apply PROTOCOL.md to FIELD and PAIR rows. usage: verdict.py [--fine | --flow] FILE...
 
---fine reads 32³, 64³ and 128³ for the localized amendment."""
+--fine reads 32³, 64³ and 128³ for the localized amendment. --flow reads 8³,
+16³ and 32³ for the waves of benchmarks/m2/flow-mesh."""
 import re
 import sys
 
@@ -15,7 +16,9 @@ def family(label):
     parts = label.split("-")
     if parts[0] in ("static", "localized"):
         return "-".join(parts[:2] + parts[3:]), int(parts[2])
-    return "-".join(["evolved", parts[0], *parts[2:4]]), int(parts[1])
+    size = next(k for k, part in enumerate(parts) if part.isdigit())
+    wave = "-".join(parts[:size])
+    return "-".join(["evolved", wave, *parts[size + 1:size + 3]]), int(parts[size])
 
 
 def slope(meshes, errors):
@@ -25,7 +28,9 @@ def slope(meshes, errors):
 def main(paths):
     fields, pairs = {}, {}
     fine = paths[:1] == ["--fine"]
-    paths, meshes = (paths[1:], (32, 64, 128)) if fine else (paths, MESHES)
+    meshes = MESHES
+    if paths[0] in ("--fine", "--flow"):
+        paths, meshes = paths[1:], (32, 64, 128) if fine else (8, 16, 32)
     for path in paths:
         for line in open(path):
             words = line.split()
