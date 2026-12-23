@@ -258,7 +258,9 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/assembly/work/test_work.py -v
 
   replays:
-    runs-on: ubuntu-latest
+    # The versions of the original measurements. Some replays compare bits, and
+    # newer runner images no longer offer this Python.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
