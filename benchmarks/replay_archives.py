@@ -2,8 +2,10 @@
 """Replay committed evidence that needs NumPy and SciPy.
 
 Each entry runs a documented command of a results page without compiled
-programs or network access, in its own process. An entry with a file compares
-the printed output with it byte for byte.
+programs or network access, in its own process. An entry with an expected file
+compares its output with it. Numbers in JSON may differ by rounding, a relative
+1e-12 or an absolute 1e-14. {out} is a file the command writes and {tmp} a
+folder with its unpacked archives.
 
 Without names it runs all but the BITWISE entries. Those compare single bits
 with the original measurement. They need its versions, Python 3.9.25, NumPy
@@ -13,9 +15,14 @@ on other processors. The remaining entries need Python 3.10 or later.
 usage: replay_archives.py [--list | --bitwise | NAME...]
 """
 
+import gzip
+import json
+import math
 import os
 import subprocess
 import sys
+import tarfile
+import tempfile
 import time
 from pathlib import Path
 
@@ -27,8 +34,18 @@ AXIAL, QUINTIC = f"{M2}/irregular-components", f"{M2}/quintic-direction"
 QUARTIC, VOLUME = f"{M2}/irregular-quartic", f"{M4}/adaptation/volume"
 PATHS = ("reana", TRACE, WITNESS, NONLINEAR, SCREENED)
 CONTACT = "tests/reference/m4_contact_gravity/6f7901a721"
+GALAXY, EVENTS = "docs/galaxy/results", "tests/reference/m2_transient_face"
+ADAPT, OWNERS = f"{M4}/adaptation", "tests/reference/m4_adaptation"
+CURL, TEMPORAL = f"{GALAXY}/m2c_moving/shared-face", f"{GALAXY}/m2c_temporal/5bb4df82c0"
+CLOUD = "benchmarks/gravity/gas-blob-moving-100"
+FALL = f"{CLOUD}/evidence/20261211-one-tff"
 
-# Page, extra module folders, command, expected output.
+
+def galaxy(page, script, *words, expected):
+    return f"docs/galaxy/{page}.md", (), [f"scripts/{script}.py", *words, "{out}"], f"{GALAXY}/{expected}"
+
+
+# Page (in benchmarks unless it starts with docs), extra module folders, command, expected output, archives to unpack.
 CASES = {
     "moving-modes-test": ("m2/alfven/moving_modes/README.md", (), [f"{M2}/alfven/moving_modes/test_measure.py"], None),
     "moving-modes": ("m2/alfven/moving_modes/README.md", (), [f"{M2}/alfven/moving_modes/measure.py"], None),
@@ -70,6 +87,64 @@ CASES = {
     "topology-clocks": ("m4/topology-clocks/RESULTS.md", (), [f"{M4}/topology-clocks/verify_archive.py"], None),
     "contact-gravity": ("m4/topology-clocks/GRAVITY.md", (), [f"{M4}/topology-clocks/verify_gravity.py", CONTACT], None),
     "contact-work": ("m4/topology-clocks/GRAVITY.md", (), [f"{M4}/topology-clocks/pm_work.py", f"{CONTACT}/traces.json.gz"], None),
+    "adaptation-gravity": ("m4/adaptation/GRAVITY.md", (), [f"{ADAPT}/verify_gravity.py", f"{OWNERS}/d32b132d95"], None),
+    "adaptation-builds": (
+        "m4/adaptation/GRAVITY.md", (),
+        [f"{ADAPT}/verify_gravity.py", "--compare", f"{OWNERS}/7f11da428d", f"{OWNERS}/779654b2bd"], None),
+    "adaptation-mpi": ("m4/adaptation/GRAVITY.md", (), [f"{ADAPT}/verify_mpi.py", f"{OWNERS}/779654b2bd"], None),
+    "transient-area": (
+        "m2/events/AREA.md", (), [f"{M2}/events/review_area.py", f"{EVENTS}_area", EVENTS, "{out}"], f"{EVENTS}_area/family.json"),
+    "kinetic-circuit": (
+        "m2/events/CIRCUITS.md", (),
+        [f"{M2}/events/review_circuit.py", "tests/reference/m2_kinetic_circuits/afda062c3f", EVENTS, "{out}"],
+        "tests/reference/m2_kinetic_circuits/afda062c3f/summary.json"),
+    "moving-cloud": (
+        "gravity/gas-blob-moving-100/ONE_TFF.md", (),
+        [f"{CLOUD}/check_one_tff.py", "--preflight", "{tmp}/build/preflight.txt", "--replay-dir", FALL,
+         "{tmp}/gravity/stdout.txt", "{tmp}/control/stdout.txt"],
+        f"{FALL}/verdict.json", [f"{FALL}/{name}.txt.gz" for name in ("build/preflight", "gravity/stdout", "control/stdout")]),
+    "tessellation": galaxy(
+        "DYNAMIC_TESSELLATION_3D", "review_dynamic_tessellation3", f"{GALAXY}/dynamic_tessellation3/measurements.tar.gz",
+        expected="dynamic_tessellation3/summary.json"),
+    "static-closure": (
+        "docs/galaxy/M2B_STATIC_OPERATORS.md", (), ["scripts/review_m2b_closure.py", "verify", "{tmp}", "{out}"],
+        f"{GALAXY}/m2b_closure/summary.json", [f"{GALAXY}/m2b_closure/*.tar.gz"]),
+    "static-operators": (
+        "docs/galaxy/M2B_STATIC_OPERATORS.md", (),
+        ["scripts/summarize_m2b_operators.py", "{tmp}/o01-gate.json", "{tmp}/O02", "{tmp}/O03", "{out}", "--polynomial-outputs", "{tmp}"],
+        f"{GALAXY}/m2b_operators/summary.json", [f"{GALAXY}/m2b_operators/workflow-outputs.tar.gz"]),
+    "centroid-rates": galaxy(
+        "M2C_CENTROID_RATES", "review_m2c_centroid", f"{GALAXY}/m2c_centroid/measurements.tar.gz", expected="m2c_centroid/summary.json"),
+    "shared-face": galaxy("M2C_MOVING_CURL_RESULTS", "review_m2c_shared_face", CURL, expected="m2c_moving/shared-face/summary.json"),
+    "unequal-wave": galaxy(
+        "M2C_MOVING_CURL_RESULTS", "review_m2c_shared_face_mixed", f"{CURL}/mixed-cube.tar.gz",
+        expected="m2c_moving/shared-face/mixed-cube.json"),
+    "cubic-roundoff": galaxy(
+        "M2C_MOVING_CURL_RESULTS", "review_m2c_cubic_roundoff", CURL, f"{CURL}/cubic-v2/measurements.tar.gz",
+        expected="m2c_moving/shared-face/cubic-v2/summary.json"),
+    "face-motion": galaxy(
+        "M2C_MOVING_CURL_RESULTS", "review_m2c_shared_motion", f"{GALAXY}/m2c_moving/face-motion-detailed.tar.gz",
+        expected="m2c_moving/face-motion.json"),
+    "smooth-restart": galaxy(
+        "M2C_SMOOTH_RESTART", "review_m2c_restart", f"{GALAXY}/m2c_smooth_restart/measurements.tar.gz",
+        expected="m2c_smooth_restart/summary.json"),
+    **{
+        name: galaxy(page, "review_m2c_spatial_ladder", "--published", f"{GALAXY}/{data}", expected=f"{data}/summary.json")
+        for name, page, data in (
+            ("spatial-ladder", "M2C_SPATIAL_REFINEMENT", "m2c_spatial/04013e0b2e"),
+            ("stationary-helix", "M2C_STATIONARY_HELIX", "m2c_stationary/9a77e38fee"),
+        )
+    },
+    **{
+        f"temporal-{field}-{planes}": galaxy(
+            "M2C_TEMPORAL_REFERENCE", "review_m2c_temporal", f"{TEMPORAL}/{field}-{planes}.tar.gz", field, planes,
+            expected=f"m2c_temporal/5bb4df82c0/{field}-{planes}.json")
+        for field in ("advection", "stationary") for planes in "46"
+    },
+    "temporal-endpoint": (
+        "docs/galaxy/M2C_TEMPORAL_REFERENCE.md", (),
+        ["scripts/review_m2c_endpoint_control.py", f"{TEMPORAL}/advection-6.tar.gz",
+         f"{GALAXY}/m2c_temporal/9d1c92a4f8/advection-6.tar.gz", "advection", "6", "{out}"], None),
 }
 
 BITWISE = ("witness", "nonlinear", "screened", "prediction", "axial")
@@ -85,19 +160,54 @@ runpy.run_path(sys.argv[0], run_name="__main__")
 """
 
 
-def replay(paths, command, expected, bitwise):
+def same(a, b):
+    """Equal up to rounding of floating-point numbers."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(same(a[key], b[key]) for key in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(map(same, a, b))
+    return a == b or isinstance(a, float) and math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-14)
+
+
+def unpack(pattern, folder):
+    """A tar archive into the folder, or a compressed file under its last two names."""
+    found = sorted(ROOT.glob(pattern))
+    if not found:
+        raise FileNotFoundError(pattern)
+    for path in found:
+        if path.name.endswith(".tar.gz"):
+            with tarfile.open(path) as archive:
+                archive.extractall(folder, filter="data")
+        else:
+            target = folder / path.parent.name / path.stem
+            target.parent.mkdir(exist_ok=True)
+            target.write_bytes(gzip.decompress(path.read_bytes()))
+
+
+def replay(bitwise, paths, command, expected, archives=()):
     """What went wrong, or None."""
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(str(ROOT / p) for p in paths))
     env.update({f"{name}_NUM_THREADS": "1" for name in ("OMP", "MKL", "OPENBLAS", "RAYON")})
     if bitwise:
         # This OpenBLAS falls back to other loops on processors it does not know.
         env["OPENBLAS_CORETYPE"] = "SkylakeX"
-    done = subprocess.run([sys.executable, "-B", "-c", START, *command], cwd=ROOT, env=env, capture_output=True)
-    if done.returncode:
-        lines = done.stderr.decode(errors="replace").strip().splitlines() or ["no message"]
-        return f"exit {done.returncode}: {lines[-1]}"
-    if expected and done.stdout != (ROOT / expected).read_bytes():
-        return f"output differs from {expected}"
+    with tempfile.TemporaryDirectory() as folder:
+        out, tmp = Path(folder) / "out.json", Path(folder) / "archives"
+        tmp.mkdir()
+        for pattern in archives:
+            unpack(pattern, tmp)
+        words = [word.replace("{out}", str(out)).replace("{tmp}", str(tmp)) for word in command]
+        done = subprocess.run([sys.executable, "-B", "-c", START, *words], cwd=ROOT, env=env, capture_output=True)
+        if done.returncode:
+            lines = done.stderr.decode(errors="replace").strip().splitlines() or ["no message"]
+            return f"exit {done.returncode}: {lines[-1]}"
+        result = out.read_bytes() if "{out}" in command else done.stdout
+    if expected:
+        want = (ROOT / expected).read_bytes()
+        if result != want and (bitwise or not same(json.loads(result), json.loads(want))):
+            return f"output differs from {expected}"
     return None
 
 
@@ -109,8 +219,8 @@ def avx512():
 
 def main(names):
     if names == ["--list"]:
-        for name, (page, _, command, _) in CASES.items():
-            print(f"{name:24} {page:44} {' '.join(command)}")
+        for name, (page, _, command, *_) in CASES.items():
+            print(f"{name:24} {page:46} {' '.join(command)}")
         return 0
     if names == ["--bitwise"]:
         names = BITWISE
@@ -121,7 +231,7 @@ def main(names):
     for name in [name for name in names if name not in skipped]:
         start = time.monotonic()
         page, *case = CASES[name]
-        wrong = replay(*case, name in BITWISE)
+        wrong = replay(name in BITWISE, *case)
         failed += [name] if wrong else []
         print(f"{'FAIL' if wrong else 'pass'} {time.monotonic() - start:6.1f} s  {name}  ({page})", wrong or "", flush=True)
     print(f"{len(names)} replays, {len(failed)} failed, {len(skipped)} skipped")
