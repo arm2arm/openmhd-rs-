@@ -1,5 +1,5 @@
 //! C02 circular Alfvén waves in the periodic unit cube, in code units with μ₀=1.
-use crate::benchmarks::harmonic::{phase_sin_cos, tetra_harmonic};
+use crate::benchmarks::harmonic::{cell_harmonic, phase_sin_cos};
 use crate::moving3::{CellState3, Model3, Result};
 use mhd_core::{IdealGas, cross, dot};
 use moving_mesh::three_d::{Boundary3, CellRef3, ValidatedGeometry3, Vec3};
@@ -139,37 +139,7 @@ impl ObliqueWave3 {
         if !turns.is_finite() {
             return Err("nonfinite C02 phase".into());
         }
-        let mut volume = 0.;
-        let mut sine = 0.;
-        let mut cosine = 0.;
-        for face in geometry.oriented_faces(owner)? {
-            let mut vertices = face.vertices();
-            let a = vertices.next().ok_or("missing wave-cell face pivot")?;
-            let mut b = vertices.next().ok_or("missing wave-cell face edge")?;
-            let ka = dot(wave, a);
-            let mut kb = dot(wave, b);
-            for (i, c) in vertices.enumerate() {
-                let dv = face
-                    .retained_tetrahedron_volume(i)
-                    .unwrap_or_else(|| dot(a, cross(b, c)) / 6.);
-                let kc = dot(wave, c);
-                if !dv.is_finite() || dv < 0. {
-                    return Err("invalid oriented volume in C02 cell".into());
-                }
-                if dv > 0. {
-                    let [s, co] = tetra_harmonic(turns, [0., ka, kb, kc])?;
-                    sine += dv * s;
-                    cosine += dv * co;
-                    volume += dv;
-                }
-                b = c;
-                kb = kc;
-            }
-        }
-        if volume <= 0. || !volume.is_finite() || (volume - cell.volume).abs() > 2e-12 * cell.volume
-        {
-            return Err("C02 tetrahedra do not reproduce the cell volume".into());
-        }
+        let ([sine, cosine], volume) = cell_harmonic(geometry, owner, wave, turns)?;
         let guide = wave.map(|x| x / wavenumber);
         let across = (wave[0] * wave[0] + wave[1] * wave[1]).sqrt();
         let e1 = [wave[1] / across, -wave[0] / across, 0.];
