@@ -8,18 +8,32 @@ use mhd_parallel::{
 use rayon::prelude::*;
 use std::ops::Range;
 
-/// One owned particle. `cost` is the measured work of the last complete step
-/// and sets the next rank boundaries. `spent` accumulates the present step.
+/// Substep levels with their own work estimate. Deeper levels share the last.
+pub(super) const LEVELS: usize = 8;
+
+/// Fixed work per particle and walk outside the tree walk, in walk units.
+const BASE_COST: i64 = 400;
+
+/// One owned particle. `cost` holds its measured work in the last walk of each
+/// level, see `compact`. It sets the rank boundaries for the next such walk.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Body {
     pub key: u64,
     pub p: ComovingParticle,
     pub bin: u8,
-    pub cost: u32,
-    pub spent: u32,
+    pub cost: [u16; LEVELS],
 }
 
-const WORDS: usize = 13;
+const WORDS: usize = 14;
+
+/// The upper half of an `f32`: any work to better than 1%.
+pub(super) fn compact(work: f64) -> u16 {
+    ((work as f32).to_bits() >> 16) as u16
+}
+
+fn work(cost: u16) -> i64 {
+    f32::from_bits(u32::from(cost) << 16) as i64
+}
 
 impl Body {
     pub fn new(p: ComovingParticle, length: f64) -> Self {
@@ -27,8 +41,7 @@ impl Body {
             key: locate(p.position, length),
             p,
             bin: 0,
-            cost: 1,
-            spent: 0,
+            cost: [0; LEVELS],
         }
     }
 
@@ -36,7 +49,8 @@ impl Body {
         let id = self.p.id.entity();
         let [x, y, z] = self.p.position.map(f64::to_bits);
         let [u, v, w] = self.p.canonical_momentum.map(f64::to_bits);
-        let work = (u64::from(self.cost) << 32) | u64::from(self.spent);
+        let pack = |c: &[u16]| c.iter().fold(0, |w, &c| (w << 16) | u64::from(c));
+        let (low, high) = self.cost.split_at(LEVELS / 2);
         for word in [
             self.key,
             id.namespace(),
@@ -48,7 +62,8 @@ impl Body {
             u,
             v,
             w,
-            work,
+            pack(low),
+            pack(high),
             u64::from(self.bin),
             !self.key,
         ] {
@@ -59,7 +74,7 @@ impl Body {
     fn read(bytes: &[u8]) -> Result<Self> {
         let word = |i: usize| u64::from_le_bytes(std::array::from_fn(|k| bytes[8 * i + k]));
         let float = |i| f64::from_bits(word(i));
-        if word(12) != !word(0) {
+        if word(13) != !word(0) {
             return Err("damaged particle record".into());
         }
         let p = ComovingParticle::from_canonical_momentum(
@@ -72,9 +87,8 @@ impl Body {
         Ok(Self {
             key: word(0),
             p,
-            bin: word(11) as u8,
-            cost: (word(10) >> 32) as u32,
-            spent: word(10) as u32,
+            bin: word(12) as u8,
+            cost: std::array::from_fn(|k| (word(10 + k / 4) >> (48 - 16 * (k % 4))) as u16),
         })
     }
 }
@@ -248,13 +262,25 @@ fn cut(costs: &[i64], ranks: usize) -> Vec<Range<usize>> {
     owned
 }
 
-/// Sort, refine, cut by cost and migrate. The result on each rank is one
-/// slice of the global (key, ID) order.
+/// Fixed charge per particle for a cut. In a substep most particles are idle.
+/// A quarter of the mean work keeps a rank below five times the mean count and
+/// costs at most a quarter in balance.
+fn charge(work: i64, total: u64, level: usize) -> i64 {
+    if level == 0 {
+        BASE_COST
+    } else {
+        BASE_COST.max(work / (4 * total as i64))
+    }
+}
+
+/// Sort, refine, cut by the cost of a level and migrate. The result on each
+/// rank is one slice of the global (key, ID) order.
 pub(super) fn decompose(
     l: &impl Reductions,
     mut bodies: Vec<Body>,
     length: f64,
     total: u64,
+    level: usize,
 ) -> Result<(Domain, Vec<Body>)> {
     let (rank, ranks) = (l.rank(), l.ranks().get());
     bodies = l.with_local_team(|| {
@@ -279,11 +305,15 @@ pub(super) fn decompose(
         mhd_parallel::map(cells.len(), |c| {
             bodies[begin(c)..ends[c]]
                 .iter()
-                .map(|b| i64::from(b.cost))
-                .sum()
+                .map(|b| work(b.cost[level]))
+                .sum::<i64>()
         })
     })?;
     l.sum_slice(&mut costs);
+    let fixed = charge(costs.iter().sum(), total, level);
+    for (cost, &t) in costs.iter_mut().zip(&cells) {
+        *cost += fixed * tops[t].count as i64;
+    }
     let owned = cut(&costs, ranks);
 
     let mut out = vec![Vec::new(); ranks];
@@ -384,12 +414,24 @@ mod tests {
         )
         .unwrap();
         let mut b = Body::new(p, 1.);
-        (b.bin, b.cost, b.spent) = (9, u32::MAX, 5);
+        (b.bin, b.cost) = (9, std::array::from_fn(|k| u16::MAX - k as u16));
         let mut bytes = Vec::new();
         b.write(&mut bytes);
         assert_eq!(bytes.len(), 8 * WORDS);
         assert_eq!(Body::read(&bytes).unwrap(), b);
         bytes[0] ^= 1;
         assert!(Body::read(&bytes).is_err());
+    }
+
+    #[test]
+    fn stored_work_is_close_and_idle_particles_still_count() {
+        assert_eq!(work(compact(0.)), 0);
+        for x in [1., 7., 1234., 67_000., 3e6, 2e9] {
+            let kept = work(compact(x)) as f64;
+            assert!(kept <= x && kept > 0.99 * x, "{x} {kept}");
+        }
+        assert_eq!(charge(8_000_000, 100, 0), BASE_COST);
+        assert_eq!(charge(8_000_000, 100, 3), 20_000);
+        assert_eq!(charge(0, 100, 3), BASE_COST);
     }
 }
