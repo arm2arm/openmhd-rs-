@@ -266,8 +266,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - run: python3 -m pip install numpy==2.5.5 scipy==1.18.1
+          python-version: '3.9'
+      - run: python3 -m pip install numpy==1.26.4 scipy==1.11.3
       - name: Replay committed evidence that needs NumPy and SciPy
         run: python3 -B benchmarks/replay_archives.py
 
