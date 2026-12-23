@@ -288,33 +288,53 @@ impl PeriodicAssembly {
             return Err(GeometryError3::InvalidLocalIndex);
         }
         self.cells.extend(piece.cells);
+        let raw = piece.raw.into_iter();
+        self.match_raw(
+            raw.flat_map(|(key, sides)| sides.into_iter().map(move |s| (key, s))),
+            sites,
+        )
+    }
+
+    /// Match sides that arrive without their cell, as [`Self::append`] does.
+    pub(super) fn append_sides(
+        &mut self,
+        sides: Vec<(FaceKey3, RawFace)>,
+        sites: &[Generator3],
+    ) -> Result<()> {
+        self.match_raw(sides, Some(sites))?;
+        self.close_matched()
+    }
+
+    fn match_raw(
+        &mut self,
+        sides: impl IntoIterator<Item = (FaceKey3, RawFace)>,
+        sites: Option<&[Generator3]>,
+    ) -> Result<()> {
         let site = |i: usize| match sites {
             Some(s) => s.get(i).copied(),
             None => self.cells.get(i).map(|c| c.generator),
         };
-        for (key, sides) in piece.raw {
-            for side in sides {
-                if self.order.contains_key(&key) {
-                    return Err(GeometryError3::FaceMismatch { key });
+        for (key, side) in sides {
+            if self.order.contains_key(&key) {
+                return Err(GeometryError3::FaceMismatch { key });
+            }
+            if let Some(other) = self.pending.remove(&key) {
+                self.pending_vertices -= other.points.len();
+                if self.order.len() >= 4_194_304 {
+                    return Err(GeometryError3::ResourceLimit("indexed shared faces"));
                 }
-                if let Some(other) = self.pending.remove(&key) {
-                    self.pending_vertices -= other.points.len();
-                    if self.order.len() >= 4_194_304 {
-                        return Err(GeometryError3::ResourceLimit("indexed shared faces"));
-                    }
-                    self.order.insert(key, self.order.len());
-                    self.matched.push(MatchedFace {
-                        key,
-                        sites: [site(other.owner), site(side.owner)],
-                        sides: [other, side],
-                    });
-                } else {
-                    self.pending_vertices += side.points.len();
-                    if self.pending_vertices > 16 * MAX_RAW_VERTICES {
-                        return Err(GeometryError3::ResourceLimit("indexed unmatched vertices"));
-                    }
-                    self.pending.insert(key, side);
+                self.order.insert(key, self.order.len());
+                self.matched.push(MatchedFace {
+                    key,
+                    sites: [site(other.owner), site(side.owner)],
+                    sides: [other, side],
+                });
+            } else {
+                self.pending_vertices += side.points.len();
+                if self.pending_vertices > 16 * MAX_RAW_VERTICES {
+                    return Err(GeometryError3::ResourceLimit("indexed unmatched vertices"));
                 }
+                self.pending.insert(key, side);
             }
         }
         Ok(())
@@ -360,20 +380,37 @@ impl PeriodicAssembly {
         Ok((self.cells, faces))
     }
 
-    pub(super) fn finish(
+    /// The cells, all closed faces in key order, and the quality so far.
+    pub(super) fn into_parts(
         mut self,
+    ) -> Result<(Vec<CellGeometry3>, Vec<ClosedFace>, GeometryQuality3)> {
+        let closed = self.take_closed()?;
+        Ok((self.cells, closed, self.quality))
+    }
+
+    pub(super) fn finish(
+        self,
         domain: Domain3,
         length: f64,
-        mut support: Option<&mut Vec<FaceSupport3>>,
+        support: Option<&mut Vec<FaceSupport3>>,
     ) -> Result<ValidatedGeometry3> {
-        let closed = self.take_closed()?;
-        let mut faces = Vec::with_capacity(closed.len());
-        if let Some(output) = &mut support {
-            output.reserve(closed.len());
-        }
-        for face in closed {
-            face.publish(&mut self.cells, &mut faces, support.as_deref_mut())?;
-        }
-        publish_geometry(domain, self.cells, faces, length, self.quality)
+        publish_closed(domain, length, self.into_parts()?, support)
     }
+}
+
+/// Number the closed faces of all cells and check the complete geometry.
+pub(super) fn publish_closed(
+    domain: Domain3,
+    length: f64,
+    (mut cells, closed, quality): (Vec<CellGeometry3>, Vec<ClosedFace>, GeometryQuality3),
+    mut support: Option<&mut Vec<FaceSupport3>>,
+) -> Result<ValidatedGeometry3> {
+    let mut faces = Vec::with_capacity(closed.len());
+    if let Some(output) = &mut support {
+        output.reserve(closed.len());
+    }
+    for face in closed {
+        face.publish(&mut cells, &mut faces, support.as_deref_mut())?;
+    }
+    publish_geometry(domain, cells, faces, length, quality)
 }

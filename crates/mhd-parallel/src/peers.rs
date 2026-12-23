@@ -34,6 +34,39 @@ pub fn noted<T>(kernel: &'static str, work: impl FnOnce() -> T) -> T {
     timed(current().as_deref(), kernel, work)
 }
 
+/// As [`Peers::exchange`] for messages whose lengths only the sender knows.
+/// Lengths travel first. The own message stays empty.
+pub fn exchange_sized(peers: &dyn Peers, out: Vec<Vec<f64>>) -> Result<Vec<Vec<f64>>, String> {
+    let rank = peers.rank();
+    let lengths = out.iter().enumerate().map(|(r, message)| {
+        let length = (r != rank).then_some(message.len() as f64);
+        length.into_iter().collect()
+    });
+    let ones: Vec<_> = (0..out.len()).map(|r| usize::from(r != rank)).collect();
+    let lengths = peers.exchange(lengths.collect(), &ones)?;
+    let counts: Vec<_> = lengths
+        .iter()
+        .map(|row| row.first().map_or(0, |&n| n as usize))
+        .collect();
+    peers.exchange(out, &counts)
+}
+
+/// Send one message to all others and return the message of each process,
+/// including the own one.
+pub fn share(peers: &dyn Peers, message: Vec<f64>) -> Result<Vec<Vec<f64>>, String> {
+    let (rank, size) = (peers.rank(), peers.size());
+    let copy = |r| {
+        if r == rank {
+            Vec::new()
+        } else {
+            message.clone()
+        }
+    };
+    let mut found = exchange_sized(peers, (0..size).map(copy).collect())?;
+    found[rank] = message;
+    Ok(found)
+}
+
 thread_local! {
     static CURRENT: RefCell<Option<Arc<dyn Peers>>> = const { RefCell::new(None) };
 }
@@ -116,6 +149,16 @@ pub mod local {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_shared_message_reaches_every_process() {
+        let found = local::run(3, |rank| {
+            share(&*current().unwrap(), vec![rank as f64; 2 * rank]).unwrap()
+        });
+        for messages in found {
+            assert_eq!(messages, [vec![], vec![1.; 2], vec![2.; 4]]);
+        }
+    }
 
     #[test]
     fn peers_exchange_unequal_messages_and_the_scope_ends() {

@@ -635,11 +635,15 @@ impl HalfSpaceOracle3 {
             IndexedPeriodicFaces3::new(domain, sites)
         })?;
         let work = cloud.clipping(support.is_some());
-        let shared = peers
-            .filter(|p| p.size() > 1)
-            .map(|p| share::Clips::new(&work, domain, &cloud.sites, p))
-            .transpose()
-            .map_err(|_| GeometryError3::InvalidTopology("shared clip exchange"))?;
+        if let Some(peers) = peers.filter(|p| p.size() > 1) {
+            let shared = share::build(&work, peers)
+                .map_err(|_| GeometryError3::InvalidTopology("shared cells"))?;
+            if let Some(parts) = shared {
+                return timed(Some(peers), "cell faces", || {
+                    assembly::publish_closed(domain, cloud.length, parts, support)
+                });
+            }
+        }
         let mut assembly = assembly::PeriodicAssembly::default();
         // Give each worker many independent owners before the ordered
         // assembly barrier. Clipping budgets vary substantially by owner.
@@ -649,12 +653,9 @@ impl HalfSpaceOracle3 {
                 cloud.sites.len(),
                 batch,
                 NonZeroUsize::MIN,
-                |owner| match &shared {
-                    Some(clips) => clips.piece(&work, owner),
-                    None => {
-                        let mut piece = OwnerAssembly::default();
-                        work.append_owner(owner, &mut piece).map(|()| piece)
-                    }
+                |owner| {
+                    let mut piece = OwnerAssembly::default();
+                    work.append_owner(owner, &mut piece).map(|()| piece)
                 },
                 |owner, piece| {
                     assembly.append(owner, piece?, &cloud.sites, &cloud.width, cloud.length)

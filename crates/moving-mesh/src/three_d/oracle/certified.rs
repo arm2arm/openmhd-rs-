@@ -53,7 +53,7 @@ fn agree<T>(layout: &dyn Exchange, value: Wire<T>) -> Wire<T> {
     value
 }
 
-pub(super) fn generation(domain: Domain3, sites: &[Generator3], owners: &[usize]) -> [u8; 32] {
+fn generation(domain: Domain3, sites: &[Generator3], owners: &[usize]) -> [u8; 32] {
     let mut id = Encoder::new();
     id.u64(FORMAT);
     id.floats(&domain.anchor);
@@ -123,7 +123,7 @@ impl OwnerClipping<'_> {
         if self.supported { FORMAT } else { PREDICTION }
     }
 
-    pub(super) fn certificate(&self, owner: usize, epoch: &[u8; 32]) -> Wire<Vec<u8>> {
+    fn certificate(&self, owner: usize, epoch: &[u8; 32]) -> Wire<Vec<u8>> {
         let planes = mesh(self.planes(self.slot(owner)?))?;
         let mut budget = Budget::default();
         let mut faces = mesh(self.clip(&planes, &mut budget))?;
@@ -170,7 +170,7 @@ impl OwnerClipping<'_> {
         Ok(seal(self.format(), &e.finish()))
     }
 
-    pub(super) fn decode_certificate(
+    fn decode_certificate(
         &self,
         owner: usize,
         epoch: &[u8; 32],
