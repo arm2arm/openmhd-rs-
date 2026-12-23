@@ -1,0 +1,40 @@
+\section{Provenance of results and figures}
+\label{app:provenance}
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \caption{Sources of the quantitative results and figures. Repository paths are relative to
+  the \texttt{openmhd-rs-} repository; run reports are archived with the project. Blog data
+  are from \citet{khalatyan2026progress} and \citet{khalatyan2026equations}.}
+  \label{tab:provenance}
+  \begin{tabular}{@{}p{2.6cm}p{7.6cm}p{3.5cm}@{}}
+    \toprule
+    Item & Source & Revision / identifier \\
+    \midrule
+    M1 acceptance & \path{HISTORY.md}; \path{tests/reference/m1_final_acceptance/} & 22 Nov 2026 \\
+    M1 wave and boost results & \path{docs/OVERVIEW.md}; \path{docs/M1_COMPLETION_RESULTS.md} & campaign A \\
+    M2a geometry & \path{docs/galaxy/M2A_FINALIZATION_STATUS.md} & \texttt{ea6b219} \\
+    M2b operator revision 2 & \path{docs/galaxy/M2B_STATIC_OPERATORS.md} & 27 Nov 2026 \\
+    M2c helix ladder & \path{docs/galaxy/M2C_SPATIAL_REFINEMENT.md} & \texttt{04013e0} \\
+    M2c moving curl & \path{docs/galaxy/M2C_MOVING_CURL_RESULTS.md} & snapshot \texttt{06e73001} \\
+    F01 low-dissipation & \path{tests/reference/m2c_one_box_transport/} & 1 Dec 2026 \\
+    Oblique-wave status & \path{docs/KNOWLEDGE_GRAPH.md}; \path{docs/ROADMAP.md} & snapshot \texttt{06e73001} \\
+    Drift 3D recovery & \path{docs/KNOWLEDGE_GRAPH.md}; 28-case REANA campaign & 16 Dec 2026 \\
+    Scaling figure & \path{benchmarks/m4/moving-bins/owners/scaling/scaling.png} & 14 Dec 2026 campaign \\
+    Rayon/MPI micro-scaling & \path{docs/images/m3_parallel/scaling.png} & snapshot \texttt{06e73001} \\
+    Restart and ownership & \path{docs/M3_PARALLEL_RESULTS.md}; blog of 17 Dec 2026 & 17 Dec 2026 \\
+    $8^3$ coupled box & \path{openmhd-cosmo-nnewl4/REPORT.md}; job 608792 & rev.\ \texttt{e3516de1} \\
+    $32^3$ $50\,\mathrm{Mpc}/h$ & \path{openmhd-lcdm-50mpc/REPORT.md}; job 608799 & rev.\ \texttt{e3516de1} \\
+    $32^3$ $100\,\mathrm{Mpc}/h$ pilot & \path{openmhd-cosmo-movie/README.md} & rev.\ \texttt{cc97257} \\
+    $64^3$ $50\,\mathrm{Mpc}/h$ & \path{openmhd-lcdm-64/REPORT.md} & rev.\ \texttt{82cd5af2} \\
+    $64^3$ $25\,\mathrm{Mpc}/h$ (in progress) & \path{openmhd-lcdm-25mpc-64/}; snapshot 33 & rev.\ \texttt{82cd5af2}; 18 Dec 2026 \\
+    Planar adaptive run & \path{benchmarks/cosmology/planar-gas/README.md}; blog of 17 Dec 2026 & 12--17 Dec 2026 \\
+    $64^3$ gravity comparison & \path{docs/C1_TREEPM.md}; \path{docs/C1_PERIODIC_DARK_MATTER.md} & snapshot \texttt{06e73001} \\
+    $50$k merger & \path{openmhd-merger-50k-82cd5af2/REPORT.md}; job 3148 & rev.\ \texttt{82cd5af2} \\
+    $100$k merger & \path{openmhd-merger-100k-82cd5af2/REPORT.md}; jobs 4581/609151 & rev.\ \texttt{82cd5af2} \\
+    $10$k published encounter & \path{benchmarks/galaxy/isolated-merger/README.md}; blog & rev.\ \texttt{06e73001} \\
+    Knowledge graph & \path{docs/KNOWLEDGE_GRAPH.md}; \path{docs/images/knowledge_graph/} & snapshot \texttt{06e73001} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

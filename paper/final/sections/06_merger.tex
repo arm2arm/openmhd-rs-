@@ -1,0 +1,92 @@
+\section{Isolated galaxy-encounter experiments}
+\label{sec:merger}
+
+\subsection{Setup and physics content}
+
+The repository contains an isolated Local Group-scale encounter driver: two planar,
+isothermal, moving-Voronoi gas discs, each with an exponential surface-density profile and a
+live, truncated Navarro--Frenk--White halo, coupled to live three-dimensional gravity. The
+disks start $780$~kpc apart on a bound orbit; the orbit uses Local Group scales, and the
+outcome for the real Milky Way and Andromeda remains uncertain. We emphasise what the model is
+not: it omits stars, cooling, magnetic fields and full 3D gas dynamics, so it is not a
+calibrated prediction of the Milky Way--Andromeda encounter. It is a demanding, fully coupled
+N-body plus moving-mesh gas test that can be run at increasing resolution with the same code.
+
+The published baseline uses $10^4$ gas cells and $10^4$ halo particles per galaxy. The $501$
+outputs are $20$~Myr apart; the first $7.70$~Gyr ran on 96 cores (two MPI ranks with 48
+workers each) and the final $2.30$~Gyr on 48. The disks first passed within $31.75$~kpc at
+$4.06$~Gyr and moved apart again. To distinguish a flyby from a merger, the central material
+of each original galaxy is tracked separately: the gas centres must stay within $5$~kpc and
+the halo centres within $10$~kpc for at least $750$~Myr of sampled time. From $6.94$ to
+$7.70$~Gyr both conditions held at all 39 outputs. At $7.70$~Gyr the gas centres were
+$0.14$~kpc apart and the halo centres $0.32$~kpc apart; a separate gas knot $10.3$~kpc away
+held $10.24\%$ of all the gas within a radius of $2$~kpc, while the central aperture held
+$63.6\%$.
+
+Two diagnostics qualify the interpretation. First, at $7.70$~Gyr $44.6\%$ of the gas cells
+were smaller than the area used to soften the pressure calculation ($45.2\%$ at $10$~Gyr),
+which limits how precisely the central density can be read. Second, a single-disk control
+changes the interpretation: the gas half-mass radius of an isolated disc fell from $5.83$ to
+$2.20$~kpc by the time of the pair's first passage and reached $1.61$~kpc after $7.70$~Gyr.
+The model contracts significantly on its own, so the dense centre cannot be attributed to the
+encounter alone.
+
+Following the second gas knot for another $2.30$~Gyr answers where it went. Measuring the
+strongest gas concentration more than $5$~kpc from the common centre with a $2$~kpc aperture
+at each output, from $8.14$~Gyr onward that aperture held less than $5\%$ of the gas while
+both pairs of centres stayed together by the original distance criteria; over the final
+$760$~Myr its largest share was $1.63\%$, and at $10$~Gyr it held 229 of the 20\,000 gas cells
+($1.15\%$). At $10$~Gyr the measured gas and halo separations were both below the $1.1$~kpc
+force-softening scale. The simulation therefore resolves a sustained merger of the original
+cores, but it cannot establish that the remnant has reached equilibrium. The switch from 96
+to 48 cores reproduced the previous endpoint byte for byte.
+
+\subsection{Runs at $5\times10^4$ and $10^5$ bodies per galaxy}
+
+We extended the encounter by changing a single constant in the example driver (patching
+\texttt{const N: usize = 10\_000} to 50\,000 and 100\,000) and followed both runs to
+$10$~Gyr. Each galaxy then contains $N$ gas cells and $N$ halo particles
+($2\times10^5$ bodies per galaxy, $4\times10^5$ total, in the $50$k case; double that in the
+$100$k case).
+
+The $50$k run ran on two nodes with 16 CPUs per task. The primary job reached step 3880
+($7.76$~Gyr) under the registered coalescence criterion in $16\,593.7$~s of solver time,
+with a final sampled relative force $L_2$ error of $1.912\times10^{-3}$; a restart replay of
+steps 3870--3880 reproduced the frames byte for byte; a continuation carried the run to step
+5000 ($10$~Gyr) in $10\,634.8$~s with final force error $1.232\times10^{-3}$. After removing
+the duplicated seam, 501 unique frames were verified; the final separations are $0.030$~kpc
+in gas and $0.394$~kpc in the halos.
+
+The $100$k run followed a more eventful path and is a useful demonstration of checkpoint
+robustness: the primary job stopped at step 3840 ($7.68$~Gyr, 385 frames verified), a restart
+replay from frame 3830 reproduced frames 3830 and 3840 byte for byte, and a continuation
+reached step 4580 before the host cluster became unreachable. The same patched source was
+rebuilt on a second cluster (binary SHA-256 \texttt{dcb8336a...}), and a resume job ran
+steps 4580--5000 to $10$~Gyr; the rebuilt binary reproduced frame 4580 with identical
+positions and velocities, three cell-area values differing by one unit in the last place
+($\sim8.9\times10^{-16}$). The combined chain again contains 501 unique frames; the final
+separations are $0.444$~kpc in gas and $0.301$~kpc in the halos, with final audit
+$1.449\times10^{-3}$. Figure~\ref{fig:merger} shows the first and last frames of the $50$k
+movie; the animations (3-panel and a 4-panel variant with a de-rotated $20$~kpc gas bar
+frame around core~A) are part of the archived record.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/merger50_stills.png}
+  \caption{First frame (top) and $10$~Gyr frame (bottom) of the $5\times10^4$-per-galaxy
+  isolated encounter. Each galaxy has $5\times10^4$ planar moving-Voronoi gas cells and
+  $5\times10^4$ live halo particles; the run was integrated to $10$~Gyr in two segments with
+  native checkpoint/restart and 501 verified frames. The experiment omits magnetic fields,
+  stars, cooling and full 3D gas dynamics and is not a calibrated Milky Way--Andromeda
+  prediction.}
+  \label{fig:merger}
+\end{figure}
+
+\subsection{Caveats}
+
+The encounter runs are reproducibility and scaling demonstrations of the coupled N-body plus
+moving-mesh machinery, not converged galaxy-formation models. The resolved gas has fixed
+masses, a modified Voronoi pressure force, isothermal thermodynamics and planar geometry; the
+pressure-softening scale exceeds the size of a large fraction of cells near coalescence; and
+the isolated single-disk control shows substantial self-contraction. An interactive replay of
+the 100-particle collisionless merger is published separately \citep{khalatyan2026merger}.

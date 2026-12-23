@@ -1,0 +1,51 @@
+\section{Discussion and limitations}
+\label{sec:discussion}
+
+The evidence assembled here supports a clear assessment: the code has a well-defined,
+verified core and an equally well-defined set of open problems.
+
+On the positive side, the vector-potential moving-mesh scheme has been implemented from a
+specification without importing code from the reference implementation, and several
+independent qualifications have been passed: a fixed/rigid 2.5D MHD reference, a 3D static
+geometry oracle, a static-operator revision, a smooth moving-field refinement ladder reaching
+order $2.57$ with $0.216\%$ relative field error at $32^3$, and a scoped kinematic transport
+qualification at $32^3$ reaching $0.286$--$0.563\%$ with orders $2.63$--$2.97$. Six 3D
+magnetic checks that failed on 9 December were recovered by the opt-in Drift scheme in a
+28-case campaign, while the historical failures stayed on the record. Parallel execution
+reproduces serial results across MPI and thread layouts; pending-cell restarts preserve
+byte-identical states across rank and thread changes; and measured ownership reduces the
+per-rank cell-face storage by $87.5\%$ on eight ranks. On the fixed comoving grid, coupled gas
+and dark-matter calculations conserve mass to $\sim10^{-14}$ and energy to better than
+$0.1\%$, and they scale to $64^3$ cells and particles with a chained restart across job
+limits; a two-dimensional expanding run with live refinement grew from 4\,096 to 4\,918 gas
+cells; and the isolated encounter has been integrated to $10$~Gyr at $10^5$ bodies per galaxy
+over 501 verified frames.
+
+On the other side, six limitations constrain what can be claimed today. (i) General 3D
+moving-mesh MHD is not validated: full-period oblique-wave accuracy fails, with magnetic
+errors up to $68.8\%$ of the perturbation amplitude at $8^3$, and the deforming families of
+the C02/C03 campaigns lack completed ladders. (ii) The distributed solver still replicates the
+accepted mesh, face measurements and rollback state on every rank, so weak efficiency is
+$14.5$--$36.2\%$ and the small-problem restart improvement is not a scalability result.
+(iii) The cosmological runs use a fixed comoving grid, one global clock and zero magnetic
+field: they demonstrate the coupled conservation machinery and the pipeline from initial
+conditions to movies, not a moving-mesh cosmological MHD calculation; the only expanding
+refining-mesh run is two-dimensional and first order. The boxes are additionally
+under-resolved: the softening length equals the cell width at $32^3$ and $64^3$, their
+growth has not been tested for resolution or timestep convergence, and their display maps
+are smoothed, so no cosmological result is claimed from them. (iv) The gravity path has
+layout reproducibility at $2.18\times10^{-16}$ but a matched-box comparison that passes only
+6 of 12 power-spectrum bands and 1 of 12 timestep checks at $64^3$, so structure growth must
+not be interpreted until those errors are separated. (v) The galaxy encounter is an isothermal
+planar model whose pressure-softening scale exceeds the size of about $45\%$ of the gas cells
+near coalescence, and whose isolated single-disc control contracts substantially on its own.
+(vi) The AI-attribution is observational: hosted models, incomplete transcripts, and an event
+study that has not yet been carried out.
+
+The nearest-term scientific priorities follow directly from these limitations: close the
+oblique-wave gate on the deforming mesh; distribute the global geometry and the accepted
+state so that scaling can be measured explicitly; separate the matched-box force errors before
+interpreting growth; and build the expanding moving-mesh gas-plus-dark-matter driver whose
+scale-factor coupling is still under specification. Until those are done, the roadmap's own
+description of a production cosmological or galaxy-merger run as premature remains the
+correct assessment.

@@ -1,0 +1,86 @@
+\section{Equation and operator reference}
+\label{app:equations}
+
+This appendix collects formulas that complement the main text, following the repository
+documentation and the public equation atlas \citep{khalatyan2026equations}. They are grouped
+by purpose; all symbols follow \S\ref{sec:method}.
+
+\paragraph{Exact triangle weights.}
+For a static 3D cell with vertex coordinates $X_i=N_i/D_i$, a determinant $K$ and
+$D=D_0D_1D_2$, the area and volume weights are formed in exact dyadic arithmetic and converted
+to binary64 only after cancellation,
+\begin{equation}
+  A = \frac{K}{2DL^2u_j},\qquad
+  V = \frac{K h}{6DL^3n_j}.
+  \label{eq:exact-weights}
+\end{equation}
+
+\paragraph{Cosmological face fluxes with zero field.}
+In the coupled gas-plus-particle path (with $P_t$ the total pressure and the field terms
+dropped) the fluxes per unit area are
+\begin{equation}
+  \begin{aligned}
+    F_\rho &= \rho(v_n-w_n),\\
+    F_{\rho v} &= \rho\bv(v_n-w_n) + P_t\mathbf n - B_n\bB,\\
+    F_E &= E(v_n-w_n) + P_t v_n - B_n(\bv\cdot\bB),\\
+    F_T &= (v_n-w_n)\bB .
+  \end{aligned}
+  \label{eq:cosmo-fluxes}
+\end{equation}
+The last line includes the prescribed frame completion with $\mathbf V_{\mathrm{ref}}=\bv$.
+
+\paragraph{Prescribed density and field for the transient-face flux test.}
+\begin{equation}
+  \rho = \rho_0 + \rho_x s_x + \rho_y c_y + \rho_z s_z,\qquad
+  B_i = \overline B_i + 2\pi a\,s_i(c_{i+1}-c_{i+2}),
+  \label{eq:prescribed-density}
+\end{equation}
+with $\mathbf u=\bx-\bv t$, $s_i=\sin(2\pi u_i)$, $c_i=\cos(2\pi u_i)$ and cyclic indices.
+
+\paragraph{Compact magnetic fields.}
+A sphere of radius $R=1/5$ with $\mathbf e=(1,2,3)/\sqrt{14}$ and $q=|\mathbf d|^2/R^2$ has
+\begin{equation}
+  \bA = A_0(1-q)_+^4\,\mathbf e,\qquad
+  \bB = -\frac{8A_0}{R^2}(1-q)^3\,\mathbf d\times\mathbf e
+  \quad (q<1),
+  \label{eq:compact-sphere}
+\end{equation}
+and fields vanishing on and outside the sphere. Axial tubes of radius $R=3/10$ with
+$r=|\mathbf d_\perp|$ have
+\begin{equation}
+  \bA = A_0(R-r)_+\,\mathbf e,\qquad
+  \bB = -A_0\frac{\mathbf d_\perp}{r}\times\mathbf e
+  \quad (0<r<R).
+  \label{eq:compact-tube}
+\end{equation}
+The point curl is undefined on the axis and surface, but cell averages remain defined because
+the potential is continuous; they follow from the boundary integral
+\begin{equation}
+  \langle\bB\rangle_V = \frac{1}{V}\int_{\partial V}
+  \mathbf n\times\bA\,\dd S,
+  \label{eq:average-B}
+\end{equation}
+evaluated exactly (or with certified bounds) on each triangulated face. The continuum magnetic
+energy of the sphere,
+\begin{equation}
+  E_B = \frac{256\pi}{3}A_0^2R\int_0^1 u^4(1-u^2)^6\,\dd u,
+  \label{eq:sphere-energy}
+\end{equation}
+is an independent normalisation for the evolved energy; each unit-length tube has
+$\pi A_0^2R^2/2$.
+
+\paragraph{Physical perturbation norm.}
+The projected M1 review uses the velocity perturbations weighted by the background density plus
+the magnetic perturbations,
+\begin{equation}
+  \left[\sum_i V_i\left(\rho_{\mathrm{background},i}\,|\delta\bv_i|^2
+    + |\delta\bB_i|^2\right)\right]^{1/2},
+  \label{eq:perturbation-norm}
+\end{equation}
+with potential and $\phi$ norms reported separately because they depend on the gauge.
+
+\paragraph{Reference solution for the coupled M1 field loop.}
+The full thermodynamic state is stored with the field of the shared-face curl; the exact
+cell-average reference uses the tetrahedral phase average of Eq.~(\ref{eq:tet-mean}). For the
+F02 compact-field families the exact reference is Eq.~(\ref{eq:average-B}), with the energy
+normalisations of Eq.~(\ref{eq:sphere-energy}) and what follows it.

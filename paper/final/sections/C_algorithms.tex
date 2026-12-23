@@ -1,0 +1,111 @@
+\section{Algorithms}
+\label{app:algorithms}
+
+The following summaries reproduce the control flow of the implemented drivers at the level
+needed to audit them; they are not a substitute for the code.
+
+\begin{algorithm}[t]
+  \caption{Synchronised global step of the vector-potential solver (profile in
+  Table~\ref{tab:profiles}).}
+  \label{alg:step}
+  \begin{algorithmic}[1]
+    \Require mesh $\{V_i$, faces $a_{ij}$, centroids $\bc_i\}$; state $\bQ_i$;
+      potentials $\bA_i,\phi_i$; mean field $\bB_0$; step $\Delta t$
+    \State Build or refresh the Voronoi geometry (exact predicates; prune with
+      Eq.~\ref{eq:prune}); compute volumes, face areas, centroids, face rates
+      (Eqs.~\ref{eq:face-velocity}--\ref{eq:centroid-rates})
+    \State For each cell, fit $\bA$ over face neighbours with area weights
+      (Eq.~\ref{eq:lsq}); unlimited gradients give $\bB_i$ (Eq.~\ref{eq:curl-lsq}) and
+      $\nabla\cdot\bA=\mathrm{tr}\,G$; build a separately limited copy for faces
+    \State Reconstruct left and right states at each face centroid
+      (Eqs.~\ref{eq:face-B} or the quadratic transport of
+      Eqs.~\ref{eq:quad-transport}--\ref{eq:receiver-input2})
+    \ForAll{faces $f$}
+      \State Solve HLLD in the face rest frame and transform the flux to the laboratory frame
+        (Eq.~\ref{eq:galilean-flux})
+      \State Add $-\Delta t\,a_f f^{\mathrm{lab}}$ to one owner and $+\Delta t\,a_f
+        f^{\mathrm{lab}}$ to the other (Eq.~\ref{eq:fv-update})
+    \EndFor
+    \State Evaluate the induction rate and cleaning rate
+      (Eqs.~\ref{eq:A-evol}--\ref{eq:phi-evol}); in the Heun profile project the comoving
+      induction rate by Jacobi-preconditioned CG
+    \If{Heun profile}
+      \State Form the predictor at $t_n+\Delta t$, re-evaluate every rate, and correct
+        $\bQ^{n+1},\bA^{n+1},\phi^{n+1}$
+    \Else
+      \State Apply the paper's two-stage endpoint sequence
+    \EndIf
+    \If{mesh moves}
+      \State Move generators (fixed, rigid, fluid-following or prescribed; optional predictive
+        Lloyd correction, Eq.~\ref{eq:lloyd})
+      \State Rebuild the mesh; detect transient faces via $P(s)$ (Eq.~\ref{eq:transient-p});
+        apply the geometric-conservation correction to tolerance $10^{-12}$
+    \EndIf
+    \State Apply periodic boundaries; check mass, momentum and energy budgets; write output or
+      checkpoint if requested
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+  \caption{Individual dyadic time bins with pending deposits.}
+  \label{alg:bins}
+  \begin{algorithmic}[1]
+    \Require cell clocks as dyadic bins $\Delta t_i=2^{-k_i}\Delta t_0$; pending face records
+    \ForAll{cells}
+      \State Choose $\Delta t_i$ from the hydro CFL limit with one eighth of the starting
+        Courant limit reserved
+    \EndFor
+    \ForAll{active bin levels $\ell$ in increasing order}
+      \State Advance the active cells by $\Delta t_0 2^{-\ell}$
+      \State For each face between an active and an inactive cell, add the flux to the active
+        cell and store the opposite sign as a pending deposit for the inactive cell
+      \State Reopen faces whose two sides become active; apply pending deposits exactly once
+    \EndFor
+    \If{the local wave speed changed so that the chosen step is no longer admissible}
+      \State Roll back to the pending record and retry with a reduced step
+    \EndIf
+    \State On restart: restore clocks and pending deposits from the checkpoint; verify the
+      content hash and require bit-identical continuation
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+  \caption{Deterministic refinement insertion (planar registered rule).}
+  \label{alg:refine}
+  \begin{algorithmic}[1]
+    \Require cells with mass $m_i$, density $\rho_i$, vertices; initial count $N_{\mathrm{init}}$
+    \State Mark cells with $\rho_i>4\bar\rho$ and $m_i>0.75\,m_{\mathrm{init}}$
+    \State Sort candidates by $\rho_i m_i$ descending (ties by persistent id); accept
+      non-adjacent parents, at most $N_{\mathrm{init}}/64$
+    \ForAll{accepted parents}
+      \State Keep the parent site; insert the new site at $70\%$ of the way to the farthest
+        vertex
+      \State Clip the new polygon against every possible old donor in the periodic chart
+      \State Transfer each overlapping fraction of the donor's full conserved vector once;
+        verify coverage and conservation on both sides
+    \EndFor
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+  \caption{Short-range octree walk with periodic images (serial reference).}
+  \label{alg:tree}
+  \begin{algorithmic}[1]
+    \Require particle positions and masses; opening angle $\theta$; spline radius; Gaussian
+      cutoff $c$
+    \State Build a Barnes--Hut octree, splitting at geometric midplanes to 16 particles per
+      leaf, coincident coordinates or depth 48; store $M$, $\mathbf R$, radius and second
+      moment $\mathbf S$ per node
+    \State Traverse unordered node pairs symmetrically; for disjoint nodes $A,B$ compute
+      $\mathbf r$, $s=|\mathbf r|$ and $b=\mathrm{radius}_A+\mathrm{radius}_B$ plus a
+      round-off guard
+    \State Prune if $s-b\ge c$; accept a group only if $b<\theta s$, $s-b$ exceeds the spline
+      radius and $s+b<c$; otherwise open
+    \If{both nodes are leaves}
+      \State Evaluate the exact pair force with the same shifted potential
+    \Else
+      \State Add the monopole plus quadrupole contribution (Eqs.~\ref{eq:tree-derivs}--%
+        \ref{eq:tree-accel})
+    \EndIf
+  \end{algorithmic}
+\end{algorithm}

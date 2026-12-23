@@ -1,0 +1,48 @@
+\section{Conclusions}
+\label{sec:conclusions}
+
+We have presented OpenMHD-RS, an independent Rust implementation of vector-potential
+magnetohydrodynamics on moving Voronoi meshes, together with the complete method it
+implements, its verification ladder, parallel performance, first cosmological experiments and
+an auditable development record. Six conclusions can be drawn.
+
+\begin{enumerate}
+  \item \textbf{The vector-potential moving-mesh method is implementable independently and
+        verifiably.} Starting from a paper-to-code specification, the scheme passes a scoped
+        2.5D MHD qualification (214 cases, 58 checks), a 3D geometry oracle (252 exact
+        comparisons), a static-operator revision and a smooth moving-field convergence test
+        (order $2.57$; $0.216\%$ relative $L_1$ error at $32^3$).
+  \item \textbf{Convergence is established for smooth deformations, not for general 3D
+        waves.} The low-dissipation transport profile reaches orders $2.63$--$2.97$ on 72
+        periodic endpoints, yet full-period oblique-wave accuracy fails at $68.8\%$ of the
+        perturbation amplitude at $8^3$. The boundary between the two is the principal open
+        numerical problem.
+  \item \textbf{Parallel reproducibility is achieved; distributed state is the open
+        performance problem.} All 36 MPI/Rayon trials reproduce the serial reference and
+        pending-cell restarts are byte-identical across rank and thread changes; ownership
+        reduces per-rank face storage by $87.5\%$. Scaling remains limited by replicated
+        accepted state and geometry (weak efficiency $14.5$--$36.2\%$).
+  \item \textbf{The coupled fixed-grid driver is conservative and runs at $64^3$, but is
+        not yet a moving-mesh cosmological code.} Gas mass is conserved to
+        $4.4\times10^{-15}$ in the $8^3$ verification box, cross-layout agreement is at or below
+        $1.82\times10^{-16}$, and $32^3$ and $64^3$ $\Lambda$CDM boxes reach $z=0$ with
+        chained checkpointing. Those boxes are low-resolution demonstrations (cell width equal
+        to the softening length; no convergence study) and carry no clustering claim. The only expanding refining-mesh calculation is
+        two-dimensional, and matched-box gravity retains failures in 6 of 12 power-spectrum
+        bands and 11 of 12 timestep checks at $64^3$.
+  \item \textbf{Long galaxy encounters are reproducibly integrable, with model limitations
+        that must be quoted.} Encounters at $10^4$, $5\times10^4$ and $10^5$ gas cells plus
+        live halos per galaxy are followed to $10$~Gyr over 501 verified frames; the
+        pressure-softening scale exceeds the size of $44.6\%$ of gas cells near coalescence,
+        and an isolated-disc control contracts substantially on its own.
+  \item \textbf{The auditable-loop methodology is the transferable result.} A four-level
+        evidence scale, frozen scopes, preserved failures and a measured distinction between
+        reproducibility and physical correctness make it possible to state precisely what a
+        code can and cannot do. This is the precondition for any credible
+        claim---human or AI-assisted---about scientific software.
+\end{enumerate}
+
+The nearest-term programme follows directly from these conclusions: close the oblique-wave
+gate on deforming meshes; distribute the global geometry and accepted state; separate the
+matched-box force errors before interpreting growth; and build the expanding moving-mesh
+gas-plus-dark-matter driver whose scale-factor coupling is still under specification.

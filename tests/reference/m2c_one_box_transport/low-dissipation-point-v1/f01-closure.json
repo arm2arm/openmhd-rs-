@@ -1,0 +1,45 @@
+{
+ "schema": "openmhd.m2c.f01-closure.v1",
+ "milestone": "M2",
+ "issue": 9,
+ "benchmark": "F01",
+ "decision": "closed by the owner with four failed strict verdicts on record",
+ "date_utc": "2026-12-23",
+ "authorization": "On 2026-12-23 the project owner was asked whether to close F01 while keeping the four failed cases on record, and answered \"close F01\" (prompt.md).",
+ "strict_gate": {
+  "passed": 20,
+  "failed": 4,
+  "failed_families": [
+   "regular-comoving-imposed",
+   "regular-comoving-zero",
+   "regular-fixed-imposed",
+   "regular-fixed-zero"
+  ],
+  "failed_check": "strict decrease of the cell least-squares and arithmetic-mean face divergence",
+  "reason": "On fixed or rigidly moving Cartesian cells both estimators vanish in exact arithmetic for the registered modes. They measure rounding, which does not decrease with resolution.",
+  "jobs_not_run": "The four 32-cubed strict jobs of these families stayed held and were never run. Nothing waits for them after the closure."
+ },
+ "unchanged": [
+  "The registered criterion and every threshold.",
+  "The failed verdicts.",
+  "The scope and exclusions of the qualification of 1 December 2026."
+ ],
+ "not_covered": "Gas, coupled moving MHD, C02, C03 and M2 acceptance.",
+ "evidence": [
+  {
+   "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json",
+   "bytes": 49655,
+   "sha256": "6b068bb801c9af1ca881673bd50a7d8b20eb2707a23e1902963d02f924ba4b07"
+  },
+  {
+   "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/first-refinements.json",
+   "bytes": 33667,
+   "sha256": "736a492e146f0f77b64bbcc186b9d27504b83d5f38df1fa70e114f87c4a30827"
+  },
+  {
+   "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/cartesian32-diagnostics.json",
+   "bytes": 74802,
+   "sha256": "883971d5127481089396b5d47d61778d0ade2acacf30daa62258c4439a8ef699"
+  }
+ ]
+}
