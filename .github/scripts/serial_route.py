@@ -31,6 +31,7 @@ RUST_STEPS = {
     },
     **{f"tests ({name})": {TOOLCHAIN, "Run the selected tests"} for name in SHARDS},
     "archives": set(),
+    "replays": set(),
     "check": {"Require every job"},
 }
 

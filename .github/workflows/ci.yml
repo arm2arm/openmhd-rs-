@@ -14,8 +14,9 @@ permissions:
   actions: read
   contents: read
 
-# The archive replays, the lints and the test shards run side by side. The
-# protected branch requires the job named check, which needs all of them.
+# The archive checks, the NumPy replays, the lints and the test shards run side
+# by side. The protected branch requires the job named check, which needs all
+# of them.
 jobs:
   archives:
     runs-on: ubuntu-latest
@@ -256,6 +257,20 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/assembly/test_assembly.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/assembly/work/test_work.py -v
 
+  replays:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --only-binary :all: numpy==2.5.5 scipy==1.18.1
+      - name: Replay committed evidence that needs NumPy and SciPy
+        run: python3 -B benchmarks/replay_archives.py
+
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -327,10 +342,10 @@ jobs:
 
   check:
     if: always()
-    needs: [archives, lint, tests]
+    needs: [archives, replays, lint, tests]
     runs-on: ubuntu-latest
     steps:
       - name: Require every job
         env:
-          RESULTS: ${{ needs.archives.result }} ${{ needs.lint.result }} ${{ needs.tests.result }}
-        run: test "$RESULTS" = "success success success"
+          RESULTS: ${{ needs.archives.result }} ${{ needs.replays.result }} ${{ needs.lint.result }} ${{ needs.tests.result }}
+        run: test "$RESULTS" = "success success success success"
