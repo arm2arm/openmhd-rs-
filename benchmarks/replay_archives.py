@@ -6,8 +6,9 @@ programs or network access, in its own process. An entry with a file compares
 the printed output with it byte for byte.
 
 Without names it runs all but the BITWISE entries. Those compare single bits
-with the original measurement and pass only with its versions: Python 3.9.25,
-NumPy 1.26.4 and SciPy 1.11.3 on x86-64. The others need Python 3.10 or later.
+with the original measurement. They need its versions, Python 3.9.25, NumPy
+1.26.4 and SciPy 1.11.3, and an x86-64 processor with AVX-512, and are skipped
+on other processors. The remaining entries need Python 3.10 or later.
 
 usage: replay_archives.py [--list | --bitwise | NAME...]
 """
@@ -97,6 +98,12 @@ def replay(paths, command, expected):
     return None
 
 
+def avx512():
+    """NumPy chooses its loops by processor, and the last bits differ."""
+    info = Path("/proc/cpuinfo")
+    return info.exists() and "avx512f" in info.read_text()
+
+
 def main(names):
     if names == ["--list"]:
         for name, (page, _, command, _) in CASES.items():
@@ -105,14 +112,16 @@ def main(names):
     if names == ["--bitwise"]:
         names = BITWISE
     names = names or [name for name in CASES if name not in BITWISE]
-    failed = []
-    for name in names:
+    failed, skipped = [], [] if avx512() else [name for name in names if name in BITWISE]
+    for name in skipped:
+        print(f"SKIP {name}  ({CASES[name][0]}) processor without AVX-512")
+    for name in [name for name in names if name not in skipped]:
         start = time.monotonic()
         page, *case = CASES[name]
         wrong = replay(*case)
         failed += [name] if wrong else []
         print(f"{'FAIL' if wrong else 'pass'} {time.monotonic() - start:6.1f} s  {name}  ({page})", wrong or "", flush=True)
-    print(f"{len(names)} replays, {len(failed)} failed")
+    print(f"{len(names)} replays, {len(failed)} failed, {len(skipped)} skipped")
     return bool(failed)
 
 
