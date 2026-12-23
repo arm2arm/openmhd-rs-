@@ -13,7 +13,7 @@ of the particles to 3.6. The wave is no longer a sine. The reference
 is a one-dimensional calculation in the Lagrangian coordinate, with 144 labels
 per wavelength for gas and particles and steps of 1e-3
 ([code](../../../crates/cosmology/examples/jeans_wave/plane.rs)).
-Its unit tests cover linear growth and energy.
+A unit test checks the linear growth rate and convergence at large contrast.
 
 `magnetic`: half of the squared wave speed comes from a field across the wave.
 `gas`: no field.
