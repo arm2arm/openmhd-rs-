@@ -36,7 +36,8 @@ is why the intervals are shorter than in C02.
 
     moving-wave-ladder WAVE N jitter flow lattice 8N 2 8N THREADS CHECKPOINT
 
-`fixed` sites with the same steps are run as a control without limits.
+`fixed` sites with the same steps are run as a control without limits: 4N
+intervals of 8 steps, since that motion takes no level below 3.
 
 ## Limits
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply PROTOCOL.md to the logs of the flow-following waves.
 
-usage: summary.py DIRECTORY   (NAME.PART.log with NAME = WAVE-flow|fixed|half-N)
+usage: summary.py DIRECTORY   (NAME.PART.log with NAME = WAVE-flow|control|half-N)
 
 Divergence has its own rows: verdict.py --flow in ../paired-divergence.
 """
@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-NAME = re.compile(r"(strong|strong-standing)-(flow|fixed|half)-(\d+)\.(\d+)\.log")
+NAME = re.compile(r"(strong|strong-standing)-(flow|control|half)-(\d+)\.(\d+)\.log")
 SIZES = (8, 16, 32)
 
 
