@@ -3349,3 +3349,19 @@ This answered the request to approve the 64³ C02 wave runs, about four nodes fo
 **15:31:00 · Claude Code (user, in this session, approximate UTC)**
 
 > you can also connect over [private route redacted] for another cluster to run tests
+
+**16:33:00 · Claude Code (user, in this session, approximate UTC)**
+
+> the estimates are very wrong, why so loong? if you use mustiple CPUs it must be a matter of hours
+
+**21:54:00 · Claude Code (user, in this session, approximate UTC)**
+
+> all runs using newton cluster nnewl2 and nnewl4  must use storage  [cluster folder redacted] folder not [home folder redacted]
+
+**22:00:00 · Claude Code (user, in this session, approximate UTC)**
+
+> review development status, show milestones  completness
+
+**22:05:00 · Claude Code (user, in this session, approximate UTC)**
+
+> /goal finalize milestones
