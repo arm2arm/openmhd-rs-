@@ -13,6 +13,8 @@ fn operators(d: &IndependentDivergence3) -> [&[f64]; 3] {
 /// pair over the amplitude, RMS of the pair over the physical gradient, the
 /// largest h|D(B)|/|B|, the volume sum over the amplitude, then for the
 /// injected field its paired RMS over the gradient, the gain and correlation.
+/// A second row repeats the largest value beside that of the exact field, which
+/// no limit uses.
 fn report(
     label: &str,
     case: &Case,
@@ -53,6 +55,7 @@ fn report(
         g.cells().len(),
         error / amplitude
     );
+    let exact_field = exact;
     let of = |b: &[Vec3]| independent_divergence(&mesh, b, &fits);
     let (raw, reference, changed) = (of(field)?, of(exact)?, of(&injected)?);
     let gradient = TAU * case.wave.wavenumber() * amplitude;
@@ -64,9 +67,13 @@ fn report(
         let rms = |f: &dyn Fn(usize) -> f64| average(&|i| f(i).powi(2)).sqrt();
         let pair = |i: usize| raw[i] - exact[i];
         let h = |i: usize| volume[i].cbrt();
-        let largest = (0..volume.len())
-            .map(|i| h(i) * raw[i].abs() / size(field[i]))
-            .fold(0., f64::max);
+        let largest = |d: &[f64], b: &[Vec3]| {
+            (0..volume.len())
+                .map(|i| h(i) * d[i].abs() / size(b[i]))
+                .fold(0., f64::max)
+        };
+        let of_exact = largest(exact, exact_field);
+        let largest = largest(raw, field);
         let (response, model) = (
             |i: usize| changed[i] - raw[i],
             |i: usize| 0.25 * amplitude * TAU * (TAU * x(i)).cos(),
@@ -91,6 +98,7 @@ fn report(
             cross / power,
             cross / (power.sqrt() * rms(&response)),
         );
+        println!("WORST {label} {name} {largest:.6e} {of_exact:.6e}");
     }
     Ok(())
 }
