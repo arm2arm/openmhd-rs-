@@ -5,6 +5,7 @@
 //! order.
 use mhd_parallel::peers::{self, Peers};
 use mpi::{topology::SimpleCommunicator, traits::*};
+use std::collections::BTreeMap;
 use std::sync::{
     Arc, Mutex,
     mpsc::{Receiver, RecvError, Sender, TryRecvError, channel},
@@ -17,7 +18,11 @@ struct Link {
     rank: usize,
     size: usize,
     ends: Mutex<(Sender<(Table, Vec<usize>)>, Receiver<Reply>)>,
+    times: Arc<Times>,
 }
+
+/// Calls and total seconds of each recorded kernel.
+type Times = Mutex<BTreeMap<&'static str, (u64, f64)>>;
 
 /// Poll for a while before sleeping, since most answers take microseconds.
 fn receive<T>(from: &Receiver<T>) -> Result<T, RecvError> {
@@ -51,6 +56,13 @@ impl Peers for Link {
         ends.0.send(request).map_err(|_| stopped(RecvError))?;
         receive(&ends.1).map_err(stopped)?
     }
+    fn record(&self, kernel: &'static str, seconds: f64) {
+        if let Ok(mut times) = self.times.lock() {
+            let entry = times.entry(kernel).or_default();
+            entry.0 += 1;
+            entry.1 += seconds;
+        }
+    }
 }
 
 fn exchange(world: &SimpleCommunicator, out: &Table, counts: &[usize]) -> Reply {
@@ -81,17 +93,20 @@ fn exchange(world: &SimpleCommunicator, out: &Table, counts: &[usize]) -> Reply 
     Ok(found)
 }
 
-/// Run `work` on this rank with all ranks of `world` as its peers.
+/// Run `work` on this rank with all ranks of `world` as its peers. Print the
+/// recorded times at the end.
 pub fn run<T: Send>(world: &SimpleCommunicator, work: impl FnOnce() -> T + Send) -> T {
     let (rank, size) = (world.rank() as usize, world.size() as usize);
     let (ask, asked) = channel();
     let (tell, told) = channel();
+    let times = Arc::<Times>::default();
     let link = Link {
+        times: Arc::clone(&times),
         rank,
         size,
         ends: Mutex::new((ask, told)),
     };
-    std::thread::scope(|threads| {
+    let value = std::thread::scope(|threads| {
         let program = threads.spawn(move || peers::scope(Arc::new(link), work));
         // The link closes its end when the program has finished.
         while let Ok((out, counts)) = receive(&asked) {
@@ -103,5 +118,9 @@ pub fn run<T: Send>(world: &SimpleCommunicator, work: impl FnOnce() -> T + Send)
             Ok(value) => value,
             Err(panic) => std::panic::resume_unwind(panic),
         }
-    })
+    });
+    for (kernel, (calls, seconds)) in times.lock().expect("times").iter() {
+        println!("TIME {rank} {seconds:.3} {calls} {kernel}");
+    }
+    value
 }

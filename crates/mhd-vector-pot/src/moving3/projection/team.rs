@@ -210,13 +210,22 @@ impl<'a> Team<'a> {
         interval: f64,
     ) -> Result<(Vec<Vec3>, SolveReport)> {
         let own = self.share.cells[self.share.rank].clone();
-        let (part, report) = self.correction(&defect[own], interval)?;
-        Ok((self.gather(&part)?, report))
+        peers::timed(self.peers.as_deref(), "solve", || {
+            let (part, report) = self.correction(&defect[own], interval)?;
+            Ok((self.gather(&part)?, report))
+        })
     }
 
-    fn swap(&self, out: Vec<Vec<f64>>, counts: &[usize]) -> Result<Vec<Vec<f64>>> {
+    fn swap(
+        &self,
+        kernel: &'static str,
+        out: Vec<Vec<f64>>,
+        counts: &[usize],
+    ) -> Result<Vec<Vec<f64>>> {
         match &self.peers {
-            Some(peers) => Ok(peers.exchange(out, counts)?),
+            Some(peers) => Ok(peers::timed(Some(&**peers), kernel, || {
+                peers.exchange(out, counts)
+            })?),
             None => Ok(out),
         }
     }
@@ -230,7 +239,7 @@ impl<'a> Team<'a> {
         let send = |r: usize| if r == me { Vec::new() } else { own.clone() };
         let mut expected = counts.to_vec();
         expected[me] = 0;
-        let mut found = self.swap((0..counts.len()).map(send).collect(), &expected)?;
+        let mut found = self.swap("sums", (0..counts.len()).map(send).collect(), &expected)?;
         found[me] = own;
         Ok(found.concat())
     }
@@ -287,7 +296,7 @@ impl Normal for Team<'_> {
             let pack = |list: &Vec<u32>| list.iter().flat_map(|&j| x[j as usize]).collect();
             let sent = share.exports.iter().map(pack).collect();
             let counts: Vec<_> = share.imports.iter().map(|l| 3 * l.len()).collect();
-            for (list, values) in share.imports.iter().zip(self.swap(sent, &counts)?) {
+            for (list, values) in share.imports.iter().zip(self.swap("halo", sent, &counts)?) {
                 for (&j, v) in list.iter().zip(values.chunks_exact(3)) {
                     x[j as usize].copy_from_slice(v);
                 }
@@ -308,7 +317,7 @@ impl Normal for Team<'_> {
             };
             let sent = share.foreign.iter().map(pack).collect();
             let counts: Vec<_> = share.returned.iter().map(|n| 3 * n).collect();
-            self.swap(sent, &counts)?
+            self.swap("halo", sent, &counts)?
         } else {
             Vec::new()
         };
@@ -333,7 +342,10 @@ impl Normal for Team<'_> {
     }
     fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) -> Result<()> {
         match &self.share.lattice {
-            Some(lattice) => lattice.apply(self.peers.as_deref(), x, output),
+            Some(lattice) => {
+                let peers = self.peers.as_deref();
+                peers::timed(peers, "fourier", || lattice.apply(peers, x, output))
+            }
             None => {
                 self.scale_into(x, output);
                 Ok(())

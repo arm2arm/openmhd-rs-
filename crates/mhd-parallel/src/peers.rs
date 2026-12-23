@@ -14,6 +14,19 @@ pub trait Peers: Send + Sync {
     /// entries of this process are empty and zero. All processes call this in
     /// the same order.
     fn exchange(&self, out: Vec<Vec<f64>>, counts: &[usize]) -> Result<Vec<Vec<f64>>, String>;
+    /// Take note of the wall time of a kernel. Kernels may contain others.
+    fn record(&self, _kernel: &'static str, _seconds: f64) {}
+}
+
+/// Run `work` and report its wall time to `peers`.
+pub fn timed<T>(peers: Option<&dyn Peers>, kernel: &'static str, work: impl FnOnce() -> T) -> T {
+    let Some(peers) = peers else {
+        return work();
+    };
+    let start = std::time::Instant::now();
+    let value = work();
+    peers.record(kernel, start.elapsed().as_secs_f64());
+    value
 }
 
 thread_local! {

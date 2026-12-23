@@ -12,7 +12,7 @@
 //! the sample change the iteration count, never the solution that the
 //! residual test accepts.
 use super::*;
-use parallel::peers::Peers;
+use parallel::peers::{Peers, timed};
 use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::ops::Range;
@@ -282,7 +282,9 @@ impl Lattice {
             out.push(message);
             counts.push(2 * cells);
         }
-        Ok(peers.exchange(out, &counts)?)
+        Ok(timed(Some(peers), "transpose", || {
+            peers.exchange(out, &counts)
+        })?)
     }
 
     /// Apply the inverse of the average to the owned planes. The transform

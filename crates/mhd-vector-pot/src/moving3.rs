@@ -674,12 +674,20 @@ impl Epoch {
         domain: Domain3,
         sites: &[Generator3],
     ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
+        Self::support_with(domain, sites, None)
+    }
+
+    fn support_with(
+        domain: Domain3,
+        sites: &[Generator3],
+        peers: Option<&dyn parallel::peers::Peers>,
+    ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
         match HalfSpaceOracle3::try_supported_product(domain, sites)? {
             Some(product) => Ok(product),
             // Use the occupied-bin cover at the largest nonseparable size
             // served by the all-pairs oracle as well as above its limit.
             None if sites.len() >= HalfSpaceOracle3::MAX_GENERATORS => {
-                HalfSpaceOracle3::build_supported_indexed_periodic(domain, sites)
+                HalfSpaceOracle3::build_supported_indexed_periodic_with(domain, sites, peers)
             }
             None => HalfSpaceOracle3::build_supported_periodic(domain, sites),
         }
@@ -701,8 +709,15 @@ impl Epoch {
         methods: CoupledMethods3,
         translation: Option<Vec3>,
     ) -> Result<Self> {
-        let support = Self::support_at(domain, sites)?;
-        Self::from_support(support, velocity, methods, translation)
+        // Every caller builds an epoch between two stages, on the thread that
+        // communicates.
+        let peers = parallel::peers::current();
+        let peers = peers.as_deref();
+        let support =
+            parallel::peers::timed(peers, "cells", || Self::support_with(domain, sites, peers))?;
+        parallel::peers::timed(peers, "operators", || {
+            Self::from_support(support, velocity, methods, translation)
+        })
     }
 
     fn from_support(
