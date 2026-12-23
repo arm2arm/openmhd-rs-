@@ -268,17 +268,8 @@ impl ScreenedCurl {
             row.map(|(&j, w)| (j, w.map(|x| x / v))).collect()
         });
         parallel::discard(cell_rows);
-        let mut incoming = vec![0; volumes.len()];
-        for &(j, _) in rows.iter().flatten() {
-            incoming[j] += usize::from(kept(j));
-        }
-        let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
+        let transpose = columns_of(&rows, &kept);
         for (i, row) in rows.iter_mut().enumerate() {
-            for &(j, gradient) in row.iter() {
-                if kept(j) {
-                    transpose[j].push((i, gradient));
-                }
-            }
             if !kept(i) {
                 *row = Vec::new();
             }
@@ -468,6 +459,39 @@ impl ScreenedCurl {
     pub(super) fn uses_fourier(&self) -> bool {
         self.periodic.is_some()
     }
+}
+
+/// The entries of every kept column in ascending row order. Rows list their
+/// columns in ascending order, so each task finds its own range of columns.
+fn columns_of(
+    rows: &[Vec<(usize, Vec3)>],
+    kept: &(impl Fn(usize) -> bool + Sync),
+) -> Vec<Vec<(usize, Vec3)>> {
+    debug_assert!(rows.iter().all(|row| row.is_sorted_by(|a, b| a.0 < b.0)));
+    let tasks = (4 * parallel::team_size()).clamp(1, rows.len().max(1));
+    let width = rows.len().div_ceil(tasks).max(1);
+    let blocks = parallel::map_indexed(tasks, NonZeroUsize::MIN, |t| {
+        let start = (t * width).min(rows.len());
+        let end = (start + width).min(rows.len());
+        let part = |i: usize| {
+            let row = &rows[i];
+            let from = row.partition_point(|e| e.0 < start);
+            let to = from + row[from..].partition_point(|e| e.0 < end);
+            row[from..to].iter().filter(|e| kept(e.0))
+        };
+        let mut counts = vec![0; end - start];
+        for &(j, _) in (0..rows.len()).flat_map(part) {
+            counts[j - start] += 1;
+        }
+        let mut columns: Vec<_> = counts.into_iter().map(Vec::with_capacity).collect();
+        for i in 0..rows.len() {
+            for &(j, gradient) in part(i) {
+                columns[j - start].push((i, gradient));
+            }
+        }
+        columns
+    });
+    blocks.into_iter().flatten().collect()
 }
 
 impl Normal for ScreenedCurl {
