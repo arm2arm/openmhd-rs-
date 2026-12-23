@@ -3375,3 +3375,19 @@ This answered the request to approve the 64³ C02 wave runs, about four nodes fo
 **04:53:04 · Claude Code (Orca resume prompt, in this session)**
 
 > Orca restarted. Resume the original unfinished user task with existing commitments and authorization. Check what's completed or still running before repeating actions. Recover needed interrupted work, re-ask only necessary unanswered questions, and continue until done or genuinely blocked.
+
+**12:56:30 · Claude Code (Orca resume prompt, in this session, approximate UTC)**
+
+> Orca restarted. Resume the original unfinished user task with existing commitments and authorization. Check what's completed or still running before repeating actions. Recover needed interrupted work, re-ask only necessary unanswered questions, and continue until done or genuinely blocked.
+
+**14:50:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the status of developments are there any progress in m2-m5 report
+
+**15:28:00 · Claude Code (user, in this session, approximate UTC)**
+
+> 1) merge all 
+> 2) close F01
+> 3) yes make scale tests on nnewl4
+
+These answer three questions: merge PRs #371 and #373–#375, close F01 with its four failed cases kept on record, and use 4–8 nodes for a short scaling test.
