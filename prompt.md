@@ -3350,6 +3350,10 @@ This answered the request to approve the 64³ C02 wave runs, about four nodes fo
 
 > you can also connect over [private route redacted] for another cluster to run tests
 
+**16:23:03 · Claude Code (Orca resume prompt, in this session)**
+
+> Orca restarted. Resume the original unfinished user task with existing commitments and authorization. Check what's completed or still running before repeating actions. Recover needed interrupted work, re-ask only necessary unanswered questions, and continue until done or genuinely blocked.
+
 **16:33:00 · Claude Code (user, in this session, approximate UTC)**
 
 > the estimates are very wrong, why so loong? if you use mustiple CPUs it must be a matter of hours
@@ -3365,3 +3369,9 @@ This answered the request to approve the 64³ C02 wave runs, about four nodes fo
 **22:05:00 · Claude Code (user, in this session, approximate UTC)**
 
 > /goal finalize milestones
+
+## 2026-12-23
+
+**04:53:04 · Claude Code (Orca resume prompt, in this session)**
+
+> Orca restarted. Resume the original unfinished user task with existing commitments and authorization. Check what's completed or still running before repeating actions. Recover needed interrupted work, re-ask only necessary unanswered questions, and continue until done or genuinely blocked.
