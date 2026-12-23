@@ -203,9 +203,9 @@ class SerialWorkflowTest(unittest.TestCase):
         self.assertIn("\npermissions:\n  actions: read\n  contents: read\n", self.source)
         self.assertEqual(self.source.count("permissions:"), 1)
         self.assertNotIn("continue-on-error:", self.source)
-        self.assertEqual(list(self.jobs), ["archives", "lint", "tests", "check"])
+        self.assertEqual(list(self.jobs), ["archives", "replays", "lint", "tests", "check"])
         checkout = ("uses: actions/checkout@v4", "with:", "fetch-depth: 2", "persist-credentials: false")
-        for name in ("archives", "lint", "tests"):
+        for name in ("archives", "replays", "lint", "tests"):
             self.assertEqual(self.jobs[name][1][0], checkout)
         header, steps = self.jobs["archives"]
         self.assertNotIn("if:", header)
@@ -217,12 +217,12 @@ class SerialWorkflowTest(unittest.TestCase):
     def test_required_check_needs_every_job(self):
         header, steps = self.jobs["check"]
         self.assertEqual(header.split("\n"), [
-            "    if: always()", "    needs: [archives, lint, tests]", "    runs-on: ubuntu-latest", "",
+            "    if: always()", "    needs: [archives, replays, lint, tests]", "    runs-on: ubuntu-latest", "",
         ])
         self.assertEqual(steps, [(
             "name: Require every job", "env:",
-            "RESULTS: ${{ needs.archives.result }} ${{ needs.lint.result }} ${{ needs.tests.result }}",
-            'run: test "$RESULTS" = "success success success"',
+            "RESULTS: ${{ needs.archives.result }} ${{ needs.replays.result }} ${{ needs.lint.result }} ${{ needs.tests.result }}",
+            'run: test "$RESULTS" = "success success success success"',
         )])
 
     def rust(self, job):
