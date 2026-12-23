@@ -5,7 +5,8 @@ Each entry runs a documented command of a results page without compiled
 programs or network access, in its own process. An entry with an expected file
 compares its output with it. Numbers in JSON may differ by rounding, a relative
 1e-12 or an absolute 1e-14. {out} is a file the command writes and {tmp} a
-folder with its unpacked archives.
+folder with its unpacked archives. {old} is a copy of the folder of a script
+that checks its neighbours, with the files changed since as they were then.
 
 Without names it runs all but the BITWISE entries. Those compare single bits
 with the original measurement. They need its versions, Python 3.9.25, NumPy
@@ -19,6 +20,7 @@ import gzip
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -145,6 +147,24 @@ CASES = {
         "docs/galaxy/M2C_TEMPORAL_REFERENCE.md", (),
         ["scripts/review_m2c_endpoint_control.py", f"{TEMPORAL}/advection-6.tar.gz",
          f"{GALAXY}/m2c_temporal/9d1c92a4f8/advection-6.tar.gz", "advection", "6", "{out}"], None),
+    "cloud-pilot": (
+        "gravity/evrard-audit/README.md", (), ["benchmarks/gravity/evrard-audit/pilot_profile.py"],
+        "tests/reference/evrard_pilot/profile.json"),
+    "wave-averages": (
+        "m2/alfven/README.md", (), ["{old}/review_reference.py", "tests/reference/m2c_oblique_wave/a79e223d68"], None),
+    "transient-mass": (
+        "m2/events/MASS.md", (),
+        ["{old}/review_mass.py", f"{EVENTS}_mass/790d0cab73", f"{EVENTS}_area", EVENTS, "{out}"],
+        f"{EVENTS}_mass/790d0cab73/family.json"),
+}
+
+# Commits of the original files for {old}. A shallow clone has to fetch them.
+OLD = {
+    "wave-averages": (f"{M2}/alfven", {"fourier_cell.py": "a79e223d681b97d431cab9688beb9636a102027d"}),
+    "transient-mass": (f"{M2}/events", {
+        "s20_area.py": "15e91d3ebeb35c3ef0d85e63e8c8179c4817b02d",
+        "s20_reference.py": "132620df41d7a87449ff875e2b5a9adee982ad87",
+    }),
 }
 
 BITWISE = ("witness", "nonlinear", "screened", "prediction", "axial")
@@ -186,19 +206,33 @@ def unpack(pattern, folder):
             target.write_bytes(gzip.decompress(path.read_bytes()))
 
 
-def replay(bitwise, paths, command, expected, archives=()):
+def restore(name, folder):
+    """The scripts of a folder, some of them from an earlier commit."""
+    source, files = OLD[name]
+    folder.mkdir()
+    for path in (ROOT / source).glob("*.py"):
+        shutil.copy(path, folder)
+    for file, commit in files.items():
+        show = ["git", "show", f"{commit}:{source}/{file}"]
+        (folder / file).write_bytes(subprocess.run(show, cwd=ROOT, check=True, capture_output=True).stdout)
+
+
+def replay(name, paths, command, expected, archives=()):
     """What went wrong, or None."""
+    bitwise = name in BITWISE
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(str(ROOT / p) for p in paths))
     env.update({f"{name}_NUM_THREADS": "1" for name in ("OMP", "MKL", "OPENBLAS", "RAYON")})
     if bitwise:
         # This OpenBLAS falls back to other loops on processors it does not know.
         env["OPENBLAS_CORETYPE"] = "SkylakeX"
     with tempfile.TemporaryDirectory() as folder:
-        out, tmp = Path(folder) / "out.json", Path(folder) / "archives"
+        out, tmp, old = (Path(folder) / part for part in ("out.json", "archives", "old"))
         tmp.mkdir()
+        if name in OLD:
+            restore(name, old)
         for pattern in archives:
             unpack(pattern, tmp)
-        words = [word.replace("{out}", str(out)).replace("{tmp}", str(tmp)) for word in command]
+        words = [word.replace("{out}", str(out)).replace("{tmp}", str(tmp)).replace("{old}", str(old)) for word in command]
         done = subprocess.run([sys.executable, "-B", "-c", START, *words], cwd=ROOT, env=env, capture_output=True)
         if done.returncode:
             lines = done.stderr.decode(errors="replace").strip().splitlines() or ["no message"]
@@ -231,7 +265,7 @@ def main(names):
     for name in [name for name in names if name not in skipped]:
         start = time.monotonic()
         page, *case = CASES[name]
-        wrong = replay(name in BITWISE, *case)
+        wrong = replay(name, *case)
         failed += [name] if wrong else []
         print(f"{'FAIL' if wrong else 'pass'} {time.monotonic() - start:6.1f} s  {name}  ({page})", wrong or "", flush=True)
     print(f"{len(names)} replays, {len(failed)} failed, {len(skipped)} skipped")
