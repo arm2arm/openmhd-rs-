@@ -1,5 +1,7 @@
 //! Volume averages of Fourier harmonics on affine tetrahedra.
 use crate::moving3::Result;
+use mhd_core::{cross, dot};
+use moving_mesh::three_d::{CellRef3, ValidatedGeometry3, Vec3};
 use std::f64::consts::TAU;
 
 /// Common evaluation for the volume integral and centroid potential.
@@ -52,6 +54,49 @@ pub fn tetra_harmonic(origin: f64, offsets: [f64; 4]) -> Result<[f64; 2]> {
     }
     let (s, c) = phase_sin_cos(origin.rem_euclid(1.) + middle);
     Ok([s * re + c * im, c * re - s * im])
+}
+
+/// Integrals of sin and cos of `turns + wave · x` over one cell, with x from
+/// its generator, and the volume they were summed on. Face offsets belong to
+/// the generator's local chart, also across periodic seams.
+pub fn cell_harmonic(
+    geometry: &ValidatedGeometry3,
+    owner: CellRef3,
+    wave: Vec3,
+    turns: f64,
+) -> Result<([f64; 2], f64)> {
+    let cell = geometry.cell(owner)?;
+    let mut volume = 0.;
+    let mut sine = 0.;
+    let mut cosine = 0.;
+    for face in geometry.oriented_faces(owner)? {
+        let mut vertices = face.vertices();
+        let a = vertices.next().ok_or("missing wave-cell face pivot")?;
+        let mut b = vertices.next().ok_or("missing wave-cell face edge")?;
+        let ka = dot(wave, a);
+        let mut kb = dot(wave, b);
+        for (i, c) in vertices.enumerate() {
+            let dv = face
+                .retained_tetrahedron_volume(i)
+                .unwrap_or_else(|| dot(a, cross(b, c)) / 6.);
+            let kc = dot(wave, c);
+            if !dv.is_finite() || dv < 0. {
+                return Err("invalid oriented volume in C02 cell".into());
+            }
+            if dv > 0. {
+                let [s, co] = tetra_harmonic(turns, [0., ka, kb, kc])?;
+                sine += dv * s;
+                cosine += dv * co;
+                volume += dv;
+            }
+            b = c;
+            kb = kc;
+        }
+    }
+    if volume <= 0. || !volume.is_finite() || (volume - cell.volume).abs() > 2e-12 * cell.volume {
+        return Err("C02 tetrahedra do not reproduce the cell volume".into());
+    }
+    Ok(([sine, cosine], volume))
 }
 
 #[cfg(test)]

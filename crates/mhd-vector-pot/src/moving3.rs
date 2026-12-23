@@ -2075,6 +2075,12 @@ impl PeriodicMhd3 {
         self.kick_instantaneous(acceleration, duration, supplied_work)
     }
 
+    /// The same impulse between two complete intervals of a moving mesh. The
+    /// prescribed site velocities do not change.
+    pub fn kick_synchronized_mhd(&mut self, acceleration: &[Vec3], duration: f64) -> Result<()> {
+        self.kick_instantaneous(acceleration, duration, None)
+    }
+
     /// The geometry is held fixed during this source impulse. A moving
     /// integrator may call it only between complete synchronized windows.
     fn kick_instantaneous(
