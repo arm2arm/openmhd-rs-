@@ -12,8 +12,11 @@
 //! the sample change the iteration count, never the solution that the
 //! residual test accepts.
 use super::*;
+use parallel::peers::Peers;
+use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
-use std::sync::OnceLock;
+use std::ops::Range;
+use std::sync::Mutex;
 
 /// Rows used for the average.
 const SAMPLES: usize = 4096;
@@ -22,6 +25,8 @@ const SAMPLE_BATCH: usize = 64;
 /// Largest offset between coupled cells along one lattice axis.
 const MAX_REACH: i64 = 6;
 const MODE_GRAIN: NonZeroUsize = NonZeroUsize::new(256).unwrap();
+/// Groups of three lines in one task.
+const LINE_GRAIN: usize = 4;
 
 /// Inverse of one Hermitian block: its diagonal and entries 01, 02 and 12.
 #[derive(Clone, Copy)]
@@ -57,16 +62,28 @@ impl Mode {
     }
 }
 
+/// Working copies of the three components, one line of each per entry.
+struct Grids {
+    /// Lines over y for each (x, z).
+    planes: Vec<Complex64>,
+    /// Lines over z for each (x, y).
+    rows: Vec<Complex64>,
+    /// Lines over x for each (y, z).
+    pencils: Vec<Complex64>,
+}
+
+/// The planes x of one process, and the pencils for its range of y.
 pub(super) struct Lattice {
     side: usize,
+    /// Range of planes, and of pencils, of each process.
+    parts: Vec<Range<usize>>,
+    rank: usize,
+    /// Modes in the order (y, z, x).
     modes: Vec<Mode>,
     forward: Arc<dyn Fft<f64>>,
     inverse: Arc<dyn Fft<f64>>,
+    grids: Mutex<Grids>,
 }
-
-/// Built by the first solve and shared by all solves with these rows. `None`
-/// inside means that these cells admit no such average.
-pub(super) type Cached = Arc<OnceLock<Option<Lattice>>>;
 
 fn gcd(a: usize, b: usize) -> usize {
     if b == 0 { a } else { gcd(b, a % b) }
@@ -81,10 +98,10 @@ fn offset(side: usize, from: usize, to: usize) -> [i64; 3] {
 }
 
 impl Lattice {
-    pub(super) fn new(screen: &ScreenedCurl) -> Option<Self> {
+    pub(super) fn new(screen: &ScreenedCurl, rank: usize, size: usize) -> Option<Self> {
         let count = screen.rows.len();
         let side = (count as f64).cbrt().round() as usize;
-        if side < 4 || side.checked_pow(3)? != count || screen.restricted.is_some() {
+        if side < 4 || side.checked_pow(3)? != count {
             return None;
         }
         if !screen.diagonal.iter().flatten().all(|&d| d > 0.) {
@@ -173,7 +190,7 @@ impl Lattice {
                 .sum();
             sum / count as f64
         });
-        let modes = parallel::map_indexed(count, MODE_GRAIN, |i| {
+        let modes: Vec<_> = parallel::map_indexed(count, MODE_GRAIN, |i| {
             Mode::inverse(
                 std::array::from_fn(|k| diagonal[k][i].re + mean[k]),
                 upper.each_ref().map(|grid| grid[i]),
@@ -181,44 +198,210 @@ impl Lattice {
         })
         .into_iter()
         .collect::<Option<_>>()?;
+        let parts: Vec<_> = (0..size).map(|r| team::planes(side, size, r)).collect();
+        let own = parts[rank].clone();
+        let modes = (own.clone().flat_map(|y| (0..side).map(move |z| (y, z))))
+            .flat_map(|(y, z)| (0..side).map(move |x| (x * side + y) * side + z))
+            .map(|i| modes[i])
+            .collect();
+        let grid = || vec![Complex64::default(); own.len() * side * 3 * side];
         Some(Self {
             side,
+            rank,
             modes,
             forward,
             inverse,
+            grids: Mutex::new(Grids {
+                planes: grid(),
+                rows: grid(),
+                pencils: grid(),
+            }),
+            parts,
         })
     }
 
-    pub(super) fn apply(&self, rhs: &[Vec3], output: &mut [Vec3]) {
-        let mut fields: [Vec<Complex64>; 3] = std::array::from_fn(|k| {
-            let mut grid =
-                parallel::map_indexed(rhs.len(), MODE_GRAIN, |i| Complex64::from(rhs[i][k]));
-            spectral::transform(self.side, self.forward.as_ref(), &mut grid);
-            grid
-        });
-        let solved = parallel::map_indexed(rhs.len(), MODE_GRAIN, |i| {
-            self.modes[i].apply(fields.each_ref().map(|grid| grid[i]))
-        });
-        for (k, grid) in fields.iter_mut().enumerate() {
-            parallel::fill_indexed(grid, MODE_GRAIN, |i| solved[i][k]);
-            spectral::transform(self.side, self.inverse.as_ref(), grid);
+    /// Call `task(i, lines, scratch)` for the three lines of each entry.
+    fn each(
+        &self,
+        grid: &mut [Complex64],
+        task: impl Fn(usize, &mut [Complex64], &mut [Complex64]) + Sync + Send,
+    ) {
+        let (length, zero) = (3 * self.side, Complex64::default());
+        let need = [&self.forward, &self.inverse].map(|f| f.get_inplace_scratch_len());
+        let scratch = || vec![zero; need[0].max(need[1])];
+        if parallel::team_size() == 1 {
+            let mut scratch = scratch();
+            for (i, lines) in grid.chunks_exact_mut(length).enumerate() {
+                task(i, lines, &mut scratch);
+            }
+            return;
         }
-        let scale = (rhs.len() as f64).recip();
-        parallel::fill_indexed(output, MODE_GRAIN, |i| {
-            fields.each_ref().map(|grid| scale * grid[i].re)
+        grid.par_chunks_exact_mut(length)
+            .enumerate()
+            .with_min_len(LINE_GRAIN)
+            .for_each_init(scratch, |scratch, (i, lines)| task(i, lines, scratch));
+    }
+
+    /// Messages of `value(x, z, c, y)` for own x or y and the other index in
+    /// the range of each peer. Both directions use the same order.
+    fn swap(
+        &self,
+        peers: &dyn Peers,
+        toward_pencils: bool,
+        value: impl Fn(usize, usize, usize, usize) -> Complex64 + Sync + Send,
+    ) -> Result<Vec<Vec<f64>>> {
+        let (n, own) = (self.side, &self.parts[self.rank]);
+        let mut out = Vec::with_capacity(self.parts.len());
+        let mut counts = Vec::with_capacity(self.parts.len());
+        for (r, part) in self.parts.iter().enumerate() {
+            let (x, y) = if toward_pencils {
+                (own, part)
+            } else {
+                (part, own)
+            };
+            let cells = if r == self.rank {
+                0
+            } else {
+                x.len() * n * 3 * y.len()
+            };
+            let mut message = vec![0.; 2 * cells];
+            let pack = |(i, pair): (usize, &mut [f64])| {
+                let (i, y_at) = (i / y.len(), y.start + i % y.len());
+                let v = value(x.start + i / (3 * n), i / 3 % n, i % 3, y_at);
+                pair.copy_from_slice(&[v.re, v.im]);
+            };
+            if parallel::team_size() == 1 {
+                message.chunks_exact_mut(2).enumerate().for_each(pack);
+            } else {
+                message
+                    .par_chunks_exact_mut(2)
+                    .enumerate()
+                    .with_min_len(MODE_GRAIN.get())
+                    .for_each(pack);
+            }
+            out.push(message);
+            counts.push(2 * cells);
+        }
+        Ok(peers.exchange(out, &counts)?)
+    }
+
+    /// Apply the inverse of the average to the owned planes. The transform
+    /// passes run over z, y and x, and back in the opposite order.
+    pub(super) fn apply(
+        &self,
+        peers: Option<&dyn Peers>,
+        rhs: &[Vec3],
+        output: &mut [Vec3],
+    ) -> Result<()> {
+        let n = self.side;
+        let own = &self.parts[self.rank];
+        let first = own.start;
+        // The owner of each plane or pencil range.
+        let mut owner = vec![0; n];
+        for (r, part) in self.parts.iter().enumerate() {
+            owner[part.clone()].fill(r);
+        }
+        let mut guard = self.grids.lock().unwrap_or_else(|e| e.into_inner());
+        let Grids {
+            planes,
+            rows,
+            pencils,
+        } = &mut *guard;
+        self.each(rows, |i, lines, scratch| {
+            for (z, r) in rhs[i * n..(i + 1) * n].iter().enumerate() {
+                for c in 0..3 {
+                    lines[c * n + z] = r[c].into();
+                }
+            }
+            self.forward.process_with_scratch(lines, scratch);
         });
+        self.each(planes, |i, lines, scratch| {
+            let (x, z) = (i / n, i % n);
+            for (k, value) in lines.iter_mut().enumerate() {
+                let (c, y) = (k / n, k % n);
+                *value = rows[((x * n + y) * 3 + c) * n + z];
+            }
+            self.forward.process_with_scratch(lines, scratch);
+        });
+        // Position of (x, z, c, y) in lines over y, counting x from `first`.
+        let place =
+            |x: usize, z: usize, c: usize, y: usize| (((x - first) * n + z) * 3 + c) * n + y;
+        let foreign = |message: &[f64], width: usize, x: usize, z: usize, c: usize, y: usize| {
+            let k = 2 * (((x * n + z) * 3 + c) * width + y);
+            Complex64::new(message[k], message[k + 1])
+        };
+        let there = match peers {
+            Some(peers) => self.swap(peers, true, |x, z, c, y| planes[place(x, z, c, y)])?,
+            None => Vec::new(),
+        };
+        self.each(pencils, |i, lines, scratch| {
+            let (y, z) = (i / n, i % n);
+            for (k, value) in lines.iter_mut().enumerate() {
+                let (c, x) = (k / n, k % n);
+                let r = owner[x];
+                *value = if r == self.rank {
+                    planes[place(x, z, c, first + y)]
+                } else {
+                    foreign(&there[r], own.len(), x - self.parts[r].start, z, c, y)
+                };
+            }
+            self.forward.process_with_scratch(lines, scratch);
+            for x in 0..n {
+                let at = [x, n + x, 2 * n + x];
+                let solved = self.modes[i * n + x].apply(at.map(|k| lines[k]));
+                for (k, v) in at.into_iter().zip(solved) {
+                    lines[k] = v;
+                }
+            }
+            self.inverse.process_with_scratch(lines, scratch);
+        });
+        let line = |x: usize, z: usize, c: usize, y: usize| {
+            pencils[(((y - first) * n + z) * 3 + c) * n + x]
+        };
+        let back = match peers {
+            Some(peers) => self.swap(peers, false, line)?,
+            None => Vec::new(),
+        };
+        self.each(planes, |i, lines, scratch| {
+            let (x, z) = (i / n, i % n);
+            for (k, value) in lines.iter_mut().enumerate() {
+                let (c, y) = (k / n, k % n);
+                let r = owner[y];
+                *value = if r == self.rank {
+                    line(first + x, z, c, y)
+                } else {
+                    let part = &self.parts[r];
+                    foreign(&back[r], part.len(), x, z, c, y - part.start)
+                };
+            }
+            self.inverse.process_with_scratch(lines, scratch);
+        });
+        self.each(rows, |i, lines, scratch| {
+            let (x, y) = (i / n, i % n);
+            for (k, value) in lines.iter_mut().enumerate() {
+                let (c, z) = (k / n, k % n);
+                *value = planes[((x * n + z) * 3 + c) * n + y];
+            }
+            self.inverse.process_with_scratch(lines, scratch);
+        });
+        let scale = (n.pow(3) as f64).recip();
+        parallel::fill_indexed(output, MODE_GRAIN, |i| {
+            let (line, z) = (i / n, i % n);
+            std::array::from_fn(|c| scale * rows[(line * 3 + c) * n + z].re)
+        });
+        Ok(())
     }
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
     use moving_mesh::parallel::with_threads;
     use moving_mesh::three_d::fit::SampleKey3;
     use moving_mesh::three_d::operator_mesh::MetricRadius3;
 
     /// The compact curl on a cubic lattice of `n³` displaced cells.
-    fn displaced(n: usize) -> SharedFaceCurl3 {
+    pub(crate) fn displaced(n: usize) -> SharedFaceCurl3 {
         let sites: Vec<_> = (0..n.pow(3))
             .map(|i| {
                 let index = [i / (n * n), i / n % n, i % n];
@@ -242,7 +425,7 @@ mod tests {
         SharedFaceCurl3::from_validated_metric_radius(&g, MetricRadius3::TwoAndAHalfWidths).unwrap()
     }
 
-    fn values(n: usize) -> Vec<Vec3> {
+    pub(crate) fn values(n: usize) -> Vec<Vec3> {
         (0..n)
             .map(|i| std::array::from_fn(|k| ((5 * i + 3 * k) as f64).sin()))
             .collect()
@@ -279,11 +462,11 @@ mod tests {
         let op = displaced(8);
         let screen = ScreenedCurl::new(&op, InductionCorrection3::MeshScaledResidualLattice);
         let screen = screen.unwrap();
-        let lattice = screen.lattice().unwrap();
+        let lattice = Lattice::new(&screen, 0, 1).unwrap();
         let (x, y) = (values(512), values(515)[3..].to_vec());
         let apply = |v: &[Vec3]| {
             let mut out = vec![[f64::NAN; 3]; v.len()];
-            lattice.apply(v, &mut out);
+            lattice.apply(None, v, &mut out).unwrap();
             out
         };
         let (px, py) = (apply(&x), apply(&y));
@@ -294,7 +477,8 @@ mod tests {
         for team in [1, 5] {
             let other = with_threads(team, || {
                 let mut out = vec![[0.; 3]; x.len()];
-                Lattice::new(&screen).unwrap().apply(&x, &mut out);
+                let other = Lattice::new(&screen, 0, 1).unwrap();
+                other.apply(None, &x, &mut out).unwrap();
                 out
             });
             assert_eq!(bits(&px), bits(&other.unwrap()));
@@ -308,9 +492,10 @@ mod tests {
             let screen = |method| ScreenedCurl::new(&op, method).unwrap();
             let plain = screen(InductionCorrection3::MeshScaledResidualOnePass);
             let fast = screen(InductionCorrection3::MeshScaledResidualLattice);
+            assert!(team::Team::new(&fast).unwrap().share().has_lattice());
             let target = plain.curl(&values(n.pow(3)));
-            let (a, slow) = plain.solve(&target, 1.).unwrap();
-            let (b, quick) = fast.solve(&target, 1.).unwrap();
+            let (a, slow) = plain.correction(&target, 1.).unwrap();
+            let (b, quick) = fast.correction(&target, 1.).unwrap();
             assert!(slow.true_residual <= 1e-9 && quick.true_residual <= 1e-9);
             assert!(
                 2 * quick.iterations < slow.iterations,
@@ -341,12 +526,12 @@ mod tests {
         };
         let make = |method| ScreenedCurl::from_rows(vec![0.5; 70], rows(70), method).unwrap();
         let fast = make(InductionCorrection3::MeshScaledResidualLattice);
-        assert!(fast.lattice().is_none());
+        assert!(team::Team::new(&fast).is_none());
         let slow = make(InductionCorrection3::MeshScaledResidualOnePass);
         let target = values(70);
         let (a, b) = (
-            fast.solve(&target, 1.).unwrap(),
-            slow.solve(&target, 1.).unwrap(),
+            fast.correction(&target, 1.).unwrap(),
+            slow.correction(&target, 1.).unwrap(),
         );
         assert_eq!(a.1.iterations, b.1.iterations);
         assert!(a.0 == b.0);

@@ -11,6 +11,7 @@ mod retained;
 pub(super) use retained::Retained;
 type Coefficients = Arc<[Vec<(usize, Vec3)>]>;
 mod spectral;
+mod team;
 pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
 
@@ -32,7 +33,7 @@ pub(super) struct ScreenedCurl {
     method: InductionCorrection3,
     pub(super) require_true_residual: bool,
     one_pass: one_pass::Cached,
-    lattice: lattice::Cached,
+    team: team::Cached,
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
@@ -70,7 +71,7 @@ impl ScreenedCurl {
             method,
             require_true_residual: false,
             one_pass: Arc::clone(&self.one_pass),
-            lattice: Arc::clone(&self.lattice),
+            team: Arc::clone(&self.team),
         })
     }
 
@@ -210,7 +211,7 @@ impl ScreenedCurl {
                 method,
                 require_true_residual: false,
                 one_pass: Arc::default(),
-                lattice: Arc::default(),
+                team: Arc::default(),
             });
         }
         let mut operator = Self::finish(volumes, cell_rows, method, mask.as_deref())?;
@@ -320,7 +321,7 @@ impl ScreenedCurl {
             method,
             require_true_residual: false,
             one_pass: Arc::default(),
-            lattice: Arc::default(),
+            team: Arc::default(),
         })
     }
     pub(super) fn storage(&self) -> (bool, usize, usize) {
@@ -384,15 +385,19 @@ impl ScreenedCurl {
         });
     }
 
-    /// The Fourier preconditioner of a complete operator, if its method asks
-    /// for one and the cells admit it.
-    fn lattice(&self) -> Option<&lattice::Lattice> {
-        if self.method != InductionCorrection3::MeshScaledResidualLattice {
-            return None;
+    /// The increment of the projection. The lattice method shares its solve
+    /// among the current peers. Cells that are no cube use the diagonal one.
+    pub(super) fn correction(
+        &self,
+        defect: &[Vec3],
+        interval: f64,
+    ) -> Result<(Vec<Vec3>, SolveReport)> {
+        if self.method == InductionCorrection3::MeshScaledResidualLattice {
+            if let Some(team) = team::Team::new(self) {
+                return team.complete_correction(defect, interval);
+            }
         }
-        self.lattice
-            .get_or_init(|| lattice::Lattice::new(self))
-            .as_ref()
+        Normal::correction(self, defect, interval)
     }
 
     pub(super) fn uses_fourier(&self) -> bool {
@@ -462,11 +467,13 @@ pub(super) trait Normal {
         }
         Ok(self.product(work, work)?.sqrt())
     }
-    fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
+    fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) -> Result<()> {
+        self.scale_into(x, output);
+        Ok(())
+    }
+    /// Divide by the diagonal of the screened normal operator.
+    fn scale_into(&self, x: &[Vec3], output: &mut [Vec3]) {
         let (screen, owners) = (self.screen(), self.owners());
-        if let (None, Some(lattice)) = (owners, screen.lattice()) {
-            return lattice.apply(x, output);
-        }
         parallel::update_indexed(output, VECTOR_GRAIN, |k, slot| {
             let (i, r) = (owners.map_or(k, |list| list[k]), x[k]);
             let column = screen.diagonal[i];
@@ -556,7 +563,7 @@ pub(super) trait Normal {
         let mut r = b.clone();
         let mut p = vec![[0.; 3]; b.len()];
         let mut z = vec![[0.; 3]; b.len()];
-        self.precondition_into(&r, &mut p);
+        self.precondition_into(&r, &mut p)?;
         let mut rz = self.product(&r, &p)?;
         for iterations in 1..=24 * self.screen().rows.len() {
             self.apply_normal(&p, &mut weighted, &mut hp)?;
@@ -576,7 +583,7 @@ pub(super) trait Normal {
                     // Recursive CG residuals can round below the target
                     // before the recomputed residual does. Restart from b-Hx.
                     r.copy_from_slice(&hp);
-                    self.precondition_into(&r, &mut p);
+                    self.precondition_into(&r, &mut p)?;
                     rz = self.product(&r, &p)?;
                     continue;
                 }
@@ -589,7 +596,7 @@ pub(super) trait Normal {
                     },
                 ));
             }
-            self.precondition_into(&r, &mut z);
+            self.precondition_into(&r, &mut z)?;
             let next = self.product(&r, &z)?;
             let ratio = next / rz;
             parallel::update_indexed(&mut p, VECTOR_GRAIN, |i, p| *p = axpy(z[i], ratio, *p));

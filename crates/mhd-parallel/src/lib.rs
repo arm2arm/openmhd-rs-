@@ -4,6 +4,7 @@ pub mod halo;
 pub mod layout;
 pub mod ordinals;
 pub mod partition;
+pub mod peers;
 pub mod reduction;
 pub mod time_bins;
 
@@ -19,6 +20,12 @@ pub fn with_threads<T: Send>(threads: usize, work: impl FnOnce() -> T + Send) ->
     if threads == 1 && rayon::current_thread_index().is_none() {
         return Ok(work());
     }
+    // The first task of the team continues the calling thread.
+    let peers = peers::current();
+    let work = || match peers {
+        Some(peers) => peers::scope(peers, work),
+        None => work(),
+    };
     with_team(std::num::NonZeroUsize::new(threads).unwrap(), work)
 }
 

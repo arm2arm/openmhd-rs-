@@ -8,6 +8,7 @@ use mhd_vector_pot::{
     },
     operators3::independent_divergence,
 };
+use moving_mesh::parallel::peers;
 use moving_mesh::three_d::{
     Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, ValidatedGeometry3, Vec3,
     fit::{FitOrder3, SampleKey3},
@@ -488,9 +489,12 @@ fn execute(
         }
         let mut metadata = identity.to_vec();
         metadata.extend((index as u64 + 1).to_le_bytes());
-        let temporary = format!("{output}.partial");
-        std::fs::write(&temporary, sim.checkpoint_bytes(&metadata)?)?;
-        std::fs::rename(&temporary, output)?;
+        let bytes = sim.checkpoint_bytes(&metadata)?;
+        if agree(&bytes)? {
+            let temporary = format!("{output}.partial");
+            std::fs::write(&temporary, bytes)?;
+            std::fs::rename(&temporary, output)?;
+        }
         std::io::stdout().flush()?;
     }
     if let Some(trace) = trace {
@@ -631,23 +635,49 @@ fn path([n, mesh, macros, level, threads]: [&str; 5]) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    run(&args)
+}
+
+/// Peers of this process hold the same state. Stop if one of them does not.
+/// Return whether this process writes the output.
+fn agree(state: &[u8]) -> Result<bool> {
+    let Some(peers) = peers::current() else {
+        return Ok(true);
+    };
+    let digest = Sha256::digest(state);
+    let words: Vec<_> = digest.iter().map(|&b| f64::from(b)).collect();
+    let others = |r: usize| r != peers.rank();
+    let out = |r| if others(r) { words.clone() } else { Vec::new() };
+    let counts = |r| if others(r) { words.len() } else { 0 };
+    let size = peers.size();
+    let found = peers.exchange(
+        (0..size).map(out).collect(),
+        &(0..size).map(counts).collect::<Vec<_>>(),
+    )?;
+    if found.iter().any(|row| !row.is_empty() && *row != words) {
+        return Err("processes hold different states".into());
+    }
+    Ok(peers.rank() == 0)
+}
+
+pub fn run(args: &[String]) -> Result<()> {
     match args.first().map(String::as_str) {
         Some("gauge") => return gauge::run(&args[1..]),
         Some("divergence") => return divergence::stored(&args[1..]),
         Some("static") => return divergence::exact_potential(&args[1..]),
         _ => {}
     }
-    if let [mode, n, mesh, macros, level, threads] = args.as_slice() {
+    if let [mode, n, mesh, macros, level, threads] = args {
         if mode == "path" {
             return path([n, mesh, macros, level, threads]);
         }
     }
-    if let [mode, n, mesh, macros, threads] = args.as_slice() {
+    if let [mode, n, mesh, macros, threads] = args {
         if mode == "plan" {
             return plan([n, mesh, macros, threads]);
         }
     }
-    if let [mode, a, b] = args.as_slice() {
+    if let [mode, a, b] = args {
         if mode == "compare" {
             return compare([a, b]);
         }
@@ -656,7 +686,7 @@ fn main() -> Result<()> {
         }
     }
     let (own, parent) = match args.len() {
-        10 => (&args[..], None),
+        10 => (args, None),
         11 => (&args[..10], Some(args[10].as_str())),
         _ => return Err(usage()),
     };
