@@ -428,7 +428,7 @@ impl ScreenedCurl {
         let mut r = normal(x);
         let mut p = scaled(&r);
         let mut rz = inner(&r, &p);
-        for k in 0..CHECK * 4000 {
+        for k in 0..CHECK * 200_000 {
             if k % CHECK == 0 && size(&rest) <= limit {
                 return Ok((rest, k));
             }

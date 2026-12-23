@@ -190,7 +190,37 @@ pub(super) fn gap(paths: [&str; 2]) -> Result<()> {
 
 /// `base` with the part of ∇χ that its discrete curl does not see, scaled to
 /// the RMS of the physical wave potential.
-fn same_field(base: &PeriodicMhd3, case: &Case, tolerance: f64) -> Result<PeriodicMhd3> {
+/// The curl-free part of `gradient` and its iterations. `rule` is TOLERANCE or
+/// TOLERANCE:FILE. The part depends on the cells only, so cases with equal
+/// cells may share the file. The first one computes and writes it.
+fn free_part(base: &PeriodicMhd3, gradient: &[Vec3], rule: &str) -> Result<(Vec<Vec3>, usize)> {
+    let (tolerance, file) = match rule.split_once(':') {
+        Some((tolerance, file)) => (tolerance, Some(file)),
+        None => (rule, None),
+    };
+    if let Some(bytes) = file.and_then(|f| std::fs::read(f).ok()) {
+        let words: Vec<_> = bytes
+            .chunks_exact(8)
+            .map(|b| f64::from_le_bytes(b.try_into().unwrap()))
+            .collect();
+        if bytes.len() != 8 + 24 * gradient.len() || words.iter().any(|x| !x.is_finite()) {
+            return Err("stored curl-free part does not fit".into());
+        }
+        let part = words[1..].chunks_exact(3).map(|v| [v[0], v[1], v[2]]);
+        return Ok((part.collect(), words[0] as usize));
+    }
+    let (part, iterations) = base.curl_free_part(gradient, tolerance.parse()?)?;
+    if let Some(file) = file {
+        // Processes of one job write equal files. Each renames its own.
+        let own = format!("{file}.{}", std::process::id());
+        let words = std::iter::once(iterations as f64).chain(part.iter().flatten().copied());
+        std::fs::write(&own, words.flat_map(f64::to_le_bytes).collect::<Vec<_>>())?;
+        std::fs::rename(&own, file)?;
+    }
+    Ok((part, iterations))
+}
+
+fn same_field(base: &PeriodicMhd3, case: &Case, rule: &str) -> Result<PeriodicMhd3> {
     let cells = base.geometry().cells();
     let gradient: Vec<_> = cells
         .iter()
@@ -199,7 +229,7 @@ fn same_field(base: &PeriodicMhd3, case: &Case, tolerance: f64) -> Result<Period
             pure_gradient(at).map(|v| case.gradient * v)
         })
         .collect();
-    let (part, iterations) = base.curl_free_part(&gradient, tolerance)?;
+    let (part, iterations) = free_part(base, &gradient, rule)?;
     let norm = |v: &[Vec3]| -> f64 {
         let sum = v.iter().zip(cells);
         sum.map(|(v, c)| c.volume * v.iter().map(|x| x * x).sum::<f64>())
@@ -230,7 +260,7 @@ fn same_field(base: &PeriodicMhd3, case: &Case, tolerance: f64) -> Result<Period
 }
 
 /// Both starting gauges advanced together, compared after every macro
-/// interval: `WAVE N MESH MOTION PROFILE rest|boosted projected|TOLERANCE
+/// interval: `WAVE N MESH MOTION PROFILE rest|boosted projected|TOLERANCE[:FILE]
 /// MACROS LEVEL STOP THREADS`. With a tolerance the second start adds only the
 /// curl-free part of ∇χ, so both fields are equal up to that tolerance.
 pub(super) fn series(args: &[String]) -> Result<()> {
@@ -250,8 +280,10 @@ pub(super) fn series(args: &[String]) -> Result<()> {
     else {
         return Err(usage());
     };
+    // Without intervals only the starts are built and compared.
+    let last = if stop == "0" { "1" } else { stop };
     let own = [
-        wave, n, mesh, motion, profile, macros, level, stop, threads, "-",
+        wave, n, mesh, motion, profile, macros, level, last, threads, "-",
     ];
     let cases = [0., 1.].map(|gradient| -> Result<Case> {
         let mut case = parse(&own.map(|s: &str| s.to_owned()))?;
@@ -261,6 +293,7 @@ pub(super) fn series(args: &[String]) -> Result<()> {
             return Err(usage());
         }
         case.gradient = gradient;
+        case.stop = stop.parse()?;
         Ok(case)
     });
     let [a, b] = cases;
@@ -271,7 +304,7 @@ pub(super) fn series(args: &[String]) -> Result<()> {
         let first = start(&cases[0])?;
         let second = match added.as_str() {
             "projected" => start(&cases[1])?,
-            tolerance => same_field(&first, &cases[1], tolerance.parse()?)?,
+            rule => same_field(&first, &cases[1], rule)?,
         };
         let mut runs = [first, second];
         difference("GAP 0", &runs[0], &runs[1])?;

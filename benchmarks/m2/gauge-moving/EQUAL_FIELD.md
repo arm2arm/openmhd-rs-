@@ -51,3 +51,18 @@ used so that the result does not depend on the phase of the wave.
 
 The order from 8³ to 16³ is reported without a limit. Whether this check can
 close the open M2 item is a decision of the project owner.
+
+## Amendment 1, 23 December 2026
+
+The first 32³ case (`travelling rest`) stopped while the second start was built.
+The conjugate gradients reached the cap of 200,000 iterations that the program
+had set. They take 6,300 iterations at 8³ and 98,900 at 16³, so about 1.6
+million are expected at 32³. No 32³ case had evolved. The 8³ cases were
+complete, and the 16³ cases had finished 11 of 32 intervals and were stopped.
+
+- The cap is raised to ten million. Tolerance, start, cases, measure and limits
+  are unchanged.
+- The part of ∇χ depends only on the cells, so it is computed once per N,
+  stored and read by the cases with `1e-3:FILE` in place of `1e-3`. At 8³ the
+  stored start gives the same digits as a start computed in the run.
+- All cases are run again with one build.
