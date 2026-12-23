@@ -1,7 +1,6 @@
 //! State-dependent periodic motion using a private Euler midpoint predictor
 //! and one immutable certified linear path shared by the physical branches.
 
-use super::projection::Normal;
 use super::{
     Epoch, Model3, PeriodicMhd3, PredictorState3, Result, SolveReport, StageUpdate, axpy,
     event::{CertifiedEventLimits3, CertifiedEventPlan3, EventRefinementReport3, EventStep3},

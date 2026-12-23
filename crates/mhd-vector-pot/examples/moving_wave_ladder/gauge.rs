@@ -185,14 +185,154 @@ pub(super) fn gap(paths: [&str; 2]) -> Result<()> {
     let [a, b] = paths.map(|p| -> Result<PeriodicMhd3> {
         Ok(PeriodicMhd3::from_checkpoint(&std::fs::read(p)?)?.0)
     });
-    let (a, b) = (a?, b?);
+    difference("GAP", &a?, &b?)
+}
+
+/// `base` with the part of ∇χ that its discrete curl does not see, scaled to
+/// the RMS of the physical wave potential.
+/// The curl-free part of `gradient` and its iterations. `rule` is TOLERANCE or
+/// TOLERANCE:FILE. The part depends on the cells only, so cases with equal
+/// cells may share the file. The first one computes and writes it.
+fn free_part(base: &PeriodicMhd3, gradient: &[Vec3], rule: &str) -> Result<(Vec<Vec3>, usize)> {
+    let (tolerance, file) = match rule.split_once(':') {
+        Some((tolerance, file)) => (tolerance, Some(file)),
+        None => (rule, None),
+    };
+    if let Some(bytes) = file.and_then(|f| std::fs::read(f).ok()) {
+        let words: Vec<_> = bytes
+            .chunks_exact(8)
+            .map(|b| f64::from_le_bytes(b.try_into().unwrap()))
+            .collect();
+        if bytes.len() != 8 + 24 * gradient.len() || words.iter().any(|x| !x.is_finite()) {
+            return Err("stored curl-free part does not fit".into());
+        }
+        let part = words[1..].chunks_exact(3).map(|v| [v[0], v[1], v[2]]);
+        return Ok((part.collect(), words[0] as usize));
+    }
+    let (part, iterations) = base.curl_free_part(gradient, tolerance.parse()?)?;
+    if let Some(file) = file {
+        // Processes of one job write equal files. Each renames its own.
+        let own = format!("{file}.{}", std::process::id());
+        let words = std::iter::once(iterations as f64).chain(part.iter().flatten().copied());
+        std::fs::write(&own, words.flat_map(f64::to_le_bytes).collect::<Vec<_>>())?;
+        std::fs::rename(&own, file)?;
+    }
+    Ok((part, iterations))
+}
+
+fn same_field(base: &PeriodicMhd3, case: &Case, rule: &str) -> Result<PeriodicMhd3> {
+    let cells = base.geometry().cells();
+    let gradient: Vec<_> = cells
+        .iter()
+        .map(|c| {
+            let at = std::array::from_fn(|k| c.generator.position[k] + c.centroid_offset[k]);
+            pure_gradient(at).map(|v| case.gradient * v)
+        })
+        .collect();
+    let (part, iterations) = free_part(base, &gradient, rule)?;
+    let norm = |v: &[Vec3]| -> f64 {
+        let sum = v.iter().zip(cells);
+        sum.map(|(v, c)| c.volume * v.iter().map(|x| x * x).sum::<f64>())
+            .sum::<f64>()
+            .sqrt()
+    };
+    // The box has unit volume, so this norm is an RMS value.
+    let scale = wave_potential() / norm(&part);
+    println!("FREE {iterations} {:.6e}", norm(&part) / norm(&gradient));
+    let sites = sites(case.n, case.jitter);
+    PeriodicMhd3::from_conserved_integrals_with_methods(
+        DOMAIN,
+        &sites,
+        velocities(case, &sites),
+        boosted_model(case)?,
+        case.methods,
+        |g, owner| {
+            let id = g.cell(owner)?.generator.id;
+            let i = cells.binary_search_by_key(&id, |c| c.generator.id);
+            let i = i.map_err(|_| "second start lost a cell")?;
+            let mut state = base.cells()[i];
+            for (a, x) in state.potential.iter_mut().zip(part[i]) {
+                *a += scale * x;
+            }
+            Ok(state)
+        },
+    )
+}
+
+/// Both starting gauges advanced together, compared after every macro
+/// interval: `WAVE N MESH MOTION PROFILE rest|boosted projected|TOLERANCE[:FILE]
+/// MACROS LEVEL STOP THREADS`. With a tolerance the second start adds only the
+/// curl-free part of ∇χ, so both fields are equal up to that tolerance.
+pub(super) fn series(args: &[String]) -> Result<()> {
+    let [
+        wave,
+        n,
+        mesh,
+        motion,
+        profile,
+        frame,
+        added,
+        macros,
+        level,
+        stop,
+        threads,
+    ] = args
+    else {
+        return Err(usage());
+    };
+    // Without intervals only the starts are built and compared.
+    let last = if stop == "0" { "1" } else { stop };
+    let own = [
+        wave, n, mesh, motion, profile, macros, level, last, threads, "-",
+    ];
+    let cases = [0., 1.].map(|gradient| -> Result<Case> {
+        let mut case = parse(&own.map(|s: &str| s.to_owned()))?;
+        if frame == "boosted" && motion == "sampled" {
+            case.boost = RIGID_VELOCITY.map(|w| -w);
+        } else if frame != "rest" {
+            return Err(usage());
+        }
+        case.gradient = gradient;
+        case.stop = stop.parse()?;
+        Ok(case)
+    });
+    let [a, b] = cases;
+    let cases = [a?, b?];
+    println!("SERIES {}", args.join(" "));
+    moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
+        let period = ObliqueWave3::end_time();
+        let first = start(&cases[0])?;
+        let second = match added.as_str() {
+            "projected" => start(&cases[1])?,
+            rule => same_field(&first, &cases[1], rule)?,
+        };
+        let mut runs = [first, second];
+        difference("GAP 0", &runs[0], &runs[1])?;
+        for index in 0..cases[0].stop {
+            let mut checks = Checks::default();
+            for (sim, case) in runs.iter_mut().zip(&cases) {
+                advance(sim, case, index, period, &mut checks)?;
+            }
+            let Checks {
+                gcl, solve, mean, ..
+            } = checks;
+            println!("CHECK {} {gcl:.3e} {solve:.3e} {mean:.3e}", index + 1);
+            difference(&format!("GAP {}", index + 1), &runs[0], &runs[1])?;
+            std::io::stdout().flush()?;
+        }
+        println!("END {}", cases[0].stop);
+        Ok(())
+    })?
+}
+
+fn difference(label: &str, a: &PeriodicMhd3, b: &PeriodicMhd3) -> Result<()> {
     let place = |s: &PeriodicMhd3| -> Vec<_> {
         let cells = s.geometry().cells().iter();
         cells
             .map(|c| (c.generator.id, c.generator.position.map(f64::to_bits)))
             .collect()
     };
-    if a.time() != b.time() || place(&a) != place(&b) {
+    if a.time() != b.time() || place(a) != place(b) {
         return Err("states differ in time or cells".into());
     }
     let norm = |x: Vec3, y: Vec3| (0..3).map(|k| (x[k] - y[k]).powi(2)).sum::<f64>().sqrt();
@@ -201,13 +341,13 @@ pub(super) fn gap(paths: [&str; 2]) -> Result<()> {
         let v = cell.volume;
         field += v * norm(a.field()[i], b.field()[i]);
         potential += v * norm(a.cells()[i].potential, b.cells()[i].potential);
-        for (sum, s) in phi.iter_mut().zip([&a, &b]) {
+        for (sum, s) in phi.iter_mut().zip([a, b]) {
             *sum += v * s.cells()[i].phi.powi(2);
         }
         volume += v;
     }
     println!(
-        "GAP {:.17e} {:.10e} {:.6e} {:.6e} {:.6e}",
+        "{label} {:.17e} {:.10e} {:.6e} {:.6e} {:.6e}",
         a.time(),
         field / volume / AMPLITUDE,
         potential / volume / wave_potential(),

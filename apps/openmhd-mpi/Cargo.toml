@@ -25,4 +25,5 @@ mhd-vector-pot = { path = "../../crates/mhd-vector-pot" }
 mhd-planar = { path = "../../crates/mhd-planar" }
 
 [dev-dependencies]
+sha2 = "=0.10.9"
 cosmology = { path = "../../crates/cosmology" }

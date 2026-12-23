@@ -257,6 +257,7 @@ pub struct VertexPlane3 {
 
 pub(crate) type FaceVertexSupports3 = Vec<Vec<VertexPlane3>>;
 
+#[derive(Debug)]
 pub(crate) struct FaceSupport3 {
     pub planes: FaceVertexSupports3,
 }

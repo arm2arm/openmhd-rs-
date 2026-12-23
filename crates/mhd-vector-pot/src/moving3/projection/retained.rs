@@ -156,6 +156,7 @@ impl Retained {
             method,
             require_true_residual: self.require_true_residual,
             one_pass: Arc::default(),
+            team: Arc::default(),
         })
     }
 }

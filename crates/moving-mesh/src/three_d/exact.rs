@@ -99,6 +99,20 @@ impl D {
         )
     }
 
+    /// The value with these [`D::components`].
+    pub(super) fn from_components(sign: i8, exponent: i32, words: &[u32]) -> Result<Self> {
+        if words.len() > MAX_WORDS || !(-1..=1).contains(&sign) || (sign == 0) != words.is_empty() {
+            return Err(GeometryError3::InvalidTopology("exact number"));
+        }
+        let mut value = Self {
+            sign,
+            words: Limbs::from_slice(words),
+            exponent,
+        };
+        value.normalize();
+        Ok(value)
+    }
+
     pub fn sign(&self) -> i8 {
         self.sign
     }

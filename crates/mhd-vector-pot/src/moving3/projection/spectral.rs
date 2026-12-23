@@ -168,7 +168,7 @@ impl PeriodicScreen {
 }
 
 // Use the same plane and bounded-column layout as the particle-mesh FFT.
-fn transform(n: usize, fft: &dyn Fft<f64>, grid: &mut [Complex64]) {
+pub(super) fn transform(n: usize, fft: &dyn Fft<f64>, grid: &mut [Complex64]) {
     let plane_cells = n * n;
     let scratch_len = fft.get_inplace_scratch_len();
     let zero = Complex64::default();

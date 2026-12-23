@@ -1,7 +1,6 @@
 //! Same grounded weighted graph as the dense reference, stored once per face.
 //! All sums and edge traversals follow the deterministic reference ordering.
 use super::{Edge, SweepError3, sum};
-use std::collections::BTreeMap;
 
 pub(super) struct GroundedGraph {
     /// The edges of each row in edge order: (peer, weight, row is the left end).
@@ -14,16 +13,20 @@ pub(super) struct GroundedGraph {
 const ROW_GRAIN: std::num::NonZeroUsize = std::num::NonZeroUsize::new(1024).unwrap();
 
 impl GroundedGraph {
-    pub(super) fn new(index: &BTreeMap<usize, usize>, edges: &[Edge]) -> Result<Self, SweepError3> {
-        let m = index.len();
+    /// `index` gives the row of every owner in this component, below `m`.
+    pub(super) fn new(
+        index: &[Option<usize>],
+        m: usize,
+        edges: &[Edge],
+    ) -> Result<Self, SweepError3> {
         // Index m represents the zero-potential anchor. Edges in other
         // components have neither endpoint in this component's unknowns.
         let mut rows = vec![Vec::new(); m];
         let mut diagonal = vec![0.; m];
         let mut off_diagonal = vec![0.; m];
         for edge in edges {
-            let i = index.get(&edge.left).copied().unwrap_or(m);
-            let j = index.get(&edge.right).copied().unwrap_or(m);
+            let i = index[edge.left].unwrap_or(m);
+            let j = index[edge.right].unwrap_or(m);
             if i == m && j == m {
                 continue;
             }

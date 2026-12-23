@@ -23,6 +23,7 @@ use moving_mesh::three_d::{
 pub use shared_face::SharedFaceCurl3;
 pub(crate) use shared_face::StencilKeys3;
 pub use shared_face_motion::MovingSharedFaceCurl3;
+pub(crate) use shared_face_motion::{read_row, write_row};
 
 pub fn curl(j: Tensor3) -> Vec3 {
     [j[2][1] - j[1][2], j[0][2] - j[2][0], j[1][0] - j[0][1]]

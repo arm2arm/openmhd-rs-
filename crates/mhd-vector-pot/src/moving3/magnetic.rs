@@ -1,6 +1,7 @@
 //! Bind the selected magnetic field and its geometry rate to one time side.
 use super::*;
 use crate::operators3::{MovingCubicFaceCurl3, MovingSharedFaceCurl3};
+use moving_mesh::parallel::peers::noted;
 use moving_mesh::three_d::operator_mesh::MetricRadius3;
 
 enum Curl {
@@ -121,7 +122,9 @@ impl MagneticStage {
                 Some(MetricRadius3::TwoAndAHalfWidths)
             }
         };
-        match PrescribedPolygonRates3::build(support, velocity) {
+        match noted("face motion", || {
+            PrescribedPolygonRates3::build(support, velocity)
+        }) {
             Ok(rates) => {
                 let rates = match translation {
                     Some(shift) => rates.with_periodic_translation(support, shift)?,

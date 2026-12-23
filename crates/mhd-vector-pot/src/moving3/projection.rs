@@ -1,15 +1,19 @@
 //! S10–S12. Cache the shared-face curl rows for both actions in each normal solve.
 use super::*;
+use crate::operators3::{read_row, write_row};
 use mhd_core::cross;
+use std::ops::Range;
 
 mod columns;
 pub(super) use columns::ColumnExchange;
 mod distributed;
+mod lattice;
 mod one_pass;
 mod retained;
 pub(super) use retained::Retained;
 type Coefficients = Arc<[Vec<(usize, Vec3)>]>;
 mod spectral;
+mod team;
 pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
 
@@ -31,6 +35,7 @@ pub(super) struct ScreenedCurl {
     method: InductionCorrection3,
     pub(super) require_true_residual: bool,
     one_pass: one_pass::Cached,
+    team: team::Cached,
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
@@ -68,6 +73,7 @@ impl ScreenedCurl {
             method,
             require_true_residual: false,
             one_pass: Arc::clone(&self.one_pass),
+            team: Arc::clone(&self.team),
         })
     }
 
@@ -116,7 +122,7 @@ impl ScreenedCurl {
         }) {
             return Err("invalid moving matrix owner order".into());
         }
-        if indices.is_some() && method == InductionCorrection3::MeshScaledResidualOnePass {
+        if indices.is_some() && method.one_pass() {
             return Err("the one-pass normal product needs the complete matrix".into());
         }
         // A uniform-volume metric can admit an FFT. Keep the complete
@@ -140,56 +146,71 @@ impl ScreenedCurl {
                     .map(|k| op.routing_owners(k).any(|i| selected[i]))
                     .collect::<Vec<_>>()
             });
-        let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
-        // Evaluate each shared-face row once. Accumulate its two oriented
-        // contributions in face order, including across batch boundaries.
-        parallel::accumulate_ordered(
-            &mut cell_rows,
-            op.moment_count(),
-            FACE_BATCH,
-            |slot| -> Result<_> {
-                let j = op.moment_face(slot);
-                let f = mesh.endpoints_at(j);
-                let right = f.right.ok_or("periodic face without neighbour")?;
-                if f.left == right {
-                    return Ok(None);
-                }
-                if let (Some(keep), Some(touches)) = (&mask, &relevant) {
-                    if !keep[f.left] && !keep[right] {
-                        if !touches[f.left] && !touches[right] {
-                            return Ok(None);
+        // Rows of the cells in `own`. The others stay empty.
+        let assemble = |own: Range<usize>| -> Result<Vec<BTreeMap<usize, Vec3>>> {
+            let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
+            // Evaluate each shared-face row once. Accumulate its two oriented
+            // contributions in face order, including across batch boundaries.
+            parallel::accumulate_ordered(
+                &mut cell_rows,
+                op.moment_count(),
+                FACE_BATCH,
+                |slot| -> Result<_> {
+                    let j = op.moment_face(slot);
+                    let f = mesh.endpoints_at(j);
+                    let right = f.right.ok_or("periodic face without neighbour")?;
+                    if f.left == right || !(own.contains(&f.left) || own.contains(&right)) {
+                        return Ok(None);
+                    }
+                    if let (Some(keep), Some(touches)) = (&mask, &relevant) {
+                        if !keep[f.left] && !keep[right] {
+                            if !touches[f.left] && !touches[right] {
+                                return Ok(None);
+                            }
+                            return Ok(Some((right, op.weights_for(j, Some(keep))?)));
                         }
-                        return Ok(Some((right, op.weights_for(j, Some(keep))?)));
                     }
-                }
-                Ok(Some((right, op.face_weights(j)?)))
-            },
-            |slot, computed| {
-                let left = mesh.endpoints_at(op.moment_face(slot)).left;
-                let right = computed.as_ref().map(|(right, _)| *right);
-                [right.and(Some(left)), right]
-            },
-            |slot, computed, i, row| -> Result<()> {
-                let Some((_, weights)) = computed else {
-                    return Ok(());
-                };
-                let f = &mesh.face_at(op.moment_face(slot));
-                let oriented_area = if i == f.left { f.area } else { -f.area };
-                for (&source, &weight) in weights {
-                    if mask
-                        .as_ref()
-                        .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
-                    {
-                        continue;
+                    Ok(Some((right, op.face_weights(j)?)))
+                },
+                |slot, computed| {
+                    let left = mesh.endpoints_at(op.moment_face(slot)).left;
+                    let right = computed.as_ref().map(|(right, _)| *right);
+                    [right.and(Some(left)), right].map(|i| i.filter(|i| own.contains(i)))
+                },
+                |slot, computed, i, row| -> Result<()> {
+                    let Some((_, weights)) = computed else {
+                        return Ok(());
+                    };
+                    let f = &mesh.face_at(op.moment_face(slot));
+                    let oriented_area = if i == f.left { f.area } else { -f.area };
+                    for (&source, &weight) in weights {
+                        if mask
+                            .as_ref()
+                            .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
+                        {
+                            continue;
+                        }
+                        let g = row.entry(source).or_default();
+                        for (x, n) in g.iter_mut().zip(f.normal) {
+                            *x += oriented_area * n * weight;
+                        }
                     }
-                    let g = row.entry(source).or_default();
-                    for (x, n) in g.iter_mut().zip(f.normal) {
-                        *x += oriented_area * n * weight;
-                    }
-                }
-                Ok(())
-            },
-        )?;
+                    Ok(())
+                },
+            )?;
+            Ok(cell_rows)
+        };
+        let peers = parallel::peers::current().filter(|p| p.size() > 1 && indices.is_none());
+        let shared = peers.and_then(|peers| {
+            let own = parallel::peers::range(peers.rank(), peers.size(), volumes.len());
+            let mine = assemble(own.clone()).map(|mut rows| rows.drain(own).collect());
+            let (write, read) = (write_row, read_row);
+            parallel::peers::share_rows(&*peers, volumes.len(), mine.ok(), write, read)
+        });
+        let cell_rows = match shared {
+            Some(rows) => rows,
+            None => assemble(0..volumes.len())?,
+        };
         if op.owner_columns() {
             return Ok(Self {
                 restricted: Some(
@@ -207,6 +228,7 @@ impl ScreenedCurl {
                 method,
                 require_true_residual: false,
                 one_pass: Arc::default(),
+                team: Arc::default(),
             });
         }
         let mut operator = Self::finish(volumes, cell_rows, method, mask.as_deref())?;
@@ -246,17 +268,8 @@ impl ScreenedCurl {
             row.map(|(&j, w)| (j, w.map(|x| x / v))).collect()
         });
         parallel::discard(cell_rows);
-        let mut incoming = vec![0; volumes.len()];
-        for &(j, _) in rows.iter().flatten() {
-            incoming[j] += usize::from(kept(j));
-        }
-        let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
+        let transpose = columns_of(&rows, &kept);
         for (i, row) in rows.iter_mut().enumerate() {
-            for &(j, gradient) in row.iter() {
-                if kept(j) {
-                    transpose[j].push((i, gradient));
-                }
-            }
             if !kept(i) {
                 *row = Vec::new();
             }
@@ -316,6 +329,7 @@ impl ScreenedCurl {
             method,
             require_true_residual: false,
             one_pass: Arc::default(),
+            team: Arc::default(),
         })
     }
     pub(super) fn storage(&self) -> (bool, usize, usize) {
@@ -379,9 +393,105 @@ impl ScreenedCurl {
         });
     }
 
+    /// The increment of the projection. The lattice method shares its solve
+    /// among the current peers. Cells that are no cube use the diagonal one.
+    pub(super) fn correction(
+        &self,
+        defect: &[Vec3],
+        interval: f64,
+    ) -> Result<(Vec<Vec3>, SolveReport)> {
+        if self.method == InductionCorrection3::MeshScaledResidualLattice {
+            if let Some(team) = team::Team::new(self) {
+                return team.complete_correction(defect, interval);
+            }
+        }
+        Normal::correction(self, defect, interval)
+    }
+
+    /// The part of `x` with zero discrete curl, up to `tolerance` times the
+    /// curl of `x` in the volume norm, and the iterations it took.
+    ///
+    /// Conjugate gradients on CᵀVC c = CᵀVC x from c = 0. The matrix has a
+    /// null space, but the system is consistent, and each step reduces the
+    /// norm of C (x - c).
+    pub(super) fn curl_free_part(&self, x: &[Vec3], tolerance: f64) -> Result<(Vec<Vec3>, usize)> {
+        const CHECK: usize = 50;
+        self.complete()?;
+        if x.len() != self.rows.len() {
+            return Err("unmatched vector for the curl-free part".into());
+        }
+        let normal = |x: &[Vec3]| self.dual(&self.curl(x));
+        let size = |x: &[Vec3]| -> f64 {
+            let sum = self.curl(x).into_iter().zip(&self.volumes);
+            sum.map(|(b, v)| v * dot(b, b)).sum::<f64>().sqrt()
+        };
+        let limit = tolerance * size(x);
+        let scaled = |r: &[Vec3]| -> Vec<Vec3> {
+            let divide = |(r, d): (&Vec3, &Vec3)| {
+                std::array::from_fn(|k| if d[k] == 0. { 0. } else { r[k] / d[k] })
+            };
+            r.iter().zip(&self.diagonal).map(divide).collect()
+        };
+        let mut rest = x.to_vec();
+        let mut r = normal(x);
+        let mut p = scaled(&r);
+        let mut rz = inner(&r, &p);
+        for k in 0..CHECK * 200_000 {
+            if k % CHECK == 0 && size(&rest) <= limit {
+                return Ok((rest, k));
+            }
+            let hp = normal(&p);
+            let alpha = rz / inner(&p, &hp);
+            if !(alpha.is_finite() && alpha > 0.) {
+                break;
+            }
+            parallel::update_indexed(&mut rest, VECTOR_GRAIN, |i, x| *x = axpy(*x, -alpha, p[i]));
+            parallel::update_indexed(&mut r, VECTOR_GRAIN, |i, r| *r = axpy(*r, -alpha, hp[i]));
+            let z = scaled(&r);
+            let next = inner(&r, &z);
+            let ratio = next / rz;
+            parallel::update_indexed(&mut p, VECTOR_GRAIN, |i, p| *p = axpy(z[i], ratio, *p));
+            rz = next;
+        }
+        Err("curl-free part did not reach its tolerance".into())
+    }
+
     pub(super) fn uses_fourier(&self) -> bool {
         self.periodic.is_some()
     }
+}
+
+/// The entries of every kept column in ascending row order. Rows list their
+/// columns in ascending order, so each task finds its own range of columns.
+fn columns_of(
+    rows: &[Vec<(usize, Vec3)>],
+    kept: &(impl Fn(usize) -> bool + Sync),
+) -> Vec<Vec<(usize, Vec3)>> {
+    debug_assert!(rows.iter().all(|row| row.is_sorted_by(|a, b| a.0 < b.0)));
+    let tasks = (4 * parallel::team_size()).clamp(1, rows.len().max(1));
+    let width = rows.len().div_ceil(tasks).max(1);
+    let blocks = parallel::map_indexed(tasks, NonZeroUsize::MIN, |t| {
+        let start = (t * width).min(rows.len());
+        let end = (start + width).min(rows.len());
+        let part = |i: usize| {
+            let row = &rows[i];
+            let from = row.partition_point(|e| e.0 < start);
+            let to = from + row[from..].partition_point(|e| e.0 < end);
+            row[from..to].iter().filter(|e| kept(e.0))
+        };
+        let mut counts = vec![0; end - start];
+        for &(j, _) in (0..rows.len()).flat_map(part) {
+            counts[j - start] += 1;
+        }
+        let mut columns: Vec<_> = counts.into_iter().map(Vec::with_capacity).collect();
+        for i in 0..rows.len() {
+            for &(j, gradient) in part(i) {
+                columns[j - start].push((i, gradient));
+            }
+        }
+        columns
+    });
+    blocks.into_iter().flatten().collect()
 }
 
 impl Normal for ScreenedCurl {
@@ -404,7 +514,7 @@ impl Normal for ScreenedCurl {
     }
     fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()> {
         self.complete()?;
-        if self.method == InductionCorrection3::MeshScaledResidualOnePass {
+        if self.method.one_pass() {
             let blocks = self
                 .one_pass
                 .get_or_init(|| one_pass::OnePass::new(&self.rows));
@@ -446,7 +556,12 @@ pub(super) trait Normal {
         }
         Ok(self.product(work, work)?.sqrt())
     }
-    fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
+    fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) -> Result<()> {
+        self.scale_into(x, output);
+        Ok(())
+    }
+    /// Divide by the diagonal of the screened normal operator.
+    fn scale_into(&self, x: &[Vec3], output: &mut [Vec3]) {
         let (screen, owners) = (self.screen(), self.owners());
         parallel::update_indexed(output, VECTOR_GRAIN, |k, slot| {
             let (i, r) = (owners.map_or(k, |list| list[k]), x[k]);
@@ -537,7 +652,7 @@ pub(super) trait Normal {
         let mut r = b.clone();
         let mut p = vec![[0.; 3]; b.len()];
         let mut z = vec![[0.; 3]; b.len()];
-        self.precondition_into(&r, &mut p);
+        self.precondition_into(&r, &mut p)?;
         let mut rz = self.product(&r, &p)?;
         for iterations in 1..=24 * self.screen().rows.len() {
             self.apply_normal(&p, &mut weighted, &mut hp)?;
@@ -557,7 +672,7 @@ pub(super) trait Normal {
                     // Recursive CG residuals can round below the target
                     // before the recomputed residual does. Restart from b-Hx.
                     r.copy_from_slice(&hp);
-                    self.precondition_into(&r, &mut p);
+                    self.precondition_into(&r, &mut p)?;
                     rz = self.product(&r, &p)?;
                     continue;
                 }
@@ -570,7 +685,7 @@ pub(super) trait Normal {
                     },
                 ));
             }
-            self.precondition_into(&r, &mut z);
+            self.precondition_into(&r, &mut z)?;
             let next = self.product(&r, &z)?;
             let ratio = next / rz;
             parallel::update_indexed(&mut p, VECTOR_GRAIN, |i, p| *p = axpy(z[i], ratio, *p));
@@ -762,6 +877,49 @@ mod tests {
 
     fn shuffled_operator(n: usize) -> SharedFaceCurl3 {
         SharedFaceCurl3::from_validated(shuffled_geometry(n).geometry()).unwrap()
+    }
+
+    #[test]
+    fn peers_build_the_moving_curl_and_matrix_of_one_process() {
+        let (n, cells) = (5, 125);
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..cells)
+            .map(|i| Generator3 {
+                id: SampleKey3::from_words(7, i as u64, Image3::ZERO).owner,
+                position: std::array::from_fn(|k| {
+                    let shift = ((37 * i + 11 * k) % 64) as f64 / 320.;
+                    ([i / 25, i / 5 % 5, i % 5][k] as f64 + 0.3 + shift) / n as f64
+                }),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let support = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+        let wave = |x: Vec3| [x[1], x[2], x[0]].map(|v| 0.1 * (std::f64::consts::TAU * v).sin());
+        let velocity: BTreeMap<_, _> = sites.iter().map(|s| (s.id, wave(s.position))).collect();
+        let a: Vec<_> = sites.iter().map(|s| wave(s.position)).collect();
+        let build = || {
+            let radius = MagneticReconstruction3::Topological;
+            let (stage, _) = MagneticStage::build(&support, &velocity, radius, None, None).unwrap();
+            let screen = stage
+                .screen(InductionCorrection3::MeshScaledResidualLattice)
+                .unwrap();
+            let fits: Vec<_> = (0..cells)
+                .map(|i| stage.samples().fit(i).unwrap())
+                .collect();
+            let rate = stage.rate(&support, &velocity, &a).unwrap();
+            // Debug output of binary64 names every value uniquely.
+            format!("{fits:?} {:?} {:?} {rate:?}", screen.rows, screen.transpose)
+        };
+        let alone = build();
+        for size in [2, 3] {
+            for found in parallel::peers::local::run(size, |_| build()) {
+                assert!(found == alone);
+            }
+        }
     }
 
     #[test]

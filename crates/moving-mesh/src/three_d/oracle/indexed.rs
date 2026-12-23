@@ -2,10 +2,12 @@
 //! Every point of a true owner cell lies within that radius of its generator.
 //! A bisector at distance greater than the radius cannot support even a vertex.
 use super::*;
+use mhd_parallel::peers::{Peers, timed};
 use std::num::NonZeroUsize;
 mod discovery;
 pub use discovery::{OwnedKineticIndex3, PeriodicSitePatch3};
 mod motion;
+mod share;
 pub use motion::{KineticPeriodicIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3};
 
 const MAX_CANDIDATE_IMAGES: usize = 65_536;
@@ -240,6 +242,61 @@ fn candidate_offsets(
     Ok(offsets)
 }
 
+/// Covering radius when some boxes are empty. The farthest corner of an empty
+/// box from any site bounds the distance of all its points to that site, so
+/// the sites of the 26 boxes around it can cover it. Occupied boxes use their
+/// own sites. `None` if an empty box has only empty neighbours.
+fn neighbour_cover_radius(
+    points: &[[D; 3]],
+    owners: &[Vec<usize>],
+    edges: &[Vec<D>; 3],
+    width: &[D; 3],
+    size: i64,
+) -> Result<Option<D>> {
+    let mut radius = D::zero();
+    for (index, occupants) in owners.iter().enumerate() {
+        let index = index as i64;
+        let address = [index / (size * size), index / size % size, index % size];
+        let mut best: Option<D> = None;
+        let mut consider = |point: &[D; 3]| -> Result<()> {
+            let squared = corner_radius(point, address, edges)?;
+            let closer = |old: &D| Ok(squared.cmp(old)? == Ordering::Less);
+            if best.as_ref().map_or(Ok(true), closer)? {
+                best = Some(squared);
+            }
+            Ok(())
+        };
+        for &owner in occupants {
+            consider(&points[owner])?;
+        }
+        if occupants.is_empty() {
+            for k in 0..27 {
+                let near = [k / 9 - 1, k / 3 % 3 - 1, k % 3 - 1];
+                let target: [i64; 3] = std::array::from_fn(|i| address[i] + near[i]);
+                let inside = target.map(|a| a.rem_euclid(size));
+                for &owner in &owners[flatten(inside, size)] {
+                    let mut point = points[owner].clone();
+                    for (axis, value) in point.iter_mut().enumerate() {
+                        match target[axis].div_euclid(size) {
+                            -1 => *value = value.sub(&width[axis])?,
+                            1 => *value = value.add(&width[axis])?,
+                            _ => {}
+                        }
+                    }
+                    consider(&point)?;
+                }
+            }
+        }
+        let Some(best) = best else {
+            return Ok(None);
+        };
+        if best.cmp(&radius)? == Ordering::Greater {
+            radius = best;
+        }
+    }
+    Ok(Some(radius))
+}
+
 impl PeriodicBins {
     fn new(
         sites: &[Generator3],
@@ -309,6 +366,11 @@ impl PeriodicBins {
                                 .is_none_or(|old| shifted.cmp(old) == Ok(Ordering::Less))
                         });
                 radius_squared = tighter.or(radius_squared);
+                if radius_squared.is_none() {
+                    radius_squared = neighbour_cover_radius(&points, &owners, &edges, width, size)
+                        .ok()
+                        .flatten();
+                }
             }
             let Some(radius_squared) = radius_squared else {
                 size /= 2;
@@ -534,8 +596,18 @@ impl HalfSpaceOracle3 {
         domain: Domain3,
         sites: &[Generator3],
     ) -> Result<SupportedGeometry3> {
+        Self::build_supported_indexed_periodic_with(domain, sites, None)
+    }
+
+    /// The same geometry clipped jointly by processes that hold the same
+    /// sites. Each of them calls this on its communicating thread.
+    pub fn build_supported_indexed_periodic_with(
+        domain: Domain3,
+        sites: &[Generator3],
+        peers: Option<&dyn Peers>,
+    ) -> Result<SupportedGeometry3> {
         let mut support = Vec::new();
-        let geometry = Self::clip_indexed_periodic(domain, sites, Some(&mut support))?;
+        let geometry = Self::clip_indexed_periodic(domain, sites, Some(&mut support), peers)?;
         Ok(SupportedGeometry3 {
             geometry,
             support,
@@ -550,31 +622,49 @@ impl HalfSpaceOracle3 {
         domain: Domain3,
         sites: &[Generator3],
     ) -> Result<ValidatedGeometry3> {
-        Self::clip_indexed_periodic(domain, sites, None)
+        Self::clip_indexed_periodic(domain, sites, None, None)
     }
 
     fn clip_indexed_periodic(
         domain: Domain3,
         sites: &[Generator3],
         support: Option<&mut Vec<FaceSupport3>>,
+        peers: Option<&dyn Peers>,
     ) -> Result<ValidatedGeometry3> {
-        let cloud = IndexedPeriodicFaces3::new(domain, sites)?;
+        let cloud = timed(peers, "cell search", || {
+            IndexedPeriodicFaces3::new(domain, sites)
+        })?;
         let work = cloud.clipping(support.is_some());
+        if let Some(peers) = peers.filter(|p| p.size() > 1) {
+            let shared = share::build(&work, peers)
+                .map_err(|_| GeometryError3::InvalidTopology("shared cells"))?;
+            if let Some(parts) = shared {
+                return timed(Some(peers), "cell faces", || {
+                    assembly::publish_closed(domain, cloud.length, parts, support)
+                });
+            }
+        }
         let mut assembly = assembly::PeriodicAssembly::default();
         // Give each worker many independent owners before the ordered
         // assembly barrier. Clipping budgets vary substantially by owner.
         let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(64)).unwrap();
-        crate::parallel::visit_ordered(
-            cloud.sites.len(),
-            batch,
-            NonZeroUsize::MIN,
-            |owner| {
-                let mut piece = OwnerAssembly::default();
-                work.append_owner(owner, &mut piece).map(|()| piece)
-            },
-            |owner, piece| assembly.append(owner, piece?, &cloud.sites, &cloud.width, cloud.length),
-        )?;
-        assembly.finish(domain, cloud.length, support)
+        timed(peers, "cell joining", || {
+            crate::parallel::visit_ordered(
+                cloud.sites.len(),
+                batch,
+                NonZeroUsize::MIN,
+                |owner| {
+                    let mut piece = OwnerAssembly::default();
+                    work.append_owner(owner, &mut piece).map(|()| piece)
+                },
+                |owner, piece| {
+                    assembly.append(owner, piece?, &cloud.sites, &cloud.width, cloud.length)
+                },
+            )
+        })?;
+        timed(peers, "cell faces", || {
+            assembly.finish(domain, cloud.length, support)
+        })
     }
 }
 
@@ -583,18 +673,20 @@ mod tests {
     use super::*;
     use galaxy_types::EntityId;
 
-    /// Displaced sites of a 5³ box in the unit cube.
-    fn displaced() -> (Domain3, Vec<Generator3>) {
+    /// Displaced sites of an n³ box in the unit cube.
+    pub(super) fn displaced(n: usize) -> (Domain3, Vec<Generator3>) {
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
             boundary: Boundary3::Periodic,
         };
-        let sites = (0..125_usize)
+        let sites = (0..n.pow(3))
             .map(|i| {
                 let shift = |k: usize| ((37 * i + 11 * k) % 64) as f64 / 640.;
-                let cell = [i / 25, (i / 5) % 5, i % 5];
-                let position = std::array::from_fn(|k| (cell[k] as f64 + 0.3) / 5. + shift(k) / 5.);
+                let cell = [i / (n * n), (i / n) % n, i % n];
+                let position = std::array::from_fn(|k| {
+                    (cell[k] as f64 + 0.3) / n as f64 + shift(k) / n as f64
+                });
                 Generator3 {
                     id: CellId::new(EntityId::new(4, i as u64)),
                     position,
@@ -607,7 +699,7 @@ mod tests {
 
     #[test]
     fn teams_report_the_first_disagreeing_pair_of_a_serial_assembly() {
-        let (domain, sites) = displaced();
+        let (domain, sites) = displaced(5);
         let cloud = IndexedPeriodicFaces3::new(domain, &sites).unwrap();
         // `altered` owners return faces of a slightly different area; `cut`
         // truncates the catalogue so that the unmatched sides are an error too.
@@ -697,6 +789,45 @@ mod tests {
                 .map(|face| face.key)
                 .collect::<Vec<_>>()
         );
+    }
+
+    /// Sites that drift apart leave boxes empty for every shift of the grid.
+    /// The neighbours then cover them, and the geometry stays the same.
+    #[test]
+    fn neighbouring_sites_cover_empty_boxes() {
+        let (domain, mut sites) = displaced(8);
+        for site in &mut sites {
+            let [x, _, z] = site.position;
+            let wave = (std::f64::consts::TAU * (z + 0.37 * x)).sin();
+            site.position[1] = (site.position[1] + 0.11 * wave).rem_euclid(1.);
+        }
+        let cloud = IndexedPeriodicFaces3::new(domain, &sites).unwrap();
+        let coarse =
+            PeriodicBins::new(&cloud.sites, domain, &cloud.width, CoverPhase::Anchored).unwrap();
+        assert!(coarse.size < 8 && cloud.bins.size == 8);
+        assert!(cloud.bins.owners.iter().any(Vec::is_empty));
+        let closer = cloud.bins.radius_squared.cmp(&coarse.radius_squared);
+        assert_eq!(closer.unwrap(), Ordering::Less);
+        let near = HalfSpaceOracle3::build_indexed_periodic(domain, &sites).unwrap();
+        // The coarser certified search retains more candidate planes.
+        let cloud = IndexedPeriodicFaces3 {
+            bins: coarse,
+            ..cloud
+        };
+        let mut assembly = assembly::PeriodicAssembly::default();
+        for owner in 0..sites.len() {
+            let mut piece = OwnerAssembly::default();
+            cloud
+                .clipping(false)
+                .append_owner(owner, &mut piece)
+                .unwrap();
+            assembly
+                .append(owner, piece, &cloud.sites, &cloud.width, cloud.length)
+                .unwrap();
+        }
+        let far = assembly.finish(domain, cloud.length, None).unwrap();
+        assert_eq!(format!("{:?}", near.cells()), format!("{:?}", far.cells()));
+        assert_eq!(format!("{:?}", near.faces()), format!("{:?}", far.faces()));
     }
 
     #[test]

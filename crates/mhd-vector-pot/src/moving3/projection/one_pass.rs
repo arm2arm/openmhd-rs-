@@ -11,15 +11,24 @@
 //! separate method [`InductionCorrection3::MeshScaledResidualOnePass`]. The
 //! rank-partitioned operator has no such product and rejects that method.
 use super::*;
+use std::ops::Range;
 use std::sync::{Mutex, OnceLock};
 
 /// Rows per block for `cells` rows.
-fn block_rows(cells: usize) -> usize {
+pub(super) fn block_rows(cells: usize) -> usize {
     (cells / 128).clamp(32, 512)
 }
 
+/// Distinct columns of some rows in ascending order.
+pub(super) fn columns(rows: &[Vec<(usize, Vec3)>]) -> Vec<u32> {
+    let mut columns: Vec<_> = rows.iter().flatten().map(|e| e.0 as u32).collect();
+    columns.sort_unstable();
+    columns.dedup();
+    columns
+}
+
 /// Contiguous rows. Entries name positions in the ascending list `columns`.
-struct Block {
+pub(super) struct Block {
     first: usize,
     columns: Vec<u32>,
     ends: Vec<u32>,
@@ -29,9 +38,18 @@ struct Block {
 
 /// Private input and output of one block, in the order of its columns.
 #[derive(Clone, Default)]
-struct Private {
+pub(super) struct Private {
     input: Vec<Vec3>,
     sums: Vec<Vec3>,
+}
+
+impl Private {
+    pub(super) fn sum(&self, slot: usize) -> Vec3 {
+        self.sums[slot]
+    }
+    pub(super) fn sums(&self, slots: Range<usize>) -> &[Vec3] {
+        &self.sums[slots]
+    }
 }
 
 pub(super) struct OnePass {
@@ -52,27 +70,9 @@ impl OnePass {
         let size = block_rows(n);
         let blocks = parallel::map_indexed(n.div_ceil(size), NonZeroUsize::MIN, |b| {
             let first = b * size;
-            let part = &rows[first..n.min(first + size)];
-            let mut columns: Vec<_> = part.iter().flatten().map(|e| e.0 as u32).collect();
-            columns.sort_unstable();
-            columns.dedup();
-            let count = part.iter().map(Vec::len).sum();
-            let mut block = Block {
-                first,
-                columns,
-                ends: Vec::with_capacity(part.len()),
-                slots: Vec::with_capacity(count),
-                weights: Vec::with_capacity(count),
-            };
-            for row in part {
-                for &(j, weight) in row {
-                    let slot = block.columns.binary_search(&(j as u32));
-                    block.slots.push(slot.expect("listed column") as u32);
-                    block.weights.push(weight);
-                }
-                block.ends.push(block.slots.len() as u32);
-            }
-            block
+            let range = first..n.min(first + size);
+            let columns = columns(&rows[range.clone()]);
+            Block::new(rows, range, columns)
         });
         let mut lists = vec![Vec::new(); n];
         for (b, block) in blocks.iter().enumerate() {
@@ -86,13 +86,7 @@ impl OnePass {
             merge.extend(list);
             merge_ends.push(merge.len());
         }
-        let private = blocks
-            .iter()
-            .map(|block| Private {
-                input: vec![[0.; 3]; block.columns.len()],
-                sums: vec![[0.; 3]; block.columns.len()],
-            })
-            .collect();
+        let private = blocks.iter().map(Block::private).collect();
         Self {
             blocks,
             merge,
@@ -127,7 +121,39 @@ impl OnePass {
 }
 
 impl Block {
-    fn apply(&self, x: &[Vec3], volumes: &[f64], private: &mut Private) {
+    pub(super) fn new(rows: &[Vec<(usize, Vec3)>], range: Range<usize>, columns: Vec<u32>) -> Self {
+        let part = &rows[range.clone()];
+        let count = part.iter().map(Vec::len).sum();
+        let mut block = Block {
+            first: range.start,
+            columns,
+            ends: Vec::with_capacity(part.len()),
+            slots: Vec::with_capacity(count),
+            weights: Vec::with_capacity(count),
+        };
+        for row in part {
+            for &(j, weight) in row {
+                let slot = block.columns.binary_search(&(j as u32));
+                block.slots.push(slot.expect("listed column") as u32);
+                block.weights.push(weight);
+            }
+            block.ends.push(block.slots.len() as u32);
+        }
+        block
+    }
+
+    pub(super) fn rows(&self) -> Range<usize> {
+        self.first..self.first + self.ends.len()
+    }
+
+    pub(super) fn private(&self) -> Private {
+        Private {
+            input: vec![[0.; 3]; self.columns.len()],
+            sums: vec![[0.; 3]; self.columns.len()],
+        }
+    }
+
+    pub(super) fn apply(&self, x: &[Vec3], volumes: &[f64], private: &mut Private) {
         let Private { input, sums } = private;
         for (value, &j) in input.iter_mut().zip(&self.columns) {
             *value = x[j as usize];
