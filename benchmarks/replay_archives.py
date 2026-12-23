@@ -150,6 +150,15 @@ CASES = {
     "cloud-pilot": (
         "gravity/evrard-audit/README.md", (), ["benchmarks/gravity/evrard-audit/pilot_profile.py"],
         "tests/reference/evrard_pilot/profile.json"),
+    "flux-control": ("m2/c03/HLLD_CONTROL.md", (), [f"{M2}/c03/check_hlld.py"], "tests/reference/m2_hlld_control/verdict.json"),
+    "force-gradient": (
+        "docs/galaxy/G1_FORCE_GRADIENT.md", (),
+        ["scripts/review_gravity_gradient.py", f"{GALAXY}/g1_gradient_20261126/evidence.tar.gz", "--output", "{out}"],
+        f"{GALAXY}/g1_gradient_20261126/summary.json"),
+    "smooth-step": (
+        "docs/galaxy/M2C_SMOOTH_STEP.md", (),
+        ["{old}/review_m2c_smooth_step.py", f"{GALAXY}/m2c_smooth_step/measurements.tar.gz", "{out}"],
+        f"{GALAXY}/m2c_smooth_step/summary.json"),
     "wave-averages": (
         "m2/alfven/README.md", (), ["{old}/review_reference.py", "tests/reference/m2c_oblique_wave/a79e223d68"], None),
     "transient-mass": (
@@ -160,6 +169,7 @@ CASES = {
 
 # Commits of the original files for {old}. A shallow clone has to fetch them.
 OLD = {
+    "smooth-step": ("scripts", {"review_m2c_smooth_step.py": "420f7dcdbbe511d84bec0234776ff047d60a687e"}),
     "wave-averages": (f"{M2}/alfven", {"fourier_cell.py": "a79e223d681b97d431cab9688beb9636a102027d"}),
     "transient-mass": (f"{M2}/events", {
         "s20_area.py": "15e91d3ebeb35c3ef0d85e63e8c8179c4817b02d",
