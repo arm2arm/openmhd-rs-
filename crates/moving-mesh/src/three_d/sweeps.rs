@@ -145,24 +145,8 @@ struct Incidence {
 }
 
 impl Incidence {
-    fn new(
-        faces: &BTreeMap<FaceKey3, FaceSweep3>,
-        index: &BTreeMap<CellId, usize>,
-    ) -> Result<Self, SweepError3> {
-        let row = |id: &CellId| -> Result<usize, SweepError3> {
-            index.get(id).copied().ok_or(SweepError3::ExchangeCatalog)
-        };
-        let rows = faces
-            .keys()
-            .map(|key| {
-                Ok(match key {
-                    FaceKey3::Interior { lo, hi, .. } if lo == hi => FaceRows::SelfImage,
-                    FaceKey3::Interior { lo, hi, .. } => FaceRows::Pair(row(lo)?, row(hi)?),
-                    FaceKey3::Boundary { cell, .. } => FaceRows::Boundary(row(cell)?),
-                })
-            })
-            .collect::<Result<Vec<_>, SweepError3>>()?;
-        let n = index.len();
+    /// `rows` and `corrections` in key order for `n` owners.
+    fn new(rows: Vec<FaceRows>, corrections: Vec<f64>, n: usize) -> Self {
         let mut counts = vec![0_usize; n + 1];
         for face in &rows {
             match *face {
@@ -194,12 +178,81 @@ impl Incidence {
                 FaceRows::SelfImage => {}
             }
         }
-        Ok(Self {
+        Self {
             faces: rows,
-            corrections: faces.values().map(|s| s.correction).collect(),
+            corrections,
             offsets,
             cell_faces,
+        }
+    }
+}
+
+/// Owner rows of ascending keys.
+fn owner_rows(
+    faces: &[UnionFace],
+    index: &BTreeMap<CellId, usize>,
+) -> Result<Vec<FaceRows>, SweepError3> {
+    let row = |id: &CellId| index.get(id).copied().ok_or(SweepError3::ExchangeCatalog);
+    mhd_parallel::map_indexed(faces.len(), EXCHANGE_GRAIN, |j| {
+        Ok(match &faces[j].key {
+            FaceKey3::Interior { lo, hi, .. } if lo == hi => FaceRows::SelfImage,
+            FaceKey3::Interior { lo, hi, .. } => FaceRows::Pair(row(lo)?, row(hi)?),
+            FaceKey3::Boundary { cell, .. } => FaceRows::Boundary(row(cell)?),
         })
+    })
+    .into_iter()
+    .collect()
+}
+
+/// A face of the start or the end geometry.
+struct UnionFace {
+    key: FaceKey3,
+    sweep: FaceSweep3,
+    /// The last face of this key in each geometry.
+    sources: [Option<usize>; 2],
+}
+
+/// Merge the faces of both geometries in key order. `add` sees every face of
+/// a key, those of the start geometry first.
+fn face_union(
+    geometries: [&ValidatedGeometry3; 2],
+    mut add: impl FnMut(usize, usize, &mut FaceSweep3) -> Result<(), SweepError3>,
+) -> Result<Vec<UnionFace>, SweepError3> {
+    let key = |side: usize, i: usize| geometries[side].faces()[i].key;
+    let order = [0, 1].map(|side| {
+        let mut order: Vec<_> = (0..geometries[side].faces().len()).collect();
+        if !order.is_sorted_by_key(|&i| key(side, i)) {
+            order.sort_by_key(|&i| key(side, i));
+        }
+        order
+    });
+    let mut next = [0; 2];
+    let mut union = Vec::with_capacity(order[0].len().max(order[1].len()));
+    loop {
+        let heads = [0, 1].map(|side| order[side].get(next[side]).map(|&i| key(side, i)));
+        let Some(key_now) = heads.into_iter().flatten().min() else {
+            return Ok(union);
+        };
+        let mut face = UnionFace {
+            key: key_now,
+            sweep: FaceSweep3 {
+                raw: 0.0,
+                correction: 0.0,
+                weight: 0.0,
+            },
+            sources: [None; 2],
+        };
+        for side in 0..2 {
+            while let Some(&i) = order[side].get(next[side]) {
+                if key(side, i) != key_now {
+                    break;
+                }
+                add(side, i, &mut face.sweep)?;
+                face.sources[side] = Some(i);
+                next[side] += 1;
+            }
+        }
+        union.push(face);
     }
 }
 
@@ -320,15 +373,15 @@ fn solve_components(
         }
         let mut cond = 1.0;
         if nodes.len() > 1 {
-            let index: BTreeMap<_, _> = nodes[1..]
-                .iter()
-                .enumerate()
-                .map(|(i, &node)| (node, i))
-                .collect();
-            let m = index.len();
+            // Row of every owner, for those of this component.
+            let mut index = vec![None; n];
+            for (i, &node) in nodes[1..].iter().enumerate() {
+                index[node] = Some(i);
+            }
+            let m = nodes.len() - 1;
             let b: Vec<_> = nodes[1..].iter().map(|&i| defect[i]).collect();
             let (x, norm, row_sums) = if m > 127 {
-                let graph = sparse::GroundedGraph::new(&index, edges)?;
+                let graph = sparse::GroundedGraph::new(&index, m, edges)?;
                 let ones = vec![1.; m];
                 let (row_sums, x) =
                     mhd_parallel::overlap(|| graph.solve(&ones), || graph.solve(&b));
@@ -336,8 +389,8 @@ fn solve_components(
             } else {
                 let mut a = vec![vec![0.0; m]; m];
                 for edge in edges {
-                    let left = index.get(&edge.left).copied();
-                    let right = index.get(&edge.right).copied();
+                    let left = index[edge.left];
+                    let right = index[edge.right];
                     if let Some(i) = left {
                         a[i][i] += edge.weight;
                     }
@@ -476,16 +529,14 @@ impl SharedSweeps3 {
         if !area_scale.is_finite() || area_scale <= 0.0 {
             return Err(SweepError3::NonFinite);
         }
-        let mut faces = BTreeMap::<FaceKey3, FaceSweep3>::new();
-        // The last face of each key in the start and end geometries.
-        let mut sources = BTreeMap::<FaceKey3, [Option<usize>; 2]>::new();
         let stages = [
             (start, Some(old), if new.is_some() { 0.5 } else { 1.0 }),
             (end, new, 0.5),
         ];
-        for (side, (geometry, rates, share)) in stages.into_iter().enumerate() {
-            let endpoint = if let Some(r) = rates {
-                Some(face_rows(
+        let mut endpoints = [None, None];
+        for (rows, (geometry, rates, share)) in endpoints.iter_mut().zip(stages) {
+            if let Some(r) = rates {
+                *rows = Some(face_rows(
                     geometry.faces().len(),
                     |i| geometry.faces()[i].key,
                     execution,
@@ -494,30 +545,24 @@ impl SharedSweeps3 {
                         let flux = r.face(geometry.face_ref(i)?)?.volume_flux;
                         Ok([flux, dt * (share * flux), share * (f.area / area_scale)])
                     },
-                )?)
-            } else {
-                None
-            };
-            for (i, f) in geometry.faces().iter().enumerate() {
-                sources.entry(f.key).or_insert([None; 2])[side] = Some(i);
-                let entry = faces.entry(f.key).or_insert(FaceSweep3 {
-                    raw: 0.0,
-                    correction: 0.0,
-                    weight: 0.0,
-                });
-                if let Some(rows) = &endpoint {
-                    let [flux, raw, weight] = rows[i];
-                    if f.right.is_none() && flux != 0.0 {
-                        return Err(SweepError3::MovingWall);
-                    }
-                    entry.raw += raw;
-                    entry.weight += weight;
-                    if !entry.raw.is_finite() || !entry.weight.is_finite() || entry.weight <= 0.0 {
-                        return Err(SweepError3::NonFinite);
-                    }
-                }
+                )?);
             }
         }
+        let geometries = [start, end];
+        let mut faces = face_union(geometries, |side, i, entry| {
+            if let Some(rows) = &endpoints[side] {
+                let [flux, raw, weight] = rows[i];
+                if geometries[side].faces()[i].right.is_none() && flux != 0.0 {
+                    return Err(SweepError3::MovingWall);
+                }
+                entry.raw += raw;
+                entry.weight += weight;
+                if !entry.raw.is_finite() || !entry.weight.is_finite() || entry.weight <= 0.0 {
+                    return Err(SweepError3::NonFinite);
+                }
+            }
+            Ok(())
+        })?;
         let owners: Vec<_> = start.cells().iter().map(|c| c.generator.id).collect();
         let index: BTreeMap<_, _> = owners
             .iter()
@@ -545,19 +590,23 @@ impl SharedSweeps3 {
             .zip(end.cells())
             .map(|(a, b)| a.volume.max(b.volume))
             .collect();
-        let mut edges = Vec::new();
-        for (&key, f) in &faces {
-            if let FaceKey3::Interior { lo, hi, .. } = key {
-                if lo == hi || f.weight == 0.0 {
+        let rows = owner_rows(&faces, &index)?;
+        // The edges and the position of each among all faces.
+        let mut edges = Vec::with_capacity(faces.len());
+        let mut positions = Vec::with_capacity(faces.len());
+        for (j, (face, row)) in faces.iter().zip(&rows).enumerate() {
+            if let FaceRows::Pair(left, right) = *row {
+                let f = &face.sweep;
+                if f.weight == 0.0 {
                     continue;
                 }
-                let (left, right) = (index[&lo], index[&hi]);
                 flux[left].add(f.raw);
                 flux[right].add(-f.raw);
                 scales[left] += f.raw.abs();
                 scales[right] += f.raw.abs();
+                positions.push(j);
                 edges.push(Edge {
-                    key,
+                    key: face.key,
                     left,
                     right,
                     weight: f.weight,
@@ -586,8 +635,8 @@ impl SharedSweeps3 {
         let mut refinements = 0;
         let max_corrected_relative_defect = loop {
             let mut corrected_flux = vec![Sum::default(); n];
-            for (e, [correction]) in edges.iter().zip(&corrections) {
-                let sweep = faces[&e.key].raw + correction;
+            for ((e, &j), [correction]) in edges.iter().zip(&positions).zip(&corrections) {
+                let sweep = faces[j].sweep.raw + correction;
                 corrected_flux[e.left].add(sweep);
                 corrected_flux[e.right].add(-sweep);
             }
@@ -635,9 +684,8 @@ impl SharedSweeps3 {
             }
         };
         let mut max_relative_face_correction = 0.0_f64;
-        for (e, [correction]) in edges.iter().zip(corrections) {
-            let row = faces.get_mut(&e.key).expect("edge from face union");
-            row.correction = correction;
+        for ((e, j), [correction]) in edges.iter().zip(positions).zip(corrections) {
+            faces[j].sweep.correction = correction;
             let volume = start.cells()[e.left]
                 .volume
                 .min(start.cells()[e.right].volume)
@@ -646,8 +694,10 @@ impl SharedSweeps3 {
             max_relative_face_correction =
                 max_relative_face_correction.max(correction.abs() / volume);
         }
-        let incidence = Incidence::new(&faces, &index)?;
-        let endpoint_faces = sources.into_values().collect();
+        let corrections = faces.iter().map(|f| f.sweep.correction).collect();
+        let incidence = Incidence::new(rows, corrections, n);
+        let endpoint_faces = faces.iter().map(|f| f.sources).collect();
+        let faces = faces.into_iter().map(|f| (f.key, f.sweep)).collect();
         Ok(Self {
             start_epoch: start.epoch(),
             end_epoch: end.epoch(),

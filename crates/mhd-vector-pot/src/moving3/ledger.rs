@@ -120,49 +120,55 @@ impl HeunFaceLedger3 {
         let gcl = s
             .sweep
             .exchanges(&zero, &old.averages, Some(&s.rates.averages))?;
-        let mut faces: BTreeMap<_, _> = s
-            .sweep
-            .faces()
-            .iter()
-            .map(|(&key, sweep)| {
-                (
-                    key,
-                    HeunFaceExchange3 {
-                        old: FaceStageSample3::default(),
-                        predictor: FaceStageSample3::default(),
-                        predictor_raw_swept_volume: s.predictor_sweep.faces()[&key].raw,
-                        predictor_swept_volume_correction: s.predictor_sweep.faces()[&key]
-                            .correction,
-                        predictor_gcl_exchange: gcl_p.faces[&key],
-                        raw_swept_volume: sweep.raw,
-                        swept_volume_correction: sweep.correction,
-                        gcl_exchange: gcl.faces[&key],
-                    },
-                )
-            })
-            .collect();
-        for (mesh, rates, predicted) in [(first, old, false), (s.endpoint, s.rates, true)] {
+        let mut predictor_sweeps = Aligned::new(s.predictor_sweep.faces());
+        let mut predictor_gcl = Aligned::new(&gcl_p.faces);
+        let mut corrector_gcl = Aligned::new(&gcl.faces);
+        // One row per face of the sweep union, in key order.
+        let mut rows = Vec::with_capacity(s.sweep.faces().len());
+        for (key, sweep) in s.sweep.faces() {
+            let outside = "predictor face outside sweep union";
+            let predictor = predictor_sweeps.get(key).ok_or(outside)?;
+            rows.push(HeunFaceExchange3 {
+                old: FaceStageSample3::default(),
+                predictor: FaceStageSample3::default(),
+                predictor_raw_swept_volume: predictor.raw,
+                predictor_swept_volume_correction: predictor.correction,
+                predictor_gcl_exchange: predictor_gcl.get(key).ok_or(outside)?,
+                raw_swept_volume: sweep.raw,
+                swept_volume_correction: sweep.correction,
+                gcl_exchange: corrector_gcl.get(key).ok_or(outside)?,
+            });
+        }
+        let stages = [(first, old), (s.endpoint, s.rates)];
+        for (mesh, rates) in stages {
             if mesh.faces().len() != rates.face_flux.len() {
                 return Err("incomplete physical stage flux catalog".into());
             }
-            for f in mesh.faces() {
-                let row = faces
-                    .get_mut(&f.key)
-                    .ok_or("stage face outside sweep union")?;
-                let sample = FaceStageSample3 {
-                    area: f.area,
-                    rate: *rates
-                        .face_flux
-                        .get(&f.key)
-                        .ok_or("missing physical stage flux")?,
-                };
-                if predicted {
-                    row.predictor = sample;
-                } else {
-                    row.old = sample;
+        }
+        let mut fluxes = stages.map(|(_, rates)| Aligned::new(&rates.face_flux));
+        let mut found = [0; 2];
+        for ((key, row), sources) in s
+            .sweep
+            .faces()
+            .keys()
+            .zip(&mut rows)
+            .zip(s.sweep.endpoint_faces())
+        {
+            for (side, sample) in [&mut row.old, &mut row.predictor].into_iter().enumerate() {
+                if let Some(j) = sources[side] {
+                    let face = stages[side].0.faces().get(j).filter(|f| f.key == *key);
+                    found[side] += 1;
+                    *sample = FaceStageSample3 {
+                        area: face.ok_or("stage face outside sweep union")?.area,
+                        rate: fluxes[side].get(key).ok_or("missing physical stage flux")?,
+                    };
                 }
             }
         }
+        if found != stages.map(|(mesh, _)| mesh.faces().len()) {
+            return Err("stage face outside sweep union".into());
+        }
+        let faces = s.sweep.faces().keys().copied().zip(rows).collect();
         Ok(Self {
             start: s.old.time,
             end: s.end_time,
