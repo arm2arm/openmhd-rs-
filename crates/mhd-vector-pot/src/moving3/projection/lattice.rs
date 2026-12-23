@@ -511,6 +511,26 @@ pub(super) mod tests {
         }
     }
 
+    /// The kept part has almost no curl, and what was removed carries it all.
+    #[test]
+    fn curl_free_part_keeps_a_gauge_change() {
+        let op = displaced(6);
+        let method = InductionCorrection3::MeshScaledResidualLattice;
+        let screen = ScreenedCurl::new(&op, method).unwrap();
+        let cells = op.mesh().cells();
+        let gradient: Vec<Vec3> = (cells.iter())
+            .map(|c| [(std::f64::consts::TAU * c.centroid[0]).cos(), 0., 0.])
+            .collect();
+        let size = |x: &[Vec3]| {
+            let curl = screen.curl(x);
+            inner(&curl, &curl).sqrt()
+        };
+        let (kept, iterations) = screen.curl_free_part(&gradient, 1e-3).unwrap();
+        assert!(iterations > 0 && size(&kept) <= 2e-3 * size(&gradient));
+        assert!(inner(&kept, &kept) > 1e-3 * inner(&gradient, &gradient));
+        assert!(screen.curl_free_part(&gradient[1..], 1e-3).is_err());
+    }
+
     /// Cells that are no cube fall back to the diagonal preconditioner.
     #[test]
     fn a_count_that_is_no_cube_keeps_the_diagonal_iterates() {

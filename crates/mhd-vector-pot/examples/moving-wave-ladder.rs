@@ -504,6 +504,36 @@ fn execute(
     Ok(())
 }
 
+/// One macro interval without a record of its steps.
+fn advance(
+    sim: &mut PeriodicMhd3,
+    case: &Case,
+    index: usize,
+    period: f64,
+    checks: &mut Checks,
+) -> Result<()> {
+    let model = boosted_model(case)?;
+    let (origin, end) = (sim.time(), case.end(index, period));
+    if case.sampled {
+        let clock = DyadicClock3::new(origin, end - origin, 1.)?;
+        let mut branch = sim.sampled_coarse_branch(case.level, clock)?;
+        while let Some(step) = branch.advance()? {
+            checks.add(&step.report, &model)?;
+        }
+        *sim = branch.finish()?;
+    } else if case.deforming {
+        return Err(usage());
+    } else {
+        let steps = 1usize << case.level;
+        for k in 1..=steps {
+            let target = origin + (end - origin) * k as f64 / steps as f64;
+            let target = if k == steps { end } else { target };
+            checks.add(&sim.step(target - sim.time())?, &model)?;
+        }
+    }
+    Ok(())
+}
+
 /// Largest absolute component differences between two states at one time.
 /// Print density, velocity, pressure, magnetic field and potential in order.
 fn compare(paths: [&str; 2]) -> Result<()> {
@@ -663,6 +693,7 @@ fn agree(state: &[u8]) -> Result<bool> {
 pub fn run(args: &[String]) -> Result<()> {
     match args.first().map(String::as_str) {
         Some("gauge") => return gauge::run(&args[1..]),
+        Some("gauge-series") => return gauge::series(&args[1..]),
         Some("divergence") => return divergence::stored(&args[1..]),
         Some("static") => return divergence::exact_potential(&args[1..]),
         _ => {}

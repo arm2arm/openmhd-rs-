@@ -400,6 +400,54 @@ impl ScreenedCurl {
         Normal::correction(self, defect, interval)
     }
 
+    /// The part of `x` with zero discrete curl, up to `tolerance` times the
+    /// curl of `x` in the volume norm, and the iterations it took.
+    ///
+    /// Conjugate gradients on CᵀVC c = CᵀVC x from c = 0. The matrix has a
+    /// null space, but the system is consistent, and each step reduces the
+    /// norm of C (x - c).
+    pub(super) fn curl_free_part(&self, x: &[Vec3], tolerance: f64) -> Result<(Vec<Vec3>, usize)> {
+        const CHECK: usize = 50;
+        self.complete()?;
+        if x.len() != self.rows.len() {
+            return Err("unmatched vector for the curl-free part".into());
+        }
+        let normal = |x: &[Vec3]| self.dual(&self.curl(x));
+        let size = |x: &[Vec3]| -> f64 {
+            let sum = self.curl(x).into_iter().zip(&self.volumes);
+            sum.map(|(b, v)| v * dot(b, b)).sum::<f64>().sqrt()
+        };
+        let limit = tolerance * size(x);
+        let scaled = |r: &[Vec3]| -> Vec<Vec3> {
+            let divide = |(r, d): (&Vec3, &Vec3)| {
+                std::array::from_fn(|k| if d[k] == 0. { 0. } else { r[k] / d[k] })
+            };
+            r.iter().zip(&self.diagonal).map(divide).collect()
+        };
+        let mut rest = x.to_vec();
+        let mut r = normal(x);
+        let mut p = scaled(&r);
+        let mut rz = inner(&r, &p);
+        for k in 0..CHECK * 4000 {
+            if k % CHECK == 0 && size(&rest) <= limit {
+                return Ok((rest, k));
+            }
+            let hp = normal(&p);
+            let alpha = rz / inner(&p, &hp);
+            if !(alpha.is_finite() && alpha > 0.) {
+                break;
+            }
+            parallel::update_indexed(&mut rest, VECTOR_GRAIN, |i, x| *x = axpy(*x, -alpha, p[i]));
+            parallel::update_indexed(&mut r, VECTOR_GRAIN, |i, r| *r = axpy(*r, -alpha, hp[i]));
+            let z = scaled(&r);
+            let next = inner(&r, &z);
+            let ratio = next / rz;
+            parallel::update_indexed(&mut p, VECTOR_GRAIN, |i, p| *p = axpy(z[i], ratio, *p));
+            rz = next;
+        }
+        Err("curl-free part did not reach its tolerance".into())
+    }
+
     pub(super) fn uses_fourier(&self) -> bool {
         self.periodic.is_some()
     }

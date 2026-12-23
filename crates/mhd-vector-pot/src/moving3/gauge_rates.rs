@@ -55,6 +55,14 @@ impl PeriodicMhd3 {
         Ok((gauge, screen))
     }
 
+    /// The part of one vector per cell that the discrete curl of this state
+    /// does not see. Added to the potential it changes the gauge and leaves
+    /// the field, up to `tolerance` times the curl of `vectors`. Also returns
+    /// the iterations. Vectors are in cell order.
+    pub fn curl_free_part(&self, vectors: &[Vec3], tolerance: f64) -> Result<(Vec<Vec3>, usize)> {
+        self.epoch.screen.curl_free_part(vectors, tolerance)
+    }
+
     fn replay_gauge(
         &self,
         dt: f64,
