@@ -3411,3 +3411,15 @@ These answer three questions: merge PRs #371 and #373–#375, close F01 with its
 **22:35:00 · Claude Code (user, in this session, approximate UTC)**
 
 > what are you doing
+
+## 2026-12-24
+
+**01:09:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show what are you doing and what are you working in deep? is TreePM finished?
+
+**01:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes
+
+This follows three questions: merge PR #381, merge PR #380 once the 512³ comparison shows the same final file and no slowdown, and whether to close or keep open the two M2 items with a failed limit. It approves the two merges. The third was a choice between two options and is asked again.
