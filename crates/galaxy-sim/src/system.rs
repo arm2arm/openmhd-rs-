@@ -24,7 +24,7 @@ use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
 /// Metres per kpc.
-pub const LENGTH: f64 = 3.085_677_581_491_367_3e19;
+pub const LENGTH: f64 = 3.085_677_581_491_367e19;
 /// Kilograms per 10^10 solar masses.
 pub const MASS: f64 = 1.327_124_4e30 / 6.674_30e-11;
 /// Seconds per unit of time.
