@@ -440,7 +440,9 @@ impl System {
     ///
     /// A removed cell gives its contents to its neighbours in proportion to the
     /// volume they gain. A split cell shares them by the volumes of its parts.
-    /// The neighbourhoods of all removed cells are disjoint.
+    /// The neighbourhoods of all removed cells are disjoint, and no cell splits
+    /// next to them. The parts of a split cell start close together, because
+    /// they slightly change the volumes of their neighbours.
     fn adapt(&mut self) -> Result<(), SystemError> {
         let (count, wanted) = (self.gas.len(), self.settings.cell_mass);
         let mesh = &self.gas.mesh;
@@ -487,7 +489,7 @@ impl System {
             removed.push((cell, near));
         }
         let split: Vec<usize> = (0..count)
-            .filter(|&cell| heavy[cell] && !busy[cell])
+            .filter(|&cell| heavy[cell] && !busy[cell] && !others(cell).any(|other| busy[other]))
             .collect();
         if removed.is_empty() && split.is_empty() {
             return Ok(());
@@ -497,7 +499,7 @@ impl System {
         let mut added = Vec::with_capacity(split.len());
         for &cell in &split {
             let name = self.names[cell] ^ self.steps.rotate_left(32);
-            let apart = 0.0125 * crate::gas::radius(&mesh.shapes[cell]);
+            let apart = 0.002 * crate::gas::radius(&mesh.shapes[cell]);
             let away = scale(apart, direction(name));
             let site = self.gas.sites[cell];
             let place = self.gas.domain.wrap(add(site, away));
@@ -535,7 +537,12 @@ impl System {
             let all: f64 = gains.iter().sum();
             let mut left = self.gas.cells[*cell];
             for (&other, gain) in near.iter().zip(&gains) {
-                let part = part_of(&self.gas.cells[*cell], gain / all);
+                let share = if all > 0.0 {
+                    gain / all
+                } else {
+                    1.0 / near.len() as f64
+                };
+                let part = part_of(&self.gas.cells[*cell], share);
                 join(&mut cells[place[other]], &part, 1.0);
                 join(&mut left, &part, -1.0);
             }
