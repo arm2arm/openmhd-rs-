@@ -3619,3 +3619,27 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **19:14:00 · Claude Code (user, in this session, approximate UTC)**
 
 > add the 32³ box plots to my blog too
+
+**19:19:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add to paper the load balancing peanohilbert curve based 3d plots demonstating load balancing
+
+**19:24:00 · Claude Code (user, in this session, approximate UTC)**
+
+> put in gallery on my blog, all nice images with short caption from openenmhd-rs project
+
+**19:42:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add the load balancing 3d plots to my blog too
+
+**19:44:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the galaxy merger with plots
+
+**19:52:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add these merger plots to my blog and gallery
+
+**19:54:00 · Claude Code (user, in this session, approximate UTC)**
+
+> in gallery  add movies as well

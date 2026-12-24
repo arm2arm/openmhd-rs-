@@ -6,6 +6,14 @@ medium with star formation. The owner authorized parallel agents and routine
 engineering decisions. This document defines the staged deliverable; it is
 not a record of implemented 3D/gravity/star-formation physics.
 
+## Path without a magnetic field, 24 December 2026
+
+The owner asked for a merger with star formation and feedback soon.
+[This benchmark](../benchmarks/galaxy/merger-3d/README.md) follows stages G2 to G5
+with a separate gas solver that has **no magnetic field**, before stage M2d. It
+completes none of the magnetic stages below. The star formation threshold is that
+of ionized gas, 0.13 hydrogen nuclei per cm³, by the owner's decision of the same day.
+
 ## Starting boundary
 
 M1 scoped acceptance is complete at commit `309ae41` (2026-11-22). The named

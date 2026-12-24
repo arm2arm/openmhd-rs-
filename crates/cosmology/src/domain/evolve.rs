@@ -258,6 +258,13 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         self.bodies.iter().map(|b| &b.p)
     }
 
+    /// Measured tree work of every particle in the last walk of each level, in
+    /// the order of `particles`. Level 0 moves all particles, and level k those
+    /// on clocks of at least k. The particles of one cell share its work.
+    pub fn works(&self) -> impl ExactSizeIterator<Item = [f64; LEVELS]> {
+        self.bodies.iter().map(|b| b.works())
+    }
+
     pub fn scale_factor(&self) -> f64 {
         self.scale
     }

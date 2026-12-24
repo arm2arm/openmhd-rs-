@@ -160,6 +160,35 @@ $1.31$ times faster on four nodes, but an average rank still waits for $100$~s o
 
 This solver runs the $128^3$ box of \S\ref{sec:dm128}.
 
+\paragraph{How the box is divided.}
+The Peano--Hilbert curve visits every small cell of the box once, and cells that are close on the curve are close in space. The
+solver cuts the curve into as many pieces as there are processes, so that every piece holds the same measured work
+(Figure~\ref{fig:balance-space}). A particle in a dense clump has many near neighbours and costs more than one in a void. As matter
+clusters, the borders therefore move. A process in a dense region holds fewer particles.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v8_balance_space.png}
+  \caption{Load balance along a Peano--Hilbert curve for $32^3$ dark matter particles on eight processes. One colour is one process
+  in all panels. (a) The curve, drawn through $8^3$ cells, with the borders of $z=0$. (b, c) The owner of every particle at the start and
+  at the end. (d) The pieces of (c) one by one. Each is one unbroken stretch of the curve.}
+  \label{fig:balance-space}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v8_balance_work.pdf}
+  \caption{Work of the eight processes of Figure~\ref{fig:balance-space}, divided by the mean. Bars: $z=0$, for three ways of
+  cutting the same curve. Right: the busiest process during the run. The solver cuts by measured work. The other two cases are computed
+  from the saved work of each particle.}
+  \label{fig:balance-work}
+\end{figure}
+
+Figure~\ref{fig:balance-work} shows the gain. At $z=0$ the busiest process has $1.05$ times the mean work. Pieces of equal volume would give
+$1.93$, and pieces with equal numbers of particles $1.57$. All other processes would wait for the busiest one. This small
+demonstration ran on a laptop, with threads that exchange messages as MPI ranks do, and it does not measure speed. On the cluster, balancing each
+kind of substep shortened a $256^3$ step on two nodes from $134.8$ to $108.0$~s, and the mean wait in it from $36.9$ to $10.4$~s.
+
 \subsection{One to eight nodes}
 \label{sec:nodes}
 

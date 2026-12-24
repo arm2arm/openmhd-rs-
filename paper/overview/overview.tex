@@ -40,7 +40,8 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
   Orbital instability (MRI) & Linear growth rate within 0.1\% of theory at $32^3$ \\
   Dark matter & Up to $512^3$ particles in timing runs, 5.4 times faster on 8 nodes than on 1 ($256^3$), same result bit for bit \\
   Structure formation & $128^3$ dark matter particles in a 50~Mpc/$h$ box, past redshift 1 and still running. Growth
-    within 1.5\% of linear theory to redshift 7. Gas with dark matter on a moving mesh in 2D \\
+    within 1.5\% of linear theory to redshift 7. A first box with $32^3$ gas cells on a
+    moving mesh and $32^3$ dark matter particles reached today within all registered limits \\
   Star-forming galaxy & One disc galaxy for 1~Gyr within all registered limits. Star formation falls from 6.1 to
     1.9 $M_\odot$ per year. Cooling, star formation and supernova feedback, no magnetic field \\
   \bottomrule
@@ -59,7 +60,7 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
   \item \textbf{Magnetized gas on many nodes} stops gaining speed at about four nodes, because every process stores the whole mesh.
   \item \textbf{Galaxies have no magnetic field.} The magnetic solver is still too slow for them. Winds, metal cooling and black
     holes are missing too.
-  \item \textbf{A 3D cosmological box with gas on a moving mesh} does not exist yet. The last comparison of dark matter with a
+  \item \textbf{Cosmological boxes with gas} are coarse ($32^3$, with $64^3$ running) and have no cooling or star formation. The last comparison of dark matter with a
     reference code passed only 6 of 12 bands of the power spectrum.
 \end{itemize}
 
@@ -79,7 +80,7 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
   \item Finish the $64^3$ waves and the magnetic collapse test.
   \item Complete the galaxy encounter and repeat it with four times the resolution.
   \item Divide the mesh among the processes, and speed up the magnetic solver.
-  \item Run a 3D cosmological box with gas and dark matter on the moving mesh.
+  \item Repeat the box with gas and dark matter at $64^3$ and $128^3$, then add cooling and star formation.
   \item Compare structure formation with a reference code again.
 \end{enumerate}
 
@@ -94,5 +95,5 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
 
 \head{Read more}
 Paper draft: \texttt{paper/final/main.pdf} in the repository \url{https://github.com/arm2arm/openmhd-rs-} (MIT licence).
-The galaxy code is under review there as pull request 396.
+The galaxy code and the box with gas are under review there as pull requests 396 and 406.
 \end{document}

@@ -45,6 +45,11 @@ impl Body {
         }
     }
 
+    /// Work in the last walk of each level.
+    pub fn works(&self) -> [f64; LEVELS] {
+        self.cost.map(|c| work(c) as f64)
+    }
+
     fn write(&self, out: &mut Vec<u8>) {
         let id = self.p.id.entity();
         let [x, y, z] = self.p.position.map(f64::to_bits);
