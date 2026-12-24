@@ -1,0 +1,5 @@
+# 256³ on 4 nodes: setting, exit code, seconds, start of the final SHA-256, errors
+NET ud exit 0 257s d9bdc6f410a08dcf 0 END steps=3 wall_s=250.328
+NET norcache exit 16 102s - 4 
+NET eager exit 124 904s - 0 
+NET hybrid exit 0 279s d9bdc6f410a08dcf 0 END steps=3 wall_s=272.951
