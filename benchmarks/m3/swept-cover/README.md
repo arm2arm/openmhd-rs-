@@ -34,6 +34,8 @@ ranks of the sum of the per-tick path timers. It is included in
 the advance time. Arrows run from broad to tight. The independent
 checks also cover the two-rank prefix, including its initial opening.
 
+<!-- replay: python3 verify_cover.py -->
+
 | Cells | MPI × workers | Proofs | Broad sites | Tight sites | Reduction | Proof (s) | Advance (s) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 4³ | 4 × 2 | 192 | 11,988 | 6,234 | 48.0% | 1.329 → 0.726 | 2.498 → 2.001 |
