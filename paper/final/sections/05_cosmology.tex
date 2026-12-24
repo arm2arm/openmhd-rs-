@@ -137,9 +137,9 @@ evolution, and Figure~\ref{fig:lcdm64z0} the final maps.
   \label{fig:lcdm64z0}
 \end{figure}
 
-\subsection{$\Lambda$CDM on $64^3$ in a $25\,\mathrm{Mpc}/h$ box: run in progress}
+\subsection{$\Lambda$CDM on $64^3$ in a $25\,\mathrm{Mpc}/h$ box: state of 18 December 2026}
 
-A higher-resolution-in-physical-units run is under way: $64^3$ gas cells plus $64^3$
+A further run has a higher resolution in physical units: $64^3$ gas cells plus $64^3$
 particles in a $25\,\mathrm{Mpc}/h$ box (cell size $0.39\,\mathrm{Mpc}/h$), same cosmology
 ($\Omega_m=0.3$, $\Omega_\Lambda=0.7$, $H_0=1$, $G=1$ in code units), gas fraction $0.16$,
 sound speed $0.04$ box units, $n_s=0.965$, $\sigma_8=0.8$, seed 8, start $a=1/21$, 36
@@ -149,10 +149,9 @@ $\delta_{\mathrm{rms}}=3.90$ with peak $\delta=17.1$ and minimum $-15.9$, and an
 Zel'dovich displacement of $0.271\,\mathrm{Mpc}/h$.
 
 Because a single job cannot reach $z=0$ within the wall limit, the calculation proceeds as a
-chain of per-snapshot restarts across 96-rank jobs (segments 1--4 so far). At the time of
-writing (18 December 2026, 23:42 UTC) the chain had written 34 of the 36 epochs, the last
+chain of per-snapshot restarts across 96-rank jobs. On 18 December 2026 (23:42 UTC) the chain had written 34 of the 36 epochs, the last
 being snapshot 33 at $z=0.190$. Figure~\ref{fig:lcdm25} shows the projected density field at
-that epoch.
+that epoch. The last two epochs are not part of this paper.
 
 \begin{figure}[t]
   \centering

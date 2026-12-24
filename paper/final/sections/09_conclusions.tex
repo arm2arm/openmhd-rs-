@@ -3,8 +3,8 @@
 
 We have presented OpenMHD-RS, an independent Rust implementation of vector-potential
 magnetohydrodynamics on moving Voronoi meshes, together with the complete method it
-implements, its verification ladder, parallel performance, first cosmological experiments and
-an auditable development record. Six conclusions can be drawn.
+implements, its verification ladder, parallel performance, first cosmological and galaxy
+experiments and an auditable development record. Eight conclusions can be drawn.
 
 \begin{enumerate}
   \item \textbf{The vector-potential moving-mesh method is implementable independently and
@@ -12,16 +12,17 @@ an auditable development record. Six conclusions can be drawn.
         2.5D MHD qualification (214 cases, 58 checks), a 3D geometry oracle (252 exact
         comparisons), a static-operator revision and a smooth moving-field convergence test
         (order $2.57$; $0.216\%$ relative $L_1$ error at $32^3$).
-  \item \textbf{Convergence is established for smooth deformations, not for general 3D
+  \item \textbf{Convergence is established for smooth deformations, but not yet for general 3D
         waves.} The low-dissipation transport profile reaches orders $2.63$--$2.97$ on 72
-        periodic endpoints, yet full-period oblique-wave accuracy fails at $68.8\%$ of the
-        perturbation amplitude at $8^3$. The boundary between the two is the principal open
-        numerical problem.
-  \item \textbf{Parallel reproducibility is achieved; distributed state is the open
-        performance problem.} All 36 MPI/Rayon trials reproduce the serial reference and
-        pending-cell restarts are byte-identical across rank and thread changes; ownership
-        reduces per-rank face storage by $87.5\%$. Scaling remains limited by replicated
-        accepted state and geometry (weak efficiency $14.5$--$36.2\%$).
+        periodic endpoints. Oblique waves pass on regular fixed and rigid cells
+        ($0.17$--$1.43\%$ at $64^3$). On irregular and deforming cells they converge up to $32^3$, with the
+        decisive $64^3$ runs in progress.
+  \item \textbf{Gravity, refinement and individual clocks work together on known solutions.} All
+        wave errors at $32^3$ are at most $1.51\%$, and the linear magnetorotational instability grows
+        within $0.1\%$ of the theoretical rate. Collapse is still open.
+  \item \textbf{Parallel results are reproducible; the shared mesh limits the speed.} Final states agree bit for bit
+        on one to eight nodes. Dark matter, with particles divided among the ranks, runs $5.4$ times faster on
+        eight nodes. Magnetized gas gains at most $2.4$ times, because every rank stores the whole mesh.
   \item \textbf{The coupled fixed-grid driver is conservative and runs at $64^3$, but is
         not yet a moving-mesh cosmological code.} Gas mass is conserved to
         $4.4\times10^{-15}$ in the $8^3$ verification box, cross-layout agreement is at or below
@@ -35,6 +36,10 @@ an auditable development record. Six conclusions can be drawn.
         live halos per galaxy are followed to $10$~Gyr over 501 verified frames; the
         pressure-softening scale exceeds the size of $44.6\%$ of gas cells near coalescence,
         and an isolated-disc control contracts substantially on its own.
+  \item \textbf{A star-forming galaxy in three dimensions runs stably, without a magnetic field.} It keeps its
+        disc for 1~Gyr within all registered limits, and its energy is accounted for to $0.06\%$. An
+        earlier, faulty version passed the same limits with a star formation rate several times too low, so
+        such limits are necessary but not sufficient.
   \item \textbf{The auditable-loop methodology is the transferable result.} A four-level
         evidence scale, frozen scopes, preserved failures and a measured distinction between
         reproducibility and physical correctness make it possible to state precisely what a
@@ -42,7 +47,6 @@ an auditable development record. Six conclusions can be drawn.
         claim---human or AI-assisted---about scientific software.
 \end{enumerate}
 
-The nearest-term programme follows directly from these conclusions: close the oblique-wave
-gate on deforming meshes; distribute the global geometry and accepted state; separate the
-matched-box force errors before interpreting growth; and build the expanding moving-mesh
-gas-plus-dark-matter driver whose scale-factor coupling is still under specification.
+The next steps are to finish the $64^3$ waves and the magnetic collapse, to divide the mesh among the ranks,
+to repeat the comparison of cosmological gravity with a reference code, and to complete the galaxy encounter at two
+resolutions. A magnetized galaxy needs a much faster magnetic solver and comes after these.

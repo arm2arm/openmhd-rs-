@@ -42,12 +42,12 @@
 
 \title{\bfseries OpenMHD-RS: an AI-assisted Rust implementation of vector-potential
 magnetohydrodynamics on moving Voronoi meshes\\[4pt]
-\large Methods, verification ladder, parallel performance, and first cosmological experiments}
+\large Methods, verification ladder, parallel performance, and first cosmological and galaxy experiments}
 
 \author{A.~Khalatyan\thanks{Leibniz Institute for Astrophysics Potsdam (AIP), An der Sternwarte 16, 14482 Potsdam, Germany.
 E-mail: \texttt{akhalatyan@aip.de}. Coauthors to be confirmed;
 [TODO: confirm the final author list and contributions before submission.]}}
-\date{Manuscript draft --- 19 December 2026 (v5)}
+\date{Manuscript draft --- 24 December 2026 (v6)}
 
 \begin{document}
 \maketitle
@@ -55,23 +55,20 @@ E-mail: \texttt{akhalatyan@aip.de}. Coauthors to be confirmed;
 \begin{abstract}
 Ideal magnetohydrodynamics on a moving Voronoi mesh can be formulated by evolving a
 cell-centred vector potential, but a trustworthy implementation must satisfy conservation,
-geometric consistency and accuracy on moving faces. We present OpenMHD-RS, an
-independent Rust implementation of the vector-potential method of Springel, Mayer and Pakmor
-(2026), built in an auditable human--AI workflow with frozen gates and a
-literature-to-code knowledge graph. It combines a face-area-weighted least-squares curl with
-three divergence measures, conservative HLLD fluxes in the moving face frame, exact dyadic
-Voronoi geometry with transient-face event detection, dyadic time bins, and particle-mesh
-plus octree gravity. A fixed/rigid 2.5D reference passes 214 cases and 58 checks; static 3D
-geometry passes 252 exact comparisons; a smooth moving-field helix converges at order 2.57,
-with relative $L_1$ magnetic error falling from 7.66 per cent at $8^3$ to 0.216 per cent at
-$32^3$; and a low-dissipation transport profile reaches orders 2.63--2.97. All 36 MPI/Rayon
-trials reproduce the serial reference ($4.09\times$ at $16^3$; weak efficiency 14.5--36.2 per
-cent), ownership lowers per-rank face storage by 87.5 per cent, and an $8^3$ Lloyd-shear
-restart falls from 125.46\,s on eight ranks to 26.09\,s on 96. On the fixed comoving grid,
-an $8^3$ coupled box conserves gas mass to $4.4\times10^{-15}$ with cross-layout agreement
-at or below $1.82\times10^{-16}$, low-resolution $32^3$ and $64^3$ $\Lambda$CDM boxes
-reach $z=0$ at 96 ranks, and galaxy encounters reach 10\,Gyr. Full-period 3D oblique-wave accuracy,
-distributed state and an expanding moving-mesh gas-plus-dark-matter driver remain open.
+geometric consistency and accuracy on moving faces. We present OpenMHD-RS, an independent Rust
+implementation of the vector-potential method of Springel, Mayer and Pakmor (2026), built in an
+auditable human--AI workflow in which limits are fixed before each test and failures stay on
+record. A fixed or rigidly moving 2.5D reference passes 214 cases and 58 checks. In three
+dimensions a moving helix converges at order 2.57. Oblique Alfv\'en waves pass on regular
+fixed and rigidly moving cells, with errors of 0.17--1.43 per cent at $64^3$; irregular and deforming cells
+converge up to $32^3$, and their $64^3$ runs are in progress. Self-gravitating waves with cells that
+split, merge and keep individual time steps stay within 1.51 per cent of the solution, and the linear
+magnetorotational instability grows within 0.1 per cent of the theoretical rate. Results are bit-identical on
+one to eight nodes, where dark matter runs up to 5.4 times faster than on one node and magnetized gas up to 2.4 times. A
+separate gas solver without magnetic fields adds cooling, star formation and supernova
+feedback: a disc galaxy evolves for 1\,Gyr within all registered limits, and a galaxy encounter
+is running. Gauge independence at the required order, waves on deforming cells at $64^3$, a
+distributed mesh, magnetized galaxies and converged cosmological volumes remain open.
 \end{abstract}
 
 \vspace{0.6em}
@@ -84,6 +81,7 @@ analysis -- galaxies: interactions -- software: development
 \input{sections/04_parallel}
 \input{sections/05_cosmology}
 \input{sections/06_merger}
+\input{sections/06b_star_forming_galaxies}
 \input{sections/07_ai_development}
 \input{sections/08_discussion}
 \input{sections/09_conclusions}

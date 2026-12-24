@@ -3521,3 +3521,11 @@ This answered three questions: merge PRs #389 and #390, accept an MRI test witho
 **10:25:00 · Claude Code (user, in this session, approximate UTC)**
 
 > can we implet now in parallel: Galaxy formation | Cooling, star formation and feedback |
+
+**15:22:00 · Claude Code (user, in this session, approximate UTC)**
+
+> good once all is finished let me know
+
+**16:38:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can you overciew and update paper, i want to present it to my future collaborators.

@@ -1,3 +1,19 @@
+# REVIEW — version 6, 24 December 2026
+
+Open points before submission:
+
+| Point | Who |
+| --- | --- |
+| Author list and contributions (title page) | Author |
+| BMFTR grant number and ErUM-Data-Hub reference (acknowledgements) | Author |
+| Final results of the finer galaxy, the encounter, magnetic collapse and the 128³ dark matter box | When the runs end |
+| Oblique waves at 64³ on irregular and deforming cells | When the runs end |
+| Last two epochs of the 25 Mpc/h box | Author, if the run was completed |
+| The development statistics of §8 still describe 16 December | Next refresh of the knowledge graph |
+
+New numbers were taken from the result pages listed in Appendix A, and the galaxy numbers from the
+run histories with `summary.py`. The review of version 5 follows unchanged.
+
 # REVIEW — final manuscript (paper/final)
 
 Review date: 2026-12-19. Scope: finalization pass from the v4 draft

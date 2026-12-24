@@ -42,11 +42,13 @@ as an observational case study with explicitly stated gaps in provenance.
         ownership, chunked exchange and distributed checkpoint restart (\S\ref{sec:hpc}).
   \item The first cosmological experiments run with the validated fixed-comoving-grid coupled
         driver: an $8^3$ verification box, low-resolution $32^3$ and $64^3$ $\Lambda$CDM
-        demonstration boxes at 96 MPI ranks, a $25\,\mathrm{Mpc}/h$ box still in progress,
+        demonstration boxes at 96 MPI ranks, an incomplete $25\,\mathrm{Mpc}/h$ box,
         and a two-dimensional expanding run with live mesh refinement (\S\ref{sec:cosmo}).
   \item Isolated galaxy-encounter experiments at $10^4$, $5\times10^4$ and $10^5$ gas cells
         per galaxy with live dark-matter halos, integrated to $10$~Gyr across job boundaries
         with native checkpoint/restart (\S\ref{sec:merger}).
+  \item Three-dimensional galaxies with cooling, star formation and supernova feedback, computed
+        with a separate gas solver without magnetic fields (\S\ref{sec:sfgal}).
   \item An analysis of the AI-assisted development record (\S\ref{sec:ai}) and a prospective
         protocol for controlled hosted-versus-self-hosted replication studies.
 \end{enumerate}
@@ -75,19 +77,25 @@ gates are collected in Table~\ref{tab:gates}.
         qualification covers 24 families and 72 endpoints at $8^3$--$32^3$, with field orders
         $2.63$--$2.97$ and $32^3$ errors of $0.286$--$0.563\%$; the original transport
         damped the field by $79.6\%$ after one box crossing at $8^3$.
-  \item \textbf{Recovered 3D checks and the remaining gate.} An opt-in Drift scheme passed
-        all six 3D tests missed on 9 December in a 28-case campaign, while full-period
-        oblique-wave accuracy remains open with magnetic errors up to $68.8\%$ of the
-        perturbation amplitude at $8^3$.
+  \item \textbf{Oblique waves in three dimensions (partly L2).} Four families on regular fixed and
+        rigidly moving cells pass at $64^3$ with errors of $0.17$--$1.43\%$. The eight families on displaced or deforming cells
+        converge up to $32^3$ and are still running at $64^3$. A test of gauge independence
+        failed its order limit, although the fields agree to $0.05\%$. An opt-in Drift scheme passed all six 3D
+        tests missed on 9 December.
+  \item \textbf{Gravity, refinement and clocks (L2).} Growing waves of gas and particles stay
+        within $1.51\%$ of the known solution at $32^3$, while cells split, merge, keep their own clocks and change
+        processes. The linear magnetorotational instability grows within $0.1\%$ of the theoretical rate.
   \item \textbf{Parallel reproducibility and memory.} All 36 MPI/Rayon trials reproduce the
         serial reference; the $16^3$ wave reaches $4.09\times$ on four ranks with eight
         workers each at weak efficiency $14.5$--$36.2\%$; ownership lowers per-rank cell-face
         storage by $87.5\%$; and the $8^3$ Lloyd-shear restart falls from a median $125.46$~s
         on eight ranks to $26.09$~s on 96 ranks, bit-identically.
+        On one to eight nodes all final states agree bit for bit. A dark matter step is $5.4$ times
+        faster on eight nodes than on one, magnetized gas $2.1$--$2.4$ times.
   \item \textbf{Coupled gas and dark matter on the fixed comoving grid (L1).} The $8^3$ box
         conserves gas mass to $4.4\times10^{-15}$ with cross-layout agreement at or below
-        $1.82\times10^{-16}$; $32^3$ and $64^3$ $\Lambda$CDM boxes in $50$ and
-        $25\,\mathrm{Mpc}/h$ evolve to $z=0$ (the $64^3$ box in 701 steps across two
+        $1.82\times10^{-16}$; $32^3$ and $64^3$ $\Lambda$CDM boxes of
+        $50\,\mathrm{Mpc}/h$ evolve to $z=0$ (the $64^3$ box in 701 steps across two
         checkpointed jobs); a two-dimensional expanding run refines from 4\,096 to 4\,918 gas
         cells at $z=49\to0$; and the $64^3$ matched-box gravity comparison passes only
         6 of 12 power-spectrum bands and 1 of 12 timestep checks. The box runs are
@@ -97,6 +105,10 @@ gates are collected in Table~\ref{tab:gates}.
         the $10^4$ baseline resolves coalescence under explicit centre-distance criteria,
         while the pressure-softening scale exceeds the size of $44.6\%$ of cells near
         coalescence and an isolated-disc control contracts substantially on its own.
+  \item \textbf{Star-forming galaxy (L2).} An isolated disc galaxy with three-dimensional gas,
+        cooling, star formation and supernova feedback evolves for 1~Gyr within all registered
+        limits. Its star formation rate falls from $6.1$ to $1.9\,M_\odot\,\mathrm{yr}^{-1}$. There is no
+        magnetic field. A finer run and an encounter of two galaxies are in progress.
   \item \textbf{Auditable development record.} At the frozen snapshot the repository records
         2\,657 commits, 138\,694 lines of Rust, 79 catalogued works and 42 tracked components
         (Appendix~\ref{app:literature}); these are activity measures, not measures of
@@ -118,11 +130,11 @@ an archived run report; the appendix lists them. We use four evidence levels thr
 \end{itemize}
 The distinction matters. A passing regression at L1 is not a statement about physical
 correctness, and an L2 qualification is deliberately scoped to the registered configuration.
-The repository's own roadmap records 80 of 92 checklist items for milestones M0--M5
-(96 of 141 overall) at the frozen 16 December 2026 snapshot; checklist counts are not
-validation metrics.
+The repository's roadmap records 84 of 92 checklist items for milestones M0--M5 on 24
+December 2026, against 80 on 16 December. Checklist counts are not validation metrics.
 
 A companion public report \citep{khalatyan2026progress} and an illustrated equation and plot
 atlas \citep{khalatyan2026equations} describe intermediate checkpoints of the same project.
 This manuscript consolidates their content---all formulas, algorithms and findings---together
-with the numerical campaigns executed up to 18 December 2026.
+with the numerical campaigns executed up to 24 December 2026. Results marked as running are
+snapshots of that day.

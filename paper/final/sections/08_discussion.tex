@@ -21,31 +21,29 @@ limits; a two-dimensional expanding run with live refinement grew from 4\,096 to
 cells; and the isolated encounter has been integrated to $10$~Gyr at $10^5$ bodies per galaxy
 over 501 verified frames.
 
-On the other side, six limitations constrain what can be claimed today. (i) General 3D
-moving-mesh MHD is not validated: full-period oblique-wave accuracy fails, with magnetic
-errors up to $68.8\%$ of the perturbation amplitude at $8^3$, and the deforming families of
-the C02/C03 campaigns lack completed ladders. (ii) The distributed solver still replicates the
-accepted mesh, face measurements and rollback state on every rank, so weak efficiency is
-$14.5$--$36.2\%$ and the small-problem restart improvement is not a scalability result.
-(iii) The cosmological runs use a fixed comoving grid, one global clock and zero magnetic
+The work of 19--24 December added known-solution tests of self-gravity, refinement, individual
+clocks and the magnetorotational instability, measurements on up to eight nodes, a dark matter solver in which no rank
+holds all particles, and a first star-forming galaxy in three dimensions.
+
+On the other side, seven limitations constrain what can be claimed today. (i) General 3D
+moving-mesh MHD is not validated. Eight of twelve families of oblique waves have no result at $64^3$, gauge independence
+failed its order limit, and magnetic collapse is not finished. (ii) The magnetized
+solver still stores the whole mesh and state on every rank and stops gaining speed at about four nodes.
+(iii) The cosmological gas runs use a fixed comoving grid, one global clock and zero magnetic
 field: they demonstrate the coupled conservation machinery and the pipeline from initial
 conditions to movies, not a moving-mesh cosmological MHD calculation; the only expanding
 refining-mesh run is two-dimensional and first order. The boxes are additionally
-under-resolved: the softening length equals the cell width at $32^3$ and $64^3$, their
-growth has not been tested for resolution or timestep convergence, and their display maps
-are smoothed, so no cosmological result is claimed from them. (iv) The gravity path has
-layout reproducibility at $2.18\times10^{-16}$ but a matched-box comparison that passes only
-6 of 12 power-spectrum bands and 1 of 12 timestep checks at $64^3$, so structure growth must
-not be interpreted until those errors are separated. (v) The galaxy encounter is an isothermal
-planar model whose pressure-softening scale exceeds the size of about $45\%$ of the gas cells
-near coalescence, and whose isolated single-disc control contracts substantially on its own.
-(vi) The AI-attribution is observational: hosted models, incomplete transcripts, and an event
+under-resolved, so no cosmological result is claimed from them. (iv) The last completed comparison of
+gravity with a reference code passed only 6 of 12 power-spectrum bands and 1 of 12 timestep checks at
+$64^3$. It has not been repeated with the new solver, so structure growth must
+not be interpreted yet. (v) The planar encounters are isothermal, their pressure-softening scale exceeds the
+size of about $45\%$ of the gas cells near coalescence, and an isolated disc contracts on its own. (vi) The star-forming galaxies have no
+magnetic field, winds or metal cooling, and their resolution study is not complete.
+(vii) The AI-attribution is observational: hosted models, incomplete transcripts, and an event
 study that has not yet been carried out.
 
-The nearest-term scientific priorities follow directly from these limitations: close the
-oblique-wave gate on the deforming mesh; distribute the global geometry and the accepted
-state so that scaling can be measured explicitly; separate the matched-box force errors before
-interpreting growth; and build the expanding moving-mesh gas-plus-dark-matter driver whose
-scale-factor coupling is still under specification. Until those are done, the roadmap's own
-description of a production cosmological or galaxy-merger run as premature remains the
-correct assessment.
+The next steps follow directly from these limitations: finish the $64^3$ waves and the magnetic
+collapse; divide the mesh among the ranks; repeat the comparison of cosmological gravity; complete the
+galaxy encounter at two resolutions; and then bring the magnetic field into the galaxies, which needs a
+much faster magnetic solver. Until those are done, the galaxy and
+cosmological runs shown here are demonstrations and not predictions.
