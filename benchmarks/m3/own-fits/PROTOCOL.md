@@ -49,3 +49,15 @@ again.
 **New program.** It now also spreads the vector updates of the graph solve for
 the swept volumes over the thread team. The timings of the first version stay in
 the results.
+
+## Amendment 2, 24 December 2026
+
+Written before any timing of the version it describes.
+
+**New program.** Each process now also assembles and stores only the rows of the
+curl matrix that belong to its own lattice planes. It receives the entries of
+its own columns from the processes that hold their rows. The complete matrix
+stays if the cells form no cube, if all volumes are equal, so that the direct
+Fourier solve may apply, or with another solver. The 8-node comparison uses this
+version. The unit test `peers_hold_their_parts_of_the_complete_matrix` joins
+check 2.
