@@ -4,7 +4,7 @@
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
     cosmic::{Accuracy, Dark, GAMMA, Universe},
-    gas::{Conserved, Gas, Motion, Primitive},
+    gas::{Conserved, Gas, Motion, Primitive, TRACERS},
     vector::Vec3,
     voronoi::Domain,
 };
@@ -22,7 +22,7 @@ fn background() -> FlatLambdaCdm {
 
 fn accuracy(n: usize) -> Accuracy {
     Accuracy {
-        mesh: 2 * n,
+        mesh: (2 * n).max(32),
         softening: 0.04 / n as f64,
         opening: 0.3,
         longest: 0.02,
@@ -52,7 +52,7 @@ fn waves(
         density: 1.0,
         velocity: [0.0; 3],
         pressure: 1.0,
-        tracers: [0.0; 3],
+        tracers: [0.0; TRACERS],
     })
     .unwrap();
     for i in 0..count {
@@ -64,7 +64,7 @@ fn waves(
             mass,
             momentum,
             energy: mass * (heat + 0.5 * speed(q).powi(2)),
-            tracers: [0.0; 3],
+            tracers: [0.0; TRACERS],
         };
     }
     let dark = (0..count)
@@ -83,6 +83,13 @@ fn waves(
 fn evolve(universe: &mut Universe, end: f64) {
     while universe.a < end {
         universe.step(end).unwrap();
+        if std::env::var_os("COSMIC_TRACE").is_some() {
+            let e = universe.energy();
+            println!(
+                "{} {:.4} {:.3e} {:.1e} {:.3e} {}",
+                universe.steps, universe.a, e.thermal, e.owed, e.kinetic, universe.repeated
+            );
+        }
     }
 }
 
@@ -229,12 +236,14 @@ fn zeldovich_wave_collapses() {
     );
     evolve(&mut universe, 1.5);
     let now = universe.energy();
-    let open = now.thermal + now.kinetic + universe.released - begin.thermal - begin.kinetic;
+    let open =
+        now.thermal + now.owed + now.kinetic + universe.released - begin.thermal - begin.kinetic;
     let (sum, size) = universe.momentum();
     let drift = sum.iter().map(|p| p.abs()).fold(0.0, f64::max) / size;
     println!(
-        "collapse: thermal {:.3e}, kinetic {:.3e}, energy open {:.2e} of kinetic, momentum {drift:.1e}, {} steps, {} repeated",
+        "collapse: thermal {:.3e}, owed {:.1e}, kinetic {:.3e}, energy open {:.2e} of kinetic, momentum {drift:.1e}, {} steps, {} repeated",
         now.thermal,
+        now.owed,
         now.kinetic,
         open / now.kinetic,
         universe.steps,

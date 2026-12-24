@@ -9,7 +9,7 @@
 //! in the comoving box.
 
 use crate::{
-    gas::{Gas, GasError},
+    gas::{Gas, GasError, OWED},
     vector::{Vec3, dot, scale, shift},
 };
 use cosmology::{
@@ -22,6 +22,9 @@ use std::num::NonZeroUsize;
 
 /// The only ratio of specific heats for which the expansion drops out.
 pub const GAMMA: f64 = 5.0 / 3.0;
+
+/// See [`Gas::faint`].
+pub const FAINT: f64 = 0.1;
 
 /// How accurately gravity and time steps are computed.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -82,6 +85,8 @@ impl From<GasError> for CosmicError {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Energy {
     pub thermal: f64,
+    /// Energy that the gas has not yet received as heat. See [`Gas::faint`].
+    pub owed: f64,
     /// Gas and dark matter.
     pub kinetic: f64,
     /// Of the comoving box, without the factor a.
@@ -100,7 +105,7 @@ pub struct Universe {
     /// Steps of the gas that were refused and repeated with half the length.
     pub repeated: u64,
     /// Integral of a dW, where W is the potential energy of the comoving box.
-    /// Thermal and kinetic energy plus this stay constant.
+    /// Thermal, owed and kinetic energy plus this stay constant.
     pub released: f64,
     /// Smallest cell size over signal speed at the last step of the gas.
     pace: f64,
@@ -114,7 +119,7 @@ impl Universe {
         background: FlatLambdaCdm,
         accuracy: Accuracy,
         a: f64,
-        gas: Gas,
+        mut gas: Gas,
         dark: Vec<Dark>,
     ) -> Result<Self, CosmicError> {
         let width = gas.domain.width;
@@ -123,6 +128,9 @@ impl Universe {
         }
         if gas.gamma != GAMMA {
             return Err(CosmicError::Setup("gamma must be 5/3"));
+        }
+        if gas.faint == 0.0 {
+            gas.trust_entropy(FAINT);
         }
         let pace = gas.prepare().courant;
         let mut universe = Self {
@@ -201,6 +209,7 @@ impl Universe {
         };
         for cell in &self.gas.cells {
             energy.thermal += cell.thermal();
+            energy.owed += cell.tracers[OWED];
             energy.kinetic += cell.energy - cell.thermal();
         }
         for p in &self.dark {
@@ -305,16 +314,15 @@ impl Universe {
                     continue;
                 }
             };
-            // As in `system`: the work of gravity on mass that moved between cells.
-            let floor = self.gas.floor;
+            // As in `system`: the work of gravity on mass that moved between
+            // cells. The next step of the gas turns it into heat.
             self.gas
                 .cells
                 .par_iter_mut()
                 .zip(lags)
                 .zip(&self.pull)
                 .for_each(|((cell, lag), g)| {
-                    cell.tracers[crate::gas::OWED] += strength * dot(lag, *g);
-                    crate::system::settle(floor, cell);
+                    cell.tracers[OWED] += strength * dot(lag, *g);
                 });
             left = if count == 1.0 { 0.0 } else { left - ds };
             part = 1.0;
