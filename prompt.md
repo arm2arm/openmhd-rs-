@@ -3435,3 +3435,29 @@ This follows three questions: merge PR #381, merge PR #380 once the 512³ compar
 **01:42:00 · Claude Code (user, in this session, approximate UTC)**
 
 > what is the current progress status?
+
+**01:44:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u show example of image animation lets say 32x32x32 particles box running on 2,4,8 mpi nodes, then make a plot of a box and show how the load balance is done on nodes, which part is running on the nodes, show them in different colors
+
+**01:51:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what about on evolved Gas?
+
+**01:52:30 · Claude Code (user, in this session, approximate UTC)**
+
+> is this still progressing: M4, refinement and gravity	12/15	sustained adaptive collapse, sustained moving-mesh clocks and migration, MRI and magnetic collapse just reach 15/15 finally.
+
+**01:55:00 · Claude Code (user, in this session, approximate UTC)**
+
+> publish this in my blogpost as a example how the parallel loadbalancing working in a code.
+
+**01:58:00 · Claude Code (user, in this session, approximate UTC)**
+
+> convert anomations to mp4
+
+**02:20:00 · Claude Code (user, in this session, approximate UTC)**
+
+> ok go ahead and do what ever you think its good for processing.
+
+This answered three questions: merge #383–#385 once their checks pass, move the magnetic speedup of M4 to a research item, and start small MRI and magnetic collapse tests before M2 is accepted. The recommendation was yes to all three.
