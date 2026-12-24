@@ -190,6 +190,7 @@ fn waves_feel_pressure_gravity_and_expansion() {
 }
 
 #[test]
+#[cfg_attr(debug_assertions, ignore = "takes minutes: run with --release")]
 fn zeldovich_wave_collapses() {
     let n = 32;
     // x = q - a sin(2 pi q) / (2 pi). The first shells cross at a = 1.
