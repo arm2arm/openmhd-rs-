@@ -143,7 +143,7 @@ fn a_restarted_run_is_identical_and_conserves_mass_and_metals() {
         .collect();
     let stars = || Some(Stars::new([7; 32], 1.0 / 400.0).unwrap());
     let mut system = System::new(system.settings, stars(), system.gas, bodies).unwrap();
-    system.gas.floor = 1.0;
+    system.gas.floor = [1.0, 0.5];
     let first = system.totals();
     for _ in 0..12 {
         system.step(1.0).unwrap();

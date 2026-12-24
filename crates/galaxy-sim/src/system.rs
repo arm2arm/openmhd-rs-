@@ -13,7 +13,7 @@ use crate::{
 use cosmology::{ComovingParticle, isolated_share_with_lanes};
 use galaxy_ism::{
     IsmError,
-    closure::{Closure, Parameters, ThresholdGas},
+    closure::{Closure, Parameters, ThresholdGas, neutral_energy},
     cooling::Primordial,
     photo::PhotoRates,
     source::{Cell, Interstellar},
@@ -111,6 +111,16 @@ impl Stars {
             cooling,
             draws: RandomStars::new(seed, mass * MASS)?,
         })
+    }
+
+    /// Thermal energies per mass for [`Gas::floor`]: neutral gas of 10⁴ K and
+    /// the clouds of the model.
+    ///
+    /// Without an ultraviolet background nothing heats thin gas, and expansion
+    /// would cool it without limit. Atomic cooling itself stops near 10⁴ K.
+    pub fn floor(&self) -> [f64; 2] {
+        let clouds = self.closure.parameters().cloud_energy();
+        [neutral_energy(1.0e4), clouds].map(|energy| energy * MASS / ENERGY)
     }
 }
 
@@ -324,7 +334,8 @@ impl System {
                 // The kicks do the work of the momentum. The rest is that of the
                 // mass that moved between the cells (Springel 2010 has a similar term).
                 // In cold, fast gas this small number is mostly noise. It may
-                // therefore change at most half of what the step itself changed.
+                // therefore change at most half of what the step itself changed,
+                // and half of the thermal energy.
                 self.gas
                     .cells
                     .par_iter_mut()
@@ -332,7 +343,8 @@ impl System {
                     .zip(&self.pull)
                     .zip(&before)
                     .for_each(|(((cell, lag), pull), old)| {
-                        let most = 0.5 * (cell.thermal() - old.thermal()).abs();
+                        let thermal = cell.thermal();
+                        let most = 0.5 * (thermal - old.thermal()).abs().min(thermal.max(0.0));
                         cell.energy += dot(*lag, *pull).clamp(-most, most);
                     });
                 self.time = if last { end } else { self.time + dt };

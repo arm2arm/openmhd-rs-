@@ -11,7 +11,7 @@ use std::{
     path::Path,
 };
 
-const MAGIC: u64 = u64::from_le_bytes(*b"galaxy01");
+const MAGIC: u64 = u64::from_le_bytes(*b"galaxy02");
 
 fn invalid(message: &str) -> Error {
     Error::new(ErrorKind::InvalidData, message)
@@ -73,7 +73,8 @@ impl System {
             s.largest_volume,
         ]);
         out.count(s.lanes as u64);
-        out.put(&[self.time, self.pace, gas.gamma, gas.floor, gas.added]);
+        out.put(&[self.time, self.pace, gas.gamma, gas.added]);
+        out.put(&gas.floor);
         out.put(&gas.domain.width);
         out.count(u64::from(gas.domain.periodic));
         out.count(u64::from(gas.motion == Motion::Flow));
@@ -138,7 +139,8 @@ impl System {
             cell_mass,
             largest_volume,
         };
-        let [time, pace, gamma, floor, added] = input.get()?;
+        let [time, pace, gamma, added] = input.get()?;
+        let floor = input.get()?;
         let domain = Domain {
             width: input.get()?,
             periodic: input.count()? != 0,

@@ -79,3 +79,38 @@ The first run failed two gas tests. No limit changed. The solver did:
   The 5% was chosen with this test, from 0, 5 and 10%.
 
 With these changes all Stage 1 tests pass.
+
+## Amendment 2, 24 December 2026: Stages 2 and 3
+
+No limit changed. Trial runs of the collapse and of the first galaxy led to these
+changes of the program:
+
+- **Work of gravity.** The kicks do the work of the momentum of the gas, but mass
+  also moves between cells. Without the work on that part the collapse with 10⁴
+  cells lost 8.1% of its energy. The term may change at most half of what the gas
+  step changed in a cell and half of its thermal energy, because in cold, fast
+  gas it is mostly noise.
+- **Empty cells.** A cell that would lose all thermal energy repeats the step
+  without gradients, together with its neighbours.
+- **Splitting.** Cells no longer split next to a cell that is being removed. The
+  shares of the contents could become 0/0 there.
+- **Halves of a split cell.** They start close together. A small sideways motion
+  then turned the face between them so fast that it swept more than the cells,
+  and one step made gas of 10⁷ K next to a cell with negative energy. Sites closer
+  than a quarter of the cell radius now neither circle nor approach each other.
+  The effect ends at half the radius.
+- **Large holes.** The floor of the thermal energy fills a hole of at most twice
+  its own size below zero. A step that makes a larger one repeats with half the
+  time.
+- **Neighbour search.** It now follows the distance and needs no first guess of a
+  radius. The cells are the same, and a step of the galaxy takes less than half
+  the time.
+- **Least temperature.** The first galaxies ran with a floor of 100 K. Nothing
+  heats thin gas in this model, so expansion cooled it to the floor. Clouds and
+  hot gas then mixed into states the star formation model refuses: 989 cell steps
+  without cooling and 280 units of added energy after 0.1 Gyr. Gas outside
+  the clouds now stays at 10⁴ K or above, where atomic cooling stops, and the
+  clouds keep the 1000 K of the model. The added energy is reported.
+
+Runs of earlier revisions count as trials. The registered results come from one
+revision with all of these changes.

@@ -60,7 +60,8 @@ impl Default for Parameters {
     }
 }
 
-fn neutral_energy(temperature: f64) -> f64 {
+/// Specific thermal energy of neutral gas, J/kg.
+pub fn neutral_energy(temperature: f64) -> f64 {
     BOLTZMANN * temperature * (HYDROGEN + HELIUM / 4.0) / ((GAMMA - 1.0) * PROTON)
 }
 

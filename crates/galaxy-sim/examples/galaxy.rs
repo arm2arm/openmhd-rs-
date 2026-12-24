@@ -50,8 +50,8 @@ fn start(merger: bool, level: u32) -> Result<System, Box<dyn Error>> {
     };
     // Hot gas of a million kelvin and 3e-7 hydrogen nuclei per cm^3.
     let (mut gas, bodies) = assemble(galaxies, WIDTH, 1e-9, 2.1e4)?;
-    // About 100 K.
-    gas.floor = 1.5;
+    let stars = Stars::new(SEED, cell_mass)?;
+    gas.floor = stars.floor();
     let settings = Settings {
         gravity: galaxy_sim::system::GRAVITY,
         softening: 0.15 / f64::from(more as u32).cbrt(),
@@ -63,12 +63,7 @@ fn start(merger: bool, level: u32) -> Result<System, Box<dyn Error>> {
         cell_mass,
         largest_volume: 2e4,
     };
-    Ok(System::new(
-        settings,
-        Some(Stars::new(SEED, cell_mass)?),
-        gas,
-        bodies,
-    )?)
+    Ok(System::new(settings, Some(stars), gas, bodies)?)
 }
 
 /// Half-mass radius in the plane and half-mass height of the old disk stars

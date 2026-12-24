@@ -14,6 +14,9 @@ use rayon::prelude::*;
 pub const TRACERS: usize = 2;
 /// Part of the local range by which a face value may leave it.
 const OVERSHOOT: f64 = 0.05;
+/// Largest hole below zero that the floor of the thermal energy may fill, in
+/// units of the floor. A step that makes a larger one fails.
+const DEEPEST: f64 = 2.0;
 const FIELDS: usize = 5 + TRACERS;
 type Row = [f64; FIELDS];
 
@@ -130,9 +133,10 @@ pub struct Gas {
     pub sites: Vec<Vec3>,
     pub cells: Vec<Conserved>,
     pub mesh: Mesh,
-    /// Least thermal energy per mass. With zero, a step that would empty a cell
-    /// of thermal energy fails instead.
-    pub floor: f64,
+    /// Least thermal energy per mass of the gas outside cold clouds, and of the
+    /// clouds, whose mass is the last tracer. With zeros, a step that would
+    /// empty a cell of thermal energy fails instead.
+    pub floor: [f64; 2],
     /// Energy added so far to hold the floor.
     pub added: f64,
 }
@@ -162,7 +166,7 @@ impl Gas {
             sites,
             cells,
             mesh,
-            floor: 0.0,
+            floor: [0.0; 2],
             added: 0.0,
         })
     }
@@ -183,7 +187,7 @@ impl Gas {
             sites,
             cells,
             mesh,
-            floor: 0.0,
+            floor: [0.0; 2],
             added: 0.0,
         })
     }
@@ -253,9 +257,13 @@ impl Gas {
             .with_min_len(64)
             .map(|cell| self.limited(cell, &states, &free))
             .collect();
-        let velocities: Vec<_> = (0..self.len())
+        let wanted: Vec<_> = (0..self.len())
             .into_par_iter()
             .map(|cell| self.site_velocity(cell, &states[cell], &slopes[cell]))
+            .collect();
+        let velocities: Vec<_> = (0..self.len())
+            .into_par_iter()
+            .map(|cell| self.without_spin(cell, &wanted))
             .collect();
         // Radius over the fastest signal, relative to the moving site.
         let courant = (0..self.len())
@@ -290,6 +298,37 @@ impl Gas {
             .sqrt();
         let speed = self.sound(cell) + radius * shear;
         shift(state.velocity, part * speed / distance, shape.center)
+    }
+
+    /// The velocity of a site without the part that makes it circle or approach a
+    /// site much closer than the radius of the cell, such as the other half of a
+    /// split cell.
+    ///
+    /// The face between two sites turns with their sideways motion over their
+    /// distance. Close sites would spin it by a large angle in one step, and
+    /// sites that nearly meet would exchange their cells.
+    fn without_spin(&self, cell: usize, wanted: &[Vec3]) -> Vec3 {
+        let mut velocity = wanted[cell];
+        for &index in self.mesh.faces_of(cell) {
+            let face = &self.mesh.faces[index as usize];
+            if face.right == WALL {
+                continue;
+            }
+            let (left, right) = (face.left as usize, face.right as usize);
+            let size = radius(&self.mesh.shapes[left]).min(radius(&self.mesh.shapes[right]));
+            let square = dot(face.offset, face.offset);
+            // All of it below a quarter of the radius, nothing above half.
+            let part = (2.0 - 4.0 * square.sqrt() / size).clamp(0.0, 1.0);
+            if part > 0.0 {
+                let other = if left == cell { right } else { left };
+                let apart = sub(wanted[other], wanted[cell]);
+                let toward = if left == cell { 1.0 } else { -1.0 };
+                let along = (toward * dot(apart, face.offset) / square).max(0.0);
+                let unwanted = shift(apart, -toward * along, face.offset);
+                velocity = shift(velocity, 0.5 * part, unwanted);
+            }
+        }
+        velocity
     }
 
     /// Gradients of all fields: least squares over the neighbours, not limited.
@@ -511,10 +550,12 @@ impl Gas {
             }
         };
         let mut added = 0.0;
-        if self.floor > 0.0 {
+        if self.floor[0] > 0.0 {
             for q in &mut cells {
-                let missing = self.floor * q.mass - q.thermal();
-                if q.mass > 0.0 && missing > 0.0 {
+                let cold = q.tracers[1].clamp(0.0, q.mass.max(0.0));
+                let least = self.floor[0] * (q.mass - cold) + self.floor[1] * cold;
+                let missing = least - q.thermal();
+                if q.mass > 0.0 && missing > 0.0 && missing <= (1.0 + DEEPEST) * least {
                     q.energy += missing;
                     added += missing;
                 }
