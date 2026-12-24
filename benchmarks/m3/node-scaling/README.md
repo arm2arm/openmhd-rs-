@@ -17,6 +17,10 @@ so differences of a few percent mean nothing.
 
 ## Strong scaling
 
+All tables come from one command, which CI repeats on the committed rows.
+
+<!-- replay: python3 summary.py rows -->
+
 | Particles | Nodes | First step | Later steps | Speed | Efficiency | Waiting | Peak per rank |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 128³ | 1 | 17.3 s | 17.4 s | 1.00× | 100% | 11% | 222 MiB |
@@ -99,6 +103,14 @@ them, which is the subject of the open M3 item. The solve gains 2.7 times.
 - 256³ on 2 nodes was repeated with that setting. The
   [first timing](rows/first-n2.txt) with the default was 138.3 s per later step,
   against 133.4 s.
+
+## Check of the final states
+
+    CHECK 128³: same final state on 1 nodes
+    CHECK 256³: same final state on 1, 2, 4, 8 nodes
+    CHECK 512³: same final state on 4, 8 nodes
+    CHECK fixed: same final state on 1, 2, 4, 8 nodes
+    CHECK sampled: same final state on 1, 2, 4, 8 nodes
 
 ## Repeat
 
