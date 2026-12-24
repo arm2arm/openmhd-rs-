@@ -1894,7 +1894,7 @@ fn checkpoint_digest_argument(value: &str) -> Result<[u8; 32]> {
         return Err("expected a 64-digit checkpoint identity".into());
     }
     let mut digest = [0; 32];
-    for (byte, pair) in digest.iter_mut().zip(input.chunks_exact(2)) {
+    for (byte, pair) in digest.iter_mut().zip(input.as_chunks::<2>().0) {
         *byte = u8::from_str_radix(std::str::from_utf8(pair)?, 16)?;
     }
     Ok(digest)

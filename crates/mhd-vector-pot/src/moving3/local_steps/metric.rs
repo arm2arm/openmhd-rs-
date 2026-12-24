@@ -516,15 +516,14 @@ impl MovingMetric {
         )?;
         let origin = sim.origin()?;
         let b = end.support.geometry();
-        if let Some(selected) = end.support.support_ordinals() {
-            if selected
+        if let Some(selected) = end.support.support_ordinals()
+            && selected
                 != incident
                     .ok_or("no incident support route")?
                     .ordinals
                     .as_slice()
-            {
-                return Err("support and flux routes disagree".into());
-            }
+        {
+            return Err("support and flux routes disagree".into());
         }
         match &self.epoch {
             Endpoint::Live(previous) => {

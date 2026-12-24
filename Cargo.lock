@@ -269,6 +269,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "galaxy-ism"
+version = "0.1.0"
+dependencies = [
+ "galaxy-types",
+ "libm",
+ "sha2",
+]
+
+[[package]]
+name = "galaxy-sim"
+version = "0.1.0"
+dependencies = [
+ "cosmology",
+ "galaxy-ism",
+ "galaxy-types",
+ "rayon",
+ "sha2",
+]
+
+[[package]]
 name = "galaxy-types"
 version = "0.1.0"
 

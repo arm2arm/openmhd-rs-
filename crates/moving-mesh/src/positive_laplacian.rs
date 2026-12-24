@@ -81,9 +81,7 @@ fn weights(offsets: &[Vec2]) -> Result<(Vec<f64>, f64), String> {
         table[i][rhs] = target[i] / scale;
     }
     // Phase I: minimize the sum of artificial variables.
-    for j in n..rhs {
-        table[M][j] = 1.;
-    }
+    table[M][n..rhs].fill(1.);
     for i in 0..M {
         for j in 0..=rhs {
             table[M][j] -= table[i][j];

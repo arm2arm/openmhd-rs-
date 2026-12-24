@@ -78,13 +78,15 @@ fn run(argv: &[String]) -> Result<bool, Box<dyn std::error::Error>> {
         "--boost-y",
         "--output",
     ];
-    for pair in args.chunks_exact(2) {
+    for pair in args.as_chunks::<2>().0 {
         if !allowed.contains(&pair[0].as_str()) {
             return Err(format!("unknown flag {}", pair[0]).into());
         }
     }
     let arg = |key: &str, default: &str| {
-        args.chunks_exact(2)
+        args.as_chunks::<2>()
+            .0
+            .iter()
             .find(|p| p[0] == key)
             .map_or_else(|| default.to_string(), |p| p[1].clone())
     };

@@ -155,8 +155,8 @@ fn validate(
             }
         }
     }
-    if let Some(q) = quadratic {
-        if q.samples.len() != n
+    if let Some(q) = quadratic
+        && (q.samples.len() != n
             || !q.worst_condition.is_finite()
             || q.worst_condition <= 0.
             || q.samples.iter().any(|row| {
@@ -164,18 +164,16 @@ fn validate(
                     || row
                         .iter()
                         .any(|s| s.index >= n || !s.coefficient.iter().all(|x| x.is_finite()))
-            })
-        {
-            return Err("invalid quadratic cache".into());
-        }
+            }))
+    {
+        return Err("invalid quadratic cache".into());
     }
-    if let Some(c) = compact {
-        if quadratic.is_none()
+    if let Some(c) = compact
+        && (quadratic.is_none()
             || c.moments.len() != n
-            || !c.moments.iter().flatten().flatten().all(|x| x.is_finite())
-        {
-            return Err("invalid compact cache".into());
-        }
+            || !c.moments.iter().flatten().flatten().all(|x| x.is_finite()))
+    {
+        return Err("invalid compact cache".into());
     }
     Ok(())
 }

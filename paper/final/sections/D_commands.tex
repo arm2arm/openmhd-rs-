@@ -1,22 +1,12 @@
 \section{Representative commands}
 \label{app:commands}
 
-The $32^3$ $\Lambda$CDM run of \S\ref{sec:cosmo} was launched as
+One segment of the $128^3$ dark matter box of \S\ref{sec:dm128} is run on 48 cores with
 \begin{quote}\footnotesize\ttfamily
-srun --exact --mpi=pmix\_v4 --cpu-bind=cores --nodes=2 --ntasks=96 \\
-\ \ --ntasks-per-node=48 --cpus-per-task=1 ./cosmological-mpi 1 --profile --checkpoints \\
-\ \ ic50/initial\_gas.csv ic50/initial\_particles.csv 0.047619047619047616 1.0 \\
-\ \ 0.03 0.3 32 96 0.03125 0.4 ic50/epochs.txt run\_z20\_z0
+srun --cpu-bind=cores ./treepm-box-mpi --threads 1 START 50 256 0.308 100 \\
+\ \ 43.0187083681447 0.0078125 6 0.3 A\_START 0.005 0.005 8 EPOCHS OUTPUT
 \end{quote}
-The $64^3$ $50\,\mathrm{Mpc}/h$ run used the same driver built with the
-\texttt{large-geometry-budget} feature, a $192^3$ PM mesh, softening $0.015625$ and CFL
-$0.45$, and was continued with
-\begin{quote}\footnotesize\ttfamily
-./cosmological-mpi-lg 1 --profile --checkpoints \\
-\ \ --resume run\_z20\_z0\_seg1/checkpoint-0012.chk \\
-\ \ ic64/initial\_gas.csv ic64/initial\_particles.csv 0.047619047619047616 1.0 \\
-\ \ 0.03 0.45 64 192 0.015625 0.4 ic64/epochs.txt run\_z20\_z0\_seg2
-\end{quote}
+where \texttt{START} is a particle file at the scale factor \texttt{A\_START}.
 The serial 2.5D solver example (accepted M1 profile) is invoked as
 \begin{quote}\footnotesize\ttfamily
 target/release/vector-potential --case alfven --n 64 --jitter 0.15 --time 1 \\

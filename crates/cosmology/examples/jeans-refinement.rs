@@ -724,7 +724,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 let row: Vec<_> = row.iter().map(usize::to_string).collect();
                 println!("CLOCKS {index} {}", row.join(" "));
             }
-            if index % intervals.div_ceil(8) == 0 || index == intervals {
+            if index.is_multiple_of(intervals.div_ceil(8)) || index == intervals {
                 let row = run.errors()?.map(|e| format!("{e:.8e}")).join(" ");
                 println!("ERROR {index} {:.17e} {row}", run.gas.time());
                 let [gas, cold, tail] = run.wave.labels.peaks();

@@ -243,14 +243,12 @@ impl PeriodicMhd3 {
             fit.fit
                 .apply(&fit.owners.iter().map(|&j| value(j)).collect::<Vec<_>>())
         };
-        let mut gas_jet = Vec::with_capacity(5);
-        for k in 0..5 {
-            gas_jet.push(apply(&|j| gas[j][k])?);
-        }
-        let mut potential_jet = Vec::with_capacity(4);
-        for k in 0..4 {
-            potential_jet.push(apply(&|j| potential[j][k])?);
-        }
+        let gas_jet = (0..5)
+            .map(|k| Ok(apply(&|j| gas[j][k])?))
+            .collect::<Result<_>>()?;
+        let potential_jet = (0..4)
+            .map(|k| Ok(apply(&|j| potential[j][k])?))
+            .collect::<Result<_>>()?;
         Ok(Jets {
             gas: gas_jet,
             potential: potential_jet,

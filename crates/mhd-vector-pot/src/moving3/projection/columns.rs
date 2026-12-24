@@ -207,10 +207,10 @@ impl Exchange<'_> {
                 }
                 count += 1;
             }
-            if let Some(stamp) = order {
-                if r.bytes()? != digest(&[&stamp.finish()]) {
-                    return Err("wrong implicit projection column order".into());
-                }
+            if let Some(stamp) = order
+                && r.bytes()? != digest(&[&stamp.finish()])
+            {
+                return Err("wrong implicit projection column order".into());
             }
             r.finish()?;
         }

@@ -539,10 +539,10 @@ impl IndexedPeriodicFaces3 {
     pub fn positive_face_reusing_left(&self, last: &mut LeftOwner3, key: FaceKey3) -> Result<bool> {
         let owners = self.face_owners(key)?;
         let left = owners.0;
-        if let Some((owner, piece)) = &last.0 {
-            if *owner == left {
-                return self.finish_query(key, owners, piece.clone());
-            }
+        if let Some((owner, piece)) = &last.0
+            && *owner == left
+        {
+            return self.finish_query(key, owners, piece.clone());
         }
 
         last.0 = None;

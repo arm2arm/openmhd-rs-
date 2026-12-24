@@ -1,5 +1,9 @@
 # Primordial cooling, ionization and UV source contract
 
+> **24 December 2026:** a first version for one gas cell now exists in
+> `crates/galaxy-ism`. [Results and differences from this document](../../benchmarks/g3/one-zone/README.md).
+> Statements below that nothing is implemented describe the state of 22 November.
+
 Status: **source/design only; unimplemented, unexecuted and not accepted**,
 2026-11-22. This is the thermal backend for
 [ISM_STAR_FORMATION_SPEC.md](ISM_STAR_FORMATION_SPEC.md), subject to the

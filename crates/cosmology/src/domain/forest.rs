@@ -68,7 +68,7 @@ fn share_moments(
     trees: &[Option<Grown>],
 ) -> Result<Vec<Node>> {
     let mut words = vec![0i64; MOMENTS * domain.cells.len()];
-    for (row, tree) in words.chunks_exact_mut(MOMENTS).zip(trees) {
+    for (row, tree) in words.as_chunks_mut::<MOMENTS>().0.iter_mut().zip(trees) {
         let Some(tree) = tree else { continue };
         let n = &tree.nodes[tree.root()];
         let floats = [n.mass, n.radius]
@@ -288,7 +288,7 @@ impl Forest {
                     let (c, bytes) = rows[i];
                     let mut bins = Vec::with_capacity(bytes.len() / SOURCE);
                     let mut particles = Vec::with_capacity(bytes.len() / SOURCE);
-                    for row in bytes.chunks_exact(SOURCE) {
+                    for row in bytes.as_chunks::<SOURCE>().0 {
                         let x =
                             |i: usize| f64::from_le_bytes(std::array::from_fn(|k| row[8 * i + k]));
                         bins.push(row[32]);

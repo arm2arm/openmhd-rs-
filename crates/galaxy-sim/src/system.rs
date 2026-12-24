@@ -1,0 +1,771 @@
+//! Gas, stars and dark matter under their own gravity, with star formation.
+//!
+//! Units: kpc, km/s and 10^10 solar masses. The unit of time is 0.978 Gyr.
+//!
+//! One step is a half kick, the gas step with the drift of the particles, the
+//! exchange between gas and stars, the change of the mesh, and a half kick with
+//! the new gravity. All matter takes the same step.
+
+use crate::{
+    gas::{Conserved, Gas, GasError, OWED, least},
+    vector::{Vec3, add, dot, norm, scale, shift, sub},
+};
+use cosmology::{ComovingParticle, isolated_share_with_lanes};
+use galaxy_ism::{
+    IsmError,
+    closure::{Closure, Parameters, ThresholdGas, neutral_energy},
+    cooling::Primordial,
+    photo::PhotoRates,
+    source::{Cell, Interstellar},
+    stars::RandomStars,
+};
+use galaxy_types::{CellId, EntityId, ParticleId};
+use rayon::prelude::*;
+use std::num::NonZeroUsize;
+
+/// Metres per kpc.
+pub const LENGTH: f64 = 3.085_677_581_491_367e19;
+/// Kilograms per 10^10 solar masses.
+pub const MASS: f64 = 1.327_124_4e30 / 6.674_30e-11;
+/// Seconds per unit of time.
+pub const TIME: f64 = LENGTH / 1.0e3;
+/// Joules per unit of energy.
+pub const ENERGY: f64 = MASS * 1.0e6;
+/// Gravitational constant: G times 10^10 solar masses, from the solar GM.
+pub const GRAVITY: f64 = 1.327_124_4e30 / (LENGTH * 1.0e6);
+/// Billions of years per unit of time.
+pub const GIGAYEARS: f64 = TIME / galaxy_ism::constants::GIGAYEAR;
+
+/// Kinds of particles.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+    Dark,
+    /// Stars of the initial disk.
+    Disk,
+    /// Stars of the initial bulge.
+    Bulge,
+    /// Stars that formed during the run.
+    Young,
+}
+
+impl Kind {
+    pub const ALL: [Self; 4] = [Self::Dark, Self::Disk, Self::Bulge, Self::Young];
+}
+
+/// A particle of dark matter or stars.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Body {
+    pub id: u64,
+    pub kind: Kind,
+    pub mass: f64,
+    pub position: Vec3,
+    pub velocity: Vec3,
+    pub metals: f64,
+    /// Time of formation. Zero for the initial particles.
+    pub born: f64,
+}
+
+/// Numbers that stay the same during a run.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Settings {
+    pub gravity: f64,
+    /// Plummer-equivalent softening of all matter.
+    pub softening: f64,
+    /// Opening parameter of the tree.
+    pub opening: f64,
+    /// Number of partial sums of the tree. It fixes the order of rounding.
+    pub lanes: usize,
+    /// Part of the largest stable gas step.
+    pub courant: f64,
+    /// Most steps of the gas in one step of gravity and star formation.
+    pub gas_steps: u32,
+    /// Part of the softening that gravity may move matter from rest in a step.
+    pub fall: f64,
+    pub longest_step: f64,
+    /// Wanted mass of a cell. Zero keeps all cells.
+    pub cell_mass: f64,
+    /// Volume above which cells do not merge.
+    pub largest_volume: f64,
+}
+
+/// Star formation with cooling.
+pub struct Stars {
+    closure: Closure,
+    cooling: Primordial,
+    draws: RandomStars,
+}
+
+impl Stars {
+    /// The model of `galaxy-ism` without an ultraviolet background at redshift
+    /// zero, with star particles of about `mass`.
+    ///
+    /// The threshold is that of ionized gas. The gas may hold any fraction of
+    /// metals, but they do not cool it.
+    pub fn new(seed: [u8; 32], mass: f64) -> Result<Self, IsmError> {
+        let cooling = Primordial::new(PhotoRates::ZERO, 0.0)?.with_cold_gas();
+        let parameters = Parameters {
+            threshold_gas: ThresholdGas::Ionized,
+            largest_metal_fraction: 1.0,
+            ..Parameters::default()
+        };
+        Ok(Self {
+            closure: Closure::new(parameters, parameters.threshold(&cooling)?)?,
+            cooling,
+            draws: RandomStars::new(seed, mass * MASS)?,
+        })
+    }
+
+    /// Thermal energies per mass for [`Gas::floor`]: neutral gas of 10⁴ K and
+    /// the clouds of the model.
+    ///
+    /// Without an ultraviolet background nothing heats thin gas, and expansion
+    /// would cool it without limit. Atomic cooling itself stops near 10⁴ K.
+    pub fn floor(&self) -> [f64; 2] {
+        let clouds = self.closure.parameters().cloud_energy();
+        [neutral_energy(1.0e4), clouds].map(|energy| energy * MASS / ENERGY)
+    }
+}
+
+/// Reasons for which a step was impossible. The state is that before the step.
+#[derive(Clone, Debug, PartialEq)]
+pub enum SystemError {
+    Gas(GasError),
+    Gravity(String),
+}
+
+impl std::fmt::Display for SystemError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Gas(error) => error.fmt(formatter),
+            Self::Gravity(error) => write!(formatter, "gravity: {error}"),
+        }
+    }
+}
+
+impl std::error::Error for SystemError {}
+
+impl From<GasError> for SystemError {
+    fn from(error: GasError) -> Self {
+        Self::Gas(error)
+    }
+}
+
+/// Sums over the whole run. A restart file keeps them.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Ledger {
+    /// Thermal energy that gas gained from supernovae, lost by radiation, and
+    /// lost with the gas that became stars.
+    pub exchanged: f64,
+    /// Metals made by stars.
+    pub metals: f64,
+    /// Mass that the smooth star formation law locked into stars.
+    pub expected: f64,
+    /// Mass of star particles drawn.
+    pub drawn: f64,
+    /// Cell steps in which clouds were mixed into the hot gas, because mixing
+    /// between cells had left no valid two-phase state, or one that stalls.
+    pub mixed: u64,
+    /// Cell steps without cooling, because the model refused the state.
+    pub refused: u64,
+    pub split: u64,
+    pub merged: u64,
+    /// Steps repeated with a shorter time.
+    pub repeated: u64,
+}
+
+/// All matter of a run.
+pub struct System {
+    pub settings: Settings,
+    pub stars: Option<Stars>,
+    pub gas: Gas,
+    /// Identity of each gas cell.
+    pub names: Vec<u64>,
+    pub bodies: Vec<Body>,
+    pub time: f64,
+    pub steps: u64,
+    pub ledger: Ledger,
+    /// Stable gas step found last.
+    pub(crate) pace: f64,
+    pub(crate) next_name: u64,
+    /// Accelerations of the cells, then of the bodies.
+    pull: Vec<Vec3>,
+    potential: f64,
+}
+
+/// Energies and other sums.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Totals {
+    pub kinetic: f64,
+    pub thermal: f64,
+    pub potential: f64,
+    pub gas: f64,
+    pub bodies: f64,
+    pub metals: f64,
+    /// Work of gravity that the gas has not yet received. No part of the energy.
+    pub owed: f64,
+    pub momentum: Vec3,
+    /// Sum of the absolute momenta.
+    pub momenta: f64,
+}
+
+impl Totals {
+    pub fn energy(&self) -> f64 {
+        self.kinetic + self.thermal + self.potential
+    }
+}
+
+impl System {
+    pub fn new(
+        settings: Settings,
+        stars: Option<Stars>,
+        gas: Gas,
+        bodies: Vec<Body>,
+    ) -> Result<Self, SystemError> {
+        let next_name = bodies.iter().map(|body| body.id + 1).max().unwrap_or(0);
+        let cells = gas.len() as u64;
+        let names = (next_name..next_name + cells).collect();
+        Self::resume(settings, stars, gas, names, bodies, next_name + cells)
+    }
+
+    /// Continues from a stored state. The caller sets the public fields after.
+    pub(crate) fn resume(
+        settings: Settings,
+        stars: Option<Stars>,
+        gas: Gas,
+        names: Vec<u64>,
+        bodies: Vec<Body>,
+        next_name: u64,
+    ) -> Result<Self, SystemError> {
+        let mut system = Self {
+            settings,
+            stars,
+            gas,
+            names,
+            bodies,
+            time: 0.0,
+            steps: 0,
+            ledger: Ledger::default(),
+            pace: 0.0,
+            next_name,
+            pull: Vec::new(),
+            potential: 0.0,
+        };
+        system.attract()?;
+        system.pace = system.gas.prepare().courant;
+        Ok(system)
+    }
+
+    /// Finds the gravity of all matter.
+    fn attract(&mut self) -> Result<(), SystemError> {
+        let cells = (0..self.gas.len()).map(|i| (self.gas.cells[i].mass, self.gas.center(i)));
+        let bodies = self.bodies.iter().map(|body| (body.mass, body.position));
+        let particles = cells
+            .chain(bodies)
+            .enumerate()
+            .map(|(i, (mass, position))| {
+                let id = ParticleId::new(EntityId::new(0, i as u64));
+                ComovingParticle::from_canonical_momentum(id, mass, position, [0.0; 3])
+            })
+            .collect::<Result<Vec<_>, _>>();
+        let s = &self.settings;
+        let found = particles
+            .and_then(|particles| {
+                isolated_share_with_lanes(
+                    &particles,
+                    s.gravity,
+                    s.softening,
+                    s.opening,
+                    0,
+                    NonZeroUsize::MIN,
+                    NonZeroUsize::new(s.lanes).unwrap_or(NonZeroUsize::MIN),
+                )
+            })
+            .map_err(|error| SystemError::Gravity(error.to_string()))?;
+        self.pull = found.acceleration;
+        self.potential = found.energy;
+        Ok(())
+    }
+
+    /// Longest step that gravity and the settings allow.
+    fn fall_step(&self) -> f64 {
+        let strongest = self
+            .pull
+            .par_iter()
+            .map(|a| dot(*a, *a))
+            .reduce(|| 0.0, f64::max)
+            .sqrt();
+        let s = &self.settings;
+        let fall = (2.0 * s.fall * s.softening / strongest).sqrt();
+        fall.min(s.longest_step)
+    }
+
+    fn kick_gas(&mut self, dt: f64) {
+        self.gas
+            .cells
+            .par_iter_mut()
+            .zip(&self.pull)
+            .for_each(|(cell, pull)| cell.kick(scale(dt, *pull)));
+    }
+
+    fn kick_bodies(&mut self, dt: f64) {
+        self.bodies
+            .par_iter_mut()
+            .zip(&self.pull[self.gas.len()..])
+            .for_each(|(body, pull)| body.velocity = shift(body.velocity, dt, *pull));
+    }
+
+    /// Advances by one step that ends at `end` at the latest. Returns its length.
+    ///
+    /// Gravity kicks all matter at both ends of the step. In between, the gas
+    /// takes up to [`Settings::gas_steps`] steps of its own.
+    pub fn step(&mut self, end: f64) -> Result<f64, SystemError> {
+        let left = end - self.time;
+        let most = f64::from(self.settings.gas_steps) * self.settings.courant * self.pace;
+        let mut dt = self.fall_step().min(most);
+        let last = dt >= left * (1.0 - 1e-12);
+        if last {
+            dt = left;
+        }
+        self.kick_gas(0.5 * dt);
+        self.kick_bodies(0.5 * dt);
+        self.flow(dt)?;
+        self.time = if last { end } else { self.time + dt };
+        self.bodies
+            .par_iter_mut()
+            .for_each(|body| body.position = shift(body.position, dt, body.velocity));
+        self.form_stars(dt);
+        // About every fourth step of the gas.
+        let pause = u64::from(4_u32.div_ceil(self.settings.gas_steps));
+        if self.settings.cell_mass > 0.0 && self.steps % pause == pause - 1 {
+            self.adapt()?;
+        }
+        self.attract()?;
+        self.kick_gas(0.5 * dt);
+        self.kick_bodies(0.5 * dt);
+        self.steps += 1;
+        Ok(dt)
+    }
+
+    /// Moves the gas for a time `whole` in steps that it can take safely.
+    fn flow(&mut self, whole: f64) -> Result<(), SystemError> {
+        let (mut left, mut part) = (whole, 1.0);
+        while left > 0.0 {
+            let prepared = self.gas.prepare();
+            self.pace = prepared.courant;
+            let safe = part * self.settings.courant * prepared.courant;
+            // Equal steps to the end, up to 10% longer than wanted.
+            let count = (left / (1.1 * safe)).ceil().max(1.0);
+            let dt = left / count;
+            let lags = match self.gas.step(&prepared, dt) {
+                Ok(lags) => lags,
+                Err(error) => {
+                    self.ledger.repeated += 1;
+                    part *= 0.5;
+                    if part < 1e-6 {
+                        return Err(error.into());
+                    }
+                    continue;
+                }
+            };
+            // The kicks do the work of the momentum. The rest is that of the
+            // mass that moved between the cells (Springel 2010 has a similar term).
+            self.gas
+                .cells
+                .par_iter_mut()
+                .zip(lags)
+                .zip(&self.pull)
+                .for_each(|((cell, lag), pull)| cell.tracers[OWED] += dot(lag, *pull));
+            let floor = self.gas.floor;
+            let cells = self.gas.cells.par_iter_mut();
+            cells.for_each(|cell| settle(floor, cell));
+            left = if count == 1.0 { 0.0 } else { left - dt };
+            part = 1.0;
+        }
+        Ok(())
+    }
+
+    /// Cooling, star formation and supernovae in every cell.
+    fn form_stars(&mut self, dt: f64) {
+        let Some(stars) = &self.stars else {
+            return;
+        };
+        let model = Interstellar {
+            closure: stars.closure,
+            cooling: &stars.cooling,
+        };
+        let (gas, names, step) = (&self.gas, &self.names, u128::from(self.steps));
+        let outcomes: Vec<_> = (0..gas.len())
+            .into_par_iter()
+            .with_min_len(16)
+            .map(|i| {
+                let q = &gas.cells[i];
+                let mut cell = Cell {
+                    gas: q.mass * MASS,
+                    cold: (q.tracers[1] * MASS).max(0.0),
+                    thermal: q.thermal() * ENERGY,
+                    metals: (q.tracers[0] * MASS).max(0.0),
+                    volume: gas.mesh.shapes[i].volume * LENGTH.powi(3),
+                };
+                let cloud = stars.closure.parameters().cloud_energy();
+                let mixed = cell.cold > 0.0
+                    && (cell.hot() <= 0.0
+                        || cell.hot_energy(cloud) <= 1.001 * cloud
+                        || model.stalled(&cell).unwrap_or(false));
+                if mixed {
+                    cell.cold = 0.0;
+                }
+                let id = CellId::new(EntityId::new(1, names[i]));
+                let result = stars.draws.advance(&model, &cell, id, step, 0.0, dt * TIME);
+                (cell, mixed, result)
+            })
+            .collect();
+        for (i, (old, mixed, result)) in outcomes.into_iter().enumerate() {
+            self.ledger.mixed += u64::from(mixed);
+            let q = &mut self.gas.cells[i];
+            q.tracers[0] = old.metals / MASS;
+            q.tracers[1] = old.cold / MASS;
+            let Ok(outcome) = result else {
+                self.ledger.refused += 1;
+                continue;
+            };
+            let velocity = q.velocity();
+            let new = &outcome.cell;
+            let mut mass = q.mass;
+            let mut metals = new.metals - old.metals;
+            if let Some(star) = &outcome.star {
+                mass -= star.mass / MASS;
+                metals += star.metals;
+                self.ledger.drawn += star.mass / MASS;
+                self.bodies.push(Body {
+                    id: self.next_name,
+                    kind: Kind::Young,
+                    mass: star.mass / MASS,
+                    position: add(self.gas.sites[i], self.gas.mesh.shapes[i].center),
+                    velocity,
+                    metals: star.metals / MASS,
+                    born: self.time,
+                });
+                self.next_name += 1;
+            }
+            self.ledger.exchanged += (new.thermal - old.thermal) / ENERGY;
+            self.ledger.metals += metals / MASS;
+            self.ledger.expected += outcome.expected / MASS;
+            *q = Conserved {
+                mass,
+                momentum: scale(mass, velocity),
+                energy: 0.5 * mass * dot(velocity, velocity) + new.thermal / ENERGY,
+                tracers: [new.metals / MASS, new.cold / MASS, q.tracers[OWED]],
+            };
+        }
+    }
+
+    /// Splits heavy cells and removes light ones.
+    ///
+    /// A removed cell gives its contents to its neighbours in proportion to the
+    /// volume they gain. The parts of a split cell share its contents by their
+    /// volumes. Their sites start well apart, which moves the faces to the
+    /// neighbours, and the volume that changes its owner takes its contents along.
+    /// The neighbourhoods of all removed and split cells are disjoint.
+    fn adapt(&mut self) -> Result<(), SystemError> {
+        let (count, wanted) = (self.gas.len(), self.settings.cell_mass);
+        let mesh = &self.gas.mesh;
+        let others = |cell: usize| {
+            mesh.faces_of(cell).iter().filter_map(move |&index| {
+                let face = &mesh.faces[index as usize];
+                let other = if face.left as usize == cell {
+                    face.right
+                } else {
+                    face.left
+                };
+                (other != crate::voronoi::WALL).then_some(other as usize)
+            })
+        };
+        let volume = |cell: usize| mesh.shapes[cell].volume;
+        let (light, heavy): (Vec<_>, Vec<_>) = (0..count)
+            .into_par_iter()
+            .map(|cell| {
+                let smallest = others(cell).map(volume).fold(f64::INFINITY, f64::min);
+                let (mass, size) = (self.gas.cells[cell].mass, volume(cell));
+                let light = mass < 0.5 * wanted
+                    && size < self.settings.largest_volume
+                    && size < 4.0 * smallest;
+                let heavy = mass > 2.0 * wanted || size > 10.0 * smallest;
+                (light, heavy)
+            })
+            .unzip();
+        let mut order: Vec<usize> = (0..count).filter(|&cell| light[cell]).collect();
+        order.sort_by(|&a, &b| {
+            let mass = |cell: usize| self.gas.cells[cell].mass;
+            mass(a).total_cmp(&mass(b)).then(a.cmp(&b))
+        });
+        let mut busy = vec![false; count];
+        let mut removed: Vec<(usize, Vec<usize>)> = Vec::new();
+        for cell in order {
+            let mut near: Vec<usize> = others(cell).collect();
+            near.sort_unstable();
+            near.dedup();
+            if near.is_empty() || busy[cell] || near.iter().any(|&other| busy[other]) {
+                continue;
+            }
+            busy[cell] = true;
+            near.iter().for_each(|&other| busy[other] = true);
+            removed.push((cell, near));
+        }
+        let mut sites = self.gas.sites.clone();
+        let mut added: Vec<(usize, Vec3, Vec<usize>)> = Vec::new();
+        for cell in (0..count).filter(|&cell| heavy[cell]) {
+            let mut near: Vec<usize> = others(cell).collect();
+            near.sort_unstable();
+            near.dedup();
+            if busy[cell] || near.iter().any(|&other| busy[other]) {
+                continue;
+            }
+            let away = self.halves(cell);
+            let middle = add(self.gas.sites[cell], mesh.shapes[cell].center);
+            let place = self.gas.domain.wrap(add(middle, away));
+            let back = self.gas.domain.wrap(sub(middle, away));
+            if self.gas.domain.contains(place) && self.gas.domain.contains(back) {
+                busy[cell] = true;
+                near.iter().for_each(|&other| busy[other] = true);
+                sites[cell] = back;
+                added.push((cell, place, near));
+            }
+        }
+        if removed.is_empty() && added.is_empty() {
+            return Ok(());
+        }
+        let mut gone = vec![false; count];
+        removed.iter().for_each(|(cell, _)| gone[*cell] = true);
+        let mut place = vec![usize::MAX; count];
+        let mut kept = Vec::with_capacity(count + added.len());
+        for cell in (0..count).filter(|&cell| !gone[cell]) {
+            place[cell] = kept.len();
+            kept.push(sites[cell]);
+        }
+        kept.extend(added.iter().map(|(_, site, _)| *site));
+        let next = crate::voronoi::Mesh::new(&kept, self.gas.domain).map_err(GasError::Mesh)?;
+
+        let mut cells: Vec<Conserved> = (0..count)
+            .filter(|&cell| !gone[cell])
+            .map(|cell| self.gas.cells[cell])
+            .collect();
+        let mut names: Vec<u64> = (0..count)
+            .filter(|&cell| !gone[cell])
+            .map(|cell| self.names[cell])
+            .collect();
+        for (cell, near) in &removed {
+            let gains: Vec<f64> = near
+                .iter()
+                .map(|&other| (next.shapes[place[other]].volume - volume(other)).max(0.0))
+                .collect();
+            let all: f64 = gains.iter().sum();
+            let mut left = self.gas.cells[*cell];
+            for (&other, gain) in near.iter().zip(&gains) {
+                let share = if all > 0.0 {
+                    gain / all
+                } else {
+                    1.0 / near.len() as f64
+                };
+                let part = part_of(&self.gas.cells[*cell], share);
+                join(&mut cells[place[other]], &part, 1.0);
+                join(&mut left, &part, -1.0);
+            }
+            // Rounding.
+            join(&mut cells[place[near[0]]], &left, 1.0);
+        }
+        for (k, (cell, _, near)) in added.iter().enumerate() {
+            let (first, second) = (place[*cell], count - removed.len() + k);
+            for &other in near {
+                let gain = next.shapes[place[other]].volume - volume(other);
+                let (giver, taker) = if gain > 0.0 {
+                    (*cell, place[other])
+                } else {
+                    (other, first)
+                };
+                let part = part_of(&self.gas.cells[giver], gain.abs() / volume(giver));
+                join(&mut cells[place[giver]], &part, -1.0);
+                join(&mut cells[taker], &part, 1.0);
+            }
+            let (a, b) = (next.shapes[first].volume, next.shapes[second].volume);
+            let whole = cells[first];
+            let part = part_of(&whole, b / (a + b));
+            join(&mut cells[first], &part, -1.0);
+            cells.push(part);
+            names.push(self.next_name);
+            self.next_name += 1;
+        }
+        // The mass changed its place, and gravity did not pay for it.
+        let middle = |cell: usize| self.gas.center(cell);
+        let removed = removed.iter().map(|(cell, near)| (*cell, near, None));
+        let halved = added.iter().enumerate();
+        let halved =
+            halved.map(|(k, (cell, _, near))| (*cell, near, Some(names.len() - added.len() + k)));
+        for (cell, near, second) in removed.chain(halved) {
+            // Depth of a place below the middle of the cell that split or left.
+            let (origin, pull) = (middle(cell), self.pull[cell]);
+            let depth = |other: usize| {
+                let mean = scale(0.5, add(pull, self.pull[other]));
+                dot(mean, sub(middle(other), origin))
+            };
+            let mut work = 0.0;
+            let mut members = Vec::with_capacity(near.len() + 2);
+            for &other in near {
+                let new = place[other];
+                let old = depth(other);
+                let center = add(kept[new], next.shapes[new].center);
+                let deeper = dot(self.pull[other], sub(center, middle(other)));
+                work += cells[new].mass * (old + deeper) - self.gas.cells[other].mass * old;
+                members.push(new);
+            }
+            for new in second.into_iter().flat_map(|second| [place[cell], second]) {
+                let center = add(kept[new], next.shapes[new].center);
+                work += cells[new].mass * dot(pull, sub(center, origin));
+                members.push(new);
+            }
+            let mass: f64 = members.iter().map(|&new| cells[new].mass).sum();
+            for new in members {
+                cells[new].tracers[OWED] += work * cells[new].mass / mass;
+            }
+        }
+        self.ledger.split += added.len() as u64;
+        self.ledger.merged += gone.iter().filter(|gone| **gone).count() as u64;
+        self.names = names;
+        self.gas.sites = kept;
+        self.gas.cells = cells;
+        self.gas.mesh = next;
+        Ok(())
+    }
+
+    /// Where the two parts of a split cell go, from its centre: along the widest
+    /// of several directions, at most half of the way to the surface.
+    fn halves(&self, cell: usize) -> Vec3 {
+        let mesh = &self.gas.mesh;
+        let shape = &mesh.shapes[cell];
+        let reach = |along: Vec3| {
+            mesh.faces_of(cell)
+                .iter()
+                .map(|&index| {
+                    let face = &mesh.faces[index as usize];
+                    let on_face = if face.left as usize == cell {
+                        face.from_left
+                    } else {
+                        sub(face.from_left, face.offset)
+                    };
+                    let depth = dot(sub(on_face, shape.center), face.normal).abs();
+                    depth / dot(along, face.normal).abs().max(1e-12)
+                })
+                .fold(f64::INFINITY, f64::min)
+        };
+        let name = self.names[cell] ^ self.steps.rotate_left(32);
+        let (wide, along) = (0..8)
+            .map(|k| direction(name.wrapping_add(k << 48)))
+            .map(|along| (reach(along), along))
+            .fold(
+                (0.0, [0.0; 3]),
+                |best, next| {
+                    if next.0 > best.0 { next } else { best }
+                },
+            );
+        let away = (0.5 * wide).min(0.4 * crate::gas::radius(shape));
+        scale(away, along)
+    }
+
+    /// Sums over all matter.
+    pub fn totals(&self) -> Totals {
+        let mut t = Totals {
+            potential: self.potential,
+            ..Totals::default()
+        };
+        for q in &self.gas.cells {
+            t.kinetic += 0.5 * dot(q.momentum, q.momentum) / q.mass;
+            t.thermal += q.thermal();
+            t.gas += q.mass;
+            t.metals += q.tracers[0];
+            t.owed += q.tracers[OWED];
+            t.momentum = add(t.momentum, q.momentum);
+            t.momenta += norm(q.momentum);
+        }
+        for body in &self.bodies {
+            t.kinetic += 0.5 * body.mass * dot(body.velocity, body.velocity);
+            t.bodies += body.mass;
+            t.metals += body.metals;
+            t.momentum = shift(t.momentum, body.mass, body.velocity);
+            t.momenta += body.mass * norm(body.velocity);
+        }
+        t
+    }
+}
+
+/// Gives a cell the work of gravity that it is still owed.
+///
+/// In cold, fast gas the work of a single step is mostly noise, and can be
+/// larger than the thermal energy. A cell therefore gains or loses at most
+/// half of its thermal energy above the floor. The rest stays with the gas:
+/// later noise cancels it, or heat pays for it.
+fn settle(floor: [f64; 2], cell: &mut Conserved) {
+    let most = 0.5 * (cell.thermal() - least(floor, cell)).max(0.0);
+    let paid = cell.tracers[OWED].clamp(-most, most);
+    cell.energy += paid;
+    cell.tracers[OWED] -= paid;
+}
+
+fn part_of(q: &Conserved, part: f64) -> Conserved {
+    Conserved {
+        mass: part * q.mass,
+        momentum: scale(part, q.momentum),
+        energy: part * q.energy,
+        tracers: q.tracers.map(|tracer| part * tracer),
+    }
+}
+
+fn join(q: &mut Conserved, other: &Conserved, sign: f64) {
+    q.mass += sign * other.mass;
+    q.momentum = shift(q.momentum, sign, other.momentum);
+    q.energy += sign * other.energy;
+    for (tracer, change) in q.tracers.iter_mut().zip(other.tracers) {
+        *tracer += sign * change;
+    }
+}
+
+/// A repeatable direction, evenly spread over the sphere.
+fn direction(name: u64) -> Vec3 {
+    let mut state = name;
+    let mut next = || {
+        state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        ((z ^ (z >> 31)) >> 11) as f64 / (1_u64 << 53) as f64
+    };
+    let (height, angle) = (2.0 * next() - 1.0, std::f64::consts::TAU * next());
+    let flat = (1.0 - height * height).sqrt();
+    [flat * angle.cos(), flat * angle.sin(), height]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gas_pays_only_with_heat_above_the_floor() {
+        // Mass 2, half of it in clouds, thermal energy 4 and kinetic energy 9.
+        let cell = |owed: f64| Conserved {
+            mass: 2.0,
+            momentum: [6.0, 0.0, 0.0],
+            energy: 13.0,
+            tracers: [0.0, 1.0, owed],
+        };
+        let after = |floor: [f64; 2], owed: f64| {
+            let mut cell = cell(owed);
+            settle(floor, &mut cell);
+            (cell.thermal(), cell.tracers[OWED])
+        };
+        // The floor is 2, so one unit may change.
+        assert_eq!(after([1.5, 0.5], -0.25), (3.75, 0.0));
+        assert_eq!(after([1.5, 0.5], -5.0), (3.0, -4.0));
+        assert_eq!(after([1.5, 0.5], 5.0), (5.0, 4.0));
+        // Gas at the floor or below keeps its debt.
+        assert_eq!(after([3.0, 1.0], -5.0), (4.0, -5.0));
+        assert_eq!(after([4.0, 1.0], -5.0), (4.0, -5.0));
+    }
+}

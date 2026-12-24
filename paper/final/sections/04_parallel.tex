@@ -119,8 +119,8 @@ six paired REANA allocations (alternating order) gave median neighbour-check tim
 without the bound and $39.7$~s with it, and whole-run median $198.8$~s versus $64.4$~s. The
 neighbour check was faster in all six pairs and the whole run in five; in the remaining pair
 the elapsed time rose from $103.7$ to $195.6$~s even though the check itself was slightly
-faster. Both versions produced the same physical state at each of the 16 steps in every pair.
-Scaling across multiple nodes remains open.
+faster. Both versions produced the same physical state at each of the 16 steps in every pair. Runs on
+several nodes are described in \S\ref{sec:nodes}.
 
 \subsection{Restart with individual clocks}
 
@@ -143,3 +143,91 @@ $125.46/26.09\approx4.8$ is a restart-workload comparison at fixed small problem
 ideal strong-scaling efficiency and not a general scalability claim. The limiting factor is
 distributed state---every rank still holds the full cell state and repeats reconstruction and
 projection---which remains future work.
+
+\subsection{Rank-owned TreePM}
+\label{sec:treepm}
+
+The particle-mesh plus octree solver of \S\ref{sec:method} now has a version in which no
+rank holds all particles. Ranks divide the particles along a Peano--Hilbert curve, build trees of their own
+particles only and import the neighbouring cells inside the short-range cutoff. The Fourier mesh is divided into slabs. The borders
+between ranks follow the measured cost of the last force calculation of the same kind.
+
+Forces do not depend on the borders. Every layout therefore ends with the same final file within one cluster.
+On a clustered $128^3$ box, one segment that took the earlier solver
+$2\,881$~s on 24 cores took $165$~s on 96 cores of a newer machine with the same settings, $4.4$ times faster
+per core. The machines differ, so this ratio is only indicative. Balancing each kind of substep separately made a $512^3$ step
+$1.31$ times faster on four nodes, but an average rank still waits for $100$~s of the $697$~s.
+
+This solver runs the $128^3$ box of \S\ref{sec:dm128}.
+
+\paragraph{How the box is divided.}
+The Peano--Hilbert curve visits every small cell of the box once, and cells that are close on the curve are close in space. The
+solver cuts the curve into as many pieces as there are processes, so that every piece holds the same measured work
+(Figure~\ref{fig:balance-space}). A particle in a dense clump has many near neighbours and costs more than one in a void. As matter
+clusters, the borders therefore move. A process in a dense region holds fewer particles.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v8_balance_space.png}
+  \caption{Load balance along a Peano--Hilbert curve for $32^3$ dark matter particles on eight processes. One colour is one process
+  in all panels. (a) The curve, drawn through $8^3$ cells, with the borders of $z=0$. (b, c) The owner of every particle at the start and
+  at the end. (d) The pieces of (c) one by one. Each is one unbroken stretch of the curve.}
+  \label{fig:balance-space}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v8_balance_work.pdf}
+  \caption{Work of the eight processes of Figure~\ref{fig:balance-space}, divided by the mean. Bars: $z=0$, for three ways of
+  cutting the same curve. Right: the busiest process during the run. The solver cuts by measured work. The other two cases are computed
+  from the saved work of each particle.}
+  \label{fig:balance-work}
+\end{figure}
+
+Figure~\ref{fig:balance-work} shows the gain. At $z=0$ the busiest process has $1.05$ times the mean work. Pieces of equal volume would give
+$1.93$, and pieces with equal numbers of particles $1.57$. All other processes would wait for the busiest one. This small
+demonstration ran on a laptop, with threads that exchange messages as MPI ranks do, and it does not measure speed. On the cluster, balancing each
+kind of substep shortened a $256^3$ step on two nodes from $134.8$ to $108.0$~s, and the mean wait in it from $36.9$ to $10.4$~s.
+
+\subsection{One to eight nodes}
+\label{sec:nodes}
+
+Table~\ref{tab:nodes} and Figure~\ref{fig:nodes} show the first measurements on several nodes, made on 23 and 24
+December 2026 with two 24-core processors per node. Each layout ran once. Every problem ended in the same
+final state on every number of nodes, bit for bit.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Speed on several nodes relative to the smallest number of nodes. The gas is the $64^3$
+  Alfv\'en wave. Efficiency is the speed divided by the increase in nodes.}
+  \label{tab:nodes}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Problem & Nodes & Speed & Efficiency \\
+    \midrule
+    Dark matter, $256^3$ particles & $1\to8$ & $5.39\times$ & $67\%$ \\
+    Dark matter, $512^3$ particles & $4\to8$ & $1.67\times$ & $83\%$ \\
+    Magnetized gas, fixed cells & $1\to8$ & $2.44\times$ & $31\%$ \\
+    Magnetized gas, deforming cells & $1\to8$ & $2.12\times$ & $26\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v6_nodes.pdf}
+  \caption{Time against the number of nodes. Dotted lines show ideal scaling. Open symbols on the right are a
+  later version in which ranks store the magnetic fits of their own cells only. These measurements were taken
+  before the balance of substeps in \S\ref{sec:treepm} was merged.}
+  \label{fig:nodes}
+\end{figure}
+
+Dark matter keeps gaining up to eight nodes. With the same number of particles per node, a step of
+the larger box takes $2.2$--$2.5$ times as long, because the more clustered pattern has $2.1$--$2.3$ times as
+many pairs per particle; per pair the efficiency is $91$--$93\%$.
+
+Magnetized gas stops gaining at about four nodes, because every rank still stores the whole mesh and state. A first
+step removes the magnetic fits of other ranks' cells. With deforming cells on eight nodes this
+cut the time from $512$ to $397$~s and the largest process from $71$ to $25$~GB. Dividing the
+mesh itself is the last open item of the parallel milestone.

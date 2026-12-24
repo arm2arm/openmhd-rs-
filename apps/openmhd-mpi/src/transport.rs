@@ -52,7 +52,7 @@ impl<'a> MpiLayout<'a> {
         let hash = digest(&[input]);
         let mut hashes = vec![0u8; 32 * self.ranks().get()];
         self.world.all_gather_into(&hash[..], &mut hashes[..]);
-        if hashes.chunks_exact(32).any(|h| h != hash) {
+        if hashes.as_chunks::<32>().0.iter().any(|h| *h != hash) {
             return Err("MPI ranks disagree on the input generation or work ownership".into());
         }
         Ok(())

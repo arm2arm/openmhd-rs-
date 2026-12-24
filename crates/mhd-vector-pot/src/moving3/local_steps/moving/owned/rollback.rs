@@ -123,7 +123,7 @@ fn piece(ids: &[usize], records: &[u8]) -> Result<Vec<u8>> {
     }
     let mut w = Encoder::new();
     w.usize(ids.len());
-    for (&i, row) in ids.iter().zip(records.chunks_exact(RECORD_BYTES)) {
+    for (&i, row) in ids.iter().zip(records.as_chunks::<RECORD_BYTES>().0) {
         w.usize(i);
         w.bytes(row);
     }
@@ -333,18 +333,16 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
 
 impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     pub(super) fn store_parent(&mut self) -> Result<()> {
-        if LOCAL {
-            if let Some(t) = &self.run.active {
-                if let Parent::Local(p) = &mut self.run.parent {
-                    // A change in the active partition must never shift the backup.
-                    p.accepted = None;
-                    return Ok(());
-                }
-                let map = t.map.as_ref().ok_or("missing rollback partition")?;
-                let snapshot =
-                    Snapshot::capture(self.layout, self.layout.rank(), &self.run.parent, map)?;
-                self.run.parent = Parent::Local(Box::new(snapshot));
+        if LOCAL && let Some(t) = &self.run.active {
+            if let Parent::Local(p) = &mut self.run.parent {
+                // A change in the active partition must never shift the backup.
+                p.accepted = None;
+                return Ok(());
             }
+            let map = t.map.as_ref().ok_or("missing rollback partition")?;
+            let snapshot =
+                Snapshot::capture(self.layout, self.layout.rank(), &self.run.parent, map)?;
+            self.run.parent = Parent::Local(Box::new(snapshot));
         }
         Ok(())
     }

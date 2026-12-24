@@ -1007,7 +1007,7 @@ fn run() -> Result<(), String> {
                             trace_diagnostics(s, stream)?;
                         }
                         if snapshot_stride.is_some_and(|stride| {
-                            s.counters().steps == 1 || s.counters().steps % stride.get() == 0
+                            s.counters().steps == 1 || s.counters().steps % stride == 0
                         }) {
                             fs::write(
                                 output.join(format!("accepted_{:08}.csv", s.counters().steps)),

@@ -227,18 +227,17 @@ impl Layout for Check<'_> {
     }
     fn peer_messages(&self, out: &[Vec<u8>]) -> StdResult<Vec<Vec<u8>>, String> {
         let mut input = self.real.peer_messages(out)?;
-        if self.rank() == 0 && matches!(self.fault.get(), Fault::SlopeFinite | Fault::SlopeMissing)
-        {
-            if let Some(packet) = input
+        if self.rank() == 0
+            && matches!(self.fault.get(), Fault::SlopeFinite | Fault::SlopeMissing)
+            && let Some(packet) = input
                 .iter_mut()
                 .find(|p| p.starts_with(b"OMHSLOP1") && p.len() >= 136)
-            {
-                if self.fault.replace(Fault::None) == Fault::SlopeMissing {
-                    packet.clear();
-                } else {
-                    // Skip the tag, source, destination and first cell ordinal.
-                    packet[32] ^= 1;
-                }
+        {
+            if self.fault.replace(Fault::None) == Fault::SlopeMissing {
+                packet.clear();
+            } else {
+                // Skip the tag, source, destination and first cell ordinal.
+                packet[32] ^= 1;
             }
         }
         // The unweighted cut and a rebalanced pending cut can have
@@ -267,128 +266,126 @@ impl Layout for Check<'_> {
                 }
             }
         }
-        if self.rank() == 0 {
-            if let Some(i) = input.iter().position(|b| {
+        if self.rank() == 0
+            && let Some(i) = input.iter().position(|b| {
                 // A sealed empty Lloyd block has 64 envelope and 56 header
                 // bytes. Target the first peer with a complete 72-byte row.
                 !b.is_empty() && (self.fault.get() != Fault::CloseFinite || b.len() >= 64 + 56 + 72)
-            }) {
-                match self.fault.get() {
-                    Fault::PeerDamage => *input[i].last_mut().unwrap() ^= 1,
-                    Fault::PeerMissing => input[i].clear(),
-                    Fault::PeerSource => input.swap(0, i),
-                    fault @ (Fault::CompactOrder
-                    | Fault::CompactClock
-                    | Fault::CompactFinite
-                    | Fault::CompactValue
-                    | Fault::CompactMissing) => {
-                        const COMPACT: u64 = 0x4d33434f4c000002;
-                        if let Ok(payload) = mhd_io::unseal(&input[i], COMPACT) {
-                            let mut body = payload.to_vec();
-                            let last = body.len() - 1;
-                            match fault {
-                                Fault::CompactOrder => body[last] ^= 1,
-                                // Recompute the seal after a finite one-bit change.
-                                Fault::CompactFinite => body[72] ^= 1,
-                                Fault::CompactClock => body[16] ^= 1,
-                                Fault::CompactValue => {
-                                    body[72..80].copy_from_slice(&f64::NAN.to_le_bytes())
-                                }
-                                Fault::CompactMissing => {
-                                    body.drain(72..96);
-                                }
-                                _ => unreachable!(),
+            })
+        {
+            match self.fault.get() {
+                Fault::PeerDamage => *input[i].last_mut().unwrap() ^= 1,
+                Fault::PeerMissing => input[i].clear(),
+                Fault::PeerSource => input.swap(0, i),
+                fault @ (Fault::CompactOrder
+                | Fault::CompactClock
+                | Fault::CompactFinite
+                | Fault::CompactValue
+                | Fault::CompactMissing) => {
+                    const COMPACT: u64 = 0x4d33434f4c000002;
+                    if let Ok(payload) = mhd_io::unseal(&input[i], COMPACT) {
+                        let mut body = payload.to_vec();
+                        let last = body.len() - 1;
+                        match fault {
+                            Fault::CompactOrder => body[last] ^= 1,
+                            // Recompute the seal after a finite one-bit change.
+                            Fault::CompactFinite => body[72] ^= 1,
+                            Fault::CompactClock => body[16] ^= 1,
+                            Fault::CompactValue => {
+                                body[72..80].copy_from_slice(&f64::NAN.to_le_bytes())
                             }
-                            input[i] = mhd_io::seal(COMPACT, &body);
-                            self.fault.set(Fault::None);
-                        }
-                    }
-                    Fault::GasEcho => {
-                        const ECHO: u64 = 0x4d33_4743_0000_0001;
-                        if let Ok(payload) = mhd_io::unseal(&input[i], ECHO) {
-                            let mut body = payload.to_vec();
-                            *body.last_mut().unwrap() ^= 1;
-                            input[i] = mhd_io::seal(ECHO, &body);
-                            self.fault.set(Fault::None);
-                        }
-                    }
-                    fault @ (Fault::RateOrder
-                    | Fault::RateTick
-                    | Fault::RateValue
-                    | Fault::RateMissing
-                    | Fault::CellLateField
-                    | Fault::CellField) => {
-                        const ROWS: u64 = 0x4d33_5752_0000_0001;
-                        const CELLS: u64 = 0x4d33_4c43_0000_0003;
-                        for (tag, width) in [(ROWS, 64), (CELLS, 88)] {
-                            let Some((index, payload)) =
-                                input.iter().enumerate().find_map(|(j, p)| {
-                                    mhd_io::unseal(p, tag)
-                                        .ok()
-                                        .filter(|b| b.len() >= 64 + width)
-                                        .map(|b| (j, b))
-                                })
-                            else {
-                                continue;
-                            };
-                            let mut body = payload.to_vec();
-                            match fault {
-                                Fault::RateOrder => body[64] ^= 1,
-                                Fault::RateTick => body[8] ^= 1,
-                                // One changed mantissa bit in an otherwise valid block.
-                                Fault::RateValue => body[if tag == CELLS { 96 } else { 72 }] ^= 1,
-                                Fault::RateMissing => {
-                                    body.drain(64..64 + width);
-                                }
-                                Fault::CellLateField if tag == CELLS => {
-                                    self.fault.set(Fault::CellField);
-                                    return Ok(input);
-                                }
-                                Fault::CellField if tag == CELLS => body[72] ^= 1,
-                                Fault::CellLateField | Fault::CellField => continue,
-                                _ => unreachable!(),
+                            Fault::CompactMissing => {
+                                body.drain(72..96);
                             }
-                            input[index] = mhd_io::seal(tag, &body);
-                            self.fault.set(Fault::None);
-                            break;
+                            _ => unreachable!(),
                         }
+                        input[i] = mhd_io::seal(COMPACT, &body);
+                        self.fault.set(Fault::None);
                     }
-                    fault @ (Fault::CloseFinite
-                    | Fault::CloseChecksum
-                    | Fault::CloseMissing
-                    | Fault::CloseLateMissing
-                    | Fault::CloseOwner
-                    | Fault::CloseGeneration) => {
-                        const BLOCK: u64 = 0x4d33_4c43_0000_0001;
-                        if let Ok(payload) = mhd_io::unseal(&input[i], BLOCK) {
-                            // The 537-face fixture must reach another exchange
-                            // after the writer has hashed the first 512 rows.
-                            if fault == Fault::CloseLateMissing {
-                                self.fault.set(Fault::CloseMissing);
+                }
+                Fault::GasEcho => {
+                    const ECHO: u64 = 0x4d33_4743_0000_0001;
+                    if let Ok(payload) = mhd_io::unseal(&input[i], ECHO) {
+                        let mut body = payload.to_vec();
+                        *body.last_mut().unwrap() ^= 1;
+                        input[i] = mhd_io::seal(ECHO, &body);
+                        self.fault.set(Fault::None);
+                    }
+                }
+                fault @ (Fault::RateOrder
+                | Fault::RateTick
+                | Fault::RateValue
+                | Fault::RateMissing
+                | Fault::CellLateField
+                | Fault::CellField) => {
+                    const ROWS: u64 = 0x4d33_5752_0000_0001;
+                    const CELLS: u64 = 0x4d33_4c43_0000_0003;
+                    for (tag, width) in [(ROWS, 64), (CELLS, 88)] {
+                        let Some((index, payload)) = input.iter().enumerate().find_map(|(j, p)| {
+                            mhd_io::unseal(p, tag)
+                                .ok()
+                                .filter(|b| b.len() >= 64 + width)
+                                .map(|b| (j, b))
+                        }) else {
+                            continue;
+                        };
+                        let mut body = payload.to_vec();
+                        match fault {
+                            Fault::RateOrder => body[64] ^= 1,
+                            Fault::RateTick => body[8] ^= 1,
+                            // One changed mantissa bit in an otherwise valid block.
+                            Fault::RateValue => body[if tag == CELLS { 96 } else { 72 }] ^= 1,
+                            Fault::RateMissing => {
+                                body.drain(64..64 + width);
+                            }
+                            Fault::CellLateField if tag == CELLS => {
+                                self.fault.set(Fault::CellField);
                                 return Ok(input);
                             }
-                            let mut body = payload.to_vec();
-                            match fault {
-                                Fault::CloseFinite => {
-                                    // Keep the rank, generation, indices and seal valid.
-                                    let last = body.len() - 8;
-                                    body[last] ^= 1;
-                                    input[i] = mhd_io::seal(BLOCK, &body);
-                                }
-                                Fault::CloseChecksum => *input[i].last_mut().unwrap() ^= 1,
-                                Fault::CloseMissing => input[i].clear(),
-                                Fault::CloseOwner | Fault::CloseGeneration => {
-                                    // Producer ordinal followed by a length-prefixed generation.
-                                    body[if fault == Fault::CloseOwner { 0 } else { 16 }] ^= 1;
-                                    input[i] = mhd_io::seal(BLOCK, &body);
-                                }
-                                _ => unreachable!(),
-                            }
-                            self.fault.set(Fault::None);
+                            Fault::CellField if tag == CELLS => body[72] ^= 1,
+                            Fault::CellLateField | Fault::CellField => continue,
+                            _ => unreachable!(),
                         }
+                        input[index] = mhd_io::seal(tag, &body);
+                        self.fault.set(Fault::None);
+                        break;
                     }
-                    _ => (),
                 }
+                fault @ (Fault::CloseFinite
+                | Fault::CloseChecksum
+                | Fault::CloseMissing
+                | Fault::CloseLateMissing
+                | Fault::CloseOwner
+                | Fault::CloseGeneration) => {
+                    const BLOCK: u64 = 0x4d33_4c43_0000_0001;
+                    if let Ok(payload) = mhd_io::unseal(&input[i], BLOCK) {
+                        // The 537-face fixture must reach another exchange
+                        // after the writer has hashed the first 512 rows.
+                        if fault == Fault::CloseLateMissing {
+                            self.fault.set(Fault::CloseMissing);
+                            return Ok(input);
+                        }
+                        let mut body = payload.to_vec();
+                        match fault {
+                            Fault::CloseFinite => {
+                                // Keep the rank, generation, indices and seal valid.
+                                let last = body.len() - 8;
+                                body[last] ^= 1;
+                                input[i] = mhd_io::seal(BLOCK, &body);
+                            }
+                            Fault::CloseChecksum => *input[i].last_mut().unwrap() ^= 1,
+                            Fault::CloseMissing => input[i].clear(),
+                            Fault::CloseOwner | Fault::CloseGeneration => {
+                                // Producer ordinal followed by a length-prefixed generation.
+                                body[if fault == Fault::CloseOwner { 0 } else { 16 }] ^= 1;
+                                input[i] = mhd_io::seal(BLOCK, &body);
+                            }
+                            _ => unreachable!(),
+                        }
+                        self.fault.set(Fault::None);
+                    }
+                }
+                _ => (),
             }
         }
         Ok(input)
@@ -483,16 +480,14 @@ impl Layout for Check<'_> {
                 (fault, stage),
                 (Fault::MotionFinite, "motion-cells") | (Fault::RawFinite, "closing-raw")
             )
-        {
-            if let Some(index) = plan
+            && let Some(index) = plan
                 .wanted
                 .iter()
                 .position(|&i| plan.owners[i] != self.rank())
-            {
-                let halo = self.real.repeat_peer_halo(stage, plan)?;
-                self.fault.set(Fault::None);
-                return Ok(Box::new(ChangedPeerValue(halo, index)));
-            }
+        {
+            let halo = self.real.repeat_peer_halo(stage, plan)?;
+            self.fault.set(Fault::None);
+            return Ok(Box::new(ChangedPeerValue(halo, index)));
         }
         let halo = self.real.repeat_peer_halo(stage, plan)?;
         if self.rank() == 0

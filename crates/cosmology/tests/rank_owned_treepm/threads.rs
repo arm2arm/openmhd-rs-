@@ -61,8 +61,10 @@ impl ThreadLayout<'_> {
         self.gather(local.iter().flat_map(|w| w.to_le_bytes()).collect())
             .into_iter()
             .map(|row| {
-                row.chunks_exact(8)
-                    .map(|w| u64::from_le_bytes(w.try_into().unwrap()))
+                row.as_chunks()
+                    .0
+                    .iter()
+                    .map(|w| u64::from_le_bytes(*w))
                     .collect()
             })
             .collect()

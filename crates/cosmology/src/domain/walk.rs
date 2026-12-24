@@ -145,13 +145,12 @@ impl<'a> Walk<'a> {
     fn inside(&mut self, k: usize) {
         let tree = self.tree;
         let node = &tree.nodes[k];
-        if let Weights::Clocks(w) = self.weights {
-            if w[usize::from(node.low)..=usize::from(node.high)]
+        if let Weights::Clocks(w) = self.weights
+            && w[usize::from(node.low)..=usize::from(node.high)]
                 .iter()
                 .all(|&x| x == 0.)
-            {
-                return;
-            }
+        {
+            return;
         }
         if node.children.is_empty() {
             self.leaves(node, node, tree, true, true);
@@ -195,10 +194,10 @@ impl<'a> Walk<'a> {
         }
         let (target_leaf, source_leaf) = (self.leaf(target), self.leaf(source));
         if target_leaf && source_leaf {
-            if let At::Cell(c, _) = source {
-                if let Some(tree) = &self.f.trees[c] {
-                    self.leaves(t, s, tree, left, false);
-                }
+            if let At::Cell(c, _) = source
+                && let Some(tree) = &self.f.trees[c]
+            {
+                self.leaves(t, s, tree, left, false);
             }
             return;
         }

@@ -52,7 +52,9 @@ impl Execution for Distributed<'_> {
             local[1] = energy.pairs();
             local[2] = energy.diagonal;
             for ((row, acc), phi) in local[3..]
-                .chunks_exact_mut(4)
+                .as_chunks_mut::<4>()
+                .0
+                .iter_mut()
                 .zip(long)
                 .zip(energy.potential)
             {
@@ -71,7 +73,9 @@ impl Execution for Distributed<'_> {
             return Err("nonfinite joint force reduction".into());
         }
         let (force, potential) = sum[3..]
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .map(|p| ([p[0], p[1], p[2]], p[3]))
             .unzip();
         Ok(Field {

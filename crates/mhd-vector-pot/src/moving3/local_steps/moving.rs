@@ -317,15 +317,15 @@ impl MovingSteps3 {
                 }
             }
         };
-        if let Some(state) = placement.as_deref() {
-            if trial.map.is_none() {
-                trial.distribute(
-                    state,
-                    ranks.ok_or("missing distributed layout")?,
-                    self.parent.incident_owners(),
-                    work,
-                )?;
-            }
+        if let Some(state) = placement.as_deref()
+            && trial.map.is_none()
+        {
+            trial.distribute(
+                state,
+                ranks.ok_or("missing distributed layout")?,
+                self.parent.incident_owners(),
+                work,
+            )?;
         }
         work.finish(opening, |p, t| p.opening = t);
         let (mut event, closed) = trial.h.advance_on(

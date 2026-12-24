@@ -364,7 +364,7 @@ impl CellMap {
             let c = cells[s];
             let posted: Conservative =
                 std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
-            if tick % (h.clock.ticks() >> h.schedule.bins[i]) == 0 && posted != c.conserved {
+            if tick.is_multiple_of(h.clock.ticks() >> h.schedule.bins[i]) && posted != c.conserved {
                 return Err("due moving owner still has an open face".into());
             }
             let mut w = Encoder::new();
