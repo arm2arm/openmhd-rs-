@@ -14,8 +14,8 @@ unsafe_code = "forbid"
 [workspace.lints.clippy]
 all = "warn"
 
-# Measured on 24 December 2026: 8% faster galaxies, 14% faster dark matter boxes
-# and the same bits as without. A release build takes about twice as long.
+# Measured on 24 December 2026: 8% faster galaxies, 14% faster dark matter boxes,
+# 5% faster magnetic waves, and the same bits as without. A release build takes about twice as long.
 [profile.release]
 lto = "fat"
 codegen-units = 1

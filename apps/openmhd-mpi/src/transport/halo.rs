@@ -348,12 +348,12 @@ impl MpiLayout<'_> {
         for (&i, words) in recv
             .iter()
             .flatten()
-            .zip(buffer[..incoming.total].chunks_exact(N))
+            .zip(buffer[..incoming.total].as_chunks::<N>().0)
         {
             if self.sparse
                 || matches!(plan.recipients, Recipients::Global(p) if p.owners()[i] != rank && p.wanted(i,rank))
             {
-                result.insert(i, words.try_into().expect("fixed width"));
+                result.insert(i, *words);
             }
         }
         if self.sparse {
@@ -401,7 +401,7 @@ impl Pass {
     fn pack<const N: usize>(&self, source: &[[f64; N]], valid: bool) -> Vec<f64> {
         let mut packed = vec![0.; self.outgoing.total.max(1)];
         if valid {
-            for (&i, slot) in self.send.iter().zip(packed.chunks_exact_mut(N)) {
+            for (&i, slot) in self.send.iter().zip(packed.as_chunks_mut::<N>().0) {
                 slot.copy_from_slice(&source[i]);
             }
         }
