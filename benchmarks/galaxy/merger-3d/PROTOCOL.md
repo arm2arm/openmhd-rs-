@@ -137,4 +137,22 @@ column `owed`. From the same state the unexplained energy falls from 33 units pe
 step to 5 in the first 60 steps and to 8 on average over 470 steps.
 The owed work levels off near 1,800 units, 0.12% of the total energy.
 
-The runs of `9bbef402` count as trials.
+The runs of `9bbef402` and `1bba927e` count as trials.
+
+## Amendment 4, 24 December 2026: star-forming gas that had stalled
+
+No limit changed. In the trials star formation fell from 6 to 0.7 solar masses per
+year within 0.2 Gyr. That was an error of the program, not a result. At 0.25 Gyr gas
+of 1 to 16 times the threshold density held 1% to 4% of its mass in clouds and
+gas of 16 to 32 times the threshold 8%. The equilibrium of the model is 84% to 91%.
+Its thermal energy was 2 to 50 times too low.
+
+Flows between cells had left a trace of clouds in gas of 10⁴ K. Such gas cannot
+condense, because that needs 10⁵ K, and too few clouds are left for supernovae to
+heat it. The same gas without clouds enters the two-phase state at once. The clouds
+of stalled gas are therefore mixed into the rest, so that it enters again. This
+conserves mass and energy. The column `mixed` counts these cells too.
+
+From the state at 0.25 Gyr the gas then reaches the equilibrium of the model within
+40 Myr, stars form at 4.7 solar masses per year, and the unexplained energy falls
+to 190 units in 40 Myr, from about 4,000 in 50 Myr with revision `9bbef402`.

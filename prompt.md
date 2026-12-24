@@ -3521,3 +3521,11 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **14:05:00 · Claude Code (user, in this session, approximate UTC)**
 
 > publish movies and plots for sfr in my blog
+
+**14:21:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the corrected galaxy runs
+
+**14:25:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u retry or fix this: One connection to the cluster timed out,

@@ -496,3 +496,31 @@ fn cooling_gas_forms_clouds_and_settles_at_the_equilibrium() {
     let rate = closure.star_formation_rate(now.density(), now.cold / now.gas);
     assert!(rate > 0.0);
 }
+
+#[test]
+fn dense_gas_with_a_trace_of_clouds_enters_the_two_phase_state_again() {
+    let cooling = primordial();
+    let model = Interstellar {
+        closure: closure(),
+        cooling: &cooling,
+    };
+    let stalled = |hydrogen, cold, hot| model.stalled(&cell(hydrogen, cold, hot)).unwrap();
+    assert!(stalled(1e-2, 0.01, 2e4));
+    // Without clouds, below the threshold, or with hot gas that can condense.
+    assert!(!stalled(1e-2, 0.0, 2e4));
+    assert!(!stalled(5e-4, 0.01, 2e4));
+    assert!(!stalled(1e-2, 0.5, 5e5));
+
+    let trapped = cell(1e-2, 0.01, 2e4);
+    let mixed = Cell {
+        cold: 0.0,
+        ..trapped
+    };
+    let duration = 1e14;
+    let clouds = |cell: &Cell| {
+        let end = model.advance(cell, 0.0, duration).unwrap().cell;
+        end.cold / end.gas
+    };
+    assert!(clouds(&trapped) < 0.02);
+    assert!(clouds(&mixed) > 0.5);
+}

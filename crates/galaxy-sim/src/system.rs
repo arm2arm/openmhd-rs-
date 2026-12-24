@@ -162,8 +162,8 @@ pub struct Ledger {
     pub expected: f64,
     /// Mass of star particles drawn.
     pub drawn: f64,
-    /// Cell steps in which clouds were mixed into the hot gas, because
-    /// mixing between cells had left no valid two-phase state.
+    /// Cell steps in which clouds were mixed into the hot gas, because mixing
+    /// between cells had left no valid two-phase state, or one that stalls.
     pub mixed: u64,
     /// Cell steps without cooling, because the model refused the state.
     pub refused: u64,
@@ -408,7 +408,9 @@ impl System {
                 };
                 let cloud = stars.closure.parameters().cloud_energy();
                 let mixed = cell.cold > 0.0
-                    && (cell.hot() <= 0.0 || cell.hot_energy(cloud) <= 1.001 * cloud);
+                    && (cell.hot() <= 0.0
+                        || cell.hot_energy(cloud) <= 1.001 * cloud
+                        || model.stalled(&cell).unwrap_or(false));
                 if mixed {
                     cell.cold = 0.0;
                 }
