@@ -65,6 +65,11 @@ EVENTS = [
     dict(t="2026-12-23T19:15:14+01:00", kind="event", level=3, label="Gas cells split and merge under self-gravity"),
     dict(t="2026-12-24T10:38:29+01:00", kind="event", level=4, label="Scaling measured on 1–8 nodes"),
     dict(t="2026-12-24T11:33:50+01:00", kind="event", level=5, label="Star formation and feedback in one gas cell"),
+    dict(t="2026-12-24T14:18:40+01:00", kind="event", level=0, label="Orbital instability grows at the right rate"),
+    dict(t="2026-12-24T21:27:49+01:00", kind="event", level=1, label="3D galaxy forms stars for 1 Gyr"),
+    dict(t="2026-12-24T22:02:07+01:00", kind="event", level=6, label="Magnetic collapse passes at 32³"),
+    dict(t="2026-12-24T23:39:00+01:00", kind="event", level=7, label="3D box with 64³ gas cells reaches today"),
+    dict(t="2026-12-25T00:25:28+01:00", kind="event", level=8, label="128³ dark matter box reaches today"),
 ]
 
 
