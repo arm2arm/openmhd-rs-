@@ -518,8 +518,7 @@ impl System {
             kept.push(sites[cell]);
         }
         kept.extend(added.iter().map(|(_, site)| *site));
-        let next =
-            crate::voronoi::Mesh::new(&kept, self.gas.domain, &[]).map_err(GasError::Mesh)?;
+        let next = crate::voronoi::Mesh::new(&kept, self.gas.domain).map_err(GasError::Mesh)?;
 
         let mut cells: Vec<Conserved> = (0..count)
             .filter(|&cell| !gone[cell])

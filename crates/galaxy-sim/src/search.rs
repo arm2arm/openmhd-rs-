@@ -1,6 +1,6 @@
-//! Search for the sites inside a sphere: a balanced tree over sorted sites.
+//! A balanced tree over sites, to find them from near to far.
 
-use crate::vector::{Vec3, dot, sub};
+use crate::vector::{Vec3, sub};
 
 const LEAF: usize = 8;
 
@@ -53,38 +53,37 @@ impl Search {
         }
     }
 
-    /// Calls `found(index, squared distance)` for sites with `inner < d^2 <= outer`.
-    pub fn shell(&self, center: Vec3, inner: f64, outer: f64, mut found: impl FnMut(u32, f64)) {
-        let mut stack = [0_u32; 128];
-        let mut depth = 1;
-        while depth > 0 {
-            depth -= 1;
-            let node = &self.nodes[stack[depth] as usize];
-            let (mut near, mut far) = (0.0, 0.0);
-            #[allow(clippy::needless_range_loop)]
-            for k in 0..3 {
-                let (a, b) = (node.low[k] - center[k], center[k] - node.high[k]);
-                near += a.max(b).max(0.0).powi(2);
-                far += a.abs().max(b.abs()).powi(2);
-            }
-            if near > outer || far <= inner {
-                continue;
-            }
-            if node.children != 0 {
-                stack[depth] = node.children;
-                stack[depth + 1] = node.children + 1;
-                depth += 2;
-                continue;
-            }
-            for slot in node.range.0 as usize..node.range.1 as usize {
-                let offset = sub(self.points[slot], center);
-                let distance = dot(offset, offset);
-                if distance > inner && distance <= outer {
-                    found(self.order[slot], distance);
-                }
-            }
-        }
+    /// Bounds of a node. The root is node 0.
+    pub fn bounds(&self, node: u32) -> (Vec3, Vec3) {
+        let node = &self.nodes[node as usize];
+        (node.low, node.high)
     }
+
+    /// The two parts of a node, or its points.
+    pub fn parts(&self, node: u32) -> Parts<'_> {
+        let node = &self.nodes[node as usize];
+        if node.children != 0 {
+            return Parts::Nodes([node.children, node.children + 1]);
+        }
+        let range = node.range.0 as usize..node.range.1 as usize;
+        Parts::Points(&self.order[range.clone()], &self.points[range])
+    }
+}
+
+/// See [`Search::parts`].
+pub enum Parts<'a> {
+    Nodes([u32; 2]),
+    /// Indices and positions.
+    Points(&'a [u32], &'a [Vec3]),
+}
+
+/// Squared distance of a point from a box.
+pub fn apart(x: Vec3, low: Vec3, high: Vec3) -> f64 {
+    let mut sum = 0.0;
+    for ((x, low), high) in x.iter().zip(low).zip(high) {
+        sum += (low - x).max(x - high).max(0.0).powi(2);
+    }
+    sum
 }
 
 fn bounds(points: &[Vec3], members: &[u32], first: usize) -> Node {

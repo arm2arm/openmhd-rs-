@@ -43,7 +43,7 @@ fn a_lattice_gives_cubes() {
         let sites: Vec<Vec3> = (0..n * n * n)
             .map(|i| [i % n, i / n % n, i / (n * n)].map(|k| (k as f64 + 0.5) / n as f64))
             .collect();
-        let mesh = Mesh::new(&sites, Domain::cube(1.0, periodic), &[]).unwrap();
+        let mesh = Mesh::new(&sites, Domain::cube(1.0, periodic)).unwrap();
         let area: f64 = mesh.faces.iter().map(|face| face.area).sum();
         let sides = if periodic { 3 * n } else { 3 * (n + 1) } as f64;
         assert!((area - sides).abs() < 1e-12, "{area}");
@@ -58,7 +58,7 @@ fn a_lattice_gives_cubes() {
 fn cells_fill_the_box_and_close() {
     for periodic in [true, false] {
         let sites = galaxy(4000);
-        let mesh = Mesh::new(&sites, Domain::cube(1.0, periodic), &[]).unwrap();
+        let mesh = Mesh::new(&sites, Domain::cube(1.0, periodic)).unwrap();
         let volume: f64 = mesh.shapes.iter().map(|shape| shape.volume).sum();
         assert!((volume - 1.0).abs() < 1e-12, "{volume}");
         for cell in 0..mesh.len() {
@@ -89,7 +89,7 @@ fn cells_fill_the_box_and_close() {
 #[test]
 fn every_point_belongs_to_the_cell_of_its_nearest_site() {
     let sites = galaxy(1000);
-    let mesh = Mesh::new(&sites, Domain::cube(1.0, false), &[]).unwrap();
+    let mesh = Mesh::new(&sites, Domain::cube(1.0, false)).unwrap();
     // The centre of a face is equally far from both sites and from no site nearer.
     for face in &mesh.faces {
         let point = add(sites[face.left as usize], face.from_left);
@@ -129,23 +129,9 @@ fn every_point_belongs_to_the_cell_of_its_nearest_site() {
 }
 
 #[test]
-fn the_guess_of_the_radius_changes_nothing() {
-    let sites = galaxy(1000);
-    let domain = Domain::cube(1.0, true);
-    let first = Mesh::new(&sites, domain, &[]).unwrap();
-    for radii in [first.radii(), vec![1e-3; 1000], vec![0.5; 1000]] {
-        let again = Mesh::new(&sites, domain, &radii).unwrap();
-        for (a, b) in first.shapes.iter().zip(&again.shapes) {
-            assert_eq!(a.volume, b.volume);
-        }
-        assert_eq!(first.faces.len(), again.faces.len());
-    }
-}
-
-#[test]
 fn unusable_sites_are_refused() {
     let domain = Domain::cube(1.0, false);
-    let error = |sites: &[Vec3]| Mesh::new(sites, domain, &[]).err();
+    let error = |sites: &[Vec3]| Mesh::new(sites, domain).err();
     assert_eq!(
         error(&[[0.5; 3], [1.5, 0.5, 0.5]]),
         Some(MeshError::Outside(1))
@@ -168,7 +154,7 @@ fn lattices_with_rounding_errors_give_cells() {
                 })
                 .collect();
             for periodic in [true, false] {
-                let mesh = Mesh::new(&sites, Domain::cube(10.0, periodic), &[]).unwrap();
+                let mesh = Mesh::new(&sites, Domain::cube(10.0, periodic)).unwrap();
                 let volume: f64 = mesh.shapes.iter().map(|shape| shape.volume).sum();
                 assert!((volume / 1000.0 - 1.0).abs() < 1e-10, "{volume}");
             }

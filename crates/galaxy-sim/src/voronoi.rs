@@ -8,10 +8,11 @@
 //! much smaller than the cell can appear or vanish by rounding.
 
 use crate::{
-    search::Search,
+    search::{Parts, Search, apart},
     vector::{Vec3, add, cross, dot, norm, scale, shift, sub},
 };
 use rayon::prelude::*;
+use std::{cmp::Reverse, collections::BinaryHeap};
 
 /// Marks a face at the wall of the box.
 pub const WALL: u32 = u32::MAX;
@@ -282,14 +283,17 @@ struct Built {
     faces: Vec<Face>,
 }
 
+/// Something to look at next: squared distance as bits, whether it is a site, its
+/// index, and the periodic image.
+type Candidate = Reverse<(u64, bool, u32, u8)>;
+
 fn build_cell(
     site: usize,
     sites: &[Vec3],
     domain: Domain,
     search: &Search,
-    radius: f64,
     body: &mut Polyhedron,
-    near: &mut Vec<(f64, u32, Vec3)>,
+    queue: &mut BinaryHeap<Candidate>,
 ) -> Result<Built, MeshError> {
     let center = sites[site];
     let width = domain.width;
@@ -298,58 +302,68 @@ fn build_cell(
     } else {
         body.cuboid(scale(-1.0, center), sub(width, center));
     }
-    let mut inner = -1.0;
-    let mut outer = radius * radius;
-    loop {
-        near.clear();
-        let reach = outer.sqrt();
-        let images = |k: usize| {
-            let images = domain.periodic;
-            [0.0, -width[k], width[k]].into_iter().filter(move |image| {
-                *image == 0.0
-                    || (images
-                        && center[k] - image + reach >= 0.0
-                        && center[k] - image - reach <= width[k])
-            })
-        };
-        for x in images(0) {
-            for y in images(1) {
-                for z in images(2) {
-                    let image = [x, y, z];
-                    let shifted = sub(center, image);
-                    search.shell(shifted, inner, outer, |other, distance| {
-                        if other as usize != site || image != [0.0; 3] {
-                            near.push((distance, other, image));
-                        }
-                    });
-                }
-            }
+    // The place from which image 0 to 26 of the sites is seen. Image 13 is the box.
+    let seen_from = |image: u8| {
+        let steps = [image % 3, image / 3 % 3, image / 9];
+        let moved: Vec3 = std::array::from_fn(|k| (f64::from(steps[k]) - 1.0) * width[k]);
+        (sub(center, moved), moved)
+    };
+    const HOME: u8 = 13;
+    queue.clear();
+    for image in 0..27 {
+        if image == HOME || domain.periodic {
+            let (low, high) = search.bounds(0);
+            let distance = apart(seen_from(image).0, low, high);
+            queue.push(Reverse((distance.to_bits(), false, 0, image)));
         }
-        near.sort_unstable_by(|a, b| {
-            a.0.total_cmp(&b.0)
-                .then(a.1.cmp(&b.1))
-                .then_with(|| a.2.partial_cmp(&b.2).unwrap_or(std::cmp::Ordering::Equal))
-        });
-        let mut reach = body.reach();
-        for &(distance, other, image) in near.iter() {
-            if distance > 4.0 * reach {
-                break;
-            }
-            let offset = sub(add(sites[other as usize], image), center);
+    }
+    // Sites farther than twice the farthest corner cannot cut the cell.
+    let mut limit = 4.0 * body.reach();
+    while let Some(Reverse((distance, is_site, index, image))) = queue.pop() {
+        if f64::from_bits(distance) > limit {
+            break;
+        }
+        let (from, moved) = seen_from(image);
+        if is_site {
+            let offset = sub(add(sites[index as usize], moved), center);
             let squared = dot(offset, offset);
             if squared == 0.0 {
                 return Err(MeshError::Coincident(site));
             }
-            if !body.cut(other, offset, squared) {
+            if !body.cut(index, offset, squared) {
                 return Err(MeshError::Cut(site));
             }
-            reach = body.reach();
+            limit = 4.0 * body.reach();
+            continue;
         }
-        if outer >= 4.0 * reach {
-            break;
+        // A site cuts the cell only if it is nearer to one of its corners than the
+        // site of the cell is.
+        let (low, high) = search.bounds(index);
+        let (low, high) = (sub(low, from), sub(high, from));
+        let useful = |x: &Vec3| apart(*x, low, high) < dot(*x, *x) * (1.0 + 1e-12);
+        if !body.vertices.iter().any(useful) {
+            continue;
         }
-        inner = outer;
-        outer = (4.0 * reach * (1.0 + 1e-12)).min(outer * 2.5);
+        match search.parts(index) {
+            Parts::Nodes(nodes) => {
+                for node in nodes {
+                    let (low, high) = search.bounds(node);
+                    let distance = apart(from, low, high);
+                    if distance <= limit {
+                        queue.push(Reverse((distance.to_bits(), false, node, image)));
+                    }
+                }
+            }
+            Parts::Points(indices, points) => {
+                for (&other, point) in indices.iter().zip(points) {
+                    let offset = sub(*point, from);
+                    let distance = dot(offset, offset);
+                    if distance <= limit && (other as usize != site || image != HOME) {
+                        queue.push(Reverse((distance.to_bits(), true, other, image)));
+                    }
+                }
+            }
+        }
     }
     Ok(measure(site, body))
 }
@@ -409,25 +423,17 @@ fn measure(site: usize, body: &Polyhedron) -> Built {
 
 impl Mesh {
     /// Builds the cells of all sites.
-    ///
-    /// `radii` guesses how far the neighbours of each cell are. A bad guess
-    /// costs time only. An empty slice uses the mean distance of the sites.
-    pub fn new(sites: &[Vec3], domain: Domain, radii: &[f64]) -> Result<Self, MeshError> {
+    pub fn new(sites: &[Vec3], domain: Domain) -> Result<Self, MeshError> {
         if let Some(site) = sites.iter().position(|x| !domain.contains(*x)) {
             return Err(MeshError::Outside(site));
         }
         let search = Search::new(sites);
-        let mean = 1.5 * (domain.volume() / sites.len() as f64).cbrt();
-        let most = 2.0 * norm(domain.width);
         let built: Vec<Result<Built, MeshError>> = (0..sites.len())
             .into_par_iter()
             .with_min_len(32)
             .map_init(
-                || (Polyhedron::default(), Vec::new()),
-                |(body, near), site| {
-                    let radius = radii.get(site).copied().unwrap_or(mean).min(most);
-                    build_cell(site, sites, domain, &search, radius, body, near)
-                },
+                || (Polyhedron::default(), BinaryHeap::new()),
+                |(body, queue), site| build_cell(site, sites, domain, &search, body, queue),
             )
             .collect();
         let mut shapes = Vec::with_capacity(sites.len());
@@ -476,10 +482,5 @@ impl Mesh {
 
     pub fn is_empty(&self) -> bool {
         self.shapes.is_empty()
-    }
-
-    /// Good guesses for [`Self::new`] after a small motion of the sites.
-    pub fn radii(&self) -> Vec<f64> {
-        self.shapes.iter().map(|shape| 2.05 * shape.reach).collect()
     }
 }

@@ -146,7 +146,7 @@ impl Gas {
         sites: Vec<Vec3>,
         state: impl Fn(Vec3) -> Primitive + Sync,
     ) -> Result<Self, GasError> {
-        let mesh = Mesh::new(&sites, domain, &[])?;
+        let mesh = Mesh::new(&sites, domain)?;
         let cells = (0..sites.len())
             .into_par_iter()
             .map(|cell| {
@@ -175,7 +175,7 @@ impl Gas {
         sites: Vec<Vec3>,
         cells: Vec<Conserved>,
     ) -> Result<Self, GasError> {
-        let mesh = Mesh::new(&sites, domain, &[])?;
+        let mesh = Mesh::new(&sites, domain)?;
         Ok(Self {
             domain,
             gamma,
@@ -233,7 +233,7 @@ impl Gas {
 
     /// Builds the mesh again after sites were added, removed or moved.
     pub fn remesh(&mut self) -> Result<(), GasError> {
-        self.mesh = Mesh::new(&self.sites, self.domain, &[])?;
+        self.mesh = Mesh::new(&self.sites, self.domain)?;
         Ok(())
     }
 
@@ -425,7 +425,7 @@ impl Gas {
             }
         }
         let mesh = if self.motion == Motion::Flow {
-            Some(Mesh::new(&sites, self.domain, &self.mesh.radii())?)
+            Some(Mesh::new(&sites, self.domain)?)
         } else {
             None
         };
