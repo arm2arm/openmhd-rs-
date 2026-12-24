@@ -19,7 +19,7 @@ The older `treepm-mpi` and `cosmology-box-mpi` programs are unchanged.
 | B. Same bits on 1–8 ranks and 1–4 workers | passed on in-process ranks |
 | C. Same block and shared trajectory as the serial solver | passed on in-process ranks |
 | D. Real MPI at 64³ and 128³ | passed on two clusters: every layout gives the same file |
-| E. 256³ step | same file on four layouts; an average rank still waits 10 s of a 108 s step on two nodes |
+| E. 256³ and 512³ steps | same file on every layout tried; an average rank still waits 100 s of a 697 s step at 512³ on four nodes |
 
 "Same file" holds within one cluster. Between the two machine types the
 positions agree exactly. About 1.1% of the momenta differ, by at most
@@ -116,10 +116,13 @@ each. `Wait` is the time an average rank waits in one step.
 | 128³ | 1 | 15.8 s | 14.7 s | 1.08× | 2.0 s | 0.7 s | 196 MiB | 193 MiB | same |
 | 256³ | 1 | 226.5 s | 195.6 s | 1.16× | 44.7 s | 15.4 s | 924 MiB | 869 MiB | same |
 | 256³ | 2 | 134.8 s | 108.0 s | 1.25× | 36.9 s | 10.4 s | 675 MiB | 670 MiB | same |
+| 256³ | 4 | 76.9 s | 63.0 s | 1.22× | 25.2 s | 11.7 s | 512 MiB | 466 MiB | same |
+| 512³ | 4 | 915.1 s | 696.8 s | 1.31× | 324.3 s | 99.6 s | 2442 MiB | 2269 MiB | same |
 
 Forces do not depend on the boundaries, so the final files are identical. The
 price is traffic: at the last change of boundaries in a 256³ step, about 65% of
-the particles go to another rank on one node and 79% on two. The step times
+the particles go to another rank on one node, 79% on two and about 90% on
+four. The step times
 include this. Each layout ran once. The rows are in `substeps/`.
 
 ### Smaller cells
