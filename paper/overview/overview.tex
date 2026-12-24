@@ -12,7 +12,7 @@
 \graphicspath{{../final/figures/}}
 \begin{document}
 {\LARGE\bfseries OpenMHD-RS in two pages}\\[2pt]
-A.~Khalatyan, Leibniz Institute for Astrophysics Potsdam (AIP) \hfill 24 December 2026
+A.~Khalatyan, Leibniz Institute for Astrophysics Potsdam (AIP) \hfill 25 December 2026
 
 OpenMHD-RS is an open simulation code for magnetized gas, dark matter and galaxies on a moving
 Voronoi mesh. It is written in Rust and runs in parallel on clusters. Its magnetic solver is an independent
@@ -39,7 +39,7 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
     merge and keep their own time steps \\
   Orbital instability (MRI) & Linear growth rate within 0.1\% of theory at $32^3$ \\
   Dark matter & Up to $512^3$ particles in timing runs, 5.4 times faster on 8 nodes than on 1 ($256^3$), same result bit for bit \\
-  Structure formation & $128^3$ dark matter particles in a 50~Mpc/$h$ box, past redshift 1 and still running. Growth
+  Structure formation & $128^3$ dark matter particles in a 50~Mpc/$h$ box, run to today. Growth
     within 1.5\% of linear theory to redshift 7. Boxes with $32^3$ and $64^3$ gas cells on
     a moving mesh and as many dark matter particles reached today within all registered limits \\
   Star-forming galaxy & One disc galaxy for 1~Gyr within all registered limits, at two resolutions. Star formation falls from
@@ -71,8 +71,8 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
 \end{center}
 
 \begin{center}
-  \includegraphics[width=\linewidth]{v6_dark_matter.png}\\[-1pt]
-  {\small\textbf{Dark matter with $128^3$ particles}, a slab of $50\times50\times12.5$~Mpc/$h$. The run goes on to today.}
+  \includegraphics[width=\linewidth]{v10_dark_matter.png}\\[-1pt]
+  {\small\textbf{Dark matter with $128^3$ particles}, a slab of $50\times50\times12.5$~Mpc/$h$. The run reached today and passed all registered limits.}
 \end{center}
 
 \head{Next steps}

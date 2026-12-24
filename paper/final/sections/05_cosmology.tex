@@ -10,37 +10,62 @@ dimensions, and an earlier planar run whose mesh also refines. The three-dimensi
 A periodic box of $50\,\mathrm{Mpc}/h$ holds 2\,097\,152 dark matter particles of $5.1\times10^9\,M_\odot/h$ in a flat
 universe with $\Omega_m=0.308$. It starts at $z=63$ and uses the rank-owned TreePM solver of \S\ref{sec:treepm} on 48 cores,
 with a $256^3$ force mesh and a softening length of $7.8\,\mathrm{kpc}/h$. Steps are at most $0.005$ in $\ln a$ and are halved
-up to eight times where needed. The run goes to the present day and had passed $z=1$ on 24 December 2026.
-Figures~\ref{fig:dm-maps} and~\ref{fig:dm-power} show the results so far.
+up to eight times where needed. The run reached the present day on 25 December 2026, after 840 steps and $10.2$ hours.
+Figures~\ref{fig:dm-maps} and~\ref{fig:dm-power} show the results.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/v6_dark_matter.png}
+  \includegraphics[width=\linewidth]{figures/v10_dark_matter.png}
   \caption{Dark matter in a slab of $50\times50\times12.5\,\mathrm{Mpc}/h$ of the $128^3$ box. All panels share one
-  logarithmic colour scale, from $0.1$ to 100 times the mean density. No smoothing beyond the grid was applied.}
+  logarithmic colour scale, from $0.1$ to 100 times the mean density. No smoothing beyond the grid was applied. The fine
+  pattern at $z=7$ and in the voids is the initial particle lattice.}
   \label{fig:dm-maps}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/v6_dark_matter_power.pdf}
+  \includegraphics[width=\linewidth]{figures/v10_dark_matter_curves.pdf}
   \caption{Left: power spectrum of the $128^3$ box, up to half the Nyquist wavenumber of the particles. Dotted lines scale the
-  starting spectrum with linear growth. Shot noise is not subtracted. Right: power in the largest waves
-  ($|n|\le2$) relative to linear growth.}
+  starting spectrum with linear growth. Shot noise is not subtracted. Middle: power in the largest waves
+  ($|n|\le2$) relative to linear growth. Right: number of halos at $z=3$, 1 and 0 with counting errors, in the colours of the
+  left panel. Dotted lines are the mass function of \citet{shethtormen1999}.}
   \label{fig:dm-power}
 \end{figure}
 
-The limits were fixed before the snapshots were measured. The interim results are:
+The limits were fixed before the snapshots were measured. The run passes all of them:
 \begin{itemize}
   \item \textbf{Linear growth.} From $z=63$ to $z=7$ the power in the largest waves grows $62.9$ times, $1.5\%$ less than in
-    linear theory. The limit is $3\%$. At $z=1$ it is $13\%$ below linear theory. No limit applies there. Linear
-    theory loses its validity as structures collapse, and the box holds only a few such waves.
-  \item \textbf{Independent solver.} An older solver of this project evolves the same particles on another cluster. At $z=1$ the
-    two power spectra differ by at most $0.054\%$ in any of 32 bins. The limit is $1\%$.
-  \item \textbf{Particles and momentum.} All 50 snapshots hold the same particles and masses. The net
-    momentum changes by $6\times10^{-17}$ of the summed momenta. The limit is $10^{-12}$.
+    linear theory. The limit is $3\%$.
+  \item \textbf{Second solver.} An older solver of this project evolves the same particles on another cluster and has reached
+    $z=0.41$. The two power spectra differ by at most $0.054\%$ in any of 32 bins at $z=1$ and by $0.142\%$ at $z=0.41$. The
+    limit is $1\%$.
+  \item \textbf{Particles and momentum.} All 60 snapshots hold the same particles and masses. The net
+    momentum changes by $1.2\times10^{-16}$ of the summed momenta. The limit is $10^{-12}$. It first applied to the net momentum
+    itself, which the initial particles already exceed. It was changed at $z>50$, before any snapshot was measured.
 \end{itemize}
-The final verdict needs the remaining epochs. The test compares two solvers of the same project. It does not show agreement with
+
+Two results have no limit. The largest waves fall behind linear theory at late times, by $13\%$ at $z=1$ and $25\%$ at $z=0$.
+The older solver has the same power in these waves to $3\times10^{-6}$ at $z=1$. The box holds only 16 of them, and at $z=0$ they are no
+longer small, so coupling to other waves is a plausible reason. No independent code has tested this. We also counted
+halos, by linking particles closer than $0.2$ mean spacings. Table~\ref{tab:dm-halos} compares groups of at least 32 particles with
+the mass function of \citet{shethtormen1999} for the input spectrum (shape parameter $0.21$, $\sigma_8=0.9$).
+
+\begin{table}[t]
+  \centering
+  \caption{Halos with at least 32 particles in the $128^3$ box.}
+  \label{tab:dm-halos}
+  \begin{tabular}{rrrr}
+    \toprule
+    $z$ & Halos & Theory & Largest halo ($M_\odot/h$) \\
+    \midrule
+    3 & 2\,281 & 2\,005 & $1.4\times10^{13}$ \\
+    1 & 3\,092 & 3\,030 & $5.1\times10^{13}$ \\
+    0 & 2\,854 & 2\,733 & $1.8\times10^{14}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The power spectra compare two solvers of the same project. They do not show agreement with
 another code or convergence with resolution, softening or box size. An earlier comparison with GADGET-4 failed
 (\S\ref{sec:gravity-verification}).
 
