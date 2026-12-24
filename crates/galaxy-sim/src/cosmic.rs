@@ -28,6 +28,9 @@ pub const FAINT: f64 = 0.1;
 
 type Field<'a> = DistributedTreePm<'a, LocalLayout>;
 
+/// Growth of the scale factor after which `step` finds the potential energy.
+pub const WEIGHED: f64 = 1.05;
+
 /// How accurately gravity and time steps are computed.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Accuracy {
@@ -319,7 +322,7 @@ impl Universe {
             .par_iter_mut()
             .for_each(|p| p.position = domain.wrap(shift(p.position, drift, p.velocity)));
         self.a = next;
-        self.attract(next >= 1.02 * self.weighed || next == end)?;
+        self.attract(next >= WEIGHED * self.weighed || next == end)?;
         self.kick(last);
         self.steps += 1;
         Ok(())

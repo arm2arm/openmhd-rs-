@@ -11,7 +11,7 @@
 
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
-    cosmic::{Accuracy, Dark, FAINT, GAMMA, Universe},
+    cosmic::{Accuracy, Dark, FAINT, GAMMA, Universe, WEIGHED},
     gas::{Conserved, Gas, Motion, Primitive, TRACERS},
     vector::{Vec3, add, scale, shift, sub},
     voronoi::Domain,
@@ -297,7 +297,7 @@ fn main() -> Result<()> {
         write(&mut universe)?;
         save(&mut universe, &folder.join("a-0.0156.bin"))?;
     }
-    let mut row = universe.a * 1.02;
+    let mut row = universe.a * WEIGHED;
     let mut saved = Instant::now();
     for epoch in EPOCHS.map(|z| 1.0 / (1.0 + z)) {
         let epoch = epoch.min(end);
@@ -305,7 +305,7 @@ fn main() -> Result<()> {
             universe.step(epoch)?;
             if universe.a >= row || universe.a >= epoch {
                 write(&mut universe)?;
-                row = universe.a * 1.02;
+                row = universe.a * WEIGHED;
             }
             if saved.elapsed().as_secs() > 900 || clock.elapsed().as_secs_f64() > 3600.0 * hours {
                 save(&mut universe, &restart)?;
