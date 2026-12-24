@@ -246,6 +246,15 @@ work("SH03", "paper", "ism", "Springel & Hernquist 2003", "V. Springel, L. Hernq
      "MNRAS 339, 289 (astro-ph/0206393)", A + "astro-ph/0206393",
      [r"astro-ph/0206393", r"Springel (?:&|and) Hernquist", r"Springel[–\-]Hernquist", r"2003MNRAS\.339", r"2003\.06206", r"\bSH03\b"],
      "The two-phase star-formation and feedback model targeted by the G3 ISM stage (specification).")
+work("V13", "paper", "ism", "Vogelsberger et al. 2013", "M. Vogelsberger, S. Genel, D. Sijacki, P. Torrey, V. Springel, L. Hernquist", 2013,
+     "A model for cosmological simulations of galaxy formation physics", "MNRAS 436, 3031 (arXiv:1305.2913)", A + "1305.2913",
+     [r"1305\.2913", r"Vogelsberger et al\.? \(?2013"],
+     "Star formation threshold of 0.13 hydrogen nuclei per cm^3 used as a check of the two-phase model.")
+work("L19", "paper", "grav", "Ludlow et al. 2019", "A. D. Ludlow, J. Schaye, R. Bower", 2019,
+     "Numerical convergence of simulations of galaxy formation: the abundance and internal structure of cold dark matter haloes",
+     "MNRAS 488, 3663 (arXiv:1812.05777)", A + "1812.05777",
+     [r"1812\.05777", r"Ludlow et al"],
+     "Softening, two-body relaxation and time steps in dark matter haloes.")
 work("KWH96", "paper", "ism", "Katz, Weinberg & Hernquist 1996", "N. Katz, D. H. Weinberg, L. Hernquist", 1996,
      "Cosmological simulations with TreeSPH", "ApJS 105, 19 (astro-ph/9509107)", A + "astro-ph/9509107",
      [r"astro-ph/9509107", r"Katz,? Weinberg", r"\bKWH(?:96)?\b", r"1996ApJS\.\.105"],
