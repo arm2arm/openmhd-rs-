@@ -104,4 +104,7 @@ and to a field that varies five times less. The verdict stays failed.
 ## What this does not show
 
 The contacts were located on short windows only. The 64³ waves of C02 are a
-separate gate. The owner decides whether the roadmap item closes.
+separate gate.
+
+The owner closed the roadmap item on 24 December 2026 with this failure on
+record ([closure](closure.json)). No limit changed.

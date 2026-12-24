@@ -79,15 +79,15 @@ part of this discrepancy. Keep this method experimental.
 
 The [69-cell contact
 census](../benchmarks/m2/events/COUPLED.md#independent-p28-census-and-exposure)
-verified 246 components. All five broad M2 gates remain open.
+verified 246 components. Three M2 items remain open.
 
 | Milestone | Checked | Open | What still determines readiness |
 | --- | ---: | ---: | --- |
 | M0 · method | 7/7 | 0 | Preserve the distinction between the equations and project choices. |
 | M1 · serial reference | 9/9 | 0 | Acceptance covers the named periodic fixed and rigid 2.5D variant. |
-| M2 · 3D moving MHD | 34/39 | 5 | Shared-face curl, evolving gauge, one-box advection, full-period waves and repeated nonlinear neighbour changes. |
+| M2 · 3D moving MHD | 36/39 | 3 | Shared-face curl, evolving gauge and full-period waves. One-box advection and repeated nonlinear neighbour changes were closed by the owner with failed limits on record. |
 | M3 · MPI and Rayon | 15/16 | 1 | [Moving owner clipping](../benchmarks/m4/moving-bins/owners/geometry/README.md) and [distributed window opening](../benchmarks/m4/moving-bins/owners/geometry/opening/README.md) matched serial across two nodes. [Local quadratic fits](../benchmarks/m4/moving-bins/owners/scaling/fits/README.md) reduced the 16-rank advance time by 23.4% on the 16³ wave. [Local linear fits](../benchmarks/m4/moving-bins/owners/scaling/linear/README.md) cut that layout's median by 7.0% in a separate comparison. [Local Lloyd prediction](../benchmarks/m4/moving-bins/owners/scaling/compact/LOCAL.md) retained one quarter of the cells per rank on four ranks. [Local supported geometry](../benchmarks/m4/moving-bins/owners/scaling/compact/SUPPORTED.md) reproduced the complete reference on 12 layouts. The [last M3 item](M3_PARALLEL_RESULTS.md#parallel-work-to-complete-m3) covers the next mesh build, synchronized state and repeated inter-node scaling. |
-| M4 · refinement, clocks and gravity | 11/15 | 4 | Sustained adaptive collapse, [gravity clocks under sustained motion](../benchmarks/m4/gravity-clocks/held/README.md), owner migration, work and potential balance, MRI and magnetic collapse. |
+| M4 · refinement, clocks and gravity | 12/15 | 3 | Sustained adaptive collapse, [gravity clocks under sustained motion](../benchmarks/m4/gravity-clocks/held/README.md), owner migration, MRI and magnetic collapse. |
 | M5 · release | 4/6 | 2 | [Two-node scaling and memory](../benchmarks/m4/moving-bins/owners/scaling/README.md) reproduced all 36 MPI trials against serial. [Scheduled geometry tests](M5_GEOMETRY_RELEASE.md) passed twice. Consolidate the full archive and verify release notices at the tag. |
 | M6a · razor-thin discs | 0/10 | 10 | Shearing sheet, gauge boundaries, gravity, cooling, transport and comparisons. |
 | M6b · stratified gas and dust | 0/10 | 10 | Stiff drag, dust transport, vertical gravity and settling tests. |
