@@ -3537,3 +3537,7 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **15:15:00 · Claude Code (user, in this session, approximate UTC)**
 
 > update the blog with corrected movies and sfr plots
+
+**19:44:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the galaxy merger with plots
