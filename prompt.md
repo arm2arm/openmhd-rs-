@@ -3423,3 +3423,7 @@ These answer three questions: merge PRs #371 and #373–#375, close F01 with its
 > yes
 
 This follows three questions: merge PR #381, merge PR #380 once the 512³ comparison shows the same final file and no slowdown, and whether to close or keep open the two M2 items with a failed limit. It approves the two merges. The third was a choice between two options and is asked again.
+
+**01:38:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes, merge #382 once checks pass
