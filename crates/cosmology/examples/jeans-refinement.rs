@@ -86,6 +86,8 @@ const REFERENCE_STEP: f64 = 1e-3;
 /// over the mean cell volume. Split above the first and merge below the second.
 const HEAVY: f64 = 1.2;
 const LIGHT: f64 = 0.6;
+/// Part of the stability limit used by the collapse.
+const PACE: f64 = 0.7;
 /// Rebuilds in one interval.
 const PASSES: usize = 4;
 
@@ -201,6 +203,10 @@ struct Run {
     follow: bool,
     adapt: bool,
     level: u8,
+    /// Choose the gas steps of each interval by the stability limit.
+    paced: bool,
+    /// Gas steps so far.
+    steps: usize,
     cells: usize,
     next: u64,
     gas: PeriodicMhd3,
@@ -225,6 +231,20 @@ struct Run {
     least: [f64; 2],
 }
 
+/// One interval in `2^level` equal steps of all cells.
+fn steps(
+    gas: &PeriodicMhd3,
+    level: u8,
+    clock: DyadicClock3,
+) -> Result<(PeriodicMhd3, Vec<StepReport3>)> {
+    let mut reports = Vec::new();
+    let mut branch = gas.sampled_coarse_branch(level, clock)?;
+    while let Some(step) = branch.advance()? {
+        reports.push(step.report);
+    }
+    Ok((branch.finish()?, reports))
+}
+
 impl Run {
     fn new(
         wave: Wave,
@@ -234,6 +254,7 @@ impl Run {
         mixed: bool,
         level: u8,
     ) -> Result<Self> {
+        let paced = !wave.labels.plane().cold;
         let sites = sites(n);
         let speed = |x: Vec3| -> Vec3 {
             if follow {
@@ -289,6 +310,8 @@ impl Run {
             follow,
             adapt,
             level,
+            paced,
+            steps: 0,
             cells: n.pow(3),
             next: 0,
             gas,
@@ -477,12 +500,28 @@ impl Run {
             self.gas = self.gas.with_midpoint_velocity(clock, law)?.0;
         }
         let faces = keys(&self.gas);
-        let mut reports = Vec::new();
-        let mut branch = self.gas.sampled_coarse_branch(self.level, clock)?;
-        while let Some(step) = branch.advance()? {
-            reports.push(step.report);
+        // The collapse takes the longest steps that are stable now. The limit
+        // can fall during the interval, which then starts again.
+        let mut level = self.level;
+        if self.paced {
+            let longest = PACE * self.gas.timestep_limit();
+            level = (1..level)
+                .find(|&l| step / f64::from(1_u32 << l) <= longest)
+                .unwrap_or(level);
         }
-        self.gas = branch.finish()?;
+        let reports = loop {
+            match steps(&self.gas, level, clock) {
+                Ok((gas, reports)) => {
+                    self.gas = gas;
+                    break reports;
+                }
+                Err(error) if level < self.level && error.to_string().contains("CFL") => {
+                    level += 1;
+                }
+                Err(error) => return Err(error),
+            }
+        };
+        self.steps += reports.len();
         for report in &reports {
             self.check(report)?;
         }
@@ -697,6 +736,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 "CHECK {:.3e} {:.3e} {:.8e} {:.8e}",
                 run.worst[0], run.worst[1], run.least[0], run.least[1]
             );
+            println!("STEPS {}", run.steps);
             println!("STATE {state}");
             println!("END {intervals}");
         }
