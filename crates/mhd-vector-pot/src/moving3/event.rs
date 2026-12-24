@@ -2,8 +2,8 @@
 mod clocks;
 mod refinement;
 use super::{Epoch, PeriodicMhd3, PredictorState3, Result, StepReport3, ledger::HeunFaceLedger3};
-pub use clocks::EventClockStep3;
 pub(super) use clocks::EventRegisters;
+pub use clocks::{CellHandover3, EventClockStep3};
 use moving_mesh::parallel::peers::noted;
 use moving_mesh::three_d::{
     Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, HalfSpaceOracle3,
@@ -34,6 +34,17 @@ pub struct FrozenEventBranch3<'a> {
     required: Option<&'a BTreeMap<u32, BTreeSet<FaceKey3>>>,
     /// No contact is certified, so a seam crossing may be rounded.
     sampled: bool,
+}
+
+/// A synchronized state after one interval of individual cell clocks.
+pub struct SampledClocks3 {
+    pub state: PeriodicMhd3,
+    /// The accepted steps and what each cell did in them.
+    pub steps: Vec<(StepReport3, EventClockStep3)>,
+    /// Trials given up because cells met with clocks too far apart.
+    pub restarts: usize,
+    /// Cells that changed ranks on the way, as seen by this rank.
+    pub handover: CellHandover3,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -339,6 +350,72 @@ impl PeriodicMhd3 {
         let mut branch = self.start_event_branch(clock, clock.coarse_branch(base, &[])?)?;
         branch.sampled = true;
         Ok(branch)
+    }
+
+    /// The path of [`Self::sampled_coarse_branch`] with a clock for each cell.
+    /// `caps` bounds the step of each cell. Fluxes over all faces are still
+    /// evaluated on the 2^base intervals, and a slower cell collects them
+    /// until its own step ends. All cells end together. Neighbours stay
+    /// within a factor of two: if two cells meet that do not, the interval
+    /// starts again with that pair in the schedule.
+    ///
+    /// Peers of the calling thread share the work. Each keeps the collected
+    /// fluxes of its own cells only. Near the middle the cells are divided
+    /// again by their number of steps, and move with what they have collected.
+    /// The result does not depend on the number of peers.
+    pub fn advance_sampled_clocks(
+        &self,
+        base: u8,
+        clock: DyadicClock3,
+        caps: &[f64],
+    ) -> Result<SampledClocks3> {
+        // An odd step near the middle, where slower cells hold fluxes.
+        let turn = ((1usize << base) / 2) | 1;
+        let mut met = BTreeSet::new();
+        let mut restarts = 0;
+        loop {
+            let mut branch = self.sampled_coarse_branch(base, clock)?;
+            branch.registers = Some(EventRegisters::new(
+                self,
+                clock,
+                base,
+                caps,
+                met.iter().copied(),
+            )?);
+            let mut steps = Vec::new();
+            let mut handover = CellHandover3::default();
+            let result = loop {
+                if steps.len() == turn && turn < 1 << base {
+                    let registers = branch.registers.as_mut().ok_or("missing cell clocks")?;
+                    handover = registers.rebalance(&branch.trial)?;
+                }
+                match branch.advance() {
+                    Ok(None) => break Ok(()),
+                    Ok(Some(step)) => {
+                        let clocks = step.clocks.ok_or("missing cell clocks")?;
+                        steps.push((step.report, clocks));
+                    }
+                    Err(error) => break Err(error),
+                }
+            };
+            let Err(error) = result else {
+                return Ok(SampledClocks3 {
+                    state: branch.finish()?,
+                    steps,
+                    restarts,
+                    handover,
+                });
+            };
+            let Some(clocks::UnmatchedClocks(pairs)) = error.downcast_ref() else {
+                return Err(error);
+            };
+            let known = met.len();
+            met.extend(pairs);
+            if met.len() == known {
+                return Err("cell clocks repeat a known contact".into());
+            }
+            restarts += 1;
+        }
     }
 
     fn start_certified<'a>(

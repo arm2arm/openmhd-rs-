@@ -2477,12 +2477,16 @@ impl PeriodicMhd3 {
             faces: face_exchanges,
             cell_increments: increments,
         } = sweep.exchange_rows(&integrated, &averages, predicted.as_deref())?;
+        let clocked = clocks
+            .as_deref()
+            .map(|clock| clock.stages(&self.state, &increments, dt, new))
+            .transpose()?;
         let rows = parallel::map(self.state.len(), |i| {
             let s = &self.state[i];
             let c = &end_g.cells()[i];
             let delta = &increments[i];
-            let cell = if let Some(clock) = clocks.as_deref() {
-                clock.stage(i, s, delta, dt, new)
+            let cell = if let Some(cells) = &clocked {
+                cells[i]
             } else {
                 let (r, chi) = if let Some(next) = new {
                     (

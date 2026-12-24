@@ -16,6 +16,9 @@ pub fn range(rank: usize, size: usize, len: usize) -> Range<usize> {
 pub struct Words<'a>(&'a [f64]);
 
 impl<'a> Words<'a> {
+    pub fn new(message: &'a [f64]) -> Self {
+        Self(message)
+    }
     pub fn take(&mut self, count: usize) -> Option<&'a [f64]> {
         let (taken, rest) = self.0.split_at_checked(count)?;
         self.0 = rest;
