@@ -1,3 +1,8 @@
+# CHANGES — version 8, 24 December 2026
+
+**New**: §4.5 shows how the box is divided along the Peano–Hilbert curve, with a three-dimensional figure for eight processes and a
+comparison of the work with equal volumes and equal numbers of particles. Source: `benchmarks/cosmology/treepm/owner-map`.
+
 # CHANGES — version 7, 24 December 2026
 
 **New**: §5.2, gas and dark matter on a moving mesh in three dimensions. It gives the equations, the tests with known
