@@ -28,7 +28,7 @@ fn run(args: &[String]) -> Result<()> {
     let dt: f64 = dt.parse()?;
     let steps: usize = steps.parse()?;
     let stride: usize = stride.parse()?;
-    if steps == 0 || stride == 0 || steps % stride != 0 {
+    if steps == 0 || stride == 0 || !steps.is_multiple_of(stride) {
         return Err("output stride must divide positive step count".into());
     }
     let catalog = Catalog::new(0.0, 0, parse_particles(&fs::read_to_string(input)?)?)?;

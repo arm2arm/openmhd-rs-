@@ -311,7 +311,7 @@ in `snapshot.json`. Omit this option when old study archives are needed
 remotely. The original local archives are never modified.
 
 Preparation verifies the uploaded bytes, reconstructs the Git checkout and
-installs Rust 1.85.1 in the workflow workspace without root privileges.
+installs Rust 1.101.0 in the workflow workspace without root privileges.
 The official release manifest and each downloaded compiler component are
 SHA-256 checked. The image provides Python, NumPy and Matplotlib; their actual
 versions, architecture, compiler details and cgroup limits are recorded.

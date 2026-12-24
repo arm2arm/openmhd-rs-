@@ -271,7 +271,8 @@ impl Lattice {
                 pair.copy_from_slice(&[v.re, v.im]);
             };
             if parallel::team_size() == 1 {
-                message.chunks_exact_mut(2).enumerate().for_each(pack);
+                let (pairs, _) = message.as_chunks_mut::<2>();
+                pairs.iter_mut().enumerate().for_each(|(i, p)| pack((i, p)));
             } else {
                 message
                     .par_chunks_exact_mut(2)

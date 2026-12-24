@@ -282,14 +282,14 @@ impl IdentityRegistry {
         namespace: u64,
         requested: NamespaceKind,
     ) -> Result<(), RegistryError> {
-        if let Some(&existing) = self.namespaces.get(&namespace) {
-            if existing != requested {
-                return Err(RegistryError::NamespaceCollision {
-                    namespace,
-                    existing,
-                    requested,
-                });
-            }
+        if let Some(&existing) = self.namespaces.get(&namespace)
+            && existing != requested
+        {
+            return Err(RegistryError::NamespaceCollision {
+                namespace,
+                existing,
+                requested,
+            });
         }
         Ok(())
     }

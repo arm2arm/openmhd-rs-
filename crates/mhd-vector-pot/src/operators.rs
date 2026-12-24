@@ -57,14 +57,14 @@ pub(crate) fn gradients_with<const N: usize>(
     values: &[[f64; N]],
     reconstruction: Option<&Reconstruction<'_>>,
 ) -> Result<Vec<[Vec2; N]>, String> {
-    if stencil.samples.len() == cells {
-        if let Some(raw) = stencil.gradients(values) {
-            match reconstruction {
-                None => return Ok(raw),
-                Some(guard) => {
-                    if let Some(limited) = guard.limit_all(values, &raw) {
-                        return Ok(limited);
-                    }
+    if stencil.samples.len() == cells
+        && let Some(raw) = stencil.gradients(values)
+    {
+        match reconstruction {
+            None => return Ok(raw),
+            Some(guard) => {
+                if let Some(limited) = guard.limit_all(values, &raw) {
+                    return Ok(limited);
                 }
             }
         }

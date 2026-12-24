@@ -146,8 +146,8 @@ impl<'a> Plan<'a> {
         } else {
             None
         };
-        let rolling = step < total
-            && (self.stop == Some(step) || self.every.is_some_and(|k| step % k.get() == 0));
+        let rolling =
+            step < total && (self.stop == Some(step) || self.every.is_some_and(|k| step % k == 0));
         [regular, rolling.then_some("restart.chk")]
     }
 }

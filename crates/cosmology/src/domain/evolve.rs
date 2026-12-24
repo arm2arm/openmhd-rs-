@@ -134,7 +134,7 @@ fn census(l: &impl Reductions, local: &[ComovingParticle], expected: f64) -> Res
     let incoming = l.peer_messages(&out);
     let unique = (|| {
         for bytes in incoming? {
-            for row in bytes.chunks_exact(16) {
+            for row in bytes.as_chunks::<16>().0 {
                 let word = |i: usize| u64::from_le_bytes(std::array::from_fn(|k| row[i + k]));
                 mine.push((word(0), word(8)));
             }

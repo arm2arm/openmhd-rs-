@@ -804,15 +804,15 @@ pub fn run(args: &[String]) -> Result<()> {
         Some("static") => return divergence::exact_potential(&args[1..]),
         _ => {}
     }
-    if let [mode, n, mesh, macros, level, threads] = args {
-        if mode == "path" {
-            return path([n, mesh, macros, level, threads]);
-        }
+    if let [mode, n, mesh, macros, level, threads] = args
+        && mode == "path"
+    {
+        return path([n, mesh, macros, level, threads]);
     }
-    if let [mode, n, mesh, macros, threads] = args {
-        if mode == "plan" {
-            return plan([n, mesh, macros, threads]);
-        }
+    if let [mode, n, mesh, macros, threads] = args
+        && mode == "plan"
+    {
+        return plan([n, mesh, macros, threads]);
     }
     if let [mode, a, b] = args {
         if mode == "compare" {

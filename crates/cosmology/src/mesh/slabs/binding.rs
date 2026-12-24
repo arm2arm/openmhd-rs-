@@ -46,7 +46,12 @@ impl Lags {
                 }
             }
             l.broadcast_row(owner, &mut row);
-            values.extend(row.chunks_exact(2).map(|p| Complex64::new(p[0], p[1])));
+            values.extend(
+                row.as_chunks::<2>()
+                    .0
+                    .iter()
+                    .map(|p| Complex64::new(p[0], p[1])),
+            );
         }
         Self { n, slots, values }
     }

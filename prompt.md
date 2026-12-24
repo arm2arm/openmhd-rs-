@@ -3533,3 +3533,15 @@ This answered three questions: merge PRs #389 and #390, accept an MRI test witho
 **16:51:00 · Claude Code (user, in this session, approximate UTC)**
 
 > remove fig 25 experiments , the run is not correct for moving mesh, use most recent results on DM simulation 128^3 or more, and use dm vs gas boxes
+
+**17:05:00 · Claude Code (user, in this session, approximate UTC)**
+
+> we see the new rust is out, can we migrate to new rust if there are any benefits on performance and usability: https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/
+
+**17:12:00 · Claude Code (user, in this session, approximate UTC)**
+
+> did u push overview and final pdfs to git?
+
+**17:16:00 · Claude Code (user, in this session, approximate UTC)**
+
+> provide my pdfs links on git

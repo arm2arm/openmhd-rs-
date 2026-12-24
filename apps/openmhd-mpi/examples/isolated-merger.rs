@@ -224,7 +224,7 @@ impl Run<'_> {
         let cells = self.team.install(|| voronoi::mesh(gas));
         let mut core = [[0.; 3]; 4];
         let mut radius = [0.; 4];
-        for (j, chunk) in b.chunks_exact(N).enumerate() {
+        for (j, chunk) in b.as_chunks::<N>().0.iter().enumerate() {
             let mut ids: Vec<usize> = (0..N).collect();
             let mut center;
             loop {
@@ -299,7 +299,7 @@ impl Run<'_> {
         let hash = mhd_io::digest(&[&data]);
         let mut all = vec![0u8; 32 * self.world.size() as usize];
         self.world.all_gather_into(&hash[..], &mut all[..]);
-        if all.chunks_exact(32).any(|s| s != hash) {
+        if all.as_chunks::<32>().0.iter().any(|s| *s != hash) {
             return Err("ranks disagree".into());
         }
         if self.world.rank() == 0 {

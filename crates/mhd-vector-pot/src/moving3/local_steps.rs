@@ -258,7 +258,7 @@ impl Schedule {
                 } else {
                     bin
                 };
-            if tick % stride == 0 {
+            if tick.is_multiple_of(stride) {
                 result[0] += all;
                 result[1] += mixed;
             }
@@ -1099,7 +1099,7 @@ impl Hierarchy {
         // coverage before exposing this stage. Read only the active faces.
         let pair = |j| self.schedule.faces.at(epoch.support.geometry(), j);
         let cell_stride = |i: usize| ticks >> self.schedule.bins[i];
-        let due = |i| tick % cell_stride(i) == 0;
+        let due = |i| tick.is_multiple_of(cell_stride(i));
         let sample_due = |stride| tick % stride == self.schedule.sample_offset(stride, ticks);
         let shared = self.schedule.shared_stages;
         // The schedule and the face quadratures use global ordinals. Only
@@ -1117,7 +1117,7 @@ impl Hierarchy {
             let j = global_face(s);
             let owners = pair(j);
             let stride = self.schedule.face_stride(owners, ticks, planes);
-            if tick % stride == 0 {
+            if tick.is_multiple_of(stride) {
                 let width = self.elapsed(stride)?;
                 self.face_sample[s].post(
                     owners.map(slot),
@@ -1425,7 +1425,7 @@ impl Hierarchy {
                 Some(m),
             ) if projection_due && planned && !epoch.screen.uses_fourier() => {
                 let root = (tick / (ticks >> (self.schedule.finest + 1)) - 1) as usize
-                    % layout.rank_count().get();
+                    % layout.rank_count();
                 let start = work.start();
                 let system = projection::Partitioned::new(
                     &epoch.screen,
@@ -1500,11 +1500,12 @@ impl Hierarchy {
             p.rates = t;
             p.limited_slopes = rates.as_ref().and_then(|r| r.limited_slopes);
         });
-        if let Some(p) = &mut work.profile {
-            if p.local_fits && p.incident_supports {
-                p.operator_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());
-                p.operator_faces = Some(epoch.magnetic.samples().mesh().face_storage());
-            }
+        if let Some(p) = &mut work.profile
+            && p.local_fits
+            && p.incident_supports
+        {
+            p.operator_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());
+            p.operator_faces = Some(epoch.magnetic.samples().mesh().face_storage());
         }
         let mut projection_residual = 0.;
         if let Some(rates) = &rates {
@@ -1592,10 +1593,11 @@ impl Hierarchy {
             }
         }
         drop(system);
-        if let Some(p) = &mut work.profile {
-            if p.local_fits && p.incident_supports {
-                p.operator_cells = Some(epoch.magnetic.samples().mesh().cell_storage());
-            }
+        if let Some(p) = &mut work.profile
+            && p.local_fits
+            && p.incident_supports
+        {
+            p.operator_cells = Some(epoch.magnetic.samples().mesh().cell_storage());
         }
         // Total-energy moving steps have no thermal switch. For a due
         // owner every incident face has closed, so its predictor must be
@@ -1652,10 +1654,10 @@ impl Hierarchy {
         let end = if synchronized {
             let open = self.pending.iter().flatten().any(|&x| x != 0.)
                 || self.face_cursor.iter().any(|&cursor| cursor != ticks);
-            if let Some(layout) = ranks {
-                if local.is_some() {
-                    layout.agree_bytes(&[u8::from(open)])?;
-                }
+            if let Some(layout) = ranks
+                && local.is_some()
+            {
+                layout.agree_bytes(&[u8::from(open)])?;
             }
             if open {
                 return Err("MHD local synchronization left a pending exchange".into());

@@ -135,7 +135,7 @@ pub(super) fn transpose_block<L: Reductions>(
                 let mut bytes = vec![0u8; from.local().len() * planes.len() * row];
                 let pack = |a: usize, part: &mut [u8]| {
                     for (&b, line) in planes.iter().zip(part.chunks_exact_mut(row)) {
-                        for (k, slot) in line.chunks_exact_mut(WIDTH).enumerate() {
+                        for (k, slot) in line.as_chunks_mut::<WIDTH>().0.iter_mut().enumerate() {
                             let x = field[at(a, b, k)];
                             slot[..8].copy_from_slice(&x.re.to_bits().to_le_bytes());
                             slot[8..].copy_from_slice(&x.im.to_bits().to_le_bytes());
@@ -164,7 +164,7 @@ pub(super) fn transpose_block<L: Reductions>(
                     for (packet, planes) in incoming.iter().zip(&from.planes) {
                         for (i, &a) in planes.iter().enumerate() {
                             let line = &packet[i * width + b * row..][..row];
-                            for (k, x) in line.chunks_exact(WIDTH).enumerate() {
+                            for (k, x) in line.as_chunks::<WIDTH>().0.iter().enumerate() {
                                 let word = |j: usize| {
                                     f64::from_le_bytes(std::array::from_fn(|m| x[j + m]))
                                 };

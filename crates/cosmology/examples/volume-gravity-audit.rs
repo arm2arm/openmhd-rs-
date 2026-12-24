@@ -53,7 +53,9 @@ fn evaluate(mesh: &ParticleMesh, row: &str, out: &mut impl Write) -> Result<()> 
     }
     let (gas, particles) = v.split_at(27);
     let dm = particles
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .enumerate()
         .map(|(i, p)| -> Result<_> {
             if p[1..].iter().any(|x| !(0. ..1.).contains(x)) {

@@ -21,10 +21,10 @@ fn extreme(
     let mut chosen: Option<(D, Vec3)> = None;
     for point in points {
         let x = weigh(point)?;
-        if let Some((best, _)) = &chosen {
-            if x.cmp(best)? != direction {
-                continue;
-            }
+        if let Some((best, _)) = &chosen
+            && x.cmp(best)? != direction
+        {
+            continue;
         }
         chosen = Some((x, point));
     }
