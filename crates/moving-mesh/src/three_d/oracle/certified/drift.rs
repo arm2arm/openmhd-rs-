@@ -414,6 +414,7 @@ impl HalfSpaceOracle3 {
             support: catalog,
             cartesian_product: false,
             support_ordinals: None,
+            own_faces: None,
         };
         if let Some(cut) = cut {
             Self::retain_incident(&mut output, cut, layout)?;

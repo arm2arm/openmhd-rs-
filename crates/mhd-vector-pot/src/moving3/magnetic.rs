@@ -1,7 +1,7 @@
 //! Bind the selected magnetic field and its geometry rate to one time side.
 use super::*;
 use crate::operators3::{MovingCubicFaceCurl3, MovingSharedFaceCurl3};
-use moving_mesh::parallel::peers::noted;
+use moving_mesh::parallel::peers::{self, noted};
 use moving_mesh::three_d::operator_mesh::MetricRadius3;
 
 enum Curl {
@@ -20,6 +20,39 @@ pub(super) struct MagneticStage {
     pub(super) rates: PrescribedPolygonRates3,
 }
 
+/// Some peer could not compute the motion of its own polygons. All peers get
+/// this error, and only a mesh with all polygons can tell why.
+#[derive(Debug)]
+pub(super) struct DividedPolygons;
+
+impl std::fmt::Display for DividedPolygons {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("a peer has no motion of its own polygons")
+    }
+}
+
+impl std::error::Error for DividedPolygons {}
+
+/// The verdict of all peers if each one saw only its own faces.
+pub(super) fn agreed(divided: bool, good: bool) -> bool {
+    if divided { peers::agree(good) } else { good }
+}
+
+/// The motion of all polygons, or of the own ones if peers divided them.
+fn polygon_rates(
+    support: &SupportedGeometry3,
+    velocity: &BTreeMap<CellId, Vec3>,
+) -> Result<std::result::Result<PrescribedPolygonRates3, GeometryError3>> {
+    let rates = noted("face motion", || {
+        PrescribedPolygonRates3::build(support, velocity)
+    });
+    let divided = support.own_faces().is_some();
+    if divided && !agreed(divided, rates.is_ok()) {
+        return Err(Box::new(DividedPolygons));
+    }
+    Ok(rates)
+}
+
 impl MagneticStage {
     /// A full topological opening on the same supported mesh. Recompute
     /// every polygon velocity and every coefficient of the curl derivative.
@@ -31,7 +64,7 @@ impl MagneticStage {
         let Curl::Quadratic(op) = &self.curl else {
             return Err("unsupported fixed-support magnetic refresh".into());
         };
-        let rates = PrescribedPolygonRates3::build(support, velocity)?;
+        let rates = polygon_rates(support, velocity)??;
         let curl = Curl::Quadratic(op.redifferentiate(support, &rates)?);
         Ok(Self { curl, rates })
     }
@@ -122,9 +155,7 @@ impl MagneticStage {
                 Some(MetricRadius3::TwoAndAHalfWidths)
             }
         };
-        match noted("face motion", || {
-            PrescribedPolygonRates3::build(support, velocity)
-        }) {
+        match polygon_rates(support, velocity)? {
             Ok(rates) => {
                 let rates = match translation {
                     Some(shift) => rates.with_periodic_translation(support, shift)?,

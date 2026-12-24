@@ -14,6 +14,11 @@ pub trait Peers: Send + Sync {
     /// entries of this process are empty and zero. All processes call this in
     /// the same order.
     fn exchange(&self, out: Vec<Vec<f64>>, counts: &[usize]) -> Result<Vec<Vec<f64>>, String>;
+    /// Whether the program reads the polygons of a mesh only for its own
+    /// cells, those of [`range`]. A mesh then keeps no others.
+    fn own_polygons(&self) -> bool {
+        false
+    }
     /// Take note of the wall time of a kernel. Kernels may contain others.
     fn record(&self, _kernel: &'static str, _seconds: f64) {}
 }
@@ -102,6 +107,7 @@ pub mod local {
     struct Member {
         rank: usize,
         size: usize,
+        own_polygons: bool,
         shared: Arc<(Barrier, Mail)>,
     }
 
@@ -111,6 +117,9 @@ pub mod local {
         }
         fn size(&self) -> usize {
             self.size
+        }
+        fn own_polygons(&self) -> bool {
+            self.own_polygons
         }
         fn exchange(&self, out: Vec<Vec<f64>>, counts: &[usize]) -> Result<Vec<Vec<f64>>, String> {
             let (barrier, mail) = &*self.shared;
@@ -132,6 +141,19 @@ pub mod local {
 
     /// Run `work(rank)` on `size` threads that are peers of each other.
     pub fn run<T: Send>(size: usize, work: impl Fn(usize) -> T + Sync) -> Vec<T> {
+        run_with(size, false, work)
+    }
+
+    /// As [`run`] for peers with [`Peers::own_polygons`].
+    pub fn run_divided<T: Send>(size: usize, work: impl Fn(usize) -> T + Sync) -> Vec<T> {
+        run_with(size, true, work)
+    }
+
+    fn run_with<T: Send>(
+        size: usize,
+        own_polygons: bool,
+        work: impl Fn(usize) -> T + Sync,
+    ) -> Vec<T> {
         let shared = Arc::new((Barrier::new(size), Mutex::new(vec![Vec::new(); size])));
         std::thread::scope(|threads| {
             let started: Vec<_> = (0..size)
@@ -139,7 +161,13 @@ pub mod local {
                     let shared = Arc::clone(&shared);
                     let work = &work;
                     threads.spawn(move || {
-                        scope(Arc::new(Member { rank, size, shared }), || work(rank))
+                        let member = Member {
+                            rank,
+                            size,
+                            own_polygons,
+                            shared,
+                        };
+                        scope(Arc::new(member), || work(rank))
                     })
                 })
                 .collect();

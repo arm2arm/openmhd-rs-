@@ -19,6 +19,7 @@ type Request = (Table, Vec<usize>);
 struct Link {
     rank: usize,
     size: usize,
+    own_polygons: bool,
     ends: Mutex<(Sender<Request>, Receiver<Reply>)>,
     times: Arc<Times>,
 }
@@ -55,6 +56,9 @@ impl Peers for Link {
     }
     fn size(&self) -> usize {
         self.size
+    }
+    fn own_polygons(&self) -> bool {
+        self.own_polygons
     }
     fn exchange(&self, out: Table, counts: &[usize]) -> Reply {
         let valid = out.len() == self.size
@@ -114,6 +118,19 @@ fn exchange(world: &SimpleCommunicator, out: &Table, counts: &[usize]) -> Reply 
 /// recorded times at the end, and the largest resident memory in GB at the end
 /// of each kernel.
 pub fn run<T: Send>(world: &SimpleCommunicator, work: impl FnOnce() -> T + Send) -> T {
+    run_with(world, false, work)
+}
+
+/// As [`run`] for a program that reads the polygons of its own cells only.
+pub fn run_divided<T: Send>(world: &SimpleCommunicator, work: impl FnOnce() -> T + Send) -> T {
+    run_with(world, true, work)
+}
+
+fn run_with<T: Send>(
+    world: &SimpleCommunicator,
+    own_polygons: bool,
+    work: impl FnOnce() -> T + Send,
+) -> T {
     let (rank, size) = (world.rank() as usize, world.size() as usize);
     let (ask, asked) = channel();
     let (tell, told) = channel();
@@ -122,6 +139,7 @@ pub fn run<T: Send>(world: &SimpleCommunicator, work: impl FnOnce() -> T + Send)
         times: Arc::clone(&times),
         rank,
         size,
+        own_polygons,
         ends: Mutex::new((ask, told)),
     };
     let value = std::thread::scope(|threads| {

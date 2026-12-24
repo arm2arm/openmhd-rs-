@@ -402,9 +402,18 @@ impl PeriodicAssembly {
 pub(super) fn publish_closed(
     domain: Domain3,
     length: f64,
+    parts: (Vec<CellGeometry3>, Vec<ClosedFace>, GeometryQuality3),
+    support: Option<&mut Vec<FaceSupport3>>,
+) -> Result<ValidatedGeometry3> {
+    let (cells, faces, quality) = number_closed(parts, support)?;
+    publish_geometry(domain, cells, faces, length, quality)
+}
+
+/// Number the closed faces and list them in their cells.
+pub(super) fn number_closed(
     (mut cells, closed, quality): (Vec<CellGeometry3>, Vec<ClosedFace>, GeometryQuality3),
     mut support: Option<&mut Vec<FaceSupport3>>,
-) -> Result<ValidatedGeometry3> {
+) -> Result<(Vec<CellGeometry3>, Vec<SharedFace3>, GeometryQuality3)> {
     let mut faces = Vec::with_capacity(closed.len());
     if let Some(output) = &mut support {
         output.reserve(closed.len());
@@ -412,5 +421,5 @@ pub(super) fn publish_closed(
     for face in closed {
         face.publish(&mut cells, &mut faces, support.as_deref_mut())?;
     }
-    publish_geometry(domain, cells, faces, length, quality)
+    Ok((cells, faces, quality))
 }

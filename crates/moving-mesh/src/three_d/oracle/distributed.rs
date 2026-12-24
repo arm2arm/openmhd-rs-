@@ -220,6 +220,7 @@ impl HalfSpaceOracle3 {
                 geometry,
                 support,
                 support_ordinals: None,
+                own_faces: None,
                 cartesian_product: false,
             },
             weights,

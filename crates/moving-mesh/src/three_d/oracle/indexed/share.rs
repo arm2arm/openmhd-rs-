@@ -6,7 +6,8 @@
 //! comparison of both sides is that of a build alone. Face keys begin with the
 //! left cell, so the closed faces of all ranges follow each other in key order.
 //! Every process receives them and publishes the complete geometry, equal to
-//! that of a build alone.
+//! that of a build alone. On request the polygons and supports of the faces go
+//! only to the processes whose own cells they touch.
 use super::super::{assembly::ClosedFace, clip, moments::LocalFaceFan};
 use super::*;
 use mhd_io::{Decoder, Encoder};
@@ -20,6 +21,8 @@ type Parts = (Vec<CellGeometry3>, Vec<ClosedFace>, GeometryQuality3);
 const TILE: usize = HalfSpaceOracle3::MAX_GENERATORS;
 /// Consecutive cells encoded together.
 const BLOCK: usize = 64;
+/// Consecutive polygons encoded together.
+const POLYGONS: usize = 256;
 /// First word of the message of a process that met an error.
 const FAILED: f64 = -1.;
 
@@ -140,6 +143,9 @@ struct Build<'a, 'b> {
     work: &'a OwnerClipping<'b>,
     /// Cells of every process.
     ranges: Vec<Range<usize>>,
+    /// Cells of every process that need their polygons, or `None` if every
+    /// process keeps all polygons.
+    own: Option<Vec<Range<usize>>>,
     rank: usize,
 }
 
@@ -255,8 +261,71 @@ impl Build<'_, '_> {
         text(assembly.into_parts())
     }
 
-    /// The own cells and closed faces as one message.
-    fn publish(&self, (cells, closed, quality): &Parts) -> Wire<Vec<f64>> {
+    /// Whether a process keeps the polygon of a face.
+    fn keeps(&self, process: usize, face: &SharedFace3) -> bool {
+        self.own.as_ref().is_none_or(|own| {
+            let own = &own[process];
+            own.contains(&(face.left as usize))
+                || face.right.is_some_and(|r| own.contains(&(r as usize)))
+        })
+    }
+
+    /// Positions of the faces whose polygons a process keeps.
+    fn kept(&self, process: usize, closed: &[ClosedFace]) -> Vec<usize> {
+        let all = 0..closed.len();
+        all.filter(|&k| self.keeps(process, &closed[k].face))
+            .collect()
+    }
+
+    /// The polygons for one process.
+    fn polygons(&self, process: usize, closed: &[ClosedFace]) -> Vec<Vec<u8>> {
+        let kept = self.kept(process, closed);
+        crate::parallel::map_indexed(kept.len().div_ceil(POLYGONS), NonZeroUsize::MIN, |b| {
+            let mut out = Encoder::new();
+            for &k in &kept[b * POLYGONS..kept.len().min((b + 1) * POLYGONS)] {
+                write_polygon(&mut out, &closed[k]);
+            }
+            out.finish()
+        })
+    }
+
+    /// Messages for all processes with the own cells and closed faces.
+    fn publish(&self, parts: &Parts) -> Wire<Vec<Vec<f64>>> {
+        let mut packets = self.surfaces(parts)?;
+        let shared = packets.len();
+        let mut messages = Vec::with_capacity(self.ranges.len());
+        let mut packed = false;
+        for r in 0..self.ranges.len() {
+            if r == self.rank {
+                messages.push(Vec::new());
+                continue;
+            }
+            // Without own cells all processes get the same polygons.
+            if self.own.is_some() || !packed {
+                packets.truncate(shared);
+                packets.extend(self.polygons(r, &parts.1));
+                packed = true;
+            }
+            messages.push(pack(&packets));
+        }
+        Ok(messages)
+    }
+
+    /// Drop the polygons that the own cells do not need.
+    fn trim(&self, closed: &mut [ClosedFace]) {
+        for face in closed {
+            if !self.keeps(self.rank, &face.face) {
+                face.face.polygon = Vec::new();
+                if let Some(detail) = &mut face.face.detail {
+                    detail.drop_fan();
+                }
+                face.support.planes = Vec::new();
+            }
+        }
+    }
+
+    /// The own cells and the surfaces of the closed faces.
+    fn surfaces(&self, (cells, closed, quality): &Parts) -> Wire<Vec<Vec<u8>>> {
         let own = &self.ranges[self.rank];
         let blocks = cells.len().div_ceil(BLOCK);
         let first =
@@ -295,8 +364,7 @@ impl Build<'_, '_> {
             out.usize(v);
         }
         let blocks = crate::parallel::map_indexed(blocks, NonZeroUsize::MIN, encode);
-        let packets: Wire<Vec<_>> = std::iter::once(Ok(out.finish())).chain(blocks).collect();
-        Ok(pack(&packets?))
+        std::iter::once(Ok(out.finish())).chain(blocks).collect()
     }
 
     fn receive(&self, process: usize, message: &[f64]) -> Wire<Parts> {
@@ -315,9 +383,9 @@ impl Build<'_, '_> {
         };
         input.finish()?;
         let range = self.ranges[process].clone();
-        if blocks.len() != range.len().div_ceil(BLOCK) {
-            return Err("number of shared blocks".into());
-        }
+        let (blocks, polygons) = blocks
+            .split_at_checked(range.len().div_ceil(BLOCK))
+            .ok_or("number of shared blocks")?;
         let decode = |b: usize| -> Wire<(Vec<_>, Vec<_>)> {
             let start = range.start + b * BLOCK;
             let cells = start..range.end.min(start + BLOCK);
@@ -355,6 +423,31 @@ impl Build<'_, '_> {
             cells.extend(own);
             closed.extend(faces);
         }
+        let kept = self.kept(self.rank, &closed);
+        if polygons.len() != kept.len().div_ceil(POLYGONS) {
+            return Err("number of shared polygons".into());
+        }
+        let decode = |b: usize| -> Wire<Vec<_>> {
+            let packet = bytes(polygons[b]);
+            let mut input = Decoder::new(&packet);
+            let count = POLYGONS.min(kept.len() - b * POLYGONS);
+            let found = (0..count).map(|_| read_polygon(&mut input));
+            let found = found.collect::<Wire<Vec<_>>>()?;
+            input.finish().map(|()| found)
+        };
+        let found = crate::parallel::map_indexed(polygons.len(), NonZeroUsize::MIN, decode);
+        for (b, found) in found.into_iter().enumerate() {
+            for (&k, polygon) in kept[b * POLYGONS..].iter().zip(found?) {
+                let face = &mut closed[k];
+                if polygon.key != ends(&face.face)? {
+                    return Err("shared polygon of another face".into());
+                }
+                let covariance = text(face.face.covariance())?;
+                face.face.detail = Some(SharedFace3::details(covariance, polygon.local_fan));
+                face.face.polygon = polygon.corners;
+                face.support.planes = polygon.planes;
+            }
+        }
         Ok((cells, closed, quality))
     }
 
@@ -375,32 +468,6 @@ impl Build<'_, '_> {
         let centroid_offset = input.floats()?;
         let plane_distance = input.float()?;
         let covariance = read_tensor(input)?;
-        let count = input.count(24)?;
-        let vectors = |input: &mut Decoder<'_>, n: usize| -> Wire<Vec<Vec3>> {
-            (0..n).map(|_| input.floats()).collect()
-        };
-        let polygon = vectors(input, count)?;
-        let local_fan = if input.boolean()? {
-            Some(LocalFaceFan {
-                offsets: vectors(input, count)?.into(),
-                centroid: input.floats()?,
-                triangle_areas: (2..count).map(|_| input.float()).collect::<Wire<_>>()?,
-            })
-        } else {
-            None
-        };
-        let corners = input.count(8)?;
-        let corner = |input: &mut Decoder<'_>| -> Wire<Vec<_>> {
-            let count = input.count(8)?;
-            let plane = |_| -> Wire<_> {
-                Ok(VertexPlane3 {
-                    neighbour: input.i32()? as u32,
-                    image: read_image(input)?,
-                })
-            };
-            (0..count).map(plane).collect()
-        };
-        let planes = (0..corners).map(|_| corner(input)).collect::<Wire<_>>()?;
         Ok(ClosedFace {
             face: SharedFace3 {
                 key,
@@ -411,26 +478,88 @@ impl Build<'_, '_> {
                 normal,
                 centroid_offset,
                 plane_distance,
-                polygon,
-                detail: Some(SharedFace3::details(covariance, local_fan)),
+                polygon: Vec::new(),
+                detail: Some(SharedFace3::details(covariance, None)),
             },
             right_translation,
-            support: FaceSupport3 { planes },
+            support: FaceSupport3 { planes: Vec::new() },
         })
     }
 }
 
+/// Cells and image of a periodic face.
+type Ends = (usize, usize, Image3);
+
+fn ends(face: &SharedFace3) -> Wire<Ends> {
+    let right = face.right.ok_or("shared face without neighbour")?;
+    Ok((face.left as usize, right as usize, face.right_wrapped_image))
+}
+
+/// What only the cells of a face need.
+struct Polygon {
+    key: Ends,
+    corners: Vec<Vec3>,
+    local_fan: Option<LocalFaceFan>,
+    planes: Vec<Vec<VertexPlane3>>,
+}
+
+fn read_polygon(input: &mut Decoder<'_>) -> Wire<Polygon> {
+    let key = (input.usize()?, input.usize()?, read_image(input)?);
+    let count = input.count(24)?;
+    let vectors = |input: &mut Decoder<'_>, n: usize| -> Wire<Vec<Vec3>> {
+        (0..n).map(|_| input.floats()).collect()
+    };
+    let corners = vectors(input, count)?;
+    let local_fan = if input.boolean()? {
+        Some(LocalFaceFan {
+            offsets: vectors(input, count)?.into(),
+            centroid: input.floats()?,
+            triangle_areas: (2..count).map(|_| input.float()).collect::<Wire<_>>()?,
+        })
+    } else {
+        None
+    };
+    let supports = input.count(8)?;
+    let support = |input: &mut Decoder<'_>| -> Wire<Vec<_>> {
+        let count = input.count(8)?;
+        let plane = |_| -> Wire<_> {
+            Ok(VertexPlane3 {
+                neighbour: input.i32()? as u32,
+                image: read_image(input)?,
+            })
+        };
+        (0..count).map(plane).collect()
+    };
+    let planes = (0..supports).map(|_| support(input)).collect::<Wire<_>>()?;
+    Ok(Polygon {
+        key,
+        corners,
+        local_fan,
+        planes,
+    })
+}
+
 fn write_closed(out: &mut Encoder, closed: &ClosedFace) -> Wire<()> {
     let face = &closed.face;
-    out.usize(face.left as usize);
-    out.usize(face.right.ok_or("shared face without neighbour")? as usize);
-    write_image(out, face.right_wrapped_image);
+    write_ends(out, face);
     out.floats(&closed.right_translation);
     out.float(face.area);
     out.floats(&face.normal);
     out.floats(&face.centroid_offset);
     out.float(face.plane_distance);
     write_tensor(out, &text(face.covariance())?);
+    Ok(())
+}
+
+fn write_ends(out: &mut Encoder, face: &SharedFace3) {
+    out.usize(face.left as usize);
+    out.usize(face.right.expect("periodic face") as usize);
+    write_image(out, face.right_wrapped_image);
+}
+
+fn write_polygon(out: &mut Encoder, closed: &ClosedFace) {
+    let face = &closed.face;
+    write_ends(out, face);
     out.usize(face.polygon.len());
     for corner in &face.polygon {
         out.floats(corner);
@@ -453,17 +582,25 @@ fn write_closed(out: &mut Encoder, closed: &ClosedFace) -> Wire<()> {
             write_image(out, plane.image);
         }
     }
-    Ok(())
 }
 
 /// Clip and close all cells of `work` together. Call on the communicating
 /// thread of every process with the same sites. `None` if a process met an
-/// error. A build alone then reports it.
-pub(super) fn build(work: &OwnerClipping<'_>, peers: &dyn Peers) -> Wire<Option<Parts>> {
+/// error. A build alone then reports it. With `divided` a process keeps the
+/// polygons of the faces of its [`peers::range`] of cells only.
+pub(super) fn build(
+    work: &OwnerClipping<'_>,
+    peers: &dyn Peers,
+    divided: bool,
+) -> Wire<Option<Parts>> {
     let (rank, size) = (peers.rank(), peers.size());
     let shared = Build {
         work,
         ranges: ranges(size, work.generators.len()),
+        own: divided.then(|| {
+            let own = |r| peers::range(r, size, work.generators.len());
+            (0..size).map(own).collect()
+        }),
         rank,
     };
     let failed = |message: &Vec<f64>| message.first() == Some(&FAILED);
@@ -487,15 +624,21 @@ pub(super) fn build(work: &OwnerClipping<'_>, peers: &dyn Peers) -> Wire<Option<
         return Ok(None);
     };
     let own = timed(Some(peers), "cell joining", || {
-        let own = shared.close(assembly, &sides)?;
-        shared.publish(&own).map(|message| (own, message))
+        let mut own = shared.close(assembly, &sides)?;
+        let messages = shared.publish(&own)?;
+        shared.trim(&mut own.1);
+        Ok::<_, String>((own, messages))
     });
-    let (own, message) = match own {
-        Ok((own, message)) => (Some(own), message),
-        Err(_) => (None, vec![FAILED]),
+    drop(sides);
+    let (own, messages) = match own {
+        Ok((own, messages)) => (Some(own), messages),
+        Err(_) => {
+            let message = |r| if r == rank { Vec::new() } else { vec![FAILED] };
+            (None, (0..size).map(message).collect())
+        }
     };
     let messages = timed(Some(peers), "cell messages", || {
-        peers::share(peers, message)
+        peers::exchange_sized(peers, messages)
     })?;
     let Some(own) = own.filter(|_| !messages.iter().any(failed)) else {
         return Ok(None);
@@ -514,6 +657,39 @@ pub(super) fn build(work: &OwnerClipping<'_>, peers: &dyn Peers) -> Wire<Option<
         let within = !one_tile || all.2.predicate_operations <= clip::MAX_PREDICATES;
         Ok(within.then_some(all))
     })
+}
+
+/// Number the faces of `parts` and complete a geometry whose polygons are
+/// divided. The process of a cell sends its bounding radius to all others.
+/// Returns the own faces too. Every process returns an error if one has one.
+pub(super) fn publish(
+    domain: Domain3,
+    length: f64,
+    parts: Parts,
+    support: Option<&mut Vec<FaceSupport3>>,
+    peers: &dyn Peers,
+) -> Result<(ValidatedGeometry3, Vec<usize>)> {
+    let failed = GeometryError3::InvalidTopology("divided cells");
+    let count = parts.0.len();
+    let own = peers::range(peers.rank(), peers.size(), count);
+    let numbered = assembly::number_closed(parts, support);
+    let radii = numbered.as_ref().ok().map(|(cells, faces, _)| {
+        crate::parallel::map_indexed(own.len(), NonZeroUsize::MIN, |k| {
+            fan_radius(&cells[own.start + k], faces, length)
+        })
+    });
+    let radii = peers::share_rows(peers, count, radii, |&r, out| out.push(r), |w| w.float());
+    let (mut cells, faces, quality) = numbered?;
+    for (cell, radius) in cells.iter_mut().zip(radii.ok_or(failed)?) {
+        cell.bounding_radius = radius;
+    }
+    let touches = |face: &SharedFace3| {
+        own.contains(&(face.left as usize))
+            || face.right.is_some_and(|r| own.contains(&(r as usize)))
+    };
+    let own = (0..faces.len()).filter(|&j| touches(&faces[j])).collect();
+    let geometry = publish_metrics(domain, cells, faces, length, quality, true)?;
+    Ok((geometry, own))
 }
 
 fn merge(all: &mut GeometryQuality3, part: &GeometryQuality3) {
@@ -591,6 +767,53 @@ mod tests {
                 .unwrap()
             }) {
                 assert!(contents(&found) == contents(&alone));
+            }
+        }
+    }
+
+    #[test]
+    fn divided_polygons_are_those_of_one_process() {
+        let (domain, sites) = super::super::tests::displaced(8);
+        let alone = HalfSpaceOracle3::build_supported_indexed_periodic(domain, &sites).unwrap();
+        let g = alone.geometry();
+        let cells = |g: &ValidatedGeometry3| format!("{:?} {:?}", g.cells(), g.quality());
+        for size in [2, 3, 5] {
+            let found = mhd_parallel::peers::local::run(size, |rank| {
+                crate::parallel::with_threads(1 + rank % 2, || {
+                    let peers = peers::current().unwrap();
+                    HalfSpaceOracle3::build_supported_indexed_periodic_divided(
+                        domain, &sites, &*peers,
+                    )
+                })
+                .unwrap()
+                .unwrap()
+            });
+            for (rank, part) in found.iter().enumerate() {
+                let own = peers::range(rank, size, sites.len());
+                let d = part.geometry();
+                assert!(cells(d) == cells(g));
+                assert_eq!(d.faces().len(), g.faces().len());
+                let mut kept = Vec::new();
+                for (j, (a, b)) in d.faces().iter().zip(g.faces()).enumerate() {
+                    assert!(a.same_metrics(b));
+                    let (x, y) = (d.face_ref(j).unwrap(), g.face_ref(j).unwrap());
+                    if [a.left, a.right.unwrap()]
+                        .iter()
+                        .any(|&i| own.contains(&(i as usize)))
+                    {
+                        kept.push(j);
+                        assert_eq!(format!("{a:?}"), format!("{b:?}"));
+                        let planes = alone.vertex_supports(y).unwrap();
+                        assert_eq!(part.vertex_supports(x).unwrap(), planes);
+                    } else {
+                        assert!(a.checked_polygon().is_err() && a.local_fan().is_none());
+                        assert!(part.vertex_supports(x).is_err());
+                    }
+                }
+                assert_eq!(part.own_faces(), Some(&kept[..]));
+                assert!(kept.len() < g.faces().len());
+                assert!(alone.same_periodic_vertex_supports(part).unwrap());
+                assert!(part.same_periodic_vertex_supports(part).unwrap());
             }
         }
     }
