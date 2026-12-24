@@ -18,7 +18,8 @@ At t = 0.735 the slab has 3.28 times the mean density, and the field in it has
 grown by the same factor. The motion is one-dimensional, periodic and has no
 shock, so a Lagrangian calculation with 144 labels gives the reference
 ([code](../../../crates/cosmology/examples/jeans_wave/plane.rs)). The
-last Fourier mode of that calculation stays below 1e-9.
+largest Fourier coefficient in the last quarter of its displacement series stays
+below 1e-9.
 
 ## Method
 
