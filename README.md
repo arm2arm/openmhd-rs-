@@ -343,7 +343,7 @@ endpoint formulation. See the [equation-to-code map](docs/PAPER_IMPLEMENTATION_S
 
 ## Code and execution
 
-The toolchain is pinned to **Rust 1.85.1**. Start with the
+The toolchain is pinned to **Rust 1.101.0**. Start with the
 [setup guide](docs/MAC_CODEX_SETUP.md) and [REANA execution guide](docs/REANA.md).
 Project validation uses immutable source snapshots, required build/import
 preflights and one independent benchmark case per REANA workflow.

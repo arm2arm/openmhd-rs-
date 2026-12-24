@@ -186,8 +186,8 @@ fn periodic_shear_uses_current_mass_and_commutes_with_a_rigid_shift() {
     for (j, out) in expected.iter_mut().enumerate() {
         for (i, &value) in b.factors().iter().enumerate() {
             let mut weight = 1.;
-            for k in 0..3 {
-                let d = (xyz(j)[k] - 4. * delta[j][k] / den[j] - xyz(i)[k])
+            for (k, shift) in delta[j].iter().enumerate() {
+                let d = (xyz(j)[k] - 4. * shift / den[j] - xyz(i)[k])
                     .abs()
                     .rem_euclid(8.);
                 weight *= (1. - d.min(8. - d)).max(0.);

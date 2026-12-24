@@ -237,7 +237,7 @@ class SerialWorkflowTest(unittest.TestCase):
         install, *rest = self.rust("lint")
         self.assertEqual(install, (
             "name: Install pinned Rust toolchain", self.GUARD,
-            "run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy",
+            "run: rustup toolchain install 1.101.0 --profile minimal --component rustfmt --component clippy",
         ))
         names = {"Run " + step[-1].removeprefix("run: ") for step in rest}
         self.assertEqual(names | {serial_route.TOOLCHAIN}, serial_route.RUST_STEPS["lint"])

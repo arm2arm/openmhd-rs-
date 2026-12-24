@@ -109,8 +109,8 @@ fn audit(
         let values: Vec<_> = q.iter().map(|&q| components(q)[k]).collect();
         let raw = derivative.gradient(&values)?;
         let limited = mesh.limit_gradients(&values, &raw)?;
-        for (i, gradient) in limited.into_iter().enumerate() {
-            g[i][k] = gradient;
+        for (row, gradient) in g.iter_mut().zip(limited) {
+            row[k] = gradient;
         }
     }
     let old = sweep(mesh, &q, &g, 0.)?;
@@ -256,8 +256,8 @@ fn audit(
     let mut q_error = 0.0_f64;
     for i in 0..expected_a.len() {
         a_error = a_error.max((sim.state().potential[i][2] - expected_a[i]).abs());
-        for k in 0..5 {
-            q_error = q_error.max((sim.state().conserved[i][k] - expected_q[i][k]).abs());
+        for (k, expected) in expected_q[i].iter().enumerate() {
+            q_error = q_error.max((sim.state().conserved[i][k] - expected).abs());
         }
     }
     assert!(a_error < 1e-14 && q_error < 1e-14);

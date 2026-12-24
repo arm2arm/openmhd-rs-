@@ -61,7 +61,7 @@ pub(crate) fn write_row(row: &BTreeMap<usize, Vec3>, out: &mut Vec<f64>) {
 
 pub(crate) fn read_row(words: &mut Words<'_>) -> Option<BTreeMap<usize, Vec3>> {
     let count = words.index()?;
-    let entries = words.take(4 * count)?.chunks_exact(4);
+    let entries = words.take(4 * count)?.as_chunks::<4>().0.iter();
     Some(
         entries
             .map(|e| (e[0] as usize, [e[1], e[2], e[3]]))
@@ -353,7 +353,9 @@ impl MovingSharedFaceCurl3 {
                     let right = ends.right.ok_or(FitError3::UnsupportedBoundary)?;
                     let pair = [ends.left, right];
                     if pair.iter().any(|&i| slot(targets, i).is_some()) {
-                        pair.map(|i| needed[i] = true);
+                        for i in pair {
+                            needed[i] = true;
+                        }
                     }
                 }
             }

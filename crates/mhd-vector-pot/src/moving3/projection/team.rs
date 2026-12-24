@@ -294,7 +294,12 @@ impl<'a> Team<'a> {
     fn gather(&self, part: &[Vec3]) -> Result<Vec<Vec3>> {
         let counts: Vec<_> = self.share.cells.iter().map(|c| 3 * c.len()).collect();
         let all = self.collect(part.as_flattened().to_vec(), &counts)?;
-        Ok(all.chunks_exact(3).map(|v| [v[0], v[1], v[2]]).collect())
+        Ok(all
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .map(|v| [v[0], v[1], v[2]])
+            .collect())
     }
 }
 
@@ -344,7 +349,7 @@ impl Normal for Team<'_> {
             let sent = share.exports.iter().map(pack).collect();
             let counts: Vec<_> = share.imports.iter().map(|l| 3 * l.len()).collect();
             for (list, values) in share.imports.iter().zip(self.swap("halo", sent, &counts)?) {
-                for (&j, v) in list.iter().zip(values.chunks_exact(3)) {
+                for (&j, v) in list.iter().zip(values.as_chunks::<3>().0) {
                     x[j as usize].copy_from_slice(v);
                 }
             }

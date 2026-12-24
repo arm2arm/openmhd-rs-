@@ -17,7 +17,9 @@ fn parse(line: &str) -> Result<Vec<Particle>> {
     if !matches!(v.len(), 8 | 256) {
         return Err("expected two or 64 points".into());
     }
-    v.chunks_exact(4)
+    v.as_chunks::<4>()
+        .0
+        .iter()
         .enumerate()
         .map(|(i, a)| {
             let x = [a[1], a[2], a[3]];

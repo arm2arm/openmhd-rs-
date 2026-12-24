@@ -242,7 +242,7 @@ impl SharedFaceCurl3 {
             Some(cut) => {
                 let row = &cut.parent.rows[i];
                 row.extent
-                    .map_or_else(|| row.owners.len(), |e| usize::from(e.samples))
+                    .map_or(row.owners.len(), |e| usize::from(e.samples))
             }
         }
     }

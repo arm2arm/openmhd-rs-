@@ -1228,12 +1228,11 @@ impl StageGeometry<'_> {
                 }
                 let l = f.left;
                 let r = f.right.unwrap();
-                if let Some(s) = subset {
-                    if stencil::trace_slot(Some(s), l) == usize::MAX
-                        && stencil::trace_slot(Some(s), r) == usize::MAX
-                    {
-                        continue;
-                    }
+                if let Some(s) = subset
+                    && stencil::trace_slot(Some(s), l) == usize::MAX
+                    && stencil::trace_slot(Some(s), r) == usize::MAX
+                {
+                    continue;
                 }
                 let ratio = q[l][4].min(q[r][4]) / q[l][4].max(q[r][4]);
                 ratios[l] = ratios[l].min(ratio);

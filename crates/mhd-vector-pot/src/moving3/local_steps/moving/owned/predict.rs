@@ -527,7 +527,7 @@ impl CellMap {
         team: Option<&parallel::RankTeam>,
     ) -> Result<Prediction> {
         let stride = h.clock.ticks() >> (h.schedule.finest + 1);
-        let root = (tick / stride - 1) as usize % layout.rank_count().get();
+        let root = (tick / stride - 1) as usize % layout.rank_count();
         let (mut stencil, plan, review) =
             self.plan_stencil(layout, epoch, partitioned_time.map(|_| root))?;
         let potential_plan = if local_potential
@@ -582,7 +582,9 @@ impl CellMap {
             let s = self.slot.get(i).ok_or("budget requested from non-owner")?;
             let posted: Conservative =
                 std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
-            if tick % (h.clock.ticks() >> h.schedule.bins[i]) == 0 && posted != cells[s].conserved {
+            if tick.is_multiple_of(h.clock.ticks() >> h.schedule.bins[i])
+                && posted != cells[s].conserved
+            {
                 return Err("due moving owner still has an open face".into());
             }
             let q = gas[stencil.slot(i)];

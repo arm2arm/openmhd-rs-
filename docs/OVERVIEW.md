@@ -264,7 +264,7 @@ The final M1 review accepted the named fixed/rigid 2.5D candidate after all 214 
 
 ## Try it
 
-The following examples use the serial workspace and the pinned Rust 1.85.1 toolchain. The separate MPI executable can run the same 2.5D profile with multiple ranks. [MPI build and launch commands](PARALLEL_HPC.md#run-a-hybrid-case).
+The following examples use the serial workspace and the pinned Rust 1.101.0 toolchain. The separate MPI executable can run the same 2.5D profile with multiple ranks. [MPI build and launch commands](PARALLEL_HPC.md#run-a-hybrid-case).
 
 ```sh
 cargo build --release --locked -p openmhd --bin vector-potential

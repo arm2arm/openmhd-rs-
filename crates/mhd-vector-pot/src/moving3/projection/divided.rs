@@ -59,7 +59,7 @@ impl ScreenedCurl {
         // Processes hold ascending ranges of rows, so that their entries
         // follow each other in the order of the ranks.
         let place = |columns: &mut [Row], messages: &[Vec<f64>]| {
-            for entry in messages.iter().flat_map(|m| m.chunks_exact(ENTRY)) {
+            for entry in messages.iter().flat_map(|m| m.as_chunks::<ENTRY>().0) {
                 let weight = [entry[2], entry[3], entry[4]];
                 columns[entry[1] as usize].push((entry[0] as usize, weight));
             }
@@ -80,7 +80,12 @@ impl ScreenedCurl {
             column_size(&transpose[own.start + k], volumes)
         });
         let all = peers::share(peers, diagonal.into_flattened())?.concat();
-        let diagonal: Vec<Vec3> = all.chunks_exact(3).map(|v| [v[0], v[1], v[2]]).collect();
+        let diagonal: Vec<Vec3> = all
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .map(|v| [v[0], v[1], v[2]])
+            .collect();
         if diagonal.len() != count {
             return Err("incomplete diagonal of a divided matrix".into());
         }
@@ -107,7 +112,7 @@ impl ScreenedCurl {
         }
         let mut rows = vec![Vec::new(); cells.len()];
         for message in peers::share(peers?, message).ok()? {
-            for entry in message.chunks_exact(ENTRY) {
+            for entry in message.as_chunks::<ENTRY>().0 {
                 let weight = [entry[2], entry[3], entry[4]];
                 rows[entry[0] as usize].push((entry[1] as usize, weight));
             }

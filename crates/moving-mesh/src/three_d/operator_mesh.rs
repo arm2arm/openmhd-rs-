@@ -412,10 +412,10 @@ impl OperatorMesh3 {
                 if self.adjacent.row(f.left).is_empty() {
                     rows[f.left].push((j, true));
                 }
-                if let Some(r) = f.right {
-                    if self.adjacent.row(r).is_empty() {
-                        rows[r].push((j, false));
-                    }
+                if let Some(r) = f.right
+                    && self.adjacent.row(r).is_empty()
+                {
+                    rows[r].push((j, false));
                 }
             }
             rows

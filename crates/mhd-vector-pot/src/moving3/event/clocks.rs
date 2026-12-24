@@ -231,7 +231,7 @@ impl EventRegisters {
     }
 
     fn due(&self, r: &Slot) -> bool {
-        r.stride == self.fine || self.tick % r.stride == 0
+        r.stride == self.fine || self.tick.is_multiple_of(r.stride)
     }
 
     /// The (nonlocal) screened induction increment is still applied at
@@ -400,7 +400,7 @@ impl EventRegisters {
             let death = face.old.area > 0. && face.predictor.area == 0.;
             status.births += usize::from(birth);
             status.deaths += usize::from(death);
-            let waits = a.max(b) != self.fine && self.tick % a.max(b) != 0;
+            let waits = a.max(b) != self.fine && !self.tick.is_multiple_of(a.max(b));
             status.pending_changes += usize::from((birth || death) && waits);
         }
         if !unmatched.is_empty() {

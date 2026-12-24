@@ -167,13 +167,14 @@ impl ScreenedCurl {
                     if f.left == right || !(own.contains(&f.left) || own.contains(&right)) {
                         return Ok(None);
                     }
-                    if let (Some(keep), Some(touches)) = (&mask, &relevant) {
-                        if !keep[f.left] && !keep[right] {
-                            if !touches[f.left] && !touches[right] {
-                                return Ok(None);
-                            }
-                            return Ok(Some((right, op.weights_for(j, Some(keep))?)));
+                    if let (Some(keep), Some(touches)) = (&mask, &relevant)
+                        && !keep[f.left]
+                        && !keep[right]
+                    {
+                        if !touches[f.left] && !touches[right] {
+                            return Ok(None);
                         }
+                        return Ok(Some((right, op.weights_for(j, Some(keep))?)));
                     }
                     Ok(Some((right, op.face_weights(j)?)))
                 },
@@ -423,10 +424,10 @@ impl ScreenedCurl {
         defect: &[Vec3],
         interval: f64,
     ) -> Result<(Vec<Vec3>, SolveReport)> {
-        if self.method == InductionCorrection3::MeshScaledResidualLattice {
-            if let Some(team) = team::Team::new(self) {
-                return team.complete_correction(defect, interval);
-            }
+        if self.method == InductionCorrection3::MeshScaledResidualLattice
+            && let Some(team) = team::Team::new(self)
+        {
+            return team.complete_correction(defect, interval);
         }
         Normal::correction(self, defect, interval)
     }
@@ -1160,10 +1161,9 @@ mod tests {
                         .copied()
                         .eq((0..n).filter(|&j| global.wanted(j, rank)))
                 );
-                for peer in 0..4 {
+                for (peer, sent) in plan.send.iter().enumerate() {
                     assert!(
-                        plan.send[peer]
-                            .iter()
+                        sent.iter()
                             .copied()
                             .eq(ids.iter().copied().filter(|&j| global.wanted(j, peer)))
                     );

@@ -113,10 +113,10 @@ impl MovingSteps3 {
                     event.width,
                     limits,
                     |level, step, state| {
-                        if level == EventRefinementReport3::FINEST_LEVEL {
-                            if let Some(book) = transfers.as_deref_mut() {
-                                post_event(book, step)?;
-                            }
+                        if level == EventRefinementReport3::FINEST_LEVEL
+                            && let Some(book) = transfers.as_deref_mut()
+                        {
+                            post_event(book, step)?;
                         }
                         record(level, step, state)
                     },

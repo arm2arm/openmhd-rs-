@@ -5,6 +5,8 @@ use std::{ops::Range, sync::OnceLock};
 
 type Fitted = Result<Box<MeshFit3>, FitError3>;
 
+// One value exists per operator, so its size does not matter.
+#[allow(clippy::large_enum_variant)]
 pub(super) enum Fits {
     Complete(Arc<[MeshFit3]>),
     /// Peers share the values derived from fits instead of the fits. Each one

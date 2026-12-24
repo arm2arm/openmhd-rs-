@@ -85,10 +85,10 @@ impl RetainedSweep3 {
     ) -> super::Result<Self> {
         let g = support.geometry();
         let start = Endpoint::from_epoch(g, rates, owners, rank)?;
-        if let Some(selected) = support.support_ordinals() {
-            if selected.iter().copied().ne(start.faces.iter().map(|r| r.0)) {
-                return Err(SweepError3::ExchangeCatalog);
-            }
+        if let Some(selected) = support.support_ordinals()
+            && selected.iter().copied().ne(start.faces.iter().map(|r| r.0))
+        {
+            return Err(SweepError3::ExchangeCatalog);
         }
         let faces =
             crate::parallel::map_indexed(start.faces.len(), std::num::NonZeroUsize::MIN, |s| {

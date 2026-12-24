@@ -35,7 +35,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let mean = reference.iter().map(|&g| size(g)).sum::<f64>() / reference.len() as f64;
     println!("widths,theta,exact_pairs,seconds,rms_over_mean_force,p50,p99,p999,max");
     println!("8,0,{pairs},{seconds:.3},0,0,0,0,0");
-    for case in cases.chunks_exact(2) {
+    for case in cases.as_chunks::<2>().0 {
         let (values, pairs, seconds) = force(case[0].parse()?, case[1].parse()?)?;
         let mut square = 0.;
         let mut errors: Vec<_> = values

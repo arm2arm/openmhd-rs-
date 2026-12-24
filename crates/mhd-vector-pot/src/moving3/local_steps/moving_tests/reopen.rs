@@ -84,7 +84,7 @@ fn reopened_routes_match_all_curve_jobs_and_reject_stale_cuts() -> Result<()> {
     let support = &sim.epoch.support;
     for size in [4, 96] {
         let size = NonZeroUsize::new(size).unwrap();
-        let owners: Vec<_> = (0..64).map(|i| (7 * i + 1) % size.get()).collect();
+        let owners: Vec<_> = (0..64).map(|i| (7 * i + 1) % size).collect();
         let curve = Curve::PeanoHilbert;
         let expected = stage::distributed::moment_owners(sim.geometry(), size, curve)?;
         let mut seen = vec![None; expected.len()];
@@ -137,7 +137,7 @@ fn reopened_routes_match_all_curve_jobs_and_reject_stale_cuts() -> Result<()> {
                     .jobs(
                         support,
                         FacePartition {
-                            rank: (rank + 1) % size.get(),
+                            rank: (rank + 1) % size,
                             ..cut
                         },
                         &local
