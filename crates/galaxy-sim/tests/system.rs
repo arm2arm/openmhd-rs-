@@ -48,7 +48,7 @@ fn evrard(inside: f64) -> System {
             density,
             velocity: [0.0; 3],
             pressure: (GAMMA - 1.0) * density * 0.05,
-            tracers: [0.0; 2],
+            tracers: [0.0; 3],
         }
     };
     let gas = Gas::new(Domain::cube(10.0, false), GAMMA, Motion::Flow, sites, state).unwrap();

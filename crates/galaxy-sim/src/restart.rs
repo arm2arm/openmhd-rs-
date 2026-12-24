@@ -1,7 +1,7 @@
 //! Restart files: the complete state in little-endian numbers with a SHA-256.
 
 use crate::{
-    gas::{Conserved, Gas, Motion},
+    gas::{Conserved, Gas, Motion, TRACERS},
     system::{Body, Kind, Ledger, Settings, Stars, System},
     voronoi::Domain,
 };
@@ -11,7 +11,7 @@ use std::{
     path::Path,
 };
 
-const MAGIC: u64 = u64::from_le_bytes(*b"galaxy03");
+const MAGIC: u64 = u64::from_le_bytes(*b"galaxy04");
 
 fn invalid(message: &str) -> Error {
     Error::new(ErrorKind::InvalidData, message)
@@ -167,7 +167,7 @@ impl System {
             merged: input.count()?,
             repeated: input.count()?,
         };
-        let count = input.length(11)?;
+        let count = input.length(9 + TRACERS as u64)?;
         let (mut names, mut sites, mut cells) = (Vec::new(), Vec::new(), Vec::new());
         for _ in 0..count {
             names.push(input.count()?);

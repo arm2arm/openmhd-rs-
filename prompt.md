@@ -3501,3 +3501,23 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **11:05:00 · Claude Code (user, in this session, approximate UTC)**
 
 > could you push all developments which are only on my laptop to the git and PR MR?
+
+**13:15:00 · Claude Code (user, in this session, approximate UTC)**
+
+> any progress on starformation implementation?
+
+**13:17:00 · Claude Code (user, in this session, approximate UTC)**
+
+> fix the cell collision bug and start the galaxy runs
+
+**13:42:00 · Claude Code (user, in this session, approximate UTC)**
+
+> btw,  do you have paper draft already?
+
+**14:02:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the progress of galaxy runs? if some movies or plots show me
+
+**14:05:00 · Claude Code (user, in this session, approximate UTC)**
+
+> publish movies and plots for sfr in my blog

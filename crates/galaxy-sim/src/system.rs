@@ -7,7 +7,7 @@
 //! the new gravity. All matter takes the same step.
 
 use crate::{
-    gas::{Conserved, Gas, GasError},
+    gas::{Conserved, Gas, GasError, OWED, least},
     vector::{Vec3, add, dot, norm, scale, shift, sub},
 };
 use cosmology::{ComovingParticle, isolated_share_with_lanes};
@@ -201,6 +201,8 @@ pub struct Totals {
     pub gas: f64,
     pub bodies: f64,
     pub metals: f64,
+    /// Work of gravity that the gas has not yet received. No part of the energy.
+    pub owed: f64,
     pub momentum: Vec3,
     /// Sum of the absolute momenta.
     pub momenta: f64,
@@ -354,7 +356,6 @@ impl System {
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
-            let before: Vec<f64> = self.gas.cells.iter().map(|cell| cell.thermal()).collect();
             let lags = match self.gas.step(&prepared, dt) {
                 Ok(lags) => lags,
                 Err(error) => {
@@ -368,20 +369,15 @@ impl System {
             };
             // The kicks do the work of the momentum. The rest is that of the
             // mass that moved between the cells (Springel 2010 has a similar term).
-            // In cold, fast gas this small number is mostly noise. It may
-            // therefore change at most half of what the step itself changed,
-            // and half of the thermal energy.
             self.gas
                 .cells
                 .par_iter_mut()
                 .zip(lags)
                 .zip(&self.pull)
-                .zip(&before)
-                .for_each(|(((cell, lag), pull), old)| {
-                    let thermal = cell.thermal();
-                    let most = 0.5 * (thermal - old).abs().min(thermal.max(0.0));
-                    cell.energy += dot(lag, *pull).clamp(-most, most);
-                });
+                .for_each(|((cell, lag), pull)| cell.tracers[OWED] += dot(lag, *pull));
+            let floor = self.gas.floor;
+            let cells = self.gas.cells.par_iter_mut();
+            cells.for_each(|cell| settle(floor, cell));
             left = if count == 1.0 { 0.0 } else { left - dt };
             part = 1.0;
         }
@@ -424,7 +420,8 @@ impl System {
         for (i, (old, mixed, result)) in outcomes.into_iter().enumerate() {
             self.ledger.mixed += u64::from(mixed);
             let q = &mut self.gas.cells[i];
-            q.tracers = [old.metals / MASS, old.cold / MASS];
+            q.tracers[0] = old.metals / MASS;
+            q.tracers[1] = old.cold / MASS;
             let Ok(outcome) = result else {
                 self.ledger.refused += 1;
                 continue;
@@ -455,7 +452,7 @@ impl System {
                 mass,
                 momentum: scale(mass, velocity),
                 energy: 0.5 * mass * dot(velocity, velocity) + new.thermal / ENERGY,
-                tracers: [new.metals / MASS, new.cold / MASS],
+                tracers: [new.metals / MASS, new.cold / MASS, q.tracers[OWED]],
             };
         }
     }
@@ -595,8 +592,41 @@ impl System {
             names.push(self.next_name);
             self.next_name += 1;
         }
+        // The mass changed its place, and gravity did not pay for it.
+        let middle = |cell: usize| self.gas.center(cell);
+        let removed = removed.iter().map(|(cell, near)| (*cell, near, None));
+        let halved = added.iter().enumerate();
+        let halved =
+            halved.map(|(k, (cell, _, near))| (*cell, near, Some(names.len() - added.len() + k)));
+        for (cell, near, second) in removed.chain(halved) {
+            // Depth of a place below the middle of the cell that split or left.
+            let (origin, pull) = (middle(cell), self.pull[cell]);
+            let depth = |other: usize| {
+                let mean = scale(0.5, add(pull, self.pull[other]));
+                dot(mean, sub(middle(other), origin))
+            };
+            let mut work = 0.0;
+            let mut members = Vec::with_capacity(near.len() + 2);
+            for &other in near {
+                let new = place[other];
+                let old = depth(other);
+                let center = add(kept[new], next.shapes[new].center);
+                let deeper = dot(self.pull[other], sub(center, middle(other)));
+                work += cells[new].mass * (old + deeper) - self.gas.cells[other].mass * old;
+                members.push(new);
+            }
+            for new in second.into_iter().flat_map(|second| [place[cell], second]) {
+                let center = add(kept[new], next.shapes[new].center);
+                work += cells[new].mass * dot(pull, sub(center, origin));
+                members.push(new);
+            }
+            let mass: f64 = members.iter().map(|&new| cells[new].mass).sum();
+            for new in members {
+                cells[new].tracers[OWED] += work * cells[new].mass / mass;
+            }
+        }
         self.ledger.split += added.len() as u64;
-        self.ledger.merged += removed.len() as u64;
+        self.ledger.merged += gone.iter().filter(|gone| **gone).count() as u64;
         self.names = names;
         self.gas.sites = kept;
         self.gas.cells = cells;
@@ -649,6 +679,7 @@ impl System {
             t.thermal += q.thermal();
             t.gas += q.mass;
             t.metals += q.tracers[0];
+            t.owed += q.tracers[OWED];
             t.momentum = add(t.momentum, q.momentum);
             t.momenta += norm(q.momentum);
         }
@@ -661,6 +692,19 @@ impl System {
         }
         t
     }
+}
+
+/// Gives a cell the work of gravity that it is still owed.
+///
+/// In cold, fast gas the work of a single step is mostly noise, and can be
+/// larger than the thermal energy. A cell therefore gains or loses at most
+/// half of its thermal energy above the floor. The rest stays with the gas:
+/// later noise cancels it, or heat pays for it.
+fn settle(floor: [f64; 2], cell: &mut Conserved) {
+    let most = 0.5 * (cell.thermal() - least(floor, cell)).max(0.0);
+    let paid = cell.tracers[OWED].clamp(-most, most);
+    cell.energy += paid;
+    cell.tracers[OWED] -= paid;
 }
 
 fn part_of(q: &Conserved, part: f64) -> Conserved {
@@ -694,4 +738,32 @@ fn direction(name: u64) -> Vec3 {
     let (height, angle) = (2.0 * next() - 1.0, std::f64::consts::TAU * next());
     let flat = (1.0 - height * height).sqrt();
     [flat * angle.cos(), flat * angle.sin(), height]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gas_pays_only_with_heat_above_the_floor() {
+        // Mass 2, half of it in clouds, thermal energy 4 and kinetic energy 9.
+        let cell = |owed: f64| Conserved {
+            mass: 2.0,
+            momentum: [6.0, 0.0, 0.0],
+            energy: 13.0,
+            tracers: [0.0, 1.0, owed],
+        };
+        let after = |floor: [f64; 2], owed: f64| {
+            let mut cell = cell(owed);
+            settle(floor, &mut cell);
+            (cell.thermal(), cell.tracers[OWED])
+        };
+        // The floor is 2, so one unit may change.
+        assert_eq!(after([1.5, 0.5], -0.25), (3.75, 0.0));
+        assert_eq!(after([1.5, 0.5], -5.0), (3.0, -4.0));
+        assert_eq!(after([1.5, 0.5], 5.0), (5.0, 4.0));
+        // Gas at the floor or below keeps its debt.
+        assert_eq!(after([3.0, 1.0], -5.0), (4.0, -5.0));
+        assert_eq!(after([4.0, 1.0], -5.0), (4.0, -5.0));
+    }
 }

@@ -118,3 +118,23 @@ changes of the program:
 
 Runs of earlier revisions count as trials. The registered results come from one
 revision with all of these changes.
+
+## Amendment 3, 24 December 2026: work of gravity in cold gas
+
+No limit changed. The first isolated galaxies of revision `9bbef402` kept their
+shape, but their total energy, corrected for cooling and stars, rose by 3% in
+0.64 Gyr at level 1. A repeat of 40 steps from 0.25 Gyr showed two causes:
+
+- The limit of Amendment 2 on the work of the mass that moves between cells threw
+  away about four fifths of that work, around 20 energy units per step.
+- Splitting and removing cells moves mass in the gravity field. Nobody paid for
+  that, about 12 units per step.
+
+The gas now carries this work with it as a third quantity until it can receive
+it. After each gas step a cell gains or loses at most half of its thermal energy
+above the floor. The rest stays owed, moves with the mass, and is reported in the
+column `owed`. From the same state the unexplained energy falls from 33 units per
+step to 5 in the first 60 steps and to 8 on average over 470 steps.
+The owed work levels off near 1,800 units, 0.12% of the total energy.
+
+The runs of `9bbef402` count as trials.

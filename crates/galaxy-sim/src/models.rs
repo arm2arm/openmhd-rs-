@@ -486,7 +486,7 @@ pub fn assemble(
                 mass,
                 momentum: scale(mass, velocity),
                 energy: mass * (energy + 0.5 * dot(velocity, velocity)),
-                tracers: [metals * mass, 0.0],
+                tracers: [metals * mass, 0.0, 0.0],
             }
         } else {
             let mass = thin * gas.mesh.shapes[cell].volume;
@@ -494,7 +494,7 @@ pub fn assemble(
                 mass,
                 momentum: [0.0; 3],
                 energy: mass * heat,
-                tracers: [0.0; 2],
+                tracers: [0.0; 3],
             }
         };
     }

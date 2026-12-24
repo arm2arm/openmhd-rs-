@@ -158,7 +158,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         writeln!(
             rows,
             "gyr\tsteps\tcells\tyoung\tsfr\tsfr_drawn\tgas\tyoung_mass\tmetals\tenergy\tbudget\tdrift\t\
-             radius\theight\tdensest\tmixed\trefused\tsplit\tmerged\trepeated\tadded\tseconds"
+             radius\theight\tdensest\tmixed\trefused\tsplit\tmerged\trepeated\tadded\towed\tseconds"
         )?;
     }
     let mut row = (system.time / ROW).round() as u64;
@@ -184,7 +184,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             writeln!(
                 rows,
                 "{:.4}\t{}\t{}\t{count}\t{:.4}\t{:.4}\t{:.8}\t{mass:.8}\t{:.8}\t{:.6e}\t{:.6e}\t{:.3e}\t\
-                 {radius:.4}\t{height:.4}\t{densest:.4e}\t{}\t{}\t{}\t{}\t{}\t{:.3e}\t{:.1}",
+                 {radius:.4}\t{height:.4}\t{densest:.4e}\t{}\t{}\t{}\t{}\t{}\t{:.3e}\t{:.3e}\t{:.1}",
                 system.time * GIGAYEARS,
                 system.steps,
                 system.gas.len(),
@@ -201,6 +201,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 l.merged,
                 l.repeated,
                 system.gas.added,
+                t.owed,
                 clock.elapsed().as_secs_f64(),
             )?;
             before = l;

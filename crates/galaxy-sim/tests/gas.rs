@@ -37,7 +37,7 @@ fn state(density: f64, velocity: Vec3, pressure: f64) -> Primitive {
         density,
         velocity,
         pressure,
-        tracers: [0.0; 2],
+        tracers: [0.0; 3],
     }
 }
 

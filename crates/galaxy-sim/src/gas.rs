@@ -11,7 +11,10 @@ use crate::{
 use rayon::prelude::*;
 
 /// Number of quantities carried with the gas mass.
-pub const TRACERS: usize = 2;
+pub const TRACERS: usize = 3;
+/// The tracer for work of gravity that the gas has not yet received. It is an
+/// energy and may be negative. See `settle` in `system`.
+pub const OWED: usize = 2;
 /// Part of the local range by which a face value may leave it.
 const OVERSHOOT: f64 = 0.05;
 /// Largest hole below zero that the floor of the thermal energy may fill, in
@@ -27,7 +30,7 @@ pub struct Conserved {
     pub momentum: Vec3,
     /// Thermal and kinetic energy.
     pub energy: f64,
-    /// Masses of the tracers.
+    /// Masses of metals and cold clouds, and the energy [`OWED`].
     pub tracers: [f64; TRACERS],
 }
 
@@ -134,7 +137,7 @@ pub struct Gas {
     pub cells: Vec<Conserved>,
     pub mesh: Mesh,
     /// Least thermal energy per mass of the gas outside cold clouds, and of the
-    /// clouds, whose mass is the last tracer. With zeros, a step that would
+    /// clouds, whose mass is the second tracer. With zeros, a step that would
     /// empty a cell of thermal energy fails instead.
     pub floor: [f64; 2],
     /// Energy added so far to hold the floor.
@@ -380,7 +383,7 @@ impl Gas {
     /// Beyond that, 5% of the range is free. Without it the noise of a moving
     /// mesh triggers the limiter in smooth flow, and sound waves lose their
     /// second order. The part of a velocity is also at most 5% of the speed of
-    /// sound. Density, pressure and tracers keep half of the lowest value.
+    /// sound. Density, pressure and tracer masses keep half of the lowest value.
     fn limited(&self, cell: usize, states: &[Primitive], all: &[[Vec3; FIELDS]]) -> [Vec3; FIELDS] {
         let here = states[cell].row();
         let center = self.mesh.shapes[cell].center;
@@ -422,6 +425,8 @@ impl Gas {
             let mut floor = 0.5 * low[k];
             if (1..4).contains(&k) {
                 free = free.min(OVERSHOOT * self.sound(cell));
+                floor = f64::NEG_INFINITY;
+            } else if k == 5 + OWED {
                 floor = f64::NEG_INFINITY;
             }
             for (place, _, beyond) in &sides {
@@ -552,8 +557,7 @@ impl Gas {
         let mut added = 0.0;
         if self.floor[0] > 0.0 {
             for q in &mut cells {
-                let cold = q.tracers[1].clamp(0.0, q.mass.max(0.0));
-                let least = self.floor[0] * (q.mass - cold) + self.floor[1] * cold;
+                let least = least(self.floor, q);
                 let missing = least - q.thermal();
                 if q.mass > 0.0 && missing > 0.0 && missing <= (1.0 + DEEPEST) * least {
                     q.energy += missing;
@@ -926,6 +930,12 @@ fn riemann(left: &Primitive, right: &Primitive, normal: Vec3, gamma: f64) -> Row
         row[5 + k] = mass * source.tracers[k];
     }
     row
+}
+
+/// Least thermal energy of a cell for [`Gas::floor`].
+pub(crate) fn least(floor: [f64; 2], q: &Conserved) -> f64 {
+    let cold = q.tracers[1].clamp(0.0, q.mass.max(0.0));
+    floor[0] * (q.mass - cold) + floor[1] * cold
 }
 
 /// A sum in parallel whose rounding does not depend on the threads.
