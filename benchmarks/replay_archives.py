@@ -41,6 +41,7 @@ CONTACT = "tests/reference/m4_contact_gravity/6f7901a721"
 GALAXY, EVENTS = "docs/galaxy/results", "tests/reference/m2_transient_face"
 ADAPT, OWNERS = f"{M4}/adaptation", "tests/reference/m4_adaptation"
 CURL, TEMPORAL = f"{GALAXY}/m2c_moving/shared-face", f"{GALAXY}/m2c_temporal/5bb4df82c0"
+PAIRS = "benchmarks/cosmology/treepm/pair-response/spacing-50"
 CLOUD = "benchmarks/gravity/gas-blob-moving-100"
 FALL = f"{CLOUD}/evidence/20261211-one-tff"
 
@@ -53,6 +54,25 @@ def galaxy(page, script, *words, expected):
 CASES = {
     "moving-modes-test": ("m2/alfven/moving_modes/README.md", (), [f"{M2}/alfven/moving_modes/test_measure.py"], None),
     "moving-modes": ("m2/alfven/moving_modes/README.md", (), [f"{M2}/alfven/moving_modes/measure.py"], None),
+    "centroid-fit-test": ("m2/alfven/centroid_fit/README.md", (f"{M2}/alfven",), [f"{M2}/alfven/centroid_fit/test_centroid.py"], None),
+    "centroid-fit": (
+        "m2/alfven/centroid_fit/README.md", (f"{M2}/alfven",), [f"{M2}/alfven/centroid_fit/centroid.py"],
+        f"{M2}/alfven/centroid_fit/result.json"),
+    "opening-factors-test": ("m2/alfven/opening_factors/README.md", (f"{M2}/alfven",), [f"{M2}/alfven/opening_factors/test_factor.py"], None),
+    "opening-factors": (
+        "m2/alfven/opening_factors/README.md", (f"{M2}/alfven",), [f"{M2}/alfven/opening_factors/factor.py"],
+        f"{M2}/alfven/opening_factors/result.json"),
+    "moving-increments-test": (
+        "m2/alfven/moving_increments/README.md", (), [f"{M2}/alfven/moving_increments/test_increments.py"], None),
+    "advective-test": ("m2/alfven/moving_increments/README.md", (), [f"{M2}/alfven/cleaning/test_advective.py"], None),
+    "advective-archive": ("m2/alfven/moving_increments/README.md", (), [f"{M2}/alfven/cleaning/test_advective_archive.py"], None),
+    "joint-trace-test": ("m2/irregular-joint-trace/README.md", ("reana",), [f"{TRACE}/test_joint.py"], None),
+    "joint-review-test": ("m2/irregular-joint-trace/README.md", ("reana",), [f"{TRACE}/test_review.py"], None),
+    "joint-trace": (
+        "m2/irregular-joint-trace/README.md", ("reana",), [f"{TRACE}/review.py", f"{TRACE}/observations.tar.gz"],
+        f"{TRACE}/review.json"),
+    "pair-response": (
+        "cosmology/treepm/pair-response/spacing-50/README.md", (), [f"{PAIRS}/check.py"], f"{PAIRS}/report.json"),
     "divergence-consistency": (
         "m2/divergence-consistency/README.md",
         ("reana", QUARTIC, f"{M2}/irregular-quartic-fields", f"{M2}/alfven", f"{M2}/quintic-stokes"),
@@ -204,7 +224,7 @@ OLD = {
 
 BITWISE = (
     "witness", "nonlinear", "screened", "prediction", "axial",
-    "quartic-fields", "quintic-stokes", "edge-flux", "edge-accuracy")
+    "quartic-fields", "quintic-stokes", "edge-flux", "edge-accuracy", "joint-trace")
 
 # Some replays start workers and rely on fork, which newer Pythons no longer
 # choose. Everything else runs as with `python3 SCRIPT`.
