@@ -171,11 +171,14 @@ impl StencilKeys3 {
             return !smooth
                 && (std::ptr::eq(self, cut.parent.as_ref()) || self.rows == cut.parent.rows);
         }
-        self.rows.len() == next.fits.len()
+        let Ok(fits) = next.full_fits() else {
+            return false;
+        };
+        self.rows.len() == fits.len()
             && self
                 .rows
                 .iter()
-                .zip(next.fits.iter())
+                .zip(fits)
                 .zip(next.mesh.cell_metrics())
                 .enumerate()
                 .all(|(i, ((row, fit), cell))| {
@@ -424,7 +427,7 @@ impl SharedFaceCurl3 {
         Ok(Self {
             mesh,
             covariances,
-            fits,
+            fits: Fits::Complete(fits),
             cut: Some(Box::new(Cut {
                 parent: Arc::clone(parent),
                 slots,
@@ -528,7 +531,7 @@ impl SharedFaceCurl3 {
         if self.cut.is_some() {
             return Err(FitError3::InvalidSample);
         }
-        Ok(&self.fits)
+        self.fits.all(&self.mesh)
     }
 
     pub(crate) fn same_stencils(&self, next: &Self, smooth_cutoff: bool) -> bool {
@@ -538,8 +541,9 @@ impl SharedFaceCurl3 {
         if let Some(cut) = &next.cut {
             return cut.parent.matches(self, smooth_cutoff);
         }
-        let a = self.fits.as_ref();
-        let b = next.fits.as_ref();
+        let (Ok(a), Ok(b)) = (self.full_fits(), next.full_fits()) else {
+            return false;
+        };
         if smooth_cutoff {
             return a.len() == b.len() && a.iter().chain(b).all(|fit| fit.rings == 0);
         }
@@ -556,14 +560,15 @@ impl SharedFaceCurl3 {
     }
 
     pub(crate) fn local_fit(&self, i: usize) -> Option<&MeshFit3> {
-        self.fits.get(match &self.cut {
-            Some(cut) => *cut.slots.get(i)?,
-            None => i,
-        })
+        self.fit(i).ok()
     }
 
     pub(crate) fn fit(&self, i: usize) -> Result<&MeshFit3, FitError3> {
-        self.local_fit(i).ok_or(FitError3::InvalidSample)
+        let slot = match &self.cut {
+            Some(cut) => *cut.slots.get(i).ok_or(FitError3::InvalidSample)?,
+            None => i,
+        };
+        self.fits.get(&self.mesh, slot)
     }
 }
 
@@ -763,17 +768,17 @@ mod tests {
             .is_err()
         );
         let keys = part.cut.as_ref().unwrap().parent.clone();
-        let fits = Arc::downgrade(&op.fits);
+        let fits = Arc::downgrade(op.fits.complete());
         assert!(keys.matches(&op, false));
         assert!(cut(&part).is_err());
         assert!(part.routing_owners(0).eq(op.routing_owners(0)));
         assert!(op.same_stencils(&part, false));
         // Change just the parent ring choice, then just the real-owner
         // mapping. Neither defect may be masked by a successful new fit.
-        let original = op.fits[0].rings;
-        Arc::make_mut(&mut op.fits)[0].rings = original + 1;
+        let original = op.fits.complete()[0].rings;
+        Arc::make_mut(op.fits.complete())[0].rings = original + 1;
         assert!(cut(&op).is_err());
-        let target = &mut Arc::make_mut(&mut op.fits)[0];
+        let target = &mut Arc::make_mut(op.fits.complete())[0];
         target.rings = original;
         target.owners[0] = (target.owners[0] + 1) % sites.len();
         assert!(cut(&op).is_err());

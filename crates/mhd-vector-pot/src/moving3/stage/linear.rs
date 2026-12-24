@@ -2,10 +2,16 @@
 //! Only the owner computes induction. Gas reconstruction can be delegated
 //! independently, so it also needs both endpoints of each assigned solve.
 use super::*;
+use std::sync::OnceLock;
+
+type Fitted = std::result::Result<Box<CellFits>, String>;
 
 pub(in super::super) struct LinearFits {
     rows: Vec<CellFits>,
     slots: Option<Vec<usize>>,
+    /// Among peers, the fits this process has used.
+    on_demand: Option<(Arc<SharedFaceCurl3>, Vec<OnceLock<Fitted>>)>,
+    complete: OnceLock<Vec<CellFits>>,
 }
 
 impl LinearFits {
@@ -18,7 +24,12 @@ impl LinearFits {
             let rows = parallel::map(n, |i| CellFits::build(mesh, i))
                 .into_iter()
                 .collect::<Result<_>>()?;
-            return Ok(Self { rows, slots: None });
+            return Ok(Self {
+                rows,
+                slots: None,
+                on_demand: None,
+                complete: OnceLock::new(),
+            });
         };
         // Deduplicate work, never repeated samples from different images.
         let mut slots = vec![usize::MAX; n];
@@ -40,10 +51,36 @@ impl LinearFits {
         Ok(Self {
             rows,
             slots: Some(slots),
+            on_demand: None,
+            complete: OnceLock::new(),
         })
     }
 
+    /// Build a fit when it is first used.
+    pub(in super::super) fn on_demand(op: &Arc<SharedFaceCurl3>) -> Self {
+        let cells = op.mesh().cell_count();
+        Self {
+            rows: Vec::new(),
+            slots: None,
+            on_demand: Some((
+                Arc::clone(op),
+                (0..cells).map(|_| OnceLock::new()).collect(),
+            )),
+            complete: OnceLock::new(),
+        }
+    }
+
     pub(in super::super) fn fit(&self, i: usize) -> Result<&CellFits> {
+        if let Some((op, cells)) = &self.on_demand {
+            let fitted = cells
+                .get(i)
+                .ok_or("linear fit outside moving mesh")?
+                .get_or_init(|| {
+                    let fit = CellFits::build(op.mesh(), i);
+                    fit.map(Box::new).map_err(|e| e.to_string())
+                });
+            return fitted.as_deref().map_err(|e| e.clone().into());
+        }
         let slot = match &self.slots {
             Some(slots) => *slots.get(i).ok_or("linear fit outside moving mesh")?,
             None => i,
@@ -54,6 +91,13 @@ impl LinearFits {
     }
 
     pub(in super::super) fn full(&self) -> Result<&[CellFits]> {
+        if let Some((op, _)) = &self.on_demand {
+            if let Some(rows) = self.complete.get() {
+                return Ok(rows);
+            }
+            let all = Self::build(op.mesh(), None)?;
+            return Ok(self.complete.get_or_init(|| all.rows));
+        }
         if self.slots.is_some() {
             return Err("full reconstruction requires complete linear fits".into());
         }
@@ -61,7 +105,8 @@ impl LinearFits {
     }
 
     pub(in super::super) fn len(&self) -> usize {
-        self.rows.len()
+        let cells = self.on_demand.as_ref().map(|(_, cells)| cells.len());
+        cells.unwrap_or(self.rows.len())
     }
 
     pub(in super::super) fn restricted(&self) -> bool {

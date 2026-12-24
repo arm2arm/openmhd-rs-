@@ -34,13 +34,19 @@ TRACE, WITNESS = f"{M2}/irregular-joint-trace", f"{M2}/irregular-feasibility"
 NONLINEAR, SCREENED = f"{M2}/irregular-nonlinear", f"{M2}/irregular-screened"
 AXIAL, QUINTIC = f"{M2}/irregular-components", f"{M2}/quintic-direction"
 QUARTIC, VOLUME = f"{M2}/irregular-quartic", f"{M4}/adaptation/volume"
+BUDGET, EDGE = f"{M2}/irregular-divergence-budget", f"{M2}/irregular-edge-flux"
+FIELDS = ("reana", QUARTIC, f"{M2}/irregular-quartic-fields", f"{M2}/alfven", EDGE, f"{EDGE}/accuracy", f"{M2}/quintic-stokes")
 PATHS = ("reana", TRACE, WITNESS, NONLINEAR, SCREENED)
 CONTACT = "tests/reference/m4_contact_gravity/6f7901a721"
 GALAXY, EVENTS = "docs/galaxy/results", "tests/reference/m2_transient_face"
 ADAPT, OWNERS = f"{M4}/adaptation", "tests/reference/m4_adaptation"
 CURL, TEMPORAL = f"{GALAXY}/m2c_moving/shared-face", f"{GALAXY}/m2c_temporal/5bb4df82c0"
+PAIRS = "benchmarks/cosmology/treepm/pair-response/spacing-50"
 CLOUD = "benchmarks/gravity/gas-blob-moving-100"
 FALL = f"{CLOUD}/evidence/20261211-one-tff"
+WAVES, MOVERS = "tests/reference/m2c_oblique_wave", "tests/reference/m3_moving_owners"
+MOVED, REFINE = f"{M4}/moving-bins/owners", f"{VOLUME}/work/flux/refine"
+REUSE = "tests/reference/m1_pressure_campaign/reuse"
 
 
 def galaxy(page, script, *words, expected):
@@ -51,6 +57,25 @@ def galaxy(page, script, *words, expected):
 CASES = {
     "moving-modes-test": ("m2/alfven/moving_modes/README.md", (), [f"{M2}/alfven/moving_modes/test_measure.py"], None),
     "moving-modes": ("m2/alfven/moving_modes/README.md", (), [f"{M2}/alfven/moving_modes/measure.py"], None),
+    "centroid-fit-test": ("m2/alfven/centroid_fit/README.md", (f"{M2}/alfven",), [f"{M2}/alfven/centroid_fit/test_centroid.py"], None),
+    "centroid-fit": (
+        "m2/alfven/centroid_fit/README.md", (f"{M2}/alfven",), [f"{M2}/alfven/centroid_fit/centroid.py"],
+        f"{M2}/alfven/centroid_fit/result.json"),
+    "opening-factors-test": ("m2/alfven/opening_factors/README.md", (f"{M2}/alfven",), [f"{M2}/alfven/opening_factors/test_factor.py"], None),
+    "opening-factors": (
+        "m2/alfven/opening_factors/README.md", (f"{M2}/alfven",), [f"{M2}/alfven/opening_factors/factor.py"],
+        f"{M2}/alfven/opening_factors/result.json"),
+    "moving-increments-test": (
+        "m2/alfven/moving_increments/README.md", (), [f"{M2}/alfven/moving_increments/test_increments.py"], None),
+    "advective-test": ("m2/alfven/moving_increments/README.md", (), [f"{M2}/alfven/cleaning/test_advective.py"], None),
+    "advective-archive": ("m2/alfven/moving_increments/README.md", (), [f"{M2}/alfven/cleaning/test_advective_archive.py"], None),
+    "joint-trace-test": ("m2/irregular-joint-trace/README.md", ("reana",), [f"{TRACE}/test_joint.py"], None),
+    "joint-review-test": ("m2/irregular-joint-trace/README.md", ("reana",), [f"{TRACE}/test_review.py"], None),
+    "joint-trace": (
+        "m2/irregular-joint-trace/README.md", ("reana",), [f"{TRACE}/review.py", f"{TRACE}/observations.tar.gz"],
+        f"{TRACE}/review.json"),
+    "pair-response": (
+        "cosmology/treepm/pair-response/spacing-50/README.md", (), [f"{PAIRS}/check.py"], f"{PAIRS}/report.json"),
     "divergence-consistency": (
         "m2/divergence-consistency/README.md",
         ("reana", QUARTIC, f"{M2}/irregular-quartic-fields", f"{M2}/alfven", f"{M2}/quintic-stokes"),
@@ -78,6 +103,29 @@ CASES = {
     "prediction": ("m2/irregular-screened/PREDICTION.md", PATHS, [f"{SCREENED}/score_prediction.py", f"{SCREENED}/predictions.tar.gz"], None),
     "axial": ("m2/irregular-components/AXIAL.md", PATHS, [f"{AXIAL}/axial.py", "--replay", f"{AXIAL}/axial"], f"{AXIAL}/axial/audit.json"),
     "planar-motion": ("m2/planar-motion/README.md", (), [f"{M2}/planar-motion/replay.py", "tests/reference/m2_planar_motion/184ffe86d0"], None),
+    "trace-step": ("m2/irregular-curl/README.md", ("reana",), [f"{M2}/irregular-curl/test_trace_step.py"], None),
+    "curl-profiles-test": ("m2/irregular-curl/README.md", ("reana",), [f"{M2}/irregular-curl/test_review.py"], None),
+    "curl-profiles": (
+        "m2/irregular-curl/README.md", ("reana",),
+        [f"{M2}/irregular-curl/review.py", f"{M2}/irregular-curl/observations.tar.gz"], f"{M2}/irregular-curl/review.json"),
+    "divergence-budget-test": ("m2/irregular-divergence-budget/README.md", ("reana",), [f"{BUDGET}/test_budget.py"], None),
+    "divergence-budget": (
+        "m2/irregular-divergence-budget/README.md", ("reana",), [f"{BUDGET}/budget.py"], f"{BUDGET}/result.json"),
+    "quartic-fields-test": ("m2/irregular-quartic-fields/README.md", FIELDS, [f"{M2}/irregular-quartic-fields/test_fields.py"], None),
+    "quartic-fields": (
+        "m2/irregular-quartic-fields/README.md", FIELDS,
+        [f"{M2}/irregular-quartic-fields/review.py", f"{M2}/irregular-quartic-fields/observations.tar.gz", "{out}"],
+        f"{M2}/irregular-quartic-fields/review.json"),
+    "quintic-stokes-test": ("m2/quintic-stokes/README.md", FIELDS, [f"{M2}/quintic-stokes/test_quintic.py"], None),
+    "quintic-attribution": ("m2/quintic-stokes/README.md", FIELDS, [f"{M2}/quintic-stokes/test_attribution.py"], None),
+    "quintic-stokes": ("m2/quintic-stokes/README.md", FIELDS, [f"{M2}/quintic-stokes/verify.py"], None),
+    "moving-cubic-test": ("m2/alfven/moving_cubic/README.md", FIELDS, [f"{M2}/alfven/moving_cubic/test_cubic.py"], None),
+    "edge-flux-test": ("m2/irregular-edge-flux/README.md", FIELDS, [f"{EDGE}/test_flux.py"], None),
+    "edge-flux": ("m2/irregular-edge-flux/README.md", FIELDS, [f"{EDGE}/flux.py", f"{EDGE}/observed"], f"{EDGE}/observed/verdict.json"),
+    "edge-accuracy-test": ("m2/irregular-edge-flux/accuracy/README.md", FIELDS, [f"{EDGE}/accuracy/test_accuracy.py"], None),
+    "edge-accuracy": (
+        "m2/irregular-edge-flux/accuracy/README.md", FIELDS,
+        [f"{EDGE}/accuracy/accuracy.py", f"{EDGE}/accuracy/observed"], f"{EDGE}/accuracy/observed/verdict.json"),
     "volume-contact": ("m4/adaptation/volume/CONTACT.md", (), [f"{VOLUME}/verify_contact.py"], None),
     "volume-grid": ("m4/adaptation/volume/grid/README.md", (), [f"{VOLUME}/grid/check_grid.py", "--workers", "4"], None),
     "volume-continuity": ("m4/adaptation/volume/grid/README.md", (), [f"{VOLUME}/grid/continuity.py", "--workers", "4"], None),
@@ -165,6 +213,56 @@ CASES = {
         "m2/events/MASS.md", (),
         ["{old}/review_mass.py", f"{EVENTS}_mass/790d0cab73", f"{EVENTS}_area", EVENTS, "{out}"],
         f"{EVENTS}_mass/790d0cab73/family.json"),
+    "advective-screen-test": ("m2/alfven/moving_cubic/README.md", (), [f"{M2}/alfven/cleaning/test_screen.py"], None),
+    "integer-bounds": (f"{WAVES}/b01-integer-bounds-20261215/README.md", (), [f"{M2}/alfven/cleaning/verify_integer_bounds.py"], None),
+    "gauge-windows": (f"{WAVES}/b01-gauge-20261214/README.md", (), ["scripts/check_b01_gauge.py"], None),
+    "gauge-windows-108": (f"{WAVES}/b01-gauge-w108-20261220/README.md", (), ["scripts/check_b01_extension.py", "--through", "108"], None),
+    "transport-characteristics": ("m2/advection/ARCHIVE_REPLAY.md", (), [f"{M2}/advection/replay_characteristic.py"], None),
+    "two-contacts-test": ("m2/events/TWO_CONTACTS.md", (), [f"{M2}/events/test_two_contacts.py"], None),
+    "two-contact-levels-test": ("m2/events/TWO_CONTACTS.md", (), [f"{M2}/events/test_two_contact_levels.py"], None),
+    "feasibility-test": ("m2/irregular-feasibility/README.md", PATHS, [f"{WITNESS}/test_feasibility.py"], None),
+    "nonlinear-test": ("m2/irregular-nonlinear/README.md", PATHS, [f"{NONLINEAR}/test_nonlinear.py"], None),
+    "axial-test": ("m2/irregular-components/README.md", PATHS, [f"{AXIAL}/test_audit.py"], None),
+    "prediction-test": ("m2/irregular-screened/PREDICTION.md", PATHS, [f"{SCREENED}/test_prediction.py"], None),
+    "parallel-evidence": ("docs/M3_PARALLEL_RESULTS.md", (), ["reana/m3/verify_evidence.py", "tests/reference/m3_parallel"], None),
+    "opening-geometry": ("m4/moving-bins/owners/geometry/opening/README.md", (), [f"{MOVED}/geometry/opening/analyze_opening.py", f"{MOVERS}/22959bc2a3"], None),
+    "matrix-assembly": ("m4/moving-bins/owners/projection/assembly/README.md", (), [f"{MOVED}/projection/assembly/analyze.py", f"{MOVERS}/741ad71e35"], None),
+    "owner-metric": ("m4/moving-bins/owners/projection/metric/README.md", (), [f"{MOVED}/projection/metric/analyze.py", f"{MOVERS}/7f757efdc6"], None),
+    "two-bin-scaling": ("m4/moving-bins/owners/scaling/README.md", (), [f"{MOVED}/scaling/replay_scaling.py"], None),
+    "compact-rows": ("m4/moving-bins/owners/scaling/compact/README.md", (), [f"{MOVED}/scaling/compact/review_compact.py"], None),
+    "fit-scaling": ("m4/moving-bins/owners/scaling/fits/README.md", (), [f"{MOVED}/scaling/fits/replay_fits.py"], None),
+    "linear-scaling": ("m4/moving-bins/owners/scaling/linear/README.md", (), [f"{MOVED}/scaling/linear/replay_linear.py"], None),
+    "peer-scaling": (
+        "m4/moving-bins/owners/scaling/peers/README.md", (), [f"{MOVED}/scaling/peers/review_peers.py"],
+        "tests/reference/m3_projection_peers/bc7ecaaf8d/slurm-summary.json"),
+    "synchronized-scaling": (
+        "m4/moving-bins/owners/scaling/synchronized/PLAN.md", (), [f"{MOVED}/scaling/synchronized/review_sync.py"],
+        "tests/reference/m3_synchronized_rows/a3dd25d1e5/slurm-summary.json"),
+    "gravity-blocks": ("m4/gravity-clocks/README.md", (), [f"{M4}/gravity-clocks/analyze.py"], None),
+    "vortex-prefix": ("m4/drift-steps/scale/README.md", (), [f"{M4}/drift-steps/scale/review_prefix.py"], None),
+    "vortex-test": ("m4/drift-steps/scale/RESULTS.md", (), [f"{M4}/drift-steps/scale/test_vortex.py"], None),
+    "sampling-test": ("m4/adaptation/force_reference/SAMPLING.md", (), [f"{M4}/adaptation/force_reference/test_sampling.py"], None),
+    "force-work-test": ("m4/adaptation/volume/work/force/README.md", (), [f"{VOLUME}/work/force/test_verify.py"], None),
+    "refine-mesh-test": ("m4/adaptation/volume/work/flux/refine/REPRODUCE.md", (), [f"{REFINE}/test_mesh.py"], None),
+    "refine-controls-test": ("m4/adaptation/volume/work/flux/refine/REPRODUCE.md", (), [f"{REFINE}/test_controls.py"], None),
+    "refine-sampling-test": ("m4/adaptation/volume/work/flux/refine/REPRODUCE.md", (), [f"{REFINE}/test_sampling.py"], None),
+    "refine-orders-test": ("m4/adaptation/volume/work/flux/refine/REPRODUCE.md", (), [f"{REFINE}/test_refinement.py"], None),
+    "refine-particles-test": ("m4/adaptation/volume/work/flux/refine/REPRODUCE.md", (), [f"{REFINE}/particles/test_sample.py"], None),
+    "gas-plane-test": ("m4/adaptation/volume/work/flux/refine/fluid/README.md", (), [f"{REFINE}/fluid/test_moving.py"], None),
+    "gas-cadence-test": ("m4/adaptation/volume/work/flux/refine/fluid/cadence/README.md", (), [f"{REFINE}/fluid/cadence/test_cadence.py"], None),
+    "gas-paths-test": ("m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/README.md", (), [f"{REFINE}/fluid/cadence/motion/test_paths.py"], None),
+    "matched-boxes": ("docs/C1_PERIODIC_DARK_MATTER.md", (), ["benchmarks/cosmology/replay_matched_boxes.py"], None),
+    "core-flux-test": ("docs/CORE_FLUX_VALIDATION.md", (), ["scripts/test_core_flux_validation.py"], None),
+    "wave-loop-test": ("tests/reference/m1_completion/ai_review/README.md", (), ["scripts/test_m1_wave_loop.py"], None),
+    "completion-archive-test": ("tests/reference/m1_completion/ai_review/README.md", (), ["scripts/test_m1_archive.py"], None),
+    "completion-snapshots": ("tests/reference/m1_completion/ai_review/README.md", (), ["tests/reference/m1_completion/ai_review/snapshot_check.py"], None),
+    "final-acceptance": (
+        "tests/reference/m1_final_acceptance/README.md", (),
+        ["tests/reference/m1_final_acceptance/evidence/verify_final_review_evidence.py", "--outer", "tests/reference/m1_final_acceptance"], None),
+    "reuse-parity": (f"{REUSE}_short/README.md", (), [f"{REUSE}_short/verify_parity.py"], None),
+    "reuse-shock": (f"{REUSE}_shock_reference/README.md", (), [f"{REUSE}_shock_reference/reduce_reference.py", f"{REUSE}_shock_reference", "{tmp}/shock"], None),
+    "incident-clocks": ("m3/incident-clocks/README.md", (), ["benchmarks/m3/incident-clocks/verify_incident.py"], None),
+    "peer-faces": ("m3/peer-faces/README.md", (), ["benchmarks/m3/peer-faces/verify_faces.py"], None),
 }
 
 # Commits of the original files for {old}. A shallow clone has to fetch them.
@@ -177,7 +275,9 @@ OLD = {
     }),
 }
 
-BITWISE = ("witness", "nonlinear", "screened", "prediction", "axial")
+BITWISE = (
+    "witness", "nonlinear", "screened", "prediction", "axial",
+    "quartic-fields", "quintic-stokes", "edge-flux", "edge-accuracy", "joint-trace")
 
 # Some replays start workers and rely on fork, which newer Pythons no longer
 # choose. Everything else runs as with `python3 SCRIPT`.
