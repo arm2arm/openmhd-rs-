@@ -1,0 +1,596 @@
+//! Compressible gas on a moving Voronoi mesh.
+//!
+//! One step evaluates the fluxes twice, on the old and on the new mesh, and
+//! takes their mean (Pakmor et al. 2016). Both evaluations use the gradients of
+//! the old mesh. The new mesh serves again as the old one of the next step.
+
+use crate::{
+    vector::{Vec3, add, dot, norm, scale, shift, sub},
+    voronoi::{Domain, Mesh, MeshError, Shape, WALL},
+};
+use rayon::prelude::*;
+
+/// Number of quantities carried with the gas mass.
+pub const TRACERS: usize = 2;
+const FIELDS: usize = 5 + TRACERS;
+type Row = [f64; FIELDS];
+
+/// Contents of a cell.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Conserved {
+    pub mass: f64,
+    pub momentum: Vec3,
+    /// Thermal and kinetic energy.
+    pub energy: f64,
+    /// Masses of the tracers.
+    pub tracers: [f64; TRACERS],
+}
+
+impl Conserved {
+    pub fn velocity(&self) -> Vec3 {
+        scale(1.0 / self.mass, self.momentum)
+    }
+
+    pub fn thermal(&self) -> f64 {
+        self.energy - 0.5 * dot(self.momentum, self.momentum) / self.mass
+    }
+
+    /// Changes the velocity and keeps the thermal energy.
+    pub fn kick(&mut self, change: Vec3) {
+        let before = self.momentum;
+        self.momentum = shift(before, self.mass, change);
+        self.energy += dot(before, change) + 0.5 * self.mass * dot(change, change);
+    }
+}
+
+/// State of the gas at a point.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Primitive {
+    pub density: f64,
+    pub velocity: Vec3,
+    pub pressure: f64,
+    /// Tracer masses per gas mass.
+    pub tracers: [f64; TRACERS],
+}
+
+impl Primitive {
+    fn row(&self) -> Row {
+        let mut row = [0.0; FIELDS];
+        row[0] = self.density;
+        row[1..4].copy_from_slice(&self.velocity);
+        row[4] = self.pressure;
+        row[5..].copy_from_slice(&self.tracers);
+        row
+    }
+
+    fn from_row(row: Row) -> Self {
+        Self {
+            density: row[0],
+            velocity: [row[1], row[2], row[3]],
+            pressure: row[4],
+            tracers: std::array::from_fn(|k| row[5 + k]),
+        }
+    }
+
+    fn usable(&self) -> bool {
+        self.density > 0.0
+            && self.pressure > 0.0
+            && self.density.is_finite()
+            && self.pressure.is_finite()
+    }
+
+    /// The state behind a wall.
+    fn mirrored(&self, normal: Vec3) -> Self {
+        let velocity = shift(self.velocity, -2.0 * dot(self.velocity, normal), normal);
+        Self { velocity, ..*self }
+    }
+}
+
+/// Reasons for which a step is refused. The gas keeps its old state.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GasError {
+    Mesh(MeshError),
+    /// The step would leave a cell without mass or thermal energy.
+    Empty(usize),
+}
+
+impl std::fmt::Display for GasError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Mesh(error) => error.fmt(formatter),
+            Self::Empty(cell) => write!(formatter, "cell {cell} would lose all mass or energy"),
+        }
+    }
+}
+
+impl std::error::Error for GasError {}
+
+impl From<MeshError> for GasError {
+    fn from(error: MeshError) -> Self {
+        Self::Mesh(error)
+    }
+}
+
+/// Motion of the sites.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Motion {
+    /// The sites stay where they are.
+    Fixed,
+    /// The sites follow the gas and are steered towards the centres of their cells.
+    Flow,
+}
+
+/// The gas and its mesh.
+pub struct Gas {
+    pub domain: Domain,
+    pub gamma: f64,
+    pub motion: Motion,
+    pub sites: Vec<Vec3>,
+    pub cells: Vec<Conserved>,
+    pub mesh: Mesh,
+}
+
+impl Gas {
+    /// Builds the mesh and fills each cell from the state at its centre.
+    pub fn new(
+        domain: Domain,
+        gamma: f64,
+        motion: Motion,
+        sites: Vec<Vec3>,
+        state: impl Fn(Vec3) -> Primitive + Sync,
+    ) -> Result<Self, GasError> {
+        let mesh = Mesh::new(&sites, domain, &[])?;
+        let cells = (0..sites.len())
+            .into_par_iter()
+            .map(|cell| {
+                let shape = &mesh.shapes[cell];
+                let q = state(domain.wrap(add(sites[cell], shape.center)));
+                conserved(&q, shape.volume, gamma)
+            })
+            .collect();
+        Ok(Self {
+            domain,
+            gamma,
+            motion,
+            sites,
+            cells,
+            mesh,
+        })
+    }
+
+    pub fn len(&self) -> usize {
+        self.cells.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.cells.is_empty()
+    }
+
+    /// Mean state of a cell.
+    pub fn primitive(&self, cell: usize) -> Primitive {
+        let (q, volume) = (&self.cells[cell], self.mesh.shapes[cell].volume);
+        Primitive {
+            density: q.mass / volume,
+            velocity: q.velocity(),
+            pressure: (self.gamma - 1.0) * q.thermal() / volume,
+            tracers: q.tracers.map(|tracer| tracer / q.mass),
+        }
+    }
+
+    /// Centre of mass of a cell.
+    pub fn center(&self, cell: usize) -> Vec3 {
+        add(self.sites[cell], self.mesh.shapes[cell].center)
+    }
+
+    /// Speed of sound in a cell.
+    pub fn sound(&self, cell: usize) -> f64 {
+        let q = &self.cells[cell];
+        (self.gamma * (self.gamma - 1.0) * q.thermal() / q.mass)
+            .max(0.0)
+            .sqrt()
+    }
+
+    /// Builds the mesh again after sites were added, removed or moved.
+    pub fn remesh(&mut self) -> Result<(), GasError> {
+        self.mesh = Mesh::new(&self.sites, self.domain, &[])?;
+        Ok(())
+    }
+
+    /// Prepares a step: states, gradients and velocities of the sites.
+    pub fn prepare(&self) -> Prepared {
+        let states: Vec<_> = (0..self.len())
+            .into_par_iter()
+            .map(|cell| self.primitive(cell))
+            .collect();
+        let slopes: Vec<_> = (0..self.len())
+            .into_par_iter()
+            .with_min_len(64)
+            .map(|cell| self.slopes(cell, &states))
+            .collect();
+        let velocities: Vec<_> = (0..self.len())
+            .into_par_iter()
+            .map(|cell| self.site_velocity(cell, &states[cell], &slopes[cell]))
+            .collect();
+        // Radius over the fastest signal, relative to the moving site.
+        let courant = (0..self.len())
+            .into_par_iter()
+            .map(|cell| {
+                let signal = self.sound(cell) + norm(sub(states[cell].velocity, velocities[cell]));
+                radius(&self.mesh.shapes[cell]) / signal
+            })
+            .reduce(|| f64::INFINITY, f64::min);
+        Prepared {
+            states,
+            slopes,
+            velocities,
+            courant,
+        }
+    }
+
+    fn site_velocity(&self, cell: usize, state: &Primitive, slopes: &[Vec3; FIELDS]) -> Vec3 {
+        if self.motion == Motion::Fixed {
+            return [0.0; 3];
+        }
+        let shape = &self.mesh.shapes[cell];
+        let (radius, distance) = (radius(shape), norm(shape.center));
+        // Springel (2010), Eq. (63), with the shear added to the speed of sound.
+        let part = ((distance / (0.25 * radius) - 0.9) / 0.2).clamp(0.0, 1.0);
+        if part == 0.0 {
+            return state.velocity;
+        }
+        let shear = (1..4)
+            .map(|k| dot(slopes[k], slopes[k]))
+            .sum::<f64>()
+            .sqrt();
+        let speed = self.sound(cell) + radius * shear;
+        shift(state.velocity, part * speed / distance, shape.center)
+    }
+
+    /// Limited gradients of all fields: least squares over the neighbours.
+    fn slopes(&self, cell: usize, states: &[Primitive]) -> [Vec3; FIELDS] {
+        let here = states[cell].row();
+        let center = self.mesh.shapes[cell].center;
+        let mut matrix = [[0.0; 3]; 3];
+        let mut right = [[0.0; 3]; FIELDS];
+        let (mut low, mut high) = (here, here);
+        for &index in self.mesh.faces_of(cell) {
+            let face = &self.mesh.faces[index as usize];
+            let (row, offset);
+            if face.right == WALL {
+                row = states[cell].mirrored(face.normal).row();
+                let depth = dot(sub(face.from_left, center), face.normal);
+                offset = scale(2.0 * depth, face.normal);
+            } else {
+                let left = face.left as usize == cell;
+                let other = if left { face.right } else { face.left } as usize;
+                let place = if left {
+                    face.offset
+                } else {
+                    scale(-1.0, face.offset)
+                };
+                row = states[other].row();
+                offset = sub(add(place, self.mesh.shapes[other].center), center);
+            }
+            let weight = face.area / dot(offset, offset);
+            for a in 0..3 {
+                for b in 0..3 {
+                    matrix[a][b] += weight * offset[a] * offset[b];
+                }
+            }
+            for k in 0..FIELDS {
+                right[k] = shift(right[k], weight * (row[k] - here[k]), offset);
+                low[k] = low[k].min(row[k]);
+                high[k] = high[k].max(row[k]);
+            }
+        }
+        let Some(inverse) = invert(matrix) else {
+            return [[0.0; 3]; FIELDS];
+        };
+        let mut slopes = right.map(|r| inverse.map(|line| dot(line, r)));
+        // No value at a face centre may leave the range of the neighbours.
+        for &index in self.mesh.faces_of(cell) {
+            let face = &self.mesh.faces[index as usize];
+            let left = face.left as usize == cell;
+            let site = if left {
+                face.from_left
+            } else {
+                sub(face.from_left, face.offset)
+            };
+            let place = sub(site, center);
+            for k in 0..FIELDS {
+                let change = dot(slopes[k], place);
+                let room = if change > 0.0 {
+                    high[k] - here[k]
+                } else {
+                    low[k] - here[k]
+                };
+                if change != 0.0 && room / change < 1.0 {
+                    slopes[k] = scale(room / change, slopes[k]);
+                }
+            }
+        }
+        slopes
+    }
+
+    /// Advances the gas by one step. Nothing changes if this returns an error.
+    pub fn step(&mut self, prepared: &Prepared, dt: f64) -> Result<(), GasError> {
+        let Prepared {
+            states,
+            slopes,
+            velocities,
+            ..
+        } = prepared;
+        let mut velocities = velocities.clone();
+        let first = self.fluxes(&self.mesh, states, slopes, &velocities);
+        let mut sites = self.sites.clone();
+        for (site, velocity) in sites.iter_mut().zip(&mut velocities) {
+            let moved = self.domain.wrap(shift(*site, dt, *velocity));
+            // A site stops at a wall. The gas may still flow along it.
+            if self.domain.contains(moved) {
+                *site = moved;
+            } else {
+                *velocity = [0.0; 3];
+            }
+        }
+        let moved = self.motion == Motion::Flow;
+        let mesh;
+        let new_mesh = if moved {
+            mesh = Mesh::new(&sites, self.domain, &self.mesh.radii())?;
+            &mesh
+        } else {
+            &self.mesh
+        };
+        let predicted: Vec<_> = (0..self.len())
+            .into_par_iter()
+            .map(|cell| {
+                let next = self.predict(&states[cell], &slopes[cell], velocities[cell], dt);
+                if next.usable() { next } else { states[cell] }
+            })
+            .collect();
+        let second = self.fluxes(new_mesh, &predicted, slopes, &velocities);
+        let cells: Vec<_> = (0..self.len())
+            .into_par_iter()
+            .map(|cell| {
+                let mut row = to_row(&self.cells[cell]);
+                for (mesh, fluxes) in [(&self.mesh, &first), (new_mesh, &second)] {
+                    for &index in mesh.faces_of(cell) {
+                        let left = mesh.faces[index as usize].left as usize == cell;
+                        let factor = if left { -0.5 * dt } else { 0.5 * dt };
+                        for (value, flux) in row.iter_mut().zip(&fluxes[index as usize]) {
+                            *value += factor * flux;
+                        }
+                    }
+                }
+                from_row(row)
+            })
+            .collect();
+        let bad = cells
+            .par_iter()
+            .position_first(|q| !(q.mass > 0.0 && q.thermal() > 0.0 && q.energy.is_finite()));
+        if let Some(cell) = bad {
+            return Err(GasError::Empty(cell));
+        }
+        self.cells = cells;
+        if moved {
+            self.sites = sites;
+            self.mesh = mesh;
+        }
+        Ok(())
+    }
+
+    /// The state after `dt`, seen from the moving site.
+    fn predict(
+        &self,
+        state: &Primitive,
+        slopes: &[Vec3; FIELDS],
+        velocity: Vec3,
+        dt: f64,
+    ) -> Primitive {
+        let wind = sub(state.velocity, velocity);
+        let divergence = slopes[1][0] + slopes[2][1] + slopes[3][2];
+        let mut row = state.row();
+        for (value, slope) in row.iter_mut().zip(slopes) {
+            *value -= dt * dot(wind, *slope);
+        }
+        row[0] -= dt * state.density * divergence;
+        row[4] -= dt * self.gamma * state.pressure * divergence;
+        for k in 0..3 {
+            row[1 + k] -= dt * slopes[4][k] / state.density;
+        }
+        Primitive::from_row(row)
+    }
+
+    /// Flux times area through every face, from left to right.
+    fn fluxes(
+        &self,
+        mesh: &Mesh,
+        states: &[Primitive],
+        slopes: &[[Vec3; FIELDS]],
+        velocities: &[Vec3],
+    ) -> Vec<Row> {
+        let reconstruct = |cell: usize, place: Vec3| {
+            let offset = sub(place, mesh.shapes[cell].center);
+            let mut row = states[cell].row();
+            for (value, slope) in row.iter_mut().zip(&slopes[cell]) {
+                *value += dot(*slope, offset);
+            }
+            let state = Primitive::from_row(row);
+            if state.usable() { state } else { states[cell] }
+        };
+        mesh.faces
+            .par_iter()
+            .with_min_len(256)
+            .map(|face| {
+                let left = face.left as usize;
+                let inner = reconstruct(left, face.from_left);
+                let row = if face.right == WALL {
+                    let mut row = riemann(
+                        &inner,
+                        &inner.mirrored(face.normal),
+                        face.normal,
+                        self.gamma,
+                    );
+                    row[0] = 0.0;
+                    row[4..].fill(0.0);
+                    row
+                } else {
+                    let right = face.right as usize;
+                    let outer = reconstruct(right, sub(face.from_left, face.offset));
+                    let (a, b) = (velocities[left], velocities[right]);
+                    let from_middle = shift(face.from_left, -0.5, face.offset);
+                    let turn = dot(sub(a, b), from_middle) / dot(face.offset, face.offset);
+                    let frame = shift(scale(0.5, add(a, b)), turn, face.offset);
+                    moving_flux(&inner, &outer, face.normal, frame, self.gamma)
+                };
+                row.map(|flux| flux * face.area)
+            })
+            .collect()
+    }
+
+    /// Sums of mass, momentum, energy and tracers.
+    pub fn total(&self) -> Conserved {
+        let mut total = Conserved::default();
+        for q in &self.cells {
+            total.mass += q.mass;
+            total.momentum = add(total.momentum, q.momentum);
+            total.energy += q.energy;
+            for k in 0..TRACERS {
+                total.tracers[k] += q.tracers[k];
+            }
+        }
+        total
+    }
+}
+
+/// What a step needs from the old mesh.
+pub struct Prepared {
+    pub states: Vec<Primitive>,
+    slopes: Vec<[Vec3; FIELDS]>,
+    pub velocities: Vec<Vec3>,
+    /// Smallest cell radius over signal speed.
+    pub courant: f64,
+}
+
+/// Radius of a sphere with the volume of the cell.
+pub fn radius(shape: &Shape) -> f64 {
+    (0.75 / std::f64::consts::PI * shape.volume).cbrt()
+}
+
+/// Contents of a volume with a uniform state.
+pub fn conserved(q: &Primitive, volume: f64, gamma: f64) -> Conserved {
+    let mass = q.density * volume;
+    Conserved {
+        mass,
+        momentum: scale(mass, q.velocity),
+        energy: volume * q.pressure / (gamma - 1.0) + 0.5 * mass * dot(q.velocity, q.velocity),
+        tracers: q.tracers.map(|tracer| mass * tracer),
+    }
+}
+
+fn to_row(q: &Conserved) -> Row {
+    let mut row = [0.0; FIELDS];
+    row[0] = q.mass;
+    row[1..4].copy_from_slice(&q.momentum);
+    row[4] = q.energy;
+    row[5..].copy_from_slice(&q.tracers);
+    row
+}
+
+fn from_row(row: Row) -> Conserved {
+    Conserved {
+        mass: row[0],
+        momentum: [row[1], row[2], row[3]],
+        energy: row[4],
+        tracers: std::array::from_fn(|k| row[5 + k]),
+    }
+}
+
+/// Flux through a face that moves with the velocity `frame`.
+fn moving_flux(left: &Primitive, right: &Primitive, normal: Vec3, frame: Vec3, gamma: f64) -> Row {
+    let rest = |q: &Primitive| Primitive {
+        velocity: sub(q.velocity, frame),
+        ..*q
+    };
+    let mut row = riemann(&rest(left), &rest(right), normal, gamma);
+    let momentum = [row[1], row[2], row[3]];
+    row[4] += dot(frame, momentum) + 0.5 * row[0] * dot(frame, frame);
+    for k in 0..3 {
+        row[1 + k] += row[0] * frame[k];
+    }
+    row
+}
+
+/// HLLC flux of Toro, Spruce & Speares (1994) through a face at rest.
+fn riemann(left: &Primitive, right: &Primitive, normal: Vec3, gamma: f64) -> Row {
+    let (ul, ur) = (dot(left.velocity, normal), dot(right.velocity, normal));
+    let cl = (gamma * left.pressure / left.density).sqrt();
+    let cr = (gamma * right.pressure / right.density).sqrt();
+    // Roe averages bound the wave speeds (Einfeldt 1988).
+    let (wl, wr) = (left.density.sqrt(), right.density.sqrt());
+    let part = wl / (wl + wr);
+    let enthalpy =
+        |q: &Primitive, c: f64| c * c / (gamma - 1.0) + 0.5 * dot(q.velocity, q.velocity);
+    let mean = add(
+        scale(part, left.velocity),
+        scale(1.0 - part, right.velocity),
+    );
+    let h = part * enthalpy(left, cl) + (1.0 - part) * enthalpy(right, cr);
+    let c = ((gamma - 1.0) * (h - 0.5 * dot(mean, mean)))
+        .max(0.0)
+        .sqrt();
+    let u = dot(mean, normal);
+    let sl = (ul - cl).min(u - c);
+    let sr = (ur + cr).max(u + c);
+    let (ml, mr) = (left.density * (sl - ul), right.density * (sr - ur));
+    let middle = (right.pressure - left.pressure + ul * ml - ur * mr) / (ml - mr);
+    let (q, un, speed) = if middle >= 0.0 {
+        (left, ul, sl)
+    } else {
+        (right, ur, sr)
+    };
+    let energy = q.pressure / (gamma - 1.0) + 0.5 * q.density * dot(q.velocity, q.velocity);
+    // Flux of the chosen side.
+    let mut mass = q.density * un;
+    let mut momentum = shift(scale(mass, q.velocity), q.pressure, normal);
+    let mut power = un * (energy + q.pressure);
+    if (middle >= 0.0 && sl < 0.0) || (middle < 0.0 && sr > 0.0) {
+        let density = q.density * (speed - un) / (speed - middle);
+        let star = shift(q.velocity, middle - un, normal);
+        let specific =
+            energy / q.density + (middle - un) * (middle + q.pressure / (q.density * (speed - un)));
+        mass += speed * (density - q.density);
+        momentum = shift(
+            shift(momentum, speed * density, star),
+            -speed * q.density,
+            q.velocity,
+        );
+        power += speed * (density * specific - energy);
+    }
+    let mut row = [0.0; FIELDS];
+    row[0] = mass;
+    row[1..4].copy_from_slice(&momentum);
+    row[4] = power;
+    let source = if mass >= 0.0 { left } else { right };
+    for k in 0..TRACERS {
+        row[5 + k] = mass * source.tracers[k];
+    }
+    row
+}
+
+fn invert(m: [[f64; 3]; 3]) -> Option<[[f64; 3]; 3]> {
+    let minor = |a: usize, b: usize, c: usize, d: usize| m[a][c] * m[b][d] - m[a][d] * m[b][c];
+    let first = [minor(1, 2, 1, 2), -minor(1, 2, 0, 2), minor(1, 2, 0, 1)];
+    let determinant = dot(m[0], first);
+    let size = m[0][0] + m[1][1] + m[2][2];
+    if determinant.abs() <= 1e-12 * size.powi(3) || !determinant.is_finite() {
+        return None;
+    }
+    let cofactors = [
+        first,
+        [-minor(0, 2, 1, 2), minor(0, 2, 0, 2), -minor(0, 2, 0, 1)],
+        [minor(0, 1, 1, 2), -minor(0, 1, 0, 2), minor(0, 1, 0, 1)],
+    ];
+    Some(std::array::from_fn(|a| {
+        std::array::from_fn(|b| cofactors[b][a] / determinant)
+    }))
+}

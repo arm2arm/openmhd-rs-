@@ -1,0 +1,461 @@
+//! Voronoi cells of many moving sites in a box.
+//!
+//! Each cell starts as the box and is cut by the planes halfway to its
+//! neighbours, from near to far, until no farther site can reach it. A face is
+//! taken from the cell with the lower index only, so both cells share the same
+//! area, normal and centre. Coordinates are double precision. Unlike the
+//! reference geometry in `moving-mesh`, this one has no exact predicates: a face
+//! much smaller than the cell can appear or vanish by rounding.
+
+use crate::{
+    search::Search,
+    vector::{Vec3, add, cross, dot, norm, scale, shift, sub},
+};
+use rayon::prelude::*;
+
+/// Marks a face at the wall of the box.
+pub const WALL: u32 = u32::MAX;
+
+/// The region that the cells fill: a cube from the origin.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Domain {
+    pub width: f64,
+    /// Opposite sides are joined. Otherwise the sides are walls.
+    pub periodic: bool,
+}
+
+impl Domain {
+    /// Moves a point of a periodic box back into it.
+    pub fn wrap(&self, mut x: Vec3) -> Vec3 {
+        if self.periodic {
+            for value in &mut x {
+                *value = value.rem_euclid(self.width);
+                if *value >= self.width {
+                    *value = 0.0;
+                }
+            }
+        }
+        x
+    }
+
+    pub fn contains(&self, x: Vec3) -> bool {
+        x.iter().all(|value| *value >= 0.0 && *value < self.width)
+    }
+}
+
+/// A flat face between two cells or at a wall.
+#[derive(Clone, Copy, Debug)]
+pub struct Face {
+    pub left: u32,
+    /// The other cell, or [`WALL`].
+    pub right: u32,
+    pub area: f64,
+    /// Unit normal from left to right.
+    pub normal: Vec3,
+    /// Centre of the face from the site of the left cell.
+    pub from_left: Vec3,
+    /// Site of the right cell from the site of the left cell.
+    pub offset: Vec3,
+}
+
+/// Volume and centre of a cell.
+#[derive(Clone, Copy, Debug)]
+pub struct Shape {
+    pub volume: f64,
+    /// Centre of mass from the site.
+    pub center: Vec3,
+    /// Distance of the farthest vertex from the site.
+    pub reach: f64,
+}
+
+/// All cells and faces.
+pub struct Mesh {
+    pub shapes: Vec<Shape>,
+    pub faces: Vec<Face>,
+    /// For each cell, its faces: indices into `faces`.
+    starts: Vec<u32>,
+    members: Vec<u32>,
+}
+
+/// Reasons for which no mesh exists.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MeshError {
+    /// A site is outside the box or not finite.
+    Outside(usize),
+    /// Two sites are at the same place.
+    Coincident(usize),
+    /// Rounding made a cut inconsistent.
+    Cut(usize),
+}
+
+impl std::fmt::Display for MeshError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Outside(site) => write!(formatter, "site {site} is outside the box"),
+            Self::Coincident(site) => write!(formatter, "site {site} coincides with another"),
+            Self::Cut(site) => write!(formatter, "cell {site} could not be cut"),
+        }
+    }
+}
+
+impl std::error::Error for MeshError {}
+
+/// A convex polyhedron around the origin. All loops run anticlockwise seen from outside.
+#[derive(Default)]
+struct Polyhedron {
+    vertices: Vec<Vec3>,
+    /// Neighbour, its offset, and the range of the loop in `loops`.
+    sides: Vec<(u32, Vec3, u32, u32)>,
+    loops: Vec<u16>,
+    // Scratch space of `cut`.
+    distance: Vec<f64>,
+    renamed: Vec<u16>,
+    next_vertices: Vec<Vec3>,
+    next_sides: Vec<(u32, Vec3, u32, u32)>,
+    next_loops: Vec<u16>,
+    edges: Vec<(u16, u16, u16)>,
+    links: Vec<(u16, u16)>,
+}
+
+const GONE: u16 = u16::MAX;
+
+impl Polyhedron {
+    fn cuboid(&mut self, low: Vec3, high: Vec3) {
+        self.vertices.clear();
+        self.sides.clear();
+        self.loops.clear();
+        for corner in 0..8 {
+            self.vertices.push(std::array::from_fn(|k| {
+                if corner >> k & 1 == 0 {
+                    low[k]
+                } else {
+                    high[k]
+                }
+            }));
+        }
+        for ring in [
+            [0, 4, 6, 2],
+            [1, 3, 7, 5],
+            [0, 1, 5, 4],
+            [2, 6, 7, 3],
+            [0, 2, 3, 1],
+            [4, 5, 7, 6],
+        ] {
+            let first = self.loops.len() as u32;
+            self.loops.extend(ring);
+            self.sides.push((WALL, [0.0; 3], first, first + 4));
+        }
+    }
+
+    fn reach(&self) -> f64 {
+        self.vertices
+            .iter()
+            .map(|x| dot(*x, *x))
+            .fold(0.0, f64::max)
+    }
+
+    /// Keeps the part nearer to the origin than to `offset`. False if the cut is inconsistent.
+    fn cut(&mut self, neighbour: u32, offset: Vec3, squared: f64) -> bool {
+        self.distance.clear();
+        let mut outside = false;
+        for x in &self.vertices {
+            let distance = dot(*x, offset) - 0.5 * squared;
+            outside |= distance > 0.0;
+            self.distance.push(distance);
+        }
+        if !outside {
+            return true;
+        }
+        self.renamed.clear();
+        self.next_vertices.clear();
+        for (x, distance) in self.vertices.iter().zip(&self.distance) {
+            if *distance > 0.0 {
+                self.renamed.push(GONE);
+            } else {
+                self.renamed.push(self.next_vertices.len() as u16);
+                self.next_vertices.push(*x);
+            }
+        }
+        if self.next_vertices.is_empty() {
+            return false;
+        }
+        self.next_sides.clear();
+        self.next_loops.clear();
+        self.edges.clear();
+        self.links.clear();
+        for &(owner, place, first, last) in &self.sides {
+            let ring = &self.loops[first as usize..last as usize];
+            let begin = self.next_loops.len() as u32;
+            let (mut leaving, mut entering) = (GONE, GONE);
+            for (slot, &a) in ring.iter().enumerate() {
+                let b = ring[if slot + 1 == ring.len() { 0 } else { slot + 1 }];
+                let (keep_a, keep_b) = (
+                    self.renamed[a as usize] != GONE,
+                    self.renamed[b as usize] != GONE,
+                );
+                if keep_a {
+                    self.next_loops.push(self.renamed[a as usize]);
+                }
+                if keep_a == keep_b {
+                    continue;
+                }
+                let key = if a < b { (a, b) } else { (b, a) };
+                let known = self.edges.iter().find(|edge| (edge.0, edge.1) == key);
+                let point = if let Some(edge) = known {
+                    edge.2
+                } else {
+                    let (p, q) = (self.vertices[key.0 as usize], self.vertices[key.1 as usize]);
+                    let (dp, dq) = (self.distance[key.0 as usize], self.distance[key.1 as usize]);
+                    let point = self.next_vertices.len() as u16;
+                    self.next_vertices.push(shift(p, dp / (dp - dq), sub(q, p)));
+                    self.edges.push((key.0, key.1, point));
+                    point
+                };
+                self.next_loops.push(point);
+                let slot = if keep_a { &mut leaving } else { &mut entering };
+                if *slot != GONE {
+                    return false;
+                }
+                *slot = point;
+            }
+            let end = self.next_loops.len() as u32;
+            if end > begin {
+                self.next_sides.push((owner, place, begin, end));
+            }
+            if leaving != GONE {
+                // The new side runs against this side along their common edge.
+                self.links.push((entering, leaving));
+            }
+        }
+        let begin = self.next_loops.len() as u32;
+        let first = self.links[0].0;
+        let mut now = first;
+        for _ in 0..self.links.len() {
+            self.next_loops.push(now);
+            let Some(link) = self.links.iter().find(|link| link.0 == now) else {
+                return false;
+            };
+            now = link.1;
+        }
+        if now != first {
+            return false;
+        }
+        self.next_sides
+            .push((neighbour, offset, begin, self.next_loops.len() as u32));
+        std::mem::swap(&mut self.vertices, &mut self.next_vertices);
+        std::mem::swap(&mut self.sides, &mut self.next_sides);
+        std::mem::swap(&mut self.loops, &mut self.next_loops);
+        true
+    }
+}
+
+struct Built {
+    shape: Shape,
+    faces: Vec<Face>,
+}
+
+fn build_cell(
+    site: usize,
+    sites: &[Vec3],
+    domain: Domain,
+    search: &Search,
+    radius: f64,
+    body: &mut Polyhedron,
+    near: &mut Vec<(f64, u32, Vec3)>,
+) -> Result<Built, MeshError> {
+    let center = sites[site];
+    let width = domain.width;
+    if domain.periodic {
+        body.cuboid([-0.5 * width; 3], [0.5 * width; 3]);
+    } else {
+        body.cuboid(scale(-1.0, center), sub([width; 3], center));
+    }
+    let mut inner = -1.0;
+    let mut outer = radius * radius;
+    loop {
+        near.clear();
+        let reach = outer.sqrt();
+        let images = |k: usize| {
+            let images = domain.periodic;
+            [0.0, -width, width].into_iter().filter(move |image| {
+                *image == 0.0
+                    || (images
+                        && center[k] - image + reach >= 0.0
+                        && center[k] - image - reach <= width)
+            })
+        };
+        for x in images(0) {
+            for y in images(1) {
+                for z in images(2) {
+                    let image = [x, y, z];
+                    let shifted = sub(center, image);
+                    search.shell(shifted, inner, outer, |other, distance| {
+                        if other as usize != site || image != [0.0; 3] {
+                            near.push((distance, other, image));
+                        }
+                    });
+                }
+            }
+        }
+        near.sort_unstable_by(|a, b| {
+            let images = |v: Vec3| [v[0] as i64, v[1] as i64, v[2] as i64];
+            a.0.total_cmp(&b.0)
+                .then(a.1.cmp(&b.1))
+                .then(images(a.2).cmp(&images(b.2)))
+        });
+        let mut reach = body.reach();
+        for &(distance, other, image) in near.iter() {
+            if distance > 4.0 * reach {
+                break;
+            }
+            let offset = sub(add(sites[other as usize], image), center);
+            let squared = dot(offset, offset);
+            if squared == 0.0 {
+                return Err(MeshError::Coincident(site));
+            }
+            if !body.cut(other, offset, squared) {
+                return Err(MeshError::Cut(site));
+            }
+            reach = body.reach();
+        }
+        if outer >= 4.0 * reach {
+            break;
+        }
+        inner = outer;
+        outer = (4.0 * reach * (1.0 + 1e-12)).min(outer * 2.5);
+    }
+    Ok(measure(site, body))
+}
+
+/// Volume, centre and faces. Each side is divided into triangles from its first vertex.
+fn measure(site: usize, body: &Polyhedron) -> Built {
+    let (mut volume, mut moment) = (0.0, [0.0; 3]);
+    let mut faces = Vec::with_capacity(body.sides.len() / 2 + 2);
+    for &(neighbour, offset, first, last) in &body.sides {
+        let ring = &body.loops[first as usize..last as usize];
+        let start = body.vertices[ring[0] as usize];
+        let (mut normal, mut parts) = ([0.0; 3], [0.0; 3]);
+        // The direction of a side is known from the two sites, except at walls.
+        let known = if neighbour == WALL {
+            None
+        } else {
+            Some(scale(1.0 / norm(offset), offset))
+        };
+        let mut total = 0.0;
+        for pair in ring[1..].windows(2) {
+            let (a, b) = (
+                body.vertices[pair[0] as usize],
+                body.vertices[pair[1] as usize],
+            );
+            let twice = cross(sub(a, start), sub(b, start));
+            normal = add(normal, twice);
+            let size = known.map_or_else(|| norm(twice), |direction| dot(direction, twice));
+            total += size;
+            parts = shift(parts, size, add(add(start, a), b));
+            let six = dot(start, cross(a, b));
+            volume += six;
+            moment = shift(moment, six, add(add(start, a), b));
+        }
+        let wanted = neighbour == WALL
+            || (site as u32) < neighbour
+            || (site as u32 == neighbour && offset > [0.0; 3]);
+        if wanted && total > 0.0 {
+            faces.push(Face {
+                left: site as u32,
+                right: neighbour,
+                area: 0.5 * total,
+                normal: known.unwrap_or_else(|| scale(1.0 / norm(normal), normal)),
+                from_left: scale(1.0 / (3.0 * total), parts),
+                offset,
+            });
+        }
+    }
+    Built {
+        shape: Shape {
+            volume: volume / 6.0,
+            center: scale(1.0 / (4.0 * volume), moment),
+            reach: body.reach().sqrt(),
+        },
+        faces,
+    }
+}
+
+impl Mesh {
+    /// Builds the cells of all sites.
+    ///
+    /// `radii` guesses how far the neighbours of each cell are. A bad guess
+    /// costs time only. An empty slice uses the mean distance of the sites.
+    pub fn new(sites: &[Vec3], domain: Domain, radii: &[f64]) -> Result<Self, MeshError> {
+        if let Some(site) = sites.iter().position(|x| !domain.contains(*x)) {
+            return Err(MeshError::Outside(site));
+        }
+        let search = Search::new(sites);
+        let mean = 1.5 * domain.width / (sites.len() as f64).cbrt();
+        let built: Vec<Result<Built, MeshError>> = (0..sites.len())
+            .into_par_iter()
+            .with_min_len(32)
+            .map_init(
+                || (Polyhedron::default(), Vec::new()),
+                |(body, near), site| {
+                    let radius = radii
+                        .get(site)
+                        .copied()
+                        .unwrap_or(mean)
+                        .min(2.0 * domain.width);
+                    build_cell(site, sites, domain, &search, radius, body, near)
+                },
+            )
+            .collect();
+        let mut shapes = Vec::with_capacity(sites.len());
+        let mut faces = Vec::with_capacity(8 * sites.len());
+        for cell in built {
+            let cell = cell?;
+            shapes.push(cell.shape);
+            faces.extend(cell.faces);
+        }
+        let mut starts = vec![0_u32; sites.len() + 1];
+        for face in &faces {
+            starts[face.left as usize + 1] += 1;
+            if face.right != WALL {
+                starts[face.right as usize + 1] += 1;
+            }
+        }
+        for cell in 0..sites.len() {
+            starts[cell + 1] += starts[cell];
+        }
+        let mut place = starts.clone();
+        let mut members = vec![0_u32; starts[sites.len()] as usize];
+        for (index, face) in faces.iter().enumerate() {
+            for cell in [face.left, face.right] {
+                if cell != WALL {
+                    members[place[cell as usize] as usize] = index as u32;
+                    place[cell as usize] += 1;
+                }
+            }
+        }
+        Ok(Self {
+            shapes,
+            faces,
+            starts,
+            members,
+        })
+    }
+
+    /// Indices of the faces of a cell.
+    pub fn faces_of(&self, cell: usize) -> &[u32] {
+        &self.members[self.starts[cell] as usize..self.starts[cell + 1] as usize]
+    }
+
+    pub fn len(&self) -> usize {
+        self.shapes.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.shapes.is_empty()
+    }
+
+    /// Good guesses for [`Self::new`] after a small motion of the sites.
+    pub fn radii(&self) -> Vec<f64> {
+        self.shapes.iter().map(|shape| 2.05 * shape.reach).collect()
+    }
+}
