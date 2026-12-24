@@ -1,13 +1,13 @@
 //! Dyadic owner clocks within a certified Heun face history. All physical
 //! face integrals, including the two partial intervals around a contact,
 //! are evaluated on the guarded grid. Only cell IDs survive between ledgers.
-use super::{PeriodicMhd3, Result, SampledRanks3};
-use crate::moving3::{CellState3, Rates, add, axpy, local_steps::Migration3, sub};
+use super::{PeriodicMhd3, Result};
+use crate::moving3::{CellState3, Rates, add, axpy, sub};
 use mhd_core::Conservative;
 use moving_mesh::parallel::{
     self,
-    layout::Exchange,
-    partition::{Partition, Site},
+    partition::{Curve, Partition, Site},
+    peers::{self, Peers, Words},
 };
 use moving_mesh::three_d::{
     FaceKey3, Vec3,
@@ -15,6 +15,7 @@ use moving_mesh::three_d::{
     operator_mesh::CellId,
 };
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
 
 /// A common-time state is a prediction until its owner's bin closes.
 /// Rows follow the stable generator order of the event parent.
@@ -29,6 +30,15 @@ pub struct EventClockStep3 {
     pub mixed_faces: usize,
     /// Faces born or gone while one of their cells is inside its step.
     pub pending_changes: usize,
+}
+
+/// Cells that this rank gave away, those of them that held fluxes, and cells
+/// that it received.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct CellHandover3 {
+    pub sent: usize,
+    pub waiting: usize,
+    pub received: usize,
 }
 
 /// The clock of one cell. Every rank knows all of them.
@@ -54,6 +64,7 @@ pub(in crate::moving3) struct EventRegisters {
     /// Only the cells of this rank have one.
     rows: Vec<Option<Ledger>>,
     owner: Vec<usize>,
+    peers: Option<Arc<dyn Peers>>,
     rank: usize,
     fine: u32,
     tick: u32,
@@ -81,13 +92,13 @@ pub(super) fn owners(key: FaceKey3) -> Result<[CellId; 2]> {
 
 impl EventRegisters {
     /// `contacts` are the neighbours that the path adds to those at its start.
+    /// Peers of the calling thread share the cells among them.
     pub(super) fn new(
         sim: &PeriodicMhd3,
         clock: DyadicClock3,
         level: u8,
         caps: &[f64],
         contacts: impl IntoIterator<Item = [CellId; 2]>,
-        ranks: Option<SampledRanks3<'_>>,
     ) -> Result<Self> {
         if sim.dual.is_some()
             || sim.epoch.translation.is_some()
@@ -165,9 +176,11 @@ impl EventRegisters {
                 width,
             });
         }
-        let (owner, rank) = match ranks {
-            Some(r) => (owners_by(sim, r.layout, |_| 1)?, r.rank),
-            None => (vec![0; slots.len()], 0),
+        let peers = peers::current().filter(|p| p.size() > 1);
+        let rank = peers.as_ref().map_or(0, |p| p.rank());
+        let owner = match &peers {
+            Some(p) => owners_by(sim, p.size(), |_| 1)?,
+            None => vec![0; slots.len()],
         };
         let rows = owner
             .iter()
@@ -185,6 +198,7 @@ impl EventRegisters {
             slots,
             rows,
             owner,
+            peers,
             rank,
             fine,
             tick: 0,
@@ -272,93 +286,77 @@ impl EventRegisters {
         increments: &[[f64; 8]],
         dt: f64,
         next: Option<&Rates>,
-        layout: Option<&dyn Exchange>,
     ) -> Result<Vec<CellState3>> {
         let one = |i: usize| self.stage(i, &old[i], &increments[i], dt, next);
-        let Some(layout) = layout else {
-            let cells = parallel::map(old.len(), one);
-            return Ok(cells
-                .into_iter()
-                .collect::<std::result::Result<Vec<_>, _>>()?);
+        let Some(peers) = &self.peers else {
+            return Ok(parallel::try_map(old.len(), one)?);
         };
-        let packets = layout.exchange(&self.owner, &|i| {
-            let c = one(i)?;
-            let mut out = mhd_io::Encoder::new();
-            out.floats(&c.conserved);
-            out.floats(&c.potential);
-            out.float(c.phi);
-            Ok(out.finish())
-        })?;
-        packets
-            .iter()
-            .map(|bytes| {
-                let v: [f64; 9] = floats(bytes)?;
-                Ok(CellState3 {
-                    conserved: std::array::from_fn(|k| v[k]),
-                    potential: std::array::from_fn(|k| v[5 + k]),
-                    phi: v[8],
-                })
-            })
-            .collect()
+        let own = |r: usize| -> Vec<usize> {
+            let all = self.owner.iter().enumerate();
+            all.filter(|x| *x.1 == r).map(|x| x.0).collect()
+        };
+        let mine = own(self.rank);
+        let cells = parallel::try_map(mine.len(), |k| one(mine[k]))?;
+        let message = cells.iter().flat_map(|c| {
+            let [a, b, c] = [&c.conserved[..], &c.potential, std::slice::from_ref(&c.phi)];
+            [a, b, c].concat()
+        });
+        let messages = peers::share(&**peers, message.collect())?;
+        let mut all = old.to_vec();
+        for (r, message) in messages.iter().enumerate() {
+            let cells = own(r);
+            let mut words = Words::new(message);
+            for i in cells {
+                all[i] = CellState3 {
+                    conserved: words.floats().ok_or("missing cell state")?,
+                    potential: words.floats().ok_or("missing cell state")?,
+                    phi: words.float().ok_or("missing cell state")?,
+                };
+            }
+        }
+        Ok(all)
     }
 
     /// Divide the cells again, now by the number of steps each one takes, and
     /// hand the ledgers over. A slower cell takes its collected fluxes along.
-    pub(super) fn rebalance(
-        &mut self,
-        sim: &PeriodicMhd3,
-        layout: &dyn Exchange,
-    ) -> Result<Migration3> {
+    pub(super) fn rebalance(&mut self, sim: &PeriodicMhd3) -> Result<CellHandover3> {
+        let mut report = CellHandover3::default();
+        let Some(peers) = self.peers.clone() else {
+            return Ok(report);
+        };
         let top = self.slots.iter().map(|s| s.stride).max().unwrap_or(1);
-        let next = owners_by(sim, layout, |i| u64::from(top / self.slots[i].stride))?;
-        let mut report = Migration3::default();
-        let mut out = vec![Vec::new(); layout.rank_count().get()];
+        let next = owners_by(sim, peers.size(), |i| u64::from(top / self.slots[i].stride))?;
+        let mut out = vec![Vec::new(); peers.size()];
         for (i, &to) in next.iter().enumerate() {
             if let Some(row) = self.rows[i].take_if(|_| to != self.rank) {
                 report.sent += 1;
-                report.sent_pending += usize::from(row.pending.iter().any(|&x| x != 0.));
-                out[to].extend((i as u64).to_le_bytes());
-                let values = [&row.conserved[..], &row.pending, &row.raw, &[row.chi]].concat();
-                out[to].extend(values.iter().flat_map(|x| x.to_le_bytes()));
+                report.waiting += usize::from(row.pending.iter().any(|&x| x != 0.));
+                out[to].push(i as f64);
+                out[to].extend(row.conserved);
+                out[to].extend(row.pending);
+                out[to].extend(row.raw);
+                out[to].push(row.chi);
             }
         }
-        let packets = if out.len() > 1 {
-            layout.direct_messages(&out)?
-        } else {
-            Vec::new()
-        };
-        let mut install = || -> Result<()> {
-            for (from, bytes) in packets.iter().enumerate() {
-                for row in bytes.chunks(8 * 15) {
-                    let (index, values) = row.split_at_checked(8).ok_or("short cell ledger")?;
-                    let i = u64::from_le_bytes(index.try_into()?) as usize;
-                    let v: [f64; 14] = floats(values)?;
-                    if next.get(i) != Some(&self.rank)
-                        || self.owner[i] != from
-                        || self.rows[i].is_some()
-                    {
-                        return Err("cell ledger sent to the wrong rank".into());
-                    }
-                    self.rows[i] = Some(Ledger {
-                        conserved: std::array::from_fn(|k| v[k]),
-                        pending: std::array::from_fn(|k| v[5 + k]),
-                        raw: std::array::from_fn(|k| v[10 + k]),
-                        chi: v[13],
-                    });
-                    report.received += 1;
+        for (from, message) in peers::exchange_sized(&*peers, out)?.iter().enumerate() {
+            let mut words = Words::new(message);
+            while let Some(i) = words.index() {
+                if next.get(i) != Some(&self.rank) || self.owner[i] != from {
+                    return Err("cell ledger sent to the wrong rank".into());
                 }
+                self.rows[i] = Some(Ledger {
+                    conserved: words.floats().ok_or("short cell ledger")?,
+                    pending: words.floats().ok_or("short cell ledger")?,
+                    raw: words.floats().ok_or("short cell ledger")?,
+                    chi: words.float().ok_or("short cell ledger")?,
+                });
+                report.received += 1;
             }
-            let complete = next
-                .iter()
-                .zip(&self.rows)
-                .all(|(&r, row)| (r == self.rank) == row.is_some());
-            complete
-                .then_some(())
-                .ok_or("cell ledger is missing".into())
-        };
-        let result = install();
-        layout.agree_bytes(&[u8::from(result.is_ok())])?;
-        result?;
+        }
+        let mut rows = next.iter().zip(&self.rows);
+        if !rows.all(|(&r, row)| (r == self.rank) == row.is_some()) {
+            return Err("cell ledger is missing".into());
+        }
         self.owner = next;
         Ok(report)
     }
@@ -434,23 +432,8 @@ impl EventRegisters {
     }
 }
 
-fn floats<const N: usize>(bytes: &[u8]) -> Result<[f64; N]> {
-    if bytes.len() != 8 * N {
-        return Err("wrong length of a cell record".into());
-    }
-    let mut out = [0.; N];
-    for (x, b) in out.iter_mut().zip(bytes.chunks_exact(8)) {
-        *x = f64::from_le_bytes(b.try_into()?);
-    }
-    Ok(out)
-}
-
-/// Rank of each cell along the curve of the layout, for equal sums of `work`.
-fn owners_by(
-    sim: &PeriodicMhd3,
-    layout: &dyn Exchange,
-    work: impl Fn(usize) -> u64,
-) -> Result<Vec<usize>> {
+/// Rank of each cell along the Peano-Hilbert curve, for equal sums of `work`.
+fn owners_by(sim: &PeriodicMhd3, ranks: usize, work: impl Fn(usize) -> u64) -> Result<Vec<usize>> {
     let g = sim.geometry();
     let sites: Vec<_> = g
         .cells()
@@ -467,8 +450,8 @@ fn owners_by(
         &sites,
         domain.anchor,
         domain.width,
-        layout.rank_count(),
-        layout.rank_curve(),
+        ranks.try_into()?,
+        Curve::PeanoHilbert,
     )?;
     Ok(sites
         .iter()

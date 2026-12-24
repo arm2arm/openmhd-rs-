@@ -7,7 +7,7 @@ use mhd_vector_pot::moving3::{
     CellAction3, CellState3, CoupledMethods3, FaceReconstruction3, InductionCorrection3,
     MagneticReconstruction3, Model3, PeriodicMhd3, Result, StepReport3, midpoint::MeshMotionLaw3,
 };
-use moving_mesh::parallel;
+use moving_mesh::parallel::{self, peers};
 use moving_mesh::three_d::{
     Boundary3, CellGeometry3, CellRef3, Domain3, ValidatedGeometry3, kinetic::clock::DyadicClock3,
     operator_mesh::CellId,
@@ -203,6 +203,9 @@ struct Run {
     /// Cell steps ended and possible, faces between unequal clocks, faces born
     /// or gone while a neighbour waited, and trials repeated.
     clocks: [usize; 5],
+    /// Cells that this process gave to others, those of them that held fluxes,
+    /// and cells that it received.
+    handed: [usize; 3],
     /// Splits, merges, deferred requests, rebuilds, faces born.
     counts: [usize; 5],
     /// Sums of the energy changes at edits: potential and magnetic.
@@ -285,6 +288,7 @@ impl Run {
             potential: 0.,
             mixed,
             clocks: [0; 5],
+            handed: [0; 3],
             counts: [0; 5],
             jumps: [0.; 2],
             worst: [0.; 3],
@@ -425,7 +429,7 @@ impl Run {
                 .into_iter()
                 .map(|x| if x { short } else { target - start })
                 .collect();
-            let next = self.gas.advance_sampled_clocks(level, clock, &caps, None)?;
+            let next = self.gas.advance_sampled_clocks(level, clock, &caps)?;
             for (report, clocks) in &next.steps {
                 self.check(report)?;
                 self.clocks[0] += clocks.committed.iter().filter(|&&x| x).count();
@@ -434,6 +438,10 @@ impl Run {
                 self.clocks[3] += clocks.pending_changes;
             }
             self.clocks[4] += next.restarts;
+            let h = next.handover;
+            for (sum, n) in self.handed.iter_mut().zip([h.sent, h.waiting, h.received]) {
+                *sum += n;
+            }
             self.gas = next.state;
         }
         self.counts[4] += keys(&self.gas).difference(&faces).count();
@@ -548,7 +556,25 @@ impl Run {
     }
 }
 
-fn run(args: &[String]) -> Result<()> {
+/// Sums over all processes, after a check that they hold the same final state.
+fn agree(run: &Run) -> Result<(String, [usize; 3])> {
+    let hash = mhd_io::digest(&[&run.gas.checkpoint_bytes(b"")?]);
+    let name = hash.iter().map(|b| format!("{b:02x}")).collect();
+    let Some(peers) = peers::current() else {
+        return Ok((name, run.handed));
+    };
+    let mut message: Vec<_> = hash.iter().map(|&b| f64::from(b)).collect();
+    message.extend(run.handed.map(|n| n as f64));
+    let all = peers::share(&*peers, message.clone())?;
+    if all.iter().any(|m| m[..32] != message[..32]) {
+        return Err("processes ended in different states".into());
+    }
+    let sum = |k: usize| all.iter().map(|m| m[32 + k] as usize).sum();
+    Ok((name, [0, 1, 2].map(sum)))
+}
+
+/// Processes that are peers share the work, and the first one prints.
+pub fn run(args: &[String]) -> Result<()> {
     let [
         kind,
         n,
@@ -583,11 +609,17 @@ fn run(args: &[String]) -> Result<()> {
     let adapt = pick(mesh, "kept", "adaptive")?;
     let (n, intervals): (usize, usize) = (n.parse()?, intervals.parse()?);
     let name = [&args[..6], clocks].concat().join(" ");
-    println!("REFINEMENT {name}");
+    let first = peers::current().is_none_or(|p| p.rank() == 0);
+    if first {
+        println!("REFINEMENT {name}");
+    }
     parallel::with_threads(threads.parse()?, || -> Result<()> {
         let mut run = Run::new(Wave::new(case), n, follow, adapt, mixed, level.parse()?)?;
         let (before, potential) = (run.totals(), run.potential);
         let show = |run: &Run, index: usize, seconds: f64| -> Result<()> {
+            if !first {
+                return Ok(());
+            }
             let now = run.totals();
             let momentum = (1..4)
                 .map(|k| (now[k] - before[k]).abs())
@@ -625,14 +657,20 @@ fn run(args: &[String]) -> Result<()> {
             run.advance(end)?;
             show(&run, index, clock.elapsed().as_secs_f64())?;
         }
-        println!(
-            "CHECK {:.3e} {:.3e} {:.8e} {:.8e}",
-            run.worst[0], run.worst[1], run.least[0], run.least[1]
-        );
-        if mixed {
-            println!("CLOCKS {}", run.clocks.map(|c| c.to_string()).join(" "));
+        let (state, handed) = agree(&run)?;
+        if first {
+            println!(
+                "CHECK {:.3e} {:.3e} {:.8e} {:.8e}",
+                run.worst[0], run.worst[1], run.least[0], run.least[1]
+            );
+            if mixed {
+                let row = [&run.clocks[..], &handed].concat();
+                let row: Vec<_> = row.iter().map(usize::to_string).collect();
+                println!("CLOCKS {}", row.join(" "));
+            }
+            println!("STATE {state}");
+            println!("END {intervals}");
         }
-        println!("END {intervals}");
         Ok(())
     })?
 }

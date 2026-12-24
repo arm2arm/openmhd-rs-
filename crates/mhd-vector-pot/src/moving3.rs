@@ -981,7 +981,6 @@ struct StepContext<'a> {
 }
 
 struct StageUpdate<'a> {
-    ranks: Option<&'a dyn parallel::layout::Exchange>,
     clocks: Option<&'a mut event::EventRegisters>,
     next: Option<&'a Rates>,
     sweep: &'a SharedSweeps3,
@@ -2448,7 +2447,6 @@ impl PeriodicMhd3 {
         update: StageUpdate<'_>,
     ) -> Result<(Vec<CellState3>, Closure, StageReport3)> {
         let StageUpdate {
-            ranks,
             clocks,
             next: new,
             sweep,
@@ -2475,7 +2473,7 @@ impl PeriodicMhd3 {
         } = sweep.exchange_rows(&integrated, &averages, predicted.as_deref())?;
         let clocked = clocks
             .as_deref()
-            .map(|clock| clock.stages(&self.state, &increments, dt, new, ranks))
+            .map(|clock| clock.stages(&self.state, &increments, dt, new))
             .transpose()?;
         let rows = parallel::map(self.state.len(), |i| {
             let s = &self.state[i];
@@ -2817,7 +2815,6 @@ impl PeriodicMhd3 {
                 dt,
                 &bg,
                 StageUpdate {
-                    ranks,
                     clocks: clocks.as_deref_mut(),
                     next: None,
                     sweep: &predictor_sweep,
@@ -2906,7 +2903,6 @@ impl PeriodicMhd3 {
                 dt,
                 &bg,
                 StageUpdate {
-                    ranks,
                     clocks: clocks.as_deref_mut(),
                     next: Some(&predicted),
                     sweep: &heun_sweep,
