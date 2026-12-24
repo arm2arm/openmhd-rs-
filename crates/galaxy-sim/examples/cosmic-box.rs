@@ -144,7 +144,8 @@ const MATTER_DENSITY: f64 = 3.0 * MATTER * 100.0 * 100.0 / (8.0 * std::f64::cons
 
 /// a, steps, repeated, released, cells and particles; then for each cell its
 /// site, contents, centre and volume; then mass, place and velocity of the dark matter.
-fn save(universe: &Universe, path: &Path) -> Result<()> {
+fn save(universe: &mut Universe, path: &Path) -> Result<()> {
+    universe.weigh()?;
     let part = path.with_extension("part");
     let mut file = BufWriter::with_capacity(1 << 22, File::create(&part)?);
     let mut put = |values: &[f64]| -> std::io::Result<()> {
@@ -254,7 +255,8 @@ fn main() -> Result<()> {
         .create(true)
         .append(true)
         .open(folder.join("history.tsv"))?;
-    let mut write = |u: &Universe| -> Result<()> {
+    let mut write = |u: &mut Universe| -> Result<()> {
+        u.weigh()?;
         let (e, (sum, size)) = (u.energy(), u.momentum());
         let masses = u.gas.cells.iter().map(|q| q.mass);
         let least = masses.clone().fold(f64::INFINITY, f64::min);
@@ -278,8 +280,8 @@ fn main() -> Result<()> {
         Ok(())
     };
     if !resumed {
-        write(&universe)?;
-        save(&universe, &folder.join("a-0.0156.bin"))?;
+        write(&mut universe)?;
+        save(&mut universe, &folder.join("a-0.0156.bin"))?;
     }
     let mut row = universe.a * 1.02;
     let mut saved = Instant::now();
@@ -288,11 +290,11 @@ fn main() -> Result<()> {
         while universe.a < epoch {
             universe.step(epoch)?;
             if universe.a >= row || universe.a >= epoch {
-                write(&universe)?;
+                write(&mut universe)?;
                 row = universe.a * 1.02;
             }
             if saved.elapsed().as_secs() > 900 || clock.elapsed().as_secs_f64() > 3600.0 * hours {
-                save(&universe, &restart)?;
+                save(&mut universe, &restart)?;
                 saved = Instant::now();
                 if clock.elapsed().as_secs_f64() > 3600.0 * hours {
                     println!(
@@ -303,8 +305,8 @@ fn main() -> Result<()> {
                 }
             }
             if universe.a == epoch {
-                save(&universe, &folder.join(format!("a-{epoch:.4}.bin")))?;
-                save(&universe, &restart)?;
+                save(&mut universe, &folder.join(format!("a-{epoch:.4}.bin")))?;
+                save(&mut universe, &restart)?;
             }
         }
     }

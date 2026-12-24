@@ -26,6 +26,8 @@ pub const GAMMA: f64 = 5.0 / 3.0;
 /// See [`Gas::faint`].
 pub const FAINT: f64 = 0.1;
 
+type Field<'a> = DistributedTreePm<'a, LocalLayout>;
+
 /// How accurately gravity and time steps are computed.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Accuracy {
@@ -114,6 +116,8 @@ pub struct Universe {
     /// g of the cells, then of the dark matter.
     pull: Vec<Vec3>,
     potential: f64,
+    /// Scale factor for which `potential` was found.
+    weighed: f64,
 }
 
 impl Universe {
@@ -147,13 +151,18 @@ impl Universe {
             pace,
             pull: Vec::new(),
             potential: 0.0,
+            weighed: a,
         };
         universe.attract()?;
+        universe.potential = universe.find_potential()?;
         Ok(universe)
     }
 
-    /// Finds g and the potential energy at the present positions.
-    fn attract(&mut self) -> Result<(), CosmicError> {
+    /// Solves for the gravity of all matter at the present positions.
+    fn field<T>(
+        &self,
+        read: impl FnOnce(&Field<'_>, &[ComovingParticle]) -> Result<T, String>,
+    ) -> Result<T, CosmicError> {
         let failed = |error: &dyn std::fmt::Display| CosmicError::Gravity(error.to_string());
         let gas = &self.gas;
         let cells = (0..gas.len()).map(|i| (gas.cells[i].mass, gas.domain.wrap(gas.center(i))));
@@ -169,41 +178,59 @@ impl Universe {
             .map_err(|error| failed(&error))?;
         let s = &self.accuracy;
         let width = gas.domain.width[0];
-        let mesh = || {
-            ParticleMesh::gaussian_split_tsc(s.mesh, width, s.softening)?
-                .with_short_cutoff(6.0)?
-                .with_octree(s.opening, Multipole::Quadrupole)
-        };
+        let mesh = ParticleMesh::gaussian_split_tsc(s.mesh, width, s.softening)
+            .and_then(|mesh| mesh.with_short_cutoff(6.0))
+            .and_then(|mesh| mesh.with_octree(s.opening, Multipole::Quadrupole))
+            .map_err(|error| failed(&error))?;
         let threads = NonZeroUsize::new(rayon::current_num_threads()).unwrap_or(NonZeroUsize::MIN);
         let layout = LocalLayout(threads);
-        let long = mesh()
-            .and_then(|mesh| mesh.mesh_energy(&particles, self.background.gravitational_constant()))
-            .map_err(|error| failed(&error))?
-            .pairs();
-        let count = particles.len();
-        let field = DistributedTreePm::new(
-            &layout,
-            self.background,
-            mesh().map_err(|error| failed(&error))?,
-            self.a,
-            particles,
-        )
-        .map_err(|error| failed(&error))?;
-        let forces = field.forces().map_err(|error| failed(&error))?;
-        let short = field.short_potential().map_err(|error| failed(&error))?;
-        let mut pull = vec![[0.0; 3]; count];
-        let mut near = vec![0.0; count];
-        for ((particle, force), potential) in field.particles().zip(forces).zip(short) {
-            let i = particle.id().entity().counter() as usize;
-            pull[i] = force;
-            near[i] = particle.mass() * potential;
-        }
-        self.pull = pull;
-        self.potential = long + 0.5 * near.iter().sum::<f64>();
+        let copy = particles.clone();
+        let field = DistributedTreePm::new(&layout, self.background, mesh, self.a, particles)
+            .map_err(|error| failed(&error))?;
+        read(&field, &copy).map_err(CosmicError::Gravity)
+    }
+
+    /// Finds g at the present positions.
+    fn attract(&mut self) -> Result<(), CosmicError> {
+        self.pull = self.field(|field, all| {
+            let mut pull = vec![[0.0; 3]; all.len()];
+            for (particle, force) in field.particles().zip(field.forces()?) {
+                pull[particle.id().entity().counter() as usize] = force;
+            }
+            Ok(pull)
+        })?;
         Ok(())
     }
 
-    /// Thermal, kinetic and potential energy now.
+    /// Potential energy of the comoving box, without the factor a.
+    fn find_potential(&self) -> Result<f64, CosmicError> {
+        let s = &self.accuracy;
+        let gravity = self.background.gravitational_constant();
+        self.field(|field, all| {
+            // The short part has no energy without its mesh part.
+            let long =
+                ParticleMesh::gaussian_split_tsc(s.mesh, self.gas.domain.width[0], s.softening)
+                    .and_then(|mesh| mesh.mesh_energy(all, gravity))
+                    .map_err(|error| error.to_string())?
+                    .pairs();
+            let short = field.particles().zip(field.short_potential()?);
+            Ok(long + 0.5 * short.map(|(p, near)| p.mass() * near).sum::<f64>())
+        })
+    }
+
+    /// Updates the potential energy and [`Universe::released`]. This costs more
+    /// than a step of gravity, so `step` does it only now and then.
+    pub fn weigh(&mut self) -> Result<(), CosmicError> {
+        if self.weighed < self.a {
+            let potential = self.find_potential()?;
+            self.released += 0.5 * (self.weighed + self.a) * (potential - self.potential);
+            (self.potential, self.weighed) = (potential, self.a);
+        }
+        Ok(())
+    }
+
+    /// Thermal, owed and kinetic energy now. The potential energy is that of the
+    /// last [`Universe::weigh`].
     pub fn energy(&self) -> Energy {
         let mut energy = Energy {
             potential: self.potential,
@@ -285,13 +312,13 @@ impl Universe {
         self.dark
             .par_iter_mut()
             .for_each(|p| p.position = domain.wrap(shift(p.position, drift, p.velocity)));
-        let before = self.potential;
         self.attract()?;
         self.kick(last);
-        // The mean of a over the step, as the kicks see it.
-        self.released += (first + last) / drift * (self.potential - before);
         self.a = next;
         self.steps += 1;
+        if self.a >= 1.02 * self.weighed || self.a == end {
+            self.weigh()?;
+        }
         Ok(())
     }
 
