@@ -3545,3 +3545,15 @@ This answered three questions: merge PRs #389 and #390, accept an MRI test witho
 **17:16:00 · Claude Code (user, in this session, approximate UTC)**
 
 > provide my pdfs links on git
+
+**18:49:00 · Claude Code (user, in this session, approximate UTC)**
+
+> any progress?
+
+**18:55:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show me plots of the 32³ gas and dark matter box
+
+**19:03:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add those results to paper

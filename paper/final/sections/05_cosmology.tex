@@ -1,9 +1,8 @@
 \section{Cosmological experiments}
 \label{sec:cosmo}
 
-This section shows two calculations: dark matter alone in three dimensions with $128^3$ particles, and gas with dark
-matter on a moving mesh in two dimensions. A three-dimensional box with gas on a moving mesh does not exist yet. It is
-the next step.
+This section shows three calculations: dark matter alone with $128^3$ particles, gas with dark matter on a moving mesh in three
+dimensions, and an earlier planar run whose mesh also refines. The three-dimensional box with gas is a first, coarse one.
 
 \subsection{Dark matter with $128^3$ particles}
 \label{sec:dm128}
@@ -45,11 +44,99 @@ The final verdict needs the remaining epochs. The test compares two solvers of t
 another code or convergence with resolution, softening or box size. An earlier comparison with GADGET-4 failed
 (\S\ref{sec:gravity-verification}).
 
-\subsection{Gas and dark matter on a moving mesh}
+\subsection{Gas and dark matter on a moving mesh in three dimensions}
+\label{sec:gasbox}
+
+This box joins the gas solver of \S\ref{sec:sfgal} with the gravity solver of \S\ref{sec:treepm}. Gas cells follow the flow on a
+Voronoi mesh, and dark matter particles move with them in an expanding periodic cube. The gas is adiabatic. There is no cooling,
+star formation or magnetic field yet. The code is under review as pull request 406 and is not yet part of the main branch.
+
+\paragraph{Expanding coordinates.}
+Positions $\bx$ are comoving, the velocity is $\mathbf u=a^2\,\dd\bx/\dd t$, and the clock is $\dd s=\dd t/a^2$. For
+$\gamma=5/3$ the gas then obeys the equations of a static box \citep{martel1998}. Gravity adds
+$\dd\mathbf u/\dd s=a\,\mathbf g$, where $\mathbf g$ is the acceleration in the comoving box. The energy equation says that
+\begin{equation}
+  E_{\rm th}+E_{\rm kin}+\int W\,\dd a = \mathrm{const},
+  \label{eq:layzer-irvine}
+\end{equation}
+where $W$ is the potential energy of the comoving box. We use it as a test.
+
+\paragraph{Heat of cold gas.}
+In fast, cold flow the heat of a cell is a small difference between two large energies. Each cell therefore also carries its
+entropy. The entropy sets the heat where the difference cannot be trusted: if the heat is below $10\%$ of the kinetic energy of
+the velocity differences across the cell, or if gas below $10^4$~K would get less heat than its entropy implies. The energy set
+aside is stored in the cell and counted in Eq.~(\ref{eq:layzer-irvine}).
+
+\paragraph{Known solutions.}
+All limits were registered before the first run. Table~\ref{tab:gasbox} shows the results. The first version failed one
+test: in a collapsing plane wave, cold gas was $14\%$ too cold, with a limit of $10\%$. A second version failed as well ($13\%$).
+The third, described above, passed. The limit was not changed.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Gas and dark matter in an expanding box: registered tests. The upper part compares with known solutions in an
+  Einstein--de Sitter universe. The lower part is the $32^3$ box at $z=0$.}
+  \label{tab:gasbox}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Test & Result & Limit \\
+    \midrule
+    Uniform gas, change of thermal energy & $7.3\times10^{-5}$ & $10^{-3}$ \\
+    Wave with pressure and gravity, amplitude of gas / dark matter & $0.6\%$ / $0.2\%$ & $2\%$ \\
+    Collapsing wave, velocity of dark matter & $0.08\%$ & $1\%$ \\
+    Collapsing wave, velocity of gas & $0.44\%$ & $2\%$ \\
+    Collapsing wave, density of gas & $0.12\%$ & $3\%$ \\
+    Collapsing wave, heat of cold gas & $0.2\%$ & $10\%$ \\
+    After collapse, energy equation & $0.14\%$ & $2\%$ \\
+    \midrule
+    Energy equation, relative to kinetic energy & $0.11\%$ & $2\%$ \\
+    Net momentum, relative to the summed momenta & $4.8\times10^{-14}$ & $10^{-6}$ \\
+    Change of the gas mass & $0$ & $10^{-10}$ \\
+    Power of all matter against a box without gas, $k<0.5\,h/\mathrm{Mpc}$ & $1.0\%$ & $2\%$ \\
+    Power of gas against dark matter, $k<0.4\,h/\mathrm{Mpc}$ & $2.6\%$ & $5\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The $32^3$ box.}
+The box is $50\,\mathrm{Mpc}/h$ wide and holds $32^3$ gas cells and $32^3$ dark matter particles, with $\Omega_b=0.0482$ of
+$\Omega_m=0.308$. It starts at $z=63$ from the initial state of \S\ref{sec:dm128}, with groups of $4^3$ particles joined. The softening
+length is $62.5\,\mathrm{kpc}/h$. The run reached $z=0$ in 1\,031 steps, none of them repeated, and passed all five limits.
+Figure~\ref{fig:gasbox-maps} shows how it evolves.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v7_gas_box_maps.png}
+  \caption{The $32^3$ box with gas and dark matter: mean density and mass-weighted gas temperature in a slab of
+  $12.5\,\mathrm{Mpc}/h$ through the largest halo. Densities are divided by the mean of each component. The gas panels show the
+  actual cells of the moving mesh. Each dark matter particle is smoothed over the distance to its neighbours.}
+  \label{fig:gasbox-maps}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v7_gas_box_curves.pdf}
+  \caption{The $32^3$ box at $z=0$. Left: ratios of power spectra, up to the Nyquist wavenumber of the particles. Right: density
+  around the largest halo, each component divided by its cosmic mean. Gravity is softened in the grey region.}
+  \label{fig:gasbox-curves}
+\end{figure}
+
+Gas and dark matter form the same filaments and halos. Shocks heat gas falling into the largest halos to more than $10^7$~K. The largest
+halo has $M_{200}=1.2\times10^{14}\,M_\odot/h$ and a mean gas temperature of $1.45\times10^7$~K. It holds $94\%$ of the cosmic
+share of gas. On large scales gas follows dark matter. On the smallest scales shown its power is $16\%$ lower
+(Figure~\ref{fig:gasbox-curves}), as expected if pressure resists collapse.
+
+\paragraph{Limits of this result.}
+This is one coarse resolution, so it says nothing about convergence. A $64^3$ box is running, and a $128^3$ box follows only if that
+box passes the same limits. Cells do not split or merge here, and their masses range from $0.03$ to $20$ times the mean at
+$z=0$. Without cooling and ultraviolet heating, the temperature of thin, cool gas has little meaning.
+
+\subsection{A planar run with a refining mesh}
 \label{sec:cosmo-planar}
 
-The only coupled calculation so far that combines an expanding background, live dark matter
-and a refining moving mesh is a two-dimensional planar run. Its periodic square is
+The only calculation so far that combines an expanding background, live dark matter
+and a \emph{refining} moving mesh is a two-dimensional planar run. Its periodic square is
 $50\,\mathrm{Mpc}/h$ across; the initial density varies in two directions and repeats
 unchanged along the third; $16\%$ of the mass is gas and the rest is 4\,096 dark-matter
 particles; both components enter the same $64^2$ particle-mesh gravity calculation; the gas is
@@ -98,8 +185,7 @@ $3\times10^{-14}$.
 
 Gas and dark matter form the same filaments and nodes, but they differ in the dense regions. Pressure keeps the gas smooth, while
 the dark matter particles pass through each other. These are checks on a first-order planar model.
-A three-dimensional box needs the same expanding coordinates with the gas solver of \S\ref{sec:sfgal} and the gravity solver
-of \S\ref{sec:treepm}.
+It uses other code than the box of \S\ref{sec:gasbox}.
 
 \subsection{Control on a fixed grid}
 

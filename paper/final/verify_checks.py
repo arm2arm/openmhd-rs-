@@ -71,6 +71,7 @@ CLAIMS = [
  ("gravity, clocks, orbital wave", ["1.51", "0.7494", "8\\,735"]),
  ("nodes", ["5.39", "2.44", "2.12"]),
  ("dark matter box", ["62.9", "1.5\\%", "0.054\\%"]),
+ ("gas and dark matter box", ["1\\,031", "0.11\\%", "1.45\\times10^7", "94\\%"]),
  ("star-forming galaxy", ["4.9\\%", "44\\%", "37\\%", "0.06\\%"]),
  ("coupled box", ["4.44\\times10^{-15}", "1.82\\times10^{-16}"]),
 ]
