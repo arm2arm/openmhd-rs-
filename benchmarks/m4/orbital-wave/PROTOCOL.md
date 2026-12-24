@@ -1,7 +1,7 @@
 # Magnetic waves in a sheared orbit
 
-DRAFT. Not registered: the limits are chosen after the 8³ and 16³ trials and
-before any 32³ run. It addresses the MRI part of the open M4 item "MRI and
+`openmhd-orbital-wave-v1`, registered 24 December 2026 before any 32³ run. The
+8³ and 16³ results in the last section were seen before. It addresses the MRI part of the open M4 item "MRI and
 magnetic collapse cases with necessary boundary physics".
 
 ## Problem
@@ -52,3 +52,43 @@ lattice at rest.
 
 Errors are L1 differences of the cell averages of u_x, u_y, B_x and B_y over the
 L1 size of the exact velocity or field wave.
+
+## Limits
+
+`1 through`, `1 flow` and `2 through` at 8³, 16³ and 32³.
+
+| Check | `1` (growing) | `2` (stable) |
+| --- | --- | --- |
+| Each of the four errors at 32³ | ≤ 0.5% | ≤ 3% |
+| Least-squares order of each error over the three sizes | ≥ 1.8 | ≥ 1.8 |
+| Mean growth rate at 32³ | within 0.5% of the exact rate | – |
+| Projected velocity and field amplitude in every printed row at 32³ | – | ≤ 1.01 of the largest exact amplitude in the run |
+| Faces that appear at 16³ and 32³, each | ≥ 1000 | ≥ 1000 |
+| Mass, vertical momentum over the mass, and volume defect at 32³ | ≤ 1e-12 | ≤ 1e-12 |
+| Solver residual | ≤ 1e-9 | ≤ 1e-9 |
+| Pressure | positive | positive |
+
+**Steps.** `1 through` at 16³ with 24N intervals instead of 12N: each error
+changes by at most 10% of its value.
+
+`summary.py` applies these limits. A failed limit stays failed.
+
+## What a pass would not show
+
+- Flow that varies along the orbit, shear-periodic boundaries, or turbulence.
+- The nonlinear stage, a mean field along the orbit, or stratification.
+- Individual clocks, refinement or gravity together with the orbital terms.
+
+## Trials before registration
+
+Revision `1d6e8e13`. The limits were chosen after these runs.
+
+| Waves | Cells | N | Intervals | Radial velocity | Azimuthal velocity | Radial field | Azimuthal field | Growth rate | Exact | New faces | Seconds |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | fixed | 8 | 96 | 5.000% | 5.436% | 5.330% | 4.875% | 0.7122 | 0.7500 | 0 | 21 |
+| 1 | fixed | 16 | 192 | 0.677% | 0.711% | 0.697% | 0.668% | 0.7451 | 0.7500 | 0 | 303 |
+| 1 | flow | 8 | 96 | 4.972% | 5.110% | 5.102% | 4.523% | 0.7142 | 0.7500 | 199 | 68 |
+| 1 | flow | 16 | 192 | 0.674% | 0.667% | 0.665% | 0.617% | 0.7454 | 0.7500 | 2210 | 1063 |
+| 1 | through | 8 | 96 | 4.915% | 4.686% | 4.687% | 4.175% | 0.7169 | 0.7500 | 857 | 78 |
+| 1 | through | 16 | 192 | 0.666% | 0.628% | 0.615% | 0.577% | 0.7457 | 0.7500 | 7185 | 1421 |
+| 2 | through | 16 | 192 | 5.376% | 10.702% | 11.775% | 4.743% | – | – | 7185 | 1392 |

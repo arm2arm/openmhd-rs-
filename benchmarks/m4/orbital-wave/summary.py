@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tabulate logs named orbit-TURNS-MOTION-N-INTERVALS-LEVEL-END.log.
+"""Apply PROTOCOL.md to logs named orbit-TURNS-MOTION-N-INTERVALS-LEVEL-END.log.
 
 usage: summary.py DIRECTORY
 """
@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 NAME = re.compile(r"orbit-(\d+)-(through|flow|fixed)-(\d+)-(\d+)-(\d+)-([\d.]+)\.log")
+SIZES = (8, 16, 32)
 ERRORS = ("radial velocity", "azimuthal velocity", "radial field", "azimuthal field")
 
 
@@ -46,6 +47,39 @@ def slope(sizes, errors):
     return sum((u - a) * (v - b) for u, v in zip(x, y)) / sum((u - a) ** 2 for u in x)
 
 
+def judge(cases, turns, motion):
+    found = [cases.get((turns, motion, n, 12 * n)) for n in SIZES]
+    if not all(found):
+        print(f"\nNO VERDICT {turns} {motion}")
+        return False
+    print(f"\n{turns} {motion}")
+    grows, last = turns == 1, found[-1]
+    checks = {}
+    for k, name in enumerate(ERRORS):
+        errors = [c["rows"][-1][3][k] for c in found]
+        order = slope(SIZES, errors)
+        print(f"  {name}: order {order:.3f}, finest {errors[-1]:.3%}")
+        checks[f"{name} order"] = order >= 1.8
+        checks[f"{name} size"] = errors[-1] <= (0.005 if grows else 0.03)
+    if grows:
+        ratio = growth(last) / math.sqrt(last["growth2"])
+        print(f"  growth rate over the exact one {ratio:.5f}")
+        checks["growth rate"] = abs(ratio - 1) <= 0.005
+    else:
+        for name, part in (("velocity", slice(0, 2)), ("field", slice(2, 4))):
+            exact, seen = (max(math.hypot(*r[j][part]) for r in last["rows"]) for j in (1, 2))
+            print(f"  largest {name} over the exact one {seen / exact:.4f}")
+            checks[f"{name} bound"] = seen <= 1.01 * exact
+    for c, n in zip(found[1:], SIZES[1:]):
+        checks[f"new faces {n}"] = c["changes"] >= 1000
+    checks["budgets"] = max(last.get("drift", 1), last["gcl"]) <= 1e-12
+    checks["solve"] = max(c["solve"] for c in found) <= 1e-9
+    checks["pressure"] = min(c["pressure"] for c in found) > 0
+    wrong = [name for name, good in checks.items() if not good]
+    print("VERDICT " + (f"FAIL {', '.join(wrong)}" if wrong else "pass"))
+    return not wrong
+
+
 def main():
     cases = {}
     for path in Path(sys.argv[1]).glob("*.log"):
@@ -61,13 +95,18 @@ def main():
             rates = [f"{growth(c):.4f}", f"{math.sqrt(c['growth2']):.4f}"]
         cells = [*map(str, key), *row, *rates, str(c["changes"]), f"{c['seconds']:.0f}"]
         print("| " + " | ".join(cells) + " |")
-    for turns, motion in sorted({key[:2] for key in cases}):
-        found = {key[2]: c for key, c in sorted(cases.items()) if key[:2] == (turns, motion)}
-        if len(found) > 1:
-            ends = [c["rows"][-1][3] for c in found.values()]
-            orders = [slope(found, [e[k] for e in ends]) for k in range(4)]
-            print(f"\n{turns} {motion}: orders " + ", ".join(f"{o:.3f}" for o in orders))
+    good = [judge(cases, *case) for case in ((1, "through"), (1, "flow"), (2, "through"))]
+    pair = [cases.get((1, "through", 16, m)) for m in (192, 384)]
+    if all(pair):
+        a, b = (c["rows"][-1][3] for c in pair)
+        change = max(abs(y / x - 1) for x, y in zip(a, b))
+        good.append(change <= 0.10)
+        print(f"\nSTEPS largest change {change:.2%}", "pass" if good[-1] else "FAIL")
+    else:
+        print("\nNO VERDICT steps")
+        good.append(False)
+    return all(good)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(not main())
