@@ -556,9 +556,22 @@ impl Run {
     }
 }
 
-/// Hash of the state, and sums over all processes. They must agree on it.
+/// Hash of gas and particles, and sums over all processes, which must agree on
+/// the hash.
 fn agree(run: &Run) -> Result<(String, [usize; 3])> {
-    let hash = mhd_io::digest(&[&run.gas.checkpoint_bytes(b"")?]);
+    let mut words = mhd_io::Encoder::new();
+    for (c, s) in run.gas.geometry().cells().iter().zip(run.gas.cells()) {
+        words.u64(c.generator.id.entity().counter());
+        words.floats(&c.generator.position);
+        words.floats(&s.conserved);
+        words.floats(&s.potential);
+        words.float(s.phi);
+    }
+    for p in &run.particles {
+        words.floats(&p.position());
+        words.floats(&p.canonical_momentum());
+    }
+    let hash = mhd_io::digest(&[&words.finish()]);
     let words = hash
         .chunks(4)
         .map(|w| u32::from_be_bytes([w[0], w[1], w[2], w[3]]));
