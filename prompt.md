@@ -3533,3 +3533,7 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **14:35:00 · Claude Code (user, in this session, approximate UTC)**
 
 > what SFR model is impkenented? show it paper ref, pr and mr all local devs once tested
+
+**15:15:00 · Claude Code (user, in this session, approximate UTC)**
+
+> update the blog with corrected movies and sfr plots
