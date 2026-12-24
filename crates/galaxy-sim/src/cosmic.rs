@@ -153,8 +153,8 @@ impl Universe {
             potential: 0.0,
             weighed: a,
         };
-        universe.attract()?;
-        universe.potential = universe.find_potential()?;
+        universe.attract(true)?;
+        universe.released = 0.0;
         Ok(universe)
     }
 
@@ -190,41 +190,47 @@ impl Universe {
         read(&field, &copy).map_err(CosmicError::Gravity)
     }
 
-    /// Finds g at the present positions.
-    fn attract(&mut self) -> Result<(), CosmicError> {
-        self.pull = self.field(|field, all| {
+    /// Finds g at the present positions, and with `weigh` the potential energy.
+    fn attract(&mut self, weigh: bool) -> Result<(), CosmicError> {
+        let (pull, potential) = self.field(|field, all| {
             let mut pull = vec![[0.0; 3]; all.len()];
             for (particle, force) in field.particles().zip(field.forces()?) {
                 pull[particle.id().entity().counter() as usize] = force;
             }
-            Ok(pull)
+            let potential = weigh.then(|| self.potential_of(field, all)).transpose()?;
+            Ok((pull, potential))
         })?;
+        self.pull = pull;
+        if let Some(potential) = potential {
+            self.account(potential);
+        }
         Ok(())
     }
 
     /// Potential energy of the comoving box, without the factor a.
-    fn find_potential(&self) -> Result<f64, CosmicError> {
+    fn potential_of(&self, field: &Field<'_>, all: &[ComovingParticle]) -> Result<f64, String> {
         let s = &self.accuracy;
-        let gravity = self.background.gravitational_constant();
-        self.field(|field, all| {
-            // The short part has no energy without its mesh part.
-            let long =
-                ParticleMesh::gaussian_split_tsc(s.mesh, self.gas.domain.width[0], s.softening)
-                    .and_then(|mesh| mesh.mesh_energy(all, gravity))
-                    .map_err(|error| error.to_string())?
-                    .pairs();
-            let short = field.particles().zip(field.short_potential()?);
-            Ok(long + 0.5 * short.map(|(p, near)| p.mass() * near).sum::<f64>())
-        })
+        // The short part has no energy without its mesh part.
+        let long = ParticleMesh::gaussian_split_tsc(s.mesh, self.gas.domain.width[0], s.softening)
+            .and_then(|mesh| mesh.mesh_energy(all, self.background.gravitational_constant()))
+            .map_err(|error| error.to_string())?
+            .pairs();
+        let short = field.particles().zip(field.short_potential()?);
+        Ok(long + 0.5 * short.map(|(p, near)| p.mass() * near).sum::<f64>())
+    }
+
+    /// Takes over the potential energy at the present scale factor.
+    fn account(&mut self, potential: f64) {
+        self.released += 0.5 * (self.weighed + self.a) * (potential - self.potential);
+        (self.potential, self.weighed) = (potential, self.a);
     }
 
     /// Updates the potential energy and [`Universe::released`]. This costs more
     /// than a step of gravity, so `step` does it only now and then.
     pub fn weigh(&mut self) -> Result<(), CosmicError> {
         if self.weighed < self.a {
-            let potential = self.find_potential()?;
-            self.released += 0.5 * (self.weighed + self.a) * (potential - self.potential);
-            (self.potential, self.weighed) = (potential, self.a);
+            let potential = self.field(|field, all| self.potential_of(field, all))?;
+            self.account(potential);
         }
         Ok(())
     }
@@ -312,13 +318,10 @@ impl Universe {
         self.dark
             .par_iter_mut()
             .for_each(|p| p.position = domain.wrap(shift(p.position, drift, p.velocity)));
-        self.attract()?;
-        self.kick(last);
         self.a = next;
+        self.attract(next >= 1.02 * self.weighed || next == end)?;
+        self.kick(last);
         self.steps += 1;
-        if self.a >= 1.02 * self.weighed || self.a == end {
-            self.weigh()?;
-        }
         Ok(())
     }
 
