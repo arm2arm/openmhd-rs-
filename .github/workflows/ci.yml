@@ -275,11 +275,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m pip install numpy==2.5.5 scipy==1.18.1
-      - name: Fetch the commits with earlier versions of four source files
+      - name: Fetch the commits with earlier versions of five source files
         run: >-
           git fetch --quiet --depth 1 origin a79e223d681b97d431cab9688beb9636a102027d
           15e91d3ebeb35c3ef0d85e63e8c8179c4817b02d 132620df41d7a87449ff875e2b5a9adee982ad87
-          420f7dcdbbe511d84bec0234776ff047d60a687e
+          420f7dcdbbe511d84bec0234776ff047d60a687e 3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af
       - name: Replay the other archived evidence
         run: python3 -B benchmarks/replay_archives.py
 
