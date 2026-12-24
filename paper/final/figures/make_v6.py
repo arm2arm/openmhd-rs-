@@ -182,11 +182,11 @@ def stars():
         with open(HERE.parent / "data" / f"{name}.tsv") as file:
             rows = list(csv.DictReader(file, delimiter="\t"))[1:]
         return np.array([[float(r["gyr"]), float(r["sfr"])] for r in rows]).T
-    low, high = read("isolated-20k"), read("isolated-80k-partial")
+    low, high = read("isolated-20k"), read("isolated-80k")
     pair, alone = read("merger-partial"), read("control-20k-partial")
     figure, (left, right) = plt.subplots(1, 2, figsize=(7.1, 2.8), gridspec_kw={"wspace": 0.22})
     left.plot(*low, color=BLUE, label="20,000 gas cells")
-    left.plot(*high, color=ORANGE, label="80,000 gas cells (running)")
+    left.plot(*high, color=ORANGE, label="80,000 gas cells")
     left.set_title(r"Isolated galaxy: star formation (M$_\odot$ yr$^{-1}$)")
     right.plot(*pair, color=ORANGE, label="two galaxies (running)")
     right.plot(alone[0], 2 * alone[1], color=BLUE, label="twice the galaxy alone")

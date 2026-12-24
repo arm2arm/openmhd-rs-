@@ -416,10 +416,13 @@ below $2\%$ at $32^3$, unless stated otherwise, and orders of at least $1.8$ (Fi
   \item \textbf{Magnetorotational instability} \citep{balbushawley1991}. In the linear stage, for waves that do
     not vary along the orbit, the growth rate is $0.7494\,\Omega$ against $0.7500\,\Omega$ in theory. Errors
     are below $0.1\%$ for the unstable wave (limit $0.5\%$) and $1.62\%$ for a stable one (limit $3\%$).
+  \item \textbf{Collapse of a magnetized slab.} A slab with a field along it collapses to $3.3$ times the mean density while
+    cells split and merge. At $32^3$ the errors are at most $1.77\%$ (limit $3\%$), with orders of at least $2.03$. In trials
+    to five times the mean density the solver stopped with a negative density or pressure.
 \end{itemize}
 
-These tests cover small to moderate contrasts. They do not test magnetic collapse, which is running at
-$32^3$, or magnetorotational turbulence, which needs shear-periodic boundaries.
+These tests cover moderate contrasts. They do not test collapse in three dimensions, or magnetorotational turbulence,
+which needs shear-periodic boundaries.
 
 \begin{figure}[t]
   \centering
@@ -486,17 +489,19 @@ qualification (L2) is attached to a named configuration and a named problem.
     clocks; errors $\le1.51\%$ at $32^3$. Gas density up to $1.4$ times the mean. \\
     M4 orbital wave & L2 & Magnetorotational growth rate within $0.1\%$. Linear, no variation
     along the orbit. \\
+    M4 magnetized slab & L2 & Collapse to $3.3$ times the mean density with splits and merges; errors $\le1.77\%$ at $32^3$.
+    Stronger collapse fails. \\
     Rank-owned TreePM & L1 & Same final file on 1--8 nodes, up to $512^3$ particles. No accepted comparison with a
     reference code. \\
     Fixed-grid gas+DM control & L1 & $8^3$ box: conservation to $\sim10^{-15}$, cross-layout
     $\le1.82\times10^{-16}$; fixed grid, one clock. \\
     $128^3$ dark matter box & L1 & Running, past $z=1$. Growth to $z=7$ within $1.5\%$ of linear theory; two solvers
     agree to $0.054\%$. \\
-    $32^3$ gas+DM box, moving mesh & L2 & Known solutions and a box from $z=63$ to $0$: all registered limits passed.
-    One coarse resolution, adiabatic; $64^3$ running. \\
+    Gas+DM box, moving mesh & L2 & Known solutions and boxes with $32^3$ and $64^3$ cells from $z=63$ to $0$: all registered limits
+    passed. Adiabatic; temperatures not converged; $128^3$ running. \\
     2D gas+DM, moving mesh & L1 & Expanding, refining, $z=49\to0$. First order, no convergence study. \\
-    3D star-forming galaxy & L2 & One galaxy, 20\,000 gas cells, 1~Gyr: all registered limits passed. No
-    magnetic field; finer run and encounter in progress. \\
+    3D star-forming galaxy & L2 & One galaxy, 20\,000 and 80\,000 gas cells, 1~Gyr: all registered limits passed. No
+    magnetic field; encounter in progress. \\
     \bottomrule
   \end{tabular}
   \\[2pt]

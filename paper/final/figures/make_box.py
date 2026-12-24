@@ -1,9 +1,9 @@
-"""Figures of the 32³ box with gas and dark matter. Run from paper/final:
+"""Figures of the 32³ and 64³ boxes with gas and dark matter. Run from paper/final:
 
     python3 figures/make_box.py [MAPS.npz]
 
-The curves come from data/gas-dark-box-32.json, written by
-benchmarks/cosmology/gas-box/judge.py. The maps need the states of the run,
+The curves come from data/gas-dark-box-*.json, written by
+benchmarks/cosmology/gas-box/judge.py. The maps show the 64³ box and need its states,
 which are not in the repository. Needs NumPy and Matplotlib.
 """
 
@@ -16,46 +16,45 @@ from matplotlib.colors import LinearSegmentedColormap, LogNorm
 from matplotlib.lines import Line2D
 
 VIOLET = "#6a4ce2"
-WIDTH, SIDE = 50.0, 32
+WIDTH = 50.0
 # 10^10 Msun/h per (Mpc/h)^3
 MATTER = 0.308 * 3 * 100.0**2 / (8 * np.pi * 43.0187083681447)
 BARYONS = 0.0482 / 0.308
 
 
 def curves():
-    data = json.loads((ROOT / "paper/final/data/gas-dark-box-32.json").read_text())
-    figure, (left, right) = plt.subplots(1, 2, figsize=(7.1, 2.8), layout="constrained")
-    k = np.array(data["k"])
-    seen = k < np.pi * SIDE / WIDTH
-    total = np.array(data["power_all"]) / data["power_dark_alone"]
-    gas = np.array(data["power_gas"]) / data["power_dark"]
+    figure, (left, right) = plt.subplots(1, 2, figsize=(7.1, 2.9), layout="constrained")
     left.axhline(1, color="#bbbbbb", lw=0.8)
-    left.plot(k[seen], total[seen], color=VIOLET)
-    left.plot(k[seen], gas[seen], color=BLUE)
-    left.text(k[seen][-1], 1.012, "all matter / box without gas", ha="right")
-    left.text(0.62, 0.885, "gas / dark matter", ha="right")
-    left.set(xscale="log", ylim=(0.8, 1.05), xlabel=r"$k$ ($h$/Mpc)", ylabel="ratio of power", title="Clustering at $z=0$")
-    left.set_xticks([0.2, 0.5, 1, 2], ["0.2", "0.5", "1", "2"])
+    for side, style in ((32, dict(ls="--", lw=1.1)), (64, dict(ls="-", lw=1.8))):
+        data = json.loads((ROOT / f"paper/final/data/gas-dark-box-{side}.json").read_text())
+        k = np.array(data["k"])
+        seen = k < np.pi * side / WIDTH
+        left.plot(k[seen], (np.array(data["power_all"]) / data["power_dark_alone"])[seen], color=VIOLET, **style)
+        left.plot(k[seen], (np.array(data["power_gas"]) / data["power_dark"])[seen], color=BLUE, **style)
+        r = np.array(data["halo"]["profile"]["r"])
+        for name, color, share in (("dark", VIOLET, 1 - BARYONS), ("gas", BLUE, BARYONS)):
+            y = np.array(data["halo"]["profile"][name]) / (MATTER * share)
+            use = (r > 0.06) & (y > 0)
+            right.plot(r[use], y[use], color=color, **style)
+        blur = 2.8 * 0.04 * WIDTH / side
+        right.axvspan(0.05, blur, color="#f4f4f4" if side == 32 else "#e6e6e6", lw=0)
+        if side == 64:
+            right.axvline(data["halo"]["r200_comoving"], color="#999999", lw=0.8)
+            right.text(data["halo"]["r200_comoving"] * 1.06, 1.5e4, "$r_{200}$", color=SOFT)
+    left.text(4, 1.052, "all matter / box without gas", ha="right")
+    left.text(0.55, 0.9, "gas / dark matter", ha="right")
+    left.set(xscale="log", ylim=(0.72, 1.08), xlabel=r"$k$ ($h$/Mpc)", ylabel="ratio of power", title="Clustering at $z=0$")
+    left.set_xticks([0.2, 0.5, 1, 2, 4], ["0.2", "0.5", "1", "2", "4"])
     left.minorticks_off()
-
-    halo = data["halo"]
-    r = np.array(halo["profile"]["r"])
-    blur = 2.8 * 0.04 * WIDTH / SIDE
-    right.axvspan(0.06, blur, color="#eeeeee", lw=0)
-    right.text(blur * 0.95, 45, "softened", ha="right", color=SOFT)
-    right.axvline(halo["r200_comoving"], color="#999999", lw=0.8)
-    right.text(halo["r200_comoving"] * 1.06, 1.5e4, "$r_{200}$", color=SOFT)
-    for name, color, share in (("dark", VIOLET, 1 - BARYONS), ("gas", BLUE, BARYONS)):
-        y = np.array(halo["profile"][name]) / (MATTER * share)
-        use = (r > 0.07) & (y > 0)
-        right.plot(r[use], y[use], color=color, marker="o", ms=4)
+    lines = [Line2D([], [], color=INK, ls="-", lw=1.8, label="$64^3$"), Line2D([], [], color=INK, ls="--", lw=1.1, label="$32^3$")]
+    left.legend(handles=lines, loc="lower left")
     right.set(xscale="log", yscale="log", xlim=(0.06, 1.5), ylim=(2, 6e4), xlabel=r"radius (Mpc/$h$)",
               ylabel="density / its cosmic mean", title="Largest halo at $z=0$")
     right.set_xticks([0.1, 0.2, 0.5, 1], ["0.1", "0.2", "0.5", "1"])
     right.minorticks_off()
-    right.legend(handles=[Line2D([], [], color=c, marker="o", ms=4, label=n)
-                          for n, c in (("dark matter", VIOLET), ("gas", BLUE))], loc="lower left")
-    save(figure, "v7_gas_box_curves.pdf")
+    right.legend(handles=[Line2D([], [], color=c, lw=1.8, label=n) for n, c in (("dark matter", VIOLET), ("gas", BLUE))],
+                 loc="lower left")
+    save(figure, "v9_gas_box_curves.pdf")
 
 
 def maps(path):
@@ -81,7 +80,7 @@ def maps(path):
             bar = figure.colorbar(image, ax=line, shrink=0.9, pad=0.01, extend="both")
             bar.set_label(unit)
             bar.outline.set_visible(False)
-        figure.savefig(HERE / "v7_gas_box_maps.png", dpi=220, bbox_inches="tight", pad_inches=0.02)
+        figure.savefig(HERE / "v9_gas_box_maps.png", dpi=220, bbox_inches="tight", pad_inches=0.02)
         plt.close(figure)
 
 

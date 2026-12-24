@@ -40,10 +40,10 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
   Orbital instability (MRI) & Linear growth rate within 0.1\% of theory at $32^3$ \\
   Dark matter & Up to $512^3$ particles in timing runs, 5.4 times faster on 8 nodes than on 1 ($256^3$), same result bit for bit \\
   Structure formation & $128^3$ dark matter particles in a 50~Mpc/$h$ box, past redshift 1 and still running. Growth
-    within 1.5\% of linear theory to redshift 7. A first box with $32^3$ gas cells on a
-    moving mesh and $32^3$ dark matter particles reached today within all registered limits \\
-  Star-forming galaxy & One disc galaxy for 1~Gyr within all registered limits. Star formation falls from 6.1 to
-    1.9 $M_\odot$ per year. Cooling, star formation and supernova feedback, no magnetic field \\
+    within 1.5\% of linear theory to redshift 7. Boxes with $32^3$ and $64^3$ gas cells on
+    a moving mesh and as many dark matter particles reached today within all registered limits \\
+  Star-forming galaxy & One disc galaxy for 1~Gyr within all registered limits, at two resolutions. Star formation falls from
+    about 6 to 2 $M_\odot$ per year. Cooling, star formation and supernova feedback, no magnetic field \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -60,7 +60,7 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
   \item \textbf{Magnetized gas on many nodes} stops gaining speed at about four nodes, because every process stores the whole mesh.
   \item \textbf{Galaxies have no magnetic field.} The magnetic solver is still too slow for them. Winds, metal cooling and black
     holes are missing too.
-  \item \textbf{Cosmological boxes with gas} are coarse ($32^3$, with $64^3$ running) and have no cooling or star formation. The last comparison of dark matter with a
+  \item \textbf{Cosmological boxes with gas} are coarse (up to $64^3$, with $128^3$ running). Their gas temperatures have not converged, and they have no cooling or stars. The last comparison of dark matter with a
     reference code passed only 6 of 12 bands of the power spectrum.
 \end{itemize}
 

@@ -6,8 +6,7 @@ The encounters of \S\ref{sec:merger} have planar, isothermal gas and no stars. O
 is heated by supernovae. \textbf{This path has no magnetic field.} It uses a separate, faster
 gas solver, because one step of the vector-potential solver takes minutes at $64^3$ cells.
 The two solvers share no gas code. All limits below were registered before the gas solver first
-ran. The code and the runs of this section are under review as pull request 396 and are not yet
-part of the main branch.
+ran. The code and the results of the isolated galaxy are part of the main branch since pull request 396.
 
 \subsection{Gas, gravity and stars}
 
@@ -77,29 +76,27 @@ $8\times10^{9}\,M_\odot$, both with a scale length of 3~kpc. The standard run ha
 bulge and 80\,000 disc particles, 20\,000 gas cells and a softening length of
 $0.15$~kpc. A second run has four times as many of each and a softening length of $0.09$~kpc.
 
-The standard galaxy completed 1~Gyr in 2\,616 steps, or $1.1$ hours on 48 cores, and passed all
-registered limits (Table~\ref{tab:isolated}, Figure~\ref{fig:sfgalaxy}). Its star formation rate falls from
-$6.1$ to $1.9\,M_\odot\,\mathrm{yr}^{-1}$ (averages over the first and last $0.1$~Gyr) as the gas is used up.
-At the time of writing the finer run has reached $0.36$~Gyr. Its star formation rate is
-5\% higher during the first $0.2$~Gyr and 11\% higher at $0.35$~Gyr
-(Figure~\ref{fig:sfr}, left). Two resolutions do not establish convergence.
+The standard galaxy completed 1~Gyr in 2\,616 steps, or $1.1$ hours on 48 cores, and the finer one in
+3\,771 steps and $5.6$ hours. Both passed all registered limits (Table~\ref{tab:isolated}, Figure~\ref{fig:sfgalaxy}). As the gas is used up, the star formation rate falls from
+$6.1$ to $1.9\,M_\odot\,\mathrm{yr}^{-1}$ in the standard run and from $6.3$ to $2.1$ in the finer one (averages over the first
+and last $0.1$~Gyr; Figure~\ref{fig:sfr}, left). The finer galaxy forms $9\%$ more stars. Two resolutions do not establish convergence.
 
 \begin{table}[t]
   \centering
   \small
-  \caption{The isolated galaxy with 20\,000 gas cells after 1~Gyr. The three lower rows had no registered limit.}
+  \caption{The isolated galaxy after 1~Gyr with 20\,000 and 80\,000 gas cells. The three lower rows had no registered limit.}
   \label{tab:isolated}
-  \begin{tabular}{@{}lrr@{}}
+  \begin{tabular}{@{}lrrr@{}}
     \toprule
-    Quantity & Result & Limit \\
+    Quantity & 20\,000 & 80\,000 & Limit \\
     \midrule
-    Largest change of the half-mass radius of the old stars & $4.9\%$ & $20\%$ \\
-    Largest change of their half-mass height & $44\%$ & $50\%$ \\
-    Net momentum over the sum of absolute momenta & $3.8\times10^{-7}$ & $10^{-3}$ \\
+    Largest change of the half-mass radius of the old stars & $4.9\%$ & $4.6\%$ & $20\%$ \\
+    Largest change of their half-mass height & $44\%$ & $8.5\%$ & $50\%$ \\
+    Net momentum over the sum of absolute momenta & $3.8\times10^{-7}$ & $1.1\times10^{-7}$ & $10^{-3}$ \\
     \midrule
-    Gas turned into stars & $37\%$ ($3.4\times10^9\,M_\odot$) & -- \\
-    Energy change not explained by cooling and stars & $0.06\%$ & -- \\
-    Energy added by the temperature floor & $0.04\%$ & -- \\
+    Gas turned into stars & $37\%$ & $41\%$ & -- \\
+    Energy change not explained by cooling and stars & $0.06\%$ & $0.02\%$ & -- \\
+    Energy added by the temperature floor & $0.04\%$ & $0.01\%$ & -- \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -112,8 +109,9 @@ At the time of writing the finer run has reached $0.36$~Gyr. Its star formation 
   \label{fig:sfgalaxy}
 \end{figure}
 
-The disc of old stars thickened by 44\%, close to the limit of 50\%. We have not yet separated the
-possible causes, such as heating by the comparatively few halo particles and the approximate initial equilibrium.
+The disc of old stars thickened by 44\% in the standard run, close to the limit of 50\%, but only by 8.5\% in the finer one.
+This points to heating by the comparatively few particles. Continued to $2.5$~Gyr, the standard galaxy thickened by up to 80\%.
+The limit applies to 1~Gyr only. The thickness of the discs in the encounter below is therefore not a result.
 
 \subsection{A wrong star formation rate, and how it was found}
 
@@ -157,7 +155,7 @@ numbers are preliminary, have one resolution and no registered limit.
   \centering
   \includegraphics[width=\linewidth]{figures/v6_star_formation.pdf}
   \caption{Star formation rates. Left: the isolated galaxy with two resolutions. Right: the
-  encounter against twice the rate of the same galaxy alone. The finer galaxy and the
-  encounter were still running on 24 December 2026.}
+  encounter against twice the rate of the same galaxy alone. The encounter was
+  still running on 24 December 2026.}
   \label{fig:sfr}
 \end{figure}
