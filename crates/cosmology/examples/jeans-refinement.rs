@@ -23,12 +23,14 @@ mod setup;
 use plane::{DENSITY, Labels, Plane, Profile, evaluate};
 use setup::{keys, lattice, sites, wrapped};
 
-/// One wavelength along (1, 1, 1) in the unit box. Code units, G = 1.
-const WAVE: Vec3 = [1.; 3];
 const GAMMA: f64 = 5. / 3.;
-/// Initial state and duration of one kind of run.
+/// Initial state and duration of one kind of run. Code units, G = 1.
 #[derive(Clone, Copy)]
 struct Case {
+    /// Wavelengths in the unit box along each axis.
+    wave: Vec3,
+    /// Direction of the field, across the wave.
+    across: Vec3,
     /// Squared speed of the compressive wave without gravity.
     speed2: f64,
     /// Part of it from a field across the wave.
@@ -41,6 +43,8 @@ struct Case {
 }
 
 const WAVE_CASE: Case = Case {
+    wave: [1.; 3],
+    across: [1., -1., 0.],
     speed2: 0.2,
     field: 0.,
     contrast: 0.09,
@@ -57,8 +61,12 @@ impl Case {
                 ..WAVE_CASE
             },
             // The gas collapses alone to five times the mean density.
+            // The longest wave of the box, so that its Jeans length spans the
+            // most cells.
             "collapse" => Self {
-                speed2: 0.025,
+                wave: [1., 0., 0.],
+                across: [0., 1., 1.],
+                speed2: 0.075,
                 field: 0.5,
                 contrast: 0.1,
                 end: 0.84,
@@ -82,6 +90,8 @@ const LIGHT: f64 = 0.6;
 const PASSES: usize = 4;
 
 struct Wave {
+    /// Wavelengths along each axis.
+    count: Vec3,
     direction: Vec3,
     k: f64,
     field: Vec3,
@@ -90,7 +100,7 @@ struct Wave {
 
 impl Wave {
     fn new(case: Case) -> Self {
-        let length = dot(WAVE, WAVE).sqrt();
+        let length = dot(case.wave, case.wave).sqrt();
         let k = TAU * length;
         let sound2 = (1. - case.field) * case.speed2;
         let gravity = 2. * TAU * DENSITY;
@@ -110,16 +120,17 @@ impl Wave {
             cold: case.cold,
         };
         Self {
-            direction: WAVE.map(|x| x / length),
+            count: case.wave,
+            direction: case.wave.map(|x| x / length),
             k,
-            field: [1., -1., 0.].map(|x| x * (0.5 * field2).sqrt()),
+            field: case.across.map(|x| x * (0.5 * field2).sqrt()),
             labels: Labels::new(plane, LABELS, case.contrast, cold, rate2.sqrt()),
         }
     }
 
     /// Phase in turns.
     fn turns(&self, x: Vec3) -> f64 {
-        dot(WAVE, x) - dot(WAVE, STREAM) * self.labels.time
+        dot(self.count, x) - dot(self.count, STREAM) * self.labels.time
     }
 
     /// Conserved integrals of the reference over one cell, and its mean field.
@@ -128,7 +139,7 @@ impl Wave {
         let mut row = [0.; 3];
         for m in 1..p.density.len() {
             let ([sine, cosine], _) =
-                cell_harmonic(g, i, WAVE.map(|k| k * m as f64), turns * m as f64)?;
+                cell_harmonic(g, i, self.count.map(|k| k * m as f64), turns * m as f64)?;
             row[0] += p.density[m] * cosine;
             row[1] += p.momentum[m] * sine;
             row[2] += p.energy[m] * cosine;
@@ -161,8 +172,13 @@ impl Wave {
         })
     }
 
+    /// Displacement and velocity along the wave of the particle from `q`.
+    fn moved(&self, series: &[Vec<f64>; 2], q: Vec3) -> [f64; 2] {
+        [0, 1].map(|k| evaluate(&series[k], TAU * dot(self.count, q))[0])
+    }
+
     fn particle(&self, series: &[Vec<f64>; 2], q: Vec3) -> (Vec3, Vec3) {
-        let [shift, speed] = moved(series, q);
+        let [shift, speed] = self.moved(series, q);
         (
             std::array::from_fn(|k| {
                 q[k] + STREAM[k] * self.labels.time + shift * self.direction[k]
@@ -170,11 +186,6 @@ impl Wave {
             std::array::from_fn(|k| STREAM[k] + speed * self.direction[k]),
         )
     }
-}
-
-/// Displacement and velocity along the wave of the particle from `q`.
-fn moved(series: &[Vec<f64>; 2], q: Vec3) -> [f64; 2] {
-    [0, 1].map(|k| evaluate(&series[k], TAU * dot(WAVE, q))[0])
 }
 
 fn primitive(q: &[f64; 5], volume: f64, field: Vec3) -> (f64, Vec3, f64) {
@@ -535,7 +546,7 @@ impl Run {
             let (x, v) = w.particle(&series, self.points[i]);
             let p = &self.particles[i];
             let gap = less(p.position(), x).map(|d| d - d.round());
-            let [shift, speed] = moved(&series, self.points[i]);
+            let [shift, speed] = w.moved(&series, self.points[i]);
             [
                 size(gap),
                 shift.abs(),
