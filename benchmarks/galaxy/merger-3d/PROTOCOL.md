@@ -92,16 +92,20 @@ changes of the program:
   gas it is mostly noise.
 - **Empty cells.** A cell that would lose all thermal energy repeats the step
   without gradients, together with its neighbours.
-- **Splitting.** Cells no longer split next to a cell that is being removed. The
-  shares of the contents could become 0/0 there.
-- **Halves of a split cell.** They start close together. A small sideways motion
-  then turned the face between them so fast that it swept more than the cells,
-  and one step made gas of 10⁷ K next to a cell with negative energy. Sites closer
-  than a quarter of the cell radius now neither circle nor approach each other.
-  The effect ends at half the radius.
+- **Splitting.** The two parts of a cell used to start almost on top of each
+  other. In cold gas they stayed there, exchanged their volumes when their sites
+  turned around each other, and left gas of 10⁷ K next to cells with negative
+  energy. Their tiny cells also made the neighbours split, 81,000 times in the
+  first 0.1 Gyr. The parts now start well inside the two halves of the cell, and
+  volume that changes its owner takes its contents along. The neighbourhoods of
+  all split and removed cells are disjoint.
+- **Close sites.** Sites closer than a quarter of the cell radius neither circle
+  nor approach each other. The effect ends at half the radius.
 - **Large holes.** The floor of the thermal energy fills a hole of at most twice
   its own size below zero. A step that makes a larger one repeats with half the
   time.
+- **Clocks.** Gravity, star formation and adaptation act once in up to four steps
+  of the gas. All matter still shares these times.
 - **Neighbour search.** It now follows the distance and needs no first guess of a
   radius. The cells are the same, and a step of the galaxy takes less than half
   the time.

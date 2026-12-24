@@ -77,6 +77,8 @@ pub struct Settings {
     pub lanes: usize,
     /// Part of the largest stable gas step.
     pub courant: f64,
+    /// Most steps of the gas in one step of gravity and star formation.
+    pub gas_steps: u32,
     /// Part of the softening that gravity may move matter from rest in a step.
     pub fall: f64,
     pub longest_step: f64,
@@ -311,62 +313,28 @@ impl System {
     }
 
     /// Advances by one step that ends at `end` at the latest. Returns its length.
+    ///
+    /// Gravity kicks all matter at both ends of the step. In between, the gas
+    /// takes up to [`Settings::gas_steps`] steps of its own.
     pub fn step(&mut self, end: f64) -> Result<f64, SystemError> {
         let left = end - self.time;
-        let courant = self.settings.courant;
-        let mut dt = self.fall_step().min(courant * self.pace);
-        let before = self.gas.cells.clone();
-        loop {
-            let last = dt >= left * (1.0 - 1e-12);
-            if last {
-                dt = left;
-            }
-            self.kick_gas(0.5 * dt);
-            let prepared = self.gas.prepare();
-            self.pace = prepared.courant;
-            let stable = dt <= 1.1 * courant * prepared.courant;
-            let result = if stable {
-                self.gas.step(&prepared, dt)
-            } else {
-                Ok(Vec::new())
-            };
-            if let (true, Ok(lags)) = (stable, &result) {
-                // The kicks do the work of the momentum. The rest is that of the
-                // mass that moved between the cells (Springel 2010 has a similar term).
-                // In cold, fast gas this small number is mostly noise. It may
-                // therefore change at most half of what the step itself changed,
-                // and half of the thermal energy.
-                self.gas
-                    .cells
-                    .par_iter_mut()
-                    .zip(lags)
-                    .zip(&self.pull)
-                    .zip(&before)
-                    .for_each(|(((cell, lag), pull), old)| {
-                        let thermal = cell.thermal();
-                        let most = 0.5 * (thermal - old.thermal()).abs().min(thermal.max(0.0));
-                        cell.energy += dot(*lag, *pull).clamp(-most, most);
-                    });
-                self.time = if last { end } else { self.time + dt };
-                break;
-            }
-            self.ledger.repeated += 1;
-            self.gas.cells.clone_from(&before);
-            if !stable {
-                dt = courant * prepared.courant;
-                continue;
-            }
-            dt *= 0.5;
-            if dt < 1e-6 * courant * prepared.courant {
-                result?;
-            }
+        let most = f64::from(self.settings.gas_steps) * self.settings.courant * self.pace;
+        let mut dt = self.fall_step().min(most);
+        let last = dt >= left * (1.0 - 1e-12);
+        if last {
+            dt = left;
         }
+        self.kick_gas(0.5 * dt);
         self.kick_bodies(0.5 * dt);
+        self.flow(dt)?;
+        self.time = if last { end } else { self.time + dt };
         self.bodies
             .par_iter_mut()
             .for_each(|body| body.position = shift(body.position, dt, body.velocity));
         self.form_stars(dt);
-        if self.settings.cell_mass > 0.0 && self.steps % 4 == 3 {
+        // About every fourth step of the gas.
+        let pause = u64::from(4_u32.div_ceil(self.settings.gas_steps));
+        if self.settings.cell_mass > 0.0 && self.steps % pause == pause - 1 {
             self.adapt()?;
         }
         self.attract()?;
@@ -374,6 +342,50 @@ impl System {
         self.kick_bodies(0.5 * dt);
         self.steps += 1;
         Ok(dt)
+    }
+
+    /// Moves the gas for a time `whole` in steps that it can take safely.
+    fn flow(&mut self, whole: f64) -> Result<(), SystemError> {
+        let (mut left, mut part) = (whole, 1.0);
+        while left > 0.0 {
+            let prepared = self.gas.prepare();
+            self.pace = prepared.courant;
+            let safe = part * self.settings.courant * prepared.courant;
+            // Equal steps to the end, up to 10% longer than wanted.
+            let count = (left / (1.1 * safe)).ceil().max(1.0);
+            let dt = left / count;
+            let before: Vec<f64> = self.gas.cells.iter().map(|cell| cell.thermal()).collect();
+            let lags = match self.gas.step(&prepared, dt) {
+                Ok(lags) => lags,
+                Err(error) => {
+                    self.ledger.repeated += 1;
+                    part *= 0.5;
+                    if part < 1e-6 {
+                        return Err(error.into());
+                    }
+                    continue;
+                }
+            };
+            // The kicks do the work of the momentum. The rest is that of the
+            // mass that moved between the cells (Springel 2010 has a similar term).
+            // In cold, fast gas this small number is mostly noise. It may
+            // therefore change at most half of what the step itself changed,
+            // and half of the thermal energy.
+            self.gas
+                .cells
+                .par_iter_mut()
+                .zip(lags)
+                .zip(&self.pull)
+                .zip(&before)
+                .for_each(|(((cell, lag), pull), old)| {
+                    let thermal = cell.thermal();
+                    let most = 0.5 * (thermal - old).abs().min(thermal.max(0.0));
+                    cell.energy += dot(lag, *pull).clamp(-most, most);
+                });
+            left = if count == 1.0 { 0.0 } else { left - dt };
+            part = 1.0;
+        }
+        Ok(())
     }
 
     /// Cooling, star formation and supernovae in every cell.
@@ -451,10 +463,10 @@ impl System {
     /// Splits heavy cells and removes light ones.
     ///
     /// A removed cell gives its contents to its neighbours in proportion to the
-    /// volume they gain. A split cell shares them by the volumes of its parts.
-    /// The neighbourhoods of all removed cells are disjoint, and no cell splits
-    /// next to them. The parts of a split cell start close together, because
-    /// they slightly change the volumes of their neighbours.
+    /// volume they gain. The parts of a split cell share its contents by their
+    /// volumes. Their sites start well apart, which moves the faces to the
+    /// neighbours, and the volume that changes its owner takes its contents along.
+    /// The neighbourhoods of all removed and split cells are disjoint.
     fn adapt(&mut self) -> Result<(), SystemError> {
         let (count, wanted) = (self.gas.len(), self.settings.cell_mass);
         let mesh = &self.gas.mesh;
@@ -500,26 +512,28 @@ impl System {
             near.iter().for_each(|&other| busy[other] = true);
             removed.push((cell, near));
         }
-        let split: Vec<usize> = (0..count)
-            .filter(|&cell| heavy[cell] && !busy[cell] && !others(cell).any(|other| busy[other]))
-            .collect();
-        if removed.is_empty() && split.is_empty() {
-            return Ok(());
-        }
-
         let mut sites = self.gas.sites.clone();
-        let mut added = Vec::with_capacity(split.len());
-        for &cell in &split {
-            let name = self.names[cell] ^ self.steps.rotate_left(32);
-            let apart = 0.002 * crate::gas::radius(&mesh.shapes[cell]);
-            let away = scale(apart, direction(name));
-            let site = self.gas.sites[cell];
-            let place = self.gas.domain.wrap(add(site, away));
-            let back = self.gas.domain.wrap(sub(site, away));
-            if self.gas.domain.contains(place) && self.gas.domain.contains(back) {
-                sites[cell] = back;
-                added.push((cell, place));
+        let mut added: Vec<(usize, Vec3, Vec<usize>)> = Vec::new();
+        for cell in (0..count).filter(|&cell| heavy[cell]) {
+            let mut near: Vec<usize> = others(cell).collect();
+            near.sort_unstable();
+            near.dedup();
+            if busy[cell] || near.iter().any(|&other| busy[other]) {
+                continue;
             }
+            let away = self.halves(cell);
+            let middle = add(self.gas.sites[cell], mesh.shapes[cell].center);
+            let place = self.gas.domain.wrap(add(middle, away));
+            let back = self.gas.domain.wrap(sub(middle, away));
+            if self.gas.domain.contains(place) && self.gas.domain.contains(back) {
+                busy[cell] = true;
+                near.iter().for_each(|&other| busy[other] = true);
+                sites[cell] = back;
+                added.push((cell, place, near));
+            }
+        }
+        if removed.is_empty() && added.is_empty() {
+            return Ok(());
         }
         let mut gone = vec![false; count];
         removed.iter().for_each(|(cell, _)| gone[*cell] = true);
@@ -529,7 +543,7 @@ impl System {
             place[cell] = kept.len();
             kept.push(sites[cell]);
         }
-        kept.extend(added.iter().map(|(_, site)| *site));
+        kept.extend(added.iter().map(|(_, site, _)| *site));
         let next = crate::voronoi::Mesh::new(&kept, self.gas.domain).map_err(GasError::Mesh)?;
 
         let mut cells: Vec<Conserved> = (0..count)
@@ -560,8 +574,19 @@ impl System {
             // Rounding.
             join(&mut cells[place[near[0]]], &left, 1.0);
         }
-        for (k, (cell, _)) in added.iter().enumerate() {
+        for (k, (cell, _, near)) in added.iter().enumerate() {
             let (first, second) = (place[*cell], count - removed.len() + k);
+            for &other in near {
+                let gain = next.shapes[place[other]].volume - volume(other);
+                let (giver, taker) = if gain > 0.0 {
+                    (*cell, place[other])
+                } else {
+                    (other, first)
+                };
+                let part = part_of(&self.gas.cells[giver], gain.abs() / volume(giver));
+                join(&mut cells[place[giver]], &part, -1.0);
+                join(&mut cells[taker], &part, 1.0);
+            }
             let (a, b) = (next.shapes[first].volume, next.shapes[second].volume);
             let whole = cells[first];
             let part = part_of(&whole, b / (a + b));
@@ -577,6 +602,40 @@ impl System {
         self.gas.cells = cells;
         self.gas.mesh = next;
         Ok(())
+    }
+
+    /// Where the two parts of a split cell go, from its centre: along the widest
+    /// of several directions, at most half of the way to the surface.
+    fn halves(&self, cell: usize) -> Vec3 {
+        let mesh = &self.gas.mesh;
+        let shape = &mesh.shapes[cell];
+        let reach = |along: Vec3| {
+            mesh.faces_of(cell)
+                .iter()
+                .map(|&index| {
+                    let face = &mesh.faces[index as usize];
+                    let on_face = if face.left as usize == cell {
+                        face.from_left
+                    } else {
+                        sub(face.from_left, face.offset)
+                    };
+                    let depth = dot(sub(on_face, shape.center), face.normal).abs();
+                    depth / dot(along, face.normal).abs().max(1e-12)
+                })
+                .fold(f64::INFINITY, f64::min)
+        };
+        let name = self.names[cell] ^ self.steps.rotate_left(32);
+        let (wide, along) = (0..8)
+            .map(|k| direction(name.wrapping_add(k << 48)))
+            .map(|along| (reach(along), along))
+            .fold(
+                (0.0, [0.0; 3]),
+                |best, next| {
+                    if next.0 > best.0 { next } else { best }
+                },
+            );
+        let away = (0.5 * wide).min(0.4 * crate::gas::radius(shape));
+        scale(away, along)
     }
 
     /// Sums over all matter.

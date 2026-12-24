@@ -11,7 +11,7 @@ use std::{
     path::Path,
 };
 
-const MAGIC: u64 = u64::from_le_bytes(*b"galaxy02");
+const MAGIC: u64 = u64::from_le_bytes(*b"galaxy03");
 
 fn invalid(message: &str) -> Error {
     Error::new(ErrorKind::InvalidData, message)
@@ -73,6 +73,7 @@ impl System {
             s.largest_volume,
         ]);
         out.count(s.lanes as u64);
+        out.count(u64::from(s.gas_steps));
         out.put(&[self.time, self.pace, gas.gamma, gas.added]);
         out.put(&gas.floor);
         out.put(&gas.domain.width);
@@ -133,6 +134,9 @@ impl System {
             softening,
             opening,
             lanes: input.count()? as usize,
+            gas_steps: u32::try_from(input.count()?)
+                .map_err(|_| invalid("too many gas steps"))?
+                .max(1),
             courant,
             fall,
             longest_step,

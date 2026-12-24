@@ -58,6 +58,7 @@ fn evrard(inside: f64) -> System {
         opening: 0.5,
         lanes: 16,
         courant: 0.3,
+        gas_steps: 4,
         fall: 0.025,
         longest_step: 0.01,
         cell_mass: 1.0 / inside,

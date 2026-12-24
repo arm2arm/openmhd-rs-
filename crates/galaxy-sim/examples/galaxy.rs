@@ -58,6 +58,7 @@ fn start(merger: bool, level: u32) -> Result<System, Box<dyn Error>> {
         opening: 0.5,
         lanes: 96,
         courant: 0.3,
+        gas_steps: 4,
         fall: 0.025,
         longest_step: 0.002,
         cell_mass,
