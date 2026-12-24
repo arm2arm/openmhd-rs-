@@ -19,7 +19,7 @@ The older `treepm-mpi` and `cosmology-box-mpi` programs are unchanged.
 | B. Same bits on 1–8 ranks and 1–4 workers | passed on in-process ranks |
 | C. Same block and shared trajectory as the serial solver | passed on in-process ranks |
 | D. Real MPI at 64³ and 128³ | passed on two clusters: every layout gives the same file |
-| E. 256³ step | same file on four layouts; balance improved, 14 s of 75 s still waiting |
+| E. 256³ and 512³ steps | same file on every layout tried; an average rank still waits 100 s of a 697 s step at 512³ on four nodes |
 
 "Same file" holds within one cluster. Between the two machine types the
 positions agree exactly. About 1.1% of the momenta differ, by at most
@@ -99,8 +99,36 @@ steps on 96 ranks and 2 nodes, same final file for both:
 The first step has no earlier measurement, so its difference is noise.
 In steps 2 and 3 the mean wait fell from about 22 s to 14 s per step.
 
-Smaller cells were tried first and did not help. They import fewer particles
-but build more trees. One step on the same 96 ranks:
+### Boundaries for each kind of substep
+
+A step with several time bins has many substeps, and all ranks meet after each
+one. Equal work per step does not help if the fast particles sit on a few
+ranks. The particles are divided anew at every drift, so the boundaries now
+follow the work of the last walk of the same kind
+([registered comparison](PROTOCOL.md#amendment-23-december-2026-boundaries-for-each-kind-of-substep)).
+The old and new program ran one after the other on the same nodes, 48 ranks
+each. `Wait` is the time an average rank waits in one step.
+
+<!-- replay: python3 substeps.py substeps -->
+
+| Particles | Nodes | Step before | after | Speed | Wait before | after | Peak before | after | Final file |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 128³ | 1 | 15.8 s | 14.7 s | 1.08× | 2.0 s | 0.7 s | 196 MiB | 193 MiB | same |
+| 256³ | 1 | 226.5 s | 195.6 s | 1.16× | 44.7 s | 15.4 s | 924 MiB | 869 MiB | same |
+| 256³ | 2 | 134.8 s | 108.0 s | 1.25× | 36.9 s | 10.4 s | 675 MiB | 670 MiB | same |
+| 256³ | 4 | 76.9 s | 63.0 s | 1.22× | 25.2 s | 11.7 s | 512 MiB | 466 MiB | same |
+| 512³ | 4 | 915.1 s | 696.8 s | 1.31× | 324.3 s | 99.6 s | 2442 MiB | 2269 MiB | same |
+
+Forces do not depend on the boundaries, so the final files are identical. The
+price is traffic: at the last change of boundaries in a 256³ step, about 65% of
+the particles go to another rank on one node, 79% on two and about 90% on
+four. The step times
+include this. Each layout ran once. The rows are in `substeps/`.
+
+### Smaller cells
+
+Smaller cells were tried earlier and did not help. They import fewer particles
+but build more trees. One step on 96 ranks:
 
 | Particles per cell, at most | Cells | Largest import | Step |
 | ---: | ---: | ---: | ---: |

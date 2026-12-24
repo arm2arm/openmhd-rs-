@@ -14,8 +14,9 @@ permissions:
   actions: read
   contents: read
 
-# The archive replays, the lints and the test shards run side by side. The
-# protected branch requires the job named check, which needs all of them.
+# The archive checks, the NumPy replays, the lints and the test shards run side
+# by side. The protected branch requires the job named check, which needs all
+# of them.
 jobs:
   archives:
     runs-on: ubuntu-latest
@@ -256,6 +257,32 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/assembly/test_assembly.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/assembly/work/test_work.py -v
 
+  replays:
+    # Newer images no longer offer the Python of the bitwise replays.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - run: python3 -m pip install numpy==1.26.4 scipy==1.11.3
+      - name: Replay the bitwise checks with their original versions
+        run: python3 -B benchmarks/replay_archives.py --bitwise
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.5.5 scipy==1.18.1
+      - name: Fetch the commits with earlier versions of four source files
+        run: >-
+          git fetch --quiet --depth 1 origin a79e223d681b97d431cab9688beb9636a102027d
+          15e91d3ebeb35c3ef0d85e63e8c8179c4817b02d 132620df41d7a87449ff875e2b5a9adee982ad87
+          420f7dcdbbe511d84bec0234776ff047d60a687e
+      - name: Replay the other archived evidence
+        run: python3 -B benchmarks/replay_archives.py
+
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -327,10 +354,10 @@ jobs:
 
   check:
     if: always()
-    needs: [archives, lint, tests]
+    needs: [archives, replays, lint, tests]
     runs-on: ubuntu-latest
     steps:
       - name: Require every job
         env:
-          RESULTS: ${{ needs.archives.result }} ${{ needs.lint.result }} ${{ needs.tests.result }}
-        run: test "$RESULTS" = "success success success"
+          RESULTS: ${{ needs.archives.result }} ${{ needs.replays.result }} ${{ needs.lint.result }} ${{ needs.tests.result }}
+        run: test "$RESULTS" = "success success success success"

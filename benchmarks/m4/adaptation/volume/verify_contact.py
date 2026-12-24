@@ -4,10 +4,11 @@ import gzip
 import json
 import re
 import numpy as np
-from contact import compare, records
 from sample import Mesh, peak, require
 from run_contact import CASES
 from verify_archive import HERE, PLATFORMS, REFERENCE, close, read_archive, sha
+# Last, because it puts a folder with another review.py and verify_archive.py first.
+from contact import compare, records
 
 DATA = REFERENCE.parent/"4fe11a1392"
 PRIOR = REFERENCE.parents[1]/"m4_contact_gravity/6f7901a721/traces.json.gz"

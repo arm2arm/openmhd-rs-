@@ -1,0 +1,5 @@
+# time, then the largest difference in density, velocity, pressure, field and potential
+strong 8 DIFFERENCE 3.60843918243516151e-2 2.677e-5 4.177e-5 1.762e-5 4.493e-5 1.764e-5
+strong-standing 8 DIFFERENCE 3.60843918243516151e-2 2.677e-5 4.177e-5 1.762e-5 4.493e-5 1.764e-5
+strong 16 DIFFERENCE 4.51054897804395189e-3 4.925e-6 7.954e-6 1.884e-6 4.941e-6 1.888e-6
+strong-standing 16 DIFFERENCE 4.51054897804395189e-3 4.925e-6 7.954e-6 1.884e-6 4.941e-6 1.888e-6

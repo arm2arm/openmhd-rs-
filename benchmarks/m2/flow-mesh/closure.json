@@ -1,0 +1,60 @@
+{
+ "schema": "openmhd.m2.nonlinear-changes-closure.v1",
+ "milestone": "M2",
+ "item": "Establish convergence over repeated nonlinear changes on larger irregular meshes and full-period coupled waves",
+ "benchmark": "openmhd-flow-mesh-wave-v1",
+ "decision": "closed by the owner with one failed limit on record",
+ "date_utc": "2026-12-24",
+ "authorization": "On 2026-12-24 the project owner was asked whether to close this item while keeping its failure on record, as with F01, and answered \"yes, close the M2 nonlinear mesh changes item\" (prompt.md).",
+ "check": {
+  "verdict": "failed",
+  "failed_limit": "largest h|div B|/|B| in one cell at 32 cubed, arithmetic-mean face estimator, both waves",
+  "measured": 0.0161,
+  "limit": 0.01,
+  "reason": "The exact solution reaches 0.0165 on the same cells, so a more accurate solver would not meet this limit on this mesh. That was measured after the failure.",
+  "passed": [
+   "Field and velocity errors and orders",
+   "Volume, mass, momentum and energy budgets",
+   "Half intervals",
+   "Located contacts at 8 and 16 cubed",
+   "The other divergence limits"
+  ]
+ },
+ "unchanged": [
+  "The registered criterion and every limit.",
+  "The failed verdict."
+ ],
+ "not_covered": "The 64 cubed C02 waves, the gauge check, the shared-face curl item and M2 acceptance. Contacts were located on short windows only, and the pressure error at 32 cubed is 4.7%.",
+ "evidence": [
+  {
+   "path": "benchmarks/m2/flow-mesh/PROTOCOL.md",
+   "bytes": 3733,
+   "sha256": "65d0e70435bb78c564d91332becbbe3c8c73bcea56776567669ffc0ae759984a"
+  },
+  {
+   "path": "benchmarks/m2/flow-mesh/rows/divergence.txt",
+   "bytes": 4775,
+   "sha256": "b4fea0abbe263fd9c98f4895802f58d7f10ffbb1198c2e011a97cc17d889fc91"
+  },
+  {
+   "path": "benchmarks/m2/flow-mesh/rows/divergence-control.txt",
+   "bytes": 4803,
+   "sha256": "7526de39ac9554335825602491d5cc6164da209f58f3f53d6b9f6a14df05fccc"
+  },
+  {
+   "path": "benchmarks/m2/flow-mesh/rows/contacts.txt",
+   "bytes": 460,
+   "sha256": "a6fe57e3cc2e218478be1389d64aa37c7868eb9a8e69d0555676b470d91b3d53"
+  },
+  {
+   "path": "benchmarks/m2/flow-mesh/rows/strong-flow-32.1.log",
+   "bytes": 102243,
+   "sha256": "141140142be0bdf1b990cb73482979abb360748757d988b180c4812ff91428f7"
+  },
+  {
+   "path": "benchmarks/m2/flow-mesh/rows/strong-standing-flow-32.1.log",
+   "bytes": 102252,
+   "sha256": "68aa3dc2c7e7aa8bc7f60275597420c51264553b10252cc1dc4019498e255eea"
+  }
+ ]
+}

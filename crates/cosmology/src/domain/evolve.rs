@@ -32,19 +32,20 @@ pub struct TreePmLoad {
     pub exported: usize,
     /// Particles sent to a new owner by the last decomposition.
     pub moved: usize,
-    /// Work units of the last complete step, scaled by the measured pace of
-    /// the rank that did the work if its walk was long enough.
+    /// Work units of all walks of this rank in the last complete step.
     pub cost: u64,
     pub mesh: SlabWork,
 }
 
-/// What rank boundaries equalise. Forces and trajectories are the same.
+/// What rank boundaries equalise, separately for every kind of substep. Forces
+/// and trajectories are the same.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum TreePmBalance {
     /// Counted work scaled by the measured pace of each rank.
     #[default]
     Measured,
-    /// Counted work alone. Boundaries then repeat exactly from run to run.
+    /// Counted work alone, also for the shortest walks. Boundaries then
+    /// repeat exactly from run to run.
     Counted,
 }
 
@@ -66,13 +67,21 @@ pub struct DistributedTreePm<'a, L: Reductions> {
     slabs: SlabWork,
     seconds: TreePmSeconds,
     balance: TreePmBalance,
-    /// Walk seconds already used for the rank boundaries.
-    charged: f64,
+    /// Slowest clock with a kick at the present positions. The next walk
+    /// covers the pairs of this and all faster clocks.
+    level: usize,
+    /// Level whose work set the present rank boundaries.
+    cut: usize,
+    /// Work of the last walk of each level on all ranks.
+    known: [Option<u64>; LEVELS],
+    /// Work of this rank in the present and in the last complete step.
+    work: [u64; 2],
     failed: bool,
 }
 
-// Fixed work per particle and step outside the tree walk, in walk units.
-const BASE_COST: u64 = 400;
+/// Work per rank, about 0.1 s, from which a walk gets its own rank boundaries.
+/// Below it, moving the particles costs more than the balance saves.
+const WORTH_MOVING: u64 = 16_000_000;
 
 /// Mean walk per rank from which its measured time counts for the balance.
 const SHORTEST_WALK_MICROS: i64 = 50_000;
@@ -92,6 +101,18 @@ fn pace(time: f64, work: f64, all_time: f64, all_work: f64) -> f64 {
         pace.clamp(0.5, 2.)
     } else {
         1.
+    }
+}
+
+/// Level whose work should set the boundaries before a walk of `level`.
+/// `least` is the work of all ranks from which a walk gets its own.
+fn choose(level: usize, cut: usize, known: &[Option<u64>; LEVELS], least: u64) -> usize {
+    let worth = |k: &usize| known[*k].is_some_and(|w| w >= least);
+    match known[level] {
+        Some(_) if worth(&level) => level,
+        Some(_) => cut,
+        // Not measured yet. The nearest slower clock comes closest.
+        None => (0..level).rev().find(worth).unwrap_or(cut),
     }
 }
 
@@ -213,16 +234,19 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             slabs: SlabWork::default(),
             seconds: TreePmSeconds::default(),
             balance,
-            charged: 0.,
+            level: 0,
+            cut: 0,
+            known: [None; LEVELS],
+            work: [0; 2],
             failed: false,
         };
         // Start from equal particle counts, then balance the measured work.
         state.place()?;
         state.complete_short()?;
-        state.charge();
+        state.work[0] = 0;
         state.place()?;
         state.complete_short()?;
-        state.charge();
+        state.close();
         state.solve_mesh()?;
         Ok(state)
     }
@@ -276,7 +300,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             imported: f.imported,
             exported: f.sent,
             moved: f.domain.moved,
-            cost: self.bodies.iter().map(|b| u64::from(b.cost)).sum(),
+            cost: self.work[1],
             mesh: self.slabs,
         })
     }
@@ -287,8 +311,13 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         self.forest = None;
         self.short = None;
         let bodies = std::mem::take(&mut self.bodies);
+        let least = match self.balance {
+            TreePmBalance::Measured => WORTH_MOVING * l.ranks().get() as u64,
+            TreePmBalance::Counted => 1,
+        };
+        self.cut = choose(self.level, self.cut, &self.known, least);
         let (domain, bodies) = timed(&mut self.seconds.decompose, || {
-            decompose(l, bodies, length, self.count)
+            decompose(l, bodies, length, self.count, self.cut)
         })?;
         self.bodies = bodies;
         self.grow(domain)
@@ -307,17 +336,35 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
     fn pull(&mut self, weights: Weights<'_>) -> Result<Pull> {
         let l = self.layout;
         let forest = self.forest.as_ref().ok_or("incomplete TreePM state")?;
+        let before = self.seconds.walk;
         let pull = timed(&mut self.seconds.walk, || {
             forest.pull(l, &self.law, weights, false)
         });
         let pull = timed(&mut self.seconds.wait, || joined(l, pull))?;
+        // The next walk of this level gets boundaries from this one. Work units
+        // ignore caches and the speed of a core, so each rank scales them by
+        // its measured time per unit, relative to all ranks. Forces do not
+        // depend on the boundaries, hence not on this measurement.
+        let work: u64 = pull.cost.iter().sum();
+        let micros = 1e6 * (self.seconds.walk - before);
+        let [all_micros, all_work] = l.sum_words([micros as i64, work as i64]);
+        // Milliseconds are mostly noise, and then the balance does not matter.
+        let enough = self.balance == TreePmBalance::Measured
+            && all_micros > SHORTEST_WALK_MICROS * l.ranks().get() as i64;
+        let factor = if enough {
+            pace(micros, work as f64, all_micros as f64, all_work as f64)
+        } else {
+            1.
+        };
         for (i, &cost) in pull.cost.iter().enumerate() {
             let part = &mut self.bodies[forest.domain.starts[i]..forest.domain.starts[i + 1]];
-            let each = u32::try_from(cost / part.len() as u64).unwrap_or(u32::MAX);
+            let each = compact(factor * cost as f64 / part.len() as f64);
             for b in part {
-                b.spent = b.spent.saturating_add(each);
+                b.cost[self.level] = each;
             }
         }
+        self.known[self.level] = Some(all_work as u64);
+        self.work[0] += work;
         Ok(pull)
     }
 
@@ -328,27 +375,9 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         Ok(())
     }
 
-    /// Use the work since the last call for the next rank boundaries. Work
-    /// units ignore caches and the speed of a core, so each rank scales them by
-    /// its measured walk time per unit, relative to all ranks. Forces do not
-    /// depend on the boundaries, hence not on this measurement.
-    fn charge(&mut self) {
-        let spent: u64 = self.bodies.iter().map(|b| u64::from(b.spent)).sum();
-        let micros = 1e6 * (self.seconds.walk - self.charged);
-        self.charged = self.seconds.walk;
-        let [all_micros, all_spent] = self.layout.sum_words([micros as i64, spent as i64]);
-        // Milliseconds are mostly noise, and then the balance does not matter.
-        let enough = self.balance == TreePmBalance::Measured
-            && all_micros > SHORTEST_WALK_MICROS * self.layout.ranks().get() as i64;
-        let factor = if enough {
-            pace(micros, spent as f64, all_micros as f64, all_spent as f64)
-        } else {
-            1.
-        };
-        for b in &mut self.bodies {
-            b.cost = ((f64::from(b.spent) * factor) as u32).saturating_add(BASE_COST as u32);
-            b.spent = 0;
-        }
+    /// End the work account of a step.
+    fn close(&mut self) {
+        self.work = [0, self.work[0]];
     }
 
     fn solve_mesh(&mut self) -> Result<()> {
@@ -423,13 +452,14 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             let force = s.forces()?;
             let kicked = kick(&mut s.bodies, &force, first);
             joined(s.layout, kicked)?;
+            s.level = 0;
             s.drift(drift)?;
             s.complete_short()?;
             s.solve_mesh()?;
             let force = joined(s.layout, s.forces())?;
             let kicked = kick(&mut s.bodies, &force, last);
             joined(s.layout, kicked)?;
-            s.charge();
+            s.close();
             s.scale = end;
             Ok(())
         })
@@ -496,14 +526,16 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             single,
             pending: [(0., 0); CLOCKS],
             pairs: [0; CLOCKS],
+            drifts: 0,
         };
+        self.level = 0;
         self.advance(&mut clock, 0, start, stop)?;
         self.flush(&mut clock)?;
         self.complete_short()?;
         self.solve_mesh()?;
         let kicked = kick(&mut self.bodies, &self.long, last);
         joined(self.layout, kicked)?;
-        self.charge();
+        self.close();
         self.scale = end;
         let pairs = self.layout.sum_words(clock.pairs.map(|n| n as i64));
         Ok(BlockStepReport {
@@ -519,6 +551,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         clock.queue(bin, first);
         if bin == clock.finest {
             self.flush(clock)?;
+            self.level = clock.drifted().min(LEVELS - 1);
             self.drift(drift)?;
         } else {
             let middle = (start + end) / 2.;
@@ -563,9 +596,22 @@ struct Clock {
     single: bool,
     pending: [(f64, u64); CLOCKS],
     pairs: [u64; CLOCKS],
+    drifts: u64,
 }
 
 impl Clock {
+    /// Count one more finest interval and find the slowest clock that ends
+    /// with it. The end of the step is on all clocks.
+    fn drifted(&mut self) -> usize {
+        self.drifts += 1;
+        if self.single {
+            0
+        } else {
+            self.finest
+                .saturating_sub(self.drifts.trailing_zeros() as usize)
+        }
+    }
+
     fn queue(&mut self, bin: usize, factor: f64) {
         let (sum, count) = &mut self.pending[bin];
         *sum += factor;
@@ -575,7 +621,40 @@ impl Clock {
 
 #[cfg(test)]
 mod tests {
-    use super::pace;
+    use super::{CLOCKS, Clock, LEVELS, choose, pace};
+
+    #[test]
+    fn levels_follow_the_dyadic_clocks() {
+        let levels = |finest: usize, single| {
+            let mut clock = Clock {
+                finest,
+                single,
+                pending: [(0., 0); CLOCKS],
+                pairs: [0; CLOCKS],
+                drifts: 0,
+            };
+            (0..1 << finest)
+                .map(|_| clock.drifted())
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(levels(3, false), [3, 2, 3, 1, 3, 2, 3, 0]);
+        assert_eq!(levels(2, true), [0; 4]);
+        assert_eq!(levels(0, false), [0]);
+    }
+
+    #[test]
+    fn short_walks_keep_the_boundaries() {
+        let mut known = [None; LEVELS];
+        assert_eq!(choose(0, 0, &known, 40), 0);
+        known[0] = Some(400);
+        known[2] = Some(40);
+        known[4] = Some(39);
+        assert_eq!(choose(2, 0, &known, 40), 2);
+        assert_eq!(choose(4, 2, &known, 40), 2, "little work");
+        assert_eq!(choose(1, 2, &known, 40), 0, "not measured");
+        assert_eq!(choose(5, 0, &known, 40), 2, "not measured");
+        assert_eq!(choose(0, 2, &known, 40), 0);
+    }
 
     #[test]
     fn pace_is_relative_and_bounded() {

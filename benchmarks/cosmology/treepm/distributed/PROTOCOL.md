@@ -47,3 +47,29 @@ Reference: serial `tree_short`, `mesh_forces` and `ComovingSystem`.
 
 Speed has no pass mark. All timings are reported, including slower ones.
 Owner approval is needed before any run of a day or longer.
+
+## Amendment 23 December 2026: boundaries for each kind of substep
+
+Registered before any run of the changed code on a cluster.
+
+**Reason.** In the [node scaling](../../../m3/node-scaling/PROTOCOL.md) run of
+256³ on four nodes the ranks did the same work per step within 6%, yet an
+average rank waited for 24 of 74 s. All ranks meet after every substep. Item 3
+of the method balances the sum over a step only, and the substeps of the fast
+clocks have their work in other places than the full walks.
+
+**Change.** Every drift already divides the particles anew. The boundaries now
+use the work measured in the last walk of the same kind, that is with the same
+slowest clock. Particles that are idle in a substep count a quarter of the mean
+work, which keeps a rank below five times the mean particle count. A walk below
+about 0.1 s per rank keeps the present boundaries. Pairs, opening rule and
+order of summation are unchanged.
+
+**Runs.** Old (`269d984c`) and new program one after the other in one job on
+the same nodes, three steps, 48 ranks per node: 256³ on one and two nodes. The
+256³ and 512³ cases on four nodes follow if both pass.
+
+**Checks.** The final file must have the SHA-256 of the old program. Mean step
+time of steps 2 and 3, mean wait and largest memory of a rank are reported for
+both. There is no speed to pass. If the new program is not faster on two nodes,
+the change is not merged.

@@ -168,10 +168,17 @@ fn l_rank(l: &threads::ThreadLayout<'_>) -> usize {
 
 const EPOCHS: [f64; 3] = [0.51, 0.515, 0.53];
 
-fn evolve(p: &[ComovingParticle], ranks: usize, workers: usize) -> (Rows, Vec<Vec<usize>>) {
+fn evolve(
+    p: &[ComovingParticle],
+    ranks: usize,
+    workers: usize,
+    balance: TreePmBalance,
+) -> (Rows, Vec<Vec<usize>>) {
     let parts = run(ranks, workers, |l| {
         let local = slice(p, l_rank(l), ranks);
-        let mut s = DistributedTreePm::new(l, background(), mesh(32, 0.5), 0.5, local).unwrap();
+        let mesh = mesh(32, 0.5);
+        let s = DistributedTreePm::with_balance(l, background(), mesh, 0.5, local, balance);
+        let mut s = s.unwrap();
         let mut bins = Vec::new();
         for (i, end) in EPOCHS.into_iter().enumerate() {
             if i == 1 {
@@ -217,7 +224,7 @@ fn block_and_shared_steps_follow_the_serial_trajectory() {
             .iter()
             .all(|b| b.iter().filter(|&&n| n > 0).count() > 1)
     );
-    let (rows, bins) = evolve(&p, 3, 1);
+    let (rows, bins) = evolve(&p, 3, 1, TreePmBalance::Measured);
     assert_eq!(bins, populations);
     assert_eq!(rows.len(), p.len());
     let largest = |f: &dyn Fn(&ComovingParticle) -> Vec3| {
@@ -242,16 +249,23 @@ fn block_and_shared_steps_follow_the_serial_trajectory() {
 #[test]
 fn trajectories_keep_every_bit_for_any_rank_and_worker_count() {
     let p = catalogue("clustered", 600);
-    let (reference, bins) = evolve(&p, 1, 1);
+    let (measured, counted) = (TreePmBalance::Measured, TreePmBalance::Counted);
+    let (reference, bins) = evolve(&p, 1, 1, measured);
     let reference = bits(&reference);
     for (ranks, workers) in [(1, 4), (2, 1), (3, 2), (5, 1), (8, 1)] {
-        let (rows, other) = evolve(&p, ranks, workers);
-        assert_eq!(bins, other);
-        assert!(bits(&rows) == reference, "{ranks} ranks, {workers} workers");
+        // Counted gives every kind of substep its own boundaries, even here.
+        for balance in [measured, counted] {
+            let (rows, other) = evolve(&p, ranks, workers, balance);
+            assert_eq!(bins, other);
+            assert!(
+                bits(&rows) == reference,
+                "{ranks} ranks, {workers} workers, {balance:?}"
+            );
+        }
     }
     // More ranks than cells leaves some ranks without particles.
     let few = catalogue("uniform", 9);
-    assert!(bits(&evolve(&few, 1, 1).0) == bits(&evolve(&few, 5, 1).0));
+    assert!(bits(&evolve(&few, 1, 1, counted).0) == bits(&evolve(&few, 5, 1, counted).0));
 }
 
 #[test]

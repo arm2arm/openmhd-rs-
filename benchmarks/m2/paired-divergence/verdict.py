@@ -2,10 +2,9 @@
 
 --fine reads 32³, 64³ and 128³ for the localized amendment. --flow reads 8³,
 16³ and 32³ for the waves of benchmarks/m2/flow-mesh."""
+import math
 import re
 import sys
-
-import numpy as np
 
 OPERATORS = ("cell_ls", "face_mean", "face_limited")
 MESHES = (16, 32, 64)
@@ -22,7 +21,9 @@ def family(label):
 
 
 def slope(meshes, errors):
-    return float(np.polyfit(-np.log(meshes), np.log(errors), 1)[0])
+    x, y = [-math.log(n) for n in meshes], [math.log(e) for e in errors]
+    a, b = sum(x) / len(x), sum(y) / len(y)
+    return sum((u - a) * (v - b) for u, v in zip(x, y)) / sum((u - a) ** 2 for u in x)
 
 
 def main(paths):
