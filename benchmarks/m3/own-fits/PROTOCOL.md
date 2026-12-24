@@ -37,13 +37,13 @@ process. This does not close the M3 item on the distributed geometry catalogue.
 Written after the deforming case on 2 nodes and before any other comparison.
 
 **What failed.** The two state files had different SHA-256 values. The file
-stores the identity of the program and of its source (bytes 64 to 127) and ends
-with a checksum over them (32 bytes). It therefore differs between any two
+stores two build identities of 32 bytes (from bytes 64 and 104) and ends with a
+checksum over them (32 bytes). It therefore differs between any two
 programs, also with the same state. At 16³ the old program, the current `main`
 and the new program differ in these 96 bytes only.
 
-**What changes.** Check 1 compares the SHA-256 of the file without these 96
-bytes. The files of the first comparison were not kept, so that case is run
+**What changes.** Check 1 compares the SHA-256 of the file without bytes 64 to
+135 and without the last 32. The files of the first comparison were not kept, so that case is run
 again.
 
 **New program.** It now also spreads the vector updates of the graph solve for
