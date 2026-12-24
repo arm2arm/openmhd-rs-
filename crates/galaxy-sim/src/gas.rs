@@ -789,9 +789,29 @@ impl Gas {
                 face.area / norm(face.offset)
             }
         };
+        // Weights and cells on the other side, in the order of `faces_of`. The
+        // loop below runs up to 200 times over them.
+        let mut starts = Vec::with_capacity(count + 1);
+        starts.push(0_usize);
+        for cell in 0..count {
+            starts.push(starts[cell] + mesh.faces_of(cell).len());
+        }
+        let sides: Vec<(f64, u32)> = (0..count)
+            .into_par_iter()
+            .with_min_len(256)
+            .flat_map_iter(|cell| {
+                mesh.faces_of(cell).iter().map(move |&index| {
+                    let face = &mesh.faces[index as usize];
+                    let left = face.left as usize == cell;
+                    let other = if left { face.right } else { face.left };
+                    (weight(index), other)
+                })
+            })
+            .collect();
+        let row = |cell: usize| &sides[starts[cell]..starts[cell + 1]];
         let diagonal: Vec<f64> = (0..count)
             .into_par_iter()
-            .map(|cell| mesh.faces_of(cell).iter().map(|&index| weight(index)).sum())
+            .map(|cell| row(cell).iter().map(|(weight, _)| weight).sum())
             .collect();
         let apply = |x: &[f64]| -> Vec<f64> {
             (0..count)
@@ -799,12 +819,9 @@ impl Gas {
                 .with_min_len(256)
                 .map(|cell| {
                     let mut sum = diagonal[cell] * x[cell];
-                    for &index in mesh.faces_of(cell) {
-                        let face = &mesh.faces[index as usize];
-                        if face.right != WALL {
-                            let left = face.left as usize == cell;
-                            let other = if left { face.right } else { face.left };
-                            sum -= weight(index) * x[other as usize];
+                    for &(weight, other) in row(cell) {
+                        if other != WALL {
+                            sum -= weight * x[other as usize];
                         }
                     }
                     sum

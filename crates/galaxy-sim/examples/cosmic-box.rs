@@ -94,7 +94,19 @@ fn read(path: &Path, group: usize) -> Result<Vec<Dark>> {
             velocity: scale(1.0 / mass, velocity),
         });
     }
+    // Neighbours in space are then close in memory, which saves time.
+    joined.sort_by_cached_key(|p| curve(p.position));
     Ok(joined)
+}
+
+/// Place along a Z-shaped curve through the box.
+fn curve(position: Vec3) -> u64 {
+    let cells = position.map(|x| (x / WIDTH * 4096.0) as u64);
+    (0..12).rev().fold(0, |key, bit| {
+        cells
+            .iter()
+            .fold(key, |key, cell| key << 1 | (cell >> bit & 1))
+    })
 }
 
 type Vec3Index = [usize; 3];
