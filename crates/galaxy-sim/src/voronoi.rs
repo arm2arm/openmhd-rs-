@@ -16,21 +16,33 @@ use rayon::prelude::*;
 /// Marks a face at the wall of the box.
 pub const WALL: u32 = u32::MAX;
 
-/// The region that the cells fill: a cube from the origin.
+/// The region that the cells fill: a box from the origin.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Domain {
-    pub width: f64,
+    pub width: Vec3,
     /// Opposite sides are joined. Otherwise the sides are walls.
     pub periodic: bool,
 }
 
 impl Domain {
+    /// A cube.
+    pub const fn cube(width: f64, periodic: bool) -> Self {
+        Self {
+            width: [width; 3],
+            periodic,
+        }
+    }
+
+    pub fn volume(&self) -> f64 {
+        self.width.iter().product()
+    }
+
     /// Moves a point of a periodic box back into it.
     pub fn wrap(&self, mut x: Vec3) -> Vec3 {
         if self.periodic {
-            for value in &mut x {
-                *value = value.rem_euclid(self.width);
-                if *value >= self.width {
+            for (value, width) in x.iter_mut().zip(self.width) {
+                *value = value.rem_euclid(width);
+                if *value >= width {
                     *value = 0.0;
                 }
             }
@@ -39,7 +51,9 @@ impl Domain {
     }
 
     pub fn contains(&self, x: Vec3) -> bool {
-        x.iter().all(|value| *value >= 0.0 && *value < self.width)
+        x.iter()
+            .zip(self.width)
+            .all(|(value, width)| *value >= 0.0 && *value < width)
     }
 }
 
@@ -126,7 +140,7 @@ impl Polyhedron {
         self.loops.clear();
         for corner in 0..8 {
             self.vertices.push(std::array::from_fn(|k| {
-                if corner >> k & 1 == 0 {
+                if (corner >> k) & 1 == 0 {
                     low[k]
                 } else {
                     high[k]
@@ -266,9 +280,9 @@ fn build_cell(
     let center = sites[site];
     let width = domain.width;
     if domain.periodic {
-        body.cuboid([-0.5 * width; 3], [0.5 * width; 3]);
+        body.cuboid(scale(-0.5, width), scale(0.5, width));
     } else {
-        body.cuboid(scale(-1.0, center), sub([width; 3], center));
+        body.cuboid(scale(-1.0, center), sub(width, center));
     }
     let mut inner = -1.0;
     let mut outer = radius * radius;
@@ -277,11 +291,11 @@ fn build_cell(
         let reach = outer.sqrt();
         let images = |k: usize| {
             let images = domain.periodic;
-            [0.0, -width, width].into_iter().filter(move |image| {
+            [0.0, -width[k], width[k]].into_iter().filter(move |image| {
                 *image == 0.0
                     || (images
                         && center[k] - image + reach >= 0.0
-                        && center[k] - image - reach <= width)
+                        && center[k] - image - reach <= width[k])
             })
         };
         for x in images(0) {
@@ -298,10 +312,9 @@ fn build_cell(
             }
         }
         near.sort_unstable_by(|a, b| {
-            let images = |v: Vec3| [v[0] as i64, v[1] as i64, v[2] as i64];
             a.0.total_cmp(&b.0)
                 .then(a.1.cmp(&b.1))
-                .then(images(a.2).cmp(&images(b.2)))
+                .then_with(|| a.2.partial_cmp(&b.2).unwrap_or(std::cmp::Ordering::Equal))
         });
         let mut reach = body.reach();
         for &(distance, other, image) in near.iter() {
@@ -390,18 +403,15 @@ impl Mesh {
             return Err(MeshError::Outside(site));
         }
         let search = Search::new(sites);
-        let mean = 1.5 * domain.width / (sites.len() as f64).cbrt();
+        let mean = 1.5 * (domain.volume() / sites.len() as f64).cbrt();
+        let most = 2.0 * norm(domain.width);
         let built: Vec<Result<Built, MeshError>> = (0..sites.len())
             .into_par_iter()
             .with_min_len(32)
             .map_init(
                 || (Polyhedron::default(), Vec::new()),
                 |(body, near), site| {
-                    let radius = radii
-                        .get(site)
-                        .copied()
-                        .unwrap_or(mean)
-                        .min(2.0 * domain.width);
+                    let radius = radii.get(site).copied().unwrap_or(mean).min(most);
                     build_cell(site, sites, domain, &search, radius, body, near)
                 },
             )

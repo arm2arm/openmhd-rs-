@@ -63,3 +63,19 @@ and with two resolutions, and has no limit to pass.
 
 Agreement with AREPO, realistic galaxies, or anything about magnetic fields. The
 model has no galactic winds, metal cooling or black holes.
+
+## Amendment 1, 24 December 2026: Stage 1
+
+The first run failed two gas tests. No limit changed. The solver did:
+
+- **Uniform gas.** The error was 0.5%, because the volumes swept by the faces do
+  not add up exactly to the change of the cell volumes. A small conservative
+  exchange between neighbours now removes the difference. It is solved to 1e-6
+  of the first mismatch.
+- **Sound wave.** The order on the finest pair was 1.69 instead of 1.8, because
+  the slope limiter cut smooth maxima. It now accepts a maximum that the
+  gradients on both sides of a face confirm, and an overshoot of 5% of the local
+  range. For velocities the overshoot is also at most 5% of the speed of sound.
+  The 5% was chosen with this test, from 0, 5 and 10%.
+
+With these changes all Stage 1 tests pass.

@@ -61,6 +61,7 @@ impl Search {
             depth -= 1;
             let node = &self.nodes[stack[depth] as usize];
             let (mut near, mut far) = (0.0, 0.0);
+            #[allow(clippy::needless_range_loop)]
             for k in 0..3 {
                 let (a, b) = (node.low[k] - center[k], center[k] - node.high[k]);
                 near += a.max(b).max(0.0).powi(2);

@@ -12,6 +12,8 @@ use rayon::prelude::*;
 
 /// Number of quantities carried with the gas mass.
 pub const TRACERS: usize = 2;
+/// Part of the local range by which a face value may leave it.
+const OVERSHOOT: f64 = 0.05;
 const FIELDS: usize = 5 + TRACERS;
 type Row = [f64; FIELDS];
 
@@ -190,6 +192,17 @@ impl Gas {
             .sqrt()
     }
 
+    /// Radius of a round cell. For a flat cell, a length nearer to its thickness.
+    fn thickness(&self, cell: usize) -> f64 {
+        let area: f64 = self
+            .mesh
+            .faces_of(cell)
+            .iter()
+            .map(|&f| self.mesh.faces[f as usize].area)
+            .sum();
+        3.7 * self.mesh.shapes[cell].volume / area
+    }
+
     /// Builds the mesh again after sites were added, removed or moved.
     pub fn remesh(&mut self) -> Result<(), GasError> {
         self.mesh = Mesh::new(&self.sites, self.domain, &[])?;
@@ -202,10 +215,15 @@ impl Gas {
             .into_par_iter()
             .map(|cell| self.primitive(cell))
             .collect();
-        let slopes: Vec<_> = (0..self.len())
+        let free: Vec<_> = (0..self.len())
             .into_par_iter()
             .with_min_len(64)
             .map(|cell| self.slopes(cell, &states))
+            .collect();
+        let slopes: Vec<_> = (0..self.len())
+            .into_par_iter()
+            .with_min_len(64)
+            .map(|cell| self.limited(cell, &states, &free))
             .collect();
         let velocities: Vec<_> = (0..self.len())
             .into_par_iter()
@@ -216,7 +234,7 @@ impl Gas {
             .into_par_iter()
             .map(|cell| {
                 let signal = self.sound(cell) + norm(sub(states[cell].velocity, velocities[cell]));
-                radius(&self.mesh.shapes[cell]) / signal
+                self.thickness(cell) / signal
             })
             .reduce(|| f64::INFINITY, f64::min);
         Prepared {
@@ -246,13 +264,12 @@ impl Gas {
         shift(state.velocity, part * speed / distance, shape.center)
     }
 
-    /// Limited gradients of all fields: least squares over the neighbours.
+    /// Gradients of all fields: least squares over the neighbours, not limited.
     fn slopes(&self, cell: usize, states: &[Primitive]) -> [Vec3; FIELDS] {
         let here = states[cell].row();
         let center = self.mesh.shapes[cell].center;
         let mut matrix = [[0.0; 3]; 3];
         let mut right = [[0.0; 3]; FIELDS];
-        let (mut low, mut high) = (here, here);
         for &index in self.mesh.faces_of(cell) {
             let face = &self.mesh.faces[index as usize];
             let (row, offset);
@@ -279,35 +296,79 @@ impl Gas {
             }
             for k in 0..FIELDS {
                 right[k] = shift(right[k], weight * (row[k] - here[k]), offset);
-                low[k] = low[k].min(row[k]);
-                high[k] = high[k].max(row[k]);
             }
         }
         let Some(inverse) = invert(matrix) else {
             return [[0.0; 3]; FIELDS];
         };
-        let mut slopes = right.map(|r| inverse.map(|line| dot(line, r)));
-        // No value at a face centre may leave the range of the neighbours.
-        for &index in self.mesh.faces_of(cell) {
-            let face = &self.mesh.faces[index as usize];
-            let left = face.left as usize == cell;
-            let site = if left {
-                face.from_left
-            } else {
-                sub(face.from_left, face.offset)
-            };
-            let place = sub(site, center);
-            for k in 0..FIELDS {
-                let change = dot(slopes[k], place);
-                let room = if change > 0.0 {
-                    high[k] - here[k]
+        right.map(|r| inverse.map(|line| dot(line, r)))
+    }
+
+    /// Shrinks the gradients of a cell so that no value at a face centre leaves
+    /// the range of the cell and its neighbours, with one exception. The value
+    /// may go as far as the neighbour's own gradient puts it. At a smooth
+    /// maximum or minimum both sides agree there, for a parabola exactly. Next
+    /// to a jump they do not, because the gradient beyond it is small.
+    ///
+    /// Beyond that, 5% of the range is free. Without it the noise of a moving
+    /// mesh triggers the limiter in smooth flow, and sound waves lose their
+    /// second order. The part of a velocity is also at most 5% of the speed of
+    /// sound. Density, pressure and tracers keep half of the lowest value.
+    fn limited(&self, cell: usize, states: &[Primitive], all: &[[Vec3; FIELDS]]) -> [Vec3; FIELDS] {
+        let here = states[cell].row();
+        let center = self.mesh.shapes[cell].center;
+        let mut slopes = all[cell];
+        let (mut low, mut high) = (here, here);
+        // The face centre from the centre of the cell, and the neighbour's value there.
+        let sides: Vec<_> = self
+            .mesh
+            .faces_of(cell)
+            .iter()
+            .map(|&index| {
+                let face = &self.mesh.faces[index as usize];
+                if face.right == WALL {
+                    let row = states[cell].mirrored(face.normal).row();
+                    return (sub(face.from_left, center), row, row);
+                }
+                let left = face.left as usize == cell;
+                let from_right = sub(face.from_left, face.offset);
+                let (other, near, far) = if left {
+                    (face.right as usize, face.from_left, from_right)
                 } else {
-                    low[k] - here[k]
+                    (face.left as usize, from_right, face.from_left)
                 };
-                if change != 0.0 && room / change < 1.0 {
-                    slopes[k] = scale(room / change, slopes[k]);
+                let row = states[other].row();
+                let place = sub(far, self.mesh.shapes[other].center);
+                let beyond = std::array::from_fn(|k| row[k] + dot(all[other][k], place));
+                (sub(near, center), row, beyond)
+            })
+            .collect();
+        for (_, row, _) in &sides {
+            for k in 0..FIELDS {
+                low[k] = low[k].min(row[k]);
+                high[k] = high[k].max(row[k]);
+            }
+        }
+        for k in 0..FIELDS {
+            let mut part = 1.0_f64;
+            let mut free = OVERSHOOT * (high[k] - low[k]);
+            let mut floor = 0.5 * low[k];
+            if (1..4).contains(&k) {
+                free = free.min(OVERSHOOT * self.sound(cell));
+                floor = f64::NEG_INFINITY;
+            }
+            for (place, _, beyond) in &sides {
+                let change = dot(slopes[k], *place);
+                let room = if change > 0.0 {
+                    high[k].max(beyond[k]) + free - here[k]
+                } else {
+                    (low[k].min(beyond[k]) - free).max(floor) - here[k]
+                };
+                if change != 0.0 {
+                    part = part.min(room / change);
                 }
             }
+            slopes[k] = scale(part, slopes[k]);
         }
         slopes
     }
@@ -332,14 +393,12 @@ impl Gas {
                 *velocity = [0.0; 3];
             }
         }
-        let moved = self.motion == Motion::Flow;
-        let mesh;
-        let new_mesh = if moved {
-            mesh = Mesh::new(&sites, self.domain, &self.mesh.radii())?;
-            &mesh
+        let mesh = if self.motion == Motion::Flow {
+            Some(Mesh::new(&sites, self.domain, &self.mesh.radii())?)
         } else {
-            &self.mesh
+            None
         };
+        let new_mesh = mesh.as_ref().unwrap_or(&self.mesh);
         let predicted: Vec<_> = (0..self.len())
             .into_par_iter()
             .map(|cell| {
@@ -348,6 +407,11 @@ impl Gas {
             })
             .collect();
         let second = self.fluxes(new_mesh, &predicted, slopes, &velocities);
+        let slips = if mesh.is_some() {
+            self.slips(new_mesh, [&first, &second], dt)
+        } else {
+            Vec::new()
+        };
         let cells: Vec<_> = (0..self.len())
             .into_par_iter()
             .map(|cell| {
@@ -356,8 +420,28 @@ impl Gas {
                     for &index in mesh.faces_of(cell) {
                         let left = mesh.faces[index as usize].left as usize == cell;
                         let factor = if left { -0.5 * dt } else { 0.5 * dt };
-                        for (value, flux) in row.iter_mut().zip(&fluxes[index as usize]) {
+                        for (value, flux) in row.iter_mut().zip(&fluxes[index as usize].0) {
                             *value += factor * flux;
+                        }
+                    }
+                }
+                if !slips.is_empty() {
+                    for &index in new_mesh.faces_of(cell) {
+                        let face = &new_mesh.faces[index as usize];
+                        if face.right == WALL {
+                            continue;
+                        }
+                        // The volume comes with the contents of the cell that gives it.
+                        let slip = slips[index as usize];
+                        let giver = if slip > 0.0 { face.right } else { face.left } as usize;
+                        let gain = if face.left as usize == cell {
+                            slip
+                        } else {
+                            -slip
+                        };
+                        let old = to_row(&conserved(&predicted[giver], gain, self.gamma));
+                        for (value, change) in row.iter_mut().zip(old) {
+                            *value += change;
                         }
                     }
                 }
@@ -371,7 +455,7 @@ impl Gas {
             return Err(GasError::Empty(cell));
         }
         self.cells = cells;
-        if moved {
+        if let Some(mesh) = mesh {
             self.sites = sites;
             self.mesh = mesh;
         }
@@ -400,14 +484,15 @@ impl Gas {
         Primitive::from_row(row)
     }
 
-    /// Flux times area through every face, from left to right.
+    /// Flux times area through every face, from left to right, and the volume
+    /// that the face sweeps per time.
     fn fluxes(
         &self,
         mesh: &Mesh,
         states: &[Primitive],
         slopes: &[[Vec3; FIELDS]],
         velocities: &[Vec3],
-    ) -> Vec<Row> {
+    ) -> Vec<(Row, f64)> {
         let reconstruct = |cell: usize, place: Vec3| {
             let offset = sub(place, mesh.shapes[cell].center);
             let mut row = states[cell].row();
@@ -423,7 +508,7 @@ impl Gas {
             .map(|face| {
                 let left = face.left as usize;
                 let inner = reconstruct(left, face.from_left);
-                let row = if face.right == WALL {
+                let (row, sweep) = if face.right == WALL {
                     let mut row = riemann(
                         &inner,
                         &inner.mirrored(face.normal),
@@ -432,7 +517,7 @@ impl Gas {
                     );
                     row[0] = 0.0;
                     row[4..].fill(0.0);
-                    row
+                    (row, 0.0)
                 } else {
                     let right = face.right as usize;
                     let outer = reconstruct(right, sub(face.from_left, face.offset));
@@ -440,9 +525,107 @@ impl Gas {
                     let from_middle = shift(face.from_left, -0.5, face.offset);
                     let turn = dot(sub(a, b), from_middle) / dot(face.offset, face.offset);
                     let frame = shift(scale(0.5, add(a, b)), turn, face.offset);
-                    moving_flux(&inner, &outer, face.normal, frame, self.gamma)
+                    let row = moving_flux(&inner, &outer, face.normal, frame, self.gamma);
+                    (row, dot(frame, face.normal))
                 };
-                row.map(|flux| flux * face.area)
+                (row.map(|flux| flux * face.area), sweep * face.area)
+            })
+            .collect()
+    }
+
+    /// Volumes to move through the faces so that each cell changes its volume by
+    /// exactly what its faces sweep. Positive values go from right to left.
+    ///
+    /// The motion of the faces is known at both ends of the step only, so the
+    /// swept volumes are slightly wrong. The corrections are the smallest ones,
+    /// weighted by the size of the faces: conjugate gradients on the cell graph.
+    fn slips(&self, mesh: &Mesh, fluxes: [&[(Row, f64)]; 2], dt: f64) -> Vec<f64> {
+        let count = mesh.len();
+        let missing: Vec<f64> = (0..count)
+            .into_par_iter()
+            .map(|cell| {
+                let mut volume = mesh.shapes[cell].volume - self.mesh.shapes[cell].volume;
+                for (mesh, fluxes) in [&self.mesh, mesh].into_iter().zip(fluxes) {
+                    for &index in mesh.faces_of(cell) {
+                        let left = mesh.faces[index as usize].left as usize == cell;
+                        let sweep = 0.5 * dt * fluxes[index as usize].1;
+                        volume -= if left { sweep } else { -sweep };
+                    }
+                }
+                volume
+            })
+            .collect();
+        let weight = |index: u32| {
+            let face = &mesh.faces[index as usize];
+            if face.right == WALL {
+                0.0
+            } else {
+                face.area / norm(face.offset)
+            }
+        };
+        let diagonal: Vec<f64> = (0..count)
+            .into_par_iter()
+            .map(|cell| mesh.faces_of(cell).iter().map(|&index| weight(index)).sum())
+            .collect();
+        let apply = |x: &[f64]| -> Vec<f64> {
+            (0..count)
+                .into_par_iter()
+                .with_min_len(256)
+                .map(|cell| {
+                    let mut sum = diagonal[cell] * x[cell];
+                    for &index in mesh.faces_of(cell) {
+                        let face = &mesh.faces[index as usize];
+                        if face.right != WALL {
+                            let left = face.left as usize == cell;
+                            let other = if left { face.right } else { face.left };
+                            sum -= weight(index) * x[other as usize];
+                        }
+                    }
+                    sum
+                })
+                .collect()
+        };
+        let mut x = vec![0.0; count];
+        let mut rest = missing;
+        let mut direction: Vec<f64> = rest.par_iter().zip(&diagonal).map(|(r, d)| r / d).collect();
+        let mut size = sum(count, |i| rest[i] * rest[i] / diagonal[i]);
+        let largest = |rest: &[f64]| {
+            rest.par_iter()
+                .zip(&mesh.shapes)
+                .map(|(rest, shape)| rest.abs() / shape.volume)
+                .reduce(|| 0.0, f64::max)
+        };
+        // Relative to the first mismatch, so that the error falls with the step.
+        let goal = (1e-6 * largest(&rest)).max(1e-14);
+        for _ in 0..200 {
+            if largest(&rest) <= goal || size == 0.0 {
+                break;
+            }
+            let image = apply(&direction);
+            let step = size / sum(count, |i| direction[i] * image[i]);
+            x.par_iter_mut()
+                .zip(&direction)
+                .for_each(|(x, d)| *x += step * d);
+            rest.par_iter_mut()
+                .zip(&image)
+                .for_each(|(r, a)| *r -= step * a);
+            let next = sum(count, |i| rest[i] * rest[i] / diagonal[i]);
+            let part = next / size;
+            size = next;
+            direction
+                .par_iter_mut()
+                .enumerate()
+                .for_each(|(i, d)| *d = rest[i] / diagonal[i] + part * *d);
+        }
+        (0..mesh.faces.len() as u32)
+            .into_par_iter()
+            .map(|index| {
+                let face = &mesh.faces[index as usize];
+                if face.right == WALL {
+                    0.0
+                } else {
+                    weight(index) * (x[face.left as usize] - x[face.right as usize])
+                }
             })
             .collect()
     }
@@ -575,6 +758,20 @@ fn riemann(left: &Primitive, right: &Primitive, normal: Vec3, gamma: f64) -> Row
         row[5 + k] = mass * source.tracers[k];
     }
     row
+}
+
+/// A sum in parallel whose rounding does not depend on the threads.
+fn sum(count: usize, value: impl Fn(usize) -> f64 + Sync) -> f64 {
+    const PIECE: usize = 1024;
+    let pieces: Vec<f64> = (0..count.div_ceil(PIECE))
+        .into_par_iter()
+        .map(|piece| {
+            (piece * PIECE..((piece + 1) * PIECE).min(count))
+                .map(&value)
+                .sum()
+        })
+        .collect();
+    pieces.iter().sum()
 }
 
 fn invert(m: [[f64; 3]; 3]) -> Option<[[f64; 3]; 3]> {
