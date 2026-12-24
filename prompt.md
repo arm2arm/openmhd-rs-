@@ -3471,3 +3471,11 @@ This answered three questions: merge #383–#385 once their checks pass, move th
 > 1 yes, 2 yes 3 yes
 
 This answered three questions: merge PRs #389 and #390, accept an MRI test without variation along the orbit for M4, and add the gas movies to the blog post.
+
+**10:05:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u review  what simulations we can now run??
+
+**10:25:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can we implet now in parallel: Galaxy formation | Cooling, star formation and feedback |
