@@ -1,6 +1,6 @@
 # Cooling, star formation and feedback in one gas cell: results
 
-24 December 2026. All checks of [PROTOCOL.md](PROTOCOL.md) pass. They cover the
+24 December 2026. All checks of [PROTOCOL.md](PROTOCOL.md) and its first amendment pass. They cover the
 local physics in a cell of fixed volume, without neighbours, gravity or flow.
 No galaxy or cosmological run uses this code yet.
 
@@ -68,6 +68,30 @@ The ionized convention is recommended.
 The columns with a background use the table of Faucher-Giguère (2020). It isn't
 in this repository because its licence for redistribution is not verified.
 
+## Random star particles
+
+The smooth solution forms a few stars in every step. A galaxy instead draws
+particles of a chosen mass at random, so that the mean mass is the same
+([Amendment 1](PROTOCOL.md)). 256 cells evolved for 100 million years at ten times
+the threshold density. The smooth solution turns 0.1050 of the gas into stars.
+
+| Particle mass, part of the cell | Mean mass in stars | Standard error | Variance |
+| --- | --- | --- | --- |
+| 0.5 | 0.1045 | 0.0128 | 0.0422 |
+| 0.25 | 0.1230 | 0.0097 | 0.0240 |
+| 0.125 | 0.1108 | 0.0065 | 0.0109 |
+
+All three means agree with the smooth solution within 1.9 standard errors. The
+registered limit is 5 standard errors plus 1%. In `10^6` draws, the number of
+particles was 0.83 and 1.03 standard errors from the plan. The order of the cells
+doesn't change any bit of the result.
+
+## Cold gas
+
+An option accepts gas down to 0.01 K with the same formulas. The energy grows
+with the temperature over the whole range, so the temperature is unique. Results
+at and above 1,000 K are unchanged.
+
 ## Cost
 
 One step of one cell takes 10 to 30 microseconds on one core of an Apple laptop.
@@ -87,8 +111,10 @@ The reference values are in [reference/](reference/).
 ## Limits
 
 - The search for roots samples a grid. It does not prove that no root was missed.
-- Gas below 1,000 K or above 100 million K is refused. Gas in an expanding
-  universe becomes colder than this, so a cosmological run needs an extension.
-- Each step forms its own packet of stars. A galaxy needs the random star
-  particles of the published model, which are not implemented.
+- Gas above 100 million K is refused. Below 1,000 K, the option extrapolates the
+  published fits and has no molecules.
+- Star particles have a mass and metals here. Their position, velocity, identity
+  and gravity belong to the coupling, which doesn't exist yet.
+- The model stops if the metal fraction of a cell exceeds 2%, the limit that the
+  specification sets for a passive tracer.
 - There are no galactic winds, metal cooling, self-shielding or black holes.

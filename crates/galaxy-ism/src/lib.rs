@@ -18,6 +18,7 @@ pub mod photo;
 pub mod rates;
 pub mod root;
 pub mod source;
+pub mod stars;
 
 /// Reasons for which the local physics refuses an input or a step.
 ///
