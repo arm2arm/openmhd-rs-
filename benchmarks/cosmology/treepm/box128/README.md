@@ -36,9 +36,9 @@ spectrum (shape 0.21, σ₈ = 0.9):
 
 | z | Halos | Theory | Largest halo, solar masses/h |
 | --- | ---: | ---: | ---: |
-| 3 | 2281 | 2006 | 1.4 × 10¹³ |
+| 3 | 2281 | 2005 | 1.4 × 10¹³ |
 | 1 | 3092 | 3030 | 5.1 × 10¹³ |
-| 0 | 2854 | 2743 | 1.8 × 10¹⁴ |
+| 0 | 2854 | 2733 | 1.8 × 10¹⁴ |
 
 ![Halo mass function](today/halos.webp)
 
