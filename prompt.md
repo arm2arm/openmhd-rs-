@@ -3611,3 +3611,11 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **18:55:00 · Claude Code (user, in this session, approximate UTC)**
 
 > show me plots of the 32³ gas and dark matter box
+
+**19:03:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add those results to paper
+
+**19:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add the 32³ box plots to my blog too
