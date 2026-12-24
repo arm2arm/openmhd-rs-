@@ -148,10 +148,14 @@ pub struct Gas {
     /// In fast, cold flow the heat is a small difference of large energies, and
     /// errors of the fluxes spoil it. If this is not zero, the entropy is carried
     /// along. It gives the heat of a cell while the energy shows less than
-    /// this part of ½ (r ∇v)², with the radius r of the cell, or less than the
-    /// entropy. What the energy shows in excess or lacks goes to [`OWED`], so
-    /// that energy plus [`OWED`] stays conserved. See [`Gas::trust_entropy`].
+    /// this part of ½ (r ∇v)², with the radius r of the cell. What the energy
+    /// shows in excess or lacks goes to [`OWED`], so that energy plus [`OWED`]
+    /// stays conserved. See [`Gas::trust_entropy`].
     pub faint: f64,
+    /// Heat per mass up to which gas also never gets less than its entropy
+    /// says. There, errors of many steps can add up to more than the heat.
+    /// In hotter gas the energy is right: the entropy of a mixture is too high.
+    pub cool: f64,
 }
 
 impl Gas {
@@ -182,6 +186,7 @@ impl Gas {
             floor: [0.0; 2],
             added: 0.0,
             faint: 0.0,
+            cool: 0.0,
         })
     }
 
@@ -204,6 +209,7 @@ impl Gas {
             floor: [0.0; 2],
             added: 0.0,
             faint: 0.0,
+            cool: 0.0,
         })
     }
 
@@ -228,7 +234,8 @@ impl Gas {
         // The inverse of `entropy`.
         let kept =
             q.tracers[ENTROPY] * (q.mass / volume).powf(self.gamma - 1.0) / (self.gamma - 1.0);
-        let heat = if shown > unsure.max(kept) {
+        let least = if kept > self.cool * q.mass { 0.0 } else { kept };
+        let heat = if shown > unsure.max(least) {
             q.tracers[ENTROPY] = entropy(shown, q.mass, volume, self.gamma);
             shown
         } else {

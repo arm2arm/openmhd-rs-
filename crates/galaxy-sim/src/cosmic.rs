@@ -43,6 +43,8 @@ pub struct Accuracy {
     pub courant: f64,
     /// Most steps of the gas in one step of gravity.
     pub gas_steps: u32,
+    /// Physical heat per mass up to which [`Gas::cool`] protects the gas.
+    pub cool: f64,
 }
 
 /// A particle of dark matter.
@@ -276,6 +278,7 @@ impl Universe {
             .background
             .step_factors(self.a, next)
             .map_err(|error| CosmicError::Gravity(error.to_string()))?;
+        self.gas.cool = self.accuracy.cool * self.a * self.a;
         self.kick(first);
         self.flow(drift, (first + last) / drift)?;
         let domain = self.gas.domain;

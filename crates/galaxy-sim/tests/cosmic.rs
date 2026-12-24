@@ -29,6 +29,7 @@ fn accuracy(n: usize) -> Accuracy {
         fall: 0.01,
         courant: 0.3,
         gas_steps: 4,
+        cool: 2e-4,
     }
 }
 

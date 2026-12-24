@@ -235,6 +235,8 @@ fn main() -> Result<()> {
         fall: 0.01,
         courant: 0.3,
         gas_steps: 4,
+        // 10^4 K, about what the light of the first galaxies gives to thin gas.
+        cool: 1.5 * BOLTZMANN * 1e4 / NEUTRAL,
     };
     let background = FlatLambdaCdm::new(100.0, MATTER, GRAVITY)?;
     let resumed = restart.exists();
