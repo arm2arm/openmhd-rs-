@@ -61,3 +61,12 @@ stays if the cells form no cube, if all volumes are equal, so that the direct
 Fourier solve may apply, or with another solver. The 8-node comparison uses this
 version. The unit test `peers_hold_their_parts_of_the_complete_matrix` joins
 check 2.
+
+## Amendment 3, 24 December 2026
+
+**Two smaller savings after the runs of amendment 2 were submitted.** They are
+not part of those runs. Repeated solves for the refinement of the reconstruction
+skip the condition estimate that no caller reads, and the energy ledger merges
+its sorted rows directly instead of building temporary maps. The unit tests of
+the reconstruction sweeps and of the moving solver pass. If these savings are
+timed, the final state must have the same hash as before.
