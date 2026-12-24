@@ -556,10 +556,14 @@ impl Run {
     }
 }
 
-/// Sums over all processes, after a check that they hold the same final state.
+/// Hash of the state, and sums over all processes. They must agree on it.
 fn agree(run: &Run) -> Result<(String, [usize; 3])> {
     let hash = mhd_io::digest(&[&run.gas.checkpoint_bytes(b"")?]);
-    let name = hash.iter().map(|b| format!("{b:02x}")).collect();
+    let words = hash
+        .chunks(4)
+        .map(|w| u32::from_be_bytes([w[0], w[1], w[2], w[3]]));
+    let name: Vec<_> = words.map(|w| format!("{w:08x}")).collect();
+    let name = name.concat();
     let Some(peers) = peers::current() else {
         return Ok((name, run.handed));
     };
@@ -567,7 +571,7 @@ fn agree(run: &Run) -> Result<(String, [usize; 3])> {
     message.extend(run.handed.map(|n| n as f64));
     let all = peers::share(&*peers, message.clone())?;
     if all.iter().any(|m| m[..32] != message[..32]) {
-        return Err("processes ended in different states".into());
+        return Err("processes hold different states".into());
     }
     let sum = |k: usize| all.iter().map(|m| m[32 + k] as usize).sum();
     Ok((name, [0, 1, 2].map(sum)))
@@ -617,6 +621,7 @@ pub fn run(args: &[String]) -> Result<()> {
         let mut run = Run::new(Wave::new(case), n, follow, adapt, mixed, level.parse()?)?;
         let (before, potential) = (run.totals(), run.potential);
         let show = |run: &Run, index: usize, seconds: f64| -> Result<()> {
+            let handed = if mixed { agree(run)?.1 } else { run.handed };
             if !first {
                 return Ok(());
             }
@@ -638,6 +643,11 @@ pub fn run(args: &[String]) -> Result<()> {
                 run.gas.cells().len(),
                 run.counts.map(|c| c.to_string()).join(" ")
             );
+            if mixed {
+                let row = [&run.clocks[..], &handed].concat();
+                let row: Vec<_> = row.iter().map(usize::to_string).collect();
+                println!("CLOCKS {index} {}", row.join(" "));
+            }
             if index % intervals.div_ceil(8) == 0 || index == intervals {
                 let row = run.errors()?.map(|e| format!("{e:.8e}")).join(" ");
                 println!("ERROR {index} {:.17e} {row}", run.gas.time());
@@ -657,17 +667,12 @@ pub fn run(args: &[String]) -> Result<()> {
             run.advance(end)?;
             show(&run, index, clock.elapsed().as_secs_f64())?;
         }
-        let (state, handed) = agree(&run)?;
+        let (state, _) = agree(&run)?;
         if first {
             println!(
                 "CHECK {:.3e} {:.3e} {:.8e} {:.8e}",
                 run.worst[0], run.worst[1], run.least[0], run.least[1]
             );
-            if mixed {
-                let row = [&run.clocks[..], &handed].concat();
-                let row: Vec<_> = row.iter().map(usize::to_string).collect();
-                println!("CLOCKS {}", row.join(" "));
-            }
             println!("STATE {state}");
             println!("END {intervals}");
         }
