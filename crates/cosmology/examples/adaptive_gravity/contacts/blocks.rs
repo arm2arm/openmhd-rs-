@@ -402,7 +402,7 @@ pub(crate) fn run_blocks(name: &str, refinement: usize) -> Result<()> {
         case.width()
     );
     let advance = |gas: &mut AdaptiveSteps3, dm: &mut Vec<Particle>, index: usize| -> Result<()> {
-        if !case.contact && !case.prefix() && index % case.refinement == 0 {
+        if !case.contact && !case.prefix() && index.is_multiple_of(case.refinement) {
             let edits = fixture::edit(gas, index / case.refinement)?;
             if edits.len() != 1 {
                 return Err("block comparison requires a single edit".into());

@@ -545,12 +545,12 @@ impl Walk<'_> {
             if target.defer(self, i, j) {
                 return;
             }
-            if let Some(front) = &mut self.frontier {
-                if a.members.len() <= front.limit || a.children.is_empty() {
-                    let n = a.members.len() as u64;
-                    front.push(i, i, a.center, n * (n - 1) / 2);
-                    return;
-                }
+            if let Some(front) = &mut self.frontier
+                && (a.members.len() <= front.limit || a.children.is_empty())
+            {
+                let n = a.members.len() as u64;
+                front.push(i, i, a.center, n * (n - 1) / 2);
+                return;
             }
             if a.children.is_empty() {
                 for p in a.members.clone() {
@@ -583,21 +583,21 @@ impl Walk<'_> {
             && span < self.opening.theta * d
             && d - span > self.kernel.spline_radius
             && d + span < self.kernel.cutoff;
-        if let Some(front) = &mut self.frontier {
-            if leaves || accept || a.members.len().max(b.members.len()) <= front.limit {
-                let position = if tree.isolated {
-                    a.center
-                } else {
-                    from_fn(|k| wrap(a.center[k] + 0.5 * r[k], tree.length))
-                };
-                let weight = if accept {
-                    1
-                } else {
-                    a.members.len() as u64 * b.members.len() as u64
-                };
-                front.push(i, j, position, weight);
-                return;
-            }
+        if let Some(front) = &mut self.frontier
+            && (leaves || accept || a.members.len().max(b.members.len()) <= front.limit)
+        {
+            let position = if tree.isolated {
+                a.center
+            } else {
+                from_fn(|k| wrap(a.center[k] + 0.5 * r[k], tree.length))
+            };
+            let weight = if accept {
+                1
+            } else {
+                a.members.len() as u64 * b.members.len() as u64
+            };
+            front.push(i, j, position, weight);
+            return;
         }
         if leaves && !accept {
             for p in a.members.clone() {
@@ -681,7 +681,7 @@ pub(crate) fn calculate(
         return Err(Error::Invalid("octree rank"));
     }
     let frontier = shard.map(|(_, ranks)| Frontier {
-        limit: (n / ranks.get() / 4).max(LEAF),
+        limit: (n / ranks / 4).max(LEAF),
         pairs: Vec::new(),
         sites: Vec::new(),
     });

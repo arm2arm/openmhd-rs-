@@ -1,0 +1,10 @@
+# LaTeX build artifacts (keep main.bbl and main.pdf tracked)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.blg
+*.toc
+build.log
+preview/

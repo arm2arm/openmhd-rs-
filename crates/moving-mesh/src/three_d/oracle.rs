@@ -260,7 +260,7 @@ fn exclude_distant_planes(planes: Vec<Plane>) -> Result<Vec<Plane>> {
         return Ok(planes);
     }
     let mut radius_squared = D::zero();
-    for pair in bounds.chunks_exact(2) {
+    for pair in bounds.as_chunks::<2>().0 {
         let max = if pair[0].cmp(&pair[1])? == Ordering::Greater {
             &pair[0]
         } else {
@@ -795,11 +795,11 @@ impl HalfSpaceOracle3 {
                     work.append_owner(owner, &mut piece).map(|()| piece)
                 },
                 |owner, piece| {
-                    if let Ok(part) = piece {
-                        if assembled.can_merge(&part) {
-                            assembled.merge(part);
-                            return Ok(());
-                        }
+                    if let Ok(part) = piece
+                        && assembled.can_merge(&part)
+                    {
+                        assembled.merge(part);
+                        return Ok(());
                     }
                     // Re-evaluate with the exact serial prefix on errors or
                     // overlapping limits. This preserves which error occurs first.
@@ -906,7 +906,7 @@ fn publish_checked_cells(
         }
     }
     let epoch = NEXT_EPOCH
-        .fetch_update(AtomicOrdering::SeqCst, AtomicOrdering::SeqCst, |v| {
+        .try_update(AtomicOrdering::SeqCst, AtomicOrdering::SeqCst, |v| {
             v.checked_add(1)
         })
         .map_err(|_| GeometryError3::EpochExhausted)?;

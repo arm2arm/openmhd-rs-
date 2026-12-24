@@ -154,9 +154,9 @@ fn polynomial(e: [i32; 3]) {
         for (k, &factor) in factors.iter().enumerate() {
             let val = factor * basis(e, p, 0);
             worst = worst.max((v.value[k] - val).abs() / val.abs().max(1.));
-            for a in 0..3 {
+            for (a, slope) in v.jacobian[k].iter().enumerate() {
                 let du = factor * basis(e, p, 1 << a);
-                worst = worst.max((v.jacobian[k][a] - du).abs() / du.abs().max(1.));
+                worst = worst.max((slope - du).abs() / du.abs().max(1.));
             }
         }
     }

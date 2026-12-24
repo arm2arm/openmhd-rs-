@@ -186,10 +186,8 @@ impl VolumeCic<'_> {
             &mut tile,
         );
         grid[0] = zero;
-        if from_particles {
-            if let Some(pair) = &transfer.pair {
-                pair.shift.combine(&mut grid);
-            }
+        if from_particles && let Some(pair) = &transfer.pair {
+            pair.shift.combine(&mut grid);
         }
         if let Some(filter) = transfer.filter {
             crate::mesh::apply_filter(n, filter, &mut grid);
@@ -201,10 +199,8 @@ impl VolumeCic<'_> {
                 .sum::<f64>();
             *z *= -scale / k2;
         }
-        if !from_particles {
-            if let Some(pair) = &transfer.pair {
-                pair.shift.pack(&mut grid);
-            }
+        if !from_particles && let Some(pair) = &transfer.pair {
+            pair.shift.pack(&mut grid);
         }
         transform(
             n,

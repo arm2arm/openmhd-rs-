@@ -250,10 +250,10 @@ impl PrescribedPolygonRates3 {
                             let origin = g.cells()[left].generator.position;
                             let mut nonzero =
                                 (0..3).filter(|&k| peer[k] != origin[k] || p.image.0[k] != 0);
-                            if let Some(k) = nonzero.next() {
-                                if nonzero.next().is_none() {
-                                    axes[k] = Some(p);
-                                }
+                            if let Some(k) = nonzero.next()
+                                && nonzero.next().is_none()
+                            {
+                                axes[k] = Some(p);
                             }
                         }
                         let [Some(x), Some(y), Some(z)] = axes else {

@@ -198,7 +198,9 @@ fn load(path: &Path) -> Result<([f64; 4], Gas, Vec<Dark>)> {
     let mut bytes = Vec::new();
     File::open(path)?.read_to_end(&mut bytes)?;
     let mut values = bytes
-        .chunks_exact(8)
+        .as_chunks::<8>()
+        .0
+        .iter()
         .map(|b| f64::from_le_bytes(std::array::from_fn(|k| b[k])));
     let mut next = || values.next().ok_or("short restart file");
     let head = [next()?, next()?, next()?, next()?];

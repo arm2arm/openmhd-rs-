@@ -104,7 +104,9 @@ fn read_binary(
     let mut bytes = vec![0; ROW * (last - first) as usize];
     f.read_exact(&mut bytes)?;
     bytes
-        .chunks_exact(ROW)
+        .as_chunks::<ROW>()
+        .0
+        .iter()
         .map(|r| {
             let x = |i| f64::from_bits(word(r, i));
             Ok(ComovingParticle::from_canonical_momentum(

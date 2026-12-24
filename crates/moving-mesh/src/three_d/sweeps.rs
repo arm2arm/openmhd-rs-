@@ -327,11 +327,15 @@ fn solve(factor: &[Vec<f64>], mut v: Vec<f64>) -> Result<Vec<f64>, SweepError3> 
     Ok(v)
 }
 
+/// Potentials whose differences balance `defect`, and a report of each
+/// component. Its condition estimate needs one more solve and is NaN unless
+/// `condition` asks for it.
 fn solve_components(
     owners: &[CellId],
     defect: &[f64],
     scales: &[f64],
     edges: &[Edge],
+    condition: bool,
 ) -> Result<(Vec<f64>, Vec<ComponentSweep3>), SweepError3> {
     let n = owners.len();
     let mut adjacency = vec![Vec::new(); n];
@@ -382,9 +386,12 @@ fn solve_components(
             let b: Vec<_> = nodes[1..].iter().map(|&i| defect[i]).collect();
             let (x, norm, row_sums) = if m > 127 {
                 let graph = sparse::GroundedGraph::new(&index, m, edges)?;
-                let ones = vec![1.; m];
-                let (row_sums, x) =
-                    mhd_parallel::overlap(|| graph.solve(&ones), || graph.solve(&b));
+                let (row_sums, x) = if condition {
+                    let ones = vec![1.; m];
+                    mhd_parallel::overlap(|| graph.solve(&ones), || graph.solve(&b))
+                } else {
+                    (Ok(Vec::new()), graph.solve(&b))
+                };
                 (x?, graph.norm_inf, row_sums?)
             } else {
                 let mut a = vec![vec![0.0; m]; m];
@@ -414,6 +421,9 @@ fn solve_components(
             cond = norm * row_sums.into_iter().fold(0.0, f64::max);
             if !cond.is_finite() {
                 return Err(SweepError3::NonFinite);
+            }
+            if !condition {
+                cond = f64::NAN;
             }
             for (&i, value) in nodes[1..].iter().zip(x) {
                 lambda[i] = value;
@@ -630,7 +640,7 @@ impl SharedSweeps3 {
                 },
             )
         };
-        let (lambda, components) = solve_components(&owners, &defect, &scales, &edges)?;
+        let (lambda, components) = solve_components(&owners, &defect, &scales, &edges, true)?;
         let mut corrections = graph_rows(&lambda)?;
         let mut refinements = 0;
         let max_corrected_relative_defect = loop {
@@ -678,7 +688,8 @@ impl SharedSweeps3 {
                     *r -= share;
                 }
             }
-            let (lambda, _) = solve_components(&owners, &remainder, &scales, &edges)?;
+            // Only the first solve reports the condition of the graph.
+            let (lambda, _) = solve_components(&owners, &remainder, &scales, &edges, false)?;
             for ([total], [more]) in corrections.iter_mut().zip(graph_rows(&lambda)?) {
                 *total += more;
             }
@@ -838,7 +849,7 @@ mod tests {
     fn opposite_defects_on_disconnected_components_are_rejected() {
         let owners = [id(0), id(1), id(2), id(3)];
         let edges = [edge(0, 1, 0, 1.0), edge(2, 3, 0, 1.0)];
-        let result = solve_components(&owners, &[0.125, 0.0, -0.125, 0.0], &[1.0; 4], &edges);
+        let result = solve_components(&owners, &[0.125, 0.0, -0.125, 0.0], &[1.0; 4], &edges, true);
         assert!(
             matches!(result,Err(SweepError3::IncompatibleComponent{anchor,residual,..}) if anchor==id(0) && residual==0.125)
         );
@@ -900,7 +911,8 @@ mod tests {
     fn parallel_image_edges_split_in_ratio_of_face_weights() {
         let owners = [id(0), id(1), id(2)];
         let edges = [edge(0, 1, 0, 1.0), edge(0, 1, 1, 3.0)];
-        let (x, report) = solve_components(&owners, &[0.5, -0.5, 0.0], &[1.0; 3], &edges).unwrap();
+        let (x, report) =
+            solve_components(&owners, &[0.5, -0.5, 0.0], &[1.0; 3], &edges, true).unwrap();
         assert_eq!(x[0], 0.0);
         assert_eq!(x[2], 0.0);
         assert_eq!(report.len(), 2);

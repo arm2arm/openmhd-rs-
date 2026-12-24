@@ -59,6 +59,12 @@ EVENTS = [
     dict(t="2026-12-16T05:27:48+01:00", kind="event", level=1, label="Gas and particle gravity timing review"),
     dict(t="2026-12-16T09:10:20+01:00", kind="event", level=2, label="Wave errors measured through W92"),
     dict(t="2026-12-16T15:31:57+01:00", kind="event", level=3, label="MPI flux checks and restart verified"),
+    dict(t="2026-12-21T09:45:30+01:00", kind="event", level=0, label="128³ dark matter box restarts under MPI"),
+    dict(t="2026-12-22T08:14:51+01:00", kind="event", level=1, label="Each rank owns its part of TreePM"),
+    dict(t="2026-12-23T18:54:11+01:00", kind="event", level=2, label="F01 closed with four failures on record"),
+    dict(t="2026-12-23T19:15:14+01:00", kind="event", level=3, label="Gas cells split and merge under self-gravity"),
+    dict(t="2026-12-24T10:38:29+01:00", kind="event", level=4, label="Scaling measured on 1–8 nodes"),
+    dict(t="2026-12-24T11:33:50+01:00", kind="event", level=5, label="Star formation and feedback in one gas cell"),
 ]
 
 

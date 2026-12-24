@@ -98,7 +98,8 @@ fn offset(side: usize, from: usize, to: usize) -> [i64; 3] {
 }
 
 impl Lattice {
-    pub(super) fn new(screen: &ScreenedCurl, rank: usize, size: usize) -> Option<Self> {
+    pub(super) fn new(screen: &ScreenedCurl, peers: Option<&dyn Peers>) -> Option<Self> {
+        let (rank, size) = peers.map_or((0, 1), |p| (p.rank(), p.size()));
         let count = screen.rows.len();
         let side = (count as f64).cbrt().round() as usize;
         if side < 4 || side.checked_pow(3)? != count {
@@ -115,9 +116,11 @@ impl Lattice {
         let samples: Vec<_> = (0..count.min(SAMPLES))
             .map(|k| k * stride % count)
             .collect();
+        let rows = screen.selected_rows(&samples, peers)?;
         let reach = samples
             .iter()
-            .flat_map(|&i| screen.rows[i].iter().map(move |&(j, _)| (i, j)))
+            .zip(&rows)
+            .flat_map(|(&i, row)| row.iter().map(move |&(j, _)| (i, j)))
             .flat_map(|(i, j)| offset(side, i, j))
             .map(i64::abs)
             .max()?;
@@ -129,11 +132,8 @@ impl Lattice {
         let batches: Vec<_> = samples.chunks(SAMPLE_BATCH).collect();
         let partial = parallel::map_indexed(batches.len(), NonZeroUsize::MIN, |b| {
             let mut sums = vec![[0.; 9]; window.pow(3)];
-            for &i in batches[b] {
-                let row: Vec<_> = screen.rows[i]
-                    .iter()
-                    .map(|&(j, g)| (offset(side, i, j), g))
-                    .collect();
+            for (&i, row) in batches[b].iter().zip(&rows[b * SAMPLE_BATCH..]) {
+                let row: Vec<_> = row.iter().map(|&(j, g)| (offset(side, i, j), g)).collect();
                 for &(p, left) in &row {
                     let left = left.map(|v| screen.volumes[i] * v);
                     for &(q, right) in &row {
@@ -271,7 +271,8 @@ impl Lattice {
                 pair.copy_from_slice(&[v.re, v.im]);
             };
             if parallel::team_size() == 1 {
-                message.chunks_exact_mut(2).enumerate().for_each(pack);
+                let (pairs, _) = message.as_chunks_mut::<2>();
+                pairs.iter_mut().enumerate().for_each(|(i, p)| pack((i, p)));
             } else {
                 message
                     .par_chunks_exact_mut(2)
@@ -404,6 +405,14 @@ pub(super) mod tests {
 
     /// The compact curl on a cubic lattice of `n³` displaced cells.
     pub(crate) fn displaced(n: usize) -> SharedFaceCurl3 {
+        cubic(n, 0.3)
+    }
+
+    pub(crate) fn regular(n: usize) -> SharedFaceCurl3 {
+        cubic(n, 0.)
+    }
+
+    fn cubic(n: usize, spread: f64) -> SharedFaceCurl3 {
         let sites: Vec<_> = (0..n.pow(3))
             .map(|i| {
                 let index = [i / (n * n), i / n % n, i % n];
@@ -412,7 +421,7 @@ pub(super) mod tests {
                     position: std::array::from_fn(|k| {
                         let turn =
                             ((i * [29, 53, 71][k] + 7 * k) as f64 * 0.618_033_988_75).fract();
-                        (index[k] as f64 + 0.35 + 0.3 * turn) / n as f64
+                        (index[k] as f64 + 0.35 + spread * turn) / n as f64
                     }),
                     winding: Image3::ZERO,
                 }
@@ -464,7 +473,7 @@ pub(super) mod tests {
         let op = displaced(8);
         let screen = ScreenedCurl::new(&op, InductionCorrection3::MeshScaledResidualLattice);
         let screen = screen.unwrap();
-        let lattice = Lattice::new(&screen, 0, 1).unwrap();
+        let lattice = Lattice::new(&screen, None).unwrap();
         let (x, y) = (values(512), values(515)[3..].to_vec());
         let apply = |v: &[Vec3]| {
             let mut out = vec![[f64::NAN; 3]; v.len()];
@@ -479,7 +488,7 @@ pub(super) mod tests {
         for team in [1, 5] {
             let other = with_threads(team, || {
                 let mut out = vec![[0.; 3]; x.len()];
-                let other = Lattice::new(&screen, 0, 1).unwrap();
+                let other = Lattice::new(&screen, None).unwrap();
                 other.apply(None, &x, &mut out).unwrap();
                 out
             });

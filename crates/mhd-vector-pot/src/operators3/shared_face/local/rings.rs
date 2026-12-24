@@ -207,7 +207,7 @@ impl SharedFaceCurl3 {
     pub(crate) fn routing_owners(&self, i: usize) -> impl Iterator<Item = usize> + '_ {
         let mut remote = Vec::new();
         let borrowed: &[usize] = match &self.cut {
-            None => &self.fits[i].owners,
+            None => &self.fit(i).expect("fitted cell").owners,
             Some(cut) => {
                 let row = &cut.parent.rows[i];
                 if let Some(extent) = row.extent {
@@ -238,11 +238,11 @@ impl SharedFaceCurl3 {
 
     pub(crate) fn sample_count(&self, i: usize) -> usize {
         match &self.cut {
-            None => self.fits[i].owners.len(),
+            None => self.fit(i).expect("fitted cell").owners.len(),
             Some(cut) => {
                 let row = &cut.parent.rows[i];
                 row.extent
-                    .map_or_else(|| row.owners.len(), |e| usize::from(e.samples))
+                    .map_or(row.owners.len(), |e| usize::from(e.samples))
             }
         }
     }

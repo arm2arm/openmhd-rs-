@@ -7,11 +7,13 @@ use moving_mesh::parallel::{
 use moving_mesh::three_d::{
     Boundary3, Tensor3, ValidatedGeometry3, Vec3,
     fit::{FitError3, FitOrder3, ScalarJet3},
-    operator_mesh::{MeshFit3, MetricRadius3, MetricSupport3, OperatorFace3, OperatorMesh3},
+    operator_mesh::{MeshFit3, MetricRadius3, OperatorFace3, OperatorMesh3},
 };
 use std::{collections::BTreeMap, sync::Arc};
 
+mod fits;
 mod local;
+use fits::Fits;
 use local::Cut;
 pub(crate) use local::StencilKeys3;
 
@@ -20,7 +22,7 @@ pub(crate) use local::StencilKeys3;
 pub struct SharedFaceCurl3 {
     mesh: OperatorMesh3,
     covariances: Vec<Tensor3>,
-    fits: Arc<[MeshFit3]>,
+    fits: Fits,
     cut: Option<Box<Cut>>,
 }
 
@@ -193,19 +195,7 @@ impl SharedFaceCurl3 {
         for (cov, face) in covariances.iter().zip(mesh.faces()) {
             validate_face_covariance(cov, face)?;
         }
-        let support = metric_radius
-            .map(|radius| MetricSupport3::with_radius(&mesh, radius))
-            .transpose()?;
-        let fits = parallel::peers::try_map_shared(
-            mesh.cell_count(),
-            |i| match &support {
-                Some(metric) => metric.fit(i),
-                None => mesh.fit(i, FitOrder3::Quadratic),
-            },
-            MeshFit3::write,
-            |words| MeshFit3::read(words, |i| mesh.get_cell(i).map(|c| c.id)),
-        )?
-        .into();
+        let fits = Fits::build(&mesh, metric_radius)?;
         Ok(Self {
             mesh,
             covariances,
@@ -402,7 +392,8 @@ impl SharedFaceCurl3 {
         let owners = self.cell_owners(partition)?;
         let fits = HaloPlan::new(
             owners.clone(),
-            self.fits
+            self.full_fits()
+                .map_err(|e| e.to_string())?
                 .iter()
                 .zip(&owners)
                 .flat_map(|(fit, &rank)| fit.owners.iter().map(move |&j| (j, rank))),
@@ -451,7 +442,16 @@ impl SharedFaceCurl3 {
     }
     /// Accumulate one extensive exchange on both incidences before dividing by
     /// cell volume. The prescribed harmonic mean is a separate field component.
+    /// Peers divide the cells and all receive the complete field.
     pub fn apply(&self, a: &[Vec3]) -> Result<Vec<Vec3>, FitError3> {
+        if self.on_demand() && a.len() == self.fits.len() && finite(a) {
+            return parallel::peers::try_ranges_shared(
+                a.len(),
+                |own| self.curl_of(a, own),
+                |v, out| out.extend(v),
+                |words| words.floats(),
+            );
+        }
         accumulate_face_potential(&self.mesh, self.face_values(a)?)
     }
 

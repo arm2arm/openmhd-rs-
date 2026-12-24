@@ -103,7 +103,7 @@ entry point, including when a local force computation returns an error.
 
 ## Run a hybrid case
 
-Build the MPI executable against the MPI implementation used by your launcher. The standalone Cargo manifest keeps the serial workspace usable on a machine without MPI. Building it requires a C toolchain, `mpicc`, the corresponding MPI library and libclang for the Rust bindings. The REANA build records Rust 1.85.1 and MPICH 4.3.2. [MPI package](../apps/openmhd-mpi/Cargo.toml) · [Build recipe](../reana/m3/mpi_build.py).
+Build the MPI executable against the MPI implementation used by your launcher. The standalone Cargo manifest keeps the serial workspace usable on a machine without MPI. Building it requires a C toolchain, `mpicc`, the corresponding MPI library and libclang for the Rust bindings. The recorded REANA scaling builds used Rust 1.85.1 and MPICH 4.3.2; new builds use the pinned toolchain. [MPI package](../apps/openmhd-mpi/Cargo.toml) · [Build recipe](../reana/m3/mpi_build.py).
 
 ```bash
 cargo build --release --locked --manifest-path apps/openmhd-mpi/Cargo.toml

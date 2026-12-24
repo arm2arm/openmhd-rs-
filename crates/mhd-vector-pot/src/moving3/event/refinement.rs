@@ -410,11 +410,21 @@ impl PeriodicMhd3 {
         let mut middle = self.certified_event_branch(LEVELS[1], plan)?;
         let mut fine = self.certified_event_branch(LEVELS[2], plan)?;
         if let Some(caps) = caps {
+            let met = plan.witnesses().iter();
+            let met = met
+                .map(|w| super::clocks::owners(w.face))
+                .collect::<Result<Vec<_>>>()?;
             for (branch, level) in [&mut coarse, &mut middle, &mut fine]
                 .into_iter()
                 .zip(LEVELS)
             {
-                branch.registers = Some(super::EventRegisters::new(self, plan, level, caps)?);
+                branch.registers = Some(super::EventRegisters::new(
+                    self,
+                    plan.clock,
+                    level,
+                    caps,
+                    met.iter().copied(),
+                )?);
             }
         }
         let scales = Scales::new(self, plan.clock.stage(plan.clock.ticks())?.elapsed_arg)?;

@@ -1,7 +1,9 @@
 //! Time-resolved exposure of the numerical face flux on accepted periodic Heun steps.
 mod ticks;
 use super::{AcceptedStages, Result};
-use moving_mesh::three_d::{FaceKey3, GeometryEpoch3};
+use moving_mesh::three_d::{
+    FaceKey3, GeometryEpoch3, operator_mesh::CellId, sweeps::SharedSweeps3,
+};
 use std::collections::BTreeMap;
 pub use ticks::EventFaceBin3;
 
@@ -109,34 +111,52 @@ pub struct HeunFaceLedger3 {
     faces: BTreeMap<FaceKey3, HeunFaceExchange3>,
 }
 
+/// The correction of a sweep for zero physical transport, one row per face of
+/// the sweep in key order.
+fn correction_rows(
+    sweep: &SharedSweeps3,
+    old: &BTreeMap<CellId, [f64; 8]>,
+    predicted: Option<&BTreeMap<CellId, [f64; 8]>>,
+) -> Result<Vec<[f64; 8]>> {
+    let rows = |q: &BTreeMap<CellId, [f64; 8]>| -> Result<Vec<_>> {
+        if !q.keys().eq(sweep.owners()) {
+            return Err("cell averages outside the sweep owners".into());
+        }
+        Ok(q.values().copied().collect())
+    };
+    let zero = vec![[0.; 8]; sweep.faces().len()];
+    let predicted = predicted.map(rows).transpose()?;
+    let exchange = sweep.exchange_rows(&zero, &rows(old)?, predicted.as_deref())?;
+    Ok(exchange.faces)
+}
+
 impl HeunFaceLedger3 {
     pub(super) fn capture(s: AcceptedStages<'_>) -> Result<Self> {
         let first = s.old.geometry();
         let old = &s.old.staged;
         // Applying the actual sweep to zero physical transport gives the
         // independent correction, including the production self-image rule.
-        let zero = s.sweep.faces().keys().map(|&key| (key, [0.; 8])).collect();
-        let gcl_p = s.predictor_sweep.exchanges(&zero, &old.averages, None)?;
-        let gcl = s
-            .sweep
-            .exchanges(&zero, &old.averages, Some(&s.rates.averages))?;
-        let mut predictor_sweeps = Aligned::new(s.predictor_sweep.faces());
-        let mut predictor_gcl = Aligned::new(&gcl_p.faces);
-        let mut corrector_gcl = Aligned::new(&gcl.faces);
+        let predictor_gcl = correction_rows(s.predictor_sweep, &old.averages, None)?;
+        let corrector_gcl = correction_rows(s.sweep, &old.averages, Some(&s.rates.averages))?;
+        let predictor_faces = s.predictor_sweep.faces().iter();
+        let mut predictors = predictor_faces.zip(predictor_gcl).peekable();
         // One row per face of the sweep union, in key order.
         let mut rows = Vec::with_capacity(s.sweep.faces().len());
-        for (key, sweep) in s.sweep.faces() {
-            let outside = "predictor face outside sweep union";
-            let predictor = predictor_sweeps.get(key).ok_or(outside)?;
+        for ((key, sweep), gcl_exchange) in s.sweep.faces().iter().zip(corrector_gcl) {
+            // Both catalogs ascend, so one merged pass finds every face.
+            while predictors.next_if(|((k, _), _)| *k < key).is_some() {}
+            let ((_, predictor), predictor_gcl_exchange) = predictors
+                .next_if(|((k, _), _)| *k == key)
+                .ok_or("predictor face outside sweep union")?;
             rows.push(HeunFaceExchange3 {
                 old: FaceStageSample3::default(),
                 predictor: FaceStageSample3::default(),
                 predictor_raw_swept_volume: predictor.raw,
                 predictor_swept_volume_correction: predictor.correction,
-                predictor_gcl_exchange: predictor_gcl.get(key).ok_or(outside)?,
+                predictor_gcl_exchange,
                 raw_swept_volume: sweep.raw,
                 swept_volume_correction: sweep.correction,
-                gcl_exchange: corrector_gcl.get(key).ok_or(outside)?,
+                gcl_exchange,
             });
         }
         let stages = [(first, old), (s.endpoint, s.rates)];

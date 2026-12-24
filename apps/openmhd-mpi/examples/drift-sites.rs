@@ -100,7 +100,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         // Stripe the independent flux jobs across active ranks so that
         // some third parties need moments without any polygon coordinates.
         let flux = |g: &moving_mesh::three_d::ValidatedGeometry3| {
-            Ok((0..g.faces().len()).map(|j| j % active.get()).collect())
+            Ok((0..g.faces().len()).map(|j| j % active).collect())
         };
         let (g, c, a) = if local {
             HalfSpaceOracle3::build_owner_incidence_drift_periodic(
@@ -182,7 +182,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         let resident = !incident
             || owners[y.left as usize] == rank
             || owners[y.right.ok_or("periodic face missing neighbour")? as usize] == rank;
-        let tensor = resident || i % active.get() == rank;
+        let tensor = resident || i % active == rank;
         if !x.same_surface(y)
             || x.covariance().is_ok() != tensor
             || (tensor && !x.same_metrics(y))
@@ -283,7 +283,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
                 let mine = owners[f.left as usize] == rank
                     || owners[f.right.ok_or("missing right")? as usize] == rank;
                 let found = a.face_ref(j).and_then(|face| candidate.face(face));
-                let wanted = mine || j % active.get() == rank;
+                let wanted = mine || j % active == rank;
                 if found.is_ok() != wanted {
                     return Err("wrong local motion inventory".into());
                 }

@@ -56,12 +56,12 @@ fn waves(
         tracers: [0.0; TRACERS],
     })
     .unwrap();
-    for i in 0..count {
+    for (i, cell) in gas.cells.iter_mut().enumerate() {
         let q = start(i, 0.25)[0];
         let mass = PART / count as f64;
         let momentum = [mass * speed(q), 0.0, 0.0];
         let heat = sound * sound / (GAMMA * (GAMMA - 1.0)) * density(q).powf(GAMMA - 1.0);
-        gas.cells[i] = Conserved {
+        *cell = Conserved {
             mass,
             momentum,
             energy: mass * (heat + 0.5 * speed(q).powi(2)),

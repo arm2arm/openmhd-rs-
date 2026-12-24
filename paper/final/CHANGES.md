@@ -1,3 +1,36 @@
+# CHANGES — version 6, 24 December 2026
+
+Version 6 adds the results of 19–24 December and corrects two errors of version 5.
+
+**Corrected**
+
+- §3.1 called a failed boost pair a "3D configuration" at 256³. It is a 2.5D wave at N = 256 with the
+  intermediate profile `bulk-frame-signal-v1`. The accepted profile passes all 32 pairs.
+- §1.2 said that the 25 Mpc/h box reached z = 0. It had reached z = 0.19. The box is now removed.
+
+**New**
+
+- §3.4: the twelve families of oblique waves, the strong wave with its failed divergence limit, and the
+  failed gauge check. They replace the text on the 8³ campaign.
+- §3.6: gravitational waves with refinement and individual clocks, and the magnetorotational wave.
+- §4.5 and §4.6: dark matter divided among the ranks, and measurements on one to eight nodes.
+- §7: three-dimensional galaxies with cooling, star formation and feedback, including the wrong first
+  result. The finer galaxy and the encounter were still running. The code is in pull request 396.
+- §8.3: that wrong result as an example of what registered limits miss.
+- Nine figures, three tables and five references. The status and provenance tables have new rows.
+
+- §5: the 128³ dark matter box to z = 1, and dark matter next to gas on the moving mesh of the planar run.
+
+**Removed at the author's request**: the ΛCDM boxes with gas at 32³ (100 and 50 Mpc/h) and 64³ (50 and 25 Mpc/h), with
+their six figures and the section on their movies. Their gas used a fixed grid and not a moving mesh. The
+Orszag–Tang refinement picture went too, because its fluxes were evolved on a fixed grid. The 8³ control stays without its
+figure and is labelled as a fixed grid.
+
+**Rewritten**: abstract, findings 5–7 and 10, limitations, conclusions and next steps. The internal cap of 55
+pages no longer holds. The paper has 57.
+
+**Unchanged**: the older equations and measurements, and both `[TODO]` items for the author.
+
 # CHANGES — finalization pass to paper/final (v4 draft → v5, plain article format)
 
 Baseline: `openmhd-rs-paper/main.tex` + `sections/` (18 Dec 2026, v4). Target: `paper/final/`.

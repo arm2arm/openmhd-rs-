@@ -74,7 +74,7 @@ impl MacroPartition3 {
         }
         let width = self.width();
         let stride = width >> self.local[(tick / width) as usize].bits;
-        tick % stride == 0
+        tick.is_multiple_of(stride)
     }
 
     pub fn stage(&self, tick: u32) -> Result<StageTime3> {

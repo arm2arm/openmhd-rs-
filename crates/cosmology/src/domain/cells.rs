@@ -207,7 +207,7 @@ fn refine(l: &impl Reductions, bodies: &[Body], length: f64, total: u64) -> Resu
             .filter(|&i| counts[8 * i..8 * i + 8].iter().filter(|&&n| n > 0).count() == 1)
             .collect();
         let mut extent = vec![f64::NEG_INFINITY; 6 * single.len()];
-        for (row, &i) in extent.chunks_exact_mut(6).zip(&single) {
+        for (row, &i) in extent.as_chunks_mut::<6>().0.iter_mut().zip(&single) {
             let keys = &tops[front[i]].keys;
             for b in &bodies[below(bodies, keys.start)..below(bodies, keys.end)] {
                 for (k, x) in b.p.position.into_iter().enumerate() {
@@ -217,7 +217,7 @@ fn refine(l: &impl Reductions, bodies: &[Body], length: f64, total: u64) -> Resu
             }
         }
         l.max_slice(&mut extent);
-        for (row, &i) in extent.chunks_exact(6).zip(&single) {
+        for (row, &i) in extent.as_chunks::<6>().0.iter().zip(&single) {
             if (0..3).all(|k| row[k] == -row[k + 3]) {
                 counts[8 * i..8 * i + 8].fill(0);
             }
@@ -349,7 +349,7 @@ pub(super) fn decompose(
                 if bytes.len() % (8 * WORDS) != 0 {
                     return Err("invalid particle migration width".into());
                 }
-                for row in bytes.chunks_exact(8 * WORDS) {
+                for row in bytes.as_chunks::<{ 8 * WORDS }>().0 {
                     kept.push(Body::read(row)?);
                 }
             }
