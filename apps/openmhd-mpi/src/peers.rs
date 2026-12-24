@@ -23,8 +23,20 @@ struct Link {
     times: Arc<Times>,
 }
 
-/// Calls and total seconds of each recorded kernel.
-type Times = Mutex<BTreeMap<&'static str, (u64, f64)>>;
+/// Calls, total seconds and largest resident memory of each recorded kernel.
+type Times = Mutex<BTreeMap<&'static str, (u64, f64, u64)>>;
+
+/// Shorter calls do not read the memory.
+const MEMORY_SECONDS: f64 = 0.01;
+
+/// Resident memory of this process in bytes, or 0 where Linux does not
+/// report it.
+fn resident() -> u64 {
+    let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+    let line = status.lines().find_map(|l| l.strip_prefix("VmRSS:"));
+    let number = line.and_then(|l| l.split_whitespace().next());
+    number.and_then(|n| n.parse().ok()).unwrap_or(0) * 1024
+}
 
 /// Poll for a while before sleeping, since most answers take microseconds.
 fn receive<T>(from: &Receiver<T>) -> Result<T, RecvError> {
@@ -63,6 +75,9 @@ impl Peers for Link {
             let entry = times.entry(kernel).or_default();
             entry.0 += 1;
             entry.1 += seconds;
+            if seconds >= MEMORY_SECONDS {
+                entry.2 = entry.2.max(resident());
+            }
         }
     }
 }
@@ -96,7 +111,8 @@ fn exchange(world: &SimpleCommunicator, out: &Table, counts: &[usize]) -> Reply 
 }
 
 /// Run `work` on this rank with all ranks of `world` as its peers. Print the
-/// recorded times at the end.
+/// recorded times at the end, and the largest resident memory in GB at the end
+/// of each kernel.
 pub fn run<T: Send>(world: &SimpleCommunicator, work: impl FnOnce() -> T + Send) -> T {
     let (rank, size) = (world.rank() as usize, world.size() as usize);
     let (ask, asked) = channel();
@@ -121,8 +137,11 @@ pub fn run<T: Send>(world: &SimpleCommunicator, work: impl FnOnce() -> T + Send)
             Err(panic) => std::panic::resume_unwind(panic),
         }
     });
-    for (kernel, (calls, seconds)) in times.lock().expect("times").iter() {
+    for (kernel, (calls, seconds, memory)) in times.lock().expect("times").iter() {
         println!("TIME {rank} {seconds:.3} {calls} {kernel}");
+        if *memory > 0 {
+            println!("MEMORY {rank} {:.3} {kernel}", *memory as f64 / 1e9);
+        }
     }
     value
 }

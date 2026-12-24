@@ -3643,3 +3643,11 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **19:54:00 · Claude Code (user, in this session, approximate UTC)**
 
 > in gallery  add movies as well
+
+**21:09:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of milestones
+
+**21:13:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes, start on M3, divide the mesh between nodes
