@@ -3461,3 +3461,13 @@ This follows three questions: merge PR #381, merge PR #380 once the 512³ compar
 > ok go ahead and do what ever you think its good for processing.
 
 This answered three questions: merge #383–#385 once their checks pass, move the magnetic speedup of M4 to a research item, and start small MRI and magnetic collapse tests before M2 is accepted. The recommendation was yes to all three.
+
+**09:36:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of milestones
+
+**09:38:00 · Claude Code (user, in this session, approximate UTC)**
+
+> 1 yes, 2 yes 3 yes
+
+This answered three questions: merge PRs #389 and #390, accept an MRI test without variation along the orbit for M4, and add the gas movies to the blog post.
