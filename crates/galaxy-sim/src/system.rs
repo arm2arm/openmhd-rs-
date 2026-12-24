@@ -702,7 +702,7 @@ impl System {
 /// larger than the thermal energy. A cell therefore gains or loses at most
 /// half of its thermal energy above the floor. The rest stays with the gas:
 /// later noise cancels it, or heat pays for it.
-fn settle(floor: [f64; 2], cell: &mut Conserved) {
+pub(crate) fn settle(floor: [f64; 2], cell: &mut Conserved) {
     let most = 0.5 * (cell.thermal() - least(floor, cell)).max(0.0);
     let paid = cell.tracers[OWED].clamp(-most, most);
     cell.energy += paid;

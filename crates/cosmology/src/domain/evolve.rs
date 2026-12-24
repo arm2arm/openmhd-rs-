@@ -243,9 +243,12 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         // Start from equal particle counts, then balance the measured work.
         state.place()?;
         state.complete_short()?;
-        state.work[0] = 0;
-        state.place()?;
-        state.complete_short()?;
+        // Forces do not depend on the boundaries, and one rank has none.
+        if layout.ranks().get() > 1 {
+            state.work[0] = 0;
+            state.place()?;
+            state.complete_short()?;
+        }
         state.close();
         state.solve_mesh()?;
         Ok(state)
