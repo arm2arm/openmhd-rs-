@@ -168,12 +168,26 @@ impl Polyhedron {
             .fold(0.0, f64::max)
     }
 
-    /// Keeps the part nearer to the origin than to `offset`. False if the cut is inconsistent.
+    /// Keeps the part nearer to the origin than to `offset`. False if that fails.
+    ///
+    /// Where many cells meet in one point, rounding can put its copies on
+    /// different sides of the plane. The plane then moves by a tiny amount.
     fn cut(&mut self, neighbour: u32, offset: Vec3, squared: f64) -> bool {
+        self.cut_at(neighbour, offset, 0.5 * squared)
+            || (0..16).any(|trial| {
+                let size = 1e-14 * f64::from(1 << trial);
+                [size, -size]
+                    .iter()
+                    .any(|shift| self.cut_at(neighbour, offset, 0.5 * squared * (1.0 + shift)))
+            })
+    }
+
+    /// Cuts where the product with `offset` is `level`. Nothing changes if it fails.
+    fn cut_at(&mut self, neighbour: u32, offset: Vec3, level: f64) -> bool {
         self.distance.clear();
         let mut outside = false;
         for x in &self.vertices {
-            let distance = dot(*x, offset) - 0.5 * squared;
+            let distance = dot(*x, offset) - level;
             outside |= distance > 0.0;
             self.distance.push(distance);
         }

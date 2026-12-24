@@ -6,6 +6,8 @@
 //! `cosmology` crate and star formation the `galaxy-ism` crate.
 
 pub mod gas;
+pub mod restart;
 pub mod search;
+pub mod system;
 pub mod vector;
 pub mod voronoi;

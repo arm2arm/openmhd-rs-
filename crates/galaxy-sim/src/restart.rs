@@ -1,0 +1,219 @@
+//! Restart files: the complete state in little-endian numbers with a SHA-256.
+
+use crate::{
+    gas::{Conserved, Gas, Motion},
+    system::{Body, Kind, Ledger, Settings, Stars, System},
+    voronoi::Domain,
+};
+use sha2::{Digest, Sha256};
+use std::{
+    io::{Error, ErrorKind, Read, Write},
+    path::Path,
+};
+
+const MAGIC: u64 = u64::from_le_bytes(*b"galaxy01");
+
+fn invalid(message: &str) -> Error {
+    Error::new(ErrorKind::InvalidData, message)
+}
+
+struct Writer(Vec<u8>);
+
+impl Writer {
+    fn count(&mut self, value: u64) {
+        self.0.extend(value.to_le_bytes());
+    }
+
+    fn put(&mut self, values: &[f64]) {
+        values.iter().for_each(|value| self.count(value.to_bits()));
+    }
+}
+
+struct Reader<'a>(&'a [u8]);
+
+impl Reader<'_> {
+    fn count(&mut self) -> Result<u64, Error> {
+        let mut bytes = [0; 8];
+        self.0.read_exact(&mut bytes)?;
+        Ok(u64::from_le_bytes(bytes))
+    }
+
+    /// A length, checked against the bytes left.
+    fn length(&mut self, numbers: u64) -> Result<usize, Error> {
+        let count = self.count()?;
+        if count > self.0.len() as u64 / (8 * numbers) {
+            return Err(invalid("restart file is too short"));
+        }
+        Ok(count as usize)
+    }
+
+    fn get<const N: usize>(&mut self) -> Result<[f64; N], Error> {
+        let mut values = [0.0; N];
+        for value in &mut values {
+            *value = f64::from_bits(self.count()?);
+        }
+        Ok(values)
+    }
+}
+
+impl System {
+    /// The state as bytes.
+    pub fn to_bytes(&self) -> Vec<u8> {
+        let mut out = Writer(Vec::new());
+        let (s, l, gas) = (&self.settings, &self.ledger, &self.gas);
+        out.count(MAGIC);
+        out.put(&[
+            s.gravity,
+            s.softening,
+            s.opening,
+            s.courant,
+            s.fall,
+            s.longest_step,
+            s.cell_mass,
+            s.largest_volume,
+        ]);
+        out.count(s.lanes as u64);
+        out.put(&[self.time, self.pace, gas.gamma, gas.floor, gas.added]);
+        out.put(&gas.domain.width);
+        out.count(u64::from(gas.domain.periodic));
+        out.count(u64::from(gas.motion == Motion::Flow));
+        out.count(self.steps);
+        out.count(self.next_name);
+        out.put(&[l.exchanged, l.metals, l.expected, l.drawn]);
+        for value in [l.mixed, l.refused, l.split, l.merged, l.repeated] {
+            out.count(value);
+        }
+        out.count(gas.len() as u64);
+        for ((site, q), name) in gas.sites.iter().zip(&gas.cells).zip(&self.names) {
+            out.count(*name);
+            out.put(site);
+            out.put(&[q.mass, q.energy]);
+            out.put(&q.momentum);
+            out.put(&q.tracers);
+        }
+        out.count(self.bodies.len() as u64);
+        for body in &self.bodies {
+            out.count(body.id);
+            out.count(body.kind as u64);
+            out.put(&[body.mass, body.metals, body.born]);
+            out.put(&body.position);
+            out.put(&body.velocity);
+        }
+        let digest = Sha256::digest(&out.0);
+        out.0.extend(digest);
+        out.0
+    }
+
+    /// Reads a state. The star formation model is not part of it.
+    pub fn from_bytes(bytes: &[u8], stars: Option<Stars>) -> Result<Self, Error> {
+        let Some(split) = bytes.len().checked_sub(32) else {
+            return Err(invalid("restart file is too short"));
+        };
+        let (body, digest) = bytes.split_at(split);
+        if Sha256::digest(body).as_slice() != digest {
+            return Err(invalid("restart file is damaged"));
+        }
+        let mut input = Reader(body);
+        if input.count()? != MAGIC {
+            return Err(invalid("not a restart file of this version"));
+        }
+        let [
+            gravity,
+            softening,
+            opening,
+            courant,
+            fall,
+            longest_step,
+            cell_mass,
+            largest_volume,
+        ] = input.get()?;
+        let settings = Settings {
+            gravity,
+            softening,
+            opening,
+            lanes: input.count()? as usize,
+            courant,
+            fall,
+            longest_step,
+            cell_mass,
+            largest_volume,
+        };
+        let [time, pace, gamma, floor, added] = input.get()?;
+        let domain = Domain {
+            width: input.get()?,
+            periodic: input.count()? != 0,
+        };
+        let motion = if input.count()? != 0 {
+            Motion::Flow
+        } else {
+            Motion::Fixed
+        };
+        let (steps, next_name) = (input.count()?, input.count()?);
+        let [exchanged, metals, expected, drawn] = input.get()?;
+        let ledger = Ledger {
+            exchanged,
+            metals,
+            expected,
+            drawn,
+            mixed: input.count()?,
+            refused: input.count()?,
+            split: input.count()?,
+            merged: input.count()?,
+            repeated: input.count()?,
+        };
+        let count = input.length(11)?;
+        let (mut names, mut sites, mut cells) = (Vec::new(), Vec::new(), Vec::new());
+        for _ in 0..count {
+            names.push(input.count()?);
+            sites.push(input.get()?);
+            let [mass, energy] = input.get()?;
+            cells.push(Conserved {
+                mass,
+                energy,
+                momentum: input.get()?,
+                tracers: input.get()?,
+            });
+        }
+        let count = input.length(11)?;
+        let mut bodies = Vec::with_capacity(count);
+        for _ in 0..count {
+            let id = input.count()?;
+            let kind = *Kind::ALL
+                .get(input.count()? as usize)
+                .ok_or_else(|| invalid("unknown kind of particle"))?;
+            let [mass, metals, born] = input.get()?;
+            bodies.push(Body {
+                id,
+                kind,
+                mass,
+                metals,
+                born,
+                position: input.get()?,
+                velocity: input.get()?,
+            });
+        }
+        if !input.0.is_empty() {
+            return Err(invalid("restart file is too long"));
+        }
+        let mut gas = Gas::restore(domain, gamma, motion, sites, cells)
+            .map_err(|error| Error::other(error.to_string()))?;
+        gas.floor = floor;
+        gas.added = added;
+        let mut system = Self::resume(settings, stars, gas, names, bodies, next_name)
+            .map_err(|error| Error::other(error.to_string()))?;
+        system.time = time;
+        system.pace = pace;
+        system.steps = steps;
+        system.ledger = ledger;
+        Ok(system)
+    }
+
+    /// Writes the state next to `path` and then moves it there.
+    pub fn save(&self, path: &Path) -> Result<(), Error> {
+        let part = path.with_extension("part");
+        let mut file = std::fs::File::create(&part)?;
+        file.write_all(&self.to_bytes())?;
+        file.sync_all()?;
+        std::fs::rename(part, path)
+    }
+}

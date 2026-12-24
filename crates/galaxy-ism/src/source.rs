@@ -360,7 +360,13 @@ impl<C: CoolingModel> Interstellar<'_, C> {
         let locked = (1.0 - p.returned_fraction) * t.formed;
         let gas = cell.gas - locked;
         let metals = if t.formed > 0.0 {
-            gas * enrich(cell.metals / cell.gas, locked / cell.gas, p.metal_yield)?.gas
+            gas * enrich(
+                cell.metals / cell.gas,
+                locked / cell.gas,
+                p.metal_yield,
+                p.largest_metal_fraction,
+            )?
+            .gas
         } else {
             cell.metals
         };
@@ -480,7 +486,13 @@ impl<C: CoolingModel> Interstellar<'_, C> {
             if transfers.formed > 0.0 {
                 let locked = (1.0 - p.returned_fraction) * transfers.formed;
                 let old = result.cell.metals / result.cell.gas;
-                let stars = enrich(old, locked / result.cell.gas, p.metal_yield)?.stars;
+                let stars = enrich(
+                    old,
+                    locked / result.cell.gas,
+                    p.metal_yield,
+                    p.largest_metal_fraction,
+                )?
+                .stars;
                 result.stars.push(StarPacket {
                     interval: [start + time, start + end],
                     mass: locked,

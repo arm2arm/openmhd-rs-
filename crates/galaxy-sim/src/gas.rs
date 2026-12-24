@@ -130,6 +130,11 @@ pub struct Gas {
     pub sites: Vec<Vec3>,
     pub cells: Vec<Conserved>,
     pub mesh: Mesh,
+    /// Least thermal energy per mass. With zero, a step that would empty a cell
+    /// of thermal energy fails instead.
+    pub floor: f64,
+    /// Energy added so far to hold the floor.
+    pub added: f64,
 }
 
 impl Gas {
@@ -157,6 +162,29 @@ impl Gas {
             sites,
             cells,
             mesh,
+            floor: 0.0,
+            added: 0.0,
+        })
+    }
+
+    /// Builds the mesh of a stored state.
+    pub fn restore(
+        domain: Domain,
+        gamma: f64,
+        motion: Motion,
+        sites: Vec<Vec3>,
+        cells: Vec<Conserved>,
+    ) -> Result<Self, GasError> {
+        let mesh = Mesh::new(&sites, domain, &[])?;
+        Ok(Self {
+            domain,
+            gamma,
+            motion,
+            sites,
+            cells,
+            mesh,
+            floor: 0.0,
+            added: 0.0,
         })
     }
 
@@ -374,7 +402,11 @@ impl Gas {
     }
 
     /// Advances the gas by one step. Nothing changes if this returns an error.
-    pub fn step(&mut self, prepared: &Prepared, dt: f64) -> Result<(), GasError> {
+    ///
+    /// Returns for each cell how much farther its mass moved than its momentum
+    /// says: the sum of mass times displacement, minus momentum times `dt`. It
+    /// is small, and gravity needs it to do the right amount of work.
+    pub fn step(&mut self, prepared: &Prepared, dt: f64) -> Result<Vec<Vec3>, GasError> {
         let Prepared {
             states,
             slopes,
@@ -382,7 +414,6 @@ impl Gas {
             ..
         } = prepared;
         let mut velocities = velocities.clone();
-        let first = self.fluxes(&self.mesh, states, slopes, &velocities);
         let mut sites = self.sites.clone();
         for (site, velocity) in sites.iter_mut().zip(&mut velocities) {
             let moved = self.domain.wrap(shift(*site, dt, *velocity));
@@ -399,67 +430,163 @@ impl Gas {
             None
         };
         let new_mesh = mesh.as_ref().unwrap_or(&self.mesh);
-        let predicted: Vec<_> = (0..self.len())
-            .into_par_iter()
-            .map(|cell| {
-                let next = self.predict(&states[cell], &slopes[cell], velocities[cell], dt);
-                if next.usable() { next } else { states[cell] }
-            })
-            .collect();
-        let second = self.fluxes(new_mesh, &predicted, slopes, &velocities);
-        let slips = if mesh.is_some() {
-            self.slips(new_mesh, [&first, &second], dt)
-        } else {
-            Vec::new()
-        };
-        let cells: Vec<_> = (0..self.len())
-            .into_par_iter()
-            .map(|cell| {
-                let mut row = to_row(&self.cells[cell]);
-                for (mesh, fluxes) in [(&self.mesh, &first), (new_mesh, &second)] {
+        let mut slopes = std::borrow::Cow::Borrowed(slopes);
+        let mut trial = 0;
+        let (mut cells, [first, second], slips) = loop {
+            let slopes_now = &slopes[..];
+            let predicted: Vec<_> = (0..self.len())
+                .into_par_iter()
+                .map(|cell| {
+                    let next = self.predict(&states[cell], &slopes_now[cell], velocities[cell], dt);
+                    if next.usable() { next } else { states[cell] }
+                })
+                .collect();
+            let first = self.fluxes(&self.mesh, states, slopes_now, &prepared.velocities);
+            let second = self.fluxes(new_mesh, &predicted, slopes_now, &velocities);
+            let slips = if mesh.is_some() {
+                self.slips(new_mesh, [&first, &second], dt)
+            } else {
+                Vec::new()
+            };
+            let cells: Vec<_> = (0..self.len())
+                .into_par_iter()
+                .map(|cell| {
+                    let mut row = to_row(&self.cells[cell]);
+                    for (mesh, fluxes) in [(&self.mesh, &first), (new_mesh, &second)] {
+                        for &index in mesh.faces_of(cell) {
+                            let left = mesh.faces[index as usize].left as usize == cell;
+                            let factor = if left { -0.5 * dt } else { 0.5 * dt };
+                            for (value, flux) in row.iter_mut().zip(&fluxes[index as usize].0) {
+                                *value += factor * flux;
+                            }
+                        }
+                    }
+                    if !slips.is_empty() {
+                        for &index in new_mesh.faces_of(cell) {
+                            let face = &new_mesh.faces[index as usize];
+                            if face.right == WALL {
+                                continue;
+                            }
+                            // The volume comes with the contents of the cell that gives it.
+                            let slip = slips[index as usize];
+                            let giver = if slip > 0.0 { face.right } else { face.left } as usize;
+                            let gain = if face.left as usize == cell {
+                                slip
+                            } else {
+                                -slip
+                            };
+                            let old = to_row(&conserved(&predicted[giver], gain, self.gamma));
+                            for (value, change) in row.iter_mut().zip(old) {
+                                *value += change;
+                            }
+                        }
+                    }
+                    from_row(row)
+                })
+                .collect();
+            let bad: Vec<usize> = (0..self.len())
+                .into_par_iter()
+                .filter(|&cell| {
+                    let q: &Conserved = &cells[cell];
+                    !(q.mass > 0.0 && q.thermal() > 0.0 && q.energy.is_finite())
+                })
+                .collect();
+            if bad.is_empty() || trial == 3 {
+                break (cells, [first, second], slips);
+            }
+            // Cells without thermal energy, and their neighbours, repeat the
+            // step without gradients. All faces stay conservative.
+            trial += 1;
+            let flat = slopes.to_mut();
+            for mesh in [&self.mesh, new_mesh] {
+                for &cell in &bad {
                     for &index in mesh.faces_of(cell) {
-                        let left = mesh.faces[index as usize].left as usize == cell;
-                        let factor = if left { -0.5 * dt } else { 0.5 * dt };
-                        for (value, flux) in row.iter_mut().zip(&fluxes[index as usize].0) {
-                            *value += factor * flux;
+                        let face = &mesh.faces[index as usize];
+                        flat[face.left as usize] = [[0.0; 3]; FIELDS];
+                        if face.right != WALL {
+                            flat[face.right as usize] = [[0.0; 3]; FIELDS];
                         }
                     }
                 }
-                if !slips.is_empty() {
-                    for &index in new_mesh.faces_of(cell) {
-                        let face = &new_mesh.faces[index as usize];
-                        if face.right == WALL {
-                            continue;
-                        }
-                        // The volume comes with the contents of the cell that gives it.
-                        let slip = slips[index as usize];
-                        let giver = if slip > 0.0 { face.right } else { face.left } as usize;
-                        let gain = if face.left as usize == cell {
-                            slip
-                        } else {
-                            -slip
-                        };
-                        let old = to_row(&conserved(&predicted[giver], gain, self.gamma));
-                        for (value, change) in row.iter_mut().zip(old) {
-                            *value += change;
-                        }
-                    }
+            }
+        };
+        let mut added = 0.0;
+        if self.floor > 0.0 {
+            for q in &mut cells {
+                let missing = self.floor * q.mass - q.thermal();
+                if q.mass > 0.0 && missing > 0.0 {
+                    q.energy += missing;
+                    added += missing;
                 }
-                from_row(row)
-            })
-            .collect();
+            }
+        }
         let bad = cells
             .par_iter()
             .position_first(|q| !(q.mass > 0.0 && q.thermal() > 0.0 && q.energy.is_finite()));
         if let Some(cell) = bad {
             return Err(GasError::Empty(cell));
         }
+        let lags = self.lags(new_mesh, &velocities, &cells, [&first, &second], &slips, dt);
+        self.added += added;
         self.cells = cells;
         if let Some(mesh) = mesh {
             self.sites = sites;
             self.mesh = mesh;
         }
-        Ok(())
+        Ok(lags)
+    }
+
+    /// See [`Gas::step`]. Half of the mass through a face counts for each side,
+    /// moved between the mean centres of the two cells.
+    fn lags(
+        &self,
+        mesh: &Mesh,
+        velocities: &[Vec3],
+        cells: &[Conserved],
+        fluxes: [&[(Row, f64)]; 2],
+        slips: &[f64],
+        dt: f64,
+    ) -> Vec<Vec3> {
+        let moved = |cell: usize| {
+            let turn = sub(mesh.shapes[cell].center, self.mesh.shapes[cell].center);
+            shift(turn, dt, velocities[cell])
+        };
+        (0..self.len())
+            .into_par_iter()
+            .with_min_len(64)
+            .map(|cell| {
+                let (old, new) = (&self.cells[cell], &cells[cell]);
+                let own = moved(cell);
+                let mut lag = scale(0.5 * (old.mass + new.mass), own);
+                lag = shift(lag, -0.5 * dt, add(old.momentum, new.momentum));
+                for (which, mesh) in [&self.mesh, mesh].into_iter().enumerate() {
+                    for &index in mesh.faces_of(cell) {
+                        let index = index as usize;
+                        let face = &mesh.faces[index];
+                        if face.right == WALL {
+                            continue;
+                        }
+                        let (left, right) = (face.left as usize, face.right as usize);
+                        let mut mass = 0.5 * dt * fluxes[which][index].0[0];
+                        if which == 1 && !slips.is_empty() {
+                            // As in `step`, up to the prediction of the density.
+                            let slip = slips[index];
+                            let giver = if slip > 0.0 { right } else { left };
+                            mass -= slip * cells[giver].mass / mesh.shapes[giver].volume;
+                        }
+                        let centers = sub(mesh.shapes[right].center, mesh.shapes[left].center);
+                        let sign = if which == 0 { 0.5 } else { -0.5 };
+                        let apart = shift(
+                            add(face.offset, centers),
+                            sign,
+                            sub(moved(right), moved(left)),
+                        );
+                        lag = shift(lag, 0.5 * mass, apart);
+                    }
+                }
+                lag
+            })
+            .collect()
     }
 
     /// The state after `dt`, seen from the moving site.

@@ -153,3 +153,25 @@ fn unusable_sites_are_refused() {
     assert_eq!(error(&[[f64::NAN; 3]]), Some(MeshError::Outside(0)));
     assert_eq!(error(&[[0.5; 3], [0.5; 3]]), Some(MeshError::Coincident(0)));
 }
+
+#[test]
+fn lattices_with_rounding_errors_give_cells() {
+    // Eight cells meet in each corner, up to noise near the rounding error.
+    let mut next = random(11);
+    for noise in [0.0, 1e-16, 1e-15, 1e-14, 1e-12, 1e-10, 1e-8] {
+        for n in [7_u32, 10, 13] {
+            let sites: Vec<Vec3> = (0..n * n * n)
+                .map(|i| {
+                    [i % n, i / n % n, i / (n * n)].map(|k| {
+                        10.0 * (f64::from(k) + 0.5) / f64::from(n) + noise * (next() - 0.5)
+                    })
+                })
+                .collect();
+            for periodic in [true, false] {
+                let mesh = Mesh::new(&sites, Domain::cube(10.0, periodic), &[]).unwrap();
+                let volume: f64 = mesh.shapes.iter().map(|shape| shape.volume).sum();
+                assert!((volume / 1000.0 - 1.0).abs() < 1e-10, "{volume}");
+            }
+        }
+    }
+}

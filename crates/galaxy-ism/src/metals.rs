@@ -3,7 +3,8 @@
 use crate::IsmError;
 use libm::log1p;
 
-/// Largest metal fraction for which the primordial cooling rates are used.
+/// Largest metal fraction for which the primordial cooling rates are used by
+/// default. Galaxies may choose a higher limit and then neglect metal cooling.
 pub const LARGEST_METAL_FRACTION: f64 = 0.02;
 
 /// Metal fractions after a mass was locked into stars.
@@ -19,8 +20,14 @@ pub struct Enrichment {
 ///
 /// Eq. (40) of Springel & Hernquist (2003), integrated for a closed box: each
 /// unit of locked mass returns `metal_yield` units of new metals to the gas.
-pub fn enrich(fraction: f64, locked: f64, metal_yield: f64) -> Result<Enrichment, IsmError> {
-    if !(0.0..=LARGEST_METAL_FRACTION).contains(&fraction) {
+/// Fractions above `limit` are refused.
+pub fn enrich(
+    fraction: f64,
+    locked: f64,
+    metal_yield: f64,
+    limit: f64,
+) -> Result<Enrichment, IsmError> {
+    if !(0.0..=limit).contains(&fraction) {
         return Err(IsmError::TracerRange(fraction));
     }
     if !(0.0..1.0).contains(&locked) {
@@ -34,7 +41,7 @@ pub fn enrich(fraction: f64, locked: f64, metal_yield: f64) -> Result<Enrichment
     }
     let gas = fraction - metal_yield * log1p(-locked);
     let stars = fraction + metal_yield * mean_gain(locked);
-    if gas > LARGEST_METAL_FRACTION {
+    if gas > limit {
         return Err(IsmError::TracerRange(gas));
     }
     Ok(Enrichment { gas, stars })
@@ -53,7 +60,7 @@ fn mean_gain(r: f64) -> f64 {
 
 #[cfg(test)]
 mod tests {
-    use super::{IsmError, enrich, mean_gain};
+    use super::{IsmError, LARGEST_METAL_FRACTION as LIMIT, enrich, mean_gain};
 
     #[test]
     fn gas_and_stars_share_the_old_and_new_metals() {
@@ -66,7 +73,7 @@ mod tests {
                 0.01,
                 0.1,
             ] {
-                let result = enrich(0.001, r, metal_yield).unwrap();
+                let result = enrich(0.001, r, metal_yield, LIMIT).unwrap();
                 let total = (1.0 - r) * result.gas + r * result.stars;
                 assert!(
                     (total - 0.001 - metal_yield * r).abs() <= 1e-10 * 0.001,
@@ -89,17 +96,20 @@ mod tests {
 
     #[test]
     fn values_outside_the_tracer_range_are_refused() {
-        assert_eq!(enrich(-1e-6, 0.0, 0.02), Err(IsmError::TracerRange(-1e-6)));
         assert_eq!(
-            enrich(0.020_001, 0.0, 0.02),
+            enrich(-1e-6, 0.0, 0.02, LIMIT),
+            Err(IsmError::TracerRange(-1e-6))
+        );
+        assert_eq!(
+            enrich(0.020_001, 0.0, 0.02, LIMIT),
             Err(IsmError::TracerRange(0.020_001))
         );
         assert!(matches!(
-            enrich(0.0199, 0.1, 0.02),
+            enrich(0.0199, 0.1, 0.02, LIMIT),
             Err(IsmError::TracerRange(_))
         ));
         assert!(matches!(
-            enrich(0.001, 1.0, 0.02),
+            enrich(0.001, 1.0, 0.02, LIMIT),
             Err(IsmError::InvalidInput(_))
         ));
     }
