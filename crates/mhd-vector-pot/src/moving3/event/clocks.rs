@@ -1,10 +1,14 @@
 //! Dyadic owner clocks within a certified Heun face history. All physical
 //! face integrals, including the two partial intervals around a contact,
 //! are evaluated on the guarded grid. Only cell IDs survive between ledgers.
-use super::{CertifiedEventPlan3, PeriodicMhd3, Result};
+use super::{PeriodicMhd3, Result};
 use crate::moving3::{CellState3, Rates, add, axpy, sub};
 use mhd_core::Conservative;
-use moving_mesh::three_d::{FaceKey3, Vec3, kinetic::clock::HeunInterval3, operator_mesh::CellId};
+use moving_mesh::three_d::{
+    FaceKey3, Vec3,
+    kinetic::clock::{DyadicClock3, HeunInterval3},
+    operator_mesh::CellId,
+};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A common-time state is a prediction until its owner's bin closes.
@@ -17,6 +21,8 @@ pub struct EventClockStep3 {
     pub births: usize,
     pub deaths: usize,
     pub mixed_faces: usize,
+    /// Faces born or gone while one of their cells is inside its step.
+    pub pending_changes: usize,
 }
 
 #[derive(Clone)]
@@ -37,12 +43,34 @@ pub(in crate::moving3) struct EventRegisters {
     tick: u32,
 }
 
+/// Neighbours met on the way whose clocks differ by more than two to one.
+#[derive(Debug)]
+pub(super) struct UnmatchedClocks(pub BTreeSet<[CellId; 2]>);
+
+impl std::fmt::Display for UnmatchedClocks {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "new neighbour violates the 2:1 clock limit")
+    }
+}
+
+impl std::error::Error for UnmatchedClocks {}
+
+/// The two owners of a periodic face.
+pub(super) fn owners(key: FaceKey3) -> Result<[CellId; 2]> {
+    match key {
+        FaceKey3::Interior { lo, hi, .. } => Ok([lo, hi]),
+        _ => Err("nonperiodic event face".into()),
+    }
+}
+
 impl EventRegisters {
+    /// `contacts` are the neighbours that the path adds to those at its start.
     pub(super) fn new(
         sim: &PeriodicMhd3,
-        plan: &CertifiedEventPlan3,
+        clock: DyadicClock3,
         level: u8,
         caps: &[f64],
+        contacts: impl IntoIterator<Item = [CellId; 2]>,
     ) -> Result<Self> {
         if sim.dual.is_some()
             || sim.epoch.translation.is_some()
@@ -53,7 +81,6 @@ impl EventRegisters {
                 "event clocks require total energy, one chart and positive cell ceilings".into(),
             );
         }
-        let clock = plan.clock;
         let fine = clock
             .ticks()
             .checked_shr(u32::from(level))
@@ -67,16 +94,9 @@ impl EventRegisters {
             .collect();
         // Limit on the whole path, including a contact absent at both ends.
         let mut edges = BTreeSet::new();
-        for key in sim
-            .geometry()
-            .faces()
-            .iter()
-            .map(|f| f.key)
-            .chain(plan.witnesses().iter().map(|w| w.face))
-        {
-            let FaceKey3::Interior { lo, hi, .. } = key else {
-                return Err("nonperiodic event face".into());
-            };
+        let start = sim.geometry().faces().iter().map(|f| owners(f.key));
+        for pair in start.chain(contacts.into_iter().map(Ok)) {
+            let [lo, hi] = pair?;
             edges.insert([
                 *indices.get(&lo).ok_or("unknown event owner")?,
                 *indices.get(&hi).ok_or("unknown event neighbour")?,
@@ -231,20 +251,27 @@ impl EventRegisters {
             births: 0,
             deaths: 0,
             mixed_faces: 0,
+            pending_changes: 0,
         };
         let indices: BTreeMap<_, _> = self.rows.iter().map(|r| (r.id, r.stride)).collect();
-        for (key, face) in step.ledger.faces() {
-            let FaceKey3::Interior { lo, hi, .. } = key else {
-                return Err("wall inside event".into());
-            };
+        let mut unmatched = BTreeSet::new();
+        for (&key, face) in step.ledger.faces() {
+            let [lo, hi] = &owners(key)?;
             let a = *indices.get(lo).ok_or("unknown left event owner")?;
             let b = *indices.get(hi).ok_or("unknown right event owner")?;
             if a.max(b) > 2 * a.min(b) {
-                return Err("new neighbour violates the 2:1 clock limit".into());
+                unmatched.insert([*lo, *hi]);
             }
             status.mixed_faces += usize::from(a != b);
-            status.births += usize::from(face.old.area == 0. && face.predictor.area > 0.);
-            status.deaths += usize::from(face.old.area > 0. && face.predictor.area == 0.);
+            let birth = face.old.area == 0. && face.predictor.area > 0.;
+            let death = face.old.area > 0. && face.predictor.area == 0.;
+            status.births += usize::from(birth);
+            status.deaths += usize::from(death);
+            let waits = a.max(b) != self.fine && self.tick % a.max(b) != 0;
+            status.pending_changes += usize::from((birth || death) && waits);
+        }
+        if !unmatched.is_empty() {
+            return Err(Box::new(UnmatchedClocks(unmatched)));
         }
         for (i, r) in self.rows.iter_mut().enumerate() {
             if sim.geometry().cells()[i].generator.id != r.id

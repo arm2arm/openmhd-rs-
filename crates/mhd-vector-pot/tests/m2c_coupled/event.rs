@@ -789,6 +789,65 @@ fn sampled_intervals_cross_contacts_without_disturbing_a_uniform_state() {
     }
 }
 
+/// Cells on their own clocks cross the same contacts. Totals must stay, all
+/// cells must end together, and equal clocks must give the plain branch.
+#[test]
+fn sampled_cell_clocks_cross_contacts_and_reduce_to_the_plain_branch() {
+    let mut s = sites();
+    for (i, g) in s.iter_mut().enumerate() {
+        for (k, x) in g.position.iter_mut().enumerate() {
+            *x += 0.015 * (((5 * i + 3 * k) % 7) as f64 - 3.) / 3.;
+        }
+    }
+    let wave = |x: f64| 0.05 * (std::f64::consts::TAU * x).sin();
+    let base = PeriodicMhd3::new(domain(), &s, flow(&s), model(), |c| {
+        let mut state = init(c)?;
+        let x = c.generator.position;
+        state.potential = [wave(x[1]), wave(x[2]), wave(x[0])].map(|a| a * c.volume);
+        state.conserved[4] += c.volume * wave(x[0]);
+        Ok(state)
+    })
+    .unwrap();
+    let clock = DyadicClock3::new(0., 1. / 32., 1.).unwrap();
+    let step = 1. / 512.;
+    let n = base.cells().len();
+    let mut plain = base.sampled_coarse_branch(4, clock).unwrap();
+    while plain.advance().unwrap().is_some() {}
+    let plain = plain.finish().unwrap();
+    let equal = base
+        .advance_sampled_clocks(4, clock, &vec![step; n])
+        .unwrap();
+    let bytes = |x: &PeriodicMhd3| x.checkpoint_bytes(b"").unwrap();
+    assert!(bytes(&plain) == bytes(&equal.state));
+    assert!(
+        equal
+            .steps
+            .iter()
+            .all(|(_, c)| c.committed.iter().all(|&x| x))
+    );
+
+    let mut caps = vec![1.; n];
+    caps[0] = step;
+    let mixed = base.advance_sampled_clocks(4, clock, &caps).unwrap();
+    assert_eq!(mixed.steps.len(), 16);
+    let last = &mixed.steps[15].1;
+    assert!(last.committed.iter().all(|&x| x) && last.pending.iter().flatten().all(|&x| x == 0.));
+    assert!(mixed.steps.iter().any(|(_, c)| c.pending_changes > 0));
+    for k in 0..5 {
+        let sum = |x: &PeriodicMhd3| x.cells().iter().map(|c| c.conserved[k]).sum::<f64>();
+        assert!((sum(&mixed.state) - sum(&base)).abs() < 1e-13);
+    }
+    let gap = |a: &PeriodicMhd3| {
+        a.primitives()
+            .iter()
+            .zip(plain.primitives())
+            .map(|(a, b)| (a.pressure - b.pressure).abs())
+            .fold(0., f64::max)
+    };
+    let gap = gap(&mixed.state);
+    assert!(gap > 0. && gap < 1e-4, "{gap:e}");
+}
+
 #[test]
 fn one_pass_projection_agrees_with_two_passes_on_deforming_cells_and_restarts() {
     use mhd_vector_pot::moving3::InductionCorrection3;

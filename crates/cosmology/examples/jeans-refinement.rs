@@ -1,6 +1,6 @@
 //! Nonlinear gravitational wave in gas and cold particles on cells that split
 //! and merge while the wave passes. See benchmarks/m4/jeans-refinement.
-use cosmology::{ComovingParticle, EntityId, ParticleId, ParticleMesh};
+use cosmology::{ComovingParticle, EntityId, ParticleId, ParticleMesh, VolumeKickBins};
 use mhd_core::{IdealGas, Primitive, Vec3, cross, dot};
 use mhd_vector_pot::benchmarks::harmonic::cell_harmonic;
 use mhd_vector_pot::moving3::{
@@ -198,6 +198,11 @@ struct Run {
     mesh: ParticleMesh,
     forces: (Vec<Vec3>, Vec<Vec3>),
     potential: f64,
+    /// Give each cell and particle its own clock.
+    mixed: bool,
+    /// Cell steps ended and possible, faces between unequal clocks, faces born
+    /// or gone while a neighbour waited, and trials repeated.
+    clocks: [usize; 5],
     /// Splits, merges, deferred requests, rebuilds, faces born.
     counts: [usize; 5],
     /// Sums of the energy changes at edits: potential and magnetic.
@@ -207,7 +212,14 @@ struct Run {
 }
 
 impl Run {
-    fn new(wave: Wave, n: usize, follow: bool, adapt: bool, level: u8) -> Result<Self> {
+    fn new(
+        wave: Wave,
+        n: usize,
+        follow: bool,
+        adapt: bool,
+        mixed: bool,
+        level: u8,
+    ) -> Result<Self> {
         let sites = sites(n);
         let speed = |x: Vec3| -> Vec3 {
             if follow {
@@ -271,6 +283,8 @@ impl Run {
             mesh: ParticleMesh::new(side, 1.)?,
             forces: (Vec::new(), Vec::new()),
             potential: 0.,
+            mixed,
+            clocks: [0; 5],
             counts: [0; 5],
             jumps: [0.; 2],
             worst: [0.; 3],
@@ -355,9 +369,85 @@ impl Run {
         }
     }
 
+    /// One interval with two gravity steps for the dense gas and for the
+    /// particles with the larger accelerations, and one for the others. Each
+    /// pair acts on both of its members at the same times. In each half the
+    /// dense cells take the shortest gas steps and the others longer ones,
+    /// as far as their CFL limit and their neighbours allow.
+    fn advance_mixed(&mut self, end: f64) -> Result<()> {
+        let dense = |gas: &PeriodicMhd3| -> Vec<bool> {
+            let cells = gas.primitives().iter();
+            cells.map(|q| q.density > DENSITY).collect()
+        };
+        let size = |a: &Vec3| dot(*a, *a).sqrt();
+        let mean = self.forces.1.iter().map(size).sum::<f64>() / self.forces.1.len().max(1) as f64;
+        let gas: Vec<u8> = dense(&self.gas).into_iter().map(u8::from).collect();
+        let cold: Vec<u8> = self
+            .forces
+            .1
+            .iter()
+            .map(|a| u8::from(size(a) > mean))
+            .collect();
+        let bins = VolumeKickBins::new(self.gas.geometry(), &gas, &self.particles, &cold)?;
+        if bins.depth() != 1 {
+            return Err("expected two gravity clocks".into());
+        }
+        let mut held = bins.held_kicks();
+        let origin = self.gas.time();
+        let half = 0.5 * (end - origin);
+        let faces = keys(&self.gas);
+        for tick in 0..=2 {
+            let g = self.gas.geometry();
+            let mass: Vec<f64> = self.gas.cells().iter().map(|c| c.conserved[0]).collect();
+            let weights = self.mesh.volume_cic(g, NODES)?;
+            let kick = held.evaluate(&weights, g, &mass, &self.particles, 1., tick)?;
+            // The two half steps that meet in the middle share a force.
+            let width = if tick == 1 { half } else { 0.5 * half };
+            self.gas.kick_synchronized_mhd(&kick.weighted.gas, width)?;
+            self.forces = (kick.weighted.gas, kick.weighted.particles);
+            self.move_particles(width, if tick == 2 { 0. } else { half })?;
+            if tick == 2 {
+                break;
+            }
+            let start = self.gas.time();
+            let target = if tick == 1 { end } else { origin + half };
+            let clock = DyadicClock3::new(start, target - start, 1.)?;
+            if self.follow {
+                let law = MeshMotionLaw3::CentroidRegularized;
+                self.gas = self.gas.with_midpoint_velocity(clock, law)?.0;
+            }
+            let level = self
+                .level
+                .checked_sub(1)
+                .ok_or("mixed clocks need level 1")?;
+            let short = (target - start) / f64::from(1u32 << level);
+            let caps: Vec<_> = dense(&self.gas)
+                .into_iter()
+                .map(|x| if x { short } else { target - start })
+                .collect();
+            let next = self.gas.advance_sampled_clocks(level, clock, &caps)?;
+            for (report, clocks) in &next.steps {
+                self.check(report)?;
+                self.clocks[0] += clocks.committed.iter().filter(|&&x| x).count();
+                self.clocks[1] += clocks.committed.len();
+                self.clocks[2] += clocks.mixed_faces;
+                self.clocks[3] += clocks.pending_changes;
+            }
+            self.clocks[4] += next.restarts;
+            self.gas = next.state;
+        }
+        self.counts[4] += keys(&self.gas).difference(&faces).count();
+        self.gravity()
+    }
+
     fn advance(&mut self, end: f64) -> Result<()> {
         if self.adapt {
             self.edit()?;
+        }
+        if self.mixed {
+            self.advance_mixed(end)?;
+            self.wave.labels.advance(end, REFERENCE_STEP);
+            return Ok(());
         }
         let origin = self.gas.time();
         let step = end - origin;
@@ -459,11 +549,27 @@ impl Run {
 }
 
 fn run(args: &[String]) -> Result<()> {
-    let [kind, n, motion, mesh, intervals, level, threads] = args else {
+    let [
+        kind,
+        n,
+        motion,
+        mesh,
+        intervals,
+        level,
+        threads,
+        clocks @ ..,
+    ] = args
+    else {
         return Err(
-            "expected gas|magnetic|collapse N through|flow kept|adaptive INTERVALS LEVEL THREADS"
+            "expected gas|magnetic|collapse N through|flow kept|adaptive \
+             INTERVALS LEVEL THREADS [mixed]"
                 .into(),
         );
+    };
+    let mixed = match clocks {
+        [] => false,
+        [word] if word == "mixed" => true,
+        _ => return Err("unknown clocks".into()),
     };
     let pick = |word: &str, no: &str, yes: &str| -> Result<bool> {
         match word {
@@ -476,9 +582,10 @@ fn run(args: &[String]) -> Result<()> {
     let follow = pick(motion, "through", "flow")?;
     let adapt = pick(mesh, "kept", "adaptive")?;
     let (n, intervals): (usize, usize) = (n.parse()?, intervals.parse()?);
-    println!("REFINEMENT {}", args[..6].join(" "));
+    let name = [&args[..6], clocks].concat().join(" ");
+    println!("REFINEMENT {name}");
     parallel::with_threads(threads.parse()?, || -> Result<()> {
-        let mut run = Run::new(Wave::new(case), n, follow, adapt, level.parse()?)?;
+        let mut run = Run::new(Wave::new(case), n, follow, adapt, mixed, level.parse()?)?;
         let (before, potential) = (run.totals(), run.potential);
         let show = |run: &Run, index: usize, seconds: f64| -> Result<()> {
             let now = run.totals();
@@ -522,6 +629,9 @@ fn run(args: &[String]) -> Result<()> {
             "CHECK {:.3e} {:.3e} {:.8e} {:.8e}",
             run.worst[0], run.worst[1], run.least[0], run.least[1]
         );
+        if mixed {
+            println!("CLOCKS {}", run.clocks.map(|c| c.to_string()).join(" "));
+        }
         println!("END {intervals}");
         Ok(())
     })?

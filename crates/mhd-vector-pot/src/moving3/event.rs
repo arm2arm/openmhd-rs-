@@ -36,6 +36,15 @@ pub struct FrozenEventBranch3<'a> {
     sampled: bool,
 }
 
+/// A synchronized state after one interval of individual cell clocks.
+pub struct SampledClocks3 {
+    pub state: PeriodicMhd3,
+    /// The accepted steps and what each cell did in them.
+    pub steps: Vec<(StepReport3, EventClockStep3)>,
+    /// Trials given up because cells met with clocks too far apart.
+    pub restarts: usize,
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct CertifiedEventLimits3 {
     pub max_owner_images: usize,
@@ -339,6 +348,59 @@ impl PeriodicMhd3 {
         let mut branch = self.start_event_branch(clock, clock.coarse_branch(base, &[])?)?;
         branch.sampled = true;
         Ok(branch)
+    }
+
+    /// The path of [`Self::sampled_coarse_branch`] with a clock for each cell.
+    /// `caps` bounds the step of each cell. Fluxes over all faces are still
+    /// evaluated on the 2^base intervals, and a slower cell collects them
+    /// until its own step ends. All cells end together. Neighbours stay
+    /// within a factor of two: if two cells meet that do not, the interval
+    /// starts again with that pair in the schedule.
+    pub fn advance_sampled_clocks(
+        &self,
+        base: u8,
+        clock: DyadicClock3,
+        caps: &[f64],
+    ) -> Result<SampledClocks3> {
+        let mut met = BTreeSet::new();
+        let mut restarts = 0;
+        loop {
+            let mut branch = self.sampled_coarse_branch(base, clock)?;
+            branch.registers = Some(EventRegisters::new(
+                self,
+                clock,
+                base,
+                caps,
+                met.iter().copied(),
+            )?);
+            let mut steps = Vec::new();
+            let result = loop {
+                match branch.advance() {
+                    Ok(None) => break Ok(()),
+                    Ok(Some(step)) => {
+                        let clocks = step.clocks.ok_or("missing cell clocks")?;
+                        steps.push((step.report, clocks));
+                    }
+                    Err(error) => break Err(error),
+                }
+            };
+            let Err(error) = result else {
+                return Ok(SampledClocks3 {
+                    state: branch.finish()?,
+                    steps,
+                    restarts,
+                });
+            };
+            let Some(clocks::UnmatchedClocks(pairs)) = error.downcast_ref() else {
+                return Err(error);
+            };
+            let known = met.len();
+            met.extend(pairs);
+            if met.len() == known {
+                return Err("cell clocks repeat a known contact".into());
+            }
+            restarts += 1;
+        }
     }
 
     fn start_certified<'a>(
