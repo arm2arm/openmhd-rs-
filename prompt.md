@@ -3569,3 +3569,7 @@ This answered three questions: merge PRs #389 and #390, accept an MRI test witho
 **19:24:00 · Claude Code (user, in this session, approximate UTC)**
 
 > put in gallery on my blog, all nice images with short caption from openenmhd-rs project
+
+**19:42:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add the load balancing 3d plots to my blog too

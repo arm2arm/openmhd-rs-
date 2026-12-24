@@ -171,7 +171,7 @@ def work(data):
     panel = figure.add_subplot(grid[4])
     for i, shade in enumerate(("#999999", "#555555", COLORS[0])):
         panel.plot(a, share[:, i].max(1), color=shade)
-    for name, x, y in zip(names, (0.42, 0.98, 0.98), (1.62, 1.25, 1.08)):
+    for name, x, y in zip(names, (0.42, 0.98, 0.98), (1.62, 1.21, 1.09)):
         panel.text(x, y, name, ha="right")
     panel.set(xscale="log", xlim=(0.1, 1.02), ylim=(0.95, 2.1), xlabel="scale factor $a$", title="busiest process, work / mean")
     panel.set_xticks([0.1, 0.2, 0.5, 1], ["0.1", "0.2", "0.5", "1"])
