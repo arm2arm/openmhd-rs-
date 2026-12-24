@@ -1,0 +1,110 @@
+# Three-dimensional galaxies with star formation and feedback: results
+
+24 December 2026. [PROTOCOL.md](PROTOCOL.md) fixes the tests and limits.
+**The gas, gravity and star formation tests pass, and one galaxy keeps its disk
+for 1 Gyr at both resolutions.** The merger is still running and is not reported
+here. The gas has **no magnetic field**.
+
+## Tests of the parts
+
+| Test | Result | Limit |
+| --- | --- | --- |
+| Uniform moving gas, largest error | 6.0e-9, 2.4e-9 with half the step | 1e-3 and falling |
+| Sound wave, order on the finest pair | 2.11 | ≥ 1.8 |
+| Rotating vortex, order on the finest pair | 2.49 | ≥ 1.5 |
+| Shock tube, density error at 64 cells | 1.47%, order 0.79 | ≤ 3%, order ≥ 0.7 |
+| Same tube in motion | 1.47% | within 10% of the one at rest |
+| Point explosion, shock radius | 0.390, exact 0.374 | within 5% |
+| Collapse of a cold sphere, 10⁴ cells: energy change | 1.21% | ≤ 2% |
+| Same collapse, 8×10⁴ cells | 0.17% | ≤ 1% |
+
+A restarted run is identical, and mass and metals are conserved to 1e-10
+(`crates/galaxy-sim/tests/system.rs`). Two gas tests and the first collapse
+failed at first. The amendments in the protocol say what changed in the program.
+
+## One galaxy for 1 Gyr
+
+Revision `1e2d0168`, one node with 48 cores. `Standard` has 20,000 gas cells and
+255,000 particles at the start, and `fine` four times as many.
+
+| Largest change within 1 Gyr | Standard | Fine | Limit |
+| --- | ---: | ---: | ---: |
+| Half-mass radius of the old stars | 4.9% | 4.6% | 20% |
+| Half-mass height of the old stars | 44% | 8.5% | 50% |
+| Net over absolute momenta | 3.8e-7 | 1.1e-7 | 1e-3 |
+
+| Without a limit | Standard | Fine |
+| --- | ---: | ---: |
+| Star formation, 0.0–0.1 Gyr, solar masses per year | 6.08 | 6.28 |
+| Star formation, 0.4–0.5 Gyr | 3.26 | 3.69 |
+| Star formation, 0.9–1.0 Gyr | 1.90 | 2.08 |
+| New stars, billion solar masses | 3.44 | 3.76 |
+| Energy that cooling and stars do not explain | 0.06% | 0.02% |
+| Steps | 2,616 | 3,771 |
+| Run time, hours | 1.1 | 5.6 |
+
+The fine galaxy forms 9% more stars. Two resolutions do not show convergence.
+
+## The disk of the standard galaxy thickens
+
+The height of the standard galaxy comes close to its limit after 1 Gyr. The same
+galaxy continued alone to 2.5 Gyr as the control of the merger, and its height
+then grew by up to 80%. The limit is registered for 1 Gyr only, but
+`summary.py rows/control-1.tsv` reports this run as `FAIL`. The fine galaxy thickens
+five times less within 1 Gyr. This points to too few particles as the cause. The thickness of disks
+in the standard merger is therefore not a result.
+
+## What this does not show
+
+- Agreement with AREPO or with observed galaxies.
+- Anything about magnetic fields. Stage M2d of the
+  [merger plan](../../../docs/GALAXY_MERGER_PLAN.md) is open.
+- Galactic winds, metal cooling, an ultraviolet background or black holes. The runs have none.
+- Individual clocks or several processes. All matter shares one step on one node.
+
+## Output of the check
+
+<!-- replay: python3 summary.py rows/alone-1.tsv rows/alone-2.tsv -->
+
+```text
+rows/alone-1.tsv: 1.000 Gyr in 2616 steps, 3800 s in the last job
+  largest change of half-mass radius of the old stars: 0.0486 (limit 0.2) pass
+  largest change of half-mass height of the old stars: 0.44 (limit 0.5) pass
+  largest change of net over absolute momenta: 3.82e-07 (limit 0.001) pass
+  largest change of metals without those of new stars: 0 (limit 1e-07) pass
+  largest change of gas and new stars: 1.08e-08 (limit 1e-07) pass
+  stars formed: 0.3437e10 solar masses, 37.2% of the gas
+    0.0-0.1 Gyr: 6.08 solar masses per year
+    0.1-0.2 Gyr: 5.19 solar masses per year
+    0.2-0.3 Gyr: 4.38 solar masses per year
+    0.3-0.4 Gyr: 3.70 solar masses per year
+    0.4-0.5 Gyr: 3.26 solar masses per year
+    0.5-0.6 Gyr: 2.84 solar masses per year
+    0.6-0.7 Gyr: 2.50 solar masses per year
+    0.7-0.8 Gyr: 2.25 solar masses per year
+    0.8-0.9 Gyr: 2.06 solar masses per year
+    0.9-1.0 Gyr: 1.90 solar masses per year
+  energy not explained by the ledger: +0.06%; added by the floor: 0.04%
+  cell steps without cooling: 2, clouds mixed: 2295949
+  VERDICT pass
+rows/alone-2.tsv: 1.000 Gyr in 3771 steps, 6486 s in the last job
+  largest change of half-mass radius of the old stars: 0.0465 (limit 0.2) pass
+  largest change of half-mass height of the old stars: 0.085 (limit 0.5) pass
+  largest change of net over absolute momenta: 1.14e-07 (limit 0.001) pass
+  largest change of metals without those of new stars: 0 (limit 1e-07) pass
+  largest change of gas and new stars: 1.08e-08 (limit 1e-07) pass
+  stars formed: 0.3760e10 solar masses, 40.6% of the gas
+    0.0-0.1 Gyr: 6.28 solar masses per year
+    0.1-0.2 Gyr: 5.46 solar masses per year
+    0.2-0.3 Gyr: 4.74 solar masses per year
+    0.3-0.4 Gyr: 4.12 solar masses per year
+    0.4-0.5 Gyr: 3.69 solar masses per year
+    0.5-0.6 Gyr: 3.22 solar masses per year
+    0.6-0.7 Gyr: 2.85 solar masses per year
+    0.7-0.8 Gyr: 2.56 solar masses per year
+    0.8-0.9 Gyr: 2.28 solar masses per year
+    0.9-1.0 Gyr: 2.08 solar masses per year
+  energy not explained by the ledger: +0.02%; added by the floor: 0.01%
+  cell steps without cooling: 11, clouds mixed: 5973930
+  VERDICT pass
+```
