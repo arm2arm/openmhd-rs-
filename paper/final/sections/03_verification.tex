@@ -70,10 +70,10 @@ keeps its recorded failures, and general Galilean invariance is not claimed.
   \label{fig:briowu}
 \end{figure}
 
-The M1 acceptance is restricted to fixed or rigidly translated 2.5D meshes. A later 3D configuration with an
-irregular mesh shows that a boost test can expose the mean-field coupling: the default retains
-a mean-field boost discrepancy, and a new $256^3$ standing-wave boost case and five of eight
-spatial gates still fail. Figure~\ref{fig:m1maps} shows the error maps for an irregular-wave
+The M1 acceptance is restricted to fixed or rigidly translated 2.5D meshes. The historical default
+retains its mean-field boost discrepancy. An intermediate profile,
+\texttt{bulk-frame-signal-v1}, failed the $N=256$ standing-wave boost pair and five of the eight
+spatial gates before the accepted profile was found. Figure~\ref{fig:m1maps} shows the error maps for an irregular-wave
 experiment; the lesson is that gas conservation and a stable run do not by themselves
 establish a validated unstructured divergence-free operator.
 
@@ -326,26 +326,48 @@ three divergence operators was $0.02580$ for the cell least-squares and face-mea
 $0.02704$ for the limited-face operator.
 
 \paragraph{Open gate: full-period accuracy of 3D oblique waves.}
-The M2 oblique-wave campaign remains the main open scientific gate. In the 16 December
-configuration both waves passed the gauge and magnetic-mean checks across three frames through
-92 of 128 windows, but at $8^3$ the magnetic errors still reached $68.84\%$ and $68.71\%$ of
-the perturbation amplitude. The registered full-period accuracy, transport, curl and repeated
-nonlinear-change checks are therefore not passed, and the M2 milestone was closed with six
-failed physical gates on 9 December 2026. The regular fixed and rigid C02 wave families hold a
-scoped qualification with $64^3$ magnetic errors of $0.169$--$1.423\%$ and orders $2.61$--$2.91$,
-but the jittered and deforming families lack completed ladders, and the jittered rigid
-travelling family exceeded the $2\%$ threshold at $64^3$. Figure~\ref{fig:oblique-phase}
-shows the measured travelling-wave phase lag used by the residual-correction study.
+This is the main open test of the method. A standing and a travelling Alfv\'en wave cross one
+full period on regular and on displaced cells that are fixed, move rigidly or deform. These
+twelve families run with one executable. The limits are a magnetic error of at most $2\%$ of the
+wave at $64^3$ and an order of at least $1.8$.
+
+Figure~\ref{fig:wave-matrix} shows the results of 23 December 2026. All twelve families are complete up to $32^3$ and
+converge there with orders of $2.16$--$2.88$ from $16^3$. The four regular fixed and rigid families
+pass at $64^3$, with errors of $0.17$--$1.43\%$ and fitted orders of $2.63$--$2.93$. The other eight are
+still running at $64^3$, so the gate is not passed. The displaced, rigidly moving travelling
+wave is the hardest case, with $14.3\%$ at $32^3$. A reduction by the factor that the
+regular mesh showed would bring it to about $1.9\%$, close to the limit.
+
+The wave is badly damped on coarse meshes: at $8^3$ the errors are $39$--$71\%$. An
+earlier campaign at $8^3$ that located every contact between cells found the same,
+up to $68.9\%$. The new runs take uniform steps instead. On short windows both agree within
+$1.8\times10^{-5}$, against a limit of $10^{-4}$.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.65\linewidth]{figures/oblique_wave_phase.png}
-  \caption{Measured travelling-wave phase lag at $16^3$ and $32^3$ in the oblique-wave study
-  (repository figure \texttt{tests/reference/m2c\_oblique\_wave/}. Version \texttt{c02} with
-  screened residual correction reduced the $64^3$ magnetic error from $2.254\%$ to $1.658\%$
-  on a fixed Cartesian grid, but the deforming families remain open.)}
-  \label{fig:oblique-phase}
+  \includegraphics[width=\linewidth]{figures/v6_wave_matrix.pdf}
+  \caption{Magnetic error of the oblique Alfv\'en waves after one period, for all twelve families.
+  Regular meshes start from a lattice, displaced ones from randomly shifted sites. The black line is the
+  limit at $64^3$. Eight families are still running at $64^3$.}
+  \label{fig:wave-matrix}
 \end{figure}
+
+\paragraph{A strong wave on cells that follow the gas.}
+In this test the wave amplitude is half the mean field, and the cells move with the gas for a full
+period. At $32^3$ about 220\,000 faces appeared and 231\,000 vanished. The field error is
+$0.95\%$ with order $2.71$. All limits on accuracy, conservation, steps and contacts were met, but
+\textbf{one limit failed}: one of three divergence estimates reaches
+$h|\nabla\cdot\bB|/|\bB|=1.6\times10^{-2}$ in a single cell, against a limit of $10^{-2}$. The
+exact solution sampled on the same cells gives $1.7\times10^{-2}$, so no solver could meet this limit here.
+The project owner closed the roadmap item with the failure on record, and the limit was not changed.
+Following the gas brought no gain on this smooth wave: fixed cells gave $0.84\%$ and $0.24\%$.
+
+\paragraph{Open gate: independence of the gauge.}
+Two starting potentials that differ only by a gauge should give the same magnetic field. On
+deforming cells at $32^3$ the fields differ by at most $0.05\%$ of the wave. However, the
+difference falls only with orders of $0.42$--$0.66$ where $1.8$ was required, so this test failed in all
+four cases. A likely cause is that the potential we added is itself rough on the scale of a cell. We have not tested this
+explanation. The mean magnetic field is preserved to $2.6\times10^{-14}$.
 
 \paragraph{Six 3D tests recovered by the opt-in Drift scheme.}
 The 9 December campaign missed six checks. An opt-in method called Drift---a projected initial
@@ -373,6 +395,41 @@ at 2, 4 and 96 ranks reproduce the serial checkpoint byte for byte (SHA-256 pref
 maximum GCL $1.95\times10^{-15}$ and minimum pressure $0.99786$. This verifies the
 diagnostic internals only: it is not an expanding cosmological calculation.
 
+\subsection{Self-gravity, refinement and individual clocks (M4)}
+\label{sec:m4}
+
+Four tests completed on 23 and 24 December 2026 have known solutions and limits that were fixed in advance: errors
+below $2\%$ at $32^3$, unless stated otherwise, and orders of at least $1.8$ (Figure~\ref{fig:m4}).
+
+\begin{itemize}
+  \item \textbf{Gravitational instability.} Gas and cold particles attract each other, and a small
+    wave grows $3.57$ times. On cells that follow the gas or shear through it, with and without a magnetic
+    field, the largest error is $0.88\%$. The total energy changes by at most $0.064\%$ of the potential energy released.
+  \item \textbf{Splitting and merging.} A stronger wave raises the gas density to $1.4$ times the
+    mean. In the magnetic case with 8\,735 splits and 2\,891 merges the largest error is $1.51\%$, and every wave error
+    is within 4\% of its value without such edits. These runs end with more cells, so
+    they show no gain at equal cost.
+  \item \textbf{Individual clocks and changing owners.} Cells keep their own time steps while neighbours
+    change, cells split and merge, and cells move between processes. The largest error is again $1.51\%$. One, two and four
+    processes end in the same state, bit for bit, at $16^3$. The cells take $67$--$75\%$ of the steps, but no
+    time is saved, because the magnetic solve spans the whole box at every finest step.
+  \item \textbf{Magnetorotational instability} \citep{balbushawley1991}. In the linear stage, for waves that do
+    not vary along the orbit, the growth rate is $0.7494\,\Omega$ against $0.7500\,\Omega$ in theory. Errors
+    are below $0.1\%$ for the unstable wave (limit $0.5\%$) and $1.62\%$ for a stable one (limit $3\%$).
+\end{itemize}
+
+These tests cover small to moderate contrasts. They do not test magnetic collapse, which is running at
+$32^3$, or magnetorotational turbulence, which needs shear-periodic boundaries.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v6_physics.pdf}
+  \caption{Left: largest error of any wave quantity in the magnetized gravitational waves and in the unstable
+  orbital wave. ``Split and merge'' and ``own clocks'' nearly coincide. Right: amplitude of the magnetic field
+  of the unstable orbital wave, relative to the theoretical growth.}
+  \label{fig:m4}
+\end{figure}
+
 \subsection{Gravity verification}
 \label{sec:gravity-verification}
 
@@ -392,13 +449,13 @@ growth in a coupled 3D box can be interpreted.
 Table~\ref{tab:gates} collects the current status. We stress again that a scoped
 qualification (L2) is attached to a named configuration and a named problem.
 
-\begin{table}[t]
+\begin{table}[p]
   \centering
-  \small
+  \footnotesize
   \caption{Verification status of the principal OpenMHD-RS campaigns at the time of writing.
   ``Level'' follows the convention of \S\ref{sec:intro}.}
   \label{tab:gates}
-  \begin{tabular}{p{3.6cm}p{1.1cm}p{7.6cm}}
+  \begin{tabular}{p{3.6cm}p{1.4cm}p{8.6cm}}
     \toprule
     Campaign & Level & Scope and measured outcome \\
     \midrule
@@ -414,18 +471,30 @@ qualification (L2) is attached to a named configuration and a named problem.
     $7.66\%\to0.216\%$ from $8^3$ to $32^3$. Smooth separable deformation only. \\
     F01 low-dissipation transport & L2$^\dagger$ & 24 families, 72 endpoints; orders
     $2.63$--$2.97$; $32^3$ field $L_1$ $0.286$--$0.563\%$. Kinematic, periodic. \\
-    M2 oblique waves (3D) & L1 & 92/128 windows pass gauge/mean checks; $8^3$ magnetic error
-    up to $68.8\%$. Full-period accuracy open. \\
+    M2 oblique waves (3D) & L2/open & L2 for four regular fixed and rigid families: $0.17$--$1.43\%$ at $64^3$.
+    The other eight converge up to $32^3$ and have no verdict yet; $64^3$ running. \\
+    M2 strong wave, cells follow gas & L1 & $0.95\%$ at $32^3$, order $2.71$. Failed one of its limits, on
+    divergence in single cells. \\
+    M2 gauge independence & L1 & Fields agree to $0.05\%$, but the order limit failed in all four cases. \\
     Drift 3D recovery & L1 & 28-case campaign recovers six 9 Dec checks; 13 checkpoint hashes
     match on a second machine. \\
     Adaptive mesh + live DM & L1 & $4^3$ diagnostic: byte-identical serial/MPI restarts at
     2, 4 and 96 ranks. Nonexpanding. \\
     MPI/Rayon moving MHD & L1 & 36 trials reproduce the serial reference; $4.09\times$ at
     $16^3$; weak efficiency $14.5$--$36.2\%$. \\
-    Coupled-box gas+DM & L1 & $8^3$ box: conservation to $\sim10^{-15}$, cross-layout
+    M4 gravitational waves & L2 & Growing waves of gas and particles; with splits, merges and own
+    clocks; errors $\le1.51\%$ at $32^3$. Gas density up to $1.4$ times the mean. \\
+    M4 orbital wave & L2 & Magnetorotational growth rate within $0.1\%$. Linear, no variation
+    along the orbit. \\
+    Rank-owned TreePM & L1 & Same final file on 1--8 nodes, up to $512^3$ particles. No accepted comparison with a
+    reference code. \\
+    Fixed-grid gas+DM control & L1 & $8^3$ box: conservation to $\sim10^{-15}$, cross-layout
     $\le1.82\times10^{-16}$; fixed grid, one clock. \\
-    $\Lambda$CDM $32^3$/$64^3$ pilots & L1 & Fixed comoving grid; conservation verified;
-    Eulerian, no cooling, no magnetic field. \\
+    $128^3$ dark matter box & L1 & Running, past $z=1$. Growth to $z=7$ within $1.5\%$ of linear theory; two solvers
+    agree to $0.054\%$. \\
+    2D gas+DM, moving mesh & L1 & Expanding, refining, $z=49\to0$. First order, no convergence study. \\
+    3D star-forming galaxy & L2 & One galaxy, 20\,000 gas cells, 1~Gyr: all registered limits passed. No
+    magnetic field; finer run and encounter in progress. \\
     \bottomrule
   \end{tabular}
   \\[2pt]

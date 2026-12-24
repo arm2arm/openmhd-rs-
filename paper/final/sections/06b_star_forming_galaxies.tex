@@ -1,0 +1,163 @@
+\section{Three-dimensional galaxies with star formation and feedback}
+\label{sec:sfgal}
+
+The encounters of \S\ref{sec:merger} have planar, isothermal gas and no stars. On 24 December
+2026 we added a second path to galaxies: gas in three dimensions that cools, forms stars and
+is heated by supernovae. \textbf{This path has no magnetic field.} It uses a separate, faster
+gas solver, because one step of the vector-potential solver takes minutes at $64^3$ cells.
+The two solvers share no gas code. All limits below were registered before the gas solver first
+ran. The code and the runs of this section are under review as pull request 396 and are not yet
+part of the main branch.
+
+\subsection{Gas, gravity and stars}
+
+\paragraph{Gas and gravity.}
+The gas is evolved with finite volumes on a moving Voronoi mesh, with linear reconstruction,
+the HLLC Riemann solver \citep{toro1994hllc} and the time integration of
+\citet{pakmor2016arepo}. Cells split and merge to keep their mass near a target. Gravity comes from an
+octree with quadrupole moments and one softening length for all matter, in half kicks
+around each gas step. All matter shares the same step.
+
+\paragraph{Cooling and star formation.}
+Hydrogen and helium cool in ionization equilibrium with the rates of \citet{katz1996}. Stars
+form with the two-phase model of \citet{springel2003}. Gas above a threshold density
+$\rho_{\rm th}$ consists of cold clouds with density $\rho_c$ inside hot gas. It forms stars at the rate
+\begin{equation}
+  \dot\rho_\star = (1-\beta)\,\frac{\rho_c}{t_\star},\qquad
+  t_\star = 2.1\,\mathrm{Gyr}\left(\frac{\rho}{\rho_{\rm th}}\right)^{-1/2},\qquad
+  A = 1000\left(\frac{\rho}{\rho_{\rm th}}\right)^{-4/5},
+  \label{eq:sfr}
+\end{equation}
+where $\beta=0.1$ is the mass fraction returned at once by supernovae and $A$ sets how much cloud
+mass they evaporate. Supernovae heat the hot gas with an equivalent temperature of $10^8$~K, clouds
+have 1\,000~K, and metals are returned with a yield of $0.02$. Star particles are drawn at
+random, so that their mean mass follows Eq.~(\ref{eq:sfr}).
+
+The threshold follows from the other parameters, but it depends on whether gas of $10^4$~K counts
+as neutral or ionized: we obtain $0.66$ or $0.13$ hydrogen nuclei per cm$^3$. We use the
+ionized value, which reproduces the $0.13\,\mathrm{cm}^{-3}$ of
+\citet{vogelsberger2013}.
+
+\paragraph{What is missing.}
+There are no galactic winds, no metal cooling, no ultraviolet background in these runs, no black holes and
+no magnetic field. Supernova energy acts only inside the star-forming gas.
+
+\subsection{Tests}
+
+Table~\ref{tab:sftests} lists the tests of the parts. In the one-cell model, mass, metals
+and energy are conserved to $10^{-10}$ in every step.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Tests of the galaxy code. Limits were registered before the first run. Early
+  versions failed two gas tests and the collapse; the solver was changed, the limits were not.}
+  \label{tab:sftests}
+  \begin{tabular}{@{}p{5.6cm}p{5.0cm}p{3.9cm}@{}}
+    \toprule
+    Test & Result & Limit \\
+    \midrule
+    One cell: seven cooling and star formation histories & largest error $7.2\times10^{-4}$, order $\ge0.996$ & $10^{-3}$, order $0.9$ \\
+    Uniform gas on a moving random mesh & error $6.0\times10^{-9}$ & $10^{-3}$ \\
+    Sound wave, $8^3$--$32^3$ & orders $2.24$, $2.11$ & $1.8$ (finest pair) \\
+    Rotating vortex, $16^2$--$64^2$ & orders $2.24$, $2.49$ & $1.5$ (finest pair) \\
+    Shock tube, 64 cells & density error $1.47\%$, order $0.79$; same when the gas moves & $3\%$, order $0.7$ \\
+    Point explosion, $32^3$ & shock radius $4.3\%$ too large & $5\%$ \\
+    Collapse of a cold sphere \citep{evrard1988}, $10^4$ and $8\times10^4$ cells & total energy changes by $1.21\%$ and $0.17\%$ & $2\%$ and $1\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{One isolated galaxy}
+
+The model galaxy has a dark halo with a \citet{hernquist1990} profile of $10^{12}\,M_\odot$ and scale radius 30~kpc,
+cut at 200~kpc, which leaves $7.6\times10^{11}\,M_\odot$. It has a bulge of
+$10^{10}\,M_\odot$, a stellar disc of $3.2\times10^{10}\,M_\odot$ and a gas disc of
+$8\times10^{9}\,M_\odot$, both with a scale length of 3~kpc. The standard run has 150\,000 halo, 25\,000
+bulge and 80\,000 disc particles, 20\,000 gas cells and a softening length of
+$0.15$~kpc. A second run has four times as many of each and a softening length of $0.09$~kpc.
+
+The standard galaxy completed 1~Gyr in 2\,616 steps, or $1.1$ hours on 48 cores, and passed all
+registered limits (Table~\ref{tab:isolated}, Figure~\ref{fig:sfgalaxy}). Its star formation rate falls from
+$6.1$ to $1.9\,M_\odot\,\mathrm{yr}^{-1}$ (averages over the first and last $0.1$~Gyr) as the gas is used up.
+At the time of writing the finer run has reached $0.36$~Gyr. Its star formation rate is
+5\% higher during the first $0.2$~Gyr and 11\% higher at $0.35$~Gyr
+(Figure~\ref{fig:sfr}, left). Two resolutions do not establish convergence.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{The isolated galaxy with 20\,000 gas cells after 1~Gyr. The three lower rows had no registered limit.}
+  \label{tab:isolated}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Quantity & Result & Limit \\
+    \midrule
+    Largest change of the half-mass radius of the old stars & $4.9\%$ & $20\%$ \\
+    Largest change of their half-mass height & $44\%$ & $50\%$ \\
+    Net momentum over the sum of absolute momenta & $3.8\times10^{-7}$ & $10^{-3}$ \\
+    \midrule
+    Gas turned into stars & $37\%$ ($3.4\times10^9\,M_\odot$) & -- \\
+    Energy change not explained by cooling and stars & $0.06\%$ & -- \\
+    Energy added by the temperature floor & $0.04\%$ & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v6_galaxy.png}
+  \caption{The isolated galaxy with 20\,000 gas cells after 1~Gyr: projected gas and stars, from above and from the
+  side. Blue points are stars younger than 20~Myr. Each panel is 30~kpc wide.}
+  \label{fig:sfgalaxy}
+\end{figure}
+
+The disc of old stars thickened by 44\%, close to the limit of 50\%. We have not yet separated the
+possible causes, such as heating by the comparatively few halo particles and the approximate initial equilibrium.
+
+\subsection{A wrong star formation rate, and how it was found}
+
+The first version gave a very different galaxy: its star formation fell to
+$0.7\,M_\odot\,\mathrm{yr}^{-1}$ within $0.3$~Gyr, and only $13\%$ of the gas turned into stars in 1~Gyr instead of $37\%$. It nevertheless passed every
+registered limit. This was an error of the code. Flows
+between cells had left traces of cold clouds in dense gas of $10^4$~K. Such gas is
+too cold to condense, and it has too few clouds for supernovae to heat it, so it stayed inactive. It held
+$1$--$8\%$ of its mass in clouds, where the equilibrium of the model is $84$--$91\%$. We now mix the
+few clouds of such stalled gas into the rest, after which it enters the two-phase state again. This step
+is ours and not part of the published model. It conserves mass and energy.
+
+The same run had an unexplained energy rise of $4.8\%$ in 1~Gyr. Gravity did work on mass
+that moved between cells, and a safety limit discarded most of that work. The gas
+now carries the unpaid work along until it can receive it. The gas tests of Table~\ref{tab:sftests} had
+passed with both errors present. The comparison with the known equilibrium found the first, and the
+energy account of the whole galaxy the second.
+
+\subsection{Two galaxies: a running encounter}
+
+In the encounter, two copies of the standard galaxy approach on a parabolic orbit with a nominal closest distance of
+8~kpc. They start 120~kpc apart, and the second disc is tilted. The run is planned to
+$2.5$~Gyr and has reached $0.47$~Gyr. Figure~\ref{fig:sfmerger}
+shows the first passage, which draws out tidal tails and a bridge of gas.
+
+Until $0.2$~Gyr the pair forms stars at twice the rate of the isolated galaxy, to about 1\%
+(Figure~\ref{fig:sfr}, right). During the passage the rate rises above
+this control, by 22\% at $0.3$~Gyr, 9\% at $0.42$~Gyr and 27\% at $0.47$~Gyr. The galaxies have not merged yet. These
+numbers are preliminary, have one resolution and no registered limit.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v6_merger.png}
+  \caption{The running encounter of two galaxies: gas (top) and stars (bottom), projected onto the
+  orbital plane. Blue points are stars younger than 20~Myr. Each panel is 150~kpc wide.
+  Preliminary; each galaxy has 20\,000 gas cells.}
+  \label{fig:sfmerger}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v6_star_formation.pdf}
+  \caption{Star formation rates. Left: the isolated galaxy with two resolutions. Right: the
+  encounter against twice the rate of the same galaxy alone. The finer galaxy and the
+  encounter were still running on 24 December 2026.}
+  \label{fig:sfr}
+\end{figure}
