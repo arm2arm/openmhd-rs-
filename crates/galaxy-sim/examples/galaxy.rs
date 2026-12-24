@@ -1,0 +1,229 @@
+//! One disk galaxy alone, or two that merge, with star formation and feedback.
+//!
+//! `galaxy {alone|merger} LEVEL END_GYR HOURS FOLDER`
+//!
+//! `LEVEL` 1 has 20,000 gas cells per galaxy. Each level has four times more of
+//! everything. The run goes on from `FOLDER/restart.bin` if that exists, and
+//! stops after `HOURS`. `FOLDER/history.tsv` gets a row every 5 million years,
+//! and `FOLDER/snap-NNNN.bin` holds the state every 10 million years as 4-byte
+//! numbers for pictures.
+
+use galaxy_sim::{
+    models::{Counts, Galaxy, Matter, assemble, parabola},
+    system::{GIGAYEARS, Kind, Settings, Stars, System},
+    vector::{norm, sub},
+};
+use std::{
+    error::Error,
+    f64::consts::PI,
+    fs::{File, OpenOptions},
+    io::{BufWriter, Write},
+    path::Path,
+    time::Instant,
+};
+
+const WIDTH: f64 = 500.0;
+const ROW: f64 = 0.005 / GIGAYEARS;
+const SEED: [u8; 32] = *b"openmhd-rs galaxy 24 December 26";
+
+fn start(merger: bool, level: u32) -> Result<System, Box<dyn Error>> {
+    let galaxy = Galaxy::default();
+    let more = 4_usize.pow(level - 1);
+    let counts = Counts {
+        halo: 150_000 * more,
+        bulge: 25_000 * more,
+        disk: 80_000 * more,
+        gas: 20_000 * more,
+    };
+    let cell_mass = galaxy.gas_mass / counts.gas as f64;
+    let galaxies: Vec<Matter> = if merger {
+        let mass = 100.0 * (200.0_f64 / 230.0).powi(2) + 5.0;
+        let [a, b] = parabola([mass; 2], 120.0, 8.0);
+        vec![
+            galaxy.sample(counts, 1).placed(0.0, 0.0, a.0, a.1),
+            galaxy
+                .sample(counts, 2)
+                .placed(PI / 3.0, PI / 6.0, b.0, b.1),
+        ]
+    } else {
+        vec![galaxy.sample(counts, 1)]
+    };
+    // Hot gas of a million kelvin and 3e-7 hydrogen nuclei per cm^3.
+    let (mut gas, bodies) = assemble(galaxies, WIDTH, 1e-9, 2.1e4)?;
+    let stars = Stars::new(SEED, cell_mass)?;
+    gas.floor = stars.floor();
+    let settings = Settings {
+        gravity: galaxy_sim::system::GRAVITY,
+        softening: 0.15 / f64::from(more as u32).cbrt(),
+        opening: 0.5,
+        lanes: 96,
+        courant: 0.3,
+        gas_steps: 4,
+        fall: 0.025,
+        longest_step: 0.002,
+        cell_mass,
+        largest_volume: 2e4,
+    };
+    Ok(System::new(settings, Some(stars), gas, bodies)?)
+}
+
+/// Half-mass radius in the plane and half-mass height of the old disk stars
+/// around the centre of the bulge.
+fn sizes(system: &System) -> (f64, f64) {
+    let (mut center, mut count) = ([0.0; 3], 0.0);
+    for body in system.bodies.iter().filter(|b| b.kind == Kind::Bulge) {
+        (0..3).for_each(|k| center[k] += body.position[k]);
+        count += 1.0;
+    }
+    let (mut flat, mut high): (Vec<f64>, Vec<f64>) = system
+        .bodies
+        .iter()
+        .filter(|b| b.kind == Kind::Disk)
+        .map(|body| {
+            let x = sub(body.position, center.map(|c| c / count));
+            (x[0].hypot(x[1]), x[2].abs())
+        })
+        .unzip();
+    let middle = |x: &mut Vec<f64>| {
+        x.sort_by(f64::total_cmp);
+        x[x.len() / 2]
+    };
+    (middle(&mut flat), middle(&mut high))
+}
+
+fn picture(system: &System, path: &Path) -> std::io::Result<()> {
+    let mut out = BufWriter::new(File::create(path)?);
+    let gas = &system.gas;
+    for count in [gas.len(), system.bodies.len()] {
+        out.write_all(&(count as u64).to_le_bytes())?;
+    }
+    out.write_all(&(system.time * GIGAYEARS).to_le_bytes())?;
+    let mut put = |values: &[f64]| {
+        values
+            .iter()
+            .try_for_each(|value| out.write_all(&(*value as f32).to_le_bytes()))
+    };
+    for i in 0..gas.len() {
+        let (q, x) = (gas.primitive(i), gas.center(i));
+        let u = 1.5 * q.pressure / q.density;
+        put(&[
+            x[0],
+            x[1],
+            x[2],
+            gas.cells[i].mass,
+            q.density,
+            u,
+            q.tracers[0],
+        ])?;
+    }
+    for body in &system.bodies {
+        let x = body.position;
+        let born = body.born * GIGAYEARS;
+        put(&[x[0], x[1], x[2], body.mass, body.kind as u8 as f64, born])?;
+    }
+    out.flush()
+}
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let [kind, level, end, hours, folder] = &args[..] else {
+        return Err("usage: galaxy {alone|merger} LEVEL END_GYR HOURS FOLDER".into());
+    };
+    let merger = match kind.as_str() {
+        "alone" => false,
+        "merger" => true,
+        _ => return Err("the kind is alone or merger".into()),
+    };
+    let level: u32 = level.parse()?;
+    if !(1..=4).contains(&level) {
+        return Err("the level is 1 to 4".into());
+    }
+    let (end, hours): (f64, f64) = (end.parse()?, hours.parse()?);
+    let clock = Instant::now();
+    let folder = Path::new(folder);
+    std::fs::create_dir_all(folder)?;
+    let (saved, history) = (folder.join("restart.bin"), folder.join("history.tsv"));
+    let mut system = if saved.exists() {
+        let cell_mass = Galaxy::default().gas_mass / (20_000 * 4_usize.pow(level - 1)) as f64;
+        System::from_bytes(&std::fs::read(&saved)?, Some(Stars::new(SEED, cell_mass)?))?
+    } else {
+        start(merger, level)?
+    };
+    let fresh = !history.exists();
+    let mut rows = OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&history)?;
+    if fresh {
+        writeln!(
+            rows,
+            "gyr\tsteps\tcells\tyoung\tsfr\tsfr_drawn\tgas\tyoung_mass\tmetals\tenergy\tbudget\tdrift\t\
+             radius\theight\tdensest\tmixed\trefused\tsplit\tmerged\trepeated\tadded\towed\tseconds"
+        )?;
+    }
+    let mut row = (system.time / ROW).round() as u64;
+    let resumed = row;
+    let last = (end / GIGAYEARS / ROW).round() as u64;
+    let mut before = system.ledger;
+    let mut fresh = fresh;
+    while row <= last {
+        let goal = row as f64 * ROW;
+        while system.time < goal {
+            system.step(goal)?;
+        }
+        if row > resumed || fresh {
+            let (t, l) = (system.totals(), system.ledger);
+            // Solar masses per year.
+            let rate = 1e10 / (ROW * GIGAYEARS * 1e9);
+            let (radius, height) = sizes(&system);
+            let densest = (0..system.gas.len())
+                .map(|i| system.gas.cells[i].mass / system.gas.mesh.shapes[i].volume)
+                .fold(0.0, f64::max);
+            let young = system.bodies.iter().filter(|b| b.kind == Kind::Young);
+            let (count, mass) = young.fold((0, 0.0), |(n, m), b| (n + 1, m + b.mass));
+            writeln!(
+                rows,
+                "{:.4}\t{}\t{}\t{count}\t{:.4}\t{:.4}\t{:.8}\t{mass:.8}\t{:.8}\t{:.6e}\t{:.6e}\t{:.3e}\t\
+                 {radius:.4}\t{height:.4}\t{densest:.4e}\t{}\t{}\t{}\t{}\t{}\t{:.3e}\t{:.3e}\t{:.1}",
+                system.time * GIGAYEARS,
+                system.steps,
+                system.gas.len(),
+                (l.expected - before.expected) * rate,
+                (l.drawn - before.drawn) * rate,
+                t.gas,
+                t.metals - l.metals,
+                t.energy(),
+                t.energy() - l.exchanged - system.gas.added,
+                norm(t.momentum) / t.momenta,
+                l.mixed,
+                l.refused,
+                l.split,
+                l.merged,
+                l.repeated,
+                system.gas.added,
+                t.owed,
+                clock.elapsed().as_secs_f64(),
+            )?;
+            before = l;
+            if row % 2 == 0 {
+                picture(&system, &folder.join(format!("snap-{:04}.bin", row / 2)))?;
+            }
+        }
+        fresh = false;
+        let stop = clock.elapsed().as_secs_f64() > 3600.0 * hours;
+        if row % 10 == 0 || stop || row == last {
+            system.save(&saved)?;
+        }
+        if stop {
+            println!("STOPPED {:.4} Gyr", system.time * GIGAYEARS);
+            return Ok(());
+        }
+        row += 1;
+    }
+    println!(
+        "COMPLETE {:.4} Gyr in {} steps",
+        system.time * GIGAYEARS,
+        system.steps
+    );
+    Ok(())
+}

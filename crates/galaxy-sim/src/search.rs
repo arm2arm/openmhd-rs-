@@ -1,0 +1,103 @@
+//! A balanced tree over sites, to find them from near to far.
+
+use crate::vector::{Vec3, sub};
+
+const LEAF: usize = 8;
+
+struct Node {
+    low: Vec3,
+    high: Vec3,
+    range: (u32, u32),
+    /// Index of the first child. Zero marks a leaf.
+    children: u32,
+}
+
+/// A static tree over points.
+pub struct Search {
+    nodes: Vec<Node>,
+    order: Vec<u32>,
+    points: Vec<Vec3>,
+}
+
+impl Search {
+    /// Builds the tree. The result depends only on the points and their order.
+    pub fn new(points: &[Vec3]) -> Self {
+        let mut order: Vec<u32> = (0..points.len() as u32).collect();
+        let mut nodes = Vec::with_capacity(points.len() / 2 + 2);
+        nodes.push(bounds(points, &order, 0));
+        let mut next = 0;
+        while next < nodes.len() {
+            let (first, last) = (nodes[next].range.0 as usize, nodes[next].range.1 as usize);
+            if last - first > LEAF {
+                let width = sub(nodes[next].high, nodes[next].low);
+                let axis = (0..3).fold(0, |best, k| if width[k] > width[best] { k } else { best });
+                let middle = (last - first) / 2;
+                order[first..last].select_nth_unstable_by(middle, |a, b| {
+                    let (x, y) = (points[*a as usize][axis], points[*b as usize][axis]);
+                    x.total_cmp(&y).then(a.cmp(b))
+                });
+                nodes[next].children = nodes.len() as u32;
+                let split = first + middle;
+                let left = bounds(points, &order[first..split], first);
+                let right = bounds(points, &order[split..last], split);
+                nodes.push(left);
+                nodes.push(right);
+            }
+            next += 1;
+        }
+        let points = order.iter().map(|&i| points[i as usize]).collect();
+        Self {
+            nodes,
+            order,
+            points,
+        }
+    }
+
+    /// Bounds of a node. The root is node 0.
+    pub fn bounds(&self, node: u32) -> (Vec3, Vec3) {
+        let node = &self.nodes[node as usize];
+        (node.low, node.high)
+    }
+
+    /// The two parts of a node, or its points.
+    pub fn parts(&self, node: u32) -> Parts<'_> {
+        let node = &self.nodes[node as usize];
+        if node.children != 0 {
+            return Parts::Nodes([node.children, node.children + 1]);
+        }
+        let range = node.range.0 as usize..node.range.1 as usize;
+        Parts::Points(&self.order[range.clone()], &self.points[range])
+    }
+}
+
+/// See [`Search::parts`].
+pub enum Parts<'a> {
+    Nodes([u32; 2]),
+    /// Indices and positions.
+    Points(&'a [u32], &'a [Vec3]),
+}
+
+/// Squared distance of a point from a box.
+pub fn apart(x: Vec3, low: Vec3, high: Vec3) -> f64 {
+    let mut sum = 0.0;
+    for ((x, low), high) in x.iter().zip(low).zip(high) {
+        sum += (low - x).max(x - high).max(0.0).powi(2);
+    }
+    sum
+}
+
+fn bounds(points: &[Vec3], members: &[u32], first: usize) -> Node {
+    let (mut low, mut high) = ([f64::INFINITY; 3], [f64::NEG_INFINITY; 3]);
+    for &member in members {
+        for k in 0..3 {
+            low[k] = low[k].min(points[member as usize][k]);
+            high[k] = high[k].max(points[member as usize][k]);
+        }
+    }
+    Node {
+        low,
+        high,
+        range: (first as u32, (first + members.len()) as u32),
+        children: 0,
+    }
+}

@@ -39,6 +39,8 @@ pub struct Parameters {
     pub supernova_temperature: f64,
     /// Mass of new metals per mass locked into stars.
     pub metal_yield: f64,
+    /// Largest metal fraction accepted. The cooling law has no metals.
+    pub largest_metal_fraction: f64,
     /// Ionization of the gas at the threshold.
     pub threshold_gas: ThresholdGas,
 }
@@ -52,12 +54,14 @@ impl Default for Parameters {
             cloud_temperature: 1000.0,
             supernova_temperature: 1.0e8,
             metal_yield: 0.02,
+            largest_metal_fraction: crate::metals::LARGEST_METAL_FRACTION,
             threshold_gas: ThresholdGas::Neutral,
         }
     }
 }
 
-fn neutral_energy(temperature: f64) -> f64 {
+/// Specific thermal energy of neutral gas, J/kg.
+pub fn neutral_energy(temperature: f64) -> f64 {
     BOLTZMANN * temperature * (HYDROGEN + HELIUM / 4.0) / ((GAMMA - 1.0) * PROTON)
 }
 

@@ -26,6 +26,8 @@ Require coupled convergence before scaling up. Collect M5 evidence with
 each change. Defer new application work in C1–C3 and M6. On 24 December the
 owner asked for one exception: cooling, star formation and feedback in single
 gas cells now develop in parallel, under [C3](#c3--galaxy-formation-in-large-scale-structure).
+The same day the owner extended it to a 3D galaxy merger with star formation and
+feedback.
 
 The [development order](DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
@@ -1039,5 +1041,5 @@ zero-field subset of steps 1 and 2. Register each extension before running.
 ### C3 — Galaxy formation in large-scale structure
 
 - [ ] Combine the validated C2 solver with the cooling, multiphase interstellar medium, star formation and feedback model after its one-zone and isolated-galaxy tests pass. [Galaxy physics stages G3 and G4](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
-  - The one-cell part exists since 24 December: primordial cooling, the two-phase gas of Springel & Hernquist (2003), star formation, supernova heating and metals. It passes its [registered checks](../benchmarks/g3/one-zone/README.md). The gas solver, gravity and star particles don't use it yet.
+  - The one-cell part exists since 24 December: primordial cooling, the two-phase gas of Springel & Hernquist (2003), star formation, supernova heating and metals. It passes its [registered checks](../benchmarks/g3/one-zone/README.md). A separate gas solver without a magnetic field now uses it in three-dimensional galaxies with gravity and star particles. One galaxy [keeps its disk for 1 Gyr](../benchmarks/galaxy/merger-3d/README.md) at two resolutions, and a merger is running. The cosmological solver doesn't use it yet.
 - [ ] Demonstrate galaxy formation in a periodic volume with haloes resolved well enough to host the modelled galaxies. Measure cosmic star-formation-rate density, stellar mass versus halo mass, and baryon accounting across resolution. A subsequent zoom-in should reproduce its target halo in the parent dark-matter volume and quantify contamination by coarse particles.

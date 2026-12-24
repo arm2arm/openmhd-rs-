@@ -193,6 +193,21 @@ impl<C: CoolingModel> Interstellar<'_, C> {
         )
     }
 
+    /// Whether dense gas with clouds should enter the two-phase state again.
+    ///
+    /// Flows between cells can leave a few clouds in gas of 10^4 K. Such gas is
+    /// too cold to condense and has too few clouds for supernovae to heat it,
+    /// so it would stay there. The same gas without clouds would enter the
+    /// two-phase state at once. True only if it can.
+    pub fn stalled(&self, cell: &Cell) -> Result<bool, IsmError> {
+        if cell.cold == 0.0 || cell.density() <= self.closure.threshold() {
+            return Ok(false);
+        }
+        let hot = cell.hot_energy(self.cloud());
+        let exchange = self.cooling.exchange(cell.hot() / cell.volume, hot)?;
+        Ok(exchange.temperature < CONDENSATION_TEMPERATURE && self.entry(cell)?.is_some())
+    }
+
     /// The equilibrium that ordinary gas enters, if it is cold enough.
     fn entry(&self, cell: &Cell) -> Result<Option<Equilibrium>, IsmError> {
         let energy = cell.thermal / cell.gas;
@@ -360,7 +375,13 @@ impl<C: CoolingModel> Interstellar<'_, C> {
         let locked = (1.0 - p.returned_fraction) * t.formed;
         let gas = cell.gas - locked;
         let metals = if t.formed > 0.0 {
-            gas * enrich(cell.metals / cell.gas, locked / cell.gas, p.metal_yield)?.gas
+            gas * enrich(
+                cell.metals / cell.gas,
+                locked / cell.gas,
+                p.metal_yield,
+                p.largest_metal_fraction,
+            )?
+            .gas
         } else {
             cell.metals
         };
@@ -480,7 +501,13 @@ impl<C: CoolingModel> Interstellar<'_, C> {
             if transfers.formed > 0.0 {
                 let locked = (1.0 - p.returned_fraction) * transfers.formed;
                 let old = result.cell.metals / result.cell.gas;
-                let stars = enrich(old, locked / result.cell.gas, p.metal_yield)?.stars;
+                let stars = enrich(
+                    old,
+                    locked / result.cell.gas,
+                    p.metal_yield,
+                    p.largest_metal_fraction,
+                )?
+                .stars;
                 result.stars.push(StarPacket {
                     interval: [start + time, start + end],
                     mass: locked,
