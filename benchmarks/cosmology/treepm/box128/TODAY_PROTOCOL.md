@@ -35,3 +35,11 @@ bins one fundamental mode wide. No shot noise is subtracted.
 The time per step, the halo mass function and pictures are reported without a
 limit. A pass would not show agreement with GADGET-4 or convergence with
 resolution, softening or box size.
+
+## Amendment, 24 December 2026: momentum
+
+Written while the run was at z > 50, before any snapshot had been measured. The
+initial particles already have a summed momentum of 2.6e-11 of the sum of the
+sizes, so the momentum limit as written fails for the input file. No solver can
+repair that. The limit of 1e-12 now applies to the **change** of the summed
+momentum since the start. The original quantity is still reported.
