@@ -3529,3 +3529,7 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **14:25:00 · Claude Code (user, in this session, approximate UTC)**
 
 > can u retry or fix this: One connection to the cluster timed out,
+
+**14:35:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what SFR model is impkenented? show it paper ref, pr and mr all local devs once tested
