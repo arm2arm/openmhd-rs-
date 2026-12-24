@@ -1,8 +1,7 @@
 # Gas and dark matter in an expanding box: results
 
 The limits are in [PROTOCOL.md](PROTOCOL.md) and were written before the first run.
-State of 24 December 2026: stage 1 and the 32³ box of stage 2 have passed. The 64³ box is running.
-Stage 2 is not complete, so the 128³ box has not started.
+State of 24 December 2026: stages 1 and 2 have passed. The 128³ box of stage 3 is running.
 
 ## Stage 1: known solutions
 
@@ -23,24 +22,33 @@ a small difference between two large energies. Each cell now also carries its en
 cannot be trusted. The energy set aside in this way stays in the energy equation. A second version, which relied
 more on the energy, failed again (13%). The third protects all gas below 10 000 K and passed. The limit did not change.
 
-## Stage 2: 32³ box
+## Stage 2: 32³ and 64³ boxes
 
-50 Mpc/h, 32³ gas cells and 32³ dark matter particles, z = 63 to 0 in 1 031 steps, none repeated. Softening 62.5 kpc/h.
-Program at `0bbb6618`, Rust 1.85.1. Numbers: [box32.json](results/box32.json), [history](results/box32-history.tsv).
+50 Mpc/h, z = 63 to 0, with as many gas cells as dark matter particles. Softening 62.5 and 31.25 kpc/h.
+Program at `0bbb6618`, Rust 1.85.1, one node with 48 cores. Numbers: [box32.json](results/box32.json), [box64.json](results/box64.json).
+Histories: [32³](results/box32-history.tsv), [64³](results/box64-history.tsv).
 
-| Required at z = 0 | Result | Limit |
+| Required at z = 0 | 32³ | 64³ | Limit |
+|---|---|---|---|
+| Energy equation, open part over kinetic energy | 0.11% | 0.04% | 2% |
+| Total momentum over the sum of its sizes | 4.8e-14 | 4.6e-14 | 1e-6 |
+| Change of the gas mass | 0 | 1.8e-12 | 1e-10 |
+| Power of all matter against the run with dark matter alone | 1.0% | 1.0% | 2% |
+| Power of gas against dark matter, k < 0.4 h/Mpc | 2.6% | 1.3% | 5% |
+
+| Reported without a limit | 32³ | 64³ |
 |---|---|---|
-| Energy equation, open part over kinetic energy | 0.11% | 2% |
-| Total momentum over the sum of its sizes | 4.8e-14 | 1e-6 |
-| Change of the gas mass | 0 | 1e-10 |
-| Power of all matter against the run with dark matter alone | 1.0% | 2% |
-| Power of gas against dark matter, k < 0.4 h/Mpc | 2.6% | 5% |
+| Steps, none repeated | 1 031 | 1 909 |
+| Mean temperature by mass, million K | 1.74 | 2.43 |
+| Temperature of the median cell, million K | 0.12 | 0.25 |
+| Gas mass above 100 000 K | 56% | 61% |
+| Largest halo, M200 in Msun/h | 1.19e14 | 1.37e14 |
+| The same with dark matter alone | 1.13e14 | 1.33e14 |
+| Its temperature, million K | 14.5 | 16.3 |
+| Its gas over the cosmic share | 94% | 89% |
+| Cell masses over the mean | 0.03 to 20 | 0.03 to 32 |
 
-Reported without a limit:
+**The temperatures have not converged.** The mean by mass rises by 40% from 32³ to 64³, and the largest halo gains 15% in mass.
 
-- Mean temperature by mass 1.7 million K, median cell 0.12 million K. 56% of the gas mass is above 100 000 K.
-- Largest halo: M200 = 1.19e14 Msun/h (1.13e14 with dark matter alone), r200 = 0.80 Mpc/h, 14.5 million K, 94% of the cosmic share of gas.
-- Cell masses reach from 0.03 to 20 times the mean, because cells do not split or merge yet.
-
-There is no cooling, star formation or ultraviolet background, so the temperature of thin, cool gas means little. One resolution
-says nothing about convergence.
+Cells do not split or merge yet, so their masses spread widely. There is no cooling, star formation or ultraviolet
+background, so the temperature of thin, cool gas means little.

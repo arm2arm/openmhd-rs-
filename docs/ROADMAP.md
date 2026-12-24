@@ -1038,6 +1038,10 @@ zero-field subset of steps 1 and 2. Register each extension before running.
 - [ ] Build on C1 and the validated moving 3D MHD operators. Review the scale-factor conventions for gas, magnetic field and vector potential in Appendix A, and couple gas and dark matter to the same periodic gravity solver. [Equation map](PAPER_IMPLEMENTATION_SPEC.md)
 - [ ] Verify homogeneous adiabatic expansion and magnetic flux freezing, then compare a non-radiative gas and dark-matter box with AREPO from matched initial conditions. Measure convergence, baryon mass conservation and independent magnetic-divergence diagnostics. [AREPO cosmological examples](https://arepo-code.org/wp-content/userguide/simtypes.html#cosmological-simulations)
 
+- [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
+  gas solver that has no magnetic field. The 32³ and 64³ boxes of 50 Mpc/h passed all five
+  registered limits at z = 0. Their gas temperatures have not converged. A 128³ box is running.
+
 ### C3 — Galaxy formation in large-scale structure
 
 - [ ] Combine the validated C2 solver with the cooling, multiphase interstellar medium, star formation and feedback model after its one-zone and isolated-galaxy tests pass. [Galaxy physics stages G3 and G4](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
