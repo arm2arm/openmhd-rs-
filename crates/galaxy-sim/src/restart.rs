@@ -11,7 +11,7 @@ use std::{
     path::Path,
 };
 
-const MAGIC: u64 = u64::from_le_bytes(*b"galaxy04");
+const MAGIC: u64 = u64::from_le_bytes(*b"galaxy05");
 
 fn invalid(message: &str) -> Error {
     Error::new(ErrorKind::InvalidData, message)

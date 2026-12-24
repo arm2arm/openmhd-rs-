@@ -2,7 +2,7 @@
 //! `benchmarks/galaxy/merger-3d/PROTOCOL.md`.
 
 use galaxy_sim::{
-    gas::{Gas, Motion, Primitive},
+    gas::{Gas, Motion, Primitive, TRACERS},
     system::{Body, Kind, Settings, Stars, System},
     vector::{Vec3, norm, scale, shift, sub},
     voronoi::Domain,
@@ -48,7 +48,7 @@ fn evrard(inside: f64) -> System {
             density,
             velocity: [0.0; 3],
             pressure: (GAMMA - 1.0) * density * 0.05,
-            tracers: [0.0; 3],
+            tracers: [0.0; TRACERS],
         }
     };
     let gas = Gas::new(Domain::cube(10.0, false), GAMMA, Motion::Flow, sites, state).unwrap();

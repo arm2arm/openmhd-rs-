@@ -7,7 +7,7 @@
 //! the new gravity. All matter takes the same step.
 
 use crate::{
-    gas::{Conserved, Gas, GasError, OWED, least},
+    gas::{Conserved, ENTROPY, Gas, GasError, OWED, least},
     vector::{Vec3, add, dot, norm, scale, shift, sub},
 };
 use cosmology::{ComovingParticle, isolated_share_with_lanes};
@@ -454,7 +454,12 @@ impl System {
                 mass,
                 momentum: scale(mass, velocity),
                 energy: 0.5 * mass * dot(velocity, velocity) + new.thermal / ENERGY,
-                tracers: [new.metals / MASS, new.cold / MASS, q.tracers[OWED]],
+                tracers: [
+                    new.metals / MASS,
+                    new.cold / MASS,
+                    q.tracers[OWED],
+                    q.tracers[ENTROPY],
+                ],
             };
         }
     }
@@ -753,7 +758,7 @@ mod tests {
             mass: 2.0,
             momentum: [6.0, 0.0, 0.0],
             energy: 13.0,
-            tracers: [0.0, 1.0, owed],
+            tracers: [0.0, 1.0, owed, 0.0],
         };
         let after = |floor: [f64; 2], owed: f64| {
             let mut cell = cell(owed);

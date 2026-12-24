@@ -5,6 +5,7 @@
 //! 1134). It has no magnetic field. Gravity uses the isolated tree of the
 //! `cosmology` crate and star formation the `galaxy-ism` crate.
 
+pub mod cosmic;
 pub mod gas;
 pub mod models;
 pub mod restart;
