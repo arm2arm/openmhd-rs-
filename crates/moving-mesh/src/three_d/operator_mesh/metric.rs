@@ -41,6 +41,11 @@ impl MetricRadius3 {
 /// periodic displacement and the owner volume, independently of face links.
 pub struct MetricSupport3<'a> {
     mesh: &'a OperatorMesh3,
+    index: MetricIndex3,
+}
+
+/// The support without its mesh, for an owner of both.
+pub struct MetricIndex3 {
     radius: MetricRadius3,
     points: Vec<[D; 3]>,
     addresses: Vec<[i64; 3]>,
@@ -93,6 +98,22 @@ impl<'a> MetricSupport3<'a> {
     }
 
     pub fn with_radius(mesh: &'a OperatorMesh3, radius: MetricRadius3) -> Result<Self> {
+        let index = MetricIndex3::new(mesh, radius)?;
+        Ok(Self { mesh, index })
+    }
+
+    pub fn fit(&self, owner: usize) -> Result<MeshFit3> {
+        self.index.fit(self.mesh, owner)
+    }
+
+    /// Same exact periodic image support with all degree-three fit terms.
+    pub fn fit_cubic(&self, owner: usize) -> Result<MeshFit3> {
+        self.index.fit_order(self.mesh, owner, FitOrder3::Cubic)
+    }
+}
+
+impl MetricIndex3 {
+    pub fn new(mesh: &OperatorMesh3, radius: MetricRadius3) -> Result<Self> {
         if mesh.domain.boundary != Boundary3::Periodic {
             return Err(FitError3::UnsupportedBoundary);
         }
@@ -127,7 +148,6 @@ impl<'a> MetricSupport3<'a> {
             addresses.push(address);
         }
         Ok(Self {
-            mesh,
             radius,
             points,
             addresses,
@@ -138,21 +158,13 @@ impl<'a> MetricSupport3<'a> {
         })
     }
 
-    pub fn fit(&self, owner: usize) -> Result<MeshFit3> {
-        self.fit_order(owner, FitOrder3::Quadratic)
+    /// The quadratic fit of a cell of the mesh this index was made from.
+    pub fn fit(&self, mesh: &OperatorMesh3, owner: usize) -> Result<MeshFit3> {
+        self.fit_order(mesh, owner, FitOrder3::Quadratic)
     }
 
-    /// Same exact periodic image support with all degree-three fit terms.
-    pub fn fit_cubic(&self, owner: usize) -> Result<MeshFit3> {
-        self.fit_order(owner, FitOrder3::Cubic)
-    }
-
-    fn fit_order(&self, owner: usize, order: FitOrder3) -> Result<MeshFit3> {
-        let center = self
-            .mesh
-            .cells
-            .get(owner)
-            .ok_or(FitError3::MissingNeighbour)?;
+    fn fit_order(&self, mesh: &OperatorMesh3, owner: usize, order: FitOrder3) -> Result<MeshFit3> {
+        let center = mesh.cells.get(owner).ok_or(FitError3::MissingNeighbour)?;
         let volume = center.volume;
         if !volume.is_normal() || volume < 0. {
             return Err(FitError3::InvalidVolume);
@@ -196,7 +208,7 @@ impl<'a> MetricSupport3<'a> {
                         continue;
                     };
                     for &peer in bucket {
-                        let c = self.mesh.cell_at(peer);
+                        let c = mesh.cell_at(peer);
                         let image_axis = |k: usize| {
                             position[k]
                                 .div_euclid(self.size)

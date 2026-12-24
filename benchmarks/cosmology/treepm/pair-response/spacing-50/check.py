@@ -1,6 +1,7 @@
 import csv, json, math
+from pathlib import Path
 def rows(i):
-    with open("phase%d.csv" % i) as f:
+    with open(Path(__file__).with_name("phase%d.csv" % i)) as f:
         return [{k:float(v) for k,v in row.items()} for row in csv.DictReader(f)]
 radii=[0.04,0.056,0.112,0.25,0.5,1.0,1.5,2.0,4.]
 seen=set()

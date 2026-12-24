@@ -45,7 +45,7 @@ pub(super) fn check_streamed_closure(
 }
 
 mod metric;
-pub use metric::{MetricRadius3, MetricSupport3};
+pub use metric::{MetricIndex3, MetricRadius3, MetricSupport3};
 
 #[derive(Debug, Clone, Copy)]
 pub struct OperatorCell3 {

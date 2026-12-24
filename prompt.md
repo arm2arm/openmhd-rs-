@@ -1393,6 +1393,10 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > from this laptop you can access kubernetes  [private access instructions redacted]
 
+**14:15:06 · Orca**
+
+> from this laptop you can access kubernetes  over: [private login route redacted]
+
 **14:34:10 · Orca**
 
 > can u do this: I recommend reducing the scheduler delay to 1–2 seconds
@@ -1406,6 +1410,10 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > can u add dns properly  to our [internal network] so no problems later?
 
+**14:41:32 · Orca**
+
+> can u add dns properly  to our aip internal so no problems later?
+
 **14:55:35 · Orca**
 
 > what is the status?
@@ -1417,6 +1425,10 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **15:18:20 · Orca**
 
 > check why this workflow doesn't work: [private REANA workflow URL redacted; workflow UUID run-ref-048]
+
+**15:18:20 · Orca**
+
+> check why this workflow doesn't work: [private REANA workflow URL redacted]
 
 **15:29:08 · Orca**
 
@@ -1478,9 +1490,17 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > what is status  of this: [private REANA workflow URL redacted; workflow UUID run-ref-049]
 
+**22:27:37 · Orca**
+
+> what is status  of this: [private REANA workflow URL redacted]
+
 **22:31:14 · Orca**
 
 > check this: [private REANA workflow URL redacted; workflow UUID run-ref-050]
+
+**22:31:14 · Orca**
+
+> check this: [private REANA workflow URL redacted]
 
 **23:00:41 · Orca**
 
@@ -1584,6 +1604,10 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > can u try accessing [internal Newton login] [private access instructions redacted]
 
+**12:08:06 · Orca**
+
+> can u try accessing [internal Newton login] over: [private login route redacted]
+
 **12:17:44 · Orca (recorded after approval)**
 
 > good rewrite our workflows to move analysis and ci benchmarks to [internal Newton login], do not execute anything,  just show plan, after review we say go, you continue our goal
@@ -1639,6 +1663,10 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **18:46:01 · Orca**
 
 > if [shared storage] not stable,  use [scratch directory]
+
+**18:46:01 · Orca**
+
+> if /lustre not stable,  use [internal storage folder redacted]
 
 **18:52:17 · Orca**
 
@@ -2310,6 +2338,10 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:23:39 · Codex (user request, time recorded when filed)**
 
 > can u generate 2xdisk galaxy merger,  mimics andromeda and Milky Way merger, use known profiles for dark matter,  gas and stable stelkar disk , total number of particles  25K in each gakaxy. make metger simulation  using  parallel multiple cores as much as possible. run tgem on newton  [compute cluster].
+
+**23:23:39 · Codex (user request, time recorded when filed)**
+
+> can u generate 2xdisk galaxy merger,  mimics andromeda and Milky Way merger, use known profiles for dark matter,  gas and stable stelkar disk , total number of particles  25K in each gakaxy. make metger simulation  using  parallel multiple cores as much as possible. run tgem on newton  nnewl2 cluster.
 
 **23:31:33 · Codex (owner solver clarification, recorded when filed)**
 
@@ -3338,6 +3370,10 @@ This answered the request to approve the 64³ C02 wave runs, about four nodes fo
 
 > check if the cluster is back and show the gauge results
 
+**11:42:15 · Codex (owner message, approximate UTC)**
+
+> is simulation done?
+
 **13:02:00 · Claude Code (user, in this session, approximate UTC)**
 
 > any developlment progress?
@@ -3357,6 +3393,12 @@ This answered the request to approve the 64³ C02 wave runs, about four nodes fo
 **16:33:00 · Claude Code (user, in this session, approximate UTC)**
 
 > the estimates are very wrong, why so loong? if you use mustiple CPUs it must be a matter of hours
+
+**21:49:22 · Codex (owner message, approximate UTC)**
+
+> can we run similar simulytion with our code:
+>
+> [Attachment: screenshot of a FEMClaw post showing a Mach 3 cylinder in logarithmic density at t = 1.66 and describing high-order finite-element limiting.]
 
 **21:54:00 · Claude Code (user, in this session, approximate UTC)**
 
@@ -3461,3 +3503,21 @@ This follows three questions: merge PR #381, merge PR #380 once the 512³ compar
 > ok go ahead and do what ever you think its good for processing.
 
 This answered three questions: merge #383–#385 once their checks pass, move the magnetic speedup of M4 to a research item, and start small MRI and magnetic collapse tests before M2 is accepted. The recommendation was yes to all three.
+
+**09:36:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of milestones
+
+**09:38:00 · Claude Code (user, in this session, approximate UTC)**
+
+> 1 yes, 2 yes 3 yes
+
+This answered three questions: merge PRs #389 and #390, accept an MRI test without variation along the orbit for M4, and add the gas movies to the blog post.
+
+**10:05:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u review  what simulations we can now run??
+
+**10:25:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can we implet now in parallel: Galaxy formation | Cooling, star formation and feedback |
