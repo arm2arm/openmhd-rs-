@@ -1,9 +1,10 @@
 # Gauge and mean field on deforming cells: results
 
 [PROTOCOL.md](PROTOCOL.md) fixes the cases and limits. The rows are in `rows/`.
-**The check failed.** Parts 1 and 2 pass. In part 3 the travelling wave at
-rest has an observed order of 1.62, and the limit is 1.8. The other three
-cases pass.
+**The check failed**, and so did the [second one with equal starting
+fields](#equal-starting-fields-all-four-cases-failed-the-order). Parts 1 and 2
+pass. In part 3 the travelling wave at rest has an observed order of 1.62, and
+the limit is 1.8. The other three cases pass.
 
 ## Parts 1 and 2 at 8³ and 16³: passed
 
@@ -65,3 +66,41 @@ damps it more, which lowers the order seen at the end.
 Part 3 therefore mixes the error of the starting projection with the effect of
 the evolving gauge. The failure stays in the record. A separate check with
 equal starting fields is needed to measure the evolution alone.
+
+## Equal starting fields: all four cases failed the order
+
+[EQUAL_FIELD.md](EQUAL_FIELD.md) registers this second check. Both runs of a
+pair now start with the same field to better than a tenth of the later
+difference. The columns give the largest difference in B at the end of any
+macro interval over 0.1, its orders, the starting difference over the largest
+one at worst, the verdict and the remaining difference in A.
+
+<!-- replay: python3 table.py --equal rows/equal.txt -->
+
+| Wave | Frame | 8³ | 16³ | 32³ | Order 8³–16³ | Order 16³–32³ | Start | Verdict | A, 32³ |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|
+| standing | rest | 0.0981% | 0.0705% | 0.0447% | 0.48 | 0.66 | 4.05% | **fail** | 0.61 |
+| standing | boosted | 0.1060% | 0.0741% | 0.0476% | 0.52 | 0.64 | 3.75% | **fail** | 0.66 |
+| travelling | rest | 0.1071% | 0.0581% | 0.0435% | 0.88 | 0.42 | 3.71% | **fail** | 0.54 |
+| travelling | boosted | 0.1020% | 0.0741% | 0.0477% | 0.46 | 0.63 | 3.90% | **fail** | 0.67 |
+
+The limit on the order from 16³ to 32³ is 1.8. **It is missed in every case.**
+The other limits hold: the difference at 32³ is at most 2%, the start is at most
+10%, the potentials still differ by more than 0.1, and volume, solve and mean
+field stay inside their limits in every step.
+
+So a change of gauge of the size of the wave potential changes B by less than
+0.05% of the wave at 32³, but this error falls more slowly than first order.
+In six of the eight runs at 16³ and 32³ it is largest within the first quarter
+of the period and then decays. In the travelling wave at rest it grows through
+the period.
+
+A likely cause is the added potential. It is the part of ∇χ that the discrete
+curl does not see, and on irregular cells this part is not smooth. About 75%,
+41% and 22% of its RMS at 8³, 16³ and 32³ sit at wavelengths of four cells or
+less ([estimate](spectrum.py)). That share falls with order 0.9 only, and the
+scheme need not be second-order accurate for such short waves. This was not
+tested separately. The original part 3 used the full ∇χ, which is smooth, and
+its orders were 1.62 to 1.93.
+
+All cases ran with one build of `43570f3a`.
