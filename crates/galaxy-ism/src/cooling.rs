@@ -15,6 +15,8 @@ use libm::{exp, log};
 
 /// Lowest temperature of the atomic rates, K.
 pub const COLDEST: f64 = 1.0e3;
+/// Lowest temperature with [`Primordial::with_cold_gas`], K.
+pub const COLDEST_EXTENDED: f64 = 1.0e-2;
 /// Highest temperature of the atomic rates, K.
 pub const HOTTEST: f64 = 1.0e8;
 
@@ -86,6 +88,7 @@ pub fn microwave_loss(electrons: f64, redshift: f64, temperature: f64) -> f64 {
 pub struct Primordial {
     photo: PhotoRates,
     redshift: f64,
+    coldest: f64,
 }
 
 impl Primordial {
@@ -97,7 +100,23 @@ impl Primordial {
         if !(redshift.is_finite() && redshift >= 0.0) {
             return Err(IsmError::InvalidInput("redshift"));
         }
-        Ok(Self { photo, redshift })
+        Ok(Self {
+            photo,
+            redshift,
+            coldest: COLDEST,
+        })
+    }
+
+    /// Accepts gas down to 0.01 K (`kwh96-extended-cold-v1`).
+    ///
+    /// The same formulas are used outside the interval of their sources. The
+    /// collisional terms vanish there, and only recombination and the
+    /// backgrounds remain. Molecules are not included.
+    pub fn with_cold_gas(self) -> Self {
+        Self {
+            coldest: COLDEST_EXTENDED,
+            ..self
+        }
     }
 
     fn nuclei(density: f64) -> (f64, f64) {
@@ -115,7 +134,7 @@ impl Primordial {
         if !(density.is_finite() && density > 0.0) {
             return Err(IsmError::InvalidInput("density"));
         }
-        if !(COLDEST..=HOTTEST).contains(&temperature) {
+        if !(self.coldest..=HOTTEST).contains(&temperature) {
             return Err(IsmError::InvalidInput("temperature"));
         }
         let (hydrogen, helium) = Self::nuclei(density);
@@ -173,7 +192,7 @@ impl Primordial {
         let (hydrogen, helium) = Self::nuclei(density);
         let ionized = Self::specific_energy(2.0 * hydrogen + 3.0 * helium, density, 1.0);
         let neutral = Self::specific_energy(hydrogen + helium, density, 1.0);
-        let low = (energy / ionized * (1.0 - 1.0e-12)).max(COLDEST);
+        let low = (energy / ionized * (1.0 - 1.0e-12)).max(self.coldest);
         let high = (energy / neutral * (1.0 + 1.0e-12)).min(HOTTEST);
         if low > high {
             return Err(outside);
@@ -184,7 +203,7 @@ impl Primordial {
             Ok(Self::specific_energy(species.particles(), density, temperature) / energy - 1.0)
         };
         bracketed(mismatch, log(low), log(high), 0.0)?
-            .map(|logarithm| exp(logarithm).clamp(COLDEST, HOTTEST))
+            .map(|logarithm| exp(logarithm).clamp(self.coldest, HOTTEST))
             .ok_or(outside)
     }
 

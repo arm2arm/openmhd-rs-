@@ -60,3 +60,51 @@ These choices are fixed here, before any result.
 
 Random star particles, galactic winds, delayed mass return, metal cooling,
 self-shielding, black holes, and every coupled run.
+
+## Amendment 1, 24 December 2026: star particles and cold gas
+
+Written before the code it describes and before any result of it.
+
+**Star particles, `smooth-regulation-random-stars-v1`.** The first version turns
+every step into its own packet of stars. A galaxy would need too many particles.
+The published model draws star particles at random, Eq. (39). This variant keeps
+the smooth solution for cooling, evaporation, supernova heating and new metals.
+Only the locked mass `L` of a step is treated at random:
+
+- It stays in the cell as cloud mass until a star particle is drawn.
+- The particle has the mass `m = max(min(target, half the gas), L)` and appears
+  with the probability `L / m`. The mean locked mass is therefore exactly `L`,
+  and no probability is cut off.
+- The particle takes gas from both phases in proportion, with its metals. The
+  phases keep their specific energies.
+- The random number comes from SHA-256 of the seed, the cell identity and the
+  step counter, as in the specification. It doesn't depend on the order of cells,
+  threads or processes.
+
+The specification proposes another variant, in which each random event also
+carries its own supernova energy. It limits a particle to about a thousandth of a
+cell near the threshold and is not practical for galaxies.
+
+| Check | Limit |
+| --- | --- |
+| Random numbers equal those of an independent program | exact bits |
+| `10^6` draws with probabilities 0.01 and 0.1: mean and variance | 5 standard errors; 2% |
+| Mass and metals of gas plus stars in every step | `1e-10` |
+| 256 cells over 100 million years: mean stellar mass against the smooth solution | 5 standard errors plus 1% |
+| Half and a quarter of the particle mass: variance of the stellar mass | falls each time |
+| Same seed in another order of cells | exact bits |
+
+**Cold gas, `kwh96-extended-cold-v1`.** Gas in an expanding universe cools below
+1,000 K before the first stars. An option evaluates the same formulas down to
+0.01 K. Collisions with electrons then vanish, and only recombination, heating by
+the background and the exchange with the microwave background remain. This is an
+extrapolation of the recombination fits, not a new measurement, and there are no
+molecules. The default interval doesn't change.
+
+| Check | Limit |
+| --- | --- |
+| Energy grows with temperature from 0.01 K to 1e8 K, with and without a background | every interval of a 256-per-decade grid |
+| Energy to temperature and back | `1e-10` |
+| Neutral gas without a background exchanges no energy at 10 K | exact zero |
+| Results at and above 1,000 K equal those of the default | exact bits |
+

@@ -8,6 +8,7 @@ repository.workspace = true
 description = "Primordial cooling, two-phase star formation and supernova feedback of one gas cell"
 
 [dependencies]
+galaxy-types = { path = "../galaxy-types" }
 libm = "=0.2.16"
 sha2 = "=0.10.9"
 
