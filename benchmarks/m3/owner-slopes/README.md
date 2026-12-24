@@ -49,6 +49,8 @@ the time derivative independently at each participating face
 side. Samples prepared count the rows actually built in the
 bounded groups. The peak is the maximum over groups and ranks.
 
+<!-- replay: python3 verify_slopes.py -->
+
 | Cells | MPI × threads | Drift fits before | Drift fits after | Reduction | Fits reused on opening | Remote slopes | Advance (s) | Received (MiB) | Peak (MiB) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 4³ | 4 × 2 | 3,584 | 3,374 | 5.9% | 723 | 2,394 | 2.758 → 2.763 | 17.725 → 17.987 | 48.605 → 48.363 |

@@ -23,7 +23,9 @@ references. Finish the moving-wave, field-transport and contact checks
 in M2 alongside the local-clock and gravity controls in M4. M3 can
 develop distributed state and ownership against these small references.
 Require coupled convergence before scaling up. Collect M5 evidence with
-each change. Defer new application work in C1–C3 and M6.
+each change. Defer new application work in C1–C3 and M6. On 24 December the
+owner asked for one exception: cooling, star formation and feedback in single
+gas cells now develop in parallel, under [C3](#c3--galaxy-formation-in-large-scale-structure).
 
 The [development order](DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
@@ -611,6 +613,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [x] Exchange 3D shared-face magnetic, ALE and swept-mesh rows with subscribing ranks and verify the single-node full/sparse comparisons. [Sparse halo measurements](M3_SPARSE_HALOS.md).
 - [x] Run indexed periodic clipping with MPI rank ownership. Nine one-node layout comparisons matched their serial files byte for byte, including periodic wrapping and empty ranks. [Indexed geometry and timings](PARALLEL_HPC.md#indexed-periodic-tessellation).
 - [ ] Distribute the geometry catalogue and the remaining globally gathered stages, and measure inter-node performance on Slurm.
+  [Scaling over 1–8 nodes](../benchmarks/m3/node-scaling/README.md) measures the inter-node part. The final states match bit for bit on every node count. Rank-owned TreePM is 5.4 times faster on 8 nodes than on one at 256³, and 1.67 times faster on 8 than on 4 at 512³. The moving 64³ MHD wave gains 2.1–2.4 times on 8 nodes and little beyond 4, because every rank still stores the whole mesh. The distributed geometry catalogue remains open.
   The [shared wave solve](../benchmarks/m2/shared-solve/README.md) measures one 64³ wave interval on two Slurm nodes. Ranks divide the linear solve, the Voronoi cells, their faces and the curl operators. An interval on irregular deforming cells fell from 2,770 s with the registered solver on 24 cores to 798 s on 92, and on fixed cells from 1,955 to 349 s. States were byte-identical on one to eight ranks at 16³. Each rank still stores the complete state and geometry, so memory does not shrink with more nodes.
   [MPI restart](../benchmarks/m3/restart/README.md) distributes replay of pending ticks and compares all native bytes on one reader. In the 8³ Lloyd shear, the median time to resume and finish on 96 ranks fell from 125.46 to 26.09 s. Both 8 → 96 and 96 → 8 ranks matched serial across 14 updates. The synchronized state remains replicated.
   [Restart geometry](../benchmarks/m3/restart/geometry/README.md) assigns each irregular clip and face solve to one rank. On 96 ranks each rank clipped five or six of 512 cells and solved 42 or 43 of 4,061 faces. The serial comparison passed on both MPI builds. Polygon metrics, the geometry catalogue and static stencil fits remain replicated.
@@ -708,6 +711,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [x] [Compare two PM source choices on 64 moving cells and 64 live particles](../benchmarks/m4/adaptation/GRAVITY.md#measurements-at-fixed-scale-factor) at fixed scale factor. Check force reciprocity through mass assignment, both species’ kick work, energy across cell edits and combined restart.
 - [x] [Split after a topology event and restart pending gas](../benchmarks/m4/topology-clocks/RESULTS.md#adaptive-restart-timing) on a 27 → 28 → 27 owner sequence. Verify the final merge and exact restart in all three frames.
 - [ ] Qualify sustained nonlinear refinement and coarsening under self-gravity, including local mesh and distributed owner updates.
+  The [nonlinear gravitational wave](../benchmarks/m4/jeans-refinement/README.md) passed its registered limits at 8³, 16³ and 32³ with cells that split and merge throughout the run. At 32³ the largest wave error is 1.51% and the energy defect 0.133% of the potential energy released. The gas density reaches about 1.43 times the mean. These runs use one process, so distributed owner updates remain open.
   The [mass-threshold comparison](../benchmarks/m4/adaptation/DENSITY.md) tests live particles with three gravity levels over a short opening transient. Mesh edits and PM work still use replicated state.
   The [quarter-box comparison](../benchmarks/m4/adaptation/LIVE.md#measurements-on-20-december-2026) transferred 80 pending updates on the two-rank prefix. Transported gravity weights kept each instantaneous energy change below 8.75e−14, but force sensitivity grew with PM resolution and all three divergence diagnostics still exceeded their limits.
   The [independent periodic force comparison](../benchmarks/m4/adaptation/force_reference/PLAN.md#measurements-on-20-december-2026) found smaller errors in the 26 common modes at all sixteen 8³ closes for gas and particles. Across the wider interior band the transported fit worsened the gas force at ten closes. Retain the force and energy gates.
@@ -736,6 +740,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
   The [gas-driven plane test](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/README.md) reproduced 24 joint trajectories and 72 work budgets. At 8³ gas cells and H/2 the mesh motion changed the absolute gas work residual by 1.1–2.1%. Particle sampling reversed its sign at 16³ force nodes. The [fixed gas cadence comparison](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/README.md) held the four gas windows fixed while halving the gravity interval. All 12 cases and their independent repeats passed. In the gas-driven waves the total energy change shifted by 0.81–1.94e−9 under gravity refinement and by 46.99–51.29e−9 when gas and mesh updates doubled. The [fixed gravity comparison](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/README.md) isolated the path update schedule at the same gas steps. All 18 cases repeated exactly. In the corrected waves updating the velocities twice as often accounted for 98.0–98.2% of the shift in total energy change. Qualify nonsymmetric motion and force sampling before collapse.
 - [ ] MRI and magnetic collapse cases with necessary boundary physics.
   Development and small tests may start before M2 is accepted (owner decision, 24 December 2026). This item closes only after the full-period C02 waves pass.
+  An MRI test without variation along the orbit is enough here (owner decision, 24 December 2026). Full 3D MRI needs shear-periodic boundaries, which are planned under M6.
   All twelve [crossed-field controls](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/crossed/INDUCTION.md#measurements-on-20-december-2026) exceeded the independent divergence limit at the first close. With a [common finer clock](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/crossed/RESOLUTION.md#measurements-on-20-december-2026), all three peak and RMS errors grew from 16³ to 32³ at all four times, even on fixed cells without gravity. Separate gas clock and field reconstruction errors before interpreting amplification.
   The [fixed-grid time study](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/crossed/TIME.md#measurements-on-20-december-2026) found second-order temporal self-convergence while all 72 evolved samples failed the three independent peak limits. A Fourier reconstruction reproduced both linear divergence measurements within 3.51e−15. Investigate the spatial curl and short waves before extending this case.
 
@@ -749,8 +754,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 
 - [ ] Archived configs, reference curves, scripts and repeatable result tables.
   [`replay_tables.py`](../benchmarks/replay_tables.py) rebuilds declared tables from committed rows on every change and fails if a printed line is missing from the page. It covers the pages that declare a command.
-  [`replay_archives.py`](../benchmarks/replay_archives.py) runs 60 more documented checks, also on every change. Most need NumPy or SciPy. Twenty-three recompute a committed summary and compare every number.
-  Five of them compare single bits. They use the library versions of the original measurement and are skipped, with a message, on runners without AVX-512.
+  [`replay_archives.py`](../benchmarks/replay_archives.py) runs 130 more documented checks, also on every change. Many need NumPy or SciPy. Thirty-eight compare their output with a committed summary, the others check hashes, identities or limits themselves.
+  Ten of them compare single bits. They use the library versions of the original measurement and are skipped, with a message, on runners without AVX-512.
   Pages whose archives or simulation outputs are not in the repository are still without a replay.
   The [offline transport replay](../benchmarks/m2/advection/ARCHIVE_REPLAY.md)
   reproduces the F01 decision and the F02 prerequisites byte for byte.
@@ -1033,4 +1038,5 @@ zero-field subset of steps 1 and 2. Register each extension before running.
 ### C3 — Galaxy formation in large-scale structure
 
 - [ ] Combine the validated C2 solver with the cooling, multiphase interstellar medium, star formation and feedback model after its one-zone and isolated-galaxy tests pass. [Galaxy physics stages G3 and G4](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
+  - The one-cell part exists since 24 December: primordial cooling, the two-phase gas of Springel & Hernquist (2003), star formation, supernova heating and metals. It passes its [registered checks](../benchmarks/g3/one-zone/README.md). The gas solver, gravity and star particles don't use it yet.
 - [ ] Demonstrate galaxy formation in a periodic volume with haloes resolved well enough to host the modelled galaxies. Measure cosmic star-formation-rate density, stellar mass versus halo mass, and baryon accounting across resolution. A subsequent zoom-in should reproduce its target halo in the parent dark-matter volume and quantify contamination by coarse particles.

@@ -86,5 +86,5 @@ STEPS largest change 5.42% (energy) pass
 
 Collapse, strong contrasts, expansion, refinement and short-range tree forces
 are not tested. The wave is linear, and force and gas share one clock. The
-[refinement test](../jeans-refinement/PROTOCOL.md) continues at a contrast of
+[refinement test](../jeans-refinement/README.md) continues at a contrast of
 0.09 with cells that split and merge.

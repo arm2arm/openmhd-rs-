@@ -1,5 +1,9 @@
 # Multiphase ISM, star formation and feedback source contract
 
+> **24 December 2026:** a first version for one gas cell now exists in
+> `crates/galaxy-ism`. [Results and differences from this document](../../benchmarks/g3/one-zone/README.md).
+> Statements below that nothing is implemented describe the state of 22 November.
+
 Status: **design only; unimplemented and unexecuted**, 2026-11-22. This is an
 independent Rust implementation contract for a published SH03-like reference,
 not an AREPO port, Illustris/TNG prescription, or accepted galaxy model.
