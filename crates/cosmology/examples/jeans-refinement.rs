@@ -60,7 +60,9 @@ impl Case {
                 field: 0.5,
                 ..WAVE_CASE
             },
-            // The gas collapses alone to five times the mean density.
+            // The gas collapses alone to 3.3 times the mean density. Later the
+            // kinetic energy of the infall exceeds the thermal energy so far
+            // that its error can exhaust the pressure.
             // The longest wave of the box, so that its Jeans length spans the
             // most cells.
             "collapse" => Self {
@@ -69,7 +71,7 @@ impl Case {
                 speed2: 0.075,
                 field: 0.5,
                 contrast: 0.1,
-                end: 0.84,
+                end: 0.735,
                 cold: false,
             },
             _ => return Err("expected gas, magnetic or collapse".into()),
@@ -534,6 +536,17 @@ impl Run {
         Ok(())
     }
 
+    /// Smallest entropy function P/ρ^γ of the gas over its uniform start.
+    /// Gas without shocks keeps the value one.
+    fn least_entropy(&self) -> f64 {
+        let start = self.wave.labels.plane().pressure;
+        self.gas
+            .primitives()
+            .iter()
+            .map(|q| q.pressure / (start * (q.density / DENSITY).powf(GAMMA)))
+            .fold(f64::INFINITY, f64::min)
+    }
+
     fn totals(&self) -> [f64; 5] {
         let mut sum = [0.; 5];
         for c in self.gas.cells() {
@@ -716,6 +729,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 println!("ERROR {index} {:.17e} {row}", run.gas.time());
                 let [gas, cold, tail] = run.wave.labels.peaks();
                 println!("PEAK {index} {gas:.6} {cold:.6} {tail:.2e}");
+                println!("ENTROPY {index} {:.6}", run.least_entropy());
             }
             Ok(())
         };
