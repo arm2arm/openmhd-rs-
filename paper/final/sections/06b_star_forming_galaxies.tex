@@ -130,32 +130,43 @@ now carries the unpaid work along until it can receive it. The gas tests of Tabl
 passed with both errors present. The comparison with the known equilibrium found the first, and the
 energy account of the whole galaxy the second.
 
-\subsection{Two galaxies: a running encounter}
+\subsection{Two galaxies that merge}
 
 In the encounter, two copies of the standard galaxy approach on a parabolic orbit with a nominal closest distance of
 8~kpc. They start 120~kpc apart, and the second disc is tilted. The run is planned to
-$2.5$~Gyr and has reached $0.47$~Gyr. Figure~\ref{fig:sfmerger}
-shows the first passage, which draws out tidal tails and a bridge of gas.
+$2.5$~Gyr and has reached $1.8$~Gyr, so this section is preliminary.
 
-Until $0.2$~Gyr the pair forms stars at twice the rate of the isolated galaxy, to about 1\%
-(Figure~\ref{fig:sfr}, right). During the passage the rate rises above
-this control, by 22\% at $0.3$~Gyr, 9\% at $0.42$~Gyr and 27\% at $0.47$~Gyr. The galaxies have not merged yet. These
-numbers are preliminary, have one resolution and no registered limit.
+\paragraph{Orbit.} We measure the distance between the centres of the two bulges every 10~Myr (Figure~\ref{fig:sfr}, middle). The galaxies
+first pass each other at 15~kpc after $0.28$~Gyr. The pass draws out tidal tails and a bridge of gas
+(Figure~\ref{fig:sfmerger}). They separate to 100~kpc at $0.85$~Gyr, fall back and pass again at about 3~kpc after $1.55$~Gyr. This
+time they separate to only 18~kpc. Since $1.73$~Gyr the centres have stayed within 5~kpc of each other, and at $1.78$~Gyr they are less than 1~kpc apart.
+
+\paragraph{Star formation.} Until $0.2$~Gyr the pair forms stars at twice the rate of the isolated galaxy, to about 1\%
+(Figure~\ref{fig:sfr}, right). After the first pass the rate climbs to $42\%$ above this control at $0.59$~Gyr, and returns to it
+at about 1~Gyr. After the second pass it first falls to half of the control, $1.0\,M_\odot\,\mathrm{yr}^{-1}$ at
+$1.60$~Gyr. As the centres merge it rises to $4.7\,M_\odot\,\mathrm{yr}^{-1}$ at $1.78$~Gyr, which is $2.7$ times the control. The rate changes
+quickly at this stage. By $1.8$~Gyr the pair has formed $9.7\times10^9\,M_\odot$ of stars, against $8.9\times10^9\,M_\odot$ for two
+isolated galaxies.
+
+The part of the energy that cooling and stars do not explain is $0.03\%$. The encounter has no registered limit and one resolution. The size and the time of
+the burst may depend on both the resolution and the missing winds. A run with four times as many cells and
+particles has started.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/v6_merger.png}
-  \caption{The running encounter of two galaxies: gas (top) and stars (bottom), projected onto the
-  orbital plane. Blue points are stars younger than 20~Myr. Each panel is 150~kpc wide.
-  Preliminary; each galaxy has 20\,000 gas cells.}
+  \includegraphics[width=\linewidth]{figures/v9_merger_passage.png}\\[2pt]
+  \includegraphics[width=\linewidth]{figures/v9_merger_final.png}
+  \caption{Two galaxies meet and merge: gas (first and third row) and stars (second and fourth row), projected onto the
+  orbital plane. Blue points are stars younger than 20~Myr. The panels are 150~kpc wide in the upper two rows and 80~kpc in the
+  lower two. Preliminary; each galaxy starts with 20\,000 gas cells.}
   \label{fig:sfmerger}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/v6_star_formation.pdf}
-  \caption{Star formation rates. Left: the isolated galaxy with two resolutions. Right: the
-  encounter against twice the rate of the same galaxy alone. The encounter was
-  still running on 24 December 2026.}
+  \includegraphics[width=\linewidth]{figures/v9_star_formation.pdf}
+  \caption{Star formation rates in $M_\odot\,\mathrm{yr}^{-1}$ and the orbit of the encounter. Left: the isolated galaxy with two
+  resolutions. Middle: distance between the centres of the two bulges. Right: the encounter against twice the rate of the same
+  galaxy alone. The first few Myr, when the gas settles, lie above the range shown.}
   \label{fig:sfr}
 \end{figure}
