@@ -70,8 +70,9 @@ CLAIMS = [
  ("oblique waves", ["0.17", "1.43", "14.3", "0.05"]),
  ("gravity, clocks, orbital wave", ["1.51", "0.7494", "8\\,735"]),
  ("nodes", ["5.39", "2.44", "2.12"]),
+ ("dark matter box", ["62.9", "1.5\\%", "0.054\\%"]),
  ("star-forming galaxy", ["4.9\\%", "44\\%", "37\\%", "0.06\\%"]),
- ("coupled box", ["4.4\\times10^{-15}", "1.82\\times10^{-16}"]),
+ ("coupled box", ["4.44\\times10^{-15}", "1.82\\times10^{-16}"]),
 ]
 num_checks = {}
 for name, vals in CLAIMS:

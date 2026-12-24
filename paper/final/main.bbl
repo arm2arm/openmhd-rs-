@@ -1,4 +1,4 @@
-\begin{thebibliography}{97}
+\begin{thebibliography}{95}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -122,12 +122,6 @@ A.~S. Eddington.
 \newblock {The distribution of stars in globular clusters}.
 \newblock \emph{MNRAS}, 76:\penalty0 572, 1916.
 \newblock URL \url{https://articles.adsabs.harvard.edu/pdf/1916MNRAS..76..572E}.
-
-\bibitem[Eisenstein and Hu(1998)]{eisenstein1998}
-Daniel~J. Eisenstein and Wayne Hu.
-\newblock Baryonic features in the matter transfer function.
-\newblock \emph{The Astrophysical Journal}, 496:\penalty0 605--614, 1998.
-\newblock \doi{10.1086/305424}.
 
 \bibitem[Evrard(1988)]{evrard1988}
 August~E. Evrard.
@@ -583,11 +577,6 @@ D.~Yurin and V.~Springel.
 \newblock \emph{MNRAS}, 444:\penalty0 62, 2014.
 \newblock \doi{10.1093/mnras/stu1421}.
 \newblock URL \url{https://arxiv.org/abs/1402.1623}.
-
-\bibitem[Zel'dovich(1970)]{zeldovich1970}
-Ya.~B. Zel'dovich.
-\newblock Repulsive effect of a singularity in the evolution of a cold gas.
-\newblock \emph{Astronomy and Astrophysics}, 5:\penalty0 84--89, 1970.
 
 \bibitem[Zier and Springel(2022{\natexlab{a}})]{zier2022a}
 O.~Zier and V.~Springel.

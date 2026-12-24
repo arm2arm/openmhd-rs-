@@ -8,7 +8,7 @@ Open points before submission:
 | BMFTR grant number and ErUM-Data-Hub reference (acknowledgements) | Author |
 | Final results of the finer galaxy, the encounter, magnetic collapse and the 128³ dark matter box | When the runs end |
 | Oblique waves at 64³ on irregular and deforming cells | When the runs end |
-| Last two epochs of the 25 Mpc/h box | Author, if the run was completed |
+| 3D cosmological box with gas and dark matter on a moving mesh | Next development step |
 | The development statistics of §8 still describe 16 December | Next refresh of the knowledge graph |
 
 New numbers were taken from the result pages listed in Appendix A, and the galaxy numbers from the

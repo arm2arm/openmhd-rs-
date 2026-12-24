@@ -39,6 +39,8 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
     merge and keep their own time steps \\
   Orbital instability (MRI) & Linear growth rate within 0.1\% of theory at $32^3$ \\
   Dark matter & Up to $512^3$ particles in timing runs, 5.4 times faster on 8 nodes than on 1 ($256^3$), same result bit for bit \\
+  Structure formation & $128^3$ dark matter particles in a 50~Mpc/$h$ box, past redshift 1 and still running. Growth
+    within 1.5\% of linear theory to redshift 7. Gas with dark matter on a moving mesh in 2D \\
   Star-forming galaxy & One disc galaxy for 1~Gyr within all registered limits. Star formation falls from 6.1 to
     1.9 $M_\odot$ per year. Cooling, star formation and supernova feedback, no magnetic field \\
   \bottomrule
@@ -57,8 +59,8 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
   \item \textbf{Magnetized gas on many nodes} stops gaining speed at about four nodes, because every process stores the whole mesh.
   \item \textbf{Galaxies have no magnetic field.} The magnetic solver is still too slow for them. Winds, metal cooling and black
     holes are missing too.
-  \item \textbf{Cosmological boxes are demonstrations.} The last comparison with a reference code passed only 6 of 12 bands of the power
-    spectrum.
+  \item \textbf{A 3D cosmological box with gas on a moving mesh} does not exist yet. The last comparison of dark matter with a
+    reference code passed only 6 of 12 bands of the power spectrum.
 \end{itemize}
 
 \begin{center}
@@ -67,11 +69,17 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
   galaxy alone. From the first passage on, the pair forms up to 27\% more stars per year than the two galaxies would alone.}
 \end{center}
 
+\begin{center}
+  \includegraphics[width=\linewidth]{v6_dark_matter.png}\\[-1pt]
+  {\small\textbf{Dark matter with $128^3$ particles}, a slab of $50\times50\times12.5$~Mpc/$h$. The run goes on to today.}
+\end{center}
+
 \head{Next steps}
 \begin{enumerate}
   \item Finish the $64^3$ waves and the magnetic collapse test.
   \item Complete the galaxy encounter and repeat it with four times the resolution.
   \item Divide the mesh among the processes, and speed up the magnetic solver.
+  \item Run a 3D cosmological box with gas and dark matter on the moving mesh.
   \item Compare structure formation with a reference code again.
 \end{enumerate}
 

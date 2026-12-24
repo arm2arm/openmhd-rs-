@@ -53,9 +53,8 @@ E-mail: \texttt{akhalatyan@aip.de}. Coauthors to be confirmed;
 \maketitle
 
 \begin{abstract}
-Ideal magnetohydrodynamics on a moving Voronoi mesh can be formulated by evolving a
-cell-centred vector potential, but a trustworthy implementation must satisfy conservation,
-geometric consistency and accuracy on moving faces. We present OpenMHD-RS, an independent Rust
+Ideal magnetohydrodynamics on a moving Voronoi mesh can evolve a vector potential, but a
+trustworthy implementation must conserve and stay accurate on moving faces. We present OpenMHD-RS, an independent Rust
 implementation of the vector-potential method of Springel, Mayer and Pakmor (2026), built in an
 auditable human--AI workflow in which limits are fixed before each test and failures stay on
 record. A fixed or rigidly moving 2.5D reference passes 214 cases and 58 checks. In three
@@ -67,7 +66,7 @@ magnetorotational instability grows within 0.1 per cent of the theoretical rate.
 one to eight nodes, where dark matter runs up to 5.4 times faster than on one node and magnetized gas up to 2.4 times. A
 separate gas solver without magnetic fields adds cooling, star formation and supernova
 feedback: a disc galaxy evolves for 1\,Gyr within all registered limits, and a galaxy encounter
-is running. Gauge independence at the required order, waves on deforming cells at $64^3$, a
+is running. A box of $128^3$ dark matter particles has passed redshift 1. Gauge independence at the required order, waves on deforming cells at $64^3$, a
 distributed mesh, magnetized galaxies and converged cosmological volumes remain open.
 \end{abstract}
 

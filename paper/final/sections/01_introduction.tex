@@ -40,10 +40,8 @@ as an observational case study with explicitly stated gaps in provenance.
         scoped qualifications, and the failures that remain open.
   \item A measured performance and reproducibility study of hybrid MPI/Rayon execution, memory
         ownership, chunked exchange and distributed checkpoint restart (\S\ref{sec:hpc}).
-  \item The first cosmological experiments run with the validated fixed-comoving-grid coupled
-        driver: an $8^3$ verification box, low-resolution $32^3$ and $64^3$ $\Lambda$CDM
-        demonstration boxes at 96 MPI ranks, an incomplete $25\,\mathrm{Mpc}/h$ box,
-        and a two-dimensional expanding run with live mesh refinement (\S\ref{sec:cosmo}).
+  \item Cosmological experiments (\S\ref{sec:cosmo}): $128^3$ dark matter particles in a
+        $50\,\mathrm{Mpc}/h$ box, and gas with dark matter on a moving, refining mesh in two dimensions.
   \item Isolated galaxy-encounter experiments at $10^4$, $5\times10^4$ and $10^5$ gas cells
         per galaxy with live dark-matter halos, integrated to $10$~Gyr across job boundaries
         with native checkpoint/restart (\S\ref{sec:merger}).
@@ -92,14 +90,11 @@ gates are collected in Table~\ref{tab:gates}.
         on eight ranks to $26.09$~s on 96 ranks, bit-identically.
         On one to eight nodes all final states agree bit for bit. A dark matter step is $5.4$ times
         faster on eight nodes than on one, magnetized gas $2.1$--$2.4$ times.
-  \item \textbf{Coupled gas and dark matter on the fixed comoving grid (L1).} The $8^3$ box
-        conserves gas mass to $4.4\times10^{-15}$ with cross-layout agreement at or below
-        $1.82\times10^{-16}$; $32^3$ and $64^3$ $\Lambda$CDM boxes of
-        $50\,\mathrm{Mpc}/h$ evolve to $z=0$ (the $64^3$ box in 701 steps across two
-        checkpointed jobs); a two-dimensional expanding run refines from 4\,096 to 4\,918 gas
-        cells at $z=49\to0$; and the $64^3$ matched-box gravity comparison passes only
-        6 of 12 power-spectrum bands and 1 of 12 timestep checks. The box runs are
-        low-resolution demonstrations, not converged cosmological results.
+  \item \textbf{Cosmological experiments (L1).} In a box of $128^3$ dark matter particles, which has
+        passed $z=1$, the power in the largest waves grows within $1.5\%$ of linear theory up to $z=7$. Two solvers of
+        the project agree to $0.054\%$ in the power spectrum at $z=1$. In two dimensions, gas and dark matter
+        evolve to $z=0$ on a moving mesh that refines from 4\,096 to 4\,918 gas cells. An earlier comparison with
+        GADGET-4 at $64^3$ passed only 6 of 12 power-spectrum bands and 1 of 12 timestep checks.
   \item \textbf{Galaxy encounters (L1).} Encounters at $10^4$, $5\times10^4$ and $10^5$ gas
         cells plus live halos per galaxy are integrated to $10$~Gyr over 501 verified frames;
         the $10^4$ baseline resolves coalescence under explicit centre-distance criteria,

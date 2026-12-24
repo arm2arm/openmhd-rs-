@@ -14,11 +14,9 @@ magnetic checks that failed on 9 December were recovered by the opt-in Drift sch
 28-case campaign, while the historical failures stayed on the record. Parallel execution
 reproduces serial results across MPI and thread layouts; pending-cell restarts preserve
 byte-identical states across rank and thread changes; and measured ownership reduces the
-per-rank cell-face storage by $87.5\%$ on eight ranks. On the fixed comoving grid, coupled gas
-and dark-matter calculations conserve mass to $\sim10^{-14}$ and energy to better than
-$0.1\%$, and they scale to $64^3$ cells and particles with a chained restart across job
-limits; a two-dimensional expanding run with live refinement grew from 4\,096 to 4\,918 gas
-cells; and the isolated encounter has been integrated to $10$~Gyr at $10^5$ bodies per galaxy
+per-rank cell-face storage by $87.5\%$ on eight ranks. A box of $128^3$ dark matter particles follows linear growth within its limit and agrees with an
+independent solver of the project; a two-dimensional expanding run with gas, dark matter and live refinement grew
+from 4\,096 to 4\,918 gas cells; and the isolated encounter has been integrated to $10$~Gyr at $10^5$ bodies per galaxy
 over 501 verified frames.
 
 The work of 19--24 December added known-solution tests of self-gravity, refinement, individual
@@ -29,11 +27,8 @@ On the other side, seven limitations constrain what can be claimed today. (i) Ge
 moving-mesh MHD is not validated. Eight of twelve families of oblique waves have no result at $64^3$, gauge independence
 failed its order limit, and magnetic collapse is not finished. (ii) The magnetized
 solver still stores the whole mesh and state on every rank and stops gaining speed at about four nodes.
-(iii) The cosmological gas runs use a fixed comoving grid, one global clock and zero magnetic
-field: they demonstrate the coupled conservation machinery and the pipeline from initial
-conditions to movies, not a moving-mesh cosmological MHD calculation; the only expanding
-refining-mesh run is two-dimensional and first order. The boxes are additionally
-under-resolved, so no cosmological result is claimed from them. (iv) The last completed comparison of
+(iii) There is no three-dimensional cosmological run with gas on a moving mesh yet. The only expanding run with gas and a refining
+mesh is two-dimensional and first order. The dark matter box has no convergence study. (iv) The last completed comparison of
 gravity with a reference code passed only 6 of 12 power-spectrum bands and 1 of 12 timestep checks at
 $64^3$. It has not been repeated with the new solver, so structure growth must
 not be interpreted yet. (v) The planar encounters are isothermal, their pressure-softening scale exceeds the
@@ -43,7 +38,8 @@ magnetic field, winds or metal cooling, and their resolution study is not comple
 study that has not yet been carried out.
 
 The next steps follow directly from these limitations: finish the $64^3$ waves and the magnetic
-collapse; divide the mesh among the ranks; repeat the comparison of cosmological gravity; complete the
+collapse; divide the mesh among the ranks; repeat the comparison of cosmological gravity; run a
+three-dimensional box with gas and dark matter on the moving mesh; complete the
 galaxy encounter at two resolutions; and then bring the magnetic field into the galaxies, which needs a
 much faster magnetic solver. Until those are done, the galaxy and
 cosmological runs shown here are demonstrations and not predictions.

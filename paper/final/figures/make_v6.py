@@ -1,11 +1,13 @@
-"""Charts added in version 6. Run from paper/final: python3 figures/make_v6.py
+"""Charts added in version 6. Run from paper/final: python3 figures/make_v6.py [MAPS.npz]
 
 The numbers come from the committed result pages named in each function and from
 the histories in data/. Needs NumPy and Matplotlib.
 """
 
 import csv
+import json
 import re
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -13,6 +15,7 @@ import matplotlib
 matplotlib.use("pdf")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import LogNorm
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -200,8 +203,65 @@ def stars():
     print("largest excess", ratio.max() - 1, "at", pair[0][ratio.argmax()], "last", pair[0][-1], ratio[-1] - 1)
 
 
+def linear(a):
+    """Linear growth factor for the matter density 0.308 of the box, up to a constant."""
+    x = ((np.arange(20000) + 0.5) / 20000 * a**2.5) ** 0.4
+    rate = lambda s: np.sqrt(0.308 / s**3 + 0.692)
+    return rate(a) * np.sum(1 / (x * rate(x)) ** 3 / (2.5 * x**1.5)) * a**2.5 / 20000
+
+
+def matter():
+    """data/dark-matter-128.json."""
+    data = json.loads((HERE.parent / "data/dark-matter-128.json").read_text())
+    start = data["new_solver"][0]
+    k = 2 * np.pi / 50 * np.arange(1, 33)
+    figure, (left, right) = plt.subplots(1, 2, figsize=(7.1, 2.9), gridspec_kw={"wspace": 0.28})
+    for row, colour, mark in zip(data["new_solver"][1:], (YELLOW, AQUA, ORANGE, BLUE), "^Dso"):
+        left.plot(k, row["power"], color=colour, marker=mark, ms=3, lw=1.2, label=f"z = {1 / row['a'] - 1:.0f}")
+        left.plot(k, np.array(start["power"]) * (linear(row["a"]) / linear(start["a"])) ** 2, color=colour, lw=0.9, ls=":")
+    left.set(xscale="log", yscale="log", xlabel=r"Wavenumber ($h$ Mpc$^{-1}$)")
+    left.set_xticks([0.2, 0.5, 1, 2, 4], ["0.2", "0.5", "1", "2", "4"])
+    left.minorticks_off()
+    left.set_title(r"Power spectrum ($h^{-3}$ Mpc$^3$)")
+    left.legend(loc="lower left", fontsize=8, handlelength=1.4)
+    a, size = np.array(data["growth"]).T
+    theory = np.array([(linear(v) / linear(start["a"])) ** 2 for v in a])
+    right.axvspan(8, 64, color="#f2f2f2", lw=0, zorder=0)
+    right.axhline(0, color=INK, lw=0.9)
+    right.plot(1 / a, 100 * (size / size[0] / theory - 1), color=BLUE)
+    right.set(xscale="log", xlabel="1 + z", xlim=(64, 2))
+    right.set_xticks([64, 32, 16, 8, 4, 2], ["64", "32", "16", "8", "4", "2"])
+    right.minorticks_off()
+    right.text(60, -11, "tested here\n(limit 3%)", fontsize=8, color=SOFT)
+    right.set_title("Largest waves: per cent from linear growth")
+    save(figure, "v6_dark_matter_power.pdf")
+    print("growth", {round(1 / v - 1, 1): round(100 * (s / size[0] / g - 1), 2) for v, s, g in zip(a[::5], size[::5], theory[::5])})
+    new, old = data["new_solver"][-1]["power"], data["older_solver"][0]["power"]
+    print("two solvers at z = 1:", max(abs(p / q - 1) for p, q in zip(new, old)))
+
+
+def maps(path):
+    """A slab of the box. The maps come from snapshots that are not in the repository."""
+    data = np.load(path)
+    figure, panels = plt.subplots(1, 4, figsize=(7.1, 1.85), dpi=300, gridspec_kw={"wspace": 0.03})
+    for panel, name in zip(panels, sorted(data.files)):
+        panel.imshow(np.clip(data[name], 0.05, None), norm=LogNorm(0.1, 100), cmap="magma", origin="lower",
+                     extent=[0, 50, 0, 50], interpolation="bilinear")
+        panel.set(xticks=[], yticks=[])
+        panel.grid(False)
+        for side in panel.spines.values():
+            side.set_visible(False)
+        panel.text(2, 48, f"z = {1 / float(name[1:]) - 1:.0f}", color="white", va="top", fontsize=9)
+    panels[0].plot([2, 12], [3, 3], color="white", lw=1.5)
+    panels[0].text(2, 4, "10 Mpc/h", color="white", ha="left", va="bottom", fontsize=7)
+    figure.savefig(HERE / "v6_dark_matter.png", bbox_inches="tight", pad_inches=0.02)
+
+
 if __name__ == "__main__":
     wave_matrix()
     physics()
     nodes()
     stars()
+    matter()
+    if len(sys.argv) > 1:
+        maps(sys.argv[1])

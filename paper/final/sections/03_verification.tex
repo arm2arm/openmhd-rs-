@@ -488,10 +488,11 @@ qualification (L2) is attached to a named configuration and a named problem.
     along the orbit. \\
     Rank-owned TreePM & L1 & Same final file on 1--8 nodes, up to $512^3$ particles. No accepted comparison with a
     reference code. \\
-    Coupled-box gas+DM & L1 & $8^3$ box: conservation to $\sim10^{-15}$, cross-layout
+    Fixed-grid gas+DM control & L1 & $8^3$ box: conservation to $\sim10^{-15}$, cross-layout
     $\le1.82\times10^{-16}$; fixed grid, one clock. \\
-    $\Lambda$CDM $32^3$/$64^3$ pilots & L1 & Fixed comoving grid; conservation verified;
-    Eulerian, no cooling, no magnetic field. \\
+    $128^3$ dark matter box & L1 & Running, past $z=1$. Growth to $z=7$ within $1.5\%$ of linear theory; two solvers
+    agree to $0.054\%$. \\
+    2D gas+DM, moving mesh & L1 & Expanding, refining, $z=49\to0$. First order, no convergence study. \\
     3D star-forming galaxy & L2 & One galaxy, 20\,000 gas cells, 1~Gyr: all registered limits passed. No
     magnetic field; finer run and encounter in progress. \\
     \bottomrule
