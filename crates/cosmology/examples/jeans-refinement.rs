@@ -425,7 +425,7 @@ impl Run {
                 .into_iter()
                 .map(|x| if x { short } else { target - start })
                 .collect();
-            let next = self.gas.advance_sampled_clocks(level, clock, &caps)?;
+            let next = self.gas.advance_sampled_clocks(level, clock, &caps, None)?;
             for (report, clocks) in &next.steps {
                 self.check(report)?;
                 self.clocks[0] += clocks.committed.iter().filter(|&&x| x).count();

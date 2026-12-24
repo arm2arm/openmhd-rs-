@@ -424,6 +424,7 @@ impl PeriodicMhd3 {
                     level,
                     caps,
                     met.iter().copied(),
+                    None,
                 )?);
             }
         }

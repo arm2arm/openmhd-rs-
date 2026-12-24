@@ -1,10 +1,11 @@
 //! Coupled physical trials on a single immutable, prescribed periodic trajectory.
 mod clocks;
 mod refinement;
+use super::local_steps::Migration3;
 use super::{Epoch, PeriodicMhd3, PredictorState3, Result, StepReport3, ledger::HeunFaceLedger3};
 pub use clocks::EventClockStep3;
 pub(super) use clocks::EventRegisters;
-use moving_mesh::parallel::peers::noted;
+use moving_mesh::parallel::{layout::Exchange, peers::noted};
 use moving_mesh::three_d::{
     Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, HalfSpaceOracle3,
     IndexedPeriodicFaces3, LeftOwner3, ValidatedGeometry3, Vec3,
@@ -34,6 +35,15 @@ pub struct FrozenEventBranch3<'a> {
     required: Option<&'a BTreeMap<u32, BTreeSet<FaceKey3>>>,
     /// No contact is certified, so a seam crossing may be rounded.
     sampled: bool,
+    ranks: Option<SampledRanks3<'a>>,
+}
+
+/// The ranks that share an interval of individual clocks. All of them hold
+/// the same synchronized state.
+#[derive(Clone, Copy)]
+pub struct SampledRanks3<'a> {
+    pub layout: &'a dyn Exchange,
+    pub rank: usize,
 }
 
 /// A synchronized state after one interval of individual cell clocks.
@@ -43,6 +53,8 @@ pub struct SampledClocks3 {
     pub steps: Vec<(StepReport3, EventClockStep3)>,
     /// Trials given up because cells met with clocks too far apart.
     pub restarts: usize,
+    /// Cells that changed ranks on the way, as seen by this rank.
+    pub migration: Migration3,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -356,12 +368,20 @@ impl PeriodicMhd3 {
     /// until its own step ends. All cells end together. Neighbours stay
     /// within a factor of two: if two cells meet that do not, the interval
     /// starts again with that pair in the schedule.
+    ///
+    /// With `ranks`, each one solves its share of the faces and keeps the
+    /// collected fluxes of its own cells only. Near the middle the cells are
+    /// divided again by their number of steps, and move with what they have collected.
+    /// The result does not depend on the number of ranks.
     pub fn advance_sampled_clocks(
         &self,
         base: u8,
         clock: DyadicClock3,
         caps: &[f64],
+        ranks: Option<SampledRanks3<'_>>,
     ) -> Result<SampledClocks3> {
+        // An odd step near the middle, where slower cells hold fluxes.
+        let turn = ((1usize << base) / 2) | 1;
         let mut met = BTreeSet::new();
         let mut restarts = 0;
         loop {
@@ -372,9 +392,16 @@ impl PeriodicMhd3 {
                 base,
                 caps,
                 met.iter().copied(),
+                ranks,
             )?);
+            branch.ranks = ranks;
             let mut steps = Vec::new();
+            let mut migration = Migration3::default();
             let result = loop {
+                if let Some(r) = ranks.filter(|_| steps.len() == turn && turn < 1 << base) {
+                    let registers = branch.registers.as_mut().ok_or("missing cell clocks")?;
+                    migration = registers.rebalance(&branch.trial, r.layout)?;
+                }
                 match branch.advance() {
                     Ok(None) => break Ok(()),
                     Ok(Some(step)) => {
@@ -389,6 +416,7 @@ impl PeriodicMhd3 {
                     state: branch.finish()?,
                     steps,
                     restarts,
+                    migration,
                 });
             };
             let Some(clocks::UnmatchedClocks(pairs)) = error.downcast_ref() else {
@@ -480,6 +508,7 @@ impl PeriodicMhd3 {
             registers: None,
             required: None,
             sampled: false,
+            ranks: None,
         })
     }
 }
@@ -556,7 +585,7 @@ impl FrozenEventBranch3<'_> {
             interval.end.time_arg,
             Some(end),
             super::StepContext {
-                ranks: None,
+                ranks: self.ranks.map(|r| r.layout),
                 clocks: self.registers.as_mut(),
             },
             |_| {},
@@ -600,7 +629,11 @@ impl FrozenEventBranch3<'_> {
             predictor,
         };
         if let Some(registers) = &mut self.registers {
-            step.clocks = Some(registers.finish(&self.trial, &step)?);
+            let clocks = registers.finish(&self.trial, &step);
+            if let Some(r) = self.ranks {
+                r.layout.agree_bytes(&[u8::from(clocks.is_ok())])?;
+            }
+            step.clocks = Some(clocks?);
         }
         Ok(Some(step))
     }

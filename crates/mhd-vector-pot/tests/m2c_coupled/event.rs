@@ -1,5 +1,9 @@
 use super::*;
-use mhd_vector_pot::moving3::event::{CertifiedEventLimits3, CertifiedEventPlan3, EventStep3};
+use mhd_vector_pot::moving3::event::{
+    CertifiedEventLimits3, CertifiedEventPlan3, EventStep3, SampledRanks3,
+};
+use mhd_vector_pot::moving3::local_steps::Migration3;
+use moving_mesh::parallel::layout::Exchange;
 use moving_mesh::three_d::kinetic::contact::topology::FaceTopologyLimits3;
 use moving_mesh::three_d::kinetic::{clock::DyadicClock3, frozen_periodic_cloud3};
 
@@ -789,6 +793,91 @@ fn sampled_intervals_cross_contacts_without_disturbing_a_uniform_state() {
     }
 }
 
+/// Ranks as threads that exchange bytes through shared slots.
+struct Team<'a> {
+    slots: &'a [std::sync::Mutex<Vec<u8>>],
+    barrier: &'a std::sync::Barrier,
+    rank: usize,
+}
+
+impl Team<'_> {
+    fn run<T: Send>(count: usize, work: impl Fn(&Team<'_>, usize) -> T + Sync) -> Vec<T> {
+        let slots: Vec<_> = (0..count).map(|_| std::sync::Mutex::default()).collect();
+        let barrier = std::sync::Barrier::new(count);
+        std::thread::scope(|scope| {
+            let (slots, barrier, work) = (&slots, &barrier, &work);
+            let start = |rank| {
+                scope.spawn(move || {
+                    let team = Team {
+                        slots,
+                        barrier,
+                        rank,
+                    };
+                    work(&team, rank)
+                })
+            };
+            let threads: Vec<_> = (0..count).map(start).collect();
+            threads.into_iter().map(|t| t.join().unwrap()).collect()
+        })
+    }
+
+    fn gather(&self, bytes: Vec<u8>) -> Vec<Vec<u8>> {
+        *self.slots[self.rank].lock().unwrap() = bytes;
+        self.barrier.wait();
+        let all = self.slots.iter().map(|s| s.lock().unwrap().clone());
+        let all = all.collect();
+        self.barrier.wait();
+        all
+    }
+
+    /// Give every rank all rows, each a list of byte strings.
+    fn rows(&self, row: &[Vec<u8>]) -> Vec<Vec<Vec<u8>>> {
+        let mut out = Vec::new();
+        for item in row {
+            out.extend((item.len() as u64).to_le_bytes());
+            out.extend(item);
+        }
+        let split = |bytes: Vec<u8>| {
+            let (mut rest, mut items) = (&bytes[..], Vec::new());
+            while !rest.is_empty() {
+                let (n, tail) = rest.split_at(8);
+                let (item, tail) =
+                    tail.split_at(u64::from_le_bytes(n.try_into().unwrap()) as usize);
+                items.push(item.to_vec());
+                rest = tail;
+            }
+            items
+        };
+        self.gather(out).into_iter().map(split).collect()
+    }
+}
+
+impl Exchange for Team<'_> {
+    fn rank_count(&self) -> std::num::NonZeroUsize {
+        self.slots.len().try_into().unwrap()
+    }
+    fn direct_messages(&self, out: &[Vec<u8>]) -> std::result::Result<Vec<Vec<u8>>, String> {
+        let rows = self.rows(out).into_iter();
+        Ok(rows.map(|mut row| row.swap_remove(self.rank)).collect())
+    }
+    fn agree_bytes(&self, bytes: &[u8]) -> std::result::Result<(), String> {
+        let same = self.gather(bytes.to_vec()).iter().all(|b| b == bytes);
+        same.then_some(()).ok_or_else(|| "ranks disagree".into())
+    }
+    fn exchange(
+        &self,
+        owners: &[usize],
+        compute: &(dyn Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync),
+    ) -> std::result::Result<Vec<Vec<u8>>, String> {
+        let own = (0..owners.len()).filter(|&i| owners[i] == self.rank);
+        let own = own
+            .map(compute)
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        let mut rows: Vec<_> = self.rows(&own).into_iter().map(Vec::into_iter).collect();
+        Ok(owners.iter().map(|&r| rows[r].next().unwrap()).collect())
+    }
+}
+
 /// Cells on their own clocks cross the same contacts. Totals must stay, all
 /// cells must end together, and equal clocks must give the plain branch.
 #[test]
@@ -815,7 +904,7 @@ fn sampled_cell_clocks_cross_contacts_and_reduce_to_the_plain_branch() {
     while plain.advance().unwrap().is_some() {}
     let plain = plain.finish().unwrap();
     let equal = base
-        .advance_sampled_clocks(4, clock, &vec![step; n])
+        .advance_sampled_clocks(4, clock, &vec![step; n], None)
         .unwrap();
     let bytes = |x: &PeriodicMhd3| x.checkpoint_bytes(b"").unwrap();
     assert!(bytes(&plain) == bytes(&equal.state));
@@ -827,8 +916,8 @@ fn sampled_cell_clocks_cross_contacts_and_reduce_to_the_plain_branch() {
     );
 
     let mut caps = vec![1.; n];
-    caps[0] = step;
-    let mixed = base.advance_sampled_clocks(4, clock, &caps).unwrap();
+    caps[..6].fill(step);
+    let mixed = base.advance_sampled_clocks(4, clock, &caps, None).unwrap();
     assert_eq!(mixed.steps.len(), 16);
     let last = &mixed.steps[15].1;
     assert!(last.committed.iter().all(|&x| x) && last.pending.iter().flatten().all(|&x| x == 0.));
@@ -836,6 +925,17 @@ fn sampled_cell_clocks_cross_contacts_and_reduce_to_the_plain_branch() {
     for k in 0..5 {
         let sum = |x: &PeriodicMhd3| x.cells().iter().map(|c| c.conserved[k]).sum::<f64>();
         assert!((sum(&mixed.state) - sum(&base)).abs() < 1e-13);
+    }
+    // Two and three ranks own the cells, and hand waiting ones over.
+    for count in [2, 3] {
+        let runs = Team::run(count, |team, rank| {
+            let ranks = SampledRanks3 { layout: team, rank };
+            base.advance_sampled_clocks(4, clock, &caps, Some(ranks))
+                .unwrap()
+        });
+        assert!(runs.iter().all(|r| bytes(&r.state) == bytes(&mixed.state)));
+        let sum = |f: fn(&Migration3) -> usize| runs.iter().map(|r| f(&r.migration)).sum::<usize>();
+        assert!(sum(|m| m.sent_pending) > 0 && sum(|m| m.sent) == sum(|m| m.received));
     }
     let gap = |a: &PeriodicMhd3| {
         a.primitives()
