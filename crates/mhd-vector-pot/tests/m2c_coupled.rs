@@ -21,6 +21,8 @@ mod material;
 mod oblique;
 #[path = "m2c_coupled/oblique_wave.rs"]
 mod oblique_wave;
+#[path = "m2c_coupled/orbit.rs"]
+mod orbit;
 #[path = "m2c_coupled/restart.rs"]
 mod restart;
 #[path = "m2c_coupled/spatial.rs"]
