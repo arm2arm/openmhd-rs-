@@ -13,6 +13,8 @@ pub struct Plane {
     /// Pressure and magnetic pressure at mean density.
     pub pressure: f64,
     pub magnetic: f64,
+    /// Whether the particles have mass. Otherwise the gas collapses alone.
+    pub cold: bool,
 }
 
 /// Displacements and velocities along the wave of the gas and particle labels
@@ -129,9 +131,15 @@ impl Labels {
             .collect();
         let gravity = 4. * PI * DENSITY;
         let at = |j: usize| TAU * j as f64 / n as f64;
+        let cold_mass = self.plane.cold;
         let push = |own: &[f64], other: &[f64], j: usize| {
             let shift = evaluate(own, at(j))[0];
-            gravity * (shift + standing_at(other, at(j) + shift)) / k
+            let rest = if cold_mass {
+                standing_at(other, at(j) + shift)
+            } else {
+                0.
+            };
+            gravity * (shift + rest) / k
         };
         [
             (0..n)
@@ -248,6 +256,7 @@ fn small_waves_grow_at_the_linear_rate_and_large_ones_converge() {
         gamma: 5. / 3.,
         pressure: 0.06,
         magnetic: 0.05,
+        cold: true,
     };
     // The numbers of PROTOCOL.md for c² = 0.2.
     let (rate, ratio) = (4.241_557_969, 2.316_609_9);

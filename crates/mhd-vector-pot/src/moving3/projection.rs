@@ -5,6 +5,7 @@ use mhd_core::cross;
 use std::ops::Range;
 
 mod columns;
+mod divided;
 pub(super) use columns::ColumnExchange;
 mod distributed;
 mod lattice;
@@ -24,6 +25,9 @@ pub(super) struct ScreenedCurl {
     // Before the caller thread exchanges off-rank coefficients, an owned
     // assembly cannot be used for either a dense or partitioned solve.
     pending: Option<Vec<BTreeMap<usize, Vec3>>>,
+    // Cells of this process if the peers divide the matrix. Other rows and
+    // columns are empty then, but the diagonal is complete.
+    divided: Option<Range<usize>>,
     rows: Coefficients,
     // Keep the copied coefficients next to their source row indices so each
     // transpose action can read a column sequentially in scatter order.
@@ -64,6 +68,7 @@ impl ScreenedCurl {
         Some(Self {
             restricted: None,
             pending: None,
+            divided: self.divided.clone(),
             rows: Arc::clone(&self.rows),
             transpose: Arc::clone(&self.transpose),
             volumes: self.volumes.clone(),
@@ -162,13 +167,14 @@ impl ScreenedCurl {
                     if f.left == right || !(own.contains(&f.left) || own.contains(&right)) {
                         return Ok(None);
                     }
-                    if let (Some(keep), Some(touches)) = (&mask, &relevant) {
-                        if !keep[f.left] && !keep[right] {
-                            if !touches[f.left] && !touches[right] {
-                                return Ok(None);
-                            }
-                            return Ok(Some((right, op.weights_for(j, Some(keep))?)));
+                    if let (Some(keep), Some(touches)) = (&mask, &relevant)
+                        && !keep[f.left]
+                        && !keep[right]
+                    {
+                        if !touches[f.left] && !touches[right] {
+                            return Ok(None);
                         }
+                        return Ok(Some((right, op.weights_for(j, Some(keep))?)));
                     }
                     Ok(Some((right, op.face_weights(j)?)))
                 },
@@ -201,6 +207,16 @@ impl ScreenedCurl {
             Ok(cell_rows)
         };
         let peers = parallel::peers::current().filter(|p| p.size() > 1 && indices.is_none());
+        if let Some(peers) = &peers {
+            // The direct Fourier solve needs equal volumes and complete rows.
+            let own = team::own_cells(volumes.len(), method, peers.rank(), peers.size());
+            if let Some(own) = own.filter(|_| Self::can_restrict(method, volumes.iter().copied())) {
+                let mine = assemble(own.clone()).map(|mut rows| rows.drain(own.clone()).collect());
+                if let Some(part) = Self::divide(&**peers, &volumes, own, mine.ok(), method)? {
+                    return Ok(part);
+                }
+            }
+        }
         let shared = peers.and_then(|peers| {
             let own = parallel::peers::range(peers.rank(), peers.size(), volumes.len());
             let mine = assemble(own.clone()).map(|mut rows| rows.drain(own).collect());
@@ -219,6 +235,7 @@ impl ScreenedCurl {
                         .to_vec(),
                 ),
                 pending: Some(cell_rows),
+                divided: None,
                 volumes,
                 rows: Arc::default(),
                 transpose: Arc::default(),
@@ -276,13 +293,19 @@ impl ScreenedCurl {
         }
         // Columns list their rows in ascending order, the order of the sum.
         let diagonal = parallel::map_indexed(volumes.len(), CELL_GRAIN, |j| {
-            transpose[j].iter().fold([0.; 3], |mut sum, (i, g)| {
-                for (k, d) in sum.iter_mut().enumerate() {
-                    *d += volumes[*i] * (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2));
-                }
-                sum
-            })
+            column_size(&transpose[j], &volumes)
         });
+        Self::with_screen(volumes, rows, transpose, diagonal, method)
+    }
+
+    /// Check the complete diagonal and add the screen.
+    fn with_screen(
+        volumes: Vec<f64>,
+        rows: Vec<Vec<(usize, Vec3)>>,
+        transpose: Vec<Vec<(usize, Vec3)>>,
+        diagonal: Vec<Vec3>,
+        method: InductionCorrection3,
+    ) -> Result<Self> {
         let peak = diagonal.iter().flatten().copied().fold(0., f64::max);
         if diagonal
             .iter()
@@ -320,6 +343,7 @@ impl ScreenedCurl {
         Ok(Self {
             restricted: None,
             pending: None,
+            divided: None,
             rows: rows.into(),
             transpose: transpose.into(),
             volumes,
@@ -340,7 +364,7 @@ impl ScreenedCurl {
         )
     }
     fn complete(&self) -> Result<()> {
-        if self.restricted.is_some() {
+        if self.restricted.is_some() || self.divided.is_some() {
             return Err("incomplete matrix requires partitioned actions".into());
         }
         Ok(())
@@ -400,10 +424,10 @@ impl ScreenedCurl {
         defect: &[Vec3],
         interval: f64,
     ) -> Result<(Vec<Vec3>, SolveReport)> {
-        if self.method == InductionCorrection3::MeshScaledResidualLattice {
-            if let Some(team) = team::Team::new(self) {
-                return team.complete_correction(defect, interval);
-            }
+        if self.method == InductionCorrection3::MeshScaledResidualLattice
+            && let Some(team) = team::Team::new(self)
+        {
+            return team.complete_correction(defect, interval);
         }
         Normal::correction(self, defect, interval)
     }
@@ -459,6 +483,16 @@ impl ScreenedCurl {
     pub(super) fn uses_fourier(&self) -> bool {
         self.periodic.is_some()
     }
+}
+
+/// Diagonal of Cᵀ V C for one column.
+fn column_size(column: &[(usize, Vec3)], volumes: &[f64]) -> Vec3 {
+    column.iter().fold([0.; 3], |mut sum, (i, g)| {
+        for (k, d) in sum.iter_mut().enumerate() {
+            *d += volumes[*i] * (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2));
+        }
+        sum
+    })
 }
 
 /// The entries of every kept column in ascending row order. Rows list their
@@ -904,8 +938,9 @@ mod tests {
         let build = || {
             let radius = MagneticReconstruction3::Topological;
             let (stage, _) = MagneticStage::build(&support, &velocity, radius, None, None).unwrap();
+            // The lattice method would divide the matrix, see `divided`.
             let screen = stage
-                .screen(InductionCorrection3::MeshScaledResidualLattice)
+                .screen(InductionCorrection3::MeshScaledResidual)
                 .unwrap();
             let fits: Vec<_> = (0..cells)
                 .map(|i| stage.samples().fit(i).unwrap())
@@ -1126,10 +1161,9 @@ mod tests {
                         .copied()
                         .eq((0..n).filter(|&j| global.wanted(j, rank)))
                 );
-                for peer in 0..4 {
+                for (peer, sent) in plan.send.iter().enumerate() {
                     assert!(
-                        plan.send[peer]
-                            .iter()
+                        sent.iter()
                             .copied()
                             .eq(ids.iter().copied().filter(|&j| global.wanted(j, peer)))
                     );

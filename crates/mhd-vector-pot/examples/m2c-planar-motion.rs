@@ -233,7 +233,7 @@ fn audit(
         budget[0],
         budget[4]
     );
-    sample(sim, n, step, step % (steps / 32) == 0)
+    sample(sim, n, step, step.is_multiple_of(steps / 32))
 }
 
 #[path = "planar_motion/bins.rs"]

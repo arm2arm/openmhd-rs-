@@ -167,10 +167,10 @@ impl ValidatedGeometry3 {
         for r in streams {
             r.finish()?;
         }
-        if let Some(out) = &gathered {
-            if &seal(out) != expected {
-                return Err("changed off-cut surfaces".into());
-            }
+        if let Some(out) = &gathered
+            && &seal(out) != expected
+        {
+            return Err("changed off-cut surfaces".into());
         }
         Ok(gathered.map(Vec::into_boxed_slice))
     }

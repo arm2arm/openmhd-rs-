@@ -254,7 +254,7 @@ impl PeriodicAssembly {
         sites: Option<&[Generator3]>,
     ) -> Result<()> {
         // The fixed all-pairs work limit applies to each 512-owner tile.
-        if owner % HalfSpaceOracle3::MAX_GENERATORS == 0 {
+        if owner.is_multiple_of(HalfSpaceOracle3::MAX_GENERATORS) {
             self.tile = Budget::default();
         }
         if !self.tile.can_append(&piece.budget) {

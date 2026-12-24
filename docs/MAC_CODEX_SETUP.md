@@ -59,7 +59,7 @@ After installing rustup, run these commands in the repository root:
 
 ```bash
 source "$HOME/.cargo/env"
-rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
+rustup toolchain install 1.101.0 --profile minimal --component rustfmt --component clippy
 rustc --version
 cargo build --workspace --locked
 cargo fmt --check
@@ -69,7 +69,7 @@ python3 scripts/check_m0_spec.py
 python3 scripts/check_reference_packet.py
 ```
 
-`rust-toolchain.toml` selects Rust 1.85.1 automatically. The workspace uses Rust 2024 and f64 scientific states. Checkpoint integrity uses the locked RustCrypto SHA-256 dependencies; [versions/licenses](DEPENDENCIES.md) are recorded. MPI and HDF5 are unnecessary for these serial builds. See the [toolchain/dependency policy](DECISIONS.md#adr-007--serial-workspace-bootstrap-and-deferred-crates) and [illustrated Mac run guide](COUPLED_2D_RESULTS.md) for the available simulations.
+`rust-toolchain.toml` selects Rust 1.101.0 automatically. The workspace uses Rust 2024 and f64 scientific states. Checkpoint integrity uses the locked RustCrypto SHA-256 dependencies; [versions/licenses](DEPENDENCIES.md) are recorded. MPI and HDF5 are unnecessary for these serial builds. See the [toolchain/dependency policy](DECISIONS.md#adr-007--serial-workspace-bootstrap-and-deferred-crates) and [illustrated Mac run guide](COUPLED_2D_RESULTS.md) for the available simulations.
 
 For long `vector-potential` runs, follow the [Mac checkpoint/restart commands](CHECKPOINT_RESTART.md#on-a-mac). Save a copy of the executable, enable `--checkpoint-steps N`, and use that same executable with `--resume path/to/restart.chk` after a shutdown. The original `--checkpoint T` writes an analysis CSV and is not a restart file.
 

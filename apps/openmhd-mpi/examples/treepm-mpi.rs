@@ -45,7 +45,7 @@ fn agree(world: &SimpleCommunicator, bytes: &[u8]) -> Result<[u8; 32]> {
     let h = digest(&[bytes]);
     let mut hashes = vec![0u8; 32 * world.size() as usize];
     world.all_gather_into(&h[..], &mut hashes[..]);
-    if hashes.chunks_exact(32).any(|x| x != h) {
+    if hashes.as_chunks::<32>().0.iter().any(|x| *x != h) {
         return Err("inconsistent MPI input".into());
     }
     Ok(h)
@@ -222,7 +222,7 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
             let mut net = [0.; 3];
             let mut magnitude = 0.;
             let mut potential_energy = 0.;
-            for ((target, a), v) in p.iter().zip(long).zip(reduced.chunks_exact(4)) {
+            for ((target, a), v) in p.iter().zip(long).zip(reduced.as_chunks::<4>().0) {
                 let total: Vec3 = std::array::from_fn(|k| a[k] + v[k]);
                 for (m, x) in net.iter_mut().zip(total) {
                     *m += target.mass() * x;

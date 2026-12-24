@@ -248,10 +248,10 @@ pub fn advance_through<R>(
     let mut calls = 0;
     let mut work = 0.;
     let mut force = |sim: &PeriodicMhd3| -> Result<Vec<Vec3>> {
-        if calls == 1 {
-            if let Some(s) = &mut next {
-                s.drift(&initial, sim)?;
-            }
+        if calls == 1
+            && let Some(s) = &mut next
+        {
+            s.drift(&initial, sim)?;
         }
         let all = catalog(sim, &trial, next.as_ref())?;
         let mut field = evaluate(sim, &all)?;

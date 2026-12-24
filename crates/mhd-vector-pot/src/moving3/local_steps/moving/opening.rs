@@ -746,15 +746,15 @@ fn trial(
                         .map(|(support, cost)| (support.geometry().clone(), cost))
                     }
                     .map_err(LloydError3::Layout)?;
-                    if let Some(p) = profile.as_mut() {
-                        if cost.owners > 0 {
-                            p.local_predictions += local;
-                            p.prediction_clips += cost.owners;
-                            p.prediction_bytes += cost.bytes;
-                            p.lloyd_cells += geometry.cells().len();
-                            p.lloyd_faces += geometry.faces().len();
-                            p.lloyd_global_faces += geometry.faces().len();
-                        }
+                    if let Some(p) = profile.as_mut()
+                        && cost.owners > 0
+                    {
+                        p.local_predictions += local;
+                        p.prediction_clips += cost.owners;
+                        p.prediction_bytes += cost.bytes;
+                        p.lloyd_cells += geometry.cells().len();
+                        p.lloyd_faces += geometry.faces().len();
+                        p.lloyd_global_faces += geometry.faces().len();
                     }
                     Ok(LloydCentroids3::from(&geometry))
                 })

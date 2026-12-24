@@ -49,7 +49,7 @@ fn operations<const N: usize>(
             .map(evaluate)
             .collect::<std::result::Result<_, _>>()?);
     }
-    let owners: Vec<_> = (0..count).map(|i| i % layout.ranks().get()).collect();
+    let owners: Vec<_> = (0..count).map(|i| i % layout.ranks()).collect();
     let packets = layout.packets(&owners, |i| {
         let rows = evaluate(i).map_err(|e| e.to_string())?;
         let mut e = Encoder::new();

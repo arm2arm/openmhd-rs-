@@ -60,7 +60,9 @@ fn put(out: &mut Vec<u8>, word: u64) {
 
 fn words(bytes: &[u8]) -> impl Iterator<Item = u64> + '_ {
     bytes
-        .chunks_exact(8)
+        .as_chunks::<8>()
+        .0
+        .iter()
         .map(|w| u64::from_le_bytes(std::array::from_fn(|k| w[k])))
 }
 

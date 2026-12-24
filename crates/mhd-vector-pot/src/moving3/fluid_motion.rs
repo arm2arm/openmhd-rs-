@@ -34,13 +34,12 @@ impl MeshMotion3 {
     }
 
     pub(super) fn check(self) -> Result<()> {
-        if let Self::Fluid(config) | Self::Planes(config) = self {
-            if config
+        if let Self::Fluid(config) | Self::Planes(config) = self
+            && config
                 .sound_speed_fraction
                 .is_some_and(|x| !(0. ..=1.).contains(&x))
-            {
-                return Err(LloydError3::InvalidSoundSpeedFraction.into());
-            }
+        {
+            return Err(LloydError3::InvalidSoundSpeedFraction.into());
         }
         Ok(())
     }

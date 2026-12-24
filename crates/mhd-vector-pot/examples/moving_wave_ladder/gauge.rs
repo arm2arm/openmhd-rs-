@@ -206,13 +206,19 @@ fn free_part(base: &PeriodicMhd3, gradient: &[Vec3], rule: &str) -> Result<(Vec<
     };
     if let Some(bytes) = file.and_then(|f| std::fs::read(f).ok()) {
         let words: Vec<_> = bytes
-            .chunks_exact(8)
-            .map(|b| f64::from_le_bytes(b.try_into().unwrap()))
+            .as_chunks()
+            .0
+            .iter()
+            .map(|b| f64::from_le_bytes(*b))
             .collect();
         if bytes.len() != 8 + 24 * gradient.len() || words.iter().any(|x| !x.is_finite()) {
             return Err("stored curl-free part does not fit".into());
         }
-        let part = words[1..].chunks_exact(3).map(|v| [v[0], v[1], v[2]]);
+        let part = words[1..]
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .map(|v| [v[0], v[1], v[2]]);
         return Ok((part.collect(), words[0] as usize));
     }
     let (part, iterations) = base.curl_free_part(gradient, tolerance.parse()?)?;

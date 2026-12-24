@@ -343,10 +343,11 @@ impl Curl<'_> {
         if let Some(operator) = self.operator {
             // Any other input, and any overflow, takes the reference path
             // and its error.
-            if a.len() == operator.volume.len() && a.iter().flatten().all(|v| v.is_finite()) {
-                if let Some(result) = operator.plan.apply(a) {
-                    return Ok(result);
-                }
+            if a.len() == operator.volume.len()
+                && a.iter().flatten().all(|v| v.is_finite())
+                && let Some(result) = operator.plan.apply(a)
+            {
+                return Ok(result);
             }
         }
         let gradients = (0..3)
@@ -367,10 +368,10 @@ impl Curl<'_> {
     }
     fn transpose(&self, b: &[Vec3]) -> Vec<Vec3> {
         let _timer = timing::scope("projection/curl-transpose");
-        if let Some(operator) = self.operator {
-            if b.len() == operator.volume.len() {
-                return operator.plan.transpose(&operator.volume, b);
-            }
+        if let Some(operator) = self.operator
+            && b.len() == operator.volume.len()
+        {
+            return operator.plan.transpose(&operator.volume, b);
         }
         // Match Derivatives::gradient's sample-baseline subtraction exactly;
         // neglecting it would not be the transpose of the implemented operator.

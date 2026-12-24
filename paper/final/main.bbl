@@ -1,12 +1,11 @@
-\begin{thebibliography}{92}
+\begin{thebibliography}{95}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Amrouche et~al.(1998)Amrouche, Bernardi, Dauge, and
-  Girault]{amrouche1998}
+\bibitem[Amrouche et~al.(1998)Amrouche, Bernardi, Dauge, and Girault]{amrouche1998}
 C.~Amrouche, C.~Bernardi, M.~Dauge, and V.~Girault.
 \newblock {Vector potentials in three-dimensional non-smooth domains}.
 \newblock \emph{Math. Methods Appl. Sci.}, 21:\penalty0 823, 1998.
@@ -17,6 +16,12 @@ J.~S. Bagla, S.~Engineer, and T.~Padmanabhan.
 \newblock {Scaling Relations for Gravitational Collapse in Two Dimensions}.
 \newblock arXiv:astro-ph/9707330, 1997.
 \newblock URL \url{https://arxiv.org/abs/astro-ph/9707330}.
+
+\bibitem[Balbus and Hawley(1991)]{balbushawley1991}
+Steven~A. Balbus and John~F. Hawley.
+\newblock A powerful local shear instability in weakly magnetized disks. {I}. linear analysis.
+\newblock \emph{The Astrophysical Journal}, 376:\penalty0 214--222, 1991.
+\newblock \doi{10.1086/170270}.
 
 \bibitem[Barnes(2012)]{barnes2012}
 J.~E. Barnes.
@@ -35,20 +40,17 @@ Josh Barnes and Piet Hut.
 J.~Basch, L.~J. Guibas, and J.~Hershberger.
 \newblock {Kinetic data structures (author-hosted manuscript)}.
 \newblock author manuscript, n.d.
-\newblock URL
-  \url{https://graphics.stanford.edu/courses/cs268-11-spring/notes/kinetic.pdf}.
+\newblock URL \url{https://graphics.stanford.edu/courses/cs268-11-spring/notes/kinetic.pdf}.
 
 \bibitem[Black(1981)]{black1981}
 J.~H. Black.
 \newblock {The physical state of primordial intergalactic clouds}.
 \newblock \emph{MNRAS}, 197:\penalty0 553, 1981.
-\newblock URL
-  \url{https://articles.adsabs.harvard.edu/pdf/1981MNRAS.197..553B}.
+\newblock URL \url{https://articles.adsabs.harvard.edu/pdf/1981MNRAS.197..553B}.
 
 \bibitem[Brio and Wu(1988)]{brio1988}
 M.~Brio and C.~C. Wu.
-\newblock {An upwind differencing scheme for the equations of ideal
-  magnetohydrodynamics}.
+\newblock {An upwind differencing scheme for the equations of ideal magnetohydrodynamics}.
 \newblock J. Comput. Phys. 75, 400, 1988.
 \newblock Named entry in the repository knowledge graph.
 
@@ -56,8 +58,7 @@ M.~Brio and C.~C. Wu.
 R.~Cen.
 \newblock {A hydrodynamic approach to cosmology: methodology}.
 \newblock \emph{ApJS}, 78:\penalty0 341, 1992.
-\newblock URL
-  \url{https://articles.adsabs.harvard.edu/pdf/1992ApJS...78..341C}.
+\newblock URL \url{https://articles.adsabs.harvard.edu/pdf/1992ApJS...78..341C}.
 
 \bibitem[CODATA(2022)]{codata}
 NIST~/ CODATA.
@@ -75,21 +76,18 @@ P.~Colella and M.~D. Sekora.
 I.~Datta and D.~Crews.
 \newblock {MHD BC (technical note)}.
 \newblock technical note, 2023.
-\newblock URL
-  \url{https://faculty.washington.edu/shumlak/WARPX/html/mhd_bc.pdf}.
+\newblock URL \url{https://faculty.washington.edu/shumlak/WARPX/html/mhd_bc.pdf}.
 \newblock Notes entry in the repository knowledge graph.
 
 \bibitem[Davé et~al.(1999)Davé, Hernquist, Katz, and Weinberg]{dave1999}
 R.~Davé, L.~Hernquist, N.~Katz, and D.~H. Weinberg.
-\newblock {The low-redshift Lyman alpha forest in cold dark matter
-  cosmologies}.
+\newblock {The low-redshift Lyman alpha forest in cold dark matter cosmologies}.
 \newblock \emph{ApJ}, 511:\penalty0 521, 1999.
 \newblock URL \url{https://arxiv.org/abs/astro-ph/9807177}.
 
 \bibitem[Dehnen(2001)]{dehnen2001}
 W.~Dehnen.
-\newblock {Towards optimal softening in 3D N-body codes: I. Minimizing the
-  force error}.
+\newblock {Towards optimal softening in 3D N-body codes: I. Minimizing the force error}.
 \newblock \emph{MNRAS}, 324:\penalty0 273, 2001.
 \newblock URL \url{https://arxiv.org/abs/astro-ph/0011568}.
 
@@ -114,25 +112,22 @@ AREPO developers.
 
 \bibitem[developers(2018)]{mlv}
 Meshless~Voronoi developers.
-\newblock {Meshless Voronoi 0.7.2 Rust crate (Meshless Voronoi on the GPU, ACM
-  TOG 37(6), 2018)}.
+\newblock {Meshless Voronoi 0.7.2 Rust crate (Meshless Voronoi on the GPU, ACM TOG 37(6), 2018)}.
 \newblock software, 2018.
 \newblock URL \url{https://crates.io/crates/meshless_voronoi}.
-\newblock Software entry (crate exttt{meshless\_voronoi}) in the repository
-  knowledge graph.
+\newblock Software entry (crate exttt{meshless\_voronoi}) in the repository knowledge graph.
 
 \bibitem[Eddington(1916)]{eddington1916}
 A.~S. Eddington.
 \newblock {The distribution of stars in globular clusters}.
 \newblock \emph{MNRAS}, 76:\penalty0 572, 1916.
-\newblock URL
-  \url{https://articles.adsabs.harvard.edu/pdf/1916MNRAS..76..572E}.
+\newblock URL \url{https://articles.adsabs.harvard.edu/pdf/1916MNRAS..76..572E}.
 
-\bibitem[Eisenstein and Hu(1998)]{eisenstein1998}
-Daniel~J. Eisenstein and Wayne Hu.
-\newblock Baryonic features in the matter transfer function.
-\newblock \emph{The Astrophysical Journal}, 496:\penalty0 605--614, 1998.
-\newblock \doi{10.1086/305424}.
+\bibitem[Evrard(1988)]{evrard1988}
+August~E. Evrard.
+\newblock Beyond {N}-body: {3D} cosmological gas dynamics.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 235:\penalty0 911--934, 1988.
+\newblock \doi{10.1093/mnras/235.3.911}.
 
 \bibitem[Faucher-Giguère(2020)]{fauchergiguere2020}
 C.-A. Faucher-Giguère.
@@ -150,32 +145,26 @@ D.~J. Fixsen.
 
 \bibitem[Gardiner and Stone(2008)]{gardiner2008}
 T.~A. Gardiner and J.~M. Stone.
-\newblock {An Unsplit Godunov Method for Ideal MHD via Constrained Transport in
-  Three Dimensions}.
+\newblock {An Unsplit Godunov Method for Ideal MHD via Constrained Transport in Three Dimensions}.
 \newblock arXiv:0712.2634, 2008.
 \newblock URL \url{https://arxiv.org/abs/0712.2634}.
 \newblock J.Comput.Phys.227:4123-4141,2008.
 
 \bibitem[Gressel et~al.(2015)Gressel, Turner, Nelson, and McNally]{gressel2015}
 Oliver Gressel, Neal~J. Turner, Richard~P. Nelson, and Colin~P. McNally.
-\newblock {Global simulations of protoplanetary disks with ohmic resistivity
-  and ambipolar diffusion}.
+\newblock {Global simulations of protoplanetary disks with ohmic resistivity and ambipolar diffusion}.
 \newblock arXiv:1501.05431, 2015.
 \newblock URL \url{https://arxiv.org/abs/1501.05431}.
 
-\bibitem[Gressel et~al.(2020)Gressel, Ramsey, Brinch, Nelson, Turner, and
-  Bruderer]{gressel2020}
-Oliver Gressel, Jon~P. Ramsey, Christian Brinch, Richard~P. Nelson, Neal~J.
-  Turner, and Simon Bruderer.
-\newblock {Global Hydromagnetic Simulations of Protoplanetary Disks with
-  Stellar Irradiation and Simplified Thermochemistry}.
+\bibitem[Gressel et~al.(2020)Gressel, Ramsey, Brinch, Nelson, Turner, and Bruderer]{gressel2020}
+Oliver Gressel, Jon~P. Ramsey, Christian Brinch, Richard~P. Nelson, Neal~J. Turner, and Simon Bruderer.
+\newblock {Global Hydromagnetic Simulations of Protoplanetary Disks with Stellar Irradiation and Simplified Thermochemistry}.
 \newblock arXiv:2005.03431, 2020.
 \newblock URL \url{https://arxiv.org/abs/2005.03431}.
 
 \bibitem[Haardt and Madau(1996)]{haardt1996}
 F.~Haardt and P.~Madau.
-\newblock {Radiative transfer in a clumpy universe. II. The ultraviolet
-  extragalactic background}.
+\newblock {Radiative transfer in a clumpy universe. II. The ultraviolet extragalactic background}.
 \newblock \emph{ApJ}, 461:\penalty0 20, 1996.
 \newblock URL \url{https://arxiv.org/abs/astro-ph/9509093}.
 
@@ -186,8 +175,7 @@ E.~Hairer.
 \newblock URL \url{https://www.unige.ch/~hairer/poly_geoint/week2.pdf}.
 \newblock Notes entry in the repository knowledge graph.
 
-\bibitem[Harris et~al.(2020)Harris, Millman, van~der Walt,
-  et~al.]{harris2020numpy}
+\bibitem[Harris et~al.(2020)Harris, Millman, van~der Walt, et~al.]{harris2020numpy}
 Charles~R. Harris, K.~Jarrod Millman, St{\'e}fan~J. van~der Walt, et~al.
 \newblock Array programming with numpy.
 \newblock \emph{Nature}, 585:\penalty0 357--362, 2020.
@@ -195,15 +183,19 @@ Charles~R. Harris, K.~Jarrod Millman, St{\'e}fan~J. van~der Walt, et~al.
 
 \bibitem[Harten et~al.(1983)Harten, Lax, and van Leer]{harten1983}
 A.~Harten, P.~D. Lax, and B.~van Leer.
-\newblock {On upstream differencing and Godunov-type schemes for hyperbolic
-  conservation laws}.
+\newblock {On upstream differencing and Godunov-type schemes for hyperbolic conservation laws}.
 \newblock SIAM Rev. 25, 35, 1983.
 \newblock Named entry in the repository knowledge graph.
 
+\bibitem[Hernquist(1990)]{hernquist1990}
+Lars Hernquist.
+\newblock An analytical model for spherical galaxies and bulges.
+\newblock \emph{The Astrophysical Journal}, 356:\penalty0 359--364, 1990.
+\newblock \doi{10.1086/168845}.
+
 \bibitem[Heun(1900)]{heun1900}
 K.~Heun.
-\newblock {Neue Methoden zur approximativen Integration der
-  Differentialgleichungen einer unabhängigen Veränderlichen}.
+\newblock {Neue Methoden zur approximativen Integration der Differentialgleichungen einer unabhängigen Veränderlichen}.
 \newblock Z. Math. Phys. 45, 23, 1900.
 \newblock Named entry in the repository knowledge graph.
 
@@ -216,8 +208,7 @@ S.~Heß and V.~Springel.
 \bibitem[Hopkins(2015)]{hopkins2015gizmo}
 Philip~F. Hopkins.
 \newblock A new class of accurate, mesh-free hydrodynamic simulation methods.
-\newblock \emph{Monthly Notices of the Royal Astronomical Society},
-  450:\penalty0 53--110, 2015.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 450:\penalty0 53--110, 2015.
 \newblock \doi{10.1093/mnras/stv195}.
 
 \bibitem[Hunter(2007)]{hunter2007matplotlib}
@@ -234,69 +225,55 @@ N.~Katz, D.~H. Weinberg, and L.~Hernquist.
 
 \bibitem[Khalatyan(2026{\natexlab{a}})]{khalatyan2026equations}
 Arman Khalatyan.
-\newblock Magnetic fields on a moving mesh: {OpenMHD-RS} in equations, plots
-  and movies.
-\newblock
-  \url{https://arm2arm.github.io/blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html},
-  2026{\natexlab{a}}.
+\newblock Magnetic fields on a moving mesh: {OpenMHD-RS} in equations, plots and movies.
+\newblock \url{https://arm2arm.github.io/blog/openmhd-rs-in-equations-plots-and-movies-02-12-2026.html}, 2026{\natexlab{a}}.
 \newblock Blog post, 2 December 2026.
 
 \bibitem[Khalatyan(2026{\natexlab{b}})]{khalatyan2026merger}
 Arman Khalatyan.
 \newblock An interactive {3D} galaxy merger.
-\newblock \url{https://arm2arm.github.io/blog/interactive-galaxy-merger.html},
-  2026{\natexlab{b}}.
+\newblock \url{https://arm2arm.github.io/blog/interactive-galaxy-merger.html}, 2026{\natexlab{b}}.
 \newblock Blog post, 4 December 2026.
 
 \bibitem[Khalatyan(2026{\natexlab{c}})]{khalatyan2026progress}
 Arman Khalatyan.
 \newblock {OpenMHD-RS} development progress report.
-\newblock
-  \url{https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html},
-  2026{\natexlab{c}}.
+\newblock \url{https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html}, 2026{\natexlab{c}}.
 \newblock Blog post, 11 December 2026, updated 17 December 2026.
 
 \bibitem[Khalatyan(2026{\natexlab{d}})]{khalatyan2026redefining}
 Arman Khalatyan.
-\newblock Redefining research: When {AI} does the science, who becomes the
-  scientist?
-\newblock
-  \url{https://arm2arm.github.io/blog/redefining-research-ai-and-scientific-expertise-07-11-2026.html},
-  2026{\natexlab{d}}.
+\newblock Redefining research: When {AI} does the science, who becomes the scientist?
+\newblock \url{https://arm2arm.github.io/blog/redefining-research-ai-and-scientific-expertise-07-11-2026.html}, 2026{\natexlab{d}}.
 \newblock Blog post, 8 November 2026.
 
 \bibitem[Li et~al.(2019)Li, Passmore, and Paulson]{li2019}
 W.~Li, G.~O. Passmore, and L.~C. Paulson.
-\newblock {Deciding Univariate Polynomial Problems Using Untrusted Certificates
-  in Isabelle/HOL}.
+\newblock {Deciding Univariate Polynomial Problems Using Untrusted Certificates in Isabelle/HOL}.
 \newblock \emph{J. Autom. Reasoning}, 62:\penalty0 69–91, 2019.
 \newblock URL \url{https://doi.org/10.1007/s10817-017-9424-6}.
 
 \bibitem[Lloyd(1982)]{lloyd1982}
 Stuart~P. Lloyd.
 \newblock Least squares quantization in pcm.
-\newblock \emph{IEEE Transactions on Information Theory}, 28:\penalty0
-  129--137, 1982.
+\newblock \emph{IEEE Transactions on Information Theory}, 28:\penalty0 129--137, 1982.
 \newblock \doi{10.1109/TIT.1982.1056489}.
 
 \bibitem[Mamajek et~al.(2015)Mamajek, Prša, Torres, et~al.]{mamajek2015}
 E.~E. Mamajek, A.~Prša, G.~Torres, et~al.
-\newblock {IAU 2015 Resolution B3 on recommended nominal conversion constants
-  for selected solar and planetary properties}.
+\newblock {IAU 2015 Resolution B3 on recommended nominal conversion constants for selected solar and planetary properties}.
 \newblock arXiv:1510.07674, 2015.
 \newblock URL \url{https://arxiv.org/abs/1510.07674}.
 
 \bibitem[Martel and Shapiro(1998)]{martel1998}
 H.~Martel and P.~R. Shapiro.
-\newblock {A Convenient Set of Comoving Cosmological Variables and Their
-  Application}.
+\newblock {A Convenient Set of Comoving Cosmological Variables and Their Application}.
 \newblock arXiv:astro-ph/9710119, 1998.
 \newblock URL \url{https://arxiv.org/abs/astro-ph/9710119}.
 
 \bibitem[Minoshima and Miyoshi(2021)]{minoshima2021}
 T.~Minoshima and T.~Miyoshi.
-\newblock {A low-dissipation HLLD approximate Riemann solver for a very wide
-  range of Mach numbers}.
+\newblock {A low-dissipation HLLD approximate Riemann solver for a very wide range of Mach numbers}.
 \newblock J. Comput. Phys. (arXiv:2108.04991), 2021.
 \newblock URL \url{https://arxiv.org/abs/2108.04991}.
 
@@ -304,48 +281,38 @@ T.~Minoshima and T.~Miyoshi.
 T.~Miyoshi, T.~Minoshima, and Y.~Matsumoto.
 \newblock {CANS+ numerical-method documentation: Riemann solvers}.
 \newblock online documentation, n.d.
-\newblock URL
-  \url{https://www.astro.phys.s.chiba-u.ac.jp/cans/doc/riemann.html}.
+\newblock URL \url{https://www.astro.phys.s.chiba-u.ac.jp/cans/doc/riemann.html}.
 \newblock Notes entry in the repository knowledge graph.
 
 \bibitem[Miyoshi and Kusano(2005)]{miyoshi2005hlld}
 Takashi Miyoshi and Kanya Kusano.
-\newblock A multi-state hll approximate riemann solver for ideal
-  magnetohydrodynamics.
-\newblock \emph{Journal of Computational Physics}, 208:\penalty0 315--344,
-  2005.
+\newblock A multi-state hll approximate riemann solver for ideal magnetohydrodynamics.
+\newblock \emph{Journal of Computational Physics}, 208:\penalty0 315--344, 2005.
 \newblock \doi{10.1016/j.jcp.2005.02.017}.
 
 \bibitem[Mocz et~al.(2014)Mocz, Vogelsberger, and Hernquist]{mocz2014}
 P.~Mocz, M.~Vogelsberger, and L.~Hernquist.
-\newblock {A constrained transport scheme for MHD on unstructured static and
-  moving meshes}.
+\newblock {A constrained transport scheme for MHD on unstructured static and moving meshes}.
 \newblock \emph{MNRAS}, 442:\penalty0 43, 2014.
 \newblock \doi{10.1093/mnras/stu865}.
 \newblock URL \url{https://arxiv.org/abs/1402.5963}.
 
-\bibitem[Mocz et~al.(2015)Mocz, Vogelsberger, Pakmor, Genel, Springel, and
-  Hernquist]{mocz2015}
+\bibitem[Mocz et~al.(2015)Mocz, Vogelsberger, Pakmor, Genel, Springel, and Hernquist]{mocz2015}
 P.~Mocz, M.~Vogelsberger, R.~Pakmor, S.~Genel, V.~Springel, and L.~Hernquist.
-\newblock {Reducing noise in moving-grid codes with strongly-centroidal Lloyd
-  mesh regularization}.
+\newblock {Reducing noise in moving-grid codes with strongly-centroidal Lloyd mesh regularization}.
 \newblock \emph{MNRAS}, 452:\penalty0 3853, 2015.
 \newblock URL \url{https://arxiv.org/abs/1503.07868}.
 
-\bibitem[Mocz et~al.(2016)Mocz, Pakmor, Springel, Vogelsberger, Marinacci, and
-  Hernquist]{mocz2016}
-P.~Mocz, R.~Pakmor, V.~Springel, M.~Vogelsberger, F.~Marinacci, and
-  L.~Hernquist.
-\newblock {A moving mesh unstaggered constrained transport scheme for
-  magnetohydrodynamics}.
+\bibitem[Mocz et~al.(2016)Mocz, Pakmor, Springel, Vogelsberger, Marinacci, and Hernquist]{mocz2016}
+P.~Mocz, R.~Pakmor, V.~Springel, M.~Vogelsberger, F.~Marinacci, and L.~Hernquist.
+\newblock {A moving mesh unstaggered constrained transport scheme for magnetohydrodynamics}.
 \newblock \emph{MNRAS}, 463:\penalty0 477, 2016.
 \newblock \doi{10.1093/mnras/stw2004}.
 \newblock URL \url{https://arxiv.org/abs/1606.02310}.
 
 \bibitem[Morton(1966)]{morton1966}
 G.~M. Morton.
-\newblock {A computer oriented geodetic data base and a new technique in file
-  sequencing}.
+\newblock {A computer oriented geodetic data base and a new technique in file sequencing}.
 \newblock IBM technical report, 1966.
 \newblock Named entry in the repository knowledge graph.
 
@@ -357,8 +324,7 @@ J.~F. Navarro, C.~S. Frenk, and S.~D.~M. White.
 
 \bibitem[Neumaier(1974)]{neumaier1974}
 A.~Neumaier.
-\newblock {Rundungsfehleranalyse einiger Verfahren zur Summation endlicher
-  Summen}.
+\newblock {Rundungsfehleranalyse einiger Verfahren zur Summation endlicher Summen}.
 \newblock Z. Angew. Math. Mech. 54, 39, 1974.
 \newblock Named entry in the repository knowledge graph.
 
@@ -371,8 +337,7 @@ NIST.
 
 \bibitem[Orszag and Tang(1979)]{orszag1979}
 S.~A. Orszag and C.-M. Tang.
-\newblock {Small-scale structure of two-dimensional magnetohydrodynamic
-  turbulence}.
+\newblock {Small-scale structure of two-dimensional magnetohydrodynamic turbulence}.
 \newblock J. Fluid Mech. 90, 129, 1979.
 \newblock Named entry in the repository knowledge graph.
 
@@ -386,21 +351,18 @@ R.~Pakmor, A.~Bauer, and V.~Springel.
 \bibitem[Pakmor and Springel(2013)]{pakmor2013mhd}
 R{\"u}diger Pakmor and Volker Springel.
 \newblock Simulations of magnetic fields in isolated disc galaxies.
-\newblock \emph{Monthly Notices of the Royal Astronomical Society},
-  432:\penalty0 176--193, 2013.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 432:\penalty0 176--193, 2013.
 \newblock \doi{10.1093/mnras/stt428}.
 
 \bibitem[Pakmor et~al.(2016)Pakmor, Springel, Bauer, et~al.]{pakmor2016arepo}
 R{\"u}diger Pakmor, Volker Springel, Andreas Bauer, et~al.
 \newblock Improving the convergence properties of the moving-mesh code arepo.
-\newblock \emph{Monthly Notices of the Royal Astronomical Society},
-  455:\penalty0 1134--1143, 2016.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 455:\penalty0 1134--1143, 2016.
 \newblock \doi{10.1093/mnras/stv2380}.
 
 \bibitem[Pang and Wu(2024)]{pang2024}
 D.~Pang and K.~Wu.
-\newblock {Provably positivity-preserving constrained transport (PPCT)
-  second-order scheme for ideal magnetohydrodynamics}.
+\newblock {Provably positivity-preserving constrained transport (PPCT) second-order scheme for ideal magnetohydrodynamics}.
 \newblock arXiv:2410.05173, 2024.
 \newblock URL \url{https://arxiv.org/abs/2410.05173}.
 
@@ -412,8 +374,7 @@ H.~C. Plummer.
 
 \bibitem[Price and Monaghan(2007)]{price2007}
 D.~J. Price and J.~J. Monaghan.
-\newblock {An energy-conserving formalism for adaptive gravitational force
-  softening in SPH and N-body codes}.
+\newblock {An energy-conserving formalism for adaptive gravitational force softening in SPH and N-body codes}.
 \newblock \emph{MNRAS}, 374:\penalty0 1347, 2007.
 \newblock URL \url{https://arxiv.org/abs/astro-ph/0610872}.
 
@@ -426,41 +387,33 @@ CGAL project.
 
 \bibitem[Prša et~al.(2016)Prša, Harmanec, Torres, et~al.]{prsa2016}
 A.~Prša, P.~Harmanec, G.~Torres, et~al.
-\newblock {Nominal values for selected solar and planetary quantities: IAU 2015
-  Resolution B3}.
+\newblock {Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3}.
 \newblock \emph{AJ}, 152:\penalty0 41, 2016.
 \newblock \doi{10.3847/0004-6256/152/2/41}.
 \newblock URL \url{https://arxiv.org/abs/1605.09788}.
 
 \bibitem[Restrepo(2026)]{restrepo2026_rr26}
 S.~Rendon Restrepo.
-\newblock {Self-gravity in thin protoplanetary discs: 2. Numerical convergence
-  solved and revealing the overestimation in mass of formed planets with
-  softening}.
+\newblock {Self-gravity in thin protoplanetary discs: 2. Numerical convergence solved and revealing the overestimation in mass of formed planets with softening}.
 \newblock arXiv:2605.13461, 2026.
 \newblock URL \url{https://arxiv.org/abs/2605.13461}.
 
 \bibitem[Restrepo and Gressel(2026)]{restrepo2026}
 S.~Rendon Restrepo and O.~Gressel.
-\newblock {An efficient spectral Poisson solver for the nirvana-III code: the
-  shearing-box case with vertical vacuum boundary conditions}.
+\newblock {An efficient spectral Poisson solver for the nirvana-III code: the shearing-box case with vertical vacuum boundary conditions}.
 \newblock arXiv:2510.10070, 2026.
 \newblock URL \url{https://arxiv.org/abs/2510.10070}.
 \newblock A\&A 706, A65 (2026).
 
-\bibitem[Restrepo et~al.(2025{\natexlab{a}})Restrepo, Rometsch, Ziegler, and
-  Gressel]{restrepo2025b}
+\bibitem[Restrepo et~al.(2025{\natexlab{a}})Restrepo, Rometsch, Ziegler, and Gressel]{restrepo2025b}
 S.~Rendon Restrepo, T.~Rometsch, U.~Ziegler, and O.~Gressel.
-\newblock {Self-gravity in thin protoplanetary discs: 1. The smoothing-length
-  approximation versus the exact self-gravity kernel}.
+\newblock {Self-gravity in thin protoplanetary discs: 1. The smoothing-length approximation versus the exact self-gravity kernel}.
 \newblock arXiv:2506.10812, 2025{\natexlab{a}}.
 \newblock URL \url{https://arxiv.org/abs/2506.10812}.
 
-\bibitem[Restrepo et~al.(2025{\natexlab{b}})Restrepo, Ziegler, Villenave, and
-  Gressel]{restrepo2025a}
+\bibitem[Restrepo et~al.(2025{\natexlab{b}})Restrepo, Ziegler, Villenave, and Gressel]{restrepo2025a}
 S.~Rendon Restrepo, U.~Ziegler, M.~Villenave, and O.~Gressel.
-\newblock {Gravito-turbulent bi-fluid protoplanetary discs I. An analytical
-  perspective to stratification}.
+\newblock {Gravito-turbulent bi-fluid protoplanetary discs I. An analytical perspective to stratification}.
 \newblock arXiv:2503.13136, 2025{\natexlab{b}}.
 \newblock URL \url{https://arxiv.org/abs/2503.13136}.
 \newblock A\&A 697, A126 (2025).
@@ -474,29 +427,25 @@ A.~Riols and H.~Latter.
 
 \bibitem[Riols et~al.(2017)Riols, Latter, and Paardekooper]{riols2017}
 A.~Riols, H.~Latter, and S.-J. Paardekooper.
-\newblock {Gravito-turbulence and the excitation of small-scale parametric
-  instability in astrophysical discs}.
+\newblock {Gravito-turbulence and the excitation of small-scale parametric instability in astrophysical discs}.
 \newblock arXiv:1706.06537, 2017.
 \newblock URL \url{https://arxiv.org/abs/1706.06537}.
 
 \bibitem[Riols et~al.(2020)Riols, Roux, Latter, and Lesur]{riols2020}
 A.~Riols, B.~Roux, H.~Latter, and G.~Lesur.
-\newblock {Dust dynamics and vertical settling in gravitoturbulent
-  protoplanetary discs}.
+\newblock {Dust dynamics and vertical settling in gravitoturbulent protoplanetary discs}.
 \newblock arXiv:2003.01167, 2020.
 \newblock URL \url{https://arxiv.org/abs/2003.01167}.
 
 \bibitem[Romera-Paredes et~al.(2024)]{romera2024funsearch}
 Bernardino Romera-Paredes et~al.
-\newblock Mathematical discoveries from program search with large language
-  models.
+\newblock Mathematical discoveries from program search with large language models.
 \newblock \emph{Nature}, 625:\penalty0 468--475, 2024.
 \newblock \doi{10.1038/s41586-023-06924-6}.
 
 \bibitem[Rusanov(1961)]{rusanov1961}
 V.~V. Rusanov.
-\newblock {The calculation of the interaction of non-stationary shock waves
-  with obstacles}.
+\newblock {The calculation of the interaction of non-stationary shock waves with obstacles}.
 \newblock USSR Comput. Math. Math. Phys. 1, 267, 1961.
 \newblock Named entry in the repository knowledge graph.
 
@@ -508,69 +457,57 @@ M.~Sagraloff and K.~Mehlhorn.
 
 \bibitem[Sawala et~al.(2024)]{sawala2024}
 T.~Sawala et~al.
-\newblock {Apocalypse When? No Certainty of a Milky Way – Andromeda
-  Collision}.
+\newblock {Apocalypse When? No Certainty of a Milky Way – Andromeda Collision}.
 \newblock arXiv:2408.00064, 2024.
 \newblock URL \url{https://arxiv.org/abs/2408.00064}.
 
 \bibitem[Schwarzschild(1979)]{schwarzschild1979}
 M.~Schwarzschild.
-\newblock {A numerical model for a triaxial stellar system in dynamical
-  equilibrium}.
+\newblock {A numerical model for a triaxial stellar system in dynamical equilibrium}.
 \newblock \emph{ApJ}, 232:\penalty0 236, 1979.
-\newblock URL
-  \url{https://articles.adsabs.harvard.edu/pdf/1979ApJ...232..236S}.
+\newblock URL \url{https://articles.adsabs.harvard.edu/pdf/1979ApJ...232..236S}.
 
 \bibitem[Secchi(2024)]{secchi2024}
 P.~Secchi.
-\newblock {A note on ideal magneto-hydrodynamics with perfectly conducting
-  boundary conditions in the quarter space}.
+\newblock {A note on ideal magneto-hydrodynamics with perfectly conducting boundary conditions in the quarter space}.
 \newblock arXiv:2411.09352, 2024.
 \newblock URL \url{https://arxiv.org/abs/2411.09352}.
 
 \bibitem[Seibold(2008)]{seibold2008}
 B.~Seibold.
-\newblock {Minimal positive stencils in meshfree finite difference methods for
-  the Poisson equation}.
+\newblock {Minimal positive stencils in meshfree finite difference methods for the Poisson equation}.
 \newblock \emph{Comput. Methods Appl. Mech. Engrg.}, 198:\penalty0 592, 2008.
 \newblock \doi{10.1016/j.cma.2008.09.001}.
 \newblock URL \url{https://arxiv.org/abs/0802.2674}.
 
 \bibitem[Simon and Mandal(2018)]{simon2018}
 S.~Simon and J.~C. Mandal.
-\newblock {A cure for numerical shock instability in HLLC Riemann solver using
-  antidiffusion control}.
+\newblock {A cure for numerical shock instability in HLLC Riemann solver using antidiffusion control}.
 \newblock arXiv:1803.04954, 2018.
 \newblock URL \url{https://arxiv.org/abs/1803.04954}.
 
 \bibitem[Springel and Hernquist(2003)]{springel2003}
 V.~Springel and L.~Hernquist.
-\newblock {Cosmological smoothed particle hydrodynamics simulations: a hybrid
-  multiphase model for star formation}.
+\newblock {Cosmological smoothed particle hydrodynamics simulations: a hybrid multiphase model for star formation}.
 \newblock \emph{MNRAS}, 339:\penalty0 289, 2003.
 \newblock URL \url{https://arxiv.org/abs/astro-ph/0206393}.
 
 \bibitem[Springel(2005)]{springel2005gadget2}
 Volker Springel.
 \newblock The cosmological simulation code gadget-2.
-\newblock \emph{Monthly Notices of the Royal Astronomical Society},
-  364:\penalty0 1105--1134, 2005.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 364:\penalty0 1105--1134, 2005.
 \newblock \doi{10.1111/j.1365-2966.2005.09655.x}.
 
 \bibitem[Springel(2010)]{springel2010arepo}
 Volker Springel.
-\newblock E pur si muove: Galilean-invariant cosmological hydrodynamical
-  simulations on a moving mesh.
-\newblock \emph{Monthly Notices of the Royal Astronomical Society},
-  401:\penalty0 791--851, 2010.
+\newblock E pur si muove: Galilean-invariant cosmological hydrodynamical simulations on a moving mesh.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 401:\penalty0 791--851, 2010.
 \newblock \doi{10.1111/j.1365-2966.2009.15715.x}.
 
-\bibitem[Springel et~al.(2021)Springel, Pakmor, Zier, and
-  Reinecke]{springel2021gadget4}
+\bibitem[Springel et~al.(2021)Springel, Pakmor, Zier, and Reinecke]{springel2021gadget4}
 Volker Springel, R{\"u}diger Pakmor, Oliver Zier, and Martin Reinecke.
 \newblock Simulating cosmic structure formation with the gadget-4 code.
-\newblock \emph{Monthly Notices of the Royal Astronomical Society},
-  506:\penalty0 2871--2949, 2021.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 506:\penalty0 2871--2949, 2021.
 \newblock \doi{10.1093/mnras/stab1855}.
 
 \bibitem[Springel et~al.(2026)Springel, Mayer, and Pakmor]{springel2026moving}
@@ -581,67 +518,65 @@ Volker Springel, Alexander~C. Mayer, and R{\"u}diger Pakmor.
 
 \bibitem[Stone et~al.(2020)Stone, Tomida, White, and Felker]{stone2020athenapp}
 James~M. Stone, Kengo Tomida, Christopher~J. White, and Kyle~G. Felker.
-\newblock The athena++ adaptive mesh refinement framework: Design and
-  magnetohydrodynamic solvers.
-\newblock \emph{The Astrophysical Journal Supplement Series}, 249:\penalty0 4,
-  2020.
+\newblock The athena++ adaptive mesh refinement framework: Design and magnetohydrodynamic solvers.
+\newblock \emph{The Astrophysical Journal Supplement Series}, 249:\penalty0 4, 2020.
 \newblock \doi{10.3847/1538-4365/ab929b}.
 
 \bibitem[Suresh and Huynh(1997)]{suresh1997}
 A.~Suresh and H.~T. Huynh.
-\newblock {Accurate monotonicity-preserving schemes with Runge–Kutta time
-  stepping}.
+\newblock {Accurate monotonicity-preserving schemes with Runge–Kutta time stepping}.
 \newblock \emph{J. Comput. Phys.}, 136:\penalty0 83, 1997.
 
 \bibitem[Takahashi and Yamada(2013)]{takahashi2013}
 K.~Takahashi and S.~Yamada.
-\newblock {Exact Riemann solver for ideal magnetohydrodynamics that can handle
-  all types of intermediate shocks and switch-on/off waves}.
+\newblock {Exact Riemann solver for ideal magnetohydrodynamics that can handle all types of intermediate shocks and switch-on/off waves}.
 \newblock \emph{J. Plasma Phys.}, 80:\penalty0 255, 2013.
 \newblock \doi{10.1017/S0022377813001268}.
 \newblock URL \url{https://arxiv.org/abs/1310.2330}.
 
+\bibitem[Toro et~al.(1994)Toro, Spruce, and Speares]{toro1994hllc}
+E.~F. Toro, M.~Spruce, and W.~Speares.
+\newblock Restoration of the contact surface in the {HLL-Riemann} solver.
+\newblock \emph{Shock Waves}, 4:\penalty0 25--34, 1994.
+\newblock \doi{10.1007/BF01414629}.
+
 \bibitem[van~der Marel et~al.(2012)]{dermarel2012}
 R.~P. van~der Marel et~al.
-\newblock {The M31 Velocity Vector. II. Radial Orbit Towards the Milky Way and
-  Implied Local Group Mass}.
+\newblock {The M31 Velocity Vector. II. Radial Orbit Towards the Milky Way and Implied Local Group Mass}.
 \newblock arXiv:1205.6864, 2012.
 \newblock URL \url{https://arxiv.org/abs/1205.6864}.
 
-\bibitem[Virtanen et~al.(2020)Virtanen, Gommers, Oliphant,
-  et~al.]{virtanen2020scipy}
+\bibitem[Virtanen et~al.(2020)Virtanen, Gommers, Oliphant, et~al.]{virtanen2020scipy}
 Pauli Virtanen, Ralf Gommers, Travis~E. Oliphant, et~al.
 \newblock Scipy 1.0: fundamental algorithms for scientific computing in python.
 \newblock \emph{Nature Methods}, 17:\penalty0 261--272, 2020.
 \newblock \doi{10.1038/s41592-019-0686-2}.
 
+\bibitem[Vogelsberger et~al.(2013)Vogelsberger, Genel, Sijacki, Torrey, Springel, and Hernquist]{vogelsberger2013}
+Mark Vogelsberger, Shy Genel, Debora Sijacki, Paul Torrey, Volker Springel, and Lars Hernquist.
+\newblock A model for cosmological simulations of galaxy formation physics.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 436:\penalty0 3031--3067, 2013.
+\newblock \doi{10.1093/mnras/stt1789}.
+
 \bibitem[Voronoi(1908)]{voronoi1908}
 G.~Voronoi.
-\newblock {Nouvelles applications des paramètres continus à la théorie des
-  formes quadratiques (deuxième mémoire)}.
+\newblock {Nouvelles applications des paramètres continus à la théorie des formes quadratiques (deuxième mémoire)}.
 \newblock J. reine angew. Math. 134, 198, 1908.
 \newblock Named entry in the repository knowledge graph.
 
 \bibitem[Wu and Shu(2019)]{wu2019}
 K.~Wu and C.-W. Shu.
-\newblock {Provably positive high-order schemes for ideal magnetohydrodynamics:
-  analysis on general meshes}.
+\newblock {Provably positive high-order schemes for ideal magnetohydrodynamics: analysis on general meshes}.
 \newblock \emph{Numer. Math.}, 142:\penalty0 995, 2019.
 \newblock \doi{10.1007/s00211-019-01042-w}.
 \newblock URL \url{https://arxiv.org/abs/1807.11467}.
 
 \bibitem[Yurin and Springel(2014)]{yurin2014}
 D.~Yurin and V.~Springel.
-\newblock {An iterative method for the construction of N-body galaxy models in
-  collisionless equilibrium}.
+\newblock {An iterative method for the construction of N-body galaxy models in collisionless equilibrium}.
 \newblock \emph{MNRAS}, 444:\penalty0 62, 2014.
 \newblock \doi{10.1093/mnras/stu1421}.
 \newblock URL \url{https://arxiv.org/abs/1402.1623}.
-
-\bibitem[Zel'dovich(1970)]{zeldovich1970}
-Ya.~B. Zel'dovich.
-\newblock Repulsive effect of a singularity in the evolution of a cold gas.
-\newblock \emph{Astronomy and Astrophysics}, 5:\penalty0 84--89, 1970.
 
 \bibitem[Zier and Springel(2022{\natexlab{a}})]{zier2022a}
 O.~Zier and V.~Springel.
@@ -651,15 +586,13 @@ O.~Zier and V.~Springel.
 
 \bibitem[Zier and Springel(2022{\natexlab{b}})]{zier2022b}
 O.~Zier and V.~Springel.
-\newblock {Simulating the magnetorotational instability on a moving mesh with
-  the shearing box approximation}.
+\newblock {Simulating the magnetorotational instability on a moving mesh with the shearing box approximation}.
 \newblock arXiv:2208.01065, 2022{\natexlab{b}}.
 \newblock URL \url{https://arxiv.org/abs/2208.01065}.
 
 \bibitem[Zier and Springel(2023)]{zier2023}
 O.~Zier and V.~Springel.
-\newblock {Gravito-turbulence in local disk simulations with an adaptive moving
-  mesh}.
+\newblock {Gravito-turbulence in local disk simulations with an adaptive moving mesh}.
 \newblock arXiv:2212.02526, 2023.
 \newblock URL \url{https://arxiv.org/abs/2212.02526}.
 

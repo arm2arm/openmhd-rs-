@@ -16,6 +16,9 @@ pub fn range(rank: usize, size: usize, len: usize) -> Range<usize> {
 pub struct Words<'a>(&'a [f64]);
 
 impl<'a> Words<'a> {
+    pub fn new(message: &'a [f64]) -> Self {
+        Self(message)
+    }
     pub fn take(&mut self, count: usize) -> Option<&'a [f64]> {
         let (taken, rest) = self.0.split_at_checked(count)?;
         self.0 = rest;
@@ -110,13 +113,32 @@ pub fn try_map_shared<T: Send + Sync, E: Send>(
             .into_iter()
             .collect()
     };
+    try_ranges_shared(len, compute, write, read)
+}
+
+/// As [`try_map_shared`] for a `work` that prepares a whole range at once.
+pub fn try_ranges_shared<T: Send + Sync, E>(
+    len: usize,
+    work: impl Fn(Range<usize>) -> Result<Vec<T>, E>,
+    write: impl Fn(&T, &mut Vec<f64>) + Sync + Send,
+    read: impl Fn(&mut Words<'_>) -> Option<T> + Sync + Send,
+) -> Result<Vec<T>, E> {
     if let Some(peers) = current().filter(|p| p.size() > 1) {
-        let own = compute(range(peers.rank(), peers.size(), len)).ok();
+        let own = work(range(peers.rank(), peers.size(), len)).ok();
         if let Some(all) = share_rows(&*peers, len, own, write, read) {
             return Ok(all);
         }
     }
-    compute(0..len)
+    work(0..len)
+}
+
+/// Whether `ok` holds on all peers. Without peers it is `ok`.
+pub fn agree(ok: bool) -> bool {
+    match current().filter(|p| p.size() > 1) {
+        Some(peers) => share(&*peers, vec![f64::from(u8::from(ok))])
+            .is_ok_and(|all| all.iter().all(|flag| flag == &[1.])),
+        None => ok,
+    }
 }
 
 #[cfg(test)]

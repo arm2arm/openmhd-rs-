@@ -357,10 +357,10 @@ fn run(case: Case, steps: usize, segment: Segment<'_>) -> Result<()> {
     if matches!(segment, Segment::OriginAudit) && !case.field.is_gauge() {
         return Err("the auxiliary-origin audit requires a gauge fixture".into());
     }
-    if let Segment::Write(j, _) | Segment::Resume(j, _) = segment {
-        if !(1..steps).contains(&j) {
-            return Err("checkpoint step must be inside the run".into());
-        }
+    if let Segment::Write(j, _) | Segment::Resume(j, _) = segment
+        && !(1..steps).contains(&j)
+    {
+        return Err("checkpoint step must be inside the run".into());
     }
     let dt = END / steps as f64;
     let (mut sim, start) = if let Segment::Resume(j, path) = segment {

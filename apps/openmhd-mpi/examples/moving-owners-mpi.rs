@@ -564,18 +564,21 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         }
         driver
     };
-    if mode == "switch" && variant == Some("retain") && source == "new" && stop == "end" {
-        if let Driver::Parallel(run) = &mut driver {
-            let before = run.checkpoint_bytes(key)?;
-            let mut caps = next_caps();
-            if rank == 0 {
-                caps[0] /= 2.;
-            }
-            if run.set_cell_step_caps(caps).is_ok() || run.checkpoint_bytes(key)? != before {
-                return Err("inconsistent caps accepted or modified the state".into());
-            }
-            eprintln!("REJECT {rank} caps");
+    if mode == "switch"
+        && variant == Some("retain")
+        && source == "new"
+        && stop == "end"
+        && let Driver::Parallel(run) = &mut driver
+    {
+        let before = run.checkpoint_bytes(key)?;
+        let mut caps = next_caps();
+        if rank == 0 {
+            caps[0] /= 2.;
         }
+        if run.set_cell_step_caps(caps).is_ok() || run.checkpoint_bytes(key)? != before {
+            return Err("inconsistent caps accepted or modified the state".into());
+        }
+        eprintln!("REJECT {rank} caps");
     }
     let received = || layout.map_or(0, |l| l.bytes_received.get());
     let mut rebalanced = false;

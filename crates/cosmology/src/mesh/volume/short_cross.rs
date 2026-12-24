@@ -131,7 +131,12 @@ impl Rule {
         let mut cuts = [0.; 3 + 2 * 8];
         cuts[1] = 1.;
         cuts[2] = closest.clamp(0., 1.);
-        for (pair, knot) in cuts[3..].chunks_exact_mut(2).zip(self.profile.knots) {
+        for (pair, knot) in cuts[3..]
+            .as_chunks_mut::<2>()
+            .0
+            .iter_mut()
+            .zip(self.profile.knots)
+        {
             let d = ((knot - distance).max(0.) * (knot + distance)).sqrt() / length;
             pair[0] = (closest - d).clamp(0., 1.);
             pair[1] = (closest + d).clamp(0., 1.);
