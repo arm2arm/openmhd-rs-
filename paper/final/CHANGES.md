@@ -1,3 +1,13 @@
+# CHANGES — version 7, 24 December 2026
+
+**New**: §5.2, gas and dark matter on a moving mesh in three dimensions. It gives the equations, the tests with known
+solutions, including two failed versions, and the 32³ box to redshift 0, with two figures and one table. The code is in pull request 406.
+
+**Changed to match**: abstract, findings, status table, limitations, next steps, conclusion 5, provenance and the two-page
+summary. They said that such a box did not exist yet. The abstract lost a few words elsewhere to stay below 250.
+
+**Unchanged**: all other results. The planar run and the fixed-grid control stay.
+
 # CHANGES — version 6, 24 December 2026
 
 Version 6 adds the results of 19–24 December and corrects two errors of version 5.

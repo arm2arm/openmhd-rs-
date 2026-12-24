@@ -23,10 +23,10 @@ experiments and an auditable development record. Eight conclusions can be drawn.
   \item \textbf{Parallel results are reproducible; the shared mesh limits the speed.} Final states agree bit for bit
         on one to eight nodes. Dark matter, with particles divided among the ranks, runs $5.4$ times faster on
         eight nodes. Magnetized gas gains at most $2.4$ times, because every rank stores the whole mesh.
-  \item \textbf{Structure formation works for dark matter in three dimensions and for gas with dark matter in
-        two.} The $128^3$ box agrees with linear growth within $1.5\%$ up to $z=7$ and with an independent
+  \item \textbf{Structure formation runs in three dimensions, for dark matter and for gas on a moving mesh.} The $128^3$ box agrees with linear growth within $1.5\%$ up to $z=7$ and with an independent
         solver of the project to $0.054\%$ at $z=1$. It is not finished, and an earlier comparison with GADGET-4 failed. A
-        three-dimensional box with gas on a moving mesh is the next step.
+        first box with $32^3$ gas cells on a moving mesh passes its registered limits at $z=0$. It is too coarse
+        to show convergence.
   \item \textbf{Long galaxy encounters are reproducibly integrable, with model limitations
         that must be quoted.} Encounters at $10^4$, $5\times10^4$ and $10^5$ gas cells plus
         live halos per galaxy are followed to $10$~Gyr over 501 verified frames; the
