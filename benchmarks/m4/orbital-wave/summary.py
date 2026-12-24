@@ -24,6 +24,8 @@ def read(path):
         elif word[0] == "ROW":
             exact, seen, error = (list(map(float, word[a : a + 4])) for a in (4, 9, 14))
             case["rows"].append((float(word[2]), exact, seen, error))
+        elif word[0] == "BUDGET":
+            case["drift"] = max(float(word[2]), float(word[4]))
         elif word[0] == "END":
             case["changes"], case["seconds"] = int(word[2]), float(word[10])
             case["gcl"], case["solve"], case["pressure"] = map(float, (word[4], word[6], word[8]))

@@ -283,6 +283,12 @@ fn run(args: &[String]) -> Result<()> {
                 );
             }
         }
+        let end = totals(&gas);
+        println!(
+            "BUDGET mass {:.2e} momentum {:.2e}",
+            (end[0] / start[0] - 1.).abs(),
+            (end[1] - start[1]).abs() / start[0]
+        );
         println!(
             "END changes {changes} volume {:.2e} solver {:.2e} pressure {least:.6} seconds {:.1}",
             worst[0],
