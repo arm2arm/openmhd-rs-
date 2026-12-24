@@ -50,6 +50,8 @@ nonzero windings and a velocity field (8 + y/32, −4 + z/32, x/64) for
 Bytes sum the measured receives across ranks for index setup.
 The full comparison index is built separately.
 
+<!-- replay: python3 verify_halo.py -->
+
 | Cells | Cut | MPI × threads | Peak sites per rank | Retained | Events | Broad sites | Tight sites | Bytes received |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 8³ | Uneven | 4 × 1 | 512 | 100.00% | 67 | 41,698 | 14,276 | 35,404 |

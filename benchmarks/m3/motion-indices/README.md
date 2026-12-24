@@ -8,6 +8,8 @@ The [index](../../../crates/moving-mesh/src/three_d/motion/owned/slots.rs) uses 
 
 ## Measurements
 
+<!-- replay: python3 verify_indices.py -->
+
 | Cells | MPI × workers | Previous index bytes | New index bytes | Reduction |
 | --- | --- | ---: | ---: | ---: |
 | 4³ | 4 × 2 | 2,404 | 168 | 93.01% |

@@ -24,6 +24,8 @@ Each revision used 11 distinct workflows. The periodic unit cube contains an ide
 
 The first table sums incoming clock packets across all ranks over the three reopenings at ticks 5, 9 and 13. Recorded MiB sums the broader application receive counters over each entire continuation. These counters exclude MPI protocol overhead and do not account for all collectives. Zero in the clock column means that no limit packets were received. The second table counts face assignments reused across 14 drift stages, once per global face per drift. The last table gives maxima over all 16 serial ticks. Every continuation must match the corresponding diagnostics exactly.
 
+<!-- replay: python3 verify_clock.py -->
+
 | Cells | MPI × workers | Baseline clock bytes | Voted clock bytes | Recorded MiB, baseline | Recorded MiB, vote |
 | --- | --- | ---: | ---: | ---: | ---: |
 | 4³ | 4 × 2 | 8,640 | 0 | 18.0847 | 18.0756 |

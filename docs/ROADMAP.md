@@ -752,7 +752,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 
 - [ ] Archived configs, reference curves, scripts and repeatable result tables.
   [`replay_tables.py`](../benchmarks/replay_tables.py) rebuilds declared tables from committed rows on every change and fails if a printed line is missing from the page. It covers the pages that declare a command.
-  [`replay_archives.py`](../benchmarks/replay_archives.py) runs 86 more documented checks, also on every change. Most need NumPy or SciPy. Thirty-six compare their output with a committed summary.
+  [`replay_archives.py`](../benchmarks/replay_archives.py) runs 130 more documented checks, also on every change. Many need NumPy or SciPy. Thirty-eight compare their output with a committed summary, the others check hashes, identities or limits themselves.
   Ten of them compare single bits. They use the library versions of the original measurement and are skipped, with a message, on runners without AVX-512.
   Pages whose archives or simulation outputs are not in the repository are still without a replay.
   The [offline transport replay](../benchmarks/m2/advection/ARCHIVE_REPLAY.md)
