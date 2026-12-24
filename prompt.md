@@ -3557,3 +3557,19 @@ This answered three questions: merge PRs #389 and #390, accept an MRI test witho
 **19:03:00 · Claude Code (user, in this session, approximate UTC)**
 
 > add those results to paper
+
+**19:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add the 32³ box plots to my blog too
+
+**19:19:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add to paper the load balancing peanohilbert curve based 3d plots demonstating load balancing
+
+**19:24:00 · Claude Code (user, in this session, approximate UTC)**
+
+> put in gallery on my blog, all nice images with short caption from openenmhd-rs project
+
+**19:42:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add the load balancing 3d plots to my blog too
