@@ -26,13 +26,50 @@ use setup::{keys, lattice, sites, wrapped};
 /// One wavelength along (1, 1, 1) in the unit box. Code units, G = 1.
 const WAVE: Vec3 = [1.; 3];
 const GAMMA: f64 = 5. / 3.;
-/// Squared speed of the compressive wave without gravity, half of it from
-/// the field in the magnetic case.
-const SPEED2: f64 = 0.2;
-/// Initial contrast of the gas on the growing eigenvector.
-const CONTRAST: f64 = 0.09;
+/// Initial state and duration of one kind of run.
+#[derive(Clone, Copy)]
+struct Case {
+    /// Squared speed of the compressive wave without gravity.
+    speed2: f64,
+    /// Part of it from a field across the wave.
+    field: f64,
+    /// Initial contrast of the gas on the growing eigenvector.
+    contrast: f64,
+    end: f64,
+    /// Cold particles with the mean density of the gas.
+    cold: bool,
+}
+
+const WAVE_CASE: Case = Case {
+    speed2: 0.2,
+    field: 0.,
+    contrast: 0.09,
+    end: 0.3,
+    cold: true,
+};
+
+impl Case {
+    fn new(kind: &str) -> Result<Self> {
+        Ok(match kind {
+            "gas" => WAVE_CASE,
+            "magnetic" => Self {
+                field: 0.5,
+                ..WAVE_CASE
+            },
+            // The gas collapses alone to five times the mean density.
+            "collapse" => Self {
+                speed2: 0.025,
+                field: 0.5,
+                contrast: 0.1,
+                end: 0.84,
+                cold: false,
+            },
+            _ => return Err("expected gas, magnetic or collapse".into()),
+        })
+    }
+}
+
 const STREAM: Vec3 = [1., 0.5, -0.25];
-const END: f64 = 0.3;
 const NODES: usize = 1 << 28;
 /// Labels and step of the reference.
 const LABELS: usize = 144;
@@ -52,26 +89,31 @@ struct Wave {
 }
 
 impl Wave {
-    fn new(magnetic: bool) -> Self {
+    fn new(case: Case) -> Self {
         let length = dot(WAVE, WAVE).sqrt();
         let k = TAU * length;
-        let sound2 = if magnetic { 0.5 * SPEED2 } else { SPEED2 };
+        let sound2 = (1. - case.field) * case.speed2;
         let gravity = 2. * TAU * DENSITY;
-        let half = 0.5 * k * k * SPEED2;
-        let rate2 = gravity - half + (half * half + gravity * gravity).sqrt();
-        let field2 = (SPEED2 - sound2) * DENSITY;
+        let half = 0.5 * k * k * case.speed2;
+        let (rate2, cold) = if case.cold {
+            let rate2 = gravity - half + (half * half + gravity * gravity).sqrt();
+            (rate2, case.contrast * gravity / (rate2 - gravity))
+        } else {
+            (gravity - 2. * half, 0.)
+        };
+        let field2 = (case.speed2 - sound2) * DENSITY;
         let plane = Plane {
             length: 1. / length,
             gamma: GAMMA,
             pressure: sound2 * DENSITY / GAMMA,
             magnetic: 0.5 * field2,
+            cold: case.cold,
         };
-        let cold = CONTRAST * gravity / (rate2 - gravity);
         Self {
             direction: WAVE.map(|x| x / length),
             k,
             field: [1., -1., 0.].map(|x| x * (0.5 * field2).sqrt()),
-            labels: Labels::new(plane, LABELS, CONTRAST, cold, rate2.sqrt()),
+            labels: Labels::new(plane, LABELS, case.contrast, cold, rate2.sqrt()),
         }
     }
 
@@ -201,7 +243,12 @@ impl Run {
             |g, i| Ok((wave.state(&profile, g, i)?, wave.cell(&profile, g, i)?.1)),
         )?;
         let side = 2 * n;
-        let points: Vec<_> = (0..side.pow(3)).map(|i| lattice(side, i)).collect();
+        let count = if wave.labels.plane().cold {
+            side.pow(3)
+        } else {
+            0
+        };
+        let points: Vec<_> = (0..count).map(|i| lattice(side, i)).collect();
         let series = wave.labels.particles();
         let particles = parallel::map(points.len(), |i| {
             let (x, v) = wave.particle(&series, points[i]);
@@ -405,8 +452,8 @@ impl Run {
             sum(2) / sum(3),
             sum(4) / sum(5),
             if field > 0. { sum(6) / field } else { 0. },
-            cold(0) / cold(1),
-            cold(2) / cold(3),
+            if cold(1) > 0. { cold(0) / cold(1) } else { 0. },
+            if cold(3) > 0. { cold(2) / cold(3) } else { 0. },
         ])
     }
 }
@@ -414,7 +461,8 @@ impl Run {
 fn run(args: &[String]) -> Result<()> {
     let [kind, n, motion, mesh, intervals, level, threads] = args else {
         return Err(
-            "expected gas|magnetic N through|flow kept|adaptive INTERVALS LEVEL THREADS".into(),
+            "expected gas|magnetic|collapse N through|flow kept|adaptive INTERVALS LEVEL THREADS"
+                .into(),
         );
     };
     let pick = |word: &str, no: &str, yes: &str| -> Result<bool> {
@@ -424,13 +472,13 @@ fn run(args: &[String]) -> Result<()> {
             _ => Err(format!("expected {no} or {yes}").into()),
         }
     };
-    let magnetic = pick(kind, "gas", "magnetic")?;
+    let case = Case::new(kind)?;
     let follow = pick(motion, "through", "flow")?;
     let adapt = pick(mesh, "kept", "adaptive")?;
     let (n, intervals): (usize, usize) = (n.parse()?, intervals.parse()?);
     println!("REFINEMENT {}", args[..6].join(" "));
     parallel::with_threads(threads.parse()?, || -> Result<()> {
-        let mut run = Run::new(Wave::new(magnetic), n, follow, adapt, level.parse()?)?;
+        let mut run = Run::new(Wave::new(case), n, follow, adapt, level.parse()?)?;
         let (before, potential) = (run.totals(), run.potential);
         let show = |run: &Run, index: usize, seconds: f64| -> Result<()> {
             let now = run.totals();
@@ -463,9 +511,9 @@ fn run(args: &[String]) -> Result<()> {
         for index in 1..=intervals {
             let clock = Instant::now();
             let end = if index == intervals {
-                END
+                case.end
             } else {
-                END * index as f64 / intervals as f64
+                case.end * index as f64 / intervals as f64
             };
             run.advance(end)?;
             show(&run, index, clock.elapsed().as_secs_f64())?;
