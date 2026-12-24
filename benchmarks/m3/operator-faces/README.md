@@ -29,6 +29,8 @@ An explicit request for a contiguous slice can still reconstruct
 the array. The distributed check rejects that allocation on either
 a drift or a reopening.
 
+<!-- replay: python3 verify_faces.py -->
+
 | Cells | MPI ranks | Faces | Drift reads | Reopening reads | Median drift share |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 4³ | 4 | 537 | 537–537 | 537–537 | 100.0% |

@@ -3462,6 +3462,24 @@ This follows three questions: merge PR #381, merge PR #380 once the 512³ compar
 
 This answered three questions: merge #383–#385 once their checks pass, move the magnetic speedup of M4 to a research item, and start small MRI and magnetic collapse tests before M2 is accepted. The recommendation was yes to all three.
 
+**09:36:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of milestones
+
+**09:38:00 · Claude Code (user, in this session, approximate UTC)**
+
+> 1 yes, 2 yes 3 yes
+
+This answered three questions: merge PRs #389 and #390, accept an MRI test without variation along the orbit for M4, and add the gas movies to the blog post.
+
+**10:05:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u review  what simulations we can now run??
+
+**10:25:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can we implet now in parallel: Galaxy formation | Cooling, star formation and feedback |
+
 **10:33:00 · Claude Code (user, in this session, approximate UTC)**
 
 > 1) yes 2) yes 3) yes
@@ -3476,10 +3494,10 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 
 > what is the status of https://github.com/arm2arm/openmhd-rs-/pulls
 
-**10:56:00 · Claude Code (user, in this session, approximate UTC)**
+**11:02:00 · Claude Code (user, in this session, approximate UTC)**
 
 > update knowledgegraph show developments progress.
 
-**10:59:00 · Claude Code (user, in this session, approximate UTC)**
+**11:05:00 · Claude Code (user, in this session, approximate UTC)**
 
 > could you push all developments which are only on my laptop to the git and PR MR?
