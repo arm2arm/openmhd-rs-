@@ -289,26 +289,19 @@ impl Build<'_, '_> {
         })
     }
 
-    /// Messages for all processes with the own cells and closed faces.
-    fn publish(&self, parts: &Parts) -> Wire<Vec<Vec<f64>>> {
-        let mut packets = self.surfaces(parts)?;
-        let shared = packets.len();
-        let mut messages = Vec::with_capacity(self.ranges.len());
-        let mut packed = false;
-        for r in 0..self.ranges.len() {
-            if r == self.rank {
-                messages.push(Vec::new());
-                continue;
+    /// One message for all processes and one for each. The first has the
+    /// cells and surfaces, and the polygons too if every process keeps them.
+    fn messages(&self, parts: &Parts) -> Wire<(Vec<f64>, Vec<Vec<f64>>)> {
+        let mut shared = self.surfaces(parts)?;
+        let mut each = vec![Vec::new(); self.ranges.len()];
+        if self.own.is_none() {
+            shared.extend(self.polygons(self.rank, &parts.1));
+        } else {
+            for r in (0..each.len()).filter(|&r| r != self.rank) {
+                each[r] = pack(&self.polygons(r, &parts.1));
             }
-            // Without own cells all processes get the same polygons.
-            if self.own.is_some() || !packed {
-                packets.truncate(shared);
-                packets.extend(self.polygons(r, &parts.1));
-                packed = true;
-            }
-            messages.push(pack(&packets));
         }
-        Ok(messages)
+        Ok((pack(&shared), each))
     }
 
     /// Drop the polygons that the own cells do not need.
@@ -367,7 +360,8 @@ impl Build<'_, '_> {
         std::iter::once(Ok(out.finish())).chain(blocks).collect()
     }
 
-    fn receive(&self, process: usize, message: &[f64]) -> Wire<Parts> {
+    /// The cells and faces of another process from its two messages.
+    fn receive(&self, process: usize, message: &[f64], polygons: &[f64]) -> Wire<Parts> {
         let packets = unpack(message)?;
         let (&head, blocks) = packets.split_first().ok_or("empty message")?;
         let head = bytes(head);
@@ -383,7 +377,7 @@ impl Build<'_, '_> {
         };
         input.finish()?;
         let range = self.ranges[process].clone();
-        let (blocks, polygons) = blocks
+        let (blocks, shared) = blocks
             .split_at_checked(range.len().div_ceil(BLOCK))
             .ok_or("number of shared blocks")?;
         let decode = |b: usize| -> Wire<(Vec<_>, Vec<_>)> {
@@ -424,6 +418,11 @@ impl Build<'_, '_> {
             closed.extend(faces);
         }
         let kept = self.kept(self.rank, &closed);
+        let polygons = match self.own {
+            Some(_) if shared.is_empty() => unpack(polygons)?,
+            Some(_) => return Err("number of shared blocks".into()),
+            None => shared.to_vec(),
+        };
         if polygons.len() != kept.len().div_ceil(POLYGONS) {
             return Err("number of shared polygons".into());
         }
@@ -625,20 +624,18 @@ pub(super) fn build(
     };
     let own = timed(Some(peers), "cell joining", || {
         let mut own = shared.close(assembly, &sides)?;
-        let messages = shared.publish(&own)?;
+        let (surfaces, polygons) = shared.messages(&own)?;
         shared.trim(&mut own.1);
-        Ok::<_, String>((own, messages))
+        Ok::<_, String>((own, surfaces, polygons))
     });
     drop(sides);
-    let (own, messages) = match own {
-        Ok((own, messages)) => (Some(own), messages),
-        Err(_) => {
-            let message = |r| if r == rank { Vec::new() } else { vec![FAILED] };
-            (None, (0..size).map(message).collect())
-        }
+    let (own, surfaces, polygons) = match own {
+        Ok((own, surfaces, polygons)) => (Some(own), surfaces, polygons),
+        Err(_) => (None, vec![FAILED], vec![Vec::new(); size]),
     };
-    let messages = timed(Some(peers), "cell messages", || {
-        peers::exchange_sized(peers, messages)
+    let (messages, polygons) = timed(Some(peers), "cell messages", || {
+        let surfaces = peers::share(peers, surfaces)?;
+        Ok::<_, String>((surfaces, peers::exchange_sized(peers, polygons)?))
     })?;
     let Some(own) = own.filter(|_| !messages.iter().any(failed)) else {
         return Ok(None);
@@ -646,9 +643,10 @@ pub(super) fn build(
     timed(Some(peers), "cell joining", || {
         let mut own = Some(own);
         let mut all = Parts::default();
-        for (r, message) in messages.iter().enumerate() {
+        // Drop each message when its cells and faces are read.
+        for (r, message) in messages.into_iter().zip(polygons).enumerate() {
             let part = if r == rank { own.take() } else { None };
-            let part = part.map_or_else(|| shared.receive(r, message), Ok)?;
+            let part = part.map_or_else(|| shared.receive(r, &message.0, &message.1), Ok)?;
             all.0.extend(part.0);
             all.1.extend(part.1);
             merge(&mut all.2, &part.2);

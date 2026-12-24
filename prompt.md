@@ -3651,3 +3651,11 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **21:13:00 · Claude Code (user, in this session, approximate UTC)**
 
 > yes, start on M3, divide the mesh between nodes
+
+**23:01:00 · Claude Code (user, in this session, approximate UTC)**
+
+> how is the jobs? any progress??
+
+**23:02:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show plots of the 128³ dark matter box once finished

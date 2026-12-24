@@ -42,3 +42,12 @@ scatter. There is no speed limit to pass, and a slower result is reported.
 
 This does not divide the state, the cells or the surface table of the faces. The
 M3 item on the distributed geometry catalogue stays open.
+
+## Amendment 1, 25 December 2026: one shared message
+
+Written before any 64³ run of this version. A second version sends the surface
+numbers of the faces once in one buffer that all processes read, and no longer
+packs a copy for every receiver. Polygons still go only to the processes that
+keep them. The two-node runs of the first version stay in the results. The second
+version repeats the same intervals on 2 nodes and must pass check 1 against both
+older programs. Its time and memory are reported next to theirs, whatever they are.

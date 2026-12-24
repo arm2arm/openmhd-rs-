@@ -13,8 +13,16 @@ use std::sync::{
 
 type Table = Vec<Vec<f64>>;
 type Reply = Result<Table, String>;
-/// The rows for each peer and the number of words expected from each.
-type Request = (Table, Vec<usize>);
+/// What this rank sends.
+enum Outgoing {
+    /// One message for each peer.
+    Each(Table),
+    /// The same message for all peers.
+    Same(Vec<f64>),
+}
+
+/// The messages and the number of words expected from each peer.
+type Request = (Outgoing, Vec<usize>);
 
 struct Link {
     rank: usize,
@@ -50,6 +58,16 @@ fn receive<T>(from: &Receiver<T>) -> Result<T, RecvError> {
     from.recv()
 }
 
+impl Link {
+    fn ask(&self, out: Outgoing, counts: &[usize]) -> Reply {
+        let ends = self.ends.lock().map_err(|_| "peer thread stopped")?;
+        let stopped = |_| "MPI thread stopped".to_string();
+        let request = (out, counts.to_vec());
+        ends.0.send(request).map_err(|_| stopped(RecvError))?;
+        receive(&ends.1).map_err(stopped)?
+    }
+}
+
 impl Peers for Link {
     fn rank(&self) -> usize {
         self.rank
@@ -68,11 +86,13 @@ impl Peers for Link {
         if !valid {
             return Err("invalid peer message table".into());
         }
-        let ends = self.ends.lock().map_err(|_| "peer thread stopped")?;
-        let stopped = |_| "MPI thread stopped".to_string();
-        let request = (out, counts.to_vec());
-        ends.0.send(request).map_err(|_| stopped(RecvError))?;
-        receive(&ends.1).map_err(stopped)?
+        self.ask(Outgoing::Each(out), counts)
+    }
+    fn broadcast(&self, message: Vec<f64>, counts: &[usize]) -> Reply {
+        if counts.len() != self.size || counts[self.rank] != 0 {
+            return Err("invalid peer message table".into());
+        }
+        self.ask(Outgoing::Same(message), counts)
     }
     fn record(&self, kernel: &'static str, seconds: f64) {
         if let Ok(mut times) = self.times.lock() {
@@ -86,7 +106,13 @@ impl Peers for Link {
     }
 }
 
-fn exchange(world: &SimpleCommunicator, out: &Table, counts: &[usize]) -> Reply {
+fn exchange(world: &SimpleCommunicator, out: Outgoing, counts: &[usize]) -> Reply {
+    let rank = world.rank() as usize;
+    let row = |r: usize| match &out {
+        Outgoing::Each(rows) => &rows[r][..],
+        Outgoing::Same(_) if r == rank => &[],
+        Outgoing::Same(message) => &message[..],
+    };
     let mut found: Table = counts.iter().map(|&n| vec![0.; n]).collect();
     let mut done = Vec::new();
     let mut received = 0;
@@ -96,8 +122,8 @@ fn exchange(world: &SimpleCommunicator, out: &Table, counts: &[usize]) -> Reply 
             requests.add(ranks(r).immediate_receive_into(scope, &mut row[..]));
             received += 1;
         }
-        for (r, row) in out.iter().enumerate().filter(|(_, v)| !v.is_empty()) {
-            requests.add(ranks(r).immediate_send(scope, &row[..]));
+        for r in (0..counts.len()).filter(|&r| !row(r).is_empty()) {
+            requests.add(ranks(r).immediate_send(scope, row(r)));
         }
         requests.wait_all(&mut done);
         let mut full = true;
@@ -111,6 +137,9 @@ fn exchange(world: &SimpleCommunicator, out: &Table, counts: &[usize]) -> Reply 
     .then_some(())
     .ok_or("short peer message")?;
     drop(done);
+    if let Outgoing::Same(message) = out {
+        found[rank] = message;
+    }
     Ok(found)
 }
 
@@ -146,7 +175,7 @@ fn run_with<T: Send>(
         let program = threads.spawn(move || peers::scope(Arc::new(link), work));
         // The link closes its end when the program has finished.
         while let Ok((out, counts)) = receive(&asked) {
-            if tell.send(exchange(world, &out, &counts)).is_err() {
+            if tell.send(exchange(world, out, &counts)).is_err() {
                 break;
             }
         }

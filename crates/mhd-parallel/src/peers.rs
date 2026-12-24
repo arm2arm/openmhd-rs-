@@ -14,6 +14,22 @@ pub trait Peers: Send + Sync {
     /// entries of this process are empty and zero. All processes call this in
     /// the same order.
     fn exchange(&self, out: Vec<Vec<f64>>, counts: &[usize]) -> Result<Vec<Vec<f64>>, String>;
+    /// Send one message to every other process and return the message of each,
+    /// including this one. An implementation should not copy the message for
+    /// every receiver, since it can be a table of the whole mesh.
+    fn broadcast(&self, message: Vec<f64>, counts: &[usize]) -> Result<Vec<Vec<f64>>, String> {
+        let rank = self.rank();
+        let copy = |r| {
+            if r == rank {
+                Vec::new()
+            } else {
+                message.clone()
+            }
+        };
+        let mut found = self.exchange((0..self.size()).map(copy).collect(), counts)?;
+        found[rank] = message;
+        Ok(found)
+    }
     /// Whether the program reads the polygons of a mesh only for its own
     /// cells, those of [`range`]. A mesh then keeps no others.
     fn own_polygons(&self) -> bool {
@@ -42,34 +58,25 @@ pub fn noted<T>(kernel: &'static str, work: impl FnOnce() -> T) -> T {
 /// As [`Peers::exchange`] for messages whose lengths only the sender knows.
 /// Lengths travel first. The own message stays empty.
 pub fn exchange_sized(peers: &dyn Peers, out: Vec<Vec<f64>>) -> Result<Vec<Vec<f64>>, String> {
-    let rank = peers.rank();
-    let lengths = out.iter().enumerate().map(|(r, message)| {
-        let length = (r != rank).then_some(message.len() as f64);
-        length.into_iter().collect()
-    });
-    let ones: Vec<_> = (0..out.len()).map(|r| usize::from(r != rank)).collect();
-    let lengths = peers.exchange(lengths.collect(), &ones)?;
-    let counts: Vec<_> = lengths
-        .iter()
-        .map(|row| row.first().map_or(0, |&n| n as usize))
-        .collect();
+    let counts = lengths(peers, |r| out[r].len())?;
     peers.exchange(out, &counts)
+}
+
+/// Tell each process the length of its message. Return those of all others.
+fn lengths(peers: &dyn Peers, length: impl Fn(usize) -> usize) -> Result<Vec<usize>, String> {
+    let others = |r: usize| r != peers.rank();
+    let out = (0..peers.size()).map(|r| others(r).then(|| length(r) as f64).into_iter().collect());
+    let ones: Vec<_> = (0..peers.size()).map(|r| usize::from(others(r))).collect();
+    let found = peers.exchange(out.collect(), &ones)?;
+    let count = |row: &Vec<f64>| row.first().map_or(0, |&n| n as usize);
+    Ok(found.iter().map(count).collect())
 }
 
 /// Send one message to all others and return the message of each process,
 /// including the own one.
 pub fn share(peers: &dyn Peers, message: Vec<f64>) -> Result<Vec<Vec<f64>>, String> {
-    let (rank, size) = (peers.rank(), peers.size());
-    let copy = |r| {
-        if r == rank {
-            Vec::new()
-        } else {
-            message.clone()
-        }
-    };
-    let mut found = exchange_sized(peers, (0..size).map(copy).collect())?;
-    found[rank] = message;
-    Ok(found)
+    let counts = lengths(peers, |_| message.len())?;
+    peers.broadcast(message, &counts)
 }
 
 thread_local! {
