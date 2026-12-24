@@ -23,12 +23,14 @@ mod setup;
 use plane::{DENSITY, Labels, Plane, Profile, evaluate};
 use setup::{keys, lattice, sites, wrapped};
 
-/// One wavelength along (1, 1, 1) in the unit box. Code units, G = 1.
-const WAVE: Vec3 = [1.; 3];
 const GAMMA: f64 = 5. / 3.;
-/// Initial state and duration of one kind of run.
+/// Initial state and duration of one kind of run. Code units, G = 1.
 #[derive(Clone, Copy)]
 struct Case {
+    /// Wavelengths in the unit box along each axis.
+    wave: Vec3,
+    /// Direction of the field, across the wave.
+    across: Vec3,
     /// Squared speed of the compressive wave without gravity.
     speed2: f64,
     /// Part of it from a field across the wave.
@@ -41,6 +43,8 @@ struct Case {
 }
 
 const WAVE_CASE: Case = Case {
+    wave: [1.; 3],
+    across: [1., -1., 0.],
     speed2: 0.2,
     field: 0.,
     contrast: 0.09,
@@ -56,12 +60,18 @@ impl Case {
                 field: 0.5,
                 ..WAVE_CASE
             },
-            // The gas collapses alone to five times the mean density.
+            // The gas collapses alone to 3.3 times the mean density. Later the
+            // kinetic energy of the infall exceeds the thermal energy so far
+            // that its error can exhaust the pressure.
+            // The longest wave of the box, so that its Jeans length spans the
+            // most cells.
             "collapse" => Self {
-                speed2: 0.025,
+                wave: [1., 0., 0.],
+                across: [0., 1., 1.],
+                speed2: 0.075,
                 field: 0.5,
                 contrast: 0.1,
-                end: 0.84,
+                end: 0.735,
                 cold: false,
             },
             _ => return Err("expected gas, magnetic or collapse".into()),
@@ -78,10 +88,14 @@ const REFERENCE_STEP: f64 = 1e-3;
 /// over the mean cell volume. Split above the first and merge below the second.
 const HEAVY: f64 = 1.2;
 const LIGHT: f64 = 0.6;
+/// Part of the stability limit used by the collapse.
+const PACE: f64 = 0.7;
 /// Rebuilds in one interval.
 const PASSES: usize = 4;
 
 struct Wave {
+    /// Wavelengths along each axis.
+    count: Vec3,
     direction: Vec3,
     k: f64,
     field: Vec3,
@@ -90,7 +104,7 @@ struct Wave {
 
 impl Wave {
     fn new(case: Case) -> Self {
-        let length = dot(WAVE, WAVE).sqrt();
+        let length = dot(case.wave, case.wave).sqrt();
         let k = TAU * length;
         let sound2 = (1. - case.field) * case.speed2;
         let gravity = 2. * TAU * DENSITY;
@@ -110,16 +124,17 @@ impl Wave {
             cold: case.cold,
         };
         Self {
-            direction: WAVE.map(|x| x / length),
+            count: case.wave,
+            direction: case.wave.map(|x| x / length),
             k,
-            field: [1., -1., 0.].map(|x| x * (0.5 * field2).sqrt()),
+            field: case.across.map(|x| x * (0.5 * field2).sqrt()),
             labels: Labels::new(plane, LABELS, case.contrast, cold, rate2.sqrt()),
         }
     }
 
     /// Phase in turns.
     fn turns(&self, x: Vec3) -> f64 {
-        dot(WAVE, x) - dot(WAVE, STREAM) * self.labels.time
+        dot(self.count, x) - dot(self.count, STREAM) * self.labels.time
     }
 
     /// Conserved integrals of the reference over one cell, and its mean field.
@@ -128,7 +143,7 @@ impl Wave {
         let mut row = [0.; 3];
         for m in 1..p.density.len() {
             let ([sine, cosine], _) =
-                cell_harmonic(g, i, WAVE.map(|k| k * m as f64), turns * m as f64)?;
+                cell_harmonic(g, i, self.count.map(|k| k * m as f64), turns * m as f64)?;
             row[0] += p.density[m] * cosine;
             row[1] += p.momentum[m] * sine;
             row[2] += p.energy[m] * cosine;
@@ -161,8 +176,13 @@ impl Wave {
         })
     }
 
+    /// Displacement and velocity along the wave of the particle from `q`.
+    fn moved(&self, series: &[Vec<f64>; 2], q: Vec3) -> [f64; 2] {
+        [0, 1].map(|k| evaluate(&series[k], TAU * dot(self.count, q))[0])
+    }
+
     fn particle(&self, series: &[Vec<f64>; 2], q: Vec3) -> (Vec3, Vec3) {
-        let [shift, speed] = moved(series, q);
+        let [shift, speed] = self.moved(series, q);
         (
             std::array::from_fn(|k| {
                 q[k] + STREAM[k] * self.labels.time + shift * self.direction[k]
@@ -170,11 +190,6 @@ impl Wave {
             std::array::from_fn(|k| STREAM[k] + speed * self.direction[k]),
         )
     }
-}
-
-/// Displacement and velocity along the wave of the particle from `q`.
-fn moved(series: &[Vec<f64>; 2], q: Vec3) -> [f64; 2] {
-    [0, 1].map(|k| evaluate(&series[k], TAU * dot(WAVE, q))[0])
 }
 
 fn primitive(q: &[f64; 5], volume: f64, field: Vec3) -> (f64, Vec3, f64) {
@@ -190,6 +205,10 @@ struct Run {
     follow: bool,
     adapt: bool,
     level: u8,
+    /// Choose the gas steps of each interval by the stability limit.
+    paced: bool,
+    /// Gas steps so far.
+    steps: usize,
     cells: usize,
     next: u64,
     gas: PeriodicMhd3,
@@ -214,6 +233,20 @@ struct Run {
     least: [f64; 2],
 }
 
+/// One interval in `2^level` equal steps of all cells.
+fn steps(
+    gas: &PeriodicMhd3,
+    level: u8,
+    clock: DyadicClock3,
+) -> Result<(PeriodicMhd3, Vec<StepReport3>)> {
+    let mut reports = Vec::new();
+    let mut branch = gas.sampled_coarse_branch(level, clock)?;
+    while let Some(step) = branch.advance()? {
+        reports.push(step.report);
+    }
+    Ok((branch.finish()?, reports))
+}
+
 impl Run {
     fn new(
         wave: Wave,
@@ -223,6 +256,7 @@ impl Run {
         mixed: bool,
         level: u8,
     ) -> Result<Self> {
+        let paced = !wave.labels.plane().cold;
         let sites = sites(n);
         let speed = |x: Vec3| -> Vec3 {
             if follow {
@@ -278,6 +312,8 @@ impl Run {
             follow,
             adapt,
             level,
+            paced,
+            steps: 0,
             cells: n.pow(3),
             next: 0,
             gas,
@@ -466,12 +502,28 @@ impl Run {
             self.gas = self.gas.with_midpoint_velocity(clock, law)?.0;
         }
         let faces = keys(&self.gas);
-        let mut reports = Vec::new();
-        let mut branch = self.gas.sampled_coarse_branch(self.level, clock)?;
-        while let Some(step) = branch.advance()? {
-            reports.push(step.report);
+        // The collapse takes the longest steps that are stable now. The limit
+        // can fall during the interval, which then starts again.
+        let mut level = self.level;
+        if self.paced {
+            let longest = PACE * self.gas.timestep_limit();
+            level = (1..level)
+                .find(|&l| step / f64::from(1_u32 << l) <= longest)
+                .unwrap_or(level);
         }
-        self.gas = branch.finish()?;
+        let reports = loop {
+            match steps(&self.gas, level, clock) {
+                Ok((gas, reports)) => {
+                    self.gas = gas;
+                    break reports;
+                }
+                Err(error) if level < self.level && error.to_string().contains("CFL") => {
+                    level += 1;
+                }
+                Err(error) => return Err(error),
+            }
+        };
+        self.steps += reports.len();
         for report in &reports {
             self.check(report)?;
         }
@@ -482,6 +534,17 @@ impl Run {
         self.move_particles(0.5 * step, 0.)?;
         self.wave.labels.advance(end, REFERENCE_STEP);
         Ok(())
+    }
+
+    /// Smallest entropy function P/ρ^γ of the gas over its uniform start.
+    /// Gas without shocks keeps the value one.
+    fn least_entropy(&self) -> f64 {
+        let start = self.wave.labels.plane().pressure;
+        self.gas
+            .primitives()
+            .iter()
+            .map(|q| q.pressure / (start * (q.density / DENSITY).powf(GAMMA)))
+            .fold(f64::INFINITY, f64::min)
     }
 
     fn totals(&self) -> [f64; 5] {
@@ -535,7 +598,7 @@ impl Run {
             let (x, v) = w.particle(&series, self.points[i]);
             let p = &self.particles[i];
             let gap = less(p.position(), x).map(|d| d - d.round());
-            let [shift, speed] = moved(&series, self.points[i]);
+            let [shift, speed] = w.moved(&series, self.points[i]);
             [
                 size(gap),
                 shift.abs(),
@@ -666,6 +729,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 println!("ERROR {index} {:.17e} {row}", run.gas.time());
                 let [gas, cold, tail] = run.wave.labels.peaks();
                 println!("PEAK {index} {gas:.6} {cold:.6} {tail:.2e}");
+                println!("ENTROPY {index} {:.6}", run.least_entropy());
             }
             Ok(())
         };
@@ -686,6 +750,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 "CHECK {:.3e} {:.3e} {:.8e} {:.8e}",
                 run.worst[0], run.worst[1], run.least[0], run.least[1]
             );
+            println!("STEPS {}", run.steps);
             println!("STATE {state}");
             println!("END {intervals}");
         }
