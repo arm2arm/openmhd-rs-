@@ -157,12 +157,13 @@ fn keys(gas: &PeriodicMhd3) -> BTreeSet<FaceKey3> {
     gas.geometry().faces().iter().map(|f| f.key).collect()
 }
 
-/// Amplitudes projected on the wave, and mean absolute errors relative to the
-/// larger exact amplitude of the velocity or the field.
+/// Amplitudes projected on the wave, and L1 errors of the velocity and field
+/// components over the L1 size of the exact velocity or field wave.
 fn measure(wave: &Wave, gas: &PeriodicMhd3, stream: f64) -> Result<(Mode, Mode, Mode)> {
     let exact = wave.mode(gas.time());
     let g = gas.geometry();
-    let (mut seen, mut errors, mut norm) = ([0.; 4], [0.; 4], [0.; 4]);
+    let (mut seen, mut errors) = ([0.; 4], [0.; 4]);
+    let (mut norm, mut length) = ([0.; 4], [0.; 4]);
     for (i, (cell, b)) in gas.cells().iter().zip(gas.field()).enumerate() {
         let volume = g.cells()[i].volume;
         let [sine, cosine] = wave.averages(g, g.cell_ref(i)?, stream * gas.time(), 1);
@@ -172,6 +173,7 @@ fn measure(wave: &Wave, gas: &PeriodicMhd3, stream: f64) -> Result<(Mode, Mode, 
             let shape = if k < 2 { sine } else { cosine };
             seen[k] += volume * value * shape;
             norm[k] += volume * shape * shape;
+            length[k] += volume * shape.abs();
             errors[k] += volume * (value - exact[k] * shape).abs();
         }
     }
@@ -179,8 +181,14 @@ fn measure(wave: &Wave, gas: &PeriodicMhd3, stream: f64) -> Result<(Mode, Mode, 
     Ok((
         exact,
         std::array::from_fn(|k| seen[k] / norm[k]),
-        std::array::from_fn(|k| errors[k] / size[k / 2]),
+        std::array::from_fn(|k| errors[k] / (size[k / 2] * length[k])),
     ))
+}
+
+/// Mass and momentum along the axis. Only these have no orbital source.
+fn totals(gas: &PeriodicMhd3) -> [f64; 2] {
+    let sum = |k: usize| gas.cells().iter().map(|c| c.conserved[k]).sum();
+    [sum(0), sum(3)]
 }
 
 fn row(y: Mode) -> String {
@@ -237,6 +245,7 @@ fn run(args: &[String]) -> Result<()> {
             wave.growth2(),
             gas.timestep_limit()
         );
+        let start = totals(&gas);
         let clock = Instant::now();
         let (mut changes, mut worst, mut least) = (0, [0_f64; 2], f64::INFINITY);
         for index in 0..=intervals {
