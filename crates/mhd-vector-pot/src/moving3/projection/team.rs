@@ -1,7 +1,8 @@
 //! One projection solve with the lattice preconditioner, shared by peers.
 //!
-//! Every process holds the complete matrix and the same right-hand side. The
-//! solve splits the cells into whole lattice planes, one contiguous range per
+//! Every process holds the same right-hand side, and the complete matrix or
+//! at least the rows and columns of its own cells ([`divided`]). The solve
+//! splits the cells into whole lattice planes, one contiguous range per
 //! process, and returns the complete increment everywhere. Without peers the
 //! same code owns all planes.
 //!
@@ -21,6 +22,24 @@ pub(super) type Cached = Arc<OnceLock<Option<Arc<Share>>>>;
 /// Planes of one process.
 pub(super) fn planes(side: usize, size: usize, rank: usize) -> Range<usize> {
     rank * side / size..(rank + 1) * side / size
+}
+
+/// Cells along one axis if `count` cells form a cube.
+fn cube(count: usize) -> Option<usize> {
+    let side = (count as f64).cbrt().round() as usize;
+    (side > 0 && side.checked_pow(3)? == count && u32::try_from(count).is_ok()).then_some(side)
+}
+
+/// The cells of one process if the shared solve applies to `method`.
+pub(super) fn own_cells(
+    count: usize,
+    method: InductionCorrection3,
+    rank: usize,
+    size: usize,
+) -> Option<Range<usize>> {
+    let side = cube(count).filter(|_| method == InductionCorrection3::MeshScaledResidualLattice)?;
+    let own = planes(side, size, rank);
+    Some(own.start * side * side..own.end * side * side)
 }
 
 /// Rows of the blocks of all planes in ascending order.
@@ -68,12 +87,10 @@ pub(super) struct Share {
 }
 
 impl Share {
-    fn new(screen: &ScreenedCurl, rank: usize, size: usize) -> Option<Self> {
+    fn new(screen: &ScreenedCurl, peers: Option<&dyn Peers>) -> Option<Self> {
+        let (rank, size) = peers.map_or((0, 1), |p| (p.rank(), p.size()));
         let count = screen.rows.len();
-        let side = (count as f64).cbrt().round() as usize;
-        if side == 0 || side.checked_pow(3)? != count || u32::try_from(count).is_err() {
-            return None;
-        }
+        let side = cube(count)?;
         let plane = side * side;
         let cells: Vec<_> = (0..size)
             .map(|r| planes(side, size, r))
@@ -81,7 +98,7 @@ impl Share {
             .collect();
         let own = cells[rank].clone();
         let bounds = block_bounds(side);
-        let lists = parallel::map_indexed(bounds.len(), NonZeroUsize::MIN, |b| {
+        let mut lists = parallel::map_indexed(bounds.len(), NonZeroUsize::MIN, |b| {
             one_pass::columns(&screen.rows[bounds[b].clone()])
         });
         let per_plane = bounds.len() / side;
@@ -89,6 +106,32 @@ impl Share {
             let p = planes(side, size, r);
             p.start * per_plane..p.end * per_plane
         };
+        if screen.divided.is_some() {
+            // Foreign rows are empty here. Their owners send the columns that
+            // lie in the own cells, the only ones used below.
+            let send = |r: usize| -> Vec<f64> {
+                let blocks = owner_blocks(rank).filter(|_| r != rank);
+                let part = |b: usize| &lists[b][within(&lists[b], &cells[r])];
+                blocks
+                    .flat_map(|b| {
+                        let part = part(b);
+                        let length = std::iter::once(part.len() as f64);
+                        length.chain(part.iter().map(|&j| f64::from(j)))
+                    })
+                    .collect()
+            };
+            let sent = parallel::map_indexed(size, NonZeroUsize::MIN, send);
+            let found = peers::exchange_sized(peers?, sent).ok()?;
+            for (r, message) in found.iter().enumerate().filter(|&(r, _)| r != rank) {
+                let mut rest = message.as_slice();
+                for b in owner_blocks(r) {
+                    let (length, tail) = rest.split_first()?;
+                    let (part, tail) = tail.split_at_checked(*length as usize)?;
+                    lists[b] = part.iter().map(|&j| j as u32).collect();
+                    rest = tail;
+                }
+            }
+        }
         let union = |blocks: Range<usize>, wanted: &Range<usize>| -> Vec<u32> {
             let mut seen = vec![false; wanted.len()];
             for list in &lists[blocks] {
@@ -158,7 +201,7 @@ impl Share {
             merge,
             merge_ends,
             cells,
-            lattice: lattice::Lattice::new(screen, rank, size),
+            lattice: lattice::Lattice::new(screen, peers),
         })
     }
 
@@ -184,7 +227,11 @@ impl<'a> Team<'a> {
         }
         let peers = peers::current().filter(|p| p.size() > 1);
         let (rank, size) = peers.as_ref().map_or((0, 1), |p| (p.rank(), p.size()));
-        let build = || Share::new(screen, rank, size).map(Arc::new);
+        let own = || own_cells(screen.rows.len(), screen.method, rank, size);
+        if screen.divided.is_some() && screen.divided != own() {
+            return None; // Another team divided this matrix.
+        }
+        let build = || Share::new(screen, peers.as_deref()).map(Arc::new);
         let kept = Arc::clone(screen.team.get_or_init(build).as_ref()?);
         let share = if (kept.rank, kept.size) == (rank, size) {
             kept

@@ -6,7 +6,7 @@ use moving_mesh::three_d::{
     SupportedGeometry3, Tensor3, ValidatedGeometry3, Vec3, fit::FitError3,
     operator_mesh::MetricRadius3,
 };
-use std::{collections::BTreeMap, num::NonZeroUsize, sync::Arc};
+use std::{collections::BTreeMap, num::NonZeroUsize, ops::Range, sync::Arc};
 
 /// Faces whose weights and rates are stored at one time.
 const FACE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
@@ -83,6 +83,8 @@ pub struct MovingSharedFaceCurl3 {
     rows: Vec<BTreeMap<usize, Vec3>>,
     departure_side: Option<DepartureSide3>,
     targets: Option<Vec<usize>>,
+    /// Among peers the rows are those of this range of cells.
+    own: Option<Range<usize>>,
     sample_work: Option<[usize; 6]>,
 }
 impl MovingSharedFaceCurl3 {
@@ -182,6 +184,27 @@ impl MovingSharedFaceCurl3 {
             return Err(FitError3::MotionMismatch);
         }
         let mut map = Self::assemble_with(support, motion, Some(departure.side()), build, targets)?;
+        let shared = map.own.is_some();
+        let added = map.add_births(g, departure, targets);
+        // All peers have to take the same path after an error.
+        if shared && !peers::agree(added.is_ok()) {
+            return Err(added.err().unwrap_or(FitError3::NonFinite));
+        }
+        added?;
+        Ok(map)
+    }
+
+    fn add_births(
+        &mut self,
+        g: &ValidatedGeometry3,
+        departure: &CartesianDeparture3,
+        targets: Option<&[usize]>,
+    ) -> Result<(), FitError3> {
+        let own = self.own.clone();
+        let slot = |i: usize| match &own {
+            Some(own) => own.contains(&i).then(|| i - own.start),
+            None => slot(targets, i),
+        };
         for birth in departure
             .faces()
             .values()
@@ -189,7 +212,7 @@ impl MovingSharedFaceCurl3 {
         {
             let l = birth.left;
             let r = birth.right;
-            if slot(targets, l).is_none() && slot(targets, r).is_none() {
+            if slot(l).is_none() && slot(r).is_none() {
                 continue;
             }
             let c_left = g.cells()[l].centroid_offset;
@@ -198,7 +221,7 @@ impl MovingSharedFaceCurl3 {
             });
             let mut weights = BTreeMap::<usize, Vec3>::new();
             for (i, center) in [(l, c_left), (r, c_right)] {
-                let fit = map.field.fit(i)?;
+                let fit = self.field.fit(i)?;
                 let base = fit.owners[0];
                 let basis = centered_moment_rates(&birth.rates, center);
                 let coefficients = fit.fit.coefficients();
@@ -227,12 +250,12 @@ impl MovingSharedFaceCurl3 {
                 }
             }
             for (i, sign) in [(l, 1.), (r, -1.)] {
-                let Some(local) = slot(targets, i) else {
+                let Some(local) = slot(i) else {
                     continue;
                 };
                 let inverse = sign / g.cells()[i].volume;
                 for (&owner, weight) in &weights {
-                    for (v, w) in map.rows[local]
+                    for (v, w) in self.rows[local]
                         .entry(owner)
                         .or_default()
                         .iter_mut()
@@ -243,7 +266,7 @@ impl MovingSharedFaceCurl3 {
                 }
             }
         }
-        if map
+        if self
             .rows
             .iter()
             .flat_map(|r| r.values().flatten())
@@ -251,10 +274,10 @@ impl MovingSharedFaceCurl3 {
         {
             return Err(FitError3::NonFinite);
         }
-        Ok(map)
+        Ok(())
     }
 
-    /// The rows of all cells. Peers assemble them jointly.
+    /// The rows of all cells, or of the own cells among peers.
     fn assemble_with<F: Into<Arc<SharedFaceCurl3>>>(
         s: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
@@ -273,12 +296,11 @@ impl MovingSharedFaceCurl3 {
         if let Some(peers) = peers {
             let count = field.mesh().cell_count();
             let own: Vec<_> = peers::range(peers.rank(), peers.size(), count).collect();
-            let mut mine = assemble(Some(&own)).ok();
-            let rows = mine.as_mut().map(|op| std::mem::take(&mut op.rows));
-            let all = peers::share_rows(&*peers, count, rows, write_row, read_row);
-            if let (Some(mut op), Some(rows)) = (mine, all) {
-                op.rows = rows;
+            let mine = assemble(Some(&own)).ok();
+            if peers::agree(mine.is_some()) {
+                let mut op = mine.expect("agreed rows");
                 op.targets = None;
+                op.own = Some(peers::range(peers.rank(), peers.size(), count));
                 return Ok(op);
             }
         }
@@ -497,6 +519,7 @@ impl MovingSharedFaceCurl3 {
             rows,
             departure_side,
             targets: targets.map(<[usize]>::to_vec),
+            own: None,
             sample_work: local.then_some(work),
         })
     }
@@ -563,7 +586,7 @@ impl MovingSharedFaceCurl3 {
             return Err(FitError3::InvalidSample);
         }
         let row = slot(self.targets.as_deref(), i)
-            .filter(|&j| j < self.rows.len())
+            .filter(|&j| j < self.rows.len() && self.own.is_none())
             .ok_or(FitError3::InvalidSample)?;
         self.apply_row(row, input, slots)
     }
@@ -589,7 +612,7 @@ impl MovingSharedFaceCurl3 {
     }
     fn check_values(&self, input: &[Vec3]) -> Result<(), FitError3> {
         if self.targets.is_some()
-            || input.len() != self.rows.len()
+            || input.len() != self.field.mesh().cell_count()
             || input.iter().flatten().any(|x| !x.is_finite())
         {
             Err(FitError3::InvalidSample)
@@ -625,6 +648,24 @@ impl MovingSharedFaceCurl3 {
     }
     fn map(&self, input: &[Vec3], transpose: bool) -> Result<Vec<Vec3>, FitError3> {
         self.check_values(input)?;
+        if let Some(own) = &self.own {
+            // Only the peers together have all rows. Their transpose is not
+            // needed.
+            let peers = peers::current()
+                .filter(|p| !transpose && *own == peers::range(p.rank(), p.size(), input.len()));
+            let peers = peers.ok_or(FitError3::InvalidSample)?;
+            let mine = moving_mesh::parallel::map(own.len(), |k| self.apply_row(k, input, None))
+                .into_iter()
+                .collect::<Result<Vec<_>, _>>();
+            return peers::share_rows(
+                &*peers,
+                input.len(),
+                mine.ok(),
+                |v, out| out.extend(v),
+                |words| words.floats(),
+            )
+            .ok_or(FitError3::NonFinite);
+        }
         if transpose {
             super::scatter::local(input.len(), input.len(), |i| {
                 Ok(self.transpose_row(i, input))
@@ -646,6 +687,9 @@ impl MovingSharedFaceCurl3 {
         self.check(g, m)
             .and_then(|()| self.check_values(input))
             .map_err(|e| e.to_string())?;
+        if self.own.is_some() {
+            return Err("the peers hold separate rows".into());
+        }
         if partition.ranks() != layout.ranks() {
             return Err("different moving curl partition".into());
         }
@@ -665,6 +709,9 @@ impl MovingSharedFaceCurl3 {
         self.check(g, m)
             .and_then(|()| self.check_values(input))
             .map_err(|e| e.to_string())?;
+        if self.own.is_some() {
+            return Err("the peers hold separate rows".into());
+        }
         if partition.ranks() != layout.ranks() {
             return Err("different moving curl partition".into());
         }

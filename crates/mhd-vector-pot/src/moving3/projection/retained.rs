@@ -142,6 +142,7 @@ impl Retained {
         Ok(ScreenedCurl {
             restricted: Some(ids.to_vec()),
             pending: None,
+            divided: None,
             rows: Arc::clone(&self.rows),
             transpose: Arc::clone(&self.transpose),
             volumes: support

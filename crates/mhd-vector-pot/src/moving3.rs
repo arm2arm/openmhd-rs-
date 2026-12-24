@@ -888,7 +888,7 @@ impl Epoch {
         }
         screen.require_true_residual =
             methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters;
-        let sampler = magnetic.samples();
+        let sampler = magnetic.shared_samples();
         let mesh = sampler.mesh();
         // The fit cut is valid only on a stage with local magnetic rows
         // and known Riemann producers. Preserve the dense fallback.
@@ -900,7 +900,11 @@ impl Epoch {
             };
             ids.zip(endpoints.as_deref())
         });
-        let fits = noted("linear fits", || LinearFits::build(mesh, local))?;
+        let fits = if local.is_none() && sampler.on_demand() {
+            LinearFits::on_demand(sampler)
+        } else {
+            noted("linear fits", || LinearFits::build(mesh, local))?
+        };
         let uses_cell_averages =
             methods.face != FaceReconstruction3::LimitedLinear && !use_resolved_faces;
         let face_fits = uses_cell_averages
@@ -3030,6 +3034,80 @@ mod tests {
                 }
             })
             .collect()
+    }
+
+    #[test]
+    fn peers_repeat_every_step_of_one_process() {
+        use moving_mesh::three_d::kinetic::clock::DyadicClock3;
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = cubic_jitter_sites();
+        let wave = ObliqueWave3::Standing;
+        let flow = |x: Vec3| [x[1], x[2], x[0]].map(|v| 0.2 * (std::f64::consts::TAU * v).sin());
+        let run = |face, induction, moving: bool, dual: bool| {
+            let methods = CoupledMethods3 {
+                face,
+                induction,
+                correction: InductionCorrection3::RefineResidual,
+                ..CoupledMethods3::default()
+            };
+            let speed = |g: &Generator3| if moving { flow(g.position) } else { [0.; 3] };
+            let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+                domain,
+                &sites,
+                sites.iter().map(|g| (g.id, speed(g))).collect(),
+                wave.model().unwrap(),
+                methods,
+                |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+            )
+            .unwrap();
+            if dual {
+                sim = sim
+                    .with_dual_energy(crate::dual_energy::DualEnergy::V1)
+                    .unwrap();
+            }
+            if moving {
+                let clock = DyadicClock3::new(0., 1. / 128., 1.).unwrap();
+                let mut branch = sim.sampled_coarse_branch(1, clock).unwrap();
+                while branch.advance().unwrap().is_some() {}
+                sim = branch.finish().unwrap();
+            } else {
+                sim.step(1. / 256.).unwrap();
+            }
+            let geometry: Vec<_> = sim.epoch.magnetic.samples().mesh().cells().to_vec();
+            // Debug output of binary64 names every value uniquely.
+            let rates = &sim.staged;
+            format!(
+                "{:?} {:?} {:?} {:?} {:?} {} {:?} {geometry:?}",
+                sim.state,
+                rates.raw,
+                rates.chi,
+                rates.defect,
+                rates.face_rows,
+                rates.riemann_solves,
+                rates.dual.as_ref().map(|d| (&d.entropy_flux, &d.shocked)),
+            )
+        };
+        let averages = FaceReconstruction3::CompactCellAverages;
+        let upwind = InductionTransport3::LinearUpwind;
+        for (face, induction, moving, dual) in [
+            (averages, upwind, true, false),
+            (averages, upwind, false, true),
+            (
+                FaceReconstruction3::LimitedLinear,
+                InductionTransport3::LowDissipationPoint,
+                false,
+                false,
+            ),
+        ] {
+            let alone = run(face, induction, moving, dual);
+            for found in parallel::peers::local::run(3, |_| run(face, induction, moving, dual)) {
+                assert!(found == alone, "{face:?} {induction:?}");
+            }
+        }
     }
 
     #[test]

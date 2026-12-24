@@ -12,6 +12,10 @@ pub(super) struct GroundedGraph {
 /// Smallest number of rows worth one task of a matrix product.
 const ROW_GRAIN: std::num::NonZeroUsize = std::num::NonZeroUsize::new(1024).unwrap();
 
+/// Entries of one task of a vector update or a maximum.
+const BLOCK: usize = 16384;
+const ENTRY_GRAIN: std::num::NonZeroUsize = std::num::NonZeroUsize::new(BLOCK).unwrap();
+
 impl GroundedGraph {
     /// `index` gives the row of every owner in this component, below `m`.
     pub(super) fn new(
@@ -108,14 +112,25 @@ pub(super) fn pcg(
 ) -> Result<Vec<f64>, SweepError3> {
     let mut r = rhs.to_vec();
     let mut x = vec![0.; rhs.len()];
+    // The team works on the entries, which do not depend on each other. Only
+    // the ordered sums stay on one thread.
     let inf = |v: &[f64]| {
-        v.iter().fold(0.0_f64, |a, b| {
-            if b.is_finite() {
-                a.max(b.abs())
-            } else {
-                f64::INFINITY
-            }
+        let blocks = v.len().div_ceil(BLOCK);
+        mhd_parallel::map_indexed(blocks, std::num::NonZeroUsize::MIN, |b| {
+            let block = &v[b * BLOCK..v.len().min((b + 1) * BLOCK)];
+            block.iter().fold(0.0_f64, |a, b| {
+                if b.is_finite() {
+                    a.max(b.abs())
+                } else {
+                    f64::INFINITY
+                }
+            })
         })
+        .into_iter()
+        .fold(0., f64::max)
+    };
+    let each = |v: &mut [f64], work: &(dyn Fn(usize, &mut f64) + Sync)| {
+        mhd_parallel::update_indexed(v, ENTRY_GRAIN, work)
     };
     let dot = |a: &[f64], b: &[f64]| matrix.reduce(a.iter().zip(b).map(|(s, t)| s * t));
     let [scale] = matrix.maxima([inf(rhs)]);
@@ -135,14 +150,20 @@ pub(super) fn pcg(
             return Err(SweepError3::SingularGraph);
         }
         let alpha = rz / curvature;
-        for (((x, r), p), q) in x.iter_mut().zip(&mut r).zip(&p).zip(&product) {
-            *x += alpha * p;
-            *r -= alpha * q;
-        }
+        each(&mut r, &|i, r| *r -= alpha * product[i]);
+        // The sum for the next direction shares the time of the remaining
+        // updates. It is wasted only if the iteration ends here.
+        let (peaks, next_rz) = mhd_parallel::overlap(
+            || {
+                each(&mut x, &|i, x| *x += alpha * p[i]);
+                [inf(&x), inf(&r)]
+            },
+            || matrix.reduce(r.iter().zip(diagonal).map(|(v, d)| v * (v / d))),
+        );
         // In particular the condition-number witness solves Lx=1. Its
         // attainable residual includes cancellation of O(||L|| ||x||).
         // The swept-volume exchange also has a separate per-cell GCL gate.
-        let [peak, residual] = matrix.maxima([inf(&x), inf(&r)]);
+        let [peak, residual] = matrix.maxima(peaks);
         let tolerance = 1e-13 * scale + 32. * f64::EPSILON * norm_inf * peak;
         if !tolerance.is_finite() || !residual.is_finite() {
             return Err(SweepError3::NonFinite);
@@ -150,9 +171,7 @@ pub(super) fn pcg(
         let candidate = residual <= tolerance;
         if candidate || iteration % 64 == 63 {
             matrix.apply(&x, &mut product)?;
-            for (q, b) in product.iter_mut().zip(rhs) {
-                *q = b - *q;
-            }
+            each(&mut product, &|i, q| *q = rhs[i] - *q);
             let [check] = matrix.maxima([inf(&product)]);
             if !check.is_finite() {
                 return Err(SweepError3::NonFinite);
@@ -169,12 +188,69 @@ pub(super) fn pcg(
                 continue;
             }
         }
-        let next_rz = matrix.reduce(r.iter().zip(diagonal).map(|(v, d)| v * (v / d)))?;
+        let next_rz = next_rz?;
         let beta = next_rz / rz;
-        for ((p, r), d) in p.iter_mut().zip(&r).zip(diagonal) {
-            *p = r / d + beta * *p;
-        }
+        each(&mut p, &|i, p| *p = r[i] / diagonal[i] + beta * *p);
         rz = next_rz;
     }
     Err(SweepError3::GraphSolveDidNotConverge)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use galaxy_types::CellId;
+
+    /// A periodic lattice of n³ cells with uneven weights, grounded at cell 0.
+    fn lattice(n: usize) -> (GroundedGraph, Vec<f64>) {
+        let at = |x: usize, y: usize, z: usize| (x % n * n + y % n) * n + z % n;
+        let id = CellId::new(galaxy_types::EntityId::new(1, 1));
+        let key = super::super::FaceKey3::Boundary {
+            cell: id,
+            patch: crate::three_d::BoundaryPatch3(0),
+        };
+        let mut edges = Vec::new();
+        for i in 0..n * n * n {
+            let (x, y, z) = (i / (n * n), i / n % n, i % n);
+            for (k, right) in [at(x + 1, y, z), at(x, y + 1, z), at(x, y, z + 1)]
+                .into_iter()
+                .enumerate()
+            {
+                let weight = 1. + ((7 * i + 3 * k) % 11) as f64 / 7.;
+                edges.push(Edge {
+                    left: i,
+                    right,
+                    weight,
+                    key,
+                });
+            }
+        }
+        let index: Vec<_> = (0..n * n * n).map(|i| i.checked_sub(1)).collect();
+        let m = n * n * n - 1;
+        let rhs = (0..m).map(|i| ((13 * i) % 29) as f64 - 14.).collect();
+        (GroundedGraph::new(&index, m, &edges).unwrap(), rhs)
+    }
+
+    #[test]
+    fn a_team_solves_the_graph_with_the_same_bits() {
+        let (graph, rhs) = lattice(30);
+        let solve = |threads| {
+            let x = mhd_parallel::with_threads(threads, || graph.solve(&rhs)).unwrap();
+            x.unwrap()
+        };
+        let alone = solve(1);
+        let mut found = vec![0.; rhs.len()];
+        graph.apply(&alone, &mut found).unwrap();
+        for (a, b) in found.iter().zip(&rhs) {
+            assert!((a - b).abs() < 1e-9);
+        }
+        for threads in [2, 5] {
+            let x = solve(threads);
+            assert!(
+                x.iter()
+                    .zip(&alone)
+                    .all(|(a, b)| a.to_bits() == b.to_bits())
+            );
+        }
+    }
 }

@@ -1,5 +1,6 @@
 //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
 pub(super) mod distributed;
+mod divided;
 pub(super) mod linear;
 mod owner_slopes;
 pub(super) mod routing;
@@ -7,11 +8,12 @@ pub(super) mod stencil;
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
-use moving_mesh::parallel;
+use moving_mesh::parallel::{self, peers};
 use moving_mesh::three_d::fit::{
     CellAverageFit3, CellAveragePolynomial3, FitOrder3, PointFit3, SampleKey3, StencilSample3,
 };
 use moving_mesh::three_d::operator_mesh::{MeshFit3, OperatorMesh3};
+use std::{ops::Range, sync::OnceLock};
 
 const STAGE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
 const STAGE_GRAIN: NonZeroUsize = NonZeroUsize::new(32).unwrap();
@@ -27,10 +29,15 @@ struct CellAverageFaceFit {
     owners: Vec<usize>,
 }
 
+type AverageFitted = std::result::Result<Box<CellAverageFaceFit>, String>;
+
 pub(super) struct CellAverageFaceFits {
     fits: Vec<CellAverageFaceFit>,
     trace_ids: Option<Vec<usize>>,
-    compact_covariances: Option<Vec<Tensor3>>,
+    covariances: Vec<Tensor3>,
+    compact: bool,
+    /// Among peers, the fits this process has used.
+    on_demand: Option<(Arc<SharedFaceCurl3>, Vec<OnceLock<AverageFitted>>)>,
     reconstruction: FaceReconstruction3,
 }
 
@@ -85,10 +92,31 @@ impl CellAverageFaceTraces {
     }
 }
 
+impl CellAverageFaceFit {
+    fn build(stencils: &SharedFaceCurl3, covariance: &[Tensor3], i: usize) -> Result<Self> {
+        let stencil = stencils.fit(i)?;
+        let (owners, rows): (Vec<_>, Vec<_>) = stencil
+            .owners
+            .iter()
+            .copied()
+            .zip(stencil.fit.samples())
+            // The metric fit includes the central row. Periodic self
+            // images have nonzero displacement and remain in the fit.
+            .filter(|&(owner, row)| owner != i || row.displacement != [0.; 3])
+            .map(|(owner, row)| (owner, (row.displacement, covariance[owner])))
+            .unzip();
+        let cell = stencils.mesh().cell_at(i);
+        let fit = CellAverageFit3::build(cell.volume, covariance[i], &rows).map_err(|error| {
+            format!("cell {} average reconstruction: {error}", cell.id.entity())
+        })?;
+        Ok(Self { fit, owners })
+    }
+}
+
 impl CellAverageFaceFits {
     pub(super) fn build(
         g: &ValidatedGeometry3,
-        stencils: &SharedFaceCurl3,
+        stencils: &Arc<SharedFaceCurl3>,
         reconstruction: FaceReconstruction3,
         trace_ids: Option<Vec<usize>>,
     ) -> Result<Self> {
@@ -106,33 +134,19 @@ impl CellAverageFaceFits {
         }) {
             return Err("invalid assembly trace order".into());
         }
+        let on_demand = (trace_ids.is_none() && stencils.on_demand()).then(|| {
+            let cells = (0..g.cells().len()).map(|_| OnceLock::new());
+            (Arc::clone(stencils), cells.collect())
+        });
         let count = trace_ids.as_ref().map_or(g.cells().len(), Vec::len);
+        let count = if on_demand.is_some() { 0 } else { count };
         let fits = parallel::map(count, |k| -> Result<_> {
             let i = trace_ids.as_ref().map_or(k, |ids| ids[k]);
-            let stencil = stencils.fit(i)?;
-            let (owners, rows): (Vec<_>, Vec<_>) = stencil
-                .owners
-                .iter()
-                .copied()
-                .zip(stencil.fit.samples())
-                // The metric fit includes the central row. Periodic self
-                // images have nonzero displacement and remain in the fit.
-                .filter(|&(owner, row)| owner != i || row.displacement != [0.; 3])
-                .map(|(owner, row)| (owner, (row.displacement, covariance[owner])))
-                .unzip();
-            let cell = &g.cells()[i];
-            let fit =
-                CellAverageFit3::build(cell.volume, covariance[i], &rows).map_err(|error| {
-                    format!(
-                        "cell {} average reconstruction: {error}",
-                        cell.generator.id.entity()
-                    )
-                })?;
-            Ok(CellAverageFaceFit { fit, owners })
+            CellAverageFaceFit::build(stencils, &covariance, i)
         })
         .into_iter()
         .collect::<Result<_>>()?;
-        let compact_covariances = matches!(
+        let compact = matches!(
             reconstruction,
             FaceReconstruction3::CompactCellAverages
                 | FaceReconstruction3::CompactCellAveragesHlld
@@ -145,37 +159,59 @@ impl CellAverageFaceFits {
                 | FaceReconstruction3::CartesianDriftHlld
                 | FaceReconstruction3::BlendedCellAverages
                 | FaceReconstruction3::WideCenterCompactJump
-        )
-        .then_some(covariance);
+        );
         Ok(Self {
             fits,
             trace_ids,
-            compact_covariances,
+            covariances: covariance,
+            compact,
+            on_demand,
             reconstruction,
         })
     }
 
     pub(super) fn len(&self) -> usize {
-        self.fits.len()
+        let cells = self.on_demand.as_ref().map(|(_, cells)| cells.len());
+        cells.unwrap_or(self.fits.len())
     }
 
+    /// The fit of cell `i`, the entry `k` of the traces.
+    fn fit(&self, i: usize, k: usize) -> Result<&CellAverageFaceFit> {
+        if let Some((op, cells)) = &self.on_demand {
+            let fitted = cells[i].get_or_init(|| {
+                let fit = CellAverageFaceFit::build(op, &self.covariances, i);
+                fit.map(Box::new).map_err(|e| e.to_string())
+            });
+            return fitted.as_deref().map_err(|e| e.clone().into());
+        }
+        Ok(&self.fits[if self.trace_ids.is_some() { k } else { i }])
+    }
+
+    /// The traces of the cells `only`, or of all in the stencil.
     fn reconstruct(
         &self,
         owner_fits: &LinearFits,
         averages: &stencil::Rows<'_, [f64; 8]>,
+        only: Option<&[usize]>,
     ) -> Result<CellAverageFaceTraces> {
-        let count = stencil::trace_count(averages.1, owner_fits.len());
-        if self.trace_ids.as_ref().is_some_and(|ids| {
-            !ids.iter()
-                .copied()
-                .eq((0..count).map(|k| stencil::trace_id(averages.1, k)))
-        }) {
+        let count = only.map_or_else(
+            || stencil::trace_count(averages.1, owner_fits.len()),
+            <[usize]>::len,
+        );
+        let trace_id = |k| only.map_or_else(|| stencil::trace_id(averages.1, k), |ids| ids[k]);
+        if self
+            .trace_ids
+            .as_ref()
+            .is_some_and(|ids| !ids.iter().copied().eq((0..count).map(trace_id)))
+        {
             return Err("gas fit does not match local face endpoints".into());
         }
         let wide_polynomial = |i: usize, k: usize| {
-            let wide = &self.fits[if self.trace_ids.is_some() { k } else { i }];
+            let wide = self.fit(i, k)?;
             let values = wide.owners.iter().map(|&j| averages[j]).collect::<Vec<_>>();
-            wide.fit.reconstruct(averages[i], &values)
+            Ok::<_, Box<dyn std::error::Error + Send + Sync>>(
+                wide.fit.reconstruct(averages[i], &values)?,
+            )
         };
         let refit_samples = |linear: &MeshFit3, covariance: &[Tensor3]| {
             linear
@@ -185,12 +221,9 @@ impl CellAverageFaceFits {
                 .collect::<Vec<_>>()
         };
         if self.reconstruction == FaceReconstruction3::WideCenterCompactJump {
-            let covariance = self
-                .compact_covariances
-                .as_deref()
-                .ok_or("missing compact face covariance")?;
+            let covariance = &self.covariances;
             let traces = parallel::map(count, |k| -> Result<_> {
-                let i = stencil::trace_id(averages.1, k);
+                let i = trace_id(k);
                 let mut polynomial = wide_polynomial(i, k)?;
                 let linear = &owner_fits.fit(i)?.linear;
                 let samples = refit_samples(linear, covariance);
@@ -206,11 +239,11 @@ impl CellAverageFaceFits {
             return Ok(CellAverageFaceTraces::WideCenter(traces));
         }
         let independent = parallel::map(count, |k| -> Result<_> {
-            let i = stencil::trace_id(averages.1, k);
+            let i = trace_id(k);
             let mut poly = wide_polynomial(i, k)?;
-            if let Some(covariance) = &self.compact_covariances {
+            if self.compact {
                 let linear = &owner_fits.fit(i)?.linear;
-                let samples = refit_samples(linear, covariance);
+                let samples = refit_samples(linear, &self.covariances);
                 if self.reconstruction == FaceReconstruction3::BlendedCellAverages {
                     poly.average_refitted_gradient(&linear.fit, &samples)?;
                 } else {
@@ -977,12 +1010,18 @@ impl StageGeometry<'_> {
             })
             .collect();
         let averages = stencil::Rows(&average_data, subset);
-        let face_traces = self
-            .epoch
-            .face_fits
-            .as_ref()
-            .map(|fits| fits.reconstruct(&self.epoch.fits, &averages))
-            .transpose();
+        // Peers divide the cells and faces of a complete stage.
+        let divided = op.on_demand()
+            && ranks.is_none()
+            && route.is_none()
+            && active_faces.is_none()
+            && !self.epoch.fits.restricted();
+        let traces_of = |only: Option<&[usize]>| {
+            let fits = self.epoch.face_fits.as_ref();
+            fits.map(|fits| fits.reconstruct(&self.epoch.fits, &averages, only))
+                .transpose()
+        };
+        let face_traces = if divided { Ok(None) } else { traces_of(None) };
         // The fit can fail on just one producer. Agree before any rank
         // enters the face exchange. All other magnetic fits remain common.
         if let Some(route) = route.filter(|_| subset.is_some()) {
@@ -1004,7 +1043,9 @@ impl StageGeometry<'_> {
         let scalar =
             stencil::MagneticRows(phi, inputs.map(|s| s.scalar_slots.as_slice()).or(slots));
         let limiter_faces = self.epoch.gas_limiter_faces.as_deref();
-        let q_lim = if subset.is_some() || (self.epoch.lines.is_some() && face_traces.is_some()) {
+        let q_lim = if subset.is_some()
+            || ((divided || self.epoch.lines.is_some()) && self.epoch.face_fits.is_some())
+        {
             None
         } else {
             let q_grad: Vec<_> =
@@ -1062,6 +1103,26 @@ impl StageGeometry<'_> {
             })();
             r.transport.agree_bytes(&[u8::from(slopes.is_ok())])?;
             slopes?
+        } else if divided {
+            peers::try_map_shared(
+                n,
+                |i| -> Result<_> {
+                    let fit = op.fit(i)?;
+                    Ok((gradients(fit, a)?, gradients(fit, phi)?[0]))
+                },
+                |(a, phi), out| {
+                    out.extend(a.as_flattened());
+                    out.extend(phi);
+                },
+                |words| {
+                    Some((
+                        [words.floats()?, words.floats()?, words.floats()?],
+                        words.floats()?,
+                    ))
+                },
+            )?
+            .into_iter()
+            .unzip()
         } else {
             let fits = op.full_fits()?;
             let a_grad: Vec<_> = parallel::map(n, |i| gradients(&fits[i], a))
@@ -1100,10 +1161,15 @@ impl StageGeometry<'_> {
                 if !values.iter().all(|a| a[0].is_finite() && a[0] > 0.) {
                     return Err("entropy function must be finite and positive".into());
                 }
-                let grad: Vec<_> =
-                    parallel::map(n, |i| gradients(&self.epoch.fits.fit(i)?.linear, &values))
+                let gradient = |i| gradients(&self.epoch.fits.fit(i)?.linear, &values);
+                let grad: Vec<_> = if divided {
+                    let write = |row: &[Vec3; 1], out: &mut Vec<f64>| out.extend(row[0]);
+                    peers::try_map_shared(n, gradient, write, |words| Some([words.floats()?]))?
+                } else {
+                    parallel::map(n, gradient)
                         .into_iter()
-                        .collect::<Result<_>>()?;
+                        .collect::<Result<_>>()?
+                };
                 let lim = parallel::map(n, |i| {
                     limited_on_faces(mesh, i, &values, &grad, false, limiter_faces)
                 });
@@ -1246,7 +1312,10 @@ impl StageGeometry<'_> {
                 Ok(mask)
             })
             .transpose()?;
-        let solve_face = |j: usize| -> Result<_> {
+        let solve_with = |face_traces: &Option<CellAverageFaceTraces>,
+                          trace_slots: Option<&[usize]>,
+                          j: usize|
+         -> Result<_> {
             let f = &mesh.face_at(j);
             let l = f.left;
             let (r, dl, dr) = side(mesh, l, j, true);
@@ -1282,9 +1351,12 @@ impl StageGeometry<'_> {
             } else {
                 (1., ratio.powi(3))
             };
-            let (left, right, fallback) = if let Some(traces) = &face_traces {
+            let (left, right, fallback) = if let Some(traces) = face_traces {
                 let pair = traces.pair(
-                    [l, r].map(|i| stencil::trace_slot(subset, i)),
+                    [l, r].map(|i| match trace_slots {
+                        Some(slots) => slots[i],
+                        None => stencil::trace_slot(subset, i),
+                    }),
                     [dl, dr],
                     g.local_face(j)?.covariance()?,
                 )?;
@@ -1457,6 +1529,7 @@ impl StageGeometry<'_> {
             });
             Ok((entry, target, sample, fallback, dual, donor_weight > 0.))
         };
+        let solve_face = |j: usize| solve_with(&face_traces, None, j);
         // Face rows in face order; the maps are built once after the commit.
         let incident = route.map(|r| r.incident);
         let capacity = incident.map_or(mesh.face_count(), |x| x.ordinals.len());
@@ -1513,6 +1586,26 @@ impl StageGeometry<'_> {
             local_counts = route.visit(mesh, solve_face, scatter)?;
         } else if let Some(layout) = ranks {
             distributed::visit(mesh, layout, solve_face, scatter)?;
+        } else if divided {
+            let solve = |own: Range<usize>| -> Result<Vec<_>> {
+                let (ids, slots) = divided::endpoints(mesh, own.clone());
+                let traces = traces_of(Some(&ids))?;
+                parallel::map_indexed(own.len(), STAGE_GRAIN, |k| {
+                    solve_with(&traces, Some(&slots), own.start + k)
+                })
+                .into_iter()
+                .collect()
+            };
+            let rows = peers::try_ranges_shared(
+                mesh.face_count(),
+                solve,
+                divided::write_solution,
+                divided::read_solution,
+            )?;
+            let mut scatter = scatter;
+            for (j, row) in rows.into_iter().enumerate() {
+                scatter(j, Ok(row))?;
+            }
         } else {
             parallel::visit_ordered(
                 mesh.face_count(),
@@ -1797,37 +1890,40 @@ impl StageGeometry<'_> {
                 } else {
                     Some(self.magnetic.rate(&self.epoch.support, velocity, a)?)
                 };
-                let (raw, chi, target, timestep_limit, cell_timestep_limits) =
-                    if let Some(rows) = collected {
-                        let bound = closing.as_ref().map_or_else(
-                            || rows.limits.iter().copied().fold(f64::INFINITY, f64::min),
-                            |summary| summary.bounds[0],
-                        );
-                        (rows.raw, rows.chi, rows.target, bound, rows.limits)
-                    } else {
-                        let mut raw = Vec::with_capacity(n);
-                        let mut chi = Vec::with_capacity(n);
-                        let mut target = Vec::with_capacity(n);
-                        let mut cell_timestep_limits = Vec::with_capacity(n);
-                        let mut timestep_limit = f64::INFINITY;
-                        parallel::visit_ordered(
-                            n,
-                            STAGE_BATCH,
-                            STAGE_GRAIN,
-                            cell_rate,
-                            |_, result| -> Result<()> {
-                                let (rate, cleaning_rate, physical, bound) = result?;
-                                timestep_limit = timestep_limit.min(bound);
-                                cell_timestep_limits.push(bound);
-                                chi.push(cleaning_rate);
-                                raw.push(rate.combine(rate.transport));
-                                target.push(physical);
-                                observe(rate, physical);
-                                Ok(())
-                            },
-                        )?;
-                        (raw, chi, target, timestep_limit, cell_timestep_limits)
+                let (raw, chi, target, timestep_limit, cell_timestep_limits) = if let Some(rows) =
+                    collected
+                {
+                    let bound = closing.as_ref().map_or_else(
+                        || rows.limits.iter().copied().fold(f64::INFINITY, f64::min),
+                        |summary| summary.bounds[0],
+                    );
+                    (rows.raw, rows.chi, rows.target, bound, rows.limits)
+                } else {
+                    let mut raw = Vec::with_capacity(n);
+                    let mut chi = Vec::with_capacity(n);
+                    let mut target = Vec::with_capacity(n);
+                    let mut cell_timestep_limits = Vec::with_capacity(n);
+                    let mut timestep_limit = f64::INFINITY;
+                    let mut collect = |_, result: Result<divided::CellRate>| -> Result<()> {
+                        let (rate, cleaning_rate, physical, bound) = result?;
+                        timestep_limit = timestep_limit.min(bound);
+                        cell_timestep_limits.push(bound);
+                        chi.push(cleaning_rate);
+                        raw.push(rate.combine(rate.transport));
+                        target.push(physical);
+                        observe(rate, physical);
+                        Ok(())
                     };
+                    if divided {
+                        let (write, read) = (divided::write_rate, divided::read_rate);
+                        for row in peers::try_map_shared(n, cell_rate, write, read)? {
+                            collect(0, Ok(row))?;
+                        }
+                    } else {
+                        parallel::visit_ordered(n, STAGE_BATCH, STAGE_GRAIN, cell_rate, collect)?;
+                    }
+                    (raw, chi, target, timestep_limit, cell_timestep_limits)
+                };
                 if owner_defect {
                     // The owners computed complete defects in the target slots.
                     return Ok((raw, chi, target, timestep_limit, cell_timestep_limits));
@@ -1895,7 +1991,7 @@ mod compact_donor_tests {
             &sites,
         )?;
         let g = geometry.geometry();
-        let field = SharedFaceCurl3::from_validated(g)?;
+        let field = Arc::new(SharedFaceCurl3::from_validated(g)?);
         let build = |ids| {
             CellAverageFaceFits::build(g, &field, FaceReconstruction3::CompactCellAverages, ids)
         };
