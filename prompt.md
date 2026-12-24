@@ -3659,3 +3659,7 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **23:02:00 · Claude Code (user, in this session, approximate UTC)**
 
 > show plots of the 128³ dark matter box once finished
+
+**23:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add these dark matter box plots to my blog and gallery
