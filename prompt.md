@@ -3671,3 +3671,7 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **23:29:00 · Claude Code (user, in this session, approximate UTC)**
 
 > add the new merger plots to my blog and gallery
+
+**23:35:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the 128³ gas box with plots
