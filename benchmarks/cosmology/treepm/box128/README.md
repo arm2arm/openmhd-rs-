@@ -1,4 +1,53 @@
-# Early 128³ dark matter test of periodic TreePM
+# 128³ dark matter in a periodic TreePM box
+
+## Down to today, 25 December 2026
+
+The box went from z = 63 to z = 0 with the rank-owned TreePM on one node with 48
+cores. It took 840 steps and 10.2 hours. All limits of the
+[protocol](TODAY_PROTOCOL.md) pass ([output](today/judge.txt)):
+
+| Check | Result | Limit |
+| --- | ---: | ---: |
+| 60 snapshots with the same particles and masses, finite and inside the box | all | exact |
+| Change of the summed momentum over the sum of the momentum sizes | 1.2e-16 | 1e-12 |
+| Growth of the modes with \|n\| ≤ 2 to z = 7 against linear theory | −1.51% | 3% |
+| Largest difference in power against the older solver at z = 1 | 0.054% | 1% |
+| The same at z = 0.41, the latest epoch both have reached | 0.142% | 1% |
+
+![Dark matter in a slab of 12.5 Mpc/h at six epochs](today/maps.webp)
+
+![Matter power spectrum, and the difference to the older solver](today/power.webp)
+
+### Reported without a limit
+
+**Largest waves.** The power in the modes with |n| ≤ 2 falls behind linear theory
+at late times: −4.6% at z = 3, −13.0% at z = 1 and −24.7% at z = 0. The older
+solver has the same power in these modes to 3e-6 at z = 1. Only 16 independent
+waves are in this range, and they are no longer small at z = 0 in a box of
+50 Mpc/h. Coupling to other waves is a plausible reason. No independent code has
+tested it on this box. The limit covers the growth to z = 7 only.
+
+![Growth of the largest waves](today/growth.webp)
+
+**Halos.** [halos.py](halos.py) links particles closer than 0.2 mean spacings. At
+z = 3 its group sizes equal those of SciPy's pair search. Groups of at least 32
+particles, against the mass function of Sheth and Tormen (1999) for the input
+spectrum (shape 0.21, σ₈ = 0.9):
+
+| z | Halos | Theory | Largest halo, solar masses/h |
+| --- | ---: | ---: | ---: |
+| 3 | 2281 | 2005 | 1.4 × 10¹³ |
+| 1 | 3092 | 3030 | 5.1 × 10¹³ |
+| 0 | 2854 | 2733 | 1.8 × 10¹⁴ |
+
+![Halo mass function](today/halos.webp)
+
+Small halos are resolved with few particles, and one box has few large ones.
+The grid pattern in the early maps and in the voids is the initial particle
+lattice. This is no comparison with GADGET-4 and no test of convergence with
+resolution, softening or box size.
+
+## Early test, 21 December 2026
 
 On 21 December 2026 the single-process solver advanced 2,097,152
 collisionless particles in a periodic 50 Mpc/h cube from z = 63 to
@@ -10,7 +59,7 @@ The [mixed-bin controls](../lanes/README.md) use a different, smaller
 fixture. Late structure formation, MPI evolution, gas and the C1
 power spectrum and halo comparisons remain open.
 
-## Inputs and physics
+### Inputs and physics
 
 The [2LPT plan](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/benchmarks/cosmology/c1_box128_log16.json)
 pins the GADGET-4 revision, 256³ initial mesh and seed 181170.
@@ -39,7 +88,7 @@ axis controls at ±2 and ±4 grid cells retained the wrong-sign
 bare PM force. The corresponding TreePM forces were attractive.
 These pair controls do not establish an error bound in a clustered box.
 
-## Performance and verification
+### Performance and verification
 
 Rust 1.85.1, release mode and one Slurm task per case. The first
 six jobs in [the table](cases.csv) used Intel Xeon 6960P nodes.
@@ -80,7 +129,7 @@ The comparison covers different nodes and does not measure MPI scaling.
   of 5.200 × 10⁻¹⁹. The cross-build limits were 10⁻¹² of box length
   for RMS position and 10⁻¹² for relative L2 in q.
 
-## Recovery history
+### Recovery history
 
 The first submission failed to enter its working directory. Jobs
 609934 and 609935 then hit a shared home quota. One initial export
@@ -92,7 +141,7 @@ hashes, the 1,792 surviving pages of the partial copy and the full
 final files, then recomputed the physical checks. The damaged initial
 files were excluded from the timing and accuracy comparisons.
 
-## Reproduction
+### Reproduction
 
 Use the source in [the table](cases.csv) for each row. Build the combined
 version at `37bf3d420cf64ff8379b680aa4f9c68055089fec` for the following
@@ -131,7 +180,7 @@ normalized drift below 10⁻¹⁰. Job 7973 passed both intervals and
 rejected a wrong predecessor and an incorrect target epoch. Use
 Python without optimization so assertion checks remain active.
 
-## Longer run protocol
+### Longer run protocol
 
 Job 7974 reran the two intervals in `both.txt` as separate processes
 with 24 workers. [The interval driver](run_segments.sh) reproduced
