@@ -15,8 +15,8 @@ magnetic checks that failed on 9 December were recovered by the opt-in Drift sch
 reproduces serial results across MPI and thread layouts; pending-cell restarts preserve
 byte-identical states across rank and thread changes; and measured ownership reduces the
 per-rank cell-face storage by $87.5\%$ on eight ranks. A box of $128^3$ dark matter particles follows linear growth within its limit and agrees with an
-independent solver of the project; a first box with $32^3$ gas cells on a moving mesh and dark matter
-reaches the present day within its limits; a two-dimensional expanding run with gas, dark matter and live refinement grew
+independent solver of the project; boxes with $32^3$ and $64^3$ gas cells on a moving mesh and dark matter
+reach the present day within their limits; a two-dimensional expanding run with gas, dark matter and live refinement grew
 from 4\,096 to 4\,918 gas cells; and the isolated encounter has been integrated to $10$~Gyr at $10^5$ bodies per galaxy
 over 501 verified frames.
 
@@ -26,21 +26,21 @@ holds all particles, and a first star-forming galaxy in three dimensions.
 
 On the other side, seven limitations constrain what can be claimed today. (i) General 3D
 moving-mesh MHD is not validated. Eight of twelve families of oblique waves have no result at $64^3$, gauge independence
-failed its order limit, and magnetic collapse is not finished. (ii) The magnetized
+failed its order limit, and magnetic collapse is tested only for a slab at moderate density. (ii) The magnetized
 solver still stores the whole mesh and state on every rank and stops gaining speed at about four nodes.
-(iii) The only finished three-dimensional cosmological run with gas on a moving mesh has $32^3$ cells, which do not split or merge,
-and no cooling. Neither this box nor the dark matter box has a convergence study. (iv) The last completed comparison of
+(iii) The three-dimensional cosmological runs with gas on a moving mesh have at most $64^3$ cells, which do not split or merge,
+and no cooling. Their gas temperatures have not converged, and the dark matter box has no convergence study. (iv) The last completed comparison of
 gravity with a reference code passed only 6 of 12 power-spectrum bands and 1 of 12 timestep checks at
 $64^3$. It has not been repeated with the new solver, so structure growth must
 not be interpreted yet. (v) The planar encounters are isothermal, their pressure-softening scale exceeds the
 size of about $45\%$ of the gas cells near coalescence, and an isolated disc contracts on its own. (vi) The star-forming galaxies have no
-magnetic field, winds or metal cooling, and their resolution study is not complete.
+magnetic field, winds or metal cooling, and two resolutions do not show convergence.
 (vii) The AI-attribution is observational: hosted models, incomplete transcripts, and an event
 study that has not yet been carried out.
 
-The next steps follow directly from these limitations: finish the $64^3$ waves and the magnetic
-collapse; divide the mesh among the ranks; repeat the comparison of cosmological gravity; repeat the
-three-dimensional box with gas at $64^3$ and $128^3$, and add refinement and cooling to it; complete the
+The next steps follow directly from these limitations: finish the $64^3$ waves; make stronger magnetic
+collapse stable; divide the mesh among the ranks; repeat the comparison of cosmological gravity; finish the
+three-dimensional box with gas at $128^3$, and add refinement and cooling to it; complete the
 galaxy encounter at two resolutions; and then bring the magnetic field into the galaxies, which needs a
 much faster magnetic solver. Until those are done, the galaxy and
 cosmological runs shown here are demonstrations and not predictions.

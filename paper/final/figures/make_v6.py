@@ -177,30 +177,34 @@ def nodes():
 
 
 def stars():
-    """Histories in data/."""
-    def read(name):
+    """Histories in data/. merger-distance.tsv holds the distance between the centres of the two bulges."""
+    def read(name, column="sfr"):
         with open(HERE.parent / "data" / f"{name}.tsv") as file:
-            rows = list(csv.DictReader(file, delimiter="\t"))[1:]
-        return np.array([[float(r["gyr"]), float(r["sfr"])] for r in rows]).T
-    low, high = read("isolated-20k"), read("isolated-80k-partial")
-    pair, alone = read("merger-partial"), read("control-20k-partial")
-    figure, (left, right) = plt.subplots(1, 2, figsize=(7.1, 2.8), gridspec_kw={"wspace": 0.22})
-    left.plot(*low, color=BLUE, label="20,000 gas cells")
-    left.plot(*high, color=ORANGE, label="80,000 gas cells (running)")
-    left.set_title(r"Isolated galaxy: star formation (M$_\odot$ yr$^{-1}$)")
-    right.plot(*pair, color=ORANGE, label="two galaxies (running)")
-    right.plot(alone[0], 2 * alone[1], color=BLUE, label="twice the galaxy alone")
-    right.set_title(r"Encounter: star formation (M$_\odot$ yr$^{-1}$)")
-    for panel, end in ((left, 1.0), (right, max(0.6, 1.1 * pair[0][-1]))):
-        panel.set(xlabel="Time (Gyr)", xlim=(0, end), ylim=(0, None))
-        panel.legend(loc="upper right" if panel is left else "lower left")
-    save(figure, "v6_star_formation.pdf")
-    at = lambda run, t: np.interp(t, *run)
-    for t in (0.05, 0.1, 0.2, 0.3, 0.35):
-        print(f"{t} Gyr: {at(low, t):.2f} {at(high, t):.2f} ({at(high, t) / at(low, t) - 1:+.1%}); "
-              f"pair over two alone {at(pair, t) / 2 / at(alone, t) - 1:+.1%}")
+            rows = list(csv.DictReader(file, delimiter="\t"))[0 if column == "kpc" else 1:]
+        return np.array([[float(r["gyr"]), float(r[column])] for r in rows]).T
+    low, high, pair, alone = map(read, ("isolated-20k", "isolated-80k", "merger-partial", "control-20k"))
+    distance = read("merger-distance", "kpc")
+    figure, (left, middle, right) = plt.subplots(1, 3, figsize=(7.1, 2.5), gridspec_kw={"wspace": 0.26})
+    left.plot(*low, color=BLUE, label="20,000 cells")
+    left.plot(*high, color=ORANGE, label="80,000 cells")
+    left.set_title("One galaxy: star formation", fontsize=9)
+    middle.plot(*distance, color=INK)
+    middle.set_title("Encounter: distance (kpc)", fontsize=9)
+    right.plot(*pair, color=ORANGE, label="two galaxies")
+    right.plot(alone[0], 2 * alone[1], color=BLUE, label="twice one galaxy")
+    right.set_title("Encounter: star formation", fontsize=9)
+    left.set_xticks([0, 0.5, 1])
+    for panel, end, top in ((left, 1.0, 8), (middle, 1.85, None), (right, 1.85, 14)):
+        panel.set(xlabel="Time (Gyr)", xlim=(0, end), ylim=(0, top))
+        if panel is not middle:
+            panel.legend(loc="upper right", fontsize=8, handlelength=1.4)
+    save(figure, "v9_star_formation.pdf")
     ratio = pair[1] / 2 / np.interp(pair[0], *alone)
-    print("largest excess", ratio.max() - 1, "at", pair[0][ratio.argmax()], "last", pair[0][-1], ratio[-1] - 1)
+    for start, end in ((0.05, 1.0), (1.5, 9)):
+        part = (pair[0] >= start) & (pair[0] <= end)
+        for name, at in (("largest", ratio[part].argmax()), ("smallest", ratio[part].argmin())):
+            print(f"{start} to {end} Gyr, {name} rate over two alone: {ratio[part][at]:.2f} at {pair[0][part][at]:.2f} Gyr, "
+                  f"{pair[1][part][at]:.2f} per year")
 
 
 def linear(a):

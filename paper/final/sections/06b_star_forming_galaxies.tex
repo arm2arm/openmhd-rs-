@@ -6,8 +6,7 @@ The encounters of \S\ref{sec:merger} have planar, isothermal gas and no stars. O
 is heated by supernovae. \textbf{This path has no magnetic field.} It uses a separate, faster
 gas solver, because one step of the vector-potential solver takes minutes at $64^3$ cells.
 The two solvers share no gas code. All limits below were registered before the gas solver first
-ran. The code and the runs of this section are under review as pull request 396 and are not yet
-part of the main branch.
+ran. The code and the results of the isolated galaxy are part of the main branch since pull request 396.
 
 \subsection{Gas, gravity and stars}
 
@@ -77,29 +76,27 @@ $8\times10^{9}\,M_\odot$, both with a scale length of 3~kpc. The standard run ha
 bulge and 80\,000 disc particles, 20\,000 gas cells and a softening length of
 $0.15$~kpc. A second run has four times as many of each and a softening length of $0.09$~kpc.
 
-The standard galaxy completed 1~Gyr in 2\,616 steps, or $1.1$ hours on 48 cores, and passed all
-registered limits (Table~\ref{tab:isolated}, Figure~\ref{fig:sfgalaxy}). Its star formation rate falls from
-$6.1$ to $1.9\,M_\odot\,\mathrm{yr}^{-1}$ (averages over the first and last $0.1$~Gyr) as the gas is used up.
-At the time of writing the finer run has reached $0.36$~Gyr. Its star formation rate is
-5\% higher during the first $0.2$~Gyr and 11\% higher at $0.35$~Gyr
-(Figure~\ref{fig:sfr}, left). Two resolutions do not establish convergence.
+The standard galaxy completed 1~Gyr in 2\,616 steps, or $1.1$ hours on 48 cores, and the finer one in
+3\,771 steps and $5.6$ hours. Both passed all registered limits (Table~\ref{tab:isolated}, Figure~\ref{fig:sfgalaxy}). As the gas is used up, the star formation rate falls from
+$6.1$ to $1.9\,M_\odot\,\mathrm{yr}^{-1}$ in the standard run and from $6.3$ to $2.1$ in the finer one (averages over the first
+and last $0.1$~Gyr; Figure~\ref{fig:sfr}, left). The finer galaxy forms $9\%$ more stars. Two resolutions do not establish convergence.
 
 \begin{table}[t]
   \centering
   \small
-  \caption{The isolated galaxy with 20\,000 gas cells after 1~Gyr. The three lower rows had no registered limit.}
+  \caption{The isolated galaxy after 1~Gyr with 20\,000 and 80\,000 gas cells. The three lower rows had no registered limit.}
   \label{tab:isolated}
-  \begin{tabular}{@{}lrr@{}}
+  \begin{tabular}{@{}lrrr@{}}
     \toprule
-    Quantity & Result & Limit \\
+    Quantity & 20\,000 & 80\,000 & Limit \\
     \midrule
-    Largest change of the half-mass radius of the old stars & $4.9\%$ & $20\%$ \\
-    Largest change of their half-mass height & $44\%$ & $50\%$ \\
-    Net momentum over the sum of absolute momenta & $3.8\times10^{-7}$ & $10^{-3}$ \\
+    Largest change of the half-mass radius of the old stars & $4.9\%$ & $4.6\%$ & $20\%$ \\
+    Largest change of their half-mass height & $44\%$ & $8.5\%$ & $50\%$ \\
+    Net momentum over the sum of absolute momenta & $3.8\times10^{-7}$ & $1.1\times10^{-7}$ & $10^{-3}$ \\
     \midrule
-    Gas turned into stars & $37\%$ ($3.4\times10^9\,M_\odot$) & -- \\
-    Energy change not explained by cooling and stars & $0.06\%$ & -- \\
-    Energy added by the temperature floor & $0.04\%$ & -- \\
+    Gas turned into stars & $37\%$ & $41\%$ & -- \\
+    Energy change not explained by cooling and stars & $0.06\%$ & $0.02\%$ & -- \\
+    Energy added by the temperature floor & $0.04\%$ & $0.01\%$ & -- \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -112,8 +109,9 @@ At the time of writing the finer run has reached $0.36$~Gyr. Its star formation 
   \label{fig:sfgalaxy}
 \end{figure}
 
-The disc of old stars thickened by 44\%, close to the limit of 50\%. We have not yet separated the
-possible causes, such as heating by the comparatively few halo particles and the approximate initial equilibrium.
+The disc of old stars thickened by 44\% in the standard run, close to the limit of 50\%, but only by 8.5\% in the finer one.
+This points to heating by the comparatively few particles. Continued to $2.5$~Gyr, the standard galaxy thickened by up to 80\%.
+The limit applies to 1~Gyr only. The thickness of the discs in the encounter below is therefore not a result.
 
 \subsection{A wrong star formation rate, and how it was found}
 
@@ -132,32 +130,43 @@ now carries the unpaid work along until it can receive it. The gas tests of Tabl
 passed with both errors present. The comparison with the known equilibrium found the first, and the
 energy account of the whole galaxy the second.
 
-\subsection{Two galaxies: a running encounter}
+\subsection{Two galaxies that merge}
 
 In the encounter, two copies of the standard galaxy approach on a parabolic orbit with a nominal closest distance of
 8~kpc. They start 120~kpc apart, and the second disc is tilted. The run is planned to
-$2.5$~Gyr and has reached $0.47$~Gyr. Figure~\ref{fig:sfmerger}
-shows the first passage, which draws out tidal tails and a bridge of gas.
+$2.5$~Gyr and has reached $1.8$~Gyr, so this section is preliminary.
 
-Until $0.2$~Gyr the pair forms stars at twice the rate of the isolated galaxy, to about 1\%
-(Figure~\ref{fig:sfr}, right). During the passage the rate rises above
-this control, by 22\% at $0.3$~Gyr, 9\% at $0.42$~Gyr and 27\% at $0.47$~Gyr. The galaxies have not merged yet. These
-numbers are preliminary, have one resolution and no registered limit.
+\paragraph{Orbit.} We measure the distance between the centres of the two bulges every 10~Myr (Figure~\ref{fig:sfr}, middle). The galaxies
+first pass each other at 15~kpc after $0.28$~Gyr. The pass draws out tidal tails and a bridge of gas
+(Figure~\ref{fig:sfmerger}). They separate to 100~kpc at $0.85$~Gyr, fall back and pass again at about 3~kpc after $1.55$~Gyr. This
+time they separate to only 18~kpc. Since $1.73$~Gyr the centres have stayed within 5~kpc of each other, and at $1.78$~Gyr they are less than 1~kpc apart.
+
+\paragraph{Star formation.} Until $0.2$~Gyr the pair forms stars at twice the rate of the isolated galaxy, to about 1\%
+(Figure~\ref{fig:sfr}, right). After the first pass the rate climbs to $42\%$ above this control at $0.59$~Gyr, and returns to it
+at about 1~Gyr. After the second pass it first falls to half of the control, $1.0\,M_\odot\,\mathrm{yr}^{-1}$ at
+$1.60$~Gyr. As the centres merge it rises to $4.7\,M_\odot\,\mathrm{yr}^{-1}$ at $1.78$~Gyr, which is $2.7$ times the control. The rate changes
+quickly at this stage. By $1.8$~Gyr the pair has formed $9.7\times10^9\,M_\odot$ of stars, against $8.9\times10^9\,M_\odot$ for two
+isolated galaxies.
+
+The part of the energy that cooling and stars do not explain is $0.03\%$. The encounter has no registered limit and one resolution. The size and the time of
+the burst may depend on both the resolution and the missing winds. A run with four times as many cells and
+particles has started.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/v6_merger.png}
-  \caption{The running encounter of two galaxies: gas (top) and stars (bottom), projected onto the
-  orbital plane. Blue points are stars younger than 20~Myr. Each panel is 150~kpc wide.
-  Preliminary; each galaxy has 20\,000 gas cells.}
+  \includegraphics[width=\linewidth]{figures/v9_merger_passage.png}\\[2pt]
+  \includegraphics[width=\linewidth]{figures/v9_merger_final.png}
+  \caption{Two galaxies meet and merge: gas (first and third row) and stars (second and fourth row), projected onto the
+  orbital plane. Blue points are stars younger than 20~Myr. The panels are 150~kpc wide in the upper two rows and 80~kpc in the
+  lower two. Preliminary; each galaxy starts with 20\,000 gas cells.}
   \label{fig:sfmerger}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/v6_star_formation.pdf}
-  \caption{Star formation rates. Left: the isolated galaxy with two resolutions. Right: the
-  encounter against twice the rate of the same galaxy alone. The finer galaxy and the
-  encounter were still running on 24 December 2026.}
+  \includegraphics[width=\linewidth]{figures/v9_star_formation.pdf}
+  \caption{Star formation rates in $M_\odot\,\mathrm{yr}^{-1}$ and the orbit of the encounter. Left: the isolated galaxy with two
+  resolutions. Middle: distance between the centres of the two bulges. Right: the encounter against twice the rate of the same
+  galaxy alone. The first few Myr, when the gas settles, lie above the range shown.}
   \label{fig:sfr}
 \end{figure}

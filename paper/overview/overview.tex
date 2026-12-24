@@ -20,9 +20,9 @@ implementation of the vector-potential method of Springel, Mayer \& Pakmor (2026
 developed with AI coding agents. Limits are fixed before each test, and failed tests stay on record.
 
 \begin{center}
-  \includegraphics[width=\linewidth]{v6_merger.png}\\[-1pt]
-  {\small\textbf{A galaxy encounter that is still running:} gas (top) and stars (bottom, young stars in blue)
-  during the first passage. Preliminary, 20\,000 gas cells per galaxy, no magnetic field.}
+  \includegraphics[width=\linewidth]{v9_merger_final.png}\\[-1pt]
+  {\small\textbf{Two galaxies merge:} gas (top) and stars (bottom, young stars in blue), 80~kpc wide.
+  The run is not finished. Preliminary, 20\,000 gas cells per galaxy, no magnetic field.}
 \end{center}
 
 \head{What works today}
@@ -40,10 +40,10 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
   Orbital instability (MRI) & Linear growth rate within 0.1\% of theory at $32^3$ \\
   Dark matter & Up to $512^3$ particles in timing runs, 5.4 times faster on 8 nodes than on 1 ($256^3$), same result bit for bit \\
   Structure formation & $128^3$ dark matter particles in a 50~Mpc/$h$ box, past redshift 1 and still running. Growth
-    within 1.5\% of linear theory to redshift 7. A first box with $32^3$ gas cells on a
-    moving mesh and $32^3$ dark matter particles reached today within all registered limits \\
-  Star-forming galaxy & One disc galaxy for 1~Gyr within all registered limits. Star formation falls from 6.1 to
-    1.9 $M_\odot$ per year. Cooling, star formation and supernova feedback, no magnetic field \\
+    within 1.5\% of linear theory to redshift 7. Boxes with $32^3$ and $64^3$ gas cells on
+    a moving mesh and as many dark matter particles reached today within all registered limits \\
+  Star-forming galaxy & One disc galaxy for 1~Gyr within all registered limits, at two resolutions. Star formation falls from
+    about 6 to 2 $M_\odot$ per year. Cooling, star formation and supernova feedback, no magnetic field \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -60,14 +60,14 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
   \item \textbf{Magnetized gas on many nodes} stops gaining speed at about four nodes, because every process stores the whole mesh.
   \item \textbf{Galaxies have no magnetic field.} The magnetic solver is still too slow for them. Winds, metal cooling and black
     holes are missing too.
-  \item \textbf{Cosmological boxes with gas} are coarse ($32^3$, with $64^3$ running) and have no cooling or star formation. The last comparison of dark matter with a
+  \item \textbf{Cosmological boxes with gas} are coarse (up to $64^3$, with $128^3$ running). Their gas temperatures have not converged, and they have no cooling or stars. The last comparison of dark matter with a
     reference code passed only 6 of 12 bands of the power spectrum.
 \end{itemize}
 
 \begin{center}
-  \includegraphics[width=0.86\linewidth]{v6_star_formation.pdf}\\[-1pt]
-  {\small\textbf{Star formation.} Left: the same galaxy with two resolutions. Right: the encounter against twice the
-  galaxy alone. From the first passage on, the pair forms up to 27\% more stars per year than the two galaxies would alone.}
+  \includegraphics[width=0.93\linewidth]{v9_star_formation.pdf}\\[-1pt]
+  {\small\textbf{Star formation.} Solar masses per year. Left: the same galaxy with two resolutions. Middle: distance between two
+  merging galaxies. Right: their star formation against twice the galaxy alone. It reaches 2.7 times that rate as they merge.}
 \end{center}
 
 \begin{center}
@@ -77,10 +77,10 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
 
 \head{Next steps}
 \begin{enumerate}
-  \item Finish the $64^3$ waves and the magnetic collapse test.
-  \item Complete the galaxy encounter and repeat it with four times the resolution.
+  \item Finish the $64^3$ waves, and make strong magnetic collapse stable.
+  \item Complete the galaxy merger and repeat it with four times as many cells.
   \item Divide the mesh among the processes, and speed up the magnetic solver.
-  \item Repeat the box with gas and dark matter at $64^3$ and $128^3$, then add cooling and star formation.
+  \item Finish the box with gas and dark matter at $128^3$, then add cooling and star formation.
   \item Compare structure formation with a reference code again.
 \end{enumerate}
 
@@ -95,5 +95,5 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
 
 \head{Read more}
 Paper draft: \texttt{paper/final/main.pdf} in the repository \url{https://github.com/arm2arm/openmhd-rs-} (MIT licence).
-The galaxy code and the box with gas are under review there as pull requests 396 and 406.
+The galaxy code is part of the main branch, and the box with gas is in pull request 406.
 \end{document}
