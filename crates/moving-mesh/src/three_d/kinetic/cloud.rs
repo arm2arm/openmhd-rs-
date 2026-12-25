@@ -1,7 +1,34 @@
 //! E0 stage coordinates from the immutable macro lift and periodic chart.
 use super::{D, GeometryError3, Result, exact_image};
-use crate::three_d::{Boundary3, Generator3, ValidatedGeometry3, Vec3, operator_mesh::CellId};
+use crate::three_d::{
+    Boundary3, Domain3, Generator3, GeneratorPath3, ValidatedGeometry3, Vec3, operator_mesh::CellId,
+};
 use std::{cmp::Ordering, collections::BTreeMap};
+
+/// Where a trajectory starts: the domain and its generators in permanent-ID
+/// order. A path keeps nothing else of the mesh it was taken from.
+pub trait TrajectoryStart3 {
+    fn domain(&self) -> Domain3;
+    fn sites(&self) -> impl ExactSizeIterator<Item = Generator3>;
+}
+
+impl TrajectoryStart3 for ValidatedGeometry3 {
+    fn domain(&self) -> Domain3 {
+        self.domain()
+    }
+    fn sites(&self) -> impl ExactSizeIterator<Item = Generator3> {
+        self.cells().iter().map(|c| c.generator)
+    }
+}
+
+impl TrajectoryStart3 for GeneratorPath3 {
+    fn domain(&self) -> Domain3 {
+        self.domain()
+    }
+    fn sites(&self) -> impl ExactSizeIterator<Item = Generator3> {
+        self.sites().iter().copied()
+    }
+}
 
 fn representable(value: &D) -> Result<f64> {
     let x = value.ratio(&D::one())?;
@@ -69,7 +96,7 @@ fn recenter(lift: f64, anchor: f64, width: f64, round_primary: bool) -> Result<(
 /// Require exact dyadic equality of each backend position plus its winding times
 /// the period with that evaluated lift. The elapsed argument belongs to the macro clock.
 pub fn frozen_periodic_cloud3(
-    original: &ValidatedGeometry3,
+    original: &impl TrajectoryStart3,
     velocity: &BTreeMap<CellId, Vec3>,
     elapsed: f64,
 ) -> Result<Vec<Generator3>> {
@@ -85,7 +112,7 @@ pub fn frozen_periodic_cloud3(
 /// `frozen_periodic_cloud3` accepts is returned unchanged. Other charts still
 /// need an exact remainder.
 pub fn sampled_periodic_cloud3(
-    original: &ValidatedGeometry3,
+    original: &impl TrajectoryStart3,
     velocity: &BTreeMap<CellId, Vec3>,
     elapsed: f64,
 ) -> Result<Vec<Generator3>> {
@@ -100,7 +127,7 @@ pub fn sampled_periodic_cloud3(
 /// `rounded-unit-periodic-chart` feature rounds the periodic remainder in a unit
 /// chart, which can require a second rounding for a negative seam crossing.
 pub fn frozen_translated_periodic_cloud3(
-    original: &ValidatedGeometry3,
+    original: &impl TrajectoryStart3,
     deformation: &BTreeMap<CellId, Vec3>,
     translation: Vec3,
     elapsed: f64,
@@ -126,7 +153,7 @@ pub fn frozen_translated_periodic_cloud3(
 }
 
 fn evaluate_cloud(
-    original: &ValidatedGeometry3,
+    original: &impl TrajectoryStart3,
     velocity: &BTreeMap<CellId, Vec3>,
     elapsed: f64,
     round_primary: bool,
@@ -137,20 +164,17 @@ fn evaluate_cloud(
         || !elapsed.is_finite()
         || elapsed < 0.
         || !original
-            .cells()
-            .iter()
-            .map(|c| &c.generator.id)
-            .eq(velocity.keys())
+            .sites()
+            .map(|site| site.id)
+            .eq(velocity.keys().copied())
     {
         return Err(GeometryError3::InvalidTopology(
             "frozen periodic trajectory catalog",
         ));
     }
     original
-        .cells()
-        .iter()
-        .map(|cell| {
-            let mut site = cell.generator;
+        .sites()
+        .map(|mut site| {
             for (k, w) in velocity[&site.id].into_iter().enumerate() {
                 let width = domain.width[k];
                 let start = lifted_coordinate(site, k, width)?;

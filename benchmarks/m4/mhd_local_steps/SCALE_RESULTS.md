@@ -8,6 +8,8 @@ Both Newton jobs reached `t=1` with the projected-initial, dual-energy and local
 
 The entries are the registered absolute volume-weighted L1 norms on the common 16³ grid, with the original C03 spectrum norm and field limits. The local cap was `1/384` and the archived global cap was `1/6144`.
 
+<!-- replay: python3 tables.py endpoint -->
+
 | Field or spectrum | Fixed | Rigid-rest | Frozen limit | Both |
 | --- | ---: | ---: | ---: | --- |
 | dens | 1.20487e-06 | 5.81936e-06 | 0.0122581 | pass |
@@ -25,6 +27,8 @@ The entries are the registered absolute volume-weighted L1 norms on the common 1
 | spectrum | 1.14652e-07 | 8.08031e-07 | 0.00333395 | pass |
 
 ## Positivity, conservation and magnetic diagnostics
+
+<!-- replay: python3 tables.py diagnostics -->
 
 | Measurement | Fixed | Rigid-rest | Frozen limit |
 | --- | ---: | ---: | ---: |
@@ -44,6 +48,8 @@ Raw energy exceeds the frozen budget with the registered entropy injection inclu
 
 ## Clock and runtime
 
+<!-- replay: python3 tables.py clock -->
+
 | Motion | Newton job | Wall time | Solver s | Syncs | Mixed syncs | Mixed posts in synchronized intervals | Rejected trials |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | fixed | 1611 | 4:55:01 | 17649.48 | 4634 | 18 | 2400 | 4657 |
@@ -52,6 +58,8 @@ Raw energy exceeds the frozen budget with the registered entropy injection inclu
 The calibrated expectation was 10.44 node-hours. Actual elapsed time on the two exclusive 48-core nodes was 9.96 node-hours. The archived 32-core to current 48-core wall-time ratios were 0.967 for fixed and 0.979 for rigid-rest. The 64³ ratios use different thread counts and caps. The matched short timing protocol and speedups are in the rerun report. The clock evidence separately records emitted partial events and any later rollbacks.
 
 ## Independent CT128 verdicts
+
+<!-- replay: python3 tables.py reference -->
 
 | Measurement | Fixed local | Fixed global | Rigid-rest local | Rigid-rest global | Frozen limit |
 | --- | ---: | ---: | ---: | ---: | ---: |

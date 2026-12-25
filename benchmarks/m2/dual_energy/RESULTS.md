@@ -18,6 +18,8 @@ accepted-state budget residual with the switch active was $6.08\times10^{-5}$.
 The largest accepted injection across runs was $2.71\times10^{-5}$ in code
 units. [Per-case measurements and SHA-256 digests](evidence/mac-brio-v1.json)
 
+<!-- replay: python3 tables.py brio -->
+
 | Endpoint | Pairs | Density L1 | Pressure L1 | x-velocity L1 | y-field L1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | $t=0.01$ | 4 | 1.48e-5 | 1.13e-4 | 2.50e-4 | 5.86e-5 |
@@ -25,7 +27,7 @@ units. [Per-case measurements and SHA-256 digests](evidence/mac-brio-v1.json)
 | Frozen maximum | | 0.003 | 0.004 | 0.003 | 0.004 |
 
 Each row reports the largest volume-weighted, scaled on/off L1 across its
-pairs. The minimum accepted pressure with the switch active was 0.06542
+pairs, rounded upwards. The minimum accepted pressure with the switch active was 0.06542
 across the matrix. The switch-off minimum was 0.03363.
 
 | Endpoint | Entropy cell-closures | Post-shock cell-closures | Entropy and post-shock | Entropy and pre-shock | Entropy within two x cells of reference shocks |
@@ -111,10 +113,14 @@ checks the reducer before applying it to the accelerated endpoints.
 
 Jobs 1564 and 1565 stopped at the owner’s request at 20:51 UTC on 10 December. The 16-thread jobs 1570 and 1571 then verified solver startup and were stopped for a faster measured layout. Jobs 1580 and 1581 used the same executable hashes on 32 cores each, one node per case. The archived prefixes matched byte for byte, using 5,287 fixed records and 5,316 rigid-rest records. The cancelled fixed job ended before its step 1322 corrector DUAL line. [Execution amendment](vortex_rerun_v2.json)
 
+<!-- replay: python3 tables.py vortex -->
+
 | Motion (Slurm job) | Steps | Final time | Minimum stage density | Minimum stage pressure | Accepted energy injection |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | fixed (1580) | 6145 | 1 | 0.02885377 | 0.00411502 | 5.209093e-05 |
 | rigid-rest (1581) | 6145 | 1 | 0.02876718 | 0.004049291 | 0.0004228956 |
+
+<!-- replay: python3 tables.py checks -->
 
 | Frozen check | Fixed | Rigid-rest |
 | --- | --- | --- |
@@ -130,6 +136,8 @@ Jobs 1564 and 1565 stopped at the owner’s request at 20:51 UTC on 10 December.
 | projection | pass | pass |
 | raw_endpoint_budget | fail | fail |
 | raw_stage_budget | fail | fail |
+
+<!-- replay: python3 tables.py measurements -->
 
 | Measurement | Fixed | Rigid-rest | Limit |
 | --- | ---: | ---: | ---: |

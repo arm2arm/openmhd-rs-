@@ -6,9 +6,10 @@ pub(super) use clocks::EventRegisters;
 pub use clocks::{CellHandover3, EventClockStep3};
 use moving_mesh::parallel::peers::noted;
 use moving_mesh::three_d::{
-    Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, HalfSpaceOracle3,
-    IndexedPeriodicFaces3, LeftOwner3, ValidatedGeometry3, Vec3,
+    Domain3, FaceKey3, Generator3, GeneratorPath3, GeometryEpoch3, GeometryError3,
+    HalfSpaceOracle3, IndexedPeriodicFaces3, LeftOwner3, ValidatedGeometry3, Vec3,
     kinetic::{
+        TrajectoryStart3,
         clock::{DyadicClock3, HeunInterval3, StageTime3},
         contact::{KineticPeriodicIndex3, PeriodicFaceWitness3, topology::FaceTopologyLimits3},
         frozen_periodic_cloud3, frozen_translated_periodic_cloud3, sampled_periodic_cloud3,
@@ -24,8 +25,11 @@ use std::sync::{Arc, Mutex};
 
 /// An isolated branch of the S-EVENT experiment. Each returned ledger comes
 /// from the two Riemann stages that actually advance the branch state.
+///
+/// A branch keeps only the start of its path. The accepted state it came from
+/// can be dropped while the branch runs.
 pub struct FrozenEventBranch3<'a> {
-    base: &'a PeriodicMhd3,
+    base: EventOrigin,
     trial: PeriodicMhd3,
     clock: DyadicClock3,
     knots: Vec<u32>,
@@ -34,6 +38,38 @@ pub struct FrozenEventBranch3<'a> {
     required: Option<&'a BTreeMap<u32, BTreeSet<FaceKey3>>>,
     /// No contact is certified, so a seam crossing may be rounded.
     sampled: bool,
+}
+
+/// The immutable start of a prescribed trajectory.
+struct EventOrigin {
+    path: GeneratorPath3,
+    velocity: BTreeMap<CellId, Vec3>,
+    translation: Option<Vec3>,
+    epoch: GeometryEpoch3,
+}
+
+impl EventOrigin {
+    fn new(state: &PeriodicMhd3) -> Self {
+        Self {
+            path: GeneratorPath3::new(state.geometry()),
+            velocity: state.velocity.clone(),
+            translation: state.epoch.translation,
+            epoch: state.geometry().epoch(),
+        }
+    }
+
+    /// Both origins give every cell the same place at every time.
+    fn same_path(&self, other: &Self) -> bool {
+        let bits = |v: Vec3| v.map(f64::to_bits);
+        self.epoch == other.epoch
+            && self.translation.map(bits) == other.translation.map(bits)
+            && self.velocity.len() == other.velocity.len()
+            && self
+                .velocity
+                .iter()
+                .zip(&other.velocity)
+                .all(|((i, v), (j, w))| i == j && bits(*v) == bits(*w))
+    }
 }
 
 /// A synchronized state after one interval of individual cell clocks.
@@ -129,7 +165,7 @@ pub struct EventStep3 {
 }
 
 fn event_cloud(
-    base: &ValidatedGeometry3,
+    base: &impl TrajectoryStart3,
     velocity: &BTreeMap<CellId, Vec3>,
     elapsed: f64,
     translation: Option<Vec3>,
@@ -312,7 +348,7 @@ impl PeriodicMhd3 {
     /// The branch validates the actual positive-area weighted Riemann rates
     /// at every compulsory stage before publishing each private microstep.
     pub fn certified_event_branch<'a>(
-        &'a self,
+        &self,
         level: u8,
         plan: &'a CertifiedEventPlan3,
     ) -> Result<FrozenEventBranch3<'a>> {
@@ -327,7 +363,7 @@ impl PeriodicMhd3 {
     /// every compulsory face sample is still checked. This is not one of the
     /// registered refinement levels.
     pub fn certified_coarse_branch<'a>(
-        &'a self,
+        &self,
         base: u8,
         plan: &'a CertifiedEventPlan3,
     ) -> Result<FrozenEventBranch3<'a>> {
@@ -346,7 +382,7 @@ impl PeriodicMhd3 {
         &self,
         base: u8,
         clock: DyadicClock3,
-    ) -> Result<FrozenEventBranch3<'_>> {
+    ) -> Result<FrozenEventBranch3<'static>> {
         let mut branch = self.start_event_branch(clock, clock.coarse_branch(base, &[])?)?;
         branch.sampled = true;
         Ok(branch)
@@ -419,7 +455,7 @@ impl PeriodicMhd3 {
     }
 
     fn start_certified<'a>(
-        &'a self,
+        &self,
         plan: &'a CertifiedEventPlan3,
         knots: Vec<u32>,
     ) -> Result<FrozenEventBranch3<'a>> {
@@ -455,7 +491,7 @@ impl PeriodicMhd3 {
         clock: DyadicClock3,
         level: u8,
         witnesses: &[u32],
-    ) -> Result<FrozenEventBranch3<'_>> {
+    ) -> Result<FrozenEventBranch3<'static>> {
         if self.epoch.translation.is_some() {
             return Err("split translation requires a certified event plan".into());
         }
@@ -467,7 +503,7 @@ impl PeriodicMhd3 {
         &self,
         clock: DyadicClock3,
         knots: Vec<u32>,
-    ) -> Result<FrozenEventBranch3<'_>> {
+    ) -> Result<FrozenEventBranch3<'static>> {
         let original = self.geometry();
         if original.cells().len() > HalfSpaceOracle3::MAX_INDEXED_GENERATORS {
             return Err(GeometryError3::TooManyGenerators {
@@ -487,7 +523,7 @@ impl PeriodicMhd3 {
         }
         let trial = self.rebuild_for_velocity(&sites, self.velocity.clone())?;
         Ok(FrozenEventBranch3 {
-            base: self,
+            base: EventOrigin::new(self),
             trial,
             clock,
             knots,
@@ -539,28 +575,29 @@ impl FrozenEventBranch3<'_> {
         // path, geometry and reconstruction. The child still evaluates
         // both physical stages from its own state.
         let shared = parent.filter(|parent| {
-            std::ptr::eq(self.base, parent.base)
+            self.base.same_path(&parent.base)
+                && self.trial.methods == parent.trial.methods
                 && self.clock == parent.clock
                 && parent.knots[parent.cursor] == next
         });
         let end = if let Some(parent) = shared {
             Arc::clone(&parent.trial.epoch)
         } else {
-            let (from, velocity) = (self.base.geometry(), &self.base.velocity);
+            let (from, velocity) = (&self.base.path, &self.base.velocity);
             let elapsed = interval.end.elapsed_arg;
-            let sites = match self.base.epoch.translation {
+            let sites = match self.base.translation {
                 None if self.sampled => sampled_periodic_cloud3(from, velocity, elapsed),
                 shift => event_cloud(from, velocity, elapsed, shift),
             }?;
             Arc::new(Epoch::new_with_translation(
-                self.base.geometry().domain(),
+                from.domain(),
                 &sites,
-                &self.base.velocity,
+                velocity,
                 self.trial.methods,
-                self.base.epoch.translation,
+                self.base.translation,
             )?)
         };
-        let parent_epoch = self.base.geometry().epoch();
+        let parent_epoch = self.base.epoch;
         let clock = self.clock;
         let required = self.required;
         if let Some(registers) = &mut self.registers {

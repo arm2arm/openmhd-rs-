@@ -5,8 +5,8 @@ use super::{Generator3, GeometryError3, Vec3, exact::D};
 pub use contact::predicates::clock;
 mod cloud;
 pub use cloud::{
-    frozen_periodic_cloud3, frozen_translated_periodic_cloud3, rounded_endpoint_velocities3,
-    sampled_periodic_cloud3,
+    TrajectoryStart3, frozen_periodic_cloud3, frozen_translated_periodic_cloud3,
+    rounded_endpoint_velocities3, sampled_periodic_cloud3,
 };
 pub mod contact;
 pub mod inventory;
