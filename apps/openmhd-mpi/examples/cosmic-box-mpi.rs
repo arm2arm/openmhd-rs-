@@ -1,7 +1,8 @@
 //! The box of gas and dark matter of `cosmic-box` with the work shared by all ranks.
 //!
 //! Arguments and results are those of `cosmic-box`. Every rank holds the whole
-//! state, and rank 0 writes the files. See benchmarks/galaxy/node-scaling.
+//! state, and rank 0 writes the files. See
+//! benchmarks/cosmology/gas-box-nodes.
 #[path = "../../../crates/galaxy-sim/examples/cosmic-box.rs"]
 #[allow(dead_code)]
 mod cosmic_box;

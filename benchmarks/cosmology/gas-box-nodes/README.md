@@ -11,9 +11,9 @@ run makes five steps to 0.4239 and saves the state.
 | after, 96ef92f2 | 1 | 2 | 264 | 12.5 | 15.5 |
 | after, 96ef92f2 | 2 | 4 | 189 | 10.5 | 8.3 |
 
-The gravity time is for one solution. Each run needs six of them and one for
-every step. The whole run also reads and writes the state and finds the potential
-energy twice, which takes 80 to 100 s of it.
+The gravity time is for one solution. Each step needs one, and the start of a run
+needs another. The whole run also reads and writes the state and finds the
+potential energy, which takes 80 to 105 s of it.
 
 All final state files are the same, with the old program too:
 `b9711aea60caaecae7082c6821d71b5f5c096efa919206e06753cd893c774195`.
