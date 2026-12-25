@@ -599,11 +599,24 @@ impl OwnerClipping<'_> {
             Ok(planes)
         }
     }
+    /// Cut with the nearest planes first and stop at the first one beyond all
+    /// vertices. The order and the stop use rounded distances. They decide only
+    /// the work: `clip::validate` checks every vertex against every plane. The
+    /// budget counts the planes left out as settled.
     fn clip(&self, planes: &[Plane], budget: &mut Budget) -> Result<Vec<clip::Polygon>> {
-        let mut cache = clip::HullCache::default();
-        let mut polygons = clip::initial_box(planes, budget, &mut cache)?;
-        for new in 6..planes.len() {
-            clip::clip(&mut polygons, new, planes, budget, &mut cache)?;
+        let mut polygons = clip::initial_box(planes, budget)?;
+        let distance = |k: usize| (planes[k].rounded_distance_squared(), k);
+        let mut order: Vec<_> = (6..planes.len()).map(distance).collect();
+        order.sort_unstable_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        let mut radius = clip::rounded_radius_squared(&polygons);
+        for (settled, &(distance, new)) in order.iter().enumerate() {
+            if distance > radius * (1. + 1e-9) {
+                budget.planes += order.len() - settled;
+                break;
+            }
+            if clip::clip(&mut polygons, new, planes, budget)? {
+                radius = clip::rounded_radius_squared(&polygons);
+            }
         }
         Ok(polygons)
     }

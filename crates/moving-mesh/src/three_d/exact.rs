@@ -404,15 +404,29 @@ impl D {
             .is_some_and(|word| *word & (1_u32 << (index % 32)) != 0)
     }
 
+    /// The leading 53 bits and the exponent of the last one of them.
     fn leading(&self) -> (f64, i32) {
         let bits = self.significant_bits();
-        let keep = bits.min(53);
-        let shift = bits - keep;
-        let mut value = 0_u64;
-        for k in (shift..bits).rev() {
-            value = (value << 1) | u64::from(self.bit(k));
+        let shift = bits.saturating_sub(53);
+        // At most 53 bits remain above the shift. They touch three words.
+        let word = |k: usize| u128::from(self.words.get(shift / 32 + k).copied().unwrap_or(0));
+        let window = word(0) | (word(1) << 32) | (word(2) << 64);
+        (
+            (window >> (shift % 32)) as u64 as f64,
+            self.exponent + shift as i32,
+        )
+    }
+
+    /// Close to the value, or not a normal number outside the range of f64.
+    pub(super) fn rounded(&self) -> f64 {
+        if self.sign == 0 {
+            return 0.;
         }
-        (value as f64, self.exponent + shift as i32)
+        let (mantissa, exponent) = self.leading();
+        if !(-1000..=1000).contains(&exponent) {
+            return f64::NAN;
+        }
+        f64::from(self.sign) * mantissa * 2_f64.powi(exponent)
     }
 
     /// Round an exact dyadic once to binary64, choosing even at a tie.
