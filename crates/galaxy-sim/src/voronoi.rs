@@ -106,8 +106,6 @@ pub struct Mesh {
     /// For each cell, its faces: indices into `faces`.
     starts: Vec<u32>,
     members: Vec<u32>,
-    /// All cells in an order that keeps near ones together.
-    pub(crate) order: Vec<u32>,
 }
 
 /// Reasons for which no mesh exists.
@@ -719,7 +717,6 @@ impl Mesh {
             faces,
             starts,
             members,
-            order: search.into_order(),
         })
     }
 
