@@ -11,8 +11,10 @@ description = "Three-dimensional galaxies: moving-mesh gas, gravity, star format
 cosmology = { path = "../cosmology" }
 galaxy-ism = { path = "../galaxy-ism" }
 galaxy-types = { path = "../galaxy-types" }
+libm = "=0.2.16"
 mhd-parallel = { path = "../mhd-parallel" }
 rayon = "=1.10.0"
+rustfft = { version = "=6.4.1", default-features = false }
 sha2 = "=0.10.9"
 
 [lints]

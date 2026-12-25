@@ -27,8 +27,21 @@ pub const WALL: u32 = u32::MAX;
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Domain {
     pub width: Vec3,
-    /// Opposite sides are joined. Otherwise the sides are walls.
-    pub periodic: bool,
+    /// Opposite sides are joined along these axes. The other sides are walls.
+    pub periodic: [bool; 3],
+    pub shear: Shear,
+}
+
+/// Images of the box beyond its sides in x slide along y, as in a disk where the
+/// orbits farther out are slower (Hawley, Gammie & Balbus 1995). The point at
+/// x + W is the one at x, seen `moved` farther along y and with a velocity that
+/// is lower by `rate` times W. Both axes must be periodic.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Shear {
+    /// The mean velocity along y is -`rate` x.
+    pub rate: f64,
+    /// Now, between -½ and ½ of the width along y.
+    pub moved: f64,
 }
 
 impl Domain {
@@ -36,7 +49,44 @@ impl Domain {
     pub const fn cube(width: f64, periodic: bool) -> Self {
         Self {
             width: [width; 3],
-            periodic,
+            periodic: [periodic; 3],
+            shear: Shear {
+                rate: 0.0,
+                moved: 0.0,
+            },
+        }
+    }
+
+    /// The box with other widths.
+    pub const fn with_width(mut self, width: Vec3) -> Self {
+        self.width = width;
+        self
+    }
+
+    /// The box after a time `dt`.
+    pub fn later(mut self, dt: f64) -> Self {
+        if self.shear.rate != 0.0 {
+            let moved = self.shear.moved - self.shear.rate * self.width[0] * dt;
+            self.shear.moved = moved - self.width[1] * (moved / self.width[1]).round();
+        }
+        self
+    }
+
+    /// Where the image of the box lies that is this many widths away.
+    pub fn image(&self, steps: Vec3) -> Vec3 {
+        let mut place: Vec3 = std::array::from_fn(|k| steps[k] * self.width[k]);
+        if self.shear.rate != 0.0 {
+            place[1] += steps[0] * self.shear.moved;
+        }
+        place
+    }
+
+    /// Velocity along y of the image that is this many widths away in x.
+    pub fn boost(&self, steps: f64) -> f64 {
+        if self.shear.rate == 0.0 {
+            0.0
+        } else {
+            -self.shear.rate * self.width[0] * steps
         }
     }
 
@@ -45,24 +95,33 @@ impl Domain {
     }
 
     /// Moves a point of a periodic box back into it.
-    pub fn wrap(&self, mut x: Vec3) -> Vec3 {
-        if self.periodic {
-            for (value, width) in x.iter_mut().zip(self.width) {
-                *value = value.rem_euclid(width);
-                if *value >= width {
-                    *value = 0.0;
-                }
+    pub fn wrap(&self, x: Vec3) -> Vec3 {
+        self.wrap_counted(x).0
+    }
+
+    /// As [`Domain::wrap`], and in which image along x the point was.
+    pub fn wrap_counted(&self, mut x: Vec3) -> (Vec3, f64) {
+        let mut steps = 0.0;
+        if self.shear.rate != 0.0 {
+            steps = (x[0] / self.width[0]).floor();
+            x[1] -= steps * self.shear.moved;
+        }
+        for k in (0..3).filter(|&k| self.periodic[k]) {
+            x[k] = x[k].rem_euclid(self.width[k]);
+            if x[k] >= self.width[k] {
+                x[k] = 0.0;
             }
         }
-        x
+        (x, steps)
     }
 
     /// The shortest of the equivalent differences between two points.
     pub fn nearest_image(&self, mut x: Vec3) -> Vec3 {
-        if self.periodic {
-            for (value, width) in x.iter_mut().zip(self.width) {
-                *value -= width * (*value / width).round();
-            }
+        if self.shear.rate != 0.0 {
+            x[1] -= self.shear.moved * (x[0] / self.width[0]).round();
+        }
+        for k in (0..3).filter(|&k| self.periodic[k]) {
+            x[k] -= self.width[k] * (x[k] / self.width[k]).round();
         }
         x
     }
@@ -87,6 +146,9 @@ pub struct Face {
     pub from_left: Vec3,
     /// Site of the right cell from the site of the left cell.
     pub offset: Vec3,
+    /// What the right cell, seen from the left one, moves faster along y than its
+    /// own velocity says. Not zero only at the sides of a box with [`Shear`].
+    pub boost: f64,
 }
 
 /// Volume and centre of a cell.
@@ -327,9 +389,12 @@ impl Block {
             let (mut code, mut place) = (f64::from(face.right), face.normal);
             if face.right != WALL {
                 let straight = sub(sites[face.right as usize], sites[face.left as usize]);
+                let mut far = sub(face.offset, straight);
+                if domain.shear.rate != 0.0 {
+                    far[1] -= domain.shear.moved * (far[0] / domain.width[0]).round();
+                }
                 let image = (0..3).rev().fold(0.0, |image, k| {
-                    let steps = (face.offset[k] - straight[k]) / domain.width[k];
-                    3.0 * image + steps.round() + 1.0
+                    3.0 * image + (far[k] / domain.width[k]).round() + 1.0
                 });
                 code += IMAGES * image;
                 place = face.from_left;
@@ -389,6 +454,7 @@ fn read(
                 normal: place,
                 from_left: place,
                 offset: [0.0; 3],
+                boost: 0.0,
             };
             if right == WALL {
                 let Some(center) = walls.next() else {
@@ -396,9 +462,9 @@ fn read(
                 };
                 face.from_left = *center;
             } else {
-                let steps = [image % 3, image / 3 % 3, image / 9];
-                let moved: Vec3 =
-                    std::array::from_fn(|k| (f64::from(steps[k]) - 1.0) * domain.width[k]);
+                let steps = [image % 3, image / 3 % 3, image / 9].map(|k| f64::from(k) - 1.0);
+                let moved = domain.image(steps);
+                face.boost = domain.boost(steps[0]);
                 // As in `build_cell`.
                 face.offset = sub(add(sites[right as usize], moved), sites[left]);
                 face.normal = scale(1.0 / norm(face.offset), face.offset);
@@ -454,6 +520,7 @@ fn gather(
         normal: [0.0; 3],
         from_left: [0.0; 3],
         offset: [0.0; 3],
+        boost: 0.0,
     };
     let mut faces = vec![nothing; parts.iter().map(|part| part.0).sum()];
     let mut rest = &mut faces[..];
@@ -492,6 +559,9 @@ fn join<T: Copy + Send + Sync>(parts: Vec<&[T]>) -> Vec<T> {
 /// index, and the periodic image.
 type Candidate = Reverse<(u64, bool, u32, u8)>;
 
+/// The box itself among its 27 images.
+const HOME: u8 = 13;
+
 fn build_cell(
     site: usize,
     sites: &[Vec3],
@@ -503,21 +573,27 @@ fn build_cell(
 ) -> Result<(), MeshError> {
     let center = sites[site];
     let width = domain.width;
-    if domain.periodic {
-        body.cuboid(scale(-0.5, width), scale(0.5, width));
-    } else {
-        body.cuboid(scale(-1.0, center), sub(width, center));
-    }
+    let side = |k: usize| match domain.periodic[k] {
+        // The own images do this too, but not at a slant.
+        true if k == 0 && domain.shear.rate != 0.0 => [-width[k], width[k]],
+        true => [-0.5 * width[k], 0.5 * width[k]],
+        false => [-center[k], width[k] - center[k]],
+    };
+    let sides: [[f64; 2]; 3] = std::array::from_fn(side);
+    body.cuboid(sides.map(|side| side[0]), sides.map(|side| side[1]));
     // The place from which image 0 to 26 of the sites is seen. Image 13 is the box.
     let seen_from = |image: u8| {
-        let steps = [image % 3, image / 3 % 3, image / 9];
-        let moved: Vec3 = std::array::from_fn(|k| (f64::from(steps[k]) - 1.0) * width[k]);
+        let steps = [image % 3, image / 3 % 3, image / 9].map(|k| f64::from(k) - 1.0);
+        let moved = domain.image(steps);
         (sub(center, moved), moved)
     };
-    const HOME: u8 = 13;
+    let exists = |image: u8| {
+        let home = [image % 3 == 1, image / 3 % 3 == 1, image / 9 == 1];
+        (0..3).all(|k| home[k] || domain.periodic[k])
+    };
     queue.clear();
     for image in 0..27 {
-        if image == HOME || domain.periodic {
+        if exists(image) {
             let (low, high) = search.bounds(0);
             let distance = apart(seen_from(image).0, low, high);
             queue.push(Reverse((distance.to_bits(), false, 0, image)));
@@ -571,7 +647,14 @@ fn build_cell(
             }
         }
     }
+    let first = out.faces.len();
     measure(site, body, out);
+    if domain.shear.rate != 0.0 {
+        for face in out.faces[first..].iter_mut().filter(|f| f.right != WALL) {
+            let straight = sites[face.right as usize][0] - center[0];
+            face.boost = domain.boost(((face.offset[0] - straight) / width[0]).round());
+        }
+    }
     Ok(())
 }
 
@@ -614,6 +697,7 @@ fn measure(site: usize, body: &Polyhedron, out: &mut Block) {
                 normal: known.unwrap_or_else(|| scale(1.0 / norm(normal), normal)),
                 from_left: scale(1.0 / (3.0 * total), parts),
                 offset,
+                boost: 0.0,
             });
         }
     }

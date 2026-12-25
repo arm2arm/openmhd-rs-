@@ -78,7 +78,7 @@ impl System {
         out.put(&[self.time, self.pace, gas.gamma, gas.added]);
         out.put(&gas.floor);
         out.put(&gas.domain.width);
-        out.count(u64::from(gas.domain.periodic));
+        out.count(u64::from(gas.domain.periodic == [true; 3]));
         out.count(u64::from(gas.motion == Motion::Flow));
         out.count(self.steps);
         out.count(self.next_name);
@@ -152,7 +152,7 @@ impl System {
         let floor = input.get()?;
         let domain = Domain {
             width: input.get()?,
-            periodic: input.count()? != 0,
+            ..Domain::cube(0.0, input.count()? != 0)
         };
         let motion = if input.count()? != 0 {
             Motion::Flow

@@ -103,7 +103,7 @@ fn spline(x: f64) -> f64 {
 /// Looks at the `count` nearest cells. The radius reaches to the next one.
 fn look(gas: &Gas, search: &Search, x: Vec3, count: usize) -> Option<Near> {
     let mut near = Vec::new();
-    let images: &[i8] = if gas.domain.periodic {
+    let images: &[i8] = if gas.domain.periodic == [true; 3] {
         &[0, -1, 1]
     } else {
         &[0]

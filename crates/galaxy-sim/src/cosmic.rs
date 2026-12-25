@@ -144,7 +144,7 @@ impl Universe {
         dark: Vec<Dark>,
     ) -> Result<Self, CosmicError> {
         let width = gas.domain.width;
-        if !gas.domain.periodic || width != [width[0]; 3] {
+        if gas.domain.periodic != [true; 3] || width != [width[0]; 3] {
             return Err(CosmicError::Setup("the box must be a periodic cube"));
         }
         if gas.gamma != GAMMA {
