@@ -8,6 +8,10 @@ through t = 1 with individual gas steps. Moving, changing-contact, adaptive
 and MPI tests each cover smaller problems. No single result yet combines
 those capabilities for magnetized collapse.
 
+**Read this first.** The text below describes the source of 14 December. The section
+[Changes up to 25 December](#changes-up-to-25-december-2026) lists what is newer and
+replaces the older statements it names.
+
 This register covers the methods used for M0–M5 at the reviewed revision.
 The [full-text equation map](PAPER_IMPLEMENTATION_SPEC.md) pins the PDF
 of Springel, Mayer & Pakmor (2026), including Appendix A. The
@@ -140,11 +144,45 @@ values until a physical configuration is registered. MRI and magnetic
 collapse require appropriate boundaries and thermodynamics. Appendix A
 expansion, galaxy physics and non-ideal disc work remain separate programmes.
 
+## Changes up to 25 December 2026
+
+Compared with the reviewed source, up to and including #443.
+
+### What the magnetic solver has shown since
+
+| Capability | Result | Limit on the conclusion |
+| --- | --- | --- |
+| Waves over a full period at 64³ | [Regular fixed and rigid cells pass](../benchmarks/m2/deforming-ladder/README.md) with errors of 0.17% to 1.43% | Irregular and deforming cells converge up to 32³. Their 64³ runs are not finished, so M2 is open. |
+| Independent divergence | The [paired rule](../benchmarks/m2/paired-divergence/README.md) compares each diagnostic with the same diagnostic of the exact field | On localized fields it fails on 16³ to 64³ and passes on 32³ to 128³. Raw divergence need not fall on irregular cells. The original failures stand. |
+| Change of gauge | On deforming cells two gauges agree within 0.05% of the wave at 32³ | The [order limit fails](../benchmarks/m2/gauge-moving/README.md): 0.42 to 0.66 where 1.8 is required. Finer grids were not measured. |
+| Strong wave on cells that follow the gas | All limits on accuracy, order and budgets pass | [One divergence limit fails](../benchmarks/m2/flow-mesh/README.md): a single cell reaches 1.61 × 10⁻² against 1 × 10⁻². |
+| Self-gravity of gas and particles | Growing waves with [splits, merges](../benchmarks/m4/jeans-refinement/README.md) and [individual clocks](../benchmarks/m4/wave-clocks/README.md) stay within 1.51% at 32³ | These are small contrasts. They replace the statement above that independent kicks and the combined budget are open, but only for such waves. |
+| Magnetized collapse of a slab | [All limits pass](../benchmarks/m4/magnetic-collapse/README.md) at 32³, up to 3.3 times the mean density | Trials up to 5 times the mean density stopped with a negative pressure or density. Collapse in three dimensions and rotation were not run. |
+| Magnetorotational instability | The [linear growth rate](../benchmarks/m4/orbital-wave/README.md) is within 0.1% of theory at 32³ | The wave does not vary along the orbit. There is no shearing box with a magnetic field, and no turbulence was run. |
+
+### Changed methods
+
+- **Steps on deforming meshes.** Waves on irregular and deforming cells can take
+  [uniform steps](../benchmarks/m2/deforming-ladder/README.md) through changes of neighbours. The older event clock stays available.
+- **Unresolved curl.** The induction correction now also rejects a periodic lattice whose curl cancels to rounding.
+- **Processes.** Each process keeps the fits, curl rows and faces near its own cells.
+  [Final states agree bit for bit](../benchmarks/m3/node-scaling/README.md) on 1 to 8 nodes. The gas and magnetic state, the positions,
+  volumes and centroids of all cells, and the balance of swept volumes are still stored by every process. At 64³ with deforming cells this fixed
+  part is about 3 GB per process.
+- **Speed.** Magnetized gas runs at most 2.4 times faster on 8 nodes. The induction correction is one solve over the whole box, so
+  [individual clocks can at best break even](../benchmarks/m4/moving-bins/COST.md) with a magnetic field.
+- **Compiler.** The project moved to Rust 1.101.0 with optimized release builds. A checkpoint of an older executable cannot be continued with a newer one.
+
+### Solvers outside this register
+
+The galaxies, the boxes with cooling and stars, the black holes and the [discs of gas and dust](../benchmarks/discs/gravitoturbulence/README.md)
+use a separate gas solver in `crates/galaxy-sim`. **It has no magnetic field.** None of its results supports a claim about the magnetic solver.
+
 ## Release decision
 
-This completes the method and limitations register for the source above.
-Before a tag, compare any numerical changes since that revision against
-these entries. The later [two-node performance report](../benchmarks/m4/moving-bins/owners/scaling/README.md)
+This completes the method and limitations register for the source above,
+with the changes up to 25 December 2026. Before a tag, add the verdict of the
+64³ waves and compare any later numerical changes against these entries. The later [two-node performance report](../benchmarks/m4/moving-bins/owners/scaling/README.md)
 measured the moving-wave driver at `92d54e5f1a`. Revisit those
 measurements when the remaining replicated stages change. Both
 [scheduled geometry arrays](M5_GEOMETRY_RELEASE.md) passed all ten
