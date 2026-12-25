@@ -137,14 +137,34 @@ fn divide<'a>(
     cube: &Cube,
 ) -> Vec<(&'a mut [Entry], usize, Cube)> {
     let key = |entry: &Entry| cube.slot(position(entry));
+    let mut counts = [0; 8];
     if entries.len() > BIG {
-        entries.par_sort_by_key(key);
+        let sorted: Vec<[Vec<Entry>; 8]> = entries
+            .par_chunks(BIG)
+            .map(|entries| {
+                let mut slots = [(); 8].map(|()| Vec::with_capacity(BIG / 4));
+                entries.iter().for_each(|x| slots[key(x)].push(*x));
+                slots
+            })
+            .collect();
+        let mut copies = Vec::with_capacity(8 * sorted.len());
+        let mut rest = &mut *entries;
+        for (slot, count) in counts.iter_mut().enumerate() {
+            for slots in &sorted {
+                let (place, more) = rest.split_at_mut(slots[slot].len());
+                *count += place.len();
+                copies.push((place, &slots[slot]));
+                rest = more;
+            }
+        }
+        let copies = copies.into_par_iter();
+        copies.for_each(|(place, slot)| place.copy_from_slice(slot));
     } else {
         entries.sort_by_key(key);
+        entries.iter().for_each(|entry| counts[key(entry)] += 1);
     }
     let mut parts = Vec::with_capacity(8);
-    for slot in 0..8 {
-        let count = entries.partition_point(|entry| key(entry) <= slot);
+    for (slot, count) in counts.into_iter().enumerate() {
         let (part, rest) = entries.split_at_mut(count);
         if count > 0 {
             parts.push((part, first, cube.part(slot)));
@@ -723,6 +743,29 @@ impl<'a> Work<'a> {
     }
 }
 
+/// Potential and force over distance below the softening radius, for unit masses.
+/// These are [`ShortRangeKernel::potential`] and [`ShortRangeKernel::radial_factor`]
+/// without the Gaussian, in a form that the compiler turns into vectors.
+#[inline]
+fn softened(kernel: &ShortRangeKernel, r: f64) -> [f64; 2] {
+    let x = r / kernel.spline_radius;
+    let inner = [
+        -14. / 5. + x * x * (16. / 3. + x * x * (-48. / 5. + 32. / 5. * x)),
+        32. / 3. + x * x * (32. * x - 192. / 5.),
+    ];
+    let outer = [
+        -16. / 5.
+            + x * x * (32. / 3. + x * (-16. + x * (48. / 5. - 32. / 15. * x)))
+            + 1. / (15. * x),
+        64. / 3. - 48. * x + x * x * (192. / 5. - (32. / 3.) * x) - 1. / (15. * (x * x * x)),
+    ];
+    let part = if x < 0.5 { inner } else { outer };
+    [
+        part[0] / kernel.spline_radius,
+        part[1] * kernel.inv_spline_cube,
+    ]
+}
+
 impl Rules {
     /// Adds the sources one after another to at most `W` particles. Source
     /// `own + t` is particle `t` itself.
@@ -760,13 +803,16 @@ impl Rules {
                 near += u64::from(r[t] < spline);
             }
             if near > 0 {
-                for t in 0..count {
-                    if s == own.wrapping_add(t) {
-                        (phi[t], f[t]) = (0., 0.);
-                    } else if r[t] < spline {
-                        phi[t] = self.gravity * self.kernel.potential(r[t], 0.);
-                        f[t] = self.gravity * self.kernel.radial_factor(r[t]);
+                for t in 0..W {
+                    let soft = softened(&self.kernel, r[t]);
+                    if r[t] < spline {
+                        phi[t] = self.gravity * soft[0];
+                        f[t] = self.gravity * soft[1];
                     }
+                }
+                let own = s.wrapping_sub(own);
+                if own < count {
+                    (phi[own], f[own]) = (0., 0.);
                 }
             }
             let mass = source[3];
@@ -1023,6 +1069,17 @@ mod tests {
         let lanes = NonZeroUsize::new(lanes).unwrap();
         isolated_share_with_lanes(&particles, 43007.1, 0.1, 0.5, 0, NonZeroUsize::MIN, lanes)
             .unwrap()
+    }
+
+    #[test]
+    fn the_short_form_of_the_softening_has_the_same_bits() {
+        let kernel = isolated::kernel(0.137).unwrap();
+        for i in 0..100_000 {
+            let r = f64::from(i) * 1e-5 * kernel.spline_radius;
+            let found = softened(&kernel, r).map(f64::to_bits);
+            let expected = [kernel.potential(r, 0.), kernel.radial_factor(r)];
+            assert_eq!(found, expected.map(f64::to_bits), "{r}");
+        }
     }
 
     #[test]

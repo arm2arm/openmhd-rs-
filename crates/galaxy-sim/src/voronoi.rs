@@ -11,9 +11,14 @@ use crate::{
     search::{Parts, Search, apart},
     vector::{Vec3, add, cross, dot, norm, scale, shift, sub},
 };
-use mhd_parallel::peers::{Words, try_ranges_shared};
+use mhd_parallel::peers::{Peers, current, range, share};
 use rayon::prelude::*;
-use std::{cmp::Reverse, collections::BinaryHeap, ops::Range};
+use std::{
+    cmp::Reverse,
+    collections::BinaryHeap,
+    ops::Range,
+    sync::atomic::{AtomicU32, Ordering::Relaxed},
+};
 
 /// Marks a face at the wall of the box.
 pub const WALL: u32 = u32::MAX;
@@ -70,7 +75,7 @@ impl Domain {
 }
 
 /// A flat face between two cells or at a wall.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Face {
     pub left: u32,
     /// The other cell, or [`WALL`].
@@ -85,7 +90,7 @@ pub struct Face {
 }
 
 /// Volume and centre of a cell.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Shape {
     pub volume: f64,
     /// Centre of mass from the site.
@@ -299,47 +304,170 @@ struct Block {
 /// Cells of one block.
 const BLOCK: usize = 128;
 
+/// Numbers for each cell of a message: its shape and the number of its faces.
+const CELL: usize = 6;
+/// Numbers for each face: the cell on the right with the image of its site,
+/// the area and the centre. The rest follows from the sites. At a wall the
+/// normal replaces the centre, which comes later.
+const FACE: usize = 5;
+
 impl Block {
-    fn write(&self, words: &mut Vec<f64>) {
-        words.extend([self.shapes.len() as f64, self.faces.len() as f64]);
+    /// The cells, their faces, and the centres of the faces at walls.
+    fn write(&self, sites: &[Vec3], domain: Domain) -> Vec<f64> {
+        let mut words = Vec::with_capacity(CELL * self.shapes.len() + FACE * self.faces.len());
         for shape in &self.shapes {
             words.extend([shape.volume, shape.reach]);
             words.extend(shape.center);
+            words.push(0.0);
         }
+        let first = self.faces.first().map_or(0, |face| face.left as usize);
+        let first = first - first % BLOCK;
         for face in &self.faces {
-            words.extend([f64::from(face.left), f64::from(face.right), face.area]);
-            for x in [face.normal, face.from_left, face.offset] {
-                words.extend(x);
+            words[CELL * (face.left as usize - first) + CELL - 1] += 1.0;
+            let (mut code, mut place) = (f64::from(face.right), face.normal);
+            if face.right != WALL {
+                let straight = sub(sites[face.right as usize], sites[face.left as usize]);
+                let image = (0..3).rev().fold(0.0, |image, k| {
+                    let steps = (face.offset[k] - straight[k]) / domain.width[k];
+                    3.0 * image + steps.round() + 1.0
+                });
+                code += IMAGES * image;
+                place = face.from_left;
+            }
+            words.extend([code, face.area]);
+            words.extend(place);
+        }
+        for face in self.faces.iter().filter(|face| face.right == WALL) {
+            words.extend(face.from_left);
+        }
+        words
+    }
+}
+
+/// More than any index of a cell.
+const IMAGES: f64 = 4_294_967_296.0;
+
+/// Puts a message of [`Block::write`] in its place. False if it does not fit.
+fn read(
+    mut words: &[f64],
+    first: usize,
+    (shapes, mut faces): (&mut [Shape], &mut [Face]),
+    sites: &[Vec3],
+    domain: Domain,
+) -> bool {
+    let sizes = [CELL * shapes.len(), FACE * faces.len()];
+    if words.len() < sizes[0] + sizes[1] {
+        return false;
+    }
+    let (cells, rest) = words.split_at(sizes[0]);
+    let (sides, walls) = rest.split_at(sizes[1]);
+    words = sides;
+    let mut walls = walls.as_chunks::<3>().0.iter();
+    for (k, (shape, cell)) in shapes
+        .iter_mut()
+        .zip(cells.as_chunks::<CELL>().0)
+        .enumerate()
+    {
+        let left = first + k;
+        *shape = Shape {
+            volume: cell[0],
+            reach: cell[1],
+            center: [cell[2], cell[3], cell[4]],
+        };
+        let Some((own, more)) = faces.split_at_mut_checked(cell[5] as usize) else {
+            return false;
+        };
+        let (sides, rest) = words.split_at(FACE * own.len());
+        (faces, words) = (more, rest);
+        for (face, side) in own.iter_mut().zip(sides.as_chunks::<FACE>().0) {
+            let place = [side[2], side[3], side[4]];
+            let (image, right) = ((side[0] / IMAGES) as u32, (side[0] % IMAGES) as u32);
+            *face = Face {
+                left: left as u32,
+                right,
+                area: side[1],
+                normal: place,
+                from_left: place,
+                offset: [0.0; 3],
+            };
+            if right == WALL {
+                let Some(center) = walls.next() else {
+                    return false;
+                };
+                face.from_left = *center;
+            } else {
+                let steps = [image % 3, image / 3 % 3, image / 9];
+                let moved: Vec3 =
+                    std::array::from_fn(|k| (f64::from(steps[k]) - 1.0) * domain.width[k]);
+                // As in `build_cell`.
+                face.offset = sub(add(sites[right as usize], moved), sites[left]);
+                face.normal = scale(1.0 / norm(face.offset), face.offset);
             }
         }
     }
+    faces.is_empty() && words.is_empty() && walls.next().is_none()
+}
 
-    fn read(words: &mut Words<'_>) -> Option<Self> {
-        let counts = [words.index()?, words.index()?];
-        let shapes = (0..counts[0]).map(|_| {
-            let [volume, reach] = words.floats()?;
-            let center = words.floats()?;
-            Some(Shape {
-                volume,
-                center,
-                reach,
-            })
-        });
-        let shapes = shapes.collect::<Option<_>>()?;
-        let faces = (0..counts[1]).map(|_| {
-            let [left, right, area] = words.floats()?;
-            Some(Face {
-                left: left as u32,
-                right: right as u32,
-                area,
-                normal: words.floats()?,
-                from_left: words.floats()?,
-                offset: words.floats()?,
-            })
-        });
-        let faces = faces.collect::<Option<_>>()?;
-        Some(Self { shapes, faces })
+/// The cells and faces of all processes, each of which has built its blocks,
+/// or nothing if it failed. Nothing if any process has nothing.
+fn gather(
+    peers: &dyn Peers,
+    own: Option<Vec<Block>>,
+    sites: &[Vec3],
+    domain: Domain,
+) -> Option<(Vec<Shape>, Vec<Face>)> {
+    // The number of faces and of words of each block, then their words.
+    let message = own.map_or_else(Vec::new, |own| {
+        let words: Vec<Vec<f64>> = own.par_iter().map(|b| b.write(sites, domain)).collect();
+        let sizes = own.iter().zip(&words);
+        let sizes: Vec<f64> = sizes
+            .flat_map(|(block, words)| [block.faces.len() as f64, words.len() as f64])
+            .collect();
+        let parts = [&sizes[..]]
+            .into_iter()
+            .chain(words.iter().map(|words| &words[..]));
+        // The mark tells no blocks from a failure.
+        join([&[0.0][..]].into_iter().chain(parts).collect())
+    });
+    let messages = share(peers, message).ok()?;
+    let blocks = sites.len().div_ceil(BLOCK);
+    let mut parts = Vec::with_capacity(blocks);
+    for (rank, message) in messages.iter().enumerate() {
+        let count = range(rank, peers.size(), blocks).len();
+        let (sizes, mut words) = message.get(1..)?.split_at_checked(2 * count)?;
+        for size in sizes.as_chunks::<2>().0 {
+            let (own, more) = words.split_at_checked(size[1] as usize)?;
+            parts.push((size[0] as usize, own));
+            words = more;
+        }
     }
+    let nothing = Shape {
+        volume: 0.0,
+        center: [0.0; 3],
+        reach: 0.0,
+    };
+    let mut shapes = vec![nothing; sites.len()];
+    let nothing = Face {
+        left: 0,
+        right: WALL,
+        area: 0.0,
+        normal: [0.0; 3],
+        from_left: [0.0; 3],
+        offset: [0.0; 3],
+    };
+    let mut faces = vec![nothing; parts.iter().map(|part| part.0).sum()];
+    let mut rest = &mut faces[..];
+    let mut places = Vec::with_capacity(blocks);
+    for ((count, words), shapes) in parts.into_iter().zip(shapes.chunks_mut(BLOCK)) {
+        let (own, more) = rest.split_at_mut(count);
+        places.push((words, (shapes, own)));
+        rest = more;
+    }
+    places
+        .into_par_iter()
+        .enumerate()
+        .all(|(block, (words, places))| read(words, block * BLOCK, places, sites, domain))
+        .then_some((shapes, faces))
 }
 
 /// Joins parts in their order.
@@ -496,6 +624,50 @@ fn measure(site: usize, body: &Polyhedron, out: &mut Block) {
     });
 }
 
+/// For each cell, where its faces begin, and the faces in rising order.
+fn members(count: usize, faces: &[Face]) -> (Vec<u32>, Vec<u32>) {
+    let sides = |face: &Face| [face.left, face.right];
+    let counts: Vec<AtomicU32> = (0..count).map(|_| AtomicU32::new(0)).collect();
+    let faces = faces.par_iter().enumerate().with_min_len(1024);
+    faces.clone().for_each(|(_, face)| {
+        for cell in sides(face).into_iter().filter(|&cell| cell != WALL) {
+            counts[cell as usize].fetch_add(1, Relaxed);
+        }
+    });
+    let mut starts = Vec::with_capacity(count + 1);
+    starts.push(0);
+    let mut last = 0;
+    for count in &counts {
+        last += count.swap(last, Relaxed);
+        starts.push(last);
+    }
+    // Each entry takes the next free place of its cell.
+    let places: Vec<AtomicU32> = (0..last).map(|_| AtomicU32::new(0)).collect();
+    faces.for_each(|(index, face)| {
+        for cell in sides(face).into_iter().filter(|&cell| cell != WALL) {
+            let place = counts[cell as usize].fetch_add(1, Relaxed);
+            places[place as usize].store(index as u32, Relaxed);
+        }
+    });
+    let mut members: Vec<u32> = places.into_iter().map(AtomicU32::into_inner).collect();
+    let mut rest = &mut members[..];
+    let mut rows = Vec::with_capacity(count.div_ceil(BLOCK));
+    for first in (0..count).step_by(BLOCK) {
+        let last = (first + BLOCK).min(count);
+        let (row, more) = rest.split_at_mut((starts[last] - starts[first]) as usize);
+        rows.push((first..last, row));
+        rest = more;
+    }
+    rows.into_par_iter().for_each(|(cells, mut row)| {
+        for cell in cells {
+            let (own, more) = row.split_at_mut((starts[cell + 1] - starts[cell]) as usize);
+            own.sort_unstable();
+            row = more;
+        }
+    });
+    (starts, members)
+}
+
 impl Mesh {
     /// Builds the cells of all sites.
     pub fn new(sites: &[Vec3], domain: Domain) -> Result<Self, MeshError> {
@@ -521,29 +693,23 @@ impl Mesh {
                 )
                 .collect()
         };
-        let built = try_ranges_shared(blocks, build, Block::write, Block::read)?;
-        let shapes = join(built.iter().map(|block| &block.shapes[..]).collect());
-        let faces = join(built.iter().map(|block| &block.faces[..]).collect());
-        let mut starts = vec![0_u32; sites.len() + 1];
-        for face in &faces {
-            starts[face.left as usize + 1] += 1;
-            if face.right != WALL {
-                starts[face.right as usize + 1] += 1;
-            }
-        }
-        for cell in 0..sites.len() {
-            starts[cell + 1] += starts[cell];
-        }
-        let mut place = starts.clone();
-        let mut members = vec![0_u32; starts[sites.len()] as usize];
-        for (index, face) in faces.iter().enumerate() {
-            for cell in [face.left, face.right] {
-                if cell != WALL {
-                    members[place[cell as usize] as usize] = index as u32;
-                    place[cell as usize] += 1;
-                }
-            }
-        }
+        let shared = current()
+            .filter(|peers| peers.size() > 1)
+            .and_then(|peers| {
+                let own = build(range(peers.rank(), peers.size(), blocks)).ok();
+                gather(&*peers, own, sites, domain)
+            });
+        let (shapes, faces) = if let Some(shared) = shared {
+            shared
+        } else {
+            // Alone, or to find the first error.
+            let built = build(0..blocks)?;
+            (
+                join(built.iter().map(|block| &block.shapes[..]).collect()),
+                join(built.iter().map(|block| &block.faces[..]).collect()),
+            )
+        };
+        let (starts, members) = members(sites.len(), &faces);
         Ok(Self {
             shapes,
             faces,

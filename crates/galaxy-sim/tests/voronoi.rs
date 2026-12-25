@@ -4,6 +4,7 @@ use galaxy_sim::{
     vector::{Vec3, add, dot, norm, scale, shift, sub},
     voronoi::{Domain, Mesh, MeshError, WALL},
 };
+use mhd_parallel::peers::local;
 
 /// Numbers in [0, 1) from a simple reproducible generator.
 fn random(seed: u64) -> impl FnMut() -> f64 {
@@ -159,5 +160,29 @@ fn lattices_with_rounding_errors_give_cells() {
                 assert!((volume / 1000.0 - 1.0).abs() < 1e-10, "{volume}");
             }
         }
+    }
+}
+
+#[test]
+fn processes_build_the_same_cells_together() {
+    // Few sites have several images of the same neighbour.
+    for (count, periodic) in [(3, true), (200, true), (4000, true), (4000, false)] {
+        let domain = Domain::cube(1.0, periodic);
+        let sites = galaxy(count);
+        let alone = Mesh::new(&sites, domain).unwrap();
+        for size in [2, 5] {
+            for mesh in local::run(size, |_| Mesh::new(&sites, domain).unwrap()) {
+                assert!(mesh.shapes == alone.shapes && mesh.faces == alone.faces);
+                for cell in 0..count {
+                    assert_eq!(mesh.faces_of(cell), alone.faces_of(cell));
+                }
+            }
+        }
+    }
+    let mut sites = galaxy(1000);
+    sites[700] = sites[300];
+    let domain = Domain::cube(1.0, true);
+    for mesh in local::run(3, |_| Mesh::new(&sites, domain).err()) {
+        assert_eq!(mesh, Some(MeshError::Coincident(300)));
     }
 }
