@@ -38,6 +38,9 @@ K08 prints the speed of sound as `sqrt(p/γρ)`. The code uses `sqrt(γp/ρ)`.
 
 ## Milestones
 
+State on 25 December 2026: BH0, BH1 and BH3 are done. BH2 is open, because its bubble test fails on 32³ cells. The numbers are in the
+[results](../../benchmarks/galaxy/black-holes/README.md).
+
 | Stage | Content | Closes when |
 | --- | --- | --- |
 | BH0 | Equations, differences and limits | this page and the [protocol](../../benchmarks/galaxy/black-holes/PROTOCOL.md) are registered |
