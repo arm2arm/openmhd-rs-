@@ -384,7 +384,7 @@ fn gas(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
 }
 
 /// Faces that appear or vanish between the stored stages of a run. A process
-/// with near faces counts those with an own left cell.
+/// counts those with an own left cell.
 struct Faces {
     now: BTreeSet<FaceKey3>,
     born: usize,
@@ -394,14 +394,19 @@ struct Faces {
 impl Faces {
     fn keys(sim: &PeriodicMhd3) -> BTreeSet<FaceKey3> {
         let g = sim.geometry();
-        let counted = (0..g.faces().len()).filter(|&j| g.counts_face(j));
-        counted.map(|j| g.faces()[j].key).collect()
+        let own = peers::current().map(|p| peers::range(p.rank(), p.size(), g.cells().len()));
+        let counted = |left: u32| {
+            own.as_ref()
+                .is_none_or(|own| own.contains(&(left as usize)))
+        };
+        let faces = g.faces().iter().filter(|f| counted(f.left));
+        faces.map(|f| f.key).collect()
     }
 
     /// The numbers of births and deaths in the whole mesh.
-    fn totals(&self, sim: &PeriodicMhd3) -> Result<[f64; 2]> {
+    fn totals(&self) -> Result<[f64; 2]> {
         let own = [self.born, self.died].map(|n| n as f64);
-        let Some(peers) = peers::current().filter(|_| sim.geometry().near().is_some()) else {
+        let Some(peers) = peers::current() else {
             return Ok(own);
         };
         let found = peers::share(&*peers, own.to_vec())?;
@@ -549,7 +554,7 @@ fn execute(
             }
             sim = branch.finish()?;
             if let Some(faces) = faces {
-                let [born, died] = faces.totals(&sim)?;
+                let [born, died] = faces.totals()?;
                 println!("FACES {} {born} {died}", index + 1);
             }
         } else {

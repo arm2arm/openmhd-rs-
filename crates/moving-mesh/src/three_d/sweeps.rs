@@ -649,11 +649,19 @@ impl SharedSweeps3 {
         }
         let geometries = [start, end];
         // Peers with near faces balance the graph of all cells together. Each
-        // keeps the result on the faces of its own cells.
+        // keeps the result on the faces of its own cells. One of the two meshes
+        // can be complete, such as regular cells at the start of a path.
         let own = match geometries.map(|g| g.near().map(Near3::own)) {
             [None, None] => None,
-            [Some(a), Some(b)] if a == b && execution.is_none() => Some(a),
-            _ => return Err(SweepError3::Distribution("peers of a sweep".into())),
+            [Some(a), Some(b)] if a != b => {
+                return Err(SweepError3::Distribution("peers of a sweep".into()));
+            }
+            [a, b] if execution.is_none() => a.or(b),
+            _ => {
+                return Err(SweepError3::Distribution(
+                    "near faces of a partition".into(),
+                ));
+            }
         };
         let peers = own.as_ref().and_then(|_| peers::current());
         if own.is_some() && peers.is_none() {

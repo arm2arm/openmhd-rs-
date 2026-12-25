@@ -3187,7 +3187,13 @@ mod tests {
             boundary: Boundary3::Periodic,
         };
         let wave = ObliqueWave3::Standing;
-        let flow = |x: Vec3| [x[1], x[2], x[0]].map(|v| 0.2 * (std::f64::consts::TAU * v).sin());
+        // Mirrored planes of regular cells move at exactly opposite speeds.
+        let sine = |x: f64| {
+            let half = if x < 0.5 { x } else { x - 0.5 };
+            let value = (std::f64::consts::TAU * half.min(0.5 - half)).sin();
+            if x < 0.5 { value } else { -value }
+        };
+        let flow = |x: Vec3| [x[1], x[2], x[0]].map(|v| 0.2 * sine(v));
         let run = |sites: &[Generator3], methods, moving: bool, dual: bool| {
             let speed = |g: &Generator3| if moving { flow(g.position) } else { [0.; 3] };
             let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
@@ -3278,6 +3284,11 @@ mod tests {
             ..methods(averages, upwind)
         };
         let (few, many) = (cubic_jitter_sites(), irregular_planes(8));
+        // The first mesh keeps all faces because its corners join eight cells.
+        let mut regular = irregular_planes(0);
+        for (i, site) in regular.iter_mut().enumerate() {
+            site.position = [i / 64, i / 8 % 8, i % 8].map(|k| (k as f64 + 0.5) / 8.);
+        }
         for (sites, methods, moving, dual) in [
             (&few, methods(averages, upwind), true, false),
             (&few, methods(averages, upwind), false, true),
@@ -3286,6 +3297,8 @@ mod tests {
             (&many, ladder, false, false),
             (&many, wide, true, false),
             (&many, wide, false, true),
+            (&regular, ladder, true, false),
+            (&regular, wide, true, false),
         ] {
             let alone = run(sites, methods, moving, dual);
             let again = |_| run(sites, methods, moving, dual);
