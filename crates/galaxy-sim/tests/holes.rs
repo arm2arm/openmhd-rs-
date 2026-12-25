@@ -250,9 +250,10 @@ fn bubble(n: usize) -> (f64, f64) {
     // is cold, so the shock is strong and its radius grows as t^(3/5).
     let state = gas(1.0, [0.0; 3], 1e-3);
     let mut system = system(n, 1.0, state, vec![hole(0, 1.0, [0.5; 3], [0.0; 3])]);
-    // One unit of energy per unit of time, from very little mass.
+    // One unit of energy per unit of time, from very little mass: the gas that the
+    // hole swallows must not carry a noticeable part of the heat away.
     system.holes.boost = 1e60;
-    system.holes.efficiency = 1e6;
+    system.holes.efficiency = 1e9;
     system.holes.coupling = system.holes.eddington_time() / system.holes.yielded();
     // The first steps must be short, because cold gas allows long ones.
     system.settings.longest_step = 5e-4 * 32.0 / n as f64;
@@ -295,14 +296,21 @@ fn bubble(n: usize) -> (f64, f64) {
             system.save(state).unwrap();
             fs::write(radii, &known).unwrap();
         }
-        println!("t {end:.3} radius {radius:.4} steps {}", system.steps);
+        println!(
+            "t {end:.3} radius {radius:.4} steps {} swallowed {:.1e}",
+            system.steps, system.ledger.swallowed
+        );
         track.push((end, radius));
         if radius > 0.45 {
             break;
         }
     }
-    let fed = system.ledger.fed;
-    println!("energy {fed:.4}, mass {:.1e}", system.ledger.accreted);
+    let (fed, swallowed) = (system.ledger.fed, system.ledger.swallowed);
+    println!(
+        "energy {fed:.4}, swallowed {swallowed:.1e}, mass {:.1e}",
+        system.ledger.accreted
+    );
+    assert!(swallowed <= 0.01 * fed);
     assert!((fed / system.time - 1.0).abs() <= 1e-3);
     // Least squares in the logarithms, from where the front is well resolved.
     track.retain(|(_, radius)| (0.18..0.45).contains(radius));
