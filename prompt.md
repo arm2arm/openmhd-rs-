@@ -3981,3 +3981,13 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 > 1 yes 2 yes
 
 (Answers to two questions: may the M2 gauge check and the shared-face curl check be closed with their limits written down, and may the two largest folders on the laptop be inspected before anything is deleted.)
+
+**18:06:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes go for all three
+
+(Answer to the question whether to delete old repository copies and build files, delete split pieces of results that also exist whole, and store identical files only once, in the two largest folders on the laptop.)
+
+**18:07:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u preserve pr mr my unsaved works?
