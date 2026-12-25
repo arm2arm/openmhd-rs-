@@ -282,6 +282,20 @@ pub struct CellState3 {
     pub potential: Vec3,
     pub phi: f64,
 }
+impl CellState3 {
+    fn write(&self, out: &mut Vec<f64>) {
+        out.extend(self.conserved);
+        out.extend(self.potential);
+        out.push(self.phi);
+    }
+    fn read(words: &mut parallel::peers::Words<'_>) -> Option<Self> {
+        Some(Self {
+            conserved: words.floats()?,
+            potential: words.floats()?,
+            phi: words.float()?,
+        })
+    }
+}
 /// Material integrals on one physical cell. The fifth component contains
 /// internal plus kinetic energy. Magnetic energy comes from the stored curl.
 #[derive(Clone, Copy, Debug)]
@@ -716,23 +730,31 @@ impl Epoch {
         domain: Domain3,
         sites: &[Generator3],
     ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
-        Self::support_with(domain, sites, None)
+        Self::support_with(domain, sites, None, false)
     }
 
     fn support_with(
         domain: Domain3,
         sites: &[Generator3],
         peers: Option<&dyn parallel::peers::Peers>,
+        divided: bool,
     ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
-        match HalfSpaceOracle3::try_supported_product(domain, sites)? {
-            Some(product) => Ok(product),
+        let several = peers.filter(|p| p.size() > 1 && divided);
+        match (
+            HalfSpaceOracle3::try_supported_product(domain, sites)?,
+            several,
+        ) {
+            (Some(product), _) => Ok(product),
+            (None, Some(peers)) if sites.len() > 343 => {
+                HalfSpaceOracle3::build_supported_indexed_periodic_divided(domain, sites, peers)
+            }
             // The occupied-bin cover also serves the counts between 7³ and 8³
             // that remain when an 8³ mesh loses cells. The all-pairs oracle
             // runs out of its budget there.
-            None if sites.len() > 343 => {
+            (None, _) if sites.len() > 343 => {
                 HalfSpaceOracle3::build_supported_indexed_periodic_with(domain, sites, peers)
             }
-            None => HalfSpaceOracle3::build_supported_periodic(domain, sites),
+            (None, _) => HalfSpaceOracle3::build_supported_periodic(domain, sites),
         }
     }
 
@@ -756,10 +778,26 @@ impl Epoch {
         // communicates.
         let peers = parallel::peers::current();
         let peers = peers.as_deref();
-        let support = timed(peers, "cells", || Self::support_with(domain, sites, peers))?;
-        timed(peers, "operators", || {
-            Self::from_support(support, velocity, methods, translation)
-        })
+        let build = |divided| -> Result<Self> {
+            let support = timed(peers, "cells", || {
+                Self::support_with(domain, sites, peers, divided)
+            })?;
+            timed(peers, "operators", || {
+                Self::from_support(support, velocity, methods, translation)
+            })
+        };
+        // The cubic curl reads the polygons of all faces. So do the one-sided
+        // rates at a corner where the mesh changes its connections.
+        let divided = peers.is_some_and(|p| p.own_polygons())
+            && !matches!(
+                methods.magnetic,
+                MagneticReconstruction3::PeriodicMetricCubic
+                    | MagneticReconstruction3::PeriodicMetricCubicWide
+            );
+        match build(divided) {
+            Err(error) if error.is::<magnetic::DividedPolygons>() => build(false),
+            built => built,
+        }
     }
 
     fn from_support(
@@ -1412,11 +1450,16 @@ impl PeriodicMhd3 {
     ) -> Result<Self> {
         Self::assemble_catalog(domain, sites, motion, model, methods, None, |epoch| {
             let geometry = epoch.support.geometry();
-            let (mut state, target): (Vec<_>, Vec<_>) = (0..geometry.cells().len())
-                .map(|i| initial(geometry, geometry.cell_ref(i)?))
-                .collect::<Result<Vec<_>>>()?
-                .into_iter()
-                .unzip();
+            let cells = Self::sample_cells(
+                geometry,
+                &initial,
+                |(cell, b), out| {
+                    cell.write(out);
+                    out.extend(b);
+                },
+                |words| Some((CellState3::read(words)?, words.floats()?)),
+            )?;
+            let (mut state, target): (Vec<_>, Vec<_>) = cells.into_iter().unzip();
             if target.iter().flatten().any(|b| !b.is_finite()) {
                 return Err("nonfinite initial cell-average magnetic target".into());
             }
@@ -1474,9 +1517,22 @@ impl PeriodicMhd3 {
     ) -> Result<Self> {
         Self::assemble_catalog(domain, sites, motion, model, methods, None, |epoch| {
             let geometry = epoch.support.geometry();
-            let material = (0..geometry.cells().len())
-                .map(|i| initial(geometry, geometry.cell_ref(i)?))
-                .collect::<Result<Vec<_>>>()?;
+            let material = Self::sample_cells(
+                geometry,
+                &initial,
+                |cell: &CellMaterial3, out| {
+                    out.extend(cell.gas_conserved);
+                    out.extend(cell.potential);
+                    out.push(cell.phi);
+                },
+                |words| {
+                    Some(CellMaterial3 {
+                        gas_conserved: words.floats()?,
+                        potential: words.floats()?,
+                        phi: words.float()?,
+                    })
+                },
+            )?;
             let field =
                 epoch.magnetic_field(model.mean_field, material.iter().map(|s| s.potential))?;
             let state = material
@@ -1528,12 +1584,26 @@ impl PeriodicMhd3 {
     ) -> Result<Self> {
         Self::assemble_catalog(domain, sites, motion, model, methods, saved, |epoch| {
             let geometry = epoch.support.geometry();
-            let state = (0..geometry.cells().len())
-                .map(|i| initial(geometry, geometry.cell_ref(i)?))
-                .collect::<Result<Vec<_>>>()?;
+            let state =
+                Self::sample_cells(geometry, &initial, CellState3::write, CellState3::read)?;
             let field =
                 epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
             Ok((state, field))
+        })
+    }
+
+    /// Initial values of all cells. Peers sample their own cells, the only
+    /// ones whose polygons they are sure to have, and receive the others.
+    fn sample_cells<T: Send + Sync>(
+        geometry: &ValidatedGeometry3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<T>,
+        write: impl Fn(&T, &mut Vec<f64>) + Sync + Send,
+        read: impl Fn(&mut parallel::peers::Words<'_>) -> Option<T> + Sync + Send,
+    ) -> Result<Vec<T>> {
+        let one = |i| initial(geometry, geometry.cell_ref(i)?);
+        let cells = |own: std::ops::Range<usize>| own.map(one).collect();
+        noted("initial cells", || {
+            parallel::peers::try_ranges_shared(geometry.cells().len(), cells, write, read)
         })
     }
 
@@ -2305,11 +2375,12 @@ impl PeriodicMhd3 {
 
     fn check_smooth_epoch(&self, end: &Epoch, indexed: bool) -> Result<()> {
         self.epoch.check_smooth_successor(end, None)?;
+        let (old, new) = (&self.epoch.support, &end.support);
         if indexed
-            && !self
-                .epoch
-                .support
-                .same_periodic_vertex_supports(&end.support)?
+            && !magnetic::agreed(
+                [old, new].iter().any(|s| s.own_faces().is_some()),
+                old.same_periodic_vertex_supports(new)?,
+            )
         {
             return Err("rounded endpoint changed the certified vertex supports".into());
         }
@@ -3042,6 +3113,23 @@ mod tests {
             .collect()
     }
 
+    /// 8³ sites whose first planes are displaced.
+    fn irregular_planes(planes: usize) -> Vec<Generator3> {
+        let site = |i: usize| {
+            let cell = [i / 64, i / 8 % 8, i % 8];
+            let shift = |k: usize| match cell[0] < planes {
+                true => ((37 * i + 11 * k) % 64) as f64 / 640.,
+                false => 0.,
+            };
+            Generator3 {
+                id: CellId::new(EntityId::new(0x51, i as u64)),
+                position: std::array::from_fn(|k| (cell[k] as f64 + 0.3 + shift(k)) / 8.),
+                winding: Image3::ZERO,
+            }
+        };
+        (0..512).map(site).collect()
+    }
+
     #[test]
     fn peers_repeat_every_step_of_one_process() {
         use moving_mesh::three_d::kinetic::clock::DyadicClock3;
@@ -3050,20 +3138,13 @@ mod tests {
             width: [1.; 3],
             boundary: Boundary3::Periodic,
         };
-        let sites = cubic_jitter_sites();
         let wave = ObliqueWave3::Standing;
         let flow = |x: Vec3| [x[1], x[2], x[0]].map(|v| 0.2 * (std::f64::consts::TAU * v).sin());
-        let run = |face, induction, moving: bool, dual: bool| {
-            let methods = CoupledMethods3 {
-                face,
-                induction,
-                correction: InductionCorrection3::RefineResidual,
-                ..CoupledMethods3::default()
-            };
+        let run = |sites: &[Generator3], methods, moving: bool, dual: bool| {
             let speed = |g: &Generator3| if moving { flow(g.position) } else { [0.; 3] };
             let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
                 domain,
-                &sites,
+                sites,
                 sites.iter().map(|g| (g.id, speed(g))).collect(),
                 wave.model().unwrap(),
                 methods,
@@ -3075,14 +3156,23 @@ mod tests {
                     .with_dual_energy(crate::dual_energy::DualEnergy::V1)
                     .unwrap();
             }
+            let step = if sites.len() > 343 {
+                1. / 1024.
+            } else {
+                1. / 128.
+            };
             if moving {
-                let clock = DyadicClock3::new(0., 1. / 128., 1.).unwrap();
+                let clock = DyadicClock3::new(0., step, 1.).unwrap();
                 let mut branch = sim.sampled_coarse_branch(1, clock).unwrap();
                 while branch.advance().unwrap().is_some() {}
                 sim = branch.finish().unwrap();
             } else {
-                sim.step(1. / 256.).unwrap();
+                sim.step(0.5 * step).unwrap();
             }
+            // Peers build a mesh together from 344 cells on.
+            let peers = parallel::peers::current();
+            let several = peers.is_some_and(|p| p.own_polygons()) && sites.len() > 343;
+            assert_eq!(sim.epoch.support.own_faces().is_some(), several);
             let geometry: Vec<_> = sim.epoch.magnetic.samples().mesh().cells().to_vec();
             // Debug output of binary64 names every value uniquely.
             let rates = &sim.staged;
@@ -3097,22 +3187,71 @@ mod tests {
                 rates.dual.as_ref().map(|d| (&d.entropy_flux, &d.shocked)),
             )
         };
+        let methods = |face, induction| CoupledMethods3 {
+            face,
+            induction,
+            correction: InductionCorrection3::RefineResidual,
+            ..CoupledMethods3::default()
+        };
         let averages = FaceReconstruction3::CompactCellAverages;
         let upwind = InductionTransport3::LinearUpwind;
-        for (face, induction, moving, dual) in [
-            (averages, upwind, true, false),
-            (averages, upwind, false, true),
-            (
-                FaceReconstruction3::LimitedLinear,
-                InductionTransport3::LowDissipationPoint,
-                false,
-                false,
-            ),
+        let limited = FaceReconstruction3::LimitedLinear;
+        let point = InductionTransport3::LowDissipationPoint;
+        let ladder = CoupledMethods3 {
+            magnetic: MagneticReconstruction3::PeriodicMetricCompact,
+            correction: InductionCorrection3::MeshScaledResidualLattice,
+            ..methods(averages, upwind)
+        };
+        let (few, many) = (cubic_jitter_sites(), irregular_planes(8));
+        for (sites, methods, moving, dual) in [
+            (&few, methods(averages, upwind), true, false),
+            (&few, methods(averages, upwind), false, true),
+            (&few, methods(limited, point), false, false),
+            (&many, ladder, true, false),
+            (&many, ladder, false, false),
         ] {
-            let alone = run(face, induction, moving, dual);
-            for found in parallel::peers::local::run(3, |_| run(face, induction, moving, dual)) {
-                assert!(found == alone, "{face:?} {induction:?}");
+            let alone = run(sites, methods, moving, dual);
+            let again = |_| run(sites, methods, moving, dual);
+            let whole = parallel::peers::local::run(3, again);
+            for found in whole
+                .iter()
+                .chain(&parallel::peers::local::run_divided(3, again))
+            {
+                assert!(*found == alone, "{} {methods:?}", sites.len());
             }
+        }
+    }
+
+    /// Corners of more than four cells need the one-sided rates, which read
+    /// all polygons. Only some peers have such a corner at their own cells.
+    #[test]
+    fn peers_rebuild_all_polygons_together() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        // The other planes are regular and have corners of eight cells.
+        let sites = irregular_planes(5);
+        let flow = |x: Vec3| [x[1], x[2], x[0]].map(|v| 0.2 * (std::f64::consts::TAU * v).sin());
+        let velocity = sites.iter().map(|g| (g.id, flow(g.position))).collect();
+        let methods = CoupledMethods3 {
+            magnetic: MagneticReconstruction3::PeriodicMetricCompact,
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::RefineResidual,
+            ..CoupledMethods3::default()
+        };
+        let potential: Vec<_> = sites.iter().map(|g| flow(g.position)).collect();
+        let build = || {
+            let epoch = Epoch::new(domain, &sites, &velocity, methods).unwrap();
+            assert!(epoch.support.own_faces().is_none());
+            assert!(epoch.incoming.is_some());
+            let rate = epoch.magnetic.rate(&epoch.support, &velocity, &potential);
+            format!("{:?}", rate.unwrap())
+        };
+        let alone = build();
+        for found in parallel::peers::local::run_divided(3, |_| build()) {
+            assert!(found == alone);
         }
     }
 

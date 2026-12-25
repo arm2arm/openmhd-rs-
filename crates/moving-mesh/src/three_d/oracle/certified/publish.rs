@@ -673,6 +673,7 @@ impl<const MODE: u8> Inventory<MODE> {
                 geometry,
                 support: patch.support.planes,
                 support_ordinals: Some(self.incident.into()),
+                own_faces: None,
                 cartesian_product: false,
             },
             self.cost,

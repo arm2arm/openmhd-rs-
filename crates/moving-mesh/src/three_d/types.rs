@@ -188,6 +188,12 @@ pub(super) struct FaceDetails3 {
     local_fan: Option<Box<LocalFaceFan>>,
 }
 
+impl FaceDetails3 {
+    pub(super) fn drop_fan(&mut self) {
+        self.local_fan = None;
+    }
+}
+
 impl SharedFace3 {
     pub(super) fn details(
         covariance: Tensor3,
@@ -331,6 +337,9 @@ pub struct SupportedGeometry3 {
     // Sorted global face indices for incident-only support. A complete
     // geometry still supplies the metric rows used by the global screen.
     pub(crate) support_ordinals: Option<std::sync::Arc<[usize]>>,
+    /// Faces of the own cells of one peer in ascending order. The other faces
+    /// have neither polygon nor supports. `None` if all faces have them.
+    pub(crate) own_faces: Option<std::sync::Arc<[usize]>>,
     pub(crate) cartesian_product: bool,
 }
 impl SupportedGeometry3 {
@@ -345,7 +354,16 @@ impl SupportedGeometry3 {
     pub fn vertex_supports(&self, face: FaceRef3) -> Result<&[Vec<VertexPlane3>], GeometryError3> {
         self.geometry.face(face)?;
         let slot = self.support_slot(face.index() as usize)?;
-        Ok(&self.support[slot].planes)
+        let planes = &self.support[slot].planes;
+        if planes.is_empty() {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
+        Ok(planes)
+    }
+
+    /// The only faces with polygon and supports if peers divided them.
+    pub fn own_faces(&self) -> Option<&[usize]> {
+        self.own_faces.as_deref()
     }
 
     /// The exact planes of a restricted epoch exist only on these faces.
@@ -383,11 +401,20 @@ impl SupportedGeometry3 {
     /// Compare complete per-vertex supports in each face's continuous lift.
     /// A periodic recenter can change the stored wrapped image and which
     /// polygon corner is first, while the supporting planes keep their IDs.
+    /// With divided faces the answer holds for the own faces only.
     pub fn same_periodic_vertex_supports(&self, next: &Self) -> Result<bool, GeometryError3> {
         if self.support_ordinals.is_some() || next.support_ordinals.is_some() {
             return Err(GeometryError3::InvalidLocalIndex);
         }
-        self.matches_supports(next, 0..self.geometry.face_count())
+        match (self.own_faces(), next.own_faces()) {
+            (None, None) => self.matches_supports(next, 0..self.geometry.face_count()),
+            (Some(own), None) | (None, Some(own)) => {
+                self.matches_supports(next, own.iter().copied())
+            }
+            (Some(old), Some(new)) => {
+                Ok(old == new && self.matches_supports(next, old.iter().copied())?)
+            }
+        }
     }
 
     /// Check every local face against a complete parent in its continuous
