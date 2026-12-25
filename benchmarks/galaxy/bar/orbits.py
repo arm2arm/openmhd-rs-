@@ -141,13 +141,13 @@ def _phi(x):
 class Matter:
     """All matter on two nested meshes, made symmetric about the centre, the plane and the long axis of the bar."""
 
-    def __init__(self, x, m, softening, wide=(32, 32, 32), fine=(10, 10, 5), n=256, waves=8):
+    def __init__(self, x, m, softening, wide=(48, 48, 48), fine=(20, 20, 5), n=(384, 512), waves=8):
         x = np.vstack([x * s for s in ((1, 1, 1), (-1, -1, 1), (1, 1, -1), (-1, -1, -1))])
         m = np.tile(m / 4, 4)
-        h = 2 * wide[0] / n
+        h = 2 * wide[0] / n[0]
         keep = (np.abs(x) < np.array(wide) - 2 * h).all(1)  # what lies outside is close to round and pulls little
         x, m = x[keep], m[keep]
-        g = 2 * fine[0] / n
+        g = 2 * fine[0] / n[1]
         near = (np.abs(x) < np.array(fine) - 2 * g).all(1)
         self.wide = Mesh(x, m, wide, h, softening)
         self.fine = Mesh(x[near], m[near], fine, g, softening)
@@ -164,7 +164,7 @@ class Matter:
     def smooth(self, waves):
         """Keep only the even waves around the centre up to `waves`, with the long axis of the bar as mirror."""
         global SHARED
-        r = np.r_[np.arange(0, 10, 0.05), np.arange(10, 30.01, 0.2)]
+        r = np.r_[np.arange(0, 10, 0.05), np.arange(10, 48, 0.2)]
         turns = 64
         phi = 2 * np.pi * (np.arange(turns) + 0.5) / turns
         for mesh in (self.wide, self.fine):
@@ -189,12 +189,29 @@ class Matter:
             mesh.phi = grid.ravel()
 
     def __call__(self, x):
-        near = self.fine.inside(x)
-        there = ~near & self.wide.inside(x)
+        """Potential and acceleration. The fine mesh fades out over its last 1 kpc, so that no star meets a step."""
+        edge = -self.fine.low - 5 * self.fine.h
+        d = np.clip(edge - np.abs(x), 0, 1)
+        part = d * d * (3 - 2 * d)
+        share = part.prod(1)
+        there, near = self.wide.inside(x) & (share < 1), share > 0
         phi, a = np.full(len(x), np.nan), np.zeros_like(x)
-        for mask, mesh in ((near, self.fine), (there, self.wide)):
-            if mask.any():
-                phi[mask], a[mask] = mesh(x[mask])
+        phi[near] = 0
+        if near.any():
+            p, q = self.fine(x[near])
+            phi[near], a[near] = share[near] * p, share[near, None] * q
+        phi[there & ~near] = 0
+        if there.any():
+            p, q = self.wide(x[there])
+            w = 1 - share[there]
+            phi[there] += w * p
+            a[there] += w[:, None] * q
+        both = np.nonzero(there & near)[0]
+        if len(both):
+            gap = self.fine(x[both])[0] - self.wide(x[both])[0]
+            slope = np.where((d > 0) & (d < 1), -6 * d * (1 - d) * np.sign(x), 0)[both]
+            others = np.stack([part[both][:, [1, 2]].prod(1), part[both][:, [0, 2]].prod(1), part[both][:, [0, 1]].prod(1)], 1)
+            a[both] -= gap[:, None] * slope * others
         return phi, a
 
 
@@ -325,7 +342,7 @@ def orbits(run, table, number, out, softening=0.15, stars=20000, gyr=3.0):
     group, banana = classify(q, rc, lost)
     np.savez_compressed(out, time=time, speed=speed, corotation=rc, strength=row["strength"], group=group, banana=banana, start=x[pick], error=error, young=kind[pick] == YOUNG, **q)
     share = np.bincount(group, minlength=len(CLASSES)) / len(group)
-    print(f"{run} {time:.2f} Gyr, pattern speed {speed:.1f}, corotation {rc:.2f} kpc, Jacobi energy {np.median(error):.1e}:", ", ".join(f"{c} {100 * s:.1f}%" for c, s in zip(CLASSES, share)), f"bananas {100 * banana.mean():.1f}%")
+    print(f"{run} {time:.2f} Gyr, pattern speed {speed:.1f}, corotation {rc:.2f} kpc, Jacobi energy {np.nanmedian(error):.1e}, 99% below {np.nanpercentile(error, 99):.1e}:", ", ".join(f"{c} {100 * s:.1f}%" for c, s in zip(CLASSES, share)), f"bananas {100 * banana.mean():.1f}%")
 
 
 # ------------------------------------------------------------------- tests

@@ -90,8 +90,8 @@ frequencies by less than 5% within the time, so **the irregular class is a lower
 | Frequencies of an oscillator | 0.0013% | 0.1% | pass |
 | x1, x2, x4, box, corotation | all five | all five | pass |
 | Regular orbits called irregular | 7.0% | 10% | pass |
-| Round disk at 40 and 30 km/s/kpc: bar orbits | 0.02%, 0.23% | 5% | pass |
-| The same: irregular orbits | 5.8%, 7.2% | 10% | pass |
-| The same: Jacobi energy, median error | 5 × 10⁻⁶ | 10⁻³ | pass |
+| Round disk at 40 and 30 km/s/kpc: bar orbits | 0.02%, 0.24% | 5% | pass |
+| The same: irregular orbits | 5.7%, 6.9% | 10% | pass |
+| The same: Jacobi energy, median error | 2 × 10⁻⁶ | 10⁻³ | pass |
 
 `orbits.py test` and `orbits.py round RUN SPEED` repeat them. The x4 orbit is tested in the plane, because this family tips out of it when pushed (Heisler, Merritt & Schwarzschild 1982, ApJ 258, 490).
