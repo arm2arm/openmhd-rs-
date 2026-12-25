@@ -232,7 +232,9 @@ fn broadcast(
         let n = Count::try_from(n).map_err(|_| "message exceeds the MPI count range")?;
         sizes.push(n);
         offsets.push(end);
-        end = end.checked_add(n).ok_or("messages exceed the MPI count range")?;
+        end = end
+            .checked_add(n)
+            .ok_or("messages exceed the MPI count range")?;
     }
     let mut all = vec![0.; end as usize];
     {
