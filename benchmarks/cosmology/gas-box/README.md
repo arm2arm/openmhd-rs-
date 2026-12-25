@@ -25,8 +25,10 @@ more on the energy, failed again (13%). The third protects all gas below 10 000 
 ## Stage 2: 32³ and 64³ boxes
 
 50 Mpc/h, z = 63 to 0, with as many gas cells as dark matter particles. Softening 62.5 and 31.25 kpc/h.
-Program at `0bbb6618`, Rust 1.85.1, one node with 48 cores. Numbers: [box32.json](results/box32.json), [box64.json](results/box64.json).
-Histories: [32³](results/box32-history.tsv), [64³](results/box64-history.tsv).
+Program at `0bbb6618`, Rust 1.85.1, one node with 48 cores. Numbers: [box32.json](rows/box32.json), [box64.json](rows/box64.json).
+Histories: [32³](rows/box32-history.tsv), [64³](rows/box64-history.tsv).
+
+<!-- replay: python3 tables.py checks -->
 
 | Required at z = 0 | 32³ | 64³ | Limit |
 |---|---|---|---|
@@ -35,6 +37,8 @@ Histories: [32³](results/box32-history.tsv), [64³](results/box64-history.tsv).
 | Change of the gas mass | 0 | 1.8e-12 | 1e-10 |
 | Power of all matter against the run with dark matter alone | 1.0% | 1.0% | 2% |
 | Power of gas against dark matter, k < 0.4 h/Mpc | 2.6% | 1.3% | 5% |
+
+<!-- replay: python3 tables.py numbers -->
 
 | Reported without a limit | 32³ | 64³ |
 |---|---|---|

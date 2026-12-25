@@ -2,7 +2,7 @@
 
 24 December 2026. All checks of [PROTOCOL.md](PROTOCOL.md) and its first amendment pass. They cover the
 local physics in a cell of fixed volume, without neighbours, gravity or flow.
-No galaxy or cosmological run uses this code yet.
+The [galaxies](../../galaxy/merger-3d/README.md) use this code, the cosmological boxes do not yet.
 
 ## What the code does
 
@@ -24,6 +24,8 @@ Each history uses five time steps, each half as long as the one before. Heating
 towards an equilibrium uses six, as registered. The limit for the finest step is
 `1e-3`, and for the order 0.9.
 
+<!-- replay: python3 tables.py accuracy -->
+
 | Case | Finest error | Order |
 | --- | --- | --- |
 | Hot gas relaxes under supernova heating (`IS-O01`) | 7.2e-4 | 0.996 |
@@ -33,6 +35,8 @@ towards an equilibrium uses six, as registered. The limit for the finest step is
 | Exponential cooling (`IS-L01`) | 7.2e-4 | 0.996 |
 | Cooling to an equilibrium (`IS-L02`) | 6.5e-4 | 0.996 |
 | Heating to an equilibrium (`IS-L02`) | 5.9e-4 | 0.998 |
+
+<!-- replay: python3 tables.py checks -->
 
 | Other check | Result | Limit |
 | --- | --- | --- |
@@ -62,8 +66,7 @@ reproduces the 0.13 cm⁻³ that
 [Vogelsberger et al. (2013)](https://arxiv.org/abs/1305.2913) adopt for this
 model, with a star formation time of 2.2 instead of our 2.1 thousand million
 years. The code offers both and keeps the neutral one as the default, because the
-specification registered it. **The choice must be fixed before the first galaxy.**
-The ionized convention is recommended.
+specification registered it. The galaxies use the ionized one.
 
 The columns with a background use the table of Faucher-Giguère (2020). It isn't
 in this repository because its licence for redistribution is not verified.
@@ -74,6 +77,8 @@ The smooth solution forms a few stars in every step. A galaxy instead draws
 particles of a chosen mass at random, so that the mean mass is the same
 ([Amendment 1](PROTOCOL.md)). 256 cells evolved for 100 million years at ten times
 the threshold density. The smooth solution turns 0.1050 of the gas into stars.
+
+<!-- replay: python3 tables.py particles -->
 
 | Particle mass, part of the cell | Mean mass in stars | Standard error | Variance |
 | --- | --- | --- | --- |
@@ -100,8 +105,10 @@ rates can reduce this later.
 
 ## Reproduce
 
+The tables are rebuilt from [measured.txt](measured.txt), the output of the first command.
+
 ```sh
-cargo test -p galaxy-ism -- --nocapture
+cargo test --release -p galaxy-ism -- --nocapture --test-threads=1
 cargo run --release -p galaxy-ism --example effective_equation_of_state [FG20_TABLE [REDSHIFT]]
 python3 benchmarks/g3/one-zone/oracle.py OUTPUT_DIRECTORY   # needs mpmath, NumPy and SciPy
 ```
@@ -114,7 +121,7 @@ The reference values are in [reference/](reference/).
 - Gas above 100 million K is refused. Below 1,000 K, the option extrapolates the
   published fits and has no molecules.
 - Star particles have a mass and metals here. Their position, velocity, identity
-  and gravity belong to the coupling, which doesn't exist yet.
+  and gravity belong to the galaxy program.
 - The model stops if the metal fraction of a cell exceeds 2%, the limit that the
   specification sets for a passive tracer.
-- There are no galactic winds, metal cooling, self-shielding or black holes.
+- There are no galactic winds, metal cooling or self-shielding.
