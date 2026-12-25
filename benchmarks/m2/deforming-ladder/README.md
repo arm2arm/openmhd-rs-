@@ -1,8 +1,9 @@
 # Waves on deforming and irregular cells
 
 The plan, the criteria and one amendment are in [PROTOCOL.md](PROTOCOL.md).
-Results as of 23 December 2026. **C02 is not passed.** Four of the twelve
-families have a 64³ period.
+Results as of 25 December 2026. **C02 is not passed yet.** The eight families on fixed and
+rigid cells pass in C3. The four families on deforming cells are decided by C4, which is still
+running.
 
 ## C1: uniform steps instead of certified contacts — passed
 
@@ -33,31 +34,37 @@ executable SHA-256 `fb8c264f…`.
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | standing | regular | fixed | 39.30% | 9.93% | 1.35% | 0.17% | 1.98 | 2.88 | 2.99 |
 | standing | regular | rigid | 65.01% | 35.30% | 5.82% | 0.75% | 0.88 | 2.60 | 2.95 |
-| standing | regular | sampled | 41.34% | 11.72% | 1.61% | 9/128 | 1.82 | 2.86 | – |
-| standing | displaced | fixed | 41.06% | 12.62% | 1.80% | 27/128 | 1.70 | 2.81 | – |
-| standing | displaced | rigid | 67.17% | 47.51% | 9.08% | 28/128 | 0.50 | 2.39 | – |
-| standing | displaced | sampled | 42.58% | 13.87% | 2.00% | 4/128 | 1.62 | 2.79 | – |
+| standing | regular | sampled | 41.34% | 11.72% | 1.61% | 68/128 | 1.82 | 2.86 | – |
+| standing | displaced | fixed | 41.06% | 12.62% | 1.80% | 0.24% | 1.70 | 2.81 | 2.91 |
+| standing | displaced | rigid | 67.17% | 47.51% | 9.08% | 1.21% | 0.50 | 2.39 | 2.90 |
+| standing | displaced | sampled | 42.58% | 13.87% | 2.00% | stopped at 53/128 | 1.62 | 2.79 | – |
 | travelling | regular | fixed | 70.32% | 43.24% | 7.62% | 1.00% | 0.70 | 2.51 | 2.93 |
 | travelling | regular | rigid | 71.08% | 54.66% | 10.75% | 1.43% | 0.38 | 2.35 | 2.91 |
-| travelling | regular | sampled | 70.58% | 46.17% | 8.35% | 8/128 | 0.61 | 2.47 | – |
-| travelling | displaced | fixed | 70.61% | 51.98% | 10.11% | 28/128 | 0.44 | 2.36 | – |
-| travelling | displaced | rigid | 69.52% | 64.04% | 14.31% | 26/128 | 0.12 | 2.16 | – |
-| travelling | displaced | sampled | 70.63% | 52.13% | 10.15% | 4/128 | 0.44 | 2.36 | – |
+| travelling | regular | sampled | 70.58% | 46.17% | 8.35% | 65/128 | 0.61 | 2.47 | – |
+| travelling | displaced | fixed | 70.61% | 51.98% | 10.11% | 1.35% | 0.44 | 2.36 | 2.91 |
+| travelling | displaced | rigid | 69.52% | 64.04% | 14.31% | 1.96% | 0.12 | 2.16 | 2.87 |
+| travelling | displaced | sampled | 70.63% | 52.13% | 10.15% | stopped at 52/128 | 0.44 | 2.36 | – |
 
 Every finished period keeps positive states, volume defects up to 9.9e−13 and
-solver residuals up to 1.0e−11. From 16³ to 32³ all twelve families converge
+solver residuals up to 1.2e−11. From 16³ to 32³ all twelve families converge
 faster than the required order of 1.8.
 
-The four regular fixed and rigid families pass on 16³–64³:
+The eight fixed and rigid families pass on 16³–64³:
 
-| Wave | Motion | 64³ error | Fitted order | Largest budget error |
-| --- | --- | ---: | ---: | ---: |
-| standing | fixed | 0.170% | 2.93 | 1.7e−12 |
-| standing | rigid | 0.754% | 2.77 | 2.6e−12 |
-| travelling | fixed | 0.998% | 2.72 | 5.3e−12 |
-| travelling | rigid | 1.433% | 2.63 | 1.6e−12 |
+| Wave | Sites | Motion | 64³ error | Fitted order | Largest budget error |
+| --- | --- | --- | ---: | ---: | ---: |
+| standing | regular | fixed | 0.170% | 2.93 | 1.7e−12 |
+| standing | regular | rigid | 0.754% | 2.77 | 2.6e−12 |
+| travelling | regular | fixed | 0.998% | 2.72 | 5.3e−12 |
+| travelling | regular | rigid | 1.433% | 2.63 | 1.6e−12 |
+| standing | displaced | fixed | 0.239% | 2.86 | 4.7e−14 |
+| standing | displaced | rigid | 1.212% | 2.65 | 3.7e−14 |
+| travelling | displaced | fixed | 1.349% | 2.63 | 7.3e−14 |
+| travelling | displaced | rigid | 1.958% | 2.52 | 4.5e−14 |
 
-The limits are 2%, 1.8 and 1e−10. The gate needs all twelve families.
+The limits are 2%, 1.8 and 1e−10. All eight also pass the
+[paired divergence rule](../paired-divergence/README.md#evolved-waves). They must pass in C4 too,
+and the gate needs all twelve families.
 
 **Two mesh failures of the second build, both fixed.** The displaced
 `sampled` waves stopped at 52 of 64 intervals, when a site first drifted across the lower box face. On
@@ -67,9 +74,9 @@ describes both changes. The displaced 32³ mesh now passes the whole period in
 `path`. In a test on regular 32³ cells a second solve reduced the defect from
 8.7e−13 to 2.7e−17.
 
-**Known risk.** The displaced rigid travelling wave is the worst family, with
-14.31% at 32³. The regular rigid travelling wave fell 7.5 times from 32³ to
-64³. The same factor would give 1.9% here, close to the limit of 2%.
+**Small margin.** The displaced rigid travelling wave is the worst family. It ends at
+1.958%, just inside the limit of 2%. On 23 December, 1.9% was expected from the regular
+wave.
 
 `summary.py DIRECTORY` tabulates the logs.
 
