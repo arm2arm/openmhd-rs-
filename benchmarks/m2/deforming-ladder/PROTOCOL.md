@@ -163,11 +163,11 @@ Also reported, without a limit: the largest difference between the magnetic
 errors of the two stages.
 
 **Amendment to C4, 25 December 2026, one hour later.** The program of `a8f3aed2`
-stopped in its first case on regular deforming cells, standing 8³, before the
-first step. Regular cells at rest keep all faces in every process, while the same
+stopped in both 8³ cases on regular deforming cells, before the end of the first
+interval. Regular cells at rest keep all faces in every process, while the same
 cells in motion keep only near faces, and the step between the two refused this
-pair. No result was affected: the program stopped with an error. By then eight
-8³ cases had finished, and one 64³ case had run for about two minutes. All jobs
+pair. No result was affected: the program stopped with an error. By then seven
+8³ cases had finished, and one 64³ case had run for 81 seconds. All jobs
 of C4 were stopped and their output is kept.
 
 C4 restarts from 8³ with revision `0d36366c`, which accepts this pair. A unit
