@@ -48,14 +48,18 @@ def picture(run, number):
 
 
 def wave(x, m):
-    """Relative m = 2 amplitude and phase in rings of 0.5 kpc out to 8 kpc, and the phase inside the strongest ring."""
+    """Relative m = 2 amplitude and phase in rings of 0.5 kpc out to 8 kpc, and the strength, radius and phase of the bar."""
     r, phi = np.hypot(x[:, 0], x[:, 1]), np.arctan2(x[:, 1], x[:, 0])
     ring = (r / 0.5).astype(int)
     keep = ring < 16
     total = np.bincount(ring[keep], m[keep], 16)
     two = np.bincount(ring[keep], (m * np.cos(2 * phi))[keep], 16) + 1j * np.bincount(ring[keep], (m * np.sin(2 * phi))[keep], 16)
     a = np.abs(two) / total
-    k = int(np.argmax(a))
+    # The bar reaches as far as the direction stays the same within 20 degrees. Farther out are spiral arms.
+    end = 2
+    while end < 16 and abs(np.angle(two[end] / two[:end].sum())) < np.radians(40):
+        end += 1
+    k = int(np.argmax(a[:end]))
     return a, a[k], 0.5 * (k + 0.5), 0.5 * np.angle(two[: k + 1].sum())
 
 

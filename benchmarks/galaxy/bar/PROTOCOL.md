@@ -95,3 +95,14 @@ frequencies by less than 5% within the time, so **the irregular class is a lower
 | The same: Jacobi energy, median error | 2 × 10⁻⁶ | 10⁻³ | pass |
 
 `orbits.py test` and `orbits.py round RUN SPEED` repeat them. The x4 orbit is tested in the plane, because this family tips out of it when pushed (Heisler, Merritt & Schwarzschild 1982, ApJ 258, 490).
+
+## Amendment 2, 25 December 2026: where the bar ends
+
+Made after the first 0.7 Gyr of the pilot and 0.5 Gyr of the two other runs without a hole. No run with a hole had started.
+
+The strongest ring inside 8 kpc can lie in a spiral arm. In the second start its angle then followed the arm and not the bar, and the pattern
+speed fell to zero. Now the bar reaches from the centre as far as the direction of the m = 2 wave stays within 20° of its direction farther in.
+Strength, radius and angle are taken inside that region. The limits (A₂ ≥ 0.2 for 0.2 Gyr) and the rule for an influence are unchanged.
+
+The time of the bar in the pilot moves from 0.13 to 0.31 Gyr. The other two starts give 0.19 and 0.31 Gyr. All three bars form earlier than the 1.0 Gyr
+predicted, and the first two of these times differ by more than half, which is the scatter that a hole has to exceed.
