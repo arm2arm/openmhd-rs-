@@ -7,6 +7,8 @@ The latest solver, `08a8b196`, completed the 48-workflow short matrix. All endpo
 
 The entries are volume-weighted normalized endpoint L1 discrepancies. The wave row gives the worst discrepancy across all 24 local-to-global comparisons.
 
+<!-- replay: python3 tables.py fields -->
+
 | Comparison | Density | Pressure | Velocity | Magnetic field | Limit for each |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Oblique waves, all | 1.226e-05 | 9.919e-05 | 0.0001077 | 3.224e-05 | 0.005 |
@@ -27,6 +29,8 @@ The fixed blast and the rigid-rest vortex both had nonzero deferred registers at
 
 The frozen gate requires the quarter-ceiling magnetic discrepancy to be at most the initial one, or both to be at most `1e-7`. All eight ladders exercised mixed faces. The requested ceilings could leave the CFL constraints binding at multiple levels, so they did not prescribe actual factors of two in the accepted macro clock.
 
+<!-- replay: python3 tables.py refinement -->
+
 | Wave | Initial B error | Quarter B error | Initial median interval | Quarter median interval | Refinement |
 | --- | ---: | ---: | ---: | ---: | --- |
 | standing-16-fixed | 2.319e-06 | 1.585e-06 | 0.007812 | 0.003906 | pass |
@@ -42,6 +46,8 @@ The frozen gate requires the quarter-ceiling magnetic discrepancy to be at most 
 
 Three repetitions per core count. The global control started with the same cap and CFL, and halved rejected global trials. The regular-blast local runs committed 2,104 mixed-face intervals. The timed fixed vortex used the single-bin Heun path after CFL retries.
 [Raw per-run timings and face counts](evidence/mac-timings-08a8b196.json)
+
+<!-- replay: python3 tables.py timings -->
 
 | Case | Rayon workers | Local wall s | Global wall s | Wall speedup | Solver speedup |
 | --- | ---: | ---: | ---: | ---: | ---: |
