@@ -238,6 +238,23 @@ fn restarts_and_threads_change_nothing() {
     assert!(run(1) == run(4));
 }
 
+#[test]
+fn processes_that_share_the_work_change_nothing() {
+    let run = |_| {
+        let mut system = busy();
+        for _ in 0..4 {
+            system.step(1.0).unwrap();
+        }
+        system.to_bytes()
+    };
+    let alone = run(0);
+    for size in [2, 3, 7] {
+        for bytes in mhd_parallel::peers::local::run(size, run) {
+            assert!(bytes == alone, "{size} processes");
+        }
+    }
+}
+
 /// Heats cold uniform gas on `n³` cells at a constant rate of one.
 ///
 /// Returns the exponent of the shock radius against time, and the largest distance

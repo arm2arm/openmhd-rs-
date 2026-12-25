@@ -794,7 +794,8 @@ impl Gas {
                 face.area / norm(face.offset)
             }
         };
-        let x = Graph::new(mesh, weight).solve(missing);
+        // Many short loops in a row. A worker thread starts them sooner.
+        let x = rayon::scope(|_| Graph::new(mesh, weight).solve(missing));
         (0..mesh.faces.len() as u32)
             .into_par_iter()
             .map(|index| {
