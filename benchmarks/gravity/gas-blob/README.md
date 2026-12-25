@@ -98,6 +98,8 @@ gas-kick regression passed. The two cases used the same Linux release
 executable built from `64dd1b01c77c4847e86b03dbb3e61e0b944b77e0` with
 Rust 1.85.1. [All gate values, limits and verdicts](evidence/20261211/verdict.json)
 
+<!-- replay: python3 tables.py gas -->
+
 | Diagnostic | Gravity | Control |
 |---|---:|---:|
 | Final core mass | 0.0402675801132 | 0.0378300754458 |

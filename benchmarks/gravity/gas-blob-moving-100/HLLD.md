@@ -36,6 +36,8 @@ The HLL fallback and upwind counts were both zero in both cases.
 [Comparator verdict](evidence/20261211-hlld/verdict.json) ·
 [Pressure-blend verdict](evidence/20261211/verdict.json)
 
+<!-- replay: python3 hlld_tables.py core -->
+
 | Endpoint measurement | Initial | Pressure blend, gravity | Pressure blend, gravity off | HLLD, gravity | HLLD, gravity off |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Mass-weighted core density (code units) | 0.532999 | 0.392929 | 0.285780 | 0.494137 | 0.324706 |
@@ -53,6 +55,8 @@ HLLD cases. Under gravity, unblended HLLD reduced the loss from
 30.40% to 18.15%. Box mass stayed conserved within 2.18 × 10⁻¹⁵.
 
 ![Core density, volume and mass trajectories for both flux methods](evidence/20261211-hlld/trajectory.png)
+
+<!-- replay: python3 hlld_tables.py cubes -->
 
 | Fixed cube half-width (cloud radii) | Pressure blend, gravity | Pressure blend, gravity off | HLLD, gravity | HLLD, gravity off |
 | ---: | ---: | ---: | ---: | ---: |
