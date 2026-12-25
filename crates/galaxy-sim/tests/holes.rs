@@ -7,7 +7,7 @@ use galaxy_sim::{
     vector::{Vec3, norm, scale, shift, sub},
     voronoi::Domain,
 };
-use std::f64::consts::PI;
+use std::{f64::consts::PI, fs, path::Path};
 
 const GAMMA: f64 = 5.0 / 3.0;
 /// So weak that it moves nothing.
@@ -242,6 +242,9 @@ fn restarts_and_threads_change_nothing() {
 ///
 /// Returns the exponent of the shock radius against time, and the largest distance
 /// from the exact radius `0.88 t^(3/5)` of Weaver et al. (1977) in the fitted interval.
+///
+/// With the variable `BUBBLE_FOLDER` the run keeps its radii and its state there and
+/// continues from them.
 fn bubble(n: usize) -> (f64, f64) {
     // The Eddington rate is nearly constant while the hole hardly grows. The gas
     // is cold, so the shock is strong and its radius grows as t^(3/5).
@@ -253,13 +256,45 @@ fn bubble(n: usize) -> (f64, f64) {
     system.holes.coupling = system.holes.eddington_time() / system.holes.yielded();
     // The first steps must be short, because cold gas allows long ones.
     system.settings.longest_step = 5e-4 * 32.0 / n as f64;
+    // Gravity moves nothing here, but a wide softening makes it a direct sum.
+    system.settings.softening = 1e-3;
+    system.settings.lanes = 96;
+    let folder = std::env::var_os("BUBBLE_FOLDER");
+    let file = |name: &str| {
+        let folder = folder.as_ref().map(Path::new);
+        folder.map(|folder| folder.join(format!("{name}-{n}")))
+    };
+    let (state, radii) = (file("state"), file("radii"));
+    if let Some(bytes) = state.as_ref().and_then(|path| fs::read(path).ok()) {
+        system = System::from_bytes(&bytes, None).unwrap();
+    }
+    let mut known = radii
+        .as_ref()
+        .and_then(|path| fs::read_to_string(path).ok())
+        .unwrap_or_default();
     let mut track = Vec::new();
     for k in 1..=14 {
         let end = 0.025 * f64::from(k);
+        if let Some(line) = known.lines().nth(k as usize - 1) {
+            let radius: f64 = line.parse().unwrap();
+            track.push((end, radius));
+            if radius > 0.45 {
+                break;
+            }
+            continue;
+        }
         while system.time < end {
             system.step(end).unwrap();
+            if let Some(path) = state.as_ref().filter(|_| system.steps.is_multiple_of(200)) {
+                system.save(path).unwrap();
+            }
         }
         let radius = front(&system, 60 * n / 32);
+        if let (Some(state), Some(radii)) = (&state, &radii) {
+            known += &format!("{radius:?}\n");
+            system.save(state).unwrap();
+            fs::write(radii, &known).unwrap();
+        }
         println!("t {end:.3} radius {radius:.4} steps {}", system.steps);
         track.push((end, radius));
         if radius > 0.45 {
