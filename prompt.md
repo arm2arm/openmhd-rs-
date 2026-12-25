@@ -3801,3 +3801,7 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **08:00:00 · Claude Code (user, in this session, approximate UTC)**
 
 > can u estimate since 3nov the cpu hour of computations? not llm thinking times?
+
+**08:07:00 · Claude Code (user, in this session, approximate UTC)**
+
+> good make it in knowledge graph separate plot: time line on cpu hours if possible
