@@ -102,3 +102,41 @@ The clipping searches neighbours in boxes. When cells drifted apart, one empty
 box made the builder double the box size. An empty box is now covered by the
 sites around it, with the same exact bound. The mesh path of a full period at
 32³ took 757 s before and 404 s after on one laptop, with equal output.
+
+### Nearest neighbours first
+
+A cell is cut out of the box by one plane per neighbour. The planes now come in the
+order of their distance, and the cutting ends at the first plane that is too far
+away to touch the cell. The bound of the distance includes the rounding, so
+no plane that could cut is left out. Faces that a plane does not touch are no longer
+rebuilt.
+
+The cells are the same. The states of a run are not equal in every bit, because the points of a face can come out in
+another order: at 32³ 95 bytes of a checkpoint differ, and all printed digits agree.
+
+| 32³ standing wave, deforming cells, one laptop | Time per interval |
+|---|---:|
+| Before | 63.5 s |
+| Nearest neighbours first | 48.4 s |
+| and untouched faces kept | 45.1 s |
+| and earlier projections (below) | 37.5 s |
+
+### Start from earlier projections (`reuse`)
+
+The profile `reuse` is `lattice` with another start of the projection. Eight stages follow
+each other closely in time, so their projections are similar. Each solve now starts from the best
+combination of the last four (Fischer 1998, CMAME 163, 193) instead of zero. The
+second of the two solves of a projection stops at the same absolute residual as the
+first, because it only corrects it.
+
+| Iterations over the same time | `lattice` | `reuse` |
+|---|---:|---:|
+| 16³, deforming | 5,134 | 2,987 |
+| 32³, fixed | 10,157 | 5,244 |
+| 32³, deforming | 10,147 | 5,848 |
+
+The errors of the wave agree in all printed digits. The answer still depends on the solve tolerance of 10⁻¹¹ in
+the last places, so `reuse` is a profile of its own and the running 64³ waves do not use it. Checkpoints
+keep the four projections, and a restart continues with the same bits.
+
+`moving3::tests` compares one and several processes and a restart, bit by bit.

@@ -1238,6 +1238,8 @@ pub struct PeriodicMhd3 {
     origin: AuxiliaryOrigin3,
     gauge_offset: Vec3,
     dual: Option<DualState3>,
+    /// Earlier projections if the next ones start from them.
+    earlier: Option<projection::Earlier>,
     /// Swept-volume catalogs of the last stationary step; see [`StationarySweeps`].
     stationary_sweeps: Option<StationarySweeps>,
 }
@@ -1786,6 +1788,7 @@ impl PeriodicMhd3 {
             origin,
             gauge_offset,
             dual: None,
+            earlier: None,
             stationary_sweeps: None,
         })
     }
@@ -1844,6 +1847,17 @@ impl PeriodicMhd3 {
             Some((&dual.entropy, dual.params)),
         )?;
         self.dual = Some(dual);
+        Ok(())
+    }
+
+    /// Start each projection from those of the last stages. Results agree with
+    /// the plain solve to the solver tolerance. Checkpoints keep the earlier
+    /// projections, so a restart continues with the same bits.
+    pub fn reuse_projections(&mut self) -> Result<()> {
+        if self.methods.correction != InductionCorrection3::MeshScaledResidualLattice {
+            return Err("only the lattice projection starts from earlier ones".into());
+        }
+        self.earlier.get_or_insert_default();
         Ok(())
     }
 
@@ -2507,6 +2521,16 @@ impl PeriodicMhd3 {
         sites: &[Generator3],
         velocity: BTreeMap<CellId, Vec3>,
     ) -> Result<Self> {
+        let mut rebuilt = self.assemble_for_velocity(sites, velocity)?;
+        rebuilt.earlier.clone_from(&self.earlier);
+        Ok(rebuilt)
+    }
+
+    fn assemble_for_velocity(
+        &self,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+    ) -> Result<Self> {
         if self.dual.is_some() {
             return Err("dual energy supports the smooth prescribed step only".into());
         }
@@ -2926,10 +2950,20 @@ impl PeriodicMhd3 {
             })?),
         };
         observe(StepPhase::HeunPhaseStart);
+        let mut earlier = self.earlier.clone();
+        let project = |screen: &ScreenedCurl, defect: &[Vec3], dt, earlier: &mut Option<_>| {
+            let Some(earlier) = earlier else {
+                return screen.correction(defect, dt);
+            };
+            let (parts, solve) = screen.correction_from(defect, dt, earlier)?;
+            let sum = projection::sum_of(&parts);
+            earlier.add(Arc::new(parts));
+            Ok((sum, solve))
+        };
         let predictor_increment = if FINITE_ENDPOINT {
             None
         } else {
-            Some(self.epoch.screen.correction(&old.defect, dt)?)
+            Some(project(&self.epoch.screen, &old.defect, dt, &mut earlier)?)
         };
         observe(StepPhase::PredictorProjection);
         let bg = self.field_on_epoch(end)?;
@@ -3008,7 +3042,7 @@ impl PeriodicMhd3 {
         };
         observe(StepPhase::HeunPhaseStart);
         let corrector_increment = if let Some((zp, _)) = predictor_increment {
-            let (mut zh, solve) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
+            let (mut zh, solve) = project(&end.screen, &predicted.defect, 0.5 * dt, &mut earlier)?;
             for (v, p) in zh.iter_mut().zip(zp) {
                 *v = axpy(*v, 0.5, p);
             }
@@ -3124,6 +3158,7 @@ impl PeriodicMhd3 {
         self.closure = closure;
         self.origin = origin;
         self.gauge_offset = offset;
+        self.earlier = earlier;
         Ok((
             StepReport3 {
                 predictor,
@@ -3194,7 +3229,7 @@ mod tests {
             if x < 0.5 { value } else { -value }
         };
         let flow = |x: Vec3| [x[1], x[2], x[0]].map(|v| 0.2 * sine(v));
-        let run = |sites: &[Generator3], methods, moving: bool, dual: bool| {
+        let run = |sites: &[Generator3], methods, moving: bool, dual: bool, reuse: bool| {
             let speed = |g: &Generator3| if moving { flow(g.position) } else { [0.; 3] };
             let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
                 domain,
@@ -3209,6 +3244,9 @@ mod tests {
                 sim = sim
                     .with_dual_energy(crate::dual_energy::DualEnergy::V1)
                     .unwrap();
+            }
+            if reuse {
+                sim.reuse_projections().unwrap();
             }
             let step = if sites.len() > 343 {
                 1. / 1024.
@@ -3289,19 +3327,20 @@ mod tests {
         for (i, site) in regular.iter_mut().enumerate() {
             site.position = [i / 64, i / 8 % 8, i % 8].map(|k| (k as f64 + 0.5) / 8.);
         }
-        for (sites, methods, moving, dual) in [
-            (&few, methods(averages, upwind), true, false),
-            (&few, methods(averages, upwind), false, true),
-            (&few, methods(limited, point), false, false),
-            (&many, ladder, true, false),
-            (&many, ladder, false, false),
-            (&many, wide, true, false),
-            (&many, wide, false, true),
-            (&regular, ladder, true, false),
-            (&regular, wide, true, false),
+        for (sites, methods, moving, dual, reuse) in [
+            (&few, methods(averages, upwind), true, false, false),
+            (&few, methods(averages, upwind), false, true, false),
+            (&few, methods(limited, point), false, false, false),
+            (&many, ladder, true, false, false),
+            (&many, ladder, false, false, false),
+            (&many, ladder, true, false, true),
+            (&many, wide, true, false, false),
+            (&many, wide, false, true, false),
+            (&regular, ladder, true, false, false),
+            (&regular, wide, true, false, false),
         ] {
-            let alone = run(sites, methods, moving, dual);
-            let again = |_| run(sites, methods, moving, dual);
+            let alone = run(sites, methods, moving, dual, reuse);
+            let again = |_| run(sites, methods, moving, dual, reuse);
             let whole = parallel::peers::local::run(3, again);
             let divided = [2, 3].map(|size| parallel::peers::local::run_divided(size, again));
             for found in whole.iter().chain(divided.iter().flatten()) {
@@ -3312,6 +3351,68 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn earlier_projections_save_iterations_and_survive_a_restart() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = cubic_jitter_sites();
+        let wave = ObliqueWave3::Standing;
+        let methods = |correction| CoupledMethods3 {
+            magnetic: MagneticReconstruction3::PeriodicMetricCompact,
+            face: FaceReconstruction3::CompactCellAverages,
+            correction,
+            ..CoupledMethods3::default()
+        };
+        let start = |correction| {
+            PeriodicMhd3::from_conserved_integrals_with_methods(
+                domain,
+                &sites,
+                sites.iter().map(|g| (g.id, [0.; 3])).collect(),
+                wave.model().unwrap(),
+                methods(correction),
+                |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+            )
+            .unwrap()
+        };
+        let advance = |sim: &mut PeriodicMhd3| -> Vec<usize> {
+            let solves = |_| {
+                let report = sim.step(1. / 256.).unwrap();
+                report.predictor.solve.iterations + report.corrector.solve.iterations
+            };
+            (0..3).map(solves).collect()
+        };
+        assert!(
+            start(InductionCorrection3::MeshScaledResidual)
+                .reuse_projections()
+                .is_err()
+        );
+        let lattice = InductionCorrection3::MeshScaledResidualLattice;
+        let (mut plain, mut reused) = (start(lattice), start(lattice));
+        reused.reuse_projections().unwrap();
+        let (all, fewer) = (advance(&mut plain), advance(&mut reused));
+        assert!(4 * fewer[2] < 3 * all[2], "{all:?} {fewer:?}");
+        for (a, b) in plain.state.iter().zip(&reused.state) {
+            for (x, y) in a.conserved.iter().zip(&b.conserved) {
+                assert!((x - y).abs() < 1e-11, "{x} {y}");
+            }
+            for (x, y) in a.potential.iter().zip(&b.potential) {
+                assert!((x - y).abs() < 1e-9, "{x} {y}");
+            }
+        }
+        let bytes = reused.checkpoint_bytes(b"case").unwrap();
+        let (mut restored, metadata) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
+        assert_eq!(metadata, b"case");
+        assert!(restored.checkpoint_bytes(b"case").unwrap() == bytes);
+        assert_eq!(advance(&mut reused), advance(&mut restored));
+        let last = |sim: &PeriodicMhd3| sim.checkpoint_bytes(b"").unwrap();
+        assert!(last(&reused) == last(&restored));
+        assert!(PeriodicMhd3::inspect_checkpoint(&bytes).is_ok());
+        assert!(PeriodicMhd3::from_checkpoint(&bytes[..bytes.len() - 8]).is_err());
     }
 
     /// Corners of more than four cells need the one-sided rates, which read

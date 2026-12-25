@@ -485,6 +485,7 @@ fn refresh_incident(
         origin: parent.origin,
         gauge_offset: parent.params.gauge,
         dual: None,
+        earlier: None,
         stationary_sweeps: None,
     })
 }

@@ -67,6 +67,8 @@ struct Case {
     /// Size of ∇χ added to the initial potential. Zero outside the gauge check.
     gradient: f64,
     methods: CoupledMethods3,
+    /// Start each projection from earlier ones.
+    reuse: bool,
     /// Macro intervals per wave period. Each one has its own certified plan.
     macros: usize,
     /// At most 8: values 3 through 7 use the coarse clock and 8 the registered one.
@@ -87,7 +89,7 @@ impl Case {
 
 fn usage() -> Box<dyn std::error::Error + Send + Sync> {
     "expected standing|travelling|strong|strong-standing N regular|jitter \
-     fixed|rigid|deforming|sampled|flow|flow-certified limited|averages|lattice \
+     fixed|rigid|deforming|sampled|flow|flow-certified limited|averages|lattice|reuse \
      MACROS LEVEL STOP THREADS CHECKPOINT [PARENT]"
         .into()
 }
@@ -135,16 +137,17 @@ fn parse(args: &[String]) -> Result<Case> {
             [0.; 3]
         },
         gradient: 0.,
+        reuse: profile == "reuse",
         methods: CoupledMethods3 {
             magnetic: MagneticReconstruction3::PeriodicMetricCompact,
             face: match profile.as_str() {
                 "limited" => FaceReconstruction3::LimitedLinearResolvedLimiters,
-                "averages" | "lattice" => FaceReconstruction3::CompactCellAverages,
+                "averages" | "lattice" | "reuse" => FaceReconstruction3::CompactCellAverages,
                 _ => return Err(usage()),
             },
             correction: match profile.as_str() {
                 "averages" => InductionCorrection3::MeshScaledResidualOnePass,
-                "lattice" => InductionCorrection3::MeshScaledResidualLattice,
+                "lattice" | "reuse" => InductionCorrection3::MeshScaledResidualLattice,
                 _ => InductionCorrection3::Screened,
             },
             ..CoupledMethods3::default()
@@ -492,6 +495,9 @@ fn execute(
     } else {
         (start(case)?, 0)
     };
+    if case.reuse {
+        sim.reuse_projections()?;
+    }
     println!("START {first} {:.3}", clock.elapsed().as_secs_f64());
     if first == 0 {
         observe(&sim, case, 0)?;
