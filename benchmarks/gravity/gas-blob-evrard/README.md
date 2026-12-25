@@ -22,6 +22,8 @@ The `t=3` case was gated out. Its 2,700 s projected limit requires a completed `
 
 The measured throughput at the timeout, including time spent in the unfinished third window, linearly projects about 19,792 s to t=3. This estimate uses the last accepted macro time and serves as a runtime diagnostic. The [bounded first-event replay](EVENT_PROFILE.md) distinguishes tessellation from operator construction and the physical update.
 
+<!-- replay: python3 tables.py threads -->
+
 | Executing threads | Wall time through t=0.05 | Median smooth macro | Latest archived time | Executable wall time |
 | ---: | ---: | ---: | ---: | ---: |
 | [1](evidence/20261211/pilot-serial/timing.json) | 436.006 s | 70.516 s | 0.050 | 900.061 s |
