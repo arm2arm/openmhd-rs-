@@ -3917,3 +3917,11 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **14:07:00 · Claude Code (user, in this session, approximate UTC)**
 
 > show movies for bar and bh without  bh also type of orbits
+
+**14:47:00 · Claude Code (user, in this session, approximate UTC)**
+
+> we want to have movie:  uppwr row no bh, lower row with bh, then orbital type plots
+
+**15:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> why in nnew020 is not loaded and used all cores?
