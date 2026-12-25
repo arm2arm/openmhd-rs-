@@ -3777,3 +3777,11 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **03:23:00 · Claude Code (user, in this session, approximate UTC)**
 
 > show the bar galaxies without black hole so far
+
+**07:35:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show again M3 bloker?
+
+**07:37:00 · Claude Code (user, in this session, approximate UTC)**
+
+> 256 you can fit to hmemt nodes
