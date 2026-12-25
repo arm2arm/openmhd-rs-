@@ -3797,3 +3797,7 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **07:43:00 · Claude Code (user, in this session, approximate UTC)**
 
 > show progress of the galaxy merger with plots
+
+**08:00:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u estimate since 3nov the cpu hour of computations? not llm thinking times?
