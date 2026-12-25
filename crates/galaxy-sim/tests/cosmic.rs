@@ -255,3 +255,32 @@ fn zeldovich_wave_collapses() {
     assert!(warm.abs() <= 0.1);
     assert!((open / now.kinetic).abs() <= 0.02 && drift <= 1e-6);
 }
+
+#[test]
+fn processes_that_share_the_box_change_nothing() {
+    let run = |_| {
+        let wave = |q: f64| 0.02 * (TAU * q).sin();
+        let mut universe = waves(8, 0.1, 0.05, wave, wave, |_| 1.0);
+        for _ in 0..3 {
+            universe.step(1.0).unwrap();
+        }
+        universe.weigh().unwrap();
+        let energy = universe.energy();
+        let pull = universe.pull().to_vec();
+        (
+            pull,
+            universe.gas.sites,
+            universe.gas.cells,
+            universe.dark,
+            energy,
+        )
+    };
+    let alone = run(0);
+    for size in [2, 3, 5] {
+        for found in mhd_parallel::peers::local::run(size, run) {
+            let other = found.0.iter().zip(&alone.0).filter(|(a, b)| a != b);
+            assert_eq!(other.count(), 0, "forces with {size} processes");
+            assert!(found == alone, "{size} processes: {:?}", found.4);
+        }
+    }
+}

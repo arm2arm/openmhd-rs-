@@ -16,7 +16,11 @@ use cosmology::{
     ComovingParticle, DistributedTreePm, EntityId, FlatLambdaCdm, Multipole, ParticleId,
     ParticleMesh,
 };
-use mhd_parallel::layout::LocalLayout;
+use mhd_parallel::{
+    layout::LocalLayout,
+    peers::{PeerLayout, current, noted, range, share},
+    reduction::Reductions,
+};
 use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
@@ -25,8 +29,6 @@ pub const GAMMA: f64 = 5.0 / 3.0;
 
 /// See [`Gas::faint`].
 pub const FAINT: f64 = 0.1;
-
-type Field<'a> = DistributedTreePm<'a, LocalLayout>;
 
 /// Growth of the scale factor after which `step` finds the potential energy.
 pub const WEIGHED: f64 = 1.05;
@@ -121,6 +123,16 @@ pub struct Universe {
     potential: f64,
     /// Scale factor for which `potential` was found.
     weighed: f64,
+    /// For each row of `pull`, the rank that found it and the work it took.
+    loads: Vec<(usize, f64)>,
+}
+
+/// What gravity finds for all matter, in the order of [`Universe::pull`].
+struct Found {
+    pull: Vec<Vec3>,
+    loads: Vec<(usize, f64)>,
+    /// Potential energy of the comoving box without the factor a.
+    potential: Option<f64>,
 }
 
 impl Universe {
@@ -155,71 +167,128 @@ impl Universe {
             pull: Vec::new(),
             potential: 0.0,
             weighed: a,
+            loads: Vec::new(),
         };
         universe.attract(true)?;
         universe.released = 0.0;
         Ok(universe)
     }
 
-    /// Solves for the gravity of all matter at the present positions.
-    fn field<T>(
-        &self,
-        read: impl FnOnce(&Field<'_>, &[ComovingParticle]) -> Result<T, String>,
-    ) -> Result<T, CosmicError> {
-        let failed = |error: &dyn std::fmt::Display| CosmicError::Gravity(error.to_string());
-        let gas = &self.gas;
-        let cells = (0..gas.len()).map(|i| (gas.cells[i].mass, gas.domain.wrap(gas.center(i))));
-        let dark = self.dark.iter().map(|p| (p.mass, p.position));
-        let particles = cells
-            .chain(dark)
-            .enumerate()
-            .map(|(i, (mass, position))| {
-                let id = ParticleId::new(EntityId::new(0, i as u64));
-                ComovingParticle::from_canonical_momentum(id, mass, position, [0.0; 3])
+    /// Finds g at the present positions, and with `weigh` the potential energy.
+    fn gravity(&self, weigh: bool) -> Result<Found, CosmicError> {
+        let found = if let Some(peers) = current().filter(|peers| peers.size() > 1) {
+            self.solve(&PeerLayout::new(peers.clone()), weigh, |own| {
+                share(&*peers, own.into_flattened())
             })
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(|error| failed(&error))?;
+        } else {
+            let threads = NonZeroUsize::new(rayon::current_num_threads());
+            let layout = LocalLayout(threads.unwrap_or(NonZeroUsize::MIN));
+            self.solve(&layout, weigh, |own| Ok(vec![own.into_flattened()]))
+        };
+        found.map_err(CosmicError::Gravity)
+    }
+
+    /// `all` collects what every rank found, in the order of the ranks.
+    fn solve<L: Reductions>(
+        &self,
+        layout: &L,
+        weigh: bool,
+        all: impl FnOnce(Vec<[f64; 6]>) -> Result<Vec<Vec<f64>>, String>,
+    ) -> Result<Found, String> {
+        let failed = |error: cosmology::Error| error.to_string();
+        let gas = &self.gas;
+        let count = gas.len() + self.dark.len();
+        let mass = |i: usize| match i.checked_sub(gas.len()) {
+            None => gas.cells[i].mass,
+            Some(k) => self.dark[k].mass,
+        };
+        let matter = |which: &[usize]| -> Result<Vec<ComovingParticle>, String> {
+            which
+                .par_iter()
+                .map(|&i| {
+                    let position = match i.checked_sub(gas.len()) {
+                        None => gas.domain.wrap(gas.center(i)),
+                        Some(k) => self.dark[k].position,
+                    };
+                    let id = ParticleId::new(EntityId::new(0, i as u64));
+                    ComovingParticle::from_canonical_momentum(id, mass(i), position, [0.0; 3])
+                })
+                .collect::<Result<_, _>>()
+                .map_err(failed)
+        };
         let s = &self.accuracy;
-        let width = gas.domain.width[0];
-        let mesh = ParticleMesh::gaussian_split_tsc(s.mesh, width, s.softening)
+        let mesh = || ParticleMesh::gaussian_split_tsc(s.mesh, gas.domain.width[0], s.softening);
+        let split = mesh()
             .and_then(|mesh| mesh.with_short_cutoff(6.0))
             .and_then(|mesh| mesh.with_octree(s.opening, Multipole::Quadrupole))
-            .map_err(|error| failed(&error))?;
-        let threads = NonZeroUsize::new(rayon::current_num_threads()).unwrap_or(NonZeroUsize::MIN);
-        let layout = LocalLayout(threads);
-        let copy = particles.clone();
-        let field = DistributedTreePm::new(&layout, self.background, mesh, self.a, particles)
-            .map_err(|error| failed(&error))?;
-        read(&field, &copy).map_err(CosmicError::Gravity)
+            .map_err(failed)?;
+        let (a, rank) = (self.a, layout.rank());
+        let field = if self.loads.len() == count {
+            // Each rank starts with what it had the last time.
+            let mine: Vec<_> = (0..count).filter(|&i| self.loads[i].0 == rank).collect();
+            let work: Vec<_> = mine.iter().map(|&i| self.loads[i].1).collect();
+            let own = matter(&mine)?;
+            noted("gravity", || {
+                DistributedTreePm::with_work(layout, self.background, split, a, own, &work)
+            })
+        } else {
+            let own = matter(&range(rank, layout.ranks().get(), count).collect::<Vec<_>>())?;
+            noted("gravity", || {
+                DistributedTreePm::new(layout, self.background, split, a, own)
+            })
+        }?;
+        let near = if weigh {
+            noted("gravity energy", || field.short_potential())?
+        } else {
+            vec![0.0; field.particles().len()]
+        };
+        let rows = field.particles().zip(field.forces()?);
+        let rows = rows.zip(near.into_iter().zip(field.works()));
+        let rows = rows.map(|((particle, force), (near, works))| {
+            let id = particle.id().entity().counter() as f64;
+            [id, force[0], force[1], force[2], near, works[0]]
+        });
+        let rows = rows.collect();
+        let found = noted("gravity messages", || all(rows))?;
+        let mut pull = vec![[0.0; 3]; count];
+        let mut short = 0.0;
+        let mut loads = vec![(0, 0.0); count];
+        for (rank, words) in found.iter().enumerate() {
+            for row in words.as_chunks::<6>().0 {
+                let i = row[0] as usize;
+                pull[i] = [row[1], row[2], row[3]];
+                short += mass(i) * row[4];
+                loads[i] = (rank, row[5]);
+            }
+        }
+        if found.iter().map(Vec::len).sum::<usize>() != 6 * count {
+            return Err("the ranks lost particles".into());
+        }
+        // The short part has no energy without its mesh part.
+        let potential = weigh.then(|| {
+            let constant = self.background.gravitational_constant();
+            let all = matter(&(0..count).collect::<Vec<_>>())?;
+            let long = noted("gravity energy", || {
+                mesh().and_then(|mesh| mesh.mesh_energy(&all, constant))
+            });
+            Ok::<_, String>(long.map_err(failed)?.pairs() + 0.5 * short)
+        });
+        let potential = potential.transpose()?;
+        Ok(Found {
+            pull,
+            loads,
+            potential,
+        })
     }
 
     /// Finds g at the present positions, and with `weigh` the potential energy.
     fn attract(&mut self, weigh: bool) -> Result<(), CosmicError> {
-        let (pull, potential) = self.field(|field, all| {
-            let mut pull = vec![[0.0; 3]; all.len()];
-            for (particle, force) in field.particles().zip(field.forces()?) {
-                pull[particle.id().entity().counter() as usize] = force;
-            }
-            let potential = weigh.then(|| self.potential_of(field, all)).transpose()?;
-            Ok((pull, potential))
-        })?;
-        self.pull = pull;
-        if let Some(potential) = potential {
+        let found = self.gravity(weigh)?;
+        (self.pull, self.loads) = (found.pull, found.loads);
+        if let Some(potential) = found.potential {
             self.account(potential);
         }
         Ok(())
-    }
-
-    /// Potential energy of the comoving box, without the factor a.
-    fn potential_of(&self, field: &Field<'_>, all: &[ComovingParticle]) -> Result<f64, String> {
-        let s = &self.accuracy;
-        // The short part has no energy without its mesh part.
-        let long = ParticleMesh::gaussian_split_tsc(s.mesh, self.gas.domain.width[0], s.softening)
-            .and_then(|mesh| mesh.mesh_energy(all, self.background.gravitational_constant()))
-            .map_err(|error| error.to_string())?
-            .pairs();
-        let short = field.particles().zip(field.short_potential()?);
-        Ok(long + 0.5 * short.map(|(p, near)| p.mass() * near).sum::<f64>())
     }
 
     /// Takes over the potential energy at the present scale factor.
@@ -231,8 +300,9 @@ impl Universe {
     /// Updates the potential energy and [`Universe::released`]. This costs more
     /// than a step of gravity, so `step` does it only now and then.
     pub fn weigh(&mut self) -> Result<(), CosmicError> {
-        if self.weighed < self.a {
-            let potential = self.field(|field, all| self.potential_of(field, all))?;
+        if self.weighed < self.a
+            && let Some(potential) = self.gravity(true)?.potential
+        {
             self.account(potential);
         }
         Ok(())
@@ -316,7 +386,7 @@ impl Universe {
             .map_err(|error| CosmicError::Gravity(error.to_string()))?;
         self.gas.cool = self.accuracy.cool * self.a * self.a;
         self.kick(first);
-        self.flow(drift, (first + last) / drift)?;
+        noted("gas", || self.flow(drift, (first + last) / drift))?;
         let domain = self.gas.domain;
         self.dark
             .par_iter_mut()

@@ -102,6 +102,8 @@ pub fn current() -> Option<Arc<dyn Peers>> {
     CURRENT.with(|slot| slot.borrow().clone())
 }
 
+mod layout;
+pub use layout::PeerLayout;
 mod rows;
 pub use rows::{
     Words, agree, map_rows, own_range, range, share_rows, try_map_shared, try_own_shared,

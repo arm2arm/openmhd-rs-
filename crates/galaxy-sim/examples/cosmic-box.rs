@@ -16,6 +16,7 @@ use galaxy_sim::{
     vector::{Vec3, add, scale, shift, sub},
     voronoi::Domain,
 };
+use mhd_parallel::peers;
 use std::{
     error::Error,
     fs::{self, File, OpenOptions},
@@ -156,8 +157,13 @@ const MATTER_DENSITY: f64 = 3.0 * MATTER * 100.0 * 100.0 / (8.0 * std::f64::cons
 
 /// a, steps, repeated, released, cells and particles; then for each cell its
 /// site, contents, centre and volume; then mass, place and velocity of the dark matter.
+///
+/// Processes that share the run hold the same state, and the first one writes it.
 fn save(universe: &mut Universe, path: &Path) -> Result<()> {
     universe.weigh()?;
+    if !writes() {
+        return Ok(());
+    }
     let part = path.with_extension("part");
     let mut file = BufWriter::with_capacity(1 << 22, File::create(&part)?);
     let mut put = |values: &[f64]| -> std::io::Result<()> {
@@ -231,9 +237,16 @@ fn load(path: &Path) -> Result<([f64; 4], Gas, Vec<Dark>)> {
     Ok((head, gas, dark))
 }
 
+fn writes() -> bool {
+    peers::current().is_none_or(|peers| peers.rank() == 0)
+}
+
 fn main() -> Result<()> {
-    let args: Vec<_> = std::env::args().skip(1).collect();
-    let [kind, input, group, end, hours, folder] = &args[..] else {
+    run(&std::env::args().skip(1).collect::<Vec<_>>())
+}
+
+pub fn run(args: &[String]) -> Result<()> {
+    let [kind, input, group, end, hours, folder] = args else {
         return Err("expected {gas|dark} START.csv GROUP END HOURS FOLDER".into());
     };
     let (group, end, hours): (usize, f64, f64) = (group.parse()?, end.parse()?, hours.parse()?);
@@ -265,10 +278,12 @@ fn main() -> Result<()> {
     universe.steps = head[1] as u64;
     universe.repeated = head[2] as u64;
     universe.released = head[3];
-    let mut history = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(folder.join("history.tsv"))?;
+    let history = folder.join("history.tsv");
+    let mut history: Box<dyn Write> = if writes() {
+        Box::new(OpenOptions::new().create(true).append(true).open(history)?)
+    } else {
+        Box::new(std::io::sink())
+    };
     let mut write = |u: &mut Universe| -> Result<()> {
         u.weigh()?;
         let (e, (sum, size)) = (u.energy(), u.momentum());
@@ -299,18 +314,23 @@ fn main() -> Result<()> {
     }
     let mut row = universe.a * WEIGHED;
     let mut saved = Instant::now();
+    let (mut spent, before) = (0.0, universe.steps);
     for epoch in EPOCHS.map(|z| 1.0 / (1.0 + z)) {
         let epoch = epoch.min(end);
         while universe.a < epoch {
+            let begun = Instant::now();
             universe.step(epoch)?;
+            spent += begun.elapsed().as_secs_f64();
             if universe.a >= row || universe.a >= epoch {
                 write(&mut universe)?;
                 row = universe.a * WEIGHED;
             }
-            if saved.elapsed().as_secs() > 900 || clock.elapsed().as_secs_f64() > 3600.0 * hours {
+            // The clocks of the processes differ.
+            let stop = !peers::agree(clock.elapsed().as_secs_f64() <= 3600.0 * hours);
+            if stop || !peers::agree(saved.elapsed().as_secs() <= 900) {
                 save(&mut universe, &restart)?;
                 saved = Instant::now();
-                if clock.elapsed().as_secs_f64() > 3600.0 * hours {
+                if stop {
                     println!(
                         "STOPPED at a = {:.4} after {} steps",
                         universe.a, universe.steps
@@ -324,6 +344,12 @@ fn main() -> Result<()> {
             }
         }
     }
-    println!("COMPLETE a = {:.4} in {} steps", universe.a, universe.steps);
+    let each = spent / (universe.steps - before).max(1) as f64;
+    println!(
+        "COMPLETE a = {:.4} in {} steps, {each:.2} s for each of the last {}",
+        universe.a,
+        universe.steps,
+        universe.steps - before
+    );
     Ok(())
 }

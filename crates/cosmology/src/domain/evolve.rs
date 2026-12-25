@@ -185,6 +185,30 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         Self::with_balance(layout, background, mesh, scale_factor, particles, balance)
     }
 
+    /// As `new`, with the work of each particle from an earlier [`Self::works`],
+    /// level 0. The first walk is then balanced already and not repeated.
+    /// Forces do not depend on it.
+    pub fn with_work(
+        layout: &'a L,
+        background: FlatLambdaCdm,
+        mesh: ParticleMesh,
+        scale_factor: f64,
+        particles: Vec<ComovingParticle>,
+        work: &[f64],
+    ) -> Result<Self> {
+        let balance = TreePmBalance::default();
+        let work = Some(work);
+        Self::start(
+            layout,
+            background,
+            mesh,
+            scale_factor,
+            particles,
+            balance,
+            work,
+        )
+    }
+
     /// As `new`, with an explicit choice for the rank boundaries.
     pub fn with_balance(
         layout: &'a L,
@@ -193,6 +217,26 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         scale_factor: f64,
         particles: Vec<ComovingParticle>,
         balance: TreePmBalance,
+    ) -> Result<Self> {
+        Self::start(
+            layout,
+            background,
+            mesh,
+            scale_factor,
+            particles,
+            balance,
+            None,
+        )
+    }
+
+    fn start(
+        layout: &'a L,
+        background: FlatLambdaCdm,
+        mesh: ParticleMesh,
+        scale_factor: f64,
+        particles: Vec<ComovingParticle>,
+        balance: TreePmBalance,
+        work: Option<&[f64]>,
     ) -> Result<Self> {
         let opening = mesh.opening.ok_or("distributed TreePM needs an octree")?;
         let kernel = mesh.short_kernel().ok_or("missing Gaussian split")?;
@@ -205,6 +249,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         key.boolean(opening.order == crate::Multipole::Quadrupole);
         key.float(scale_factor);
         key.boolean(balance == TreePmBalance::Measured);
+        key.boolean(work.is_some());
         layout.agree(&key.finish())?;
         background.hubble(scale_factor).map_err(text)?;
         let expected = positive(
@@ -213,13 +258,26 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         )
         .map_err(text)?;
         let count = census(layout, &particles, expected)?;
-        let bodies = particles
+        let known = match work {
+            Some(work) if work.len() != particles.len() => {
+                Err("one value of work for each particle".into())
+            }
+            Some(work) if work.iter().any(|w| !(0.0..1e18).contains(w)) => {
+                Err("invalid work of a particle".into())
+            }
+            _ => Ok(()),
+        };
+        joined(layout, known)?;
+        let mut bodies: Vec<Body> = particles
             .into_iter()
             .map(|mut p| {
                 p.position = p.position.map(|x| wrap(x, length));
                 Body::new(p, length)
             })
             .collect();
+        for (body, work) in bodies.iter_mut().zip(work.unwrap_or_default()) {
+            body.cost[0] = compact(*work);
+        }
         let mut state = Self {
             layout,
             background,
@@ -240,11 +298,12 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             work: [0; 2],
             failed: false,
         };
-        // Start from equal particle counts, then balance the measured work.
+        // Without known work start from equal particle counts, then balance the
+        // measured work.
         state.place()?;
         state.complete_short()?;
         // Forces do not depend on the boundaries, and one rank has none.
-        if layout.ranks().get() > 1 {
+        if layout.ranks().get() > 1 && work.is_none() {
             state.work[0] = 0;
             state.place()?;
             state.complete_short()?;
