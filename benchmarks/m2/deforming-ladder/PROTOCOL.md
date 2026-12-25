@@ -131,3 +131,33 @@ Fixed and rigid meshes do not move in the frame of the evolution, so they start
 without it. Two displaced or deforming cases share a node with 24 threads each.
 A case resumes from its last macro interval at a time limit. A case that reports
 an error stops and is not retried. The C02 criteria are unchanged.
+
+**C4, the matrix with the shared solver, registered 25 December 2026 before any
+of its runs.** Two of the 64³ jobs of C3 need three to four more days, for the
+four deforming families. Since C3 was registered, several processes can
+[divide one wave](../../m3/near-faces/README.md). One deforming 64³ interval
+takes 518 s on two nodes this way, against about 4400 s now. C2 and C3 require
+one executable, so their runs continue unchanged and are not mixed with this one.
+
+C4 runs all twelve families at 8³, 16³, 32³ and 64³ from the start with one
+executable, `moving-wave-mpi` of revision `a8f3aed2`. Sites, motions, waves,
+curl, face averages, 2N macro intervals, b = 3 and the solver tolerance are
+those of C2. Two things differ. The linear solver uses the profile `lattice`, and
+two nodes with two processes of 23 threads each share one wave. After one 64³
+interval both solvers gave the same errors in all printed digits.
+
+The C02 criteria are unchanged: order at least 1.8 on the finest three grids,
+magnetic error at most 2% at 64³, budgets within 1e−10 and positive states. All
+twelve families must pass. The divergence criteria are those of
+[divergence-consistency](../divergence-consistency/PROTOCOL.md). C4 is a second
+measurement of the same matrix, not a second chance:
+
+* Results of both stages are reported for every family.
+* A family fails if it fails a criterion in either stage.
+* If C4 is complete first, its verdict is reported as preliminary for the
+  families that C3 has not finished.
+* A case resumes from its last interval at a time limit. A case that reports an
+  error stops and is not retried.
+
+Also reported, without a limit: the largest difference between the magnetic
+errors of the two stages.
