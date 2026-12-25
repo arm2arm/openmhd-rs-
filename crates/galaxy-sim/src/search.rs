@@ -92,11 +92,6 @@ impl Search {
         }
     }
 
-    /// The indices of the points in an order that keeps near ones together.
-    pub fn into_order(self) -> Vec<u32> {
-        self.order
-    }
-
     /// Bounds of a node. The root is node 0.
     pub fn bounds(&self, node: u32) -> (Vec3, Vec3) {
         let node = &self.nodes[node as usize];
