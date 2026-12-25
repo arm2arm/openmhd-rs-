@@ -313,6 +313,11 @@ impl<'a> Walk<'a> {
             k += 1;
         }
         bins.extend(&tree.bin[own.clone()]);
+        // In a large leaf the nearest image of a source depends on the particle.
+        let images = law.kernel.cutoff + 2. * t.radius >= 0.49 * length;
+        // Sources beyond the reach of every particle of the leaf are left out.
+        let reach = law.kernel.cutoff + t.radius + 128. * f64::EPSILON * length;
+        let reach = if images { f64::INFINITY } else { reach * reach };
         for run in others {
             let Some(source) = &self.f.trees[run.tree] else {
                 unreachable!("only imported cells are opened")
@@ -320,13 +325,14 @@ impl<'a> Walk<'a> {
             let count = f64::from(u8::from(run.left));
             for q in run.members.clone() {
                 let place = nearest(t.center, source.position[q], length);
-                sources.set(k, place, law.gravity * source.mass[q], count);
-                k += 1;
+                if dot(place, place) < reach {
+                    sources.set(k, place, law.gravity * source.mass[q], count);
+                    bins.push(source.bin[q]);
+                    k += 1;
+                }
             }
-            bins.extend(&source.bin[run.members.clone()]);
         }
-        // In a large leaf the nearest image of a source depends on the particle.
-        let images = law.kernel.cutoff + 2. * t.radius >= 0.49 * length;
+        sources.truncate(k);
         let shift = self.shift;
         let mut pairs = [0.; CLOCKS];
         for (i, p) in own.enumerate() {
@@ -355,7 +361,7 @@ impl<'a> Walk<'a> {
             self.counts.exact += pairs as u64;
             *covered += pairs as u64;
         }
-        self.cost += (t.members.len() * count.next_multiple_of(LANES)) as u64;
+        self.cost += (t.members.len() * k.next_multiple_of(LANES)) as u64;
     }
 
     /// As one sum for all sources, with a factor for the clock of each pair.

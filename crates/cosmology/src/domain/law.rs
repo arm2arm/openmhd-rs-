@@ -126,6 +126,18 @@ impl Sources {
         }
     }
 
+    /// Keep the rows of the first `count` places. The others must be empty.
+    pub fn truncate(&mut self, count: usize) {
+        let rows = count.div_ceil(LANES);
+        for lines in self
+            .place
+            .iter_mut()
+            .chain([&mut self.mass, &mut self.count])
+        {
+            lines.truncate(rows);
+        }
+    }
+
     pub fn set(&mut self, k: usize, place: Vec3, mass: f64, count: f64) {
         let (row, lane) = (k / LANES, k % LANES);
         for (line, x) in self.place.iter_mut().zip(place) {
