@@ -33,8 +33,7 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
   Area & Result \\
   \midrule
   Magnetized gas, 2.5D & 214 cases and 58 checks passed on fixed or rigidly moving meshes \\
-  Magnetized gas, 3D & Alfv\'en waves accurate to 0.17--1.43\% at $64^3$ on regular, fixed or rigidly moving cells.
-    A smooth field on a deforming mesh converges at order 2.57 \\
+  Magnetized gas, 3D & Alfv\'en waves accurate to 0.17--1.96\% at $64^3$ on fixed or rigidly moving cells. A smooth field on a deforming mesh converges at order 2.57 \\
   Gravity and refinement & Growing waves of gas and particles within 1.51\% of the solution at $32^3$, while cells split,
     merge and keep their own time steps \\
   Orbital instability (MRI) & Linear growth rate within 0.1\% of theory at $32^3$ \\
@@ -58,7 +57,7 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
 
 \head{What does not work yet}
 \begin{itemize}
-  \item \textbf{Magnetic waves on irregular and deforming cells} converge up to $32^3$. The decisive $64^3$ runs are in progress.
+  \item \textbf{Magnetic waves on deforming cells} converge up to $32^3$. The decisive $64^3$ runs are in progress.
   \item \textbf{Gauge independence} failed its registered limit on the order, although the fields agree to 0.05\%.
   \item \textbf{Magnetized gas on many nodes} stops gaining speed at about four nodes, because every process stores the whole mesh.
   \item \textbf{Galaxies have no magnetic field.} The magnetic solver is still too slow for them. Winds and metal cooling
@@ -70,7 +69,7 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
 \begin{center}
   \includegraphics[width=0.93\linewidth]{v12_star_formation.pdf}\\[-1pt]
   {\small\textbf{Star formation.} Solar masses per year. Left: the same galaxy with two resolutions. Middle: distance between two
-  merging galaxies. Right: their star formation against twice the galaxy alone. It reaches 8.8 times that rate after they merge.}
+  merging galaxies. Right: their star formation against twice the galaxy alone. It reaches 8.8 times that rate after they merge, and 10.3 times in a finer run.}
 \end{center}
 
 \begin{center}
@@ -98,5 +97,5 @@ developed with AI coding agents. Limits are fixed before each test, and failed t
 
 \head{Read more}
 Paper draft: \texttt{paper/final/main.pdf} in the repository \url{https://github.com/arm2arm/openmhd-rs-} (MIT licence).
-The galaxy code is part of the main branch, and the box with gas is in pull request 406.
+All code is on the main branch.
 \end{document}

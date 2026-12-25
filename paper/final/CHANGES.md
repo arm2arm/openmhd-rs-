@@ -1,3 +1,41 @@
+# CHANGES — version 17, 25 December 2026
+
+A review of the whole text against the result pages of the repository. The paper has 69 pages instead of 70, and about 1,300 fewer words.
+
+**Corrected numbers and statements**
+
+| Where | Before | Now | Source |
+| --- | --- | --- | --- |
+| Restart (§4, findings) | From 125.46 s on eight ranks to 26.09 s on 96 | Both times are on 96 ranks, with the earlier and the new program. On eight ranks: 119.80 to 37.66 s | `benchmarks/m3/restart` |
+| Oblique waves at 64³ | Four families pass (0.17–1.43%), eight running | Eight on fixed and rigid cells meet the limits (0.17–1.96%), four on deforming cells have no result. Figure redrawn. The gate stays open | `benchmarks/m2/deforming-ladder` |
+| Orders of the kinematic transport F01 | 2.63–2.97 | 2.48–2.97. The rigid families were left out | `low-dissipation-point-v1/f01-qualification.json` |
+| Bodies in the larger planar encounters | 2×10⁵ per galaxy, 4×10⁵ in total | 10⁵ per galaxy, 2×10⁵ in total (twice that for the largest run) | `isolated-merger.rs` |
+| Halves of the longer window of disc run A | 0.108 and 0.103 | 0.105 and 0.101, by the definition of the check (mean stress over mean pressure). The old values averaged the ratio itself. Also corrected in the result page | `gravitoturbulence/rows/a-long.tsv.gz` |
+| Knowledge graph and timeline figures | Pictures of 12 December (74 works) under captions of 16 December (79 works) | Pictures of 16 December | commit `9fdd66e0` |
+| Caption of the thread scaling figure (§4) | Described MPI weak scaling | Describes the panels shown: threads, and four cores divided between ranks and threads | the figure |
+| Moving-mesh MHD in AREPO (§1) | Called constrained transport | Source terms (Pakmor & Springel 2013). Constrained transport is by Mocz et al. | the cited papers |
+
+**Out of date**: the finer merger is complete and no longer a next step. The parallel milestone is closed with the limit that every rank stores the whole
+mesh. The boxes with gas are on the main branch. Validation also runs on Slurm clusters, not only on REANA.
+
+**New**: rows for the merger, the bars and the disc in the status table; the speed of the galaxy and of the 128³ gas box on several nodes
+(`benchmarks/galaxy/node-scaling`, `benchmarks/cosmology/gas-box-nodes`); the still of the finished merger film with both resolutions
+(`scripts/films/merger.py`); the still of the wide bar film with the share of each orbit type (`benchmarks/galaxy/bar/wide.py`); the milestone count of 25 December.
+
+**Shorter or moved**
+
+- §1: a reading guide replaces the list of contributions. The findings are nine short items.
+- §4 starts with the runs on several nodes. The small tests follow.
+- §6: the account of single jobs is shorter.
+- §9 no longer repeats the acknowledgements.
+- §§10–11 no longer repeat all results. The limitations are a list, and six conclusions remain.
+- The provenance table ran off its page and now breaks across pages. Figures stand closer to their text, and every figure is cited.
+
+**Symbols**: one velocity and one clock for the expanding box in §2 and §5; separate letters for quantities that shared one; α, β and ε defined
+where they change meaning.
+
+No limit or verdict changed.
+
 # CHANGES — version 16, 25 December 2026
 
 **New**: §7 describes the black hole model, its tests and three pairs of barred galaxies with and without a black hole. There is a still from the film and a figure with

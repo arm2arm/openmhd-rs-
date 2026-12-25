@@ -5,8 +5,8 @@ The encounters of \S\ref{sec:merger} have planar, isothermal gas and no stars. O
 2026 we added a second path to galaxies: gas in three dimensions that cools, forms stars and
 is heated by supernovae. \textbf{This path has no magnetic field.} It uses a separate, faster
 gas solver, because one step of the vector-potential solver takes minutes at $64^3$ cells.
-The two solvers share no gas code. All limits below were registered before the gas solver first
-ran. The code and the results of the isolated galaxy are part of the main branch since pull request 396.
+The two solvers share no gas code. All limits of the tests and of the isolated galaxy were registered before the gas solver first
+ran.
 
 \subsection{Gas, gravity and stars}
 
@@ -27,7 +27,7 @@ $\rho_{\rm th}$ consists of cold clouds with density $\rho_c$ inside hot gas. It
   A = 1000\left(\frac{\rho}{\rho_{\rm th}}\right)^{-4/5},
   \label{eq:sfr}
 \end{equation}
-where $\beta=0.1$ is the mass fraction returned at once by supernovae and $A$ sets how much cloud
+where in this section $\beta=0.1$ is the mass fraction returned at once by supernovae and $A$ sets how much cloud
 mass they evaporate. Supernovae heat the hot gas with an equivalent temperature of $10^8$~K, clouds
 have 1\,000~K, and metals are returned with a yield of $0.02$. Star particles are drawn at
 random, so that their mean mass follows Eq.~(\ref{eq:sfr}).
@@ -46,7 +46,7 @@ no magnetic field. Only the galaxies of \S\ref{sec:bars} have black holes. Super
 Table~\ref{tab:sftests} lists the tests of the parts. In the one-cell model, mass, metals
 and energy are conserved to $10^{-10}$ in every step.
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \small
   \caption{Tests of the galaxy code. Limits were registered before the first run. Early
@@ -81,7 +81,7 @@ The standard galaxy completed 1~Gyr in 2\,616 steps, or $1.1$ hours on 48 cores,
 $6.1$ to $1.9\,M_\odot\,\mathrm{yr}^{-1}$ in the standard run and from $6.3$ to $2.1$ in the finer one (averages over the first
 and last $0.1$~Gyr; Figure~\ref{fig:sfr}, left). The finer galaxy forms $9\%$ more stars. Two resolutions do not establish convergence.
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \small
   \caption{The isolated galaxy after 1~Gyr with 20\,000 and 80\,000 gas cells. The three lower rows had no registered limit.}
@@ -101,7 +101,7 @@ and last $0.1$~Gyr; Figure~\ref{fig:sfr}, left). The finer galaxy forms $9\%$ mo
   \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\linewidth]{figures/v6_galaxy.png}
   \caption{The isolated galaxy with 20\,000 gas cells after 1~Gyr: projected gas and stars, from above and from the
@@ -109,8 +109,7 @@ and last $0.1$~Gyr; Figure~\ref{fig:sfr}, left). The finer galaxy forms $9\%$ mo
   \label{fig:sfgalaxy}
 \end{figure}
 
-The disc of old stars thickened by 44\% in the standard run, close to the limit of 50\%, but only by 8.5\% in the finer one.
-This points to heating by the comparatively few particles. Continued to $2.5$~Gyr, the standard galaxy thickened by up to 80\%.
+In the standard run the thickening of the disc of old stars comes close to its limit, and in the finer one it does not. This points to heating by the comparatively few particles. Continued to $2.5$~Gyr, the standard galaxy thickened by up to 80\%.
 The limit applies to 1~Gyr only. The thickness of the discs in the encounter below is therefore not a result.
 
 \subsection{A wrong star formation rate, and how it was found}
@@ -132,9 +131,28 @@ energy account of the whole galaxy the second.
 
 \subsection{Two galaxies that merge}
 
-In the encounter, two copies of the standard galaxy approach on a parabolic orbit with a nominal closest distance of
+Two copies of the standard galaxy approach on a parabolic orbit with a nominal closest distance of
 8~kpc. They start 120~kpc apart, and the second disc is tilted. The run ends after
 $2.5$~Gyr and 11\,934 steps.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v9_merger_passage.png}\\[2pt]
+  \includegraphics[width=\linewidth]{figures/v12_merger_final.png}
+  \caption{Two galaxies meet and merge: gas (first and third row) and stars (second and fourth row), projected onto the
+  orbital plane. Blue points are stars younger than 20~Myr. The panels are 150~kpc wide in the upper two rows and 80~kpc in the
+  lower two. Each galaxy starts with 20\,000 gas cells.}
+  \label{fig:sfmerger}
+\end{figure}
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v12_star_formation.pdf}
+  \caption{Star formation rates in $M_\odot\,\mathrm{yr}^{-1}$ and the orbit of the encounter. Left: the isolated galaxy with two
+  resolutions. Middle: distance between the centres of the two bulges. Right: the encounter against twice the rate of the same
+  galaxy alone. The first few Myr, when the gas settles, lie above the range shown.}
+  \label{fig:sfr}
+\end{figure}
 
 \paragraph{Orbit.} We measure the distance between the centres of the two bulges every 10~Myr (Figure~\ref{fig:sfr}, middle). The galaxies
 first pass each other at 15~kpc after $0.28$~Gyr. The pass draws out tidal tails and a bridge of gas
@@ -150,35 +168,7 @@ $1.60$~Gyr. Once the centres have merged it climbs to $13.8\,M_\odot\,\mathrm{yr
 The pair has then formed $13.1\times10^9\,M_\odot$ of stars, a third more than the $9.9\times10^9\,M_\odot$ of two
 isolated galaxies.
 
-The part of the energy that cooling and stars do not explain is $0.08\%$. The encounter has no registered limit.
-
-\paragraph{The same encounter with a finer resolution.} We repeated the run with four times as many cells and particles
-(362\,382 cells and 2\,040\,000 particles at the start, 21\,323 steps; Figure~\ref{fig:finer}). The orbit hardly changes: the second pass comes
-$0.03$~Gyr later. The finer pair forms $13.6\times10^9\,M_\odot$ of stars in $2.5$~Gyr, $4\%$ more. \textbf{The shape of the burst is
-not converged.} It peaks at $16.8$ instead of $13.8\,M_\odot\,\mathrm{yr}^{-1}$, but stays above half of its peak for only
-$0.09$~Gyr instead of $0.22$~Gyr. Between $1.8$ and $2.1$~Gyr the finer pair forms $12\%$ fewer stars. The burst happens in the small, dense centre, where the resolution is weakest,
-and it may also depend on the missing winds.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/v9_merger_passage.png}\\[2pt]
-  \includegraphics[width=\linewidth]{figures/v12_merger_final.png}
-  \caption{Two galaxies meet and merge: gas (first and third row) and stars (second and fourth row), projected onto the
-  orbital plane. Blue points are stars younger than 20~Myr. The panels are 150~kpc wide in the upper two rows and 80~kpc in the
-  lower two. Each galaxy starts with 20\,000 gas cells.}
-  \label{fig:sfmerger}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/v12_star_formation.pdf}
-  \caption{Star formation rates in $M_\odot\,\mathrm{yr}^{-1}$ and the orbit of the encounter. Left: the isolated galaxy with two
-  resolutions. Middle: distance between the centres of the two bulges. Right: the encounter against twice the rate of the same
-  galaxy alone. The first few Myr, when the gas settles, lie above the range shown.}
-  \label{fig:sfr}
-\end{figure}
-
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\linewidth]{figures/v15_finer_merger.pdf}
   \caption{The encounter with the standard resolution and with four times as many cells and particles. Left: distance between the
@@ -186,6 +176,24 @@ and it may also depend on the missing winds.
   same around the burst.}
   \label{fig:finer}
 \end{figure}
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v17_merger_film.jpg}
+  \caption{Still from the film of both encounters at 1.86~Gyr. Left: gas above and stars below, in the standard and the finer run. Blue points are stars younger
+  than 20~Myr. Right: distance between the centres, star formation rate and mass of new stars. Grey: twice the standard galaxy alone.}
+  \label{fig:finerfilm}
+\end{figure}
+
+The part of the energy that cooling and stars do not explain is $0.08\%$. The encounter has no registered limit.
+
+\paragraph{The same encounter with a finer resolution.} We repeated the run with four times as many cells and particles
+(362\,382 cells and 2\,040\,000 particles at the start, 21\,323 steps; Figure~\ref{fig:finer}). The orbit hardly changes: the second pass comes
+$0.03$~Gyr later. The finer pair forms $13.6\times10^9\,M_\odot$ of stars in $2.5$~Gyr, $4\%$ more. \textbf{The shape of the burst is
+not converged.} It peaks at $16.8$ instead of $13.8\,M_\odot\,\mathrm{yr}^{-1}$, which is $10.3$ instead of $8.8$ times the control, but stays above half of its peak for only
+$0.09$~Gyr instead of $0.22$~Gyr. Between $1.8$ and $2.1$~Gyr the finer pair forms $12\%$ fewer stars. The burst happens in the small, dense centre, where the resolution is weakest,
+and it may also depend on the missing winds. Figure~\ref{fig:finerfilm} shows both runs near the peak. The film is on the
+\href{https://arm2arm.github.io/blog/openmhd-rs-galaxy-merger-2026-12-24.html}{project blog}.
 
 \subsection{A barred galaxy with and without a black hole}
 \label{sec:bars}
@@ -197,11 +205,29 @@ and it may also depend on the missing winds.
   \dot E = \beta\,\epsilon\,\dot M c^2,
   \label{eq:hole}
 \end{equation}
-with $\alpha=300$, $\epsilon=0.1$ and $\beta=0.05$. The density $\rho$, the speed of sound $c_s$ and the relative speed $v$ are kernel means over the
+where here $\alpha=300$ raises the rate, $\epsilon=0.1$ is the share of the rest energy that is radiated, and $\beta=0.05$ is the share of the radiation
+that heats the gas. The density $\rho$, the speed of sound $c_s$ and the relative speed $v$ are kernel means over the
 40 nearest gas cells. These cells lose the swallowed mass and receive the heat $\dot E$. Here $c$ is the speed of light. The factor $\alpha$ stands for dense gas that is
 not resolved and is not a prediction. Unlike the papers, each cell gives a part of its mass, not whole particles at random. Growth at both rates in Eq.~(\ref{eq:hole}) matches the exact solutions within
 $0.2\%$. A steady source of heat should drive a bubble with a radius $\propto t^{3/5}$. We measure an exponent of $0.554$ on $32^3$ cells, which fails the limit of $0.6\pm0.03$, and $0.585$ on
 $64^3$ cells, which passes.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v17_bar_film.jpg}
+  \caption{Still from the film of the third pair after 3~Gyr, turned so that the bar is horizontal. Upper row: no black hole. Lower row: with a black hole (white circle).
+  Right: the path of one real star of each orbit type in the first galaxy without a black hole, over $0.6$~Gyr in the frame of the bar, and the share of the disc
+  stars on this type in both galaxies. Bottom: share of stars on bar orbits, strength and rotation of the bar, and star formation rate.}
+  \label{fig:barfilm}
+\end{figure}
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v16_bars.pdf}
+  \caption{Three pairs of barred galaxies without (blue) and with (orange) a black hole. Left and middle: strength and pattern speed of the bar, averaged over
+  $0.1$~Gyr. Right: shares of the most common orbit types, averaged over $2.1$--$3.0$~Gyr. Bars show the mean of three runs and dots the single runs.}
+  \label{fig:bars}
+\end{figure}
 
 \paragraph{Runs.} The stellar disc has $5\times10^{10}\,M_\odot$, the gas $5\times10^{9}\,M_\odot$, the bulge $4\times10^{9}\,M_\odot$ and the halo
 $5\times10^{11}\,M_\odot$ before its cut. By the relation of \citet{fujii2018}, such a heavy disc should form a bar. We follow three pairs of galaxies for 3~Gyr. The pairs differ in their random start. Within a pair
@@ -224,18 +250,3 @@ corotation radius outward.
 \paragraph{Limits of this result.} These runs have one coarse resolution, one mass of the black hole and one model of its heat. A finer pair is running. The film of one pair is on the
 \href{https://arm2arm.github.io/blog/openmhd-rs-bar-black-hole-2026-12-25.html}{project blog}.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/v16_bar_film.jpg}
-  \caption{Still from the film of the third pair after 3~Gyr, turned so that the bar is horizontal. Upper row: no black hole. Lower row: with a black hole (white circle).
-  The bottom strip shows the path of one real star of each orbit type in the first galaxy without a black hole, over $0.6$~Gyr in the frame of the bar.}
-  \label{fig:barfilm}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/v16_bars.pdf}
-  \caption{Three pairs of barred galaxies without (blue) and with (orange) a black hole. Left and middle: strength and pattern speed of the bar, averaged over
-  $0.1$~Gyr. Right: shares of the most common orbit types, averaged over $2.1$--$3.0$~Gyr. Bars show the mean of three runs and dots the single runs.}
-  \label{fig:bars}
-\end{figure}

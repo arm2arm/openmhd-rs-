@@ -21,7 +21,7 @@ Times are in units of 1 / Ω. One orbit is 6.28.
 - **The longer window** was fixed after C had failed and before A had ended ([Amendment 1](PROTOCOL.md)).
 - **Swings in run A.** After t = 100 the stress of the flow swings by up to half of the pressure within an orbit. It calms down
   after t = 175. The swings grow slowly, so the restart at t = 100 did not start them. Their cause is not known. The two halves of the window give
-  0.108 and 0.103 of the pressure.
+  0.105 and 0.101 of the pressure.
 - **Dust in run D.** Its layer has a height of 0.25, against 0.57 for the gas. In single cells the dust reaches 0.38 of the gas density. No
   clump lasts. One cell is as thick as the dust layer, so this height is not resolved well.
   The [study of dust layers](../dust-layers/PROTOCOL.md) continues this run and adds other stopping times.

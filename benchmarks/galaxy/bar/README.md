@@ -98,7 +98,9 @@ The means over 2.1 to 3.0 Gyr of strength and pattern speed are not part of the 
 ```sh
 python3 orbits.py bar RUN BAR.tsv
 python3 orbits.py orbits RUN BAR.tsv PICTURE ORBITS.npz 0.15
+python3 pair.py paths RUN BAR.tsv PICTURE ORBITS.npz PATHS.npz
 python3 pair.py movie FRAMES PATHS.npz -- TITLE RUN BAR.tsv ORBITS TITLE RUN BAR.tsv ORBITS
+python3 wide.py FRAMES PATHS.npz -- TITLE RUN BAR.tsv ORBITS TITLE RUN BAR.tsv ORBITS
 ```
 
-RUN is the folder of a galaxy run with its pictures. They are not in the repository.
+RUN is the folder of a galaxy run with its pictures. They are not in the repository. `wide.py` draws the same film in full HD (1920 × 1080).

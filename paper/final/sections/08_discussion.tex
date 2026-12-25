@@ -1,46 +1,29 @@
 \section{Discussion and limitations}
 \label{sec:discussion}
 
-The evidence assembled here supports a clear assessment: the code has a well-defined,
-verified core and an equally well-defined set of open problems.
+The code has a verified core and a well-defined set of open problems. The core covers the 2.5D reference, the 3D
+geometry and operators, smooth fields on deforming meshes, waves on fixed and rigidly moving 3D cells, self-gravity with refinement
+and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). Seven limitations constrain what can be claimed today.
 
-On the positive side, the vector-potential moving-mesh scheme has been implemented from a
-specification without importing code from the reference implementation, and several
-independent qualifications have been passed: a fixed/rigid 2.5D MHD reference, a 3D static
-geometry oracle, a static-operator revision, a smooth moving-field refinement ladder reaching
-order $2.57$ with $0.216\%$ relative field error at $32^3$, and a scoped kinematic transport
-qualification at $32^3$ reaching $0.286$--$0.563\%$ with orders $2.63$--$2.97$. Six 3D
-magnetic checks that failed on 9 December were recovered by the opt-in Drift scheme in a
-28-case campaign, while the historical failures stayed on the record. Parallel execution
-reproduces serial results across MPI and thread layouts; pending-cell restarts preserve
-byte-identical states across rank and thread changes; and measured ownership reduces the
-per-rank cell-face storage by $87.5\%$ on eight ranks. A box of $128^3$ dark matter particles follows linear growth within its limit and agrees with an
-older solver of the project; boxes with $32^3$ and $64^3$ gas cells on a moving mesh and dark matter
-reach the present day within their limits; a two-dimensional expanding run with gas, dark matter and live refinement grew
-from 4\,096 to 4\,918 gas cells; and the isolated encounter has been integrated to $10$~Gyr at $10^5$ bodies per galaxy
-over 501 verified frames.
+\begin{enumerate}
+  \item \textbf{General 3D moving-mesh MHD is not validated.} The four wave families on deforming cells have no result at $64^3$. Gauge
+    independence failed its limit on the order. Magnetic collapse is tested only for a slab at moderate density.
+  \item \textbf{The magnetic solver does not scale far.} Every rank still stores the whole mesh and state, and the gain ends at about four nodes.
+  \item \textbf{The boxes with gas are small.} They have at most $64^3$ cells, which do not split or merge, and no cooling. The gas
+    temperatures have not converged. The dark matter box has no convergence study.
+  \item \textbf{Structure growth lacks an accepted comparison with a reference code.} The last one passed only 6 of 12 bands of the power
+    spectrum and 1 of 12 timestep checks at $64^3$. It has not been repeated with the new solver.
+  \item \textbf{The planar encounters are simplified.} Their gas is isothermal, the pressure softening exceeds the size of about $45\%$ of the
+    cells near coalescence, and an isolated disc contracts on its own.
+  \item \textbf{The star-forming galaxies have no magnetic field, winds or metal cooling.} Two resolutions do not show convergence, and the peak of
+    the starburst still rises with resolution. The effect of a black hole on the bar is known for one coarse resolution only.
+  \item \textbf{The share of the AI agents cannot be measured.} The record is observational, the transcripts are incomplete, and the
+    controlled comparison has not been carried out.
+\end{enumerate}
 
-The work of 19--24 December added known-solution tests of self-gravity, refinement, individual
-clocks and the magnetorotational instability, measurements on up to eight nodes, a dark matter solver in which no rank
-holds all particles, and a first star-forming galaxy in three dimensions.
-
-On the other side, seven limitations constrain what can be claimed today. (i) General 3D
-moving-mesh MHD is not validated. Eight of twelve families of oblique waves have no result at $64^3$, gauge independence
-failed its order limit, and magnetic collapse is tested only for a slab at moderate density. (ii) The magnetized
-solver still stores the whole mesh and state on every rank and stops gaining speed at about four nodes.
-(iii) The three-dimensional cosmological runs with gas on a moving mesh have at most $64^3$ cells, which do not split or merge,
-and no cooling. Their gas temperatures have not converged, and the dark matter box has no convergence study. (iv) The last completed comparison of
-gravity with a reference code passed only 6 of 12 power-spectrum bands and 1 of 12 timestep checks at
-$64^3$. It has not been repeated with the new solver, so structure growth must
-not be interpreted yet. (v) The planar encounters are isothermal, their pressure-softening scale exceeds the
-size of about $45\%$ of the gas cells near coalescence, and an isolated disc contracts on its own. (vi) The star-forming galaxies have no
-magnetic field, winds or metal cooling, and two resolutions do not show convergence.
-(vii) The AI-attribution is observational: hosted models, incomplete transcripts, and an event
-study that has not yet been carried out.
-
-The next steps follow directly from these limitations: finish the $64^3$ waves; make stronger magnetic
-collapse stable; divide the mesh among the ranks; repeat the comparison of cosmological gravity; finish the
-three-dimensional box with gas at $128^3$, and add refinement and cooling to it; complete the
-galaxy encounter at two resolutions; and then bring the magnetic field into the galaxies, which needs a
-much faster magnetic solver. Until those are done, the galaxy and
-cosmological runs shown here are demonstrations and not predictions.
+\paragraph{Next steps.}
+They follow from these limitations: finish the $64^3$ waves; make stronger magnetic collapse stable; divide the
+mesh among the ranks; repeat the comparison of cosmological gravity; finish the box with gas at $128^3$ and add
+refinement and cooling to it; resolve the starburst of the merger; and then bring the magnetic field into the galaxies,
+which needs a much faster magnetic solver. Until then the galaxy and cosmological runs shown here
+are demonstrations and not predictions.

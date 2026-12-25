@@ -1,68 +1,150 @@
 \section{Parallel performance and reproducibility}
 \label{sec:hpc}
 
-\subsection{The hybrid layout and the reproducibility baseline}
+MPI ranks divide the work along a weighted Peano--Hilbert curve, and Rayon threads share the work within a rank. This section starts with the
+measurements on up to eight nodes (\S\ref{sec:nodes}) and the dark matter solver, in which no rank holds all particles
+(\S\ref{sec:treepm}). Earlier tests on small problems follow. They show what each rank stores, and why the magnetic solver
+stops gaining speed.
 
-Parallelism is two-dimensional: MPI ranks own cells and faces through a weighted
-Peano--Hilbert ordering, and Rayon worker threads execute the local kernels. All 21 measured
-problem families match serial output on one, two and four MPI ranks; Alfv\'en-wave and gravity
-checkpoints resume on a different rank count; and every tested thread count reproduces the
-single-thread scientific files.
+\subsection{One to eight nodes}
+\label{sec:nodes}
 
-Two micro-benchmarks show where threads help and where they do not (repository overview
-measurements, REANA). Building the 64-cell Voronoi mesh took $1.072$~s on one Rayon thread and
+Table~\ref{tab:nodes} and Figure~\ref{fig:nodes} show the first measurements on several nodes, made on 23 and 24
+December 2026 with two 24-core processors per node. Each layout ran once. Every problem ended in the same
+final state on every number of nodes, bit for bit.
+
+\begin{table}[tp]
+  \centering
+  \small
+  \caption{Speed on several nodes relative to the smallest number of nodes. The gas is the $64^3$
+  Alfv\'en wave. Efficiency is the speed divided by the increase in nodes.}
+  \label{tab:nodes}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Problem & Nodes & Speed & Efficiency \\
+    \midrule
+    Dark matter, $256^3$ particles & $1\to8$ & $5.39\times$ & $67\%$ \\
+    Dark matter, $512^3$ particles & $4\to8$ & $1.67\times$ & $83\%$ \\
+    Magnetized gas, fixed cells & $1\to8$ & $2.44\times$ & $31\%$ \\
+    Magnetized gas, deforming cells & $1\to8$ & $2.12\times$ & $26\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v6_nodes.pdf}
+  \caption{Time against the number of nodes. Dotted lines show ideal scaling. Open symbols on the right are a
+  later version in which ranks store the magnetic fits of their own cells only. These measurements were taken
+  before the balance of substeps in \S\ref{sec:treepm} was merged.}
+  \label{fig:nodes}
+\end{figure}
+
+Dark matter keeps gaining up to eight nodes. With the same number of particles per node, a step of
+the larger box takes $2.2$--$2.5$ times as long, because the more clustered pattern has $2.1$--$2.3$ times as
+many pairs per particle; per pair the efficiency is $91$--$93\%$.
+
+Magnetized gas stops gaining at about four nodes, because every rank still stores the whole mesh and state. A first
+step removed the magnetic fits of other ranks' cells. With deforming cells on eight nodes this
+cut the time of one interval from $512$ to $397$~s and the largest process from $71$ to $25$~GB. The mesh itself is not divided. The
+parallel milestone of the project was closed on 25 December 2026 with this limit written down.
+
+The gas solver without a magnetic field shows the same pattern. One step of the finer merger of \S\ref{sec:sfgal}, with
+$10^5$ gas cells and $2.1\times10^6$ particles, takes $3.0$~s on one node, $1.9$~s on four and $1.8$~s on eight. One step of a box with $128^3$ gas cells
+and as many dark matter particles takes $28$~s on one node and $15$~s on four. In both cases gravity is shared well and the gas is not. All
+layouts ended in the same state, bit for bit.
+
+\subsection{Rank-owned TreePM}
+\label{sec:treepm}
+
+The particle-mesh plus octree solver of \S\ref{sec:cosmo-method} has a version in which no
+rank holds all particles. Ranks divide the particles along a Peano--Hilbert curve, build trees of their own
+particles only and import the neighbouring cells inside the short-range cutoff. The Fourier mesh is divided into slabs. The borders
+between ranks follow the measured cost of the last force calculation of the same kind.
+
+Forces do not depend on the borders. Every layout therefore ends with the same final file within one cluster. The $128^3$ box of
+\S\ref{sec:dm128} uses this solver. On a clustered $128^3$ box, one segment that took the earlier solver
+$2\,881$~s on 24 cores took $165$~s on 96 cores of a newer machine with the same settings, $4.4$ times faster
+per core. The machines differ, so this ratio is only indicative. Balancing each kind of substep separately made a $512^3$ step
+$1.31$ times faster on four nodes, but an average rank still waits for $100$~s of the $697$~s.
+
+\paragraph{How the box is divided.}
+The Peano--Hilbert curve visits every small cell of the box once, and cells that are close on the curve are close in space. The
+solver cuts the curve into as many pieces as there are ranks, so that every piece holds the same measured work
+(Figure~\ref{fig:balance-space}). A particle in a dense clump has many near neighbours and costs more than one in a void. As matter
+clusters, the borders therefore move. A rank in a dense region holds fewer particles.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v8_balance_space.png}
+  \caption{Load balance along a Peano--Hilbert curve for $32^3$ dark matter particles on eight ranks. One colour is one rank (``process'')
+  in all panels. (a) The curve, drawn through $8^3$ cells, with the borders of $z=0$. (b, c) The owner of every particle at the start and
+  at the end. (d) The pieces of (c) one by one. Each is one unbroken stretch of the curve.}
+  \label{fig:balance-space}
+\end{figure}
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v8_balance_work.pdf}
+  \caption{Work of the eight ranks of Figure~\ref{fig:balance-space}, divided by the mean. Bars: $z=0$, for three ways of
+  cutting the same curve. Right: the busiest rank during the run. The solver cuts by measured work. The other two cases are computed
+  from the saved work of each particle.}
+  \label{fig:balance-work}
+\end{figure}
+
+Figure~\ref{fig:balance-work} shows the gain. At $z=0$ the busiest rank has $1.05$ times the mean work. Pieces of equal volume would give
+$1.93$, and pieces with equal numbers of particles $1.57$. All other ranks would wait for the busiest one. This small
+demonstration ran on a laptop, with threads that exchange messages as MPI ranks do, and it does not measure speed. On the cluster, balancing each
+kind of substep shortened a $256^3$ step on two nodes from $134.8$ to $108.0$~s, and the mean wait in it from $36.9$ to $10.4$~s.
+
+\subsection{Small problems: reproducibility and speed}
+
+All 21 measured problem families match serial output on one, two and four ranks. Alfv\'en-wave and gravity
+checkpoints resume on a different number of ranks, and every tested number of threads reproduces the
+single-thread files.
+
+Threads help for some kernels only. Building a 64-cell Voronoi mesh took $1.072$~s on one thread and
 $0.174$~s on 16. Direct gravity for 2\,048 particles was fastest on one thread ($3.216$~s,
-against $3.914$~s on 16). With the Alfv\'en-wave workload fixed at 64 cells per rank, elapsed
-time rose from $0.251$~s on one rank to $0.275$~s on four; the 3D mesh, at 27 cells per rank,
-rose from $1.182$~s to $4.434$~s, because each rank still holds a full copy of the geometry
-(Figure~\ref{fig:rayon-mpi}).
+against $3.914$~s on 16; Figure~\ref{fig:rayon-mpi}). With 64 cells per rank, the 2.5D Alfv\'en wave took $0.251$~s on one rank and $0.275$~s on
+four. The 3D mesh with 27 cells per rank rose from $1.182$~s to $4.434$~s, because each rank holds a full copy of the geometry.
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=0.85\linewidth]{figures/rayon_mpi_scaling.png}
-  \caption{Rayon strong scaling of the 3D mesh and direct gravity, and MPI weak scaling on
-  one, two and four ranks for the 2.5D Alfv\'en wave and the 3D mesh. Every thread count
-  reproduced the single-thread scientific files; the 3D mesh slows with rank count because
-  each rank still holds a full copy of the geometry. Repository figure
+  \caption{Left: speedup of the 64-cell 3D mesh and of direct gravity with the number of threads. Right: speedup of four small problems on four
+  cores, divided in three ways between ranks and threads. Repository figure
   \texttt{docs/images/m3\_parallel/scaling.png}.}
   \label{fig:rayon-mpi}
 \end{figure}
 
-The 14 December 2026 Slurm campaign ran the moving-MHD wave benchmark on two nodes with hybrid
-MPI/Rayon layouts. All 36 MPI trials reproduced the serial wave reference, including the
-ordered divergence diagnostics and the final checkpoint. At $16^3$ cells, four ranks with
-eight workers each advanced in $12.36$~s against $50.51$~s in serial, a case-specific speedup
-of $4.09\times$. At fixed cells per core, weak efficiency ranged from $14.5\%$ to $36.2\%$.
-Figure~\ref{fig:scaling} shows the measured strong scaling, rank-layout comparison and weak
-scaling.
+On 14 December 2026 the moving-MHD wave ran on two nodes with several MPI/Rayon layouts
+(Figure~\ref{fig:scaling}). All 36 trials reproduced the serial result, including the divergence
+diagnostics and the final checkpoint. At $16^3$ cells, four ranks with
+eight workers each took $12.36$~s against $50.51$~s in serial, a speedup of $4.09\times$ for this
+case. At fixed cells per core the weak efficiency was only $14.5$--$36.2\%$.
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\linewidth]{figures/scaling.png}
-  \caption{Measured hybrid MPI/Rayon performance for the moving-MHD wave benchmark
-  (14 December 2026 two-node campaign): strong scaling, rank layouts and weak scaling. All
-  36 MPI trials reproduced their serial reference, including divergence diagnostics and the
-  final checkpoint. At $16^3$, four ranks with eight workers required $12.36$~s versus
-  $50.51$~s serial ($4.09\times$); at fixed cells per core, weak efficiency was
-  $14.5$--$36.2\%$. Replicated geometry and rollback state limit scaling.}
+  \caption{The moving-MHD wave on two nodes (14 December 2026): strong scaling, rank layouts and weak
+  scaling. Copies of the geometry and of the state for rollback limit the scaling.}
   \label{fig:scaling}
 \end{figure}
 
-A planar gas calculation makes the cost of copying explicit: $216.28$~s on one core,
-$92.44$--$92.82$~s on 96 ranks, and $69.62$--$69.81$~s with eight ranks and twelve threads
-each on the same 96 cores. The hybrid layout cut the total data received by all ranks from
-$306.22$ to $22.55$~GiB (the count includes transfers within a node). This small box makes
-the cost of copying data evident.
+A planar gas calculation shows the cost of copying: it took $216.28$~s on one core,
+$92.44$--$92.82$~s on 96 ranks, and $69.62$--$69.81$~s with eight ranks of twelve threads
+on the same 96 cores. The hybrid layout cut the data received by all ranks from
+$306.22$ to $22.55$~GiB, counting transfers within a node.
 
-\subsection{What each rank keeps: measured memory ownership}
+\subsection{What each rank stores and sends}
 
-A rank's owner stores the oriented faces of its cells; the gas and magnetic updates need a
+A rank stores the oriented faces of its cells; the gas and magnetic updates need a
 second list of neighbouring cells; building the field from the vector potential can require
 neighbours up to three cells away. Measuring these lists on the $8^3$ problem at eight ranks
 at the first synchronised step gives the savings in Table~\ref{tab:ownership}; all 16 steps
 matched the serial calculation.
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \small
   \caption{Memory allocated across eight ranks for the $8^3$ problem at the first synchronised
@@ -81,153 +163,46 @@ matched the serial calculation.
   \end{tabular}
 \end{table}
 
-Sending two more measurements per cell increased the bytes received by the application by
-$0.31\%$, from $296.36$ to $297.28$\,MB; neither change to the operator lists added traffic.
-In a follow-up on 17 December each rank kept only the rows it needed for transport and looked
-up more distant neighbours while fitting the field; the $0.53$\,MB includes $16\,384$\,bytes
-to check that no neighbour went missing. On the same eight-rank $8^3$ run this took $205$~s
-against $187$~s for the control, and each rank still holds a copy of the face measurements and
-the identities of the samples used in each fit. Repeated runs on the same nodes are needed to
-measure the effect on speed and peak memory.
+The change of the face lists increased the bytes received by the application by $0.31\%$, from $296.36$ to $297.28$\,MB. The changes of the
+operator lists added no traffic. In a follow-up on 17 December each rank kept only the rows it needed for transport and looked up more
+distant neighbours while fitting the field. The $0.53$\,MB include $16\,384$\,bytes to check that no
+neighbour went missing. This took $205$~s against $187$~s for the control, so it saves memory and not time.
 
-Two communication reductions were measured on the same problem. First, sending the face
-measurements needed for flux calculations only to the ranks that use them reduced total
-received bytes by $1.60\%$ at the tested revision. Second, dividing the ordered cell list
-into sets of up to 512 entries and sending one record per owned set reduced the number of
-records from 8\,192 to 128 over 16 steps; the mesh measurements fell by $40.71\%$, which
-translated into $5.64\%$ fewer bytes received overall, from $314.06$ to $296.36$\,MB, with
-every step matching the serial calculation. The first-ring option reduced storage for
-periodic stencil indices and images by $80.7\%$ on eight ranks.
+Three more changes reduced data without changing results:
+\begin{itemize}
+  \item sending face measurements only to the ranks that use them saved $1.60\%$ of all received bytes;
+  \item sending cells in sets of up to 512 cut the number of records from 8\,192 to 128 over 16 steps, the mesh measurements by $40.71\%$ and all received bytes by
+    $5.64\%$, from $314.06$ to $296.36$\,MB;
+  \item keeping only the first ring of neighbours cut the storage for periodic stencil indices by $80.7\%$ on eight ranks.
+\end{itemize}
 
-\subsection{Bottleneck operations and paired timings}
+\subsection{Bottlenecks and paired timings}
 
-Several targeted optimisations improved specific bottlenecks without changing results, and
-each was evaluated with paired runs because order-dependent timings are common at this size.
-The first-ring option reduced periodic stencil-index storage by $80.7\%$ on eight ranks. The
-owner limiter cut quadratic drift fits from 49\,714 to 27\,902 at $8^3$ on eight ranks
-($75.4\%$ fewer sample preparations) with a $25.0\%$ median advance-time reduction on eight
-ranks but a $3.4\%$ increase on four ranks, so no general speedup is claimed. The
-swept-cover filter reduced candidate visits from 158\,382 to 52\,860 and proof time by
-$52.9\%$ at four and $44.2\%$ at eight ranks.
+Timings at this size depend on the order of the runs, so each change was measured in pairs. The owner limiter cut the quadratic drift fits at $8^3$
+on eight ranks from 49\,714 to 27\,902. The median time fell by $25.0\%$ on eight
+ranks but rose by $3.4\%$ on four, so we claim no general speedup. The filter for swept cells
+reduced candidate visits from 158\,382 to 52\,860 and proof time by
+$52.9\%$ on four and $44.2\%$ on eight ranks.
 
-Timing the moving-mesh contact check itself separates the check from the rest of the step.
-Over a timestep a face can appear and disappear even when the cells have the same neighbours
-at both ends; an integer bound can quickly prove that a vertex stays clear of a potential
-face, and only an inconclusive bound requires the exact polynomial check of
-Eq.~(\ref{eq:transient-p}). On an $8^3$ mesh with four MPI ranks and two workers per rank,
-six paired REANA allocations (alternating order) gave median neighbour-check time $134.4$~s
-without the bound and $39.7$~s with it, and whole-run median $198.8$~s versus $64.4$~s. The
-neighbour check was faster in all six pairs and the whole run in five; in the remaining pair
-the elapsed time rose from $103.7$ to $195.6$~s even though the check itself was slightly
-faster. Both versions produced the same physical state at each of the 16 steps in every pair. Runs on
-several nodes are described in \S\ref{sec:nodes}.
+A face can appear and disappear within a step even when the cells have the same neighbours
+at both ends. An integer bound can quickly prove that a vertex stays clear of a potential
+face, and only an inconclusive bound needs the exact polynomial check of
+Eq.~(\ref{eq:transient-p}). On an $8^3$ mesh with four ranks and two workers each, the bound cut
+the median time of the neighbour check from $134.4$ to $39.7$~s and of the whole run from $198.8$ to $64.4$~s, in six pairs with alternating
+order. The check was faster in all six pairs and the whole run in five. In the remaining pair
+the elapsed time rose from $103.7$ to $195.6$~s. Both versions gave the same state at each of the 16 steps.
 
 \subsection{Restart with individual clocks}
 
-The 17 December comparison resumed an $8^3$ Lloyd shear with 128 pending cells. On 96 ranks
-the median time spent restoring the state fell from $104.81$~s to $6.28$~s, and the median
-end-to-end time fell from $125.46$~s on eight ranks to $26.09$~s (three-run medians). All
-12 timed runs reproduced the serial diagnostics and final bytes. The parent-reconstruction
-comparison reduced the 96-rank median rebuild time from $2.328$~s to $1.187$~s. The face-metric
-comparison saved $422\,344$~bytes of duplicate face data per rank per drift and reopening,
-with essentially unchanged run time.
+On 17 December an $8^3$ Lloyd shear resumed with 128 cells waiting for their next update. A new reader lets one rank read the
+file and divides the pending work among the ranks. On 96 ranks the median time to resume and finish the run fell from
+$125.46$ to $26.09$~s, of which restoring the state took $104.81$~s before and $6.28$~s after. On eight ranks with two threads each the
+whole time fell from $119.80$ to $37.66$~s. All
+12 timed runs (three for each case) reproduced the serial diagnostics and final bytes. Sharing the reconstruction of the mesh then cut its median time on 96 ranks
+from $2.328$ to $1.187$~s. Another change saved $422\,344$~bytes of duplicate face data per rank, with the same run time. This is one small restart problem and no
+measure of general scaling.
 
-Rank-count changes also preserve pending deposits. In a $4^3$ test a checkpoint written on two
-ranks resumed on four with 32 cells still waiting for their next update; all 14 remaining
-steps matched the serial calculation and the final checkpoint matched byte for byte. In the
-synchronised test, four $8^3$ blast and vortex restarts matched serial output byte for byte
-when switching from 96 MPI ranks to eight ranks with twelve threads each.
-
-These numbers require a precise interpretation: a ratio of
-$125.46/26.09\approx4.8$ is a restart-workload comparison at fixed small problem size, not an
-ideal strong-scaling efficiency and not a general scalability claim. The limiting factor is
-distributed state---every rank still holds the full cell state and repeats reconstruction and
-projection---which remains future work.
-
-\subsection{Rank-owned TreePM}
-\label{sec:treepm}
-
-The particle-mesh plus octree solver of \S\ref{sec:method} now has a version in which no
-rank holds all particles. Ranks divide the particles along a Peano--Hilbert curve, build trees of their own
-particles only and import the neighbouring cells inside the short-range cutoff. The Fourier mesh is divided into slabs. The borders
-between ranks follow the measured cost of the last force calculation of the same kind.
-
-Forces do not depend on the borders. Every layout therefore ends with the same final file within one cluster.
-On a clustered $128^3$ box, one segment that took the earlier solver
-$2\,881$~s on 24 cores took $165$~s on 96 cores of a newer machine with the same settings, $4.4$ times faster
-per core. The machines differ, so this ratio is only indicative. Balancing each kind of substep separately made a $512^3$ step
-$1.31$ times faster on four nodes, but an average rank still waits for $100$~s of the $697$~s.
-
-This solver runs the $128^3$ box of \S\ref{sec:dm128}.
-
-\paragraph{How the box is divided.}
-The Peano--Hilbert curve visits every small cell of the box once, and cells that are close on the curve are close in space. The
-solver cuts the curve into as many pieces as there are processes, so that every piece holds the same measured work
-(Figure~\ref{fig:balance-space}). A particle in a dense clump has many near neighbours and costs more than one in a void. As matter
-clusters, the borders therefore move. A process in a dense region holds fewer particles.
-
-\begin{figure}[p]
-  \centering
-  \includegraphics[width=\linewidth]{figures/v8_balance_space.png}
-  \caption{Load balance along a Peano--Hilbert curve for $32^3$ dark matter particles on eight processes. One colour is one process
-  in all panels. (a) The curve, drawn through $8^3$ cells, with the borders of $z=0$. (b, c) The owner of every particle at the start and
-  at the end. (d) The pieces of (c) one by one. Each is one unbroken stretch of the curve.}
-  \label{fig:balance-space}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/v8_balance_work.pdf}
-  \caption{Work of the eight processes of Figure~\ref{fig:balance-space}, divided by the mean. Bars: $z=0$, for three ways of
-  cutting the same curve. Right: the busiest process during the run. The solver cuts by measured work. The other two cases are computed
-  from the saved work of each particle.}
-  \label{fig:balance-work}
-\end{figure}
-
-Figure~\ref{fig:balance-work} shows the gain. At $z=0$ the busiest process has $1.05$ times the mean work. Pieces of equal volume would give
-$1.93$, and pieces with equal numbers of particles $1.57$. All other processes would wait for the busiest one. This small
-demonstration ran on a laptop, with threads that exchange messages as MPI ranks do, and it does not measure speed. On the cluster, balancing each
-kind of substep shortened a $256^3$ step on two nodes from $134.8$ to $108.0$~s, and the mean wait in it from $36.9$ to $10.4$~s.
-
-\subsection{One to eight nodes}
-\label{sec:nodes}
-
-Table~\ref{tab:nodes} and Figure~\ref{fig:nodes} show the first measurements on several nodes, made on 23 and 24
-December 2026 with two 24-core processors per node. Each layout ran once. Every problem ended in the same
-final state on every number of nodes, bit for bit.
-
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Speed on several nodes relative to the smallest number of nodes. The gas is the $64^3$
-  Alfv\'en wave. Efficiency is the speed divided by the increase in nodes.}
-  \label{tab:nodes}
-  \begin{tabular}{@{}lrrr@{}}
-    \toprule
-    Problem & Nodes & Speed & Efficiency \\
-    \midrule
-    Dark matter, $256^3$ particles & $1\to8$ & $5.39\times$ & $67\%$ \\
-    Dark matter, $512^3$ particles & $4\to8$ & $1.67\times$ & $83\%$ \\
-    Magnetized gas, fixed cells & $1\to8$ & $2.44\times$ & $31\%$ \\
-    Magnetized gas, deforming cells & $1\to8$ & $2.12\times$ & $26\%$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/v6_nodes.pdf}
-  \caption{Time against the number of nodes. Dotted lines show ideal scaling. Open symbols on the right are a
-  later version in which ranks store the magnetic fits of their own cells only. These measurements were taken
-  before the balance of substeps in \S\ref{sec:treepm} was merged.}
-  \label{fig:nodes}
-\end{figure}
-
-Dark matter keeps gaining up to eight nodes. With the same number of particles per node, a step of
-the larger box takes $2.2$--$2.5$ times as long, because the more clustered pattern has $2.1$--$2.3$ times as
-many pairs per particle; per pair the efficiency is $91$--$93\%$.
-
-Magnetized gas stops gaining at about four nodes, because every rank still stores the whole mesh and state. A first
-step removes the magnetic fits of other ranks' cells. With deforming cells on eight nodes this
-cut the time from $512$ to $397$~s and the largest process from $71$ to $25$~GB. Dividing the
-mesh itself is the last open item of the parallel milestone.
+A checkpoint may also continue on a different number of ranks. In a $4^3$ test a checkpoint written on two
+ranks resumed on four with 32 waiting cells; all 14 remaining steps and the final checkpoint matched the serial run byte for byte. With
+synchronized steps, four $8^3$ blast and vortex restarts matched serial output byte for byte
+when switching from 96 ranks to eight ranks with twelve threads each.
