@@ -67,3 +67,31 @@ Reported without a limit: how the shares change with twice the time and with oth
 
 One mass and one place of the hole, one galaxy, one feedback model. A hole of 10⁷ M☉ holds 0.02% of the disk mass. Its pull alone is far too weak to
 destroy a bar, which takes several percent (Shen & Sellwood 2004, ApJ 604, 614). Any influence must come through the gas.
+
+## Amendment 1, 25 December 2026: the orbit program
+
+Made while the program was tested on known orbits and on the round disk at the start of the pilot. No bar and no orbit of a barred galaxy had been
+measured. The bar, the runs and the rule for an influence are unchanged. With the first version 40% of the orbits
+in the round disk counted as irregular, where there should be almost none, and the box orbit of the test counted as x1.
+
+| Before | Now | Why |
+| --- | --- | --- |
+| Potential symmetric about the centre and the plane | Also mirrored at the long axis of the bar, and only its even waves up to m = 8 are kept | The noise of the particles, frozen into the potential, scattered the stars. In a disk averaged around the centre the radial frequency of 0.1% of the orbits changes, against 12% |
+| Irregular: f_x or f_R differs by more than 5% between the halves | Irregular: the main line of f_x or f_R in one half is missing in the other. It counts as present if a peak at least half as high as the highest one lies within 5%, or within a quarter of a turn per half | Orbits with two lines of nearly equal height jumped between them. Near corotation a star turns less than once in the frame of the bar |
+| Box: \|f_φ\| < 0.2 f_x | Box: \|f_φ\| < 0.9 f_x | x1, x2 and x4 turn exactly once around the centre per swing, so \|f_φ\| = f_x. A box passes the centre on both sides and has less |
+
+Two limits are added: no more than 10% irregular orbits in the round disk, and no more than 10% of the regular orbits of a logarithmic bar called irregular.
+Both were set after the first values were known. The program finds 59% of the chaotic orbits of that bar. The others change their
+frequencies by less than 5% within the time, so **the irregular class is a lower limit**.
+
+| Test | Result | Limit | |
+| --- | ---: | ---: | --- |
+| Force of a Plummer sphere, largest error | 0.9% | 2% | pass |
+| Frequencies of an oscillator | 0.0013% | 0.1% | pass |
+| x1, x2, x4, box, corotation | all five | all five | pass |
+| Regular orbits called irregular | 7.0% | 10% | pass |
+| Round disk at 40 and 30 km/s/kpc: bar orbits | 0.02%, 0.23% | 5% | pass |
+| The same: irregular orbits | 5.8%, 7.2% | 10% | pass |
+| The same: Jacobi energy, median error | 5 × 10⁻⁶ | 10⁻³ | pass |
+
+`orbits.py test` and `orbits.py round RUN SPEED` repeat them. The x4 orbit is tested in the plane, because this family tips out of it when pushed (Heisler, Merritt & Schwarzschild 1982, ApJ 258, 490).
