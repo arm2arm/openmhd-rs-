@@ -9,7 +9,7 @@ import json
 import os
 import sys
 
-from viz_common import CODE_ORDER, COMPUTE, EVENTS, TZ, code_series, layout, load, time_range
+from viz_common import AGENTS, CODE_ORDER, COMPUTE, EVENTS, TZ, code_series, layout, load, time_range, token_days
 
 data = load(sys.argv[1])
 tpl = open(sys.argv[2], encoding="utf-8").read()
@@ -34,7 +34,10 @@ for w in data["works"]:
     ))
 with open(os.path.join(os.path.dirname(sys.argv[1]), "compute_hours.csv"), newline="") as fh:
     hours = list(csv.DictReader(fh))
+token_rows, undated = token_days(os.path.join(os.path.dirname(sys.argv[1]), "token_usage.csv"))
 page = dict(
+    tokens=dict(names=AGENTS, undated=[undated["day"], undated["tokens"]],
+                days=[[row["day"], *(row[agent] for agent, _ in AGENTS)] for row in token_rows]),
     compute=dict(names=[[name, area] for _, name, area in COMPUTE],
                  days=[[row["day"], *(float(row[key]) for key, _, _ in COMPUTE)] for row in hours]),
     roadmap=data["roadmap"], public=data["public"], unlinked=data["unlinked"], replay=data["recon_check"],
