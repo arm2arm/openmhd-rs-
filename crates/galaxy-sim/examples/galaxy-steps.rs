@@ -8,12 +8,47 @@ use galaxy_sim::{
     models::Galaxy,
     system::{Stars, System},
 };
+use mhd_parallel::peers::{Peers, scope};
 use sha2::{Digest, Sha256};
-use std::{error::Error, time::Instant};
+use std::{
+    collections::BTreeMap,
+    error::Error,
+    sync::{Arc, Mutex},
+    time::Instant,
+};
+
+/// One process that takes the times of its kernels.
+#[derive(Default)]
+struct Alone(Mutex<BTreeMap<&'static str, f64>>);
+
+impl Peers for Alone {
+    fn rank(&self) -> usize {
+        0
+    }
+    fn size(&self) -> usize {
+        1
+    }
+    fn exchange(&self, out: Vec<Vec<f64>>, _: &[usize]) -> Result<Vec<Vec<f64>>, String> {
+        Ok(out)
+    }
+    fn record(&self, kernel: &'static str, seconds: f64) {
+        if let Ok(mut times) = self.0.lock() {
+            *times.entry(kernel).or_default() += seconds;
+        }
+    }
+}
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    run(&args)
+    let alone = Arc::new(Alone::default());
+    let peers: Arc<dyn Peers> = alone.clone();
+    scope(peers, || run(&args))?;
+    if let Ok(times) = alone.0.lock() {
+        for (kernel, seconds) in times.iter() {
+            println!("TIME {seconds:.3} {kernel}");
+        }
+    }
+    Ok(())
 }
 
 pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
