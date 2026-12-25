@@ -79,6 +79,8 @@ the rest with 8,875 mutual interactions. The corresponding uniform
 catalog accepted zero groups and thus conveys no information about
 multipole accuracy at that angle.
 
+<!-- replay: python3 tables.py clouds -->
+
 | θ | Cloud force error, monopole | Quadrupole | Quadrupole local energy error | PM + octree, seconds |
 | ---: | ---: | ---: | ---: | ---: |
 | 0.7 | 4.8264% | 1.0501% | 0.04335% | 0.036 |
@@ -100,6 +102,8 @@ step 196, 362 and 18 particles occupied those bins respectively.
 The table reports final relative L2 canonical momentum differences
 from the **122-step** direct shared-clock calculation. The 62-step
 reference itself differs from that run by 0.001384%.
+
+<!-- replay: python3 tables.py clocks -->
 
 | Δ ln a | η | Coarse steps | Occupied levels | Direct buckets | Quadrupole 0.3 | Quadrupole 0.15 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -147,6 +151,8 @@ in reductions. The comparator tests parallel implementation error.
 Absolute force accuracy is a separate issue.
 
 ### Newton results
+
+<!-- replay: python3 tables.py nodes -->
 
 | Particles | PM | Pairs in range | Accepted groups | Total force L2 difference | Serial s | 96 ranks s |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -198,6 +204,8 @@ and both paired jobs reproduced the distributed field digest for
 every evaluation. These are elapsed seconds per force calculation
 measured through the final barrier, using the slowest rank. They
 exclude launching processes and finalizing MPI.
+
+<!-- replay: python3 tables.py paired -->
 
 | Job | A in order | B in order | Median A | Median B | Elapsed reduction |
 | --- | --- | --- | ---: | ---: | ---: |
