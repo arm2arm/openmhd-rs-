@@ -8,7 +8,7 @@
 use super::{BLOCK, Block, Domain, Face, MeshError, Polyhedron, Shape, WALL, build_cell};
 use crate::{
     search::{Parts, Search},
-    vector::{Vec3, sub},
+    vector::{Vec3, add, sub},
 };
 use mhd_parallel::peers::{Peers, exchange_sized, share, timed};
 use rayon::prelude::*;
@@ -179,6 +179,12 @@ pub(crate) fn build(
     agree(peers, outside.map(|site| MeshError::Outside(first + site)))?;
     let home = timed(Some(peers), "mesh search", || Search::new(sites));
     let cells = |block: usize| block * BLOCK..((block + 1) * BLOCK).min(sites.len());
+    // The cells of a block may lie at opposite sides of a periodic box. The box around
+    // them stays small if it holds the images beside the first of them.
+    let beside = |i: usize| {
+        let start = sites[i / BLOCK * BLOCK];
+        add(start, domain.nearest_image(sub(sites[i], start)))
+    };
     let mut done: Vec<Option<Block>> = Vec::new();
     done.resize_with(sites.len().div_ceil(BLOCK), || None);
     let mut reach = reach.to_vec();
@@ -188,7 +194,7 @@ pub(crate) fn build(
         let regions: Vec<Bounds> = open
             .par_iter()
             .map(|&block| {
-                let near = |i| around(sites[i], 2.0 * SPARE * reach[i]);
+                let near = |i| around(beside(i), 2.0 * SPARE * reach[i]);
                 cells(block).map(near).fold(NOTHING, union)
             })
             .collect();
@@ -215,7 +221,7 @@ pub(crate) fn build(
                         }
                         let range = cells(block);
                         let needed = |(i, shape): (usize, &Shape)| {
-                            let [low, high] = around(sites[i], 2.0 * shape.reach * (1.0 + 1e-9));
+                            let [low, high] = around(beside(i), 2.0 * shape.reach * (1.0 + 1e-9));
                             (0..3).all(|k| region[0][k] <= low[k] && high[k] <= region[1][k])
                         };
                         let complete = range.zip(&out.shapes).all(needed);

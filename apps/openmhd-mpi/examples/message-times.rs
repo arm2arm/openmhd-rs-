@@ -5,7 +5,7 @@ use mhd_parallel::peers::{Peers, current, share};
 use mpi::{Threading, collective::SystemOperation, traits::*};
 use std::{hint::black_box, sync::Arc, time::Instant};
 
-const CALLS: usize = 2000;
+const CALLS: usize = 200;
 /// Words that each process adds to the table, about those of the volume solver.
 const TABLE: usize = 44;
 /// Words for each of the nearest ranks, and the number of these on each side.
@@ -45,7 +45,16 @@ fn through(peers: &Arc<dyn Peers>, rounds: usize) -> Vec<(String, f64)> {
         out[r] = vec![1.0; ROW];
         counts[r] = ROW;
     }
+    // As in a transposition of a grid of 256³ complex numbers.
+    let part = (2 << 24) / size / size;
+    let counts_all: Vec<_> = (0..size)
+        .map(|r| if r == rank { 0 } else { part })
+        .collect();
+    let all: Vec<_> = counts_all.iter().map(|&n| vec![1.0; n]).collect();
     vec![
+        report("peers transpose", rounds, || {
+            peers.exchange(all.clone(), &counts_all).expect("rows");
+        }),
         report("peers sum", rounds, || {
             peers.sum(&mut [1]).expect("sum");
         }),
@@ -72,6 +81,11 @@ fn main() {
             let (own, mut found) = (vec![1.0; TABLE], vec![0.0; TABLE * size]);
             all.push(report("mpi table", rounds, || {
                 world.all_gather_into(&own[..], &mut found[..]);
+            }));
+            let part = (2 << 24) / size / size;
+            let (own, mut found) = (vec![1.0; part * size], vec![0.0; part * size]);
+            all.push(report("mpi transpose", rounds, || {
+                world.all_to_all_into(&own[..], &mut found[..]);
             }));
             all.extend(through(&current().expect("peers"), rounds));
         }

@@ -22,19 +22,19 @@ fn pack(bytes: &[u8]) -> Vec<f64> {
     let (words, rest) = bytes.as_chunks::<8>();
     let mut last = [0; 8];
     last[..rest.len()].copy_from_slice(rest);
-    let count = [bytes.len() as f64];
-    let words = words.iter().chain((!rest.is_empty()).then_some(&last));
-    count
-        .into_iter()
-        .chain(words.map(|word| f64::from_le_bytes(*word)))
-        .collect()
+    let mut out = Vec::with_capacity(words.len() + 2);
+    out.push(bytes.len() as f64);
+    out.extend(words.iter().map(|word| f64::from_le_bytes(*word)));
+    out.extend((!rest.is_empty()).then_some(f64::from_le_bytes(last)));
+    out
 }
 
 fn unpack(words: &[f64]) -> Result<Vec<u8>, String> {
     let Some((&count, words)) = words.split_first() else {
         return Ok(Vec::new());
     };
-    let mut bytes: Vec<u8> = words.iter().flat_map(|word| word.to_le_bytes()).collect();
+    let bytes: Vec<_> = words.iter().map(|word| word.to_le_bytes()).collect();
+    let mut bytes = bytes.into_flattened();
     let count = count as usize;
     if count > bytes.len() || bytes.len() - count > 7 {
         return Err("wrong length of a peer message".into());
