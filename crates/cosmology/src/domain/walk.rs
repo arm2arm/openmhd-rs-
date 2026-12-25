@@ -8,9 +8,9 @@ use crate::{
 };
 use mhd_core::dot;
 use mhd_parallel::reduction::Reductions;
+use std::ops::Range;
 
 pub(super) const CLOCKS: usize = 17;
-const BATCH: usize = 16;
 
 /// Factor of every pair, or a factor for each pair clock. A pair follows the
 /// faster of its two members.
@@ -58,6 +58,15 @@ enum At {
     Absent(usize),
 }
 
+/// Neighbouring sources of one tree.
+#[derive(Clone)]
+struct Run {
+    tree: usize,
+    members: Range<usize>,
+    /// Whether the pairs count here, and not with their other member.
+    left: bool,
+}
+
 struct Walk<'a> {
     f: &'a Forest,
     law: &'a Law,
@@ -70,6 +79,8 @@ struct Walk<'a> {
     path_field: Vec<Field>,
     local: Vec<Field>,
     accel: Vec<Vec3>,
+    /// Near sources of each leaf, at its first particle.
+    lists: Vec<Vec<Run>>,
     phi: Vec<f64>,
     counts: Counts,
     cost: u64,
@@ -153,7 +164,7 @@ impl<'a> Walk<'a> {
             return;
         }
         if node.children.is_empty() {
-            self.leaves(node, node, tree, true, true);
+            // The own leaf is always the first of the list.
             return;
         }
         for (i, &a) in node.children.iter().enumerate() {
@@ -194,10 +205,8 @@ impl<'a> Walk<'a> {
         }
         let (target_leaf, source_leaf) = (self.leaf(target), self.leaf(source));
         if target_leaf && source_leaf {
-            if let At::Cell(c, _) = source
-                && let Some(tree) = &self.f.trees[c]
-            {
-                self.leaves(t, s, tree, left, false);
+            if let At::Cell(c, _) = source {
+                self.leaves(t, s, c, left);
             }
             return;
         }
@@ -268,56 +277,132 @@ impl<'a> Walk<'a> {
         }
     }
 
-    fn leaves(&mut self, t: &Node, s: &Node, source: &Grown, left: bool, same: bool) {
-        let tree = self.tree;
-        let kernel = self.law.kernel;
-        let square_cutoff = kernel.cutoff * kernel.cutoff;
-        let mut near = 0;
-        for p in t.members.clone() {
-            let (x, bin) = (tree.position[p], tree.bin[p]);
-            let mut sum = [0.; 3];
-            let mut phi = 0.;
-            let mut first = s.members.start;
-            // Select the pairs inside the cutoff first, then apply the law.
-            while first < s.members.end {
-                let last = (first + BATCH).min(s.members.end);
-                let mut row = [([0.; 3], 0.); BATCH];
-                for (slot, &y) in row.iter_mut().zip(&source.position[first..last]) {
-                    let d = nearest(x, y, self.f.length);
-                    *slot = (d, dot(d, d));
-                }
-                for (q, &(delta, square)) in (first..last).zip(&row) {
-                    if square >= square_cutoff || same && p == q {
-                        continue;
-                    }
-                    let clock = bin.max(source.bin[q]);
-                    let g = self.law.gravity * self.factor(clock);
-                    if g == 0. {
-                        continue;
-                    }
-                    near += 1;
-                    let m = g * source.mass[q];
-                    add_scaled(&mut sum, m * self.law.radial(square), delta);
-                    if self.potential {
-                        phi += m * kernel.potential(square.sqrt(), self.shift);
-                    }
-                    if left && (!same || q > p) {
-                        self.counts.exact += 1;
-                        let slot = self.slot(clock);
-                        self.counts.covered[slot] += 1;
-                    }
-                }
-                first = last;
-            }
-            add_scaled(&mut self.accel[p], 1., sum);
-            self.phi[p] += phi;
+    /// Notes the sources of a leaf for [`Walk::near`]. Neighbours in the list become one.
+    fn leaves(&mut self, t: &Node, s: &Node, source: usize, left: bool) {
+        let list = &mut self.lists[t.members.start];
+        self.cost += 2;
+        if let Some(last) = list.last_mut()
+            && (last.tree, last.left, last.members.end) == (source, left, s.members.start)
+        {
+            last.members.end = s.members.end;
+            return;
         }
-        self.cost += (t.members.len() * s.members.len()) as u64 + 8 * near;
+        list.push(Run {
+            tree: source,
+            members: s.members.clone(),
+            left,
+        });
+    }
+
+    /// The pull of all listed sources on the particles of a leaf.
+    fn near(&mut self, t: &Node, sources: &mut Sources, bins: &mut Vec<u8>) {
+        let list = std::mem::take(&mut self.lists[t.members.start]);
+        let (tree, law, length) = (self.tree, self.law, self.f.length);
+        let (own, others) = (t.members.clone(), list.iter());
+        let count = own.len() + others.clone().map(|run| run.members.len()).sum::<usize>();
+        sources.resize(count);
+        bins.clear();
+        // Each pair inside the leaf counts from both sides.
+        let mut k = 0;
+        for q in own.clone() {
+            let place = nearest(t.center, tree.position[q], length);
+            sources.set(k, place, law.gravity * tree.mass[q], 0.5);
+            k += 1;
+        }
+        bins.extend(&tree.bin[own.clone()]);
+        for run in others {
+            let Some(source) = &self.f.trees[run.tree] else {
+                unreachable!("only imported cells are opened")
+            };
+            let count = f64::from(u8::from(run.left));
+            for q in run.members.clone() {
+                let place = nearest(t.center, source.position[q], length);
+                sources.set(k, place, law.gravity * source.mass[q], count);
+                k += 1;
+            }
+            bins.extend(&source.bin[run.members.clone()]);
+        }
+        // In a large leaf the nearest image of a source depends on the particle.
+        let images = law.kernel.cutoff + 2. * t.radius >= 0.49 * length;
+        let shift = self.shift;
+        let mut pairs = [0.; CLOCKS];
+        for (i, p) in own.enumerate() {
+            let x = nearest(t.center, tree.position[p], length);
+            let potential = self.potential;
+            let sum = |sources: &Sources| match (images, potential) {
+                (false, false) => law.sum::<false, false>(x, sources, length, shift),
+                (false, true) => law.sum::<false, true>(x, sources, length, shift),
+                (true, false) => law.sum::<true, false>(x, sources, length, shift),
+                (true, true) => law.sum::<true, true>(x, sources, length, shift),
+            };
+            let mass = std::mem::take(sources.mass(i));
+            let found = if let Weights::Clocks(_) = self.weights {
+                self.clocked(tree.bin[p], sources, bins, &mut pairs, sum)
+            } else {
+                let found = sum(sources);
+                pairs[0] += found.pairs;
+                found
+            };
+            *sources.mass(i) = mass;
+            add_scaled(&mut self.accel[p], 1., found.pull);
+            self.phi[p] += found.potential;
+        }
+        // Whole numbers now, with both halves of each pair inside the leaf.
+        for (covered, pairs) in self.counts.covered.iter_mut().zip(pairs) {
+            self.counts.exact += pairs as u64;
+            *covered += pairs as u64;
+        }
+        self.cost += (t.members.len() * count.next_multiple_of(LANES)) as u64;
+    }
+
+    /// As one sum for all sources, with a factor for the clock of each pair.
+    fn clocked(
+        &self,
+        bin: u8,
+        sources: &mut Sources,
+        bins: &[u8],
+        pairs: &mut [f64; CLOCKS],
+        sum: impl Fn(&Sources) -> Sum,
+    ) -> Sum {
+        let masses = sources.mass.clone();
+        let counts = sources.count.clone();
+        let mut all = Sum {
+            pull: [0.; 3],
+            potential: 0.,
+            pairs: 0.,
+        };
+        let slowest = bins.iter().fold(bin, |least, &b| least.min(b.max(bin)));
+        let fastest = bins.iter().fold(bin, |most, &b| most.max(b));
+        // One pass for each clock counts its pairs too.
+        for clock in slowest..=fastest {
+            let factor = self.factor(clock);
+            if factor == 0. || !bins.iter().any(|&b| b.max(bin) == clock) {
+                continue;
+            }
+            for (k, &b) in bins.iter().enumerate() {
+                let mass = masses[k / LANES][k % LANES];
+                *sources.mass(k) = if b.max(bin) == clock {
+                    factor * mass
+                } else {
+                    0.
+                };
+            }
+            let found = sum(sources);
+            pairs[usize::from(clock)] += found.pairs;
+            all.potential += found.potential;
+            add_scaled(&mut all.pull, 1., found.pull);
+        }
+        (sources.mass, sources.count) = (masses, counts);
+        all
     }
 
     /// Shift every accepted field down to the particles.
     fn finish(&mut self) {
         let tree = self.tree;
+        let (mut sources, mut bins) = (Sources::default(), Vec::new());
+        for node in tree.nodes.iter().filter(|node| node.children.is_empty()) {
+            self.near(node, &mut sources, &mut bins);
+        }
         let root = tree.root();
         for level in 0..self.path.len() {
             let from = self.path_field[level];
@@ -422,6 +507,7 @@ impl Forest {
             path,
             local: vec![Field::default(); tree.nodes.len()],
             accel: vec![[0.; 3]; n],
+            lists: vec![Vec::new(); n],
             phi: vec![0.; n],
             counts: Counts::default(),
             cost: 0,
