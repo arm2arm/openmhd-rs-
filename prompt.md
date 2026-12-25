@@ -4007,3 +4007,9 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **20:16:00 · Claude Code (user, in this session, approximate UTC)**
 
 > so M2 runs when?
+
+**20:22:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes
+
+This answered two questions: close the M4 refinement item with its two limits written down, and start the study of dust layers without a magnetic field.
