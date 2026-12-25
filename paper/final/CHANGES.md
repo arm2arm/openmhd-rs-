@@ -1,3 +1,12 @@
+# CHANGES — version 12, 25 December 2026
+
+**New**: the merger of two star-forming galaxies is complete (2.5 Gyr). §7 gives the final numbers, and two figures were redrawn. The
+burst peaks at 13.8 solar masses per year, 8.8 times two isolated galaxies. Source: `benchmarks/galaxy/merger-3d`.
+
+**Corrected**: version 11 gave a peak of 4.7. It was written while the centres were still merging.
+
+**Changed to match**: abstract, status table, the conclusion on star-forming galaxies and the two-page overview.
+
 # CHANGES — version 11, 25 December 2026
 
 **New**: the section on AI-assisted development counts the tokens that Codex and Claude Code processed for the project from 3 November through 24 December 2026:
