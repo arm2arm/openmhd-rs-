@@ -3879,3 +3879,11 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **12:20:00 · Claude Code (user, in this session, approximate UTC)**
 
 > add dust disk colling to paper and blog once all is ready, movue and explanationa nd formalism from Papers
+
+**12:44:00 · Claude Code (user, in this session, approximate UTC)**
+
+> is this gas, dust simulations have magnetic fields?
+
+**12:46:00 · Claude Code (user, in this session, approximate UTC)**
+
+> why it is so slow:  1. The M2 waves have to pass; the last ones end around 28–30 December.
