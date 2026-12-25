@@ -6,6 +6,7 @@
 //! y with the velocity -q Ω x, where x = 0 is the middle of the box.
 
 use crate::{
+    dust::Dust,
     gas::{Conserved, Gas, GasError, OWED},
     layer::Layer,
     system::settle,
@@ -103,6 +104,7 @@ pub struct DiscBox {
     pub limits: Limits,
     pub physics: Physics,
     pub gas: Gas,
+    pub dust: Option<Dust>,
     pub time: f64,
     pub steps: u64,
     /// Steps of the gas that were refused and repeated with half the length.
@@ -127,6 +129,7 @@ impl DiscBox {
             limits,
             physics,
             gas,
+            dust: None,
             time: 0.0,
             steps: 0,
             repeated: 0,
@@ -136,6 +139,13 @@ impl DiscBox {
         };
         disc.attract()?;
         Ok(disc)
+    }
+
+    /// Adds dust, whose mass also attracts.
+    pub fn with_dust(mut self, dust: Dust) -> Result<Self, DiscError> {
+        self.dust = Some(dust);
+        self.attract()?;
+        Ok(self)
     }
 
     /// Velocity of a cell relative to the undisturbed orbit through its centre.
@@ -152,7 +162,8 @@ impl DiscBox {
             .into_par_iter()
             .map(|cell| {
                 let [x, y, z] = domain.wrap(gas.center(cell));
-                [x, y, z, gas.cells[cell].mass]
+                let dust = self.dust.as_ref().map_or(0.0, |dust| dust.cells[cell].mass);
+                [x, y, z, gas.cells[cell].mass + dust]
             })
             .collect();
         (self.pull, self.potential) = if let Some((layer, constant)) = self.physics.gravity {
@@ -185,6 +196,10 @@ impl DiscBox {
     fn kick(&mut self, dt: f64) {
         let cells = self.gas.cells.par_iter_mut().zip(&self.pull);
         cells.for_each(|(cell, pull)| cell.kick(scale(dt, *pull)));
+        if let Some(dust) = &mut self.dust {
+            let cells = dust.cells.par_iter_mut().zip(&self.pull);
+            cells.for_each(|(cell, pull)| cell.kick(scale(dt, *pull)));
+        }
     }
 
     /// Coriolis force and tide for a time `dt` at fixed places. They turn the
@@ -195,14 +210,16 @@ impl DiscBox {
             .into_par_iter()
             .map(|cell| self.orbit.flow(&self.gas.domain, self.gas.center(cell)[0]))
             .collect();
-        let cells = self.gas.cells.par_iter_mut();
-        cells
-            .zip(flows)
-            .for_each(|(cell, flow): (&mut Conserved, f64)| {
-                let [u, v, _] = cell.velocity();
-                let v = v - flow;
-                cell.kick([u * (cos - 1.0) + v * sin, v * (cos - 1.0) - u * sin, 0.0]);
-            });
+        let change = |[u, v, _]: Vec3, flow: f64| {
+            let v = v - flow;
+            [u * (cos - 1.0) + v * sin, v * (cos - 1.0) - u * sin, 0.0]
+        };
+        let cells = self.gas.cells.par_iter_mut().zip(&flows);
+        cells.for_each(|(cell, flow)| cell.kick(change(cell.velocity(), *flow)));
+        if let Some(dust) = &mut self.dust {
+            let cells = dust.cells.par_iter_mut().zip(&flows);
+            cells.for_each(|(cell, flow)| cell.kick(change(cell.velocity(), *flow)));
+        }
     }
 
     fn cool(&mut self, dt: f64) {
@@ -226,31 +243,55 @@ impl DiscBox {
     pub fn step(&mut self, end: f64) -> Result<(), DiscError> {
         let left = end - self.time;
         let mut part = 1.0;
-        let pace = self.gas.prepare().courant;
+        let pace = {
+            let prepared = self.gas.prepare();
+            let dust = self.dust.as_ref().map_or(f64::INFINITY, |dust| {
+                dust.courant(&self.gas, &prepared.velocities)
+            });
+            prepared.courant.min(dust)
+        };
         let dt = loop {
             let safe = part * self.fall_step().min(self.limits.courant * pace);
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
             let before = self.gas.cells.clone();
+            let dust_before = self.dust.as_ref().map(|dust| dust.cells.clone());
             self.kick(0.5 * dt);
             self.turn(0.5 * dt);
-            let prepared = self.gas.prepare();
+            let mut prepared = self.gas.prepare();
+            let ready = self
+                .dust
+                .as_ref()
+                .map(|dust| dust.prepare(&self.gas, &mut prepared, dt));
             match self.gas.step(&prepared, dt) {
-                Ok(lags) => {
+                Ok(moved) => {
                     // As in `system`: the work of gravity on the mass that moved
                     // between cells. The Coriolis force does no work.
                     let floor = self.gas.floor;
-                    let cells = self.gas.cells.par_iter_mut().zip(lags).zip(&self.pull);
+                    let cells = self
+                        .gas
+                        .cells
+                        .par_iter_mut()
+                        .zip(&moved.lags)
+                        .zip(&self.pull);
                     cells.for_each(|((cell, lag), pull)| {
-                        cell.tracers[OWED] += dot(lag, *pull);
+                        cell.tracers[OWED] += dot(*lag, *pull);
                         settle(floor, cell);
                     });
+                    if let (Some(dust), Some(ready)) = (&mut self.dust, &ready) {
+                        dust.flow(&self.gas, ready, &moved, dt)
+                            .map_err(DiscError::Gas)?;
+                        dust.drag(&mut self.gas, ready, dt);
+                    }
                     self.time = if count == 1.0 { end } else { self.time + dt };
                     break dt;
                 }
                 Err(error) => {
                     self.gas.cells = before;
+                    if let (Some(dust), Some(before)) = (&mut self.dust, dust_before) {
+                        dust.cells = before;
+                    }
                     self.repeated += 1;
                     part *= 0.5;
                     if part < 1e-6 {

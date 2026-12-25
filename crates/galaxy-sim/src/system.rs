@@ -374,7 +374,7 @@ impl System {
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
             let lags = match self.gas.step(&prepared, dt) {
-                Ok(lags) => lags,
+                Ok(moved) => moved.lags,
                 Err(error) => {
                     self.ledger.repeated += 1;
                     part *= 0.5;

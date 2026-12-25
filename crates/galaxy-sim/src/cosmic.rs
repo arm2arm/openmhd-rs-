@@ -410,7 +410,7 @@ impl Universe {
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let ds = left / count;
             let lags = match self.gas.step(&prepared, ds) {
-                Ok(lags) => lags,
+                Ok(moved) => moved.lags,
                 Err(error) => {
                     self.repeated += 1;
                     part *= 0.5;

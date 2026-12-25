@@ -6,7 +6,7 @@
 
 use crate::{
     vector::{Vec3, add, dot, norm, scale, shift, sub},
-    voronoi::{Domain, Mesh, MeshError, Shape, WALL},
+    voronoi::{Domain, Face, Mesh, MeshError, Shape, WALL},
 };
 use mhd_parallel::peers::{map_rows, noted, own_range};
 use rayon::prelude::*;
@@ -297,7 +297,7 @@ impl Gas {
     }
 
     /// Radius of a round cell. For a flat cell, a length nearer to its thickness.
-    fn thickness(&self, cell: usize) -> f64 {
+    pub(crate) fn thickness(&self, cell: usize) -> f64 {
         let area: f64 = self
             .mesh
             .faces_of(cell)
@@ -362,6 +362,7 @@ impl Gas {
             slopes,
             velocities,
             courant,
+            push: Vec::new(),
         }
     }
 
@@ -433,125 +434,42 @@ impl Gas {
         velocity
     }
 
-    /// Gradients of all fields: least squares over the neighbours, not limited.
+    /// Gradients of all fields, not limited.
     fn slopes(&self, cell: usize, states: &[Primitive]) -> [Vec3; FIELDS] {
-        let here = states[cell].row();
-        let center = self.mesh.shapes[cell].center;
-        let mut matrix = [[0.0; 3]; 3];
-        let mut right = [[0.0; 3]; FIELDS];
-        for &index in self.mesh.faces_of(cell) {
-            let face = &self.mesh.faces[index as usize];
-            let (row, offset);
-            if face.right == WALL {
-                row = states[cell].mirrored(face.normal).row();
-                let depth = dot(sub(face.from_left, center), face.normal);
-                offset = scale(2.0 * depth, face.normal);
-            } else {
-                let left = face.left as usize == cell;
-                let other = if left { face.right } else { face.left } as usize;
-                let place = if left {
-                    face.offset
-                } else {
-                    scale(-1.0, face.offset)
-                };
-                let boost = if left { face.boost } else { -face.boost };
-                row = states[other].boosted(boost).row();
-                offset = sub(add(place, self.mesh.shapes[other].center), center);
-            }
-            let weight = face.area / dot(offset, offset);
-            for a in 0..3 {
-                for b in 0..3 {
-                    matrix[a][b] += weight * offset[a] * offset[b];
-                }
-            }
-            for k in 0..FIELDS {
-                right[k] = shift(right[k], weight * (row[k] - here[k]), offset);
-            }
-        }
-        let Some(inverse) = invert(matrix) else {
-            return [[0.0; 3]; FIELDS];
-        };
-        right.map(|r| inverse.map(|line| dot(line, r)))
+        gradients(
+            &self.mesh,
+            cell,
+            states[cell].row(),
+            |other, boost| states[other].boosted(boost).row(),
+            |normal| states[cell].mirrored(normal).row(),
+        )
     }
 
-    /// Shrinks the gradients of a cell so that no value at a face centre leaves
-    /// the range of the cell and its neighbours, with one exception. The value
-    /// may go as far as the neighbour's own gradient puts it. At a smooth
-    /// maximum or minimum both sides agree there, for a parabola exactly. Next
-    /// to a jump they do not, because the gradient beyond it is small.
-    ///
-    /// Beyond that, 5% of the range is free. Without it the noise of a moving
-    /// mesh triggers the limiter in smooth flow, and sound waves lose their
-    /// second order. The part of a velocity is also at most 5% of the speed of
-    /// sound. Density, pressure and tracer masses keep half of the lowest value.
+    /// The part of a velocity beyond the range of the neighbours is also at most 5%
+    /// of the speed of sound. Density, pressure and tracer masses keep half of the
+    /// lowest value.
     fn limited(&self, cell: usize, states: &[Primitive], all: &[[Vec3; FIELDS]]) -> [Vec3; FIELDS] {
-        let here = states[cell].row();
-        let center = self.mesh.shapes[cell].center;
-        let mut slopes = all[cell];
-        let (mut low, mut high) = (here, here);
-        // The face centre from the centre of the cell, and the neighbour's value there.
-        let sides: Vec<_> = self
-            .mesh
-            .faces_of(cell)
-            .iter()
-            .map(|&index| {
-                let face = &self.mesh.faces[index as usize];
-                if face.right == WALL {
-                    let row = states[cell].mirrored(face.normal).row();
-                    return (sub(face.from_left, center), row, row);
-                }
-                let left = face.left as usize == cell;
-                let from_right = sub(face.from_left, face.offset);
-                let (other, near, far) = if left {
-                    (face.right as usize, face.from_left, from_right)
+        limit(
+            &self.mesh,
+            cell,
+            all,
+            states[cell].row(),
+            |other, boost| states[other].boosted(boost).row(),
+            |normal| states[cell].mirrored(normal).row(),
+            |k, free, floor| {
+                if (1..4).contains(&k) {
+                    (free.min(OVERSHOOT * self.sound(cell)), f64::NEG_INFINITY)
+                } else if k == 5 + OWED {
+                    (free, f64::NEG_INFINITY)
                 } else {
-                    (face.left as usize, from_right, face.from_left)
-                };
-                let boost = if left { face.boost } else { -face.boost };
-                let row = states[other].boosted(boost).row();
-                let place = sub(far, self.mesh.shapes[other].center);
-                let beyond = std::array::from_fn(|k| row[k] + dot(all[other][k], place));
-                (sub(near, center), row, beyond)
-            })
-            .collect();
-        for (_, row, _) in &sides {
-            for k in 0..FIELDS {
-                low[k] = low[k].min(row[k]);
-                high[k] = high[k].max(row[k]);
-            }
-        }
-        for k in 0..FIELDS {
-            let mut part = 1.0_f64;
-            let mut free = OVERSHOOT * (high[k] - low[k]);
-            let mut floor = 0.5 * low[k];
-            if (1..4).contains(&k) {
-                free = free.min(OVERSHOOT * self.sound(cell));
-                floor = f64::NEG_INFINITY;
-            } else if k == 5 + OWED {
-                floor = f64::NEG_INFINITY;
-            }
-            for (place, _, beyond) in &sides {
-                let change = dot(slopes[k], *place);
-                let room = if change > 0.0 {
-                    high[k].max(beyond[k]) + free - here[k]
-                } else {
-                    (low[k].min(beyond[k]) - free).max(floor) - here[k]
-                };
-                if change != 0.0 {
-                    part = part.min(room / change);
+                    (free, floor)
                 }
-            }
-            slopes[k] = scale(part, slopes[k]);
-        }
-        slopes
+            },
+        )
     }
 
     /// Advances the gas by one step. Nothing changes if this returns an error.
-    ///
-    /// Returns for each cell how much farther its mass moved than its momentum
-    /// says: the sum of mass times displacement, minus momentum times `dt`. It
-    /// is small, and gravity needs it to do the right amount of work.
-    pub fn step(&mut self, prepared: &Prepared, dt: f64) -> Result<Vec<Vec3>, GasError> {
+    pub fn step(&mut self, prepared: &Prepared, dt: f64) -> Result<Moved, GasError> {
         let Prepared {
             states,
             slopes,
@@ -603,7 +521,11 @@ impl Gas {
             let predicted: Vec<_> = (0..self.len())
                 .into_par_iter()
                 .map(|cell| {
-                    let next = self.predict(&states[cell], &slopes_now[cell], velocities[cell], dt);
+                    let mut next =
+                        self.predict(&states[cell], &slopes_now[cell], velocities[cell], dt);
+                    if let Some(push) = prepared.push.get(cell) {
+                        next.velocity = add(next.velocity, *push);
+                    }
                     let next = if next.usable() { next } else { states[cell] };
                     turned.get(cell).map_or(next, |boost| next.boosted(*boost))
                 })
@@ -719,15 +641,21 @@ impl Gas {
         let lags = self.lags(new_mesh, speeds, &cells, [&first, &second], &slips, dt);
         self.added += added;
         self.cells = cells;
-        if let Some(mesh) = mesh {
+        let old = mesh.map(|mesh| {
             self.sites = sites;
-            self.mesh = mesh;
             self.domain = domain;
-        }
-        Ok(lags)
+            std::mem::replace(&mut self.mesh, mesh)
+        });
+        Ok(Moved {
+            lags,
+            old,
+            velocities: [velocities, velocities_after],
+            turned,
+            slips,
+        })
     }
 
-    /// See [`Gas::step`]. Half of the mass through a face counts for each side,
+    /// See [`Moved::lags`]. Half of the mass through a face counts for each side,
     /// moved between the mean centres of the two cells.
     fn lags(
         &self,
@@ -840,11 +768,7 @@ impl Gas {
                     let right = face.right as usize;
                     let outer = reconstruct(right, sub(face.from_left, face.offset));
                     let outer = outer.boosted(face.boost);
-                    let (a, mut b) = (velocities[left], velocities[right]);
-                    b[1] += face.boost;
-                    let from_middle = shift(face.from_left, -0.5, face.offset);
-                    let turn = dot(sub(a, b), from_middle) / dot(face.offset, face.offset);
-                    let frame = shift(scale(0.5, add(a, b)), turn, face.offset);
+                    let frame = face_velocity(face, velocities);
                     let row = moving_flux(&inner, &outer, face.normal, frame, self.gamma);
                     (row, dot(frame, face.normal))
                 };
@@ -917,8 +841,137 @@ impl Gas {
     }
 }
 
+/// Gradients of the fields of a cell: least squares over the neighbours. `row` gives
+/// the fields of another cell with a velocity added along y, and `mirror` those
+/// behind a wall.
+pub(crate) fn gradients<const N: usize>(
+    mesh: &Mesh,
+    cell: usize,
+    here: [f64; N],
+    row: impl Fn(usize, f64) -> [f64; N],
+    mirror: impl Fn(Vec3) -> [f64; N],
+) -> [Vec3; N] {
+    let center = mesh.shapes[cell].center;
+    let mut matrix = [[0.0; 3]; 3];
+    let mut right = [[0.0; 3]; N];
+    for &index in mesh.faces_of(cell) {
+        let face = &mesh.faces[index as usize];
+        let (there, offset);
+        if face.right == WALL {
+            there = mirror(face.normal);
+            let depth = dot(sub(face.from_left, center), face.normal);
+            offset = scale(2.0 * depth, face.normal);
+        } else {
+            let left = face.left as usize == cell;
+            let other = if left { face.right } else { face.left } as usize;
+            let place = if left {
+                face.offset
+            } else {
+                scale(-1.0, face.offset)
+            };
+            there = row(other, if left { face.boost } else { -face.boost });
+            offset = sub(add(place, mesh.shapes[other].center), center);
+        }
+        let weight = face.area / dot(offset, offset);
+        for a in 0..3 {
+            for b in 0..3 {
+                matrix[a][b] += weight * offset[a] * offset[b];
+            }
+        }
+        for k in 0..N {
+            right[k] = shift(right[k], weight * (there[k] - here[k]), offset);
+        }
+    }
+    let Some(inverse) = invert(matrix) else {
+        return [[0.0; 3]; N];
+    };
+    right.map(|r| inverse.map(|line| dot(line, r)))
+}
+
+/// Shrinks the gradients `all[cell]` so that no value at a face centre leaves the
+/// range of the cell and its neighbours, with one exception. The value may go as
+/// far as the neighbour's own gradient puts it. At a smooth maximum or minimum both
+/// sides agree there, for a parabola exactly. Next to a jump they do not, because
+/// the gradient beyond it is small.
+///
+/// Beyond that, 5% of the range is free. Without it the noise of a moving mesh
+/// triggers the limiter in smooth flow, and sound waves lose their second order.
+/// `bounds` may change this part, and half of the lowest value as the least one,
+/// for each field. See [`gradients`] for `row` and `mirror`.
+pub(crate) fn limit<const N: usize>(
+    mesh: &Mesh,
+    cell: usize,
+    all: &[[Vec3; N]],
+    here: [f64; N],
+    row: impl Fn(usize, f64) -> [f64; N],
+    mirror: impl Fn(Vec3) -> [f64; N],
+    bounds: impl Fn(usize, f64, f64) -> (f64, f64),
+) -> [Vec3; N] {
+    let center = mesh.shapes[cell].center;
+    let mut slopes = all[cell];
+    let (mut low, mut high) = (here, here);
+    // The face centre from the centre of the cell, and the neighbour's value there.
+    let sides: Vec<_> = mesh
+        .faces_of(cell)
+        .iter()
+        .map(|&index| {
+            let face = &mesh.faces[index as usize];
+            if face.right == WALL {
+                let there = mirror(face.normal);
+                return (sub(face.from_left, center), there, there);
+            }
+            let left = face.left as usize == cell;
+            let from_right = sub(face.from_left, face.offset);
+            let (other, near, far) = if left {
+                (face.right as usize, face.from_left, from_right)
+            } else {
+                (face.left as usize, from_right, face.from_left)
+            };
+            let there = row(other, if left { face.boost } else { -face.boost });
+            let place = sub(far, mesh.shapes[other].center);
+            let beyond = std::array::from_fn(|k| there[k] + dot(all[other][k], place));
+            (sub(near, center), there, beyond)
+        })
+        .collect();
+    for (_, there, _) in &sides {
+        for k in 0..N {
+            low[k] = low[k].min(there[k]);
+            high[k] = high[k].max(there[k]);
+        }
+    }
+    for k in 0..N {
+        let mut part = 1.0_f64;
+        let (free, floor) = bounds(k, OVERSHOOT * (high[k] - low[k]), 0.5 * low[k]);
+        for (place, _, beyond) in &sides {
+            let change = dot(slopes[k], *place);
+            let room = if change > 0.0 {
+                high[k].max(beyond[k]) + free - here[k]
+            } else {
+                (low[k].min(beyond[k]) - free).max(floor) - here[k]
+            };
+            if change != 0.0 {
+                part = part.min(room / change);
+            }
+        }
+        slopes[k] = scale(part, slopes[k]);
+    }
+    slopes
+}
+
+/// Velocity at the centre of the face between two cells, from those of their sites.
+pub(crate) fn face_velocity(face: &Face, velocities: &[Vec3]) -> Vec3 {
+    let (a, mut b) = (
+        velocities[face.left as usize],
+        velocities[face.right as usize],
+    );
+    b[1] += face.boost;
+    let from_middle = shift(face.from_left, -0.5, face.offset);
+    let turn = dot(sub(a, b), from_middle) / dot(face.offset, face.offset);
+    shift(scale(0.5, add(a, b)), turn, face.offset)
+}
+
 /// Fewest cells that a thread takes at once.
-const GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
+pub(crate) const GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
 
 /// What a step needs from the old mesh.
 pub struct Prepared {
@@ -927,6 +980,33 @@ pub struct Prepared {
     pub velocities: Vec<Vec3>,
     /// Smallest cell radius over signal speed.
     pub courant: f64,
+    /// What other matter adds to the velocity of each cell during the step, or
+    /// nothing. Only the fluxes at the end of the step use it. The caller changes
+    /// the momentum of the cells afterwards.
+    pub push: Vec<Vec3>,
+}
+
+impl Prepared {
+    /// Acceleration of a cell by its pressure.
+    pub fn pressed(&self, cell: usize) -> Vec3 {
+        scale(-1.0 / self.states[cell].density, self.slopes[cell][4])
+    }
+}
+
+/// What a step did, for other matter in the same cells.
+pub struct Moved {
+    /// How much farther the mass of each cell moved than its momentum says: the sum
+    /// of mass times displacement, minus momentum times the time. It is small, and
+    /// gravity needs it to do the right amount of work.
+    pub lags: Vec<Vec3>,
+    /// The mesh before the step, if it changed.
+    pub(crate) old: Option<Mesh>,
+    /// Velocities of the sites at the start and at the end.
+    pub(crate) velocities: [Vec<Vec3>; 2],
+    /// What each cell gained along y by leaving through a side in x. Empty if none did.
+    pub(crate) turned: Vec<f64>,
+    /// Volumes moved through the faces of the new mesh, from right to left, or nothing.
+    pub(crate) slips: Vec<f64>,
 }
 
 /// Radius of a sphere with the volume of the cell.
