@@ -174,3 +174,28 @@ C4 restarts from 8³ with revision `0d36366c`, which accepts this pair. A unit
 test now compares such a path on two and three processes with one process, bit for
 bit. The 64³ cases start only after all 36 smaller ones have finished. Nothing
 else changes.
+
+**Second amendment to C4, 25 December 2026, 13:31 UTC. The owner decided this
+before any 64³ wave on deforming cells had finished in either stage.** Every
+interval of C3 on displaced deforming cells takes 75 minutes, and the first cells
+cross the edge of the box in interval 53 of 128. From there the program of C3
+searches neighbours in larger boxes. At 32³ its intervals became three times
+longer at the same point, while those of C4 did not. The two displaced cases of
+C3 would end between 6 and 9 January. What changes:
+
+* C4 alone decides the four families on deforming cells: standing and travelling
+  waves on regular and on displaced cells. The rule that a family fails if it
+  fails in either stage remains for the eight fixed and rigid families.
+* All C02 criteria stay as they are, and so do the divergence criteria.
+* C3 on displaced deforming cells stops after 52 of 128 intervals. Its output is
+  kept and reported. C3 on regular deforming cells continues. Its result is
+  reported and does not decide.
+* A C4 case may continue on another number of nodes, processes and threads, and
+  on other nodes of the cluster. The executable stays the same. One interval of
+  the standing wave was repeated on one node of 96 cores with two, four and eight
+  processes on regular cells, and with four and eight on displaced cells. All
+  five checkpoints equal those of the running cases, byte for byte.
+
+Known at this time: C3 had finished 64 and more intervals on regular and 52 on
+displaced deforming cells, C4 between 23 and 29. The errors of the two stages were
+equal in all printed digits wherever both existed.
