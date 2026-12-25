@@ -80,3 +80,12 @@ fn a_parabolic_orbit_has_no_energy_and_the_right_spin() {
     assert!((spin * spin / (2.0 * GRAVITY * 4.0 * 8.0) - 1.0).abs() < 1e-12);
     assert!((3.0 * xa[0] + xb[0]).abs() < 1e-12 && (3.0 * va[0] + vb[0]).abs() < 1e-12);
 }
+
+#[test]
+fn a_heavy_disk_forms_its_bar_sooner() {
+    // Fujii et al. (2018): 0.146 exp(1.38 / share) Gyr.
+    let time = |galaxy: Galaxy| 0.146 * (1.38 / galaxy.disk_share()).exp();
+    let [usual, barred] = [Galaxy::default(), Galaxy::barred()].map(time);
+    println!("time until the bar: {usual:.2} and {barred:.2} Gyr");
+    assert!(usual > 2.5 && barred < 1.2);
+}

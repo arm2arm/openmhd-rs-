@@ -58,6 +58,33 @@ impl Default for Galaxy {
     }
 }
 
+impl Galaxy {
+    /// A galaxy whose disk dominates inside two scale lengths, so that it forms a bar.
+    ///
+    /// The disk holds the part [`Galaxy::disk_share`] of the pull there. Fujii et al.
+    /// (2018, MNRAS 477, 1451) find that the bar needs `0.146 exp(1.38 / share)` Gyr.
+    pub fn barred() -> Self {
+        Self {
+            halo_mass: 50.0,
+            bulge_mass: 0.4,
+            disk_mass: 5.0,
+            gas_mass: 0.5,
+            ..Self::default()
+        }
+    }
+
+    /// Part of the squared circular speed at 2.2 scale lengths that is due to the disk.
+    pub fn disk_share(&self) -> f64 {
+        let r = 2.2 * self.disk_scale;
+        let rest = Self {
+            disk_mass: 0.0,
+            gas_mass: 0.0,
+            ..*self
+        };
+        1.0 - rest.circular(r) / self.circular(r)
+    }
+}
+
 /// Numbers of particles and cells of one galaxy.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Counts {
