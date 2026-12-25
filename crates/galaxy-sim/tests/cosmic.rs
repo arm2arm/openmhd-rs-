@@ -290,8 +290,11 @@ fn a_divided_box_has_the_bits_of_a_whole_one() {
     let wave = |q: f64| 0.05 * (TAU * q).sin();
     let begin = || waves(16, 0.1, 0.05, wave, wave, |_| 1.0);
     let results = |universe: &mut Universe| {
-        for _ in 0..3 {
+        for step in 0..4 {
             universe.step(1.0).unwrap();
+            if step == 1 {
+                universe.sort().unwrap();
+            }
         }
         universe.weigh().unwrap();
         let sums = (
@@ -342,4 +345,41 @@ fn a_divided_box_has_the_bits_of_a_whole_one() {
             });
         });
     }
+}
+
+#[test]
+fn sorting_moves_matter_only_in_memory() {
+    let wave = |q: f64| 0.05 * (TAU * q).sin();
+    let mut universe = waves(12, 0.1, 0.05, wave, wave, |_| 1.0);
+    universe.step(1.0).unwrap();
+    let rows = |universe: &Universe| {
+        let gas = &universe.gas;
+        let cells = (0..gas.len()).map(|i| {
+            let shape = gas.mesh.shapes[i];
+            (gas.sites[i], gas.cells[i], shape.volume, universe.pull()[i])
+        });
+        let dark = universe.dark.iter().enumerate();
+        let dark = dark.map(|(i, p)| (*p, universe.pull()[gas.len() + i]));
+        let (mut cells, mut dark): (Vec<_>, Vec<_>) = (cells.collect(), dark.collect());
+        let near = |a: Vec3, b: Vec3| (0..3).map(|k| (a[k] - b[k]).abs()).fold(0.0, f64::max);
+        let steps = cells.windows(2).map(|pair| near(pair[0].0, pair[1].0));
+        let step = steps.sum::<f64>() / cells.len() as f64;
+        cells.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+        dark.sort_by(|a, b| a.0.position.partial_cmp(&b.0.position).unwrap());
+        (cells, dark, step)
+    };
+    let before = rows(&universe);
+    universe.sort().unwrap();
+    let after = rows(&universe);
+    assert_eq!(before.0.len(), after.0.len());
+    for (a, b) in before.0.iter().zip(&after.0) {
+        assert_eq!((a.0, a.1, a.3), (b.0, b.1, b.3));
+        assert!((a.2 / b.2 - 1.0).abs() < 1e-9);
+    }
+    assert_eq!(before.1, after.1);
+    assert!(
+        after.2 < 1.5 / 12.0,
+        "neighbours in memory are {} apart",
+        after.2
+    );
 }

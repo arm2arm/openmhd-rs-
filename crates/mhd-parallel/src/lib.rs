@@ -29,6 +29,12 @@ pub fn with_threads<T: Send>(threads: usize, work: impl FnOnce() -> T + Send) ->
     with_team(std::num::NonZeroUsize::new(threads).unwrap(), work)
 }
 
+/// Runs `work` on a worker of the current Rayon pool. The parallel loops inside
+/// then start there, without waking a thread for each of them.
+pub fn on_worker<T: Send>(work: impl FnOnce() -> T + Send) -> T {
+    rayon::scope(|_| work())
+}
+
 /// Indexed collection retains input order, including deterministic first errors.
 pub fn map<T: Send>(len: usize, work: impl Fn(usize) -> T + Sync + Send) -> Vec<T> {
     map_indexed(len, std::num::NonZeroUsize::new(32).unwrap(), work)

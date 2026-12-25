@@ -38,6 +38,8 @@ const KELVIN: f64 = 2.73 * 64.0 * 64.0 / 138.0;
 const BOLTZMANN: f64 = 8.254_4e-3;
 /// Mean mass of a particle of neutral gas in proton masses.
 const NEUTRAL: f64 = 1.22;
+/// Steps after which all matter is sorted along a curve.
+const SORTED: u64 = 64;
 /// Redshifts of the stored states.
 const EPOCHS: [f64; 12] = [20.0, 10.0, 7.0, 5.0, 4.0, 3.0, 2.0, 1.5, 1.0, 0.5, 0.2, 0.0];
 
@@ -398,6 +400,11 @@ pub fn run(args: &[String]) -> Result<()> {
         while universe.a < epoch {
             let begun = Instant::now();
             universe.step(epoch)?;
+            // Matter moves away from its neighbours in memory. The rule depends on the
+            // state alone, so that restarts and the number of processes do not matter.
+            if universe.steps % SORTED == 0 {
+                universe.sort()?;
+            }
             spent += begun.elapsed().as_secs_f64();
             if universe.a >= row || universe.a >= epoch {
                 write(&mut universe)?;

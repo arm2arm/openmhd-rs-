@@ -24,6 +24,8 @@ use mhd_parallel::{
 use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
+mod order;
+
 /// The only ratio of specific heats for which the expansion drops out.
 pub const GAMMA: f64 = 5.0 / 3.0;
 

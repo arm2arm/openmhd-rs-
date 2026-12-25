@@ -282,7 +282,10 @@ fn run_with<T: Send>(
         ends: Mutex::new((ask, told)),
     };
     let value = std::thread::scope(|threads| {
-        let program = threads.spawn(move || peers::scope(Arc::new(link), work));
+        // On a worker of the team. Otherwise each parallel loop would wake another
+        // thread, which costs much more than a short loop itself.
+        let program =
+            threads.spawn(move || mhd_parallel::on_worker(|| peers::scope(Arc::new(link), work)));
         // The link closes its end when the program has finished.
         while let Ok(request) = receive(&asked, polls()) {
             if tell.send(serve(world, request)).is_err() {
