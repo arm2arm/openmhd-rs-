@@ -15,8 +15,9 @@ A production cosmological or galaxy-merger run is premature.
 
 ## Roadmap at a glance
 
-On 20 December 2026 the [roadmap](ROADMAP.md) has **96 of 141 items
-checked**. M0–M5 have 80 of 92 checked (87.0%) and 12 open (13.0%).
+On 25 December 2026 the [roadmap](ROADMAP.md) has **102 of 142 items
+checked**. M0–M5 have 85 of 92 checked (92.4%) and 7 open (7.6%). M0, M1
+and M3 are complete. The entries below are from 20 December.
 The [Slurm schedule](M5_GEOMETRY_RELEASE.md) ran all ten release-scale
 geometry cases twice. Ordinary CI verifies the archived outputs.
 The [owner-local moving MHD checks](../benchmarks/m4/moving-bins/owners/README.md)
@@ -86,7 +87,7 @@ verified 246 components. Three M2 items remain open.
 | M0 · method | 7/7 | 0 | Preserve the distinction between the equations and project choices. |
 | M1 · serial reference | 9/9 | 0 | Acceptance covers the named periodic fixed and rigid 2.5D variant. |
 | M2 · 3D moving MHD | 36/39 | 3 | Shared-face curl, evolving gauge and full-period waves. One-box advection and repeated nonlinear neighbour changes were closed by the owner with failed limits on record. |
-| M3 · MPI and Rayon | 15/16 | 1 | [Moving owner clipping](../benchmarks/m4/moving-bins/owners/geometry/README.md) and [distributed window opening](../benchmarks/m4/moving-bins/owners/geometry/opening/README.md) matched serial across two nodes. [Local quadratic fits](../benchmarks/m4/moving-bins/owners/scaling/fits/README.md) reduced the 16-rank advance time by 23.4% on the 16³ wave. [Local linear fits](../benchmarks/m4/moving-bins/owners/scaling/linear/README.md) cut that layout's median by 7.0% in a separate comparison. [Local Lloyd prediction](../benchmarks/m4/moving-bins/owners/scaling/compact/LOCAL.md) retained one quarter of the cells per rank on four ranks. [Local supported geometry](../benchmarks/m4/moving-bins/owners/scaling/compact/SUPPORTED.md) reproduced the complete reference on 12 layouts. The [last M3 item](M3_PARALLEL_RESULTS.md#parallel-work-to-complete-m3) covers the next mesh build, synchronized state and repeated inter-node scaling. |
+| M3 · MPI and Rayon | 16/16 | 0 | Closed by the owner on 25 December 2026 with a [limit](ROADMAP.md#later-work-on-distribution): every process still stores the state and the measures of all cells. With [near faces](../benchmarks/m3/near-faces/README.md) one 64³ interval with deforming cells takes 235 s on 8 nodes, and the largest process needs 5.9 GB. |
 | M4 · refinement, clocks and gravity | 13/15 | 2 | Sustained adaptive collapse, and magnetic collapse. The [MRI test](../benchmarks/m4/orbital-wave/README.md) and [individual clocks](../benchmarks/m4/wave-clocks/README.md) pass. |
 | M5 · release | 4/6 | 2 | [Two-node scaling and memory](../benchmarks/m4/moving-bins/owners/scaling/README.md) reproduced all 36 MPI trials against serial. [Scheduled geometry tests](M5_GEOMETRY_RELEASE.md) passed twice. Consolidate the full archive and verify release notices at the tag. |
 | M6a · razor-thin discs | 0/10 | 10 | Shearing sheet, gauge boundaries, gravity, cooling, transport and comparisons. |
