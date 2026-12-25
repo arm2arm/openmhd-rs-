@@ -182,7 +182,7 @@ def stars():
         with open(HERE.parent / "data" / f"{name}.tsv") as file:
             rows = list(csv.DictReader(file, delimiter="\t"))[0 if column == "kpc" else 1:]
         return np.array([[float(r["gyr"]), float(r[column])] for r in rows]).T
-    low, high, pair, alone = map(read, ("isolated-20k", "isolated-80k", "merger-partial", "control-20k"))
+    low, high, pair, alone = map(read, ("isolated-20k", "isolated-80k", "merger-20k", "control-20k"))
     distance = read("merger-distance", "kpc")
     figure, (left, middle, right) = plt.subplots(1, 3, figsize=(7.1, 2.5), gridspec_kw={"wspace": 0.26})
     left.plot(*low, color=BLUE, label="20,000 cells")
@@ -194,11 +194,12 @@ def stars():
     right.plot(alone[0], 2 * alone[1], color=BLUE, label="twice one galaxy")
     right.set_title("Encounter: star formation", fontsize=9)
     left.set_xticks([0, 0.5, 1])
-    for panel, end, top in ((left, 1.0, 8), (middle, 1.85, None), (right, 1.85, 14)):
+    right.set_yticks([0, 5, 10, 15])
+    for panel, end, top in ((left, 1.0, 8), (middle, 2.5, None), (right, 2.5, 19)):
         panel.set(xlabel="Time (Gyr)", xlim=(0, end), ylim=(0, top))
         if panel is not middle:
             panel.legend(loc="upper right", fontsize=8, handlelength=1.4)
-    save(figure, "v9_star_formation.pdf")
+    save(figure, "v12_star_formation.pdf")
     ratio = pair[1] / 2 / np.interp(pair[0], *alone)
     for start, end in ((0.05, 1.0), (1.5, 9)):
         part = (pair[0] >= start) & (pair[0] <= end)

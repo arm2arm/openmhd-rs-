@@ -61,3 +61,9 @@ front is the reason, a finer mesh must remove it. Added test, not yet run:
 **2. Cooling above 10⁸ K (25 December 2026).** The first galaxy with a hole left 44,697 cell steps without cooling in 20 million years, because
 the rates end at 10⁸ K. The galaxy program now continues free–free emission up to 10¹⁰ K, with the relativistic growth of
 Rybicki & Lightman (1979). Nothing changes below 10⁸ K. Cell steps that the model still refuses are reported.
+
+**3. Faster bubble (25 December 2026).** No limit and no physics changed. The 64³ bubble needed 65 minutes for its first radius and would
+not have finished within a day. About three quarters of that time went into gravity, which has a constant of 10⁻¹⁵ in this test and moves
+nothing. Its softening of 0.1 made most pairs direct sums, and it ran in 8 lanes only. The bubble now uses a softening of 10⁻³
+and 96 lanes, and it continues from its last state in a new job. Both meshes run again with these settings. The
+stopped run had reached the radius 0.1048 at t = 0.025, before the fitted interval. The failed 32³ result of the first run stays on record.
