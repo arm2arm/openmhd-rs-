@@ -187,8 +187,9 @@ C3 would end between 6 and 9 January. What changes:
   waves on regular and on displaced cells. The rule that a family fails if it
   fails in either stage remains for the eight fixed and rigid families.
 * All C02 criteria stay as they are, and so do the divergence criteria.
-* C3 on displaced deforming cells stops after 52 of 128 intervals. Its output is
-  kept and reported. C3 on regular deforming cells continues. Its result is
+* C3 on displaced deforming cells stops, after 53 of 128 intervals of the
+  standing wave and 52 of the travelling one. The last interval of the standing
+  wave took 10,128 s. Its output is kept and reported. C3 on regular deforming cells continues. Its result is
   reported and does not decide.
 * A C4 case may continue on another number of nodes, processes and threads, and
   on other nodes of the cluster. The executable stays the same. One interval of
@@ -196,6 +197,6 @@ C3 would end between 6 and 9 January. What changes:
   processes on regular cells, and with four and eight on displaced cells. All
   five checkpoints equal those of the running cases, byte for byte.
 
-Known at this time: C3 had finished 64 and more intervals on regular and 52 on
-displaced deforming cells, C4 between 23 and 29. The errors of the two stages were
+Known at this time: C3 had finished 64 and more intervals on regular and 52 or
+53 on displaced deforming cells, C4 between 23 and 29. The errors of the two stages were
 equal in all printed digits wherever both existed.
