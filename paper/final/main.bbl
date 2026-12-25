@@ -1,4 +1,4 @@
-\begin{thebibliography}{96}
+\begin{thebibliography}{105}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -117,11 +117,23 @@ Meshless~Voronoi developers.
 \newblock URL \url{https://crates.io/crates/meshless_voronoi}.
 \newblock Software entry (crate exttt{meshless\_voronoi}) in the repository knowledge graph.
 
+\bibitem[Dubrulle et~al.(1995)Dubrulle, Morfill, and Sterzik]{dubrulle1995}
+B.~Dubrulle, G.~Morfill, and M.~Sterzik.
+\newblock {The dust subdisk in the protoplanetary nebula}.
+\newblock \emph{Icarus}, 114:\penalty0 237--246, 1995.
+\newblock \doi{10.1006/icar.1995.1058}.
+
 \bibitem[Eddington(1916)]{eddington1916}
 A.~S. Eddington.
 \newblock {The distribution of stars in globular clusters}.
 \newblock \emph{MNRAS}, 76:\penalty0 572, 1916.
 \newblock URL \url{https://articles.adsabs.harvard.edu/pdf/1916MNRAS..76..572E}.
+
+\bibitem[Epstein(1924)]{epstein1924}
+P.~S. Epstein.
+\newblock {On the resistance experienced by spheres in their motion through gases}.
+\newblock \emph{Physical Review}, 23:\penalty0 710--733, 1924.
+\newblock \doi{10.1103/PhysRev.23.710}.
 
 \bibitem[Evrard(1988)]{evrard1988}
 August~E. Evrard.
@@ -143,12 +155,30 @@ D.~J. Fixsen.
 \newblock \doi{10.1088/0004-637X/707/2/916}.
 \newblock URL \url{https://arxiv.org/abs/0911.1955}.
 
+\bibitem[Gammie(2001)]{gammie2001}
+C.~F. Gammie.
+\newblock {Nonlinear outcome of gravitational instability in cooling, gaseous disks}.
+\newblock \emph{The Astrophysical Journal}, 553:\penalty0 174--183, 2001.
+\newblock \doi{10.1086/320631}.
+
 \bibitem[Gardiner and Stone(2008)]{gardiner2008}
 T.~A. Gardiner and J.~M. Stone.
 \newblock {An Unsplit Godunov Method for Ideal MHD via Constrained Transport in Three Dimensions}.
 \newblock arXiv:0712.2634, 2008.
 \newblock URL \url{https://arxiv.org/abs/0712.2634}.
 \newblock J.Comput.Phys.227:4123-4141,2008.
+
+\bibitem[Goldreich and Lynden-Bell(1965{\natexlab{a}})]{goldreich1965}
+P.~Goldreich and D.~Lynden-Bell.
+\newblock {II. Spiral arms as sheared gravitational instabilities}.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 130:\penalty0 125--158, 1965{\natexlab{a}}.
+\newblock \doi{10.1093/mnras/130.2.125}.
+
+\bibitem[Goldreich and Lynden-Bell(1965{\natexlab{b}})]{goldreich1965stability}
+P.~Goldreich and D.~Lynden-Bell.
+\newblock {I. Gravitational stability of uniformly rotating disks}.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 130:\penalty0 97--124, 1965{\natexlab{b}}.
+\newblock \doi{10.1093/mnras/130.2.97}.
 
 \bibitem[Gressel et~al.(2015)Gressel, Turner, Nelson, and McNally]{gressel2015}
 Oliver Gressel, Neal~J. Turner, Richard~P. Nelson, and Colin~P. McNally.
@@ -187,6 +217,12 @@ A.~Harten, P.~D. Lax, and B.~van Leer.
 \newblock SIAM Rev. 25, 35, 1983.
 \newblock Named entry in the repository knowledge graph.
 
+\bibitem[Hawley et~al.(1995)Hawley, Gammie, and Balbus]{hawley1995}
+J.~F. Hawley, C.~F. Gammie, and S.~A. Balbus.
+\newblock {Local three-dimensional magnetohydrodynamic simulations of accretion disks}.
+\newblock \emph{The Astrophysical Journal}, 440:\penalty0 742, 1995.
+\newblock \doi{10.1086/175311}.
+
 \bibitem[Hernquist(1990)]{hernquist1990}
 Lars Hernquist.
 \newblock An analytical model for spherical galaxies and bulges.
@@ -210,6 +246,12 @@ Philip~F. Hopkins.
 \newblock A new class of accurate, mesh-free hydrodynamic simulation methods.
 \newblock \emph{Monthly Notices of the Royal Astronomical Society}, 450:\penalty0 53--110, 2015.
 \newblock \doi{10.1093/mnras/stv195}.
+
+\bibitem[Huang and Bai(2022)]{huangbai2022}
+P.~Huang and X.-N. Bai.
+\newblock {A multifluid dust module in Athena++: algorithms and numerical tests}.
+\newblock \emph{The Astrophysical Journal Supplement Series}, 262:\penalty0 11, 2022.
+\newblock \doi{10.3847/1538-4365/ac76cb}.
 
 \bibitem[Hunter(2007)]{hunter2007matplotlib}
 John~D. Hunter.
@@ -540,6 +582,12 @@ K.~Takahashi and S.~Yamada.
 \newblock \doi{10.1017/S0022377813001268}.
 \newblock URL \url{https://arxiv.org/abs/1310.2330}.
 
+\bibitem[Toomre(1964)]{toomre1964}
+A.~Toomre.
+\newblock {On the gravitational stability of a disk of stars}.
+\newblock \emph{The Astrophysical Journal}, 139:\penalty0 1217, 1964.
+\newblock \doi{10.1086/147861}.
+
 \bibitem[Toro et~al.(1994)Toro, Spruce, and Speares]{toro1994hllc}
 E.~F. Toro, M.~Spruce, and W.~Speares.
 \newblock Restoration of the contact surface in the {HLL-Riemann} solver.
@@ -551,6 +599,12 @@ R.~P. van~der Marel et~al.
 \newblock {The M31 Velocity Vector. II. Radial Orbit Towards the Milky Way and Implied Local Group Mass}.
 \newblock arXiv:1205.6864, 2012.
 \newblock URL \url{https://arxiv.org/abs/1205.6864}.
+
+\bibitem[Vico et~al.(2016)Vico, Greengard, and Ferrando]{vico2016}
+F.~Vico, L.~Greengard, and M.~Ferrando.
+\newblock {Fast convolution with free-space Green's functions}.
+\newblock \emph{Journal of Computational Physics}, 323:\penalty0 191--203, 2016.
+\newblock \doi{10.1016/j.jcp.2016.07.028}.
 
 \bibitem[Virtanen et~al.(2020)Virtanen, Gommers, Oliphant, et~al.]{virtanen2020scipy}
 Pauli Virtanen, Ralf Gommers, Travis~E. Oliphant, et~al.

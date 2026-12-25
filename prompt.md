@@ -3991,3 +3991,11 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **18:07:00 · Claude Code (user, in this session, approximate UTC)**
 
 > can u preserve pr mr my unsaved works?
+
+**18:29:00 · Claude Code (user, in this session, approximate UTC)**
+
+> any progress?
+
+**20:03:00 · Claude Code (user, in this session, approximate UTC)**
+
+> Add gas and dust disk theory description and simulation results in the blog post and paper
