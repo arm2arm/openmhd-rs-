@@ -4,7 +4,7 @@
 We have presented OpenMHD-RS, an independent Rust implementation of vector-potential
 magnetohydrodynamics on moving Voronoi meshes, together with the complete method it
 implements, its verification ladder, parallel performance, first cosmological and galaxy
-experiments and an auditable development record. Eight conclusions can be drawn.
+experiments and an auditable development record. Nine conclusions can be drawn.
 
 \begin{enumerate}
   \item \textbf{The vector-potential moving-mesh method is implementable independently and
@@ -38,6 +38,9 @@ experiments and an auditable development record. Eight conclusions can be drawn.
         earlier, faulty version passed the same limits with a star formation rate several times too low, so
         such limits are necessary but not sufficient. Two such galaxies merge
         within $2.5$~Gyr. In the burst that follows, stars form up to $8.8$ times faster than in two isolated galaxies, so far at one resolution.
+  \item \textbf{A cooling disc of gas and dust holds the predicted balance, without a magnetic field.} The stress of its spiral waves
+        pays for the cooling within $3\%$ in the mean over ten cooling times. The means over 2.5 and 5 cooling times missed the
+        limit of $10\%$. The dust gathers in the waves, but its layer is only about one cell thick.
   \item \textbf{The auditable-loop methodology is the transferable result.} A four-level
         evidence scale, frozen scopes, preserved failures and a measured distinction between
         reproducibility and physical correctness make it possible to state precisely what a

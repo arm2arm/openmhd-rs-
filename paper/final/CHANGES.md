@@ -1,3 +1,13 @@
+# CHANGES — version 14, 25 December 2026
+
+**New**: §8, a box in a cooling disc of gas and dust. It gives the equations of the shearing box, the cooling, the gravity of a
+layer and the dust, the tests with known solutions, and three runs with two figures. The balance of stress and cooling failed in the first window of
+runs A and C and passes in the longer one. The finer run B is not finished. Source: `benchmarks/discs/gravitoturbulence`, drawn by `figures/make_disc.py`.
+
+**Corrected**: the introduction still called the merger of two galaxies unfinished.
+
+**Changed to match**: abstract, findings, conclusions, provenance and the two-page overview.
+
 # CHANGES — version 13, 25 December 2026
 
 **New**: a section on computing time (about 82,600 core-hours from 3 November through 24 December 2026) with a table, and a figure with

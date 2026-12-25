@@ -1,7 +1,9 @@
 """Applies the checks of PROTOCOL.md: `judge.py FOLDER` with the folders a, b, c, d.
 
-`judge.py FOLDER --longer` applies Amendment 1 to the continued runs a-long, b-long and c-long."""
+`judge.py FOLDER --longer` applies Amendment 1 to the continued runs a-long, b-long and c-long.
+A run is FOLDER/a/history.tsv or FOLDER/a.tsv.gz. The first 100 / Ω of a-long are run a."""
 import csv
+import gzip
 import sys
 from pathlib import Path
 
@@ -9,9 +11,15 @@ SHEAR = 1.5
 BETA = {"a": 10.0, "b": 10.0, "c": 20.0, "d": 10.0}
 
 
-def read(path):
-    with open(path) as file:
+def read(folder, name, end):
+    """The rows of a run up to `end`, or none."""
+    places = [folder / name / "history.tsv", folder / f"{name}.tsv.gz", folder / f"{name}-long.tsv.gz"]
+    path = next((path for path in places if path.exists()), None)
+    if path is None:
+        return []
+    with (gzip.open if path.suffix == ".gz" else open)(path, "rt") as file:
         rows = [{k: float(v) for k, v in row.items()} for row in csv.DictReader(file, delimiter="\t")]
+    rows = [row for row in rows if row["time"] <= end + 0.01]
     # A resumed run may repeat a row.
     return [row for row, after in zip(rows, rows[1:] + [None]) if after is None or after["time"] > row["time"]]
 
@@ -64,9 +72,8 @@ def longer(folder):
     """The last 10 cooling times of each continued run. True if one fails."""
     failed = False
     for name in "abc":
-        path = folder / f"{name}-long" / "history.tsv"
-        rows = read(path) if path.exists() else []
         end = 100 + 10 * BETA[name]
+        rows = read(folder, f"{name}-long", end)
         if not rows or rows[-1]["time"] < end - 0.05:
             print(f"run {name}-long is not complete")
             continue
@@ -81,8 +88,7 @@ if __name__ == "__main__":
         sys.exit(longer(Path(sys.argv[1])))
     found, failed = {}, False
     for name in "abcd":
-        path = Path(sys.argv[1]) / name / "history.tsv"
-        rows = read(path) if path.exists() else []
+        rows = read(Path(sys.argv[1]), name, 100)
         if not rows or rows[-1]["time"] < 99.95:
             print(f"run {name} is not complete")
             failed = True
