@@ -308,11 +308,15 @@ impl Universe {
         let split = self.split()?;
         let field = noted("gravity", || {
             let (matter, a) = (matter.clone(), self.a);
-            if self.loads.is_empty() {
-                DistributedTreePm::new(&layout, self.background, split, a, matter)
+            let work: Vec<_> = self.loads.iter().map(|load| load.1).collect();
+            let work = (!work.is_empty()).then_some(&work[..]);
+            let background = self.background;
+            if weigh {
+                DistributedTreePm::weighed(&layout, background, split, a, matter, work)
+            } else if let Some(work) = work {
+                DistributedTreePm::with_work(&layout, background, split, a, matter, work)
             } else {
-                let work: Vec<_> = self.loads.iter().map(|load| load.1).collect();
-                DistributedTreePm::with_work(&layout, self.background, split, a, matter, &work)
+                DistributedTreePm::new(&layout, background, split, a, matter)
             }
         })?;
         let spent = field.seconds();
