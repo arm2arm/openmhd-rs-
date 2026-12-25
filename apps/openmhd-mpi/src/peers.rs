@@ -102,7 +102,7 @@ impl Peers for Link {
     fn own_polygons(&self) -> bool {
         self.own_polygons
     }
-    fn exchange(&self, out: Table, counts: &[usize]) -> Reply {
+    fn exchange(&self, out: Table, counts: &[usize]) -> Result<Table, String> {
         let valid = out.len() == self.size
             && counts.len() == self.size
             && out[self.rank].is_empty()
@@ -112,7 +112,7 @@ impl Peers for Link {
         }
         self.table(Request::Each(out, counts.to_vec()))
     }
-    fn broadcast(&self, message: Vec<f64>, counts: &[usize]) -> Reply {
+    fn broadcast(&self, message: Vec<f64>, counts: &[usize]) -> Result<Table, String> {
         if counts.len() != self.size || counts[self.rank] != 0 {
             return Err("invalid peer message table".into());
         }
