@@ -56,6 +56,8 @@ The original [gravity](evidence/20261211/gravity/stdout.txt) and
 byte for byte. [Checks and limits](evidence/magnetic-20261211/verdict.json) ·
 [Build, six workflow IDs and SHA-256 digests](evidence/magnetic-20261211/provenance.json)
 
+<!-- replay: python3 tables.py magnetic -->
+
 | Quantity | [Gravity](evidence/magnetic-20261211/magnetic-gravity.txt) | [Control](evidence/magnetic-20261211/magnetic-control.txt) |
 | --- | ---: | ---: |
 | Core mass at 1/8 | 0.04025235 | 0.03783008 |

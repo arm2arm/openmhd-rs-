@@ -10,6 +10,8 @@ Require bitwise matching archived state, topology and budget records for the bas
 
 The two REANA replays passed all eight gates. The baseline reproduced the retained trajectory up to t=0.075 byte for byte in the archived cell, budget and topology records. The indexed clipper reproduced those same records, the same plan fingerprint with 749 witnesses and 259 knots, and all 258 per-microstep fingerprints. [Replay verdict](evidence/20261211/event-profile-verdict.json)
 
+<!-- replay: python3 tables.py events -->
+
 | Measured work | All pairs | Indexed |
 | --- | ---: | ---: |
 | Event planning | 45.011 s | 45.149 s |
