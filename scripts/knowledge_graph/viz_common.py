@@ -1,4 +1,5 @@
 """Shared palette, layout and helpers for the OpenMHD-RS knowledge-graph figures."""
+import csv
 import datetime as dt
 import json
 import math
@@ -30,6 +31,33 @@ CODE_AREA = {"2.5D MHD solver": "fv", "2D Voronoi mesh": "movmesh", "3D mesh & M
 # (the first four areas of the validated order above).
 COMPUTE = [("nnewl4", "Cluster nnewl4", "movmesh"), ("nnewl2", "Cluster nnewl2", "fv"),
            ("reana", "REANA", "bench"), ("github", "GitHub tests (estimate)", "geom")]
+
+# Coding agents, bottom -> top, with an adjacent pair of the validated order.
+AGENTS = [("Codex", "ism"), ("Claude", "std")]
+
+
+def token_days(path):
+    """Cached input, uncached input and output of each agent for every day.
+
+    Some Claude logs were deleted. Only their sum up to one day is known, which
+    is returned apart: it belongs to the running total and to no single day.
+    """
+    empty = lambda: {agent: [0, 0, 0] for agent, _ in AGENTS}
+    found, undated = {}, dict(day=None, tokens=0)
+    with open(path, newline="") as file:
+        for row in csv.DictReader(file):
+            values = [int(row[key]) for key in ("cached_input", "uncached_input", "output")]
+            if "/" in row["date_utc"]:
+                undated = dict(day=row["date_utc"].split("/")[1], tokens=sum(values))
+            else:
+                found.setdefault(row["date_utc"], empty())[row["agent"]] = values
+    day, last = dt.date.fromisoformat(min(found)), dt.date.fromisoformat(max(found))
+    rows = []
+    while day <= last:
+        rows.append(dict(found.get(day.isoformat(), empty()), day=day.isoformat()))
+        day += dt.timedelta(days=1)
+    return rows, undated
+
 
 # Milestones shown in the timeline, animation and page. Curated by hand from the
 # repository's commits and acceptance records; add new ones here when refreshing.

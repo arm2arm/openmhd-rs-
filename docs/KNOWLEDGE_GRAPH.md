@@ -104,6 +104,28 @@ Time spent by language models is not included.
 [Daily values](data/knowledge_graph/compute_hours.csv) ·
 [Plot script](../scripts/knowledge_graph/plot_compute.py)
 
+## Token usage
+
+![Tokens per day processed and written by Codex and Claude, and the running total of about 18.8 billion since 3 November 2026](images/knowledge_graph/token_usage.png)
+
+From 3 November to the morning of 25 December 2026 the coding agents processed
+about 18.8 billion tokens on this project: 17.0 billion by Codex and
+1.8 billion by Claude.
+
+- An agent sends its context again with every step. About 98.6% of the input
+  was therefore read from a cache. The second panel shows only what the models
+  wrote.
+- Some Claude logs from 3 to 28 November were deleted. Their 0.41 billion tokens
+  are known only as a sum. They are missing from the daily bars and enter the
+  running total on 28 November.
+- Days are in UTC. The last bar ends on the morning of 25 December.
+- The numbers come from the usage counters in the session logs on one computer.
+  Sessions elsewhere would be missing.
+
+[Daily values](data/knowledge_graph/token_usage.csv) ·
+[Counting script](../paper/final/data/token_usage.py) ·
+[Plot script](../scripts/knowledge_graph/plot_tokens.py)
+
 ## Animation and interactive version
 
 ![Animation: the knowledge graph and the code growing together from 3 November to 25 December 2026](images/knowledge_graph/knowledge_graph_evolution.gif)
@@ -160,7 +182,7 @@ along with the following checks before committing a refresh.
 2. Add new milestones to `EVENTS` in `viz_common.py` and update the component statuses in `extract.py`.
 3. Update the snapshot and the numbers on this page. To recheck the arXiv metadata, run
    `python3 scripts/knowledge_graph/check_arxiv.py docs/data/knowledge_graph/arxiv_meta.json` (needs network).
-4. Extend `compute_hours.csv` from the job accounting of each system and update the section on computing time.
+4. Extend `compute_hours.csv` from the job accounting of each system and `token_usage.csv` with `paper/final/data/token_usage.py`, then update both sections.
    The script draws this file but cannot collect it.
 
 ## Files
@@ -170,9 +192,11 @@ along with the following checks before committing a refresh.
 | [`images/knowledge_graph/knowledge_graph.png`](images/knowledge_graph/knowledge_graph.png) | Radial knowledge graph |
 | [`images/knowledge_graph/development_timeline.png`](images/knowledge_graph/development_timeline.png) | Development timeline |
 | [`images/knowledge_graph/compute_hours.png`](images/knowledge_graph/compute_hours.png) | Computing time per day |
+| [`images/knowledge_graph/token_usage.png`](images/knowledge_graph/token_usage.png) | Tokens per day |
 | [`images/knowledge_graph/knowledge_graph_evolution.mp4`](images/knowledge_graph/knowledge_graph_evolution.mp4), [`.gif`](images/knowledge_graph/knowledge_graph_evolution.gif) | Animation |
 | [`images/knowledge_graph/index.html`](images/knowledge_graph/index.html) | Interactive page |
 | [`data/knowledge_graph/data.json`](data/knowledge_graph/data.json) | Per-work counts and citing files, the replayed history and the component activity |
 | [`data/knowledge_graph/compute_hours.csv`](data/knowledge_graph/compute_hours.csv) | Core-hours per day and system |
+| [`data/knowledge_graph/token_usage.csv`](data/knowledge_graph/token_usage.csv) | Tokens per day and agent |
 | [`data/knowledge_graph/arxiv_meta.json`](data/knowledge_graph/arxiv_meta.json) | Metadata for the 53 works with arXiv records |
 | [`../scripts/knowledge_graph/`](../scripts/knowledge_graph/) | Catalogue, extraction, figures, animation, page builder and `refresh.sh` |
