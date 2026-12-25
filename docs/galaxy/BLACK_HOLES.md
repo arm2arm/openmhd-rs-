@@ -38,7 +38,8 @@ K08 prints the speed of sound as `sqrt(p/γρ)`. The code uses `sqrt(γp/ρ)`.
 
 ## Milestones
 
-State on 25 December 2026: BH0 to BH3 are done. The bubble test of BH2 fails on 32³ cells and passes on 64³ cells. BH4 has started.
+State on 25 December 2026: BH0 to BH3 are done. The bubble test of BH2 fails on 32³ cells and passes on 64³ cells. BH4 has started:
+[three pairs of barred galaxies](../../benchmarks/galaxy/bar/README.md) are complete, and the merger with holes is open.
 The numbers are in the [results](../../benchmarks/galaxy/black-holes/README.md).
 
 | Stage | Content | Closes when |

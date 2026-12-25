@@ -1,3 +1,11 @@
+# CHANGES — version 16, 25 December 2026
+
+**New**: §7 describes the black hole model, its tests and three pairs of barred galaxies with and without a black hole. There is a still from the film and a figure with
+the strength, the pattern speed and the types of the orbits. By the rule fixed beforehand, the black hole makes the bar stronger and slower and puts more stars on orbits along it.
+Source: `benchmarks/galaxy/bar`, drawn by `figures/make_bar.py`.
+
+**Changed to match**: findings, conclusions, provenance and the two-page overview.
+
 # CHANGES — version 15, 25 December 2026
 
 **New**: §7 compares the merger of two galaxies with a run of four times as many cells and particles, with one figure. The orbit and the total

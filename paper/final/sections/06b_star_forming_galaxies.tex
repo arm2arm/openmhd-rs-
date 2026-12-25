@@ -38,8 +38,8 @@ ionized value, which reproduces the $0.13\,\mathrm{cm}^{-3}$ of
 \citet{vogelsberger2013}.
 
 \paragraph{What is missing.}
-There are no galactic winds, no metal cooling, no ultraviolet background in these runs, no black holes and
-no magnetic field. Supernova energy acts only inside the star-forming gas.
+There are no galactic winds, no metal cooling, no ultraviolet background in these runs and
+no magnetic field. Only the galaxies of \S\ref{sec:bars} have black holes. Supernova energy acts only inside the star-forming gas.
 
 \subsection{Tests}
 
@@ -185,4 +185,57 @@ and it may also depend on the missing winds.
   centres of the two bulges. Middle: star formation rate, with twice the rate of the standard galaxy alone (dashed). Right: the
   same around the burst.}
   \label{fig:finer}
+\end{figure}
+
+\subsection{A barred galaxy with and without a black hole}
+\label{sec:bars}
+
+\paragraph{Black hole.} The galaxy code can place a black hole in the centre of a galaxy, following \citet{khalatyan2008} and
+\citet{springel2005holes}. It swallows gas at the rate
+\begin{equation}
+  \dot M = \min\!\left[\frac{4\pi\alpha G^2M^2\rho}{(c_s^2+v^2)^{3/2}},\;\frac{4\pi GMm_p}{\epsilon\,\sigma_T\,c}\right],\qquad
+  \dot E = \beta\,\epsilon\,\dot M c^2,
+  \label{eq:hole}
+\end{equation}
+with $\alpha=300$, $\epsilon=0.1$ and $\beta=0.05$. The density $\rho$, the speed of sound $c_s$ and the relative speed $v$ are kernel means over the
+40 nearest gas cells. These cells lose the swallowed mass and receive the heat $\dot E$. Here $c$ is the speed of light. The factor $\alpha$ stands for dense gas that is
+not resolved and is not a prediction. Unlike the papers, each cell gives a part of its mass, not whole particles at random. Growth at both rates in Eq.~(\ref{eq:hole}) matches the exact solutions within
+$0.2\%$. A steady source of heat should drive a bubble with a radius $\propto t^{3/5}$. We measure an exponent of $0.554$ on $32^3$ cells, which fails the limit of $0.6\pm0.03$, and $0.585$ on
+$64^3$ cells, which passes.
+
+\paragraph{Runs.} The stellar disc has $5\times10^{10}\,M_\odot$, the gas $5\times10^{9}\,M_\odot$, the bulge $4\times10^{9}\,M_\odot$ and the halo
+$5\times10^{11}\,M_\odot$ before its cut. By the relation of \citet{fujii2018}, such a heavy disc should form a bar. We follow three pairs of galaxies for 3~Gyr. The pairs differ in their random start. Within a pair
+both galaxies start from the same stars and gas, and one has a black hole of $10^7\,M_\odot$. Each run has 80\,000 disc particles. \textbf{A black hole changes the bar only if} all three pairs change in the same
+direction and the mean change exceeds the standard deviation of the three galaxies without one. This rule was fixed before any run with a black hole.
+
+\paragraph{Bar.} All six galaxies form a bar, after $0.2$ to $0.3$~Gyr. Its strength is the $m=2$ wave of the stars relative to $m=0$. With a black hole, it is
+$0.43$ after 3~Gyr instead of $0.33$, and the pattern speed is $23$ instead of $28\,\mathrm{km\,s^{-1}\,kpc^{-1}}$ (Figure~\ref{fig:bars}). Both changes meet the rule. Until about $1.7$~Gyr the bars of both kinds are similarly strong. Then
+those without a black hole weaken, while the others keep their strength. The time at which the bar forms shows no influence. The black hole
+heats the gas and opens a hollow around itself (Figure~\ref{fig:barfilm}), and the galaxy forms
+$37\%$ fewer new stars in 3~Gyr in the mean of the three pairs ($2.2$ instead of $3.4\times10^9\,M_\odot$). The pull of the black hole is too weak for such an effect, since it holds
+$0.02\%$ of the disc mass, so the influence must come through the gas. We have not shown how.
+
+\paragraph{Orbits.} We freeze the potential every $0.1$~Gyr, turn it with the bar and follow 20\,000 disc stars in it for 3~Gyr. Their
+frequencies give the type of the orbit, with a condition for bar orbits after \citet{portail2015}. The shares below are means over $2.1$ to $3.0$~Gyr. The share of $x_1$ orbits,
+which run along the bar, rises from $9.3\%$ to $15.7\%$ with a black hole, and that of box orbits falls from $12.4\%$ to $9.0\%$. The share of irregular orbits shows no influence ($27.6\%$ and $28.2\%$).
+No star follows an $x_2$ orbit across the bar. Eight of the ten classes meet the rule. They are not independent, because the shares add up to $100\%$ and a slower bar moves its
+corotation radius outward.
+
+\paragraph{Limits of this result.} These runs have one coarse resolution, one mass of the black hole and one model of its heat. A finer pair is running. The film of one pair is on the
+\href{https://arm2arm.github.io/blog/openmhd-rs-bar-black-hole-2026-12-25.html}{project blog}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v16_bar_film.jpg}
+  \caption{Still from the film of the third pair after 3~Gyr, turned so that the bar is horizontal. Upper row: no black hole. Lower row: with a black hole (white circle).
+  The bottom strip shows the path of one real star of each orbit type in the first galaxy without a black hole, over $0.6$~Gyr in the frame of the bar.}
+  \label{fig:barfilm}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v16_bars.pdf}
+  \caption{Three pairs of barred galaxies without (blue) and with (orange) a black hole. Left and middle: strength and pattern speed of the bar, averaged over
+  $0.1$~Gyr. Right: shares of the most common orbit types, averaged over $2.1$--$3.0$~Gyr. Bars show the mean of three runs and dots the single runs.}
+  \label{fig:bars}
 \end{figure}
