@@ -7,6 +7,8 @@ The solver at 9770fd00 ran the original 48-workflow matrix and the separate 32-w
 
 Endpoint discrepancies are volume-weighted normalized L1 values. The wave rows give the worst observed difference across families and levels.
 
+<!-- replay: python3 tables.py rerun-fields -->
+
 | Comparison | Density | Pressure | Velocity | Magnetic field | Limit for each | Fields |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Frozen waves | 8.541e-06 | 0.0001231 | 0.0001077 | 3.224e-05 | 0.005 | pass |
@@ -34,6 +36,8 @@ The fixed and rigid-rest 8³ vortex prefixes were also byte-identical with dual 
 
 The original magnetic criterion is preserved. The step-halving matrix additionally checks every accepted event against the common clock and records each retry.
 
+<!-- replay: python3 tables.py rerun-waves -->
+
 | Family | Original on 08a8b196 | Original rerun | Step-halving clock | Step-halving B initial → quarter | Step-halving verdict |
 | --- | --- | --- | --- | ---: | --- |
 | standing-16-fixed | pass | fail | pass | 5.852e-08 → 3.579e-09 | pass |
@@ -51,6 +55,8 @@ Each median uses three runs. The same-cap synchronized control starts at
 the normal CFL and halves rejected trials. The timing evidence also gives
 the finely capped global reference and the original unguarded control.
 [Timings, binary SHA-256 and face counts](evidence/mac-timings-9770fd00.json)
+
+<!-- replay: python3 tables.py rerun-timings -->
 
 | Case | Rayon workers | Local wall s | Global same-cap wall s | Wall speedup | Mixed-face posts |
 | --- | ---: | ---: | ---: | ---: | ---: |

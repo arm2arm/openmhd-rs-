@@ -13,12 +13,16 @@ The travelling-8-rigid pilot passed every requirement before the extension
 was submitted. Its magnetic discrepancy fell by 4.02× and 4.06× across
 the two halvings.
 
+<!-- replay: python3 tables.py newton-pilot -->
+
 | Pilot job | Configuration | Accepted intervals | Accepted events | Retries | Normalized B L1 |
 |---|---|---:|---:|---:|---:|
 | 1614 | Local H | 256 | 1,024 | 0 | 7.4512e-7 |
 | 1615 | Local H/2 | 512 | 2,048 | 0 | 1.8517e-7 |
 | 1616 | Local H/4 | 1,024 | 4,096 | 0 | 4.5614e-8 |
 | 1617 | Heun H/32 | 8,192 | 8,192 | 0 | reference |
+
+<!-- replay: python3 tables.py newton -->
 
 | Family | Jobs H / H/2 / H/4 / Heun | B at H | B at H/2 | B at H/4 | H / (H/4) error | Verdict |
 |---|---|---:|---:|---:|---:|---|

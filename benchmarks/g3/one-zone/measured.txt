@@ -1,0 +1,21 @@
+Neutral gas: threshold 0.6621 H/cm^3 with full rates, 0.6580 with Eq. (23); cold fraction 0.9565
+Ionized gas: threshold 0.1303 H/cm^3 with full rates, 0.1295 with Eq. (23); cold fraction 0.9047
+O03: errors 3.7e-3 1.8e-3 9.2e-4 4.6e-4 2.3e-4 order 0.999
+O04: errors 4.3e-6 2.1e-6 1.1e-6 5.4e-7 2.7e-7 order 1.000
+O02: errors 2.4e-4 1.2e-4 6.0e-5 3.0e-5 1.5e-5 order 1.000
+L01: errors 1.1e-2 5.7e-3 2.9e-3 1.4e-3 7.2e-4 order 0.996
+100 million years: 0.114 of the gas in stars, energy 1.0065 of the equilibrium, 1 events
+L02 cooling: errors 1.0e-2 5.1e-3 2.6e-3 1.3e-3 6.5e-4 order 0.996
+L02 heating: errors 1.2e-2 7.4e-3 4.5e-3 2.4e-3 1.2e-3 5.9e-4 order 0.998
+O01: errors 1.1e-2 5.7e-3 2.9e-3 1.4e-3 7.2e-4 order 0.996
+O06: event time errors 6.1e-5 3.1e-5 1.5e-5 7.8e-6 3.9e-6 of the first step
+coefficients: largest relative error 5.0e-14
+ions 5.0e-14, cooling and heating 1.0e-15, temperature from energy 1.1e-15
+p 0.01: 10083 draws, 0.83 errors
+p 0.1: 100309 draws, 1.03 errors
+1.001e8 K: Gaunt factor 1.133
+1e9 K: Gaunt factor 1.091
+1e10 K: Gaunt factor 1.108
+particle mass 0.5: stars 0.1045 +- 0.0128, smooth 0.1050, variance 4.22e-2
+particle mass 0.25: stars 0.1230 +- 0.0097, smooth 0.1050, variance 2.40e-2
+particle mass 0.125: stars 0.1108 +- 0.0065, smooth 0.1050, variance 1.09e-2
