@@ -78,6 +78,32 @@ commits per day, an implementation map of 47 algorithm and physics components, a
 work. In the map, each tick is a commit that touches the component, the band runs from its first to its last
 commit, a hollow band is a specification without code, and a star marks the accepted milestone that covers it.
 
+## Computing time
+
+![Core-hours per day on two clusters, REANA and GitHub, and the running total of about 88,000 since 3 November 2026](images/knowledge_graph/compute_hours.png)
+
+From 3 November to the morning of 25 December 2026 the project used about
+88,000 core-hours. That is reserved cores multiplied by running time.
+Time spent by language models is not included.
+
+| System | Core-hours | Source |
+| --- | ---: | --- |
+| Cluster nnewl4 | 62,200 | Slurm accounting |
+| Cluster nnewl2 | 14,400 | Start, end and CPU count of each job in the scheduler log, from 3 December |
+| REANA | 7,200 | Running time of about 20,200 workflows and the cores they requested |
+| GitHub tests | 4,600 | Estimate from up to 12 runs per day, scaled to all 3,395 runs, with four cores per job |
+
+- Reserved cores are not always busy. Finished jobs on nnewl4 recorded about
+  51% of their reserved time as CPU work.
+- Each job is spread over the days it ran. Jobs still running on 25 December
+  count up to that morning, so the last bar is incomplete.
+- Not counted: work on a laptop, 373 REANA workflows that were stuck for days
+  and then stopped, a few early REANA runs without a recorded core count
+  (66 hours of running time), and tests of the nnewl2 cluster itself.
+
+[Daily values](data/knowledge_graph/compute_hours.csv) ·
+[Plot script](../scripts/knowledge_graph/plot_compute.py)
+
 ## Animation and interactive version
 
 ![Animation: the knowledge graph and the code growing together from 3 November to 25 December 2026](images/knowledge_graph/knowledge_graph_evolution.gif)
@@ -134,6 +160,8 @@ along with the following checks before committing a refresh.
 2. Add new milestones to `EVENTS` in `viz_common.py` and update the component statuses in `extract.py`.
 3. Update the snapshot and the numbers on this page. To recheck the arXiv metadata, run
    `python3 scripts/knowledge_graph/check_arxiv.py docs/data/knowledge_graph/arxiv_meta.json` (needs network).
+4. Extend `compute_hours.csv` from the job accounting of each system and update the section on computing time.
+   The script draws this file but cannot collect it.
 
 ## Files
 
@@ -141,8 +169,10 @@ along with the following checks before committing a refresh.
 | --- | --- |
 | [`images/knowledge_graph/knowledge_graph.png`](images/knowledge_graph/knowledge_graph.png) | Radial knowledge graph |
 | [`images/knowledge_graph/development_timeline.png`](images/knowledge_graph/development_timeline.png) | Development timeline |
+| [`images/knowledge_graph/compute_hours.png`](images/knowledge_graph/compute_hours.png) | Computing time per day |
 | [`images/knowledge_graph/knowledge_graph_evolution.mp4`](images/knowledge_graph/knowledge_graph_evolution.mp4), [`.gif`](images/knowledge_graph/knowledge_graph_evolution.gif) | Animation |
 | [`images/knowledge_graph/index.html`](images/knowledge_graph/index.html) | Interactive page |
 | [`data/knowledge_graph/data.json`](data/knowledge_graph/data.json) | Per-work counts and citing files, the replayed history and the component activity |
+| [`data/knowledge_graph/compute_hours.csv`](data/knowledge_graph/compute_hours.csv) | Core-hours per day and system |
 | [`data/knowledge_graph/arxiv_meta.json`](data/knowledge_graph/arxiv_meta.json) | Metadata for the 53 works with arXiv records |
 | [`../scripts/knowledge_graph/`](../scripts/knowledge_graph/) | Catalogue, extraction, figures, animation, page builder and `refresh.sh` |
