@@ -67,3 +67,13 @@ not have finished within a day. About three quarters of that time went into grav
 nothing. Its softening of 0.1 made most pairs direct sums, and it ran in 8 lanes only. The bubble now uses a softening of 10⁻³
 and 96 lanes, and it continues from its last state in a new job. Both meshes run again with these settings. The
 stopped run had reached the radius 0.1048 at t = 0.025, before the fitted interval. The failed 32³ result of the first run stays on record.
+
+**4. Steady source for the bubble (25 December 2026).** No limit and no physics changed. The hole swallows gas while it heats, and this gas
+takes its own heat along. The exact radius assumes a constant supply of energy. In the 64³ run the swallowed gas had carried away
+0.0495 of the 0.1307 supplied by t = 0.1307, and in the last 200 steps it took 1.3 times the supply. In the finished 32³ run it was 0.0435 of
+0.3250. The test gave the hole a yield of 4.6 × 10⁵ per unit of mass, which the thin gas around it reaches. In a galaxy the yield is
+4.5 × 10⁸ (km/s)², far above the energy of the hottest gas there. The test now takes a yield 1000 times larger, so the same heat needs
+1000 times less gas, and it requires that the swallowed energy stays below 1% of the supply. Both meshes run again.
+
+Known when this was registered: the old 64³ radii up to t = 0.125 (0.1048, 0.1533, 0.1932, 0.2272, 0.2568), all old 32³ radii, and the new 32³
+radii up to t = 0.125, which agree with the old ones within 0.0001. The results of the old setting stay on record.
