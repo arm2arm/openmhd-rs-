@@ -346,7 +346,8 @@ article("BEP97", "grav", "Bagla et al. 1997", "J. S. Bagla, S. Engineer, T. Padm
         "Physical interpretation of a planar, translation-invariant cosmological box.")
 article("MS98", "grav", "Martel & Shapiro 1998", "H. Martel, P. R. Shapiro", 1998,
         "A Convenient Set of Comoving Cosmological Variables and Their Application", "astro-ph/9710119",
-        "Supercomoving gas and particle variables in the planar expanding calculation.")
+        "Supercomoving gas and particle variables of the expanding boxes, in the plane and in three dimensions.")
+W[-1]["patterns"].append(r"Martel (?:&|and) Shapiro")
 article("NFW97", "grav", "Navarro et al. 1997", "J. F. Navarro, C. S. Frenk, S. D. M. White", 1997,
         "A Universal Density Profile from Hierarchical Clustering", "astro-ph/9611107",
         "Initial radial density profile of the truncated live dark halos.", "10.1086/304888")
@@ -399,3 +400,45 @@ article("ZS22b", "movmesh", "Zier & Springel 2022b", "O. Zier, V. Springel", 202
 article("ZS23", "movmesh", "Zier & Springel 2023", "O. Zier, V. Springel", 2023,
         "Gravito-turbulence in local disk simulations with an adaptive moving mesh", "2212.02526",
         "Adaptive disc comparison in the M6 plan.", "10.1093/mnras/stad319")
+# Three-dimensional galaxies and boxes with gas, 24-25 December 2026.
+article("P16", "movmesh", "Pakmor et al. 2016", "R. Pakmor, V. Springel, A. Bauer, P. Mocz, D. J. Munoz, S. T. Ohlmann, K. Schaal, C. Zhu", 2016,
+        "Improving the convergence properties of the moving-mesh code AREPO", "1503.00562",
+        "Time integration and gradients of the gas solver used for galaxies.", "10.1093/mnras/stv2380")
+W[-1]["patterns"].append(r"Pakmor et al\.? \(?2016")
+work("TSS94", "paper", "fv", "Toro, Spruce & Speares 1994", "E. F. Toro, M. Spruce, W. Speares", 1994,
+     "Restoration of the contact surface in the HLL-Riemann solver", "Shock Waves 4, 25", "https://doi.org/10.1007/BF01414629",
+     [r"Toro, Spruce", r"\bHLLC\b", r"10\.1007/BF01414629"],
+     "HLLC flux of the gas solver used for galaxies and cosmological boxes.")
+work("EIN88", "paper", "fv", "Einfeldt 1988", "B. Einfeldt", 1988,
+     "On Godunov-Type Methods for Gas Dynamics", "SIAM J. Numer. Anal. 25, 294", "https://doi.org/10.1137/0725021",
+     [r"Einfeldt", r"10\.1137/0725021"],
+     "Bounds of the wave speeds in the HLLC flux.")
+work("SOD78", "paper", "bench", "Sod 1978", "G. A. Sod", 1978,
+     "A survey of several finite difference methods for systems of nonlinear hyperbolic conservation laws",
+     "J. Comput. Phys. 27, 1", "https://doi.org/10.1016/0021-9991(78)90023-2",
+     [r"\bSod \(?1978", r"10\.1016/0021-9991\(78\)90023-2"],
+     "Shock tube test of the gas solver used for galaxies.")
+work("YVD00", "paper", "bench", "Yee et al. 2000", "H. C. Yee, M. Vinokur, M. J. Djomehri", 2000,
+     "Entropy Splitting and Numerical Dissipation", "J. Comput. Phys. 162, 33", "https://doi.org/10.1006/jcph.2000.6517",
+     [r"Yee et al\.? \(?2000", r"10\.1006/jcph\.2000\.6517"],
+     "Smooth vortex in equilibrium that measures the order of the gas solver.")
+work("EVR88", "paper", "bench", "Evrard 1988", "A. E. Evrard", 1988,
+     "Beyond N-body: 3D cosmological gas dynamics", "MNRAS 235, 911", "https://doi.org/10.1093/mnras/235.3.911",
+     [r"\bEvrard\b", r"10\.1093/mnras/235\.3\.911"],
+     "Collapse of a cold gas sphere under its own gravity.")
+work("H90", "paper", "grav", "Hernquist 1990", "L. Hernquist", 1990,
+     "An analytical model for spherical galaxies and bulges", "ApJ 356, 359", "https://doi.org/10.1086/168845",
+     [r"Hernquist \(?1990", r"10\.1086/168845"],
+     "Density of the dark halo and the bulge of the model galaxies.")
+work("H93", "paper", "grav", "Hernquist 1993", "L. Hernquist", 1993,
+     "N-body realizations of compound galaxies", "ApJS 86, 389", "https://doi.org/10.1086/191784",
+     [r"Hernquist \(?1993", r"10\.1086/191784"],
+     "Velocities of the model galaxies from the Jeans equations.")
+work("FRE70", "paper", "grav", "Freeman 1970", "K. C. Freeman", 1970,
+     "On the Disks of Spiral and S0 Galaxies", "ApJ 160, 811", "https://doi.org/10.1086/150474",
+     [r"Freeman \(?1970", r"10\.1086/150474"],
+     "Rotation curve of a thin exponential disk.")
+work("ST99", "paper", "grav", "Sheth & Tormen 1999", "R. K. Sheth, G. Tormen", 1999,
+     "Large-scale bias and the peak background split", "MNRAS 308, 119", "https://doi.org/10.1046/j.1365-8711.1999.02692.x",
+     [r"Sheth (?:&|and) Tormen", r"10\.1046/j\.1365-8711\.1999\.02692"],
+     "Expected number of dark matter halos in the 128^3 box.")
