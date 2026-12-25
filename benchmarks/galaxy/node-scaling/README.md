@@ -10,14 +10,16 @@ Each run makes eight steps.
 | after, b0af0c92 | 1 | 1 | 3.01 | `83364f47…` |
 | after, b0af0c92 | 1 | 2 | 3.07 | `83364f47…` |
 | after, b0af0c92 | 2 | 4 | 2.24 | `83364f47…` |
+| after, b0af0c92 | 4 | 8 | 1.88 | `83364f47…` |
 
 The digest of all bytes of the final state is the same in all runs:
 `83364f470affb41de816e684c0922913bfeef13975e98cd3fe7306b927ca5b69`.
-So both limits hold on one and two nodes. The runs on 4 and 8 nodes are still
-in the queue.
+So both limits hold on one, two and four nodes. The run on 8 nodes is still in the
+queue.
 
 One node is 3.2 times faster than before, and two nodes are 4.3 times faster.
-The second node alone gives a factor of 1.3 only. On two nodes a step spends
+The second node alone gives a factor of 1.3 only, and four nodes are 1.6 times
+faster than one. On two nodes a step spends
 0.6 s on the walk of the gravity tree, which is shared well. The rest is gas on
 all cores, building the tree, and messages.
 
