@@ -3679,3 +3679,17 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **23:41:00 · Claude Code (user, in this session, approximate UTC)**
 
 > update knowledge graph and implementation map
+
+**23:56:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u implement blackhole physics in code , with feedback and bondy-hoyle physics and same algorithms described  in https://arxiv.org/abs/0712.3289 and https://arxiv.org/abs/0907.1608, plan deep as mile stones then implemet in parallel
+
+## 2026-12-25
+
+**00:06:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the status with m3?
+
+**00:11:00 · Claude Code (user, in this session, approximate UTC)**
+
+> finish M3 step first, then continue with black holes
