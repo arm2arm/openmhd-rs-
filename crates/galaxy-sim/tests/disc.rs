@@ -1,7 +1,7 @@
 //! Gas in a shearing box. See `benchmarks/discs/shearing-box/PROTOCOL.md`.
 
 use galaxy_sim::{
-    disc::{DiscBox, Limits, Orbit},
+    disc::{Cooling, DiscBox, Limits, Orbit, Physics},
     gas::{Gas, Motion, Primitive, TRACERS},
     vector::Vec3,
     voronoi::Domain,
@@ -16,6 +16,7 @@ const ORBIT: Orbit = Orbit {
 const LIMITS: Limits = Limits {
     courant: 0.3,
     longest: 0.05,
+    fall: 0.05,
 };
 
 fn random(seed: u64) -> impl FnMut() -> f64 {
@@ -46,7 +47,7 @@ fn sheet(
         })
         .collect();
     let gas = Gas::new(domain, GAMMA, Motion::Flow, sites, |x| state(&domain, x)).unwrap();
-    DiscBox::new(ORBIT, LIMITS, gas)
+    DiscBox::new(ORBIT, LIMITS, Physics::NONE, gas).unwrap()
 }
 
 /// Gas of unit density on its orbit, with something extra.
@@ -242,4 +243,22 @@ fn processes_that_share_the_box_change_nothing() {
             assert!(found == alone, "{size} processes");
         }
     }
+}
+
+#[test]
+fn heat_decays_at_the_given_rate() {
+    let state = |domain: &Domain, x: Vec3| orbiting(domain, x, 1.0, [0.0; 2], 0.3);
+    // Regular cells, so that nothing else changes the heat.
+    let mut disc = sheet(8, 0.0, [0.0; 3], state);
+    disc.physics.cooling = Cooling::Beta(10.0);
+    let heat = |disc: &DiscBox| -> f64 { disc.gas.cells.iter().map(|q| q.thermal()).sum() };
+    let start = heat(&disc);
+    evolve(&mut disc, 3.0);
+    let (left, exact) = (heat(&disc) / start, (-0.3_f64).exp());
+    println!(
+        "cooling: {left} exact {exact}, lost {}",
+        disc.cooled / start
+    );
+    assert!((left - exact).abs() < 1e-12);
+    assert!((disc.cooled / start - (1.0 - exact)).abs() < 1e-12);
 }

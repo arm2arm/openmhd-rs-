@@ -10,6 +10,7 @@ pub mod cosmic;
 pub mod disc;
 pub mod gas;
 pub mod holes;
+pub mod layer;
 pub mod models;
 pub mod restart;
 pub mod search;

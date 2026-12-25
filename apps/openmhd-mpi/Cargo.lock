@@ -364,8 +364,10 @@ dependencies = [
  "cosmology",
  "galaxy-ism",
  "galaxy-types",
+ "libm",
  "mhd-parallel",
  "rayon",
+ "rustfft",
  "sha2",
 ]
 

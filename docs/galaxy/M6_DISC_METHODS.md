@@ -3,7 +3,9 @@
 **13 December 2026 UTC · source and code review at `7cb8b2f6f0`**
 
 [M6](../ROADMAP.md#m6--self-gravitating-disc-physics-future-unscheduled)
-remains unscheduled. Neither disc stage has run. The useful first test is
+was unscheduled when this review was written. On 25 December work on the gas and dust
+part began, and the [results are here](../../benchmarks/discs/shearing-box/README.md).
+At the time of the review, neither disc stage had run. The useful first test is
 a single shearing density wave with a known force. It can expose a wrong
 boundary phase, force sign or gravity kernel before a turbulent flow hides
 the error. A second independent test is the vertical force of a uniform

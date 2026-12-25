@@ -786,16 +786,19 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 
 ## M6 — Self-gravitating disc physics (future, unscheduled)
 
-The owner added this milestone on 10 December 2026. It is future work with no
-schedule, dates or cost estimate. It applies the method to local models of
+The owner added this milestone on 10 December 2026 as future work with no
+schedule, dates or cost estimate. On 25 December the owner started its gas and dust part. It applies the method to local models of
 self-gravitating protoplanetary discs in two stages. M6a works in a 2D
 shearing sheet. M6b adds dust and vertical structure in 3D and depends on
 M6a. As for earlier milestones, each gate is registered and frozen before any
 run. [Target papers](REFERENCES.md#future-disc-physics)
 
 The [13 December source and code review](galaxy/M6_DISC_METHODS.md)
-maps the equations to missing Rust operators and proposed checks. Neither
-stage has run. The two first gravity tests isolate a shearing density mode
+maps the equations to missing Rust operators and proposed checks. On 25
+December the owner started the part without a magnetic field, before M6a.
+The [gas disc box](../benchmarks/discs/shearing-box/README.md) works in 3D: sliding
+sides, the pull of the star, the gas's own gravity and cooling pass their first tests.
+No turbulent disc has run. The two first gravity tests isolate a shearing density mode
 and a horizontally uniform layer. They require different zero-mode rules.
 
 ### M6a — 2D magnetised gravitoturbulence in a local shearing sheet
@@ -811,7 +814,7 @@ solver (M1).
 - [ ] Shearing-sheet source terms (Coriolis and tidal forces) and shear-periodic boundaries for the moving Voronoi mesh.
 - [ ] Vector-potential and gauge consistency across the shear-periodic boundary, including the imposed mean toroidal field, the cleaning scalar and the auxiliary grid. This is the main technical risk.
 - [ ] Self-gravity of the razor-thin gas disc coupled to the MHD update. This needs a 2D FFT Poisson solve with the kernel $\Phi_k=-2\pi G\Sigma_k/|k|$ on the shear-periodic domain, plus deposit from Voronoi cells to the FFT grid and interpolation back. Before each transform the paper shifts the density back to the last time the domain was periodic (its Section 2.3). The periodic particle-mesh gravity in the `cosmology` crate (PRs #91–#93) is the starting point. It is 3D and fully periodic, so the 2D kernel, the shear shift and the cell deposit are new.
-- [ ] β-cooling, $t_{\rm cool}=\beta/\Omega$.
+- [x] β-cooling, $t_{\rm cool}=\beta/\Omega$. [Tested in the 3D gas box](../benchmarks/discs/shearing-box/README.md).
 - [ ] Explicit Ohmic resistivity for the paper's resistive runs. Its Section 4 varies the magnetic Reynolds number from 10 to 5000. Its ideal runs rely on grid diffusion.
 - [ ] Explicit viscosity and thermal conduction, with viscous and Ohmic heating. The paper uses a uniform viscosity (Reynolds number 1000) and thermal conductivity $\kappa_{\rm th}=0.06$ in its runs (Section 2.4.3).
 
@@ -860,7 +863,7 @@ Validation outline. Its gates are frozen before runs:
 
 - [ ] Drag: relaxation of a uniform gas and dust velocity difference against the exponential solution, also with time steps far above the stopping time, and a dusty sound wave against its analytic dispersion relation. Total momentum is conserved to round-off.
 - [ ] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution.
-- [ ] Self-gravity: the 3D Poisson solve against analytic potentials with vacuum vertical boundaries.
+- [x] Self-gravity: the 3D Poisson solve against analytic potentials with vacuum vertical boundaries. [Errors of 0.2% for a Gaussian layer and 1.4% for a wave on a 32³ grid](../benchmarks/discs/shearing-box/README.md).
 - [ ] Stratified gravitoturbulence against Riols et al. (2017), dust scale heights against Riols et al. (2020), then the paper II results.
 
 **Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
