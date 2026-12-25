@@ -3867,3 +3867,45 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 > yes
 
 (Answer to the question whether to start the gas and dust disc now, while the M2 waves run.)
+
+**11:36:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is left to finalize M2?
+
+**12:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show dust disk animation
+
+**12:20:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add dust disk colling to paper and blog once all is ready, movue and explanationa nd formalism from Papers
+
+**12:44:00 · Claude Code (user, in this session, approximate UTC)**
+
+> is this gas, dust simulations have magnetic fields?
+
+**12:46:00 · Claude Code (user, in this session, approximate UTC)**
+
+> why it is so slow:  1. The M2 waves have to pass; the last ones end around 28–30 December.
+
+**12:53:00 · Claude Code (user, in this session, approximate UTC)**
+
+> Can you optimize the code and parallelize it to speed up calculations?
+
+**12:59:00 · Claude Code (user, in this session, approximate UTC)**
+
+> clean up disks
+
+**13:27:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what we are doing now?
+
+**13:31:00 · Claude Code (user, in this session, approximate UTC)**
+
+> 1 yes,  2 yes cleanup
+
+(Answers to two questions: may the new program alone decide the four deforming 64³ waves, and may the 49 older work copies without extra files be deleted.)
+
+**13:52:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the status of the development?
