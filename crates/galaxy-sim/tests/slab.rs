@@ -4,7 +4,7 @@
 //! Surface density, speed of sound and angular velocity are 1, so G = 1 / (π Q).
 
 use galaxy_sim::{
-    disc::{Cooling, DiscBox, Limits, Orbit, Physics},
+    disc::{Cooling, DiscBox, Limits, Orbit, Physics, Profile},
     gas::{Gas, Motion, Primitive, TRACERS},
     layer::Layer,
     vector::Vec3,
@@ -16,85 +16,13 @@ const ORBIT: Orbit = Orbit {
     shear: 1.5,
 };
 
-/// Exact density of a layer at rest between walls at ± `height` / 2.
-struct Profile {
-    step: f64,
-    density: Vec<f64>,
-}
-
-impl Profile {
-    fn new(q: f64, height: f64) -> Self {
-        const STEPS: usize = 20_000;
-        let step = 0.5 * height / STEPS as f64;
-        // Outwards from the middle: d ln ρ / dz = -z - 4 π G Σ(z).
-        let walk = |middle: f64| {
-            let (mut log, mut sum) = (middle.ln(), 0.0_f64);
-            let mut density = vec![middle];
-            for i in 0..STEPS {
-                let z = i as f64 * step;
-                let half = log + 0.5 * step * (-z - 4.0 / q * sum);
-                let above = sum + 0.5 * step * log.exp();
-                log += step * (-(z + 0.5 * step) - 4.0 / q * above);
-                sum += step * half.exp();
-                density.push(log.exp());
-            }
-            (density, 2.0 * sum)
-        };
-        let (mut low, mut high) = (1e-3_f64, 1e3_f64);
-        for _ in 0..60 {
-            let middle = (low * high).sqrt();
-            if walk(middle).1 < 1.0 {
-                low = middle;
-            } else {
-                high = middle;
-            }
-        }
-        let density = walk(low).0;
-        Self { step, density }
-    }
-
-    fn at(&self, z: f64) -> f64 {
-        let place = (z.abs() / self.step).min(self.density.len() as f64 - 1.001);
-        let i = place as usize;
-        self.density[i] + (place - i as f64) * (self.density[i + 1] - self.density[i])
-    }
-}
-
 /// A layer of irregular cells of about equal mass, `n` per unit length in the
 /// middle, with a wave of the density along x.
 fn slab(q: f64, width: Vec3, n: f64, wave: f64) -> (DiscBox, Profile) {
     let profile = Profile::new(q, width[2]);
     let domain = ORBIT.domain(width, true);
     let middle = 0.5 * width[2];
-    let mut state = 5_u64;
-    let mut next = move || {
-        state = state
-            .wrapping_mul(6364136223846793005)
-            .wrapping_add(1442695040888963407);
-        (state >> 33) as f64 / (1_u64 << 31) as f64 - 0.5
-    };
-    let mut sites = Vec::new();
-    let mut z = 0.0;
-    while z < middle {
-        let size = (profile.at(0.0) / profile.at(z)).cbrt().min(3.0) / n;
-        let count = [0, 1].map(|k| (width[k] / size).round().max(4.0));
-        let place = z + 0.5 * size;
-        for side in [-1.0, 1.0] {
-            for i in 0..count[0] as usize {
-                for j in 0..count[1] as usize {
-                    let x = [
-                        (i as f64 + 0.5 + 0.3 * next()) * width[0] / count[0],
-                        (j as f64 + 0.5 + 0.3 * next()) * width[1] / count[1],
-                        middle + side * (place + 0.3 * size * next()),
-                    ];
-                    if x[2] > 0.0 && x[2] < width[2] {
-                        sites.push(domain.wrap(x));
-                    }
-                }
-            }
-        }
-        z += size;
-    }
+    let sites = profile.sites(&domain, n, 3.0, 5);
     let gas = Gas::new(domain, 5.0 / 3.0, Motion::Flow, sites, |x| {
         let density = profile.at(x[2] - middle) * (1.0 + wave * (TAU * x[0] / width[0]).cos());
         Primitive {

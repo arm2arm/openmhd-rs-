@@ -525,3 +525,26 @@ fn processes_share_the_dust() {
         }
     }
 }
+
+#[test]
+fn a_saved_run_goes_on_with_the_same_bits() {
+    let start = || {
+        let state = |z: f64| [(-0.5 * z * z).exp(), 0.1 * (-0.5 * z * z).exp()];
+        let mut disc = column(4.0, 32, Some(0.2), state, Stopping::Epstein(0.1), 0.01);
+        disc.physics.cooling = Cooling::Beta(5.0);
+        disc
+    };
+    let mut disc = start();
+    (0..3).for_each(|_| disc.step(1.0).unwrap());
+    let saved = disc.to_bytes();
+    let mut other = start();
+    other.load(&saved).unwrap();
+    assert!(other.to_bytes() == saved);
+    for disc in [&mut disc, &mut other] {
+        (0..3).for_each(|_| disc.step(1.0).unwrap());
+    }
+    assert!(other.to_bytes() == disc.to_bytes());
+    // Another setup does not take the file.
+    other.physics.cooling = Cooling::Beta(6.0);
+    assert!(other.load(&saved).is_err());
+}

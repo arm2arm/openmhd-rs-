@@ -6,7 +6,7 @@
 //! y with the velocity -q Ω x, where x = 0 is the middle of the box.
 
 use crate::{
-    dust::Dust,
+    dust::{Dust, Stopping},
     gas::{Conserved, Gas, GasError, OWED},
     layer::Layer,
     system::settle,
@@ -141,6 +141,31 @@ impl DiscBox {
         Ok(disc)
     }
 
+    /// Everything that is not state. A saved run goes on only with the same numbers.
+    pub(crate) fn setup(&self) -> Vec<f64> {
+        let (orbit, limits, physics) = (self.orbit, self.limits, self.physics);
+        let mut out = vec![orbit.rate, orbit.shear];
+        out.extend([limits.courant, limits.longest, limits.fall]);
+        out.push(f64::from(u8::from(physics.vertical)));
+        if let Some((layer, constant)) = physics.gravity {
+            out.extend(layer.grid.map(|n| n as f64));
+            out.extend([layer.softening, layer.split, layer.cutoff, constant]);
+        }
+        out.extend(match physics.cooling {
+            Cooling::None => [0.0, 0.0],
+            Cooling::Beta(beta) => [1.0, beta],
+            Cooling::Isothermal(ratio) => [2.0, ratio],
+        });
+        if let Some(dust) = &self.dust {
+            out.extend(match dust.stopping {
+                Stopping::Constant(time) => [0.0, time],
+                Stopping::Epstein(amount) => [1.0, amount],
+            });
+            out.push(dust.diffusion);
+        }
+        out
+    }
+
     /// Adds dust, whose mass also attracts.
     pub fn with_dust(mut self, dust: Dust) -> Result<Self, DiscError> {
         self.dust = Some(dust);
@@ -156,7 +181,7 @@ impl DiscBox {
     }
 
     /// Finds the gravity at the present places.
-    fn attract(&mut self) -> Result<(), DiscError> {
+    pub(crate) fn attract(&mut self) -> Result<(), DiscError> {
         let (gas, domain) = (&self.gas, self.gas.domain);
         let matter: Vec<[f64; 4]> = (0..gas.len())
             .into_par_iter()
@@ -306,5 +331,93 @@ impl DiscBox {
         self.kick(0.5 * dt);
         self.steps += 1;
         Ok(())
+    }
+}
+
+/// An isothermal layer at rest between walls at ± `height` / 2, held by the star and
+/// by its own gravity. Surface density, speed of sound and Ω are 1, so G = 1 / (π Q).
+pub struct Profile {
+    step: f64,
+    density: Vec<f64>,
+}
+
+impl Profile {
+    pub fn new(q: f64, height: f64) -> Self {
+        const STEPS: usize = 20_000;
+        let step = 0.5 * height / STEPS as f64;
+        // Outwards from the middle: d ln ρ / dz = -z - 4 π G Σ(z).
+        let walk = |middle: f64| {
+            let (mut log, mut sum) = (middle.ln(), 0.0_f64);
+            let mut density = vec![middle];
+            for i in 0..STEPS {
+                let z = i as f64 * step;
+                let half = log + 0.5 * step * (-z - 4.0 / q * sum);
+                let above = sum + 0.5 * step * log.exp();
+                log += step * (-(z + 0.5 * step) - 4.0 / q * above);
+                sum += step * half.exp();
+                density.push(log.exp());
+            }
+            (density, 2.0 * sum)
+        };
+        let (mut low, mut high) = (1e-3_f64, 1e3_f64);
+        for _ in 0..60 {
+            let middle = (low * high).sqrt();
+            if walk(middle).1 < 1.0 {
+                low = middle;
+            } else {
+                high = middle;
+            }
+        }
+        let density = walk(low).0;
+        Self { step, density }
+    }
+
+    /// Density at the height z over the middle plane.
+    pub fn at(&self, z: f64) -> f64 {
+        let place = (z.abs() / self.step).min(self.density.len() as f64 - 1.001);
+        let i = place as usize;
+        self.density[i] + (place - i as f64) * (self.density[i + 1] - self.density[i])
+    }
+
+    /// Sites of irregular cells of about equal mass, `n` per unit length in the middle
+    /// plane. Cells above it are at most `longest` times longer.
+    pub fn sites(&self, domain: &Domain, n: f64, longest: f64, seed: u64) -> Vec<Vec3> {
+        let (width, middle) = (domain.width, 0.5 * domain.width[2]);
+        let mut next = random(seed);
+        let mut next = move || next() - 0.5;
+        let mut sites = Vec::new();
+        let mut z = 0.0;
+        while z < middle {
+            let size = (self.at(0.0) / self.at(z)).cbrt().min(longest) / n;
+            let count = [0, 1].map(|k| (width[k] / size).round().max(4.0));
+            let place = z + 0.5 * size;
+            for side in [-1.0, 1.0] {
+                for i in 0..count[0] as usize {
+                    for j in 0..count[1] as usize {
+                        let x = [
+                            (i as f64 + 0.5 + 0.3 * next()) * width[0] / count[0],
+                            (j as f64 + 0.5 + 0.3 * next()) * width[1] / count[1],
+                            middle + side * (place + 0.3 * size * next()),
+                        ];
+                        if x[2] > 0.0 && x[2] < width[2] {
+                            sites.push(domain.wrap(x));
+                        }
+                    }
+                }
+            }
+            z += size;
+        }
+        sites
+    }
+}
+
+/// Numbers from 0 to 1 (a linear congruential generator).
+pub fn random(seed: u64) -> impl FnMut() -> f64 {
+    let mut state = seed;
+    move || {
+        state = state
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        (state >> 33) as f64 / (1_u64 << 31) as f64
     }
 }
