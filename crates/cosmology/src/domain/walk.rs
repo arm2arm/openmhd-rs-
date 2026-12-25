@@ -79,6 +79,9 @@ struct Walk<'a> {
     path_field: Vec<Field>,
     local: Vec<Field>,
     accel: Vec<Vec3>,
+    /// Cells that a rank with only the home cell would import. This rank may hold others.
+    /// They have no pair inside the cutoff, but would change the order of the sums.
+    reached: Vec<bool>,
     /// Near sources of each leaf, at its first particle.
     lists: Vec<Vec<Run>>,
     phi: Vec<f64>,
@@ -105,8 +108,8 @@ impl<'a> Walk<'a> {
             return At::Upper(t);
         }
         match &self.f.trees[top.cells.start] {
-            Some(tree) => At::Cell(top.cells.start, tree.root()),
-            None => At::Absent(t),
+            Some(tree) if self.reached[top.cells.start] => At::Cell(top.cells.start, tree.root()),
+            _ => At::Absent(t),
         }
     }
 
@@ -495,6 +498,7 @@ impl Forest {
         }
         path.reverse();
         let n = tree.mass.len();
+        let reached = self.reached(home, law.kernel.cutoff);
         let mut walk = Walk {
             f: self,
             law,
@@ -507,6 +511,7 @@ impl Forest {
             path,
             local: vec![Field::default(); tree.nodes.len()],
             accel: vec![[0.; 3]; n],
+            reached,
             lists: vec![Vec::new(); n],
             phi: vec![0.; n],
             counts: Counts::default(),

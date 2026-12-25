@@ -11,8 +11,9 @@ use crate::{
 };
 use std::f64::consts::{FRAC_2_SQRT_PI, PI};
 
-/// Sources that are evaluated together.
-pub(super) const LANES: usize = 16;
+/// Sources that are evaluated together. With 16 the compiler keeps the loop of
+/// [`Law::sum`] scalar for AVX2, which takes three times as long.
+pub(super) const LANES: usize = 8;
 pub(super) type Row = [f64; LANES];
 
 /// Coefficients of a polynomial of r^2 up to the cutoff.
