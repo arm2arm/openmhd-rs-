@@ -3753,3 +3753,7 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **01:22:00 · Claude Code (user, in this session, approximate UTC)**
 
 > is  any bh test done? make a animation
+
+**01:34:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show disk edge on also on the plots
