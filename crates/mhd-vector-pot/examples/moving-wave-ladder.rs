@@ -515,6 +515,8 @@ fn execute(
                 Some(plan) if case.level == 8 => sim.certified_event_branch(8, plan)?,
                 Some(plan) => sim.certified_coarse_branch(case.level, plan)?,
             };
+            // The branch holds its own copy of all it needs. One time level less in memory.
+            drop(sim);
             for k in 0.. {
                 let opening = match (&trace, branch.knots().get(k..k + 2)) {
                     (Some(trace), Some(&[from, to])) => {
