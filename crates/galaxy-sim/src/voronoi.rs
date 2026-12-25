@@ -51,6 +51,16 @@ impl Domain {
         x
     }
 
+    /// The shortest of the equivalent differences between two points.
+    pub fn nearest_image(&self, mut x: Vec3) -> Vec3 {
+        if self.periodic {
+            for (value, width) in x.iter_mut().zip(self.width) {
+                *value -= width * (*value / width).round();
+            }
+        }
+        x
+    }
+
     pub fn contains(&self, x: Vec3) -> bool {
         x.iter()
             .zip(self.width)

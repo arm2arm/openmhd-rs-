@@ -2,6 +2,7 @@
 
 use crate::{
     gas::{Conserved, Gas, Motion, TRACERS},
+    holes::Holes,
     system::{Body, Kind, Ledger, Settings, Stars, System},
     voronoi::Domain,
 };
@@ -11,7 +12,7 @@ use std::{
     path::Path,
 };
 
-const MAGIC: u64 = u64::from_le_bytes(*b"galaxy05");
+const MAGIC: u64 = u64::from_le_bytes(*b"galaxy06");
 
 fn invalid(message: &str) -> Error {
     Error::new(ErrorKind::InvalidData, message)
@@ -82,9 +83,13 @@ impl System {
         out.count(self.steps);
         out.count(self.next_name);
         out.put(&[l.exchanged, l.metals, l.expected, l.drawn]);
-        for value in [l.mixed, l.refused, l.split, l.merged, l.repeated] {
+        for value in [l.mixed, l.refused, l.split, l.merged, l.repeated, l.united] {
             out.count(value);
         }
+        out.put(&[l.accreted, l.fed, l.swallowed]);
+        let holes = &self.holes;
+        out.put(&[holes.boost, holes.efficiency, holes.coupling]);
+        out.count(holes.neighbours as u64);
         out.count(gas.len() as u64);
         for ((site, q), name) in gas.sites.iter().zip(&gas.cells).zip(&self.names) {
             out.count(*name);
@@ -156,7 +161,7 @@ impl System {
         };
         let (steps, next_name) = (input.count()?, input.count()?);
         let [exchanged, metals, expected, drawn] = input.get()?;
-        let ledger = Ledger {
+        let mut ledger = Ledger {
             exchanged,
             metals,
             expected,
@@ -166,6 +171,16 @@ impl System {
             split: input.count()?,
             merged: input.count()?,
             repeated: input.count()?,
+            united: input.count()?,
+            ..Ledger::default()
+        };
+        [ledger.accreted, ledger.fed, ledger.swallowed] = input.get()?;
+        let [boost, efficiency, coupling] = input.get()?;
+        let holes = Holes {
+            boost,
+            efficiency,
+            coupling,
+            neighbours: input.count()? as usize,
         };
         let count = input.length(9 + TRACERS as u64)?;
         let (mut names, mut sites, mut cells) = (Vec::new(), Vec::new(), Vec::new());
@@ -211,6 +226,7 @@ impl System {
         system.pace = pace;
         system.steps = steps;
         system.ledger = ledger;
+        system.holes = holes;
         Ok(system)
     }
 

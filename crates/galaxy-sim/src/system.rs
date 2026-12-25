@@ -3,11 +3,12 @@
 //! Units: kpc, km/s and 10^10 solar masses. The unit of time is 0.978 Gyr.
 //!
 //! One step is a half kick, the gas step with the drift of the particles, the
-//! exchange between gas and stars, the change of the mesh, and a half kick with
-//! the new gravity. All matter takes the same step.
+//! exchange between gas and stars, the growth of black holes, the change of the
+//! mesh, and a half kick with the new gravity. All matter takes the same step.
 
 use crate::{
     gas::{Conserved, ENTROPY, Gas, GasError, OWED, least},
+    holes::{Holes, Meal},
     vector::{Vec3, add, dot, norm, scale, shift, sub},
 };
 use cosmology::{ComovingParticle, isolated_share_with_lanes};
@@ -46,13 +47,15 @@ pub enum Kind {
     Bulge,
     /// Stars that formed during the run.
     Young,
+    /// Black holes.
+    Hole,
 }
 
 impl Kind {
-    pub const ALL: [Self; 4] = [Self::Dark, Self::Disk, Self::Bulge, Self::Young];
+    pub const ALL: [Self; 5] = [Self::Dark, Self::Disk, Self::Bulge, Self::Young, Self::Hole];
 }
 
-/// A particle of dark matter or stars.
+/// A particle of dark matter or stars, or a black hole.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Body {
     pub id: u64,
@@ -102,7 +105,9 @@ impl Stars {
     /// The threshold is that of ionized gas. The gas may hold any fraction of
     /// metals, but they do not cool it.
     pub fn new(seed: [u8; 32], mass: f64) -> Result<Self, IsmError> {
-        let cooling = Primordial::new(PhotoRates::ZERO, 0.0)?.with_cold_gas();
+        let cooling = Primordial::new(PhotoRates::ZERO, 0.0)?
+            .with_cold_gas()
+            .with_hot_gas();
         let parameters = Parameters {
             threshold_gas: ThresholdGas::Ionized,
             largest_metal_fraction: 1.0,
@@ -171,6 +176,14 @@ pub struct Ledger {
     pub merged: u64,
     /// Steps repeated with a shorter time.
     pub repeated: u64,
+    /// Gas mass swallowed by black holes.
+    pub accreted: f64,
+    /// Heat that the gas gained from black holes.
+    pub fed: f64,
+    /// Thermal and kinetic energy lost with swallowed gas and in mergers of holes.
+    pub swallowed: f64,
+    /// Mergers of black holes.
+    pub united: u64,
 }
 
 /// All matter of a run.
@@ -184,6 +197,9 @@ pub struct System {
     pub time: f64,
     pub steps: u64,
     pub ledger: Ledger,
+    pub holes: Holes,
+    /// What the black holes found and took in the last step.
+    pub meals: Vec<Meal>,
     /// Stable gas step found last.
     pub(crate) pace: f64,
     pub(crate) next_name: u64,
@@ -245,6 +261,8 @@ impl System {
             time: 0.0,
             steps: 0,
             ledger: Ledger::default(),
+            holes: Holes::default(),
+            meals: Vec::new(),
             pace: 0.0,
             next_name,
             pull: Vec::new(),
@@ -334,6 +352,7 @@ impl System {
             .par_iter_mut()
             .for_each(|body| body.position = shift(body.position, dt, body.velocity));
         self.form_stars(dt);
+        self.feed(dt);
         // About every fourth step of the gas.
         let pause = u64::from(4_u32.div_ceil(self.settings.gas_steps));
         if self.settings.cell_mass > 0.0 && self.steps % pause == pause - 1 {
@@ -714,7 +733,7 @@ fn settle(floor: [f64; 2], cell: &mut Conserved) {
     cell.tracers[OWED] -= paid;
 }
 
-fn part_of(q: &Conserved, part: f64) -> Conserved {
+pub(crate) fn part_of(q: &Conserved, part: f64) -> Conserved {
     Conserved {
         mass: part * q.mass,
         momentum: scale(part, q.momentum),

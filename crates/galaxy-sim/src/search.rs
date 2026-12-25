@@ -1,6 +1,6 @@
 //! A balanced tree over sites, to find them from near to far.
 
-use crate::vector::{Vec3, sub};
+use crate::vector::{Vec3, dot, sub};
 
 const LEAF: usize = 8;
 
@@ -50,6 +50,39 @@ impl Search {
             nodes,
             order,
             points,
+        }
+    }
+
+    /// Adds the points nearest to `x` to `best`, which keeps the `count` nearest
+    /// of all calls with their squared distances, from near to far.
+    pub fn nearest(&self, x: Vec3, count: usize, best: &mut Vec<(f64, u32)>) {
+        let mut open = vec![(0.0, 0)];
+        while let Some((least, node)) = open.pop() {
+            if best.len() == count && least > best[count - 1].0 {
+                continue;
+            }
+            match self.parts(node) {
+                Parts::Nodes(parts) => {
+                    let mut parts = parts.map(|part| {
+                        let (low, high) = self.bounds(part);
+                        (apart(x, low, high), part)
+                    });
+                    // The nearer part comes last and is opened first.
+                    parts.sort_by(|a, b| b.0.total_cmp(&a.0));
+                    open.extend(parts);
+                }
+                Parts::Points(names, points) => {
+                    for (&name, &point) in names.iter().zip(points) {
+                        let away = sub(point, x);
+                        let found = (dot(away, away), name);
+                        let place = best.partition_point(|old| *old < found);
+                        if place < count {
+                            best.insert(place, found);
+                            best.truncate(count);
+                        }
+                    }
+                }
+            }
         }
     }
 
