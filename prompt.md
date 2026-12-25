@@ -3909,3 +3909,11 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **13:52:00 · Claude Code (user, in this session, approximate UTC)**
 
 > what is the status of the development?
+
+**13:57:00 · Claude Code (user, in this session, approximate UTC)**
+
+> galaxy with bar and bh vs no bh where are the results and images?
+
+**14:07:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show movies for bar and bh without  bh also type of orbits
