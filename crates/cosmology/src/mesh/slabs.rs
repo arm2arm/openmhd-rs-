@@ -5,6 +5,7 @@ mod binding;
 mod bulk;
 mod exchange;
 mod grid;
+mod half;
 mod rows;
 
 use super::{

@@ -58,7 +58,7 @@ fn each_plane(
     }
 }
 
-fn finite(grid: &[Complex64]) -> Result<()> {
+pub(super) fn finite(grid: &[Complex64]) -> Result<()> {
     if grid.iter().any(|a| !a.re.is_finite() || !a.im.is_finite()) {
         return Err("nonfinite distributed PM field".into());
     }

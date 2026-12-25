@@ -114,16 +114,18 @@ pub(super) fn transpose<L: Reductions>(
     inverse: Option<usize>,
 ) -> Result<Vec<Complex64>> {
     let phase = inverse.map_or(3, |i| 4 + i as u8);
-    transpose_block(route, from, to, field, inverse.is_some(), phase)
+    transpose_block(route, from, to, field, from.n, inverse.is_some(), phase)
 }
 
 /// A second forward-order transpose restores ZYX ordering for energy.
 /// Keep a distinct phase from the initial FFT transpose, even on equal cuts.
+/// The third axis, which both slabs hold whole, has `depth` entries.
 pub(super) fn transpose_block<L: Reductions>(
     route: &Route<'_, L>,
     from: &Cut,
     to: &Cut,
     field: Vec<Complex64>,
+    depth: usize,
     inverse: bool,
     phase: u8,
 ) -> Result<Vec<Complex64>> {
@@ -132,11 +134,11 @@ pub(super) fn transpose_block<L: Reductions>(
         if inverse {
             (local * n + k) * n + other
         } else {
-            (local * n + other) * n + k
+            (local * n + other) * depth + k
         }
     };
     const WIDTH: usize = 16;
-    let row = n * WIDTH;
+    let row = depth * WIDTH;
     let out = route.layout.with_local_team(|| {
         to.planes
             .iter()
@@ -161,7 +163,8 @@ pub(super) fn transpose_block<L: Reductions>(
     joined(
         route.layout,
         (|| {
-            let mut result = allocate(to.len(), Complex64::default()).map_err(|e| e.to_string())?;
+            let mut result = allocate(to.local().len() * n * depth, Complex64::default())
+                .map_err(|e| e.to_string())?;
             let width = to.local().len() * row;
             for (packet, planes) in incoming.iter().zip(&from.planes) {
                 if packet.len() != planes.len() * width {
@@ -169,7 +172,7 @@ pub(super) fn transpose_block<L: Reductions>(
                 }
             }
             route.layout.with_local_team(|| {
-                blocks(&mut result, n * n, |b, plane| {
+                blocks(&mut result, n * depth, |b, plane| {
                     for (packet, planes) in incoming.iter().zip(&from.planes) {
                         for (i, &a) in planes.iter().enumerate() {
                             let line = &packet[i * width + b * row..][..row];

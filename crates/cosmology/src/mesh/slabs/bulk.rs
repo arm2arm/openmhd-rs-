@@ -15,7 +15,7 @@ struct Patches {
     out: Vec<Vec<u8>>,
 }
 
-/// Nodes needed by this rank in XZY order, one bit each, with the number of
+/// Nodes needed by this rank, one bit each, with the number of
 /// earlier set bits for every word.
 struct Needed {
     words: Vec<u64>,
@@ -116,18 +116,20 @@ impl ParticleMesh {
             self.deposit_groups(&route, &z, local, starts, &stencil)
         })?;
         let field = noted("mesh fields", || {
-            self.slab_grid(&route, &z, &y, input, &sources.transfer, scale)
+            self.real_slab_forces(&route, [&z, &y], input, sources.transfer.filter, scale)
         })?;
         let (values, sampled_nodes) = noted("mesh gather", || {
             self.gather_nodes(&route, &z, &field, local, &stencil)
         })?;
+        let half = self.side / 2 + 1;
+        let columns = self.side * half;
         let work = SlabWork {
             sources: values.len(),
             deposited_nodes: z.len(),
-            spectral_nodes: y.len(),
+            spectral_nodes: y.local().len() * columns,
             inverse_nodes: z.len(),
             sampled_nodes,
-            fft_lines: (2 * z.len() + y.len() + 3 * (y.len() + 2 * z.len())) / self.side,
+            fft_lines: 4 * (z.len() / self.side + (z.local().len() + y.local().len()) * half),
         };
         Ok((values, work))
     }
@@ -139,7 +141,7 @@ impl ParticleMesh {
         local: &[ComovingParticle],
         starts: &[usize],
         stencil: &(impl Fn(Vec3) -> [Entry; N] + Sync + Send),
-    ) -> Result<Vec<Complex64>> {
+    ) -> Result<Vec<f64>> {
         let l = route.layout;
         let n = self.side;
         let groups = starts.len() - 1;
@@ -174,10 +176,7 @@ impl ParticleMesh {
             .collect();
         drop(packed);
         let packets = route.send_bytes(0, out)?;
-        let mut mass = joined(
-            l,
-            allocate(cut.len(), Complex64::default()).map_err(|e| e.to_string()),
-        )?;
+        let mut mass = joined(l, allocate(cut.len(), 0.).map_err(|e| e.to_string()))?;
         joined(
             l,
             (move || {
@@ -206,13 +205,13 @@ impl ParticleMesh {
                         for &(r, at, first, count) in &runs[z] {
                             let values = words(&packets[r][at..at + 8 * count]);
                             for (m, x) in plane[first..first + count].iter_mut().zip(values) {
-                                m.re += f64::from_bits(x);
+                                *m += f64::from_bits(x);
                             }
                         }
                     });
                     mass
                 })?;
-                if mass.iter().any(|m| !m.re.is_finite()) {
+                if mass.iter().any(|m| !m.is_finite()) {
                     return Err("nonfinite deposited PM mass".into());
                 }
                 Ok(mass)
@@ -224,17 +223,12 @@ impl ParticleMesh {
         &self,
         route: &Route<'_, L>,
         cut: &Cut,
-        grid: &[Vec<Complex64>; 3],
+        grid: &[Vec<f64>; 3],
         local: &[ComovingParticle],
         stencil: &(impl Fn(Vec3) -> [Entry; N] + Sync + Send),
     ) -> Result<(Vec<Vec3>, usize)> {
         let l = route.layout;
         let n = self.side;
-        // Whole x planes of one owner are contiguous in this order.
-        let turned = move |node: usize| {
-            let (x, y, z) = (node % n, node / n % n, node / (n * n));
-            (x * n + z) * n + y
-        };
         let chunk = local
             .len()
             .div_ceil(4 * mhd_parallel::MAX_CLI_THREADS)
@@ -247,7 +241,7 @@ impl ParticleMesh {
                     let mut nodes: Vec<usize> = local
                         [c * chunk..((c + 1) * chunk).min(local.len())]
                         .iter()
-                        .flat_map(|p| stencil(p.position()).map(|(j, _)| turned(j)))
+                        .flat_map(|p| stencil(p.position()).map(|(j, _)| j))
                         .collect();
                     nodes.sort_unstable();
                     nodes.dedup();
@@ -313,7 +307,7 @@ impl ParticleMesh {
                                     for (first, m) in words(parts[i]).map(run) {
                                         for j in first..first + m {
                                             for axis in grid {
-                                                put(&mut out, axis[j].re.to_bits());
+                                                put(&mut out, axis[j].to_bits());
                                             }
                                         }
                                     }
@@ -352,7 +346,7 @@ impl ParticleMesh {
         drop(packets);
         let values = l.with_local_team(|| {
             mhd_parallel::try_map(local.len(), |i| {
-                let row = stencil(local[i].position()).map(|(j, w)| (marks.slot(turned(j)), w));
+                let row = stencil(local[i].position()).map(|(j, w)| (marks.slot(j), w));
                 let g: Vec3 =
                     std::array::from_fn(|d| row.iter().map(|&(s, w)| w * field[s][d]).sum());
                 if g.iter().all(|x| x.is_finite()) {
