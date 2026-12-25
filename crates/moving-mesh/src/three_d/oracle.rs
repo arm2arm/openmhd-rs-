@@ -392,6 +392,20 @@ fn paired(left: &RawFace, right: &RawFace, displacement: &[D; 3], length: f64) -
     Ok(())
 }
 
+/// Largest scaled distance of a corner of one side from the generator.
+fn side_radius(face: &SharedFace3, translation: Vec3, length: f64) -> f64 {
+    let corner =
+        |p: &Vec3| moments::norm(moments::scale(moments::add(*p, translation), 1. / length));
+    face.polygon.iter().map(corner).fold(0., f64::max)
+}
+
+/// The bounding radius of a cell whose sides all have their polygons.
+fn fan_radius(cell: &CellGeometry3, faces: &[SharedFace3], length: f64) -> f64 {
+    let sides = cell.incidences.iter();
+    let radius = sides.map(|s| side_radius(&faces[s.face as usize], s.chart_translation, length));
+    radius.fold(0., f64::max) * length
+}
+
 fn shared_cell_closure(
     cell: &mut CellGeometry3,
     faces: &[SharedFace3],
@@ -430,12 +444,7 @@ fn shared_cell_closure(
             }
             complete = false;
         }
-        for p in &face.polygon {
-            radius = radius.max(moments::norm(moments::scale(
-                moments::add(*p, incidence.chart_translation),
-                1.0 / length,
-            )));
-        }
+        radius = radius.max(side_radius(face, incidence.chart_translation, length));
         surface.add(area);
         divergence_volume.add(area * distance / 3.0);
         for a in 0..3 {
@@ -755,6 +764,7 @@ impl HalfSpaceOracle3 {
             geometry,
             support,
             support_ordinals: None,
+            own_faces: None,
             cartesian_product: false,
         })
     }

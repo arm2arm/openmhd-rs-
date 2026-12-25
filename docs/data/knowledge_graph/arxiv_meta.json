@@ -137,6 +137,22 @@
   "journal_ref": null,
   "doi": "10.1093/mnras/stu865"
  },
+ "1503.00562": {
+  "title": "Improving the convergence properties of the moving-mesh code AREPO",
+  "authors": [
+   "Ruediger Pakmor",
+   "Volker Springel",
+   "Andreas Bauer",
+   "Philip Mocz",
+   "Diego J. Munoz",
+   "Sebastian T. Ohlmann",
+   "Kevin Schaal",
+   "Chenchong Zhu"
+  ],
+  "published": "2015-03-02",
+  "journal_ref": null,
+  "doi": "10.1093/mnras/stv2380"
+ },
  "1606.02310": {
   "title": "A moving mesh unstaggered constrained transport scheme for magnetohydrodynamics",
   "authors": [
@@ -246,17 +262,6 @@
   "published": "2018-07-30",
   "journal_ref": "Numerische Mathematik 142, 995-1047, 2019",
   "doi": "10.1007/s00211-019-01042-w"
- },
- "1812.05777": {
-  "title": "Numerical convergence of simulations of galaxy formation: the abundance and internal structure of cold dark matter haloes",
-  "authors": [
-   "Aaron D. Ludlow",
-   "Joop Schaye",
-   "Richard Bower"
-  ],
-  "published": "2018-12-14",
-  "journal_ref": null,
-  "doi": "10.1093/mnras/stz1821"
  },
  "1706.06537": {
   "title": "Gravito-turbulence and the excitation of small-scale parametric instability in astrophysical discs",
@@ -411,17 +416,16 @@
   "journal_ref": null,
   "doi": "10.3847/1538-4357/ab91b7"
  },
- "2503.13136": {
-  "title": "Gravito-turbulent bi-fluid protoplanetary discs: 1. An analytical perspective to stratification",
+ "1812.05777": {
+  "title": "Numerical convergence of simulations of galaxy formation: the abundance and internal structure of cold dark matter haloes",
   "authors": [
-   "S. Rendon Restrepo",
-   "U. Ziegler",
-   "M. Villenave",
-   "O. Gressel"
+   "Aaron D. Ludlow",
+   "Joop Schaye",
+   "Richard Bower"
   ],
-  "published": "2025-03-17",
-  "journal_ref": "A&A 697, A126 (2025)",
-  "doi": "10.1051/0004-6361/202453434"
+  "published": "2018-12-14",
+  "journal_ref": null,
+  "doi": "10.1093/mnras/stz1821"
  },
  "2410.05173": {
   "title": "Provably Positivity-Preserving Constrained Transport (PPCT) Second-Order Scheme for Ideal Magnetohydrodynamics",
@@ -473,17 +477,6 @@
   "published": "2005-05-02",
   "journal_ref": "Mon.Not.Roy.Astron.Soc. 364 (2005) 1105-1134",
   "doi": "10.1111/j.1365-2966.2005.09655.x"
- },
- "astro-ph/9509107": {
-  "title": "Cosmological Simulations with TreeSPH",
-  "authors": [
-   "Neal Katz",
-   "David H. Weinberg",
-   "Lars Hernquist"
-  ],
-  "published": "1995-09-21",
-  "journal_ref": "Astrophys.J.Suppl.105:19,1996",
-  "doi": "10.1086/192305"
  },
  "astro-ph/9509093": {
   "title": "Radiative Transfer in a Clumpy Universe: II. The Utraviolet Extragalactic Background",
@@ -553,6 +546,18 @@
   "journal_ref": "Mon.Not.Roy.Astron.Soc.339:289,2003",
   "doi": "10.1046/j.1365-8711.2003.06206.x"
  },
+ "2503.13136": {
+  "title": "Gravito-turbulent bi-fluid protoplanetary discs: 1. An analytical perspective to stratification",
+  "authors": [
+   "S. Rendon Restrepo",
+   "U. Ziegler",
+   "M. Villenave",
+   "O. Gressel"
+  ],
+  "published": "2025-03-17",
+  "journal_ref": "A&A 697, A126 (2025)",
+  "doi": "10.1051/0004-6361/202453434"
+ },
  "astro-ph/9710119": {
   "title": "A Convenient Set of Comoving Cosmological Variables and Their Application",
   "authors": [
@@ -562,6 +567,17 @@
   "published": "1997-10-12",
   "journal_ref": "Mon.Not.Roy.Astron.Soc. 297 (1998) 467",
   "doi": "10.1046/j.1365-8711.1998.01497.x"
+ },
+ "astro-ph/9509107": {
+  "title": "Cosmological Simulations with TreeSPH",
+  "authors": [
+   "Neal Katz",
+   "David H. Weinberg",
+   "Lars Hernquist"
+  ],
+  "published": "1995-09-21",
+  "journal_ref": "Astrophys.J.Suppl.105:19,1996",
+  "doi": "10.1086/192305"
  },
  "astro-ph/9707330": {
   "title": "Scaling Relations for Gravitational Collapse in Two Dimensions",

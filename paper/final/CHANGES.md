@@ -1,3 +1,12 @@
+# CHANGES — version 11, 25 December 2026
+
+**New**: the section on AI-assisted development counts the tokens that Codex and Claude Code processed for the project from 3 November through 24 December 2026:
+18,681,793,879 in 107,214 responses. Source: `data/token-usage.csv`, made by `data/token_usage.py`, which reads only the usage
+counters of the session logs. The same script reproduces the Codex count published on 20 December (15,435,341,693).
+
+**Corrected**: the workflow figure named Hermes as the coding agent. The session logs of this project are from Codex and Claude Code. The
+limits of the attribution now say for how many responses the model is known.
+
 # CHANGES — version 10, 25 December 2026
 
 **New**: §5.1 shows the 128³ dark matter box down to redshift 0, with its power spectrum, the growth of its largest waves and its

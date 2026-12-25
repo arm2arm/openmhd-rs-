@@ -364,6 +364,7 @@ fn staged_self_images_reject_a_changed_signed_zero_before_disposal() -> Result<(
         geometry: support.geometry.clone(),
         support: Vec::new(),
         support_ordinals: support.support_ordinals.clone(),
+        own_faces: None,
         cartesian_product: false,
     };
     let g = &mut support.geometry;

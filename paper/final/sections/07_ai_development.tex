@@ -30,7 +30,7 @@ the next task.
       lab/.style={font=\scriptsize\itshape}
     ]
     \node[box] (res) {Researcher\\ objectives, literature,\\ acceptance criteria};
-    \node[box, right=0.42cm of res] (agent) {Coding agent\\ + language model\\ (Hermes, hosted)};
+    \node[box, right=0.42cm of res] (agent) {Coding agent\\ + language model\\ (Codex, Claude Code)};
     \node[box, right=0.42cm of agent] (repo) {OpenMHD-RS repository\\ code, gates,\\ prompt log, graph};
     \node[box, right=0.42cm of repo] (exec) {Execution\\ REANA workflows,\\ Slurm 96 ranks};
     \node[box, right=0.42cm of exec] (val) {Validation\\ conservation,\\ convergence, restart};
@@ -43,7 +43,7 @@ the next task.
   \end{tikzpicture}
   \caption{The human--agent--code--validation loop used in the OpenMHD-RS project. Solid
   arrows are task and data flow. The dashed provenance from an individual agent session to a
-  specific run is only partially archived: exact model versions, session transcripts and
+  specific run is only partially archived: some model versions, session transcripts and
   prompt-to-commit links are not yet complete (\S\ref{sec:ai-limits}).}
   \label{fig:workflow}
 \end{figure}
@@ -101,12 +101,44 @@ greatly.
   \label{fig:timeline}
 \end{figure}
 
+\subsection{Tokens processed}
+\label{sec:tokens}
+
+From 3 November through 24 December 2026 the two coding agents, Codex and Claude Code, processed 18.68 billion tokens
+for this project in 107\,214 model responses (Table~\ref{tab:tokens}). An agent sends its context again with
+every step, and the models read 98.6\% of their input from a cache. Without cached input 313 million tokens remain, of which
+the models wrote 55 million. The first week took 0.5 billion tokens and the busiest, 15--21 December, 5.7 billion.
+
+\begin{table}[t]
+  \centering
+  \caption{Tokens processed between 3 November and 24 December 2026 (UTC), from the usage counters in the local session logs. For Claude,
+  uncached input includes tokens written to the cache. The daily sums are in \texttt{data/token-usage.csv}.}
+  \label{tab:tokens}
+  \begin{tabular}{lrrr}
+    \toprule
+     & Codex & Claude & Both \\
+    \midrule
+    Model responses  & 100\,983 & 6\,231 & 107\,214 \\
+    Cached input     & 16\,709\,832\,712 & 1\,659\,440\,490 & 18\,369\,273\,202 \\
+    Uncached input   & 222\,376\,534 & 34\,868\,082 & 257\,244\,616 \\
+    Generated output & 47\,082\,172 & 8\,193\,889 & 55\,276\,061 \\
+    \midrule
+    Total tokens     & 16\,979\,291\,418 & 1\,702\,502\,461 & 18\,681\,793\,879 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Each response is counted once, by its identifier. Some Claude logs from before 28 November were deleted before this count. Their
+0.41 billion tokens come from a count made on that day. Sessions on other computers would be missing. The numbers measure the
+activity of the models. They say nothing about cost, or about how much of the code an agent contributed.
+
 \subsection{Limits of the attribution}
 \label{sec:ai-limits}
 
 Three limits must be stated plainly. First, the development was driven by \emph{hosted}
 frontier models through coding-agent interfaces; the project's own records refer to hosted
-systems and the exact model identifiers and version numbers are not yet archived. Second,
+systems. The session logs name the model for 64\,390 of the 107\,214 responses (GPT-6.3-Astra, the review
+model of Codex, Claude Opus 5.5 and 5.6, and Claude Haiku 5.5), but not for the others. Second,
 the \texttt{prompt.md} backfill is a log of human requests, not a complete set of agent
 transcripts: session identifiers, tool calls, intermediate failures and the mapping from a
 prompt to a specific commit are incomplete. Third, commit volume and code growth cannot be

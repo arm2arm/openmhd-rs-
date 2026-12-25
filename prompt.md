@@ -3655,3 +3655,65 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **21:06:00 · Claude Code (user, in this session, approximate UTC)**
 
 > add the new merger plots to my blog and paper
+
+**21:09:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of milestones
+
+**21:13:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes, start on M3, divide the mesh between nodes
+
+**23:01:00 · Claude Code (user, in this session, approximate UTC)**
+
+> how is the jobs? any progress??
+
+**23:02:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show plots of the 128³ dark matter box once finished
+
+**23:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add these dark matter box plots to my blog and gallery
+
+**23:24:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the galaxy merger with plots
+
+**23:29:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add the new merger plots to my blog and gallery
+
+**23:35:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the 128³ gas box with plots
+
+**23:41:00 · Claude Code (user, in this session, approximate UTC)**
+
+> update knowledge graph and implementation map
+
+**23:56:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u implement blackhole physics in code , with feedback and bondy-hoyle physics and same algorithms described  in https://arxiv.org/abs/0712.3289 and https://arxiv.org/abs/0907.1608, plan deep as mile stones then implemet in parallel
+
+## 2026-12-25
+
+**00:06:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the status with m3?
+
+**00:11:00 · Claude Code (user, in this session, approximate UTC)**
+
+> finish M3 step first, then continue with black holes
+
+**00:22:00 · Claude Code (user, in this session, approximate UTC)**
+
+> update  to paper and blogpost on how many  tokens  since nov 3 we spent
+
+**00:29:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show the M3 eight-node results once finished
+
+**00:34:00 · Claude Code (user, in this session, approximate UTC)**
+
+> continue with black holes while M3 runs

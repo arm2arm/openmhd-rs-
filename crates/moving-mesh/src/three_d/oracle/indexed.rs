@@ -606,12 +606,34 @@ impl HalfSpaceOracle3 {
         sites: &[Generator3],
         peers: Option<&dyn Peers>,
     ) -> Result<SupportedGeometry3> {
+        Self::build_supported_among(domain, sites, peers, false)
+    }
+
+    /// As [`Self::build_supported_indexed_periodic_with`], but a process
+    /// keeps polygons and supports only for the faces of its own cells, those
+    /// of [`mhd_parallel::peers::range`].
+    pub fn build_supported_indexed_periodic_divided(
+        domain: Domain3,
+        sites: &[Generator3],
+        peers: &dyn Peers,
+    ) -> Result<SupportedGeometry3> {
+        Self::build_supported_among(domain, sites, Some(peers), true)
+    }
+
+    fn build_supported_among(
+        domain: Domain3,
+        sites: &[Generator3],
+        peers: Option<&dyn Peers>,
+        divided: bool,
+    ) -> Result<SupportedGeometry3> {
         let mut support = Vec::new();
-        let geometry = Self::clip_indexed_periodic(domain, sites, Some(&mut support), peers)?;
+        let (geometry, own) =
+            Self::clip_indexed_periodic(domain, sites, Some(&mut support), peers, divided)?;
         Ok(SupportedGeometry3 {
             geometry,
             support,
             support_ordinals: None,
+            own_faces: own.map(Into::into),
             cartesian_product: false,
         })
     }
@@ -622,7 +644,7 @@ impl HalfSpaceOracle3 {
         domain: Domain3,
         sites: &[Generator3],
     ) -> Result<ValidatedGeometry3> {
-        Self::clip_indexed_periodic(domain, sites, None, None)
+        Ok(Self::clip_indexed_periodic(domain, sites, None, None, false)?.0)
     }
 
     fn clip_indexed_periodic(
@@ -630,17 +652,23 @@ impl HalfSpaceOracle3 {
         sites: &[Generator3],
         support: Option<&mut Vec<FaceSupport3>>,
         peers: Option<&dyn Peers>,
-    ) -> Result<ValidatedGeometry3> {
+        divided: bool,
+    ) -> Result<(ValidatedGeometry3, Option<Vec<usize>>)> {
         let cloud = timed(peers, "cell search", || {
             IndexedPeriodicFaces3::new(domain, sites)
         })?;
         let work = cloud.clipping(support.is_some());
         if let Some(peers) = peers.filter(|p| p.size() > 1) {
-            let shared = share::build(&work, peers)
+            let shared = share::build(&work, peers, divided)
                 .map_err(|_| GeometryError3::InvalidTopology("shared cells"))?;
             if let Some(parts) = shared {
                 return timed(Some(peers), "cell faces", || {
+                    if divided {
+                        return share::publish(domain, cloud.length, parts, support, peers)
+                            .map(|(geometry, own)| (geometry, Some(own)));
+                    }
                     assembly::publish_closed(domain, cloud.length, parts, support)
+                        .map(|geometry| (geometry, None))
                 });
             }
         }
@@ -663,7 +691,9 @@ impl HalfSpaceOracle3 {
             )
         })?;
         timed(peers, "cell faces", || {
-            assembly.finish(domain, cloud.length, support)
+            assembly
+                .finish(domain, cloud.length, support)
+                .map(|geometry| (geometry, None))
         })
     }
 }

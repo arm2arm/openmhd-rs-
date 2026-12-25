@@ -58,7 +58,8 @@ impl PrescribedPolygonRates3 {
         if s.support_ordinals().is_some() {
             return Err(GeometryError3::InvalidLocalIndex);
         }
-        Self::build_stored(s, w, s.support_ordinals.clone())
+        // Peers that divided the polygons differentiate their own ones.
+        Self::build_stored(s, w, s.own_faces.clone())
     }
 
     /// Differentiate the exact polygon moments only on the owned cells'
@@ -477,7 +478,7 @@ impl PrescribedCubicPolygonRates3 {
         geometry: &SupportedGeometry3,
         velocities: &BTreeMap<CellId, Vec3>,
     ) -> Result<Self, GeometryError3> {
-        if geometry.support_ordinals().is_some() {
+        if geometry.support_ordinals().is_some() || geometry.own_faces().is_some() {
             return Err(GeometryError3::InvalidLocalIndex);
         }
         let (rates, values) = PrescribedPolygonRates3::smooth_face_rates(

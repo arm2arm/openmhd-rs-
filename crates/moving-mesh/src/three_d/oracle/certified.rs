@@ -358,6 +358,7 @@ impl HalfSpaceOracle3 {
                     support: catalog,
                     cartesian_product: false,
                     support_ordinals: None,
+                    own_faces: None,
                 },
                 counts,
             ),
@@ -416,6 +417,7 @@ impl HalfSpaceOracle3 {
                 geometry,
                 support,
                 support_ordinals: None,
+                own_faces: None,
                 cartesian_product,
             },
             report,
@@ -857,6 +859,7 @@ mod tests {
             geometry,
             support,
             support_ordinals: None,
+            own_faces: None,
             cartesian_product: false,
         };
         same(&serial, &indexed);

@@ -47,7 +47,7 @@ PROJ_RULES = [
     ("M0 specification", r"^(docs/(PAPER_IMPLEMENTATION_SPEC|M0_|NUMERICS)|benchmarks/m0/|scripts/check_m0)"),
     ("M4 local timesteps", r"local_steps|^benchmarks/m4/|^tests/reference/m4_"),
     ("M3 parallel", r"^(crates/mhd-parallel/|apps/openmhd-mpi/|docs/(M3_|PARALLEL_HPC|THREADING)|reana/m3/|benchmarks/m3/)"),
-    ("Gravity & galaxies", r"^(crates/(gravity|galaxy-types|cosmology)/|benchmarks/(cosmology|galaxy|gravity)/|docs/C[123]_|docs/galaxy/(G1_|GRAVITY|SPHERICAL|EQUILIBRIUM|COMPOUND|AXISYMMETRIC|NBODY|RANDOM_SAMPLING|STATIC_GRAVITY|g1_|gravity|spherical|equilibrium|compound|axisymmetric|random_sampling)|docs/GALAXY_MERGER_PLAN|tools/galaxy)"),
+    ("Gravity & galaxies", r"^(crates/(gravity|galaxy-types|galaxy-ism|galaxy-sim|cosmology)/|benchmarks/(cosmology|galaxy|gravity)/|docs/C[123]_|docs/galaxy/(G1_|GRAVITY|SPHERICAL|EQUILIBRIUM|COMPOUND|AXISYMMETRIC|NBODY|RANDOM_SAMPLING|STATIC_GRAVITY|g1_|gravity|spherical|equilibrium|compound|axisymmetric|random_sampling)|docs/GALAXY_MERGER_PLAN|tools/galaxy)"),
     ("ISM physics", r"^docs/galaxy/(COOLING|ISM_|cooling|ism_)"),
     ("M2 3D mesh & MHD", r"^(crates/moving-mesh/(src/three_d|examples/(geometry3|kinetic|lloyd3|moving-voronoi3)|tests/.*3)|crates/mhd-vector-pot/(src/(moving3|auxiliary3|operators3)|examples/m2|tests/m2)|docs/galaxy/|benchmarks/m2/|tests/reference/m2|docs/MESH_MOTION_3D)"),
     ("M1 2.5D MHD", r"^(crates/(mhd-core|mhd-planar|mhd-vector-pot|moving-mesh|mhd-io)/|apps/(openmhd|field-loop)/|docs/(M1_|CORE_FLUX|COUPLED_2D|VECTOR_POTENTIAL|KINEMATIC_2D|MESH_|CHECKPOINT|DEGENERATE)|tests/reference/m1|benchmarks/m1/)"),
@@ -71,7 +71,7 @@ CODE_CATS = ["2.5D MHD solver", "2D Voronoi mesh", "3D mesh & MHD", "Gravity & g
 def code_cat(path):
     if not (path.startswith("crates/") or path.startswith("apps/")):
         return None
-    if re.match(r"crates/(gravity|galaxy-types|cosmology)/|apps/openmhd-mpi/examples/(isolated-merger|merger/)", path):
+    if re.match(r"crates/(gravity|galaxy-types|galaxy-ism|galaxy-sim|cosmology)/|apps/openmhd-mpi/examples/(isolated-merger|merger/)", path):
         return "Gravity & galaxies"
     if re.match(r"crates/mhd-parallel/|apps/openmhd-mpi/", path):
         return "MPI & parallel"
@@ -305,16 +305,21 @@ COMPONENTS = [
     ("M4", "Dyadic MHD clocks & flux registers", r"moving3/local_steps|^benchmarks/m4/(drift-steps|moving-bins|mhd_local_steps)/|mhd-parallel/src/time_bins|^tests/reference/m4_drift", "in progress", None),
     ("M4", "3D splitting and merging", r"moving3/.+adapt|three_d/.+refin|^benchmarks/m4/adaptation/|^tests/reference/m4_adapt", "in progress", None),
     ("M4", "Local clocks across face events", r"topology[_-]clocks|moving3/local_steps/.+topology|m4_topology", "in progress", None),
+    ("M4", "Self-gravity on a refining mesh", r"jeans[-_](wave|refinement)|^benchmarks/m4/(wave-clocks|magnetic-collapse)/", "in progress", None),
+    ("M4", "Magnetic waves in orbital shear", r"orbital[-_]wave", "implemented", None),
     ("M4", "Moving gas and particle gravity", r"^benchmarks/m4/adaptation/volume/work/|moving3/.*gravity|^benchmarks/gravity/gas-blob", "in progress", None),
     ("G", "Direct gravity & KDK integration", r"^crates/gravity/|^docs/galaxy/(G1_|GRAVITY_|STATIC_GRAVITY)", "implemented", None),
     ("G", "Persistent particle identities", r"^crates/galaxy-types/", "implemented", None),
-    ("G", "Equilibrium galaxy models", r"^docs/galaxy/(SPHERICAL|EQUILIBRIUM|COMPOUND|AXISYMMETRIC|RANDOM_SAMPLING)|spherical_equilibrium|equilibrium_sampling|compound_disk|axisymmetric_jeans|random_sampling", "specification", None),
+    ("G", "Equilibrium galaxy models", r"^docs/galaxy/(SPHERICAL|EQUILIBRIUM|COMPOUND|AXISYMMETRIC|RANDOM_SAMPLING)|spherical_equilibrium|equilibrium_sampling|compound_disk|axisymmetric_jeans|random_sampling|^crates/galaxy-sim/(src|tests)/models", "implemented", None),
     ("G", "Collisionless 100 + 100 merger", r"(?i)nbody", "implemented", None),
     ("G", "Isolated disk pair with live halos", r"isolated-merger|examples/merger/|tree/isolated", "in progress", None),
     ("G", "ISM cooling & star formation", r"^docs/galaxy/(COOLING|ISM_)|cooling_rates|/ism_|^crates/galaxy-ism/|^benchmarks/g3/", "implemented", None),
+    ("G", "3D galaxies with gas, stars & feedback", r"^crates/galaxy-sim/(?!.*cosmic)|^benchmarks/galaxy/merger-3d/", "in progress", None),
     ("C", "Periodic expansion & particle mesh", r"cosmology/src/(background|mesh)|cosmology-box|C1_PERIODIC|matched_box", "implemented", None),
     ("C", "Mutual TreePM & particle time bins", r"cosmology/src/(block|split)|treepm|C1_TREEPM", "implemented", None),
+    ("C", "Rank-owned TreePM & 128³ dark matter box", r"^benchmarks/cosmology/treepm/(distributed|owner-map|box128)/|treepm-box-mpi", "implemented", None),
     ("C", "Planar gas, dark matter & refinement", r"planar[-_]gas|cosmology/planar/", "implemented", None),
+    ("C", "Gas & dark matter on a moving 3D mesh", r"^crates/galaxy-sim/.*cosmic|^benchmarks/cosmology/gas-box/", "in progress", None),
     ("C", "3D expanding gas and dark matter", r"coupled[-_]box|cosmological-galaxy-formation|^tests/reference/c2_coupled_box|cosmology/src/coupled", "in progress", None),
     ("M6", "Self-gravitating disc benchmarks", r"^docs/.*(SHEARING|M6_DISC_METHODS)|^benchmarks/m6/", "planned", None),
 ]

@@ -276,15 +276,29 @@ fn start(case: &Case) -> Result<PeriodicMhd3> {
 
 /// Exact cell averages of B at one time in the frame of the evolution.
 fn exact_field(g: &ValidatedGeometry3, case: &Case, time: f64) -> Result<Vec<Vec3>> {
-    moving_mesh::parallel::map(g.cells().len(), |i| -> Result<Vec3> {
-        let cell = g.cell_ref(i)?;
-        Ok(case
-            .wave
-            .sample_boosted(g, cell, time, case.boost)?
-            .mean_field)
-    })
-    .into_iter()
-    .collect()
+    let samples = exact_cells(g, case, time)?;
+    Ok(samples.into_iter().map(|(_, field)| field).collect())
+}
+
+/// Exact conserved integrals and averages of B. Each process samples its own
+/// cells, since it may have no polygons of the others.
+fn exact_cells(g: &ValidatedGeometry3, case: &Case, time: f64) -> Result<Vec<([f64; 5], Vec3)>> {
+    let sample = |i| {
+        let cell = g.cell_ref(i).map_err(|e| e.to_string())?;
+        let exact = case.wave.sample_boosted(g, cell, time, case.boost);
+        let exact = exact.map_err(|e| e.to_string())?;
+        Ok((exact.state.conserved, exact.mean_field))
+    };
+    let shared = moving_mesh::parallel::peers::try_map_shared(
+        g.cells().len(),
+        sample,
+        |(conserved, field), out| {
+            out.extend(conserved);
+            out.extend(field);
+        },
+        |words| Some((words.floats()?, words.floats()?)),
+    );
+    shared.map_err(|error: String| error.into())
 }
 
 /// Volume-weighted magnetic L1 over the amplitude, transverse gain, and the
@@ -355,16 +369,11 @@ fn strong(wave: ObliqueWave3) -> bool {
 /// density and pressure over their uniform exact values.
 fn gas(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
     let g = sim.geometry();
-    let exact = moving_mesh::parallel::map(g.cells().len(), |i| {
-        let cell = g.cell_ref(i)?;
-        case.wave.sample_boosted(g, cell, sim.time(), case.boost)
-    })
-    .into_iter()
-    .collect::<Result<Vec<_>>>()?;
+    let exact = exact_cells(g, case, sim.time())?;
     let (mut sums, mut volume) = ([0.; 3], 0.);
     for ((cell, q), exact) in g.cells().iter().zip(sim.primitives()).zip(&exact) {
         let v = cell.volume;
-        let [mass, x, y, z, _] = exact.state.conserved;
+        let [mass, x, y, z, _] = exact.0;
         let speed = [x, y, z].map(|p| p / mass);
         let square: f64 = (0..3).map(|k| (q.velocity[k] - speed[k]).powi(2)).sum();
         sums[0] += v * square.sqrt() / case.wave.amplitude();
