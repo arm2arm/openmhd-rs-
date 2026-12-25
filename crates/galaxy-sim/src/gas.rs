@@ -11,10 +11,13 @@ use crate::{
 use rayon::prelude::*;
 
 /// Number of quantities carried with the gas mass.
-pub const TRACERS: usize = 3;
+pub const TRACERS: usize = 4;
 /// The tracer for work of gravity that the gas has not yet received. It is an
 /// energy and may be negative. See `settle` in `system`.
 pub const OWED: usize = 2;
+/// The tracer for the gas mass times its entropy P / ρ^γ. Only used with
+/// [`Gas::faint`].
+pub const ENTROPY: usize = 3;
 /// Part of the local range by which a face value may leave it.
 const OVERSHOOT: f64 = 0.05;
 /// Largest hole below zero that the floor of the thermal energy may fill, in
@@ -30,7 +33,7 @@ pub struct Conserved {
     pub momentum: Vec3,
     /// Thermal and kinetic energy.
     pub energy: f64,
-    /// Masses of metals and cold clouds, and the energy [`OWED`].
+    /// Masses of metals and cold clouds, the energy [`OWED`] and [`ENTROPY`].
     pub tracers: [f64; TRACERS],
 }
 
@@ -142,6 +145,17 @@ pub struct Gas {
     pub floor: [f64; 2],
     /// Energy added so far to hold the floor.
     pub added: f64,
+    /// In fast, cold flow the heat is a small difference of large energies, and
+    /// errors of the fluxes spoil it. If this is not zero, the entropy is carried
+    /// along. It gives the heat of a cell while the energy shows less than
+    /// this part of ½ (r ∇v)², with the radius r of the cell. What the energy
+    /// shows in excess or lacks goes to [`OWED`], so that energy plus [`OWED`]
+    /// stays conserved. See [`Gas::trust_entropy`].
+    pub faint: f64,
+    /// Heat per mass up to which gas also never gets less than its entropy
+    /// says. There, errors of many steps can add up to more than the heat.
+    /// In hotter gas the energy is right: the entropy of a mixture is too high.
+    pub cool: f64,
 }
 
 impl Gas {
@@ -171,6 +185,8 @@ impl Gas {
             mesh,
             floor: [0.0; 2],
             added: 0.0,
+            faint: 0.0,
+            cool: 0.0,
         })
     }
 
@@ -192,7 +208,41 @@ impl Gas {
             mesh,
             floor: [0.0; 2],
             added: 0.0,
+            faint: 0.0,
+            cool: 0.0,
         })
+    }
+
+    /// Sets [`Gas::faint`] and the entropy of every cell from its heat.
+    pub fn trust_entropy(&mut self, faint: f64) {
+        self.faint = faint;
+        let gamma = self.gamma;
+        for (cell, shape) in self.cells.iter_mut().zip(&self.mesh.shapes) {
+            cell.tracers[ENTROPY] = entropy(cell.thermal(), cell.mass, shape.volume, gamma);
+        }
+    }
+
+    /// Divides the energy of a cell into heat and [`OWED`]. See [`Gas::faint`].
+    fn sort_heat(&self, q: &mut Conserved, volume: f64, slopes: &[Vec3; FIELDS], size: f64) {
+        if self.faint == 0.0 || q.mass <= 0.0 || q.tracers[ENTROPY] <= 0.0 {
+            return;
+        }
+        let shear: f64 = (1..4).map(|k| dot(slopes[k], slopes[k])).sum();
+        let unsure = self.faint * 0.5 * q.mass * size * size * shear;
+        let old = q.thermal();
+        let shown = old + q.tracers[OWED];
+        // The inverse of `entropy`.
+        let kept =
+            q.tracers[ENTROPY] * (q.mass / volume).powf(self.gamma - 1.0) / (self.gamma - 1.0);
+        let least = if kept > self.cool * q.mass { 0.0 } else { kept };
+        let heat = if shown > unsure.max(least) {
+            q.tracers[ENTROPY] = entropy(shown, q.mass, volume, self.gamma);
+            shown
+        } else {
+            kept
+        };
+        q.energy += heat - old;
+        q.tracers[OWED] = shown - heat;
     }
 
     pub fn len(&self) -> usize {
@@ -525,7 +575,11 @@ impl Gas {
                             }
                         }
                     }
-                    from_row(row)
+                    let mut q = from_row(row);
+                    let size = radius(&self.mesh.shapes[cell]);
+                    let volume = new_mesh.shapes[cell].volume;
+                    self.sort_heat(&mut q, volume, &prepared.slopes[cell], size);
+                    q
                 })
                 .collect();
             let bad: Vec<usize> = (0..self.len())
@@ -735,9 +789,29 @@ impl Gas {
                 face.area / norm(face.offset)
             }
         };
+        // Weights and cells on the other side, in the order of `faces_of`. The
+        // loop below runs up to 200 times over them.
+        let mut starts = Vec::with_capacity(count + 1);
+        starts.push(0_usize);
+        for cell in 0..count {
+            starts.push(starts[cell] + mesh.faces_of(cell).len());
+        }
+        let sides: Vec<(f64, u32)> = (0..count)
+            .into_par_iter()
+            .with_min_len(256)
+            .flat_map_iter(|cell| {
+                mesh.faces_of(cell).iter().map(move |&index| {
+                    let face = &mesh.faces[index as usize];
+                    let left = face.left as usize == cell;
+                    let other = if left { face.right } else { face.left };
+                    (weight(index), other)
+                })
+            })
+            .collect();
+        let row = |cell: usize| &sides[starts[cell]..starts[cell + 1]];
         let diagonal: Vec<f64> = (0..count)
             .into_par_iter()
-            .map(|cell| mesh.faces_of(cell).iter().map(|&index| weight(index)).sum())
+            .map(|cell| row(cell).iter().map(|(weight, _)| weight).sum())
             .collect();
         let apply = |x: &[f64]| -> Vec<f64> {
             (0..count)
@@ -745,12 +819,9 @@ impl Gas {
                 .with_min_len(256)
                 .map(|cell| {
                     let mut sum = diagonal[cell] * x[cell];
-                    for &index in mesh.faces_of(cell) {
-                        let face = &mesh.faces[index as usize];
-                        if face.right != WALL {
-                            let left = face.left as usize == cell;
-                            let other = if left { face.right } else { face.left };
-                            sum -= weight(index) * x[other as usize];
+                    for &(weight, other) in row(cell) {
+                        if other != WALL {
+                            sum -= weight * x[other as usize];
                         }
                     }
                     sum
@@ -829,6 +900,11 @@ pub struct Prepared {
 /// Radius of a sphere with the volume of the cell.
 pub fn radius(shape: &Shape) -> f64 {
     (0.75 / std::f64::consts::PI * shape.volume).cbrt()
+}
+
+/// Mass times P / ρ^γ.
+fn entropy(thermal: f64, mass: f64, volume: f64, gamma: f64) -> f64 {
+    (gamma - 1.0) * thermal * (volume / mass).powf(gamma - 1.0)
 }
 
 /// Contents of a volume with a uniform state.

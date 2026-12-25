@@ -177,30 +177,34 @@ def nodes():
 
 
 def stars():
-    """Histories in data/."""
-    def read(name):
+    """Histories in data/. merger-distance.tsv holds the distance between the centres of the two bulges."""
+    def read(name, column="sfr"):
         with open(HERE.parent / "data" / f"{name}.tsv") as file:
-            rows = list(csv.DictReader(file, delimiter="\t"))[1:]
-        return np.array([[float(r["gyr"]), float(r["sfr"])] for r in rows]).T
-    low, high = read("isolated-20k"), read("isolated-80k-partial")
-    pair, alone = read("merger-partial"), read("control-20k-partial")
-    figure, (left, right) = plt.subplots(1, 2, figsize=(7.1, 2.8), gridspec_kw={"wspace": 0.22})
-    left.plot(*low, color=BLUE, label="20,000 gas cells")
-    left.plot(*high, color=ORANGE, label="80,000 gas cells (running)")
-    left.set_title(r"Isolated galaxy: star formation (M$_\odot$ yr$^{-1}$)")
-    right.plot(*pair, color=ORANGE, label="two galaxies (running)")
-    right.plot(alone[0], 2 * alone[1], color=BLUE, label="twice the galaxy alone")
-    right.set_title(r"Encounter: star formation (M$_\odot$ yr$^{-1}$)")
-    for panel, end in ((left, 1.0), (right, max(0.6, 1.1 * pair[0][-1]))):
-        panel.set(xlabel="Time (Gyr)", xlim=(0, end), ylim=(0, None))
-        panel.legend(loc="upper right" if panel is left else "lower left")
-    save(figure, "v6_star_formation.pdf")
-    at = lambda run, t: np.interp(t, *run)
-    for t in (0.05, 0.1, 0.2, 0.3, 0.35):
-        print(f"{t} Gyr: {at(low, t):.2f} {at(high, t):.2f} ({at(high, t) / at(low, t) - 1:+.1%}); "
-              f"pair over two alone {at(pair, t) / 2 / at(alone, t) - 1:+.1%}")
+            rows = list(csv.DictReader(file, delimiter="\t"))[0 if column == "kpc" else 1:]
+        return np.array([[float(r["gyr"]), float(r[column])] for r in rows]).T
+    low, high, pair, alone = map(read, ("isolated-20k", "isolated-80k", "merger-partial", "control-20k"))
+    distance = read("merger-distance", "kpc")
+    figure, (left, middle, right) = plt.subplots(1, 3, figsize=(7.1, 2.5), gridspec_kw={"wspace": 0.26})
+    left.plot(*low, color=BLUE, label="20,000 cells")
+    left.plot(*high, color=ORANGE, label="80,000 cells")
+    left.set_title("One galaxy: star formation", fontsize=9)
+    middle.plot(*distance, color=INK)
+    middle.set_title("Encounter: distance (kpc)", fontsize=9)
+    right.plot(*pair, color=ORANGE, label="two galaxies")
+    right.plot(alone[0], 2 * alone[1], color=BLUE, label="twice one galaxy")
+    right.set_title("Encounter: star formation", fontsize=9)
+    left.set_xticks([0, 0.5, 1])
+    for panel, end, top in ((left, 1.0, 8), (middle, 1.85, None), (right, 1.85, 14)):
+        panel.set(xlabel="Time (Gyr)", xlim=(0, end), ylim=(0, top))
+        if panel is not middle:
+            panel.legend(loc="upper right", fontsize=8, handlelength=1.4)
+    save(figure, "v9_star_formation.pdf")
     ratio = pair[1] / 2 / np.interp(pair[0], *alone)
-    print("largest excess", ratio.max() - 1, "at", pair[0][ratio.argmax()], "last", pair[0][-1], ratio[-1] - 1)
+    for start, end in ((0.05, 1.0), (1.5, 9)):
+        part = (pair[0] >= start) & (pair[0] <= end)
+        for name, at in (("largest", ratio[part].argmax()), ("smallest", ratio[part].argmin())):
+            print(f"{start} to {end} Gyr, {name} rate over two alone: {ratio[part][at]:.2f} at {pair[0][part][at]:.2f} Gyr, "
+                  f"{pair[1][part][at]:.2f} per year")
 
 
 def linear(a):
@@ -210,51 +214,89 @@ def linear(a):
     return rate(a) * np.sum(1 / (x * rate(x)) ** 3 / (2.5 * x**1.5)) * a**2.5 / 20000
 
 
+def theory(mass, a):
+    """Sheth & Tormen (1999) halos per ln M for the input spectrum: shape 0.21, sigma8 = 0.9. Masses in 1e10 Msun/h."""
+    k = np.geomspace(1e-4, 300, 20000)
+    x = k / 0.21
+    shape = k / (1 + (6.4 * x + (3 * x) ** 1.5 + (1.7 * x) ** 2) ** 1.13) ** (2 / 1.13)
+
+    def variance(radius):
+        y = k * radius
+        window = np.where(y < 1e-2, 1 - y**2 / 10, 3 * (np.sin(y) - y * np.cos(y)) / y**3)
+        f = shape * window**2 * k**3
+        return np.sum((f[1:] + f[:-1]) / 2 * np.diff(np.log(k)))
+
+    density = 0.308 * 27.75366
+    spread = np.sqrt([variance(r) for r in (3 * mass / (4 * np.pi * density)) ** (1 / 3)])
+    spread *= 0.9 / np.sqrt(variance(8.0)) * linear(a) / linear(1.0)
+    height = 0.707 * (1.686 / spread) ** 2
+    share = 0.3222 * np.sqrt(2 * height / np.pi) * (1 + height**-0.3) * np.exp(-height / 2)
+    return share * density / mass * np.abs(np.gradient(np.log(spread), np.log(mass)))
+
+
 def matter():
     """data/dark-matter-128.json."""
     data = json.loads((HERE.parent / "data/dark-matter-128.json").read_text())
+    rows = {row["a"]: row for row in data["new_solver"]}
     start = data["new_solver"][0]
     k = 2 * np.pi / 50 * np.arange(1, 33)
-    figure, (left, right) = plt.subplots(1, 2, figsize=(7.1, 2.9), gridspec_kw={"wspace": 0.28})
-    for row, colour, mark in zip(data["new_solver"][1:], (YELLOW, AQUA, ORANGE, BLUE), "^Dso"):
-        left.plot(k, row["power"], color=colour, marker=mark, ms=3, lw=1.2, label=f"z = {1 / row['a'] - 1:.0f}")
-        left.plot(k, np.array(start["power"]) * (linear(row["a"]) / linear(start["a"])) ** 2, color=colour, lw=0.9, ls=":")
+    colours = {0.125: YELLOW, 0.25: AQUA, 0.5: ORANGE, 1.0: BLUE}
+    figure, (left, middle, right) = plt.subplots(1, 3, figsize=(7.4, 2.75), gridspec_kw={"wspace": 0.34})
+    for a, colour in colours.items():
+        left.plot(k, rows[a]["power"], color=colour, lw=1.4, label=f"z = {1 / a - 1:.0f}")
+        left.plot(k, np.array(start["power"]) * (linear(a) / linear(start["a"])) ** 2, color=colour, lw=0.9, ls=":")
     left.set(xscale="log", yscale="log", xlabel=r"Wavenumber ($h$ Mpc$^{-1}$)")
     left.set_xticks([0.2, 0.5, 1, 2, 4], ["0.2", "0.5", "1", "2", "4"])
     left.minorticks_off()
     left.set_title(r"Power spectrum ($h^{-3}$ Mpc$^3$)")
-    left.legend(loc="lower left", fontsize=8, handlelength=1.4)
+    left.legend(loc="lower left", fontsize=7.5, handlelength=1.2, labelspacing=0.25)
     a, size = np.array(data["growth"]).T
-    theory = np.array([(linear(v) / linear(start["a"])) ** 2 for v in a])
-    right.axvspan(8, 64, color="#f2f2f2", lw=0, zorder=0)
-    right.axhline(0, color=INK, lw=0.9)
-    right.plot(1 / a, 100 * (size / size[0] / theory - 1), color=BLUE)
-    right.set(xscale="log", xlabel="1 + z", xlim=(64, 2))
-    right.set_xticks([64, 32, 16, 8, 4, 2], ["64", "32", "16", "8", "4", "2"])
+    linear_growth = np.array([(linear(v) / linear(start["a"])) ** 2 for v in a])
+    change = 100 * (size / size[0] / linear_growth - 1)
+    middle.axvspan(8, 64, color="#f2f2f2", lw=0, zorder=0)
+    middle.axhline(0, color=INK, lw=0.9)
+    middle.plot(1 / a, change, color=BLUE)
+    middle.set(xscale="log", xlabel="1 + z", xlim=(64, 1))
+    middle.set_xticks([64, 32, 16, 8, 4, 2, 1], ["64", "32", "16", "8", "4", "2", "1"])
+    middle.minorticks_off()
+    middle.text(58, -21, "tested here\n(limit 3%)", fontsize=8, color=SOFT)
+    middle.set_title("Largest waves (% off linear)")
+    edges = np.array(data["halos"]["edges"], float)
+    mass = np.geomspace(32 * 0.5093952, 2e5, 80)
+    for row in data["halos"]["counts"]:
+        n = np.array(row["groups"], float)
+        seen = n > 0
+        colour = colours[row["a"]]
+        density = n / 50**3 / np.log(2)
+        right.plot(mass * 1e10, theory(mass, row["a"]), color=colour, lw=0.9, ls=":")
+        right.errorbar((np.sqrt(edges[1:] * edges[:-1]) * 0.5093952e10)[seen], density[seen],
+                       (density / np.sqrt(np.maximum(n, 1)) * 0.98)[seen], color=colour, fmt="o", ms=3, lw=0.9)
+    right.set(xscale="log", yscale="log", xlabel=r"Halo mass ($h^{-1}\,M_\odot$)", xlim=(1e11, 1e15), ylim=(4e-6, 0.05))
+    right.set_xticks([1e11, 1e12, 1e13, 1e14, 1e15])
     right.minorticks_off()
-    right.text(60, -11, "tested here\n(limit 3%)", fontsize=8, color=SOFT)
-    right.set_title("Largest waves: per cent from linear growth")
-    save(figure, "v6_dark_matter_power.pdf")
-    print("growth", {round(1 / v - 1, 1): round(100 * (s / size[0] / g - 1), 2) for v, s, g in zip(a[::5], size[::5], theory[::5])})
-    new, old = data["new_solver"][-1]["power"], data["older_solver"][0]["power"]
-    print("two solvers at z = 1:", max(abs(p / q - 1) for p, q in zip(new, old)))
+    right.set_title(r"Halos per ln $M$ ($h^3$ Mpc$^{-3}$)")
+    save(figure, "v10_dark_matter_curves.pdf")
+    print("largest waves", {round(1 / v - 1, 2): round(c, 2) for v, c in zip(a[::5], change[::5])})
+    for old in data["older_solver"]:
+        print("two solvers at a =", old["a"], max(abs(p / q - 1) for p, q in zip(rows[old["a"]]["power"], old["power"])))
+    print("halos", [(row["a"], sum(row["groups"])) for row in data["halos"]["counts"]])
 
 
 def maps(path):
     """A slab of the box. The maps come from snapshots that are not in the repository."""
     data = np.load(path)
     figure, panels = plt.subplots(1, 4, figsize=(7.1, 1.85), dpi=300, gridspec_kw={"wspace": 0.03})
-    for panel, name in zip(panels, sorted(data.files)):
-        panel.imshow(np.clip(data[name], 0.05, None), norm=LogNorm(0.1, 100), cmap="magma", origin="lower",
+    for panel, a in zip(panels, (0.125, 0.25, 0.5, 1.0)):
+        panel.imshow(np.clip(data[f"a{a:.6f}"], 0.05, None), norm=LogNorm(0.1, 100), cmap="magma", origin="lower",
                      extent=[0, 50, 0, 50], interpolation="bilinear")
         panel.set(xticks=[], yticks=[])
         panel.grid(False)
         for side in panel.spines.values():
             side.set_visible(False)
-        panel.text(2, 48, f"z = {1 / float(name[1:]) - 1:.0f}", color="white", va="top", fontsize=9)
+        panel.text(2, 48, f"z = {1 / a - 1:.0f}", color="white", va="top", fontsize=9)
     panels[0].plot([2, 12], [3, 3], color="white", lw=1.5)
     panels[0].text(2, 4, "10 Mpc/h", color="white", ha="left", va="bottom", fontsize=7)
-    figure.savefig(HERE / "v6_dark_matter.png", bbox_inches="tight", pad_inches=0.02)
+    figure.savefig(HERE / "v10_dark_matter.png", bbox_inches="tight", pad_inches=0.02)
 
 
 if __name__ == "__main__":

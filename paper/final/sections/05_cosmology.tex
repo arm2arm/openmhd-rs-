@@ -2,7 +2,7 @@
 \label{sec:cosmo}
 
 This section shows three calculations: dark matter alone with $128^3$ particles, gas with dark matter on a moving mesh in three
-dimensions, and an earlier planar run whose mesh also refines. The three-dimensional box with gas is a first, coarse one.
+dimensions, and an earlier planar run whose mesh also refines. The three-dimensional boxes with gas are small and coarse.
 
 \subsection{Dark matter with $128^3$ particles}
 \label{sec:dm128}
@@ -10,37 +10,62 @@ dimensions, and an earlier planar run whose mesh also refines. The three-dimensi
 A periodic box of $50\,\mathrm{Mpc}/h$ holds 2\,097\,152 dark matter particles of $5.1\times10^9\,M_\odot/h$ in a flat
 universe with $\Omega_m=0.308$. It starts at $z=63$ and uses the rank-owned TreePM solver of \S\ref{sec:treepm} on 48 cores,
 with a $256^3$ force mesh and a softening length of $7.8\,\mathrm{kpc}/h$. Steps are at most $0.005$ in $\ln a$ and are halved
-up to eight times where needed. The run goes to the present day and had passed $z=1$ on 24 December 2026.
-Figures~\ref{fig:dm-maps} and~\ref{fig:dm-power} show the results so far.
+up to eight times where needed. The run reached the present day on 25 December 2026, after 840 steps and $10.2$ hours.
+Figures~\ref{fig:dm-maps} and~\ref{fig:dm-power} show the results.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/v6_dark_matter.png}
+  \includegraphics[width=\linewidth]{figures/v10_dark_matter.png}
   \caption{Dark matter in a slab of $50\times50\times12.5\,\mathrm{Mpc}/h$ of the $128^3$ box. All panels share one
-  logarithmic colour scale, from $0.1$ to 100 times the mean density. No smoothing beyond the grid was applied.}
+  logarithmic colour scale, from $0.1$ to 100 times the mean density. No smoothing beyond the grid was applied. The fine
+  pattern at $z=7$ and in the voids is the initial particle lattice.}
   \label{fig:dm-maps}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/v6_dark_matter_power.pdf}
+  \includegraphics[width=\linewidth]{figures/v10_dark_matter_curves.pdf}
   \caption{Left: power spectrum of the $128^3$ box, up to half the Nyquist wavenumber of the particles. Dotted lines scale the
-  starting spectrum with linear growth. Shot noise is not subtracted. Right: power in the largest waves
-  ($|n|\le2$) relative to linear growth.}
+  starting spectrum with linear growth. Shot noise is not subtracted. Middle: power in the largest waves
+  ($|n|\le2$) relative to linear growth. Right: number of halos at $z=3$, 1 and 0 with counting errors, in the colours of the
+  left panel. Dotted lines are the mass function of \citet{shethtormen1999}.}
   \label{fig:dm-power}
 \end{figure}
 
-The limits were fixed before the snapshots were measured. The interim results are:
+The limits were fixed before the snapshots were measured. The run passes all of them:
 \begin{itemize}
   \item \textbf{Linear growth.} From $z=63$ to $z=7$ the power in the largest waves grows $62.9$ times, $1.5\%$ less than in
-    linear theory. The limit is $3\%$. At $z=1$ it is $13\%$ below linear theory. No limit applies there. Linear
-    theory loses its validity as structures collapse, and the box holds only a few such waves.
-  \item \textbf{Independent solver.} An older solver of this project evolves the same particles on another cluster. At $z=1$ the
-    two power spectra differ by at most $0.054\%$ in any of 32 bins. The limit is $1\%$.
-  \item \textbf{Particles and momentum.} All 50 snapshots hold the same particles and masses. The net
-    momentum changes by $6\times10^{-17}$ of the summed momenta. The limit is $10^{-12}$.
+    linear theory. The limit is $3\%$.
+  \item \textbf{Second solver.} An older solver of this project evolves the same particles on another cluster and has reached
+    $z=0.41$. The two power spectra differ by at most $0.054\%$ in any of 32 bins at $z=1$ and by $0.142\%$ at $z=0.41$. The
+    limit is $1\%$.
+  \item \textbf{Particles and momentum.} All 60 snapshots hold the same particles and masses. The net
+    momentum changes by $1.2\times10^{-16}$ of the summed momenta. The limit is $10^{-12}$. It first applied to the net momentum
+    itself, which the initial particles already exceed. It was changed at $z>50$, before any snapshot was measured.
 \end{itemize}
-The final verdict needs the remaining epochs. The test compares two solvers of the same project. It does not show agreement with
+
+Two results have no limit. The largest waves fall behind linear theory at late times, by $13\%$ at $z=1$ and $25\%$ at $z=0$.
+The older solver has the same power in these waves to $3\times10^{-6}$ at $z=1$. The box holds only 16 of them, and at $z=0$ they are no
+longer small, so coupling to other waves is a plausible reason. No independent code has tested this. We also counted
+halos, by linking particles closer than $0.2$ mean spacings. Table~\ref{tab:dm-halos} compares groups of at least 32 particles with
+the mass function of \citet{shethtormen1999} for the input spectrum (shape parameter $0.21$, $\sigma_8=0.9$).
+
+\begin{table}[t]
+  \centering
+  \caption{Halos with at least 32 particles in the $128^3$ box.}
+  \label{tab:dm-halos}
+  \begin{tabular}{rrrr}
+    \toprule
+    $z$ & Halos & Theory & Largest halo ($M_\odot/h$) \\
+    \midrule
+    3 & 2\,281 & 2\,005 & $1.4\times10^{13}$ \\
+    1 & 3\,092 & 3\,030 & $5.1\times10^{13}$ \\
+    0 & 2\,854 & 2\,733 & $1.8\times10^{14}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The power spectra compare two solvers of the same project. They do not show agreement with
 another code or convergence with resolution, softening or box size. An earlier comparison with GADGET-4 failed
 (\S\ref{sec:gravity-verification}).
 
@@ -49,7 +74,7 @@ another code or convergence with resolution, softening or box size. An earlier c
 
 This box joins the gas solver of \S\ref{sec:sfgal} with the gravity solver of \S\ref{sec:treepm}. Gas cells follow the flow on a
 Voronoi mesh, and dark matter particles move with them in an expanding periodic cube. The gas is adiabatic. There is no cooling,
-star formation or magnetic field yet. The code is under review as pull request 406 and is not yet part of the main branch.
+star formation or magnetic field yet. The code and the results are in pull request 406.
 
 \paragraph{Expanding coordinates.}
 Positions $\bx$ are comoving, the velocity is $\mathbf u=a^2\,\dd\bx/\dd t$, and the clock is $\dd s=\dd t/a^2$. For
@@ -76,39 +101,42 @@ The third, described above, passed. The limit was not changed.
   \centering
   \small
   \caption{Gas and dark matter in an expanding box: registered tests. The upper part compares with known solutions in an
-  Einstein--de Sitter universe. The lower part is the $32^3$ box at $z=0$.}
+  Einstein--de Sitter universe. The lower part is the box at $z=0$ with $32^3$ and $64^3$ cells.}
   \label{tab:gasbox}
-  \begin{tabular}{@{}lrr@{}}
+  \begin{tabular}{@{}lrrr@{}}
     \toprule
-    Test & Result & Limit \\
+    Test & \multicolumn{2}{r}{Result} & Limit \\
     \midrule
-    Uniform gas, change of thermal energy & $7.3\times10^{-5}$ & $10^{-3}$ \\
-    Wave with pressure and gravity, amplitude of gas / dark matter & $0.6\%$ / $0.2\%$ & $2\%$ \\
-    Collapsing wave, velocity of dark matter & $0.08\%$ & $1\%$ \\
-    Collapsing wave, velocity of gas & $0.44\%$ & $2\%$ \\
-    Collapsing wave, density of gas & $0.12\%$ & $3\%$ \\
-    Collapsing wave, heat of cold gas & $0.2\%$ & $10\%$ \\
-    After collapse, energy equation & $0.14\%$ & $2\%$ \\
+    Uniform gas, change of thermal energy & & $7.3\times10^{-5}$ & $10^{-3}$ \\
+    Wave with pressure and gravity, amplitude of gas / dark matter & & $0.6\%$ / $0.2\%$ & $2\%$ \\
+    Collapsing wave, velocity of dark matter & & $0.08\%$ & $1\%$ \\
+    Collapsing wave, velocity of gas & & $0.44\%$ & $2\%$ \\
+    Collapsing wave, density of gas & & $0.12\%$ & $3\%$ \\
+    Collapsing wave, heat of cold gas & & $0.2\%$ & $10\%$ \\
+    After collapse, energy equation & & $0.14\%$ & $2\%$ \\
     \midrule
-    Energy equation, relative to kinetic energy & $0.11\%$ & $2\%$ \\
-    Net momentum, relative to the summed momenta & $4.8\times10^{-14}$ & $10^{-6}$ \\
-    Change of the gas mass & $0$ & $10^{-10}$ \\
-    Power of all matter against a box without gas, $k<0.5\,h/\mathrm{Mpc}$ & $1.0\%$ & $2\%$ \\
-    Power of gas against dark matter, $k<0.4\,h/\mathrm{Mpc}$ & $2.6\%$ & $5\%$ \\
+    Box at $z=0$ & $32^3$ & $64^3$ & \\
+    \midrule
+    Energy equation, relative to kinetic energy & $0.11\%$ & $0.04\%$ & $2\%$ \\
+    Net momentum, relative to the summed momenta & $4.8\times10^{-14}$ & $4.6\times10^{-14}$ & $10^{-6}$ \\
+    Change of the gas mass & $0$ & $1.8\times10^{-12}$ & $10^{-10}$ \\
+    Power of all matter against a box without gas, large scales & $1.0\%$ & $1.0\%$ & $2\%$ \\
+    Power of gas against dark matter, $k<0.4\,h/\mathrm{Mpc}$ & $2.6\%$ & $1.3\%$ & $5\%$ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\paragraph{The $32^3$ box.}
-The box is $50\,\mathrm{Mpc}/h$ wide and holds $32^3$ gas cells and $32^3$ dark matter particles, with $\Omega_b=0.0482$ of
-$\Omega_m=0.308$. It starts at $z=63$ from the initial state of \S\ref{sec:dm128}, with groups of $4^3$ particles joined. The softening
-length is $62.5\,\mathrm{kpc}/h$. The run reached $z=0$ in 1\,031 steps, none of them repeated, and passed all five limits.
-Figure~\ref{fig:gasbox-maps} shows how it evolves.
+\paragraph{Boxes with $32^3$ and $64^3$ cells.}
+The box is $50\,\mathrm{Mpc}/h$ wide and holds as many gas cells as dark matter particles, with $\Omega_b=0.0482$ of
+$\Omega_m=0.308$. It starts at $z=63$ from the initial state of \S\ref{sec:dm128}, with groups of $4^3$ or $2^3$ particles joined. The
+softening lengths are $62.5$ and $31.25\,\mathrm{kpc}/h$. The runs reached $z=0$ in 1\,031 and 1\,909 steps, none of them repeated, and
+both passed all five limits (Table~\ref{tab:gasbox}). The comparison with a box without gas covers wavenumbers up to a quarter of the
+Nyquist wavenumber of the particles. Figure~\ref{fig:gasbox-maps} shows how the finer box evolves.
 
 \begin{figure}[p]
   \centering
-  \includegraphics[width=\linewidth]{figures/v7_gas_box_maps.png}
-  \caption{The $32^3$ box with gas and dark matter: mean density and mass-weighted gas temperature in a slab of
+  \includegraphics[width=\linewidth]{figures/v9_gas_box_maps.png}
+  \caption{The $64^3$ box with gas and dark matter: mean density and mass-weighted gas temperature in a slab of
   $12.5\,\mathrm{Mpc}/h$ through the largest halo. Densities are divided by the mean of each component. The gas panels show the
   actual cells of the moving mesh. Each dark matter particle is smoothed over the distance to its neighbours.}
   \label{fig:gasbox-maps}
@@ -116,21 +144,41 @@ Figure~\ref{fig:gasbox-maps} shows how it evolves.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/v7_gas_box_curves.pdf}
-  \caption{The $32^3$ box at $z=0$. Left: ratios of power spectra, up to the Nyquist wavenumber of the particles. Right: density
-  around the largest halo, each component divided by its cosmic mean. Gravity is softened in the grey region.}
+  \includegraphics[width=\linewidth]{figures/v9_gas_box_curves.pdf}
+  \caption{The boxes at $z=0$ with $64^3$ (solid) and $32^3$ cells (dashed). Left: ratios of power spectra, up to the Nyquist
+  wavenumber of the particles. Right: density around the largest halo, each component divided by its cosmic mean. Gravity is
+  softened in the grey regions, the dark one for $64^3$ and the light one for $32^3$.}
   \label{fig:gasbox-curves}
 \end{figure}
 
-Gas and dark matter form the same filaments and halos. Shocks heat gas falling into the largest halos to more than $10^7$~K. The largest
-halo has $M_{200}=1.2\times10^{14}\,M_\odot/h$ and a mean gas temperature of $1.45\times10^7$~K. It holds $94\%$ of the cosmic
-share of gas. On large scales gas follows dark matter. On the smallest scales shown its power is $16\%$ lower
-(Figure~\ref{fig:gasbox-curves}), as expected if pressure resists collapse.
+Gas and dark matter form the same filaments and halos. Shocks heat gas falling into the largest halos to more than $10^7$~K. On large
+scales gas follows dark matter. On small scales its power is lower, as expected if pressure resists collapse: by $16\%$ at
+$k=1.9\,h/\mathrm{Mpc}$ with $32^3$ cells, but by $11\%$ there with $64^3$ (Figure~\ref{fig:gasbox-curves}).
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{The box at $z=0$ with two resolutions. These quantities had no registered limit.}
+  \label{tab:gasbox-resolution}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Quantity & $32^3$ & $64^3$ \\
+    \midrule
+    Mean gas temperature, weighted by mass & $1.74\times10^6$~K & $2.43\times10^6$~K \\
+    Gas mass above $10^5$~K & $56\%$ & $61\%$ \\
+    Largest halo, $M_{200}$ & $1.19\times10^{14}\,M_\odot/h$ & $1.37\times10^{14}\,M_\odot/h$ \\
+    The same halo without gas & $1.13\times10^{14}\,M_\odot/h$ & $1.33\times10^{14}\,M_\odot/h$ \\
+    Its mean gas temperature & $1.45\times10^7$~K & $1.63\times10^7$~K \\
+    Its gas over the cosmic share & $94\%$ & $89\%$ \\
+    Cell masses over their mean & $0.03$--$20$ & $0.03$--$32$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \paragraph{Limits of this result.}
-This is one coarse resolution, so it says nothing about convergence. A $64^3$ box is running, and a $128^3$ box follows only if that
-box passes the same limits. Cells do not split or merge here, and their masses range from $0.03$ to $20$ times the mean at
-$z=0$. Without cooling and ultraviolet heating, the temperature of thin, cool gas has little meaning.
+The gas temperatures have not converged: their mean by mass rises by $40\%$ from $32^3$ to $64^3$ cells, and the largest halo
+gains $15\%$ in mass (Table~\ref{tab:gasbox-resolution}). A $128^3$ box is running. Cells do not split or merge here, so their masses
+spread widely. Without cooling and an ultraviolet background, the temperature of thin, cool gas has little meaning.
 
 \subsection{A planar run with a refining mesh}
 \label{sec:cosmo-planar}

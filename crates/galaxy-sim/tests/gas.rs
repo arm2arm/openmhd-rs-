@@ -1,7 +1,7 @@
 //! The gas solver alone: Stage 1 of `benchmarks/galaxy/merger-3d/PROTOCOL.md`.
 
 use galaxy_sim::{
-    gas::{Gas, Motion, Primitive},
+    gas::{Gas, Motion, Primitive, TRACERS},
     vector::{Vec3, add, dot, norm, sub},
     voronoi::Domain,
 };
@@ -37,7 +37,7 @@ fn state(density: f64, velocity: Vec3, pressure: f64) -> Primitive {
         density,
         velocity,
         pressure,
-        tracers: [0.0; 3],
+        tracers: [0.0; TRACERS],
     }
 }
 

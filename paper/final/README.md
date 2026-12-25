@@ -1,4 +1,4 @@
-# OpenMHD-RS manuscript (v8, 24 December 2026)
+# OpenMHD-RS manuscript (v9, 24 December 2026)
 
 Final LaTeX manuscript of the OpenMHD-RS methods / verification / AI-assisted-development paper,
 in plain `article` format (11pt, a4paper).
@@ -12,7 +12,7 @@ latexmk -pdf -interaction=nonstopmode main.tex
 
 Sources: `main.tex` + `sections/*.tex`; figures in `figures/`; bibliography in
 `references.bib` and `references_kg.bib` (95 entries); `kg_keys.json` maps knowledge-graph keys
-to bibliography keys. `main.pdf` is the v8 build (61 pages) and `main.bbl` its bibliography.
+to bibliography keys. `main.pdf` is the v9 build (61 pages) and `main.bbl` its bibliography.
 
 ## Checks
 

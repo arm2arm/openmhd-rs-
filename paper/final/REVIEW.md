@@ -6,7 +6,7 @@ Open points before submission:
 | --- | --- |
 | Author list and contributions (title page) | Author |
 | BMFTR grant number and ErUM-Data-Hub reference (acknowledgements) | Author |
-| Final results of the finer galaxy, the encounter, magnetic collapse and the 128³ dark matter box | When the runs end |
+| Final results of the finer galaxy, the encounter and magnetic collapse | When the runs end |
 | Oblique waves at 64³ on irregular and deforming cells | When the runs end |
 | Box with gas and dark matter at 64³ and 128³, and its comparison with 32³ | When the runs end |
 | The development statistics of §8 still describe 16 December | Next refresh of the knowledge graph |

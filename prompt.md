@@ -3644,6 +3644,18 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 
 > in gallery  add movies as well
 
+**20:50:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add the 64³ box plots to my blog and paper
+
+**21:01:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the galaxy merger with plots
+
+**21:06:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add the new merger plots to my blog and paper
+
 **21:09:00 · Claude Code (user, in this session, approximate UTC)**
 
 > show progress of milestones

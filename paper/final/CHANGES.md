@@ -1,3 +1,11 @@
+# CHANGES — version 10, 25 December 2026
+
+**New**: §5.1 shows the 128³ dark matter box down to redshift 0, with its power spectrum, the growth of its largest waves and its
+halos against Sheth & Tormen (1999). The largest waves end 25% below linear growth, which the text says. Source: pull request 403.
+
+**Changed to match**: abstract, findings, status table, discussion, conclusion 5, provenance and the two-page overview. The second
+solver is now called the older solver of the project, since it is not an independent code.
+
 # CHANGES — version 8, 24 December 2026
 
 **New**: §4.5 shows how the box is divided along the Peano–Hilbert curve, with a three-dimensional figure for eight processes and a

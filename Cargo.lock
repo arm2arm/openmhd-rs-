@@ -284,6 +284,7 @@ dependencies = [
  "cosmology",
  "galaxy-ism",
  "galaxy-types",
+ "mhd-parallel",
  "rayon",
  "sha2",
 ]

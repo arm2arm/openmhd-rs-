@@ -19,14 +19,15 @@ experiments and an auditable development record. Eight conclusions can be drawn.
         decisive $64^3$ runs in progress.
   \item \textbf{Gravity, refinement and individual clocks work together on known solutions.} All
         wave errors at $32^3$ are at most $1.51\%$, and the linear magnetorotational instability grows
-        within $0.1\%$ of the theoretical rate. Collapse is still open.
+        within $0.1\%$ of the theoretical rate. A magnetized slab collapses to $3.3$ times the mean
+        density with errors of at most $1.77\%$. Stronger collapse still fails.
   \item \textbf{Parallel results are reproducible; the shared mesh limits the speed.} Final states agree bit for bit
         on one to eight nodes. Dark matter, with particles divided among the ranks, runs $5.4$ times faster on
         eight nodes. Magnetized gas gains at most $2.4$ times, because every rank stores the whole mesh.
-  \item \textbf{Structure formation runs in three dimensions, for dark matter and for gas on a moving mesh.} The $128^3$ box agrees with linear growth within $1.5\%$ up to $z=7$ and with an independent
-        solver of the project to $0.054\%$ at $z=1$. It is not finished, and an earlier comparison with GADGET-4 failed. A
-        first box with $32^3$ gas cells on a moving mesh passes its registered limits at $z=0$. It is too coarse
-        to show convergence.
+  \item \textbf{Structure formation runs in three dimensions, for dark matter and for gas on a moving mesh.} The $128^3$ box agrees with linear growth within $1.5\%$ up to $z=7$ and with an older
+        solver of the project to $0.142\%$ at $z=0.41$. It reached $z=0$, where its largest waves lie $25\%$ below linear growth. An earlier comparison with GADGET-4 failed. Boxes
+        with $32^3$ and $64^3$ gas cells on a moving mesh pass their registered limits at $z=0$, but their gas
+        temperatures have not converged.
   \item \textbf{Long galaxy encounters are reproducibly integrable, with model limitations
         that must be quoted.} Encounters at $10^4$, $5\times10^4$ and $10^5$ gas cells plus
         live halos per galaxy are followed to $10$~Gyr over 501 verified frames; the
@@ -35,7 +36,8 @@ experiments and an auditable development record. Eight conclusions can be drawn.
   \item \textbf{A star-forming galaxy in three dimensions runs stably, without a magnetic field.} It keeps its
         disc for 1~Gyr within all registered limits, and its energy is accounted for to $0.06\%$. An
         earlier, faulty version passed the same limits with a star formation rate several times too low, so
-        such limits are necessary but not sufficient.
+        such limits are necessary but not sufficient. Two such galaxies merge
+        with a burst of star formation, so far at one resolution.
   \item \textbf{The auditable-loop methodology is the transferable result.} A four-level
         evidence scale, frozen scopes, preserved failures and a measured distinction between
         reproducibility and physical correctness make it possible to state precisely what a
@@ -43,6 +45,6 @@ experiments and an auditable development record. Eight conclusions can be drawn.
         claim---human or AI-assisted---about scientific software.
 \end{enumerate}
 
-The next steps are to finish the $64^3$ waves and the magnetic collapse, to divide the mesh among the ranks,
+The next steps are to finish the $64^3$ waves, to make stronger magnetic collapse stable, to divide the mesh among the ranks,
 to repeat the comparison of cosmological gravity with a reference code, and to complete the galaxy encounter at two
 resolutions. A magnetized galaxy needs a much faster magnetic solver and comes after these.

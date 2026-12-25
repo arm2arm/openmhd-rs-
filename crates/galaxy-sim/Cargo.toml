@@ -11,6 +11,7 @@ description = "Three-dimensional galaxies: moving-mesh gas, gravity, star format
 cosmology = { path = "../cosmology" }
 galaxy-ism = { path = "../galaxy-ism" }
 galaxy-types = { path = "../galaxy-types" }
+mhd-parallel = { path = "../mhd-parallel" }
 rayon = "=1.10.0"
 sha2 = "=0.10.9"
 
