@@ -131,11 +131,13 @@ sphere ladder, nine failing sphere ladders and 13 incomplete ladders.
 [Recovered review identities and verdicts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/tube-review-recovery-results.json) ·
 [Original and recovered submissions with raw review outputs](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/tube-review-recovery-evidence.tar.gz).
 
+<!-- replay: python3 tables.py spheres -->
+
 | Failing sphere families | Reviewed ladders | Lower bound on observed order | Required order |
 | --- | ---: | ---: | ---: |
 | Fixed | 4 | 0.727–0.789 | 1.8 |
 | Rigid comoving | 3 | 1.606–1.622 | 1.8 |
-| Deforming | 2 | 0.742–0.747 | 1.8 |
+| Deforming | 2 | 0.742–0.746 | 1.8 |
 
 The four fixed and two deforming sphere ladders increased their field
 error from 8³ to 16³. All three rigid comoving ladders decreased at both
@@ -153,6 +155,8 @@ magnetic field word and applied the same linear curl $C$ to the exact
 centroid potential and to the error in the transported potential.
 The sum of these two fields reproduced the original to roundoff.
 [Replay source, original failure receipts and measured fields](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/review-results.tar.gz).
+
+<!-- replay: python3 tables.py split -->
 
 | 32³ sphere mesh | Total field error | Curl error with exact potential | Field error due to potential transport |
 | --- | ---: | ---: | ---: |
@@ -183,6 +187,8 @@ Three additional REANA workflows used the same binary and fixed geometry.
 The 8³ replay used the original 99 accepted timesteps and reproduced the
 complete native output byte for byte. Doubling the number of steps gave
 the following field errors at the same endpoint.
+
+<!-- replay: python3 tables.py halved -->
 
 | Fixed regular sphere | Original magnetic error | Half-timestep error | Endpoint field change |
 | --- | ---: | ---: | ---: |
@@ -217,6 +223,8 @@ the endpoint field. This reduced the 32³ error by 50.4%, with order
 1.257 against 1.8. The result directs further work toward spatial
 transport accuracy on fixed and deforming meshes.
 
+<!-- replay: python3 tables.py probes -->
+
 | Probe | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
 | --- | ---: | ---: | ---: | ---: |
 | Cubic shared face, rigid original seed | 75.22 | 15.59 | 2.12 | 2.575 |
@@ -246,6 +254,8 @@ interpolation damping at the original 8³–32³ timestep schedules.
 Separate REANA controls verified polynomial moments and exact
 constant and integer translation. Both compensated comparisons
 retained the original shared-face curl.
+
+<!-- replay: python3 tables.py compensated -->
 
 | Fixed regular sphere | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
 | --- | ---: | ---: | ---: | ---: |
@@ -308,6 +318,8 @@ time, step count and stationary curl. It subdivided the crossing time
 uniformly and clipped each completed update to the initial component
 ranges.
 
+<!-- replay: python3 tables.py tetrahedra -->
+
 | Fixed jittered sphere | 8³ magnetic error | 16³ magnetic error |
 | --- | ---: | ---: |
 | Original low-dissipation transport | 109.13 | 133.82 |
@@ -343,6 +355,8 @@ chart translation and coefficient recovery from a jittered cloud. The
 three fixed-mesh solves met their residual limit in 15–18 iterations.
 The archived native curl then gives the cell field on the original
 geometry.
+
+<!-- replay: python3 tables.py pullback -->
 
 | Fixed jittered sphere | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
 | --- | ---: | ---: | ---: | ---: |
@@ -380,6 +394,8 @@ lengths. The analytic cell means are integrated independently on
 each rebuilt geometry with a maximum component interval width of
 $7.65\times10^{-9}$ across the six cases.
 
+<!-- replay: python3 tables.py shared -->
+
 | Original jitter seed at $t=3/5$ | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
 | --- | ---: | ---: | ---: | ---: |
 | Fixed | 68.14 | 16.66 | 2.259 | 2.457 |
@@ -411,6 +427,8 @@ face value and one equal-and-opposite curl exchange. REANA controls
 checked translated cubic triangle moments, a constant field, equal
 distance stencil selection on a Cartesian lattice, and the literal
 interior cell average of the curl of $A_z=x^3$.
+
+<!-- replay: python3 tables.py cellwise -->
 
 | Original jitter seed at $t=3/5$ | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order | 32³ reconstruction time |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -490,6 +508,8 @@ stage mean-field residual was $1.84\times10^{-19}$. The largest
 comoving discrete potential and field drifts were $1.15\times10^{-15}$
 and $1.02\times10^{-14}$, respectively.
 
+<!-- replay: python3 tables.py pilot -->
+
 | Pilot pair | $8^3$ magnetic $L_1$ | $16^3$ magnetic $L_1$ | Two-resolution order |
 |---|---:|---:|---:|
 | Fixed sphere | 79.57 | 11.11 | 2.841 |
@@ -511,6 +531,8 @@ Four $32^3$ crossings and their separate REANA output reviews
 completed with the same binary and six-stage schedule. Independent
 ladder workflows applied the registered enclosure rules to the original
 $8^3$ and $16^3$ outputs and the new finest outputs.
+
+<!-- replay: python3 tables.py characteristic -->
 
 | Original jitter seed | $32^3$ magnetic $L_1$ | Lower bound on three-resolution order | Registered result |
 |---|---:|---:|---|

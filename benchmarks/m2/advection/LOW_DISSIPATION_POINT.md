@@ -2,6 +2,8 @@
 
 Independent replays of the two completed blended crossings separated retained Fourier amplitudes, phases and the residual potential. Each replay used the original accepted geometry and the native shared-face curl. The two replacements below each preserve the other part of the measured potential and its fitted residual. [Original crossing data](BLENDED_UPWIND_POINT.md#first-deforming-comparison)
 
+<!-- replay: python3 tables.py blend -->
+
 | Mean-face divergence RMS | 8³ | 16³ |
 | --- | ---: | ---: |
 | Evolved potential | 2.15928 | 2.19638 |
@@ -41,6 +43,8 @@ REANA verified formatting, strict Clippy, release compilation and test discovery
 
 The two frozen probes used the archived native initial-input hashes. At all eight sampled phases the earlier blend reproduced its prior raw tendency bytes. Mean decay averaged over phases and modes is in inverse simulation time.
 
+<!-- replay: python3 tables.py rates -->
+
 | Jittered mesh | Earlier blend | Low-dissipation profile | Decay reduction |
 | --- | ---: | ---: | ---: |
 | 8³ | 0.0455202 | 0.0117380 | 74.21% |
@@ -53,6 +57,8 @@ The reduced decay confirms the intended effect of the new spatial stencil. The t
 The independent endpoint reviewers verified the same initial data, geometry and timestep histories for the original and low-dissipation runs. Both first refinements passed all three divergence tests. The 16³ deforming case reached 2.38% field error, with mean-face divergence RMS decreasing from 2.23870 to 2.20729. [Four paired comparisons](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/paired-crossings.json) · [Raw observations and workflow records](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/paired-crossings.tar.gz)
 
 The fixed seed-2026112701, zero-background ladder passed the registered field, harmonic and divergence gates. Its 32³ field error was 0.563%, with order 2.64 over the three levels. The largest normalized stage mean error was $1.09\times10^{-16}$. [Independent full-ladder decision](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/fixed-ladder.json) · [32³ output and separate review](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/fixed-ladder.tar.gz)
+
+<!-- replay: python3 tables.py pilots -->
 
 | Low-dissipation measurement | Fixed 8³ → 16³ → 32³ | Deforming 8³ → 16³ |
 | --- | ---: | ---: |
@@ -68,6 +74,8 @@ The audited matrix keeps all 72 registered cases across 24 ladders. Six levels u
 ## Measured first refinements
 
 All 44 additional 8³ and 16³ workflows finished and passed their individual endpoint checks. Together with the two original pairs, the strict 8³-to-16³ divergence rule released 20 finest cases.
+
+<!-- replay: python3 tables.py first -->
 
 | Motion | Families | All three divergence RMS values decreased | 32³ cases held |
 | --- | ---: | ---: | ---: |
@@ -85,6 +93,8 @@ Use separate REANA cases for two, four and eight declared native threads at each
 
 All six timing workflows reproduced the frozen native rate bytes and both step input hashes at each phase. The accepted steps and their reported bounds also agreed across thread counts.
 
+<!-- replay: python3 tables.py timing -->
+
 | Phase | Native threads | Geometry (s) | Native step (s) | Total (s) | Visible CPUs |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 3/8 | 2 | 8.25 | 7.61 | 16.51 | 24 |
@@ -92,7 +102,7 @@ All six timing workflows reproduced the frozen native rate bytes and both step i
 | 3/8 | 8 | 8.40 | 2.27 | 11.27 | 24 |
 | 7/8 | 2 | 7.36 | 7.40 | 15.50 | 24 |
 | 7/8 | 4 | 3.46 | 1.74 | 5.43 | 8 |
-| 7/8 | 8 | 3.50 | 1.10 | 4.86 | 8 |
+| 7/8 | 8 | 3.50 | 1.11 | 4.86 | 8 |
 
 Totals include writing the next epoch. Job placement changed both geometry and native timings. The geometry timing varies by more than a factor of two even though it uses a single numerical-library thread. [Measured timings and source identities](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/deforming-step-timings.json) · [Original timing outputs and native rate bytes](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/deforming-step-timings.tar.gz)
 
@@ -107,6 +117,8 @@ The eight original 32³ deforming IDs appear in the first-refinement index. A ti
 ## First complete deforming ladder
 
 The seed-2026112701 mesh with imposed mean field reached time 1 at all three resolutions. The independent reviewer recovered order 2.85 and normalized magnetic L1 errors of 20.876%, 2.379% and 0.400%. All three diagnostic sequences decreased at both refinements.
+
+<!-- replay: python3 tables.py deforming -->
 
 | Dimensional divergence RMS | 8³ | 16³ | 32³ |
 | --- | ---: | ---: | ---: |
@@ -123,6 +135,8 @@ The sections use the original 32³ endpoint. REANA rechecked the archived field 
 ## Regular deforming ladders
 
 Both Cartesian-start deforming runs completed and passed independent strict validation. At time 1 the cells are sheared and all three measured divergence sequences decrease under refinement.
+
+<!-- replay: python3 tables.py regular -->
 
 | Background field | Magnetic L1 order | 32³ field error |
 | --- | ---: | ---: |
@@ -142,6 +156,8 @@ All five continuations reached time 1 in 523–534 accepted steps and passed the
 ## Scoped F01 qualification
 
 On 1 December 2026 the owner recorded the separately named qualification `openmhd-f01-periodic-kinematic-low-dissipation-v1` for this profile. It covers the opt-in `low-dissipation-point-v1` transport with `single-tessellation-v1` geometry, native source `1ac1e48` and its measured executable, and the registered periodic O02 field at 8³, 16³ and 32³ on the four meshes, three motions and two mean fields: 24 families and 72 endpoints. An independent read-only review of the archived workflow identities and bytes recommended it. Before recording, every archive hash cited in the decisions was recomputed, and every number in the record was generated from those files. [Qualification record](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json)
+
+<!-- replay: python3 tables.py qualified -->
 
 | Motion | Strict ladders passed | Finest-three field order | 32³ normalized field L1 |
 | --- | ---: | ---: | ---: |
