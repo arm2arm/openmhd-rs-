@@ -45,6 +45,7 @@ def wave_matrix():
     """benchmarks/m2/deforming-ladder/README.md, table C2 and C3."""
     page = (ROOT / "benchmarks/m2/deforming-ladder/README.md").read_text(encoding="utf-8")
     rows = re.findall(r"^\| (standing|travelling) \| (regular|displaced) \| (fixed|rigid|sampled) \| (.*)$", page, re.M)
+    rows = [row for row in rows if row[3].count("|") == 7]  # the second table there has fewer columns
     figure, panels = plt.subplots(1, 3, figsize=(7.1, 2.7), sharey=True)
     names = {"fixed": "Fixed cells", "rigid": "Rigidly moving cells", "sampled": "Deforming cells"}
     done = 0

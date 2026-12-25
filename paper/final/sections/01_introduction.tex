@@ -4,13 +4,13 @@
 Moving-mesh hydrodynamics has become an established tool for astrophysical fluid dynamics.
 The AREPO method \citep{springel2010arepo} replaces a fixed Eulerian grid by a space-filling
 Voronoi tessellation that moves with the fluid, combining the Galilean invariance of
-Lagrangian methods with the accuracy of finite-volume Godunov schemes. Extending the approach
+Lagrangian methods with the accuracy of finite-volume Godunov schemes. Later work improved its convergence
+\citep{pakmor2016arepo}. Extending the approach
 to magnetic fields is delicate: the solenoidal constraint $\nabla\cdot\bB=0$ must be respected
 by the discrete operator, and moving faces introduce geometric source terms that have to
-satisfy a discrete geometric conservation law (GCL). Several formulations exist, including
-the constrained-transport/vector-potential choice in AREPO \citep{pakmor2013mhd} and its
-refinement in \citet{pakmor2016arepo}, mesh-free alternatives such as GIZMO
-\citep{hopkins2015gizmo}, and fixed-mesh adaptive codes such as Athena++
+satisfy a discrete geometric conservation law (GCL). Existing approaches include source terms that suppress the
+divergence \citep{pakmor2013mhd}, constrained transport on a moving mesh \citep{mocz2014,mocz2016}, mesh-free
+methods such as GIZMO \citep{hopkins2015gizmo}, and fixed-mesh adaptive codes such as Athena++
 \citep{stone2020athenapp}. Most recently, \citet{springel2026moving} proposed a
 divergence-free ideal-MHD scheme on a moving mesh built around a cell-centred vector potential
 supplemented by gauge and cleaning equations.
@@ -24,102 +24,53 @@ of that contribution would need to look like. We report both, and we keep them c
 separated: the numerical evidence stands on its own, and the development record is presented
 as an observational case study with explicitly stated gaps in provenance.
 
-\subsection{What this paper contributes}
+\subsection{How to read this paper}
 
-\begin{enumerate}
-  \item A complete account of the implemented method (\S\ref{sec:method}): the continuum
-        equations with vector potential, gauge and cleaning; the face-area-weighted
-        least-squares curl and its three divergence measures; exact dyadic Voronoi geometry and
-        moving-cell rates; transient-face event detection and the moving-mesh curl; the HLLD
-        moving-face fluxes and their Galilean transform; the two integrator profiles; the
-        low-dissipation transport family; predictive Lloyd regularisation; dyadic individual
-        time bins; supercomoving cosmological variables and hybrid particle-mesh plus octree
-        gravity; refinement rules and the galaxy-encounter model.
-  \item A verification ladder with four evidence levels (\S\ref{sec:verification}) and the
-        measured results of the named acceptance campaigns, including the exact numbers, the
-        scoped qualifications, and the failures that remain open.
-  \item A measured performance and reproducibility study of hybrid MPI/Rayon execution, memory
-        ownership, chunked exchange and distributed checkpoint restart (\S\ref{sec:hpc}).
-  \item Cosmological experiments (\S\ref{sec:cosmo}): $128^3$ dark matter particles in a
-        $50\,\mathrm{Mpc}/h$ box, and gas with dark matter on a moving, refining mesh in two dimensions.
-  \item Isolated galaxy-encounter experiments at $10^4$, $5\times10^4$ and $10^5$ gas cells
-        per galaxy with live dark-matter halos, integrated to $10$~Gyr across job boundaries
-        with native checkpoint/restart (\S\ref{sec:merger}).
-  \item Three-dimensional galaxies with cooling, star formation and supernova feedback, computed
-        with a separate gas solver without magnetic fields (\S\ref{sec:sfgal}).
-  \item A box in a cooling, self-gravitating disc with gas and dust, computed with the same solver (\S\ref{sec:dustdisc}).
-  \item An analysis of the AI-assisted development record (\S\ref{sec:ai}) and a prospective
-        protocol for controlled hosted-versus-self-hosted replication studies.
-\end{enumerate}
+Section~\ref{sec:method} gives the equations and algorithms, and \S\ref{sec:verification} the tests with their limits, including
+the ones that failed. Section~\ref{sec:hpc} covers speed, memory and reproducibility on clusters. The applications follow: cosmological boxes
+(\S\ref{sec:cosmo}), planar galaxy encounters (\S\ref{sec:merger}), galaxies with star formation and black holes
+(\S\ref{sec:sfgal}), and a disc of gas and dust (\S\ref{sec:dustdisc}). Section~\ref{sec:ai} analyses the AI-assisted
+development, and \S\ref{sec:discussion} lists the limitations and next steps. Readers in a hurry can start with
+Table~\ref{tab:gates}, which collects the status of every test.
+
+The code contains two gas solvers. The \emph{magnetic solver} implements the vector-potential method and is the subject of
+\S\S\ref{sec:method}--\ref{sec:hpc}. A separate, faster \emph{gas solver without magnetic fields} is used for the
+three-dimensional box with gas, the star-forming galaxies and the disc (\S\S\ref{sec:gasbox}, \ref{sec:sfgal} and \ref{sec:dustdisc}).
 
 \subsection{Principal findings}
 
-The quantitative results reported in this paper can be summarised as follows. Each statement
-is scoped to the configuration registered for it; the qualification level (L2) follows the conventions below and the open
-gates are collected in Table~\ref{tab:gates}.
+Each statement holds only for the configuration registered for it. The levels L1 and L2 are defined in \S\ref{sec:levels}.
 
 \begin{enumerate}
-  \item \textbf{Fixed/rigid 2.5D MHD reference (L2).} The named configuration
-        \texttt{bulk-frame-heun-}\allowbreak\texttt{quadratic-v1} passes all 214 fresh cases,
-        58 checks, 238 input identities, 99 boost pairs and eight spatial gates; the eight
-        Alfv\'en ladders reach fitted orders $1.88$--$1.96$.
-  \item \textbf{Exact 3D geometry and static operators (L2).} The dyadic geometry oracle
-        passes 252 comparisons with eleven metrics each, up to 512 cells and 4\,063 shared
-        faces (231 strict and nine certified zero-area reproducibility pairs); the revised
-        quadratic curl reaches orders $1.96$ on irregular meshes with relative errors below
-        $0.86\%$.
-  \item \textbf{Moving-mesh field convergence (L2).} For a smooth translating helix the
-        relative $L_1$ magnetic error falls from $7.66\%$ at $8^3$ to $1.03\%$ at $16^3$ and
-        $0.216\%$ at $32^3$, with fitted spatial order $2.57$; the stationary counterpart
-        gives $0.522\%$ at $32^3$, and the laboratory-frame phase is resolved.
-  \item \textbf{Low-dissipation periodic transport (scoped L2).} The 1 December 2026
-        qualification covers 24 families and 72 endpoints at $8^3$--$32^3$, with field orders
-        $2.63$--$2.97$ and $32^3$ errors of $0.286$--$0.563\%$; the original transport
-        damped the field by $79.6\%$ after one box crossing at $8^3$.
-  \item \textbf{Oblique waves in three dimensions (partly L2).} Four families on regular fixed and
-        rigidly moving cells pass at $64^3$ with errors of $0.17$--$1.43\%$. The eight families on displaced or deforming cells
-        converge up to $32^3$ and are still running at $64^3$. A test of gauge independence
-        failed its order limit, although the fields agree to $0.05\%$. An opt-in Drift scheme passed all six 3D
-        tests missed on 9 December.
-  \item \textbf{Gravity, refinement and clocks (L2).} Growing waves of gas and particles stay
-        within $1.51\%$ of the known solution at $32^3$, while cells split, merge, keep their own clocks and change
-        processes. The linear magnetorotational instability grows within $0.1\%$ of the theoretical rate.
-  \item \textbf{Parallel reproducibility and memory.} All 36 MPI/Rayon trials reproduce the
-        serial reference; the $16^3$ wave reaches $4.09\times$ on four ranks with eight
-        workers each at weak efficiency $14.5$--$36.2\%$; ownership lowers per-rank cell-face
-        storage by $87.5\%$; and the $8^3$ Lloyd-shear restart falls from a median $125.46$~s
-        on eight ranks to $26.09$~s on 96 ranks, bit-identically.
-        On one to eight nodes all final states agree bit for bit. A dark matter step is $5.4$ times
-        faster on eight nodes than on one, magnetized gas $2.1$--$2.4$ times.
-  \item \textbf{Cosmological experiments (L1).} In a box of $128^3$ dark matter particles, which has
-        reached $z=0$, the power in the largest waves grows within $1.5\%$ of linear theory up to $z=7$. Two solvers of
-        the project agree to $0.054\%$ in the power spectrum at $z=1$ and to $0.142\%$ at $z=0.41$. Boxes with $32^3$ and $64^3$ gas cells on a
-        moving mesh and as many dark matter particles reach $z=0$ within all registered limits. In two dimensions, gas and dark
-        matter evolve to $z=0$ on a mesh that refines from 4\,096 to 4\,918 gas cells. An earlier comparison with
-        GADGET-4 at $64^3$ passed only 6 of 12 power-spectrum bands and 1 of 12 timestep checks.
-  \item \textbf{Galaxy encounters (L1).} Encounters at $10^4$, $5\times10^4$ and $10^5$ gas
-        cells plus live halos per galaxy are integrated to $10$~Gyr over 501 verified frames;
-        the $10^4$ baseline resolves coalescence under explicit centre-distance criteria,
-        while the pressure-softening scale exceeds the size of $44.6\%$ of cells near
-        coalescence and an isolated-disc control contracts substantially on its own.
-  \item \textbf{Star-forming galaxy (L2).} An isolated disc galaxy with three-dimensional gas,
-        cooling, star formation and supernova feedback evolves for 1~Gyr within all registered
-        limits at two resolutions. Its star formation rate falls from about $6$ to $2\,M_\odot\,\mathrm{yr}^{-1}$. There is no
-        magnetic field. Two such galaxies merge after about
-        $1.75$~Gyr with a burst of star formation. A black hole makes the bar of a disc galaxy stronger and slower in three pairs of runs.
-  \item \textbf{Cooling disc of gas and dust (partly L2).} In a shearing box without a magnetic field, the stress of self-gravitating
-        waves balances the cooling within $3\%$ over ten cooling times at two cooling rates. Both runs missed the limit in a first, shorter
-        window. A finer run is not finished.
-  \item \textbf{Auditable development record.} At the frozen snapshot the repository records
-        2\,657 commits, 138\,694 lines of Rust, 79 catalogued works and 42 tracked components
-        (Appendix~\ref{app:literature}); these are activity measures, not measures of
-        scientific correctness or autonomous AI contribution.
+  \item \textbf{2.5D reference (L2).} On fixed or rigidly moving meshes the accepted configuration passes all 214 cases and 58 checks. Eight Alfv\'en wave ladders reach orders of $1.88$--$1.96$.
+  \item \textbf{3D geometry and operators (L2).} The Voronoi geometry passes 252 independent comparisons on up to 512
+        cells. The curl converges at order $1.96$ on irregular meshes.
+  \item \textbf{Fields on deforming meshes (L2).} The error of a smooth moving helix falls from $7.66\%$ at $8^3$ to $0.216\%$ at $32^3$, with
+        order $2.57$. Transport of a prescribed field across the box reaches orders of $2.48$--$2.97$ on irregular meshes.
+  \item \textbf{Oblique waves in 3D (open).} Eight families on fixed and rigidly moving cells meet the limits at $64^3$, with
+        errors of $0.17$--$1.96\%$. The four families on deforming cells converge up to $32^3$, and their $64^3$ runs are not finished. A
+        test of gauge independence failed its limit on the order, although the fields agree to $0.05\%$.
+  \item \textbf{Gravity, refinement and clocks (L2).} Growing waves of gas and particles stay within $1.51\%$ of the
+        solution at $32^3$ while cells split, merge, keep their own clocks and change processes. The linear
+        magnetorotational instability grows within $0.1\%$ of the theoretical rate.
+  \item \textbf{Parallel runs (L1).} Final states agree bit for bit on one to eight nodes. On eight nodes dark matter runs $5.4$ times faster than on
+        one, and magnetized gas $2.1$--$2.4$ times.
+  \item \textbf{Cosmological boxes (L1--L2).} A box with $128^3$ dark matter particles reaches $z=0$. Its largest waves grow within $1.5\%$
+        of linear theory up to $z=7$. Boxes with $32^3$ and $64^3$ gas cells on a moving mesh and as many dark matter particles
+        reach $z=0$ within all registered limits. An earlier comparison with GADGET-4 failed.
+  \item \textbf{Galaxies without a magnetic field (L1--L2).} A disc galaxy with cooling, star formation and supernova feedback evolves for
+        1~Gyr within all registered limits at two resolutions. Two such galaxies merge within $1.8$~Gyr with a burst of star formation, whose
+        peak has not converged. In three pairs of galaxies a black hole makes the bar stronger and slower. Simpler planar
+        encounters with up to $10^5$ gas cells per galaxy were followed for 10~Gyr.
+  \item \textbf{Cooling disc of gas and dust (partly L2).} The stress of self-gravitating waves balances the cooling within
+        $3\%$ over ten cooling times. Both runs missed the limit in a first, shorter window.
 \end{enumerate}
 
 \subsection{Evidence conventions}
+\label{sec:levels}
 
-Every quantitative statement in this paper is traceable to a repository path, a commit SHA, or
-an archived run report; the appendix lists them. We use four evidence levels throughout:
+Every quantitative statement in this paper can be traced to a repository path, a commit or
+an archived run report (Appendix~\ref{app:provenance}). We use four evidence levels throughout:
 \begin{itemize}
   \item[\textbf{L0}] \emph{Implemented}: code exists and compiles.
   \item[\textbf{L1}] \emph{Reproducible}: a test runs and reproduces identical results across
@@ -131,11 +82,10 @@ an archived run report; the appendix lists them. We use four evidence levels thr
 \end{itemize}
 The distinction matters. A passing regression at L1 is not a statement about physical
 correctness, and an L2 qualification is deliberately scoped to the registered configuration.
-The repository's roadmap records 84 of 92 checklist items for milestones M0--M5 on 24
-December 2026, against 80 on 16 December. Checklist counts are not validation metrics.
+The repository's roadmap records 88 of 92 checklist items for milestones M0--M5 on 25
+December 2026, against 80 on 16 December. Such counts do not measure
+validation.
 
-A companion public report \citep{khalatyan2026progress} and an illustrated equation and plot
-atlas \citep{khalatyan2026equations} describe intermediate checkpoints of the same project.
-This manuscript consolidates their content---all formulas, algorithms and findings---together
-with the numerical campaigns executed up to 24 December 2026. Results marked as running are
-snapshots of that day.
+A companion public report \citep{khalatyan2026progress} and an illustrated atlas of equations and plots
+\citep{khalatyan2026equations} describe earlier stages of the project. This manuscript includes results up to 25 December
+2026. Results marked as running are snapshots of that day.

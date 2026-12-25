@@ -4023,3 +4023,19 @@ This followed the first film of a barred galaxy without and with a black hole.
 **21:00:00 · Claude Code (user, in this session, approximate UTC)**
 
 > make movie for bh vs nobh disks orbital analysis in full hd 16:9 format
+
+**21:23:00 · Claude Code (user, in this session, approximate UTC)**
+
+> update blog and paper posts
+
+**21:25:00 · Claude Code (user, in this session, approximate UTC)**
+
+> go over all films and fix the formarts 16:9, rerender all moviews if not 16:9
+
+**21:37:00 · Claude Code (user, in this session, approximate UTC)**
+
+> Go over the parallelism in the code and improve it; we have a performance problem. Improve it using MPI, OpenMP, or Rayon parallelism, load balancing, etc. Make a deep analysis and find the best solution; we plan to run jobs over 1000 MPI tasks and more.
+
+**21:46:00 · Claude Code (user, in this session, approximate UTC)**
+
+> Go over the paper, optimize it, and fix inconsistencies. Make it parallel to other tasks.

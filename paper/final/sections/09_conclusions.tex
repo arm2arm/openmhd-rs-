@@ -1,56 +1,24 @@
 \section{Conclusions}
 \label{sec:conclusions}
 
-We have presented OpenMHD-RS, an independent Rust implementation of vector-potential
-magnetohydrodynamics on moving Voronoi meshes, together with the complete method it
-implements, its verification ladder, parallel performance, first cosmological and galaxy
-experiments and an auditable development record. Nine conclusions can be drawn.
+OpenMHD-RS is an independent Rust implementation of vector-potential magnetohydrodynamics on moving Voronoi meshes. We draw six
+conclusions.
 
 \begin{enumerate}
-  \item \textbf{The vector-potential moving-mesh method is implementable independently and
-        verifiably.} Starting from a paper-to-code specification, the scheme passes a scoped
-        2.5D MHD qualification (214 cases, 58 checks), a 3D geometry oracle (252 exact
-        comparisons), a static-operator revision and a smooth moving-field convergence test
-        (order $2.57$; $0.216\%$ relative $L_1$ error at $32^3$).
-  \item \textbf{Convergence is established for smooth deformations, but not yet for general 3D
-        waves.} The low-dissipation transport profile reaches orders $2.63$--$2.97$ on 72
-        periodic endpoints. Oblique waves pass on regular fixed and rigid cells
-        ($0.17$--$1.43\%$ at $64^3$). On irregular and deforming cells they converge up to $32^3$, with the
-        decisive $64^3$ runs in progress.
-  \item \textbf{Gravity, refinement and individual clocks work together on known solutions.} All
-        wave errors at $32^3$ are at most $1.51\%$, and the linear magnetorotational instability grows
-        within $0.1\%$ of the theoretical rate. A magnetized slab collapses to $3.3$ times the mean
-        density with errors of at most $1.77\%$. Stronger collapse still fails.
-  \item \textbf{Parallel results are reproducible; the shared mesh limits the speed.} Final states agree bit for bit
-        on one to eight nodes. Dark matter, with particles divided among the ranks, runs $5.4$ times faster on
-        eight nodes. Magnetized gas gains at most $2.4$ times, because every rank stores the whole mesh.
-  \item \textbf{Structure formation runs in three dimensions, for dark matter and for gas on a moving mesh.} The $128^3$ box agrees with linear growth within $1.5\%$ up to $z=7$ and with an older
-        solver of the project to $0.142\%$ at $z=0.41$. It reached $z=0$, where its largest waves lie $25\%$ below linear growth. An earlier comparison with GADGET-4 failed. Boxes
-        with $32^3$ and $64^3$ gas cells on a moving mesh pass their registered limits at $z=0$, but their gas
-        temperatures have not converged.
-  \item \textbf{Long galaxy encounters are reproducibly integrable, with model limitations
-        that must be quoted.} Encounters at $10^4$, $5\times10^4$ and $10^5$ gas cells plus
-        live halos per galaxy are followed to $10$~Gyr over 501 verified frames; the
-        pressure-softening scale exceeds the size of $44.6\%$ of gas cells near coalescence,
-        and an isolated-disc control contracts substantially on its own.
-  \item \textbf{A star-forming galaxy in three dimensions runs stably, without a magnetic field.} It keeps its
-        disc for 1~Gyr within all registered limits, and its energy is accounted for to $0.06\%$. An
-        earlier, faulty version passed the same limits with a star formation rate several times too low, so
-        such limits are necessary but not sufficient. Two such galaxies merge
-        within $2.5$~Gyr. In the burst that follows, stars form up to $8.8$ times faster than in two isolated galaxies. With four times
-        as many cells and particles this factor is $10.3$, so the peak has not converged, while the total mass of new stars changes by only $4\%$.
-  \item \textbf{A black hole makes the bar of a model galaxy stronger and slower.} In three pairs of galaxies with different random starts, the bar
-        with a black hole of $10^7\,M_\odot$ is about $30\%$ stronger and turns $17\%$ more slowly after 3~Gyr. This holds for one coarse resolution and one model of the heating.
-  \item \textbf{A cooling disc of gas and dust holds the predicted balance, without a magnetic field.} The stress of its spiral waves
-        pays for the cooling within $3\%$ in the mean over ten cooling times. The means over 2.5 and 5 cooling times missed the
-        limit of $10\%$. The dust gathers in the waves, but its layer is only about one cell thick.
-  \item \textbf{The auditable-loop methodology is the transferable result.} A four-level
-        evidence scale, frozen scopes, preserved failures and a measured distinction between
-        reproducibility and physical correctness make it possible to state precisely what a
-        code can and cannot do. This is the precondition for any credible
-        claim---human or AI-assisted---about scientific software.
+  \item \textbf{The method can be implemented independently and verified step by step.} Starting from the published equations, the
+        code passes a 2.5D reference (214 cases, 58 checks), 252 comparisons of the 3D geometry and a smooth
+        convergence test on a deforming mesh (order $2.57$, error $0.216\%$ at $32^3$).
+  \item \textbf{General waves on deforming 3D cells remain the main open test.} Waves on fixed and rigidly moving cells meet the limits at $64^3$
+        with errors of $0.17$--$1.96\%$. On deforming cells they converge up to $32^3$, and the decisive runs are in progress.
+  \item \textbf{Gravity, refinement and individual clocks work together on known solutions.} All wave errors at $32^3$ are at most
+        $1.51\%$. A magnetized slab collapses to $3.3$ times the mean density with errors of at most $1.77\%$, but stronger collapse
+        still fails.
+  \item \textbf{Parallel results are reproducible, and the shared mesh limits the speed.} Dark matter, whose particles are divided among the
+        ranks, runs $5.4$ times faster on eight nodes. Magnetized gas gains at most $2.4$ times, because every rank stores the whole mesh.
+  \item \textbf{The applications run, within limits that must be quoted with them.} Dark matter and gas form structure down to $z=0$, but their
+        agreement with a reference code is not shown. A disc galaxy keeps its disc for 1~Gyr, two such galaxies merge, a black hole changes the
+        bar of a galaxy, and a cooling disc holds the predicted balance over ten cooling times. None of these runs has a magnetic field.
+  \item \textbf{Fixed limits and preserved failures are necessary but not sufficient.} They make it possible to state what a
+        code can and cannot do. Yet a faulty version of the star-forming galaxy passed every registered limit. Only a comparison with
+        the known equilibrium of the model exposed the error. This applies to any scientific software, with or without AI agents.
 \end{enumerate}
-
-The next steps are to finish the $64^3$ waves, to make stronger magnetic collapse stable, to divide the mesh among the ranks,
-to repeat the comparison of cosmological gravity with a reference code, and to complete the galaxy encounter at two
-resolutions. A magnetized galaxy needs a much faster magnetic solver and comes after these.

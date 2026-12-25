@@ -1,6 +1,6 @@
 % Final manuscript in plain LaTeX article format (11pt, a4paper).
 % Self-imposed constraints: single-paragraph abstract <= 250 words with no citation
-% commands; <= 55 pages; all cross-references resolve; numbers consistent with tables.
+% commands; all cross-references resolve; numbers consistent with tables.
 % Journal-specific class files are not used; see REVIEW.md for the constraint record.
 \documentclass[11pt,a4paper]{article}
 
@@ -11,6 +11,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
 \usepackage{geometry}
 \usepackage{microtype}
 \usepackage{xcolor}
@@ -24,6 +25,10 @@
 
 \geometry{margin=2.4cm}
 \setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{3}
 \captionsetup{font=small,labelfont=bf}
 \bibliographystyle{plainnat}
 
@@ -47,26 +52,27 @@ magnetohydrodynamics on moving Voronoi meshes\\[4pt]
 \author{A.~Khalatyan\thanks{Leibniz Institute for Astrophysics Potsdam (AIP), An der Sternwarte 16, 14482 Potsdam, Germany.
 E-mail: \texttt{akhalatyan@aip.de}. Coauthors to be confirmed;
 [TODO: confirm the final author list and contributions before submission.]}}
-\date{Manuscript draft --- 25 December 2026 (v14)}
+\date{Manuscript draft --- 25 December 2026 (v17)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 Ideal magnetohydrodynamics on a moving Voronoi mesh can evolve a vector potential. We present OpenMHD-RS, an independent Rust
-implementation of the vector-potential method of Springel, Mayer and Pakmor (2026), built in an
-auditable human--AI workflow in which limits are fixed before each test and failures stay on
+implementation of the method of Springel, Mayer and Pakmor (2026), built in an
+auditable human--AI workflow: limits are fixed before each test, and failures stay on
 record. A fixed or rigidly moving 2.5D reference passes 214 cases and 58 checks. In three
-dimensions a moving helix converges at order 2.57. Oblique Alfv\'en waves pass on regular
-fixed and rigidly moving cells, with 0.17--1.43 per cent error at $64^3$; irregular and deforming cells
+dimensions a moving helix converges at order 2.57. Oblique Alfv\'en waves on fixed
+and rigidly moving cells have errors of 0.17--1.96 per cent at $64^3$; on deforming cells they
 converge up to $32^3$, with $64^3$ running. Self-gravitating waves with cells that
 split, merge and keep individual time steps stay within 1.51 per cent of the solution, and the linear
 magnetorotational instability grows within 0.1 per cent of theory. Results are bit-identical on
-one to eight nodes, where dark matter runs up to 5.4 times and magnetized gas up to 2.4 times faster. A
+one to eight nodes; dark matter gains a factor of 5.4 and magnetized gas 2.4. A
 separate gas solver without magnetic fields adds cooling, star formation and supernova
-feedback: a disc galaxy evolves for 1\,Gyr within all limits, and two such galaxies
-merge with a burst of star formation. In a disc of gas and dust, spiral waves balance the cooling within 3 per cent. Boxes with $128^3$ dark matter particles, with up to $64^3$ moving gas
-cells and dark matter, reached redshift 0. Gauge independence at the required order, waves on deforming cells at $64^3$, a
+feedback: a disc galaxy evolves for 1\,Gyr within all limits, two such galaxies
+merge with a burst of star formation, and a black hole strengthens a galactic bar. In a disc of gas and dust, spiral waves balance the
+cooling within 3 per cent. Boxes with $128^3$ dark matter particles, or with up to $64^3$ moving gas
+cells and as many particles, reached redshift 0. Gauge independence at the required order, waves on deforming cells at $64^3$, a
 distributed mesh, magnetized galaxies and converged cosmological volumes remain open.
 \end{abstract}
 

@@ -1,4 +1,4 @@
-\begin{thebibliography}{109}
+\begin{thebibliography}{110}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -661,6 +661,11 @@ D.~Yurin and V.~Springel.
 \newblock \emph{MNRAS}, 444:\penalty0 62, 2014.
 \newblock \doi{10.1093/mnras/stu1421}.
 \newblock URL \url{https://arxiv.org/abs/1402.1623}.
+
+\bibitem[Zel'dovich(1970)]{zeldovich1970}
+Ya.~B. Zel'dovich.
+\newblock Repulsive effect of a singularity in the evolution of a cold gas.
+\newblock \emph{Astronomy and Astrophysics}, 5:\penalty0 84--89, 1970.
 
 \bibitem[Zier and Springel(2022{\natexlab{a}})]{zier2022a}
 O.~Zier and V.~Springel.

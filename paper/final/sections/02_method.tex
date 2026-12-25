@@ -155,7 +155,7 @@ machine-precision constrained transport. The solver therefore reports three inde
 discrete divergence measures of $\bB$---from the least-squares fit, the shared-face sum, and
 the limited-face sum---rather than claiming that $\nabla\cdot\bB$ vanishes.
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=0.72\linewidth]{figures/curl_convergence.png}
   \caption{Initial three-component curl $L_1$ and $L_2$ errors against resolution on regular
@@ -182,9 +182,9 @@ $0.86\%$ (\S\ref{sec:m2b}).
 Cell volumes, centroids and face moments are computed with exact predicates. All input
 coordinates are dyadic rationals; with a common power-of-two denominator and integer
 generator coordinates $P$, every neighbour image gives an exact constraint in owner-local
-integer coordinates $\bu$,
+integer coordinates $\mathbf y$,
 \begin{equation}
-  2\,\mathbf d\cdot\bu \leq \mathbf d\cdot\mathbf d,
+  2\,\mathbf d\cdot\mathbf y \leq \mathbf d\cdot\mathbf d,
   \qquad \mathbf d = P_j + kL - P_i .
   \label{eq:voronoi-ineq}
 \end{equation}
@@ -260,7 +260,7 @@ volume-rate and centroid-velocity errors about fourfold (minimum observed orders
 and $2.000001$); the 42 oblique cases covered six axis permutations and eight additional
 controls passed (Figure~\ref{fig:centroid-rates}).
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=0.62\linewidth]{figures/centroid_rates.png}
   \caption{Errors in the rate of change of volume and centroid position for a rotating Voronoi
@@ -321,9 +321,7 @@ face exchange once:
      - \dot V_i\,\mathbf b_i .
   \label{eq:moving-curl}
 \end{equation}
-The experimental shared-face curl preserves the periodic magnetic mean to a normalised error
-of $1.77\times10^{-17}$, and its cell-average field converges with orders $2.48$--$2.50$ on
-six irregular mesh families.
+Measurements with this operator are in \S\ref{sec:m2c}.
 
 \subsection{Face fluxes, moving frames and conservation}
 
@@ -353,30 +351,29 @@ two-cell exchange control, measured rates must match Eq.~(\ref{eq:flux-component
 $10^{-10}\max(1,|\mathbf F|)$, and one replayed face must give its two owners exactly opposite
 values in all eight channels.
 
-When a face is transient, the same fluxes are sampled at the actual polygon centroid; the
-exchange rate can be written directly from the site separation $\mathbf d=E-D$ between the two
-sites, $L=\bv\cdot\mathbf d-S$ and $S=|\mathbf d|w_n$, as the eight components multiplied by
-$|\mathbf d|$,
+When a face is transient, the same fluxes are sampled at the centroid of the actual polygon. Let $\mathbf d$ point from a
+site at rest to the other site, which moves with $\bw_E$, and let $\ell=\bv\cdot\mathbf d-|\mathbf d|w_n$. The eight components multiplied by
+$|\mathbf d|$ are
 \begin{equation}
-  \rho L,\qquad
-  \rho\bv L + p_t\mathbf d - (\bB\cdot\mathbf d)\bB,\qquad
-  eL + p_t(\bv\cdot\mathbf d) - (\bB\cdot\mathbf d)(\bv\cdot\bB),\qquad
-  L\bB .
+  \rho\ell,\qquad
+  \rho\bv\ell + p_t\mathbf d - (\bB\cdot\mathbf d)\bB,\qquad
+  E\ell + p_t(\bv\cdot\mathbf d) - (\bB\cdot\mathbf d)(\bv\cdot\bB),\qquad
+  \ell\bB .
   \label{eq:flux-rate-d}
 \end{equation}
-The difference between the mean of $g=\rho L$ over a triangular face and its value at the
+The difference between the mean of $\rho\ell$ over a triangular face and its value at the
 centroid $\bc$ is bounded by
 \begin{equation}
-  \tfrac12\left(\max_{\mathrm{face}}|L|\,\|\nabla^2\rho\|
+  \tfrac12\left(\max_{\mathrm{face}}|\ell|\,\|\nabla^2\rho\|
     + 2\|\bw_E\|\,\|\nabla\rho\|\right)
   \frac{\sum_{j=1}^3\|\bv_j-\bc\|^2}{12},
   \label{eq:triangle-bound}
 \end{equation}
 which with directed rounding encloses the mass carried through a transient face. In a
-comparison bin of width $\Delta$ whose interpolated endpoint rates $u,v$ have opposite signs,
+comparison bin of width $\Delta$ whose interpolated endpoint rates $r_1,r_2$ have opposite signs,
 the absolute exchange is
 \begin{equation}
-  J_{\mathrm{net}} = \frac{\Delta}{2}\,\frac{|u|^2+|v|^2}{|u|+|v|}.
+  J_{\mathrm{net}} = \frac{\Delta}{2}\,\frac{r_1^2+r_2^2}{|r_1|+|r_2|}.
   \label{eq:exchange-bin}
 \end{equation}
 
@@ -388,9 +385,8 @@ with the same two-stage weights as the solver,
   \mathbf o_{n+1} = \mathbf o_n + \tfrac12 h(\bu_{V,n}+\bu_{V,*}),
   \label{eq:origin}
 \end{equation}
-and the prescribed frame completion with $\mathbf V_{\mathrm{ref}}=\bv$ adds the last term
-$(\bv_n-w_n)\bB$ of Eq.~(\ref{eq:flux-components}) in the cosmological planar variant
-(see Appendix~\ref{app:equations}).
+In the planar cosmological variant the frame velocity is that of the gas, $\mathbf V_{\mathrm{ref}}=\bv$, and the magnetic flux of
+Eq.~(\ref{eq:flux-components}) reduces to $(v_n-w_n)\bB$ (Appendix~\ref{app:equations}).
 
 \subsection{Time integration, stability and the transport profiles}
 \label{sec:profiles}
@@ -404,13 +400,13 @@ gives the same results to solver tolerance), a double-neighbour quadratic fit fo
 derivatives of $\bA$ and $\phi$, an HLLD/HLL blend weighted by a pressure sensor, and a
 smooth-extrema limiter on $\bA$. Table~\ref{tab:profiles} summarises the differences.
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \small
   \caption{The two solver profiles. Each element of the opt-in candidate is an explicitly
   named engineering choice beyond the paper's text.}
   \label{tab:profiles}
-  \begin{tabular}{@{}p{3.0cm}p{5.6cm}p{6.4cm}@{}}
+  \begin{tabular}{@{}p{3.0cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
     \toprule
     & Default \texttt{paper-global-v2} & Accepted M1 profile
       \texttt{bulk-frame-heun-quadratic-v1} \\
@@ -444,7 +440,7 @@ update (measured orders $2.00$--$2.01$ on $6^3$ cells); the older finite-endpoin
 reached final orders of only $1.00$--$1.19$ even though its first predictor was second order
 (Figure~\ref{fig:temporal}).
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=0.6\linewidth]{figures/m2c_temporal.png}
   \caption{Magnetic-field timestep error for the translating and stationary helices on
@@ -488,8 +484,7 @@ and the receiver's linear-fit input becomes
   \qquad \mathbf d_i=\bx_f-\bc_i .
   \label{eq:receiver-input2}
 \end{equation}
-Two blended upwind points were studied. With $\beta=\tfrac{7}{16}\min(\theta_u,\theta_d)$
-the downstream weight gives a centred sample with one-eighth of the original upwind
+Two blended upwind points were studied. In the first, the downstream weight $\tfrac{7}{16}\min(\theta_u,\theta_d)$ gives a centred sample with one-eighth of the original upwind
 dissipation; the low-dissipation point profile keeps a fraction $\sigma=1/32$ of upwind
 dissipation through a downstream weight $31/64$:
 \begin{align}
@@ -560,7 +555,7 @@ clocks on deforming cells against a known solution.
 \subsection{Cosmological variables, gravity and the coupled driver}
 \label{sec:cosmo-method}
 
-For the cosmological experiments of \S\ref{sec:cosmo} the solver uses supercomoving variables,
+The cosmological experiments of \S\ref{sec:cosmo} use supercomoving variables,
 \begin{equation}
   \dd\tau = \frac{\dd t}{a^2},\qquad
   \mathbf q = a\,\bv_{\mathrm{pec}},\qquad
@@ -617,9 +612,8 @@ $A$,
   \label{eq:tree-accel}
 \end{equation}
 Internal tidal torque is $+G h\,\mathbf r\times(\mathbf T\mathbf r)$, cancelling the orbital
-contribution $-\mathbf r\times\mathbf F_A$ in the common chart. The implementation is a
-serial reference walk; the shared PM field acts on the coarse clock and a short pair belongs
-to the larger bin index of its two members.
+contribution $-\mathbf r\times\mathbf F_A$ in the common chart. This is the reference walk on one process; \S\ref{sec:treepm} describes the version that divides the particles among ranks. The PM field acts on the
+coarse clock, and a short pair belongs to the larger bin index of its two members.
 
 For resolved galaxy encounters the halo is a live truncated Navarro--Frenk--White halo and
 the gas disc is exponential; projected densities are computed with the softened kernel
@@ -648,14 +642,13 @@ orchestration layers (crate contents as summarised in the repository overview):
   \item \texttt{gravity}: direct collisionless gravity and kick--drift--kick evolution;
   \item \texttt{cosmology}: expanding-box variables and coupled gas plus dark-matter drivers,
         including the TreePM examples;
+  \item \texttt{galaxy-sim}, \texttt{galaxy-ism}, \texttt{galaxy-types}: the gas solver without a magnetic field, with cooling, star formation,
+        black holes, the expanding box and the disc (\S\S\ref{sec:gasbox}, \ref{sec:sfgal} and \ref{sec:dustdisc});
   \item \texttt{mhd-io}: checkpoint codec and atomic writes;
   \item \texttt{apps/openmhd}, \texttt{apps/openmhd-mpi}, \texttt{apps/field-loop}: command
         line drivers, including MPI and hybrid executables; \texttt{mhd-parallel} carries MPI
         ownership.
 \end{itemize}
-Parallelism is two-dimensional: MPI ranks own cells and faces, and Rayon threads execute the
-local kernels. Checkpoint/restart is native and includes the pending-state bookkeeping needed
+MPI ranks own cells and faces, and Rayon threads execute the local kernels. Checkpoint/restart is native and includes the pending-state bookkeeping needed
 by individual clocks; content hashes are checked, and a restart is accepted only if the
-resumed state matches the original run bit for bit or within the registered tolerance. Long
-validation campaigns run as independent REANA workflows, one per benchmark case, submitted
-concurrently with declared threads and memory.
+resumed state matches the original run bit for bit or within the registered tolerance. Validation campaigns run as independent REANA workflows, one per benchmark case, and long runs as Slurm jobs on two clusters.
