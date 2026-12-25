@@ -25,6 +25,8 @@ the two raw RMS values. The last three columns thus **add to the raw RMS
 change**, up to rounding. These are signed contributions to that change,
 not RMS values of separate fields.
 
+<!-- replay: python3 ../irregular_tables.py budget-change -->
+
 | Potential | Operator | Raw 8³ → 16³ | Change | Analytic | Residual | Interaction |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | xy | Cell LS | 0.33220 → 0.61192 | +0.27972 | +0.86971 | +0.36042 | −0.95040 |
@@ -50,6 +52,8 @@ the same RMS change using the symmetric product identity in the
 analytic power at fixed average squared gain, changing squared gain at
 fixed average analytic power and changing the power perpendicular to
 the analytic pattern.
+
+<!-- replay: python3 ../irregular_tables.py budget-resolved -->
 
 | Potential | Operator | Analytic strength | Gain | Perpendicular | RMS of $u$ at 16³ |
 | --- | --- | ---: | ---: | ---: | ---: |

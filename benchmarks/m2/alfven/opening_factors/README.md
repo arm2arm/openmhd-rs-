@@ -31,6 +31,8 @@ perturbation has magnitude 0.688032735 in these units. The constant
 guide field cancels. The [measured](../../../../tests/reference/m2c_oblique_wave/b01-errors-w52-20261215/)
 centroid potential error is only 4.04e−18 in absolute code units.
 
+<!-- replay: python3 tables.py errors -->
+
 | Magnetic field being compared | Error to cell average |
 | --- | ---: |
 | Exact point value at the centroid | 0.311967265 |
@@ -50,6 +52,8 @@ Write $E=S-T$ for the final error in each cell. Project each term $E_j$
 onto its direction $E/|E|$ before taking the volume average. This
 signed quantity sums to the measured L1, including cancellations.
 The separate magnitudes of the terms are in [result.json](result.json).
+
+<!-- replay: python3 tables.py owner -->
 
 | Difference in the owner path | Signed contribution |
 | --- | ---: |
@@ -73,6 +77,8 @@ $$
 D_j=iN\sin(q_j)\left(c+d_j/4+\sum_{t\ne j}d_t/12\right)
     +N(1-\cos q_j)g_j/2 .
 $$
+
+<!-- replay: python3 tables.py shared -->
 
 | Term with the shared operator fixed | Signed contribution |
 | --- | ---: |

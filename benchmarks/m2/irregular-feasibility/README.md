@@ -14,6 +14,8 @@ in code units. The [native observer](../../../crates/mhd-vector-pot/src/operator
 recomputed all three signed diagnostics including fresh componentwise
 limiting. The last column was excluded from the search.
 
+<!-- replay: python3 ../irregular_tables.py feasibility-caps -->
+
 | Potential | Cell LS / cap | Arithmetic / cap | Limited / cap |
 | --- | ---: | ---: | ---: |
 | xy | 0.31341052 / 0.33219956 | 0.37864488 / 0.38046326 | 0.61606458 / 0.41227839 |
@@ -22,6 +24,8 @@ limiting. The last column was excluded from the search.
 The physical errors use volume-weighted vector norms against the
 integrated magnetic averages including the imposed mean. The uncertainty
 column bounds the change in each difference due to integration error.
+
+<!-- replay: python3 ../irregular_tables.py feasibility-error -->
 
 | Potential | Original cubic 16³ | Witness 16³ | Difference | Uncertainty |
 | --- | ---: | ---: | ---: | ---: |

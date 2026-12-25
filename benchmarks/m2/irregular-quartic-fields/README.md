@@ -15,6 +15,8 @@ cell-average fluctuation. The last two columns give physical error
 differences and the integration uncertainty on each difference in
 code units. A positive change means quartic had the larger error.
 
+<!-- replay: python3 ../irregular_tables.py quartic-error -->
+
 | Potential | Grid | Cubic L1 | Quartic L1 | Physical L1 change | Uncertainty bound |
 | --- | --- | ---: | ---: | ---: | ---: |
 | xy | 8³ | 49.9139% | 50.8955% | +1.47789e−3 | 4.75e−10 |
@@ -34,6 +36,8 @@ unevaluated here.
 Each pair lists **cubic → quartic** dimensional RMS. The same Rust
 [diagnostics](../../../crates/mhd-vector-pot/src/operators3.rs) evaluated
 both delivered fields, including fresh limiting in each case.
+
+<!-- replay: python3 ../irregular_tables.py quartic-divergence -->
 
 | Potential | Grid | Cell least squares | Arithmetic face | Limited face |
 | --- | --- | ---: | ---: | ---: |

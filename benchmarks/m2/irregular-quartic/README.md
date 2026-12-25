@@ -7,6 +7,8 @@ union of the two existing 2.5-width cubic stencils. The test used the
 native periodic image labels and the original clipped polygons.
 It did not measure magnetic accuracy, divergence or evolution.
 
+<!-- replay: python3 ../irregular_tables.py quartic-moments -->
+
 | Measurement | [8³](n8.json) | [16³](n16.json) |
 | --- | ---: | ---: |
 | Shared polygons | 4,067 | 32,229 |
