@@ -4013,3 +4013,9 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 > yes
 
 This answered two questions: close the M4 refinement item with its two limits written down, and start the study of dust layers without a magnetic field.
+
+**20:32:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add film to blog and paper
+
+This followed the first film of a barred galaxy without and with a black hole.

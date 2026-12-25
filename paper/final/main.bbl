@@ -1,4 +1,4 @@
-\begin{thebibliography}{105}
+\begin{thebibliography}{109}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -155,6 +155,12 @@ D.~J. Fixsen.
 \newblock \doi{10.1088/0004-637X/707/2/916}.
 \newblock URL \url{https://arxiv.org/abs/0911.1955}.
 
+\bibitem[Fujii et~al.(2018)Fujii, B{\'e}dorf, Baba, and Portegies~Zwart]{fujii2018}
+M.~S. Fujii, J.~B{\'e}dorf, J.~Baba, and S.~Portegies~Zwart.
+\newblock The dynamics of stellar discs in live dark-matter haloes.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 477\penalty0 (2):\penalty0 1451--1471, 2018.
+\newblock \doi{10.1093/mnras/sty711}.
+
 \bibitem[Gammie(2001)]{gammie2001}
 C.~F. Gammie.
 \newblock {Nonlinear outcome of gravitational instability in cooling, gaseous disks}.
@@ -264,6 +270,12 @@ N.~Katz, D.~H. Weinberg, and L.~Hernquist.
 \newblock {Cosmological simulations with TreeSPH}.
 \newblock \emph{ApJS}, 105:\penalty0 19, 1996.
 \newblock URL \url{https://arxiv.org/abs/astro-ph/9509107}.
+
+\bibitem[Khalatyan et~al.(2008)Khalatyan, Cattaneo, Schramm, Gottl{\"o}ber, Steinmetz, and Wisotzki]{khalatyan2008}
+A.~Khalatyan, A.~Cattaneo, M.~Schramm, S.~Gottl{\"o}ber, M.~Steinmetz, and L.~Wisotzki.
+\newblock Is {AGN} feedback necessary to form red elliptical galaxies?
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 387\penalty0 (1):\penalty0 13--30, 2008.
+\newblock \doi{10.1111/j.1365-2966.2008.13093.x}.
 
 \bibitem[Khalatyan(2026{\natexlab{a}})]{khalatyan2026equations}
 Arman Khalatyan.
@@ -414,6 +426,12 @@ H.~C. Plummer.
 \newblock MNRAS 71, 460, 1911.
 \newblock Named entry in the repository knowledge graph.
 
+\bibitem[Portail et~al.(2015)Portail, Wegg, and Gerhard]{portail2015}
+M.~Portail, C.~Wegg, and O.~Gerhard.
+\newblock Peanuts, brezels and bananas: food for thought on the orbital structure of the {Galactic} bulge.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society: Letters}, 450\penalty0 (1):\penalty0 L66--L70, 2015.
+\newblock \doi{10.1093/mnrasl/slv048}.
+
 \bibitem[Price and Monaghan(2007)]{price2007}
 D.~J. Price and J.~J. Monaghan.
 \newblock {An energy-conserving formalism for adaptive gravitational force softening in SPH and N-body codes}.
@@ -551,6 +569,12 @@ Volker Springel.
 \newblock E pur si muove: Galilean-invariant cosmological hydrodynamical simulations on a moving mesh.
 \newblock \emph{Monthly Notices of the Royal Astronomical Society}, 401:\penalty0 791--851, 2010.
 \newblock \doi{10.1111/j.1365-2966.2009.15715.x}.
+
+\bibitem[Springel et~al.(2005)Springel, Di~Matteo, and Hernquist]{springel2005holes}
+Volker Springel, Tiziana Di~Matteo, and Lars Hernquist.
+\newblock Modelling feedback from stars and black holes in galaxy mergers.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 361\penalty0 (3):\penalty0 776--794, 2005.
+\newblock \doi{10.1111/j.1365-2966.2005.09238.x}.
 
 \bibitem[Springel et~al.(2021)Springel, Pakmor, Zier, and Reinecke]{springel2021gadget4}
 Volker Springel, R{\"u}diger Pakmor, Oliver Zier, and Martin Reinecke.
