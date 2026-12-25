@@ -30,8 +30,7 @@ the same solution up to rounding errors. The Coriolis force and the tide turn th
 relative to the orbit, and each half step applies this turn exactly.
 
 \paragraph{Cooling.}
-The heat $U$ per volume falls as $\partial_tU=-\Omega U/\beta$ \citep{gammie2001}, with a
-constant $\beta$. The sides do the work $q\Omega T$ per area, where
+The heat $U$ per volume falls as $\partial_tU=-\Omega U/\beta$ \citep{gammie2001}, where the constant $\beta$ is the cooling time in units of $1/\Omega$. The sides do the work $q\Omega T$ per area, where
 \begin{equation}
   T=\int\Bigl(\rho\,u_xu_y+\frac{g_xg_y}{4\pi G}\Bigr)\dd z,\qquad \bu=\bv+q\Omega x\,\hat{\mathbf y},
 \end{equation}
@@ -84,7 +83,7 @@ than $t_s$.
 
 \subsection{Tests}
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \small
   \caption{Tests of the disc box. The exact solutions were chosen first. The limits of these tests
@@ -119,7 +118,7 @@ with $\beta=20$. Run D is run A with 1\% of its mass in dust that stops in $0.1/
 before the runs: the energy must close to 5\% of the heat lost, and equation~(\ref{eq:balance}) must hold to 10\%
 in the mean from $t=50/\Omega$ to $100/\Omega$.
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\textwidth]{figures/v14_disc_maps.png}
   \caption{Run D after 14.3 orbits. The dust gathers in narrower lanes than the gas and in a thinner layer.
@@ -127,7 +126,7 @@ in the mean from $t=50/\Omega$ to $100/\Omega$.
   \label{fig:discmaps}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\textwidth]{figures/v14_disc_curves.pdf}
   \caption{Runs A, C and D, with A and C in their continued form. Left: stress over pressure, averaged over three orbits. The dotted lines are the balance of
@@ -139,7 +138,7 @@ The disc first cools for about three orbits and gets thinner. Then it breaks up 
 (Fig.~\ref{fig:disccurves}). Their shocks heat it above its first temperature. After about eight orbits weaker spirals
 come and go.
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \small
   \caption{The disc runs. The window gives the times of the mean in units of $1/\Omega$. ``Off balance'' is the relative difference of the two sides of equation~(\ref{eq:balance}). ``By gravity'' is the share of gravity in the stress.}
@@ -160,16 +159,15 @@ come and go.
 \textbf{Runs A and C fail the balance check in the first window} (Table~\ref{tab:discruns}). The energy closes to 4\% in both, so a loss of heat in the
 program does not explain it. The stress comes in bursts, and the window holds only 5 and 2.5 cooling times. After run C had failed, and
 before run A had ended, we fixed one longer window of ten cooling times for every run that fails, with the same limit.
-Run A passes in this window, from $t=100/\Omega$ to $200/\Omega$: its stress is 0.103 of the pressure, 2.7\% off the balance, and the energy closes to 3.3\%.
-Run C passes from $t=100/\Omega$ to $300/\Omega$: its stress is 0.051 of the pressure, 2.2\% off, and the energy closes to 3.0\%.
-Both failures of the first window stay on record.
+Both runs pass in it, with the stress 2.7\% and 2.2\% off the balance. Both failures of the first window stay on record.
+
 In run A the part of the stress from the flow starts to swing after $t=100/\Omega$, by up to half of the pressure within an orbit, and calms down
 after $175/\Omega$. The swings grow slowly and do not start at the restart of the run. We do not know their cause. The two halves of the window
-give a mean stress of 0.108 and 0.103 of the pressure, so the result does not hang on them. Run C has no such swings.
+give a stress of 0.105 and 0.101 of the pressure, so the result does not depend on them. Run C has no such swings.
 \textbf{Run B, with the finer mesh, is still running}, so the effect of the resolution on these numbers is open.
 Run D had no limits.
 
-In run D the dust layer has a height of 0.25, against 0.57 for the gas. While the disc is calm, the dust sinks to 0.05 of the
+In run D (Fig.~\ref{fig:discmaps}) the dust layer has a height of 0.25, against 0.57 for the gas. While the disc is calm, the dust sinks to 0.05 of the
 unit length. The spirals lift it again. In single cells the dust reaches up to 0.38 of the gas density, from 0.01 in the mean.
 Neither stays: we see no lasting clumps of dust. With 5 cells per unit length the mesh has about three cells in the height of the gas and
 one in that of the dust, so the thickness of the dust layer is not resolved well.

@@ -1,4 +1,4 @@
-# REVIEW — version 8, 24 December 2026
+# REVIEW — version 17, 25 December 2026
 
 Open points before submission:
 
@@ -6,10 +6,9 @@ Open points before submission:
 | --- | --- |
 | Author list and contributions (title page) | Author |
 | BMFTR grant number and ErUM-Data-Hub reference (acknowledgements) | Author |
-| Final results of the finer galaxy, the encounter and magnetic collapse | When the runs end |
-| Oblique waves at 64³ on irregular and deforming cells | When the runs end |
-| Box with gas and dark matter at 64³ and 128³, and its comparison with 32³ | When the runs end |
-| The development statistics of §8 still describe 16 December | Next refresh of the knowledge graph |
+| Oblique waves at 64³ on deforming cells | When the runs end |
+| Box with gas and dark matter at 128³, disc run B, finer pair of barred galaxies | When the runs end |
+| The development statistics of §9 still describe 16 December | Next refresh of the knowledge graph |
 
 New numbers were taken from the result pages listed in Appendix A, and the galaxy numbers from the
 run histories with `summary.py`. The review of version 5 follows unchanged.

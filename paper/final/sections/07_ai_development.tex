@@ -6,10 +6,10 @@
 The repository is organised so that a coding agent can find the task, the constraints and the
 acceptance criteria without human intervention, and so that a human can audit what happened.
 Four artefacts carry this structure: (i) \texttt{AGENTS.md}, which states the scientific
-mission, the evidence rules, the owner's execution policy (all new tests on REANA, one
-workflow per case, concurrent submission) and the rule that no claim may exceed its
+mission, the evidence rules, the owner's execution policy (such as one REANA workflow per
+validation case) and the rule that no claim may exceed its
 registered scope; (ii) \texttt{prompt.md}, a version-controlled log of the researcher's
-requests, backfilled with 275 distinct human submissions between 3 and 28 November 2026
+requests, which starts with 275 submissions between 3 and 28 November 2026
 across three agent interfaces; (iii) named, frozen acceptance gates with machine-readable
 results, so that a change that fails is still recorded as a failure; and (iv) a
 literature-to-code knowledge graph whose snapshot is frozen by commit.
@@ -21,7 +21,7 @@ happens on REANA or on a Slurm cluster; independent numerical checks decide whet
 objective is met; and the verdict, whether pass or fail, returns to the researcher who sets
 the next task.
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \begin{tikzpicture}[
       box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
@@ -55,13 +55,13 @@ pipeline reconstructed 2\,657 reachable commits (including 292 merges) and repro
 selected text files byte for byte. Table~\ref{tab:growth} lists the growth of the tracked
 inventory. The graph catalogues 79 works and named methods (69 cited works and ten contextual
 named methods), 42 tracked components, and links them to source files; the 50 works with
-arXiv records had their metadata checked against arXiv. The milestone table at the same
+arXiv records had their metadata checked against arXiv (Figure~\ref{fig:kg}). Figure~\ref{fig:timeline} shows the development over time. The milestone table at the same
 snapshot records M0 7/7, M1 9/9, M2 34/39, M3 15/16, M4 11/15 and M5 4/6 checks---80 of 92 for
 the core and release checks (87.0\%), and 96 of 141 (68.1\%) including cosmology and the
 planned disc experiments. Each checklist item counts once; the effort behind items varies
 greatly.
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \caption{Development-record inventory at three snapshots of the knowledge graph.
   These are activity and inventory measures, \emph{not} measures of AI contribution or
@@ -80,17 +80,17 @@ greatly.
   \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=0.93\linewidth]{figures/knowledge_graph.png}
   \caption{The OpenMHD-RS literature-and-source knowledge graph at the 16 December 2026
-  snapshot: 69 cited works and ten contextual named methods across seven areas, with links to
+  snapshot: the method being implemented, further cited works and ten named methods in seven areas, 79 in all, with links to
   the source files that reference them. A link indicates a citation in the repository, not
   proof that a particular agent read or used the work in a given change.}
   \label{fig:kg}
 \end{figure}
 
-\begin{figure}[p]
+\begin{figure}[tp]
   \centering
   \includegraphics[height=0.88\textheight,keepaspectratio]{figures/development_timeline.png}
   \caption{Development timeline at the same snapshot: repository milestones, lines of Rust by
@@ -110,7 +110,7 @@ every step, and the models read 98.6\% of their input from a cache. Without cach
 the models wrote 55 million. The first week took 0.5 billion tokens and the busiest, 15--21 December, 5.7 billion.
 Figure~\ref{fig:usage} shows each day.
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \caption{Tokens processed between 3 November and 24 December 2026 (UTC), from the usage counters in the local session logs. For Claude,
   uncached input includes tokens written to the cache. The daily sums are in \texttt{data/token-usage.csv}.}
@@ -140,7 +140,7 @@ The simulations and tests of the same period used about 82\,600 core-hours, coun
 (Table~\ref{tab:computing}). About $80\%$ of them fall in 14--24 December, when the three-dimensional waves, cosmological boxes and
 galaxies ran on two clusters. The time in which the language models worked is not included.
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\linewidth]{figures/v13_usage.pdf}
   \caption{Computing time (left) and tokens processed (right) per day and in total, from 3 November through 24 December 2026. The
@@ -148,7 +148,7 @@ galaxies ran on two clusters. The time in which the language models worked is no
   \label{fig:usage}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \caption{Core-hours between 3 November and 24 December 2026. The daily values are in \texttt{data/compute-hours.csv}.}
   \label{tab:computing}
@@ -207,38 +207,23 @@ gate, wall-clock time, tool calls, test regressions and the number of human corr
 Such a study has not yet been performed; we present it as the natural next experiment, and
 we make no claim about its outcome here.
 
-OpenMHD-RS is part of the PhysicsLLM project, funded by the German Federal Ministry for
-Research, Technology and Space (BMFTR) through the ErUM-Data initiative and the
-ErUM-Data-Hub, which develops open datasets, retrieval services and agent tooling for physics
-research. Within that programme the frozen repository and its acceptance gates provide a
-concrete benchmark on which retrieval-augmented and self-hosted models can be evaluated under
-the protocol above.
-
 \subsection{Verification versus consensus}
 
 In a companion essay \citep{khalatyan2026redefining} the project's author argues that the
-central risk of agentic research is not that machines produce wrong answers but that they
+central risk of agentic research is not wrong answers. It is that machines
 remove the struggle through which scientific judgement is acquired. A student who can obtain
-a plausible Hertzsprung--Russell diagram---or a converged-looking simulation---without
-understanding extinction, selection, softening or resolution may become a \emph{scientific
-parrot}: able to repeat a plausible explanation without the reasoning that makes it credible.
-The essay's sharpest point for numerical work is that agreement between several AI systems is
-not independent evidence: agents may share assumptions, blind spots or systematic errors, so
-an impressive consensus can rest on a flawed premise. The test that counts connects a claim
-to independent observations, robust methods, meaningful uncertainty estimates and predictions
-that could prove it wrong.
+a converged-looking simulation without understanding softening or resolution may become a \emph{scientific
+parrot}, able to repeat an explanation without the reasoning behind it. For numerical work the main point of
+the essay is that agreement between several AI systems is
+not independent evidence, because they may share assumptions and blind spots.
 
-This is exactly the role the verification ladder plays here. The accepted M1 profile is not
-accepted because an agent said it was right; it is accepted because 214 fresh cases passed 58
-pre-registered checks, while the historical default kept its recorded failures and the
-deformable 3D families stayed open. The probe of that principle in this project is the
-pair of opposite answers obtained on 16 December: an MPI restart reproduced the serial motion
-byte for byte, while a magnetic wave still lost accuracy on the same kind of mesh. Agreement
-across layouts and physical correctness are different questions, and the paper reports them
-separately. The essay also proposes a two-level approach to training: protected opportunities
-to acquire foundations without an assistant, followed by critical collaboration with agents---
-asking an AI to propose methods, then identifying assumptions, comparing independent
-implementations, designing falsification tests and reproducing results.
+The verification ladder follows from this. The M1 profile is not
+accepted because an agent said it was right, but because 214 fresh cases passed 58
+pre-registered checks. Agreement across layouts is not enough either: on 16 December an MPI restart reproduced the serial motion
+byte for byte, while a magnetic wave still lost accuracy on the same kind of mesh. The paper reports such results
+separately. The essay also proposes to train in two steps: first acquire the foundations without an assistant, then
+work critically with agents by identifying assumptions, comparing independent
+implementations and designing tests that could prove a result wrong.
 
 \subsection{Related context}
 

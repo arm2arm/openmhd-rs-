@@ -13,7 +13,7 @@ with a $256^3$ force mesh and a softening length of $7.8\,\mathrm{kpc}/h$. Steps
 up to eight times where needed. The run reached the present day on 25 December 2026, after 840 steps and $10.2$ hours.
 Figures~\ref{fig:dm-maps} and~\ref{fig:dm-power} show the results.
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\linewidth]{figures/v10_dark_matter.png}
   \caption{Dark matter in a slab of $50\times50\times12.5\,\mathrm{Mpc}/h$ of the $128^3$ box. All panels share one
@@ -22,7 +22,7 @@ Figures~\ref{fig:dm-maps} and~\ref{fig:dm-power} show the results.
   \label{fig:dm-maps}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\linewidth]{figures/v10_dark_matter_curves.pdf}
   \caption{Left: power spectrum of the $128^3$ box, up to half the Nyquist wavenumber of the particles. Dotted lines scale the
@@ -50,7 +50,7 @@ longer small, so coupling to other waves is a plausible reason. No independent c
 halos, by linking particles closer than $0.2$ mean spacings. Table~\ref{tab:dm-halos} compares groups of at least 32 particles with
 the mass function of \citet{shethtormen1999} for the input spectrum (shape parameter $0.21$, $\sigma_8=0.9$).
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \caption{Halos with at least 32 particles in the $128^3$ box.}
   \label{tab:dm-halos}
@@ -74,12 +74,13 @@ another code or convergence with resolution, softening or box size. An earlier c
 
 This box joins the gas solver of \S\ref{sec:sfgal} with the gravity solver of \S\ref{sec:treepm}. Gas cells follow the flow on a
 Voronoi mesh, and dark matter particles move with them in an expanding periodic cube. The gas is adiabatic. There is no cooling,
-star formation or magnetic field yet. The code and the results are in pull request 406.
+star formation or magnetic field yet.
 
 \paragraph{Expanding coordinates.}
-Positions $\bx$ are comoving, the velocity is $\mathbf u=a^2\,\dd\bx/\dd t$, and the clock is $\dd s=\dd t/a^2$. For
+As in \S\ref{sec:cosmo-method}, positions $\bx$ are comoving, the velocity is $\mathbf q=a^2\,\dd\bx/\dd t$, and the clock is
+$\dd\tau=\dd t/a^2$. For
 $\gamma=5/3$ the gas then obeys the equations of a static box \citep{martel1998}. Gravity adds
-$\dd\mathbf u/\dd s=a\,\mathbf g$, where $\mathbf g$ is the acceleration in the comoving box. The energy equation says that
+$\dd\mathbf q/\dd\tau=a\,\mathbf g$, where $\mathbf g$ is the acceleration in the comoving box. The energy equation says that
 \begin{equation}
   E_{\rm th}+E_{\rm kin}+\int W\,\dd a = \mathrm{const},
   \label{eq:layzer-irvine}
@@ -94,10 +95,10 @@ aside is stored in the cell and counted in Eq.~(\ref{eq:layzer-irvine}).
 
 \paragraph{Known solutions.}
 All limits were registered before the first run. Table~\ref{tab:gasbox} shows the results. The first version failed one
-test: in a collapsing plane wave, cold gas was $14\%$ too cold, with a limit of $10\%$. A second version failed as well ($13\%$).
+test: in a collapsing plane wave \citep{zeldovich1970}, cold gas was $14\%$ too cold, with a limit of $10\%$. A second version failed as well ($13\%$).
 The third, described above, passed. The limit was not changed.
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \small
   \caption{Gas and dark matter in an expanding box: registered tests. The upper part compares with known solutions in an
@@ -133,7 +134,7 @@ softening lengths are $62.5$ and $31.25\,\mathrm{kpc}/h$. The runs reached $z=0$
 both passed all five limits (Table~\ref{tab:gasbox}). The comparison with a box without gas covers wavenumbers up to a quarter of the
 Nyquist wavenumber of the particles. Figure~\ref{fig:gasbox-maps} shows how the finer box evolves.
 
-\begin{figure}[p]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\linewidth]{figures/v9_gas_box_maps.png}
   \caption{The $64^3$ box with gas and dark matter: mean density and mass-weighted gas temperature in a slab of
@@ -142,7 +143,7 @@ Nyquist wavenumber of the particles. Figure~\ref{fig:gasbox-maps} shows how the 
   \label{fig:gasbox-maps}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=\linewidth]{figures/v9_gas_box_curves.pdf}
   \caption{The boxes at $z=0$ with $64^3$ (solid) and $32^3$ cells (dashed). Left: ratios of power spectra, up to the Nyquist
@@ -155,7 +156,7 @@ Gas and dark matter form the same filaments and halos. Shocks heat gas falling i
 scales gas follows dark matter. On small scales its power is lower, as expected if pressure resists collapse: by $16\%$ at
 $k=1.9\,h/\mathrm{Mpc}$ with $32^3$ cells, but by $11\%$ there with $64^3$ (Figure~\ref{fig:gasbox-curves}).
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \small
   \caption{The box at $z=0$ with two resolutions. These quantities had no registered limit.}
@@ -183,8 +184,7 @@ spread widely. Without cooling and an ultraviolet background, the temperature of
 \subsection{A planar run with a refining mesh}
 \label{sec:cosmo-planar}
 
-The only calculation so far that combines an expanding background, live dark matter
-and a \emph{refining} moving mesh is a two-dimensional planar run. Its periodic square is
+Only a two-dimensional run combines an expanding background, live dark matter and a \emph{refining} moving mesh so far. Its periodic square is
 $50\,\mathrm{Mpc}/h$ across; the initial density varies in two directions and repeats
 unchanged along the third; $16\%$ of the mass is gas and the rest is 4\,096 dark-matter
 particles; both components enter the same $64^2$ particle-mesh gravity calculation; the gas is
@@ -203,7 +203,7 @@ as the square root of polygon area, fell from $0.118$ to $0.077\,\mathrm{Mpc}/h$
 The adaptive run took ten successful retries and the relative gas-mass drift stayed below
 $3\times10^{-14}$.
 
-\begin{table}[t]
+\begin{table}[tp]
   \centering
   \small
   \caption{The three planar expanding runs (same initial conditions and mesh motion). Fourier
@@ -222,7 +222,7 @@ $3\times10^{-14}$.
   \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[tp]
   \centering
   \includegraphics[width=0.92\linewidth]{figures/planar_gas_dark_matter.png}
   \caption{Dark matter (left) and gas on the moving Voronoi mesh (centre) in the two-dimensional expanding run, at $z=3$ (top) and
@@ -232,8 +232,7 @@ $3\times10^{-14}$.
 \end{figure}
 
 Gas and dark matter form the same filaments and nodes, but they differ in the dense regions. Pressure keeps the gas smooth, while
-the dark matter particles pass through each other. These are checks on a first-order planar model.
-It uses other code than the box of \S\ref{sec:gasbox}.
+the dark matter particles pass through each other. This is a first-order planar model without a convergence study. It uses other code than the box of \S\ref{sec:gasbox}.
 
 \subsection{Control on a fixed grid}
 
