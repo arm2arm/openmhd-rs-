@@ -142,6 +142,7 @@ impl Start {
             origin: end.origin,
             gauge_offset: end.gauge,
             dual: None,
+            earlier: None,
             stationary_sweeps: None,
         }
     }

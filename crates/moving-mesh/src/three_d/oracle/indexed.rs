@@ -790,6 +790,41 @@ mod tests {
     }
 
     #[test]
+    fn nearest_first_cuts_give_the_cells_of_the_stored_order() {
+        let (domain, sites) = displaced(5);
+        // Regular cells touch many planes in their corners only.
+        let regular = |i: usize| [i / 25, (i / 5) % 5, i % 5].map(|k| (k as f64 + 0.5) / 5.);
+        let mut uniform = sites.clone();
+        for (i, site) in uniform.iter_mut().enumerate() {
+            site.position = regular(i);
+        }
+        for sites in [sites, uniform] {
+            let cloud = IndexedPeriodicFaces3::new(domain, &sites).unwrap();
+            let work = cloud.clipping(false);
+            for owner in 0..sites.len() {
+                let planes = work.planes(owner).unwrap();
+                let mut budgets = [Budget::default(), Budget::default()];
+                let near = work.clip(&planes, &mut budgets[0]).unwrap();
+                let mut stored = clip::initial_box(&planes, &mut budgets[1]).unwrap();
+                for new in 6..planes.len() {
+                    clip::clip(&mut stored, new, &planes, &mut budgets[1]).unwrap();
+                }
+                clip::validate(&near, &planes, &mut Budget::default()).unwrap();
+                assert_eq!(budgets[0].planes, budgets[1].planes);
+                assert!(budgets[0].predicates < budgets[1].predicates);
+                assert_eq!(near.len(), stored.len());
+                for face in &near {
+                    let other = stored.iter().find(|f| f.plane == face.plane).unwrap();
+                    assert_eq!(face.vertices.len(), other.vertices.len());
+                    for (a, b) in face.vertices.iter().zip(&other.vertices) {
+                        assert!(a.point.same(&b.point).unwrap());
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
     fn shifted_cover_keeps_fine_search_bins_through_a_rigid_translation() {
         let domain = Domain3 {
             anchor: [0.; 3],

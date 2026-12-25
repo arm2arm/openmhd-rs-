@@ -136,6 +136,7 @@ impl PeriodicMhd3 {
                     origin: self.origin,
                     gauge_offset: self.gauge_offset,
                     dual: None,
+                    earlier: self.earlier.clone(),
                     stationary_sweeps: None,
                 });
             }

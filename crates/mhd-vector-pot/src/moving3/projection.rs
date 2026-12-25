@@ -49,6 +49,48 @@ const FACE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
 const VECTOR_GRAIN: NonZeroUsize = NonZeroUsize::new(1024).unwrap();
 const SOLVE_TOLERANCE: f64 = 1e-11;
 
+/// The two increments of one refined projection, for all cells.
+pub(super) type Parts = [Vec<Vec3>; 2];
+
+/// Projections of earlier stages, the newest first. The next one starts from
+/// the best combination of them (Fischer 1998), so it needs fewer iterations.
+#[derive(Clone, Default)]
+pub(super) struct Earlier(pub(super) Vec<Arc<Parts>>);
+
+impl Earlier {
+    /// More of them do not help: the residual left by four is not smooth in time.
+    pub(super) const DEPTH: usize = 4;
+
+    pub(super) fn add(&mut self, parts: Arc<Parts>) {
+        self.0.insert(0, parts);
+        self.0.truncate(Self::DEPTH);
+    }
+
+    fn own(&self, part: usize, cells: Range<usize>) -> Vec<&[Vec3]> {
+        self.0
+            .iter()
+            .map(|parts| &parts[part][cells.clone()])
+            .collect()
+    }
+}
+
+/// Where a solve starts and when it may stop.
+#[derive(Default)]
+pub(super) struct Start<'a> {
+    /// Solutions of similar systems.
+    earlier: Vec<&'a [Vec3]>,
+    /// Residual norm that is small enough, if larger than the usual one.
+    floor: f64,
+}
+
+pub(super) fn sum_of(parts: &Parts) -> Vec<Vec3> {
+    parts[0]
+        .iter()
+        .zip(&parts[1])
+        .map(|(&a, &b)| add(a, b))
+        .collect()
+}
+
 fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
     a.iter().zip(b).map(|(&x, &y)| dot(x, y)).sum()
 }
@@ -434,6 +476,20 @@ impl ScreenedCurl {
         Normal::correction(self, defect, interval)
     }
 
+    /// As [`Self::correction`], but starting from earlier projections. Both
+    /// parts of the increment are solved to the same absolute residual.
+    pub(super) fn correction_from(
+        &self,
+        defect: &[Vec3],
+        interval: f64,
+        earlier: &Earlier,
+    ) -> Result<(Parts, SolveReport)> {
+        match team::Team::new(self) {
+            Some(team) => team.complete_parts(defect, interval, earlier),
+            None => self.parts(defect, interval, Some((earlier, 0..defect.len()))),
+        }
+    }
+
     /// The part of `x` with zero discrete curl, up to `tolerance` times the
     /// curl of `x` in the volume norm, and the iterations it took.
     ///
@@ -609,23 +665,40 @@ pub(super) trait Normal {
         });
     }
     fn correction(&self, defect: &[Vec3], interval: f64) -> Result<(Vec<Vec3>, SolveReport)> {
-        let (mut correction, report) = self.solve(defect, interval)?;
         if self.screen().method == InductionCorrection3::Screened {
-            return Ok((correction, report));
+            return self.solve(defect, interval, &Start::default());
         }
+        let (parts, report) = self.parts(defect, interval, None)?;
+        Ok((sum_of(&parts), report))
+    }
+
+    /// Both increments of the refined projection on the own cells. With
+    /// `earlier`, the solves start from these projections.
+    fn parts(
+        &self,
+        defect: &[Vec3],
+        interval: f64,
+        earlier: Option<(&Earlier, Range<usize>)>,
+    ) -> Result<(Parts, SolveReport)> {
+        let start = |part, floor| match &earlier {
+            Some((list, own)) => Start {
+                earlier: list.own(part, own.clone()),
+                floor,
+            },
+            None => Start::default(),
+        };
+        let (first, report) = self.solve(defect, interval, &start(0, 0.))?;
         // Both normal solves use the same SPD operator. The second RHS is
         // the physical target remaining after the first curl increment.
         let remaining: Vec<_> = defect
             .iter()
-            .zip(self.direct(&correction)?)
+            .zip(self.direct(&first)?)
             .map(|(&error, actual)| sub(error.map(|x| interval * x), actual))
             .collect();
-        let (increment, next) = self.solve(&remaining, 1.)?;
-        for (total, extra) in correction.iter_mut().zip(increment) {
-            *total = add(*total, extra);
-        }
+        let floor = SOLVE_TOLERANCE * report.rhs_norm;
+        let (second, next) = self.solve(&remaining, 1., &start(1, floor))?;
         Ok((
-            correction,
+            [first, second],
             SolveReport {
                 iterations: report.iterations + next.iterations,
                 rhs_norm: report.rhs_norm.max(next.rhs_norm),
@@ -634,7 +707,56 @@ pub(super) trait Normal {
         ))
     }
 
-    fn solve(&self, defect: &[Vec3], interval: f64) -> Result<(Vec<Vec3>, SolveReport)> {
+    /// Move `x` from zero to the minimum of the error in the energy norm over
+    /// the span of `earlier`, and return the residual there.
+    fn start_from(
+        &self,
+        earlier: &[&[Vec3]],
+        b: &[Vec3],
+        x: &mut [Vec3],
+        weighted: &mut [Vec3],
+        work: &mut [Vec3],
+    ) -> Result<Vec<Vec3>> {
+        let shift = |values: &mut [Vec3], c: f64, by: &[Vec3]| {
+            parallel::update_indexed(values, VECTOR_GRAIN, |i, v| *v = axpy(*v, c, by[i]));
+        };
+        // Conjugate directions and their products with the operator.
+        let mut basis: Vec<Parts> = Vec::new();
+        for &old in earlier {
+            let mut p = old.to_vec();
+            self.apply_normal(&p, weighted, work)?;
+            let mut hp = work.to_vec();
+            let before = self.product(&p, &hp)?;
+            // Once more against the rounding of nearly equal solutions.
+            for _ in 0..2 {
+                for [q, hq] in &basis {
+                    let c = self.product(hq, &p)?;
+                    shift(&mut p, -c, q);
+                    shift(&mut hp, -c, hq);
+                }
+            }
+            let left = self.product(&p, &hp)?;
+            if !(left.is_finite() && left > 1e-20 * before) {
+                continue;
+            }
+            let scale = left.sqrt().recip();
+            for v in p.iter_mut().chain(&mut hp) {
+                *v = v.map(|v| scale * v);
+            }
+            let c = self.product(&p, b)?;
+            shift(x, c, &p);
+            basis.push([p, hp]);
+        }
+        self.residual_norm(x, b, weighted, work)?;
+        Ok(work.to_vec())
+    }
+
+    fn solve(
+        &self,
+        defect: &[Vec3],
+        interval: f64,
+        start: &Start<'_>,
+    ) -> Result<(Vec<Vec3>, SolveReport)> {
         let b: Vec<_> = self
             .adjoint(defect)?
             .into_iter()
@@ -685,7 +807,27 @@ pub(super) trait Normal {
             }
             x.fill([0.; 3]);
         }
-        let mut r = b.clone();
+        // Residuals are relative to `scale`, the norm of the right-hand side
+        // unless a larger absolute residual is enough.
+        let scale = norm.max(start.floor / SOLVE_TOLERANCE);
+        let mut r = if start.earlier.is_empty() {
+            b.clone()
+        } else {
+            self.start_from(&start.earlier, &b, &mut x, &mut weighted, &mut hp)?
+        };
+        if !start.earlier.is_empty() || scale > norm {
+            let true_residual = self.product(&r, &r)?.sqrt() / scale;
+            if true_residual <= SOLVE_TOLERANCE {
+                return Ok((
+                    x,
+                    SolveReport {
+                        iterations: 0,
+                        rhs_norm: norm,
+                        true_residual,
+                    },
+                ));
+            }
+        }
         let mut p = vec![[0.; 3]; b.len()];
         let mut z = vec![[0.; 3]; b.len()];
         self.precondition_into(&r, &mut p)?;
@@ -699,8 +841,8 @@ pub(super) trait Normal {
             let alpha = rz / curvature;
             parallel::update_indexed(&mut x, VECTOR_GRAIN, |i, x| *x = axpy(*x, alpha, p[i]));
             parallel::update_indexed(&mut r, VECTOR_GRAIN, |i, r| *r = axpy(*r, -alpha, hp[i]));
-            if self.product(&r, &r)?.sqrt() <= SOLVE_TOLERANCE * norm {
-                let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / norm;
+            if self.product(&r, &r)?.sqrt() <= SOLVE_TOLERANCE * scale {
+                let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / scale;
                 if !true_residual.is_finite() || true_residual > 1e-9 {
                     return Err("screened induction true residual exceeds tolerance".into());
                 }
@@ -1278,11 +1420,12 @@ mod tests {
         // Keep the representative Fourier row but change another row of the
         // actual operator. This simulates a stencil that varies by owner.
         Arc::make_mut(&mut screen.rows)[1][0].1[0] += 1.;
-        let (fallback, fallback_report) = screen.solve(&defect, 1. / 32.).unwrap();
+        let (fallback, fallback_report) =
+            screen.solve(&defect, 1. / 32., &Start::default()).unwrap();
         assert!(fallback_report.iterations > 0);
 
         screen.periodic = None;
-        let (cg, cg_report) = screen.solve(&defect, 1. / 32.).unwrap();
+        let (cg, cg_report) = screen.solve(&defect, 1. / 32., &Start::default()).unwrap();
         assert_eq!(fallback_report.iterations, cg_report.iterations);
         assert_eq!(
             fallback_report.true_residual.to_bits(),
