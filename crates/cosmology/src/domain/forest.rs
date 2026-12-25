@@ -7,7 +7,7 @@ use crate::{
     split::tree::{Node, Tree, add_scaled, minimum_image, sub},
 };
 use mhd_core::dot;
-use mhd_parallel::reduction::Reductions;
+use mhd_parallel::{peers::noted, reduction::Reductions};
 
 /// One cell in tree order. The root is the last node.
 pub(super) struct Grown {
@@ -199,7 +199,7 @@ impl Forest {
         for (slot, tree) in trees[run.clone()].iter_mut().zip(grown) {
             *slot = Some(tree);
         }
-        let upper = share_moments(l, &domain, &trees)?;
+        let upper = noted("tree moments", || share_moments(l, &domain, &trees))?;
         let mut forest = Self {
             domain,
             upper,
@@ -208,7 +208,7 @@ impl Forest {
             imported: 0,
             sent: 0,
         };
-        forest.import(l, bodies, cutoff)?;
+        noted("tree import", || forest.import(l, bodies, cutoff))?;
         Ok(forest)
     }
 

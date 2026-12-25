@@ -493,7 +493,7 @@ impl Gas {
                 let (sites, reach) = (&course.sites[part.own()], self.reach());
                 divided::mesh(&part, sites, &reach, domain)
             })?;
-            let (next, mesh) = self.widen(&part, prepared, found);
+            let (next, mesh) = noted("mesh copies", || self.widen(&part, prepared, found));
             widened = next;
             prepared = &widened;
             course = self.course(prepared, domain, dt);

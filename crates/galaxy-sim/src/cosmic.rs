@@ -316,11 +316,17 @@ impl Universe {
             }
         })?;
         let spent = field.seconds();
+        // Without known loads there are two walks, and the first is not balanced.
+        let kernels = if self.loads.is_empty() {
+            ["first walks", "first waits"]
+        } else {
+            ["tree walk", "tree wait"]
+        };
         for (kernel, seconds) in [
             ("tree order", spent.decompose),
             ("tree build", spent.build),
-            ("tree walk", spent.walk),
-            ("tree wait", spent.wait),
+            (kernels[0], spent.walk),
+            (kernels[1], spent.wait),
             ("gravity mesh", spent.mesh),
         ] {
             peers.record(kernel, seconds);

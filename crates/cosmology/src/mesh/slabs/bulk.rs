@@ -6,6 +6,7 @@ use super::{
     exchange::{Route, blocks},
     *,
 };
+use mhd_parallel::peers::noted;
 
 const RUN: usize = 1 << 20;
 
@@ -111,9 +112,15 @@ impl ParticleMesh {
                 .then_some(())
                 .ok_or_else(|| "PM particle groups".into()),
         )?;
-        let input = self.deposit_groups(&route, &z, local, starts, &stencil)?;
-        let field = self.slab_grid(&route, &z, &y, input, &sources.transfer, scale)?;
-        let (values, sampled_nodes) = self.gather_nodes(&route, &z, &field, local, &stencil)?;
+        let input = noted("mesh deposit", || {
+            self.deposit_groups(&route, &z, local, starts, &stencil)
+        })?;
+        let field = noted("mesh fields", || {
+            self.slab_grid(&route, &z, &y, input, &sources.transfer, scale)
+        })?;
+        let (values, sampled_nodes) = noted("mesh gather", || {
+            self.gather_nodes(&route, &z, &field, local, &stencil)
+        })?;
         let work = SlabWork {
             sources: values.len(),
             deposited_nodes: z.len(),

@@ -177,7 +177,7 @@ pub(crate) fn build(
     let (rank, first) = (peers.rank(), bounds[peers.rank()]);
     let outside = sites.iter().position(|x| !domain.contains(*x));
     agree(peers, outside.map(|site| MeshError::Outside(first + site)))?;
-    let home = Search::new(sites);
+    let home = timed(Some(peers), "mesh search", || Search::new(sites));
     let cells = |block: usize| block * BLOCK..((block + 1) * BLOCK).min(sites.len());
     let mut done: Vec<Option<Block>> = Vec::new();
     done.resize_with(sites.len().div_ceil(BLOCK), || None);
@@ -192,15 +192,15 @@ pub(crate) fn build(
                 cells(block).map(near).fold(NOTHING, union)
             })
             .collect();
-        let others =
-            import(peers, first, sites, &home, &regions, &domain).map_err(|_| MeshError::Lost)?;
+        let work = || import(peers, first, sites, &home, &regions, &domain);
+        let others = timed(Some(peers), "mesh import", work).map_err(|_| MeshError::Lost)?;
         let before = others.partition_point(|(name, _)| (*name as usize) < first);
         let own = sites.iter().enumerate();
         let own = own.map(|(k, x)| ((first + k) as u32, *x));
         let (lower, higher) = others.split_at(before);
         let all = lower.iter().copied().chain(own);
         let (names, points): (Vec<u32>, Vec<Vec3>) = all.chain(higher.iter().copied()).unzip();
-        let search = Search::new(&points);
+        let search = timed(Some(peers), "mesh search", || Search::new(&points));
         let work = || -> Vec<_> {
             open.par_iter()
                 .zip(&regions)
@@ -259,7 +259,7 @@ pub(crate) fn build(
                 Err(other) => error = error.or(Some(other)),
             }
         }
-        agree(peers, error)?;
+        timed(Some(peers), "mesh wait", || agree(peers, error))?;
         let mut missing = [missing];
         peers.most(&mut missing).map_err(|_| MeshError::Lost)?;
         if missing == [0.0] {
@@ -272,7 +272,8 @@ pub(crate) fn build(
     let done: Vec<Block> = done.into_iter().flatten().collect();
     let shapes = super::join(done.iter().map(|block| &block.shapes[..]).collect());
     let own = super::join(done.iter().map(|block| &block.faces[..]).collect());
-    let faces = exchange_faces(peers, bounds, &own).map_err(|_| MeshError::Lost)?;
+    let work = || exchange_faces(peers, bounds, &own);
+    let faces = timed(Some(peers), "mesh faces", work).map_err(|_| MeshError::Lost)?;
     debug_assert_eq!(shapes.len(), sites.len());
     debug_assert!(faces.iter().all(|f| bounds[rank] > f.left as usize));
     Ok((shapes, [faces, own].concat()))

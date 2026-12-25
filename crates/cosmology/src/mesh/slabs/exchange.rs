@@ -2,6 +2,7 @@
 //! phase, sender and recipient. Never enter the next MPI operation on just
 //! the ranks that accepted a packet.
 use super::*;
+use mhd_parallel::peers::noted;
 use rayon::prelude::*;
 
 const SEAL_BLOCK: usize = 1 << 18;
@@ -64,7 +65,7 @@ impl<'a, L: Reductions> Route<'a, L> {
             }
             out
         })?;
-        let incoming = self.layout.peer_messages(&out);
+        let incoming = noted("mesh messages", || self.layout.peer_messages(&out));
         drop(out);
         let found = incoming.as_deref().map_or(0, packets);
         let [lost] = self.layout.sum_words([sent as i64 - found as i64]);
