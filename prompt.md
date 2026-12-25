@@ -3867,3 +3867,15 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 > yes
 
 (Answer to the question whether to start the gas and dust disc now, while the M2 waves run.)
+
+**11:36:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is left to finalize M2?
+
+**12:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show dust disk animation
+
+**12:20:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add dust disk colling to paper and blog once all is ready, movue and explanationa nd formalism from Papers

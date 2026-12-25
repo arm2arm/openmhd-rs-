@@ -1,0 +1,79 @@
+"""Applies the checks of PROTOCOL.md: `judge.py FOLDER` with the folders a, b, c, d."""
+import csv
+import sys
+from pathlib import Path
+
+SHEAR = 1.5
+BETA = {"a": 10.0, "b": 10.0, "c": 20.0, "d": 10.0}
+
+
+def read(path):
+    with open(path) as file:
+        rows = [{k: float(v) for k, v in row.items()} for row in csv.DictReader(file, delimiter="\t")]
+    # A resumed run may repeat a row.
+    return [row for row, after in zip(rows, rows[1:] + [None]) if after is None or after["time"] > row["time"]]
+
+
+def integral(rows, value):
+    return sum(
+        0.5 * (value(a) + value(b)) * (b["time"] - a["time"]) for a, b in zip(rows, rows[1:])
+    )
+
+
+def stress(row):
+    return row["reynolds"] + row["gravity"]
+
+
+def judge(name, rows):
+    late = [row for row in rows if 20 <= row["time"] <= 100]
+    first, last = late[0], late[-1]
+
+    def change(key):
+        return last[key] - first[key]
+
+    lost = change("cooled")
+    work = SHEAR * integral(late, stress)
+    error = change("energy") + change("owed") + lost - change("added") - work
+    checks = {"energy": (abs(error) / lost, 0.05)}
+    late = [row for row in rows if 50 <= row["time"] <= 100]
+    time = late[-1]["time"] - late[0]["time"]
+
+    def mean(value):
+        return integral(late, value) / time
+
+    pressure, pull = mean(lambda r: r["pressure"]), mean(stress)
+    # γ = 5/3, so the heat is 3/2 of the pressure.
+    checks["balance"] = (abs(SHEAR * pull * BETA[name] / (1.5 * pressure) - 1), 0.1)
+    checks["mass"] = (max(abs(r["mass"] / rows[0]["mass"] - 1) for r in rows), 1e-9)
+    print(f"run {name} to t = {rows[-1]['time']:.0f}: {rows[-1]['cells']:.0f} cells")
+    print(f"  stress / pressure {pull / pressure:.4f} (expected {1 / BETA[name]:.4f}), of it"
+          f" gravity {mean(lambda r: r['gravity']) / pull:.2f}")
+    sound = mean(lambda r: r["sound"])
+    print(f"  speed of sound {sound:.3f}, height {mean(lambda r: r['height']):.3f},"
+          f" densest {max(r['densest'] for r in late):.1f}")
+    if last["dust"] > 0:
+        print(f"  height of the dust {mean(lambda r: r['dust_height']):.3f},"
+              f" largest ratio of dust to gas {max(r['dustiest'] for r in late):.2f}")
+    return checks, pull / pressure, sound
+
+
+if __name__ == "__main__":
+    found, failed = {}, False
+    for name in "abcd":
+        path = Path(sys.argv[1]) / name / "history.tsv"
+        rows = read(path) if path.exists() else []
+        if not rows or rows[-1]["time"] < 99.95:
+            print(f"run {name} is not complete")
+            failed = True
+            continue
+        checks, ratio, sound = judge(name, rows)
+        found[name] = ratio, sound
+        for key, (value, limit) in checks.items() if name != "d" else ():
+            failed |= not value < limit
+            print(f"  {key}: {value:.2e}, limit {limit}: {'pass' if value < limit else 'FAIL'}")
+    if "a" in found and "b" in found:
+        for i, (key, limit) in enumerate([("stress", 0.15), ("sound", 0.1)]):
+            value = abs(found["a"][i] / found["b"][i] - 1)
+            failed |= not value < limit
+            print(f"resolution, {key}: {value:.3f}, limit {limit}: {'pass' if value < limit else 'FAIL'}")
+    print("FAIL or incomplete" if failed else "PASS")

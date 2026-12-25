@@ -1,0 +1,115 @@
+\section{A cooling disc of gas and dust}
+\label{sec:dustdisc}
+
+The gas solver of \S\ref{sec:sfgal} also follows a small box in a disc around a young star.
+A massive disc that cools becomes thin and breaks up into spiral waves through its own
+gravity. Their shocks heat the gas and hold the disc in balance. Dust sinks to the middle
+plane and gathers in the waves. \textbf{There is no magnetic field in these runs.} The
+target is the series of \citet{restrepo2025a} on gas and dust discs, whose simulations are
+announced as hydrodynamical.
+
+\subsection{Equations}
+
+\paragraph{A box on an orbit.}
+The box turns with the angular velocity $\Omega$ of its middle
+\citep{goldreich1965,hawley1995}. The axis $x$ points away from the star, $y$ along the orbit
+and $z$ up. The shear is $q=-\dd\ln\Omega/\dd\ln r=3/2$ around a point mass. An undisturbed
+orbit is the flow $v_y=-q\Omega x$. With the gravity $\mathbf g=-\nabla\Phi$ of gas and
+dust, the density $\rho$, velocity $\bv$ and pressure $P$ of the gas follow
+\begin{align}
+  \partial_t\rho+\nabla\cdot(\rho\bv)&=0,\\
+  \partial_t\bv+(\bv\cdot\nabla)\bv&=-\frac{\nabla P}{\rho}+\mathbf g
+   -2\Omega\,\hat{\mathbf z}\times\bv+2q\Omega^2x\,\hat{\mathbf x}-\Omega^2z\,\hat{\mathbf z}
+   +\frac{\rho_d}{\rho}\frac{\bv_d-\bv}{t_s}.
+  \label{eq:boxgas}
+\end{align}
+The box repeats along $y$. Along $x$ it repeats with a shift that grows with time. A cell that
+leaves at $x=L_x$ comes back at $x=0$, moved along $y$ and with $v_y$ larger by $q\Omega L_x$.
+Mesh, fluxes and swept volumes use the same map, so a box that is moved by any distance gives
+the same solution up to rounding errors. The Coriolis force and the tide turn the velocity
+relative to the orbit, and each half step applies this turn exactly.
+
+\paragraph{Cooling.}
+The heat $U$ per volume falls as $\partial_tU=-\Omega U/\beta$ \citep{gammie2001}, with a
+constant $\beta$. The sides do the work $q\Omega T$ per area, where
+\begin{equation}
+  T=\int\Bigl(\rho\,u_xu_y+\frac{g_xg_y}{4\pi G}\Bigr)\dd z,\qquad \bu=\bv+q\Omega x\,\hat{\mathbf y},
+\end{equation}
+is the sum of the Reynolds stress and the stress of gravity. In a steady state it pays for
+the cooling, so that
+\begin{equation}
+  \frac{T}{\int P\,\dd z}=\frac{1}{q(\gamma-1)\beta}.
+  \label{eq:balance}
+\end{equation}
+This is the relation of \citet{gammie2001} for a different normalization. For $\gamma=5/3$ it
+gives $0.1$ at $\beta=10$. The disc is close to breaking up when $Q=c\,\Omega/(\pi G\Sigma)$ is
+near 1 \citep{toomre1964}. Here $c$ is the speed of sound and $\Sigma$ the mass per area.
+
+\paragraph{Gravity of the layer.}
+The layer repeats sideways and has empty space above and below. For a horizontal wave with the
+wave number $k$, the potential is a convolution along $z$ with
+$-2\pi G\,e^{-k|z|}/k$, and with $2\pi G|z|$ for $k=0$. Our solver cuts this function off at a
+distance $D$ that no pair of points in the layer exceeds \citep{vico2016}. The transform along $z$ is then known in closed
+form, as in the solver of \citet{restrepo2026} for the same problem:
+\begin{equation}
+  \hat\Phi=-\frac{4\pi G\,\hat\rho}{k^2+k_z^2}
+  \Bigl[1+e^{-kD}\Bigl(\frac{k_z}{k}\sin k_zD-\cos k_zD\Bigr)\Bigr].
+\end{equation}
+The sliding sides enter as a phase along $y$. A grid gives the part of the force that is
+smooth on its scale, and sums over near pairs give the rest.
+
+\paragraph{Dust.}
+The dust is a fluid without pressure with density $\rho_d$ and velocity $\bv_d$:
+\begin{align}
+  \partial_t\rho_d+\nabla\cdot(\rho_d\bv_d)&=\nabla\cdot\Bigl[D_d\,\rho\,\nabla\frac{\rho_d}{\rho}\Bigr],
+  \label{eq:dustmass}\\
+  \partial_t\bv_d+(\bv_d\cdot\nabla)\bv_d&=\mathbf g-2\Omega\,\hat{\mathbf z}\times\bv_d
+  +2q\Omega^2x\,\hat{\mathbf x}-\Omega^2z\,\hat{\mathbf z}-\frac{\bv_d-\bv}{t_s}.
+\end{align}
+Small grains stop within $t_s\propto1/(\rho c)$ \citep{epstein1924}. The diffusion
+$D_d$ can stand for turbulence below the mesh. It is zero in the runs with resolved waves.
+Without the gravity of the disc and for constant $t_s$, diffusion and settling balance at the
+dust height $H_d=H\,(1+t_s\Omega^2/D_d)^{-1/2}$ \citep{dubrulle1995}, where $H$ is the height
+of the gas.
+
+The dust moves through the faces of the gas cells. The flux takes from each side what moves
+towards the face \citep{huangbai2022}. Drag is solved exactly together with the pressure
+force on the gas. With $\bw=\bv_d-\bv$, $\epsilon=\rho_d/\rho$ and
+$\lambda=(1+\epsilon)/t_s$, a step $\Delta t$ gives
+\begin{equation}
+  \bw(t+\Delta t)=\bw(t)\,e^{-\lambda\Delta t}+\frac{\nabla P}{\rho}\,\frac{1-e^{-\lambda\Delta t}}{\lambda}.
+\end{equation}
+The total momentum does not change by drag, and the lost kinetic energy heats the gas. The step may be much longer
+than $t_s$.
+
+\subsection{Tests}
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Tests of the disc box. The exact solutions were chosen first. The limits of these tests
+  were set after the first small runs, so they guard against later mistakes.}
+  \label{tab:disctests}
+  \begin{tabular}{@{}p{7.2cm}p{7.6cm}@{}}
+    \toprule
+    Test & Error \\
+    \midrule
+    Wave wound up by the shear, 16, 32 and 64 cells & 18\%, 4\%, 0.9\% \\
+    Force of a Gaussian layer, $16^3$ and $32^3$ grid & 0.6\%, 0.2\% of the largest force \\
+    Break-up of a heavy layer ($Q=0.5$), growth by a factor of 45.6 & 14\%, 9\%, 6\% with 6, 9 and 12 cells per unit length \\
+    Sound in gas with equal mass of dust, $t_s$ far below the step & 4.8\%, 1.0\% with 16 and 32 cells \\
+    Settling with $t_s=1/\Omega$, height at $t=1/\Omega$ & $0.002$, $0.0004$ of the first height \\
+    Height with diffusion, 32 and 64 levels & 1.0\%, 0.5\% \\
+    Heavy layer of gas and dust at rest, density & 1.3\%, 1.1\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:disctests} lists the tests. The reference for the break-up is the matrix of
+the linear equations of the stratified layer, the problem of \citet{goldreich1965stability}. The dust fluid fails
+for grains that stop slowly: such grains cross the middle plane in both directions, but a
+fluid has one velocity at each place. We use it only for $t_s\lesssim1/\Omega$.
+
+\subsection{Runs}
+
+%RESULTS
