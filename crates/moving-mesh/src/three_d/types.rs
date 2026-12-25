@@ -564,12 +564,15 @@ impl ValidatedGeometry3 {
     /// Whether a process that keeps only near faces has face `index` at one of
     /// its own cells. Other processes have all faces.
     pub fn is_own_face(&self, index: usize) -> bool {
-        let Some(near) = &self.near else {
-            return true;
-        };
-        let own = |i: u32| near.own.contains(&(i as usize));
+        self.near
+            .as_ref()
+            .is_none_or(|near| self.face_touches(index, &near.own))
+    }
+    /// Whether face `index` belongs to one of the given cells.
+    pub fn face_touches(&self, index: usize, cells: &std::ops::Range<usize>) -> bool {
+        let inside = |i: u32| cells.contains(&(i as usize));
         let face = &self.faces[index];
-        own(face.left) || face.right.is_some_and(own)
+        inside(face.left) || face.right.is_some_and(inside)
     }
     /// Whether this process counts face `index`, so that all processes together
     /// count every face once.

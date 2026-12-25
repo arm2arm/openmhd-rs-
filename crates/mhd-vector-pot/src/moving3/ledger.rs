@@ -168,6 +168,12 @@ impl HeunFaceLedger3 {
         if counts != stages.map(|(_, rates)| rates.face_flux.len()) {
             return Err("incomplete physical stage flux catalog".into());
         }
+        // The sweep keeps the own faces as soon as one of the meshes is near.
+        let own = stages.iter().find_map(|(mesh, _)| Some(mesh.near()?.own()));
+        let swept = stages.map(|(mesh, _)| {
+            let kept = |&j: &usize| own.as_ref().is_none_or(|own| mesh.face_touches(j, own));
+            (0..mesh.faces().len()).filter(kept).count()
+        });
         let mut fluxes = stages.map(|(_, rates)| Aligned::new(&rates.face_flux));
         let mut found = [0; 2];
         for ((key, row), sources) in s
@@ -188,7 +194,7 @@ impl HeunFaceLedger3 {
                 }
             }
         }
-        if found != counts {
+        if found != swept {
             return Err("stage face outside sweep union".into());
         }
         let faces = s.sweep.faces().keys().copied().zip(rows).collect();
