@@ -1,0 +1,69 @@
+# Bars with and without a black hole: protocol
+
+Registered on 25 December 2026. At that time only a pilot without a hole had started, and no result of it was known.
+
+The owner asked for two disk galaxies side by side, one with a black hole, for a movie of the bar in a frame in which the bar
+stays horizontal, and for a count of the orbit types.
+
+## Galaxy
+
+`Galaxy::barred()`: 5 × 10¹⁰ M☉ of disk stars, 5 × 10⁹ M☉ of gas, a bulge of 4 × 10⁹ M☉ and a halo of 5 × 10¹¹ M☉. The disk gives 71% of the
+squared circular speed at 2.2 scale lengths. The relation of Fujii et al. (2018, MNRAS 477, 1451) then predicts a bar after 1.0 Gyr. The galaxy
+of [merger-3d](../merger-3d/PROTOCOL.md) forms none in 2.5 Gyr.
+
+If the pilot forms no bar in 3 Gyr (A₂ ≥ 0.2, below), the galaxy is changed before any run with a hole, and this page says how.
+
+## Runs
+
+| Runs | Level | Start | Hole | Time |
+| --- | ---: | --- | --- | --- |
+| Scatter | 1 | three random starts | without and with | 3 Gyr |
+| Movie | 2 | the first start | without and with | 3 Gyr |
+
+The hole has 10⁷ M☉ at the start and the settings of [BLACK_HOLES.md](../../../docs/galaxy/BLACK_HOLES.md). Both runs of a pair start from the same stars and gas. **Runs with a
+hole start only after the bubble test on 64³ cells has passed.**
+
+## Bar
+
+- A₂ is the amplitude of the m = 2 wave of the disk stars, old and new, relative to m = 0, in rings of 0.5 kpc. The strength of the bar is its largest value inside 8 kpc.
+- The bar exists from the first time after which A₂ stays above 0.2 for 0.2 Gyr.
+- Its angle is the phase of the m = 2 wave inside the radius of the largest A₂. Its pattern speed is the slope of the angle over 0.1 Gyr.
+
+**What counts as an influence of the hole.** For each quantity (time of the bar, strength at 3 Gyr, pattern speed at 3 Gyr) the difference with − without
+is taken in each of the three pairs. It is called an influence only if all three have the same sign and their mean is larger than the
+standard deviation of the three runs without a hole. Otherwise the text says that no influence is seen. Bars form
+at different times from equal galaxies with other random starts (Sellwood & Debattista 2009, MNRAS 398, 1279).
+
+## Orbits
+
+Every 0.1 Gyr the potential of all matter is frozen, made symmetric about the centre and the plane, and turned with the pattern speed. 20,000 disk
+stars, drawn at random within 15 kpc, move in it for 3 Gyr. Their main frequencies in the frame of the bar give the class. f_x and f_z belong
+to the motion along the bar and across the disk, f_R to the radius, and f_φ is the mean rate of rotation in that frame.
+
+| Class | Condition, in this order | Types |
+| --- | --- | --- |
+| Irregular | f_x or f_R differs by more than 5% between the two halves | |
+| Bar | \|f_R/f_x − 2\| ≤ 0.1 and mean radius inside corotation | along the bar (x1), across it (x2), against its rotation (x4), box |
+| 4:1 | \|f_φ/f_R − 1/4\| ≤ 0.025 | |
+| Corotation | \|f_φ/f_R\| ≤ 0.025 | |
+| Outer Lindblad | \|f_φ/f_R + 1/2\| ≤ 0.05 | |
+| Disk | all others | inside and outside corotation |
+
+A bar orbit is a box if \|f_φ\| < 0.2 f_x. Otherwise it is x4 if f_φ < 0, x2 if the root mean square of y is larger than that of x, and x1 if not.
+Bar orbits with |f_z/f_x − 2| ≤ 0.1 are also counted as bananas (Portail et al. 2015, MNRAS 450, L66).
+The condition for the bar follows the same paper.
+
+| Test of the program | Limit |
+| --- | --- |
+| Force of a Plummer sphere on the grid, from 1 to 10 kpc | 2% |
+| Frequencies of a harmonic oscillator | 0.1% |
+| Jacobi energy of the orbits, median error | 10⁻³ |
+| Known orbits in a turning logarithmic bar: x1, x2, x4, box, corotation | all five recognised |
+| A round disk | no more than 5% bar orbits |
+
+Reported without a limit: how the shares change with twice the time and with other stars.
+
+## What this would not show
+
+One mass and one place of the hole, one galaxy, one feedback model. A hole of 10⁷ M☉ holds 0.02% of the disk mass. Its pull alone is far too weak to
+destroy a bar, which takes several percent (Shen & Sellwood 2004, ApJ 604, 614). Any influence must come through the gas.
