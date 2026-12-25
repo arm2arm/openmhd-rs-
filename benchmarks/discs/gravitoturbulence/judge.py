@@ -1,4 +1,6 @@
-"""Applies the checks of PROTOCOL.md: `judge.py FOLDER` with the folders a, b, c, d."""
+"""Applies the checks of PROTOCOL.md: `judge.py FOLDER` with the folders a, b, c, d.
+
+`judge.py FOLDER --longer` applies Amendment 1 to the continued runs a-long, b-long and c-long."""
 import csv
 import sys
 from pathlib import Path
@@ -24,8 +26,9 @@ def stress(row):
     return row["reynolds"] + row["gravity"]
 
 
-def judge(name, rows):
-    late = [row for row in rows if 20 <= row["time"] <= 100]
+def judge(name, rows, start=50.0, end=100.0):
+    """`start` and `end` limit the window of the balance."""
+    late = [row for row in rows if 20 <= row["time"] <= end]
     first, last = late[0], late[-1]
 
     def change(key):
@@ -35,7 +38,7 @@ def judge(name, rows):
     work = SHEAR * integral(late, stress)
     error = change("energy") + change("owed") + lost - change("added") - work
     checks = {"energy": (abs(error) / lost, 0.05)}
-    late = [row for row in rows if 50 <= row["time"] <= 100]
+    late = [row for row in rows if start <= row["time"] <= end]
     time = late[-1]["time"] - late[0]["time"]
 
     def mean(value):
@@ -57,7 +60,25 @@ def judge(name, rows):
     return checks, pull / pressure, sound
 
 
+def longer(folder):
+    """The last 10 cooling times of each continued run. True if one fails."""
+    failed = False
+    for name in "abc":
+        path = folder / f"{name}-long" / "history.tsv"
+        rows = read(path) if path.exists() else []
+        end = 100 + 10 * BETA[name]
+        if not rows or rows[-1]["time"] < end - 0.05:
+            print(f"run {name}-long is not complete")
+            continue
+        for key, (value, limit) in judge(name, rows, end - 10 * BETA[name], end)[0].items():
+            failed |= not value < limit
+            print(f"  {key}: {value:.2e}, limit {limit}: {'pass' if value < limit else 'FAIL'}")
+    return failed
+
+
 if __name__ == "__main__":
+    if sys.argv[2:] == ["--longer"]:
+        sys.exit(longer(Path(sys.argv[1])))
     found, failed = {}, False
     for name in "abcd":
         path = Path(sys.argv[1]) / name / "history.tsv"
