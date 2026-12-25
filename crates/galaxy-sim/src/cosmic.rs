@@ -18,7 +18,7 @@ use cosmology::{
 };
 use mhd_parallel::{
     layout::LocalLayout,
-    peers::{PeerLayout, current, range, share},
+    peers::{PeerLayout, current, noted, range, share},
     reduction::Reductions,
 };
 use rayon::prelude::*;
@@ -213,9 +213,11 @@ impl Universe {
             .and_then(|mesh| mesh.with_octree(s.opening, Multipole::Quadrupole))
             .map_err(failed)?;
         let own = matter(range(layout.rank(), layout.ranks().get(), count))?;
-        let field = DistributedTreePm::new(layout, self.background, split, self.a, own)?;
+        let field = noted("gravity", || {
+            DistributedTreePm::new(layout, self.background, split, self.a, own)
+        })?;
         let near = if weigh {
-            field.short_potential()?
+            noted("gravity energy", || field.short_potential())?
         } else {
             vec![0.0; field.particles().len()]
         };
@@ -224,7 +226,8 @@ impl Universe {
             let id = particle.id().entity().counter() as f64;
             [id, force[0], force[1], force[2], near]
         });
-        let found = all(rows.collect())?;
+        let rows = rows.collect();
+        let found = noted("gravity messages", || all(rows))?;
         let mut pull = vec![[0.0; 3]; count];
         let mut short = 0.0;
         for row in found.iter().flat_map(|words| words.as_chunks::<5>().0) {
@@ -239,7 +242,9 @@ impl Universe {
         let potential = weigh.then(|| {
             let constant = self.background.gravitational_constant();
             let all = matter(0..count)?;
-            let long = mesh().and_then(|mesh| mesh.mesh_energy(&all, constant));
+            let long = noted("gravity energy", || {
+                mesh().and_then(|mesh| mesh.mesh_energy(&all, constant))
+            });
             Ok::<_, String>(long.map_err(failed)?.pairs() + 0.5 * short)
         });
         Ok((pull, potential.transpose()?))
@@ -350,7 +355,7 @@ impl Universe {
             .map_err(|error| CosmicError::Gravity(error.to_string()))?;
         self.gas.cool = self.accuracy.cool * self.a * self.a;
         self.kick(first);
-        self.flow(drift, (first + last) / drift)?;
+        noted("gas", || self.flow(drift, (first + last) / drift))?;
         let domain = self.gas.domain;
         self.dark
             .par_iter_mut()
