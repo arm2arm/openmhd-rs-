@@ -15,6 +15,8 @@ original Rust observer. Magnetic L1 is relative to the integrated
 magnetic fluctuation. The other columns are raw volume RMS divergence
 in code units, with the limiter recomputed on the delivered fields.
 
+<!-- replay: python3 ../irregular_tables.py screened -->
+
 | Potential | Mesh | Magnetic L1 | Cell fit | Arithmetic face | Limited face |
 | --- | --- | ---: | ---: | ---: | ---: |
 | xy | 8³ | 49.91% → 53.23% | 0.33220 → 0.12527 | 0.38046 → 0.15686 | 0.41228 → 0.13082 |
@@ -45,6 +47,8 @@ The middle column covers a zero sample next to a nonzero sample across
 a Voronoi face. The last covers all other zero samples. These sets
 describe the discrete input, without assuming that any particular
 cell lies entirely outside the analytic support.
+
+<!-- replay: python3 ../irregular_tables.py screened-regions -->
 
 | Procedure | 707 nonzero | 571 adjacent | 2,818 other | Total |
 | --- | ---: | ---: | ---: | ---: |

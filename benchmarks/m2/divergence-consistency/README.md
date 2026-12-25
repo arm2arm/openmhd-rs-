@@ -14,10 +14,12 @@ The arithmetic-face diagnostic averages two cell samples and assumes the
 result sits at the face centroid. On an irregular mesh it is displaced by a
 fixed fraction of a cell. The resulting divergence error does not shrink.
 
+<!-- replay: python3 tables.py exact -->
+
 | Exact smooth field, seed 20261122 | 8³ | 16³ | 32³ | 64³ | Last order |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Arithmetic face | 2.359 | 1.802 | 1.609 | 1.561 | 0.04 |
-| Cell fit | 1.546 | 0.803 | 0.403 | 0.202 | 1.00 |
+| Cell fit | 1.546 | 0.803 | 0.402 | 0.202 | 1.00 |
 | Affine face, no limiter | 1.015 | 0.383 | 0.174 | 0.086 | 1.02 |
 | Limited face | 6.565 | 1.420 | 0.320 | 0.099 | 1.69 |
 
@@ -43,11 +45,14 @@ over three successive grids:
   refinements with order at least 0.8.
 
 One derivative costs one order, so 0.8 follows from 1.8. Neither part is
-enough alone. The table shows joint decisions on three new seeds.
+enough alone. The table counts correct joint decisions on
+three new seeds.
+
+<!-- replay: python3 tables.py decisions -->
 
 | Known field error | Should pass | Paired rule | Raw rule |
 | --- | --- | --- | --- |
-| Rough, second order | Yes | 3 of 3 correct | 3 of 3 |
+| Rough, second order | Yes | 3 of 3 | 3 of 3 |
 | Amplitude recovering at second order | Yes | 3 of 3 | **0 of 3** |
 | Rough, order 1.5 | No | 3 of 3 | 3 of 3 |
 | Smooth, first order | No | 3 of 3 | 3 of 3 |

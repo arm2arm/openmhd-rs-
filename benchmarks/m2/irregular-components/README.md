@@ -39,6 +39,8 @@ physical constant z component reduced the magnetic error **and lost
 all four linear passes**. Each pair below gives the full trace
 witness followed by its planar part.
 
+<!-- replay: python3 ../irregular_tables.py components-linear -->
+
 | Field | RMS of z error | Peak z error | Relative L1 | Cell fit | Arithmetic face | Limited face |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | xy | 0.01445 | 0.13477 | 19.09% → 18.40% | 0.31341 → 0.37135 | 0.37864 → 0.46757 | 0.61606 → 0.61567 |
@@ -66,6 +68,8 @@ show negative interaction terms for every pair. These specific
 solutions used the vertical component to cancel horizontal
 divergence. The result cannot establish that any other solution
 would have to do so.
+
+<!-- replay: python3 ../irregular_tables.py components-all -->
 
 | Field | RMS of z error | Peak z error | Relative L1 | Cell fit | Arithmetic face | Limited face |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

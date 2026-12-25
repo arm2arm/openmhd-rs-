@@ -30,6 +30,8 @@ between grids. `sampled` is deforming motion on uniform steps. `k/128` counts
 the finished macro intervals of a run in progress. Source `a11d0bfb`,
 executable SHA-256 `fb8c264f…`.
 
+<!-- replay: python3 table.py errors -->
+
 | Wave | Sites | Motion | 8³ | 16³ | 32³ | 64³ | 8³→16³ | 16³→32³ | 32³→64³ |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | standing | regular | fixed | 39.30% | 9.93% | 1.35% | 0.17% | 1.98 | 2.88 | 2.99 |
@@ -50,6 +52,8 @@ solver residuals up to 1.2e−11. From 16³ to 32³ all twelve families converge
 faster than the required order of 1.8.
 
 The eight fixed and rigid families pass on 16³–64³:
+
+<!-- replay: python3 table.py families -->
 
 | Wave | Sites | Motion | 64³ error | Fitted order | Largest budget error |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -78,6 +82,8 @@ describes both changes. The displaced 32³ mesh now passes the whole period in
 1.958%, just inside the limit of 2%. On 23 December, 1.9% was expected from the regular
 wave.
 
+`table.py` rebuilds both tables from the [measured errors](../paired-divergence/rows/evolved.txt).
+The budget errors and the progress of unfinished cases are in [ladder.tsv](ladder.tsv).
 `summary.py DIRECTORY` tabulates the logs.
 
 ## Speed

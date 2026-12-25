@@ -17,6 +17,8 @@ units from the unchanged [native operators](../../../crates/mhd-vector-pot/src/o
 The 512 and 4,096 jittered Voronoi cells have 4,067 and 32,229 shared
 faces respectively.
 
+<!-- replay: python3 ../irregular_tables.py curl -->
+
 | Potential | Grid | Relative L1 | Cell least squares | Arithmetic face | Limited face |
 | --- | --- | ---: | ---: | ---: | ---: |
 | xy | 8³ | 49.91% → 55.76% | 0.33220 → 0.18093 | 0.38046 → 0.17404 | 0.41228 → 0.30855 |
@@ -53,6 +55,8 @@ using weights normalized by total volume. Write $P_{16}-P_8=a+bt+ct^2$.
 All four measured values of $c$ are positive. Their minima
 $a-b^2/(4c)$ are also positive.
 
+<!-- replay: python3 ../irregular_tables.py curl-damping -->
+
 | Potential | Minimum increase in cell-fit mean square | Minimum increase in arithmetic mean square |
 | --- | ---: | ---: |
 | xy | 0.092754 | 0.083203 |
@@ -75,6 +79,8 @@ generator index order. Parseval gives the original mean square. At 16³,
 sum power where **any** index frequency has magnitude greater than 4,
 beyond the 8³ Nyquist range. The table divides each contribution by
 the total 16³ minus 8³ mean square for the arithmetic diagnostic.
+
+<!-- replay: python3 ../irregular_tables.py curl-growth -->
 
 | Field | xy transition | xyz transition | xy beyond coarse range | xyz beyond coarse range |
 | --- | ---: | ---: | ---: | ---: |

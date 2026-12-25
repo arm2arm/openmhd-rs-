@@ -3929,3 +3929,19 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **15:36:00 · Claude Code (user, in this session, approximate UTC)**
 
 > can u make a disk run dust/gas simulations animation?
+
+**16:28:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what way are u trying to access to cluster?
+
+**16:32:00 · Claude Code (user, in this session, approximate UTC)**
+
+> my ssh key is disabled on [private endpoint redacted] but by password  works
+
+**16:38:00 · Claude Code (user, in this session, approximate UTC)**
+
+> so you can connect directly to [private endpoint redacted]
+
+**16:38:00 · Claude Code (user, in this session, approximate UTC)**
+
+> ok try now [private endpoint redacted] looks key working again
