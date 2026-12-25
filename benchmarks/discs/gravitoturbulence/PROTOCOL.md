@@ -46,3 +46,17 @@ Run D has no limits. It gives the height of the dust layer, for a later comparis
 judged: in published work, their formation depends on chance and on the resolution.
 
 If the disc is not turbulent at t = 50, checks 2 and 3 fail.
+
+## Amendment 1, 25 December 2026: longer runs
+
+Written after run C had ended and while A, B and D were at t = 88, 13 and 68. No later time of any run was known.
+
+**Run C fails check 2.** Its stress is 0.034 of the pressure where the balance needs 0.050, 31% too little against a limit of 10%. The
+energy closes to 3.6%, so check 1 passes. The disc had not settled. A burst of stress at t = 30 to 50 heated it, and it
+cooled again until t = 80. Its window from 50 to 100 holds only 2.5 of its cooling times β / Ω. This failure stays in the results.
+
+A run that fails check 2 is continued and judged once more:
+
+- its mean is taken over the last 10 cooling times, and it ends at t = 100 + 10 β: t = 300 for C, and t = 200 for the runs with β = 10;
+- the limit stays at 10%, and check 1 is taken from t = 20 to the new end;
+- there is no third window. If it fails again, the result is a failure.
