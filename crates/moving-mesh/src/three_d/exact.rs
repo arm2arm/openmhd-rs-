@@ -586,6 +586,10 @@ impl Point {
     }
 
     pub fn compare_axis(&self, other: &Self, axis: usize) -> Result<Ordering> {
+        // Copies of one vertex share their point.
+        if std::ptr::eq(self, other) {
+            return Ok(Ordering::Equal);
+        }
         if let Some(order) = bounds::order(self, other, axis) {
             return Ok(order);
         }

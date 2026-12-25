@@ -266,7 +266,7 @@ pub(crate) fn integrate(
             } else {
                 local_chart = true;
                 exact_weights(
-                    [0, k, k + 1].map(|i| &polygon.vertices[i].point),
+                    [0, k, k + 1].map(|i| &*polygon.vertices[i].point),
                     dominant,
                     &plane.n[dominant],
                     &plane.h,
@@ -292,7 +292,7 @@ pub(crate) fn integrate(
             local_fan,
         ) = if local_chart {
             let (moments, fan) = local_surface_moments(
-                polygon.vertices.iter().map(|v| &v.point),
+                polygon.vertices.iter().map(|v| &*v.point),
                 vertices[0],
                 &unit,
                 weights,

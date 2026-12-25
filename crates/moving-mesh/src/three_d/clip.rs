@@ -2,6 +2,10 @@ use super::exact::{D, Point, bounds, det_of, dot, plane_intersection};
 use super::{FaceKey3, GeometryError3, Image3};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, btree_map::Entry};
+use std::sync::Arc;
+
+mod support;
+use support::Support;
 
 type Result<T> = std::result::Result<T, GeometryError3>;
 pub(crate) const MAX_FACES: usize = 256;
@@ -105,16 +109,16 @@ impl Halfspace for Plane {
 
 #[derive(Clone)]
 pub(crate) struct Vertex {
-    pub point: Point,
+    /// Shared by all copies of the vertex. Exact coordinates are large and
+    /// never change after the intersection.
+    pub point: Arc<Point>,
     pub(super) defining: [usize; 3],
-    support: Vec<usize>,
+    support: Support,
 }
 
 impl Vertex {
     fn add_support(&mut self, index: usize) -> Result<()> {
-        if let Err(at) = self.support.binary_search(&index) {
-            self.support.insert(at, index);
-        }
+        self.support.insert(index);
         if self.support.len() > MAX_SUPPORT {
             return Err(GeometryError3::ResourceLimit("vertex support"));
         }
@@ -138,11 +142,13 @@ pub(super) fn intersection(
         indices.map(|i| planes[i].normal()),
         indices.map(|i| planes[i].offset()),
     )?;
-    let mut support = indices.to_vec();
-    support.sort_unstable();
+    let mut support = Support::default();
+    for index in indices {
+        support.insert(index);
+    }
     Ok(Vertex {
         defining: indices,
-        point,
+        point: Arc::new(point),
         support,
     })
 }
@@ -245,7 +251,7 @@ pub(crate) fn convex_loop(
         }
         if at < sorted.len() && vertex.point.same(&vertices[sorted[at]].point)? {
             let support = std::mem::take(&mut vertices[index].support);
-            for index in support {
+            for &index in support.iter() {
                 vertices[sorted[at]].add_support(index)?;
             }
         } else {
@@ -267,7 +273,7 @@ pub(crate) fn convex_loop(
             let index = sorted[if reverse { sorted.len() - 1 - k } else { k }];
             while let [.., a, b] = chain[..] {
                 budget.tick()?;
-                let corner = [a, b, index].map(|k| &vertices[k].point);
+                let corner = [a, b, index].map(|k| &*vertices[k].point);
                 if projected_orientation(corner, axes)? > 0 {
                     break;
                 }
@@ -521,7 +527,7 @@ pub(super) fn validate(
     planes: &[impl Halfspace],
     budget: &mut Budget,
 ) -> Result<VertexSigns> {
-    let mut points: Vec<Point> = Vec::new();
+    let mut points: Vec<Arc<Point>> = Vec::new();
     let mut face_ids = Vec::with_capacity(faces.len());
     let mut edges = std::collections::BTreeMap::<(usize, usize), (usize, i32)>::new();
     for face in faces {
@@ -656,8 +662,8 @@ mod tests {
         )
         .unwrap();
         let other_side = crossing(&b, &a, 5, &planes, &mut budget, &mut reuse).unwrap();
-        assert_eq!(with_contact.support, [0, 1, 4, 5]);
-        assert_eq!(other_side.support, [0, 1, 5]);
+        assert_eq!(with_contact.support[..], [0, 1, 4, 5]);
+        assert_eq!(other_side.support[..], [0, 1, 5]);
         assert!(with_contact.point.same(&other_side.point).unwrap());
         assert_eq!(planes[5].normal_reads.get(), 1);
         assert_eq!(budget.predicates, 4);
@@ -716,7 +722,7 @@ mod tests {
                 at += 1;
             }
             if at < sorted.len() && vertex.point.same(&sorted[at].point)? {
-                for index in vertex.support {
+                for &index in vertex.support.iter() {
                     sorted[at].add_support(index)?;
                 }
             } else {
@@ -817,13 +823,16 @@ mod tests {
                 numerator[dominant] = 1. + lift - normal_f[axes[0]] * u - normal_f[axes[1]] * v;
                 // Different homogeneous representatives of the same point.
                 let scale = nd.signum() * (1. + (lcg(&mut state) % 3) as f64);
+                let mut support = Support::default();
+                support.insert(k);
+                support.insert(100 + (lcg(&mut state) % 4) as usize);
                 vertices.push(Vertex {
-                    point: Point {
+                    point: Arc::new(Point {
                         numerator: numerator.map(|x| D::from_f64(x * scale)),
                         denominator: D::from_f64(nd * scale),
-                    },
+                    }),
                     defining: [k, k + 1, k + 2],
-                    support: vec![k, 100 + (lcg(&mut state) % 4) as usize],
+                    support,
                 });
             }
             let mut budget = Budget::default();
@@ -841,7 +850,7 @@ mod tests {
                     }
                     for (a, b) in result.iter().zip(&reference) {
                         assert_eq!(a.defining, b.defining);
-                        assert_eq!(a.support, b.support);
+                        assert_eq!(a.support[..], b.support[..]);
                         // The same representative, not only the same point.
                         for (x, y) in a.point.numerator.iter().zip(&b.point.numerator) {
                             assert_eq!(x.cmp(y).unwrap(), Ordering::Equal);
@@ -874,7 +883,7 @@ mod tests {
             assert_eq!(face.vertices.len(), other.vertices.len());
             for (a, b) in face.vertices.iter().zip(&other.vertices) {
                 assert_eq!(a.defining, b.defining);
-                assert_eq!(a.support, b.support);
+                assert_eq!(a.support[..], b.support[..]);
                 for (x, y) in a.point.numerator.iter().zip(&b.point.numerator) {
                     assert_eq!(x.cmp(y).unwrap(), Ordering::Equal);
                 }

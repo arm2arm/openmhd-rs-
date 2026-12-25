@@ -185,7 +185,9 @@ impl Build<'_, '_> {
         };
         let side = RawFace {
             owner,
-            points: (0..count).map(|_| point(input)).collect::<Wire<_>>()?,
+            points: (0..count)
+                .map(|_| point(input).map(std::sync::Arc::new))
+                .collect::<Wire<_>>()?,
             integral,
             support: Vec::new(),
             plane,

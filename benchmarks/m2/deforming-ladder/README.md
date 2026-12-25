@@ -27,7 +27,7 @@ errors are 11.72392% (certified) and 11.72389% (uniform steps).
 
 Magnetic error in units of the wave amplitude after one period, and the order
 between grids. `sampled` is deforming motion on uniform steps. `k/128` counts
-the finished macro intervals of a run in progress. Source `a11d0bfb`,
+the finished macro intervals of a run that did not end. Source `a11d0bfb`,
 executable SHA-256 `fb8c264f…`.
 
 <!-- replay: python3 table.py errors -->
@@ -36,16 +36,18 @@ executable SHA-256 `fb8c264f…`.
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | standing | regular | fixed | 39.30% | 9.93% | 1.35% | 0.17% | 1.98 | 2.88 | 2.99 |
 | standing | regular | rigid | 65.01% | 35.30% | 5.82% | 0.75% | 0.88 | 2.60 | 2.95 |
-| standing | regular | sampled | 41.34% | 11.72% | 1.61% | 68/128 | 1.82 | 2.86 | – |
+| standing | regular | sampled | 41.34% | 11.72% | 1.61% | stopped at 69/128 | 1.82 | 2.86 | – |
 | standing | displaced | fixed | 41.06% | 12.62% | 1.80% | 0.24% | 1.70 | 2.81 | 2.91 |
 | standing | displaced | rigid | 67.17% | 47.51% | 9.08% | 1.21% | 0.50 | 2.39 | 2.90 |
 | standing | displaced | sampled | 42.58% | 13.87% | 2.00% | stopped at 53/128 | 1.62 | 2.79 | – |
 | travelling | regular | fixed | 70.32% | 43.24% | 7.62% | 1.00% | 0.70 | 2.51 | 2.93 |
 | travelling | regular | rigid | 71.08% | 54.66% | 10.75% | 1.43% | 0.38 | 2.35 | 2.91 |
-| travelling | regular | sampled | 70.58% | 46.17% | 8.35% | 65/128 | 0.61 | 2.47 | – |
+| travelling | regular | sampled | 70.58% | 46.17% | 8.35% | stopped at 66/128 | 0.61 | 2.47 | – |
 | travelling | displaced | fixed | 70.61% | 51.98% | 10.11% | 1.35% | 0.44 | 2.36 | 2.91 |
 | travelling | displaced | rigid | 69.52% | 64.04% | 14.31% | 1.96% | 0.12 | 2.16 | 2.87 |
 | travelling | displaced | sampled | 70.63% | 52.13% | 10.15% | stopped at 52/128 | 0.44 | 2.36 | – |
+
+The four 64³ runs on deforming cells were cancelled in C3 because C4 alone decides these families. None had failed.
 
 Every finished period keeps positive states, volume defects up to 9.9e−13 and
 solver residuals up to 1.2e−11. From 16³ to 32³ all twelve families converge
@@ -101,6 +103,21 @@ uses 256 at this size. The solver is limited by memory bandwidth, so one case
 per processor socket is the best layout: the older build needed 349 s in total
 for eight steps of T/1024 on 48 threads over two sockets, and 354 s for eight
 steps of T/512 on 24 threads of one.
+
+**Memory allocation.** The cell cutting copies its corners many times. Since 25 December all copies of a corner share one exact point.
+The table gives the seconds for the first two of 64 intervals of the standing wave on 32³ `sampled` cells, on one node with two processes of
+23 threads. The magnetic errors agree in every printed digit. jemalloc is loaded with `LD_PRELOAD` and is not part of the program.
+
+| Sites | Program | glibc | jemalloc |
+| --- | --- | ---: | ---: |
+| regular | C4 | 101.2 | 88.4 |
+| regular | `main` before the change | 87.1 | 77.8 |
+| regular | shared corners | 83.3 | 77.1 |
+| displaced | C4 | 184.2 | 171.0 |
+| displaced | `main` before the change | 154.6 | 143.8 |
+| displaced | shared corners | 147.1 | 142.3 |
+
+Each value is one run. Two repeats of C4 with glibc gave 101.5 s and 183.0 s.
 
 **Where the time goes at 64³.** Seconds for one of the 128 macro intervals, two
 cases per node with 24 threads each:

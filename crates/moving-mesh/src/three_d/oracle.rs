@@ -6,7 +6,10 @@ use galaxy_types::CellId;
 use rayon::prelude::*;
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
-use std::sync::atomic::{AtomicU64, Ordering as AtomicOrdering};
+use std::sync::{
+    Arc,
+    atomic::{AtomicU64, Ordering as AtomicOrdering},
+};
 
 type Result<T> = std::result::Result<T, GeometryError3>;
 static NEXT_EPOCH: AtomicU64 = AtomicU64::new(1);
@@ -30,7 +33,7 @@ impl SupportCut<'_> {
 struct RawFace {
     owner: usize,
     plane: Plane,
-    points: Vec<Point>,
+    points: Vec<Arc<Point>>,
     integral: FaceIntegral,
     support: FaceVertexSupports3,
 }

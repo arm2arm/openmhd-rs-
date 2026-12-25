@@ -15,6 +15,7 @@ use galaxy_types::CellId;
 use std::{
     cmp::Ordering,
     collections::{BTreeMap, BTreeSet},
+    sync::Arc,
 };
 
 /// The image is an additional displacement of the neighbour's continuous
@@ -249,7 +250,7 @@ impl KineticCellPath3 {
 /// are numerators and the last is a positive denominator. Each component is
 /// sign * (little-endian u32-limb magnitude) * 2^binary_exponent.
 #[derive(Clone, Debug)]
-pub struct ContactVertex3(Point);
+pub struct ContactVertex3(Arc<Point>);
 
 impl ContactVertex3 {
     pub fn components(&self) -> [(i8, i32, &[u32]); 4] {
