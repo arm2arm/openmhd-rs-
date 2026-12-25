@@ -4,6 +4,8 @@ With deforming cells, one interval of the 64³ standing wave now takes 287 s ins
 Fixed cells hardly use these parts, and their times change by 1% or less. The state stays the same to the last bit.
 The [protocol](PROTOCOL.md) was registered before the runs, and **all three checks pass**.
 
+<!-- replay: python3 ../pairs.py faef297d 8cf3c102 -->
+
 | Cells | Nodes | Time, old → new | Change | Largest process, old → new |
 | --- | ---: | ---: | ---: | ---: |
 | Deforming | 2 | 596.2 → 569.3 s | −5% | 27.4 → 27.5 GB |

@@ -4,6 +4,8 @@ Processes no longer keep the polygons of all faces. For the 64³ standing wave w
 now holds 16.0 GB instead of 24.4 GB on eight nodes, a third less. On two nodes it holds 26.9 GB instead of 33.2 GB. The state stays the same to the
 last bit. The run is up to 6% faster. The [protocol](PROTOCOL.md) was registered before the runs, and **all three checks pass**.
 
+<!-- replay: python3 ../pairs.py 6bb96c48 b9ceae24 --memory-change -->
+
 | Cells | Nodes | Time, old → new | Change | Largest process, old → new | Change |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Deforming | 2 | 604.4 → 587.6 s | −3% | 33.2 → 26.9 GB | −19% |
@@ -31,6 +33,8 @@ The old program is that of revision `6bb96c48`, the new one `b9ceae24`.
 
 The second version (`faef297d`, amendment 1) puts the surface numbers that every process needs into one message instead of one copy per
 receiver. It passes the same check and **saves almost nothing** in these runs:
+
+<!-- replay: python3 ../pairs.py b9ceae24 faef297d --job B --no-change -->
 
 | Cells | Nodes | Time, first → second version | Largest process |
 | --- | ---: | ---: | ---: |

@@ -6,6 +6,8 @@ instead of 512 s, and the largest process holds 25 GB instead of 71 GB. The
 state stays the same to the last bit. The [protocol](PROTOCOL.md) was registered
 before the runs.
 
+<!-- replay: python3 ../pairs.py old new -->
+
 | Cells | Nodes | Time, old → new | Change | Largest process, old → new |
 | --- | ---: | ---: | ---: | ---: |
 | Deforming | 2 | 764.9 → 670.9 s | −12% | 70.0 → 34.7 GB |
