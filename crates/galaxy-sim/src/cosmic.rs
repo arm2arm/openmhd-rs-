@@ -315,6 +315,16 @@ impl Universe {
                 DistributedTreePm::with_work(&layout, self.background, split, a, matter, &work)
             }
         })?;
+        let spent = field.seconds();
+        for (kernel, seconds) in [
+            ("tree order", spent.decompose),
+            ("tree build", spent.build),
+            ("tree walk", spent.walk),
+            ("tree wait", spent.wait),
+            ("gravity mesh", spent.mesh),
+        ] {
+            peers.record(kernel, seconds);
+        }
         let forces = field.forces()?;
         let mut out = vec![Vec::new(); size];
         for ((particle, force), works) in field.particles().zip(&forces).zip(field.works()) {

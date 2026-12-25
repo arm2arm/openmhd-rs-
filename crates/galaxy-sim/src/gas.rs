@@ -8,7 +8,7 @@ use crate::{
     vector::{Vec3, add, dot, norm, scale, shift, sub},
     voronoi::{Domain, Face, Mesh, MeshError, Shape, WALL},
 };
-use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, share};
+use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, share, timed};
 use rayon::prelude::*;
 use std::{num::NonZeroUsize, ops::Range, sync::Arc};
 
@@ -1339,7 +1339,8 @@ impl Graph {
 }
 
 fn joined_pieces(peers: &dyn Peers, own: &[[f64; 2]]) -> Vec<[f64; 2]> {
-    let all = share(peers, own.as_flattened().to_vec());
+    let own = own.as_flattened().to_vec();
+    let all = timed(Some(peers), "volume sums", || share(peers, own));
     let all = all.unwrap_or_else(|error| panic!("lost contact: {error}"));
     let rows = all.iter().flat_map(|words| words.as_chunks::<2>().0);
     rows.copied().collect()

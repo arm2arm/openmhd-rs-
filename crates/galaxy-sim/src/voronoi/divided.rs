@@ -10,7 +10,7 @@ use crate::{
     search::{Parts, Search},
     vector::{Vec3, sub},
 };
-use mhd_parallel::peers::{Peers, exchange_sized, share};
+use mhd_parallel::peers::{Peers, exchange_sized, share, timed};
 use rayon::prelude::*;
 use std::{collections::BinaryHeap, ops::Range};
 
@@ -201,34 +201,36 @@ pub(crate) fn build(
         let all = lower.iter().copied().chain(own);
         let (names, points): (Vec<u32>, Vec<Vec3>) = all.chain(higher.iter().copied()).unzip();
         let search = Search::new(&points);
-        let built: Vec<_> = open
-            .par_iter()
-            .zip(&regions)
-            .with_max_len(1)
-            .map_init(
-                || (Polyhedron::default(), BinaryHeap::new()),
-                |(body, queue), (&block, region)| {
-                    let mut out = Block::default();
-                    for site in cells(block) {
-                        let place = before + site;
-                        build_cell(place, &points, domain, &search, body, queue, &mut out)?;
-                    }
-                    let range = cells(block);
-                    let needed = |(i, shape): (usize, &Shape)| {
-                        let [low, high] = around(sites[i], 2.0 * shape.reach * (1.0 + 1e-9));
-                        (0..3).all(|k| region[0][k] <= low[k] && high[k] <= region[1][k])
-                    };
-                    let complete = range.zip(&out.shapes).all(needed);
-                    for face in &mut out.faces {
-                        face.left = names[face.left as usize];
-                        if face.right != WALL {
-                            face.right = names[face.right as usize];
+        let work = || -> Vec<_> {
+            open.par_iter()
+                .zip(&regions)
+                .with_max_len(1)
+                .map_init(
+                    || (Polyhedron::default(), BinaryHeap::new()),
+                    |(body, queue), (&block, region)| {
+                        let mut out = Block::default();
+                        for site in cells(block) {
+                            let place = before + site;
+                            build_cell(place, &points, domain, &search, body, queue, &mut out)?;
                         }
-                    }
-                    Ok((complete, out))
-                },
-            )
-            .collect();
+                        let range = cells(block);
+                        let needed = |(i, shape): (usize, &Shape)| {
+                            let [low, high] = around(sites[i], 2.0 * shape.reach * (1.0 + 1e-9));
+                            (0..3).all(|k| region[0][k] <= low[k] && high[k] <= region[1][k])
+                        };
+                        let complete = range.zip(&out.shapes).all(needed);
+                        for face in &mut out.faces {
+                            face.left = names[face.left as usize];
+                            if face.right != WALL {
+                                face.right = names[face.right as usize];
+                            }
+                        }
+                        Ok((complete, out))
+                    },
+                )
+                .collect()
+        };
+        let built = timed(Some(peers), "mesh cells", work);
         let (mut error, mut missing) = (None, 0.0);
         for (&block, built) in open.iter().zip(built) {
             match built {
