@@ -3857,3 +3857,7 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **09:01:00 · Claude Code (user, in this session, approximate UTC)**
 
 > yes, split the galaxy code across nodes
+
+**10:41:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show over all milestones,  when we can use code for O.Gressels tasks?
