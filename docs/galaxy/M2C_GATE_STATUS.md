@@ -215,6 +215,9 @@ their thresholds.
    - The strict shared-face divergence requirement.
    - Coupled flux validation on further topology paths.
    - State-dependent motion and bounded U1–U4.
+
+   On 25 December 2026 the owner closed the gauge and the shared-face curl items with their failed
+   limits on record. [What this limits](../ROADMAP.md).
 7. **Strict F01: closed on 23 December 2026 (owner decision).** The four
    Cartesian strict divergence verdicts stay failed. Their $32^3$ strict jobs
    were never run. [Closure record](../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-closure.json)
