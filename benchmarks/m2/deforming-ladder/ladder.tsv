@@ -3,13 +3,13 @@
 wave	sites	motion	state
 standing	regular	fixed	1.7e-12
 standing	regular	rigid	2.6e-12
-standing	regular	sampled	68/128
+standing	regular	sampled	stopped at 69/128
 standing	displaced	fixed	4.7e-14
 standing	displaced	rigid	3.7e-14
 standing	displaced	sampled	stopped at 53/128
 travelling	regular	fixed	5.3e-12
 travelling	regular	rigid	1.6e-12
-travelling	regular	sampled	65/128
+travelling	regular	sampled	stopped at 66/128
 travelling	displaced	fixed	7.3e-14
 travelling	displaced	rigid	4.5e-14
 travelling	displaced	sampled	stopped at 52/128
