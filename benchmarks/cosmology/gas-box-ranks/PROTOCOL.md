@@ -45,3 +45,26 @@ speed. One more run on 4 nodes has 8 processes with 6 threads on each node.
 
 There is no limit on the speed. The times are reported as they are, also where
 more processes do not help.
+
+## Amendment of 26 December 2026: a sorted state
+
+First runs with 48 and 96 processes showed that the cells of the restart file lie in
+the order that they had at the start, z = 63. A process then owns a loose cloud of
+cells and needs many copies. The program now sorts all matter along a Hilbert curve
+every 64 steps. Sorting changes the order of sums, and so the last digits. The five
+steps of this test pass no multiple of 64, so limits 1 and 2 stay as they are.
+
+To measure the program as it runs between sorts, all runs are also made from a sorted
+copy of the state (`sorted.bin`, by `sort_state.py`). The first run from it, with 48
+processes of revision `4c739a72`, gave the digest
+
+`2302c2569319a54894582d19dcf934574bf3ab74e1652ab13f9055a5669aafe2`.
+
+3. Every later run from the sorted state, with any number of processes and threads
+   and with every later revision that is meant to keep the arithmetic, has this
+   digest. A revision that changes the arithmetic on purpose is named in the results
+   and has its own digest, equal for all numbers of processes.
+
+The scaling from 1 to 96 processes is measured from this state, with 1, 12, 24, 48
+and 96 processes. Below 48 processes the node is not full, so its cores run faster.
+Speeds are therefore also given relative to a full node.
