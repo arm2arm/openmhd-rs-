@@ -679,7 +679,7 @@ impl Mesh {
         let search = Search::new(sites);
         let blocks = sites.len().div_ceil(BLOCK);
         let build = |range: Range<usize>| -> Result<Vec<Block>, MeshError> {
-            range
+            let built: Vec<Result<Block, MeshError>> = range
                 .into_par_iter()
                 .with_max_len(1)
                 .map_init(
@@ -693,7 +693,9 @@ impl Mesh {
                         Ok(out)
                     },
                 )
-                .collect()
+                .collect();
+            // The first error does not depend on the threads.
+            built.into_iter().collect()
         };
         let shared = current()
             .filter(|peers| peers.size() > 1)
