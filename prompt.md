@@ -3813,3 +3813,15 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **08:05:00 · Claude Code (user, in this session, approximate UTC)**
 
 > add both timeline plots to my blog and paper
+
+**08:19:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the black holes bubble test
+
+**08:37:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the 128³ gas box with plots
+
+**08:41:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add these gas box plots to my blog and gallery
