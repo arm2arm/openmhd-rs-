@@ -3729,3 +3729,39 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **00:58:00 · Claude Code (user, in this session, approximate UTC)**
 
 > show progress of the black holes bubble test
+
+**01:05:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the 128³ gas box with plots
+
+**01:10:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add these gas box plots to my blog and gallery
+
+**01:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of the black holes bubble test
+
+**01:15:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show progress of milestones
+
+**01:18:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show disk galaxy simulation side by side  with and without  black hole, once the implementation is ready, make nice animation on var formation to see blackhole influence,  also animation must be in derotated /bar franework ( bar horisontally. onevpanel onmorbotal analysis  to see how many typesbof orbits in every orbit classes.
+
+**01:22:00 · Claude Code (user, in this session, approximate UTC)**
+
+> is  any bh test done? make a animation
+
+**01:34:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show disk edge on also on the plots
+
+**01:37:00 · Claude Code (user, in this session, approximate UTC)**
+
+> add this black hole movie to my blog and gallery
+
+**01:39:00 · Claude Code (user, in this session, approximate UTC)**
+
+> keep going,  until goal not achieved

@@ -1,12 +1,17 @@
 //! One disk galaxy alone, or two that merge, with star formation and feedback.
 //!
-//! `galaxy {alone|merger} LEVEL END_GYR HOURS FOLDER [HOLE]`
+//! `galaxy {alone|merger|barred} LEVEL END_GYR HOURS FOLDER [HOLE [START]]`
 //!
 //! `LEVEL` 1 has 20,000 gas cells per galaxy. Each level has four times more of
 //! everything. The run goes on from `FOLDER/restart.bin` if that exists, and
 //! stops after `HOURS`. `FOLDER/history.tsv` gets a row every 5 million years,
 //! and `FOLDER/snap-NNNN.bin` holds the state every 10 million years as 4-byte
 //! numbers for pictures.
+//!
+//! `START` numbers the random positions and speeds, 1 if it is missing.
+//!
+//! `barred` is one galaxy with a heavy disk, which forms a bar. It also gets
+//! `FOLDER/speed-NNNN.bin`, the velocities of all bodies in the order of the picture.
 //!
 //! With `HOLE`, each galaxy starts with a black hole of that many solar masses at
 //! its centre, and `FOLDER/holes.tsv` gets a row for every hole and step.
@@ -29,8 +34,13 @@ const WIDTH: f64 = 500.0;
 const ROW: f64 = 0.005 / GIGAYEARS;
 const SEED: [u8; 32] = *b"openmhd-rs galaxy 24 December 26";
 
-fn start(merger: bool, level: u32, hole: f64) -> Result<System, Box<dyn Error>> {
-    let galaxy = Galaxy::default();
+fn start(
+    galaxy: Galaxy,
+    merger: bool,
+    level: u32,
+    hole: f64,
+    first: u64,
+) -> Result<System, Box<dyn Error>> {
     let more = 4_usize.pow(level - 1);
     let counts = Counts {
         halo: 150_000 * more,
@@ -58,11 +68,11 @@ fn start(merger: bool, level: u32, hole: f64) -> Result<System, Box<dyn Error>> 
         let mass = 100.0 * (200.0_f64 / 230.0).powi(2) + 5.0;
         let [a, b] = parabola([mass; 2], 120.0, 8.0);
         vec![
-            sample(1).placed(0.0, 0.0, a.0, a.1),
-            sample(2).placed(PI / 3.0, PI / 6.0, b.0, b.1),
+            sample(first).placed(0.0, 0.0, a.0, a.1),
+            sample(first + 1).placed(PI / 3.0, PI / 6.0, b.0, b.1),
         ]
     } else {
-        vec![sample(1)]
+        vec![sample(first)]
     };
     // Hot gas of a million kelvin and 3e-7 hydrogen nuclei per cm^3.
     let (mut gas, bodies) = assemble(galaxies, WIDTH, 1e-9, 2.1e4)?;
@@ -160,20 +170,33 @@ fn picture(system: &System, path: &Path) -> std::io::Result<()> {
     out.flush()
 }
 
+/// Velocities of all bodies in km/s, after their number.
+fn speeds(system: &System, path: &Path) -> std::io::Result<()> {
+    let mut out = BufWriter::new(File::create(path)?);
+    out.write_all(&(system.bodies.len() as u64).to_le_bytes())?;
+    for value in system.bodies.iter().flat_map(|body| body.velocity) {
+        out.write_all(&(value as f32).to_le_bytes())?;
+    }
+    out.flush()
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let ([kind, level, end, hours, folder], rest) = args
         .split_first_chunk()
-        .ok_or("usage: galaxy {alone|merger} LEVEL END_GYR HOURS FOLDER [HOLE]")?;
-    let hole: f64 = match rest {
-        [] => 0.0,
-        [mass] => mass.parse()?,
+        .ok_or("usage: galaxy {alone|merger|barred} LEVEL END_GYR HOURS FOLDER [HOLE [START]]")?;
+    let (hole, first): (f64, u64) = match rest {
+        [] => (0.0, 1),
+        [mass] => (mass.parse()?, 1),
+        [mass, first] => (mass.parse()?, first.parse()?),
         _ => return Err("too many arguments".into()),
     };
-    let merger = match kind.as_str() {
-        "alone" => false,
-        "merger" => true,
-        _ => return Err("the kind is alone or merger".into()),
+    let barred = kind == "barred";
+    let (galaxy, merger) = match kind.as_str() {
+        "alone" => (Galaxy::default(), false),
+        "merger" => (Galaxy::default(), true),
+        "barred" => (Galaxy::barred(), false),
+        _ => return Err("the kind is alone, merger or barred".into()),
     };
     let level: u32 = level.parse()?;
     if !(1..=4).contains(&level) {
@@ -185,10 +208,10 @@ fn main() -> Result<(), Box<dyn Error>> {
     std::fs::create_dir_all(folder)?;
     let (saved, history) = (folder.join("restart.bin"), folder.join("history.tsv"));
     let mut system = if saved.exists() {
-        let cell_mass = Galaxy::default().gas_mass / (20_000 * 4_usize.pow(level - 1)) as f64;
+        let cell_mass = galaxy.gas_mass / (20_000 * 4_usize.pow(level - 1)) as f64;
         System::from_bytes(&std::fs::read(&saved)?, Some(Stars::new(SEED, cell_mass)?))?
     } else {
-        start(merger, level, hole)?
+        start(galaxy, merger, level, hole, first)?
     };
     let fresh = !history.exists();
     let mut rows = OpenOptions::new()
@@ -290,6 +313,9 @@ fn main() -> Result<(), Box<dyn Error>> {
             before = l;
             if row % 2 == 0 {
                 picture(&system, &folder.join(format!("snap-{:04}.bin", row / 2)))?;
+                if barred {
+                    speeds(&system, &folder.join(format!("speed-{:04}.bin", row / 2)))?;
+                }
             }
         }
         fresh = false;
