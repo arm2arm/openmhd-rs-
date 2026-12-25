@@ -166,7 +166,7 @@ fn a_rotating_vortex_converges() {
             .collect();
         let domain = Domain {
             width: [1.0, 1.0, 4.0 * size],
-            periodic: true,
+            ..Domain::cube(1.0, true)
         };
         let mut gas = Gas::new(domain, GAMMA, Motion::Flow, sites, vortex).unwrap();
         evolve(&mut gas, 0.5, 0.3);
@@ -240,7 +240,7 @@ fn tube(n: usize, boost: f64) -> f64 {
     let thin = across as f64 * size;
     let domain = Domain {
         width: [1.0, thin, thin],
-        periodic: true,
+        ..Domain::cube(1.0, true)
     };
     let side = |x: f64| (x - 0.5).abs() - 0.25;
     let start = |x: Vec3| {

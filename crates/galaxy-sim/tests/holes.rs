@@ -394,7 +394,7 @@ fn front(system: &System, bins: usize) -> f64 {
 fn a_hole_far_from_the_gas_of_a_closed_box_is_harmless() {
     let state = gas(1.0, [0.0; 3], 10.0);
     let mut system = system(6, 6.0, state, vec![hole(0, 1.0, [3.0; 3], [0.0; 3])]);
-    system.gas.domain.periodic = false;
+    system.gas.domain.periodic = [false; 3];
     system.bodies[0].position = shift([3.0; 3], 100.0, scale(1.0, [1.0, 0.0, 0.0]));
     let first = system.totals();
     system.feed(1e-6);

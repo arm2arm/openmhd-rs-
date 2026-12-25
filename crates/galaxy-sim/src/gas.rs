@@ -56,6 +56,16 @@ impl Conserved {
     }
 }
 
+/// Mass, momentum and energy, or their fluxes, for an observer to whom all moves
+/// faster along y by `boost`.
+fn boosted(mut row: Row, boost: f64) -> Row {
+    if boost != 0.0 {
+        row[4] += boost * (row[2] + 0.5 * boost * row[0]);
+        row[2] += boost * row[0];
+    }
+    row
+}
+
 /// State of the gas at a point.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Primitive {
@@ -83,6 +93,12 @@ impl Primitive {
             pressure: row[4],
             tracers: std::array::from_fn(|k| row[5 + k]),
         }
+    }
+
+    /// The state for an observer to whom all moves faster along y by `boost`.
+    fn boosted(mut self, boost: f64) -> Self {
+        self.velocity[1] += boost;
+        self
     }
 
     fn usable(&self) -> bool {
@@ -174,7 +190,8 @@ impl Gas {
             .into_par_iter()
             .map(|cell| {
                 let shape = &mesh.shapes[cell];
-                let q = state(domain.wrap(add(sites[cell], shape.center)));
+                let (place, steps) = domain.wrap_counted(add(sites[cell], shape.center));
+                let q = state(place).boosted(domain.boost(steps));
                 conserved(&q, shape.volume, gamma)
             })
             .collect();
@@ -405,8 +422,9 @@ impl Gas {
             let part = (2.0 - 4.0 * square.sqrt() / size).clamp(0.0, 1.0);
             if part > 0.0 {
                 let other = if left == cell { right } else { left };
-                let apart = sub(wanted[other], wanted[cell]);
+                let mut apart = sub(wanted[other], wanted[cell]);
                 let toward = if left == cell { 1.0 } else { -1.0 };
+                apart[1] += toward * face.boost;
                 let along = (toward * dot(apart, face.offset) / square).max(0.0);
                 let unwanted = shift(apart, -toward * along, face.offset);
                 velocity = shift(velocity, 0.5 * part, unwanted);
@@ -436,7 +454,8 @@ impl Gas {
                 } else {
                     scale(-1.0, face.offset)
                 };
-                row = states[other].row();
+                let boost = if left { face.boost } else { -face.boost };
+                row = states[other].boosted(boost).row();
                 offset = sub(add(place, self.mesh.shapes[other].center), center);
             }
             let weight = face.area / dot(offset, offset);
@@ -488,7 +507,8 @@ impl Gas {
                 } else {
                     (face.left as usize, from_right, face.from_left)
                 };
-                let row = states[other].row();
+                let boost = if left { face.boost } else { -face.boost };
+                let row = states[other].boosted(boost).row();
                 let place = sub(far, self.mesh.shapes[other].center);
                 let beyond = std::array::from_fn(|k| row[k] + dot(all[other][k], place));
                 (sub(near, center), row, beyond)
@@ -540,17 +560,36 @@ impl Gas {
         } = prepared;
         let mut velocities = velocities.clone();
         let mut sites = self.sites.clone();
-        for (site, velocity) in sites.iter_mut().zip(&mut velocities) {
-            let moved = self.domain.wrap(shift(*site, dt, *velocity));
+        let domain = self.domain.later(dt);
+        // Cells that leave through a side in x come back as their own image there.
+        let mut turns = Vec::new();
+        for (cell, (site, velocity)) in sites.iter_mut().zip(&mut velocities).enumerate() {
+            let (moved, steps) = domain.wrap_counted(shift(*site, dt, *velocity));
             // A site stops at a wall. The gas may still flow along it.
-            if self.domain.contains(moved) {
+            if domain.contains(moved) {
                 *site = moved;
+                if steps != 0.0 {
+                    turns.push((cell, -domain.boost(steps)));
+                }
             } else {
-                *velocity = [0.0; 3];
+                for k in (0..3).filter(|&k| !domain.periodic[k]) {
+                    velocity[k] = 0.0;
+                }
+                let (moved, steps) = domain.wrap_counted(shift(*site, dt, *velocity));
+                *site = moved;
+                if steps != 0.0 {
+                    turns.push((cell, -domain.boost(steps)));
+                }
             }
         }
+        let mut turned = vec![0.0; if turns.is_empty() { 0 } else { self.len() }];
+        let mut velocities_after = velocities.clone();
+        for &(cell, boost) in &turns {
+            turned[cell] = boost;
+            velocities_after[cell][1] += boost;
+        }
         let mesh = if self.motion == Motion::Flow {
-            Some(noted("gas mesh", || Mesh::new(&sites, self.domain))?)
+            Some(noted("gas mesh", || Mesh::new(&sites, domain))?)
         } else {
             None
         };
@@ -565,11 +604,12 @@ impl Gas {
                 .into_par_iter()
                 .map(|cell| {
                     let next = self.predict(&states[cell], &slopes_now[cell], velocities[cell], dt);
-                    if next.usable() { next } else { states[cell] }
+                    let next = if next.usable() { next } else { states[cell] };
+                    turned.get(cell).map_or(next, |boost| next.boosted(*boost))
                 })
                 .collect();
             let first = self.fluxes(&self.mesh, states, slopes_now, &prepared.velocities);
-            let second = self.fluxes(new_mesh, &predicted, slopes_now, &velocities);
+            let second = self.fluxes(new_mesh, &predicted, slopes_now, &velocities_after);
             let slips: &mut Vec<f64> = slips.get_or_insert_with(|| {
                 if mesh.is_some() {
                     noted("gas slips", || self.slips(new_mesh, [&first, &second], dt))
@@ -583,9 +623,18 @@ impl Gas {
                     for &index in mesh.faces_of(cell) {
                         let left = mesh.faces[index as usize].left as usize == cell;
                         let factor = if left { -0.5 * dt } else { 0.5 * dt };
-                        for (value, flux) in row.iter_mut().zip(&fluxes[index as usize].0) {
+                        let mut flux = fluxes[index as usize].0;
+                        if !left {
+                            flux = boosted(flux, -mesh.faces[index as usize].boost);
+                        }
+                        for (value, flux) in row.iter_mut().zip(flux) {
                             *value += factor * flux;
                         }
+                    }
+                    if std::ptr::eq(fluxes, &first)
+                        && let Some(boost) = turned.get(cell)
+                    {
+                        row = boosted(row, *boost);
                     }
                 }
                 if !slips.is_empty() {
@@ -602,7 +651,13 @@ impl Gas {
                         } else {
                             -slip
                         };
-                        let old = to_row(&conserved(&predicted[giver], gain, self.gamma));
+                        let boost = match (giver == cell, face.left as usize == cell) {
+                            (true, _) => 0.0,
+                            (_, true) => face.boost,
+                            (_, false) => -face.boost,
+                        };
+                        let given = predicted[giver].boosted(boost);
+                        let old = to_row(&conserved(&given, gain, self.gamma));
                         for (value, change) in row.iter_mut().zip(old) {
                             *value += change;
                         }
@@ -660,12 +715,14 @@ impl Gas {
         if let Some(cell) = bad {
             return Err(GasError::Empty(cell));
         }
-        let lags = self.lags(new_mesh, &velocities, &cells, [&first, &second], &slips, dt);
+        let speeds = [&velocities[..], &velocities_after];
+        let lags = self.lags(new_mesh, speeds, &cells, [&first, &second], &slips, dt);
         self.added += added;
         self.cells = cells;
         if let Some(mesh) = mesh {
             self.sites = sites;
             self.mesh = mesh;
+            self.domain = domain;
         }
         Ok(lags)
     }
@@ -675,21 +732,23 @@ impl Gas {
     fn lags(
         &self,
         mesh: &Mesh,
-        velocities: &[Vec3],
+        velocities: [&[Vec3]; 2],
         cells: &[Conserved],
         fluxes: [&[(Row, f64)]; 2],
         slips: &[f64],
         dt: f64,
     ) -> Vec<Vec3> {
-        let moved = |cell: usize| {
+        // Seen as at the start of the step or, after leaving through a side, at its end.
+        let moved = |cell: usize, which: usize| {
             let turn = sub(mesh.shapes[cell].center, self.mesh.shapes[cell].center);
-            shift(turn, dt, velocities[cell])
+            shift(turn, dt, velocities[which][cell])
         };
         map_rows(self.len(), GRAIN, |cell| {
             let (old, new) = (&self.cells[cell], &cells[cell]);
-            let own = moved(cell);
+            let own = moved(cell, 0);
             let mut lag = scale(0.5 * (old.mass + new.mass), own);
             lag = shift(lag, -0.5 * dt, add(old.momentum, new.momentum));
+            lag[1] += 0.5 * dt * new.mass * (velocities[1][cell][1] - velocities[0][cell][1]);
             for (which, mesh) in [&self.mesh, mesh].into_iter().enumerate() {
                 for &index in mesh.faces_of(cell) {
                     let index = index as usize;
@@ -707,11 +766,9 @@ impl Gas {
                     }
                     let centers = sub(mesh.shapes[right].center, mesh.shapes[left].center);
                     let sign = if which == 0 { 0.5 } else { -0.5 };
-                    let apart = shift(
-                        add(face.offset, centers),
-                        sign,
-                        sub(moved(right), moved(left)),
-                    );
+                    let mut parted = sub(moved(right, which), moved(left, which));
+                    parted[1] += dt * face.boost;
+                    let apart = shift(add(face.offset, centers), sign, parted);
                     lag = shift(lag, 0.5 * mass, apart);
                 }
             }
@@ -782,7 +839,9 @@ impl Gas {
                 } else {
                     let right = face.right as usize;
                     let outer = reconstruct(right, sub(face.from_left, face.offset));
-                    let (a, b) = (velocities[left], velocities[right]);
+                    let outer = outer.boosted(face.boost);
+                    let (a, mut b) = (velocities[left], velocities[right]);
+                    b[1] += face.boost;
                     let from_middle = shift(face.from_left, -0.5, face.offset);
                     let turn = dot(sub(a, b), from_middle) / dot(face.offset, face.offset);
                     let frame = shift(scale(0.5, add(a, b)), turn, face.offset);
@@ -806,8 +865,14 @@ impl Gas {
             let mut volume = mesh.shapes[cell].volume - self.mesh.shapes[cell].volume;
             for (mesh, fluxes) in [&self.mesh, mesh].into_iter().zip(fluxes) {
                 for &index in mesh.faces_of(cell) {
-                    let left = mesh.faces[index as usize].left as usize == cell;
-                    let sweep = 0.5 * dt * fluxes[index as usize].1;
+                    let face = &mesh.faces[index as usize];
+                    let left = face.left as usize == cell;
+                    let mut sweep = fluxes[index as usize].1;
+                    if !left {
+                        // The motion of the face as this cell sees it.
+                        sweep -= face.boost * face.normal[1] * face.area;
+                    }
+                    let sweep = 0.5 * dt * sweep;
                     volume -= if left { sweep } else { -sweep };
                 }
             }

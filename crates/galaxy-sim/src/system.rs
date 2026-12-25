@@ -140,6 +140,8 @@ impl Stars {
 pub enum SystemError {
     Gas(GasError),
     Gravity(String),
+    /// The box has walls and joined sides, or [`crate::voronoi::Shear`].
+    Box,
 }
 
 impl std::fmt::Display for SystemError {
@@ -147,6 +149,7 @@ impl std::fmt::Display for SystemError {
         match self {
             Self::Gas(error) => error.fmt(formatter),
             Self::Gravity(error) => write!(formatter, "gravity: {error}"),
+            Self::Box => write!(formatter, "all sides must be of one kind"),
         }
     }
 }
@@ -256,6 +259,12 @@ impl System {
         bodies: Vec<Body>,
         next_name: u64,
     ) -> Result<Self, SystemError> {
+        if gas.domain
+            != crate::voronoi::Domain::cube(0.0, gas.domain.periodic[0])
+                .with_width(gas.domain.width)
+        {
+            return Err(SystemError::Box);
+        }
         let mut system = Self {
             settings,
             stars,
