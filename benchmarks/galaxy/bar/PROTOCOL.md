@@ -105,4 +105,4 @@ speed fell to zero. Now the bar reaches from the centre as far as the direction 
 Strength, radius and angle are taken inside that region. The limits (A₂ ≥ 0.2 for 0.2 Gyr) and the rule for an influence are unchanged.
 
 The time of the bar in the pilot moves from 0.13 to 0.31 Gyr. The other two starts give 0.19 and 0.31 Gyr. All three bars form earlier than the 1.0 Gyr
-predicted, and the first two of these times differ by more than half, which is the scatter that a hole has to exceed.
+predicted. They differ by up to 0.12 Gyr between galaxies that are equal except for their random start.
