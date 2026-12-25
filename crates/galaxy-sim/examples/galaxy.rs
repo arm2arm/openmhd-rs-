@@ -21,6 +21,7 @@ use galaxy_sim::{
     system::{Body, GIGAYEARS, Kind, Settings, Stars, System},
     vector::{norm, scale, shift, sub},
 };
+use mhd_parallel::peers;
 use std::{
     error::Error,
     f64::consts::PI,
@@ -182,6 +183,23 @@ fn speeds(system: &System, path: &Path) -> std::io::Result<()> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    run(&args)
+}
+
+/// Opens a table, or nothing in a process that does not write. The flag says
+/// whether the table is new.
+fn table(path: &Path, writes: bool) -> std::io::Result<(Box<dyn Write>, bool)> {
+    if !writes {
+        return Ok((Box::new(std::io::sink()), false));
+    }
+    let fresh = !path.exists();
+    let file = OpenOptions::new().create(true).append(true).open(path)?;
+    Ok((Box::new(file), fresh))
+}
+
+/// All processes that share the run hold the same state. The first one writes.
+pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
+    let writes = peers::current().is_none_or(|peers| peers.rank() == 0);
     let ([kind, level, end, hours, folder], rest) = args
         .split_first_chunk()
         .ok_or("usage: galaxy {alone|merger|barred} LEVEL END_GYR HOURS FOLDER [HOLE [START]]")?;
@@ -205,7 +223,9 @@ fn main() -> Result<(), Box<dyn Error>> {
     let (end, hours): (f64, f64) = (end.parse()?, hours.parse()?);
     let clock = Instant::now();
     let folder = Path::new(folder);
-    std::fs::create_dir_all(folder)?;
+    if writes {
+        std::fs::create_dir_all(folder)?;
+    }
     let (saved, history) = (folder.join("restart.bin"), folder.join("history.tsv"));
     let mut system = if saved.exists() {
         let cell_mass = galaxy.gas_mass / (20_000 * 4_usize.pow(level - 1)) as f64;
@@ -213,11 +233,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     } else {
         start(galaxy, merger, level, hole, first)?
     };
-    let fresh = !history.exists();
-    let mut rows = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(&history)?;
+    let (mut rows, fresh) = table(&history, writes)?;
     if fresh {
         writeln!(
             rows,
@@ -227,9 +243,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         )?;
     }
     let mut meals = if hole > 0.0 {
-        let path = folder.join("holes.tsv");
-        let fresh = !path.exists();
-        let file = OpenOptions::new().create(true).append(true).open(path)?;
+        let (file, fresh) = table(&folder.join("holes.tsv"), writes)?;
         let mut file = BufWriter::new(file);
         if fresh {
             // Masses in solar masses, rates per year, kpc and km/s.
@@ -311,7 +325,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 l.united,
             )?;
             before = l;
-            if row % 2 == 0 {
+            if row % 2 == 0 && writes {
                 picture(&system, &folder.join(format!("snap-{:04}.bin", row / 2)))?;
                 if barred {
                     speeds(&system, &folder.join(format!("speed-{:04}.bin", row / 2)))?;
@@ -319,12 +333,15 @@ fn main() -> Result<(), Box<dyn Error>> {
             }
         }
         fresh = false;
-        let stop = clock.elapsed().as_secs_f64() > 3600.0 * hours;
+        // The clocks of the processes differ.
+        let stop = !peers::agree(clock.elapsed().as_secs_f64() <= 3600.0 * hours);
         if row % 10 == 0 || stop || row == last {
             if let Some(file) = &mut meals {
                 file.flush()?;
             }
-            system.save(&saved)?;
+            if writes {
+                system.save(&saved)?;
+            }
         }
         if stop {
             println!("STOPPED {:.4} Gyr", system.time * GIGAYEARS);

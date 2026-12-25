@@ -349,6 +349,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
 
 [[package]]
+name = "galaxy-ism"
+version = "0.1.0"
+dependencies = [
+ "galaxy-types",
+ "libm",
+ "sha2",
+]
+
+[[package]]
+name = "galaxy-sim"
+version = "0.1.0"
+dependencies = [
+ "cosmology",
+ "galaxy-ism",
+ "galaxy-types",
+ "mhd-parallel",
+ "rayon",
+ "sha2",
+]
+
+[[package]]
 name = "galaxy-types"
 version = "0.1.0"
 
@@ -785,6 +806,7 @@ name = "openmhd-mpi"
 version = "0.1.0"
 dependencies = [
  "cosmology",
+ "galaxy-sim",
  "galaxy-types",
  "gravity",
  "mhd-core",

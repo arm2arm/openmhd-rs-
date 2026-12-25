@@ -11,7 +11,7 @@ use crate::{
     holes::{Holes, Meal},
     vector::{Vec3, add, dot, norm, scale, shift, sub},
 };
-use cosmology::{ComovingParticle, isolated_share_with_lanes};
+use cosmology::isolated_pull;
 use galaxy_ism::{
     IsmError,
     closure::{Closure, Parameters, ThresholdGas, neutral_energy},
@@ -20,7 +20,8 @@ use galaxy_ism::{
     source::{Cell, Interstellar},
     stars::RandomStars,
 };
-use galaxy_types::{CellId, EntityId, ParticleId};
+use galaxy_types::{CellId, EntityId};
+use mhd_parallel::peers::{map_rows, noted};
 use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
@@ -36,6 +37,9 @@ pub const ENERGY: f64 = MASS * 1.0e6;
 pub const GRAVITY: f64 = 1.327_124_4e30 / (LENGTH * 1.0e6);
 /// Billions of years per unit of time.
 pub const GIGAYEARS: f64 = TIME / galaxy_ism::constants::GIGAYEAR;
+
+/// Fewest cells that a thread takes at once.
+const GRAIN: NonZeroUsize = NonZeroUsize::new(16).unwrap();
 
 /// Kinds of particles.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -275,29 +279,14 @@ impl System {
 
     /// Finds the gravity of all matter.
     fn attract(&mut self) -> Result<(), SystemError> {
-        let cells = (0..self.gas.len()).map(|i| (self.gas.cells[i].mass, self.gas.center(i)));
-        let bodies = self.bodies.iter().map(|body| (body.mass, body.position));
-        let particles = cells
-            .chain(bodies)
-            .enumerate()
-            .map(|(i, (mass, position))| {
-                let id = ParticleId::new(EntityId::new(0, i as u64));
-                ComovingParticle::from_canonical_momentum(id, mass, position, [0.0; 3])
-            })
-            .collect::<Result<Vec<_>, _>>();
+        let row = |x: Vec3, mass| [x[0], x[1], x[2], mass];
+        let cells = (0..self.gas.len()).into_par_iter();
+        let cells = cells.map(|i| row(self.gas.center(i), self.gas.cells[i].mass));
+        let bodies = self.bodies.par_iter().map(|b| row(b.position, b.mass));
+        let matter: Vec<_> = cells.chain(bodies).collect();
         let s = &self.settings;
-        let found = particles
-            .and_then(|particles| {
-                isolated_share_with_lanes(
-                    &particles,
-                    s.gravity,
-                    s.softening,
-                    s.opening,
-                    0,
-                    NonZeroUsize::MIN,
-                    NonZeroUsize::new(s.lanes).unwrap_or(NonZeroUsize::MIN),
-                )
-            })
+        let sums = NonZeroUsize::new(s.lanes).unwrap_or(NonZeroUsize::MIN);
+        let found = isolated_pull(&matter, s.gravity, s.softening, s.opening, sums)
             .map_err(|error| SystemError::Gravity(error.to_string()))?;
         self.pull = found.acceleration;
         self.potential = found.energy;
@@ -346,19 +335,19 @@ impl System {
         }
         self.kick_gas(0.5 * dt);
         self.kick_bodies(0.5 * dt);
-        self.flow(dt)?;
+        noted("gas", || self.flow(dt))?;
         self.time = if last { end } else { self.time + dt };
         self.bodies
             .par_iter_mut()
             .for_each(|body| body.position = shift(body.position, dt, body.velocity));
-        self.form_stars(dt);
-        self.feed(dt);
+        noted("stars", || self.form_stars(dt));
+        noted("holes", || self.feed(dt));
         // About every fourth step of the gas.
         let pause = u64::from(4_u32.div_ceil(self.settings.gas_steps));
         if self.settings.cell_mass > 0.0 && self.steps % pause == pause - 1 {
-            self.adapt()?;
+            noted("split and merge", || self.adapt())?;
         }
-        self.attract()?;
+        noted("gravity", || self.attract())?;
         self.kick_gas(0.5 * dt);
         self.kick_bodies(0.5 * dt);
         self.steps += 1;
@@ -413,69 +402,86 @@ impl System {
             cooling: &stars.cooling,
         };
         let (gas, names, step) = (&self.gas, &self.names, u128::from(self.steps));
-        let outcomes: Vec<_> = (0..gas.len())
-            .into_par_iter()
-            .with_min_len(16)
-            .map(|i| {
-                let q = &gas.cells[i];
-                let mut cell = Cell {
-                    gas: q.mass * MASS,
-                    cold: (q.tracers[1] * MASS).max(0.0),
-                    thermal: q.thermal() * ENERGY,
-                    metals: (q.tracers[0] * MASS).max(0.0),
-                    volume: gas.mesh.shapes[i].volume * LENGTH.powi(3),
-                };
-                let cloud = stars.closure.parameters().cloud_energy();
-                let mixed = cell.cold > 0.0
-                    && (cell.hot() <= 0.0
-                        || cell.hot_energy(cloud) <= 1.001 * cloud
-                        || model.stalled(&cell).unwrap_or(false));
-                if mixed {
-                    cell.cold = 0.0;
+        let outcomes = map_rows(gas.len(), GRAIN, |i| {
+            let q = &gas.cells[i];
+            let mut cell = Cell {
+                gas: q.mass * MASS,
+                cold: (q.tracers[1] * MASS).max(0.0),
+                thermal: q.thermal() * ENERGY,
+                metals: (q.tracers[0] * MASS).max(0.0),
+                volume: gas.mesh.shapes[i].volume * LENGTH.powi(3),
+            };
+            let cloud = stars.closure.parameters().cloud_energy();
+            let mixed = cell.cold > 0.0
+                && (cell.hot() <= 0.0
+                    || cell.hot_energy(cloud) <= 1.001 * cloud
+                    || model.stalled(&cell).unwrap_or(false));
+            if mixed {
+                cell.cold = 0.0;
+            }
+            let id = CellId::new(EntityId::new(1, names[i]));
+            let result = stars.draws.advance(&model, &cell, id, step, 0.0, dt * TIME);
+            // A number for each of: refused, no star, a star.
+            let (kind, new, expected, star) = match &result {
+                Err(_) => (0.0, cell, 0.0, None),
+                Ok(outcome) => {
+                    let kind = if outcome.star.is_some() { 2.0 } else { 1.0 };
+                    (kind, outcome.cell, outcome.expected, outcome.star)
                 }
-                let id = CellId::new(EntityId::new(1, names[i]));
-                let result = stars.draws.advance(&model, &cell, id, step, 0.0, dt * TIME);
-                (cell, mixed, result)
-            })
-            .collect();
-        for (i, (old, mixed, result)) in outcomes.into_iter().enumerate() {
-            self.ledger.mixed += u64::from(mixed);
+            };
+            let star = star.map_or([0.0; 2], |star| [star.mass, star.metals]);
+            let parts = |cell: &Cell| [cell.cold, cell.thermal, cell.metals];
+            let ([a, b, c], [d, e, f]) = (parts(&cell), parts(&new));
+            let mixed = f64::from(u8::from(mixed));
+            [a, b, c, d, e, f, mixed, kind, expected, star[0], star[1]]
+        });
+        for (i, row) in outcomes.into_iter().enumerate() {
+            let [
+                old_cold,
+                old_thermal,
+                old_metals,
+                cold,
+                thermal,
+                all_metals,
+                ..,
+            ] = row;
+            let [.., mixed, kind, expected, star_mass, star_metals] = row;
+            self.ledger.mixed += u64::from(mixed > 0.0);
             let q = &mut self.gas.cells[i];
-            q.tracers[0] = old.metals / MASS;
-            q.tracers[1] = old.cold / MASS;
-            let Ok(outcome) = result else {
+            q.tracers[0] = old_metals / MASS;
+            q.tracers[1] = old_cold / MASS;
+            if kind == 0.0 {
                 self.ledger.refused += 1;
                 continue;
-            };
+            }
             let velocity = q.velocity();
-            let new = &outcome.cell;
             let mut mass = q.mass;
-            let mut metals = new.metals - old.metals;
-            if let Some(star) = &outcome.star {
-                mass -= star.mass / MASS;
-                metals += star.metals;
-                self.ledger.drawn += star.mass / MASS;
+            let mut metals = all_metals - old_metals;
+            if kind == 2.0 {
+                mass -= star_mass / MASS;
+                metals += star_metals;
+                self.ledger.drawn += star_mass / MASS;
                 self.bodies.push(Body {
                     id: self.next_name,
                     kind: Kind::Young,
-                    mass: star.mass / MASS,
+                    mass: star_mass / MASS,
                     position: add(self.gas.sites[i], self.gas.mesh.shapes[i].center),
                     velocity,
-                    metals: star.metals / MASS,
+                    metals: star_metals / MASS,
                     born: self.time,
                 });
                 self.next_name += 1;
             }
-            self.ledger.exchanged += (new.thermal - old.thermal) / ENERGY;
+            self.ledger.exchanged += (thermal - old_thermal) / ENERGY;
             self.ledger.metals += metals / MASS;
-            self.ledger.expected += outcome.expected / MASS;
+            self.ledger.expected += expected / MASS;
             *q = Conserved {
                 mass,
                 momentum: scale(mass, velocity),
-                energy: 0.5 * mass * dot(velocity, velocity) + new.thermal / ENERGY,
+                energy: 0.5 * mass * dot(velocity, velocity) + thermal / ENERGY,
                 tracers: [
-                    new.metals / MASS,
-                    new.cold / MASS,
+                    all_metals / MASS,
+                    cold / MASS,
                     q.tracers[OWED],
                     q.tracers[ENTROPY],
                 ],

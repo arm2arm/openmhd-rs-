@@ -1,6 +1,7 @@
 //! A balanced tree over sites, to find them from near to far.
 
 use crate::vector::{Vec3, dot, sub};
+use rayon::prelude::*;
 
 const LEAF: usize = 8;
 
@@ -25,25 +26,30 @@ impl Search {
         let mut order: Vec<u32> = (0..points.len() as u32).collect();
         let mut nodes = Vec::with_capacity(points.len() / 2 + 2);
         nodes.push(bounds(points, &order, 0));
-        let mut next = 0;
-        while next < nodes.len() {
-            let (first, last) = (nodes[next].range.0 as usize, nodes[next].range.1 as usize);
-            if last - first > LEAF {
-                let width = sub(nodes[next].high, nodes[next].low);
-                let axis = (0..3).fold(0, |best, k| if width[k] > width[best] { k } else { best });
-                let middle = (last - first) / 2;
-                order[first..last].select_nth_unstable_by(middle, |a, b| {
-                    let (x, y) = (points[*a as usize][axis], points[*b as usize][axis]);
-                    x.total_cmp(&y).then(a.cmp(b))
-                });
-                nodes[next].children = nodes.len() as u32;
-                let split = first + middle;
-                let left = bounds(points, &order[first..split], first);
-                let right = bounds(points, &order[split..last], split);
-                nodes.push(left);
-                nodes.push(right);
+        // The nodes of one level follow each other, and so do their points.
+        let mut level = 0..1;
+        while !level.is_empty() {
+            let mut parts = Vec::with_capacity(level.len());
+            let (mut rest, mut done) = (&mut order[..], 0);
+            for node in level.clone() {
+                let (first, last) = (nodes[node].range.0 as usize, nodes[node].range.1 as usize);
+                if last - first > LEAF {
+                    let (part, more) = rest[first - done..].split_at_mut(last - first);
+                    parts.push((node, part));
+                    (rest, done) = (more, last);
+                }
             }
-            next += 1;
+            let size = parts.first().map_or(1, |(_, part)| part.len());
+            let halves: Vec<_> = parts
+                .into_par_iter()
+                .with_min_len(4096_usize.div_ceil(size))
+                .map(|(node, part)| (node, halve(points, &nodes[node], part)))
+                .collect();
+            level = nodes.len()..nodes.len() + 2 * halves.len();
+            for (node, halves) in halves {
+                nodes[node].children = nodes.len() as u32;
+                nodes.extend(halves);
+            }
         }
         let points = order.iter().map(|&i| points[i as usize]).collect();
         Self {
@@ -117,6 +123,23 @@ pub fn apart(x: Vec3, low: Vec3, high: Vec3) -> f64 {
         sum += (low - x).max(x - high).max(0.0).powi(2);
     }
     sum
+}
+
+/// Sorts the points of a node into its two parts.
+fn halve(points: &[Vec3], node: &Node, order: &mut [u32]) -> [Node; 2] {
+    let width = sub(node.high, node.low);
+    let axis = (0..3).fold(0, |best, k| if width[k] > width[best] { k } else { best });
+    let middle = order.len() / 2;
+    order.select_nth_unstable_by(middle, |a, b| {
+        let (x, y) = (points[*a as usize][axis], points[*b as usize][axis]);
+        x.total_cmp(&y).then(a.cmp(b))
+    });
+    let (left, right) = order.split_at(middle);
+    let first = node.range.0 as usize;
+    [
+        bounds(points, left, first),
+        bounds(points, right, first + middle),
+    ]
 }
 
 fn bounds(points: &[Vec3], members: &[u32], first: usize) -> Node {

@@ -22,7 +22,9 @@ pub use mesh::{
 };
 pub use mhd_core::Vec3;
 pub use periodic_reference::periodic_point_pair;
-pub use split::tree::{Multipole, ShortForces, isolated_share, isolated_share_with_lanes};
+pub use split::tree::{
+    Multipole, Pull, ShortForces, isolated_pull, isolated_share, isolated_share_with_lanes,
+};
 
 use std::fmt;
 

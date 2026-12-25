@@ -1,6 +1,7 @@
 //! Results per index computed by all peers and stored by each of them.
 use super::{Peers, current, share, timed};
 use crate::map_indexed;
+use rayon::prelude::*;
 use std::num::NonZeroUsize;
 use std::ops::Range;
 
@@ -153,6 +154,60 @@ pub fn try_own_shared<T: Send + Sync, E>(
     }
 }
 
+/// Compute `len` rows of numbers, shared by the current peers if there are any.
+/// The work of a process may use what only its own [`own_range`] prepared. It
+/// runs on the current Rayon pool, also when the caller is no thread of it.
+///
+/// # Panics
+/// If the processes lose contact. None can go on alone then.
+pub fn map_rows<const N: usize>(
+    len: usize,
+    min_grain: NonZeroUsize,
+    work: impl Fn(usize) -> [f64; N] + Sync + Send,
+) -> Vec<[f64; N]> {
+    let own = own_range(len);
+    let rows: Vec<_> = (own.into_par_iter())
+        .with_min_len(min_grain.get())
+        .map(work)
+        .collect();
+    let Some(peers) = current().filter(|p| p.size() > 1) else {
+        return rows;
+    };
+    let counts: Vec<usize> = (0..peers.size())
+        .map(|r| {
+            if r == peers.rank() {
+                0
+            } else {
+                N * range(r, peers.size(), len).len()
+            }
+        })
+        .collect();
+    let messages = timed(Some(&*peers), "row messages", || {
+        peers.broadcast(rows.into_flattened(), &counts)
+    });
+    let messages = messages.unwrap_or_else(|error| panic!("lost contact: {error}"));
+    // Blocks of the result with the messages that fill them.
+    let mut all = vec![[0.; N]; len];
+    let mut rest = &mut all[..];
+    let mut blocks = Vec::new();
+    for message in &messages {
+        for part in message.as_chunks::<N>().0.chunks(BLOCK * BLOCK) {
+            let (block, more) = rest.split_at_mut(part.len());
+            blocks.push((block, part));
+            rest = more;
+        }
+    }
+    assert!(rest.is_empty(), "lost rows");
+    let blocks = blocks.into_par_iter();
+    blocks.for_each(|(block, part)| block.copy_from_slice(part));
+    all
+}
+
+/// The entries of this process among its current peers, or all.
+pub fn own_range(len: usize) -> Range<usize> {
+    current().map_or(0..len, |p| range(p.rank(), p.size(), len))
+}
+
 /// Whether `ok` holds on all peers. Without peers it is `ok`.
 pub fn agree(ok: bool) -> bool {
     match current().filter(|p| p.size() > 1) {
@@ -166,6 +221,31 @@ pub fn agree(ok: bool) -> bool {
 mod tests {
     use super::super::local;
     use super::*;
+
+    #[test]
+    fn peers_share_rows_of_numbers() {
+        let row = |i: usize| [i as f64, 1. / (1. + i as f64), -0.];
+        for len in [0, 1, 7, 10_000] {
+            let expected: Vec<_> = (0..len).map(row).collect();
+            for size in [1, 2, 5] {
+                for (own, found) in local::run(size, |_| {
+                    let own = own_range(len);
+                    let work = |i| {
+                        if own.contains(&i) {
+                            row(i)
+                        } else {
+                            [f64::NAN; 3]
+                        }
+                    };
+                    let found = map_rows(len, NonZeroUsize::MIN, work);
+                    (own, found)
+                }) {
+                    assert_eq!(found, expected);
+                    assert!(own.len() * size < len + size);
+                }
+            }
+        }
+    }
 
     #[test]
     fn peers_share_entries_and_errors() {

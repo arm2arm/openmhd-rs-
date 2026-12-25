@@ -39,16 +39,8 @@ pub fn isolated_share_with_lanes(
         return Err(Error::Invalid("isolated force layout"));
     }
     let opening = Opening::new(theta, Multipole::Quadrupole)?;
-    let spline_radius = positive(2.8 * epsilon, "isolated spline radius")?;
-    let kernel = ShortRangeKernel {
-        cutoff: f64::INFINITY,
-        inv_diameter: 0.,
-        spline_radius,
-        inv_spline_cube: positive(
-            spline_radius.recip().powi(3),
-            "isolated inverse spline volume",
-        )?,
-    };
+    let kernel = kernel(epsilon)?;
+    let spline_radius = kernel.spline_radius;
     let mut order: Vec<_> = (0..n).collect();
     order.sort_unstable_by_key(|&i| particles[i].id());
     for w in order.windows(2) {
@@ -162,6 +154,19 @@ pub fn isolated_share_with_lanes(
         return Err(Error::Nonrepresentable("isolated force"));
     }
     Ok(out)
+}
+
+pub(super) fn kernel(epsilon: f64) -> Result<ShortRangeKernel, Error> {
+    let spline_radius = positive(2.8 * epsilon, "isolated spline radius")?;
+    Ok(ShortRangeKernel {
+        cutoff: f64::INFINITY,
+        inv_diameter: 0.,
+        spline_radius,
+        inv_spline_cube: positive(
+            spline_radius.recip().powi(3),
+            "isolated inverse spline volume",
+        )?,
+    })
 }
 
 #[cfg(test)]

@@ -27,6 +27,7 @@ mhd-planar = { path = "../../crates/mhd-planar" }
 [dev-dependencies]
 sha2 = "=0.10.9"
 cosmology = { path = "../../crates/cosmology" }
+galaxy-sim = { path = "../../crates/galaxy-sim" }
 
 # Measured on 24 December 2026: 8% faster galaxies, 14% faster dark matter boxes,
 # 5% faster magnetic waves, and the same bits as without. A release build takes about twice as long.
