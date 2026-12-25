@@ -3,11 +3,13 @@
 //! approximate interaction energy. See docs/C1_TREEPM.md.
 mod isolated;
 mod lanes;
+mod pull;
 use super::{GaussianSplit, ShortRangeKernel};
 use crate::{ComovingParticle, Error, Vec3, finite_vector, positive, wrap};
 pub use isolated::{isolated_share, isolated_share_with_lanes};
 use mhd_core::dot;
 use mhd_parallel::partition::{Curve, EntityId, Partition, Site};
+pub use pull::{Pull, isolated_pull};
 use std::num::NonZeroUsize;
 use std::{array::from_fn, f64::consts::FRAC_2_SQRT_PI, ops::Range};
 

@@ -11,7 +11,7 @@ use crate::{
     holes::{Holes, Meal},
     vector::{Vec3, add, dot, norm, scale, shift, sub},
 };
-use cosmology::{ComovingParticle, isolated_share_with_lanes};
+use cosmology::isolated_pull;
 use galaxy_ism::{
     IsmError,
     closure::{Closure, Parameters, ThresholdGas, neutral_energy},
@@ -20,7 +20,8 @@ use galaxy_ism::{
     source::{Cell, Interstellar},
     stars::RandomStars,
 };
-use galaxy_types::{CellId, EntityId, ParticleId};
+use galaxy_types::{CellId, EntityId};
+use mhd_parallel::peers::noted;
 use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
@@ -275,29 +276,14 @@ impl System {
 
     /// Finds the gravity of all matter.
     fn attract(&mut self) -> Result<(), SystemError> {
-        let cells = (0..self.gas.len()).map(|i| (self.gas.cells[i].mass, self.gas.center(i)));
-        let bodies = self.bodies.iter().map(|body| (body.mass, body.position));
-        let particles = cells
-            .chain(bodies)
-            .enumerate()
-            .map(|(i, (mass, position))| {
-                let id = ParticleId::new(EntityId::new(0, i as u64));
-                ComovingParticle::from_canonical_momentum(id, mass, position, [0.0; 3])
-            })
-            .collect::<Result<Vec<_>, _>>();
+        let row = |x: Vec3, mass| [x[0], x[1], x[2], mass];
+        let cells = (0..self.gas.len()).into_par_iter();
+        let cells = cells.map(|i| row(self.gas.center(i), self.gas.cells[i].mass));
+        let bodies = self.bodies.par_iter().map(|b| row(b.position, b.mass));
+        let matter: Vec<_> = cells.chain(bodies).collect();
         let s = &self.settings;
-        let found = particles
-            .and_then(|particles| {
-                isolated_share_with_lanes(
-                    &particles,
-                    s.gravity,
-                    s.softening,
-                    s.opening,
-                    0,
-                    NonZeroUsize::MIN,
-                    NonZeroUsize::new(s.lanes).unwrap_or(NonZeroUsize::MIN),
-                )
-            })
+        let sums = NonZeroUsize::new(s.lanes).unwrap_or(NonZeroUsize::MIN);
+        let found = isolated_pull(&matter, s.gravity, s.softening, s.opening, sums)
             .map_err(|error| SystemError::Gravity(error.to_string()))?;
         self.pull = found.acceleration;
         self.potential = found.energy;
@@ -346,19 +332,19 @@ impl System {
         }
         self.kick_gas(0.5 * dt);
         self.kick_bodies(0.5 * dt);
-        self.flow(dt)?;
+        noted("gas", || self.flow(dt))?;
         self.time = if last { end } else { self.time + dt };
         self.bodies
             .par_iter_mut()
             .for_each(|body| body.position = shift(body.position, dt, body.velocity));
-        self.form_stars(dt);
-        self.feed(dt);
+        noted("stars", || self.form_stars(dt));
+        noted("holes", || self.feed(dt));
         // About every fourth step of the gas.
         let pause = u64::from(4_u32.div_ceil(self.settings.gas_steps));
         if self.settings.cell_mass > 0.0 && self.steps % pause == pause - 1 {
-            self.adapt()?;
+            noted("split and merge", || self.adapt())?;
         }
-        self.attract()?;
+        noted("gravity", || self.attract())?;
         self.kick_gas(0.5 * dt);
         self.kick_bodies(0.5 * dt);
         self.steps += 1;

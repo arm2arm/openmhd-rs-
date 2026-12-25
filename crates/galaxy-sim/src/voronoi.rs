@@ -11,8 +11,9 @@ use crate::{
     search::{Parts, Search, apart},
     vector::{Vec3, add, cross, dot, norm, scale, shift, sub},
 };
+use mhd_parallel::peers::{Words, try_ranges_shared};
 use rayon::prelude::*;
-use std::{cmp::Reverse, collections::BinaryHeap};
+use std::{cmp::Reverse, collections::BinaryHeap, ops::Range};
 
 /// Marks a face at the wall of the box.
 pub const WALL: u32 = u32::MAX;
@@ -288,9 +289,75 @@ impl Polyhedron {
     }
 }
 
-struct Built {
-    shape: Shape,
+/// Cells that follow each other, and their faces.
+#[derive(Default)]
+struct Block {
+    shapes: Vec<Shape>,
     faces: Vec<Face>,
+}
+
+/// Cells of one block.
+const BLOCK: usize = 128;
+
+impl Block {
+    fn write(&self, words: &mut Vec<f64>) {
+        words.extend([self.shapes.len() as f64, self.faces.len() as f64]);
+        for shape in &self.shapes {
+            words.extend([shape.volume, shape.reach]);
+            words.extend(shape.center);
+        }
+        for face in &self.faces {
+            words.extend([f64::from(face.left), f64::from(face.right), face.area]);
+            for x in [face.normal, face.from_left, face.offset] {
+                words.extend(x);
+            }
+        }
+    }
+
+    fn read(words: &mut Words<'_>) -> Option<Self> {
+        let counts = [words.index()?, words.index()?];
+        let shapes = (0..counts[0]).map(|_| {
+            let [volume, reach] = words.floats()?;
+            let center = words.floats()?;
+            Some(Shape {
+                volume,
+                center,
+                reach,
+            })
+        });
+        let shapes = shapes.collect::<Option<_>>()?;
+        let faces = (0..counts[1]).map(|_| {
+            let [left, right, area] = words.floats()?;
+            Some(Face {
+                left: left as u32,
+                right: right as u32,
+                area,
+                normal: words.floats()?,
+                from_left: words.floats()?,
+                offset: words.floats()?,
+            })
+        });
+        let faces = faces.collect::<Option<_>>()?;
+        Some(Self { shapes, faces })
+    }
+}
+
+/// Joins parts in their order.
+fn join<T: Copy + Send + Sync>(parts: Vec<&[T]>) -> Vec<T> {
+    let Some(&first) = parts.iter().find_map(|part| part.first()) else {
+        return Vec::new();
+    };
+    let mut all = vec![first; parts.iter().map(|part| part.len()).sum()];
+    let mut rest = &mut all[..];
+    let mut places = Vec::with_capacity(parts.len());
+    for part in &parts {
+        let (place, more) = rest.split_at_mut(part.len());
+        places.push(place);
+        rest = more;
+    }
+    let pairs = places.into_par_iter().zip(parts);
+    pairs.for_each(|(place, part)| place.copy_from_slice(part));
+    all
 }
 
 /// Something to look at next: squared distance as bits, whether it is a site, its
@@ -304,7 +371,8 @@ fn build_cell(
     search: &Search,
     body: &mut Polyhedron,
     queue: &mut BinaryHeap<Candidate>,
-) -> Result<Built, MeshError> {
+    out: &mut Block,
+) -> Result<(), MeshError> {
     let center = sites[site];
     let width = domain.width;
     if domain.periodic {
@@ -375,13 +443,13 @@ fn build_cell(
             }
         }
     }
-    Ok(measure(site, body))
+    measure(site, body, out);
+    Ok(())
 }
 
 /// Volume, centre and faces. Each side is divided into triangles from its first vertex.
-fn measure(site: usize, body: &Polyhedron) -> Built {
+fn measure(site: usize, body: &Polyhedron, out: &mut Block) {
     let (mut volume, mut moment) = (0.0, [0.0; 3]);
-    let mut faces = Vec::with_capacity(body.sides.len() / 2 + 2);
     for &(neighbour, offset, first, last) in &body.sides {
         let ring = &body.loops[first as usize..last as usize];
         let start = body.vertices[ring[0] as usize];
@@ -411,7 +479,7 @@ fn measure(site: usize, body: &Polyhedron) -> Built {
             || (site as u32) < neighbour
             || (site as u32 == neighbour && offset > [0.0; 3]);
         if wanted && total > 0.0 {
-            faces.push(Face {
+            out.faces.push(Face {
                 left: site as u32,
                 right: neighbour,
                 area: 0.5 * total,
@@ -421,14 +489,11 @@ fn measure(site: usize, body: &Polyhedron) -> Built {
             });
         }
     }
-    Built {
-        shape: Shape {
-            volume: volume / 6.0,
-            center: scale(1.0 / (4.0 * volume), moment),
-            reach: body.reach().sqrt(),
-        },
-        faces,
-    }
+    out.shapes.push(Shape {
+        volume: volume / 6.0,
+        center: scale(1.0 / (4.0 * volume), moment),
+        reach: body.reach().sqrt(),
+    });
 }
 
 impl Mesh {
@@ -438,21 +503,27 @@ impl Mesh {
             return Err(MeshError::Outside(site));
         }
         let search = Search::new(sites);
-        let built: Vec<Result<Built, MeshError>> = (0..sites.len())
-            .into_par_iter()
-            .with_min_len(32)
-            .map_init(
-                || (Polyhedron::default(), BinaryHeap::new()),
-                |(body, queue), site| build_cell(site, sites, domain, &search, body, queue),
-            )
-            .collect();
-        let mut shapes = Vec::with_capacity(sites.len());
-        let mut faces = Vec::with_capacity(8 * sites.len());
-        for cell in built {
-            let cell = cell?;
-            shapes.push(cell.shape);
-            faces.extend(cell.faces);
-        }
+        let blocks = sites.len().div_ceil(BLOCK);
+        let build = |range: Range<usize>| -> Result<Vec<Block>, MeshError> {
+            range
+                .into_par_iter()
+                .with_max_len(1)
+                .map_init(
+                    || (Polyhedron::default(), BinaryHeap::new()),
+                    |(body, queue), block| {
+                        let mut out = Block::default();
+                        let first = block * BLOCK;
+                        for site in first..(first + BLOCK).min(sites.len()) {
+                            build_cell(site, sites, domain, &search, body, queue, &mut out)?;
+                        }
+                        Ok(out)
+                    },
+                )
+                .collect()
+        };
+        let built = try_ranges_shared(blocks, build, Block::write, Block::read)?;
+        let shapes = join(built.iter().map(|block| &block.shapes[..]).collect());
+        let faces = join(built.iter().map(|block| &block.faces[..]).collect());
         let mut starts = vec![0_u32; sites.len() + 1];
         for face in &faces {
             starts[face.left as usize + 1] += 1;
