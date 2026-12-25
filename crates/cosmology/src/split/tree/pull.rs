@@ -829,18 +829,18 @@ impl Rules {
         }
     }
 
-    /// Work of the pair for one of its nodes, in exact pairs.
+    /// Work of the pair for one of its nodes, in exact pairs. The ratios are
+    /// measured ones.
     fn cost(&self, plant: &Plant, i: u32, j: u32) -> u64 {
         let (a, b) = (&plant.heads[i as usize], &plant.heads[j as usize]);
         if i == j {
             return (a.len() * a.len()) as u64;
         }
-        // Opening a pair, and one interaction of nodes.
-        const TEST: u64 = 8;
-        const GROUP: u64 = 32;
-        TEST + match self.step(plant, a, b) {
-            Step::Accept => GROUP,
-            Step::Leaves => (a.len() * b.len()) as u64,
+        1 + match self.step(plant, a, b) {
+            Step::Accept => 3,
+            Step::Leaves => {
+                4 + a.len().next_multiple_of(4) as u64 * b.len().next_multiple_of(4) as u64
+            }
             Step::OpenLeft => (plant.children(a).iter())
                 .map(|&child| self.cost(plant, child, j))
                 .sum(),
@@ -858,6 +858,8 @@ impl Rules {
         }
         // Few of the pairs tell enough about all of them.
         const SOME: usize = 61;
+        // Work for the lanes of each particle.
+        const PARTICLE: u64 = 150;
         let add = |mut work: Vec<u64>, k: usize| {
             let [i, j] = pairs[k * SOME];
             let mut cost = None;
@@ -869,7 +871,7 @@ impl Rules {
             }
             work
         };
-        let work = (0..pairs.len().div_ceil(SOME))
+        let mut work = (0..pairs.len().div_ceil(SOME))
             .into_par_iter()
             .with_min_len(1024)
             .fold(|| vec![0; n], add)
@@ -880,6 +882,9 @@ impl Rules {
                     a
                 },
             );
+        for (work, ends) in work.iter_mut().zip(units.starts.windows(2)) {
+            *work = *work * SOME as u64 + PARTICLE * u64::from(ends[1] - ends[0]);
+        }
         let total: u64 = work.iter().sum::<u64>().max(1);
         let mut cuts = vec![0];
         let mut done = 0;
