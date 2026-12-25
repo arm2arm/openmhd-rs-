@@ -614,7 +614,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [x] Compare one-, two- and four-rank scientific output and measure preliminary strong and weak scaling on REANA.
 - [x] Exchange 3D shared-face magnetic, ALE and swept-mesh rows with subscribing ranks and verify the single-node full/sparse comparisons. [Sparse halo measurements](M3_SPARSE_HALOS.md).
 - [x] Run indexed periodic clipping with MPI rank ownership. Nine one-node layout comparisons matched their serial files byte for byte, including periodic wrapping and empty ranks. [Indexed geometry and timings](PARALLEL_HPC.md#indexed-periodic-tessellation).
-- [ ] Distribute the geometry catalogue and the remaining globally gathered stages, and measure inter-node performance on Slurm.
+- [x] Distribute the geometry catalogue and the remaining globally gathered stages, and measure inter-node performance on Slurm. Closed by the owner on 25 December 2026 with the limit below.
+  **Limit at closing.** The work on cells, fits, curl, face fluxes and the projection solve is divided, and inter-node performance is measured on up to 8 nodes. Three things are not distributed. Every process stores the gas and magnetic state, and position, volume and centroid of all cells. Every process also balances the swept volumes over the edges of the whole mesh. Near faces apply to the methods of the wave ladder; other methods keep all faces. Full distribution is [listed as later work](#later-work-on-distribution).
   [Scaling over 1–8 nodes](../benchmarks/m3/node-scaling/README.md) measures the inter-node part. The final states match bit for bit on every node count. Rank-owned TreePM is 5.4 times faster on 8 nodes than on one at 256³, and 1.67 times faster on 8 than on 4 at 512³. The moving 64³ MHD wave gains 2.1–2.4 times on 8 nodes and little beyond 4, because every rank still stores the whole mesh. The distributed geometry catalogue remains open.
   [Faces of own cells](../benchmarks/m3/own-faces/README.md) and [even shares of the fits](../benchmarks/m3/even-fits/README.md) continue this for the 64³ wave with deforming cells. Processes keep the polygons of their own faces only, so the largest process on 8 nodes needs a third less memory. One interval now takes 287 s on 8 nodes and 569 s on 2. The states match bit for bit. Every process still stores the state, all cells, and the area, normal, centroid and covariance of all faces.
   A group of steps with deforming cells [no longer keeps its starting state](../benchmarks/m3/light-start/README.md). The largest process needs 12.7 instead of 16.4 GB on 8 nodes and 20.2 instead of 27.4 GB on 2, with the same bits.
@@ -710,6 +711,10 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
   The [Peano–Hilbert comparison with magnetic predictions](../benchmarks/m4/moving-bins/owners/projection/assembly/work/README.md) checked the load at each synchronized window opening. Counting intermediate magnetic rows avoided the change of owners at window three and reduced the 16³ four-rank median from 23.38 to 22.12 s. Both 8³ controls were slower and advance traffic increased. Leave the model opt-in and measure larger irregular meshes.
 
 **Gate for this stage.** On the registered layouts, final states, checkpoints and conserved quantities reproduce the serial calculation. The coupled 3D moving-MHD physical gates remain in M2.
+
+### Later work on distribution
+
+- Divide the state, the cell measures and the balance of the swept volumes between processes. This is a matter of memory: 256³ still fits on nodes with 512 GB or more by the estimate above, larger meshes do not. Run times depend mostly on the projection solve, which is divided already. The balance needs a different solver, whose sums will probably change the last bits, so it needs its own protocol and validation.
 
 ## M4 — Mesh adaptation and physical extensions (4–8 weeks)
 

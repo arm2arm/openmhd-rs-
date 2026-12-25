@@ -3785,3 +3785,7 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **07:37:00 · Claude Code (user, in this session, approximate UTC)**
 
 > 256 you can fit to hmemt nodes
+
+**07:39:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes, close M3 with the limit written down
