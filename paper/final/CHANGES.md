@@ -1,3 +1,8 @@
+# CHANGES — version 13, 25 December 2026
+
+**New**: a section on computing time (about 82,600 core-hours from 3 November through 24 December 2026) with a table, and a figure with
+computing time and tokens per day. Source: `data/compute-hours.csv` and `data/token-usage.csv`, drawn by `figures/make_usage.py`.
+
 # CHANGES — version 12, 25 December 2026
 
 **New**: the merger of two star-forming galaxies is complete (2.5 Gyr). §7 gives the final numbers, and two figures were redrawn. The
