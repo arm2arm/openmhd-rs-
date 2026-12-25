@@ -1,3 +1,13 @@
+# CHANGES — version 15, 25 December 2026
+
+**New**: §7 compares the merger of two galaxies with a run of four times as many cells and particles, with one figure. The orbit and the total
+mass of new stars agree. The starburst has not converged: it is 22% higher and shorter in the finer run. Source: `benchmarks/galaxy/merger-3d`,
+drawn by `figures/make_finer_merger.py`.
+
+**Corrected**: the surname Rendon Restrepo in the references.
+
+**Changed to match**: conclusions, provenance and the two-page overview.
+
 # CHANGES — version 14, 25 December 2026
 
 **New**: §8, a box in a cooling disc of gas and dust. It gives the equations of the shearing box, the cooling, the gravity of a
