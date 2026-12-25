@@ -108,6 +108,7 @@ From 3 November through 24 December 2026 the two coding agents, Codex and Claude
 for this project in 107\,214 model responses (Table~\ref{tab:tokens}). An agent sends its context again with
 every step, and the models read 98.6\% of their input from a cache. Without cached input 313 million tokens remain, of which
 the models wrote 55 million. The first week took 0.5 billion tokens and the busiest, 15--21 December, 5.7 billion.
+Figure~\ref{fig:usage} shows each day.
 
 \begin{table}[t]
   \centering
@@ -131,6 +132,42 @@ the models wrote 55 million. The first week took 0.5 billion tokens and the busi
 Each response is counted once, by its identifier. Some Claude logs from before 28 November were deleted before this count. Their
 0.41 billion tokens come from a count made on that day. Sessions on other computers would be missing. The numbers measure the
 activity of the models. They say nothing about cost, or about how much of the code an agent contributed.
+
+\subsection{Computing time}
+\label{sec:computing}
+
+The simulations and tests of the same period used about 82\,600 core-hours, counted as reserved cores multiplied by running time
+(Table~\ref{tab:computing}). About $80\%$ of them fall in 14--24 December, when the three-dimensional waves, cosmological boxes and
+galaxies ran on two clusters. The time in which the language models worked is not included.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v13_usage.pdf}
+  \caption{Computing time (left) and tokens processed (right) per day and in total, from 3 November through 24 December 2026. The
+  0.41 billion Claude tokens from deleted logs have no known day. They are missing from the bars and enter the total on 28 November.}
+  \label{fig:usage}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Core-hours between 3 November and 24 December 2026. The daily values are in \texttt{data/compute-hours.csv}.}
+  \label{tab:computing}
+  \begin{tabular}{lrl}
+    \toprule
+    System & Core-hours & Source \\
+    \midrule
+    Cluster nnewl4 & 56\,700 & Slurm accounting \\
+    Cluster nnewl2 & 14\,200 & Scheduler log, from 3 December \\
+    REANA          & 7\,200 & Running time and requested cores of the workflows \\
+    GitHub tests   & 4\,500 & Estimate from a sample of up to 12 runs per day \\
+    \midrule
+    Total          & 82\,600 & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Reserved cores are not always busy: finished jobs on nnewl4 recorded about $51\%$ of their reserved time as CPU work. The count leaves
+out work on a laptop, 373 REANA workflows that were stuck and then stopped, and a few early REANA runs without a recorded core count.
 
 \subsection{Limits of the attribution}
 \label{sec:ai-limits}
