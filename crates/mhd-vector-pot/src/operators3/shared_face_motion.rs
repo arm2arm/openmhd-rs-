@@ -343,35 +343,42 @@ impl MovingSharedFaceCurl3 {
                 .collect()
         };
         let local = field.owner_slopes();
-        let velocities = if local {
-            Vec::new()
-        } else {
-            // Both cells of a face enter its rate.
-            let mut needed = vec![targets.is_none(); count];
-            if targets.is_some() {
-                for ends in mesh.face_endpoints() {
-                    let right = ends.right.ok_or(FitError3::UnsupportedBoundary)?;
-                    let pair = [ends.left, right];
-                    if pair.iter().any(|&i| slot(targets, i).is_some()) {
-                        for i in pair {
-                            needed[i] = true;
+        let velocities =
+            if local {
+                Vec::new()
+            } else {
+                // Both cells of a face enter its rate.
+                let mut needed = vec![targets.is_none(); count];
+                if targets.is_some() {
+                    for ends in mesh.face_endpoints() {
+                        let right = ends.right.ok_or(FitError3::UnsupportedBoundary)?;
+                        let pair = [ends.left, right];
+                        if pair.iter().any(|&i| slot(targets, i).is_some()) {
+                            for i in pair {
+                                needed[i] = true;
+                            }
                         }
                     }
                 }
-            }
-            moving_mesh::parallel::map(count, |i| {
-                if !needed[i]
-                    || (rates.is_restricted() && !field.donor(i))
-                    || field.local_fit(i).is_none()
-                {
-                    Ok(Vec::new())
-                } else {
-                    relative(i)
+                // Hand out only the cells with work. Among peers they are a small
+                // part of all cells, and the team would split the full range into
+                // pieces so uneven that one member gets most of the fits.
+                let wanted: Vec<_> = (0..count)
+                    .filter(|&i| needed[i] && (!rates.is_restricted() || field.donor(i)))
+                    .collect();
+                let found =
+                    moving_mesh::parallel::map_indexed(wanted.len(), NonZeroUsize::MIN, |k| {
+                        match field.local_fit(wanted[k]) {
+                            Some(_) => relative(wanted[k]),
+                            None => Ok(Vec::new()),
+                        }
+                    });
+                let mut velocities = vec![Vec::new(); count];
+                for (&i, found) in wanted.iter().zip(found) {
+                    velocities[i] = found?;
                 }
-            })
-            .into_iter()
-            .collect::<Result<Vec<_>, _>>()?
-        };
+                velocities
+            };
         // A sample's displacement, velocity, polynomial and weight rates
         // are independent of the evaluation face. Bound their lifetime to
         // a contiguous group of local moments and preserve accumulation order.

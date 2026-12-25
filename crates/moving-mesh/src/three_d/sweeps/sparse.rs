@@ -3,8 +3,10 @@
 use super::{Edge, SweepError3, sum};
 
 pub(super) struct GroundedGraph {
-    /// The edges of each row in edge order: (peer, weight, row is the left end).
-    rows: Vec<Vec<(usize, f64, bool)>>,
+    /// Entries `ends[row]..ends[row + 1]` are the edges of a row in edge order.
+    ends: Vec<usize>,
+    /// The other row and the weight of each entry.
+    entries: Vec<(u32, f64)>,
     diagonal: Vec<f64>,
     pub(super) norm_inf: f64,
 }
@@ -25,21 +27,34 @@ impl GroundedGraph {
     ) -> Result<Self, SweepError3> {
         // Index m represents the zero-potential anchor. Edges in other
         // components have neither endpoint in this component's unknowns.
-        let mut rows = vec![Vec::new(); m];
+        u32::try_from(m).map_err(|_| SweepError3::SingularGraph)?;
+        let place = |edge: &Edge| [edge.left, edge.right].map(|i| index[i].unwrap_or(m));
+        let mut ends = vec![0; m + 1];
+        for edge in edges {
+            let [i, j] = place(edge);
+            for row in [i, j].into_iter().filter(|&row| row < m) {
+                ends[row + 1] += 1;
+            }
+        }
+        for row in 0..m {
+            ends[row + 1] += ends[row];
+        }
+        let mut next = ends.clone();
+        let mut entries = vec![(0, 0.); ends[m]];
         let mut diagonal = vec![0.; m];
         let mut off_diagonal = vec![0.; m];
         for edge in edges {
-            let i = index[edge.left].unwrap_or(m);
-            let j = index[edge.right].unwrap_or(m);
+            let [i, j] = place(edge);
             if i == m && j == m {
                 continue;
             }
             if !edge.weight.is_finite() || edge.weight <= 0. {
                 return Err(SweepError3::SingularGraph);
             }
-            for (row, peer, left) in [(i, j, true), (j, i, false)] {
+            for (row, peer) in [(i, j), (j, i)] {
                 if row < m {
-                    rows[row].push((peer, edge.weight, left));
+                    entries[next[row]] = (peer as u32, edge.weight);
+                    next[row] += 1;
                     diagonal[row] += edge.weight;
                     if peer < m {
                         off_diagonal[row] += edge.weight;
@@ -59,7 +74,8 @@ impl GroundedGraph {
             return Err(SweepError3::NonFinite);
         }
         Ok(Self {
-            rows,
+            ends,
+            entries,
             diagonal,
             norm_inf,
         })
@@ -87,16 +103,14 @@ impl Matrix for GroundedGraph {
     }
 
     fn apply(&self, x: &[f64], out: &mut [f64]) -> Result<(), SweepError3> {
-        // Each row adds the fluxes of its edges in edge order, with the signs
-        // of a loop over the edges.
+        // Each row adds the fluxes of its edges in edge order. At the right
+        // end of an edge w (x - p) has the bits of -w (p - x), so the sums are
+        // those of a loop over the edges.
         mhd_parallel::fill_indexed(out, ROW_GRAIN, |row| {
-            self.rows[row].iter().fold(0., |sum, &(peer, w, left)| {
-                let peer = x.get(peer).copied().unwrap_or(0.);
-                if left {
-                    sum + w * (x[row] - peer)
-                } else {
-                    sum - w * (peer - x[row])
-                }
+            let entries = &self.entries[self.ends[row]..self.ends[row + 1]];
+            entries.iter().fold(0., |sum, &(peer, w)| {
+                let peer = x.get(peer as usize).copied().unwrap_or(0.);
+                sum + w * (x[row] - peer)
             })
         });
         Ok(())
