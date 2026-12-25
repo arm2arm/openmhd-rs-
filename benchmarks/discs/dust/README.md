@@ -2,8 +2,8 @@
 
 Measured on 25 December 2026 with the tests in the [protocol](PROTOCOL.md).
 
-**Dust drifts, settles and pushes back on the gas as theory says**, for grains that
-follow the gas closely up to grains that need a few orbits' angle to stop.
+**Dust drifts, settles and pushes back on the gas as theory says**, for stopping times
+up to about 1 / Ω.
 
 | Test | Coarse | Fine |
 | --- | ---: | ---: |
@@ -20,7 +20,7 @@ the orbit and settling, 32 and 64 levels with diffusion, and 30 and 60 for the h
 layer. The error of the gas in the heavy layer hardly falls with finer cells. I have not
 found out why.
 
-Uniform drift decays exactly, also when the step is 500 times the stopping time. Total
+Uniform drift decays exactly, also when the step is 200 times the stopping time. Total
 momentum and energy change by less than 1e-10.
 
 ## Where the fluid fails
