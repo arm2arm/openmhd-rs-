@@ -12,7 +12,6 @@ Each run makes eight steps.
 | after, b0af0c92 | 2 | 4 | 2.24 | `83364f47…` |
 | after, b0af0c92 | 4 | 8 | 1.88 | `83364f47…` |
 | after, b0af0c92 | 8 | 16 | 1.79 | `83364f47…` |
-| after, b0af0c92 | 4 | 8 | 1.88 | `83364f47…` |
 
 The digest of all bytes of the final state is the same in all runs:
 `83364f470affb41de816e684c0922913bfeef13975e98cd3fe7306b927ca5b69`.
