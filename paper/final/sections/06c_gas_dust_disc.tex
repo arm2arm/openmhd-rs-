@@ -112,4 +112,56 @@ fluid has one velocity at each place. We use it only for $t_s\lesssim1/\Omega$.
 
 \subsection{Runs}
 
-%RESULTS
+The first surface density $\Sigma$, speed of sound $c$ and $\Omega$ are 1. The layer starts at rest in its own gravity
+and that of the star, with $Q=1$ and smooth random motions of $0.14\,c$. The box is $20\times20\times6$ with closed walls at
+$z=\pm3$. Runs A and B cool with $\beta=10$ and have 5 and 8 cells per unit length. Run C cools
+with $\beta=20$. Run D is run A with 1\% of its mass in dust that stops in $0.1/\Omega$. The checks and their limits were written down
+before the runs: the energy must close to 5\% of the heat lost, and equation~(\ref{eq:balance}) must hold to 10\%
+in the mean from $t=50/\Omega$ to $100/\Omega$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/v14_disc_maps.png}
+  \caption{Run D after 14.3 orbits. The dust gathers in narrower lanes than the gas and in a thinner layer.
+  The colours are logarithmic. The mean gas has 1 per area and the dust 0.01.}
+  \label{fig:discmaps}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/v14_disc_curves.pdf}
+  \caption{Runs A, C and D. Left: stress over pressure, averaged over one orbit. The dotted lines are the balance of
+  equation~(\ref{eq:balance}). Runs A and C miss it in the registered window from 8 to 16 orbits.}
+  \label{fig:disccurves}
+\end{figure}
+
+The disc first cools for about three orbits and gets thinner. Then it breaks up into strong spirals
+(Fig.~\ref{fig:disccurves}). Their shocks heat it above its first temperature. After about eight orbits weaker spirals
+come and go.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{The disc runs, means from $t=50/\Omega$ to $100/\Omega$. ``Off balance'' is the relative difference of the two sides of equation~(\ref{eq:balance}). ``By gravity'' is the share of gravity in the stress.}
+  \label{tab:discruns}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Run & $\beta$ & Stress/pressure & Expected & Off balance & Energy error & By gravity \\
+    \midrule
+    A & 10 & 0.082 & 0.100 & 18\% & 3.3\% & 70\% \\
+    C & 20 & 0.034 & 0.050 & 31\% & 3.6\% & 74\% \\
+    D, with dust & 10 & 0.093 & 0.100 & 7\% & 3.1\% & 62\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Runs A and C fail the balance check} (Table~\ref{tab:discruns}). The energy closes to 4\% in both, so a loss of heat in the
+program does not explain it. The stress comes in bursts, and the window holds only 5 and 2.5 cooling times. After run C had failed, and
+before run A had ended, we fixed one longer window of ten cooling times for every run that fails, with the same limit.
+%RESULTS of A to t=200, C to t=300 and of B
+Run D had no limits.
+
+In run D the dust layer has a height of 0.25, against 0.57 for the gas. While the disc is calm, the dust sinks to 0.05 of the
+unit length. The spirals lift it again. In single cells the dust reaches up to 0.38 of the gas density, from 0.01 in the mean.
+Neither stays: we see no lasting clumps of dust. With 5 cells per unit length the mesh has about three cells in the height of the gas and
+one in that of the dust, so the thickness of the dust layer is not resolved well.
