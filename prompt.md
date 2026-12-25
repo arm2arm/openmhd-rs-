@@ -3825,3 +3825,15 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **08:41:00 · Claude Code (user, in this session, approximate UTC)**
 
 > add these gas box plots to my blog and gallery
+
+**08:58:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show the 64³ bubble radii once they arrive
+
+**08:55:00 · Claude Code (user, in this session, approximate UTC)**
+
+> how scalable is the code?
+
+**09:01:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes, split the galaxy code across nodes
