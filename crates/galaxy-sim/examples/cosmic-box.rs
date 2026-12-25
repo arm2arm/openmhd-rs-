@@ -12,7 +12,7 @@
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
     cosmic::{Accuracy, Dark, FAINT, GAMMA, Universe, WEIGHED},
-    gas::{Conserved, Gas, Motion, Primitive, TRACERS},
+    gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds},
     vector::{Vec3, add, scale, shift, sub},
     voronoi::Domain,
 };
@@ -20,7 +20,8 @@ use mhd_parallel::peers;
 use std::{
     error::Error,
     fs::{self, File, OpenOptions},
-    io::{BufRead, BufReader, BufWriter, Read, Write},
+    io::{BufRead, BufReader, BufWriter, Read, Seek, SeekFrom, Write},
+    ops::Range,
     path::Path,
     time::Instant,
 };
@@ -155,88 +156,161 @@ fn start(with_gas: bool, path: &Path, group: usize) -> Result<(Gas, Vec<Dark>)> 
 const GRAVITY: f64 = 43.018_708_368_144_7;
 const MATTER_DENSITY: f64 = 3.0 * MATTER * 100.0 * 100.0 / (8.0 * std::f64::consts::PI * GRAVITY);
 
+/// Numbers before the first cell, for each cell and for each particle.
+const HEAD: usize = 6;
+const CELL: usize = 16;
+const PARTICLE: usize = 7;
+
 /// a, steps, repeated, released, cells and particles; then for each cell its
 /// site, contents, centre and volume; then mass, place and velocity of the dark matter.
 ///
-/// Processes that share the run hold the same state, and the first one writes it.
+/// Processes that divide the box write their own parts.
 fn save(universe: &mut Universe, path: &Path) -> Result<()> {
     universe.weigh()?;
-    if !writes() {
-        return Ok(());
-    }
     let part = path.with_extension("part");
-    let mut file = BufWriter::with_capacity(1 << 22, File::create(&part)?);
-    let mut put = |values: &[f64]| -> std::io::Result<()> {
-        values
-            .iter()
-            .try_for_each(|x| file.write_all(&x.to_le_bytes()))
-    };
     let (gas, dark) = (&universe.gas, &universe.dark);
-    put(&[
-        universe.a,
-        universe.steps as f64,
-        universe.repeated as f64,
-        universe.released,
-        gas.len() as f64,
-        dark.len() as f64,
-    ])?;
-    for i in 0..gas.len() {
-        let q = &gas.cells[i];
-        put(&gas.sites[i])?;
-        put(&[q.mass])?;
-        put(&q.momentum)?;
-        put(&[q.energy])?;
-        put(&q.tracers)?;
-        put(&BOX.wrap(gas.center(i)))?;
-        put(&[gas.mesh.shapes[i].volume])?;
+    let (cells, particles) = (gas.count(), universe.particles());
+    if writes() {
+        let file = File::create(&part)?;
+        file.set_len(8 * (HEAD + CELL * cells + PARTICLE * particles) as u64)?;
+        let head = [
+            universe.a,
+            universe.steps as f64,
+            universe.repeated as f64,
+            universe.released,
+            cells as f64,
+            particles as f64,
+        ];
+        write_at(&file, 0, head.into_iter())?;
     }
-    for p in dark {
-        put(&[p.mass])?;
-        put(&p.position)?;
-        put(&p.velocity)?;
+    // No process opens the file before it exists, or moves it before all have written.
+    in_step(Ok(()))?;
+    let written = (|| {
+        let file = OpenOptions::new().write(true).open(&part)?;
+        let own = gas.own();
+        let first = own.clone().next().map_or(0, |cell| gas.name(cell));
+        let rows = own.flat_map(|i| {
+            let q = &gas.cells[i];
+            let (site, center) = (gas.sites[i], gas.home(i));
+            let mut row = [0.0; CELL];
+            row[..3].copy_from_slice(&site);
+            row[3] = q.mass;
+            row[4..7].copy_from_slice(&q.momentum);
+            row[7] = q.energy;
+            row[8..12].copy_from_slice(&q.tracers);
+            row[12..15].copy_from_slice(&center);
+            row[15] = gas.mesh.shapes[i].volume;
+            row
+        });
+        write_at(&file, HEAD + CELL * first, rows)?;
+        let rows = dark.iter().flat_map(|p| {
+            let ([x, y, z], [u, v, w]) = (p.position, p.velocity);
+            [p.mass, x, y, z, u, v, w]
+        });
+        let first = own_particles(particles).start;
+        write_at(&file, HEAD + CELL * cells + PARTICLE * first, rows)?;
+        file.sync_all()
+    })();
+    in_step(written)?;
+    if writes() {
+        fs::rename(part, path)?;
     }
-    file.into_inner()?.sync_all()?;
-    fs::rename(part, path)?;
-    Ok(())
+    in_step(Ok(()))
 }
 
-fn load(path: &Path) -> Result<([f64; 4], Gas, Vec<Dark>)> {
-    let mut bytes = Vec::new();
-    File::open(path)?.read_to_end(&mut bytes)?;
-    let mut values = bytes
-        .as_chunks::<8>()
-        .0
-        .iter()
-        .map(|b| f64::from_le_bytes(std::array::from_fn(|k| b[k])));
-    let mut next = || values.next().ok_or("short restart file");
-    let head = [next()?, next()?, next()?, next()?];
-    let (cells, particles) = (next()? as usize, next()? as usize);
-    let (mut sites, mut contents) = (Vec::with_capacity(cells), Vec::with_capacity(cells));
-    for _ in 0..cells {
-        sites.push([next()?, next()?, next()?]);
-        contents.push(Conserved {
-            mass: next()?,
-            momentum: [next()?, next()?, next()?],
-            energy: next()?,
-            tracers: [next()?, next()?, next()?, next()?],
-        });
-        for _ in 0..4 {
-            next()?;
-        }
+/// Waits for all processes, and fails if one has failed.
+fn in_step(own: std::io::Result<()>) -> Result<()> {
+    let good = peers::agree(own.is_ok());
+    own?;
+    if good {
+        Ok(())
+    } else {
+        Err("another process failed".into())
     }
-    let mut dark = Vec::with_capacity(particles);
-    for _ in 0..particles {
-        dark.push(Dark {
-            mass: next()?,
-            position: [next()?, next()?, next()?],
-            velocity: [next()?, next()?, next()?],
-        });
+}
+
+/// Writes numbers from the place of number `first` on.
+fn write_at(file: &File, first: usize, values: impl Iterator<Item = f64>) -> std::io::Result<()> {
+    let mut place = file;
+    place.seek(SeekFrom::Start(8 * first as u64))?;
+    let mut file = BufWriter::with_capacity(1 << 22, place);
+    for value in values {
+        file.write_all(&value.to_le_bytes())?;
     }
-    let mut gas = Gas::restore(BOX, GAMMA, Motion::Flow, sites, contents)?;
+    file.flush()
+}
+
+fn read_at(file: &File, first: usize, count: usize) -> Result<Vec<f64>> {
+    let mut place = file;
+    place.seek(SeekFrom::Start(8 * first as u64))?;
+    let mut bytes = vec![0; 8 * count];
+    place.read_exact(&mut bytes)?;
+    let words = bytes.as_chunks::<8>().0.iter();
+    Ok(words.map(|word| f64::from_le_bytes(*word)).collect())
+}
+
+/// The particles of this process.
+fn own_particles(count: usize) -> Range<usize> {
+    peers::own_range(count)
+}
+
+/// The numbers at the start of a file, the gas and the own dark matter.
+fn load(path: &Path) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
+    let file = File::open(path)?;
+    let head: [f64; HEAD] = read_at(&file, 0, HEAD)?
+        .try_into()
+        .map_err(|_| "short restart file")?;
+    let (cells, particles) = (head[4] as usize, head[5] as usize);
+    let shared = peers::current().filter(|peers| peers.size() > 1);
+    let own = shared.as_ref().map_or(0..cells, |peers| {
+        let bounds = bounds(cells, peers.size());
+        bounds[peers.rank()]..bounds[peers.rank() + 1]
+    });
+    let rows = read_at(&file, HEAD + CELL * own.start, CELL * own.len())?;
+    let rows = rows.as_chunks::<CELL>().0;
+    let sites = rows.iter().map(|r| [r[0], r[1], r[2]]).collect();
+    let contents = rows.iter().map(|r| Conserved {
+        mass: r[3],
+        momentum: [r[4], r[5], r[6]],
+        energy: r[7],
+        tracers: [r[8], r[9], r[10], r[11]],
+    });
+    let contents = contents.collect();
+    let own = own_particles(particles);
+    let first = HEAD + CELL * cells + PARTICLE * own.start;
+    let dark = read_at(&file, first, PARTICLE * own.len())?;
+    let dark = dark.as_chunks::<PARTICLE>().0.iter().map(|r| Dark {
+        mass: r[0],
+        position: [r[1], r[2], r[3]],
+        velocity: [r[4], r[5], r[6]],
+    });
+    let mut gas = if shared.is_some() {
+        let volumes: Vec<_> = rows.iter().map(|r| r[15]).collect();
+        Gas::divided(BOX, GAMMA, Motion::Flow, cells, (sites, contents), &volumes)?
+    } else {
+        Gas::restore(BOX, GAMMA, Motion::Flow, sites, contents)?
+    };
     gas.faint = FAINT;
-    Ok((head, gas, dark))
+    Ok((head, gas, dark.collect()))
 }
 
+/// Leaves each process its own part of a box that all have found.
+fn divide(gas: Gas, dark: Vec<Dark>) -> Result<(Gas, Vec<Dark>)> {
+    let Some(peers) = peers::current().filter(|peers| peers.size() > 1) else {
+        return Ok((gas, dark));
+    };
+    let bounds = bounds(gas.len(), peers.size());
+    let own = bounds[peers.rank()]..bounds[peers.rank() + 1];
+    let volumes: Vec<_> = gas.mesh.shapes[own.clone()]
+        .iter()
+        .map(|s| s.volume)
+        .collect();
+    let cells = (gas.sites[own.clone()].to_vec(), gas.cells[own].to_vec());
+    let part = Gas::divided(BOX, GAMMA, Motion::Flow, gas.len(), cells, &volumes)?;
+    Ok((part, dark[own_particles(dark.len())].to_vec()))
+}
+
+/// The first process writes what is not divided.
 fn writes() -> bool {
     peers::current().is_none_or(|peers| peers.rank() == 0)
 }
@@ -272,9 +346,15 @@ pub fn run(args: &[String]) -> Result<()> {
         load(&restart)?
     } else {
         let (gas, dark) = start(kind == "gas", Path::new(input), group)?;
-        ([FIRST, 0.0, 0.0, 0.0], gas, dark)
+        let head = [FIRST, 0.0, 0.0, 0.0, gas.len() as f64, dark.len() as f64];
+        let (gas, dark) = divide(gas, dark)?;
+        (head, gas, dark)
     };
-    let mut universe = Universe::new(background, accuracy, head[0], gas, dark)?;
+    let mut universe = if gas.part().is_some() {
+        Universe::divided(background, accuracy, head[0], gas, dark, head[5] as usize)?
+    } else {
+        Universe::new(background, accuracy, head[0], gas, dark)?
+    };
     universe.steps = head[1] as u64;
     universe.repeated = head[2] as u64;
     universe.released = head[3];
@@ -287,9 +367,7 @@ pub fn run(args: &[String]) -> Result<()> {
     let mut write = |u: &mut Universe| -> Result<()> {
         u.weigh()?;
         let (e, (sum, size)) = (u.energy(), u.momentum());
-        let masses = u.gas.cells.iter().map(|q| q.mass);
-        let least = masses.clone().fold(f64::INFINITY, f64::min);
-        let most = masses.clone().fold(0.0, f64::max);
+        let [least, most, mass] = u.cell_masses();
         let drift = sum.iter().map(|p| p.abs()).fold(0.0, f64::max) / size;
         writeln!(
             history,
@@ -302,7 +380,7 @@ pub fn run(args: &[String]) -> Result<()> {
             e.kinetic,
             e.potential,
             u.released,
-            masses.sum::<f64>(),
+            mass,
             clock.elapsed().as_secs_f64()
         )?;
         history.flush()?;

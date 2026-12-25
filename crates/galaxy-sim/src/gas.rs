@@ -8,9 +8,13 @@ use crate::{
     vector::{Vec3, add, dot, norm, scale, shift, sub},
     voronoi::{Domain, Face, Mesh, MeshError, Shape, WALL},
 };
-use mhd_parallel::peers::{map_rows, noted, own_range};
+use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, share};
 use rayon::prelude::*;
-use std::num::NonZeroUsize;
+use std::{num::NonZeroUsize, ops::Range, sync::Arc};
+
+mod divided;
+pub use divided::bounds;
+use divided::{Course, flat, folded};
 
 /// Number of quantities carried with the gas mass.
 pub const TRACERS: usize = 4;
@@ -174,6 +178,8 @@ pub struct Gas {
     /// says. There, errors of many steps can add up to more than the heat.
     /// In hotter gas the energy is right: the entropy of a mixture is too high.
     pub cool: f64,
+    /// Which cells of all are here, if the processes divide the gas. See [`Gas::divided`].
+    part: Option<Arc<Part>>,
 }
 
 impl Gas {
@@ -206,6 +212,7 @@ impl Gas {
             added: 0.0,
             faint: 0.0,
             cool: 0.0,
+            part: None,
         })
     }
 
@@ -229,6 +236,7 @@ impl Gas {
             added: 0.0,
             faint: 0.0,
             cool: 0.0,
+            part: None,
         })
     }
 
@@ -320,37 +328,40 @@ impl Gas {
             .map(|cell| self.primitive(cell))
             .collect();
         // The limiter looks at the neighbours too.
-        let near = self.near(&self.mesh);
-        let free: Vec<_> = (0..self.len())
-            .into_par_iter()
-            .with_min_len(64)
-            .map(|cell| {
-                if near[cell] {
-                    self.slopes(cell, &states)
-                } else {
-                    [[0.0; 3]; FIELDS]
-                }
-            })
-            .collect();
-        let slopes = map_rows(self.len(), GRAIN, |cell| {
-            let slopes = self.limited(cell, &states, &free);
-            let flat: [f64; 3 * FIELDS] = std::array::from_fn(|k| slopes[k / 3][k % 3]);
-            flat
-        });
-        let slopes: Vec<[Vec3; FIELDS]> = slopes
-            .par_iter()
-            .map(|flat| std::array::from_fn(|k| std::array::from_fn(|axis| flat[3 * k + axis])))
-            .collect();
+        let free: Vec<_> = if self.part.is_some() {
+            let free = self.rows(|cell| flat(&self.slopes(cell, &states)));
+            free.par_iter().map(folded).collect()
+        } else {
+            let near = self.near(&self.mesh);
+            (0..self.len())
+                .into_par_iter()
+                .with_min_len(64)
+                .map(|cell| {
+                    if near[cell] {
+                        self.slopes(cell, &states)
+                    } else {
+                        [[0.0; 3]; FIELDS]
+                    }
+                })
+                .collect()
+        };
+        let slopes = self.rows(|cell| flat(&self.limited(cell, &states, &free)));
+        let slopes: Vec<[Vec3; FIELDS]> = slopes.par_iter().map(folded).collect();
         let wanted: Vec<_> = (0..self.len())
             .into_par_iter()
             .map(|cell| self.site_velocity(cell, &states[cell], &slopes[cell]))
             .collect();
-        let velocities: Vec<_> = (0..self.len())
-            .into_par_iter()
-            .map(|cell| self.without_spin(cell, &wanted))
-            .collect();
+        let velocities: Vec<_> = if self.part.is_some() {
+            self.rows(|cell| self.without_spin(cell, &wanted))
+        } else {
+            (0..self.len())
+                .into_par_iter()
+                .map(|cell| self.without_spin(cell, &wanted))
+                .collect()
+        };
         // Radius over the fastest signal, relative to the moving site.
-        let courant = (0..self.len())
+        let courant = self
+            .own()
             .into_par_iter()
             .map(|cell| {
                 let signal = self.sound(cell) + norm(sub(states[cell].velocity, velocities[cell]));
@@ -361,7 +372,7 @@ impl Gas {
             states,
             slopes,
             velocities,
-            courant,
+            courant: -self.most(-courant),
             push: Vec::new(),
         }
     }
@@ -470,47 +481,32 @@ impl Gas {
 
     /// Advances the gas by one step. Nothing changes if this returns an error.
     pub fn step(&mut self, prepared: &Prepared, dt: f64) -> Result<Moved, GasError> {
-        let Prepared {
-            states,
-            slopes,
-            velocities,
-            ..
-        } = prepared;
-        let mut velocities = velocities.clone();
-        let mut sites = self.sites.clone();
         let domain = self.domain.later(dt);
-        // Cells that leave through a side in x come back as their own image there.
-        let mut turns = Vec::new();
-        for (cell, (site, velocity)) in sites.iter_mut().zip(&mut velocities).enumerate() {
-            let (moved, steps) = domain.wrap_counted(shift(*site, dt, *velocity));
-            // A site stops at a wall. The gas may still flow along it.
-            if domain.contains(moved) {
-                *site = moved;
-                if steps != 0.0 {
-                    turns.push((cell, -domain.boost(steps)));
-                }
-            } else {
-                for k in (0..3).filter(|&k| !domain.periodic[k]) {
-                    velocity[k] = 0.0;
-                }
-                let (moved, steps) = domain.wrap_counted(shift(*site, dt, *velocity));
-                *site = moved;
-                if steps != 0.0 {
-                    turns.push((cell, -domain.boost(steps)));
-                }
-            }
-        }
-        let mut turned = vec![0.0; if turns.is_empty() { 0 } else { self.len() }];
-        let mut velocities_after = velocities.clone();
-        for &(cell, boost) in &turns {
-            turned[cell] = boost;
-            velocities_after[cell][1] += boost;
-        }
-        let mesh = if self.motion == Motion::Flow {
-            Some(noted("gas mesh", || Mesh::new(&sites, domain))?)
-        } else {
+        let mut course = self.course(prepared, domain, dt);
+        // With a divided mesh, the new neighbours need the state too.
+        let widened;
+        let mut prepared = prepared;
+        let mesh = if self.motion == Motion::Fixed {
             None
+        } else if let Some(part) = self.part.clone() {
+            let found = noted("gas mesh", || {
+                let (sites, reach) = (&course.sites[part.own()], self.reach());
+                divided::mesh(&part, sites, &reach, domain)
+            })?;
+            let (next, mesh) = self.widen(&part, prepared, found);
+            widened = next;
+            prepared = &widened;
+            course = self.course(prepared, domain, dt);
+            Some(mesh)
+        } else {
+            Some(noted("gas mesh", || Mesh::new(&course.sites, domain))?)
         };
+        let Course {
+            sites,
+            velocities: [velocities, velocities_after],
+            turned,
+        } = course;
+        let Prepared { states, slopes, .. } = prepared;
         let new_mesh = mesh.as_ref().unwrap_or(&self.mesh);
         let mut slopes = std::borrow::Cow::Borrowed(slopes);
         let mut trial = 0;
@@ -539,61 +535,62 @@ impl Gas {
                     Vec::new()
                 }
             });
-            let cells: Vec<_> = map_rows(self.len(), GRAIN, |cell| {
-                let mut row = to_row(&self.cells[cell]);
-                for (mesh, fluxes) in [(&self.mesh, &first), (new_mesh, &second)] {
-                    for &index in mesh.faces_of(cell) {
-                        let left = mesh.faces[index as usize].left as usize == cell;
-                        let factor = if left { -0.5 * dt } else { 0.5 * dt };
-                        let mut flux = fluxes[index as usize].0;
-                        if !left {
-                            flux = boosted(flux, -mesh.faces[index as usize].boost);
+            let cells: Vec<_> = self
+                .rows(|cell| {
+                    let mut row = to_row(&self.cells[cell]);
+                    for (mesh, fluxes) in [(&self.mesh, &first), (new_mesh, &second)] {
+                        for &index in mesh.faces_of(cell) {
+                            let left = mesh.faces[index as usize].left as usize == cell;
+                            let factor = if left { -0.5 * dt } else { 0.5 * dt };
+                            let mut flux = fluxes[index as usize].0;
+                            if !left {
+                                flux = boosted(flux, -mesh.faces[index as usize].boost);
+                            }
+                            for (value, flux) in row.iter_mut().zip(flux) {
+                                *value += factor * flux;
+                            }
                         }
-                        for (value, flux) in row.iter_mut().zip(flux) {
-                            *value += factor * flux;
-                        }
-                    }
-                    if std::ptr::eq(fluxes, &first)
-                        && let Some(boost) = turned.get(cell)
-                    {
-                        row = boosted(row, *boost);
-                    }
-                }
-                if !slips.is_empty() {
-                    for &index in new_mesh.faces_of(cell) {
-                        let face = &new_mesh.faces[index as usize];
-                        if face.right == WALL {
-                            continue;
-                        }
-                        // The volume comes with the contents of the cell that gives it.
-                        let slip = slips[index as usize];
-                        let giver = if slip > 0.0 { face.right } else { face.left } as usize;
-                        let gain = if face.left as usize == cell {
-                            slip
-                        } else {
-                            -slip
-                        };
-                        let boost = match (giver == cell, face.left as usize == cell) {
-                            (true, _) => 0.0,
-                            (_, true) => face.boost,
-                            (_, false) => -face.boost,
-                        };
-                        let given = predicted[giver].boosted(boost);
-                        let old = to_row(&conserved(&given, gain, self.gamma));
-                        for (value, change) in row.iter_mut().zip(old) {
-                            *value += change;
+                        if std::ptr::eq(fluxes, &first)
+                            && let Some(boost) = turned.get(cell)
+                        {
+                            row = boosted(row, *boost);
                         }
                     }
-                }
-                let mut q = from_row(row);
-                let size = radius(&self.mesh.shapes[cell]);
-                let volume = new_mesh.shapes[cell].volume;
-                self.sort_heat(&mut q, volume, &prepared.slopes[cell], size);
-                to_row(&q)
-            })
-            .into_iter()
-            .map(from_row)
-            .collect();
+                    if !slips.is_empty() {
+                        for &index in new_mesh.faces_of(cell) {
+                            let face = &new_mesh.faces[index as usize];
+                            if face.right == WALL {
+                                continue;
+                            }
+                            // The volume comes with the contents of the cell that gives it.
+                            let slip = slips[index as usize];
+                            let giver = if slip > 0.0 { face.right } else { face.left } as usize;
+                            let gain = if face.left as usize == cell {
+                                slip
+                            } else {
+                                -slip
+                            };
+                            let boost = match (giver == cell, face.left as usize == cell) {
+                                (true, _) => 0.0,
+                                (_, true) => face.boost,
+                                (_, false) => -face.boost,
+                            };
+                            let given = predicted[giver].boosted(boost);
+                            let old = to_row(&conserved(&given, gain, self.gamma));
+                            for (value, change) in row.iter_mut().zip(old) {
+                                *value += change;
+                            }
+                        }
+                    }
+                    let mut q = from_row(row);
+                    let size = radius(&self.mesh.shapes[cell]);
+                    let volume = new_mesh.shapes[cell].volume;
+                    self.sort_heat(&mut q, volume, &prepared.slopes[cell], size);
+                    to_row(&q)
+                })
+                .into_iter()
+                .map(from_row)
+                .collect();
             let bad: Vec<usize> = (0..self.len())
                 .into_par_iter()
                 .filter(|&cell| {
@@ -601,41 +598,56 @@ impl Gas {
                     !(q.mass > 0.0 && q.thermal() > 0.0 && q.energy.is_finite())
                 })
                 .collect();
-            if bad.is_empty() || trial == 3 {
+            if trial == 3 || self.most(bad.len() as f64) <= 0.0 {
                 break (cells, [first, second], std::mem::take(slips));
             }
             // Cells without thermal energy, and their neighbours, repeat the
             // step without gradients. All faces stay conservative.
             trial += 1;
-            let flat = slopes.to_mut();
+            let mut level = vec![[0.0]; self.len()];
             for mesh in [&self.mesh, new_mesh] {
                 for &cell in &bad {
                     for &index in mesh.faces_of(cell) {
                         let face = &mesh.faces[index as usize];
-                        flat[face.left as usize] = [[0.0; 3]; FIELDS];
+                        level[face.left as usize] = [1.0];
                         if face.right != WALL {
-                            flat[face.right as usize] = [[0.0; 3]; FIELDS];
+                            level[face.right as usize] = [1.0];
                         }
                     }
                 }
             }
+            if let Some(part) = &self.part {
+                part.renew(&mut level);
+            }
+            let slopes = slopes.to_mut().iter_mut().zip(&level);
+            for (slopes, _) in slopes.filter(|(_, level)| **level == [1.0]) {
+                *slopes = [[0.0; 3]; FIELDS];
+            }
         };
-        let mut added = 0.0;
+        let mut added = Vec::new();
         if self.floor[0] > 0.0 {
-            for q in &mut cells {
+            let own = self.own();
+            for (cell, q) in cells.iter_mut().enumerate() {
                 let least = least(self.floor, q);
                 let missing = least - q.thermal();
                 if q.mass > 0.0 && missing > 0.0 && missing <= (1.0 + DEEPEST) * least {
                     q.energy += missing;
-                    added += missing;
+                    if own.contains(&cell) {
+                        added.push(missing);
+                    }
                 }
             }
+            added = self.joined(added);
         }
-        let bad = cells
+        let added = added.iter().fold(0.0, |sum, part| sum + part);
+        let bad = cells[self.own()]
             .par_iter()
             .position_first(|q| !(q.mass > 0.0 && q.thermal() > 0.0 && q.energy.is_finite()));
-        if let Some(cell) = bad {
-            return Err(GasError::Empty(cell));
+        let bad = bad.map(|cell| self.name(self.own().start + cell));
+        // The lowest index of all processes.
+        let lowest = -self.most(-bad.map_or(f64::INFINITY, |cell| cell as f64));
+        if lowest.is_finite() {
+            return Err(GasError::Empty(lowest as usize));
         }
         let speeds = [&velocities[..], &velocities_after];
         let lags = self.lags(new_mesh, speeds, &cells, [&first, &second], &slips, dt);
@@ -671,7 +683,7 @@ impl Gas {
             let turn = sub(mesh.shapes[cell].center, self.mesh.shapes[cell].center);
             shift(turn, dt, velocities[which][cell])
         };
-        map_rows(self.len(), GRAIN, |cell| {
+        self.rows(|cell| {
             let (old, new) = (&self.cells[cell], &cells[cell]);
             let own = moved(cell, 0);
             let mut lag = scale(0.5 * (old.mass + new.mass), own);
@@ -744,7 +756,11 @@ impl Gas {
             let state = Primitive::from_row(row);
             if state.usable() { state } else { states[cell] }
         };
-        let own = own_range(mesh.len());
+        // All faces of a divided mesh touch own cells.
+        let own = match self.part {
+            Some(_) => 0..mesh.len(),
+            None => own_range(mesh.len()),
+        };
         mesh.faces
             .par_iter()
             .with_min_len(256)
@@ -784,8 +800,7 @@ impl Gas {
     /// swept volumes are slightly wrong. The corrections are the smallest ones,
     /// weighted by the size of the faces: conjugate gradients on the cell graph.
     fn slips(&self, mesh: &Mesh, fluxes: [&[(Row, f64)]; 2], dt: f64) -> Vec<f64> {
-        let count = mesh.len();
-        let missing = map_rows(count, GRAIN, |cell| {
+        let missing = |cell: usize| {
             let mut volume = mesh.shapes[cell].volume - self.mesh.shapes[cell].volume;
             for (mesh, fluxes) in [&self.mesh, mesh].into_iter().zip(fluxes) {
                 for &index in mesh.faces_of(cell) {
@@ -801,7 +816,13 @@ impl Gas {
                 }
             }
             [volume]
-        });
+        };
+        let missing = if self.part.is_some() {
+            let own = self.own().into_par_iter().with_min_len(GRAIN.get());
+            own.map(missing).collect()
+        } else {
+            map_rows(mesh.len(), GRAIN, missing)
+        };
         let missing = missing.into_flattened();
         let weight = |index: u32| {
             let face = &mesh.faces[index as usize];
@@ -812,7 +833,13 @@ impl Gas {
             }
         };
         // Many short loops in a row. A worker thread starts them sooner.
-        let x = rayon::scope(|_| Graph::new(mesh, weight).solve(missing));
+        let x = if let Some(part) = &self.part {
+            // Only this thread talks to the others.
+            Graph::new(mesh, part.own(), weight).solve(missing, Some(part))
+        } else {
+            let own = 0..mesh.len();
+            rayon::scope(|_| Graph::new(mesh, own, weight).solve(missing, None))
+        };
         (0..mesh.faces.len() as u32)
             .into_par_iter()
             .map(|index| {
@@ -1126,9 +1153,12 @@ pub(crate) fn least(floor: [f64; 2], q: &Conserved) -> f64 {
     floor[0] * (q.mass - cold) + floor[1] * cold
 }
 
-/// The cells and the weights of the faces between them.
+/// The own cells and the weights of the faces between them.
 struct Graph {
-    /// For each cell, where its entries begin in `sides`.
+    own: Range<usize>,
+    /// Number of cells, with copies.
+    count: usize,
+    /// For each own cell, where its entries begin in `sides`.
     starts: Vec<usize>,
     /// Weight of a face and the cell on its other side, or [`WALL`].
     sides: Vec<(f64, u32)>,
@@ -1142,12 +1172,12 @@ struct Graph {
 const PIECE: usize = 1024;
 
 impl Graph {
-    fn new(mesh: &Mesh, weight: impl Fn(u32) -> f64 + Sync) -> Self {
-        let count = mesh.len();
+    fn new(mesh: &Mesh, own: Range<usize>, weight: impl Fn(u32) -> f64 + Sync) -> Self {
+        let count = own.len();
         let mut starts = Vec::with_capacity(count + 1);
         starts.push(0);
         for cell in 0..count {
-            starts.push(starts[cell] + mesh.faces_of(cell).len());
+            starts.push(starts[cell] + mesh.faces_of(own.start + cell).len());
         }
         let mut sides = vec![(0.0, WALL); starts[count]];
         let mut rows = Vec::with_capacity(count.div_ceil(PIECE));
@@ -1164,38 +1194,59 @@ impl Graph {
             .enumerate()
             .for_each(|(piece, (mut row, diagonal))| {
                 for (k, sum) in diagonal.iter_mut().enumerate() {
-                    let cell = piece * PIECE + k;
+                    let cell = own.start + piece * PIECE + k;
                     let faces = mesh.faces_of(cell);
-                    let (own, more) = row.split_at_mut(faces.len());
+                    let (line, more) = row.split_at_mut(faces.len());
                     row = more;
-                    for (side, &index) in own.iter_mut().zip(faces) {
+                    for (side, &index) in line.iter_mut().zip(faces) {
                         let face = &mesh.faces[index as usize];
                         let left = face.left as usize == cell;
                         *side = (weight(index), if left { face.right } else { face.left });
                     }
-                    *sum = own.iter().map(|(weight, _)| weight).sum();
+                    *sum = line.iter().map(|(weight, _)| weight).sum();
                 }
             });
         Self {
             starts,
             sides,
             diagonal,
-            volumes: mesh.shapes.iter().map(|shape| shape.volume).collect(),
+            volumes: (mesh.shapes[own.clone()].iter())
+                .map(|shape| shape.volume)
+                .collect(),
+            own,
+            count: mesh.len(),
         }
     }
 
     /// Conjugate gradients, until the largest rest relative to the volume of
-    /// its cell is a millionth of the first one.
-    fn solve(&self, missing: Vec<f64>) -> Vec<f64> {
+    /// its cell is a millionth of the first one. The result covers the copies of a
+    /// divided mesh too.
+    fn solve(&self, missing: Vec<f64>, part: Option<&Part>) -> Vec<f64> {
         let count = missing.len();
         let diagonal = &self.diagonal;
         let mut x = vec![0.0; count];
         let mut image = vec![0.0; count];
         let mut rest = missing;
-        let mut direction: Vec<f64> = rest.iter().zip(diagonal).map(|(r, d)| r / d).collect();
+        // With places for the copies.
+        let mut direction = vec![[0.0]; self.count];
+        for (d, (r, diagonal)) in direction[self.own.clone()]
+            .iter_mut()
+            .zip(rest.iter().zip(diagonal))
+        {
+            *d = [r / diagonal];
+        }
+        let peers = part.and_then(|_| current());
         let mut pieces = vec![[0.0_f64; 2]; count.div_ceil(PIECE)];
         // The sum of a product and the largest rest, as left by the pieces.
         let total = |pieces: &[[f64; 2]]| {
+            // The pieces of all processes follow each other in the same order.
+            let all;
+            let pieces = if let Some(peers) = &peers {
+                all = joined_pieces(&**peers, pieces);
+                &all[..]
+            } else {
+                pieces
+            };
             let sum: f64 = pieces.iter().map(|piece| piece[0]).sum();
             (
                 sum,
@@ -1224,6 +1275,10 @@ impl Graph {
             if largest <= goal || size == 0.0 {
                 break;
             }
+            if let Some(part) = part {
+                part.renew(&mut direction);
+            }
+            let home = &direction[self.own.clone()];
             image
                 .par_chunks_mut(PIECE)
                 .zip(&mut pieces)
@@ -1234,17 +1289,17 @@ impl Graph {
                     for (k, value) in image.iter_mut().enumerate() {
                         let cell = first + k;
                         let end = self.starts[cell + 1];
-                        let mut sum = diagonal[cell] * direction[cell];
+                        let mut sum = diagonal[cell] * home[cell][0];
                         for &(weight, other) in &self.sides[start..end] {
                             if other != WALL {
-                                sum -= weight * direction[other as usize];
+                                sum -= weight * direction[other as usize][0];
                             }
                         }
                         start = end;
                         *value = sum;
                     }
-                    let own = direction[first..].iter().zip(&*image);
-                    *found = [own.map(|(d, a)| d * a).sum(), 0.0];
+                    let own = home[first..].iter().zip(&*image);
+                    *found = [own.map(|([d], a)| d * a).sum(), 0.0];
                 });
             let step = size / total(&pieces).0;
             x.par_chunks_mut(PIECE)
@@ -1253,8 +1308,8 @@ impl Graph {
                 .enumerate()
                 .for_each(|(piece, ((x, rest), found))| {
                     let first = piece * PIECE;
-                    let along = direction[first..].iter().zip(&image[first..]);
-                    for ((x, rest), (d, a)) in x.iter_mut().zip(&mut *rest).zip(along) {
+                    let along = home[first..].iter().zip(&image[first..]);
+                    for ((x, rest), ([d], a)) in x.iter_mut().zip(&mut *rest).zip(along) {
                         *x += step * d;
                         *rest -= step * a;
                     }
@@ -1264,19 +1319,30 @@ impl Graph {
             largest = most;
             let part = next / size;
             size = next;
-            direction
+            direction[self.own.clone()]
                 .par_chunks_mut(PIECE)
                 .enumerate()
                 .for_each(|(piece, direction)| {
                     let first = piece * PIECE;
                     let own = rest[first..].iter().zip(&diagonal[first..]);
-                    for (d, (rest, diagonal)) in direction.iter_mut().zip(own) {
+                    for ([d], (rest, diagonal)) in direction.iter_mut().zip(own) {
                         *d = rest / diagonal + part * *d;
                     }
                 });
         }
-        x
+        let Some(part) = part else {
+            return x;
+        };
+        part.rows(GRAIN, |cell| [x[cell - self.own.start]])
+            .into_flattened()
     }
+}
+
+fn joined_pieces(peers: &dyn Peers, own: &[[f64; 2]]) -> Vec<[f64; 2]> {
+    let all = share(peers, own.as_flattened().to_vec());
+    let all = all.unwrap_or_else(|error| panic!("lost contact: {error}"));
+    let rows = all.iter().flat_map(|words| words.as_chunks::<2>().0);
+    rows.copied().collect()
 }
 
 fn invert(m: [[f64; 3]; 3]) -> Option<[[f64; 3]; 3]> {

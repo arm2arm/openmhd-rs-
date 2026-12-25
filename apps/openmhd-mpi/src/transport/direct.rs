@@ -1,7 +1,6 @@
 //! One variable-size message per communicating pair. Exchange sizes
-//! first and agree on both displacement tables before calling Alltoallv.
+//! first and agree on both tables. Pairs without a message do not communicate.
 use super::*;
-use mpi::datatype::Partition;
 
 struct Span {
     counts: Vec<Count>,
@@ -41,24 +40,32 @@ impl MpiLayout<'_> {
         let tables = span(&sizes).zip(span(&incoming));
         self.agree(&[u8::from(tables.is_some())])?;
         let (sent, received) = tables.ok_or("peer messages exceed MPI count range")?;
-        // Keep distinct valid addresses for empty outgoing and incoming buffers.
-        let mut bytes = Vec::with_capacity(sent.end.max(1));
-        for body in out {
-            bytes.extend_from_slice(body)
+        drop(sent);
+        // Only pairs with something to say exchange a message.
+        let mut result: Vec<Vec<u8>> = incoming.iter().map(|&n| vec![0; n as usize]).collect();
+        let full = |list: &[u64]| list.iter().filter(|&&n| n > 0).count();
+        let mut done = Vec::new();
+        let complete =
+            mpi::request::multiple_scope(full(&sizes) + full(&incoming), |scope, requests| {
+                let ranks = |r: usize| self.world.process_at_rank(r as i32);
+                let mut posted = 0;
+                for (r, row) in result.iter_mut().enumerate().filter(|(_, v)| !v.is_empty()) {
+                    requests.add(ranks(r).immediate_receive_into(scope, &mut row[..]));
+                    posted += 1;
+                }
+                for (r, row) in out.iter().enumerate().filter(|(_, v)| !v.is_empty()) {
+                    requests.add(ranks(r).immediate_send(scope, &row[..]));
+                }
+                requests.wait_all(&mut done);
+                let whole = |status: &mpi::point_to_point::Status, row: &[u8]| {
+                    status.count(u8::equivalent_datatype()) as usize == row.len()
+                };
+                (done.iter()).all(|(i, status, row)| *i >= posted || whole(status, row))
+            });
+        drop(done);
+        if !complete {
+            return Err("short peer message".into());
         }
-        let mut data = vec![0u8; received.end.max(1)];
-        {
-            let source = Partition::new(&bytes[..], &sent.counts[..], &sent.offsets[..]);
-            let mut target =
-                PartitionMut::new(&mut data[..], &received.counts[..], &received.offsets[..]);
-            self.world.all_to_all_varcount_into(&source, &mut target);
-        }
-        let result = received
-            .offsets
-            .iter()
-            .zip(received.counts)
-            .map(|(&a, b)| data[a as usize..(a + b) as usize].to_vec())
-            .collect();
         self.bytes_received
             .set(self.bytes_received.get() + (received.end + 8 * (n - 1)) as u64);
         self.exchange_seconds

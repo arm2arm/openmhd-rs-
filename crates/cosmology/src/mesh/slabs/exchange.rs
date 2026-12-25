@@ -52,9 +52,12 @@ impl<'a, L: Reductions> Route<'a, L> {
         let size = self.layout.ranks().get();
         let local = std::mem::take(&mut out[rank]);
         let key = self.key;
+        let packets = |rows: &[Vec<u8>]| rows.iter().filter(|row| !row.is_empty()).count();
+        // Empty packets are not sent, so their number replaces their seals.
+        let sent = packets(&out);
         let out = self.layout.with_local_team(|| {
             let seals = mhd_parallel::map_indexed(size, std::num::NonZeroUsize::MIN, |r| {
-                (r != rank).then(|| seal(&key, phase, rank, r, &out[r]))
+                (!out[r].is_empty()).then(|| seal(&key, phase, rank, r, &out[r]))
             });
             for (buf, seal) in out.iter_mut().zip(seals) {
                 buf.extend(seal.into_iter().flatten());
@@ -63,17 +66,22 @@ impl<'a, L: Reductions> Route<'a, L> {
         })?;
         let incoming = self.layout.peer_messages(&out);
         drop(out);
+        let found = incoming.as_deref().map_or(0, packets);
+        let [lost] = self.layout.sum_words([sent as i64 - found as i64]);
         joined(
             self.layout,
             (|| {
                 let mut rows = incoming?;
+                if lost != 0 {
+                    return Err("PM packets were lost".into());
+                }
                 if rows.len() != size || !rows[rank].is_empty() {
                     return Err("PM peer table".into());
                 }
                 rows = self.layout.with_local_team(|| {
                     let valid = mhd_parallel::map_indexed(size, std::num::NonZeroUsize::MIN, |r| {
                         let Some(n) = rows[r].len().checked_sub(32) else {
-                            return r == rank;
+                            return rows[r].is_empty();
                         };
                         r != rank && rows[r][n..] == seal(&key, phase, r, rank, &rows[r][..n])
                     });
@@ -84,7 +92,7 @@ impl<'a, L: Reductions> Route<'a, L> {
                 })??;
                 for (r, bytes) in rows.iter_mut().enumerate() {
                     if r != rank {
-                        bytes.truncate(bytes.len() - 32);
+                        bytes.truncate(bytes.len().saturating_sub(32));
                     }
                 }
                 rows[rank] = local;

@@ -4,7 +4,10 @@
 //! stay on the thread that initialized MPI, which serves the exchanges in
 //! order.
 use mhd_parallel::peers::{self, Peers};
-use mpi::{topology::SimpleCommunicator, traits::*};
+use mpi::{
+    Count, collective::SystemOperation, datatype::PartitionMut, topology::SimpleCommunicator,
+    traits::*,
+};
 use std::collections::BTreeMap;
 use std::sync::{
     Arc, Mutex,
@@ -12,22 +15,32 @@ use std::sync::{
 };
 
 type Table = Vec<Vec<f64>>;
-type Reply = Result<Table, String>;
-/// What this rank sends.
-enum Outgoing {
-    /// One message for each peer.
-    Each(Table),
+type Reply = Result<Answer, String>;
+
+/// What all ranks do next.
+enum Request {
+    /// One message for each peer, and the number of words expected from each.
+    Each(Table, Vec<usize>),
     /// The same message for all peers.
-    Same(Vec<f64>),
+    Same(Vec<f64>, Vec<usize>),
+    /// One number for each peer.
+    Lengths(Vec<u64>),
+    Sum(Vec<i64>),
+    Most(Vec<f64>),
 }
 
-/// The messages and the number of words expected from each peer.
-type Request = (Outgoing, Vec<usize>);
+enum Answer {
+    Table(Table),
+    Lengths(Vec<u64>),
+    Words(Vec<i64>),
+    Floats(Vec<f64>),
+}
 
 struct Link {
     rank: usize,
     size: usize,
     own_polygons: bool,
+    polls: u32,
     ends: Mutex<(Sender<Request>, Receiver<Reply>)>,
     times: Arc<Times>,
 }
@@ -47,9 +60,10 @@ fn resident() -> u64 {
     number.and_then(|n| n.parse().ok()).unwrap_or(0) * 1024
 }
 
-/// Poll for a while before sleeping, since most answers take microseconds.
-fn receive<T>(from: &Receiver<T>) -> Result<T, RecvError> {
-    for _ in 0..20_000 {
+/// Poll for a while before sleeping, since most answers take microseconds. With
+/// a single core for both threads, polling only keeps the other one waiting.
+fn receive<T>(from: &Receiver<T>, polls: u32) -> Result<T, RecvError> {
+    for _ in 0..polls {
         match from.try_recv() {
             Err(TryRecvError::Empty) => std::hint::spin_loop(),
             other => return other.map_err(|_| RecvError),
@@ -58,13 +72,23 @@ fn receive<T>(from: &Receiver<T>) -> Result<T, RecvError> {
     from.recv()
 }
 
+fn polls() -> u32 {
+    let cores = std::thread::available_parallelism().map_or(1, usize::from);
+    if cores > 1 { 20_000 } else { 0 }
+}
+
 impl Link {
-    fn ask(&self, out: Outgoing, counts: &[usize]) -> Reply {
+    fn ask(&self, request: Request) -> Reply {
         let ends = self.ends.lock().map_err(|_| "peer thread stopped")?;
         let stopped = |_| "MPI thread stopped".to_string();
-        let request = (out, counts.to_vec());
         ends.0.send(request).map_err(|_| stopped(RecvError))?;
-        receive(&ends.1).map_err(stopped)?
+        receive(&ends.1, self.polls).map_err(stopped)?
+    }
+    fn table(&self, request: Request) -> Result<Table, String> {
+        match self.ask(request)? {
+            Answer::Table(table) => Ok(table),
+            _ => Err("wrong answer of the MPI thread".into()),
+        }
     }
 }
 
@@ -86,13 +110,37 @@ impl Peers for Link {
         if !valid {
             return Err("invalid peer message table".into());
         }
-        self.ask(Outgoing::Each(out), counts)
+        self.table(Request::Each(out, counts.to_vec()))
     }
     fn broadcast(&self, message: Vec<f64>, counts: &[usize]) -> Reply {
         if counts.len() != self.size || counts[self.rank] != 0 {
             return Err("invalid peer message table".into());
         }
-        self.ask(Outgoing::Same(message), counts)
+        self.table(Request::Same(message, counts.to_vec()))
+    }
+    fn lengths(&self, own: &[usize]) -> Result<Vec<usize>, String> {
+        if own.len() != self.size {
+            return Err("invalid peer message table".into());
+        }
+        let own = own.iter().map(|&n| n as u64).collect();
+        match self.ask(Request::Lengths(own))? {
+            Answer::Lengths(found) => Ok(found.into_iter().map(|n| n as usize).collect()),
+            _ => Err("wrong answer of the MPI thread".into()),
+        }
+    }
+    fn sum(&self, values: &mut [i64]) -> Result<(), String> {
+        match self.ask(Request::Sum(values.to_vec()))? {
+            Answer::Words(found) => values.copy_from_slice(&found),
+            _ => return Err("wrong answer of the MPI thread".into()),
+        }
+        Ok(())
+    }
+    fn most(&self, values: &mut [f64]) -> Result<(), String> {
+        match self.ask(Request::Most(values.to_vec()))? {
+            Answer::Floats(found) => values.copy_from_slice(&found),
+            _ => return Err("wrong answer of the MPI thread".into()),
+        }
+        Ok(())
     }
     fn record(&self, kernel: &'static str, seconds: f64) {
         if let Ok(mut times) = self.times.lock() {
@@ -106,24 +154,54 @@ impl Peers for Link {
     }
 }
 
-fn exchange(world: &SimpleCommunicator, out: Outgoing, counts: &[usize]) -> Reply {
-    let rank = world.rank() as usize;
-    let row = |r: usize| match &out {
-        Outgoing::Each(rows) => &rows[r][..],
-        Outgoing::Same(_) if r == rank => &[],
-        Outgoing::Same(message) => &message[..],
-    };
+/// Largest number of words in one reduction.
+const WORDS: usize = 1 << 24;
+
+fn serve(world: &SimpleCommunicator, request: Request) -> Reply {
+    match request {
+        Request::Each(out, counts) => exchange(world, &out, &counts).map(Answer::Table),
+        Request::Same(message, counts) => broadcast(world, message, &counts).map(Answer::Table),
+        Request::Lengths(own) => {
+            let mut found = vec![0_u64; own.len()];
+            world.all_to_all_into(&own[..], &mut found[..]);
+            Ok(Answer::Lengths(found))
+        }
+        Request::Sum(own) => {
+            let mut found = vec![0_i64; own.len()];
+            for (own, found) in own.chunks(WORDS).zip(found.chunks_mut(WORDS)) {
+                world.all_reduce_into(own, found, SystemOperation::sum());
+            }
+            Ok(Answer::Words(found))
+        }
+        Request::Most(own) => {
+            let mut found = vec![0_f64; own.len()];
+            for (own, found) in own.chunks(WORDS).zip(found.chunks_mut(WORDS)) {
+                world.all_reduce_into(own, found, SystemOperation::max());
+            }
+            Ok(Answer::Floats(found))
+        }
+    }
+}
+
+/// Only ranks with something to say to each other exchange messages.
+fn exchange(
+    world: &SimpleCommunicator,
+    out: &[Vec<f64>],
+    counts: &[usize],
+) -> Result<Table, String> {
     let mut found: Table = counts.iter().map(|&n| vec![0.; n]).collect();
     let mut done = Vec::new();
     let mut received = 0;
-    mpi::request::multiple_scope(2 * counts.len(), |scope, requests| {
+    let sent = out.iter().filter(|row| !row.is_empty()).count();
+    let wanted = counts.iter().filter(|&&n| n > 0).count();
+    mpi::request::multiple_scope(sent + wanted, |scope, requests| {
         let ranks = |r: usize| world.process_at_rank(r as i32);
         for (r, row) in found.iter_mut().enumerate().filter(|(_, v)| !v.is_empty()) {
             requests.add(ranks(r).immediate_receive_into(scope, &mut row[..]));
             received += 1;
         }
-        for r in (0..counts.len()).filter(|&r| !row(r).is_empty()) {
-            requests.add(ranks(r).immediate_send(scope, row(r)));
+        for (r, row) in out.iter().enumerate().filter(|(_, v)| !v.is_empty()) {
+            requests.add(ranks(r).immediate_send(scope, &row[..]));
         }
         requests.wait_all(&mut done);
         let mut full = true;
@@ -137,9 +215,38 @@ fn exchange(world: &SimpleCommunicator, out: Outgoing, counts: &[usize]) -> Repl
     .then_some(())
     .ok_or("short peer message")?;
     drop(done);
-    if let Outgoing::Same(message) = out {
-        found[rank] = message;
+    Ok(found)
+}
+
+fn broadcast(
+    world: &SimpleCommunicator,
+    message: Vec<f64>,
+    counts: &[usize],
+) -> Result<Table, String> {
+    let rank = world.rank() as usize;
+    let mut sizes = Vec::with_capacity(counts.len());
+    let mut offsets = Vec::with_capacity(counts.len());
+    let mut end: Count = 0;
+    for (r, &n) in counts.iter().enumerate() {
+        let n = if r == rank { message.len() } else { n };
+        let n = Count::try_from(n).map_err(|_| "message exceeds the MPI count range")?;
+        sizes.push(n);
+        offsets.push(end);
+        end = end.checked_add(n).ok_or("messages exceed the MPI count range")?;
     }
+    let mut all = vec![0.; end as usize];
+    {
+        let mut target = PartitionMut::new(&mut all[..], &sizes[..], &offsets[..]);
+        world.all_gather_varcount_into(&message[..], &mut target);
+    }
+    let mut rest = &all[..];
+    let mut found = Vec::with_capacity(sizes.len());
+    for (r, &n) in sizes.iter().enumerate() {
+        let (row, more) = rest.split_at(n as usize);
+        rest = more;
+        found.push(if r == rank { Vec::new() } else { row.to_vec() });
+    }
+    found[rank] = message;
     Ok(found)
 }
 
@@ -169,13 +276,14 @@ fn run_with<T: Send>(
         rank,
         size,
         own_polygons,
+        polls: polls(),
         ends: Mutex::new((ask, told)),
     };
     let value = std::thread::scope(|threads| {
         let program = threads.spawn(move || peers::scope(Arc::new(link), work));
         // The link closes its end when the program has finished.
-        while let Ok((out, counts)) = receive(&asked) {
-            if tell.send(exchange(world, out, &counts)).is_err() {
+        while let Ok(request) = receive(&asked, polls()) {
+            if tell.send(serve(world, request)).is_err() {
                 break;
             }
         }

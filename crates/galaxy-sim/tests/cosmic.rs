@@ -284,3 +284,62 @@ fn processes_that_share_the_box_change_nothing() {
         }
     }
 }
+
+#[test]
+fn a_divided_box_has_the_bits_of_a_whole_one() {
+    let wave = |q: f64| 0.05 * (TAU * q).sin();
+    let begin = || waves(16, 0.1, 0.05, wave, wave, |_| 1.0);
+    let results = |universe: &mut Universe| {
+        for _ in 0..3 {
+            universe.step(1.0).unwrap();
+        }
+        universe.weigh().unwrap();
+        let sums = (
+            universe.energy(),
+            universe.momentum(),
+            universe.cell_masses(),
+        );
+        (universe.a, universe.released, universe.repeated, sums)
+    };
+    let mut alone = begin();
+    let wanted = results(&mut alone);
+    for size in [1, 2, 3, 5] {
+        mhd_parallel::peers::local::run(size, |rank| {
+            let start = begin();
+            let count = start.gas.len();
+            let bounds = galaxy_sim::gas::bounds(count, size);
+            let cells = bounds[rank]..bounds[rank + 1];
+            let volumes: Vec<_> = start.gas.mesh.shapes[cells.clone()]
+                .iter()
+                .map(|shape| shape.volume)
+                .collect();
+            let own = (
+                start.gas.sites[cells.clone()].to_vec(),
+                start.gas.cells[cells.clone()].to_vec(),
+            );
+            let mut gas = Gas::divided(BOX, GAMMA, Motion::Flow, count, own, &volumes).unwrap();
+            gas.faint = start.gas.faint;
+            let particles = mhd_parallel::peers::range(rank, size, count);
+            let dark = start.dark[particles.clone()].to_vec();
+            let mut universe =
+                Universe::divided(background(), accuracy(16), 0.1, gas, dark, count).unwrap();
+            assert_eq!(results(&mut universe), wanted, "sums with {size} processes");
+            let (gas, own) = (&universe.gas, universe.gas.own());
+            assert_eq!(own.len(), cells.len());
+            assert!(gas.len() < count || size < 3);
+            for cell in own.clone() {
+                let name = gas.name(cell);
+                let place = cell - own.start;
+                assert_eq!(gas.sites[cell], alone.gas.sites[name]);
+                assert_eq!(gas.cells[cell], alone.gas.cells[name]);
+                assert_eq!(gas.mesh.shapes[cell], alone.gas.mesh.shapes[name]);
+                assert_eq!(universe.pull()[place], alone.pull()[name]);
+            }
+            assert_eq!(universe.dark, alone.dark[particles.clone()]);
+            assert_eq!(universe.pull()[own.len()..], {
+                let pull = &alone.pull()[count..];
+                pull[particles].to_vec()
+            });
+        });
+    }
+}

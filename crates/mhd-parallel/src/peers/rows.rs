@@ -211,8 +211,10 @@ pub fn own_range(len: usize) -> Range<usize> {
 /// Whether `ok` holds on all peers. Without peers it is `ok`.
 pub fn agree(ok: bool) -> bool {
     match current().filter(|p| p.size() > 1) {
-        Some(peers) => share(&*peers, vec![f64::from(u8::from(ok))])
-            .is_ok_and(|all| all.iter().all(|flag| flag == &[1.])),
+        Some(peers) => {
+            let mut bad = [f64::from(u8::from(!ok))];
+            peers.most(&mut bad).is_ok() && bad == [0.]
+        }
         None => ok,
     }
 }

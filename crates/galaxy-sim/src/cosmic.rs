@@ -18,7 +18,7 @@ use cosmology::{
 };
 use mhd_parallel::{
     layout::LocalLayout,
-    peers::{PeerLayout, current, noted, range, share},
+    peers::{self, PeerLayout, Peers, current, exchange_sized, noted, ordered, range, share},
     reduction::Reductions,
 };
 use rayon::prelude::*;
@@ -118,13 +118,16 @@ pub struct Universe {
     pub released: f64,
     /// Smallest cell size over signal speed at the last step of the gas.
     pace: f64,
-    /// g of the cells, then of the dark matter.
+    /// g of the own cells, then of the own dark matter.
     pull: Vec<Vec3>,
     potential: f64,
     /// Scale factor for which `potential` was found.
     weighed: f64,
     /// For each row of `pull`, the rank that found it and the work it took.
     loads: Vec<(usize, f64)>,
+    /// The number of all particles of dark matter, if the processes divide the box.
+    /// Each then holds those of [`range`].
+    divided: Option<usize>,
 }
 
 /// What gravity finds for all matter, in the order of [`Universe::pull`].
@@ -135,13 +138,61 @@ struct Found {
     potential: Option<f64>,
 }
 
+fn failed(error: cosmology::Error) -> String {
+    error.to_string()
+}
+
+/// The matter whose names are in the [`range`] of this process, in their order.
+/// The rounding of the sums on the mesh depends on this order.
+fn by_name(
+    peers: &dyn Peers,
+    own: &[ComovingParticle],
+    count: usize,
+) -> Result<Vec<ComovingParticle>, String> {
+    let (rank, size) = (peers.rank(), peers.size());
+    let name = |p: &ComovingParticle| p.id().entity().counter() as usize;
+    let mine = range(rank, size, count);
+    let mut out = vec![Vec::new(); size];
+    let mut rows: Vec<_> = own
+        .iter()
+        .filter(|p| mine.contains(&name(p)))
+        .copied()
+        .collect();
+    for p in own.iter().filter(|p| !mine.contains(&name(p))) {
+        let row = &mut out[((name(p) + 1) * size - 1) / count];
+        row.extend([name(p) as f64, p.mass()]);
+        row.extend(p.position());
+    }
+    for words in exchange_sized(peers, out)? {
+        for row in words.as_chunks::<5>().0 {
+            let id = ParticleId::new(EntityId::new(0, row[0] as u64));
+            let position = [row[2], row[3], row[4]];
+            let p = ComovingParticle::from_canonical_momentum(id, row[1], position, [0.0; 3]);
+            rows.push(p.map_err(failed)?);
+        }
+    }
+    rows.par_sort_unstable_by_key(name);
+    Ok(rows)
+}
+
 impl Universe {
     pub fn new(
         background: FlatLambdaCdm,
         accuracy: Accuracy,
         a: f64,
+        gas: Gas,
+        dark: Vec<Dark>,
+    ) -> Result<Self, CosmicError> {
+        Self::with(background, accuracy, a, gas, dark, None)
+    }
+
+    fn with(
+        background: FlatLambdaCdm,
+        accuracy: Accuracy,
+        a: f64,
         mut gas: Gas,
         dark: Vec<Dark>,
+        divided: Option<usize>,
     ) -> Result<Self, CosmicError> {
         let width = gas.domain.width;
         if gas.domain.periodic != [true; 3] || width != [width[0]; 3] {
@@ -168,15 +219,37 @@ impl Universe {
             potential: 0.0,
             weighed: a,
             loads: Vec::new(),
+            divided,
         };
         universe.attract(true)?;
         universe.released = 0.0;
         Ok(universe)
     }
 
+    /// A box that the current peers divide. Each gives [`Gas::divided`] and its
+    /// [`range`] of the `count` particles of dark matter. All methods are then
+    /// called by all processes together, and give what one process alone would find.
+    pub fn divided(
+        background: FlatLambdaCdm,
+        accuracy: Accuracy,
+        a: f64,
+        gas: Gas,
+        dark: Vec<Dark>,
+        count: usize,
+    ) -> Result<Self, CosmicError> {
+        let peers = current().ok_or(CosmicError::Setup("no peers divide the box"))?;
+        let own = range(peers.rank(), peers.size(), count).len() == dark.len();
+        if !peers::agree(own && gas.part().is_some()) {
+            return Err(CosmicError::Setup("wrong parts of a divided box"));
+        }
+        Self::with(background, accuracy, a, gas, dark, Some(count))
+    }
+
     /// Finds g at the present positions, and with `weigh` the potential energy.
     fn gravity(&self, weigh: bool) -> Result<Found, CosmicError> {
-        let found = if let Some(peers) = current().filter(|peers| peers.size() > 1) {
+        let found = if let Some(dark) = self.divided {
+            self.solve_own(dark, weigh)
+        } else if let Some(peers) = current().filter(|peers| peers.size() > 1) {
             self.solve(&PeerLayout::new(peers.clone()), weigh, |own| {
                 share(&*peers, own.into_flattened())
             })
@@ -188,6 +261,118 @@ impl Universe {
         found.map_err(CosmicError::Gravity)
     }
 
+    fn mesh(&self) -> Result<ParticleMesh, String> {
+        let s = &self.accuracy;
+        let width = self.gas.domain.width[0];
+        ParticleMesh::gaussian_split_tsc(s.mesh, width, s.softening).map_err(failed)
+    }
+
+    fn split(&self) -> Result<ParticleMesh, String> {
+        let mesh = self.mesh()?.with_short_cutoff(6.0);
+        mesh.and_then(|mesh| mesh.with_octree(self.accuracy.opening, Multipole::Quadrupole))
+            .map_err(failed)
+    }
+
+    /// Gravity of a divided box with `dark` particles of dark matter in all. Every
+    /// process gives its own matter and receives only its own rows.
+    fn solve_own(&self, dark: usize, weigh: bool) -> Result<Found, String> {
+        let peers = current().ok_or("a divided box needs its peers")?;
+        let (rank, size) = (peers.rank(), peers.size());
+        let layout = PeerLayout::new(peers.clone());
+        let gas = &self.gas;
+        let part = gas.part().ok_or("the gas is not divided")?;
+        let (cells, own) = (gas.count(), gas.own());
+        let mine = range(rank, size, dark);
+        let matter = |k: usize| -> Result<ComovingParticle, String> {
+            let (name, mass, position) = match k.checked_sub(own.len()) {
+                None => {
+                    let cell = own.start + k;
+                    (gas.name(cell), gas.cells[cell].mass, gas.home(cell))
+                }
+                Some(k) => {
+                    let p = &self.dark[k];
+                    (cells + mine.start + k, p.mass, p.position)
+                }
+            };
+            let id = ParticleId::new(EntityId::new(0, name as u64));
+            ComovingParticle::from_canonical_momentum(id, mass, position, [0.0; 3]).map_err(failed)
+        };
+        let count = own.len() + self.dark.len();
+        let matter: Result<Vec<_>, _> = (0..count).into_par_iter().map(matter).collect();
+        if !peers::agree(matter.is_ok()) {
+            return Err(matter.err().unwrap_or("another process failed".into()));
+        }
+        let matter = matter?;
+        let split = self.split()?;
+        let field = noted("gravity", || {
+            let (matter, a) = (matter.clone(), self.a);
+            if self.loads.is_empty() {
+                DistributedTreePm::new(&layout, self.background, split, a, matter)
+            } else {
+                let work: Vec<_> = self.loads.iter().map(|load| load.1).collect();
+                DistributedTreePm::with_work(&layout, self.background, split, a, matter, &work)
+            }
+        })?;
+        let forces = field.forces()?;
+        let mut out = vec![Vec::new(); size];
+        for ((particle, force), works) in field.particles().zip(&forces).zip(field.works()) {
+            let name = particle.id().entity().counter() as usize;
+            let owner = match name.checked_sub(cells) {
+                None => part.bounds().partition_point(|&first| first <= name) - 1,
+                // The inverse of `range`.
+                Some(k) => ((k + 1) * size - 1) / dark,
+            };
+            out[owner].push(name as f64);
+            out[owner].extend(force);
+            out[owner].push(works[0]);
+        }
+        let home = std::mem::take(&mut out[rank]);
+        let mut rows = noted("gravity messages", || exchange_sized(&*peers, out))?;
+        rows[rank] = home;
+        let mut pull = vec![[f64::NAN; 3]; count];
+        let mut loads = vec![(0, 0.0); count];
+        let mut found = 0;
+        for (source, words) in rows.iter().enumerate() {
+            for row in words.as_chunks::<5>().0 {
+                let name = row[0] as usize;
+                let place = match name.checked_sub(cells) {
+                    None => name.checked_sub(part.bounds()[rank]),
+                    Some(k) => k.checked_sub(mine.start).map(|k| own.len() + k),
+                };
+                let place = place
+                    .filter(|&k| k < count)
+                    .ok_or("row of another process")?;
+                pull[place] = [row[1], row[2], row[3]];
+                loads[place] = (source, row[4]);
+                found += 1;
+            }
+        }
+        if !peers::agree(found == count) {
+            return Err("the ranks lost particles".into());
+        }
+        let potential = if weigh {
+            Some(noted("gravity energy", || {
+                let near = field.short_potential()?;
+                let [short] = ordered(&*peers, [0.0], |[sum]| {
+                    let rows = field.particles().zip(near);
+                    [rows.fold(sum, |sum, (p, near)| sum + p.mass() * near)]
+                })?;
+                let matter = by_name(&*peers, &matter, cells + dark)?;
+                let constant = self.background.gravitational_constant();
+                let mesh = self.mesh()?;
+                let long = mesh.distributed_mesh_energy(&layout, &matter, constant)?;
+                Ok::<_, String>(long.binding() + 0.5 * short)
+            })?)
+        } else {
+            None
+        };
+        Ok(Found {
+            pull,
+            loads,
+            potential,
+        })
+    }
+
     /// `all` collects what every rank found, in the order of the ranks.
     fn solve<L: Reductions>(
         &self,
@@ -195,7 +380,6 @@ impl Universe {
         weigh: bool,
         all: impl FnOnce(Vec<[f64; 6]>) -> Result<Vec<Vec<f64>>, String>,
     ) -> Result<Found, String> {
-        let failed = |error: cosmology::Error| error.to_string();
         let gas = &self.gas;
         let count = gas.len() + self.dark.len();
         let mass = |i: usize| match i.checked_sub(gas.len()) {
@@ -216,12 +400,7 @@ impl Universe {
                 .collect::<Result<_, _>>()
                 .map_err(failed)
         };
-        let s = &self.accuracy;
-        let mesh = || ParticleMesh::gaussian_split_tsc(s.mesh, gas.domain.width[0], s.softening);
-        let split = mesh()
-            .and_then(|mesh| mesh.with_short_cutoff(6.0))
-            .and_then(|mesh| mesh.with_octree(s.opening, Multipole::Quadrupole))
-            .map_err(failed)?;
+        let split = self.split()?;
         let (a, rank) = (self.a, layout.rank());
         let field = if self.loads.len() == count {
             // Each rank starts with what it had the last time.
@@ -269,9 +448,10 @@ impl Universe {
             let constant = self.background.gravitational_constant();
             let all = matter(&(0..count).collect::<Vec<_>>())?;
             let long = noted("gravity energy", || {
-                mesh().and_then(|mesh| mesh.mesh_energy(&all, constant))
+                let mesh = self.mesh()?;
+                mesh.mesh_energy(&all, constant).map_err(failed)
             });
-            Ok::<_, String>(long.map_err(failed)?.pairs() + 0.5 * short)
+            Ok::<_, String>(long?.pairs() + 0.5 * short)
         });
         let potential = potential.transpose()?;
         Ok(Found {
@@ -315,27 +495,81 @@ impl Universe {
             potential: self.potential,
             ..Energy::default()
         };
-        for cell in &self.gas.cells {
-            energy.thermal += cell.thermal();
-            energy.owed += cell.tracers[OWED];
-            energy.kinetic += cell.energy - cell.thermal();
-        }
-        for p in &self.dark {
-            energy.kinetic += 0.5 * p.mass * dot(p.velocity, p.velocity);
-        }
+        let cells = &self.gas.cells[self.gas.own()];
+        let gas = self.sum([0.0; 3], |sums| {
+            cells.iter().fold(sums, |[thermal, owed, kinetic], cell| {
+                [
+                    thermal + cell.thermal(),
+                    owed + cell.tracers[OWED],
+                    kinetic + (cell.energy - cell.thermal()),
+                ]
+            })
+        });
+        let [kinetic] = self.sum([gas[2]], |[sum]| {
+            let parts = self.dark.iter();
+            let parts = parts.map(|p| 0.5 * p.mass * dot(p.velocity, p.velocity));
+            [parts.fold(sum, |sum, part| sum + part)]
+        });
+        (energy.thermal, energy.owed, energy.kinetic) = (gas[0], gas[1], kinetic);
         energy
+    }
+
+    /// Adds in the order of all matter, which the processes may have divided.
+    fn sum<const N: usize>(
+        &self,
+        start: [f64; N],
+        work: impl FnOnce([f64; N]) -> [f64; N],
+    ) -> [f64; N] {
+        match current().filter(|_| self.divided.is_some()) {
+            Some(peers) => ordered(&*peers, start, work)
+                .unwrap_or_else(|error| panic!("lost contact: {error}")),
+            None => work(start),
+        }
     }
 
     /// Total momentum of gas and dark matter, and the sum of its sizes.
     pub fn momentum(&self) -> (Vec3, f64) {
-        let cells = self.gas.cells.iter().map(|cell| cell.momentum);
-        let dark = self.dark.iter().map(|p| scale(p.mass, p.velocity));
-        cells.chain(dark).fold(([0.0; 3], 0.0), |(sum, size), p| {
-            (shift(sum, 1.0, p), size + dot(p, p).sqrt())
-        })
+        let add = |[x, y, z, size]: [f64; 4], p: Vec3| {
+            let [x, y, z] = shift([x, y, z], 1.0, p);
+            [x, y, z, size + dot(p, p).sqrt()]
+        };
+        let cells = self.gas.cells[self.gas.own()].iter();
+        let sums = self.sum([0.0; 4], |sums| {
+            cells.map(|cell| cell.momentum).fold(sums, add)
+        });
+        let [x, y, z, size] = self.sum(sums, |sums| {
+            let dark = self.dark.iter().map(|p| scale(p.mass, p.velocity));
+            dark.fold(sums, add)
+        });
+        ([x, y, z], size)
     }
 
-    /// Accelerations g of the cells, then of the dark matter.
+    /// The least, the largest and the sum of the masses of all cells.
+    pub fn cell_masses(&self) -> [f64; 3] {
+        let masses = || self.gas.cells[self.gas.own()].iter().map(|cell| cell.mass);
+        let mut ends = [
+            masses().map(|mass| -mass).fold(f64::NEG_INFINITY, f64::max),
+            masses().fold(0.0, f64::max),
+        ];
+        self.most(&mut ends);
+        let [sum] = self.sum([0.0], |[sum]| [masses().fold(sum, |sum, mass| sum + mass)]);
+        [-ends[0], ends[1], sum]
+    }
+
+    /// The largest values of all processes that divide the box.
+    fn most(&self, values: &mut [f64]) {
+        if let Some(peers) = current().filter(|_| self.divided.is_some()) {
+            let done = peers.most(values);
+            done.unwrap_or_else(|error| panic!("lost contact: {error}"));
+        }
+    }
+
+    /// The number of all particles of dark matter.
+    pub fn particles(&self) -> usize {
+        self.divided.unwrap_or(self.dark.len())
+    }
+
+    /// Accelerations g of the own cells, then of the own dark matter.
     pub fn pull(&self) -> &[Vec3] {
         &self.pull
     }
@@ -351,8 +585,10 @@ impl Universe {
             .pull
             .par_iter()
             .map(|g| dot(*g, *g))
-            .reduce(|| 0.0, f64::max)
-            .sqrt();
+            .reduce(|| 0.0, f64::max);
+        let mut strongest = [strongest];
+        self.most(&mut strongest);
+        let strongest = strongest[0].sqrt();
         // The physical acceleration is g / a² and the softening a times as long.
         let fall = expansion * (2.0 * s.fall * s.softening * self.a.powi(3) / strongest).sqrt();
         let flow = f64::from(s.gas_steps) * s.courant * self.pace * self.a * self.a * expansion;
@@ -360,9 +596,9 @@ impl Universe {
     }
 
     fn kick(&mut self, factor: f64) {
-        let (cells, dark) = self.pull.split_at(self.gas.len());
-        self.gas
-            .cells
+        let own = self.gas.own();
+        let (cells, dark) = self.pull.split_at(own.len());
+        self.gas.cells[own]
             .par_iter_mut()
             .zip(cells)
             .for_each(|(cell, g)| cell.kick(scale(factor, *g)));
@@ -403,6 +639,7 @@ impl Universe {
     fn flow(&mut self, whole: f64, strength: f64) -> Result<(), CosmicError> {
         let (mut left, mut part) = (whole, 1.0);
         while left > 0.0 {
+            self.gas.refresh();
             let prepared = self.gas.prepare();
             self.pace = prepared.courant;
             let safe = part * self.accuracy.courant * prepared.courant;
@@ -422,13 +659,13 @@ impl Universe {
             };
             // As in `system`: the work of gravity on mass that moved between
             // cells. The next step of the gas turns it into heat.
-            self.gas
-                .cells
+            let own = self.gas.own();
+            self.gas.cells[own.clone()]
                 .par_iter_mut()
-                .zip(lags)
+                .zip(&lags[own])
                 .zip(&self.pull)
                 .for_each(|((cell, lag), g)| {
-                    cell.tracers[OWED] += strength * dot(lag, *g);
+                    cell.tracers[OWED] += strength * dot(*lag, *g);
                 });
             left = if count == 1.0 { 0.0 } else { left - ds };
             part = 1.0;

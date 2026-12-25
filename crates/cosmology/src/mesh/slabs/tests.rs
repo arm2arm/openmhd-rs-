@@ -1,6 +1,9 @@
 use super::*;
 use crate::{EntityId, ParticleId};
-use mhd_parallel::layout::LocalLayout;
+use mhd_parallel::{
+    layout::LocalLayout,
+    peers::{PeerLayout, current, local},
+};
 use std::num::NonZeroUsize;
 
 #[test]
@@ -28,6 +31,7 @@ fn one_rank_repeats_the_serial_force_bits() {
     ] {
         let mesh = mesh.unwrap();
         let reference = mesh.mesh_forces(&points, 1.3).unwrap();
+        let energy = mesh.mesh_energy(&points, 1.3).unwrap().pairs();
         for n in [1, 3] {
             let layout = LocalLayout(NonZeroUsize::new(n).unwrap());
             let (field, stats) = mesh.distributed_mesh_forces(&layout, &points, 1.3).unwrap();
@@ -37,6 +41,15 @@ fn one_rank_repeats_the_serial_force_bits() {
             }
             assert_eq!(stats.fft_lines, 12 * mesh.side * mesh.side);
             assert_eq!(stats.sources, points.len());
+        }
+        for size in [1, 2, 5] {
+            for found in local::run(size, |rank| {
+                let layout = PeerLayout::new(current().unwrap());
+                let own = &points[block(points.len(), rank, size)];
+                mesh.distributed_mesh_energy(&layout, own, 1.3).unwrap()
+            }) {
+                assert_eq!(found.binding().to_bits(), energy.to_bits());
+            }
         }
     }
 }
