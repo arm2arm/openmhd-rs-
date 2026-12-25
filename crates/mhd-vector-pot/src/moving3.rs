@@ -2874,7 +2874,7 @@ impl PeriodicMhd3 {
         let predictor_sweep = match &reused {
             Some(cached) => Arc::clone(&cached.euler),
             None => Arc::new(noted("sweeps", || {
-                SharedSweeps3::euler(g, old_motion, end_g, dt)
+                SharedSweeps3::for_step(g, old_motion, end_g, None, dt)
             })?),
         };
         observe(StepPhase::HeunPhaseStart);
@@ -2939,11 +2939,11 @@ impl PeriodicMhd3 {
         let heun_sweep = match &reused {
             Some(cached) => Arc::clone(&cached.heun),
             None => Arc::new(noted("sweeps", || {
-                SharedSweeps3::heun(
+                SharedSweeps3::for_step(
                     g,
                     old_motion,
                     end_g,
-                    arrival.magnetic.rates.cells_and_faces(),
+                    Some(arrival.magnetic.rates.cells_and_faces()),
                     dt,
                 )
             })?),

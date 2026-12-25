@@ -338,10 +338,22 @@ fn solve_components(
     condition: bool,
 ) -> Result<(Vec<f64>, Vec<ComponentSweep3>), SweepError3> {
     let n = owners.len();
-    let mut adjacency = vec![Vec::new(); n];
+    // Entries `ends[i]..ends[i + 1]` are the neighbours of owner `i`.
+    let mut ends = vec![0; n + 1];
     for edge in edges {
-        adjacency[edge.left].push(edge.right);
-        adjacency[edge.right].push(edge.left);
+        ends[edge.left + 1] += 1;
+        ends[edge.right + 1] += 1;
+    }
+    for i in 0..n {
+        ends[i + 1] += ends[i];
+    }
+    let mut next = ends.clone();
+    let mut adjacency = vec![0; ends[n]];
+    for edge in edges {
+        for (from, to) in [(edge.left, edge.right), (edge.right, edge.left)] {
+            adjacency[next[from]] = to;
+            next[from] += 1;
+        }
     }
     let mut seen = vec![false; n];
     let mut lambda = vec![0.0; n];
@@ -354,7 +366,7 @@ fn solve_components(
         seen[anchor] = true;
         let mut current = 0;
         while current < nodes.len() {
-            for &other in &adjacency[nodes[current]] {
+            for &other in &adjacency[ends[nodes[current]]..ends[nodes[current] + 1]] {
                 if !seen[other] {
                     seen[other] = true;
                     nodes.push(other);
@@ -476,7 +488,7 @@ impl SharedSweeps3 {
         end: &ValidatedGeometry3,
         dt: f64,
     ) -> Result<Self, SweepError3> {
-        Self::build::<LocalLayout>(start, old, end, None, dt, None, CLOSURE)
+        Self::build::<LocalLayout>(start, old, end, None, dt, None, CLOSURE, true)
     }
     /// Endpoint trapezoid on the canonical face-key union for the final state.
     pub fn heun(
@@ -486,7 +498,19 @@ impl SharedSweeps3 {
         new: &MotionRates3,
         dt: f64,
     ) -> Result<Self, SweepError3> {
-        Self::build::<LocalLayout>(start, old, end, Some(new), dt, None, CLOSURE)
+        Self::build::<LocalLayout>(start, old, end, Some(new), dt, None, CLOSURE, true)
+    }
+    /// [`Self::heun`] with the rates `new`, or [`Self::euler`] without them,
+    /// but without the condition of the graph. It needs a second solve that
+    /// takes longer than the first, and is NaN here. All else has equal bits.
+    pub fn for_step(
+        start: &ValidatedGeometry3,
+        old: &MotionRates3,
+        end: &ValidatedGeometry3,
+        new: Option<&MotionRates3>,
+        dt: f64,
+    ) -> Result<Self, SweepError3> {
+        Self::build::<LocalLayout>(start, old, end, new, dt, None, CLOSURE, false)
     }
     /// Rank-owned endpoint flux quadrature and graph-edge corrections.
     /// Supply endpoint rates for Heun or omit them for Euler. The small grounded
@@ -500,13 +524,23 @@ impl SharedSweeps3 {
         owners: &Partition,
         layout: &L,
     ) -> Result<Self, SweepError3> {
-        Self::build(start, old, end, new, dt, Some((owners, layout)), CLOSURE)
+        Self::build(
+            start,
+            old,
+            end,
+            new,
+            dt,
+            Some((owners, layout)),
+            CLOSURE,
+            true,
+        )
     }
 
     pub fn faces(&self) -> &BTreeMap<FaceKey3, FaceSweep3> {
         &self.faces
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn build<L: Layout>(
         start: &ValidatedGeometry3,
         old: &MotionRates3,
@@ -515,6 +549,7 @@ impl SharedSweeps3 {
         dt: f64,
         execution: Option<(&Partition, &L)>,
         refine_above: f64,
+        condition: bool,
     ) -> Result<Self, SweepError3> {
         if !dt.is_finite() || dt <= 0.0 {
             return Err(SweepError3::InvalidTimestep);
@@ -640,7 +675,7 @@ impl SharedSweeps3 {
                 },
             )
         };
-        let (lambda, components) = solve_components(&owners, &defect, &scales, &edges, true)?;
+        let (lambda, components) = solve_components(&owners, &defect, &scales, &edges, condition)?;
         let mut corrections = graph_rows(&lambda)?;
         let mut refinements = 0;
         let max_corrected_relative_defect = loop {
@@ -688,7 +723,7 @@ impl SharedSweeps3 {
                     *r -= share;
                 }
             }
-            // Only the first solve reports the condition of the graph.
+            // Only the first solve can report the condition of the graph.
             let (lambda, _) = solve_components(&owners, &remainder, &scales, &edges, false)?;
             for ([total], [more]) in corrections.iter_mut().zip(graph_rows(&lambda)?) {
                 *total += more;
@@ -855,9 +890,13 @@ mod tests {
         );
     }
 
-    /// Defects of one Heun interval of the registered shear, first with one
-    /// solve and then with its remainder corrected.
-    fn shear_defects(n: usize, dt: f64) -> [f64; 2] {
+    /// Call `work` with the geometry and motion at both ends of one interval
+    /// of the registered shear.
+    fn shear<T>(
+        n: usize,
+        dt: f64,
+        work: impl Fn([(&ValidatedGeometry3, &MotionRates3); 2]) -> T,
+    ) -> T {
         use crate::three_d::{
             Boundary3, Domain3, Generator3, HalfSpaceOracle3, generator_endpoints3,
             prescribed_motion_rates3,
@@ -894,16 +933,44 @@ mod tests {
         let end = build(&generator_endpoints3(&start, &speeds, dt).unwrap());
         let old = prescribed_motion_rates3(&start, &speeds, [0.; 3]).unwrap();
         let new = prescribed_motion_rates3(&end, &speeds, [0.; 3]).unwrap();
-        [CLOSURE, 0.].map(|above| {
-            let (new, local) = (Some(&new), None::<(&Partition, &LocalLayout)>);
-            let sweep = SharedSweeps3::build(&start, &old, &end, new, dt, local, above).unwrap();
-            sweep.max_corrected_relative_defect
-        })
+        work([(&start, &old), (&end, &new)])
+    }
+
+    #[test]
+    fn a_step_differs_only_in_the_condition() {
+        let dt = 1. / 400.;
+        shear(8, dt, |[(start, old), (end, new)]| {
+            let pairs = [
+                (SharedSweeps3::euler(start, old, end, dt), None),
+                (SharedSweeps3::heun(start, old, end, new, dt), Some(new)),
+            ];
+            for (full, new) in pairs {
+                let full = full.unwrap();
+                let step = SharedSweeps3::for_step(start, old, end, new, dt).unwrap();
+                let bits = |s: &SharedSweeps3| -> Vec<_> {
+                    let faces = s.faces.values();
+                    faces
+                        .map(|f| [f.raw, f.correction, f.weight].map(f64::to_bits))
+                        .collect()
+                };
+                assert_eq!(bits(&full), bits(&step));
+                assert!(full.components[0].grounded_condition_inf > 1.);
+                assert!(step.components[0].grounded_condition_inf.is_nan());
+            }
+        });
     }
 
     #[test]
     fn correcting_the_remainder_closes_cells_more_tightly() {
-        let [first, refined] = shear_defects(8, 1. / 400.);
+        // First with one solve and then with its remainder corrected.
+        let dt = 1. / 400.;
+        let [first, refined] = shear(8, dt, |[(start, old), (end, new)]| {
+            [CLOSURE, 0.].map(|above| {
+                let (new, local) = (Some(new), None::<(&Partition, &LocalLayout)>);
+                let sweep = SharedSweeps3::build(start, old, end, new, dt, local, above, true);
+                sweep.unwrap().max_corrected_relative_defect
+            })
+        });
         assert!(refined < 0.1 * first, "{first:.3e} {refined:.3e}");
     }
 
