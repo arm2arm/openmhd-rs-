@@ -583,6 +583,16 @@ impl IndexedPeriodicFaces3 {
     }
 }
 
+/// What a process keeps of a mesh that several build together.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Keep {
+    Everything,
+    /// All faces, but polygons and supports of the own cells only.
+    OwnPolygons,
+    /// As above, without the faces away from the own cells.
+    NearFaces,
+}
+
 impl HalfSpaceOracle3 {
     pub const MAX_INDEXED_GENERATORS: usize = if cfg!(feature = "large-geometry-budget") {
         64 * 64 * 64
@@ -606,7 +616,7 @@ impl HalfSpaceOracle3 {
         sites: &[Generator3],
         peers: Option<&dyn Peers>,
     ) -> Result<SupportedGeometry3> {
-        Self::build_supported_among(domain, sites, peers, false)
+        Self::build_supported_among(domain, sites, peers, Keep::Everything)
     }
 
     /// As [`Self::build_supported_indexed_periodic_with`], but a process
@@ -617,18 +627,30 @@ impl HalfSpaceOracle3 {
         sites: &[Generator3],
         peers: &dyn Peers,
     ) -> Result<SupportedGeometry3> {
-        Self::build_supported_among(domain, sites, Some(peers), true)
+        Self::build_supported_among(domain, sites, Some(peers), Keep::OwnPolygons)
+    }
+
+    /// As [`Self::build_supported_indexed_periodic_divided`], but a process
+    /// also drops the faces that touch neither its own cells nor their
+    /// neighbours. The others are numbered in their usual order. See
+    /// [`ValidatedGeometry3::near`].
+    pub fn build_supported_indexed_periodic_near(
+        domain: Domain3,
+        sites: &[Generator3],
+        peers: &dyn Peers,
+    ) -> Result<SupportedGeometry3> {
+        Self::build_supported_among(domain, sites, Some(peers), Keep::NearFaces)
     }
 
     fn build_supported_among(
         domain: Domain3,
         sites: &[Generator3],
         peers: Option<&dyn Peers>,
-        divided: bool,
+        keep: Keep,
     ) -> Result<SupportedGeometry3> {
         let mut support = Vec::new();
         let (geometry, own) =
-            Self::clip_indexed_periodic(domain, sites, Some(&mut support), peers, divided)?;
+            Self::clip_indexed_periodic(domain, sites, Some(&mut support), peers, keep)?;
         Ok(SupportedGeometry3 {
             geometry,
             support,
@@ -644,7 +666,7 @@ impl HalfSpaceOracle3 {
         domain: Domain3,
         sites: &[Generator3],
     ) -> Result<ValidatedGeometry3> {
-        Ok(Self::clip_indexed_periodic(domain, sites, None, None, false)?.0)
+        Ok(Self::clip_indexed_periodic(domain, sites, None, None, Keep::Everything)?.0)
     }
 
     fn clip_indexed_periodic(
@@ -652,19 +674,20 @@ impl HalfSpaceOracle3 {
         sites: &[Generator3],
         support: Option<&mut Vec<FaceSupport3>>,
         peers: Option<&dyn Peers>,
-        divided: bool,
+        keep: Keep,
     ) -> Result<(ValidatedGeometry3, Option<Vec<usize>>)> {
         let cloud = timed(peers, "cell search", || {
             IndexedPeriodicFaces3::new(domain, sites)
         })?;
         let work = cloud.clipping(support.is_some());
         if let Some(peers) = peers.filter(|p| p.size() > 1) {
-            let shared = share::build(&work, peers, divided)
+            let shared = share::build(&work, peers, keep != Keep::Everything)
                 .map_err(|_| GeometryError3::InvalidTopology("shared cells"))?;
             if let Some(parts) = shared {
                 return timed(Some(peers), "cell faces", || {
-                    if divided {
-                        return share::publish(domain, cloud.length, parts, support, peers)
+                    if keep != Keep::Everything {
+                        let near = keep == Keep::NearFaces;
+                        return share::publish(domain, cloud.length, parts, support, peers, near)
                             .map(|(geometry, own)| (geometry, Some(own)));
                     }
                     assembly::publish_closed(domain, cloud.length, parts, support)

@@ -1016,6 +1016,13 @@ impl StageGeometry<'_> {
             && route.is_none()
             && active_faces.is_none()
             && !self.epoch.fits.restricted();
+        // The own cells and the cells with rows if the peers keep near faces.
+        let near = g.near();
+        if near.is_some() && (!divided || self.epoch.face_fits.is_none()) {
+            return Err("near faces require the divided stage of cell averages".into());
+        }
+        let has_rows = |i: usize| near.is_none_or(|near| near.cells()[i]);
+        let is_counted = |left: usize| near.is_none_or(|near| near.own().contains(&left));
         let traces_of = |only: Option<&[usize]>| {
             let fits = self.epoch.face_fits.as_ref();
             fits.map(|fits| fits.reconstruct(&self.epoch.fits, &averages, only))
@@ -1104,7 +1111,8 @@ impl StageGeometry<'_> {
             r.transport.agree_bytes(&[u8::from(slopes.is_ok())])?;
             slopes?
         } else if divided {
-            peers::try_map_shared(
+            divided::map_shared(
+                near.is_some(),
                 n,
                 |i| -> Result<_> {
                     let fit = op.fit(i)?;
@@ -1164,13 +1172,18 @@ impl StageGeometry<'_> {
                 let gradient = |i| gradients(&self.epoch.fits.fit(i)?.linear, &values);
                 let grad: Vec<_> = if divided {
                     let write = |row: &[Vec3; 1], out: &mut Vec<f64>| out.extend(row[0]);
-                    peers::try_map_shared(n, gradient, write, |words| Some([words.floats()?]))?
+                    divided::map_shared(near.is_some(), n, gradient, write, |words| {
+                        Some([words.floats()?])
+                    })?
                 } else {
                     parallel::map(n, gradient)
                         .into_iter()
                         .collect::<Result<_>>()?
                 };
                 let lim = parallel::map(n, |i| {
+                    if !has_rows(i) {
+                        return [[0.; 3]; 1];
+                    }
                     limited_on_faces(mesh, i, &values, &grad, false, limiter_faces)
                 });
                 Ok((values, lim))
@@ -1201,7 +1214,11 @@ impl StageGeometry<'_> {
                 } else {
                     Donor::Linear(parallel::map(inputs.map_or(n, |s| s.donors.len()), |k| {
                         let i = inputs.map_or(k, |s| s.donors[k]);
-                        if op.donor(i) { limit(i) } else { [[0.; 3]; 3] }
+                        if op.donor(i) && has_rows(i) {
+                            limit(i)
+                        } else {
+                            [[0.; 3]; 3]
+                        }
                     }))
                 }
             }
@@ -1552,10 +1569,11 @@ impl StageGeometry<'_> {
         // their original order to preserve each cell's floating-point sum.
         let scatter = |j: usize, result: Result<distributed::Solution>| -> Result<()> {
             let (entry, target, sample, fallback, face_dual, donor) = result?;
-            if active.as_ref().is_none_or(|mask| mask[j]) {
+            let f = mesh.endpoints_at(j);
+            let counted = is_counted(f.left);
+            if counted && active.as_ref().is_none_or(|mask| mask[j]) {
                 riemann_solves += 1 + usize::from(donor);
             }
-            let f = mesh.endpoints_at(j);
             let l = f.left;
             let r = f.right.expect("periodic operator");
             if l != r {
@@ -1569,12 +1587,14 @@ impl StageGeometry<'_> {
                     let (high, low) = if right_high { (r, l) } else { (l, r) };
                     rates.shocked[high] = true;
                     rates.pre_shock[low] = true;
-                    rates.shock_faces += 1;
+                    rates.shock_faces += usize::from(counted);
                 }
             }
             face_rows.push(entry);
             solutions.push(sample);
-            face_reconstruction_fallbacks += fallback;
+            if counted {
+                face_reconstruction_fallbacks += fallback;
+            }
             Ok(())
         };
         let mut local_counts = Vec::new();
@@ -1585,6 +1605,47 @@ impl StageGeometry<'_> {
             local_counts = route.visit(mesh, solve_face, scatter)?;
         } else if let Some(layout) = ranks {
             distributed::visit(mesh, layout, solve_face, scatter)?;
+        } else if near.is_some() {
+            // Each process solves for the faces of its own cells. Two of them
+            // solve for a face between their cells and get the same rates.
+            let own: Vec<_> = (0..mesh.face_count())
+                .filter(|&j| g.is_own_face(j))
+                .collect();
+            let solve = || -> Result<Vec<_>> {
+                let (ids, slots) = divided::endpoints(mesh, own.iter().copied());
+                let traces = traces_of(Some(&ids))?;
+                parallel::map_indexed(own.len(), STAGE_GRAIN, |k| {
+                    solve_with(&traces, Some(&slots), own[k])
+                })
+                .into_iter()
+                .collect()
+            };
+            let mut scatter = scatter;
+            let solved = solve().and_then(|rows| {
+                let mut rows = own.iter().zip(rows).peekable();
+                (0..mesh.face_count()).try_for_each(|j| {
+                    let row = rows.next_if(|(k, _)| **k == j).map(|(_, row)| row);
+                    let other = || divided::unknown_solution(entropy.is_some());
+                    scatter(j, Ok(row.unwrap_or_else(other)))
+                })
+            });
+            let mut counts = [
+                riemann_solves,
+                face_reconstruction_fallbacks,
+                dual.as_ref().map_or(0, |rates| rates.shock_faces),
+            ];
+            let (mut high, mut low) = (Vec::new(), Vec::new());
+            let marks: [&mut [bool]; 2] = match dual.as_mut() {
+                Some(rates) => [&mut rates.shocked, &mut rates.pre_shock],
+                None => [&mut high, &mut low],
+            };
+            let joined = divided::join_faces(solved.is_ok(), &mut counts, marks);
+            solved?;
+            joined?;
+            [riemann_solves, face_reconstruction_fallbacks, _] = counts;
+            if let Some(rates) = dual.as_mut() {
+                rates.shock_faces = counts[2];
+            }
         } else if divided {
             let solve = |own: Range<usize>| -> Result<Vec<_>> {
                 let (ids, slots) = divided::endpoints(mesh, own.clone());
@@ -1617,7 +1678,9 @@ impl StageGeometry<'_> {
         if let Some(stamp) = after_flux {
             *stamp = Instant::now();
         }
-        if entropy.is_some() && !entropy_rows.iter().all(|x| x[0].is_finite()) {
+        let mut entropies = entropy_rows.iter().enumerate();
+        let finite = entropies.all(|(j, x)| x[0].is_finite() || !g.is_own_face(j));
+        if !magnetic::agreed(entropy.is_some() && near.is_some(), finite) {
             return Err("nonfinite entropy flux".into());
         }
         // The keyed face and cell maps are built while the cell rates are evaluated.
@@ -1863,12 +1926,17 @@ impl StageGeometry<'_> {
                 if !publish {
                     return (BTreeMap::new(), BTreeMap::new(), None, BTreeMap::new());
                 }
-                let keyed = |rows: &[[f64; 8]]| -> BTreeMap<_, _> {
-                    g.face_keys().zip(rows.iter().copied()).collect()
-                };
-                let face_flux = keyed(&face_rows);
-                let entropy_flux: BTreeMap<_, _> =
-                    g.face_keys().zip(entropy_rows.iter().copied()).collect();
+                // Without the faces whose rates only other processes have.
+                fn keyed<const N: usize>(
+                    g: &ValidatedGeometry3,
+                    rows: &[[f64; N]],
+                ) -> BTreeMap<FaceKey3, [f64; N]> {
+                    let own = |&(j, _): &(usize, _)| g.is_own_face(j);
+                    let rows = g.face_keys().zip(rows.iter().copied()).enumerate();
+                    rows.filter(own).map(|(_, row)| row).collect()
+                }
+                let face_flux = keyed(g, &face_rows);
+                let entropy_flux = keyed(g, &entropy_rows);
                 let cells = |rows: &[[f64; 1]]| -> BTreeMap<_, _> {
                     mesh.cell_metrics()
                         .map(|c| c.id)
@@ -1915,7 +1983,7 @@ impl StageGeometry<'_> {
                     };
                     if divided {
                         let (write, read) = (divided::write_rate, divided::read_rate);
-                        for row in peers::try_map_shared(n, cell_rate, write, read)? {
+                        for row in divided::map_shared(near.is_some(), n, cell_rate, write, read)? {
                             collect(0, Ok(row))?;
                         }
                     } else {

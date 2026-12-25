@@ -234,8 +234,9 @@ mod tests {
                 edges.push(Edge {
                     left: i,
                     right,
+                    raw: 0.,
                     weight,
-                    key,
+                    key: Some(key),
                 });
             }
         }

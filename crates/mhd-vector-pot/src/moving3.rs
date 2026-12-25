@@ -630,6 +630,37 @@ impl PathStart {
     }
 }
 
+/// The faces of a mesh that each peer keeps.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Faces {
+    Complete,
+    /// All faces, but only the polygons at the own cells.
+    OwnPolygons,
+    /// Only the faces of the own cells and their neighbours.
+    Near,
+}
+
+impl CoupledMethods3 {
+    /// Whether a step of `count` cells reads only the faces of the own cells
+    /// and their neighbours. The metric fits need no faces, and the solve has
+    /// to divide the cells like the mesh.
+    fn near_faces(self, count: usize, size: usize) -> bool {
+        matches!(
+            self.magnetic,
+            MagneticReconstruction3::PeriodicMetric
+                | MagneticReconstruction3::PeriodicMetricCompact
+        ) && matches!(
+            self.face,
+            FaceReconstruction3::QuadraticCellAverages
+                | FaceReconstruction3::CompactCellAverages
+                | FaceReconstruction3::CompactCellAveragesHlld
+                | FaceReconstruction3::BlendedCellAverages
+                | FaceReconstruction3::WideCenterCompactJump
+        ) && self.induction != InductionTransport3::LowDissipationPoint
+            && projection::follows_ranges(count, self.correction, size)
+    }
+}
+
 impl Epoch {
     /// An unchanged velocity alone is insufficient. Preserve even signed-zero
     /// coordinates and the lifted image used by the face and restart ledgers.
@@ -700,7 +731,8 @@ impl Epoch {
         {
             return Err("cell owners changed on smooth path".into());
         }
-        if old.face_keys().ne(new.face_keys()) {
+        let divided = old.near().is_some() || new.near().is_some();
+        if !magnetic::agreed(divided, old.face_keys().eq(new.face_keys())) {
             return Err("face keys changed on smooth path".into());
         }
         if let Some(start) = window {
@@ -730,21 +762,24 @@ impl Epoch {
         domain: Domain3,
         sites: &[Generator3],
     ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
-        Self::support_with(domain, sites, None, false)
+        Self::support_with(domain, sites, None, Faces::Complete)
     }
 
     fn support_with(
         domain: Domain3,
         sites: &[Generator3],
         peers: Option<&dyn parallel::peers::Peers>,
-        divided: bool,
+        faces: Faces,
     ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
-        let several = peers.filter(|p| p.size() > 1 && divided);
+        let several = peers.filter(|p| p.size() > 1 && faces != Faces::Complete);
         match (
             HalfSpaceOracle3::try_supported_product(domain, sites)?,
             several,
         ) {
             (Some(product), _) => Ok(product),
+            (None, Some(peers)) if sites.len() > 343 && faces == Faces::Near => {
+                HalfSpaceOracle3::build_supported_indexed_periodic_near(domain, sites, peers)
+            }
             (None, Some(peers)) if sites.len() > 343 => {
                 HalfSpaceOracle3::build_supported_indexed_periodic_divided(domain, sites, peers)
             }
@@ -778,9 +813,9 @@ impl Epoch {
         // communicates.
         let peers = parallel::peers::current();
         let peers = peers.as_deref();
-        let build = |divided| -> Result<Self> {
+        let build = |faces| -> Result<Self> {
             let support = timed(peers, "cells", || {
-                Self::support_with(domain, sites, peers, divided)
+                Self::support_with(domain, sites, peers, faces)
             })?;
             timed(peers, "operators", || {
                 Self::from_support(support, velocity, methods, translation)
@@ -794,8 +829,19 @@ impl Epoch {
                 MagneticReconstruction3::PeriodicMetricCubic
                     | MagneticReconstruction3::PeriodicMetricCubicWide
             );
-        match build(divided) {
-            Err(error) if error.is::<magnetic::DividedPolygons>() => build(false),
+        let faces = match peers {
+            Some(peers) if divided && translation.is_none() => {
+                if methods.near_faces(sites.len(), peers.size()) {
+                    Faces::Near
+                } else {
+                    Faces::OwnPolygons
+                }
+            }
+            _ if divided => Faces::OwnPolygons,
+            _ => Faces::Complete,
+        };
+        match build(faces) {
+            Err(error) if error.is::<magnetic::DividedPolygons>() => build(Faces::Complete),
             built => built,
         }
     }
@@ -1212,12 +1258,14 @@ struct StationarySweeps {
 
 /// Whether no face of `geometry` moves any volume under `rates`.
 fn volume_still(geometry: &ValidatedGeometry3, rates: &MotionRates3) -> Result<bool> {
-    for i in 0..geometry.faces().len() {
+    let mut still = true;
+    for i in (0..geometry.faces().len()).filter(|&i| geometry.is_own_face(i)) {
         if rates.face(geometry.face_ref(i)?)?.volume_flux != 0. {
-            return Ok(false);
+            still = false;
+            break;
         }
     }
-    Ok(true)
+    Ok(magnetic::agreed(geometry.near().is_some(), still))
 }
 
 const SPLIT_TRANSLATED_METRIC: CoupledMethods3 = CoupledMethods3 {
@@ -3170,22 +3218,44 @@ mod tests {
                 sim.step(0.5 * step).unwrap();
             }
             // Peers build a mesh together from 344 cells on.
-            let peers = parallel::peers::current();
-            let several = peers.is_some_and(|p| p.own_polygons()) && sites.len() > 343;
+            let peers_now = parallel::peers::current();
+            let own_polygons = peers_now.as_ref().is_some_and(|p| p.own_polygons());
+            let several = own_polygons && sites.len() > 343;
             assert_eq!(sim.epoch.support.own_faces().is_some(), several);
+            let size = peers_now.as_ref().map_or(1, |p| p.size());
+            let near = sim.geometry().near().is_some();
+            assert_eq!(near, several && methods.near_faces(sites.len(), size));
             let geometry: Vec<_> = sim.epoch.magnetic.samples().mesh().cells().to_vec();
             // Debug output of binary64 names every value uniquely.
             let rates = &sim.staged;
-            format!(
-                "{:?} {:?} {:?} {:?} {:?} {} {:?} {geometry:?}",
+            let divergences =
+                crate::operators3::independent_divergences(sim.geometry(), &[sim.field()]).unwrap();
+            let divergence = &divergences[0];
+            let cells = format!(
+                "{:?} {:?} {:?} {:?} {} {} {:?} {geometry:?} {:?} {:?} {:?} {:?}",
                 sim.state,
                 rates.raw,
                 rates.chi,
                 rates.defect,
-                rates.face_rows,
                 rates.riemann_solves,
-                rates.dual.as_ref().map(|d| (&d.entropy_flux, &d.shocked)),
-            )
+                rates.face_reconstruction_fallbacks,
+                rates.dual.as_ref().map(|d| (&d.shocked, d.shock_faces)),
+                divergence.cell_ls,
+                divergence.face_mean,
+                divergence.face_limited,
+                (!dual).then(|| sim.checkpoint_bytes(b"test").unwrap()),
+            );
+            // A process with near faces has the rates at its own cells.
+            let g = sim.geometry();
+            let own = |&j: &usize| g.is_own_face(j);
+            let entropy = |key| rates.dual.as_ref().map(|d| d.entropy_flux[&key]);
+            let faces: BTreeMap<_, _> = (0..g.faces().len())
+                .filter(own)
+                .map(|j| (g.faces()[j].key, j))
+                .map(|(key, j)| (key, (rates.face_rows[j], entropy(key))))
+                .collect();
+            assert!(faces.keys().eq(rates.face_flux.keys()));
+            (cells, faces, near)
         };
         let methods = |face, induction| CoupledMethods3 {
             face,
@@ -3202,6 +3272,11 @@ mod tests {
             correction: InductionCorrection3::MeshScaledResidualLattice,
             ..methods(averages, upwind)
         };
+        // Without the lattice solve any number of peers can keep near faces.
+        let wide = CoupledMethods3 {
+            magnetic: MagneticReconstruction3::PeriodicMetricCompact,
+            ..methods(averages, upwind)
+        };
         let (few, many) = (cubic_jitter_sites(), irregular_planes(8));
         for (sites, methods, moving, dual) in [
             (&few, methods(averages, upwind), true, false),
@@ -3209,15 +3284,19 @@ mod tests {
             (&few, methods(limited, point), false, false),
             (&many, ladder, true, false),
             (&many, ladder, false, false),
+            (&many, wide, true, false),
+            (&many, wide, false, true),
         ] {
             let alone = run(sites, methods, moving, dual);
             let again = |_| run(sites, methods, moving, dual);
             let whole = parallel::peers::local::run(3, again);
-            for found in whole
-                .iter()
-                .chain(&parallel::peers::local::run_divided(3, again))
-            {
-                assert!(*found == alone, "{} {methods:?}", sites.len());
+            let divided = [2, 3].map(|size| parallel::peers::local::run_divided(size, again));
+            for found in whole.iter().chain(divided.iter().flatten()) {
+                assert!(found.0 == alone.0, "{} {methods:?}", sites.len());
+                assert!(found.2 || found.1.len() == alone.1.len());
+                for (key, row) in &found.1 {
+                    assert_eq!(row, &alone.1[key]);
+                }
             }
         }
     }

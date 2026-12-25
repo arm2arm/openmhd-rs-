@@ -103,7 +103,9 @@ pub fn current() -> Option<Arc<dyn Peers>> {
 }
 
 mod rows;
-pub use rows::{Words, agree, range, share_rows, try_map_shared, try_ranges_shared};
+pub use rows::{
+    Words, agree, range, share_rows, try_map_shared, try_own_shared, try_ranges_shared,
+};
 
 /// Peers inside one process, one thread each, for tests.
 pub mod local {

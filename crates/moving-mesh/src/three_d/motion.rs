@@ -1,13 +1,14 @@
 //! Instantaneous Reynolds rates on a smooth branch of an accepted Voronoi geometry.
 use super::moments::{Sum, add, dot, norm, scale, sub};
 use super::{
-    Boundary3, CellRef3, FaceRef3, GeometryEpoch3, GeometryError3, SharedFace3, ValidatedGeometry3,
-    Vec3,
+    Boundary3, CellRef3, FaceRef3, GeometryEpoch3, GeometryError3, Near3, SharedFace3,
+    ValidatedGeometry3, Vec3,
 };
 mod local;
 mod owned;
 use galaxy_types::CellId;
 pub use local::{LocalMotionPlan3, LocalMotionRates3};
+use mhd_parallel::peers;
 use std::collections::BTreeMap;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -20,6 +21,16 @@ pub struct FaceMotionRate3 {
     pub volume_flux: f64,
     /// Integral of (x - face_centroid) times normal speed over this face.
     pub central_moment_flux: Vec3,
+}
+
+impl FaceMotionRate3 {
+    /// A face away from the own cells of a peer.
+    const UNKNOWN: Self = Self {
+        normal_speed: f64::NAN,
+        normal_speed_gradient: [f64::NAN; 3],
+        volume_flux: f64::NAN,
+        central_moment_flux: [f64::NAN; 3],
+    };
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -232,7 +243,9 @@ pub fn prescribed_motion_rates3(
     // The oracle already retained this lifted difference from the exact image
     // geometry, including the full box span on a periodic self-face.
     let mut separations = vec![[0.0; 3]; geometry.faces().len()];
-    for cell in geometry.cells() {
+    let near = geometry.near().map(Near3::cells);
+    let present = |&(i, _): &(usize, _)| near.is_none_or(|near| near[i]);
+    for (_, cell) in geometry.cells().iter().enumerate().filter(present) {
         for inc in cell
             .checked_incidences()
             .map_err(|_| MotionRateError3::Unrepresentable("missing cell incidences"))?
@@ -242,7 +255,13 @@ pub fn prescribed_motion_rates3(
             }
         }
     }
-    let faces: Vec<_> = crate::parallel::map(geometry.faces().len(), |i| {
+    let own = geometry.near().map(Near3::own);
+    let is_own = |i: u32| own.as_ref().is_none_or(|own| own.contains(&(i as usize)));
+    let faces = crate::parallel::map(geometry.faces().len(), |i| {
+        let face = &geometry.faces()[i];
+        if !is_own(face.left) && !face.right.is_some_and(is_own) {
+            return Ok(FaceMotionRate3::UNKNOWN);
+        }
         face_rate(
             &geometry.faces()[i],
             separations[i],
@@ -256,12 +275,39 @@ pub fn prescribed_motion_rates3(
         )
     })
     .into_iter()
-    .collect::<Result<_, _>>()?;
-    let cells = crate::parallel::map(geometry.cells().len(), |i| {
-        cell_rate(&geometry.cells()[i], geometry.faces(), &faces)
-    })
-    .into_iter()
-    .collect::<Result<Vec<_>, MotionRateError3>>()?;
+    .collect::<Result<Vec<_>, _>>();
+    let rate = |i: usize, faces: &[FaceMotionRate3]| {
+        cell_rate(&geometry.cells()[i], geometry.faces(), faces)
+    };
+    let count = geometry.cells().len();
+    let (faces, cells) = match own {
+        None => {
+            let faces = faces?;
+            let cells = crate::parallel::map(count, |i| rate(i, &faces));
+            (faces, cells.into_iter().collect::<Result<Vec<_>, _>>()?)
+        }
+        Some(own) => {
+            // Each peer has the faces of its own cells. An error of one
+            // peer is an error of all.
+            let failed = MotionRateError3::Unrepresentable("cell motion of a peer");
+            let peers = peers::current().ok_or(failed)?;
+            let mine = faces.as_ref().ok().and_then(|faces| {
+                let cells = crate::parallel::map(own.len(), |k| rate(own.start + k, faces));
+                cells.into_iter().collect::<Result<Vec<_>, _>>().ok()
+            });
+            let write = |c: &CellMotionRate3, out: &mut Vec<f64>| {
+                out.push(c.volume_rate);
+                out.extend(c.centroid_velocity);
+            };
+            let cells = peers::share_rows(&*peers, count, mine, write, |words| {
+                Some(CellMotionRate3 {
+                    volume_rate: words.float()?,
+                    centroid_velocity: words.floats()?,
+                })
+            });
+            (faces?, cells.ok_or(failed)?)
+        }
+    };
     Ok(MotionRates3 {
         epoch: geometry.epoch(),
         trajectory_digest,

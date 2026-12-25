@@ -72,6 +72,8 @@ pub struct OperatorMesh3 {
     restored: OnceLock<Rows>,
     // Independent side counts from metric closure on a restricted build.
     degrees: Vec<u32>,
+    /// The only cells with rows if a peer keeps no other faces.
+    near: Option<Arc<[bool]>>,
 }
 #[derive(Debug, Clone)]
 pub struct MeshFit3 {
@@ -187,6 +189,11 @@ impl OperatorMesh3 {
             Some(Surfaces::Shared { support, .. }) => Cells::shared(support),
             _ => Cells::dense(g),
         };
+        // Among peers with near faces only, the other cells have no rows.
+        let near = g.near().map(|near| Arc::from(near.cells()));
+        if near.is_some() && (keep.is_some() || read.is_some()) {
+            return Err(FitError3::InvalidSample);
+        }
         let faces = view.unwrap_or_else(|| {
             Surfaces::Stored(
                 (0..g.face_count())
@@ -194,7 +201,7 @@ impl OperatorMesh3 {
                     .collect(),
             )
         });
-        Self::assemble(g.domain(), cells, faces, keep, read)
+        Self::assemble(g.domain(), cells, faces, keep, near, read)
     }
     /// A shared-face metric view, including checked incidence and closure.
     /// Imported metrics need their own geometric provenance.
@@ -209,6 +216,7 @@ impl OperatorMesh3 {
             Surfaces::Stored(faces),
             None,
             None,
+            None,
         )
     }
     fn assemble(
@@ -216,6 +224,7 @@ impl OperatorMesh3 {
         cells: Cells,
         faces: Surfaces,
         keep: Option<&[bool]>,
+        near: Option<Arc<[bool]>>,
         read: Option<&RingReader<'_>>,
     ) -> Result<Self, FitError3> {
         let good = |v: Vec3| v.into_iter().all(f64::is_finite);
@@ -254,7 +263,7 @@ impl OperatorMesh3 {
         let adjacent = if let (Some(keep), Some(read)) = (keep, read) {
             Adjacency::packed(&faces, keep, &degrees, read)?
         } else {
-            Self::assemble_rows(domain, n, &faces, keep, &degrees)?
+            Self::assemble_rows(domain, n, &faces, keep, near.as_deref(), &degrees)?
         };
         let v: f64 = cells.iter().map(|c| c.volume).sum();
         let box_v: f64 = domain.width.iter().product();
@@ -268,6 +277,7 @@ impl OperatorMesh3 {
             adjacent,
             restored: OnceLock::new(),
             degrees,
+            near,
         })
     }
 
@@ -276,6 +286,7 @@ impl OperatorMesh3 {
         n: usize,
         faces: &Surfaces,
         keep: Option<&[bool]>,
+        near: Option<&[bool]>,
         degrees: &[u32],
     ) -> Result<Adjacency, FitError3> {
         let mut adjacent = vec![Vec::new(); n];
@@ -292,7 +303,7 @@ impl OperatorMesh3 {
             let f = faces.metric(k);
             check_surface(&f, n, domain.boundary)?;
             for (i, forward) in [(Some(f.left), true), (f.right, false)] {
-                if let Some(i) = i {
+                if let Some(i) = i.filter(|&i| near.is_none_or(|near| near[i])) {
                     if keep.is_none_or(|m| m[i]) {
                         adjacent[i].push((k, forward));
                     }
@@ -300,7 +311,8 @@ impl OperatorMesh3 {
                 }
             }
         }
-        if (keep.is_none() && adjacent.iter().any(|r| r.len() < 4))
+        let short = |(i, r): (usize, &Vec<_>)| r.len() < 4 && near.is_none_or(|near| near[i]);
+        if (keep.is_none() && adjacent.iter().enumerate().any(short))
             || closure
                 .iter()
                 .zip(areas)
@@ -406,6 +418,10 @@ impl OperatorMesh3 {
         if !row.is_empty() {
             return row;
         }
+        assert!(
+            self.near.as_ref().is_none_or(|near| near[i]),
+            "a peer has no faces of cell {i}"
+        );
         &self.restored.get_or_init(|| {
             let mut rows = vec![Vec::new(); self.cells.len()];
             for (j, f) in self.face_endpoints().enumerate() {
@@ -427,6 +443,11 @@ impl OperatorMesh3 {
     }
     pub fn fit(&self, owner: usize, order: FitOrder3) -> Result<MeshFit3, FitError3> {
         self.fit_inner(owner, order, None)
+    }
+
+    /// Whether only the cells near one peer have rows.
+    pub fn has_near_rows(&self) -> bool {
+        self.near.is_some()
     }
 
     /// Whether this operator was built directly from a selected set of rows.
@@ -475,6 +496,9 @@ impl OperatorMesh3 {
                     load(from, &mut scratch)?;
                     adjacency::check_ring(&self.faces, self.degrees[from], from, &scratch)?;
                     &scratch[..]
+                } else if self.near.as_ref().is_some_and(|near| !near[from]) {
+                    // The next ring lies outside the faces of this peer.
+                    return Err(FitError3::MissingNeighbour);
                 } else {
                     self.incidences(from)
                 };

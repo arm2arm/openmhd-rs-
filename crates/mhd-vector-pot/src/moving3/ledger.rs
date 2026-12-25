@@ -160,10 +160,13 @@ impl HeunFaceLedger3 {
             });
         }
         let stages = [(first, old), (s.endpoint, s.rates)];
-        for (mesh, rates) in stages {
-            if mesh.faces().len() != rates.face_flux.len() {
-                return Err("incomplete physical stage flux catalog".into());
-            }
+        // A process with near faces has the rates at its own cells only.
+        let counts = stages.map(|(mesh, _)| {
+            let faces = 0..mesh.faces().len();
+            faces.filter(|&j| mesh.is_own_face(j)).count()
+        });
+        if counts != stages.map(|(_, rates)| rates.face_flux.len()) {
+            return Err("incomplete physical stage flux catalog".into());
         }
         let mut fluxes = stages.map(|(_, rates)| Aligned::new(&rates.face_flux));
         let mut found = [0; 2];
@@ -185,7 +188,7 @@ impl HeunFaceLedger3 {
                 }
             }
         }
-        if found != stages.map(|(mesh, _)| mesh.faces().len()) {
+        if found != counts {
             return Err("stage face outside sweep union".into());
         }
         let faces = s.sweep.faces().keys().copied().zip(rows).collect();

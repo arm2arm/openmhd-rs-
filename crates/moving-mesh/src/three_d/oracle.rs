@@ -926,6 +926,7 @@ fn publish_checked_cells(
         cells,
         faces,
         routing: None,
+        near: None,
         quality,
     })
 }

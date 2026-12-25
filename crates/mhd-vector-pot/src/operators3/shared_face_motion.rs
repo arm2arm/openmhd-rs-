@@ -285,8 +285,12 @@ impl MovingSharedFaceCurl3 {
         field_at: impl FnOnce(&ValidatedGeometry3) -> Result<F, FitError3>,
         targets: Option<&[usize]>,
     ) -> Result<Self, FitError3> {
-        let field: Arc<SharedFaceCurl3> =
-            noted("quadratic fits", || field_at(s.geometry()))?.into();
+        let near = s.geometry().near().is_some();
+        let field = noted("quadratic fits", || field_at(s.geometry()));
+        if near && !peers::agree(field.is_ok()) {
+            return Err(field.err().unwrap_or(FitError3::InvalidSample));
+        }
+        let field: Arc<SharedFaceCurl3> = field?.into();
         let assemble = |targets: Option<&[usize]>| {
             Self::assemble_rows(s, motion, departure_side, Arc::clone(&field), targets)
         };
@@ -303,6 +307,9 @@ impl MovingSharedFaceCurl3 {
                 op.own = Some(peers::range(peers.rank(), peers.size(), count));
                 return Ok(op);
             }
+        }
+        if near {
+            return Err(FitError3::InvalidSample);
         }
         assemble(targets)
     }

@@ -132,6 +132,27 @@ pub fn try_ranges_shared<T: Send + Sync, E>(
     work(0..len)
 }
 
+/// As [`try_ranges_shared`] for peers that can only do the work of their own
+/// range. After an error of another peer the result is `failed`.
+pub fn try_own_shared<T: Send + Sync, E>(
+    len: usize,
+    work: impl Fn(Range<usize>) -> Result<Vec<T>, E>,
+    write: impl Fn(&T, &mut Vec<f64>) + Sync + Send,
+    read: impl Fn(&mut Words<'_>) -> Option<T> + Sync + Send,
+    failed: E,
+) -> Result<Vec<T>, E> {
+    let Some(peers) = current().filter(|p| p.size() > 1) else {
+        return work(0..len);
+    };
+    match work(range(peers.rank(), peers.size(), len)) {
+        Ok(own) => share_rows(&*peers, len, Some(own), write, read).ok_or(failed),
+        Err(error) => {
+            share_rows(&*peers, len, None, write, read);
+            Err(error)
+        }
+    }
+}
+
 /// Whether `ok` holds on all peers. Without peers it is `ok`.
 pub fn agree(ok: bool) -> bool {
     match current().filter(|p| p.size() > 1) {
@@ -164,8 +185,11 @@ mod tests {
                     let good = try_map_shared(len, |i| Ok::<_, usize>(entry(i)), write, read);
                     // The second half of the entries fails.
                     let check = |i| if 2 * i < len { Ok(entry(i)) } else { Err(i) };
-                    (good, try_map_shared(len, check, write, read))
+                    let own = |r: Range<usize>| r.map(check).collect::<Result<Vec<_>, _>>();
+                    let own = try_own_shared(len, own, write, read, len);
+                    (good, try_map_shared(len, check, write, read), own.is_err())
                 }) {
+                    assert_eq!(found.2, len > 1);
                     assert_eq!(found.0.as_ref(), Ok(&expected));
                     assert_eq!(found.1.err(), (len > 1).then(|| len.div_ceil(2)));
                 }

@@ -17,6 +17,7 @@ mod spectral;
 mod team;
 pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
+pub(super) use team::follows_ranges;
 
 pub(super) struct ScreenedCurl {
     // Full cell ordinals remain valid. Foreign row and column vectors
@@ -225,6 +226,7 @@ impl ScreenedCurl {
         });
         let cell_rows = match shared {
             Some(rows) => rows,
+            None if mesh.has_near_rows() => return Err("a peer has no curl rows".into()),
             None => assemble(0..volumes.len())?,
         };
         if op.owner_columns() {

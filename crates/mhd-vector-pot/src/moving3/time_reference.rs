@@ -20,6 +20,9 @@ impl PeriodicMhd3 {
 
     fn instantaneous_derivative(&self) -> Result<Derivative> {
         let geometry = self.geometry();
+        if geometry.near().is_some() {
+            return Err("the time reference requires all faces".into());
+        }
         let indices: BTreeMap<_, _> = geometry
             .cells()
             .iter()
