@@ -73,10 +73,14 @@ reports relative L2 norms for the short acceleration, short potential
 and total acceleration, then relative error in energy. The independent
 serial tree and four-rank reductions can round differently.
 
+<!-- replay: python3 tables.py slabs -->
+
 | Particles | PM grid | Root PM (ms) | Slab PM (ms) | Root step (s) | Slab step (s) | Received (bytes) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | 16³ | 32³ | 4.625 | 31.338 | 0.18868 | 0.21417 | 2,888,736 |
 | 64³ | 128³ | 584.390 | 2067.145 | 18.24196 | 20.98484 | 172,171,392 |
+
+<!-- replay: python3 tables.py differences -->
 
 | Particles | Short force | Potential | Total force | Energy |
 | --- | ---: | ---: | ---: | ---: |

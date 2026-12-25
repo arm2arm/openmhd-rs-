@@ -81,6 +81,8 @@ non-canonical target word.
 All 24 runs finished. Every accepted predictor and corrector stage passed
 positivity and the frozen budgets. The stage maxima were:
 
+<!-- replay: python3 tables.py stages -->
+
 | Check | Largest value | Run | Limit |
 | --- | ---: | --- | ---: |
 | Gas budgets, normalized | $6.8\times10^{-14}$ | `tube_z` $32^3$ rigid | $10^{-10}$ |
@@ -100,10 +102,12 @@ at the predicted state, and none occurred.
 **Uniform boosts at $16^3$.** All eight pass. The largest gated volume-weighted
 $L_1$ difference over its scale was:
 
+<!-- replay: python3 tables.py boosts -->
+
 | Fixture | Boost $b_1=(2,-1,1/2)$ | Boost $b_2=(10,7,-3)$ | Limit |
 | --- | ---: | ---: | ---: |
 | Blast | $7.5\times10^{-13}$ | $5.9\times10^{-13}$ | $10^{-8}$ |
-| Vortex | $4.7\times10^{-13}$ | $5.9\times10^{-13}$ | $10^{-8}$ |
+| Vortex | $4.7\times10^{-13}$ | $5.8\times10^{-13}$ | $10^{-8}$ |
 | Advected sphere | $2.3\times10^{-15}$ | $3.0\times10^{-14}$ | $10^{-8}$ |
 | Advected `tube_z`, magnetic | $1.8\times10^{-15}$ | $1.2\times10^{-14}$ | $10^{-3}$ |
 
@@ -112,6 +116,8 @@ ungated `tube_z` gas differences were at most $3.0\times10^{-14}$.
 
 **Field-advection ladders.** The F02 rule compares the endpoint cell-average
 field with the independent F02 enclosure of the translated analytic field.
+
+<!-- replay: python3 tables.py ladders -->
 
 | Field and frame | $E_8$ | $E_{16}$ | $E_{32}$ | Rule | Verdict |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -141,6 +147,8 @@ vortex reached $t=1$ after 21.1 hours in three chained segments (jobs 1546,
 Both runs finished all 1025 steps by 18:13 UTC (3.6 hours each): 1024
 capped steps and one shorter final step. Every accepted stage passed:
 
+<!-- replay: python3 tables.py checks blast-n64-fixed blast-n64-rigid -->
+
 | Check | Fixed | Rigid rest | Limit |
 | --- | ---: | ---: | ---: |
 | Gas budgets, normalized | $9.8\times10^{-14}$ | $4.7\times10^{-14}$ | $10^{-10}$ |
@@ -156,17 +164,19 @@ endpoint, conservatively remapped to $16^3$, must lie within the CT
 $64^3\to128^3$ difference plus the half-CFL difference of CT128. The
 reference is Athena++ HLLE donor-cell CT.
 
+<!-- replay: python3 tables.py blast -->
+
 | Field | Limit | Fixed | Ratio | Rigid rest | Ratio | CT $32^3\to64^3$ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Density | 0.00615 | 0.01021 | 1.66 | 0.00960 | 1.56 | 0.00827 |
 | Momentum $x$ (and $z$) | 0.0244 | 0.0434 | 1.78 | 0.0409 | 1.67 | 0.0308 |
-| Momentum $y$ | 0.0227 | 0.0324 | 1.42 | 0.0306 | 1.35 | — |
+| Momentum $y$ | 0.0227 | 0.0324 | 1.42 | 0.0306 | 1.35 | 0.0285 |
 | Total energy | 0.350 | 0.600 | 1.72 | 0.575 | 1.64 | 0.350 |
 | Gas pressure | 0.149 | 0.230 | 1.54 | 0.224 | 1.50 | 0.190 |
-| Gas energy | 0.236 | 0.386 | 1.63 | 0.372 | 1.58 | — |
-| $B_x$ (and $B_z$) | 0.0239 | 0.0330 | 1.38 | 0.0314 | 1.31 | — |
-| $B_y$ | 0.0121 | 0.0179 | 1.48 | 0.0170 | 1.40 | — |
-| Field vector | 0.0397 | 0.0557 | 1.40 | 0.0528 | 1.33 | 0.0545 |
+| Gas energy | 0.236 | 0.386 | 1.63 | 0.372 | 1.58 | 0.303 |
+| $B_x$ (and $B_z$) | 0.0239 | 0.0330 | 1.38 | 0.0314 | 1.31 | 0.0334 |
+| $B_y$ | 0.0121 | 0.0179 | 1.48 | 0.0170 | 1.40 | 0.0151 |
+| Field vector | 0.0397 | 0.0557 | 1.40 | 0.0528 | 1.33 | 0.0544 |
 | Magnetic energy | 0.319 | 0.434 | 1.36 | 0.411 | 1.29 | 0.441 |
 
 The values are volume-weighted $L_1$ norms on the $16^3$ grid. **The
@@ -180,6 +190,8 @@ CT128 state. The hot cavity has pressure above 5 (212 cells). The front is
 every other cell whose density or pressure departs from the ambient state
 by more than 2% (852 cells). The ambient medium is the other 3032 cells.
 Fixed mesh:
+
+<!-- replay: python3 tables.py regions -->
 
 | Field | Share in cavity / front / ambient | C03 error over CT $64\to128$ (cavity / front / ambient) | C03 error over CT $32\to64$ (cavity / front / ambient) |
 | --- | --- | --- | --- |
@@ -359,6 +371,8 @@ build and a first attempt cancelled after 6 minutes.
 6145 steps (6144 capped and one shorter final step). Every accepted stage
 passed:
 
+<!-- replay: python3 tables.py checks vortex-n64-fixed -->
+
 | Check | Fixed | Limit |
 | --- | ---: | ---: |
 | Gas budgets, normalized | $8.7\times10^{-14}$ | $10^{-10}$ |
@@ -373,6 +387,8 @@ passed:
 1.09–1.35 times the limit. That limit is the CT $64^3\to128^3$ difference
 plus the CT128 half-CFL difference. The reference is Athena++ HLLD linear
 CT, and the values are volume-weighted $L_1$ norms on the $16^3$ grid.
+
+<!-- replay: python3 tables.py vortex -->
 
 | Field | Limit | Fixed | Ratio | CT $32^3\to64^3$ | Fixed over CT $32\to64$ |
 | --- | ---: | ---: | ---: | ---: | ---: |

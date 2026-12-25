@@ -67,6 +67,8 @@ Both insertions selected the same heavy cell. Each subsequent removal
 retired the light new owner. This is a short test of changing the
 catalog, with forced alternation between the two decisions.
 
+<!-- replay: python3 tables.py mixed -->
+
 | Mixed run diagnostic | Measurement |
 | --- | ---: |
 | Cross-bin face exchanges | 1,220 |
@@ -91,6 +93,8 @@ The volume-weighted density standard deviation at the endpoint was
 neighbours. In particular, inserting and immediately removing a site
 preserves the totals but can change the original cells.
 
+<!-- replay: python3 tables.py patch -->
+
 | Maximum density error in the static sine patch | 4³ | 8³ | Coarse / fine |
 | --- | ---: | ---: | ---: |
 | After insertion | 0.006720 | 0.004299 | 1.56 |
@@ -111,6 +115,8 @@ and the volume-normalized oriented face sums with arithmetic and limited
 reconstructed fields. For each column take the largest volume-weighted
 RMS across the saved frames, in field per box length.
 
+<!-- replay: python3 tables.py divergence -->
+
 | Moving case | Cell least squares | Arithmetic face | Limited face |
 | --- | ---: | ---: | ---: |
 | Mixed with edits | 0.003828 | 0.005515 | 0.005711 |
@@ -128,9 +134,11 @@ advancing the physical clock. The uniform field and gas stayed unchanged.
 The sine test measures the energy of the fluctuating field alone, so
 a large harmonic background cannot mask changes.
 
+<!-- replay: python3 tables.py cycles -->
+
 | Change from the original sine on the same grid | 4³ | 8³ |
 | --- | ---: | ---: |
-| Fluctuation energy immediately after insertion 1 | +1.075% | −0.0161% |
+| Fluctuation energy immediately after insertion 1 | +1.075% | −0.01607% |
 | Fluctuation energy after removal 8 | −0.1877% | −0.001711% |
 | Relative volume RMS change in B after removal 8 | 0.1617% | 0.008344% |
 
@@ -167,6 +175,8 @@ passed the original gates and a stricter balance check. Every stage
 reproduced its serial checkpoint. Counts give the smallest and largest
 number of Riemann solves assigned to any rank, summed over that stage.
 
+<!-- replay: python3 tables.py ranks -->
+
 | REANA segment | Sweeps | Earlier assignment | Revised assignment |
 | --- | ---: | ---: | ---: |
 | 2 ranks to first pending flux | 2 | 532–558 | 544–546 |
@@ -181,6 +191,8 @@ serial checkpoint with 32 pending cells after the first insertion.
 All 48 ranks of the continuation received work. Their final state
 matched both the direct 48-rank result and the one-process reference
 byte for byte. All 96 CPU bindings were disjoint within each layout.
+
+<!-- replay: python3 tables.py nodes -->
 
 | Stage | Ranks × threads | Sweeps | Faces | Per rank | Elapsed seconds |
 | --- | ---: | ---: | ---: | ---: | ---: |

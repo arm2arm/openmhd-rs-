@@ -18,6 +18,8 @@ raw volume-weighted RMS of one discrete divergence in field per unit
 length on the same pair of periodic seed-1 Voronoi meshes. A pass
 requires a decrease. Each field includes the same imposed mean.
 
+<!-- replay: python3 tables.py fields -->
+
 | Field and measurement | Analytic cell averages, 8³ → 16³ | Cubic, 8³ → 16³ | Quintic, 8³ → 16³ |
 | --- | ---: | ---: | ---: |
 | xy, cell fit | 0.56543 → 1.06809 | 0.33220 → 0.61192 | 0.38426 → 0.79287 |
@@ -70,6 +72,8 @@ at 8³ and from 2.4564% to 0.02484% at 16³ when changing cubic to
 quintic. The first four rows use the same quintic field in each
 column. The unlimited row is an observer control only.
 
+<!-- replay: python3 tables.py wave -->
+
 | Divergence RMS | 8³ | 16³ | Trend |
 | --- | ---: | ---: | --- |
 | Cell fit | 0.142949 | 0.085428 | Pass |
@@ -93,6 +97,8 @@ The localized errors below divide vector L1 by the L1 of the analytic
 cell-average fluctuation. At 16³, cubic gives 19.0954% and 20.4265%.
 The observed order uses physical L1 from 8³ to 32³ divided over two
 refinements. Two smooth static ladders offer no general order guarantee.
+
+<!-- replay: python3 tables.py errors -->
 
 | Family | Quintic relative L1, 8³ | 16³ | 32³ | Observed order | Decision |
 | --- | ---: | ---: | ---: | ---: | --- |
