@@ -1,13 +1,16 @@
 //! Peers over MPI for programs that hold the same state on every rank.
 //!
-//! The program runs on its own thread and may use a Rayon team. All MPI calls
-//! stay on the thread that initialized MPI, which serves the exchanges in
-//! order.
+//! All MPI calls stay on the thread that initialized MPI. With [`run`] the program
+//! has its own thread and may use any Rayon team, and the first thread serves the
+//! exchanges in order. With [`run_here`] the program itself stays on that thread.
+//! This saves the handover between two threads, which takes about a millisecond
+//! where both share one core.
 use mhd_parallel::peers::{self, Peers};
 use mpi::{
     Count, collective::SystemOperation, datatype::PartitionMut, topology::SimpleCommunicator,
     traits::*,
 };
+use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::sync::{
     Arc, Mutex,
@@ -41,8 +44,14 @@ struct Link {
     size: usize,
     own_polygons: bool,
     polls: u32,
-    ends: Mutex<(Sender<Request>, Receiver<Reply>)>,
+    /// Ways to and from the MPI thread, unless the program runs there.
+    ends: Option<Mutex<(Sender<Request>, Receiver<Reply>)>>,
     times: Arc<Times>,
+}
+
+thread_local! {
+    /// The processes to talk to, on the MPI thread of a program under [`run_here`].
+    static HERE: RefCell<Option<SimpleCommunicator>> = const { RefCell::new(None) };
 }
 
 /// Calls, total seconds and largest resident memory of each recorded kernel.
@@ -79,7 +88,13 @@ fn polls() -> u32 {
 
 impl Link {
     fn ask(&self, request: Request) -> Reply {
-        let ends = self.ends.lock().map_err(|_| "peer thread stopped")?;
+        let Some(ends) = &self.ends else {
+            return HERE.with_borrow(|world| match world {
+                Some(world) => serve(world, request),
+                None => Err("only the MPI thread can talk to peers".into()),
+            });
+        };
+        let ends = ends.lock().map_err(|_| "peer thread stopped")?;
         let stopped = |_| "MPI thread stopped".to_string();
         ends.0.send(request).map_err(|_| stopped(RecvError))?;
         receive(&ends.1, self.polls).map_err(stopped)?
@@ -264,6 +279,36 @@ pub fn run_divided<T: Send>(world: &SimpleCommunicator, work: impl FnOnce() -> T
     run_with(world, true, work)
 }
 
+/// As [`run`] with the program on the calling thread, which becomes the first of the
+/// Rayon team. The program must talk to its peers from this thread only, so not from
+/// inside parallel loops or another team.
+pub fn run_here<T>(world: &SimpleCommunicator, work: impl FnOnce() -> T) -> T {
+    mhd_parallel::lead_team().expect("a Rayon team that starts here");
+    let times = Arc::<Times>::default();
+    let link = Link {
+        times: Arc::clone(&times),
+        rank: world.rank() as usize,
+        size: world.size() as usize,
+        own_polygons: false,
+        polls: 0,
+        ends: None,
+    };
+    HERE.set(Some(world.duplicate()));
+    let value = peers::scope(Arc::new(link), work);
+    HERE.set(None);
+    print(&times, world.rank());
+    value
+}
+
+fn print(times: &Times, rank: i32) {
+    for (kernel, (calls, seconds, memory)) in times.lock().expect("times").iter() {
+        println!("TIME {rank} {seconds:.3} {calls} {kernel}");
+        if *memory > 0 {
+            println!("MEMORY {rank} {:.3} {kernel}", *memory as f64 / 1e9);
+        }
+    }
+}
+
 fn run_with<T: Send>(
     world: &SimpleCommunicator,
     own_polygons: bool,
@@ -279,7 +324,7 @@ fn run_with<T: Send>(
         size,
         own_polygons,
         polls: polls(),
-        ends: Mutex::new((ask, told)),
+        ends: Some(Mutex::new((ask, told))),
     };
     let value = std::thread::scope(|threads| {
         // On a worker of the team. Otherwise each parallel loop would wake another
@@ -297,11 +342,6 @@ fn run_with<T: Send>(
             Err(panic) => std::panic::resume_unwind(panic),
         }
     });
-    for (kernel, (calls, seconds, memory)) in times.lock().expect("times").iter() {
-        println!("TIME {rank} {seconds:.3} {calls} {kernel}");
-        if *memory > 0 {
-            println!("MEMORY {rank} {:.3} {kernel}", *memory as f64 / 1e9);
-        }
-    }
+    print(&times, world.rank());
     value
 }

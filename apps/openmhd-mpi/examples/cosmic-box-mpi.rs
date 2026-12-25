@@ -16,7 +16,7 @@ fn main() {
         world.abort(2);
     }
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let result = openmhd_mpi::peers::run(&world, || {
+    let result = openmhd_mpi::peers::run_here(&world, || {
         std::panic::catch_unwind(|| cosmic_box::run(&args).map_err(|e| e.to_string()))
     });
     // One rank alone cannot continue, so stop all of them.

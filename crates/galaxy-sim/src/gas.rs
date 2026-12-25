@@ -8,7 +8,7 @@ use crate::{
     vector::{Vec3, add, dot, norm, scale, shift, sub},
     voronoi::{Domain, Face, Mesh, MeshError, Shape, WALL},
 };
-use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, share, timed};
+use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, timed};
 use rayon::prelude::*;
 use std::{num::NonZeroUsize, ops::Range, sync::Arc};
 
@@ -1235,14 +1235,21 @@ impl Graph {
         {
             *d = [r / diagonal];
         }
-        let peers = part.and_then(|_| current());
+        let peers = part.map(|part| {
+            let peers = current().expect("a divided gas needs its peers");
+            // Each process adds two numbers for each of its pieces.
+            let words = |ends: &[usize]| 2 * (ends[1] - ends[0]).div_ceil(PIECE);
+            let mut counts: Vec<_> = part.bounds().windows(2).map(words).collect();
+            counts[peers.rank()] = 0;
+            (peers, counts)
+        });
         let mut pieces = vec![[0.0_f64; 2]; count.div_ceil(PIECE)];
         // The sum of a product and the largest rest, as left by the pieces.
         let total = |pieces: &[[f64; 2]]| {
             // The pieces of all processes follow each other in the same order.
             let all;
-            let pieces = if let Some(peers) = &peers {
-                all = joined_pieces(&**peers, pieces);
+            let pieces = if let Some((peers, counts)) = &peers {
+                all = joined_pieces(&**peers, counts, pieces);
                 &all[..]
             } else {
                 pieces
@@ -1338,9 +1345,11 @@ impl Graph {
     }
 }
 
-fn joined_pieces(peers: &dyn Peers, own: &[[f64; 2]]) -> Vec<[f64; 2]> {
-    let own = own.as_flattened().to_vec();
-    let all = timed(Some(peers), "volume sums", || share(peers, own));
+fn joined_pieces(peers: &dyn Peers, counts: &[usize], own: &[[f64; 2]]) -> Vec<[f64; 2]> {
+    let words = own.as_flattened().to_vec();
+    let all = timed(Some(peers), "volume sums", || {
+        peers.broadcast(words, counts)
+    });
     let all = all.unwrap_or_else(|error| panic!("lost contact: {error}"));
     let rows = all.iter().flat_map(|words| words.as_chunks::<2>().0);
     rows.copied().collect()

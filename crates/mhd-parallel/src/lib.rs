@@ -35,6 +35,14 @@ pub fn on_worker<T: Send>(work: impl FnOnce() -> T + Send) -> T {
     rayon::scope(|_| work())
 }
 
+/// Makes the calling thread the first worker of the global Rayon pool. Its parallel
+/// loops then start without waking a thread, and a pool of one has no other thread.
+/// Fails if the pool exists already.
+pub fn lead_team() -> Result<(), String> {
+    let team = rayon::ThreadPoolBuilder::new().use_current_thread();
+    team.build_global().map_err(|error| error.to_string())
+}
+
 /// Indexed collection retains input order, including deterministic first errors.
 pub fn map<T: Send>(len: usize, work: impl Fn(usize) -> T + Sync + Send) -> Vec<T> {
     map_indexed(len, std::num::NonZeroUsize::new(32).unwrap(), work)
