@@ -181,6 +181,22 @@ pub(crate) struct Node {
     pub(crate) high: u8,
 }
 
+/// What a distant node feels of another one.
+#[derive(Clone, Copy)]
+pub(crate) struct Moments {
+    pub(crate) mass: f64,
+    pub(crate) second: Matrix,
+}
+
+impl Node {
+    pub(crate) fn moments(&self) -> Moments {
+        Moments {
+            mass: self.mass,
+            second: self.second,
+        }
+    }
+}
+
 pub(crate) struct Tree<'a> {
     particles: &'a [ComovingParticle],
     positions: Vec<Vec3>,
@@ -369,8 +385,8 @@ impl ShortRangeKernel {
         order: Multipole,
         isolated: bool,
         shift: f64,
-        a: &Node,
-        b: &Node,
+        a: &Moments,
+        b: &Moments,
         r: Vec3,
         d: f64,
     ) -> Coupling {
@@ -408,7 +424,7 @@ impl ShortRangeKernel {
 }
 
 impl Coupling {
-    fn energy(&self, g: f64, a: &Node, b: &Node) -> f64 {
+    fn energy(&self, g: f64, a: &Moments, b: &Moments) -> f64 {
         let mut energy = g * a.mass * b.mass * self.potential;
         if let Some(c) = &self.correction {
             energy += g * (b.mass * c.half[0] + a.mass * c.half[1]);
@@ -417,7 +433,7 @@ impl Coupling {
     }
 
     /// Add the local polynomial of the chosen side.
-    pub(crate) fn act(&self, g: f64, a: &Node, b: &Node, side: Side, field: &mut Field) {
+    pub(crate) fn act(&self, g: f64, a: &Moments, b: &Moments, side: Side, field: &mut Field) {
         let mut force = self
             .direction
             .map(|v| g * a.mass * b.mass * self.radial * v);
@@ -508,21 +524,22 @@ impl Walk<'_> {
 
     fn interaction(&mut self, i: usize, j: usize, r: Vec3, d: f64, target: &impl lanes::Target) {
         let (a, b) = (&self.tree.nodes[i], &self.tree.nodes[j]);
+        let (one, other) = (&a.moments(), &b.moments());
         let c = self.kernel.couple(
             self.opening.order,
             self.tree.isolated,
             self.shift,
-            a,
-            b,
+            one,
+            other,
             r,
             d,
         );
         // Derivatives with respect to the center and internal offsets.
         for (id, side) in [(i, Side::Left), (j, Side::Right)] {
             let field = &mut self.local[target.node(id)];
-            c.act(self.gravity, a, b, side, field);
+            c.act(self.gravity, one, other, side, field);
         }
-        self.out.energy += c.energy(self.gravity, a, b);
+        self.out.energy += c.energy(self.gravity, one, other);
         self.out.accepted_groups += 1;
         self.out.covered_pairs += a.members.len() as u64 * b.members.len() as u64;
     }

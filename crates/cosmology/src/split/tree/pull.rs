@@ -55,15 +55,35 @@ struct Plant {
     order: Vec<u32>,
     heads: Vec<Head>,
     children: Vec<u32>,
-    nodes: Vec<Node>,
+    moments: Vec<Moments>,
     length: f64,
+}
+
+/// Nodes that follow each other. Their children count from the first one, and
+/// so do the ranges of `children`.
+#[derive(Default)]
+struct Run {
+    heads: Vec<Head>,
+    moments: Vec<Moments>,
+    children: Vec<u32>,
+}
+
+impl Run {
+    /// Appends a node and returns its place.
+    fn push(&mut self, (mut head, moments): (Head, Moments), children: &[u32]) -> u32 {
+        let before = self.children.len();
+        self.children.extend(children);
+        head.children = [before as u32, self.children.len() as u32];
+        self.heads.push(head);
+        self.moments.push(moments);
+        self.heads.len() as u32 - 1
+    }
 }
 
 /// A part of the tree in its final order.
 enum Branch {
-    /// Children count from the first node of the branch.
-    Whole(Vec<Node>),
-    Parted(Box<Node>, Vec<Branch>),
+    Whole(Run),
+    Parted((Head, Moments), Vec<Branch>),
 }
 
 struct Cube {
@@ -95,7 +115,7 @@ fn position(entry: &Entry) -> Vec3 {
 }
 
 /// Moments of a node, without its children. As [`Tree::build`].
-fn summary(entries: &[Entry], first: usize) -> Result<(Node, f64), Error> {
+fn summary(entries: &[Entry], first: usize) -> Result<((Head, Moments), f64), Error> {
     let origin = position(&entries[0]);
     let (mut mass, mut center) = (0., [0.; 3]);
     for entry in entries {
@@ -117,17 +137,14 @@ fn summary(entries: &[Entry], first: usize) -> Result<(Node, f64), Error> {
     if !square.is_finite() || second.iter().flatten().any(|x| !x.is_finite()) {
         return Err(Error::Nonrepresentable("tree node moments"));
     }
-    let node = Node {
-        members: first..first + entries.len(),
-        children: Vec::new(),
+    let head = Head {
         center,
         radius: square.sqrt(),
-        mass,
-        second,
-        low: 0,
-        high: 0,
+        first: first as u32,
+        last: (first + entries.len()) as u32,
+        children: [0; 2],
     };
-    Ok((node, square))
+    Ok(((head, Moments { mass, second }), square))
 }
 
 /// Sorts the entries into octants and returns the parts that are not empty.
@@ -179,27 +196,23 @@ fn opens(count: usize, cube: &Cube, square: f64) -> bool {
     count > LEAF && cube.depth < DEPTH && square > 0.
 }
 
-fn whole(
-    entries: &mut [Entry],
-    first: usize,
-    cube: &Cube,
-    nodes: &mut Vec<Node>,
-) -> Result<usize, Error> {
-    let (mut node, square) = summary(entries, first)?;
+fn whole(entries: &mut [Entry], first: usize, cube: &Cube, run: &mut Run) -> Result<u32, Error> {
+    let (node, square) = summary(entries, first)?;
+    let (mut children, mut count) = ([0; 8], 0);
     if opens(entries.len(), cube, square) {
         for (part, first, cube) in divide(entries, first, cube) {
-            node.children.push(whole(part, first, &cube, nodes)?);
+            children[count] = whole(part, first, &cube, run)?;
+            count += 1;
         }
     }
-    nodes.push(node);
-    Ok(nodes.len() - 1)
+    Ok(run.push(node, &children[..count]))
 }
 
 fn branch(entries: &mut [Entry], first: usize, cube: &Cube) -> Result<Branch, Error> {
     if entries.len() <= BIG {
-        let mut nodes = Vec::new();
-        whole(entries, first, cube, &mut nodes)?;
-        return Ok(Branch::Whole(nodes));
+        let mut run = Run::default();
+        whole(entries, first, cube, &mut run)?;
+        return Ok(Branch::Whole(run));
     }
     let (node, square) = summary(entries, first)?;
     let parts = if opens(entries.len(), cube, square) {
@@ -210,28 +223,39 @@ fn branch(entries: &mut [Entry], first: usize, cube: &Cube) -> Result<Branch, Er
     } else {
         Vec::new()
     };
-    Ok(Branch::Parted(Box::new(node), parts))
+    Ok(Branch::Parted(node, parts))
 }
 
+/// A run with the place of its first node and of its first entry in `children`.
+/// The last number is what its children lack.
+type Piece = (Run, [u32; 2], u32);
+
 impl Branch {
-    /// Appends the nodes in runs with the number of nodes before each run.
-    /// Returns the index of the last node, which is the root of the branch.
-    fn gather(self, count: &mut usize, runs: &mut Vec<(usize, Vec<Node>)>) -> usize {
-        let run = match self {
-            Self::Whole(nodes) => nodes,
-            Self::Parted(mut node, parts) => {
-                node.children = parts.into_iter().map(|p| p.gather(count, runs)).collect();
-                // These children are final. The run starts at zero for them.
-                runs.push((0, vec![*node]));
-                *count += 1;
-                return *count - 1;
+    /// Lists the pieces in order. Returns the place of the root of the branch.
+    fn gather(self, end: &mut [u32; 2], pieces: &mut Vec<Piece>) -> u32 {
+        let (run, lack) = match self {
+            Self::Whole(run) => (run, end[0]),
+            Self::Parted(node, parts) => {
+                let parts = parts.into_iter();
+                let children: Vec<u32> = parts.map(|part| part.gather(end, pieces)).collect();
+                let mut run = Run::default();
+                run.push(node, &children);
+                (run, 0)
             }
         };
-        let first = *count;
-        *count += run.len();
-        runs.push((first, run));
-        *count - 1
+        let start = *end;
+        end[0] += run.heads.len() as u32;
+        end[1] += run.children.len() as u32;
+        pieces.push((run, start, lack));
+        end[0] - 1
     }
+}
+
+/// Takes the first values of a slice.
+fn take<'a, T>(rest: &mut &'a mut [T], count: usize) -> &'a mut [T] {
+    let (own, more) = std::mem::take(rest).split_at_mut(count);
+    *rest = more;
+    own
 }
 
 impl Plant {
@@ -255,39 +279,61 @@ impl Plant {
             width: length,
             depth: 0,
         };
-        let (mut count, mut runs) = (0, Vec::new());
-        branch(&mut entries, 0, &cube)?.gather(&mut count, &mut runs);
-        let mut nodes = Vec::with_capacity(count);
-        for (first, run) in runs {
-            nodes.extend(run.into_iter().map(|mut node| {
-                node.children.iter_mut().for_each(|child| *child += first);
-                node
-            }));
+        let (mut end, mut pieces) = ([0; 2], Vec::new());
+        branch(&mut entries, 0, &cube)?.gather(&mut end, &mut pieces);
+        let nothing = Head {
+            center: [0.; 3],
+            radius: 0.,
+            first: 0,
+            last: 0,
+            children: [0; 2],
+        };
+        let mut heads = vec![nothing; end[0] as usize];
+        let nothing = Moments {
+            mass: 0.,
+            second: [[0.; 3]; 3],
+        };
+        let mut moments = vec![nothing; end[0] as usize];
+        let mut children = vec![0; end[1] as usize];
+        let mut rest = (&mut heads[..], &mut moments[..], &mut children[..]);
+        let mut places = Vec::with_capacity(pieces.len());
+        for (run, start, lack) in pieces {
+            let count = run.heads.len();
+            let own = (
+                take(&mut rest.0, count),
+                take(&mut rest.1, count),
+                take(&mut rest.2, run.children.len()),
+            );
+            places.push((run, start[1], lack, own));
         }
-        let mut children = Vec::with_capacity(count);
-        let heads = nodes
-            .iter()
-            .map(|node| {
-                let before = children.len() as u32;
-                children.extend(node.children.iter().map(|&child| child as u32));
-                Head {
-                    center: node.center,
-                    radius: node.radius,
-                    first: node.members.start as u32,
-                    last: node.members.end as u32,
-                    children: [before, children.len() as u32],
-                }
-            })
-            .collect();
+        places.into_par_iter().for_each(|(run, before, lack, own)| {
+            for (head, new) in own.0.iter_mut().zip(run.heads) {
+                *head = new;
+                head.children = head.children.map(|child| child + before);
+            }
+            own.1.copy_from_slice(&run.moments);
+            for (child, new) in own.2.iter_mut().zip(run.children) {
+                *child = new + lack;
+            }
+        });
         let (places, order) = entries.into_par_iter().unzip();
         Ok(Self {
             places,
             order,
             heads,
             children,
-            nodes,
+            moments,
             length,
         })
+    }
+
+    /// The first node of the run of a subtree.
+    fn base(&self, root: u32) -> usize {
+        let mut base = root as usize;
+        while let Some(&child) = self.children(&self.heads[base]).first() {
+            base = child as usize;
+        }
+        base
     }
 
     fn root(&self) -> usize {
@@ -387,7 +433,12 @@ struct Units {
     parents: Vec<u32>,
     /// The nodes above the units, from the root down.
     upper: Vec<u32>,
+    /// For each node, the unit that holds it, or [`ABOVE`].
+    of: Vec<u32>,
 }
+
+/// Marks a node above the units.
+const ABOVE: u32 = u32::MAX;
 
 impl Units {
     fn new(plant: &Plant) -> Self {
@@ -412,23 +463,18 @@ impl Units {
         }
         let starts = roots.iter().map(|&unit| plant.heads[unit as usize].first);
         let starts = starts.chain([plant.places.len() as u32]).collect();
+        let mut of = vec![ABOVE; plant.heads.len()];
+        for (unit, &root) in roots.iter().enumerate() {
+            of[plant.base(root)..=root as usize].fill(unit as u32);
+        }
         Self {
             roots,
             starts,
             parents,
             upper,
+            of,
         }
     }
-
-    /// The unit that holds a node.
-    fn of(&self, head: &Head) -> usize {
-        self.starts.partition_point(|&start| start <= head.first) - 1
-    }
-}
-
-/// Whether the pair acts on this node as a whole, above the units.
-fn is_upper(head: &Head) -> bool {
-    head.len() > SMALL && !head.is_leaf()
 }
 
 /// For the units of a range, the pairs of the frontier that act on them.
@@ -439,16 +485,12 @@ struct Index {
 }
 
 impl Index {
-    fn new(plant: &Plant, units: &Units, pairs: &[[u32; 2]], own: &Range<usize>) -> Self {
+    fn new(units: &Units, pairs: &[[u32; 2]], own: &Range<usize>) -> Self {
         let visit = |k: usize, found: &mut dyn FnMut(usize, Entry32)| {
             let [i, j] = pairs[k];
             for (side, node) in [(0, i), (1, j)] {
-                let head = &plant.heads[node as usize];
-                if is_upper(head) || (side == 1 && i == j) {
-                    continue;
-                }
-                let unit = units.of(head);
-                if own.contains(&unit) {
+                let unit = units.of[node as usize] as usize;
+                if own.contains(&unit) && (side == 0 || i != j) {
                     found(unit - own.start, (k as u32) << 1 | side);
                 }
             }
@@ -516,18 +558,22 @@ impl Upper {
         for (row, &node) in units.upper.iter().enumerate() {
             rows[node as usize] = row as u32;
         }
-        let large: Vec<u32> = (0..pairs.len() as u32)
+        let mut large: Vec<(u32, u32)> = (0..pairs.len() as u32)
             .into_par_iter()
             .filter(|&k| {
                 let [i, j] = pairs[k as usize];
                 rows[i as usize] != u32::MAX || rows[j as usize] != u32::MAX
             })
+            .map(|k| (k % lanes as u32, k))
             .collect();
+        large.par_sort_unstable();
+        let large = &large;
         let lanes = (0..lanes)
             .into_par_iter()
             .map(|lane| {
                 let mut fields = vec![Field::default(); units.upper.len()];
-                for &k in large.iter().filter(|&&k| k as usize % lanes == lane) {
+                let first = large.partition_point(|x| (x.0 as usize) < lane);
+                for &(_, k) in large[first..].iter().take_while(|x| x.0 as usize == lane) {
                     let [i, j] = pairs[k as usize];
                     for (node, side) in [(i, Side::Left), (j, Side::Right)] {
                         if let Some(field) = fields.get_mut(rows[node as usize] as usize) {
@@ -556,8 +602,11 @@ impl Upper {
 impl Rules {
     /// An accepted pair, for one of its nodes.
     fn interaction(&self, plant: &Plant, i: u32, j: u32, side: Side, field: &mut Field) {
-        let (a, b) = (&plant.nodes[i as usize], &plant.nodes[j as usize]);
-        let r = sub(b.center, a.center);
+        let (a, b) = (&plant.moments[i as usize], &plant.moments[j as usize]);
+        let r = sub(
+            plant.heads[j as usize].center,
+            plant.heads[i as usize].center,
+        );
         let d = dot(r, r).sqrt();
         let c = (self.kernel).couple(Multipole::Quadrupole, true, 0., a, b, r, d);
         c.act(self.gravity, a, b, side, field);
@@ -603,11 +652,7 @@ impl<'a> Work<'a> {
         let (plant, lanes) = (self.plant, upper.lanes.len());
         let root = units.roots[unit] as usize;
         let head = &plant.heads[root];
-        // The first descendant begins the run of a subtree.
-        self.base = root;
-        while let Some(&child) = plant.children(&plant.heads[self.base]).first() {
-            self.base = child as usize;
-        }
+        self.base = plant.base(units.roots[unit]);
         self.first = head.first as usize;
         self.size = [head.len(), root + 1 - self.base];
         self.pull.clear();
@@ -864,9 +909,9 @@ impl Rules {
             let [i, j] = pairs[k * SOME];
             let mut cost = None;
             for node in [i, j] {
-                let head = &plant.heads[node as usize];
-                if !is_upper(head) {
-                    work[units.of(head)] += *cost.get_or_insert_with(|| self.cost(plant, i, j));
+                let unit = units.of[node as usize];
+                if unit != ABOVE {
+                    work[unit as usize] += *cost.get_or_insert_with(|| self.cost(plant, i, j));
                 }
             }
             work
@@ -901,6 +946,18 @@ impl Rules {
         cuts.push(n);
         cuts
     }
+}
+
+/// Joins parts in their order.
+fn joined<T: Copy + Default + Send + Sync>(parts: &[Vec<T>]) -> Vec<T> {
+    let mut all = vec![T::default(); parts.iter().map(Vec::len).sum()];
+    let mut rest = &mut all[..];
+    let places: Vec<_> = (parts.iter())
+        .map(|part| (take(&mut rest, part.len()), part))
+        .collect();
+    let places = places.into_par_iter();
+    places.for_each(|(place, part)| place.copy_from_slice(part));
+    all
 }
 
 /// Whether all processes hold the same numbers. Processors that round a
@@ -969,7 +1026,7 @@ pub fn isolated_pull(
                 pairs
             })
             .collect();
-        parts.concat()
+        joined(&parts)
     });
     if pairs.len() > (u32::MAX >> 1) as usize {
         return Err(Error::Invalid("isolated force layout"));
@@ -985,7 +1042,7 @@ pub fn isolated_pull(
     let upper = noted("gravity upper", || {
         Upper::new(plant, rules, units, &pairs, lanes)
     });
-    let index = noted("gravity index", || Index::new(plant, units, &pairs, &own));
+    let index = noted("gravity index", || Index::new(units, &pairs, &own));
     let out: Vec<Vec<[f64; 4]>> = noted("gravity walk", || {
         own.into_par_iter()
             .with_max_len(1)
@@ -996,8 +1053,8 @@ pub fn isolated_pull(
             .collect()
     });
     noted("gravity sum", || {
-        let own = out.concat();
-        let out = match &peers {
+        let own = joined(&out);
+        let mut out = match &peers {
             None => vec![own],
             Some(peers) => {
                 let message = own.as_flattened().to_vec();
@@ -1009,13 +1066,28 @@ pub fn isolated_pull(
         if out.iter().map(Vec::len).sum::<usize>() != n {
             return Err(Error::Invalid("peers"));
         }
-        let mut acceleration = vec![[0.; 3]; n];
-        let mut twice = 0.;
-        let rows = out.iter().flatten().zip(&plant.places).zip(&plant.order);
-        for ((pull, place), &i) in rows {
-            acceleration[i as usize] = [pull[0], pull[1], pull[2]];
-            twice += place[3] * pull[3];
-        }
+        let out = if out.len() == 1 {
+            out.swap_remove(0)
+        } else {
+            joined(&out)
+        };
+        // Where each particle of the input is in the tree.
+        let place: Vec<AtomicU32> = (0..n).into_par_iter().map(|_| AtomicU32::new(0)).collect();
+        (plant.order.par_iter().enumerate().with_min_len(PIECE))
+            .for_each(|(place_of, &i)| place[i as usize].store(place_of as u32, Relaxed));
+        let acceleration: Vec<Vec3> = place
+            .par_iter()
+            .with_min_len(PIECE)
+            .map(|place| {
+                let [x, y, z, _] = out[place.load(Relaxed) as usize];
+                [x, y, z]
+            })
+            .collect();
+        let pieces: Vec<f64> = (out.par_chunks(PIECE))
+            .zip(plant.places.par_chunks(PIECE))
+            .map(|(pull, places)| pull.iter().zip(places).map(|(a, b)| a[3] * b[3]).sum())
+            .collect();
+        let twice: f64 = pieces.iter().sum();
         if !twice.is_finite() || acceleration.par_iter().flatten().any(|x| !x.is_finite()) {
             return Err(Error::Nonrepresentable("isolated force"));
         }

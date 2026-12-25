@@ -245,10 +245,11 @@ impl<'a> Walk<'a> {
     fn accept(&mut self, target: At, clock: u8, a: &Node, b: &Node, r: Vec3, d: f64, left: bool) {
         let side = if left { Side::Left } else { Side::Right };
         let g = self.law.gravity * self.factor(clock);
-        let pair = self
-            .law
-            .kernel
-            .couple(self.law.opening.order, false, self.shift, a, b, r, d);
+        let (one, other) = (&a.moments(), &b.moments());
+        let pair =
+            self.law
+                .kernel
+                .couple(self.law.opening.order, false, self.shift, one, other, r, d);
         self.cost += 40;
         let (field, first) = match target {
             // Cells below an accepted ancestor share it. Count it once.
@@ -259,7 +260,7 @@ impl<'a> Walk<'a> {
             At::Home(k) => (&mut self.local[k], true),
             _ => unreachable!("target node"),
         };
-        pair.act(g, a, b, side, field);
+        pair.act(g, one, other, side, field);
         if left && first {
             self.counts.accepted += 1;
             let slot = self.slot(clock);
