@@ -19,6 +19,10 @@ pub const COLDEST: f64 = 1.0e3;
 pub const COLDEST_EXTENDED: f64 = 1.0e-2;
 /// Highest temperature of the atomic rates, K.
 pub const HOTTEST: f64 = 1.0e8;
+/// Highest temperature with [`Primordial::with_hot_gas`], K.
+pub const HOTTEST_EXTENDED: f64 = 1.0e10;
+/// Relativistic growth of free-free emission per kelvin: Rybicki & Lightman (1979), Eq. (5.25).
+const RELATIVISTIC: f64 = 4.4e-10;
 
 /// Energy gained and lost per volume and time, both not negative, J m^-3 s^-1.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -89,6 +93,7 @@ pub struct Primordial {
     photo: PhotoRates,
     redshift: f64,
     coldest: f64,
+    hottest: f64,
 }
 
 impl Primordial {
@@ -104,6 +109,7 @@ impl Primordial {
             photo,
             redshift,
             coldest: COLDEST,
+            hottest: HOTTEST,
         })
     }
 
@@ -115,6 +121,19 @@ impl Primordial {
     pub fn with_cold_gas(self) -> Self {
         Self {
             coldest: COLDEST_EXTENDED,
+            ..self
+        }
+    }
+
+    /// Accepts gas up to 10¹⁰ K (`kwh96-extended-hot-v1`), such as gas heated by a black hole.
+    ///
+    /// Above 10⁸ K the gas is ionized and loses energy by free-free emission alone. The
+    /// published formula continues there with the relativistic growth `1 + 4.4e-10 T`,
+    /// counted from 10⁸ K so that the rates have no jump. This is up to 5% below the
+    /// full growth. Below 10⁸ K nothing changes.
+    pub fn with_hot_gas(self) -> Self {
+        Self {
+            hottest: HOTTEST_EXTENDED,
             ..self
         }
     }
@@ -134,7 +153,7 @@ impl Primordial {
         if !(density.is_finite() && density > 0.0) {
             return Err(IsmError::InvalidInput("density"));
         }
-        if !(self.coldest..=HOTTEST).contains(&temperature) {
+        if !(self.coldest..=self.hottest).contains(&temperature) {
             return Err(IsmError::InvalidInput("temperature"));
         }
         let (hydrogen, helium) = Self::nuclei(density);
@@ -162,7 +181,10 @@ impl Primordial {
             s.heii,
             s.hii + s.heii + 4.0 * s.heiii,
         ];
-        let coefficients = cooling_coefficients(temperature);
+        let mut coefficients = cooling_coefficients(temperature);
+        if temperature > HOTTEST {
+            coefficients[9] *= 1.0 + RELATIVISTIC * (temperature - HOTTEST);
+        }
         // 1 erg/cm^3 is 0.1 J/m^3.
         let channels =
             std::array::from_fn(|index| 0.1 * coefficients[index] * s.electrons * targets[index]);
@@ -193,18 +215,22 @@ impl Primordial {
         let ionized = Self::specific_energy(2.0 * hydrogen + 3.0 * helium, density, 1.0);
         let neutral = Self::specific_energy(hydrogen + helium, density, 1.0);
         let low = (energy / ionized * (1.0 - 1.0e-12)).max(self.coldest);
-        let high = (energy / neutral * (1.0 + 1.0e-12)).min(HOTTEST);
-        if low > high {
-            return Err(outside);
-        }
+        let high = energy / neutral * (1.0 + 1.0e-12);
         let mismatch = |logarithm: f64| {
             let temperature = exp(logarithm);
             let species = equilibrium(hydrogen, helium, temperature, &self.photo)?;
             Ok(Self::specific_energy(species.particles(), density, temperature) / energy - 1.0)
         };
-        bracketed(mismatch, log(low), log(high), 0.0)?
-            .map(|logarithm| exp(logarithm).clamp(self.coldest, HOTTEST))
-            .ok_or(outside)
+        // The usual interval comes first, so that hot gas changes nothing below it.
+        for limit in [HOTTEST, self.hottest] {
+            let high = high.min(limit);
+            if low <= high
+                && let Some(logarithm) = bracketed(mismatch, log(low), log(high), 0.0)?
+            {
+                return Ok(exp(logarithm).clamp(self.coldest, limit));
+            }
+        }
+        Err(outside)
     }
 
     /// Temperatures at which heating balances cooling, from cold to hot.

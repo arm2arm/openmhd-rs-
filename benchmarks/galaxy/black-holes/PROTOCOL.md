@@ -45,3 +45,19 @@ gas left at the end.
 
 That α, β or the seed are right, agreement with K08 (a cosmological SPH simulation), convergence of the hole mass, or anything about
 magnetic fields, jets or the maintenance mode.
+
+## Amendments
+
+**1. Finer bubble (25 December 2026).** Registered while the 32³ bubble was still running, at t = 0.225 of 0.35. Its radii so far
+give an exponent near 0.55, outside the limit of 0.6 ± 0.03. They lie 0.014 to 0.018 beyond the exact radius
+0.88 (Ė t³/ρ)^(1/5) of Weaver et al. (1977) for t ≥ 0.075, about half a cell. The limit for 32³ stays, and the run counts as it ends. If the smeared
+front is the reason, a finer mesh must remove it. Added test, not yet run:
+
+| Test | Limit |
+| --- | --- |
+| The same bubble on 64³ cells: exponent | 0.6 ± 0.03 |
+| Largest distance from the exact radius, 64³ against 32³ | ≤ 0.6 times |
+
+**2. Cooling above 10⁸ K (25 December 2026).** The first galaxy with a hole left 44,697 cell steps without cooling in 20 million years, because
+the rates end at 10⁸ K. The galaxy program now continues free–free emission up to 10¹⁰ K, with the relativistic growth of
+Rybicki & Lightman (1979). Nothing changes below 10⁸ K. Cell steps that the model still refuses are reported.

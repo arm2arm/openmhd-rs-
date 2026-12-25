@@ -210,3 +210,35 @@ fn cold_gas_uses_the_same_rates_without_collisions() {
         .exchange();
     assert_eq!((exchange.cooling, exchange.heating), (0.0, 0.0));
 }
+
+#[test]
+fn hot_gas_continues_the_free_free_emission() {
+    let usual = Primordial::new(PhotoRates::ZERO, 0.0).unwrap();
+    let hot = usual.with_hot_gas();
+    let density = 1e-22;
+    // Nothing changes up to 10⁸ K, and the rates have no jump there.
+    for temperature in [1e4, 3e6, 4.7e7, 1e8] {
+        let [a, b] = [usual, hot].map(|model| model.evaluate(density, temperature).unwrap());
+        assert_eq!((a.exchange(), a.energy), (b.exchange(), b.energy));
+        let [a, b] = [usual, hot].map(|model| model.temperature(density, a.energy * 0.999));
+        assert_eq!(a, b);
+    }
+    let cooling = |t: f64| hot.evaluate(density, t).unwrap().exchange().cooling;
+    assert!((cooling(1e8 * (1.0 + 1e-9)) / cooling(1e8) - 1.0).abs() < 1e-8);
+    for temperature in [1.001e8, 1e9, 1e10] {
+        let state = hot.evaluate(density, temperature).unwrap();
+        let back = hot.temperature(density, state.energy).unwrap();
+        assert!((back / temperature - 1.0).abs() < 1e-9);
+        assert!(usual.evaluate(density, temperature).is_err());
+        assert!(usual.temperature(density, state.energy).is_err());
+        // Rybicki & Lightman (1979), Eq. (5.15b) and (5.25) with a Gaunt factor of 1.1 to 1.2.
+        let s = state.species;
+        let charge = s.electrons * (s.hii + s.heii + 4.0 * s.heiii);
+        let emission = 0.1 * 1.4e-27 * temperature.sqrt() * charge * (1.0 + 4.4e-10 * temperature);
+        let gaunt = state.exchange().cooling / emission;
+        println!("{temperature:e} K: Gaunt factor {gaunt:.3}");
+        assert!((1.05..=1.25).contains(&gaunt));
+    }
+    let hottest = hot.evaluate(density, 1e10).unwrap().energy;
+    assert!(hot.temperature(density, hottest * 1.001).is_err());
+}

@@ -1,17 +1,20 @@
 //! One disk galaxy alone, or two that merge, with star formation and feedback.
 //!
-//! `galaxy {alone|merger} LEVEL END_GYR HOURS FOLDER`
+//! `galaxy {alone|merger} LEVEL END_GYR HOURS FOLDER [HOLE]`
 //!
 //! `LEVEL` 1 has 20,000 gas cells per galaxy. Each level has four times more of
 //! everything. The run goes on from `FOLDER/restart.bin` if that exists, and
 //! stops after `HOURS`. `FOLDER/history.tsv` gets a row every 5 million years,
 //! and `FOLDER/snap-NNNN.bin` holds the state every 10 million years as 4-byte
 //! numbers for pictures.
+//!
+//! With `HOLE`, each galaxy starts with a black hole of that many solar masses at
+//! its centre, and `FOLDER/holes.tsv` gets a row for every hole and step.
 
 use galaxy_sim::{
     models::{Counts, Galaxy, Matter, assemble, parabola},
-    system::{GIGAYEARS, Kind, Settings, Stars, System},
-    vector::{norm, sub},
+    system::{Body, GIGAYEARS, Kind, Settings, Stars, System},
+    vector::{norm, scale, shift, sub},
 };
 use std::{
     error::Error,
@@ -26,7 +29,7 @@ const WIDTH: f64 = 500.0;
 const ROW: f64 = 0.005 / GIGAYEARS;
 const SEED: [u8; 32] = *b"openmhd-rs galaxy 24 December 26";
 
-fn start(merger: bool, level: u32) -> Result<System, Box<dyn Error>> {
+fn start(merger: bool, level: u32, hole: f64) -> Result<System, Box<dyn Error>> {
     let galaxy = Galaxy::default();
     let more = 4_usize.pow(level - 1);
     let counts = Counts {
@@ -36,17 +39,30 @@ fn start(merger: bool, level: u32) -> Result<System, Box<dyn Error>> {
         gas: 20_000 * more,
     };
     let cell_mass = galaxy.gas_mass / counts.gas as f64;
+    let sample = |seed: u64| {
+        let mut matter = galaxy.sample(counts, seed);
+        if hole > 0.0 {
+            matter.bodies.push(Body {
+                id: 0,
+                kind: Kind::Hole,
+                mass: hole / 1e10,
+                position: [0.0; 3],
+                velocity: [0.0; 3],
+                metals: 0.0,
+                born: 0.0,
+            });
+        }
+        matter
+    };
     let galaxies: Vec<Matter> = if merger {
         let mass = 100.0 * (200.0_f64 / 230.0).powi(2) + 5.0;
         let [a, b] = parabola([mass; 2], 120.0, 8.0);
         vec![
-            galaxy.sample(counts, 1).placed(0.0, 0.0, a.0, a.1),
-            galaxy
-                .sample(counts, 2)
-                .placed(PI / 3.0, PI / 6.0, b.0, b.1),
+            sample(1).placed(0.0, 0.0, a.0, a.1),
+            sample(2).placed(PI / 3.0, PI / 6.0, b.0, b.1),
         ]
     } else {
-        vec![galaxy.sample(counts, 1)]
+        vec![sample(1)]
     };
     // Hot gas of a million kelvin and 3e-7 hydrogen nuclei per cm^3.
     let (mut gas, bodies) = assemble(galaxies, WIDTH, 1e-9, 2.1e4)?;
@@ -65,6 +81,26 @@ fn start(merger: bool, level: u32) -> Result<System, Box<dyn Error>> {
         largest_volume: 2e4,
     };
     Ok(System::new(settings, Some(stars), gas, bodies)?)
+}
+
+/// Number and mass of the black holes, and the distance of the heaviest one from
+/// the centre of the bulge stars.
+fn holes(system: &System) -> (usize, f64, f64) {
+    let holes = system.bodies.iter().filter(|b| b.kind == Kind::Hole);
+    let (mut count, mut mass, mut heaviest) = (0, 0.0, (0.0, [0.0; 3]));
+    for hole in holes {
+        count += 1;
+        mass += hole.mass;
+        if hole.mass > heaviest.0 {
+            heaviest = (hole.mass, hole.position);
+        }
+    }
+    let stars = system.bodies.iter().filter(|b| b.kind == Kind::Bulge);
+    let (sum, center) = stars.fold((0.0, [0.0; 3]), |(m, x), b| {
+        (m + b.mass, shift(x, b.mass, b.position))
+    });
+    let apart = norm(sub(heaviest.1, scale(1.0 / sum, center)));
+    (count, mass, if count > 0 { apart } else { 0.0 })
 }
 
 /// Half-mass radius in the plane and half-mass height of the old disk stars
@@ -126,8 +162,13 @@ fn picture(system: &System, path: &Path) -> std::io::Result<()> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let [kind, level, end, hours, folder] = &args[..] else {
-        return Err("usage: galaxy {alone|merger} LEVEL END_GYR HOURS FOLDER".into());
+    let ([kind, level, end, hours, folder], rest) = args
+        .split_first_chunk()
+        .ok_or("usage: galaxy {alone|merger} LEVEL END_GYR HOURS FOLDER [HOLE]")?;
+    let hole: f64 = match rest {
+        [] => 0.0,
+        [mass] => mass.parse()?,
+        _ => return Err("too many arguments".into()),
     };
     let merger = match kind.as_str() {
         "alone" => false,
@@ -147,7 +188,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         let cell_mass = Galaxy::default().gas_mass / (20_000 * 4_usize.pow(level - 1)) as f64;
         System::from_bytes(&std::fs::read(&saved)?, Some(Stars::new(SEED, cell_mass)?))?
     } else {
-        start(merger, level)?
+        start(merger, level, hole)?
     };
     let fresh = !history.exists();
     let mut rows = OpenOptions::new()
@@ -158,9 +199,26 @@ fn main() -> Result<(), Box<dyn Error>> {
         writeln!(
             rows,
             "gyr\tsteps\tcells\tyoung\tsfr\tsfr_drawn\tgas\tyoung_mass\tmetals\tenergy\tbudget\tdrift\t\
-             radius\theight\tdensest\tmixed\trefused\tsplit\tmerged\trepeated\tadded\towed\tseconds"
+             radius\theight\tdensest\tmixed\trefused\tsplit\tmerged\trepeated\tadded\towed\tseconds\t\
+             holes\thole_mass\thole_offset\taccreted\tfed\tswallowed\tunited"
         )?;
     }
+    let mut meals = if hole > 0.0 {
+        let path = folder.join("holes.tsv");
+        let fresh = !path.exists();
+        let file = OpenOptions::new().create(true).append(true).open(path)?;
+        let mut file = BufWriter::new(file);
+        if fresh {
+            // Masses in solar masses, rates per year, kpc and km/s.
+            writeln!(
+                file,
+                "gyr\tid\tmass\trate\tbondi\teddington\tdensity\tsound\tspeed\tradius"
+            )?;
+        }
+        Some(file)
+    } else {
+        None
+    };
     let mut row = (system.time / ROW).round() as u64;
     let resumed = row;
     let last = (end / GIGAYEARS / ROW).round() as u64;
@@ -170,12 +228,32 @@ fn main() -> Result<(), Box<dyn Error>> {
         let goal = row as f64 * ROW;
         while system.time < goal {
             system.step(goal)?;
+            if let Some(file) = &mut meals {
+                let rate = 10.0 / GIGAYEARS;
+                for m in &system.meals {
+                    writeln!(
+                        file,
+                        "{:.6}\t{}\t{:.6e}\t{:.4e}\t{:.4e}\t{:.4e}\t{:.4e}\t{:.3}\t{:.3}\t{:.4}",
+                        system.time * GIGAYEARS,
+                        m.id,
+                        m.mass * 1e10,
+                        m.rate * rate,
+                        m.bondi * rate,
+                        m.eddington * rate,
+                        m.density,
+                        m.sound,
+                        m.speed,
+                        m.radius
+                    )?;
+                }
+            }
         }
         if row > resumed || fresh {
             let (t, l) = (system.totals(), system.ledger);
             // Solar masses per year.
             let rate = 1e10 / (ROW * GIGAYEARS * 1e9);
             let (radius, height) = sizes(&system);
+            let (count_holes, hole_mass, offset) = holes(&system);
             let densest = (0..system.gas.len())
                 .map(|i| system.gas.cells[i].mass / system.gas.mesh.shapes[i].volume)
                 .fold(0.0, f64::max);
@@ -184,7 +262,8 @@ fn main() -> Result<(), Box<dyn Error>> {
             writeln!(
                 rows,
                 "{:.4}\t{}\t{}\t{count}\t{:.4}\t{:.4}\t{:.8}\t{mass:.8}\t{:.8}\t{:.6e}\t{:.6e}\t{:.3e}\t\
-                 {radius:.4}\t{height:.4}\t{densest:.4e}\t{}\t{}\t{}\t{}\t{}\t{:.3e}\t{:.3e}\t{:.1}",
+                 {radius:.4}\t{height:.4}\t{densest:.4e}\t{}\t{}\t{}\t{}\t{}\t{:.3e}\t{:.3e}\t{:.1}\t\
+                 {count_holes}\t{hole_mass:.10}\t{offset:.4}\t{:.10}\t{:.6e}\t{:.6e}\t{}",
                 system.time * GIGAYEARS,
                 system.steps,
                 system.gas.len(),
@@ -193,7 +272,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 t.gas,
                 t.metals - l.metals,
                 t.energy(),
-                t.energy() - l.exchanged - system.gas.added,
+                t.energy() - l.exchanged - system.gas.added - l.fed + l.swallowed,
                 norm(t.momentum) / t.momenta,
                 l.mixed,
                 l.refused,
@@ -203,6 +282,10 @@ fn main() -> Result<(), Box<dyn Error>> {
                 system.gas.added,
                 t.owed,
                 clock.elapsed().as_secs_f64(),
+                l.accreted,
+                l.fed,
+                l.swallowed,
+                l.united,
             )?;
             before = l;
             if row % 2 == 0 {
@@ -212,6 +295,9 @@ fn main() -> Result<(), Box<dyn Error>> {
         fresh = false;
         let stop = clock.elapsed().as_secs_f64() > 3600.0 * hours;
         if row % 10 == 0 || stop || row == last {
+            if let Some(file) = &mut meals {
+                file.flush()?;
+            }
             system.save(&saved)?;
         }
         if stop {

@@ -903,7 +903,7 @@ pub fn radius(shape: &Shape) -> f64 {
 }
 
 /// Mass times P / ρ^γ.
-fn entropy(thermal: f64, mass: f64, volume: f64, gamma: f64) -> f64 {
+pub(crate) fn entropy(thermal: f64, mass: f64, volume: f64, gamma: f64) -> f64 {
     (gamma - 1.0) * thermal * (volume / mass).powf(gamma - 1.0)
 }
 
