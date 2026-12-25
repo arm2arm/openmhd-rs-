@@ -3861,3 +3861,9 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **10:41:00 · Claude Code (user, in this session, approximate UTC)**
 
 > show over all milestones,  when we can use code for O.Gressels tasks?
+
+**10:43:00 · Claude Code (user, in this session, approximate UTC)**
+
+> yes
+
+(Answer to the question whether to start the gas and dust disc now, while the M2 waves run.)
