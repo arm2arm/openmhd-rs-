@@ -106,3 +106,20 @@ Strength, radius and angle are taken inside that region. The limits (A₂ ≥ 0.
 
 The time of the bar in the pilot moves from 0.13 to 0.31 Gyr. The other two starts give 0.19 and 0.31 Gyr. All three bars form earlier than the 1.0 Gyr
 predicted. They differ by up to 0.12 Gyr between galaxies that are equal except for their random start.
+
+## Amendment 3, 25 December 2026: how orbit shares are compared
+
+Made after all runs without a hole had finished. No run with a hole had started. The orbit program and the limits are unchanged.
+
+A share at one time is noisy. In the third run without a hole the irregular share lies between 20.7% and 40.7% within the last 1 Gyr. It
+follows the measured pattern speed (correlations of 0.63, 0.70 and 0.82 in the three runs, ten times each), so part of the scatter comes from the slope of the angle over only 0.1 Gyr.
+The share of a run is therefore its mean over the ten times from 2.1 to 3.0 Gyr.
+
+| Mean, 2.1–3.0 Gyr | Run 1 | Run 2 | Run 3 | Standard deviation |
+| --- | ---: | ---: | ---: | ---: |
+| x1 | 9.3% | 9.8% | 8.7% | 0.6% |
+| Box | 12.7% | 14.0% | 10.6% | 1.7% |
+| Irregular | 28.4% | 25.5% | 28.9% | 1.8% |
+
+The rule for an influence stays: all three pairs have the same sign, and their mean difference is larger than this standard deviation. By chance alone
+all three signs agree in one of four cases. With several classes, one that passes narrowly is no evidence, and the text must say how many were compared.

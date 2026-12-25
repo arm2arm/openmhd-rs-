@@ -21,6 +21,8 @@ The joint column uses the strongest of the separate and simultaneous
 witnesses. The two 8³ rows measure what the cubic caps cost on the coarse
 mesh itself.
 
+<!-- replay: python3 ../irregular_tables.py bounds -->
+
 | Grid | Potential | 8³ cap source | Cell fit only | Arithmetic only | Both required |
 | --- | --- | --- | ---: | ---: | ---: |
 | 8³ | xy | Cubic | 7.730% | 7.347% | 7.738% |

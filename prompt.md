@@ -3936,4 +3936,28 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 
 **16:32:00 · Claude Code (user, in this session, approximate UTC)**
 
-> my ssh key is disabled on login.aip.de but by password  works
+> my ssh key is disabled on [private endpoint redacted] but by password  works
+
+**16:38:00 · Claude Code (user, in this session, approximate UTC)**
+
+> so you can connect directly to [private endpoint redacted]
+
+**16:38:00 · Claude Code (user, in this session, approximate UTC)**
+
+> ok try now [private endpoint redacted] looks key working again
+
+**16:50:00 · Claude Code (user, in this session, approximate UTC)**
+
+> is connection to nnewl4 working?
+
+**16:56:00 · Claude Code (user, in this session, approximate UTC)**
+
+> ok make a review what is the situation with bg run vs no bh for orbital analysis runs??
+
+**16:58:00 · Claude Code (user, in this session, approximate UTC)**
+
+> when are u expecting to have that comparison movie?
+
+**17:01:00 · Claude Code (user, in this session, approximate UTC)**
+
+> we have soo many jobs on nnewl4 what are they?

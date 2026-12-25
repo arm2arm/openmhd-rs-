@@ -14,6 +14,8 @@ dimensional RMS values from the original Rust
 [external-field diagnostics](../../../crates/mhd-vector-pot/src/operators3.rs).
 These include full nonlinear limiting on each delivered field.
 
+<!-- replay: python3 ../irregular_tables.py joint -->
+
 | Potential | Mesh | Relative L1 | Cell LS | Arithmetic face | Limited face |
 | --- | --- | ---: | ---: | ---: | ---: |
 | xy | 8³ | 49.91% → 54.05% | 0.33220 → 0.19919 | 0.38046 → 0.22677 | 0.41228 → 0.20726 |
@@ -49,6 +51,8 @@ $$
 Each measured difference $P_{16}-P_8$ has a positive quadratic
 coefficient and a positive minimum. Even the separate minimum of
 $P_{16}$ exceeds the original $P_8(0)$.
+
+<!-- replay: python3 ../irregular_tables.py joint-step -->
 
 | Potential | Operator | Original coarse RMS | Minimum fine RMS | Minimum common $P_{16}-P_8$ |
 | --- | --- | ---: | ---: | ---: |

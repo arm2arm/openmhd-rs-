@@ -16,6 +16,8 @@ recomputed all three signed diagnostics on the delivered fields with
 fresh componentwise limiting. Each pair reports **16³ RMS / original
 8³ cap** in code units using actual Voronoi volumes.
 
+<!-- replay: python3 ../irregular_tables.py nonlinear-caps -->
+
 | Potential | Cell least squares | Arithmetic face | Limited face |
 | --- | ---: | ---: | ---: |
 | xy | 0.29930227 / 0.33219956 | 0.36216214 / 0.38046326 | 0.41031065 / 0.41227839 |
@@ -24,6 +26,8 @@ fresh componentwise limiting. Each pair reports **16³ RMS / original
 Magnetic errors use the volume-weighted vector L1 against the integrated
 magnetic field, including the imposed mean. The uncertainty allowance
 includes both terms of the physical difference.
+
+<!-- replay: python3 ../irregular_tables.py nonlinear-error -->
 
 | Potential | Cubic 16³ | Witness 16³ | Difference | Uncertainty allowance |
 | --- | ---: | ---: | ---: | ---: |
@@ -40,6 +44,8 @@ curl therefore has zero z component, and the original shared cubic
 profiles give exactly the imposed $B_z=0.4$ at every cell. Allowing
 three trace components can redistribute magnetic error into z while
 retaining a comparable total vector error.
+
+<!-- replay: python3 ../irregular_tables.py nonlinear-vertical -->
 
 | Potential | Field | Volume RMS of $B_z-0.4$ | Maximum absolute deviation |
 | --- | --- | ---: | ---: |

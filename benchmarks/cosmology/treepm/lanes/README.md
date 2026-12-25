@@ -45,6 +45,8 @@ have alternating masses 0.75/N and 1.25/N in a periodic cube with L = G = 1,
 Both use deterministic jitter. The clustered case compresses each 4³
 block by a factor of 16 about its center.
 
+<!-- replay: python3 table.py -->
+
 | Catalogue | Workers | Lanes | Median seconds | Peak process KiB |
 | --- | ---: | ---: | ---: | ---: |
 | Lattice | 1 | default | 3.45026 | 9,760 |

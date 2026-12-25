@@ -27,14 +27,16 @@ at the cubic field. The finite change uses the entire recorded
 increment. All twelve measured signs are resolved under the
 [registered sensitivity estimates](PROTOCOL.md#predict-before-scoring).
 
+<!-- replay: python3 tables.py changes -->
+
 | Potential and grid | Direction | Slope | Finite change |
 | --- | --- | ---: | ---: |
 | xy 8³ | Screened | +0.000834 / −0.000747 | +0.008304 / +0.005000 |
 | xy 16³ | Screened | +0.006214 / +0.003026 | +0.015215 / +0.012651 |
 | xyz 8³ | Screened | +0.000437 / +0.000031 | +0.002913 / +0.002573 |
 | xyz 16³ | Screened | +0.001289 / +0.000667 | +0.004028 / +0.003633 |
-| xy 16³ | With reference | +0.000476 / −0.004883 | +0.005570 / −0.0000301 |
-| xyz 16³ | With reference | −0.000198 / −0.001414 | +0.001079 / −0.00000225 |
+| xy 16³ | With reference | +0.000476 / −0.004883 | +0.005570 / −0.000030 |
+| xyz 16³ | With reference | −0.000198 / −0.001414 | +0.001079 / −0.000002 |
 
 The [withheld estimate](../irregular-screened/PREDICTION.md) predicted
 three slope signs correctly. The new estimate gets four. A screen
@@ -49,6 +51,8 @@ withheld-sample estimate followed by the quintic estimate. Positions
 are the original periodic cell centroids, grouped only during review.
 The cutoff shell covers about 14% of volume. A centroid in the
 exterior can still belong to a cell intersecting the support.
+
+<!-- replay: python3 tables.py cosines -->
 
 | Potential and grid | All cells | Plateau | Cutoff shell | Exterior |
 | --- | ---: | ---: | ---: | ---: |
