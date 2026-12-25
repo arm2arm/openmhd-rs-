@@ -38,13 +38,15 @@ States of the C02 matrix after one full period, `rows/evolved.txt`.
 | Families | Meshes | Verdict |
 |---|---|---|
 | regular cells, fixed and rigid (4) | 16³, 32³, 64³ | passed |
-| regular cells deforming, all displaced cells (8) | 16³, 32³ | no verdict, all checks passed so far |
+| displaced cells, fixed and rigid (4) | 16³, 32³, 64³ | passed |
+| deforming cells (4) | 16³, 32³ | no verdict, all checks passed so far |
 
-The normalized paired error at 64³ is 0.008–0.019%, against a limit of 2%. The
-older strict rule fails for `face_limited` in three of the four families.
+The normalized paired error at 64³ is 0.008–0.019% on regular and 0.16–0.28% on displaced
+cells, against a limit of 2%. Its order on displaced cells is 2.4 to 3.3. The older strict rule
+fails for at least one operator in six of these eight families.
 
-At 32³ the largest single-cell value on displaced cells reaches 1.2e-2. The
-limit of 1e-2 applies at 64³.
+At 32³ the largest single-cell value on displaced cells reaches 1.2e-2. At 64³, where the
+limit of 1e-2 applies, it is 6.7e-3.
 
 ## Complete verdicts
 
@@ -113,17 +115,17 @@ VERDICT localized-xyz-jitter meshes=[32, 64, 128] pass
 <!-- replay: python3 verdict.py rows/evolved.txt -->
 
 ```text
-evolved-standing-jitter-fixed: field L1 12.619% 1.796%, order 2.813
-  cell_ls      raw 0.0659 0.0373 | exact 0.0845 0.0369 | pair 0.0295 0.0089 | order 2.73 | relative 0.377% | max 4.5e-03 | injected 4.71% | strict pass
-  face_mean    raw 0.0970 0.0869 | exact 0.1182 0.0883 | pair 0.0328 0.0096 | order 2.78 | relative 0.407% | max 1.2e-02 | injected 4.71% | strict pass
-  face_limited raw 0.1680 0.1119 | exact 0.1921 0.1152 | pair 0.0460 0.0159 | order 2.53 | relative 0.678% | max 1.0e-02 | injected 4.82% | strict pass
-INTERIM evolved-standing-jitter-fixed meshes=[16, 32] pass
+evolved-standing-jitter-fixed: field L1 12.619% 1.796% 0.239%, order 2.862
+  cell_ls      raw 0.0659 0.0373 0.0181 | exact 0.0845 0.0369 0.0173 | pair 0.0295 0.0089 0.0038 | order 2.48 | relative 0.161% | max 1.3e-03 | injected 4.72% | strict pass
+  face_mean    raw 0.0970 0.0869 0.0809 | exact 0.1182 0.0883 0.0811 | pair 0.0328 0.0096 0.0040 | order 2.52 | relative 0.170% | max 6.2e-03 | injected 4.72% | strict pass
+  face_limited raw 0.1680 0.1119 0.0449 | exact 0.1921 0.1152 0.0451 | pair 0.0460 0.0159 0.0062 | order 2.44 | relative 0.265% | max 2.6e-03 | injected 4.75% | strict pass
+VERDICT evolved-standing-jitter-fixed meshes=[16, 32, 64] pass
 
-evolved-standing-jitter-rigid: field L1 47.511% 9.077%, order 2.388
-  cell_ls      raw 0.0382 0.0344 | exact 0.0856 0.0370 | pair 0.0521 0.0098 | order 3.40 | relative 0.419% | max 4.6e-03 | injected 4.71% | strict pass
-  face_mean    raw 0.0553 0.0802 | exact 0.1194 0.0881 | pair 0.0681 0.0128 | order 3.41 | relative 0.543% | max 1.0e-02 | injected 4.73% | strict fail
-  face_limited raw 0.0900 0.1045 | exact 0.1929 0.1160 | pair 0.1125 0.0200 | order 3.49 | relative 0.851% | max 9.6e-03 | injected 4.85% | strict fail
-INTERIM evolved-standing-jitter-rigid meshes=[16, 32] pass
+evolved-standing-jitter-rigid: field L1 47.511% 9.077% 1.212%, order 2.646
+  cell_ls      raw 0.0382 0.0344 0.0177 | exact 0.0856 0.0370 0.0173 | pair 0.0521 0.0098 0.0038 | order 2.88 | relative 0.163% | max 1.3e-03 | injected 4.72% | strict pass
+  face_mean    raw 0.0553 0.0802 0.0802 | exact 0.1194 0.0881 0.0812 | pair 0.0681 0.0128 0.0041 | order 3.02 | relative 0.176% | max 6.7e-03 | injected 4.72% | strict fail
+  face_limited raw 0.0900 0.1045 0.0450 | exact 0.1929 0.1160 0.0454 | pair 0.1125 0.0200 0.0062 | order 3.09 | relative 0.265% | max 2.6e-03 | injected 4.75% | strict fail
+VERDICT evolved-standing-jitter-rigid meshes=[16, 32, 64] pass
 
 evolved-standing-jitter-sampled: field L1 13.872% 1.999%, order 2.795
   cell_ls      raw 0.0639 0.0372 | exact 0.0827 0.0369 | pair 0.0287 0.0085 | order 2.76 | relative 0.361% | max 4.7e-03 | injected 4.71% | strict pass
@@ -149,17 +151,17 @@ evolved-standing-regular-sampled: field L1 11.724% 1.614%, order 2.861
   face_limited raw 0.1661 0.1089 | exact 0.1816 0.1106 | pair 0.0304 0.0031 | order 4.28 | relative 0.133% | max 9.2e-03 | injected 4.76% | strict pass
 INTERIM evolved-standing-regular-sampled meshes=[16, 32] pass
 
-evolved-travelling-jitter-fixed: field L1 51.975% 10.108%, order 2.362
-  cell_ls      raw 0.0350 0.0344 | exact 0.0845 0.0369 | pair 0.0528 0.0094 | order 3.50 | relative 0.398% | max 4.3e-03 | injected 4.71% | strict pass
-  face_mean    raw 0.0513 0.0809 | exact 0.1182 0.0883 | pair 0.0702 0.0121 | order 3.54 | relative 0.514% | max 1.1e-02 | injected 4.73% | strict fail
-  face_limited raw 0.0831 0.1026 | exact 0.1921 0.1152 | pair 0.1269 0.0206 | order 3.62 | relative 0.877% | max 9.1e-03 | injected 4.86% | strict fail
-INTERIM evolved-travelling-jitter-fixed meshes=[16, 32] pass
+evolved-travelling-jitter-fixed: field L1 51.975% 10.108% 1.349%, order 2.634
+  cell_ls      raw 0.0350 0.0344 0.0177 | exact 0.0845 0.0369 0.0173 | pair 0.0528 0.0094 0.0036 | order 2.93 | relative 0.155% | max 1.4e-03 | injected 4.72% | strict pass
+  face_mean    raw 0.0513 0.0809 0.0805 | exact 0.1182 0.0883 0.0811 | pair 0.0702 0.0121 0.0038 | order 3.09 | relative 0.164% | max 6.1e-03 | injected 4.72% | strict fail
+  face_limited raw 0.0831 0.1026 0.0446 | exact 0.1921 0.1152 0.0451 | pair 0.1269 0.0206 0.0061 | order 3.19 | relative 0.258% | max 2.7e-03 | injected 4.75% | strict fail
+VERDICT evolved-travelling-jitter-fixed meshes=[16, 32, 64] pass
 
-evolved-travelling-jitter-rigid: field L1 64.041% 14.311%, order 2.162
-  cell_ls      raw 0.0248 0.0326 | exact 0.0856 0.0370 | pair 0.0641 0.0109 | order 3.56 | relative 0.462% | max 4.2e-03 | injected 4.72% | strict fail
-  face_mean    raw 0.0362 0.0759 | exact 0.1194 0.0881 | pair 0.0864 0.0161 | order 3.42 | relative 0.686% | max 9.8e-03 | injected 4.75% | strict fail
-  face_limited raw 0.0576 0.0987 | exact 0.1929 0.1160 | pair 0.1532 0.0246 | order 3.63 | relative 1.046% | max 9.4e-03 | injected 4.89% | strict fail
-INTERIM evolved-travelling-jitter-rigid meshes=[16, 32] pass
+evolved-travelling-jitter-rigid: field L1 64.041% 14.311% 1.958%, order 2.516
+  cell_ls      raw 0.0248 0.0326 0.0175 | exact 0.0856 0.0370 0.0173 | pair 0.0641 0.0109 0.0040 | order 3.00 | relative 0.169% | max 1.3e-03 | injected 4.72% | strict fail
+  face_mean    raw 0.0362 0.0759 0.0796 | exact 0.1194 0.0881 0.0812 | pair 0.0864 0.0161 0.0044 | order 3.14 | relative 0.189% | max 6.6e-03 | injected 4.72% | strict fail
+  face_limited raw 0.0576 0.0987 0.0447 | exact 0.1929 0.1160 0.0454 | pair 0.1532 0.0246 0.0065 | order 3.27 | relative 0.278% | max 2.6e-03 | injected 4.75% | strict fail
+VERDICT evolved-travelling-jitter-rigid meshes=[16, 32, 64] pass
 
 evolved-travelling-jitter-sampled: field L1 52.128% 10.154%, order 2.360
   cell_ls      raw 0.0341 0.0345 | exact 0.0827 0.0369 | pair 0.0519 0.0092 | order 3.49 | relative 0.393% | max 4.4e-03 | injected 4.71% | strict fail

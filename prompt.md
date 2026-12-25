@@ -3887,3 +3887,53 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **12:46:00 · Claude Code (user, in this session, approximate UTC)**
 
 > why it is so slow:  1. The M2 waves have to pass; the last ones end around 28–30 December.
+
+**12:53:00 · Claude Code (user, in this session, approximate UTC)**
+
+> Can you optimize the code and parallelize it to speed up calculations?
+
+**12:59:00 · Claude Code (user, in this session, approximate UTC)**
+
+> clean up disks
+
+**13:27:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what we are doing now?
+
+**13:31:00 · Claude Code (user, in this session, approximate UTC)**
+
+> 1 yes,  2 yes cleanup
+
+(Answers to two questions: may the new program alone decide the four deforming 64³ waves, and may the 49 older work copies without extra files be deleted.)
+
+**13:52:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what is the status of the development?
+
+**13:57:00 · Claude Code (user, in this session, approximate UTC)**
+
+> galaxy with bar and bh vs no bh where are the results and images?
+
+**14:07:00 · Claude Code (user, in this session, approximate UTC)**
+
+> show movies for bar and bh without  bh also type of orbits
+
+**14:47:00 · Claude Code (user, in this session, approximate UTC)**
+
+> we want to have movie:  uppwr row no bh, lower row with bh, then orbital type plots
+
+**15:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> why in nnew020 is not loaded and used all cores?
+
+**15:36:00 · Claude Code (user, in this session, approximate UTC)**
+
+> can u make a disk run dust/gas simulations animation?
+
+**16:28:00 · Claude Code (user, in this session, approximate UTC)**
+
+> what way are u trying to access to cluster?
+
+**16:32:00 · Claude Code (user, in this session, approximate UTC)**
+
+> my ssh key is disabled on login.aip.de but by password  works

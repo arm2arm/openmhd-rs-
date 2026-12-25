@@ -290,10 +290,9 @@ impl FaceContact3 {
 
 fn clip_equations(planes: &[Equation]) -> Result<(Vec<Vertex>, Vec<usize>)> {
     let mut budget = Budget::default();
-    let mut cache = clip::HullCache::default();
-    let mut faces = clip::initial_box(planes, &mut budget, &mut cache)?;
+    let mut faces = clip::initial_box(planes, &mut budget)?;
     for new in 6..planes.len() {
-        clip::clip(&mut faces, new, planes, &mut budget, &mut cache)?;
+        clip::clip(&mut faces, new, planes, &mut budget)?;
     }
     clip::validate(&faces, planes, &mut budget)?;
     let facets = faces.iter().map(|face| face.plane).collect();

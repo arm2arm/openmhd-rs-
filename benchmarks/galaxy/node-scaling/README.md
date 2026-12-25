@@ -10,16 +10,20 @@ Each run makes eight steps.
 | after, b0af0c92 | 1 | 1 | 3.01 | `83364f47…` |
 | after, b0af0c92 | 1 | 2 | 3.07 | `83364f47…` |
 | after, b0af0c92 | 2 | 4 | 2.24 | `83364f47…` |
+| after, b0af0c92 | 4 | 8 | 1.88 | `83364f47…` |
+| after, b0af0c92 | 8 | 16 | 1.79 | `83364f47…` |
 
 The digest of all bytes of the final state is the same in all runs:
 `83364f470affb41de816e684c0922913bfeef13975e98cd3fe7306b927ca5b69`.
-So both limits hold on one and two nodes. The runs on 4 and 8 nodes are still
-in the queue.
+So both limits hold on 1, 2, 4 and 8 nodes.
 
-One node is 3.2 times faster than before, and two nodes are 4.3 times faster.
-The second node alone gives a factor of 1.3 only. On two nodes a step spends
-0.6 s on the walk of the gravity tree, which is shared well. The rest is gas on
-all cores, building the tree, and messages.
+One node is 3.2 times faster than before, two nodes 4.3 times and eight nodes 5.4 times.
+
+**More than two to four nodes do not pay off for a galaxy of this size.** Eight nodes are
+1.7 times faster than one and only 5% faster than four. The walk of the gravity tree is shared
+well: it falls from 1.2 s per step on one node to 0.15 s on eight. The gas is not: it takes
+1.3 s on one node and 1.1 s on eight. Every process still holds the whole galaxy, repeats a
+part of the gas step, builds the whole tree and receives the results of all others.
 
 ## What changed
 

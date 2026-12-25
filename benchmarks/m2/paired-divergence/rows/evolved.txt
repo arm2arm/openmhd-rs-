@@ -158,3 +158,23 @@ FIELD travelling-64-regular-rigid-averages-128-3 262144 1.4325205183e-2
 PAIR travelling-64-regular-rigid-averages-128-3 cell_ls 7.072985e-3 7.333971e-3 2.637702e-4 4.121409e-5 1.121971e-4 1.557312e-4 5.586e-17 4.716983e-2 0.9984 1.0000
 PAIR travelling-64-regular-rigid-averages-128-3 face_mean 7.072985e-3 7.333971e-3 2.637702e-4 4.121409e-5 1.121971e-4 1.557312e-4 2.033e-18 4.716983e-2 0.9984 1.0000
 PAIR travelling-64-regular-rigid-averages-128-3 face_limited 2.291281e-2 2.322861e-2 4.447674e-4 6.949491e-5 1.891860e-4 9.665859e-4 6.214e-17 4.733637e-2 1.0008 0.9989
+STORED standing-64-jitter-fixed-averages-128-3 128 2.67261241912424397e-1
+FIELD standing-64-jitter-fixed-averages-128-3 262144 2.3882879667e-3
+PAIR standing-64-jitter-fixed-averages-128-3 cell_ls 1.806169e-2 1.728889e-2 3.795929e-3 5.925230e-4 1.614634e-3 1.322986e-3 7.368e-5 4.720008e-2 0.9985 1.0000
+PAIR standing-64-jitter-fixed-averages-128-3 face_mean 8.088515e-2 8.114715e-2 3.991674e-3 6.229403e-4 1.697896e-3 6.169008e-3 1.011e-16 4.721768e-2 0.9985 0.9997
+PAIR standing-64-jitter-fixed-averages-128-3 face_limited 4.489711e-2 4.514497e-2 6.234991e-3 9.741553e-4 2.652113e-3 2.636582e-3 2.927e-16 4.748274e-2 1.0007 0.9973
+STORED standing-64-jitter-rigid-averages-128-3 128 2.67261241912424397e-1
+FIELD standing-64-jitter-rigid-averages-128-3 262144 1.2124228309e-2
+PAIR standing-64-jitter-rigid-averages-128-3 cell_ls 1.765081e-2 1.731168e-2 3.827421e-3 5.973448e-4 1.628030e-3 1.293946e-3 1.324e-5 4.720081e-2 0.9985 1.0000
+PAIR standing-64-jitter-rigid-averages-128-3 face_mean 8.015747e-2 8.118618e-2 4.128368e-3 6.439229e-4 1.756041e-3 6.650415e-3 4.849e-17 4.721978e-2 0.9985 0.9997
+PAIR standing-64-jitter-rigid-averages-128-3 face_limited 4.497362e-2 4.540151e-2 6.241358e-3 9.747877e-4 2.654821e-3 2.633885e-3 5.497e-17 4.748484e-2 1.0007 0.9973
+STORED travelling-64-jitter-fixed-averages-128-3 128 2.67261241912424397e-1
+FIELD travelling-64-jitter-fixed-averages-128-3 262144 1.3492374406e-2
+PAIR travelling-64-jitter-fixed-averages-128-3 cell_ls 1.769794e-2 1.728889e-2 3.640846e-3 5.681333e-4 1.548668e-3 1.431686e-3 6.228e-5 4.719843e-2 0.9985 1.0000
+PAIR travelling-64-jitter-fixed-averages-128-3 face_mean 8.052339e-2 8.114715e-2 3.848356e-3 6.002560e-4 1.636935e-3 6.110668e-3 7.107e-18 4.721560e-2 0.9985 0.9997
+PAIR travelling-64-jitter-fixed-averages-128-3 face_limited 4.457143e-2 4.514497e-2 6.058184e-3 9.465309e-4 2.576906e-3 2.670893e-3 2.349e-16 4.747967e-2 1.0007 0.9973
+STORED travelling-64-jitter-rigid-averages-128-3 128 2.67261241912424397e-1
+FIELD travelling-64-jitter-rigid-averages-128-3 262144 1.9582281293e-2
+PAIR travelling-64-jitter-rigid-averages-128-3 cell_ls 1.748932e-2 1.731168e-2 3.979142e-3 6.211237e-4 1.692566e-3 1.299782e-3 1.882e-5 4.720292e-2 0.9985 1.0000
+PAIR travelling-64-jitter-rigid-averages-128-3 face_mean 7.964166e-2 8.118618e-2 4.447201e-3 6.936193e-4 1.891659e-3 6.601396e-3 9.341e-17 4.722510e-2 0.9985 0.9997
+PAIR travelling-64-jitter-rigid-averages-128-3 face_limited 4.469139e-2 4.540151e-2 6.544816e-3 1.022465e-3 2.783900e-3 2.552958e-3 8.925e-17 4.749322e-2 1.0007 0.9973

@@ -275,6 +275,21 @@ impl<'a> Team<'a> {
         })
     }
 
+    /// As [`Self::complete_correction`] for the two parts, from earlier ones.
+    pub(super) fn complete_parts(
+        &self,
+        defect: &[Vec3],
+        interval: f64,
+        earlier: &Earlier,
+    ) -> Result<(Parts, SolveReport)> {
+        let own = self.share.cells[self.share.rank].clone();
+        peers::timed(self.peers.as_deref(), "solve", || {
+            let (parts, report) =
+                self.parts(&defect[own.clone()], interval, Some((earlier, own)))?;
+            Ok(([self.gather(&parts[0])?, self.gather(&parts[1])?], report))
+        })
+    }
+
     fn swap(
         &self,
         kernel: &'static str,

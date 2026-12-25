@@ -1,8 +1,7 @@
 use super::exact::{D, Point, bounds, det_of, dot, plane_intersection};
 use super::{FaceKey3, GeometryError3, Image3};
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, HashMap, btree_map::Entry, hash_map};
-use std::hash::{BuildHasherDefault, Hasher};
+use std::collections::{BTreeMap, btree_map::Entry};
 
 type Result<T> = std::result::Result<T, GeometryError3>;
 pub(crate) const MAX_FACES: usize = 256;
@@ -63,6 +62,36 @@ pub(super) trait Halfspace {
             .sub(&self.offset().mul(&point.denominator)?)?
             .sign())
     }
+}
+
+impl Plane {
+    /// Squared distance from the generator, or zero if it is not representable.
+    pub(super) fn rounded_distance_squared(&self) -> f64 {
+        let [x, y, z] = self.n.each_ref().map(D::rounded);
+        let distance = self.h.rounded() / (x * x + y * y + z * z).sqrt();
+        let squared = distance * distance;
+        if squared.is_finite() { squared } else { 0. }
+    }
+}
+
+/// Largest squared distance of a vertex from the generator. It is infinite if
+/// one is not representable.
+pub(super) fn rounded_radius_squared(faces: &[Polygon]) -> f64 {
+    let mut largest = 0_f64;
+    for vertex in faces.iter().flat_map(|face| &face.vertices) {
+        let scale = vertex.point.denominator.rounded();
+        let position = vertex
+            .point
+            .numerator
+            .each_ref()
+            .map(|x| x.rounded() / scale);
+        let squared: f64 = position.iter().map(|x| x * x).sum();
+        if !squared.is_finite() {
+            return f64::INFINITY;
+        }
+        largest = largest.max(squared);
+    }
+    largest
 }
 
 impl Halfspace for Plane {
@@ -191,171 +220,30 @@ fn projected_order(point: &Point, other: &Point, axes: [usize; 2]) -> Result<Ord
     })
 }
 
-/// Exact hull predicate results for the vertices of one clipping sequence.
-///
-/// `initial_box` and `clip` create every vertex from its defining plane
-/// triple with `plane_intersection`, and a triple is created in only one
-/// call, so within one sequence over fixed planes a triple fixes the stored
-/// homogeneous point. A result keyed by triples is therefore the exact value
-/// the predicate would recompute. Callers still tick the budget per query.
-#[derive(Default)]
-pub(crate) struct HullCache {
-    order: HashMap<[u64; 2], Ordering, BuildHasherDefault<PackedKeyHasher>>,
-    same: HashMap<[u64; 2], bool, BuildHasherDefault<PackedKeyHasher>>,
-    orientation: HashMap<[u64; 3], i8, BuildHasherDefault<PackedKeyHasher>>,
-}
-
-/// Bits per plane index in a packed triple key.
-const KEY_BITS: u32 = 20;
-
-/// Pack a defining triple into 60 bits, or `None` for an index too large to
-/// pack. Such queries are evaluated directly instead of cached.
-fn packed(defining: [usize; 3]) -> Option<u64> {
-    defining.iter().try_fold(0_u64, |key, &index| {
-        (index < 1 << KEY_BITS).then_some((key << KEY_BITS) | index as u64)
-    })
-}
-
-/// Multiply-rotate hash of whole 64-bit key words. It only distributes keys
-/// into buckets; lookups still compare complete keys.
-#[derive(Default)]
-pub(crate) struct PackedKeyHasher(u64);
-
-impl Hasher for PackedKeyHasher {
-    fn finish(&self) -> u64 {
-        self.0
-    }
-
-    fn write(&mut self, bytes: &[u8]) {
-        for &byte in bytes {
-            self.write_u64(u64::from(byte));
-        }
-    }
-
-    fn write_u64(&mut self, word: u64) {
-        self.0 = (self.0.rotate_left(5) ^ word).wrapping_mul(0x517c_c1b7_2722_0a95);
-    }
-
-    fn write_usize(&mut self, word: usize) {
-        self.write_u64(word as u64);
-    }
-}
-
-impl HullCache {
-    fn order(
-        &mut self,
-        dominant: usize,
-        axes: [usize; 2],
-        a: &Vertex,
-        b: &Vertex,
-    ) -> Result<Ordering> {
-        let evaluate = || projected_order(&a.point, &b.point, axes);
-        let (Some(ka), Some(kb)) = (packed(a.defining), packed(b.defining)) else {
-            return evaluate();
-        };
-        // The dominant axis (0..3) fills the four bits above a 60-bit triple.
-        match self.order.entry([ka | ((dominant as u64) << 60), kb]) {
-            hash_map::Entry::Occupied(entry) => Ok(*entry.get()),
-            hash_map::Entry::Vacant(entry) => Ok(*entry.insert(evaluate()?)),
-        }
-    }
-
-    fn same(&mut self, a: &Vertex, b: &Vertex) -> Result<bool> {
-        let (Some(ka), Some(kb)) = (packed(a.defining), packed(b.defining)) else {
-            return a.point.same(&b.point);
-        };
-        match self.same.entry([ka, kb]) {
-            hash_map::Entry::Occupied(entry) => Ok(*entry.get()),
-            hash_map::Entry::Vacant(entry) => Ok(*entry.insert(a.point.same(&b.point)?)),
-        }
-    }
-
-    fn orientation(&mut self, dominant: usize, axes: [usize; 2], v: [&Vertex; 3]) -> Result<i8> {
-        let evaluate = || projected_orientation(v.map(|v| &v.point), axes);
-        let (Some(k0), Some(k1), Some(k2)) = (
-            packed(v[0].defining),
-            packed(v[1].defining),
-            packed(v[2].defining),
-        ) else {
-            return evaluate();
-        };
-        match self
-            .orientation
-            .entry([k0 | ((dominant as u64) << 60), k1, k2])
-        {
-            hash_map::Entry::Occupied(entry) => Ok(*entry.get()),
-            hash_map::Entry::Vacant(entry) => Ok(*entry.insert(evaluate()?)),
-        }
-    }
-}
-
-/// One hull predicate source: direct exact evaluation or a sequence cache.
-struct Predicates<'a> {
-    cache: Option<&'a mut HullCache>,
-    dominant: usize,
-    axes: [usize; 2],
-}
-
-impl Predicates<'_> {
-    fn order(&mut self, a: &Vertex, b: &Vertex) -> Result<Ordering> {
-        match self.cache.as_deref_mut() {
-            Some(cache) => cache.order(self.dominant, self.axes, a, b),
-            None => projected_order(&a.point, &b.point, self.axes),
-        }
-    }
-
-    fn same(&mut self, a: &Vertex, b: &Vertex) -> Result<bool> {
-        match self.cache.as_deref_mut() {
-            Some(cache) => cache.same(a, b),
-            None => a.point.same(&b.point),
-        }
-    }
-
-    fn orientation(&mut self, v: [&Vertex; 3], budget: &mut Budget) -> Result<i8> {
-        budget.tick()?;
-        match self.cache.as_deref_mut() {
-            Some(cache) => cache.orientation(self.dominant, self.axes, v),
-            None => projected_orientation(v.map(|v| &v.point), self.axes),
-        }
-    }
-}
-
 /// Exact projected monotone hull. Only equal or exactly collinear points are
 /// removed. Cyclic projection makes its sign the selected 3D normal component.
 /// The sort and both chains hold indices, so each vertex moves once into the
 /// result. Comparisons, ticks and output follow `convex_loop_reference`.
 pub(crate) fn convex_loop(
-    vertices: Vec<Vertex>,
-    normal: &[D; 3],
-    budget: &mut Budget,
-) -> Result<Vec<Vertex>> {
-    hull(vertices, normal, budget, None)
-}
-
-fn hull(
     mut vertices: Vec<Vertex>,
     normal: &[D; 3],
     budget: &mut Budget,
-    cache: Option<&mut HullCache>,
 ) -> Result<Vec<Vertex>> {
     let (dominant, axes) = projection_axes(normal)?;
-    let mut predicates = Predicates {
-        cache,
-        dominant,
-        axes,
-    };
     let mut sorted: Vec<usize> = Vec::with_capacity(vertices.len());
     for index in 0..vertices.len() {
         let vertex = &vertices[index];
         let mut at = 0;
         while at < sorted.len() {
             budget.tick()?;
-            if predicates.order(vertex, &vertices[sorted[at]])? != Ordering::Greater {
+            if projected_order(&vertex.point, &vertices[sorted[at]].point, axes)?
+                != Ordering::Greater
+            {
                 break;
             }
             at += 1;
         }
-        if at < sorted.len() && predicates.same(vertex, &vertices[sorted[at]])? {
+        if at < sorted.len() && vertex.point.same(&vertices[sorted[at]].point)? {
             let support = std::mem::take(&mut vertices[index].support);
             for index in support {
                 vertices[sorted[at]].add_support(index)?;
@@ -377,16 +265,12 @@ fn hull(
     for (chain, reverse) in chains.iter_mut().zip([false, true]) {
         for k in 0..sorted.len() {
             let index = sorted[if reverse { sorted.len() - 1 - k } else { k }];
-            while chain.len() >= 2
-                && predicates.orientation(
-                    [
-                        &vertices[chain[chain.len() - 2]],
-                        &vertices[chain[chain.len() - 1]],
-                        &vertices[index],
-                    ],
-                    budget,
-                )? <= 0
-            {
+            while let [.., a, b] = chain[..] {
+                budget.tick()?;
+                let corner = [a, b, index].map(|k| &vertices[k].point);
+                if projected_orientation(corner, axes)? > 0 {
+                    break;
+                }
                 chain.pop();
             }
             chain.push(index);
@@ -406,7 +290,7 @@ fn hull(
     // The extreme vertex itself needs no exact comparison with its own point.
     let mut first = None;
     for (position, &index) in hull.iter().enumerate() {
-        if index == sorted[0] || predicates.same(&vertices[index], &vertices[sorted[0]])? {
+        if index == sorted[0] || vertices[index].point.same(&vertices[sorted[0]].point)? {
             first = Some(position);
             break;
         }
@@ -442,20 +326,7 @@ fn projection_axes(normal: &[D; 3]) -> Result<(usize, [usize; 2])> {
     Ok((dominant, [(dominant + 1) % 3, (dominant + 2) % 3]))
 }
 
-pub(super) fn initial_box(
-    planes: &[impl Halfspace],
-    budget: &mut Budget,
-    cache: &mut HullCache,
-) -> Result<Vec<Polygon>> {
-    initial_box_with(planes, budget, Some(cache))
-}
-
-/// `cache: None` evaluates every hull predicate directly (test reference).
-fn initial_box_with(
-    planes: &[impl Halfspace],
-    budget: &mut Budget,
-    mut cache: Option<&mut HullCache>,
-) -> Result<Vec<Polygon>> {
+pub(super) fn initial_box(planes: &[impl Halfspace], budget: &mut Budget) -> Result<Vec<Polygon>> {
     let mut corners = Vec::new();
     for z in 0..2 {
         for y in 0..2 {
@@ -473,30 +344,30 @@ fn initial_box_with(
             .collect();
         faces.push(Polygon {
             plane: p,
-            vertices: hull(points, plane.normal(), budget, cache.as_deref_mut())?,
+            vertices: convex_loop(points, plane.normal(), budget)?,
         });
     }
     Ok(faces)
 }
 
+/// Keep the part of the cell inside plane `new`, and tell whether it cut.
 pub(super) fn clip(
     faces: &mut Vec<Polygon>,
     new: usize,
     planes: &[impl Halfspace],
     budget: &mut Budget,
-    cache: &mut HullCache,
-) -> Result<()> {
-    clip_with(faces, new, planes, budget, Some(cache))
+) -> Result<bool> {
+    clip_with(faces, new, planes, budget, false)
 }
 
-/// `cache: None` evaluates every hull predicate directly (test reference).
+/// `every_loop` also rebuilds the loops that the plane does not cut (test reference).
 fn clip_with(
     faces: &mut Vec<Polygon>,
     new: usize,
     planes: &[impl Halfspace],
     budget: &mut Budget,
-    mut cache: Option<&mut HullCache>,
-) -> Result<()> {
+    every_loop: bool,
+) -> Result<bool> {
     budget.planes += 1;
     let plane = &planes[new];
     // Every copy with the same defining triple represents the intersection
@@ -529,21 +400,27 @@ fn clip_with(
         if contact {
             budget.contacts += 1;
         }
-        return Ok(());
+        return Ok(false);
     }
     let mut result = Vec::new();
     let mut cap = Vec::new();
     // Both face loops use the same cutting plane for a shared edge.
     let mut intersections = BTreeMap::new();
-    for face in faces.iter() {
+    for face in std::mem::take(faces) {
+        let sign = |vertex: &Vertex| signs[&vertex.defining];
+        if !every_loop && face.vertices.iter().all(|vertex| sign(vertex) <= 0) {
+            // The plane misses this loop or touches it, so the loop stays.
+            cap.extend(face.vertices.iter().filter(|v| sign(v) == 0).cloned());
+            result.push(face);
+            continue;
+        }
         let mut kept = Vec::new();
         for a in 0..face.vertices.len() {
             let left = &face.vertices[a];
             let right = &face.vertices[(a + 1) % face.vertices.len()];
             budget.tick()?;
             budget.tick()?;
-            let sl = signs[&left.defining];
-            let sr = signs[&right.defining];
+            let (sl, sr) = (sign(left), sign(right));
             if sl <= 0 {
                 kept.push(left.clone());
                 if sl == 0 {
@@ -556,12 +433,7 @@ fn clip_with(
                 kept.push(vertex);
             }
         }
-        let vertices = hull(
-            kept,
-            planes[face.plane].normal(),
-            budget,
-            cache.as_deref_mut(),
-        )?;
+        let vertices = convex_loop(kept, planes[face.plane].normal(), budget)?;
         if !vertices.is_empty() {
             result.push(Polygon {
                 plane: face.plane,
@@ -569,7 +441,7 @@ fn clip_with(
             });
         }
     }
-    let vertices = hull(cap, plane.normal(), budget, cache)?;
+    let vertices = convex_loop(cap, plane.normal(), budget)?;
     if vertices.is_empty() {
         return Err(GeometryError3::InvalidTopology(
             "strict cut without positive cap",
@@ -591,7 +463,7 @@ fn clip_with(
         ));
     }
     *faces = result;
-    Ok(())
+    Ok(true)
 }
 
 /// Exact edge-manifold, plane-containment and positive-generator checks. Faces
@@ -803,9 +675,8 @@ mod tests {
                 .collect();
             planes.push(CountedPlane::new([1.0; 3], height));
             let mut budget = Budget::default();
-            let mut cache = HullCache::default();
-            let mut faces = initial_box(&planes, &mut budget, &mut cache).unwrap();
-            clip(&mut faces, 6, &planes, &mut budget, &mut cache).unwrap();
+            let mut faces = initial_box(&planes, &mut budget).unwrap();
+            clip(&mut faces, 6, &planes, &mut budget).unwrap();
             assert_eq!(planes[6].calls.get(), 8);
             assert_eq!(budget.contacts, contact);
             assert_eq!(faces.len(), expected_faces);
@@ -1015,26 +886,19 @@ mod tests {
 
     fn sequence(
         planes: &[CountedPlane],
-        cached: bool,
+        every_loop: bool,
         budget: &mut Budget,
     ) -> Result<Vec<Polygon>> {
-        let mut cache = HullCache::default();
-        let mut faces = initial_box_with(planes, budget, cached.then_some(&mut cache))?;
+        let mut faces = initial_box(planes, budget)?;
         for new in 6..planes.len() {
-            clip_with(
-                &mut faces,
-                new,
-                planes,
-                budget,
-                cached.then_some(&mut cache),
-            )?;
+            clip_with(&mut faces, new, planes, budget, every_loop)?;
         }
         validate(&faces, planes, budget)?;
         Ok(faces)
     }
 
     #[test]
-    fn cached_clipping_sequences_match_direct_hull_predicates() {
+    fn loops_that_a_plane_does_not_cut_need_no_rebuild() {
         let mut state = 11_u64;
         let mut cells = 0;
         let mut contacts = 0;
@@ -1056,13 +920,13 @@ mod tests {
                 let offset = 0.25 * (1 + lcg(&mut state) % 4) as f64;
                 planes.push(CountedPlane::new(normal, offset));
             }
-            let run = |cached: bool| {
+            let run = |every_loop: bool| {
                 let mut budget = Budget::default();
-                (sequence(&planes, cached, &mut budget), budget)
+                (sequence(&planes, every_loop, &mut budget), budget)
             };
-            let (result, budget) = run(true);
-            let (reference, reference_budget) = run(false);
-            assert_eq!(budget.predicates, reference_budget.predicates);
+            let (result, budget) = run(false);
+            let (reference, reference_budget) = run(true);
+            assert!(budget.predicates <= reference_budget.predicates);
             assert_eq!(budget.contacts, reference_budget.contacts);
             assert_eq!(budget.planes, reference_budget.planes);
             contacts += budget.contacts;
@@ -1076,22 +940,6 @@ mod tests {
             }
         }
         assert!(cells > 250 && contacts > 50, "{cells} {contacts}");
-    }
-
-    #[test]
-    fn packed_triples_are_distinct_and_large_indices_are_not_cached() {
-        let mut keys = std::collections::BTreeSet::new();
-        for a in [0, 1, 2, 7, (1 << KEY_BITS) - 1] {
-            for b in [0, 3, (1 << KEY_BITS) - 1] {
-                for c in [0, 5, 1 << 19] {
-                    let key = packed([a, b, c]).unwrap();
-                    assert!(key < 1 << 60);
-                    assert!(keys.insert(key));
-                }
-            }
-        }
-        assert_eq!(packed([1 << KEY_BITS, 0, 0]), None);
-        assert_eq!(packed([0, 0, usize::MAX]), None);
     }
 
     #[test]
@@ -1115,7 +963,7 @@ mod tests {
                 }
             }
             let mut budget = Budget::default();
-            let Ok(faces) = sequence(&planes, true, &mut budget) else {
+            let Ok(faces) = sequence(&planes, false, &mut budget) else {
                 continue;
             };
             let validated = validate(&faces, &planes, &mut budget).unwrap();
