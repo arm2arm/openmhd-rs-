@@ -72,7 +72,7 @@ stopped run had reached the radius 0.1048 at t = 0.025, before the fitted interv
 takes its own heat along. The exact radius assumes a constant supply of energy. In the 64³ run the swallowed gas had carried away
 0.0495 of the 0.1307 supplied by t = 0.1307, and in the last 200 steps it took 1.3 times the supply. In the finished 32³ run it was 0.0435 of
 0.3250. The test gave the hole a yield of 4.6 × 10⁵ per unit of mass, which the thin gas around it reaches. In a galaxy the yield is
-4.5 × 10⁸ (km/s)², far above the energy of the hottest gas there. The test now takes a yield 1000 times larger, so the same heat needs
+4.5 × 10⁸ (km/s)². There the swallowed gas took 0.004% of the heat in the first 10 million years. The test now takes a yield 1000 times larger, so the same heat needs
 1000 times less gas, and it requires that the swallowed energy stays below 1% of the supply. Both meshes run again.
 
 Known when this was registered: the old 64³ radii up to t = 0.125 (0.1048, 0.1533, 0.1932, 0.2272, 0.2568), all old 32³ radii, and the new 32³
