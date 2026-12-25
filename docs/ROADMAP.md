@@ -798,6 +798,7 @@ maps the equations to missing Rust operators and proposed checks. On 25
 December the owner started the part without a magnetic field, before M6a.
 The [gas disc box](../benchmarks/discs/shearing-box/README.md) works in 3D: sliding
 sides, the pull of the star, the gas's own gravity and cooling pass their first tests.
+So does [dust with drag](../benchmarks/discs/dust/README.md).
 No turbulent disc has run. The two first gravity tests isolate a shearing density mode
 and a horizontally uniform layer. They require different zero-mode rules.
 
@@ -845,10 +846,10 @@ Targets:
 
 Paper I describes paper II as hydrodynamical, so the first M6b target needs no magnetic field. Magnetised gas and dust discs would follow.
 
-- [ ] A pressureless dust fluid on the moving mesh. Its fluxes are separate from the gas fluxes because dust moves relative to the cells.
-- [ ] Drag coupling with equal and opposite momentum exchange. Small stopping times make it stiff, so the update must be implicit or exponential and stay accurate when the time step exceeds the stopping time.
+- [x] A pressureless dust fluid on the moving mesh. Its fluxes are separate from the gas fluxes because dust moves relative to the cells. [Results](../benchmarks/discs/dust/README.md), for stopping times up to about 1/Ω.
+- [x] Drag coupling with equal and opposite momentum exchange. Small stopping times make it stiff, so the update must be implicit or exponential and stay accurate when the time step exceeds the stopping time. [Done](../benchmarks/discs/dust/README.md).
 - [ ] Self-gravity of gas plus dust with shear-periodic horizontal boundaries and vacuum vertical boundaries. Preserve the gravity of the horizontal mean layer. Compare the centred and displaced Gaussian columns and the horizontal cosine product in Eqs. 16 and 20 of the [Poisson paper](https://arxiv.org/html/2510.10070v2).
-- [ ] Specify diffusion of the dust-to-gas ratio and turbulent support for [paper I, Eqs. 4–10](https://arxiv.org/html/2503.13136v1). Test prescribed diffusion before comparing with turbulent settling.
+- [ ] Specify diffusion of the dust-to-gas ratio (diffusion with a constant coefficient [is tested](../benchmarks/discs/dust/README.md), turbulent support is not) and turbulent support for [paper I, Eqs. 4–10](https://arxiv.org/html/2503.13136v1). Test prescribed diffusion before comparing with turbulent settling.
 - [ ] 3D vertically stratified shearing boxes: vertical tidal gravity, vertical boundary conditions and the low-density gas above the disc. In those cells internal energy is a small part of the total energy, the regime of the M2 pressure-robustness follow-up.
 - [ ] The 3D extension of M6a's shear-periodic mesh and vector potential, with M6a's β-cooling as the default thermal model.
 
@@ -861,7 +862,7 @@ Dependencies and blockers:
 
 Validation outline. Its gates are frozen before runs:
 
-- [ ] Drag: relaxation of a uniform gas and dust velocity difference against the exponential solution, also with time steps far above the stopping time, and a dusty sound wave against its analytic dispersion relation. Total momentum is conserved to round-off.
+- [x] Drag: relaxation of a uniform gas and dust velocity difference against the exponential solution, also with time steps far above the stopping time, and a dusty sound wave against its analytic dispersion relation. Total momentum is conserved to round-off. [Passed](../benchmarks/discs/dust/README.md).
 - [ ] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution.
 - [x] Self-gravity: the 3D Poisson solve against analytic potentials with vacuum vertical boundaries. [Errors of 0.2% for a Gaussian layer and 1.4% for a wave on a 32³ grid](../benchmarks/discs/shearing-box/README.md).
 - [ ] Stratified gravitoturbulence against Riols et al. (2017), dust scale heights against Riols et al. (2020), then the paper II results.

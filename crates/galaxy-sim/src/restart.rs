@@ -1,6 +1,8 @@
 //! Restart files: the complete state in little-endian numbers with a SHA-256.
 
 use crate::{
+    disc::DiscBox,
+    dust::Grains,
     gas::{Conserved, Gas, Motion, TRACERS},
     holes::Holes,
     system::{Body, Kind, Ledger, Settings, Stars, System},
@@ -13,6 +15,7 @@ use std::{
 };
 
 const MAGIC: u64 = u64::from_le_bytes(*b"galaxy06");
+const DISC: u64 = u64::from_le_bytes(*b"discbx01");
 
 fn invalid(message: &str) -> Error {
     Error::new(ErrorKind::InvalidData, message)
@@ -28,11 +31,28 @@ impl Writer {
     fn put(&mut self, values: &[f64]) {
         values.iter().for_each(|value| self.count(value.to_bits()));
     }
+
+    fn sealed(mut self) -> Vec<u8> {
+        let digest = Sha256::digest(&self.0);
+        self.0.extend(digest);
+        self.0
+    }
 }
 
 struct Reader<'a>(&'a [u8]);
 
-impl Reader<'_> {
+impl<'a> Reader<'a> {
+    fn open(bytes: &'a [u8]) -> Result<Self, Error> {
+        let Some(split) = bytes.len().checked_sub(32) else {
+            return Err(invalid("restart file is too short"));
+        };
+        let (body, digest) = bytes.split_at(split);
+        if Sha256::digest(body).as_slice() != digest {
+            return Err(invalid("restart file is damaged"));
+        }
+        Ok(Self(body))
+    }
+
     fn count(&mut self) -> Result<u64, Error> {
         let mut bytes = [0; 8];
         self.0.read_exact(&mut bytes)?;
@@ -106,21 +126,12 @@ impl System {
             out.put(&body.position);
             out.put(&body.velocity);
         }
-        let digest = Sha256::digest(&out.0);
-        out.0.extend(digest);
-        out.0
+        out.sealed()
     }
 
     /// Reads a state. The star formation model is not part of it.
     pub fn from_bytes(bytes: &[u8], stars: Option<Stars>) -> Result<Self, Error> {
-        let Some(split) = bytes.len().checked_sub(32) else {
-            return Err(invalid("restart file is too short"));
-        };
-        let (body, digest) = bytes.split_at(split);
-        if Sha256::digest(body).as_slice() != digest {
-            return Err(invalid("restart file is damaged"));
-        }
-        let mut input = Reader(body);
+        let mut input = Reader::open(bytes)?;
         if input.count()? != MAGIC {
             return Err(invalid("not a restart file of this version"));
         }
@@ -232,10 +243,104 @@ impl System {
 
     /// Writes the state next to `path` and then moves it there.
     pub fn save(&self, path: &Path) -> Result<(), Error> {
-        let part = path.with_extension("part");
-        let mut file = std::fs::File::create(&part)?;
-        file.write_all(&self.to_bytes())?;
-        file.sync_all()?;
-        std::fs::rename(part, path)
+        write(path, &self.to_bytes())
+    }
+}
+
+fn write(path: &Path, bytes: &[u8]) -> Result<(), Error> {
+    let part = path.with_extension("part");
+    let mut file = std::fs::File::create(&part)?;
+    file.write_all(bytes)?;
+    file.sync_all()?;
+    std::fs::rename(part, path)
+}
+
+impl DiscBox {
+    /// The state as bytes.
+    pub fn to_bytes(&self) -> Vec<u8> {
+        let mut out = Writer(Vec::new());
+        let gas = &self.gas;
+        out.count(DISC);
+        let setup = self.setup();
+        out.count(setup.len() as u64);
+        out.put(&setup);
+        out.put(&[self.time, self.cooled, gas.gamma, gas.added]);
+        out.put(&gas.floor);
+        out.put(&gas.domain.width);
+        out.put(&[gas.domain.shear.rate, gas.domain.shear.moved]);
+        out.count(self.steps);
+        out.count(self.repeated);
+        out.count(gas.len() as u64);
+        for (cell, (site, q)) in gas.sites.iter().zip(&gas.cells).enumerate() {
+            out.put(site);
+            out.put(&[q.mass, q.energy]);
+            out.put(&q.momentum);
+            out.put(&q.tracers);
+            let dust = self.dust.as_ref().map(|dust| dust.cells[cell]);
+            let dust = dust.unwrap_or_default();
+            out.put(&[dust.mass]);
+            out.put(&dust.momentum);
+        }
+        out.sealed()
+    }
+
+    /// Puts a saved state into this box, which has the same setup.
+    pub fn load(&mut self, bytes: &[u8]) -> Result<(), Error> {
+        let mut input = Reader::open(bytes)?;
+        if input.count()? != DISC {
+            return Err(invalid("not a restart file of this version"));
+        }
+        let setup = self.setup();
+        let other = || invalid("the file belongs to another setup");
+        if input.length(1)? != setup.len() {
+            return Err(other());
+        }
+        for number in setup {
+            if input.get()? != [number] {
+                return Err(other());
+            }
+        }
+        let [time, cooled, gamma, added] = input.get()?;
+        let floor = input.get()?;
+        let mut domain = self.gas.domain;
+        domain.width = input.get()?;
+        [domain.shear.rate, domain.shear.moved] = input.get()?;
+        let (steps, repeated) = (input.count()?, input.count()?);
+        let count = input.length(12 + TRACERS as u64)?;
+        let (mut sites, mut cells, mut grains) = (Vec::new(), Vec::new(), Vec::new());
+        for _ in 0..count {
+            sites.push(input.get()?);
+            let [mass, energy] = input.get()?;
+            cells.push(Conserved {
+                mass,
+                energy,
+                momentum: input.get()?,
+                tracers: input.get()?,
+            });
+            let [mass] = input.get()?;
+            grains.push(Grains {
+                mass,
+                momentum: input.get()?,
+            });
+        }
+        if !input.0.is_empty() {
+            return Err(invalid("restart file is too long"));
+        }
+        let failed = |error: &dyn std::fmt::Display| Error::other(error.to_string());
+        let mut gas = Gas::restore(domain, gamma, self.gas.motion, sites, cells)
+            .map_err(|error| failed(&error))?;
+        gas.floor = floor;
+        gas.added = added;
+        (self.gas, self.time, self.cooled) = (gas, time, cooled);
+        (self.steps, self.repeated) = (steps, repeated);
+        if let Some(dust) = &mut self.dust {
+            dust.cells = grains;
+        }
+        self.attract().map_err(|error| failed(&error))
+    }
+
+    /// Writes the state next to `path` and then moves it there.
+    pub fn save(&self, path: &Path) -> Result<(), Error> {
+        write(path, &self.to_bytes())
     }
 }

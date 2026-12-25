@@ -8,6 +8,7 @@
 
 pub mod cosmic;
 pub mod disc;
+pub mod dust;
 pub mod gas;
 pub mod holes;
 pub mod layer;
