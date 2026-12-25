@@ -434,27 +434,27 @@ A.~Prša, P.~Harmanec, G.~Torres, et~al.
 \newblock \doi{10.3847/0004-6256/152/2/41}.
 \newblock URL \url{https://arxiv.org/abs/1605.09788}.
 
-\bibitem[Restrepo(2026)]{restrepo2026_rr26}
-S.~Rendon Restrepo.
+\bibitem[{Rendon Restrepo}(2026)]{restrepo2026_rr26}
+S.~{Rendon Restrepo}.
 \newblock {Self-gravity in thin protoplanetary discs: 2. Numerical convergence solved and revealing the overestimation in mass of formed planets with softening}.
 \newblock arXiv:2605.13461, 2026.
 \newblock URL \url{https://arxiv.org/abs/2605.13461}.
 
-\bibitem[Restrepo and Gressel(2026)]{restrepo2026}
-S.~Rendon Restrepo and O.~Gressel.
+\bibitem[{Rendon Restrepo} and Gressel(2026)]{restrepo2026}
+S.~{Rendon Restrepo} and O.~Gressel.
 \newblock {An efficient spectral Poisson solver for the nirvana-III code: the shearing-box case with vertical vacuum boundary conditions}.
 \newblock arXiv:2510.10070, 2026.
 \newblock URL \url{https://arxiv.org/abs/2510.10070}.
 \newblock A\&A 706, A65 (2026).
 
-\bibitem[Restrepo et~al.(2025{\natexlab{a}})Restrepo, Rometsch, Ziegler, and Gressel]{restrepo2025b}
-S.~Rendon Restrepo, T.~Rometsch, U.~Ziegler, and O.~Gressel.
+\bibitem[{Rendon Restrepo} et~al.(2025{\natexlab{a}}){Rendon Restrepo}, Rometsch, Ziegler, and Gressel]{restrepo2025b}
+S.~{Rendon Restrepo}, T.~Rometsch, U.~Ziegler, and O.~Gressel.
 \newblock {Self-gravity in thin protoplanetary discs: 1. The smoothing-length approximation versus the exact self-gravity kernel}.
 \newblock arXiv:2506.10812, 2025{\natexlab{a}}.
 \newblock URL \url{https://arxiv.org/abs/2506.10812}.
 
-\bibitem[Restrepo et~al.(2025{\natexlab{b}})Restrepo, Ziegler, Villenave, and Gressel]{restrepo2025a}
-S.~Rendon Restrepo, U.~Ziegler, M.~Villenave, and O.~Gressel.
+\bibitem[{Rendon Restrepo} et~al.(2025{\natexlab{b}}){Rendon Restrepo}, Ziegler, Villenave, and Gressel]{restrepo2025a}
+S.~{Rendon Restrepo}, U.~Ziegler, M.~Villenave, and O.~Gressel.
 \newblock {Gravito-turbulent bi-fluid protoplanetary discs I. An analytical perspective to stratification}.
 \newblock arXiv:2503.13136, 2025{\natexlab{b}}.
 \newblock URL \url{https://arxiv.org/abs/2503.13136}.

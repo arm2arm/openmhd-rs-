@@ -150,10 +150,14 @@ $1.60$~Gyr. Once the centres have merged it climbs to $13.8\,M_\odot\,\mathrm{yr
 The pair has then formed $13.1\times10^9\,M_\odot$ of stars, a third more than the $9.9\times10^9\,M_\odot$ of two
 isolated galaxies.
 
-The part of the energy that cooling and stars do not explain is $0.08\%$. The encounter has no registered limit and one resolution. The burst
-forms in the small, dense centre, where that resolution is weakest. The size and the time of
-the burst may depend on both the resolution and the missing winds. A run with four times as many cells and
-particles has passed the first encounter, with 5\% more star formation on average until $0.45$~Gyr.
+The part of the energy that cooling and stars do not explain is $0.08\%$. The encounter has no registered limit.
+
+\paragraph{The same encounter with a finer resolution.} We repeated the run with four times as many cells and particles
+(362\,382 cells and 2\,040\,000 particles at the start, 21\,323 steps; Figure~\ref{fig:finer}). The orbit hardly changes: the second pass comes
+$0.03$~Gyr later. The finer pair forms $13.6\times10^9\,M_\odot$ of stars in $2.5$~Gyr, $4\%$ more. \textbf{The shape of the burst is
+not converged.} It peaks at $16.8$ instead of $13.8\,M_\odot\,\mathrm{yr}^{-1}$, but stays above half of its peak for only
+$0.09$~Gyr instead of $0.22$~Gyr. Between $1.8$ and $2.1$~Gyr the finer pair forms $12\%$ fewer stars. The burst happens in the small, dense centre, where the resolution is weakest,
+and it may also depend on the missing winds.
 
 \begin{figure}[t]
   \centering
@@ -172,4 +176,13 @@ particles has passed the first encounter, with 5\% more star formation on averag
   resolutions. Middle: distance between the centres of the two bulges. Right: the encounter against twice the rate of the same
   galaxy alone. The first few Myr, when the gas settles, lie above the range shown.}
   \label{fig:sfr}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v15_finer_merger.pdf}
+  \caption{The encounter with the standard resolution and with four times as many cells and particles. Left: distance between the
+  centres of the two bulges. Middle: star formation rate, with twice the rate of the standard galaxy alone (dashed). Right: the
+  same around the burst.}
+  \label{fig:finer}
 \end{figure}

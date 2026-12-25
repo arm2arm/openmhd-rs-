@@ -3999,3 +3999,11 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **20:03:00 · Claude Code (user, in this session, approximate UTC)**
 
 > Add gas and dust disk theory description and simulation results in the blog post and paper
+
+**20:14:00 · Claude Code (user, in this session, approximate UTC)**
+
+> when we can run fasks like on o.gressel et al?
+
+**20:16:00 · Claude Code (user, in this session, approximate UTC)**
+
+> so M2 runs when?
