@@ -1,9 +1,10 @@
 # Three-dimensional galaxies with star formation and feedback: results
 
-24 December 2026. [PROTOCOL.md](PROTOCOL.md) fixes the tests and limits.
+25 December 2026. [PROTOCOL.md](PROTOCOL.md) fixes the tests and limits.
 **The gas, gravity and star formation tests pass, and one galaxy keeps its disk
-for 1 Gyr at both resolutions.** The merger is still running and is not reported
-here. The gas has **no magnetic field**.
+for 1 Gyr at both resolutions.** Two such galaxies
+then merge within 2.5 Gyr, with a burst of star formation. The gas has **no
+magnetic field**.
 
 ## Tests of the parts
 
@@ -44,6 +45,28 @@ Revision `1e2d0168`, one node with 48 cores. `Standard` has 20,000 gas cells and
 | Run time, hours | 1.1 | 5.6 |
 
 The fine galaxy forms 9% more stars. Two resolutions do not show convergence.
+
+## Two galaxies merge
+
+Two copies of the standard galaxy meet on a parabolic orbit. The run has no limit
+to pass. It is compared with the same galaxy alone, counted twice.
+
+| Event | Time, Gyr | Result |
+| --- | ---: | --- |
+| First pass | 0.28 | 15 kpc |
+| Star formation after the first pass, largest | 0.59 | 7.6 solar masses per year, 1.42 times the control |
+| Second and third pass | 1.55, 1.74 | 2.6 and 2.2 kpc |
+| Star formation between the passes, smallest | 1.60 | 1.0 solar masses per year, half of the control |
+| Centres stay within 1 kpc | 1.80 | |
+| **Starburst** | 1.88 | **13.8 solar masses per year, 8.8 times the control** |
+| End of the run | 2.50 | 1.2 solar masses per year, 1.17 times the control |
+
+In the burst 95% of the young stars lie within 2 kpc of the centre. At the end the pair
+has formed 13.1 billion solar masses of stars and the control 9.9 billion.
+
+This is **one resolution**. The burst forms in the small, dense centre, which this run
+resolves worst. The finer merger has only passed the first encounter. Until
+0.45 Gyr it forms 5% more stars per year on average.
 
 ## The disk of the standard galaxy thickens
 
@@ -107,4 +130,20 @@ rows/alone-2.tsv: 1.000 Gyr in 3771 steps, 6486 s in the last job
   energy not explained by the ledger: +0.02%; added by the floor: 0.01%
   cell steps without cooling: 11, clouds mixed: 5973930
   VERDICT pass
+```
+
+<!-- replay: python3 merger.py rows/merger-1.tsv rows/control-1.tsv rows/merger-1-centres.tsv -->
+
+```text
+2.50 Gyr in 11934 steps
+  closest pictures: 14.6 kpc at 0.28 Gyr, 2.6 kpc at 1.55 Gyr, 2.2 kpc at 1.74 Gyr
+  within 1 kpc for good from 1.80 Gyr
+  largest rate over two isolated galaxies before 1 Gyr: 1.42 at 0.59 Gyr, 7.60 solar masses per year
+  smallest rate over two isolated galaxies before 1 Gyr: 0.99 at 1.00 Gyr, 3.59 solar masses per year
+  largest rate over two isolated galaxies after 1.5 Gyr: 8.75 at 1.88 Gyr, 13.76 solar masses per year
+  smallest rate over two isolated galaxies after 1.5 Gyr: 0.50 at 1.60 Gyr, 1.00 solar masses per year
+  largest share of young stars within 2 kpc: 95.4%
+  at the end: 1.17 solar masses per year, 1.17 of two isolated galaxies
+  new stars: 1.312e10 solar masses, two isolated galaxies 0.986e10
+  net over absolute momenta: 9e-06; metals: 0; energy not explained by the ledger: +0.08%
 ```
