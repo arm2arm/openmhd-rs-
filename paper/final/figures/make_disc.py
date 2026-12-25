@@ -1,4 +1,4 @@
-"""The disc figures: `make_disc.py MAPS.npz HISTORIES OUT_PREFIX`, with the folders a, b, c and d in HISTORIES."""
+"""The disc figures: `make_disc.py MAPS.npz HISTORIES OUT_PREFIX`, with the folders a, b, c and d in HISTORIES, and a-long and c-long for the continued runs."""
 import sys
 from pathlib import Path
 
@@ -30,10 +30,12 @@ def curves(folder, out):
     runs = [("a", "A, $\\beta=10$", "#2a78d6"), ("c", "C, $\\beta=20$", "#eb6834"), ("d", "D, with dust", "#1baf7a")]
     f, ax = plt.subplots(1, 3, figsize=(7.2, 2.3), layout="constrained")
     for name, label, colour in runs:
-        r = np.genfromtxt(Path(folder) / name / "history.tsv", names=True, delimiter="\t")
+        path = Path(folder) / f"{name}-long" / "history.tsv"
+        path = path if path.exists() else Path(folder) / name / "history.tsv"
+        r = np.genfromtxt(path, names=True, delimiter="\t")
         t = r["time"] / (2 * np.pi)
-        # Means over one orbit, because the epicycles make the stress oscillate.
-        n = 63
+        # Means over three orbits, because the stress oscillates.
+        n = 189
         mean = lambda y: np.convolve(y, np.ones(n) / n, "valid")
         ax[0].plot(mean(t), mean(r["reynolds"] + r["gravity"]) / mean(r["pressure"]), color=colour, lw=1.3, label=label)
         ax[1].plot(t, r["sound"], color=colour, lw=1.3)
@@ -42,13 +44,16 @@ def curves(folder, out):
             ax[2].plot(t, r["dust_height"], color=colour, lw=1.3, label="dust")
     for y, colour in ((0.1, runs[0][2]), (0.05, runs[1][2])):
         ax[0].axhline(y, color=colour, lw=0.8, ls=":")
-    ax[0].set(title="Stress over pressure", ylim=(-0.02, 0.4))
+    # The longer windows of Amendment 1, from t = 100 to 200 and to 300.
+    for y, end, colour in ((0.28, 200, runs[0][2]), (0.265, 300, runs[1][2])):
+        ax[0].plot([100 / (2 * np.pi), end / (2 * np.pi)], [y, y], color=colour, lw=3, solid_capstyle="butt")
+    ax[0].set(title="Stress over pressure", ylim=(0, 0.3))
     ax[1].set(title="Speed of sound", ylim=(0, 2))
     ax[2].set(title="Height of the layers, run D", ylim=(0, 1.25))
     for a in ax:
         a.set_xlabel("orbits")
         a.spines[["top", "right"]].set_visible(False)
-    ax[0].legend(frameon=False, fontsize=7.5)
+    ax[1].legend(*ax[0].get_legend_handles_labels(), frameon=False, fontsize=7.5)
     ax[2].legend(frameon=False, fontsize=7.5)
     f.savefig(out)
 
