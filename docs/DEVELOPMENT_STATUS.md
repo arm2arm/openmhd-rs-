@@ -15,8 +15,8 @@ A production cosmological or galaxy-merger run is premature.
 
 ## Roadmap at a glance
 
-On 25 December 2026 the [roadmap](ROADMAP.md) has **102 of 142 items
-checked**. M0–M5 have 85 of 92 checked (92.4%) and 7 open (7.6%). M0, M1
+On 25 December 2026 the [roadmap](ROADMAP.md) has **109 of 142 items
+checked**. M0–M5 have 87 of 92 checked (94.6%) and 5 open (5.4%). M0, M1
 and M3 are complete. The entries below are from 20 December.
 The [Slurm schedule](M5_GEOMETRY_RELEASE.md) ran all ten release-scale
 geometry cases twice. Ordinary CI verifies the archived outputs.
@@ -80,13 +80,13 @@ part of this discrepancy. Keep this method experimental.
 
 The [69-cell contact
 census](../benchmarks/m2/events/COUPLED.md#independent-p28-census-and-exposure)
-verified 246 components. Three M2 items remain open.
+verified 246 components. One M2 item remains open.
 
 | Milestone | Checked | Open | What still determines readiness |
 | --- | ---: | ---: | --- |
 | M0 · method | 7/7 | 0 | Preserve the distinction between the equations and project choices. |
 | M1 · serial reference | 9/9 | 0 | Acceptance covers the named periodic fixed and rigid 2.5D variant. |
-| M2 · 3D moving MHD | 36/39 | 3 | Shared-face curl, evolving gauge and full-period waves. One-box advection and repeated nonlinear neighbour changes were closed by the owner with failed limits on record. |
+| M2 · 3D moving MHD | 38/39 | 1 | Full-period waves on deforming cells. The shared-face curl, the evolving gauge, one-box advection and repeated nonlinear neighbour changes were closed by the owner with failed limits on record. |
 | M3 · MPI and Rayon | 16/16 | 0 | Closed by the owner on 25 December 2026 with a [limit](ROADMAP.md#later-work-on-distribution): every process still stores the state and the measures of all cells. With [near faces](../benchmarks/m3/near-faces/README.md) one 64³ interval with deforming cells takes 235 s on 8 nodes, and the largest process needs 5.9 GB. |
 | M4 · refinement, clocks and gravity | 13/15 | 2 | Sustained adaptive collapse, and magnetic collapse. The [MRI test](../benchmarks/m4/orbital-wave/README.md) and [individual clocks](../benchmarks/m4/wave-clocks/README.md) pass. |
 | M5 · release | 4/6 | 2 | [Two-node scaling and memory](../benchmarks/m4/moving-bins/owners/scaling/README.md) reproduced all 36 MPI trials against serial. [Scheduled geometry tests](M5_GEOMETRY_RELEASE.md) passed twice. Consolidate the full archive and verify release notices at the tag. |

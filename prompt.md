@@ -3975,3 +3975,9 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **17:28:00 · Claude Code (user, in this session, approximate UTC)**
 
 > ok whatcwe are working for?
+
+**17:46:00 · Claude Code (user, in this session, approximate UTC)**
+
+> 1 yes 2 yes
+
+(Answers to two questions: may the M2 gauge check and the shared-face curl check be closed with their limits written down, and may the two largest folders on the laptop be inspected before anything is deleted.)
