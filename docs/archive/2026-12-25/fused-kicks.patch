@@ -1,0 +1,248 @@
+diff --git a/crates/cosmology/examples/cosmology-box.rs b/crates/cosmology/examples/cosmology-box.rs
+index acba99c0..b138ee10 100644
+--- a/crates/cosmology/examples/cosmology-box.rs
++++ b/crates/cosmology/examples/cosmology-box.rs
+@@ -106,7 +106,11 @@ enum ForceProfile {
+ enum Timestep {
+     Logarithmic,
+     Acceleration(f64),
+-    Block { eta: f64, maximum_bin: u8 },
++    Block {
++        eta: f64,
++        maximum_bin: u8,
++        fuse_kicks: bool,
++    },
+ }
+ 
+ fn force_mesh(side: usize, length: f64, profile: ForceProfile) -> Result<ParticleMesh> {
+@@ -140,10 +144,12 @@ fn run(args: &[String]) -> Result<()> {
+         [option, eta, rest @ ..] if option == "--acceleration-step" => {
+             (Timestep::Acceleration(eta.parse()?), rest)
+         }
+-        [option, eta, maximum_bin, rest @ ..] if option == "--block-step" => (
++        [option, eta, maximum_bin, rest @ ..]
++            if option == "--block-step" || option == "--block-step-fused" => (
+             Timestep::Block {
+                 eta: eta.parse()?,
+                 maximum_bin: maximum_bin.parse()?,
++                fuse_kicks: option == "--block-step-fused",
+             },
+             rest,
+         ),
+@@ -172,7 +178,7 @@ fn run(args: &[String]) -> Result<()> {
+     else {
+         return Err(concat!(
+             "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING] ",
+-            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN] ",
++            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN | --block-step-fused ETA MAXIMUM_BIN] ",
+             "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
+             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
+         )
+@@ -232,10 +238,19 @@ fn run(args: &[String]) -> Result<()> {
+             )?;
+             Some(log)
+         }
+-        Timestep::Block { eta, maximum_bin } => {
++        Timestep::Block {
++            eta,
++            maximum_bin,
++            fuse_kicks,
++        } => {
++            let scheme = if fuse_kicks {
++                "gaussian-split-adaptive-block-fused-v1"
++            } else {
++                "gaussian-split-adaptive-block-v1"
++            };
+             writeln!(
+                 header,
+-                "timestep=gaussian-split-adaptive-block-v1\nacceleration_step_eta={eta:.17e}\nmaximum_bin={maximum_bin}"
++                "timestep={scheme}\nacceleration_step_eta={eta:.17e}\nmaximum_bin={maximum_bin}"
+             )?;
+             let mut log = BufWriter::new(fs::File::create_new(dir.join("block_timesteps.csv"))?);
+             writeln!(
+@@ -271,8 +286,16 @@ fn run(args: &[String]) -> Result<()> {
+                         "{steps},{start:.17e},{ceiling:.17e},{target:.17e},{g_max:.17e}"
+                     )?;
+                 }
+-                Timestep::Block { eta, maximum_bin } => {
+-                    let report = system.block_step_to(ceiling, eta, maximum_bin)?;
++                Timestep::Block {
++                    eta,
++                    maximum_bin,
++                    fuse_kicks,
++                } => {
++                    let report = if fuse_kicks {
++                        system.block_step_fused_to(ceiling, eta, maximum_bin)?
++                    } else {
++                        system.block_step_to(ceiling, eta, maximum_bin)?
++                    };
+                     let log = timestep_log.as_mut().unwrap();
+                     for (bin, (particles, pairs)) in report
+                         .particles_per_bin
+diff --git a/crates/cosmology/src/block.rs b/crates/cosmology/src/block.rs
+index 9b2184ae..294f1448 100644
+--- a/crates/cosmology/src/block.rs
++++ b/crates/cosmology/src/block.rs
+@@ -1,3 +1,4 @@
++use crate::split::ShortRange;
+ use crate::{ComovingParticle, ComovingSystem, Error, FlatLambdaCdm, ParticleMesh, Vec3};
+ use crate::{finite_vector, positive, wrap};
+ use rayon::prelude::*;
+@@ -25,6 +26,28 @@ impl ComovingSystem {
+         scale_end: f64,
+         eta: f64,
+         maximum_bin: u8,
++    ) -> Result<BlockStepReport, Error> {
++        self.advance_block(scale_end, eta, maximum_bin, false)
++    }
++
++    /// Advance the same dyadic clock, summing same-position kick factors
++    /// before evaluating the short-range force for each active bin.
++    /// Pair counts describe the actual, combined force evaluations.
++    pub fn block_step_fused_to(
++        &mut self,
++        scale_end: f64,
++        eta: f64,
++        maximum_bin: u8,
++    ) -> Result<BlockStepReport, Error> {
++        self.advance_block(scale_end, eta, maximum_bin, true)
++    }
++
++    fn advance_block(
++        &mut self,
++        scale_end: f64,
++        eta: f64,
++        maximum_bin: u8,
++        fuse_kicks: bool,
+     ) -> Result<BlockStepReport, Error> {
+         positive(eta, "block timestep accuracy")?;
+         if maximum_bin > 16 {
+@@ -84,8 +107,11 @@ impl ComovingSystem {
+             particle_bins: &particle_bins,
+             bins: &bins,
+             pair_kicks: vec![0; bins.len()],
++            pending_kicks: vec![0.0; bins.len()],
++            fuse_kicks,
+         };
+         integrator.advance(0, start, end)?;
++        integrator.flush_kicks()?;
+         let report = BlockStepReport {
+             particles_per_bin: bins.iter().map(Vec::len).collect(),
+             pair_kicks_per_bin: integrator.pair_kicks,
+@@ -120,13 +146,16 @@ struct BlockIntegrator<'a> {
+     particle_bins: &'a [u8],
+     bins: &'a [Vec<usize>],
+     pair_kicks: Vec<u64>,
++    pending_kicks: Vec<f64>,
++    fuse_kicks: bool,
+ }
+ 
+ impl BlockIntegrator<'_> {
+     fn advance(&mut self, bin: usize, start: f64, end: f64) -> Result<(), Error> {
+         let (first, drift, last) = self.background.log_step_factors(start, end)?;
+-        self.kick_pairs(bin, first)?;
++        self.schedule_kick(bin, first)?;
+         if bin + 1 == self.bins.len() {
++            self.flush_kicks()?;
+             let length = self.mesh.box_length();
+             let move_particle = |p: &mut ComovingParticle| -> Result<(), Error> {
+                 let position =
+@@ -145,12 +174,16 @@ impl BlockIntegrator<'_> {
+             self.advance(bin + 1, start, midpoint)?;
+             self.advance(bin + 1, midpoint, end)?;
+         }
+-        self.kick_pairs(bin, last)
++        self.schedule_kick(bin, last)
+     }
+ 
+-    fn kick_pairs(&mut self, bin: usize, factor: f64) -> Result<(), Error> {
+-        let active = &self.bins[bin];
+-        if active.is_empty() {
++    fn schedule_kick(&mut self, bin: usize, factor: f64) -> Result<(), Error> {
++        if self.bins[bin].is_empty() {
++            return Ok(());
++        }
++        if self.fuse_kicks {
++            self.pending_kicks[bin] =
++                positive(self.pending_kicks[bin] + factor, "grouped kick integral")?;
+             return Ok(());
+         }
+         let short = self
+@@ -159,6 +192,33 @@ impl BlockIntegrator<'_> {
+             .ok_or(Error::Invalid(
+                 "block timestep without Gaussian-split gravity",
+             ))?;
++        self.kick_pairs(&short, bin, factor)
++    }
++
++    fn flush_kicks(&mut self) -> Result<(), Error> {
++        if !self.fuse_kicks {
++            return Ok(());
++        }
++        // All queued kicks use the same positions. Momentum updates can
++        // be combined within each bin and share one spatial index until
++        // the next drift. Apply bins in a fixed order.
++        let short = self
++            .mesh
++            .short_range(self.particles)?
++            .ok_or(Error::Invalid(
++                "block timestep without Gaussian-split gravity",
++            ))?;
++        for bin in 0..self.bins.len() {
++            let factor = std::mem::take(&mut self.pending_kicks[bin]);
++            if factor > 0.0 {
++                self.kick_pairs(&short, bin, factor)?;
++            }
++        }
++        Ok(())
++    }
++
++    fn kick_pairs(&mut self, short: &ShortRange<'_>, bin: usize, factor: f64) -> Result<(), Error> {
++        let active = &self.bins[bin];
+         let scaled_gravity = self.background.gravitational_constant() * factor;
+         let mut count = 0_u64;
+         // Compute disjoint owner lists in parallel and apply impulses in
+diff --git a/crates/cosmology/tests/periodic_box.rs b/crates/cosmology/tests/periodic_box.rs
+index 81bd4763..bb11291c 100644
+--- a/crates/cosmology/tests/periodic_box.rs
++++ b/crates/cosmology/tests/periodic_box.rs
+@@ -125,6 +125,39 @@ fn block_clocks_refine_close_periodic_pair_and_conserve_momentum() {
+     assert!(error(&block) < 0.25 * error(&coarse));
+ }
+ 
++#[test]
++fn fused_kicks_share_the_dyadic_clock_and_reduce_pair_evaluations() {
++    let (background, particles) = clock_fixture();
++    let mut separate = ComovingSystem::new(background, clock_mesh(), 1., particles.clone()).unwrap();
++    let mut fused = ComovingSystem::new(background, clock_mesh(), 1., particles).unwrap();
++    for end in [1.004, 1.008] {
++        let base = separate.block_step_to(end, 0.001, 12).unwrap();
++        let grouped = fused.block_step_fused_to(end, 0.001, 12).unwrap();
++        assert_eq!(base.particles_per_bin, grouped.particles_per_bin);
++        assert_eq!(base.mesh_evaluations, grouped.mesh_evaluations);
++        assert_eq!(base.finest_intervals, grouped.finest_intervals);
++        assert_eq!(
++            grouped.pair_kicks_per_bin.last(),
++            Some(&(u64::from(grouped.finest_intervals) + 1))
++        );
++        assert!(
++            grouped.pair_kicks_per_bin.iter().sum::<u64>()
++                < base.pair_kicks_per_bin.iter().sum::<u64>()
++        );
++        assert_eq!(fused.scale_factor(), end);
++        for (a, b) in separate.particles().iter().zip(fused.particles()) {
++            for (x, y) in a
++                .position()
++                .into_iter()
++                .chain(a.canonical_momentum())
++                .zip(b.position().into_iter().chain(b.canonical_momentum()))
++            {
++                assert!((x - y).abs() <= 3e-14, "{x} versus {y}");
++            }
++        }
++    }
++}
++
+ #[test]
+ fn block_step_failure_and_restart_keep_synchronized_state() {
+     let (background, particles) = clock_fixture();
