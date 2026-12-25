@@ -14,6 +14,20 @@ cores. It took 840 steps and 10.2 hours. All limits of the
 | Largest difference in power against the older solver at z = 1 | 0.054% | 1% |
 | The same at z = 0.41, the latest epoch both have reached | 0.142% | 1% |
 
+The same checks as printed by [today.py](today.py) from the [measured rows](today/rows.jsonl):
+
+<!-- replay: python3 today.py judge today/rows.jsonl today/older.jsonl -->
+
+```text
+epochs: 60 after the start, last a = 1.0, pass
+particles: same particles and masses, finite, inside the box, pass
+momentum: largest change 1.2e-16, largest net share 2.6e-11, pass
+growth to z = 7: 62.93, linear theory 63.90 (-1.51%), pass
+spectrum at z = 1.00: largest difference +0.0538% in bin 28, pass
+spectrum at z = 0.41: largest difference -0.1422% in bin 28, pass
+VERDICT pass
+```
+
 ![Dark matter in a slab of 12.5 Mpc/h at six epochs](today/maps.webp)
 
 ![Matter power spectrum, and the difference to the older solver](today/power.webp)
@@ -97,6 +111,8 @@ the output, including initialization and the first force. The
 elapsed time excludes subsequent file checks. The step cap is 0.005
 in ln(a) for the one-step runs to a = 0.0156875 and 0.002 for the
 two-step controls to the same epoch. Both use η = 0.005 and bin cap 8.
+
+<!-- replay: python3 timings.py -->
 
 | Method | Workers | One step (s) | Two steps (s) |
 | --- | ---: | ---: | ---: |

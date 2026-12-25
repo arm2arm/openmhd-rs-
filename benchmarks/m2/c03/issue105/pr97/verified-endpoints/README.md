@@ -2,6 +2,8 @@
 
 **Pressure weight one passed 13 of 13 frozen CT128 checks. Gas-only directional van Leer PLM passed 0 of 13.** Both runs reached exactly `t=1` after 6,144 capped steps and one shorter final step. The archived original fixed C03 endpoint retains all 13 misses. Both replacement jobs passed the applicable fixed-run positivity, conserved budgets, mean field, geometry, projection and limited-face divergence checks.
 
+<!-- replay: python3 tables.py -->
+
 | Slurm job | Variant | Accepted steps | Solver wall time | Minimum stage pressure | Maximum stage budget error | Terminal limited-face RMS divergence |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | 1662 | Pressure weight one | 6,145 | 4 h 23 min 39 s | 0.00032866 | 8.98e−14 | 0.02767 |

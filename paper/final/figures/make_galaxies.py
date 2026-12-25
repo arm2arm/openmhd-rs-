@@ -60,7 +60,7 @@ figure.savefig(HERE / "v6_galaxy.png", bbox_inches="tight", pad_inches=0.02)
 print("alone", alone[0])
 
 pairs = [movie.read(Path(p)) for p in sys.argv[3:]]
-for name, some, half, bar in (("v9_merger_passage", pairs[:6], 75, 50), ("v9_merger_final", pairs[6:], 40, 20)):
+for name, some, half, bar in (("v9_merger_passage", pairs[:6], 75, 50), ("v12_merger_final", pairs[6:], 40, 20)):
     if not some:
         continue
     figure, panels = plt.subplots(2, len(some), figsize=(7.1, 7.2 / len(some) * 2), dpi=300,
