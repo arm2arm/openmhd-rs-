@@ -227,7 +227,11 @@ struct DecodedParent {
 impl PeriodicMhd3 {
     // The reader reconstructs these quantities at a new geometry epoch before
     // comparing them. Transient epoch numbers are intentionally absent.
+    // Peers with near faces call this together.
     pub(super) fn derived_witness(&self) -> [u8; 32] {
+        if self.geometry().near().is_some() {
+            return self.joined_witness().expect("the fluxes of all peers");
+        }
         let mut w = self.witness_header();
         for i in 0..self.closure.b.len() {
             self.write_witness_cell(&mut w, i);
@@ -236,6 +240,48 @@ impl PeriodicMhd3 {
             Self::write_witness_flux(&mut w, key, flux);
         }
         mhd_io::digest(&[&w.finish()])
+    }
+
+    /// Faces follow the order of their left cells, and each process has the
+    /// next range of these. It sends their fluxes when all before are read.
+    fn joined_witness(&self) -> Result<[u8; 32]> {
+        use moving_mesh::parallel::peers;
+        const ROW: usize = 8 + 3 + 8;
+        let peers = peers::current().ok_or("near faces without peers")?;
+        let geometry = self.geometry();
+        let mut witness = self.start_flux_witness();
+        for rank in 0..peers.size() {
+            let mut message = Vec::new();
+            for (j, key) in geometry.face_keys().enumerate() {
+                if rank != peers.rank() || !geometry.counts_face(j) {
+                    continue;
+                }
+                let FaceKey3::Interior { lo, hi, hi_image } = key else {
+                    return Err("nonperiodic face".into());
+                };
+                for id in [lo, hi] {
+                    for word in [id.entity().namespace(), id.entity().counter()] {
+                        message.extend([word >> 32, word & 0xffff_ffff].map(|half| half as f64));
+                    }
+                }
+                message.extend(hi_image.0.map(|shift| shift as f64));
+                message.extend(self.staged.face_flux.get(&key).ok_or("missing face flux")?);
+            }
+            for message in peers::share(&*peers, message)? {
+                for row in message.as_chunks::<ROW>().0 {
+                    let word = |k: usize| (row[k] as u64) << 32 | row[k + 1] as u64;
+                    let id = |k| CellId::new(EntityId::new(word(k), word(k + 2)));
+                    let key = FaceKey3::Interior {
+                        lo: id(0),
+                        hi: id(4),
+                        hi_image: Image3([row[8], row[9], row[10]].map(|shift| shift as i64)),
+                    };
+                    let flux = std::array::from_fn(|k| row[11 + k]);
+                    witness.append(|w| Self::write_witness_flux(w, key, &flux));
+                }
+            }
+        }
+        Ok(witness.finish())
     }
 
     // At a Lloyd close the writer receives ordered cell and face intervals.

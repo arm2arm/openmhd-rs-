@@ -600,6 +600,16 @@ impl FrozenEventBranch3<'_> {
         let parent_epoch = self.base.epoch;
         let clock = self.clock;
         let required = self.required;
+        // A process with near faces checks those of its own cells.
+        let own = |face: &FaceKey3, g: &ValidatedGeometry3| -> Result<bool> {
+            let Some(near) = g.near() else {
+                return Ok(true);
+            };
+            let ends = clocks::owners(*face)?;
+            let cells = &g.cells()[near.own()];
+            let held = |id| cells.binary_search_by_key(&id, |c| c.generator.id).is_ok();
+            Ok(ends.into_iter().any(held))
+        };
         if let Some(registers) = &mut self.registers {
             registers.begin(interval, &self.trial)?;
         }
@@ -624,6 +634,9 @@ impl FrozenEventBranch3<'_> {
                     {
                         if let Some(faces) = required.get(&tick) {
                             for face in faces {
+                                if !own(face, s.endpoint)? {
+                                    continue;
+                                }
                                 let row = ledger
                                     .faces()
                                     .get(face)

@@ -658,18 +658,21 @@ pub(super) fn build(
 }
 
 /// Number the faces of `parts` and complete a geometry whose polygons are
-/// divided. The process of a cell sends its bounding radius to all others.
+/// divided. The process of a cell sends its measured extent to all others.
+/// With `near` the faces away from the own cells are dropped first.
 /// Returns the own faces too. Every process returns an error if one has one.
 pub(super) fn publish(
     domain: Domain3,
     length: f64,
-    parts: Parts,
+    mut parts: Parts,
     support: Option<&mut Vec<FaceSupport3>>,
     peers: &dyn Peers,
+    near: bool,
 ) -> Result<(ValidatedGeometry3, Vec<usize>)> {
     let failed = GeometryError3::InvalidTopology("divided cells");
     let count = parts.0.len();
     let own = peers::range(peers.rank(), peers.size(), count);
+    let near = near.then(|| keep_near(&mut parts.1, count, own.clone()));
     let numbered = assembly::number_closed(parts, support);
     let radii = numbered.as_ref().ok().map(|(cells, faces, _)| {
         crate::parallel::map_indexed(own.len(), NonZeroUsize::MIN, |k| {
@@ -677,17 +680,101 @@ pub(super) fn publish(
         })
     });
     let radii = peers::share_rows(peers, count, radii, |&r, out| out.push(r), |w| w.float());
-    let (mut cells, faces, quality) = numbered?;
-    for (cell, radius) in cells.iter_mut().zip(radii.ok_or(failed)?) {
+    let (mut cells, faces, mut quality) = numbered?;
+    for (cell, radius) in cells.iter_mut().zip(radii.ok_or(failed.clone())?) {
         cell.bounding_radius = radius;
     }
     let touches = |face: &SharedFace3| {
         own.contains(&(face.left as usize))
             || face.right.is_some_and(|r| own.contains(&(r as usize)))
     };
-    let own = (0..faces.len()).filter(|&j| touches(&faces[j])).collect();
-    let geometry = publish_metrics(domain, cells, faces, length, quality, true)?;
-    Ok((geometry, own))
+    let own_faces = (0..faces.len()).filter(|&j| touches(&faces[j])).collect();
+    let Some(near) = near else {
+        let geometry = publish_metrics(domain, cells, faces, length, quality, true)?;
+        return Ok((geometry, own_faces));
+    };
+    for (cell, _) in cells
+        .iter_mut()
+        .zip(&*near.cells)
+        .filter(|(_, near)| !**near)
+    {
+        // It shares some faces with near cells, but has none of the others.
+        cell.incidences = Vec::new();
+    }
+    let mut checked: Vec<_> = cells.iter_mut().zip(&*near.cells).collect();
+    let closed = validate_near(&mut checked, &faces, length);
+    let extents = closed.map(|closure| {
+        quality.maximum_normal_closure = quality.maximum_normal_closure.max(closure[0]);
+        quality.maximum_affine_closure = quality.maximum_affine_closure.max(closure[1]);
+        quality.maximum_centroid_closure = quality.maximum_centroid_closure.max(closure[2]);
+        let own = &cells[own.clone()];
+        let extent = |c: &CellGeometry3| [c.surface_area, c.minimum_generator_face_distance];
+        own.iter().map(extent).collect()
+    });
+    let write = |row: &[f64; 2], out: &mut Vec<f64>| out.extend(row);
+    let error = extents.as_ref().err().cloned();
+    let extents = peers::share_rows(peers, count, extents.ok(), write, |w| w.floats());
+    let extents = extents.ok_or(error.unwrap_or(failed.clone()))?;
+    for (cell, [area, distance]) in cells.iter_mut().zip(extents) {
+        cell.surface_area = area;
+        cell.minimum_generator_face_distance = distance;
+    }
+    let closure = vec![
+        quality.maximum_normal_closure,
+        quality.maximum_affine_closure,
+        quality.maximum_centroid_closure,
+    ];
+    let closures = peers::share(peers, closure).map_err(|_| failed.clone())?;
+    let worst = |k: usize| closures.iter().map(|c| c[k]).fold(0., f64::max);
+    quality.maximum_normal_closure = worst(0);
+    quality.maximum_affine_closure = worst(1);
+    quality.maximum_centroid_closure = worst(2);
+    let mut geometry = publish_checked_cells(domain, cells, faces, quality)?;
+    geometry.near = Some(near);
+    Ok((geometry, own_faces))
+}
+
+/// Keep the faces of the own cells and their neighbours, in their order.
+fn keep_near(closed: &mut Vec<ClosedFace>, count: usize, own: Range<usize>) -> Near3 {
+    let ends = |f: &ClosedFace| [Some(f.face.left), f.face.right].map(|i| i.map(|i| i as usize));
+    let mut near = vec![false; count];
+    near[own.clone()].fill(true);
+    for face in &*closed {
+        let ends = ends(face);
+        if ends.into_iter().flatten().any(|i| own.contains(&i)) {
+            ends.into_iter().flatten().for_each(|i| near[i] = true);
+        }
+    }
+    let all_faces = closed.len();
+    closed.retain(|face| ends(face).into_iter().flatten().any(|i| near[i]));
+    closed.shrink_to_fit();
+    Near3 {
+        cells: near.into(),
+        own,
+        all_faces,
+    }
+}
+
+/// Check the closure of all near cells and return its largest residuals.
+fn validate_near(
+    cells: &mut [(&mut CellGeometry3, &bool)],
+    faces: &[SharedFace3],
+    length: f64,
+) -> Result<[f64; 3]> {
+    let near: Vec<_> = (0..cells.len()).filter(|&i| *cells[i].1).collect();
+    let found = crate::parallel::map_indexed(near.len(), NonZeroUsize::MIN, |k| {
+        let mut cell = cells[near[k]].0.clone();
+        shared_cell_closure(&mut cell, faces, length, true).map(|closure| (cell, closure))
+    });
+    let mut worst = [0_f64; 3];
+    for (&i, found) in near.iter().zip(found) {
+        let (cell, closure) = found?;
+        *cells[i].0 = cell;
+        for (a, b) in worst.iter_mut().zip(closure) {
+            *a = a.max(b);
+        }
+    }
+    Ok(worst)
 }
 
 fn merge(all: &mut GeometryQuality3, part: &GeometryQuality3) {
@@ -812,6 +899,65 @@ mod tests {
                 assert!(kept.len() < g.faces().len());
                 assert!(alone.same_periodic_vertex_supports(part).unwrap());
                 assert!(part.same_periodic_vertex_supports(part).unwrap());
+            }
+        }
+    }
+
+    #[test]
+    fn near_faces_are_those_of_one_process() {
+        let (domain, sites) = super::super::tests::displaced(8);
+        let alone = HalfSpaceOracle3::build_supported_indexed_periodic(domain, &sites).unwrap();
+        let g = alone.geometry();
+        for size in [2, 5] {
+            let found = mhd_parallel::peers::local::run(size, |_| {
+                let peers = peers::current().unwrap();
+                HalfSpaceOracle3::build_supported_indexed_periodic_near(domain, &sites, &*peers)
+                    .unwrap()
+            });
+            for (rank, part) in found.iter().enumerate() {
+                let own = peers::range(rank, size, sites.len());
+                let d = part.geometry();
+                let near = d.near().unwrap();
+                assert_eq!(near.own(), own);
+                assert_eq!(near.all_faces(), g.faces().len());
+                assert_eq!(format!("{:?}", d.quality()), format!("{:?}", g.quality()));
+                // Every kept face has its place in the order of all faces.
+                let touches = |f: &SharedFace3, cells: &dyn Fn(usize) -> bool| {
+                    cells(f.left as usize) || cells(f.right.unwrap() as usize)
+                };
+                let expected = g
+                    .faces()
+                    .iter()
+                    .filter(|f| touches(f, &|i| near.cells()[i]));
+                let mut own_faces = Vec::new();
+                let mut kept = 0;
+                for (j, (a, b)) in d.faces().iter().zip(expected).enumerate() {
+                    assert!(a.key == b.key && a.same_metrics(b));
+                    if touches(a, &|i| own.contains(&i)) {
+                        own_faces.push(j);
+                        assert_eq!(format!("{a:?}"), format!("{b:?}"));
+                        assert!(near.cells()[a.left as usize]);
+                        assert!(near.cells()[a.right.unwrap() as usize]);
+                    }
+                    kept += 1;
+                }
+                assert_eq!(kept, d.faces().len());
+                assert!(kept < g.faces().len());
+                assert_eq!(part.own_faces(), Some(&own_faces[..]));
+                for (i, (a, b)) in d.cells().iter().zip(g.cells()).enumerate() {
+                    if near.cells()[i] {
+                        let key = |g: &ValidatedGeometry3, s: &FaceIncidence3| {
+                            (g.faces()[s.face as usize].key, s.sign)
+                        };
+                        let found = a.incidences.iter().map(|s| key(d, s));
+                        assert!(found.eq(b.incidences.iter().map(|s| key(g, s))));
+                    } else {
+                        assert!(a.incidences.is_empty());
+                    }
+                    let mut a = a.clone();
+                    a.incidences.clone_from(&b.incidences);
+                    assert_eq!(format!("{a:?}"), format!("{b:?}"));
+                }
             }
         }
     }

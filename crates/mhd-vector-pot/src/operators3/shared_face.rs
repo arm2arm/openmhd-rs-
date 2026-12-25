@@ -445,12 +445,14 @@ impl SharedFaceCurl3 {
     /// Peers divide the cells and all receive the complete field.
     pub fn apply(&self, a: &[Vec3]) -> Result<Vec<Vec3>, FitError3> {
         if self.on_demand() && a.len() == self.fits.len() && finite(a) {
-            return parallel::peers::try_ranges_shared(
-                a.len(),
-                |own| self.curl_of(a, own),
-                |v, out| out.extend(v),
-                |words| words.floats(),
-            );
+            let own = |own| self.curl_of(a, own);
+            let write = |v: &Vec3, out: &mut Vec<f64>| out.extend(v);
+            let read = |words: &mut parallel::peers::Words<'_>| words.floats();
+            if self.mesh.has_near_rows() {
+                let failed = FitError3::NonFinite;
+                return parallel::peers::try_own_shared(a.len(), own, write, read, failed);
+            }
+            return parallel::peers::try_ranges_shared(a.len(), own, write, read);
         }
         accumulate_face_potential(&self.mesh, self.face_values(a)?)
     }

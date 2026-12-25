@@ -17,8 +17,8 @@ mod shared_face;
 mod shared_face_motion;
 pub use motion::MovingPointCurl3;
 use moving_mesh::three_d::{
-    Tensor3, Vec3,
-    fit::{FitError3, PointFit3, ScalarJet3},
+    Tensor3, ValidatedGeometry3, Vec3,
+    fit::{FitError3, FitOrder3, PointFit3, ScalarJet3},
 };
 pub use shared_face::SharedFaceCurl3;
 pub(crate) use shared_face::StencilKeys3;
@@ -74,7 +74,7 @@ pub fn recover(fit: &PointFit3, values: &[Vec3], mean: Vec3) -> Result<MagneticJ
     })
 }
 
-use moving_mesh::three_d::operator_mesh::{MeshFit3, OperatorMesh3};
+use moving_mesh::three_d::operator_mesh::{MeshFit3, OperatorFace3, OperatorMesh3};
 use std::collections::BTreeMap;
 fn dot(a: Vec3, b: Vec3) -> f64 {
     a.into_iter().zip(b).map(|(x, y)| x * y).sum()
@@ -316,11 +316,75 @@ pub fn independent_divergence(
     linear: &[MeshFit3],
 ) -> Result<IndependentDivergence3, FitError3> {
     let n = mesh.cells().len();
-    if b.len() != n || linear.len() != n || b.iter().flatten().any(|x| !x.is_finite()) {
+    if linear.len() != n {
+        return Err(FitError3::InvalidSample);
+    }
+    let rows = divergence_rows(mesh, b, |i| Some(&linear[i]), 0..n)?;
+    Ok(IndependentDivergence3::from_rows(rows))
+}
+
+/// As [`independent_divergence`] of several fields on one mesh with its linear
+/// fits. Peers with near faces compute their own cells and share the results.
+pub fn independent_divergences(
+    g: &ValidatedGeometry3,
+    fields: &[&[Vec3]],
+) -> Result<Vec<IndependentDivergence3>, FitError3> {
+    use moving_mesh::parallel::peers;
+    let near = g.near();
+    let compute = || -> Result<Vec<Vec<[f64; 3]>>, FitError3> {
+        let mesh = OperatorMesh3::from_validated(g)?;
+        let n = mesh.cell_count();
+        let fits = moving_mesh::parallel::map(n, |i| {
+            let present = near.is_none_or(|near| near.cells()[i]);
+            present.then(|| mesh.fit(i, FitOrder3::Linear)).transpose()
+        });
+        let fits = fits.into_iter().collect::<Result<Vec<_>, _>>()?;
+        let own = near.map_or(0..n, |near| near.own());
+        let of = |b: &&[Vec3]| divergence_rows(&mesh, b, |i| fits[i].as_ref(), own.clone());
+        fields.iter().map(of).collect()
+    };
+    let rows = compute();
+    if near.is_none() {
+        return Ok(rows?
+            .into_iter()
+            .map(IndependentDivergence3::from_rows)
+            .collect());
+    }
+    let peers = peers::current().ok_or(FitError3::InvalidSample)?;
+    let error = rows.as_ref().err().copied();
+    let mut own = rows.ok().map(Vec::into_iter);
+    let shared = fields.iter().map(|_| {
+        peers::share_rows(
+            &*peers,
+            g.cells().len(),
+            own.as_mut().and_then(Iterator::next),
+            |row: &[f64; 3], out| out.extend(row),
+            |words| words.floats(),
+        )
+    });
+    // Every exchange has to happen, also after an error.
+    let shared: Vec<_> = shared.collect();
+    let of = |rows: Option<_>| rows.map(IndependentDivergence3::from_rows);
+    let failed = error.unwrap_or(FitError3::NonFinite);
+    shared.into_iter().map(|r| of(r).ok_or(failed)).collect()
+}
+
+/// The three divergences of the cells in `own`. The sums of a cell follow the
+/// order of its faces.
+fn divergence_rows<'a>(
+    mesh: &OperatorMesh3,
+    b: &[Vec3],
+    linear: impl Fn(usize) -> Option<&'a MeshFit3> + Sync,
+    own: std::ops::Range<usize>,
+) -> Result<Vec<[f64; 3]>, FitError3> {
+    let n = mesh.cells().len();
+    if b.len() != n || b.iter().flatten().any(|x| !x.is_finite()) {
         return Err(FitError3::InvalidSample);
     }
     let gradients = moving_mesh::parallel::map(n, |i| -> Result<_, FitError3> {
-        let fit = &linear[i];
+        let Some(fit) = linear(i) else {
+            return Ok((f64::NAN, [[f64::NAN; 3]; 3]));
+        };
         let mut low = b[i];
         let mut high = b[i];
         let grad = field_gradient(fit, b)?;
@@ -354,9 +418,8 @@ pub fn independent_divergence(
     })
     .into_iter()
     .collect::<Result<Vec<_>, _>>()?;
-    let mut mean = vec![0.; n];
-    let mut limited = vec![0.; n];
-    for f in mesh.faces() {
+    // Outward from the left cell of the face.
+    let flux = |f: &OperatorFace3| -> Result<[f64; 2], FitError3> {
         let l = f.left;
         let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
         let dl = sub(f.centroid, mesh.cells()[l].centroid);
@@ -365,23 +428,37 @@ pub fn independent_divergence(
         let at_face = std::array::from_fn(|k| {
             midpoint[k] + 0.5 * (dot(gradients[l].1[k], dl) + dot(gradients[r].1[k], dr))
         });
-        let fm = f.area * dot(f.normal, midpoint);
-        let fl = f.area * dot(f.normal, at_face);
-        mean[l] += fm;
-        mean[r] -= fm;
-        limited[l] += fl;
-        limited[r] -= fl;
-    }
-    for (i, c) in mesh.cells().iter().enumerate() {
-        mean[i] /= c.volume;
-        limited[i] /= c.volume;
-    }
-    if mean.iter().chain(&limited).any(|v| !v.is_finite()) {
-        return Err(FitError3::NonFinite);
-    }
-    Ok(IndependentDivergence3 {
-        cell_ls: gradients.into_iter().map(|g| g.0).collect(),
-        face_mean: mean,
-        face_limited: limited,
+        Ok([midpoint, at_face].map(|b| f.area * dot(f.normal, b)))
+    };
+    moving_mesh::parallel::map(own.len(), |k| {
+        let i = own.start + k;
+        let mut sums = [0.; 2];
+        for &(j, forward) in mesh.incidences(i) {
+            for (sum, x) in sums.iter_mut().zip(flux(&mesh.faces()[j])?) {
+                if forward {
+                    *sum += x;
+                } else {
+                    *sum -= x;
+                }
+            }
+        }
+        let [mean, limited] = sums.map(|x| x / mesh.cells()[i].volume);
+        if !mean.is_finite() || !limited.is_finite() {
+            return Err(FitError3::NonFinite);
+        }
+        Ok([gradients[i].0, mean, limited])
     })
+    .into_iter()
+    .collect()
+}
+
+impl IndependentDivergence3 {
+    fn from_rows(rows: Vec<[f64; 3]>) -> Self {
+        let column = |k: usize| rows.iter().map(|row| row[k]).collect();
+        Self {
+            cell_ls: column(0),
+            face_mean: column(1),
+            face_limited: column(2),
+        }
+    }
 }

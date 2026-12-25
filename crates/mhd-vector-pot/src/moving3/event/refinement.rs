@@ -198,6 +198,9 @@ impl EventEndpointDifference3 {
     fn compare(coarse: &PeriodicMhd3, fine: &PeriodicMhd3, scales: &Scales) -> Result<Self> {
         let a = coarse.geometry();
         let b = fine.geometry();
+        if a.near().is_some() || b.near().is_some() {
+            return Err("the event refinement check requires all faces".into());
+        }
         if coarse.time().to_bits() != fine.time().to_bits()
             || a.cells().len() != b.cells().len()
             || !a

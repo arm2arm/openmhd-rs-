@@ -42,6 +42,18 @@ pub(super) fn own_cells(
     Some(own.start * side * side..own.end * side * side)
 }
 
+/// Whether every process solves for the cells of its [`peers::range`].
+pub(in super::super) fn follows_ranges(
+    count: usize,
+    method: InductionCorrection3,
+    size: usize,
+) -> bool {
+    (0..size).all(|rank| {
+        own_cells(count, method, rank, size)
+            .is_none_or(|own| own == peers::range(rank, size, count))
+    })
+}
+
 /// Rows of the blocks of all planes in ascending order.
 fn block_bounds(side: usize) -> Vec<Range<usize>> {
     let plane = side * side;

@@ -519,6 +519,32 @@ pub struct ValidatedGeometry3 {
     pub(crate) faces: Vec<SharedFace3>,
     pub(super) routing: Option<Box<super::routed_faces::Directory>>,
     pub(crate) quality: GeometryQuality3,
+    /// Present if the faces are only those of the cells near one peer.
+    pub(crate) near: Option<Near3>,
+}
+
+/// The part of a mesh whose faces one peer keeps. All cells keep their
+/// measures. Only the near cells have faces, and those have all of them.
+#[derive(Clone, Debug)]
+pub struct Near3 {
+    pub(crate) cells: std::sync::Arc<[bool]>,
+    pub(crate) own: std::ops::Range<usize>,
+    pub(crate) all_faces: usize,
+}
+
+impl Near3 {
+    /// Whether each cell of the mesh has its faces here.
+    pub fn cells(&self) -> &[bool] {
+        &self.cells
+    }
+    /// The cells of this peer. The other near cells touch one of them.
+    pub fn own(&self) -> std::ops::Range<usize> {
+        self.own.clone()
+    }
+    /// Number of faces of the complete mesh.
+    pub fn all_faces(&self) -> usize {
+        self.all_faces
+    }
 }
 
 impl ValidatedGeometry3 {
@@ -530,6 +556,28 @@ impl ValidatedGeometry3 {
     }
     pub fn cells(&self) -> &[CellGeometry3] {
         &self.cells
+    }
+    /// The near cells of a peer, or `None` if all faces of the mesh are here.
+    pub fn near(&self) -> Option<&Near3> {
+        self.near.as_ref()
+    }
+    /// Whether a process that keeps only near faces has face `index` at one of
+    /// its own cells. Other processes have all faces.
+    pub fn is_own_face(&self, index: usize) -> bool {
+        let Some(near) = &self.near else {
+            return true;
+        };
+        let own = |i: u32| near.own.contains(&(i as usize));
+        let face = &self.faces[index];
+        own(face.left) || face.right.is_some_and(own)
+    }
+    /// Whether this process counts face `index`, so that all processes together
+    /// count every face once.
+    pub fn counts_face(&self, index: usize) -> bool {
+        let left = self.faces[index].left as usize;
+        self.near
+            .as_ref()
+            .is_none_or(|near| near.own.contains(&left))
     }
     /// Face count, full-record capacity, bytes per slot, tensor and exact
     /// fan counts, heap bytes per tensor and fan descriptor, allocated

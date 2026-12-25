@@ -8,7 +8,7 @@ use mhd_vector_pot::{
         event::{CertifiedEventLimits3, FrozenEventBranch3},
         midpoint::MeshMotionLaw3,
     },
-    operators3::independent_divergence,
+    operators3::{independent_divergence, independent_divergences},
 };
 use moving_mesh::parallel::peers;
 use moving_mesh::three_d::{
@@ -305,11 +305,6 @@ fn exact_cells(g: &ValidatedGeometry3, case: &Case, time: f64) -> Result<Vec<([f
 /// raw and paired RMS divergences for the three independent operators.
 fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
     let g = sim.geometry();
-    let mesh = OperatorMesh3::from_validated(g)?;
-    let count = g.cells().len();
-    let fits = (0..count)
-        .map(|i| mesh.fit(i, FitOrder3::Linear))
-        .collect::<std::result::Result<Vec<_>, _>>()?;
     let exact = exact_field(g, case, sim.time())?;
     let mean = case.wave.model()?.mean_field;
     let (mut l1, mut cross, mut power, mut volume) = (0., 0., 0., 0.);
@@ -324,8 +319,10 @@ fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
         power += v * (0..3).map(|k| (t[k] - mean[k]).powi(2)).sum::<f64>();
         volume += v;
     }
-    let measured = independent_divergence(&mesh, sim.field(), &fits)?;
-    let target = independent_divergence(&mesh, &exact, &fits)?;
+    let found = independent_divergences(g, &[sim.field(), &exact])?;
+    let [measured, target] = &found[..] else {
+        return Err("two divergences are required".into());
+    };
     let rms = |a: &[f64], b: Option<&[f64]>| {
         let sum: f64 = g
             .cells()
@@ -338,7 +335,7 @@ fn observe(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
     print!(
         "STATE {index} {:.17e} {} {:.10e} {:.10e}",
         sim.time(),
-        g.faces().len(),
+        g.near().map_or(g.faces().len(), |near| near.all_faces()),
         l1 / volume / case.wave.amplitude(),
         cross / power
     );
@@ -386,7 +383,8 @@ fn gas(sim: &PeriodicMhd3, case: &Case, index: usize) -> Result<()> {
     Ok(())
 }
 
-/// Faces that appear or vanish between the stored stages of a run.
+/// Faces that appear or vanish between the stored stages of a run. A process
+/// with near faces counts those with an own left cell.
 struct Faces {
     now: BTreeSet<FaceKey3>,
     born: usize,
@@ -395,7 +393,19 @@ struct Faces {
 
 impl Faces {
     fn keys(sim: &PeriodicMhd3) -> BTreeSet<FaceKey3> {
-        sim.geometry().faces().iter().map(|f| f.key).collect()
+        let g = sim.geometry();
+        let counted = (0..g.faces().len()).filter(|&j| g.counts_face(j));
+        counted.map(|j| g.faces()[j].key).collect()
+    }
+
+    /// The numbers of births and deaths in the whole mesh.
+    fn totals(&self, sim: &PeriodicMhd3) -> Result<[f64; 2]> {
+        let own = [self.born, self.died].map(|n| n as f64);
+        let Some(peers) = peers::current().filter(|_| sim.geometry().near().is_some()) else {
+            return Ok(own);
+        };
+        let found = peers::share(&*peers, own.to_vec())?;
+        Ok([0, 1].map(|k| found.iter().map(|row| row[k]).sum()))
     }
 
     fn new(sim: &PeriodicMhd3) -> Self {
@@ -539,7 +549,8 @@ fn execute(
             }
             sim = branch.finish()?;
             if let Some(faces) = faces {
-                println!("FACES {} {} {}", index + 1, faces.born, faces.died);
+                let [born, died] = faces.totals(&sim)?;
+                println!("FACES {} {born} {died}", index + 1);
             }
         } else {
             let steps = 1usize << case.level;

@@ -4,8 +4,81 @@ use moving_mesh::parallel::peers::Words;
 
 pub(super) type CellRate = (RawPotentialRate3, f64, Vec3, f64);
 
+/// Entries computed by all peers. With `near` rows each one has only its own.
+pub(super) fn map_shared<T: Send + Sync>(
+    near: bool,
+    len: usize,
+    work: impl Fn(usize) -> Result<T> + Sync + Send,
+    write: impl Fn(&T, &mut Vec<f64>) + Sync + Send,
+    read: impl Fn(&mut Words<'_>) -> Option<T> + Sync + Send,
+) -> Result<Vec<T>> {
+    if !near {
+        return peers::try_map_shared(len, work, write, read);
+    }
+    let ranges = |own: Range<usize>| {
+        parallel::map_indexed(own.len(), NonZeroUsize::MIN, |k| work(own.start + k))
+            .into_iter()
+            .collect()
+    };
+    let failed = "another process had an error in this stage".into();
+    peers::try_own_shared(len, ranges, write, read, failed)
+}
+
+/// A face of which another process has the rates.
+pub(super) fn unknown_solution(entropy: bool) -> distributed::Solution {
+    let sample = FaceRateSample {
+        electromotive: [f64::NAN; 3],
+        magnetic: [f64::NAN; 3],
+        max_speed: f64::NAN,
+    };
+    let dual = entropy.then_some((f64::NAN, None));
+    ([f64::NAN; 8], [f64::NAN; 3], sample, 0, dual, false)
+}
+
+/// Add the face counts of all peers and join the cells that they marked.
+/// `good` is whether this process has all rates of its faces.
+pub(super) fn join_faces(
+    good: bool,
+    counts: &mut [usize; 3],
+    mut marks: [&mut [bool]; 2],
+) -> Result<()> {
+    let peers = peers::current().ok_or("near faces without peers")?;
+    let mut message = Vec::new();
+    if good {
+        message.extend(counts.map(|n| n as f64));
+        for marks in &marks {
+            let cells = (0..marks.len()).filter(|&i| marks[i]);
+            let cells: Vec<_> = cells.map(|i| i as f64).collect();
+            message.push(cells.len() as f64);
+            message.extend(cells);
+        }
+    }
+    let found = peers::share(&*peers, message)?;
+    if found.iter().any(Vec::is_empty) {
+        return Err("another process had an error at a face".into());
+    }
+    *counts = [0; 3];
+    for message in &found {
+        let mut words = Words::new(message);
+        let short = "short face counts";
+        for n in &mut *counts {
+            *n += words.index().ok_or(short)?;
+        }
+        for marks in &mut marks {
+            let cells = words.index().ok_or(short)?;
+            for &i in words.take(cells).ok_or(short)? {
+                *marks.get_mut(i as usize).ok_or(short)? = true;
+            }
+        }
+    }
+    Ok(())
+}
+
 /// The cells beside the faces in `own`, and the place of each cell in the list.
-pub(super) fn endpoints(mesh: &OperatorMesh3, own: Range<usize>) -> (Vec<usize>, Vec<usize>) {
+pub(super) fn endpoints(
+    mesh: &OperatorMesh3,
+    own: impl Iterator<Item = usize>,
+) -> (Vec<usize>, Vec<usize>) {
     let mut slots = vec![usize::MAX; mesh.cell_count()];
     let mut ids = Vec::new();
     for j in own {

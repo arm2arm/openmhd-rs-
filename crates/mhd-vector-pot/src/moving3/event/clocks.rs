@@ -109,6 +109,9 @@ impl EventRegisters {
                 "event clocks require total energy, one chart and positive cell ceilings".into(),
             );
         }
+        if sim.geometry().near().is_some() {
+            return Err("event clocks require all faces".into());
+        }
         let fine = clock
             .ticks()
             .checked_shr(u32::from(level))
