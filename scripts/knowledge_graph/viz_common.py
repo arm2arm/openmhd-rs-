@@ -26,6 +26,11 @@ CODE_ORDER = ["2.5D MHD solver", "2D Voronoi mesh", "3D mesh & MHD", "Gravity & 
 CODE_AREA = {"2.5D MHD solver": "fv", "2D Voronoi mesh": "movmesh", "3D mesh & MHD": "geom",
              "Gravity & galaxies": "grav", "MPI, parallel & I/O": "std"}
 
+# Computing time, bottom -> top: column of compute_hours.csv, name, colour area
+# (the first four areas of the validated order above).
+COMPUTE = [("nnewl4", "Cluster nnewl4", "movmesh"), ("nnewl2", "Cluster nnewl2", "fv"),
+           ("reana", "REANA", "bench"), ("github", "GitHub tests (estimate)", "geom")]
+
 # Milestones shown in the timeline, animation and page. Curated by hand from the
 # repository's commits and acceptance records; add new ones here when refreshing.
 # kind: accept (scoped acceptance), goal (owner goal) or event (notable result);

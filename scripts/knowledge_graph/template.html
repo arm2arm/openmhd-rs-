@@ -221,6 +221,15 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     <div class="legend" id="loc-legend"></div>
   </section>
 
+  <section class="panel" aria-labelledby="cpu-h">
+    <div class="panel-head">
+      <h2 id="cpu-h">Computing time</h2>
+      <p class="sub" id="cpu-sub"></p>
+    </div>
+    <div class="chart-scroll"><svg id="cpu" role="img" aria-label="Stacked bars of core-hours per day by computing system, with the running total below"></svg></div>
+    <div class="legend" id="cpu-legend"></div>
+  </section>
+
   <section class="panel" aria-labelledby="map-h">
     <div class="panel-head">
       <h2 id="map-h">Implementation map</h2>
@@ -659,6 +668,54 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   D.codeOrder.forEach(k => { const s = el("span"); const d = el("span", "dot"); d.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${col(CODE_AREA[k])}`; s.append(d, document.createTextNode(k)); locLegend.append(s); });
   const acc = D.events.map((e, k) => [k + 1, e]).filter(([, e]) => e[1] === "accept").map(([k, e]) => `${k} ${e[2].split(":")[0]}`);
   locLegend.append(el("span", null, "Accepted milestones: " + acc.join(" · ")));
+
+  // ------------------------------------------------------------------ computing time
+  (function compute() {
+    const C = D.compute, days = C.days.map(r => ({ day: r[0], v: r.slice(1), sum: d3.sum(r.slice(1)) }));
+    let run = 0; days.forEach(d => { run += d.sum; d.run = run; });
+    const W0 = 1160, H1 = 230, H2 = 110, m = { l: 58, r: 20, t: 26, gap: 44, b: 30 }, H0 = m.t + H1 + m.gap + H2 + m.b;
+    const svg = d3.select("#cpu").attr("viewBox", `0 0 ${W0} ${H0}`);
+    const x = d3.scaleBand().domain(days.map(d => d.day)).range([m.l, W0 - m.r]).paddingInner(0.16);
+    const y1 = d3.scaleLinear().domain([0, d3.max(days, d => d.sum) * 1.03]).range([m.t + H1, m.t]);
+    const top2 = m.t + H1 + m.gap, y2 = d3.scaleLinear().domain([0, run * 1.05]).range([top2 + H2, top2]);
+    const dayName = d => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z"));
+    [[y1, 5, "Core-hours per day", m.t], [y2, 3, "Total since 3 November", top2]].forEach(([y, n, title, t]) => {
+      y.ticks(n).forEach(v => {
+        svg.append("line").attr("class", v ? "gridline" : "axisline").attr("x1", m.l).attr("x2", W0 - m.r).attr("y1", y(v)).attr("y2", y(v));
+        svg.append("text").attr("class", "t2").attr("x", m.l - 8).attr("y", y(v)).attr("dy", "0.32em").attr("text-anchor", "end").attr("font-size", 12).text(v >= 1000 ? v / 1000 + "k" : v);
+      });
+      svg.append("text").attr("x", m.l).attr("y", t - 12).attr("font-size", 12.5).attr("font-weight", 600).text(title);
+    });
+    days.forEach(d => {
+      let base = 0;
+      d.v.forEach((v, i) => {
+        if (v > 0) svg.append("rect").attr("x", x(d.day)).attr("width", x.bandwidth()).attr("y", y1(base + v)).attr("height", y1(base) - y1(base + v)).attr("fill", col(C.names[i][1]));
+        base += v;
+      });
+    });
+    const mid = d => x(d.day) + x.bandwidth() / 2;
+    svg.append("path").attr("d", d3.line().x(mid).y(d => y2(d.run))(days)).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 2);
+    days.forEach((d, i) => { if (i % 4 === 0) svg.append("text").attr("class", "t2").attr("x", mid(d)).attr("y", H0 - 10).attr("text-anchor", "middle").attr("font-size", 12).text(dayName(d.day)); });
+    const cross = svg.append("line").attr("stroke", "var(--ink-3)").attr("y1", m.t).attr("y2", top2 + H2).attr("display", "none");
+    const box = document.querySelector("#cpu").parentElement.parentElement;
+    box.style.position = "relative";
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W0 - m.l - m.r).attr("height", top2 + H2 - m.t).attr("fill", "transparent")
+      .on("pointermove", ev => {
+        const d = days[Math.max(0, Math.min(days.length - 1, Math.floor((d3.pointer(ev)[0] - m.l) / x.step())))];
+        cross.attr("x1", mid(d)).attr("x2", mid(d)).attr("display", null);
+        if (tip.parentElement !== box) box.append(tip);
+        const lines = [["v", `${fmt(Math.round(d.sum))} core-hours`], ["s", dayName(d.day)]];
+        C.names.map((n, i) => [n, d.v[i]]).reverse().forEach(([n, v]) => { if (v >= 0.5) lines.push(["row", `${fmt(Math.round(v))}  ${n[0]}`, col(n[1])]); });
+        lines.push(["s", `${fmt(Math.round(d.run))} in total so far`]);
+        tipLines(lines);
+        const [bx, by] = d3.pointer(ev, box);
+        placeTip(box, bx, by);
+      })
+      .on("pointerleave", () => { cross.attr("display", "none"); hideTip(); });
+    document.getElementById("cpu-sub").textContent = `About ${fmt(Math.round(run / 1000) * 1000)} core-hours from ${dayName(days[0].day)} to ${dayName(days[days.length - 1].day)}: reserved cores times running time, without the time spent by language models. The last day is incomplete. Work on a laptop was not recorded.`;
+    const lg = document.getElementById("cpu-legend");
+    C.names.forEach((n, i) => { const s = el("span"), k = el("span"); k.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${col(n[1])}`; s.append(k, document.createTextNode(`${n[0]} ${fmt(Math.round(d3.sum(days, d => d.v[i])))}`)); lg.append(s); });
+  })();
 
   // ------------------------------------------------------------------ implementation map
   const GROUP_TITLE = { M0: "M0 · specification", M1: "M1 · 2.5D reference", Infra: "Reproducibility", M2: "M2 · 3D moving mesh", M3: "M3 · parallel", M4: "M4 · clocks & adaptation", M6: "M6 · disc physics", G: "G · gravity & galaxies", C: "C · cosmology" };

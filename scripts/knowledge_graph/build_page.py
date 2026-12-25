@@ -3,11 +3,13 @@
 Usage: python3 build_page.py data.json template.html out.html [--standalone]
 --standalone wraps the page in a full HTML document for opening from disk.
 """
+import csv
 import datetime as dt
 import json
+import os
 import sys
 
-from viz_common import CODE_ORDER, EVENTS, TZ, code_series, layout, load, time_range
+from viz_common import CODE_ORDER, COMPUTE, EVENTS, TZ, code_series, layout, load, time_range
 
 data = load(sys.argv[1])
 tpl = open(sys.argv[2], encoding="utf-8").read()
@@ -30,7 +32,11 @@ for w in data["works"]:
         a=round(pos[w["id"]]["a"], 5), r=round(pos[w["id"]]["r"], 4),
         str=[s["strength"].get(w["id"], 0) for s in series],
     ))
+with open(os.path.join(os.path.dirname(sys.argv[1]), "compute_hours.csv"), newline="") as fh:
+    hours = list(csv.DictReader(fh))
 page = dict(
+    compute=dict(names=[[name, area] for _, name, area in COMPUTE],
+                 days=[[row["day"], *(float(row[key]) for key, _, _ in COMPUTE)] for row in hours]),
     roadmap=data["roadmap"], public=data["public"], unlinked=data["unlinked"], replay=data["recon_check"],
     snapshot=data["snapshot"], snapshotTime=data["snapshot_time"], nCommits=data["n_commits_main"],
     nAuthored=data["n_nonmerge"], nMerges=data["n_merges"], t0=T0.isoformat(), smax=smax,
