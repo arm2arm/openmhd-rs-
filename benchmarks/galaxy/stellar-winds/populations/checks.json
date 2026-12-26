@@ -1,0 +1,98 @@
+{
+  "base_revision": "18f7629f7dc274da0c47359c3bd996251033b063",
+  "preflight": "hst-pop-bee0d884-env.1 finished",
+  "failed_setup": {
+    "workflows": [
+      "hst-pop-bee0d884-v1-budget.1",
+      "hst-pop-bee0d884-v1-diffuse.1",
+      "hst-pop-bee0d884-v1-identity.1",
+      "hst-pop-bee0d884-v1-ionizing.1",
+      "hst-pop-bee0d884-v1-rejection.1",
+      "hst-pop-bee0d884-v1-spectral.1"
+    ],
+    "cause": "The engine expanded shell variable $f as a workflow parameter. No test ran. Moved the command to an uploaded script in v2."
+  },
+  "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "resources": {
+    "kubernetes_cpu_request": 1,
+    "kubernetes_cpu_limit": 1,
+    "kubernetes_memory_limit": "1Gi",
+    "threads": 1,
+    "observed_cpu_max": "max 100000",
+    "observed_memory_max": 1073741824
+  },
+  "architecture": "x86_64",
+  "python": "3.11.6",
+  "numpy": "1.26.4",
+  "scipy": "1.11.3",
+  "checks": {
+    "hst-pop-bee0d884-v2-budget.1": {
+      "status": "finished",
+      "start_utc": "2026-12-26T23:45:38",
+      "end_utc": "2026-12-26T23:45:44",
+      "test": "test_budget (populations.test_populations.Checks.test_budget) ... ok",
+      "receipt_sha256": "0fcc8a2e22e16a741891bf24b40fdba59fa882909c1b6c14d48d7be9672f78e3",
+      "step_sha256": "06b57777915d6658d50a5564e0cc157b55b1cfd7120c6c37e031dd04c453d952"
+    },
+    "hst-pop-bee0d884-v2-diffuse.1": {
+      "status": "finished",
+      "start_utc": "2026-12-26T23:45:32",
+      "end_utc": "2026-12-26T23:45:42",
+      "test": "test_diffuse (populations.test_populations.Checks.test_diffuse) ... ok",
+      "receipt_sha256": "884e59be4d4e4144a6d4c1dc0e79d7cb54f04d4f3f4446925e5c86d2fc8e0bb4",
+      "step_sha256": "05024a630fb33173a1884c61c77082211efe9228a62d31f6ca1f8765575bda2f"
+    },
+    "hst-pop-bee0d884-v2-identity.1": {
+      "status": "finished",
+      "start_utc": "2026-12-26T23:45:34",
+      "end_utc": "2026-12-26T23:45:40",
+      "test": "test_identity (populations.test_populations.Checks.test_identity) ... ok",
+      "receipt_sha256": "881231f01eb61a804ff68a223e6a54ec96a6fd94bc58952b359bd0372e00b0d0",
+      "step_sha256": "0783144fdf11f536fa080a065b1c0e9a2853476f085f2a3f33dea29bcb7baa65"
+    },
+    "hst-pop-bee0d884-v2-ionizing.1": {
+      "status": "finished",
+      "start_utc": "2026-12-26T23:46:27",
+      "end_utc": "2026-12-26T23:46:33",
+      "test": "test_ionizing (populations.test_populations.Checks.test_ionizing) ... ok",
+      "receipt_sha256": "222a3f8522f790a26be396c9bb310d78a6f7d7741a852a24477296e1adbe2087",
+      "step_sha256": "354f630dc3255504de2b5b7b8c3b64023f563931664fe0c837cf202abe3c1595"
+    },
+    "hst-pop-bee0d884-v2-rejection.1": {
+      "status": "finished",
+      "start_utc": "2026-12-26T23:45:56",
+      "end_utc": "2026-12-26T23:46:02",
+      "test": "test_rejection (populations.test_populations.Checks.test_rejection) ... ok",
+      "receipt_sha256": "41c8465eff9d8580c3492fc5a3e62918fb335abc023eb7d2e1b52af6119ea9b9",
+      "step_sha256": "700e5afd956720fdfbc0016bf5c71081707b2cc5627c190db3c24722c191e49b"
+    },
+    "hst-pop-bee0d884-v2-spectral.1": {
+      "status": "finished",
+      "start_utc": "2026-12-26T23:45:51",
+      "end_utc": "2026-12-26T23:46:00",
+      "test": "test_spectral (populations.test_populations.Checks.test_spectral) ... ok",
+      "receipt_sha256": "23be75f5b4bfbd3a2334533b77318d443948560ebf816e5bc4f4095cd3c11502",
+      "step_sha256": "9b7935be79d9ac45971fe82fce747bfafa579d5b29dd235d4434234c464a9ece"
+    }
+  },
+  "remote_sources_sha256": {
+    "bar/orbits.py": "3fd9b2643e5d88e45ec26d58630c7fdf5a6d29d30609eb0e6616f4b922dd3bf4",
+    "stellar-winds/drawing.py": "56776e7b5041e73eb11f98cac7b9ad52946400b871b14c74da9713e717c474c2",
+    "stellar-winds/dust.py": "715946fdee6782ec1814ba1b5358c4e2d968072a3a094bcbe550b0bd8b68a5bf",
+    "stellar-winds/light.py": "75c8cdda533773664819b73efaa530b82473bce640921dfa6219ecfe7a5562db",
+    "stellar-winds/measure.py": "9988a1135685fbac17873070115f8dbf6ba85789f669a686b220400cd9d0418b",
+    "stellar-winds/sightlines.py": "41400de85ad5eed91f28b736acff8599837cc2a5624da17e9f726eb7a9b24754",
+    "stellar-winds/starlight.py": "4b022ae539d0cacc9645625cf13375d6c06bc797ac37a2d48e3678497b09545c",
+    "stellar-winds/populations/catalogue.py": "32622c70df6dbab0a7cc4414c5c38d9a3305ff57e08dd21480b038bd76602f83",
+    "stellar-winds/populations/__init__.py": "5e234185de98d0cd8db9e03458c160a8b17edcbbf35dc609170b9f9c45f3c41e",
+    "stellar-winds/populations/nebular.py": "3a18816bf05a57bac872dd95aaf6db7ccd9f3e81ba0e9168ecf27363c74275be",
+    "stellar-winds/populations/spectra.py": "985155686f415adc0b24e2dc6e41ef67f9f96cc6f12a0dd55a86f6b1166c062f",
+    "stellar-winds/populations/test_populations.py": "70fd6e294c5e6ef103e90557807ecc6d054548e8a450935129fa8ba4f5ae3975"
+  },
+  "local_files_sha256": {
+    "stellar-winds/populations/prepare_checks.py": "cdfdf18c1eb8668a8f1c89b163817a42cafca408572f1d024b8bf624bad0cd22",
+    "stellar-winds/populations/__main__.py": "6937b79f2e44c1f5c1dd6ef32fc3c49e08734cd0a6c4974e2c688a44389edb35",
+    "stellar-winds/movie_columns.py": "fec93ea77802396c55befc90973c18e1fb663306af0428283f11b61ed4e4e4d9",
+    "stellar-winds/populations/measurements.json": "f0f4b99c3866da9bff50eafd9775248d6846abdc21e48a282207e04fcafb9855"
+  }
+}
