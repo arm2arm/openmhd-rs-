@@ -12,6 +12,8 @@ CASES = {"full1": range(7), "full2": range(7), "prefix2": range(4), "resume3": r
 FIELDS = ("launched_kg", "credited", "pending", "spent", "expected_kg", "drawn_kg",
           "energy", "thermal_exchange", "floor", "mass", "metals", "momentum")
 LIMIT = 1e-10
+MASS = 1.3271244e30 / 6.67430e-11
+ENERGY = MASS * 1e6
 EPSILON = (0.1 / 0.9 * 1.380649e-23 * 1e8 * (2 * 0.76 + 0.75 * 0.24)
            / ((5 / 3 - 1) * 1.67262192595e-27))
 
@@ -53,6 +55,12 @@ def checkpoint(data, step, row):
     bodies = 42 + n * 13
     header = bodies + 1 + 11 * count(bodies)
     require((value(header), value(header + 1)) == (0.1, 1e4), "changed wind configuration")
+    require(value(header + 2) == 1 and value(header + 3) > 0, "star mass or threshold")
+    require(data[8 * (header + 4):8 * (header + 8)] == bytes([7]) * 32, "changed seed")
+    require(count(29) == 0, "refused source")
+    for i, key, unit in [(14, "floor", ENERGY), (24, "thermal_exchange", ENERGY),
+                         (26, "expected_kg", MASS), (27, "drawn_kg", MASS)]:
+        require(value(i) * unit == row[key], "source ledger " + key)
     require(count(header + 8) == row["events"] and count(header + 12) == n, "wind counts")
     for offset, name in enumerate(("credited", "spent", "launched_kg"), 9):
         require(value(header + offset) == row[name], "wind ledger " + name)
@@ -61,13 +69,34 @@ def checkpoint(data, step, row):
     require(all(x >= 0 and math.isfinite(x) for x in balances), "bad local reserve")
     require(relative(math.fsum(balances) - row["pending"], row["pending"]) <= LIMIT, "pending sum")
     names = set()
-    for i in range(42, bodies, 13):
+    gas = range(42, bodies, 13)
+    stars = range(bodies + 1, header, 11)
+    for i in gas:
         names.add(count(i))
         mass = value(i + 4)
         require(mass > 0 and 0 <= value(i + 9) <= mass, "gas mass or metal mass")
         kinetic = 0.5 * math.fsum(value(i + k)**2 for k in (6, 7, 8)) / mass
-        require(value(i + 5) > kinetic, "gas thermal energy")
+        require(math.isfinite(value(i + 5)) and value(i + 5) > kinetic, "gas thermal energy")
     require(len(names) == n, "duplicate gas ID")
+    for i in stars:
+        require(count(i + 1) == 3 and value(i + 2) > 0, "expected a young star")
+        require(0 <= value(i + 3) <= value(i + 2), "star metals")
+        names.add(count(i))
+    require(len(names) == n + len(stars), "duplicate particle ID")
+    star_mass = math.fsum(value(i + 2) for i in stars)
+    mass = math.fsum(value(i + 4) for i in gas) + star_mass
+    metals = (math.fsum(value(i + 9) for i in gas)
+              + math.fsum(value(i + 3) for i in stars) - value(25))
+    # The potential is recomputed by the solver, not stored. Even placing all
+    # mass at zero separation in this weak, softened field gives a negligible
+    # contribution. Only use this cross-check for the registered fixture.
+    require((value(1), value(2)) == (1e-15, 0.1), "different gravity")
+    kinetic = math.fsum(0.5 * value(i + 2) * math.fsum(value(i + k)**2 for k in (8, 9, 10))
+                        for i in stars)
+    energy = (math.fsum(value(i + 5) for i in gas) + kinetic) * ENERGY
+    for key, actual in [("mass", mass), ("metals", metals), ("drawn_kg", star_mass * MASS),
+                        ("energy", energy)]:
+        require(relative(actual - row[key], row[key]) <= LIMIT, "raw matter " + key)
 
 
 def check(directory, raw):
@@ -114,9 +143,34 @@ def check(directory, raw):
     return dict(max_relative=worst, checkpoint=ref[3], final=ref[6], raw_checked=bool(raw))
 
 
+def compare_record(record, directory, raw, result):
+    """Compare the archived run with the reduction and optional original logs."""
+    for field in ("max_relative", "checkpoint", "final"):
+        require(record["reduction"][field] == result[field], "changed " + field)
+    for case in CASES:
+        run = record["runs"][case]
+        data = (directory / f"{case}.txt").read_bytes()
+        require(hashlib.sha256(data).hexdigest() == run["rows_sha256"], case + " rows")
+        require(run["checkpoint_sha256"] == data.splitlines()[-1].split()[2].decode(),
+                case + " checkpoint")
+        if raw:
+            log = (raw / case / "outputs/log.txt").read_bytes()
+            require(hashlib.sha256(log).hexdigest() == run["log_sha256"], case + " log")
+            lines = log.splitlines(keepends=True)
+            require(data == b"".join(x for x in lines if x.startswith(b"ROW ")), case + " log rows")
+            ranks = {int(x.split()[1]) for x in lines if x.startswith(b"TIME ")}
+            require(ranks == set(range(run["ranks"])), case + " MPI ranks")
+    require(record["runs"]["resume3"]["restart_sha256"] == result["checkpoint"]["digest"],
+            "changed restart input")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rows", type=Path, default=Path(__file__).parent / "rows")
     parser.add_argument("--raw", type=Path, help="directory with CASE/outputs/state.bin")
+    parser.add_argument("--evidence", type=Path, help="also check the recorded reduction and hashes")
     args = parser.parse_args()
-    print(json.dumps(check(args.rows, args.raw), indent=2, allow_nan=False))
+    result = check(args.rows, args.raw)
+    if args.evidence:
+        compare_record(json.loads(args.evidence.read_text()), args.rows, args.raw, result)
+    print(json.dumps(result, indent=2, allow_nan=False))
