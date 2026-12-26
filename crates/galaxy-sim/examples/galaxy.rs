@@ -251,7 +251,7 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
     } else {
         start(galaxy, merger, level, hole, first, options.wind)?
     };
-    let mut feedback = if options.sfr {
+    let mut feedback = if options.sfr || options.wind.is_some() {
         let (mut file, new) = table(&folder.join("feedback.tsv"), writes)?;
         if new {
             writeln!(

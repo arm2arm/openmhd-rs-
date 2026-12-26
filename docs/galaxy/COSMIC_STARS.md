@@ -28,6 +28,13 @@ masses/h, and an unsigned 64-bit seed. Its little-endian bytes start the
 forces draws when the expected mass exceeds the target. It is not a
 recommended stellar mass resolution.
 
+To enable [kinetic feedback](KINETIC_WINDS.md), append both
+`--wind-fraction 0.25 --wind-loading 2` and use a separate output directory.
+These example settings reserve 25% of the smooth supernova energy. G3 uses
+the reduced thermal energy for cooling, pressure and the threshold. Only
+cells with a new positive smooth source can contribute their reserve to
+a pair at this step. Both neighbours continue to interact with the gas.
+
 ## Source and clock
 
 The first-order split applies [G3's finite source and random star
@@ -38,7 +45,7 @@ the endpoint microwave background at z = 1/a − 1 and **zero ultraviolet
 radiation at every redshift**. The cold extension to 0.01 K is enabled.
 Temperatures above 10⁸ K or out-of-range metal fractions (outside 0–2%)
 can reject the step. There is no molecular or metal cooling, self-shielding,
-delayed return, wind or magnetic field.
+delayed return, central black hole or magnetic field in this experiment.
 
 For Mpc/h, 10¹⁰ solar masses/h and km/s, the SI conversion factors are
 L = 1000 × `system::LENGTH` / h, M = `system::MASS` / h and V = 1000.
@@ -76,10 +83,18 @@ and after births make this a small-box implementation.
   zero. Each cell keeps its original index. Sorting, adaptation and distributed
   layouts are unsupported. The accepted step number and cell ID key each draw.
 - `Universe::sources()` exposes both budgets and `expected_by_cell` in box
-  mass units, including cells that drew no particle. Use this smooth mass for
-  any later per-cell source credit.
+  mass units, including cells that drew no particle. This is the mass used
+  for per-cell credit.
+- With winds, `winds.tsv` records the fraction, target loading, cumulative
+  earned and spent energy, current reserve in joules, event count and total
+  mass kicked in kg. Only spending changes the gas kinetic energy. For the
+  scaled energy check subtract `scaled_wind` as well as the two source
+  changes above. It accumulates a² times each debit divided by MV² at the
+  epoch of the kick, even if some energy was reserved at an earlier epoch.
+  An event mass is independent of whether the gas ever leaves a galaxy.
 - `restart.bin` and the epoch files use the versioned, SHA-256 checked
-  `C3star01` format. Repeat the command with the same settings and directory
+  `C3star01` format, or `C3wind01` with the wind settings, cell reserves and
+  cumulative debits. Repeat the command with the same settings and directory
   to resume, optionally increasing the end epoch. The reader checks the
   cosmology, accuracy, seed, units, target mass and calibration. It restores
   the two budgets, per-cell expectations, counters, gas and both particle
@@ -89,5 +104,6 @@ and after births make this a small-box implementation.
 
 The [integration tests](../../crates/galaxy-sim/tests/cosmic_stars.rs) cover
 the physical-unit reference, sampled and unsampled transfers, gravity,
-rollback, replay, unsupported inputs and driver output. Numerical execution
+rollback, replay, unsupported inputs, driver output and work in physical
+units. Numerical execution
 and scientific validation are separate from implementing these tests.

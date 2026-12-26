@@ -80,6 +80,7 @@ pub enum CosmicError {
         cell: usize,
         error: galaxy_ism::IsmError,
     },
+    Wind(galaxy_ism::IsmError),
     /// The box is not a periodic cube, or γ is not 5/3.
     Setup(&'static str),
 }
@@ -90,6 +91,7 @@ impl std::fmt::Display for CosmicError {
             Self::Gas(error) => error.fmt(formatter),
             Self::Gravity(error) => write!(formatter, "gravity: {error}"),
             Self::Source { cell, error } => write!(formatter, "source in cell {cell}: {error}"),
+            Self::Wind(error) => write!(formatter, "stellar wind: {error}"),
             Self::Setup(what) => write!(formatter, "setup: {what}"),
         }
     }

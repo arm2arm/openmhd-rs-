@@ -3,7 +3,7 @@
 //!
 //! `cosmic-box {gas|dark} START.csv GROUP END HOURS FOLDER`
 //!
-//! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED`
+//! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--wind-fraction F --wind-loading ETA]`
 //!
 //! For a small manufactured source fixture, replace `START.csv GROUP` with
 //! `--dense SIDE`. See `docs/galaxy/COSMIC_STARS.md`. Both source forms are
@@ -14,6 +14,9 @@
 //! goes on from `FOLDER/restart.bin` if that exists, and stops after `HOURS`.
 //! `FOLDER/history.tsv` gets a row and `FOLDER/a-N.NNNN.bin` the state at each
 //! of the epochs. Units: Mpc/h, 10^10 solar masses/h and km/s.
+
+#[path = "galaxy/options.rs"]
+mod options;
 
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
@@ -307,7 +310,10 @@ fn load(path: &Path) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
     let head: [f64; HEAD] = read_at(&file, 0, HEAD)?
         .try_into()
         .map_err(|_| "short restart file")?;
-    if head[0].to_le_bytes() == Universe::STELLAR_MAGIC {
+    if matches!(
+        head[0].to_le_bytes(),
+        Universe::STELLAR_MAGIC | Universe::WIND_MAGIC
+    ) {
         return Err("stellar checkpoint requires stars-zero-uv and its original settings".into());
     }
     let (cells, particles) = (head[4] as usize, head[5] as usize);
@@ -368,10 +374,11 @@ fn writes() -> bool {
 struct SourceHistory {
     steps: BufWriter<File>,
     births: BufWriter<File>,
+    winds: Option<BufWriter<File>>,
 }
 
 impl SourceHistory {
-    fn open(folder: &Path) -> Result<Self> {
+    fn open(folder: &Path, with_winds: bool) -> Result<Self> {
         let table = |name: &str, columns: &str| -> Result<_> {
             let file = OpenOptions::new()
                 .create(true)
@@ -393,6 +400,10 @@ impl SourceHistory {
                 "births.tsv",
                 "step a elapsed_s id parent mass metals thermal x y z u v w",
             )?,
+            winds: with_winds.then(|| table(
+                "winds.tsv",
+                "step a fraction loading earned_J pending_J spent_J events launched_kg scaled_wind",
+            )).transpose()?,
         })
     }
 
@@ -455,6 +466,25 @@ impl SourceHistory {
         }
         self.steps.flush()?;
         self.births.flush()?;
+        if let Some(winds) = &mut self.winds {
+            let model = s.config.wind.ok_or("missing wind model")?;
+            let budget = s.wind_budget().ok_or("missing wind budget")?;
+            writeln!(
+                winds,
+                "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
+                run.steps,
+                run.a,
+                model.fraction(),
+                model.loading(),
+                budget.credited_j,
+                budget.pending_j,
+                budget.launched.spent_j,
+                budget.launched.events,
+                budget.launched.launched_kg,
+                b.scaled_wind,
+            )?;
+            winds.flush()?;
+        }
         Ok(())
     }
 }
@@ -464,13 +494,17 @@ fn main() -> Result<()> {
 }
 
 pub fn run(args: &[String]) -> Result<()> {
-    const USAGE: &str = "expected {gas|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED";
+    const USAGE: &str = "expected {gas|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--wind-fraction F --wind-loading ETA]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
     let stars = match (kind.as_str(), extra) {
         ("gas" | "dark", []) => None,
-        ("stars-zero-uv", [h, target, seed]) => {
+        ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
+            let options = options::parse(flags)?;
+            if !options.positional.is_empty() || options.sfr {
+                return Err(USAGE.into());
+            }
             if peers::current().is_some_and(|peers| peers.size() > 1) {
                 return Err("stars-zero-uv requires a single process".into());
             }
@@ -480,6 +514,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 h: h.parse()?,
                 target_mass: target.parse()?,
                 seed: key,
+                wind: options.wind,
             })
         }
         _ => return Err(USAGE.into()),
@@ -565,7 +600,9 @@ pub fn run(args: &[String]) -> Result<()> {
         run.released = head[3];
         run
     };
-    let mut sources = stars.map(|_| SourceHistory::open(folder)).transpose()?;
+    let mut sources = stars
+        .map(|s| SourceHistory::open(folder, s.wind.is_some()))
+        .transpose()?;
     let history = folder.join("history.tsv");
     let mut history: Box<dyn Write> = if writes() {
         Box::new(OpenOptions::new().create(true).append(true).open(history)?)

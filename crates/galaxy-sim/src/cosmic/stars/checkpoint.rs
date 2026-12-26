@@ -109,6 +109,7 @@ impl Input<'_> {
             scaled_thermal,
             scaled_binding,
             stellar_momentum: self.get()?,
+            scaled_wind: 0.0,
         })
     }
 }
@@ -120,7 +121,15 @@ fn header(
     accuracy: Accuracy,
     config: StarConfig,
 ) -> Result<Output, CosmicError> {
-    let mut out = Output(Universe::STELLAR_MAGIC.to_vec());
+    let mut out = Output(match config.wind {
+        Some(wind) => {
+            let mut prefix = Universe::WIND_MAGIC.to_vec();
+            prefix.extend(wind.fraction().to_le_bytes());
+            prefix.extend(wind.loading().to_le_bytes());
+            prefix
+        }
+        None => Universe::STELLAR_MAGIC.to_vec(),
+    });
     out.put(&[
         background.hubble(1.0).map_err(|_| BAD)?,
         background.mean_density_today(),
@@ -145,6 +154,8 @@ fn header(
 impl Universe {
     /// Identifies the G3 zero-UV source model and its restart schema.
     pub const STELLAR_MAGIC: [u8; 8] = *b"C3star01";
+    /// Also records the kinetic model, event totals and per-cell reserves.
+    pub const WIND_MAGIC: [u8; 8] = *b"C3wind01";
 
     /// Little-endian state at a common endpoint. The payload ends in SHA-256.
     pub fn stellar_checkpoint(&self) -> Result<Vec<u8>, CosmicError> {
@@ -171,6 +182,17 @@ impl Universe {
         out.budget(&s.last);
         out.budget(&s.total);
         out.number(gas.len() as u64);
+        if let Some(wind) = &s.wind {
+            out.number(wind.launched.events);
+            out.put(&[
+                wind.credited_j,
+                wind.launched.spent_j,
+                wind.launched.launched_kg,
+                s.last.scaled_wind,
+                s.total.scaled_wind,
+            ]);
+            out.put(&wind.credits_j);
+        }
         for ((site, q), expected) in gas.sites.iter().zip(&gas.cells).zip(&s.expected_by_cell) {
             out.put(site);
             out.put(&[q.mass, q.energy, *expected]);
@@ -251,6 +273,28 @@ impl Universe {
             return Err(BAD);
         }
         (sources.last, sources.total) = (last, total);
+        if let Some(wind) = &mut sources.wind {
+            wind.launched.events = input.number()?;
+            let [earned, spent, launched, last_work, total_work] = input.get()?;
+            if [earned, spent, launched, last_work, total_work]
+                .iter()
+                .any(|&v| v < 0.0)
+                || total_work < last_work
+            {
+                return Err(BAD);
+            }
+            wind.credited_j = earned;
+            wind.launched.spent_j = spent;
+            wind.launched.launched_kg = launched;
+            sources.last.scaled_wind = last_work;
+            sources.total.scaled_wind = total_work;
+            for credit in &mut wind.credits_j {
+                *credit = input.get::<1>()?[0];
+                if *credit < 0.0 {
+                    return Err(BAD);
+                }
+            }
+        }
         let mut sites = Vec::with_capacity(count);
         let mut cells = Vec::with_capacity(count);
         for expected in &mut sources.expected_by_cell {

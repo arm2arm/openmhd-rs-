@@ -93,7 +93,7 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
     let digest = Sha256::digest(system.to_bytes());
     println!("time {:.17e} seconds per step {seconds:.4}", system.time);
     println!("energy {:.12e}", system.totals().energy());
-    if options.sfr {
+    if options.sfr || options.wind.is_some() {
         println!("sfr_instant_msun_yr {:.17e}", system.sfr_msun_per_year());
         println!("wind {:?}", system.wind_budget());
     }

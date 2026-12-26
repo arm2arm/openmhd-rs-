@@ -36,7 +36,8 @@ pub struct Budget {
     pub launched: Launch,
 }
 
-/// Configuration and persistent state of the isolated galaxy model.
+/// Configuration and cell-local reservoir of the stellar feedback model.
+#[derive(Clone)]
 pub(crate) struct State {
     pub model: Wind,
     pub seed: [u8; 32],
@@ -64,10 +65,28 @@ impl State {
         names: &[u64],
         sources: &[(usize, f64)],
     ) -> Result<(), IsmError> {
+        let units = Units {
+            mass_kg: super::MASS,
+            velocity_m_s: 1.0e3,
+            length_m: super::LENGTH,
+        };
+        self.apply_at(gas, names, sources, super::Stars::original(), units)?;
+        Ok(())
+    }
+
+    /// The expanding box supplies physical units at the accepted epoch.
+    /// The returned debit belongs to this epoch, even for an older credit.
+    pub fn apply_at(
+        &mut self,
+        gas: &mut Gas,
+        names: &[u64],
+        sources: &[(usize, f64)],
+        original: Parameters,
+        units: Units,
+    ) -> Result<Launch, IsmError> {
         if sources.is_empty() {
-            return Ok(());
+            return Ok(Launch::default());
         }
-        let original = super::Stars::original();
         let mut available = vec![0.0; gas.len()];
         let mut earned = 0.0;
         for &(i, expected_kg) in sources {
@@ -75,11 +94,6 @@ impl State {
             earned += credit;
             available[i] = self.credits_j[i] + credit;
         }
-        let units = Units {
-            mass_kg: super::MASS,
-            velocity_m_s: 1.0e3,
-            length_m: super::LENGTH,
-        };
         let kicked = launch(gas, names, &mut available, self.model, original, units)?;
         let launched = Launch {
             events: self
@@ -102,7 +116,7 @@ impl State {
         }
         self.credited_j = credited_j;
         self.launched = launched;
-        Ok(())
+        Ok(kicked)
     }
 }
 
