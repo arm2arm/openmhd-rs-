@@ -68,7 +68,7 @@ jobs:
           assert states[0] == states[1], "the wave depends on the number of processes"
           states = []
           for ranks in (1, 2):
-              text = run(ranks, examples[1], *f"gas 8 through adaptive 1 4 {ranks}".split())
+              text = run(ranks, examples[1], *f"gas 8 through adaptive 1 6 {ranks}".split())
               states.append([line for line in text.splitlines() if line.startswith(("STATE", "END"))])
           assert len(states[0]) == 2 and states[0] == states[1], f"different waves: {states}"
           PY
