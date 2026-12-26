@@ -209,7 +209,7 @@ fn busy() -> System {
         hole(0, 3e-3, [2.0, 4.0, 4.0], [0.0, 25.0, 0.0]),
         hole(1, 5e-3, [6.4, 4.0, 4.1], [-20.0, 0.0, 6.0]),
     ];
-    let mut system = system(10, 8.0, gas(1.0, [30.0, 0.0, 0.0], 10.0), holes);
+    let mut system = system(14, 8.0, gas(1.0, [30.0, 0.0, 0.0], 10.0), holes);
     system.settings.gravity = 1.0;
     system.settings.longest_step = 1e-3;
     system.holes.boost = 1e9;
@@ -242,9 +242,20 @@ fn restarts_and_threads_change_nothing() {
 fn processes_that_share_the_work_change_nothing() {
     let run = |_| {
         let mut system = busy();
+        // Some cells split, some merge, and the cells are sorted at the third step.
+        system.settings.cell_mass = 512.0 / 14_f64.powi(3);
+        system.settings.largest_volume = 1.0;
+        for (cell, part) in [(70, 2.5), (900, 0.4)] {
+            let q = &mut system.gas.cells[cell];
+            q.mass *= part;
+            q.momentum = q.momentum.map(|p| part * p);
+            q.energy *= part;
+        }
+        system.steps = 62;
         for _ in 0..4 {
             system.step(1.0).unwrap();
         }
+        assert!(system.ledger.split > 0 && system.ledger.merged > 0);
         system.to_bytes()
     };
     let alone = run(0);

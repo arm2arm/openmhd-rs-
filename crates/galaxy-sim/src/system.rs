@@ -7,6 +7,7 @@
 //! mesh, and a half kick with the new gravity. All matter takes the same step.
 
 use crate::{
+    cosmic::hilbert,
     gas::{Conserved, ENTROPY, Gas, GasError, OWED, least},
     holes::{Holes, Meal},
     vector::{Vec3, add, dot, norm, scale, shift, sub},
@@ -21,7 +22,7 @@ use galaxy_ism::{
     stars::RandomStars,
 };
 use galaxy_types::{CellId, EntityId};
-use mhd_parallel::peers::{map_rows, noted};
+use mhd_parallel::peers::{current, map_rows, noted};
 use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
@@ -40,6 +41,9 @@ pub const GIGAYEARS: f64 = TIME / galaxy_ism::constants::GIGAYEAR;
 
 /// Fewest cells that a thread takes at once.
 const GRAIN: NonZeroUsize = NonZeroUsize::new(16).unwrap();
+
+/// Steps between two sorts of the cells.
+const SORT: u64 = 64;
 
 /// Kinds of particles.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -335,6 +339,9 @@ impl System {
     /// Gravity kicks all matter at both ends of the step. In between, the gas
     /// takes up to [`Settings::gas_steps`] steps of its own.
     pub fn step(&mut self, end: f64) -> Result<f64, SystemError> {
+        if self.steps.is_multiple_of(SORT) {
+            noted("sort", || self.sort())?;
+        }
         let left = end - self.time;
         let most = f64::from(self.settings.gas_steps) * self.settings.courant * self.pace;
         let mut dt = self.fall_step().min(most);
@@ -363,8 +370,40 @@ impl System {
         Ok(dt)
     }
 
-    /// Moves the gas for a time `whole` in steps that it can take safely.
+    /// Puts the cells in order along a Peano–Hilbert curve, so that neighbours in
+    /// space belong to few processes. Later sums run in another order, which
+    /// changes their last digits, so call this at fixed steps only.
+    pub fn sort(&mut self) -> Result<(), SystemError> {
+        let gas = &self.gas;
+        let keys = gas.sites.par_iter().enumerate();
+        let mut order: Vec<_> = keys.map(|(i, &x)| (hilbert(x, &gas.domain), i)).collect();
+        order.par_sort_unstable();
+        fn sorted<T: Copy>(order: &[(u64, usize)], all: &[T]) -> Vec<T> {
+            order.iter().map(|&(_, i)| all[i]).collect()
+        }
+        let sites = sorted(&order, &gas.sites);
+        self.gas.mesh = crate::voronoi::Mesh::new(&sites, gas.domain).map_err(GasError::Mesh)?;
+        self.gas.sites = sites;
+        self.gas.cells = sorted(&order, &self.gas.cells);
+        self.names = sorted(&order, &self.names);
+        let cells = sorted(&order, &self.pull);
+        self.pull[..cells.len()].copy_from_slice(&cells);
+        Ok(())
+    }
+
+    /// Moves the gas for a time `whole`. Several processes divide it for this.
     fn flow(&mut self, whole: f64) -> Result<(), SystemError> {
+        if current().is_none_or(|peers| peers.size() == 1) {
+            return self.flow_here(whole);
+        }
+        self.gas = noted("gas divide", || self.gas.divide())?;
+        let done = self.flow_here(whole);
+        self.gas = noted("gas unite", || self.gas.unite())?;
+        done
+    }
+
+    /// Moves the gas for a time `whole` in steps that it can take safely.
+    fn flow_here(&mut self, whole: f64) -> Result<(), SystemError> {
         let (mut left, mut part) = (whole, 1.0);
         while left > 0.0 {
             let prepared = self.gas.prepare();
@@ -386,15 +425,11 @@ impl System {
             };
             // The kicks do the work of the momentum. The rest is that of the
             // mass that moved between the cells (Springel 2010 has a similar term).
-            self.gas
-                .cells
-                .par_iter_mut()
-                .zip(lags)
-                .zip(&self.pull)
-                .for_each(|((cell, lag), pull)| cell.tracers[OWED] += dot(lag, *pull));
-            let floor = self.gas.floor;
-            let cells = self.gas.cells.par_iter_mut();
-            cells.for_each(|cell| settle(floor, cell));
+            let (floor, pull) = (self.gas.floor, &self.pull);
+            self.gas.each(|place, name, cell| {
+                cell.tracers[OWED] += dot(lags[place], pull[name]);
+                settle(floor, cell);
+            });
             left = if count == 1.0 { 0.0 } else { left - dt };
             part = 1.0;
         }

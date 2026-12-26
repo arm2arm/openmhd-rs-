@@ -158,3 +158,39 @@ fn a_shearing_box() {
     domain.periodic[2] = false;
     compare(domain, Motion::Flow, [0.0; 2], 0.1);
 }
+
+/// Gas that is whole on every process, divided for some steps and joined again.
+#[test]
+fn a_whole_gas_divides_and_unites() {
+    for periodic in [true, false] {
+        let domain = Domain::cube(1.0, periodic);
+        let begin = || {
+            let sites = sites(5000, domain);
+            Gas::new(domain, 5.0 / 3.0, Motion::Flow, sites, blast(domain)).unwrap()
+        };
+        let evolve = |gas: &mut Gas| {
+            for _ in 0..3 {
+                gas.refresh();
+                let prepared = gas.prepare();
+                gas.step(&prepared, 0.2 * prepared.courant).unwrap();
+            }
+        };
+        let mut alone = begin();
+        evolve(&mut alone);
+        for size in [2, 7] {
+            local::run(size, |_| {
+                let mut gas = begin().divide().unwrap();
+                assert!(gas.own().len() < 5000);
+                evolve(&mut gas);
+                let gas = gas.unite().unwrap();
+                assert!(gas.part().is_none());
+                assert!(gas.sites == alone.sites && gas.cells == alone.cells);
+                assert!(gas.mesh.shapes == alone.mesh.shapes);
+                assert!(gas.mesh.faces == alone.mesh.faces);
+                for cell in 0..gas.len() {
+                    assert_eq!(gas.mesh.faces_of(cell), alone.mesh.faces_of(cell));
+                }
+            });
+        }
+    }
+}

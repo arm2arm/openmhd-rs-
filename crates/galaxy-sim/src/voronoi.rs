@@ -480,9 +480,11 @@ fn read(
 }
 
 /// The cells and faces of all processes, each of which has built its blocks,
-/// or nothing if it failed. Nothing if any process has nothing.
+/// or nothing if it failed. Nothing if any process has nothing. `cuts` holds the
+/// first block of each process.
 fn gather(
     peers: &dyn Peers,
+    cuts: &[usize],
     own: Option<Vec<Block>>,
     sites: &[Vec3],
     domain: Domain,
@@ -503,8 +505,8 @@ fn gather(
     let messages = share(peers, message).ok()?;
     let blocks = sites.len().div_ceil(BLOCK);
     let mut parts = Vec::with_capacity(blocks);
-    for (rank, message) in messages.iter().enumerate() {
-        let count = range(rank, peers.size(), blocks).len();
+    for (cut, message) in cuts.windows(2).zip(&messages) {
+        let count = cut[1] - cut[0];
         let (sizes, mut words) = message.get(1..)?.split_at_checked(2 * count)?;
         for size in sizes.as_chunks::<2>().0 {
             let (own, more) = words.split_at_checked(size[1] as usize)?;
@@ -787,8 +789,16 @@ impl Mesh {
         let shared = current()
             .filter(|peers| peers.size() > 1)
             .and_then(|peers| {
-                let own = build(range(peers.rank(), peers.size(), blocks)).ok();
-                gather(&*peers, own, sites, domain)
+                let (rank, size) = (peers.rank(), peers.size());
+                let own = build(range(rank, size, blocks)).ok();
+                let cuts: Vec<_> = (0..size).map(|r| range(r, size, blocks).start).collect();
+                gather(
+                    &*peers,
+                    &[&cuts[..], &[blocks]].concat(),
+                    own,
+                    sites,
+                    domain,
+                )
             });
         let (shapes, faces) = if let Some(shared) = shared {
             shared
@@ -801,6 +811,30 @@ impl Mesh {
             )
         };
         Ok(Self::from_faces(shapes, faces))
+    }
+
+    /// The whole mesh of these sites. Each process gives its own cells, those from
+    /// `bounds[rank]`, and the faces that these cells have to later cells or walls,
+    /// with global indices. All bounds but the last are multiples of [`BLOCK`].
+    pub(crate) fn united(
+        peers: &dyn Peers,
+        bounds: &[usize],
+        (shapes, faces): (&[Shape], &[Face]),
+        sites: &[Vec3],
+        domain: Domain,
+    ) -> Option<Self> {
+        let first = bounds[peers.rank()];
+        let blocks = shapes.par_chunks(BLOCK).enumerate().map(|(k, shapes)| {
+            let start = first + k * BLOCK;
+            let place = |cell| faces.partition_point(|face| (face.left as usize) < cell);
+            Block {
+                shapes: shapes.to_vec(),
+                faces: faces[place(start)..place(start + BLOCK)].to_vec(),
+            }
+        });
+        let cuts: Vec<_> = bounds.iter().map(|cell| cell.div_ceil(BLOCK)).collect();
+        let (shapes, faces) = gather(peers, &cuts, Some(blocks.collect()), sites, domain)?;
+        Some(Self::from_faces(shapes, faces))
     }
 
     /// A mesh, or the part of one that some of its faces belong to.

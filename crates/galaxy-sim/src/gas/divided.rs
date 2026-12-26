@@ -141,6 +141,74 @@ impl Gas {
         })
     }
 
+    /// This gas, which all current peers hold as a whole, divided among them.
+    /// Builds no mesh. See [`Gas::divided`].
+    pub fn divide(&self) -> Result<Self, GasError> {
+        assert!(self.part.is_none(), "the gas is divided already");
+        let peers = peers();
+        let bounds = bounds(self.len(), peers.size());
+        let mine = bounds[peers.rank()] as u32..bounds[peers.rank() + 1] as u32;
+        let faces = self.mesh.faces.par_iter().with_min_len(1024);
+        let near = faces.filter(|face| mine.contains(&face.left) || mine.contains(&face.right));
+        let mut faces: Vec<Face> = near.copied().collect();
+        let part = Part::new(&*peers, &bounds, touched(&faces, |cell| cell));
+        let part = part.map_err(|_| MeshError::Lost)?;
+        renamed(&mut faces, |cell| place(&part, cell));
+        let here = (0..part.len()).into_par_iter().map(|cell| part.name(cell));
+        let shapes = here.clone().map(|cell| self.mesh.shapes[cell]).collect();
+        Ok(Self {
+            sites: here.clone().map(|cell| self.sites[cell]).collect(),
+            cells: here.map(|cell| self.cells[cell]).collect(),
+            mesh: Mesh::from_faces(shapes, faces),
+            part: Some(Arc::new(part)),
+            ..*self
+        })
+    }
+
+    /// The whole of a divided gas, for every process. Builds no mesh.
+    pub fn unite(&self) -> Result<Self, GasError> {
+        let part = self.part.as_ref().expect("the gas is not divided");
+        let (peers, own) = (peers(), part.own());
+        let rows = own.clone().into_par_iter().map(|cell| {
+            let (site, cell) = (self.sites[cell], to_row(&self.cells[cell]));
+            let mut row = [0.0; 3 + FIELDS];
+            row[..3].copy_from_slice(&site);
+            row[3..].copy_from_slice(&cell);
+            row
+        });
+        let rows: Vec<_> = rows.collect();
+        let all = share(&*peers, rows.into_flattened()).map_err(|_| MeshError::Lost)?;
+        let rows = all
+            .iter()
+            .flat_map(|words| words.as_chunks::<{ 3 + FIELDS }>().0);
+        let (sites, cells): (Vec<Vec3>, Vec<Conserved>) = rows
+            .map(|row| (part_of(row, 0), from_row(part_of(row, 3))))
+            .unzip();
+        // The faces that others took from their cells come first.
+        let faces = &self.mesh.faces;
+        let before = faces.partition_point(|face| (face.left as usize) < own.start);
+        let mut faces = faces[before..].to_vec();
+        renamed(&mut faces, |cell| part.name(cell as usize) as u32);
+        let own = (&self.mesh.shapes[own], &faces[..]);
+        let mesh = Mesh::united(&*peers, part.bounds(), own, &sites, self.domain);
+        Ok(Self {
+            sites,
+            cells,
+            mesh: mesh.ok_or(MeshError::Lost)?,
+            part: None,
+            ..*self
+        })
+    }
+
+    /// Calls `work` for every cell here with its place and its index among all.
+    pub(crate) fn each(&mut self, work: impl Fn(usize, usize, &mut Conserved) + Sync + Send) {
+        let part = self.part.as_deref();
+        let cells = self.cells.par_iter_mut().enumerate();
+        cells.for_each(|(place, cell)| {
+            work(place, part.map_or(place, |part| part.name(place)), cell);
+        });
+    }
+
     /// Which cells are here, if the gas is divided.
     pub fn part(&self) -> Option<&Part> {
         self.part.as_deref()

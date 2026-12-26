@@ -60,6 +60,8 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
     let stars = Stars::new(*b"openmhd-rs galaxy 24 December 26", cell_mass)?;
     let mut system = System::from_bytes(&std::fs::read(state)?, Some(stars))?;
     println!("cells {} bodies {}", system.gas.len(), system.bodies.len());
+    // As a run does at fixed steps.
+    system.sort()?;
     let clock = Instant::now();
     for _ in 0..steps {
         system.step(f64::INFINITY)?;
