@@ -45,3 +45,17 @@ the old order.
    those of the old program within 1e-9 of their value.
 
 There is no limit on the speed. The times are reported as they are.
+
+## Second part, 26 December 2026
+
+The first runs showed two costs that grow with the number of processes: every process collected the
+whole mesh after each step, and it computed the whole Fourier grid of the gravity. The next version
+does neither. It repeats the layouts above and adds, before any of its runs:
+
+| nodes | processes on each node | threads |
+| --- | --- | --- |
+| 1 | 16 | 1 |
+| 4 | 64 | 1 |
+
+The limits stay. The sum of the heat lost is now rounded in another way, so the last file has
+another digest than in the first part.
