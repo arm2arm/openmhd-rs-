@@ -7,6 +7,7 @@ use super::{
     *,
 };
 use mhd_parallel::peers::noted;
+use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 
 const RUN: usize = 1 << 20;
 
@@ -152,14 +153,16 @@ impl ParticleMesh {
                 let mut patches = Patches {
                     out: vec![Vec::new(); cut.planes.len()],
                 };
-                let mut entries = Vec::new();
+                let (mut entries, mut patch) = (Vec::new(), Vec::new());
                 for g in 16 * job..(16 * job + 16).min(groups) {
                     entries.clear();
                     for p in &local[starts[g]..starts[g + 1]] {
                         entries.extend(stencil(p.position()).map(|(j, w)| (j, p.mass() * w)));
                     }
-                    // A stable sort keeps the particle order within a node.
-                    entries.sort_by_key(|&(j, _)| j);
+                    if !collect(n, &mut entries, &mut patch) {
+                        // A stable sort keeps the particle order within a node.
+                        entries.sort_by_key(|&(j, _)| j);
+                    }
                     patches.add(cut, n, &entries);
                 }
                 patches.out
@@ -234,24 +237,25 @@ impl ParticleMesh {
             .div_ceil(4 * mhd_parallel::MAX_CLI_THREADS)
             .max(4096);
         let marks = l.with_local_team(|| {
-            let parts = mhd_parallel::map_indexed(
+            // The nodes of all particles overlap, so each thread sets bits at once.
+            let words: Vec<_> = (0..(n * n * n).div_ceil(64))
+                .map(|_| AtomicU64::new(0))
+                .collect();
+            mhd_parallel::map_indexed(
                 local.len().div_ceil(chunk),
                 std::num::NonZeroUsize::MIN,
                 |c| {
-                    let mut nodes: Vec<usize> = local
-                        [c * chunk..((c + 1) * chunk).min(local.len())]
-                        .iter()
-                        .flat_map(|p| stencil(p.position()).map(|(j, _)| j))
-                        .collect();
-                    nodes.sort_unstable();
-                    nodes.dedup();
-                    nodes
+                    for p in &local[c * chunk..((c + 1) * chunk).min(local.len())] {
+                        for (j, _) in stencil(p.position()) {
+                            let (word, bit) = (&words[j / 64], 1 << (j % 64));
+                            if word.load(Relaxed) & bit == 0 {
+                                word.fetch_or(bit, Relaxed);
+                            }
+                        }
+                    }
                 },
             );
-            let mut words = vec![0u64; (n * n * n).div_ceil(64)];
-            for j in parts.into_iter().flatten() {
-                words[j / 64] |= 1 << (j % 64);
-            }
+            let words: Vec<_> = words.into_iter().map(AtomicU64::into_inner).collect();
             let mut count = 0usize;
             let before = words
                 .iter()
@@ -360,6 +364,41 @@ impl ParticleMesh {
     }
 }
 
+/// Adds entries of the same node in a small box around all of them, and puts the sums
+/// in the order of the nodes. Leaves entries alone that need a large box.
+fn collect(n: usize, entries: &mut Vec<Entry>, patch: &mut Vec<f64>) -> bool {
+    let split = |j: usize| [j / (n * n), j / n % n, j % n];
+    let (mut low, mut high) = ([usize::MAX; 3], [0; 3]);
+    for &(j, _) in entries.iter() {
+        for ((low, high), x) in low.iter_mut().zip(&mut high).zip(split(j)) {
+            *low = x.min(*low);
+            *high = x.max(*high);
+        }
+    }
+    if entries.is_empty() {
+        return true;
+    }
+    let size: [usize; 3] = std::array::from_fn(|k| high[k] - low[k] + 1);
+    let whole = size.iter().product::<usize>();
+    if whole > 4 * entries.len() {
+        return false;
+    }
+    patch.clear();
+    patch.resize(whole, 0.);
+    for &(j, m) in entries.iter() {
+        let [z, y, x] = split(j);
+        patch[((z - low[0]) * size[1] + y - low[1]) * size[2] + x - low[2]] += m;
+    }
+    entries.clear();
+    for (row, line) in patch.chunks_exact(size[2]).enumerate() {
+        let (z, y) = (low[0] + row / size[1], low[1] + row % size[1]);
+        let first = (z * n + y) * n + low[2];
+        let nodes = line.iter().enumerate().filter(|(_, m)| **m != 0.);
+        entries.extend(nodes.map(|(x, &m)| (first + x, m)));
+    }
+    true
+}
+
 impl Patches {
     /// Merge equal nodes and write runs within one mesh row.
     fn add(&mut self, cut: &Cut, n: usize, entries: &[Entry]) {
@@ -402,6 +441,30 @@ impl Patches {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn collected_entries_equal_sorted_ones() {
+        let n = 16;
+        let entries: Vec<Entry> = (0..200)
+            .map(|i| {
+                let [z, y, x] = [3 + i % 4, 7 + i * i % 3, 9 + i * 7 % 6];
+                ((z * n + y) * n + x, 0.1 + (i as f64).sin().abs())
+            })
+            .collect();
+        let mut found = entries.clone();
+        assert!(collect(n, &mut found, &mut Vec::new()));
+        let mut sorted = entries;
+        sorted.sort_by_key(|&(j, _)| j);
+        let mut sums: Vec<Entry> = Vec::new();
+        for (j, m) in sorted {
+            match sums.last_mut() {
+                Some((last, sum)) if *last == j => *sum += m,
+                _ => sums.push((j, m)),
+            }
+        }
+        assert_eq!(found, sums);
+        assert!(!collect(n, &mut vec![(0, 1.), (4095, 1.)], &mut Vec::new()));
+    }
 
     #[test]
     fn needed_nodes_have_consecutive_slots_and_exact_runs() {
