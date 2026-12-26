@@ -325,17 +325,39 @@ $0.21844$ and a curl term of $0.01989$. On the translating vortex the normalized
 three divergence operators was $0.02580$ for the cell least-squares and face-mean operators and
 $0.02704$ for the limited-face operator.
 
-\paragraph{Open gate: full-period accuracy of 3D oblique waves.}
-This is the main open test of the method. A standing and a travelling Alfv\'en wave cross one
-full period on regular and on displaced cells that are fixed, move rigidly or deform. These
-twelve families run with one executable. The limits are a magnetic error of at most $2\%$ of the
-wave at $64^3$ and an order of at least $1.8$.
+\paragraph{Full-period accuracy of 3D oblique waves.}
+We followed standing and travelling Alfv\'en waves on regular and displaced cells
+that were fixed, moved rigidly or deformed along prescribed paths. One executable
+completed the 48 periods of campaign C4, with $8^3$, $16^3$, $32^3$ and $64^3$
+cells per family (Figure~\ref{fig:wave-matrix}). We measured the volume-weighted
+$L_1$ error of the cell-averaged magnetic field relative to the wave amplitude of
+$0.1$. At $64^3$ the twelve errors are $0.170$--$1.958\%$ (limit $2\%$).
+The fitted orders on the finest three grids are $2.52$--$2.93$ (minimum $1.8$).
+The travelling wave on displaced cells in rigid motion has the smallest margin.
+On deforming cells the standing wave ends at $0.206\%$ on regular sites and
+$0.262\%$ on displaced ones. The travelling wave ends at $1.098\%$ and $1.356\%$.
 
-Figure~\ref{fig:wave-matrix} shows the results of 25 December 2026. All twelve families converge from $16^3$ to $32^3$ with orders of
-$2.16$--$2.88$. The eight families on fixed and rigidly moving cells also meet the limits at $64^3$, with errors of $0.17$--$1.96\%$ and fitted
-orders of $2.52$--$2.93$. The margin is small in one case: the travelling wave on displaced, rigidly moving cells ends at
-$1.958\%$ against the limit of $2\%$. The four families on deforming cells have no result at $64^3$ yet. A final campaign with one
-program repeats all twelve families, and the gate stays open until every one of them passes.
+The eight fixed and rigid families had to pass twice, in C3 and C4. Before either
+campaign finished a deforming $64^3$ wave, the owner designated C4 alone for the
+four deforming families. We retained the four stopped C3 histories. All 44 common
+periods have the same magnetic error to the printed precision.
+
+For each divergence operator $D$ we subtracted the response to the exact cell
+averages $\overline{\bB}$ on the same cells before taking the volume-weighted
+rms of $E=D(\bB)-D(\overline{\bB})$. We used cell least squares, arithmetic face
+averages and limited face reconstruction. All three paired errors decrease on
+both refinements in all twelve families. The lowest order of the rms of $hE$,
+with $h=V^{1/3}$, is $2.44$. At $64^3$ the largest rms of $E$ times
+$1/(2\pi\sqrt{14})$ divided by $0.1$ is $0.2784\%$ (limit $2\%$).
+The peak raw $h|D(\bB)|/|\bB|$ is $0.00665$ (limit $0.01$).
+The older requirement that the raw rms fall on both refinements for all
+operators still fails in eight families. This distinction matters because
+the operators can report nonzero divergence even for the exact averages.
+
+Density and pressure remained positive in all $2\,880$ intervals.
+The largest normalized drift of the gas integrals within a run segment is
+$5.27\times10^{-12}$ (limit $10^{-10}$). We also summed the segment maxima
+across restarts for each period. The largest sum is the same to three figures.
 
 The wave is badly damped on coarse meshes: at $8^3$ the errors are $39$--$71\%$. An
 earlier campaign at $8^3$ that located every contact between cells found the same,
@@ -347,7 +369,7 @@ $1.8\times10^{-5}$, against a limit of $10^{-4}$.
   \includegraphics[width=\linewidth]{figures/v6_wave_matrix.pdf}
   \caption{Magnetic error of the oblique Alfv\'en waves after one period, for all twelve families.
   Regular meshes start from a lattice, displaced ones from randomly shifted sites. The black line is the
-  limit at $64^3$. The four families on deforming cells have no result at $64^3$ yet.}
+  $2\%$ limit at $64^3$. The orders use the three finest meshes.}
   \label{fig:wave-matrix}
 \end{figure}
 
@@ -357,7 +379,7 @@ period. At $32^3$ about 220\,000 faces appeared and 231\,000 vanished. The field
 $0.95\%$ with order $2.71$. All limits on accuracy, conservation, steps and contacts were met, but
 \textbf{one limit failed}: one of three divergence estimates reaches
 $h|\nabla\cdot\bB|/|\bB|=1.6\times10^{-2}$ in a single cell, against a limit of $10^{-2}$. The
-exact solution sampled on the same cells gives $1.7\times10^{-2}$, so no solver could meet this limit here.
+exact solution sampled on the same cells gives $1.7\times10^{-2}$, so the sampled exact field also fails this check.
 The project owner closed the roadmap item with the failure on record, and the limit was not changed.
 Following the gas brought no gain on this smooth wave: fixed cells gave $0.84\%$ and $0.24\%$.
 
@@ -472,8 +494,8 @@ qualification (L2) is attached to a named configuration and a named problem.
     M2c helix & L2 & Orders $2.57$ (translating) and $3.04$ (stationary); $L_1$ error
     $7.66\%\to0.216\%$ from $8^3$ to $32^3$. Smooth separable deformation only. \\
     F01 low-dissipation transport & L2$^\dagger$ & 24 families, 72 endpoints; orders $2.48$--$2.97$ on irregular meshes; $32^3$ field $L_1$ $0.286$--$0.563\%$. Kinematic, periodic. \\
-    M2 oblique waves (3D) & open & Eight fixed and rigid families meet the limits: $0.17$--$1.96\%$ at $64^3$.
-    Four deforming families converge up to $32^3$; $64^3$ running. No verdict without all twelve. \\
+    M2 oblique waves (3D) & L2 & All twelve prescribed families meet field and paired divergence limits.
+    At $64^3$ the field errors are $0.17$--$1.96\%$. Raw divergence fails to decrease in eight families. \\
     M2 strong wave, cells follow gas & L1 & $0.95\%$ at $32^3$, order $2.71$. Failed one of its limits, on
     divergence in single cells. \\
     M2 gauge independence & L1 & Fields agree to $0.05\%$, but the order limit failed in all four cases. \\
@@ -502,9 +524,9 @@ qualification (L2) is attached to a named configuration and a named problem.
     magnetic field. \\
     Merger of two such galaxies & L1 & $2.5$~Gyr at two resolutions, no registered limit. Orbit and mass of new stars agree; the peak of the
     starburst has not converged. \\
-    Bar and black hole & L1 & Three pairs of galaxies, 3~Gyr, one coarse resolution. Bar stronger and slower by a rule fixed beforehand. No magnetic field. \\
-    Disc of gas and dust & L2/open & Balance of stress and cooling within $3\%$ over ten cooling times; failed in the first,
-    shorter window. Finer run not finished. \\
+    Bar and black hole & L1 & Three pairs and one finer pair, 3~Gyr. The bar is stronger and slower with the black hole. No magnetic field. \\
+    Disc of gas and dust & L2/open & Stress within $3\%$ of balance over ten cooling times. The shorter window failed.
+    Dust heights depend on box width. The wide run also failed energy closure. \\
     \bottomrule
   \end{tabular}
   \\[2pt]

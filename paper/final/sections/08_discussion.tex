@@ -2,14 +2,16 @@
 \label{sec:discussion}
 
 The code has a verified core and a well-defined set of open problems. The core covers the 2.5D reference, the 3D
-geometry and operators, smooth fields on deforming meshes, waves on fixed and rigidly moving 3D cells, self-gravity with refinement
-and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). Seven limitations constrain what can be claimed today.
+geometry and operators, smooth fields on deforming meshes, waves with three prescribed 3D mesh motions, self-gravity with refinement
+and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). Eight limitations constrain what can be claimed today.
 
 \begin{enumerate}
-  \item \textbf{General 3D moving-mesh MHD is not validated.} The four wave families on deforming cells have no result at $64^3$. Gauge
-    independence failed its limit on the order. Magnetic collapse is tested only for a slab at moderate density.
-  \item \textbf{The magnetic solver does not scale far.} Every rank still stores the whole mesh and state, and the gain ends at about four nodes. The solver without a
-    magnetic field was divided among the ranks and gains up to 256 processes (\S\ref{sec:ranks}); the magnetic one was not.
+  \item \textbf{The wave tests prescribe the mesh motion.} A stronger wave on cells following the gas
+    exceeded the local divergence limit. The gauge comparison missed its order target.
+    Magnetic collapse is tested only for a slab at moderate density.
+  \item \textbf{The magnetic solver still replicates data.} Each rank keeps every cell's state and measures.
+    Doubling the nodes from four to eight speeds up the magnetic interval by only $1.29\times$ with reuse.
+    The separate gas solver scales up to 256 processes in our tests (\S\ref{sec:ranks}).
   \item \textbf{The boxes with gas are small.} They have at most $128^3$ cells, which do not split or merge, and no cooling. The gas
     temperatures have not converged. The dark matter box has no convergence study.
   \item \textbf{Structure growth lacks an accepted comparison with a reference code.} The last one passed only 6 of 12 bands of the power
@@ -17,14 +19,16 @@ and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). 
   \item \textbf{The planar encounters are simplified.} Their gas is isothermal, the pressure softening exceeds the size of about $45\%$ of the
     cells near coalescence, and an isolated disc contracts on its own.
   \item \textbf{The star-forming galaxies have no magnetic field, winds or metal cooling.} Two resolutions do not show convergence, and the peak of
-    the starburst still rises with resolution. The effect of a black hole on the bar is known for one coarse resolution only.
+    the starburst still rises with resolution. Only one pair tests the bar at higher resolution.
+  \item \textbf{The dust height depends on the box width.} A common mixing coefficient describes
+    the three resolved grain sizes, but the wider box fails both height checks and energy closure.
   \item \textbf{The share of the AI agents cannot be measured.} The record is observational, the transcripts are incomplete, and the
     controlled comparison has not been carried out.
 \end{enumerate}
 
 \paragraph{Next steps.}
-They follow from these limitations: finish the $64^3$ waves; make stronger magnetic collapse stable; divide the
-mesh among the ranks; repeat the comparison of cosmological gravity; add
-refinement and cooling to the box with gas; resolve the starburst of the merger; and then bring the magnetic field into the galaxies,
-which needs a much faster magnetic solver. Until then the galaxy and cosmological runs shown here
-are demonstrations and not predictions.
+The next magnetic tests should address the gauge error, local divergence during nonlinear
+motion and stability under stronger collapse. Larger problems need distributed storage of
+the magnetic state and mesh. The cosmological calculations need a new gravity comparison,
+refinement and cooling. The merger needs a resolved starburst before we can interpret the
+effect of adding a magnetic field. The galaxy and cosmological runs here are demonstrations.

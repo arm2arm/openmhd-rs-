@@ -8,14 +8,15 @@ conclusions.
   \item \textbf{The method can be implemented independently and verified step by step.} Starting from the published equations, the
         code passes a 2.5D reference (214 cases, 58 checks), 252 comparisons of the 3D geometry and a smooth
         convergence test on a deforming mesh (order $2.57$, error $0.216\%$ at $32^3$).
-  \item \textbf{General waves on deforming 3D cells remain the main open test.} Waves on fixed and rigidly moving cells meet the limits at $64^3$
-        with errors of $0.17$--$1.96\%$. On deforming cells they converge up to $32^3$, and the decisive runs are in progress.
+  \item \textbf{Oblique waves converge for all three prescribed mesh motions.} After one period the twelve
+        magnetic errors are $0.17$--$1.96\%$ at $64^3$. A stronger wave on cells following the gas
+        misses a local divergence limit, and the gauge test misses the required order.
   \item \textbf{Gravity, refinement and individual clocks work together on known solutions.} All wave errors at $32^3$ are at most
         $1.51\%$. A magnetized slab collapses to $3.3$ times the mean density with errors of at most $1.77\%$, but stronger collapse
         still fails.
   \item \textbf{Parallel results are reproducible, and the shared mesh limits the speed.} Dark matter, whose particles are divided among the
         ranks, runs $5.4$ times faster on eight nodes. A box of dark matter and unmagnetized gas, divided in the same way, runs $64$ times faster on 96 processes than
-        on one, and $148$ times on 256; a galaxy merger and a disc of gas and dust gain $27$ and $34$ times on 96. Magnetized gas gains at most $2.4$ times on eight nodes, because every rank stores the whole mesh.
+        on one, and $148$ times on 256; a galaxy merger and a disc of gas and dust gain $27$ and $34$ times on 96. The magnetic wave with projection reuse gains $3.02$ times on eight nodes. Each rank still holds the full magnetic state.
   \item \textbf{The applications run, within limits that must be quoted with them.} Dark matter and gas form structure down to $z=0$, but their
         agreement with a reference code is not shown. A disc galaxy keeps its disc for 1~Gyr, two such galaxies merge, a black hole changes the
         bar of a galaxy, and a cooling disc holds the predicted balance over ten cooling times. None of these runs has a magnetic field.

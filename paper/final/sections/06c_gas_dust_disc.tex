@@ -34,7 +34,8 @@ The heat $U$ per volume falls as $\partial_tU=-\Omega U/\beta$ \citep{gammie2001
 \begin{equation}
   T=\int\Bigl(\rho\,u_xu_y+\frac{g_xg_y}{4\pi G}\Bigr)\dd z,\qquad \bu=\bv+q\Omega x\,\hat{\mathbf y},
 \end{equation}
-is the sum of the Reynolds stress and the stress of gravity. In a steady state it pays for
+is the stress for gas alone. With dust we add $\rho_d u_{d,x}u_{d,y}$ to the integrand, with
+$\bu_d=\bv_d+q\Omega x\,\hat{\mathbf y}$. Both fluids source the gravity. In a steady state the work pays for
 the cooling, so that
 \begin{equation}
   \frac{T}{\int P\,\dd z}=\frac{1}{q(\gamma-1)\beta}.
@@ -67,8 +68,8 @@ The dust is a fluid without pressure with density $\rho_d$ and velocity $\bv_d$:
 \end{align}
 Small grains stop within $t_s\propto1/(\rho c)$ \citep{epstein1924}. The diffusion
 $D_d$ can stand for turbulence below the mesh. It is zero in the runs with resolved waves.
-Without the gravity of the disc and for constant $t_s$, diffusion and settling balance at the
-dust height $H_d=H\,(1+t_s\Omega^2/D_d)^{-1/2}$ \citep{dubrulle1995}, where $H$ is the height
+For Gaussian gas without disc gravity, constant $t_s$ and $D_d>0$, terminal settling balances diffusion at the
+dust height $H_d=H\,(1+t_s\Omega^2 H^2/D_d)^{-1/2}$ \citep{dubrulle1995}, where $H$ is the height
 of the gas.
 
 The dust moves through the faces of the gas cells. The flux takes from each side what moves
@@ -114,7 +115,7 @@ fluid has one velocity at each place. We use it only for $t_s\lesssim1/\Omega$.
 The first surface density $\Sigma$, speed of sound $c$ and $\Omega$ are 1. The layer starts at rest in its own gravity
 and that of the star, with $Q=1$ and smooth random motions of $0.14\,c$. The box is $20\times20\times6$ with closed walls at
 $z=\pm3$. Runs A and B cool with $\beta=10$ and have 5 and 8 cells per unit length. Run C cools
-with $\beta=20$. Run D is run A with 1\% of its mass in dust that stops in $0.1/\Omega$. The checks and their limits were written down
+with $\beta=20$. Run D adds dust with 1\% of the gas mass and nominal stopping time $0.1/\Omega$ to run A. The checks and their limits were written down
 before the runs: the energy must close to 5\% of the heat lost, and equation~(\ref{eq:balance}) must hold to 10\%
 in the mean from $t=50/\Omega$ to $100/\Omega$.
 
@@ -165,9 +166,74 @@ In run A the part of the stress from the flow starts to swing after $t=100/\Omeg
 after $175/\Omega$. The swings grow slowly and do not start at the restart of the run. We do not know their cause. The two halves of the window
 give a stress of 0.105 and 0.101 of the pressure, so the result does not depend on them. Run C has no such swings.
 \textbf{Run B, with the finer mesh, is still running}, so the effect of the resolution on these numbers is open.
-Run D had no limits.
+The first run of D had no balance limit.
 
-In run D (Fig.~\ref{fig:discmaps}) the dust layer has a height of 0.25, against 0.57 for the gas. While the disc is calm, the dust sinks to 0.05 of the
+In the first window of D (Fig.~\ref{fig:discmaps}) the dust layer has a height of 0.25, against 0.57 for the gas. While the disc is calm, the dust sinks to 0.05 of the
 unit length. The spirals lift it again. In single cells the dust reaches up to 0.38 of the gas density, from 0.01 in the mean.
-Neither stays: we see no lasting clumps of dust. With 5 cells per unit length the mesh has about three cells in the height of the gas and
+We see no lasting dust clumps in this window. With 5 cells per unit length the mesh has about three cells in the height of the gas and
 one in that of the dust, so the thickness of the dust layer is not resolved well.
+
+\subsection{Grain size and the thickness of the disc}
+\label{sec:dustlayers}
+
+Grains with a longer stopping time settle into a thinner layer relative to the gas
+(Fig.~\ref{fig:dustlayers}). We continued D to $t\Omega=200$ and varied the nominal
+Stokes number $\mathrm{St}=\Omega t_s$ from 0.01 to 1 in otherwise identical boxes.
+We measured heights as rms distances from the midplane of the mean mass profile over
+51 snapshots, spaced by $2/\Omega$ from $t\Omega=100$ to 200. This time we spread
+each cell's mass uniformly over its equivalent cube of side $V^{1/3}$. The layer must
+span at least 1.5 such cell widths, weighted by dust mass, to enter the fit.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v19_dust_layers.png}
+  \caption{Dust settling in the four narrow boxes. Left, density averaged along the orbit
+  at $t\Omega=200$. Right, the ratio of dust to gas height over the last ten cooling times.
+  Each orange mark uses the measured gas profile of that run and one common mixing coefficient.
+  The thinnest layer (G) spans only 0.79 cells.}
+  \label{fig:dustlayers}
+\end{figure}
+
+We used equation~(12) of \citet{restrepo2025a} for grains in the Epstein regime,
+\begin{equation}
+  \rho_d(z)=A\,\rho(z)\exp\!\left[-\xi^2\frac{\rho(0)}{\rho(z)}\right],
+  \qquad \xi^2=\mathrm{St}_{0}\frac{1+\alpha_z}{\alpha_z}.
+\end{equation}
+Here $A$ fixes the dust mass and $\mathrm{St}_{0}$ uses the measured midplane gas
+density and mean isothermal sound speed. We found $\xi^2$ separately for each height
+ratio and took the geometric mean of $\xi^2/\mathrm{St}_0$ over the three resolved
+layers. This gives $12.49$, or $\alpha_z=0.0870$. It is a fit to these runs.
+We have no independent measurement of the vertical diffusion coefficient.
+
+\begin{table}[tp]
+  \centering
+  \small
+  \caption{Dust layers at $t\Omega=100$--200. Heights are in the initial sound speed
+  divided by $\Omega$. The fit uses E, F and D. The value for G is an upper limit
+  under our resolution rule.}
+  \label{tab:dustlayers}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    Run & Nominal St & $\mathrm{St}_0$ & $H$ & $H_d$ & $H_d$ in cells & $H_d/H$ & Fit \\
+    \midrule
+    E & 0.01 & 0.00845 & 0.545 & 0.374 & 2.06 & 0.686 & 0.718 \\
+    F & 0.03 & 0.02340 & 0.830 & 0.481 & 2.77 & 0.579 & 0.558 \\
+    D & 0.10 & 0.08566 & 0.531 & 0.252 & 1.51 & 0.474 & 0.450 \\
+    G & 1.00 & 0.85305 & 0.517 & 0.124 & 0.79 & 0.240 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The resolved ratios agree with the fit to $5.1\%$ (limit $15\%$, Table~\ref{tab:dustlayers}).
+D barely meets the resolution criterion. The model assumes dilute dust, yet the dust
+density reached $0.89$ times the gas density in a cell of F. In G the fluid approximation
+itself is marginal.
+
+\textbf{The width and energy checks failed.} We doubled both horizontal lengths to 40
+in W and compared it with D over the same 26 snapshots at $t\Omega=50$--100.
+The gas height rose from 0.575 to 0.674 ($17.2\%$) and the dust height from 0.252 to
+0.334 ($32.6\%$), both above the $15\%$ limit. Stress divided by pressure changed
+by $2.7\%$ (limit $20\%$). Gas and dust masses stayed constant to printed precision.
+From $t\Omega=20$ the energy residual was $5.60\%$ of the heat lost in W
+(limit $5\%$), compared with $3.27$--$4.43\%$ in the narrow runs. The fit alone
+therefore cannot establish a thickness independent of the box size.

@@ -1,3 +1,19 @@
+# Changes in version 19, 26 December 2026
+
+- §3 and the wave figure now include all 48 C4 periods, the stopping rule for C3,
+  field convergence and the three divergence operators. The paired checks pass.
+  The original raw RMS rule fails in eight families. The separate strong wave and
+  gauge failures remain. See [the full archive](../../benchmarks/m2/deforming-ladder/c4/README.md).
+- §4.1 adds [18 short magnetic timings](../../benchmarks/m2/shared-solve/README.md)
+  and distinguishes reuse of earlier projections from the full-period solver.
+  On displaced, deforming 64³ cells, reuse gives 3.02× speedup on eight nodes.
+- §8 gives the [dust profiles](../../benchmarks/discs/dust-layers/README.md),
+  the fit to three resolved layers and the failed width and energy checks. The gas
+  and dust runs have no magnetic field. The higher-resolution gas control remains open.
+- Updated the abstract, findings, verification table, limitations, conclusions and
+  provenance. The statements on exact-field divergence, the finer barred galaxy
+  pair and the coverage of the public archive are more precise.
+
 # CHANGES — version 18, 26 December 2026
 
 **New**

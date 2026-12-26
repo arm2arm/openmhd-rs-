@@ -1,3 +1,17 @@
+# Review of version 19, 26 December 2026
+
+The 128³ gas box and the finer pair of barred galaxies are in version 18.
+Version 19 adds the full oblique wave matrix, magnetic timings and the dust-layer study.
+The high-resolution gas-only disc (B) is still running. Its resolution comparison
+remains open. The development statistics describe the dated 16 December catalogue.
+
+Before submission the authors must confirm the author list and contributions and
+supply the BMFTR grant number and ErUM-Data-Hub reference. The manuscript uses
+a plain article layout. The checks in [README.md](README.md) cover the build,
+cross-references and selected quoted numbers. They do not constitute scientific peer review.
+
+## Earlier reviews
+
 # REVIEW — version 17, 25 December 2026
 
 Open points before submission:
