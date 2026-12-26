@@ -6,6 +6,7 @@ use std::error::Error;
 pub struct Options<'a> {
     pub positional: &'a [String],
     pub wind: Option<Wind>,
+    /// Whether the explicit --sfr flag was supplied.
     pub sfr: bool,
 }
 
@@ -37,7 +38,7 @@ pub fn parse(args: &[String]) -> Result<Options<'_>, Box<dyn Error>> {
     Ok(Options {
         positional,
         wind,
-        sfr: sfr || wind.is_some(),
+        sfr,
     })
 }
 
@@ -51,7 +52,7 @@ mod tests {
         let options = parse(&args).unwrap();
         assert_eq!(options.positional, &args[..2]);
         assert_eq!(options.wind, Some(Wind::new(0.1, 2.0).unwrap()));
-        assert!(options.sfr);
+        assert!(!options.sfr);
         let old = parse(&args[..2]).unwrap();
         assert!(old.wind.is_none() && !old.sfr);
         assert!(parse(&args[..4]).is_err());

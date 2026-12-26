@@ -7,6 +7,7 @@ use galaxy_ism::{
     photo::PhotoRates,
     source::{Cell, Interstellar},
     stars::RandomStars,
+    wind::Wind,
 };
 use galaxy_sim::{
     cosmic::{Accuracy, CosmicError, Dark, GAMMA, StarConfig, Universe},
@@ -29,6 +30,7 @@ const CONFIG: StarConfig = StarConfig {
     // Smaller than L: even the first short step must draw real particles.
     target_mass: 1e-18,
     seed: [17; 32],
+    wind: None,
 };
 
 fn dense() -> Universe {
@@ -403,5 +405,125 @@ fn dense_driver_records_births_and_resumes_only_in_the_same_mode() {
     }
     let births = std::fs::read_to_string(temp.join("births.tsv")).unwrap();
     assert_eq!(births.lines().count(), 1 + 2 * COUNT);
+    std::fs::remove_dir_all(temp).unwrap();
+}
+
+#[test]
+fn cosmological_wind_debits_the_smooth_source_and_preserves_peculiar_momentum() {
+    let profile = |eta| StarConfig {
+        wind: Some(Wind::new(0.25, eta).unwrap()),
+        ..CONFIG
+    };
+    // Both runs reserve the same energy. Only the artificially high loading
+    // can fund whole-cell kicks in this tiny fraction of a formation time.
+    let mut stored = dense();
+    stored.enable_stars(profile(2.)).unwrap();
+    let mut run = dense();
+    let config = profile(1e8);
+    run.enable_stars(config).unwrap();
+    stored.step(END).unwrap();
+    run.step(END).unwrap();
+    let sources = run.sources().unwrap();
+    let w = sources.wind_budget().unwrap();
+    let unspent = stored.sources().unwrap().wind_budget().unwrap();
+    assert_eq!(unspent.launched.events, 0);
+    assert!(w.launched.events > 0 && w.pending_j > 0.0);
+    assert_eq!(w.credited_j, unspent.credited_j);
+    assert_eq!(run.stars(), stored.stars());
+    assert_eq!(run.pull(), stored.pull());
+    let joules = config.mass_kg() * 1e6;
+    let total = sources.total;
+    let full =
+        Parameters::default().supernova_energy_per_star() * total.expected * config.mass_kg();
+    close(total.supernovae * joules, 0.75 * full, 1e-12);
+    close(w.credited_j, 0.25 * full, 1e-12);
+    close(w.pending_j + w.launched.spent_j, w.credited_j, 1e-12);
+    close(
+        w.launched.spent_j,
+        w.launched.launched_kg * 0.25 * full / (1e8 * total.expected * config.mass_kg()),
+        1e-12,
+    );
+    close(
+        total.scaled_wind,
+        w.launched.spent_j * END.powi(2) / joules,
+        1e-12,
+    );
+    close(
+        run.energy().kinetic - stored.energy().kinetic,
+        total.scaled_wind,
+        1e-8,
+    );
+    for (a, b) in run.gas.cells.iter().zip(&stored.gas.cells) {
+        assert_eq!((a.mass, a.tracers), (b.mass, b.tracers));
+        close(a.thermal(), b.thermal(), 1e-12);
+    }
+    let (momentum, size) = stored.momentum();
+    for (a, b) in run.momentum().0.into_iter().zip(momentum) {
+        assert!((a - b).abs() <= 1e-12 * size);
+    }
+    let bytes = run.stellar_checkpoint().unwrap();
+    assert!(bytes.starts_with(&Universe::WIND_MAGIC));
+    let load = |c| Universe::from_stellar_checkpoint(&bytes, run.background, run.accuracy, c);
+    assert!(load(CONFIG).is_err());
+    assert!(load(profile(2.)).is_err());
+    let mut resumed = load(config).unwrap();
+    assert!(resumed.stellar_checkpoint().unwrap() == bytes);
+    for u in [&mut run, &mut resumed] {
+        u.step(END + 1e-7).unwrap();
+    }
+    assert!(run.stellar_checkpoint().unwrap() == resumed.stellar_checkpoint().unwrap());
+    let sources = run.sources().unwrap();
+    let new = sources.wind_budget().unwrap();
+    assert!(new.launched.events > w.launched.events);
+    close(new.pending_j + new.launched.spent_j, new.credited_j, 1e-12);
+    close(
+        sources.total.scaled_wind,
+        total.scaled_wind + (new.launched.spent_j - w.launched.spent_j) * run.a.powi(2) / joules,
+        1e-12,
+    );
+}
+
+#[test]
+fn wind_driver_reports_the_reservoir_and_rejects_an_ambiguous_restart() {
+    let temp = std::env::temp_dir().join(format!("cosmic-wind-{}", std::process::id()));
+    std::fs::create_dir(&temp).unwrap();
+    let mut args = [
+        "stars-zero-uv",
+        "--dense",
+        "4",
+        "0.0100001",
+        "1",
+        temp.to_str().unwrap(),
+        "0.678",
+        "1e-12",
+        "17",
+        "--wind-fraction",
+        "0.1",
+        "--wind-loading",
+        "2",
+    ]
+    .map(str::to_owned);
+    assert!(driver::run(&args[..11]).is_err());
+    driver::run(&args).unwrap();
+    let checkpoint = temp.join("restart.bin");
+    let first = std::fs::read(&checkpoint).unwrap();
+    args[3] = "0.0100002".into();
+    assert!(driver::run(&args[..9]).is_err());
+    args[10] = "0.2".into();
+    assert!(driver::run(&args).is_err());
+    assert!(std::fs::read(&checkpoint).unwrap() == first);
+    args[10] = "0.1".into();
+    driver::run(&args).unwrap();
+    let data = std::fs::read_to_string(temp.join("winds.tsv")).unwrap();
+    assert_eq!(data.lines().count(), 3);
+    let mut before = 0.0;
+    for line in data.lines().skip(1) {
+        let row: Vec<f64> = line.split('\t').map(|s| s.parse().unwrap()).collect();
+        assert_eq!(row.len(), 10);
+        assert!(row[4] > before);
+        close(row[5], row[4], 1e-12);
+        assert_eq!(row[6..], [0.0; 4]);
+        before = row[4];
+    }
     std::fs::remove_dir_all(temp).unwrap();
 }

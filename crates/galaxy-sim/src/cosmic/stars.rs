@@ -4,7 +4,7 @@
 use super::{CosmicError, Universe};
 use crate::{
     gas::{ENTROPY, Gas, entropy},
-    system::{LENGTH, MASS},
+    system::{LENGTH, MASS, wind},
     vector::{Vec3, dot, scale, shift},
 };
 use galaxy_ism::{
@@ -29,6 +29,8 @@ pub struct StarConfig {
     /// Wanted particle mass, in box units.
     pub target_mass: f64,
     pub seed: [u8; 32],
+    /// Optional kinetic fraction and mass loading, disabled for thermal-only G3.
+    pub wind: Option<wind::Wind>,
 }
 
 impl StarConfig {
@@ -90,6 +92,8 @@ pub struct SourceBudget {
     pub scaled_thermal: f64,
     /// Sum of a (W_after - W_before) from changing the gravity catalogue.
     pub scaled_binding: f64,
+    /// Sum of a² times the kinetic energy actually spent on paired kicks.
+    pub scaled_wind: f64,
 }
 
 impl SourceBudget {
@@ -117,6 +121,7 @@ impl SourceBudget {
         self.stellar_kinetic += step.stellar_kinetic;
         self.scaled_thermal += step.scaled_thermal;
         self.scaled_binding += step.scaled_binding;
+        self.scaled_wind += step.scaled_wind;
     }
 }
 
@@ -129,6 +134,7 @@ pub struct StellarSources {
     pub total: SourceBudget,
     /// Smooth locked mass in each cell in the last step, before random sampling.
     pub expected_by_cell: Vec<f64>,
+    wind: Option<wind::State>,
     closure: Closure,
     draws: RandomStars,
 }
@@ -143,6 +149,22 @@ fn single_process() -> Result<(), CosmicError> {
 }
 
 impl StellarSources {
+    fn original() -> Parameters {
+        Parameters {
+            threshold_gas: ThresholdGas::Ionized,
+            ..Parameters::default()
+        }
+    }
+
+    /// Physical joules and kilograms. Launched mass includes repeated kicks.
+    pub fn wind_budget(&self) -> Option<wind::Budget> {
+        self.wind.as_ref().map(wind::State::budget)
+    }
+
+    pub fn wind_credits_j(&self) -> Option<&[f64]> {
+        Some(&self.wind.as_ref()?.credits_j)
+    }
+
     fn new(config: StarConfig, a: f64, cells: usize) -> Result<Self, CosmicError> {
         single_process()?;
         if !(cells > 0 && a > 0.0 && a <= 1.0) {
@@ -159,9 +181,9 @@ impl StellarSources {
         }
         let draws = RandomStars::new(config.seed, config.target_mass * config.mass_kg())
             .map_err(|_| CosmicError::Setup("invalid target star mass"))?;
-        let parameters = Parameters {
-            threshold_gas: ThresholdGas::Ionized,
-            ..Parameters::default()
+        let parameters = match config.wind {
+            Some(w) => w.thermal(Self::original()).map_err(CosmicError::Wind)?,
+            None => Self::original(),
         };
         let calibration = Primordial::new(PhotoRates::ZERO, 0.0)
             .map_err(|_| CosmicError::Setup("invalid calibration background"))?;
@@ -176,6 +198,14 @@ impl StellarSources {
             last: SourceBudget::default(),
             total: SourceBudget::default(),
             expected_by_cell: vec![0.0; cells],
+            wind: config.wind.map(|model| wind::State {
+                model,
+                seed: config.seed,
+                target: config.target_mass,
+                credits_j: vec![0.0; cells],
+                credited_j: 0.0,
+                launched: wind::Launch::default(),
+            }),
             closure,
             draws,
         })
@@ -278,6 +308,7 @@ impl Universe {
             ..SourceBudget::default()
         };
         let first = self.gas.len() + self.dark.len();
+        let mut active = Vec::new();
         for i in 0..self.gas.len() {
             let fail = |error| CosmicError::Source { cell: i, error };
             let mut q = self.gas.cells[i];
@@ -308,6 +339,9 @@ impl Universe {
             let t = out.smooth.transfers;
             let expected = out.expected / mass;
             sources.expected_by_cell[i] = expected;
+            if sources.wind.is_some() && out.expected > 0.0 {
+                active.push((i, out.expected));
+            }
             budget.expected += expected;
             budget.formed += t.formed / mass;
             budget.returned += parameters.returned_fraction * t.formed / mass;
@@ -360,6 +394,26 @@ impl Universe {
         }
         budget.scaled_thermal =
             a * a * (budget.supernovae + budget.heated - budget.cooled - budget.stellar_thermal);
+        if let Some(reserve) = &mut sources.wind {
+            // Birth takes the pre-kick velocity. The remaining gas alone
+            // receives the impulses. In this fixed catalogue IDs are indices.
+            let names: Vec<_> = (0..self.gas.len() as u64).collect();
+            let units = wind::Units {
+                mass_kg: mass,
+                velocity_m_s: 1000.0 / a,
+                length_m: a * length,
+            };
+            let launched = reserve
+                .apply_at(
+                    &mut self.gas,
+                    &names,
+                    &active,
+                    StellarSources::original(),
+                    units,
+                )
+                .map_err(CosmicError::Wind)?;
+            budget.scaled_wind = a * a * launched.spent_j / energy;
+        }
         if budget.drawn > 0.0 {
             // The closing kick has already happened. Birth changes the discrete
             // pair energy even at coincident positions. Refresh both g and W.
