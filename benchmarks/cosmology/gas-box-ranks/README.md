@@ -9,6 +9,8 @@ along a Hilbert curve. `rows.tsv` holds every run, and `table.py` prints the tab
 Revision `e7befc3b`, one thread for each process, on nodes with two Intel Xeon
 Platinum 8352Y (64 cores):
 
+<!-- replay: python3 table.py scaling -->
+
 | processes | nodes | seconds per step | speedup | efficiency | from a full node | gas (s) | GB per process |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 1 | 365.90 | 1.0 | 100% | 146% | 159.18 | 8.18 |
@@ -54,6 +56,8 @@ file as all others.
 
 Seconds per step with 48 and 96 processes. The first two columns are nodes with two Xeon
 Gold 6252 (48 cores), the last two the newer ones.
+
+<!-- replay: python3 table.py revisions -->
 
 | revision | change | 48, old | 96, old | 48, new | 96, new | digest |
 | --- | --- | --- | --- | --- | --- | --- |

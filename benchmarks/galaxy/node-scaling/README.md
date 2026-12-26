@@ -70,6 +70,8 @@ in order along a curve first. The nodes have two Xeon Platinum 8352Y processors 
 
 One thread per process:
 
+<!-- replay: python3 table.py scaling -->
+
 | processes | nodes | seconds per step | times faster than one |
 | --- | --- | --- | --- |
 | 1 | 1 | 47.47 | 1 |
@@ -81,6 +83,8 @@ One thread per process:
 | 256 | 4 | 1.45 | 32.6 |
 
 All cores of each node, for the program before this change (d281587c) and after it (8816c067):
+
+<!-- replay: python3 table.py layouts -->
 
 | nodes | processes on each node | threads | before | after |
 | --- | --- | --- | --- | --- |

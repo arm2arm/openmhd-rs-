@@ -1,9 +1,9 @@
-"""Figures of the 32³ and 64³ boxes with gas and dark matter. Run from paper/final:
+"""Figures of the 32³, 64³ and 128³ boxes with gas and dark matter. Run from paper/final:
 
     python3 figures/make_box.py [MAPS.npz]
 
 The curves come from data/gas-dark-box-*.json, written by
-benchmarks/cosmology/gas-box/judge.py. The maps show the 64³ box and need its states,
+benchmarks/cosmology/gas-box/judge.py. The maps show the 128³ box and need its states,
 which are not in the repository. Needs NumPy and Matplotlib.
 """
 
@@ -22,10 +22,14 @@ MATTER = 0.308 * 3 * 100.0**2 / (8 * np.pi * 43.0187083681447)
 BARYONS = 0.0482 / 0.308
 
 
+STYLES = {32: dict(ls=":", lw=1.1), 64: dict(ls="--", lw=1.2), 128: dict(ls="-", lw=1.8)}
+GREYS = {32: "#f6f6f6", 64: "#ebebeb", 128: "#dcdcdc"}
+
+
 def curves():
     figure, (left, right) = plt.subplots(1, 2, figsize=(7.1, 2.9), layout="constrained")
     left.axhline(1, color="#bbbbbb", lw=0.8)
-    for side, style in ((32, dict(ls="--", lw=1.1)), (64, dict(ls="-", lw=1.8))):
+    for side, style in STYLES.items():
         data = json.loads((ROOT / f"paper/final/data/gas-dark-box-{side}.json").read_text())
         k = np.array(data["k"])
         seen = k < np.pi * side / WIDTH
@@ -37,16 +41,16 @@ def curves():
             use = (r > 0.06) & (y > 0)
             right.plot(r[use], y[use], color=color, **style)
         blur = 2.8 * 0.04 * WIDTH / side
-        right.axvspan(0.05, blur, color="#f4f4f4" if side == 32 else "#e6e6e6", lw=0)
-        if side == 64:
+        right.axvspan(0.05, blur, color=GREYS[side], lw=0)
+        if side == 128:
             right.axvline(data["halo"]["r200_comoving"], color="#999999", lw=0.8)
             right.text(data["halo"]["r200_comoving"] * 1.06, 1.5e4, "$r_{200}$", color=SOFT)
     left.text(4, 1.052, "all matter / box without gas", ha="right")
-    left.text(0.55, 0.9, "gas / dark matter", ha="right")
+    left.text(0.16, 0.92, "gas / dark matter")
     left.set(xscale="log", ylim=(0.72, 1.08), xlabel=r"$k$ ($h$/Mpc)", ylabel="ratio of power", title="Clustering at $z=0$")
     left.set_xticks([0.2, 0.5, 1, 2, 4], ["0.2", "0.5", "1", "2", "4"])
     left.minorticks_off()
-    lines = [Line2D([], [], color=INK, ls="-", lw=1.8, label="$64^3$"), Line2D([], [], color=INK, ls="--", lw=1.1, label="$32^3$")]
+    lines = [Line2D([], [], color=INK, label=f"${side}^3$", **STYLES[side]) for side in (128, 64, 32)]
     left.legend(handles=lines, loc="lower left")
     right.set(xscale="log", yscale="log", xlim=(0.06, 1.5), ylim=(2, 6e4), xlabel=r"radius (Mpc/$h$)",
               ylabel="density / its cosmic mean", title="Largest halo at $z=0$")

@@ -8,8 +8,9 @@ and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). 
 \begin{enumerate}
   \item \textbf{General 3D moving-mesh MHD is not validated.} The four wave families on deforming cells have no result at $64^3$. Gauge
     independence failed its limit on the order. Magnetic collapse is tested only for a slab at moderate density.
-  \item \textbf{The magnetic solver does not scale far.} Every rank still stores the whole mesh and state, and the gain ends at about four nodes.
-  \item \textbf{The boxes with gas are small.} They have at most $64^3$ cells, which do not split or merge, and no cooling. The gas
+  \item \textbf{The magnetic solver does not scale far.} Every rank still stores the whole mesh and state, and the gain ends at about four nodes. The solver without a
+    magnetic field was divided among the ranks and gains up to 256 processes (\S\ref{sec:ranks}); the magnetic one was not.
+  \item \textbf{The boxes with gas are small.} They have at most $128^3$ cells, which do not split or merge, and no cooling. The gas
     temperatures have not converged. The dark matter box has no convergence study.
   \item \textbf{Structure growth lacks an accepted comparison with a reference code.} The last one passed only 6 of 12 bands of the power
     spectrum and 1 of 12 timestep checks at $64^3$. It has not been repeated with the new solver.
@@ -23,7 +24,7 @@ and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). 
 
 \paragraph{Next steps.}
 They follow from these limitations: finish the $64^3$ waves; make stronger magnetic collapse stable; divide the
-mesh among the ranks; repeat the comparison of cosmological gravity; finish the box with gas at $128^3$ and add
-refinement and cooling to it; resolve the starburst of the merger; and then bring the magnetic field into the galaxies,
+mesh among the ranks; repeat the comparison of cosmological gravity; add
+refinement and cooling to the box with gas; resolve the starburst of the merger; and then bring the magnetic field into the galaxies,
 which needs a much faster magnetic solver. Until then the galaxy and cosmological runs shown here
 are demonstrations and not predictions.

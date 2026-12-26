@@ -2,8 +2,8 @@
 \label{sec:hpc}
 
 MPI ranks divide the work along a weighted Peano--Hilbert curve, and Rayon threads share the work within a rank. This section starts with the
-measurements on up to eight nodes (\S\ref{sec:nodes}) and the dark matter solver, in which no rank holds all particles
-(\S\ref{sec:treepm}). Earlier tests on small problems follow. They show what each rank stores, and why the magnetic solver
+measurements on up to eight nodes (\S\ref{sec:nodes}), the gas without a magnetic field on up to 256 processes (\S\ref{sec:ranks}) and the dark matter solver, in
+which no rank holds all particles (\S\ref{sec:treepm}). Earlier tests on small problems follow. They show what each rank stores, and why the magnetic solver
 stops gaining speed.
 
 \subsection{One to eight nodes}
@@ -49,10 +49,31 @@ step removed the magnetic fits of other ranks' cells. With deforming cells on ei
 cut the time of one interval from $512$ to $397$~s and the largest process from $71$ to $25$~GB. The mesh itself is not divided. The
 parallel milestone of the project was closed on 25 December 2026 with this limit written down.
 
-The gas solver without a magnetic field shows the same pattern. One step of the finer merger of \S\ref{sec:sfgal}, with
-$10^5$ gas cells and $2.1\times10^6$ particles, takes $3.0$~s on one node, $1.9$~s on four and $1.8$~s on eight. One step of a box with $128^3$ gas cells
-and as many dark matter particles takes $28$~s on one node and $15$~s on four. In both cases gravity is shared well and the gas is not. All
-layouts ended in the same state, bit for bit.
+\subsection{Gas without a magnetic field on 1 to 256 processes}
+\label{sec:ranks}
+
+Until 25 December 2026 every rank also stored all gas of the box, the galaxies and the disc, and the gain ended at one to four nodes.
+Now each rank stores the cells of one stretch of the Peano--Hilbert curve and copies of their neighbours. It builds the mesh of its cells
+only and exchanges the values of the copies after each stage. The sums over all cells are formed in fixed pieces of $1\,024$ cells. The result therefore
+does not depend on the number of ranks. For isolated galaxies the ranks also divide the stars, the dark matter and the gravity tree, and
+borrow the tree nodes they need from each other. For the disc they divide the Fourier grid of its gravity.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/v18_ranks.pdf}
+  \caption{Time of one step on 1 to 256 MPI processes with one thread each, on nodes with 64 cores. The merger is the finer one of
+  \S\ref{sec:sfgal}, the box that of \S\ref{sec:gasbox}, and the disc has gas, dust and its own gravity. Dotted lines show ideal scaling.
+  Each layout ran once. All runs of a problem ended in the same final state, bit for bit.}
+  \label{fig:ranks}
+\end{figure}
+
+Figure~\ref{fig:ranks} shows the result. One step of the box with $128^3$ gas cells and as many dark matter particles falls from $365.9$~s on
+one process to $5.7$~s on 96 and $2.5$~s on 256. This is $64$ and $148$ times faster, an efficiency of $67\%$ and $58\%$. Most of the loss is within one node, where the cores share the memory: from one full node to four the efficiency is $84\%$. With 1\,024
+processes on the same 256 cores the box still runs, but a step takes $6.6$~s. The merger is much smaller. Its step falls from $47.5$~s on
+one process to $1.8$~s on 96, $27$ times faster, and then gains little: each rank has only about $1\,000$ gas cells, and splitting and merging cells
+still needs the whole mesh. Eight threads per rank serve it better. Four nodes then take $0.74$~s. The disc of gas and dust with
+$5\times10^5$ cells falls from $26.8$~s to $0.78$~s on 96 processes, $34$ times faster. Four nodes with eight threads per rank take $0.31$~s. The program before
+needed $1.52$~s on one node.
 
 \subsection{Rank-owned TreePM}
 \label{sec:treepm}

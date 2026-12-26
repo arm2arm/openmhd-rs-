@@ -60,3 +60,9 @@ A run that fails check 2 is continued and judged once more:
 - its mean is taken over the last 10 cooling times, and it ends at t = 100 + 10 β: t = 300 for C, and t = 200 for the runs with β = 10;
 - the limit stays at 10%, and check 1 is taken from t = 20 to the new end;
 - there is no third window. If it fails again, the result is a failure.
+
+## Change of the program during run B, 26 December 2026
+
+Run B would have taken about two days more. Before its window, which begins at t = 50, it goes on from its restart file with revision 78d5769c, in which the
+processes [divide the disc](../node-scaling/README.md). This changes the order of the sums and nothing in the method. Run W of the
+[dust layers](../dust-layers/PROTOCOL.md) was moved in the same way, and at the one time compared both programs gave the same row. No limit changes.

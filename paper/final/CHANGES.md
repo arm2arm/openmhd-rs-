@@ -1,3 +1,20 @@
+# CHANGES — version 18, 26 December 2026
+
+**New**
+
+- §4.2 and its figure: the box, the galaxy merger and the disc of gas and dust on 1 to 256 processes. The processes now divide the gas, the
+  particles and the trees. This replaces the last paragraph of §4.1, whose times (28 s and 15 s per step of the 128³ box) belong to a program in
+  which every process held all gas. Sources: `benchmarks/cosmology/gas-box-ranks`, `benchmarks/galaxy/node-scaling`,
+  `benchmarks/discs/node-scaling`. Drawn by `figures/make_ranks.py`.
+- §5: the box with 128³ gas cells and as many dark matter particles has reached z = 0 within all registered limits. The maps, the curves and the table
+  now compare 32³, 64³ and 128³ cells.
+- §7: a pair of barred galaxies with four times as many particles, with and without a black hole. The bar is again stronger and slower with the black hole. Source: `benchmarks/galaxy/bar`.
+
+**Changed to match**: abstract, findings, limitations, conclusions and provenance. The limit that every rank stores the whole mesh now holds for the
+magnetic solver only.
+
+No limit or verdict changed.
+
 # CHANGES — version 17, 25 December 2026
 
 A review of the whole text against the result pages of the repository. The paper has 69 pages instead of 70, and about 1,300 fewer words.
