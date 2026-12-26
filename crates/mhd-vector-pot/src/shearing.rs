@@ -12,9 +12,7 @@ use crate::gauge::Cleaning;
 use crate::moving3::{CellState3, OrbitalShear3};
 pub use gravity::{Disc, Field, Gravity};
 pub use mesh::Mesh;
-use mhd_core::{
-    Conservative, FaceFlux, IdealGas, Primitive, Vec3, cross, dot, riemann, riemann_rusanov,
-};
+use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
 use moving_mesh::parallel::{self, peers};
 
 // Odd components under z reflection. A is polar, B is axial, phi is even.
@@ -412,23 +410,6 @@ struct Rate {
 // reflecting boundaries retain the tested high-frequency residual
 // (I - Sx Sy Sz) L², with binomial averages S and the parity of A.
 impl Mesh {
-    // The induction flux determines only the tangential u x B. For
-    // periodic discs fit a single vector to those tangential data.
-    // The weighted dyad sum is I/d on the affine Voronoi lattice, so
-    // the inverse normal matrix is 3I/2 in 3D and diag(2,2,1) in 2D.
-    // Each face contribution is multiplied by f.weight at assembly.
-    fn face_emf(&self, normal: Vec3, flux: &FaceFlux, regularize: bool) -> Vec3 {
-        if self.walls || !regularize {
-            return flux.electromotive;
-        }
-        let tangential = cross(normal, flux.induction);
-        if self.config.cells[2] == 1 {
-            [2. * tangential[0], 2. * tangential[1], tangential[2]]
-        } else {
-            tangential.map(|v| 1.5 * v)
-        }
-    }
-
     fn laplace(&self, i: usize, read: impl Fn(usize) -> [f64; 4]) -> [f64; 4] {
         let home = read(i);
         let mut sum = [0.; 4];
@@ -577,7 +558,7 @@ impl Config {
             let flux = riemann(eos, left, right, f.normal, [0.; 3])?;
             let mut row = [0.; 9];
             row[..5].copy_from_slice(&flux.fluid);
-            row[5..8].copy_from_slice(&mesh.face_emf(f.normal, &flux, disc.regularize));
+            row[5..8].copy_from_slice(&flux.electromotive);
             row[8] = flux.max_speed;
             if disc.regularize {
                 // One weight for every conserved quantity and the EMF. Fall
@@ -600,11 +581,10 @@ impl Config {
                         ..q[k]
                     };
                     let low = riemann_rusanov(eos, average(i), average(j), f.normal, [0.; 3])?;
-                    for (v, base) in row[..8].iter_mut().zip(
-                        low.fluid
-                            .into_iter()
-                            .chain(mesh.face_emf(f.normal, &low, true)),
-                    ) {
+                    for (v, base) in row[..8]
+                        .iter_mut()
+                        .zip(low.fluid.into_iter().chain(low.electromotive))
+                    {
                         *v = (1. - weight) * *v + weight * base;
                     }
                     row[8] = row[8].max(low.max_speed);

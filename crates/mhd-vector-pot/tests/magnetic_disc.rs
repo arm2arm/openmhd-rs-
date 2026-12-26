@@ -451,10 +451,11 @@ fn tangential_uniform_emf_on_sliding_rows_in_two_and_three_dimensions() {
 }
 
 #[test]
-fn upwind_induction_uses_the_two_tangential_directions() {
-    // Advect Bx(z) supersonically along z. Only x and z faces measure
-    // the y EMF. The x faces give the local value and the z faces the
-    // upwind traces. Subtract opposite velocities to remove the filter.
+fn upwind_induction_includes_the_normal_completion() {
+    // Advect Bx(z) supersonically along z. Each of the two x faces and
+    // the two y faces (normal completion) sees the local y EMF. Only
+    // z faces give upwind traces. Subtract opposite velocities to remove
+    // the filter. Each face has weight 1/6 on this orthogonal mesh.
     let mut c = config(16);
     c.orbit.shear = 0.;
     c.mean = [0.; 3];
@@ -498,7 +499,7 @@ fn upwind_induction_uses_the_two_tangential_directions() {
     for (j, (x, y)) in rate(1e-6).iter().zip(rate(2e-6)).enumerate() {
         let j = j as i32;
         let exact =
-            0.5 * b(j) + 0.125 * (face(j - 1, 1) + face(j, 1) + face(j, -1) + face(j + 1, -1));
+            (2. / 3.) * b(j) + (face(j - 1, 1) + face(j, 1) + face(j, -1) + face(j + 1, -1)) / 12.;
         maximum = maximum.max((2. * x - y - exact).abs());
     }
     println!("UPWIND {maximum:.12e}");

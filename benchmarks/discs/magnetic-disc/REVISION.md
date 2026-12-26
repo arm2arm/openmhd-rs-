@@ -165,3 +165,34 @@ same rate tolerance of 1e−6. Repeat the wall test and all prerequisites.
 Use the same pilots, extensions and reducer without changing parameters,
 limits or the definition of the averaging window. Do not select or drop
 a seed, run or interval in response to its measured stress.
+
+## Periodic reference with the corrected heat sum
+
+Registered before the integrated reference run. The seventh method
+(22cb6fc6) fails the time comparison at N = 12 with seed 29. Its late
+to early ratios are 3.673 for E and 5.611 for Maxwell stress. Retain
+that experiment and finish its other histories. All three changes to
+the magnetic update lost time stability in at least one case. There
+is no basis for adopting one as a cure for the grid discrepancy.
+
+Keep the fourth periodic discretisation, with only the heat and totals
+correction of 0bd1ac94, alongside the tested vertical wall solver.
+The periodic test of advection along z now checks the original completed
+EMF. Both x faces and both y faces see the local value, and the two
+z faces take the upwind traces. The weights on this orthogonal mesh
+are 1/6 per face. Keep the 1e−8 derivative limit. The earlier fit
+and its separate two-direction control remain at 22cb6fc6.
+
+Repeat all ten source tests, the MPI restart and the six linear
+controls. If they pass, repeat all five pilots with one integrated
+executable. Require equality of every physical sample and every final
+cell with the original periodic method. Only the integrated heat and
+the five budget residuals may differ in the printed samples. Require
+the same absolute 1e−9 budget limit. Only then extend all five through
+Ωt = 60. Repeat these comparisons over the full histories, including
+the other fine-grid run that failed its budget. Replay the original
+four-block verdict without modification. The two grid comparisons
+are expected to remain failed. This checks accounting and integration
+of the two boundary treatments. It is not a new transport model or
+an independent ensemble. Recheck all 17 wall cases, the six wall
+controls and MPI restart against the original wall build.
