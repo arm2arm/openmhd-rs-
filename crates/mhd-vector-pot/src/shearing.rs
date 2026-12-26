@@ -8,6 +8,7 @@
 mod checkpoint;
 mod gravity;
 mod mesh;
+pub mod stress;
 mod transport;
 use crate::gauge::Cleaning;
 use crate::moving3::{CellState3, OrbitalShear3};
@@ -22,7 +23,7 @@ const POLAR: u8 = 0b100;
 const AXIAL: u8 = 0b011;
 const PRIMITIVE_ODD: u8 = 0b0110_1000; // vz, Bx, By in packed order
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Config {
     pub cells: [usize; 3],
     pub lengths: Vec3,
