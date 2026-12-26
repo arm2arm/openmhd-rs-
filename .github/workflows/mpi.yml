@@ -90,6 +90,8 @@ jobs:
           for ranks, end, source, target in [(1, 2, "-", single), (2, 2, "-", double),
                                              (1, 1, "-", part), (2, 2, part, resumed)]:
               text = run(ranks, examples[3], "channel", "8", "0", str(ranks), str(end), str(source), str(target))
-              assert text.splitlines()[-1].startswith(f"COMPLETE {end} "), text
+              # Rank timers can arrive after the root's completion line.
+              finished = [line for line in text.splitlines() if line.startswith("COMPLETE ")]
+              assert finished == [f"COMPLETE {end} {160 * end}"], text
           assert single.read_bytes() == double.read_bytes() == resumed.read_bytes(), "disc restart differs"
           PY
