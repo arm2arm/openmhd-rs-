@@ -167,8 +167,9 @@ const PARTICLE: usize = 7;
 /// site, contents, centre and volume; then mass, place and velocity of the dark matter.
 ///
 /// Processes that divide the box write their own parts.
-fn save(universe: &mut Universe, path: &Path) -> Result<()> {
-    universe.weigh()?;
+fn save(universe: &Universe, path: &Path) -> Result<()> {
+    // The clock decides when to save, so this must not change the run.
+    let released = universe.released_now()?;
     let part = path.with_extension("part");
     let (gas, dark) = (&universe.gas, &universe.dark);
     let (cells, particles) = (gas.count(), universe.particles());
@@ -179,7 +180,7 @@ fn save(universe: &mut Universe, path: &Path) -> Result<()> {
             universe.a,
             universe.steps as f64,
             universe.repeated as f64,
-            universe.released,
+            released,
             cells as f64,
             particles as f64,
         ];
@@ -390,7 +391,7 @@ pub fn run(args: &[String]) -> Result<()> {
     };
     if !resumed {
         write(&mut universe)?;
-        save(&mut universe, &folder.join("a-0.0156.bin"))?;
+        save(&universe, &folder.join("a-0.0156.bin"))?;
     }
     let mut row = universe.a * WEIGHED;
     let mut saved = Instant::now();
@@ -413,7 +414,7 @@ pub fn run(args: &[String]) -> Result<()> {
             // The clocks of the processes differ.
             let stop = !peers::agree(clock.elapsed().as_secs_f64() <= 3600.0 * hours);
             if stop || !peers::agree(saved.elapsed().as_secs() <= 900) {
-                save(&mut universe, &restart)?;
+                save(&universe, &restart)?;
                 saved = Instant::now();
                 if stop {
                     println!(
@@ -424,8 +425,8 @@ pub fn run(args: &[String]) -> Result<()> {
                 }
             }
             if universe.a == epoch {
-                save(&mut universe, &folder.join(format!("a-{epoch:.4}.bin")))?;
-                save(&mut universe, &restart)?;
+                save(&universe, &folder.join(format!("a-{epoch:.4}.bin")))?;
+                save(&universe, &restart)?;
             }
         }
     }
