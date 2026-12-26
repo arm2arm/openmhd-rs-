@@ -1,0 +1,7 @@
+running 1 test
+test displaced_gaussian ... COLUMN 2 false 32 6.093551153464e-4 0.000000000000e0 0.000000000000e0 2.094198766305e-3
+COLUMN 2 false 64 1.505086172445e-4 0.000000000000e0 0.000000000000e0 5.258516783245e-4
+COLUMN 2 false 128 3.745627134018e-5 0.000000000000e0 0.000000000000e0 1.316050939246e-4
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s

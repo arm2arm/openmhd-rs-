@@ -3,13 +3,20 @@
 26 December 2026 · [Protocol](PROTOCOL.md) · [Changes after failed tests](REVISION.md) · [Solver](../../../crates/mhd-vector-pot/src/shearing.rs)
 
 **The linear MRI channel grows at 0.7480 Ω on the finest grid, 0.27% below
-the analytic 0.75 Ω.** The channel varies only with height. It tests linear
+the analytic 0.75 Ω.** The tables on this page refer to version 4. The channel varies only with height. It tests linear
 growth in the 3D solver. To test breakdown and sustained transport we add
 perturbations in all three directions in a wider box. The short runs below
 stop at Ωt = 10, before the averaging window. The [completed test to
 Ωt = 60](SATURATION.md) **fails**. Fluctuation energy and stress divided
 by pressure differ by factors of 2.065 and 2.534 between the two grids.
-The energy budget also fails on both fine runs.
+The original energy budget also fails on both fine runs.
+
+The [revised heat sum and transport comparisons](RECOVERY.md) separate
+the accounting error from changes in the evolved field. Repeating the
+worst energy case with only the sum corrected lowers its maximum residual
+from 1.265 × 10⁻⁹ to 1.937 × 10⁻¹¹. Every cell agrees with the original
+at Ωt = 10 and 60. The [stratified layer](../stratified-magnetic/README.md)
+uses reflecting walls and its own tests.
 
 ## Physical model and numerical choices
 
@@ -48,6 +55,14 @@ to a ratio of 1.25 and one from a ratio of two. Fourth differences on the
 instantaneous neighbour graph smooth the potential and cleaning scalar.
 This introduces grid diffusion without specifying a physical resistivity.
 There are no pressure or density floors.
+
+In a separate experiment version 7 reconstructed the electromotive
+term from tangential induction fluxes. The [weighted fit](REVISION.md#fit-the-electromotive-term-to-the-induction-flux)
+uses the face areas and distances of the affine lattice. The integrated
+reference retains the original normal completion because the three
+trials all lost time stability in at least one case. The periodic
+filter uses the fourth difference. The wall filter applies it to the
+high-frequency residual.
 
 ## Source and restart checks
 
@@ -147,7 +162,7 @@ and gas plus magnetic energy after the recorded sources and exchanges.
 | Radial boundary work | 2.518e-09 | 101.4 |
 | Orbital work | 3.422e-17 | 0.003026 |
 
-## Retained failures
+## Solver revisions and retained failures
 
 | Version | Solver revision | Outcome with unchanged physical inputs and limits |
 | --- | --- | --- |
@@ -155,17 +170,27 @@ and gas plus magnetic energy after the recorded sources and exchanges.
 | [2](rows/v2) | `21f6e72d` | The pressure-only diffusive flux left all four magnetic pilots with negative density at Ωt = 7.56–7.60. |
 | [3](rows/v3) | `c2658bf0` | The smooth volume test failed the joint positive-work and cooling assertion. No MRI runs followed. |
 | [4](rows/v4) | `8f65acc3` | The fallback is inactive in smooth regions. All prerequisites, five short runs and their five continuations completed. The saturation checks fail. |
+| [Heat only](rows/heat) | `0bd1ac94` | All 241 physical samples of the N = 16, seed 29 repeat agree. The budget now passes. |
+| [5](rows/v5) | `27344827` | The stress ratio between grids is 3.383. Both coarse Maxwell stresses fall below half of their early values. |
+| [6](rows/v6) | `be1451ec` | A second burst on the coarse grid with seed 29 breaks the energy and Maxwell stationarity limits. |
+| [7](rows/v7) | `22cb6fc6` | With the tangential fit, late energy and Maxwell stress reach 3.67 and 5.61 times their early values at N = 12, seed 29. |
+| [Integrated reference](rows/reference) | `2ba5de8c` | Original periodic transport, corrected energy accounting and separate stratified wall solver. |
 
 ## Reproduce
 
 From this directory use Python 3 and the standard library. The audit
 checks hashes, process status, identical MPI checkpoints, the earlier
-failures, linear limits, pilot outcomes and the failed nonlinear verdict. The manifests include build
+failures, linear limits, pilot outcomes and the nonlinear verdicts.
+The manifests include build
 revisions, executable fingerprints, CPU counts and times. The recorded
 text omits private service identifiers and the binary checkpoints.
 
 ```sh
 python3 -B audit.py
+python3 -B heat.py
+python3 -B modes.py
+python3 -B tables.py
+python3 -B sampling.py
 python3 -B test_check.py
 python3 -B check.py rows/v4/linear
 python3 -B check.py pilots rows/v4

@@ -6,9 +6,13 @@
 implements the radial map of [Gressel & Ziegler](https://arxiv.org/pdf/astro-ph/0701903)
 on a regular moving Voronoi lattice. It passes the smooth controls for
 items 1 and 3 of the M6a sequence below. Its residual vector potential
-and imposed mean field have separate updates. The z boundary is periodic.
-The force coupling in item 2 and a stratified magnetic calculation remain
-open. The original review follows.
+and imposed mean field have separate updates. The [coupled solver](../../benchmarks/discs/magnetic-disc/README.md)
+also passes the force and work controls for a thin sheet and a vertically
+periodic volume. The [stratified gas](../../benchmarks/discs/stratified-magnetic/README.md)
+uses vacuum gravity and reflecting vertical-field walls. It passes
+equilibrium, linear growth and short 3D cooling checks. The [M6a checklist](../DEVELOPMENT_STATUS.md#m6a-progress-on-the-two-dimensional-sheet)
+distinguishes these tests from the remaining sheet calculations.
+The original review follows.
 
 [M6](../ROADMAP.md#m6--self-gravitating-disc-physics-future-unscheduled)
 was unscheduled when this review was written. On 25 December work on the gas and dust

@@ -21,6 +21,41 @@ class Checks(unittest.TestCase):
         with self.assertRaises(ValueError):
             read(self.file, "channel", 8, 0, 0, 2)
 
+    def test_heat_accounting_preserves_the_physical_solution(self):
+        import heat
+        rows, _ = read(ROOT / "v4/linear/channel8.txt", "channel", 8, 0, 0, 2)
+        revised = [dict(r, cooled=r["cooled"]+1e-14, total=0.) for r in rows]
+        self.assertEqual(heat.compare(rows, revised)[1], 0.)
+        with self.assertRaises(ValueError):
+            heat.compare(rows, revised[:-1])
+        for key in ("pressure", "energy", "maxwell", "gravity_work", "time"):
+            changed = list(revised)
+            changed[1] = dict(changed[1], **{key: changed[1][key]+1e-12})
+            with self.assertRaises(ValueError):
+                heat.compare(rows, changed)
+        with self.assertRaises(ValueError):
+            heat.compare(rows, [dict(r, total=1e-9) for r in revised])
+
+    def test_radial_sampling_of_the_initial_modes(self):
+        from sampling import MODES, crossing, radial
+        self.assertEqual([radial(m, 10) for m in MODES], [16, -29, 17, 15])
+        for n in (12, 16):
+            for mode in MODES:
+                t = crossing(mode, n)
+                self.assertAlmostEqual(abs(radial(mode, t)), n)
+                self.assertLess(abs(radial(mode, t - .01)), n)
+                self.assertGreater(abs(radial(mode, t + .01)), n)
+                self.assertAlmostEqual(crossing(tuple(-i for i in mode), n), t)
+
+    def test_vertical_mean_energy(self):
+        from modes import fraction
+        good = dict(energy=0.25, vertical_mean_energy=0.125, max_difference=1e-14)
+        self.assertEqual(fraction(good, .25), .5)
+        for key, value in [("energy", .3), ("vertical_mean_energy", .26),
+                           ("vertical_mean_energy", -1e-8), ("max_difference", float("nan"))]:
+            with self.assertRaises(ValueError):
+                fraction(dict(good, **{key: value}), .25)
+
     def test_bad_rows(self):
         lines = self.original.splitlines()
         for bad in [lines[:-1], lines[:-2] + lines[-1:], lines[0:3] + lines[4:],

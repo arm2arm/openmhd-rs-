@@ -1,0 +1,5 @@
+running 1 test
+test restart_preserves_wall_impulse_and_sources ... WALL -3.921242205093e-2 4.202879882503e-1 6.922124769134e-16 -1.020003529498e-10 1.805196617188e-17
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.28s

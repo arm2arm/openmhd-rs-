@@ -4139,3 +4139,31 @@ This followed the first film of a barred galaxy without and with a black hole.
 **13:59 UTC · Codex in Orca (user)**
 
 > Let us overview and rev up our milestones and their status and progress, update token usage info and the knowledge graph, and paper tables.
+
+**18:36 UTC · Codex in Orca (user)**
+
+> ok now fix MRI saturation and energy conservation then validate stratified magnetic discs
+
+**19:23 UTC · Codex in Orca (user)**
+
+> show milestones progress for M6a
+
+**21:31 UTC · Codex in Orca (user)**
+
+> what are u working for??
+
+**21:36 UTC · Codex in Orca (user)**
+
+> how many parallel agents are working on the project?
+
+**21:40 UTC · Codex in Orca (user)**
+
+> in parallel can see what pr could be merged and closed: https://github.com/arm2arm/openmhd-rs-/pulls
+
+**21:42 UTC · Codex in Orca (user)**
+
+> Do you have SFR and galactic winds models in your roadmap?
+
+**21:46 UTC · Codex in Orca (user)**
+
+> in parallel with multiple agents implement: sfr and Galactic winds
