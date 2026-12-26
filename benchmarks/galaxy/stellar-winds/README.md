@@ -9,7 +9,8 @@ estimates. These rates are sensitive to spatial resolution.
 
 [Outward gas movie](../../../docs/images/stellar-winds/outward.mp4) ·
 [All vertical motion](../../../docs/images/stellar-winds/flows.mp4) ·
-[Flux and star formation histories](history.png) · [Measurements](rows/)
+[Flux and star formation histories](history.png) · [Measurements](rows/) ·
+[Same views with dust extinction](DUST.md)
 
 ![Face-on and edge-on mock HST stellar light in the wind and thermal models](../../../docs/images/stellar-winds/stars.png)
 
@@ -161,9 +162,10 @@ luminosities per area. Display gains are 1, 1.20 and 1.85 in RGB order,
 with one asinh stretch of the brightest channel and fixed colour ratios.
 The static maps use a Gaussian width of roughly half the projected
 eighth-neighbour distance, binned from 32 to 200 pc. The movies use a
-fixed 95 pc width. No model of dust extinction, nebular emission,
-telescope optics or detector noise is included. Blue knots are unresolved
-young populations.
+fixed 95 pc width. These intrinsic images and movies omit dust extinction,
+nebular emission, telescope optics and detector noise. Blue knots are
+unresolved young populations. The [dust comparison](DUST.md) uses the
+same final stellar populations and brightness scale.
 
 ## Reproduction
 

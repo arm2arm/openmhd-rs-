@@ -4208,6 +4208,10 @@ This followed the first film of a barred galaxy without and with a black hole.
 
 > we have soo many branches can we reduce them? and merge to main?
 
+**22:49 UTC · Codex in Orca (user)**
+
+> can u include dust extinction and render both galaxies again in HST colors?
+
 **22:50 UTC · Codex in Orca (user)**
 
 > ok merge #474 when all checks are green
