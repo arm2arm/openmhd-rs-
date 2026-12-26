@@ -1,6 +1,6 @@
 # A channel breaks up, but transport depends on grid spacing
 
-26 December 2026 · [Setup and linear tests](README.md) · [Registered limits](PROTOCOL.md#nonlinear-test) · [Solver revisions](REVISION.md)
+26 December 2026 · [Setup and linear tests](README.md) · [Registered limits](PROTOCOL.md#nonlinear-test) · [Solver revisions](REVISION.md) · [Heat correction and further trials](RECOVERY.md)
 
 **Version 4 fails the saturation test.** All four magnetic runs and the control
 without a field reached Ωt = 60. Each magnetic case developed variation

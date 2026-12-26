@@ -9,9 +9,12 @@ and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). 
   \item \textbf{The wave tests prescribe the mesh motion.} A stronger wave on cells following the gas
     exceeded the local divergence limit. The gauge comparison missed its order target.
     Magnetic collapse is tested only for a slab at moderate density.
-  \item \textbf{Magnetic saturation fails the grid test.} Linear growth and outward transport
-    survive the coupling to gravity and cooling, but the stress ratio changes by a factor
-    of 2.534. Both finer runs also miss the energy limit (\S\ref{sec:coupledmri}).
+  \item \textbf{Magnetic transport depends on the discretisation.}
+    Correcting the heat sum preserved the physical state in the worst
+    budget case. The first completed grid comparison gave a factor of
+    2.534 in stress over pressure (\S\ref{sec:coupledmri}).
+    In the stratified layer (\S\ref{sec:maglayer}) the short disturbance
+    passes the refinement test. The walls prevent a wind.
   \item \textbf{The magnetic solver still replicates data.} Each rank keeps every cell's state and measures.
     Doubling the nodes from four to eight speeds up the magnetic interval by only $1.29\times$ with reuse.
     The separate gas solver scales up to 256 processes in our tests (\S\ref{sec:ranks}).

@@ -17,9 +17,13 @@ passes the horizontal boundary tests on regular moving Voronoi lattices in
 2.5D and 3D. A magnetic pattern crossing the radial edge has 0.32% error at 64².
 The first tests use periodic vertical boundaries. With [self-gravity and cooling](benchmarks/discs/magnetic-disc/README.md)
 the linear magnetorotational instability grows at 0.7480 Ω against the
-analytic 0.75 Ω at 32 cells per wavelength. The nonlinear comparison
-in a separate unstratified box [fails the saturation test](benchmarks/discs/magnetic-disc/SATURATION.md).
-Both grid comparisons and the two finer energy budgets miss their limits.
+analytic 0.75 Ω at 32 cells per wavelength. The [first completed nonlinear comparison](benchmarks/discs/magnetic-disc/SATURATION.md)
+missed both grid limits and both fine-grid energy limits. In a repeat
+of the worst case, [correcting the heat sum](benchmarks/discs/magnetic-disc/RECOVERY.md)
+reduced the maximum energy residual by a factor of 65. Every cell
+was unchanged at both checkpoints. Three changes to the magnetic
+update each failed a time-stability check. The periodic reference
+keeps the original transport method. **MRI saturation remains open.**
 
 The [stratified magnetic disc](benchmarks/discs/stratified-magnetic/README.md)
 has a stellar tide, self-gravity in a vacuum and reflecting vertical-field

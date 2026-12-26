@@ -841,10 +841,14 @@ faster but remains replicated, and this 64-plane test uses at most 64 ranks.
 **Active since 25 December.** In the [nonmagnetic resolution pair](../benchmarks/discs/gravitoturbulence/README.md)
 the sound speed differs by 26.4% against 10%. The separate
 [coupled magnetic box](../benchmarks/discs/magnetic-disc/SATURATION.md) passes
-the linear channel test but fails the nonlinear energy residual and grid
-comparisons. That test is vertically periodic. A separate [stratified magnetic
-box](../benchmarks/discs/stratified-magnetic/README.md) passes vertical
-equilibrium, linear MRI and short cooling checks. In a separate
+the linear channel test. Its first completed nonlinear comparison failed
+both fine-grid energy budgets and both ratios between grids. A [revised
+heat sum](../benchmarks/discs/magnetic-disc/RECOVERY.md) brings the worst
+budget within tolerance without changing the state. Changes to magnetic
+diffusion and the electric field failed the time comparison in at least
+one run each. Saturation remains open. That box is vertically
+periodic. The [stratified magnetic box](../benchmarks/discs/stratified-magnetic/README.md)
+passes vertical equilibrium, linear MRI and short cooling checks. In a
 [refinement test](../benchmarks/discs/stratified-magnetic/README.md#three-dimensional-magnetic-refinement)
 the transverse energy at Ωt = 1 agrees to 2.65% between 96 and 144
 planes. The coarsest mesh gets the sign of its change wrong.

@@ -68,7 +68,7 @@ def transport(root):
 
 def main():
     args = sys.argv[1:]
-    version = args.pop(0) if args and args[0] in ("v4", "v5", "v6", "v7") else "v4"
+    version = args.pop(0) if args and args[0] in ("v4", "v5", "v6", "v7", "reference") else "v4"
     root = Path(__file__).parent / "rows" / version
     if args == ["transport"]:
         transport(root)
@@ -80,7 +80,7 @@ def main():
         linear = [row for c, n in LINEAR for row in read(root / "linear" / f"{c}{n}.txt", c, n, 0, 0, 2)[0]]
         table(linear, [r for _, rows in histories(root) for r in rows], ("Six linear runs", "Five short runs"))
     else:
-        raise SystemExit("use diagnostics.py [v4|v5|v6|v7] [full|transport]")
+        raise SystemExit("use diagnostics.py [v4|v5|v6|v7|reference] [full|transport]")
 
 
 if __name__ == "__main__":

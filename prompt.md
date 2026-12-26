@@ -4151,3 +4151,19 @@ This followed the first film of a barred galaxy without and with a black hole.
 **21:31 UTC · Codex in Orca (user)**
 
 > what are u working for??
+
+**21:36 UTC · Codex in Orca (user)**
+
+> how many parallel agents are working on the project?
+
+**21:40 UTC · Codex in Orca (user)**
+
+> in parallel can see what pr could be merged and closed: https://github.com/arm2arm/openmhd-rs-/pulls
+
+**21:42 UTC · Codex in Orca (user)**
+
+> Do you have SFR and galactic winds models in your roadmap?
+
+**21:46 UTC · Codex in Orca (user)**
+
+> in parallel with multiple agents implement: sfr and Galactic winds

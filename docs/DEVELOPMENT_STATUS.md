@@ -122,11 +122,10 @@ and magnetic tests.
 
 ### Recommended order of work
 
-1. **Magnetic discs.** Separate accumulation of energy residuals from
-   changes in the evolved state. Compare the same checks at finer
-   spacing and smaller time steps only after the conservation control
-   passes. Also measure gravitational growth in the sheet. Preserve the
-   failed nonlinear experiment and its original window.
+1. **Magnetic discs.** Measure linear gravitational growth and oscillations
+   versus Toomre Q in the sheet. Establish the contribution of numerical
+   dissipation to the stress in the 3D box. Keep the two seeds, the
+   original averaging window and the earlier failures in each comparison.
 2. **Stratification and dust.** Test joint gas and dust gravity,
    equilibrium, turbulent support and the dust diffusion prescription. The
    [one-dimensional comparison](../benchmarks/discs/vertical-equilibrium/README.md)
@@ -183,6 +182,12 @@ evolves gas and dark matter without those terms. These applications have no magn
   needs conservative gas-to-star transfer, stellar gravity, feedback, restarts and
   resolution checks in the expanding box. There is no cosmic star-formation-rate history
   or stellar-to-halo mass relation yet.
+- **Galactic winds** have no dedicated roadmap item. The [two-phase gas
+  model](galaxy/ISM_STAR_FORMATION_SPEC.md) spends its prompt
+  supernova energy on the hot phase and cloud evaporation. A kinetic wind
+  would need a specified energy partition and its own conservation tests.
+  The current magnetic disc walls prevent vertical outflow and apply to a
+  separate protoplanetary disc problem.
 
 ## Which protoplanetary disc simulations can we run?
 
@@ -226,8 +231,29 @@ All five [continuations](../benchmarks/discs/magnetic-disc/SATURATION.md) reache
 The channel breaks up and transports angular momentum, but the nonlinear test
 fails. Fine-to-coarse ratios of 2.065 for magnetic fluctuation energy and
 2.534 for stress over pressure exceed 2. Both fine runs miss the absolute
-energy budget. Eight earlier magnetic pilots and one source test also failed.
-The archive retains all nine.
+energy budget of the original solver. Eight earlier magnetic pilots and
+one source test also failed. The archive retains all nine.
+
+The [heat correction](../benchmarks/discs/magnetic-disc/RECOVERY.md)
+reduces the largest energy residual in the worst fine case from
+1.265 × 10⁻⁹ to 1.937 × 10⁻¹¹. The 241 physical samples and both
+cell arrays agree with the original calculation. Changes to magnetic
+diffusion then produced a decline in the coarse Maxwell stress in
+version 5 and a second burst in version 6. Version 6 meets both grid
+ratios, but three of its four magnetic cases miss a time limit.
+Fitting the electric field
+from tangential fluxes in version 7 gives late to early ratios of 3.67
+for energy and 5.61 for Maxwell stress on the coarse grid with seed 29.
+The periodic reference retains the original transport with corrected
+heat accounting. Saturation remains open.
+
+The [stratified gas](../benchmarks/discs/stratified-magnetic/README.md)
+passes the vertical support, linear MRI and short cooling checks.
+The measured growth at 96 planes is 0.74986 Ω. The transverse energy
+after one inverse orbital frequency differs by at most 2.65% between
+the 96- and 144-plane grids. The coarsest grid gets the sign of the
+change wrong. No sustained stratified turbulence, dust coupling or
+outflow has been established.
 
 | Target | Present scope | Work still needed |
 | --- | --- | --- |
@@ -241,7 +267,7 @@ from the isolated growing wave.
 
 ## Manuscript
 
-[Version 21](../paper/final/main.pdf) is a methods and verification draft.
+[Version 22](../paper/final/main.pdf) is a methods and verification draft.
 The [change log](../paper/final/CHANGES.md) lists its evidence. The final author and
 contribution list, BMFTR grant number and ErUM-Data-Hub reference still need confirmation
 before submission. See the [editorial review](../paper/final/REVIEW.md).

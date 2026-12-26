@@ -4,7 +4,7 @@ import json
 import re
 
 from audit import ROOT, check_continuation, check_mpi, sha
-from check import LINEAR, growth, limits, read, require
+from check import LINEAR, PILOTS, growth, limits, read, require
 
 
 def measurement(root):
@@ -73,5 +73,35 @@ def replay(root):
     require(growth(new / "linear"), "accounting build failed linear controls")
 
 
+def integrated(root):
+    """Compare every sample and both checkpoints for the full integrated build."""
+    original, corrected = root / "v4", root / "reference"
+    old, new = [json.loads((folder / "manifest.json").read_text())["records"]
+                for folder in (original, corrected)]
+    print()
+    print("| Run | Samples | Old peak residual | New peak residual | Matched cell arrays |")
+    print("| --- | ---: | ---: | ---: | ---: |")
+    for case, n, seed in PILOTS:
+        key = ("m" if case == "turbulent" else "h") + f"{n}s{seed}"
+        peaks = []
+        last, total = None, 0
+        for part, t0, t1 in [("pilots", 0, 10), ("extensions", 10, 60)]:
+            file = part + "/" + key + ".txt"
+            a, b = [read(folder / file, case, n, seed, t0, t1)[0] for folder in (original, corrected)]
+            if last:
+                require(last == (a[0], b[0]), "mismatched restart sample")
+            total += len(a) - int(last is not None)
+            last = a[-1], b[-1]
+            record = new[file]
+            require(record["v4_checkpoint_sha256"] == old[file]["checkpoint_sha256"]
+                    and re.fullmatch("[0-9a-f]{64}", record["cells_sha256"])
+                    and record["cells_sha256"] == record["v4_cells_sha256"], "changed cell record")
+            peaks.append(compare(a, b))
+        before, after = map(max, zip(*peaks))
+        require(total == 241 and (before >= 1e-9) == (n == 16), "original budget verdict changed")
+        print(f"| {key} | {total} | {before:.4g} | {after:.4g} | 2 / 2 |")
+
+
 if __name__ == "__main__":
     replay(ROOT)
+    integrated(ROOT)

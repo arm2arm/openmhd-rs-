@@ -1,3 +1,22 @@
+# Changes in version 22, 26 December 2026
+
+- §3.8, Table 5 and Figure 15 compare four periodic MRI methods over the
+  same four time blocks, two seeds and two grids. The heat correction
+  preserves the cells and reduces the worst original energy residual by
+  a factor of 65. The grid and time criteria never pass together.
+  The original discretisation with the corrected heat sum remains the
+  periodic reference. [Rebuild the table and compare the trials](../../benchmarks/discs/magnetic-disc/RECOVERY.md).
+- §3.9 and Figures 16–17 give the [stratified magnetic tests](../../benchmarks/discs/stratified-magnetic/README.md).
+  The finest linear growth rate is 0.74986 Ω. The short 3D response
+  agrees within 2.65% between the two finest meshes. The archive retains
+  the stopped channel and the coarse grid's incorrect sign of the change.
+- The two stratified gas checks bring the roadmap to 120 of 142.
+  Table 24 retains the earlier count of 118 at its stated cutoff.
+  M6a remains at five of ten. No saturated turbulence, dust coupling
+  or wind is inferred from the stratified magnetic gas tests.
+- The 81-page draft has 128 cited keys. The [editorial review](REVIEW.md)
+  still lists open author, contribution and funding questions.
+
 # Changes in version 21, 26 December 2026
 
 - §3.8 and Tables 5–6 separate the linear MRI result from the failed
