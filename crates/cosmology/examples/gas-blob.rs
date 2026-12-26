@@ -3,8 +3,12 @@
 //! Fixed-mesh cases accept `--frames new-file.csv` to save each cell at the
 //! initial time and after each complete step. In simulation units, g-prefixed
 //! coordinates locate generators and the other coordinates locate centroids.
+//! The magnetic pair also accepts `--surface new-file.txt` for the conservative
+//! subvolume checks in benchmarks/gravity/blob-surface/PROTOCOL.md.
 #[path = "gas_blob/moving.rs"]
 mod moving;
+#[path = "gas_blob/surface.rs"]
+mod surface;
 use cosmology::{ComovingParticle, EntityId, ParticleId, ParticleMesh, Vec3};
 use galaxy_types::CellId;
 use mhd_core::{Conservative, IdealGas, Primitive, dot};
@@ -335,7 +339,12 @@ fn write_frame(out: &mut impl Write, step: usize, gas: &PeriodicMhd3) -> Result<
     Ok(())
 }
 
-fn run_case(gravity: bool, guide: Vec3, frames_path: Option<&str>) -> Result<()> {
+fn run_case(
+    gravity: bool,
+    guide: Vec3,
+    frames_path: Option<&str>,
+    surface_path: Option<&str>,
+) -> Result<()> {
     let mut gas = gas(guide, [0.; 3])?;
     let mut budget = Budget::new(&gas, guide);
     budget.observe_endpoint(&gas)?;
@@ -367,12 +376,21 @@ fn run_case(gravity: bool, guide: Vec3, frames_path: Option<&str>) -> Result<()>
     } else {
         Vec::new()
     };
+    let mut surface = surface_path
+        .map(|path| surface::Record::create(path, gravity, &gas, &field))
+        .transpose()?;
     for step in 1..=STEPS {
         let update = (|| -> Result<()> {
             if gravity {
                 budget.kick(&mut gas, &field)?;
             }
-            let (report, predictor) = gas.step_with_predictor(DT)?;
+            let (report, predictor) = if let Some(record) = &mut surface {
+                let (report, predictor, ledger) = gas.step_with_face_ledger_and_predictor(DT)?;
+                record.faces(step, &report, &ledger)?;
+                (report, predictor)
+            } else {
+                gas.step_with_predictor(DT)?
+            };
             budget.observe(
                 &predictor.cells,
                 &predictor.field,
@@ -387,9 +405,15 @@ fn run_case(gravity: bool, guide: Vec3, frames_path: Option<&str>) -> Result<()>
             Ok(())
         })();
         update.map_err(|e| format!("step {step}: {e}"))?;
+        if let Some(record) = &mut surface {
+            record.frame(step, &gas, &field)?;
+        }
         if let Some(out) = &mut frames {
             write_frame(out, step, &gas)?;
         }
+    }
+    if let Some(record) = surface {
+        record.finish()?;
     }
     if let Some(out) = &mut frames {
         out.flush()?;
@@ -407,7 +431,7 @@ fn run_case(gravity: bool, guide: Vec3, frames_path: Option<&str>) -> Result<()>
     Ok(())
 }
 
-const USAGE: &str = "usage: gas-blob {gravity|control|magnetic-gravity|magnetic-control} [--frames CSV] | moving-{equal,mixed,restart,control} | --registration";
+const USAGE: &str = "usage: gas-blob {gravity|control|magnetic-gravity|magnetic-control} [--frames CSV | --surface FILE (magnetic cases only)] | moving-{equal,mixed,restart,control} | --registration";
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
@@ -420,9 +444,12 @@ fn main() -> Result<()> {
                 "gravity" | "control" | "magnetic-gravity" | "magnetic-control"
             ) =>
         {
-            let frames = match options {
-                [] => None,
-                [flag, path] if flag == "--frames" => Some(path.as_str()),
+            let (frames, surface) = match options {
+                [] => (None, None),
+                [flag, path] if flag == "--frames" => (Some(path.as_str()), None),
+                [flag, path] if flag == "--surface" && arg.starts_with("magnetic-") => {
+                    (None, Some(path.as_str()))
+                }
                 _ => return Err(USAGE.into()),
             };
             println!("case {arg}");
@@ -432,7 +459,7 @@ fn main() -> Result<()> {
             } else {
                 [0.; 3]
             };
-            run_case(arg.ends_with("gravity"), guide, frames)?;
+            run_case(arg.ends_with("gravity"), guide, frames, surface)?;
         }
         _ => return Err(USAGE.into()),
     }
