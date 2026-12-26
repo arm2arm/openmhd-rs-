@@ -9,7 +9,7 @@ use mhd_vector_pot::{
 use moving_mesh::parallel::{peers, with_threads};
 use std::f64::consts::TAU;
 
-const FORMAT: u64 = 0x4d52494449534301;
+const FORMAT: u64 = 0x4d52494449534302;
 const FIELD: f64 = 0.9682458365518543 / TAU; // sqrt(15/16) / (2 pi)
 const HEADER: &str = "time steps rho_min p_min pressure energy maxwell reynolds y_fraction bx by ux uy field_max magnetic phi_rms centred face face_rms mass px py pz total mean_error net_gravity gravity_balance potential gravity_work background shear cooled seam orbit";
 
@@ -256,8 +256,9 @@ impl Case<'_> {
         } else {
             0.05
         }) / self.n as f64;
-        let mut dt = max_dt;
         for tick in start + 1..=4 * end {
+            // Resume at the same proposal as the uninterrupted trajectory.
+            let mut dt = max_dt;
             let target = tick as f64 * 0.25;
             while s.snapshot().time < target {
                 let remaining = target - s.snapshot().time;

@@ -21,7 +21,8 @@ pub struct Disc {
     pub gravity: Gravity,
     /// The thermal decay time is beta / Omega.
     pub beta: Option<f64>,
-    /// Use limited face states and grid-scale fourth differences of A and phi.
+    /// Limit face states, diffuse pressure jumps conservatively and damp
+    /// grid-scale variations of A and phi with fourth differences.
     pub regularize: bool,
 }
 
@@ -138,7 +139,14 @@ impl Mesh {
             }
             let ky = TAU * signed(iy, ny) / ly;
             let kz = TAU * signed(iz, nz) / lz;
-            let label = signed(ix, nx) + c.shear() * self.time * signed(iy, ny) * lx / ly;
+            // Assign opposite signs to conjugates on the radial Nyquist
+            // plane, even when the shear offset rounds to a whole period.
+            let base = if 2 * ix == nx && ky < 0. {
+                -(ix as f64)
+            } else {
+                signed(ix, nx)
+            };
+            let label = base + c.shear() * self.time * signed(iy, ny) * lx / ly;
             let count = nx as f64;
             let radial = label - count * (label / count).round();
             let kx = TAU * radial / lx;

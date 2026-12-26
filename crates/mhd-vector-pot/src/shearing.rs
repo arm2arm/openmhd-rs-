@@ -145,6 +145,12 @@ impl Mesh {
                 cell.conserved.map(|v| v / self.volume),
                 self.field(state, mean, i),
             )
+            .map_err(|why| {
+                format!(
+                    "{why} in cell {i}, density {}",
+                    cell.conserved[0] / self.volume
+                )
+            })
         })
     }
 }
@@ -440,6 +446,13 @@ impl Config {
             let flux = riemann(eos, left, right, f.normal, [0.; 3])?;
             let mut row = [0.; 9];
             row[..5].copy_from_slice(&flux.fluid);
+            if disc.regularize {
+                // Equal and opposite heat transfer, including across a shearing
+                // seam. Leave pressure-balanced contacts and mass flux alone.
+                let (p, r) = (q[i].pressure, q[j].pressure);
+                let sensor = (p - r).abs() / (p + r);
+                row[4] += 0.25 * flux.max_speed * sensor * (p - r) / (self.gamma - 1.);
+            }
             row[5..8].copy_from_slice(&flux.electromotive);
             row[8] = flux.max_speed;
             Ok(row)

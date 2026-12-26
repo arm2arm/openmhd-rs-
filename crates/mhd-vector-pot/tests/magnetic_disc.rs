@@ -219,3 +219,44 @@ fn rollback_and_coupled_restart_across_layouts() {
         assert!(ShearingBox::new_disc(config(4), disc, |_| rest()).is_err());
     }
 }
+
+#[test]
+fn pressure_jump_exchanges_energy_without_creating_heat() {
+    // At a step the limited and unlimited traces may differ. Check the
+    // direction, conservation and the pressure-balanced control directly.
+    let mut c = config(1);
+    c.orbit.shear = 0.;
+    c.mean = [0.; 3];
+    for contact in [false, true] {
+        let mut sim = ShearingBox::new_disc(
+            c,
+            Disc {
+                regularize: true,
+                ..Disc::default()
+            },
+            |[x, _, _]| {
+                let ratio = if x < 0. { 1. } else { 2. };
+                Initial {
+                    density: ratio,
+                    pressure: if contact { 1. } else { ratio },
+                    ..rest()
+                }
+            },
+        )
+        .unwrap();
+        sim.step(1e-4).unwrap();
+        let q = sim.primitives().unwrap();
+        if contact {
+            for cell in q {
+                small(cell.pressure - 1., 1e-12);
+            }
+        } else {
+            assert!(q[3].pressure > 1. && q[4].pressure < 2.);
+        }
+        let d = sim.diagnostics().unwrap();
+        for r in d.budget {
+            small(r, 1e-12);
+        }
+        println!("JUMP {contact} {:.12e}", d.budget[4]);
+    }
+}
