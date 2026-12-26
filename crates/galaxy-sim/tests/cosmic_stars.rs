@@ -16,6 +16,10 @@ use galaxy_sim::{
 };
 use galaxy_types::{CellId, EntityId};
 
+#[path = "../examples/cosmic-box.rs"]
+#[allow(dead_code)]
+mod driver;
+
 const BOX: Domain = Domain::cube(1.0, true);
 const START: f64 = 0.01;
 const END: f64 = 0.010_000_1;
@@ -257,6 +261,26 @@ fn source_rejection_does_not_consume_a_draw_or_an_endpoint() {
 }
 
 #[test]
+fn ordinary_hot_gas_cools_without_any_stellar_transfers() {
+    let mut run = dense();
+    for q in &mut run.gas.cells {
+        q.tracers[1] = 0.0;
+        q.energy += q.mass * START.powi(2) * neutral_energy(1.0e6) / 1e6;
+    }
+    run.gas.trust_entropy(run.gas.faint);
+    run.enable_stars(CONFIG).unwrap();
+    run.step(END).unwrap();
+    let b = run.sources().unwrap().last;
+    assert!(b.cooled > 0.0 && b.scaled_thermal < 0.0);
+    assert_eq!((b.formed, b.expected, b.drawn), (0.0, 0.0, 0.0));
+    assert_eq!(
+        (b.new_metals, b.supernovae, b.stellar_thermal),
+        (0.0, 0.0, 0.0)
+    );
+    assert!(run.stars().is_empty());
+}
+
+#[test]
 fn no_draw_keeps_the_gas_but_regulates_it() {
     let mut run = dense();
     run.enable_stars(StarConfig {
@@ -334,4 +358,50 @@ fn unsupported_source_epochs_and_peer_layouts_are_refused() {
     }) {
         assert!(refused);
     }
+}
+
+#[test]
+fn dense_driver_records_births_and_resumes_only_in_the_same_mode() {
+    let temp = std::env::temp_dir().join(format!("cosmic-stars-{}", std::process::id()));
+    std::fs::create_dir(&temp).unwrap();
+    let mut args = [
+        "stars-zero-uv",
+        "--dense",
+        "4",
+        "0.0100001",
+        "1",
+        temp.to_str().unwrap(),
+        "0.678",
+        "1e-12",
+        "17",
+    ]
+    .map(str::to_owned);
+    driver::run(&args).unwrap();
+    let restart = temp.join("restart.bin");
+    let bytes = std::fs::read(&restart).unwrap();
+    assert!(bytes.starts_with(&Universe::STELLAR_MAGIC));
+    args[8] = "18".into();
+    assert!(driver::run(&args).is_err());
+    args[0] = "gas".into();
+    assert!(driver::run(&args[..6]).is_err());
+    assert_eq!(std::fs::read(&restart).unwrap(), bytes);
+    args[0] = "stars-zero-uv".into();
+    args[8] = "17".into();
+    args[3] = "0.0100002".into();
+    driver::run(&args).unwrap();
+    let steps = std::fs::read_to_string(temp.join("sources.tsv")).unwrap();
+    assert_eq!(steps.lines().count(), 3);
+    for (index, row) in steps.lines().skip(1).enumerate() {
+        let columns: Vec<_> = row.split('\t').collect();
+        assert_eq!(
+            columns.len(),
+            steps.lines().next().unwrap().split('\t').count()
+        );
+        assert_eq!(columns[0].parse::<usize>().unwrap(), index + 1);
+        assert!(columns[4].parse::<f64>().unwrap() > 0.0);
+        assert!(columns[6].parse::<f64>().unwrap() > 0.0);
+    }
+    let births = std::fs::read_to_string(temp.join("births.tsv")).unwrap();
+    assert_eq!(births.lines().count(), 1 + 2 * COUNT);
+    std::fs::remove_dir_all(temp).unwrap();
 }
