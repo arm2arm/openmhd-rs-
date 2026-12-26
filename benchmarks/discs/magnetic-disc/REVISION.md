@@ -44,3 +44,18 @@ conservation across a jump, uniform flow, the direction of diffusive
 mass transfer and all existing prerequisites before the same short
 runs. Rerun the same two seeds and hydrodynamic control. Leave all
 physical parameters and limits unchanged.
+
+## Protecting smooth self-gravitating waves
+
+Version 3 (c2658bf0) stopped at the work and heat preflight. The
+positive cooling and positive gravitational work assertion failed.
+Diffusing mass in a smooth density wave can move it uphill in the
+potential even at rest. Do not run that version's channel or pilots.
+
+In version 4 keep the paired flux blend for sharp features, with a
+dead band for adjacent states that differ by at most 25% of the smaller
+value. In terms of the relative jump s = |a − b| / (a + b), use
+clamp((s − 1/9) / (1/3 − 1/9), 0, 1) squared. The amplitude of the
+smooth gravity test is 10% and the factor of two fallback is unchanged.
+Measure cooling and work separately before their joint assertion. Keep
+the original tests, inputs, thresholds and stop rules.
