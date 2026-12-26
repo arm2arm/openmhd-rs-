@@ -70,8 +70,9 @@ leaves acceptance to the [recorded decision](../../tests/reference/m1_final_acce
 The [table generator](report.py) reads independent M1 measurements and runs
 the original Drift reviewer on the 24 staging rows and four endpoints. The
 first table gives the regular unboosted reference errors and the worst loop
-difference among eight boost pairs. The second reports the normalized
-density discrepancy, maximum stage budget error and three dimensionless
+difference among eight boost pairs. The second reports the [mean absolute
+density difference on the common grid](../m2/c03/review_c03_fields.py),
+maximum normalized stage budget error and three dimensionless
 endpoint RMS divergences. The cell estimator fits a least-squares gradient.
 The other two sum normal fluxes over faces using arithmetic and limited
 reconstructed fields. The [operator definitions](../m2/paired-divergence/PROTOCOL.md)
@@ -101,7 +102,8 @@ Drift passed 6/6 deciding checks over 28 cases, including 8 boost comparisons.
 For each centroid-regularized trace the driver integrates the analytic
 density over the final Voronoi intervals. L1 is the width-weighted absolute
 error and L2 is the square root of the width-weighted squared error.
-The remaining columns are the largest reported step drifts. L2 is an
+Mass and energy drifts are relative to their initial totals. The largest
+absolute momentum drift is divided by the initial mass. L2 is an
 additional diagnostic with no new pass threshold.
 
 | Flow | N | Density L1 | Density L2 | Mass drift | Momentum drift | Energy drift |
@@ -114,6 +116,15 @@ additional diagnostic with no new pass threshold.
 | sod | 64 | 0.01192 | 0.0211 | 3.947e-15 | 6.770e-17 | 5.299e-15 |
 
 ### Limits on a magnetic interpretation
+
+The tests do not supply every [diagnostic](../../docs/VALIDATION.md#diagnostics-required-in-every-physics-case)
+for every problem. For both the [orbital wave](../m4/orbital-wave/PROTOCOL.md)
+and [slab](../m4/magnetic-collapse/PROTOCOL.md), the 8³ and 16³ pilot results
+were known when the limits were set. Only 32³ was unseen. The orbital wave
+checks mass, vertical momentum, pressure and residuals. It lacks a complete
+energy ledger for the orbital sources, paired divergence, a gauge comparison
+and a transformed boost comparison. Its linear growth result cannot supply
+those checks.
 
 [Paired divergence](../m2/deforming-ladder/c4/DIVERGENCE.md) compares each
 operator with itself on the exact field. The older raw trend fails in
