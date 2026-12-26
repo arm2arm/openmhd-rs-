@@ -283,6 +283,8 @@ jobs:
           git fetch --quiet --depth 1 origin a79e223d681b97d431cab9688beb9636a102027d
           15e91d3ebeb35c3ef0d85e63e8c8179c4817b02d 132620df41d7a87449ff875e2b5a9adee982ad87
           420f7dcdbbe511d84bec0234776ff047d60a687e 3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af
+      - name: Reproduce the M5 scientific release tables and recorded decisions
+        run: python3 -B benchmarks/m5/reproduce.py
       - name: Replay the other archived evidence
         run: python3 -B benchmarks/replay_archives.py
 

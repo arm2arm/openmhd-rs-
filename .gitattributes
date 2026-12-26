@@ -3,3 +3,15 @@
 tests/reference/m1_final_acceptance/** -text
 docs/galaxy/results/orszag_tang_mesh_movie/** -text
 docs/galaxy/results/orszag_tang_mesh_movie/**/metrics.csv whitespace=cr-at-eol
+
+# The source release omits historical bundles that embed native executables.
+# Keep the original receipts and binaries available through Git history.
+/docs/galaxy/results/dynamic_tessellation3/measurements.tar.gz export-ignore
+/docs/galaxy/results/m2a_general_20261125/predicate-budget-build.tar.gz export-ignore
+/docs/galaxy/results/m2b_closure/prerequisites.tar.gz export-ignore
+/docs/galaxy/results/m2c_centroid/measurements.tar.gz export-ignore
+/docs/galaxy/results/m2c_moving/face-motion-detailed.tar.gz export-ignore
+/docs/galaxy/results/m2c_moving/face-motion-initial.tar.gz export-ignore
+/docs/galaxy/results/m2c_moving/point-cdot.tar.gz export-ignore
+/docs/galaxy/results/m2c_moving/shared-face/build-map.tar.gz export-ignore
+/tests/reference/m3_indexed_geometry/indexed-periodic-geometry.tar.gz export-ignore
