@@ -4,7 +4,7 @@ use super::{CellState3, Config, Disc, Exchange, Gravity, OrbitalShear3, Shearing
 use crate::general::{Simulation, checkpoint::executable_fingerprint};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 
-const FORMAT: u64 = 0x5348_4541_5200_0003;
+const FORMAT: u64 = 0x5348_4541_5200_0004;
 
 impl ShearingBox {
     pub fn checkpoint(&self) -> Result<Vec<u8>, String> {

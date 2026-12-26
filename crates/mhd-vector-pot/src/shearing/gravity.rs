@@ -21,7 +21,7 @@ pub struct Disc {
     pub gravity: Gravity,
     /// The thermal decay time is beta / Omega.
     pub beta: Option<f64>,
-    /// Limit face states, diffuse pressure jumps conservatively and damp
+    /// Limit face states, blend towards first order at steep jumps and damp
     /// grid-scale variations of A and phi with fourth differences.
     pub regularize: bool,
 }

@@ -11,7 +11,7 @@ use crate::gauge::Cleaning;
 use crate::moving3::{CellState3, OrbitalShear3};
 pub use gravity::{Disc, Field, Gravity};
 pub use mesh::Mesh;
-use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann};
+use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
 use moving_mesh::parallel::{self, peers};
 
 #[derive(Clone, Copy, Debug)]
@@ -446,15 +446,31 @@ impl Config {
             let flux = riemann(eos, left, right, f.normal, [0.; 3])?;
             let mut row = [0.; 9];
             row[..5].copy_from_slice(&flux.fluid);
-            if disc.regularize {
-                // Equal and opposite heat transfer, including across a shearing
-                // seam. Leave pressure-balanced contacts and mass flux alone.
-                let (p, r) = (q[i].pressure, q[j].pressure);
-                let sensor = (p - r).abs() / (p + r);
-                row[4] += 0.25 * flux.max_speed * sensor * (p - r) / (self.gamma - 1.);
-            }
             row[5..8].copy_from_slice(&flux.electromotive);
             row[8] = flux.max_speed;
+            if disc.regularize {
+                // One weight for every conserved quantity and the EMF. Fall
+                // back to cell averages at a factor of two contrast. The
+                // correction is quadratic in the sensor in smooth flow.
+                let jump = |a: f64, b: f64| (a - b).abs() / (a + b);
+                let sensor =
+                    jump(q[i].density, q[j].density).max(jump(q[i].pressure, q[j].pressure));
+                let weight = (3. * sensor).min(1.).powi(2);
+                if weight > 0. {
+                    let average = |k: usize| Primitive {
+                        velocity: plus(q[k].velocity, -1., mesh.auxiliary(x(k))),
+                        ..q[k]
+                    };
+                    let low = riemann_rusanov(eos, average(i), average(j), f.normal, [0.; 3])?;
+                    for (v, base) in row[..8]
+                        .iter_mut()
+                        .zip(low.fluid.into_iter().chain(low.electromotive))
+                    {
+                        *v = (1. - weight) * *v + weight * base;
+                    }
+                    row[8] = row[8].max(low.max_speed);
+                }
+            }
             Ok(row)
         };
         let faces = peers::try_own_shared(

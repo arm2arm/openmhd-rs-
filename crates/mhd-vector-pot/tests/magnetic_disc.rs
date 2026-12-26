@@ -246,6 +246,8 @@ fn pressure_jump_exchanges_energy_without_creating_heat() {
         .unwrap();
         sim.step(1e-4).unwrap();
         let q = sim.primitives().unwrap();
+        assert!(q[3].density > 1. && q[4].density < 2.);
+        small(q.iter().map(|p| p.density).sum::<f64>() - 96., 1e-12);
         if contact {
             for cell in q {
                 small(cell.pressure - 1., 1e-12);
