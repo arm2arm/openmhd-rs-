@@ -23,3 +23,24 @@ at each output tick, including after a restart.
 Repeat the prerequisite controls and short pilots. The long interval
 stays conditional on passing the short pilots. Report stopped cases
 even if a later method succeeds.
+
+## Third discretisation
+
+Registered before running version 3. In version 2 (21f6e72d) the coarse
+minimum pressure at t = 7.5 rose from 0.048 to 0.61, while the minimum
+density fell from about 0.40 to 0.045. Both seeds then stopped with
+negative density at about t = 7.6. A pressure-only transfer does not
+protect the mass update. Keep these results, including the finer pilots
+still running at registration.
+
+Replace that extra scalar heat flux with a conservative blend of the
+limited high-order flux and a first-order local Lax–Friedrichs flux
+from cell averages in the peculiar frame. Blend **all** gas fluxes
+and the face electromotive term with the same weight. Use the larger
+relative jump in pressure or density, scaled to reach full weight at
+a factor of two contrast and squared below that. Exactly uniform
+pressure and density leave the high-order method intact. Check
+conservation across a jump, uniform flow, the direction of diffusive
+mass transfer and all existing prerequisites before the same short
+runs. Rerun the same two seeds and hydrodynamic control. Leave all
+physical parameters and limits unchanged.
