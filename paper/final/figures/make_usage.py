@@ -56,4 +56,4 @@ for (unit, scale, series, extra), (top, low), rows in zip(columns, panels.T, (ho
     low.xaxis.set_major_locator(mdates.DayLocator(bymonthday=(3, 18)))
     low.xaxis.set_major_formatter(mdates.DateFormatter("%-d %b"))
     print(unit, total[-1])
-figure.savefig(HERE / "v13_usage.pdf", bbox_inches="tight", pad_inches=0.03)
+figure.savefig(HERE / "v21_usage.pdf", bbox_inches="tight", pad_inches=0.03)

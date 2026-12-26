@@ -1,3 +1,20 @@
+# Changes in version 21, 26 December 2026
+
+- §3.8 and Tables 5–6 separate the linear MRI result from the failed
+  saturation test. All five runs reached Ωt = 60. The two finer energy
+  budgets and both ratios between grids exceed the registered limits.
+- §8, Table 17 and Figure 36 include the completed finer gas disc.
+  The balance passes but the sound speed differs by 26.4% against 10%.
+  Table 19 compares the published vertical equilibrium with two
+  calculations and identifies the exploratory normalisation.
+- §9, Figures 41–43 and Appendix E use the public graph snapshot at
+  `8ed8270a`. Tables 20–22 and 24–25 and the catalogue rebuild from the
+  archived counters and graph. The roadmap has 118 of 142 items checked.
+  The 19.318 billion tokens and estimated 88,400 core-hours have different
+  cutoffs. The graph covers 105 cited works, ten named methods and 54 components.
+- The 78-page draft has 128 cited keys. The author, contribution and funding
+  questions in the [review](REVIEW.md) remain open.
+
 # Changes in version 20, 26 December 2026
 
 - §8 defines the initial sound length H₀, shows the three boundary conditions and

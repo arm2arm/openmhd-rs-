@@ -27,12 +27,20 @@ def maps(path, out):
 
 
 def curves(folder, out):
-    runs = [("a", "A, $\\beta=10$", "#2a78d6"), ("c", "C, $\\beta=20$", "#eb6834"), ("d", "D, with dust", "#1baf7a")]
+    runs = [("a", "A, $\\beta=10$", "#2a78d6"), ("c", "C, $\\beta=20$", "#eb6834"), ("d", "D, with dust", "#1baf7a"),
+            ("b", "B, finer", "#873eb4")]
     f, ax = plt.subplots(1, 3, figsize=(7.2, 2.3), layout="constrained")
     for name, label, colour in runs:
         path = Path(folder) / f"{name}-long" / "history.tsv"
         path = path if path.exists() else Path(folder) / name / "history.tsv"
+        if not path.exists():
+            archived = name + ("-long" if name in ("a", "c") else "")
+            path = Path(folder) / f"{archived}.tsv.gz"
         r = np.genfromtxt(path, names=True, delimiter="\t")
+        # A restart can repeat the last output time. Use the same rule as the reducer.
+        if np.any(np.diff(r["time"]) < 0):
+            raise ValueError(f"{path} has out-of-order samples")
+        r = r[np.r_[np.diff(r["time"]) > 0, True]]
         t = r["time"] / (2 * np.pi)
         # Means over three orbits, because the stress oscillates.
         n = 189
@@ -53,7 +61,7 @@ def curves(folder, out):
     for a in ax:
         a.set_xlabel("orbits")
         a.spines[["top", "right"]].set_visible(False)
-    ax[1].legend(*ax[0].get_legend_handles_labels(), frameon=False, fontsize=7.5)
+    ax[1].legend(*ax[0].get_legend_handles_labels(), loc="upper right", frameon=False, fontsize=7)
     ax[2].legend(frameon=False, fontsize=7.5)
     f.savefig(out)
 

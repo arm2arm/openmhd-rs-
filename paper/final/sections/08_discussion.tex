@@ -3,12 +3,15 @@
 
 The code has a verified core and a well-defined set of open problems. The core covers the 2.5D reference, the 3D
 geometry and operators, smooth fields on deforming meshes, waves with three prescribed 3D mesh motions, self-gravity with refinement
-and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). Eight limitations constrain what can be claimed today.
+and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). Nine limitations constrain what can be claimed today.
 
 \begin{enumerate}
   \item \textbf{The wave tests prescribe the mesh motion.} A stronger wave on cells following the gas
     exceeded the local divergence limit. The gauge comparison missed its order target.
     Magnetic collapse is tested only for a slab at moderate density.
+  \item \textbf{Magnetic saturation fails the grid test.} Linear growth and outward transport
+    survive the coupling to gravity and cooling, but the stress ratio changes by a factor
+    of 2.534. Both finer runs also miss the energy limit (\S\ref{sec:coupledmri}).
   \item \textbf{The magnetic solver still replicates data.} Each rank keeps every cell's state and measures.
     Doubling the nodes from four to eight speeds up the magnetic interval by only $1.29\times$ with reuse.
     The separate gas solver scales up to 256 processes in our tests (\S\ref{sec:ranks}).
@@ -22,6 +25,7 @@ and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). 
     the starburst still rises with resolution. Only one pair tests the bar at higher resolution.
   \item \textbf{The dust height depends on the box width.} A common mixing coefficient describes
     the three resolved grain sizes, but the wider box fails both height checks and energy closure.
+    The gas sound speed also fails the resolution test without dust.
   \item \textbf{The share of the AI agents cannot be measured.} The record is observational, the transcripts are incomplete, and the
     controlled comparison has not been carried out.
 \end{enumerate}
