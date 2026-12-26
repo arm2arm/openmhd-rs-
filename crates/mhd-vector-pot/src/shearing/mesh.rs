@@ -1,0 +1,190 @@
+//! Exact Voronoi geometry of the lattice advected by the background orbit.
+//! The radial neighbours change as rows slide past one another. All sites
+//! remain centroids by inversion symmetry, including at a change of contact.
+
+use super::{Config, Vec3};
+use mhd_core::dot;
+
+#[derive(Clone, Copy, Debug)]
+pub(super) struct Face {
+    pub shift: [isize; 3],
+    pub offset: Vec3,
+    pub normal: Vec3,
+    pub area: f64,
+    pub weight: f64,
+}
+
+/// Geometry and auxiliary velocity grid at one Runge–Kutta evaluation.
+#[derive(Clone, Debug)]
+pub struct Mesh {
+    config: Config,
+    time: f64,
+    pub(super) spacing: Vec3,
+    pub(super) volume: f64,
+    pub(super) faces: Vec<Face>,
+    upper: isize,
+    fraction: f64,
+}
+
+impl Config {
+    pub fn mesh(self, time: f64) -> Result<Mesh, String> {
+        let [nx, ny, nz] = self.cells;
+        let size = nx.checked_mul(ny).and_then(|n| n.checked_mul(nz));
+        if nx < 4
+            || ny < 4
+            || (nz != 1 && nz < 4)
+            || size.is_none_or(|n| n > isize::MAX as usize / 128)
+            || !self.lengths.iter().all(|l| l.is_finite() && *l > 0.)
+            || !self.orbit.rate.is_finite()
+            || self.orbit.rate < 0.
+            || !self.orbit.shear.is_finite()
+            || self.orbit.shear >= 2.
+            || !self.mean.iter().all(|b| b.is_finite())
+            || !self.vertical_speed.is_finite()
+            || !time.is_finite()
+        {
+            return Err("invalid shearing lattice, background or time".into());
+        }
+        let [a, b, c] = std::array::from_fn(|i| self.lengths[i] / self.cells[i] as f64);
+        let volume = a * b * c;
+        // The clipped faces below suffice for a >= b. More distant columns
+        // could create faces on a narrow radial lattice.
+        let shear = self.shear();
+        let phase = shear * time * a / b;
+        let jump = shear * self.lengths[0];
+        if a < b
+            || !volume.is_normal()
+            || volume <= 0.
+            || !phase.is_finite()
+            || phase.abs() >= (1u64 << 48) as f64
+            || !jump.is_finite()
+            || !(jump * time).is_finite()
+            || !(self.vertical_speed * time).is_finite()
+        {
+            return Err("shearing box needs dx >= dy and a representable image phase".into());
+        }
+        let mut upper = phase.ceil() as isize;
+        let mut fraction = upper as f64 - phase;
+        // A nonzero phase below one ulp of a row can round its complement
+        // to a full row. Canonicalize the tie to a single radial face.
+        if fraction * b == b {
+            upper -= 1;
+            fraction = 0.;
+        }
+        let d = fraction * b;
+        let dimensions = if nz == 1 { 2. } else { 3. };
+        let mut faces = Vec::with_capacity(4);
+        let mut add = |shift, offset: Vec3, area: f64| -> Result<(), String> {
+            let distance = dot(offset, offset).sqrt();
+            let weight = area * distance / (2. * dimensions * volume);
+            if !(area > 0. && weight > 0. && weight.is_finite() && distance.is_normal()) {
+                return Err("invalid sheared Voronoi face".into());
+            }
+            faces.push(Face {
+                shift,
+                offset,
+                normal: offset.map(|v| v / distance),
+                area,
+                weight,
+            });
+            Ok(())
+        };
+        // One orientation per face. The two radial bisectors meet at
+        // y = d - b/2. Their projected lengths are b-d and d.
+        add([1, upper, 0], [a, d, 0.], c * (b - d) * a.hypot(d) / a)?;
+        if d > 0. {
+            add(
+                [1, upper - 1, 0],
+                [a, d - b, 0.],
+                c * d * a.hypot(d - b) / a,
+            )?;
+        }
+        add([0, 1, 0], [0., b, 0.], c * (a - d * (b - d) / a))?;
+        if nz > 1 {
+            add([0, 0, 1], [0., 0., c], a * b)?;
+        }
+        Ok(Mesh {
+            config: self,
+            time,
+            spacing: [a, b, c],
+            volume,
+            faces,
+            upper,
+            fraction,
+        })
+    }
+}
+
+impl Mesh {
+    pub fn volume(&self) -> f64 {
+        self.volume
+    }
+
+    /// Site in the primary box. x is centred, y and z start at zero.
+    pub fn position(&self, cell: usize) -> Vec3 {
+        let [nx, ny, nz] = self.config.cells;
+        assert!(cell < nx * ny * nz);
+        let [a, b, c] = self.spacing;
+        let [lx, ly, lz] = self.config.lengths;
+        let x = (cell % nx) as f64 * a + 0.5 * (a - lx);
+        let y = ((cell / nx % ny) as f64 + 0.5) * b;
+        let z = ((cell / (nx * ny)) as f64 + 0.5) * c;
+        [
+            x,
+            (y - self.config.shear() * self.time * x).rem_euclid(ly),
+            (z + self.config.vertical_speed * self.time).rem_euclid(lz),
+        ]
+    }
+
+    /// Unwrapped position and azimuthal velocity jump of the radial copy.
+    /// The residual potential, cleaning scalar, magnetic field and peculiar
+    /// velocity are unchanged. The physical momentum and energy are boosted.
+    pub fn image(&self, mut position: Vec3, copies: i32) -> (Vec3, f64) {
+        let dx = f64::from(copies) * self.config.lengths[0];
+        let jump = -self.config.shear() * dx;
+        position[0] += dx;
+        position[1] += jump * self.time;
+        (position, jump)
+    }
+
+    /// The exact affine auxiliary field. Its only nonzero gradient is
+    /// dU_y/dx = -q Ω. No periodic interpolation of the velocity jump.
+    pub fn auxiliary(&self, x: f64) -> Vec3 {
+        [0., -self.config.shear() * x, self.config.vertical_speed]
+    }
+
+    pub(super) fn adjacent(&self, cell: usize, shift: [isize; 3]) -> usize {
+        let [nx, ny, nz] = self.config.cells;
+        let wrap = |a: usize, s: isize, n: usize| (a as isize + s).rem_euclid(n as isize) as usize;
+        let i = wrap(cell % nx, shift[0], nx);
+        let j = wrap(cell / nx % ny, shift[1], ny);
+        let k = wrap(cell / (nx * ny), shift[2], nz);
+        (k * ny + j) * nx + i
+    }
+
+    // Central differences at constant *physical* y. On either side of x,
+    // interpolate the two bracketing rows. The image shift is already in
+    // the lattice basis, including at i = 0 and i = nx-1.
+    pub(super) fn gradient<const N: usize>(
+        &self,
+        cell: usize,
+        get: impl Fn(usize) -> [f64; N],
+    ) -> [[f64; N]; 3] {
+        let diff = |s: [isize; 3]| -> [f64; N] {
+            let plus = get(self.adjacent(cell, s));
+            let minus = get(self.adjacent(cell, s.map(|n| -n)));
+            std::array::from_fn(|i| plus[i] - minus[i])
+        };
+        let [a, b, c] = self.spacing;
+        let high = diff([1, self.upper, 0]);
+        let low = diff([1, self.upper - 1, 0]);
+        let x = std::array::from_fn(|i| (high[i] + self.fraction * (low[i] - high[i])) / (2. * a));
+        let y = diff([0, 1, 0]).map(|v| v / (2. * b));
+        let z = if self.config.cells[2] == 1 {
+            [0.; N]
+        } else {
+            diff([0, 0, 1]).map(|v| v / (2. * c))
+        };
+        [x, y, z]
+    }
+}

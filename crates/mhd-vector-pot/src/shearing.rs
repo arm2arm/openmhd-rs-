@@ -1,0 +1,457 @@
+//! Local ideal MHD on a shearing Voronoi lattice, with periodic y and z.
+//!
+//! This is an opt-in solver. It carries the three-dimensional residual vector
+//! potential with a shear-advective gauge and a separate, winding mean field.
+//! Setting nz = 1 gives the 2.5D sheet. See benchmarks/discs/magnetic-shear.
+
+mod checkpoint;
+mod mesh;
+use crate::gauge::Cleaning;
+use crate::moving3::{CellState3, OrbitalShear3};
+pub use mesh::Mesh;
+use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann};
+use moving_mesh::parallel::{self, peers};
+
+#[derive(Clone, Copy, Debug)]
+pub struct Config {
+    pub cells: [usize; 3],
+    pub lengths: Vec3,
+    pub orbit: OrbitalShear3,
+    pub gamma: f64,
+    /// Uniform field at t = 0, not included in the periodic curl.
+    pub mean: Vec3,
+    /// Constant translation of the grid and fluid for a vertical boost.
+    pub vertical_speed: f64,
+}
+
+impl Config {
+    fn shear(self) -> f64 {
+        self.orbit.shear * self.orbit.rate
+    }
+    pub fn mean_at(self, time: f64) -> Vec3 {
+        [
+            self.mean[0],
+            self.mean[1] - self.shear() * time * self.mean[0],
+            self.mean[2],
+        ]
+    }
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct Initial {
+    pub density: f64,
+    pub pressure: f64,
+    /// Relative to the local affine auxiliary velocity.
+    pub peculiar: Vec3,
+    pub potential: Vec3,
+    pub phi: f64,
+}
+
+/// Integrated increments in the rotating box, including all RK weights.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Exchange {
+    pub seam: Conservative,
+    pub orbit: Conservative,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct Diagnostics {
+    pub mean: Vec3,
+    pub minimum_density: f64,
+    pub minimum_pressure: f64,
+    /// Max |div B| using the centred, row-interpolated curl stencil.
+    pub centred: f64,
+    /// Max |div B| from the arithmetic mean at each Voronoi face.
+    pub face: f64,
+    pub budget: Conservative,
+}
+
+/// All data needed at step boundaries. State stores integrated lab-frame
+/// mass, momentum, energy, then point values of the residual A and phi.
+#[derive(Clone, Debug)]
+pub struct Snapshot {
+    pub config: Config,
+    pub time: f64,
+    pub state: Vec<CellState3>,
+    pub initial: Conservative,
+    pub exchange: Exchange,
+}
+
+#[derive(Clone, Debug)]
+pub struct ShearingBox {
+    snapshot: Snapshot,
+    mesh: Mesh,
+    eos: IdealGas,
+}
+
+fn plus<const N: usize>(left: [f64; N], scale: f64, right: [f64; N]) -> [f64; N] {
+    std::array::from_fn(|i| left[i] + scale * right[i])
+}
+
+fn totals(state: &[CellState3]) -> Conservative {
+    state.iter().fold([0.; 5], |s, c| plus(s, 1., c.conserved))
+}
+
+/// The state and oriented ALE flux have the same transformation. The
+/// kinetic cross term uses momentum *before* applying the frame offset.
+pub fn boost(mut q: Conservative, jump: Vec3) -> Conservative {
+    q[4] += dot([q[1], q[2], q[3]], jump) + 0.5 * q[0] * dot(jump, jump);
+    for i in 0..3 {
+        q[i + 1] += q[0] * jump[i];
+    }
+    q
+}
+
+impl Mesh {
+    fn field(&self, state: &[CellState3], mean: Vec3, i: usize) -> Vec3 {
+        let [x, y, z] = self.gradient(i, |j| state[j].potential);
+        plus(mean, 1., [y[2] - z[1], z[0] - x[2], x[1] - y[0]])
+    }
+
+    fn recover(
+        &self,
+        state: &[CellState3],
+        mean: Vec3,
+        eos: IdealGas,
+    ) -> Result<Vec<Primitive>, String> {
+        parallel::try_map(state.len(), |i| {
+            let cell = &state[i];
+            if !cell.phi.is_finite() || !cell.potential.into_iter().all(f64::is_finite) {
+                return Err("nonfinite shearing potential or cleaning scalar".into());
+            }
+            eos.recover(
+                cell.conserved.map(|v| v / self.volume),
+                self.field(state, mean, i),
+            )
+        })
+    }
+}
+
+impl ShearingBox {
+    pub fn new(config: Config, mut initial: impl FnMut(Vec3) -> Initial) -> Result<Self, String> {
+        let mesh = config.mesh(0.)?;
+        let eos = IdealGas::new(config.gamma)?;
+        let n = config.cells.into_iter().product();
+        let data: Vec<_> = (0..n).map(|i| initial(mesh.position(i))).collect();
+        let mut state: Vec<_> = data
+            .iter()
+            .map(|seed| CellState3 {
+                conserved: [0.; 5],
+                potential: seed.potential,
+                phi: seed.phi,
+            })
+            .collect();
+        for (i, seed) in data.into_iter().enumerate() {
+            let q = Primitive {
+                density: seed.density,
+                pressure: seed.pressure,
+                velocity: plus(seed.peculiar, 1., mesh.auxiliary(mesh.position(i)[0])),
+                magnetic: mesh.field(&state, config.mean, i),
+            };
+            state[i].conserved = eos.conservative(q)?.map(|v| v * mesh.volume);
+        }
+        Self::restore(Snapshot {
+            config,
+            time: 0.,
+            initial: totals(&state),
+            state,
+            exchange: Exchange::default(),
+        })
+    }
+
+    pub fn snapshot(&self) -> &Snapshot {
+        &self.snapshot
+    }
+    pub fn mesh(&self) -> &Mesh {
+        &self.mesh
+    }
+
+    /// Rebuild the contacts from absolute time. No cached neighbour list
+    /// or previous processor ownership crosses a restart.
+    fn restore(snapshot: Snapshot) -> Result<Self, String> {
+        let config = snapshot.config;
+        let eos = IdealGas::new(config.gamma)?;
+        let mesh = config.mesh(snapshot.time)?;
+        if snapshot.time < 0.
+            || snapshot.state.len() != config.cells.into_iter().product::<usize>()
+            || !snapshot
+                .initial
+                .iter()
+                .chain(&snapshot.exchange.orbit)
+                .chain(&snapshot.exchange.seam)
+                .all(|x| x.is_finite())
+        {
+            return Err("invalid shear checkpoint".into());
+        }
+        mesh.recover(&snapshot.state, config.mean_at(snapshot.time), eos)?;
+        let system = Self {
+            snapshot,
+            mesh,
+            eos,
+        };
+        system.check_budget()?;
+        Ok(system)
+    }
+
+    pub fn primitives(&self) -> Result<Vec<Primitive>, String> {
+        let s = &self.snapshot;
+        self.mesh
+            .recover(&s.state, s.config.mean_at(s.time), self.eos)
+    }
+
+    fn check_budget(&self) -> Result<Conservative, String> {
+        let s = &self.snapshot;
+        let expected = plus(plus(s.initial, 1., s.exchange.seam), 1., s.exchange.orbit);
+        let budget = plus(totals(&s.state), -1., expected);
+        if budget.iter().enumerate().any(|(i, x)| {
+            !x.is_finite()
+                || x.abs()
+                    > 1e-10
+                        * (1.
+                            + s.initial[i].abs()
+                            + s.exchange.orbit[i].abs()
+                            + s.exchange.seam[i].abs())
+        }) {
+            return Err("unbalanced shearing box update".into());
+        }
+        Ok(budget)
+    }
+
+    pub fn diagnostics(&self) -> Result<Diagnostics, String> {
+        let primitives = self.primitives()?;
+        let m = &self.mesh;
+        let mut out = Diagnostics {
+            mean: [0.; 3],
+            minimum_density: f64::INFINITY,
+            minimum_pressure: f64::INFINITY,
+            centred: 0.,
+            face: 0.,
+            budget: self.check_budget()?,
+        };
+        for (i, q) in primitives.iter().enumerate() {
+            out.mean = plus(out.mean, 1. / primitives.len() as f64, q.magnetic);
+            out.minimum_density = out.minimum_density.min(q.density);
+            out.minimum_pressure = out.minimum_pressure.min(q.pressure);
+            let d = m.gradient(i, |j| primitives[j].magnetic);
+            let trace = d[0][0] + d[1][1] + d[2][2];
+            let mut flux = 0.;
+            for f in &m.faces {
+                let hi = primitives[m.adjacent(i, f.shift)].magnetic;
+                let lo = primitives[m.adjacent(i, f.shift.map(|v| -v))].magnetic;
+                flux += 0.5 * f.area * dot(plus(hi, -1., lo), f.normal);
+            }
+            out.centred = out.centred.max(trace.abs());
+            out.face = out.face.max(flux.abs() / m.volume);
+        }
+        Ok(out)
+    }
+}
+
+type Values = [f64; 8];
+
+fn packed(q: Primitive, aux: Vec3) -> Values {
+    let v = plus(q.velocity, -1., aux);
+    [
+        q.density,
+        v[0],
+        v[1],
+        v[2],
+        q.pressure,
+        q.magnetic[0],
+        q.magnetic[1],
+        q.magnetic[2],
+    ]
+}
+
+fn trace(q: Values, gradient: &[Values; 3], dx: Vec3, sign: f64) -> Primitive {
+    let mut row = q;
+    for k in 0..3 {
+        row = plus(row, 0.5 * sign * dx[k], gradient[k]);
+    }
+    Primitive {
+        density: row[0],
+        velocity: [row[1], row[2], row[3]],
+        pressure: row[4],
+        magnetic: [row[5], row[6], row[7]],
+    }
+}
+
+struct Rate {
+    cells: Vec<CellState3>,
+    exchange: Exchange,
+}
+
+impl Config {
+    fn rates(
+        &self,
+        mesh: &Mesh,
+        time: f64,
+        state: &[CellState3],
+        eos: IdealGas,
+        dt: f64,
+    ) -> Result<Rate, String> {
+        let n = state.len();
+        let q = mesh.recover(state, self.mean_at(time), eos)?;
+        let x = |i| mesh.position(i)[0];
+        let values = parallel::map(n, |i| packed(q[i], mesh.auxiliary(x(i))));
+        let slopes = parallel::map(n, |i| mesh.gradient(i, |j| values[j]));
+        let nf = mesh.faces.len();
+        // One Riemann problem per unoriented contact. Solve it in the
+        // common face frame, where the residual velocities are periodic.
+        let solve = |id: usize| -> Result<[f64; 9], String> {
+            let i = id / nf;
+            let f = mesh.faces[id % nf];
+            let j = mesh.adjacent(i, f.shift);
+            let left = trace(values[i], &slopes[i], f.offset, 1.);
+            let right = trace(values[j], &slopes[j], f.offset, -1.);
+            let flux = riemann(eos, left, right, f.normal, [0.; 3])?;
+            let mut row = [0.; 9];
+            row[..5].copy_from_slice(&flux.fluid);
+            row[5..8].copy_from_slice(&flux.electromotive);
+            row[8] = flux.max_speed;
+            Ok(row)
+        };
+        let faces = peers::try_own_shared(
+            n * nf,
+            |range| parallel::try_map(range.len(), |index| solve(index + range.start)),
+            |row, out| out.extend_from_slice(row),
+            |words| words.floats(),
+            String::from("a peer failed to solve a shearing face"),
+        )?;
+        let mut exchange = Exchange::default();
+        let mut cells = Vec::with_capacity(n);
+        let mut signals = vec![0.; n];
+        let cleaning = Cleaning::default();
+        let radius = if self.cells[2] == 1 {
+            (mesh.spacing[0] * mesh.spacing[1] / std::f64::consts::PI).sqrt()
+        } else {
+            (0.75 * mesh.volume / std::f64::consts::PI).cbrt()
+        };
+        for (i, cell) in state.iter().enumerate() {
+            let [mass, mx, my, _, _] = cell.conserved;
+            let flow = mesh.auxiliary(x(i))[1];
+            let twice = 2. * self.orbit.rate;
+            let force = [
+                0.,
+                twice * (my - mass * flow),
+                -twice * mx,
+                0.,
+                -twice * flow * mx,
+            ];
+            exchange.orbit = plus(exchange.orbit, 1., force);
+            let grad = mesh.gradient(i, |j| {
+                let s = &state[j];
+                [s.potential[0], s.potential[1], s.potential[2], s.phi]
+            });
+            let div = grad[0][0] + grad[1][1] + grad[2][2];
+            let sound = (eos.gamma() * q[i].pressure / q[i].density).sqrt();
+            if dt > cleaning.bounds(sound, radius)?.diffusive {
+                return Err("step exceeds shearing cleaning bound".into());
+            }
+            // D_U A = u x B - (grad U)^T A + grad phi. The curl of
+            // U x mean is accounted for by mean_at, never a periodic A.
+            let mut potential = grad.map(|d| d[3]);
+            potential[0] += self.shear() * cell.potential[1];
+            cells.push(CellState3 {
+                conserved: force,
+                potential,
+                phi: cleaning.rate(cell.phi, div, sound, radius)?,
+            });
+        }
+        for (id, row) in faces.iter().enumerate() {
+            let i = id / nf;
+            let f = mesh.faces[id % nf];
+            let j = mesh.adjacent(i, f.shift);
+            let face_speed = mesh.auxiliary(x(i) + 0.5 * f.offset[0]);
+            let fluid = boost(row[..5].try_into().unwrap(), face_speed);
+            let emf = [row[5], row[6], row[7]];
+            let seam = f.shift[0] != 0 && i % self.cells[0] == self.cells[0] - 1;
+            let received = if seam {
+                // Return the positive-x image to its original chart.
+                let jump = self.shear() * self.lengths[0];
+                let mapped = boost(fluid, [0., jump, 0.]);
+                exchange.seam = plus(exchange.seam, f.area, plus(mapped, -1., fluid));
+                mapped
+            } else {
+                fluid
+            };
+            cells[i].conserved = plus(cells[i].conserved, -f.area, fluid);
+            cells[j].conserved = plus(cells[j].conserved, f.area, received);
+            for k in [i, j] {
+                cells[k].potential = plus(cells[k].potential, f.weight, emf);
+                signals[k] += f.area * row[8];
+            }
+        }
+        if signals.iter().any(|s| dt * s > 0.9 * mesh.volume) {
+            return Err("step exceeds shearing face CFL bound".into());
+        }
+        Ok(Rate { cells, exchange })
+    }
+}
+
+fn average<const N: usize>(
+    a: [f64; N],
+    b: [f64; N],
+    slope: [f64; N],
+    dt: f64,
+    weight: f64,
+) -> [f64; N] {
+    // Difference form preserves a constant, including for weight 2/3.
+    plus(a, weight, plus(plus(b, -1., a), dt, slope))
+}
+
+impl ShearingBox {
+    /// SSPRK(3,3) with contacts evaluated at t, t+dt and t+dt/2.
+    /// No state or bookkeeping is published if a stage is rejected.
+    pub fn step(&mut self, dt: f64) -> Result<(), String> {
+        let s = &self.snapshot;
+        let c = s.config;
+        let end = s.time + dt;
+        if !dt.is_finite()
+            || dt <= 0.
+            || end <= s.time
+            || dt * c.orbit.rate > 0.25
+            || dt * c.shear().abs() * self.mesh.spacing[0] > 0.5 * self.mesh.spacing[1]
+        {
+            return Err("invalid shearing time step".into());
+        }
+        let mut trial = s.clone();
+        let mut mesh = self.mesh.clone();
+        for (weight, time) in [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)] {
+            let rate = c.rates(&mesh, trial.time, &trial.state, self.eos, dt)?;
+            for ((a, b), d) in s.state.iter().zip(&mut trial.state).zip(rate.cells) {
+                b.conserved = average(a.conserved, b.conserved, d.conserved, dt, weight);
+                b.potential = average(a.potential, b.potential, d.potential, dt, weight);
+                b.phi = average([a.phi], [b.phi], [d.phi], dt, weight)[0];
+            }
+            trial.exchange.seam = average(
+                s.exchange.seam,
+                trial.exchange.seam,
+                rate.exchange.seam,
+                dt,
+                weight,
+            );
+            trial.exchange.orbit = average(
+                s.exchange.orbit,
+                trial.exchange.orbit,
+                rate.exchange.orbit,
+                dt,
+                weight,
+            );
+            trial.time = time;
+            mesh = c.mesh(time)?;
+        }
+        let next = Self {
+            snapshot: trial,
+            mesh,
+            eos: self.eos,
+        };
+        next.primitives()?;
+        next.check_budget()?;
+        *self = next;
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod geometry_tests;
