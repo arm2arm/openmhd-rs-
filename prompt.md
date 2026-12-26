@@ -4184,6 +4184,10 @@ This followed the first film of a barred galaxy without and with a black hole.
 
 > can u analyze issues: https://github.com/arm2arm/openmhd-rs-/issues
 
+**22:06 UTC · Codex in Orca (user)**
+
+> run the numerical tests on REANA and check MPI restart and wind energy conservation
+
 **22:07 UTC · Codex in Orca (user)**
 
 > are u finishing this: https://github.com/arm2arm/openmhd-rs-/issues/9
