@@ -42,10 +42,10 @@ GROUP_TITLE = {"M0": "M0 · specification", "M1": "M1 · 2.5D reference", "Infra
                "M2": "M2 · 3D moving mesh", "M3": "M3 · parallel", "M4": "M4 · clocks & adaptation", "M6": "M6 · disc physics", "G": "G · gravity & galaxies", "C": "C · cosmology"}
 works = {w["id"]: w for w in data["works"]}
 
-W, H = 18.0, 36.8
+W, H = 18.0, 40.3
 fig = plt.figure(figsize=(W, H), dpi=140, facecolor=SURF)
 L, R = 0.205, 0.672
-heights = [("E", 6.4), ("A", 2.7), ("B", 1.1), ("C", 16.85), ("D", 3.0)]
+heights = [("E", 8.6), ("A", 2.7), ("B", 1.1), ("C", 18.15), ("D", 3.0)]
 TITLE_IN, GAP_IN, TOP_IN = 0.62, 0.30, 1.25
 y = H - TOP_IN
 axes = {}

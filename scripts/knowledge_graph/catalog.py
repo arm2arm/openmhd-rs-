@@ -362,7 +362,7 @@ article("HS10", "movmesh", "Heß & Springel 2010", "S. Heß, V. Springel", 2010,
         "Voronoi pressure force used as the starting point for the isolated disk pilot.")
 article("RL16", "grav", "Riols & Latter 2016", "A. Riols, H. Latter", 2016,
         "Gravitoturbulence in magnetised protostellar discs", "1605.01873",
-        "Proposed magnetised disc benchmark for M6a.")
+        "Sheet gravity in the coupled magnetic box and the M6a comparison.")
 article("RLP17", "grav", "Riols et al. 2017", "A. Riols, H. Latter, S.-J. Paardekooper", 2017,
         "Gravito-turbulence and the excitation of small-scale parametric instability in astrophysical discs",
         "1706.06537", "Future disc stability comparison.", "10.1093/mnras/stx1548")
@@ -371,10 +371,10 @@ article("RRLL20", "grav", "Riols et al. 2020", "A. Riols, B. Roux, H. Latter, G.
         "Future tests of vertical dust settling.", "10.1093/mnras/staa567")
 article("RZVG25", "grav", "Rendon Restrepo et al. 2025a", "S. Rendon Restrepo, U. Ziegler, M. Villenave, O. Gressel", 2025,
         "Gravito-turbulent bi-fluid protoplanetary discs I. An analytical perspective to stratification",
-        "2503.13136", "Target vertical stratification in the M6b design.", "10.1051/0004-6361/202453434")
+        "2503.13136", "Vertical equilibrium of gas and dust, including the independent Figure 4 comparison.", "10.1051/0004-6361/202453434")
 article("RG26", "grav", "Rendon Restrepo & Gressel 2026", "S. Rendon Restrepo, O. Gressel", 2026,
         "An efficient spectral Poisson solver for the nirvana-III code: the shearing-box case with vertical vacuum boundary conditions",
-        "2510.10070", "Candidate boundary conditions for the future shearing-box Poisson solve.")
+        "2510.10070", "Vertical vacuum gravity for the gas and dust box. The magnetic box uses a different vertical boundary.")
 # Related disc literature, separate from the M6 benchmark targets.
 article("GTNM15", "grav", "Gressel et al. 2015", "Oliver Gressel, Neal J. Turner, Richard P. Nelson, Colin P. McNally", 2015,
         "Global simulations of protoplanetary disks with ohmic resistivity and ambipolar diffusion",
@@ -396,7 +396,7 @@ article("ZS22a", "movmesh", "Zier & Springel 2022a", "O. Zier, V. Springel", 202
         "Moving-mesh shear flow control for M6.", "10.1093/mnras/stac1783")
 article("ZS22b", "movmesh", "Zier & Springel 2022b", "O. Zier, V. Springel", 2022,
         "Simulating the magnetorotational instability on a moving mesh with the shearing box approximation",
-        "2208.01065", "Future shearing-box MHD comparison.", "10.1093/mnras/stac2831")
+        "2208.01065", "Moving-mesh reference for the local magnetic shear tests.", "10.1093/mnras/stac2831")
 article("ZS23", "movmesh", "Zier & Springel 2023", "O. Zier, V. Springel", 2023,
         "Gravito-turbulence in local disk simulations with an adaptive moving mesh", "2212.02526",
         "Adaptive disc comparison in the M6 plan.", "10.1093/mnras/stad319")
@@ -442,3 +442,123 @@ work("ST99", "paper", "grav", "Sheth & Tormen 1999", "R. K. Sheth, G. Tormen", 1
      "Large-scale bias and the peak background split", "MNRAS 308, 119", "https://doi.org/10.1046/j.1365-8711.1999.02692.x",
      [r"Sheth (?:&|and) Tormen", r"10\.1046/j\.1365-8711\.1999\.02692"],
      "Expected number of dark matter halos in the 128^3 box.")
+
+# Black holes, bars, dust and magnetic shear, 26 December 2026.
+article("K08", "grav", "Khalatyan et al. 2008", "A. Khalatyan, A. Cattaneo, M. Schramm, S. Gottloeber, M. Steinmetz, L. Wisotzki", 2008,
+        "Is AGN feedback necessary to form red elliptical galaxies?",
+        "0712.3289", "Accretion and thermal feedback in the galaxy experiments.",
+        "10.1111/j.1365-2966.2008.13093.x")
+W[-1]["patterns"].append(r"Khalatyan et al\.? \(?2008|\bK08\b")
+article("SDH05", "grav", "Springel et al. 2005", "Volker Springel, Tiziana Di Matteo, Lars Hernquist", 2005,
+        "Modeling feedback from stars and black holes in galaxy mergers",
+        "astro-ph/0411108", "Relative speed, Eddington cap and unresolved accretion in the black hole model.",
+        "10.1111/j.1365-2966.2005.09238.x")
+W[-1]["patterns"].append(r"\bSDH05\b")
+article("C09", "grav", "Cattaneo et al. 2009", "A. Cattaneo et al.", 2009,
+        "The role of black holes in galaxy formation and evolution",
+        "0907.1608", "Review of the two modes of black hole feedback.",
+        "10.1038/nature08135")
+W[-1]["patterns"].append(r"Cattaneo et al\.? \(?2009|\bC09\b")
+article("S07", "grav", "Sijacki et al. 2007", "Debora Sijacki, Volker Springel, Tiziana Di Matteo, Lars Hernquist", 2007,
+        "A unified model for AGN feedback in cosmological simulations of structure formation",
+        "0705.2238", "Low accretion rate bubble feedback in the black hole specification.",
+        "10.1111/j.1365-2966.2007.12153.x")
+W[-1]["patterns"].append(r"Sijacki et al\.? \(?2007|\bS07\b")
+article("GZ07", "bench", "Gressel & Ziegler 2007", "Oliver Gressel, Udo Ziegler", 2007,
+        "Shearingbox-implementation for the central-upwind, constraint-transport MHD-code NIRVANA",
+        "astro-ph/0701903", "Radial shearing images and the magnetic boundary control.",
+        "10.1016/j.cpc.2007.01.010")
+W[-1]["patterns"].append(r"Gressel (?:&|and) Ziegler")
+article("HB11", "fv", "Hubbard & Brandenburg 2011", "Alexander Hubbard, Axel Brandenburg", 2011,
+        "Magnetic helicity flux in the presence of shear",
+        "1006.3549", "Shearing-advective gauge for a periodic residual vector potential.",
+        "10.1088/0004-637X/727/1/11")
+W[-1]["patterns"].append(r"Hubbard (?:&|and) Brandenburg")
+article("PG09", "bench", "Pessah & Goodman 2009", "Martin E. Pessah, Jeremy Goodman", 2009,
+        "On the Saturation of the Magnetorotational Instability via Parasitic Modes",
+        "0902.0794", "Motivation for testing three-dimensional perturbations of an MRI channel.",
+        "10.1088/0004-637X/698/1/L72")
+W[-1]["patterns"].append(r"Pessah (?:&|and) Goodman")
+work("GAM01", "paper", "grav", "Gammie 2001", "C. F. Gammie", 2001,
+     "Nonlinear Outcome of Gravitational Instability in Cooling, Gaseous Disks",
+     "ApJ 553, 174", "https://doi.org/10.1086/320631",
+     [r"Gammie \(?2001", r"10\.1086/320631"],
+     "Relation between cooling time and gravitational stress in a disc.")
+work("DMS95", "paper", "grav", "Dubrulle et al. 1995", "B. Dubrulle, G. Morfill, M. Sterzik", 1995,
+     "The Dust Subdisk in the Protoplanetary Nebula",
+     "Icarus 114, 237", "https://doi.org/10.1006/icar.1995.1058",
+     [r"Dubrulle et al\.? \(?1995", r"10\.1006/icar\.1995\.1058"],
+     "Settling under constant diffusion in the vertical dust test.")
+work("HGB95", "paper", "bench", "Hawley et al. 1995", "J. F. Hawley, C. F. Gammie, S. A. Balbus", 1995,
+     "Local Three-dimensional Magnetohydrodynamic Simulations of Accretion Disks",
+     "ApJ 440, 742", "https://doi.org/10.1086/175311",
+     [r"Hawley, Gammie (?:&|and) Balbus \(?1995", r"10\.1086/175311"],
+     "Motion of radial images in the local sliding box.")
+work("GLB65a", "paper", "grav", "Goldreich & Lynden-Bell 1965a", "P. Goldreich, D. Lynden-Bell", 1965,
+     "I. Gravitational stability of uniformly rotating disks",
+     "MNRAS 130, 97", "https://doi.org/10.1093/mnras/130.2.97",
+     [r"Goldreich (?:&|and) Lynden-Bell \(1965\)", r"10\.1093/mnras/130\.2\.97"],
+     "Vertical modes in the linear gravitational stability control.")
+work("GLB65b", "paper", "grav", "Goldreich & Lynden-Bell 1965b", "P. Goldreich, D. Lynden-Bell", 1965,
+     "II. Spiral arms as sheared gravitational instabilities",
+     "MNRAS 130, 125", "https://doi.org/10.1093/mnras/130.2.125",
+     [r"Goldreich (?:&|and) Lynden-Bell 1965", r"10\.1093/mnras/130\.2\.125"],
+     "Local rotating flow and sheared disturbances in the disc.")
+work("EP24", "paper", "grav", "Epstein 1924", "P. S. Epstein", 1924,
+     "On the Resistance Experienced by Spheres in their Motion through Gases",
+     "Phys. Rev. 23, 710", "https://doi.org/10.1103/PhysRev.23.710",
+     [r"Epstein \(?1924", r"10\.1103/PhysRev\.23\.710"],
+     "Stopping time of small grains in dilute gas.")
+work("HB22", "paper", "fv", "Huang & Bai 2022", "P. Huang, X.-N. Bai", 2022,
+     "A Multifluid Dust Module in Athena++: Algorithms and Numerical Tests",
+     "ApJS 262, 11", "https://doi.org/10.3847/1538-4365/ac76cb",
+     [r"Huang (?:&|and) Bai \(?2022", r"10\.3847/1538\-4365/ac76cb"],
+     "Flux of pressureless dust where streams converge.")
+work("VGF16", "paper", "fv", "Vico et al. 2016", "F. Vico, L. Greengard, M. Ferrando", 2016,
+     "Fast convolution with free-space Green's functions",
+     "J. Comput. Phys. 323, 191", "https://doi.org/10.1016/j.jcp.2016.07.028",
+     [r"Vico et al\.? \(?2016", r"10\.1016/j\.jcp\.2016\.07\.028"],
+     "Truncated Green function for the open vertical gravity solve.")
+work("F18", "paper", "grav", "Fujii et al. 2018", "M. S. Fujii, J. Bédorf, J. Baba, S. Portegies Zwart", 2018,
+     "The dynamics of stellar discs in live dark-matter haloes",
+     "MNRAS 477, 1451", "https://doi.org/10.1093/mnras/sty711",
+     [r"Fujii et al\.? \(?2018", r"10\.1093/mnras/sty711"],
+     "Designing the bar experiment from the disc contribution to the rotation curve.")
+work("PWG15", "paper", "grav", "Portail et al. 2015", "M. Portail, C. Wegg, O. Gerhard", 2015,
+     "Peanuts, brezels and bananas: food for thought on the orbital structure of the Galactic bulge",
+     "MNRAS 450, L66", "https://doi.org/10.1093/mnrasl/slv048",
+     [r"Portail et al\.? \(?2015", r"10\.1093/mnrasl/slv048"],
+     "Orbital frequency ratios in the stellar bar.")
+work("SS04", "paper", "grav", "Shen & Sellwood 2004", "J. Shen, J. A. Sellwood", 2004,
+     "The Destruction of Bars by Central Mass Concentrations",
+     "ApJ 604, 614", "https://doi.org/10.1086/382124",
+     [r"Shen (?:&|and) Sellwood \(?2004", r"10\.1086/382124"],
+     "Central mass as a control on the persistence of stellar bars.")
+work("SD09", "paper", "grav", "Sellwood & Debattista 2009", "J. A. Sellwood, V. P. Debattista", 2009,
+     "Stochasticity in N-body simulations of disc galaxies",
+     "MNRAS 398, 1279", "https://doi.org/10.1111/j.1365-2966.2009.15219.x",
+     [r"Sellwood (?:&|and) Debattista \(?2009", r"10\.1111/j\.1365\-2966\.2009\.15219\.x"],
+     "Motivation for repeating bar simulations with paired random seeds.")
+work("HMS82", "paper", "grav", "Heisler et al. 1982", "J. Heisler, D. Merritt, M. Schwarzschild", 1982,
+     "Retrograde closed orbits in a rotating triaxial potential",
+     "ApJ 258, 490", "https://doi.org/10.1086/160100",
+     [r"Heisler, Merritt (?:&|and) Schwarzschild \(?1982", r"10\.1086/160100"],
+     "Planar control for retrograde orbits in the bar.")
+work("W77", "paper", "ism", "Weaver et al. 1977", "R. Weaver, R. McCray, J. Castor, P. Shapiro, R. Moore", 1977,
+     "Interstellar bubbles. II. Structure and evolution",
+     "ApJ 218, 377", "https://doi.org/10.1086/155692",
+     [r"Weaver et al\.? \(?1977", r"10\.1086/155692"],
+     "Expansion of a heated bubble in the feedback test.")
+work("EIS81", "paper", "fv", "Eisenstat 1981", "S. C. Eisenstat", 1981,
+     "Efficient Implementation of a Class of Preconditioned Conjugate Gradient Methods",
+     "SIAM J. Sci. Stat. Comput. 2, 1", "https://doi.org/10.1137/0902001",
+     [r"Eisenstat \(?1981", r"10\.1137/0902001"],
+     "Triangular sweeps in the gas linear solver.")
+work("HILL78", "paper", "grav", "Hill 1878", "G. W. Hill", 1878,
+     "Researches in the Lunar Theory", "Am. J. Math. 1, 5", "https://doi.org/10.2307/2369430",
+     [r"\bHill \(?1878", r"10\.2307/2369430"],
+     "Local equations of motion in the rotating frame.")
+work("RL79", "book", "ism", "Rybicki & Lightman 1979", "G. B. Rybicki, A. P. Lightman", 1979,
+     "Radiative Processes in Astrophysics", "Wiley", "https://ui.adsabs.harvard.edu/abs/1979rpa..book.....R",
+     [r"Rybicki (?:&|and) Lightman \(?1979"],
+     "High-temperature emission in the black hole feedback model.")
