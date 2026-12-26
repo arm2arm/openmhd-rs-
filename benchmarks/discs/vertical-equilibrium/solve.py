@@ -10,6 +10,8 @@ from scipy.special import erf
 C = math.sqrt(math.pi / 2)
 PAIRS = np.array([[.05, .05], [50., .05], [50., 50.], [.05, 50.], [1., 1.]])
 RATIOS = (1, 10, 100)
+# "comparison" tests the separate normalization in COMPARISON.md.
+COMPARISON = False
 NQ = 101
 NZ = 50000
 
@@ -19,13 +21,14 @@ def theta(s):
 
 
 def parameters(pairs):
-    gas, dust = (C / pairs).T
+    gas, dust = ((.5 if COMPARISON else C) / pairs).T
     return gas, dust, 1 / np.sqrt(1 + gas + dust)
 
 
 def approx(s, gas, dust, k, xi):
     """Log density at s = z / H_g^sg, using the rescaling in Appendix E."""
-    return -k*k * (0.5*s*s + gas*theta(s) + dust*theta(xi*s) / xi**2)
+    factor = 4/math.pi if COMPARISON else 1.
+    return -k*k * (0.5*s*s + factor*gas*theta(s) + factor*dust*theta(xi*s) / xi**2)
 
 
 def solve(xi, gas, dust, k, end, star=1.):
@@ -74,6 +77,8 @@ def profiles(xi):
 
 def independent(qg, qd, xi, x, s):
     """Scalar RK45 in z/H_g, using Eq. 19 and explicit midplane densities."""
+    if COMPARISON:
+        qg, qd = qg*math.sqrt(2*math.pi), qd*math.sqrt(2*math.pi)
     rg, rd = C / (math.pi**2 * qg), C / (math.pi**2 * qd)
     k = (1 + math.pi**2 * (rg + rd))**-0.5
 
@@ -87,7 +92,10 @@ def independent(qg, qd, xi, x, s):
     # Evaluate Eq. 22 directly in terms of physical height and the two Q^sg.
     z = k * s
     hg, hd = k, k / xi
-    model = -z**2 / 2 - C * (theta(z/hg)/(qg/k**2) + theta(z/hd)/(xi**2*qd/k**2))
+    if COMPARISON:
+        model = -z**2/2 - 4*math.pi*(rg*hg**2*theta(z/hg) + rd*hd**2*theta(z/hd))
+    else:
+        model = -z**2 / 2 - C * (theta(z/hg)/(qg/k**2) + theta(z/hd)/(xi**2*qd/k**2))
     dev = np.exp(model) / np.exp(out.sol(z)[0]) - 1
     return np.exp(out.sol(x)[0]), math.log10(np.linalg.norm(dev) / s.size)
 
@@ -132,8 +140,9 @@ def run(xi):
 
 if __name__ == "__main__":
     np.seterr(invalid="raise", divide="raise", over="raise", under="ignore")
-    if len(sys.argv) != 2:
-        raise SystemExit("use solve.py preflight|1|10|100")
+    if len(sys.argv) != 3 or sys.argv[2] not in ("printed", "comparison"):
+        raise SystemExit("use solve.py preflight|1|10|100 printed|comparison")
+    COMPARISON = sys.argv[2] == "comparison"
     if sys.argv[1] == "preflight":
         preflight()
     else:
