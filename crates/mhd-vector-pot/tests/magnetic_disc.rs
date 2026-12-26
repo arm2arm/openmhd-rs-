@@ -149,6 +149,7 @@ fn moving_mass_work_and_heat_balance_in_both_geometries() {
         }
         let d = sim.diagnostics().unwrap();
         let ex = sim.snapshot().exchange;
+        println!("SOURCES {nz} {:.12e} {:.12e}", ex.cooled, ex.gravity[4]);
         assert!(ex.cooled > 0. && ex.gravity[4] > 0.);
         small(d.gravity_balance, 1e-8);
         for a in d.budget {

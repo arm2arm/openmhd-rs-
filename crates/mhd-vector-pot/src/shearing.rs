@@ -450,12 +450,12 @@ impl Config {
             row[8] = flux.max_speed;
             if disc.regularize {
                 // One weight for every conserved quantity and the EMF. Fall
-                // back to cell averages at a factor of two contrast. The
-                // correction is quadratic in the sensor in smooth flow.
+                // back to cell averages at a factor of two contrast. Leave
+                // smooth waves with ratios below 1.25 undiffused.
                 let jump = |a: f64, b: f64| (a - b).abs() / (a + b);
                 let sensor =
                     jump(q[i].density, q[j].density).max(jump(q[i].pressure, q[j].pressure));
-                let weight = (3. * sensor).min(1.).powi(2);
+                let weight = ((9. * sensor - 1.) * 0.5).clamp(0., 1.).powi(2);
                 if weight > 0. {
                     let average = |k: usize| Primitive {
                         velocity: plus(q[k].velocity, -1., mesh.auxiliary(x(k))),
