@@ -1447,12 +1447,9 @@ impl Graph {
 
 fn joined_pieces(peers: &dyn Peers, counts: &[usize], own: &[[f64; 2]]) -> Vec<[f64; 2]> {
     let words = own.as_flattened().to_vec();
-    let all = timed(Some(peers), "volume sums", || {
-        peers.broadcast(words, counts)
-    });
+    let all = timed(Some(peers), "volume sums", || peers.gather(words, counts));
     let all = all.unwrap_or_else(|error| panic!("lost contact: {error}"));
-    let rows = all.iter().flat_map(|words| words.as_chunks::<2>().0);
-    rows.copied().collect()
+    all.as_chunks::<2>().0.to_vec()
 }
 
 fn invert(m: [[f64; 3]; 3]) -> Option<[[f64; 3]; 3]> {

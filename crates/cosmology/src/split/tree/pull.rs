@@ -6,7 +6,7 @@
 //! only if both nodes are its own. A process does the tasks of a part of the
 //! particles. The result does not depend on the number of processes or threads.
 use super::*;
-use mhd_parallel::peers::{current, noted, share};
+use mhd_parallel::peers::{current, noted, share, share_joined};
 use rayon::prelude::*;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
@@ -1057,24 +1057,41 @@ pub fn isolated_pull(
             .collect()
     });
     noted("gravity sum", || {
-        let own = joined(&out);
-        let mut out = match &peers {
-            None => vec![own],
+        // Accelerations of the own particles in tree order, and the sum of mass times
+        // potential in each unit.
+        let first = units.starts[cuts[rank]] as usize;
+        let places = &plant.places[first..units.starts[cuts[rank + 1]] as usize];
+        let mut own = vec![0.; 3 * places.len()];
+        let (mut rest, mut left) = (&mut own[..], places);
+        let mut parts = Vec::with_capacity(out.len());
+        for unit in &out {
+            let (masses, more) = left.split_at(unit.len());
+            parts.push((unit, take(&mut rest, 3 * unit.len()), masses));
+            left = more;
+        }
+        let binding: Vec<f64> = parts
+            .into_par_iter()
+            .map(|(unit, own, masses)| {
+                let mut sum = 0.;
+                let rows = own.as_chunks_mut::<3>().0.iter_mut();
+                for ((row, pull), body) in rows.zip(unit).zip(masses) {
+                    row.copy_from_slice(&pull[..3]);
+                    sum += pull[3] * body[3];
+                }
+                sum
+            })
+            .collect();
+        let (all, binding) = match &peers {
+            None => (own, binding),
             Some(peers) => {
-                let message = own.as_flattened().to_vec();
-                let messages = share(&**peers, message).map_err(|_| Error::Invalid("peers"))?;
-                let whole = |words: Vec<f64>| words.as_chunks().0.to_vec();
-                messages.into_par_iter().map(whole).collect()
+                let share = |own| share_joined(&**peers, own).map_err(|_| Error::Invalid("peers"));
+                (share(own)?, share(binding)?)
             }
         };
-        if out.iter().map(Vec::len).sum::<usize>() != n {
+        let all = all.as_chunks::<3>().0;
+        if all.len() != n {
             return Err(Error::Invalid("peers"));
         }
-        let out = if out.len() == 1 {
-            out.swap_remove(0)
-        } else {
-            joined(&out)
-        };
         // Where each particle of the input is in the tree.
         let place: Vec<AtomicU32> = (0..n).into_par_iter().map(|_| AtomicU32::new(0)).collect();
         (plant.order.par_iter().enumerate().with_min_len(PIECE))
@@ -1082,16 +1099,9 @@ pub fn isolated_pull(
         let acceleration: Vec<Vec3> = place
             .par_iter()
             .with_min_len(PIECE)
-            .map(|place| {
-                let [x, y, z, _] = out[place.load(Relaxed) as usize];
-                [x, y, z]
-            })
+            .map(|place| all[place.load(Relaxed) as usize])
             .collect();
-        let pieces: Vec<f64> = (out.par_chunks(PIECE))
-            .zip(plant.places.par_chunks(PIECE))
-            .map(|(pull, places)| pull.iter().zip(places).map(|(a, b)| a[3] * b[3]).sum())
-            .collect();
-        let twice: f64 = pieces.iter().sum();
+        let twice: f64 = binding.iter().sum();
         if !twice.is_finite() || acceleration.par_iter().flatten().any(|x| !x.is_finite()) {
             return Err(Error::Nonrepresentable("isolated force"));
         }

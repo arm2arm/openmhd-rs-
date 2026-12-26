@@ -30,6 +30,10 @@ pub trait Peers: Send + Sync {
         found[rank] = message;
         Ok(found)
     }
+    /// As [`Peers::broadcast`], with the messages of all processes one after another.
+    fn gather(&self, message: Vec<f64>, counts: &[usize]) -> Result<Vec<f64>, String> {
+        Ok(self.broadcast(message, counts)?.concat())
+    }
     /// The length of the message that each process will send here, from the
     /// lengths of the own messages to each of them. Both are zero for this one.
     fn lengths(&self, own: &[usize]) -> Result<Vec<usize>, String> {
@@ -103,12 +107,23 @@ pub fn exchange_sized(peers: &dyn Peers, out: Vec<Vec<f64>>) -> Result<Vec<Vec<f
 /// Send one message to all others and return the message of each process,
 /// including the own one.
 pub fn share(peers: &dyn Peers, message: Vec<f64>) -> Result<Vec<Vec<f64>>, String> {
+    let counts = known(peers, message.len())?;
+    peers.broadcast(message, &counts)
+}
+
+/// As [`share`], with the messages of all processes one after another.
+pub fn share_joined(peers: &dyn Peers, message: Vec<f64>) -> Result<Vec<f64>, String> {
+    let counts = known(peers, message.len())?;
+    peers.gather(message, &counts)
+}
+
+/// The lengths of the messages of all others, and zero for this process.
+fn known(peers: &dyn Peers, own: usize) -> Result<Vec<usize>, String> {
     let mut counts = vec![0; peers.size()];
-    counts[peers.rank()] = message.len() as i64;
+    counts[peers.rank()] = own as i64;
     peers.sum(&mut counts)?;
     counts[peers.rank()] = 0;
-    let counts: Vec<_> = counts.into_iter().map(|n| n as usize).collect();
-    peers.broadcast(message, &counts)
+    Ok(counts.into_iter().map(|n| n as usize).collect())
 }
 
 thread_local! {
@@ -234,6 +249,11 @@ mod tests {
         });
         for messages in found {
             assert_eq!(messages, [vec![], vec![1.; 2], vec![2.; 4]]);
+        }
+        for joined in local::run(3, |rank| {
+            share_joined(&*current().unwrap(), vec![rank as f64; 2 * rank]).unwrap()
+        }) {
+            assert_eq!(joined, [1., 1., 2., 2., 2., 2.]);
         }
     }
 
