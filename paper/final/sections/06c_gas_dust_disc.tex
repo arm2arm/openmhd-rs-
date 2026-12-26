@@ -23,11 +23,24 @@ dust, the density $\rho$, velocity $\bv$ and pressure $P$ of the gas follow
    +\frac{\rho_d}{\rho}\frac{\bv_d-\bv}{t_s}.
   \label{eq:boxgas}
 \end{align}
-The box repeats along $y$. Along $x$ it repeats with a shift that grows with time. A cell that
-leaves at $x=L_x$ comes back at $x=0$, moved along $y$ and with $v_y$ larger by $q\Omega L_x$.
-Mesh, fluxes and swept volumes use the same map, so a box that is moved by any distance gives
-the same solution up to rounding errors. The Coriolis force and the tide turn the velocity
+The box repeats along $y$. The copy of a point one radial width $L_x$ farther
+from the star has $y'=y-q\Omega tL_x$ modulo $L_y$ and
+$v_y'=v_y-q\Omega L_x$ (Fig.~\ref{fig:discbox}). Both shifts reverse sign
+for an inward copy. Mesh, fluxes and swept volumes use the same map.
+The Coriolis force and the tide turn the velocity
 relative to the orbit, and each half step applies this turn exactly.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v20_domain.png}
+  \caption{Geometry of the local disc simulations. The left drawing places the
+  patch on an orbit schematically. In the middle, the two dots mark a point
+  and its radial image at one example shear phase. The arrows inside the
+  square show the background flow. At right the arrows show the stellar tide.
+  The gas and dust reflect at the walls. The self-gravity calculation has
+  vacuum outside them.}
+  \label{fig:discbox}
+\end{figure}
 
 \paragraph{Cooling.}
 The heat $U$ per volume falls as $\partial_tU=-\Omega U/\beta$ \citep{gammie2001}, where the constant $\beta$ is the cooling time in units of $1/\Omega$. The sides do the work $q\Omega T$ per area, where
@@ -112,9 +125,16 @@ fluid has one velocity at each place. We use it only for $t_s\lesssim1/\Omega$.
 
 \subsection{Runs}
 
-The first surface density $\Sigma$, speed of sound $c$ and $\Omega$ are 1. The layer starts at rest in its own gravity
-and that of the star, with $Q=1$ and smooth random motions of $0.14\,c$. The box is $20\times20\times6$ with closed walls at
-$z=\pm3$. Runs A and B cool with $\beta=10$ and have 5 and 8 cells per unit length. Run C cools
+We set the nominal initial gas surface density, the initial isothermal sound speed
+$c_{s,0}=\sqrt{P_0/\rho_0}$ and $\Omega$ to one. The unit of length
+$H_0=c_{s,0}/\Omega$ is the distance sound travels in $1/(2\pi)$ of an orbit.
+Self-gravity, cooling and settling change the measured heights of the layers.
+No particular orbital radius or length in au is assumed.
+We perturb a layer in vertical equilibrium under its own gravity and that of
+the star, with $Q=1$ and smooth random motions of $0.14\,c_{s,0}$.
+The box measures $20H_0\times20H_0\times6H_0$. At $z=\pm3H_0$ the
+normal velocity reverses for both fluids. Runs A and B cool with $\beta=10$
+and start with nominally 5 and 8 cells per $H_0$ near the midplane. Run C cools
 with $\beta=20$. Run D adds dust with 1\% of the gas mass and nominal stopping time $0.1/\Omega$ to run A. The checks and their limits were written down
 before the runs: the energy must close to 5\% of the heat lost, and equation~(\ref{eq:balance}) must hold to 10\%
 in the mean from $t=50/\Omega$ to $100/\Omega$.
@@ -237,3 +257,64 @@ by $2.7\%$ (limit $20\%$). Gas and dust masses stayed constant to printed precis
 From $t\Omega=20$ the energy residual was $5.60\%$ of the heat lost in W
 (limit $5\%$), compared with $3.27$--$4.43\%$ in the narrow runs. The fit alone
 therefore cannot establish a thickness independent of the box size.
+
+\paragraph{What the mesh follows.}
+The two fluids share a moving Voronoi mesh. Its generators follow the gas,
+while dust can drift across faces. The long-range force uses a separate
+grid of $100\times100\times30$ physical nodes in D and
+$200\times200\times30$ in W, with spacing $0.2H_0$ in both.
+At $t\Omega=100$ the fluid meshes have 130\,346 and 518\,424 cells.
+At that time the radial images line up after 150 shifts in $y$, with the
+velocity offset still present.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v20_voronoi_D.png}
+  \par\smallskip
+  \includegraphics[width=\linewidth]{figures/v20_voronoi_W.png}
+  \caption{Dust surface density at $t\Omega=100$ in D (above) and W (below).
+  Each left panel covers its entire box. Both right panels show the central
+  $4H_0\times4H_0$ square marked at left. The colour integrates the cell
+  densities along the full vertical line of sight. The outlines show the
+  intersection of the three-dimensional Voronoi cells with $z=0$.
+  The columns are normalised by total dust mass per box area.}
+  \label{fig:discvoronoi}
+\end{figure}
+
+Figure~\ref{fig:discvoronoi} compares two areas at the same physical
+sampling. Near the midplane ($|z_{\rm centroid}|<0.25H_0$), the median
+cell width $V^{1/3}$ in the lowest and highest quartiles of gas density
+is $0.202H_0$ and $0.142H_0$ in D. In W the corresponding medians are
+$0.219H_0$ and $0.145H_0$. These are instantaneous measurements.
+
+The mesh motion steers each generator towards its cell centroid. For
+offset $d$ and equivalent radius $R=(3V/4\pi)^{1/3}$, the weight of the
+correction increases linearly from zero at $d/R=0.225$ to one at 0.275.
+Over all cells the median $d/R$ is 0.176 in D and 0.172 in W.
+The 95th percentiles are 0.233 and 0.232. Even a well-centred cell
+can have a thin cross-section if a plane passes near a vertex.
+
+\clearpage
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v20_section_D.png}
+  \par\smallskip
+  \includegraphics[width=\linewidth]{figures/v20_section_W.png}
+  \caption{The same midplane polygons across each row in the central squares
+  of D (above) and W (below). The first
+  two panels show cell-averaged gas and dust densities in the slice.
+  The third includes dust at every height. Each panel uses its own spatial
+  mean. Structure in the column can cross the midplane outlines.}
+  \label{fig:discsection}
+\end{figure}
+
+For Fig.~\ref{fig:discsection} we recover the generators from the checkpoint
+and intersect their cells with the midplane using the squared distances
+$(x-x_i)^2+(y-y_i)^2+z_i^2$. The vertical integral instead weights each
+cell's dust density by the path length inside it. In both boxes the dust
+mass obtained by summing the sampled columns agrees with the checkpoint
+to within $0.002\%$. This checks the rendering independently of the
+time-averaged height measurements.
+At $840^2$ pixels in each close-up we compared every change of cell
+between adjacent pixel centres with the polygon edges. All 114\,465
+changes in the two images had a corresponding edge.
