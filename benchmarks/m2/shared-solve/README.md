@@ -189,5 +189,5 @@ The matrix scales. The rest was changed:
 The last digits of a state can change, so the checkpoints differ from those of `f59d86e0`. On one laptop the first interval of the 32³ wave takes 10,148 iterations
 in place of 10,149, and its `STATE` line is equal in all printed digits.
 
-Written before the runs: revision `REVISION` repeats the runs of `f59d86e0` on 1, 2, 4 and 8 nodes and adds 16 nodes with 4 ranks each, since the 64
+Written before the runs: revision `b623293e` repeats the runs of `f59d86e0` on 1, 2, 4 and 8 nodes and adds 16 nodes with 4 ranks each, since the 64
 planes limit a run to 64 ranks. Runs of one profile must end in the same checkpoint, and the `STATE` lines must agree with those of `f59d86e0` in the first six digits.
