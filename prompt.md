@@ -4095,3 +4095,11 @@ This followed the first film of a barred galaxy without and with a black hole.
 **10:32 UTC · Codex in Orca (user)**
 
 > ok finish M5 then implement magnetic shearing boundaries for O.Gressels simulations
+
+**12:27 UTC · Codex in Orca (user)**
+
+> ok now couple magnetic evolution to disc gravity and cooling then validate 3D MRI growth and saturation
+
+**12:29 UTC · Codex in Orca (user)**
+
+> what is the status of PRs? https://github.com/arm2arm/openmhd-rs-/pulls
