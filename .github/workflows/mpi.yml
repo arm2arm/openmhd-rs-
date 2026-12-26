@@ -47,4 +47,28 @@ jobs:
           subprocess.run(["cargo", "clippy", *manifest, "--all-targets", "--", "-D", "warnings"], env=env, check=True)
           subprocess.run(["cargo", "build", *manifest, "--release"], env=env, check=True)
           subprocess.run(["cargo", "test", *manifest, "--release", "--lib"], env=env, check=True)
+
+          # Two programs run for real: two processes with two threads each must
+          # give the same state as one process with one thread.
+          examples = ["moving-wave-mpi", "jeans-refinement-mpi"]
+          names = [word for name in examples for word in ("--example", name)]
+          large = ["--features", "large-geometry-budget"]
+          subprocess.run(["cargo", "build", *manifest, "--release", *large, *names], env=env, check=True)
+          folder = Path("apps/openmhd-mpi/target/release/examples")
+
+          def run(ranks, name, *words):
+              command = [str(runtime / "bin/mpiexec"), "-n", str(ranks), str(folder / name), *words]
+              return subprocess.run(command, env=env, check=True, text=True, stdout=subprocess.PIPE).stdout
+
+          states = []
+          for ranks in (1, 2):
+              state = runtime / f"wave-{ranks}.bin"
+              run(ranks, examples[0], *f"standing 8 jitter sampled lattice 16 3 1 {ranks}".split(), str(state))
+              states.append(state.read_bytes())
+          assert states[0] == states[1], "the wave depends on the number of processes"
+          states = []
+          for ranks in (1, 2):
+              text = run(ranks, examples[1], *f"gas 8 through adaptive 1 4 {ranks}".split())
+              states.append([line for line in text.splitlines() if line.startswith(("STATE", "END"))])
+          assert len(states[0]) == 2 and states[0] == states[1], f"different waves: {states}"
           PY
