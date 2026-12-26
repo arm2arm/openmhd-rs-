@@ -8,13 +8,39 @@ This comparison does not establish a box-independent thickness or isolate the ca
 The [protocol](PROTOCOL.md) gives the runs, windows and limits. These are unmagnetized local boxes with
 self-gravity, Keplerian shear, γ = 5/3, a cooling time of 10/Ω, Epstein drag and 1% dust relative to gas.
 The first sound speed, orbital frequency Ω and nominal gas surface density set the units. The gas has
-closed vertical walls. Gravity has vacuum boundaries above and below. There are five cells per unit length.
+closed vertical walls. Gravity has vacuum boundaries above and below. The nominal midplane sampling is five cells per initial scale height H₀ = cₛ₀ / Ω.
 
 ![Four edge-on density maps and the measured and fitted height ratios](../../../paper/final/figures/v19_dust_layers.png)
 
 The maps show mean dust density along the orbit at tΩ = 200. The points use all 51 snapshots from
 100 through 200 at intervals of 2. Height is the rms distance from the midplane of the time-averaged
 mass profile. Each orange mark uses that run's own gas profile.
+
+## Domain and boundaries
+
+[Download the interactive D and W maps](domain.html) and open the HTML file locally.
+Switch the box size or move the shear slider to see where a point crosses the radial seam.
+The disc around the star is a schematic. Each calculation evolves only the local patch.
+
+![Disc geometry, radial image, boundary conditions, dust columns and mesh for D](domain-D.png)
+
+| Direction | Gas and dust | Self-gravity |
+| --- | --- | --- |
+| x, radial | A copy one box outward shifts by −1.5 Ωt Lₓ along y, modulo Lᵧ. Its y velocity changes by −1.5 Ω Lₓ. | Shear-periodic |
+| y, orbital | Periodic | Periodic |
+| z, vertical | Reflecting walls at ±3 H₀ | Vacuum above and below, including the horizontal mean layer |
+
+At tΩ = 100 both boxes have completed 150 shear shifts. Each snapshot stores
+cell centres and masses. The points in the detail are centres of moving Voronoi
+cells in |y| < 0.1 H₀, shared by both fluids. The squares show the separate gravity
+grid with nodes at the centres. It has 100 × 100 × 30 physical nodes in D and
+200 × 200 × 30 in W, plus vertical padding. Near pairs add a short-range correction.
+
+To rebuild the data in the viewer from the two original pictures, run
+`python3 domain.py D/snap-0050.bin W/snap-0050.bin rebuilt.html` here with NumPy.
+The script checks the input hashes and conserves projected dust mass before
+logarithmic display. Colour gives column density relative to the mean of each view.
+The vertical profiles used below are measured separately.
 
 ## What the fit tells us
 
