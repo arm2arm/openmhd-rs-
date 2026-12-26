@@ -93,3 +93,19 @@ than 1e−10 as a separate physical failure. Stop before longer histories
 if the short controls fail. First-update results cannot assess heating
 up to the fold, central heating at the original endpoint, particle
 reversal, or any of the later [spatial tests](../slurm/SPATIAL.md).
+
+## Replay the first interval
+
+Save output as `drift-8-192.csv` etc., naming the limited-linear runs
+`linear-8-192.csv`. Run `python3 -B check.py DIRECTORY` from this folder,
+or append `--case drift-8-192` for one run only. The standard-library
+reader verifies the three original archive hashes and uses the matching
+reference trajectory. The changes of plane velocities independently give
+the additional impulse and the difference of kinetic energy between the
+two runs. Verify cancellation of paired momentum changes, agreement of
+the summed absolute impulse and heat changes with the driver's values,
+and compensation of each plane's kinetic change by its thermal change to
+1e−14 in code units. An exception indicates a failed control. A complete
+JSON report with exit status one preserves a physical failure even if
+the accounting checks passed. The report's `physical_pass` applies only
+to the entropy and thermal bounds for this first interval.
