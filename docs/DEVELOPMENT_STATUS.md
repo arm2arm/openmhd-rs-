@@ -211,7 +211,7 @@ from the isolated growing wave.
 
 ## Manuscript
 
-[Version 20](../paper/final/main.pdf) is a methods and verification draft.
+[Version 21](../paper/final/main.pdf) is a methods and verification draft.
 The [change log](../paper/final/CHANGES.md) lists its evidence. The final author and
 contribution list, BMFTR grant number and ErUM-Data-Hub reference still need confirmation
 before submission. See the [editorial review](../paper/final/REVIEW.md).

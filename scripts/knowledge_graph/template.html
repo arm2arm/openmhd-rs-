@@ -335,7 +335,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   const norm = S => Math.log1p(Math.max(S, 0)) / Math.log1p(smax);
 
   // ------------------------------------------------------------------ graph
-  const svg = d3.select("#graph").attr("viewBox", [-458, -438, 916, 884].join(" "));
+  const svg = d3.select("#graph").attr("viewBox", [-480, -470, 960, 940].join(" "));
   const gW = svg.append("g"), gE = svg.append("g"), gN = svg.append("g"), gL = svg.append("g"), gC = svg.append("g");
   const arc = d3.arc();
   D.areas.filter(a => a.id !== "primary").forEach(a => {
@@ -360,13 +360,13 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   nodeSel.append("circle").attr("class", "hit").attr("r", 13).attr("fill", "transparent");
   // Keep the inner labels away from dense adjacent spokes, with a guide
   // connecting each displaced caption to its own marker.
-  const guides = gE.selectAll("line.guide").data(nodesData.filter(d => d.r * RU < 192)).join("line")
+  const guides = gE.selectAll("line.guide").data(nodesData.filter(d => d.r * RU < 253)).join("line")
     .attr("class", "guide").attr("x1", px).attr("y1", py)
-    .attr("x2", d => 206 * Math.cos(d.a)).attr("y2", d => -206 * Math.sin(d.a))
+    .attr("x2", d => 253 * Math.cos(d.a)).attr("y2", d => -253 * Math.sin(d.a))
     .attr("stroke", d => col(d.area)).attr("stroke-opacity", .56);
   const labelSel = gL.selectAll("text").data(nodesData, d => d.id).join("text")
     .attr("class", d => "halo" + (d.kind === "named" ? " t2" : ""))
-    .attr("font-size", d => d.kind === "named" ? 11.5 : 12.5).attr("font-style", d => d.kind === "named" ? "italic" : null)
+    .attr("font-size", d => d.kind === "named" ? 10.5 : 11.2).attr("font-style", d => d.kind === "named" ? "italic" : null)
     .attr("dominant-baseline", "central").attr("pointer-events", "none")
     .text(d => d.label);
 
@@ -502,7 +502,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     gP.select("circle.ring-focus").attr("stroke", state.selected === "P26" ? "var(--ink)" : "none").attr("stroke-width", 1.6);
     guides.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d));
     labelSel.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d))
-      .attr("dx", d => { const off = Math.max(212 - d.r * RU, nodeR(d.str[i], d.kind) / 2 + ((d.kind !== "named" && (d.bt.rust || 0) > 0) ? 8 : 5)); return Math.cos(d.a) >= -1e-9 ? off : -off; })
+      .attr("dx", d => { const off = Math.max(258 - d.r * RU, nodeR(d.str[i], d.kind) / 2 + ((d.kind !== "named" && (d.bt.rust || 0) > 0) ? 8 : 5)); return Math.cos(d.a) >= -1e-9 ? off : -off; })
       .attr("font-weight", d => d.id === state.selected ? 600 : null);
     const loc = D.loc[i].reduce((a, b) => a + b, 0);
     codeLoc.text(fmt(loc) + " lines");
