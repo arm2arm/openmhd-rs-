@@ -125,11 +125,7 @@ fn start(
             (ratio * density, velocity)
         })
     });
-    let disc = DiscBox::new(ORBIT, limits, physics, gas)?;
-    Ok(match grains {
-        Some(grains) => disc.with_dust(grains)?,
-        None => disc,
-    })
+    Ok(DiscBox::from_fluids(ORBIT, limits, physics, gas, grains)?)
 }
 
 /// Means over the box.

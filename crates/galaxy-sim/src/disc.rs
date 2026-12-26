@@ -13,7 +13,7 @@ use crate::{
     vector::{Vec3, dot, scale},
     voronoi::{Domain, Shear},
 };
-use mhd_parallel::peers::{current, noted};
+use mhd_parallel::peers::{agree, current, noted};
 use rayon::prelude::*;
 
 /// Motion of the box around the star.
@@ -69,7 +69,7 @@ pub enum Cooling {
 pub struct Physics {
     /// The star pulls the gas to the middle plane with Ω² z.
     pub vertical: bool,
-    /// Accuracy and constant G of the gas's own gravity.
+    /// Accuracy and constant G of the joint gas and dust gravity.
     pub gravity: Option<(Layer, f64)>,
     pub cooling: Cooling,
 }
@@ -113,9 +113,9 @@ pub struct DiscBox {
     pub repeated: u64,
     /// Heat lost by cooling.
     pub cooled: f64,
-    /// Acceleration of each cell by the star, only in z, and by the gas.
+    /// Acceleration of both fluids by the star (only in z) and their combined mass.
     pub pull: Vec<Vec3>,
-    /// Potential of the gas in each cell. A constant in it is arbitrary.
+    /// Self-potential of the combined mass, excluding the star, up to a constant.
     pub potential: Vec<f64>,
 }
 
@@ -126,12 +126,31 @@ impl DiscBox {
         physics: Physics,
         gas: Gas,
     ) -> Result<Self, DiscError> {
+        Self::from_fluids(orbit, limits, physics, gas, None)
+    }
+
+    /// Initialize both fluids with one gravity solve. Dust rows must be in the
+    /// order of the gas cells. Each cell deposits its total mass at its wrapped
+    /// Voronoi centroid and both fluids receive the same acceleration there.
+    pub fn from_fluids(
+        orbit: Orbit,
+        limits: Limits,
+        physics: Physics,
+        gas: Gas,
+        dust: Option<Dust>,
+    ) -> Result<Self, DiscError> {
+        // The fluid choice changes which collective operations follow.
+        if !agree(dust.is_some()) && !agree(dust.is_none()) {
+            return Err(DiscError::Gravity(
+                "inconsistent dust configuration across peers".into(),
+            ));
+        }
         let mut disc = Self {
             orbit,
             limits,
             physics,
             gas,
-            dust: None,
+            dust,
             time: 0.0,
             steps: 0,
             repeated: 0,
@@ -185,6 +204,21 @@ impl DiscBox {
     /// Finds the gravity at the present places.
     pub(crate) fn attract(&mut self) -> Result<(), DiscError> {
         let (gas, domain) = (&self.gas, self.gas.domain);
+        // Reject bad components before addition can hide a negative mass.
+        // On divided meshes only owners supply rows, and every peer must take
+        // the same exit before the collective deposit and FFT.
+        if let Some(dust) = &self.dust {
+            let valid = dust.cells.len() == gas.len()
+                && gas.own().into_par_iter().all(|i| {
+                    let (g, d) = (gas.cells[i].mass, dust.cells[i].mass);
+                    g > 0.0 && d >= 0.0 && (g + d).is_finite()
+                });
+            if !agree(valid) {
+                return Err(DiscError::Gravity(
+                    "invalid gas or dust mass or cell count".into(),
+                ));
+            }
+        }
         let matter = gas.everywhere(|cell| -> [f64; 4] {
             let [x, y, z] = domain.wrap(gas.center(cell));
             let dust = self.dust.as_ref().map_or(0.0, |dust| dust.cells[cell].mass);
