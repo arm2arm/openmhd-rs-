@@ -10,7 +10,7 @@ estimates. These rates are sensitive to spatial resolution.
 [Outward gas movie](../../../docs/images/stellar-winds/outward.mp4) ·
 [All vertical motion](../../../docs/images/stellar-winds/flows.mp4) ·
 [Flux and star formation histories](history.png) · [Measurements](rows/) ·
-[Same views with dust extinction](DUST.md)
+[Same views with dust extinction](DUST.md) · [Dust movie and measurements](DUST_MOVIE.md)
 
 ![Face-on and edge-on mock HST stellar light in the wind and thermal models](../../../docs/images/stellar-winds/stars.png)
 
@@ -25,7 +25,7 @@ the scatter or the effect of increasing resolution.
 
 ## Reading the movies
 
-Both movies sample the same 101 epochs, 5 Myr apart. The left panels
+The two gas movies sample the same 101 epochs, 5 Myr apart. The left panels
 show stellar populations in the disc, with fixed x and y axes. In the
 right panels the yellow layer is the local rate of locking mass in long-lived
 stars. Gas motion is measured relative to the bulk velocity of the bulge.
@@ -131,7 +131,7 @@ The [checker](measure.py) reports it and retains the original row.
 ## Mock Hubble colours
 
 The static maps span 30 kpc horizontally and include the bulge from the
-final restart. The films use the disc and new stars only, as the frames
+final restart. The two gas films use the disc and new stars only, as the frames
 omit the bulge. In both, each stellar particle represents a population.
 Its age and metal mass fraction select [Bruzual & Charlot (2003)](https://www2.iap.fr/users/charlot/bc2003/index.html)
 spectra with Padova 1994 tracks and a Chabrier initial mass function.
@@ -161,8 +161,8 @@ metal fractions are within the grid. The raw images are rest-frame
 luminosities per area. Display gains are 1, 1.20 and 1.85 in RGB order,
 with one asinh stretch of the brightest channel and fixed colour ratios.
 The static maps use a Gaussian width of roughly half the projected
-eighth-neighbour distance, binned from 32 to 200 pc. The movies use a
-fixed 95 pc width. These intrinsic images and movies omit dust extinction,
+eighth-neighbour distance, binned from 32 to 200 pc. The gas movies use a
+fixed 95 pc width. These intrinsic images and gas movies omit dust extinction,
 nebular emission, telescope optics and detector noise. Blue knots are
 unresolved young populations. The [dust comparison](DUST.md) uses the
 same final stellar populations and brightness scale.
