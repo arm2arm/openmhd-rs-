@@ -4143,3 +4143,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **22:06 UTC · Codex in Orca (user)**
 
 > run the numerical tests on REANA and check MPI restart and wind energy conservation
+
+**22:30 UTC · Codex in Orca (user)**
+
+> run a longer isolated galaxy simulation on REANA with realistic wind loading and measure SFR and escaping gas
