@@ -4207,3 +4207,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **22:49 UTC · Codex in Orca (user)**
 
 > can u include dust extinction and render both galaxies again in HST colors?
+
+**23:05 UTC · Codex in Orca (user)**
+
+> can u make a movie of both galaxies with dust extinction in HST colors face on and edge on?
