@@ -9,18 +9,16 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-# These are original immutable run receipts with 15 embedded Linux executables.
-OMIT = {
-    "docs/galaxy/results/dynamic_tessellation3/measurements.tar.gz",
-    "docs/galaxy/results/m2a_general_20261125/predicate-budget-build.tar.gz",
-    "docs/galaxy/results/m2b_closure/prerequisites.tar.gz",
-    "docs/galaxy/results/m2c_centroid/measurements.tar.gz",
-    "docs/galaxy/results/m2c_moving/face-motion-detailed.tar.gz",
-    "docs/galaxy/results/m2c_moving/face-motion-initial.tar.gz",
-    "docs/galaxy/results/m2c_moving/point-cdot.tar.gz",
-    "docs/galaxy/results/m2c_moving/shared-face/build-map.tar.gz",
-    "tests/reference/m3_indexed_geometry/indexed-periodic-geometry.tar.gz",
-}
+# Keep one exclusion list. A change to it requires another payload review.
+ATTRIBUTES_PIN = "dc4988ec21d5f77b65f3c9daee59f077b5e7a1b04e2ab866bcf43daf92dac3b2"
+
+
+def exclusions():
+    raw = (ROOT / ".gitattributes").read_bytes()
+    if sha256(raw).hexdigest() != ATTRIBUTES_PIN:
+        raise ValueError("unreviewed export rules")
+    return {line[1:].split()[0] for line in raw.decode().splitlines()
+            if line.startswith("/") and line.endswith(" export-ignore")}
 
 
 def git(*args):
@@ -35,7 +33,7 @@ def inventory(commit):
         if kind != "blob" or mode not in ("100644", "100755"):
             raise ValueError(f"unreviewed Git entry {name}")
         entries[name] = (mode == "100755", oid)
-    for name in OMIT:
+    for name in exclusions():
         del entries[name]
     return entries
 

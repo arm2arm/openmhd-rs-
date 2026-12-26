@@ -19,6 +19,13 @@ def run(program, *args, cwd=ROOT):
     return subprocess.check_output([sys.executable, "-B", program, *args], cwd=cwd, text=True)
 
 
+def failed_as_recorded(folder, command, marker, count):
+    result = subprocess.run([sys.executable, "-B", *command], cwd=BENCH / "m2" / folder,
+                            capture_output=True, text=True)
+    require(result.returncode == 1 and not result.stderr and result.stdout.count(marker) == count,
+            f"{folder} failure changed")
+
+
 def planar():
     data = diagnostic(PLANAR)
     require(data["complete"] == 12 and not data["rejected"], "planar matrix")
@@ -61,6 +68,9 @@ def main():
         run("summary.py", *args, cwd=BENCH / "m4" / family)
     wave = run("benchmarks/m2/deforming-ladder/c4/check.py")
     require("C02: PASS" in wave and "in 8/12 families." in wave, "wave decision or raw failures")
+    failed_as_recorded("gauge-moving", ["table.py", "--equal", "rows/equal.txt"], "**fail**", 4)
+    failed_as_recorded("flow-mesh", ["../paired-divergence/verdict.py", "--flow", "rows/divergence.txt"],
+                       "FAIL face_mean largest", 2)
     # The table replayer checks printed results even for historical failed verdicts.
     pages = ["m2/deforming-ladder/c4", "m2/flow-mesh", "m2/gauge-moving", "m2/shared-solve",
              "m3/node-scaling", "m4/jeans-wave", "m4/jeans-refinement", "m4/wave-clocks",

@@ -1,6 +1,8 @@
 """Exercise the release checks against broken exports and incomplete case records."""
 from hashlib import sha1, sha256
 from io import BytesIO
+from collections import Counter
+import gzip
 from pathlib import Path
 import shutil
 import sys
@@ -12,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "benchmarks/m5"))
 import report
 import verify_export
+import audit_payloads
 
 
 def archive(*names):
@@ -26,6 +29,18 @@ def archive(*names):
 
 
 class Release(unittest.TestCase):
+    def test_nested_executable(self):
+        self.assertEqual(len(verify_export.exclusions()), 44)
+        stream = BytesIO()
+        with tarfile.open(fileobj=stream, mode="w:gz") as tar:
+            program = gzip.compress(b"\x7fELF" + bytes(100))
+            entry = tarfile.TarInfo("receipt/compressed")
+            entry.size = len(program)
+            tar.addfile(entry, BytesIO(program))
+        stream.seek(0)
+        with self.assertRaisesRegex(ValueError, "executable"):
+            audit_payloads.scan("data", stream, Counter())
+
     def test_exact_export(self):
         oid = sha1(b"blob 3\0MIT").hexdigest()
         tree = {"LICENSE": (False, oid)}

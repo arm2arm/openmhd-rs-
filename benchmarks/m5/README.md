@@ -24,6 +24,7 @@ git archive --format=tar "$rev" > "$work/source.tar"
 python3 -B benchmarks/m5/verify_export.py "$rev" < "$work/source.tar"
 mkdir "$work/source"
 tar -xf "$work/source.tar" -C "$work/source"
+python3 -B benchmarks/m5/audit_payloads.py "$work/source"
 cd "$work/source"
 python3 -B benchmarks/m5/reproduce.py
 ```
@@ -33,8 +34,11 @@ permission and content with its Git blob, independently checks [104 pinned
 files](notices.sha256) and prints a SHA-256 digest of the ordered file manifest.
 Each manifest line is the executable bit, one space, the hexadecimal SHA-256,
 two spaces, the path and LF. Compare with the annotated tag. The manifest
-does not depend on compression or tar timestamps. The [nine exclusions](../../.gitattributes)
-are historical receipts containing 15 Linux executables. The complete originals
+does not depend on compression or tar timestamps. The [44 exclusions](../../.gitattributes)
+are historical receipts containing Linux executables, including compressed
+programs inside other archives. The [payload audit](audit_payloads.py) inspects
+the nested gzip, XZ, tar, ZIP and split archives of this trusted distribution
+for native file signatures and package names. The complete originals
 remain accessible in Git. These exclusions leave every input to the report
 available. The broader development checks, including old-source and machine-specific
 replays, use a full checkout and the two environments in CI.
