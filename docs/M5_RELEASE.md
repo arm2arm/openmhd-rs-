@@ -50,7 +50,69 @@ The Mac also ran the broader development archive suite. The independent
 dense fit for `transport-mixed-8` took 73 iterations against the 72 in
 the trace, including with one Accelerate thread. The other 119 general
 checks passed. The [unchanged check](../benchmarks/m4/adaptation/volume/grid/check_grid.py)
-passed under the pinned Linux configuration. The cause of the one-iteration
-difference remains open. The portable scientific report reproduced on both
+passed under the pinned Linux configuration. The [summation experiment](#why-one-extra-iteration)
+below isolates the sensitivity. The portable scientific report reproduced on both
 platforms. The release preserves the [reported failures](../benchmarks/m5/README.md#limits-on-a-magnetic-interpretation)
 and sets no new physical tolerance.
+
+## Why one extra iteration?
+
+Post-release measurement on 26 December 2026. The first edit of the
+`grid-mixed-8` Slurm record is checked in the rest frame under the name
+`transport-mixed-8`. The [dense reference](../benchmarks/m4/adaptation/volume/remap/frozen.py)
+fits 65 rows to 512 node masses. It stops when the maximum of
+`abs(col / target − 1)` is at most 10⁻¹². The replay also requires the
+iteration count to match the trace exactly.
+
+At iteration 72, node 367 (zero based) set the maximum in each run on
+the ARM Mac. Changing either of the two matrix products to an explicit
+sum over its contracted dimension moved the result across the threshold.
+The input, target, binary64 precision and iteration formula stayed fixed.
+
+| Evaluation | Residual at 72 | First iteration below the limit |
+| --- | ---: | ---: |
+| Archived model | 9.998668559774160e−13 | 72 |
+| Both matrix products with Accelerate | 1.000088900582341e−12 | 73 |
+| Explicit row sum | 9.998668559774160e−13 | 72 |
+| Explicit column sum | 9.998668559774160e−13 | 72 |
+
+The gap is 2.22 × 10⁻¹⁶ in the ratio. Rounding in the reductions is
+sufficient to explain the extra iteration. The experiment does not identify
+the specific instruction or kernel responsible. The original Mac replay
+still fails its exact-count check. The archived simulation, release tag,
+checker and tolerance are unchanged.
+
+To repeat the diagnostic, run the following Python in
+[`benchmarks/m4/adaptation/volume/grid`](../benchmarks/m4/adaptation/volume/grid).
+The measurement used Python 3.12.13, NumPy 2.5.5, SciPy 1.18.1 and one
+Accelerate thread. It continues through iteration 73 to show the values
+on both sides of the stopping point. This code only reads the archive.
+
+```python
+from check_grid import read
+from measure_grid import Mesh, read_frame, values
+from frozen import normalized
+import numpy as np
+
+raw = read()["grid-mixed-8", "slurm"].decode("ascii").splitlines()
+rows, mesh = iter(raw), Mesh(8)
+values(rows, "GRID", 10)
+start = read_frame(mesh, rows, "START", 0, 64)[0]
+values(rows, "GRID", 10)
+edit = read_frame(mesh, rows, "EDIT", 0, 65)[0]
+model = [s for s in raw if s.startswith("MODEL ")][1]
+print("Archived iteration and residual", model.split()[-2:])
+v, m = edit["rows"], edit["gas"][:, 8]
+target = start["gas"][:, 8] @ normalized(start["rows"], np.ones(512))
+for method in ("matrix", "row sum", "column sum"):
+    b = np.ones(512)
+    for i in range(74):
+        row = np.sum(v * b, axis=1) if method == "row sum" else v @ b
+        r = m / row
+        col = b * (np.sum(r[:, None] * v, axis=0) if method == "column sum" else r @ v)
+        error = abs(col / target - 1)
+        if i >= 71:
+            print(method, i, error.argmax(), "%.16e" % error.max())
+        b = b * (target / col)
+        b /= b.max()
+```
