@@ -109,7 +109,7 @@ The counts measure neither general scientific validity nor time remaining.
 | M6b · stratified gas and dust | 6/10 | 4 | Reflecting walls, vacuum gravity and magnetic support pass gas controls. Coupled dust settling and magnetic transport need further checks. |
 | C1 · dark matter | 4/10 | 6 | 128³ reaches redshift zero. Matched initial conditions, force and time convergence, and independent power and halo statistics remain open. |
 | C2 · gas plus dark matter | 13/18 | 5 | Gas work and shock heating, sampling, magnetic expansion and a matched 3D box. |
-| C3 · galaxy formation | 0/2 | 2 | Test the single-process stellar source in resolved haloes after C1 and C2 validation. |
+| C3 · galaxy formation | 0/2 | 2 | Check the single-process stellar and black hole sources in resolved haloes and measure convergence. |
 
 ## What changed since the 25 December snapshot?
 
@@ -156,11 +156,12 @@ do not include cosmological expansion.
 
 ## Can we form stars in a cosmological volume?
 
-**Yes, in a small single-process experiment.** The [one-cell tests](../benchmarks/g3/one-zone/README.md) cover primordial cooling,
+**Yes, in a small single-process, nonmagnetic experiment.** The [one-cell tests](../benchmarks/g3/one-zone/README.md) cover primordial cooling,
 cold clouds in a hot medium, star formation, immediate recycling, supernova heating
 and cloud evaporation. Metals are a passive tracer. The [galaxy driver](../crates/galaxy-sim/src/system.rs)
 couples these terms to gas and star particles. The [expanding box](galaxy/COSMIC_STARS.md)
-enables them in the separate `stars-zero-uv` mode. Both applications use hydrodynamics.
+enables them in the separate `stars-zero-uv` mode. Optional sources include paired stellar winds and [one central black hole](galaxy/COSMIC_BLACK_HOLE.md).
+The [25 short controls](../benchmarks/cosmology/k08/README.md) include a dense synthetic cloud.
 
 - **G1–G2** provide particle dynamics, gravity and gas coupling for the galaxy tests.
   **G3–G5** have a [nonmagnetic demonstration](../benchmarks/galaxy/merger-3d/README.md).
@@ -178,7 +179,8 @@ enables them in the separate `stars-zero-uv` mode. Both applications use hydrody
   The earlier 64³ comparison with GADGET-4 passed only six of twelve power bands.
 - **C3** applies cooling, supernova heating and sampled births in physical units at
   the accepted epoch. Stars enter the periodic gravity solve and the restart.
-  The ten source checks passed on REANA, including a dense manufactured case.
+  The optional black hole takes mass from gas and uses a stellar aperture to
+  estimate host membership. The ten stellar source checks passed on REANA.
   The code uses an evolving microwave background and zero UV. A validated cosmic
   star formation history, a stellar-to-halo mass relation and a resolved
   cosmological black hole comparison remain open.
@@ -489,7 +491,7 @@ solver as equal amounts of work.
 | C2 · fixed 3D gas and dark matter | [17 controls](../benchmarks/cosmology/coupled-box/RESULTS.md) and [3/3 fixed 64³ + 64³ growth tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) passed. [All three restarts](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid) were byte exact. The [8³ sheet](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) restarted on 96 ranks. [Rolling saves](../benchmarks/cosmology/coupled-box/RESULTS.md#rolling-mpi-restart) passed across 2 → 4 ranks. | Resolve the default energy error. The [face-work alternative](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity) failed four collapse runs and four additional smoothing diagnostics. |
 | C2 · gas heating during collapse | [Four 32³ plane-symmetric cases](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening) passed pressure, central heating and time refinement. Both 192-step restarts were exact. | Local entropy loss reached 15%. Both gas reconstructions lost pressure at 8³ and failed central heating at 16³. Resolve the [work and impulse mismatch](../benchmarks/cosmology/coupled-box/RESULTS.md#local-heat-loss-during-first-crossing). Keep 3D TreePM separate. |
 | C2 · adaptive 3D collapse | [Moving 3D gas and 64 live particles](../benchmarks/m4/adaptation/GRAVITY.md#measurements-at-fixed-scale-factor) passed short nonexpanding PM, kick-work and restart comparisons. The [planar pilot](../benchmarks/cosmology/planar-gas/README.md) includes expansion. | Force resolution and work through collapse, moving 64³ + 64³, gravity clocks during expansion, distributed storage and FFTs, magnetic expansion and matched 3D boxes. |
-| C3 · galaxy formation | [Single-process G3 and wind source tests](galaxy/COSMIC_STARS.md). | Requires validated C2, a radiation history and resolved galaxy formation across resolutions. |
+| C3 · galaxy formation | [Single-process stellar, wind and BH controls](../benchmarks/cosmology/k08/README.md) on synthetic data. | Validate C2, add a radiation history, test resolved haloes, and check convergence of the stellar and feedback observables. |
 | Isolated pair · side experiment | [Two disks and live halos](../benchmarks/galaxy/isolated-merger/README.md) with 10,000 gas cells and 10,000 halo particles each. Original centers stayed together through 10 Gyr. The strongest secondary aperture ended at 1.15% of gas. | The isolated gas disk contracted by 72% in radius over 7.70 Gyr. Stabilize the control and check resolution before interpreting central densities. Gas stays in the plane and there are no stars. |
 | G3–G5 · galaxy physics | [Cooling and interstellar-medium design](galaxy/ISM_STAR_FORMATION_SPEC.md) and [galaxy plan](GALAXY_MERGER_PLAN.md). | One-zone controls, star formation and feedback budgets, isolated galaxies, then a resolved merger. |
 | M5 · release | The [two-node wave results](M3_PARALLEL_RESULTS.md#moving-mhd-on-two-nodes) include phases, input hashes, resource use and a reproduced figure. Weak efficiency was 14.5–36.2%. | Unified release matrix, reproducible archives, scientific review and tag checks. |
