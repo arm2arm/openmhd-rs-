@@ -8,6 +8,8 @@ the last 82 steps. The nodes have two Xeon Platinum 8352Y processors with 32 cor
 
 Seconds per step with all cores of the node, or 48 of 64 on each node in the row with 96 processes:
 
+<!-- replay: python3 table.py layouts -->
+
 | nodes | processes on each node | threads | before, 91b1f896 | first part, 647e6af1 | second part, 78d5769c |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 1 | 64 | – | 0.99 | 1.04 |
@@ -15,7 +17,7 @@ Seconds per step with all cores of the node, or 48 of 64 on each node in the row
 | 1 | 8 | 8 | – | 1.26 | 0.82 |
 | 1 | 64 | 1 | – | 2.85 | 0.96 |
 | 2 | 48 | 1 | – | 2.56 | 0.78 |
-| 4 | 8 | 8 | – | 0.70 | **0.31** |
+| 4 | 8 | 8 | – | 0.70 | 0.31 |
 | 4 | 64 | 1 | – | – | 0.48 |
 
 With 16 processes of one thread, on 16 of the 64 cores of a node, a step takes 2.24 s.
