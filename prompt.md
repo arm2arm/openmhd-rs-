@@ -4199,3 +4199,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **22:15 UTC · Codex in Orca (user)**
 
 > for wind simulations run isolated disk galaxy like MW, rotating formingba4 and spiral arms, etc. . evolution and show how from the side the sfr and winds are blowing away from disk
+
+**22:29 UTC · Codex in Orca (user)**
+
+> can u render stars based on their color using hst mock UVB-> RGB  bands   images.

@@ -1,0 +1,46 @@
+{
+  "source": "4dfb0568af0a758fe51f787164e18bfc8fda53ee",
+  "toolchain": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "archive_sha256": "546d266009d84f85ff375749114591f1acbd26f3930d39c1d476d3b42247fa4f",
+  "executable_sha256": "ef96e08bd6d8871c90d6cab3ae119b08647d31b2d56e94e04153713c0ed7c231",
+  "build": "--release --offline --locked -p galaxy-sim --example wind-disc, CARGO_PROFILE_RELEASE_LTO=off",
+  "workflow_driver_sha256": "a4ba4147426253362fb99366a4bc8ae1386c5a1f21574c4041f00c6923403220",
+  "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "resources": {
+    "processes": 1,
+    "cpus_requested": 16,
+    "rayon_threads": 16,
+    "memory": "4Gi"
+  },
+  "cases": {
+    "thermal": {
+      "workflow": "oc3-disc4dfb05-thermal.1",
+      "exit": 0,
+      "history_sha256": "2c0305de513da8366080577da73cadafd84fc6b8b68e80b93a8906e961b826a1",
+      "restart_sha256": "e6d14df465ce882f329b248ba7146eb1e9208261dca59aa6e71adaa0eb89a75e",
+      "frame_index": "rows/thermal.tsv",
+      "manifest_sha256": "6bc1cf69d2faa5617668ac5d7648f1899c6699ba5e478530cc85ca0967586cf7",
+      "log_sha256": "0bafbef7b0cea127e8f68ba2e123356d73330c56513af6a10973b926b8fd758a",
+      "receipt_sha256": "0c3ddb6e11e3d0eee7c321b9b727a0ae15c191105cfb421f0778de6f332527cf"
+    },
+    "kinetic": {
+      "workflow": "oc3-disc4dfb05-kinetic.1",
+      "exit": 0,
+      "history_sha256": "58b8f7c6114167bb44f4761e4e854ddfb4092670a7d2277d695ec16ecfa6231f",
+      "restart_sha256": "b7394b7eae4f1db745de81d74e25a03f4a4568bbad960c72a65edccc5c561138",
+      "frame_index": "rows/kinetic.tsv",
+      "manifest_sha256": "bdac5d21f4e5ad483cca4650065620c8ca3a2fc0594e3c53b9cbb749a8207b70",
+      "log_sha256": "ac3dab9d413dd760a61192a9f2eb2e5bdb0ebaa1c927df3217663bc70b0e9ace",
+      "receipt_sha256": "638643a411289fcaa6379d66e5e96e9087ca1d08b62dd30ace27e731d37dbe01"
+    }
+  },
+  "photometry": {
+    "UVIS.zip": "573fa11667da5501801d2d4cd92f3a7686e8069b4a37bd8c80acc759dc792e8e",
+    "bc03.tar.gz": "d7b51afa4749591d23bb7af0cfb08acc042ed1523661581d0cffa01c603dcd7b"
+  },
+  "media": {
+    "stars.png": "05ed4285159ec0faa083fe30e9020ae900dd3939994018005f2e6d85fe4a7874",
+    "outward.mp4": "8e7149fffe3f23ef80814f8995c2f7c484e55e6cc67da4f73d2ddedb6e77bad0",
+    "flows.mp4": "c52d9e0493fa6f99927a9833386070b31dd120f0ec0fc0c7c7565962705b853d"
+  }
+}
