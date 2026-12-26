@@ -47,24 +47,26 @@ Each statement holds only for the configuration registered for it. The levels L1
         cells. The curl converges at order $1.96$ on irregular meshes.
   \item \textbf{Fields on deforming meshes (L2).} The error of a smooth moving helix falls from $7.66\%$ at $8^3$ to $0.216\%$ at $32^3$, with
         order $2.57$. Transport of a prescribed field across the box reaches orders of $2.48$--$2.97$ on irregular meshes.
-  \item \textbf{Oblique waves in 3D (open).} Eight families on fixed and rigidly moving cells meet the limits at $64^3$, with
-        errors of $0.17$--$1.96\%$. The four families on deforming cells converge up to $32^3$, and their $64^3$ runs are not finished. A
-        test of gauge independence failed its limit on the order, although the fields agree to $0.05\%$.
+  \item \textbf{Oblique waves in 3D (L2).} The twelve families meet the registered field and
+        paired divergence limits on fixed, rigidly moving and deforming cells. Field errors are
+        $0.17$--$1.96\%$ at $64^3$. The stricter raw divergence test fails in eight families.
+        The gauge test misses the required order, although the fields agree to $0.05\%$.
   \item \textbf{Gravity, refinement and clocks (L2).} Growing waves of gas and particles stay within $1.51\%$ of the
         solution at $32^3$ while cells split, merge, keep their own clocks and change processes. The linear
         magnetorotational instability grows within $0.1\%$ of the theoretical rate.
-  \item \textbf{Parallel runs (L1).} Final states agree bit for bit on one to eight nodes. On eight nodes dark matter runs $5.4$ times faster than on
-        one, and magnetized gas $2.1$--$2.4$ times. Without a magnetic field, a box of $128^3$ gas cells and as many particles runs $64$ times
+  \item \textbf{Parallel runs (L1).} Checkpoints agree across layouts for each build and profile. On eight nodes dark matter runs $5.4$ times faster than on
+        one. Eight steps of a magnetic wave with projection reuse run $3.02$ times faster. Without a magnetic field, a box of $128^3$ gas cells and as many particles runs $64$ times
         faster on 96 processes than on one.
   \item \textbf{Cosmological boxes (L1--L2).} A box with $128^3$ dark matter particles reaches $z=0$. Its largest waves grow within $1.5\%$
         of linear theory up to $z=7$. Boxes with $32^3$, $64^3$ and $128^3$ gas cells on a moving mesh and as many dark matter particles
         reach $z=0$ within all registered limits. An earlier comparison with GADGET-4 failed.
   \item \textbf{Galaxies without a magnetic field (L1--L2).} A disc galaxy with cooling, star formation and supernova feedback evolves for
-        1~Gyr within all registered limits at two resolutions. Two such galaxies merge within $1.8$~Gyr with a burst of star formation, whose
-        peak has not converged. In three pairs of galaxies a black hole makes the bar stronger and slower. Simpler planar
+        1~Gyr within all registered limits at two resolutions. Two such galaxies merge in about $1.8$~Gyr with a burst of star formation, whose
+        peak has not converged. In three pairs and one finer pair the bar is stronger and slower with a black hole. Simpler planar
         encounters with up to $10^5$ gas cells per galaxy were followed for 10~Gyr.
   \item \textbf{Cooling disc of gas and dust (partly L2).} The stress of self-gravitating waves balances the cooling within
-        $3\%$ over ten cooling times. Both runs missed the limit in a first, shorter window.
+        $3\%$ over ten cooling times. Both runs missed the limit in a first, shorter window. Doubling the horizontal size
+        raised the dust height by $33\%$, exceeding the $15\%$ limit.
 \end{enumerate}
 
 \subsection{Evidence conventions}
@@ -83,10 +85,10 @@ an archived run report (Appendix~\ref{app:provenance}). We use four evidence lev
 \end{itemize}
 The distinction matters. A passing regression at L1 is not a statement about physical
 correctness, and an L2 qualification is deliberately scoped to the registered configuration.
-The repository's roadmap records 88 of 92 checklist items for milestones M0--M5 on 25
+The repository's roadmap records 90 of 92 checklist items for milestones M0--M5 on 26
 December 2026, against 80 on 16 December. Such counts do not measure
 validation.
 
 A companion public report \citep{khalatyan2026progress} and an illustrated atlas of equations and plots
-\citep{khalatyan2026equations} describe earlier stages of the project. This manuscript includes results up to 25 December
+\citep{khalatyan2026equations} describe earlier stages of the project. This manuscript includes results up to 26 December
 2026. Results marked as running are snapshots of that day.

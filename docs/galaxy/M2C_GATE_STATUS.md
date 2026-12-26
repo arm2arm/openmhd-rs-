@@ -1,6 +1,9 @@
 # M2c gate status and M2 close, 9 December 2026
 
-This page lists every registered M2c gate with its current verdict and the
+For the subsequent full-period wave measurements see the [C4 decision](../../benchmarks/m2/deforming-ladder/c4/README.md).
+The decisions and stopped chains below describe the earlier executable.
+
+This page lists every registered M2c gate with its 9 December verdict and the
 evidence behind it. It adds no new thresholds and changes none. The gate
 definitions come from the fixture table in
 [MESH_3D_SPEC §9](MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)

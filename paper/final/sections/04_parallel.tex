@@ -4,7 +4,7 @@
 MPI ranks divide the work along a weighted Peano--Hilbert curve, and Rayon threads share the work within a rank. This section starts with the
 measurements on up to eight nodes (\S\ref{sec:nodes}), the gas without a magnetic field on up to 256 processes (\S\ref{sec:ranks}) and the dark matter solver, in
 which no rank holds all particles (\S\ref{sec:treepm}). Earlier tests on small problems follow. They show what each rank stores, and why the magnetic solver
-stops gaining speed.
+gains less from each additional node.
 
 \subsection{One to eight nodes}
 \label{sec:nodes}
@@ -44,10 +44,46 @@ Dark matter keeps gaining up to eight nodes. With the same number of particles p
 the larger box takes $2.2$--$2.5$ times as long, because the more clustered pattern has $2.1$--$2.3$ times as
 many pairs per particle; per pair the efficiency is $91$--$93\%$.
 
-Magnetized gas stops gaining at about four nodes, because every rank still stores the whole mesh and state. A first
+In the first magnetic runs the gain levelled off at about four nodes. A first
 step removed the magnetic fits of other ranks' cells. With deforming cells on eight nodes this
-cut the time of one interval from $512$ to $397$~s and the largest process from $71$ to $25$~GB. The mesh itself is not divided. The
-parallel milestone of the project was closed on 25 December 2026 with this limit written down.
+cut the time of one interval from $512$ to $397$~s and the largest process from $71$ to $25$~GB.
+
+\paragraph{The magnetic solver on 26 December.}
+We then kept only the nearby faces, used the symmetry of the real Fourier transforms,
+combined reductions in the linear solve and added a Fourier preconditioner to the
+graph solve for the swept volumes. The latter reverts to diagonal preconditioning
+when the lattice approximation fails. We also tested starting each projection from a
+combination of the last four solutions (Table~\ref{tab:magtime}). This roughly halves
+the iterations, from $19\,232$ to $9\,910$ in eight steps. The full periods in
+Figure~\ref{fig:wave-matrix} use the earlier executable without reuse.
+
+\begin{table}[tp]
+  \centering
+  \small
+  \caption{Seconds for the first eight steps of the standing wave on $64^3$ displaced,
+  deforming cells, excluding the initial solve and output. Each 48-core node runs eight
+  MPI ranks with five workers and one core for messages per rank. Each layout ran once.}
+  \label{tab:magtime}
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    Revision & Projection start & 1 node & 2 nodes & 4 nodes & 8 nodes \\
+    \midrule
+    \texttt{0d36366c} & Zero & --- & 559.8 & --- & 332.3 \\
+    \texttt{f59d86e0} & Zero & 745.6 & 476.0 & 351.0 & 276.6 \\
+                       & Reuse & 525.8 & 344.9 & 253.1 & 210.4 \\
+    \texttt{b623293e} & Zero & 670.5 & 412.1 & 282.0 & 217.0 \\
+                       & Reuse & 476.1 & 294.7 & 202.7 & 157.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+With reuse the speedup from one node to eight is $3.02\times$, and from four to eight
+only $1.29\times$. Starting from zero gives $3.09\times$ from one to eight.
+All 18 runs agree in every printed digit of the initial and final field and divergence
+diagnostics. Checkpoints agree byte for byte across layouts within each revision and
+projection profile. They differ across revisions and profiles. Every rank still holds
+the full state, the cell measures and the swept-volume graph. The lattice solve
+splits a grid of $64^3$ cells into at most 64 planes, limiting this test to 64 ranks.
 
 \subsection{Gas without a magnetic field on 1 to 256 processes}
 \label{sec:ranks}

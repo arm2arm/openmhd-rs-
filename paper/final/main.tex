@@ -52,27 +52,28 @@ magnetohydrodynamics on moving Voronoi meshes\\[4pt]
 \author{A.~Khalatyan\thanks{Leibniz Institute for Astrophysics Potsdam (AIP), An der Sternwarte 16, 14482 Potsdam, Germany.
 E-mail: \texttt{akhalatyan@aip.de}. Coauthors to be confirmed;
 [TODO: confirm the final author list and contributions before submission.]}}
-\date{Manuscript draft --- 26 December 2026 (v18)}
+\date{Manuscript draft --- 26 December 2026 (v19)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Ideal magnetohydrodynamics on a moving Voronoi mesh can evolve a vector potential. We present OpenMHD-RS, an independent Rust
-implementation of the method of Springel, Mayer and Pakmor (2026), built in a
-human--AI workflow: limits are fixed before each test, and failures stay on record. A fixed or rigidly moving 2.5D reference passes 214 cases and 58 checks. In three
-dimensions a moving helix converges at order 2.57. Oblique Alfv\'en waves on fixed
-and rigidly moving cells have errors of 0.17--1.96 per cent at $64^3$; on deforming cells they
-converge up to $32^3$, with $64^3$ running. Self-gravitating waves with cells that
-split and merge stay within 1.51 per cent of the solution, and the
-magnetorotational instability grows within 0.1 per cent of theory. Results are bit-identical on
-one to eight nodes; dark matter gains a factor of 5.4 and magnetized gas 2.4. A
-separate gas solver without magnetic fields runs 64 times faster on 96 processes than on one. It adds cooling, star formation and supernova
-feedback: a disc galaxy evolves for 1\,Gyr within all limits, two such galaxies
-merge with a burst of star formation, and a black hole strengthens a galactic bar. In a disc of gas and dust, spiral waves balance the
-cooling within 3 per cent. Boxes with $128^3$ dark matter particles, without gas or with as many moving gas
-cells, reached redshift 0. Gauge independence at the required order, waves on deforming cells at $64^3$, a
-distributed mesh for magnetized gas, magnetized galaxies and converged cosmological volumes remain open.
+OpenMHD-RS implements the vector-potential method of Springel, Mayer and Pakmor (2026) for ideal
+magnetohydrodynamics on moving Voronoi meshes. We built this independent Rust code in a human--AI
+workflow with predeclared limits and archived failures. A fixed or rigidly moving 2.5D reference passes 214 cases and 58 checks. In three
+dimensions a moving helix converges at order 2.57. Twelve oblique Alfv\'en waves on fixed, rigidly moving
+and deforming cells have errors of 0.17--1.96 per cent at $64^3$ after one period.
+Their fitted orders are 2.52--2.93. Self-gravitating waves on adaptive cells stay within
+1.51 per cent of the solution. The linear magnetorotational instability grows within 0.1 per cent
+of theory. A magnetized slab reaches 3.3 times the mean density, but higher contrasts lead to
+negative pressure or density. MPI tests reproduce checkpoints across one to eight nodes.
+A separate solver without magnetic fields runs a gas and dark matter box 64 times faster on
+96 processes than on one. With cooling, star formation and feedback, two disc galaxies merge
+in a starburst. In a self-gravitating disc, spiral waves balance cooling within 3 per cent
+over ten cooling times. Doubling the box width increases the dust height by 33 per cent.
+Boxes with $128^3$ dark matter particles, with and without gas, reached redshift zero.
+Gauge independence at the required order, distributed storage of the magnetic state,
+magnetized galaxies and converged cosmological volumes remain open.
 \end{abstract}
 
 \vspace{0.6em}

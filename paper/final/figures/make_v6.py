@@ -42,19 +42,29 @@ def sizes(panel, values):
 
 
 def wave_matrix():
-    """benchmarks/m2/deforming-ladder/README.md, table C2 and C3."""
-    page = (ROOT / "benchmarks/m2/deforming-ladder/README.md").read_text(encoding="utf-8")
-    rows = re.findall(r"^\| (standing|travelling) \| (regular|displaced) \| (fixed|rigid|sampled) \| (.*)$", page, re.M)
-    rows = [row for row in rows if row[3].count("|") == 7]  # the second table there has fewer columns
+    """Full-period volume-weighted L1 errors in the 48 C4 checkpoint reports."""
+    source = ROOT / "benchmarks/m2/deforming-ladder/c4/evolved.txt"
+    rows = {}
+    for line in source.read_text(encoding="utf-8").splitlines():
+        if line.startswith("FIELD "):
+            _, case, cells, error = line.split()
+            wave, n, sites, motion = case.split("-")[:4]
+            key = wave, ("displaced" if sites == "jitter" else sites), motion
+            if int(n)**3 != int(cells) or int(n) in rows.setdefault(key, {}):
+                raise ValueError(f"invalid or duplicate field row {case}")
+            rows[key][int(n)] = 100 * float(error)
+    resolutions = [8, 16, 32, 64]
     figure, panels = plt.subplots(1, 3, figsize=(7.1, 2.7), sharey=True)
     names = {"fixed": "Fixed cells", "rigid": "Rigidly moving cells", "sampled": "Deforming cells"}
     done = 0
     for panel, (motion, title) in zip(panels, names.items()):
-        for wave, sites, kind, rest in rows:
+        for (wave, sites, kind), errors in rows.items():
             if kind != motion:
                 continue
-            values = [float(v.strip()[:-1]) for v in rest.split("|")[:4] if v.strip().endswith("%")]
-            panel.plot([8, 16, 32, 64][: len(values)], values, marker="o" if sites == "regular" else "D",
+            if sorted(errors) != resolutions:
+                raise ValueError(f"incomplete family {wave} {sites} {kind}")
+            values = [errors[n] for n in resolutions]
+            panel.plot(resolutions, values, marker="o" if sites == "regular" else "D",
                        color=BLUE if wave == "standing" else ORANGE, ls="-" if sites == "regular" else "--",
                        markerfacecolor="white" if sites == "displaced" else None, label=f"{wave}, {sites}")
             done += 1

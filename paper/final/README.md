@@ -1,7 +1,13 @@
-# OpenMHD-RS manuscript (v17, 25 December 2026)
+# OpenMHD-RS manuscript (v19, 26 December 2026)
 
-Final LaTeX manuscript of the OpenMHD-RS methods / verification / AI-assisted-development paper,
-in plain `article` format (11pt, a4paper).
+[Read the paper](main.pdf) · [Changes](CHANGES.md) · [Open editorial items](REVIEW.md)
+
+This 71-page methods and verification draft uses the plain LaTeX article class
+(11pt, A4). The [3D wave matrix](../../benchmarks/m2/deforming-ladder/c4/README.md)
+is in §3, the [magnetic timings](../../benchmarks/m2/shared-solve/README.md) in §4.1
+and the [dust profiles](../../benchmarks/discs/dust-layers/README.md) in §8.4.
+The cosmological boxes in §5 have no star formation. The star-forming
+galaxies in §7 and the discs in §8 have no magnetic field.
 
 ## Build
 
@@ -12,13 +18,26 @@ latexmk -pdf -interaction=nonstopmode main.tex
 
 Sources: `main.tex` + `sections/*.tex`; figures in `figures/`; bibliography in
 `references.bib` and `references_kg.bib` (111 entries); `kg_keys.json` maps knowledge-graph keys
-to bibliography keys. `main.pdf` is the v17 build (69 pages) and `main.bbl` its bibliography.
+to bibliography keys. `main.pdf` is the v19 build (71 pages) and `main.bbl` its bibliography.
 
 ## Checks
 
 After a build, run `verify_checks.py` (needs `main.log`, `main.aux`, `main.bbl`):
-0 LaTeX errors, 0 undefined references/citations, 0 overfull boxes, 69 pages,
-abstract 250 words, 110 cited keys / 110 bibitems.
+0 LaTeX errors, 0 undefined references/citations, 0 overfull boxes, 71 pages,
+abstract 234 words, 110 cited keys / 110 bibitems.
+
+To redraw the two updated figures from committed rows and maps, run these
+commands here with NumPy and Matplotlib installed.
+
+```sh
+python3 -B -c "import sys; sys.path.insert(0, 'figures'); import make_v6; make_v6.wave_matrix()"
+python3 -B figures/make_layers.py
+```
+
+The wave figure uses all 48 final field errors. The dust figure uses
+`data/dust-sides.npz` and the archived gas and dust profiles. Rebuilding the maps
+themselves requires the original simulation snapshots. See the [dust report](../../benchmarks/discs/dust-layers/README.md)
+for the reduction and the failed width and energy checks.
 
 The charts of version 6 come from `figures/make_v6.py`, which reads the committed result pages and
 the galaxy histories in `data/`. `figures/make_galaxies.py` needs the galaxy snapshots, which are not in
@@ -31,4 +50,4 @@ from `data/load-balance-8.npz`. `figures/make_usage.py` draws computing time and
 `[TODO: ...]` items that need author input: author list/contributions and the BMFTR grant
 number). `CHANGES.md` logs every change of substance, before -> after, with its section.
 
-Still running on 25 December 2026: the 64³ waves on deforming cells, the 128³ box with gas, disc run B and the finer pair of barred galaxies.
+The higher-resolution gas-only disc (B) is still running as of 26 December 2026. A resolution verdict is pending.

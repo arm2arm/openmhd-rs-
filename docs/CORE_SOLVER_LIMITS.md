@@ -2,14 +2,14 @@
 
 14 December 2026 UTC · [Reviewed Rust tree at e0ffb666](https://github.com/arm2arm/openmhd-rs-/tree/e0ffb66616d5b1a993c7f37ea725235cfcc117a6) · [Roadmap](ROADMAP.md) · [Release issue #16](https://github.com/arm2arm/openmhd-rs-/issues/16)
 
-**The strongest 3D result covers regular periodic meshes with fixed neighbours.**
+**Scope of the 14 December review.**
 The fixed and rigid-rest vortex calculations pass their registered tests
 through t = 1 with individual gas steps. Moving, changing-contact, adaptive
 and MPI tests each cover smaller problems. No single result yet combines
 those capabilities for magnetized collapse.
 
 **Read this first.** The text below describes the source of 14 December. The section
-[Changes up to 25 December](#changes-up-to-25-december-2026) lists what is newer and
+[Changes up to 26 December](#changes-up-to-26-december-2026) lists what is newer and
 replaces the older statements it names.
 
 This register covers the methods used for M0–M5 at the reviewed revision.
@@ -144,15 +144,18 @@ values until a physical configuration is registered. MRI and magnetic
 collapse require appropriate boundaries and thermodynamics. Appendix A
 expansion, galaxy physics and non-ideal disc work remain separate programmes.
 
-## Changes up to 25 December 2026
+<a id="changes-up-to-25-december-2026"></a>
 
-Compared with the reviewed source, up to and including #443.
+## Changes up to 26 December 2026
+
+Later measurements use the builds named in each report. The timing runs include
+the solver changes in #458. The full-period waves use the earlier build at `0d36366c` throughout.
 
 ### What the magnetic solver has shown since
 
 | Capability | Result | Limit on the conclusion |
 | --- | --- | --- |
-| Waves over a full period at 64³ | [Regular fixed and rigid cells pass](../benchmarks/m2/deforming-ladder/README.md) with errors of 0.17% to 1.43% | Irregular and deforming cells converge up to 32³. Their 64³ runs are not finished, so M2 is open. |
+| Waves over a full period at 64³ | [All twelve families pass](../benchmarks/m2/deforming-ladder/c4/README.md), errors 0.170–1.958%, orders 2.516–2.934. The older raw divergence rule fails in eight families. | Fixed, rigid or prescribed deformation, with uniform steps through neighbour changes. The test does not certify every contact or gas-driven motion. |
 | Independent divergence | The [paired rule](../benchmarks/m2/paired-divergence/README.md) compares each diagnostic with the same diagnostic of the exact field | On localized fields it fails on 16³ to 64³ and passes on 32³ to 128³. Raw divergence need not fall on irregular cells. The original failures stand. |
 | Change of gauge | On deforming cells two gauges agree within 0.05% of the wave at 32³ | The [order limit fails](../benchmarks/m2/gauge-moving/README.md): 0.42 to 0.66 where 1.8 is required. Finer grids were not measured. |
 | Strong wave on cells that follow the gas | All limits on accuracy, order and budgets pass | [One divergence limit fails](../benchmarks/m2/flow-mesh/README.md): a single cell reaches 1.61 × 10⁻² against 1 × 10⁻². |
@@ -169,8 +172,17 @@ Compared with the reviewed source, up to and including #443.
   [Final states agree bit for bit](../benchmarks/m3/node-scaling/README.md) on 1 to 8 nodes. The gas and magnetic state, the positions,
   volumes and centroids of all cells, and the balance of swept volumes are still stored by every process. At 64³ with deforming cells this fixed
   part is about 3 GB per process.
-- **Speed.** Magnetized gas runs at most 2.4 times faster on 8 nodes. The induction correction is one solve over the whole box, so
+- **Speed.** One [64³ magnetic interval](../benchmarks/m2/shared-solve/README.md#measured-time-for-eight-steps)
+  with projection reuse takes 476.1 s on one node and 157.5 s on eight (3.02×).
+  This is a single timing per layout. The 64-plane decomposition limits the test to 64 MPI ranks.
+  The induction correction is one solve over the whole box, so
   [individual clocks can at best break even](../benchmarks/m4/moving-bins/COST.md) with a magnetic field.
+- **Rounding and restarts.** The faster swept-volume solve distributes the rounding remainder
+  across the component and preconditions its graph with a Fourier transform. The diagonal
+  method remains the fallback. The residual and cell-volume checks still apply. The induction
+  solver exploits real Fourier symmetry and combines parallel reductions. Reusing the previous
+  projections is optional. The builds and profiles agree in printed diagnostics over the test
+  interval but change checkpoint bytes. Keep the executable and profile fixed across restarts.
 - **Compiler.** The project moved to Rust 1.101.0 with optimized release builds. A checkpoint of an older executable cannot be continued with a newer one.
 
 ### Solvers outside this register
@@ -181,8 +193,8 @@ use a separate gas solver in `crates/galaxy-sim`. **It has no magnetic field.** 
 ## Release decision
 
 This completes the method and limitations register for the source above,
-with the changes up to 25 December 2026. Before a tag, add the verdict of the
-64³ waves and compare any later numerical changes against these entries. The later [two-node performance report](../benchmarks/m4/moving-bins/owners/scaling/README.md)
+with the changes up to 26 December 2026. Before a tag, compare any later
+numerical changes against these entries. The later [two-node performance report](../benchmarks/m4/moving-bins/owners/scaling/README.md)
 measured the moving-wave driver at `92d54e5f1a`. Revisit those
 measurements when the remaining replicated stages change. Both
 [scheduled geometry arrays](M5_GEOMETRY_RELEASE.md) passed all ten

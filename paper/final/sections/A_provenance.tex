@@ -1,7 +1,8 @@
 \section{Provenance of results and figures}
 \label{app:provenance}
 
-Repository paths are relative to the \texttt{openmhd-rs-} repository; run reports are archived with the project.
+Paths start at the repository root. Entries marked as external refer to archived
+run reports outside the checkout. Their job identifiers are included for traceability.
 Posts on the project blog are \citet{khalatyan2026progress} and \citet{khalatyan2026equations}.
 
 {\footnotesize
@@ -30,13 +31,14 @@ Posts on the project blog are \citet{khalatyan2026progress} and \citet{khalatyan
     Scaling figure & \path{benchmarks/m4/moving-bins/owners/scaling/scaling.png} & 14 Dec 2026 campaign \\
     Rayon/MPI micro-scaling & \path{docs/images/m3_parallel/scaling.png} & snapshot \texttt{06e73001} \\
     Restart and ownership & \path{docs/M3_PARALLEL_RESULTS.md}; blog of 17 Dec 2026 & 17 Dec 2026 \\
-    $8^3$ coupled box & \path{openmhd-cosmo-nnewl4/REPORT.md}; job 608792 & rev.\ \texttt{e3516de1} \\
+    $8^3$ coupled box & External run report, job 608792 & rev.\ \texttt{e3516de1} \\
     Planar adaptive run & \path{benchmarks/cosmology/planar-gas/README.md}; blog of 17 Dec 2026 & 12--17 Dec 2026 \\
     $64^3$ gravity comparison & \path{docs/C1_TREEPM.md}; \path{docs/C1_PERIODIC_DARK_MATTER.md} & snapshot \texttt{06e73001} \\
-    $50$k merger & \path{openmhd-merger-50k-82cd5af2/REPORT.md}; job 3148 & rev.\ \texttt{82cd5af2} \\
-    $100$k merger & \path{openmhd-merger-100k-82cd5af2/REPORT.md}; jobs 4581/609151 & rev.\ \texttt{82cd5af2} \\
+    $50$k merger & External run report, job 3148 & rev.\ \texttt{82cd5af2} \\
+    $100$k merger & External run report, jobs 4581/609151 & rev.\ \texttt{82cd5af2} \\
     $10$k published encounter & \path{benchmarks/galaxy/isolated-merger/README.md}; blog & rev.\ \texttt{06e73001} \\
-    Oblique waves, 12 families & \path{benchmarks/m2/deforming-ladder/README.md} & 23--25 Dec 2026 \\
+    Oblique waves, 12 families & \path{benchmarks/m2/deforming-ladder/c4/} & \texttt{0d36366c} \\
+    Magnetic timings & \path{benchmarks/m2/shared-solve/} & \texttt{0d36366c}, \texttt{f59d86e0}, \texttt{b623293e} \\
     Strong wave; gauge & \path{benchmarks/m2/flow-mesh/}; \path{benchmarks/m2/gauge-moving/} & 23--24 Dec 2026 \\
     Gravitational waves & \path{benchmarks/m4/jeans-wave/}; \path{benchmarks/m4/jeans-refinement/}; \path{benchmarks/m4/wave-clocks/} & 23--24 Dec 2026 \\
     Magnetorotational wave & \path{benchmarks/m4/orbital-wave/README.md} & \texttt{410975d7} \\
@@ -44,14 +46,16 @@ Posts on the project blog are \citet{khalatyan2026progress} and \citet{khalatyan
     Rank-owned TreePM & \path{benchmarks/cosmology/treepm/distributed/README.md} & 23--24 Dec 2026 \\
     Load balance figures & \path{benchmarks/cosmology/treepm/owner-map/README.md}; \path{paper/final/figures/make_balance.py} & 24 Dec 2026 \\
     $128^3$ dark matter box & \path{benchmarks/cosmology/treepm/box128/README.md}; \path{paper/final/data/dark-matter-128.json} & \texttt{12b22524} \\
-    Gas and dark matter boxes & \path{benchmarks/cosmology/gas-box/}; \path{paper/final/data/gas-dark-box-32.json}, \path{gas-dark-box-64.json};
-    \path{paper/final/figures/make_box.py} & \texttt{0bbb6618} \\
+    Gas and dark matter boxes & \path{benchmarks/cosmology/gas-box/} and \path{paper/final/figures/make_box.py}.
+    In \path{paper/final/data/} the files are \path{gas-dark-box-32.json}, \path{gas-dark-box-64.json}
+    and \path{gas-dark-box-128.json}. & \texttt{0bbb6618} ($32^3$, $64^3$), \texttt{2c15cbb4} and \texttt{96ef92f2} ($128^3$) \\
     One to eight nodes; memory & \path{benchmarks/m3/node-scaling/}; \path{benchmarks/m3/own-fits/} & 23--24 Dec 2026 \\
     Nodes, gas without magnetic field & \path{benchmarks/cosmology/gas-box-ranks/}; \path{benchmarks/galaxy/node-scaling/}; \path{benchmarks/discs/node-scaling/} & \texttt{e7befc3b}, \texttt{8816c067}, \texttt{78d5769c} \\
     One-cell star formation & \path{benchmarks/g3/one-zone/README.md} & 24 Dec 2026 \\
     3D galaxies & \path{benchmarks/galaxy/merger-3d/README.md}; \path{paper/final/data/} & \texttt{1e2d0168}, \texttt{b0af0c92} \\
     Bars and black holes & \path{benchmarks/galaxy/bar/}; \path{benchmarks/galaxy/black-holes/}; \path{paper/final/figures/make_bar.py} & \texttt{b0af0c92}, \texttt{595722dc} \\
     Disc of gas and dust & \path{benchmarks/discs/gravitoturbulence/}; \path{paper/final/figures/make_disc.py} & \texttt{91b1f896} \\
-    Figures of version 6 & \path{paper/final/figures/make_v6.py}; \path{make_galaxies.py} & 24 Dec 2026 \\
+    Dust layers & \path{benchmarks/discs/dust-layers/} and \path{paper/final/figures/make_layers.py} & \texttt{91b1f896}, \texttt{78d5769c} \\
+    Figures of version 6 & \path{paper/final/figures/make_v6.py}; \path{paper/final/figures/make_galaxies.py} & 24 Dec 2026 \\
     Knowledge graph & \path{docs/KNOWLEDGE_GRAPH.md}; \path{docs/images/knowledge_graph/} & snapshot \texttt{06e73001} \\
 \end{longtable}}

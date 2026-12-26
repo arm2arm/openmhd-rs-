@@ -1,15 +1,15 @@
 # Dependency license review
 
-OpenMHD-RS distributes its original Rust code under MIT. External components keep their own licenses. This review covers the four active Cargo builds at `3841743`, including their locked build, optional and target-specific packages. The inventory records 126 distinct crates.io name/version pairs. Each published archive was checked against the SHA-256 in every lockfile that uses it. For the exact declaration, version, checksum and build membership, see the [package inventory](licenses/cargo-inventory.tsv).
+OpenMHD-RS distributes its original Rust code under MIT. External components keep their own licenses. The original review at `3841743` covered 126 distinct crates.io name/version pairs. The 26 December inventory at `4c0681af` covers 131 pairs in four active Cargo builds, including locked build, optional and target-specific packages. Each published archive was checked against the SHA-256 in every lockfile that uses it. For the exact declaration, version, checksum and build membership, see the [package inventory](licenses/cargo-inventory.tsv).
 
 | Cargo build | Registry packages in lock | Principal uses |
 | --- | ---: | --- |
-| [Workspace](../Cargo.lock) | 80 | Rayon kernels, SHA-256 checkpoints, faer sparse linear algebra, exact geometry |
-| [MPI executable](../apps/openmhd-mpi/Cargo.lock) | 106 | Workspace libraries, rsmpi, bindgen and native library discovery |
+| [Workspace](../Cargo.lock) | 85 | Rayon kernels, Fourier transforms, SHA-256 checkpoints, faer sparse linear algebra, exact geometry |
+| [MPI executable](../apps/openmhd-mpi/Cargo.lock) | 111 | Workspace libraries, rsmpi, bindgen and native library discovery |
 | [3D backend comparison](../benchmarks/m2/backend/Cargo.lock) | 46 | Project mesh compared with meshless_voronoi using ibig |
 | [Gravity threading comparison](../benchmarks/m3/gravity-threading/Cargo.lock) | 6 | Rayon static library linked with the C benchmark |
 
-Counts overlap. The ten workspace members and three standalone project crates declare MIT in their manifests. Frozen manifests in scientific evidence packets describe the original runs. The current lockfiles describe possible packages across targets. Determine what a given release contains from its actual build, enabled features and distributed files.
+Counts overlap. The thirteen workspace members and three standalone project crates declare MIT in their manifests. Frozen manifests in scientific evidence packets describe the original runs. The current lockfiles describe possible packages across targets. Determine what a given release contains from its actual build, enabled features and distributed files.
 
 ## Compatibility and attribution
 
@@ -33,9 +33,17 @@ features disabled. The workspace and MPI lockfiles also add num-integer
 All five archive hashes match the two lockfiles. The published manifests
 offer MIT or Apache-2.0 for each package. Retain the published license
 and copyright notices for the chosen terms when distributing them.
+The five checksum-matched archives each contain `LICENSE-MIT` and
+`LICENSE-APACHE`. The workspace's magnetic, mesh, cosmology and galaxy
+crates all use the same RustFFT version without default features.
 [Workspace lock](../Cargo.lock) · [MPI lock](../apps/openmhd-mpi/Cargo.lock).
 
 ## Reproduce or update the inventory
+
+The [offline CI check](../.github/scripts/test_cargo_inventory.py) compares
+names, versions, checksums and build membership against all four lockfiles.
+Verifying the declared terms requires the published archives. At release,
+check the notices against the actual artifacts and enabled features.
 
 Run from the repository root with Cargo and Python 3.11 or newer. Fetching populates Cargo’s registry cache without running build scripts. The inventory reader checks archive hashes and reads the published manifests. A changed row calls for a fresh review of its actual license files, headers and enabled features.
 
