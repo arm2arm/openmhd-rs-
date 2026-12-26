@@ -1,0 +1,809 @@
+{
+  "binaries": {
+    "sheet-instability": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+  },
+  "build_job": "612780",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "17bb85dd8fb1be152d6a8b02fdcdacaaa262dbe4",
+  "runs": {
+    "amplitudes_and_unwrapped_frequency": {
+      "archived_sha256": "f29402b1ed1954c302ca01f5e0d22762bb8ab1363522ff276f5a73b65291b244",
+      "args": [
+        "python3",
+        "-B",
+        "test_check.py",
+        "SheetChecks.test_amplitudes_and_unwrapped_frequency",
+        "-v"
+      ],
+      "command_sha256": "d78af38a842c98548becb3816fc7e5d6bc29b11691a7aa2e43cb6695b72bb8c2",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:47:32 PM UTC 2026",
+      "group": "gicheck17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6e602b5e51e8b182b95157f19a29f516764de37811031031b816bfdbb85a241b",
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991",
+        "test_check.py": "822e81a51e7d78365f222814aaa749e025c7697123c415e0e14059eaf68537e4"
+      },
+      "memory": "1Gi",
+      "name": "om26-gicheck17bb-amplitudes-and-unwrapped-frequency.1",
+      "output_sha256": "f29402b1ed1954c302ca01f5e0d22762bb8ab1363522ff276f5a73b65291b244",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:47:32 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "full_ladders_and_restart": {
+      "archived_sha256": "3772146f3377fce769a64d37009af33bd6b35b83b0a23283e6e6e0481a020c7e",
+      "args": [
+        "python3",
+        "-B",
+        "test_check.py",
+        "SheetChecks.test_full_ladders_and_restart",
+        "-v"
+      ],
+      "command_sha256": "d6c44f4059bc7a2d8cf2197476c28b6564ff18771481c60e98b8ff40134a9b6e",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:47:30 PM UTC 2026",
+      "group": "gicheck17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6e602b5e51e8b182b95157f19a29f516764de37811031031b816bfdbb85a241b",
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991",
+        "test_check.py": "822e81a51e7d78365f222814aaa749e025c7697123c415e0e14059eaf68537e4"
+      },
+      "memory": "1Gi",
+      "name": "om26-gicheck17bb-full-ladders-and-restart.1",
+      "output_sha256": "3772146f3377fce769a64d37009af33bd6b35b83b0a23283e6e6e0481a020c7e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:47:30 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "grow625-16-standard": {
+      "archived_sha256": "6cae29c45e847d4ca4627a9384987c5e46358a81031d7422466807582dc56253",
+      "args": [
+        "./solver",
+        "grow625",
+        "16",
+        "standard"
+      ],
+      "command_sha256": "d8aff8624b63456d197c1c9ab6aa528f14c9252a79b651e30bcd93c8f2acd2e1",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:50:37 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-grow625-16-standard.1",
+      "output_sha256": "6cae29c45e847d4ca4627a9384987c5e46358a81031d7422466807582dc56253",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:36 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "grow625-32-standard": {
+      "archived_sha256": "536d84572a181ed0a3cf06de4ae94881c388d0072567125fd63ae4f48a5c81aa",
+      "args": [
+        "./solver",
+        "grow625",
+        "32",
+        "standard"
+      ],
+      "command_sha256": "83a5b4f8a9efa46d0f2a0f7403f95f3bbeedf4d5d54c2d5cf295a0128531558f",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:50:22 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-grow625-32-standard.1",
+      "output_sha256": "536d84572a181ed0a3cf06de4ae94881c388d0072567125fd63ae4f48a5c81aa",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:20 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "grow625-64-standard": {
+      "archived_sha256": "445d8e788e929eb2279d95cfb2142df3a2ad030773229d4d71f16a446074dfa8",
+      "args": [
+        "./solver",
+        "grow625",
+        "64",
+        "standard"
+      ],
+      "command_sha256": "69d527b244fe25504e52817be109394f64821471162949c1917e66f2a0d662ff",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:50:26 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-grow625-64-standard.1",
+      "output_sha256": "445d8e788e929eb2279d95cfb2142df3a2ad030773229d4d71f16a446074dfa8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:12 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "grow800-16-standard": {
+      "archived_sha256": "2e5142acc9a8444e2b5061b5de72944d8e6dac0ea940017c1f23623923fafeae",
+      "args": [
+        "./solver",
+        "grow800",
+        "16",
+        "standard"
+      ],
+      "command_sha256": "f815a8ec4aa0972cf4a14e0e2361960a6a8d1a29131fc6fafbb99dc595cc7c62",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:50:14 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-grow800-16-standard.1",
+      "output_sha256": "2e5142acc9a8444e2b5061b5de72944d8e6dac0ea940017c1f23623923fafeae",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:14 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "grow800-32-boost": {
+      "archived_sha256": "f945590d59ff8d8022e89ced0127255dd00880311880829b7a109190b59e98f7",
+      "args": [
+        "./solver",
+        "grow800",
+        "32",
+        "boost"
+      ],
+      "command_sha256": "989677b0c8a099f4cc68739fa6b65be187036f0d64998fdbf550b7390126ac86",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:50:53 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-grow800-32-boost.1",
+      "output_sha256": "f945590d59ff8d8022e89ced0127255dd00880311880829b7a109190b59e98f7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:51 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "grow800-32-half": {
+      "archived_sha256": "c21b365308350daac8b800ab7db314c9d7524bc3af7ef13a36d58e4f94ed94c4",
+      "args": [
+        "./solver",
+        "grow800",
+        "32",
+        "half"
+      ],
+      "command_sha256": "26d873a32579c51c58f46119f86770774a9dc5e1421f1e722e53c67ff665ea33",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:51:07 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-grow800-32-half.1",
+      "output_sha256": "c21b365308350daac8b800ab7db314c9d7524bc3af7ef13a36d58e4f94ed94c4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:51:04 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "grow800-32-standard": {
+      "archived_sha256": "606cfd3b37ba2d5ca0a05d9d7f75b4161ba473e1adb1eec9c226650f8c932e16",
+      "args": [
+        "./solver",
+        "grow800",
+        "32",
+        "standard"
+      ],
+      "command_sha256": "64d210d3acdb1c6972c8d2edef41101d1999f5a9e6b634bbfcdd360ff311a20f",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:51:00 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-grow800-32-standard.1",
+      "output_sha256": "606cfd3b37ba2d5ca0a05d9d7f75b4161ba473e1adb1eec9c226650f8c932e16",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:58 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "grow800-64-standard": {
+      "archived_sha256": "c58f9db5c7637245ab674673ccb6bb511c5ae7ed0d5d38a5c29ed409413d4d2c",
+      "args": [
+        "./solver",
+        "grow800",
+        "64",
+        "standard"
+      ],
+      "command_sha256": "24dd6e1eb6f6e0b2823dc160c39c2503b99754661341c2844a743d229f3f2f75",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:50:24 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-grow800-64-standard.1",
+      "output_sha256": "c58f9db5c7637245ab674673ccb6bb511c5ae7ed0d5d38a5c29ed409413d4d2c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:10 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "leading_wave_invariants": {
+      "archived_sha256": "102b88661c841d8fa93b2f2ff9a768e2b229cdf92db673c903f15a3dacae81cb",
+      "args": [
+        "python3",
+        "-B",
+        "test_check.py",
+        "SheetChecks.test_leading_wave_invariants",
+        "-v"
+      ],
+      "command_sha256": "c1a07312baa53841c3b6bd6f2ea53423862732e70327d517992275233d947629",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:47:36 PM UTC 2026",
+      "group": "gicheck17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6e602b5e51e8b182b95157f19a29f516764de37811031031b816bfdbb85a241b",
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991",
+        "test_check.py": "822e81a51e7d78365f222814aaa749e025c7697123c415e0e14059eaf68537e4"
+      },
+      "memory": "1Gi",
+      "name": "om26-gicheck17bb-leading-wave-invariants.1",
+      "output_sha256": "102b88661c841d8fa93b2f2ff9a768e2b229cdf92db673c903f15a3dacae81cb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:47:36 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "magnetic-16-standard": {
+      "archived_sha256": "aa006fd25345afe69b54fdec481f849954d2fbe9fce6c5999bc1e17869c49072",
+      "args": [
+        "./solver",
+        "magnetic",
+        "16",
+        "standard"
+      ],
+      "command_sha256": "4b7e686417d19e8d98fa6a60308161dbbfbfdbcd63d1598d72ee7504faaa9088",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:53:45 PM UTC 2026",
+      "group": "giswing17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giswing17bb-magnetic-16-standard.1",
+      "output_sha256": "aa006fd25345afe69b54fdec481f849954d2fbe9fce6c5999bc1e17869c49072",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:44 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "magnetic-32-restart": {
+      "archived_sha256": "d7a8d8f94d46a1cb206effd931f7685ac04b3270b0f92f213095d1e0fa23ffec",
+      "args": [
+        "./solver",
+        "magnetic",
+        "32",
+        "restart"
+      ],
+      "command_sha256": "3c41791798a3e40d77696aa341cd53743dbb9e9cf81f68c0258fa67ff2e02ae2",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:53:50 PM UTC 2026",
+      "group": "giswing17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giswing17bb-magnetic-32-restart.1",
+      "output_sha256": "d7a8d8f94d46a1cb206effd931f7685ac04b3270b0f92f213095d1e0fa23ffec",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:47 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "magnetic-32-standard": {
+      "archived_sha256": "d91aa3f3850d1242b7ea531435c85b7e81baef8fb0aa37b2fad6336c004054da",
+      "args": [
+        "./solver",
+        "magnetic",
+        "32",
+        "standard"
+      ],
+      "command_sha256": "a93b755d845715a26d86fb83d551b1a69e1bd645cb2cc7afab6fca59858a9af5",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:53:54 PM UTC 2026",
+      "group": "giswing17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giswing17bb-magnetic-32-standard.1",
+      "output_sha256": "d91aa3f3850d1242b7ea531435c85b7e81baef8fb0aa37b2fad6336c004054da",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:51 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "magnetic-64-standard": {
+      "archived_sha256": "8e1847e543ebeab5ea68acc7ffad9cb29c6ce1e9625c3ff6c24a58479e080fb7",
+      "args": [
+        "./solver",
+        "magnetic",
+        "64",
+        "standard"
+      ],
+      "command_sha256": "6b9eae647fba6456732603fbb544900faf45d960afae4a64a0a44e945085d9bc",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:54:04 PM UTC 2026",
+      "group": "giswing17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giswing17bb-magnetic-64-standard.1",
+      "output_sha256": "8e1847e543ebeab5ea68acc7ffad9cb29c6ce1e9625c3ff6c24a58479e080fb7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:40 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "malformed_histories": {
+      "archived_sha256": "a52dd1d47f45ff27cfbea6ee3988f03bac7cdd23299fcaa42d068e4f08224092",
+      "args": [
+        "python3",
+        "-B",
+        "test_check.py",
+        "SheetChecks.test_malformed_histories",
+        "-v"
+      ],
+      "command_sha256": "d15bac8565e8744a607f4e63b1d9dc96f6a9c923c549e61d420ecb26c6affe77",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:48:36 PM UTC 2026",
+      "group": "gicheck17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6e602b5e51e8b182b95157f19a29f516764de37811031031b816bfdbb85a241b",
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991",
+        "test_check.py": "822e81a51e7d78365f222814aaa749e025c7697123c415e0e14059eaf68537e4"
+      },
+      "memory": "1Gi",
+      "name": "om26-gicheck17bb-malformed-histories.1",
+      "output_sha256": "a52dd1d47f45ff27cfbea6ee3988f03bac7cdd23299fcaa42d068e4f08224092",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:48:36 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "physical_bounds": {
+      "archived_sha256": "85c86dccdd1dcd26afca052c12c7d629d61f99db5db754cd56d76db1013c0dcb",
+      "args": [
+        "python3",
+        "-B",
+        "test_check.py",
+        "SheetChecks.test_physical_bounds",
+        "-v"
+      ],
+      "command_sha256": "c10ec10f56c02a7d6c5b957bdb2d4617c386fb5eed9d1e8d0761cbcf7e142997",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:47:38 PM UTC 2026",
+      "group": "gicheck17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6e602b5e51e8b182b95157f19a29f516764de37811031031b816bfdbb85a241b",
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991",
+        "test_check.py": "822e81a51e7d78365f222814aaa749e025c7697123c415e0e14059eaf68537e4"
+      },
+      "memory": "1Gi",
+      "name": "om26-gicheck17bb-physical-bounds.1",
+      "output_sha256": "85c86dccdd1dcd26afca052c12c7d629d61f99db5db754cd56d76db1013c0dcb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:47:38 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "swing-16-standard": {
+      "archived_sha256": "e3658094bb16c8c0de7a7b21bc9a1790381b0653f4b349bcc7a999873ccfc116",
+      "args": [
+        "./solver",
+        "swing",
+        "16",
+        "standard"
+      ],
+      "command_sha256": "9b7495060c774c4d6c4fc552d2316a434dfae1740aa59d97858ad531ebc833e7",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:53:49 PM UTC 2026",
+      "group": "giswing17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giswing17bb-swing-16-standard.1",
+      "output_sha256": "e3658094bb16c8c0de7a7b21bc9a1790381b0653f4b349bcc7a999873ccfc116",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:49 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "swing-32-standard": {
+      "archived_sha256": "8c5d093c04c647c3cb92e363d476dbf5b44dfb2407bb71fb5a4c8d0c60783835",
+      "args": [
+        "./solver",
+        "swing",
+        "32",
+        "standard"
+      ],
+      "command_sha256": "61feec4a4eba02d295b0a4faff665942aadf0195159a55b1e65af60796f34252",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:53:45 PM UTC 2026",
+      "group": "giswing17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giswing17bb-swing-32-standard.1",
+      "output_sha256": "8c5d093c04c647c3cb92e363d476dbf5b44dfb2407bb71fb5a4c8d0c60783835",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:43 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "swing-64-standard": {
+      "archived_sha256": "ccbd233a7ce0d49d18fa2695e50984b96fcc4d20ca1d30e35f0fc95eecf1a4f0",
+      "args": [
+        "./solver",
+        "swing",
+        "64",
+        "standard"
+      ],
+      "command_sha256": "92444a6d276d59a4f4654fde8fc0e4149897c03377cfae5bb565dbcd6a1fb933",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:53:59 PM UTC 2026",
+      "group": "giswing17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giswing17bb-swing-64-standard.1",
+      "output_sha256": "ccbd233a7ce0d49d18fa2695e50984b96fcc4d20ca1d30e35f0fc95eecf1a4f0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:38 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wave1250-16-standard": {
+      "archived_sha256": "ae237cf27ad9604cb379169c87b2ff1722adb26ebae889bf1d11f2f778bc1f78",
+      "args": [
+        "./solver",
+        "wave1250",
+        "16",
+        "standard"
+      ],
+      "command_sha256": "882f7a40fd6f4799012e9c9bd91b70e2a772b4ee03a8d3a854e6724aa21d5c46",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:50:19 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-wave1250-16-standard.1",
+      "output_sha256": "ae237cf27ad9604cb379169c87b2ff1722adb26ebae889bf1d11f2f778bc1f78",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:18 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wave1250-32-standard": {
+      "archived_sha256": "4a81cc457a4f995c6032d0eb392bf8881cbe61d2078b11dc78d7421df7576e36",
+      "args": [
+        "./solver",
+        "wave1250",
+        "32",
+        "standard"
+      ],
+      "command_sha256": "e9f39bafd556d61e1e282af72ef2b08f6ad39ea361e6efe2a2018d258ddd701f",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:50:55 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-wave1250-32-standard.1",
+      "output_sha256": "4a81cc457a4f995c6032d0eb392bf8881cbe61d2078b11dc78d7421df7576e36",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:46 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wave1250-64-standard": {
+      "archived_sha256": "fafe64825c9b37e0a5b892200147fd2c091326da785a8f3f25b1909fc4556098",
+      "args": [
+        "./solver",
+        "wave1250",
+        "64",
+        "standard"
+      ],
+      "command_sha256": "018835c7bcb9c5117e70306dcf34bdb4c339b658bd6498ca656497fcfeaf3991",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:52:27 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-wave1250-64-standard.1",
+      "output_sha256": "fafe64825c9b37e0a5b892200147fd2c091326da785a8f3f25b1909fc4556098",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:51:15 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wave2000-16-standard": {
+      "archived_sha256": "eaf3f6a6707872b0e8de30db91bec7069a2de1598a9b389c3ccde26d3bce720c",
+      "args": [
+        "./solver",
+        "wave2000",
+        "16",
+        "standard"
+      ],
+      "command_sha256": "17b83549a7ae782c878dcc6af9020276626aaf55c4ca1a8f9d39e459101c3afe",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:51:08 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-wave2000-16-standard.1",
+      "output_sha256": "eaf3f6a6707872b0e8de30db91bec7069a2de1598a9b389c3ccde26d3bce720c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:51:07 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wave2000-32-standard": {
+      "archived_sha256": "1a712b6fe9cbab03eb4f855974ed6991b37c2a4b32ee915cd85c83104115c20e",
+      "args": [
+        "./solver",
+        "wave2000",
+        "32",
+        "standard"
+      ],
+      "command_sha256": "215032323b8b94a79e93c933c977057668f673071799d81a5b15870cafe8926f",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:50:41 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-wave2000-32-standard.1",
+      "output_sha256": "1a712b6fe9cbab03eb4f855974ed6991b37c2a4b32ee915cd85c83104115c20e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:32 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wave2000-64-standard": {
+      "archived_sha256": "fc27ec78a555002f58e44bb03d0e11e49cd062be71812d29d4f6b29642d4ec37",
+      "args": [
+        "./solver",
+        "wave2000",
+        "64",
+        "standard"
+      ],
+      "command_sha256": "d37431f8f5434c70cfbbb7222c2fac591cafb58fbe93553f3f9bfe2976c88a13",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:51:32 PM UTC 2026",
+      "group": "giaxis17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2f4a1413cf604f7d2c87b6279662bcdb58ffc25964236e6a928a56310d12a991"
+      },
+      "memory": "1Gi",
+      "name": "om26-giaxis17bb-wave2000-64-standard.1",
+      "output_sha256": "fc27ec78a555002f58e44bb03d0e11e49cd062be71812d29d4f6b29642d4ec37",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:50:22 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "62fc182550697ed2f6d0b6ce320bd37c4fa332b3fe495204d4d5cd7df9f7b95b"
+}

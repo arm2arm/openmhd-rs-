@@ -1,0 +1,6 @@
+test_full_ladders_and_restart (__main__.SheetChecks.test_full_ladders_and_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.041s
+
+OK
