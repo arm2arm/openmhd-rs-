@@ -15,27 +15,32 @@ FINE = [(case, n) for case in DYNAMIC for n in GRIDS[2:]] + [(case+"-half", 96) 
 
 def load(root):
     base, fine = root / "integrated", root / "refinement"
-    repeat = root / "induction"
+    repeat, reference = root / "induction", root / "reference"
     verify(root)
     verify(base, source="be1451ec")
     verify(fine, source="1a5f3bd0", cases=FINE)
     verify(repeat, source="22cb6fc6")
-    for folder in (base, fine, repeat):
+    verify(reference, source="2ba5de8c")
+    for folder in (base, fine, repeat, reference):
         with contextlib.redirect_stdout(io.StringIO()):
             controls.report(folder / "controls")
-    physical = json.loads((repeat / "states.json").read_text())
-    require(set(physical) == {f"{c}{n}" for c, n in CASES}, "missing or extra endpoint")
+    physical = json.loads((reference / "states.json").read_text())
+    prior = json.loads((repeat / "states.json").read_text())
+    require(set(physical) == set(prior) == {f"{c}{n}" for c, n in CASES}, "missing or extra endpoint")
     records = [json.loads((folder / "manifest.json").read_text())["records"]
-               for folder in (root, base, repeat)]
+               for folder in (root, base, repeat, reference)]
     result = {}
     count = 0
     for case, n in CASES:
         path = f"cases/{case}{n}.txt"
         data = read(root / path, case, n)
-        require(data == read(base / path, case, n) == read(repeat / path, case, n),
+        require(all(data == read(copy / path, case, n) for copy in (base, repeat, reference)),
                 f"old measurements changed in {path}")
         item = physical[f"{case}{n}"]
+        earlier = prior[f"{case}{n}"]
         require(item["checkpoints"] == [m[path]["checkpoint_sha256"] for m in records]
+                and earlier["checkpoints"] == item["checkpoints"][:3]
+                and earlier["physical_state_sha256"] == item["physical_state_sha256"]
                 and re.fullmatch("[0-9a-f]{64}", item["physical_state_sha256"]),
                 f"unmatched checkpoint for {path}")
         count += len(data)

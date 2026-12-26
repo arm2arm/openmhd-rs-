@@ -124,8 +124,8 @@ def check(file, root, case, n, profiles=None):
 
 def compare_builds(directories):
     """Compare every byte after the two build fingerprints inside each sealed state."""
-    roots = (ROOT, ROOT / "integrated", ROOT / "induction")
-    require(len(directories) == len(roots), "expected three directories of checkpoints")
+    roots = (ROOT, ROOT / "integrated", ROOT / "induction", ROOT / "reference")
+    require(len(directories) == len(roots), "expected four directories of checkpoints")
     result = {}
     for case, n in CASES:
         key = f"{case}{n}"
@@ -146,7 +146,7 @@ def compare_builds(directories):
             state = State(payload, 0x5348454152000004)
             require(len(state.block()) == 32 and len(state.block()) == 32, "invalid build identity")
             bodies.append(state.read())
-        require(bodies[0] and bodies[0] == bodies[1] == bodies[2], f"state changed in {key}")
+        require(bodies[0] and all(x == bodies[0] for x in bodies[1:]), f"state changed in {key}")
         result[key] = {"checkpoints": inputs, "physical_state_sha256": hashlib.sha256(bodies[0]).hexdigest()}
     return result
 

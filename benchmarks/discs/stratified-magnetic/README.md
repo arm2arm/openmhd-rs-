@@ -215,15 +215,17 @@ and `cooled-half` and `adiabatic-half` for the 96-plane time checks.
 The [induction update](rows/induction/manifest.json) at 22cb6fc6
 changed the electric field in the periodic solver. We repeated all
 17 original cases on this build. The 137 samples match exactly on
-all three builds. For each endpoint, every byte from the mesh dimensions
+all three builds. The [integrated reference](rows/reference/manifest.json)
+at 2ba5de8c repeats all 17 again after restoring the periodic reference.
+For each endpoint, every byte from the mesh dimensions
 through the work integrals and final cells agrees. The build identifiers
-and file checksums differ. The [comparison record](rows/induction/states.json)
-links each physical state to the three original checkpoint digests.
-To reconstruct it with NumPy, supply three directories of sealed
+and file checksums differ. The [comparison record](rows/reference/states.json)
+links each physical state to all four checkpoint digests.
+To reconstruct it with NumPy, supply four directories of sealed
 `CASEn.bin` files in revision order.
 
 ```sh
-python3 -B fields.py --compare 506fa3d7 be1451ec 22cb6fc6
+python3 -B fields.py --compare 506fa3d7 be1451ec 22cb6fc6 2ba5de8c
 ```
 
 ## Stopped run and replay
