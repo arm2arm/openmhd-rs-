@@ -162,6 +162,30 @@ impl Mesh {
         (k * ny + j) * nx + i
     }
 
+    // Product of three centred binomial averages. In x, interpolate the
+    // two adjacent rows at fixed physical y, just as for the curl below.
+    // Both shifts of a pair have identical weights, even at a row change.
+    pub(super) fn binomial(&self, values: &[[f64; 4]], axis: usize) -> Vec<[f64; 4]> {
+        super::parallel::map(values.len(), |i| {
+            let pair = |shift: [isize; 3]| -> [f64; 4] {
+                let a = values[self.adjacent(i, shift)];
+                let b = values[self.adjacent(i, shift.map(|v| -v))];
+                std::array::from_fn(|k| 0.5 * (a[k] + b[k]))
+            };
+            let side = match axis {
+                0 => {
+                    let a = pair([1, self.upper, 0]);
+                    let b = pair([1, self.upper - 1, 0]);
+                    std::array::from_fn(|k| a[k] + self.fraction * (b[k] - a[k]))
+                }
+                1 => pair([0, 1, 0]),
+                2 => pair([0, 0, 1]),
+                _ => unreachable!(),
+            };
+            std::array::from_fn(|k| 0.5 * (values[i][k] + side[k]))
+        })
+    }
+
     // Central differences at constant *physical* y. On either side of x,
     // interpolate the two bracketing rows. The image shift is already in
     // the lattice basis, including at i = 0 and i = nx-1.

@@ -59,3 +59,39 @@ clamp((s − 1/9) / (1/3 − 1/9), 0, 1) squared. The amplitude of the
 smooth gravity test is 10% and the factor of two fallback is unchanged.
 Measure cooling and work separately before their joint assertion. Keep
 the original tests, inputs, thresholds and stop rules.
+
+## Heat accounting and the fifth discretisation
+
+Registered before the repeat. Preserve the [fourth result](SATURATION.md)
+and all limits in the [original protocol](PROTOCOL.md). Use two separate
+changes so that a smaller accounting error can be distinguished from a
+change in transport.
+
+1. Sum the losses within each cooling half step by compensated summation
+   and then add the box loss once. Sum each conserved component with
+   compensation as well. Keep the cooling law and every cell update.
+   Compare the old accumulation and the revised one with exact uniform
+   cooling over eight decay times, with initial thermal energy 768 and
+   16³ cells. Require unchanged cell energies and absolute errors below
+   1e−11 in integrated heat and in the revised budget. After the controls,
+   repeat the worst fourth-version energy case (16, seed 29) through 10
+   and 60 with this change alone. Compare all cell records at both
+   endpoints and the physical samples with the archive. This is an
+   isolated test of accounting, with no new saturation verdict.
+2. The former potential filter damps the primary channel at a rate
+   proportional to the maximum signal speed, which rises during breakup.
+   A fixed resolved wavelength sees a leading rate proportional to h³.
+   Test whether keeping the short-wave damping and suppressing its effect
+   on resolved modes reduces the grid dependence. Replace L² by
+   (I − Sx Sy Sz)L², with L the same dimensionless face Laplacian.
+   Each S averages neighbours and centre with weights (1,2,1)/4.
+   Interpolate radial neighbours at fixed physical y. The multiplier
+   of each average lies in [0,1] and the stencils commute. Along z the
+   damping becomes 0.16 c_max sin⁶(kh/2)/h, unchanged at the alternating
+   mode. Test the rate at modes 0, 1, 4 and 8 of 16 to 1e−6. Keep the
+   gas flux, cooling law, initial data, time rule and limiter unchanged.
+
+Repeat the controls, then the five short pilots. Extend only after they
+pass. Use the same reducer, window and two-seed grid comparisons. Archive
+any failed tests. The energy residual after all source terms and the
+separate gravity work identity are distinct diagnostics.

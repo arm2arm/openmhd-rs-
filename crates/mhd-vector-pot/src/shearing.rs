@@ -395,9 +395,10 @@ struct Rate {
     exchange: Exchange,
 }
 
-// Fourth differences on the instantaneous face graph damp unresolved
-// potential modes. The coefficient in physical units falls as h^3. There
-// is no removal of total energy or prescribed physical resistivity.
+// Apply the graph bilaplacian only to the high-frequency residual.
+// Translations commute on the shearing lattice. Each binomial factor
+// has symbol in [0,1], so (I - Sx Sy Sz) L² is positive semidefinite.
+// Smooth modes see an O(h^5) rate. Total fluid energy is untouched.
 impl Mesh {
     fn laplace(&self, i: usize, read: impl Fn(usize) -> [f64; 4]) -> [f64; 4] {
         let home = read(i);
@@ -428,8 +429,13 @@ impl Mesh {
                 [s.potential[0], s.potential[1], s.potential[2], s.phi]
             })
         });
+        let second = parallel::map(state.len(), |i| self.laplace(i, |j| first[j]));
+        let mut smooth = self.binomial(&second, 0);
+        for axis in 1..if self.config.cells[2] == 1 { 2 } else { 3 } {
+            smooth = self.binomial(&smooth, axis);
+        }
         for (i, s) in rates.iter_mut().enumerate() {
-            let high = self.laplace(i, |j| first[j]);
+            let high = plus(second[i], -1., smooth[i]);
             for (p, d) in s.potential.iter_mut().zip(high) {
                 *p -= scale * d;
             }

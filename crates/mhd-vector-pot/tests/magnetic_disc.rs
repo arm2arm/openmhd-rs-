@@ -317,3 +317,34 @@ fn pressure_jump_exchanges_energy_without_creating_heat() {
         println!("JUMP {contact} {:.12e}", d.budget[4]);
     }
 }
+
+#[test]
+fn filter_resolves_long_waves_and_damps_the_checkerboard() {
+    // A_z(z) has zero curl. The scalar initially vanishes, so subtract
+    // unfiltered evolution to isolate the short-time filter response.
+    let mut c = config(16);
+    c.mean = [0.; 3];
+    c.orbit.shear = 0.;
+    let h = 1. / 16.;
+    for mode in [0., 1., 4., 8.] {
+        let phase = TAU * mode * h;
+        let amplitude = |regularize, dt| {
+            let disc = Disc {
+                regularize,
+                ..Disc::default()
+            };
+            let mut s = ShearingBox::new_disc(c, disc, |[_, _, z]| Initial {
+                potential: [0., 0., (TAU * mode * (z - h / 2.)).cos()],
+                ..rest()
+            })
+            .unwrap();
+            s.step(dt).unwrap();
+            s.snapshot().state[0].potential[2]
+        };
+        let rate = |dt| (amplitude(false, dt) - amplitude(true, dt)) / dt;
+        let measured = 2. * rate(1e-5) - rate(2e-5);
+        let expected = 0.01 / h * 16. * (phase / 2.).sin().powi(6);
+        println!("FILTER {mode} {measured:.12e} {expected:.12e}");
+        small(measured - expected, 1e-6);
+    }
+}
