@@ -1,4 +1,4 @@
-//! Local ideal MHD on a shearing Voronoi lattice, with periodic y and
+//! Local MHD on a shearing Voronoi lattice, with periodic y and
 //! either periodic z or reflecting vertical-field walls.
 //!
 //! This is an opt-in solver. It carries the three-dimensional residual vector
@@ -8,12 +8,14 @@
 mod checkpoint;
 mod gravity;
 mod mesh;
+mod transport;
 use crate::gauge::Cleaning;
 use crate::moving3::{CellState3, OrbitalShear3};
 pub use gravity::{Disc, Field, Gravity};
 pub use mesh::Mesh;
 use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
 use moving_mesh::parallel::{self, peers};
+pub use transport::Transport;
 
 // Odd components under z reflection. A is polar, B is axial, phi is even.
 const POLAR: u8 = 0b100;
@@ -69,6 +71,10 @@ pub struct Exchange {
     pub shear_work: f64,
     /// Positive thermal loss to beta cooling.
     pub cooled: f64,
+    /// Integrated physical dissipation. Both channels are already in the
+    /// conservative energy exchange, not additional box energy sources.
+    pub ohmic_heat: f64,
+    pub viscous_heat: f64,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -92,6 +98,7 @@ pub struct Diagnostics {
 pub struct Snapshot {
     pub config: Config,
     pub disc: Disc,
+    pub transport: Transport,
     pub initial_potential: f64,
     pub time: f64,
     pub state: Vec<CellState3>,
@@ -220,8 +227,20 @@ impl ShearingBox {
     pub fn new_disc(
         config: Config,
         disc: Disc,
+        initial: impl FnMut(Vec3) -> Initial,
+    ) -> Result<Self, String> {
+        Self::new_with_transport(config, disc, Transport::default(), initial)
+    }
+
+    /// The nonzero transport coefficients are supported on the unit-depth
+    /// 2.5D sheet only. Zero coefficients use the original ideal solver.
+    pub fn new_with_transport(
+        config: Config,
+        disc: Disc,
+        transport: Transport,
         mut initial: impl FnMut(Vec3) -> Initial,
     ) -> Result<Self, String> {
+        transport.validate(config)?;
         let mesh = Mesh::for_disc(config, disc, 0.)?;
         disc.validate(config)?;
         let eos = IdealGas::new(config.gamma)?;
@@ -247,6 +266,7 @@ impl ShearingBox {
         Self::restore(Snapshot {
             config,
             disc,
+            transport,
             initial_potential: mesh.pull(disc, &state)?.map_or(0., |p| p.energy),
             time: 0.,
             initial: totals(&state),
@@ -269,6 +289,8 @@ impl ShearingBox {
         let eos = IdealGas::new(config.gamma)?;
         let mesh = Mesh::for_disc(config, snapshot.disc, snapshot.time)?;
         snapshot.disc.validate(config)?;
+        snapshot.transport.validate(config)?;
+        snapshot.transport.validate_heat(snapshot.exchange)?;
         let ex = snapshot.exchange;
         if snapshot.time < 0.
             || ex.cooled < 0.
@@ -497,12 +519,13 @@ impl Config {
     fn rates(
         &self,
         mesh: &Mesh,
-        time: f64,
-        state: &[CellState3],
+        snapshot: &Snapshot,
         eos: IdealGas,
         dt: f64,
-        disc: Disc,
     ) -> Result<Rate, String> {
+        let time = snapshot.time;
+        let disc = snapshot.disc;
+        let state = &snapshot.state;
         let n = state.len();
         let q = mesh.recover(state, self.mean_at(time), eos)?;
         let pull = mesh.pull(disc, state)?;
@@ -691,10 +714,19 @@ impl Config {
                 signals[k] += f.area * row[8];
             }
         }
-        if signals.iter().any(|s| dt * s > 0.9 * mesh.volume) {
+        let mut rate = Rate { cells, exchange };
+        let mut available = 0.9;
+        if snapshot.transport != Transport::default() {
+            let bound = snapshot.transport.add_rates(mesh, &q, &slopes, &mut rate)?;
+            available -= dt * bound;
+            if !available.is_finite() || available < 0. {
+                return Err("step exceeds shearing transport bound".into());
+            }
+        }
+        if signals.iter().any(|s| dt * s > available * mesh.volume) {
             return Err("step exceeds shearing face CFL bound".into());
         }
-        Ok(Rate { cells, exchange })
+        Ok(rate)
     }
 }
 
@@ -737,7 +769,7 @@ impl ShearingBox {
         let mut trial = s.clone();
         let mut mesh = self.mesh.clone();
         for (weight, time) in [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)] {
-            let rate = c.rates(&mesh, trial.time, &trial.state, self.eos, dt, s.disc)?;
+            let rate = c.rates(&mesh, &trial, self.eos, dt)?;
             for ((a, b), d) in s.state.iter().zip(&mut trial.state).zip(rate.cells) {
                 b.conserved = average(a.conserved, b.conserved, d.conserved, dt, weight);
                 b.potential = average(a.potential, b.potential, d.potential, dt, weight);
@@ -764,11 +796,21 @@ impl ShearingBox {
                 dt,
                 weight,
             );
-            let work = |e: Exchange| [e.background_work, e.shear_work, e.wall];
+            let work = |e: Exchange| {
+                [
+                    e.background_work,
+                    e.shear_work,
+                    e.wall,
+                    e.ohmic_heat,
+                    e.viscous_heat,
+                ]
+            };
             [
                 trial.exchange.background_work,
                 trial.exchange.shear_work,
                 trial.exchange.wall,
+                trial.exchange.ohmic_heat,
+                trial.exchange.viscous_heat,
             ] = average(
                 work(s.exchange),
                 work(trial.exchange),
@@ -785,6 +827,9 @@ impl ShearingBox {
             mesh,
             eos: self.eos,
         };
+        next.snapshot
+            .transport
+            .validate_heat(next.snapshot.exchange)?;
         next.primitives()?;
         next.check_budget()?;
         *self = next;

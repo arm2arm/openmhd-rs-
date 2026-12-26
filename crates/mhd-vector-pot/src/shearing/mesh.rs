@@ -242,6 +242,22 @@ impl Mesh {
         })
     }
 
+    // The coefficient of the positive neighbour in the centred horizontal
+    // derivative below. Radial faces interpolate to constant physical y.
+    // These are derivative weights, not the physical Voronoi face areas.
+    pub(super) fn horizontal_weight(&self, face: Face) -> (usize, f64) {
+        if face.shift[0] == 0 {
+            (1, 0.5 / self.spacing[1])
+        } else {
+            let fraction = if face.shift[1] == self.upper {
+                1. - self.fraction
+            } else {
+                self.fraction
+            };
+            (0, 0.5 * fraction / self.spacing[0])
+        }
+    }
+
     // Central differences at constant *physical* y. On either side of x,
     // interpolate the two bracketing rows. The image shift is already in
     // the lattice basis, including at i = 0 and i = nx-1.
