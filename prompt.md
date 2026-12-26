@@ -4123,3 +4123,11 @@ This followed the first film of a barred galaxy without and with a black hole.
 **13:07 UTC · Codex in Orca (user)**
 
 > add findigs plots and explanations to blogpost and paper, if not yet done
+
+**13:14 UTC · Codex in Orca (user)**
+
+> Why are cells not tracing density structures? Are projected grid cells correct? Also, why are cells not regularized?
+
+**13:39 UTC · Codex in Orca (user)**
+
+> what is the development status  or progress of: C2 — Cosmological gas and MHD | 13/18 | 🟡 Gas working, magnetic extension open
