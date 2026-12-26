@@ -124,18 +124,25 @@ also divides by the RMS field. All maxima below use absolute values
 over the recorded states. The budget includes mass, the three momenta,
 and gas plus magnetic energy after the recorded sources and exchanges.
 
+<!-- replay: python3 diagnostics.py -->
+
 | Recorded quantity | Six linear runs | Five short runs |
 | --- | ---: | ---: |
-| Lowest density | 1.00 | 0.689 |
-| Lowest pressure | 0.819 | 0.309 |
-| Largest local field magnitude | 0.154 | 4.72 |
-| Largest RMS cleaning scalar | 1.44 × 10⁻¹⁰ | 0.769 |
-| Centred divergence times h | 1.39 × 10⁻¹⁷ | 7.22 × 10⁻¹⁶ |
-| Relative RMS face diagnostic | 4.60 × 10⁻¹⁷ | 0.00260 |
-| Largest budget residual | 5.91 × 10⁻¹² | 2.20 × 10⁻¹² |
-| Mean field error | 7.91 × 10⁻¹⁵ | 5.17 × 10⁻¹⁴ |
-| Net gravitational impulse | 4.05 × 10⁻²⁸ | 4.87 × 10⁻¹⁸ |
-| Gravity work identity residual | 2.85 × 10⁻²⁷ | 1.77 × 10⁻¹⁰ |
+| Lowest density | 1 | 0.6891 |
+| Lowest pressure | 0.8187 | 0.309 |
+| Largest local field magnitude | 0.1541 | 4.716 |
+| Largest RMS cleaning scalar | 1.438e-10 | 0.7687 |
+| Centred divergence times h | 1.386e-17 | 7.216e-16 |
+| Peak face divergence times h | 1.964e-17 | 0.0008254 |
+| Relative RMS face diagnostic | 4.598e-17 | 0.0026 |
+| Largest budget residual | 5.911e-12 | 2.203e-12 |
+| Mean field error | 7.91e-15 | 5.168e-14 |
+| Net gravitational impulse | 4.05e-28 | 4.868e-18 |
+| Gravity work identity residual | 2.848e-27 | 1.767e-10 |
+| Gravitational work | 1.333e-21 | 0.0004738 |
+| Heat removed | 0.2719 | 10.15 |
+| Radial boundary work | 2.518e-09 | 101.4 |
+| Orbital work | 3.422e-17 | 0.003026 |
 
 ## Retained failures
 
