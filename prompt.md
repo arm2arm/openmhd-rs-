@@ -4119,3 +4119,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **13:04 UTC · Codex in Orca (user)**
 
 > what units are H_0? explain it
+
+**13:07 UTC · Codex in Orca (user)**
+
+> add findigs plots and explanations to blogpost and paper, if not yet done
