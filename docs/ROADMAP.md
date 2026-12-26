@@ -13,16 +13,16 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 120 of 142 items are checked (84.5%).** The
+**Across all milestones, 125 of 142 items are checked (88.0%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-recorded 101. Eight more core and release decisions and eleven disc items
-account for the increase. The 22 open items comprise nine in the disc
+recorded 101. Eight more core and release decisions and sixteen disc items
+account for the increase. The 17 open items comprise four in the disc
 programmes and 13 in cosmology.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
-| M6a · magnetic sheet | 5/10 | 5 | Test gravitational modes against the sheet dispersion relation and isolate explicit transport from grid diffusion. |
-| M6b · stratified disc | 6/10 | 4 | Test joint gas and dust gravity, settling and transport. Check magnetic fluctuations across grids. |
+| M6a · magnetic sheet | 8/10 | 2 | Measure saturated stress and mean Q, then compare the magnetised run series. |
+| M6b · stratified disc | 8/10 | 2 | Test the joint self-gravitating vertical profiles and turbulent settling. |
 | C1 · dark matter | 4/10 | 6 | Repeat force and clock convergence and the matched power and halo comparison. |
 | C2 · expanding gas and MHD | 13/18 | 5 | Reconcile gravitational work, resolve the shock, measure sampling error and test comoving induction and flux freezing. |
 | C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
@@ -885,15 +885,16 @@ cover a regular Voronoi lattice advected by the background shear, with
 periodic y and z and synchronized steps. The solver has its own update
 for the potential. The [coupled disc tests](../benchmarks/discs/magnetic-disc/README.md)
 now include two gravity kernels, thermal cooling and an unstratified MRI
-channel. This channel tests magnetic instability. The gravitational
-instability and saturated sheet comparisons below remain open.
+channel. This channel tests magnetic instability. The [linear gravitational modes](../benchmarks/discs/sheet-instability/RESULTS.md)
+pass in the adiabatic sheet. Nonlinear stress and the published
+magnetised comparisons remain open.
 
 - [x] Shearing-sheet source terms (Coriolis and tidal forces) and shear-periodic boundaries for this moving Voronoi lattice.
 - [x] Vector-potential and gauge consistency across this boundary, including the imposed mean toroidal field, the cleaning scalar and the affine auxiliary grid. Independent offset and boost controls pass.
 - [x] Self-gravity of the razor-thin gas disc coupled to the magnetic update on the affine lattice. The [sheared Fourier solve](../crates/mhd-vector-pot/src/shearing/gravity.rs) uses $\Phi_k=-2\pi G\Sigma_k/|k|$. The sliding rows supply the unsheared coordinates directly. Each cell coincides with its grid node for deposit and gather. [Force and work checks](../benchmarks/discs/magnetic-disc/README.md#source-and-restart-checks) cover both this sheet and a separate 3D periodic kernel. Irregular cells would need another transfer operator.
 - [x] β-cooling, $t_{\rm cool}=\beta/\Omega$. Tested in the [3D gas box](../benchmarks/discs/shearing-box/README.md) and with [magnetic winding and disc gravity](../benchmarks/discs/magnetic-disc/README.md#source-and-restart-checks).
-- [ ] Explicit Ohmic resistivity for the paper's resistive runs. Its Section 4 varies the magnetic Reynolds number from 10 to 5000. Its ideal runs rely on grid diffusion.
-- [ ] Explicit viscosity and thermal conduction, with viscous and Ohmic heating. The paper uses a uniform viscosity (Reynolds number 1000) and thermal conductivity $\kappa_{\rm th}=0.06$ in its runs (Section 2.4.3).
+- [x] [Explicit Ohmic resistivity](../benchmarks/discs/sheet-transport/RESULTS.md) on the unit-depth sheet. The rate, heat and circular decay controls pass. Section 4’s resistive run sequence at magnetic Reynolds numbers from 10 to 5000 is a separate comparison below.
+- [x] [Explicit viscosity and thermal conduction, with viscous and Ohmic heating](../benchmarks/discs/sheet-transport/RESULTS.md). The full shear enters the stress. The laminar heat equals the radial seam work. Matching the paper's Reynolds number 1000 and conductivity 0.06 requires the corresponding physical units and background-shear convention.
 
 Dependencies and blockers:
 
@@ -905,7 +906,7 @@ Dependencies and blockers:
 Validation outline. Its gates are frozen before runs:
 
 - [x] Steady shear, epicycles, hydrodynamic and magnetic waves and advection of a magnetic pattern across the radial edge on the affine lattice. The [measured budgets](../benchmarks/discs/magnetic-shear/README.md#measurements) include mass, momentum, mean field, energy, boundary work and two divergence operators. The independent face diagnostic is nonzero and decreases on the 3D ladder.
-- [ ] Linear gravitational instability: axisymmetric growth rates and oscillation frequencies against the dispersion relation as a function of Toomre $Q$ (the paper's Appendix A), then non-axisymmetric waves. The paper's test is isothermal, so it needs an isothermal closure or the adiabatic form of the dispersion relation.
+- [x] [Linear gravitational instability](../benchmarks/discs/sheet-instability/RESULTS.md) in the adiabatic form of the Appendix A comparison. At 64² all four axisymmetric rates agree within 0.267%. The unmagnetised and magnetised leading waves pass the independent linear system and refinement tests.
 - [ ] Saturated hydrodynamic gravitoturbulence: the stress parameter α against the cooling-time energy-balance relation for $\gamma=5/3$ and 2, as in the paper's Fig. 1, and the mean $Q$. The paper describes fragmentation as stochastic and resolution dependent, so its boundary is a comparison only.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
@@ -930,8 +931,8 @@ Paper I describes paper II as hydrodynamical, so the first M6b target needs no m
 
 - [x] A pressureless dust fluid on the moving mesh. Its fluxes are separate from the gas fluxes because dust moves relative to the cells. [Results](../benchmarks/discs/dust/README.md), for stopping times up to about 1/Ω.
 - [x] Drag coupling with equal and opposite momentum exchange. Small stopping times make it stiff, so the update must be implicit or exponential and stay accurate when the time step exceeds the stopping time. [Done](../benchmarks/discs/dust/README.md).
-- [ ] Self-gravity of gas plus dust with shear-periodic horizontal boundaries and vacuum vertical boundaries. Preserve the gravity of the horizontal mean layer. Compare the centred and displaced Gaussian columns and the horizontal cosine product in Eqs. 16 and 20 of the [Poisson paper](https://arxiv.org/html/2510.10070v2). The [gas-only comparisons](../benchmarks/discs/stratified-magnetic/README.md#gravity-in-a-vacuum) pass. The joint deposition and force test remains open.
-- [ ] Specify diffusion of the dust-to-gas ratio (diffusion with a constant coefficient [is tested](../benchmarks/discs/dust/README.md), turbulent support is not) and turbulent support for [paper I, Eqs. 4–10](https://arxiv.org/html/2503.13136v1). Test prescribed diffusion before comparing with turbulent settling.
+- [x] [Self-gravity of gas plus dust](../benchmarks/discs/joint-gravity/RESULTS.md) with shear-periodic horizontal images and vacuum vertical boundaries. The centred and displaced Gaussian columns and horizontal cosine product from [Eqs. 16 and 20](https://arxiv.org/html/2510.10070v2) pass, including the mean layer, a sheared product and short kicks to both fluids. The [gas-only comparisons](../benchmarks/discs/stratified-magnetic/README.md#gravity-in-a-vacuum) remain separate.
+- [x] [Prescribed diffusion of the dust-to-gas ratio and vertical support](../benchmarks/discs/dust-support/RESULTS.md) for a low-loading limit of [paper I, Eqs. 4–10](https://arxiv.org/html/2503.13136v1). Constant and Epstein stopping and the concentration flux pass. The pressure prescription does not predict the turbulence.
 - [x] A [3D vertically stratified magnetic gas box](../benchmarks/discs/stratified-magnetic/README.md) with stellar tide, vacuum self-gravity and reflecting gas walls. The cooled 48-plane case reaches 0.00976 of the central density with positive pressure. The wall model excludes outflow.
 - [x] Extend the M6a shear-periodic lattice and vector potential to a stratified column with β cooling. The [17 evolution checks](../benchmarks/discs/stratified-magnetic/README.md#magnetic-support-growth-and-cooling) cover linear growth and short 3D disturbances. The cooled transverse energy differs by a factor of 2.60 on the original grids. The eight finer runs bring the 96 to 144 plane difference below 2.65% in both thermal models. Saturation and dust remain open.
 
@@ -945,7 +946,7 @@ Dependencies and blockers:
 Validation outline. Its gates are frozen before runs:
 
 - [x] Drag: relaxation of a uniform gas and dust velocity difference against the exponential solution, also with time steps far above the stopping time, and a dusty sound wave against its analytic dispersion relation. Total momentum is conserved to round-off. [Passed](../benchmarks/discs/dust/README.md).
-- [ ] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution. The [gas slab](../benchmarks/discs/stratified-magnetic/README.md) passes.
+- [ ] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution. The [gas slab](../benchmarks/discs/stratified-magnetic/README.md) and [low-loading terminal drift](../benchmarks/discs/dust-support/RESULTS.md) pass. A joint self-gravitating vertical equilibrium still needs a direct comparison.
 - [x] Self-gravity: the 3D Poisson solve against analytic potentials with vacuum vertical boundaries. [Errors of 0.2% for a Gaussian layer and 1.4% for a wave on a 32³ grid](../benchmarks/discs/shearing-box/README.md).
 - [ ] Stratified gravitoturbulence against Riols et al. (2017), dust scale heights against Riols et al. (2020), then the paper II results.
 
@@ -1062,9 +1063,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   [opt-in face source](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
   balances transported work but loses pressure at all three tested
   softening lengths. Preserve those rejections. [First-update bounds](../benchmarks/cosmology/coupled-box/RESULTS.md#can-sharing-work-alone-prevent-the-first-loss)
-  rule out a change of work shares alone at 8³. Test an impulse
-  consistent with the measured mass transfer on the same short layer
-  histories, then check the common 3D potential. Verify momentum,
+  rule out a change of work shares alone at 8³. A [reflected closing
+  impulse](../benchmarks/cosmology/coupled-box/paired-impulse/RESULTS.md)
+  balances first-step work in all 12 layer cases. Each still fails local
+  entropy. Isolate that loss before extending the history or testing
+  the common 3D potential. Verify momentum,
   energy, local entropy, central heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   Separate work discretization from spatial sampling, then test
