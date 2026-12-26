@@ -1,5 +1,5 @@
 //! Matched isolated, rotating discs. See benchmarks/galaxy/stellar-winds/PROTOCOL.md.
-//! Usage: wind-disc {thermal|kinetic} LAST_FRAME DIRECTORY
+//! Usage: wind-disc {thermal|kinetic} LAST_FRAME DIRECTORY [--fivefold] [--snapshots]
 //! Each frame spans 5 Myr. The intermediate files are measurements for display,
 //! not initial conditions. Restart only from the full double-precision checkpoint.
 
@@ -135,11 +135,24 @@ fn frame(s: &System, dir: &Path, index: usize) -> Result<()> {
     Ok(())
 }
 
+fn options(flags: &[String]) -> Result<(u32, bool)> {
+    let (mut multiplier, mut snapshots) = (1, false);
+    for flag in flags {
+        match flag.as_str() {
+            "--fivefold" if multiplier == 1 => multiplier = 5,
+            "--snapshots" if !snapshots => snapshots = true,
+            _ => return Err(format!("invalid or repeated switch {flag}").into()),
+        }
+    }
+    Ok((multiplier, snapshots))
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [case, last, folder] = args.as_slice() else {
+    let [case, last, folder, flags @ ..] = args.as_slice() else {
         return Err("expected {thermal|kinetic} LAST_FRAME DIRECTORY".into());
     };
+    let (multiplier, snapshots) = options(flags)?;
     let model = match case.as_str() {
         "thermal" => None,
         "kinetic" => Some(Wind::new(0.25, 2.0)?),
@@ -150,18 +163,30 @@ fn main() -> Result<()> {
     fs::create_dir_all(dir)?;
     let restart = dir.join("restart.bin");
     let galaxy = Galaxy::barred();
+    let target = galaxy.gas_mass / galaxy::counts(multiplier).gas as f64;
     let clock = Instant::now();
     let (mut s, first) = if restart.exists() {
-        let source = Stars::with_wind(SEED, galaxy.gas_mass / 20_000.0, model)?;
+        let source = Stars::with_wind(SEED, target, model)?;
         let s = System::from_bytes(&fs::read(&restart)?, Some(source))?;
+        // Thermal checkpoints leave the stellar target to the caller.
+        if s.settings.cell_mass != target {
+            return Err("particle resolution differs from the checkpoint".into());
+        }
         let n = (s.time / DT).round() as usize;
         if s.time != n as f64 * DT || last < n {
             return Err("checkpoint is outside the requested sampling sequence".into());
         }
         (s, n + 1)
     } else {
-        (galaxy::start(galaxy, false, 1, 0.0, START, model)?, 0)
+        (
+            galaxy::start_sampled(galaxy, false, multiplier, 0.0, START, model)?,
+            0,
+        )
     };
+    let archive = dir.join("snapshots");
+    if snapshots {
+        fs::create_dir_all(&archive)?;
+    }
     fs::write(
         dir.join("columns.tsv"),
         "frame\tgyr\tsteps\tcells\tsfr\texpected_msun\tdrawn_msun\tup\tdown\tin\tfast\tevents\tlaunched_msun\tcredited_J\tspent_J\tpending_J\tmass\tmetal_invariant\tenergy_budget\tmomentum_ratio\trefused\tmixed\tadded\n",
@@ -173,10 +198,49 @@ fn main() -> Result<()> {
         }
         s.unite()?;
         frame(&s, dir, index)?;
-        if index % 10 == 0 || index == last {
+        if snapshots {
+            let path = archive.join(format!("{index:04}.bin"));
+            s.save(&path)?;
+            // Replace the previous restart only after the new copy is complete.
+            let tmp = dir.join("new-restart.bin");
+            fs::copy(&path, &tmp)?;
+            fs::rename(tmp, &restart)?;
+        } else if index % 10 == 0 || index == last {
             s.save(&restart)?;
         }
         println!("SAVED {index} {:.3}", clock.elapsed().as_secs_f64());
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn exact_fivefold_sampling() {
+        let base = galaxy::counts(1);
+        let fine = galaxy::counts(5);
+        assert_eq!(
+            [base.halo, base.bulge, base.disk, base.gas],
+            [150_000, 25_000, 80_000, 20_000]
+        );
+        assert_eq!(
+            [fine.halo, fine.bulge, fine.disk, fine.gas],
+            [750_000, 125_000, 400_000, 100_000]
+        );
+        assert_eq!(Galaxy::barred().gas_mass / fine.gas as f64, 5e-6);
+    }
+
+    #[test]
+    fn distinct_sample_and_archive_options() {
+        assert_eq!(options(&[]).unwrap(), (1, false));
+        assert_eq!(options(&["--fivefold".into()]).unwrap(), (5, false));
+        assert_eq!(options(&["--snapshots".into()]).unwrap(), (1, true));
+        for (a, b) in [("--fivefold", "--snapshots"), ("--snapshots", "--fivefold")] {
+            assert_eq!(options(&[a.into(), b.into()]).unwrap(), (5, true));
+            assert!(options(&[a.into(), a.into()]).is_err());
+        }
+        assert!(options(&["--level".into()]).is_err());
+    }
 }

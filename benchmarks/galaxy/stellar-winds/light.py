@@ -127,7 +127,8 @@ def catalogue(path):
     z = p[:, 3]/p[:, 2]
     born = np.where(tag == 3, p[:, 4]*GYR, -1.)
     bulge = tag == 2
-    if np.count_nonzero(bulge) != 25000 or np.count_nonzero(tag == 1) != 80000:
+    counts = (np.count_nonzero(bulge), np.count_nonzero(tag == 1))
+    if counts not in ((25000, 80000), (125000, 400000)):
         raise ValueError(f"{path}: unexpected realisation")
     center = np.average(p[bulge, 5:8], axis=0, weights=m[bulge])
     return time, tag, p[:, 5:8]-center, m, z, born
