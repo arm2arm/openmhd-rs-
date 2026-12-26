@@ -998,6 +998,10 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   full history. Track halo membership as well as Fourier power. On
   this short window, the 0.005 shared step passed all four power bands
   yet changed 6,463 same-group pairs relative to the reference.
+  [All 18 matched snapshots](../benchmarks/cosmology/nonlinear-clock/HISTORY.md)
+  now have membership comparisons. Changing the mesh at fixed step
+  changes 8,101,734 same-halo pairs at a = 1 despite passing all four
+  power bands. Later mixed-clock tests remain open.
 
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including
