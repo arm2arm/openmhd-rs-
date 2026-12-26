@@ -179,46 +179,64 @@ fn summary(entries: &[Entry], first: usize) -> Result<((Head, Moments), f64), Er
     Ok(((head, Moments { mass, second }), square))
 }
 
-/// Sorts the entries into octants and returns the parts that are not empty.
-fn divide<'a>(
-    mut entries: &'a mut [Entry],
-    mut first: usize,
-    cube: &Cube,
-) -> Vec<(&'a mut [Entry], usize, Cube)> {
+/// Entries of a node, room for as many, and whether the entries are where they
+/// belong in the end. Each level of the tree moves them from one place to the other.
+struct Load<'a> {
+    entries: &'a mut [Entry],
+    spare: &'a mut [Entry],
+    home: bool,
+}
+
+/// Moves the entries into octants, in their order, and returns the parts that are
+/// not empty with their first entries and cubes.
+fn divide<'a>(load: Load<'a>, mut first: usize, cube: &Cube) -> Vec<(Load<'a>, usize, Cube)> {
+    let Load {
+        mut entries,
+        mut spare,
+        home,
+    } = load;
     let key = |entry: &Entry| cube.slot(position(entry));
+    let count = |entries: &[Entry]| {
+        let mut counts = [0; 8];
+        entries.iter().for_each(|entry| counts[key(entry)] += 1);
+        counts
+    };
+    let place = |entries: &[Entry], slots: [&mut [Entry]; 8]| {
+        let mut next = [0; 8];
+        for entry in entries {
+            let slot = key(entry);
+            slots[slot][next[slot]] = *entry;
+            next[slot] += 1;
+        }
+    };
     let mut counts = [0; 8];
+    let mut rest = &mut *spare;
     if entries.len() > BIG {
-        let sorted: Vec<[Vec<Entry>; 8]> = entries
-            .par_chunks(BIG)
-            .map(|entries| {
-                let mut slots = [(); 8].map(|()| Vec::with_capacity(BIG / 4));
-                entries.iter().for_each(|x| slots[key(x)].push(*x));
-                slots
-            })
-            .collect();
-        let mut copies = Vec::with_capacity(8 * sorted.len());
-        let mut rest = &mut *entries;
-        for (slot, count) in counts.iter_mut().enumerate() {
-            for slots in &sorted {
-                let (place, more) = rest.split_at_mut(slots[slot].len());
-                *count += place.len();
-                copies.push((place, &slots[slot]));
-                rest = more;
+        let pieces: Vec<[usize; 8]> = entries.par_chunks(BIG).map(count).collect();
+        let mut slots: Vec<[&mut [Entry]; 8]> = Vec::new();
+        slots.resize_with(pieces.len(), Default::default);
+        for (slot, all) in counts.iter_mut().enumerate() {
+            for (slots, counts) in slots.iter_mut().zip(&pieces) {
+                slots[slot] = take(&mut rest, counts[slot]);
+                *all += counts[slot];
             }
         }
-        let copies = copies.into_par_iter();
-        copies.for_each(|(place, slot)| place.copy_from_slice(slot));
+        let parts = entries.par_chunks(BIG).zip(slots);
+        parts.for_each(|(entries, slots)| place(entries, slots));
     } else {
-        entries.sort_by_key(key);
-        entries.iter().for_each(|entry| counts[key(entry)] += 1);
+        counts = count(entries);
+        place(entries, counts.map(|count| take(&mut rest, count)));
     }
     let mut parts = Vec::with_capacity(8);
     for (slot, count) in counts.into_iter().enumerate() {
-        let (part, rest) = entries.split_at_mut(count);
+        let part = Load {
+            entries: take(&mut spare, count),
+            spare: take(&mut entries, count),
+            home: !home,
+        };
         if count > 0 {
             parts.push((part, first, cube.part(slot)));
         }
-        entries = rest;
         first += count;
     }
     parts
@@ -228,31 +246,36 @@ fn opens(count: usize, cube: &Cube, square: f64) -> bool {
     count > LEAF && cube.depth < DEPTH && square > 0.
 }
 
-fn whole(entries: &mut [Entry], first: usize, cube: &Cube, run: &mut Run) -> Result<u32, Error> {
-    let (node, square) = summary(entries, first)?;
+fn whole(load: Load, first: usize, cube: &Cube, run: &mut Run) -> Result<u32, Error> {
+    let (node, square) = summary(load.entries, first)?;
     let (mut children, mut count) = ([0; 8], 0);
-    if opens(entries.len(), cube, square) {
-        for (part, first, cube) in divide(entries, first, cube) {
+    if opens(load.entries.len(), cube, square) {
+        for (part, first, cube) in divide(load, first, cube) {
             children[count] = whole(part, first, &cube, run)?;
             count += 1;
         }
+    } else if !load.home {
+        load.spare.copy_from_slice(load.entries);
     }
     Ok(run.push(node, &children[..count]))
 }
 
-fn branch(entries: &mut [Entry], first: usize, cube: &Cube) -> Result<Branch, Error> {
-    if entries.len() <= BIG {
+fn branch(load: Load, first: usize, cube: &Cube) -> Result<Branch, Error> {
+    if load.entries.len() <= BIG {
         let mut run = Run::default();
-        whole(entries, first, cube, &mut run)?;
+        whole(load, first, cube, &mut run)?;
         return Ok(Branch::Whole(run));
     }
-    let (node, square) = summary(entries, first)?;
-    let parts = if opens(entries.len(), cube, square) {
-        divide(entries, first, cube)
+    let (node, square) = summary(load.entries, first)?;
+    let parts = if opens(load.entries.len(), cube, square) {
+        divide(load, first, cube)
             .into_par_iter()
             .map(|(part, first, cube)| branch(part, first, &cube))
             .collect::<Result<_, _>>()?
     } else {
+        if !load.home {
+            load.spare.copy_from_slice(load.entries);
+        }
         Vec::new()
     };
     Ok(Branch::Parted(node, parts))
@@ -312,7 +335,13 @@ impl Plant {
             depth: 0,
         };
         let (mut end, mut pieces) = ([0; 2], Vec::new());
-        branch(&mut entries, 0, &cube)?.gather(&mut end, &mut pieces);
+        let mut spare = vec![Entry::default(); entries.len()];
+        let load = Load {
+            entries: &mut entries,
+            spare: &mut spare,
+            home: true,
+        };
+        branch(load, 0, &cube)?.gather(&mut end, &mut pieces);
         let nothing = Head {
             center: [0.; 3],
             radius: 0.,
