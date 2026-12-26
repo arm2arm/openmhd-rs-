@@ -194,6 +194,26 @@ the boundary. At 32³ the larger field-component error in the winding
 wave is 1.27%. All three final MPI checkpoints match across one and
 two ranks and a restart between the two layouts. Each rank stores the full state.
 
+### M6a progress on the two-dimensional sheet
+
+The [M6a checklist](ROADMAP.md#m6a--2d-magnetised-gravitoturbulence-in-a-local-shearing-sheet)
+has five of ten items complete. The gravitational instability of a thin
+sheet and the magnetorotational instability of a volume are different
+tests. The latter cannot close a sheet item.
+
+| Work in the sheet | Checked | Evidence or next measurement |
+| --- | ---: | --- |
+| Orbital forces and sliding boundaries | 1/1 | Steady flow and epicycles on the shearing lattice. |
+| Magnetic potential and gauge | 1/1 | Mean toroidal field, cleaning scalar, row offsets and boosts. |
+| Self-gravity and cooling | 2/2 | Sheared Fourier sheet, force, work and heat loss. |
+| Resistivity, viscosity and heat transport | 0/2 | Add explicit coefficients and account for viscous and Ohmic heating. |
+| Wave and advection controls | 1/1 | Magnetic waves and a pattern crossing the radial boundary. |
+| Linear gravitational instability | 0/1 | Measure growth and oscillation rates versus Toomre Q, then non-axisymmetric waves. |
+| Saturated hydrodynamic stress | 0/1 | Compare stress against thermal balance for both adiabatic indices and measure mean Q. |
+| Magnetic comparisons | 0/1 | Imposed-field series, resistive runs and decay without net flux. |
+
+### Three-dimensional magnetic boxes
+
 The [coupled magnetic box](../benchmarks/discs/magnetic-disc/README.md)
 has both razor-thin and 3D periodic gravity, with thermal cooling. In the
 3D box the linear channel grows at 0.7480 Ω against 0.75 Ω at 32 cells per
@@ -208,8 +228,8 @@ The archive retains all nine.
 
 | Target | Present scope | Work still needed |
 | --- | --- | --- |
-| [Rendon Restrepo et al. 2025](https://arxiv.org/abs/2503.13136) and [Rendon Restrepo & Gressel 2026](https://arxiv.org/abs/2510.10070) | Gas and dust settling experiments, a fitted height model and vacuum gravity controls in a local box | Resolve the thinner layers and establish independence of width and resolution. These tests are hydrodynamic. |
-| [Gressel & Ziegler horizontal shear](https://arxiv.org/pdf/astro-ph/0701903) | Ideal-MHD shear work, winding and radial transport, plus the coupled gravity, cooling and linear channel tests | Resolve the grid and energy residual failures before interpreting the nonlinear stress. Stratified simulations need a vertical magnetic boundary prescription and a vertically isolated gravity solve in this solver. |
+| [Rendon Restrepo et al. 2025](https://arxiv.org/abs/2503.13136) and [Rendon Restrepo & Gressel 2026](https://arxiv.org/abs/2510.10070) | Hydrodynamic settling experiments, a fitted height model and separate vacuum gravity controls with magnetic gas | Resolve the thinner dust layers and establish independence of width and resolution. Magnetic gas and dust still need to be tested together. |
+| [Gressel & Ziegler horizontal shear](https://arxiv.org/pdf/astro-ph/0701903) | Ideal-MHD shear work, winding and radial transport, plus the coupled gravity, cooling and linear channel tests | Test sustained magnetic transport in a stratified layer. The local solver now has reflecting vertical-field walls and vacuum self-gravity. It cannot launch a wind through the walls. |
 | [Gressel et al. 2015](https://arxiv.org/abs/1501.05431) and [2020](https://arxiv.org/abs/2005.03431) | No global disc wind simulation | Global wind geometry and boundaries, Ohmic and ambipolar diffusion with heating, and ionization chemistry. The later model also needs stellar irradiation, radiation transport and thermochemistry. |
 
 See the [disc method review](galaxy/M6_DISC_METHODS.md) for the distinction between local
