@@ -1,7 +1,7 @@
 """Heights of the gas and dust layers from the pictures of disc runs, against Eq. 12 of Rendon Restrepo et al. (2025).
 
-usage: layers.py FOLDER START END STOKES    prints one row of layers.tsv
-       layers.py --test                      a layer with a known answer
+usage: layers.py NAME FOLDER START END STOKES OUTPUT    add a window to OUTPUT/layers.tsv and gas.tsv
+       layers.py --test                           a layer with a known answer
 
 PROTOCOL.md describes the measurement. Needs NumPy.
 """
@@ -10,7 +10,10 @@ from pathlib import Path
 
 import numpy as np
 
-HIGH, STEP, MIDDLE = 6.0, 0.1, 0.729149  # MIDDLE: first density in the middle plane, for Q = 1.
+from profiles import HIGH, STEP, fit, ratio, rms
+
+COLUMNS = ("run start end stokes pictures gas_height dust_height ratio cell middle sound w2 stopping xi2").split()
+MIDDLE = 0.729149  # MIDDLE: first density in the middle plane, for Q = 1.
 
 
 def picture(path):
@@ -30,33 +33,6 @@ def layers(place, size, mass):
     return np.diff(order)
 
 
-def rms(mass):
-    z = (np.arange(len(mass)) + 0.5) * STEP - HIGH / 2
-    return np.sqrt((mass * z**2).sum() / mass.sum())
-
-
-def formula(gas, square):
-    """The dust of Eq. 12, up to a factor."""
-    middle = 0.5 * (gas[len(gas) // 2 - 1] + gas[len(gas) // 2])
-    with np.errstate(divide="ignore", over="ignore"):
-        return gas * np.exp(square * (1 - middle / gas))
-
-
-def ratio(gas, square):
-    return rms(formula(gas, square)) / rms(gas)
-
-
-def fit(gas, wanted):
-    """ξ² for which Eq. 12 gives the ratio of heights `wanted`."""
-    if wanted >= 1:
-        return 0.0
-    low, high = 1e-6, 1e6
-    for _ in range(100):
-        middle = np.sqrt(low * high)
-        low, high = (middle, high) if ratio(gas, middle) > wanted else (low, middle)
-    return np.sqrt(low * high)
-
-
 def measure(cells):
     """Sums over all pictures: the two layers and the means weighted with mass."""
     place, mass, density, pressure, w = cells[:, 2], cells[:, 3], cells[:, 4], cells[:, 5], cells[:, 8]
@@ -67,12 +43,16 @@ def measure(cells):
 
 
 def run(folder, start, end, stokes):
-    parts = []
+    parts, times = [], []
     for path in sorted(Path(folder).glob("snap-*.bin")):
         time, cells = picture(path)
         if start - 0.01 <= time <= end + 0.01:
             parts.append(measure(cells))
+            times.append(time)
             area = cells[:, 3].sum()
+    expected = np.arange(start, end + 1, 2)
+    if len(times) != len(expected) or not np.allclose(times, expected, rtol=0, atol=0.01):
+        raise ValueError(f"{folder}: expected one snapshot every 2 from {start} through {end}")
     gas, dust = (np.mean([p[i] for p in parts], axis=0) for i in (0, 1))
     sound, square, size = (float(np.mean([p[i] for p in parts])) for i in (2, 3, 4))
     # The surface density of the gas is 0.9976, so this turns mass per layer into density.
@@ -97,5 +77,17 @@ if __name__ == "__main__":
     if sys.argv[1] == "--test":
         test()
     else:
-        row, _ = run(sys.argv[1], *map(float, sys.argv[2:5]))
-        print("\t".join([Path(sys.argv[1]).name, sys.argv[2], sys.argv[3], sys.argv[4]] + [f"{v:.6g}" for v in row]))
+        name, folder, *numbers, output = sys.argv[1:]
+        row, gas = run(folder, *map(float, numbers))
+        here = Path(output)
+        here.mkdir(exist_ok=True, parents=True)
+        table = here / "layers.tsv"
+        if table.exists() and any(line.split()[:2] == [name, numbers[0]] for line in table.read_text().splitlines()):
+            raise ValueError("this window is already in the output table")
+        if not table.exists():
+            table.write_text("\t".join(COLUMNS) + "\n")
+        with open(table, "a") as file:
+            file.write("\t".join([name, *numbers] + [f"{v:.6g}" for v in row]) + "\n")
+        if float(numbers[0]) == 100:
+            with open(here / "gas.tsv", "a") as file:
+                file.write(name + "\t" + " ".join(f"{v:.6g}" for v in gas) + "\n")
