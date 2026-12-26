@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**26 December 2026 UTC · M0–M5 and the coupled magnetic disc controls**
+**26 December 2026 UTC · Milestones, disc results and cosmology**
 
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)
@@ -8,6 +8,11 @@ passed 214 cases and 58 checks. In 3D the implementation includes conservative
 face exchange, changes of neighbours, individual gas clocks, refinement and gravity.
 Each test below has its own scope. No one experiment combines these features in
 a magnetized cosmological volume or a galaxy merger.
+
+**118 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
+separates the 92 closed core and release items from 24 open application
+items. [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
+· [Manuscript](../paper/final/main.pdf)
 
 ## Which magnetic solver runs
 
@@ -95,6 +100,32 @@ The counts measure neither general scientific validity nor time remaining.
 | C1 · dark matter | 4/10 | 6 | 128³ reaches redshift zero. Matched initial conditions, force and time convergence, and independent power and halo statistics remain open. |
 | C2 · gas plus dark matter | 13/18 | 5 | Gas work and shock heating, sampling, magnetic expansion and a matched 3D box. |
 | C3 · galaxy formation | 0/2 | 2 | The expanding box needs galaxy physics and convergence across resolved halo masses. |
+
+## What changed since the 25 December snapshot?
+
+The [earlier inventory](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
+had 101 items checked. The increase of 17 comprises three in M2, one
+in M3, two in M4, two in M5, five in M6a and four in M6b. The three
+cosmology counts are unchanged even though the 128³ gas box reached
+redshift zero. Its five endpoint checks do not resolve the matched-box
+and magnetic tests.
+
+### Recommended order of work
+
+1. **Magnetic discs.** Separate accumulation of energy residuals from
+   changes in the evolved state. Compare the same checks at finer
+   spacing and smaller time steps only after the conservation control
+   passes. Also measure gravitational growth in the sheet. Preserve the
+   failed nonlinear experiment and its original window.
+2. **Stratification and dust.** Test the isolated vertical gravity kernel,
+   the equilibrium and the dust diffusion prescription separately. The
+   [one-dimensional comparison](../benchmarks/discs/vertical-equilibrium/README.md)
+   agrees with the published profile widths only after an exploratory
+   change in normalization. The 3D box-width and resolution limits still fail.
+3. **Cosmology.** Revisit the C1 force and time integration comparison
+   alongside C2 gas work and shock heating. Demonstrate comoving magnetic
+   expansion, then test a matched non-radiative volume before introducing
+   C3 source terms. Keep the existing galaxy driver as the local control.
 
 ## What do the 13 checked C2 items cover?
 

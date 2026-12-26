@@ -13,6 +13,20 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
+**Across all milestones, 118 of 142 items are checked (83.1%).** The
+[25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
+recorded 101. Eight more core and release decisions and nine disc items
+account for the increase. The 24 open items comprise 11 in the disc
+programmes and 13 in cosmology.
+
+| Active milestone | Checked | Open | Next comparison |
+| --- | ---: | ---: | --- |
+| M6a · magnetic sheet | 5/10 | 5 | Test gravitational modes against the sheet dispersion relation and isolate explicit transport from grid diffusion. |
+| M6b · stratified disc | 4/10 | 6 | Check vertical equilibrium, the vacuum gravity kernel and gas and dust convergence separately. |
+| C1 · dark matter | 4/10 | 6 | Repeat force and clock convergence and the matched power and halo comparison. |
+| C2 · expanding gas and MHD | 13/18 | 5 | Reconcile gravitational work, resolve the shock, measure sampling error and test comoving induction and flux freezing. |
+| C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
+
 The [development overview](DEVELOPMENT_STATUS.md) distinguishes the moving
 magnetic solver, the separate gas applications and their remaining validation.
 The dated notes that follow describe earlier stages.
@@ -820,10 +834,19 @@ faster but remains replicated, and this 64-plane test uses at most 64 ranks.
 
 **Priority:** Do not optimize MPI or claim exact magnetic divergence before validating the paper-specific magnetic potential scheme.
 
-## M6 — Self-gravitating disc physics (future, unscheduled)
+## M6 — Self-gravitating disc physics
+
+<a id="m6--self-gravitating-disc-physics-future-unscheduled"></a>
+
+**Active since 25 December.** In the [nonmagnetic resolution pair](../benchmarks/discs/gravitoturbulence/README.md)
+the sound speed differs by 26.4% against 10%. The separate
+[coupled magnetic box](../benchmarks/discs/magnetic-disc/SATURATION.md) passes
+the linear channel test but fails the nonlinear energy residual and grid
+comparisons. It is vertically periodic. Neither experiment closes the
+stratified magnetic problem.
 
 The owner added this milestone on 10 December 2026 as future work with no
-schedule, dates or cost estimate. On 25 December the owner started its gas and dust part. It applies the method to local models of
+schedule, dates or cost estimate. It applies the method to local models of
 self-gravitating protoplanetary discs in two stages. M6a works in a 2D
 shearing sheet. M6b adds dust and vertical structure in 3D and depends on
 M6a. As for earlier milestones, each gate is registered and frozen before any
@@ -888,6 +911,12 @@ Targets:
 - The announced paper II of the same series. Paper I describes it as 3D hydrodynamical shearing-box simulations. The 13 December check still found no verified identifier. [Part 2 of the thin-disc series](https://arxiv.org/abs/2605.13461) concerns a different model.
 - Rendon Restrepo & Gressel (2026), A&A 706, A65, [arXiv:2510.10070](https://arxiv.org/abs/2510.10070): a spectral Poisson solver for the shearing box with vertical vacuum boundaries. Use its mixed-boundary solver tests for the horizontal mean layer and nonzero modes.
 - Background: Riols, Latter & Paardekooper (2017), [arXiv:1706.06537](https://arxiv.org/abs/1706.06537), on 3D stratified gravitoturbulence, and Riols et al. (2020), [arXiv:2003.01167](https://arxiv.org/abs/2003.01167), on dust settling in 3D self-gravitating shearing boxes.
+
+The [Figure 4 reconstruction](../benchmarks/discs/vertical-equilibrium/README.md)
+compares the printed approximation with direct integration. A separate
+exploratory normalization fits 13 measured half-density heights to within
+0.74% but leaves differences in the error maps. The intended normalization
+and the 3D settling comparison remain open.
 
 Paper I describes paper II as hydrodynamical, so the first M6b target needs no magnetic field. Magnetised gas and dust discs would follow.
 

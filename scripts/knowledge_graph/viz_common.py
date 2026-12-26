@@ -112,6 +112,8 @@ EVENTS = [
     dict(t="2026-12-26T12:48:37+01:00", kind="event", level=6, label="3D sliding magnetic boundaries tested"),
     dict(t="2026-12-26T14:35:27+01:00", kind="event", level=7, label="MRI with cooling and gravity grows at 0.748 Ω"),
     dict(t="2026-12-26T15:04:29+01:00", kind="event", level=9, label="Dust equilibrium maps differ from Fig. 4"),
+    dict(t="2026-12-26T15:12:53+01:00", kind="event", level=10, label="Fine disc fails sound-speed convergence"),
+    dict(t="2026-12-26T15:15:56+01:00", kind="event", level=11, label="MRI saturation fails both grid comparisons"),
 ]
 
 
