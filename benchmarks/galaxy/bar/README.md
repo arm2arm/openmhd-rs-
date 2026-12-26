@@ -1,6 +1,6 @@
 # Bars with and without a black hole: results
 
-Three pairs of galaxies, 3 Gyr each, at level 1 (80,000 disk particles). The [protocol](PROTOCOL.md) fixes the galaxy, the runs, the orbit classes
+Three pairs of galaxies, 3 Gyr each, at level 1 (80,000 disk particles), and [one finer pair](#the-same-pair-with-four-times-as-many-particles). The [protocol](PROTOCOL.md) fixes the galaxy, the runs, the orbit classes
 and the rule for an influence. **With a black hole the bar is stronger and turns more slowly.** The time at which it forms shows no influence.
 
 | | Without: 1, 2, 3 | With: 1, 2, 3 | Mean change | Scatter | Influence |
@@ -32,9 +32,42 @@ of the six galaxies.
 
 The galaxies with a hole form 37% fewer new stars within 3 Gyr (2.2 instead of 3.4 billion solar masses). There is no rule for this number in the protocol.
 
+## The same pair with four times as many particles
+
+One pair ran at level 2, with 320,000 disk particles, from the first start. A single pair has no scatter, so there is no verdict. The question is only whether
+the changes above have the same sign.
+
+<!-- replay: python3 judge.py rows fine -->
+
+| | Without | With | Change |
+| --- | ---: | ---: | ---: |
+| Time of the bar, Gyr | 0.46 | 0.3 | -0.16 |
+| Strength at 3 Gyr | 0.339 | 0.379 | +0.04 |
+| Pattern speed at 3 Gyr, km/s/kpc | 26.9 | 21.8 | -5.1 |
+| Strength, mean of 2.1 to 3.0 Gyr | 0.355 | 0.39 | +0.035 |
+| Pattern speed, mean of 2.1 to 3.0 Gyr | 29.1 | 22.1 | -6.9 |
+| Orbits, irregular, % | 31.9 | 27.4 | -4.5 |
+| Orbits, x1, % | 6.84 | 11.3 | +4.5 |
+| Orbits, x2, % | 0.32 | 0 | -0.32 |
+| Orbits, x4, % | 0.12 | 0.07 | -0.05 |
+| Orbits, box, % | 13.3 | 12.2 | -1.1 |
+| Orbits, 4:1, % | 1.94 | 2.44 | +0.5 |
+| Orbits, corotation, % | 4.27 | 5.34 | +1.1 |
+| Orbits, outer Lindblad, % | 4.84 | 3.56 | -1.3 |
+| Orbits, disk inside, % | 16.9 | 25.7 | +8.8 |
+| Orbits, disk outside, % | 19.6 | 12 | -7.6 |
+
+**The main changes repeat.** The bar is stronger and slower with the hole, more stars follow x1 orbits, and more of the disk lies inside corotation. The pattern speed and the
+share of x1 change by about as much as before. The strength changes by less than half as much.
+
+**Others do not.** The share of box orbits hardly falls, by 1.1 instead of 3.5 percentage points. The bar with the hole forms 0.16 Gyr earlier, but the times of the coarse runs scatter by 0.07 Gyr
+and gave no clear sign. The 4:1 orbits, 1% to 3% of the stars, change in the other direction.
+
+The galaxy with the hole forms 41% fewer new stars, 2.2 instead of 3.6 billion solar masses.
+
 ## What this does not show
 
-- That the numbers hold at a finer resolution. The pair at level 2 is running.
+- That the numbers have converged. One finer pair confirms the direction of the main changes, not their size.
 - How the hole does it. Its mass is 0.02% of the disk, so its pull alone is too weak. The influence must come through the gas, but no run separates the causes.
 - Anything about other masses of the hole, other galaxies or other models of the heat.
 

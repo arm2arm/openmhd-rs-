@@ -1,6 +1,7 @@
 """Does the black hole change the bar? The rule of PROTOCOL.md, applied to three pairs.
 
-usage: judge.py ROWS
+usage: judge.py ROWS         the verdict
+       judge.py ROWS fine    the finer pair as a table, for which there is no rule
 
 ROWS holds none-1.tsv ... hole-3.tsv with the bar at each time and, if ready, orbits.tsv with the shares of the orbit classes.
 Needs only the standard library. A quantity shows an influence if all three pairs change in the same direction
@@ -40,6 +41,22 @@ def verdict(name, without, holes):
     return seen
 
 
+def fine():
+    names = "fine-none", "fine-hole"
+    a, b = map(bar, names)
+    if (ROWS / "orbits.tsv").exists():
+        with open(ROWS / "orbits.tsv") as file:
+            shares = [r for r in csv.DictReader(file, delimiter="\t") if float(r["gyr"]) > 2.05]
+        for values, name in ((a, names[0]), (b, names[1])):
+            mine = [r for r in shares if r["run"] == name]
+            values.update({f"Orbits, {k}, %": mean(float(r[k]) for r in mine) for k in mine[0] if k not in ("run", "gyr")})
+    for key in a:
+        print(f"| {key} | {a[key]:.3g} | {b[key]:.3g} | {b[key] - a[key]:+.2g} |")
+
+
+if sys.argv[2:] == ["fine"]:
+    fine()
+    sys.exit()
 runs = {name: [bar(f"{name}-{i}") for i in PAIRS] for name in ("none", "hole")}
 for key in runs["none"][0]:
     verdict(key, *([run[key] for run in runs[name]] for name in ("none", "hole")))
