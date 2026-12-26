@@ -3,6 +3,7 @@
 //! Every process runs the same program on the same data. Inside a scope a
 //! kernel may split its work, exchange values and return the same result on
 //! every process. A kernel that finds no scope does all the work itself.
+use rayon::prelude::*;
 use std::{cell::RefCell, sync::Arc};
 
 /// Point-to-point exchange among processes numbered from zero.
@@ -115,6 +116,23 @@ pub fn share(peers: &dyn Peers, message: Vec<f64>) -> Result<Vec<Vec<f64>>, Stri
 pub fn share_joined(peers: &dyn Peers, message: Vec<f64>) -> Result<Vec<f64>, String> {
     let counts = known(peers, message.len())?;
     peers.gather(message, &counts)
+}
+
+/// Whether all processes of the calling thread hold the same numbers, bit for bit.
+/// Without other processes this is true.
+pub fn alike(numbers: &[f64]) -> bool {
+    let Some(peers) = current().filter(|peers| peers.size() > 1) else {
+        return true;
+    };
+    let mix = |sum: u64, x: u64| (sum.rotate_left(5) ^ x).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+    let pieces: Vec<u64> = (numbers.par_chunks(4096))
+        .map(|piece| piece.iter().fold(0, |sum, x| mix(sum, x.to_bits())))
+        .collect();
+    let sum = pieces.into_iter().fold(numbers.len() as u64, mix);
+    // Two halves, since a message holds numbers and not bits.
+    let halves = [(sum >> 32) as f64, (sum & 0xFFFF_FFFF) as f64];
+    let mut ends = [halves[0], halves[1], -halves[0], -halves[1]];
+    peers.most(&mut ends).is_ok() && ends[0] == -ends[2] && ends[1] == -ends[3]
 }
 
 /// The lengths of the messages of all others, and zero for this process.

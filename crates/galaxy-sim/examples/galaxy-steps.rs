@@ -59,7 +59,11 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
     let cell_mass = Galaxy::default().gas_mass / (20_000 * 4_usize.pow(level - 1)) as f64;
     let stars = Stars::new(*b"openmhd-rs galaxy 24 December 26", cell_mass)?;
     let mut system = System::from_bytes(&std::fs::read(state)?, Some(stars))?;
-    println!("cells {} bodies {}", system.gas.len(), system.bodies.len());
+    println!(
+        "cells {} bodies {}",
+        system.gas.len(),
+        system.bodies().len()
+    );
     // As a run does at fixed steps.
     system.sort()?;
     let clock = Instant::now();
@@ -67,6 +71,7 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
         system.step(f64::INFINITY)?;
     }
     let seconds = clock.elapsed().as_secs_f64() / steps as f64;
+    system.unite()?;
     let digest = Sha256::digest(system.to_bytes());
     println!("time {:.17e} seconds per step {seconds:.4}", system.time);
     println!("energy {:.12e}", system.totals().energy());

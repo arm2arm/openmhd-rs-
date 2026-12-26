@@ -531,6 +531,12 @@ pub(super) struct Own {
     pub(super) runs: Vec<Run>,
 }
 
+/// Place and mass of a particle, and its branch.
+type Arrival = ([f64; 4], u32);
+
+/// A branch of another process with the nodes that it lends, and their particles.
+pub(super) type Loan = (usize, Run, Vec<[f64; 4]>);
+
 /// The way of the particles to the processes with their branches.
 pub(super) struct Travel {
     /// For each destination, the numbers of the particles that went there.
@@ -551,7 +557,7 @@ impl Travel {
         branch: impl Fn(usize) -> u32 + Sync,
         cuts: &[usize],
         peers: Option<&dyn Peers>,
-    ) -> Result<(Self, Vec<([f64; 4], u32)>), Error> {
+    ) -> Result<(Self, Vec<Arrival>), Error> {
         let n = matter.places.len();
         let all = (0..n).into_par_iter();
         let mut travel = Self {
@@ -687,7 +693,7 @@ impl Own {
     fn new(
         range: Range<usize>,
         cubes: &[(Cube, usize)],
-        rows: Vec<([f64; 4], u32)>,
+        rows: Vec<Arrival>,
     ) -> Result<Self, Error> {
         let mut keys: Vec<u64> = (rows.par_iter().enumerate())
             .map(|(i, (_, branch))| u64::from(*branch) << 32 | i as u64)
@@ -833,12 +839,7 @@ pub(super) fn plant(
 
 /// Puts the own branches, those of others with what they lent, and the nodes above
 /// them into one tree.
-fn joined_plant(
-    own: Own,
-    upper: Upper,
-    borrowed: Vec<(usize, Run, Vec<[f64; 4]>)>,
-    length: f64,
-) -> Plant {
+fn joined_plant(own: Own, upper: Upper, borrowed: Vec<Loan>, length: f64) -> Plant {
     let count = own.entries.len();
     let mut places: Vec<[f64; 4]> = own.places().collect();
     let first_own = own.range.start;

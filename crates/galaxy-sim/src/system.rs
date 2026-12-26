@@ -11,7 +11,7 @@ use crate::{
     holes::{Holes, Meal},
     vector::{Vec3, add, dot, norm, scale, shift, sub},
 };
-use cosmology::isolated_pull;
+use cosmology::{Matter, isolated_own_pull};
 use galaxy_ism::{
     IsmError,
     closure::{Closure, Parameters, ThresholdGas, neutral_energy},
@@ -21,9 +21,9 @@ use galaxy_ism::{
     stars::RandomStars,
 };
 use galaxy_types::{CellId, EntityId};
-use mhd_parallel::peers::{current, map_dealt_rows, noted};
+use mhd_parallel::peers::{Peers, alike, current, map_dealt_rows, noted, own_range, share_joined};
 use rayon::prelude::*;
-use std::num::NonZeroUsize;
+use std::{num::NonZeroUsize, ops::Range};
 
 /// Metres per kpc.
 pub const LENGTH: f64 = 3.085_677_581_491_367e19;
@@ -203,7 +203,8 @@ pub struct System {
     pub gas: Gas,
     /// Identity of each gas cell.
     pub names: Vec<u64>,
-    pub bodies: Vec<Body>,
+    /// Read them with [`System::bodies`].
+    pub(crate) bodies: Vec<Body>,
     pub time: f64,
     pub steps: u64,
     pub ledger: Ledger,
@@ -213,9 +214,54 @@ pub struct System {
     /// Stable gas step found last.
     pub(crate) pace: f64,
     pub(crate) next_name: u64,
-    /// Accelerations of the cells, then of the bodies.
+    /// Accelerations of the cells.
     pull: Vec<Vec3>,
     potential: f64,
+    pub(crate) deal: Deal,
+}
+
+/// Which bodies this process moves. All processes know every body, but they keep only
+/// some of them up to date between two calls of [`System::unite`].
+#[derive(Default)]
+pub(crate) struct Deal {
+    /// The bodies of this process.
+    own: Range<usize>,
+    /// Bodies up to this one belong to one process. Every process moves the later ones,
+    /// which are new stars, and all black holes.
+    end: usize,
+    /// All black holes.
+    pub(crate) holes: Vec<usize>,
+    /// Whether the places of all bodies are up to date here.
+    united: bool,
+    /// Accelerations of the bodies that this process moves. Others are old.
+    pull: Vec<Vec3>,
+    /// Work of gravity for the own cells and bodies.
+    work: [Vec<f64>; 2],
+}
+
+impl Deal {
+    /// A body left the list.
+    pub(crate) fn removed(&mut self, body: usize) {
+        let before = |place: usize| place - usize::from(body < place);
+        self.own = before(self.own.start)..before(self.own.end);
+        self.end = before(self.end);
+        self.holes.retain(|&hole| hole != body);
+        self.holes.iter_mut().for_each(|hole| *hole = before(*hole));
+        self.pull.remove(body);
+    }
+}
+
+fn lost() -> SystemError {
+    SystemError::Gravity("lost contact to a process".into())
+}
+
+/// The rows of all processes one after another.
+fn shared<const N: usize>(
+    peers: &dyn Peers,
+    rows: Vec<[f64; N]>,
+) -> Result<Vec<[f64; N]>, SystemError> {
+    let all = share_joined(peers, rows.into_flattened()).map_err(SystemError::Gravity)?;
+    Ok(all.as_chunks().0.to_vec())
 }
 
 /// Energies and other sums.
@@ -283,38 +329,186 @@ impl System {
             next_name,
             pull: Vec::new(),
             potential: 0.0,
+            deal: Deal::default(),
         };
+        system.deal.united = true;
+        system.deal_bodies();
         system.attract()?;
         system.pace = system.gas.prepare().courant;
         Ok(system)
     }
 
-    /// Finds the gravity of all matter.
+    /// All stars, dark matter and black holes.
+    ///
+    /// # Panics
+    ///
+    /// If several processes moved them since the last [`System::unite`].
+    pub fn bodies(&self) -> &[Body] {
+        assert!(self.deal.united, "the bodies are not united");
+        &self.bodies
+    }
+
+    /// As [`System::bodies`]. Gravity does not know of a change before the next step.
+    pub fn bodies_mut(&mut self) -> &mut [Body] {
+        assert!(self.deal.united, "the bodies are not united");
+        &mut self.bodies
+    }
+
+    /// Tells every process where all bodies are. All processes must call this together, before
+    /// they read [`System::bodies`], the totals or the bytes of the state.
+    pub fn unite(&mut self) -> Result<(), SystemError> {
+        if self.deal.united {
+            return Ok(());
+        }
+        if let Some(peers) = current().filter(|peers| peers.size() > 1) {
+            let own = self.bodies[self.deal.own.clone()].par_iter();
+            let own = own.map(|body| {
+                let ([a, b, c], [d, e, f]) = (body.position, body.velocity);
+                [a, b, c, d, e, f]
+            });
+            let all = shared(&*peers, own.collect())?;
+            if all.len() != self.deal.end {
+                return Err(lost());
+            }
+            let bodies = self.bodies.par_iter_mut().zip(&all);
+            bodies.for_each(|(body, &[a, b, c, d, e, f])| {
+                (body.position, body.velocity) = ([a, b, c], [d, e, f]);
+            });
+        }
+        self.deal.united = true;
+        Ok(())
+    }
+
+    /// Divides the united bodies among the processes.
+    fn deal_bodies(&mut self) {
+        let deal = &mut self.deal;
+        (deal.own, deal.end) = (own_range(self.bodies.len()), self.bodies.len());
+        deal.pull.resize(self.bodies.len(), [0.0; 3]);
+        let all = (0..self.bodies.len()).into_par_iter();
+        deal.holes = all.filter(|&i| self.bodies[i].kind == Kind::Hole).collect();
+    }
+
+    /// Divides the united bodies again. Their accelerations move with them.
+    fn redeal(&mut self) -> Result<(), SystemError> {
+        if let Some(peers) = current().filter(|peers| peers.size() > 1) {
+            let (own, end) = (self.deal.own.clone(), self.deal.end);
+            let all = shared(&*peers, self.deal.pull[own].to_vec())?;
+            if all.len() != end {
+                return Err(lost());
+            }
+            self.deal.pull[..end].copy_from_slice(&all);
+        }
+        self.deal_bodies();
+        Ok(())
+    }
+
+    /// The bodies that every process moves and that are not among the own ones.
+    fn common(&self) -> Vec<usize> {
+        let deal = &self.deal;
+        let holes = deal.holes.iter().copied();
+        let mut common: Vec<usize> = holes.filter(|i| !deal.own.contains(i)).collect();
+        common.extend(deal.end..self.bodies.len());
+        common
+    }
+
+    /// Changes all bodies that this process moves.
+    fn move_bodies(&mut self, change: impl Fn(&mut Body, Vec3) + Sync) {
+        let common = self.common();
+        let (own, pull) = (self.deal.own.clone(), &self.deal.pull);
+        let bodies = self.bodies[own.clone()].par_iter_mut();
+        bodies
+            .zip(&pull[own])
+            .for_each(|(body, pull)| change(body, *pull));
+        for i in common {
+            change(&mut self.bodies[i], pull[i]);
+        }
+        self.deal.united = current().is_none_or(|peers| peers.size() == 1);
+    }
+
+    /// Finds the gravity of all matter, for all cells and the bodies that this process moves.
     fn attract(&mut self) -> Result<(), SystemError> {
+        let peers = current().filter(|peers| peers.size() > 1);
+        let last = peers.as_ref().is_none_or(|p| p.rank() + 1 == p.size());
+        let cells = own_range(self.gas.len());
+        let (own, end, count) = (self.deal.own.clone(), self.deal.end, self.bodies.len());
+        // The last process adds the bodies after the divided ones.
+        let more = if last { end..count } else { count..count };
         let row = |x: Vec3, mass| [x[0], x[1], x[2], mass];
-        let cells = (0..self.gas.len()).into_par_iter();
-        let cells = cells.map(|i| row(self.gas.center(i), self.gas.cells[i].mass));
-        let bodies = self.bodies.par_iter().map(|b| row(b.position, b.mass));
-        let matter: Vec<_> = cells.chain(bodies).collect();
+        let bodies = |range: Range<usize>| {
+            let bodies = self.bodies[range].par_iter();
+            bodies.map(|b| row(b.position, b.mass))
+        };
+        let places: Vec<_> = (cells.clone().into_par_iter())
+            .map(|i| row(self.gas.center(i), self.gas.cells[i].mass))
+            .chain(bodies(own.clone()))
+            .chain(bodies(more.clone()))
+            .collect();
+        // Every process computed the cells and these bodies. Processors that round a library
+        // function differently would let the states drift apart.
+        let common = (0..self.gas.len()).into_par_iter();
+        let common = common.map(|i| row(self.gas.center(i), self.gas.cells[i].mass));
+        let common: Vec<_> = common.chain(bodies(end..count)).collect();
+        if !alike(common.as_flattened()) {
+            return Err(SystemError::Gravity(
+                "processes with different matter".into(),
+            ));
+        }
+        // The work of the last call, as far as it is known. It sets only who does what.
+        let work = &mut self.deal.work;
+        let lengths = [cells.len(), own.len() + more.len()];
+        for (work, length) in work.iter_mut().zip(lengths) {
+            let mean = work.iter().sum::<f64>() / work.len().max(1) as f64;
+            work.resize(length, mean.round().max(1.0));
+        }
+        let matter = Matter {
+            places: &places,
+            first: cells.len(),
+            work: &work.concat(),
+        };
         let s = &self.settings;
-        let found = isolated_pull(&matter, s.gravity, s.softening, s.opening)
+        let found = isolated_own_pull(matter, s.gravity, s.softening, s.opening)
             .map_err(|error| SystemError::Gravity(error.to_string()))?;
-        self.pull = found.acceleration;
+        let mut of_cells = found.acceleration;
+        let of_bodies = of_cells.split_off(cells.len());
+        let deal = &mut self.deal;
+        deal.work[1] = found.work[cells.len()..].to_vec();
+        deal.work[0] = found.work[..cells.len()].to_vec();
+        deal.pull.resize(count, [0.0; 3]);
+        let (of_own, of_more) = of_bodies.split_at(own.len());
+        deal.pull[own.clone()].copy_from_slice(of_own);
+        deal.pull[more].copy_from_slice(of_more);
+        if let Some(peers) = peers {
+            of_cells = shared(&*peers, of_cells)?;
+            // The holes follow each other from one process to the next one.
+            let holes = deal.holes.clone();
+            let mine = holes.iter().copied().filter(|i| own.contains(i));
+            let mine = mine.map(|i| deal.pull[i]).chain(of_more.iter().copied());
+            let all = shared(&*peers, mine.collect())?;
+            if of_cells.len() != self.gas.len() || all.len() != holes.len() + count - end {
+                return Err(lost());
+            }
+            for (i, pull) in holes.into_iter().chain(end..count).zip(all) {
+                deal.pull[i] = pull;
+            }
+        }
+        self.pull = of_cells;
         self.potential = found.energy;
         Ok(())
     }
 
     /// Longest step that gravity and the settings allow.
-    fn fall_step(&self) -> f64 {
-        let strongest = self
-            .pull
-            .par_iter()
-            .map(|a| dot(*a, *a))
-            .reduce(|| 0.0, f64::max)
-            .sqrt();
+    fn fall_step(&self) -> Result<f64, SystemError> {
+        let deal = &self.deal;
+        let bodies = deal.pull[deal.own.clone()].par_iter();
+        let pulls = self.pull.par_iter().chain(bodies);
+        let pulls = pulls.chain(&deal.pull[deal.end..]);
+        let mut strongest = [pulls.map(|a| dot(*a, *a)).reduce(|| 0.0, f64::max)];
+        if let Some(peers) = current().filter(|peers| peers.size() > 1) {
+            peers.most(&mut strongest).map_err(SystemError::Gravity)?;
+        }
         let s = &self.settings;
-        let fall = (2.0 * s.fall * s.softening / strongest).sqrt();
-        fall.min(s.longest_step)
+        let fall = (2.0 * s.fall * s.softening / strongest[0].sqrt()).sqrt();
+        Ok(fall.min(s.longest_step))
     }
 
     fn kick_gas(&mut self, dt: f64) {
@@ -326,10 +520,7 @@ impl System {
     }
 
     fn kick_bodies(&mut self, dt: f64) {
-        self.bodies
-            .par_iter_mut()
-            .zip(&self.pull[self.gas.len()..])
-            .for_each(|(body, pull)| body.velocity = shift(body.velocity, dt, *pull));
+        self.move_bodies(|body, pull| body.velocity = shift(body.velocity, dt, pull));
     }
 
     /// Advances by one step that ends at `end` at the latest. Returns its length.
@@ -342,7 +533,7 @@ impl System {
         }
         let left = end - self.time;
         let most = f64::from(self.settings.gas_steps) * self.settings.courant * self.pace;
-        let mut dt = self.fall_step().min(most);
+        let mut dt = self.fall_step()?.min(most);
         let last = dt >= left * (1.0 - 1e-12);
         if last {
             dt = left;
@@ -351,9 +542,7 @@ impl System {
         self.kick_bodies(0.5 * dt);
         noted("gas", || self.flow(dt))?;
         self.time = if last { end } else { self.time + dt };
-        self.bodies
-            .par_iter_mut()
-            .for_each(|body| body.position = shift(body.position, dt, body.velocity));
+        self.move_bodies(|body, _| body.position = shift(body.position, dt, body.velocity));
         noted("stars", || self.form_stars(dt));
         noted("holes", || self.feed(dt));
         // About every fourth step of the gas.
@@ -368,14 +557,17 @@ impl System {
         Ok(dt)
     }
 
-    /// Puts the cells in order along a Peano–Hilbert curve, so that neighbours in
-    /// space belong to few processes. Later sums run in another order, which
+    /// Unites the bodies and divides them again. Puts the cells in order along a
+    /// Peano–Hilbert curve, so that neighbours in space belong to few processes. Later sums run in another order, which
     /// changes their last digits, so call this at fixed steps only.
     pub fn sort(&mut self) -> Result<(), SystemError> {
         let order = self.gas.sort()?;
         self.names = sorted(&order, &self.names);
-        let cells = sorted(&order, &self.pull);
-        self.pull[..cells.len()].copy_from_slice(&cells);
+        self.pull = sorted(&order, &self.pull);
+        self.unite()?;
+        if self.deal.end < self.bodies.len() {
+            self.redeal()?;
+        }
         Ok(())
     }
 
@@ -733,7 +925,7 @@ impl System {
         scale(away, along)
     }
 
-    /// Sums over all matter.
+    /// Sums over all matter. The bodies must be united.
     pub fn totals(&self) -> Totals {
         let mut t = Totals {
             potential: self.potential,
@@ -748,7 +940,7 @@ impl System {
             t.momentum = add(t.momentum, q.momentum);
             t.momenta += norm(q.momentum);
         }
-        for body in &self.bodies {
+        for body in self.bodies() {
             t.kinetic += 0.5 * body.mass * dot(body.velocity, body.velocity);
             t.bodies += body.mass;
             t.metals += body.metals;

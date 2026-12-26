@@ -6,7 +6,7 @@
 //! branch of the receiver and takes the nearest and largest node that this
 //! branch can hold. A walk that needed more would stop with a panic.
 use super::{
-    build::{HEAD, MOMENTS, Own, Run, Upper, node_row, row_node, sent},
+    build::{HEAD, Loan, MOMENTS, Own, Run, Upper, node_row, row_node, sent},
     *,
 };
 use mhd_parallel::peers::Words;
@@ -118,7 +118,7 @@ pub(super) fn borrowed(
     rules: Rules,
     length: f64,
     peers: &dyn Peers,
-) -> Result<Vec<(usize, Run, Vec<[f64; 4]>)>, Error> {
+) -> Result<Vec<Loan>, Error> {
     let lender = Lender { own, rules, length };
     let out = noted("gravity lend", || {
         (0..peers.size())

@@ -7,7 +7,7 @@
 use crate::{
     gas::{Conserved, ENTROPY, Gas, OWED, entropy},
     search::Search,
-    system::{Body, ENERGY, Kind, MASS, System, TIME, part_of},
+    system::{Body, ENERGY, MASS, System, TIME, part_of},
     vector::{Vec3, norm, scale, shift, sub},
 };
 use galaxy_ism::constants::{LIGHT, PROTON, THOMSON};
@@ -155,9 +155,7 @@ impl System {
     /// after the other, so the result does not depend on the number of threads.
     pub fn feed(&mut self, dt: f64) {
         self.meals.clear();
-        let holes: Vec<usize> = (0..self.bodies.len())
-            .filter(|&i| self.bodies[i].kind == Kind::Hole)
-            .collect();
+        let holes = self.deal.holes.clone();
         if holes.is_empty() {
             return;
         }
@@ -301,6 +299,7 @@ impl System {
         gone.sort_unstable();
         for hole in gone.into_iter().rev() {
             self.bodies.remove(hole);
+            self.deal.removed(hole);
         }
     }
 }

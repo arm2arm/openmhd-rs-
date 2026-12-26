@@ -118,8 +118,8 @@ impl System {
             out.put(&q.momentum);
             out.put(&q.tracers);
         }
-        out.count(self.bodies.len() as u64);
-        for body in &self.bodies {
+        out.count(self.bodies().len() as u64);
+        for body in self.bodies() {
             out.count(body.id);
             out.count(body.kind as u64);
             out.put(&[body.mass, body.metals, body.born]);
