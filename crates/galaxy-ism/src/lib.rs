@@ -1,10 +1,11 @@
-//! Cooling, star formation and supernova feedback inside one gas cell.
+//! Cooling, star formation and supernova feedback in gas cells.
 //!
 //! The model is the two-phase interstellar medium of Springel & Hernquist
 //! (2003, MNRAS 339, 289) with the primordial cooling network of Katz,
 //! Weinberg & Hernquist (1996, ApJS 105, 19). Equations, sources and the
 //! engineering choices are recorded in `docs/galaxy/COOLING_RATES_SPEC.md` and
-//! `docs/galaxy/ISM_STAR_FORMATION_SPEC.md`.
+//! `docs/galaxy/ISM_STAR_FORMATION_SPEC.md`. The optional paired kinetic
+//! feedback in [`wind`] is a project experiment (`docs/galaxy/KINETIC_WINDS.md`).
 //!
 //! All public quantities are in SI units and physical (not comoving)
 //! coordinates. The crate owns no mesh, no force and no threads.
@@ -19,6 +20,7 @@ pub mod rates;
 pub mod root;
 pub mod source;
 pub mod stars;
+pub mod wind;
 
 /// Reasons for which the local physics refuses an input or a step.
 ///
