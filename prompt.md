@@ -4091,3 +4091,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **10:02 UTC · Codex in Orca (user)**
 
 > in which shape is paper?
+
+**10:32 UTC · Codex in Orca (user)**
+
+> ok finish M5 then implement magnetic shearing boundaries for O.Gressels simulations
