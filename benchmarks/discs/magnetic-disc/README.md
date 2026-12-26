@@ -6,7 +6,10 @@
 the analytic 0.75 Ω.** The channel varies only with height. It tests linear
 growth in the 3D solver. To test breakdown and sustained transport we add
 perturbations in all three directions in a wider box. The short runs below
-stop at Ωt = 10, before the averaging window.
+stop at Ωt = 10, before the averaging window. The [completed test to
+Ωt = 60](SATURATION.md) **fails**. Fluctuation energy and stress divided
+by pressure differ by factors of 2.065 and 2.534 between the two grids.
+The energy budget also fails on both fine runs.
 
 ## Physical model and numerical choices
 
@@ -151,13 +154,13 @@ and gas plus magnetic energy after the recorded sources and exchanges.
 | [1](rows/v1) | `a3f9cf51`, driver `41a4584c` | All four magnetic pilots stopped during primitive recovery at Ωt = 7.69–9.94. |
 | [2](rows/v2) | `21f6e72d` | The pressure-only diffusive flux left all four magnetic pilots with negative density at Ωt = 7.56–7.60. |
 | [3](rows/v3) | `c2658bf0` | The smooth volume test failed the joint positive-work and cooling assertion. No MRI runs followed. |
-| [4](rows/v4) | `8f65acc3` | The fallback is inactive in smooth regions. All prerequisites and five short runs completed. |
+| [4](rows/v4) | `8f65acc3` | The fallback is inactive in smooth regions. All prerequisites, five short runs and their five continuations completed. The saturation checks fail. |
 
 ## Reproduce
 
 From this directory use Python 3 and the standard library. The audit
 checks hashes, process status, identical MPI checkpoints, the earlier
-failures, linear limits and pilot outcomes. The manifests include build
+failures, linear limits, pilot outcomes and the failed nonlinear verdict. The manifests include build
 revisions, executable fingerprints, CPU counts and times. The recorded
 text omits private service identifiers and the binary checkpoints.
 
