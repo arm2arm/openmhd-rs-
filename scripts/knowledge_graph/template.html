@@ -72,9 +72,14 @@ header.top { display: flex; flex-direction: column; gap: 10px; }
 .btn { font: 500 14px var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
   border-radius: 7px; padding: 6px 14px; cursor: pointer; min-width: 74px; }
 .btn:hover { background: var(--hover); }
-.slider { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; min-width: 200px; }
-.slider input { flex: 1; accent-color: var(--ink); }
-#time-out { color: var(--ink-2); white-space: nowrap; font-size: 13px; }
+.slider { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1 1 640px; min-width: 0; }
+.slider input { flex: 1 1 8rem; min-width: 0; accent-color: var(--ink); }
+#time-out { color: var(--ink-2); white-space: normal; font-size: 13px; }
+@media (max-width: 720px) {
+  .slider { flex-basis: 100%; }
+  .slider input { flex-basis: 100%; }
+  .panel { padding: 16px; }
+}
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font: 13px var(--font); color: var(--ink);
   background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px 3px 8px; cursor: pointer; }
@@ -164,7 +169,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     <h1>What OpenMHD-RS is built on</h1>
     <p class="lede">Explore the sources behind the Rust code from 3 November to __SNAP_DATE__. Drag the time slider or press Play to watch the literature arrive with the code.</p>
     <div class="facts" id="facts"></div>
-    <nav aria-label="Record sections"><a href="#results">Roadmap and results</a> · <a href="#map-h">Implementation map</a> · <a href="#table-h">Bibliography</a> · <a href="#media-h">Figures and movie</a></nav>
+    <nav aria-label="Record sections"><a href="#results">Roadmap and results</a> · <a href="#map-h">Implementation map</a> · <a href="#tok-h">Token usage</a> · <a href="#cpu-h">Core-hours</a> · <a href="#table-h">Bibliography</a> · <a href="#media-h">Figures and movie</a></nav>
   </header>
 
   <section class="panel" id="explorer" aria-labelledby="explorer-h">
@@ -197,19 +202,20 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   <section class="panel" id="results" aria-labelledby="results-h">
     <div class="panel-head">
       <h2 id="results-h">Roadmap · __SNAP_DATE__</h2>
-      <p class="sub">The solver and release milestones M0–M5 have <b>__CORE__</b> checks complete. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/docs/ROADMAP.md">full roadmap</a> has <b>__ALL__</b>. Each check counts once. Their scientific scope and remaining effort vary.</p>
+      <p class="sub">The solver and release milestones M0–M5 have <b>__CORE__</b> items checked. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/docs/ROADMAP.md">full roadmap</a> has <b>__ALL__</b>. Each item counts once. Some closed decisions retain failed numerical limits.</p>
     </div>
     <div class="milestones">__MILESTONES__</div>
     <div class="method">
-      <p><b>Moving 3D MHD.</b> Strong Alfvén waves on cells that follow the gas meet every accuracy limit but fail one of the divergence limits: at 32³ the largest value in a single cell is 1.61e-2 instead of 1e-2. Three roadmap checks remain, among them the accuracy of a wave over a full period at 64³, which is running. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/m2/flow-mesh/README.md">Strong waves</a></p>
-      <p><b>Parallel execution.</b> Final states match bit for bit on 1 to 8 nodes. One step of 256³ dark matter particles is 5.4 times faster on 8 nodes than on one. Moving MHD gains little beyond 4 nodes, because every process still stores the whole mesh. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/m3/node-scaling/README.md">Scaling</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/m3/own-fits/README.md">Memory</a></p>
-      <p><b>Refinement, gravity and magnetic fields.</b> Cells split and merge in a growing gravitational wave, and now take their own time steps. A magnetic wave in orbital shear grows at a rate of 0.7494, where theory gives 0.7500. A collapsing magnetised gas slab stays within 1.77% of the exact solution at 32³ (limit 3%). <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/m4/wave-clocks/README.md">Time steps</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/m4/orbital-wave/README.md">Orbital wave</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/m4/magnetic-collapse/README.md">Magnetic collapse</a></p>
-      <p><b>Star formation in galaxies.</b> One 3D galaxy with gas, stars, dark matter, cooling and supernova feedback passes its registered checks over 1 Gyr at two resolutions. A merger of two such galaxies is still running, so its results are a preview. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/galaxy/merger-3d/README.md">3D galaxies</a></p>
-      <p><b>Cosmology.</b> A box of 128³ dark matter particles reached the present day within all its limits. Boxes with gas and dark matter did so with 32³ and 64³ cells; 128³ is running. They have no star formation yet. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/cosmology/treepm/box128/README.md">Dark matter</a> · <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/cosmology/gas-box/README.md">Gas and dark matter</a></p>
-      <p><b><a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#encounter">Earlier merger of two flat gas disks</a>.</b> Two 10,000-cell disks in live halos met the sampled coalescence criterion at 7.70 Gyr. By 10 Gyr the strongest off-center gas concentration held 1.15% of the gas in a 2 kpc aperture. The isolated disk also contracted substantially. This experiment uses planar isothermal gas and no stars.</p>
-      <p><b>Protoplanetary discs.</b> Tests of a shearing sheet and of discs with gas and dust are planned. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/docs/galaxy/M6_DISC_METHODS.md">M6 source review</a></p>
+      <p><b>Moving 3D MHD.</b> All twelve full-period waves pass on prescribed motion. Eight families fail a stricter raw divergence trend. An evolving gauge and a nonlinear wave miss separate limits. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/m2/deforming-ladder/c4/README.md">Wave matrix</a></p>
+      <p><b>Parallel execution.</b> From one to 96 MPI ranks, the nonmagnetic gas box, galaxy and dusty disc speed up by factors of 64, 27 and 34. Moving MHD still keeps all cell states and measures on each rank. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/docs/DEVELOPMENT_STATUS.md">Scaling limits</a></p>
+      <p><b>Refinement and gravity.</b> The adaptive magnetic slab reaches 3.3 times the mean density. Stronger collapse loses positivity. A global magnetic solve still limits the benefit of local time steps. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/m4/magnetic-collapse/README.md">Collapse</a></p>
+      <p><b>Scientific release.</b> The tag m5-science-v1 preserves eleven benchmark families and the failed checks. One additional grid replay on macOS takes 73 iterations against 72 in the Linux trace. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/docs/M5_RELEASE.md">Release record</a></p>
+      <p><b>Gas and dust.</b> The wider box increases the dust height by 32.6% and the gas height by 17.2%. Both exceed the 15% limit. The wide run also misses its energy target. The separate gas-only resolution pair misses the sound-speed limit. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/discs/dust-layers/README.md">Layer measurements</a></p>
+      <p><b>Magnetic discs.</b> The coupled 3D channel grows at 0.7480 Ω against 0.7500 Ω. Refining the grid increases the stress ratio by a factor of 2.534. Both finer energy budgets also fail. The vertical boundaries are periodic. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/discs/magnetic-disc/SATURATION.md">Transport test</a></p>
+      <p><b>Galaxies.</b> The merger forms stars at both resolutions, but the peak rate has not converged. The runs with central black holes form stronger, slower bars in all four pairs. These galaxies have no magnetic field. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/galaxy/bar/README.md">Stellar bars</a></p>
+      <p><b>Cosmology.</b> The 32³, 64³ and 128³ gas and dark matter boxes meet all five endpoint limits at redshift zero. Temperatures still vary with resolution. Magnetic fields and star formation remain open in these volumes. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/cosmology/gas-box/README.md">Gas and dark matter</a></p>
     </div>
-    <a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#december-16">Read the progress report and see the simulations →</a>
+    <a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#december-26">Read the progress report and see the simulations →</a>
   </section>
 
   <section class="panel" aria-labelledby="growth-h">
@@ -302,7 +308,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
   const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Berlin" });
   const fmtDate = t => dateFmt.format(new Date(t));
-  const KIND_TEXT = { paper: "Cited paper", notes: "Cited notes or documentation", standard: "Cited standard or reference data", software: "Cited software", named: "Named in code, not cited" };
+  const KIND_TEXT = { paper: "Cited paper", book: "Cited book", notes: "Cited notes or documentation", standard: "Cited standard or reference data", software: "Cited software", named: "Named in code, not cited" };
   const CODE_AREA = { "2.5D MHD solver": "fv", "2D Voronoi mesh": "movmesh", "3D mesh & MHD": "geom", "Gravity & galaxies": "grav", "MPI, parallel & I/O": "std" };
   const TYPE_LABEL = { rust: "Rust source", source: "Primary-source records", doc: "Docs", python: "Scripts", config: "Configs" };
   const firstT = Object.fromEntries(D.works.map(w => [w.id, w.first ? Date.parse(w.first) : Infinity]));
@@ -316,11 +322,11 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   const nNamed = D.works.length - nCited;
   const nAccepted = D.events.filter(e => e[1] === "accept").length;
   const facts = document.getElementById("facts");
-  [[nCited, "cited works"], [nNamed, "named classic methods"], [fmt(locNow), "lines of Rust"], [fmt(D.nCommits), "commits"], [D.components.length, "components"], [nAccepted, "scoped acceptances"]]
+  [[nCited, "cited works"], [nNamed, "named classic methods"], [fmt(locNow), "lines of Rust"], [fmt(D.nCommits), "commits"], [D.components.length, "components"], [nAccepted, "scoped acceptances on the timeline"]]
     .forEach(([v, l]) => { const s = document.createElement("span"); const b = document.createElement("b"); b.textContent = v; s.append(b, " " + l); facts.append(s); });
   const snap = document.createElement("span");
   snap.className = "mono";
-  snap.textContent = "Development snapshot " + D.snapshot.slice(0, 7) + " · " + fmtDate(Date.parse(D.snapshotTime));
+  snap.textContent = "Development snapshot " + D.snapshot.slice(0, 8) + " · " + fmtDate(Date.parse(D.snapshotTime)) + " (Berlin)";
   facts.append(snap);
 
   // ------------------------------------------------------------------ geometry helpers
@@ -334,7 +340,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   const norm = S => Math.log1p(Math.max(S, 0)) / Math.log1p(smax);
 
   // ------------------------------------------------------------------ graph
-  const svg = d3.select("#graph").attr("viewBox", [-458, -438, 916, 884].join(" "));
+  const svg = d3.select("#graph").attr("viewBox", [-480, -470, 960, 940].join(" "));
   const gW = svg.append("g"), gE = svg.append("g"), gN = svg.append("g"), gL = svg.append("g"), gC = svg.append("g");
   const arc = d3.arc();
   D.areas.filter(a => a.id !== "primary").forEach(a => {
@@ -359,13 +365,13 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   nodeSel.append("circle").attr("class", "hit").attr("r", 13).attr("fill", "transparent");
   // Keep the inner labels away from dense adjacent spokes, with a guide
   // connecting each displaced caption to its own marker.
-  const guides = gE.selectAll("line.guide").data(nodesData.filter(d => d.r * RU < 192)).join("line")
+  const guides = gE.selectAll("line.guide").data(nodesData.filter(d => d.r * RU < 253)).join("line")
     .attr("class", "guide").attr("x1", px).attr("y1", py)
-    .attr("x2", d => 206 * Math.cos(d.a)).attr("y2", d => -206 * Math.sin(d.a))
+    .attr("x2", d => 253 * Math.cos(d.a)).attr("y2", d => -253 * Math.sin(d.a))
     .attr("stroke", d => col(d.area)).attr("stroke-opacity", .56);
   const labelSel = gL.selectAll("text").data(nodesData, d => d.id).join("text")
     .attr("class", d => "halo" + (d.kind === "named" ? " t2" : ""))
-    .attr("font-size", d => d.kind === "named" ? 11.5 : 12.5).attr("font-style", d => d.kind === "named" ? "italic" : null)
+    .attr("font-size", d => d.kind === "named" ? 10.5 : 11.2).attr("font-style", d => d.kind === "named" ? "italic" : null)
     .attr("dominant-baseline", "central").attr("pointer-events", "none")
     .text(d => d.label);
 
@@ -501,7 +507,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     gP.select("circle.ring-focus").attr("stroke", state.selected === "P26" ? "var(--ink)" : "none").attr("stroke-width", 1.6);
     guides.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d));
     labelSel.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d))
-      .attr("dx", d => { const off = Math.max(212 - d.r * RU, nodeR(d.str[i], d.kind) / 2 + ((d.kind !== "named" && (d.bt.rust || 0) > 0) ? 8 : 5)); return Math.cos(d.a) >= -1e-9 ? off : -off; })
+      .attr("dx", d => { const off = Math.max(258 - d.r * RU, nodeR(d.str[i], d.kind) / 2 + ((d.kind !== "named" && (d.bt.rust || 0) > 0) ? 8 : 5)); return Math.cos(d.a) >= -1e-9 ? off : -off; })
       .attr("font-weight", d => d.id === state.selected ? 600 : null);
     const loc = D.loc[i].reduce((a, b) => a + b, 0);
     codeLoc.text(fmt(loc) + " lines");
@@ -721,7 +727,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
         placeTip(box, bx, by);
       })
       .on("pointerleave", () => { cross.attr("display", "none"); hideTip(); });
-    document.getElementById("cpu-sub").textContent = `About ${fmt(Math.round(run / 1000) * 1000)} core-hours from ${dayName(days[0].day)} to ${dayName(days[days.length - 1].day)}: reserved cores times running time, without the time spent by language models. The last day is incomplete. Work on a laptop was not recorded.`;
+    document.getElementById("cpu-sub").textContent = `About ${fmt(Math.round(run / 100) * 100)} core-hours from ${dayName(days[0].day)} to ${dayName(days[days.length - 1].day)}. We multiply reserved cores by elapsed time and exclude language-model inference and laptop jobs. Coverage ends on the morning of the last day.`;
     const lg = document.getElementById("cpu-legend");
     C.names.forEach((n, i) => { const s = el("span"), k = el("span"); k.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${col(n[1])}`; s.append(k, document.createTextNode(`${n[0]} ${fmt(Math.round(d3.sum(days, d => d.v[i])))}`)); lg.append(s); });
   })();
@@ -774,7 +780,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
       })
       .on("pointerleave", () => { cross.attr("display", "none"); hideTip(); });
     const cached = d3.sum(days, d => d3.sum(d.parts, p => p[0])) / d3.sum(days, d => d3.sum(d.parts, p => p[0] + p[1]));
-    document.getElementById("tok-sub").textContent = `About ${(run / 1e9).toFixed(1)} billion tokens from ${dayName(days[0].day)} to ${dayName(days[days.length - 1].day)}. The agents send their context again with every step, so ${(100 * cached).toFixed(1)}% of the input came from a cache. ${short(C.undated[1])} tokens from deleted Claude logs have no known day: they enter the total on ${dayName(C.undated[0])}. Days are in UTC and the last one is incomplete.`;
+    document.getElementById("tok-sub").textContent = `${fmt(run)} tokens from ${dayName(days[0].day)} to ${dayName(days[days.length - 1].day)}. The agents send their context again with every step, so ${(100 * cached).toFixed(1)}% of the input came from a cache. ${short(C.undated[1])} tokens from deleted Claude logs have no known day. They enter the total on ${dayName(C.undated[0])}. The last day ends at ${C.cutoff.slice(11, 16)} UTC.`;
     const lg = document.getElementById("tok-legend");
     C.names.forEach((n, i) => { const s = el("span"), k = el("span"); k.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${col(n[1])}`; const v = d3.sum(days, d => d.v[i]) + (n[0] === "Claude" ? C.undated[1] : 0); s.append(k, document.createTextNode(`${n[0]} ${short(v)}`)); lg.append(s); });
   })();

@@ -149,8 +149,8 @@ in the mean from $t=50/\Omega$ to $100/\Omega$.
 
 \begin{figure}[tp]
   \centering
-  \includegraphics[width=\textwidth]{figures/v14_disc_curves.pdf}
-  \caption{Runs A, C and D, with A and C in their continued form. Left: stress over pressure, averaged over three orbits. The dotted lines are the balance of
+  \includegraphics[width=\textwidth]{figures/v21_disc_curves.pdf}
+  \caption{Runs A to D, including the continuations of A and C. The left panel averages the stress over three orbits. The dotted lines are the balance of
   equation~(\ref{eq:balance}). Runs A and C miss it in the registered window from 8 to 16 orbits. They meet it in the longer windows of ten cooling times, which the bars mark.}
   \label{fig:disccurves}
 \end{figure}
@@ -170,6 +170,7 @@ come and go.
     \midrule
     A & 10 & 50--100 & 0.082 & 0.100 & \textbf{18\%} & 3.3\% & 70\% \\
     A, longer & 10 & 100--200 & 0.103 & 0.100 & 2.7\% & 3.3\% & 63\% \\
+    B, finer & 10 & 50--100 & 0.094 & 0.100 & 5.65\% & 3.02\% & 44\% \\
     C & 20 & 50--100 & 0.034 & 0.050 & \textbf{31\%} & 3.6\% & 74\% \\
     C, longer & 20 & 100--300 & 0.051 & 0.050 & 2.2\% & 3.0\% & 70\% \\
     D, with dust & 10 & 50--100 & 0.093 & 0.100 & 7\% & 3.1\% & 62\% \\
@@ -185,7 +186,19 @@ Both runs pass in it, with the stress 2.7\% and 2.2\% off the balance. Both fail
 In run A the part of the stress from the flow starts to swing after $t=100/\Omega$, by up to half of the pressure within an orbit, and calms down
 after $175/\Omega$. The swings grow slowly and do not start at the restart of the run. We do not know their cause. The two halves of the window
 give a stress of 0.105 and 0.101 of the pressure, so the result does not depend on them. Run C has no such swings.
-\textbf{Run B, with the finer mesh, is still running}, so the effect of the resolution on these numbers is open.
+
+\textbf{Run B passes the balance check but the resolution test fails.}
+The finer mesh has eight cells per initial scale height in place of five.
+Run B reached $\Omega t=100$ after 71,034 steps with 529,434 cells. The physical
+columns agree across the change of executable through $\Omega t=41.1$.
+For $50\leq\Omega t\leq100$ we compare the coarse and fine values using
+$|A/B-1|$. The stress ratios are 0.0823 and 0.0943, a difference of
+$12.7\%$ within the $15\%$ limit. The mean sound speeds in initial units
+are 0.888 and 1.206. The difference of $26.4\%$ exceeds the $10\%$ limit.
+The mean gas height rises from 0.513 to 0.770 in units of $H_0$.
+The peak density rises from 12.1 to 17,949 in code units. A single cell
+cannot establish resolved fragmentation.
+
 The first run of D had no balance limit.
 
 In the first window of D (Fig.~\ref{fig:discmaps}) the dust layer has a height of 0.25, against 0.57 for the gas. While the disc is calm, the dust sinks to 0.05 of the
@@ -318,3 +331,40 @@ time-averaged height measurements.
 At $840^2$ pixels in each close-up we compared every change of cell
 between adjacent pixel centres with the polygon edges. All 114\,465
 changes in the two images had a corresponding edge.
+
+\subsection{An independent test of the vertical profile}
+\label{sec:verticaltest}
+
+We integrated the one-dimensional equilibrium equations in
+\S\S4.1--4.2 of \citet{restrepo2025a} and compared the profiles and
+error maps with their Fig.~4. The height here is in units of their
+effective gas scale $H_g$, distinct from our initial $H_0$.
+At equal effective speeds and both $Q^{3D}=0.05$, the gas falls to
+half its central density at about $0.2435H_g$ in the published plot.
+Our reading of the printed equations gives $0.15465H_g$.
+
+\begin{table}[tp]
+  \centering\small
+  \caption{Absolute discrepancies from 13 half-density heights and 69
+  colour samples in Fig.~4 of \citet{restrepo2025a}. The map columns
+  compare the logarithms of the errors.}
+  \label{tab:verticaltest}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{Height difference} & \multicolumn{2}{c}{Map difference (dex)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Calculation & Median & Maximum & Median & Maximum \\
+    \midrule
+    Printed equations & 25.74\% & 36.49\% & 1.164 & 2.824 \\
+    Exploratory normalisation & 0.38\% & 0.73\% & 0.069 & 0.628 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+After seeing the discrepancy we multiplied both plotted $Q$ values by
+$\sqrt{2\pi}$ and increased the self-gravity term in the approximate
+profile exponent by $4/\pi$. This gives $0.24171H_g$ in the example.
+The close agreement in height leaves differences up to 0.628 dex in
+the maps (Table~\ref{tab:verticaltest}). The finite symbol sizes and
+colour bins limit this comparison. It neither identifies the authors'
+normalisation nor validates the three-dimensional disc.

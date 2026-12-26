@@ -50,131 +50,158 @@ the next task.
 
 \subsection{What the frozen record measures}
 
-At the frozen snapshot of 16 December 2026 (commit \texttt{06e73001}), the knowledge-graph
-pipeline reconstructed 2\,657 reachable commits (including 292 merges) and reproduced 2\,921
-selected text files byte for byte. Table~\ref{tab:growth} lists the growth of the tracked
-inventory. The graph catalogues 79 works and named methods (69 cited works and ten contextual
-named methods), 42 tracked components, and links them to source files; the 50 works with
-arXiv records had their metadata checked against arXiv (Figure~\ref{fig:kg}). Figure~\ref{fig:timeline} shows the development over time. The milestone table at the same
-snapshot records M0 7/7, M1 9/9, M2 34/39, M3 15/16, M4 11/15 and M5 4/6 checks---80 of 92 for
-the core and release checks (87.0\%), and 96 of 141 (68.1\%) including cosmology and the
-planned disc experiments. Each checklist item counts once; the effort behind items varies
-greatly.
+At commit \texttt{8ed8270a} on 26 December 2026, the knowledge graph
+included 3\,714 reachable commits, of which 571 were merges. Replaying
+the changes reproduced all 3\,693 selected text files byte for byte with
+no extra paths. The endpoint contained 204\,568 lines of Rust in the
+crates and applications (Table~\ref{tab:growth}). The graph links
+105 cited works and ten named methods to 54 components. We checked
+the metadata of the 60 arXiv entries against their source records.
+Figures~\ref{fig:kg} and~\ref{fig:timeline} show the resulting map and
+its growth. The catalogue also grew when we identified earlier citations.
+
+The roadmap moved from 101 to 118 of 142 items between the 25 and
+26 December snapshots. All 92 core and release decisions are recorded.
+The source release \texttt{m5-science-v1} preserves eleven benchmark families,
+including failed tests. Outside its portable report, one grid replay on
+macOS required 73 iterations against 72 in the pinned Linux trace.
+Eleven disc and thirteen cosmology items remain open
+(Table~\ref{tab:roadmap-snapshot}). The counts weight each decision equally.
 
 \begin{table}[tp]
   \centering
-  \caption{Development-record inventory at three snapshots of the knowledge graph.
-  These are activity and inventory measures, \emph{not} measures of AI contribution or
-  scientific correctness.}
+  \small
+  \caption{Inventory at five public snapshots in 2026. Rust lines count the
+  crates and applications. The 26 December 3D total includes the shared
+  magnetic shearing modules. Earlier columns retain their recorded groupings.}
   \label{tab:growth}
-  \begin{tabular}{lrrr}
+  \begin{tabular}{@{}lrrrrr@{}}
     \toprule
-    Metric & 30 Nov 2026 & 12 Dec 2026 & 16 Dec 2026 \\
+    Metric & 30 Nov & 12 Dec & 16 Dec & 25 Dec & 26 Dec \\
     \midrule
-    Reachable commits            & 731   & 1\,587 & 2\,657 \\
-    Rust lines (crates + apps)   & 58\,389 & 92\,566 & 138\,694 \\
-    3D mesh and MHD lines        & 25\,631 & 51\,624 & 81\,934 \\
-    Works and named methods      & 56    & 74    & 79 \\
-    Tracked components           & 27    & 37    & 42 \\
+% begin growth
+    Reachable commits & 731 & 1\,587 & 2\,657 & 3\,398 & 3\,714 \\
+    Rust lines & 58\,389 & 92\,566 & 138\,694 & 188\,431 & 204\,568 \\
+    3D mesh and MHD lines & 25\,631 & 51\,624 & 81\,934 & 102\,214 & 106\,329 \\
+    Works and named methods & 56 & 74 & 79 & 91 & 115 \\
+    Tracked components & 27 & 37 & 42 & 47 & 54 \\
+% end growth
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{figure}[tp]
   \centering
-  \includegraphics[width=0.93\linewidth]{figures/knowledge_graph.png}
-  \caption{The OpenMHD-RS literature-and-source knowledge graph at the 16 December 2026
-  snapshot: the method being implemented, further cited works and ten named methods in seven areas, 79 in all, with links to
-  the source files that reference them. A link indicates a citation in the repository, not
-  proof that a particular agent read or used the work in a given change.}
+  \includegraphics[width=\linewidth]{figures/knowledge_graph.png}
+  \caption{The knowledge graph on 26 December 2026. The central spoke
+  identifies the method paper. The other seven areas contain 104 further
+  cited works and ten named methods. Each link indicates a citation or a
+  named method in a repository file.}
   \label{fig:kg}
 \end{figure}
 
 \begin{figure}[tp]
   \centering
   \includegraphics[height=0.88\textheight,keepaspectratio]{figures/development_timeline.png}
-  \caption{Development timeline at the same snapshot: repository milestones, lines of Rust by
-  subsystem, commits per day, an implementation map of 42 algorithm and physics components
-  (each tick is a commit touching the component; bands run from first to last commit; stars
-  mark accepted milestones), and first appearance of each cited work. A tick records a file
-  change, not a passing scientific test.}
+  \caption{Development history through 26 December. The panels show repository milestones, lines of Rust by
+  subsystem, commits per day, an implementation map of 54 algorithm and physics components
+  and the first appearance of each cited work. Each tick records a file change. Stars
+  indicate accepted milestones. See the \href{https://arm2arm.github.io/openmhd-rs/knowledge-graph/}{interactive map}
+  and \href{https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/knowledge_graph/development_timeline.png}{full-size timeline}
+  for individual labels.}
   \label{fig:timeline}
 \end{figure}
 
 \subsection{Tokens processed}
 \label{sec:tokens}
 
-From 3 November through 24 December 2026 the two coding agents, Codex and Claude Code, processed 18.68 billion tokens
-for this project in 107\,214 model responses (Table~\ref{tab:tokens}). An agent sends its context again with
-every step, and the models read 98.6\% of their input from a cache. Without cached input 313 million tokens remain, of which
-the models wrote 55 million. The first week took 0.5 billion tokens and the busiest, 15--21 December, 5.7 billion.
-Figure~\ref{fig:usage} shows each day.
+From 3 November to 14:00 UTC on 26 December 2026 the two agents processed
+19.32 billion tokens in 110\,367 responses (Table~\ref{tab:tokens}).
+Reusing context accounts for much of the volume. Cached reads supplied
+98.61\% of the input. Excluding them leaves 326.0 million tokens, of
+which the models generated 58.1 million. Figure~\ref{fig:usage} shows
+the daily counts and cumulative totals.
 
 \begin{table}[tp]
   \centering
-  \caption{Tokens processed between 3 November and 24 December 2026 (UTC), from the usage counters in the local session logs. For Claude,
-  uncached input includes tokens written to the cache. The daily sums are in \texttt{data/token-usage.csv}.}
+  \small
+  \caption{Local usage counters through 14:00 UTC on 26 December.
+  Uncached input includes cache creation for Claude. The daily values
+  are in \texttt{data/token-usage.csv}.}
   \label{tab:tokens}
-  \begin{tabular}{lrrr}
+  \begin{tabular}{@{}lrrr@{}}
     \toprule
      & Codex & Claude & Both \\
     \midrule
-    Model responses  & 100\,983 & 6\,231 & 107\,214 \\
-    Cached input     & 16\,709\,832\,712 & 1\,659\,440\,490 & 18\,369\,273\,202 \\
-    Uncached input   & 222\,376\,534 & 34\,868\,082 & 257\,244\,616 \\
-    Generated output & 47\,082\,172 & 8\,193\,889 & 55\,276\,061 \\
+% begin usage
+    Model responses & 102\,014 & 8\,353 & 110\,367 \\
+    Cached input & 16\,870\,302\,521 & 2\,122\,157\,477 & 18\,992\,459\,998 \\
+    Uncached input & 224\,106\,129 & 43\,798\,513 & 267\,904\,642 \\
+    Generated output & 47\,494\,822 & 10\,627\,224 & 58\,122\,046 \\
     \midrule
-    Total tokens     & 16\,979\,291\,418 & 1\,702\,502\,461 & 18\,681\,793\,879 \\
+    Total tokens & 17\,141\,903\,472 & 2\,176\,583\,214 & 19\,318\,486\,686 \\
+% end usage
     \bottomrule
   \end{tabular}
 \end{table}
 
-Each response is counted once, by its identifier. Some Claude logs from before 28 November were deleted before this count. Their
-0.41 billion tokens come from a count made on that day. Sessions on other computers would be missing. The numbers measure the
-activity of the models. They say nothing about cost, or about how much of the code an agent contributed.
+We count each response once by identifier. Deleted Claude logs contribute
+408\,701\,668 tokens from an aggregate retained on 28 November. We cannot
+allocate them to individual days. Sessions on other computers may be absent.
+The counters do not measure costs or contributions to the source code.
 
 \subsection{Computing time}
 \label{sec:computing}
 
-The simulations and tests of the same period used about 82\,600 core-hours, counted as reserved cores multiplied by running time
-(Table~\ref{tab:computing}). About $80\%$ of them fall in 14--24 December, when the three-dimensional waves, cosmological boxes and
-galaxies ran on two clusters. The time in which the language models worked is not included.
+The latest accounting export covers 3 November through the morning of
+25 December 2026, earlier than the token cutoff. The simulations and
+tests used about 88\,400 core-hours of reserved capacity, calculated as
+cores times elapsed time (Table~\ref{tab:computing}). About 82\% fell
+on or after 14 December. This inventory excludes model inference.
 
 \begin{figure}[tp]
   \centering
-  \includegraphics[width=\linewidth]{figures/v13_usage.pdf}
-  \caption{Computing time (left) and tokens processed (right) per day and in total, from 3 November through 24 December 2026. The
-  0.41 billion Claude tokens from deleted logs have no known day. They are missing from the bars and enter the total on 28 November.}
+  \includegraphics[width=\linewidth]{figures/v21_usage.pdf}
+  \caption{Computing time through the morning of 25 December (left) and
+  tokens through 14:00 UTC on 26 December (right), both starting on
+  3 November 2026. The last day of each series is partial. Undated Claude
+  tokens enter the cumulative curve on 28 November and are absent from
+  the daily bars.}
   \label{fig:usage}
 \end{figure}
 
 \begin{table}[tp]
   \centering
-  \caption{Core-hours between 3 November and 24 December 2026. The daily values are in \texttt{data/compute-hours.csv}.}
+  \small
+  \caption{Reserved core-hours through the morning of 25 December 2026,
+  rounded to hundreds from \texttt{data/compute-hours.csv}.}
   \label{tab:computing}
-  \begin{tabular}{lrl}
+  \begin{tabular}{@{}lrl@{}}
     \toprule
     System & Core-hours & Source \\
     \midrule
-    Cluster nnewl4 & 56\,700 & Slurm accounting \\
-    Cluster nnewl2 & 14\,200 & Scheduler log, from 3 December \\
-    REANA          & 7\,200 & Running time and requested cores of the workflows \\
-    GitHub tests   & 4\,500 & Estimate from a sample of up to 12 runs per day \\
+% begin hours
+    Cluster nnewl4 & 62\,200 & Slurm accounting \\
+    Cluster nnewl2 & 14\,400 & Scheduler log from 3 December \\
+    REANA & 7\,200 & Workflow runtime and requested cores \\
+    GitHub tests & 4\,600 & Estimate from up to 12 runs per day \\
     \midrule
-    Total          & 82\,600 & \\
+    Total & 88\,400 &  \\
+% end hours
     \bottomrule
   \end{tabular}
 \end{table}
 
-Reserved cores are not always busy: finished jobs on nnewl4 recorded about $51\%$ of their reserved time as CPU work. The count leaves
-out work on a laptop, 373 REANA workflows that were stuck and then stopped, and a few early REANA runs without a recorded core count.
+Completed jobs on nnewl4 recorded about 51\% of reserved time as CPU
+work. The count excludes laptop work, 373 stalled REANA workflows
+that were stopped and some early runs with no recorded core count.
 
 \subsection{Limits of the attribution}
 \label{sec:ai-limits}
 
 Three limits must be stated plainly. First, the development was driven by \emph{hosted}
 frontier models through coding-agent interfaces; the project's own records refer to hosted
-systems. The session logs name the model for 64\,390 of the 107\,214 responses (GPT-6.3-Astra, the review
+systems. The session logs name the model for 66\,512 of the 110\,367 responses (GPT-6.3-Astra, the review
 model of Codex, Claude Opus 5.5 and 5.6, and Claude Haiku 5.5), but not for the others. Second,
 the \texttt{prompt.md} backfill is a log of human requests, not a complete set of agent
 transcripts: session identifiers, tool calls, intermediate failures and the mapping from a

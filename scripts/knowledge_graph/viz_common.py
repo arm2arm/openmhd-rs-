@@ -103,6 +103,17 @@ EVENTS = [
     dict(t="2026-12-24T22:02:07+01:00", kind="event", level=6, label="Magnetic collapse passes at 32³"),
     dict(t="2026-12-24T23:39:00+01:00", kind="event", level=7, label="3D box with 64³ gas cells reaches today"),
     dict(t="2026-12-25T00:25:28+01:00", kind="event", level=8, label="128³ dark matter box reaches today"),
+    dict(t="2026-12-25T21:49:06+01:00", kind="event", level=0, label="Bars compared with and without black holes"),
+    dict(t="2026-12-26T01:22:44+01:00", kind="event", level=1, label="128³ gas box reaches redshift zero"),
+    dict(t="2026-12-26T04:15:09+01:00", kind="event", level=2, label="Gas box, galaxy and dust scale to 96 ranks"),
+    dict(t="2026-12-26T10:09:32+01:00", kind="event", level=3, label="Dust height fails the box-width check"),
+    dict(t="2026-12-26T11:09:45+01:00", kind="event", level=4, label="All 12 full-period magnetic waves pass"),
+    dict(t="2026-12-26T12:06:56+01:00", kind="event", level=5, label="M5 scientific source release tagged"),
+    dict(t="2026-12-26T12:48:37+01:00", kind="event", level=6, label="3D sliding magnetic boundaries tested"),
+    dict(t="2026-12-26T14:35:27+01:00", kind="event", level=7, label="MRI with cooling and gravity grows at 0.748 Ω"),
+    dict(t="2026-12-26T15:04:29+01:00", kind="event", level=9, label="Dust equilibrium maps differ from Fig. 4"),
+    dict(t="2026-12-26T15:12:53+01:00", kind="event", level=10, label="Fine disc fails sound-speed convergence"),
+    dict(t="2026-12-26T15:15:56+01:00", kind="event", level=11, label="MRI saturation fails both grid comparisons"),
 ]
 
 

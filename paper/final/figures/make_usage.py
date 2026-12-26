@@ -31,8 +31,6 @@ plt.rcParams.update({
 with (HERE.parent / "data/compute-hours.csv").open(newline="") as file:
     hours = list(csv.DictReader(file))
 tokens, undated = token_days(HERE.parent / "data/token-usage.csv")
-days = [dt.datetime.fromisoformat(row["day"]) for row in hours]
-assert [row["day"] for row in tokens] == [row["day"] for row in hours]
 
 columns = (
     ("Thousand core-hours", 1e3, [(name, area, [float(row[key]) for row in hours]) for key, name, area in COMPUTE], {}),
@@ -40,12 +38,14 @@ columns = (
      {undated["day"]: undated["tokens"]}),
 )
 figure, panels = plt.subplots(2, 2, figsize=(7.1, 4.0), sharex=True, gridspec_kw={"wspace": 0.16, "hspace": 0.22})
-for (unit, scale, series, extra), (top, low) in zip(columns, panels.T):
+# Separate observations end on different days. Never pad missing hours with zero.
+for (unit, scale, series, extra), (top, low), rows in zip(columns, panels.T, (hours, tokens)):
+    days = [dt.datetime.fromisoformat(row["day"]) for row in rows]
     base = np.zeros(len(days))
     for name, area, values in series:
         top.bar(days, np.array(values) / scale, 0.86, base, color=AREA_LIGHT[area], label=name)
         base += np.array(values) / scale
-    total = np.cumsum(base + [extra.get(row["day"], 0) / scale for row in tokens])
+    total = np.cumsum(base + [extra.get(row["day"], 0) / scale for row in rows])
     low.plot(days, total, color=INK, lw=1.6)
     low.annotate(f"{total[-1]:.1f}" + ("" if extra else "  "), (days[-1], total[-1]), (0, -24 if extra else 0), textcoords="offset points",
                  ha="right", va="center")
@@ -56,4 +56,4 @@ for (unit, scale, series, extra), (top, low) in zip(columns, panels.T):
     low.xaxis.set_major_locator(mdates.DayLocator(bymonthday=(3, 18)))
     low.xaxis.set_major_formatter(mdates.DateFormatter("%-d %b"))
     print(unit, total[-1])
-figure.savefig(HERE / "v13_usage.pdf", bbox_inches="tight", pad_inches=0.03)
+figure.savefig(HERE / "v21_usage.pdf", bbox_inches="tight", pad_inches=0.03)

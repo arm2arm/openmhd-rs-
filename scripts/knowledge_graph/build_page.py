@@ -35,8 +35,10 @@ for w in data["works"]:
 with open(os.path.join(os.path.dirname(sys.argv[1]), "compute_hours.csv"), newline="") as fh:
     hours = list(csv.DictReader(fh))
 token_rows, undated = token_days(os.path.join(os.path.dirname(sys.argv[1]), "token_usage.csv"))
+with open(os.path.join(os.path.dirname(sys.argv[1]), "usage.json"), encoding="utf-8") as fh:
+    usage = json.load(fh)
 page = dict(
-    tokens=dict(names=AGENTS, undated=[undated["day"], undated["tokens"]],
+    tokens=dict(cutoff=usage["cutoff_utc"], names=AGENTS, undated=[undated["day"], undated["tokens"]],
                 days=[[row["day"], *(row[agent] for agent, _ in AGENTS)] for row in token_rows]),
     compute=dict(names=[[name, area] for _, name, area in COMPUTE],
                  days=[[row["day"], *(float(row[key]) for key, _, _ in COMPUTE)] for row in hours]),
@@ -60,7 +62,7 @@ labels = {
     "M0": "Numerical specification", "M1": "Serial reference", "M2": "Moving 3D MHD",
     "M3": "MPI and Rayon", "M4": "Adaptation, timesteps and gravity", "M5": "Release validation",
     "M6a": "Thin discs", "M6b": "Stratified discs and dust", "C1": "Dark matter",
-    "C2": "Gas and dark matter", "C3": "Galaxy formation",
+    "C2": "Cosmological gas and MHD", "C3": "Galaxy formation",
 }
 rows = []
 core = [0, 0]

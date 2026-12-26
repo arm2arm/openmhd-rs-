@@ -26,7 +26,7 @@ top.set_title("Core-hours per day", loc="left", fontsize=13)
 top.legend(frameon=False, loc="upper left", reverse=True, fontsize=11)
 low.plot(days, np.cumsum(total) / 1000, color=LIGHT["ink"], linewidth=2)
 low.annotate(
-    f"{total.sum() / 1000:.0f},000", (days[-1], total.sum() / 1000), (-8, 0), textcoords="offset points",
+    f"{total.sum() / 1000:.1f} thousand", (days[-1], total.sum() / 1000), (-24, 0), textcoords="offset points",
     ha="right", va="center", fontsize=12, fontweight="bold",
 )
 low.set_title("Total since 3 November (thousand core-hours)", loc="left", fontsize=13)

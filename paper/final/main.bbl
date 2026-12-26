@@ -1,4 +1,4 @@
-\begin{thebibliography}{110}
+\begin{thebibliography}{128}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -53,6 +53,12 @@ M.~Brio and C.~C. Wu.
 \newblock {An upwind differencing scheme for the equations of ideal magnetohydrodynamics}.
 \newblock J. Comput. Phys. 75, 400, 1988.
 \newblock Named entry in the repository knowledge graph.
+
+\bibitem[Cattaneo et~al.(2009)]{cattaneo2009}
+A.~Cattaneo et~al.
+\newblock {The role of black holes in galaxy formation and evolution}.
+\newblock \emph{Nature}, 460:\penalty0 213--219, 2009.
+\newblock \doi{10.1038/nature08135}.
 
 \bibitem[Cen(1992)]{cen1992}
 R.~Cen.
@@ -129,6 +135,18 @@ A.~S. Eddington.
 \newblock \emph{MNRAS}, 76:\penalty0 572, 1916.
 \newblock URL \url{https://articles.adsabs.harvard.edu/pdf/1916MNRAS..76..572E}.
 
+\bibitem[Einfeldt(1988)]{einfeldt1988}
+B.~Einfeldt.
+\newblock {On Godunov-Type Methods for Gas Dynamics}.
+\newblock \emph{SIAM J. Numer. Anal.}, 25:\penalty0 294, 1988.
+\newblock \doi{10.1137/0725021}.
+
+\bibitem[Eisenstat(1981)]{eisenstat1981}
+S.~C. Eisenstat.
+\newblock {Efficient Implementation of a Class of Preconditioned Conjugate Gradient Methods}.
+\newblock \emph{SIAM J. Sci. Stat. Comput.}, 2:\penalty0 1, 1981.
+\newblock \doi{10.1137/0902001}.
+
 \bibitem[Epstein(1924)]{epstein1924}
 P.~S. Epstein.
 \newblock {On the resistance experienced by spheres in their motion through gases}.
@@ -154,6 +172,12 @@ D.~J. Fixsen.
 \newblock \emph{ApJ}, 707:\penalty0 916, 2009.
 \newblock \doi{10.1088/0004-637X/707/2/916}.
 \newblock URL \url{https://arxiv.org/abs/0911.1955}.
+
+\bibitem[Freeman(1970)]{freeman1970}
+K.~C. Freeman.
+\newblock {On the Disks of Spiral and S0 Galaxies}.
+\newblock \emph{ApJ}, 160:\penalty0 811, 1970.
+\newblock \doi{10.1086/150474}.
 
 \bibitem[Fujii et~al.(2018)Fujii, B{\'e}dorf, Baba, and Portegies~Zwart]{fujii2018}
 M.~S. Fujii, J.~B{\'e}dorf, J.~Baba, and S.~Portegies~Zwart.
@@ -185,6 +209,12 @@ P.~Goldreich and D.~Lynden-Bell.
 \newblock {I. Gravitational stability of uniformly rotating disks}.
 \newblock \emph{Monthly Notices of the Royal Astronomical Society}, 130:\penalty0 97--124, 1965{\natexlab{b}}.
 \newblock \doi{10.1093/mnras/130.2.97}.
+
+\bibitem[Gressel and Ziegler(2007)]{gresselziegler2007}
+Oliver Gressel and Udo Ziegler.
+\newblock {Shearingbox-implementation for the central-upwind, constraint-transport MHD-code NIRVANA}.
+\newblock \emph{Comput. Phys. Commun.}, 176:\penalty0 652--659, 2007.
+\newblock \doi{10.1016/j.cpc.2007.01.010}.
 
 \bibitem[Gressel et~al.(2015)Gressel, Turner, Nelson, and McNally]{gressel2015}
 Oliver Gressel, Neal~J. Turner, Richard~P. Nelson, and Colin~P. McNally.
@@ -229,6 +259,18 @@ J.~F. Hawley, C.~F. Gammie, and S.~A. Balbus.
 \newblock \emph{The Astrophysical Journal}, 440:\penalty0 742, 1995.
 \newblock \doi{10.1086/175311}.
 
+\bibitem[Heisler et~al.(1982)Heisler, Merritt, and Schwarzschild]{heisler1982}
+J.~Heisler, D.~Merritt, and M.~Schwarzschild.
+\newblock {Retrograde closed orbits in a rotating triaxial potential}.
+\newblock \emph{ApJ}, 258:\penalty0 490, 1982.
+\newblock \doi{10.1086/160100}.
+
+\bibitem[Hernquist(1993)]{hernquist1993}
+L.~Hernquist.
+\newblock {N-body realizations of compound galaxies}.
+\newblock \emph{ApJS}, 86:\penalty0 389, 1993.
+\newblock \doi{10.1086/191784}.
+
 \bibitem[Hernquist(1990)]{hernquist1990}
 Lars Hernquist.
 \newblock An analytical model for spherical galaxies and bulges.
@@ -247,6 +289,12 @@ S.~Heß and V.~Springel.
 \newblock arXiv:0912.0629, 2010.
 \newblock URL \url{https://arxiv.org/abs/0912.0629}.
 
+\bibitem[Hill(1878)]{hill1878}
+G.~W. Hill.
+\newblock {Researches in the Lunar Theory}.
+\newblock \emph{Am. J. Math.}, 1:\penalty0 5, 1878.
+\newblock \doi{10.2307/2369430}.
+
 \bibitem[Hopkins(2015)]{hopkins2015gizmo}
 Philip~F. Hopkins.
 \newblock A new class of accurate, mesh-free hydrodynamic simulation methods.
@@ -258,6 +306,12 @@ P.~Huang and X.-N. Bai.
 \newblock {A multifluid dust module in Athena++: algorithms and numerical tests}.
 \newblock \emph{The Astrophysical Journal Supplement Series}, 262:\penalty0 11, 2022.
 \newblock \doi{10.3847/1538-4365/ac76cb}.
+
+\bibitem[Hubbard and Brandenburg(2011)]{hubbard2011}
+Alexander Hubbard and Axel Brandenburg.
+\newblock {Magnetic helicity flux in the presence of shear}.
+\newblock \emph{ApJ}, 727:\penalty0 11, 2011.
+\newblock \doi{10.1088/0004-637X/727/1/11}.
 
 \bibitem[Hunter(2007)]{hunter2007matplotlib}
 John~D. Hunter.
@@ -312,6 +366,12 @@ Stuart~P. Lloyd.
 \newblock Least squares quantization in pcm.
 \newblock \emph{IEEE Transactions on Information Theory}, 28:\penalty0 129--137, 1982.
 \newblock \doi{10.1109/TIT.1982.1056489}.
+
+\bibitem[Ludlow et~al.(2019)Ludlow, Schaye, and Bower]{ludlow2019}
+A.~D. Ludlow, J.~Schaye, and R.~Bower.
+\newblock {Numerical convergence of simulations of galaxy formation: the abundance and internal structure of cold dark matter haloes}.
+\newblock \emph{MNRAS}, 488:\penalty0 3663, 2019.
+\newblock \doi{10.1093/mnras/stz1821}.
 
 \bibitem[Mamajek et~al.(2015)Mamajek, Prša, Torres, et~al.]{mamajek2015}
 E.~E. Mamajek, A.~Prša, G.~Torres, et~al.
@@ -420,6 +480,12 @@ D.~Pang and K.~Wu.
 \newblock arXiv:2410.05173, 2024.
 \newblock URL \url{https://arxiv.org/abs/2410.05173}.
 
+\bibitem[Pessah and Goodman(2009)]{pessah2009}
+Martin~E. Pessah and Jeremy Goodman.
+\newblock {On the Saturation of the Magnetorotational Instability via Parasitic Modes}.
+\newblock \emph{ApJ}, 698:\penalty0 L72--L76, 2009.
+\newblock \doi{10.1088/0004-637X/698/1/L72}.
+
 \bibitem[Plummer(1911)]{plummer1911}
 H.~C. Plummer.
 \newblock {On the problem of distribution in globular star clusters}.
@@ -509,6 +575,11 @@ V.~V. Rusanov.
 \newblock USSR Comput. Math. Math. Phys. 1, 267, 1961.
 \newblock Named entry in the repository knowledge graph.
 
+\bibitem[Rybicki and Lightman(1979)]{rybicki1979}
+G.~B. Rybicki and A.~P. Lightman.
+\newblock \emph{{Radiative Processes in Astrophysics}}.
+\newblock Wiley, New York, 1979.
+
 \bibitem[Sagraloff and Mehlhorn(2016)]{sagraloff2016}
 M.~Sagraloff and K.~Mehlhorn.
 \newblock {Computing real roots of real polynomials}.
@@ -540,17 +611,41 @@ B.~Seibold.
 \newblock \doi{10.1016/j.cma.2008.09.001}.
 \newblock URL \url{https://arxiv.org/abs/0802.2674}.
 
+\bibitem[Sellwood and Debattista(2009)]{sellwood2009}
+J.~A. Sellwood and V.~P. Debattista.
+\newblock {Stochasticity in N-body simulations of disc galaxies}.
+\newblock \emph{MNRAS}, 398:\penalty0 1279, 2009.
+\newblock \doi{10.1111/j.1365-2966.2009.15219.x}.
+
+\bibitem[Shen and Sellwood(2004)]{shen2004}
+J.~Shen and J.~A. Sellwood.
+\newblock {The Destruction of Bars by Central Mass Concentrations}.
+\newblock \emph{ApJ}, 604:\penalty0 614, 2004.
+\newblock \doi{10.1086/382124}.
+
 \bibitem[Sheth and Tormen(1999)]{shethtormen1999}
 Ravi~K. Sheth and Giuseppe Tormen.
 \newblock Large-scale bias and the peak background split.
 \newblock \emph{Monthly Notices of the Royal Astronomical Society}, 308\penalty0 (1):\penalty0 119--126, 1999.
 \newblock \doi{10.1046/j.1365-8711.1999.02692.x}.
 
+\bibitem[Sijacki et~al.(2007)Sijacki, Springel, {Di Matteo}, and Hernquist]{sijacki2007}
+D.~Sijacki, V.~Springel, T.~{Di Matteo}, and L.~Hernquist.
+\newblock {A unified model for AGN feedback in cosmological simulations of structure formation}.
+\newblock \emph{MNRAS}, 380:\penalty0 877--900, 2007.
+\newblock \doi{10.1111/j.1365-2966.2007.12153.x}.
+
 \bibitem[Simon and Mandal(2018)]{simon2018}
 S.~Simon and J.~C. Mandal.
 \newblock {A cure for numerical shock instability in HLLC Riemann solver using antidiffusion control}.
 \newblock arXiv:1803.04954, 2018.
 \newblock URL \url{https://arxiv.org/abs/1803.04954}.
+
+\bibitem[Sod(1978)]{sod1978}
+G.~A. Sod.
+\newblock {A survey of several finite difference methods for systems of nonlinear hyperbolic conservation laws}.
+\newblock \emph{J. Comput. Phys.}, 27:\penalty0 1, 1978.
+\newblock \doi{10.1016/0021-9991(78)90023-2}.
 
 \bibitem[Springel and Hernquist(2003)]{springel2003}
 V.~Springel and L.~Hernquist.
@@ -648,12 +743,24 @@ G.~Voronoi.
 \newblock J. reine angew. Math. 134, 198, 1908.
 \newblock Named entry in the repository knowledge graph.
 
+\bibitem[Weaver et~al.(1977)Weaver, McCray, Castor, Shapiro, and Moore]{weaver1977}
+R.~Weaver, R.~McCray, J.~Castor, P.~Shapiro, and R.~Moore.
+\newblock {Interstellar bubbles. II. Structure and evolution}.
+\newblock \emph{ApJ}, 218:\penalty0 377, 1977.
+\newblock \doi{10.1086/155692}.
+
 \bibitem[Wu and Shu(2019)]{wu2019}
 K.~Wu and C.-W. Shu.
 \newblock {Provably positive high-order schemes for ideal magnetohydrodynamics: analysis on general meshes}.
 \newblock \emph{Numer. Math.}, 142:\penalty0 995, 2019.
 \newblock \doi{10.1007/s00211-019-01042-w}.
 \newblock URL \url{https://arxiv.org/abs/1807.11467}.
+
+\bibitem[Yee et~al.(2000)Yee, Vinokur, and Djomehri]{yee2000}
+H.~C. Yee, M.~Vinokur, and M.~J. Djomehri.
+\newblock {Entropy Splitting and Numerical Dissipation}.
+\newblock \emph{J. Comput. Phys.}, 162:\penalty0 33, 2000.
+\newblock \doi{10.1006/jcph.2000.6517}.
 
 \bibitem[Yurin and Springel(2014)]{yurin2014}
 D.~Yurin and V.~Springel.

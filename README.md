@@ -18,7 +18,13 @@ passes the horizontal boundary tests on regular moving Voronoi lattices in
 The vertical direction is periodic. With [self-gravity and cooling](benchmarks/discs/magnetic-disc/README.md)
 the linear magnetorotational instability grows at 0.7480 Ω against the
 analytic 0.75 Ω at 32 cells per wavelength. The nonlinear comparison
-uses two grids and two seeds in a separate unstratified box.
+in a separate unstratified box [fails the saturation test](benchmarks/discs/magnetic-disc/SATURATION.md).
+Both grid comparisons and the two finer energy budgets miss their limits.
+
+The [roadmap](docs/ROADMAP.md) records 118 of 142 items checked, including
+all 92 core and release decisions. The remaining items cover discs and
+cosmology. The [knowledge graph](docs/KNOWLEDGE_GRAPH.md) links the methods
+to their citations and records the development history.
 
 ## Implementation
 

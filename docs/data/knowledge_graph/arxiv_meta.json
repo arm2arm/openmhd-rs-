@@ -612,5 +612,97 @@
   "published": "1998-07-16",
   "journal_ref": "Astrophys.J.511:521-545,1999",
   "doi": "10.1086/306722"
+ },
+ "0712.3289": {
+  "title": "Is AGN feedback necessary to form red elliptical galaxies?",
+  "authors": [
+   "A. Khalatyan",
+   "A. Cattaneo",
+   "M. Schramm",
+   "S. Gottloeber",
+   "M. Steinmetz",
+   "L. Wisotzki"
+  ],
+  "published": "2007-12-20",
+  "journal_ref": null,
+  "doi": "10.1111/j.1365-2966.2008.13093.x"
+ },
+ "1006.3549": {
+  "title": "Magnetic helicity flux in the presence of shear",
+  "authors": [
+   "Alexander Hubbard",
+   "Axel Brandenburg"
+  ],
+  "published": "2010-06-17",
+  "journal_ref": "Astrophys. J. 727, 11 (2011)",
+  "doi": "10.1088/0004-637X/727/1/11"
+ },
+ "0705.2238": {
+  "title": "A unified model for AGN feedback in cosmological simulations of structure formation",
+  "authors": [
+   "Debora Sijacki",
+   "Volker Springel",
+   "Tiziana Di Matteo",
+   "Lars Hernquist"
+  ],
+  "published": "2007-05-15",
+  "journal_ref": "Mon.Not.Roy.Astron.Soc.380:877-900,2007",
+  "doi": "10.1111/j.1365-2966.2007.12153.x"
+ },
+ "astro-ph/0701903": {
+  "title": "Shearingbox-implementation for the central-upwind, constraint-transport MHD-code NIRVANA",
+  "authors": [
+   "Oliver Gressel",
+   "Udo Ziegler"
+  ],
+  "published": "2007-01-31",
+  "journal_ref": "Comput.Phys.Commun.176:652-659,2007",
+  "doi": "10.1016/j.cpc.2007.01.010"
+ },
+ "0902.0794": {
+  "title": "On the Saturation of the Magnetorotational Instability via Parasitic Modes",
+  "authors": [
+   "Martin E. Pessah",
+   "Jeremy Goodman"
+  ],
+  "published": "2009-02-04",
+  "journal_ref": "Astrophys.J.698:L72-L76,2009",
+  "doi": "10.1088/0004-637X/698/1/L72"
+ },
+ "0907.1608": {
+  "title": "The role of black holes in galaxy formation and evolution",
+  "authors": [
+   "A. Cattaneo",
+   "S. M. Faber",
+   "J. Binney",
+   "A. Dekel",
+   "J. Kormendy",
+   "R. Mushotzky",
+   "A. Babul",
+   "P. N. Best",
+   "M. Brueggen",
+   "A. C. Fabian",
+   "C. S. Frenk",
+   "A. Khalatyan",
+   "H. Netzer",
+   "A. Mahdavi",
+   "J. Silk",
+   "M. Steinmetz",
+   "L. Wisotzki"
+  ],
+  "published": "2009-07-09",
+  "journal_ref": "Nature 460:213-219,2009",
+  "doi": "10.1038/nature08135"
+ },
+ "astro-ph/0411108": {
+  "title": "Modeling feedback from stars and black holes in galaxy mergers",
+  "authors": [
+   "Volker Springel",
+   "Tiziana Di Matteo",
+   "Lars Hernquist"
+  ],
+  "published": "2004-11-04",
+  "journal_ref": "Mon.Not.Roy.Astron.Soc. 361 (2005) 776-794",
+  "doi": "10.1111/j.1365-2966.2005.09238.x"
  }
 }

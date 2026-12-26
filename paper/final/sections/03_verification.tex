@@ -468,6 +468,72 @@ In the separate matched-box comparison at $64^3$, only 6 of 12 power-spectrum ba
 just 1 of 12 passed the timestep comparison. These errors must be separated before structure
 growth in a coupled 3D box can be interpreted.
 
+\subsection{Magnetic transport with disc gravity and cooling}
+\label{sec:coupledmri}
+
+We tested the magnetorotational instability (MRI) separately from the
+orbital wave. The unstratified box uses a regular shearing lattice,
+sliding radial images and periodic azimuthal and vertical boundaries.
+It contains no dust or vertical tide. We set $\Omega=\rho_0=P_0=1$,
+$\gamma=5/3$, $G=0.05$ and $B_z=\sqrt{15/16}/(2\pi)$ with
+magnetic permeability equal to one. The periodic volume potential uses
+$-4\pi G/|\mathbf{k}|^2$ at the instantaneous sheared wavevector,
+omitting the mean. Gravity work includes the explicit change of the
+kernel under shear. Two half steps cool the thermal energy on
+$10/\Omega$. We blend the face flux and electromotive term with their
+first-order forms at large jumps. Fourth differences smooth the potential
+and cleaning scalar. The resulting diffusion depends on the mesh.
+
+\paragraph{Linear channel.}
+On $(N/2)^2\times N$ cells in a unit cube the projected velocities
+grow at $0.66622$, $0.73724$ and $0.74801$ times $\Omega$ for
+$N=8,16,32$ over $0\leq\Omega t\leq2$. The finest rate is $0.27\%$
+below the analytic $0.75\Omega$, within the $1\%$ target. The order
+in the four velocity and field amplitudes is 2.36. The stable wave,
+step reduction, vertical boost and restart checks pass. The channel
+depends only on height, so this test alone cannot measure saturation.
+
+\begin{table}[tp]
+  \centering\small
+  \caption{Transport in the $2\times2\times1$ magnetic box for
+  $20<\Omega t\leq60$. $E$ is the energy density in field fluctuations,
+  $M=-\langle B_x B_y\rangle$ and $R$ is the Reynolds stress relative
+  to the shear. The stress ratio uses the window means. $f_y$ is the
+  fraction of fluctuation energy at nonzero azimuthal wavenumber.
+  The last column gives the maximum absolute energy residual over the
+  full run in units of $10^{-9}$, with a limit of one.}
+  \label{tab:coupledmri}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Grid & Seed & $E$ & $M$ & $(M+R)/P$ & $f_y$ & Residual \\
+    \midrule
+    $24^2\times12$ & 11 & 0.10858 & 0.03809 & 0.00547 & 66.1\% & 0.310 \\
+    $24^2\times12$ & 29 & 0.18057 & 0.05591 & 0.00849 & 73.7\% & 0.284 \\
+    $32^2\times16$ & 11 & 0.30567 & 0.21466 & 0.01747 & 50.9\% & \textbf{1.148} \\
+    $32^2\times16$ & 29 & 0.29152 & 0.20496 & 0.01790 & 53.2\% & \textbf{1.265} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Three-dimensional perturbations.}
+We added two sets of velocity perturbations to a channel in a wider box.
+All four runs and a control without a field reached $\Omega t=60$.
+The channel breaks up after its first energy peak at $\Omega t=12.75$--13.50.
+In each of four blocks of duration $10/\Omega$ per run both the Maxwell
+and total stresses are positive. The energy fraction varying along the
+orbit ranges from 45.2 to 78.1 per cent across the blocks. The maximum
+centred divergence times the smallest spacing is $1.94\times10^{-15}$.
+The arithmetic-face divergence times that spacing reaches 0.320 locally.
+Its rms divided by the rms field peaks at 0.0257 in the averaging window,
+below the registered 0.1.
+
+\textbf{The saturation check fails.} From the coarse to the fine grid,
+averaging over seeds, $E$ rises by a factor of 2.065 and the stress
+ratio by 2.534 (Table~\ref{tab:coupledmri}). Both exceed the upper
+limit of two. Both fine runs also fail the energy check. Pressure drops
+by a factor of four to five between the two halves of the window, so
+these data give no stationary, converged transport coefficient.
+
 \subsection{Summary of the evidence status}
 
 Table~\ref{tab:gates} collects the current status. We stress again that a scoped
@@ -509,6 +575,7 @@ qualification (L2) is attached to a named configuration and a named problem.
     clocks; errors $\le1.51\%$ at $32^3$. Gas density up to $1.4$ times the mean. \\
     M4 orbital wave & L2 & Magnetorotational growth rate within $0.1\%$. Linear, no variation
     along the orbit. \\
+    Coupled magnetic disc & L1/open & Linear growth within $0.27\%$. Saturation fails both grid comparisons and the two finer energy budgets. \\
     M4 magnetized slab & L2 & Collapse to $3.3$ times the mean density with splits and merges; errors $\le1.77\%$ at $32^3$.
     Stronger collapse fails. \\
     Rank-owned TreePM & L1 & Same final file on 1--8 nodes, up to $512^3$ particles. No accepted comparison with a
@@ -526,7 +593,7 @@ qualification (L2) is attached to a named configuration and a named problem.
     starburst has not converged. \\
     Bar and black hole & L1 & Three pairs and one finer pair, 3~Gyr. The bar is stronger and slower with the black hole. No magnetic field. \\
     Disc of gas and dust & L2/open & Stress within $3\%$ of balance over ten cooling times. The shorter window failed.
-    Dust heights depend on box width. The wide run also failed energy closure. \\
+    Gas sound speed fails by resolution. The wider box fails both height checks and energy closure. \\
     \bottomrule
   \end{tabular}
   \\[2pt]

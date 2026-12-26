@@ -1,56 +1,62 @@
 \section{The literature behind the code: knowledge-graph catalogue}
 \label{app:literature}
 
-The repository maintains a literature-to-code knowledge graph whose snapshot of 16 December
-2026 (commit \texttt{06e73001}) catalogues 79 works: the method being implemented and works from seven research areas. They are 69 cited works
-(61 papers, three technical notes, three software items and two standards) and ten contextual
-named methods. Each work records a short statement of the role it plays in the implementation
-and is linked to the repository files and components that mention it. This appendix reproduces
-the complete catalogue so that every algorithmic ingredient used to develop the code can be
-traced to its source. The graph is described in \path{docs/KNOWLEDGE_GRAPH.md} and its
-machine-readable data in \path{docs/data/knowledge_graph/data.json}.
+The snapshot at \texttt{8ed8270a} on 26 December 2026 links 115 works
+to repository files. Its 105 cited works comprise 96 papers, one book,
+three technical notes, three software items and two standards. Ten further
+works identify the origins of named methods. The catalogue and matching
+rules are described in \path{docs/KNOWLEDGE_GRAPH.md}. The archived
+dataset is \path{docs/data/knowledge_graph/data.json}.
 
 \subsection{Milestone checklist at the snapshot}
 
-Table~\ref{tab:roadmap-snapshot} records the roadmap item counts at the same snapshot. They
-are counts of equally weighted checklist items, not validation metrics
-(\S\ref{sec:verification}).
+Table~\ref{tab:roadmap-snapshot} counts roadmap items. A closed item may
+retain failed limits. Table~\ref{tab:gates} gives the numerical evidence
+and scope. The M6 and C milestones contain all 24 open items.
 
 \begin{table}[ht]
   \centering
   \small
-  \caption{Roadmap checklist status at the 16 December 2026 snapshot
-  (repository file \texttt{docs/\allowbreak ROADMAP.md}).}
+  \caption{Roadmap on 26 December 2026. The subtotal is included once
+  in the full total. Every checklist item has equal weight.}
   \label{tab:roadmap-snapshot}
-  \begin{tabular}{@{}llrr@{}}
+  \begin{tabular}{@{}llrrr@{}}
     \toprule
-    Milestone & Description & Done & Total \\
+    Stage & Scope & Checked & Total & Open \\
     \midrule
-    M0 & Paper-to-code numerical specification & 7 & 7 \\
-    M1 & Serial numerical reference & 9 & 9 \\
-    M2 & Full 3D moving Voronoi mesh & 34 & 39 \\
-    M3 & Hybrid MPI + Rayon & 15 & 16 \\
-    M4 & Mesh adaptation and physical extensions & 11 & 15 \\
-    M5 & Scientific release-quality validation & 4 & 6 \\
-    M6a & 2D magnetised gravitoturbulence in a shearing sheet & 0 & 10 \\
-    M6b & Self-gravitating gas and dust discs with vertical structure & 0 & 10 \\
-    C1 & Periodic dark-matter cosmology & 4 & 10 \\
-    C2 & Gas and magnetic fields in an expanding box & 12 & 17 \\
-    C3 & Galaxy formation in large-scale structure & 0 & 2 \\
+% begin roadmap
+    M0 & Paper-to-code numerical specification & 7 & 7 & 0 \\
+    M1 & Serial numerical reference & 9 & 9 & 0 \\
+    M2 & Moving 3D Voronoi mesh and MHD & 39 & 39 & 0 \\
+    M3 & Hybrid MPI and Rayon & 16 & 16 & 0 \\
+    M4 & Mesh adaptation, clocks and gravity & 15 & 15 & 0 \\
+    M5 & Scientific source release and validation archive & 6 & 6 & 0 \\
+    \midrule
+     & Core and release subtotal & 92 & 92 & 0 \\
+    \midrule
+    M6a & 2D magnetised gravitoturbulence in a shearing sheet & 5 & 10 & 5 \\
+    M6b & Stratified self-gravitating gas and dust discs & 4 & 10 & 6 \\
+    C1 & Periodic dark-matter cosmology & 4 & 10 & 6 \\
+    C2 & Gas and magnetic fields in an expanding box & 13 & 18 & 5 \\
+    C3 & Galaxy formation in large-scale structure & 0 & 2 & 2 \\
+    \midrule
+     & \textbf{Full roadmap} & 118 & 142 & 24 \\
+% end roadmap
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Component-to-literature map}
 
-Table~\ref{tab:component-lit} lists all 42 tracked components with the works most frequently
-cited in their files. A component is an algorithm or physics module whose files match a
-declared pattern; a tick in the implementation map of Figure~\ref{fig:timeline} is a commit
-that touches it. Counts in parentheses are the number of mention records in that component's
-files. The component status labels refer to the 16 December catalogue. For the later
-verification results see Table~\ref{tab:gates}.
+Table~\ref{tab:component-lit} gives up to four frequently cited works
+for each of the 54 components. Parentheses give the number of matching
+files within the component. A file can belong to several components.
+A dash indicates no matching catalogue reference. Here \emph{implemented}
+means that code exists. The associated numerical decisions have their
+own scopes in Table~\ref{tab:gates}.
 
-\begin{longtable}{@{}p{5.5cm}p{9.6cm}@{}}
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.65cm}>{\raggedright\arraybackslash}p{9.45cm}@{}}
   \caption{Tracked components and their principal catalogued references.}
   \label{tab:component-lit}\\
   \toprule
@@ -63,62 +69,77 @@ verification results see Table~\ref{tab:gates}.
   \endhead
   \bottomrule
   \endfoot
-  Paper-to-code specification (M0, accepted) & \citealp{springel2026moving} (7); \citealp{voronoi1908} (6); \citealp{heun1900} (6); \citealp{miyoshi2005hlld} (5) \\
-  Periodic 2D Voronoi mesh \& LS gradients (M1, accepted) & \citealp{voronoi1908} (2); \citealp{morton1966} (1); \citealp{springel2026moving} (1) \\
-  Finite volumes, HLLD/HLL Riemann solvers (M1, accepted) & \citealp{miyoshi2005hlld} (8); \citealp{harten1983} (7); \citealp{minoshima2021} (3); \citealp{brio1988} (3) \\
-  Planar coupled MHD pilot (M1, implemented) & \citealp{heun1900} (3); \citealp{brio1988} (3); \citealp{miyoshi2005hlld} (2); \citealp{harten1983} (2) \\
-  Vector potential, gauge, cleaning, mean field (M1, accepted) & \citealp{springel2026moving} (7); \citealp{voronoi1908} (5); \citealp{harten1983} (4); \citealp{miyoshi2005hlld} (2) \\
-  Heun stages \& quadratic jet fit (M1, accepted) & \citealp{heun1900} (3) \\
-  Smooth-extrema potential limiter (M1, accepted) & \citealp{heun1900} (8); \citealp{miyoshi2005hlld} (7); \citealp{brio1988} (3); \citealp{orszag1979} (2) \\
-  Pressure blend \& shock sensor (M1, accepted) & \citealp{miyoshi2005hlld} (16); \citealp{harten1983} (14); \citealp{voronoi1908} (7); \citealp{heun1900} (7) \\
-  Projection solve \& positive Laplacian (M1, accepted) & \citealp{harten1983} (3); \citealp{heun1900} (2); \citealp{seibold2008} (1); \citealp{miyoshi2005hlld} (1) \\
-  Constrained-transport comparator (M1, implemented) & \citealp{voronoi1908} (4); \citealp{heun1900} (4); \citealp{harten1983} (3); \citealp{miyoshi2005hlld} (3) \\
-  Checkpoint \& restart (M1, implemented) & \citealp{harten1983} (4); \citealp{heun1900} (3); \citealp{miyoshi2005hlld} (1); \citealp{springel2026moving} (1) \\
-  M1 validation campaigns (M1, accepted) & \citealp{heun1900} (78); \citealp{miyoshi2005hlld} (73); \citealp{harten1983} (45); \citealp{springel2026moving} (37) \\
-  REANA workflows \& provenance (Infra, implemented) & \citealp{heun1900} (11); \citealp{miyoshi2005hlld} (10); \citealp{voronoi1908} (9); \citealp{harten1983} (5) \\
-  Static 3D Voronoi geometry (M2, accepted) & \citealp{voronoi1908} (9); \citealp{lloyd1982} (8); \citealp{springel2026moving} (5); \citealp{heun1900} (3) \\
-  3D least-squares fits \& curl (M2, accepted) & \citealp{voronoi1908} (4); \citealp{miyoshi2005hlld} (1); \citealp{lloyd1982} (1) \\
-  Prescribed 3D motion \& re-tessellation (M2, in progress) & \citealp{voronoi1908} (10); \citealp{heun1900} (6); \citealp{lloyd1982} (2) \\
-  Certified kinetic face events (M2, in progress) & \citealp{voronoi1908} (14); \citealp{heun1900} (13); \citealp{springel2026moving} (2); \citealp{springel2010arepo} (2) \\
-  Lloyd mesh regularisation (M2, implemented) & \citealp{lloyd1982} (13); \citealp{mocz2015} (2); \citealp{voronoi1908} (2) \\
-  Moving 3D MHD (M2, in progress) & \citealp{heun1900} (105); \citealp{voronoi1908} (36); \citealp{lloyd1982} (26); \citealp{harten1983} (16) \\
-  Periodic Drift blast, sphere \& vortex (M2, implemented) & \citealp{voronoi1908} (22); \citealp{miyoshi2005hlld} (17); \citealp{stone2020athenapp} (14); \citealp{harten1983} (6) \\
-  Bounded-domain MHD (M2, specification) & \citealp{springel2026moving} (10); \citealp{amrouche1998} (8); \citealp{datta2023} (8); \citealp{takahashi2013} (8) \\
-  MPI reference on 1, 2 and 4 ranks (M3, implemented) & \citealp{voronoi1908} (4); \citealp{lloyd1982} (4); \citealp{miyoshi2005hlld} (2); \citealp{heun1900} (2) \\
-  Weighted Peano–Hilbert ownership (M3, implemented) & \citealp{morton1966} (3); \citealp{lloyd1982} (1) \\
-  Halo exchange \& rank migration (M3, in progress) & \citealp{morton1966} (2); \citealp{lloyd1982} (2); \citealp{heun1900} (1) \\
-  MPI 3D face sweeps \& restart (M3, implemented) & \citealp{miyoshi2005hlld} (2); \citealp{heun1900} (2) \\
-  Distributed moving geometry (M3, in progress) & \citealp{lloyd1982} (16); \citealp{voronoi1908} (3); \citealp{heun1900} (2) \\
-  Owner-local fields and restart (M3, in progress) & \citealp{lloyd1982} (10); \citealp{heun1900} (2) \\
-  Dyadic MHD clocks \& flux registers (M4, in progress) & \citealp{lloyd1982} (131); \citealp{heun1900} (42); \citealp{voronoi1908} (14); \citealp{miyoshi2005hlld} (13) \\
-  3D splitting and merging (M4, in progress) & \citealp{lloyd1982} (19); \citealp{voronoi1908} (15); \citealp{heun1900} (3); \citealp{springel2026moving} (1) \\
-  Local clocks across face events (M4, in progress) & \citealp{lloyd1982} (6); \citealp{voronoi1908} (3); \citealp{heun1900} (1) \\
-  Moving gas and particle gravity (M4, in progress) & \citealp{voronoi1908} (19); \citealp{miyoshi2005hlld} (12); \citealp{heun1900} (10); \citealp{lloyd1982} (10) \\
-  Direct gravity \& KDK integration (G, implemented) & \citealp{plummer1911} (20); \citealp{neumaier1974} (5); \citealp{voronoi1908} (4); \citealp{hairer2010} (4) \\
-  Persistent particle identities (G, implemented) & --- \\
-  Equilibrium galaxy models (G, specification) & \citealp{yurin2014} (8); \citealp{plummer1911} (7); \citealp{eddington1916} (6); \citealp{schwarzschild1979} (4) \\
-  Collisionless 100 + 100 merger (G, implemented) & \citealp{plummer1911} (4); \citealp{voronoi1908} (3); \citealp{price2007} (1) \\
-  Isolated disc pair with live halos (G, in progress) & \citealp{voronoi1908} (4); \citealp{he2010} (2); \citealp{springel2010arepo} (1); \citealp{plummer1911} (1) \\
-  ISM cooling \& star formation (G, specification) & \citealp{springel2003} (8); \citealp{katz1996} (8); \citealp{black1981} (8); \citealp{fauchergiguere2020} (8) \\
-  Periodic expansion \& particle mesh (C, implemented) & \citealp{voronoi1908} (2); \citealp{plummer1911} (1) \\
-  Mutual TreePM \& particle time bins (C, implemented) & \citealp{dehnen2000} (1); \citealp{springel2021gadget4} (1) \\
-  Planar gas, dark matter \& refinement (C, implemented) & \citealp{lloyd1982} (10); \citealp{voronoi1908} (3); \citealp{harten1983} (3); \citealp{mocz2015} (1) \\
-  3D expanding gas and dark matter (C, in progress) & \citealp{heun1900} (3); \citealp{springel2010arepo} (2); \citealp{miyoshi2005hlld} (2) \\
-  Self-gravitating disc benchmarks (M6, planned) & \citealp{voronoi1908} (1); \citealp{riols2016} (1); \citealp{riols2017} (1); \citealp{riols2020} (1) \\
+% begin components
+    Paper-to-code specification (M0, accepted) & \citealp{springel2026moving} (7), \citealp{voronoi1908} (6), \citealp{heun1900} (6), \citealp{miyoshi2005hlld} (5) \\
+    Periodic 2D Voronoi mesh \& LS gradients (M1, accepted) & \citealp{voronoi1908} (2), \citealp{morton1966} (1), \citealp{springel2026moving} (1) \\
+    Finite volumes, HLLD/HLL Riemann solvers (M1, accepted) & \citealp{miyoshi2005hlld} (8), \citealp{harten1983} (7), \citealp{minoshima2021} (3), \citealp{brio1988} (3) \\
+    Planar coupled MHD pilot (M1, implemented) & \citealp{heun1900} (3), \citealp{brio1988} (3), \citealp{miyoshi2005hlld} (2), \citealp{harten1983} (2) \\
+    Vector potential, gauge, cleaning, mean field (M1, accepted) & \citealp{springel2026moving} (7), \citealp{voronoi1908} (5), \citealp{harten1983} (4), \citealp{miyoshi2005hlld} (2) \\
+    Heun stages \& quadratic jet fit (M1, accepted) & \citealp{heun1900} (3) \\
+    Smooth-extrema potential limiter (M1, accepted) & \citealp{heun1900} (8), \citealp{miyoshi2005hlld} (7), \citealp{brio1988} (3), \citealp{orszag1979} (2) \\
+    Pressure blend \& shock sensor (M1, accepted) & \citealp{miyoshi2005hlld} (16), \citealp{harten1983} (14), \citealp{voronoi1908} (7), \citealp{heun1900} (7) \\
+    Projection solve \& positive Laplacian (M1, accepted) & \citealp{harten1983} (3), \citealp{heun1900} (2), \citealp{seibold2008} (1), \citealp{miyoshi2005hlld} (1) \\
+    Constrained-transport comparator (M1, implemented) & \citealp{voronoi1908} (4), \citealp{heun1900} (4), \citealp{harten1983} (3), \citealp{miyoshi2005hlld} (3) \\
+    Checkpoint \& restart (M1, implemented) & \citealp{lloyd1982} (7), \citealp{harten1983} (4), \citealp{heun1900} (3), \citealp{voronoi1908} (2) \\
+    M1 validation campaigns (M1, accepted) & \citealp{heun1900} (78), \citealp{miyoshi2005hlld} (73), \citealp{harten1983} (45), \citealp{springel2026moving} (37) \\
+    REANA workflows \& provenance (Infra, implemented) & \citealp{heun1900} (11), \citealp{miyoshi2005hlld} (10), \citealp{voronoi1908} (9), \citealp{harten1983} (5) \\
+    M5 scientific release \& table replays (Infra, implemented) & \citealp{stone2020athenapp} (3), \citealp{voronoi1908} (2), \citealp{brio1988} (2), \citealp{orszag1979} (2) \\
+    Static 3D Voronoi geometry (M2, accepted) & \citealp{voronoi1908} (9), \citealp{lloyd1982} (8), \citealp{springel2026moving} (5), \citealp{heun1900} (3) \\
+    3D least-squares fits \& curl (M2, accepted) & \citealp{voronoi1908} (4), \citealp{miyoshi2005hlld} (1), \citealp{lloyd1982} (1) \\
+    Prescribed 3D motion \& re-tessellation (M2, implemented) & \citealp{voronoi1908} (10), \citealp{heun1900} (6), \citealp{lloyd1982} (2) \\
+    Certified kinetic face events (M2, in progress) & \citealp{voronoi1908} (14), \citealp{heun1900} (13), \citealp{springel2026moving} (2), \citealp{springel2010arepo} (2) \\
+    Lloyd mesh regularisation (M2, implemented) & \citealp{lloyd1982} (13), \citealp{mocz2015} (2), \citealp{voronoi1908} (2) \\
+    Moving 3D MHD (M2, implemented) & \citealp{heun1900} (114), \citealp{voronoi1908} (39), \citealp{lloyd1982} (33), \citealp{harten1983} (16) \\
+    Periodic Drift blast, sphere \& vortex (M2, implemented) & \citealp{voronoi1908} (23), \citealp{miyoshi2005hlld} (17), \citealp{stone2020athenapp} (14), \citealp{harten1983} (6) \\
+    Bounded-domain MHD (M2, specification) & \citealp{springel2026moving} (10), \citealp{amrouche1998} (8), \citealp{datta2023} (8), \citealp{takahashi2013} (8) \\
+    MPI reference on 1, 2 and 4 ranks (M3, implemented) & \citealp{voronoi1908} (4), \citealp{lloyd1982} (4), \citealp{miyoshi2005hlld} (2), \citealp{heun1900} (2) \\
+    Weighted Peano–Hilbert ownership (M3, implemented) & \citealp{morton1966} (3), \citealp{lloyd1982} (1) \\
+    Halo exchange \& rank migration (M3, implemented) & \citealp{morton1966} (2), \citealp{lloyd1982} (2), \citealp{heun1900} (1) \\
+    MPI 3D face sweeps \& restart (M3, implemented) & \citealp{miyoshi2005hlld} (2), \citealp{heun1900} (2) \\
+    Distributed moving geometry (M3, in progress) & \citealp{lloyd1982} (16), \citealp{voronoi1908} (3), \citealp{heun1900} (2), \citealp{morton1966} (1) \\
+    Owner-local fields and restart (M3, implemented) & \citealp{lloyd1982} (13), \citealp{heun1900} (2) \\
+    Dyadic MHD clocks \& flux registers (M4, implemented) & \citealp{lloyd1982} (143), \citealp{heun1900} (46), \citealp{voronoi1908} (15), \citealp{miyoshi2005hlld} (13) \\
+    3D splitting and merging (M4, implemented) & \citealp{lloyd1982} (30), \citealp{voronoi1908} (25), \citealp{heun1900} (3), \citealp{springel2026moving} (1) \\
+    Local clocks across face events (M4, implemented) & \citealp{lloyd1982} (6), \citealp{voronoi1908} (3), \citealp{heun1900} (1) \\
+    Self-gravity on a refining mesh (M4, implemented) & --- \\
+    Magnetic waves in orbital shear (M4, implemented) & --- \\
+    Moving gas and particle gravity (M4, implemented) & \citealp{voronoi1908} (20), \citealp{miyoshi2005hlld} (13), \citealp{lloyd1982} (13), \citealp{heun1900} (11) \\
+    Direct gravity \& KDK integration (G, implemented) & \citealp{plummer1911} (20), \citealp{neumaier1974} (5), \citealp{voronoi1908} (4), \citealp{hairer2010} (4) \\
+    Persistent particle identities (G, implemented) & --- \\
+    Equilibrium galaxy models (G, implemented) & \citealp{yurin2014} (8), \citealp{plummer1911} (7), \citealp{eddington1916} (6), \citealp{schwarzschild1979} (4) \\
+    Collisionless 100 + 100 merger (G, implemented) & \citealp{plummer1911} (4), \citealp{voronoi1908} (3), \citealp{price2007} (1) \\
+    Isolated disk pair with live halos (G, in progress) & \citealp{voronoi1908} (4), \citealp{he2010} (2), \citealp{springel2010arepo} (1), \citealp{plummer1911} (1) \\
+    ISM cooling \& star formation (G, implemented) & \citealp{springel2003} (13), \citealp{fauchergiguere2020} (12), \citealp{katz1996} (11), \citealp{black1981} (9) \\
+    3D galaxies with gas, stars \& feedback (G, implemented) & \citealp{voronoi1908} (12), \citealp{pakmor2016arepo} (3), \citealp{springel2010arepo} (3), \citealp{toro1994hllc} (2) \\
+    Black hole accretion \& feedback (G, implemented) & \citealp{eddington1916} (5), \citealp{khalatyan2008} (3), \citealp{cattaneo2009} (2), \citealp{weaver1977} (2) \\
+    Stellar bars \& orbit families (G, implemented) & \citealp{schwarzschild1979} (2), \citealp{plummer1911} (2), \citealp{fujii2018} (2), \citealp{heisler1982} (2) \\
+    Periodic expansion \& particle mesh (C, implemented) & \citealp{voronoi1908} (3), \citealp{plummer1911} (1) \\
+    Mutual TreePM \& particle time bins (C, implemented) & \citealp{plummer1911} (2), \citealp{shethtormen1999} (2), \citealp{dehnen2001} (1), \citealp{ludlow2019} (1) \\
+    Rank-owned TreePM \& 128$^3$ dark matter box (C, implemented) & \citealp{plummer1911} (2), \citealp{shethtormen1999} (2) \\
+    Planar gas, dark matter \& refinement (C, implemented) & \citealp{lloyd1982} (10), \citealp{voronoi1908} (3), \citealp{harten1983} (3), \citealp{mocz2015} (1) \\
+    Gas \& dark matter on a moving 3D mesh (C, implemented) & \citealp{voronoi1908} (4), \citealp{martel1998} (2) \\
+    3D expanding gas and dark matter (C, in progress) & \citealp{heun1900} (3), \citealp{springel2010arepo} (2), \citealp{miyoshi2005hlld} (2) \\
+    Cooling, sheared gas \& self-gravity (M6, implemented) & \citealp{voronoi1908} (5), \citealp{gammie2001} (3), \citealp{goldreich1965stability} (3), \citealp{riols2020} (2) \\
+    Dust drag, settling \& layer thickness (M6, implemented) & \citealp{voronoi1908} (3), \citealp{restrepo2025a} (2), \citealp{dubrulle1995} (2), \citealp{epstein1924} (1) \\
+    Gas and dust vertical equilibrium (M6, in progress) & \citealp{restrepo2025a} (3) \\
+    Magnetic shear \& radial boundaries (M6, implemented) & \citealp{voronoi1908} (3), \citealp{gresselziegler2007} (2), \citealp{hubbard2011} (2), \citealp{miyoshi2005hlld} (1) \\
+    Coupled magnetic disc \& 3D MRI (M6, in progress) & \citealp{riols2016} (1), \citealp{pessah2009} (1), \citealp{rusanov1961} (1) \\
+% end components
 \end{longtable}
+\endgroup
 
 \subsection{Catalogue by research area}
 
-Entries are given as the work and the role recorded in the knowledge graph. Named methods are
-marked as such; they are contextual references to classical algorithms rather than papers
-cited in the source.
+A named method supplies historical context for an algorithm that appears
+by name in the code. Its original paper need not be explicitly cited there.
 
+% begin catalogue
 \paragraph{Primary method (1).}
 \begin{itemize}\small\setlength{\itemsep}{1pt}
   \item \citealp{springel2026moving} --- The method being implemented: cell-centred vector potential, gauge, cleaning, mean field and the two-stage update; every operator is traced to its equations in the M0 specification.
 \end{itemize}
 
-\paragraph{Moving-mesh methods (11).}
+\paragraph{Moving-mesh methods (12).}
 \begin{itemize}\small\setlength{\itemsep}{1pt}
   \item \citealp{springel2010arepo} --- Moving Voronoi mesh hydrodynamics: face velocities and volume rates (Sec. 3.3, Eqs. 31–34) for 3D mesh motion, and the hydrodynamic/geometry reference for the galaxy plan.
   \item \citealp{pakmor2011} --- Earlier moving-mesh MHD literature listed in docs/REFERENCES.md.
@@ -129,11 +150,12 @@ cited in the source.
   \item \citealp{voronoi1908} (named method) --- The mesh itself: periodic 2D and 3D Voronoi tessellations (named, not cited).
   \item \citealp{he2010} --- Voronoi pressure force used as the starting point for the isolated disk pilot.
   \item \citealp{zier2022a} --- Moving-mesh shear flow control for M6.
-  \item \citealp{zier2022b} --- Future shearing-box MHD comparison.
+  \item \citealp{zier2022b} --- Moving-mesh reference for the local magnetic shear tests.
   \item \citealp{zier2023} --- Adaptive disc comparison in the M6 plan.
+  \item \citealp{pakmor2016arepo} --- Time integration and gradients of the gas solver used for galaxies.
 \end{itemize}
 
-\paragraph{Finite-volume numerics (12).}
+\paragraph{Finite-volume numerics (18).}
 \begin{itemize}\small\setlength{\itemsep}{1pt}
   \item \citealp{miyoshi2005hlld} --- The HLLD Riemann solver with moving faces: four intermediate states and jump-condition fluxes.
   \item \citealp{cans} --- Primary equation reference for the HLLD implementation (Eqs. 18 and 45–74).
@@ -147,9 +169,15 @@ cited in the source.
   \item \citealp{heun1900} (named method) --- Two-stage Heun time integration of the accepted bulk-frame-heun-quadratic-v1 profile (named, not cited).
   \item \citealp{harten1983} (named method) --- HLL fallback for degenerate HLLD states and the bulk-frame-hll profiles (named, not cited).
   \item \citealp{rusanov1961} (named method) --- Local Lax–Friedrichs (Rusanov) comparator flux used by the CT audit (named, not cited).
+  \item \citealp{toro1994hllc} --- HLLC flux of the gas solver used for galaxies and cosmological boxes.
+  \item \citealp{einfeldt1988} --- Bounds of the wave speeds in the HLLC flux.
+  \item \citealp{hubbard2011} --- Shearing-advective gauge for a periodic residual vector potential.
+  \item \citealp{huangbai2022} --- Flux of pressureless dust where streams converge.
+  \item \citealp{vico2016} --- Truncated Green function for the open vertical gravity solve.
+  \item \citealp{eisenstat1981} --- Triangular sweeps in the gas linear solver.
 \end{itemize}
 
-\paragraph{Benchmarks and reference codes (6).}
+\paragraph{Benchmarks \& reference codes (12).}
 \begin{itemize}\small\setlength{\itemsep}{1pt}
   \item \citealp{stone2020athenapp} --- Pinned Athena++ runs provide the Brio–Wu and Orszag–Tang reference solutions; its source was read for comparison, not imported.
   \item \citealp{arepo} --- Public source and parameter documentation read to compare HLLD/Powell handling and ISM parameters; no code imported.
@@ -157,9 +185,15 @@ cited in the source.
   \item \citealp{orszag1979} (named method) --- Orszag–Tang vortex, a registered 2D benchmark and the mesh-refinement movie (named, not cited).
   \item \citealp{gardiner2008} --- Reference for the three-dimensional magnetic benchmark.
   \item \citealp{springel2005gadget2} --- Evrard collapse initial conditions and radial profile comparison.
+  \item \citealp{sod1978} --- Shock tube test of the gas solver used for galaxies.
+  \item \citealp{yee2000} --- Smooth vortex in equilibrium that measures the order of the gas solver.
+  \item \citealp{evrard1988} --- Collapse of a cold gas sphere under its own gravity.
+  \item \citealp{gresselziegler2007} --- Radial shearing images and the magnetic boundary control.
+  \item \citealp{pessah2009} --- Motivation for testing three-dimensional perturbations of an MRI channel.
+  \item \citealp{hawley1995} --- Motion of radial images in the local sliding box.
 \end{itemize}
 
-\paragraph{3D geometry, kinetics and boundary conditions (10).}
+\paragraph{3D geometry, kinetics \& boundaries (10).}
 \begin{itemize}\small\setlength{\itemsep}{1pt}
   \item \citealp{kds} --- Kinetic-data-structure distinction between certificate failures and fixed-rate sampling, for moving face events.
   \item \citealp{sagraloff2016} --- Square-free real-root isolation for certified face birth/death times on linear generator paths.
@@ -173,7 +207,7 @@ cited in the source.
   \item \citealp{li2019} --- Sturm–Tarski background for certifying the timing of mesh topology changes.
 \end{itemize}
 
-\paragraph{Gravity, softening and galaxy and disc models (25).}
+\paragraph{Gravity \& galaxy models (45).}
 \begin{itemize}\small\setlength{\itemsep}{1pt}
   \item \citealp{dehnen2000} --- Reciprocal tree interactions in the periodic and isolated gravity pilots.
   \item \citealp{dehnen2001} --- Force-error analysis for the fixed Plummer softening of the direct-gravity reference (G1).
@@ -184,27 +218,48 @@ cited in the source.
   \item \citealp{eddington1916} --- Abel (Eddington) inversion for spherical equilibrium distribution functions.
   \item \citealp{schwarzschild1979} --- Nonnegative orbit-superposition feasibility for compound-disk equilibria.
   \item \citealp{plummer1911} (named method) --- Plummer softening kernel and Plummer-sphere initial conditions (named, not cited).
+  \item \citealp{ludlow2019} --- Softening, two-body relaxation and time steps in dark matter haloes.
   \item \citealp{springel2021gadget4} --- Reference for the Gaussian separation of mesh and short-range tree forces.
   \item \citealp{bagla1997} --- Physical interpretation of a planar, translation-invariant cosmological box.
-  \item \citealp{martel1998} --- Supercomoving gas and particle variables in the planar expanding calculation.
+  \item \citealp{martel1998} --- Supercomoving gas and particle variables of the expanding boxes, in the plane and in three dimensions.
   \item \citealp{navarro1997} --- Initial radial density profile of the truncated live dark halos.
   \item \citealp{dermarel2012} --- Distance and orbital velocity scales for an idealized isolated pair.
   \item \citealp{sawala2024} --- Uncertainties in the future orbit of the actual Local Group.
-  \item \citealp{riols2016} --- Proposed magnetised disc benchmark for M6a.
+  \item \citealp{riols2016} --- Sheet gravity in the coupled magnetic box and the M6a comparison.
   \item \citealp{riols2017} --- Future disc stability comparison.
   \item \citealp{riols2020} --- Future tests of vertical dust settling.
-  \item \citealp{restrepo2025a} --- Stratification and the fitted dust heights in Table~\ref{tab:dustlayers}.
-  \item \citealp{restrepo2026} --- Reference for the vertical vacuum gravity tests in the shearing box.
+  \item \citealp{restrepo2025a} --- Vertical equilibrium of gas and dust, including the independent Figure 4 comparison.
+  \item \citealp{restrepo2026} --- Vertical vacuum gravity for the gas and dust box. The magnetic box uses a different vertical boundary.
   \item \citealp{gressel2015} --- Background for global winds with non-ideal MHD. M6 targets local disc models.
   \item \citealp{gressel2020} --- Background for irradiated global discs and thermochemistry. Outside the M6 targets.
   \item \citealp{restrepo2025b} --- Background for the effect of vertical thickness on thin-disc forces.
   \item \citealp{denbossche2026} --- Context for the formation of spiral structure in young discs.
   \item \citealp{restrepo2026_rr26} --- Thin-disc force convergence and planet masses. This series is separate from the M6b gas and dust work.
+  \item \citealp{hernquist1990} --- Density of the dark halo and the bulge of the model galaxies.
+  \item \citealp{hernquist1993} --- Velocities of the model galaxies from the Jeans equations.
+  \item \citealp{freeman1970} --- Rotation curve of a thin exponential disk.
+  \item \citealp{shethtormen1999} --- Expected number of dark matter halos in the 128$^3$ box.
+  \item \citealp{khalatyan2008} --- Accretion and thermal feedback in the galaxy experiments.
+  \item \citealp{springel2005holes} --- Relative speed, Eddington cap and unresolved accretion in the black hole model.
+  \item \citealp{cattaneo2009} --- Review of the two modes of black hole feedback.
+  \item \citealp{sijacki2007} --- Low accretion rate bubble feedback in the black hole specification.
+  \item \citealp{gammie2001} --- Relation between cooling time and gravitational stress in a disc.
+  \item \citealp{dubrulle1995} --- Settling under constant diffusion in the vertical dust test.
+  \item \citealp{goldreich1965stability} --- Vertical modes in the linear gravitational stability control.
+  \item \citealp{goldreich1965} --- Local rotating flow and sheared disturbances in the disc.
+  \item \citealp{epstein1924} --- Stopping time of small grains in dilute gas.
+  \item \citealp{fujii2018} --- Designing the bar experiment from the disc contribution to the rotation curve.
+  \item \citealp{portail2015} --- Orbital frequency ratios in the stellar bar.
+  \item \citealp{shen2004} --- Central mass as a control on the persistence of stellar bars.
+  \item \citealp{sellwood2009} --- Motivation for repeating bar simulations with paired random seeds.
+  \item \citealp{heisler1982} --- Planar control for retrograde orbits in the bar.
+  \item \citealp{hill1878} --- Local equations of motion in the rotating frame.
 \end{itemize}
 
-\paragraph{ISM cooling, star formation and radiation (8).}
+\paragraph{ISM cooling \& star formation (11).}
 \begin{itemize}\small\setlength{\itemsep}{1pt}
   \item \citealp{springel2003} --- The two-phase star-formation and feedback model targeted by the G3 ISM stage (specification).
+  \item \citealp{vogelsberger2013} --- Star formation threshold of 0.13 hydrogen nuclei per cm$^3$ used as a check of the two-phase model.
   \item \citealp{katz1996} --- Primordial cooling network: ten cooling channels and seven rate coefficients (cooling specification).
   \item \citealp{cen1992} --- Signed Compton exchange with the CMB, Eq. (17).
   \item \citealp{black1981} --- Primary source behind KWH rates; Table 3 settles the dielectronic-cooling exponent.
@@ -212,9 +267,11 @@ cited in the source.
   \item \citealp{dave1999} --- UV-background normalization details referred to by SH03.
   \item \citealp{fauchergiguere2020} --- Modern UV/X-ray background rate tables for photoionization and photoheating.
   \item \citealp{fixsen2009} --- CMB temperature T0 = 2.72548 K for the Compton term.
+  \item \citealp{weaver1977} --- Expansion of a heated bubble in the feedback test.
+  \item \citealp{rybicki1979} --- High-temperature emission in the black hole feedback model.
 \end{itemize}
 
-\paragraph{Units, standards and reproducibility (6).}
+\paragraph{Units, standards \& reproducibility (6).}
 \begin{itemize}\small\setlength{\itemsep}{1pt}
   \item \citealp{codata} --- Measured constants (for example mu0) for the SI/cgs unit system.
   \item \citealp{mamajek2015} --- Nominal solar GM for the gravity unit system.
@@ -224,3 +281,4 @@ cited in the source.
   \item \citealp{neumaier1974} (named method) --- Compensated summation for deterministic, layout-independent reductions (named, not cited).
 \end{itemize}
 
+% end catalogue

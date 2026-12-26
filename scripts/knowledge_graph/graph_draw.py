@@ -79,7 +79,17 @@ def draw_graph(ax, data, pos, sectors, S, smax, theme, areas=AREA_LIGHT, visible
         weight = "bold" if wid in top_cited else "normal"
         color = ink2 if w["kind"] == "named" else ink
         style = "italic" if w["kind"] == "named" else "normal"
-        ax.annotate(w["label"], (p["x"], p["y"]), xytext=(ox, oy), textcoords="offset points",
+        # Leave room between adjacent labels in the high-density sectors.
+        # The guide preserves the strength-dependent position of the node.
+        label_r = max(p["r"], 0.79)
+        anchor = label_r * math.cos(p["a"]), label_r * math.sin(p["a"])
+        if label_r > p["r"]:
+            ax.plot([p["x"], anchor[0]], [p["y"], anchor[1]], color=col, lw=.65,
+                    alpha=.55 * a, zorder=2)
+            offset = 3.5 + max(0, off - (label_r - p["r"]) * ax.get_position().width
+                               * ax.figure.get_figwidth() * 72 / abs(ax.get_xlim()[1] - ax.get_xlim()[0]))
+            ox, oy = offset * math.cos(p["a"]), offset * math.sin(p["a"])
+        ax.annotate(w["label"], anchor, xytext=(ox, oy), textcoords="offset points",
                     rotation=rot, rotation_mode="anchor", ha="left" if right else "right", va="center",
                     fontsize=7.9 * label_scale, color=color, fontweight=weight, fontstyle=style,
                     path_effects=halo, alpha=a, zorder=6)
@@ -109,7 +119,12 @@ def draw_graph(ax, data, pos, sectors, S, smax, theme, areas=AREA_LIGHT, visible
         for area in AREA_ORDER:
             sc = sectors[area]
             m = sc["mid"]
-            x, y = sector_r * math.cos(m), sector_r * math.sin(m)
+            # Leave the top and bottom margins clear. The four side labels
+            # need more space for the names of the newly catalogued works.
+            radius = 1.36 if area in ("fv", "grav", "ism", "bench") else sector_r
+            x, y = radius * math.cos(m), radius * math.sin(m)
+            if area == "std":
+                x -= 0.13
             c, s_ = math.cos(m), math.sin(m)
             ha = "center" if abs(c) < 0.3 else ("left" if c > 0 else "right")
             va = "center" if abs(c) >= 0.3 else ("bottom" if s_ > 0 else "top")
