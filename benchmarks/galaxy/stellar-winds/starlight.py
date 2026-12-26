@@ -56,10 +56,11 @@ def final(root, dest, case, light):
         display(raw).save(prefix.with_suffix(".png"))
 
 
-def plate(dest):
+def plate(dest, *, dust=False):
     out = Image.new("RGB", (2400, 1862), NIGHT)
     draw = ImageDraw.Draw(out)
-    label(draw, (46, 37), "Starlight in a barred spiral", 55, INK, True)
+    title = "A barred spiral seen through dust" if dust else "Starlight in a barred spiral"
+    label(draw, (46, 37), title, 55, INK, True)
     label(draw, (2354, 43), "500 Myr", 46, INK, True, "rt")
     label(draw, (47, 120), "HST / WFC3 UVIS2     •     Mock stellar light     •     Same colours and exposure in both runs", 29, SOFT)
     for i, case in enumerate(("kinetic", "thermal")):
@@ -74,7 +75,8 @@ def plate(dest):
     for x, name, colour in ((50, "R   F555W  ·  V", "#ff947a"), (480, "G   F438W  ·  B", "#74e5b3"),
                             (914, "B   F336W  ·  U", "#83bfff")):
         label(draw, (x, 1806), name, 25, colour, True)
-    label(draw, (2354, 1806), "Face-on and edge-on    /    No dust attenuation", 25, SOFT, anchor="rt")
+    note = "Milky Way dust model" if dust else "No dust attenuation"
+    label(draw, (2354, 1806), "Face-on and edge-on    /    " + note, 25, SOFT, anchor="rt")
     return out
 
 

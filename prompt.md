@@ -4203,3 +4203,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **22:29 UTC · Codex in Orca (user)**
 
 > can u render stars based on their color using hst mock UVB-> RGB  bands   images.
+
+**22:49 UTC · Codex in Orca (user)**
+
+> can u include dust extinction and render both galaxies again in HST colors?
