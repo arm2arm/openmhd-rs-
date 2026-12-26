@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROWS = Path(__file__).resolve().parent / "rows"
-BOXES = [32, 64]
+BOXES = [32, 64, 128]
 
 
 def load(n):
