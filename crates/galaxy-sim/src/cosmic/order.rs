@@ -16,7 +16,8 @@ use rayon::prelude::*;
 /// Levels of the cubes that travel as a whole.
 const LEVELS: u32 = 6;
 
-fn key(x: Vec3, domain: &Domain) -> u64 {
+/// Place of a point along the curve.
+pub(crate) fn hilbert(x: Vec3, domain: &Domain) -> u64 {
     let side = (1_u64 << KEY_BITS) as f64;
     let place = |k: usize| {
         let part = (x[k] / domain.width[k] * side).max(0.0) as u64;
@@ -126,7 +127,7 @@ impl Universe {
         let loads = self.loads.len() == self.pull.len();
         let load = |k: usize| if loads { self.loads[k].1 } else { 0.0 };
         let keys: Vec<_> = (gas.sites[own.clone()].par_iter())
-            .map(|&x| key(x, &domain))
+            .map(|&x| hilbert(x, &domain))
             .collect();
         let rows = own.clone().into_par_iter().map(|cell| {
             let (k, q) = (cell - own.start, &gas.cells[cell]);
@@ -154,7 +155,7 @@ impl Universe {
         let keys: Vec<_> = self
             .dark
             .par_iter()
-            .map(|p| key(p.position, &domain))
+            .map(|p| hilbert(p.position, &domain))
             .collect();
         let rows = self.dark.par_iter().enumerate().map(|(k, p)| {
             let k = own.len() + k;

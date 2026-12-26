@@ -5,10 +5,11 @@
 //! the old mesh. The new mesh serves again as the old one of the next step.
 
 use crate::{
+    cosmic::hilbert,
     vector::{Vec3, add, dot, norm, scale, shift, sub},
     voronoi::{Domain, Face, Mesh, MeshError, Shape, WALL},
 };
-use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, timed};
+use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, share_joined, timed};
 use rayon::prelude::*;
 use std::{num::NonZeroUsize, ops::Range, sync::Arc};
 
@@ -319,6 +320,20 @@ impl Gas {
     pub fn remesh(&mut self) -> Result<(), GasError> {
         self.mesh = Mesh::new(&self.sites, self.domain)?;
         Ok(())
+    }
+
+    /// Puts the cells of a whole gas in order along a Peano–Hilbert curve and builds
+    /// their mesh. Returns the old places in the new order, for [`sorted`].
+    pub(crate) fn sort(&mut self) -> Result<Vec<usize>, GasError> {
+        let keys = self.sites.par_iter().enumerate();
+        let mut order: Vec<_> = keys.map(|(i, &x)| (hilbert(x, &self.domain), i)).collect();
+        order.par_sort_unstable();
+        let order: Vec<usize> = order.into_iter().map(|(_, i)| i).collect();
+        let sites = sorted(&order, &self.sites);
+        self.mesh = Mesh::new(&sites, self.domain)?;
+        self.sites = sites;
+        self.cells = sorted(&order, &self.cells);
+        Ok(order)
     }
 
     /// Prepares a step: states, gradients and velocities of the sites.
@@ -1148,6 +1163,25 @@ fn riemann(left: &Primitive, right: &Primitive, normal: Vec3, gamma: f64) -> Row
     row
 }
 
+/// The first values of a table in another order.
+pub(crate) fn sorted<T: Copy>(order: &[usize], all: &[T]) -> Vec<T> {
+    order.iter().map(|&i| all[i]).collect()
+}
+
+/// The sum over the own cells of all processes. It does not depend on their number,
+/// since pieces of [`PIECE`] cells are added first.
+pub(crate) fn summed(own: &[Conserved], value: impl Fn(&Conserved) -> f64 + Sync) -> f64 {
+    let pieces = own.par_chunks(PIECE);
+    let pieces: Vec<f64> = pieces.map(|cells| cells.iter().map(&value).sum()).collect();
+    let pieces = match current().filter(|peers| peers.size() > 1) {
+        None => pieces,
+        Some(peers) => {
+            share_joined(&*peers, pieces).unwrap_or_else(|error| panic!("lost contact: {error}"))
+        }
+    };
+    pieces.iter().sum()
+}
+
 /// Least thermal energy of a cell for [`Gas::floor`].
 pub(crate) fn least(floor: [f64; 2], q: &Conserved) -> f64 {
     let cold = q.tracers[1].clamp(0.0, q.mass.max(0.0));
@@ -1447,12 +1481,9 @@ impl Graph {
 
 fn joined_pieces(peers: &dyn Peers, counts: &[usize], own: &[[f64; 2]]) -> Vec<[f64; 2]> {
     let words = own.as_flattened().to_vec();
-    let all = timed(Some(peers), "volume sums", || {
-        peers.broadcast(words, counts)
-    });
+    let all = timed(Some(peers), "volume sums", || peers.gather(words, counts));
     let all = all.unwrap_or_else(|error| panic!("lost contact: {error}"));
-    let rows = all.iter().flat_map(|words| words.as_chunks::<2>().0);
-    rows.copied().collect()
+    all.as_chunks::<2>().0.to_vec()
 }
 
 fn invert(m: [[f64; 3]; 3]) -> Option<[[f64; 3]; 3]> {

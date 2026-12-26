@@ -82,7 +82,7 @@ fn doubling(boost: f64, end: f64, steps: u32) -> f64 {
         system.step(end).unwrap();
     }
     assert_eq!(system.steps, u64::from(steps));
-    system.bodies[0].mass / 2.0
+    system.bodies()[0].mass / 2.0
 }
 
 #[test]
@@ -171,7 +171,7 @@ fn a_step_conserves_everything_with_holes_that_share_cells() {
     assert!((system.ledger.fed / heat - 1.0).abs() <= 1e-12);
     // The momentum of the gas slows the holes down relative to it.
     assert!(system.meals.iter().all(|meal| meal.rate > 0.0));
-    assert!(norm(sub(system.bodies[1].velocity, [30.0, 0.0, 0.0])) < norm([50.0, 0.0, 60.0]));
+    assert!(norm(sub(system.bodies()[1].velocity, [30.0, 0.0, 0.0])) < norm([50.0, 0.0, 60.0]));
 }
 
 #[test]
@@ -191,8 +191,8 @@ fn holes_merge_only_when_close_and_slow() {
         assert!(error.abs() <= 1e-12 * now.thermal);
         assert!((now.bodies - 5.0).abs() <= 1e-12);
         assert!(norm(sub(now.momentum, first.momentum)) <= 1e-12 * first.momenta.max(1.0));
-        assert_eq!(system.bodies.len(), 3 - system.ledger.united as usize);
-        (system.ledger.united == 1).then(|| system.bodies[0])
+        assert_eq!(system.bodies().len(), 3 - system.ledger.united as usize);
+        (system.ledger.united == 1).then(|| system.bodies()[0])
     };
     assert!(merged(3.0, 5.0).is_none());
     assert!(merged(1.0, 11.0).is_none());
@@ -209,7 +209,7 @@ fn busy() -> System {
         hole(0, 3e-3, [2.0, 4.0, 4.0], [0.0, 25.0, 0.0]),
         hole(1, 5e-3, [6.4, 4.0, 4.1], [-20.0, 0.0, 6.0]),
     ];
-    let mut system = system(10, 8.0, gas(1.0, [30.0, 0.0, 0.0], 10.0), holes);
+    let mut system = system(14, 8.0, gas(1.0, [30.0, 0.0, 0.0], 10.0), holes);
     system.settings.gravity = 1.0;
     system.settings.longest_step = 1e-3;
     system.holes.boost = 1e9;
@@ -242,9 +242,21 @@ fn restarts_and_threads_change_nothing() {
 fn processes_that_share_the_work_change_nothing() {
     let run = |_| {
         let mut system = busy();
+        // Some cells split, some merge, and the cells are sorted at the third step.
+        system.settings.cell_mass = 512.0 / 14_f64.powi(3);
+        system.settings.largest_volume = 1.0;
+        for (cell, part) in [(70, 2.5), (900, 0.4)] {
+            let q = &mut system.gas.cells[cell];
+            q.mass *= part;
+            q.momentum = q.momentum.map(|p| part * p);
+            q.energy *= part;
+        }
+        system.steps = 62;
         for _ in 0..4 {
             system.step(1.0).unwrap();
         }
+        assert!(system.ledger.split > 0 && system.ledger.merged > 0);
+        system.unite().unwrap();
         system.to_bytes()
     };
     let alone = run(0);
@@ -395,7 +407,7 @@ fn a_hole_far_from_the_gas_of_a_closed_box_is_harmless() {
     let state = gas(1.0, [0.0; 3], 10.0);
     let mut system = system(6, 6.0, state, vec![hole(0, 1.0, [3.0; 3], [0.0; 3])]);
     system.gas.domain.periodic = [false; 3];
-    system.bodies[0].position = shift([3.0; 3], 100.0, scale(1.0, [1.0, 0.0, 0.0]));
+    system.bodies_mut()[0].position = shift([3.0; 3], 100.0, scale(1.0, [1.0, 0.0, 0.0]));
     let first = system.totals();
     system.feed(1e-6);
     assert!(unexplained(&system, &first).0.abs() <= 1e-12 * first.thermal);

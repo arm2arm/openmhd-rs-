@@ -506,8 +506,9 @@ fn a_heavy_layer_of_gas_and_dust_stays_at_rest() {
 
 #[test]
 fn processes_share_the_dust() {
+    // Enough cells for several pieces.
     let run = || {
-        let mut disc = sheet(ORBIT, 8, 0.1, |_, x| Start {
+        let mut disc = sheet(ORBIT, 56, 0.1, |_, x| Start {
             density: 1.0 + 0.1 * (TAU * x[1]).cos(),
             wind: [0.0; 3],
             pressure: 1.0 / GAMMA,
@@ -516,6 +517,7 @@ fn processes_share_the_dust() {
         for _ in 0..5 {
             disc.step(1.0).unwrap();
         }
+        disc.unite().unwrap();
         (disc.gas.cells, disc.dust.unwrap().cells)
     };
     let alone = run();

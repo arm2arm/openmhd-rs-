@@ -202,3 +202,29 @@ fn points_do_not_feel_the_grid() {
     println!("sum of all forces {sum:.1e}");
     assert!(sum < 1e-10, "{sum}");
 }
+
+/// More processes than waves of the grid along y, so that some have none.
+#[test]
+fn processes_that_share_the_layer_change_nothing() {
+    let mut next = galaxy_sim::disc::random(5);
+    let domain = ORBIT.domain(WIDTH, true).later(0.4);
+    let matter: Vec<[f64; 4]> = (0..2000)
+        .map(|i| {
+            // Most of the matter is in one corner.
+            let size = if i % 4 == 0 { 1.0 } else { 0.3 };
+            let place = WIDTH.map(|w| w * size * next());
+            [place[0], place[1], place[2], 1.0 + next()]
+        })
+        .collect();
+    let run = |_| {
+        accuracy(16)
+            .pull(&domain, &matter, 1.0)
+            .map(|p| (p.acceleration, p.potential))
+    };
+    let alone = run(0).unwrap();
+    for size in [2, 5, 11] {
+        for found in mhd_parallel::peers::local::run(size, run) {
+            assert!(found.unwrap() == alone, "{size} processes");
+        }
+    }
+}

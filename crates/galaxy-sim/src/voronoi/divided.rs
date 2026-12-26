@@ -12,15 +12,20 @@ use crate::{
 };
 use mhd_parallel::peers::{Peers, exchange_sized, share, timed};
 use rayon::prelude::*;
-use std::{collections::BinaryHeap, ops::Range};
+use std::{
+    collections::BinaryHeap,
+    ops::Range,
+    sync::atomic::{AtomicBool, Ordering::Relaxed},
+};
 
 /// Lowest and highest corner.
 type Bounds = [Vec3; 2];
 
 const NOTHING: Bounds = [[f64::INFINITY; 3], [f64::NEG_INFINITY; 3]];
 
-/// Boxes with which a process tells the others where its sites are.
-const PLACES: usize = 8;
+/// Boxes with which all processes tell the others where their sites are. Each has at least
+/// 8 and at most 64 of them.
+const PLACES: usize = 4096;
 
 /// Space beyond the reach of a cell, for rounding.
 const SPARE: f64 = 1.0 + 1e-6;
@@ -57,8 +62,9 @@ fn import(
     domain: &Domain,
 ) -> Result<Vec<(u32, Vec3)>, String> {
     let (rank, size) = (peers.rank(), peers.size());
-    let run = sites.len().div_ceil(PLACES).max(1);
-    let mut places = [NOTHING; PLACES];
+    let count = (PLACES / size).clamp(8, 64);
+    let run = sites.len().div_ceil(count).max(1);
+    let mut places = vec![NOTHING; count];
     for (place, sites) in places.iter_mut().zip(sites.chunks(run)) {
         *place = sites.iter().fold(NOTHING, |all, x| union(all, [*x, *x]));
     }
@@ -98,12 +104,14 @@ fn import(
     let answer = |words: &Vec<f64>| {
         let mut found = Vec::new();
         if !words.is_empty() {
-            let mut taken = vec![false; sites.len()];
-            for w in words.as_chunks::<6>().0 {
+            let mut taken = Vec::new();
+            taken.resize_with(sites.len(), || AtomicBool::new(false));
+            words.as_chunks::<6>().0.par_iter().for_each(|w| {
                 let region = [[w[0], w[1], w[2]], [w[3], w[4], w[5]]];
-                inside(search, &region, |site| taken[site] = true);
-            }
-            for (k, x) in sites.iter().enumerate().filter(|(k, _)| taken[*k]) {
+                inside(search, &region, |site| taken[site].store(true, Relaxed));
+            });
+            let sites = sites.iter().zip(taken).enumerate();
+            for (k, (x, _)) in sites.filter(|(_, (_, taken))| taken.load(Relaxed)) {
                 found.push((first + k) as f64);
                 found.extend(x);
             }

@@ -203,6 +203,44 @@ pub fn map_rows<const N: usize>(
     all
 }
 
+/// As [`map_rows`], for rows whose costs differ much between parts of the table.
+/// The processes take runs of `run` rows in turn, so that each gets some of every part.
+///
+/// # Panics
+/// As [`map_rows`].
+pub fn map_dealt_rows<const N: usize>(
+    len: usize,
+    run: NonZeroUsize,
+    work: impl Fn(usize) -> [f64; N] + Sync + Send,
+) -> Vec<[f64; N]> {
+    let run = run.get();
+    let (rank, size) = current().map_or((0, 1), |p| (p.rank(), p.size()));
+    let runs = move |r: usize| (r * run..len).step_by(size * run);
+    let ends = |first: usize| first..(first + run).min(len);
+    let own: Vec<usize> = runs(rank).collect();
+    let rows = own
+        .into_par_iter()
+        .flat_map_iter(|first| ends(first).map(&work));
+    let rows: Vec<[f64; N]> = rows.collect();
+    let Some(peers) = current().filter(|_| size > 1) else {
+        return rows;
+    };
+    let count = |r: usize| runs(r).map(|first| ends(first).len()).sum::<usize>();
+    let mut counts: Vec<usize> = (0..size).map(|r| N * count(r)).collect();
+    counts[rank] = 0;
+    let messages = timed(Some(&*peers), "row messages", || {
+        peers.broadcast(rows.into_flattened(), &counts)
+    });
+    let messages = messages.unwrap_or_else(|error| panic!("lost contact: {error}"));
+    let mut all = vec![[0.; N]; len];
+    all.par_chunks_mut(run).enumerate().for_each(|(k, rows)| {
+        let (r, before) = (k % size, k / size * run);
+        let found = &messages[r].as_chunks::<N>().0[before..before + rows.len()];
+        rows.copy_from_slice(found);
+    });
+    all
+}
+
 /// The entries of this process among its current peers, or all.
 pub fn own_range(len: usize) -> Range<usize> {
     current().map_or(0..len, |p| range(p.rank(), p.size(), len))
@@ -223,6 +261,20 @@ pub fn agree(ok: bool) -> bool {
 mod tests {
     use super::super::local;
     use super::*;
+
+    #[test]
+    fn dealt_rows_come_back_in_order() {
+        let row = |i: usize| [i as f64, 1. / (1. + i as f64)];
+        for len in [0, 1, 15, 16, 33, 1000] {
+            let expected: Vec<_> = (0..len).map(row).collect();
+            for size in [1, 2, 5] {
+                let run = NonZeroUsize::new(16).unwrap();
+                for found in local::run(size, |_| map_dealt_rows(len, run, row)) {
+                    assert_eq!(found, expected);
+                }
+            }
+        }
+    }
 
     #[test]
     fn peers_share_rows_of_numbers() {

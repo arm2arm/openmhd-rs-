@@ -111,10 +111,14 @@ fn a_collapsing_sphere_keeps_its_energy_better_with_more_cells() {
     assert!(energy_error(&mut evrard(8e4), 3.0) <= 0.01);
 }
 
-#[test]
-fn a_restarted_run_is_identical_and_conserves_mass_and_metals() {
+fn stars() -> Option<Stars> {
+    Some(Stars::new([7; 32], 1.0 / 400.0).unwrap())
+}
+
+/// Dense gas that forms stars: a ball of 10^10 solar masses, 3 kpc across, in as much
+/// dark matter.
+fn starry(dark: u32) -> System {
     let mut system = evrard(400.0);
-    // Dense gas with stars: a ball of 10^10 solar masses, 3 kpc across.
     let factor = 4.0 * 43_009.17 / 3.0;
     system.settings.gravity = 43_009.17;
     // Smaller cells than at the start, so that some split.
@@ -123,14 +127,14 @@ fn a_restarted_run_is_identical_and_conserves_mass_and_metals() {
         q.energy *= factor;
         q.tracers[0] = 0.001 * q.mass;
     }
-    let bodies = (0..200_u32)
+    let bodies = (0..dark)
         .map(|i| {
             let angle = f64::from(i);
-            let radius = 0.2 + 1.5 * f64::from(i) / 200.0;
+            let radius = 0.2 + 1.5 * f64::from(i) / f64::from(dark);
             Body {
                 id: u64::from(i),
                 kind: Kind::Dark,
-                mass: 0.01,
+                mass: 2.0 / f64::from(dark),
                 position: shift(
                     MIDDLE,
                     radius,
@@ -142,9 +146,14 @@ fn a_restarted_run_is_identical_and_conserves_mass_and_metals() {
             }
         })
         .collect();
-    let stars = || Some(Stars::new([7; 32], 1.0 / 400.0).unwrap());
     let mut system = System::new(system.settings, stars(), system.gas, bodies).unwrap();
     system.gas.floor = [1.0, 0.5];
+    system
+}
+
+#[test]
+fn a_restarted_run_is_identical_and_conserves_mass_and_metals() {
+    let mut system = starry(200);
     let first = system.totals();
     for _ in 0..12 {
         system.step(1.0).unwrap();
@@ -167,4 +176,40 @@ fn a_restarted_run_is_identical_and_conserves_mass_and_metals() {
     assert!((last.metals - metals).abs() <= 1e-10 * metals);
     assert!(norm(sub(last.momentum, first.momentum)) <= 1e-3 * last.momenta);
     assert!(system.ledger.drawn > 0.0 && system.ledger.split > 0 && system.ledger.merged > 0);
+}
+
+/// Processes divide the particles. New stars belong to all of them until the next sort.
+#[test]
+fn processes_that_share_the_particles_change_nothing() {
+    let run = |_| {
+        let start = starry(6000);
+        let mut bodies = start.bodies().to_vec();
+        // Two of the holes merge.
+        for (i, place) in [(700, 0.0), (2500, 0.02), (5999, 1.0)] {
+            bodies[i].kind = Kind::Hole;
+            bodies[i].position = shift(MIDDLE, 1.0, [place, 0.01, 0.0]);
+            bodies[i].velocity = [0.0; 3];
+        }
+        let mut system = System::new(start.settings, stars(), start.gas, bodies).unwrap();
+        system.steps = 54;
+        for _ in 0..16 {
+            system.step(1.0).unwrap();
+        }
+        system.unite().unwrap();
+        assert_eq!(system.ledger.united, 1);
+        let young = system
+            .bodies()
+            .iter()
+            .filter(|b| b.kind == Kind::Young)
+            .count();
+        println!("{young} new stars");
+        assert!(young > 10);
+        system.to_bytes()
+    };
+    let alone = run(0);
+    for size in [2, 3, 6] {
+        for bytes in mhd_parallel::peers::local::run(size, run) {
+            assert!(bytes == alone, "{size} processes");
+        }
+    }
 }
