@@ -4071,3 +4071,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **08:59 UTC · Codex in Orca (user)**
 
 > [private host redacted] node is hanging... we need to move jobs somewhere else
+
+**09:03 UTC · Codex in Orca (user)**
+
+> Overview status of the project and developments; what is the situation of MHD implementations?
