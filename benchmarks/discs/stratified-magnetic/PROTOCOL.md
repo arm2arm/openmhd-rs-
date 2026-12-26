@@ -99,3 +99,21 @@ cooling, nonzero transverse field energy above 1e−10, and final RMS
 height and mean pressure within 5% between grids for each pair.
 Check the gravity work residual against 1e−7. These are short evolution
 tests. They give no stratified saturation, dust, wind or dynamo result.
+
+## Wall trace revision
+
+The first build (dbea480a) stopped the 24-plane channel on step 48
+of its second output interval. The face CFL check rejected the step.
+The same input and build with half steps reached t = 2. Keep the stopped
+case, the half-step diagnostic and the other 16 completed cases.
+
+Linear extrapolation of density to a wall gives (3ρ₀ − ρ₁)/2 for
+outer density ρ₀ and next interior value ρ₁. It can approach zero at
+finite contrast, driving up the Alfvén speed in the wall Riemann problem.
+Test a linear continuation of log density at the wall instead, giving
+ρ₀ √(ρ₀/ρ₁), exact for exponential profiles. This only changes a
+reconstructed face value. Preserve cell integrals, the pressure and
+velocity traces, all interior flux rules and the timestep rejection.
+Repeat the six controls and the complete 17-case suite at the originally
+registered steps. Do not substitute the successful half-step diagnostic
+for the stopped channel.

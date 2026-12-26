@@ -508,7 +508,7 @@ impl Config {
         let slopes = parallel::map(n, |i| {
             let mut grad = mesh.gradient(i, PRIMITIVE_ODD, |j| values[j]);
             // The gas supports a vertical pressure gradient all the way
-            // to a wall. Use the interior slope there, including for rho.
+            // to a wall. Use the interior slope for the interior trace.
             if mesh.walls {
                 let plane = self.cells[0] * self.cells[1];
                 grad[2][4] = pressure_slope(i, plane, mesh.spacing[2], &q, pull.as_ref().unwrap());
@@ -528,7 +528,12 @@ impl Config {
                 // The mirror Riemann problem has zero mass, energy and
                 // tangential momentum flux. Keep the normal stress and
                 // the tangential electric field, including magnetic tension.
-                if left.pressure <= 0. || left.density <= 0. {
+                // Continue log density to the wall. Linear extrapolation
+                // approaches zero as the inner/outer density ratio tends
+                // to three, creating an arbitrarily large Alfven speed.
+                let inner = mesh.adjacent(i, f.shift.map(|v| -v));
+                left.density = q[i].density * (q[i].density / q[inner].density).sqrt();
+                if left.pressure <= 0. || left.density <= 0. || !left.density.is_finite() {
                     left = trace(values[i], &slopes[i], f.offset, 0.);
                 }
                 let mut right = left;
