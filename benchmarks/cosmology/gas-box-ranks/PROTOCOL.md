@@ -68,3 +68,15 @@ processes of revision `4c739a72`, gave the digest
 The scaling from 1 to 96 processes is measured from this state, with 1, 12, 24, 48
 and 96 processes. Below 48 processes the node is not full, so its cores run faster.
 Speeds are therefore also given relative to a full node.
+
+## Second amendment of 26 December 2026: other nodes
+
+Too few of the 48-core nodes were in service for runs on two of them. After the first
+runs there, the series moved to nodes with 64 newer cores (Intel Xeon Platinum 8352Y,
+100 Gbit/s network) and is measured again from the start: 1, 12, 24, 48 and 64
+processes on one node, 48 and 64 on each of two, and 64 on each of four. No speed of
+one kind of node is compared with one of the other.
+
+Four nodes have 256 cores. The run with at least 1,000 processes therefore has four on
+each core, and tests the result only. The run with threads has 8 processes with 8
+threads on each of the four nodes. The digests must not depend on the kind of node.
