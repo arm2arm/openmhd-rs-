@@ -4111,3 +4111,11 @@ This followed the first film of a barred galaxy without and with a black hole.
 **12:48 UTC · Codex in Orca (user)**
 
 > can u plot global setup of dust simulation area, and grids etc... we want too see boundary conditions
+
+**13:04 UTC · Codex in Orca (user)**
+
+> show on projected dust separate image the Voronoi grid cells
+
+**13:04 UTC · Codex in Orca (user)**
+
+> what units are H_0? explain it
