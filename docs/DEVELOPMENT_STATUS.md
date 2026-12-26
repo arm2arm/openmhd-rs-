@@ -68,7 +68,10 @@ The 1-to-96 process speedups of [64× for a gas box](../benchmarks/cosmology/gas
 the separate solver without magnetic fields. In that solver the [dust study](../benchmarks/discs/dust-layers/README.md)
 fits three resolved heights within 5.1%, but doubling the horizontal dimensions
 changes the dust height by 32.6% and the gas height by 17.2%. Both exceed 15%.
-The wider run also fails its energy check.
+The wider run also fails its energy check. In the separate
+[gas resolution pair](../benchmarks/discs/gravitoturbulence/README.md#resolution-at-fixed-cooling-time),
+the stress difference passes (12.7% against 15%) and the sound speed
+difference fails (26.4% against 10%).
 
 [Detailed roadmap](ROADMAP.md) · [Code review](SOLVER_REVIEW.md) ·
 [Validation protocol](VALIDATION.md) · [Open GitHub work](https://github.com/arm2arm/openmhd-rs-/issues)
@@ -158,12 +161,17 @@ has both razor-thin and 3D periodic gravity, with thermal cooling. In the
 3D box the linear channel grows at 0.7480 Ω against 0.75 Ω at 32 cells per
 wavelength. The channel has no horizontal variation. The two seeds on each
 of two grids add 3D perturbations for a separate nonlinear transport test.
-Eight earlier magnetic pilots and one source test failed. The archive retains all nine.
+All five [continuations](../benchmarks/discs/magnetic-disc/SATURATION.md) reached Ωt = 60.
+The channel breaks up and transports angular momentum, but the nonlinear test
+fails. Fine-to-coarse ratios of 2.065 for magnetic fluctuation energy and
+2.534 for stress over pressure exceed 2. Both fine runs miss the absolute
+energy budget. Eight earlier magnetic pilots and one source test also failed.
+The archive retains all nine.
 
 | Target | Present scope | Work still needed |
 | --- | --- | --- |
 | [Rendon Restrepo et al. 2025](https://arxiv.org/abs/2503.13136) and [Rendon Restrepo & Gressel 2026](https://arxiv.org/abs/2510.10070) | Gas and dust settling experiments, a fitted height model and vacuum gravity controls in a local box | Resolve the thinner layers and establish independence of width and resolution. These tests are hydrodynamic. |
-| [Gressel & Ziegler horizontal shear](https://arxiv.org/pdf/astro-ph/0701903) | Ideal-MHD shear work, winding and radial transport, plus the coupled gravity, cooling and linear channel tests | Evaluate the nonlinear transport window. Stratified simulations need a vertical magnetic boundary prescription and a vertically isolated gravity solve in this solver. |
+| [Gressel & Ziegler horizontal shear](https://arxiv.org/pdf/astro-ph/0701903) | Ideal-MHD shear work, winding and radial transport, plus the coupled gravity, cooling and linear channel tests | Resolve the grid and energy residual failures before interpreting the nonlinear stress. Stratified simulations need a vertical magnetic boundary prescription and a vertically isolated gravity solve in this solver. |
 | [Gressel et al. 2015](https://arxiv.org/abs/1501.05431) and [2020](https://arxiv.org/abs/2005.03431) | No global disc wind simulation | Global wind geometry and boundaries, Ohmic and ambipolar diffusion with heating, and ionization chemistry. The later model also needs stellar irradiation, radiation transport and thermochemistry. |
 
 See the [disc method review](galaxy/M6_DISC_METHODS.md) for the distinction between local

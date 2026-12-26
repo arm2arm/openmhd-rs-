@@ -5,8 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from audit import ROOT, check_mpi
-from check import limits, pilots, read, window
+from audit import ROOT, check_continuation, check_mpi
+from check import compare, limits, pilots, read, window
 
 
 class Checks(unittest.TestCase):
@@ -58,6 +58,17 @@ class Checks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_mpi("\n".join(data))
 
+    def test_continuation(self):
+        pilot = dict(checkpoint_sha256="1"*64, cpus=6, solver_sha256="2"*64,
+                     end_utc="2026-12-26T13:00:00Z")
+        tail = dict(pilot, input_sha256=pilot["checkpoint_sha256"], checkpoint_sha256="3"*64,
+                    start_utc="2026-12-26T13:01:00Z", end_utc="2026-12-26T13:03:00Z")
+        check_continuation(pilot, tail)
+        for change in (dict(input_sha256="4"*64), dict(checkpoint_sha256="bad"), dict(cpus=8),
+                       dict(start_utc="2026-12-26T12:59:00Z"), dict(solver_sha256="5"*64)):
+            with self.assertRaises(ValueError):
+                check_continuation(pilot, dict(tail, **change))
+
     def test_window(self):
         # Synthetic rows exercise accounting only. They are never project evidence.
         sample = dict(mass=0., px=0., py=0., pz=0., total=0., centred=0., face_rms=0.,
@@ -74,6 +85,27 @@ class Checks(unittest.TestCase):
         # Do not let a large late burst mask the absence of a stationary window.
         changed = [dict(r, energy=0.21) if r["time"] > 40 else r for r in rows]
         self.assertFalse(window(changed)[0])
+        changed = [dict(r, maxwell=0.049) if r["time"] > 40 else r for r in rows]
+        self.assertFalse(window(changed)[0])
+        # A peak at 20 is too late. The 20 sample is outside the measurement window.
+        changed = [dict(r, energy=0.001) if r["time"] < 20 else r for r in rows]
+        self.assertFalse(window(changed)[0])
+        changed = [dict(r, face_rms=0.11) if r["time"] == 20 else r for r in rows]
+        self.assertTrue(window(changed)[0])
+
+    def test_seed_and_grid_comparisons(self):
+        # Summary columns are E, Maxwell, total stress, y fraction and stress / pressure.
+        data = {(n, s): (1., 0.1, 0.25, 0.5, 0.1) for n in (12, 16) for s in (11, 29)}
+        data[12, 29] = (1., 0.1, 0.5, 0.5, 0.1)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(compare(data, -0.049))
+            self.assertFalse(compare(data, -0.05))
+            data[16, 11] = (3., 0.1, 0.25, 0.5, 0.)
+            self.assertTrue(compare(data, 0.))
+            data[16, 11] = (3.01, 0.1, 0.25, 0.5, 0.)
+            self.assertFalse(compare(data, 0.))
+            data[16, 11] = (1., 0.1, 0.25, 0.5, 0.31)
+            self.assertFalse(compare(data, 0.))
 
 
 if __name__ == "__main__":

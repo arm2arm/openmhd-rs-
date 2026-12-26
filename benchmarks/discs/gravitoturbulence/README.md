@@ -2,7 +2,9 @@
 
 The disc program holds the balance of cooling and stress that [Gammie (2001)](https://doi.org/10.1086/320631) derived.
 Runs A and C pass this check in a window of ten cooling times. **Both failed it in the first, shorter window**, and
-run B, with the finer mesh, is still running. So resolution is not tested yet. None of the runs has a magnetic field.
+the finer run B passes it in the original window. **The resolution test fails.**
+Changing from five to eight cells per initial scale height changes the mean
+sound speed beyond the registered limit. None of the runs has a magnetic field.
 
 The [protocol](PROTOCOL.md) fixes the setup and the limits. The equations are in section 8 of the
 [paper](../../../paper/final/main.pdf).
@@ -14,7 +16,7 @@ The [protocol](PROTOCOL.md) fixes the setup and the limits. The equations are in
 | C | 50 to 100 | 0.034 | 0.050 | 31.3% | 3.6% | **fail** |
 | C, longer | 100 to 300 | 0.051 | 0.050 | 2.2% | 3.0% | pass |
 | D, with dust | 50 to 100 | 0.093 | 0.100 | no limit | no limit | – |
-| B, finer mesh | 50 to 100 | | 0.100 | | | running |
+| B, finer mesh | 50 to 100 | 0.094 | 0.100 | 5.65% | 3.02% | pass |
 
 Times are in units of 1 / Ω. One orbit is 6.28.
 
@@ -25,6 +27,26 @@ Times are in units of 1 / Ω. One orbit is 6.28.
 - **Dust in run D.** Its layer has a height of 0.25, against 0.57 for the gas. In single cells the dust reaches 0.38 of the gas density. No
   clump lasts. One cell is as thick as the dust layer, so this height is not resolved well.
   The [dust-layer study](../dust-layers/README.md) continued this run. The fit passed for three grain sizes, but the wider box failed the height and energy checks.
+
+## Resolution at fixed cooling time
+
+Use the original interval 50 ≤ Ωt ≤ 100 for both A and B. The registered
+comparison divides the coarse value by the fine one. The stress ratios
+are 0.0823 and 0.0943, a difference of 12.7% against 15%. The sound
+speeds are 0.888 and 1.206 in units of the initial sound speed, a
+difference of **26.4% against 10%**. The gas is also thicker on the
+fine grid. Its mean height rises from 0.513 to 0.770 in units of H₀.
+The peak cell density in that window rises from 12.1 to 17,949 in
+code units. A peak in one cell cannot establish resolved fragmentation.
+
+B ended at Ωt = 100 after 71,034 steps with 529,434 cells. It passed
+the first balance check, so the protocol calls for no second window.
+The saved history includes both parts of the [restart](PROTOCOL.md#change-of-the-program-during-run-b-26-december-2026).
+All overlapping physical columns match through Ωt = 41.1, before the
+averaging window. Only elapsed time differs on the last common line.
+The reducer keeps the last sample at each repeated time. The 1,001 distinct
+times run from zero to 100 at spacing 0.1. The uncompressed history has
+SHA-256 `538e0cb351e35fa898b9539d2ea2346065db9a63640019ff174f169b2a85e406`.
 
 ## Output of the check
 
@@ -37,7 +59,12 @@ run a to t = 100: 130346 cells
   energy: 3.30e-02, limit 0.05: pass
   balance: 1.77e-01, limit 0.1: FAIL
   mass: 0.00e+00, limit 1e-09: pass
-run b is not complete
+run b to t = 100: 529434 cells
+  stress / pressure 0.0943 (expected 0.1000), of it gravity 0.44
+  speed of sound 1.206, height 0.770, densest 17949.0
+  energy: 3.02e-02, limit 0.05: pass
+  balance: 5.65e-02, limit 0.1: pass
+  mass: 0.00e+00, limit 1e-09: pass
 run c to t = 100: 130346 cells
   stress / pressure 0.0343 (expected 0.0500), of it gravity 0.74
   speed of sound 0.910, height 0.535, densest 5.9
@@ -48,6 +75,8 @@ run d to t = 100: 130346 cells
   stress / pressure 0.0926 (expected 0.1000), of it gravity 0.62
   speed of sound 0.970, height 0.574, densest 10.3
   height of the dust 0.248, largest ratio of dust to gas 0.38
+resolution, stress: 0.127, limit 0.15: pass
+resolution, sound: 0.264, limit 0.1: FAIL
 FAIL or incomplete
 ```
 

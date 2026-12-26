@@ -151,29 +151,64 @@ def pilots(folder):
     return samples
 
 
-def window(rows):
+def stats(part):
+    def avg(key):
+        return statistics.fmean(r[key] for r in part)
+
+    stress = avg("maxwell") + avg("reynolds")
+    return (avg("energy"), avg("maxwell"), stress, avg("y_fraction"),
+            stress / avg("pressure"))
+
+
+def window(rows, report=False):
     require([r["time"] for r in rows] == [i/4 for i in range(241)], "missing time in full history")
     win = rows[81:]
     initial = rows[0]["energy"]
     require(initial > 0, "missing magnetic perturbation")
-    checks = [limits(rows), max(r["energy"] for r in rows[:80]) > 20*initial,
-              max(r["face_rms"] for r in win) < 0.1]
-
-    def stats(part):
-        def avg(key):
-            return statistics.fmean(r[key] for r in part)
-
-        stress = avg("maxwell") + avg("reynolds")
-        return (avg("energy"), avg("maxwell"), stress, avg("y_fraction"),
-                stress / avg("pressure"))
-
+    peak = max(rows[:80], key=lambda r: r["energy"])
+    face = max(r["face_rms"] for r in win)
+    checks = {"budgets, mean field, centred divergence and positivity": limits(rows),
+              "growth before window": peak["energy"] > 20*initial,
+              "RMS face divergence": face < 0.1}
     blocks = [stats(win[i:i+40]) for i in range(0, 160, 40)]
-    for energy, maxwell, stress, fraction, _ in blocks:
-        checks.append(energy > 10*initial and maxwell > 0 and stress > 0 and fraction >= 0.1)
+    for i, (energy, maxwell, stress, fraction, _) in enumerate(blocks, 1):
+        checks[f"block {i} energy"] = energy > 10*initial
+        checks[f"block {i} Maxwell stress"] = maxwell > 0
+        checks[f"block {i} total stress"] = stress > 0
+        checks[f"block {i} variation in y"] = fraction >= 0.1
     first, second = stats(win[:80]), stats(win[80:])
-    for k in (0, 1):
-        checks.append(0 < first[k] and 0.5 <= second[k] / first[k] <= 2)
-    return all(checks), stats(win), blocks
+    if report:
+        print(f"Peak E / initial E {peak['energy']/initial:.6g} at {peak['time']:.2f}")
+        print(f"Maximum relative RMS face diagnostic in window {face:.6g}")
+    for k, label in enumerate(("E", "Maxwell")):
+        value = second[k] / first[k] if first[k] > 0 else None
+        checks[f"half-window ratio for {label}"] = value is not None and 0.5 <= value <= 2
+        if report:
+            print(f"Late / early {label}", "undefined" if value is None else f"{value:.6g}")
+    if report:
+        print("Run checks", "pass" if all(checks.values()) else "FAIL")
+        for key, passed in checks.items():
+            if not passed:
+                print("Failed", key)
+    return all(checks.values()), stats(win), blocks
+
+
+def compare(summaries, control):
+    """Test the signed stress of each seed before using the smaller one as a reference."""
+    bound = 0.2 * min(summaries[12, s][2] for s in (11, 29))
+    checks = [abs(control) < bound]
+    print(f"Absolute control stress {abs(control):.6g} against {bound:.6g}",
+          "pass" if checks[-1] else "FAIL")
+    for i, name in [(0, "energy"), (4, "stress / pressure")]:
+        low, high = [statistics.fmean(summaries[n, s][i] for s in (11, 29)) for n in (12, 16)]
+        if low <= 0:
+            print(f"Fine / coarse {name} undefined")
+            checks.append(False)
+            continue
+        checks.append(0.5 <= high / low <= 2)
+        print(f"Fine / coarse {name} {high / low:.6g} ({high:.6g} / {low:.6g})",
+              "pass" if checks[-1] else "FAIL")
+    return all(checks)
 
 
 def saturation(folder, inputs):
@@ -187,25 +222,18 @@ def saturation(folder, inputs):
         if case == "hydro":
             checks.append(limits(rows))
             stress = statistics.fmean(row["reynolds"] for row in rows[81:])
-            print(f"Hydrodynamic stress {stress:.6g}")
+            print(f"Hydrodynamic stress {stress:.6g}, control checks", "pass" if checks[-1] else "FAIL")
             continue
-        ok, summary, blocks = window(rows)
+        print(key)
+        ok, summary, blocks = window(rows, report=True)
         checks.append(ok)
         summaries[n, seed] = summary
-        print(f"{key}    E    Maxwell    total stress    y fraction    stress / pressure")
+        print("Interval    E    Maxwell    total stress    y fraction    stress / pressure")
         for i, block in enumerate(blocks):
             print(f"block {i+1}", *(f"{v:.6g}" for v in block))
         print("mean", *(f"{v:.6g}" for v in summary))
         print("block standard deviation", *(f"{statistics.stdev(v):.6g}" for v in zip(*blocks)))
-    checks.append(abs(stress) < 0.2 * min(summaries[12, s][2] for s in (11, 29)))
-    for i, name in [(0, "energy"), (4, "stress / pressure")]:
-        low, high = [statistics.fmean(summaries[n, s][i] for s in (11, 29)) for n in (12, 16)]
-        if low <= 0:
-            print(f"Fine / coarse {name} undefined")
-            checks.append(False)
-            continue
-        print(f"Fine / coarse {name} {high / low:.6g}")
-        checks.append(0.5 <= high / low <= 2)
+    checks.append(compare(summaries, stress))
     return all(checks)
 
 
