@@ -4103,3 +4103,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **12:29 UTC · Codex in Orca (user)**
 
 > what is the status of PRs? https://github.com/arm2arm/openmhd-rs-/pulls
+
+**12:32 UTC · Codex in Orca (user)**
+
+> list on what parts of project we are developing?
