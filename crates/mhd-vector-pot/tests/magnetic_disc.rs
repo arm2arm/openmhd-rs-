@@ -125,6 +125,60 @@ fn cooling_removes_only_heat_in_a_winding_field() {
     }
 }
 
+#[test]
+fn cooling_history_preserves_small_losses_after_large_ones() {
+    let mut c = config(16);
+    c.cells = [16; 3];
+    c.mean = [0.; 3];
+    c.orbit.shear = 0.;
+    let beta = 1. / 2048.;
+    let dt = beta / 16.;
+    let mut sim = ShearingBox::new_disc(
+        c,
+        Disc {
+            beta: Some(beta),
+            ..Disc::default()
+        },
+        |_| Initial {
+            pressure: 512.,
+            ..rest()
+        },
+    )
+    .unwrap();
+    // Independent analytic integral, plus the old accumulation order on
+    // the same two half steps. The uniform fluid has zero intercell work.
+    let mut naive = 0.;
+    let mut thermal = sim.snapshot().state[0].conserved[4];
+    let fraction = -(-dt / (2. * beta)).exp_m1();
+    for _ in 0..128 {
+        sim.step(dt).unwrap();
+        for _ in 0..2 {
+            let loss =
+                fraction * sim.mesh().volume() * (thermal / sim.mesh().volume() * (c.gamma - 1.))
+                    / (c.gamma - 1.);
+            thermal -= loss;
+            for _ in &sim.snapshot().state {
+                naive += loss;
+            }
+        }
+        assert!(
+            sim.snapshot()
+                .state
+                .iter()
+                .all(|s| s.conserved[4] == thermal)
+        );
+    }
+    let exact = 512. / (c.gamma - 1.) * -(-128. * dt / beta).exp_m1();
+    let error = sim.snapshot().exchange.cooled - exact;
+    let budget = sim.diagnostics().unwrap().budget[4];
+    println!(
+        "HISTORY naive={:.12e} corrected={error:.12e} budget={budget:.12e}",
+        naive - exact
+    );
+    small(error, 1e-11);
+    small(budget, 1e-11);
+}
+
 fn perturbed(nz: usize, boost: f64) -> ShearingBox {
     let c = Config {
         vertical_speed: boost,

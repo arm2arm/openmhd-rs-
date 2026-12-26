@@ -102,8 +102,38 @@ fn plus<const N: usize>(left: [f64; N], scale: f64, right: [f64; N]) -> [f64; N]
     std::array::from_fn(|i| left[i] + scale * right[i])
 }
 
+/// Neumaier summation. The correction stays local to a single reduction,
+/// so there is no hidden state to carry across step boundaries.
+#[derive(Clone, Copy, Default)]
+struct Sum {
+    main: f64,
+    correction: f64,
+}
+
+impl Sum {
+    fn add(&mut self, value: f64) {
+        let next = self.main + value;
+        self.correction += if self.main.abs() >= value.abs() {
+            (self.main - next) + value
+        } else {
+            (value - next) + self.main
+        };
+        self.main = next;
+    }
+
+    fn total(self) -> f64 {
+        self.main + self.correction
+    }
+}
+
 fn totals(state: &[CellState3]) -> Conservative {
-    state.iter().fold([0.; 5], |s, c| plus(s, 1., c.conserved))
+    let mut sums = [Sum::default(); 5];
+    for cell in state {
+        for (sum, component) in sums.iter_mut().zip(cell.conserved) {
+            sum.add(component);
+        }
+    }
+    sums.map(Sum::total)
 }
 
 /// The state and oriented ALE flux have the same transformation. The
@@ -163,11 +193,15 @@ impl ShearingBox {
         let fraction = -(-s.config.orbit.rate * dt / beta).exp_m1();
         let mean = s.config.mean_at(s.time);
         let q = mesh.recover(&s.state, mean, eos)?;
+        // Only add one box loss to the history per half step. Adding
+        // billions of small terms directly loses late-time heat.
+        let mut heat = Sum::default();
         for (cell, p) in s.state.iter_mut().zip(q) {
             let loss = fraction * mesh.volume * p.pressure / (s.config.gamma - 1.);
             cell.conserved[4] -= loss;
-            s.exchange.cooled += loss;
+            heat.add(loss);
         }
+        s.exchange.cooled += heat.total();
         Ok(())
     }
 
