@@ -296,7 +296,11 @@ fn a_divided_box_has_the_bits_of_a_whole_one() {
                 universe.sort().unwrap();
             }
         }
+        // To save a state changes nothing.
+        let (before, saved) = (universe.released, universe.released_now().unwrap());
+        assert_eq!(universe.released, before);
         universe.weigh().unwrap();
+        assert_eq!(universe.released, saved);
         let sums = (
             universe.energy(),
             universe.momentum(),

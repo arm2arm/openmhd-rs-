@@ -1292,16 +1292,14 @@ impl Graph {
             (peers, counts)
         });
         let mut found = vec![[0.0_f64; 2]; self.pieces.len()];
+        // The pieces of all processes follow each other in the same order.
+        let gathered = |found: &[[f64; 2]]| match &peers {
+            Some((peers, counts)) => joined_pieces(&**peers, counts, found),
+            None => found.to_vec(),
+        };
         // The sum of a product and the largest rest, as left by the pieces.
         let total = |found: &[[f64; 2]]| {
-            // The pieces of all processes follow each other in the same order.
-            let all;
-            let found = if let Some((peers, counts)) = &peers {
-                all = joined_pieces(&**peers, counts, found);
-                &all[..]
-            } else {
-                found
-            };
+            let found = gathered(found);
             let sum: f64 = found.iter().map(|piece| piece[0]).sum();
             let most = found.iter().fold(0.0, |most, piece| piece[1].max(most));
             (sum, most)
@@ -1315,6 +1313,21 @@ impl Graph {
                 own.fold(0.0, |most: f64, (r, v)| (r.abs() / v).max(most)),
             ]
         };
+        // What leaves one cell enters another, so only a sum of zero has a solution.
+        // Rounding in the large cells leaves a sum that is large for small ones. The
+        // iteration would first stop to improve and then diverge.
+        rest.par_chunks(PIECE)
+            .zip(self.volumes.par_chunks(PIECE))
+            .zip(&mut found)
+            .for_each(|((rest, volumes), found)| {
+                *found = [rest.iter().sum(), volumes.iter().sum()];
+            });
+        let [sum, volume] = gathered(&found).iter().fold([0.0; 2], |sum, piece| {
+            [sum[0] + piece[0], sum[1] + piece[1]]
+        });
+        rest.par_iter_mut()
+            .zip(&self.volumes)
+            .for_each(|(rest, own)| *rest -= sum / volume * own);
         smooth
             .par_chunks_mut(PIECE)
             .zip(rest.par_chunks(PIECE))
@@ -1458,4 +1471,63 @@ fn invert(m: [[f64; 3]; 3]) -> Option<[[f64; 3]; 3]> {
     Some(std::array::from_fn(|a| {
         std::array::from_fn(|b| cofactors[b][a] / determinant)
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Cells in clumps within clumps, as in a galaxy. The volumes differ by ten
+    /// orders of magnitude, and the changes of all volumes do not quite add up to zero.
+    #[test]
+    fn volumes_balance_in_cells_of_all_sizes() {
+        let mut state = 5_u64;
+        let mut random = || {
+            state = state
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            (state >> 11) as f64 / (1_u64 << 53) as f64
+        };
+        let sites: Vec<Vec3> = (0..6000)
+            .map(|k| {
+                let size = 0.99 * 10_f64.powf(-0.8 * f64::from(k % 5));
+                std::array::from_fn(|_| 0.5 + size * (random() - 0.5))
+            })
+            .collect();
+        let mesh = Mesh::new(&sites, Domain::cube(1.0, false)).unwrap();
+        let volumes: Vec<_> = mesh.shapes.iter().map(|shape| shape.volume).collect();
+        let weight = |index: u32| {
+            let face = &mesh.faces[index as usize];
+            if face.right == WALL {
+                0.0
+            } else {
+                (face.area / norm(face.offset)) as f32
+            }
+        };
+        let mut missing = vec![0.0; mesh.len()];
+        let part = |cell: u32| 1e-3 * volumes[cell as usize];
+        for face in mesh.faces.iter().filter(|face| face.right != WALL) {
+            let moved = (random() - 0.5) * part(face.left).min(part(face.right));
+            missing[face.left as usize] += moved;
+            missing[face.right as usize] -= moved;
+        }
+        missing.iter_mut().for_each(|value| *value += 1e-15);
+        let worst = |rest: &[f64]| {
+            let parts = rest.iter().zip(&volumes);
+            parts.fold(0.0, |most: f64, (rest, volume)| {
+                most.max(rest.abs() / volume)
+            })
+        };
+        let first = worst(&missing);
+        let x = Graph::new(&mesh, 0..mesh.len(), weight).solve(missing.clone(), None);
+        for (index, face) in (0..).zip(&mesh.faces).filter(|(_, f)| f.right != WALL) {
+            let (left, right) = (face.left as usize, face.right as usize);
+            let moved = f64::from(weight(index)) * (x[left] - x[right]);
+            missing[left] -= moved;
+            missing[right] += moved;
+        }
+        let last = worst(&missing);
+        println!("{first:.2e} {last:.2e}");
+        assert!(last < 1e-5 * first, "{first} {last}");
+    }
 }

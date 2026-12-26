@@ -496,8 +496,23 @@ impl Universe {
 
     /// Takes over the potential energy at the present scale factor.
     fn account(&mut self, potential: f64) {
-        self.released += 0.5 * (self.weighed + self.a) * (potential - self.potential);
+        self.released = self.released_with(potential);
         (self.potential, self.weighed) = (potential, self.a);
+    }
+
+    fn released_with(&self, potential: f64) -> f64 {
+        self.released + 0.5 * (self.weighed + self.a) * (potential - self.potential)
+    }
+
+    /// What [`Universe::released`] would be after [`Universe::weigh`]. Nothing
+    /// changes, so a program may call this at times that depend on its speed.
+    pub fn released_now(&self) -> Result<f64, CosmicError> {
+        if self.weighed < self.a
+            && let Some(potential) = self.gravity(true)?.potential
+        {
+            return Ok(self.released_with(potential));
+        }
+        Ok(self.released)
     }
 
     /// Updates the potential energy and [`Universe::released`]. This costs more
