@@ -1,7 +1,7 @@
 //! The timed steps of `galaxy-steps` with the work shared by all ranks.
 //!
-//! Arguments and results are those of `galaxy-steps`. Every rank holds the whole
-//! state, and rank 0 writes the files. See benchmarks/galaxy/node-scaling.
+//! Arguments and results are those of `galaxy-steps`. Each rank moves its own part of the gas and
+//! the particles, and all ranks print their times. See benchmarks/galaxy/node-scaling.
 #[path = "../../../crates/galaxy-sim/examples/galaxy-steps.rs"]
 #[allow(dead_code)]
 mod galaxy_steps;

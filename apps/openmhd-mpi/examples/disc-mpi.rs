@@ -1,7 +1,7 @@
 //! The disc of `disc` with the work shared by all ranks.
 //!
-//! Arguments and results are those of `disc`. Every rank holds the whole
-//! state, and rank 0 writes the files.
+//! Arguments and results are those of `disc`. The ranks divide the gas and the dust, and
+//! rank 0 writes the files. See benchmarks/discs/node-scaling.
 #[path = "../../../crates/galaxy-sim/examples/disc.rs"]
 #[allow(dead_code)]
 mod disc;

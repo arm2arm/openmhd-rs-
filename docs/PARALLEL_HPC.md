@@ -2,6 +2,24 @@
 
 OpenMHD-RS can run a simulation on MPI ranks, with one Rayon thread pool per rank. The original Rust entry points default to one thread. Independent REANA workflows exercise separate cases. Each MPI case launches real ranks working on the **same** physical problem. [Measurement protocol](../reana/m3/mpi_matrix.py) · [REANA execution policy](REANA.md).
 
+## Which layout for which program
+
+The programs without a magnetic field divide their work among ranks and threads as
+measured in the benchmarks. Their results do not depend on the layout, bit for bit.
+
+| program | what a rank owns | good layout | measured |
+| --- | --- | --- | --- |
+| `cosmic-box-mpi` | its gas cells and particles, and copies of the neighbours | one rank for each core, up to one for each plane of the Fourier mesh | [1 to 1,024 ranks](../benchmarks/cosmology/gas-box-ranks/README.md) |
+| `galaxy-mpi` | its stars and dark matter with their part of the tree, and the gas during its steps. All ranks know all bodies | 8 threads for each rank | [1 to 256 ranks](../benchmarks/galaxy/node-scaling/README.md) |
+| `disc-mpi` | its gas and dust, and planes of the Fourier grid. All ranks know all accelerations | @DISC@ | [1 to 256 ranks](../benchmarks/discs/node-scaling/README.md) |
+
+On one node with Open MPI use `--mca pml ob1 --mca btl vader,self`. Between nodes use
+`--mca pml ucx -x UCX_TLS=self,sysv,rc_v -x UCX_RNDV_THRESH=inf`, and `ud_v` in place of `rc_v` for a
+thousand ranks or more, because reliable connections run out. The magnetic solver described below
+still stores the whole mesh on every rank.
+
+## The magnetic solver and older examples
+
 The [3D gas and particle example](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-comparison)
 now has two Newton comparisons on 96 cores. The small synchronized
 tests exercise Peano–Hilbert face ownership, reciprocal tree work and
