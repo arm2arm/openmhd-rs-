@@ -2,7 +2,7 @@
 //! The radial neighbours change as rows slide past one another. All sites
 //! remain centroids by inversion symmetry, including at a change of contact.
 
-use super::{Config, Vec3};
+use super::{Config, Disc, Gravity, Vec3};
 use mhd_core::dot;
 
 #[derive(Clone, Copy, Debug)]
@@ -22,6 +22,7 @@ pub struct Mesh {
     pub(super) spacing: Vec3,
     pub(super) volume: f64,
     pub(super) faces: Vec<Face>,
+    pub(super) walls: bool,
     upper: isize,
     fraction: f64,
 }
@@ -109,6 +110,7 @@ impl Config {
             spacing: [a, b, c],
             volume,
             faces,
+            walls: false,
             upper,
             fraction,
         })
@@ -116,6 +118,60 @@ impl Config {
 }
 
 impl Mesh {
+    pub(super) fn for_disc(c: Config, disc: Disc, time: f64) -> Result<Self, String> {
+        let mut mesh = c.mesh(time)?;
+        mesh.walls = matches!(disc.gravity, Gravity::Stratified { .. });
+        Ok(mesh)
+    }
+
+    fn wall(&self, cell: usize, shift: [isize; 3]) -> bool {
+        if !self.walls || shift[2] == 0 {
+            return false;
+        }
+        let [nx, ny, nz] = self.config.cells;
+        let z = cell / (nx * ny);
+        (shift[2] < 0 && z == 0) || (shift[2] > 0 && z + 1 == nz)
+    }
+
+    // At a vertical wall reflect the adjacent cell. Bit k indicates
+    // odd parity of component k under reflection in the z plane.
+    pub(super) fn sample<const N: usize>(
+        &self,
+        i: usize,
+        shift: [isize; 3],
+        odd: u8,
+        get: impl Fn(usize) -> [f64; N],
+    ) -> [f64; N] {
+        if self.wall(i, shift) {
+            let v = get(i);
+            std::array::from_fn(|k| if odd & (1 << k) == 0 { v[k] } else { -v[k] })
+        } else {
+            get(self.adjacent(i, shift))
+        }
+    }
+
+    pub(super) fn contact_count(&self) -> usize {
+        let [nx, ny, nz] = self.config.cells;
+        nx * ny * (nz * self.faces.len() + usize::from(self.walls))
+    }
+
+    // Positive-z faces supply the upper wall. Append one outward-facing
+    // lower wall per column, with no neighbour across either boundary.
+    pub(super) fn contact(&self, id: usize) -> (usize, Face, Option<usize>) {
+        let count = self.config.cells.into_iter().product::<usize>() * self.faces.len();
+        if id >= count {
+            let mut bottom = *self.faces.last().unwrap();
+            bottom.shift[2] = -1;
+            bottom.offset[2] = -bottom.offset[2];
+            bottom.normal[2] = -1.;
+            return (id - count, bottom, None);
+        }
+        let i = id / self.faces.len();
+        let f = self.faces[id % self.faces.len()];
+        let j = (!self.wall(i, f.shift)).then(|| self.adjacent(i, f.shift));
+        (i, f, j)
+    }
+
     pub fn volume(&self) -> f64 {
         self.volume
     }
@@ -168,8 +224,8 @@ impl Mesh {
     pub(super) fn binomial(&self, values: &[[f64; 4]], axis: usize) -> Vec<[f64; 4]> {
         super::parallel::map(values.len(), |i| {
             let pair = |shift: [isize; 3]| -> [f64; 4] {
-                let a = values[self.adjacent(i, shift)];
-                let b = values[self.adjacent(i, shift.map(|v| -v))];
+                let a = self.sample(i, shift, super::POLAR, |j| values[j]);
+                let b = self.sample(i, shift.map(|v| -v), super::POLAR, |j| values[j]);
                 std::array::from_fn(|k| 0.5 * (a[k] + b[k]))
             };
             let side = match axis {
@@ -192,11 +248,12 @@ impl Mesh {
     pub(super) fn gradient<const N: usize>(
         &self,
         cell: usize,
+        odd: u8,
         get: impl Fn(usize) -> [f64; N],
     ) -> [[f64; N]; 3] {
         let diff = |s: [isize; 3]| -> [f64; N] {
-            let plus = get(self.adjacent(cell, s));
-            let minus = get(self.adjacent(cell, s.map(|n| -n)));
+            let plus = self.sample(cell, s, odd, &get);
+            let minus = self.sample(cell, s.map(|n| -n), odd, &get);
             std::array::from_fn(|i| plus[i] - minus[i])
         };
         let [a, b, c] = self.spacing;
