@@ -58,7 +58,9 @@ jobs:
 
           def run(ranks, name, *words):
               command = [str(runtime / "bin/mpiexec"), "-n", str(ranks), str(folder / name), *words]
-              return subprocess.run(command, env=env, check=True, text=True, stdout=subprocess.PIPE).stdout
+              # UCX finds no usable network device on these machines.
+              shared = env | {"UCX_TLS": "self,sm,tcp"}
+              return subprocess.run(command, env=shared, check=True, text=True, stdout=subprocess.PIPE).stdout
 
           states = []
           for ranks in (1, 2):
