@@ -6,6 +6,21 @@ the last 82 steps. The nodes have two Xeon Platinum 8352Y processors with 32 cor
 
 ## Speed
 
+One thread per process, with the program of the second part:
+
+<!-- replay: python3 table.py scaling -->
+
+| processes | nodes | seconds per step | times faster than one |
+| --- | --- | --- | --- |
+| 1 | 1 | 26.80 | 1 |
+| 4 | 1 | 7.37 | 3.64 |
+| 16 | 1 | 2.24 | 11.9 |
+| 64 | 1 | 0.96 | 27.9 |
+| 96 | 2 | 0.78 | 34.4 |
+| 256 | 4 | 0.48 | 55.9 |
+
+**From 1 to 96 processes the disc runs 34 times faster.** Most of the loss is within one node, where the cores share the memory.
+
 Seconds per step with all cores of the node, or 48 of 64 on each node in the row with 96 processes:
 
 <!-- replay: python3 table.py layouts -->
@@ -20,15 +35,12 @@ Seconds per step with all cores of the node, or 48 of 64 on each node in the row
 | 4 | 8 | 8 | – | 0.70 | 0.31 |
 | 4 | 64 | 1 | – | – | 0.48 |
 
-With 16 processes of one thread, on 16 of the 64 cores of a node, a step takes 2.24 s.
-
 **Eight threads per process are the best choice.** With them one node is 1.8 times faster than the
-program before, and four nodes are 2.7 times faster than one. With one thread per process, 256 processes
-are 4.7 times faster than 16.
+program before, and four nodes are 2.7 times faster than one. Compared with a single core they are 87 times faster.
 
 ## Limits
 
-1. **Holds.** All eight runs of the second part end in the same file, byte for byte. Its digest is
+1. **Holds.** All ten runs of the second and third part end in the same file, byte for byte. Its digest is
    `b533841b6edee15e8c6197fe5f820fbc1f3cb4c45c2dcf0e7686b4a653281955`. The six runs of the first part agree with
    each other as well, with `a8d3f2fb…`.
 2. **Holds.** The total mass, 0.9975947263, and the mass of the dust, 9.9759472625e-3, are those of the program

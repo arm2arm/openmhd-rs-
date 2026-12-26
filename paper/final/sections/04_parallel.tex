@@ -71,7 +71,9 @@ Figure~\ref{fig:ranks} shows the result. One step of the box with $128^3$ gas ce
 one process to $5.7$~s on 96 and $2.5$~s on 256. This is $64$ and $148$ times faster, an efficiency of $67\%$ and $58\%$. Most of the loss is within one node, where the cores share the memory: from one full node to four the efficiency is $84\%$. With 1\,024
 processes on the same 256 cores the box still runs, but a step takes $6.6$~s. The merger is much smaller. Its step falls from $47.5$~s on
 one process to $1.8$~s on 96, $27$ times faster, and then gains little: each rank has only about $1\,000$ gas cells, and splitting and merging cells
-still needs the whole mesh. Eight threads per rank serve it better. Four nodes then take $0.74$~s. @DISCTEXT@
+still needs the whole mesh. Eight threads per rank serve it better. Four nodes then take $0.74$~s. The disc of gas and dust with
+$5\times10^5$ cells falls from $26.8$~s to $0.78$~s on 96 processes, $34$ times faster. Four nodes with eight threads per rank take $0.31$~s. The program before
+needed $1.52$~s on one node.
 
 \subsection{Rank-owned TreePM}
 \label{sec:treepm}

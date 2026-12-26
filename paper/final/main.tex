@@ -59,13 +59,12 @@ E-mail: \texttt{akhalatyan@aip.de}. Coauthors to be confirmed;
 
 \begin{abstract}
 Ideal magnetohydrodynamics on a moving Voronoi mesh can evolve a vector potential. We present OpenMHD-RS, an independent Rust
-implementation of the method of Springel, Mayer and Pakmor (2026), built in an
-auditable human--AI workflow: limits are fixed before each test, and failures stay on
-record. A fixed or rigidly moving 2.5D reference passes 214 cases and 58 checks. In three
+implementation of the method of Springel, Mayer and Pakmor (2026), built in a
+human--AI workflow: limits are fixed before each test, and failures stay on record. A fixed or rigidly moving 2.5D reference passes 214 cases and 58 checks. In three
 dimensions a moving helix converges at order 2.57. Oblique Alfv\'en waves on fixed
 and rigidly moving cells have errors of 0.17--1.96 per cent at $64^3$; on deforming cells they
 converge up to $32^3$, with $64^3$ running. Self-gravitating waves with cells that
-split, merge and keep individual time steps stay within 1.51 per cent of the solution, and the linear
+split and merge stay within 1.51 per cent of the solution, and the
 magnetorotational instability grows within 0.1 per cent of theory. Results are bit-identical on
 one to eight nodes; dark matter gains a factor of 5.4 and magnetized gas 2.4. A
 separate gas solver without magnetic fields runs 64 times faster on 96 processes than on one. It adds cooling, star formation and supernova

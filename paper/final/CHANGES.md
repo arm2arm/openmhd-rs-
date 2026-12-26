@@ -8,6 +8,7 @@
   `benchmarks/discs/node-scaling`. Drawn by `figures/make_ranks.py`.
 - §5: the box with 128³ gas cells and as many dark matter particles has reached z = 0 within all registered limits. The maps, the curves and the table
   now compare 32³, 64³ and 128³ cells.
+- §7: a pair of barred galaxies with four times as many particles, with and without a black hole. The bar is again stronger and slower with the black hole. Source: `benchmarks/galaxy/bar`.
 
 **Changed to match**: abstract, findings, limitations, conclusions and provenance. The limit that every rank stores the whole mesh now holds for the
 magnetic solver only.
