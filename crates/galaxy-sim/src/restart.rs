@@ -257,9 +257,14 @@ fn write(path: &Path, bytes: &[u8]) -> Result<(), Error> {
 
 impl DiscBox {
     /// The state as bytes.
+    ///
+    /// # Panics
+    ///
+    /// If several processes divide it, see [`DiscBox::unite`].
     pub fn to_bytes(&self) -> Vec<u8> {
         let mut out = Writer(Vec::new());
         let gas = &self.gas;
+        assert!(gas.part().is_none(), "the cells are not united");
         out.count(DISC);
         let setup = self.setup();
         out.count(setup.len() as u64);

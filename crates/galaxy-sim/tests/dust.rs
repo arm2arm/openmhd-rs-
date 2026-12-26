@@ -517,6 +517,7 @@ fn processes_share_the_dust() {
         for _ in 0..5 {
             disc.step(1.0).unwrap();
         }
+        disc.unite().unwrap();
         (disc.gas.cells, disc.dust.unwrap().cells)
     };
     let alone = run();

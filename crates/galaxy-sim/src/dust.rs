@@ -191,7 +191,8 @@ impl Dust {
 
     /// Shortest time in which dust crosses a cell or spreads over it.
     pub fn courant(&self, gas: &Gas, velocities: &[Vec3]) -> f64 {
-        let times = (0..self.cells.len()).into_par_iter().map(|cell| {
+        // Copies of cells of other processes do not have all their faces here.
+        let times = gas.own().into_par_iter().map(|cell| {
             let wind = norm(sub(self.cells[cell].velocity(), velocities[cell]));
             let size = gas.thickness(cell);
             size / (wind + self.diffusion / size)

@@ -7,7 +7,7 @@
 
 use crate::{
     dust::{Dust, Grains, Stopping},
-    gas::{Conserved, Gas, GasError, OWED, sorted},
+    gas::{Conserved, Gas, GasError, OWED, sorted, summed},
     layer::Layer,
     system::{SORT, settle},
     vector::{Vec3, dot, scale},
@@ -104,6 +104,7 @@ pub struct DiscBox {
     pub orbit: Orbit,
     pub limits: Limits,
     pub physics: Physics,
+    /// Several processes divide the gas and the dust until [`DiscBox::unite`].
     pub gas: Gas,
     pub dust: Option<Dust>,
     pub time: f64,
@@ -184,26 +185,24 @@ impl DiscBox {
     /// Finds the gravity at the present places.
     pub(crate) fn attract(&mut self) -> Result<(), DiscError> {
         let (gas, domain) = (&self.gas, self.gas.domain);
-        let matter: Vec<[f64; 4]> = (0..gas.len())
-            .into_par_iter()
-            .map(|cell| {
-                let [x, y, z] = domain.wrap(gas.center(cell));
-                let dust = self.dust.as_ref().map_or(0.0, |dust| dust.cells[cell].mass);
-                [x, y, z, gas.cells[cell].mass + dust]
-            })
-            .collect();
+        let matter = gas.everywhere(|cell| -> [f64; 4] {
+            let [x, y, z] = domain.wrap(gas.center(cell));
+            let dust = self.dust.as_ref().map_or(0.0, |dust| dust.cells[cell].mass);
+            [x, y, z, gas.cells[cell].mass + dust]
+        });
         (self.pull, self.potential) = if let Some((layer, constant)) = self.physics.gravity {
             let found = layer.pull(&domain, &matter, constant);
             let found = found.map_err(DiscError::Gravity)?;
             (found.acceleration, found.potential)
         } else {
-            (vec![[0.0; 3]; gas.len()], vec![0.0; gas.len()])
+            (vec![[0.0; 3]; matter.len()], vec![0.0; matter.len()])
         };
         if self.physics.vertical {
             let square = self.orbit.rate * self.orbit.rate;
-            for (pull, row) in self.pull.iter_mut().zip(&matter) {
+            let pulls = self.pull.par_iter_mut().zip(&matter);
+            pulls.for_each(|(pull, row)| {
                 pull[2] -= square * (row[2] - 0.5 * domain.width[2]);
-            }
+            });
         }
         Ok(())
     }
@@ -258,11 +257,27 @@ impl DiscBox {
         if self.physics.cooling == Cooling::None {
             return;
         }
-        for q in &mut self.gas.cells {
-            let change = heat(q) - q.thermal();
-            q.energy += change;
-            self.cooled -= change;
+        let change = |q: &Conserved| heat(q) - q.thermal();
+        let own = &self.gas.cells[self.gas.own()];
+        self.cooled -= summed(own, |q| change(q));
+        let cells = self.gas.cells.par_iter_mut();
+        cells.for_each(|q| q.energy += change(q));
+    }
+
+    /// Gives every process all cells again. All processes must call this together,
+    /// before they read more than the time.
+    pub fn unite(&mut self) -> Result<(), DiscError> {
+        if self.gas.part().is_none() {
+            return Ok(());
         }
+        noted("gas unite", || {
+            if let Some(dust) = &mut self.dust {
+                let rows = self.gas.everywhere(|cell| dust.cells[cell].row());
+                dust.cells = rows.into_par_iter().map(Grains::from_row).collect();
+            }
+            self.gas = self.gas.unite().map_err(DiscError::Gas)?;
+            Ok(())
+        })
     }
 
     /// Puts the cells in order along a Peano–Hilbert curve. See [`crate::system::System::sort`].
@@ -277,27 +292,20 @@ impl DiscBox {
     }
 
     /// Advances by one step that ends at `end` at the latest. Several processes
-    /// divide the gas and the dust for the most expensive part.
+    /// divide the gas and the dust, see [`DiscBox::unite`].
     pub fn step(&mut self, end: f64) -> Result<(), DiscError> {
         if self.steps.is_multiple_of(SORT) {
+            self.unite()?;
             self.sort()?;
         }
         let shared = current().is_some_and(|peers| peers.size() > 1);
-        if shared {
+        if shared && self.gas.part().is_none() {
             self.gas = noted("gas divide", || self.gas.divide()).map_err(DiscError::Gas)?;
             if let Some(dust) = &mut self.dust {
                 dust.cells = self.gas.here(&dust.cells);
             }
         }
-        let done = noted("gas", || self.flow(end));
-        if shared {
-            if let Some(dust) = &mut self.dust {
-                let rows = self.gas.everywhere(|cell| dust.cells[cell].row());
-                dust.cells = rows.into_iter().map(Grains::from_row).collect();
-            }
-            self.gas = noted("gas unite", || self.gas.unite()).map_err(DiscError::Gas)?;
-        }
-        let dt = done?;
+        let dt = noted("gas", || self.flow(end))?;
         self.cool(dt);
         noted("gravity", || self.attract())?;
         self.turn(0.5 * dt);

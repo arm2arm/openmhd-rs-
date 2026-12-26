@@ -9,7 +9,7 @@ use crate::{
     vector::{Vec3, add, dot, norm, scale, shift, sub},
     voronoi::{Domain, Face, Mesh, MeshError, Shape, WALL},
 };
-use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, timed};
+use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, share_joined, timed};
 use rayon::prelude::*;
 use std::{num::NonZeroUsize, ops::Range, sync::Arc};
 
@@ -1166,6 +1166,20 @@ fn riemann(left: &Primitive, right: &Primitive, normal: Vec3, gamma: f64) -> Row
 /// The first values of a table in another order.
 pub(crate) fn sorted<T: Copy>(order: &[usize], all: &[T]) -> Vec<T> {
     order.iter().map(|&i| all[i]).collect()
+}
+
+/// The sum over the own cells of all processes. It does not depend on their number,
+/// since pieces of [`PIECE`] cells are added first.
+pub(crate) fn summed(own: &[Conserved], value: impl Fn(&Conserved) -> f64 + Sync) -> f64 {
+    let pieces = own.par_chunks(PIECE);
+    let pieces: Vec<f64> = pieces.map(|cells| cells.iter().map(&value).sum()).collect();
+    let pieces = match current().filter(|peers| peers.size() > 1) {
+        None => pieces,
+        Some(peers) => {
+            share_joined(&*peers, pieces).unwrap_or_else(|error| panic!("lost contact: {error}"))
+        }
+    };
+    pieces.iter().sum()
 }
 
 /// Least thermal energy of a cell for [`Gas::floor`].

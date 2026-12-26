@@ -239,8 +239,12 @@ fn processes_that_share_the_box_change_nothing() {
             let phase = TAU * (x[0] + 2.0 * x[1]);
             orbiting(d, x, 1.0 + 0.3 * phase.sin(), [0.1 * phase.cos(), 0.0], 0.3)
         });
-        (0..6).for_each(|_| disc.step(1.0).unwrap());
-        (disc.gas.sites, disc.gas.cells)
+        disc.physics.cooling = Cooling::Beta(2.0);
+        disc.steps = 61;
+        (0..7).for_each(|_| disc.step(1.0).unwrap());
+        disc.unite().unwrap();
+        assert!(disc.cooled > 0.0);
+        (disc.gas.sites, disc.gas.cells, disc.cooled)
     };
     let alone = run(0);
     for size in [2, 5] {
