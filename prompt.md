@@ -4243,3 +4243,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **23:31 UTC · Codex in Orca (user)**
 
 > ok add to paper and blog this
+
+**23:32 UTC · Codex in Orca (user)**
+
+> in parallel do p0-p2
