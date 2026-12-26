@@ -19,6 +19,7 @@ pub mod operators;
 pub mod operators3;
 pub mod passive;
 mod projected_rate;
+pub mod shearing;
 pub mod transport;
 
 use std::f64::consts::{PI, TAU};

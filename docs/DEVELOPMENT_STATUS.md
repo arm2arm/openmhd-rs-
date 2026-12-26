@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**26 December 2026 UTC · M0–M5**
+**26 December 2026 UTC · M0–M5 and the first magnetic disc boundaries**
 
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)
@@ -16,6 +16,7 @@ a magnetized cosmological volume or a galaxy merger.
 | [Coupled 2.5D reference](../crates/mhd-vector-pot/src/general.rs) | Gas and a vector potential, with three vector components on a 2D grid | The [accepted profile](../tests/reference/m1_final_acceptance/acceptance.json) is periodic, fixed or rigidly moving. Acceptance applies to the named configuration. |
 | [Moving 3D solver](../crates/mhd-vector-pot/src/moving3.rs) | Five conservative gas integrals, a three-component potential A and a cleaning scalar φ at cell centroids | Rebuilds B from the periodic mean and a discrete curl of A. Checks divergence with cell least squares, arithmetic face averages and limited face reconstruction. |
 | [Constrained transport](../crates/mhd-vector-pot/src/ct.rs) | Magnetic fluxes on a fixed or rigid Voronoi mesh | Independent [2.5D comparator](M1_CT_COMPARATOR.md). It supplies no evidence for a deforming 3D calculation. |
+| [Ideal magnetic shearing box](../crates/mhd-vector-pot/src/shearing.rs) | Gas, a residual vector potential, cleaning scalar and winding mean field on regular sliding Voronoi rows | [Horizontal boundary controls](../benchmarks/discs/magnetic-shear/README.md) in 2.5D and 3D. Periodic in y and z, with prescribed motion and synchronized steps. |
 
 The [moving-face solver](../crates/mhd-core/src/lib.rs) uses HLLD with HLL fallback.
 Each shared gas flux enters the two neighbouring cells with opposite signs.
@@ -74,7 +75,7 @@ The wider run also fails its energy check.
 
 ## Roadmap at a glance
 
-The [roadmap](ROADMAP.md) has **114 of 142 items checked**, including **92 of 92**
+The [roadmap](ROADMAP.md) has **117 of 142 items checked**, including **92 of 92**
 for M0–M5. A checked item may record a scoped decision with failed limits.
 The counts measure neither general scientific validity nor time remaining.
 
@@ -86,7 +87,7 @@ The counts measure neither general scientific validity nor time remaining.
 | M3 · MPI and Rayon | 16/16 | 0 | Closed by the owner on 25 December 2026 with a [limit](ROADMAP.md#later-work-on-distribution): every process still stores the state and the measures of all cells. In an earlier [memory measurement](../benchmarks/m3/near-faces/README.md) the largest rank used 5.9 GB on eight nodes. |
 | M4 · refinement, clocks and gravity | 15/15 | 0 | The linear MRI and adaptive slab checks now have their wave prerequisite. Stronger collapse and turbulent magnetic shear remain outside this scope. |
 | M5 · release | 6/6 | 0 | [m5-science-v1](M5_RELEASE.md) reproduces the eleven core benchmark families. The release record preserves the Mac grid replay discrepancy. A binary distribution needs its own review. |
-| M6a · razor-thin discs | 1/10 | 9 | The magnetic shearing boundary, transport and comparisons remain open. |
+| M6a · razor-thin discs | 4/10 | 6 | Horizontal magnetic shear passes on the affine lattice. Sheet gravity, transport coefficients, instability and saturation comparisons remain open. The cooling check is in the separate gas code. |
 | M6b · stratified gas and dust | 4/10 | 6 | Drag, dust transport and the vacuum gravity control are tested. Vertical structure and turbulent settling need further checks. |
 | C1 · dark matter | 4/10 | 6 | 128³ reaches redshift zero. Matched initial conditions, force and time convergence, and independent power and halo statistics remain open. |
 | C2 · gas plus dark matter | 13/18 | 5 | Gas work and shock heating, sampling, magnetic expansion and a matched 3D box. |
@@ -127,10 +128,17 @@ The [local disc code](../crates/galaxy-sim/src/disc.rs) has sliding gas boundari
 vertical tides, self-gravity, cooling and dust drag. The [linear magnetic instability](../benchmarks/m4/orbital-wave/README.md)
 uses a separate solver and suppresses variation along the orbit.
 
+The [magnetic shear tests](../benchmarks/discs/magnetic-shear/README.md)
+now include variation along the orbit. At 64² the relative magnetic
+error is 0.15% for an Alfvén wave and 0.32% for a pattern carried across
+the boundary. At 32³ the larger field-component error in the winding
+wave is 1.27%. All three final MPI checkpoints match across one and
+two ranks and a restart between the two layouts. Each rank stores the full state.
+
 | Target | Present scope | Work still needed |
 | --- | --- | --- |
 | [Rendon Restrepo et al. 2025](https://arxiv.org/abs/2503.13136) and [Rendon Restrepo & Gressel 2026](https://arxiv.org/abs/2510.10070) | Gas and dust settling experiments, a fitted height model and vacuum gravity controls in a local box | Resolve the thinner layers and establish independence of width and resolution. These tests are hydrodynamic. |
-| Local magnetized shear and self-gravity | Linear MRI and shearing gas tests separately | Carry A, the cleaning scalar, mean field and auxiliary grid across sliding boundaries. Verify magnetic flux, divergence, energy and growth before testing turbulent saturation. |
+| [Gressel & Ziegler horizontal shear](https://arxiv.org/pdf/astro-ph/0701903) | Smooth ideal-MHD controls on a prescribed moving lattice, including shear work, winding and radial transport | Couple the appropriate gravity and cooling. Stratified simulations also need a vertical magnetic boundary prescription. Full 3D MRI growth and saturation in this box are open. |
 | [Gressel et al. 2015](https://arxiv.org/abs/1501.05431) and [2020](https://arxiv.org/abs/2005.03431) | No global disc wind simulation | Global wind geometry and boundaries, Ohmic and ambipolar diffusion with heating, and ionization chemistry. The later model also needs stellar irradiation, radiation transport and thermochemistry. |
 
 See the [disc method review](galaxy/M6_DISC_METHODS.md) for the distinction between local

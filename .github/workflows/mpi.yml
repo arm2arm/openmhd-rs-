@@ -48,9 +48,9 @@ jobs:
           subprocess.run(["cargo", "build", *manifest, "--release"], env=env, check=True)
           subprocess.run(["cargo", "test", *manifest, "--release", "--lib"], env=env, check=True)
 
-          # Two programs run for real: two processes with two threads each must
+          # Three programs run for real: two processes with two threads each must
           # give the same state as one process with one thread.
-          examples = ["moving-wave-mpi", "jeans-refinement-mpi"]
+          examples = ["moving-wave-mpi", "jeans-refinement-mpi", "magnetic-shear-mpi"]
           names = [word for name in examples for word in ("--example", name)]
           large = ["--features", "large-geometry-budget"]
           subprocess.run(["cargo", "build", *manifest, "--release", *large, *names], env=env, check=True)
@@ -73,4 +73,14 @@ jobs:
               text = run(ranks, examples[1], *f"gas 8 through adaptive 1 6 {ranks}".split())
               states.append([line for line in text.splitlines() if line.startswith(("STATE", "END"))])
           assert len(states[0]) == 2 and states[0] == states[1], f"different waves: {states}"
+
+          # The radial contacts realign at step 64. Restart immediately before
+          # the change, then require a byte-identical complete checkpoint.
+          single, double, part, resumed = [runtime / f"shear-{name}.bin"
+                                            for name in ("single", "double", "part", "resumed")]
+          for ranks, step, source, target in [(1, 96, "-", single), (2, 96, "-", double),
+                                               (1, 63, "-", part), (2, 96, part, resumed)]:
+              text = run(ranks, examples[2], "alfven", "8", str(ranks), str(step), str(source), str(target))
+              assert any(line.startswith(f"END alfven 8 {step} ") for line in text.splitlines()), text
+          assert single.read_bytes() == double.read_bytes() == resumed.read_bytes(), "shear restart differs"
           PY

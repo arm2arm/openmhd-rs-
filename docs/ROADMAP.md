@@ -782,7 +782,7 @@ faster but remains replicated, and this 64-plane test uses at most 64 ranks.
   Closed on 26 December 2026 after the [full-period wave decision](../benchmarks/m2/deforming-ladder/c4/README.md).
   The scope is a linear mode with no orbital variation and a moderately compressed slab. Higher contrast still fails positivity.
   Development and small tests may start before M2 is accepted (owner decision, 24 December 2026). This item closes only after the full-period C02 waves pass.
-  An MRI test without variation along the orbit is enough here (owner decision, 24 December 2026). [That test passes](../benchmarks/m4/orbital-wave/README.md): at 32³ the growth rate is within 0.1% of theory. [Magnetic collapse passes too](../benchmarks/m4/magnetic-collapse/README.md): a slab that reaches 3.3 times the mean density while cells split and merge, with errors of at most 1.8% at 32³. Full 3D MRI needs shear-periodic boundaries, which are planned under M6.
+  An MRI test without variation along the orbit is enough here (owner decision, 24 December 2026). [That test passes](../benchmarks/m4/orbital-wave/README.md): at 32³ the growth rate is within 0.1% of theory. [Magnetic collapse passes too](../benchmarks/m4/magnetic-collapse/README.md): a slab that reaches 3.3 times the mean density while cells split and merge, with errors of at most 1.8% at 32³. Full 3D MRI remains to be tested with the [M6 shear boundary](../benchmarks/discs/magnetic-shear/README.md).
   All twelve [crossed-field controls](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/crossed/INDUCTION.md#measurements-on-20-december-2026) exceeded the independent divergence limit at the first close. With a [common finer clock](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/crossed/RESOLUTION.md#measurements-on-20-december-2026), all three peak and RMS errors grew from 16³ to 32³ at all four times, even on fixed cells without gravity. Separate gas clock and field reconstruction errors before interpreting amplification.
   The [fixed-grid time study](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/crossed/TIME.md#measurements-on-20-december-2026) found second-order temporal self-convergence while all 72 evolved samples failed the three independent peak limits. A Fourier reconstruction reproduced both linear divergence measurements within 3.51e−15. Investigate the spatial curl and short waves before extending this case.
 
@@ -848,8 +848,14 @@ length. Cooling removes internal energy at the rate $U/\tau_c$, with
 $\Omega\tau_c$ from 1 to 50. M6a builds on the accepted 2.5D vector-potential
 solver (M1).
 
-- [ ] Shearing-sheet source terms (Coriolis and tidal forces) and shear-periodic boundaries for the moving Voronoi mesh.
-- [ ] Vector-potential and gauge consistency across the shear-periodic boundary, including the imposed mean toroidal field, the cleaning scalar and the auxiliary grid. This is the main technical risk.
+On 26 December the owner started the magnetic boundary work. The
+[registered controls and results](../benchmarks/discs/magnetic-shear/README.md)
+cover a regular Voronoi lattice advected by the background shear, with
+periodic y and z and synchronized steps. The solver has its own update
+for the potential. It has no disc gravity or cooling yet.
+
+- [x] Shearing-sheet source terms (Coriolis and tidal forces) and shear-periodic boundaries for this moving Voronoi lattice.
+- [x] Vector-potential and gauge consistency across this boundary, including the imposed mean toroidal field, the cleaning scalar and the affine auxiliary grid. Independent offset and boost controls pass.
 - [ ] Self-gravity of the razor-thin gas disc coupled to the MHD update. This needs a 2D FFT Poisson solve with the kernel $\Phi_k=-2\pi G\Sigma_k/|k|$ on the shear-periodic domain, plus deposit from Voronoi cells to the FFT grid and interpolation back. Before each transform the paper shifts the density back to the last time the domain was periodic (its Section 2.3). The periodic particle-mesh gravity in the `cosmology` crate (PRs #91–#93) is the starting point. It is 3D and fully periodic, so the 2D kernel, the shear shift and the cell deposit are new.
 - [x] β-cooling, $t_{\rm cool}=\beta/\Omega$. [Tested in the 3D gas box](../benchmarks/discs/shearing-box/README.md).
 - [ ] Explicit Ohmic resistivity for the paper's resistive runs. Its Section 4 varies the magnetic Reynolds number from 10 to 5000. Its ideal runs rely on grid diffusion.
@@ -857,14 +863,14 @@ solver (M1).
 
 Dependencies and blockers:
 
-- M1's acceptance covers periodic, single-process, fixed or rigid 2.5D meshes. A mesh that follows the shear flow deforms continuously, which is outside that scope. M6a needs a deforming-mesh qualification for shear flow, or a declared mesh-motion choice with its own gates.
+- M1's acceptance covers periodic, single-process, fixed or rigid 2.5D meshes. The M6a affine motion has its own checks. Irregular motion, shocks and the coupled application need further qualification.
 - With AREPO's default scheme, Zier & Springel (2022) found grid noise once strong shear left the mesh unstructured. Higher-order integration of the face fluxes corrected it. [arXiv:2205.07916](https://arxiv.org/abs/2205.07916)
 - Gravitoturbulence is shock-dominated and cooled, so pressure robustness applies here too. The opt-in dual-energy closure is available in the 2.5D and 3D drivers. Its energy adjustment needs a separate ledger.
 - The paper's runs use $2048^2$ cells (51 per initial scale height) in a box 40 scale heights wide. Runs of that size need the parallel 2.5D path from M3.
 
 Validation outline. Its gates are frozen before runs:
 
-- [ ] Shearing-sheet controls: steady shear flow across the shear-periodic boundary, epicyclic oscillations, and hydrodynamic and magnetised shearing waves with analytic solutions. Record mass, momentum, mean toroidal flux and the energy budget, including work done by the shearing boundaries, with independent magnetic-divergence diagnostics.
+- [x] Steady shear, epicycles, hydrodynamic and magnetic waves and advection of a magnetic pattern across the radial edge on the affine lattice. The [measured budgets](../benchmarks/discs/magnetic-shear/README.md#measurements) include mass, momentum, mean field, energy, boundary work and two divergence operators. The independent face diagnostic is nonzero and decreases on the 3D ladder.
 - [ ] Linear gravitational instability: axisymmetric growth rates and oscillation frequencies against the dispersion relation as a function of Toomre $Q$ (the paper's Appendix A), then non-axisymmetric waves. The paper's test is isothermal, so it needs an isothermal closure or the adiabatic form of the dispersion relation.
 - [ ] Saturated hydrodynamic gravitoturbulence: the stress parameter α against the cooling-time energy-balance relation for $\gamma=5/3$ and 2, as in the paper's Fig. 1, and the mean $Q$. The paper describes fragmentation as stochastic and resolution dependent, so its boundary is a comparison only.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
@@ -887,7 +893,7 @@ Paper I describes paper II as hydrodynamical, so the first M6b target needs no m
 - [ ] Self-gravity of gas plus dust with shear-periodic horizontal boundaries and vacuum vertical boundaries. Preserve the gravity of the horizontal mean layer. Compare the centred and displaced Gaussian columns and the horizontal cosine product in Eqs. 16 and 20 of the [Poisson paper](https://arxiv.org/html/2510.10070v2).
 - [ ] Specify diffusion of the dust-to-gas ratio (diffusion with a constant coefficient [is tested](../benchmarks/discs/dust/README.md), turbulent support is not) and turbulent support for [paper I, Eqs. 4–10](https://arxiv.org/html/2503.13136v1). Test prescribed diffusion before comparing with turbulent settling.
 - [ ] 3D vertically stratified shearing boxes: vertical tidal gravity, vertical boundary conditions and the low-density gas above the disc. In those cells internal energy is a small part of the total energy, the regime of the M2 pressure-robustness follow-up.
-- [ ] The 3D extension of M6a's shear-periodic mesh and vector potential, with M6a's β-cooling as the default thermal model.
+- [ ] The 3D extension of M6a's shear-periodic mesh and vector potential, with M6a's β-cooling as the default thermal model. The [unstratified 3D boundary test](../benchmarks/discs/magnetic-shear/README.md) passes. The cooling and stratified coupling are open.
 
 Dependencies and blockers:
 
