@@ -295,6 +295,7 @@ jobs:
         run: |
           cd benchmarks/discs/magnetic-disc
           python3 -B audit.py
+          python3 -B heat.py
           python3 -B test_check.py
       - name: Replay stratified gravity, walls, magnetic support, MRI and cooling
         run: |
