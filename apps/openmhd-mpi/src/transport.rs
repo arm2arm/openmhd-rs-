@@ -7,7 +7,10 @@ use domains::Domains;
 use mhd_io::{Decoder, Encoder, digest};
 use mhd_parallel::halo::{FaceRoutes, HaloPlan, HaloRows, PeerPlan, RepeatedRows};
 use mhd_parallel::{RankTeam, layout::Layout, map_indexed, partition::Curve};
-use mpi::{Count, datatype::PartitionMut, topology::SimpleCommunicator, traits::*};
+use mpi::{
+    Count, collective::SystemOperation, datatype::PartitionMut, topology::SimpleCommunicator,
+    traits::*,
+};
 use std::{cell::Cell, num::NonZeroUsize, time::Instant};
 
 /// MPI on the initialization thread, with rank-owned numerical work on a Rayon team.
@@ -49,10 +52,17 @@ impl<'a> MpiLayout<'a> {
         self
     }
     fn agree_bytes(&self, input: &[u8]) -> Result<(), String> {
+        // Equal digests have equal largest and smallest words.
         let hash = digest(&[input]);
-        let mut hashes = vec![0u8; 32 * self.ranks().get()];
-        self.world.all_gather_into(&hash[..], &mut hashes[..]);
-        if hashes.as_chunks::<32>().0.iter().any(|h| *h != hash) {
+        let mut words = [0_i64; 16];
+        for (k, part) in hash.as_chunks::<4>().0.iter().enumerate() {
+            let word = i64::from(u32::from_le_bytes(*part));
+            (words[k], words[8 + k]) = (word, -word);
+        }
+        let mut most = [0_i64; 16];
+        self.world
+            .all_reduce_into(&words[..], &mut most[..], SystemOperation::max());
+        if (0..8).any(|k| most[k] != -most[8 + k]) {
             return Err("MPI ranks disagree on the input generation or work ownership".into());
         }
         Ok(())

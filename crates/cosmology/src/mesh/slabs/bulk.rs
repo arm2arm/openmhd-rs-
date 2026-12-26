@@ -6,6 +6,8 @@ use super::{
     exchange::{Route, blocks},
     *,
 };
+use mhd_parallel::peers::noted;
+use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 
 const RUN: usize = 1 << 20;
 
@@ -14,7 +16,7 @@ struct Patches {
     out: Vec<Vec<u8>>,
 }
 
-/// Nodes needed by this rank in XZY order, one bit each, with the number of
+/// Nodes needed by this rank, one bit each, with the number of
 /// earlier set bits for every word.
 struct Needed {
     words: Vec<u64>,
@@ -111,16 +113,24 @@ impl ParticleMesh {
                 .then_some(())
                 .ok_or_else(|| "PM particle groups".into()),
         )?;
-        let input = self.deposit_groups(&route, &z, local, starts, &stencil)?;
-        let field = self.slab_grid(&route, &z, &y, input, &sources.transfer, scale)?;
-        let (values, sampled_nodes) = self.gather_nodes(&route, &z, &field, local, &stencil)?;
+        let input = noted("mesh deposit", || {
+            self.deposit_groups(&route, &z, local, starts, &stencil)
+        })?;
+        let field = noted("mesh fields", || {
+            self.real_slab_forces(&route, [&z, &y], input, sources.transfer.filter, scale)
+        })?;
+        let (values, sampled_nodes) = noted("mesh gather", || {
+            self.gather_nodes(&route, &z, &field, local, &stencil)
+        })?;
+        let half = self.side / 2 + 1;
+        let columns = self.side * half;
         let work = SlabWork {
             sources: values.len(),
             deposited_nodes: z.len(),
-            spectral_nodes: y.len(),
+            spectral_nodes: y.local().len() * columns,
             inverse_nodes: z.len(),
             sampled_nodes,
-            fft_lines: (2 * z.len() + y.len() + 3 * (y.len() + 2 * z.len())) / self.side,
+            fft_lines: 4 * (z.len() / self.side + (z.local().len() + y.local().len()) * half),
         };
         Ok((values, work))
     }
@@ -132,7 +142,7 @@ impl ParticleMesh {
         local: &[ComovingParticle],
         starts: &[usize],
         stencil: &(impl Fn(Vec3) -> [Entry; N] + Sync + Send),
-    ) -> Result<Vec<Complex64>> {
+    ) -> Result<Vec<f64>> {
         let l = route.layout;
         let n = self.side;
         let groups = starts.len() - 1;
@@ -143,14 +153,16 @@ impl ParticleMesh {
                 let mut patches = Patches {
                     out: vec![Vec::new(); cut.planes.len()],
                 };
-                let mut entries = Vec::new();
+                let (mut entries, mut patch) = (Vec::new(), Vec::new());
                 for g in 16 * job..(16 * job + 16).min(groups) {
                     entries.clear();
                     for p in &local[starts[g]..starts[g + 1]] {
                         entries.extend(stencil(p.position()).map(|(j, w)| (j, p.mass() * w)));
                     }
-                    // A stable sort keeps the particle order within a node.
-                    entries.sort_by_key(|&(j, _)| j);
+                    if !collect(n, &mut entries, &mut patch) {
+                        // A stable sort keeps the particle order within a node.
+                        entries.sort_by_key(|&(j, _)| j);
+                    }
                     patches.add(cut, n, &entries);
                 }
                 patches.out
@@ -167,10 +179,7 @@ impl ParticleMesh {
             .collect();
         drop(packed);
         let packets = route.send_bytes(0, out)?;
-        let mut mass = joined(
-            l,
-            allocate(cut.len(), Complex64::default()).map_err(|e| e.to_string()),
-        )?;
+        let mut mass = joined(l, allocate(cut.len(), 0.).map_err(|e| e.to_string()))?;
         joined(
             l,
             (move || {
@@ -199,13 +208,13 @@ impl ParticleMesh {
                         for &(r, at, first, count) in &runs[z] {
                             let values = words(&packets[r][at..at + 8 * count]);
                             for (m, x) in plane[first..first + count].iter_mut().zip(values) {
-                                m.re += f64::from_bits(x);
+                                *m += f64::from_bits(x);
                             }
                         }
                     });
                     mass
                 })?;
-                if mass.iter().any(|m| !m.re.is_finite()) {
+                if mass.iter().any(|m| !m.is_finite()) {
                     return Err("nonfinite deposited PM mass".into());
                 }
                 Ok(mass)
@@ -217,40 +226,36 @@ impl ParticleMesh {
         &self,
         route: &Route<'_, L>,
         cut: &Cut,
-        grid: &[Vec<Complex64>; 3],
+        grid: &[Vec<f64>; 3],
         local: &[ComovingParticle],
         stencil: &(impl Fn(Vec3) -> [Entry; N] + Sync + Send),
     ) -> Result<(Vec<Vec3>, usize)> {
         let l = route.layout;
         let n = self.side;
-        // Whole x planes of one owner are contiguous in this order.
-        let turned = move |node: usize| {
-            let (x, y, z) = (node % n, node / n % n, node / (n * n));
-            (x * n + z) * n + y
-        };
         let chunk = local
             .len()
             .div_ceil(4 * mhd_parallel::MAX_CLI_THREADS)
             .max(4096);
         let marks = l.with_local_team(|| {
-            let parts = mhd_parallel::map_indexed(
+            // The nodes of all particles overlap, so each thread sets bits at once.
+            let words: Vec<_> = (0..(n * n * n).div_ceil(64))
+                .map(|_| AtomicU64::new(0))
+                .collect();
+            mhd_parallel::map_indexed(
                 local.len().div_ceil(chunk),
                 std::num::NonZeroUsize::MIN,
                 |c| {
-                    let mut nodes: Vec<usize> = local
-                        [c * chunk..((c + 1) * chunk).min(local.len())]
-                        .iter()
-                        .flat_map(|p| stencil(p.position()).map(|(j, _)| turned(j)))
-                        .collect();
-                    nodes.sort_unstable();
-                    nodes.dedup();
-                    nodes
+                    for p in &local[c * chunk..((c + 1) * chunk).min(local.len())] {
+                        for (j, _) in stencil(p.position()) {
+                            let (word, bit) = (&words[j / 64], 1 << (j % 64));
+                            if word.load(Relaxed) & bit == 0 {
+                                word.fetch_or(bit, Relaxed);
+                            }
+                        }
+                    }
                 },
             );
-            let mut words = vec![0u64; (n * n * n).div_ceil(64)];
-            for j in parts.into_iter().flatten() {
-                words[j / 64] |= 1 << (j % 64);
-            }
+            let words: Vec<_> = words.into_iter().map(AtomicU64::into_inner).collect();
             let mut count = 0usize;
             let before = words
                 .iter()
@@ -306,7 +311,7 @@ impl ParticleMesh {
                                     for (first, m) in words(parts[i]).map(run) {
                                         for j in first..first + m {
                                             for axis in grid {
-                                                put(&mut out, axis[j].re.to_bits());
+                                                put(&mut out, axis[j].to_bits());
                                             }
                                         }
                                     }
@@ -345,7 +350,7 @@ impl ParticleMesh {
         drop(packets);
         let values = l.with_local_team(|| {
             mhd_parallel::try_map(local.len(), |i| {
-                let row = stencil(local[i].position()).map(|(j, w)| (marks.slot(turned(j)), w));
+                let row = stencil(local[i].position()).map(|(j, w)| (marks.slot(j), w));
                 let g: Vec3 =
                     std::array::from_fn(|d| row.iter().map(|&(s, w)| w * field[s][d]).sum());
                 if g.iter().all(|x| x.is_finite()) {
@@ -357,6 +362,41 @@ impl ParticleMesh {
         });
         Ok((joined(l, values.and_then(|v| v))?, marks.count))
     }
+}
+
+/// Adds entries of the same node in a small box around all of them, and puts the sums
+/// in the order of the nodes. Leaves entries alone that need a large box.
+fn collect(n: usize, entries: &mut Vec<Entry>, patch: &mut Vec<f64>) -> bool {
+    let split = |j: usize| [j / (n * n), j / n % n, j % n];
+    let (mut low, mut high) = ([usize::MAX; 3], [0; 3]);
+    for &(j, _) in entries.iter() {
+        for ((low, high), x) in low.iter_mut().zip(&mut high).zip(split(j)) {
+            *low = x.min(*low);
+            *high = x.max(*high);
+        }
+    }
+    if entries.is_empty() {
+        return true;
+    }
+    let size: [usize; 3] = std::array::from_fn(|k| high[k] - low[k] + 1);
+    let whole = size.iter().product::<usize>();
+    if whole > 4 * entries.len() {
+        return false;
+    }
+    patch.clear();
+    patch.resize(whole, 0.);
+    for &(j, m) in entries.iter() {
+        let [z, y, x] = split(j);
+        patch[((z - low[0]) * size[1] + y - low[1]) * size[2] + x - low[2]] += m;
+    }
+    entries.clear();
+    for (row, line) in patch.chunks_exact(size[2]).enumerate() {
+        let (z, y) = (low[0] + row / size[1], low[1] + row % size[1]);
+        let first = (z * n + y) * n + low[2];
+        let nodes = line.iter().enumerate().filter(|(_, m)| **m != 0.);
+        entries.extend(nodes.map(|(x, &m)| (first + x, m)));
+    }
+    true
 }
 
 impl Patches {
@@ -401,6 +441,30 @@ impl Patches {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn collected_entries_equal_sorted_ones() {
+        let n = 16;
+        let entries: Vec<Entry> = (0..200)
+            .map(|i| {
+                let [z, y, x] = [3 + i % 4, 7 + i * i % 3, 9 + i * 7 % 6];
+                ((z * n + y) * n + x, 0.1 + (i as f64).sin().abs())
+            })
+            .collect();
+        let mut found = entries.clone();
+        assert!(collect(n, &mut found, &mut Vec::new()));
+        let mut sorted = entries;
+        sorted.sort_by_key(|&(j, _)| j);
+        let mut sums: Vec<Entry> = Vec::new();
+        for (j, m) in sorted {
+            match sums.last_mut() {
+                Some((last, sum)) if *last == j => *sum += m,
+                _ => sums.push((j, m)),
+            }
+        }
+        assert_eq!(found, sums);
+        assert!(!collect(n, &mut vec![(0, 1.), (4095, 1.)], &mut Vec::new()));
+    }
 
     #[test]
     fn needed_nodes_have_consecutive_slots_and_exact_runs() {

@@ -4039,3 +4039,11 @@ This followed the first film of a barred galaxy without and with a black hole.
 **21:46:00 · Claude Code (user, in this session, approximate UTC)**
 
 > Go over the paper, optimize it, and fix inconsistencies. Make it parallel to other tasks.
+
+**22:15:00 · Claude Code (user, in this session, approximate UTC)**
+
+> are u working on parallelisation of the code?? what is the scalability status
+
+**22:25:00 · Claude Code (user, in this session, approximate UTC)**
+
+> ok fix scalability from 1 to 96 mpi tasks

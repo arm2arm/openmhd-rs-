@@ -2,6 +2,7 @@
 //! phase, sender and recipient. Never enter the next MPI operation on just
 //! the ranks that accepted a packet.
 use super::*;
+use mhd_parallel::peers::noted;
 use rayon::prelude::*;
 
 const SEAL_BLOCK: usize = 1 << 18;
@@ -52,28 +53,36 @@ impl<'a, L: Reductions> Route<'a, L> {
         let size = self.layout.ranks().get();
         let local = std::mem::take(&mut out[rank]);
         let key = self.key;
+        let packets = |rows: &[Vec<u8>]| rows.iter().filter(|row| !row.is_empty()).count();
+        // Empty packets are not sent, so their number replaces their seals.
+        let sent = packets(&out);
         let out = self.layout.with_local_team(|| {
             let seals = mhd_parallel::map_indexed(size, std::num::NonZeroUsize::MIN, |r| {
-                (r != rank).then(|| seal(&key, phase, rank, r, &out[r]))
+                (!out[r].is_empty()).then(|| seal(&key, phase, rank, r, &out[r]))
             });
             for (buf, seal) in out.iter_mut().zip(seals) {
                 buf.extend(seal.into_iter().flatten());
             }
             out
         })?;
-        let incoming = self.layout.peer_messages(&out);
+        let incoming = noted("mesh messages", || self.layout.peer_messages(&out));
         drop(out);
+        let found = incoming.as_deref().map_or(0, packets);
+        let [lost] = self.layout.sum_words([sent as i64 - found as i64]);
         joined(
             self.layout,
             (|| {
                 let mut rows = incoming?;
+                if lost != 0 {
+                    return Err("PM packets were lost".into());
+                }
                 if rows.len() != size || !rows[rank].is_empty() {
                     return Err("PM peer table".into());
                 }
                 rows = self.layout.with_local_team(|| {
                     let valid = mhd_parallel::map_indexed(size, std::num::NonZeroUsize::MIN, |r| {
                         let Some(n) = rows[r].len().checked_sub(32) else {
-                            return r == rank;
+                            return rows[r].is_empty();
                         };
                         r != rank && rows[r][n..] == seal(&key, phase, r, rank, &rows[r][..n])
                     });
@@ -84,7 +93,7 @@ impl<'a, L: Reductions> Route<'a, L> {
                 })??;
                 for (r, bytes) in rows.iter_mut().enumerate() {
                     if r != rank {
-                        bytes.truncate(bytes.len() - 32);
+                        bytes.truncate(bytes.len().saturating_sub(32));
                     }
                 }
                 rows[rank] = local;
@@ -105,16 +114,18 @@ pub(super) fn transpose<L: Reductions>(
     inverse: Option<usize>,
 ) -> Result<Vec<Complex64>> {
     let phase = inverse.map_or(3, |i| 4 + i as u8);
-    transpose_block(route, from, to, field, inverse.is_some(), phase)
+    transpose_block(route, from, to, field, from.n, inverse.is_some(), phase)
 }
 
 /// A second forward-order transpose restores ZYX ordering for energy.
 /// Keep a distinct phase from the initial FFT transpose, even on equal cuts.
+/// The third axis, which both slabs hold whole, has `depth` entries.
 pub(super) fn transpose_block<L: Reductions>(
     route: &Route<'_, L>,
     from: &Cut,
     to: &Cut,
     field: Vec<Complex64>,
+    depth: usize,
     inverse: bool,
     phase: u8,
 ) -> Result<Vec<Complex64>> {
@@ -123,11 +134,11 @@ pub(super) fn transpose_block<L: Reductions>(
         if inverse {
             (local * n + k) * n + other
         } else {
-            (local * n + other) * n + k
+            (local * n + other) * depth + k
         }
     };
     const WIDTH: usize = 16;
-    let row = n * WIDTH;
+    let row = depth * WIDTH;
     let out = route.layout.with_local_team(|| {
         to.planes
             .iter()
@@ -152,7 +163,8 @@ pub(super) fn transpose_block<L: Reductions>(
     joined(
         route.layout,
         (|| {
-            let mut result = allocate(to.len(), Complex64::default()).map_err(|e| e.to_string())?;
+            let mut result = allocate(to.local().len() * n * depth, Complex64::default())
+                .map_err(|e| e.to_string())?;
             let width = to.local().len() * row;
             for (packet, planes) in incoming.iter().zip(&from.planes) {
                 if packet.len() != planes.len() * width {
@@ -160,7 +172,7 @@ pub(super) fn transpose_block<L: Reductions>(
                 }
             }
             route.layout.with_local_team(|| {
-                blocks(&mut result, n * n, |b, plane| {
+                blocks(&mut result, n * depth, |b, plane| {
                     for (packet, planes) in incoming.iter().zip(&from.planes) {
                         for (i, &a) in planes.iter().enumerate() {
                             let line = &packet[i * width + b * row..][..row];

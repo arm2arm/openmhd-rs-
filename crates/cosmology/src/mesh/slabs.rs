@@ -5,6 +5,7 @@ mod binding;
 mod bulk;
 mod exchange;
 mod grid;
+mod half;
 mod rows;
 
 use super::{
@@ -96,6 +97,15 @@ impl Cut {
     }
 }
 
+fn stencils<const N: usize>(
+    layout: &impl Reductions,
+    local: &[ComovingParticle],
+    stencil: impl Fn(Vec3) -> [Entry; N] + Sync + Send,
+) -> Result<Vec<[Entry; N]>> {
+    let rows = || mhd_parallel::map(local.len(), |i| stencil(local[i].position()));
+    joined(layout, layout.with_local_team(rows))
+}
+
 impl ParticleMesh {
     /// Solve the periodic long force for a disjoint local slice. The serial
     /// order is the concatenation of the slices in rank order. Caller supplies
@@ -123,28 +133,45 @@ impl ParticleMesh {
         gravity: f64,
         stencil: impl Fn(Vec3) -> [Entry; N] + Sync + Send,
     ) -> Result<(Vec<Vec3>, SlabWork)> {
-        let rows = joined(
-            layout,
-            layout.with_local_team(|| {
-                mhd_parallel::map(local.len(), |i| stencil(local[i].position()))
-            }),
-        )?;
-        self.slab_forces(
-            layout,
-            gravity,
-            Sources {
-                gas: &[],
-                points: rows
-                    .iter()
-                    .zip(local)
-                    .map(|(r, p)| (r.as_slice(), p.mass()))
-                    .collect(),
-                transfer: interlace::Transfer::single(
-                    self.split.as_ref().map(|s| s.filter.as_slice()),
-                ),
-                volume: None,
-            },
-        )
+        let rows = stencils(layout, local, stencil)?;
+        self.slab_forces(layout, gravity, self.point_sources(&rows, local))
+    }
+
+    /// Potential energy of the mesh component for a disjoint local slice, with
+    /// the bits of `mesh_energy` for the slices in rank order. All ranks call this.
+    pub fn distributed_mesh_energy(
+        &self,
+        layout: &impl Reductions,
+        local: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<SlabBinding> {
+        let (energy, _) = match self.assignment {
+            Assignment::Cic => {
+                let rows = stencils(layout, local, |x| self.stencil(x))?;
+                self.slab_binding(layout, gravity, self.point_sources(&rows, local))
+            }
+            Assignment::Tsc => {
+                let rows = stencils(layout, local, |x| self.tsc_stencil(x))?;
+                self.slab_binding(layout, gravity, self.point_sources(&rows, local))
+            }
+        }?;
+        Ok(energy)
+    }
+
+    fn point_sources<'a, const N: usize>(
+        &'a self,
+        rows: &'a [[Entry; N]],
+        local: &[ComovingParticle],
+    ) -> Sources<'a> {
+        let filter = self.split.as_ref().map(|s| s.filter.as_slice());
+        Sources {
+            gas: &[],
+            points: (rows.iter().zip(local))
+                .map(|(r, p)| (r.as_slice(), p.mass()))
+                .collect(),
+            transfer: interlace::Transfer::single(filter),
+            volume: None,
+        }
     }
 
     pub(super) fn slab_forces(

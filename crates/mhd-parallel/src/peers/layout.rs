@@ -8,6 +8,12 @@ pub struct PeerLayout {
     peers: Arc<dyn Peers>,
 }
 
+fn digest(bytes: &[u8]) -> [u32; 8] {
+    use sha2::{Digest, Sha256};
+    let hash: [u8; 32] = Sha256::digest(bytes).into();
+    std::array::from_fn(|k| u32::from_le_bytes(std::array::from_fn(|i| hash[4 * k + i])))
+}
+
 /// Bytes as numbers of 8 bytes each, after their count. No arithmetic touches them.
 fn pack(bytes: &[u8]) -> Vec<f64> {
     if bytes.is_empty() {
@@ -16,19 +22,19 @@ fn pack(bytes: &[u8]) -> Vec<f64> {
     let (words, rest) = bytes.as_chunks::<8>();
     let mut last = [0; 8];
     last[..rest.len()].copy_from_slice(rest);
-    let count = [bytes.len() as f64];
-    let words = words.iter().chain((!rest.is_empty()).then_some(&last));
-    count
-        .into_iter()
-        .chain(words.map(|word| f64::from_le_bytes(*word)))
-        .collect()
+    let mut out = Vec::with_capacity(words.len() + 2);
+    out.push(bytes.len() as f64);
+    out.extend(words.iter().map(|word| f64::from_le_bytes(*word)));
+    out.extend((!rest.is_empty()).then_some(f64::from_le_bytes(last)));
+    out
 }
 
 fn unpack(words: &[f64]) -> Result<Vec<u8>, String> {
     let Some((&count, words)) = words.split_first() else {
         return Ok(Vec::new());
     };
-    let mut bytes: Vec<u8> = words.iter().flat_map(|word| word.to_le_bytes()).collect();
+    let bytes: Vec<_> = words.iter().map(|word| word.to_le_bytes()).collect();
+    let mut bytes = bytes.into_flattened();
     let count = count as usize;
     if count > bytes.len() || bytes.len() - count > 7 {
         return Err("wrong length of a peer message".into());
@@ -42,21 +48,6 @@ impl PeerLayout {
     pub fn new(peers: Arc<dyn Peers>) -> Self {
         Self { peers }
     }
-
-    fn all(&self, message: Vec<f64>) -> Vec<Vec<f64>> {
-        // The reductions cannot report an error, and no rank can go on alone.
-        share(&*self.peers, message).unwrap_or_else(|error| panic!("lost contact: {error}"))
-    }
-
-    fn all_words(&self, words: &[i64]) -> Vec<Vec<f64>> {
-        let words = words.iter().map(|word| f64::from_bits(*word as u64));
-        let found = self.all(words.collect());
-        assert!(
-            found.iter().all(|row| row.len() == found[0].len()),
-            "unequal reductions"
-        );
-        found
-    }
 }
 
 impl Layout for PeerLayout {
@@ -64,13 +55,13 @@ impl Layout for PeerLayout {
         Curve::PeanoHilbert
     }
     fn agree(&self, generation: &[u8]) -> Result<(), String> {
-        let found = share(&*self.peers, pack(generation))?;
-        let same = |row: &Vec<f64>| {
-            row.iter()
-                .map(|x| x.to_bits())
-                .eq(found[0].iter().map(|x| x.to_bits()))
-        };
-        if found.iter().all(same) {
+        // Equal digests have equal largest and smallest words.
+        let mut words = [0.; 16];
+        for (k, part) in digest(generation).iter().enumerate() {
+            (words[k], words[8 + k]) = (f64::from(*part), -f64::from(*part));
+        }
+        self.peers.most(&mut words)?;
+        if (0..8).all(|k| words[k] == -words[8 + k]) {
             Ok(())
         } else {
             Err("the ranks disagree".into())
@@ -157,30 +148,32 @@ impl Reductions for PeerLayout {
         self.max_slice(&mut local);
         local
     }
+    // The reductions cannot report an error, and no rank can go on alone.
     fn sum_slice(&self, values: &mut [i64]) {
-        let found = self.all_words(values);
-        for (i, value) in values.iter_mut().enumerate() {
-            let words = found.iter().map(|row| row[i].to_bits() as i64);
-            *value = words.fold(0, i64::wrapping_add);
-        }
+        self.peers.sum(values).unwrap_or_else(lost);
     }
     fn max_slice(&self, values: &mut [f64]) {
-        let found = self.all(values.to_vec());
-        for (i, value) in values.iter_mut().enumerate() {
-            *value = found
-                .iter()
-                .map(|row| row[i])
-                .fold(f64::NEG_INFINITY, f64::max);
-        }
+        self.peers.most(values).unwrap_or_else(lost);
     }
     fn broadcast_row(&self, owner: usize, row: &mut [f64]) {
-        let own = if owner == self.peers.rank() {
-            row.to_vec()
-        } else {
-            Vec::new()
+        // One rank gives the bits and all others zeros.
+        let own = |x: &f64| {
+            if owner == self.peers.rank() {
+                x.to_bits() as i64
+            } else {
+                0
+            }
         };
-        row.copy_from_slice(&self.all(own)[owner]);
+        let mut words: Vec<i64> = row.iter().map(own).collect();
+        self.peers.sum(&mut words).unwrap_or_else(lost);
+        for (x, word) in row.iter_mut().zip(words) {
+            *x = f64::from_bits(word as u64);
+        }
     }
+}
+
+fn lost(error: String) {
+    panic!("lost contact: {error}")
 }
 
 #[cfg(test)]

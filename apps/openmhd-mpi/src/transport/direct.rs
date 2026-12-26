@@ -1,29 +1,11 @@
 //! One variable-size message per communicating pair. Exchange sizes
-//! first and agree on both displacement tables before calling Alltoallv.
+//! first and agree that both tables fit. Pairs without a message do not communicate.
 use super::*;
-use mpi::datatype::Partition;
 
-struct Span {
-    counts: Vec<Count>,
-    offsets: Vec<Count>,
-    end: usize,
-}
-
-fn span(lengths: &[u64]) -> Option<Span> {
-    let mut counts = Vec::with_capacity(lengths.len());
-    let mut offsets = Vec::with_capacity(lengths.len());
-    let mut end: Count = 0;
-    for &n in lengths {
-        let n = Count::try_from(n).ok()?;
-        counts.push(n);
-        offsets.push(end);
-        end = end.checked_add(n)?;
-    }
-    Some(Span {
-        counts,
-        offsets,
-        end: end as usize,
-    })
+/// Number of all bytes, if each message fits the count of an MPI call.
+fn total(lengths: &[u64]) -> Option<u64> {
+    let fit = lengths.iter().all(|&n| Count::try_from(n).is_ok());
+    fit.then(|| lengths.iter().sum())
 }
 
 impl MpiLayout<'_> {
@@ -38,29 +20,36 @@ impl MpiLayout<'_> {
         let sizes: Vec<_> = out.iter().map(|b| b.len() as u64).collect();
         let mut incoming = vec![0u64; n];
         self.world.all_to_all_into(&sizes[..], &mut incoming[..]);
-        let tables = span(&sizes).zip(span(&incoming));
+        let tables = total(&sizes).and(total(&incoming));
         self.agree(&[u8::from(tables.is_some())])?;
-        let (sent, received) = tables.ok_or("peer messages exceed MPI count range")?;
-        // Keep distinct valid addresses for empty outgoing and incoming buffers.
-        let mut bytes = Vec::with_capacity(sent.end.max(1));
-        for body in out {
-            bytes.extend_from_slice(body)
+        let received = tables.ok_or("peer messages exceed MPI count range")?;
+        // Only pairs with something to say exchange a message.
+        let mut result: Vec<Vec<u8>> = incoming.iter().map(|&n| vec![0; n as usize]).collect();
+        let full = |list: &[u64]| list.iter().filter(|&&n| n > 0).count();
+        let mut done = Vec::new();
+        let complete =
+            mpi::request::multiple_scope(full(&sizes) + full(&incoming), |scope, requests| {
+                let ranks = |r: usize| self.world.process_at_rank(r as i32);
+                let mut posted = 0;
+                for (r, row) in result.iter_mut().enumerate().filter(|(_, v)| !v.is_empty()) {
+                    requests.add(ranks(r).immediate_receive_into(scope, &mut row[..]));
+                    posted += 1;
+                }
+                for (r, row) in out.iter().enumerate().filter(|(_, v)| !v.is_empty()) {
+                    requests.add(ranks(r).immediate_send(scope, &row[..]));
+                }
+                requests.wait_all(&mut done);
+                let whole = |status: &mpi::point_to_point::Status, row: &[u8]| {
+                    status.count(u8::equivalent_datatype()) as usize == row.len()
+                };
+                (done.iter()).all(|(i, status, row)| *i >= posted || whole(status, row))
+            });
+        drop(done);
+        if !complete {
+            return Err("short peer message".into());
         }
-        let mut data = vec![0u8; received.end.max(1)];
-        {
-            let source = Partition::new(&bytes[..], &sent.counts[..], &sent.offsets[..]);
-            let mut target =
-                PartitionMut::new(&mut data[..], &received.counts[..], &received.offsets[..]);
-            self.world.all_to_all_varcount_into(&source, &mut target);
-        }
-        let result = received
-            .offsets
-            .iter()
-            .zip(received.counts)
-            .map(|(&a, b)| data[a as usize..(a + b) as usize].to_vec())
-            .collect();
         self.bytes_received
-            .set(self.bytes_received.get() + (received.end + 8 * (n - 1)) as u64);
+            .set(self.bytes_received.get() + received + 8 * (n as u64 - 1));
         self.exchange_seconds
             .set(self.exchange_seconds.get() + time.elapsed().as_secs_f64());
         Ok(result)
@@ -72,12 +61,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn zero_counts_and_displacement_overflow() {
+    fn every_message_must_fit_a_count() {
         let m = Count::MAX as u64;
-        let t = span(&[0, m, 0]).unwrap();
-        assert_eq!(t.offsets, [0, 0, Count::MAX]);
-        assert_eq!(t.end, m as usize);
-        assert!(span(&[m, 1]).is_none());
-        assert!(span(&[m + 1]).is_none());
+        assert_eq!(total(&[0, m, 0, m]), Some(2 * m));
+        assert!(total(&[0, m + 1]).is_none());
     }
 }

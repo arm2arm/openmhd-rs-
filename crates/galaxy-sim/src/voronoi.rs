@@ -20,6 +20,8 @@ use std::{
     sync::atomic::{AtomicU32, Ordering::Relaxed},
 };
 
+pub(crate) mod divided;
+
 /// Marks a face at the wall of the box.
 pub const WALL: u32 = u32::MAX;
 
@@ -179,6 +181,8 @@ pub enum MeshError {
     Coincident(usize),
     /// Rounding made a cut inconsistent.
     Cut(usize),
+    /// The processes that share the mesh lost contact.
+    Lost,
 }
 
 impl std::fmt::Display for MeshError {
@@ -187,6 +191,7 @@ impl std::fmt::Display for MeshError {
             Self::Outside(site) => write!(formatter, "site {site} is outside the box"),
             Self::Coincident(site) => write!(formatter, "site {site} coincides with another"),
             Self::Cut(site) => write!(formatter, "cell {site} could not be cut"),
+            Self::Lost => write!(formatter, "the processes lost contact"),
         }
     }
 }
@@ -795,13 +800,18 @@ impl Mesh {
                 join(built.iter().map(|block| &block.faces[..]).collect()),
             )
         };
-        let (starts, members) = members(sites.len(), &faces);
-        Ok(Self {
+        Ok(Self::from_faces(shapes, faces))
+    }
+
+    /// A mesh, or the part of one that some of its faces belong to.
+    pub(crate) fn from_faces(shapes: Vec<Shape>, faces: Vec<Face>) -> Self {
+        let (starts, members) = members(shapes.len(), &faces);
+        Self {
             shapes,
             faces,
             starts,
             members,
-        })
+        }
     }
 
     /// Indices of the faces of a cell.

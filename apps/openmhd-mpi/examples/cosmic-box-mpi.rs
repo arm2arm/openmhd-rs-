@@ -1,8 +1,8 @@
 //! The box of gas and dark matter of `cosmic-box` with the work shared by all ranks.
 //!
-//! Arguments and results are those of `cosmic-box`. Every rank holds the whole
-//! state, and rank 0 writes the files. See
-//! benchmarks/cosmology/gas-box-nodes.
+//! Arguments and results are those of `cosmic-box`. Every rank holds its own
+//! cells and particles with copies of their neighbours, and writes its own part
+//! of the files. See benchmarks/cosmology/gas-box-ranks.
 #[path = "../../../crates/galaxy-sim/examples/cosmic-box.rs"]
 #[allow(dead_code)]
 mod cosmic_box;
@@ -16,7 +16,7 @@ fn main() {
         world.abort(2);
     }
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let result = openmhd_mpi::peers::run(&world, || {
+    let result = openmhd_mpi::peers::run_here(&world, || {
         std::panic::catch_unwind(|| cosmic_box::run(&args).map_err(|e| e.to_string()))
     });
     // One rank alone cannot continue, so stop all of them.
