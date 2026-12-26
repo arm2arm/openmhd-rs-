@@ -7,8 +7,7 @@
 //! mesh, and a half kick with the new gravity. All matter takes the same step.
 
 use crate::{
-    cosmic::hilbert,
-    gas::{Conserved, ENTROPY, Gas, GasError, OWED, least},
+    gas::{Conserved, ENTROPY, Gas, GasError, OWED, least, sorted},
     holes::{Holes, Meal},
     vector::{Vec3, add, dot, norm, scale, shift, sub},
 };
@@ -43,7 +42,7 @@ pub const GIGAYEARS: f64 = TIME / galaxy_ism::constants::GIGAYEAR;
 const GRAIN: NonZeroUsize = NonZeroUsize::new(16).unwrap();
 
 /// Steps between two sorts of the cells.
-const SORT: u64 = 64;
+pub(crate) const SORT: u64 = 64;
 
 /// Kinds of particles.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -373,17 +372,7 @@ impl System {
     /// space belong to few processes. Later sums run in another order, which
     /// changes their last digits, so call this at fixed steps only.
     pub fn sort(&mut self) -> Result<(), SystemError> {
-        let gas = &self.gas;
-        let keys = gas.sites.par_iter().enumerate();
-        let mut order: Vec<_> = keys.map(|(i, &x)| (hilbert(x, &gas.domain), i)).collect();
-        order.par_sort_unstable();
-        fn sorted<T: Copy>(order: &[(u64, usize)], all: &[T]) -> Vec<T> {
-            order.iter().map(|&(_, i)| all[i]).collect()
-        }
-        let sites = sorted(&order, &gas.sites);
-        self.gas.mesh = crate::voronoi::Mesh::new(&sites, gas.domain).map_err(GasError::Mesh)?;
-        self.gas.sites = sites;
-        self.gas.cells = sorted(&order, &self.gas.cells);
+        let order = self.gas.sort()?;
         self.names = sorted(&order, &self.names);
         let cells = sorted(&order, &self.pull);
         self.pull[..cells.len()].copy_from_slice(&cells);

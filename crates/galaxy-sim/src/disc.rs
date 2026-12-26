@@ -6,13 +6,14 @@
 //! y with the velocity -q Ω x, where x = 0 is the middle of the box.
 
 use crate::{
-    dust::{Dust, Stopping},
-    gas::{Conserved, Gas, GasError, OWED},
+    dust::{Dust, Grains, Stopping},
+    gas::{Conserved, Gas, GasError, OWED, sorted},
     layer::Layer,
-    system::settle,
+    system::{SORT, settle},
     vector::{Vec3, dot, scale},
     voronoi::{Domain, Shear},
 };
+use mhd_parallel::peers::{current, noted};
 use rayon::prelude::*;
 
 /// Motion of the box around the star.
@@ -219,11 +220,11 @@ impl DiscBox {
     }
 
     fn kick(&mut self, dt: f64) {
-        let cells = self.gas.cells.par_iter_mut().zip(&self.pull);
-        cells.for_each(|(cell, pull)| cell.kick(scale(dt, *pull)));
+        let pull = &self.pull;
+        (self.gas).each(|_, name, cell| cell.kick(scale(dt, pull[name])));
         if let Some(dust) = &mut self.dust {
-            let cells = dust.cells.par_iter_mut().zip(&self.pull);
-            cells.for_each(|(cell, pull)| cell.kick(scale(dt, *pull)));
+            let (gas, cells) = (&self.gas, dust.cells.par_iter_mut().enumerate());
+            cells.for_each(|(place, cell)| cell.kick(scale(dt, pull[gas.name(place)])));
         }
     }
 
@@ -264,8 +265,49 @@ impl DiscBox {
         }
     }
 
-    /// Advances by one step that ends at `end` at the latest.
+    /// Puts the cells in order along a Peano–Hilbert curve. See [`crate::system::System::sort`].
+    fn sort(&mut self) -> Result<(), DiscError> {
+        let order = self.gas.sort().map_err(DiscError::Gas)?;
+        if let Some(dust) = &mut self.dust {
+            dust.cells = sorted(&order, &dust.cells);
+        }
+        self.pull = sorted(&order, &self.pull);
+        self.potential = sorted(&order, &self.potential);
+        Ok(())
+    }
+
+    /// Advances by one step that ends at `end` at the latest. Several processes
+    /// divide the gas and the dust for the most expensive part.
     pub fn step(&mut self, end: f64) -> Result<(), DiscError> {
+        if self.steps.is_multiple_of(SORT) {
+            self.sort()?;
+        }
+        let shared = current().is_some_and(|peers| peers.size() > 1);
+        if shared {
+            self.gas = noted("gas divide", || self.gas.divide()).map_err(DiscError::Gas)?;
+            if let Some(dust) = &mut self.dust {
+                dust.cells = self.gas.here(&dust.cells);
+            }
+        }
+        let done = noted("gas", || self.flow(end));
+        if shared {
+            if let Some(dust) = &mut self.dust {
+                let rows = self.gas.everywhere(|cell| dust.cells[cell].row());
+                dust.cells = rows.into_iter().map(Grains::from_row).collect();
+            }
+            self.gas = noted("gas unite", || self.gas.unite()).map_err(DiscError::Gas)?;
+        }
+        let dt = done?;
+        self.cool(dt);
+        noted("gravity", || self.attract())?;
+        self.turn(0.5 * dt);
+        self.kick(0.5 * dt);
+        self.steps += 1;
+        Ok(())
+    }
+
+    /// The first half of the forces and the step of gas and dust. Returns its length.
+    fn flow(&mut self, end: f64) -> Result<f64, DiscError> {
         let left = end - self.time;
         let mut part = 1.0;
         let pace = {
@@ -275,17 +317,19 @@ impl DiscBox {
             });
             prepared.courant.min(dust)
         };
-        let dt = loop {
+        loop {
             let safe = part * self.fall_step().min(self.limits.courant * pace);
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
+            // A step that is refused may still change which copies are here.
+            let first = self.gas.own().start;
             let before = self.gas.cells.clone();
             let dust_before = self.dust.as_ref().map(|dust| dust.cells.clone());
             self.kick(0.5 * dt);
             self.turn(0.5 * dt);
             let mut prepared = self.gas.prepare();
-            let ready = self
+            let mut ready = self
                 .dust
                 .as_ref()
                 .map(|dust| dust.prepare(&self.gas, &mut prepared, dt));
@@ -294,28 +338,26 @@ impl DiscBox {
                     // As in `system`: the work of gravity on the mass that moved
                     // between cells. The Coriolis force does no work.
                     let floor = self.gas.floor;
-                    let cells = self
-                        .gas
-                        .cells
-                        .par_iter_mut()
-                        .zip(&moved.lags)
-                        .zip(&self.pull);
-                    cells.for_each(|((cell, lag), pull)| {
-                        cell.tracers[OWED] += dot(*lag, *pull);
+                    let pull = &self.pull;
+                    self.gas.each(|place, name, cell| {
+                        cell.tracers[OWED] += dot(moved.lags[place], pull[name]);
                         settle(floor, cell);
                     });
-                    if let (Some(dust), Some(ready)) = (&mut self.dust, &ready) {
+                    if let (Some(dust), Some(ready)) = (&mut self.dust, &mut ready) {
                         dust.flow(&self.gas, ready, &moved, dt)
                             .map_err(DiscError::Gas)?;
                         dust.drag(&mut self.gas, ready, dt);
                     }
                     self.time = if count == 1.0 { end } else { self.time + dt };
-                    break dt;
+                    return Ok(dt);
                 }
                 Err(error) => {
-                    self.gas.cells = before;
+                    let old = |cell: usize, own: usize| cell - own + first;
+                    let own = self.gas.own().start;
+                    self.gas.fill(|cell| before[old(cell, own)]);
                     if let (Some(dust), Some(before)) = (&mut self.dust, dust_before) {
-                        dust.cells = before;
+                        let rows = self.gas.rows(|cell| before[old(cell, own)].row());
+                        dust.cells = rows.into_iter().map(Grains::from_row).collect();
                     }
                     self.repeated += 1;
                     part *= 0.5;
@@ -324,13 +366,7 @@ impl DiscBox {
                     }
                 }
             }
-        };
-        self.cool(dt);
-        self.attract()?;
-        self.turn(0.5 * dt);
-        self.kick(0.5 * dt);
-        self.steps += 1;
-        Ok(())
+        }
     }
 }
 

@@ -5,6 +5,7 @@
 //! the old mesh. The new mesh serves again as the old one of the next step.
 
 use crate::{
+    cosmic::hilbert,
     vector::{Vec3, add, dot, norm, scale, shift, sub},
     voronoi::{Domain, Face, Mesh, MeshError, Shape, WALL},
 };
@@ -319,6 +320,20 @@ impl Gas {
     pub fn remesh(&mut self) -> Result<(), GasError> {
         self.mesh = Mesh::new(&self.sites, self.domain)?;
         Ok(())
+    }
+
+    /// Puts the cells of a whole gas in order along a Peano–Hilbert curve and builds
+    /// their mesh. Returns the old places in the new order, for [`sorted`].
+    pub(crate) fn sort(&mut self) -> Result<Vec<usize>, GasError> {
+        let keys = self.sites.par_iter().enumerate();
+        let mut order: Vec<_> = keys.map(|(i, &x)| (hilbert(x, &self.domain), i)).collect();
+        order.par_sort_unstable();
+        let order: Vec<usize> = order.into_iter().map(|(_, i)| i).collect();
+        let sites = sorted(&order, &self.sites);
+        self.mesh = Mesh::new(&sites, self.domain)?;
+        self.sites = sites;
+        self.cells = sorted(&order, &self.cells);
+        Ok(order)
     }
 
     /// Prepares a step: states, gradients and velocities of the sites.
@@ -1146,6 +1161,11 @@ fn riemann(left: &Primitive, right: &Primitive, normal: Vec3, gamma: f64) -> Row
         row[5 + k] = mass * source.tracers[k];
     }
     row
+}
+
+/// The first values of a table in another order.
+pub(crate) fn sorted<T: Copy>(order: &[usize], all: &[T]) -> Vec<T> {
+    order.iter().map(|&i| all[i]).collect()
 }
 
 /// Least thermal energy of a cell for [`Gas::floor`].

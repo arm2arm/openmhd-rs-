@@ -207,6 +207,9 @@ fn the_sides_of_the_box_are_nowhere_special() {
             let phase = TAU * (place[0] + 2.0 * place[1]);
             orbiting(d, x, 1.0 + 0.3 * phase.sin(), [0.1 * phase.cos(), 0.0], 0.3)
         });
+        // Step 0 sorts the cells, which differs between the two boxes. The solver of the
+        // volumes stops at a rest that depends on the order.
+        disc.steps = 1;
         evolve(&mut disc, 1.0);
         disc
     };
@@ -223,18 +226,20 @@ fn the_sides_of_the_box_are_nowhere_special() {
         })
         .fold(0.0, f64::max);
     println!("moved box: density {worst:.1e} wind {wind:.1e}");
+    assert!(home.steps < 64, "sorted");
     assert_eq!(home.steps, away.steps);
     assert!(worst < 1e-11 && wind < 1e-11);
 }
 
 #[test]
 fn processes_that_share_the_box_change_nothing() {
+    // Enough cells for several pieces.
     let run = |_| {
-        let mut disc = sheet(12, 0.4, [0.0; 3], |d, x| {
+        let mut disc = sheet(56, 0.4, [0.0; 3], |d, x| {
             let phase = TAU * (x[0] + 2.0 * x[1]);
             orbiting(d, x, 1.0 + 0.3 * phase.sin(), [0.1 * phase.cos(), 0.0], 0.3)
         });
-        evolve(&mut disc, 0.3);
+        (0..6).for_each(|_| disc.step(1.0).unwrap());
         (disc.gas.sites, disc.gas.cells)
     };
     let alone = run(0);
