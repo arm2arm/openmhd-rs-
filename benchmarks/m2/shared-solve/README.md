@@ -140,3 +140,13 @@ the last places, so `reuse` is a profile of its own and the running 64³ waves d
 keep the four projections, and a restart continues with the same bits.
 
 `moving3::tests` compares one and several processes and a restart, bit by bit.
+
+## The present program on one to eight nodes
+
+Written on 26 December 2026 before the runs. The running 64³ waves use revision `0d36366c`. The mesh and the solve have become faster since. Revision `f59d86e0`
+runs the first interval of the irregular standing wave on 64³ deforming cells, with the profiles `lattice` and `reuse`, on 1, 2, 4 and 8 nodes with two
+24-core processors each, 8 ranks per node and 6 cores per rank. For comparison `0d36366c` runs on 2 and 8 nodes. Runs of one program and profile must
+end in the same checkpoint, byte for byte. The time has no limit.
+
+The section first named `d01eb5e5`, whose eight runs stopped at the start: since `f8da1f51` the program ran on a worker of one team of threads and could
+not open its own. `f59d86e0` corrects this, and the automatic checks now run the wave and refinement programs on two processes.
