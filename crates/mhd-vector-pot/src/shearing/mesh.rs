@@ -17,8 +17,8 @@ pub(super) struct Face {
 /// Geometry and auxiliary velocity grid at one Runge–Kutta evaluation.
 #[derive(Clone, Debug)]
 pub struct Mesh {
-    config: Config,
-    time: f64,
+    pub(super) config: Config,
+    pub(super) time: f64,
     pub(super) spacing: Vec3,
     pub(super) volume: f64,
     pub(super) faces: Vec<Face>,

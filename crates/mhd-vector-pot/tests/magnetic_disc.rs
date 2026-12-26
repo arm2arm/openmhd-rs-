@@ -1,0 +1,221 @@
+//! Independent controls registered in benchmarks/discs/magnetic-disc/PROTOCOL.md.
+use mhd_vector_pot::{
+    moving3::OrbitalShear3,
+    shearing::{Config, Disc, Gravity, Initial, ShearingBox},
+};
+use moving_mesh::parallel::{peers, with_threads};
+use std::f64::consts::{PI, TAU};
+const G: f64 = 0.05;
+
+fn config(nz: usize) -> Config {
+    Config {
+        cells: [8, 8, nz],
+        lengths: [1.; 3],
+        orbit: OrbitalShear3 {
+            rate: 1.,
+            shear: 1.5,
+        },
+        gamma: 5. / 3.,
+        mean: [0.125, 0.25, 0.05],
+        vertical_speed: 0.,
+    }
+}
+fn physics(nz: usize) -> Disc {
+    Disc {
+        gravity: if nz == 1 {
+            Gravity::Sheet(G)
+        } else {
+            Gravity::Periodic(G)
+        },
+        beta: Some(2.),
+        regularize: true,
+    }
+}
+fn rest() -> Initial {
+    Initial {
+        density: 1.,
+        pressure: 0.6,
+        peculiar: [0.; 3],
+        potential: [0.; 3],
+        phi: 0.,
+    }
+}
+fn small(x: f64, limit: f64) {
+    assert!(x.abs() <= limit, "{x} vs {limit}");
+}
+
+#[test]
+fn oblique_sheet_and_volume_match_the_physical_wavevector() {
+    for nz in [1, 7] {
+        let c = config(nz);
+        let law = physics(nz).gravity;
+        let n = c.cells.iter().product();
+        let initial = c.mesh(0.).unwrap();
+        let m: Vec<_> = (0..n)
+            .map(|i| {
+                let [x, y, z] = initial.position(i);
+                initial.volume() * (1. + 0.1 * (TAU * (x + y + if nz == 1 { 0. } else { z })).cos())
+            })
+            .collect();
+        for t in [-0.28, 0., 0.17, 2. / 3., 1.] {
+            let mesh = c.mesh(t).unwrap();
+            let field = mesh.gravity(law, &m).unwrap();
+            let k = [TAU * (1. + 1.5 * t), TAU, if nz == 1 { 0. } else { TAU }];
+            let k2 = k.iter().map(|x| x * x).sum::<f64>();
+            let amp = if nz == 1 {
+                -2. * PI * G * 0.1 / k2.sqrt()
+            } else {
+                -4. * PI * G * 0.1 / k2
+            };
+            let mut net = [0.; 3];
+            let mut error = 0.0_f64;
+            for (i, &mass) in m.iter().enumerate() {
+                let p = mesh.position(i);
+                let angle = (0..3).map(|d| k[d] * p[d]).sum::<f64>();
+                error = error.max((field.potential[i] - amp * angle.cos()).abs());
+                for d in 0..3 {
+                    error = error.max((field.acceleration[i][d] - amp * k[d] * angle.sin()).abs());
+                    net[d] += mass * field.acceleration[i][d];
+                }
+            }
+            small(error, 2e-12);
+            for f in net {
+                small(f, 2e-12);
+            }
+            let energy = |time| c.mesh(time).unwrap().gravity(law, &m).unwrap().energy;
+            let defect = (energy(t + 1e-5) - energy(t - 1e-5)) / 2e-5 - field.shear_power;
+            small(defect, 1e-8);
+            println!("FORCE {nz} {t} {error:.12e} {defect:.12e}");
+            let uniform = mesh.gravity(law, &vec![1. / n as f64; n]).unwrap();
+            for a in uniform.acceleration.iter().flatten() {
+                small(*a, 2e-12);
+            }
+            let mut point = vec![0.; n];
+            point[n / 3] = 1.;
+            for a in mesh.gravity(law, &point).unwrap().acceleration[n / 3] {
+                small(a, 2e-12);
+            }
+        }
+    }
+}
+
+#[test]
+fn cooling_removes_only_heat_in_a_winding_field() {
+    for nz in [1, 4] {
+        let c = config(nz);
+        let mut sim = ShearingBox::new_disc(c, physics(nz), |_| rest()).unwrap();
+        for _ in 0..128 {
+            sim.step(1. / 128.).unwrap();
+        }
+        let p = 0.6 * (-0.5_f64).exp();
+        let diagnostics = sim.diagnostics().unwrap();
+        let ex = sim.snapshot().exchange;
+        for q in sim.primitives().unwrap() {
+            small(q.pressure - p, 1e-11);
+        }
+        small(ex.cooled - (0.6 - p) / (c.gamma - 1.), 1e-11);
+        small(ex.seam[4] + 0.029296875, 1e-11);
+        for x in diagnostics.budget {
+            small(x, 1e-11);
+        }
+        println!(
+            "COOL {nz} {:.12e} {:.12e} {:.12e}",
+            diagnostics.minimum_pressure, ex.cooled, ex.seam[4]
+        );
+    }
+}
+
+fn perturbed(nz: usize, boost: f64) -> ShearingBox {
+    let c = Config {
+        vertical_speed: boost,
+        ..config(nz)
+    };
+    ShearingBox::new_disc(c, physics(nz), |[x, _, _]| Initial {
+        density: 1. + 0.1 * (TAU * x).cos(),
+        potential: [0., 0.0001 * (TAU * x).sin(), 0.],
+        ..rest()
+    })
+    .unwrap()
+}
+
+#[test]
+fn moving_mass_work_and_heat_balance_in_both_geometries() {
+    for nz in [1, 4] {
+        let mut sim = perturbed(nz, 0.);
+        let mut moving = perturbed(nz, 0.25);
+        for _ in 0..16 {
+            sim.step(1. / 512.).unwrap();
+            moving.step(1. / 512.).unwrap();
+        }
+        let d = sim.diagnostics().unwrap();
+        let ex = sim.snapshot().exchange;
+        assert!(ex.cooled > 0. && ex.gravity[4] > 0.);
+        small(d.gravity_balance, 1e-8);
+        for a in d.budget {
+            small(a, 1e-10);
+        }
+        for g in &ex.gravity[1..4] {
+            small(*g, 2e-12);
+        }
+        let q = sim.primitives().unwrap();
+        assert!(q[4].velocity[0] < 0. && q[3].velocity[0] > 0.);
+        for (u, v) in q.iter().zip(moving.primitives().unwrap()) {
+            small(u.pressure - v.pressure, 1e-11);
+            small(u.density - v.density, 1e-11);
+            for j in 0..3 {
+                small(u.magnetic[j] - v.magnetic[j], 1e-11);
+                small(
+                    u.velocity[j] - v.velocity[j] + if j == 2 { 0.25 } else { 0. },
+                    1e-11,
+                );
+            }
+        }
+        println!(
+            "WORK {nz} {:.12e} {:.12e} {:.12e}",
+            d.gravity_balance, ex.gravity[4], ex.cooled
+        );
+    }
+}
+
+#[test]
+fn rollback_and_coupled_restart_across_layouts() {
+    let mut sim = perturbed(4, 0.);
+    for _ in 0..5 {
+        sim.step(1. / 512.).unwrap();
+    }
+    let parent = sim.checkpoint().unwrap();
+    assert!(sim.step(0.2).is_err());
+    assert_eq!(sim.checkpoint().unwrap(), parent);
+    for _ in 0..4 {
+        sim.step(1. / 512.).unwrap();
+    }
+    let expected = sim.checkpoint().unwrap();
+    for bytes in peers::local::run(2, |_| {
+        with_threads(2, || {
+            let mut sim = ShearingBox::restart(&parent).unwrap();
+            for _ in 0..4 {
+                sim.step(1. / 512.).unwrap();
+            }
+            sim.checkpoint().unwrap()
+        })
+        .unwrap()
+    }) {
+        assert!(bytes == expected);
+    }
+    let mut broken = parent;
+    broken[95] ^= 1;
+    assert!(ShearingBox::restart(&broken).is_err());
+    for disc in [
+        physics(1),
+        Disc {
+            beta: Some(0.),
+            ..physics(4)
+        },
+        Disc {
+            gravity: Gravity::Periodic(f64::NAN),
+            ..physics(4)
+        },
+    ] {
+        assert!(ShearingBox::new_disc(config(4), disc, |_| rest()).is_err());
+    }
+}

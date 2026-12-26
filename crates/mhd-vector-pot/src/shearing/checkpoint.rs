@@ -1,10 +1,10 @@
 //! Step-boundary persistence. The image phase and mesh are functions of
 //! the stored absolute time. Only the same source and executable can resume.
-use super::{CellState3, Config, Exchange, OrbitalShear3, ShearingBox, Snapshot};
+use super::{CellState3, Config, Disc, Exchange, Gravity, OrbitalShear3, ShearingBox, Snapshot};
 use crate::general::{Simulation, checkpoint::executable_fingerprint};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 
-const FORMAT: u64 = 0x5348_4541_5200_0001;
+const FORMAT: u64 = 0x5348_4541_5200_0002;
 
 impl ShearingBox {
     pub fn checkpoint(&self) -> Result<Vec<u8>, String> {
@@ -19,10 +19,30 @@ impl ShearingBox {
         w.floats(&c.lengths);
         w.floats(&[c.orbit.rate, c.orbit.shear, c.gamma, c.vertical_speed]);
         w.floats(&c.mean);
+        match s.disc.gravity {
+            Gravity::None => w.usize(0),
+            Gravity::Sheet(g) => {
+                w.usize(1);
+                w.float(g);
+            }
+            Gravity::Periodic(g) => {
+                w.usize(2);
+                w.float(g);
+            }
+        }
+        w.float(s.disc.beta.unwrap_or(0.));
+        w.usize(usize::from(s.disc.regularize));
+        w.float(s.initial_potential);
         w.float(s.time);
         w.floats(&s.initial);
         w.floats(&s.exchange.seam);
         w.floats(&s.exchange.orbit);
+        w.floats(&s.exchange.gravity);
+        w.floats(&[
+            s.exchange.background_work,
+            s.exchange.shear_work,
+            s.exchange.cooled,
+        ]);
         w.usize(s.state.len());
         for cell in &s.state {
             w.floats(&cell.conserved);
@@ -50,12 +70,34 @@ impl ShearingBox {
             vertical_speed,
             mean: r.floats()?,
         };
+        let gravity = match r.usize()? {
+            0 => Gravity::None,
+            1 => Gravity::Sheet(r.float()?),
+            2 => Gravity::Periodic(r.float()?),
+            _ => return Err("unknown disc gravity".into()),
+        };
+        let beta = r.float()?;
+        let regularize = match r.usize()? {
+            0 => false,
+            1 => true,
+            _ => return Err("invalid disc regularization".into()),
+        };
+        let disc = Disc {
+            gravity,
+            beta: (beta != 0.).then_some(beta),
+            regularize,
+        };
+        let initial_potential = r.float()?;
         let time = r.float()?;
         config.mesh(time)?;
         let initial = r.floats()?;
         let exchange = Exchange {
             seam: r.floats()?,
             orbit: r.floats()?,
+            gravity: r.floats()?,
+            background_work: r.float()?,
+            shear_work: r.float()?,
+            cooled: r.float()?,
         };
         let n = r.count(9 * 8)?;
         if n != cells.into_iter().product::<usize>() {
@@ -72,6 +114,8 @@ impl ShearingBox {
         r.finish()?;
         Self::restore(Snapshot {
             config,
+            disc,
+            initial_potential,
             time,
             state,
             initial,
