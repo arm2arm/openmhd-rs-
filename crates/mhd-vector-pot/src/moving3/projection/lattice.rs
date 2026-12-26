@@ -62,19 +62,23 @@ impl Mode {
     }
 }
 
-/// Working copies of the three components, one line of each per entry.
+/// Working copies of the three components, one line of each per entry. The
+/// fields are real, so their transform at -z is the conjugate of that at z.
+/// Only the first half of the modes over z is kept and sent.
 struct Grids {
-    /// Lines over y for each (x, z).
+    /// Lines over y for each (x, z) with z in the first half.
     planes: Vec<Complex64>,
     /// Lines over z for each (x, y).
     rows: Vec<Complex64>,
-    /// Lines over x for each (y, z).
+    /// Lines over x for each (y, z) with z in the first half.
     pencils: Vec<Complex64>,
 }
 
 /// The planes x of one process, and the pencils for its range of y.
 pub(super) struct Lattice {
     side: usize,
+    /// Kept modes over z: 0 up to and with side / 2.
+    half: usize,
     /// Range of planes, and of pencils, of each process.
     parts: Vec<Range<usize>>,
     rank: usize,
@@ -200,21 +204,23 @@ impl Lattice {
         .collect::<Option<_>>()?;
         let parts: Vec<_> = (0..size).map(|r| team::planes(side, size, r)).collect();
         let own = parts[rank].clone();
-        let modes = (own.clone().flat_map(|y| (0..side).map(move |z| (y, z))))
+        let half = side / 2 + 1;
+        let modes = (own.clone().flat_map(|y| (0..half).map(move |z| (y, z))))
             .flat_map(|(y, z)| (0..side).map(move |x| (x * side + y) * side + z))
             .map(|i| modes[i])
             .collect();
-        let grid = || vec![Complex64::default(); own.len() * side * 3 * side];
+        let grid = |lines: usize| vec![Complex64::default(); own.len() * lines * 3 * side];
         Some(Self {
             side,
+            half,
             rank,
             modes,
             forward,
             inverse,
             grids: Mutex::new(Grids {
-                planes: grid(),
-                rows: grid(),
-                pencils: grid(),
+                planes: grid(half),
+                rows: grid(side),
+                pencils: grid(half),
             }),
             parts,
         })
@@ -250,7 +256,7 @@ impl Lattice {
         toward_pencils: bool,
         value: impl Fn(usize, usize, usize, usize) -> Complex64 + Sync + Send,
     ) -> Result<Vec<Vec<f64>>> {
-        let (n, own) = (self.side, &self.parts[self.rank]);
+        let (half, own) = (self.half, &self.parts[self.rank]);
         let mut out = Vec::with_capacity(self.parts.len());
         let mut counts = Vec::with_capacity(self.parts.len());
         for (r, part) in self.parts.iter().enumerate() {
@@ -262,12 +268,12 @@ impl Lattice {
             let cells = if r == self.rank {
                 0
             } else {
-                x.len() * n * 3 * y.len()
+                x.len() * half * 3 * y.len()
             };
             let mut message = vec![0.; 2 * cells];
             let pack = |(i, pair): (usize, &mut [f64])| {
                 let (i, y_at) = (i / y.len(), y.start + i % y.len());
-                let v = value(x.start + i / (3 * n), i / 3 % n, i % 3, y_at);
+                let v = value(x.start + i / (3 * half), i / 3 % half, i % 3, y_at);
                 pair.copy_from_slice(&[v.re, v.im]);
             };
             if parallel::team_size() == 1 {
@@ -296,7 +302,7 @@ impl Lattice {
         rhs: &[Vec3],
         output: &mut [Vec3],
     ) -> Result<()> {
-        let n = self.side;
+        let (n, half) = (self.side, self.half);
         let own = &self.parts[self.rank];
         let first = own.start;
         // The owner of each plane or pencil range.
@@ -311,15 +317,24 @@ impl Lattice {
             pencils,
         } = &mut *guard;
         self.each(rows, |i, lines, scratch| {
+            // The first two components share one transform.
             for (z, r) in rhs[i * n..(i + 1) * n].iter().enumerate() {
-                for c in 0..3 {
-                    lines[c * n + z] = r[c].into();
-                }
+                lines[z] = Complex64::new(r[0], r[1]);
+                lines[2 * n + z] = r[2].into();
             }
-            self.forward.process_with_scratch(lines, scratch);
+            let (pair, last) = lines.split_at_mut(2 * n);
+            let (sum, second) = pair.split_at_mut(n);
+            self.forward.process_with_scratch(sum, scratch);
+            self.forward.process_with_scratch(last, scratch);
+            for z in 0..half {
+                let (a, b) = (sum[z], sum[(n - z) % n].conj());
+                second[z] = (a - b) * Complex64::new(0., -0.5);
+                // The upper half is read above and not needed afterwards.
+                sum[z] = 0.5 * (a + b);
+            }
         });
         self.each(planes, |i, lines, scratch| {
-            let (x, z) = (i / n, i % n);
+            let (x, z) = (i / half, i % half);
             for (k, value) in lines.iter_mut().enumerate() {
                 let (c, y) = (k / n, k % n);
                 *value = rows[((x * n + y) * 3 + c) * n + z];
@@ -328,9 +343,9 @@ impl Lattice {
         });
         // Position of (x, z, c, y) in lines over y, counting x from `first`.
         let place =
-            |x: usize, z: usize, c: usize, y: usize| (((x - first) * n + z) * 3 + c) * n + y;
+            |x: usize, z: usize, c: usize, y: usize| (((x - first) * half + z) * 3 + c) * n + y;
         let foreign = |message: &[f64], width: usize, x: usize, z: usize, c: usize, y: usize| {
-            let k = 2 * (((x * n + z) * 3 + c) * width + y);
+            let k = 2 * (((x * half + z) * 3 + c) * width + y);
             Complex64::new(message[k], message[k + 1])
         };
         let there = match peers {
@@ -338,7 +353,7 @@ impl Lattice {
             None => Vec::new(),
         };
         self.each(pencils, |i, lines, scratch| {
-            let (y, z) = (i / n, i % n);
+            let (y, z) = (i / half, i % half);
             for (k, value) in lines.iter_mut().enumerate() {
                 let (c, x) = (k / n, k % n);
                 let r = owner[x];
@@ -359,14 +374,14 @@ impl Lattice {
             self.inverse.process_with_scratch(lines, scratch);
         });
         let line = |x: usize, z: usize, c: usize, y: usize| {
-            pencils[(((y - first) * n + z) * 3 + c) * n + x]
+            pencils[(((y - first) * half + z) * 3 + c) * n + x]
         };
         let back = match peers {
             Some(peers) => self.swap(peers, false, line)?,
             None => Vec::new(),
         };
         self.each(planes, |i, lines, scratch| {
-            let (x, z) = (i / n, i % n);
+            let (x, z) = (i / half, i % half);
             for (k, value) in lines.iter_mut().enumerate() {
                 let (c, y) = (k / n, k % n);
                 let r = owner[y];
@@ -381,16 +396,32 @@ impl Lattice {
         });
         self.each(rows, |i, lines, scratch| {
             let (x, y) = (i / n, i % n);
-            for (k, value) in lines.iter_mut().enumerate() {
-                let (c, z) = (k / n, k % n);
-                *value = planes[((x * n + z) * 3 + c) * n + y];
+            // Two real lines are the real and the imaginary part of one.
+            let turn = Complex64::new(0., 1.);
+            let at = |z: usize, c: usize| planes[((x * half + z) * 3 + c) * n + y];
+            for z in 0..half {
+                let (a, b, last) = (at(z, 0), at(z, 1), at(z, 2));
+                let mirror = (n - z) % n;
+                if mirror == z {
+                    // Real up to rounding, like the fields.
+                    lines[z] = Complex64::new(a.re, b.re);
+                    lines[2 * n + z] = last.re.into();
+                    continue;
+                }
+                lines[z] = a + turn * b;
+                lines[2 * n + z] = last;
+                lines[mirror] = a.conj() + turn * b.conj();
+                lines[2 * n + mirror] = last.conj();
             }
-            self.inverse.process_with_scratch(lines, scratch);
+            self.inverse.process_with_scratch(&mut lines[..n], scratch);
+            self.inverse
+                .process_with_scratch(&mut lines[2 * n..], scratch);
         });
         let scale = (n.pow(3) as f64).recip();
         parallel::fill_indexed(output, MODE_GRAIN, |i| {
             let (line, z) = (i / n, i % n);
-            std::array::from_fn(|c| scale * rows[(line * 3 + c) * n + z].re)
+            let (pair, last) = (rows[3 * line * n + z], rows[(3 * line + 2) * n + z]);
+            [pair.re, pair.im, last.re].map(|v| scale * v)
         });
         Ok(())
     }
@@ -493,6 +524,46 @@ pub(super) mod tests {
                 out
             });
             assert_eq!(bits(&px), bits(&other.unwrap()));
+        }
+    }
+
+    /// Half of the modes give the same as all of them.
+    #[test]
+    fn half_of_the_modes_replaces_the_complete_transform() {
+        for n in [7_usize, 8] {
+            let screen = ScreenedCurl::new(
+                &displaced(n),
+                InductionCorrection3::MeshScaledResidualLattice,
+            );
+            let lattice = Lattice::new(&screen.unwrap(), None).unwrap();
+            let x = values(n.pow(3));
+            let mut found = vec![[0.; 3]; x.len()];
+            lattice.apply(None, &x, &mut found).unwrap();
+            let mut fields: [Vec<Complex64>; 3] = std::array::from_fn(|c| {
+                let mut grid: Vec<_> = x.iter().map(|v| v[c].into()).collect();
+                spectral::transform(n, lattice.forward.as_ref(), &mut grid);
+                grid
+            });
+            for i in 0..x.len() {
+                let k = [i / (n * n), i / n % n, i % n];
+                let kept = k[2] < lattice.half;
+                let at = if kept { k } else { k.map(|v| (n - v) % n) };
+                let mode = &lattice.modes[(at[1] * lattice.half + at[2]) * n + at[0]];
+                let turn = |v: Complex64| if kept { v } else { v.conj() };
+                let solved = mode.apply(fields.each_ref().map(|f| turn(f[i])));
+                for (field, v) in fields.iter_mut().zip(solved) {
+                    field[i] = turn(v);
+                }
+            }
+            for field in &mut fields {
+                spectral::transform(n, lattice.inverse.as_ref(), field);
+            }
+            let size = inner(&found, &found).sqrt();
+            let error: f64 = (found.iter().enumerate())
+                .flat_map(|(i, v)| (0..3).map(move |c| (i, c, v[c])))
+                .map(|(i, c, v)| (v - fields[c][i].re / x.len() as f64).powi(2))
+                .sum();
+            assert!(error.sqrt() < 1e-14 * size, "{n}: {} {size}", error.sqrt());
         }
     }
 
