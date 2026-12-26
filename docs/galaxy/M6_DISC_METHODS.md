@@ -2,6 +2,14 @@
 
 **13 December 2026 UTC · source and code review at `7cb8b2f6f0`**
 
+**Update on 26 December.** The [magnetic shearing box](../../benchmarks/discs/magnetic-shear/README.md)
+implements the radial map of [Gressel & Ziegler](https://arxiv.org/pdf/astro-ph/0701903)
+on a regular moving Voronoi lattice. It passes the smooth controls for
+items 1 and 3 of the M6a sequence below. Its residual vector potential
+and imposed mean field have separate updates. The z boundary is periodic.
+The force coupling in item 2 and a stratified magnetic calculation remain
+open. The original review follows.
+
 [M6](../ROADMAP.md#m6--self-gravitating-disc-physics-future-unscheduled)
 was unscheduled when this review was written. On 25 December work on the gas and dust
 part began, and the [results are here](../../benchmarks/discs/shearing-box/README.md).

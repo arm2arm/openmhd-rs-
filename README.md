@@ -11,6 +11,12 @@ raw rule fails in eight families. The [method limits](docs/CORE_SOLVER_LIMITS.md
 include gauge convergence, stronger collapse and replicated magnetic state.
 The star-forming galaxies, expanding gas boxes and dust discs use a separate solver without magnetic fields.
 
+The [M5 scientific release](docs/M5_RELEASE.md) archives the core evidence.
+The subsequent [ideal-MHD shearing box](benchmarks/discs/magnetic-shear/README.md)
+passes the horizontal boundary tests on regular moving Voronoi lattices in
+2.5D and 3D. A magnetic pattern crossing the radial edge has 0.32% error at 64².
+The vertical direction is periodic.
+
 ## Implementation
 
 An independent implementation of the ideal-MHD method described by
