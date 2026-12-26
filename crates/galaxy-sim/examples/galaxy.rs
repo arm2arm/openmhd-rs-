@@ -50,7 +50,7 @@ const WIDTH: f64 = 500.0;
 const ROW: f64 = 0.005 / GIGAYEARS;
 const SEED: [u8; 32] = *b"openmhd-rs galaxy 24 December 26";
 
-fn start(
+pub(crate) fn start(
     galaxy: Galaxy,
     merger: bool,
     level: u32,

@@ -4187,3 +4187,11 @@ This followed the first film of a barred galaxy without and with a black hole.
 **22:07 UTC · Codex in Orca (user)**
 
 > are u finishing this: https://github.com/arm2arm/openmhd-rs-/issues/9
+
+**22:12 UTC · Codex in Orca (user)**
+
+> In parallel agent checks the current status of the project to see if we can run a fully hydrodynamic SFR + BH cosmological simulation for elliptical galaxy formation with supermassive black holes. same likw in Khalatyan et al paper
+
+**22:15 UTC · Codex in Orca (user)**
+
+> for wind simulations run isolated disk galaxy like MW, rotating formingba4 and spiral arms, etc. . evolution and show how from the side the sfr and winds are blowing away from disk
