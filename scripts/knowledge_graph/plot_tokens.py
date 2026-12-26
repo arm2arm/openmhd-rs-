@@ -25,7 +25,7 @@ for axis, values, scale in ((axes[0], total, 1e6), (axes[1], written, 1e6)):
         base += values[agent] / scale
 axes[0].legend(frameon=False, loc="upper left", reverse=True, fontsize=11)
 axes[2].plot(days, running / 1e9, color=LIGHT["ink"], linewidth=2)
-axes[2].annotate(f"{running[-1] / 1e9:.1f} billion", (days[-1], running[-1] / 1e9), (0, -20),
+axes[2].annotate(f"{running[-1] / 1e9:.2f} billion", (days[-1], running[-1] / 1e9), (0, -20),
                  textcoords="offset points", ha="right", va="center", fontsize=12, fontweight="bold")
 titles = ("Tokens processed per day (million)", "Of these, written by the models (million)",
           "Total since 3 November (billion)")

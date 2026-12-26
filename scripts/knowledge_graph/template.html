@@ -72,9 +72,14 @@ header.top { display: flex; flex-direction: column; gap: 10px; }
 .btn { font: 500 14px var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
   border-radius: 7px; padding: 6px 14px; cursor: pointer; min-width: 74px; }
 .btn:hover { background: var(--hover); }
-.slider { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; min-width: 200px; }
-.slider input { flex: 1; accent-color: var(--ink); }
-#time-out { color: var(--ink-2); white-space: nowrap; font-size: 13px; }
+.slider { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1 1 640px; min-width: 0; }
+.slider input { flex: 1 1 8rem; min-width: 0; accent-color: var(--ink); }
+#time-out { color: var(--ink-2); white-space: normal; font-size: 13px; }
+@media (max-width: 720px) {
+  .slider { flex-basis: 100%; }
+  .slider input { flex-basis: 100%; }
+  .panel { padding: 16px; }
+}
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font: 13px var(--font); color: var(--ink);
   background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px 3px 8px; cursor: pointer; }
@@ -164,7 +169,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     <h1>What OpenMHD-RS is built on</h1>
     <p class="lede">Explore the sources behind the Rust code from 3 November to __SNAP_DATE__. Drag the time slider or press Play to watch the literature arrive with the code.</p>
     <div class="facts" id="facts"></div>
-    <nav aria-label="Record sections"><a href="#results">Roadmap and results</a> · <a href="#map-h">Implementation map</a> · <a href="#table-h">Bibliography</a> · <a href="#media-h">Figures and movie</a></nav>
+    <nav aria-label="Record sections"><a href="#results">Roadmap and results</a> · <a href="#map-h">Implementation map</a> · <a href="#tok-h">Token usage</a> · <a href="#cpu-h">Core-hours</a> · <a href="#table-h">Bibliography</a> · <a href="#media-h">Figures and movie</a></nav>
   </header>
 
   <section class="panel" id="explorer" aria-labelledby="explorer-h">
@@ -206,7 +211,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
       <p><b>Refinement and gravity.</b> The adaptive magnetic slab reaches 3.3 times the mean density. Stronger collapse loses positivity. A global magnetic solve still limits the benefit of local time steps. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/m4/magnetic-collapse/README.md">Collapse</a></p>
       <p><b>Scientific release.</b> The tag m5-science-v1 preserves eleven benchmark families and the failed checks. One additional grid replay on macOS takes 73 iterations against 72 in the Linux trace. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/docs/M5_RELEASE.md">Release record</a></p>
       <p><b>Gas and dust.</b> The wider box increases the dust height by 32.6% and the gas height by 17.2%. Both exceed the 15% limit. The wide run also misses its energy target. The separate gas-only resolution pair misses the sound-speed limit. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/discs/dust-layers/README.md">Layer measurements</a></p>
-      <p><b>Magnetic discs.</b> The coupled 3D channel grows at 0.7480 Ω against 0.7500 Ω. The nonlinear test fails its registered limits. The vertical boundaries are periodic. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/discs/magnetic-disc/SATURATION.md">Transport test</a></p>
+      <p><b>Magnetic discs.</b> The coupled 3D channel grows at 0.7480 Ω against 0.7500 Ω. Refining the grid increases the stress ratio by a factor of 2.534. Both finer energy budgets also fail. The vertical boundaries are periodic. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/discs/magnetic-disc/SATURATION.md">Transport test</a></p>
       <p><b>Galaxies.</b> The merger forms stars at both resolutions, but the peak rate has not converged. The runs with central black holes form stronger, slower bars in all four pairs. These galaxies have no magnetic field. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/galaxy/bar/README.md">Stellar bars</a></p>
       <p><b>Cosmology.</b> The 32³, 64³ and 128³ gas and dark matter boxes meet all five endpoint limits at redshift zero. Temperatures still vary with resolution. Magnetic fields and star formation remain open in these volumes. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/cosmology/gas-box/README.md">Gas and dark matter</a></p>
     </div>
@@ -317,11 +322,11 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   const nNamed = D.works.length - nCited;
   const nAccepted = D.events.filter(e => e[1] === "accept").length;
   const facts = document.getElementById("facts");
-  [[nCited, "cited works"], [nNamed, "named classic methods"], [fmt(locNow), "lines of Rust"], [fmt(D.nCommits), "commits"], [D.components.length, "components"], [nAccepted, "scoped acceptances"]]
+  [[nCited, "cited works"], [nNamed, "named classic methods"], [fmt(locNow), "lines of Rust"], [fmt(D.nCommits), "commits"], [D.components.length, "components"], [nAccepted, "scoped acceptances on the timeline"]]
     .forEach(([v, l]) => { const s = document.createElement("span"); const b = document.createElement("b"); b.textContent = v; s.append(b, " " + l); facts.append(s); });
   const snap = document.createElement("span");
   snap.className = "mono";
-  snap.textContent = "Development snapshot " + D.snapshot.slice(0, 7) + " · " + fmtDate(Date.parse(D.snapshotTime));
+  snap.textContent = "Development snapshot " + D.snapshot.slice(0, 8) + " · " + fmtDate(Date.parse(D.snapshotTime)) + " (Berlin)";
   facts.append(snap);
 
   // ------------------------------------------------------------------ geometry helpers
@@ -722,7 +727,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
         placeTip(box, bx, by);
       })
       .on("pointerleave", () => { cross.attr("display", "none"); hideTip(); });
-    document.getElementById("cpu-sub").textContent = `About ${fmt(Math.round(run / 1000) * 1000)} core-hours from ${dayName(days[0].day)} to ${dayName(days[days.length - 1].day)}: reserved cores times running time, without the time spent by language models. The last day is incomplete. Work on a laptop was not recorded.`;
+    document.getElementById("cpu-sub").textContent = `About ${fmt(Math.round(run / 100) * 100)} core-hours from ${dayName(days[0].day)} to ${dayName(days[days.length - 1].day)}. We multiply reserved cores by elapsed time and exclude language-model inference and laptop jobs. Coverage ends on the morning of the last day.`;
     const lg = document.getElementById("cpu-legend");
     C.names.forEach((n, i) => { const s = el("span"), k = el("span"); k.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${col(n[1])}`; s.append(k, document.createTextNode(`${n[0]} ${fmt(Math.round(d3.sum(days, d => d.v[i])))}`)); lg.append(s); });
   })();
