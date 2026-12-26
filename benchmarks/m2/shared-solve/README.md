@@ -148,15 +148,8 @@ runs the first interval of the irregular standing wave on 64³ deforming cells, 
 24-core processors each, 8 ranks per node and 6 cores per rank. For comparison `0d36366c` runs on 2 and 8 nodes. Runs of one program and profile must
 end in the same checkpoint, byte for byte. The time has no limit.
 
-| Nodes × ranks × threads | `0d36366c`, `lattice` | `f59d86e0`, `lattice` | `f59d86e0`, `reuse` |
-|---|---:|---:|---:|
-| 1 × 8 × 5 | | 746 s | 526 s |
-| 2 × 8 × 5 | 560 s | 476 s | 345 s |
-| 4 × 8 × 5 | | 351 s | 253 s |
-| 8 × 8 × 5 | 332 s | 277 s | 210 s |
-
-The sixth core of a rank serves its messages. The checkpoints of each program and profile are equal byte for byte. The projections of the interval take
-19,234 iterations with `lattice` and 9,909 with `reuse`.
+The [combined table](#measured-time-for-eight-steps) below includes both profiles and the earlier solver.
+The sixth core of a rank serves its messages.
 
 The section first named `d01eb5e5`, whose eight runs stopped at the start: since `f8da1f51` the program ran on a worker of one team of threads and could
 not open its own. `f59d86e0` corrects this, and the automatic checks now run the wave and refinement programs on two processes.
@@ -191,3 +184,52 @@ in place of 10,149, and its `STATE` line is equal in all printed digits.
 
 Written before the runs: revision `b623293e` repeats the runs of `f59d86e0` on 1, 2, 4 and 8 nodes and adds 16 nodes with 4 ranks each, since the 64
 planes limit a run to 64 ranks. Runs of one profile must end in the same checkpoint, and the `STATE` lines must agree with those of `f59d86e0` in the first six digits.
+
+### Measured time for eight steps
+
+**The first interval now takes 157.5 s on eight nodes with projection reuse**, down from 210.4 s with the same
+profile. The speedup from one node to eight is 3.02× for `reuse` and 3.09× for `lattice`. From four nodes to eight,
+both gain about 1.3×. The complete state, cell measures and swept-volume graph still reside on each rank.
+The 16-node extension has no result. The partitions for this 48-core hardware allow at most ten nodes per job.
+
+Seconds for the first of 128 intervals of the standing wave on displaced, deforming 64³ cells. Each run uses
+eight MPI ranks per node with five worker threads and one core for messages per rank. Each layout ran once.
+The time is the largest interval time printed by any rank, excluding the initial solve and the write.
+The iteration count includes the projections in the interval.
+
+<!-- replay: python3 timings.py -->
+
+| Revision | Profile | Iterations | 1 node | 2 nodes | 4 nodes | 8 nodes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 0d36366c | lattice | 19234 | – | 559.8 | – | 332.3 |
+| f59d86e0 | lattice | 19234 | 745.6 | 476.0 | 351.0 | 276.6 |
+| f59d86e0 | reuse | 9909 | 525.8 | 344.9 | 253.1 | 210.4 |
+| b623293e | lattice | 19232 | 670.5 | 412.1 | 282.0 | 217.0 |
+| b623293e | reuse | 9910 | 476.1 | 294.7 | 202.7 | 157.5 |
+
+18 runs. Checkpoints match within each revision and profile. Both STATE rows agree in all printed digits.
+
+The two state lines report the opening and end diagnostics, including magnetic error and all nine raw, exact
+and paired divergence norms. Agreement exceeds the required six digits. Different profiles and builds have
+different checkpoint hashes. The faster swept-volume solve distributes the component's rounding remainder
+over all cells before solving, while the old grounded solve leaves it at the anchor. It falls back to the
+diagonal method when the averaged stencil is unsuitable or the solve does not converge within 100 iterations.
+The convergence and volume limits are unchanged.
+
+Run `python3 timings.py` here to check and rebuild the table from [intervals.tsv](intervals.tsv).
+To extract it again, run `python3 timings.py --collect LOGDIR` on the original reports named
+`out-REVISION-PROFILE-NODES-JOB.out`. Each contains the sorted unique `MACRO` and `STATE` lines,
+the SHA-256 of the checkpoint and a completion marker. The failed launcher build is kept in the account above.
+
+For example, after building the MPI example in release mode at the selected revision, use one of the
+two profile names and an allocation with NODES nodes:
+
+```sh
+export OMP_NUM_THREADS=1
+mpirun -np "$((8*NODES))" --map-by ppr:8:node:pe=6 --bind-to core ./moving-wave-mpi \
+  standing 64 jitter sampled reuse 128 3 1 5 state.bin
+sha256sum state.bin
+```
+
+These times measure one short interval. The [full-period qualification](../deforming-ladder/README.md)
+uses its original executable throughout.
