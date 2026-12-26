@@ -21,6 +21,18 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def check_continuation(pilot, extension):
+    restart = pilot["checkpoint_sha256"]
+    require(re.fullmatch(r"[a-f0-9]{64}", restart) and restart == extension["input_sha256"],
+            "wrong input checkpoint")
+    require(re.fullmatch(r"[a-f0-9]{64}", extension["checkpoint_sha256"]),
+            "missing final checkpoint")
+    require(pilot["end_utc"] <= extension["start_utc"] <= extension["end_utc"],
+            "extension precedes checkpoint")
+    require(pilot["cpus"] == extension["cpus"] and pilot["solver_sha256"] == extension["solver_sha256"],
+            "changed solver or worker count at restart")
+
+
 def check_mpi(text):
     lines = text.splitlines()
     require(len(lines) == 13 and lines[-1] == "COMPLETE", "missing MPI records")
