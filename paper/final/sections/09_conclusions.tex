@@ -14,7 +14,8 @@ conclusions.
         $1.51\%$. A magnetized slab collapses to $3.3$ times the mean density with errors of at most $1.77\%$, but stronger collapse
         still fails.
   \item \textbf{Parallel results are reproducible, and the shared mesh limits the speed.} Dark matter, whose particles are divided among the
-        ranks, runs $5.4$ times faster on eight nodes. Magnetized gas gains at most $2.4$ times, because every rank stores the whole mesh.
+        ranks, runs $5.4$ times faster on eight nodes. A box of dark matter and unmagnetized gas, divided in the same way, runs $64$ times faster on 96 processes than
+        on one, and $148$ times on 256. Magnetized gas gains at most $2.4$ times on eight nodes, because every rank stores the whole mesh.
   \item \textbf{The applications run, within limits that must be quoted with them.} Dark matter and gas form structure down to $z=0$, but their
         agreement with a reference code is not shown. A disc galaxy keeps its disc for 1~Gyr, two such galaxies merge, a black hole changes the
         bar of a galaxy, and a cooling disc holds the predicted balance over ten cooling times. None of these runs has a magnetic field.
