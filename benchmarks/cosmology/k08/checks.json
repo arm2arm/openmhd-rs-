@@ -1,0 +1,200 @@
+{
+  "date_utc": "2026-12-26",
+  "source_archive_sha256": "4ca4d454920c7dc447a6186369aebb98616d48e0e66392af221826d64a5222f0",
+  "base": "4dfb0568",
+  "source_files_sha256": {
+    "crates/galaxy-sim/examples/cosmic-box.rs": "af4a486cd02ab4ba93b309d08422cafc1e2c44c992cec72724118538b6773f1b",
+    "crates/galaxy-sim/src/cosmic.rs": "64a8149c38bd1568a1f496793887508d6632a0a59aaa115d0f94308fff0a7a98",
+    "crates/galaxy-sim/src/cosmic/stars.rs": "ee2441793d6cb78463ecdeb8c751c0b9fb26aca577e87355ce61c4ceecd6e4d4",
+    "crates/galaxy-sim/src/cosmic/stars/checkpoint.rs": "16a6eeb27e26bc94eb115fb7b7fca10c91e42c967b9243e7cfd6bba6e39c6284",
+    "crates/galaxy-sim/src/cosmic/stars/k08.rs": "5285e2116d2cb85544e39a8253253ac2aa50271583ba71662bf13e4f09c1dc6e",
+    "crates/galaxy-sim/src/holes.rs": "08762f37ae531fd9e7c606b9726649cd3b7ba513dd5a48583678d47769cc02e7",
+    "crates/galaxy-sim/tests/cosmic_holes.rs": "5fc06dd5065f6548fbf9feb9af2f08f29e53735365df0b4d1ee3d3575dca65ee",
+    "crates/galaxy-sim/tests/cosmic.rs": "af09aa482a40edbbad781c4a73ceeda75a0ec57be3f8f270a682720199f0d32c",
+    "crates/galaxy-sim/tests/cosmic_stars.rs": "cd99abd5f3ffd0d59541c9f00f46c2e34a44430b70e961c41723da9f724ba0a9"
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "target": "x86_64",
+  "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "declared_cpu": 1,
+  "declared_memory": "4Gi",
+  "observed_cpu_max": "max 100000",
+  "threads": {
+    "rayon": 1,
+    "rust_tests": 1,
+    "omp": 1,
+    "openblas": 1
+  },
+  "binaries": {
+    "galaxy_sim": {
+      "sha256": "0cf4186f638c0f890486ad2171f1a8f638630be67db199e0f428da6bf31b379d",
+      "cases": [
+        {
+          "case": "cosmic::stars::k08::tests::eddington_growth_converges_at_first_order",
+          "workflow": "oc3-ku4ca4d4-eddington-growth-converges-at-7324.1",
+          "outcome": "passed",
+          "output_sha256": "9fd03699adbfe82c38514444c5592d55182739c9549214ee13e47b440444840b"
+        },
+        {
+          "case": "cosmic::stars::k08::tests::insufficient_gas_limits_all_transfers_and_delays_activation",
+          "workflow": "oc3-ku4ca4d4-insufficient-gas-limits-all-tr-ddfd.1",
+          "outcome": "passed",
+          "output_sha256": "59b3dea0f85f7ce971679c392df9f9d52bdeab23bfc916082a8ef3706992d650"
+        },
+        {
+          "case": "cosmic::stars::k08::tests::late_time_step_respects_physical_eddington_clock",
+          "workflow": "oc3-ku4ca4d4-late-time-step-respects-physic-e6a1.1",
+          "outcome": "passed",
+          "output_sha256": "21ca578de58036c6528cc05d102c81d68a48c988c9261afaf9cf0d5d638b35a9"
+        },
+        {
+          "case": "cosmic::stars::k08::tests::periodic_host_threshold_latches_without_backdating_heat",
+          "workflow": "oc3-ku4ca4d4-periodic-host-threshold-latche-c8d9.1",
+          "outcome": "passed",
+          "output_sha256": "3acf35b40a27b0fdd3f6264dd0cd769f56a2599c940673a096ec8b58a09c5ea0"
+        },
+        {
+          "case": "cosmic::stars::k08::tests::rates_and_feedback_match_both_physical_limits",
+          "workflow": "oc3-ku4ca4d4-rates-and-feedback-match-both-0e09.1",
+          "outcome": "passed",
+          "output_sha256": "0e06288e999860387901121f2b4209aad14f4133844aa07a9744bba5667f86fd"
+        }
+      ]
+    },
+    "cosmic_holes": {
+      "sha256": "71d3135140daf36a874e594eeecea23e50596c0a6700ac5cfbe402817a03b8c2",
+      "cases": [
+        {
+          "case": "driver_reports_seed_and_resumes_only_in_the_selected_mode",
+          "workflow": "oc3-kh4ca4d4-driver-reports-seed-and-resume-82fd.1",
+          "outcome": "passed",
+          "output_sha256": "0887a97db8b9c79bdef7505175a58f37a18a01d359afa995b3b1b1856b519c00"
+        },
+        {
+          "case": "invalid_selections_and_mismatched_restarts_are_rejected",
+          "workflow": "oc3-kh4ca4d4-invalid-selections-and-mismatc-ef77.1",
+          "outcome": "passed",
+          "output_sha256": "bc97ab1e11daa1e45986f0597808a77b47dc0fe3ef9bd60d13a647ae1287fa85"
+        },
+        {
+          "case": "seed_chooses_deeper_neighbour_across_the_periodic_boundary",
+          "workflow": "oc3-kh4ca4d4-seed-chooses-deeper-neighbour-e5e6.1",
+          "outcome": "passed",
+          "output_sha256": "cabafde1926848e6fef41604d987a0eec00b0c0fbd14ca58e366d47b765c0871"
+        },
+        {
+          "case": "seed_is_gas_funded_then_drifting_and_frozen",
+          "workflow": "oc3-kh4ca4d4-seed-is-gas-funded-then-drifti-62fc.1",
+          "outcome": "passed",
+          "output_sha256": "c81fde044f019730d79d852dec1b4afaece82a0b4c64f847f87a30e25af1fdec"
+        },
+        {
+          "case": "wind_and_active_hole_resume_with_identical_growth_and_forces",
+          "workflow": "oc3-kh4ca4d4-wind-and-active-hole-resume-wi-da0a.1",
+          "outcome": "passed",
+          "output_sha256": "8446e42f742925878fe9dcd666122f6819bbab9c923b3165a26f1da5fb6ea1e3"
+        }
+      ]
+    },
+    "cosmic_stars": {
+      "sha256": "eeff7b1a4c067a497d92af391a02e90818c2885302a84619b8336aa4dc23298a",
+      "cases": [
+        {
+          "case": "checkpoint_replays_fractional_draws_and_rejects_mismatches",
+          "workflow": "oc3-ks4ca4d4-checkpoint-replays-fractional-eff1.1",
+          "outcome": "passed",
+          "output_sha256": "131a4bbfcae3e1ed050d7f4a69c7be9e4d8b8a37593abf2c87211305d0c1b8bd"
+        },
+        {
+          "case": "cosmological_wind_debits_the_smooth_source_and_preserves_peculiar_momentum",
+          "workflow": "oc3-ks4ca4d4-cosmological-wind-debits-the-s-eb5b.1",
+          "outcome": "passed",
+          "output_sha256": "d4355c26662672f14a381895f1fc51f49ce5b7fff071eb5b0d42cc291b4553e7"
+        },
+        {
+          "case": "dense_driver_records_births_and_resumes_only_in_the_same_mode",
+          "workflow": "oc3-ks4ca4d4-dense-driver-records-births-an-85eb.1",
+          "outcome": "passed",
+          "output_sha256": "521bb6eb2b1a9880cf9c55f4e3a085cf8ab495c26c21ac9e784fb2d67498b5a0"
+        },
+        {
+          "case": "dense_source_matches_physical_g3_and_the_disabled_control",
+          "workflow": "oc3-ks4ca4d4-dense-source-matches-physical-8b5a.1",
+          "outcome": "passed",
+          "output_sha256": "63a07d5a88dbcda3d5d646ab36e2c379010648769afc3d94e2bd66a19a6c389b"
+        },
+        {
+          "case": "no_draw_keeps_the_gas_but_regulates_it",
+          "workflow": "oc3-ks4ca4d4-no-draw-keeps-the-gas-but-regu-e37c.1",
+          "outcome": "passed",
+          "output_sha256": "64f3aa7b40f940de8e61f9b965479ec275408ded7f68ed126f231d1d2655ef13"
+        },
+        {
+          "case": "ordinary_hot_gas_cools_without_any_stellar_transfers",
+          "workflow": "oc3-ks4ca4d4-ordinary-hot-gas-cools-without-614f.1",
+          "outcome": "passed",
+          "output_sha256": "f9893466ad421c7ed801c5f6cccacc26a9179fc58eaf1d28210aa2bdafceb560"
+        },
+        {
+          "case": "source_rejection_does_not_consume_a_draw_or_an_endpoint",
+          "workflow": "oc3-ks4ca4d4-source-rejection-does-not-cons-6559.1",
+          "outcome": "passed",
+          "output_sha256": "17a8e095a360e996c246cdf2f74b67eb49dd596d22fe3c08f3a0f68e08d81576"
+        },
+        {
+          "case": "stars_have_fresh_gravity_and_drift_only_after_birth",
+          "workflow": "oc3-ks4ca4d4-stars-have-fresh-gravity-and-d-f88d.1",
+          "outcome": "passed",
+          "output_sha256": "d7099de494fbe9542036d9f7c0ee386f343945e376537b772583ad78e71dd8e4"
+        },
+        {
+          "case": "unsupported_source_epochs_and_peer_layouts_are_refused",
+          "workflow": "oc3-ks4ca4d4-unsupported-source-epochs-and-86de.1",
+          "outcome": "passed",
+          "output_sha256": "8a701e0745775ab11d7b74d89834d581b0420d6aeb2eabaa8cbbb02f82d8f188"
+        },
+        {
+          "case": "wind_driver_reports_the_reservoir_and_rejects_an_ambiguous_restart",
+          "workflow": "oc3-ks4ca4d4-wind-driver-reports-the-reserv-144b.1",
+          "outcome": "passed",
+          "output_sha256": "1ae0eee8f9edddf5c9b8ffef7e04a06cc910257683a2ae142e94681f3591c7b0"
+        }
+      ]
+    },
+    "cosmic": {
+      "sha256": "a4ab1b8dda9c208c8b7b8ea935c78fa38afefe08340285dde6583da71171441b",
+      "cases": [
+        {
+          "case": "a_divided_box_has_the_bits_of_a_whole_one",
+          "workflow": "oc3-kc4ca4d4-a-divided-box-has-the-bits-of-56e6.1",
+          "outcome": "passed",
+          "output_sha256": "5d2af4a98581b5f5a4feb6e3c84d0775778c23910c4130a17bce299c073a41b7"
+        },
+        {
+          "case": "processes_that_share_the_box_change_nothing",
+          "workflow": "oc3-kc4ca4d4-processes-that-share-the-box-c-cef4.1",
+          "outcome": "passed",
+          "output_sha256": "69ce656b7f930af37deda727652dfbac82ea7ed6dad9bd5addac9510652f225e"
+        },
+        {
+          "case": "sorting_moves_matter_only_in_memory",
+          "workflow": "oc3-kc4ca4d4-sorting-moves-matter-only-in-m-f78c.1",
+          "outcome": "passed",
+          "output_sha256": "17ee62f0c272ba7d920641a9b092f1c48c52e212d86fabe2c4a89db90beb953a"
+        },
+        {
+          "case": "uniform_gas_keeps_its_scaled_heat",
+          "workflow": "oc3-kc4ca4d4-uniform-gas-keeps-its-scaled-h-ab4f.1",
+          "outcome": "passed",
+          "output_sha256": "4a23535095845d1b4ece5360515a82f468aaefbf83ab123a097407fa40d3383a"
+        },
+        {
+          "case": "waves_feel_pressure_gravity_and_expansion",
+          "workflow": "oc3-kc4ca4d4-waves-feel-pressure-gravity-an-bb83.1",
+          "outcome": "passed",
+          "output_sha256": "cab76c6d9946fa39232b9c2692f5f75a692d6cbd27842dd227c05af646c36d78"
+        }
+      ]
+    }
+  }
+}

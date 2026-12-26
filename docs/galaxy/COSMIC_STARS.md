@@ -35,6 +35,11 @@ the reduced thermal energy for cooling, pressure and the threshold. Only
 cells with a new positive smooth source can contribute their reserve to
 a pair at this step. Both neighbours continue to interact with the gas.
 
+To include one central black hole, append
+`--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H`. See [the K08 source and
+restart rules](COSMIC_BLACK_HOLE.md) before choosing the dark tracer and
+stellar aperture. The two options can be combined.
+
 ## Source and clock
 
 The first-order split applies [G3's finite source and random star
@@ -43,9 +48,9 @@ after the closing gravity kick. The fixed physical threshold uses G3's
 ionized 10⁴ K convention calibrated at z = 0. The primordial H/He rates use
 the endpoint microwave background at z = 1/a − 1 and **zero ultraviolet
 radiation at every redshift**. The cold extension to 0.01 K is enabled.
-Temperatures above 10⁸ K or out-of-range metal fractions (outside 0–2%)
+Temperatures above 10⁸ K (10¹⁰ K with K08) or out-of-range metal fractions (outside 0–2%)
 can reject the step. There is no molecular or metal cooling, self-shielding,
-delayed return, central black hole or magnetic field in this experiment.
+delayed return or magnetic field.
 
 For Mpc/h, 10¹⁰ solar masses/h and km/s, the SI conversion factors are
 L = 1000 × `system::LENGTH` / h, M = `system::MASS` / h and V = 1000.
@@ -75,8 +80,10 @@ and after births make this a small-box implementation.
   momentum is the sum of peculiar birth momenta in box mass × km/s and
   energies are in box mass × (km/s)². The final two columns sum the signed
   scaled changes a² (supernovae + heating − cooling − stellar heat) and
-  a (W after birth − W before birth). Subtract both when comparing thermal
-  + kinetic + deferred work + `released` with its initial value.
+  a (W after transfers − W before transfers). Subtract both when comparing
+  thermal + kinetic + deferred work + `released` with its initial value.
+  When enabled, also subtract `scaled_wind` from `winds.tsv` and
+  `scaled_exchange` from `holes.tsv`.
 - `births.tsv` gives each star's ID, parent, step, activation epoch, elapsed
   seconds, mass, metal mass, removed heat, comoving position and velocity u.
   Gas, dark matter and stars occupy consecutive disjoint ranges of namespace
@@ -93,7 +100,8 @@ and after births make this a small-box implementation.
   epoch of the kick, even if some energy was reserved at an earlier epoch.
   An event mass is independent of whether the gas ever leaves a galaxy.
 - `restart.bin` and the epoch files use the versioned, SHA-256 checked
-  `C3star01` format, or `C3wind01` with the wind settings, cell reserves and
+  `C3star01` format for stars alone, `C3wind01` with winds or `C3k08v01`
+  with a BH and optional winds. Both wind modes preserve cell reserves and
   cumulative debits. Repeat the command with the same settings and directory
   to resume, optionally increasing the end epoch. The reader checks the
   cosmology, accuracy, seed, units, target mass and calibration. It restores
