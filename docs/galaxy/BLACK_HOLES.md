@@ -1,5 +1,11 @@
 # Black holes: growth, mergers and feedback
 
+The [expanding-box implementation](COSMIC_BLACK_HOLE.md) adds one central
+hole to the zero-UV stellar source, with gas-funded assembly and a host
+stellar-mass trigger. It covers part of BH6. Automatic halo seeding and
+distributed stellar and BH sources remain open. The plan and isolated
+galaxy model below retain their own conventions.
+
 Plan of 25 December 2026. The owner asked for black holes with feedback and Bondi–Hoyle accretion after two papers:
 
 - **K08**: Khalatyan et al. (2008), [arXiv:0712.3289](https://arxiv.org/abs/0712.3289), section 2.3. This is the model to implement.
@@ -23,7 +29,8 @@ that K08 leaves out come from there. For the second regime of C09 the plan uses 
 | Two holes merge | when each lies within the kernel of the other and their relative speed is below that of sound | SDH05, section 5 |
 | Seed | placed at the bottom of the potential, at rest, much heavier than a gas cell | K08 |
 
-K08 prints the speed of sound as `sqrt(p/γρ)`. The code uses `sqrt(γp/ρ)`.
+K08 prints the speed of sound as `sqrt(p/γρ)`. The isolated model uses
+`sqrt(γp/ρ)`. The expanding box follows the printed K08 expression.
 
 ### Differences from the papers
 
@@ -32,7 +39,7 @@ K08 prints the speed of sound as `sqrt(p/γρ)`. The code uses `sqrt(γp/ρ)`.
   random rule. The second, "internal" mass of SDH05 is then not needed.
 - **The kernel is normalised.** The weights of the 40 cells are divided by their sum over the volumes, so that uniform gas has exactly its own density.
 - **One softening length.** K08 gives the hole a shorter one than gas and stars. The gravity solver here has one for all matter.
-- **No fast early growth.** K08 grows the seed quickly to 2 × 10⁷ M☉/h and then freezes it until the galaxy has 1.2 × 10¹⁰ M☉/h of stars. The model
+- **No fast early growth in isolated runs.** K08 grows the seed quickly to 2 × 10⁷ M☉/h and then freezes it until the galaxy has 1.2 × 10¹⁰ M☉/h of stars. The model
   galaxies start with 4.2 × 10¹⁰ M☉ of stars, so the seed starts at its full mass and is active at once. The rule matters in cosmological boxes (BH6).
 - **The hole gains all the mass it swallows**, as in K08. The mass that leaves as radiation (10%) is not subtracted.
 

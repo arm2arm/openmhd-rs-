@@ -92,7 +92,7 @@ struct Near {
 }
 
 /// The cubic spline of SPH, without its constant, at a distance of `x` radii.
-fn spline(x: f64) -> f64 {
+pub(crate) fn spline(x: f64) -> f64 {
     if x < 0.5 {
         1.0 - 6.0 * x * x * (1.0 - x)
     } else {
