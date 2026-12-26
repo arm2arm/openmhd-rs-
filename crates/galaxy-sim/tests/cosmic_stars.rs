@@ -85,6 +85,7 @@ fn dense_source_matches_physical_g3_and_the_disabled_control() {
     run.step(END).unwrap();
     assert_eq!(run.a, END);
     assert!(plain.sources().is_none() && plain.stars().is_empty());
+    assert!(plain.stellar_checkpoint().is_err());
     assert_eq!(plain.dark, run.dark);
     assert_eq!(plain.gas.sites, run.gas.sites);
     let s = run.sources().unwrap();
@@ -232,6 +233,7 @@ fn source_rejection_does_not_consume_a_draw_or_an_endpoint() {
     let gas = run.gas.cells.clone();
     let dark = run.dark.clone();
     let pull = run.pull().to_vec();
+    let before = run.stellar_checkpoint().unwrap();
     let error = run.step(END).unwrap_err();
     assert!(
         matches!(error, CosmicError::Source { cell, .. } if cell == COUNT - 1),
@@ -244,6 +246,7 @@ fn source_rejection_does_not_consume_a_draw_or_an_endpoint() {
     assert_eq!(run.gas.cells, gas);
     assert_eq!(run.dark, dark);
     assert_eq!(run.pull(), pull);
+    assert_eq!(run.stellar_checkpoint().unwrap(), before);
     assert_eq!(run.sources().unwrap().total.seconds, 0.0);
     assert!(run.stars().is_empty());
     let last = run.gas.cells.last_mut().unwrap();
@@ -268,4 +271,67 @@ fn no_draw_keeps_the_gas_but_regulates_it() {
     assert_eq!(run.stars().len(), 0);
     assert_eq!(b.scaled_binding, 0.0);
     assert_eq!(run.pull().len(), 2 * COUNT);
+}
+
+#[test]
+fn checkpoint_replays_fractional_draws_and_rejects_mismatches() {
+    let mut run = dense();
+    // At this mass only part of the cells should actually form a particle.
+    let config = StarConfig {
+        target_mass: 2e-7 * run.gas.cells[0].mass,
+        ..CONFIG
+    };
+    run.enable_stars(config).unwrap();
+    run.step(END).unwrap();
+    assert!((1..COUNT).contains(&run.stars().len()));
+    let mut bytes = run.stellar_checkpoint().unwrap();
+    let load = |data: &[u8], cfg| {
+        Universe::from_stellar_checkpoint(data, run.background, run.accuracy, cfg)
+    };
+    let mut restored = load(&bytes, config).unwrap();
+    assert_eq!(restored.stellar_checkpoint().unwrap(), bytes);
+    assert_eq!(restored.pull(), run.pull());
+    assert_eq!(restored.energy(), run.energy());
+    for changed in [
+        StarConfig {
+            seed: [0; 32],
+            ..config
+        },
+        StarConfig { h: 0.7, ..config },
+        StarConfig {
+            target_mass: 2.0 * config.target_mass,
+            ..config
+        },
+    ] {
+        assert!(load(&bytes, changed).is_err());
+    }
+    assert!(load(&bytes[..bytes.len() - 1], config).is_err());
+    bytes[100] ^= 1;
+    assert!(load(&bytes, config).is_err());
+    for end in [END + 1e-7, END + 2e-7] {
+        run.step(end).unwrap();
+        restored.step(end).unwrap();
+        assert_eq!(
+            run.stellar_checkpoint().unwrap(),
+            restored.stellar_checkpoint().unwrap()
+        );
+        assert_eq!(run.pull(), restored.pull());
+    }
+}
+
+#[test]
+fn unsupported_source_epochs_and_peer_layouts_are_refused() {
+    let mut run = dense();
+    assert!(run.enable_stars(StarConfig { h: 0.0, ..CONFIG }).is_err());
+    assert!(run.sources().is_none());
+    run.enable_stars(CONFIG).unwrap();
+    assert!(run.enable_stars(CONFIG).is_err());
+    assert!(run.step(1.1).is_err());
+    let checkpoint = run.stellar_checkpoint().unwrap();
+    let (background, accuracy) = (run.background, run.accuracy);
+    for refused in mhd_parallel::peers::local::run(2, |_| {
+        Universe::from_stellar_checkpoint(&checkpoint, background, accuracy, CONFIG).is_err()
+    }) {
+        assert!(refused);
+    }
 }

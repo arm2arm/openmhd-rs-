@@ -18,6 +18,8 @@ use galaxy_ism::{
 use galaxy_types::{CellId, EntityId, ParticleId};
 use mhd_parallel::peers::current;
 
+mod checkpoint;
+
 /// Explicit choices for the zero-UV, evolving-CMB profile. Box units are Mpc/h,
 /// 10^10 solar masses/h and km/s. The profile uses the ionized G3 threshold
 /// calibrated once at z = 0. No UV table is queried or extrapolated.
