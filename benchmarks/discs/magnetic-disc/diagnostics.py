@@ -67,18 +67,20 @@ def transport(root):
 
 
 def main():
-    root = Path(__file__).parent / "rows/v4"
-    if sys.argv[1:] == ["transport"]:
+    args = sys.argv[1:]
+    version = args.pop(0) if args and args[0] in ("v4", "v5", "v6", "v7") else "v4"
+    root = Path(__file__).parent / "rows" / version
+    if args == ["transport"]:
         transport(root)
-    elif sys.argv[1:] == ["full"]:
+    elif args == ["full"]:
         data = dict(histories(root, True))
         table([r for k in data if k.startswith("m") for r in data[k]], data["h12s11"],
               ("Four magnetic runs", "Hydrodynamic control"))
-    elif not sys.argv[1:]:
+    elif not args:
         linear = [row for c, n in LINEAR for row in read(root / "linear" / f"{c}{n}.txt", c, n, 0, 0, 2)[0]]
         table(linear, [r for _, rows in histories(root) for r in rows], ("Six linear runs", "Five short runs"))
     else:
-        raise SystemExit("use diagnostics.py [full|transport]")
+        raise SystemExit("use diagnostics.py [v4|v5|v6|v7] [full|transport]")
 
 
 if __name__ == "__main__":

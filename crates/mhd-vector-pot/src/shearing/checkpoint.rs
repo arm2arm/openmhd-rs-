@@ -29,6 +29,10 @@ impl ShearingBox {
                 w.usize(2);
                 w.float(g);
             }
+            Gravity::Stratified { g, nu } => {
+                w.usize(3);
+                w.floats(&[g, nu, s.exchange.wall]);
+            }
         }
         w.float(s.disc.beta.unwrap_or(0.));
         w.usize(usize::from(s.disc.regularize));
@@ -70,10 +74,16 @@ impl ShearingBox {
             vertical_speed,
             mean: r.floats()?,
         };
+        let mut wall = 0.;
         let gravity = match r.usize()? {
             0 => Gravity::None,
             1 => Gravity::Sheet(r.float()?),
             2 => Gravity::Periodic(r.float()?),
+            3 => {
+                let [g, nu, impulse] = r.floats()?;
+                wall = impulse;
+                Gravity::Stratified { g, nu }
+            }
             _ => return Err("unknown disc gravity".into()),
         };
         let beta = r.float()?;
@@ -92,6 +102,7 @@ impl ShearingBox {
         config.mesh(time)?;
         let initial = r.floats()?;
         let exchange = Exchange {
+            wall,
             seam: r.floats()?,
             orbit: r.floats()?,
             gravity: r.floats()?,

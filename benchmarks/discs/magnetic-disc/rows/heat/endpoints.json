@@ -1,0 +1,16 @@
+{
+  "extensions/m16s29": {
+    "cells_sha256": "7227daa6b16e074c160c20f275edb8feb559131d6cc9e1b12d74572047ce071d",
+    "energy": 0.10197694213558983,
+    "energy_residual": 1.1492982347066638e-11,
+    "max_difference": 3.6903813338540203e-13,
+    "vertical_mean_energy": 0.019619114542460826
+  },
+  "pilots/m16s29": {
+    "cells_sha256": "54f3cedfce16ba53e224522f336e8463d33658b8b1d34e3e32a841cae3705ad5",
+    "energy": 6.51179567367684,
+    "energy_residual": -7.49396746914377e-14,
+    "max_difference": 4.005684672847565e-13,
+    "vertical_mean_energy": 8.407173057264701e-07
+  }
+}

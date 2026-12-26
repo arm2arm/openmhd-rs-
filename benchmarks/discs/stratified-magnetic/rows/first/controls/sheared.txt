@@ -1,0 +1,9 @@
+running 1 test
+test sheared_sheet_keeps_mean_and_has_no_vertical_images ... SHEET -0.28 5.551115123126e-17 -2.080367128565e-12
+SHEET 0 5.551115123126e-17 -8.559507269634e-13
+SHEET 0.17 5.551115123126e-17 -4.335715814152e-13
+SHEET 0.6666666666666666 4.857225732735e-17 1.282784642398e-13
+SHEET 1 6.918286944147e-17 3.156268649218e-13
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s

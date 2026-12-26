@@ -2,13 +2,20 @@
 
 26 December 2026 · [Setup and linear tests](README.md) · [Registered limits](PROTOCOL.md#nonlinear-test) · [Solver revisions](REVISION.md)
 
-**The saturation test fails.** All four magnetic runs and the control
+**Version 4 fails the saturation test.** All four magnetic runs and the control
 without a field reached Ωt = 60. Each magnetic case developed variation
 along the orbit and transported angular momentum outwards in all four
 intervals. The two grids disagree and both fine runs exceed the energy
 residual limit. The earlier linear growth test still passes.
 
 ![Magnetic energy, variation along the orbit, gas pressure and stress from the five measured runs](transport.png)
+
+In an [accounting-only repeat](rows/heat/) of N = 16, seed 29, the
+peak energy residual fell from 1.265 × 10⁻⁹ to 1.937 × 10⁻¹¹.
+All 241 physical samples and both endpoint cell payloads are unchanged.
+Run `python3 -B heat.py` to check the comparison against the archived
+rows and hashes. The figures and verdict below retain the original
+accounting and resolution failures.
 
 ## Which checks failed?
 

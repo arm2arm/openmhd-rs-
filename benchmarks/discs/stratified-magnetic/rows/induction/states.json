@@ -1,0 +1,138 @@
+{
+  "adiabatic24": {
+    "checkpoints": [
+      "6598a2beb4f6eddf6daf824038f7440a2780de0d91dfad52ba9d5828ac0f8560",
+      "a43381f26fa0ef0f4264e530c1c2b607776d6b2f3cc116eb52972a0b3cc8852c",
+      "da4b1c829d65a1fe1384d8c7ba7e65ca12bda0875e05895cc537099251c15dcc"
+    ],
+    "physical_state_sha256": "587b5abdc3a2fd55f0afce8d909b6db2a37b28445a2bd3ae7b86861f0c0bc58b"
+  },
+  "adiabatic48": {
+    "checkpoints": [
+      "fab3594ad02011692ac18c95096d84590f13da7f660f5b6b8d70c32c4fd47339",
+      "0f4340576b5207e63a7416629444135396e06a80692e393b352cb4fb1fc14043",
+      "7da851b3b0bedb16d5afda0a852fb9f7b8eecb0de333cfeac4d98866ce439bed"
+    ],
+    "physical_state_sha256": "da78810d6357d635e318eeb4b6e7bb2d8668190568d6b879d903600698e30756"
+  },
+  "channel24": {
+    "checkpoints": [
+      "71ad834cdc67fc4a6e32c430e67e1f9ed6b5a4d0ea8b309952b5e49ac9abbc31",
+      "480c5c7bd428ffd427c476e8017e254f5e165a22b96bf85751698cc6de984501",
+      "f104a663d37aa27dac87bec25aec273edd2ecc5c49b21aab01f54fac7b35cd5a"
+    ],
+    "physical_state_sha256": "9666610bf35a7bf2db75663947ff22c122af5488dcddcac415be6b7b959fd730"
+  },
+  "channel48": {
+    "checkpoints": [
+      "cc8fa8be0dc7ac5a6fc0a9bead0584c2a0e9a18899bcad4f2ad09d7c04b4abc0",
+      "97ba8c3e0a609fe1bc630e548340185fb97dfa6189c9323495b38b02e904bfb8",
+      "c60541bf7580a65dac075039fd08ad29884f948463654722b8fbd0b5e83df033"
+    ],
+    "physical_state_sha256": "364cca9cc8a263fb62a22f4f95f5e69b9428211b4be18d480ec518c2c5a413c1"
+  },
+  "channel96": {
+    "checkpoints": [
+      "48ffd6f25e6c0645632572da5aa83a961772367624c3e449834be860b3759591",
+      "76f377ac23ff59c9e16af17cd7f60c554295ff19eea3dabd5dc093ba71aaf366",
+      "b8a38d92a16d5a72e283c97673d06fd1cb53d755bacd32c9ddfe385eea8a4a19"
+    ],
+    "physical_state_sha256": "59e6980b2863bd68069fc893ea8cafdc87efc672c988bacda42dd2e643ef9e9a"
+  },
+  "cooled24": {
+    "checkpoints": [
+      "080d09fecce545dda0ba0bb623bafe362778ad85bc135b50d22a3a0c8b71f80b",
+      "9306d53f4ecf1fe784e9ec6f7a829840660105ad00f6c32ec63439a50d68f596",
+      "685c0422f3bfd96ea7ac71031feffcb627b971ddc6e4b22c3c401ce34cb07bb7"
+    ],
+    "physical_state_sha256": "c8d488cc0463d53ee63c85ddd4a4a89d1203b6ea7bbd38e3dde4e4a1e0c8cef4"
+  },
+  "cooled48": {
+    "checkpoints": [
+      "df3f777ba5f4a800a1d8ec6f93090864f5904bb9abb039a42e53fdc2be1c4c2e",
+      "c2fd31676123a81413ac38f6fc3af7a46b4bfdb7725bb6fca08426d836b92d53",
+      "c9de71936f7a543f7eae4981da67b4a19b0bb8c07f8a1bf7d394e747062c7f2f"
+    ],
+    "physical_state_sha256": "371144639b2f7178524938961d0550a1e86e125659e27aac43691ebc0e2158f1"
+  },
+  "gaussian24": {
+    "checkpoints": [
+      "7171605ca2bb71966433ff61271b69e229f6c62d16d331541385e96ff9f61f28",
+      "3576ce36ad2cf421f20e4650be41f0954750e02dba47a451913c5ef31bb2ae02",
+      "497eacfcd04703d780f5a8306a822016e81c898055750e3de0bea0c4d670a348"
+    ],
+    "physical_state_sha256": "8920bebb7e56c2202ed7262d2861b44631e23e8ed6c366263ae17a625337ee71"
+  },
+  "gaussian48": {
+    "checkpoints": [
+      "d5fb0296cbac4fdd21b303e977e97c2cb34fd508963fb16b896c6f5a848d8b9e",
+      "d3a666293ae90dcf0a8d6109fc70edae121be2b6ae085b994dbb0d33d715f115",
+      "eef69a20a8cf1ef8746bf62d6981e83950c8f9eabd33649e7b027b126f1208ae"
+    ],
+    "physical_state_sha256": "2be83a72667e283c4d215c7821bd7e6dcfea9442cca07fdc79c3a74ef93260a8"
+  },
+  "gaussian96": {
+    "checkpoints": [
+      "1ad20dace4333d445b9891fc249472b18612224cec9396d2fffe85c6bdb67e65",
+      "47a6b5bdab227376d37ed6ae8e74dc4db8a1818a54629c00d6d2d33c04894bab",
+      "5819720cecc53ee965ced3b2d59e4e98c6ee7a78ff6f51d40cc95a76d6fa23f2"
+    ],
+    "physical_state_sha256": "e250c2ed661535f3d80aaff8ca4437d7b54228a6de8c4c9588d9d3d0c9017e41"
+  },
+  "half48": {
+    "checkpoints": [
+      "432fe694bb8b12f50319ba3894ea2ed9d8fa91e59830e13d03f42212b62a0653",
+      "e73bc35aa421f350703012a1a1551de48c2a1a452d56b30a8f56fc22f3f45304",
+      "045117401e7c66d594974c43dff5a27690cecbe4d8f1db3e62477cbc7b6c4ff4"
+    ],
+    "physical_state_sha256": "d14c3e32faa9e965bb1172ddad4bf7c0281488818a89dd4edc35a6e4873671eb"
+  },
+  "slab24": {
+    "checkpoints": [
+      "e634541db4d0fc223cbdf34aa79911b9461808ee9e18860800ad316903ceba5b",
+      "f563f6643382081caf1ef619c510ab459e79c0e7d82ce4691694ba38a06cba0f",
+      "4b3a1774f67fd7e689125dd3b6550b61f89cb8fb65bea0f6286c7ef2cb3f85a4"
+    ],
+    "physical_state_sha256": "bde8e1dca2a36e79f6409fa424b4e11aa0733804c57d70d7380d1d346cb3163d"
+  },
+  "slab48": {
+    "checkpoints": [
+      "9bf2b6731e6afca14b325b02c4cb275a8651e2f1623815879533e842b2ac6052",
+      "7d1110a9221a8abe5cd48bc2cfa11038178c616ac186135056deace02db2a14f",
+      "95897787358dd86df54adc154f63ab88f7a189b7d05dfa4b3fe98bc7dc85e362"
+    ],
+    "physical_state_sha256": "6cedb848659df0568d731fba5a6347e44a5a915ed07cbe5a029bd831b642634f"
+  },
+  "slab96": {
+    "checkpoints": [
+      "9b3cbf3f112ceb806d0e8eb55283392718fb6eeb256e37448b1893df390afd16",
+      "5b59b1530ad6d4d888c7e79865ccaf60e3eea5044be2ecf22e01950eba4df8f5",
+      "56351269a5f96afd0d7734c1dc502ccd332efdf3b9ffea75c98b372e89ff129d"
+    ],
+    "physical_state_sha256": "a920fb4e39b86901730911df660bac2da2977c4f436c49c97f0672192781062d"
+  },
+  "toroidal24": {
+    "checkpoints": [
+      "15f26f9f0675975997e3f94d418ad499607bd318603216ae704c0fd2be5e5357",
+      "204aad0242251ea239a5f19e76b57fab8458bd9d4e420fff0a020f5a69e962d5",
+      "04f46be76472ede7781363d38e8ba0f725cd26a72cbfd518f5478cc120652923"
+    ],
+    "physical_state_sha256": "b599f1e1766d84163843057a345989935d3c71f3d249f91b17c90d09fb1799a8"
+  },
+  "toroidal48": {
+    "checkpoints": [
+      "c5755852d86349a475b71c7e5a20b03046b451640c76fc8c202a9e47d20d5f90",
+      "e5b884385feed80996fa8f08ba077a54f14448932b3b866a42388a35ff85bb8b",
+      "a7c0725e3b733a6539f7c35cddfe56ff2e1f16415b6043cb3adc4247715feadd"
+    ],
+    "physical_state_sha256": "f28f44c29156ac236a8a7a40cc5ba71008b4324c9b1a432398af3e1856ff1722"
+  },
+  "toroidal96": {
+    "checkpoints": [
+      "3b84774c213d0e91b08f2440aee250d3402e64dcce04bac623eb220f14894bfa",
+      "7f8785cce0d8e5284e467bdfacb8f69419b52e3ae081618087bdde3eb1d87feb",
+      "33419754a59573c5e897d5f9d9f740461303d50b988348790278c8f2396a4fe4"
+    ],
+    "physical_state_sha256": "3deeb48909a5aa8e8f8765f6807267f7dcf425a706d0a3799275959aa4862a96"
+  }
+}

@@ -15,13 +15,21 @@ The [M5 scientific release](docs/M5_RELEASE.md) archives the core evidence.
 The subsequent [ideal-MHD shearing box](benchmarks/discs/magnetic-shear/README.md)
 passes the horizontal boundary tests on regular moving Voronoi lattices in
 2.5D and 3D. A magnetic pattern crossing the radial edge has 0.32% error at 64².
-The vertical direction is periodic. With [self-gravity and cooling](benchmarks/discs/magnetic-disc/README.md)
+The first tests use periodic vertical boundaries. With [self-gravity and cooling](benchmarks/discs/magnetic-disc/README.md)
 the linear magnetorotational instability grows at 0.7480 Ω against the
 analytic 0.75 Ω at 32 cells per wavelength. The nonlinear comparison
 in a separate unstratified box [fails the saturation test](benchmarks/discs/magnetic-disc/SATURATION.md).
 Both grid comparisons and the two finer energy budgets miss their limits.
 
-The [roadmap](docs/ROADMAP.md) records 118 of 142 items checked, including
+The [stratified magnetic disc](benchmarks/discs/stratified-magnetic/README.md)
+has a stellar tide, self-gravity in a vacuum and reflecting vertical-field
+walls. All 17 equilibrium, linear MRI and short cooling tests pass.
+The [eight additional runs](benchmarks/discs/stratified-magnetic/README.md#three-dimensional-magnetic-refinement)
+resolve a discrepancy on the coarse grids. At 96 and 144 planes the
+transverse energy agrees within 2.65% for a short disturbance. This
+model has no dust or vertical outflow.
+
+The [roadmap](docs/ROADMAP.md) records 120 of 142 items checked, including
 all 92 core and release decisions. The remaining items cover discs and
 cosmology. The [knowledge graph](docs/KNOWLEDGE_GRAPH.md) links the methods
 to their citations and records the development history.

@@ -13,16 +13,16 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 118 of 142 items are checked (83.1%).** The
+**Across all milestones, 120 of 142 items are checked (84.5%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-recorded 101. Eight more core and release decisions and nine disc items
-account for the increase. The 24 open items comprise 11 in the disc
+recorded 101. Eight more core and release decisions and eleven disc items
+account for the increase. The 22 open items comprise nine in the disc
 programmes and 13 in cosmology.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 5/10 | 5 | Test gravitational modes against the sheet dispersion relation and isolate explicit transport from grid diffusion. |
-| M6b · stratified disc | 4/10 | 6 | Check vertical equilibrium, the vacuum gravity kernel and gas and dust convergence separately. |
+| M6b · stratified disc | 6/10 | 4 | Test joint gas and dust gravity, settling and transport. Check magnetic fluctuations across grids. |
 | C1 · dark matter | 4/10 | 6 | Repeat force and clock convergence and the matched power and halo comparison. |
 | C2 · expanding gas and MHD | 13/18 | 5 | Reconcile gravitational work, resolve the shock, measure sampling error and test comoving induction and flux freezing. |
 | C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
@@ -842,8 +842,12 @@ faster but remains replicated, and this 64-plane test uses at most 64 ranks.
 the sound speed differs by 26.4% against 10%. The separate
 [coupled magnetic box](../benchmarks/discs/magnetic-disc/SATURATION.md) passes
 the linear channel test but fails the nonlinear energy residual and grid
-comparisons. It is vertically periodic. Neither experiment closes the
-stratified magnetic problem.
+comparisons. That test is vertically periodic. A separate [stratified magnetic
+box](../benchmarks/discs/stratified-magnetic/README.md) passes vertical
+equilibrium, linear MRI and short cooling checks. In a separate
+[refinement test](../benchmarks/discs/stratified-magnetic/README.md#three-dimensional-magnetic-refinement)
+the transverse energy at Ωt = 1 agrees to 2.65% between 96 and 144
+planes. The coarsest mesh gets the sign of its change wrong.
 
 The owner added this milestone on 10 December 2026 as future work with no
 schedule, dates or cost estimate. It applies the method to local models of
@@ -922,14 +926,14 @@ Paper I describes paper II as hydrodynamical, so the first M6b target needs no m
 
 - [x] A pressureless dust fluid on the moving mesh. Its fluxes are separate from the gas fluxes because dust moves relative to the cells. [Results](../benchmarks/discs/dust/README.md), for stopping times up to about 1/Ω.
 - [x] Drag coupling with equal and opposite momentum exchange. Small stopping times make it stiff, so the update must be implicit or exponential and stay accurate when the time step exceeds the stopping time. [Done](../benchmarks/discs/dust/README.md).
-- [ ] Self-gravity of gas plus dust with shear-periodic horizontal boundaries and vacuum vertical boundaries. Preserve the gravity of the horizontal mean layer. Compare the centred and displaced Gaussian columns and the horizontal cosine product in Eqs. 16 and 20 of the [Poisson paper](https://arxiv.org/html/2510.10070v2).
+- [ ] Self-gravity of gas plus dust with shear-periodic horizontal boundaries and vacuum vertical boundaries. Preserve the gravity of the horizontal mean layer. Compare the centred and displaced Gaussian columns and the horizontal cosine product in Eqs. 16 and 20 of the [Poisson paper](https://arxiv.org/html/2510.10070v2). The [gas-only comparisons](../benchmarks/discs/stratified-magnetic/README.md#gravity-in-a-vacuum) pass. The joint deposition and force test remains open.
 - [ ] Specify diffusion of the dust-to-gas ratio (diffusion with a constant coefficient [is tested](../benchmarks/discs/dust/README.md), turbulent support is not) and turbulent support for [paper I, Eqs. 4–10](https://arxiv.org/html/2503.13136v1). Test prescribed diffusion before comparing with turbulent settling.
-- [ ] 3D vertically stratified shearing boxes: vertical tidal gravity, vertical boundary conditions and the low-density gas above the disc. In those cells internal energy is a small part of the total energy, the regime of the M2 pressure-robustness follow-up.
-- [ ] The 3D extension of M6a's shear-periodic mesh and vector potential, with M6a's β-cooling as the default thermal model. The [unstratified 3D boundary test](../benchmarks/discs/magnetic-shear/README.md) passes. The [coupled magnetic box](../benchmarks/discs/magnetic-disc/README.md) has cooling and vertically periodic gravity. Coupling to the stratified layer and its vertical boundaries remains open.
+- [x] A [3D vertically stratified magnetic gas box](../benchmarks/discs/stratified-magnetic/README.md) with stellar tide, vacuum self-gravity and reflecting gas walls. The cooled 48-plane case reaches 0.00976 of the central density with positive pressure. The wall model excludes outflow.
+- [x] Extend the M6a shear-periodic lattice and vector potential to a stratified column with β cooling. The [17 evolution checks](../benchmarks/discs/stratified-magnetic/README.md#magnetic-support-growth-and-cooling) cover linear growth and short 3D disturbances. The cooled transverse energy differs by a factor of 2.60 on the original grids. The eight finer runs bring the 96 to 144 plane difference below 2.65% in both thermal models. Saturation and dust remain open.
 
 Dependencies and blockers:
 
-- Accepted 3D moving-mesh MHD. On 9 December 2026 M2 was closed as executed but not passed. The opt-in dual-energy closure restored positive vortex pressure, with a measured energy adjustment. The 12 December Drift recovery passed in the regular fixed/rigid scope. The prescribed deforming C02 families passed on 26 December. The [horizontal shear tests](../benchmarks/discs/magnetic-shear/README.md) cover the potential, mean field and cleaning scalar on a regular affine lattice. The stratified vertical magnetic boundary is open.
+- Accepted 3D moving-mesh MHD. On 9 December 2026 M2 was closed as executed but not passed. The opt-in dual-energy closure restored positive vortex pressure, with a measured energy adjustment. The 12 December Drift recovery passed in the regular fixed/rigid scope. The prescribed deforming C02 families passed on 26 December. The [horizontal shear tests](../benchmarks/discs/magnetic-shear/README.md) cover the potential, mean field and cleaning scalar on a regular affine lattice. The vertical-field wall has its own tests on that lattice. Magnetic outflow boundaries remain open.
 - M6a, for the shear-periodic boundary, self-gravity coupling and cooling.
 - M3 has small two-node comparisons. Distributed storage, sheared halos and padded vertical FFTs for disc runs remain open. Riols et al. (2017) found results independent of box size only for horizontal sizes above about 40 scale heights.
 - Paper I's analytic model also has turbulent dust diffusion and a stopping time that varies with gas density. Paper II will settle which of these the simulations need.
@@ -937,7 +941,7 @@ Dependencies and blockers:
 Validation outline. Its gates are frozen before runs:
 
 - [x] Drag: relaxation of a uniform gas and dust velocity difference against the exponential solution, also with time steps far above the stopping time, and a dusty sound wave against its analytic dispersion relation. Total momentum is conserved to round-off. [Passed](../benchmarks/discs/dust/README.md).
-- [ ] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution.
+- [ ] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution. The [gas slab](../benchmarks/discs/stratified-magnetic/README.md) passes.
 - [x] Self-gravity: the 3D Poisson solve against analytic potentials with vacuum vertical boundaries. [Errors of 0.2% for a Gaussian layer and 1.4% for a wave on a 32³ grid](../benchmarks/discs/shearing-box/README.md).
 - [ ] Stratified gravitoturbulence against Riols et al. (2017), dust scale heights against Riols et al. (2020), then the paper II results.
 
