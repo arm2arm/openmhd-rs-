@@ -429,6 +429,8 @@ fn cosmological_wind_debits_the_smooth_source_and_preserves_peculiar_momentum() 
     assert_eq!(unspent.launched.events, 0);
     assert!(w.launched.events > 0 && w.pending_j > 0.0);
     assert_eq!(w.credited_j, unspent.credited_j);
+    assert_eq!(run.stars().len(), COUNT);
+    assert!(sources.last.drawn > 0.0);
     assert_eq!(run.stars(), stored.stars());
     assert_eq!(run.pull(), stored.pull());
     let joules = config.mass_kg() * 1e6;
@@ -481,6 +483,63 @@ fn cosmological_wind_debits_the_smooth_source_and_preserves_peculiar_momentum() 
         total.scaled_wind + (new.launched.spent_j - w.launched.spent_j) * run.a.powi(2) / joules,
         1e-12,
     );
+}
+
+#[test]
+fn each_cell_earns_the_same_wind_credit_with_or_without_a_particle_draw() {
+    let wind = Wind::new(0.25, 2.0).unwrap();
+    let evolve = |target_mass| {
+        let mut run = dense();
+        run.enable_stars(StarConfig {
+            wind: Some(wind),
+            target_mass,
+            ..CONFIG
+        })
+        .unwrap();
+        run.step(END).unwrap();
+        run
+    };
+    let sampled = evolve(CONFIG.target_mass);
+    let unsampled = evolve(1.0);
+    assert_eq!(sampled.stars().len(), COUNT);
+    assert!(unsampled.stars().is_empty());
+    let a = sampled.sources().unwrap();
+    let b = unsampled.sources().unwrap();
+    assert_eq!(a.expected_by_cell, b.expected_by_cell);
+    assert_eq!(a.wind_budget(), b.wind_budget());
+    assert_eq!(a.wind_credits_j(), b.wind_credits_j());
+    let budget = b.wind_budget().unwrap();
+    assert!(budget.pending_j > 0.0);
+    assert_eq!(budget.launched.events, 0);
+    let credit = b.wind_credits_j().unwrap();
+    assert_eq!(credit.len(), COUNT);
+    let specific = 0.25 * Parameters::default().supernova_energy_per_star();
+    for (&balance, &locked) in credit.iter().zip(&b.expected_by_cell) {
+        assert!(locked > 0.0);
+        close(balance, specific * locked * CONFIG.mass_kg(), 1e-12);
+    }
+}
+
+#[test]
+fn rejected_wind_work_rolls_back_the_entire_cosmological_step() {
+    let mut run = dense();
+    // A debit below the spacing of the accumulated SI credit must fail
+    // after the trial has already formed stars and advanced the hydro.
+    run.enable_stars(StarConfig {
+        wind: Some(Wind::new(0.25, 1e300).unwrap()),
+        ..CONFIG
+    })
+    .unwrap();
+    let before = run.stellar_checkpoint().unwrap();
+    let gravity = run.pull().to_vec();
+    assert!(matches!(run.step(END), Err(CosmicError::Wind(_))));
+    assert_eq!(run.pull(), gravity);
+    assert!(run.stars().is_empty());
+    assert_eq!(
+        run.sources().unwrap().wind_budget().unwrap(),
+        Default::default()
+    );
+    assert!(run.stellar_checkpoint().unwrap() == before);
 }
 
 #[test]

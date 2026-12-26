@@ -4139,3 +4139,11 @@ This followed the first film of a barred galaxy without and with a black hole.
 **13:59 UTC · Codex in Orca (user)**
 
 > Let us overview and rev up our milestones and their status and progress, update token usage info and the knowledge graph, and paper tables.
+
+**22:06 UTC · Codex in Orca (user)**
+
+> run the new tests on REANA and report the results
+
+**22:30 UTC · Codex in Orca (user)**
+
+> integrate Galactic winds with sfr and run the combined tests on REANA
