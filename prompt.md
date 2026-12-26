@@ -4131,3 +4131,11 @@ This followed the first film of a barred galaxy without and with a black hole.
 **13:39 UTC · Codex in Orca (user)**
 
 > what is the development status  or progress of: C2 — Cosmological gas and MHD | 13/18 | 🟡 Gas working, magnetic extension open
+
+**13:50 UTC · Codex in Orca (user)**
+
+> can we reprduce plits from : https://arxiv.org/pdf/2503.13136 Fig 4?
+
+**13:59 UTC · Codex in Orca (user)**
+
+> Let us overview and rev up our milestones and their status and progress, update token usage info and the knowledge graph, and paper tables.
