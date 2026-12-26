@@ -1,0 +1,400 @@
+//! First-order endpoint coupling to the finite two-phase source of G3.
+//! The fixed cell order is also the persistent order of the stochastic streams.
+
+use super::{CosmicError, Universe};
+use crate::{
+    gas::{ENTROPY, Gas, entropy},
+    system::{LENGTH, MASS},
+    vector::{Vec3, dot, scale, shift},
+};
+use galaxy_ism::{
+    IsmError,
+    closure::{Closure, Parameters, ThresholdGas},
+    cooling::Primordial,
+    photo::PhotoRates,
+    source::{Cell, Interstellar},
+    stars::RandomStars,
+};
+use galaxy_types::{CellId, EntityId, ParticleId};
+use mhd_parallel::peers::current;
+
+/// Explicit choices for the zero-UV, evolving-CMB profile. Box units are Mpc/h,
+/// 10^10 solar masses/h and km/s. The profile uses the ionized G3 threshold
+/// calibrated once at z = 0. No UV table is queried or extrapolated.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct StarConfig {
+    pub h: f64,
+    /// Wanted particle mass, in box units.
+    pub target_mass: f64,
+    pub seed: [u8; 32],
+}
+
+impl StarConfig {
+    pub fn length_m(self) -> f64 {
+        1000.0 * LENGTH / self.h
+    }
+
+    pub fn mass_kg(self) -> f64 {
+        MASS / self.h
+    }
+
+    fn seconds(self) -> f64 {
+        self.length_m() / 1000.0
+    }
+
+    fn joules(self) -> f64 {
+        self.mass_kg() * 1.0e6
+    }
+}
+
+/// A collisionless particle. Mass and metals use box mass units. Position is
+/// comoving, velocity is a times physical peculiar velocity in km/s. The one
+/// Bernoulli draw activates at the end of the accepted source step.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Star {
+    pub id: ParticleId,
+    pub parent: CellId,
+    pub step: u64,
+    pub birth_a: f64,
+    /// Physical time since sources were enabled.
+    pub birth_seconds: f64,
+    pub mass: f64,
+    pub metals: f64,
+    /// Thermal energy removed with this draw, in physical box energy units.
+    pub thermal: f64,
+    pub position: Vec3,
+    pub velocity: Vec3,
+}
+
+/// Integrated physical transfers. Masses are in box mass units, momentum in
+/// those units times km/s, energies in those units times (km/s)^2. The two
+/// scaled changes instead enter the supercomoving energy balance directly.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct SourceBudget {
+    pub seconds: f64,
+    pub formed: f64,
+    pub returned: f64,
+    pub expected: f64,
+    pub drawn: f64,
+    pub new_metals: f64,
+    pub stellar_metals: f64,
+    pub stellar_momentum: Vec3,
+    pub cooled: f64,
+    pub heated: f64,
+    pub supernovae: f64,
+    pub stellar_thermal: f64,
+    pub stellar_kinetic: f64,
+    /// Sum of a² (Q_SN + Q_heat - Q_cool - U_drawn).
+    pub scaled_thermal: f64,
+    /// Sum of a (W_after - W_before) from changing the gravity catalogue.
+    pub scaled_binding: f64,
+}
+
+impl SourceBudget {
+    /// Mean expected locked mass per physical year, in solar masses per year.
+    pub fn expected_sfr(&self, config: StarConfig) -> f64 {
+        if self.seconds == 0.0 {
+            return 0.0;
+        }
+        self.expected * (1.0e10 / config.h) * (365.25 * 86400.0) / self.seconds
+    }
+
+    fn add(&mut self, step: &Self) {
+        self.seconds += step.seconds;
+        self.formed += step.formed;
+        self.returned += step.returned;
+        self.expected += step.expected;
+        self.drawn += step.drawn;
+        self.new_metals += step.new_metals;
+        self.stellar_metals += step.stellar_metals;
+        self.stellar_momentum = shift(self.stellar_momentum, 1.0, step.stellar_momentum);
+        self.cooled += step.cooled;
+        self.heated += step.heated;
+        self.supernovae += step.supernovae;
+        self.stellar_thermal += step.stellar_thermal;
+        self.stellar_kinetic += step.stellar_kinetic;
+        self.scaled_thermal += step.scaled_thermal;
+        self.scaled_binding += step.scaled_binding;
+    }
+}
+
+#[derive(Clone)]
+pub struct StellarSources {
+    pub config: StarConfig,
+    pub start_a: f64,
+    pub stars: Vec<Star>,
+    pub last: SourceBudget,
+    pub total: SourceBudget,
+    /// Smooth locked mass in each cell in the last step, before random sampling.
+    pub expected_by_cell: Vec<f64>,
+    closure: Closure,
+    draws: RandomStars,
+}
+
+fn single_process() -> Result<(), CosmicError> {
+    if current().is_some_and(|peers| peers.size() > 1) {
+        return Err(CosmicError::Setup(
+            "star formation requires a single process",
+        ));
+    }
+    Ok(())
+}
+
+impl StellarSources {
+    fn new(config: StarConfig, a: f64, cells: usize) -> Result<Self, CosmicError> {
+        single_process()?;
+        if !(cells > 0 && a > 0.0 && a <= 1.0) {
+            return Err(CosmicError::Setup(
+                "star formation needs gas and 0 < a <= 1",
+            ));
+        }
+        if !(config.h > 0.0
+            && config.h.is_finite()
+            && config.length_m().powi(3).is_finite()
+            && config.joules().is_finite())
+        {
+            return Err(CosmicError::Setup("invalid dimensionless Hubble parameter"));
+        }
+        let draws = RandomStars::new(config.seed, config.target_mass * config.mass_kg())
+            .map_err(|_| CosmicError::Setup("invalid target star mass"))?;
+        let parameters = Parameters {
+            threshold_gas: ThresholdGas::Ionized,
+            ..Parameters::default()
+        };
+        let calibration = Primordial::new(PhotoRates::ZERO, 0.0)
+            .map_err(|_| CosmicError::Setup("invalid calibration background"))?;
+        let closure = parameters
+            .threshold(&calibration)
+            .and_then(|rho| Closure::new(parameters, rho))
+            .map_err(|_| CosmicError::Setup("failed G3 threshold calibration"))?;
+        Ok(Self {
+            config,
+            start_a: a,
+            stars: Vec::new(),
+            last: SourceBudget::default(),
+            total: SourceBudget::default(),
+            expected_by_cell: vec![0.0; cells],
+            closure,
+            draws,
+        })
+    }
+
+    /// Physical density threshold, kg/m³.
+    pub fn threshold(&self) -> f64 {
+        self.closure.threshold()
+    }
+}
+
+impl Universe {
+    /// Enables the G3 source on an initial undivided box. Stable cell and dark
+    /// matter indices precede the append-only stellar catalogue in namespace 0.
+    pub fn enable_stars(&mut self, config: StarConfig) -> Result<(), CosmicError> {
+        if self.divided.is_some()
+            || self.gas.part().is_some()
+            || self.gas.domain.shear != Default::default()
+            || self.steps != 0
+            || self.sources.is_some()
+        {
+            return Err(CosmicError::Setup(
+                "star formation needs an initial undivided, unsheared box",
+            ));
+        }
+        self.sources = Some(Box::new(StellarSources::new(
+            config,
+            self.a,
+            self.gas.len(),
+        )?));
+        Ok(())
+    }
+
+    pub fn sources(&self) -> Option<&StellarSources> {
+        self.sources.as_deref()
+    }
+
+    pub fn stars(&self) -> &[Star] {
+        self.sources().map_or(&[], |s| s.stars.as_slice())
+    }
+
+    // Work on a private copy through the last gravity solve. Gas::restore
+    // rebuilds the same periodic tessellation without changing the live mesh.
+    pub(super) fn step_with_sources(&mut self, end: f64) -> Result<(), CosmicError> {
+        single_process()?;
+        if !(end > self.a && end <= 1.0) || self.steps == u64::MAX {
+            return Err(CosmicError::Setup(
+                "star formation needs an advancing step through a <= 1",
+            ));
+        }
+        let old = &self.gas;
+        let mut gas = Gas::restore(
+            old.domain,
+            old.gamma,
+            old.motion,
+            old.sites.clone(),
+            old.cells.clone(),
+        )?;
+        (gas.floor, gas.added, gas.faint, gas.cool) = (old.floor, old.added, old.faint, old.cool);
+        let mut trial = Self {
+            background: self.background,
+            accuracy: self.accuracy,
+            gas,
+            dark: self.dark.clone(),
+            sources: self.sources.clone(),
+            a: self.a,
+            steps: self.steps,
+            repeated: self.repeated,
+            released: self.released,
+            pace: self.pace,
+            pull: self.pull.clone(),
+            potential: self.potential,
+            weighed: self.weighed,
+            loads: self.loads.clone(),
+            divided: None,
+        };
+        trial.advance(end)?;
+        trial.form_stars(self.a)?;
+        *self = trial;
+        Ok(())
+    }
+
+    fn form_stars(&mut self, start_a: f64) -> Result<(), CosmicError> {
+        let sources = self.sources.as_mut().expect("enabled stellar sources");
+        let config = sources.config;
+        let (mass, length, energy) = (config.mass_kg(), config.length_m(), config.joules());
+        let a = self.a;
+        let seconds = physical_interval(self.background, start_a, a)? * config.seconds();
+        let start = sources.total.seconds;
+        let cooling = Primordial::new(PhotoRates::ZERO, a.recip() - 1.0)
+            .map_err(|_| CosmicError::Setup("invalid radiation epoch"))?
+            .with_cold_gas();
+        let model = Interstellar {
+            closure: sources.closure,
+            cooling: &cooling,
+        };
+        let parameters = model.closure.parameters();
+        let mut budget = SourceBudget {
+            seconds,
+            ..SourceBudget::default()
+        };
+        let first = self.gas.len() + self.dark.len();
+        for i in 0..self.gas.len() {
+            let fail = |error| CosmicError::Source { cell: i, error };
+            let mut q = self.gas.cells[i];
+            let volume = self.gas.mesh.shapes[i].volume;
+            let cell = Cell {
+                gas: q.mass * mass,
+                cold: q.tracers[1] * mass,
+                thermal: q.thermal() * energy / (a * a),
+                metals: q.tracers[0] * mass,
+                volume: volume * (a * length).powi(3),
+            };
+            let fraction = cell.metals / cell.gas;
+            if !(0.0..=parameters.largest_metal_fraction).contains(&fraction) {
+                return Err(fail(IsmError::TracerRange(fraction)));
+            }
+            let parent = CellId::new(EntityId::new(0, i as u64));
+            let out = sources
+                .draws
+                .advance(
+                    &model,
+                    &cell,
+                    parent,
+                    u128::from(self.steps),
+                    start,
+                    seconds,
+                )
+                .map_err(fail)?;
+            let t = out.smooth.transfers;
+            let expected = out.expected / mass;
+            sources.expected_by_cell[i] = expected;
+            budget.expected += expected;
+            budget.formed += t.formed / mass;
+            budget.returned += parameters.returned_fraction * t.formed / mass;
+            budget.new_metals += parameters.metal_yield * expected;
+            budget.cooled += t.cooled / energy;
+            budget.heated += t.heated / energy;
+            budget.supernovae +=
+                parameters.returned_fraction * parameters.supernova_energy() * t.formed / energy;
+            if let Some(draw) = out.star {
+                let velocity = q.velocity();
+                let peculiar = scale(a.recip(), velocity);
+                let star = Star {
+                    id: ParticleId::new(EntityId::new(0, (first + sources.stars.len()) as u64)),
+                    parent,
+                    step: self.steps,
+                    birth_a: a,
+                    birth_seconds: start + seconds,
+                    mass: draw.mass / mass,
+                    metals: draw.metals / mass,
+                    thermal: draw.thermal / energy,
+                    position: self.gas.home(i),
+                    velocity,
+                };
+                budget.drawn += star.mass;
+                budget.stellar_metals += star.metals;
+                budget.stellar_momentum = shift(budget.stellar_momentum, star.mass, peculiar);
+                budget.stellar_thermal += star.thermal;
+                budget.stellar_kinetic += 0.5 * star.mass * dot(peculiar, peculiar);
+                q.mass -= star.mass;
+                q.momentum = shift(q.momentum, -star.mass, velocity);
+                q.energy -= 0.5 * star.mass * dot(velocity, velocity);
+                sources.stars.push(star);
+            }
+            // OWED stays with the gas. Update entropy from the sourced heat so
+            // the next cold-flow correction cannot undo cooling or heating.
+            q.energy += (out.cell.thermal - cell.thermal) * (a * a) / energy;
+            q.tracers[0] = out.cell.metals / mass;
+            q.tracers[1] = out.cell.cold / mass;
+            q.tracers[ENTROPY] = entropy(q.thermal(), q.mass, volume, self.gas.gamma);
+            if !(q.mass > q.tracers[1]
+                && q.tracers[1] >= 0.0
+                && q.thermal() > 0.0
+                && q.energy.is_finite()
+                && q.tracers.iter().all(|v| v.is_finite())
+                && (0.0..=parameters.largest_metal_fraction).contains(&(q.tracers[0] / q.mass)))
+            {
+                return Err(fail(IsmError::InvalidInput("post-source state")));
+            }
+            self.gas.cells[i] = q;
+        }
+        budget.scaled_thermal =
+            a * a * (budget.supernovae + budget.heated - budget.cooled - budget.stellar_thermal);
+        if budget.drawn > 0.0 {
+            // The closing kick has already happened. Birth changes the discrete
+            // pair energy even at coincident positions. Refresh both g and W.
+            let before = self.potential;
+            self.attract(true)?;
+            budget.scaled_binding = a * (self.potential - before);
+        }
+        self.pace = self.gas.prepare().courant;
+        let sources = self.sources.as_mut().expect("enabled stellar sources");
+        sources.last = budget;
+        sources.total.add(&budget);
+        Ok(())
+    }
+}
+
+/// Integrate dt = d ln(a) / H(a) with the paired eight-point rule used for
+/// the drift and kicks in cosmology::FlatLambdaCdm, in box time units.
+fn physical_interval(
+    background: cosmology::FlatLambdaCdm,
+    start: f64,
+    end: f64,
+) -> Result<f64, CosmicError> {
+    let half = 0.5 * ((end - start) / start).ln_1p();
+    let mut time = 0.0;
+    for (node, weight) in [
+        (0.183_434_642_495_649_8, 0.362_683_783_378_362),
+        (0.525_532_409_916_329, 0.313_706_645_877_887_3),
+        (0.796_666_477_413_626_7, 0.222_381_034_453_374_5),
+        (0.960_289_856_497_536_3, 0.101_228_536_290_376_3),
+    ] {
+        for offset in [1.0 - node, 1.0 + node] {
+            let a = start * (offset * half).exp();
+            let hubble = background
+                .hubble(a)
+                .map_err(|error| CosmicError::Gravity(error.to_string()))?;
+            time += half * weight / hubble;
+        }
+    }
+    Ok(time)
+}
