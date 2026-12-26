@@ -5,7 +5,7 @@ use crate::{
     dust::Grains,
     gas::{Conserved, Gas, Motion, TRACERS},
     holes::Holes,
-    system::{Body, Kind, Ledger, Settings, Stars, System},
+    system::{Body, Kind, Ledger, MASS, Settings, Stars, System, wind::Launch},
     voronoi::Domain,
 };
 use sha2::{Digest, Sha256};
@@ -15,6 +15,9 @@ use std::{
 };
 
 const MAGIC: u64 = u64::from_le_bytes(*b"galaxy06");
+// Only the wind extension uses a new version. The original bytes, including
+// their checksum, remain unchanged with the historical thermal model.
+const WIND: u64 = u64::from_le_bytes(*b"galaxy07");
 const DISC: u64 = u64::from_le_bytes(*b"discbx01");
 
 fn invalid(message: &str) -> Error {
@@ -82,7 +85,11 @@ impl System {
     pub fn to_bytes(&self) -> Vec<u8> {
         let mut out = Writer(Vec::new());
         let (s, l, gas) = (&self.settings, &self.ledger, &self.gas);
-        out.count(MAGIC);
+        let wind = self
+            .stars
+            .as_ref()
+            .and_then(|stars| stars.wind.as_ref().map(|state| (state, stars.threshold())));
+        out.count(if wind.is_some() { WIND } else { MAGIC });
         out.put(&[
             s.gravity,
             s.softening,
@@ -126,14 +133,39 @@ impl System {
             out.put(&body.position);
             out.put(&body.velocity);
         }
+        if let Some((state, threshold)) = wind {
+            out.put(&[
+                state.model.fraction(),
+                state.model.loading(),
+                state.target,
+                threshold,
+            ]);
+            out.0.extend(state.seed);
+            out.count(state.launched.events);
+            out.put(&[
+                state.credited_j,
+                state.launched.spent_j,
+                state.launched.launched_kg,
+            ]);
+            out.count(state.credits_j.len() as u64);
+            out.put(&state.credits_j);
+        }
         out.sealed()
     }
 
-    /// Reads a state. The star formation model is not part of it.
+    /// Reads a state. The historical format leaves the thermal model to the
+    /// caller. Wind files require matching feedback, star mass and draw seed.
     pub fn from_bytes(bytes: &[u8], stars: Option<Stars>) -> Result<Self, Error> {
         let mut input = Reader::open(bytes)?;
-        if input.count()? != MAGIC {
+        let version = input.count()?;
+        if !matches!(version, MAGIC | WIND) {
             return Err(invalid("not a restart file of this version"));
+        }
+        let wind = stars
+            .as_ref()
+            .and_then(|stars| stars.wind.as_ref().map(|state| (state, stars.threshold())));
+        if (version == WIND) != wind.is_some() {
+            return Err(invalid("wind settings do not match the restart file"));
         }
         let [
             gravity,
@@ -224,6 +256,65 @@ impl System {
                 velocity: input.get()?,
             });
         }
+        let saved_wind = if let Some((state, threshold)) = wind {
+            let setup = [
+                state.model.fraction(),
+                state.model.loading(),
+                state.target,
+                threshold,
+            ];
+            let stored: [f64; 4] = input.get()?;
+            let mut seed = [0; 32];
+            input.0.read_exact(&mut seed)?;
+            if stored != setup || seed != state.seed {
+                return Err(invalid("wind or stellar model changed on restart"));
+            }
+            let events = input.count()?;
+            let [credited_j, spent_j, launched_kg] = input.get()?;
+            if input.length(1)? != names.len() {
+                return Err(invalid("wrong number of wind reservoirs"));
+            }
+            let mut credits_j = Vec::with_capacity(names.len());
+            for _ in &names {
+                let [credit] = input.get()?;
+                credits_j.push(credit);
+            }
+            let total = credits_j.iter().sum::<f64>() + spent_j;
+            let original = Stars::original();
+            let earned = state
+                .model
+                .credit(original, expected * MASS)
+                .map_err(|_| invalid("invalid wind source mass"))?;
+            // These are independent sums over cells, events and steps.
+            let close = |a: f64, b: f64| (a - b).abs() <= 1e-8 * a.max(b);
+            if [total, credited_j, spent_j, launched_kg]
+                .iter()
+                .chain(&credits_j)
+                .any(|x| !x.is_finite() || *x < 0.0)
+                || !close(total, credited_j)
+                || !close(earned, credited_j)
+                || (events == 0) != (launched_kg == 0.0)
+                || (events == 0) != (spent_j == 0.0)
+                || (events > 0
+                    && !state
+                        .model
+                        .event_energy(original, launched_kg)
+                        .is_ok_and(|cost| close(cost, spent_j)))
+            {
+                return Err(invalid("inconsistent wind budget"));
+            }
+            Some((
+                credits_j,
+                credited_j,
+                Launch {
+                    events,
+                    launched_kg,
+                    spent_j,
+                },
+            ))
+        } else {
+            None
+        };
         if !input.0.is_empty() {
             return Err(invalid("restart file is too long"));
         }
@@ -238,6 +329,14 @@ impl System {
         system.steps = steps;
         system.ledger = ledger;
         system.holes = holes;
+        if let Some((credits, earned, launched)) = saved_wind {
+            let wind = system
+                .wind_mut()
+                .ok_or_else(|| invalid("missing wind model"))?;
+            wind.credits_j = credits;
+            wind.credited_j = earned;
+            wind.launched = launched;
+        }
         Ok(system)
     }
 
