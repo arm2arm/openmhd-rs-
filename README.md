@@ -13,6 +13,9 @@ The star-forming galaxies, expanding gas boxes and dust discs use a separate sol
 The [stellar source experiment](docs/galaxy/COSMIC_STARS.md) adds cooling and star formation to
 a single-process expanding box with zero UV. [Kinetic feedback](docs/galaxy/KINETIC_WINDS.md)
 uses a share of the same supernova budget in isolated galaxies and in that box.
+The [500 Myr disc comparison](benchmarks/galaxy/stellar-winds/README.md)
+shows the bar and spiral arms in mock Hubble colours and measures gas
+moving away from and back toward the disc.
 
 The [M5 scientific release](docs/M5_RELEASE.md) archives the core evidence.
 The subsequent [ideal-MHD shearing box](benchmarks/discs/magnetic-shear/README.md)
