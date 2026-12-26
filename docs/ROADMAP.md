@@ -844,8 +844,10 @@ the sound speed differs by 26.4% against 10%. The separate
 the linear channel test but fails the nonlinear energy residual and grid
 comparisons. That test is vertically periodic. A separate [stratified magnetic
 box](../benchmarks/discs/stratified-magnetic/README.md) passes vertical
-equilibrium, linear MRI and short cooling checks. The amplitude of the
-transverse magnetic fluctuations still depends on grid spacing.
+equilibrium, linear MRI and short cooling checks. In a separate
+[refinement test](../benchmarks/discs/stratified-magnetic/README.md#three-dimensional-magnetic-refinement)
+the transverse energy at Ωt = 1 agrees to 2.65% between 96 and 144
+planes. The coarsest mesh gets the sign of its change wrong.
 
 The owner added this milestone on 10 December 2026 as future work with no
 schedule, dates or cost estimate. It applies the method to local models of
@@ -927,7 +929,7 @@ Paper I describes paper II as hydrodynamical, so the first M6b target needs no m
 - [ ] Self-gravity of gas plus dust with shear-periodic horizontal boundaries and vacuum vertical boundaries. Preserve the gravity of the horizontal mean layer. Compare the centred and displaced Gaussian columns and the horizontal cosine product in Eqs. 16 and 20 of the [Poisson paper](https://arxiv.org/html/2510.10070v2). The [gas-only comparisons](../benchmarks/discs/stratified-magnetic/README.md#gravity-in-a-vacuum) pass. The joint deposition and force test remains open.
 - [ ] Specify diffusion of the dust-to-gas ratio (diffusion with a constant coefficient [is tested](../benchmarks/discs/dust/README.md), turbulent support is not) and turbulent support for [paper I, Eqs. 4–10](https://arxiv.org/html/2503.13136v1). Test prescribed diffusion before comparing with turbulent settling.
 - [x] A [3D vertically stratified magnetic gas box](../benchmarks/discs/stratified-magnetic/README.md) with stellar tide, vacuum self-gravity and reflecting gas walls. The cooled 48-plane case reaches 0.00976 of the central density with positive pressure. The wall model excludes outflow.
-- [x] Extend the M6a shear-periodic lattice and vector potential to a stratified column with β cooling. The [17 evolution checks](../benchmarks/discs/stratified-magnetic/README.md#magnetic-support-growth-and-cooling) cover linear growth and short 3D disturbances. The cooled transverse energy differs by a factor of 2.60 between grids. Saturation and dust remain open.
+- [x] Extend the M6a shear-periodic lattice and vector potential to a stratified column with β cooling. The [17 evolution checks](../benchmarks/discs/stratified-magnetic/README.md#magnetic-support-growth-and-cooling) cover linear growth and short 3D disturbances. The cooled transverse energy differs by a factor of 2.60 on the original grids. The eight finer runs bring the 96 to 144 plane difference below 2.65% in both thermal models. Saturation and dust remain open.
 
 Dependencies and blockers:
 

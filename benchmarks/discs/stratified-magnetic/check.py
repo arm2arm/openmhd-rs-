@@ -27,8 +27,8 @@ def require(ok, message):
 
 def read(path, mode, n):
     lines = path.read_text().splitlines()
-    end = 4 if mode in DYNAMIC else 8
-    block = n * 5 // 2 * (2 if mode == "half" else 1)
+    end = 4 if mode.split("-")[0] in DYNAMIC else 8
+    block = n * 5 // 2 * (2 if mode == "half" or mode.endswith("-half") else 1)
     require(lines[:2] == [f"RUN {mode} {n} 0 {end}", "COLUMNS " + HEADER], f"wrong case {path}")
     require(len(lines) == end + 5, f"wrong number of samples in {path}")
     require(re.fullmatch(fr"STATE {end} {end*block} [0-9a-f]{{64}}", lines[-2])
@@ -44,7 +44,7 @@ def read(path, mode, n):
         require(all(r[k] >= 0 for k in ("error", "vz", "transverse", "centred", "face",
                                          "face_rms", "flux", "heat", "by_error")), "negative norm")
         require(r["heat"] >= (rows[-1]["heat"] if tick else 0), "negative heat increment")
-        require((mode == "cooled" and tick > 0) or r["heat"] == 0, "unexpected cooling")
+        require((mode in ("cooled", "cooled-half") and tick > 0) or r["heat"] == 0, "unexpected cooling")
         rows.append(r)
     return rows
 
@@ -155,14 +155,15 @@ def report(folder):
     return not failed
 
 
-def verify(root, *, first=False):
+def verify(root, *, first=False, source="506fa3d7", cases=CASES):
     metadata = json.loads((root / "manifest.json").read_text())
-    source = "dbea480a" if first else "506fa3d7"
+    if first:
+        source = "dbea480a"
     require(metadata["gate_revision"] == metadata["driver_revision"]
             and metadata["driver_revision"].startswith(source), "incorrect build")
     records = metadata["records"]
     expected = {"controls/" + key + ".txt" for key in CONTROLS}
-    expected.update(f"cases/{case}{n}.txt" for case, n in CASES)
+    expected.update(f"cases/{case}{n}.txt" for case, n in cases)
     if first:
         expected.add("cases/half24.txt")
     require(set(records) == expected, "missing or extra executions")

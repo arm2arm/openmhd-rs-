@@ -1,0 +1,7 @@
+running 1 test
+test centred_gaussian ... COLUMN 0 false 32 7.686543648245e-4 0.000000000000e0 0.000000000000e0 1.423244505298e-3
+COLUMN 0 false 64 1.894835416928e-4 0.000000000000e0 0.000000000000e0 3.555864106475e-4
+COLUMN 0 false 128 4.702078420442e-5 0.000000000000e0 0.000000000000e0 8.887244337218e-5
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s

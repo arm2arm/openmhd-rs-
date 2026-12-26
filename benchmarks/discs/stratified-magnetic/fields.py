@@ -70,7 +70,7 @@ def check(file, root, case, n, profiles=None):
             "wrong mesh or orbit")
     require(s.integer() == 3, "missing vacuum layer")
     g, nu, wall, beta = s.numbers(4)
-    require(s.integer() == 1 and beta == (10 if case == "cooled" else 0), "wrong cooling or limiter")
+    require(s.integer() == 1 and beta == (10 if case in ("cooled", "cooled-half") else 0), "wrong cooling or limiter")
     initial_w, t = s.numbers(2)
     initial, seam, orbit, gravity = s.numbers(20).reshape(4, 5)
     background, shear, heat = s.numbers(3)

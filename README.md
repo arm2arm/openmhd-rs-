@@ -24,8 +24,10 @@ Both grid comparisons and the two finer energy budgets miss their limits.
 The [stratified magnetic disc](benchmarks/discs/stratified-magnetic/README.md)
 has a stellar tide, self-gravity in a vacuum and reflecting vertical-field
 walls. All 17 equilibrium, linear MRI and short cooling tests pass.
-Transverse magnetic energy in the cooled disturbance varies by a factor
-of 2.60 with grid spacing. Dust and vertical outflow remain outside this model.
+The [eight additional runs](benchmarks/discs/stratified-magnetic/README.md#three-dimensional-magnetic-refinement)
+resolve a discrepancy on the coarse grids. At 96 and 144 planes the
+transverse energy agrees within 2.65% for a short disturbance. This
+model has no dust or vertical outflow.
 
 The [roadmap](docs/ROADMAP.md) records 120 of 142 items checked, including
 all 92 core and release decisions. The remaining items cover discs and

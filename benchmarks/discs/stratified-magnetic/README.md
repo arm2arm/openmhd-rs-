@@ -7,14 +7,15 @@ instability (MRI) pass on the registered meshes.** On 96 vertical planes
 the largest relative density error is 0.034% and the MRI growth rate is
 0.749861 Ω, 0.0185% from the analytic 0.75 Ω. With a three-dimensional
 perturbation, β = 10 cooling reduces the mean pressure by 8.44% and
-the RMS height by 1.82% relative to the uncooled fine run at Ωt = 1.
+the RMS height by 1.82% relative to the uncooled 48-plane run at Ωt = 1.
 
-The cooled mean pressures agree to 0.008% and the heights to 0.004%
-between grids. **The transverse magnetic energy is grid dependent.**
-It is 2.60 times larger on the finer grid with cooling, and 2.66 times
-larger without it. The registered check requires a nonzero transverse
-response. It places grid agreement limits on height and pressure only.
-These results give no converged nonlinear magnetic energy.
+**The weak three-dimensional magnetic response passes the finer grid
+test.** The 24-plane grid even gets the direction of the energy change
+wrong. On 96 and 144 planes the final transverse energy agrees within
+2.65% in both thermal models. The [refinement study](#three-dimensional-magnetic-refinement)
+separates the effects of spacing and time step. These are short
+disturbances. There is no nonlinear saturation result for a stratified
+disc.
 
 ![Measured vertical profiles and their analytic curves, velocity amplitude error of the growing channel and change in the thickness of the disturbed layer](layer.png)
 
@@ -139,6 +140,77 @@ Each reported maximum includes the initial sample. A source-corrected
 energy residual measures conservation of the gas update. The gravity
 identity separately compares the change in potential energy with the
 work on the moving mass, including the shear derivative of the kernel.
+
+## Three-dimensional magnetic refinement
+
+On the original two grids the cooled mean pressures agreed to 0.008%
+and the heights to 0.004%. Yet the transverse energy was 2.60 times
+larger on the 48-plane mesh with cooling and 2.66 times larger without
+it. The original protocol required only a nonzero field response.
+We therefore [registered a separate refinement test](PROTOCOL.md#refinement-of-the-short-three-dimensional-disturbance)
+before adding three finer meshes and two half-step controls.
+
+![Magnetic energy falls on the coarsest grid and rises on the other four. The finest two curves approach one another.](refinement.png)
+
+Transverse energy is the volume mean of (Bx² + By²)/2. The vertical
+field is excluded. On the coarsest grid the radial wavelength of the
+initial sin(π(x+y)) component, if carried by the shear alone, would
+span 3.2 cells at Ωt = 1. On the finest grid it spans 19.2 cells.
+The circles around the 96-plane results indicate the half-step runs.
+Their energies differ from the full-step values by less than one part
+in 10⁸, too little to see here.
+
+The difference relative to the finer energy drops from 11.74% to
+2.55% with cooling and from 12.33% to 2.65% without cooling. Both
+finest differences lie below the registered 5% limit. The finer result
+is also the denominator in the time-step comparisons. At 144 planes
+cooling lowers pressure by 8.44% and thickness by 1.82% relative to
+the uncooled run. All tested times are at or before Ωt = 1.
+
+<!-- replay: python3 refinement.py -->
+
+All 137 samples in the original 17 runs repeat exactly.
+
+| Case | Grid | RMS height | Mean pressure | Transverse energy | Heat removed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| cooled | 8² × 24 | 0.8586228 | 0.3433673 | 9.11745e-08 | 1.2889 |
+| cooled | 16² × 48 | 0.8585926 | 0.3433421 | 2.3695e-07 | 1.2888 |
+| cooled | 24² × 72 | 0.8584884 | 0.3433617 | 2.68476e-07 | 1.2888 |
+| cooled | 32² × 96 | 0.8584412 | 0.3433715 | 2.789e-07 | 1.2888 |
+| cooled | 48² × 144 | 0.8584039 | 0.3433795 | 2.86203e-07 | 1.2888 |
+| cooled-half | 32² × 96 | 0.8584412 | 0.3433715 | 2.789e-07 | 1.2888 |
+| adiabatic | 8² × 24 | 0.8747074 | 0.3749901 | 8.80372e-08 | 0 |
+| adiabatic | 16² × 48 | 0.8745495 | 0.3749978 | 2.34032e-07 | 0 |
+| adiabatic | 24² × 72 | 0.8744401 | 0.3750218 | 2.66938e-07 | 0 |
+| adiabatic | 32² × 96 | 0.8743909 | 0.3750334 | 2.77821e-07 | 0 |
+| adiabatic | 48² × 144 | 0.8743503 | 0.3750433 | 2.85381e-07 | 0 |
+| adiabatic-half | 32² × 96 | 0.8743909 | 0.3750334 | 2.77821e-07 | 0 |
+
+| Case | Energy 48 to 72 | Energy 96 to 144 | Half-step energy | Half-step pressure | Half-step height |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| cooled | 11.7424% | 2.5519% | 8.13e-07% | 2.7e-07% | 4.17e-07% |
+| adiabatic | 12.3272% | 2.6493% | 6.94e-07% | 4.8e-10% | 8.01e-11% |
+
+Conserved residual 7.105e-15
+Energy residual 7.105e-15
+Vertical flux error 1.102e-14
+Centred h div B 8.077e-18
+Peak face h div B 0.0001214
+Relative RMS face error 0.000605
+Gravity work identity 6.129e-12
+All short three-dimensional refinement checks pass.
+
+The [integrated build](rows/integrated/manifest.json) at be1451ec
+changed periodic dissipation. All original samples and cell payloads
+were checked against 506fa3d7 before the new runs. The [eight additional
+cases](rows/refinement/manifest.json) at 1a5f3bd0 use the same solver
+with extra driver options. Their six source controls and MPI layout
+test pass. Independent reconstruction of the eight endpoints gave
+a largest absolute difference of 5.30 × 10⁻¹³ in the quantities
+checked. Use `python3 -B refinement.py` to replay the checks and
+`python3 -B plot_refinement.py` to redraw the figure. The driver
+accepts `cooled` and `adiabatic` for the extra 72 and 144 plane cases,
+and `cooled-half` and `adiabatic-half` for the 96-plane time checks.
 
 ## Stopped run and replay
 

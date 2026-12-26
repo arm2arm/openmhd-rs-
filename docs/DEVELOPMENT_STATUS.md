@@ -55,8 +55,11 @@ In the [stratified magnetic box](../benchmarks/discs/stratified-magnetic/README.
 the linear channel grows at 0.74986 Ω against 0.75 Ω. At 96 vertical planes
 the relative density errors in the three equilibrium tests are at most
 0.034%. The cooled layer at Ωt = 1 is 1.82% thinner than the uncooled
-one on the finer grid. The transverse magnetic energy changes by a factor
-of 2.60 between grids. Wind, turbulence and magnetized dust remain open.
+one on the 48-plane grid. The transverse magnetic energy differs by a
+factor of 2.60 between 24 and 48 planes. The [finer comparisons](../benchmarks/discs/stratified-magnetic/README.md#three-dimensional-magnetic-refinement)
+meet the separate 5% limit at 96 and 144 planes, with differences of
+2.55% for cooled gas and 2.65% without cooling. Wind, turbulence and
+magnetized dust remain open.
 
 ## Where parallel performance stands
 

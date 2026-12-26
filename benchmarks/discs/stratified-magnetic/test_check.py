@@ -19,6 +19,31 @@ class Checks(unittest.TestCase):
         self.root = Path(directory.name) / "rows"
         shutil.copytree(check.ROOT, self.root)
 
+    def test_refined_case_inputs_and_temporal_comparison(self):
+        import refinement
+        with redirect_stdout(io.StringIO()):
+            data = refinement.load(self.root)
+            complete = set(data)
+            missing = dict(data)
+            missing.pop(("cooled-half", 96))
+            with self.assertRaises(ValueError):
+                refinement.compare(missing)
+            # Controlled inputs isolate a grid disagreement from a step error.
+            clean = {case: [dict(row, transverse=(2e-7 if case[1] == 48 else 2.4e-7)) for row in rows]
+                     for case, rows in data.items()}
+            self.assertEqual(set(clean), complete)
+            self.assertTrue(refinement.compare(clean))
+            for key, field in [(("cooled", 144), "transverse"),
+                               (("adiabatic-half", 96), "transverse"),
+                               (("cooled-half", 96), "height")]:
+                changed = dict(clean)
+                changed[key] = clean[key][:-1] + [dict(clean[key][-1])]
+                changed[key][-1][field] *= 1.2
+                self.assertFalse(refinement.compare(changed))
+            clean["cooled-half", 96][0]["flux"] += 1e-14
+            with self.assertRaises(ValueError):
+                refinement.compare(clean)
+
     def test_bad_evolution(self):
         path = self.root / "cases/channel24.txt"
         before = path.read_text().splitlines()

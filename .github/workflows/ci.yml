@@ -299,6 +299,7 @@ jobs:
       - name: Replay stratified gravity, walls, magnetic support, MRI and cooling
         run: |
           cd benchmarks/discs/stratified-magnetic
+          python3 -B refinement.py
           python3 -B controls.py
           python3 -B check.py
           python3 -B test_check.py
