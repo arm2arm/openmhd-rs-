@@ -84,7 +84,7 @@ pub struct Settings {
     pub softening: f64,
     /// Opening parameter of the tree.
     pub opening: f64,
-    /// Number of partial sums of the tree. It fixes the order of rounding.
+    /// No longer used. Restart files keep it.
     pub lanes: usize,
     /// Part of the largest stable gas step.
     pub courant: f64,
@@ -298,8 +298,7 @@ impl System {
         let bodies = self.bodies.par_iter().map(|b| row(b.position, b.mass));
         let matter: Vec<_> = cells.chain(bodies).collect();
         let s = &self.settings;
-        let sums = NonZeroUsize::new(s.lanes).unwrap_or(NonZeroUsize::MIN);
-        let found = isolated_pull(&matter, s.gravity, s.softening, s.opening, sums)
+        let found = isolated_pull(&matter, s.gravity, s.softening, s.opening)
             .map_err(|error| SystemError::Gravity(error.to_string()))?;
         self.pull = found.acceleration;
         self.potential = found.energy;

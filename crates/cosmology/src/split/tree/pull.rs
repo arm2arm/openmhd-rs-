@@ -1,12 +1,10 @@
 //! Isolated gravity of all particles for processes that hold the same ones.
 //!
-//! The sums are those of [`isolated_share_with_lanes`] for one rank, addition
-//! by addition. Lane `k` of `n` takes every `n`-th pair of the frontier from
-//! the `k`-th one, and the lanes are added in a fixed order. Here one task adds
-//! up all lanes of a few particles that are near each other, so the data stay
-//! in the cache. It looks at both signs of a pair only if both nodes are its
-//! own. A process does the tasks of a part of the particles. The result does
-//! not depend on the number of processes or threads.
+//! The pairs of nodes are those of [`isolated_share_with_lanes`] with one lane, in
+//! the same order. Here one task adds up everything that acts on a few particles
+//! near each other, so the data stay in the cache. It looks at both signs of a pair
+//! only if both nodes are its own. A process does the tasks of a part of the
+//! particles. The result does not depend on the number of processes or threads.
 use super::*;
 use mhd_parallel::peers::{current, noted, share};
 use rayon::prelude::*;
@@ -114,26 +112,60 @@ fn position(entry: &Entry) -> Vec3 {
     [entry.0[0], entry.0[1], entry.0[2]]
 }
 
-/// Moments of a node, without its children. As [`Tree::build`].
+/// Adds up the parts of a large node with several threads. The parts and their
+/// order do not depend on the threads.
+fn added<const N: usize>(
+    entries: &[Entry],
+    part: impl Fn(&[Entry]) -> [f64; N] + Sync + Send,
+    join: impl Fn(&mut [f64; N], &[f64; N]),
+) -> [f64; N] {
+    if entries.len() <= BIG {
+        return part(entries);
+    }
+    let parts: Vec<_> = entries.par_chunks(BIG).map(part).collect();
+    let mut sum = parts[0];
+    parts[1..].iter().for_each(|part| join(&mut sum, part));
+    sum
+}
+
+/// Moments of a node, without its children. As [`Tree::build`], up to the last
+/// digits of large nodes.
 fn summary(entries: &[Entry], first: usize) -> Result<((Head, Moments), f64), Error> {
     let origin = position(&entries[0]);
-    let (mut mass, mut center) = (0., [0.; 3]);
-    for entry in entries {
-        let m = entry.0[3];
-        mass += m;
-        add_scaled(&mut center, m, sub(position(entry), origin));
-    }
-    positive(mass, "tree node mass")?;
-    let center = finite_vector(from_fn(|k| origin[k] + center[k] / mass), "tree center")?;
-    let mut second = [[0.; 3]; 3];
-    let mut square = 0.0_f64;
-    for entry in entries {
-        let d = sub(position(entry), center);
-        square = square.max(dot(d, d));
-        for (row, x) in second.iter_mut().zip(d) {
-            add_scaled(row, entry.0[3] * x, d);
+    let part = |entries: &[Entry]| {
+        let (mut mass, mut center) = (0., [0.; 3]);
+        for entry in entries {
+            let m = entry.0[3];
+            mass += m;
+            add_scaled(&mut center, m, sub(position(entry), origin));
         }
-    }
+        [mass, center[0], center[1], center[2]]
+    };
+    let [mass, x, y, z] = added(entries, part, |sum, part| {
+        (0..4).for_each(|k| sum[k] += part[k]);
+    });
+    positive(mass, "tree node mass")?;
+    let center = [x, y, z];
+    let center = finite_vector(from_fn(|k| origin[k] + center[k] / mass), "tree center")?;
+    // The last number is the largest squared distance.
+    let part = |entries: &[Entry]| {
+        let mut second = [[0.; 3]; 3];
+        let mut square = 0.0_f64;
+        for entry in entries {
+            let d = sub(position(entry), center);
+            square = square.max(dot(d, d));
+            for (row, x) in second.iter_mut().zip(d) {
+                add_scaled(row, entry.0[3] * x, d);
+            }
+        }
+        from_fn(|k| if k < 9 { second[k / 3][k % 3] } else { square })
+    };
+    let found: [f64; 10] = added(entries, part, |sum, part| {
+        (0..9).for_each(|k| sum[k] += part[k]);
+        sum[9] = sum[9].max(part[9]);
+    });
+    let square = found[9];
+    let second: [[f64; 3]; 3] = from_fn(|i| from_fn(|j| found[3 * i + j]));
     if !square.is_finite() || second.iter().flatten().any(|x| !x.is_finite()) {
         return Err(Error::Nonrepresentable("tree node moments"));
     }
@@ -433,12 +465,10 @@ struct Units {
     parents: Vec<u32>,
     /// The nodes above the units, from the root down.
     upper: Vec<u32>,
-    /// For each node, the unit that holds it, or [`ABOVE`].
+    /// For each node, the unit that holds it. The nodes of `upper` count on from
+    /// the last unit.
     of: Vec<u32>,
 }
-
-/// Marks a node above the units.
-const ABOVE: u32 = u32::MAX;
 
 impl Units {
     fn new(plant: &Plant) -> Self {
@@ -463,9 +493,12 @@ impl Units {
         }
         let starts = roots.iter().map(|&unit| plant.heads[unit as usize].first);
         let starts = starts.chain([plant.places.len() as u32]).collect();
-        let mut of = vec![ABOVE; plant.heads.len()];
+        let mut of = vec![0; plant.heads.len()];
         for (unit, &root) in roots.iter().enumerate() {
             of[plant.base(root)..=root as usize].fill(unit as u32);
+        }
+        for (row, &node) in upper.iter().enumerate() {
+            of[node as usize] = (roots.len() + row) as u32;
         }
         Self {
             roots,
@@ -477,21 +510,36 @@ impl Units {
     }
 }
 
-/// For the units of a range, the pairs of the frontier that act on them.
+/// For the units of a range and the nodes above them, the pairs of the frontier
+/// that act on them.
 struct Index {
-    first: usize,
     starts: Vec<usize>,
     entries: Vec<AtomicU32>,
 }
 
 impl Index {
-    fn new(units: &Units, pairs: &[[u32; 2]], own: &Range<usize>) -> Self {
+    fn new(plant: &Plant, units: &Units, pairs: &[[u32; 2]], own: &Range<usize>) -> Self {
+        let all = units.roots.len();
+        let count = own.len() + units.upper.len();
+        let particles = units.starts[own.start]..units.starts[own.end];
+        let above = units.upper.iter().map(|&node| {
+            let head = &plant.heads[node as usize];
+            head.first < particles.end && particles.start < head.last
+        });
+        // Whether anything here needs a unit or a node above.
+        let mine = (0..all).map(|unit| own.contains(&unit));
+        let needed: Vec<bool> = mine.chain(above).collect();
         let visit = |k: usize, found: &mut dyn FnMut(usize, Entry32)| {
             let [i, j] = pairs[k];
             for (side, node) in [(0, i), (1, j)] {
                 let unit = units.of[node as usize] as usize;
-                if own.contains(&unit) && (side == 0 || i != j) {
-                    found(unit - own.start, (k as u32) << 1 | side);
+                if needed[unit] && (side == 0 || i != j) {
+                    let before = if unit < all {
+                        own.start
+                    } else {
+                        all - own.len()
+                    };
+                    found(unit - before, (k as u32) << 1 | side);
                 }
             }
         };
@@ -504,13 +552,13 @@ impl Index {
         let mut counts: Vec<Vec<u32>> = (0..pairs.len().div_ceil(part))
             .into_par_iter()
             .map(|p| {
-                let mut counts = vec![0; own.len()];
+                let mut counts = vec![0; count];
                 part_of(p).for_each(|k| visit(k, &mut |unit, _| counts[unit] += 1));
                 counts
             })
             .collect();
-        let mut starts = vec![0; own.len() + 1];
-        for unit in 0..own.len() {
+        let mut starts = vec![0; count + 1];
+        for unit in 0..count {
             let mut offset = 0;
             for counts in &mut counts {
                 offset += std::mem::replace(&mut counts[unit], offset);
@@ -518,7 +566,7 @@ impl Index {
             starts[unit + 1] = starts[unit] + offset as usize;
         }
         let mut entries = Vec::new();
-        entries.resize_with(starts[own.len()], AtomicU32::default);
+        entries.resize_with(starts[count], AtomicU32::default);
         counts
             .into_par_iter()
             .enumerate()
@@ -530,73 +578,50 @@ impl Index {
                     });
                 });
             });
-        Self {
-            first: own.start,
-            starts,
-            entries,
-        }
+        Self { starts, entries }
     }
 
-    /// In the order of the frontier.
+    /// In the order of the frontier, for a unit counted from the first own one. The
+    /// nodes above follow after the last own unit.
     fn of(&self, unit: usize) -> impl Iterator<Item = Entry32> {
-        let unit = unit - self.first;
         let entries = &self.entries[self.starts[unit]..self.starts[unit + 1]];
         entries.iter().map(|entry| entry.load(Relaxed))
     }
 }
 
-/// Fields of the nodes above the units, for every lane, handed down.
-struct Upper {
-    /// Row of a node in `lanes`.
-    rows: Vec<u32>,
-    lanes: Vec<Vec<Field>>,
-}
-
-impl Upper {
-    fn new(plant: &Plant, rules: Rules, units: &Units, pairs: &[[u32; 2]], lanes: usize) -> Self {
-        let mut rows = vec![u32::MAX; plant.heads.len()];
-        for (row, &node) in units.upper.iter().enumerate() {
-            rows[node as usize] = row as u32;
+/// Fields of the nodes above the own units, handed down, in the order of `Units::upper`.
+fn above(
+    plant: &Plant,
+    rules: Rules,
+    units: &Units,
+    (pairs, index): (&[[u32; 2]], &Index),
+    own: usize,
+) -> Vec<Field> {
+    let mut fields: Vec<Field> = (0..units.upper.len())
+        .into_par_iter()
+        .map(|row| {
+            let mut field = Field::default();
+            for entry in index.of(own + row) {
+                let [i, j] = pairs[(entry >> 1) as usize];
+                let side = [Side::Left, Side::Right][(entry & 1) as usize];
+                rules.interaction(plant, i, j, side, &mut field);
+            }
+            field
+        })
+        .collect();
+    // Parents come first.
+    for (row, &node) in units.upper.iter().enumerate() {
+        let head = &plant.heads[node as usize];
+        let field = fields[row];
+        for &child in plant.children(head) {
+            let row = (units.of[child as usize] as usize).checked_sub(units.roots.len());
+            if let Some(row) = row {
+                let center = plant.heads[child as usize].center;
+                fields[row].inherit(field, sub(center, head.center));
+            }
         }
-        let mut large: Vec<(u32, u32)> = (0..pairs.len() as u32)
-            .into_par_iter()
-            .filter(|&k| {
-                let [i, j] = pairs[k as usize];
-                rows[i as usize] != u32::MAX || rows[j as usize] != u32::MAX
-            })
-            .map(|k| (k % lanes as u32, k))
-            .collect();
-        large.par_sort_unstable();
-        let large = &large;
-        let lanes = (0..lanes)
-            .into_par_iter()
-            .map(|lane| {
-                let mut fields = vec![Field::default(); units.upper.len()];
-                let first = large.partition_point(|x| (x.0 as usize) < lane);
-                for &(_, k) in large[first..].iter().take_while(|x| x.0 as usize == lane) {
-                    let [i, j] = pairs[k as usize];
-                    for (node, side) in [(i, Side::Left), (j, Side::Right)] {
-                        if let Some(field) = fields.get_mut(rows[node as usize] as usize) {
-                            rules.interaction(plant, i, j, side, field);
-                        }
-                    }
-                }
-                // Parents come first.
-                for &node in &units.upper {
-                    let head = &plant.heads[node as usize];
-                    let field = fields[rows[node as usize] as usize];
-                    for &child in plant.children(head) {
-                        if let Some(below) = fields.get_mut(rows[child as usize] as usize) {
-                            let center = plant.heads[child as usize].center;
-                            below.inherit(field, sub(center, head.center));
-                        }
-                    }
-                }
-                fields
-            })
-            .collect();
-        Self { rows, lanes }
     }
+    fields
 }
 
 impl Rules {
@@ -613,19 +638,17 @@ impl Rules {
     }
 }
 
-/// All lanes of one unit.
+/// What acts on one unit.
 struct Work<'a> {
     plant: &'a Plant,
     rules: Rules,
     /// First particle and first node of the unit.
     first: usize,
     base: usize,
-    /// Acceleration and potential of its particles in each lane.
+    /// Acceleration and potential of its particles.
     pull: Vec<[f64; 4]>,
+    /// Those of its nodes.
     fields: Vec<Field>,
-    /// Number of particles, number of nodes, and the lane at work.
-    size: [usize; 2],
-    lane: usize,
 }
 
 impl<'a> Work<'a> {
@@ -637,32 +660,26 @@ impl<'a> Work<'a> {
             base: 0,
             pull: Vec::new(),
             fields: Vec::new(),
-            size: [0; 2],
-            lane: 0,
         }
     }
 
-    /// Accelerations and potentials of the particles of a unit.
+    /// Accelerations and potentials of the particles of a unit, number `k` of the own ones.
     fn unit(
         &mut self,
-        (units, unit): (&Units, usize),
+        (units, unit, k): (&Units, usize, usize),
         (pairs, index): (&[[u32; 2]], &Index),
-        upper: &Upper,
+        above: &[Field],
     ) -> Vec<[f64; 4]> {
-        let (plant, lanes) = (self.plant, upper.lanes.len());
+        let plant = self.plant;
         let root = units.roots[unit] as usize;
         let head = &plant.heads[root];
         self.base = plant.base(units.roots[unit]);
         self.first = head.first as usize;
-        self.size = [head.len(), root + 1 - self.base];
-        self.pull.clear();
-        self.pull.resize(lanes * head.len(), [0.; 4]);
+        self.pull = vec![[0.; 4]; head.len()];
         self.fields.clear();
-        self.fields.resize(lanes * self.size[1], Field::default());
-        for entry in index.of(unit) {
-            let k = (entry >> 1) as usize;
-            let [i, j] = pairs[k];
-            self.lane = k % lanes;
+        self.fields.resize(root + 1 - self.base, Field::default());
+        for entry in index.of(k) {
+            let [i, j] = pairs[(entry >> 1) as usize];
             if i == j {
                 self.within(i);
             } else if entry & 1 == 0 {
@@ -672,27 +689,17 @@ impl<'a> Work<'a> {
             }
         }
         let parent = units.parents[unit] as usize;
-        for (lane, fields) in upper.lanes.iter().enumerate() {
-            self.lane = lane;
-            if parent != root {
-                let above = &plant.heads[parent];
-                let field = fields[upper.rows[parent] as usize];
-                self.field(root)
-                    .inherit(field, sub(head.center, above.center));
-            }
-            self.distribute(root);
+        if parent != root {
+            let field = above[units.of[parent] as usize - units.roots.len()];
+            let center = plant.heads[parent].center;
+            self.field(root).inherit(field, sub(head.center, center));
         }
-        let mut out = self.pull.split_off((lanes - 1) * head.len());
-        for lane in self.pull.chunks_exact(head.len()) {
-            for (sum, value) in out.iter_mut().zip(lane) {
-                (0..4).for_each(|k| sum[k] += 1. * value[k]);
-            }
-        }
-        out
+        self.distribute(root);
+        std::mem::take(&mut self.pull)
     }
 
     fn field(&mut self, node: usize) -> &mut Field {
-        &mut self.fields[self.lane * self.size[1] + node - self.base]
+        &mut self.fields[node - self.base]
     }
 
     fn within(&mut self, i: u32) {
@@ -747,7 +754,7 @@ impl<'a> Work<'a> {
     fn exact(&mut self, to: &Head, from: &Head) {
         let (plant, rules) = (self.plant, self.rules);
         let (first, last) = (to.first as usize, to.last as usize);
-        let start = self.lane * self.size[0] + first - self.first;
+        let start = first - self.first;
         let pull = &mut self.pull[start..start + last - first];
         let sources = &plant.places[from.first as usize..from.last as usize];
         for (piece, pull) in pull.chunks_mut(LEAF).enumerate() {
@@ -770,11 +777,10 @@ impl<'a> Work<'a> {
         let head = &plant.heads[id];
         let field = *self.field(id);
         if head.is_leaf() {
-            let start = self.lane * self.size[0];
             for p in head.first as usize..head.last as usize {
                 let [x, y, z, _] = plant.places[p];
                 let (phi, accel) = field.evaluate(sub([x, y, z], head.center));
-                let pull = &mut self.pull[start + p - self.first];
+                let pull = &mut self.pull[p - self.first];
                 pull[3] += phi;
                 (0..3).for_each(|k| pull[k] += 1. * accel[k]);
             }
@@ -903,15 +909,15 @@ impl Rules {
         }
         // Few of the pairs tell enough about all of them.
         const SOME: usize = 61;
-        // Work for the lanes of each particle.
-        const PARTICLE: u64 = 150;
+        // Work for the fields at each particle.
+        const PARTICLE: u64 = 4;
         let add = |mut work: Vec<u64>, k: usize| {
             let [i, j] = pairs[k * SOME];
             let mut cost = None;
             for node in [i, j] {
-                let unit = units.of[node as usize];
-                if unit != ABOVE {
-                    work[unit as usize] += *cost.get_or_insert_with(|| self.cost(plant, i, j));
+                let unit = units.of[node as usize] as usize;
+                if unit < n {
+                    work[unit] += *cost.get_or_insert_with(|| self.cost(plant, i, j));
                 }
             }
             work
@@ -984,15 +990,13 @@ fn alike(matter: &[[f64; 4]]) -> bool {
 
 /// Newtonian accelerations of particles with the given positions and masses.
 ///
-/// `sums` fixes the order of the additions. Inside a scope of
-/// [`mhd_parallel::peers`], where every process must pass the same particles,
-/// each one finds a part of the accelerations. All return the same result.
+/// Inside a scope of [`mhd_parallel::peers`], where every process must pass the same
+/// particles, each one finds a part of the accelerations. All return the same result.
 pub fn isolated_pull(
     matter: &[[f64; 4]],
     gravity: f64,
     epsilon: f64,
     theta: f64,
-    sums: NonZeroUsize,
 ) -> Result<Pull, Error> {
     positive(gravity, "isolated G")?;
     let n = matter.len();
@@ -1031,7 +1035,6 @@ pub fn isolated_pull(
     if pairs.len() > (u32::MAX >> 1) as usize {
         return Err(Error::Invalid("isolated force layout"));
     }
-    let lanes = sums.get().min(pairs.len()).max(1);
     let units = &Units::new(plant);
     let peers = current().filter(|peers| peers.size() > 1);
     let (rank, size) = peers.as_ref().map_or((0, 1), |p| (p.rank(), p.size()));
@@ -1039,16 +1042,17 @@ pub fn isolated_pull(
         rules.shares(plant, units, &pairs, size)
     });
     let own = cuts[rank]..cuts[rank + 1];
-    let upper = noted("gravity upper", || {
-        Upper::new(plant, rules, units, &pairs, lanes)
+    let index = &noted("gravity index", || Index::new(plant, units, &pairs, &own));
+    let above = noted("gravity upper", || {
+        above(plant, rules, units, (&pairs, index), own.len())
     });
-    let index = noted("gravity index", || Index::new(units, &pairs, &own));
     let out: Vec<Vec<[f64; 4]>> = noted("gravity walk", || {
         own.into_par_iter()
+            .enumerate()
             .with_max_len(1)
             .map_init(
                 || Work::new(plant, rules),
-                |work, unit| work.unit((units, unit), (&pairs, &index), &upper),
+                |work, (k, unit)| work.unit((units, unit, k), (&pairs, index), &above),
             )
             .collect()
     });
@@ -1133,7 +1137,7 @@ mod tests {
             .collect()
     }
 
-    fn reference(matter: &[[f64; 4]], lanes: usize) -> ShortForces {
+    fn reference(matter: &[[f64; 4]]) -> ShortForces {
         let particles: Vec<_> = matter
             .iter()
             .enumerate()
@@ -1143,9 +1147,8 @@ mod tests {
                 ComovingParticle::from_canonical_momentum(id, x[3], place, [0.; 3]).unwrap()
             })
             .collect();
-        let lanes = NonZeroUsize::new(lanes).unwrap();
-        isolated_share_with_lanes(&particles, 43007.1, 0.1, 0.5, 0, NonZeroUsize::MIN, lanes)
-            .unwrap()
+        let one = NonZeroUsize::MIN;
+        isolated_share_with_lanes(&particles, 43007.1, 0.1, 0.5, 0, one, one).unwrap()
     }
 
     #[test]
@@ -1161,17 +1164,25 @@ mod tests {
 
     #[test]
     fn any_number_of_processes_repeats_the_reference() {
-        for (n, lanes) in [(1, 3), (2, 1), (50, 7), (30_000, 1), (30_000, 96)] {
+        for n in [1, 2, 50, 4000, 30_000] {
             let matter = matter(n);
-            let expected = reference(&matter, lanes);
-            for size in [1, 2, 5] {
-                for found in local::run(size, |_| {
-                    let lanes = NonZeroUsize::new(lanes).unwrap();
-                    isolated_pull(&matter, 43007.1, 0.1, 0.5, lanes).unwrap()
-                }) {
-                    assert_eq!(found.acceleration, expected.acceleration, "{n} {size}");
-                    let error = (found.energy - expected.energy).abs();
-                    assert!(error <= 1e-12 * expected.energy.abs(), "{n} {size} {error}");
+            let expected = reference(&matter);
+            let pull = |_| isolated_pull(&matter, 43007.1, 0.1, 0.5).unwrap();
+            let alone = pull(0);
+            // Nodes with more particles than `BIG` round their moments in another way.
+            let free = if n > BIG { 1e-11 } else { 0. };
+            let pairs = alone.acceleration.iter().zip(&expected.acceleration);
+            for (found, expected) in pairs {
+                let error = sub(*found, *expected);
+                let (error, size) = (dot(error, error), dot(*expected, *expected));
+                assert!(error.sqrt() <= free * size.sqrt(), "{n} {error} {size}");
+            }
+            let error = (alone.energy - expected.energy).abs();
+            assert!(error <= 1e-12 * expected.energy.abs(), "{n} {error}");
+            for size in [2, 5] {
+                for found in local::run(size, pull) {
+                    assert_eq!(found.acceleration, alone.acceleration, "{n} {size}");
+                    assert_eq!(found.energy, alone.energy, "{n} {size}");
                 }
             }
         }
