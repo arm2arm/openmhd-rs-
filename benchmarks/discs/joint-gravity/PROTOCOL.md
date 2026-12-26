@@ -79,3 +79,12 @@ source hash, toolchain, command, status and complete stdout. Use
 These controls cover static fields, short-time kicks and local peer
 rejection. They do not measure secular energy drift, turbulent settling,
 magnetic coupling or distributed scaling.
+
+## Replay
+
+Save each test log as `<test_name>.txt` under one directory. Run
+`python3 -B benchmarks/discs/joint-gravity/check.py DIRECTORY` to check
+the case identities, successful test exits, complete resolution pairs,
+finite errors, refinement and force bounds. Horizontal force errors for
+the mean columns are absolute. The replay uses the reported field
+errors. Recomputing them from the solver requires the Rust tests.

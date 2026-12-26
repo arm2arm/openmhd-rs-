@@ -128,10 +128,15 @@ with an in-memory checkpoint round trip at t = 1.25, before the swing.
 
 ## Execution
 
-Build once in the REANA preflight with
-`cargo build --locked --release -p mhd-vector-pot --example sheet-instability`.
-Run `python3 -B benchmarks/discs/sheet-instability/test_check.py` there.
-Record source revision and binary hash. Submit each row of
+Run formatting and target Clippy checks, then build once on Linux under
+Slurm with LTO disabled and 16 codegen units. Use
+`cargo build --offline --locked --release -p mhd-vector-pot --example sheet-instability`.
+Record the source revision and SHA-256 of the driver. Before numerical
+jobs, verify the driver digest on REANA and run the reducer preflight
+there with `python3 -B benchmarks/discs/sheet-instability/test_check.py`.
+Require a successful preflight and the verified binary for every case.
+
+Submit each row of
 `python3 -B check.py list-axis` as a separate simultaneous workflow with
 one CPU, 1 GiB and `RAYON_NUM_THREADS=1`. Each row gives the arguments
 `CASE N VARIANT` to `sheet-instability`. Save stdout as
