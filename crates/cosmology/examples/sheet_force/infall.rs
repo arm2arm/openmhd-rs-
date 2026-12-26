@@ -5,6 +5,7 @@ use coupled::{Execution, Field};
 use mhd_vector_pot::moving3::{FaceReconstruction3, Result};
 
 struct Slabs {
+    paired: bool,
     face: FaceReconstruction3,
     n: usize,
     eps: f64,
@@ -52,6 +53,10 @@ impl Slabs {
 }
 
 impl Execution for Slabs {
+    fn paired_impulse(&self) -> bool {
+        self.paired
+    }
+
     fn reconstruction(&self) -> FaceReconstruction3 {
         self.face
     }
@@ -102,9 +107,13 @@ pub(super) fn run(args: &[String]) -> Result<()> {
         }
         _ => (FaceReconstruction3::CartesianDriftHlld, args),
     };
+    let (paired, args) = match args {
+        [flag, rest @ ..] if flag == "--paired-impulse" => (true, rest),
+        _ => (false, args),
+    };
     let [side, steps, length, tail @ ..] = args else {
         return Err(
-            "expected [--limited-linear] SIDE STEPS EPS and optional segment or resume flags"
+            "expected [--limited-linear] [--paired-impulse] SIDE STEPS EPS and optional segment or resume flags"
                 .into(),
         );
     };
@@ -133,7 +142,15 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     .map(str::to_owned)
     .to_vec();
     input.extend_from_slice(tail);
-    coupled::run(&input, &Slabs { n, eps, face })
+    coupled::run(
+        &input,
+        &Slabs {
+            n,
+            eps,
+            face,
+            paired,
+        },
+    )
 }
 
 #[cfg(test)]
@@ -142,8 +159,107 @@ mod tests {
     use cosmology::{EntityId, ParticleId};
 
     #[test]
+    fn paired_impulse_preserves_transport_and_seals_the_restart() -> Result<()> {
+        use std::{collections::BTreeMap, fs};
+        let root = std::env::temp_dir().join(format!("c2-layer-pair-{}", std::process::id()));
+        fs::create_dir(&root)?;
+        let run = |paired, label: &str, stop: &str, resume: Option<&str>| -> Result<String> {
+            let model = Slabs {
+                paired,
+                face: FaceReconstruction3::CartesianDriftHlld,
+                n: 8,
+                eps: 1. / 16.,
+            };
+            let mut args = [
+                "crossing",
+                "8",
+                "64",
+                "192",
+                "0",
+                "--face-work",
+                "--stop-at-step",
+                stop,
+            ]
+            .map(str::to_owned)
+            .to_vec();
+            if let Some(from) = resume {
+                let file = root.join(from).join("restart.chk");
+                args.extend([
+                    "resume".to_owned(),
+                    file.to_str().ok_or("invalid path")?.to_owned(),
+                ]);
+            }
+            let directory = root.join(label);
+            fs::create_dir(&directory)?;
+            let mut trace = Vec::new();
+            coupled::run_in(&args, &model, &directory, &mut trace)?;
+            Ok(String::from_utf8(trace)?)
+        };
+        let row = |trace: &str| -> BTreeMap<String, f64> {
+            let mut lines = trace.lines();
+            let header = lines.next().unwrap();
+            let data = lines.nth(1).unwrap();
+            header
+                .split(',')
+                .map(str::to_owned)
+                .zip(data.split(',').map(|v| v.parse().unwrap()))
+                .collect()
+        };
+        let old = row(&run(false, "old", "1", None)?);
+        let new = row(&run(true, "new", "1", None)?);
+        assert!(!old.contains_key("impulse_change_l1"));
+        for key in [
+            "a",
+            "gas_energy",
+            "gas_work",
+            "face_work",
+            "mass_transport",
+            "dm_kinetic",
+            "layer_energy",
+        ] {
+            assert_eq!(old[key], new[key], "{key}");
+        }
+        for i in 0..8 {
+            for name in ["rho", "dm_x", "dm_q"] {
+                let key = format!("{name}_{i}");
+                assert_eq!(old[&key], new[&key], "{key}");
+            }
+        }
+        assert!(new["impulse_change_l1"] > 0. && new["original_heat_l1"] > 1e-14);
+        assert!(new["corrected_heat_l1"] < 1e-14 && new["impulse_imbalance_l1"] < 1e-14);
+        assert!(new["momentum"] < 1e-10 && new["min_p"] > 0.);
+        assert!((new["gas_work"] - new["face_work"]).abs() < 1e-11);
+        for (paired, from) in [(true, "old"), (false, "new")] {
+            let err = run(paired, &format!("reject-{from}"), "2", Some(from)).unwrap_err();
+            assert!(
+                err.to_string()
+                    .contains("wrong coupled checkpoint protocol")
+            );
+        }
+        let full = run(true, "full", "2", None)?;
+        let replay = run(true, "replay", "2", Some("new"))?;
+        assert_eq!(full.lines().last(), replay.lines().last());
+        assert_eq!(
+            fs::read(root.join("full/restart.chk"))?,
+            fs::read(root.join("replay/restart.chk"))?
+        );
+        fs::remove_dir_all(&root)?;
+        println!(
+            "PAIRED {} {} {} {} {} {}",
+            new["original_heat_l1"],
+            new["corrected_heat_l1"],
+            new["closing_impulse_l1"],
+            new["impulse_change_l1"],
+            new["impulse_imbalance_l1"],
+            new["min_p"]
+        );
+        Ok(())
+    }
+
+    #[test]
     fn only_a_transversely_uniform_catalogue_can_use_layer_gravity() -> Result<()> {
         let model = Slabs {
+            paired: false,
             face: FaceReconstruction3::CartesianDriftHlld,
             n: 8,
             eps: 1. / 16.,

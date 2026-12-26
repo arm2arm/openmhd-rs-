@@ -130,12 +130,21 @@ impl Sample {
             ("kick_residual", work.kick_error),
             ("cfl", work.cfl),
         ];
-        if !fields.iter().all(|(_, v)| v.is_finite()) {
+        let extra = work.paired.columns();
+        let extra = if setup.paired_impulse {
+            &extra[..]
+        } else {
+            &[]
+        };
+        if !fields.iter().chain(extra).all(|(_, v)| v.is_finite()) {
             return Err("nonfinite joint diagnostic".into());
         }
         let profile = setup.case == super::Case::Crossing;
         if first {
             write!(out, "{}", fields.map(|(name, _)| name).join(","))?;
+            for (name, _) in extra {
+                write!(out, ",{name}")?;
+            }
             if profile {
                 super::crossing::write(out, state, setup.side, true)?;
             }
@@ -146,6 +155,9 @@ impl Sample {
             "{}",
             fields.map(|(_, v)| format!("{v:.17e}")).join(",")
         )?;
+        for (_, value) in extra {
+            write!(out, ",{value:.17e}")?;
+        }
         if profile {
             super::crossing::write(out, state, setup.side, false)?;
         }
@@ -156,6 +168,7 @@ impl Sample {
 
 #[derive(Default)]
 pub(super) struct Work {
+    pub paired: super::paired::Stats,
     pub kick_error: f64,
     pub cfl: f64,
     faces: f64,

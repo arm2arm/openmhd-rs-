@@ -13,6 +13,7 @@ use moving_mesh::three_d::{Boundary3, Domain3, Generator3, HalfSpaceOracle3, Ima
 use std::f64::consts::{PI, TAU};
 mod budget;
 mod crossing;
+mod paired;
 mod restart;
 
 const GAMMA: f64 = 5. / 3.;
@@ -180,6 +181,10 @@ pub struct Field {
 /// The serial and MPI examples share the same face policy. The isolated
 /// layer experiment can also compare the existing limited-linear policy.
 pub trait Execution {
+    /// Only the reflection-symmetric layer experiment supplies this impulse.
+    fn paired_impulse(&self) -> bool {
+        false
+    }
     fn reconstruction(&self) -> FaceReconstruction3 {
         FaceReconstruction3::CartesianDriftHlld
     }
@@ -305,6 +310,7 @@ pub(super) struct Setup {
     theta: f64,
     softening: f64,
     face_work: bool,
+    paired_impulse: bool,
     face: FaceReconstruction3,
 }
 
@@ -335,6 +341,7 @@ impl Setup {
         };
         let setup = Self {
             face_work,
+            paired_impulse: false,
             face: FaceReconstruction3::CartesianDriftHlld,
             case,
             side: n.parse()?,
@@ -458,16 +465,34 @@ impl State {
         let b = setup.a(self.step + 1);
         let transport =
             budget::Transport::from_faces(&report, old, &gravity, a, b, pending.as_deref_mut())?;
+        // Keep the sampled gravitational field for diagnostics and the next
+        // opening kick. Only this closing impulse can be changed.
+        let correction = if setup.paired_impulse {
+            Some(paired::closing(
+                &self.gas,
+                &gravity,
+                after,
+                pending.as_deref().ok_or("missing layer work")?,
+            )?)
+        } else {
+            None
+        };
+        let closing = correction
+            .as_ref()
+            .map_or(&gravity.force, |(force, _)| force);
         residual += kick(
             &mut self.gas,
             &mut self.dm,
-            &gravity.force,
+            closing,
             after,
             pending.as_deref(),
         )?;
         let list = catalogue(&self.gas, &self.dm)?;
         let new = budget::Sample::new(&self.gas, list, gravity)?;
         let mut work = budget::Work::measure(transport, old, &new, a, b);
+        if let Some((_, stats)) = correction {
+            work.paired = stats;
+        }
         work.kick_error = residual;
         work.cfl = fraction;
         self.step += 1;
@@ -489,7 +514,7 @@ pub fn run(args: &[String], exec: &impl Execution) -> Result<()> {
     )
 }
 
-fn run_in(
+pub(crate) fn run_in(
     args: &[String],
     exec: &impl Execution,
     output: &std::path::Path,
@@ -498,6 +523,10 @@ fn run_in(
     exec.agree(args.join("\0").as_bytes())?;
     let (mut setup, tail) = Setup::parse(args)?;
     setup.face = exec.reconstruction();
+    setup.paired_impulse = exec.paired_impulse();
+    if setup.paired_impulse && (setup.case != Case::Crossing || !setup.face_work) {
+        return Err("paired impulses require the layer crossing with face work".into());
+    }
     let plan = restart::Plan::parse(tail, setup.steps)?;
     let mut state = match plan.resume {
         None => State::initial(setup)?,
@@ -543,6 +572,7 @@ mod tests {
             theta: 0.,
             softening: DEFAULT_SOFTENING,
             face_work: false,
+            paired_impulse: false,
             face: FaceReconstruction3::CartesianDriftHlld,
         }
     }

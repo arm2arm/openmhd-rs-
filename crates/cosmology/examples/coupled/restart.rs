@@ -4,7 +4,9 @@ use mhd_io::{Decoder, Encoder};
 
 impl Setup {
     fn protocol(self) -> &'static str {
-        if self.face_work {
+        if self.paired_impulse {
+            "c2-layer-paired-impulse-v1"
+        } else if self.face_work {
             "c2-fixed-face-work-v1"
         } else {
             "c2-fixed-treepm-v1"
