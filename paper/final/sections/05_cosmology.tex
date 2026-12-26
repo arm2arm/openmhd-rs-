@@ -102,42 +102,42 @@ The third, described above, passed. The limit was not changed.
   \centering
   \small
   \caption{Gas and dark matter in an expanding box: registered tests. The upper part compares with known solutions in an
-  Einstein--de Sitter universe. The lower part is the box at $z=0$ with $32^3$ and $64^3$ cells.}
+  Einstein--de Sitter universe. The lower part is the box at $z=0$ with $32^3$, $64^3$ and $128^3$ cells.}
   \label{tab:gasbox}
-  \begin{tabular}{@{}lrrr@{}}
+  \begin{tabular}{@{}lrrrr@{}}
     \toprule
-    Test & \multicolumn{2}{r}{Result} & Limit \\
+    Test & \multicolumn{3}{r}{Result} & Limit \\
     \midrule
-    Uniform gas, change of thermal energy & & $7.3\times10^{-5}$ & $10^{-3}$ \\
-    Wave with pressure and gravity, amplitude of gas / dark matter & & $0.6\%$ / $0.2\%$ & $2\%$ \\
-    Collapsing wave, velocity of dark matter & & $0.08\%$ & $1\%$ \\
-    Collapsing wave, velocity of gas & & $0.44\%$ & $2\%$ \\
-    Collapsing wave, density of gas & & $0.12\%$ & $3\%$ \\
-    Collapsing wave, heat of cold gas & & $0.2\%$ & $10\%$ \\
-    After collapse, energy equation & & $0.14\%$ & $2\%$ \\
+    Uniform gas, change of thermal energy & \multicolumn{3}{r}{$7.3\times10^{-5}$} & $10^{-3}$ \\
+    Wave with pressure and gravity, gas / dark matter & \multicolumn{3}{r}{$0.6\%$ / $0.2\%$} & $2\%$ \\
+    Collapsing wave, velocity of dark matter & \multicolumn{3}{r}{$0.08\%$} & $1\%$ \\
+    Collapsing wave, velocity of gas & \multicolumn{3}{r}{$0.44\%$} & $2\%$ \\
+    Collapsing wave, density of gas & \multicolumn{3}{r}{$0.12\%$} & $3\%$ \\
+    Collapsing wave, heat of cold gas & \multicolumn{3}{r}{$0.2\%$} & $10\%$ \\
+    After collapse, energy equation & \multicolumn{3}{r}{$0.14\%$} & $2\%$ \\
     \midrule
-    Box at $z=0$ & $32^3$ & $64^3$ & \\
+    Box at $z=0$ & $32^3$ & $64^3$ & $128^3$ & \\
     \midrule
-    Energy equation, relative to kinetic energy & $0.11\%$ & $0.04\%$ & $2\%$ \\
-    Net momentum, relative to the summed momenta & $4.8\times10^{-14}$ & $4.6\times10^{-14}$ & $10^{-6}$ \\
-    Change of the gas mass & $0$ & $1.8\times10^{-12}$ & $10^{-10}$ \\
-    Power of all matter against a box without gas, large scales & $1.0\%$ & $1.0\%$ & $2\%$ \\
-    Power of gas against dark matter, $k<0.4\,h/\mathrm{Mpc}$ & $2.6\%$ & $1.3\%$ & $5\%$ \\
+    Energy equation, over kinetic energy & $0.11\%$ & $0.04\%$ & $0.01\%$ & $2\%$ \\
+    Net momentum, over the summed momenta & $4.8\times10^{-14}$ & $4.6\times10^{-14}$ & $4.2\times10^{-14}$ & $10^{-6}$ \\
+    Change of the gas mass & $0$ & $1.8\times10^{-12}$ & $2.9\times10^{-11}$ & $10^{-10}$ \\
+    Power against a box without gas, large scales & $1.0\%$ & $1.0\%$ & $1.0\%$ & $2\%$ \\
+    Gas power against dark matter, $k<0.4\,h/\mathrm{Mpc}$ & $2.6\%$ & $1.3\%$ & $0.8\%$ & $5\%$ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\paragraph{Boxes with $32^3$ and $64^3$ cells.}
+\paragraph{Boxes with $32^3$, $64^3$ and $128^3$ cells.}
 The box is $50\,\mathrm{Mpc}/h$ wide and holds as many gas cells as dark matter particles, with $\Omega_b=0.0482$ of
-$\Omega_m=0.308$. It starts at $z=63$ from the initial state of \S\ref{sec:dm128}, with groups of $4^3$ or $2^3$ particles joined. The
-softening lengths are $62.5$ and $31.25\,\mathrm{kpc}/h$. The runs reached $z=0$ in 1\,031 and 1\,909 steps, none of them repeated, and
-both passed all five limits (Table~\ref{tab:gasbox}). The comparison with a box without gas covers wavenumbers up to a quarter of the
-Nyquist wavenumber of the particles. Figure~\ref{fig:gasbox-maps} shows how the finer box evolves.
+$\Omega_m=0.308$. It starts at $z=63$ from the initial state of \S\ref{sec:dm128}, with groups of $4^3$ or $2^3$ particles joined in the two coarser boxes. The
+softening lengths are $62.5$, $31.25$ and $15.6\,\mathrm{kpc}/h$. The runs reached $z=0$ in 1\,031, 1\,909 and 3\,324 steps, none of them repeated, and
+all passed the five limits (Table~\ref{tab:gasbox}). The comparison with a box without gas covers wavenumbers up to a quarter of the
+Nyquist wavenumber of the particles. Figure~\ref{fig:gasbox-maps} shows how the finest box evolves.
 
 \begin{figure}[tp]
   \centering
   \includegraphics[width=\linewidth]{figures/v9_gas_box_maps.png}
-  \caption{The $64^3$ box with gas and dark matter: mean density and mass-weighted gas temperature in a slab of
+  \caption{The $128^3$ box with gas and dark matter: mean density and mass-weighted gas temperature in a slab of
   $12.5\,\mathrm{Mpc}/h$ through the largest halo. Densities are divided by the mean of each component. The gas panels show the
   actual cells of the moving mesh. Each dark matter particle is smoothed over the distance to its neighbours.}
   \label{fig:gasbox-maps}
@@ -146,39 +146,39 @@ Nyquist wavenumber of the particles. Figure~\ref{fig:gasbox-maps} shows how the 
 \begin{figure}[tp]
   \centering
   \includegraphics[width=\linewidth]{figures/v9_gas_box_curves.pdf}
-  \caption{The boxes at $z=0$ with $64^3$ (solid) and $32^3$ cells (dashed). Left: ratios of power spectra, up to the Nyquist
+  \caption{The boxes at $z=0$ with $128^3$ (solid), $64^3$ (dashed) and $32^3$ cells (dotted). Left: ratios of power spectra, up to the Nyquist
   wavenumber of the particles. Right: density around the largest halo, each component divided by its cosmic mean. Gravity is
-  softened in the grey regions, the dark one for $64^3$ and the light one for $32^3$.}
+  softened in the grey regions, the darkest for $128^3$ and the lightest for $32^3$.}
   \label{fig:gasbox-curves}
 \end{figure}
 
 Gas and dark matter form the same filaments and halos. Shocks heat gas falling into the largest halos to more than $10^7$~K. On large
 scales gas follows dark matter. On small scales its power is lower, as expected if pressure resists collapse: by $16\%$ at
-$k=1.9\,h/\mathrm{Mpc}$ with $32^3$ cells, but by $11\%$ there with $64^3$ (Figure~\ref{fig:gasbox-curves}).
+$k=1.9\,h/\mathrm{Mpc}$ with $32^3$ cells, but by $11$--$12\%$ there with $64^3$ and $128^3$ (Figure~\ref{fig:gasbox-curves}).
 
 \begin{table}[tp]
   \centering
   \small
-  \caption{The box at $z=0$ with two resolutions. These quantities had no registered limit.}
+  \caption{The box at $z=0$ with three resolutions. These quantities had no registered limit.}
   \label{tab:gasbox-resolution}
-  \begin{tabular}{@{}lrr@{}}
+  \begin{tabular}{@{}lrrr@{}}
     \toprule
-    Quantity & $32^3$ & $64^3$ \\
+    Quantity & $32^3$ & $64^3$ & $128^3$ \\
     \midrule
-    Mean gas temperature, weighted by mass & $1.74\times10^6$~K & $2.43\times10^6$~K \\
-    Gas mass above $10^5$~K & $56\%$ & $61\%$ \\
-    Largest halo, $M_{200}$ & $1.19\times10^{14}\,M_\odot/h$ & $1.37\times10^{14}\,M_\odot/h$ \\
-    The same halo without gas & $1.13\times10^{14}\,M_\odot/h$ & $1.33\times10^{14}\,M_\odot/h$ \\
-    Its mean gas temperature & $1.45\times10^7$~K & $1.63\times10^7$~K \\
-    Its gas over the cosmic share & $94\%$ & $89\%$ \\
-    Cell masses over their mean & $0.03$--$20$ & $0.03$--$32$ \\
+    Mean gas temperature, weighted by mass & $1.74\times10^6$~K & $2.43\times10^6$~K & $2.68\times10^6$~K \\
+    Gas mass above $10^5$~K & $56\%$ & $61\%$ & $65\%$ \\
+    Largest halo, $M_{200}$ & $1.19\times10^{14}\,M_\odot/h$ & $1.37\times10^{14}\,M_\odot/h$ & $1.32\times10^{14}\,M_\odot/h$ \\
+    The same halo without gas & $1.13\times10^{14}\,M_\odot/h$ & $1.33\times10^{14}\,M_\odot/h$ & $1.34\times10^{14}\,M_\odot/h$ \\
+    Its mean gas temperature & $1.45\times10^7$~K & $1.63\times10^7$~K & $1.53\times10^7$~K \\
+    Its gas over the cosmic share & $94\%$ & $89\%$ & $94\%$ \\
+    Cell masses over their mean & $0.03$--$20$ & $0.03$--$32$ & $0.02$--$62$ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \paragraph{Limits of this result.}
-The gas temperatures have not converged: their mean by mass rises by $40\%$ from $32^3$ to $64^3$ cells, and the largest halo
-gains $15\%$ in mass (Table~\ref{tab:gasbox-resolution}). A $128^3$ box is running. Cells do not split or merge here, so their masses
+The gas temperatures come closer but have not converged: their mean by mass rises by $40\%$ from $32^3$ to $64^3$ cells and by $10\%$ from
+$64^3$ to $128^3$ (Table~\ref{tab:gasbox-resolution}). The mass of the largest halo changes by $4\%$ in the last step. Cells do not split or merge here, so their masses
 spread widely. Without cooling and an ultraviolet background, the temperature of thin, cool gas has little meaning.
 
 \subsection{A planar run with a refining mesh}
