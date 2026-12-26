@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Regenerate the extrema from the recorded measurements, including the initial states."""
 from pathlib import Path
+import statistics
 import sys
 
-from check import LINEAR, PILOTS, read, require
+from check import LINEAR, PILOTS, read, require, stats
 
 
 def histories(root, full=False):
@@ -35,9 +36,41 @@ def table(left, right, headings):
         print(f"| {title} | {values[0]:.4g} | {values[1]:.4g} |")
 
 
+def transport(root):
+    print("| Grid | Seed | E | Maxwell | Total stress | Stress / pressure | Varying in y | "
+          "Late / early E | Late / early Maxwell |")
+    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    data = dict(histories(root, True))
+    for key, rows in data.items():
+        if key.startswith("h"):
+            continue
+        n = int(key[1:3])
+        first, last = stats(rows[81:161]), stats(rows[161:])
+        e, maxwell, total, fraction, alpha = stats(rows[81:])
+        ratios = [f"{last[i]/first[i]:.4g}" if first[i] > 0 else "—" for i in (0, 1)]
+        print(f"| {2*n}² × {n} | {key[-2:]} | {e:.5g} | {maxwell:.5g} | {total:.5g} "
+              f"| {alpha:.5g} | {fraction:.1%} | {ratios[0]} | {ratios[1]} |")
+    print()
+    print("| Run | First peak time | Peak E | Peak pressure | Early pressure | Late pressure | "
+          "Largest budget residual | Largest RMS face ratio in window |")
+    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for key, rows in data.items():
+        peak = max(rows[:80], key=lambda r: r["energy"])
+        early, late = [statistics.fmean(r["pressure"] for r in part)
+                       for part in (rows[81:161], rows[161:])]
+        p = max(r["pressure"] for r in rows)
+        err = max(abs(r[k]) for k in ("mass", "px", "py", "pz", "total") for r in rows)
+        face = max(row["face_rms"] for row in rows[81:])
+        mark = f"{peak['time']:.2f}" if key.startswith("m") else "—"
+        print(f"| {key} | {mark} | {peak['energy']:.5g} | {p:.4g} | {early:.5g} | {late:.5g} | "
+              f"{err:.4g} | {face:.4g} |")
+
+
 def main():
     root = Path(__file__).parent / "rows/v4"
-    if sys.argv[1:] == ["full"]:
+    if sys.argv[1:] == ["transport"]:
+        transport(root)
+    elif sys.argv[1:] == ["full"]:
         data = dict(histories(root, True))
         table([r for k in data if k.startswith("m") for r in data[k]], data["h12s11"],
               ("Four magnetic runs", "Hydrodynamic control"))
@@ -45,7 +78,7 @@ def main():
         linear = [row for c, n in LINEAR for row in read(root / "linear" / f"{c}{n}.txt", c, n, 0, 0, 2)[0]]
         table(linear, [r for _, rows in histories(root) for r in rows], ("Six linear runs", "Five short runs"))
     else:
-        raise SystemExit("use diagnostics.py [full]")
+        raise SystemExit("use diagnostics.py [full|transport]")
 
 
 if __name__ == "__main__":

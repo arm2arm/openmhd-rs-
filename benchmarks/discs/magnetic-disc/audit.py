@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from check import LINEAR, PILOTS, growth, pilots, require
+from check import LINEAR, PILOTS, growth, pilots, require, saturation
 
 ROOT = Path(__file__).parent / "rows"
 CONTROLS = ["cooling", "moving", "oblique", "rollback", "pressure"]
@@ -19,6 +19,18 @@ VERSIONS = {
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_continuation(pilot, extension):
+    restart = pilot["checkpoint_sha256"]
+    require(re.fullmatch(r"[a-f0-9]{64}", restart) and restart == extension["input_sha256"],
+            "wrong input checkpoint")
+    require(re.fullmatch(r"[a-f0-9]{64}", extension["checkpoint_sha256"]),
+            "missing final checkpoint")
+    require(pilot["end_utc"] <= extension["start_utc"] <= extension["end_utc"],
+            "extension precedes checkpoint")
+    require(pilot["cpus"] == extension["cpus"] and pilot["solver_sha256"] == extension["solver_sha256"],
+            "changed solver or worker count at restart")
 
 
 def check_mpi(text):
@@ -48,6 +60,9 @@ def audit(root, name):
         for case, n, seed in PILOTS:
             key = ("m" if case == "turbulent" else "h") + f"{n}s{seed}.txt"
             expected.add("pilots/" + key)
+            if name == "v4":
+                expected.add("extensions/" + key)
+                check_continuation(m["records"]["pilots/" + key], m["records"]["extensions/" + key])
             if name in ("v1", "v2") and case == "turbulent":
                 failed.add("pilots/" + key)
         require(sha(folder / "mpi.txt") == m["mpi_sha256"], "MPI file changed")
@@ -71,6 +86,9 @@ def audit(root, name):
         require(set(successful) == ({"h12s11"} if failed else {"h12s11", "m12s11", "m12s29",
                                                              "m16s11", "m16s29"}),
                 "wrong pilot outcomes")
+        if name == "v4":
+            require(saturation(folder / "extensions", successful) is False,
+                    "the recorded saturation failure changed")
     print(f"{name} verified {len(expected)} executions, including {len(failed)} failures")
 
 
