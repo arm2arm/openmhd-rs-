@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**26 December 2026 UTC · M0–M5 and the first magnetic disc boundaries**
+**26 December 2026 UTC · M0–M5 and the coupled magnetic disc controls**
 
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)
@@ -93,6 +93,24 @@ The counts measure neither general scientific validity nor time remaining.
 | C2 · gas plus dark matter | 13/18 | 5 | Gas work and shock heating, sampling, magnetic expansion and a matched 3D box. |
 | C3 · galaxy formation | 0/2 | 2 | The expanding box needs galaxy physics and convergence across resolved halo masses. |
 
+## What do the 13 checked C2 items cover?
+
+The [expanding gas and dark matter boxes](../benchmarks/cosmology/gas-box/README.md)
+use the nonmagnetic gas code. With 128³ cells and as many particles, the
+energy residual at z = 0 was 0.01% of the kinetic energy. The relative
+change in gas mass was 2.9 × 10⁻¹¹. The three resolutions passed their
+five endpoint checks, but the median cell temperature rose from 0.25
+to 0.48 million K between 64³ and 128³.
+
+Some checked items record completed diagnostics with failed physical
+tests. In the [separate collapse controls](../benchmarks/cosmology/coupled-box/RESULTS.md)
+a face-based work prescription lost pressure at all three tested softening
+lengths. The [five open items](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box)
+cover consistent gravity work and momentum, shock heating, moving-cell
+force sampling, magnetic evolution with expansion, and flux freezing
+followed by a matched AREPO comparison. The rotating disc tests below
+do not include cosmological expansion.
+
 ## Can we form stars in a cosmological volume?
 
 **No.** The [one-cell tests](../benchmarks/g3/one-zone/README.md) cover primordial cooling,
@@ -154,7 +172,7 @@ from the isolated growing wave.
 
 ## Manuscript
 
-[Version 19](../paper/final/main.pdf) is a methods and verification draft.
+[Version 20](../paper/final/main.pdf) is a methods and verification draft.
 The [change log](../paper/final/CHANGES.md) lists its evidence. The final author and
 contribution list, BMFTR grant number and ErUM-Data-Hub reference still need confirmation
 before submission. See the [editorial review](../paper/final/REVIEW.md).
