@@ -9,8 +9,8 @@ face exchange, changes of neighbours, individual gas clocks, refinement and grav
 Each test below has its own scope. No one experiment combines these features in
 a magnetized cosmological volume or a galaxy merger.
 
-**118 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
-separates the 92 closed core and release items from 24 open application
+**120 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
+separates the 92 closed core and release items from 22 open application
 items. [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
 · [Manuscript](../paper/final/main.pdf)
 
@@ -21,7 +21,7 @@ items. [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md
 | [Coupled 2.5D reference](../crates/mhd-vector-pot/src/general.rs) | Gas and a vector potential, with three vector components on a 2D grid | The [accepted profile](../tests/reference/m1_final_acceptance/acceptance.json) is periodic, fixed or rigidly moving. Acceptance applies to the named configuration. |
 | [Moving 3D solver](../crates/mhd-vector-pot/src/moving3.rs) | Five conservative gas integrals, a three-component potential A and a cleaning scalar φ at cell centroids | Rebuilds B from the periodic mean and a discrete curl of A. Checks divergence with cell least squares, arithmetic face averages and limited face reconstruction. |
 | [Constrained transport](../crates/mhd-vector-pot/src/ct.rs) | Magnetic fluxes on a fixed or rigid Voronoi mesh | Independent [2.5D comparator](M1_CT_COMPARATOR.md). It supplies no evidence for a deforming 3D calculation. |
-| [Ideal magnetic shearing box](../crates/mhd-vector-pot/src/shearing.rs) | Gas, a residual vector potential, cleaning scalar, winding mean field, sheared self-gravity and thermal cooling on regular sliding Voronoi rows | [Horizontal boundary controls](../benchmarks/discs/magnetic-shear/README.md) in 2.5D and 3D and [coupled MRI tests](../benchmarks/discs/magnetic-disc/README.md). Periodic in y and z, with prescribed motion and synchronized steps. |
+| [Ideal magnetic shearing box](../crates/mhd-vector-pot/src/shearing.rs) | Gas, a residual vector potential, cleaning scalar, winding mean field, sheared self-gravity and thermal cooling on regular sliding Voronoi rows | [Horizontal boundary controls](../benchmarks/discs/magnetic-shear/README.md) in 2.5D and 3D and [coupled MRI tests](../benchmarks/discs/magnetic-disc/README.md). Periodic in y. In z use periodic boundaries or [reflecting vertical-field walls](../benchmarks/discs/stratified-magnetic/README.md) with vacuum gravity. Motion is prescribed and steps are synchronized. |
 
 The [moving-face solver](../crates/mhd-core/src/lib.rs) uses HLLD with HLL fallback.
 Each shared gas flux enters the two neighbouring cells with opposite signs.
@@ -50,6 +50,13 @@ A [magnetized slab](../benchmarks/m4/magnetic-collapse/README.md) reached
 lost positive pressure or density. The [gauge comparison](../benchmarks/m2/gauge-moving/README.md)
 missed the required order, and a [strong wave](../benchmarks/m2/flow-mesh/README.md)
 missed the local divergence limit in one cell. These failures stand.
+
+In the [stratified magnetic box](../benchmarks/discs/stratified-magnetic/README.md)
+the linear channel grows at 0.74986 Ω against 0.75 Ω. At 96 vertical planes
+the relative density errors in the three equilibrium tests are at most
+0.034%. The cooled layer at Ωt = 1 is 1.82% thinner than the uncooled
+one on the finer grid. The transverse magnetic energy changes by a factor
+of 2.60 between grids. Wind, turbulence and magnetized dust remain open.
 
 ## Where parallel performance stands
 
@@ -83,7 +90,7 @@ difference fails (26.4% against 10%).
 
 ## Roadmap at a glance
 
-The [roadmap](ROADMAP.md) has **118 of 142 items checked**, including **92 of 92**
+The [roadmap](ROADMAP.md) has **120 of 142 items checked**, including **92 of 92**
 for M0–M5. A checked item may record a scoped decision with failed limits.
 The counts measure neither general scientific validity nor time remaining.
 
@@ -96,7 +103,7 @@ The counts measure neither general scientific validity nor time remaining.
 | M4 · refinement, clocks and gravity | 15/15 | 0 | The linear MRI and adaptive slab checks now have their wave prerequisite. Stronger collapse and turbulent magnetic shear remain outside this scope. |
 | M5 · release | 6/6 | 0 | [m5-science-v1](M5_RELEASE.md) reproduces the eleven core benchmark families. The release record preserves the Mac grid replay discrepancy. A binary distribution needs its own review. |
 | M6a · razor-thin discs | 5/10 | 5 | Horizontal shear, sheet gravity and thermal cooling pass their controls on the affine magnetic lattice. Explicit transport coefficients, gravitational instability and saturated sheet comparisons remain open. |
-| M6b · stratified gas and dust | 4/10 | 6 | Drag, dust transport and the vacuum gravity control are tested. Vertical structure and turbulent settling need further checks. |
+| M6b · stratified gas and dust | 6/10 | 4 | Reflecting walls, vacuum gravity and magnetic support pass gas controls. Coupled dust settling and magnetic transport need further checks. |
 | C1 · dark matter | 4/10 | 6 | 128³ reaches redshift zero. Matched initial conditions, force and time convergence, and independent power and halo statistics remain open. |
 | C2 · gas plus dark matter | 13/18 | 5 | Gas work and shock heating, sampling, magnetic expansion and a matched 3D box. |
 | C3 · galaxy formation | 0/2 | 2 | The expanding box needs galaxy physics and convergence across resolved halo masses. |
@@ -104,8 +111,8 @@ The counts measure neither general scientific validity nor time remaining.
 ## What changed since the 25 December snapshot?
 
 The [earlier inventory](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-had 101 items checked. The increase of 17 comprises three in M2, one
-in M3, two in M4, two in M5, five in M6a and four in M6b. The three
+had 101 items checked. The increase of 19 comprises three in M2, one
+in M3, two in M4, two in M5, five in M6a and six in M6b. The three
 cosmology counts are unchanged even though the 128³ gas box reached
 redshift zero. Its five endpoint checks do not resolve the matched-box
 and magnetic tests.
@@ -117,8 +124,8 @@ and magnetic tests.
    spacing and smaller time steps only after the conservation control
    passes. Also measure gravitational growth in the sheet. Preserve the
    failed nonlinear experiment and its original window.
-2. **Stratification and dust.** Test the isolated vertical gravity kernel,
-   the equilibrium and the dust diffusion prescription separately. The
+2. **Stratification and dust.** Test joint gas and dust gravity,
+   equilibrium, turbulent support and the dust diffusion prescription. The
    [one-dimensional comparison](../benchmarks/discs/vertical-equilibrium/README.md)
    agrees with the published profile widths only after an exploratory
    change in normalization. The 3D box-width and resolution limits still fail.
