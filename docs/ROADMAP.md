@@ -6,11 +6,11 @@ the [paper-to-code review](SOLVER_REVIEW.md).
 
 ## Current progress, 26 December 2026
 
-**90 of 92 M0–M5 items are checked.** The [full-period 3D waves](../benchmarks/m2/deforming-ladder/c4/README.md)
+**91 of 92 M0–M5 items are checked.** The [full-period 3D waves](../benchmarks/m2/deforming-ladder/c4/README.md)
 pass under the registered C4 amendment. The result satisfies the last prerequisite
 for the scoped M4 instability and collapse tests. Earlier failures and the M3
-memory limitation remain on record. M5 still needs complete reproducible archives
-and the actual release tag and notices. This checklist covers engineering decisions.
+memory limitation remain on record. The [archive](../benchmarks/m5/README.md)
+replays offline. The tag and final notice check remain open. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
 The [development overview](DEVELOPMENT_STATUS.md) distinguishes the moving
@@ -794,7 +794,11 @@ faster but remains replicated, and this 64-plane test uses at most 64 ranks.
 
 ## M5 — Scientific release-quality validation (3–5 weeks)
 
-- [ ] Archived configs, reference curves, scripts and repeatable result tables.
+- [x] Archived configs, reference curves, scripts and repeatable result tables.
+  The [scientific release report](../benchmarks/m5/README.md) links all eleven
+  core families to the original evidence. Its offline driver reproduced the
+  report from an extracted source archive. Some pilot and application pages
+  outside the report still need external inputs.
   [`replay_tables.py`](../benchmarks/replay_tables.py) rebuilds declared tables from committed rows on every change and fails if a printed line is missing from the page. It reports the number of replayed commands on pages that declare one.
   [`replay_archives.py`](../benchmarks/replay_archives.py) runs 130 more documented checks, also on every change. Many need NumPy or SciPy. Thirty-eight compare their output with a committed summary, the others check hashes, identities or limits themselves.
   Ten of them compare single bits. They use the library versions of the original measurement and are skipped, with a message, on runners without AVX-512.
@@ -804,7 +808,7 @@ faster but remains replicated, and this 64-plane test uses at most 64 ranks.
   It also checks the 144 F02 case reviews and recomputes all 48 refinement
   comparisons. This covers the prescribed transport profiles only.
 - [x] Automated small CI tests and scheduled large HPC tests.
-  [Slurm release schedule](M5_GEOMETRY_RELEASE.md) and [ordinary CI replay](../.github/scripts/test_geometry_release.py) cover all ten ignored M01 tests. Immediate and delayed job arrays passed 10/10 each with the same executable digest. The complete physics archive and release tag remain open.
+  [Slurm release schedule](M5_GEOMETRY_RELEASE.md) and [ordinary CI replay](../.github/scripts/test_geometry_release.py) cover all ten ignored M01 tests. Immediate and delayed job arrays passed 10/10 each with the same executable digest.
 - [x] Time breakdowns, rank/thread scaling, memory/communication accounting. The [Slurm campaign for #12](../benchmarks/m4/moving-bins/owners/scaling/README.md) includes per-rank phases, affinity, peak memory, payload, three weak comparisons and 1–16 workers per rank. Job 2330 reproduced the tables and figure from the original outputs. The measurements cover a short two-bin wave and leave the M3 distribution and M2 accuracy gates open.
 - [x] Document deviations from the paper and explicit limitations. The [core method register](CORE_SOLVER_LIMITS.md) covers the reviewed M0–M5 source at `e0ffb666` and the changes up to 26 December 2026, including the 64³ wave measurements.
 - [x] Document the source contribution policy, software citation and current dependency licenses. [Contribution guide](../CONTRIBUTING.md) · [License review](DEPENDENCIES.md)

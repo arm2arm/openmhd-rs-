@@ -71,12 +71,14 @@ The [table generator](report.py) reads independent M1 measurements and runs
 the original Drift reviewer on the 24 staging rows and four endpoints. The
 first table gives the regular unboosted reference errors and the worst loop
 difference among eight boost pairs. The second reports the [mean absolute
-density difference on the common grid](../m2/c03/review_c03_fields.py),
+density difference on the common 16³ grid](../m2/c03/review_c03_fields.py),
 maximum normalized stage budget error and three dimensionless
 endpoint RMS divergences. The cell estimator fits a least-squares gradient.
 The other two sum normal fluxes over faces using arithmetic and limited
-reconstructed fields. The [operator definitions](../m2/paired-divergence/PROTOCOL.md)
-explain why these need not vanish for a discrete curl.
+reconstructed fields. The [C03 definition](../../docs/CORE_SOLVER_LIMITS.md#magnetic-variables-interpolation-and-rates)
+uses the volume RMS of `r div(B) / (|B| + 1e-12 B_scale)` with equal-volume
+sphere radius r. The [paired wave diagnostic](../m2/paired-divergence/PROTOCOL.md)
+below has a different normalization.
 
 <!-- replay: python3 report.py -->
 
