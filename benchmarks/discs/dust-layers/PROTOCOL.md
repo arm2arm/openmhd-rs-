@@ -63,3 +63,9 @@ ratio of dust to gas.
 - With Eq. 35 and the heights of D, the layer of G would be about 0.09 thick, less than half a cell. **G is expected not to be resolved** and then gives only an
   upper limit. The fluid is also at the edge of its [range](../dust/README.md#where-the-fluid-fails) there. F was added for this reason.
 - A finer run with dust would settle the question for St = 0.1. It takes more than a day and is not part of this study.
+
+## Change of the program during run W, 26 December 2026
+
+Run W would have taken about 42 hours more. At t = 27, before its window, it goes on from its restart file with revision 78d5769c, in which the
+processes [divide the disc](../node-scaling/README.md). It changes the order of the sums and nothing in the method. The first part of W used 91b1f896, as the
+other runs do. No limit changes.
