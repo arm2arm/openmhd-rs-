@@ -1,0 +1,22 @@
+D time 100, side 20.0 cover bound 0.8528223889947012 sites 152130
+midplane segments 57966 max distance mismatch 4.710398737728383e-13
+D relative mass error from pixel sampling -1.2318036656133735e-05
+W time 100, side 40.0 cover bound 0.8841375729330477 sites 567354
+midplane segments 194910 max distance mismatch 2.9594902917207122e-12
+W relative mass error from pixel sampling -1.0557017154355641e-05
+D all cells 130346 near midplane 36409
+offset/radius median, p95, p99, max [0.17577186 0.23317712 0.24497707 0.40763384]
+fractions above 0.225 R, 0.275 R 0.20317462752980528 0.0012044865204916147
+rank correlations of width with gas, dust and dust column [-0.89557, -0.642378, -0.712874]
+gas quartile cuts 0.7725703120231628 1.402927041053772 median width of lowest and highest quartiles 0.2015924213752575 0.142099296701996
+49-ray relative L1 difference 0.0004939819609257779
+axis 0 cell transitions 28611 missing edges 0
+axis 1 cell transitions 28796 missing edges 0
+W all cells 518424 near midplane 119533
+offset/radius median, p95, p99, max [0.17220981 0.23203647 0.24307279 0.44978388]
+fractions above 0.225 R, 0.275 R 0.18434910420813852 0.0010416184435905744
+rank correlations of width with gas, dust and dust column [-0.874757, -0.548009, -0.629643]
+gas quartile cuts 0.5166065692901611 1.1153303384780884 median width of lowest and highest quartiles 0.219282148319986 0.14485647231148185
+49-ray relative L1 difference 0.0005477175664991789
+axis 0 cell transitions 28315 missing edges 0
+axis 1 cell transitions 28743 missing edges 0

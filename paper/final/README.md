@@ -1,11 +1,11 @@
-# OpenMHD-RS manuscript (v19, 26 December 2026)
+# OpenMHD-RS manuscript (v20, 26 December 2026)
 
 [Read the paper](main.pdf) · [Changes](CHANGES.md) · [Open editorial items](REVIEW.md)
 
-This 71-page methods and verification draft uses the plain LaTeX article class
+This 74-page methods and verification draft uses the plain LaTeX article class
 (11pt, A4). The [3D wave matrix](../../benchmarks/m2/deforming-ladder/c4/README.md)
 is in §3, the [magnetic timings](../../benchmarks/m2/shared-solve/README.md) in §4.1
-and the [dust profiles](../../benchmarks/discs/dust-layers/README.md) in §8.4.
+and the [dust profiles and Voronoi sections](../../benchmarks/discs/dust-layers/README.md) in §8.4.
 The cosmological boxes in §5 have no star formation. The star-forming
 galaxies in §7 and the discs in §8 have no magnetic field.
 
@@ -17,8 +17,12 @@ latexmk -pdf -interaction=nonstopmode main.tex
 ```
 
 Sources: `main.tex` + `sections/*.tex`; figures in `figures/`; bibliography in
-`references.bib` and `references_kg.bib` (111 entries); `kg_keys.json` maps knowledge-graph keys
-to bibliography keys. `main.pdf` is the v19 build (71 pages) and `main.bbl` its bibliography.
+`references.bib` and `references_kg.bib`. The build cites 110 keys. `kg_keys.json` maps knowledge-graph keys
+to bibliography keys. `main.pdf` is the v20 build (74 pages) and `main.bbl` its bibliography.
+
+Figure 34 is a schematic drawn by `figures/make_domain.py`. Figures 38 and 39 use
+the original D and W generators and cell data at Ωt = 100. See the [rendering
+instructions and checks](../../benchmarks/discs/dust-layers/README.md#midplane-cells-and-the-dust-column).
 
 ## Checks
 

@@ -42,6 +42,56 @@ The script checks the input hashes and conserves projected dust mass before
 logarithmic display. Colour gives column density relative to the mean of each view.
 The vertical profiles used below are measured separately.
 
+## Midplane cells and the dust column
+
+The [blog figures](https://arm2arm.github.io/blog/openmhd-rs-gas-and-dust-disc-2026-12-25.html#voronoi)
+and [paper, §8.4](../../../paper/final/main.pdf#page=48) use the actual generators
+from the matching restart files. The viewer above uses the centroids in the pictures.
+
+![Gas and dust slices beside the projected dust in the same patch of D](../../../paper/final/figures/v20_section_D.png)
+
+The cells follow gas, with a correction towards their centroids. Dust drifts through them.
+In [the motion law](../../../crates/galaxy-sim/src/gas.rs), the correction ramps up
+between offsets 0.225 R and 0.275 R. Here R is the radius of a sphere with the cell volume.
+The speed scale is the adiabatic sound speed plus R times the norm of the velocity
+gradient. Close pairs also have a separate relative-motion limit.
+
+| At Ωt = 100 | D | W |
+| --- | ---: | ---: |
+| Cells with centroid within 0.25 H₀ of the midplane | 36,409 | 119,533 |
+| Median width in lowest gas-density quartile, H₀ | 0.202 | 0.219 |
+| Median width in highest gas-density quartile, H₀ | 0.142 | 0.145 |
+| Spearman correlation of width with gas density | −0.896 | −0.875 |
+| Spearman correlation of width with local dust density | −0.642 | −0.548 |
+| All cells, median generator offset / R | 0.176 | 0.172 |
+| All cells, 95th percentile of offset / R | 0.233 | 0.232 |
+
+Width is the cube root of the 3D volume. The quartiles and correlations use one
+entry for each of the selected cells, without mass weighting. The offset uses the
+saved generator and the single-precision centroid. A narrow polygon can come
+from a slice grazing the edge of a cell. It does not measure the 3D cell shape.
+
+The [rendering log](section-log.txt) records both views. The slice uses squared
+distance to each site in three dimensions. At z = 0 this gives a power diagram
+with an added squared vertical distance. At each edge midpoint the two closest
+3D sites agree in distance to within 3 × 10⁻¹² H₀. All 114,465 nearest-site
+changes across adjacent pixels of both 840² close-ups have corresponding edges.
+The dust column uses exact line lengths through piecewise-constant cells.
+The pixel sums recover total dust mass within 0.002%. Independent midpoint
+quadrature along 49 rays per box gives relative L1 differences below 0.055%.
+
+To reproduce these plots in a scratch directory, name the two original pictures
+`D.bin` and `W.bin`, and the corresponding restart files at Ωt = 100
+`D.restart` and `W.restart`. They are not in Git. The script checks the four
+file hashes, checkpoint seals, cell order by gas mass, and dust masses. Use
+Rust 2024, Python, NumPy, SciPy and Matplotlib. The renderer uses up to eight workers.
+
+```sh
+python3 "$REPO/paper/final/figures/make_domain.py"
+python3 "$REPO/paper/final/figures/make_voronoi.py" --prepare
+python3 "$REPO/paper/final/figures/make_sections.py"
+```
+
 ## What the fit tells us
 
 We used [Rendon Restrepo et al. (2025), Eq. 12](https://arxiv.org/pdf/2503.13136#page=4) with one
