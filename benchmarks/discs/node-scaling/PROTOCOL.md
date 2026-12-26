@@ -59,3 +59,9 @@ does neither. It repeats the layouts above and adds, before any of its runs:
 
 The limits stay. The sum of the heat lost is now rounded in another way, so the last file has
 another digest than in the first part.
+
+## Third part, 26 December 2026
+
+Written after the second part and before these runs. To follow the time from a single process, the version
+of the second part also runs with 1 and 4 processes of one thread on one node. The limits stay, and the digest
+must be that of the second part.
