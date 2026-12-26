@@ -126,3 +126,42 @@ errors below 1e−6. Repeat all prerequisite tests, then the five pilots,
 then the five extensions only if the pilots pass. Preserve the same
 inputs, step rule, four blocks and original reducer including both seed
 and resolution comparisons. No limit changes.
+
+## Fit the electromotive term to the induction flux
+
+Registered before version 7. The sixth version (be1451ec) produces a
+second burst for N = 12, seed 29. At Ωt = 55 the accumulated energy in
+the first 60 samples of the second half already exceeds twice that of
+all 80 samples of the first half. Even a vanishing field over the last
+five time units could no longer meet the upper limit. Retain the full
+histories. Changing magnetic dissipation alone has not established
+stationary transport.
+
+Return to the fourth version's periodic bilaplacian and retain the
+corrected heat sum. Change how the vector potential uses the induction
+flux. The one-dimensional Riemann problem gives only the two tangential
+components of u × B at a face. Its normal component was completed using
+an intermediate state and entered the cell average alongside measured
+components. Instead, in the regularised periodic disc fit one vector to
+all the tangential measurements by area-distance weighted least squares.
+This tests a change in induction independently of the filter trials.
+
+With outward unit normal n and induction flux F in the peculiar frame,
+the datum is n × F. The normal equations have matrix Σ w(I − nnᵀ)
+with w = area × distance / (2dV). In three dimensions Σ w nnᵀ = I/3
+on this lattice, by the divergence theorem and face symmetry. Multiply
+the weighted sum of the tangential data by 3/2. For the sheet multiply
+by diag(2,2,1). Apply the same rule to the two fluxes in the existing
+shock blend. Keep the fluid flux, wall treatment, unregularised solver,
+gravity, cooling and step rule unchanged.
+
+Test the uniform peculiar electromotive term including the gauge term
+at nine shear offsets in both dimensions, and the upwind reconstruction
+of a vertically advected transverse field for both velocity signs.
+Require absolute derivative errors below 1e−8. For the same seven
+periodic modes as above use a discrete gradient potential, so there is
+no induction, and require the filter factor (sₓ + sᵧ + s_z)² to the
+same rate tolerance of 1e−6. Repeat the wall test and all prerequisites.
+Use the same pilots, extensions and reducer without changing parameters,
+limits or the definition of the averaging window. Do not select or drop
+a seed, run or interval in response to its measured stress.

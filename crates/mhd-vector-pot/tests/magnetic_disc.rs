@@ -319,10 +319,9 @@ fn pressure_jump_exchanges_energy_without_creating_heat() {
 }
 
 #[test]
-fn filter_periodic_modes_keep_axial_rates_and_separate_mixed_modes() {
-    // An initially stationary fluid has zero ideal EMF at the first
-    // derivative. Subtract the unfiltered evolution and extrapolate to
-    // zero step to isolate the filter, including for a nonzero curl.
+fn filter_periodic_modes_match_the_graph_bilaplacian() {
+    // A pure discrete gradient has no magnetic field. The different
+    // face completions on the two paths therefore give zero induction.
     let mut c = config(16);
     c.mean = [0.; 3];
     c.orbit.shear = 0.;
@@ -338,31 +337,32 @@ fn filter_periodic_modes_keep_axial_rates_and_separate_mixed_modes() {
         [4., 0., 4.],
     ] {
         let symbol = |m: f64| 4. * (PI * m * h).sin().powi(2);
+        let wave = [mx, my, mz].map(|m| (TAU * m * h).sin());
+        let axis = if mx != 0. { 0 } else { 2 };
+        let direction = if mx == 0. {
+            [0., 0., 1.]
+        } else {
+            wave.map(|v| v / wave[axis])
+        };
         let amplitude = |regularize, dt| {
             let disc = Disc {
                 regularize,
                 ..Disc::default()
             };
-            let mut s = ShearingBox::new_disc(c, disc, |[x, y, z]| Initial {
-                potential: [
-                    0.,
-                    0.,
-                    1e-4 * (TAU
-                        * (mx * (x + 0.5 - h / 2.) + my * (y - h / 2.) + mz * (z - h / 2.)))
-                        .cos(),
-                ],
-                ..rest()
+            let mut s = ShearingBox::new_disc(c, disc, |[x, y, z]| {
+                let angle = TAU * (mx * (x + 0.5 - h / 2.) + my * (y - h / 2.) + mz * (z - h / 2.));
+                Initial {
+                    potential: direction.map(|v| v * angle.cos()),
+                    ..rest()
+                }
             })
             .unwrap();
             s.step(dt).unwrap();
-            s.snapshot().state[0].potential[2] / 1e-4
+            s.snapshot().state[0].potential[axis]
         };
         let rate = |dt| (amplitude(false, dt) - amplitude(true, dt)) / dt;
         let measured = 2. * rate(1e-6) - rate(2e-6);
-        let speed = (1.
-            + 1e-8 * ((TAU * mx * h).sin().powi(2) + (TAU * my * h).sin().powi(2)) / h.powi(2))
-        .sqrt();
-        let expected = 0.01 * speed / h * ((symbol(mx) + symbol(my)).powi(2) + symbol(mz).powi(2));
+        let expected = 0.01 / h * (symbol(mx) + symbol(my) + symbol(mz)).powi(2);
         println!("FILTER {mx} {my} {mz} {measured:.12e} {expected:.12e}");
         small(measured - expected, 1e-6);
     }
@@ -398,4 +398,109 @@ fn wall_filter_retains_the_residual_stencil_with_reflected_neighbours() {
         println!("WALL {mode} {measured:.12e} {expected:.12e}");
         small(measured - expected, 1e-6);
     }
+}
+
+#[test]
+fn tangential_uniform_emf_on_sliding_rows_in_two_and_three_dimensions() {
+    // At every offset a uniform flow has one peculiar-frame EMF.
+    // Check the instantaneous derivative against the exact mean winding
+    // and the affine gauge, independently of the face orientations.
+    for nz in [1, 4] {
+        let c = config(nz);
+        let mut s = ShearingBox::new_disc(c, physics(nz), |_| Initial {
+            peculiar: [0.11, -0.07, 0.19],
+            ..rest()
+        })
+        .unwrap();
+        let mut maximum = 0_f64;
+        for tick in 0..=96 {
+            if tick % 12 == 0 {
+                let velocity = s.primitives().unwrap()[0].velocity;
+                let flow = s.mesh().auxiliary(s.mesh().position(0)[0]);
+                let u = std::array::from_fn(|k| velocity[k] - flow[k]);
+                let mut exact = mhd_core::cross(u, c.mean_at(s.snapshot().time));
+                exact[0] += c.orbit.rate * c.orbit.shear * s.snapshot().state[0].potential[1];
+                let derivative = |dt: f64| {
+                    let mut clone = ShearingBox::restart(&s.checkpoint().unwrap()).unwrap();
+                    clone.step(dt).unwrap();
+                    clone
+                        .snapshot()
+                        .state
+                        .iter()
+                        .zip(&s.snapshot().state)
+                        .map(|(r, l)| {
+                            std::array::from_fn::<_, 3, _>(|k| {
+                                (r.potential[k] - l.potential[k]) / dt
+                            })
+                        })
+                        .collect::<Vec<_>>()
+                };
+                for (a, b) in derivative(1e-5).iter().zip(derivative(2e-5)) {
+                    for k in 0..3 {
+                        maximum = maximum.max((2. * a[k] - b[k] - exact[k]).abs());
+                    }
+                }
+            }
+            if tick < 96 {
+                s.step(1. / 128.).unwrap();
+            }
+        }
+        println!("TANGENTIAL {nz} {maximum:.12e}");
+        small(maximum, 1e-8);
+    }
+}
+
+#[test]
+fn upwind_induction_uses_the_two_tangential_directions() {
+    // Advect Bx(z) supersonically along z. Only x and z faces measure
+    // the y EMF. The x faces give the local value and the z faces the
+    // upwind traces. Subtract opposite velocities to remove the filter.
+    let mut c = config(16);
+    c.orbit.shear = 0.;
+    c.mean = [0.; 3];
+    let velocity = 3.;
+    let start = |speed| {
+        ShearingBox::new_disc(
+            c,
+            Disc {
+                regularize: true,
+                ..Disc::default()
+            },
+            |[_, _, z]| Initial {
+                peculiar: [0., 0., speed],
+                potential: [0., 0.01 * (TAU * z).cos(), 0.],
+                ..rest()
+            },
+        )
+        .unwrap()
+    };
+    let gas = start(velocity).primitives().unwrap();
+    let b = |j: i32| gas[j.rem_euclid(16) as usize * 64].magnetic[0];
+    let face = |j: i32, side: i32| {
+        let base = b(j);
+        let other = b(j + side);
+        (base + f64::from(side) * 0.25 * (b(j + 1) - b(j - 1)))
+            .clamp(base.min(other), base.max(other))
+    };
+    let rate = |dt: f64| {
+        let mut a = start(velocity);
+        let mut d = start(-velocity);
+        a.step(dt).unwrap();
+        d.step(dt).unwrap();
+        (0..16)
+            .map(|j| {
+                (a.snapshot().state[j * 64].potential[1] - d.snapshot().state[j * 64].potential[1])
+                    / (2. * dt * velocity)
+            })
+            .collect::<Vec<_>>()
+    };
+    let mut maximum = 0_f64;
+    for (j, (x, y)) in rate(1e-6).iter().zip(rate(2e-6)).enumerate() {
+        let j = j as i32;
+        let exact =
+            0.5 * b(j) + 0.125 * (face(j - 1, 1) + face(j, 1) + face(j, -1) + face(j + 1, -1));
+        maximum = maximum.max((2. * x - y - exact).abs());
+    }
+    println!("UPWIND {maximum:.12e}");
+    small(maximum, 1e-8);
 }
