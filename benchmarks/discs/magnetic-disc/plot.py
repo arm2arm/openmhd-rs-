@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Plot the complete magnetic and nonmagnetic histories from the registered window."""
 from pathlib import Path
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -82,4 +83,8 @@ def draw(data, path):
 
 
 if __name__ == "__main__":
-    draw(dict(histories(HERE / "rows/v4", True)), HERE / "transport.png")
+    version = sys.argv[1] if len(sys.argv) > 1 else "v4"
+    if version not in ("v4", "v5", "v6", "v7") or len(sys.argv) > 2:
+        sys.exit("use plot.py [v4|v5|v6|v7]")
+    name = "transport.png" if version == "v4" else f"transport-{version}.png"
+    draw(dict(histories(HERE / "rows" / version, True)), HERE / name)
