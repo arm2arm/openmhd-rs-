@@ -299,6 +299,7 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
         while disc.time < goal {
             disc.step(goal)?;
         }
+        disc.unite()?;
         if row > first || !resumed {
             let m = means(&disc);
             writeln!(

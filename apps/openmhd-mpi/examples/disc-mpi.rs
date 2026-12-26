@@ -1,7 +1,7 @@
 //! The disc of `disc` with the work shared by all ranks.
 //!
-//! Arguments and results are those of `disc`. Every rank holds the whole
-//! state, and rank 0 writes the files.
+//! Arguments and results are those of `disc`. The ranks divide the gas and the dust, and
+//! rank 0 writes the files. See benchmarks/discs/node-scaling.
 #[path = "../../../crates/galaxy-sim/examples/disc.rs"]
 #[allow(dead_code)]
 mod disc;
@@ -15,7 +15,7 @@ fn main() {
         world.abort(2);
     }
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let result = openmhd_mpi::peers::run(&world, || {
+    let result = openmhd_mpi::peers::run_here(&world, || {
         std::panic::catch_unwind(|| disc::run(&args).map_err(|e| e.to_string()))
     });
     // One rank alone cannot continue, so stop all of them.

@@ -49,7 +49,8 @@ impl Part {
         let take: Vec<_> = ranges.filter(|(_, range)| !range.is_empty()).collect();
         let mut wanted = vec![Vec::new(); size];
         for (r, range) in &take {
-            wanted[*r] = names[range.clone()].iter().map(|&n| f64::from(n)).collect();
+            let names = names[range.clone()].par_iter();
+            wanted[*r] = names.map(|&n| f64::from(n)).collect();
         }
         let wanted = exchange_sized(peers, wanted)?;
         let mut give = Vec::new();
@@ -59,7 +60,7 @@ impl Part {
                 mine.contains(&name)
                     .then(|| (own.start + name - mine.start) as u32)
             };
-            let places: Option<Vec<_>> = wanted.iter().map(place).collect();
+            let places: Option<Vec<_>> = wanted.par_iter().map(place).collect();
             give.push((r, places.ok_or("wanted entry of another process")?));
         }
         Ok(Self {

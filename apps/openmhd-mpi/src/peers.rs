@@ -26,6 +26,8 @@ enum Request {
     Each(Table, Vec<usize>),
     /// The same message for all peers.
     Same(Vec<f64>, Vec<usize>),
+    /// As `Same`, with one answer for all.
+    Joined(Vec<f64>, Vec<usize>),
     /// One number for each peer.
     Lengths(Vec<u64>),
     Sum(Vec<i64>),
@@ -133,6 +135,15 @@ impl Peers for Link {
         }
         self.table(Request::Same(message, counts.to_vec()))
     }
+    fn gather(&self, message: Vec<f64>, counts: &[usize]) -> Result<Vec<f64>, String> {
+        if counts.len() != self.size || counts[self.rank] != 0 {
+            return Err("invalid peer message table".into());
+        }
+        match self.ask(Request::Joined(message, counts.to_vec()))? {
+            Answer::Floats(all) => Ok(all),
+            _ => Err("wrong answer of the MPI thread".into()),
+        }
+    }
     fn lengths(&self, own: &[usize]) -> Result<Vec<usize>, String> {
         if own.len() != self.size {
             return Err("invalid peer message table".into());
@@ -176,6 +187,10 @@ fn serve(world: &SimpleCommunicator, request: Request) -> Reply {
     match request {
         Request::Each(out, counts) => exchange(world, &out, &counts).map(Answer::Table),
         Request::Same(message, counts) => broadcast(world, message, &counts).map(Answer::Table),
+        Request::Joined(message, counts) => {
+            let (all, _) = gathered(world, &message, &counts)?;
+            Ok(Answer::Floats(all))
+        }
         Request::Lengths(own) => {
             let mut found = vec![0_u64; own.len()];
             world.all_to_all_into(&own[..], &mut found[..]);
@@ -233,11 +248,12 @@ fn exchange(
     Ok(found)
 }
 
-fn broadcast(
+/// The messages of all ranks one after another, and their lengths.
+fn gathered(
     world: &SimpleCommunicator,
-    message: Vec<f64>,
+    message: &[f64],
     counts: &[usize],
-) -> Result<Table, String> {
+) -> Result<(Vec<f64>, Vec<Count>), String> {
     let rank = world.rank() as usize;
     let mut sizes = Vec::with_capacity(counts.len());
     let mut offsets = Vec::with_capacity(counts.len());
@@ -254,8 +270,18 @@ fn broadcast(
     let mut all = vec![0.; end as usize];
     {
         let mut target = PartitionMut::new(&mut all[..], &sizes[..], &offsets[..]);
-        world.all_gather_varcount_into(&message[..], &mut target);
+        world.all_gather_varcount_into(message, &mut target);
     }
+    Ok((all, sizes))
+}
+
+fn broadcast(
+    world: &SimpleCommunicator,
+    message: Vec<f64>,
+    counts: &[usize],
+) -> Result<Table, String> {
+    let rank = world.rank() as usize;
+    let (all, sizes) = gathered(world, &message, counts)?;
     let mut rest = &all[..];
     let mut found = Vec::with_capacity(sizes.len());
     for (r, &n) in sizes.iter().enumerate() {

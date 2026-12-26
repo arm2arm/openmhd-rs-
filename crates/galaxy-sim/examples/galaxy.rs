@@ -97,7 +97,7 @@ fn start(
 /// Number and mass of the black holes, and the distance of the heaviest one from
 /// the centre of the bulge stars.
 fn holes(system: &System) -> (usize, f64, f64) {
-    let holes = system.bodies.iter().filter(|b| b.kind == Kind::Hole);
+    let holes = system.bodies().iter().filter(|b| b.kind == Kind::Hole);
     let (mut count, mut mass, mut heaviest) = (0, 0.0, (0.0, [0.0; 3]));
     for hole in holes {
         count += 1;
@@ -106,7 +106,7 @@ fn holes(system: &System) -> (usize, f64, f64) {
             heaviest = (hole.mass, hole.position);
         }
     }
-    let stars = system.bodies.iter().filter(|b| b.kind == Kind::Bulge);
+    let stars = system.bodies().iter().filter(|b| b.kind == Kind::Bulge);
     let (sum, center) = stars.fold((0.0, [0.0; 3]), |(m, x), b| {
         (m + b.mass, shift(x, b.mass, b.position))
     });
@@ -118,12 +118,12 @@ fn holes(system: &System) -> (usize, f64, f64) {
 /// around the centre of the bulge.
 fn sizes(system: &System) -> (f64, f64) {
     let (mut center, mut count) = ([0.0; 3], 0.0);
-    for body in system.bodies.iter().filter(|b| b.kind == Kind::Bulge) {
+    for body in system.bodies().iter().filter(|b| b.kind == Kind::Bulge) {
         (0..3).for_each(|k| center[k] += body.position[k]);
         count += 1.0;
     }
     let (mut flat, mut high): (Vec<f64>, Vec<f64>) = system
-        .bodies
+        .bodies()
         .iter()
         .filter(|b| b.kind == Kind::Disk)
         .map(|body| {
@@ -141,7 +141,7 @@ fn sizes(system: &System) -> (f64, f64) {
 fn picture(system: &System, path: &Path) -> std::io::Result<()> {
     let mut out = BufWriter::new(File::create(path)?);
     let gas = &system.gas;
-    for count in [gas.len(), system.bodies.len()] {
+    for count in [gas.len(), system.bodies().len()] {
         out.write_all(&(count as u64).to_le_bytes())?;
     }
     out.write_all(&(system.time * GIGAYEARS).to_le_bytes())?;
@@ -163,7 +163,7 @@ fn picture(system: &System, path: &Path) -> std::io::Result<()> {
             q.tracers[0],
         ])?;
     }
-    for body in &system.bodies {
+    for body in system.bodies() {
         let x = body.position;
         let born = body.born * GIGAYEARS;
         put(&[x[0], x[1], x[2], body.mass, body.kind as u8 as f64, born])?;
@@ -174,8 +174,8 @@ fn picture(system: &System, path: &Path) -> std::io::Result<()> {
 /// Velocities of all bodies in km/s, after their number.
 fn speeds(system: &System, path: &Path) -> std::io::Result<()> {
     let mut out = BufWriter::new(File::create(path)?);
-    out.write_all(&(system.bodies.len() as u64).to_le_bytes())?;
-    for value in system.bodies.iter().flat_map(|body| body.velocity) {
+    out.write_all(&(system.bodies().len() as u64).to_le_bytes())?;
+    for value in system.bodies().iter().flat_map(|body| body.velocity) {
         out.write_all(&(value as f32).to_le_bytes())?;
     }
     out.flush()
@@ -285,6 +285,7 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
                 }
             }
         }
+        system.unite()?;
         if row > resumed || fresh {
             let (t, l) = (system.totals(), system.ledger);
             // Solar masses per year.
@@ -294,7 +295,7 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
             let densest = (0..system.gas.len())
                 .map(|i| system.gas.cells[i].mass / system.gas.mesh.shapes[i].volume)
                 .fold(0.0, f64::max);
-            let young = system.bodies.iter().filter(|b| b.kind == Kind::Young);
+            let young = system.bodies().iter().filter(|b| b.kind == Kind::Young);
             let (count, mass) = young.fold((0, 0.0), |(n, m), b| (n + 1, m + b.mass));
             writeln!(
                 rows,

@@ -3,6 +3,7 @@
 //! Every process runs the same program on the same data. Inside a scope a
 //! kernel may split its work, exchange values and return the same result on
 //! every process. A kernel that finds no scope does all the work itself.
+use rayon::prelude::*;
 use std::{cell::RefCell, sync::Arc};
 
 /// Point-to-point exchange among processes numbered from zero.
@@ -29,6 +30,10 @@ pub trait Peers: Send + Sync {
         let mut found = self.exchange((0..self.size()).map(copy).collect(), counts)?;
         found[rank] = message;
         Ok(found)
+    }
+    /// As [`Peers::broadcast`], with the messages of all processes one after another.
+    fn gather(&self, message: Vec<f64>, counts: &[usize]) -> Result<Vec<f64>, String> {
+        Ok(self.broadcast(message, counts)?.concat())
     }
     /// The length of the message that each process will send here, from the
     /// lengths of the own messages to each of them. Both are zero for this one.
@@ -103,12 +108,40 @@ pub fn exchange_sized(peers: &dyn Peers, out: Vec<Vec<f64>>) -> Result<Vec<Vec<f
 /// Send one message to all others and return the message of each process,
 /// including the own one.
 pub fn share(peers: &dyn Peers, message: Vec<f64>) -> Result<Vec<Vec<f64>>, String> {
+    let counts = known(peers, message.len())?;
+    peers.broadcast(message, &counts)
+}
+
+/// As [`share`], with the messages of all processes one after another.
+pub fn share_joined(peers: &dyn Peers, message: Vec<f64>) -> Result<Vec<f64>, String> {
+    let counts = known(peers, message.len())?;
+    peers.gather(message, &counts)
+}
+
+/// Whether all processes of the calling thread hold the same numbers, bit for bit.
+/// Without other processes this is true.
+pub fn alike(numbers: &[f64]) -> bool {
+    let Some(peers) = current().filter(|peers| peers.size() > 1) else {
+        return true;
+    };
+    let mix = |sum: u64, x: u64| (sum.rotate_left(5) ^ x).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+    let pieces: Vec<u64> = (numbers.par_chunks(4096))
+        .map(|piece| piece.iter().fold(0, |sum, x| mix(sum, x.to_bits())))
+        .collect();
+    let sum = pieces.into_iter().fold(numbers.len() as u64, mix);
+    // Two halves, since a message holds numbers and not bits.
+    let halves = [(sum >> 32) as f64, (sum & 0xFFFF_FFFF) as f64];
+    let mut ends = [halves[0], halves[1], -halves[0], -halves[1]];
+    peers.most(&mut ends).is_ok() && ends[0] == -ends[2] && ends[1] == -ends[3]
+}
+
+/// The lengths of the messages of all others, and zero for this process.
+fn known(peers: &dyn Peers, own: usize) -> Result<Vec<usize>, String> {
     let mut counts = vec![0; peers.size()];
-    counts[peers.rank()] = message.len() as i64;
+    counts[peers.rank()] = own as i64;
     peers.sum(&mut counts)?;
     counts[peers.rank()] = 0;
-    let counts: Vec<_> = counts.into_iter().map(|n| n as usize).collect();
-    peers.broadcast(message, &counts)
+    Ok(counts.into_iter().map(|n| n as usize).collect())
 }
 
 thread_local! {
@@ -140,8 +173,8 @@ mod part;
 pub use part::{Part, ordered};
 mod rows;
 pub use rows::{
-    Words, agree, map_rows, own_range, range, share_rows, try_map_shared, try_own_shared,
-    try_ranges_shared,
+    Words, agree, map_dealt_rows, map_rows, own_range, range, share_rows, try_map_shared,
+    try_own_shared, try_ranges_shared,
 };
 
 /// Peers inside one process, one thread each, for tests.
@@ -234,6 +267,11 @@ mod tests {
         });
         for messages in found {
             assert_eq!(messages, [vec![], vec![1.; 2], vec![2.; 4]]);
+        }
+        for joined in local::run(3, |rank| {
+            share_joined(&*current().unwrap(), vec![rank as f64; 2 * rank]).unwrap()
+        }) {
+            assert_eq!(joined, [1., 1., 2., 2., 2., 2.]);
         }
     }
 

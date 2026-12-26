@@ -15,12 +15,12 @@ use crate::{
     vector::{Vec3, dot, shift, sub},
     voronoi::Domain,
 };
-use mhd_parallel::peers::map_rows;
+use mhd_parallel::peers::{Peers, current, exchange_sized, noted, range, share_joined};
 use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex};
 use std::{
     f64::consts::{PI, TAU},
-    num::NonZeroUsize,
+    ops::Range,
     sync::Arc,
 };
 
@@ -50,7 +50,6 @@ pub struct Pull {
 
 /// Nodes below and above the box, for the clouds of particles near its walls.
 const GHOST: usize = 1;
-const GRAIN: NonZeroUsize = NonZeroUsize::new(16).unwrap();
 /// Acceleration and potential.
 const PARTS: usize = 4;
 
@@ -131,6 +130,8 @@ impl Plans {
 impl Layer {
     /// Gravity of `matter`, rows of a place and a mass, at the places themselves.
     /// The box must repeat in x and y and be closed in z.
+    ///
+    /// Processes in a scope of [`mhd_parallel::peers`] pass the same matter and share the work.
     pub fn pull(&self, domain: &Domain, matter: &[[f64; 4]], gravity: f64) -> Result<Pull, String> {
         let reach = self.reach(domain);
         if domain.periodic != [true, true, false] {
@@ -143,17 +144,28 @@ impl Layer {
             return Err("the grid is too coarse for the box".into());
         }
         let inside = |row: &[f64; 4]| domain.contains([row[0], row[1], row[2]]) && row[3] >= 0.0;
-        if let Some(i) = matter.iter().position(|row| !inside(row)) {
+        if let Some(i) = matter.par_iter().position_first(|row| !inside(row)) {
             return Err(format!("particle {i} is outside the box"));
         }
-        let smooth = self.smooth(domain, matter);
-        let near = self.near(domain, matter);
+        let peers = current().filter(|peers| peers.size() > 1);
+        let peers = peers.as_deref();
+        let bins = noted("layer bins", || Bins::new(domain, matter, reach));
+        let own = bins.share(peers);
+        let smooth = noted("layer grid", || self.smooth(domain, matter, &own, peers))?;
+        let near = noted("layer pairs", || self.near(domain, matter, &bins, &own));
         let rows = smooth.into_par_iter().zip(near);
-        let (acceleration, potential) = rows
-            .map(|(a, b)| {
-                let sum: [f64; PARTS] = std::array::from_fn(|k| gravity * (a[k] + b[k]));
-                ([sum[0], sum[1], sum[2]], sum[3])
-            })
+        let rows =
+            rows.map(|(a, b)| -> [f64; PARTS] { std::array::from_fn(|k| gravity * (a[k] + b[k])) });
+        let mut rows: Vec<[f64; PARTS]> = rows.collect();
+        if let Some(peers) = peers {
+            let all = noted("layer rows", || share_joined(peers, rows.into_flattened()))?;
+            rows = all.as_chunks().0.to_vec();
+        }
+        if rows.len() != matter.len() {
+            return Err("lost contact to a process".into());
+        }
+        let (acceleration, potential) = (rows.into_par_iter())
+            .map(|[x, y, z, potential]| ([x, y, z], potential))
             .unzip();
         Ok(Pull {
             acceleration,
@@ -184,12 +196,28 @@ impl Layer {
         (node.rem_euclid(count) as usize, y)
     }
 
-    /// The part of the grid, for G = 1.
-    fn smooth(&self, domain: &Domain, matter: &[[f64; 4]]) -> Vec<[f64; PARTS]> {
+    /// The part of the grid for the particles of a range, for G = 1. The processes
+    /// divide the planes of the grid, and the waves along y.
+    fn smooth(
+        &self,
+        domain: &Domain,
+        matter: &[[f64; 4]],
+        own: &Range<usize>,
+        peers: Option<&dyn Peers>,
+    ) -> Result<Vec<[f64; PARTS]>, String> {
         let [nx, ny, _] = self.grid;
         let nz = self.grid[2] + 2 * GHOST;
         let h = self.spacing(domain);
         let half = ny / 2 + 1;
+        let (rank, size) = peers.map_or((0, 1), |peers| (peers.rank(), peers.size()));
+        let planes_of = |r: usize| range(r, size, nx);
+        let waves_of = |r: usize| range(r, size, half);
+        let (my_planes, my_waves) = (planes_of(rank), waves_of(rank));
+        // The process with a plane or a wave.
+        let owners = |of: &dyn Fn(usize) -> Range<usize>| -> Vec<usize> {
+            (0..size).flat_map(|r| of(r).map(move |_| r)).collect()
+        };
+        let (plane_owner, wave_owner) = (owners(&planes_of), owners(&waves_of));
         // Particles by the plane of nodes next to them, each in the order of `matter`.
         let mut planes = vec![Vec::new(); nx];
         for (i, row) in matter.iter().enumerate() {
@@ -211,7 +239,8 @@ impl Layer {
         let volume = h[0] * h[1] * h[2];
 
         // Density in each plane, transformed along y: rows of z for each wave.
-        let spectra: Vec<Vec<C>> = (0..nx)
+        let spectra: Vec<Vec<C>> = my_planes
+            .clone()
             .into_par_iter()
             .map(|plane| {
                 let mut density = vec![0.0; ny * nz];
@@ -258,16 +287,32 @@ impl Layer {
             })
             .collect();
 
+        // To each process its waves, plane after plane.
+        let out = (0..size).into_par_iter().map(|r| {
+            let waves = waves_of(r);
+            let rows = spectra
+                .iter()
+                .map(|plane| &plane[waves.start * nz..waves.end * nz]);
+            rows.flatten().flat_map(|c| [c.re, c.im]).collect()
+        });
+        let spectra = traded(peers, out.collect())?;
+        let spectrum = |plane: usize, n: usize| {
+            let r = plane_owner[plane];
+            let row = (plane - planes_of(r).start) * my_waves.len() + n - my_waves.start;
+            &spectra[r].as_chunks::<2>().0[row * nz..(row + 1) * nz]
+        };
+
         // For each wave along y: x-transform, fold in z, and back in x. The fields
         // are in rows of z for each x.
-        let blocks: Vec<Vec<C>> = (0..half)
+        let blocks: Vec<Vec<C>> = my_waves
+            .clone()
             .into_par_iter()
             .map(|n| {
                 let ky = wave(n, ny, domain.width[1]);
                 let mut lines = vec![C::default(); nz * nx];
-                for (i, plane) in spectra.iter().enumerate() {
-                    for k in 0..nz {
-                        lines[k * nx + i] = plane[n * nz + k];
+                for i in 0..nx {
+                    for (k, &[re, im]) in spectrum(i, n).iter().enumerate() {
+                        lines[k * nx + i] = C::new(re, im);
                     }
                 }
                 along_x.forward.process(&mut lines);
@@ -308,17 +353,40 @@ impl Layer {
             })
             .collect();
 
+        // To each process its planes, wave after wave.
+        let out = (0..size).into_par_iter().map(|r| {
+            let mut out = Vec::with_capacity(2 * PARTS * nz * planes_of(r).len() * blocks.len());
+            for block in &blocks {
+                for plane in planes_of(r) {
+                    let row = block[plane..].iter().step_by(nx);
+                    out.extend(row.flat_map(|c| [c.re, c.im]));
+                }
+            }
+            out
+        });
+        let blocks = traded(peers, out.collect())?;
+        let field = |plane: usize, n: usize| {
+            let r = wave_owner[n];
+            let row = (n - waves_of(r).start) * my_planes.len() + plane - my_planes.start;
+            &blocks[r].as_chunks::<2>().0[row * PARTS * nz..(row + 1) * PARTS * nz]
+        };
+
         // The fields at the nodes of each plane, and from them at its particles.
-        let grids: Vec<Vec<[f64; PARTS]>> = (0..nx)
+        let grids: Vec<Vec<[f64; PARTS]>> = my_planes
+            .clone()
             .into_par_iter()
             .map(|plane| {
                 let mut out = vec![[0.0; PARTS]; ny * nz];
                 let mut line = vec![C::default(); ny];
                 let turns: Vec<C> = (0..half).map(|n| phase(plane, n).conj()).collect();
+                let rows: Vec<&[[f64; 2]]> = (0..half).map(|n| field(plane, n)).collect();
                 for k in 0..nz {
                     for pair in 0..2 {
-                        for (n, block) in blocks.iter().enumerate() {
-                            let part = |c: usize| block[(c * nz + k) * nx + plane] * turns[n];
+                        for (n, row) in rows.iter().enumerate() {
+                            let part = |c: usize| {
+                                let [re, im] = row[c * nz + k];
+                                C::new(re, im) * turns[n]
+                            };
                             let (a, b) = (part(2 * pair), part(2 * pair + 1));
                             let i = C::new(0.0, 1.0);
                             line[n] = a + i * b;
@@ -336,7 +404,45 @@ impl Layer {
                 out
             })
             .collect();
-        matter
+        // To each process the planes around its particles.
+        let here: Vec<bool> = (matter[own.clone()].par_iter())
+            .fold(
+                || vec![false; nx],
+                |mut here, row| {
+                    let (x0, _) = cloud(row[0] / h[0]);
+                    (x0..x0 + 3).for_each(|i| here[i.rem_euclid(nx as isize) as usize] = true);
+                    here
+                },
+            )
+            .reduce(
+                || vec![false; nx],
+                |a, b| a.iter().zip(b).map(|(a, b)| *a || b).collect(),
+            );
+        let here = here
+            .into_iter()
+            .map(|here| f64::from(u8::from(here)))
+            .collect();
+        let needed: Vec<f64> = match peers {
+            None => here,
+            Some(peers) => share_joined(peers, here)?,
+        };
+        let out = (0..size).into_par_iter().map(|r| {
+            let grids = my_planes.clone().zip(&grids);
+            let grids = grids.filter(|(plane, _)| needed[r * nx + plane] == 1.0);
+            grids
+                .flat_map(|(_, grid)| grid.as_flattened())
+                .copied()
+                .collect()
+        });
+        let found = traded(peers, out.collect())?;
+        let mut grids: Vec<&[[f64; PARTS]]> = vec![&[]; nx];
+        for (r, message) in found.iter().enumerate() {
+            let wanted = planes_of(r).filter(|plane| needed[rank * nx + plane] == 1.0);
+            for (plane, grid) in wanted.zip(message.as_chunks().0.chunks(ny * nz)) {
+                grids[plane] = grid;
+            }
+        }
+        let rows = matter[own.clone()]
             .par_iter()
             .map(|row| {
                 let (x0, wx) = cloud(row[0] / h[0]);
@@ -358,35 +464,29 @@ impl Layer {
                 }
                 sum
             })
-            .collect()
+            .collect();
+        Ok(rows)
     }
 
-    /// The part of near pairs, for G = 1.
-    fn near(&self, domain: &Domain, matter: &[[f64; 4]]) -> Vec<[f64; PARTS]> {
+    /// The part of near pairs for the particles of a range, for G = 1.
+    fn near(
+        &self,
+        domain: &Domain,
+        matter: &[[f64; 4]],
+        all: &Bins,
+        own: &Range<usize>,
+    ) -> Vec<[f64; PARTS]> {
         let reach = self.reach(domain);
         let table = Table::new(self.softening, self.length(domain), reach);
-        // Bins of about half the reach.
-        let bins = domain
-            .width
-            .map(|w| ((2.0 * w / reach) as usize).clamp(1, 512));
-        let size: Vec3 = std::array::from_fn(|k| domain.width[k] / bins[k] as f64);
-        let bin = |x: f64, k: usize| ((x / size[k]) as usize).min(bins[k] - 1);
-        let mut order: Vec<(u32, u32)> = matter
-            .par_iter()
-            .enumerate()
-            .map(|(i, row)| {
-                let [a, b, c] = std::array::from_fn(|k| bin(row[k], k));
-                (((a * bins[1] + b) * bins[2] + c) as u32, i as u32)
-            })
-            .collect();
-        order.par_sort_unstable();
-        let sorted: Vec<[f64; 4]> = order.par_iter().map(|&(_, i)| matter[i as usize]).collect();
-        let starts: Vec<usize> = (0..=(bins[0] * bins[1] * bins[2]) as u32)
-            .into_par_iter()
-            .map(|b| order.partition_point(|&(own, _)| own < b))
-            .collect();
+        let Bins {
+            count: bins,
+            sorted,
+            starts,
+            ..
+        } = all;
+        let bin = |x: f64, k: usize| all.bin(x, k);
         let limit = reach * reach;
-        map_rows(matter.len(), GRAIN, |i| {
+        let rows = own.clone().into_par_iter().with_min_len(16).map(|i| {
             let row = &matter[i];
             let mut sum = [0.0, 0.0, 0.0, row[3] * table.own];
             for steps_x in [-1.0, 0.0, 1.0] {
@@ -426,8 +526,90 @@ impl Layer {
                 }
             }
             sum
-        })
+        });
+        rows.collect()
     }
+}
+
+/// All particles in bins of about half the reach.
+struct Bins {
+    count: [usize; 3],
+    size: Vec3,
+    /// In the order of the bins.
+    sorted: Vec<[f64; 4]>,
+    /// First particle of each bin, and the number of all.
+    starts: Vec<usize>,
+    /// The bin of each particle.
+    of: Vec<u32>,
+}
+
+impl Bins {
+    fn new(domain: &Domain, matter: &[[f64; 4]], reach: f64) -> Self {
+        let count = (domain.width).map(|w| ((2.0 * w / reach) as usize).clamp(1, 512));
+        let mut bins = Self {
+            count,
+            size: std::array::from_fn(|k| domain.width[k] / count[k] as f64),
+            sorted: Vec::new(),
+            starts: Vec::new(),
+            of: Vec::new(),
+        };
+        bins.of = (matter.par_iter())
+            .map(|row| {
+                let [a, b, c] = std::array::from_fn(|k| bins.bin(row[k], k));
+                ((a * count[1] + b) * count[2] + c) as u32
+            })
+            .collect();
+        let order = bins.of.par_iter().enumerate();
+        let mut order: Vec<(u32, u32)> = order.map(|(i, &bin)| (bin, i as u32)).collect();
+        order.par_sort_unstable();
+        bins.sorted = order.par_iter().map(|&(_, i)| matter[i as usize]).collect();
+        bins.starts = (0..=(count[0] * count[1] * count[2]) as u32)
+            .into_par_iter()
+            .map(|b| order.partition_point(|&(own, _)| own < b))
+            .collect();
+        bins
+    }
+
+    fn bin(&self, x: f64, k: usize) -> usize {
+        ((x / self.size[k]) as usize).min(self.count[k] - 1)
+    }
+
+    /// The particles of this process: runs with about the same number of pairs. A
+    /// particle in a full bin has many of them.
+    fn share(&self, peers: Option<&dyn Peers>) -> Range<usize> {
+        let Some(peers) = peers else {
+            return 0..self.of.len();
+        };
+        const RUN: usize = 64;
+        // Pairs cost more than what each particle needs anyway.
+        let work = |&bin: &u32| 16 + self.starts[bin as usize + 1] - self.starts[bin as usize];
+        let runs = self.of.par_chunks(RUN);
+        let runs: Vec<usize> = runs.map(|run| run.iter().map(work).sum()).collect();
+        let total: usize = runs.iter().sum::<usize>().max(1);
+        let mut sum = 0;
+        let ends: Vec<usize> = (runs.iter())
+            .map(|run| {
+                sum += run;
+                sum
+            })
+            .collect();
+        let cut = |r: usize| {
+            let run = ends.partition_point(|&end| end * peers.size() <= total * r);
+            (run * RUN).min(self.of.len())
+        };
+        cut(peers.rank())..cut(peers.rank() + 1)
+    }
+}
+
+/// Exchanges messages, of which the own one stays here.
+fn traded(peers: Option<&dyn Peers>, mut out: Vec<Vec<f64>>) -> Result<Vec<Vec<f64>>, String> {
+    let Some(peers) = peers else {
+        return Ok(out);
+    };
+    let own = std::mem::take(&mut out[peers.rank()]);
+    let mut found = exchange_sized(peers, out)?;
+    found[peers.rank()] = own;
+    Ok(found)
 }
 
 /// The attraction over the distance, and the potential, of a unit mass smoothed over

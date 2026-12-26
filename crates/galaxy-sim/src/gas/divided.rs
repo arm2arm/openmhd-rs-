@@ -9,7 +9,7 @@ use crate::{
     vector::{Vec3, add, shift},
     voronoi::{Domain, Face, Mesh, MeshError, Shape, WALL, divided},
 };
-use mhd_parallel::peers::{Part, Peers, current, map_rows, share};
+use mhd_parallel::peers::{Part, Peers, current, map_rows, share, share_joined};
 use rayon::prelude::*;
 use std::{ops::Range, sync::Arc};
 
@@ -91,6 +91,11 @@ fn renamed(faces: &mut [Face], place: impl Fn(u32) -> u32 + Sync + Send) {
     });
 }
 
+fn here<T: Copy + Send + Sync>(part: &Part, all: &[T]) -> Vec<T> {
+    let cells = (0..part.len()).into_par_iter();
+    cells.map(|cell| all[part.name(cell)]).collect()
+}
+
 fn place(part: &Part, name: u32) -> u32 {
     part.place(name as usize).expect("a cell without a copy") as u32
 }
@@ -141,6 +146,87 @@ impl Gas {
         })
     }
 
+    /// This gas, which all current peers hold as a whole, divided among them.
+    /// Builds no mesh. See [`Gas::divided`].
+    pub fn divide(&self) -> Result<Self, GasError> {
+        assert!(self.part.is_none(), "the gas is divided already");
+        let peers = peers();
+        let bounds = bounds(self.len(), peers.size());
+        let mine = bounds[peers.rank()] as u32..bounds[peers.rank() + 1] as u32;
+        let faces = self.mesh.faces.par_iter().with_min_len(1024);
+        let near = faces.filter(|face| mine.contains(&face.left) || mine.contains(&face.right));
+        let mut faces: Vec<Face> = near.copied().collect();
+        let part = Part::new(&*peers, &bounds, touched(&faces, |cell| cell));
+        let part = part.map_err(|_| MeshError::Lost)?;
+        renamed(&mut faces, |cell| place(&part, cell));
+        Ok(Self {
+            sites: here(&part, &self.sites),
+            cells: here(&part, &self.cells),
+            mesh: Mesh::from_faces(here(&part, &self.mesh.shapes), faces),
+            part: Some(Arc::new(part)),
+            ..*self
+        })
+    }
+
+    /// The whole of a divided gas, for every process. Builds no mesh.
+    pub fn unite(&self) -> Result<Self, GasError> {
+        let part = self.part.as_ref().expect("the gas is not divided");
+        let (peers, own) = (peers(), part.own());
+        let rows = self.everywhere(|cell| -> [f64; 3 + FIELDS] {
+            let (site, cell) = (self.sites[cell], to_row(&self.cells[cell]));
+            std::array::from_fn(|k| if k < 3 { site[k] } else { cell[k - 3] })
+        });
+        let (sites, cells): (Vec<Vec3>, Vec<Conserved>) = rows
+            .par_iter()
+            .map(|row| (part_of(row, 0), from_row(part_of(row, 3))))
+            .unzip();
+        // The faces that others took from their cells come first.
+        let faces = &self.mesh.faces;
+        let before = faces.partition_point(|face| (face.left as usize) < own.start);
+        let mut faces = faces[before..].to_vec();
+        renamed(&mut faces, |cell| part.name(cell as usize) as u32);
+        let own = (&self.mesh.shapes[own], &faces[..]);
+        let mesh = Mesh::united(&*peers, part.bounds(), own, &sites, self.domain);
+        Ok(Self {
+            sites,
+            cells,
+            mesh: mesh.ok_or(MeshError::Lost)?,
+            part: None,
+            ..*self
+        })
+    }
+
+    /// The values of the cells here from a table of all cells.
+    pub(crate) fn here<T: Copy + Send + Sync>(&self, all: &[T]) -> Vec<T> {
+        match &self.part {
+            Some(part) => here(part, all),
+            None => all.to_vec(),
+        }
+    }
+
+    /// Rows of all cells for every process, each from the process with the cell.
+    pub(crate) fn everywhere<const N: usize>(
+        &self,
+        row: impl Fn(usize) -> [f64; N] + Sync + Send,
+    ) -> Vec<[f64; N]> {
+        let own: Vec<_> = self.own().into_par_iter().map(row).collect();
+        if self.part.is_none() {
+            return own;
+        }
+        let all = share_joined(&*peers(), own.into_flattened());
+        let all = all.unwrap_or_else(|error| panic!("lost contact: {error}"));
+        all.as_chunks().0.to_vec()
+    }
+
+    /// Calls `work` for every cell here with its place and its index among all.
+    pub(crate) fn each(&mut self, work: impl Fn(usize, usize, &mut Conserved) + Sync + Send) {
+        let part = self.part.as_deref();
+        let cells = self.cells.par_iter_mut().enumerate();
+        cells.for_each(|(place, cell)| {
+            work(place, part.map_or(place, |part| part.name(place)), cell);
+        });
+    }
+
     /// Which cells are here, if the gas is divided.
     pub fn part(&self) -> Option<&Part> {
         self.part.as_deref()
@@ -170,8 +256,14 @@ impl Gas {
         }
     }
 
+    /// Replaces the contents of the own cells, and with them those of the copies.
+    pub(crate) fn fill(&mut self, cell: impl Fn(usize) -> Conserved + Sync + Send) {
+        let rows = self.rows(|place| to_row(&cell(place)));
+        self.cells = rows.into_par_iter().map(from_row).collect();
+    }
+
     /// Rows of all cells here, each found by the process to which the cell belongs.
-    pub(super) fn rows<const N: usize>(
+    pub(crate) fn rows<const N: usize>(
         &self,
         work: impl Fn(usize) -> [f64; N] + Sync + Send,
     ) -> Vec<[f64; N]> {
@@ -182,7 +274,7 @@ impl Gas {
     }
 
     /// The largest value of all processes that divide the gas.
-    pub(super) fn most(&self, value: f64) -> f64 {
+    pub(crate) fn most(&self, value: f64) -> f64 {
         let mut value = [value];
         if self.part.is_some() {
             let done = peers().most(&mut value);
@@ -252,7 +344,6 @@ impl Gas {
         prepared: &Prepared,
         (shapes, mut faces): (Vec<Shape>, Vec<Face>),
     ) -> (Prepared, Mesh) {
-        assert!(prepared.push.is_empty(), "pushes on divided gas");
         let mut copies = touched(&self.mesh.faces, |cell| part.name(cell as usize) as u32);
         copies.extend(touched(&faces, |cell| cell));
         let next = Part::new(&*peers(), part.bounds(), copies);
@@ -302,7 +393,11 @@ impl Gas {
                 .collect(),
             velocities: rows.par_iter().map(|row| part_of(row, motion)).collect(),
             courant: prepared.courant,
-            push: Vec::new(),
+            push: if prepared.push.is_empty() {
+                Vec::new()
+            } else {
+                next.rows(GRAIN, |cell| prepared.push[cell - now + before])
+            },
         };
         self.part = Some(Arc::new(next));
         (prepared, mesh)

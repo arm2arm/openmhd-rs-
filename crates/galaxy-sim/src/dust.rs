@@ -12,12 +12,13 @@
 //! dust to gas. The dust that it moves carries its momentum along.
 
 use crate::{
-    gas::{GRAIN, Gas, GasError, Moved, Prepared, face_velocity, gradients, limit},
+    gas::{Gas, GasError, Moved, Prepared, face_velocity, gradients, limit},
     vector::{Vec3, add, dot, norm, scale, shift, sub},
     voronoi::{Mesh, WALL},
 };
-use mhd_parallel::peers::{map_rows, own_range};
+use mhd_parallel::peers::own_range;
 use rayon::prelude::*;
+use std::ops::Range;
 
 /// Density and velocity.
 type Row = [f64; 4];
@@ -42,9 +43,16 @@ impl Grains {
         self.momentum = shift(self.momentum, self.mass, change);
     }
 
-    fn row(&self) -> Row {
+    pub(crate) fn row(&self) -> Row {
         let [x, y, z] = self.momentum;
         [self.mass, x, y, z]
+    }
+
+    pub(crate) fn from_row([mass, x, y, z]: Row) -> Self {
+        Self {
+            mass,
+            momentum: [x, y, z],
+        }
     }
 }
 
@@ -77,6 +85,54 @@ pub struct Ready {
     rates: Vec<f64>,
     /// Changes of the velocity of the dust during the step.
     pushes: Vec<Vec3>,
+    /// Place of the first own cell, if the processes divide the gas.
+    first: usize,
+}
+
+/// Numbers of a cell in [`Ready`].
+const WORDS: usize = 24;
+
+impl Ready {
+    /// The same for the cells that `gas` holds after its step.
+    fn renewed(&self, gas: &Gas) -> Self {
+        let now = gas.own().start;
+        let rows = gas.rows(|cell| -> [f64; WORDS] {
+            let old = cell - now + self.first;
+            let (state, slopes) = (self.states[old], flat(&self.slopes[old]));
+            let (pressed, push) = (self.pressed[old], self.pushes[old]);
+            std::array::from_fn(|k| match k {
+                0..4 => state[k],
+                4..16 => slopes[k - 4],
+                16..19 => pressed[k - 16],
+                19..22 => push[k - 19],
+                22 => self.around[old],
+                _ => self.rates[old],
+            })
+        });
+        fn part<const N: usize>(rows: &[[f64; WORDS]], first: usize) -> Vec<[f64; N]> {
+            let rows = rows.par_iter();
+            rows.map(|row| std::array::from_fn(|k| row[first + k]))
+                .collect()
+        }
+        let slopes = part(&rows, 4);
+        Self {
+            states: part(&rows, 0),
+            slopes: slopes.par_iter().map(folded).collect(),
+            pressed: part(&rows, 16),
+            pushes: part(&rows, 19),
+            around: part::<1>(&rows, 22).into_flattened(),
+            rates: part::<1>(&rows, 23).into_flattened(),
+            first: now,
+        }
+    }
+}
+
+fn flat(slopes: &[Vec3; 4]) -> [f64; 12] {
+    std::array::from_fn(|k| slopes[k / 3][k % 3])
+}
+
+fn folded(flat: &[f64; 12]) -> [Vec3; 4] {
+    std::array::from_fn(|k| std::array::from_fn(|axis| flat[3 * k + axis]))
 }
 
 fn boosted(mut row: Row, boost: f64) -> Row {
@@ -135,12 +191,13 @@ impl Dust {
 
     /// Shortest time in which dust crosses a cell or spreads over it.
     pub fn courant(&self, gas: &Gas, velocities: &[Vec3]) -> f64 {
-        let times = (0..self.cells.len()).into_par_iter().map(|cell| {
+        // Copies of cells of other processes do not have all their faces here.
+        let times = gas.own().into_par_iter().map(|cell| {
             let wind = norm(sub(self.cells[cell].velocity(), velocities[cell]));
             let size = gas.thickness(cell);
             size / (wind + self.diffusion / size)
         });
-        times.reduce(|| f64::INFINITY, f64::min)
+        -gas.most(-times.reduce(|| f64::INFINITY, f64::min))
     }
 
     /// Prepares a step of the length `dt`, and tells the gas of the drag in it.
@@ -160,31 +217,17 @@ impl Dust {
             let [x, y, z] = shift(velocity, -2.0 * dot(velocity, normal), normal);
             [states[cell][0], x, y, z]
         };
-        let free: Vec<_> = (0..count)
-            .into_par_iter()
-            .with_min_len(64)
-            .map(|cell| {
-                gradients(&gas.mesh, cell, states[cell], row, |normal| {
-                    mirror(cell, normal)
-                })
-            })
-            .collect();
-        let slopes = (0..count)
-            .into_par_iter()
-            .with_min_len(64)
-            .map(|cell| {
-                let (here, mirror) = (states[cell], |normal| mirror(cell, normal));
-                limit(
-                    &gas.mesh,
-                    cell,
-                    &free,
-                    here,
-                    row,
-                    mirror,
-                    |k, free, floor| (free, if k == 0 { floor } else { f64::NEG_INFINITY }),
-                )
-            })
-            .collect();
+        let free = gas.rows(|cell| {
+            let mirror = |normal| mirror(cell, normal);
+            flat(&gradients(&gas.mesh, cell, states[cell], row, mirror))
+        });
+        let free: Vec<_> = free.par_iter().map(folded).collect();
+        let slopes = gas.rows(|cell| {
+            let (here, mirror) = (states[cell], |normal| mirror(cell, normal));
+            let bounds = |k, free, floor| (free, if k == 0 { floor } else { f64::NEG_INFINITY });
+            flat(&limit(&gas.mesh, cell, &free, here, row, mirror, bounds))
+        });
+        let slopes = slopes.par_iter().map(folded).collect();
         let cells = (0..count).into_par_iter();
         let pressed: Vec<Vec3> = cells.clone().map(|cell| prepared.pressed(cell)).collect();
         let rates: Vec<f64> = cells.clone().map(|cell| self.rate(gas, cell)).collect();
@@ -208,6 +251,7 @@ impl Dust {
             pressed,
             rates,
             pushes,
+            first: gas.own().start,
         }
     }
 
@@ -215,10 +259,17 @@ impl Dust {
     pub fn flow(
         &mut self,
         gas: &Gas,
-        ready: &Ready,
+        ready: &mut Ready,
         moved: &Moved,
         dt: f64,
     ) -> Result<(), GasError> {
+        if gas.part().is_some() {
+            // The gas has copies of other cells now.
+            let (now, first) = (gas.own().start, ready.first);
+            let cells = gas.rows(|cell| self.cells[cell - now + first].row());
+            self.cells = cells.into_par_iter().map(Grains::from_row).collect();
+            *ready = ready.renewed(gas);
+        }
         let count = self.cells.len();
         let (new, old) = (&gas.mesh, moved.old.as_ref().unwrap_or(&gas.mesh));
         let none = [[0.0; 3]; 4];
@@ -248,9 +299,16 @@ impl Dust {
                 })
                 .collect();
             let [start, end] = &moved.velocities;
-            let first = fluxes(old, &ready.states, &slopes, start, (spread, &ready.around));
-            let second = fluxes(new, &predicted, &slopes, end, (spread, &around));
-            let rows = map_rows(count, GRAIN, |cell| {
+            let near = |mesh: &Mesh| match gas.part() {
+                // All faces of a divided mesh touch own cells.
+                Some(_) => 0..mesh.len(),
+                None => own_range(mesh.len()),
+            };
+            let states = &ready.states;
+            let around_old = (spread, &ready.around[..]);
+            let first = fluxes(old, near(old), states, &slopes, start, around_old);
+            let second = fluxes(new, near(new), &predicted, &slopes, end, (spread, &around));
+            let rows = gas.rows(|cell| {
                 let mut row = self.cells[cell].row();
                 for (mesh, fluxes) in [(old, &first), (new, &second)] {
                     for &index in mesh.faces_of(cell) {
@@ -293,35 +351,45 @@ impl Dust {
                 .into_par_iter()
                 .filter(|&cell| !(rows[cell][0] >= 0.0 && rows[cell].iter().all(|x| x.is_finite())))
                 .collect();
-            let Some(&worst) = bad.first() else {
-                self.cells = rows
-                    .into_par_iter()
-                    .map(|[mass, x, y, z]| Grains {
-                        mass,
-                        momentum: [x, y, z],
-                    })
-                    .collect();
+            let own = gas.own();
+            let worst = bad.iter().find(|&cell| own.contains(cell));
+            let worst = worst.map_or(f64::INFINITY, |&cell| gas.name(cell) as f64);
+            let worst = -gas.most(-worst);
+            if worst.is_infinite() {
+                self.cells = rows.into_par_iter().map(Grains::from_row).collect();
                 return Ok(());
-            };
+            }
             // Cells that lose all dust, and their neighbours, repeat the step without
             // gradients. After that, a failure is final.
-            let flat = slopes.to_mut();
-            let mut changed = false;
+            let mut level = vec![[0.0]; count];
             for mesh in [old, new] {
                 for &cell in &bad {
                     for &index in mesh.faces_of(cell) {
                         let face = &mesh.faces[index as usize];
                         for side in [face.left, face.right] {
-                            if side != WALL && flat[side as usize] != none {
-                                flat[side as usize] = none;
-                                changed = true;
+                            if side != WALL {
+                                level[side as usize] = [1.0];
                             }
                         }
                     }
                 }
             }
-            if !changed {
-                return Err(GasError::Empty(worst));
+            if let Some(part) = gas.part() {
+                part.renew(&mut level);
+            }
+            let mut changed = 0.0;
+            for (slopes, _) in slopes
+                .to_mut()
+                .iter_mut()
+                .zip(&level)
+                .filter(|(_, level)| **level == [1.0])
+            {
+                if *slopes != none {
+                    (*slopes, changed) = (none, 1.0);
+                }
+            }
+            if gas.most(changed) == 0.0 {
+                return Err(GasError::Empty(worst as usize));
             }
         }
     }
@@ -371,12 +439,12 @@ impl Dust {
 /// `spread` is the diffusion and `around` the density of the gas.
 fn fluxes(
     mesh: &Mesh,
+    own: Range<usize>,
     states: &[Row],
     slopes: &[[Vec3; 4]],
     velocities: &[Vec3],
     (spread, around): (f64, &[f64]),
 ) -> Vec<Row> {
-    let own = own_range(mesh.len());
     let at = |cell: usize, place: Vec3| -> Row {
         let offset = sub(place, mesh.shapes[cell].center);
         let row: Row = std::array::from_fn(|k| states[cell][k] + dot(slopes[cell][k], offset));
