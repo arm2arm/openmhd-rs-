@@ -145,8 +145,11 @@ independent arithmetic-face divergence for the mixed wave and require
 finite maximum and RMS throughout these endpoint checks. That operator
 has no zero-divergence guarantee.
 
-Build once on REANA with the locked workspace and project toolchain.
-After a successful build, run each named control independently with one
+Build on Linux with the locked workspace and project toolchain. The
+26 December pre-execution amendment uses the same Slurm build host as
+[the linear modes](../sheet-instability/PROTOCOL.md#execution). Verify each
+exported binary by SHA-256 on REANA before running it. Run each named
+control independently there with one
 CPU, one thread and 2 GiB. Keep the revision, build identity and original
 logs, including failures. Use the exact test name with `--exact --nocapture`.
 The library prefix is `shearing::transport::tests::`. The integrated test
