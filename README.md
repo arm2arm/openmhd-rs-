@@ -15,7 +15,10 @@ The [M5 scientific release](docs/M5_RELEASE.md) archives the core evidence.
 The subsequent [ideal-MHD shearing box](benchmarks/discs/magnetic-shear/README.md)
 passes the horizontal boundary tests on regular moving Voronoi lattices in
 2.5D and 3D. A magnetic pattern crossing the radial edge has 0.32% error at 64².
-The vertical direction is periodic.
+The vertical direction is periodic. With [self-gravity and cooling](benchmarks/discs/magnetic-disc/README.md)
+the linear magnetorotational instability grows at 0.7480 Ω against the
+analytic 0.75 Ω at 32 cells per wavelength. The nonlinear comparison
+uses two grids and two seeds in a separate unstratified box.
 
 ## Implementation
 
