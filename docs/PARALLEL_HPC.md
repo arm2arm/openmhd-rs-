@@ -11,7 +11,7 @@ measured in the benchmarks. Their results do not depend on the layout, bit for b
 | --- | --- | --- | --- |
 | `cosmic-box-mpi` | its gas cells and particles, and copies of the neighbours | one rank for each core, up to one for each plane of the Fourier mesh | [1 to 1,024 ranks](../benchmarks/cosmology/gas-box-ranks/README.md) |
 | `galaxy-mpi` | its stars and dark matter with their part of the tree, and the gas during its steps. All ranks know all bodies | 8 threads for each rank | [1 to 256 ranks](../benchmarks/galaxy/node-scaling/README.md) |
-| `disc-mpi` | its gas and dust, and planes of the Fourier grid. All ranks know all accelerations | @DISC@ | [1 to 256 ranks](../benchmarks/discs/node-scaling/README.md) |
+| `disc-mpi` | its gas and dust, and planes of the Fourier grid. All ranks know all accelerations | 8 threads for each rank | [1 to 256 ranks](../benchmarks/discs/node-scaling/README.md) |
 
 On one node with Open MPI use `--mca pml ob1 --mca btl vader,self`. Between nodes use
 `--mca pml ucx -x UCX_TLS=self,sysv,rc_v -x UCX_RNDV_THRESH=inf`, and `ud_v` in place of `rc_v` for a
