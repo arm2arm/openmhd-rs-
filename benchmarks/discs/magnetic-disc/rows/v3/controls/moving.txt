@@ -1,0 +1,14 @@
+running 1 test
+test moving_mass_work_and_heat_balance_in_both_geometries ... WORK 1 -8.115855700003e-15 3.506202977951e-8 1.395320516031e-2
+
+thread 'moving_mass_work_and_heat_balance_in_both_geometries' (18) panicked at crates/mhd-vector-pot/tests/magnetic_disc.rs:152:9:
+assertion failed: ex.cooled > 0. && ex.gravity[4] > 0.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    moving_mass_work_and_heat_balance_in_both_geometries
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.14s

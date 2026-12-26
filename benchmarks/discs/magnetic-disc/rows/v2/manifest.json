@@ -1,0 +1,137 @@
+{
+  "architecture": "x86_64",
+  "driver_revision": "21f6e72d4e206571ad5eb6876734deee2b268e54",
+  "gate_revision": "21f6e72d4e206571ad5eb6876734deee2b268e54",
+  "mpi_sha256": "ff6121bf3ef2945bb91c0c4dd9e2553ae3def0d2122afdfb81e52ad1684d01f6",
+  "records": {
+    "controls/cooling.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T12:57:46Z",
+      "rows_sha256": "e601a6e2bc10867ff94003fbb83998039929087a14ce540a404b8ec8625550ee",
+      "solver_sha256": "2a2785a30361b9d2d8771488f45b375f93cc57a4b83f51c0588db5a645d19ca2",
+      "start_utc": "2026-12-26T12:57:46Z",
+      "status": 0
+    },
+    "controls/moving.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T12:57:38Z",
+      "rows_sha256": "86b1a1c859779d3bd297abe570d841a076fb63249350a844162bba9e2c62baf5",
+      "solver_sha256": "2a2785a30361b9d2d8771488f45b375f93cc57a4b83f51c0588db5a645d19ca2",
+      "start_utc": "2026-12-26T12:57:37Z",
+      "status": 0
+    },
+    "controls/oblique.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T12:57:44Z",
+      "rows_sha256": "c1480f0eb78c4ee53c6b08cf4acda3af68d2f7357edcc0ebe0b317498369ef8b",
+      "solver_sha256": "2a2785a30361b9d2d8771488f45b375f93cc57a4b83f51c0588db5a645d19ca2",
+      "start_utc": "2026-12-26T12:57:44Z",
+      "status": 0
+    },
+    "controls/pressure.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T12:57:42Z",
+      "rows_sha256": "8bb9665334fd33c90e5b7eb3fb2edda7569ee7b7953a0ba58a25efce7a387697",
+      "solver_sha256": "2a2785a30361b9d2d8771488f45b375f93cc57a4b83f51c0588db5a645d19ca2",
+      "start_utc": "2026-12-26T12:57:42Z",
+      "status": 0
+    },
+    "controls/rollback.txt": {
+      "cpus": 6,
+      "end_utc": "2026-12-26T12:57:40Z",
+      "rows_sha256": "e7c93f900a20df1fb97135d4935325e7745cb0fdf0d0107831d91caa04f40d5e",
+      "solver_sha256": "2a2785a30361b9d2d8771488f45b375f93cc57a4b83f51c0588db5a645d19ca2",
+      "start_utc": "2026-12-26T12:57:40Z",
+      "status": 0
+    },
+    "linear/boost16.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T12:58:55Z",
+      "rows_sha256": "73a80a671d480bbd96bcbeb04658287be6017e98111c3d89ff2aab626e237939",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T12:58:47Z",
+      "status": 0
+    },
+    "linear/channel16.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T12:59:01Z",
+      "rows_sha256": "7aa94f1c1675458f91b0bfef1daaa1c4b779c4a61146adef69a9612d17f3e523",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T12:58:54Z",
+      "status": 0
+    },
+    "linear/channel32.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T13:00:47Z",
+      "rows_sha256": "1b353ec4c83ddd7a8da1803a4545bd55d2ec96b3bf5604bb4a25d48e2c3c5150",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T12:58:52Z",
+      "status": 0
+    },
+    "linear/channel8.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T12:58:56Z",
+      "rows_sha256": "fb4acdef61ad16ca8544601f4d93f244ce72988a252831e69f7f5d03140090aa",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T12:58:56Z",
+      "status": 0
+    },
+    "linear/half16.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T12:59:04Z",
+      "rows_sha256": "532fd83846686b4f63297a8f38c137d9308dffdda80b939b049427da5139c50e",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T12:58:49Z",
+      "status": 0
+    },
+    "linear/stable32.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T13:00:43Z",
+      "rows_sha256": "6525c53df5e8743ed3b1f6c1bf8c4031775b7ed0b94c41663d421ad93896044a",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T12:58:45Z",
+      "status": 0
+    },
+    "pilots/h12s11.txt": {
+      "cpus": 6,
+      "end_utc": "2026-12-26T13:02:16Z",
+      "rows_sha256": "6fb3e9ca6b55ef638674bcad70a2d5806c6681697eac6b22876d2020baf48f50",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T13:01:33Z",
+      "status": 0
+    },
+    "pilots/m12s11.txt": {
+      "cpus": 6,
+      "end_utc": "2026-12-26T13:02:27Z",
+      "rows_sha256": "a1be0606080aa8c22857647e4fd5a665944d2a069993384c7620b81fdffd0fd8",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T13:01:41Z",
+      "status": 1
+    },
+    "pilots/m12s29.txt": {
+      "cpus": 6,
+      "end_utc": "2026-12-26T13:02:17Z",
+      "rows_sha256": "714b588a75f041b119713f3c5b0813d9714dd3e2b145d75fbf12c34c10c3f23a",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T13:01:35Z",
+      "status": 1
+    },
+    "pilots/m16s11.txt": {
+      "cpus": 8,
+      "end_utc": "2026-12-26T13:03:26Z",
+      "rows_sha256": "8a5c0370ae48d6a795debefbff966046043c03b4fc4cb727decf429ba79209b2",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T13:01:39Z",
+      "status": 1
+    },
+    "pilots/m16s29.txt": {
+      "cpus": 8,
+      "end_utc": "2026-12-26T13:03:28Z",
+      "rows_sha256": "a525369919842a067c26b8e94d6fffa1ffaee67d88fc94111d5aaaded39c395e",
+      "solver_sha256": "b154b97082a8859127560be5c8470868c33bb4093e3df92647f01332b8c7a747",
+      "start_utc": "2026-12-26T13:01:37Z",
+      "status": 1
+    }
+  },
+  "rustc": "1.101.0"
+}

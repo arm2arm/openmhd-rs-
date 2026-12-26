@@ -1,0 +1,47 @@
+{
+  "architecture": "x86_64",
+  "gate_revision": "c2658bf0df14e79ae4ab36b7c7302e49a90d535e",
+  "records": {
+    "controls/cooling.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T13:08:02Z",
+      "rows_sha256": "53bb2a6549cb1a0d42a4e3f71eb30f514e42b32ac6e244b8b9956888e30b4597",
+      "solver_sha256": "ab5d7efc54e28fa85eeaeaebc5991b6b503dc56b08aceeb5ed1ee68169ab9afb",
+      "start_utc": "2026-12-26T13:08:01Z",
+      "status": 0
+    },
+    "controls/moving.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T13:07:49Z",
+      "rows_sha256": "17f8d86366f55a8496c175274042e2e0726c20d18ba34565a02c261d93801259",
+      "solver_sha256": "ab5d7efc54e28fa85eeaeaebc5991b6b503dc56b08aceeb5ed1ee68169ab9afb",
+      "start_utc": "2026-12-26T13:07:49Z",
+      "status": 101
+    },
+    "controls/oblique.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T13:07:47Z",
+      "rows_sha256": "c1480f0eb78c4ee53c6b08cf4acda3af68d2f7357edcc0ebe0b317498369ef8b",
+      "solver_sha256": "ab5d7efc54e28fa85eeaeaebc5991b6b503dc56b08aceeb5ed1ee68169ab9afb",
+      "start_utc": "2026-12-26T13:07:47Z",
+      "status": 0
+    },
+    "controls/pressure.txt": {
+      "cpus": 1,
+      "end_utc": "2026-12-26T13:07:53Z",
+      "rows_sha256": "56393885701bff0fb861e014d39b24cc9c8a363e62a28666e87147dbab24ab93",
+      "solver_sha256": "ab5d7efc54e28fa85eeaeaebc5991b6b503dc56b08aceeb5ed1ee68169ab9afb",
+      "start_utc": "2026-12-26T13:07:53Z",
+      "status": 0
+    },
+    "controls/rollback.txt": {
+      "cpus": 6,
+      "end_utc": "2026-12-26T13:07:52Z",
+      "rows_sha256": "dfbcbc13a48b05c405317304b5248ecbff94fe584e56284796c9cc45559fb3ad",
+      "solver_sha256": "ab5d7efc54e28fa85eeaeaebc5991b6b503dc56b08aceeb5ed1ee68169ab9afb",
+      "start_utc": "2026-12-26T13:07:51Z",
+      "status": 0
+    }
+  },
+  "rustc": "1.101.0"
+}
