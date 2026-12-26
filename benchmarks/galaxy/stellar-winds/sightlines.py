@@ -1,4 +1,4 @@
-"""Foreground dust column to each star in the two final isolated discs."""
+"""Foreground dust column to each star in the two isolated discs."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -48,6 +48,10 @@ def geometry(path, gas):
     # not a cold phase temperature, so use the independent SFR flag too.
     kelvin = internal*(data[13]-1)*1.e6*1.67262192595e-27/(.82*1.380649e-23)
     mass_dust = np.where((kelvin < MAX_K) | (gas[:, 8] > 0), DUST_FRACTION*metals, 0)
+    if not np.any(mass_dust):
+        # The unevolved initial conditions have no gas eligible for dust.
+        stats = dict(gas_cells=n, dusty_cells=0, dust_msun=0., max_relative_volume_error=None)
+        return (sites, np.zeros(n), []), stats
     mesh = Voronoi(sites)
     adj = [[] for _ in sites]
     for i, j in mesh.ridge_points:
