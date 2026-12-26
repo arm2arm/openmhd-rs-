@@ -33,7 +33,9 @@ All four wave and mesh combinations pass on 16³–64³.
 
 ## Evolved waves
 
-States of the C02 matrix after one full period, `rows/evolved.txt`.
+The [C4 report](../deforming-ladder/c4/DIVERGENCE.md) covers all twelve families
+from one executable. The table here and the transcript below describe the earlier
+C3 states in `rows/evolved.txt`. The two stages use the same paired rule.
 
 | Families | Meshes | Verdict |
 |---|---|---|

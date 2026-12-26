@@ -5,6 +5,7 @@
 import math
 import re
 import sys
+from pathlib import Path
 
 OPERATORS = ("cell_ls", "face_mean", "face_limited")
 MESHES = (16, 32, 64)
@@ -33,7 +34,7 @@ def main(paths):
     if paths[0] in ("--fine", "--flow"):
         paths, meshes = paths[1:], (32, 64, 128) if fine else (8, 16, 32)
     for path in paths:
-        for line in open(path):
+        for line in Path(path).read_text().splitlines():
             words = line.split()
             if words[:1] == ["FIELD"]:
                 # The order uses the absolute error, as in the registered gate.

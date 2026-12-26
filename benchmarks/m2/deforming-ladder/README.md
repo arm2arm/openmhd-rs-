@@ -1,9 +1,10 @@
 # Waves on deforming and irregular cells
 
-The plan, the criteria and one amendment are in [PROTOCOL.md](PROTOCOL.md).
-Results as of 25 December 2026. **C02 is not passed yet.** The eight families on fixed and
-rigid cells pass in C3. The four families on deforming cells are decided by C4, which is still
-running.
+**26 December 2026.** [The completed C4 matrix](c4/README.md) passes all twelve
+families. The eight fixed and rigid families also pass in C3, as required.
+The [paired divergence report](c4/DIVERGENCE.md) retains the older raw failures.
+See [PROTOCOL.md](PROTOCOL.md) for the criteria and amendments. The earlier
+campaigns and their stops are recorded below.
 
 ## C1: uniform steps instead of certified contacts — passed
 
@@ -69,8 +70,8 @@ The eight fixed and rigid families pass on 16³–64³:
 | travelling | displaced | rigid | 1.958% | 2.52 | 4.5e−14 |
 
 The limits are 2%, 1.8 and 1e−10. All eight also pass the
-[paired divergence rule](../paired-divergence/README.md#evolved-waves). They must pass in C4 too,
-and the gate needs all twelve families.
+[paired divergence rule](../paired-divergence/README.md#evolved-waves). The decision
+also requires all twelve families in C4.
 
 **Two mesh failures of the second build, both fixed.** The displaced
 `sampled` waves stopped at 52 of 64 intervals, when a site first drifted across the lower box face. On

@@ -2,6 +2,17 @@
 
 **Vector-potential magnetohydrodynamics on Voronoi meshes, in Rust.**
 
+[Development status](docs/DEVELOPMENT_STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Methods paper](paper/final/main.pdf)
+
+**26 December 2026.** All twelve [full-period Alfvén wave families](benchmarks/m2/deforming-ladder/c4/README.md)
+meet their registered limits on fixed, rigidly moving and prescribed deforming 3D meshes.
+At 64³ the field errors are 0.170–1.958%. The paired divergence checks pass. The older
+raw rule fails in eight families. The [method limits](docs/CORE_SOLVER_LIMITS.md#changes-up-to-26-december-2026)
+include gauge convergence, stronger collapse and replicated magnetic state.
+The star-forming galaxies, expanding gas boxes and dust discs use a separate solver without magnetic fields.
+
+## Implementation
+
 An independent implementation of the ideal-MHD method described by
 [Springel, Mayer & Pakmor (2026)](https://arxiv.org/abs/2609.35989),
 with conservative gas dynamics and a magnetic field reconstructed from a
@@ -417,8 +428,9 @@ The regular fixed waves passed the same refinement with the same executable,
 at 0.169% (standing) and 0.991% (travelling) on $64^3$. On 8 December 2026
 the owner closed M2c with a scoped qualification covering these four regular
 fixed and rigid families. B01 is scoped to its fixed and rigid wave pairs.
-The jittered and deforming families, the remaining B01 fixtures and the
-stage packets remain open. The subsequent C03 blast and vortex results
+That decision left the jittered and deforming families, the remaining B01 fixtures and the
+stage packets open. The [later wave matrix](benchmarks/m2/deforming-ladder/c4/README.md)
+addresses the full-period wave errors separately. The subsequent C03 blast and vortex results
 are recorded in the [M2 decision](tests/reference/m2_close/not-passed-20261209/m2-close.json). [Gate status and scoped close](docs/galaxy/M2C_GATE_STATUS.md)
 
 Full-period deforming MHD, cross-node scaling, sustained refinement, independent gravity clocks,

@@ -14,7 +14,10 @@ throughout. Halving the intervals at 16³ changes no error by more than 0.27%.
 
 The test covers the linear stage of waves that do not vary along the orbit.
 [What a pass would not show](PROTOCOL.md#what-a-pass-would-not-show) lists the
-rest. The roadmap item stays open, because it also needs magnetic collapse.
+rest. The [adaptive slab](../magnetic-collapse/README.md) and the [full-period
+waves](../../m2/deforming-ladder/c4/README.md) subsequently passed. This closes
+the scoped M4 item on 26 December 2026. It leaves magnetic shear boundaries,
+turbulent saturation and rotating collapse outside the tested scope.
 
 Revision `410975d7`, one executable for all runs. Errors are L1 differences of
 the cell averages over the L1 size of the exact velocity or field wave.
