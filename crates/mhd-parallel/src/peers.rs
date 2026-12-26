@@ -140,8 +140,8 @@ mod part;
 pub use part::{Part, ordered};
 mod rows;
 pub use rows::{
-    Words, agree, map_rows, own_range, range, share_rows, try_map_shared, try_own_shared,
-    try_ranges_shared,
+    Words, agree, map_dealt_rows, map_rows, own_range, range, share_rows, try_map_shared,
+    try_own_shared, try_ranges_shared,
 };
 
 /// Peers inside one process, one thread each, for tests.

@@ -22,7 +22,7 @@ use galaxy_ism::{
     stars::RandomStars,
 };
 use galaxy_types::{CellId, EntityId};
-use mhd_parallel::peers::{current, map_rows, noted};
+use mhd_parallel::peers::{current, map_dealt_rows, noted};
 use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
@@ -446,7 +446,8 @@ impl System {
             cooling: &stars.cooling,
         };
         let (gas, names, step) = (&self.gas, &self.names, u128::from(self.steps));
-        let outcomes = map_rows(gas.len(), GRAIN, |i| {
+        // Dense gas costs most, and its cells lie together.
+        let outcomes = map_dealt_rows(gas.len(), GRAIN, |i| {
             let q = &gas.cells[i];
             let mut cell = Cell {
                 gas: q.mass * MASS,
