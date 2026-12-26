@@ -1,4 +1,8 @@
-# Review of version 19, 26 December 2026
+# Review of version 20, 26 December 2026
+
+The new figures in §8 use a schematic and two saved states from the original
+unmagnetised runs. The geometry checks test those renderings. They do not
+establish convergence of the dust thickness. The width and energy failures remain.
 
 The 128³ gas box and the finer pair of barred galaxies are in version 18.
 Version 19 adds the full oblique wave matrix, magnetic timings and the dust-layer study.

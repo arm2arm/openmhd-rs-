@@ -1,3 +1,13 @@
+# Changes in version 20, 26 December 2026
+
+- §8 defines the initial sound length H₀, shows the three boundary conditions and
+  distinguishes the moving fluid cells from the regular gravity grid.
+- Figures 38 and 39 show the dust columns of D and W at Ωt = 100, with the
+  actual sections of their Voronoi cells. The text reports cell sizes by gas
+  density, generator offsets, edge checks and the projection mass error.
+- The [dust-layer measurements](../../benchmarks/discs/dust-layers/README.md)
+  and both failed limits from version 19 are unchanged.
+
 # Changes in version 19, 26 December 2026
 
 - §3 and the wave figure now include all 48 C4 periods, the stopping rule for C3,

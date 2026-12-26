@@ -8,13 +8,89 @@ This comparison does not establish a box-independent thickness or isolate the ca
 The [protocol](PROTOCOL.md) gives the runs, windows and limits. These are unmagnetized local boxes with
 self-gravity, Keplerian shear, γ = 5/3, a cooling time of 10/Ω, Epstein drag and 1% dust relative to gas.
 The first sound speed, orbital frequency Ω and nominal gas surface density set the units. The gas has
-closed vertical walls. Gravity has vacuum boundaries above and below. There are five cells per unit length.
+closed vertical walls. Gravity has vacuum boundaries above and below. The nominal midplane sampling is five cells per initial scale height H₀ = cₛ₀ / Ω.
 
 ![Four edge-on density maps and the measured and fitted height ratios](../../../paper/final/figures/v19_dust_layers.png)
 
 The maps show mean dust density along the orbit at tΩ = 200. The points use all 51 snapshots from
 100 through 200 at intervals of 2. Height is the rms distance from the midplane of the time-averaged
 mass profile. Each orange mark uses that run's own gas profile.
+
+## Domain and boundaries
+
+[Download the interactive D and W maps](domain.html) and open the HTML file locally.
+Switch the box size or move the shear slider to see where a point crosses the radial seam.
+The disc around the star is a schematic. Each calculation evolves only the local patch.
+
+![Disc geometry, radial image, boundary conditions, dust columns and mesh for D](domain-D.png)
+
+| Direction | Gas and dust | Self-gravity |
+| --- | --- | --- |
+| x, radial | A copy one box outward shifts by −1.5 Ωt Lₓ along y, modulo Lᵧ. Its y velocity changes by −1.5 Ω Lₓ. | Shear-periodic |
+| y, orbital | Periodic | Periodic |
+| z, vertical | Reflecting walls at ±3 H₀ | Vacuum above and below, including the horizontal mean layer |
+
+At tΩ = 100 both boxes have completed 150 shear shifts. Each snapshot stores
+cell centres and masses. The points in the detail are centres of moving Voronoi
+cells in |y| < 0.1 H₀, shared by both fluids. The squares show the separate gravity
+grid with nodes at the centres. It has 100 × 100 × 30 physical nodes in D and
+200 × 200 × 30 in W, plus vertical padding. Near pairs add a short-range correction.
+
+To rebuild the data in the viewer from the two original pictures, run
+`python3 domain.py D/snap-0050.bin W/snap-0050.bin rebuilt.html` here with NumPy.
+The script checks the input hashes and conserves projected dust mass before
+logarithmic display. Colour gives column density relative to the mean of each view.
+The vertical profiles used below are measured separately.
+
+## Midplane cells and the dust column
+
+The [blog figures](https://arm2arm.github.io/blog/openmhd-rs-gas-and-dust-disc-2026-12-25.html#voronoi)
+and [paper, §8.4](../../../paper/final/main.pdf#page=48) use the actual generators
+from the matching restart files. The viewer above uses the centroids in the pictures.
+
+![Gas and dust slices beside the projected dust in the same patch of D](../../../paper/final/figures/v20_section_D.png)
+
+The cells follow gas, with a correction towards their centroids. Dust drifts through them.
+In [the motion law](../../../crates/galaxy-sim/src/gas.rs), the correction ramps up
+between offsets 0.225 R and 0.275 R. Here R is the radius of a sphere with the cell volume.
+The speed scale is the adiabatic sound speed plus R times the norm of the velocity
+gradient. Close pairs also have a separate relative-motion limit.
+
+| At Ωt = 100 | D | W |
+| --- | ---: | ---: |
+| Cells with centroid within 0.25 H₀ of the midplane | 36,409 | 119,533 |
+| Median width in lowest gas-density quartile, H₀ | 0.202 | 0.219 |
+| Median width in highest gas-density quartile, H₀ | 0.142 | 0.145 |
+| Spearman correlation of width with gas density | −0.896 | −0.875 |
+| Spearman correlation of width with local dust density | −0.642 | −0.548 |
+| All cells, median generator offset / R | 0.176 | 0.172 |
+| All cells, 95th percentile of offset / R | 0.233 | 0.232 |
+
+Width is the cube root of the 3D volume. The quartiles and correlations use one
+entry for each of the selected cells, without mass weighting. The offset uses the
+saved generator and the single-precision centroid. A narrow polygon can come
+from a slice grazing the edge of a cell. It does not measure the 3D cell shape.
+
+The [rendering log](section-log.txt) records both views. The slice uses squared
+distance to each site in three dimensions. At z = 0 this gives a power diagram
+with an added squared vertical distance. At each edge midpoint the two closest
+3D sites agree in distance to within 3 × 10⁻¹² H₀. All 114,465 nearest-site
+changes across adjacent pixels of both 840² close-ups have corresponding edges.
+The dust column uses exact line lengths through piecewise-constant cells.
+The pixel sums recover total dust mass within 0.002%. Independent midpoint
+quadrature along 49 rays per box gives relative L1 differences below 0.055%.
+
+To reproduce these plots in a scratch directory, name the two original pictures
+`D.bin` and `W.bin`, and the corresponding restart files at Ωt = 100
+`D.restart` and `W.restart`. They are not in Git. The script checks the four
+file hashes, checkpoint seals, cell order by gas mass, and dust masses. Use
+Rust 2024, Python, NumPy, SciPy and Matplotlib. The renderer uses up to eight workers.
+
+```sh
+python3 "$REPO/paper/final/figures/make_domain.py"
+python3 "$REPO/paper/final/figures/make_voronoi.py" --prepare
+python3 "$REPO/paper/final/figures/make_sections.py"
+```
 
 ## What the fit tells us
 
