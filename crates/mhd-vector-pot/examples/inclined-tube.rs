@@ -1,0 +1,197 @@
+//! Short 3D advection control for Springel, Mayer & Pakmor §6.9, Eqs. 109–110.
+//! See benchmarks/m2/inclined-tube/PROTOCOL.md for the project choices.
+use mhd_core::{IdealGas, dot};
+use mhd_vector_pot::moving3::{
+    CellMaterial3, CoupledMethods3, FaceReconstruction3, InductionCorrection3, Model3,
+    PeriodicMhd3, Result,
+};
+use mhd_vector_pot::operators3::independent_divergence;
+use moving_mesh::three_d::{
+    Boundary3, Domain3, Generator3, Image3, Vec3,
+    fit::FitOrder3,
+    operator_mesh::{CellId, OperatorMesh3},
+};
+use std::io::{self, Write};
+
+const N: u32 = 16;
+const STEPS: usize = 64;
+const DT: f64 = 1. / 1024.;
+const FLOW: Vec3 = [1., 1., 2.];
+const BOOST: Vec3 = [2., -1., 0.5];
+const SCALE: f64 = 1e-3;
+const GAMMA: f64 = 5. / 3.; // Project C03 EOS, unspecified in §6.9.
+const BOX: Domain3 = Domain3 {
+    anchor: [0.; 3],
+    width: [1., 1., 2.],
+    boundary: Boundary3::Periodic,
+};
+
+fn potential([x, y, z]: Vec3) -> Vec3 {
+    // Inverse of Eq. 109. Reduce x' in units of its period 2/sqrt(5).
+    let phase = x + 0.5 * z;
+    let xp = 2. * (phase - phase.round()) / 5_f64.sqrt();
+    let radius = xp.hypot(y - y.round());
+    let a = SCALE * (0.3 - radius).max(0.) / 5_f64.sqrt();
+    [-a, 0., 2. * a]
+}
+
+fn initialize(motion: &str) -> Result<PeriodicMhd3> {
+    let (mesh, velocity) = match motion {
+        "seed" | "fixed" => ([0.; 3], FLOW),
+        "comoving" => (FLOW, FLOW),
+        "boost" => (BOOST, std::array::from_fn(|k| FLOW[k] + BOOST[k])),
+        _ => return Err("select seed, fixed, comoving or boost".into()),
+    };
+    let sites = (0..2 * N.pow(3))
+        .map(|i| {
+            let entity = format!("{:016x}{i:016x}", 609_u64).parse()?;
+            Ok(Generator3 {
+                id: CellId::new(entity),
+                position: [i % N, (i / N) % N, i / (N * N)]
+                    .map(|j| (f64::from(j) + 0.5) / f64::from(N)),
+                winding: Image3::ZERO,
+            })
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let velocities = sites.iter().map(|g| (g.id, mesh)).collect();
+    let model = Model3 {
+        eos: IdealGas::new(GAMMA)?,
+        mean_field: [0.; 3],
+        reference_velocity: velocity,
+        field_scale: SCALE,
+    };
+    let methods = CoupledMethods3 {
+        face: FaceReconstruction3::CartesianDriftHlld,
+        correction: InductionCorrection3::MeshScaledResidual,
+        ..CoupledMethods3::default()
+    };
+    let [u, v, w] = velocity;
+    let energy = 1. / (GAMMA - 1.) + 0.5 * dot(velocity, velocity);
+    PeriodicMhd3::from_material_integrals_with_methods(
+        BOX,
+        &sites,
+        (velocities, None),
+        model,
+        methods,
+        |g, owner| {
+            let cell = g.cell(owner)?;
+            if cell.volume != f64::from(N).powi(-3) || cell.centroid_offset != [0.; 3] {
+                return Err("expected regular cubic Voronoi cells".into());
+            }
+            // The constructor adds the energy of the discrete curl once.
+            Ok(CellMaterial3 {
+                gas_conserved: [1., u, v, w, energy].map(|q| cell.volume * q),
+                potential: potential(cell.generator.position),
+                phi: 0.,
+            })
+        },
+    )
+}
+
+fn snapshot(out: &mut impl Write, sim: &PeriodicMhd3, step: usize) -> Result<()> {
+    let geometry = sim.geometry();
+    let mesh = OperatorMesh3::from_validated(geometry)?;
+    let fits = (0..geometry.cells().len())
+        .map(|i| mesh.fit(i, FitOrder3::Linear))
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let div = independent_divergence(&mesh, sim.field(), &fits)?;
+    writeln!(out, "FRAME {step} {:.17e}", sim.time())?;
+    for (i, c) in geometry.cells().iter().enumerate() {
+        let state = sim.cells()[i];
+        let site = &c.generator;
+        let center: Vec3 = std::array::from_fn(|k| {
+            site.position[k] + c.centroid_offset[k] + BOX.width[k] * site.winding.0[k] as f64
+        });
+        write!(out, "C {}", site.id.entity().counter())?;
+        for q in center
+            .into_iter()
+            .chain([c.volume])
+            .chain(state.conserved)
+            .chain(state.potential)
+            .chain(sim.field()[i])
+            .chain([div.cell_ls[i], div.face_mean[i], div.face_limited[i]])
+            .chain([sim.primitives()[i].pressure])
+        {
+            write!(out, " {q:.17e}")?;
+        }
+        writeln!(out)?;
+    }
+    Ok(())
+}
+
+fn run(motion: &str) -> Result<()> {
+    let mut sim = initialize(motion)?;
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    let steps = if motion == "seed" { 0 } else { STEPS };
+    writeln!(out, "INCLINED_TUBE_V1 {motion} {N} {steps} {DT:.17e}")?;
+    snapshot(&mut out, &sim, 0)?;
+    for step in 1..=steps {
+        if DT > sim.timestep_limit() {
+            return Err("registered step exceeds CFL limit".into());
+        }
+        let report = sim.step(DT)?;
+        for (stage, row) in [report.predictor, report.corrector].iter().enumerate() {
+            writeln!(
+                out,
+                "S {step} {stage} {:.17e} {:.17e} {:.17e} {:.17e} {:.17e}",
+                row.min_density,
+                row.min_pressure,
+                dot(row.mean_field, row.mean_field).sqrt() / SCALE,
+                row.max_gcl_residual,
+                row.solve.true_residual
+            )?;
+        }
+        if step.is_multiple_of(8) {
+            snapshot(&mut out, &sim, step)?;
+        }
+    }
+    writeln!(out, "END {steps}")?;
+    out.flush()?;
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    let [motion, threads] = args.as_slice() else {
+        return Err("expected seed|fixed|comoving|boost THREADS".into());
+    };
+    moving_mesh::parallel::with_threads(threads.parse()?, || run(motion))?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tube_periods_axis_and_return() {
+        let x = [0.125, 0.0625, 0.25];
+        let a = potential(x);
+        assert!(a[0] < 0.);
+        assert_eq!(a[2], -2. * a[0]);
+        for offset in [
+            [1., 0., 0.],
+            [0., 1., 0.],
+            [0., 0., 2.],
+            [-0.125, 0., 0.25],
+            FLOW,
+        ] {
+            assert_eq!(potential(std::array::from_fn(|k| x[k] + offset[k])), a);
+        }
+        assert_eq!(potential([0., 0.5, 0.]), [0.; 3]);
+    }
+
+    #[test]
+    fn tube_curl_has_azimuthal_orientation() {
+        let dx = 1e-6;
+        let slope = |i, j, x: Vec3| {
+            let mut plus = x;
+            let mut minus = x;
+            plus[i] += dx;
+            minus[i] -= dx;
+            (potential(plus)[j] - potential(minus)[j]) / (2. * dx)
+        };
+        // At y'=0 and positive x' the curl points in +y.
+        let x = [0.125, 0., 0.];
+        assert!((slope(2, 0, x) - slope(0, 2, x) - SCALE).abs() < 1e-12);
+    }
+}
