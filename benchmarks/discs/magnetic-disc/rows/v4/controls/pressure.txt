@@ -1,0 +1,6 @@
+running 1 test
+test pressure_jump_exchanges_energy_without_creating_heat ... JUMP false 0.000000000000e0
+JUMP true 0.000000000000e0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s

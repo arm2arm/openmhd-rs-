@@ -5,11 +5,13 @@
 //! Setting nz = 1 gives the 2.5D sheet. See benchmarks/discs/magnetic-shear.
 
 mod checkpoint;
+mod gravity;
 mod mesh;
 use crate::gauge::Cleaning;
 use crate::moving3::{CellState3, OrbitalShear3};
+pub use gravity::{Disc, Field, Gravity};
 pub use mesh::Mesh;
-use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann};
+use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
 use moving_mesh::parallel::{self, peers};
 
 #[derive(Clone, Copy, Debug)]
@@ -52,6 +54,13 @@ pub struct Initial {
 pub struct Exchange {
     pub seam: Conservative,
     pub orbit: Conservative,
+    /// Integrated force and work of disc self-gravity.
+    pub gravity: Conservative,
+    /// Work on the imposed affine flow, already included in gravity[4].
+    pub background_work: f64,
+    pub shear_work: f64,
+    /// Positive thermal loss to beta cooling.
+    pub cooled: f64,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -63,6 +72,9 @@ pub struct Diagnostics {
     pub centred: f64,
     /// Max |div B| from the arithmetic mean at each Voronoi face.
     pub face: f64,
+    pub face_rms: f64,
+    pub potential_energy: f64,
+    pub gravity_balance: f64,
     pub budget: Conservative,
 }
 
@@ -71,6 +83,8 @@ pub struct Diagnostics {
 #[derive(Clone, Debug)]
 pub struct Snapshot {
     pub config: Config,
+    pub disc: Disc,
+    pub initial_potential: f64,
     pub time: f64,
     pub state: Vec<CellState3>,
     pub initial: Conservative,
@@ -103,6 +117,14 @@ pub fn boost(mut q: Conservative, jump: Vec3) -> Conservative {
 }
 
 impl Mesh {
+    fn pull(&self, disc: Disc, state: &[CellState3]) -> Result<Option<Field>, String> {
+        if disc.gravity == Gravity::None {
+            return Ok(None);
+        }
+        let masses: Vec<_> = state.iter().map(|s| s.conserved[0]).collect();
+        self.gravity(disc.gravity, &masses).map(Some)
+    }
+
     fn field(&self, state: &[CellState3], mean: Vec3, i: usize) -> Vec3 {
         let [x, y, z] = self.gradient(i, |j| state[j].potential);
         plus(mean, 1., [y[2] - z[1], z[0] - x[2], x[1] - y[0]])
@@ -123,13 +145,43 @@ impl Mesh {
                 cell.conserved.map(|v| v / self.volume),
                 self.field(state, mean, i),
             )
+            .map_err(|why| {
+                format!(
+                    "{why} in cell {i}, density {}",
+                    cell.conserved[0] / self.volume
+                )
+            })
         })
     }
 }
 
 impl ShearingBox {
-    pub fn new(config: Config, mut initial: impl FnMut(Vec3) -> Initial) -> Result<Self, String> {
+    fn cool(s: &mut Snapshot, mesh: &Mesh, eos: IdealGas, dt: f64) -> Result<(), String> {
+        let Some(beta) = s.disc.beta else {
+            return Ok(());
+        };
+        let fraction = -(-s.config.orbit.rate * dt / beta).exp_m1();
+        let mean = s.config.mean_at(s.time);
+        let q = mesh.recover(&s.state, mean, eos)?;
+        for (cell, p) in s.state.iter_mut().zip(q) {
+            let loss = fraction * mesh.volume * p.pressure / (s.config.gamma - 1.);
+            cell.conserved[4] -= loss;
+            s.exchange.cooled += loss;
+        }
+        Ok(())
+    }
+
+    pub fn new(config: Config, initial: impl FnMut(Vec3) -> Initial) -> Result<Self, String> {
+        Self::new_disc(config, Disc::default(), initial)
+    }
+
+    pub fn new_disc(
+        config: Config,
+        disc: Disc,
+        mut initial: impl FnMut(Vec3) -> Initial,
+    ) -> Result<Self, String> {
         let mesh = config.mesh(0.)?;
+        disc.validate(config)?;
         let eos = IdealGas::new(config.gamma)?;
         let n = config.cells.into_iter().product();
         let data: Vec<_> = (0..n).map(|i| initial(mesh.position(i))).collect();
@@ -152,6 +204,8 @@ impl ShearingBox {
         }
         Self::restore(Snapshot {
             config,
+            disc,
+            initial_potential: mesh.pull(disc, &state)?.map_or(0., |p| p.energy),
             time: 0.,
             initial: totals(&state),
             state,
@@ -172,13 +226,25 @@ impl ShearingBox {
         let config = snapshot.config;
         let eos = IdealGas::new(config.gamma)?;
         let mesh = config.mesh(snapshot.time)?;
+        snapshot.disc.validate(config)?;
+        let ex = snapshot.exchange;
         if snapshot.time < 0.
+            || ex.cooled < 0.
+            || ![
+                snapshot.initial_potential,
+                ex.cooled,
+                ex.shear_work,
+                ex.background_work,
+            ]
+            .into_iter()
+            .all(f64::is_finite)
             || snapshot.state.len() != config.cells.into_iter().product::<usize>()
             || !snapshot
                 .initial
                 .iter()
                 .chain(&snapshot.exchange.orbit)
                 .chain(&snapshot.exchange.seam)
+                .chain(&snapshot.exchange.gravity)
                 .all(|x| x.is_finite())
         {
             return Err("invalid shear checkpoint".into());
@@ -201,7 +267,9 @@ impl ShearingBox {
 
     fn check_budget(&self) -> Result<Conservative, String> {
         let s = &self.snapshot;
-        let expected = plus(plus(s.initial, 1., s.exchange.seam), 1., s.exchange.orbit);
+        let mut expected = plus(plus(s.initial, 1., s.exchange.seam), 1., s.exchange.orbit);
+        expected = plus(expected, 1., s.exchange.gravity);
+        expected[4] -= s.exchange.cooled;
         let budget = plus(totals(&s.state), -1., expected);
         if budget.iter().enumerate().any(|(i, x)| {
             !x.is_finite()
@@ -210,6 +278,8 @@ impl ShearingBox {
                         * (1.
                             + s.initial[i].abs()
                             + s.exchange.orbit[i].abs()
+                            + s.exchange.gravity[i].abs()
+                            + if i == 4 { s.exchange.cooled } else { 0. }
                             + s.exchange.seam[i].abs())
         }) {
             return Err("unbalanced shearing box update".into());
@@ -220,7 +290,15 @@ impl ShearingBox {
     pub fn diagnostics(&self) -> Result<Diagnostics, String> {
         let primitives = self.primitives()?;
         let m = &self.mesh;
+        let s = &self.snapshot;
+        let ex = s.exchange;
+        let potential_energy = m.pull(s.disc, &s.state)?.map_or(0., |p| p.energy);
         let mut out = Diagnostics {
+            potential_energy,
+            gravity_balance: potential_energy - s.initial_potential + ex.gravity[4]
+                - ex.background_work
+                - ex.shear_work,
+            face_rms: 0.,
             mean: [0.; 3],
             minimum_density: f64::INFINITY,
             minimum_pressure: f64::INFINITY,
@@ -242,7 +320,9 @@ impl ShearingBox {
             }
             out.centred = out.centred.max(trace.abs());
             out.face = out.face.max(flux.abs() / m.volume);
+            out.face_rms += (flux / m.volume).powi(2);
         }
+        out.face_rms = (out.face_rms / primitives.len() as f64).sqrt();
         Ok(out)
     }
 }
@@ -281,6 +361,59 @@ struct Rate {
     exchange: Exchange,
 }
 
+// Fourth differences on the instantaneous face graph damp unresolved
+// potential modes. The coefficient in physical units falls as h^3. There
+// is no removal of total energy or prescribed physical resistivity.
+impl Mesh {
+    fn laplace(&self, i: usize, read: impl Fn(usize) -> [f64; 4]) -> [f64; 4] {
+        let home = read(i);
+        let mut sum = [0.; 4];
+        for f in &self.faces {
+            let a = read(self.adjacent(i, f.shift));
+            let b = read(self.adjacent(i, f.shift.map(|v| -v)));
+            let weight = f.area * dot(f.offset, f.normal) / self.volume;
+            for k in 0..4 {
+                sum[k] += weight * ((a[k] - home[k]) + (b[k] - home[k]));
+            }
+        }
+        sum
+    }
+
+    fn regularize(&self, state: &[CellState3], q: &[Primitive], rates: &mut [CellState3]) {
+        let h = self.spacing.into_iter().fold(f64::INFINITY, f64::min);
+        let speed = q
+            .iter()
+            .map(|p| {
+                ((self.config.gamma * p.pressure + dot(p.magnetic, p.magnetic)) / p.density).sqrt()
+            })
+            .fold(0., f64::max);
+        let scale = 0.01 * speed / h;
+        let first = parallel::map(state.len(), |i| {
+            self.laplace(i, |j| {
+                let s = &state[j];
+                [s.potential[0], s.potential[1], s.potential[2], s.phi]
+            })
+        });
+        for (i, s) in rates.iter_mut().enumerate() {
+            let high = self.laplace(i, |j| first[j]);
+            for (p, d) in s.potential.iter_mut().zip(high) {
+                *p -= scale * d;
+            }
+            s.phi -= scale * high[3];
+        }
+    }
+}
+
+fn limit(q: &mut Primitive, a: Values, b: Values) {
+    let clamp = |k: usize, x: f64| x.clamp(a[k].min(b[k]), a[k].max(b[k]));
+    q.density = clamp(0, q.density);
+    q.pressure = clamp(4, q.pressure);
+    for k in 0..3 {
+        q.velocity[k] = clamp(k + 1, q.velocity[k]);
+        q.magnetic[k] = clamp(k + 5, q.magnetic[k]);
+    }
+}
+
 impl Config {
     fn rates(
         &self,
@@ -289,9 +422,11 @@ impl Config {
         state: &[CellState3],
         eos: IdealGas,
         dt: f64,
+        disc: Disc,
     ) -> Result<Rate, String> {
         let n = state.len();
         let q = mesh.recover(state, self.mean_at(time), eos)?;
+        let pull = mesh.pull(disc, state)?;
         let x = |i| mesh.position(i)[0];
         let values = parallel::map(n, |i| packed(q[i], mesh.auxiliary(x(i))));
         let slopes = parallel::map(n, |i| mesh.gradient(i, |j| values[j]));
@@ -302,13 +437,40 @@ impl Config {
             let i = id / nf;
             let f = mesh.faces[id % nf];
             let j = mesh.adjacent(i, f.shift);
-            let left = trace(values[i], &slopes[i], f.offset, 1.);
-            let right = trace(values[j], &slopes[j], f.offset, -1.);
+            let mut left = trace(values[i], &slopes[i], f.offset, 1.);
+            let mut right = trace(values[j], &slopes[j], f.offset, -1.);
+            if disc.regularize {
+                limit(&mut left, values[i], values[j]);
+                limit(&mut right, values[i], values[j]);
+            }
             let flux = riemann(eos, left, right, f.normal, [0.; 3])?;
             let mut row = [0.; 9];
             row[..5].copy_from_slice(&flux.fluid);
             row[5..8].copy_from_slice(&flux.electromotive);
             row[8] = flux.max_speed;
+            if disc.regularize {
+                // One weight for every conserved quantity and the EMF. Fall
+                // back to cell averages at a factor of two contrast. Leave
+                // smooth waves with ratios below 1.25 undiffused.
+                let jump = |a: f64, b: f64| (a - b).abs() / (a + b);
+                let sensor =
+                    jump(q[i].density, q[j].density).max(jump(q[i].pressure, q[j].pressure));
+                let weight = ((9. * sensor - 1.) * 0.5).clamp(0., 1.).powi(2);
+                if weight > 0. {
+                    let average = |k: usize| Primitive {
+                        velocity: plus(q[k].velocity, -1., mesh.auxiliary(x(k))),
+                        ..q[k]
+                    };
+                    let low = riemann_rusanov(eos, average(i), average(j), f.normal, [0.; 3])?;
+                    for (v, base) in row[..8]
+                        .iter_mut()
+                        .zip(low.fluid.into_iter().chain(low.electromotive))
+                    {
+                        *v = (1. - weight) * *v + weight * base;
+                    }
+                    row[8] = row[8].max(low.max_speed);
+                }
+            }
             Ok(row)
         };
         let faces = peers::try_own_shared(
@@ -318,7 +480,10 @@ impl Config {
             |words| words.floats(),
             String::from("a peer failed to solve a shearing face"),
         )?;
-        let mut exchange = Exchange::default();
+        let mut exchange = Exchange {
+            shear_work: pull.as_ref().map_or(0., |p| p.shear_power),
+            ..Exchange::default()
+        };
         let mut cells = Vec::with_capacity(n);
         let mut signals = vec![0.; n];
         let cleaning = Cleaning::default();
@@ -331,7 +496,7 @@ impl Config {
             let [mass, mx, my, _, _] = cell.conserved;
             let flow = mesh.auxiliary(x(i))[1];
             let twice = 2. * self.orbit.rate;
-            let force = [
+            let mut force = [
                 0.,
                 twice * (my - mass * flow),
                 -twice * mx,
@@ -339,6 +504,14 @@ impl Config {
                 -twice * flow * mx,
             ];
             exchange.orbit = plus(exchange.orbit, 1., force);
+            if let Some(p) = &pull {
+                let [fx, fy, fz] = p.acceleration[i].map(|g| mass * g);
+                let background = flow * fy + self.vertical_speed * fz;
+                let gravity = [0., fx, fy, fz, background];
+                force = plus(force, 1., gravity);
+                exchange.gravity = plus(exchange.gravity, 1., gravity);
+                exchange.background_work += background;
+            }
             let grad = mesh.gradient(i, |j| {
                 let s = &state[j];
                 [s.potential[0], s.potential[1], s.potential[2], s.phi]
@@ -357,6 +530,9 @@ impl Config {
                 potential,
                 phi: cleaning.rate(cell.phi, div, sound, radius)?,
             });
+        }
+        if disc.regularize {
+            mesh.regularize(state, &q, &mut cells);
         }
         for (id, row) in faces.iter().enumerate() {
             let i = id / nf;
@@ -377,6 +553,14 @@ impl Config {
             };
             cells[i].conserved = plus(cells[i].conserved, -f.area, fluid);
             cells[j].conserved = plus(cells[j].conserved, f.area, received);
+            if let Some(p) = &pull {
+                // The exact mass flow through the moving face multiplies
+                // the potential drop. Half is assigned to each neighbour.
+                let work = f.area * row[0] * (p.potential[i] - p.potential[j]);
+                cells[i].conserved[4] += 0.5 * work;
+                cells[j].conserved[4] += 0.5 * work;
+                exchange.gravity[4] += work;
+            }
             for k in [i, j] {
                 cells[k].potential = plus(cells[k].potential, f.weight, emf);
                 signals[k] += f.area * row[8];
@@ -415,10 +599,20 @@ impl ShearingBox {
         {
             return Err("invalid shearing time step".into());
         }
+        // Symmetric exact thermal substeps surround the coupled SSPRK update.
+        // Keep both in private storage until every stage passes.
+        let mut cooled;
+        let s = if s.disc.beta.is_some() {
+            cooled = s.clone();
+            Self::cool(&mut cooled, &self.mesh, self.eos, 0.5 * dt)?;
+            &cooled
+        } else {
+            s
+        };
         let mut trial = s.clone();
         let mut mesh = self.mesh.clone();
         for (weight, time) in [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)] {
-            let rate = c.rates(&mesh, trial.time, &trial.state, self.eos, dt)?;
+            let rate = c.rates(&mesh, trial.time, &trial.state, self.eos, dt, s.disc)?;
             for ((a, b), d) in s.state.iter().zip(&mut trial.state).zip(rate.cells) {
                 b.conserved = average(a.conserved, b.conserved, d.conserved, dt, weight);
                 b.potential = average(a.potential, b.potential, d.potential, dt, weight);
@@ -438,9 +632,25 @@ impl ShearingBox {
                 dt,
                 weight,
             );
+            trial.exchange.gravity = average(
+                s.exchange.gravity,
+                trial.exchange.gravity,
+                rate.exchange.gravity,
+                dt,
+                weight,
+            );
+            let work = |e: Exchange| [e.background_work, e.shear_work];
+            [trial.exchange.background_work, trial.exchange.shear_work] = average(
+                work(s.exchange),
+                work(trial.exchange),
+                work(rate.exchange),
+                dt,
+                weight,
+            );
             trial.time = time;
             mesh = c.mesh(time)?;
         }
+        Self::cool(&mut trial, &mesh, self.eos, 0.5 * dt)?;
         let next = Self {
             snapshot: trial,
             mesh,
