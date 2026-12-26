@@ -4095,3 +4095,35 @@ This followed the first film of a barred galaxy without and with a black hole.
 **10:32 UTC · Codex in Orca (user)**
 
 > ok finish M5 then implement magnetic shearing boundaries for O.Gressels simulations
+
+**12:27 UTC · Codex in Orca (user)**
+
+> ok now couple magnetic evolution to disc gravity and cooling then validate 3D MRI growth and saturation
+
+**12:29 UTC · Codex in Orca (user)**
+
+> what is the status of PRs? https://github.com/arm2arm/openmhd-rs-/pulls
+
+**12:32 UTC · Codex in Orca (user)**
+
+> list on what parts of project we are developing?
+
+**12:48 UTC · Codex in Orca (user)**
+
+> can u plot global setup of dust simulation area, and grids etc... we want too see boundary conditions
+
+**13:04 UTC · Codex in Orca (user)**
+
+> show on projected dust separate image the Voronoi grid cells
+
+**13:04 UTC · Codex in Orca (user)**
+
+> what units are H_0? explain it
+
+**13:07 UTC · Codex in Orca (user)**
+
+> add findigs plots and explanations to blogpost and paper, if not yet done
+
+**13:14 UTC · Codex in Orca (user)**
+
+> Why are cells not tracing density structures? Are projected grid cells correct? Also, why are cells not regularized?
