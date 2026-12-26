@@ -76,6 +76,8 @@ pub struct DistributedTreePm<'a, L: Reductions> {
     known: [Option<u64>; LEVELS],
     /// Work of this rank in the present and in the last complete step.
     work: [u64; 2],
+    /// Whether walks find the potential too.
+    weigh: bool,
     failed: bool,
 }
 
@@ -206,6 +208,30 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             particles,
             balance,
             work,
+            false,
+        )
+    }
+
+    /// As `new`, or `with_work` with the work of each particle. The walk for the
+    /// forces then also finds [`Self::short_potential`], which else takes another.
+    pub fn weighed(
+        layout: &'a L,
+        background: FlatLambdaCdm,
+        mesh: ParticleMesh,
+        scale_factor: f64,
+        particles: Vec<ComovingParticle>,
+        work: Option<&[f64]>,
+    ) -> Result<Self> {
+        let balance = TreePmBalance::default();
+        Self::start(
+            layout,
+            background,
+            mesh,
+            scale_factor,
+            particles,
+            balance,
+            work,
+            true,
         )
     }
 
@@ -226,9 +252,11 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             particles,
             balance,
             None,
+            false,
         )
     }
 
+    #[expect(clippy::too_many_arguments)]
     fn start(
         layout: &'a L,
         background: FlatLambdaCdm,
@@ -237,6 +265,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         particles: Vec<ComovingParticle>,
         balance: TreePmBalance,
         work: Option<&[f64]>,
+        weigh: bool,
     ) -> Result<Self> {
         let opening = mesh.opening.ok_or("distributed TreePM needs an octree")?;
         let kernel = mesh.short_kernel().ok_or("missing Gaussian split")?;
@@ -296,19 +325,24 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             cut: 0,
             known: [None; LEVELS],
             work: [0; 2],
+            weigh: false,
             failed: false,
         };
+        let first = layout.ranks().get() > 1 && work.is_none();
+        state.weigh = weigh && !first;
         // Without known work start from equal particle counts, then balance the
         // measured work.
         state.place()?;
         state.complete_short()?;
         // Forces do not depend on the boundaries, and one rank has none.
-        if layout.ranks().get() > 1 && work.is_none() {
+        if first {
+            state.weigh = weigh;
             state.work[0] = 0;
             state.place()?;
             state.complete_short()?;
         }
         state.close();
+        state.weigh = false;
         state.solve_mesh()?;
         Ok(state)
     }
@@ -354,6 +388,9 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
 
     /// Short-range interaction energy, with the potential of this rank.
     pub fn short_potential(&self) -> Result<Vec<f64>> {
+        if let Some(short) = self.short.as_ref().filter(|s| !s.potential.is_empty()) {
+            return Ok(short.potential.clone());
+        }
         let forest = self.forest.as_ref().ok_or("incomplete TreePM state")?;
         Ok(forest
             .pull(self.layout, &self.law, Weights::One, true)?
@@ -407,7 +444,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         let forest = self.forest.as_ref().ok_or("incomplete TreePM state")?;
         let before = self.seconds.walk;
         let pull = timed(&mut self.seconds.walk, || {
-            forest.pull(l, &self.law, weights, false)
+            forest.pull(l, &self.law, weights, self.weigh)
         });
         let pull = timed(&mut self.seconds.wait, || joined(l, pull))?;
         // The next walk of this level gets boundaries from this one. Work units

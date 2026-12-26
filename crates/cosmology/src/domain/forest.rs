@@ -7,7 +7,7 @@ use crate::{
     split::tree::{Node, Tree, add_scaled, minimum_image, sub},
 };
 use mhd_core::dot;
-use mhd_parallel::reduction::Reductions;
+use mhd_parallel::{peers::noted, reduction::Reductions};
 
 /// One cell in tree order. The root is the last node.
 pub(super) struct Grown {
@@ -199,7 +199,7 @@ impl Forest {
         for (slot, tree) in trees[run.clone()].iter_mut().zip(grown) {
             *slot = Some(tree);
         }
-        let upper = share_moments(l, &domain, &trees)?;
+        let upper = noted("tree moments", || share_moments(l, &domain, &trees))?;
         let mut forest = Self {
             domain,
             upper,
@@ -208,8 +208,40 @@ impl Forest {
             imported: 0,
             sent: 0,
         };
-        forest.import(l, bodies, cutoff)?;
+        noted("tree import", || forest.import(l, bodies, cutoff))?;
         Ok(forest)
+    }
+
+    /// Marks the cells with a possible pair inside the cutoff, by the same tests on all
+    /// ranks. Other ranks sent all of these, since they passed [`Self::readers`].
+    pub(super) fn reached(&self, c: usize, cutoff: f64) -> Vec<bool> {
+        let tops = &self.domain.tops;
+        let near = |a: &Node, b: &Node| {
+            let r = minimum_image(a.center, b.center, self.length);
+            gap(a, b, r, self.length) < cutoff
+        };
+        let home = self.domain.cells[c];
+        let mut line = vec![home];
+        while let Some(t) = tops[line[line.len() - 1]].parent {
+            line.push(t);
+        }
+        let mut reached = vec![false; self.trees.len()];
+        let mut stack = vec![0];
+        while let Some(t) = stack.pop() {
+            let node = &self.upper[t];
+            if !near(&self.upper[home], node) {
+                continue;
+            }
+            stack.extend(&tops[t].children);
+            if tops[t].children.is_empty() {
+                // The test of the owner of this cell. The sphere of a node may lie partly
+                // outside of that of its parent, so the two tests can differ.
+                let sent = line.iter().all(|&t| near(node, &self.upper[t]));
+                reached[tops[t].cells.start] = sent;
+            }
+        }
+        reached[c] = true;
+        reached
     }
 
     /// Other ranks owning a cell with a possible pair inside the cutoff.

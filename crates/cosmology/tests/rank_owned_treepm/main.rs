@@ -4,6 +4,7 @@ use cosmology::{
     ComovingParticle, ComovingSystem, DistributedTreePm, EntityId, FlatLambdaCdm, Multipole,
     ParticleId, ParticleMesh, TreePmBalance, Vec3,
 };
+use mhd_parallel::reduction::Reductions;
 use std::collections::BTreeMap;
 use threads::run;
 
@@ -92,6 +93,56 @@ fn bits(rows: &Rows) -> Vec<[u64; 9]> {
             std::array::from_fn(|i| x[i / 3][i % 3].to_bits())
         })
         .collect()
+}
+
+#[test]
+fn one_walk_finds_the_forces_and_the_potential() {
+    let p = catalogue("clustered", 1500);
+    for ranks in [1, 3] {
+        run(ranks, 1, |l| {
+            let local = || slice(&p, l_rank(l), ranks);
+            let mesh = || mesh(64, 0.4);
+            let bits = |s: &DistributedTreePm<'_, _>| {
+                let forces: Vec<_> = s
+                    .forces()
+                    .unwrap()
+                    .iter()
+                    .map(|f| f.map(f64::to_bits))
+                    .collect();
+                let level: Vec<_> = s
+                    .short_potential()
+                    .unwrap()
+                    .iter()
+                    .map(|x| x.to_bits())
+                    .collect();
+                (forces, level)
+            };
+            let plain = DistributedTreePm::new(l, background(), mesh(), 0.5, local()).unwrap();
+            let both =
+                DistributedTreePm::weighed(l, background(), mesh(), 0.5, local(), None).unwrap();
+            let rows = |s: &DistributedTreePm<'_, _>| {
+                let (forces, level) = bits(s);
+                let ids = s.particles().map(|p| p.id());
+                ids.zip(forces.into_iter().zip(level))
+                    .collect::<BTreeMap<_, _>>()
+            };
+            // Another measured balance may move particles between ranks.
+            let share = |rows: &BTreeMap<ParticleId, ([u64; 3], u64)>| {
+                let mut words = vec![0_i64; 4 * p.len()];
+                for (i, p) in p.iter().enumerate() {
+                    if let Some((force, level)) = rows.get(&p.id()) {
+                        for k in 0..3 {
+                            words[4 * i + k] = force[k] as i64;
+                        }
+                        words[4 * i + 3] = *level as i64;
+                    }
+                }
+                l.sum_slice(&mut words);
+                words
+            };
+            assert_eq!(share(&rows(&plain)), share(&rows(&both)));
+        });
+    }
 }
 
 #[test]

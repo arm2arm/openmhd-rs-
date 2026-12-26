@@ -1,11 +1,13 @@
 use super::*;
 use crate::{EntityId, ParticleId};
-use mhd_parallel::layout::LocalLayout;
+use mhd_parallel::{
+    layout::LocalLayout,
+    peers::{PeerLayout, current, local},
+};
 use std::num::NonZeroUsize;
 
-#[test]
-fn one_rank_repeats_the_serial_force_bits() {
-    let points: Vec<_> = (0..23)
+fn points() -> Vec<ComovingParticle> {
+    (0..23)
         .map(|i| {
             ComovingParticle::from_canonical_momentum(
                 ParticleId::new(EntityId::new(1, i)),
@@ -19,7 +21,12 @@ fn one_rank_repeats_the_serial_force_bits() {
             )
             .unwrap()
         })
-        .collect();
+        .collect()
+}
+
+#[test]
+fn one_rank_repeats_the_serial_force_bits() {
+    let points = points();
     for mesh in [
         ParticleMesh::new(5, 2.),
         ParticleMesh::new(8, 2.),
@@ -28,6 +35,7 @@ fn one_rank_repeats_the_serial_force_bits() {
     ] {
         let mesh = mesh.unwrap();
         let reference = mesh.mesh_forces(&points, 1.3).unwrap();
+        let energy = mesh.mesh_energy(&points, 1.3).unwrap().pairs();
         for n in [1, 3] {
             let layout = LocalLayout(NonZeroUsize::new(n).unwrap());
             let (field, stats) = mesh.distributed_mesh_forces(&layout, &points, 1.3).unwrap();
@@ -37,6 +45,51 @@ fn one_rank_repeats_the_serial_force_bits() {
             }
             assert_eq!(stats.fft_lines, 12 * mesh.side * mesh.side);
             assert_eq!(stats.sources, points.len());
+        }
+        for size in [1, 2, 5] {
+            for found in local::run(size, |rank| {
+                let layout = PeerLayout::new(current().unwrap());
+                let own = &points[block(points.len(), rank, size)];
+                mesh.distributed_mesh_energy(&layout, own, 1.3).unwrap()
+            }) {
+                assert_eq!(found.binding().to_bits(), energy.to_bits());
+            }
+        }
+    }
+}
+
+#[test]
+fn half_of_the_modes_gives_the_serial_force() {
+    let points = points();
+    for mesh in [
+        ParticleMesh::new(5, 2.),
+        ParticleMesh::new(8, 2.),
+        ParticleMesh::gaussian_split(31, 2., 0.01),
+        ParticleMesh::gaussian_split_tsc(32, 2., 0.01),
+    ] {
+        let mesh = mesh.unwrap();
+        let reference = mesh.mesh_forces(&points, 1.3).unwrap();
+        let most = (reference.iter().flatten()).fold(0., |most: f64, x| most.max(x.abs()));
+        let mut bits = None;
+        for size in [1, 2, 5, 9] {
+            let found = local::run(size, |rank| {
+                let layout = PeerLayout::new(current().unwrap());
+                let own = &points[block(points.len(), rank, size)];
+                let starts: Vec<_> = (0..=own.len()).collect();
+                let (force, work) = mesh
+                    .grouped_mesh_forces(&layout, own, &starts, 1.3)
+                    .unwrap();
+                (force, work.fft_lines)
+            });
+            let half = mesh.side / 2 + 1;
+            let lines: usize = found.iter().map(|(_, lines)| lines).sum();
+            assert_eq!(lines, 4 * mesh.side * (mesh.side + 2 * half));
+            let force: Vec<_> = found.into_iter().flat_map(|(force, _)| force).collect();
+            for (a, b) in force.iter().flatten().zip(reference.iter().flatten()) {
+                assert!((a - b).abs() < 1e-14 * most, "{a} {b}");
+            }
+            let found: Vec<_> = force.iter().flatten().map(|x| x.to_bits()).collect();
+            assert_eq!(*bits.get_or_insert(found.clone()), found);
         }
     }
 }

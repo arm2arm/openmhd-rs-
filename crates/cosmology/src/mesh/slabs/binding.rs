@@ -136,7 +136,7 @@ impl ParticleMesh {
         // Restore serial z, y, x order before accumulating. Broadcasting
         // two running scalars per rank avoids a full-grid gather or a
         // rank-dependent regrouping of the floating-point sum.
-        let terms = transpose_block(&exchange, &y, &z, modes, false, 8)?;
+        let terms = transpose_block(&exchange, &y, &z, modes, self.side, false, 8)?;
         let grid = self.inverse_kernel(&exchange, &z, &y, kernel)?;
         let lags = Lags::collect(l, &z, &grid);
         drop(grid);

@@ -135,7 +135,8 @@ impl Layout for Damaged<'_> {
         let step = self.call.get();
         self.call.set(step + 1);
         if step == self.target && self.rank() == 1 {
-            received[0][0] ^= 1;
+            let first = received.iter_mut().find_map(|row| row.first_mut());
+            *first.ok_or("no packet to damage")? ^= 1;
         }
         Ok(received)
     }
