@@ -4167,3 +4167,35 @@ This followed the first film of a barred galaxy without and with a black hole.
 **21:46 UTC · Codex in Orca (user)**
 
 > in parallel with multiple agents implement: sfr and Galactic winds
+
+**21:57 UTC · Codex in Orca (user)**
+
+> in parallel  what is #399 can we merge and close?
+
+**21:58 UTC · Codex in Orca (user)**
+
+> what about #400 can we close it too?
+
+**21:59 UTC · Codex in Orca (user)**
+
+> ok merge #472 when all checks are green
+
+**22:01 UTC · Codex in Orca (user)**
+
+> can u analyze issues: https://github.com/arm2arm/openmhd-rs-/issues
+
+**22:06 UTC · Codex in Orca (user)**
+
+> run the numerical tests on REANA and check MPI restart and wind energy conservation
+
+**22:07 UTC · Codex in Orca (user)**
+
+> are u finishing this: https://github.com/arm2arm/openmhd-rs-/issues/9
+
+**22:12 UTC · Codex in Orca (user)**
+
+> In parallel agent checks the current status of the project to see if we can run a fully hydrodynamic SFR + BH cosmological simulation for elliptical galaxy formation with supermassive black holes. same likw in Khalatyan et al paper
+
+**22:15 UTC · Codex in Orca (user)**
+
+> for wind simulations run isolated disk galaxy like MW, rotating formingba4 and spiral arms, etc. . evolution and show how from the side the sfr and winds are blowing away from disk

@@ -118,6 +118,11 @@ impl Universe {
     /// run in another order, which changes the last digits of later steps, so call
     /// this at times that do not depend on the number of processes.
     pub fn sort(&mut self) -> Result<(), CosmicError> {
+        if self.sources.is_some() {
+            return Err(CosmicError::Setup(
+                "star formation requires stable cell order",
+            ));
+        }
         let peers = current().filter(|_| self.divided.is_some());
         let peers = peers.as_deref();
         let (rank, size) = peers.map_or((0, 1), |p| (p.rank(), p.size()));

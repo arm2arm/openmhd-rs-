@@ -3,8 +3,11 @@
 //! Units: kpc, km/s and 10^10 solar masses. The unit of time is 0.978 Gyr.
 //!
 //! One step is a half kick, the gas step with the drift of the particles, the
-//! exchange between gas and stars, the growth of black holes, the change of the
-//! mesh, and a half kick with the new gravity. All matter takes the same step.
+//! exchange between gas and stars (including optional wind kicks), the growth
+//! of black holes, the change of the mesh, and a half kick with the new gravity.
+//! All matter takes the same step.
+
+pub mod wind;
 
 use crate::{
     gas::{Conserved, ENTROPY, Gas, GasError, OWED, least, sorted},
@@ -103,6 +106,7 @@ pub struct Stars {
     closure: Closure,
     cooling: Primordial,
     draws: RandomStars,
+    pub(crate) wind: Option<wind::State>,
 }
 
 impl Stars {
@@ -112,19 +116,54 @@ impl Stars {
     /// The threshold is that of ionized gas. The gas may hold any fraction of
     /// metals, but they do not cool it.
     pub fn new(seed: [u8; 32], mass: f64) -> Result<Self, IsmError> {
-        let cooling = Primordial::new(PhotoRates::ZERO, 0.0)?
-            .with_cold_gas()
-            .with_hot_gas();
-        let parameters = Parameters {
+        Self::with_wind(seed, mass, None)
+    }
+
+    pub(crate) fn original() -> Parameters {
+        Parameters {
             threshold_gas: ThresholdGas::Ionized,
             largest_metal_fraction: 1.0,
             ..Parameters::default()
+        }
+    }
+
+    /// Reserve part of the original supernova energy for a kinetic wind.
+    /// The thermal model and its density threshold both use the remainder.
+    pub fn with_wind(
+        seed: [u8; 32],
+        mass: f64,
+        model: Option<wind::Wind>,
+    ) -> Result<Self, IsmError> {
+        let cooling = Primordial::new(PhotoRates::ZERO, 0.0)?
+            .with_cold_gas()
+            .with_hot_gas();
+        let parameters = match model {
+            Some(wind) => wind.thermal(Self::original())?,
+            None => Self::original(),
         };
         Ok(Self {
             closure: Closure::new(parameters, parameters.threshold(&cooling)?)?,
             cooling,
             draws: RandomStars::new(seed, mass * MASS)?,
+            wind: model.map(|model| wind::State {
+                model,
+                seed,
+                target: mass,
+                credits_j: Vec::new(),
+                credited_j: 0.0,
+                launched: wind::Launch::default(),
+            }),
         })
+    }
+
+    /// Density threshold of this thermal model, kg/m³.
+    pub fn threshold(&self) -> f64 {
+        self.closure.threshold()
+    }
+
+    /// Kinetic feedback settings, if enabled.
+    pub fn wind(&self) -> Option<wind::Wind> {
+        self.wind.as_ref().map(|state| state.model)
     }
 
     /// Thermal energies per mass for [`Gas::floor`]: neutral gas of 10⁴ K and
@@ -138,10 +177,13 @@ impl Stars {
     }
 }
 
-/// Reasons for which a step was impossible. The state is that before the step.
+/// Reasons for which a step was impossible. A rejected wind plan rolls back
+/// the stellar source transaction. Earlier hydrodynamic substeps can already
+/// have advanced, so resume a failed full step from a saved state.
 #[derive(Clone, Debug, PartialEq)]
 pub enum SystemError {
     Gas(GasError),
+    Wind(IsmError),
     Gravity(String),
     /// The box has walls and joined sides, or [`crate::voronoi::Shear`].
     Box,
@@ -151,6 +193,7 @@ impl std::fmt::Display for SystemError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Gas(error) => error.fmt(formatter),
+            Self::Wind(error) => write!(formatter, "wind: {error}"),
             Self::Gravity(error) => write!(formatter, "gravity: {error}"),
             Self::Box => write!(formatter, "all sides must be of one kind"),
         }
@@ -331,11 +374,59 @@ impl System {
             potential: 0.0,
             deal: Deal::default(),
         };
+        let count = system.names.len();
+        if let Some(wind) = system.wind_mut() {
+            if !wind.credits_j.is_empty() {
+                return Err(SystemError::Wind(IsmError::InvalidInput(
+                    "reused wind reservoirs",
+                )));
+            }
+            wind.credits_j = vec![0.0; count];
+        }
         system.deal.united = true;
         system.deal_bodies();
         system.attract()?;
         system.pace = system.gas.prepare().courant;
         Ok(system)
+    }
+
+    pub(crate) fn wind_mut(&mut self) -> Option<&mut wind::State> {
+        self.stars.as_mut()?.wind.as_mut()
+    }
+
+    /// Energy held in each moving cell, in the same order as [`System::names`].
+    pub fn wind_credits_j(&self) -> Option<&[f64]> {
+        Some(&self.stars.as_ref()?.wind.as_ref()?.credits_j)
+    }
+
+    /// Cumulative wind budget. The replicated state already covers all ranks.
+    pub fn wind_budget(&self) -> Option<wind::Budget> {
+        Some(self.stars.as_ref()?.wind.as_ref()?.budget())
+    }
+
+    /// Instantaneous rate of locking mass into long-lived stars, solar masses
+    /// per year. Use the actual cold mass above the thermal model's threshold,
+    /// independently of the smooth step integral and random particle draws.
+    pub fn sfr_msun_per_year(&self) -> f64 {
+        (0..self.gas.len())
+            .map(|i| self.cell_sfr_msun_per_year(i))
+            .sum()
+    }
+
+    /// Contribution of one cell to the instantaneous locked stellar mass rate.
+    pub fn cell_sfr_msun_per_year(&self, i: usize) -> f64 {
+        let Some(stars) = &self.stars else {
+            return 0.0;
+        };
+        let cell = self.gas.cells[i];
+        let volume = self.gas.mesh.shapes[i].volume * LENGTH.powi(3);
+        let density = cell.mass * MASS / volume;
+        if density <= stars.threshold() || cell.tracers[1] <= 0.0 {
+            return 0.0;
+        }
+        let cold = cell.tracers[1] / cell.mass;
+        let rate = stars.closure.star_formation_rate(density, cold) * volume;
+        rate * (galaxy_ism::constants::GIGAYEAR / 1e9) / (MASS / 1e10)
     }
 
     /// All stars, dark matter and black holes.
@@ -543,7 +634,7 @@ impl System {
         noted("gas", || self.flow(dt))?;
         self.time = if last { end } else { self.time + dt };
         self.move_bodies(|body, _| body.position = shift(body.position, dt, body.velocity));
-        noted("stars", || self.form_stars(dt));
+        noted("stars", || self.form_stars(dt))?;
         noted("holes", || self.feed(dt));
         // About every fourth step of the gas.
         let pause = u64::from(4_u32.div_ceil(self.settings.gas_steps));
@@ -563,6 +654,9 @@ impl System {
     pub fn sort(&mut self) -> Result<(), SystemError> {
         let order = self.gas.sort()?;
         self.names = sorted(&order, &self.names);
+        if let Some(wind) = self.wind_mut() {
+            wind.credits_j = sorted(&order, &wind.credits_j);
+        }
         self.pull = sorted(&order, &self.pull);
         self.unite()?;
         if self.deal.end < self.bodies.len() {
@@ -617,9 +711,9 @@ impl System {
     }
 
     /// Cooling, star formation and supernovae in every cell.
-    fn form_stars(&mut self, dt: f64) {
+    fn form_stars(&mut self, dt: f64) -> Result<(), SystemError> {
         let Some(stars) = &self.stars else {
-            return;
+            return Ok(());
         };
         let model = Interstellar {
             closure: stars.closure,
@@ -660,6 +754,18 @@ impl System {
             let mixed = f64::from(u8::from(mixed));
             [a, b, c, d, e, f, mixed, kind, expected, star[0], star[1]]
         });
+        // A wind plan can still fail after drawing the particles. Keep the
+        // opening source state until all pairs have been accepted. The
+        // original thermal path has no extra cell copy.
+        let opening = stars.wind.as_ref().map(|_| {
+            (
+                self.gas.cells.clone(),
+                self.bodies.len(),
+                self.next_name,
+                self.ledger,
+            )
+        });
+        let mut sources = Vec::new();
         for (i, row) in outcomes.into_iter().enumerate() {
             let [
                 old_cold,
@@ -700,6 +806,9 @@ impl System {
             self.ledger.exchanged += (thermal - old_thermal) / ENERGY;
             self.ledger.metals += metals / MASS;
             self.ledger.expected += expected / MASS;
+            if stars.wind.is_some() && expected > 0.0 {
+                sources.push((i, expected));
+            }
             *q = Conserved {
                 mass,
                 momentum: scale(mass, velocity),
@@ -712,6 +821,19 @@ impl System {
                 ],
             };
         }
+        // map_dealt_rows has gathered the outcomes in cell order. Each rank
+        // applies the same paired source once to the reunited gas.
+        if let Some((cells, bodies, next_name, ledger)) = opening
+            && let Some(wind) = self.stars.as_mut().and_then(|stars| stars.wind.as_mut())
+            && let Err(error) = wind.apply(&mut self.gas, &self.names, &sources)
+        {
+            self.gas.cells = cells;
+            self.bodies.truncate(bodies);
+            self.next_name = next_name;
+            self.ledger = ledger;
+            return Err(SystemError::Wind(error));
+        }
+        Ok(())
     }
 
     /// Splits heavy cells and removes light ones.
@@ -808,6 +930,19 @@ impl System {
             .filter(|&cell| !gone[cell])
             .map(|cell| self.names[cell])
             .collect();
+        // Credits are source reservoirs attached to the sites. At an edit
+        // they move in the same volume fractions as the gas integrals.
+        let credits = self
+            .stars
+            .as_ref()
+            .and_then(|stars| stars.wind.as_ref())
+            .map(|wind| wind.credits_j.as_slice());
+        let mut pending = credits.map(|old| {
+            (0..count)
+                .filter(|&i| !gone[i])
+                .map(|i| old[i])
+                .collect::<Vec<_>>()
+        });
         for (cell, near) in &removed {
             let gains: Vec<f64> = near
                 .iter()
@@ -815,6 +950,8 @@ impl System {
                 .collect();
             let all: f64 = gains.iter().sum();
             let mut left = self.gas.cells[*cell];
+            let original = credits.map_or(0.0, |old| old[*cell]);
+            let mut remainder = original;
             for (&other, gain) in near.iter().zip(&gains) {
                 let share = if all > 0.0 {
                     gain / all
@@ -824,9 +961,17 @@ impl System {
                 let part = part_of(&self.gas.cells[*cell], share);
                 join(&mut cells[place[other]], &part, 1.0);
                 join(&mut left, &part, -1.0);
+                if let Some(reserve) = &mut pending {
+                    let piece = (original * share).min(remainder);
+                    reserve[place[other]] += piece;
+                    remainder -= piece;
+                }
             }
             // Rounding.
             join(&mut cells[place[near[0]]], &left, 1.0);
+            if let Some(reserve) = &mut pending {
+                reserve[place[near[0]]] += remainder;
+            }
         }
         for (k, (cell, _, near)) in added.iter().enumerate() {
             let (first, second) = (place[*cell], count - removed.len() + k);
@@ -837,15 +982,26 @@ impl System {
                 } else {
                     (other, first)
                 };
-                let part = part_of(&self.gas.cells[giver], gain.abs() / volume(giver));
+                let share = gain.abs() / volume(giver);
+                let part = part_of(&self.gas.cells[giver], share);
                 join(&mut cells[place[giver]], &part, -1.0);
                 join(&mut cells[taker], &part, 1.0);
+                if let (Some(old), Some(reserve)) = (credits, &mut pending) {
+                    let piece = (old[giver] * share).min(reserve[place[giver]]);
+                    reserve[place[giver]] -= piece;
+                    reserve[taker] += piece;
+                }
             }
             let (a, b) = (next.shapes[first].volume, next.shapes[second].volume);
             let whole = cells[first];
             let part = part_of(&whole, b / (a + b));
             join(&mut cells[first], &part, -1.0);
             cells.push(part);
+            if let Some(reserve) = &mut pending {
+                let piece = reserve[first] * (b / (a + b));
+                reserve[first] -= piece;
+                reserve.push(piece);
+            }
             names.push(self.next_name);
             self.next_name += 1;
         }
@@ -884,6 +1040,9 @@ impl System {
         }
         self.ledger.split += added.len() as u64;
         self.ledger.merged += gone.iter().filter(|gone| **gone).count() as u64;
+        if let (Some(wind), Some(pending)) = (self.wind_mut(), pending) {
+            wind.credits_j = pending;
+        }
         self.names = names;
         self.gas.sites = kept;
         self.gas.cells = cells;

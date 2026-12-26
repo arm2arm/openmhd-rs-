@@ -1,8 +1,13 @@
 //! Time of the steps from a saved state, and the digest of the last state.
 //!
-//! `galaxy-steps STATE LEVEL STEPS`
+//! `galaxy-steps STATE LEVEL STEPS [barred] [--sfr] [--wind-fraction F --wind-loading ETA]`
 //!
 //! `STATE` is a `restart.bin` of `galaxy` and `LEVEL` the one of that run.
+//! Pass the same wind options as in the original run. For a barred disk
+//! supply `barred` so the target stellar mass matches its lighter gas disk.
+
+#[path = "galaxy/options.rs"]
+mod options;
 
 use galaxy_sim::{
     models::Galaxy,
@@ -52,12 +57,25 @@ fn main() -> Result<(), Box<dyn Error>> {
 }
 
 pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
-    let [state, level, steps] = args else {
-        return Err("usage: galaxy-steps STATE LEVEL STEPS".into());
+    let options = options::parse(args)?;
+    let Some(([state, level, steps], kind)) = options.positional.split_first_chunk() else {
+        return Err(
+            "usage: galaxy-steps STATE LEVEL STEPS [barred] [--sfr] [--wind-fraction F --wind-loading ETA]"
+                .into(),
+        );
+    };
+    let galaxy = match kind {
+        [] => Galaxy::default(),
+        [name] if name == "barred" => Galaxy::barred(),
+        _ => return Err("expected barred after STEPS".into()),
     };
     let (level, steps): (u32, usize) = (level.parse()?, steps.parse()?);
-    let cell_mass = Galaxy::default().gas_mass / (20_000 * 4_usize.pow(level - 1)) as f64;
-    let stars = Stars::new(*b"openmhd-rs galaxy 24 December 26", cell_mass)?;
+    let cell_mass = galaxy.gas_mass / (20_000 * 4_usize.pow(level - 1)) as f64;
+    let stars = Stars::with_wind(
+        *b"openmhd-rs galaxy 24 December 26",
+        cell_mass,
+        options.wind,
+    )?;
     let mut system = System::from_bytes(&std::fs::read(state)?, Some(stars))?;
     println!(
         "cells {} bodies {}",
@@ -75,6 +93,10 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
     let digest = Sha256::digest(system.to_bytes());
     println!("time {:.17e} seconds per step {seconds:.4}", system.time);
     println!("energy {:.12e}", system.totals().energy());
+    if options.sfr || options.wind.is_some() {
+        println!("sfr_instant_msun_yr {:.17e}", system.sfr_msun_per_year());
+        println!("wind {:?}", system.wind_budget());
+    }
     println!("digest {digest:x}");
     Ok(())
 }

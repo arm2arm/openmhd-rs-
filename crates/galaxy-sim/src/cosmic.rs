@@ -7,6 +7,9 @@
 //! of the gas (Martel & Shapiro 1998, MNRAS 297, 467), so [`Gas`] solves them
 //! as they are. Gravity pulls with du/dt = g / a, where g is the acceleration
 //! in the comoving box.
+//!
+//! [`Universe::enable_stars`] adds the opt-in single-process G3 source.
+//! See `docs/galaxy/COSMIC_STARS.md` for units, splitting and restart.
 
 use crate::{
     gas::{Gas, GasError, OWED},
@@ -26,6 +29,8 @@ use std::num::NonZeroUsize;
 
 mod order;
 pub(crate) use order::hilbert;
+mod stars;
+pub use stars::{SourceBudget, Star, StarConfig, StellarSources};
 
 /// The only ratio of specific heats for which the expansion drops out.
 pub const GAMMA: f64 = 5.0 / 3.0;
@@ -71,6 +76,11 @@ pub struct Dark {
 pub enum CosmicError {
     Gas(GasError),
     Gravity(String),
+    Source {
+        cell: usize,
+        error: galaxy_ism::IsmError,
+    },
+    Wind(galaxy_ism::IsmError),
     /// The box is not a periodic cube, or γ is not 5/3.
     Setup(&'static str),
 }
@@ -80,6 +90,8 @@ impl std::fmt::Display for CosmicError {
         match self {
             Self::Gas(error) => error.fmt(formatter),
             Self::Gravity(error) => write!(formatter, "gravity: {error}"),
+            Self::Source { cell, error } => write!(formatter, "source in cell {cell}: {error}"),
+            Self::Wind(error) => write!(formatter, "stellar wind: {error}"),
             Self::Setup(what) => write!(formatter, "setup: {what}"),
         }
     }
@@ -99,7 +111,7 @@ pub struct Energy {
     pub thermal: f64,
     /// Energy that the gas has not yet received as heat. See [`Gas::faint`].
     pub owed: f64,
-    /// Gas and dark matter.
+    /// Gas, dark matter and stars.
     pub kinetic: f64,
     /// Of the comoving box, without the factor a.
     pub potential: f64,
@@ -111,17 +123,19 @@ pub struct Universe {
     pub accuracy: Accuracy,
     pub gas: Gas,
     pub dark: Vec<Dark>,
+    sources: Option<Box<StellarSources>>,
     /// Scale factor.
     pub a: f64,
     pub steps: u64,
     /// Steps of the gas that were refused and repeated with half the length.
     pub repeated: u64,
     /// Integral of a dW, where W is the potential energy of the comoving box.
-    /// Thermal, owed and kinetic energy plus this stay constant.
+    /// With stars, also account for the scaled source and binding changes
+    /// in [`SourceBudget`].
     pub released: f64,
     /// Smallest cell size over signal speed at the last step of the gas.
     pace: f64,
-    /// g of the own cells, then of the own dark matter.
+    /// g of the own cells, then dark matter, then stars in birth order.
     pull: Vec<Vec3>,
     potential: f64,
     /// Scale factor for which `potential` was found.
@@ -186,7 +200,7 @@ impl Universe {
         gas: Gas,
         dark: Vec<Dark>,
     ) -> Result<Self, CosmicError> {
-        Self::with(background, accuracy, a, gas, dark, None)
+        Self::with(background, accuracy, a, gas, dark, None, None)
     }
 
     fn with(
@@ -196,6 +210,7 @@ impl Universe {
         mut gas: Gas,
         dark: Vec<Dark>,
         divided: Option<usize>,
+        sources: Option<Box<StellarSources>>,
     ) -> Result<Self, CosmicError> {
         let width = gas.domain.width;
         if gas.domain.periodic != [true; 3] || width != [width[0]; 3] {
@@ -213,6 +228,7 @@ impl Universe {
             accuracy,
             gas,
             dark,
+            sources,
             a,
             steps: 0,
             repeated: 0,
@@ -245,7 +261,7 @@ impl Universe {
         if !peers::agree(own && gas.part().is_some()) {
             return Err(CosmicError::Setup("wrong parts of a divided box"));
         }
-        Self::with(background, accuracy, a, gas, dark, Some(count))
+        Self::with(background, accuracy, a, gas, dark, Some(count), None)
     }
 
     /// Finds g at the present positions, and with `weigh` the potential energy.
@@ -404,21 +420,22 @@ impl Universe {
         all: impl FnOnce(Vec<[f64; 6]>) -> Result<Vec<Vec<f64>>, String>,
     ) -> Result<Found, String> {
         let gas = &self.gas;
-        let count = gas.len() + self.dark.len();
-        let mass = |i: usize| match i.checked_sub(gas.len()) {
-            None => gas.cells[i].mass,
-            Some(k) => self.dark[k].mass,
+        let stars = self.stars();
+        let count = gas.len() + self.dark.len() + stars.len();
+        let point = |k: usize| match k.checked_sub(self.dark.len()) {
+            None => (self.dark[k].mass, self.dark[k].position),
+            Some(j) => (stars[j].mass, stars[j].position),
         };
         let matter = |which: &[usize]| -> Result<Vec<ComovingParticle>, String> {
             which
                 .par_iter()
                 .map(|&i| {
-                    let position = match i.checked_sub(gas.len()) {
-                        None => gas.domain.wrap(gas.center(i)),
-                        Some(k) => self.dark[k].position,
+                    let (mass, position) = match i.checked_sub(gas.len()) {
+                        None => (gas.cells[i].mass, gas.home(i)),
+                        Some(k) => point(k),
                     };
                     let id = ParticleId::new(EntityId::new(0, i as u64));
-                    ComovingParticle::from_canonical_momentum(id, mass(i), position, [0.0; 3])
+                    ComovingParticle::from_canonical_momentum(id, mass, position, [0.0; 3])
                 })
                 .collect::<Result<_, _>>()
                 .map_err(failed)
@@ -459,7 +476,11 @@ impl Universe {
             for row in words.as_chunks::<6>().0 {
                 let i = row[0] as usize;
                 pull[i] = [row[1], row[2], row[3]];
-                short += mass(i) * row[4];
+                let mass = match i.checked_sub(gas.len()) {
+                    None => gas.cells[i].mass,
+                    Some(k) => point(k).0,
+                };
+                short += mass * row[4];
                 loads[i] = (rank, row[5]);
             }
         }
@@ -544,8 +565,12 @@ impl Universe {
             })
         });
         let [kinetic] = self.sum([gas[2]], |[sum]| {
-            let parts = self.dark.iter();
-            let parts = parts.map(|p| 0.5 * p.mass * dot(p.velocity, p.velocity));
+            let parts = self
+                .dark
+                .iter()
+                .map(|p| (p.mass, p.velocity))
+                .chain(self.stars().iter().map(|p| (p.mass, p.velocity)));
+            let parts = parts.map(|(mass, v)| 0.5 * mass * dot(v, v));
             [parts.fold(sum, |sum, part| sum + part)]
         });
         (energy.thermal, energy.owed, energy.kinetic) = (gas[0], gas[1], kinetic);
@@ -565,7 +590,7 @@ impl Universe {
         }
     }
 
-    /// Total momentum of gas and dark matter, and the sum of its sizes.
+    /// Total canonical momentum of all matter, and the sum of its sizes.
     pub fn momentum(&self) -> (Vec3, f64) {
         let add = |[x, y, z, size]: [f64; 4], p: Vec3| {
             let [x, y, z] = shift([x, y, z], 1.0, p);
@@ -577,7 +602,8 @@ impl Universe {
         });
         let [x, y, z, size] = self.sum(sums, |sums| {
             let dark = self.dark.iter().map(|p| scale(p.mass, p.velocity));
-            dark.fold(sums, add)
+            let stars = self.stars().iter().map(|p| scale(p.mass, p.velocity));
+            dark.chain(stars).fold(sums, add)
         });
         ([x, y, z], size)
     }
@@ -607,7 +633,7 @@ impl Universe {
         self.divided.unwrap_or(self.dark.len())
     }
 
-    /// Accelerations g of the own cells, then of the own dark matter.
+    /// Accelerations g of the own cells, then dark matter, then stars.
     pub fn pull(&self) -> &[Vec3] {
         &self.pull
     }
@@ -644,10 +670,22 @@ impl Universe {
             .par_iter_mut()
             .zip(dark)
             .for_each(|(p, g)| p.velocity = shift(p.velocity, factor, *g));
+        if let Some(sources) = &mut self.sources {
+            for (p, g) in sources.stars.iter_mut().zip(&dark[self.dark.len()..]) {
+                p.velocity = shift(p.velocity, factor, *g);
+            }
+        }
     }
 
     /// Advances by one step that ends at the scale factor `end` at the latest.
     pub fn step(&mut self, end: f64) -> Result<(), CosmicError> {
+        if self.sources.is_some() {
+            return self.step_with_sources(end);
+        }
+        self.advance(end)
+    }
+
+    fn advance(&mut self, end: f64) -> Result<(), CosmicError> {
         let longest = self.longest()?;
         let next = if (end / self.a).ln() <= longest * (1.0 + 1e-9) {
             end
@@ -665,8 +703,13 @@ impl Universe {
         self.dark
             .par_iter_mut()
             .for_each(|p| p.position = domain.wrap(shift(p.position, drift, p.velocity)));
+        if let Some(sources) = &mut self.sources {
+            for p in &mut sources.stars {
+                p.position = domain.wrap(shift(p.position, drift, p.velocity));
+            }
+        }
         self.a = next;
-        self.attract(next >= WEIGHED * self.weighed || next == end)?;
+        self.attract(self.sources.is_some() || next >= WEIGHED * self.weighed || next == end)?;
         self.kick(last);
         self.steps += 1;
         Ok(())

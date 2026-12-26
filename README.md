@@ -10,6 +10,9 @@ At 64³ the field errors are 0.170–1.958%. The paired divergence checks pass. 
 raw rule fails in eight families. The [method limits](docs/CORE_SOLVER_LIMITS.md#changes-up-to-26-december-2026)
 include gauge convergence, stronger collapse and replicated magnetic state.
 The star-forming galaxies, expanding gas boxes and dust discs use a separate solver without magnetic fields.
+The [stellar source experiment](docs/galaxy/COSMIC_STARS.md) adds cooling and star formation to
+a single-process expanding box with zero UV. [Kinetic feedback](docs/galaxy/KINETIC_WINDS.md)
+uses a share of the same supernova budget in isolated galaxies and in that box.
 
 The [M5 scientific release](docs/M5_RELEASE.md) archives the core evidence.
 The subsequent [ideal-MHD shearing box](benchmarks/discs/magnetic-shear/README.md)

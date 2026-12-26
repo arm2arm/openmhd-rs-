@@ -1,6 +1,6 @@
 //! One disk galaxy alone, or two that merge, with star formation and feedback.
 //!
-//! `galaxy {alone|merger|barred} LEVEL END_GYR HOURS FOLDER [HOLE [START]]`
+//! `galaxy {alone|merger|barred} LEVEL END_GYR HOURS FOLDER [HOLE [START]] [--sfr] [--wind-fraction F --wind-loading ETA]`
 //!
 //! `LEVEL` 1 has 20,000 gas cells per galaxy. Each level has four times more of
 //! everything. The run goes on from `FOLDER/restart.bin` if that exists, and
@@ -15,10 +15,25 @@
 //!
 //! With `HOLE`, each galaxy starts with a black hole of that many solar masses at
 //! its centre, and `FOLDER/holes.tsv` gets a row for every hole and step.
+//!
+//! `--sfr` adds `feedback.tsv` with the instantaneous net star formation rate,
+//! cumulative expected and drawn stellar masses and the wind budget. The
+//! historical `history.tsv` rates are averages over the preceding 5 Myr.
+//! Supplying both wind flags also writes this table and enables experimental
+//! hydrodynamically coupled stellar feedback. Repeat both flags on restart.
+//! F reserves a fraction of supernova energy. ETA is the target mass launched
+//! per mass locked into stars. Gas stays on the mesh. Events can count the
+//! same gas again, and the closed box supplies no measurement of escape.
+//!
+//! Example with illustrative parameters, also usable with `merger`:
+//! `cargo run -p galaxy-sim --release --example galaxy -- alone 1 0.05 1 run --wind-fraction 0.1 --wind-loading 2`
+
+#[path = "galaxy/options.rs"]
+mod options;
 
 use galaxy_sim::{
     models::{Counts, Galaxy, Matter, assemble, parabola},
-    system::{Body, GIGAYEARS, Kind, Settings, Stars, System},
+    system::{Body, ENERGY, GIGAYEARS, Kind, MASS, Settings, Stars, System, wind::Wind},
     vector::{norm, scale, shift, sub},
 };
 use mhd_parallel::peers;
@@ -35,12 +50,13 @@ const WIDTH: f64 = 500.0;
 const ROW: f64 = 0.005 / GIGAYEARS;
 const SEED: [u8; 32] = *b"openmhd-rs galaxy 24 December 26";
 
-fn start(
+pub(crate) fn start(
     galaxy: Galaxy,
     merger: bool,
     level: u32,
     hole: f64,
     first: u64,
+    wind: Option<Wind>,
 ) -> Result<System, Box<dyn Error>> {
     let more = 4_usize.pow(level - 1);
     let counts = Counts {
@@ -77,7 +93,7 @@ fn start(
     };
     // Hot gas of a million kelvin and 3e-7 hydrogen nuclei per cm^3.
     let (mut gas, bodies) = assemble(galaxies, WIDTH, 1e-9, 2.1e4)?;
-    let stars = Stars::new(SEED, cell_mass)?;
+    let stars = Stars::with_wind(SEED, cell_mass, wind)?;
     gas.floor = stars.floor();
     let settings = Settings {
         gravity: galaxy_sim::system::GRAVITY,
@@ -202,8 +218,9 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
     let writes = peers::current().is_none_or(|peers| peers.rank() == 0);
     let ([kind, level, end, hours, folder], rest) = args
         .split_first_chunk()
-        .ok_or("usage: galaxy {alone|merger|barred} LEVEL END_GYR HOURS FOLDER [HOLE [START]]")?;
-    let (hole, first): (f64, u64) = match rest {
+        .ok_or("usage: galaxy {alone|merger|barred} LEVEL END_GYR HOURS FOLDER [HOLE [START]] [--sfr] [--wind-fraction F --wind-loading ETA]")?;
+    let options = options::parse(rest)?;
+    let (hole, first): (f64, u64) = match options.positional {
         [] => (0.0, 1),
         [mass] => (mass.parse()?, 1),
         [mass, first] => (mass.parse()?, first.parse()?),
@@ -229,9 +246,23 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
     let (saved, history) = (folder.join("restart.bin"), folder.join("history.tsv"));
     let mut system = if saved.exists() {
         let cell_mass = galaxy.gas_mass / (20_000 * 4_usize.pow(level - 1)) as f64;
-        System::from_bytes(&std::fs::read(&saved)?, Some(Stars::new(SEED, cell_mass)?))?
+        let stars = Stars::with_wind(SEED, cell_mass, options.wind)?;
+        System::from_bytes(&std::fs::read(&saved)?, Some(stars))?
     } else {
-        start(galaxy, merger, level, hole, first)?
+        start(galaxy, merger, level, hole, first, options.wind)?
+    };
+    let mut feedback = if options.sfr || options.wind.is_some() {
+        let (mut file, new) = table(&folder.join("feedback.tsv"), writes)?;
+        if new {
+            writeln!(
+                file,
+                "gyr\tsteps\tsfr_instant_msun_yr\texpected_locked_msun\tdrawn_msun\tthreshold_kg_m3\t\
+                 wind_fraction\twind_loading\tevents\tlaunched_msun\tcredited_j\tspent_j\tpending_j"
+            )?;
+        }
+        Some((file, new))
+    } else {
+        None
     };
     let (mut rows, fresh) = table(&history, writes)?;
     if fresh {
@@ -286,6 +317,34 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
             }
         }
         system.unite()?;
+        let budget = system.wind_budget().unwrap_or_default();
+        if let Some((file, new)) = &mut feedback
+            && (row > resumed || *new)
+        {
+            let wind = budget.launched;
+            let stars = system
+                .stars
+                .as_ref()
+                .ok_or("missing star formation model")?;
+            writeln!(
+                file,
+                "{:.8}\t{}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}\t{}\t{:.17e}\t{:.17e}\t{:.17e}\t{:.17e}",
+                system.time * GIGAYEARS,
+                system.steps,
+                system.sfr_msun_per_year(),
+                system.ledger.expected * 1e10,
+                system.ledger.drawn * 1e10,
+                stars.threshold(),
+                options.wind.map_or(0.0, Wind::fraction),
+                options.wind.map_or(0.0, Wind::loading),
+                wind.events,
+                wind.launched_kg / MASS * 1e10,
+                budget.credited_j,
+                wind.spent_j,
+                budget.pending_j,
+            )?;
+            *new = false;
+        }
         if row > resumed || fresh {
             let (t, l) = (system.totals(), system.ledger);
             // Solar masses per year.
@@ -310,7 +369,8 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
                 t.gas,
                 t.metals - l.metals,
                 t.energy(),
-                t.energy() - l.exchanged - system.gas.added - l.fed + l.swallowed,
+                t.energy() - l.exchanged - system.gas.added - l.fed + l.swallowed
+                    - budget.launched.spent_j / ENERGY,
                 norm(t.momentum) / t.momenta,
                 l.mixed,
                 l.refused,
