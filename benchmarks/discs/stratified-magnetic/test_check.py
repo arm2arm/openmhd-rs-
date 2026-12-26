@@ -44,6 +44,15 @@ class Checks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 refinement.compare(clean)
 
+    def test_mismatched_comparison_source(self):
+        import refinement
+        path = self.root / "induction" / "states.json"
+        states = json.loads(path.read_text())
+        states["channel24"]["checkpoints"][-1] = states["channel48"]["checkpoints"][-1]
+        path.write_text(json.dumps(states))
+        with self.assertRaises(ValueError):
+            refinement.load(self.root)
+
     def test_bad_evolution(self):
         path = self.root / "cases/channel24.txt"
         before = path.read_text().splitlines()

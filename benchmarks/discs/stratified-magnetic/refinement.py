@@ -2,6 +2,8 @@
 """Replay the three-dimensional magnetic refinement and separate time-step errors."""
 import contextlib
 import io
+import json
+import re
 import sys
 
 import controls
@@ -13,18 +15,29 @@ FINE = [(case, n) for case in DYNAMIC for n in GRIDS[2:]] + [(case+"-half", 96) 
 
 def load(root):
     base, fine = root / "integrated", root / "refinement"
+    repeat = root / "induction"
     verify(root)
     verify(base, source="be1451ec")
     verify(fine, source="1a5f3bd0", cases=FINE)
-    for folder in (base, fine):
+    verify(repeat, source="22cb6fc6")
+    for folder in (base, fine, repeat):
         with contextlib.redirect_stdout(io.StringIO()):
             controls.report(folder / "controls")
+    physical = json.loads((repeat / "states.json").read_text())
+    require(set(physical) == {f"{c}{n}" for c, n in CASES}, "missing or extra endpoint")
+    records = [json.loads((folder / "manifest.json").read_text())["records"]
+               for folder in (root, base, repeat)]
     result = {}
     count = 0
     for case, n in CASES:
         path = f"cases/{case}{n}.txt"
         data = read(root / path, case, n)
-        require(data == read(base / path, case, n), f"old measurements changed in {path}")
+        require(data == read(base / path, case, n) == read(repeat / path, case, n),
+                f"old measurements changed in {path}")
+        item = physical[f"{case}{n}"]
+        require(item["checkpoints"] == [m[path]["checkpoint_sha256"] for m in records]
+                and re.fullmatch("[0-9a-f]{64}", item["physical_state_sha256"]),
+                f"unmatched checkpoint for {path}")
         count += len(data)
         if case in DYNAMIC:
             result[case, n] = data

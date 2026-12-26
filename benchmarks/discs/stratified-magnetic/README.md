@@ -212,6 +212,20 @@ checked. Use `python3 -B refinement.py` to replay the checks and
 accepts `cooled` and `adiabatic` for the extra 72 and 144 plane cases,
 and `cooled-half` and `adiabatic-half` for the 96-plane time checks.
 
+The [induction update](rows/induction/manifest.json) at 22cb6fc6
+changed the electric field in the periodic solver. We repeated all
+17 original cases on this build. The 137 samples match exactly on
+all three builds. For each endpoint, every byte from the mesh dimensions
+through the work integrals and final cells agrees. The build identifiers
+and file checksums differ. The [comparison record](rows/induction/states.json)
+links each physical state to the three original checkpoint digests.
+To reconstruct it with NumPy, supply three directories of sealed
+`CASEn.bin` files in revision order.
+
+```sh
+python3 -B fields.py --compare 506fa3d7 be1451ec 22cb6fc6
+```
+
 ## Stopped run and replay
 
 The [first version](rows/first/manifest.json) stopped its

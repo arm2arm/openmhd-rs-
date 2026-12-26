@@ -122,7 +122,39 @@ def check(file, root, case, n, profiles=None):
     return max(abs(v-row[k]) for k, v in checks.items())
 
 
+def compare_builds(directories):
+    """Compare every byte after the two build fingerprints inside each sealed state."""
+    roots = (ROOT, ROOT / "integrated", ROOT / "induction")
+    require(len(directories) == len(roots), "expected three directories of checkpoints")
+    result = {}
+    for case, n in CASES:
+        key = f"{case}{n}"
+        bodies, inputs = [], []
+        for source, folder in zip(roots, directories):
+            raw = (Path(folder) / (key + ".bin")).read_bytes()
+            receipt = json.loads((source / "manifest.json").read_text())["records"][f"cases/{key}.txt"]
+            digest = hashlib.sha256(raw).hexdigest()
+            require(digest == receipt["checkpoint_sha256"], "unexpected checkpoint")
+            inputs.append(digest)
+            outer = State(raw, 0x5354524154440001)
+            require(outer.block().decode() == case and outer.integer() == n, "wrong case")
+            tick = outer.integer()
+            record = (source / "cases" / (key + ".txt")).read_text().splitlines()[-2].split()
+            payload = outer.block()
+            require(not outer.read() and tick == int(record[1])
+                    and hashlib.sha256(payload).hexdigest() == record[-1], "wrong endpoint")
+            state = State(payload, 0x5348454152000004)
+            require(len(state.block()) == 32 and len(state.block()) == 32, "invalid build identity")
+            bodies.append(state.read())
+        require(bodies[0] and bodies[0] == bodies[1] == bodies[2], f"state changed in {key}")
+        result[key] = {"checkpoints": inputs, "physical_state_sha256": hashlib.sha256(bodies[0]).hexdigest()}
+    return result
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--compare"]:
+        print(json.dumps(compare_builds(sys.argv[2:]), indent=2, sort_keys=True))
+        sys.exit(0)
     profiles = {}
     for case, n in CASES:
         name = f"{case}{n}"
