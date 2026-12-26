@@ -54,7 +54,10 @@ impl Case<'_> {
         matches!(self.name, "channel" | "half")
     }
     fn disturbed(self) -> bool {
-        matches!(self.name, "cooled" | "adiabatic")
+        matches!(
+            self.name,
+            "cooled" | "adiabatic" | "cooled-half" | "adiabatic-half"
+        )
     }
     fn vertical(self) -> f64 {
         if self.channel() {
@@ -92,7 +95,7 @@ impl Case<'_> {
         };
         let disc = Disc {
             gravity: Gravity::Stratified { g, nu },
-            beta: (self.name == "cooled").then_some(10.),
+            beta: matches!(self.name, "cooled" | "cooled-half").then_some(10.),
             regularize: true,
         };
         ShearingBox::new_disc(c, disc, |[x, y, height]| {
@@ -219,7 +222,8 @@ impl Case<'_> {
 
     fn evolve(self, end: usize, input: &str, output: &str) -> Result<(), String> {
         let root = peers::current().is_none_or(|p| p.rank() == 0);
-        let block = self.n * 5 / 2 * if self.name == "half" { 2 } else { 1 };
+        let half = matches!(self.name, "half" | "cooled-half" | "adiabatic-half");
+        let block = self.n * 5 / 2 * if half { 2 } else { 1 };
         let (mut s, start) = if input == "-" {
             (self.start()?, 0)
         } else {
@@ -277,11 +281,19 @@ impl Case<'_> {
 }
 
 pub fn run(args: &[String]) -> Result<(), String> {
-    let help = "stratified-disc gaussian|slab|toroidal|channel|half|cooled|adiabatic N THREADS QUARTER_TICKS [INPUT OUTPUT]";
+    let help = "stratified-disc gaussian|slab|toroidal|channel|half|cooled|adiabatic|cooled-half|adiabatic-half N THREADS QUARTER_TICKS [INPUT OUTPUT]";
     if !matches!(args.len(), 4 | 6)
         || !matches!(
             args[0].as_str(),
-            "gaussian" | "slab" | "toroidal" | "channel" | "half" | "cooled" | "adiabatic"
+            "gaussian"
+                | "slab"
+                | "toroidal"
+                | "channel"
+                | "half"
+                | "cooled"
+                | "adiabatic"
+                | "cooled-half"
+                | "adiabatic-half"
         )
     {
         return Err(help.into());
@@ -293,7 +305,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
     };
     let workers = number(2)?;
     let end = number(3)?;
-    if !matches!(case.n, 24 | 48 | 96) || workers == 0 || !(1..=8).contains(&end) {
+    let grid = matches!(case.n, 24 | 48 | 96) || (case.disturbed() && matches!(case.n, 72 | 144));
+    if !grid || workers == 0 || !(1..=8).contains(&end) {
         return Err(help.into());
     }
     let path = |i| args.get(i).map_or("-", String::as_str);

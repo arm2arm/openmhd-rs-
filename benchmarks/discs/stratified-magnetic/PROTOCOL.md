@@ -117,3 +117,33 @@ velocity traces, all interior flux rules and the timestep rejection.
 Repeat the six controls and the complete 17-case suite at the originally
 registered steps. Do not substitute the successful half-step diagnostic
 for the stopped channel.
+
+## Refinement of the short three-dimensional disturbance
+
+Registered on 26 December after the original 17 cases, before running
+any finer three-dimensional disturbance. The 24 and 48 plane results
+meet the gas limits but give a factor of 2.60 in final transverse field
+energy with cooling. Keep those data and their original criteria.
+For the initial component sin(π(x+y)), background shear alone raises
+kₓ to 2.5π by t = 1. Its radial wavelength then spans only 3.2 and
+6.4 cells on those meshes. This kinematic estimate does not identify
+the cause of the change in energy.
+
+Repeat the disturbed cases cooled and adiabatic through t = 1 on
+24² × 72, 32² × 96 and 48² × 144 cells. At 96 planes also run each
+case with half steps. Change no other input. The six controls, process
+layout test and comparison of the original 17 cases at the integrated
+solver revision precede the new cases. Verify that only the driver
+options change and check the two new half-step paths. Use the same
+quarter-time measurements, budget, positivity, vertical flux, gravity
+work, field, heat and gas limits. Do not extend these cases into
+stratified turbulence.
+
+For each thermal model compare volume mean (Bx² + By²)/2 at t = 1.
+For a pair a,b define the difference as |E_a − E_b| / E_b with
+the finer result second. Require the 96 to 144 difference to be
+smaller than the 48 to 72 difference and below 5%. Require the 96
+plane step to half-step change below 1% in that energy, mean pressure
+and RMS height. Report both differences even if a limit fails.
+Compare density and field support, linear growth and this weak magnetic
+response separately. No nonlinear transport criterion is involved.

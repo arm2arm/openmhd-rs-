@@ -4143,3 +4143,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **18:36 UTC · Codex in Orca (user)**
 
 > ok now fix MRI saturation and energy conservation then validate stratified magnetic discs
+
+**19:23 UTC · Codex in Orca (user)**
+
+> show milestones progress for M6a
