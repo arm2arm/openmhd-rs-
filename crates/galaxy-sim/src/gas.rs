@@ -824,12 +824,13 @@ impl Gas {
             map_rows(mesh.len(), GRAIN, missing)
         };
         let missing = missing.into_flattened();
+        // The volumes balance for any weights. Those of single precision need less memory.
         let weight = |index: u32| {
             let face = &mesh.faces[index as usize];
             if face.right == WALL {
                 0.0
             } else {
-                face.area / norm(face.offset)
+                (face.area / norm(face.offset)) as f32
             }
         };
         // Many short loops in a row. A worker thread starts them sooner.
@@ -847,7 +848,7 @@ impl Gas {
                 if face.right == WALL {
                     0.0
                 } else {
-                    weight(index) * (x[face.left as usize] - x[face.right as usize])
+                    f64::from(weight(index)) * (x[face.left as usize] - x[face.right as usize])
                 }
             })
             .collect()
@@ -1153,62 +1154,108 @@ pub(crate) fn least(floor: [f64; 2], q: &Conserved) -> f64 {
     floor[0] * (q.mass - cold) + floor[1] * cold
 }
 
-/// The own cells and the weights of the faces between them.
-struct Graph {
-    own: Range<usize>,
-    /// Number of cells, with copies.
-    count: usize,
-    /// For each own cell, where its entries begin in `sides`.
-    starts: Vec<usize>,
-    /// Weight of a face and the cell on its other side, or [`WALL`].
-    sides: Vec<(f64, u32)>,
-    /// Sum of the weights of a cell.
-    diagonal: Vec<f64>,
-    volumes: Vec<f64>,
-}
-
 /// Cells whose products are added before the sums of all pieces are. The
 /// rounding of a sum then does not depend on the threads.
 const PIECE: usize = 1024;
 
+/// The faces of up to [`PIECE`] cells in a row. A face between two of them is stored
+/// once, with the later cell.
+#[derive(Default)]
+struct Piece {
+    /// For each cell, where its entries end in `inner` and in `outer`.
+    ends: Vec<[u32; 2]>,
+    /// Place of the earlier cell in the piece, and the weight of the face.
+    inner: Vec<u16>,
+    inner_weights: Vec<f32>,
+    /// Place of a cell of another piece in the mesh.
+    outer: Vec<u32>,
+    outer_weights: Vec<f32>,
+}
+
+impl Piece {
+    /// For each cell the entries of the two kinds.
+    fn rows(&self) -> impl DoubleEndedIterator<Item = [Range<usize>; 2]> + ExactSizeIterator {
+        (0..self.ends.len()).map(|k| {
+            let from = k.checked_sub(1).map_or([0; 2], |k| self.ends[k]);
+            [0, 1].map(|i| from[i] as usize..self.ends[k][i] as usize)
+        })
+    }
+
+    fn inner(&self, range: Range<usize>) -> impl Iterator<Item = (usize, f64)> {
+        let places = self.inner[range.clone()].iter();
+        let weights = &self.inner_weights[range];
+        // Less than PIECE already. This spares the check of the bounds.
+        places
+            .zip(weights)
+            .map(|(&j, &w)| (usize::from(j) % PIECE, f64::from(w)))
+    }
+
+    fn outer(&self, range: Range<usize>) -> impl Iterator<Item = (usize, f64)> {
+        let places = self.outer[range.clone()].iter();
+        let weights = &self.outer_weights[range];
+        places
+            .zip(weights)
+            .map(|(&j, &w)| (j as usize, f64::from(w)))
+    }
+}
+
+/// The own cells and the weights of the faces between them. All reads of an
+/// iteration come from the main memory, so the entries are small.
+struct Graph {
+    own: Range<usize>,
+    /// Number of cells, with copies.
+    count: usize,
+    pieces: Vec<Piece>,
+    /// Sum of the weights of a cell, and its inverse.
+    diagonal: Vec<[f64; 2]>,
+    volumes: Vec<f64>,
+}
+
 impl Graph {
-    fn new(mesh: &Mesh, own: Range<usize>, weight: impl Fn(u32) -> f64 + Sync) -> Self {
-        let count = own.len();
-        let mut starts = Vec::with_capacity(count + 1);
-        starts.push(0);
-        for cell in 0..count {
-            starts.push(starts[cell] + mesh.faces_of(own.start + cell).len());
-        }
-        let mut sides = vec![(0.0, WALL); starts[count]];
-        let mut rows = Vec::with_capacity(count.div_ceil(PIECE));
-        let mut rest = &mut sides[..];
-        for first in (0..count).step_by(PIECE) {
-            let last = (first + PIECE).min(count);
-            let (row, more) = rest.split_at_mut(starts[last] - starts[first]);
-            rows.push(row);
-            rest = more;
-        }
-        let mut diagonal = vec![0.0; count];
-        rows.into_par_iter()
-            .zip(diagonal.par_chunks_mut(PIECE))
+    /// A face at a wall has no weight.
+    fn new(mesh: &Mesh, own: Range<usize>, weight: impl Fn(u32) -> f32 + Sync) -> Self {
+        let mut diagonal = vec![[0.0; 2]; own.len()];
+        let pieces = diagonal
+            .par_chunks_mut(PIECE)
             .enumerate()
-            .for_each(|(piece, (mut row, diagonal))| {
-                for (k, sum) in diagonal.iter_mut().enumerate() {
-                    let cell = own.start + piece * PIECE + k;
-                    let faces = mesh.faces_of(cell);
-                    let (line, more) = row.split_at_mut(faces.len());
-                    row = more;
-                    for (side, &index) in line.iter_mut().zip(faces) {
+            .map(|(index, diagonal)| {
+                let first = own.start + index * PIECE;
+                let mut piece = Piece::default();
+                for (k, diagonal) in diagonal.iter_mut().enumerate() {
+                    let cell = first + k;
+                    let mut sum = 0.0;
+                    for &index in mesh.faces_of(cell) {
                         let face = &mesh.faces[index as usize];
+                        // Nothing moves through a wall or to the image of the cell itself.
+                        if face.right == WALL || face.right == face.left {
+                            continue;
+                        }
                         let left = face.left as usize == cell;
-                        *side = (weight(index), if left { face.right } else { face.left });
+                        let other = if left { face.right } else { face.left };
+                        let weight = weight(index);
+                        sum += f64::from(weight);
+                        match (other as usize).checked_sub(first) {
+                            Some(place) if place < k => {
+                                piece.inner.push(place as u16);
+                                piece.inner_weights.push(weight);
+                            }
+                            // The later cell has the entry.
+                            Some(place) if place < PIECE && first + place < own.end => {}
+                            _ => {
+                                piece.outer.push(other);
+                                piece.outer_weights.push(weight);
+                            }
+                        }
                     }
-                    *sum = line.iter().map(|(weight, _)| weight).sum();
+                    *diagonal = [sum, if sum > 0.0 { sum.recip() } else { 0.0 }];
+                    let ends = [piece.inner.len(), piece.outer.len()];
+                    piece.ends.push(ends.map(|end| end as u32));
                 }
-            });
+                piece
+            })
+            .collect();
         Self {
-            starts,
-            sides,
+            pieces,
             diagonal,
             volumes: (mesh.shapes[own.clone()].iter())
                 .map(|shape| shape.volume)
@@ -1221,20 +1268,21 @@ impl Graph {
     /// Conjugate gradients, until the largest rest relative to the volume of
     /// its cell is a millionth of the first one. The result covers the copies of a
     /// divided mesh too.
+    ///
+    /// Before each step, one Gauss-Seidel sweep forth and one back within every piece
+    /// smooth the rest. With D the diagonal, L the entries before it in the piece and
+    /// U those after it, the matrix is A = D + L + U + C, and the sweeps apply the
+    /// inverse of (D + L) D⁻¹ (D + U). Eisenstat (1981) found that they cost nothing
+    /// if the iteration runs on (D + L)⁻¹ A (D + U)⁻¹: for t = (D + U)⁻¹ p the
+    /// product is t + (D + L)⁻¹ (p - D t + C t).
     fn solve(&self, missing: Vec<f64>, part: Option<&Part>) -> Vec<f64> {
         let count = missing.len();
-        let diagonal = &self.diagonal;
-        let mut x = vec![0.0; count];
-        let mut image = vec![0.0; count];
-        let mut rest = missing;
-        // With places for the copies.
+        let zero = || vec![0.0; count];
+        let (mut x, mut image, mut along, mut swept) = (zero(), zero(), zero(), zero());
+        // The rest after the sweep forth, and the true one.
+        let (mut smooth, mut rest) = (zero(), missing);
+        // (D + U)⁻¹ p with places for the copies.
         let mut direction = vec![[0.0]; self.count];
-        for (d, (r, diagonal)) in direction[self.own.clone()]
-            .iter_mut()
-            .zip(rest.iter().zip(diagonal))
-        {
-            *d = [r / diagonal];
-        }
         let peers = part.map(|part| {
             let peers = current().expect("a divided gas needs its peers");
             // Each process adds two numbers for each of its pieces.
@@ -1243,99 +1291,138 @@ impl Graph {
             counts[peers.rank()] = 0;
             (peers, counts)
         });
-        let mut pieces = vec![[0.0_f64; 2]; count.div_ceil(PIECE)];
+        let mut found = vec![[0.0_f64; 2]; self.pieces.len()];
         // The sum of a product and the largest rest, as left by the pieces.
-        let total = |pieces: &[[f64; 2]]| {
+        let total = |found: &[[f64; 2]]| {
             // The pieces of all processes follow each other in the same order.
             let all;
-            let pieces = if let Some((peers, counts)) = &peers {
-                all = joined_pieces(&**peers, counts, pieces);
+            let found = if let Some((peers, counts)) = &peers {
+                all = joined_pieces(&**peers, counts, found);
                 &all[..]
             } else {
-                pieces
+                found
             };
-            let sum: f64 = pieces.iter().map(|piece| piece[0]).sum();
-            (
-                sum,
-                pieces.iter().fold(0.0, |most, piece| piece[1].max(most)),
-            )
+            let sum: f64 = found.iter().map(|piece| piece[0]).sum();
+            let most = found.iter().fold(0.0, |most, piece| piece[1].max(most));
+            (sum, most)
         };
-        let look = |rest: &[f64], first: usize| {
-            let cells = rest
-                .iter()
-                .zip(&diagonal[first..])
-                .zip(&self.volumes[first..]);
-            let sum = cells.clone().map(|((r, d), _)| r * r / d).sum::<f64>();
+        let look = |smooth: &[f64], rest: &[f64], first: usize| {
+            let own = smooth.iter().zip(&self.diagonal[first..]);
+            let sum = own.map(|(s, [d, _])| s * s * d).sum::<f64>();
+            let own = rest.iter().zip(&self.volumes[first..]);
             [
                 sum,
-                cells.fold(0.0, |most, ((r, _), v)| (r.abs() / v).max(most)),
+                own.fold(0.0, |most: f64, (r, v)| (r.abs() / v).max(most)),
             ]
         };
-        for (piece, found) in pieces.iter_mut().enumerate() {
-            let first = piece * PIECE;
-            *found = look(&rest[first..(first + PIECE).min(count)], first);
-        }
-        let (mut size, mut largest) = total(&pieces);
+        smooth
+            .par_chunks_mut(PIECE)
+            .zip(rest.par_chunks(PIECE))
+            .zip(self.pieces.par_iter().zip(&mut found))
+            .enumerate()
+            .for_each(|(index, ((smooth, rest), (piece, found)))| {
+                let first = index * PIECE;
+                let mut done = [0.0; PIECE];
+                for (k, [inner, _]) in piece.rows().enumerate() {
+                    let sum = piece
+                        .inner(inner)
+                        .fold(rest[k], |s, (j, w)| s + w * done[j]);
+                    done[k] = sum * self.diagonal[first + k][1];
+                }
+                smooth.copy_from_slice(&done[..smooth.len()]);
+                *found = look(smooth, rest, first);
+            });
+        let (mut size, mut largest) = total(&found);
         // Relative to the first mismatch, so that the error falls with the step.
         let goal = (1e-6 * largest).max(1e-14);
+        let mut part_of_last = 0.0;
         for _ in 0..200 {
             if largest <= goal || size == 0.0 {
                 break;
             }
+            // The next p, and the sweep back.
+            direction[self.own.clone()]
+                .par_chunks_mut(PIECE)
+                .zip(along.par_chunks_mut(PIECE))
+                .zip(smooth.par_chunks(PIECE))
+                .zip(&self.pieces)
+                .enumerate()
+                .for_each(|(index, (((direction, along), smooth), piece))| {
+                    let diagonal = &self.diagonal[index * PIECE..][..along.len()];
+                    let mut open = [0.0; PIECE];
+                    let own = along.iter_mut().zip(smooth).zip(diagonal);
+                    for (open, ((p, s), [d, _])) in open.iter_mut().zip(own) {
+                        *p = s * d + part_of_last * *p;
+                        *open = *p;
+                    }
+                    for (k, [inner, _]) in piece.rows().enumerate().rev() {
+                        let t = open[k] * diagonal[k][1];
+                        direction[k] = [t];
+                        for (j, w) in piece.inner(inner) {
+                            open[j] += w * t;
+                        }
+                    }
+                });
             if let Some(part) = part {
                 part.renew(&mut direction);
             }
             let home = &direction[self.own.clone()];
-            image
+            // The sweep forth, and the product with the matrix itself.
+            swept
                 .par_chunks_mut(PIECE)
-                .zip(&mut pieces)
+                .zip(image.par_chunks_mut(PIECE))
+                .zip(along.par_chunks(PIECE))
+                .zip(home.par_chunks(PIECE))
+                .zip(self.pieces.par_iter().zip(&mut found))
                 .enumerate()
-                .for_each(|(piece, (image, found))| {
-                    let first = piece * PIECE;
-                    let mut start = self.starts[first];
-                    for (k, value) in image.iter_mut().enumerate() {
-                        let cell = first + k;
-                        let end = self.starts[cell + 1];
-                        let mut sum = diagonal[cell] * home[cell][0];
-                        for &(weight, other) in &self.sides[start..end] {
-                            if other != WALL {
-                                sum -= weight * direction[other as usize][0];
+                .for_each(
+                    |(index, ((((swept, image), along), home), (piece, found)))| {
+                        let diagonal = &self.diagonal[index * PIECE..][..along.len()];
+                        // The direction, and what the sweep adds to it.
+                        let mut done = [[0.0; 2]; PIECE];
+                        let mut product = 0.0;
+                        for (k, [inner, outer]) in piece.rows().enumerate() {
+                            let [t] = home[k];
+                            let [d, inverse] = diagonal[k];
+                            let far = piece.outer(outer);
+                            let open = far.fold(along[k], |sum, (j, w)| sum - w * direction[j][0]);
+                            let mut near = [0.0; 2];
+                            for (j, w) in piece.inner(inner) {
+                                near[0] += w * done[j][0];
+                                near[1] += w * done[j][1];
                             }
+                            let more = (open - d * t + near[1]) * inverse;
+                            done[k] = [t, more];
+                            image[k] = open - near[0];
+                            swept[k] = t + more;
+                            product += along[k] * swept[k];
                         }
-                        start = end;
-                        *value = sum;
-                    }
-                    let own = home[first..].iter().zip(&*image);
-                    *found = [own.map(|([d], a)| d * a).sum(), 0.0];
-                });
-            let step = size / total(&pieces).0;
+                        *found = [product, 0.0];
+                    },
+                );
+            let step = size / total(&found).0;
             x.par_chunks_mut(PIECE)
+                .zip(smooth.par_chunks_mut(PIECE))
                 .zip(rest.par_chunks_mut(PIECE))
-                .zip(&mut pieces)
+                .zip(&mut found)
                 .enumerate()
-                .for_each(|(piece, ((x, rest), found))| {
-                    let first = piece * PIECE;
-                    let along = home[first..].iter().zip(&image[first..]);
-                    for ((x, rest), ([d], a)) in x.iter_mut().zip(&mut *rest).zip(along) {
-                        *x += step * d;
-                        *rest -= step * a;
+                .for_each(|(index, (((x, smooth), rest), found))| {
+                    let first = index * PIECE;
+                    for (x, [t]) in x.iter_mut().zip(&home[first..]) {
+                        *x += step * t;
                     }
-                    *found = look(rest, first);
+                    for (s, q) in smooth.iter_mut().zip(&swept[first..]) {
+                        *s -= step * q;
+                    }
+                    for (r, a) in rest.iter_mut().zip(&image[first..]) {
+                        *r -= step * a;
+                    }
+                    *found = look(smooth, rest, first);
                 });
-            let (next, most) = total(&pieces);
+            let (next, most) = total(&found);
             largest = most;
-            let part = next / size;
+            part_of_last = next / size;
             size = next;
-            direction[self.own.clone()]
-                .par_chunks_mut(PIECE)
-                .enumerate()
-                .for_each(|(piece, direction)| {
-                    let first = piece * PIECE;
-                    let own = rest[first..].iter().zip(&diagonal[first..]);
-                    for ([d], (rest, diagonal)) in direction.iter_mut().zip(own) {
-                        *d = rest / diagonal + part * *d;
-                    }
-                });
         }
         let Some(part) = part else {
             return x;
