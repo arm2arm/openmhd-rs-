@@ -2,6 +2,7 @@
 //! Endpoint area quadrature and its shared graph correction are recorded separately.
 mod distributed;
 mod exact;
+mod lattice;
 mod local;
 mod sparse;
 use super::moments::Sum;
@@ -383,7 +384,8 @@ fn solve(factor: &[Vec<f64>], mut v: Vec<f64>) -> Result<Vec<f64>, SweepError3> 
 
 /// Potentials whose differences balance `defect`, and a report of each
 /// component. Its condition estimate needs one more solve and is NaN unless
-/// `condition` asks for it.
+/// `condition` asks for it. Without it, cells on a lattice have a faster solve
+/// that ends at the same residual.
 fn solve_components(
     owners: &[CellId],
     defect: &[f64],
@@ -450,7 +452,13 @@ fn solve_components(
             }
             let m = nodes.len() - 1;
             let b: Vec<_> = nodes[1..].iter().map(|&i| defect[i]).collect();
-            let (x, norm, row_sums) = if m > 127 {
+            let quick = match m + 1 == n && m > 127 && !condition {
+                true => lattice::solve(defect, edges)?,
+                false => None,
+            };
+            let (x, norm, row_sums) = if let Some(x) = quick {
+                (x[1..].to_vec(), 1., Vec::new())
+            } else if m > 127 {
                 let graph = sparse::GroundedGraph::new(&index, m, edges)?;
                 let (row_sums, x) = if condition {
                     let ones = vec![1.; m];
@@ -556,7 +564,8 @@ impl SharedSweeps3 {
     }
     /// [`Self::heun`] with the rates `new`, or [`Self::euler`] without them,
     /// but without the condition of the graph. It needs a second solve that
-    /// takes longer than the first, and is NaN here. All else has equal bits.
+    /// takes longer than the first, and is NaN here. The corrections come from a
+    /// faster solve with the same residual and can differ by it.
     pub fn for_step(
         start: &ValidatedGeometry3,
         old: &MotionRates3,
@@ -1152,7 +1161,7 @@ mod tests {
     }
 
     #[test]
-    fn a_step_differs_only_in_the_condition() {
+    fn a_step_differs_in_the_condition_and_the_solve() {
         let dt = 1. / 400.;
         shear(8, dt, |[(start, old), (end, new)]| {
             let pairs = [
@@ -1162,13 +1171,16 @@ mod tests {
             for (full, new) in pairs {
                 let full = full.unwrap();
                 let step = SharedSweeps3::for_step(start, old, end, new, dt).unwrap();
-                let bits = |s: &SharedSweeps3| -> Vec<_> {
-                    let faces = s.faces.values();
-                    faces
-                        .map(|f| [f.raw, f.correction, f.weight].map(f64::to_bits))
-                        .collect()
-                };
-                assert_eq!(bits(&full), bits(&step));
+                assert!(full.faces.keys().eq(step.faces.keys()));
+                let mut largest = 0_f64;
+                for (a, b) in full.faces.values().zip(step.faces.values()) {
+                    let bits = |f: &FaceSweep3| [f.raw, f.weight].map(f64::to_bits);
+                    assert_eq!(bits(a), bits(b));
+                    // The two solves end at the same residual.
+                    assert!((a.correction - b.correction).abs() < 1e-14 / 512.);
+                    largest = largest.max(a.correction.abs());
+                }
+                assert!(largest > 1e-11 / 512.);
                 assert!(full.components[0].grounded_condition_inf > 1.);
                 assert!(step.components[0].grounded_condition_inf.is_nan());
             }

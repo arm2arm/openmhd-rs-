@@ -148,5 +148,46 @@ runs the first interval of the irregular standing wave on 64³ deforming cells, 
 24-core processors each, 8 ranks per node and 6 cores per rank. For comparison `0d36366c` runs on 2 and 8 nodes. Runs of one program and profile must
 end in the same checkpoint, byte for byte. The time has no limit.
 
+| Nodes × ranks × threads | `0d36366c`, `lattice` | `f59d86e0`, `lattice` | `f59d86e0`, `reuse` |
+|---|---:|---:|---:|
+| 1 × 8 × 5 | | 746 s | 526 s |
+| 2 × 8 × 5 | 560 s | 476 s | 345 s |
+| 4 × 8 × 5 | | 351 s | 253 s |
+| 8 × 8 × 5 | 332 s | 277 s | 210 s |
+
+The sixth core of a rank serves its messages. The checkpoints of each program and profile are equal byte for byte. The projections of the interval take
+19,234 iterations with `lattice` and 9,909 with `reuse`.
+
 The section first named `d01eb5e5`, whose eight runs stopped at the start: since `f8da1f51` the program ran on a worker of one team of threads and could
 not open its own. `f59d86e0` corrects this, and the automatic checks now run the wave and refinement programs on two processes.
+
+### What did not scale
+
+Seconds of rank 0 of `f59d86e0` with `lattice`, over the initial solve and the interval:
+
+| Part | 2 nodes | 4 nodes |
+|---|---:|---:|
+| Solve | 320 | 234 |
+| of it Fourier preconditioner, with transposes | 70 | 68 |
+| of it scalar products | 21 | 28 |
+| of it halo exchange | 32 | 26 |
+| of it the matrix and the rest | 197 | 112 |
+| Cells | 71 | 49 |
+| Operators | 61 | 39 |
+| Sweeps | 41 | 40 |
+
+The matrix scales. The rest was changed:
+
+- **Fourier preconditioner.** The fields are real, but all their modes were computed and sent. Now half of them are.
+- **Scalar products.** Each rank sent its sums to every other rank in a message of its own, three times per iteration. Now one gather serves all ranks, and
+  two of the three products share it.
+- **Halo.** Several threads pack and unpack the messages.
+- **Sweeps.** Every rank solves the graph that closes the volumes of the cells. Its conjugate gradients had the diagonal as preconditioner and took 185
+  iterations at 32³, more on larger meshes. A Fourier preconditioner takes 15. The solve ends at the same residual. If the cells form no lattice,
+  the old solve does it.
+
+The last digits of a state can change, so the checkpoints differ from those of `f59d86e0`. On one laptop the first interval of the 32³ wave takes 10,148 iterations
+in place of 10,149, and its `STATE` line is equal in all printed digits.
+
+Written before the runs: revision `b623293e` repeats the runs of `f59d86e0` on 1, 2, 4 and 8 nodes and adds 16 nodes with 4 ranks each, since the 64
+planes limit a run to 64 ranks. Runs of one profile must end in the same checkpoint, and the `STATE` lines must agree with those of `f59d86e0` in the first six digits.
