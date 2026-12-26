@@ -631,6 +631,14 @@ pub(super) trait Normal {
         self.owners().map_or(i, |list| list[i])
     }
     fn product(&self, a: &[Vec3], b: &[Vec3]) -> Result<f64>;
+    /// Several products, for processes with one message in place of several.
+    fn products<const N: usize>(&self, pairs: [(&[Vec3], &[Vec3]); N]) -> Result<[f64; N]> {
+        let mut found = [0.; N];
+        for (slot, (a, b)) in found.iter_mut().zip(pairs) {
+            *slot = self.product(a, b)?;
+        }
+        Ok(found)
+    }
     fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
     fn adjoint(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
     fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()>;
@@ -841,7 +849,9 @@ pub(super) trait Normal {
             let alpha = rz / curvature;
             parallel::update_indexed(&mut x, VECTOR_GRAIN, |i, x| *x = axpy(*x, alpha, p[i]));
             parallel::update_indexed(&mut r, VECTOR_GRAIN, |i, r| *r = axpy(*r, -alpha, hp[i]));
-            if self.product(&r, &r)?.sqrt() <= SOLVE_TOLERANCE * scale {
+            self.precondition_into(&r, &mut z)?;
+            let [square, next] = self.products([(&r, &r), (&r, &z)])?;
+            if square.sqrt() <= SOLVE_TOLERANCE * scale {
                 let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / scale;
                 if !true_residual.is_finite() || true_residual > 1e-9 {
                     return Err("screened induction true residual exceeds tolerance".into());
@@ -863,8 +873,6 @@ pub(super) trait Normal {
                     },
                 ));
             }
-            self.precondition_into(&r, &mut z)?;
-            let next = self.product(&r, &z)?;
             let ratio = next / rz;
             parallel::update_indexed(&mut p, VECTOR_GRAIN, |i, p| *p = axpy(z[i], ratio, *p));
             rz = next;

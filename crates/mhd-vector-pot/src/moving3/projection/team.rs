@@ -306,16 +306,14 @@ impl<'a> Team<'a> {
 
     /// Values of all processes in the order of their ranks.
     fn collect(&self, own: Vec<f64>, counts: &[usize]) -> Result<Vec<f64>> {
-        if self.share.size == 1 {
+        let Some(peers) = &self.peers else {
             return Ok(own);
-        }
-        let me = self.share.rank;
-        let send = |r: usize| if r == me { Vec::new() } else { own.clone() };
+        };
         let mut expected = counts.to_vec();
-        expected[me] = 0;
-        let mut found = self.swap("sums", (0..counts.len()).map(send).collect(), &expected)?;
-        found[me] = own;
-        Ok(found.concat())
+        expected[self.share.rank] = 0;
+        Ok(peers::timed(Some(&**peers), "sums", || {
+            peers.gather(own, &expected)
+        })?)
     }
 
     fn gather(&self, part: &[Vec3]) -> Result<Vec<Vec3>> {
@@ -338,15 +336,21 @@ impl Normal for Team<'_> {
         Some(&self.share.owned)
     }
     fn product(&self, a: &[Vec3], b: &[Vec3]) -> Result<f64> {
+        Ok(self.products([(a, b)])?[0])
+    }
+    fn products<const N: usize>(&self, pairs: [(&[Vec3], &[Vec3]); N]) -> Result<[f64; N]> {
         let blocks = &self.share.blocks;
         let base = self.share.cells[self.share.rank].start;
         let own = parallel::map_indexed(blocks.len(), PRODUCT_GRAIN, |k| {
             let rows = blocks[k].rows();
             let rows = rows.start - base..rows.end - base;
-            inner(&a[rows.clone()], &b[rows])
+            pairs.map(|(a, b)| inner(&a[rows.clone()], &b[rows.clone()]))
         });
-        let sums = self.collect(own, &self.share.block_counts)?;
-        Ok(sums.into_iter().sum())
+        let counts: Vec<_> = self.share.block_counts.iter().map(|n| N * n).collect();
+        let sums = self.collect(own.into_flattened(), &counts)?;
+        Ok(std::array::from_fn(|k| {
+            sums.iter().skip(k).step_by(N).sum()
+        }))
     }
     fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>> {
         let (all, ids) = (self.gather(x)?, &self.share.owned);
@@ -372,14 +376,30 @@ impl Normal for Team<'_> {
         let Workspace { x, private } = &mut *guard;
         parallel::fill_indexed(&mut x[own.clone()], VECTOR_GRAIN, |k| p[k]);
         if share.size > 1 {
-            let pack = |list: &Vec<u32>| list.iter().flat_map(|&j| x[j as usize]).collect();
-            let sent = share.exports.iter().map(pack).collect();
+            let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
+                let mut message = Vec::with_capacity(3 * share.exports[r].len());
+                for &j in &share.exports[r] {
+                    message.extend_from_slice(&x[j as usize]);
+                }
+                message
+            });
             let counts: Vec<_> = share.imports.iter().map(|l| 3 * l.len()).collect();
-            for (list, values) in share.imports.iter().zip(self.swap("halo", sent, &counts)?) {
-                for (&j, v) in list.iter().zip(values.as_chunks::<3>().0) {
-                    x[j as usize].copy_from_slice(v);
+            let found = self.swap("halo", sent, &counts)?;
+            // The cells of the processes follow each other.
+            let (mut rest, mut parts) = (&mut x[..], Vec::with_capacity(share.size));
+            for (r, cells) in share.cells.iter().enumerate() {
+                let (part, more) = rest.split_at_mut(cells.len());
+                rest = more;
+                if !share.imports[r].is_empty() {
+                    parts.push((r, part));
                 }
             }
+            parallel::update_indexed(&mut parts, NonZeroUsize::MIN, |_, (r, part)| {
+                let values = found[*r].as_chunks::<3>().0;
+                for (&j, v) in share.imports[*r].iter().zip(values) {
+                    part[j as usize - share.cells[*r].start] = *v;
+                }
+            });
         }
         let x: &[Vec3] = x;
         parallel::update_indexed(private, NonZeroUsize::MIN, |k, part| {
@@ -387,14 +407,15 @@ impl Normal for Team<'_> {
         });
         let private: &[Private] = private;
         let returned = if share.size > 1 {
-            let pack = |list: &Vec<(usize, Range<usize>)>| {
-                let runs = list.iter();
-                runs.flat_map(|(k, slots)| private[*k].sums(slots.clone()))
-                    .flatten()
-                    .copied()
-                    .collect()
-            };
-            let sent = share.foreign.iter().map(pack).collect();
+            let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
+                let list = &share.foreign[r];
+                let length: usize = list.iter().map(|(_, slots)| slots.len()).sum();
+                let mut message = Vec::with_capacity(3 * length);
+                for (k, slots) in list {
+                    message.extend_from_slice(private[*k].sums(slots.clone()).as_flattened());
+                }
+                message
+            });
             let counts: Vec<_> = share.returned.iter().map(|n| 3 * n).collect();
             self.swap("halo", sent, &counts)?
         } else {
