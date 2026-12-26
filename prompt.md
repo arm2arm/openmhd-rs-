@@ -4075,3 +4075,19 @@ This followed the first film of a barred galaxy without and with a black hole.
 **09:03 UTC · Codex in Orca (user)**
 
 > Overview status of the project and developments; what is the situation of MHD implementations?
+
+**10:02 UTC · Codex in Orca (user)**
+
+> is multiphase subgrid model SFR implementation in cosmological context done?
+
+**10:02 UTC · Codex in Orca (user)**
+
+> So make an overview of the full development status, what milestones are done, and what is not.
+
+**10:02 UTC · Codex in Orca (user)**
+
+> can we run O.Gressels papers simulations with mhd?
+
+**10:02 UTC · Codex in Orca (user)**
+
+> in which shape is paper?
