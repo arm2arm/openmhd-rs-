@@ -4200,6 +4200,10 @@ This followed the first film of a barred galaxy without and with a black hole.
 
 > for wind simulations run isolated disk galaxy like MW, rotating formingba4 and spiral arms, etc. . evolution and show how from the side the sfr and winds are blowing away from disk
 
+**22:22 UTC · Codex in Orca (user)**
+
+> Implement the missing BH physics in the cosmological solver following Khalatyan et al paper.
+
 **22:29 UTC · Codex in Orca (user)**
 
 > can u render stars based on their color using hst mock UVB-> RGB  bands   images.
@@ -4220,9 +4224,29 @@ This followed the first film of a barred galaxy without and with a black hole.
 
 > ok now delete the merged branches and commit prompt.md to main
 
+**23:05 UTC · Codex in Orca (user)**
+
+> can u make a movie of both galaxies with dust extinction in HST colors face on and edge on?
+
 **23:16 UTC · Codex in Orca (user)**
 
 > ok now merge #476 when all checks are green
+
+**23:24 UTC · Codex in Orca (user)**
+
+> can u merge and pr mr all changes also add to my blog and paper the new developments
+
+**23:29 UTC · Codex in Orca (user)**
+
+> is hst uvb colors generated right? in simulation we have age and metallicity and temperatyre? of the stars so from there one need to generate uvb bands based on models like bruzhua-charlot coolingbcurves, are u doig it ? do not act just plan and report
+
+**23:30 UTC · Codex in Orca (user)**
+
+> once all finished, rerun galaxy with 5x more particles
+
+**23:31 UTC · Codex in Orca (user)**
+
+> ok add to paper and blog this
 
 **23:34 UTC · Codex in Orca (user)**
 

@@ -19,6 +19,7 @@ use galaxy_types::{CellId, EntityId, ParticleId};
 use mhd_parallel::peers::current;
 
 mod checkpoint;
+pub(super) mod k08;
 
 /// Explicit choices for the zero-UV, evolving-CMB profile. Box units are Mpc/h,
 /// 10^10 solar masses/h and km/s. The profile uses the ionized G3 threshold
@@ -71,7 +72,7 @@ pub struct Star {
 }
 
 /// Integrated physical transfers. Masses are in box mass units, momentum in
-/// those units times km/s, energies in those units times (km/s)^2. The two
+/// those units times km/s, energies in those units times (km/s)^2. The
 /// scaled changes instead enter the supercomoving energy balance directly.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct SourceBudget {
@@ -90,7 +91,7 @@ pub struct SourceBudget {
     pub stellar_kinetic: f64,
     /// Sum of a² (Q_SN + Q_heat - Q_cool - U_drawn).
     pub scaled_thermal: f64,
-    /// Sum of a (W_after - W_before) from changing the gravity catalogue.
+    /// Sum of a (W_after - W_before) from births and sink mass transfers.
     pub scaled_binding: f64,
     /// Sum of a² times the kinetic energy actually spent on paired kicks.
     pub scaled_wind: f64,
@@ -134,6 +135,7 @@ pub struct StellarSources {
     pub total: SourceBudget,
     /// Smooth locked mass in each cell in the last step, before random sampling.
     pub expected_by_cell: Vec<f64>,
+    pub(super) k08: Option<k08::K08>,
     wind: Option<wind::State>,
     closure: Closure,
     draws: RandomStars,
@@ -198,6 +200,7 @@ impl StellarSources {
             last: SourceBudget::default(),
             total: SourceBudget::default(),
             expected_by_cell: vec![0.0; cells],
+            k08: None,
             wind: config.wind.map(|model| wind::State {
                 model,
                 seed: config.seed,
@@ -282,13 +285,17 @@ impl Universe {
             loads: self.loads.clone(),
             divided: None,
         };
-        trial.advance(end)?;
-        trial.form_stars(self.a)?;
+        let end = match self.k08() {
+            Some(model) => model.limit(self, end)?,
+            None => end,
+        };
+        let site = trial.advance(end)?;
+        trial.form_stars(self.a, site)?;
         *self = trial;
         Ok(())
     }
 
-    fn form_stars(&mut self, start_a: f64) -> Result<(), CosmicError> {
+    fn form_stars(&mut self, start_a: f64, seed_site: Option<Vec3>) -> Result<(), CosmicError> {
         let sources = self.sources.as_mut().expect("enabled stellar sources");
         let config = sources.config;
         let (mass, length, energy) = (config.mass_kg(), config.length_m(), config.joules());
@@ -298,6 +305,12 @@ impl Universe {
         let cooling = Primordial::new(PhotoRates::ZERO, a.recip() - 1.0)
             .map_err(|_| CosmicError::Setup("invalid radiation epoch"))?
             .with_cold_gas();
+        // Use the isolated galaxy's high-temperature extension for AGN heat.
+        let cooling = if sources.k08.is_some() {
+            cooling.with_hot_gas()
+        } else {
+            cooling
+        };
         let model = Interstellar {
             closure: sources.closure,
             cooling: &cooling,
@@ -414,9 +427,14 @@ impl Universe {
                 .map_err(CosmicError::Wind)?;
             budget.scaled_wind = a * a * launched.spent_j / energy;
         }
-        if budget.drawn > 0.0 {
-            // The closing kick has already happened. Birth changes the discrete
-            // pair energy even at coincident positions. Refresh both g and W.
+        let mut changed = false;
+        if let Some(model) = &mut sources.k08 {
+            changed =
+                model.advance(&mut self.gas, &sources.stars, config, a, seconds, seed_site)?;
+        }
+        if budget.drawn > 0.0 || changed {
+            // Births and sink transfers both change the discrete pair energy.
+            // Book their joint binding change once after the closing kick.
             let before = self.potential;
             self.attract(true)?;
             budget.scaled_binding = a * (self.potential - before);

@@ -1,5 +1,7 @@
 # Dust in the two 500 Myr disc images
 
+[Watch both discs evolve from 0 to 500 Myr](DUST_MOVIE.md)
+
 The longer path through the disc hides much of the bright central light.
 Viewed edge-on, the wind run loses 72% of its direct F555W light and the
 thermal run loses 67%. Both lose about 26% face-on. These numbers describe
