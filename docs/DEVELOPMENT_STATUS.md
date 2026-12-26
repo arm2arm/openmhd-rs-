@@ -109,7 +109,7 @@ The counts measure neither general scientific validity nor time remaining.
 | M6b · stratified gas and dust | 6/10 | 4 | Reflecting walls, vacuum gravity and magnetic support pass gas controls. Coupled dust settling and magnetic transport need further checks. |
 | C1 · dark matter | 4/10 | 6 | 128³ reaches redshift zero. Matched initial conditions, force and time convergence, and independent power and halo statistics remain open. |
 | C2 · gas plus dark matter | 13/18 | 5 | Gas work and shock heating, sampling, magnetic expansion and a matched 3D box. |
-| C3 · galaxy formation | 0/2 | 2 | The expanding box needs galaxy physics and convergence across resolved halo masses. |
+| C3 · galaxy formation | 0/2 | 2 | Test the single-process stellar source in resolved haloes after C1 and C2 validation. |
 
 ## What changed since the 25 December snapshot?
 
@@ -156,11 +156,11 @@ do not include cosmological expansion.
 
 ## Can we form stars in a cosmological volume?
 
-**No.** The [one-cell tests](../benchmarks/g3/one-zone/README.md) cover primordial cooling,
+**Yes, in a small single-process experiment.** The [one-cell tests](../benchmarks/g3/one-zone/README.md) cover primordial cooling,
 cold clouds in a hot medium, star formation, immediate recycling, supernova heating
 and cloud evaporation. Metals are a passive tracer. The [galaxy driver](../crates/galaxy-sim/src/system.rs)
-couples these terms to gas and star particles. The [expanding box](../crates/galaxy-sim/src/cosmic.rs)
-evolves gas and dark matter without those terms. These applications have no magnetic field.
+couples these terms to gas and star particles. The [expanding box](galaxy/COSMIC_STARS.md)
+enables them in the separate `stars-zero-uv` mode. Both applications use hydrodynamics.
 
 - **G1–G2** provide particle dynamics, gravity and gas coupling for the galaxy tests.
   **G3–G5** have a [nonmagnetic demonstration](../benchmarks/galaxy/merger-3d/README.md).
@@ -176,18 +176,19 @@ evolves gas and dark matter without those terms. These applications have no magn
   at redshift zero. All three 50 Mpc/h gas boxes pass the five registered endpoint checks.
   The mass-weighted mean temperature still rises by 10% between the finest two grids.
   The earlier 64³ comparison with GADGET-4 passed only six of twelve power bands.
-- **C3** needs the local source terms evaluated with physical density, energy, elapsed time
-  and radiation background at each redshift. For example, the box stores mass per comoving
-  volume and a thermal energy multiplied by the square of the scale factor. The calculation
-  needs conservative gas-to-star transfer, stellar gravity, feedback, restarts and
-  resolution checks in the expanding box. There is no cosmic star-formation-rate history
-  or stellar-to-halo mass relation yet.
-- **Galactic winds** have no dedicated roadmap item. The [two-phase gas
-  model](galaxy/ISM_STAR_FORMATION_SPEC.md) spends its prompt
-  supernova energy on the hot phase and cloud evaporation. A kinetic wind
-  would need a specified energy partition and its own conservation tests.
-  The current magnetic disc walls prevent vertical outflow and apply to a
-  separate protoplanetary disc problem.
+- **C3** applies cooling, supernova heating and sampled births in physical units at
+  the accepted epoch. Stars enter the periodic gravity solve and the restart.
+  The ten source checks passed on REANA, including a dense manufactured case.
+  The code uses an evolving microwave background and zero UV. A validated cosmic
+  star formation history, a stellar-to-halo mass relation and a resolved
+  cosmological black hole comparison remain open.
+- **Stellar winds** spend a configurable share of supernova energy on opposing
+  [impulses](galaxy/KINETIC_WINDS.md) to adjacent gas cells. An isolated
+  [MPI restart](../benchmarks/galaxy/wind-restart/README.md) keeps the balances
+  and reproduces the final bytes after a change of rank count. The
+  [disc experiment](../benchmarks/galaxy/stellar-winds/PROTOCOL.md) measures
+  gas moving away from and back toward the plane. Neither launch counts nor
+  an instantaneous outward flux establish escape.
 
 ## Which protoplanetary disc simulations can we run?
 
@@ -488,7 +489,7 @@ solver as equal amounts of work.
 | C2 · fixed 3D gas and dark matter | [17 controls](../benchmarks/cosmology/coupled-box/RESULTS.md) and [3/3 fixed 64³ + 64³ growth tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) passed. [All three restarts](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid) were byte exact. The [8³ sheet](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) restarted on 96 ranks. [Rolling saves](../benchmarks/cosmology/coupled-box/RESULTS.md#rolling-mpi-restart) passed across 2 → 4 ranks. | Resolve the default energy error. The [face-work alternative](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity) failed four collapse runs and four additional smoothing diagnostics. |
 | C2 · gas heating during collapse | [Four 32³ plane-symmetric cases](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening) passed pressure, central heating and time refinement. Both 192-step restarts were exact. | Local entropy loss reached 15%. Both gas reconstructions lost pressure at 8³ and failed central heating at 16³. Resolve the [work and impulse mismatch](../benchmarks/cosmology/coupled-box/RESULTS.md#local-heat-loss-during-first-crossing). Keep 3D TreePM separate. |
 | C2 · adaptive 3D collapse | [Moving 3D gas and 64 live particles](../benchmarks/m4/adaptation/GRAVITY.md#measurements-at-fixed-scale-factor) passed short nonexpanding PM, kick-work and restart comparisons. The [planar pilot](../benchmarks/cosmology/planar-gas/README.md) includes expansion. | Force resolution and work through collapse, moving 64³ + 64³, gravity clocks during expansion, distributed storage and FFTs, magnetic expansion and matched 3D boxes. |
-| C3 · galaxy formation | [Scope defined](ROADMAP.md#c3--galaxy-formation-in-large-scale-structure). | Requires validated C2 and the isolated cooling, star formation and feedback models. |
+| C3 · galaxy formation | [Single-process G3 and wind source tests](galaxy/COSMIC_STARS.md). | Requires validated C2, a radiation history and resolved galaxy formation across resolutions. |
 | Isolated pair · side experiment | [Two disks and live halos](../benchmarks/galaxy/isolated-merger/README.md) with 10,000 gas cells and 10,000 halo particles each. Original centers stayed together through 10 Gyr. The strongest secondary aperture ended at 1.15% of gas. | The isolated gas disk contracted by 72% in radius over 7.70 Gyr. Stabilize the control and check resolution before interpreting central densities. Gas stays in the plane and there are no stars. |
 | G3–G5 · galaxy physics | [Cooling and interstellar-medium design](galaxy/ISM_STAR_FORMATION_SPEC.md) and [galaxy plan](GALAXY_MERGER_PLAN.md). | One-zone controls, star formation and feedback budgets, isolated galaxies, then a resolved merger. |
 | M5 · release | The [two-node wave results](M3_PARALLEL_RESULTS.md#moving-mhd-on-two-nodes) include phases, input hashes, resource use and a reproduced figure. Weak efficiency was 14.5–36.2%. | Unified release matrix, reproducible archives, scientific review and tag checks. |

@@ -172,3 +172,27 @@ momenta and vary mass, speed and length scales independently. The
 [unit tests](../../crates/galaxy-ism/src/wind.rs) cover zero work, cancellation
 and invalid inputs. These checks alone cannot establish galactic mass loss,
 spatial or temporal convergence, or any result for magnetized gas.
+
+## Galaxy drivers and evidence
+
+For an isolated disc, use separate output directories and repeat the same
+wind settings at restart. A matched pair of short REANA commands is
+
+```sh
+cargo run --release --locked -p galaxy-sim --example galaxy -- barred 1 0.02 1 thermal 0 2 --sfr
+cargo run --release --locked -p galaxy-sim --example galaxy -- barred 1 0.02 1 kinetic 0 2 --wind-fraction 0.25 --wind-loading 2
+```
+
+The two wind flags enable `feedback.tsv` automatically. It gives the
+instantaneous rate in solar masses per year, smooth and sampled locked
+masses, physical threshold, launch count, kicked mass and energy balances.
+On the assembled mesh, active cells in stable ID order select the closest
+affordable free face neighbour. Active partners contribute in proportion
+to available energy. Each cell takes part in at most one pair per step.
+Splitting divides reserves by mass and merging adds them. The MPI source
+stage needs the full assembled gas on each rank.
+
+The [MPI control](../../benchmarks/galaxy/wind-restart/README.md) compares one and
+two ranks and a restart from two to three. The [rotating disc experiment](../../benchmarks/galaxy/stellar-winds/PROTOCOL.md)
+compares measured vertical flow with the thermal control. For the expanding
+case see [cosmological stars](COSMIC_STARS.md).
