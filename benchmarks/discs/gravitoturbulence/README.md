@@ -24,7 +24,7 @@ Times are in units of 1 / Ω. One orbit is 6.28.
   0.105 and 0.101 of the pressure.
 - **Dust in run D.** Its layer has a height of 0.25, against 0.57 for the gas. In single cells the dust reaches 0.38 of the gas density. No
   clump lasts. One cell is as thick as the dust layer, so this height is not resolved well.
-  The [study of dust layers](../dust-layers/PROTOCOL.md) continues this run and adds other stopping times.
+  The [dust-layer study](../dust-layers/README.md) continued this run. The fit passed for three grain sizes, but the wider box failed the height and energy checks.
 
 ## Output of the check
 
