@@ -74,7 +74,7 @@ The wider run also fails its energy check.
 
 ## Roadmap at a glance
 
-The [roadmap](ROADMAP.md) has **113 of 142 items checked**, including **91 of 92**
+The [roadmap](ROADMAP.md) has **114 of 142 items checked**, including **92 of 92**
 for M0–M5. A checked item may record a scoped decision with failed limits.
 The counts measure neither general scientific validity nor time remaining.
 
@@ -85,7 +85,7 @@ The counts measure neither general scientific validity nor time remaining.
 | M2 · 3D moving MHD | 39/39 | 0 | All prescribed wave families pass. The shared-face curl, the evolving gauge, one-box advection and repeated nonlinear neighbour changes were closed by the owner with failed limits on record. |
 | M3 · MPI and Rayon | 16/16 | 0 | Closed by the owner on 25 December 2026 with a [limit](ROADMAP.md#later-work-on-distribution): every process still stores the state and the measures of all cells. In an earlier [memory measurement](../benchmarks/m3/near-faces/README.md) the largest rank used 5.9 GB on eight nodes. |
 | M4 · refinement, clocks and gravity | 15/15 | 0 | The linear MRI and adaptive slab checks now have their wave prerequisite. Stronger collapse and turbulent magnetic shear remain outside this scope. |
-| M5 · release | 5/6 | 1 | [Eleven benchmark families](../benchmarks/m5/README.md) replay from a clean source archive. [Scheduled geometry tests](M5_GEOMETRY_RELEASE.md) passed twice. Verify the notices and record the tag. |
+| M5 · release | 6/6 | 0 | [m5-science-v1](M5_RELEASE.md) reproduces the eleven core benchmark families. The release record preserves the Mac grid replay discrepancy. A binary distribution needs its own review. |
 | M6a · razor-thin discs | 1/10 | 9 | The magnetic shearing boundary, transport and comparisons remain open. |
 | M6b · stratified gas and dust | 4/10 | 6 | Drag, dust transport and the vacuum gravity control are tested. Vertical structure and turbulent settling need further checks. |
 | C1 · dark matter | 4/10 | 6 | 128³ reaches redshift zero. Matched initial conditions, force and time convergence, and independent power and halo statistics remain open. |

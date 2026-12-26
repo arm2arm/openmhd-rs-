@@ -6,11 +6,11 @@ the [paper-to-code review](SOLVER_REVIEW.md).
 
 ## Current progress, 26 December 2026
 
-**91 of 92 M0–M5 items are checked.** The [full-period 3D waves](../benchmarks/m2/deforming-ladder/c4/README.md)
+**All 92 M0–M5 items are checked.** The [full-period 3D waves](../benchmarks/m2/deforming-ladder/c4/README.md)
 pass under the registered C4 amendment. The result satisfies the last prerequisite
 for the scoped M4 instability and collapse tests. Earlier failures and the M3
-memory limitation remain on record. The [archive](../benchmarks/m5/README.md)
-replays offline. The tag and final notice check remain open. This checklist covers engineering decisions.
+memory limitation remain on record. The [scientific release](M5_RELEASE.md)
+replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
 The [development overview](DEVELOPMENT_STATUS.md) distinguishes the moving
@@ -812,7 +812,9 @@ faster but remains replicated, and this 64-plane test uses at most 64 ranks.
 - [x] Time breakdowns, rank/thread scaling, memory/communication accounting. The [Slurm campaign for #12](../benchmarks/m4/moving-bins/owners/scaling/README.md) includes per-rank phases, affinity, peak memory, payload, three weak comparisons and 1–16 workers per rank. Job 2330 reproduced the tables and figure from the original outputs. The measurements cover a short two-bin wave and leave the M3 distribution and M2 accuracy gates open.
 - [x] Document deviations from the paper and explicit limitations. The [core method register](CORE_SOLVER_LIMITS.md) covers the reviewed M0–M5 source at `e0ffb666` and the changes up to 26 December 2026, including the 64³ wave measurements.
 - [x] Document the source contribution policy, software citation and current dependency licenses. [Contribution guide](../CONTRIBUTING.md) · [License review](DEPENDENCIES.md)
-- [ ] At release, record the tag and check notices against the contents of the distributed artifacts.
+- [x] At release, record the tag and check notices against the contents of the distributed artifacts.
+  [m5-science-v1](M5_RELEASE.md) includes the scientific reports, source and notices.
+  The original historical receipts with native executables remain in Git.
 
 **Gate:** scientific claims supported by public numerical evidence.
 
