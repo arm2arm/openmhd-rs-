@@ -289,6 +289,11 @@ jobs:
         run: |
           python3 -B benchmarks/discs/magnetic-shear/check.py benchmarks/discs/magnetic-shear/rows
           python3 -B benchmarks/discs/magnetic-shear/test_check.py
+      - name: Replay magnetic disc controls and retain stopped pilots
+        run: |
+          cd benchmarks/discs/magnetic-disc
+          python3 -B audit.py
+          python3 -B test_check.py
       - name: Replay the other archived evidence
         run: python3 -B benchmarks/replay_archives.py
 
