@@ -319,32 +319,83 @@ fn pressure_jump_exchanges_energy_without_creating_heat() {
 }
 
 #[test]
-fn filter_resolves_long_waves_and_damps_the_checkerboard() {
-    // A_z(z) has zero curl. The scalar initially vanishes, so subtract
-    // unfiltered evolution to isolate the short-time filter response.
+fn filter_periodic_modes_keep_axial_rates_and_separate_mixed_modes() {
+    // An initially stationary fluid has zero ideal EMF at the first
+    // derivative. Subtract the unfiltered evolution and extrapolate to
+    // zero step to isolate the filter, including for a nonzero curl.
     let mut c = config(16);
     c.mean = [0.; 3];
     c.orbit.shear = 0.;
     let h = 1. / 16.;
-    for mode in [0., 1., 4., 8.] {
-        let phase = TAU * mode * h;
+    c.cells = [16; 3];
+    for [mx, my, mz] in [
+        [0., 0., 0.],
+        [0., 0., 1.],
+        [0., 0., 4.],
+        [0., 0., 8.],
+        [2., 1., 0.],
+        [1., 2., 3.],
+        [4., 0., 4.],
+    ] {
+        let symbol = |m: f64| 4. * (PI * m * h).sin().powi(2);
         let amplitude = |regularize, dt| {
             let disc = Disc {
                 regularize,
                 ..Disc::default()
             };
-            let mut s = ShearingBox::new_disc(c, disc, |[_, _, z]| Initial {
-                potential: [0., 0., (TAU * mode * (z - h / 2.)).cos()],
+            let mut s = ShearingBox::new_disc(c, disc, |[x, y, z]| Initial {
+                potential: [
+                    0.,
+                    0.,
+                    1e-4 * (TAU
+                        * (mx * (x + 0.5 - h / 2.) + my * (y - h / 2.) + mz * (z - h / 2.)))
+                        .cos(),
+                ],
                 ..rest()
             })
             .unwrap();
             s.step(dt).unwrap();
-            s.snapshot().state[0].potential[2]
+            s.snapshot().state[0].potential[2] / 1e-4
+        };
+        let rate = |dt| (amplitude(false, dt) - amplitude(true, dt)) / dt;
+        let measured = 2. * rate(1e-6) - rate(2e-6);
+        let speed = (1.
+            + 1e-8 * ((TAU * mx * h).sin().powi(2) + (TAU * my * h).sin().powi(2)) / h.powi(2))
+        .sqrt();
+        let expected = 0.01 * speed / h * ((symbol(mx) + symbol(my)).powi(2) + symbol(mz).powi(2));
+        println!("FILTER {mx} {my} {mz} {measured:.12e} {expected:.12e}");
+        small(measured - expected, 1e-6);
+    }
+}
+
+#[test]
+fn wall_filter_retains_the_residual_stencil_with_reflected_neighbours() {
+    // A_z must be odd at both walls. The curl of this perturbation is
+    // zero, so the sound speed is the same everywhere.
+    let mut c = config(16);
+    c.mean = [0.; 3];
+    c.orbit.shear = 0.;
+    let h = 1. / 16.;
+    for mode in [1., 2., 8., 16.] {
+        let phase = PI * mode * h;
+        let amplitude = |regularize, dt| {
+            let disc = Disc {
+                gravity: Gravity::Stratified { g: 0., nu: 0. },
+                regularize,
+                ..Disc::default()
+            };
+            let mut s = ShearingBox::new_disc(c, disc, |[_, _, z]| Initial {
+                potential: [0., 0., (PI * mode * z).sin()],
+                ..rest()
+            })
+            .unwrap();
+            s.step(dt).unwrap();
+            s.snapshot().state[0].potential[2] / (phase / 2.).sin()
         };
         let rate = |dt| (amplitude(false, dt) - amplitude(true, dt)) / dt;
         let measured = 2. * rate(1e-5) - rate(2e-5);
         let expected = 0.01 / h * 16. * (phase / 2.).sin().powi(6);
-        println!("FILTER {mode} {measured:.12e} {expected:.12e}");
+        println!("WALL {mode} {measured:.12e} {expected:.12e}");
         small(measured - expected, 1e-6);
     }
 }

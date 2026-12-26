@@ -95,3 +95,34 @@ Repeat the controls, then the five short pilots. Extend only after they
 pass. Use the same reducer, window and two-seed grid comparisons. Archive
 any failed tests. The energy residual after all source terms and the
 separate gravity work identity are distinct diagnostics.
+
+## Separate planar and vertical differences
+
+Registered before version 6. The two coarse extensions of version 5
+have finished. Their late to early Maxwell stress ratios are 0.195 and
+0.405, below 0.5. Seed 11 also misses the energy ratio. At the endpoint
+98.4% and 87.3% of the fluctuation energy lies in modes independent of
+height, compared with 16.4% and 22.7% in version 4. These are fractions
+of the squared amplitudes of the vertically averaged field after removing
+the imposed flux. They describe the two endpoints, not the cause of the
+stress decline. Keep the finer extensions and heat comparison running.
+
+In the periodic box return to fourth differences, separating the planar
+and vertical graph Laplacians H and Z. Compare H² + Z² with the original
+(H + Z)². This restores the original damping on all modes independent
+of height and on the vertical channel, while removing the extra mixed
+damping 2HZ on three-dimensional perturbations. Both terms have
+nonnegative Fourier symbols. The change has no fitted coefficient.
+Keep 0.01 times the maximum signal speed divided by the smallest spacing.
+Leave the tested reflecting-wall discretisation and heat accounting intact.
+
+Test the initial rate on a 16³ regular lattice at modes (0,0,0),
+(0,0,1), (0,0,4), (0,0,8), (2,1,0), (1,2,3) and (4,0,4). The factor
+multiplying the common rate must be (sₓ + sᵧ)² + s_z² with
+sᵢ = 4 sin²(π mᵢ/16). Check the reflected operator separately using
+odd vertical sine modes 1, 2, 8 and 16 over the column, including the
+boundary cell. Its factor is 16 sin⁶(π m/32). Require absolute rate
+errors below 1e−6. Repeat all prerequisite tests, then the five pilots,
+then the five extensions only if the pilots pass. Preserve the same
+inputs, step rule, four blocks and original reducer including both seed
+and resolution comparisons. No limit changes.

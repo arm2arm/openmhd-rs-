@@ -406,20 +406,23 @@ struct Rate {
     exchange: Exchange,
 }
 
-// Apply the graph bilaplacian only to the high-frequency residual.
-// Translations commute on the shearing lattice. Each binomial factor
-// has symbol in [0,1], so (I - Sx Sy Sz) L² is positive semidefinite.
-// Smooth modes see an O(h^5) rate. Total fluid energy is untouched.
+// In a periodic box apply L_horizontal² + L_vertical². Each term is
+// positive semidefinite. Purely planar or vertical modes see the full
+// fourth difference, without the extra mixed term on oblique modes.
+// At reflecting walls retain the separately tested residual filter.
+// Neither filter changes the conserved fluid energy.
 impl Mesh {
-    fn laplace(&self, i: usize, read: impl Fn(usize) -> [f64; 4]) -> [f64; 4] {
-        let home = read(i);
-        let mut sum = [0.; 4];
+    fn laplace(&self, i: usize, read: impl Fn(usize, usize) -> [f64; 4]) -> [[f64; 4]; 2] {
+        let mut sum = [[0.; 4]; 2];
         for f in &self.faces {
-            let a = self.sample(i, f.shift, POLAR, &read);
-            let b = self.sample(i, f.shift.map(|v| -v), POLAR, &read);
+            let channel = usize::from(!self.walls && f.shift[2] != 0);
+            let get = |j| read(j, channel);
+            let home = get(i);
+            let a = self.sample(i, f.shift, POLAR, get);
+            let b = self.sample(i, f.shift.map(|v| -v), POLAR, get);
             let weight = f.area * dot(f.offset, f.normal) / self.volume;
             for k in 0..4 {
-                sum[k] += weight * ((a[k] - home[k]) + (b[k] - home[k]));
+                sum[channel][k] += weight * ((a[k] - home[k]) + (b[k] - home[k]));
             }
         }
         sum
@@ -435,18 +438,25 @@ impl Mesh {
             .fold(0., f64::max);
         let scale = 0.01 * speed / h;
         let first = parallel::map(state.len(), |i| {
-            self.laplace(i, |j| {
+            self.laplace(i, |j, _| {
                 let s = &state[j];
                 [s.potential[0], s.potential[1], s.potential[2], s.phi]
             })
         });
-        let second = parallel::map(state.len(), |i| self.laplace(i, |j| first[j]));
-        let mut smooth = self.binomial(&second, 0);
-        for axis in 1..if self.config.cells[2] == 1 { 2 } else { 3 } {
-            smooth = self.binomial(&smooth, axis);
+        let mut second = parallel::map(state.len(), |i| {
+            let [plane, vertical] = self.laplace(i, |j, channel| first[j][channel]);
+            plus(plane, 1., vertical)
+        });
+        if self.walls {
+            let mut smooth = self.binomial(&second, 0);
+            for axis in 1..3 {
+                smooth = self.binomial(&smooth, axis);
+            }
+            for (value, low) in second.iter_mut().zip(smooth) {
+                *value = plus(*value, -1., low);
+            }
         }
-        for (i, s) in rates.iter_mut().enumerate() {
-            let high = plus(second[i], -1., smooth[i]);
+        for (s, high) in rates.iter_mut().zip(second) {
             for (p, d) in s.potential.iter_mut().zip(high) {
                 *p -= scale * d;
             }
