@@ -18,13 +18,14 @@ results and applicability checks without executing a solver, run
 The optional second argument is a private tree of downloaded cases for
 first collection only. An existing archive is never overwritten.
 
-Every job ran separately with one requested and limited CPU, one thread
+Every job ran separately with a request and configured limit of one CPU, one thread
 and the image pinned at SHA-256
 `aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7`.
 The adapter disabled caching, verified the compressed input on the worker
 and matched the completed workflow, output and receipt before collection.
 Interrupted transfers were recovered from scheduler state. Only complete
-receipts and matching results count.
+receipts and matching results count. The CPU cgroup reported `max 100000`,
+so the receipts alone cannot establish hard enforcement of the CPU limit.
 
 ## Auxiliary velocity and wall reflection
 
@@ -49,3 +50,37 @@ and zero normal numerator on each of its three walls.
 | kernel | reject-mutant | 13 |
 | kernel | reject-plane | 1 |
 | kernel | value | 118 |
+
+## Constrained fits
+
+The [source review](FIT_REVIEW.md) applies to `92dfb616`. Preflight
+`om-fit-4b4a48cd-preflight.1` produced receipt SHA-256
+`67683f55aceb56455b547e30d086a95da10a8e395cc5c489cee565cdaaf132d1`.
+Each case used 4 GiB, a 900 s timeout, CPython 3.11.6 on x86_64 and the
+pure Python backend of mpmath 1.3.0 from the wheel with SHA-256
+`a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c`.
+One interrupted upload resumed and incomplete downloads were retrieved.
+
+All 225 outcomes agree with the registration. Each of the 172 physical
+maps took its first two-ring, 4h support. Reversing the input order left
+each reference byte-identical. Across their nonempty QR stages, the
+largest upper bound on the condition number was below 28,932 and the
+smallest lower bound on the pivot ratio exceeded 0.000215. The 257-owner
+controls rejected both fits. The archive digest is
+`3eeb5293cb310e10be49a66260d9218aabfc977deb0c13cc5d543e0bbf2a4a28`.
+This review authorizes the ten adjoint references. The
+[comparison review](FIT_CORRECTION_REVIEW.md) identifies additional
+conditions for a candidate export, including a zero physical affine offset.
+
+<!-- replay: python3 records.py B-FIT -->
+
+| Family | Reference disposition | Count |
+|:---|:---|---:|
+| B-FIT | BoundaryQRDecisionUnresolved | 4 |
+| B-FIT | BoundaryResolutionUnresolved | 22 |
+| B-FIT | BoundaryStencilCapacity | 2 |
+| B-FIT | admissible | 5 |
+| B-FIT | condition | 1 |
+| B-FIT | map | 189 |
+| B-FIT | rank-ratio | 1 |
+| B-FIT | zero-scale | 1 |

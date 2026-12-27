@@ -55,3 +55,20 @@ alone cannot verify a typed rejection or unchanged ledgers.
   quantity. The [candidate comparison](POLICY.md) still requires its own
   independent review and 263 separate observations, including eleven
   extra faults. The scalar archive does not qualify B-WALL or M2d.
+
+## Wave-speed comparison controls
+
+The [source review](../WALL_CORRECTION_REVIEW.md) applies to the
+correction at `6916bf12`. On 27 December 2026 its separate immutable
+preflight and six control workflows completed with the same REANA image
+and resource requests as above. The [full receipts and output](signals.json)
+have SHA-256 `a5e68fdd1a2d80701f2c4ba3d5f6faa7c5dce82fee95cbbbcd2ad78ca800ef1d`.
+The preflight package matched the independent review. The seven source
+and data hashes in every receipt and each progress hash matched.
+
+The independent reduction checked all 252 scalar rows. The largest scaled
+traction discrepancy was 3.45 × 10⁻⁹⁴. The valid contact passed. The
+undersized contact speed, reversed pair, ordered nonzero contact waves
+and underestimated fan bound were rejected for their intended reasons.
+This permits work on a prescribed isolated wall face. The 263 candidate
+observations and independent source and rollback checks remain outstanding.
