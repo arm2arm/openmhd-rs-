@@ -1,0 +1,6 @@
+test_ladder_mapping (test_finer.FinerTests.test_ladder_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+OK

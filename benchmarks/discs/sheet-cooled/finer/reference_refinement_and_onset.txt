@@ -1,0 +1,6 @@
+test_reference_refinement_and_onset (test_cooled.CooledTests.test_reference_refinement_and_onset) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.072s
+
+OK

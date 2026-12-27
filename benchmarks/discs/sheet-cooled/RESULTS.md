@@ -117,3 +117,58 @@ the accepted stage-by-stage mass and momentum transfers and source
 terms onto the same radial mode to locate the error before changing
 the operator. The original failures stand. This study releases no
 longer run.
+
+## Short linear response on the finer ladder
+
+**Both [new resolution ladders](FINER.md) passed at 128².**
+The pressure, density, transport and cooling prescriptions stayed
+fixed. On the common step of 1/256 the 64² errors still exceeded the
+original limits. The finer grid brought both the trajectory error
+and the final signed density error below 2% for each gas. No run
+went beyond Ωt = 6.
+
+![Measured density amplitudes and trajectory errors on 32, 64 and 128 cells per side for the two gases](finer/waves.png)
+
+| Quantity | γ = 2 | γ = 5/3 |
+| --- | ---: | ---: |
+| E at 32² | 29.7747% | 34.3315% |
+| E at 64² | 5.4017% | 6.0472% |
+| E at 128² | 0.9716% | 1.1070% |
+| Order across two doublings | 2.469 | 2.477 |
+| Outside fraction at 128² | 0.2720% | 0.1582% |
+| Time of minimum D at 128² | 1.7500 | 2.5000 |
+| Reference time of minimum D | 1.7500 | 2.4375 |
+| D(6) at 128² | 2.90122 | 1.90425 |
+| Reference D(6) | 2.93919 | 1.93649 |
+| Final relative error | 1.2918% | 1.6651% |
+
+At 64² halving the step from 1/256 to 1/512 changed the normalized
+wave history by 1.52 × 10⁻⁷ or less. Halving the seed changed it by
+at most 1.52 × 10⁻⁶. The larger effect of changing the grid supports
+a spatial interpretation of the original errors. At 128² the largest
+signed-equation discrepancy in magnitude was in radial velocity
+for both gases. The end-to-end residuals of the measured coefficients
+minus the integrated linear equations were
+
+| γ | Density D | Radial U | Azimuthal V | Pressure P |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | +0.000361 | +0.002562 | +0.001063 | +0.002307 |
+| 5/3 | −0.000156 | +0.002188 | +0.000801 | +0.000630 |
+
+Halving the sample cadence changed each of those eight residuals
+by less than 2.5 × 10⁻⁷. The signed integrals cannot separate a
+gravity source error from a face flux error. Both original 64²
+failures remain recorded. This short linear result does not establish
+nonlinear saturation, fragmentation or magnetic transport.
+
+The [new receipts](finer/provenance.json) record 12 preflight tests,
+four controls and 12 perturbed trajectories on build `06170d3a40`.
+All eight repeated histories reproduced the earlier row and cell
+streams byte for byte. All 100 energy windows passed. The largest
+absolute balance residual divided by cooling was 1.90 × 10⁻¹¹,
+and the largest endpoint projection discrepancy was 1.54 × 10⁻¹¹
+or less. From this directory use `python3 -B finer.py finer --nulls`
+for the [homogeneous controls](finer/nulls.json) and
+`python3 -B finer.py finer` for the [complete reduction](finer/results.json).
+Both reports reproduced exactly. The [plot script](plot_finer.py)
+reads the archived trajectories and requires Matplotlib.
