@@ -1,0 +1,88 @@
+{
+  "blast": {
+    "limits": {
+      "dens": [
+        0.3933529443981202,
+        1.8959369187011763
+      ],
+      "kinetic_energy": [
+        3.897454317558031e-40,
+        18.56754089444012
+      ],
+      "magnetic_energy": [
+        27.581596937852666,
+        60.62364891436496
+      ],
+      "press": [
+        0.7595873664260515,
+        28.661867542175422
+      ]
+    },
+    "scale": "linear",
+    "sha256": "c6c5fd8560d5cf6817cfe62adecac85e70b454f22678b66072c9af5743ca7d0e"
+  },
+  "blast-log": {
+    "limits": {
+      "kinetic_energy": [
+        0.1,
+        30
+      ],
+      "press": [
+        0.5,
+        40
+      ]
+    },
+    "pixels_below_minimum": {
+      "kinetic_energy": [
+        2620,
+        2606,
+        2601
+      ],
+      "press": [
+        0,
+        0,
+        0
+      ]
+    },
+    "scale": "log",
+    "sha256": "77c4cc757a90f2625a58e28de03c61ed14acbb0015208dbd8fa6aab8eae928bf",
+    "under_color": "#dce4ec"
+  },
+  "matplotlib": "3.9.4",
+  "numpy": "2.0.2",
+  "planes_sha256": "dfd07ab1e9d1849ea34b0e22c94920fe7922f848fd85ec24217f67aacde7e241",
+  "python": "3.9.6",
+  "reduction_sha256": "2ad9c850688f176af2b1458294b84e5d9f53e5c36f1a0a467fb73594def4da30",
+  "vortex": {
+    "limits": {
+      "dens": [
+        0.058614509858848064,
+        0.3969111784550195
+      ],
+      "magnetic_energy": [
+        7.956900003585058e-05,
+        0.27785026223660636
+      ]
+    },
+    "scale": "linear",
+    "sha256": "13c0571890fada79d6260a593190e35299c71b19022ffc788add9ff04ef47224"
+  },
+  "vortex-log": {
+    "limits": {
+      "magnetic_energy": [
+        0.001,
+        0.3
+      ]
+    },
+    "pixels_below_minimum": {
+      "magnetic_energy": [
+        0,
+        10,
+        23
+      ]
+    },
+    "scale": "log",
+    "sha256": "5d6e8315778b23a1d23e84d098389368713c7cdaa7ef5043d098e865943c3c6f",
+    "under_color": "#dce4ec"
+  }
+}
