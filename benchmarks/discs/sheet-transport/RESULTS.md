@@ -37,7 +37,8 @@ passed the local heating and pair balance checks at all three phases.
   The centred divergence diagnostic was 1.39 × 10⁻¹⁷ and the independent
   arithmetic-face value was 0.002430. The boost comparison, byte-exact
   restart and rollback checks passed. The [zero coefficient path](rows/ideal_defaults_and_invalid_coefficients.txt)
-  preserved the original checkpoint bytes.
+  produced identical version 4 checkpoint bytes through both constructors
+  in this build. Restarts still require the same build fingerprint.
 
 These results cover constant transport coefficients on a single layer
 of unit depth. The comparison with published Reynolds-number sequences,

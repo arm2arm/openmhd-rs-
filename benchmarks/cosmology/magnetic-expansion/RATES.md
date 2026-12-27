@@ -63,3 +63,32 @@ Use `python3 -B rates.py DIRECTORY` from this folder to compare
 both bias differences. The remaining fraction is (corrected − target)
 divided by (raw − target) for the signed mode biases. It is undefined
 when the raw and target biases coincide.
+
+## Measured initial rates
+
+The [three REANA runs](rates/provenance.json) passed the static checks.
+All target amplitude errors were below 1.34 × 10⁻¹². At N = 32, widening
+the strip from four to eight transverse cells changed the raw bias by
+only 2.5 × 10⁻¹⁷, while the corrected bias changed from −2.317 × 10⁻⁵
+to −4.018 × 10⁻⁶. The N = 16 bias at this same physical width was
+−1.960 × 10⁻⁵. This shows a dependence on transverse extent in the
+correction. It does not measure the effect over the full trajectory.
+
+## Fixed-width follow-up registered 27 December 2026 UTC
+
+The original homogeneous Rust guard compared B* to the comoving guide,
+omitting √a from the reference. Recheck all 16 homogeneous endpoints
+against the original 10⁻¹⁰ limit on |B* transverse|/(√a Bc_x), retaining
+each maximum. Stop before any waves on failure.
+
+If the uniform control succeeds, repeat all four original waves in the
+same build. Also run `alfven_32_wide` (64 intervals) and
+`alfven_32_wide_half_step` (128 intervals) with 32 × 8 × 8 cells.
+Use the same [protocol](PROTOCOL.md), source convention, endpoint, CPU,
+memory, binary and individual bounds. This varies only transverse width
+or the time step at the same axial resolution. Check the original ladder
+separately. For diagnosis, compare joint errors against N = 16 at the
+same transverse lengths, with both clocks, and report the factor of two
+test in each pair. Require the original 10⁻³ time sensitivity on both
+wide fields. These additional comparisons cannot supersede the failed
+original ladder or qualify a larger simulation.

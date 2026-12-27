@@ -183,8 +183,12 @@ fn wave_error(strip: &Strip, gas: &PeriodicMhd3) {
 }
 
 fn run(n: usize, steps: usize, amplitude: f64) -> Result<()> {
+    run_strip(Strip::new(n), steps, amplitude)
+}
+
+fn run_strip(strip: Strip, steps: usize, amplitude: f64) -> Result<()> {
+    let n = strip.n;
     let background = FlatLambdaCdm::new(1., 1., 3. / (8. * PI))?;
-    let strip = Strip::new(n);
     let mut gas = strip.initial(amplitude)?;
     let initial = totals(&gas);
     let volume: f64 = strip.domain.width.iter().product();
@@ -212,6 +216,7 @@ fn run(n: usize, steps: usize, amplitude: f64) -> Result<()> {
         assert!([px, py, pz].iter().all(|v| v.abs() < 1e-10));
         assert!((delta - source).abs() < 1e-10 * initial[4] / volume);
         let mut mean = [0.; 3];
+        let mut max_transverse = 0.0_f64;
         for q in gas.primitives() {
             assert!(q.density > 0. && q.pressure > 0.);
             for (sum, v) in mean.iter_mut().zip(q.magnetic) {
@@ -222,13 +227,16 @@ fn run(n: usize, steps: usize, amplitude: f64) -> Result<()> {
                 assert!((q.pressure / PRESSURE - 1.).abs() < 1e-10);
                 assert!(q.velocity.iter().all(|v| v.abs() < 1e-10));
                 assert!((q.magnetic[0] / (a.sqrt() * GUIDE) - 1.).abs() < 1e-10);
-                assert!(q.magnetic[1].hypot(q.magnetic[2]) < 1e-10 * GUIDE);
+                let relative = q.magnetic[1].hypot(q.magnetic[2]) / (a.sqrt() * GUIDE);
+                assert!(relative < 1e-10);
+                max_transverse = max_transverse.max(relative);
             }
         }
         assert!((mean[0] / GUIDE - 1.).abs() < 1e-10);
         assert!(mean[1].hypot(mean[2]) < 1e-10 * GUIDE);
         if amplitude == 0. {
             assert!((source - 0.5 * (a - START) * GUIDE.powi(2)).abs() < 1e-13);
+            println!("TRANSVERSE {j} {max_transverse:.17e}");
         }
         let d = &independent_divergences(gas.geometry(), &[gas.field()])?[0];
         let [ls, arithmetic, limited] = [&d.cell_ls, &d.face_mean, &d.face_limited].map(|rows| {
@@ -321,4 +329,17 @@ fn alfven_initial_rate_32() -> Result<()> {
 #[test]
 fn alfven_initial_rate_32_wide() -> Result<()> {
     initial_rate(32, 8)
+}
+
+
+// Same axial resolution and endpoint as the original N=32 case.
+// Preserve both transverse lengths of the N=16 box.
+#[test]
+fn alfven_32_wide() -> Result<()> {
+    run_strip(Strip::with_side(32, 8), 64, EPS)
+}
+
+#[test]
+fn alfven_32_wide_half_step() -> Result<()> {
+    run_strip(Strip::with_side(32, 8), 128, EPS)
 }
