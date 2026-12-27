@@ -1,0 +1,6 @@
+test_endpoints (__main__.Growth.test_endpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.059s
+
+OK
