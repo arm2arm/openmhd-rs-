@@ -229,6 +229,13 @@ They do not establish numerical conditioning or a magnetic fit.
 
 All 7 individual trace controls passed on the preflighted binary.
 
+The [QR preflight](records/serial/qr-preflight.json) used the library
+test target on the third, separately built executable.
+
+<!-- replay: python3 serial_controls.py qr --build-only -->
+
+The qr preflight verified all 9 test names and the executable digest.
+
 ### Rejecting hidden maps
 
 The [schema for 31 rejected cases](fit-export/README.md) restricts
