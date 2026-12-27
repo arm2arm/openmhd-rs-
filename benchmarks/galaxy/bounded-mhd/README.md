@@ -101,8 +101,8 @@ auxiliary velocity and moving stage still require validation.
 
 The [prescribed wall tests](wall/README.md) exercise the Rust solver on
 263 cases, with 180 solutions and 83 byte-preserving refusals. The
-[independent review](WALL_RESULTS_REVIEW.md) covers the recovered shock
-case, boost and rotation comparisons, ledger checks and four damaged
+[independent review](WALL_RESULTS_REVIEW.md) covers the recovered expansion
+fan, boost and rotation comparisons, ledger checks and four damaged
 streams. The [one-face trial](wall-face/README.md) next binds a prescribed
 contact to the signed incidence of an actual bounded Voronoi mesh.
 Neither test supplies the magnetic trace from a reconstructed galaxy.
