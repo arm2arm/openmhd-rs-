@@ -1,0 +1,5 @@
+
+running 1 test
+test material::tests::common_precursor_epochs_before_the_cold_fold ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s

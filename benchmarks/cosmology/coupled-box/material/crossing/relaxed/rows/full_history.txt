@@ -1,0 +1,6 @@
+test_full_history (__main__.Compare.test_full_history) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK
