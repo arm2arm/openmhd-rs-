@@ -17,6 +17,9 @@ const MAX_LEVEL: u32 = 20;
 const MAX_CUBES: usize = 8_000_000;
 const MAX_ATMOSPHERE: usize = 999_999;
 
+#[cfg(test)]
+mod readiness;
+
 /// Construction failures leave the caller without a partial mesh.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GradedError {

@@ -57,3 +57,25 @@ conservation and restart checks. No long magnetic runs while a required
 gate fails. The revised magnetic and unmagnetized pair for each feedback
 model isolates the field effect. Comparing either to the old hydro run
 also changes the gas discretization.
+
+## Atmosphere construction budget
+
+Before allocating any full mesh for the revised disc, use the independent
+[site budget test](../../../../crates/galaxy-sim/src/models/graded/readiness.rs).
+Require a successful [layer sample](LAYERED_DISC.md), the reviewed
+atmosphere checks and a matching new executable preflight. Pass the
+reported body and gas SHA-256 values as `OPENMHD_LAYERED_BODIES` and
+`OPENMHD_LAYERED_GAS`. Require both to match before calling the unchanged
+atmosphere generator. Record the count below half the original mass
+target. It is only the first of three merge criteria.
+
+Run the ignored release library test
+`models::graded::readiness::layered_atmosphere_budget` alone on REANA
+with one CPU, one Rayon and native thread, 8 GiB and a 1,800 s timeout.
+The [original graded limits](GRADED.md) of 999,999 sites and 8,000,000
+proposal cubes apply. On a limit, preserve the count reached, label the
+sample incomplete and stop before mesh allocation. On success retain the
+SHA-256 of the accepted atmospheric sites, in insertion order, with
+little-endian binary64 x, y and z coordinates in the box chart. No
+Voronoi cells, magnetic reconstruction, gas update or galaxy integration
+are performed by this test.
