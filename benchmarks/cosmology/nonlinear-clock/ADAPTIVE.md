@@ -179,3 +179,9 @@ separately. A complete failed comparison prints JSON and exits with
 status 1. Discard any interrupted output. The cache under FULL_OUTPUT
 is disposable. Use a fresh cache when independently reproducing the
 spectra and membership partitions.
+
+At a = 1 the separate [particle overlap audit](ADAPTIVE_OVERLAP.md)
+tracks which haloes exchange members across each comparison, including
+the effect on the original count bins. All six [synthetic controls](../../../tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/overlap-controls/provenance.json)
+passed on REANA. This diagnostic requires the original full comparison
+and its snapshots. The controls alone imply no halo agreement.

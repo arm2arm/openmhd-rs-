@@ -1,0 +1,6 @@
+test_incomplete_or_corrupt_inventory (__main__.AdaptiveOverlap.test_incomplete_or_corrupt_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
