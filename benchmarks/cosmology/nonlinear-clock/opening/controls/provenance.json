@@ -1,0 +1,133 @@
+{
+  "revision": "ecb8ce4391c55857f465cbe6030fb7a84cc7e6d8",
+  "runs": {
+    "active_and_exact_rows": {
+      "archived_sha256": "40b6d5437a0757b1321a8f2895de3b873d37af2fc256e52f96a1c806f7ce787b",
+      "args": [
+        "python3",
+        "-B",
+        "test_review_opening.py",
+        "OpeningReview.test_active_and_exact_rows",
+        "-v"
+      ],
+      "command_sha256": "350deb851958fcbf71fed41ac3d81b6d7c0069d4d9e792f700ff9309e663e924",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:05:23 AM UTC 2026",
+      "group": "opcp27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "review_opening.py": "cef6337a3eb8de8bf9b2b9bd5129757aaee032c8cd2932bf69ed525d5c5f6b12",
+        "test_review_opening.py": "1f879a0e7cd5189a00e056f47dec199db3dca9bbe93656cf5d1e5c9cb0526563"
+      },
+      "memory": "1Gi",
+      "name": "om26-opcp27-active-and-exact-rows.1",
+      "output_sha256": "40b6d5437a0757b1321a8f2895de3b873d37af2fc256e52f96a1c806f7ce787b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:05:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid_measurements": {
+      "archived_sha256": "c81b1efa52d5465d0a60b80994e7bcc879b5f9557a9e10b1f7c1e807c882711c",
+      "args": [
+        "python3",
+        "-B",
+        "test_review_opening.py",
+        "OpeningReview.test_invalid_measurements",
+        "-v"
+      ],
+      "command_sha256": "9e3d6e401aa06a8a0e184defde6d2d64ced0258cb9caa5fd7704d5cf9524d076",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:05:06 AM UTC 2026",
+      "group": "opcp27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "review_opening.py": "cef6337a3eb8de8bf9b2b9bd5129757aaee032c8cd2932bf69ed525d5c5f6b12",
+        "test_review_opening.py": "1f879a0e7cd5189a00e056f47dec199db3dca9bbe93656cf5d1e5c9cb0526563"
+      },
+      "memory": "1Gi",
+      "name": "om26-opcp27-invalid-measurements.1",
+      "output_sha256": "c81b1efa52d5465d0a60b80994e7bcc879b5f9557a9e10b1f7c1e807c882711c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:05:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "receipt_binding": {
+      "archived_sha256": "363ee731eb53c6b09f0564269afa297c6da3de227cef26f293b8f18750c62419",
+      "args": [
+        "python3",
+        "-B",
+        "test_review_opening.py",
+        "OpeningReview.test_receipt_binding",
+        "-v"
+      ],
+      "command_sha256": "96b8229896ffa01fa7f48cb0681270c546cd955d4caf0dd781bfe5712b68634f",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:04:38 AM UTC 2026",
+      "group": "opcp27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "review_opening.py": "cef6337a3eb8de8bf9b2b9bd5129757aaee032c8cd2932bf69ed525d5c5f6b12",
+        "test_review_opening.py": "1f879a0e7cd5189a00e056f47dec199db3dca9bbe93656cf5d1e5c9cb0526563"
+      },
+      "memory": "1Gi",
+      "name": "om26-opcp27-receipt-binding.1",
+      "output_sha256": "363ee731eb53c6b09f0564269afa297c6da3de227cef26f293b8f18750c62419",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:04:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "ties_and_reversals": {
+      "archived_sha256": "ab605c1903822f47726c93a68a36cf4227c549c5448ff24c8fc20505fba22738",
+      "args": [
+        "python3",
+        "-B",
+        "test_review_opening.py",
+        "OpeningReview.test_ties_and_reversals",
+        "-v"
+      ],
+      "command_sha256": "2f94b6fae770bc830a5333beda22416d5b6dda9eec032aa5b2ad94a5b0595566",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:04:59 AM UTC 2026",
+      "group": "opcp27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "review_opening.py": "cef6337a3eb8de8bf9b2b9bd5129757aaee032c8cd2932bf69ed525d5c5f6b12",
+        "test_review_opening.py": "1f879a0e7cd5189a00e056f47dec199db3dca9bbe93656cf5d1e5c9cb0526563"
+      },
+      "memory": "1Gi",
+      "name": "om26-opcp27-ties-and-reversals.1",
+      "output_sha256": "ab605c1903822f47726c93a68a36cf4227c549c5448ff24c8fc20505fba22738",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:04:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

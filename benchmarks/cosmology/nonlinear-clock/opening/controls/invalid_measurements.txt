@@ -1,0 +1,6 @@
+test_invalid_measurements (__main__.OpeningReview.test_invalid_measurements) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
