@@ -215,13 +215,14 @@ fn run_strip(strip: Strip, steps: usize, amplitude: f64) -> Result<()> {
 }
 
 fn native_step(
+    strip: &Strip,
     gas: &mut PeriodicMhd3,
     a: f64,
     mid: f64,
     b: f64,
     dt: f64,
     work: &mut f64,
-) -> Result<f64> {
+) -> Result<(f64, [f64; 2])> {
     let mut source = |gas: &mut PeriodicMhd3, from: f64, to: f64| -> Result<()> {
         let old = gas.primitives().to_vec();
         let time = gas.time();
@@ -238,9 +239,18 @@ fn native_step(
     source(gas, a, mid)?;
     let cfl = dt / gas.timestep_limit();
     assert!(cfl > 0. && cfl <= 1.);
-    gas.step(dt)?;
+    if let Some(method) = strip.screen {
+        strip.measured_screen(gas, method);
+    }
+    let report = gas.step(dt)?;
     source(gas, mid, b)?;
-    Ok(cfl)
+    Ok((
+        cfl,
+        [
+            report.predictor.solve.true_residual,
+            report.corrector.solve.true_residual,
+        ],
+    ))
 }
 
 // Checkpoints are taken at a complete source–flux–source boundary.
@@ -275,14 +285,21 @@ fn compare_source(strip: Strip, steps: usize, amplitude: f64, split: Split) -> R
     let mut work = 0.;
     let mut tau = 0.;
     let mut a = START;
+    let screened = |gas: &PeriodicMhd3, residuals: [f64; 2]| {
+        strip.screen.map(|method| {
+            let scale = strip.measured_screen(gas, method);
+            assert!(residuals.iter().all(|x| (0.0..=1e-9).contains(x)));
+            (method, scale, residuals)
+        })
+    };
     for j in 1..=steps {
         let b = START * (END / START).powf(j as f64 / steps as f64);
         let dt = background.step_factors(a, b)?.1;
         // The middle of the *drift time* interval, not of the scale factors.
         let mid = (2. / (a.sqrt().recip() + b.sqrt().recip())).powi(2);
-        let mut solve = None;
-        let cfl = if split == Split::Native {
-            let ratio = native_step(&mut gas, a, mid, b, dt, &mut work)?;
+        let (cfl, solve) = if split == Split::Native {
+            let trial = native_step(&strip, &mut gas, a, mid, b, dt, &mut work)?;
+            let solve = screened(&gas, trial.1);
             assert_eq!(gas.time(), tau + dt);
             if j == steps / 2 {
                 let bytes = image(&gas, b, work)?;
@@ -291,12 +308,16 @@ fn compare_source(strip: Strip, steps: usize, amplitude: f64, split: Split) -> R
                 let scale = f64::from_le_bytes(data[..8].try_into()?);
                 let saved = f64::from_le_bytes(data[8..].try_into()?);
                 assert!(image(&copy, scale, saved)? == bytes);
+                if let Some((method, expected, _)) = solve {
+                    assert_eq!(strip.measured_screen(&copy, method), expected);
+                }
                 restarted = Some((copy, scale, saved));
             } else if let Some((copy, scale, saved)) = &mut restarted {
                 assert_eq!(*scale, a);
-                let other = native_step(copy, *scale, mid, b, dt, saved)?;
+                let other = native_step(&strip, copy, *scale, mid, b, dt, saved)?;
                 *scale = b;
-                assert_eq!(other, ratio);
+                assert_eq!(other, trial);
+                assert_eq!(screened(copy, other.1), solve);
                 assert!(image(copy, *scale, *saved)? == image(&gas, b, work)?);
                 println!(
                     "CONTINUE {j} {:.17e} {b:.17e} {:.17e}",
@@ -304,23 +325,21 @@ fn compare_source(strip: Strip, steps: usize, amplitude: f64, split: Split) -> R
                     *saved / volume
                 );
             }
-            ratio
+            (trial.0, solve)
         } else {
             strip.source(&mut gas, a, mid, &mut work, harmonic(a, mid))?;
             let ratio = dt / gas.timestep_limit();
             assert!(ratio > 0. && ratio <= 1., "CFL ratio {ratio}");
             let report = gas.step(dt)?;
-            if let Some(method) = strip.screen {
-                let scale = strip.measured_screen(&gas, method);
-                let residuals = [
+            let solve = screened(
+                &gas,
+                [
                     report.predictor.solve.true_residual,
                     report.corrector.solve.true_residual,
-                ];
-                assert!(residuals.iter().all(|x| (0.0..=1e-9).contains(x)));
-                solve = Some((method, scale, residuals));
-            }
+                ],
+            );
             strip.source(&mut gas, mid, b, &mut work, harmonic(mid, b))?;
-            ratio
+            (ratio, solve)
         };
         a = b;
         tau += dt;
@@ -491,9 +510,10 @@ fn reset_ratio_alfven_8() -> Result<()> {
     compare_source(Strip::new(8), 16, EPS, Split::RatioControl)
 }
 
-// Each pair shares the same geometry, time map, expansion split and wave.
-macro_rules! screen_pair {
-    ($volume:ident, $extent:ident, $n:expr, $side:expr, $steps:expr, $amplitude:expr) => {
+// Compare the two screens on the reset split, then hold the longest-side
+// screen fixed while switching to the native source with a midpoint restart.
+macro_rules! screen_cases {
+    ($volume:ident, $extent:ident, $live:ident, $n:expr, $side:expr, $steps:expr, $amplitude:expr) => {
         #[test]
         fn $volume() -> Result<()> {
             let mut strip = Strip::with_side($n, $side);
@@ -506,48 +526,91 @@ macro_rules! screen_pair {
             strip.screen = Some(InductionCorrection3::LongestSideResidual);
             run_strip(strip, $steps, $amplitude)
         }
+        #[test]
+        fn $live() -> Result<()> {
+            let mut strip = Strip::with_side($n, $side);
+            strip.screen = Some(InductionCorrection3::LongestSideResidual);
+            compare_source(strip, $steps, $amplitude, Split::Native)
+        }
     };
 }
 
-screen_pair!(
+screen_cases!(
     volume_homogeneous_expansion,
     extent_homogeneous_expansion,
+    live_homogeneous_expansion,
     8,
     4,
     16,
     0.
 );
-screen_pair!(volume_alfven_8, extent_alfven_8, 8, 4, 16, EPS);
-screen_pair!(
+screen_cases!(
+    volume_alfven_8,
+    extent_alfven_8,
+    live_alfven_8,
+    8,
+    4,
+    16,
+    EPS
+);
+screen_cases!(
     volume_alfven_8_half_step,
     extent_alfven_8_half_step,
+    live_alfven_8_half_step,
     8,
     4,
     32,
     EPS
 );
-screen_pair!(volume_alfven_16, extent_alfven_16, 16, 4, 32, EPS);
-screen_pair!(
+screen_cases!(
+    volume_alfven_16,
+    extent_alfven_16,
+    live_alfven_16,
+    16,
+    4,
+    32,
+    EPS
+);
+screen_cases!(
     volume_alfven_16_half_step,
     extent_alfven_16_half_step,
+    live_alfven_16_half_step,
     16,
     4,
     64,
     EPS
 );
-screen_pair!(volume_alfven_32, extent_alfven_32, 32, 4, 64, EPS);
-screen_pair!(
+screen_cases!(
+    volume_alfven_32,
+    extent_alfven_32,
+    live_alfven_32,
+    32,
+    4,
+    64,
+    EPS
+);
+screen_cases!(
     volume_alfven_32_half_step,
     extent_alfven_32_half_step,
+    live_alfven_32_half_step,
     32,
     4,
     128,
     EPS
 );
-screen_pair!(volume_alfven_32_wide, extent_alfven_32_wide, 32, 8, 64, EPS);
-screen_pair!(
+screen_cases!(
+    volume_alfven_32_wide,
+    extent_alfven_32_wide,
+    live_alfven_32_wide,
+    32,
+    8,
+    64,
+    EPS
+);
+screen_cases!(
     volume_alfven_32_wide_half_step,
     extent_alfven_32_wide_half_step,
+    live_alfven_32_wide_half_step,
     32,
     8,
     128,

@@ -19,7 +19,13 @@ const B: f64 = 9. / 16.;
 const DT: f64 = 1. / 1024.;
 const GAMMA: f64 = 5. / 3.;
 
-fn cube(gamma: f64, reference: f64, speed: f64, split: bool) -> Result<PeriodicMhd3> {
+fn cube(
+    gamma: f64,
+    reference: f64,
+    speed: f64,
+    split: bool,
+    correction: InductionCorrection3,
+) -> Result<PeriodicMhd3> {
     let sites: Vec<_> = (0..64)
         .map(|i| Generator3 {
             id: CellId::new(EntityId::new(1, i as u64)),
@@ -47,7 +53,7 @@ fn cube(gamma: f64, reference: f64, speed: f64, split: bool) -> Result<PeriodicM
     } else {
         CoupledMethods3 {
             face: FaceReconstruction3::CartesianDriftHlld,
-            correction: InductionCorrection3::MeshScaledResidual,
+            correction,
             ..CoupledMethods3::default()
         }
     };
@@ -88,7 +94,17 @@ fn agree(actual: f64, expected: f64) {
 
 #[test]
 fn rejects_incompatible_sources_atomically() -> Result<()> {
-    let mut gas = cube(GAMMA, 0., 0., false)?;
+    check_rejects_incompatible_sources_atomically(InductionCorrection3::MeshScaledResidual)
+}
+
+#[test]
+fn extent_rejects_incompatible_sources_atomically() -> Result<()> {
+    check_rejects_incompatible_sources_atomically(InductionCorrection3::LongestSideResidual)
+}
+
+fn check_rejects_incompatible_sources_atomically(method: InductionCorrection3) -> Result<()> {
+    let mut gas = cube(GAMMA, 0., 0., false, method)?;
+    assert_eq!(gas.induction_correction(), method);
     let bytes = gas.checkpoint_bytes(b"original")?;
     assert_eq!(gas.expand_fixed_mhd(A, A)?, 0.);
     assert_eq!(bytes, gas.checkpoint_bytes(b"original")?);
@@ -112,7 +128,7 @@ fn rejects_incompatible_sources_atomically() -> Result<()> {
         (GAMMA, 0., 0.125, false),
         (GAMMA, 0., 0., true),
     ] {
-        let mut other = cube(gamma, reference, speed, split)?;
+        let mut other = cube(gamma, reference, speed, split, method)?;
         let before = other.checkpoint_bytes(b"other")?;
         assert!(other.expand_fixed_mhd(A, B).is_err());
         assert_eq!(before, other.checkpoint_bytes(b"other")?);
@@ -137,7 +153,17 @@ fn rejects_incompatible_sources_atomically() -> Result<()> {
 
 #[test]
 fn nonuniform_field_scalar_and_work() -> Result<()> {
-    let mut gas = cube(GAMMA, 0., 0., false)?;
+    check_nonuniform_field_scalar_and_work(InductionCorrection3::MeshScaledResidual)
+}
+
+#[test]
+fn extent_nonuniform_field_scalar_and_work() -> Result<()> {
+    check_nonuniform_field_scalar_and_work(InductionCorrection3::LongestSideResidual)
+}
+
+fn check_nonuniform_field_scalar_and_work(method: InductionCorrection3) -> Result<()> {
+    let mut gas = cube(GAMMA, 0., 0., false, method)?;
+    assert_eq!(gas.induction_correction(), method);
     let rows = gas.cells().to_vec();
     let fields = gas.field().to_vec();
     let epoch = gas.geometry().epoch();
@@ -194,7 +220,17 @@ fn nonuniform_field_scalar_and_work() -> Result<()> {
 
 #[test]
 fn native_restart_preserves_expansion() -> Result<()> {
-    let mut gas = cube(GAMMA, 0., 0., false)?;
+    check_native_restart_preserves_expansion(InductionCorrection3::MeshScaledResidual)
+}
+
+#[test]
+fn extent_native_restart_preserves_expansion() -> Result<()> {
+    check_native_restart_preserves_expansion(InductionCorrection3::LongestSideResidual)
+}
+
+fn check_native_restart_preserves_expansion(method: InductionCorrection3) -> Result<()> {
+    let mut gas = cube(GAMMA, 0., 0., false, method)?;
+    assert_eq!(gas.induction_correction(), method);
     let initial = energy(&gas);
     gas.step(DT)?;
     let origin = gas.origin();
@@ -214,6 +250,11 @@ fn native_restart_preserves_expansion() -> Result<()> {
     let bytes = gas.checkpoint_bytes(&B.to_le_bytes())?;
     let (mut resumed, phase) = PeriodicMhd3::from_checkpoint(&bytes)?;
     assert_eq!(phase, B.to_le_bytes());
+    assert_eq!(resumed.induction_correction(), method);
+    assert_eq!(
+        resumed.induction_screen_scales(),
+        gas.induction_screen_scales()
+    );
     assert_eq!(bytes, resumed.checkpoint_bytes(&phase)?);
     gas.step(DT)?;
     resumed.step(DT)?;
