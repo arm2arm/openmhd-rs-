@@ -4294,6 +4294,30 @@ This followed the first film of a barred galaxy without and with a black hole.
 
 > can u fix the stalled REANA jobs and continue MHD coupling in parallel?
 
+**12:44 UTC · Codex in Orca (user)**
+
+> in separate parallel thread: make a simulation of isolated galaxy  where gas behaving like SPH simulation , use also Lloyd-regularized cells,
+
+**12:46 UTC · Codex in Orca (user)**
+
+> ok make a side by side movie of both simulations showing also the voronoi cells
+
+**12:47 UTC · Codex in Orca (user)**
+
+> can we see first frames of both simulations?
+
+**12:50 UTC · Codex in Orca (user)**
+
+> can we see first frames now?
+
+**12:53 UTC · Codex in Orca (user)**
+
+> can we see 1.5 Myr frames now?
+
+**13:01 UTC · Codex in Orca (user)**
+
+> publish to blog if not done yet
+
 **16:05 UTC · Claude in Orca (user, passing on the Codex session with its saved chat attached)**
 
 > Continue work from the prior Orca session using the context below.
@@ -4304,3 +4328,7 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 **16:17 UTC · Claude in Orca (user)**
 
 > there are so many hanging parallel tasks left due to the token limit reached on my codex account, check all of them and see what is the situation with projects and branches? make issues if necessary
+
+**16:25 UTC · Claude in Orca (user)**
+
+> ok publish the SPH comparison and blog post, delete merged branches
