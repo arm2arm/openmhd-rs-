@@ -189,3 +189,32 @@ It alters subsequent states and fluxes. The new blend power cannot
 be subtracted as a correction to the original trajectory. The new
 option has not been qualified for general shocks or magnetic runs.
 The original duration ladder remains stopped.
+
+## Quarter cooling time with the contact flux
+
+Both [registered 32² runs](CONTACT_DURATION.md) reached Ωt = 5 in
+640 steps. All 18 windows passed. Turning down the excess shear
+work did not produce a stationary state. Through time 5, stored
+energy supplied **61.08% of cooling for γ = 2 and 78.68% for γ = 5/3**.
+The pressure-weighted α reached only 37.00% and 20.41% respectively
+of the equilibrium prediction when averaged over the full interval.
+
+| γ | Interval | Mean Q | Pressure-weighted α | Storage / cooling | Residual / cooling |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2 | 0–2.5 | 1.54691 | 0.00309825 | −72.05% | +0.065% |
+| 2 | 2.5–5 | 1.48163 | 0.00518575 | −49.44% | +3.887% |
+| 2 | 0–5 | 1.51427 | 0.00411140 | −61.08% | +1.920% |
+| 5/3 | 0–2.5 | 1.54465 | 0.00292375 | −85.35% | +0.033% |
+| 5/3 | 2.5–5 | 1.46177 | 0.00534909 | −71.37% | +1.883% |
+| 5/3 | 0–5 | 1.50321 | 0.00408128 | −78.68% | +0.916% |
+
+The second-half pressure fell by 5.86% and 9.09% of the respective
+full means. Both trajectories matched all 65 previously recorded
+samples through Ωt = 4 within 10⁻¹¹. Independent reconstruction of
+the endpoint cells gave a maximum absolute error below 5.56 × 10⁻¹⁷.
+
+The [receipts](duration/provenance.json) include nine unit controls
+and two histories on revision `2d3be3f555`. From this directory use
+`python3 -B duration.py duration` for the [full reduction](duration/summary.json).
+This comparison ends at a quarter cooling time. It does not release
+the original failed ladder or establish saturated transport.
