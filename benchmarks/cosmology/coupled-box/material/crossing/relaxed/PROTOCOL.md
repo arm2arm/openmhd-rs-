@@ -62,6 +62,7 @@ for Rust. Submit all ready peers concurrently. Preserve all receipts.
 ~~~sh
 ./solver TEST --exact --nocapture
 python3 -B test_compare.py Compare.test_NAME -v
+python3 -B test_relaxed.py Relaxed.test_NAME -v
 timeout 1800 ./solver relaxed 64 CLOCK END
 python3 -B relaxed.py rows --through END
 ~~~
