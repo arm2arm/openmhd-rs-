@@ -9,6 +9,8 @@ use crate::{
 };
 use rayon::prelude::*;
 
+pub mod patch;
+
 /// Quadratic least squares in the centroid chart. The final three columns
 /// carry the RHSs through each Householder reflection. This diagnostic
 /// does not certify the interval QR or construct an adjoint for M2d.
@@ -164,16 +166,23 @@ pub struct Diagnostics {
 }
 
 fn measure(gas: &Gas, b: &[Vec3], peak: f64) -> Result<Diagnostics, &'static str> {
+    measure_cells(gas, b, peak, &(0..gas.len()).collect::<Vec<_>>())
+}
+
+fn measure_cells(
+    gas: &Gas,
+    b: &[Vec3],
+    peak: f64,
+    cells: &[usize],
+) -> Result<Diagnostics, &'static str> {
     let mut result = Diagnostics::default();
-    let div: Vec<_> = (0..gas.len())
-        .into_par_iter()
-        .map(|i| divergence(gas, b, i))
-        .collect();
-    for (i, &field) in b.iter().enumerate() {
+    let div: Vec<_> = cells.par_iter().map(|&i| divergence(gas, b, i)).collect();
+    for (&i, gradient) in cells.iter().zip(div) {
+        let field = b[i];
         let volume = gas.mesh.shapes[i].volume;
         let pressure = 0.5 * dot(field, field);
         let ratio = pressure / gas.primitive(i).pressure;
-        if !ratio.is_finite() || div[i].iter().any(|d| !d.is_finite()) {
+        if !ratio.is_finite() || gradient.iter().any(|d| !d.is_finite()) {
             return Err("nonfinite diagnostic");
         }
         result.magnitude += volume * norm(field);
@@ -184,8 +193,8 @@ fn measure(gas: &Gas, b: &[Vec3], peak: f64) -> Result<Diagnostics, &'static str
             result.ambient_energy += volume * pressure;
             result.ambient_ratio = result.ambient_ratio.max(ratio);
         }
-        for k in 0..2 {
-            let d = volume.cbrt() * div[i][k].abs();
+        for (k, g) in gradient.into_iter().enumerate() {
+            let d = volume.cbrt() * g.abs();
             result.divergence_l1[k] += volume * d;
             result.divergence_max[k] = result.divergence_max[k].max(d / peak);
         }

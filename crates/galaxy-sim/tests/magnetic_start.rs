@@ -8,6 +8,35 @@ use galaxy_sim::{
 };
 
 #[test]
+fn local_radial_gauge_has_the_same_curl() {
+    use galaxy_sim::magnetic::resolution::patch::radial;
+    let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
+    for x in [
+        [6.84, 0., 0.],
+        [6.8, -0.5, 0.05],
+        [3.7, 5., -0.068],
+        [-4., 1., 0.079],
+        [5., 5., 0.15],
+        [2., -4., -0.14],
+        [10., 3., 0.],
+    ] {
+        let diff = |i: usize| {
+            let h = 1e-6;
+            let mut l = x;
+            let mut r = x;
+            l[i] -= h;
+            r[i] += h;
+            sub(radial(seed, r), radial(seed, l)).map(|d| d / (2. * h))
+        };
+        let curl = [-diff(2)[1], diff(2)[0], diff(0)[1] - diff(1)[0]];
+        assert!(
+            norm(sub(curl, seed.at(x).1)) * tesla() / 1e-11 <= 1e-7,
+            "{x:?} {curl:?}"
+        );
+    }
+}
+
+#[test]
 fn quadratic_curl_on_irregular_points() {
     let points: Vec<_> = (0..64)
         .map(|k| {

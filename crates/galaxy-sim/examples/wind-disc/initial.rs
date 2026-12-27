@@ -13,6 +13,36 @@ use std::{fs, io::Write, path::Path};
 const THERMAL: &str = "f5dd7f742abca5a2f339a8bab38c66b38607c181af13e93f94365c4eb9ec689a";
 const KINETIC: &str = "330de79cdb9d975397e8a4833d0c9b526176bbf1d5cd1d0e6b60f62af72a8de4";
 
+pub(super) fn patch(layout: &str, gauge: &str, spacing: f64) -> Result<()> {
+    let jitter = match layout {
+        "regular" => false,
+        "jitter" => true,
+        _ => return Err("unknown patch layout".into()),
+    };
+    let radial = match gauge {
+        "vertical" => false,
+        "radial" => true,
+        _ => return Err("unknown patch gauge".into()),
+    };
+    let result = galaxy_sim::magnetic::resolution::patch::probe(spacing, jitter, radial)?;
+    println!("layout {layout}\ngauge {gauge}\nspacing_pc {spacing}");
+    println!("cells {}\ncore {}", result.total, result.count);
+    println!("vector_l1 {:.15e}", result.l1);
+    println!(
+        "energy_ratio {:.15e}",
+        result.fit.energy / result.reference.energy
+    );
+    for (name, data) in [("analytic", &result.reference), ("fit", &result.fit)] {
+        println!("{name}_peak_uG {:.15e}", data.peak * tesla() / 1e-10);
+        for (k, key) in ["ls", "face"].into_iter().enumerate() {
+            println!("{name}_{key}_l1 {:.15e}", data.divergence_l1[k]);
+            println!("{name}_{key}_max {:.15e}", data.divergence_max[k]);
+        }
+    }
+    println!("PATCH MEASURED");
+    Ok(())
+}
+
 fn load(case: &str, from: &Path) -> Result<(System, [u8; 32])> {
     let (expected, model) = match case {
         "thermal" => (THERMAL, None),
