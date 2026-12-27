@@ -59,3 +59,5 @@ if __name__ == "__main__":
           f" with {data['failed_fits']:.0f} rejected stencils, vector L1 {data['vector_l1']:.5f}, "
           f"energy ratio {data['energy_ratio']:.5f} and atmospheric energy "
           f"{data['ambient_energy_over_reference']:.5f} times the total reference energy.")
+    fraction = data["ambient_energy_over_reference"] / data["energy_ratio"]
+    print(f"The atmosphere contains {fraction:.2%} of the partial curl's magnetic energy.")

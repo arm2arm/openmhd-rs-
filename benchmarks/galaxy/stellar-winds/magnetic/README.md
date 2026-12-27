@@ -46,6 +46,14 @@ field for evolution.
 | Partial curl | 0.860688 | 8.05542e+43 | 56.5577 | 0.606299 | 0.57268 |
 
 Both cases FAIL with 104 rejected stencils, vector L1 5.01890, energy ratio 6.43434 and atmospheric energy 2.08780 times the total reference energy.
+The atmosphere contains 32.45% of the partial curl's magnetic energy.
+
+The [independent review](SPATIAL_REVIEW.md) shows that even filling in
+every missing value cannot reduce the present peak or energy. A separate
+[all-owner census](SUPPORT.md) also checks the initially zero regions.
+The [local ladder](PATCH.md) finds a first passing irregular spacing of
+5 pc for the compact potential and 10 pc for the alternative gauge.
+Those are sampled local results. Neither changes the full-mesh verdict.
 
 The [thermal](resolution/thermal.log) and [kinetic](resolution/kinetic.log)
 measurements used source `7d18db53` with ten separate passing
