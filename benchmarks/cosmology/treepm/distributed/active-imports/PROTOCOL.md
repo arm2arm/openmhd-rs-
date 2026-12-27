@@ -125,3 +125,13 @@ These in-memory collectives test the actual distributed solver with a
 thread for each rank. They do not measure native inter-node performance.
 The shared directory, all-particle drifts and per-drift rebuilds remain.
 No conclusions about matched cosmological power or halo counts follow.
+
+## Replay
+
+Save each test's full stdout as `<test_name>.txt` under `rows/`. From
+this directory run `python3 check.py rows` with Python 3.9 or later.
+The [reader](check.py) verifies the printed bin reports, layouts,
+traffic rules and test completion. With the standard `provenance.json`
+archive it also checks the archived digests, exit codes and arguments.
+It relies on Rust's assertions for the individual particle fields,
+collective agreement and conservation of sent and received row counts.

@@ -1,0 +1,7 @@
+
+running 1 test
+test active_imports_restore_across_layouts ... RESTORE 2 4 16657 105583 Some(BlockStepReport { particles_per_bin: [70, 65, 12, 11, 130, 180, 132], pair_kicks_per_bin: [1264, 5567, 2662, 7365, 295505, 1752575, 4360349], finest_intervals: 64, mesh_evaluations: 1 })
+RESTORE 2 4 18569 103884 Some(BlockStepReport { particles_per_bin: [70, 65, 12, 11, 130, 180, 132], pair_kicks_per_bin: [1264, 5567, 2662, 7365, 295505, 1752575, 4360349], finest_intervals: 64, mesh_evaluations: 1 })
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 2.59s
