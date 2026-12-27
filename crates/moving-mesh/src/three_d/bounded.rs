@@ -5,6 +5,7 @@ use super::{Boundary3, BoundaryPatch3, Domain3, GeometryError3, Vec3, exact::D};
 use galaxy_types::CellId;
 use std::collections::{BTreeMap, BTreeSet};
 
+pub mod design;
 pub mod qr;
 pub mod trace;
 
@@ -54,6 +55,8 @@ pub enum Resolution {
 pub enum Error {
     InvalidDomain,
     InvalidWallChart,
+    /// The fixed dyadic fixture path cannot represent this chart exactly.
+    InexactChart,
     InvalidCell(CellId),
     DuplicateCell(CellId),
     MissingCell(CellId),

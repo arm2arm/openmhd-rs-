@@ -7,7 +7,7 @@ use super::{BoundaryPatch3, D, Error, Field, Support};
 mod tests;
 
 type Power = [u8; 3];
-const P2: [Power; 10] = [
+pub(super) const P2: [Power; 10] = [
     [0, 0, 0],
     [1, 0, 0],
     [0, 1, 0],
@@ -19,7 +19,7 @@ const P2: [Power; 10] = [
     [1, 0, 1],
     [0, 1, 1],
 ];
-const P3: [Power; 20] = [
+pub(super) const P3: [Power; 20] = [
     [0, 0, 0],
     [1, 0, 0],
     [0, 1, 0],
@@ -110,7 +110,7 @@ pub struct Constraints {
     pub identities: Vec<Identity>,
     pub retained: Vec<usize>,
     pub dependencies: Vec<Dependency>,
-    raw: Vec<Vec<D>>,
+    pub(super) raw: Vec<Vec<D>>,
 }
 
 impl Constraints {
