@@ -1,0 +1,6 @@
+test_spectral_sign (__main__.Shape.test_spectral_sign) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

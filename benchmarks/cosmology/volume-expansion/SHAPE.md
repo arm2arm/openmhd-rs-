@@ -86,3 +86,45 @@ linear pieces at widths 0.125 and 0.25 gives translation terms
 value to 10⁻¹⁴. Repeat all five controls with the same reader and
 the corrected test before any reduction. No trajectory or physical
 limit changed.
+
+## Results
+
+All [five corrected controls](shape-controls/provenance.json)
+passed on REANA. The [reduction](shape.json) covers all 32 boundaries
+and 24 intervals using CPython 3.12.13 and NumPy 2.5.5. The summed
+PM recoil in x stayed below 1.15 × 10⁻¹⁸ in magnitude. The integrated
+derivative matched each fixed-width potential difference to within
+3.00 × 10⁻¹⁸ before multiplying by mass and scale factor. The largest
+step discrepancy between translation plus shape and the earlier
+gas motion term was below 2.24 × 10⁻²⁰. Recomputing total centroid
+work with x alone reproduced the three-dimensional sum at the
+recorded precision in all eight cases.
+
+These are signed sums over all cells and steps for the four-step
+offset runs. The last column subtracts the mean translation term
+from the integrated spectral force work on exactly the same paths.
+
+| Background | PM side | Translation | Shape | Translation last minus first | Spectral minus translation |
+|---|---:|---:|---:|---:|---:|
+| Fixed | 30 | +4.99691e−10 | +6.39653e−10 | +1.48362e−14 | +6.26647e−13 |
+| Expanding | 30 | +1.24950e−10 | +1.59947e−10 | +3.70977e−15 | +1.56692e−13 |
+| Fixed | 33 | +5.01757e−10 | +6.39247e−10 | +1.57065e−14 | +6.99439e−13 |
+| Expanding | 33 | +1.25466e−10 | +1.59845e−10 | +3.92739e−15 | +1.74894e−13 |
+
+For the expanding 30³ case, changing the width accounts for 56.1%
+of the signed change due to motion of the gas assignment. Its
+unsigned sum over sites and steps was 1.275 × 10⁻⁹, nearly eight
+times its signed value. The unsigned difference between the two
+orders was 3.710 × 10⁻¹⁵. The spectral minus translation difference
+was 0.125% of the translation term. Its unsigned sum was
+3.254 × 10⁻¹³. Replacing the fixed-field integral by the endpoint
+spectral trapezoid changed the sum by +7.61 × 10⁻¹⁹.
+
+The endpoint PM work was +1.25107 × 10⁻¹⁰ in that case. The inferred
+remainder was −4.25556 × 10⁻¹¹, giving the measured total centroid
+work of +8.25510 × 10⁻¹¹. The remainder includes any errors in
+reconstructing the PM component. No independent short force was
+archived. This split locates a large geometry term in the binding
+account, with substantial cancellation between owners. It cannot
+identify a unique correction to the fluid energy or validate a
+force derivative on a general polyhedron.

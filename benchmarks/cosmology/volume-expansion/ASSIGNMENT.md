@@ -103,3 +103,7 @@ the actual face rows and checks mass incidence and total work.
 The agreement of the reconstructed **energies** leaves the spatial
 derivatives of the PM force and the short gas integrals to be tested
 separately. These measurements do not identify a unique energy update.
+
+The [translation and width comparison](SHAPE.md#results) further
+separates the two geometric terms. On the expanding 30³ four-step
+run, width changes supplied 56.1% of their signed sum.
