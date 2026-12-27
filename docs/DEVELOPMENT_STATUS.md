@@ -9,8 +9,8 @@ face exchange, changes of neighbours, individual gas clocks, refinement and grav
 Each test below has its own scope. No one experiment combines these features in
 a magnetized cosmological volume or a galaxy merger.
 
-**129 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
-separates the 92 closed core and release items from 13 open application
+**130 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
+separates the 92 closed core and release items from 12 open application
 items. [Roadmap measurements and replay](../benchmarks/roadmap-20261227/README.md) · [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
 · [Manuscript](../paper/final/main.pdf)
 
@@ -93,7 +93,7 @@ difference fails (26.4% against 10%).
 
 ## Roadmap at a glance
 
-The [roadmap](ROADMAP.md) has **129 of 142 items checked**, including **92 of 92**
+The [roadmap](ROADMAP.md) has **130 of 142 items checked**, including **92 of 92**
 for M0–M5. A checked item may record a scoped decision with failed limits.
 The counts measure neither general scientific validity nor time remaining.
 
@@ -108,15 +108,15 @@ The counts measure neither general scientific validity nor time remaining.
 | M6a · razor-thin discs | 8/10 | 2 | Linear gravitational modes and explicit transport pass. Saturated stress and quantitative magnetised run comparisons remain open. |
 | M6b · stratified gas and dust | 9/10 | 1 | [Joint vacuum gravity](../benchmarks/discs/joint-gravity/RESULTS.md) and [prescribed support](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint vertical profiles](../benchmarks/discs/joint-vertical/RESULTS.md) pass. Resolved turbulent settling remains open. |
 | C1 · dark matter | 7/10 | 3 | [Analytic tests and matched inputs](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) and [distributed dark matter](../benchmarks/cosmology/treepm/distributed/README.md) are in place. Nonlinear force and time convergence, power and halo statistics remain open. |
-| C2 · gas plus dark matter | 13/18 | 5 | Gas work and shock heating, sampling, magnetic expansion and a matched 3D box. |
+| C2 · gas plus dark matter | 14/18 | 4 | Gas work and shock heating, magnetic expansion and a matched 3D box. |
 | C3 · galaxy formation | 0/2 | 2 | Check the single-process stellar and black hole sources in resolved haloes and measure convergence. |
 
 ## What changed since the 25 December snapshot?
 
 The [earlier inventory](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-had 101 items checked. The increase of 28 comprises three in M2, one
-in M3, two in M4, two in M5, eight in M6a, nine in M6b and three in
-C1. The C2 and C3 counts are unchanged. The 128³ gas box reached
+had 101 items checked. The increase of 29 comprises three in M2, one
+in M3, two in M4, two in M5, eight in M6a, nine in M6b, three in
+C1 and one in C2. The 128³ gas box reached
 redshift zero, but its five endpoint checks do not resolve the
 matched-box and magnetic tests.
 
@@ -138,7 +138,9 @@ matched-box and magnetic tests.
    expansion, then test a matched non-radiative volume before introducing
    C3 source terms. Keep the existing galaxy driver as the local control.
 
-## What do the 13 checked C2 items cover?
+<a id="what-do-the-13-checked-c2-items-cover"></a>
+
+## What do the 14 checked C2 items cover?
 
 The [expanding gas and dark matter boxes](../benchmarks/cosmology/gas-box/README.md)
 use the nonmagnetic gas code. With 128³ cells and as many particles, the
@@ -150,9 +152,12 @@ to 0.48 million K between 64³ and 128³.
 Some checked items record completed diagnostics with failed physical
 tests. In the [separate collapse controls](../benchmarks/cosmology/coupled-box/RESULTS.md)
 a face-based work prescription lost pressure at all three tested softening
-lengths. The [five open items](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box)
-cover consistent gravity work and momentum, shock heating, moving-cell
-force sampling, magnetic evolution with expansion, and flux freezing
+lengths. The [gas sampling study](../benchmarks/cosmology/volume-expansion/sites/RESULTS.md)
+measured force errors and memory on 27 deforming cells at fixed scale
+and during expansion. It did not combine expansion with split and merge.
+The [four open items](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box)
+cover consistent gravity work and momentum, shock heating,
+magnetic evolution with expansion, and flux freezing
 followed by a matched AREPO comparison. The rotating disc tests below
 do not include cosmological expansion.
 

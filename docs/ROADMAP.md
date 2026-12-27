@@ -15,18 +15,18 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 129 of 142 items are checked (90.8%).** The
+**Across all milestones, 130 of 142 items are checked (91.5%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-recorded 101. Eight core and release decisions, seventeen disc items
-and three dark matter items account for the increase. Three disc items
-and ten cosmology items remain open.
+recorded 101. Eight core and release decisions, seventeen disc items,
+three dark matter items and one gas sampling measurement account for
+the increase. Three disc items and nine cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Measure saturated stress and mean Q, then compare the magnetised run series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
 | C1 · dark matter | 7/10 | 3 | Repeat force and clock convergence and the matched power and halo comparison. |
-| C2 · expanding gas and MHD | 13/18 | 5 | Reconcile gravitational work, resolve the shock, measure sampling error and test comoving induction and flux freezing. |
+| C2 · expanding gas and MHD | 14/18 | 4 | Reconcile gravitational work, resolve the shock, test comoving induction and flux freezing, then compare a matched box. |
 | C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
 
 The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links the three open issues to measurements and replay commands.
@@ -1211,7 +1211,15 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   and synchronized time. The 3D and magnetic tests below remain separate.
 
 - [x] [Test regularized 3D gas with live dark matter](../benchmarks/m4/adaptation/GRAVITY.md) over four short PM intervals without expansion, including two splits, two merges and local gas steps.
-- [ ] Check the evolution of the gas quadrature sites against a refined force reference. Bound sampling error and memory as the mesh changes. Repeat with expansion and reciprocal short-range forces.
+- [x] Check the evolution of the gas quadrature sites against a refined force reference. Bound sampling error and memory as the mesh changes. Repeat with expansion and reciprocal short-range forces.
+  The [live comparison](../benchmarks/cosmology/volume-expansion/sites/RESULTS.md)
+  covers 27 continuously deforming product cells and 27 particles.
+  All 64 fresh sampling refinements reduced the mass-weighted RMS
+  error. At the finest level during expansion the peak particle
+  error was 1.80 × 10⁻⁷ with fresh sites and 1.88 × 10⁻⁶ with retained
+  sites. The largest rule used 42,473,376 bytes of arrays. Peak
+  resident memory reached 64,876 KiB. Split and merge with expansion,
+  long histories and general cell shapes remain outside this result.
   The [volume-integrated reference](../benchmarks/m4/adaptation/volume/README.md)
   now covers 4³, 8³ and 16³ periodic PM meshes. Refined tetrahedral
   samples approached the integrated forces for gas and particles.
