@@ -275,6 +275,22 @@ still reject that case.
 
 All 7 individual design controls passed on the preflighted binary.
 
+### First combined coefficient maps
+
+The [fixed-support implementation](../../../crates/moving-mesh/src/three_d/bounded/qr/weighted.rs)
+uses the original observation and constraint numerators. It applies the
+two condition checks before forming the map from real cell samples to
+polynomial coefficients. The [registration](WEIGHTED_KERNEL.md) includes
+two unit-cube corner maps, an interior polynomial test, rank and
+conditioning failures and rational conversion. The nine QR controls
+repeat on this executable with the exact 1/7 comparison. The
+[preflight](records/serial/weighted-preflight.json) checks the source
+and executable hashes and the test names.
+
+<!-- replay: python3 serial_controls.py weighted --build-only -->
+
+The weighted preflight verified all 15 test names and the executable digest.
+
 ### Rejecting hidden maps
 
 The [schema for 31 rejected cases](fit-export/README.md) restricts

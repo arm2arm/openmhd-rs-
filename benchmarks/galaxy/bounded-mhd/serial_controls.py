@@ -1,6 +1,7 @@
 """Audit exact-name REANA test receipts for the isolated bounded fit stages."""
 
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -15,6 +16,7 @@ STAGES = {
     "trace": ("21e425e5b7219b8d55b81b05ea64b0ef7dab44fc", "o2apre", "o2arow", 7),
     "qr": ("6a0096121050be9e517b44d387ffe4d9c16a6d3e", "qrpre", "qrrows", 9),
     "design": ("7ec9f31fe00da2db794c5867c08ecca52900220b", "dmpre", "dmrows", 7),
+    "weighted": ("6c5f361a58b237c982628085f0961a67a6e57553", "wmpre", "wmrows", 15),
 }
 
 
@@ -53,6 +55,29 @@ def completed(row, digest):
     return row["progress"].splitlines()
 
 
+def weighted_result(key, row, binary, names):
+    """Keep scientific failures, rejecting incomplete runs and selection errors."""
+    test, = [name for name in names if name.split("::")[-1].replace("_", "-") == key]
+    output = row["progress"]
+    require(output.splitlines().count("running 1 test") == 1
+            and output.count("test " + test + " ... ") == 1, key)
+    if row["status"] == "failed":
+        receipt = row["receipt"].splitlines()
+        require(row["started"] <= row["ended"] and "x86_64" in receipt
+                and binary + "  solver" in receipt and receipt[-1] == "status 101"
+                and "test result: FAILED. 0 passed; 1 failed;" in output, key)
+        return "FAIL"
+    completed(row, binary)
+    require("test result: ok. 1 passed; 0 failed;" in output, key)
+    result = output.split("test " + test + " ... ")[1].split("\n\n")[0]
+    if key in ("scalar-map", "vector-map", "interior-map"):
+        value, = re.findall(r"^maximum_entry_error (\S+)\nok$", result)
+        require(math.isfinite(float(value)) and 0 <= float(value) <= 1e-10, key)
+        return value
+    require(result == "ok", key)
+    return "pass"
+
+
 def check(stage, data, build_only):
     pre, group, script, binary, inventory, names = configuration(stage)
     build = data["build"]
@@ -61,16 +86,29 @@ def check(stage, data, build_only):
         require(set(data) == {"build"}, stage)
         return
     require(len(data) == len(names)+1, "workflow count")
+    if stage == "weighted":
+        require(set(data) - {"build"} == {n.split("::")[-1].replace("_", "-") for n in names},
+                "weighted selection")
+        for earlier in ("owners", "trace", "qr", "design"):
+            archive = read(ROOT / (earlier + ".json"))
+            check(earlier, archive, False)
+            require(max(r["ended"] for r in archive.values()) <= build["started"], earlier)
     observed = []
+    results = {}
     for key, row in data.items():
         if key == "build":
             continue
         require(row["job"] == f"oc3-{group}-{key}.1" and row["started"] >= build["ended"], key)
+        if stage == "weighted":
+            results[key] = weighted_result(key, row, binary, names)
+            continue
         output = completed(row, binary)
         test, = [line[5:-7] for line in output if line.startswith("test ") and line.endswith(" ... ok")]
         require(output.count("running 1 test") == 1
                 and any(line.startswith("test result: ok. 1 passed; 0 failed;") for line in output), key)
         observed.append(test)
+    if stage == "weighted":
+        return results
     require(sorted(observed) == sorted(names), "test selection")
 
 
@@ -90,10 +128,18 @@ def main():
         with path.open("x") as f:
             json.dump(data, f, indent=2)
             f.write("\n")
-    check(stage, read(path), build_only)
+    result = check(stage, read(path), build_only)
     label = {"owners": "neighbour selection", "qr": "QR"}.get(stage, stage)
     if build_only:
         print(f"The {label} preflight verified all {len(names)} test names and the executable digest.")
+    elif stage == "weighted":
+        failed = sorted(k for k, v in result.items() if v == "FAIL")
+        print(f"Of {len(names)} tests on the weighted build, {len(names)-len(failed)} passed and {len(failed)} failed.")
+        for key in ("scalar-map", "vector-map", "interior-map"):
+            print(f"- `{key}` maximum absolute entry error {result[key]}")
+        if failed:
+            print("Failed tests include " + ", ".join(f"`{k}`" for k in failed) + ".")
+            raise SystemExit(1)
     else:
         print(f"All {len(names)} individual {label} controls passed on the preflighted binary.")
 
