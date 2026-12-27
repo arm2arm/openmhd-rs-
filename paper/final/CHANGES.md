@@ -1,3 +1,19 @@
+# Changes in version 23, 27 December 2026
+
+- §5.5 reports 25 short [stellar and black hole controls](../../benchmarks/cosmology/k08/README.md)
+  in an expanding box. The earlier nonradiative volumes retain their original scope.
+- §7.7 compares feedback in two isolated discs over 500 Myr. The estimate
+  of outward flow rises about 24-fold. Inward motion dominates, and most
+  of the estimate comes from cells wider than the measurement layer.
+- §7.8 follows the light through the gas. It separates the direct-beam
+  movie from the revised populations, scattering, thermal emission and
+  [camera counts](../../benchmarks/galaxy/stellar-winds/detector/COMBINED.md).
+  The [comparison with NGC 3184](../../benchmarks/galaxy/stellar-winds/photometry/README.md)
+  uses matching Sloan filters. Both original dusty models are too red.
+- Two tables rebuild from archived rows. Figures 37–39 show the mock
+  detector, diffuse transfer and measured colour profiles. The dated
+  development inventory and existing failure records are unchanged.
+
 # Changes in version 22, 26 December 2026
 
 - §3.8, Table 5 and Figure 15 compare four periodic MRI methods over the

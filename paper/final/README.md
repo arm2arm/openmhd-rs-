@@ -1,23 +1,27 @@
-# OpenMHD-RS manuscript (v22, 26 December 2026)
+# OpenMHD-RS manuscript (v23, 27 December 2026)
 
 [Read the paper](main.pdf) · [Changes](CHANGES.md) · [Open editorial items](REVIEW.md)
 
-This 81-page methods and verification draft uses the plain LaTeX article class
+This 87-page methods and verification draft uses the plain LaTeX article class
 (11pt, A4). The [3D wave matrix](../../benchmarks/m2/deforming-ladder/c4/README.md)
 is in §3, the [magnetic timings](../../benchmarks/m2/shared-solve/README.md) in §4.1
 and the [dust profiles and Voronoi sections](../../benchmarks/discs/dust-layers/README.md) in §8.4.
-The cosmological boxes in §5 have no star formation. The star-forming
-galaxies in §7 and the discs in §8 have no magnetic field. The independent
+The three large gas boxes in §5 have no star formation. The separate
+[expanding-box controls](../../benchmarks/cosmology/k08/README.md) in §5.5 use manufactured gas,
+new stars and a black hole. Sections 7.7–7.8 measure [flow above a barred
+disc](../../benchmarks/galaxy/stellar-winds/README.md) and follow its stellar
+light through dust to a mock Hubble detector. The star-forming galaxies
+in §7 and the discs in §8 have no magnetic field. The independent
 [magnetic box](../../benchmarks/discs/magnetic-disc/RECOVERY.md) in §3.8
 tests linear growth, heat accounting and nonlinear transport. The
 [stratified gas](../../benchmarks/discs/stratified-magnetic/README.md) in
 §3.9 adds vacuum self-gravity, reflecting vertical-field walls, a
 linear MRI eigenmode and a short 3D cooling comparison on five grids.
-Table 17 includes the completed fine gas disc, and Table 19 compares two
+Table 19 includes the completed fine gas disc, and Table 21 compares two
 normalisations of the [vertical profile](../../benchmarks/discs/vertical-equilibrium/README.md).
 
 The development record in §9 and Appendix E uses [8ed8270a](https://github.com/arm2arm/openmhd-rs-/tree/8ed8270a9ae947f515d785060a74e11124b1068a).
-Table 24 counts 118 of 142 roadmap items at the archived cutoff.
+Table 26 counts 118 of 142 roadmap items at the archived cutoff.
 The two subsequent stratified gas checks bring the current count to
 120 of 142. The usage counters end at
 14:00 UTC on 26 December. Computing time ends on the morning of 25 December.
@@ -30,10 +34,17 @@ latexmk -pdf -interaction=nonstopmode main.tex
 ```
 
 Sources: `main.tex` + `sections/*.tex`; figures in `figures/`; bibliography in
-`references.bib` and `references_kg.bib`. The build cites 128 keys. `kg_keys.json` maps knowledge-graph keys
-to bibliography keys. `main.pdf` is the v22 build (81 pages) and `main.bbl` its bibliography.
+`references.bib` and `references_kg.bib`. The build cites 134 keys. `kg_keys.json` maps knowledge-graph keys
+to bibliography keys. `main.pdf` is the v23 build (87 pages) and `main.bbl` its bibliography.
 
-Figure 37 is a schematic drawn by `figures/make_domain.py`. Figures 41 and 42 use
+Figures 37–39 use the checked-in linear-map reductions and previews in
+[`stellar-winds`](../../benchmarks/galaxy/stellar-winds/README.md#from-stellar-spectra-to-camera-images).
+Build from this checkout so LaTeX can read the original figures there.
+Use `python3 -B data/update_starlight.py --check` to compare Tables 16 and
+17 against the wind histories and the two transfer records. Omit
+`--check` to update the marked rows.
+
+Figure 40 is a schematic drawn by `figures/make_domain.py`. Figures 44 and 45 use
 the original D and W generators and cell data at Ωt = 100. See the [rendering
 instructions and checks](../../benchmarks/discs/dust-layers/README.md#midplane-cells-and-the-dust-column).
 
@@ -50,8 +61,8 @@ python3 -B ../../benchmarks/discs/stratified-magnetic/plot_refinement.py figures
 ## Checks
 
 After a build, run `verify_checks.py` (needs `main.log`, `main.aux`, `main.bbl`):
-0 LaTeX errors, 0 undefined references/citations, 0 overfull boxes, 81 pages,
-abstract 246 words, 128 cited keys / 128 bibitems.
+0 LaTeX errors, 0 undefined references/citations, 0 overfull boxes, 87 pages,
+abstract 240 words, 134 cited keys / 134 bibitems.
 
 Check the six development tables and lists with the standard library.
 Omit `--check` to regenerate the marked sections from the archived record.

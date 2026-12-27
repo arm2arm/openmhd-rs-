@@ -15,7 +15,11 @@ a single-process expanding box with zero UV. [Kinetic feedback](docs/galaxy/KINE
 uses a share of the same supernova budget in isolated galaxies and in that box.
 The [500 Myr disc comparison](benchmarks/galaxy/stellar-winds/README.md)
 shows the bar and spiral arms in mock Hubble colours and measures gas
-moving away from and back toward the disc.
+moving away from and back toward the disc. See the [synthetic photometry
+and transfer checks](benchmarks/galaxy/stellar-winds/README.md#from-stellar-spectra-to-camera-images)
+and [25 short expanding-box controls with one black hole](benchmarks/cosmology/k08/README.md).
+The [manuscript](paper/final/main.pdf) distinguishes these experiments
+from the nonradiative cosmological volumes.
 
 The [M5 scientific release](docs/M5_RELEASE.md) archives the core evidence.
 The subsequent [ideal-MHD shearing box](benchmarks/discs/magnetic-shear/README.md)

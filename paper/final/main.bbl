@@ -1,4 +1,4 @@
-\begin{thebibliography}{128}
+\begin{thebibliography}{134}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -54,6 +54,18 @@ M.~Brio and C.~C. Wu.
 \newblock J. Comput. Phys. 75, 400, 1988.
 \newblock Named entry in the repository knowledge graph.
 
+\bibitem[Bruzual and Charlot(2003)]{bruzual2003}
+G.~Bruzual and S.~Charlot.
+\newblock Stellar population synthesis at the resolution of 2003.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 344:\penalty0 1000--1028, 2003.
+\newblock \doi{10.1046/j.1365-8711.2003.06897.x}.
+
+\bibitem[Camps et~al.(2016)Camps, Trayford, Baes, Theuns, Schaller, and Schaye]{camps2016}
+P.~Camps, J.~W. Trayford, M.~Baes, T.~Theuns, M.~Schaller, and J.~Schaye.
+\newblock Far-infrared and dust properties of present-day galaxies in the {EAGLE} simulations.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 462:\penalty0 1057, 2016.
+\newblock \doi{10.1093/mnras/stw1735}.
+
 \bibitem[Cattaneo et~al.(2009)]{cattaneo2009}
 A.~Cattaneo et~al.
 \newblock {The role of black holes in galaxy formation and evolution}.
@@ -77,6 +89,12 @@ NIST~/ CODATA.
 P.~Colella and M.~D. Sekora.
 \newblock {A limiter for PPM that preserves accuracy at smooth extrema}.
 \newblock \emph{J. Comput. Phys.}, 227:\penalty0 7069, 2008.
+
+\bibitem[da~Cunha et~al.(2008)da~Cunha, Charlot, and Elbaz]{dacunha2008}
+E.~da~Cunha, S.~Charlot, and D.~Elbaz.
+\newblock A simple model to interpret the ultraviolet, optical and infrared emission from galaxies.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 388:\penalty0 1595, 2008.
+\newblock \doi{10.1111/j.1365-2966.2008.13535.x}.
 
 \bibitem[Datta and Crews(2023)]{datta2023}
 I.~Datta and D.~Crews.
@@ -122,6 +140,12 @@ Meshless~Voronoi developers.
 \newblock software, 2018.
 \newblock URL \url{https://crates.io/crates/meshless_voronoi}.
 \newblock Software entry (crate exttt{meshless\_voronoi}) in the repository knowledge graph.
+
+\bibitem[Draine(2003)]{draine2003dust}
+B.~T. Draine.
+\newblock Interstellar dust grains.
+\newblock \emph{Annual Review of Astronomy and Astrophysics}, 41:\penalty0 241--289, 2003.
+\newblock \doi{10.1146/annurev.astro.41.011802.094840}.
 
 \bibitem[Dubrulle et~al.(1995)Dubrulle, Morfill, and Sterzik]{dubrulle1995}
 B.~Dubrulle, G.~Morfill, and M.~Sterzik.
@@ -319,6 +343,12 @@ John~D. Hunter.
 \newblock \emph{Computing in Science \& Engineering}, 9:\penalty0 90--95, 2007.
 \newblock \doi{10.1109/MCSE.2007.55}.
 
+\bibitem[Imig et~al.(2023)Imig, Price, Holtzman, et~al.]{imig2023}
+J.~Imig, C.~Price, J.~A. Holtzman, et~al.
+\newblock A tale of two disks: Mapping the {Milky Way} with the final data release of {APOGEE}.
+\newblock \emph{The Astrophysical Journal}, 954:\penalty0 124, 2023.
+\newblock \doi{10.3847/1538-4357/ace9b8}.
+
 \bibitem[Katz et~al.(1996)Katz, Weinberg, and Hernquist]{katz1996}
 N.~Katz, D.~H. Weinberg, and L.~Hernquist.
 \newblock {Cosmological simulations with TreeSPH}.
@@ -429,6 +459,12 @@ G.~M. Morton.
 \newblock {A computer oriented geodetic data base and a new technique in file sequencing}.
 \newblock IBM technical report, 1966.
 \newblock Named entry in the repository knowledge graph.
+
+\bibitem[Mu{\~n}oz-Mateos et~al.(2009)Mu{\~n}oz-Mateos, Gil~de Paz, Zamorano, et~al.]{munoz2009}
+J.~C. Mu{\~n}oz-Mateos, A.~Gil~de Paz, J.~Zamorano, et~al.
+\newblock Radial distribution of stars, gas and dust in {SINGS} galaxies. {I}. surface photometry and morphology.
+\newblock \emph{The Astrophysical Journal}, 703:\penalty0 1569, 2009.
+\newblock \doi{10.1088/0004-637X/703/2/1569}.
 
 \bibitem[Navarro et~al.(1997)Navarro, Frenk, and White]{navarro1997}
 J.~F. Navarro, C.~S. Frenk, and S.~D.~M. White.
