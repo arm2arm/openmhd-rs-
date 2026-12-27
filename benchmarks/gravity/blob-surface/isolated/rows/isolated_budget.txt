@@ -1,0 +1,6 @@
+test_isolated_budget (__main__.Isolated.test_isolated_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
