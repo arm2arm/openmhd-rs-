@@ -114,3 +114,32 @@ width review](width.py). It requires the individual and clock checks
 to pass and the historical ladder and width verdicts to remain
 `[true, false]` and `[false, true]`. Successful reduction reproduces
 the failed conditions. It cannot release a larger calculation.
+
+## Results on 27 December 2026 UTC
+
+All four controls and the [waveform reduction](time-split/measurement.txt)
+passed their arithmetic checks on REANA at `d33428a42a`
+([receipts](time-split/provenance.json)). At N = 16 with 32 intervals,
+the time contribution almost exactly cancels the remainder of the
+magnetic fundamental. The observed signed error is just 0.123% of
+the sum of their magnitudes. The last column includes the velocity,
+quadrature and higher-mode terms as well as the field.
+
+| N × transverse cells, intervals | Measured field | Time | Remainder | Remaining joint distance |
+| --- | ---: | ---: | ---: | ---: |
+| 8 × 4², 16 | −3.1980e−4 | +7.7217e−5 | −3.9702e−4 | 4.2813e−4 |
+| 16 × 4², 32 | +4.7427e−8 | +1.9249e−5 | −1.9201e−5 | 1.9246e−5 |
+| 16 × 4², 64 | −1.4391e−5 | +4.8052e−6 | −1.9196e−5 | 1.9240e−5 |
+| 32 × 4², 64 | −1.7888e−5 | +4.8052e−6 | −2.2693e−5 | 2.2745e−5 |
+| 32 × 8², 64 | +8.6960e−7 | +4.8052e−6 | −3.9356e−6 | 3.9454e−6 |
+| 32 × 8², 128 | −2.7346e−6 | +1.2004e−6 | −3.9350e−6 | 3.9445e−6 |
+
+Halving the step at N = 16 changes the time contribution by
+1.4444 × 10⁻⁵ and the remainder by only 5.63 × 10⁻⁹ in magnitude.
+At N = 32 with 64 intervals the two transverse widths have identical
+normalized time contributions. Increasing the width from 1/8 to 1/4
+changes the signed magnetic remainder by +1.876 × 10⁻⁵. Both clock
+cancellation and transverse size therefore matter for interpreting
+the original refinement failure. The original and fixed-width
+verdicts stand. The remaining distance includes interaction with the
+time step and cannot establish spatial convergence by itself.

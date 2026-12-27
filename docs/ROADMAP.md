@@ -1198,6 +1198,9 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   a factor of 1.37 at the original cadence against a required two.
   The [in-place expansion source](../benchmarks/cosmology/magnetic-expansion/HARMONIC.md)
   reproduced the reset waveform at N = 8 after a guide rounding fix.
+  [Separating the time error](../benchmarks/cosmology/magnetic-expansion/TIME_SPLIT.md#results-on-27-december-2026-utc)
+  shows near cancellation at N = 16. The magnetic remainder changes
+  by 1.88 × 10⁻⁵ when the transverse width doubles at N = 32.
   The Appendix A pressure and source conventions remain under review.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
