@@ -148,10 +148,12 @@ fn read_record(text: &str) -> Result<Catalogue> {
 fn main() -> Result<()> {
     // One record per line: side, epsilon, n gas densities and n unwrapped DM positions.
     let args = std::env::args().skip(1).collect::<Vec<_>>();
-    if let [flag, rest @ ..] = args.as_slice()
-        && flag == "material"
-    {
-        return material::run(rest);
+    if let [flag, rest @ ..] = args.as_slice() {
+        match flag.as_str() {
+            "material" => return material::run(rest),
+            "precursor" => return material::precursor(rest),
+            _ => {}
+        }
     }
     if args.first().is_some_and(|flag| flag == "--infall") {
         return mhd_parallel::run_cli(&args[1..], infall::run).map_err(|e| e.to_string().into());
@@ -161,7 +163,12 @@ fn main() -> Result<()> {
     match args.as_slice() {
         [flag] if flag == "--volumes" => return volumes::write(&text),
         [] => (),
-        _ => return Err("expected no arguments, --volumes, --infall or material N CLOCK".into()),
+        _ => {
+            return Err(
+                "expected no arguments, --volumes, --infall, material N CLOCK or precursor N CLOCK END"
+                    .into(),
+            );
+        }
     }
     let Catalogue { n, eps, x, mass } = read_record(&text)?;
     let h = 1. / n as f64;

@@ -4,6 +4,41 @@ use super::*;
 use crate::Catalogue;
 
 #[test]
+fn common_precursor_epochs_before_the_cold_fold() -> Result<()> {
+    for n in [16, 32, 64] {
+        for end in [48, 98] {
+            for clock in [192, 384] {
+                let args = [n, clock, end].map(|x: usize| x.to_string());
+                let (side, c, count) = precursor_schedule(&args)?;
+                assert_eq!((side, c, count), (n, clock, end * (clock / 192)));
+                assert_eq!(epoch(count, clock), epoch(end, 192));
+                assert!(epoch(count, clock) < 0.4);
+            }
+        }
+    }
+    assert!(epoch(99, 192) > 0.4);
+    Ok(())
+}
+
+#[test]
+fn reject_unregistered_material_extensions() {
+    for line in [
+        "",
+        "16 192",
+        "16 192 1",
+        "16 384 99",
+        "8 192 48",
+        "32 768 48",
+        "64 1536 98",
+        "32 384 48 extra",
+        "64 192 0",
+    ] {
+        let args: Vec<_> = line.split_whitespace().map(str::to_owned).collect();
+        assert!(precursor_schedule(&args).is_err(), "{line}");
+    }
+}
+
+#[test]
 fn restricted_clock_and_ordered_layers() -> Result<()> {
     for n in [16, 32, 64] {
         for clock in [192, 384, 768, 1536] {

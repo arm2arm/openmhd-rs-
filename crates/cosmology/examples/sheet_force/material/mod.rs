@@ -35,6 +35,24 @@ fn epoch(j: usize, clock: usize) -> f64 {
     A0 * (2.5_f64.ln() * j as f64 / clock as f64).exp()
 }
 
+/// Count on a common 192-interval reference clock. The last registered
+/// boundary precedes a = 0.4. Never advance an unordered material path.
+fn precursor_schedule(args: &[String]) -> Result<(usize, usize, usize)> {
+    let [base @ .., end] = args else {
+        return Err("expected precursor N CLOCK END".into());
+    };
+    let (n, clock) = parse(base)?;
+    let endpoint = match end.as_str() {
+        "48" => 48,
+        "98" => 98,
+        _ => return Err("precursor endpoint must be 48 or 98".into()),
+    };
+    if !matches!(clock, 192 | 384) {
+        return Err("precursor clock must be 192 or 384".into());
+    }
+    Ok((n, clock, endpoint * (clock / 192)))
+}
+
 fn shift(u: f64) -> f64 {
     if u == 0. || u == 1. {
         0.
@@ -237,7 +255,15 @@ impl State {
 
 pub(super) fn run(args: &[String]) -> Result<()> {
     let (n, clock) = parse(args)?;
-    let count = clock / 192;
+    evolve(n, clock, clock / 192)
+}
+
+pub(super) fn precursor(args: &[String]) -> Result<()> {
+    let (n, clock, count) = precursor_schedule(args)?;
+    evolve(n, clock, count)
+}
+
+fn evolve(n: usize, clock: usize, count: usize) -> Result<()> {
     let mut out = BufWriter::new(stdout().lock());
     let k0 = SOUND.powi(2) / (GAMMA * RHO.powf(GAMMA - 1.));
     writeln!(
