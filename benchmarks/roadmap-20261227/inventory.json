@@ -75,6 +75,11 @@
     "jobs": 5
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/budget/affine/controls/provenance.json",
+    "sha256": "b7f8bfdb7dbd1df1b7fc69c9a4dfacd625e62a0699cbddee8d202352ecb02afc",
+    "jobs": 8
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/crossing/budget/controls/provenance.json",
     "sha256": "da460aec9373a44b67ab2a5fbd634e29c43b2ec846b74587b7effb26811e3d00",
     "jobs": 7
@@ -523,6 +528,16 @@
     "receipt": "benchmarks/gravity/blob-surface/isolated/rows/provenance.json",
     "sha256": "60fd488c373be380c2e25a93243ba9135863649a0af130d11d070e61a95d2735",
     "jobs": 65
+  },
+  {
+    "receipt": "benchmarks/gravity/blob-surface/isolated/torque/comparison-controls/provenance.json",
+    "sha256": "c804868717094d23666ff14337ff39870e2adc25a674defd397a8120b1ba3aa6",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/gravity/blob-surface/isolated/torque/controls/provenance.json",
+    "sha256": "f6c5aa4088877ec03ffefc2a8b1ed69ca4122007ecbbb9fe9ef8bfc11b3f6019",
+    "jobs": 11
   },
   {
     "receipt": "benchmarks/gravity/blob-surface/rows/provenance.json",

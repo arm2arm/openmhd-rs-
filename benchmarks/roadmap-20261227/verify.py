@@ -48,6 +48,12 @@ CAMPAIGNS = {
         'loc27p': (6, 'Localization')},
     'benchmarks/cosmology/coupled-box/material/crossing/budget/controls/provenance.json': {
         'exc27p': (7, 'Exchange')},
+    'benchmarks/cosmology/coupled-box/material/crossing/budget/affine/controls/provenance.json': {
+        'aff27p': (8, 'Affine')},
+    'benchmarks/gravity/blob-surface/isolated/torque/controls/provenance.json': {
+        'tq27p': (11, 'Torque')},
+    'benchmarks/gravity/blob-surface/isolated/torque/comparison-controls/provenance.json': {
+        'tq27q': (6, 'TorqueComparison')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/response-controls/provenance.json': {
         'rsp27p': (7, 'Response')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/early/provenance.json': {
