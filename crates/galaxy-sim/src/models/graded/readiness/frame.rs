@@ -546,10 +546,9 @@ fn moved_without_merging() {
 
 /// Where the field is lost without merging. Takes the same steps as
 /// `moved_without_merging` and saves the cells near the field. It has no limit.
-#[test]
-#[ignore = "saves the cells of the moved mesh without merging on REANA"]
-fn moved_where() {
+fn trace(motion: Motion) {
     let mut s = build(false, Around::Columns);
+    s.gas.motion = motion;
     s.settings.cell_mass = 0.;
     let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
     for step in 0..=8_u32 {
@@ -571,4 +570,17 @@ fn moved_where() {
         );
         std::fs::write(format!("frames/cells-{step}.bin"), table).unwrap();
     }
+}
+
+#[test]
+#[ignore = "saves the cells of the moved mesh without merging on REANA"]
+fn moved_where() {
+    trace(Motion::Flow);
+}
+
+/// The same steps, but the sites only follow the gas and nothing steers them.
+#[test]
+#[ignore = "saves the cells of the moved mesh without steering"]
+fn moved_unsteered() {
+    trace(Motion::Drift);
 }

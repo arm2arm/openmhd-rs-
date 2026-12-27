@@ -152,6 +152,8 @@ pub enum Motion {
     Fixed,
     /// The sites follow the gas and are steered towards the centres of their cells.
     Flow,
+    /// The sites follow the gas only. For tests of the steering.
+    Drift,
 }
 
 /// The gas and its mesh.
@@ -412,6 +414,9 @@ impl Gas {
     fn site_velocity(&self, cell: usize, state: &Primitive, slopes: &[Vec3; FIELDS]) -> Vec3 {
         if self.motion == Motion::Fixed {
             return [0.0; 3];
+        }
+        if self.motion == Motion::Drift {
+            return state.velocity;
         }
         let shape = &self.mesh.shapes[cell];
         let (radius, distance) = (radius(shape), norm(shape.center));

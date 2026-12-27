@@ -106,6 +106,10 @@ impl System {
         out.put(&gas.floor);
         out.put(&gas.domain.width);
         out.count(u64::from(gas.domain.periodic == [true; 3]));
+        assert!(
+            gas.motion != Motion::Drift,
+            "the test motion has no restart"
+        );
         out.count(u64::from(gas.motion == Motion::Flow));
         out.count(self.steps);
         out.count(self.next_name);
