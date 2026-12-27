@@ -1,0 +1,20 @@
+{
+  "scope": "Exact factored real-owner reference for every unit8 target and every column",
+  "bit_order": ["x","y","z"],
+  "masks": ["000","001","010","011","100","101","110","111"],
+  "W_squared": ["1","1/2","1/2","1/3","1/2","1/3","1/3","0"],
+  "A": {
+    "sample": [[1,3,3,9,1,3,3,0],[1,3,1,3,3,9,3,0],[1,1,3,3,3,3,9,0]],
+    "denominator_in_1_invroot2_invroot3": [1,19,99],
+    "positive_corner_coefficients": [[1,0,2,2,0,0,0,0,0,4],[1,2,0,2,0,0,0,0,4,0],[1,2,2,0,0,0,0,4,0,0]],
+    "diagonal_numerator": 174
+  },
+  "phi": {
+    "sample": [[1,3,3,9,3,9,9,0]],
+    "denominator_in_1_invroot2_invroot3": [1,27,243],
+    "positive_corner_coefficients": [[1,2,2,2,0,4,4,0,4,0,0,0,0,0,8,0,0,0,0,0]],
+    "diagonal_numerator": 573
+  },
+  "centre_derivative_magnitude": 4,
+  "volume": "1/8"
+}

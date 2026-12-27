@@ -5,6 +5,7 @@
 //! not an arbitrary-degeneracy robustness or geometry-acceptance claim.
 
 mod advance;
+pub mod bounded;
 mod clip;
 mod cubic_moments;
 mod exact;

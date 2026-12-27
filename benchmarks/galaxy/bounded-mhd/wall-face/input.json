@@ -1,0 +1,48 @@
+{
+  "schema": "openmhd-wall-face-input-v1",
+  "base": "42e600bc414f87fada14ba65dda84660c6ff6cba",
+  "geometry_fixture": "bounded_one_cell_2x3x4",
+  "geometry_fixture_file_sha256": "69fd92fc2009df207d076441527161825eb50ae911a2ec2a8e398d687306f288",
+  "boundary_profile": "box-conducting-slip-relative-v1",
+  "wall_profile": "perpendicular-half-riemann-gamma53-v1",
+  "domain": {"boundary": "Bounded", "anchor": [-1, -2, -3], "width": [2, 3, 4]},
+  "generator": {
+    "id": "00000000000000060000000000000001",
+    "position": [0.25, -1, 0],
+    "winding": [0, 0, 0]
+  },
+  "key": {"Boundary": {"cell": "00000000000000060000000000000001", "patch": 0}},
+  "owner": {
+    "cell_id": "00000000000000060000000000000001",
+    "epochs": ["G", 8, 13],
+    "patch": "Xm"
+  },
+  "primitive": {
+    "density": 1,
+    "pressure": 1,
+    "velocity": [2, -0.75, 1],
+    "magnetic": [0, 0.5, 0.25]
+  },
+  "gamma_bits": "3ffaaaaaaaaaaaab",
+  "mu0": 1,
+  "cold_fraction": 0.25,
+  "metal_fraction": 0.015625,
+  "wall": [2, -1, 0.5],
+  "origin": [0, 0, 0],
+  "quadrature": {"slot": 0, "time": 0, "dt": 0.0625, "weight": 0.5},
+  "limits": {"expansions": 128, "bisections": 256},
+  "opening": {
+    "integrals": [24, 48, -18, 24, 106.5],
+    "cold_mass": 6,
+    "metal_mass": 0.375,
+    "history": [
+      {
+        "key": {"Boundary": {"cell": "00000000000000060000000000000001", "patch": 0}},
+        "epochs": ["G", 7, 12],
+        "slot": 0,
+        "gas": {"impulse": [0.125, 0, 0], "torque": [0, -0.125, 0.0625], "work": 0.25},
+        "support": {"impulse": [-0.125, 0, 0], "torque": [0, 0.125, -0.0625], "work": -0.25}
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "build": {
+    "job": "oc3-wfpre5537a03-build.1",
+    "status": "finished",
+    "started": "2026-12-27T12:05:01",
+    "ended": "2026-12-27T12:05:11",
+    "progress": "fc8b96155c5e0ddbd2948547d1985497d3deb351f88dba74904a05eb73d739c5  observations\n4294967296\n5537a0397ee5b76190efd238cf6a25a68878cacf\nc63f4134337be2d17ef79ee59715cdbc3db96fcbd174b0e7066e49b40d124f7a\nthree_d::bounded::qr::tests::identity_and_completion: test\nthree_d::bounded::qr::tests::tiny: test\nthree_d::bounded::qr::tests::condition: test\nthree_d::bounded::qr::tests::rank_ratio: test\nthree_d::bounded::qr::tests::scaled_fit: test\nthree_d::bounded::qr::tests::repivot: test\nthree_d::bounded::qr::tests::zero_scale_and_rank: test\nthree_d::bounded::qr::tests::decision_edges: test\nthree_d::bounded::qr::tests::unsupported_inputs: test\nthree_d::bounded::design::tests::quotient_rounding: test\nthree_d::bounded::design::tests::scalar_map: test\nthree_d::bounded::design::tests::vector_map: test\nthree_d::bounded::design::tests::interior_map: test\nthree_d::bounded::design::tests::deficient_map: test\nthree_d::bounded::design::tests::thin_map: test\nthree_d::bounded::qr::tests::grid_rounding: test\nthree_d::bounded::qr::tests::directed_roots: test\nthree_d::bounded::qr::tests::separate_hulls: test\nthree_d::bounded::qr::tests::signed_interval_products: test\nverified\n",
+    "receipt": "Sun Dec 27 12:05:02 PM UTC 2026\nx86_64\nmax 100000\nb477f3038ba2c6aef753115d19b0c6afade160bec2378d67410026fda60c2a98  solver\nSun Dec 27 12:05:03 PM UTC 2026\nstatus 0\n"
+  }
+}

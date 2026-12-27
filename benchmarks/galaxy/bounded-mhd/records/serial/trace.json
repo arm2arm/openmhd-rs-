@@ -1,0 +1,66 @@
+{
+  "build": {
+    "job": "oc3-o2apre21e425e-build.1",
+    "status": "finished",
+    "started": "2026-12-27T11:12:41",
+    "ended": "2026-12-27T11:20:42",
+    "progress": "a17be0c02bb3c362c09a804fc6343a0512bf313487d12c519f0c61d1f7b842c6  observations\n4294967296\n21e425e5b7219b8d55b81b05ea64b0ef7dab44fc\n2e4d9e46911055dd0d9c10d24e918e1c7534442022b93671c7d2c47d85a4769f\nthree_d::bounded::trace::tests::direct_dependencies: test\nthree_d::bounded::trace::tests::tiny_pivot: test\nthree_d::bounded::trace::tests::vector_wall: test\nthree_d::bounded::trace::tests::scalar_edge: test\nthree_d::bounded::trace::tests::scalar_corner: test\nthree_d::bounded::trace::tests::vector_corner: test\nthree_d::bounded::trace::tests::interior_and_bad_inputs: test\nverified\n",
+    "receipt": "Sun Dec 27 11:20:37 AM UTC 2026\nx86_64\nmax 100000\ndcf69f7ec6e8c62b2ef3c81110f4b84047fd090a0e8154f658d7f06e971e754e  solver\nSun Dec 27 11:20:37 AM UTC 2026\nstatus 0\n"
+  },
+  "direct-dependencies": {
+    "job": "oc3-o2arow21e425e-direct-dependencies.1",
+    "status": "finished",
+    "started": "2026-12-27T11:21:54",
+    "ended": "2026-12-27T11:31:17",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::trace::tests::direct_dependencies ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 226 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:31:10 AM UTC 2026\nx86_64\nmax 100000\na17be0c02bb3c362c09a804fc6343a0512bf313487d12c519f0c61d1f7b842c6  solver\nSun Dec 27 11:31:10 AM UTC 2026\nstatus 0\n"
+  },
+  "interior-and-bad-inputs": {
+    "job": "oc3-o2arow21e425e-interior-and-bad-inputs.1",
+    "status": "finished",
+    "started": "2026-12-27T11:21:49",
+    "ended": "2026-12-27T11:31:12",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::trace::tests::interior_and_bad_inputs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 226 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:31:04 AM UTC 2026\nx86_64\nmax 100000\na17be0c02bb3c362c09a804fc6343a0512bf313487d12c519f0c61d1f7b842c6  solver\nSun Dec 27 11:31:04 AM UTC 2026\nstatus 0\n"
+  },
+  "scalar-corner": {
+    "job": "oc3-o2arow21e425e-scalar-corner.1",
+    "status": "finished",
+    "started": "2026-12-27T11:21:58",
+    "ended": "2026-12-27T11:31:23",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::trace::tests::scalar_corner ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 226 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:31:16 AM UTC 2026\nx86_64\nmax 100000\na17be0c02bb3c362c09a804fc6343a0512bf313487d12c519f0c61d1f7b842c6  solver\nSun Dec 27 11:31:16 AM UTC 2026\nstatus 0\n"
+  },
+  "scalar-edge": {
+    "job": "oc3-o2arow21e425e-scalar-edge.1",
+    "status": "finished",
+    "started": "2026-12-27T11:21:47",
+    "ended": "2026-12-27T11:31:07",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::trace::tests::scalar_edge ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 226 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:31:01 AM UTC 2026\nx86_64\nmax 100000\na17be0c02bb3c362c09a804fc6343a0512bf313487d12c519f0c61d1f7b842c6  solver\nSun Dec 27 11:31:01 AM UTC 2026\nstatus 0\n"
+  },
+  "tiny-pivot": {
+    "job": "oc3-o2arow21e425e-tiny-pivot.1",
+    "status": "finished",
+    "started": "2026-12-27T11:21:59",
+    "ended": "2026-12-27T11:31:25",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::trace::tests::tiny_pivot ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 226 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:31:19 AM UTC 2026\nx86_64\nmax 100000\na17be0c02bb3c362c09a804fc6343a0512bf313487d12c519f0c61d1f7b842c6  solver\nSun Dec 27 11:31:19 AM UTC 2026\nstatus 0\n"
+  },
+  "vector-corner": {
+    "job": "oc3-o2arow21e425e-vector-corner.1",
+    "status": "finished",
+    "started": "2026-12-27T11:21:55",
+    "ended": "2026-12-27T11:31:21",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::trace::tests::vector_corner ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 226 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:31:13 AM UTC 2026\nx86_64\nmax 100000\na17be0c02bb3c362c09a804fc6343a0512bf313487d12c519f0c61d1f7b842c6  solver\nSun Dec 27 11:31:13 AM UTC 2026\nstatus 0\n"
+  },
+  "vector-wall": {
+    "job": "oc3-o2arow21e425e-vector-wall.1",
+    "status": "finished",
+    "started": "2026-12-27T11:21:51",
+    "ended": "2026-12-27T11:31:14",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::trace::tests::vector_wall ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 226 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:31:07 AM UTC 2026\nx86_64\nmax 100000\na17be0c02bb3c362c09a804fc6343a0512bf313487d12c519f0c61d1f7b842c6  solver\nSun Dec 27 11:31:07 AM UTC 2026\nstatus 0\n"
+  }
+}
