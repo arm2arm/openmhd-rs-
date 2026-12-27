@@ -36,3 +36,21 @@ Use the analytic single-mode, Nyquist, mixed-stencil, mass-weight
 and cell-fan controls before replay. Run each Python test method in
 its own REANA workflow with one CPU, one thread and 1 GiB. Keep
 the full reconstruction separate from any physical acceptance.
+
+The [ten controls](split-controls/provenance.json) passed on REANA.
+Stage fan.py for the six methods of Fan. For the four methods of
+Split stage split.py, compare_sites.py, assignment.py and review.py
+in the same directory as the test. The commands take the form
+
+```sh
+python3 -B test_fan.py Fan.test_NAME -v
+python3 -B test_split.py Split.test_NAME -v
+```
+
+In the repository, with NumPy installed, reconstruct the fields
+from the compressed outputs using
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python3 -B split.py rows
+```

@@ -1,0 +1,6 @@
+test_mass_weights (__main__.Split.test_mass_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
