@@ -156,3 +156,15 @@ the preflight output to differ only in its runner digest. Reuse the
 12 GiB in memory.max, all input pins, the original one-test selections
 and both modes under one layout. Keep the 240 and 1,800 second limits.
 Run at most one pair on a passing configuration.
+
+The two-CPU 12 GiB scheduling check ran in nine seconds, but its
+preflight still had no output after 110 seconds. A small job starting
+once does not guarantee capacity. The remaining measured layout is
+four CPUs and 8 GiB. Keep the original four-thread runner and change
+only the memory limit. At 16 faces per cell, the joined array needs
+1.85 GiB and even twice that amount for source blocks with spare
+capacity gives 5.55 GiB combined. Shapes, bodies, gas, search and
+other buffers still have to fit. This is an estimate, with neither a
+face-count bound nor a memory guarantee. Check the original preflight
+bytes and 8 GiB cgroup value. Use the same hard stop on a resource
+failure and preserve the original scientific criteria.
