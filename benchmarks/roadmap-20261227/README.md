@@ -16,6 +16,11 @@ collapse failures and replicated M3 state remain on record.
 | [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | [Adding the guide field](../gravity/blob-surface/field/RESULTS.md) reduces the change in specific angular momentum by 0.569 and 0.225 percentage points on 8³ and 16³ with periodic gravity. With [isolated gravity and periodic gas faces](../gravity/blob-surface/isolated/RESULTS.md), signed face work closed the total energy budget within 5.50 × 10⁻¹². | Both positive-spin magnetic face runs lost entropy on every step. The short fixed grids cannot establish an escaping wind or high-contrast cloud collapse. |
 | [#66 · matched cosmology](https://github.com/arm2arm/openmhd-rs-/issues/66) | [Six original histories](../cosmology/nonlinear-clock/HISTORY.md) retain their measured halo and power differences. At one late epoch [holding the split fixed](../cosmology/nonlinear-clock/late-force/physical/RESULTS.md) reduces force errors by about eightfold per mesh doubling. | A short [late restart](../cosmology/nonlinear-clock/LATE.md) passes all six adaptive cases. The coarse shared step misses both particle error limits. The full matched power and halo criteria still fail. |
 
+For the isolated low-contrast gas, a [bound on all convex face splits](../gravity/blob-surface/isolated/entropy/RESULTS.md)
+excludes nonnegative entropy change in 220 of 256 complete steps
+at fixed transfers. The other 36 have a feasible split at the
+recorded state. No modified trajectory was evolved.
+
 The separate unmagnetized [initial cloud](../gravity/collapse-initial/README.md)
 passed all nine static field and mass checks. All 18 [radial reference
 runs](../gravity/collapse-radial/RESULTS.md) reached t = 1.25, including
@@ -25,6 +30,10 @@ requirements at every softening.
 At ε = 0.025 the [1,024-grid follow-up](../gravity/collapse-radial/finer/RESULTS.md)
 agreed on the measured radius at 0.80 but differed by one fine face
 at both surrounding times. The discrete middle-epoch check passed.
+At [2,048 cells per radius](../gravity/collapse-radial/resolution/RESULTS.md)
+both the grid shift and the fine spacing met the 0.5% budget at
+all three times. The largest profile change was 0.0541% or less.
+This result covers one softening in spherical, unmagnetized gas.
 
 ## The twelve unchecked items
 
@@ -59,7 +68,11 @@ released energy from storage. [Through 18](../discs/sheet-onset/extended/RESULTS
 all 32 transport comparisons passed. The group failed overall
 because the four radial controls missed the energy limit in 22
 windows at both finer sampling rates. The worst discrepancy was
-3.498 times cooling. [Stored energy](../discs/sheet-onset/extended/DRIFT.md)
+3.498 times cooling. The [integrated stage powers](../discs/sheet-onset/extended/stages/RESULTS.md)
+reproduced the discrepancies. Of 16 failed unit windows, 14 had
+their largest contribution from the difference between high-order
+Riemann and mean trace fluxes. Blending led in the remaining two.
+[Stored energy](../discs/sheet-onset/extended/DRIFT.md)
 continued to supply cooling in the leading waves, with substantial
 changes in their stress between the halves of each six-unit interval.
 Saturated stress and the magnetised run series remain open.
@@ -87,8 +100,10 @@ measures transferred particle counts on simulated ranks. It provides
 no cluster timing. The [stricter inventory checks](../cosmology/nonlinear-clock/HISTORY.md#inventory-controls-on-27-december-2026-utc)
 preserve the original power and halo decisions. All five
 [high-redshift starts](../cosmology/nonlinear-clock/ADAPTIVE.md#early-controls-and-full-history-launch-on-27-december-2026-utc)
-passed. The five full histories started at 02:22 UTC. Only the early
-controls count toward the completed packet inventory.
+passed. The five full histories started at 02:22 UTC. The [coarse
+clock](../cosmology/nonlinear-clock/CLOCKS.md) reached a = 1 with
+976 mixed intervals and 82,866,635,843 scheduled pair kicks.
+The compact record is separate from the five-history release.
 
 **C2 · four items.** The [face records](../cosmology/coupled-box/entropy-faces/RESULTS.md)
 locate entropy losses. An [explicit dissipative exchange](../cosmology/coupled-box/common-viscosity/RESULTS.md)
@@ -164,7 +179,14 @@ and [time-splitting analysis](../cosmology/magnetic-expansion/TIME_SPLIT.md)
 explain separate numerical sensitivities. In the [static strip
 comparison](../cosmology/magnetic-expansion/screen/RESULTS.md) the
 screen scale accounts for 98.95% of the signed initial change with
-width. The [source review](../cosmology/magnetic-expansion/CONVENTIONS.md)
+width. The [longest-side screen](../cosmology/magnetic-expansion/extent/RESULTS.md)
+passed all six joint refinement comparisons. At N = 32 it brought
+the signed change in the final magnetic amplitude on doubling the
+width below 1.55 × 10⁻⁹ on both clocks. The original volume
+correction failed three comparisons. [In-place expansion](../cosmology/magnetic-expansion/extent/live/RESULTS.md)
+preserved all eight final waveforms exactly. All 272 resumed
+checkpoint images matched.
+The [source review](../cosmology/magnetic-expansion/CONVENTIONS.md)
 records the differences between the printed equations and the
 variables used in the code. In [two homogeneous boxes with joint gravity](../cosmology/magnetic-expansion/joint/RESULTS.md)
 the final physical density, pressure and nonzero field ratios were
@@ -191,7 +213,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,745 REANA outputs in 110 manifests**
+[The inventory](inventory.json) covers **1,873 REANA outputs in 116 manifests**
 and 90 additional files tied to individual runs. Twelve processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -235,11 +257,17 @@ twelve material sheets, the density and initial power comparisons
 and all [six tube profiles](../m2/inclined-tube/faces/RESULTS.md) at
 both lengths. The extension replay checks all twelve histories
 at lengths 6, 12 and 18. It preserves the 22 energy failures
-and recomputes 72 stress and drift records. The cloud replay checks eight matched field
+and recomputes 72 stress and drift records. It also checks the
+18 integrated work records in each radial history against the
+original samples at all three cadences. The cloud replay checks eight matched field
 pairs, all four gravity contrasts and the original guide records.
-It also verifies the isolated work and field pairs, the static
-projections, all original radial pilots and full trajectories,
-their failed reference decisions and the separate five-case grid doubling.
+It also verifies the isolated work and field pairs, the 256 stored
+entropy brackets, the static projections, all original radial pilots
+and full trajectories, their failed reference decisions and both
+five-case grid doublings. Recomputing the bounds from individual
+face transfers requires the [native streams](../gravity/blob-surface/isolated/entropy/RESULTS.md#reproduction).
+The magnetic replay checks the initial rates, both length scales,
+the in-place expansion source and all 272 resumed intervals.
 For the [pre-fold comparison](../cosmology/coupled-box/material/precursor/RESULTS.md)
 it checks all three releases and recomputes eight fixed-volume pairs.
 Add `--material-paths` to reconstruct the gravitational loads and
@@ -275,7 +303,9 @@ same decisions with CPython 3.9.6 and 3.12.13. Reconstructing the
 guide box's final maximum speed differed by one floating-point step
 (1.93 × 10⁻³⁴), breaking a tie with the initial sample. Each replay
 checks the reported peak against both endpoints before comparing
-the error magnitudes. Full native gravity
+the error magnitudes. The compact clock replay reads the coarse
+ledger and verifies its receipt separately from the manifest inventory.
+Full native gravity
 packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
 The static cloud's difference between two quadrature estimates
 changed by up to 4.45 × 10⁻¹⁶ between Python versions. The archive
@@ -302,7 +332,8 @@ with all targets and features. A locked offline
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`3b0b4da755` with Open MPI 4.1.1. The macOS linker warned that the library test harness
+`3b0b4da755` with Open MPI 4.1.1 and again at `1c5c028799`.
+The macOS linker warned that the library test harness
 exceeded the compact unwind table size. No new MPI speed measurement
 is implied.
 

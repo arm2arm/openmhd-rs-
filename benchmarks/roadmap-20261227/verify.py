@@ -20,6 +20,18 @@ STREAM_STOP = 'om26-xms27r192-stream-64-192-192.1'
 VERDICTS = {STREAM_STOP: 1, 'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1, FIXTURE_STOP: 1,
             **dict.fromkeys(PARSER_STOPS, 1), **dict.fromkeys(CFL_STOPS, 1)}
 CAMPAIGNS = {
+    'benchmarks/gravity/blob-surface/isolated/entropy/controls/provenance.json': {
+        'ebd27p': (6, 'Split')},
+    'tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clock-controls/provenance.json': {
+        'acp27p': (4, 'AdaptiveClocks')},
+    'benchmarks/cosmology/magnetic-expansion/extent/rows/provenance.json': {
+        'ext27t': (9, 'mhd_vector_pot'), 'ext27p': (6, 'Extent'),
+        'ext27h': (2, 'magnetic_expansion'), 'ext27w': (16, 'magnetic_expansion')},
+    'benchmarks/cosmology/magnetic-expansion/extent/live/rows/provenance.json': {
+        'liv27t': (6, 'fixed_expansion'), 'liv27p': (5, 'Live'),
+        'liv27h': (1, 'magnetic_expansion'), 'liv27w': (8, 'magnetic_expansion')},
+    'benchmarks/discs/sheet-onset/extended/stages/rows/provenance.json': {
+        'swk27t': (15, 'sheet-onset-tests'), 'swk27p': (8, 'Stages'), 'swk27r': (4, None)},
     'benchmarks/cosmology/coupled-box/material/crossing/refine/width-controls/provenance.json': {
         'wid27p': (7, 'Widths')},
     'benchmarks/cosmology/coupled-box/material/crossing/refine/rows/provenance.json': {
@@ -33,6 +45,10 @@ CAMPAIGNS = {
     'benchmarks/gravity/collapse-radial/finer/rows/provenance.json': {
         'rfn27t': (10, 'collapse-radial-tests'), 'rfn27p': (7, 'Profiles'), 'rfn27q': (5, 'Radial'),
         'rfn27f': (2, 'Finer'), 'rfn27r20': (5, None), 'rfn27r125': (5, None)},
+    'benchmarks/gravity/collapse-radial/resolution/rows/provenance.json': {
+        'rsn27t': (10, 'collapse-radial-tests'), 'rsn27p': (7, 'Profiles'), 'rsn27q': (5, 'Radial'),
+        'rsn27f': (2, 'Finer'), 'rsn27s': (4, 'Resolution'),
+        'rsn27r20': (5, None), 'rsn27r125': (5, None)},
     'benchmarks/gravity/blob-surface/isolated/rows/provenance.json': {
         'iso27t': (17, 'gas-blob-tests'), 'iso27m': (2, 'mhd_vector_pot'),
         'iso27u': (6, 'Surface'), 'iso27v': (3, 'Spin'), 'iso27w': (5, 'SpinGrid'),

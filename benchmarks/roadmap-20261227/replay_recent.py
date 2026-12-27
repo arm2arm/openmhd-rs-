@@ -99,7 +99,21 @@ def matched():
     run(COSMOLOGY, ["nonlinear-clock/history.py", str(reference)])
     starts = run(COSMOLOGY, ["nonlinear-clock/adaptive_packets.py"]).splitlines()
     require(len(starts) == 5, "high-redshift inventory")
-    return {"matched_bands_32_and_64": counts, "early_controls": len(starts)}
+    ledgers = ROOT / "tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clocks"
+    compact = {}
+    for key in ("coarse",):
+        record = json.loads(run(COSMOLOGY, ["nonlinear-clock/adaptive_clocks.py", "--case", key]))
+        compare_record(record, json.loads((ledgers/key/"summary.json").read_bytes()), key+" clock")
+        require(record["coverage"] == "partial" and not record["full_receipts_checked"]
+                and list(record["cases"]) == [key] and len(record["unreviewed_cases"]) == 4,
+                key+" partial coverage")
+        observed = record["cases"][key]
+        clock = observed["clock"]
+        require(len(observed["intervals"]) == 3 and clock["mixed_steps"] > 0
+                and all(abs(math.fsum(e["particle_log_a_fraction_per_bin"])-1.) <= 1e-12
+                        for e in observed["intervals"]), key+" clock intervals")
+        compact[key] = {k: clock[k] for k in ("steps", "mixed_steps", "highest_bin", "total_pair_kicks")}
+    return {"matched_bands_32_and_64": counts, "early_controls": len(starts), "compact_clocks": compact}
 
 
 def heating():
@@ -443,6 +457,22 @@ def extension():
             and drift["transport"] == reports[18]["transport"] and len(drift["rows"]) == 72,
             "finite-window stress inventory")
     reports[18]["drift_windows"] = len(drift["rows"])
+    stages = folder / "stages"
+    work = json.loads(run(stages, ["stages.py", "rows"]))
+    compare_record(work, json.loads((stages/"results.json").read_bytes()), "radial stage work")
+    attribution = json.loads(run(stages, ["attribution.py", "results.json"]))
+    compare_record(attribution, json.loads((stages/"attribution.json").read_bytes()), "radial attribution")
+    require(work["accounting_verified"] and not work["physical_passed"]
+            and work["windows"] == 92 and work["failed_windows"] == sorted(failed)
+            and set(attribution["failed_windows_over_cooling"]) == failed
+            and not attribution["sensitivity_64_minus_32"]["decision_changed"]
+            and not attribution["sensitivity_64_minus_32"]["largest_changed"]
+            and attribution["counts"]["kind"] == {"unit": 16, "segment": 4, "prefix": 2}
+            and attribution["counts"]["largest_by_rate"] ==
+            {rate: {"riemann": 16, "blend": 6} for rate in ("16", "32", "64")}
+            and all(len(set(c["checkpoints"])) == 3 and len(c["work"]) == 18
+                    for c in work["cases"].values()), "radial stage replay")
+    reports[18]["stage_windows"] = work["windows"]
     return reports
 
 
@@ -749,6 +779,14 @@ def isolated_gravity():
     for n in (8, 16):
         steps = pair["cases"][f"face-guide-plus-{n}"]["thermal"]["step_changes"]
         require(len(steps) == 32 and max(steps) < 0, "missing magnetic entropy loss")
+    bounds = json.loads(run(folder/"entropy", ["bounds.py"]))
+    expected = {key for key in pair["cases"] if key.startswith("face-")}
+    require(len(bounds) == 8 and set(bounds) == expected, "face split inventory")
+    for key, summary in bounds.items():
+        counts = {"excluded": 32} if key.endswith("-8") else {"excluded": 23, "feasible": 9}
+        require(summary["negative_thermal_steps"] == summary["negative_entropy_steps"] == 32
+                and summary["kick"] == {"excluded": 32} and summary["step"] == counts,
+                key+" fixed-transfer entropy limits")
     radial = base / "collapse-radial"
     record = json.loads(run(radial, ["radial.py", "rows", "--through", "125"], 1))
     compare_record(record, json.loads((radial/"through-125.json").read_bytes()), "radial convergence")
@@ -763,8 +801,26 @@ def isolated_gravity():
     require(len(refined_cloud["cases"]) == 5 and refined_cloud["passed"]
             and [offsets[str(t)]["signed_change"] for t in (75, 80, 85)] == [-1/1024, 0., -1/1024]
             and offsets["80"]["face_fraction"] > .005, "front sampling scale")
+    folder = radial/"resolution"
+    saved = json.loads((folder/"through-125.json").read_bytes())
+    report = json.loads(run(folder, ["resolution.py", "rows", "--through", "125"],
+                            int(not saved["passed"])))
+    compare_record(report, saved, "front resolution")
+    require(len(report["cases"]) == 5 and report["engineering_passed"]
+            and report["passed"] and report["three_time"] and report["middle_only"]
+            and set(report["paired"]) == {"grid", "step", "domain", "ambient"}
+            and all(set(pair["locations"]) == {"75", "80", "85"}
+                    for pair in report["paired"].values()), "front resolution inventory")
+    for kind, comparison in report["paired"].items():
+        rows = comparison["locations"]
+        shifts = [rows[t]["signed_fine_faces"] for t in ("75", "80", "85")]
+        require(shifts == ([0, 0, -1] if kind == "grid" else [0, 0, 0])
+                and all(row["passed"] and max(row["face_fraction"], row["radius_change"]) < .005
+                        for row in rows.values()), kind+" three-epoch shock comparison")
     return dict(projections=9, histories=16, energy_errors=errors, radial_usable=record["usable"],
-                fine_discrete_comparison=refined_cloud["passed"])
+                entropy_excluded=sum(row["step"]["excluded"] for row in bounds.values()),
+                fine_discrete_comparison=refined_cloud["passed"],
+                middle_only_2048=report["middle_only"], three_time_2048=report["three_time"])
 
 
 def live_sites(recompute):
@@ -807,7 +863,27 @@ def magnetic_screen():
             and report["legacy"]["original_ladder"] == [True, False]
             and math.isclose(share, saved["corrected_bias_32"]["signed_share"]["scale"],
                              rel_tol=0., abs_tol=1e-10), "magnetic strip response")
-    return dict(strips=3, scale_share=share)
+    paired = folder.parent / "extent"
+    initial = json.loads(run(paired, ["initial.py", "rows"]))
+    compare_record(initial, json.loads((paired/"initial.json").read_bytes()), "paired initial rates")
+    saved = json.loads((paired/"results.json").read_bytes())
+    waves = json.loads(run(paired, ["extent.py", "rows"], int(not saved["passed"])))
+    compare_record(waves, saved, "paired expanding waves")
+    require(initial["manifest"] == waves["manifest"] and initial["revision"] == waves["revision"]
+            and len(initial["cases"]) == 3 and not waves["volume"]["passed"]
+            and sum("historical_rows_exact" in c for c in waves["volume"]["cases"].values()) == 7
+            and all(len(waves[m]["cases"]) == 9 and len(waves[m]["clock_changes"]) == 4
+                    for m in ("volume", "extent")), "paired strip and clock inventory")
+    live = paired/"live"
+    saved = json.loads((live/"results.json").read_bytes())
+    native = json.loads(run(live, ["live.py", "rows"], int(not saved["passed"])))
+    compare_record(native, saved, "live magnetic source")
+    require(native["reset"]["manifest"] == waves["manifest"]
+            and native["counts"] == dict(histories=9, sources=6, waves=8, steps=544, resumed_steps=272)
+            and all(c["intervals"] == 2*c["resumed_steps"] for c in native["cases"].values())
+            and native["passed"] == (not native["failed"]), "live magnetic source receipts")
+    return dict(strips=3, scale_share=share, paired_histories=18, extent_passed=waves["passed"],
+                live_passed=native["passed"], resumed_steps=native["counts"]["resumed_steps"])
 
 
 def volume(recompute):

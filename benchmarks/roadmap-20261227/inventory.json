@@ -150,6 +150,16 @@
     "jobs": 5
   },
   {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/extent/live/rows/provenance.json",
+    "sha256": "66b716bd9f76ed073300ce1ec9f89246e1b38c985b54224dca040c97b7b529c1",
+    "jobs": 20
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/extent/rows/provenance.json",
+    "sha256": "42dc9d03ba23b449e1c332f78d898178e3b2e47d8624b51dc2add47a950cf42b",
+    "jobs": 33
+  },
+  {
     "receipt": "benchmarks/cosmology/magnetic-expansion/followup/provenance.json",
     "sha256": "0401782b7699897f6fcc6216e3c84e44b0e09f3d399dfedee4635cf702d4a37e",
     "jobs": 7
@@ -395,6 +405,11 @@
     "jobs": 54
   },
   {
+    "receipt": "benchmarks/discs/sheet-onset/extended/stages/rows/provenance.json",
+    "sha256": "086235570d6a46a24ee72bc1a392350cf62680ff2caae09d20d0d3eac3dd0f53",
+    "jobs": 27
+  },
+  {
     "receipt": "benchmarks/discs/sheet-onset/limits/rows/provenance.json",
     "sha256": "09542ea5692466505747c5d6bfa00475bdce1eded00a6ef01881544b0605898d",
     "jobs": 25
@@ -430,6 +445,11 @@
     "jobs": 34
   },
   {
+    "receipt": "benchmarks/gravity/blob-surface/isolated/entropy/controls/provenance.json",
+    "sha256": "9926b9404cca1cb7c9b934f41c469a9231a2a20cedb3577763eb8a482bbb0e88",
+    "jobs": 6
+  },
+  {
     "receipt": "benchmarks/gravity/blob-surface/isolated/rows/provenance.json",
     "sha256": "60fd488c373be380c2e25a93243ba9135863649a0af130d11d070e61a95d2735",
     "jobs": 65
@@ -458,6 +478,11 @@
     "receipt": "benchmarks/gravity/collapse-radial/finer/rows/provenance.json",
     "sha256": "09223bafb617a5fcdd9e12cfc57be3fb6af9afd0a0ef102d66bd0db473576f11",
     "jobs": 34
+  },
+  {
+    "receipt": "benchmarks/gravity/collapse-radial/resolution/rows/provenance.json",
+    "sha256": "fd2600a5b20f8092b5ca3abff7c6be42e67a9aa24bc86a18c4c5c610520a3727",
+    "jobs": 38
   },
   {
     "receipt": "benchmarks/gravity/collapse-radial/rows/provenance.json",
@@ -523,6 +548,11 @@
     "receipt": "benchmarks/roadmap-20261227/controls/provenance.json",
     "sha256": "afb8d5f58ed50fe934cd4ebbf89a3d64c9dbd1d2f777577945323a35d8a73e40",
     "jobs": 3
+  },
+  {
+    "receipt": "tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clock-controls/provenance.json",
+    "sha256": "82979fb4c3fa255b5b9bae1fd3f3b8598fcf139d06ee08ecf156707188b79e0b",
+    "jobs": 4
   },
   {
     "receipt": "tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/early/provenance.json",
