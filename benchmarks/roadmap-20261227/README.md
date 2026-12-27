@@ -37,8 +37,11 @@ All [four quadratures](../discs/sheet-onset/dyadic/SAMPLING.md#results)
 retain these energy discrepancies. The [face-trace sensor](../discs/sheet-onset/trace/RESULTS.md)
 passed all 84 energy checks. Both starting steps and both leading
 waves failed the pressure check for γ = 2 between 4 and 5. The
-largest discrepancy was 0.00110824 against 0.001. The longer runs
-were withheld.
+largest discrepancy was 0.00110824 against 0.001. [Finer sampling](../discs/sheet-onset/cadence/RESULTS.md)
+on identical trajectories passed all 84 windows at both 32 and 64
+intervals per unit. The original 16-interval failures reproduced.
+The [next comparison](../discs/sheet-onset/extended/PROTOCOL.md)
+requires a fresh six-unit replay before extending the histories.
 Saturated stress and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
@@ -78,7 +81,12 @@ of cancellation and the rising linear excess over local deficits.
 The [work discrepancy](../cosmology/coupled-box/common-viscosity/source-split/README.md)
 persists after time refinement. The [initial force comparison](../cosmology/coupled-box/common-viscosity/covariance/RESULTS.md)
 shows that matching face work with a reflected correction worsens
-the force on all three grids.
+the force on all three grids. In a separate [smooth material sheet](../cosmology/coupled-box/material/RESULTS.md)
+all 45 intervals satisfied the work checks. On the finest clock the
+maximum density difference grew from 4.49 × 10⁻⁸ to 6.03 × 10⁻⁸
+with grid refinement. The [power comparison](../cosmology/coupled-box/material/POWER.md)
+uses 30 earlier fixed-cell records and retains the differences
+between signed and absolute sums.
 The [pre-crossing profiles](../cosmology/coupled-box/shock-profile/README.md)
 do not resolve the shock. [Rebuilding volume weights](../m4/adaptation/volume/stream/RESULTS.md)
 bounds temporary gas weights. [Moving-face entropy estimates](../m4/adaptation/volume/work/entropy/RESULTS.md)
@@ -105,8 +113,10 @@ comparison](../cosmology/magnetic-expansion/screen/RESULTS.md) the
 screen scale accounts for 98.95% of the signed initial change with
 width. The [source review](../cosmology/magnetic-expansion/CONVENTIONS.md)
 records the differences between the printed equations and the
-variables used in the code. The combined magnetized box and matched
-AREPO comparison remain open.
+variables used in the code. In [two homogeneous boxes with joint gravity](../cosmology/magnetic-expansion/joint/RESULTS.md)
+the final physical density, pressure and nonzero field ratios were
+0.512, 0.32768 and 0.64. All 34 restart states agreed. The matched
+AREPO comparison remains open.
 
 **C3 · two items.** Existing isolated source and expanding gas tests
 do not establish a validated cosmological MHD model with cooling,
@@ -124,8 +134,8 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,074 REANA outputs in 85 manifests**
-and 90 additional files tied to individual runs. Ten processes exited
+[The inventory](inventory.json) covers **1,222 REANA outputs in 92 manifests**
+and 90 additional files tied to individual runs. Eleven processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
 stopped at the input parser, before the first physical step.
@@ -135,6 +145,8 @@ The first [path-order test](../cosmology/volume-expansion/SHAPE.md#correction-to
 incorrectly expected a nonzero interaction on a symmetric path.
 The corrected check retains that cancellation and requires the
 analytic result on an asymmetric path.
+The [first synthetic sheet replay](../discs/sheet-onset/extended/first-controls/README.md)
+omitted a source residual. The corrected example and all its peers passed.
 Other physical comparisons can fail even when the executable exits
 successfully.
 [The verifier](verify.py) checks unique workflow names, recorded
@@ -145,7 +157,7 @@ signed Ewald sample archives. Ten early Python test records lack
 an exit field. The verifier checks the named method and single-test
 success for every archived Python unittest and exact Rust test with
 a successful log, including those ten records. It also checks the
-two new campaign inventories and their harnesses. The [three reader
+registered campaign inventories and their harnesses. The [three reader
 controls](controls/provenance.json) include zero selected tests,
 wrong methods and missing cases.
 
@@ -158,8 +170,10 @@ gas force error on all three grids. It reproduces the signed spin
 budgets, all twelve moving-face entropy comparisons and the exact
 stage of all four rejected sheet steps. It replays the twelve dyadic
 histories, the fourteen trace and control histories, their time
-sampling, three magnetic strip measurements,
-eight volume histories and the gas work account. The site replay
+sampling, all twelve finer-sampling histories, three magnetic strip
+measurements, the coupled homogeneous boxes, twelve material sheets,
+the initial power comparison and six short [tube profiles](../m2/inclined-tube/faces/RESULTS.md).
+It also checks eight volume histories and the gas work account. The site replay
 checks all 14 histories, 112 kicks and both sampling policies. The
 default checks the recorded PM reductions. With NumPy installed,
 add `--volume-fft` to recompute the gas assignment, deformation
@@ -168,7 +182,11 @@ It checks the short softening
 report against its endpoint records. Recomputing its Fourier modes
 and group memberships requires the [native packets](../cosmology/nonlinear-clock/softening/trajectories/PROTOCOL.md#replay-from-the-native-files).
 The replay requires the recorded failures to recur. It returned the
-same decisions with CPython 3.9.6 and 3.12.13. Full native gravity
+same decisions with CPython 3.9.6 and 3.12.13. Reconstructing the
+guide box's final maximum speed differed by one floating-point step
+(1.93 × 10⁻³⁴), breaking a tie with the initial sample. Each replay
+checks the reported peak against both endpoints before comparing
+the error magnitudes. Full native gravity
 packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
 
 A byte match reproduces an archived observation. Physical verdicts
@@ -190,7 +208,7 @@ with all targets and features. A locked offline
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`eeba8610f0`. The macOS linker warned that the library test harness
+`cc6c3eb971`. The macOS linker warned that the library test harness
 exceeded the compact unwind table size. No new MPI speed measurement
 is implied.
 

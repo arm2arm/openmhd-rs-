@@ -65,6 +65,16 @@
     "jobs": 25
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/controls/provenance.json",
+    "sha256": "c5f7d37f7c63c03184bc88d3fb7930e2377a33741347dc5906788698ce13049c",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/rows/provenance.json",
+    "sha256": "2b289797c1357df2d74b23345d07ea1fc056bf5d314d1c16decfc1289d91c38e",
+    "jobs": 61
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/paired-impulse/rows/provenance.json",
     "sha256": "547044d2badc82ad8f7423cd79b4f0e5694ddafc242f19c0d3d58a7bcd0d4403",
     "jobs": 14
@@ -93,6 +103,11 @@
     "receipt": "benchmarks/cosmology/magnetic-expansion/harmonic/provenance.json",
     "sha256": "d23681642788d28bec4710b29c3cdfdcdc689ff29d7338ace58f35b8a693cbf1",
     "jobs": 7
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/joint/rows/provenance.json",
+    "sha256": "2bbe09559d3c770e2dca24b7c8cf02ed70defa9487bfba0aa7f4cda058a37bae",
+    "jobs": 11
   },
   {
     "receipt": "benchmarks/cosmology/magnetic-expansion/native/provenance.json",
@@ -290,6 +305,11 @@
     "jobs": 26
   },
   {
+    "receipt": "benchmarks/discs/sheet-onset/cadence/rows/provenance.json",
+    "sha256": "ccd1ad3f5c459c5ab9bf15889134dffffe3af3d959218f13d74ccec7fb49e656",
+    "jobs": 29
+  },
+  {
     "receipt": "benchmarks/discs/sheet-onset/dyadic/rows/provenance.json",
     "sha256": "c114cc73d86f685f8f73840ebe2e745d1a64a2103dd1e0971d1a084725266be0",
     "jobs": 43
@@ -298,6 +318,16 @@
     "receipt": "benchmarks/discs/sheet-onset/dyadic/sampling-controls/provenance.json",
     "sha256": "75489048bc315c91dca64c541a440736a17387ddd9c64b83ef6129da96bb2e97",
     "jobs": 4
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/extended/first-controls/provenance.json",
+    "sha256": "da84672d2c721464026c090848ec86188c8df4f85a8a2d443af334e1582e4af5",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/extended/rows/provenance.json",
+    "sha256": "396e21b852caa1c920ceb65ad9addbbf56df80c4080b6698081c1648c264ad4f",
+    "jobs": 18
   },
   {
     "receipt": "benchmarks/discs/sheet-onset/limits/rows/provenance.json",
@@ -348,6 +378,11 @@
     "receipt": "benchmarks/m2/inclined-tube/crossing/provenance.json",
     "sha256": "23640f8f213e82e446ffb9dd8eaee6268242e275507b6ffbf4f58cb7e1720644",
     "jobs": 12
+  },
+  {
+    "receipt": "benchmarks/m2/inclined-tube/faces/rows/provenance.json",
+    "sha256": "610f724ab3d861941dee7351902b5e664910b17ed1e058d5db895503c629d103",
+    "jobs": 18
   },
   {
     "receipt": "benchmarks/m2/inclined-tube/rows/provenance.json",

@@ -15,7 +15,8 @@ PARSER_STOPS = {f'om26-ttj71b1-{method}-scaled-16-{clock}.1'
 CFL_STOPS = {'om26-nsw24fc6-g2-lead-6.1': 1083, 'om26-nsw24fc6-g2-phase-6.1': 1082,
              'om26-nsw24fc6-g53-lead-6.1': 1158, 'om26-nsw24fc6-g53-phase-6.1': 1159}
 SHAPE_STOP = 'om26-vsh27p-path-order.1'
-VERDICTS = {'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1,
+FIXTURE_STOP = 'om26-exd27p-replay.1'
+VERDICTS = {'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1, FIXTURE_STOP: 1,
             **dict.fromkeys(PARSER_STOPS, 1), **dict.fromkeys(CFL_STOPS, 1)}
 CAMPAIGNS = {
     'benchmarks/discs/sheet-onset/trace/rows/provenance.json': {
@@ -23,6 +24,20 @@ CAMPAIGNS = {
         'trc27p': (5, 'Dyadic'), 'trc27q': (4, 'Compare'), 'trc27r': (14, None)},
     'benchmarks/cosmology/volume-expansion/sites/rows/provenance.json': {
         'vqs27t': (10, 'volume-expansion-tests'), 'vqs27p': (6, 'Sites'), 'vqs27r': (14, None)},
+    'benchmarks/discs/sheet-onset/cadence/rows/provenance.json': {
+        'cad27t': (12, 'sheet-onset-tests'), 'cad27p': (5, 'Cadence'), 'cad27r': (12, None)},
+    'benchmarks/discs/sheet-onset/extended/first-controls/provenance.json': {
+        'exd27p': (6, 'Extended')},
+    'benchmarks/discs/sheet-onset/extended/rows/provenance.json': {
+        'exd27t': (12, 'sheet-onset-tests'), 'exd27q': (6, 'Extended')},
+    'benchmarks/cosmology/coupled-box/material/rows/provenance.json': {
+        'mat27t': (44, 'sheet-force-tests'), 'mat27p': (5, 'Material'), 'mat27r': (12, None)},
+    'benchmarks/cosmology/coupled-box/material/controls/provenance.json': {
+        'mpw27p': (5, 'Power')},
+    'benchmarks/cosmology/magnetic-expansion/joint/rows/provenance.json': {
+        'jmg27t': (4, 'expanding-guide-tests'), 'jmg27p': (5, 'Joint'), 'jmg27r': (2, None)},
+    'benchmarks/m2/inclined-tube/faces/rows/provenance.json': {
+        'tfc27t': (4, 'inclined-tube-tests'), 'tfc27p': (8, 'Faces'), 'tfc27s': (6, None)},
 }
 
 
@@ -71,7 +86,7 @@ def campaign(meta, expected):
         if harness is None:
             continue  # The physical reader validates every command in this group.
         args = job['args']
-        if harness in meta['binaries']:
+        if harness in meta.get('binaries', {}):
             require(len(args) == 4 and args[0] == './solver' and args[2:] == ['--exact', '--nocapture']
                     and args[1].split('::')[-1] == key
                     and job['inputs'] == {'solver': meta['binaries'][harness]}, key+' Rust control')
@@ -114,6 +129,11 @@ def verify_packet(directory, key, job, binaries):
                 and b'AssertionError: 0.0 not greater than 0.0001' in raw
                 and raw.rstrip().endswith(b'FAILED (failures=1)'),
                 f'{name}: expected the original symmetric cancellation')
+    if name == FIXTURE_STOP:
+        require(job['args'] == ['python3', '-B', 'test_extended.py', 'Extended.test_replay', '-v']
+                and b'max_abs_source_error' in raw and b"KeyError: 'error'" in raw
+                and raw.rstrip().endswith(b'FAILED (errors=1)'),
+                f'{name}: expected the missing synthetic source residual')
     if job['return_code'] in (None, 0):
         language = single_test(job['args'], raw, name)
         if job['return_code'] is None:

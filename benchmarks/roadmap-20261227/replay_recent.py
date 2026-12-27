@@ -252,6 +252,125 @@ def trace():
                 passed=report["passed"], transport=report["transport"])
 
 
+def cadence():
+    folder = SHEET.parent / "sheet-onset/cadence"
+    saved = json.loads((folder/"results.json").read_bytes())
+    report = json.loads(run(folder, ["cadence.py", "rows"], int(not saved["passed"])))
+    compare_record(report, saved, "sheet sampling")
+    earlier = {f"g2-{mode}-{cap}-6/4-5" for mode in ("lead", "phase") for cap in (256, 512)}
+    require(report["through"] == 6 and not report["baseline"]["passed"]
+            and set(report["baseline"]["failed_windows"]) == earlier and report["transport"] is None
+            and report["passed"] is report["numerical"] is (not report["failed_windows"]),
+            "changed sampling comparison")
+    histories = report["cases"]
+    require(len(histories) == 12 and all(h["physical_identity"] and len(h["windows"]) == 7
+            and h["fine_samples"] == 385 and h["thermal_samples"] == h["legacy"]["steps"]+1
+            for h in histories.values()), "sample inventory")
+    old, failed = set(), set()
+    for key, case in histories.items():
+        for span, window in case["windows"].items():
+            require(set(window["samples"]) == {"16", "32", "64"}
+                    and len(window["tests"]) == 6 and window["passed"] == all(window["tests"].values()),
+                    key+" "+span+" cadence inventory")
+            if not window["samples"]["16"]["passed"]:
+                old.add(key+"/"+span)
+            if not window["passed"]:
+                failed.add(key+"/"+span)
+    require(old == earlier and failed == set(report["failed_windows"]), "window identities")
+    return dict(windows=84, previous_failed=len(old), failed=len(failed),
+                accepted_steps=sum(c["legacy"]["steps"] for c in histories.values()))
+
+
+def tube_faces():
+    folder = ROOT / "benchmarks/m2/inclined-tube/faces"
+    profiles = {"drift", "resolved", "cold", "compact", "linear", "screened"}
+    prior = {}
+    for length, name in [(64, "short.json")]:
+        saved = json.loads((folder/name).read_bytes())
+        report = json.loads(run(folder, ["faces.py", "rows", "--through", str(length)],
+                                int(not saved["passed"])))
+        compare_record(report, saved, "tube profiles "+str(length))
+        require(report["through"] == length and report["passed"] is (not report["failed"]),
+                name+" changed tube verdict")
+        cases = report["cases"]
+        expected = {f"{p}-{n}" for p in profiles for n in (64, 512) if n <= length}
+        require(set(cases) == expected and all(cases[k] == v for k, v in prior.items()),
+                name+" tube inventory")
+        for key in expected:
+            steps = int(key.split("-")[-1])
+            row = cases[key]
+            require(len(row["history"]) == 1+steps//64 and row["stages"]["count"] == 2*steps
+                    and len(row["stages"]["saved_start_checks"]) == steps//64 and
+                    [s["step"] for s in row["history"] if "figure15" in s] ==
+                    [i for i in [64, 256, 512] if i <= steps], key+" incomplete trajectory")
+        prior = cases
+    return dict(histories=len(prior), failed=report["failed"])
+
+
+def material():
+    folder = COSMOLOGY / "coupled-box/material"
+    saved = json.loads((folder/"results.json").read_bytes())
+    report = json.loads(run(folder, ["material.py", "rows"], int(not saved["passed"])))
+    compare_record(report, saved, "material layers")
+    require(report["accounting_pass"] and report["passed"] is report["physical_pass"]
+            and len(report["cases"]) == 12 and len(report["grid_changes"]) == 8
+            and len(report["clock_changes"]) == 9, "material refinement inventory")
+    count = 0
+    for key, row in report["cases"].items():
+        steps = int(key.split("-")[-1])//192
+        require(len(row["states"]) == steps+1 and len(row["steps"]) == steps, key+" material intervals")
+        count += steps
+    power = json.loads(run(folder, ["power.py", "rows"], int(not report["passed"])))
+    compare_record(power, json.loads((folder/"power.json").read_bytes()), "initial power")
+    require(power["material"]["physical_pass"] == report["passed"]
+            and power["material"]["binary"] == report["binary"] and len(power["ledger_sha256"]) == 30
+            and set(power["grids"]) == {"16", "32", "64"}, "unmatched initial powers")
+    for n, grid in power["grids"].items():
+        for name in ("drift", "linear"):
+            require(len(grid[name]["matched"]["planes"]) == int(n)
+                    and ("tail" in grid[name]) == (n == "16"), "gas flux estimates "+name+" "+n)
+    return dict(trajectories=len(report["cases"]), steps=count, passed=report["passed"],
+                prior_ledgers=len(power["ledger_sha256"]))
+
+
+def check_uniform_speed(case):
+    """Derive the argmax separately on each Python version before comparison."""
+    # The guide endpoint speed is 1.38e-18. math.hypot changed by one ulp
+    # between CPython 3.9 and 3.12. An exact tie places the argmax at t=0.
+    endpoints = case["endpoints"]
+    errors = {}
+    for i in (0, 32):
+        state = endpoints[str(i)]
+        native = state["row"]["max_speed"]
+        errors[i] = abs(state["recovered"]["max_speed"] - native)
+        require(errors[i] <= math.ulp(native), "uniform speed differs by more than one ulp")
+    maximum = max(errors, key=errors.get)
+    peak = case["maxima"]["replay_max_speed"]
+    require(peak == dict(step=maximum, error=errors[maximum], limit=1e-12),
+            "uniform replay maximum disagrees with endpoints")
+    # The endpoint values and maximum error still go through compare_record.
+    return dict(case, maxima=dict(case["maxima"], replay_max_speed=dict(peak, step=None)))
+
+
+def compare_expansion(report, saved, label):
+    def checked(data):
+        return dict(data, cases=dict(data["cases"], guide=check_uniform_speed(data["cases"]["guide"])))
+    compare_record(checked(report), checked(saved), label)
+
+
+def joint_guide():
+    folder = COSMOLOGY / "magnetic-expansion/joint"
+    saved = json.loads((folder/"results.json").read_bytes())
+    report = json.loads(run(folder, ["joint.py", "rows"], int(not saved["passed"])))
+    compare_expansion(report, saved, "joint expansion")
+    require(set(report["cases"]) == {"guide", "zero"} and report["passed"] is
+            all(case["passed"] for case in report["cases"].values()), "expansion inventory")
+    for key, case in report["cases"].items():
+        require(len(case["intervals"]) == 32 and set(case["endpoints"]) == {"0", "32"} and
+                [c["step"] for c in case["checkpoints"]] == list(range(16, 33)), key+" expansion")
+    return dict(steps=64, checkpoint_pairs=34, passed=report["passed"])
+
+
 def live_sites(recompute):
     folder = COSMOLOGY / "volume-expansion/sites"
     saved = json.loads((folder/"results.json").read_bytes())
@@ -370,4 +489,5 @@ if __name__ == "__main__":
                           diagnostics=diagnostics(), entropy=entropy(), rotation=rotation(),
                           stage_limits=limits(), softening_report=softening(), dyadic=dyadic(),
                           trace=trace(), magnetic_screen=magnetic_screen(), volume=volume(args.volume_fft),
-                          live_sites=live_sites(args.volume_fft)), indent=2))
+                          live_sites=live_sites(args.volume_fft), cadence=cadence(),
+                          material=material(), joint_guide=joint_guide(), tube_faces=tube_faces()), indent=2))
