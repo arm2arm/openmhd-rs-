@@ -1,0 +1,10 @@
+{
+  "build": {
+    "job": "oc3-dmpre7ec9f31-build.1",
+    "status": "finished",
+    "started": "2026-12-27T11:49:36",
+    "ended": "2026-12-27T11:49:46",
+    "progress": "007e7789018c94e7a322b629ee7763b2a17e25f61ac082369d05ddc5872ce11f  observations\n4294967296\n7ec9f31fe00da2db794c5867c08ecca52900220b\n703ce24ed6efdb23267e255cd2c6d032c35bbe694daa13d53cd47d00b1856555\nthree_d::bounded::design::tests::scalar_corner: test\nthree_d::bounded::design::tests::vector_corner: test\nthree_d::bounded::design::tests::surplus: test\nthree_d::bounded::design::tests::plane: test\nthree_d::bounded::design::tests::thin: test\nthree_d::bounded::design::tests::ring_six: test\nthree_d::bounded::design::tests::inexact_chart: test\nverified\n",
+    "receipt": "Sun Dec 27 11:49:39 AM UTC 2026\nx86_64\nmax 100000\nad285ba4752f55ced4aa7e45c065b6b0c8c680ce5720377b6bbf1cc3d6e21824  solver\nSun Dec 27 11:49:39 AM UTC 2026\nstatus 0\n"
+  }
+}

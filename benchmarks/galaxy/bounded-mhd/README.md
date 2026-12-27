@@ -252,6 +252,20 @@ run completed and the returned receipt verified.
 
 All 9 individual QR controls passed on the preflighted binary.
 
+The [exact observation stage](DESIGN_KERNEL.md) uses the [dyadic
+design module](../../../crates/moving-mesh/src/three_d/bounded/design.rs)
+to build the weighted fit inputs and check rank before rounding.
+It rejects a chart that cannot exactly represent the scaled geometry.
+The [design review](DESIGN_KERNEL_REVIEW.md) requires all eight
+owner controls, all seven trace controls and the [design
+preflight](records/serial/design-preflight.json). These were verified
+before the design controls were submitted. The synthetic mask order
+in the unit cube tests is distinct from the original packet's ID order.
+
+<!-- replay: python3 serial_controls.py design --build-only -->
+
+The design preflight verified all 7 test names and the executable digest.
+
 ### Rejecting hidden maps
 
 The [schema for 31 rejected cases](fit-export/README.md) restricts

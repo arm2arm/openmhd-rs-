@@ -1,4 +1,4 @@
-"""Audit exact-name REANA test receipts for the fixed support, trace and QR stages."""
+"""Audit exact-name REANA test receipts for the isolated bounded fit stages."""
 
 import json
 from pathlib import Path
@@ -14,6 +14,7 @@ STAGES = {
     "owners": ("0539e31fd8e44ac2d15d7d063fc9d77cf46d84c2", "o1build", "o1rows", 8),
     "trace": ("21e425e5b7219b8d55b81b05ea64b0ef7dab44fc", "o2apre", "o2arow", 7),
     "qr": ("6a0096121050be9e517b44d387ffe4d9c16a6d3e", "qrpre", "qrrows", 9),
+    "design": ("7ec9f31fe00da2db794c5867c08ecca52900220b", "dmpre", "dmrows", 7),
 }
 
 
