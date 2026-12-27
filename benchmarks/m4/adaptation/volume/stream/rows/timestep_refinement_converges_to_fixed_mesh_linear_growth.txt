@@ -1,0 +1,6 @@
+
+running 1 test
+test timestep_refinement_converges_to_fixed_mesh_linear_growth ... fixed-mesh growth relative errors at 4, 8 and 16 steps [0.005515752882934191, 0.0013896063458449747, 0.0003480814496555435]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.01s

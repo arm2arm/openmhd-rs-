@@ -1156,6 +1156,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   with finer PM sampling. [Refining the retained sites](../benchmarks/m4/adaptation/volume/remap/sampling/RESULTS.md)
   reduced the 8³ gas error to 0.1161, against 0.0005155 with fresh sites.
   The first split alone separated these forces, before drift or kicks.
+  [Rebuilding the volume weights in batches](../benchmarks/m4/adaptation/volume/stream/RESULTS.md)
+  matched 35 cached forces and all 16 live checkpoints. On a static
+  32³ product, the 4,096-node batch limit reduced peak resident memory
+  by 11.7% and increased force time by a factor of 8.90. Expansion
+  and reciprocal short-range forces were absent.
   The [centroid transport test](../benchmarks/m4/adaptation/volume/transport/README.md)
   now covers periodic translation, shear and mass changes. It leaves
   grid dependence and energy drift in the short two-species runs.
