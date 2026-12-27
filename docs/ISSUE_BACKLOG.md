@@ -2,6 +2,13 @@
 
 Use the [GitHub Issues tab](https://github.com/arm2arm/openmhd-rs-/issues) to track tasks. This file is a version-controlled map of milestone dependencies and proposed acceptance criteria.
 
+## Update on 27 December 2026
+
+[#15](https://github.com/arm2arm/openmhd-rs-/issues/15) closes on a magnetized slab.
+[What was asked and measured](../benchmarks/gravity/ISSUE_15.md) lists the limits.
+Rotating collapse, outflow and higher contrast continue in
+[#492](https://github.com/arm2arm/openmhd-rs-/issues/492).
+
 ## Update on 17 December 2026
 
 The [three-level PM comparison](../benchmarks/m4/gravity-clocks/README.md)

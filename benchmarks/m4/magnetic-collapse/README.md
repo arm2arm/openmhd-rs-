@@ -20,6 +20,12 @@ at the end. The test shows that edits do no harm here, not that they pay off.
 Revision `37641f06`, one process with 70 threads. The 32³ runs took 8.3 hours with
 edits and 4.8 hours without.
 
+Build the program with the larger cell limit. The default build stops above 512 cells:
+
+    cargo build --release --locked -p cosmology \
+        --features large-geometry-budget --example jeans-refinement
+    target/release/examples/jeans-refinement collapse 32 flow adaptive 320 3 THREADS
+
 ## All runs
 
 The `through` runs, where gas streams through a mesh almost at rest, have no limit and are **not qualified**: at 16³ the
@@ -56,6 +62,23 @@ VERDICT pass
 
 STEPS largest change 0.21% (pressure) pass
 ```
+
+## Repeat on 27 December 2026
+
+Four `flow` cases at 8³ and 16³, all but the one with half the step, ran again from revision `f6bf0baea5` of the
+current code, on another cluster. **All four agree with the archived runs.** The
+numbers of steps, splits and merges are the same, and so is every printed digit of the final errors,
+energy and entropy. The states differ in their last bits. [rerun.py](rerun.py) states the rule, and
+[provenance.json](rerun-20261227/provenance.json) lists the runs. The 32³ runs were not repeated.
+
+<!-- replay: python3 rerun.py rerun-20261227 -->
+
+| Repeat | Cells, splits, merges | Largest relative change | Same bits | |
+| --- | --- | ---: | --- | --- |
+| collapse-flow-adaptive-16-160-3 | 5465, 1517, 148 | 0.0e+00 (density) | no | pass |
+| collapse-flow-adaptive-8-80-3 | 626, 186, 72 | 0.0e+00 (density) | no | pass |
+| collapse-flow-kept-16-160-3 | 4096, 0, 0 | 0.0e+00 (density) | no | pass |
+| collapse-flow-kept-8-80-3 | 512, 0, 0 | 0.0e+00 (density) | no | pass |
 
 ## What this does not show
 
