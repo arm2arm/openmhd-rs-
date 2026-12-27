@@ -1162,9 +1162,12 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   In the [16³ to 64³ refinement](../benchmarks/cosmology/coupled-box/common-viscosity/refinement/README.md)
   all 24 cases passed entropy and work checks. Both reconstructions
   added less heat on finer grids. Drift passed the clock test. Limited
-  linear failed at 16³. Resolve that failure before a longer evolution
-  or a common 3D potential test. Verify momentum,
-  energy, local entropy, central heating and pressure together.
+  linear failed at 16³. In the [eight to 64 interval study](../benchmarks/cosmology/coupled-box/common-viscosity/tail/README.md)
+  both methods passed on that grid. The original failure reflects
+  a loss of cancellation between layers. The excess over the summed
+  deficits still grows with the linear method. Bound that excess
+  before a longer evolution or a common 3D potential test. Verify
+  momentum, energy, local entropy, central heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
   quantify pre-fold heating. At 32³ the two fine-clock runs still
