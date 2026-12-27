@@ -1,0 +1,74 @@
+# Paired frame-zero screen for the 100 × 100 × 5 pc disc
+
+Registered 27 December 2026 after the [site proposal](VOLUME_GRADE.md).
+The [independent review](VOLUME_GRADE_REVIEW.md) requires a separately
+reviewed, preflighted diagnostic. The two jobs are non-evolving. A
+failure leaves the previous and proposed starts intact. Do not repair
+or relabel an unmeasured or failed cell.
+
+## Input and identities
+
+Use separate workflows for thermal feedback and the original kinetic
+model (fraction 0.25, loading 2). Reproduce the original 5× frame zero
+using the sealed executable in [the atmosphere-only test](GRADED.md).
+Require the corresponding original checkpoint SHA-256, round trip and
+body digest after translation. Keep every stellar and dark matter
+record, the old stellar target and settings. Use `Galaxy::barred()`,
+seed 2, the [layered sample](LAYERED_DISC.md) and the independently
+checked volume-envelope rule. Before allocating the revised mesh,
+require its 1,275,000 centred body records, 2,181,464 centred gas tuples
+and 403,775 translated atmosphere points to match their registered
+ordered digests. Check the translation of all disc sites and exact
+conversion of their masses, momenta, energies and metals. Require all
+2,585,239 final cell identifiers in original insertion order after
+the body identifiers. Compare all physical digests between modes.
+
+## Measurements
+
+Use the original closed 500 kpc cube, flow motion, γ = 5/3, density
+10⁻⁹ and specific heat 21,000 for the atmosphere, with zero atmospheric
+momentum and tracers. Check finite positive gas primitives, finite
+phase budgets, nonempty wall and transition faces and relative volume
+closure ≤ 10⁻⁹. Report maximum adjacent h ratio across the transition.
+Record the [pre-conflict adaptation counts](REDESIGN.md) and the share
+of analytic field energy on those cells. No split or merge is executed.
+The new geometry is fixed during this diagnostic.
+
+Apply [the complete first support census](SUPPORT.md) to all real
+owners, also when A is zero. Reject a support above 256, a singular
+gradient, opposite walls, or a cell with diameter above 8h. Unresolved
+diameter bounds prevent a positive decision. Apply the same compact
+toroidal potential, H = 125 pc, R = 9 kpc, zero cleaning scalar and
+0.1 μG peak at the volume centroids. Check directly that every analytic
+atmospheric field vanishes. Keep the [registered curl screen](RESOLUTION.md)
+with both peaks within 1%, no failed fits, vector L1 ≤ 0.1, integrated
+energy ratio between 0.9 and 1.1, both analytic and fitted magnetic
+pressure below thermal everywhere, fitted atmospheric leakage below
+1% of reference energy, and fitted integrated divergence ≤ 0.1 for
+each of the weighted gradient trace and shared arithmetic face flux.
+Report partial measurements on failed fits, using the existing zero
+substitution for diagnostics alone. A mesh construction failure has
+no field verdict. These tests do not establish bounded map, adjoint,
+motion, adaptation or coupled acceptance.
+
+## Resources and stop conditions
+
+Use the same pinned x86_64 image as the site proposal. Compile the
+ignored library diagnostics in release mode. Preflight both executables,
+test names and source and runner hashes. Repeat the six atmosphere,
+three layer library and three magnetic algebra controls on the new
+build, one independent workflow per case with one CPU and 4 GiB.
+Require all of these before the two independent frame checks.
+
+Budget four CPUs, four Rayon workers, one thread per native library
+and 16 GiB per frame. With 16 faces per cell on average, about
+20.7 million shared faces at 96 bytes need 1.85 GiB, with about twice
+that during the block join. The two body populations are processed
+in sequence, dropping the original system before the revised one is
+constructed. Allow room for the search, cells, gravity, gradient and
+fit buffers. This is a planning estimate, not a memory guarantee.
+The original frame cost about 18 seconds and the serial volume-site
+proposal 28 seconds. A full tessellation and reconstruction on a
+20:1 mesh have no measured runtime. Limit the original preparation to
+240 s and the revised diagnostic to 1,800 s. Stop on a resource failure,
+preserve all output and do not start an evolution.
