@@ -968,8 +968,12 @@ Validation outline. Its gates are frozen before runs:
   all twelve histories reached six. Gravitational stress turned
   positive in the leading waves, but 16 of 84 windows failed
   the energy limit. [Four sampling rules](../benchmarks/discs/sheet-onset/dyadic/SAMPLING.md#results)
-  gave the same energy failures. The 12- and 18-unit histories
-  were withheld. Saturated transport remains unmeasured.
+  gave the same energy failures. The [face-trace sensor](../benchmarks/discs/sheet-onset/trace/RESULTS.md)
+  reduced the largest absolute residual to 7.29% of cooling and
+  passed all 84 energy checks. Four γ = 2 pressure checks still
+  failed between 4 and 5. Their discrepancies depend on the sampling
+  cadence. The 12- and 18-unit histories were withheld. Saturated
+  transport remains unmeasured.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
