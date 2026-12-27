@@ -586,6 +586,38 @@ def strip_compatibility():
     return dict(frames=len(frames), excluded=keys, feasible=False)
 
 
+def square_launch():
+    """Keep accepted REANA submissions separate from completed trajectories."""
+    folder = SHEET.parent / "sheet-onset/balanced/square"
+    raw = (folder/"launch-6.json").read_bytes()
+    require(sha256(raw).hexdigest() == "2746ca9b1c84127eeec9a6fea09163ad6d643ca58f5d762455fe4705a403cb79",
+            "changed square launch")
+    launch = json.loads(raw)
+    for path, key in (("PROTOCOL.md", "protocol"), ("../rows/provenance.json", "prior"),
+                      ("../through-18.json", "report")):
+        require(sha256((folder/path).read_bytes()).hexdigest() == launch[key], "square "+key)
+    counts = {"first-controls": 8, "controls": 8, "rust-controls": 25}
+    require(launch["controls"].keys() == counts.keys(), "square prerequisite inventory")
+    for name, count in counts.items():
+        source = (folder/name/"provenance.json").read_bytes()
+        meta = json.loads(source)
+        require(sha256(source).hexdigest() == launch["controls"][name] and len(meta["runs"]) == count,
+                "square control manifest")
+        require(all(r["return_code"] == int(name == "first-controls" and k == "receipt")
+                    for k, r in meta["runs"].items()), "square control verdict")
+        if name == "rust-controls":
+            require(meta["revision"] == launch["revision"], "square Rust build")
+    cases = {f"{g}-axis-{c}-6-{n}": [g, "axis", str(c), "6", str(n)]
+             for g in ("g2", "g53") for c in (512, 1024) for n in (128, 192, 256)}
+    require(cases.keys() == launch["runs"].keys(), "square launch inventory")
+    for key, args in cases.items():
+        job = launch["runs"][key]
+        require(job["name"] == f"om26-sqf27r6-{key}.1" and job["inputs"] == {"solver": launch["binary"]}
+                and job["args"] == ["timeout", "28800", "./solver", "square", *args]
+                and job["threads"] == job["cpu"] == 1 and job["memory"] == "4Gi", key+" square launch")
+    return dict(submitted=len(cases), through=6, controls=counts)
+
+
 def material():
     folder = COSMOLOGY / "coupled-box/material"
     saved = json.loads((folder/"results.json").read_bytes())
@@ -1234,7 +1266,7 @@ if __name__ == "__main__":
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("32"), tube_launch=tube_launch(),
                           extension=extension(), balanced=balanced(18), strip=strip_compatibility(),
-                          collision=collision(),
+                          square_launch=square_launch(), collision=collision(),
                           material_budget=material_budget(),
                           stream=stream(args.material_paths), relaxed=relaxed(args.material_paths),
                           refined=refined(args.material_paths), cloud_pairs=cloud_pairs(),

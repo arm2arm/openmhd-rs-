@@ -1,0 +1,290 @@
+{
+  "binary": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb",
+  "controls": {
+    "controls": "0f85d82839edbc1ee7bee3f6a64e22ee24d8665915385e178092737e81e32890",
+    "first-controls": "edc204ce6fc4486d7bc19d663dffe429f3e0d08977cb28b12388554350bf6f2f",
+    "rust-controls": "7887f16a5b8cd66e9a362efd6255ca247c1f81058974f889199deebeceabc5ba"
+  },
+  "prior": "abd4652a7b7771a2e78aedf037efa4fde55eb1425f6bdce1b6880cde82544b1d",
+  "protocol": "a42881eb95bf37a733311222d3e5514711e3d977a735ca91f603e34c55f58808",
+  "report": "ca7c4f9d2086eb17f2ae765e0d1b8c802a6304a529b2a6904bc19bcbd9653c66",
+  "revision": "6f0f95f079dc4059260809b0df35a5f36bc5c2e3",
+  "runs": {
+    "g2-axis-1024-6-128": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g2",
+        "axis",
+        "1024",
+        "6",
+        "128"
+      ],
+      "command_sha256": "cd72e82075a3890b7ceb6d33addbee52c4648b1121383d7744af1d21351ad4f3",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g2-axis-1024-6-128.1",
+      "threads": 1
+    },
+    "g2-axis-1024-6-192": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g2",
+        "axis",
+        "1024",
+        "6",
+        "192"
+      ],
+      "command_sha256": "10bd35f265bb168a61ee736b51a182260d7ddb62b1b0c9551014c20f59001c9b",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g2-axis-1024-6-192.1",
+      "threads": 1
+    },
+    "g2-axis-1024-6-256": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g2",
+        "axis",
+        "1024",
+        "6",
+        "256"
+      ],
+      "command_sha256": "38930cc22b34ebc80f9d6279cd646f46ff045536cde6c9530808e1073e87ea8d",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g2-axis-1024-6-256.1",
+      "threads": 1
+    },
+    "g2-axis-512-6-128": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g2",
+        "axis",
+        "512",
+        "6",
+        "128"
+      ],
+      "command_sha256": "1685d1828077fc028672d205a7df7d1414736c264d778f114bb122789bfafd73",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g2-axis-512-6-128.1",
+      "threads": 1
+    },
+    "g2-axis-512-6-192": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g2",
+        "axis",
+        "512",
+        "6",
+        "192"
+      ],
+      "command_sha256": "baa5ed23b7ddbea6f1a8ce802898dfa61fdad3ee5794fa8737f9b2146c207ef4",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g2-axis-512-6-192.1",
+      "threads": 1
+    },
+    "g2-axis-512-6-256": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g2",
+        "axis",
+        "512",
+        "6",
+        "256"
+      ],
+      "command_sha256": "57df16080455fd3af201712e79022d31080ccc64b6b52ede7724b8e31a930562",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g2-axis-512-6-256.1",
+      "threads": 1
+    },
+    "g53-axis-1024-6-128": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g53",
+        "axis",
+        "1024",
+        "6",
+        "128"
+      ],
+      "command_sha256": "592a84ad1d67af244b08a1b89ff6295997e3b3fb9ff527b1354e9dd16753dd5a",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g53-axis-1024-6-128.1",
+      "threads": 1
+    },
+    "g53-axis-1024-6-192": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g53",
+        "axis",
+        "1024",
+        "6",
+        "192"
+      ],
+      "command_sha256": "e93dc3df21ea7e718037d3899c3927e38fbfe56300d4c8f88cfe24af231fbaf5",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g53-axis-1024-6-192.1",
+      "threads": 1
+    },
+    "g53-axis-1024-6-256": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g53",
+        "axis",
+        "1024",
+        "6",
+        "256"
+      ],
+      "command_sha256": "45c7cd840440a46d974b7af8e651feaeee2bc409ffe21cb48774a3fbb106777a",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g53-axis-1024-6-256.1",
+      "threads": 1
+    },
+    "g53-axis-512-6-128": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g53",
+        "axis",
+        "512",
+        "6",
+        "128"
+      ],
+      "command_sha256": "fd2445a500107fad76a440cc30f540e4155c93e562341a704dddb115543be684",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g53-axis-512-6-128.1",
+      "threads": 1
+    },
+    "g53-axis-512-6-192": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g53",
+        "axis",
+        "512",
+        "6",
+        "192"
+      ],
+      "command_sha256": "a19043c2f551b960b1e3f2ba99b270a3c61fd5d6ad5039f6dab939a67920d96f",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g53-axis-512-6-192.1",
+      "threads": 1
+    },
+    "g53-axis-512-6-256": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "square",
+        "g53",
+        "axis",
+        "512",
+        "6",
+        "256"
+      ],
+      "command_sha256": "636dcbe11bc230ee4146ed22592f5c4e77a0457a17d59c707141309275d99107",
+      "cpu": 1,
+      "created_utc": "2026-12-27T10:55:58Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+      },
+      "memory": "4Gi",
+      "name": "om26-sqf27r6-g53-axis-512-6-256.1",
+      "threads": 1
+    }
+  }
+}

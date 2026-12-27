@@ -1,0 +1,28 @@
+# Full-width radial comparison
+
+On 27 December 2026 at 10:56 UTC REANA accepted the [first twelve
+histories](launch-6.json) through Ωt = 6. The two gases, two starting
+caps and three square grids run independently. The [protocol](PROTOCOL.md)
+keeps the original 8 × 8 domain. A submission provides no measurement
+of radial convergence. The [strip exclusion](../strip/RESULTS.md)
+remains in force.
+
+All [25 Rust controls](rust-controls/provenance.json) passed on the
+locked Linux release, including a step and native restart at each
+finer size for both gases. The [first Python group](first-controls/provenance.json)
+had seven passes and one rejected synthetic receipt. All [eight
+corrected checks](controls/provenance.json) passed with the same reader.
+The 128² balanced histories and radial profiles reproduced all
+three original releases with Python 3.9 and 3.12.
+
+The [roadmap replay](../../../../roadmap-20261227/replay_recent.py)
+binds the submitted commands and resource requests to those controls,
+the release binary, the protocol and the original square records.
+After a complete group is archived, run `python3 -B square.py rows --through 6`.
+The [reader](square.py) verifies both hashes of each capture, every
+trial and accepted step, each stored field, the integrated power
+accounts and all sampling limits. At 128² and cap 1/512 the complete
+records after the header must match the earlier balanced output.
+Differences use finer minus coarser for scalar measurements and
+absolute values in 64 equal profile bins. A numerical failure returns
+1. Invalid evidence returns 2. Either holds the next group.

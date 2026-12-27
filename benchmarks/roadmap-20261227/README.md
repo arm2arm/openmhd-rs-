@@ -80,6 +80,8 @@ passed all 276 windows through Ωt = 18 at both finer sampling rates,
 including the late radial checks. Its two radial ridges are less
 than four columns wide at half peak. A [repeated four-row strip](../discs/sheet-onset/balanced/strip/RESULTS.md)
 cannot reproduce the conserved cells at γ = 5/3 for either cap.
+The [full-width comparison](../discs/sheet-onset/balanced/square/README.md)
+has 12 first-stage submissions and no resolution verdict yet.
 Stored energy still contributes
 about 65% of late cooling for the unshifted γ = 2 wave at cap 1/512.
 Saturated stress and the magnetised run series remain open.
