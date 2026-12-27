@@ -15,6 +15,9 @@ use crate::{
 };
 use std::f64::consts::{PI, TAU};
 
+mod graded;
+pub use graded::{GradedError, assemble_graded};
+
 /// Properties of one galaxy in kpc, km/s and 10^10 solar masses.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Galaxy {
@@ -479,6 +482,28 @@ pub fn assemble(
     thin: f64,
     heat: f64,
 ) -> Result<(Gas, Vec<Body>), GasError> {
+    assemble_with(galaxies, width, thin, heat, |sites, around| {
+        let middle = [0.5 * width; 3];
+        sites.extend(around.into_iter().map(|place| add(middle, place)));
+        let coarse = 14_u32;
+        let mut random = Random(99);
+        sites.extend((0..coarse.pow(3)).map(|i| {
+            [i % coarse, i / coarse % coarse, i / coarse.pow(2)]
+                .map(|k| width * (f64::from(k) + 0.3 + 0.4 * random.next()) / f64::from(coarse))
+        }));
+        Ok(())
+    })
+}
+
+// Only the atmospheric sites vary. Keep disc and body ordering, box translation
+// and the conversion from specific to conserved quantities in one place.
+fn assemble_with<E: From<GasError>>(
+    galaxies: Vec<Matter>,
+    width: f64,
+    thin: f64,
+    heat: f64,
+    atmosphere: impl FnOnce(&mut Vec<Vec3>, Vec<Vec3>) -> Result<(), E>,
+) -> Result<(Gas, Vec<Body>), E> {
     let middle = [0.5 * width; 3];
     let domain = Domain::cube(width, false);
     let (mut bodies, mut sites, mut filled) = (Vec::new(), Vec::new(), Vec::new());
@@ -495,15 +520,9 @@ pub fn assemble(
         body.id = id as u64;
         body.position = add(middle, body.position);
     }
-    sites.extend(around.into_iter().map(|place| add(middle, place)));
-    let coarse = 14_u32;
-    let mut random = Random(99);
-    sites.extend((0..coarse.pow(3)).map(|i| {
-        [i % coarse, i / coarse % coarse, i / coarse.pow(2)]
-            .map(|k| width * (f64::from(k) + 0.3 + 0.4 * random.next()) / f64::from(coarse))
-    }));
+    atmosphere(&mut sites, around)?;
     if let Some(site) = sites.iter().position(|site| !domain.contains(*site)) {
-        return Err(GasError::Mesh(crate::voronoi::MeshError::Outside(site)));
+        return Err(GasError::Mesh(crate::voronoi::MeshError::Outside(site)).into());
     }
     let empty = vec![Conserved::default(); sites.len()];
     let mut gas = Gas::restore(domain, 5.0 / 3.0, Motion::Flow, sites, empty)?;
