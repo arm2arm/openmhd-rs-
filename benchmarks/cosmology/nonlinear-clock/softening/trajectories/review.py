@@ -12,13 +12,82 @@ import numpy as np
 
 import run_case as runner
 from run_case import BINARY, CASES, END, FILES, HERE, REVISION, SOURCE, require
-from check import neighbours, snapshot
+import check as static
 sys.path.insert(0, str(HERE.parents[1]))
 import late_packets
 import late_review as old
 
 LENGTH, BASE = 100., "eps010-s123"
 COHORTS = [("eps005", "eps010", 1197, 2339), ("eps010", "eps020", 7271, 12537)]
+
+
+def archived_stdout(folder, key, job):
+    log = (folder/(key+".txt")).read_bytes()
+    require(job["return_code"] == 0 and job["trailing_lfs_removed"] in (0, 1)
+            and sha256(log).hexdigest() == job["archived_sha256"]
+            and sha256(log + b"\n"*job["trailing_lfs_removed"]).hexdigest() == job["output_sha256"],
+            f"{key} stdout or exit status")
+    return log
+
+
+def controls(folder, runs, names, script, suite, sources):
+    """Verify one archived unittest per method against the staged source bytes."""
+    inputs = {path.name: old.digest(path) for path in sources}
+    require(set(runs) == set(names), f"{suite} control inventory")
+    for key, job in runs.items():
+        method = f"{suite}.test_{key}"
+        log = archived_stdout(folder, key, job)
+        require(job["inputs"] == inputs
+                and job["args"] == ["python3", "-B", script, method, "-v"]
+                and job["threads"] == job["cpu"] == 1 and job["memory"] == "1Gi"
+                and log.splitlines()[0] == f"test_{key} (__main__.{method}) ... ok".encode()
+                and b"\nRan 1 test in " in log and log.rstrip().endswith(b"\nOK"), method)
+
+
+def prerequisites():
+    """Bind the frozen scientific verdicts to their original inputs and receipts."""
+    late = late_packets.STORE
+    logs = HERE.parent/"logs"
+    files = dict(late=late/"results.json", static=HERE.parent/"results.json",
+                 late_runs=late/"provenance.json", static_runs=logs/"provenance.json",
+                 controls=HERE/"controls"/"provenance.json")
+    pins = {k: old.digest(path) for k, path in files.items()}
+    # These are the archived reports, including the failed coarse diagnostic.
+    # The trajectory replay requires only the refined native packet from that study.
+    require(pins["late"] == "99a022ed308272bc45eb432b214946473b2fe23010ac909f862f38780ced85e6"
+            and pins["static"] == "8b3edea127747cbd6571036aa2cb62657d4f7952cf359685ff71bf83de99a4d5",
+            "changed prerequisite reports")
+    data = {k: json.loads(path.read_bytes()) for k, path in files.items()}
+    for name in ("late_runs", "static_runs"):
+        meta = data[name]
+        require(meta["revision"] == REVISION and meta["binaries"]["cosmology-box"] == BINARY,
+                f"{name} build")
+    earlier = data["late"]
+    receipts = late_packets.receipts()  # Original seven Rust controls and nine short trajectories.
+    require(len(data["late_runs"]["runs"]) == 7 + len(receipts)
+            and earlier["cases"].keys() == receipts.keys() and earlier["protocol"] == old.PROTOCOL
+            and earlier["window"] == old.WINDOW and earlier["limits"] == json.loads(old.PLAN.read_bytes())["limits"]
+            and earlier["passed"] is True and all(earlier["checks"].values()), "late clock verdict")
+    for key, receipt in receipts.items():
+        row = earlier["cases"][key]
+        require(receipt["initial"] == SOURCE and receipt["binary"] == BINARY
+                and all(row[name] == value for name, value in receipt.items()), f"late {key}")
+
+    driver = HERE.parent/"softening_case.py"
+    runs = data["static_runs"]["runs"]
+    controls(logs, {k: v for k, v in runs.items() if k not in runner.EPS},
+             ("capture_identity", "discrepancies", "inventory", "periodic_pair", "spline_mass"),
+             "test_softening.py", "Softening", [driver, HERE.parent/"check.py", HERE.parent/"test_softening.py"])
+    captures = {k: static.receipt(k, (logs/(k+".txt")).read_bytes(), runs[k]) for k in runner.EPS}
+    force = data["static"]
+    require(force["cases"] == captures and force["net"].keys() == captures.keys()
+            and force["driver"] == old.digest(driver) and force["reader"] == old.digest(HERE.parent/"check.py")
+            and set(force["comparisons"]) == {a+"_minus_"+b for a, b in static.PAIRS}
+            and force["checks"] == static.verdict(force) and all(force["checks"].values())
+            and force["passed"] is True, "static softening verdict")
+    controls(HERE/"controls", data["controls"]["runs"], ("clock_matrix", "epoch_and_configuration"),
+             "test_cases.py", "CaseTests", [driver, HERE/"run_case.py", HERE/"test_cases.py"])
+    return pins
 
 
 def inventory(folder):
@@ -29,14 +98,10 @@ def inventory(folder):
               "softening_case.py": old.digest(HERE.parent/"softening_case.py")}
     records = {}
     for key, job in meta["runs"].items():
-        body = (folder/(key+".txt")).read_bytes()
-        record = json.loads(body)
-        require(job["return_code"] == 0 and job["inputs"] == inputs
+        record = json.loads(archived_stdout(folder, key, job))
+        require(job["inputs"] == inputs
                 and job["args"] == ["python3", "-B", "run_case.py", key]
                 and job["threads"] == job["cpu"] == 8 and job["memory"] == "20Gi"
-                and job["trailing_lfs_removed"] in (0, 1)
-                and sha256(body).hexdigest() == job["archived_sha256"]
-                and sha256(body + b"\n"*job["trailing_lfs_removed"]).hexdigest() == job["output_sha256"]
                 and record["case"] == key and record["command"] == runner.arguments(key)
                 and record["revision"] == REVISION and record["binary"] == BINARY
                 and record["initial"] == SOURCE and set(record["files"]) == set(FILES), key)
@@ -92,10 +157,14 @@ def cross_clock(coarser, finer):
     return report
 
 
-def review(start, folder, previous):
+def review(start, folder, previous, packets=None):
+    pins = prerequisites()
     initial = old.read_particles(start, old.WINDOW, 1.)
-    catalogue = snapshot(start.read_bytes())
+    catalogue = static.snapshot(start.read_bytes())
     records = inventory(HERE/"rows")
+    if packets:
+        for key, row in records.items():
+            late_packets.unpack(packets/key/"endpoint.tar.gz", folder/key, row)
     points = {k: particles(folder, k, row, initial) for k, row in records.items()}
     points["refined"], records["refined"] = old.read_case(previous, "refined", initial)
     require(records["refined"]["binary"] == BINARY, "previous build")
@@ -146,7 +215,7 @@ def review(start, folder, previous):
         velocity_norm = rms(vectors(points[BASE], "v"))
         for fine, coarse, npairs, nactive in COHORTS:
             support = 2.8*float(runner.EPS[coarse])
-            pairs = list(neighbours(catalogue, support))
+            pairs = list(static.neighbours(catalogue, support))
             active = np.zeros(len(catalogue), dtype=bool)
             for i, j, _, _ in pairs:
                 active[i] = active[j] = True
@@ -156,6 +225,9 @@ def review(start, folder, previous):
             for steps in (62, 123):
                 a, b = (s+"-s"+str(steps) for s in (fine, coarse))
                 row = compare(a, b)
+                # The inherited rust_time thresholds apply only at fixed softening.
+                for band in row["bands"]:
+                    band.update(diagnostic=True, passed=None)
                 dx, dv = changes[steps] = delta(points[a], points[b])
                 row.update(position=summarize(dx, active, 0.01),
                            velocity=summarize(dv, active, velocity_norm))
@@ -163,6 +235,7 @@ def review(start, folder, previous):
             study["clock_difference"] = cross_clock(changes[62], changes[123])
             response[fine+"_minus_"+coarse] = study
     return dict(binary=BINARY, source=SOURCE, protocol=old.PROTOCOL, window=old.WINDOW,
+                prerequisites=pins,
                 endpoints={k: v["files"][FILES[2]] for k, v in records.items()},
                 limits=limits, drift=drift, clock=timing, old_clock=extra,
                 velocity_norm=velocity_norm, response=response, checks=checks, passed=all(checks.values()))
@@ -176,9 +249,6 @@ if __name__ == "__main__":
     parser.add_argument("--packets", type=Path, help="unpack KEY/endpoint.tar.gz into fresh native dirs")
     args = parser.parse_args()
     require(old.digest(args.initial) == SOURCE, "wrong initial")
-    if args.packets:
-        for key, row in inventory(HERE/"rows").items():
-            late_packets.unpack(args.packets/key/"endpoint.tar.gz", args.native/key, row)
-    report = review(args.initial, args.native, args.previous)
+    report = review(args.initial, args.native, args.previous, args.packets)
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     sys.exit(0 if report["passed"] else 1)
