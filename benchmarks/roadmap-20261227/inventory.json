@@ -75,6 +75,21 @@
     "jobs": 5
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/iteration/controls/provenance.json",
+    "sha256": "ac7269f7d9679ef59fdf6173fff697fecc1eadd168bca00f182a0a25bfdaf5d6",
+    "jobs": 11
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/jump/controls/provenance.json",
+    "sha256": "008d9e4839172330022fc7a82ad93cd56e3224ac571eb37c835a259c4c22c3ba",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/rows/provenance.json",
+    "sha256": "c3d4f62df79fb93d4ed79202dcedde49f5f07251b54dbe7a3a32847eddc9783a",
+    "jobs": 55
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/precursor/fixed-controls/provenance.json",
     "sha256": "33bff97af80d30faaf5a70262ccee87dcadf000d051756672180f77a010ae7f2",
     "jobs": 6

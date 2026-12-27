@@ -1235,6 +1235,15 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   the two measured shock speeds reached 0.87499 versus 0.875.
   All three profile errors fell on grid refinement. Time refinement
   increased some errors. This control omits gravity and expansion.
+  In the [expanding sheet with live particles](../benchmarks/cosmology/coupled-box/material/crossing/RESULTS.md)
+  the 64-layer gas already held 8.95% more heat than the reversible
+  run before the cold fold on the finer clock. All 90 fine-grid
+  samples after the fold through the second release passed the
+  independent jump checks. [Including entropy](../benchmarks/cosmology/coupled-box/material/crossing/jump/RESULTS.md)
+  ruled out a common ideal shock in all 90. The 64-layer solve
+  on the coarser clock stopped at step 173. On the preceding
+  boundary the [pressure response](../benchmarks/cosmology/coupled-box/material/crossing/iteration/RESULTS.md)
+  had spectral radius 0.5174 against 0.2418 at the finer step.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.
 

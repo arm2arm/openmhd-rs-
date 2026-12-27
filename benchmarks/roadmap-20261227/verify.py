@@ -16,7 +16,8 @@ CFL_STOPS = {'om26-nsw24fc6-g2-lead-6.1': 1083, 'om26-nsw24fc6-g2-phase-6.1': 10
              'om26-nsw24fc6-g53-lead-6.1': 1158, 'om26-nsw24fc6-g53-phase-6.1': 1159}
 SHAPE_STOP = 'om26-vsh27p-path-order.1'
 FIXTURE_STOP = 'om26-exd27p-replay.1'
-VERDICTS = {'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1, FIXTURE_STOP: 1,
+STREAM_STOP = 'om26-xms27r192-stream-64-192-192.1'
+VERDICTS = {STREAM_STOP: 1, 'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1, FIXTURE_STOP: 1,
             **dict.fromkeys(PARSER_STOPS, 1), **dict.fromkeys(CFL_STOPS, 1)}
 CAMPAIGNS = {
     'benchmarks/discs/sheet-onset/trace/rows/provenance.json': {
@@ -39,6 +40,14 @@ CAMPAIGNS = {
     'benchmarks/cosmology/coupled-box/material/collision/rows/provenance.json': {
         'sgc27t': (13, 'sheet-force-tests'), 'sgc27b': (6, 'Balance'), 'sgc27f': (6, 'Front'),
         'sgc27p': (5, 'Collision'), 'sgc27r': (6, None)},
+    'benchmarks/cosmology/coupled-box/material/crossing/rows/provenance.json': {
+        'xms27t': (18, 'sheet-force-tests'), 'xms27s': (7, 'Stream'), 'xms27p': (6, 'Profiles'),
+        'xms27c': (6, 'Crossing'), 'xms27r98': (6, None), 'xms27r128': (6, None),
+        'xms27r192': (6, None)},
+    'benchmarks/cosmology/coupled-box/material/crossing/jump/controls/provenance.json': {
+        'ejp27p': (6, 'EntropyJump')},
+    'benchmarks/cosmology/coupled-box/material/crossing/iteration/controls/provenance.json': {
+        'mdp27d': (5, 'Slope'), 'mdp27e': (6, 'Spectrum')},
     'benchmarks/cosmology/coupled-box/material/rows/provenance.json': {
         'mat27t': (44, 'sheet-force-tests'), 'mat27p': (5, 'Material'), 'mat27r': (12, None)},
     'benchmarks/cosmology/coupled-box/material/controls/provenance.json': {
@@ -146,6 +155,11 @@ def verify_packet(directory, key, job, binaries):
     if name in PARSER_STOPS:
         require(raw == b'Error: "unsupported coupled controls"\n' and 'ledger_sha256' not in job,
                 f'{name}: expected the recorded pre-step parser rejection')
+    if name == STREAM_STOP:
+        require(job['args'] == ['timeout', '1800', './solver', 'stream', '64', '192', '192']
+                and raw.splitlines()[-1] == b'Error: "material Picard solve failed to converge in 32 iterations"'
+                and b'\nSTATE 172 ' in raw and b'\nSTEP 173 ' not in raw and b'\nEND ' not in raw,
+                f'{name}: expected the recorded step 173 stop')
     if name == SHAPE_STOP:
         require(job['args'] == ['python3', '-B', 'test_shape.py', 'Shape.test_path_order', '-v']
                 and b'AssertionError: 0.0 not greater than 0.0001' in raw

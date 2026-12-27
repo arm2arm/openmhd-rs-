@@ -103,6 +103,16 @@ was 0.87499 versus 0.875. The total log entropy change at the
 finer time step differed from the analytic value by 0.191%.
 All three profile errors fell with grid refinement. Time refinement
 increased the density and pressure errors on the two finer grids.
+In the [expanding sheet](../cosmology/coupled-box/material/crossing/RESULTS.md)
+the quadratic pressure produced heat before particle reversal.
+On the finer clock the first central reversal moved from a = 0.44639
+to 0.43443 as the layer count rose from 16 to 64. On 64 layers
+all 90 samples after the cold fold through the second release met
+the independent jump checks. [Accounting for entropy](../cosmology/coupled-box/material/crossing/jump/RESULTS.md)
+excluded a common ideal jump in each. The 64-layer run at 192
+stopped at step 173. Its [pressure response](../cosmology/coupled-box/material/crossing/iteration/RESULTS.md)
+at the last accepted step was over twice as large as on the
+finer clock. The calculation excludes gravitational derivatives.
 The [power comparison](../cosmology/coupled-box/material/POWER.md)
 uses 30 earlier fixed-cell records and retains the differences
 between signed and absolute sums.
@@ -157,8 +167,8 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,404 REANA outputs in 98 manifests**
-and 90 additional files tied to individual runs. Eleven processes exited
+[The inventory](inventory.json) covers **1,476 REANA outputs in 101 manifests**
+and 90 additional files tied to individual runs. Twelve processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
 stopped at the input parser, before the first physical step.
@@ -170,6 +180,8 @@ The corrected check retains that cancellation and requires the
 analytic result on an asymmetric path.
 The [first synthetic sheet replay](../discs/sheet-onset/extended/first-controls/README.md)
 omitted a source residual. The corrected example and all its peers passed.
+The [expanding material solve](../cosmology/coupled-box/material/crossing/RESULTS.md#the-final-group-stopped-at-the-iteration-limit)
+exhausted its 32 iterations on the 64-layer coarse clock.
 Other physical comparisons can fail even when the executable exits
 successfully.
 [The verifier](verify.py) checks unique workflow names, recorded
@@ -208,8 +220,13 @@ prefixes.
 The gas collision replay checks all 21,504 step summaries and
 reconstructs the pressure and entropy updates for 198 stored
 transitions. It also checks the position and jump comparisons
-at 32 times in each run.
-It also checks eight volume histories and the gas work account. The site replay
+at 32 times in each run. The crossing replay checks both completed
+releases, all six final histories and the original stop. It recomputes
+the joint entropy comparisons and all 1,708 pressure responses.
+With `--material-paths` it reconstructs the loads and work over
+2,034 intervals through the first two releases and 1,708 in the
+final group, including the incomplete history.
+The volume replay checks eight histories and the gas work account. The site replay
 checks all 14 histories, 112 kicks and both sampling policies. The
 default checks the recorded PM reductions. With NumPy installed,
 add `--volume-fft` to recompute the gas assignment, deformation
@@ -244,7 +261,7 @@ with all targets and features. A locked offline
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`16cdf7b834` with Open MPI 4.1.1. The macOS linker warned that the library test harness
+`e8c5fb61c0` with Open MPI 4.1.1. The macOS linker warned that the library test harness
 exceeded the compact unwind table size. No new MPI speed measurement
 is implied.
 
