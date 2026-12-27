@@ -121,6 +121,7 @@ fn columns_then_fill(sites: &mut Vec<Vec3>) -> Result<usize, GradedError> {
 #[test]
 fn fill_stays_out_of_the_columns() {
     // A slab of 9 x 9 columns, 100 pc apart, with 5 pc layers in the middle.
+    // Centred 11 kpc out, because no site may enter the plane within 9 kpc.
     let mut heights = vec![];
     let (mut low, mut step) = (0., 0.005);
     while low < 0.6 {
@@ -133,7 +134,7 @@ fn fill_stays_out_of_the_columns() {
         for &z in &heights {
             for z in [z, -z] {
                 sites.push([
-                    249.6 + 0.1 * f64::from(i % 9),
+                    260.6 + 0.1 * f64::from(i % 9),
                     249.6 + 0.1 * f64::from(i / 9),
                     250. + z,
                 ]);
@@ -143,7 +144,7 @@ fn fill_stays_out_of_the_columns() {
     let count = sites.len();
     let mut old = sites.clone();
     let inside = |p: &Vec3| {
-        (249.6..250.4).contains(&p[0])
+        (260.6..261.4).contains(&p[0])
             && (249.6..250.4).contains(&p[1])
             && (p[2] - 250.).abs() < low
     };

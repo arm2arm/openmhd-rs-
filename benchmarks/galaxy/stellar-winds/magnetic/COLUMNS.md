@@ -57,6 +57,20 @@ report also gives the number of gas cells that still touch the random fill,
 the smallest radius where that happens, and the error locations. Run the
 kinetic start only if the thermal one passes.
 
+## First attempt at the controls
+
+At `4d2edd904` 16 of the 17 controls passed on REANA and
+`fill_stays_out_of_the_columns` **failed**
+(`oc3-collib4d2edd9-gaps.1`). The new base length kept the fill out of the
+block. The earlier rule did not enter it either, so the test showed no
+difference between the two. I had put the block at the centre of the disc,
+where a separate rule keeps every random site away from the plane out to
+9 kpc. That zone ends at 10.6 kpc.
+
+The block now sits at 11 kpc, where the oversized neighbourhoods were found.
+Its size, its layers and both assertions are unchanged, and so is the
+generator. The frame waits until all 17 controls pass at one commit.
+
 ## What a pass would not show
 
 This start is a static mesh. In the last frame 2,140,571 of 2,181,464 gas
