@@ -113,5 +113,12 @@ solver came from `eeba8610f0`. From this directory use
 python3 -B compare_sites.py rows --through expanding | cmp - results.json
 ```
 
-The [separate reconstruction](SPLIT.md) requires NumPy and has ten
-additional reader controls.
+The byte comparison uses CPython 3.9.6. A second replay with CPython
+3.12.13 reproduced the decisions. The two versions differ slightly in
+vector norms. Eight reported differences of near-unit amplitude
+ratios missed an initial 10⁻¹⁶ absolute replay bound, by rounding
+of up to 4.44 × 10⁻¹⁶ in the reported value. The [portable replay](../../../roadmap-20261227/replay_recent.py)
+allows two units in the last place at one for these differences only.
+All physical decisions are still checked exactly. The [separate
+reconstruction](SPLIT.md) requires NumPy and has ten additional
+reader controls.
