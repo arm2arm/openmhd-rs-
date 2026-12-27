@@ -5,7 +5,6 @@ from collections import Counter
 import gzip
 from hashlib import sha256
 import json
-import re
 from pathlib import Path
 
 
@@ -18,6 +17,13 @@ CFL_STOPS = {'om26-nsw24fc6-g2-lead-6.1': 1083, 'om26-nsw24fc6-g2-phase-6.1': 10
 SHAPE_STOP = 'om26-vsh27p-path-order.1'
 VERDICTS = {'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1,
             **dict.fromkeys(PARSER_STOPS, 1), **dict.fromkeys(CFL_STOPS, 1)}
+CAMPAIGNS = {
+    'benchmarks/discs/sheet-onset/trace/rows/provenance.json': {
+        'trc27t': (22, 'mhd_vector_pot'), 'trc27s': (9, 'sheet-onset-tests'),
+        'trc27p': (5, 'Dyadic'), 'trc27q': (4, 'Compare'), 'trc27r': (14, None)},
+    'benchmarks/cosmology/volume-expansion/sites/rows/provenance.json': {
+        'vqs27t': (10, 'volume-expansion-tests'), 'vqs27p': (6, 'Sites'), 'vqs27r': (14, None)},
+}
 
 
 def require(ok, label):
@@ -35,6 +41,43 @@ def legacy(rows):
         key = row['name'].split('-', 2)[2].removesuffix('.1').replace('-', '_')
         yield key, dict(row, archived_sha256=row['output_sha256'], trailing_lfs_removed=0,
                         return_code=None)
+
+
+def single_test(args, raw, name):
+    """A Rust harness can exit successfully with every test filtered out."""
+    if '--exact' in args:
+        require(args[0] == './solver' and raw.count(b'running 1 test\n') == 1
+                and ('test ' + args[1] + ' ... ').encode() in raw
+                and raw.count(b'test result: ok. 1 passed; 0 failed; 0 ignored;') == 1,
+                f'{name}: invalid exact Rust test')
+        return 'rust'
+    methods = [arg.split('.')[-1] for arg in args if '.test_' in arg]
+    if methods:
+        require(len(methods) == 1 and raw.startswith((methods[0] + ' ').encode())
+                and raw.count(b'Ran 1 test in ') == 1 and raw.rstrip().endswith(b'\nOK'),
+                f'{name}: invalid unittest result')
+        return 'python'
+    return None
+
+
+def campaign(meta, expected):
+    """Bind the required control counts to distinct named methods and their harness."""
+    rows = meta['runs']
+    require(Counter(job['group'] for job in rows.values()) ==
+            {group: n for group, (n, _) in expected.items()}, 'incomplete campaign')
+    for key, job in rows.items():
+        group = job['group']
+        harness = expected[group][1]
+        if harness is None:
+            continue  # The physical reader validates every command in this group.
+        args = job['args']
+        if harness in meta['binaries']:
+            require(len(args) == 4 and args[0] == './solver' and args[2:] == ['--exact', '--nocapture']
+                    and args[1].split('::')[-1] == key
+                    and job['inputs'] == {'solver': meta['binaries'][harness]}, key+' Rust control')
+        else:
+            require(len(args) == 5 and args[:2] == ['python3', '-B'] and args[2] in job['inputs']
+                    and args[3:] == [harness+'.test_'+key, '-v'], key+' Python control')
 
 
 def verify_packet(directory, key, job, binaries):
@@ -71,12 +114,10 @@ def verify_packet(directory, key, job, binaries):
                 and b'AssertionError: 0.0 not greater than 0.0001' in raw
                 and raw.rstrip().endswith(b'FAILED (failures=1)'),
                 f'{name}: expected the original symmetric cancellation')
-    if job['return_code'] is None:
-        # Legacy manifests have no status field. Check the original unittest output.
-        method = re.search(r'\.test_([a-z0-9_]+)', ' '.join(job['args']))
-        require(method and raw.startswith(('test_' + method[1] + ' ').encode())
-                and b'Ran 1 test in ' in raw and raw.rstrip().endswith(b'\nOK'),
-                f'{name}: invalid unittest result')
+    if job['return_code'] in (None, 0):
+        language = single_test(job['args'], raw, name)
+        if job['return_code'] is None:
+            require(language == 'python', f'{name}: missing legacy unittest result')
     extra = 0
     sidecars = [('.flux', 'flux_sha256'), ('.visc', 'ledger_sha256')]
     old_surface = directory.parent.name == 'blob-surface' and directory.name == 'rows'
@@ -121,6 +162,7 @@ def linked_archives():
 
 def verify():
     catalogue = json.loads((HERE / 'inventory.json').read_bytes())
+    require(set(CAMPAIGNS) <= {entry['receipt'] for entry in catalogue}, 'missing campaign')
     totals = Counter()
     seen = set()
     for entry in catalogue:
@@ -128,6 +170,8 @@ def verify():
         body = path.read_bytes()
         require(digest(body) == entry['sha256'], f'{path}: manifest digest')
         meta = json.loads(body)
+        if entry['receipt'] in CAMPAIGNS:
+            campaign(meta, CAMPAIGNS[entry['receipt']])
         if isinstance(meta, list):
             rows, binaries = list(legacy(meta)), []
         else:
