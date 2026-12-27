@@ -457,3 +457,172 @@ fn relaxed_first_step_preserves_the_equations() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn paired_schedule_and_rejected_extensions() -> Result<()> {
+    for clock in [384, 768] {
+        for end in [98, 128, 192] {
+            let args = [128, clock, end].map(|v: usize| v.to_string());
+            assert_eq!(paired::schedule(&args)?, (clock, end * (clock / 192)));
+            assert!(stream_schedule(&args).is_err());
+            assert!(relaxed_schedule(&args).is_err());
+            assert!(refinement_schedule(&args).is_err());
+        }
+    }
+    for line in [
+        "",
+        "128 384",
+        "64 384 192",
+        "128 192 98",
+        "128 768 99",
+        "128 768 192 extra",
+    ] {
+        let args: Vec<_> = line.split_whitespace().map(str::to_string).collect();
+        assert!(paired::schedule(&args).is_err(), "{line}");
+    }
+    Ok(())
+}
+
+#[test]
+fn paired_homologous_children_recover_parent() -> Result<()> {
+    let (a, b, m, d, e) = (1., 0.875, 2., 0.5, 0.125);
+    let parent = step::stress(m, d, e, a, b)?.pressure - secant(e, a, b)?;
+    for f in [0.125, 0.5, 0.875] {
+        let split = |v| [f * v, (1. - f) * v];
+        let extras = paired::allocate(split(m), split(a), split(b), d)?;
+        for extra in extras {
+            assert!((extra - parent).abs() < 1e-14);
+        }
+        // Equal dissipative pressures give zero impulse at the middle node.
+        assert!((extras[0] - extras[1]).abs() < 1e-14);
+    }
+    Ok(())
+}
+
+#[test]
+fn paired_nonuniform_entropy_and_reversal() -> Result<()> {
+    let mass = [0.75, 0.25];
+    let opening = [0.25, 0.75];
+    let drift = 0.25;
+    let swap = |v: [f64; 2]| [v[1], v[0]];
+    for closing in [[0.21875, 0.625], [0.28125, 0.625]] {
+        let extra = paired::allocate(mass, opening, closing, drift)?;
+        let reversed = paired::allocate(swap(mass), swap(opening), swap(closing), drift)?;
+        assert_eq!(extra, swap(reversed));
+        let end = closing[0] + closing[1];
+        let coarse = step::stress(1., drift, 1., 1., end)?;
+        let expected = 2. * coarse.ratio * coarse.heat / (1. + coarse.ratio);
+        let mut weighted = 0.;
+        let mut work = 0.;
+        for i in 0..2 {
+            let (a, b) = (opening[i], closing[i]);
+            let p = paired::stress(1., a, b, extra[i])?;
+            let e1 = 1. + p.pressure * (a - b);
+            let gain = e1 - p.ratio;
+            assert_eq!(extra[i] > 0., b < a);
+            assert!((gain - 2. * p.ratio * p.heat / (1. + p.ratio)).abs() < 1e-14);
+            weighted += (b / mass[i]).powf(GAMMA - 1.) * gain;
+            work += gain;
+        }
+        // The common factor gamma - 1 cancels in the entropy identity.
+        assert!((weighted - end.powf(GAMMA - 1.) * expected).abs() < 1e-14);
+        assert!((work - expected).abs() > 1e-6);
+        let strain = [0, 1].map(|i| (opening[i] - closing[i]).max(0.) / (opening[i] + closing[i]));
+        assert!((extra[0] * strain[1] - extra[1] * strain[0]).abs() < 1e-14);
+    }
+    Ok(())
+}
+
+#[test]
+fn paired_vanishing_compression_and_invalid_inputs() -> Result<()> {
+    let one = [1., 1.];
+    for closing in [one, [0.75, 1.25], [0.75, 1.5], [2., 3.]] {
+        assert_eq!(paired::allocate(one, one, closing, 1.)?, [0.; 2]);
+    }
+    // A real compression can disappear on subtracting rounded pair sums.
+    let close = [1_f64.next_down(), 1.];
+    assert_eq!(close[0] + close[1], 2.);
+    let extra = paired::allocate(one, one, close, 1.)?;
+    assert!(extra[0] > 0. && extra[1] == 0.);
+    // The unscaled products of the two compression lengths underflow.
+    let h = 2_f64.powi(-600);
+    let small = paired::allocate([h; 2], [h; 2], [0.5 * h; 2], h)?;
+    let normal = paired::allocate(one, one, [0.5; 2], 1.)?;
+    assert_eq!(small, normal);
+    for bad in [0., -1., f64::NAN, f64::INFINITY] {
+        assert!(paired::allocate([1., bad], one, one, 1.).is_err());
+        assert!(paired::allocate(one, [bad, 1.], one, 1.).is_err());
+        assert!(paired::allocate(one, one, [1., bad], 1.).is_err());
+        assert!(paired::allocate(one, one, one, bad).is_err());
+    }
+    assert!(paired::stress(1., 1., 2., 1.).is_err());
+    assert!(paired::stress(1., 1., 0.5, -1.).is_err());
+    assert!(paired::pressures(&[Pair::default()], &[], &[], 1.).is_err());
+    Ok(())
+}
+
+#[test]
+fn paired_relaxed_trials_and_coupled_step() -> Result<()> {
+    for change in [6e-13, 5e-13] {
+        let candidate = [Pair {
+            gas: change,
+            dm: -change,
+        }];
+        let mut trial = [Pair::default()];
+        assert_eq!(
+            step::update_trial(Mode::Paired, &mut trial, &candidate)?,
+            change
+        );
+        assert_eq!(trial[0].dm, -change);
+        assert_eq!(
+            trial[0].gas,
+            if change > 5e-13 { 0.8 * change } else { change }
+        );
+    }
+    let mut out = std::io::sink();
+    let (mut model, state) = initial(128, &mut out)?;
+    let field = model.field(&state.x)?;
+    model.mode = Mode::Relaxed;
+    let (native, _) = model.advance(&state, &field, 1, 384, &mut out)?;
+    model.mode = Mode::Paired;
+    let (new, close) = model.advance(&state, &field, 1, 384, &mut out)?;
+    // The pressure change must act on the accepted drift as well as on heat.
+    assert!(
+        new.q
+            .iter()
+            .zip(native.q)
+            .any(|(q, p)| (q.gas - p.gas).abs() > 1e-13)
+    );
+    let before = state.totals(&model);
+    let after = new.totals(&model);
+    let change =
+        (after.gas - before.gas) + (after.dm - before.dm) + (after.internal - before.internal);
+    assert!((change + (A0 * epoch(1, 384)).sqrt() * (close.binding - field.binding)).abs() < 1e-11);
+    assert!((after.momentum - before.momentum).abs() < 1e-12);
+    let drift = 2. * (A0.sqrt().recip() - epoch(1, 384).sqrt().recip());
+    let mut heated = 0;
+    for i in (0..128).step_by(2) {
+        let mut gain = 0.;
+        let (mut a, mut b, mut m) = (0., 0., 0.);
+        for j in i..i + 2 {
+            let h0 = width(&state.x, j).gas;
+            let h1 = width(&new.x, j).gas;
+            let mass = model.mass[j].gas;
+            let excess = new.internal[j] - state.internal[j] * (h1 / h0).powf(1. - GAMMA);
+            assert!(excess >= -1e-14);
+            gain += (h1 / mass).powf(GAMMA - 1.) * excess;
+            a += h0;
+            b += h1;
+            m += mass;
+        }
+        let parent = step::stress(m, drift, 1., a, b)?;
+        let target =
+            (b / m).powf(GAMMA - 1.) * 2. * parent.ratio * parent.heat / (1. + parent.ratio);
+        assert!((gain - target).abs() < 1e-14);
+        if gain > 1e-15 {
+            heated += 1;
+        }
+    }
+    assert!(heated > 0 && heated < 64);
+    Ok(())
+}

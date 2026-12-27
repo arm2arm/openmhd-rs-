@@ -6,6 +6,7 @@ use std::io::{BufWriter, Write, stdout};
 
 pub(super) mod collision;
 mod gravity;
+pub(super) mod paired;
 mod step;
 #[cfg(test)]
 mod tests;
@@ -109,6 +110,7 @@ enum Mode {
     Smooth,
     Stream,
     Relaxed,
+    Paired,
 }
 
 struct Model {
@@ -338,6 +340,7 @@ fn evolve(n: usize, clock: usize, count: usize, mode: Mode) -> Result<()> {
     let tag = match mode {
         Mode::Smooth => "MATERIAL_V1",
         Mode::Stream | Mode::Relaxed => "STREAM_V1",
+        Mode::Paired => "PAIRED_V1",
     };
     writeln!(
         out,

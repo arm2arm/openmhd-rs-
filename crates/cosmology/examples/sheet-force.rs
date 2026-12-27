@@ -155,6 +155,7 @@ fn main() -> Result<()> {
             "stream" => return material::stream(rest),
             "relaxed" => return material::relaxed(rest),
             "refine" => return material::refine(rest),
+            "paired" => return material::paired::run(rest),
             "collision" => return material::collision::run(rest),
             _ => {}
         }

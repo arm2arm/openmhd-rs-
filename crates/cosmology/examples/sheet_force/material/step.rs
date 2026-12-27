@@ -2,7 +2,7 @@
 //! factors. The force is averaged along the drift, and the pressure
 //! uses the adiabatic energy secant plus an optional compression stress.
 use super::gravity::{Field, Load, assemble};
-use super::{GAMMA, Mode, Model, Pair, Result, State, epoch, next, width};
+use super::{GAMMA, Mode, Model, Pair, Result, State, epoch, next, paired, width};
 use cosmology::FlatLambdaCdm;
 use std::io::Write;
 
@@ -108,6 +108,8 @@ pub(super) fn stress(mass: f64, dt: f64, e: f64, h0: f64, h1: f64) -> Result<Str
 struct Path {
     x: Vec<Pair>,
     p: Vec<f64>,
+    // Only the paired law needs the sibling state to recover the heat.
+    paired_extra: Vec<f64>,
     forces: Vec<Load>,
 }
 
@@ -137,7 +139,7 @@ pub(super) fn update_trial(mode: Mode, q: &mut [Pair], candidate: &[Pair]) -> Re
         delta = delta.max(residual.max_abs());
     }
     for (v, &new) in q.iter_mut().zip(candidate) {
-        if mode == Mode::Relaxed && delta > 5e-13 {
+        if matches!(mode, Mode::Relaxed | Mode::Paired) && delta > 5e-13 {
             v.gas += 0.8 * (new.gas - v.gas);
             v.dm = new.dm;
         } else {
@@ -155,6 +157,11 @@ impl Model {
             .map(|(i, &v)| old.x[i].add_scaled(0.5 * d, v.add_scaled(1., old.q[i])))
             .collect();
         self.mode.validate(&x)?;
+        let paired_extra = if self.mode == Mode::Paired {
+            paired::pressures(&self.mass, &old.x, &x, d)?
+        } else {
+            Vec::new()
+        };
         let p = old
             .internal
             .iter()
@@ -163,6 +170,7 @@ impl Model {
                 let (h0, h1) = (width(&old.x, i).gas, width(&x, i).gas);
                 match self.mode {
                     Mode::Smooth => secant(e, h0, h1),
+                    Mode::Paired => Ok(paired::stress(e, h0, h1, paired_extra[i])?.pressure),
                     Mode::Stream | Mode::Relaxed => {
                         Ok(stress(self.mass[i].gas, d, e, h0, h1)?.pressure)
                     }
@@ -170,7 +178,12 @@ impl Model {
             })
             .collect::<Result<Vec<_>>>()?;
         let forces = self.average(&old.x, &x, EIGHT)?;
-        Ok(Path { x, p, forces })
+        Ok(Path {
+            x,
+            p,
+            paired_extra,
+            forces,
+        })
     }
 
     fn solve(&self, old: &State, d: f64, k: f64) -> Result<(Vec<Pair>, usize, f64)> {
@@ -247,7 +260,11 @@ impl Model {
             if self.mode != Mode::Smooth {
                 let (h0, h1) = (width(&old.x, i).gas, width(&path.x, i).gas);
                 let e0 = old.internal[i];
-                let s = stress(self.mass[i].gas, d, e0, h0, h1)?;
+                let s = if self.mode == Mode::Paired {
+                    paired::stress(e0, h0, h1, path.paired_extra[i])?
+                } else {
+                    stress(self.mass[i].gas, d, e0, h0, h1)?
+                };
                 let error = e - s.ratio * e0 - 2. * s.ratio * s.heat / (1. + s.ratio);
                 let measured = (e / e0) * (h1 / h0).powf(GAMMA - 1.);
                 let predicted = 1. + 2. * s.heat / ((1. + s.ratio) * e0);
