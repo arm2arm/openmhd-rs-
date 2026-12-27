@@ -266,6 +266,15 @@ in the unit cube tests is distinct from the original packet's ID order.
 
 The design preflight verified all 7 test names and the executable digest.
 
+The [seven input receipts](records/serial/design.json) show full
+rank for the thin case despite the loss of information that rounding
+its squared weight would cause. The separate condition test must
+still reject that case.
+
+<!-- replay: python3 serial_controls.py design -->
+
+All 7 individual design controls passed on the preflighted binary.
+
 ### Rejecting hidden maps
 
 The [schema for 31 rejected cases](fit-export/README.md) restricts

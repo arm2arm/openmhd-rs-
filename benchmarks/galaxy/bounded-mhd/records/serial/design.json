@@ -1,0 +1,66 @@
+{
+  "build": {
+    "job": "oc3-dmpre7ec9f31-build.1",
+    "status": "finished",
+    "started": "2026-12-27T11:49:36",
+    "ended": "2026-12-27T11:49:46",
+    "progress": "007e7789018c94e7a322b629ee7763b2a17e25f61ac082369d05ddc5872ce11f  observations\n4294967296\n7ec9f31fe00da2db794c5867c08ecca52900220b\n703ce24ed6efdb23267e255cd2c6d032c35bbe694daa13d53cd47d00b1856555\nthree_d::bounded::design::tests::scalar_corner: test\nthree_d::bounded::design::tests::vector_corner: test\nthree_d::bounded::design::tests::surplus: test\nthree_d::bounded::design::tests::plane: test\nthree_d::bounded::design::tests::thin: test\nthree_d::bounded::design::tests::ring_six: test\nthree_d::bounded::design::tests::inexact_chart: test\nverified\n",
+    "receipt": "Sun Dec 27 11:49:39 AM UTC 2026\nx86_64\nmax 100000\nad285ba4752f55ced4aa7e45c065b6b0c8c680ce5720377b6bbf1cc3d6e21824  solver\nSun Dec 27 11:49:39 AM UTC 2026\nstatus 0\n"
+  },
+  "inexact-chart": {
+    "job": "oc3-dmrows7ec9f31-inexact-chart.1",
+    "status": "finished",
+    "started": "2026-12-27T11:50:55",
+    "ended": "2026-12-27T11:51:02",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::inexact_chart ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 242 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:50:56 AM UTC 2026\nx86_64\nmax 100000\n007e7789018c94e7a322b629ee7763b2a17e25f61ac082369d05ddc5872ce11f  solver\nSun Dec 27 11:50:56 AM UTC 2026\nstatus 0\n"
+  },
+  "plane": {
+    "job": "oc3-dmrows7ec9f31-plane.1",
+    "status": "finished",
+    "started": "2026-12-27T11:50:56",
+    "ended": "2026-12-27T11:51:03",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::plane ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 242 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:50:57 AM UTC 2026\nx86_64\nmax 100000\n007e7789018c94e7a322b629ee7763b2a17e25f61ac082369d05ddc5872ce11f  solver\nSun Dec 27 11:50:58 AM UTC 2026\nstatus 0\n"
+  },
+  "ring-six": {
+    "job": "oc3-dmrows7ec9f31-ring-six.1",
+    "status": "finished",
+    "started": "2026-12-27T11:51:02",
+    "ended": "2026-12-27T11:51:08",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::ring_six ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 242 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:51:03 AM UTC 2026\nx86_64\nmax 100000\n007e7789018c94e7a322b629ee7763b2a17e25f61ac082369d05ddc5872ce11f  solver\nSun Dec 27 11:51:03 AM UTC 2026\nstatus 0\n"
+  },
+  "scalar-corner": {
+    "job": "oc3-dmrows7ec9f31-scalar-corner.1",
+    "status": "finished",
+    "started": "2026-12-27T11:50:59",
+    "ended": "2026-12-27T11:51:05",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::scalar_corner ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 242 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:51:00 AM UTC 2026\nx86_64\nmax 100000\n007e7789018c94e7a322b629ee7763b2a17e25f61ac082369d05ddc5872ce11f  solver\nSun Dec 27 11:51:00 AM UTC 2026\nstatus 0\n"
+  },
+  "surplus": {
+    "job": "oc3-dmrows7ec9f31-surplus.1",
+    "status": "finished",
+    "started": "2026-12-27T11:51:06",
+    "ended": "2026-12-27T11:51:13",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::surplus ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 242 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:51:07 AM UTC 2026\nx86_64\nmax 100000\n007e7789018c94e7a322b629ee7763b2a17e25f61ac082369d05ddc5872ce11f  solver\nSun Dec 27 11:51:08 AM UTC 2026\nstatus 0\n"
+  },
+  "thin": {
+    "job": "oc3-dmrows7ec9f31-thin.1",
+    "status": "finished",
+    "started": "2026-12-27T11:51:04",
+    "ended": "2026-12-27T11:51:10",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::thin ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 242 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:51:05 AM UTC 2026\nx86_64\nmax 100000\n007e7789018c94e7a322b629ee7763b2a17e25f61ac082369d05ddc5872ce11f  solver\nSun Dec 27 11:51:05 AM UTC 2026\nstatus 0\n"
+  },
+  "vector-corner": {
+    "job": "oc3-dmrows7ec9f31-vector-corner.1",
+    "status": "finished",
+    "started": "2026-12-27T11:51:07",
+    "ended": "2026-12-27T11:51:13",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::vector_corner ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 242 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:51:08 AM UTC 2026\nx86_64\nmax 100000\n007e7789018c94e7a322b629ee7763b2a17e25f61ac082369d05ddc5872ce11f  solver\nSun Dec 27 11:51:08 AM UTC 2026\nstatus 0\n"
+  }
+}
