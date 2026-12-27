@@ -1,0 +1,6 @@
+test_inventory_and_masks (__main__.Surface.test_inventory_and_masks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

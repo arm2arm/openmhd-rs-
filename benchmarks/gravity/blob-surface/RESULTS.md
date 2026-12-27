@@ -31,3 +31,43 @@ from this directory with
 python3 -B ../gas-blob/check.py --magnetic rows/gravity.txt rows/control.txt
 python3 -B check_surface.py rows/gravity.faces.gz rows/control.faces.gz rows/gravity.txt rows/control.txt
 ```
+
+## Reversing the initial spin
+
+All four [rotating clouds](SPIN.md) passed their registered budgets
+and reversal checks at t = 0.125. The largest difference between the
+two senses of rotation across the seven centred comparisons was
+2.23 × 10⁻¹⁶ or less. Both signs retained their initial angular
+momentum direction. The [full results](spin/summary.json) include
+the asymmetric offset region, which has no reversal requirement.
+
+| Centred core, either spin | With gravity | Without gravity |
+| --- | ---: | ---: |
+| Final / initial mass | 1.059132 | 0.992240 |
+| Final / initial signed Lz | 1.056116 | 0.955090 |
+| Final / initial Lz per unit mass | 0.997152 | 0.962560 |
+| Final / initial magnetic energy | 1.101620 | 0.997142 |
+| Gross incoming mass | 0.00242274 | 0.00060806 |
+| Gross outgoing mass | 0.00018576 | 0.00090162 |
+| Outgoing mass through z faces | 0 | 0.00001859 |
+
+Gravity increased the core's total angular momentum magnitude by
+5.61% while its mass increased by 5.91%. The specific angular
+momentum magnitude fell by 0.285%. For positive rotation, Lz rose
+from 1.24171 × 10⁻⁴ to 1.31139 × 10⁻⁴. The integrated surface,
+internal lever-arm and gravity contributions were +9.89856 × 10⁻⁶,
+−2.94035 × 10⁻⁶ and +9.79145 × 10⁻⁹. Their signs reversed with
+the spin. Ignoring the internal contribution would misstate the
+change even on this fixed Cartesian grid.
+
+With gravity, the volume RMS divergence was 2.66321 × 10⁻⁴ for
+both the cell least-squares estimator and the arithmetic-face
+estimator and 8.30806 × 10⁻⁴ for the limited-face estimator.
+The core gained magnetic energy as gas crossed its boundary.
+There was outward transport along x and y but none through the
+two z sides. Neither the core budget nor the periodic boundary
+establishes escape or sustained outflow.
+
+The [receipts](spin/provenance.json) cover five Rust controls, nine
+reader controls and four trajectories on REANA at `2f7b40dce3`.
+Replay with `python3 -B spin.py spin` from this directory.

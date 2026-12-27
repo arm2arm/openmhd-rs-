@@ -1,0 +1,6 @@
+test_face_and_internal_lever_arm_are_both_needed (__main__.Surface.test_face_and_internal_lever_arm_are_both_needed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
