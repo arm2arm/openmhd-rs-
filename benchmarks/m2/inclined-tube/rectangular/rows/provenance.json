@@ -112,6 +112,108 @@
       "threads": 1,
       "trailing_lfs_removed": 0
     },
+    "boost-16": {
+      "archived_sha256": "1ebe912b95c5a27263903e7f58cf70de3641c3660807d9a9269bed531ec7bc4c",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "rectangular",
+        "boost",
+        "16",
+        "4"
+      ],
+      "command_sha256": "29070b736416930df6a8cd90cb77f06dc6b477557b10d92d9badff81b3c5a1ba",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 08:47:23 AM UTC 2026",
+      "group": "rct27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f232ec5ae68d2392e2122ebdbd794295d38e89b172ef3d66d1d51027f71ae6fa"
+      },
+      "memory": "12Gi",
+      "name": "om26-rct27a-boost-16.1",
+      "output_sha256": "f9f701fc8f8bccaea0846f5957418758e5c001769f6bea2c2b074e11e370578d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "12884901888"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:46:16 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "comoving-16": {
+      "archived_sha256": "9f8bb7bcb60163a9b47a481c09c2e630f48bb73a3b7bf5b84b0ad8dc93d8b9a7",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "rectangular",
+        "comoving",
+        "16",
+        "4"
+      ],
+      "command_sha256": "7f5e3c2cddee3ff46443c59f05317edb366d3f4e937d2dc44c6107cafca60f27",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 08:47:27 AM UTC 2026",
+      "group": "rct27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f232ec5ae68d2392e2122ebdbd794295d38e89b172ef3d66d1d51027f71ae6fa"
+      },
+      "memory": "12Gi",
+      "name": "om26-rct27a-comoving-16.1",
+      "output_sha256": "8eb249d0d0cbec32a4bb00defa8417811f0362672625e1036230ae7d65131ee3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "12884901888"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:46:14 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "fixed-16": {
+      "archived_sha256": "bdf41699d32d74630ddd54bff0b94b6fe7f2aa7f071bc67e024627845d4581b1",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "rectangular",
+        "fixed",
+        "16",
+        "4"
+      ],
+      "command_sha256": "5a501c2ded59136b057e3c753ece9ca2ef99be84ee165724da6b29439697b2c3",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 08:46:23 AM UTC 2026",
+      "group": "rct27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f232ec5ae68d2392e2122ebdbd794295d38e89b172ef3d66d1d51027f71ae6fa"
+      },
+      "memory": "12Gi",
+      "name": "om26-rct27a-fixed-16.1",
+      "output_sha256": "07740e8b6cf45de3bec63afe7c4bcc181272742ea388caf5edfe7bb6e7aa6aa3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "12884901888"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:46:12 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
     "isolated_methods_and_endpoints": {
       "archived_sha256": "5976904f4493eabd6d8a56ea06f46778e6f6dc3a2962c388a39efbebeb568056",
       "args": [
