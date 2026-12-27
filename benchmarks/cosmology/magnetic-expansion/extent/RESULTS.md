@@ -66,6 +66,10 @@ The [33 REANA receipts](rows/provenance.json) include nine library
 checks, six reader controls, two homogeneous controls and sixteen
 waves. The Rust revision was `1c5c028799`. In this directory run
 `python3 -B initial.py rows` and `python3 -B extent.py rows`.
+Use the [packet verifier](../../../roadmap-20261227/verify.py) to
+check the full inventory, including the prerequisite controls.
+The [native source study](live/RESULTS.md) repeats the longest-side
+histories while retaining the clock and restarting at mid-run.
 The original [volume result](../RESULTS.md) and its replay remain
 unchanged. This is a joint space and time measurement for one
 standing mode. The solver default is unchanged. The experiment

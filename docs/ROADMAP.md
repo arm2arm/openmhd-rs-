@@ -330,6 +330,9 @@ gas plus potential energy error from 0.00959 to 5.50 × 10⁻¹² or less.
 In both positive-spin magnetic cases the resulting entropy decreased
 on all 32 steps. The field reduced the rise in specific angular
 momentum by 0.497 percentage points on 8³ and 0.241 on 16³.
+Across both fields and spin signs, [redistributing the same face work](../benchmarks/gravity/blob-surface/isolated/entropy/RESULTS.md)
+at fixed transfers cannot prevent entropy loss in 220 of 256 steps.
+The other 36 admit a different split when considered individually.
 Adiabatic collapse and moving-face energy closure remain open.
 
 Two unmerged experiments test unmagnetized gas on moving meshes.
@@ -1390,7 +1393,9 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   the curl solve's diagonal. With an [opt-in longest-side scale](../benchmarks/cosmology/magnetic-expansion/extent/RESULTS.md)
   the joint error fell by a factor of 3.91 to 3.99 from 16 to 32
   cells per wavelength on both clocks and widths. The volume scale
-  failed three of the six comparisons. The [Appendix A review](../benchmarks/cosmology/magnetic-expansion/CONVENTIONS.md)
+  failed three of the six comparisons. The [in-place source](../benchmarks/cosmology/magnetic-expansion/extent/live/RESULTS.md)
+  reproduced all eight longest-side waveforms with 272 identical
+  checkpoints after restart. The [Appendix A review](../benchmarks/cosmology/magnetic-expansion/CONVENTIONS.md)
   derives the project fluxes and identifies differences in the printed
   pressure, momentum and energy fluxes and magnetic source. With
   [both species sourcing gravity](../benchmarks/cosmology/magnetic-expansion/joint/RESULTS.md)
