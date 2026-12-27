@@ -66,3 +66,26 @@ friends definitions. Preserve failures and withhold a convergence claim
 if a time check fails. The late continuation runs past a = 1 and has no
 matched GADGET endpoint. Neither window establishes full-history opening
 convergence or resolves the separate halo comparison.
+
+## Replaying a completed stage
+
+Use Python with NumPy and SciPy as for the [late reader](../../late_review.py).
+Restore the eleven-column synchronized initial catalogue from the
+[early control](../../ADAPTIVE.md) or the original late restart.
+For the late stage also restore the two direct reference directories
+under `previous/` as described in the [softening replay](../../softening/trajectories/PROTOCOL.md#replay-from-the-native-files).
+For each key in the relevant stage manifest, obtain `endpoint.tar.gz`
+from its named workflow and save it under `packets/KEY/`. With one
+BLAS thread, from this directory run the corresponding command.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+python3 -B measure.py early early-initial.csv native --packets packets
+python3 -B measure.py late late-initial.csv native --packets packets --previous previous
+```
+
+Omit `--packets packets` to recheck existing native files. The raw
+input and initial snapshot have different digests at the early epoch.
+A zero exit status covers momentum and the applicable clock checks
+only. A small or vanishing opening response has no independent pass
+threshold. The per-band time limits apply to the time comparison only.

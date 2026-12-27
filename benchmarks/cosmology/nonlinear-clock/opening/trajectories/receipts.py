@@ -48,6 +48,8 @@ def prerequisites():
         require(job["group"] == "oat27p" and job["name"] == "om26-oat27p-"+key.replace("_", "-")+".1",
                 "control workflow")
     pins["controls"] = d.early.digest(controls/"provenance.json")
+    require(pins["controls"] == "55f0b1375e1af6f4ca5533ec50bbb31eb729c669a7c5732a69ae23ec99e9a823",
+            "changed control manifest")
     return pins, direct
 
 
@@ -60,9 +62,12 @@ def inventory(stage):
     require(set(meta["runs"]) == {k for k in d.CASES if d.stage(k) == stage}, "case inventory")
     records = {}
     for key, job in meta["runs"].items():
-        inputs = {script.name: d.early.digest(script) for script in SCRIPTS}
-        inputs.update({"solver": d.late.BINARY, "initial.csv": d.setup(key)[2]})
+        # The launcher writes the solver and input first, before the Python sources.
+        inputs = {"solver": d.late.BINARY, "initial.csv": d.setup(key)[2]}
+        inputs.update({script.name: d.early.digest(script) for script in SCRIPTS})
         require(job["inputs"] == inputs and job["args"] == ["python3", "-B", "driver.py", key]
+                and job["command_sha256"] == static.command_digest(job["args"], inputs, 8)
+                and job["image_sha256"] == static.IMAGE
                 and job["cpu"] == job["threads"] == 8 and job["memory"] == "20Gi"
                 and job["group"] == GROUPS[stage] and job["name"] == f"om26-{GROUPS[stage]}-{key}.1",
                 f"{key} staging")
