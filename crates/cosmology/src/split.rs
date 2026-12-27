@@ -28,7 +28,30 @@ impl GaussianSplit {
         softening: f64,
         compensation_power: i32,
     ) -> Result<Self, Error> {
-        let smoothing = SPLIT_WIDTH_CELLS * cell_width;
+        Self::at_length(
+            waves,
+            cell_width,
+            length,
+            softening,
+            compensation_power,
+            SPLIT_WIDTH_CELLS * cell_width,
+        )
+    }
+
+    pub(crate) fn at_length(
+        waves: &[f64],
+        cell_width: f64,
+        length: f64,
+        softening: f64,
+        compensation_power: i32,
+        smoothing: f64,
+    ) -> Result<Self, Error> {
+        // Keep at least the nominal sampling of the Gaussian on the PM grid.
+        if !smoothing.is_finite() || smoothing < SPLIT_WIDTH_CELLS * cell_width {
+            return Err(Error::Invalid(
+                "Gaussian smoothing length below 1.5 cells or nonfinite",
+            ));
+        }
         let spline_radius = positive(2.8 * softening, "comoving spline softening radius")?;
         let cutoff = (CUTOFF_WIDTHS * smoothing).max(spline_radius);
         if cutoff >= 0.5 * length {
@@ -215,4 +238,50 @@ fn adjacent(i: usize, side: usize) -> [usize; 3] {
 
 fn flat([x, y, z]: [usize; 3], side: usize) -> usize {
     x + side * (y + side * z)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::f64::consts::{PI, TAU};
+
+    #[test]
+    fn physical_split_matches_filter_and_short_kernel() {
+        let length = 100.;
+        let smoothing = 1.171875;
+        let k = 17. * TAU / length;
+        for n in [128, 256, 512] {
+            let dx = length / f64::from(n);
+            let split =
+                GaussianSplit::at_length(&[0., k, -k], dx, length, 0.01, 6, smoothing).unwrap();
+            let short = split.kernel;
+            assert_eq!(short.cutoff, 9.375);
+            assert_eq!(ShortRange::new(&split, length, &[]).unwrap().bins, 10);
+            assert_eq!(short.spline_radius, 2.8 * 0.01);
+            // At r = 2 r_s the complementary enclosed fraction is erfc(1) + 2/(e sqrt(pi)).
+            let r = 2. * smoothing;
+            let expected = libm::erfc(1.) + 2. / (1.0_f64.exp() * PI.sqrt());
+            assert!((short.radial_factor(r) * r.powi(3) - expected).abs() < 2e-15);
+            // Undo *both* TSC windows using the actual mesh spacing at each resolution.
+            let half_phase = PI * 17. / f64::from(n);
+            let window = (half_phase.sin() / half_phase).powi(3);
+            assert_eq!(split.filter[0], 1.);
+            assert_eq!(split.filter[1], split.filter[2]);
+            assert!(
+                (split.filter[1] * window * window - (-k * k * smoothing * smoothing).exp()).abs()
+                    < 2e-15
+            );
+        }
+    }
+
+    #[test]
+    fn physical_split_rejects_invalid_lengths() {
+        let build = |smoothing, eps| GaussianSplit::at_length(&[], 1. / 32., 1., eps, 6, smoothing);
+        for r in [f64::NAN, f64::INFINITY, -1., 0., 1. / 32., 1. / 16., 0.1] {
+            assert!(build(r, 0.001).is_err());
+        }
+        assert!(build(1.5 / 32., 0.001).is_ok());
+        assert!(build(0.05, 0.2).is_err()); // Spline radius exceeds a half-box.
+        assert!(build(0.05, 0.).is_err());
+    }
 }

@@ -3,7 +3,8 @@ mod interlace;
 mod slabs;
 mod volume;
 use crate::{
-    ComovingParticle, Error, Multipole, ShortForces, Vec3, finite_vector, positive,
+    ComovingParticle, ComovingSystem, Error, FlatLambdaCdm, Multipole, ShortForces, Vec3,
+    finite_vector, positive,
     split::{
         GaussianSplit, ShortRange,
         tree::{self, Opening},
@@ -110,12 +111,37 @@ impl ParticleMesh {
     /// Use a Gaussian-filtered, CIC-compensated mesh with a periodic local
     /// correction. Softening is a comoving Plummer-equivalent spline length.
     pub fn gaussian_split(side: usize, box_length: f64, softening: f64) -> Result<Self, Error> {
-        Self::with_split(side, box_length, softening, Assignment::Cic)
+        Self::with_split(side, box_length, softening, Assignment::Cic, None)
     }
 
     /// Use the same Gaussian split with matched triangular-shaped-cloud weights.
     pub fn gaussian_split_tsc(side: usize, box_length: f64, softening: f64) -> Result<Self, Error> {
-        Self::with_split(side, box_length, softening, Assignment::Tsc)
+        Self::with_split(side, box_length, softening, Assignment::Tsc, None)
+    }
+
+    /// One instantaneous direct TSC force measurement with Gaussian filter
+    /// exp[-(k r_s)²]. The comoving r_s must span at least 1.5 cells. The
+    /// larger of 8 r_s and 2.8 softening must fit inside the periodic half-box.
+    /// Return the ID-sorted, wrapped catalogue with its matching accelerations.
+    /// The diagnostic mesh is never exposed for stepping or restart.
+    pub fn initial_tsc_forces(
+        side: usize,
+        box_length: f64,
+        softening: f64,
+        smoothing: f64,
+        background: FlatLambdaCdm,
+        scale_factor: f64,
+        particles: Vec<ComovingParticle>,
+    ) -> Result<(Vec<ComovingParticle>, Vec<Vec3>), Error> {
+        let mesh = Self::with_split(
+            side,
+            box_length,
+            softening,
+            Assignment::Tsc,
+            Some(smoothing),
+        )?;
+        let initial = ComovingSystem::new(background, mesh, scale_factor, particles)?;
+        Ok((initial.particles, initial.force))
     }
 
     fn with_split(
@@ -123,19 +149,19 @@ impl ParticleMesh {
         box_length: f64,
         softening: f64,
         assignment: Assignment,
+        smoothing: Option<f64>,
     ) -> Result<Self, Error> {
         let mut mesh = Self::new(side, box_length)?;
         let power = match assignment {
             Assignment::Cic => 4,
             Assignment::Tsc => 6,
         };
-        mesh.split = Some(GaussianSplit::new(
-            &mesh.wave_numbers,
-            mesh.cell_width,
-            box_length,
-            softening,
-            power,
-        )?);
+        let waves = &mesh.wave_numbers;
+        let dx = mesh.cell_width;
+        mesh.split = Some(match smoothing {
+            Some(r) => GaussianSplit::at_length(waves, dx, box_length, softening, power, r)?,
+            None => GaussianSplit::new(waves, dx, box_length, softening, power)?,
+        });
         mesh.assignment = assignment;
         Ok(mesh)
     }

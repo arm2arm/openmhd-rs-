@@ -68,6 +68,43 @@ fn force_mesh(side: usize, length: f64, profile: ForceProfile) -> Result<Particl
     })
 }
 
+enum InitialProfile {
+    Standard(ForceProfile),
+    FixedTsc { softening: f64, smoothing: f64 },
+}
+
+fn initial_options(
+    profile: ForceProfile,
+    args: &[String],
+) -> Result<Option<(InitialProfile, &[String])>> {
+    match (profile, args) {
+        (ForceProfile::GaussianTsc(softening), [flag, length, mode, rest @ ..])
+            if flag == "--split-length"
+                && mode == "--initial-forces"
+                && !rest.iter().any(|arg| arg == "--split-length") =>
+        {
+            let smoothing: f64 = length.parse()?;
+            if !smoothing.is_finite() || smoothing <= 0. {
+                return Err("split length must be finite and positive".into());
+            }
+            Ok(Some((
+                InitialProfile::FixedTsc {
+                    softening,
+                    smoothing,
+                },
+                rest,
+            )))
+        }
+        (_, args) if args.iter().any(|arg| arg == "--split-length") => {
+            Err("expected --gaussian-split-tsc EPS --split-length RS --initial-forces".into())
+        }
+        (_, [mode, rest @ ..]) if mode == "--initial-forces" => {
+            Ok(Some((InitialProfile::Standard(profile), rest)))
+        }
+        _ => Ok(None),
+    }
+}
+
 fn run(args: &[String]) -> Result<()> {
     let (profile, args) = match args.first().map(String::as_str) {
         Some("--treepm-quadrupole") => {
@@ -95,8 +132,8 @@ fn run(args: &[String]) -> Result<()> {
         }
         _ => (ForceProfile::ParticleMesh, args),
     };
-    if args.first().is_some_and(|arg| arg == "--initial-forces") {
-        return initial_forces(&args[1..], profile);
+    if let Some((initial, rest)) = initial_options(profile, args)? {
+        return initial_forces(rest, initial);
     }
     let (timestep, args) = match args {
         [option, eta, rest @ ..] if option == "--acceleration-step" => {
@@ -273,7 +310,7 @@ fn run(args: &[String]) -> Result<()> {
     Ok(())
 }
 
-fn initial_forces(args: &[String], profile: ForceProfile) -> Result<()> {
+fn initial_forces(args: &[String], profile: InitialProfile) -> Result<()> {
     let [
         input,
         length,
@@ -290,7 +327,8 @@ fn initial_forces(args: &[String], profile: ForceProfile) -> Result<()> {
         return Err(concat!(
             "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING | --treepm-quadrupole SOFTENING THETA [--tree-lanes N]] ",
             "--initial-forces INPUT BOX_LENGTH MESH_SIDE ",
-            "OMEGA_M H0 G INITIAL_A SHIFT_X SHIFT_Y SHIFT_Z"
+            "OMEGA_M H0 G INITIAL_A SHIFT_X SHIFT_Y SHIFT_Z",
+            "\nFor direct TSC only, --split-length RS may precede --initial-forces (comoving RS >= 1.5 cells)."
         )
         .into());
     };
@@ -298,7 +336,6 @@ fn initial_forces(args: &[String], profile: ForceProfile) -> Result<()> {
     let side: usize = side.parse()?;
     let a: f64 = initial.parse()?;
     let background = FlatLambdaCdm::new(hubble.parse()?, matter.parse()?, gravity.parse()?)?;
-    let mesh = force_mesh(side, length, profile)?;
     let width = length / side as f64;
     let shift = [
         sx.parse::<f64>()? * width,
@@ -318,10 +355,28 @@ fn initial_forces(args: &[String], profile: ForceProfile) -> Result<()> {
             )
         })
         .collect::<std::result::Result<Vec<_>, _>>()?;
-    let system = ComovingSystem::new(background, mesh, a, particles)?;
+    match profile {
+        InitialProfile::Standard(profile) => {
+            let mesh = force_mesh(side, length, profile)?;
+            let system = ComovingSystem::new(background, mesh, a, particles)?;
+            write_forces(system.particles(), system.forces())
+        }
+        InitialProfile::FixedTsc {
+            softening,
+            smoothing,
+        } => {
+            let (catalogue, forces) = ParticleMesh::initial_tsc_forces(
+                side, length, softening, smoothing, background, a, particles,
+            )?;
+            write_forces(&catalogue, &forces)
+        }
+    }
+}
+
+fn write_forces(particles: &[ComovingParticle], forces: &[cosmology::Vec3]) -> Result<()> {
     let mut out = BufWriter::new(io::stdout().lock());
     writeln!(out, "id,mass,x,y,z,gx,gy,gz")?;
-    for (particle, acceleration) in system.particles().iter().zip(system.forces()) {
+    for (particle, acceleration) in particles.iter().zip(forces) {
         write!(
             out,
             "{},{:.17e}",
@@ -346,6 +401,97 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn physical_split_requires_direct_initial_forces() {
+        let tsc = ForceProfile::GaussianTsc(0.01);
+        let args = |s: &str| s.split_whitespace().map(str::to_owned).collect::<Vec<_>>();
+        let fixed = args("--split-length 1.171875 --initial-forces initial.csv");
+        let (mode, rest) = initial_options(tsc, &fixed).unwrap().unwrap();
+        assert!(matches!(
+            mode,
+            InitialProfile::FixedTsc {
+                softening: 0.01,
+                smoothing: 1.171875
+            }
+        ));
+        assert_eq!(rest, ["initial.csv"]);
+        for other in [
+            ForceProfile::ParticleMesh,
+            ForceProfile::Planar,
+            ForceProfile::GaussianCic(0.01),
+            ForceProfile::TreeTsc(0.01, 0., None),
+        ] {
+            assert!(initial_options(other, &fixed).is_err());
+        }
+        for invalid in [
+            "--split-length",
+            "--split-length 1.171875 input 100 128 0.3 1 1 1 0.01 epochs out",
+            "--split-length 1.171875 --block-step 0.01 4",
+            "--split-length 1.171875 --restart snapshot",
+            "--initial-forces --split-length 1.171875",
+            "--split-length 1.171875 --initial-forces --split-length 1.171875",
+            "--split-length NaN --initial-forces",
+            "--split-length inf --initial-forces",
+            "--split-length -1 --initial-forces",
+            "--split-length 0 --initial-forces",
+        ] {
+            assert!(initial_options(tsc, &args(invalid)).is_err(), "{invalid}");
+        }
+        assert!(
+            initial_options(tsc, &args("input 100 128"))
+                .unwrap()
+                .is_none()
+        );
+        assert!(matches!(
+            initial_options(tsc, &args("--initial-forces initial.csv")).unwrap(),
+            Some((InitialProfile::Standard(ForceProfile::GaussianTsc(0.01)), _))
+        ));
+    }
+
+    #[test]
+    fn physical_split_reproduces_legacy_and_conserves_momentum() {
+        let background = FlatLambdaCdm::new(1., 0.3, 1.).unwrap();
+        let m = background.mean_density_today() / 4.;
+        // An unequal-mass pair across the seam and a distant source. Start
+        // unsorted and outside the fundamental box to exercise the CSV ordering.
+        let particles = parse_particles(
+            &format!("{}\n3,{m},0.42,0.51,0.6,0,0,0\n2,{m},0.02,0.2,0.3,0,0,0\n1,{},-0.01,0.2,0.3,0,0,0\n",
+                     box_io::INITIAL_COLUMNS, 2. * m),
+            1.,
+        ).unwrap();
+        let legacy = ComovingSystem::new(
+            background,
+            ParticleMesh::gaussian_split_tsc(32, 1., 0.01).unwrap(),
+            1.,
+            particles.clone(),
+        )
+        .unwrap();
+        let measure = |r| {
+            ParticleMesh::initial_tsc_forces(32, 1., 0.01, r, background, 1., particles.clone())
+                .unwrap()
+        };
+        let (catalogue, old) = measure(1.5 / 32.);
+        assert_eq!(catalogue, legacy.particles());
+        assert_eq!(old, legacy.forces());
+        let (fixed, forces) = measure(1.875 / 32.);
+        assert_eq!(catalogue, fixed);
+        assert_ne!(forces, old);
+        assert!(forces[0][0] > 0. && forces[1][0] < 0.);
+        for axis in 0..3 {
+            let residual = fixed
+                .iter()
+                .zip(&forces)
+                .map(|(p, g)| p.mass() * g[axis])
+                .sum::<f64>();
+            let scale = fixed
+                .iter()
+                .zip(&forces)
+                .map(|(p, g)| p.mass() * g.iter().map(|x| x.abs()).sum::<f64>())
+                .sum::<f64>();
+            assert!(scale.is_finite() && residual.abs() < 1e-12 * scale);
+        }
+    }
 
     #[test]
     fn snapshot_preserves_stored_canonical_momentum() {
