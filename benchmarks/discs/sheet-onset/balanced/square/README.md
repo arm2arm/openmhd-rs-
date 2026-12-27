@@ -21,8 +21,13 @@ the release binary, the protocol and the original square records.
 After a complete group is archived, run `python3 -B square.py rows --through 6`.
 The [reader](square.py) verifies both hashes of each capture, every
 trial and accepted step, each stored field, the integrated power
-accounts and all sampling limits. At 128² and cap 1/512 the complete
-records after the header must match the earlier balanced output.
+accounts and all sampling limits. At 128² and cap 1/512 every
+physical byte must match the earlier balanced output. The
+[cross-build correction](CHECKPOINTS.md) records the literal verdict
+and checks executable-bound hashes separately. All [11 revised
+reader controls](checkpoint-controls/provenance.json) passed before
+the first completed group. Prefix checks within one build include
+the exact checkpoint bytes.
 Differences use finer minus coarser for scalar measurements and
 absolute values in 64 equal profile bins. A numerical failure returns
 1. Invalid evidence returns 2. Either holds the next group.

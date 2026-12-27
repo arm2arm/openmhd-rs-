@@ -1,0 +1,6 @@
+test_build_bound_records (__main__.Square.test_build_bound_records) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
