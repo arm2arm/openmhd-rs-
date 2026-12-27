@@ -570,6 +570,16 @@
     "jobs": 21
   },
   {
+    "receipt": "benchmarks/m2/inclined-tube/rectangular/full/initial-controls/provenance.json",
+    "sha256": "13dc7d4869ffd00bf20f231b33595c31058a7a13d4b8ddce48d2902324aa3ceb",
+    "jobs": 7
+  },
+  {
+    "receipt": "benchmarks/m2/inclined-tube/rectangular/full/rows/provenance.json",
+    "sha256": "60ea8234493dbe438042fa4bf8d0fc8ba0c03b2677e4a213dc07d21c73f9c780",
+    "jobs": 23
+  },
+  {
     "receipt": "benchmarks/m2/inclined-tube/rectangular/rows/provenance.json",
     "sha256": "3132aa2c2005378af96fee99bc398dc37e41bb27c03a1ad3eda79ed3a12d7fd3",
     "jobs": 28
