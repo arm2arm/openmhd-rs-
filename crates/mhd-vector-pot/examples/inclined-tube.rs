@@ -1,4 +1,4 @@
-//! Short 3D advection control for Springel, Mayer & Pakmor §6.9, Eqs. 109–110.
+//! Short and one-crossing 3D advection controls for Springel, Mayer & Pakmor §6.9, Eqs. 109–110.
 //! See benchmarks/m2/inclined-tube/PROTOCOL.md for the project choices.
 use mhd_core::{IdealGas, dot};
 use mhd_vector_pot::moving3::{
@@ -14,7 +14,8 @@ use moving_mesh::three_d::{
 use std::io::{self, Write};
 
 const N: u32 = 16;
-const STEPS: usize = 64;
+const SHORT: usize = 64;
+const CROSSING: usize = 1024;
 const DT: f64 = 1. / 1024.;
 const FLOW: Vec3 = [1., 1., 2.];
 const BOOST: Vec3 = [2., -1., 0.5];
@@ -119,10 +120,15 @@ fn snapshot(out: &mut impl Write, sim: &PeriodicMhd3, step: usize) -> Result<()>
     Ok(())
 }
 
-fn run(motion: &str) -> Result<()> {
+fn run(motion: &str, crossing: bool) -> Result<()> {
     let mut sim = initialize(motion)?;
     let mut out = io::BufWriter::new(io::stdout().lock());
-    let steps = if motion == "seed" { 0 } else { STEPS };
+    let (steps, cadence) = match (motion, crossing) {
+        ("seed", false) => (0, 8),
+        ("seed", true) => return Err("seed has no crossing".into()),
+        (_, false) => (SHORT, 8),
+        (_, true) => (CROSSING, SHORT),
+    };
     writeln!(out, "INCLINED_TUBE_V1 {motion} {N} {steps} {DT:.17e}")?;
     snapshot(&mut out, &sim, 0)?;
     for step in 1..=steps {
@@ -141,7 +147,7 @@ fn run(motion: &str) -> Result<()> {
                 row.solve.true_residual
             )?;
         }
-        if step.is_multiple_of(8) {
+        if step.is_multiple_of(cadence) {
             snapshot(&mut out, &sim, step)?;
         }
     }
@@ -152,10 +158,12 @@ fn run(motion: &str) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [motion, threads] = args.as_slice() else {
-        return Err("expected seed|fixed|comoving|boost THREADS".into());
+    let (motion, threads, crossing) = match args.as_slice() {
+        [motion, threads] => (motion, threads, false),
+        [motion, threads, flag] if flag == "--crossing" => (motion, threads, true),
+        _ => return Err("expected seed|fixed|comoving|boost THREADS [--crossing]".into()),
     };
-    moving_mesh::parallel::with_threads(threads.parse()?, || run(motion))?
+    moving_mesh::parallel::with_threads(threads.parse()?, || run(motion, crossing))?
 }
 
 #[cfg(test)]

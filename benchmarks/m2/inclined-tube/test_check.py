@@ -31,6 +31,16 @@ class TubeControl(unittest.TestCase):
         self.assertEqual(check.previous(0, "comoving"), 0)
         self.assertEqual(check.previous(check.index(1, 1, 2), "fixed"), 0)
 
+    def test_full_period(self):
+        for motion in ("fixed", "comoving", "boost"):
+            for i in range(check.COUNT):
+                self.assertEqual(check.previous(i, motion, 1024), i)
+        with self.assertRaises(ValueError):
+            check.previous(0, "fixed", 1000)
+        with self.assertRaises(ValueError):
+            check.read_case(io.StringIO("INCLINED_TUBE_V1 fixed 16 64 0.0009765625\n"),
+                            "fixed", crossing=True)
+
     def test_inverse_boost_on_conserved_integrals(self):
         # m=2, v=(1,1,2), internal plus magnetic energy=3.
         q = (0, 0, 0, 1, 2, 6, 0, 5, 18.25)

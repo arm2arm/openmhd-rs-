@@ -1,4 +1,4 @@
-"""Independently reduce the short §6.9 tube control. No solver imports."""
+"""Independently reduce the §6.9 tube controls. No solver imports."""
 
 import argparse
 import gzip
@@ -40,12 +40,15 @@ def index(x, y, z):
     return x % N + N * (y % N + N * (z % (2 * N)))
 
 
-def previous(i, motion):
-    """Material origin at t=1/16, exactly one, one and two cell widths back."""
+def previous(i, motion, steps=STEPS):
+    """Integer translation in the fluid frame relative to the moving lattice."""
+    require(steps in (STEPS, 1024) and motion in ("fixed", "comoving", "boost"),
+            "unexpected translation")
+    shift = steps // STEPS
     if motion == "comoving":
         return i
     x, y, z = position(i)
-    return index(x - 1, y - 1, z - 2)
+    return index(x - shift, y - shift, z - 2 * shift)
 
 
 def record(stream, prefix, count):
@@ -109,8 +112,9 @@ def measures(rows, initial, step):
                 divergence_rms=divergence, conserved=values)
 
 
-def read_case(stream, motion):
-    steps = 0 if motion == "seed" else STEPS
+def read_case(stream, motion, *, crossing=False):
+    steps = 0 if motion == "seed" else (1024 if crossing else STEPS)
+    cadence = STEPS if crossing else 8
     dt, = record(stream, ["INCLINED_TUBE_V1", motion, str(N), str(steps)], 1)
     require(dt == DT, "step size")
     first = frame(stream, motion, 0)
@@ -124,7 +128,7 @@ def read_case(stream, motion):
         if step:
             for stage in range(2):
                 stages.append(record(stream, ["S", str(step), str(stage)], 5))
-            if step % 8:
+            if step % cadence:
                 continue
             last = frame(stream, motion, step)
         history.append(dict(**measures(last, initial, step), **magnetic(last, b2)))
@@ -149,7 +153,7 @@ def read_case(stream, motion):
             if not valid:
                 failed.append(name)
         result["translated_initial_vector_l1_over_scale"] = math.fsum(
-            math.dist(q[12:15], first[previous(i, motion)][12:15]) for i, q in enumerate(last)
+            math.dist(q[12:15], first[previous(i, motion, steps)][12:15]) for i, q in enumerate(last)
         ) / (COUNT * FIELD)
     return result, [q[12:15] for q in first], last
 
@@ -175,14 +179,15 @@ def boost_errors(fixed, boosted):
     )
 
 
-def reduce_cases(paths):
+def reduce_cases(paths, *, crossing=False):
+    require(not crossing or len(paths) == 4, "crossing needs the three trajectories and seed")
     require(len(paths) in (1, 4), "supply seed alone or seed fixed comoving boost in order")
     results = {}
     endpoints = {}
     for motion, path in zip(SPEED, paths):
         opener = gzip.open if path.suffix == ".gz" else open
         with opener(path, "rt", encoding="ascii") as stream:
-            result, initial, endpoints[motion] = read_case(stream, motion)
+            result, initial, endpoints[motion] = read_case(stream, motion, crossing=crossing)
         if motion == "seed":
             seed = initial
         else:
@@ -190,7 +195,8 @@ def reduce_cases(paths):
         result["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
         results[motion] = result
     failed = [f"{motion}: {failure}" for motion, row in results.items() for failure in row["failed"]]
-    report = dict(schema="inclined-tube-control-v1", cases=results, failed=failed)
+    schema = "inclined-tube-crossing-v1" if crossing else "inclined-tube-control-v1"
+    report = dict(schema=schema, cases=results, failed=failed)
     if "boost" in endpoints:
         report["boost"] = boost_errors(endpoints["fixed"], endpoints["boost"])
         if report["boost"]["magnetic_l1_over_scale"] > 1e-3:
@@ -201,7 +207,9 @@ def reduce_cases(paths):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paths", nargs="+", type=Path, help="seed [fixed comoving boost]")
-    report = reduce_cases(parser.parse_args().paths)
+    parser.add_argument("--crossing", action="store_true", help="require t=1 and 17 full frames")
+    options = parser.parse_args()
+    report = reduce_cases(options.paths, crossing=options.crossing)
     print(json.dumps(report, indent=2, allow_nan=False))
     return bool(report["failed"])
 
