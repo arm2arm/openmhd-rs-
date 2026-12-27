@@ -1,0 +1,6 @@
+test_projection (__main__.Refinement.test_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
