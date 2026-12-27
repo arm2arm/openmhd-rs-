@@ -1,0 +1,6 @@
+test_mass_weighted_shells (__main__.Profiles.test_mass_weighted_shells) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

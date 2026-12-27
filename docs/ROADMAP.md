@@ -365,7 +365,11 @@ At ε = 0.025 the [next doubling](../benchmarks/gravity/collapse-radial/finer/RE
 gave identical radii at 0.80, passing the discrete comparison.
 The positions differed by one fine face at 0.75 and 0.85. One
 fine cell at 0.80 spans 0.67% of the radius, so the accuracy
-within that cell is unresolved.
+within that cell is unresolved. At [2,048 cells per radius](../benchmarks/gravity/collapse-radial/resolution/RESULTS.md),
+the fine spacing and the shift from 1,024 were below 0.5% at all
+three times. The maximum shift was 0.2865% at 0.85. All three
+controls agreed with the 2,048 shock positions. This supports a
+spherical gas reference at ε = 0.025 only.
 
 **Individual timesteps, #14.** The [integrated solver](../benchmarks/m4/moving-bins/RESULTS.md)
 uses power-of-two time bins with deferred conservative updates
