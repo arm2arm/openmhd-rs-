@@ -8,6 +8,40 @@
   "profile": "release",
   "revision": "2c36f4ca4bc1c38a94e61edcf93c285c286fd5a1",
   "runs": {
+    "paired-128-384-128": {
+      "archived_sha256": "413ac864ebc5ce961134e381dd5a9227209788674c84f31b90f10ad38b6a2fc2",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "paired",
+        "128",
+        "384",
+        "128"
+      ],
+      "command_sha256": "b2639949949cc73d8353fa7ee55e4dbb4b599a371c820ace516ba9691969c385",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:21:58 AM UTC 2026",
+      "group": "pac27r128",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "00be48505e117f50fdd497f4720e2c04bcbd870f8155f886cfec63f19d684615"
+      },
+      "memory": "2Gi",
+      "name": "om26-pac27r128-paired-128-384-128.1",
+      "output_sha256": "0228f407e513cd99dacaabc425831a64a506abab1773c6839b6d9420159f8b4f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:20:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
     "paired-128-384-98": {
       "archived_sha256": "88a3390ccf79ff8ffb1c8cd705481c57ed924e33631476ed0ea74a20a14efdc9",
       "args": [
@@ -39,6 +73,40 @@
       ],
       "return_code": 0,
       "start": "Sun Dec 27 11:16:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "paired-128-768-128": {
+      "archived_sha256": "05ec0b9dfc189b2fbde38d56b929e189170da746187459b5617b60f18cc981fe",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "paired",
+        "128",
+        "768",
+        "128"
+      ],
+      "command_sha256": "35522bf72bf3ba26431ce86eb8037ba2a98ff6f723e025566cea80d845c90167",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:23:25 AM UTC 2026",
+      "group": "pac27r128",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "00be48505e117f50fdd497f4720e2c04bcbd870f8155f886cfec63f19d684615"
+      },
+      "memory": "2Gi",
+      "name": "om26-pac27r128-paired-128-768-128.1",
+      "output_sha256": "811305648b47cdafa5dcb1ff19740c80f15f0970815462cbb6bdb4865ceb75d9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:20:30 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 0
     },
