@@ -1,7 +1,11 @@
 #!/bin/bash
 # Non-evolving owner census. Each mode consumes its own original snapshot.
 set -euo pipefail
-export RAYON_NUM_THREADS=16 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RUST_TEST_THREADS=1
+case "${2:-16}" in
+    4|16) export RAYON_NUM_THREADS="${2:-16}" ;;
+    *) exit 2 ;;
+esac
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RUST_TEST_THREADS=1
 case "$1" in
     thermal|kinetic) ;;
     *) exit 2 ;;

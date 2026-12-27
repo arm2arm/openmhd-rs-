@@ -36,3 +36,20 @@ Require independent Cartesian 4³ and stage-zero identity controls and
 the existing spatial controls on REANA first. Then run one workflow per
 feedback mode with 16 CPUs and 16 GiB, single-threaded native libraries.
 Use the same original driver and archive comparisons as the first pilot.
+
+### Resource amendment before retry
+
+The twelve independent controls passed. REANA reported both
+`oc3-magsupp4b18e75-{thermal,kinetic}.1` workflows running for over
+14 minutes but neither had produced even the executable unpacked by
+the first shell command. Both workspaces still held exactly the input
+files and had emitted no step logs. Both were stopped and confirmed
+stopped at 09:53 UTC on 27 December 2026. There is no numerical result
+from either attempt. REANA does not support a graceful stop.
+
+Run the same two frame-zero workflows with four CPUs and four Rayon
+threads each, retaining 16 GiB, single-threaded native libraries and both
+original timeouts. Use `support.sh MODE 4`. Demand byte-identical input
+checkpoints against the original hydro movies and identical counts in
+both cases. Keep both executable digests, the scientific criteria and
+the prohibition on evolution unchanged.
