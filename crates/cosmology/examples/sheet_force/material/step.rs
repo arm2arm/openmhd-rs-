@@ -1,0 +1,228 @@
+//! Implicit midpoint drift with the exact EdS drift and summed kick
+//! factors. The force is averaged along the drift, and the pressure
+//! is the negative secant of adiabatic internal energy versus width.
+use super::gravity::{Field, Load, assemble};
+use super::{GAMMA, Model, Pair, Result, State, epoch, next, ordered, width};
+use cosmology::FlatLambdaCdm;
+use std::io::Write;
+
+const FOUR: &[(f64, f64)] = &[
+    (0.339_981_043_584_856_26, 0.652_145_154_862_546_1),
+    (0.861_136_311_594_052_6, 0.347_854_845_137_453_85),
+];
+const EIGHT: &[(f64, f64)] = &[
+    (0.183_434_642_495_649_8, 0.362_683_783_378_362),
+    (0.525_532_409_916_329, 0.313_706_645_877_887_3),
+    (0.796_666_477_413_626_7, 0.222_381_034_453_374_5),
+    (0.960_289_856_497_536_3, 0.101_228_536_290_376_3),
+];
+
+/// Constant linear-element mass matrix. A small dense Cholesky handles
+/// the cyclic corner entries without singling out a stationary vertex.
+pub(super) struct Inertia(Vec<Vec<f64>>);
+
+impl Inertia {
+    pub(super) fn new(mass: &[Pair]) -> Result<Self> {
+        let n = mass.len();
+        let mut a = vec![vec![0.; n]; n];
+        for (i, m) in mass.iter().enumerate() {
+            let j = next(i, n);
+            a[i][i] += m.gas / 3.;
+            a[j][j] += m.gas / 3.;
+            a[i][j] += m.gas / 6.;
+            a[j][i] += m.gas / 6.;
+        }
+        for i in 0..n {
+            for j in 0..=i {
+                let v = a[i][j] - a[i][..j].iter().zip(&a[j]).map(|(x, y)| x * y).sum::<f64>();
+                if i == j {
+                    if !(v > 0. && v.is_finite()) {
+                        return Err("invalid material inertia".into());
+                    }
+                    a[i][j] = v.sqrt();
+                } else {
+                    a[i][j] = v / a[j][j];
+                }
+            }
+        }
+        Ok(Self(a))
+    }
+
+    pub(super) fn solve(&self, mut b: Vec<f64>) -> Vec<f64> {
+        for (i, row) in self.0.iter().enumerate() {
+            let sub = row[..i].iter().zip(&b).map(|(x, y)| x * y).sum::<f64>();
+            b[i] = (b[i] - sub) / row[i];
+        }
+        for i in (0..b.len()).rev() {
+            let sub = self
+                .0
+                .iter()
+                .zip(&b)
+                .skip(i + 1)
+                .map(|(row, x)| row[i] * x)
+                .sum::<f64>();
+            b[i] = (b[i] - sub) / self.0[i][i];
+        }
+        b
+    }
+}
+
+pub(super) fn secant(e: f64, h0: f64, h1: f64) -> Result<f64> {
+    let dh = h1 - h0;
+    let p = if dh == 0. {
+        (GAMMA - 1.) * e / h0
+    } else {
+        -e * ((1. - GAMMA) * (dh / h0).ln_1p()).exp_m1() / dh
+    };
+    if !(h0 > 0. && h1 > 0. && p > 0. && p.is_finite()) {
+        return Err("invalid material pressure secant".into());
+    }
+    Ok(p)
+}
+
+struct Path {
+    x: Vec<Pair>,
+    p: Vec<f64>,
+    forces: Vec<Load>,
+}
+
+impl Path {
+    fn impulse(&self, i: usize, d: f64, k: f64) -> Pair {
+        let n = self.p.len();
+        let f = assemble(&self.forces, i);
+        Pair {
+            gas: k * f.gas + d * (self.p[(i + n - 1) % n] - self.p[i]),
+            dm: k * f.dm,
+        }
+    }
+}
+
+impl Model {
+    fn path(&self, old: &State, q: &[Pair], d: f64) -> Result<Path> {
+        let x: Vec<_> = q
+            .iter()
+            .enumerate()
+            .map(|(i, &v)| old.x[i].add_scaled(0.5 * d, v.add_scaled(1., old.q[i])))
+            .collect();
+        ordered(&x)?;
+        let p = old
+            .internal
+            .iter()
+            .enumerate()
+            .map(|(i, &e)| secant(e, width(&old.x, i).gas, width(&x, i).gas))
+            .collect::<Result<Vec<_>>>()?;
+        let forces = self.average(&old.x, &x, EIGHT)?;
+        Ok(Path { x, p, forces })
+    }
+
+    fn solve(&self, old: &State, d: f64, k: f64) -> Result<(Vec<Pair>, usize, f64)> {
+        let mut q = old.q.clone();
+        let n = q.len();
+        for iteration in 1..=32 {
+            let path = self.path(old, &q, d)?;
+            let impulse: Vec<_> = (0..n).map(|i| path.impulse(i, d, k)).collect();
+            let gas = self.inertia.solve(impulse.iter().map(|v| v.gas).collect());
+            let mut delta = 0_f64;
+            for (i, v) in q.iter_mut().enumerate() {
+                let new = Pair {
+                    gas: old.q[i].gas + gas[i],
+                    dm: old.q[i].dm + impulse[i].dm / self.mass[i].dm,
+                };
+                if !new.gas.is_finite() || !new.dm.is_finite() {
+                    return Err("nonfinite material velocity".into());
+                }
+                delta = delta.max(new.add_scaled(-1., *v).max_abs());
+                *v = new;
+            }
+            if delta <= 5e-13 {
+                return Ok((q, iteration, delta));
+            }
+        }
+        Err("material Picard solve failed to converge in 32 iterations".into())
+    }
+
+    pub(super) fn advance(
+        &self,
+        old: &State,
+        opening: &Field,
+        j: usize,
+        clock: usize,
+        out: &mut impl Write,
+    ) -> Result<(State, Field)> {
+        let (a, b) = (epoch(j - 1, clock), epoch(j, clock));
+        let (before, d, after) = FlatLambdaCdm::new(1., 1., 1.)?.step_factors(a, b)?;
+        let k = before + after;
+        let (q, iterations, delta) = self.solve(old, d, k)?;
+        // Re-evaluate the loads on the accepted drift. No impulse or energy
+        // is changed during the independent balance checks below.
+        let path = self.path(old, &q, d)?;
+        let low = self.average(&old.x, &path.x, FOUR)?;
+        let closing = self.field(&path.x)?;
+        let du = closing.binding - opening.binding;
+        let mut chain = du;
+        let mut quadrature = 0_f64;
+        let mut drift = 0_f64;
+        let mut impulse = 0_f64;
+        let n = self.mass.len();
+        let mut internal = Vec::with_capacity(n);
+        let dq = |i: usize| q[i].add_scaled(-1., old.q[i]);
+        for (i, coarse) in low.iter().enumerate() {
+            let fine = path.forces[i];
+            quadrature = quadrature
+                .max((fine.left - coarse.left).abs())
+                .max((fine.right - coarse.right).abs())
+                .max((fine.dm - coarse.dm).abs());
+            let dx = path.x[i].add_scaled(-1., old.x[i]);
+            let f = assemble(&path.forces, i);
+            chain += dx.gas * f.gas + dx.dm * f.dm;
+            drift = drift.max(
+                dx.add_scaled(-0.5 * d, q[i].add_scaled(1., old.q[i]))
+                    .max_abs(),
+            );
+            let prev = (i + n - 1) % n;
+            let change = Pair {
+                gas: self.mass[prev].gas * (dq(prev).gas + 2. * dq(i).gas) / 6.
+                    + self.mass[i].gas * (2. * dq(i).gas + dq(next(i, n)).gas) / 6.,
+                dm: self.mass[i].dm * dq(i).dm,
+            };
+            impulse = impulse.max(change.add_scaled(-1., path.impulse(i, d, k)).max_abs());
+            let dh = width(&path.x, i).gas - width(&old.x, i).gas;
+            let e = old.internal[i] - path.p[i] * dh;
+            if !(e > 0. && e.is_finite()) {
+                return Err("invalid material internal energy".into());
+            }
+            internal.push(e);
+        }
+        let state = State {
+            x: path.x,
+            q,
+            internal,
+        };
+        let t0 = old.totals(self);
+        let t1 = state.totals(self);
+        let de = (t1.gas - t0.gas) + (t1.dm - t0.dm) + (t1.internal - t0.internal);
+        let mech = de + (k / d) * du;
+        // Retain the original trapezoidal expansion accounting as well.
+        // Its coefficient differs from K/D = sqrt(ab) even for exact work.
+        let expansion = de + 0.5 * (a + b) * du;
+        writeln!(
+            out,
+            "STEP {j} {a:.17e} {b:.17e} {before:.17e} {d:.17e} {after:.17e} {iterations} {delta:.17e} {quadrature:.17e} {drift:.17e} {impulse:.17e} {chain:.17e} {mech:.17e} {expansion:.17e}"
+        )?;
+        for (i, f) in path.forces.iter().enumerate() {
+            writeln!(
+                out,
+                "LOAD {i} {:.17e} {:.17e} {:.17e} {:.17e}",
+                path.p[i], f.left, f.right, f.dm
+            )?;
+        }
+        if !expansion.is_finite()
+            || [quadrature, drift, impulse, chain, mech]
+                .iter()
+                .any(|v| !v.is_finite() || v.abs() > 1e-11)
+        {
+            return Err("material quadrature, kinematics or work check failed".into());
+        }
+        Ok((state, closing))
+    }
+}

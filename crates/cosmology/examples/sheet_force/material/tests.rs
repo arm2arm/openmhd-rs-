@@ -1,0 +1,151 @@
+use super::gravity::{Load, assemble};
+use super::step::secant;
+use super::*;
+use crate::Catalogue;
+
+#[test]
+fn restricted_clock_and_ordered_layers() -> Result<()> {
+    for n in [16, 32, 64] {
+        for clock in [192, 384, 768, 1536] {
+            assert_eq!(parse(&[n.to_string(), clock.to_string()])?, (n, clock));
+            assert_eq!(epoch(clock / 192, clock), epoch(1, 192));
+        }
+    }
+    for args in ["", "8 192", "128 192", "64 0", "16 768 extra", "32 3072"] {
+        let args: Vec<_> = args.split_whitespace().map(str::to_owned).collect();
+        assert!(parse(&args).is_err());
+    }
+    let (model, mut state) = initial(16, &mut std::io::sink())?;
+    let first = state.x[0];
+    state.x[0].gas = state.x[1].gas;
+    assert!(model.field(&state.x).is_err());
+    state.x[0] = first;
+    state.x[0].dm = state.x[15].dm - 1.01;
+    assert!(model.field(&state.x).is_err());
+    Ok(())
+}
+
+#[test]
+fn unequal_slabs_differentiate_full_binding() -> Result<()> {
+    let (m, mut s) = initial(16, &mut std::io::sink())?;
+    s.x[0].gas -= 0.011;
+    s.x[5].gas += 0.023;
+    s.x[9].dm -= 0.009;
+    let field = m.field(&s.x)?;
+    assert!(field.net.abs() < 1e-12);
+    // Perturb every independent coordinate, including the periodic edge.
+    // The deformation changes the binding of each slab to itself as well.
+    let delta = 2e-6;
+    for i in 0..s.x.len() {
+        let force = assemble(&field.loads, i);
+        for gas in [true, false] {
+            let at = |d: f64| -> Result<f64> {
+                let mut x = s.x.clone();
+                if gas {
+                    x[i].gas += d;
+                } else {
+                    x[i].dm += d;
+                }
+                Ok(m.field(&x)?.binding)
+            };
+            let derivative = (at(delta)? - at(-delta)?) / (2. * delta);
+            let f = if gas { force.gas } else { force.dm };
+            assert!(
+                (derivative + f).abs() < 1e-10,
+                "i={i} gas={gas} slope={derivative} force={f}"
+            );
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn integrated_field_recovers_uniform_width_oracle() -> Result<()> {
+    for n in [16, 32, 64] {
+        let (m, s) = initial(n, &mut std::io::sink())?;
+        let f = m.field(&s.x)?;
+        let c = Catalogue {
+            n,
+            eps: EPS,
+            x: s.x
+                .iter()
+                .map(|x| x.gas + 0.5 / n as f64)
+                .chain(s.x.iter().map(|x| x.dm))
+                .collect(),
+            mass: m
+                .mass
+                .iter()
+                .map(|v| v.gas)
+                .chain(m.mass.iter().map(|v| v.dm))
+                .collect(),
+        };
+        let g = m.layer.evaluate(&c.x, &c.mass, true);
+        for i in 0..n {
+            let load = f.loads[i];
+            assert!(((load.left + load.right) / c.mass[i] - g[i]).abs() < 1e-10);
+            assert!((load.dm / c.mass[i + n] - g[i + n]).abs() < 1e-10);
+            assert!((f.edge[i] - m.layer.sample(&c, s.x[i].gas, false)).abs() < 1e-10);
+            assert!((f.phi[i].gas - m.layer.sample(&c, c.x[i], true)).abs() < 1e-10);
+            assert!((f.phi[i].dm - m.layer.sample(&c, c.x[n + i], false)).abs() < 1e-10);
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn affine_load_power_and_consistent_inertia() -> Result<()> {
+    let (mass, h, phi) = (0.32, 0.17, 0.21);
+    let (ql, qr) = (-0.7, 1.3);
+    let (gl, gr) = (-0.2, 1.1);
+    let mean = phi - h * (gl / 2. + (gr - gl) / 6.);
+    let end = phi - h * (gl + gr) / 2.;
+    let force = Load::gas(mass, h, phi, mean, end);
+    let exact = mass * ((ql + qr) * (gl + gr) / 4. + (qr - ql) * (gr - gl) / 12.);
+    for boost in [0., 4., -3.] {
+        let power = force.left * (ql + boost) + force.right * (qr + boost);
+        assert!((power - exact - boost * mass * (gl + gr) / 2.).abs() < 1e-14);
+    }
+    let variance = kinetic(mass, ql, qr) - 0.5 * mass * (0.5 * (ql + qr)).powi(2);
+    assert!((variance - mass * (qr - ql).powi(2) / 24.).abs() < 1e-14);
+
+    let (m, s) = initial(16, &mut std::io::sink())?;
+    let mut b = vec![0.; s.q.len()];
+    for (i, mass) in m.mass.iter().enumerate() {
+        let j = next(i, s.q.len());
+        b[i] += mass.gas * (2. * s.q[i].gas + s.q[j].gas) / 6.;
+        b[j] += mass.gas * (s.q[i].gas + 2. * s.q[j].gas) / 6.;
+    }
+    for (v, q) in m.inertia.solve(b).iter().zip(s.q) {
+        assert!((v - q.gas).abs() < 1e-14);
+    }
+    Ok(())
+}
+
+#[test]
+fn adiabatic_secant_and_short_step() -> Result<()> {
+    let (e, h) = (0.03, 0.25);
+    for r in [0.7, 1. - 1e-14, 1., 1. + 1e-14, 1.4] {
+        let p = secant(e, h, h * r)?;
+        let e1 = e - p * (h * r - h);
+        assert!((e1 - e * r.powf(1. - GAMMA)).abs() < 1e-15);
+        assert!((p - secant(e1, h * r, h)?).abs() < 1e-14);
+    }
+    assert!(secant(e, h, 0.).is_err());
+    assert!(secant(-e, h, h).is_err());
+    let mut out = std::io::sink();
+    let (m, s) = initial(16, &mut out)?;
+    let f = m.field(&s.x)?;
+    let (end, field) = m.advance(&s, &f, 1, 192, &mut out)?;
+    let t0 = s.totals(&m);
+    let t1 = end.totals(&m);
+    let du = field.binding - f.binding;
+    assert!(du.abs() > 1e-12);
+    assert!((t1.momentum - t0.momentum).abs() < 1e-12);
+    let de = (t1.internal - t0.internal) + (t1.gas - t0.gas) + (t1.dm - t0.dm);
+    assert!((de + (A0 * epoch(1, 192)).sqrt() * du).abs() < 1e-11);
+    for i in 0..s.x.len() {
+        let r = width(&end.x, i).gas / width(&s.x, i).gas;
+        assert!((end.internal[i] / s.internal[i] - r.powf(1. - GAMMA)).abs() < 1e-12);
+    }
+    Ok(())
+}
