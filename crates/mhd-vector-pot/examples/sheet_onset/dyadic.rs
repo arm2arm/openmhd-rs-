@@ -15,6 +15,7 @@ pub(super) enum Series {
     Trace,
     Cadence,
     Work,
+    Balanced,
 }
 
 impl Series {
@@ -23,6 +24,7 @@ impl Series {
             ("dyadic", "6" | "12" | "18") => Ok(Self::Dyadic),
             ("trace", "6") => Ok(Self::Trace),
             ("cadence", "6" | "12" | "18") => Ok(Self::Cadence),
+            ("balanced", "6" | "12" | "18") => Ok(Self::Balanced),
             ("stage-work", "18") => Ok(Self::Work),
             _ => Err(USAGE.into()),
         }
@@ -32,6 +34,7 @@ impl Series {
         match self {
             Self::Dyadic => "SHEET_DYADIC_V1",
             Self::Trace => "SHEET_TRACE_V1",
+            Self::Balanced => "SHEET_BALANCED_V1",
             Self::Cadence | Self::Work => "SHEET_CADENCE_V1",
         }
     }
@@ -159,8 +162,10 @@ pub(super) fn run(
         .map_err(|e| e.to_string())?;
     let mut out = BufWriter::new(std::io::stdout().lock());
     let header = series.header();
-    let mut fine = matches!(series, Series::Cadence | Series::Work).then(Blend::default);
-    let mut ledger = (series == Series::Work).then(|| work::Ledger::new(&sim));
+    let mut fine =
+        matches!(series, Series::Cadence | Series::Work | Series::Balanced).then(Blend::default);
+    let mut ledger =
+        matches!(series, Series::Work | Series::Balanced).then(|| work::Ledger::new(&sim));
     writeln!(
         out,
         "{header} {name} {mode} {cap} {end} {}",
@@ -176,7 +181,9 @@ pub(super) fn run(
     while clock.ticks < goal {
         let report = |r: &ContactRejection| reject(&mut out, clock.steps + 1, r);
         let depth = clock.stride.trailing_zeros();
-        let trial = if series != Series::Dyadic {
+        let trial = if series == Series::Balanced {
+            sim.step_balanced_contact_dyadic(clock.ceiling(), depth, report)
+        } else if series != Series::Dyadic {
             sim.step_trace_contact_dyadic(clock.ceiling(), depth, report)
         } else {
             sim.step_contact_dyadic_traced(clock.ceiling(), depth, report)
@@ -221,6 +228,24 @@ pub(super) fn run(
 mod tests {
     use super::*;
     use mhd_vector_pot::shearing::StageWork;
+
+    #[test]
+    fn balanced_series_and_work_coverage() -> Result<(), String> {
+        for end in ["6", "12", "18"] {
+            let series = Series::parse("balanced", end)?;
+            assert!(series == Series::Balanced);
+            assert_eq!(series.header(), "SHEET_BALANCED_V1");
+            for name in ["g2", "g53"] {
+                for mode in ["axis", "lead", "phase"] {
+                    series.case(name, mode, end)?;
+                }
+            }
+        }
+        for end in ["0", "06", "9", "24"] {
+            assert!(Series::parse("balanced", end).is_err());
+        }
+        Ok(())
+    }
 
     #[test]
     fn stage_work_requires_extended_axis() -> Result<(), String> {
