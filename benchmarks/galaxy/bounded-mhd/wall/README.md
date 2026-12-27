@@ -165,3 +165,26 @@ The ordered [stream](candidates.jsonl) has SHA-256
 <!-- replay: python3 exports.py -->
 
 Verified 263 exports against the pinned requests and original receipts.
+
+## Physical wall solutions on the prescribed faces
+
+The [comparison archive](comparison.json.xz) retains the preflight and
+six follow-up workflows, their submitted scripts, receipts and original
+compressed result files. Each job requested one CPU and 2 GiB. One
+interrupted download resumed from the completed workflow.
+
+<!-- replay: python3 comparison_report.py -->
+
+All 263 exports matched, with 180 solutions and 83 byte-preserving rejections.
+All 120 boost and 150 rotation checks passed. All four damaged streams were rejected.
+The largest scaled pressure bracket width was 9.00490E-13 against 1E-12.
+
+There were 72 shocks, 90 expansion fans and 18 contacts. The independent
+snapshot check reconstructed the initial states and ledgers, including
+the 83 refusals, and verified the raw vectors, 252 mirror cases and 144
+fallbacks. The four deliberately damaged streams tested an undersized
+contact speed, reversed waves, a nonzero contact wave and a fan speed.
+The narrow margin on pressure bracket width is worth retaining when
+testing new states. These checks cover one prescribed face at a time.
+The fitted magnetic wall trace and a conservative update on a moving
+galaxy mesh still require their own tests.
