@@ -16,7 +16,9 @@ use crate::{
 use std::f64::consts::{PI, TAU};
 
 mod graded;
+mod layered;
 pub use graded::{GradedError, assemble_graded};
+pub use layered::layered_barred_disc;
 
 /// Properties of one galaxy in kpc, km/s and 10^10 solar masses.
 #[derive(Clone, Copy, Debug, PartialEq)]
