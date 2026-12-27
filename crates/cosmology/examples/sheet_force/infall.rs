@@ -9,20 +9,25 @@ use std::path::PathBuf;
 mod face_audit;
 #[path = "viscosity.rs"]
 mod viscosity;
+use viscosity::common;
 
 enum Trial {
     Audit(PathBuf),
     Viscosity(PathBuf),
+    Common(common::Ledger),
 }
 
 impl Trial {
     fn parse(args: &[String]) -> Result<(Option<Self>, &[String])> {
-        let [flag, path, rest @ ..] = args else {
-            return Ok((None, args));
-        };
-        let ledger = match flag.as_str() {
-            "--audit-faces" => Self::Audit,
-            "--entropy-viscosity" => Self::Viscosity,
+        let (ledger, path, rest) = match args {
+            [flag, mode, path, rest @ ..] if flag == "--common-viscosity" => {
+                (Some(mode.as_str()), path, rest)
+            }
+            [flag, path, rest @ ..]
+                if matches!(flag.as_str(), "--audit-faces" | "--entropy-viscosity") =>
+            {
+                (None, path, rest)
+            }
             _ => return Ok((None, args)),
         };
         // The paired audit also publishes restart.chk at the first stop.
@@ -32,7 +37,12 @@ impl Trial {
         if path.file_name().is_none() || extension.eq_ignore_ascii_case("chk") {
             return Err("expected a fresh trial ledger distinct from checkpoints".into());
         }
-        Ok((Some(ledger(path)), rest))
+        let trial = match ledger {
+            Some(mode) => Self::Common(common::Ledger::new(mode, path)?),
+            None if args[0] == "--audit-faces" => Self::Audit(path),
+            None => Self::Viscosity(path),
+        };
+        Ok((Some(trial), rest))
     }
 }
 
@@ -94,6 +104,13 @@ impl Execution for Slabs {
         matches!(self.trial, Some(Trial::Viscosity(_)))
     }
 
+    fn common_epoch(&self) -> Option<&dyn coupled::CommonEpoch> {
+        match &self.trial {
+            Some(Trial::Common(ledger)) => Some(ledger),
+            _ => None,
+        }
+    }
+
     fn reconstruction(&self) -> FaceReconstruction3 {
         self.face
     }
@@ -106,6 +123,7 @@ impl Execution for Slabs {
                 viscosity::advance(path, self.n, self.face, gas, dt)
             }
             Some(Trial::Viscosity(_)) => Err("viscosity requires the paired layer control".into()),
+            Some(Trial::Common(ledger)) => ledger.hydro(gas, dt),
         }
     }
 
@@ -162,7 +180,7 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     let (trial, args) = Trial::parse(args)?;
     let [side, steps, length, tail @ ..] = args else {
         return Err(
-            "expected [--limited-linear] [--paired-impulse] [--audit-faces FILE | --entropy-viscosity FILE] SIDE STEPS EPS and optional segment or resume flags"
+            "expected [--limited-linear] [--paired-impulse] [--audit-faces FILE | --entropy-viscosity FILE | --common-viscosity full|scaled FILE] SIDE STEPS EPS and optional segment or resume flags"
                 .into(),
         );
     };
@@ -176,7 +194,9 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     {
         return Err("unsupported layer controls".into());
     }
-    if trial.is_some() && (!paired || eps != 1. / 16. || tail != ["--stop-at-step", "1"]) {
+    if matches!(trial, Some(Trial::Viscosity(_) | Trial::Audit(_)))
+        && (!paired || eps != 1. / 16. || tail != ["--stop-at-step", "1"])
+    {
         return Err("layer trial requires the paired first step at epsilon 1/16".into());
     }
     // The setup still allocates the same PM plan as the comparison.

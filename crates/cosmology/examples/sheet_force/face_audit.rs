@@ -63,7 +63,12 @@ fn states(
     Ok(())
 }
 
-fn right_edge(n: usize, lo: usize, hi: usize, image: Image3) -> Result<Option<(usize, f64)>> {
+pub(super) fn right_edge(
+    n: usize,
+    lo: usize,
+    hi: usize,
+    image: Image3,
+) -> Result<Option<(usize, f64)>> {
     if lo >= hi || hi >= n.pow(3) {
         return Err("unexpected layer face owners".into());
     }

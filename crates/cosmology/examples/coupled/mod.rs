@@ -178,6 +178,30 @@ pub struct Field {
     pub pair_count: u64,
 }
 
+/// Optional observations on either side of the bounded layer experiment.
+/// The middle (fluid) update remains in Execution::hydro.
+pub trait CommonEpoch {
+    fn start(
+        &self,
+        step: usize,
+        clock: usize,
+        interval: [f64; 5],
+        gas: &PeriodicMhd3,
+        dm: &[Point],
+        field: &Field,
+    ) -> Result<()>;
+
+    fn finish(
+        &self,
+        gas: &PeriodicMhd3,
+        dm: &[Point],
+        field: &Field,
+        closing: &[Vec3],
+        opening_debit: &[f64],
+        pending: &[f64],
+    ) -> Result<()>;
+}
+
 /// The serial and MPI examples share the same face policy. The isolated
 /// layer experiment can also compare the existing limited-linear policy.
 pub trait Execution {
@@ -189,6 +213,9 @@ pub trait Execution {
     /// consume nor publish a checkpoint under a different method's name.
     fn first_step_only(&self) -> bool {
         false
+    }
+    fn common_epoch(&self) -> Option<&dyn CommonEpoch> {
+        None
     }
     fn reconstruction(&self) -> FaceReconstruction3 {
         FaceReconstruction3::CartesianDriftHlld
@@ -436,6 +463,19 @@ impl State {
         exec: &impl Execution,
     ) -> Result<(Self, budget::Sample, budget::Work)> {
         let (before, dt, after) = setup.factors(self.step)?;
+        let a = setup.a(self.step);
+        let b = setup.a(self.step + 1);
+        let ledger = exec.common_epoch();
+        if let Some(record) = ledger {
+            record.start(
+                self.step + 1,
+                setup.steps,
+                [a, b, before, dt, after],
+                &self.gas,
+                &self.dm,
+                &old.gravity,
+            )?;
+        }
         // The first impulse predicts the velocity for the Riemann problem.
         // Debit only its actual energy increment from the subsequent face work.
         let mut pending = setup.face_work.then(|| {
@@ -466,8 +506,9 @@ impl State {
         // Both components now have their endpoint masses and coordinates.
         // Velocity does not enter the force or the potential.
         let gravity = exec.field(mesh, &catalogue(&self.gas, &self.dm)?)?;
-        let a = setup.a(self.step);
-        let b = setup.a(self.step + 1);
+        // Save the actual debit before from_faces adds the work of each
+        // transfer. The ordinary solver needs only the running balance.
+        let debit = ledger.and_then(|_| pending.clone());
         let transport =
             budget::Transport::from_faces(&report, old, &gravity, a, b, pending.as_deref_mut())?;
         // Keep the sampled gravitational field for diagnostics and the next
@@ -492,6 +533,16 @@ impl State {
             after,
             pending.as_deref(),
         )?;
+        if let Some(record) = ledger {
+            record.finish(
+                &self.gas,
+                &self.dm,
+                &gravity,
+                closing,
+                debit.as_deref().ok_or("missing opening debit")?,
+                pending.as_deref().ok_or("missing closing work")?,
+            )?;
+        }
         let list = catalogue(&self.gas, &self.dm)?;
         let new = budget::Sample::new(&self.gas, list, gravity)?;
         let mut work = budget::Work::measure(transport, old, &new, a, b);
@@ -536,6 +587,21 @@ pub(crate) fn run_in(
     if first_only && tail != ["--stop-at-step", "1"] {
         return Err("unrestartable trial requires a fresh first step".into());
     }
+    let common = exec.common_epoch().is_some();
+    if common
+        && (!setup.paired_impulse
+            || !matches!(setup.side, 8 | 16 | 32)
+            || setup.softening != 1. / 16.
+            || !matches!(
+                (setup.steps, tail),
+                (192, [flag, stop]) if flag == "--stop-at-step" && stop == "1"
+            ) && !matches!(
+                (setup.steps, tail),
+                (384, [flag, stop]) if flag == "--stop-at-step" && stop == "2"
+            ))
+    {
+        return Err("common epoch requires a fresh paired 192x1 or 384x2 layer trial".into());
+    }
     let plan = restart::Plan::parse(tail, setup.steps)?;
     let mut state = match plan.resume {
         None => State::initial(setup)?,
@@ -554,7 +620,7 @@ pub(crate) fn run_in(
         sample = new;
         sample.write(&mut trace, setup, &state, &work, false)?;
         let paths = plan.paths(state.step, setup.steps);
-        if !first_only && paths.iter().any(Option::is_some) {
+        if !first_only && !common && paths.iter().any(Option::is_some) {
             let bytes = state.checkpoint(setup)?;
             exec.agree(&bytes)?;
             if exec.primary() {

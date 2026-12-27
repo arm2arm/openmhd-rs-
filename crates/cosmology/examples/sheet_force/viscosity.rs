@@ -7,6 +7,9 @@ use std::fs::File;
 use std::io::{BufWriter, Write};
 use std::path::Path;
 
+#[path = "common_viscosity.rs"]
+pub(super) mod common;
+
 const GAMMA: f64 = 5. / 3.;
 type State = [f64; 5];
 
@@ -217,6 +220,23 @@ pub(super) fn advance(
     let report = gas.step(dt)?;
     let before = read_planes(gas, n)?;
     let exchange = Exchange::new(&before, k0)?;
+    let after = apply(gas, dt, k0, &before, &exchange)?;
+    writeln!(
+        out,
+        "C2_ENTROPY_VISCOSITY_V1 {policy} {n} {dt:.17e} {k0:.17e}"
+    )?;
+    exchange.write(out, &before, &after)?;
+    Ok(report)
+}
+
+fn apply(
+    gas: &mut PeriodicMhd3,
+    dt: f64,
+    k0: f64,
+    before: &[State],
+    exchange: &Exchange,
+) -> Result<Vec<State>> {
+    let n = before.len();
     // Equal shares on the n^2 actual cell pairs of each interface. Use the
     // fixed-grid impulse hook to refresh primitive states, rates and CFL
     // without advancing the clock or adding unrecorded kinetic work.
@@ -232,7 +252,7 @@ pub(super) fn advance(
         gas.kick_fixed_unmagnetized_gas_with_work(&acceleration, dt, &work)?;
     }
     let after = read_planes(gas, n)?;
-    exchange.check(&before, &after)?;
+    exchange.check(before, &after)?;
     let volume = (n as f64).powi(-3);
     for cell in gas.cells() {
         let bound = k0 * (cell.conserved[0] / volume).powf(GAMMA) * volume / (GAMMA - 1.);
@@ -240,12 +260,7 @@ pub(super) fn advance(
             return Err("cell entropy below initial bound after viscosity".into());
         }
     }
-    writeln!(
-        out,
-        "C2_ENTROPY_VISCOSITY_V1 {policy} {n} {dt:.17e} {k0:.17e}"
-    )?;
-    exchange.write(out, &before, &after)?;
-    Ok(report)
+    Ok(after)
 }
 
 #[cfg(test)]
