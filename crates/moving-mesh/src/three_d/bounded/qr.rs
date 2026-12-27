@@ -2,12 +2,14 @@
 //! A returned audit may contain a failed condition or rank decision.
 
 mod decision;
+mod directed;
 mod number;
 #[cfg(test)]
 mod tests;
 pub mod weighted;
 
 pub use decision::{Metrics, Verdict};
+pub use directed::{Endpoint, Interval};
 pub use number::Value;
 use number::{ONE, ZERO, dot, norm};
 use std::collections::BTreeSet;
@@ -104,7 +106,7 @@ fn choose(cols: &Matrix, ids: &[usize], i: usize) -> Result<(usize, Step)> {
     let beta_sign = if v[0].score >= 0. { -1 } else { 1 };
     v[0] = v[0].sub(canonical(tail, beta_sign))?;
     let vv = dot(&v, &v)?.positive()?;
-    let tau = Value::point(2.).div(vv)?.positive()?;
+    let tau = Value::integer(2).div(vv)?.positive()?;
     Ok((
         best,
         Step {

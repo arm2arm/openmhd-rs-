@@ -453,7 +453,16 @@ fn thin_map() {
         .unwrap();
     assert_eq!(design.rank(), Rank::Full(10));
     match fit(&design) {
-        Err(Refusal::Reduced(a)) => assert_eq!(a.metrics.verdict, Verdict::RankRatio),
+        Err(Refusal::Reduced(a)) => {
+            assert_eq!(a.metrics.verdict, Verdict::RankRatio);
+            assert_eq!(a.pivots, [0, 2, 1, 7, 6, 5, 3, 9, 4, 8]);
+            let last = a.metrics.rho.last().unwrap();
+            assert!(a.r[9][9].bounds[0] > 0.);
+            assert!(last.bounds[0] > 0. && last.bounds[1] < 1e-10);
+            assert!(a.metrics.kappa_f.bounds[0] > 1e8);
+            println!("rho_last {:.17e} {:.17e}", last.bounds[0], last.bounds[1]);
+            println!("kappa_lower {:.17e}", a.metrics.kappa_f.bounds[0]);
+        }
         Err(other) => panic!("wrong rejection {other:?}"),
         Ok(_) => panic!("thin map was admitted"),
     }

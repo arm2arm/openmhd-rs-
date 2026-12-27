@@ -242,3 +242,92 @@ fn unsupported_inputs() {
         assert_eq!(fail(&[0], &[vec![x]]), Error::BoundaryQRDecisionUnresolved);
     }
 }
+
+fn grid_unit() -> D {
+    D::from_components(1, -288, &[1]).unwrap()
+}
+
+fn endpoints(q: Interval) -> [D; 2] {
+    let (a, b) = q.endpoints();
+    [a.exact().unwrap(), b.exact().unwrap()]
+}
+
+fn same(q: Interval, lo: &D, hi: &D) {
+    let [a, b] = endpoints(q);
+    assert_eq!(a.components(), lo.components());
+    assert_eq!(b.components(), hi.components());
+}
+
+#[test]
+fn grid_rounding() {
+    let u = grid_unit();
+    let z = D::zero();
+    for x in [&u, &u.neg(), &z] {
+        same(Interval::enclose(x).unwrap(), x, x);
+    }
+    same(Interval::enclose(&u.half()).unwrap(), &z, &u);
+    same(Interval::enclose(&u.half().neg()).unwrap(), &u.neg(), &z);
+    let at = D::from_components(1, -256, &[1]).unwrap();
+    let value = at.add(&u.half()).unwrap();
+    same(
+        Interval::enclose(&value).unwrap(),
+        &at,
+        &at.add(&u).unwrap(),
+    );
+    assert_eq!(
+        Interval::enclose(&D::from_components(1, 224, &[1]).unwrap()).unwrap_err(),
+        Error::BoundaryQRDecisionUnresolved
+    );
+}
+
+#[test]
+fn directed_roots() {
+    let two = D::dyadic(2, 0);
+    let [lo, hi] = endpoints(Interval::integer(2).root().unwrap());
+    assert!(lo.mul(&lo).unwrap().cmp(&two).unwrap().is_lt());
+    assert!(hi.mul(&hi).unwrap().cmp(&two).unwrap().is_gt());
+    assert_eq!(hi.sub(&lo).unwrap().components(), grid_unit().components());
+    let three = D::dyadic(3, 0);
+    let [lo, hi] = endpoints(Interval::integer(3).reciprocal().unwrap());
+    assert!(lo.mul(&three).unwrap().cmp(&D::one()).unwrap().is_lt());
+    assert!(hi.mul(&three).unwrap().cmp(&D::one()).unwrap().is_gt());
+    assert_eq!(hi.sub(&lo).unwrap().components(), grid_unit().components());
+    same(Interval::integer(4).root().unwrap(), &two, &two);
+    let eighth = D::dyadic(1, 3);
+    same(Interval::integer(8).reciprocal().unwrap(), &eighth, &eighth);
+}
+
+#[test]
+fn separate_hulls() {
+    let tiny = 1. / ((1_u64 << 60) as f64);
+    let lost = ONE
+        .add(Value::input(tiny).unwrap())
+        .unwrap()
+        .sub(ONE)
+        .unwrap();
+    let d = D::dyadic(1, 60);
+    assert_eq!(lost.score, 0.);
+    assert_eq!(lost.bounds, [0., tiny]);
+    same(*lost.proof(), &d, &d);
+    assert_eq!(
+        ONE.div(lost).unwrap_err(),
+        Error::BoundaryQRDecisionUnresolved
+    );
+}
+
+#[test]
+fn signed_interval_products() {
+    let span = |a, b| Interval::between(&D::from_f64(a), &D::from_f64(b)).unwrap();
+    let x = span(-2., 3.);
+    let y = span(-4., 5.);
+    assert_eq!(x.mul(y).unwrap(), span(-12., 15.));
+    assert_eq!(x.neg(), span(-3., 2.));
+    assert_eq!(
+        span(2., 4.).reciprocal().unwrap().mul(x).unwrap(),
+        span(-1., 1.5)
+    );
+    assert_eq!(
+        x.reciprocal().unwrap_err(),
+        Error::BoundaryQRDecisionUnresolved
+    );
+}

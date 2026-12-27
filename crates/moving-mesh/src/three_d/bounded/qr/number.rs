@@ -1,15 +1,19 @@
 //! Binary64 pivot scores and separate outward enclosures for the same branch.
 
+use super::super::D;
+use super::directed::Interval;
 use super::{Error::BoundaryQRDecisionUnresolved as Unknown, Result};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Value {
     pub score: f64,
+    /// Display hull only. Never propagated to later proof operations.
     pub bounds: [f64; 2],
+    proof: Interval,
 }
 
-pub(super) const ZERO: Value = Value::point(0.);
-pub(super) const ONE: Value = Value::point(1.);
+pub(super) const ZERO: Value = Value::integer(0);
+pub(super) const ONE: Value = Value::integer(1);
 
 fn representable(x: f64) -> bool {
     x.is_normal() || x == 0.
@@ -17,15 +21,14 @@ fn representable(x: f64) -> bool {
 
 impl Value {
     pub(super) fn root(self) -> Result<Self> {
-        let [lo, hi] = self.positive()?.bounds;
-        Self::outward(self.score.sqrt(), lo.sqrt(), hi.sqrt())?.positive()
+        self.positive()?;
+        Self::paired(self.score.sqrt(), self.proof.root()?)?.positive()
     }
 
     /// Round a dyadic numerator divided by the common basis divisor.
     /// A rounded numerator is used only to locate a bracket. All
     /// comparisons, including the final midpoint test, use exact inputs.
-    pub(in super::super) fn rational(numerator: &super::super::D, divisor: u8) -> Result<Self> {
-        use super::super::D;
+    pub(in super::super) fn rational(numerator: &D, divisor: u8) -> Result<Self> {
         use std::cmp::Ordering::*;
         if !matches!(divisor, 1 | 3) {
             return Err(Unknown);
@@ -51,7 +54,7 @@ impl Value {
             let x = product(a)?;
             let side = x.cmp(numerator).map_err(|_| Unknown)?;
             if side == Equal {
-                return Ok(Self::point(a));
+                return Self::input(a);
             }
             let b = if side == Less {
                 a.next_up()
@@ -61,7 +64,7 @@ impl Value {
             let y = product(b)?;
             let other = y.cmp(numerator).map_err(|_| Unknown)?;
             if other == Equal {
-                return Ok(Self::point(b));
+                return Self::input(b);
             }
             if other != side {
                 let lo = a.min(b);
@@ -73,20 +76,28 @@ impl Value {
                     Equal if lo.to_bits() & 1 == 0 => lo,
                     Equal => hi,
                 };
-                return Ok(Self {
-                    score,
-                    bounds: [lo, hi],
-                });
+                let raw = Interval::enclose(numerator)?;
+                let proof = if divisor == 1 {
+                    raw
+                } else {
+                    raw.mul(Interval::integer(3).reciprocal()?)?
+                };
+                return Self::paired(score, proof);
             }
             a = b;
         }
         Err(Unknown)
     }
 
-    pub(super) const fn point(x: f64) -> Self {
+    pub fn proof(&self) -> &Interval {
+        &self.proof
+    }
+
+    pub(super) const fn integer(n: u32) -> Self {
         Self {
-            score: x,
-            bounds: [x, x],
+            score: n as f64,
+            bounds: [n as f64; 2],
+            proof: Interval::integer(n),
         }
     }
 
@@ -94,20 +105,18 @@ impl Value {
         if !representable(x) {
             return Err(Unknown);
         }
-        Ok(if x == 0. { ZERO } else { Self::point(x) })
+        Self::paired(x, Interval::enclose(&D::from_f64(x))?)
     }
 
-    fn outward(score: f64, lo: f64, hi: f64) -> Result<Self> {
-        if !(lo <= hi && lo.is_finite() && hi.is_finite() && representable(score)) {
+    fn paired(score: f64, proof: Interval) -> Result<Self> {
+        if !representable(score) {
             return Err(Unknown);
         }
-        let bounds = [lo.next_down().min(score), hi.next_up().max(score)];
-        if bounds.iter().any(|x| !x.is_finite()) {
-            return Err(Unknown);
-        }
+        let [lo, hi] = proof.binary()?;
         Ok(Self {
             score: if score == 0. { 0. } else { score },
-            bounds,
+            bounds: [lo.min(score), hi.max(score)],
+            proof,
         })
     }
 
@@ -126,6 +135,7 @@ impl Value {
         Self {
             score: -self.score,
             bounds: [-self.bounds[1], -self.bounds[0]],
+            proof: self.proof.neg(),
         }
     }
 
@@ -136,11 +146,7 @@ impl Value {
         if b == ZERO {
             return Ok(self);
         }
-        Self::outward(
-            self.score + b.score,
-            self.bounds[0] + b.bounds[0],
-            self.bounds[1] + b.bounds[1],
-        )
+        Self::paired(self.score + b.score, self.proof.add(b.proof)?)
     }
 
     pub(super) fn sub(self, b: Self) -> Result<Self> {
@@ -155,27 +161,20 @@ impl Value {
         if score == 0. && self.score != 0. && b.score != 0. {
             return Err(Unknown);
         }
-        let [a, u] = self.bounds;
-        let [c, v] = b.bounds;
-        Self::outward(
-            score,
-            (a * c).min(a * v).min(u * c).min(u * v),
-            (a * c).max(a * v).max(u * c).max(u * v),
-        )
+        Self::paired(score, self.proof.mul(b.proof)?)
     }
 
     /// The QR only divides by a positive norm, positive diagonal or vᵀv.
     pub(super) fn div(self, b: Self) -> Result<Self> {
-        let [c, v] = b.positive()?.bounds;
+        b.positive()?;
         if self == ZERO {
             return Ok(ZERO);
         }
-        let [a, u] = self.bounds;
         let score = self.score / b.score;
         if score == 0. && self.score != 0. {
             return Err(Unknown);
         }
-        Self::outward(score, (a / c).min(a / v), (u / c).max(u / v))
+        Self::paired(score, self.proof.mul(b.proof.reciprocal()?)?)
     }
 }
 
@@ -191,7 +190,7 @@ pub(super) fn dot(a: &[Value], b: &[Value]) -> Result<Value> {
 /// lower bound on each square of an interval containing the origin.
 pub(super) fn norm(xs: impl IntoIterator<Item = Value>) -> Result<Value> {
     let (mut scale, mut sum) = (0_f64, 1_f64);
-    let (mut lo, mut hi) = (0_f64, 0_f64);
+    let mut proof = Interval::integer(0);
     for x in xs {
         if x == ZERO {
             continue;
@@ -210,18 +209,7 @@ pub(super) fn norm(xs: impl IntoIterator<Item = Value>) -> Result<Value> {
                 sum += squared;
             }
         }
-        let [l, h] = x.bounds;
-        let min = l.max(-h).max(0.);
-        let max = h.max(-l);
-        lo = (lo + (min * min).next_down().max(0.)).next_down().max(0.);
-        hi = (hi + (max * max).next_up()).next_up();
+        proof = proof.add(x.proof.square()?)?;
     }
-    if hi == 0. {
-        return Ok(ZERO);
-    }
-    // A computed zero can also be the result of cancellation. Keep its
-    // uncertainty so that callers cannot certify a division by that tail.
-    let mut norm = Value::outward(scale * sum.sqrt(), lo.sqrt(), hi.sqrt())?;
-    norm.bounds[0] = norm.bounds[0].max(0.);
-    Ok(norm)
+    Value::paired(scale * sum.sqrt(), proof.root()?)
 }
