@@ -4265,3 +4265,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **08:41 UTC · Codex in Orca (user)**
 
 > can we recover plot of original paperbor V.Springel 2026  fig 15?
+
+**09:41 UTC · Codex in Orca (user)**
+
+> meke in parallel the full openmhd-rs sortware and modules architecture diagram
