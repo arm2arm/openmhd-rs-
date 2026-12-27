@@ -108,3 +108,29 @@ operators and their comparisons.
 | B-ADJOINT | admissible | 2 |
 | B-ADJOINT | map | 6 |
 | B-ADJOINT | zero-column-rhs | 1 |
+
+## Can the comparison detect bad exports?
+
+The [first revision](FIT_CORRECTION_REVIEW.md) could accept a spurious
+normal magnetic field from a small affine offset. The [independent review
+of the correction](FIT_EXACT_REVIEW.md) covers `bc87365b` and all 235
+reference bindings. This was the version used for the comparison controls.
+Preflight `om-fitck-cf65f5f6-preflight.1` produced receipt SHA-256
+`07a7882c3f770d7a5d2431d26fb23eaa26592a4191f85a792a4a312688cd9531`.
+The jobs used the fit image and resource settings above. One interrupted
+upload resumed on its original workflow.
+
+Each workflow first compared an unaltered reference copy. All such
+comparisons succeeded. The comparison then rejected every deliberately
+damaged copy for the registered reason. This covers the 36 original and
+14 additional mutations, including the affine offset and two encodings
+of tiny input differences. The [receipts and reports](records/controls.json.xz)
+and [replay](control_report.py) bind these controls to their reference
+hashes. No compiled fit or adjoint candidate was evaluated.
+
+<!-- replay: python3 control_report.py -->
+
+| Family | Distinct references | Faults detected |
+|:---|---:|---:|
+| B-FIT | 12 | 32 |
+| B-ADJOINT | 7 | 18 |
