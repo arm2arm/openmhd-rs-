@@ -18,9 +18,10 @@ CFL_STOPS = {'om26-nsw24fc6-g2-lead-6.1': 1083, 'om26-nsw24fc6-g2-phase-6.1': 10
 SHAPE_STOP = 'om26-vsh27p-path-order.1'
 FIXTURE_STOP = 'om26-exd27p-replay.1'
 STREAM_STOP = 'om26-xms27r192-stream-64-192-192.1'
+STRAIN_STOP = 'om26-str27r-collision-256-16.1'
 CAPACITY_STOP = 'om26-rect27s-seed-32.1'
 SQUARE_FIXTURE = 'om26-sqf27p-receipt.1'
-VERDICTS = {SQUARE_FIXTURE: 1, CAPACITY_STOP: 1, STREAM_STOP: 1,
+VERDICTS = {SQUARE_FIXTURE: 1, CAPACITY_STOP: 1, STREAM_STOP: 1, STRAIN_STOP: 1,
             'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1, FIXTURE_STOP: 1,
             **dict.fromkeys(PARSER_STOPS, 1), **dict.fromkeys(CFL_STOPS, 1)}
 CAMPAIGNS = {
@@ -61,6 +62,10 @@ CAMPAIGNS = {
         'str27c': (5, 'Collision')},
     'benchmarks/cosmology/coupled-box/material/collision/strain/strain-controls/provenance.json': {
         'str27p': (6, 'Strain')},
+    'benchmarks/cosmology/coupled-box/material/collision/strain/rust-controls/provenance.json': {
+        'str27t': (35, 'sheet-force-tests')},
+    'benchmarks/cosmology/coupled-box/material/collision/strain/rows/provenance.json': {
+        'str27r': (6, None)},
     'benchmarks/cosmology/nonlinear-clock/opening/trajectories/controls/provenance.json': {
         'oat27p': (8, 'Opening')},
     'benchmarks/cosmology/nonlinear-clock/particle-clocks/controls/provenance.json': {
@@ -318,6 +323,12 @@ def verify_packet(directory, key, job, binaries):
                 and raw.splitlines()[-1] == b'Error: "material Picard solve failed to converge in 32 iterations"'
                 and b'\nSTATE 172 ' in raw and b'\nSTEP 173 ' not in raw and b'\nEND ' not in raw,
                 f'{name}: expected the recorded step 173 stop')
+    if name == STRAIN_STOP:
+        require(job['args'] == ['timeout', '1800', './solver', 'strain-collision', '256', '16']
+                and raw.splitlines()[-1] == b'Error: "collision Picard iteration failed to converge"'
+                and raw.splitlines()[-2].startswith(b'STEP 1257 ')
+                and b'\nSTEP 1258 ' not in raw and b'\nEND ' not in raw,
+                f'{name}: expected the recorded step 1258 stop')
     if name == SHAPE_STOP:
         require(job['args'] == ['python3', '-B', 'test_shape.py', 'Shape.test_path_order', '-v']
                 and b'AssertionError: 0.0 not greater than 0.0001' in raw

@@ -1078,6 +1078,24 @@ def collision():
                 checked_pairs=33*len(expected), passed=report["passed"])
 
 
+def strain_collision():
+    folder = COSMOLOGY / "coupled-box/material/collision/strain"
+    saved = json.loads((folder/"stopped.json").read_bytes())
+    report = json.loads(run(folder, ["stopped.py"], 1))
+    compare_record(report, saved, "strain collision")
+    stop = "collision-256-16"
+    complete = {f"collision-{n}-{rate}" for n in (64, 128, 256) for rate in (16, 32)} - {stop}
+    require(report["passed"] is False and set(report["cases"]) == complete
+            and set(report["failed"]) == {stop} and len(report["comparisons"]) == 5,
+            "strain collision inventory")
+    failure = report["failed"][stop]
+    require(failure["failed_step"] == 1258 and failure["completed_steps"] == 1257
+            and failure["last_saved_frame"] == 1152 and failure["pairs"] == 10,
+            "changed strain collision stop")
+    return dict(passed=False, complete=len(complete), failed_step=failure["failed_step"],
+                checked_pairs=33*len(complete)+failure["pairs"])
+
+
 def stream(full):
     folder = COSMOLOGY / "coupled-box/material/crossing"
     releases = (98, 128)
@@ -1484,7 +1502,7 @@ if __name__ == "__main__":
                           tube_faces=tube_faces(), induction=induction(64),
                           rectangular=rectangular("32"), tube_launch=tube_launch(),
                           extension=extension(), balanced=balanced(18), strip=strip_compatibility(),
-                          square_launch=square_launch(), collision=collision(),
+                          square_launch=square_launch(), collision=collision(), strain_collision=strain_collision(),
                           material_budget=material_budget(),
                           stream=stream(args.material_paths), relaxed=relaxed(args.material_paths),
                           refined=refined(args.material_paths), cloud_pairs=cloud_pairs(),

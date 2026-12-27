@@ -85,6 +85,16 @@
     "jobs": 6
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/collision/strain/rows/provenance.json",
+    "sha256": "18c9918124e5cf566464e6b80396468a264a3413c199ce7baae3eee6fab69e5b",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/collision/strain/rust-controls/provenance.json",
+    "sha256": "fa881efd56cc8fd7d3e0351923bcfe3b0365d5b09d7f5739e2ddb5f876f3a1a7",
+    "jobs": 35
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/collision/strain/strain-controls/provenance.json",
     "sha256": "798820c5912bebf42745f0ebb6347ad37e0acb9e77c381076308b0f0a87fa362",
     "jobs": 6
