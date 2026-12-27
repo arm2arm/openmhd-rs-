@@ -361,6 +361,8 @@ add `--volume-fft` to recompute the gas assignment, deformation
 work and the [120 site force comparisons](../cosmology/volume-expansion/sites/SPLIT.md).
 The same option refits the four time-mean gas profiles and remaps
 the two [matched blast seeds and six 8³ and 16³ endpoints](../m2/c03/live-blast/RESULTS.md).
+It also compares the [five matched CT tables](../m2/c03/live-blast/clocks/RESULTS.md)
+at two linear reconstruction timesteps and with an 8³ donor-cell control.
 It also recomputes the [late clock decisions](../cosmology/nonlinear-clock/softening/histories/SHORT.md)
 from their signed shell statistics and verifies the eight launch records. The
 standard-library replay checks the dust crossings independently and

@@ -509,7 +509,17 @@ def gas_blast(last, recompute):
         if level == last:
             break
         require(saved["passed"], "blast prerequisite "+level)
-    return dict(cases=len(previous), failed=saved["failed"], remap=recompute)
+    clocks = folder/"clocks"
+    reference = json.loads((clocks/"references.json").read_bytes())
+    if recompute:
+        compare_record(json.loads(run(clocks, ["clocks.py"])), reference, "blast CT clocks")
+    tables = reference["original"]
+    require(reference["passed"] and not reference["failed"]
+            and reference["original_sha256"] == sha256((folder/"through-16.json").read_bytes()).hexdigest()
+            and {n: len(row["cases"]) for n, row in tables.items()} == {"8": 3, "16": 2}
+            and all(row["passed"] and all(case["magnetic_sign"] == -1 for case in row["cases"].values())
+                    for row in tables.values()), "blast CT motion comparisons")
+    return dict(cases=len(previous), failed=saved["failed"], remap=recompute, ct_tables=5)
 
 
 def moving_magnetic():

@@ -1,0 +1,104 @@
+{
+  "revision": "fc48792bd944458100f8c8fb730c57783e4f0cff",
+  "runs": {
+    "half_and_native": {
+      "archived_sha256": "acf7f53de72229971f49404a082260e625b3c0968244bbc98e9fe8fb1e101001",
+      "args": [
+        "python3",
+        "-B",
+        "test_clocks.py",
+        "Clocks.test_half_and_native",
+        "-v"
+      ],
+      "command_sha256": "a4eb069a085617ce0a2785beb8649166cb4f8bbb8727b5fbaa2d5e99af6bb042",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:10 AM UTC 2026",
+      "group": "hbl27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "clocks.py": "b149251713082815e8945abd4b82c02e9baf8b0835bbf90350c7b0e0c7b46f9e",
+        "live_blast.py": "757cabef4e1025087a296a1fec615dc08f768999c8fb1b250b882f8b464d1eb7",
+        "test_clocks.py": "3b6b40e251d6b232da7dfae919631b4e0576e5fdb229ce549174387d4d96776c"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27q-half-and-native.1",
+      "output_sha256": "acf7f53de72229971f49404a082260e625b3c0968244bbc98e9fe8fb1e101001",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:10 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "receipt_identity": {
+      "archived_sha256": "c79d6f6447db128be78c64fe96602783d96607e5a5e4c4ea55f867021988e921",
+      "args": [
+        "python3",
+        "-B",
+        "test_clocks.py",
+        "Clocks.test_receipt_identity",
+        "-v"
+      ],
+      "command_sha256": "0a1ff2c1946aa6c6d97b46e9f51f859082548b0cb3a64faafcda7b0bc66d6c7e",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:12 AM UTC 2026",
+      "group": "hbl27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "clocks.py": "b149251713082815e8945abd4b82c02e9baf8b0835bbf90350c7b0e0c7b46f9e",
+        "live_blast.py": "757cabef4e1025087a296a1fec615dc08f768999c8fb1b250b882f8b464d1eb7",
+        "test_clocks.py": "3b6b40e251d6b232da7dfae919631b4e0576e5fdb229ce549174387d4d96776c"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27q-receipt-identity.1",
+      "output_sha256": "c79d6f6447db128be78c64fe96602783d96607e5a5e4c4ea55f867021988e921",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:12 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_changes": {
+      "archived_sha256": "6b0469ae7e3cfa362a6f65ef998001714dc4d0bb43abd40392c39589a1cd9c52",
+      "args": [
+        "python3",
+        "-B",
+        "test_clocks.py",
+        "Clocks.test_signed_changes",
+        "-v"
+      ],
+      "command_sha256": "c5f100ce3e45ca7ee336348575ef5caee55eb59b4c84373293f90b3dbeba62a3",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:08 AM UTC 2026",
+      "group": "hbl27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "clocks.py": "b149251713082815e8945abd4b82c02e9baf8b0835bbf90350c7b0e0c7b46f9e",
+        "live_blast.py": "757cabef4e1025087a296a1fec615dc08f768999c8fb1b250b882f8b464d1eb7",
+        "test_clocks.py": "3b6b40e251d6b232da7dfae919631b4e0576e5fdb229ce549174387d4d96776c"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27q-signed-changes.1",
+      "output_sha256": "6b0469ae7e3cfa362a6f65ef998001714dc4d0bb43abd40392c39589a1cd9c52",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

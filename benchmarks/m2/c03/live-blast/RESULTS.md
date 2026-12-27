@@ -6,6 +6,8 @@ fixed sites, gas-driven planes reduced the magnetic-vector L₁
 difference from the matched Athena++ constrained-transport (CT)
 solution by **4.13% at 8³ and 3.69% at 16³**. The limited-face
 RMS divergence increased at both resolutions.
+The [clock comparison](clocks/RESULTS.md) repeats the remap against
+both recorded linear CT clocks and the 8³ donor-cell control.
 
 ## Initial state
 

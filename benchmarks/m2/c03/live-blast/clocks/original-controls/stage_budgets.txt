@@ -1,0 +1,6 @@
+test_stage_budgets (__main__.LiveBlast.test_stage_budgets) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

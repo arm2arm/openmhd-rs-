@@ -1,0 +1,6 @@
+test_budget (__main__.References.test_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

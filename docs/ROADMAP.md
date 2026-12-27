@@ -691,6 +691,9 @@ by 4.13% and 3.69%. All three raw RMS divergences rose at 8³.
 At 16³ only the limited-face measure rose, by 8.19%. Connectivity
 stayed fixed. The hot fraction halved from 1/64 to 1/128, so these
 two grids do not establish a convergence order.
+The [second CT clock](../benchmarks/m2/c03/live-blast/clocks/RESULTS.md)
+gave a 3.6900% reduction at 16³, compared with 3.6922% on the
+original clock. The 8³ donor-cell control gave a 2.50% reduction.
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 
