@@ -8,6 +8,8 @@ use mhd_vector_pot::{
 use moving_mesh::parallel::with_threads;
 use std::f64::consts::{FRAC_PI_2, PI, TAU};
 
+#[path = "sheet_onset/cadence.rs"]
+mod cadence;
 #[path = "sheet_onset/dyadic.rs"]
 mod dyadic;
 #[path = "sheet_onset/limits.rs"]
@@ -24,7 +26,7 @@ const K: f64 = 2. * TAU / L;
 const EPSILON: f64 = 0.01;
 const AMPLITUDE: f64 = 0.02 * C0;
 const COLUMNS: &str = "t steps density pressure q reynolds maxwell gravity viscous alpha kinetic magnetic potential cooled viscous_heat rho_min rho_max p_min p_max budget net_gravity gravity_balance mean_b centred face variance variance_y blend_work blend_peak";
-const USAGE: &str = "sheet-onset g2|g53 axis|lead|phase 6|12|18, limits g2|g53 lead|phase, dyadic g2|g53 axis|lead|phase 256|512 6|12|18, or trace g2|g53 axis|lead|phase 256|512 6";
+const USAGE: &str = "sheet-onset g2|g53 axis|lead|phase 6|12|18, limits g2|g53 lead|phase, dyadic g2|g53 axis|lead|phase 256|512 6|12|18, or trace|cadence g2|g53 axis|lead|phase 256|512 6";
 
 #[derive(Clone, Copy)]
 struct Case {
@@ -216,10 +218,8 @@ fn verified_checkpoint(sim: &ShearingBox) -> Result<String, String> {
 }
 
 fn run(args: &[String]) -> Result<(), String> {
-    if let [command, name, mode, cap, end] = args
-        && (command == "dyadic" || (command == "trace" && end == "6"))
-    {
-        return dyadic::run(name, mode, cap, end, command == "trace");
+    if let [command, name, mode, cap, end] = args {
+        return dyadic::run(name, mode, cap, end, dyadic::Series::parse(command, end)?);
     }
     let [name, mode, end] = args else {
         return Err(USAGE.into());

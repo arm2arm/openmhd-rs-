@@ -1,11 +1,39 @@
 //! Two starting caps for the same finite-amplitude sheet. Keep each halving
 //! for the rest of the trajectory and preserve every rejected stage.
-use super::{Blend, COLUMNS, Case, N, USAGE, digest, numbers, sample, verified_checkpoint};
+use super::{
+    Blend, COLUMNS, Case, N, USAGE, cadence, digest, numbers, sample, verified_checkpoint,
+};
 use mhd_vector_pot::shearing::{ContactRejection, ContactStep, ShearingBox, StageLimit};
 use std::io::{BufWriter, Write};
 
 const TICKS: u32 = 1 << 16;
 const SAMPLE: u32 = TICKS / 16;
+
+#[derive(Clone, Copy, PartialEq)]
+pub(super) enum Series {
+    Dyadic,
+    Trace,
+    Cadence,
+}
+
+impl Series {
+    pub fn parse(command: &str, end: &str) -> Result<Self, String> {
+        match (command, end) {
+            ("dyadic", "6" | "12" | "18") => Ok(Self::Dyadic),
+            ("trace", "6") => Ok(Self::Trace),
+            ("cadence", "6") => Ok(Self::Cadence),
+            _ => Err(USAGE.into()),
+        }
+    }
+
+    fn header(self) -> &'static str {
+        match self {
+            Self::Dyadic => "SHEET_DYADIC_V1",
+            Self::Trace => "SHEET_TRACE_V1",
+            Self::Cadence => "SHEET_CADENCE_V1",
+        }
+    }
+}
 
 struct Clock {
     ticks: u32,
@@ -106,7 +134,13 @@ fn record(
     .map_err(|e| e.to_string())
 }
 
-pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str, trace: bool) -> Result<(), String> {
+pub(super) fn run(
+    name: &str,
+    mode: &str,
+    cap: &str,
+    end: &str,
+    series: Series,
+) -> Result<(), String> {
     let case = Case::parse(name, mode, end)?;
     let mut clock = Clock::new(cap)?;
     let mut sim = case.start(N)?;
@@ -115,11 +149,8 @@ pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str, trace: bool) -> 
         .and_then(std::fs::read)
         .map_err(|e| e.to_string())?;
     let mut out = BufWriter::new(std::io::stdout().lock());
-    let header = if trace {
-        "SHEET_TRACE_V1"
-    } else {
-        "SHEET_DYADIC_V1"
-    };
+    let header = series.header();
+    let mut fine = (series == Series::Cadence).then(Blend::default);
     writeln!(
         out,
         "{header} {name} {mode} {cap} {end} {}",
@@ -127,12 +158,15 @@ pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str, trace: bool) -> 
     )
     .map_err(|e| e.to_string())?;
     writeln!(out, "COLUMNS {COLUMNS}").map_err(|e| e.to_string())?;
+    if let Some(fine) = &mut fine {
+        cadence::record(&mut out, &sim, 0, Some(fine))?;
+    }
     record(&mut out, &sim, &clock, &mut blend)?;
     let goal = TICKS * case.end as u32;
     while clock.ticks < goal {
         let report = |r: &ContactRejection| reject(&mut out, clock.steps + 1, r);
         let depth = clock.stride.trailing_zeros();
-        let trial = if trace {
+        let trial = if series != Series::Dyadic {
             sim.step_trace_contact_dyadic(clock.ceiling(), depth, report)
         } else {
             sim.step_contact_dyadic_traced(clock.ceiling(), depth, report)
@@ -141,6 +175,11 @@ pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str, trace: bool) -> 
         clock.commit(trial.dt, sim.snapshot().time, trial.rejected.len())?;
         accepted(&mut out, clock.steps, &trial)?;
         blend.observe_interval(trial.work, trial.dt)?;
+        if let Some(fine) = &mut fine {
+            fine.observe_interval(trial.work, trial.dt)?;
+            let boundary = clock.ticks.is_multiple_of(TICKS / 64);
+            cadence::record(&mut out, &sim, clock.steps, boundary.then_some(fine))?;
+        }
         if clock.ticks.is_multiple_of(SAMPLE) {
             record(&mut out, &sim, &clock, &mut blend)?;
             out.flush().map_err(|e| e.to_string())?;
@@ -164,6 +203,18 @@ pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str, trace: bool) -> 
 mod tests {
     use super::*;
     use mhd_vector_pot::shearing::StageWork;
+
+    #[test]
+    fn cadence_is_a_separate_short_measurement() {
+        assert!(Series::parse("cadence", "6") == Ok(Series::Cadence));
+        assert!(Series::parse("trace", "6") == Ok(Series::Trace));
+        assert!(Series::parse("dyadic", "18") == Ok(Series::Dyadic));
+        for end in ["06", "12", "18"] {
+            assert!(Series::parse("cadence", end).is_err());
+            assert!(Series::parse("trace", end).is_err());
+        }
+        assert!(Series::parse("other", "6").is_err());
+    }
 
     #[test]
     fn exact_boundaries_and_retained_halvings() -> Result<(), String> {
