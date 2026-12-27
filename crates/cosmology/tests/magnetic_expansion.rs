@@ -31,14 +31,18 @@ struct Strip {
 
 impl Strip {
     fn new(n: usize) -> Self {
+        Self::with_side(n, SIDE)
+    }
+
+    fn with_side(n: usize, side: usize) -> Self {
         let h = 1. / n as f64;
-        let width = SIDE as f64 * h;
+        let width = side as f64 * h;
         Self {
             n,
-            sites: (0..n * SIDE * SIDE)
+            sites: (0..n * side * side)
                 .map(|i| Generator3 {
                     id: CellId::new(EntityId::new(1, i as u64)),
-                    position: [i % n, i / n % SIDE, i / n / SIDE].map(|j| h * (j as f64 + 0.5)),
+                    position: [i % n, i / n % side, i / n / side].map(|j| h * (j as f64 + 0.5)),
                     winding: Image3::ZERO,
                 })
                 .collect(),
@@ -265,4 +269,56 @@ fn alfven_32() -> Result<()> {
 #[test]
 fn alfven_16_half_step() -> Result<()> {
     run(16, 64, EPS)
+}
+
+// Static decomposition of the initial induction rate. No source remap,
+// predictor, time step or endpoint is taken in these three controls.
+fn initial_rate(n: usize, side: usize) -> Result<()> {
+    let strip = Strip::with_side(n, side);
+    let gas = strip.initial(EPS)?;
+    let rates = gas.induction_rate_diagnostics()?;
+    let amplitude = START.sqrt() * GUIDE * TAU * EPS * strip.sinc();
+    let mut norm = 0.;
+    let mut dot_mode = [0.; 3];
+    let mut squares = [0.; 3];
+    for (i, site) in strip.sites.iter().enumerate() {
+        assert_eq!(site.id, gas.geometry().cells()[i].generator.id);
+        assert!(rates.geometry[i].iter().all(|x| x.abs() < 1e-14));
+        let exact = amplitude * (TAU * site.position[0]).cos();
+        norm += exact * exact;
+        let raw = rates.raw[i][1];
+        let target = rates.target[i][1];
+        let corrected = raw + rates.correction[i][1];
+        for (k, value) in [raw, target, corrected].into_iter().enumerate() {
+            assert!(value.is_finite());
+            dot_mode[k] += (value - exact) * exact;
+            squares[k] += (value - exact).powi(2);
+        }
+    }
+    let [raw, target, corrected] = dot_mode.map(|v| v / norm);
+    let [er, et, ec] = squares.map(|v| (v / norm).sqrt());
+    let residual = rates.solve.true_residual;
+    println!(
+        "RATE {n} {side} {raw:.17e} {target:.17e} {corrected:.17e} {er:.17e} {et:.17e} {ec:.17e} {residual:.17e}"
+    );
+    assert!(residual.is_finite() && residual <= 1e-9);
+    assert!([er, et, ec].iter().all(|x| x.is_finite()));
+    assert!(target > -1. && corrected > -1.);
+    assert_eq!(gas.time(), 0.);
+    Ok(())
+}
+
+#[test]
+fn alfven_initial_rate_16() -> Result<()> {
+    initial_rate(16, 4)
+}
+
+#[test]
+fn alfven_initial_rate_32() -> Result<()> {
+    initial_rate(32, 4)
+}
+
+#[test]
+fn alfven_initial_rate_32_wide() -> Result<()> {
+    initial_rate(32, 8)
 }
