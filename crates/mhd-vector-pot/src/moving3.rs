@@ -446,6 +446,8 @@ impl PredictorState3 {
 #[derive(Clone, Copy)]
 struct AcceptedStages<'a> {
     predictor: &'a [CellState3],
+    predictor_gas: &'a [mhd_core::Primitive],
+    corrector_gas: &'a [mhd_core::Primitive],
     field: &'a [Vec3],
     origin: AuxiliaryOrigin3,
     gauge_offset: Vec3,
@@ -3103,6 +3105,8 @@ impl PeriodicMhd3 {
         }
         let observed = capture(AcceptedStages {
             predictor: &trial,
+            predictor_gas: &closure_p.gas,
+            corrector_gas: &closure.gas,
             field: &closure_p.b,
             origin: op,
             gauge_offset: offset,
