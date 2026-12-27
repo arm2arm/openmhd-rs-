@@ -111,6 +111,18 @@ def recover(paper, source, out):
                 original.get_pixmap(matrix=pdf.Matrix(3, 3)).save(out/(panel+".png"))
             (out/filename).write_bytes(raw)
         require(len(rows) == 495, "unexpected vertex count")
+        # PyMuPDF assigns random resource names. Name only our two wrappers
+        # deterministically and leave the authors' content streams untouched.
+        wrappers = [obj for obj in layout.get_xobjects() if obj[2] == 0]
+        streams = layout.get_contents()
+        require(len(wrappers) == len(streams) == 2, "unexpected form inventory")
+        resources = []
+        for panel, stream in zip(PANELS, streams):
+            command = figure.xref_stream(stream)
+            (form,) = [xref for xref, name, *_ in wrappers if f"/{name} Do".encode() in command]
+            resources.append(f"/{panel} {form} 0 R")
+            figure.update_stream(stream, f"q /{panel} Do Q".encode())
+        figure.xref_set_key(layout.xref, "Resources", "<< /XObject << "+" ".join(resources)+" >> >>")
         figure.set_metadata(dict(title=TITLE, author=CREDIT, subject=PAPER+"#page=27 · CC BY 4.0"))
         figure.save(out/"figure-15.pdf", garbage=4, deflate=True, no_new_id=True)
         layout.get_pixmap(matrix=pdf.Matrix(4, 4)).save(out/"figure-15.png")
