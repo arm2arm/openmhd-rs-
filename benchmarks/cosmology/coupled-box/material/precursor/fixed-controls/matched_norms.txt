@@ -1,0 +1,6 @@
+test_matched_norms (__main__.Fixed.test_matched_norms) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

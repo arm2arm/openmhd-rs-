@@ -1,0 +1,197 @@
+{
+  "revision": "dbc8c978edf0a34aba9c222f95c836a01c2a87a0",
+  "runs": {
+    "archive_identity": {
+      "archived_sha256": "f339c7b8a3459a401731bd785f80f4d77648365ecc9366417321780dd7618938",
+      "args": [
+        "python3",
+        "-B",
+        "test_fixed.py",
+        "Fixed.test_archive_identity",
+        "-v"
+      ],
+      "command_sha256": "2085508fc1e9c2ab515d4f670f280571c002e0f5e63e18b1bedfc24263ca5a01",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:39:42 AM UTC 2026",
+      "group": "mfx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fixed.py": "c6f30b05db833be1e3f07e37863f9460f8c5ed3f6ab9b064b53350cd566576d2",
+        "test_fixed.py": "2935eaa8571352d4664a11c229cd7207a897c805fde32baeabf7e5d89124f125"
+      },
+      "memory": "1Gi",
+      "name": "om26-mfx27p-archive-identity.1",
+      "output_sha256": "f339c7b8a3459a401731bd785f80f4d77648365ecc9366417321780dd7618938",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:39:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "entropy_weighting": {
+      "archived_sha256": "cba7838333b6bde8e9a57f3dd418bd4a3024c36fbd11b7166e87e0d8f137930d",
+      "args": [
+        "python3",
+        "-B",
+        "test_fixed.py",
+        "Fixed.test_entropy_weighting",
+        "-v"
+      ],
+      "command_sha256": "de91b42cb89be3dd52486a3c50b204eb192adc39b364dd0e6c919300097e6f36",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:39:50 AM UTC 2026",
+      "group": "mfx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fixed.py": "c6f30b05db833be1e3f07e37863f9460f8c5ed3f6ab9b064b53350cd566576d2",
+        "test_fixed.py": "2935eaa8571352d4664a11c229cd7207a897c805fde32baeabf7e5d89124f125"
+      },
+      "memory": "1Gi",
+      "name": "om26-mfx27p-entropy-weighting.1",
+      "output_sha256": "cba7838333b6bde8e9a57f3dd418bd4a3024c36fbd11b7166e87e0d8f137930d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:39:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid_geometry": {
+      "archived_sha256": "92b9496045ae419973eda315df1b9939ae315de7035373c36c6242b046897ec3",
+      "args": [
+        "python3",
+        "-B",
+        "test_fixed.py",
+        "Fixed.test_invalid_geometry",
+        "-v"
+      ],
+      "command_sha256": "9f636f09ece1adedf3692b591c08d73c475cae5f5dd0edba0e6260a13cf6fe9e",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:39:46 AM UTC 2026",
+      "group": "mfx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fixed.py": "c6f30b05db833be1e3f07e37863f9460f8c5ed3f6ab9b064b53350cd566576d2",
+        "test_fixed.py": "2935eaa8571352d4664a11c229cd7207a897c805fde32baeabf7e5d89124f125"
+      },
+      "memory": "1Gi",
+      "name": "om26-mfx27p-invalid-geometry.1",
+      "output_sha256": "92b9496045ae419973eda315df1b9939ae315de7035373c36c6242b046897ec3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:39:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "matched_norms": {
+      "archived_sha256": "e5144c043dd7c87602b50fe9a16515b0f02e13eb9435c5f472c7bb317e0fa340",
+      "args": [
+        "python3",
+        "-B",
+        "test_fixed.py",
+        "Fixed.test_matched_norms",
+        "-v"
+      ],
+      "command_sha256": "02b7eff9895c3e536907af1cc5414ab8eca7252bce63a6208475416f41156a87",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:39:44 AM UTC 2026",
+      "group": "mfx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fixed.py": "c6f30b05db833be1e3f07e37863f9460f8c5ed3f6ab9b064b53350cd566576d2",
+        "test_fixed.py": "2935eaa8571352d4664a11c229cd7207a897c805fde32baeabf7e5d89124f125"
+      },
+      "memory": "1Gi",
+      "name": "om26-mfx27p-matched-norms.1",
+      "output_sha256": "e5144c043dd7c87602b50fe9a16515b0f02e13eb9435c5f472c7bb317e0fa340",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:39:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "periodic_overlap": {
+      "archived_sha256": "ec58fab32d9f36ff12888442c5138ce231dd4aef8bc4ec736faf1c4f6c2ecc62",
+      "args": [
+        "python3",
+        "-B",
+        "test_fixed.py",
+        "Fixed.test_periodic_overlap",
+        "-v"
+      ],
+      "command_sha256": "f3dfb88d91eb9951eeb6efeda4f68a491c1ea50c93c34d59764b8f6557337c58",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:39:49 AM UTC 2026",
+      "group": "mfx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fixed.py": "c6f30b05db833be1e3f07e37863f9460f8c5ed3f6ab9b064b53350cd566576d2",
+        "test_fixed.py": "2935eaa8571352d4664a11c229cd7207a897c805fde32baeabf7e5d89124f125"
+      },
+      "memory": "1Gi",
+      "name": "om26-mfx27p-periodic-overlap.1",
+      "output_sha256": "ec58fab32d9f36ff12888442c5138ce231dd4aef8bc4ec736faf1c4f6c2ecc62",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:39:49 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "velocity_variance": {
+      "archived_sha256": "7ceeecf5f711a5e0bc71bb0acc0670d4e28b82ea430f8fba30e40c2b623a7dd2",
+      "args": [
+        "python3",
+        "-B",
+        "test_fixed.py",
+        "Fixed.test_velocity_variance",
+        "-v"
+      ],
+      "command_sha256": "b92a5945dde2e1e08ba9d889febb55db224a630bb57b995eaffe0f57a73feea6",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:42:41 AM UTC 2026",
+      "group": "mfx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fixed.py": "c6f30b05db833be1e3f07e37863f9460f8c5ed3f6ab9b064b53350cd566576d2",
+        "test_fixed.py": "2935eaa8571352d4664a11c229cd7207a897c805fde32baeabf7e5d89124f125"
+      },
+      "memory": "1Gi",
+      "name": "om26-mfx27p-velocity-variance.1",
+      "output_sha256": "7ceeecf5f711a5e0bc71bb0acc0670d4e28b82ea430f8fba30e40c2b623a7dd2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:42:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
