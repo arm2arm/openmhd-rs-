@@ -1,0 +1,170 @@
+{
+  "revision": "df8aaefe20502231864d92df4dbbcb5cccc5714f",
+  "runs": {
+    "binding": {
+      "archived_sha256": "8ea747a4500c85143ed747272345a00350762372b4f5e579367175e0b4f5ccf8",
+      "args": [
+        "python3",
+        "-B",
+        "test_work.py",
+        "Work.test_binding",
+        "-v"
+      ],
+      "command_sha256": "962c9627acb30a32d9fb0bf944ed4695f5779644fa90f02ddae5573f62211a01",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:03:50 AM UTC 2026",
+      "group": "vwp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_work.py": "e2769bbbb5b4b7bc1d321537703d82273f991819386f26397d2c2b79b320e1ae",
+        "work.py": "b7d627740f9a00adb5962dd1afa0aee8a451f6a8d2de2b1339fd52e7aa93ad37"
+      },
+      "memory": "1Gi",
+      "name": "om26-vwp27p-binding.1",
+      "output_sha256": "8ea747a4500c85143ed747272345a00350762372b4f5e579367175e0b4f5ccf8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:03:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "direction": {
+      "archived_sha256": "b44a60da7cd60490a02f6c19d1df7aef9d491471d7f28fb6d0cb945044e45c76",
+      "args": [
+        "python3",
+        "-B",
+        "test_work.py",
+        "Work.test_direction",
+        "-v"
+      ],
+      "command_sha256": "4da3032ef5415acf5d65f9282e6a5ab68dbfba554a1b6e1b925f21f1777df804",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:03:47 AM UTC 2026",
+      "group": "vwp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_work.py": "e2769bbbb5b4b7bc1d321537703d82273f991819386f26397d2c2b79b320e1ae",
+        "work.py": "b7d627740f9a00adb5962dd1afa0aee8a451f6a8d2de2b1339fd52e7aa93ad37"
+      },
+      "memory": "1Gi",
+      "name": "om26-vwp27p-direction.1",
+      "output_sha256": "b44a60da7cd60490a02f6c19d1df7aef9d491471d7f28fb6d0cb945044e45c76",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:03:47 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "point_impulses": {
+      "archived_sha256": "ae71ac86cc9098db37cdeb11c778035a361b6339a5e4fcf134e81c9053368d5f",
+      "args": [
+        "python3",
+        "-B",
+        "test_work.py",
+        "Work.test_point_impulses",
+        "-v"
+      ],
+      "command_sha256": "6f6197292566b3d0a352ea402a2b9ae429df1d1936ec7ef597ec8a7abf2f3afc",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:03:54 AM UTC 2026",
+      "group": "vwp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_work.py": "e2769bbbb5b4b7bc1d321537703d82273f991819386f26397d2c2b79b320e1ae",
+        "work.py": "b7d627740f9a00adb5962dd1afa0aee8a451f6a8d2de2b1339fd52e7aa93ad37"
+      },
+      "memory": "1Gi",
+      "name": "om26-vwp27p-point-impulses.1",
+      "output_sha256": "ae71ac86cc9098db37cdeb11c778035a361b6339a5e4fcf134e81c9053368d5f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:03:54 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_paths": {
+      "archived_sha256": "b525ef75874d66af887097c9df188f89560df41a29353dc227ddb05236e418fe",
+      "args": [
+        "python3",
+        "-B",
+        "test_work.py",
+        "Work.test_signed_paths",
+        "-v"
+      ],
+      "command_sha256": "2c8d9afe425f66529c51b2bfe690cdc0ad3dc9a6faf09a4a7f97e1359202266b",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:03:46 AM UTC 2026",
+      "group": "vwp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_work.py": "e2769bbbb5b4b7bc1d321537703d82273f991819386f26397d2c2b79b320e1ae",
+        "work.py": "b7d627740f9a00adb5962dd1afa0aee8a451f6a8d2de2b1339fd52e7aa93ad37"
+      },
+      "memory": "1Gi",
+      "name": "om26-vwp27p-signed-paths.1",
+      "output_sha256": "b525ef75874d66af887097c9df188f89560df41a29353dc227ddb05236e418fe",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:03:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "telescope": {
+      "archived_sha256": "2ee3c1c0cf94fc47fa39966097e37ecbeb231659a4dd9772f021f37cf9a43ffc",
+      "args": [
+        "python3",
+        "-B",
+        "test_work.py",
+        "Work.test_telescope",
+        "-v"
+      ],
+      "command_sha256": "b516ae775657b23e4572401af4643a068d7ee2cc2e28799f76b10bb9751e75b4",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:03:52 AM UTC 2026",
+      "group": "vwp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_work.py": "e2769bbbb5b4b7bc1d321537703d82273f991819386f26397d2c2b79b320e1ae",
+        "work.py": "b7d627740f9a00adb5962dd1afa0aee8a451f6a8d2de2b1339fd52e7aa93ad37"
+      },
+      "memory": "1Gi",
+      "name": "om26-vwp27p-telescope.1",
+      "output_sha256": "2ee3c1c0cf94fc47fa39966097e37ecbeb231659a4dd9772f021f37cf9a43ffc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:03:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

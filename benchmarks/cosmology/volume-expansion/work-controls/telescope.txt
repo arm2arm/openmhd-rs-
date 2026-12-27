@@ -1,0 +1,6 @@
+test_telescope (__main__.Work.test_telescope) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

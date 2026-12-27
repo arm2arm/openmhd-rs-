@@ -62,3 +62,44 @@ records using NumPy for the Fourier calculation with
 `python3 -B assignment.py rows`. Keep signed discrepancies and
 report any absolute difference above 10⁻¹⁴. This reporting scale
 does not replace any force, work or physical acceptance limit.
+
+## What the archive shows
+
+All [five controls](assignment-controls/provenance.json) passed
+individually on REANA. The [replay](assignment.json) used Python
+3.12.13 and NumPy 2.5.5 for the 32 boundaries and 24 intervals.
+The largest absolute differences from the archived deposit energy
+and signed point diagonal were 6.08 × 10⁻¹⁸ and 1.74 × 10⁻¹⁸ or less.
+The reconstructed step work differed from the archived PM binding
+change by at most 7.18 × 10⁻¹⁸. All 11,232 pair distances exceeded
+0.3168, safely outside the spline support. Exactly 81 pairs per
+boundary lay inside the cutoff. The largest short point energy
+difference was below 2.16 × 10⁻²³.
+
+The following sums use the positive work sign for a decrease in
+binding energy. They cover the four-step offset runs on 30³.
+
+| Long-range contribution | Fixed | Expanding |
+|---|---:|---:|
+| Gas mass transfer | −1.02736e−10 | −2.56937e−11 |
+| Motion and deformation of gas weights | +1.13934e−9 | +2.84897e−10 |
+| Point motion before removing self binding | −5.75808e−12 | −3.60055e−13 |
+| Change of signed point diagonal | +1.27436e−11 | +7.96860e−13 |
+| Total PM work | +1.04359e−9 | +2.59640e−10 |
+| Endpoint PM face term minus gas mass transfer | −3.39908e−21 | −9.56301e−21 |
+
+Motion of the extended gas assignment contributes about 11.1 times
+the magnitude of the gas mass transfer, with opposite sign. Its
+unsigned sum over sites and steps is about four times its signed
+sum. In expansion, the total PM work of +2.59640 × 10⁻¹⁰ combines
+with −6.30149 × 10⁻¹¹ of short work to give +1.96625 × 10⁻¹⁰.
+The impulses supplied +3.30485 × 10⁻¹⁰. The [measured gap](RESULTS.md#energy-and-gas-transport)
+therefore persists when the entire PM assignment is included.
+
+Here `pm_face` multiplies each endpoint mass change by the negative
+mean of the two gathered aΦ values. Its closure checks the expansion
+of that product. The separate [trajectory reader](review.py) sums
+the actual face rows and checks mass incidence and total work.
+The agreement of the reconstructed **energies** leaves the spatial
+derivatives of the PM force and the short gas integrals to be tested
+separately. These measurements do not identify a unique energy update.

@@ -1,0 +1,6 @@
+test_signed_paths (__main__.Work.test_signed_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

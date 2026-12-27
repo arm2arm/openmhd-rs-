@@ -1,0 +1,6 @@
+test_spectral_quadratic (__main__.Assignment.test_spectral_quadratic) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
