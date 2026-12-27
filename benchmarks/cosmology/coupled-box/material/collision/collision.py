@@ -47,10 +47,11 @@ def inventory(meta, archives):
     return binary
 
 
-def packet(packed, job, binary, n, rate):
+def packet(packed, job, binary, n, rate, *, strain=False):
     require(n in SIDES and rate in RATES, "unregistered collision")
     name = key(n, rate)
-    args = ["timeout", "1800", "./solver", "collision", str(n), str(rate)]
+    verb = "strain-collision" if strain else "collision"
+    args = ["timeout", "1800", "./solver", verb, str(n), str(rate)]
     lfs = job["trailing_lfs_removed"]
     require(job["args"] == args and job["inputs"] == {"solver": binary}
             and type(job["return_code"]) is int and job["return_code"] == 0

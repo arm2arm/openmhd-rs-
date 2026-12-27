@@ -18,7 +18,7 @@ def require(ok, label):
         raise ValueError(label)
 
 
-def records(text, n, rate):
+def records(text, n, rate, *, strain=False):
     """Enforce the complete sample and step inventory, including the final pair."""
     require(n in (64, 128, 256) and rate in (16, 32), "unregistered collision")
     if isinstance(text, bytes):
@@ -39,7 +39,8 @@ def records(text, n, rate):
             row[0] = int(parts[0])
         return row
 
-    require(next(stream, "") == f"COLLISION_V1 {n} {rate} {steps}", "header")
+    header = "STRAIN_COLLISION_V1" if strain else "COLLISION_V1"
+    require(next(stream, "") == f"{header} {n} {rate} {steps}", "header")
     diagnostics, frames = {}, {}
     for j in range(steps+1):
         if j:
@@ -102,7 +103,24 @@ def state(cells):
     return result
 
 
-def pressure(i0, h0, h1, mass, dt):
+def strain_pressures(h0, h1, mass, dt):
+    """Reconstruct Q from positive jumps of strain against the two neighbours."""
+    n = len(h0)
+    require(n >= 3 and n == len(h1) and all(math.isfinite(x) and x > 0
+            for x in (*h0, *h1, mass, dt)), "strain domain")
+    midpoint = [(a+b)/2 for a, b in zip(h0, h1)]
+    rates = [2*max(0., a-b)/(dt*(a+b)) for a, b in zip(h0, h1)]
+    out = []
+    for i, c in enumerate(rates):
+        excess = max(0., c-rates[i-1], c-rates[(i+1) % n])
+        q = mass*midpoint[i]*excess**2
+        upper = mass*max(0., (h0[i]-h1[i])/dt)**2/midpoint[i]
+        require(math.isfinite(q) and 0 <= q <= upper*(1+1e-14), "strain bound")
+        out.append(q)
+    return out
+
+
+def pressure(i0, h0, h1, mass, dt, *, artificial=None):
     """Return P*, reversible ΔI, H, excess ΔI and predicted fractional ΔK."""
     require(min(i0, h0, h1, mass, dt) > 0, "pressure domain")
     dh = h1-h0
@@ -110,23 +128,27 @@ def pressure(i0, h0, h1, mass, dt):
     r = 1+z
     reversible = i0*z
     secant = -reversible/dh if dh else (GAMMA-1)*i0/h0
-    artificial = (2*mass/(h0+h1))*max(0., -dh/dt)**2
+    if artificial is None:
+        artificial = (2*mass/(h0+h1))*max(0., -dh/dt)**2
+    require(math.isfinite(artificial) and artificial >= 0 and (dh < 0 or artificial == 0),
+            "pressure outside compression")
     loss = -artificial*dh
     scale = 2*r/(1+r)
     return secant+scale*artificial, reversible, loss, scale*loss, 2*loss/((1+r)*i0)
 
 
-def pair(old, new, dt):
+def pair(old, new, dt, *, strain=False):
     """Use actual nodal drifts and the cyclic, non-diagonal inertia."""
     n = len(old)
     require(n == len(new) and dt > 0, "unmatched pair")
     mass = 1/n
     h0, h1 = widths(old), widths(new)
+    stresses = strain_pressures(h0, h1, mass, dt) if strain else [None]*n
     dq = [b[1]-a[1] for a, b in zip(old, new)]
     drift, forces, work, ratios, errors = [], [], [], [], []
     heats, excess, predicted = [], [], []
-    for (x, u, i0), (y, v, i1), a, b in zip(old, new, h0, h1):
-        p, reversible, heat, over, gain = pressure(i0, a, b, mass, dt)
+    for (x, u, i0), (y, v, i1), a, b, stress in zip(old, new, h0, h1, stresses):
+        p, reversible, heat, over, gain = pressure(i0, a, b, mass, dt, artificial=stress)
         forces.append(p)
         drift.append(abs((y-x)-dt*(u+v)/2))
         # The first form avoids subtracting two nearly equal positive energies
@@ -168,9 +190,9 @@ def limits(row, energy):
     require(abs(row["kinetic"]+row["internal"]-energy) <= 1e-11, "energy drift")
 
 
-def read(text, n, rate):
+def read(text, n, rate, *, strain=False):
     """Check all step summaries, all saved states and all 33 complete transitions."""
-    data, frames = records(text, n, rate)
+    data, frames = records(text, n, rate, strain=strain)
     for u, v in zip(frames[0], initial(n)):
         require(u[:2] == v[:2] and abs(u[2]-v[2]) <= 1e-14, "initial collision")
     snapshots = {j: state(cells) for j, cells in frames.items()}
@@ -204,7 +226,7 @@ def read(text, n, rate):
                         and abs(current["momentum"]) <= 1e-11, "frame balance")
                 compare(j, current, SNAPSHOT)
                 if j-1 in frames:
-                    result = pair(frames[j-1], frames[j], dt)
+                    result = pair(frames[j-1], frames[j], dt, strain=strain)
                     compare(j, result, PAIRED)
                     change = current["entropy"]-snapshots[j-1]["entropy"]
                     result["entropy_error"] = abs(change-result["predicted_entropy_change"])
