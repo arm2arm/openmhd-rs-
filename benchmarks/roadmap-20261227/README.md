@@ -183,10 +183,10 @@ on the recorded paths changed none of those decisions. At 128/768,
 merging pairs of layers before computing the compression source
 increased the post-fold change in K/K₀ from 0.620 to 1.845. Using
 the actual coarser trajectory brought it back to 0.664.
-The [paired pressure experiment](../cosmology/coupled-box/material/crossing/paired/PROTOCOL.md)
-keeps 128 live layers and 128 particles and applies the merged entropy
-source to adjacent pairs. The [first two clocks](../cosmology/coupled-box/material/crossing/paired/launch-98.json)
-were submitted after 30 Rust and nine Python checks passed.
+The [paired pressure experiment](../cosmology/coupled-box/material/crossing/paired/RESULTS.md)
+kept 128 live layers and 128 particles. At both clocks, pre-fold
+excess heat increased from 2.49% to 8.91%. The change of trajectory
+offset 9.73% of the direct increase in the mass-weighted K source.
 The [power comparison](../cosmology/coupled-box/material/POWER.md)
 uses 30 earlier fixed-cell records and retains the differences
 between signed and absolute sums.
@@ -255,7 +255,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **2,337 REANA outputs in 153 manifests**
+[The inventory](inventory.json) covers **2,339 REANA outputs in 154 manifests**
 and 90 additional files tied to individual runs. Fourteen processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)

@@ -1347,10 +1347,12 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   raised the post-fold K change by 0.01175% at 128/768. All 751
   samples per side retained their jump verdicts. The much larger
   spatial and trajectory contributions have opposite signs. The
-  [paired pressure experiment](../benchmarks/cosmology/coupled-box/material/crossing/paired/PROTOCOL.md)
-  holds the number of gas layers and particles fixed while changing
-  the support of the dissipative pressure. Check both clocks before
-  mixed clocks, transport on deforming cells and rank migration.
+  [paired pressure experiment](../benchmarks/cosmology/coupled-box/material/crossing/paired/RESULTS.md)
+  kept 128 layers and 128 particles. Applying the dissipative pressure
+  to pairs raised pre-fold excess heat from 2.49% to 8.91% at both
+  clocks. The original 64-layer result was 8.95%. Check the post-fold
+  response before mixed clocks, transport on deforming cells and
+  rank migration.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse

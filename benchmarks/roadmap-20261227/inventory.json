@@ -105,6 +105,11 @@
     "jobs": 9
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/paired/rows/provenance.json",
+    "sha256": "4f54e4bf0dc3961d74d8c1a72d5e8cbc5efab3f4467b9935d38e3001018e6af3",
+    "jobs": 2
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/crossing/paired/rust-controls/provenance.json",
     "sha256": "6589320f46f8dc0998e31e99059ff54e360ff1c36e33689fd3cec713ff49e12c",
     "jobs": 30

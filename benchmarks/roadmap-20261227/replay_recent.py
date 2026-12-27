@@ -513,14 +513,62 @@ def check_launch(folder, filename, pin, prerequisite, controls, commands, group,
     return dict(submitted=len(commands), controls=sum(controls.values()))
 
 
-def paired_launch():
+def paired_material(last, full):
     folder = COSMOLOGY/"coupled-box/material/crossing/paired"
-    commands = {f"paired-128-{clock}-98": ["timeout", "1800", "./solver", "paired", "128", clock, "98"]
-                for clock in ("384", "768")}
-    return check_launch(folder, "launch-98.json",
-                        "b9eae0f3f620b197e75f9d1672b732858f5087b877e3c9be54fba271038498ec",
-                        "../refine/through-98.json", {"controls": 9, "rust-controls": 30},
-                        commands, "pac27r98", 1, "2Gi")
+    launches = {
+        98: "b9eae0f3f620b197e75f9d1672b732858f5087b877e3c9be54fba271038498ec",
+        128: "e7490d1cc7d83945d04241eaa3732485395150d1c007f20fcdd9d43279f62818",
+    }
+    meta = json.loads((folder/"rows/provenance.json").read_bytes())
+    prerequisite, previous = "../refine/through-98.json", None
+    inputs, released, stages = set(), set(), {}
+    for level, pin in launches.items():
+        name = f"launch-{level}.json"
+        commands = {f"paired-128-{clock}-{level}":
+                    ["timeout", "1800", "./solver", "paired", "128", clock, str(level)]
+                    for clock in ("384", "768")}
+        check_launch(folder, name, pin, prerequisite, {"controls": 9, "rust-controls": 30},
+                     commands, f"pac27r{level}", 1, "2Gi")
+        if level > last:
+            break
+        launch = json.loads((folder/name).read_bytes())
+        prerequisite = f"through-{level}.json"
+        blob = (folder/prerequisite).read_bytes()
+        report = json.loads(blob)
+        if full:
+            actual = json.loads(run(folder, ["paired.py", "rows", "--through", str(level)]))
+            compare_record(actual, report, f"paired material {level}")
+        require(report["through"] == level and report["passed"] and report["prior_sha256"] == previous
+                and report["cases"].keys() == commands.keys()
+                and report["revision"] == launch["revision"] == meta["revision"]
+                and report["binary"] == launch["binary"] == meta["binaries"]["sheet-force"],
+                "paired material release")
+        previous = sha256(blob).hexdigest()
+        for path, digest in report["native_pins"].items():
+            require(sha256((folder.parent/"refine"/(path+".json")).read_bytes()).hexdigest() == digest,
+                    "paired material reference "+path)
+        intervals = 0
+        for key, case in report["cases"].items():
+            job = meta["runs"][key]
+            count = level*case["clock"]//192
+            require(all(job[k] == v for k, v in launch["runs"][key].items() if k != "created_utc")
+                    and all(job[k] == case[k] for k in ("archived_sha256", "output_sha256"))
+                    and case["passed"] and case["steps"] == count and case["boundaries"] == count+1
+                    and case["prefix_sha256"].keys() == stages.keys()
+                    and len(case["iterations"]) == len(case["undamped_residual"]) == count
+                    and max(case["iterations"]) <= 32 and max(case["undamped_residual"]) <= 5e-13
+                    and case["scalar_crosscheck_max"] <= 1e-11
+                    and all(row["max_identity_error"] <= 1e-10 for row in case["response"].values()),
+                    "paired material "+key)
+            inputs.add(case["initial_sha256"])
+            released.add(key)
+            intervals += count
+        frames = len(report["physical_intervals"]["rows"])
+        require(frames == 2*max(0, 2*level-196), "paired interval coverage")
+        stages[str(level)] = dict(intervals=intervals, flank_samples=frames)
+    require(len(inputs) == 1 and str(last) in stages and released == meta["runs"].keys(),
+            "paired material stages")
+    return stages
 
 
 def gas_blast(last, recompute):
@@ -1319,7 +1367,8 @@ if __name__ == "__main__":
                           cadence=cadence(), volume_adjoint=volume_adjoint(),
                           archived_profiles=archived_profiles(args.volume_fft),
                           softening_launch=softening_launch(args.volume_fft),
-                          gas_blast=gas_blast("16", args.volume_fft), paired_launch=paired_launch(),
+                          gas_blast=gas_blast("16", args.volume_fft),
+                          paired_material=paired_material(98, args.material_paths),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("32"), tube_launch=tube_launch(),

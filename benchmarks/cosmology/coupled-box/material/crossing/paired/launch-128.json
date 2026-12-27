@@ -1,0 +1,54 @@
+{
+  "binary": "00be48505e117f50fdd497f4720e2c04bcbd870f8155f886cfec63f19d684615",
+  "controls": {
+    "controls": "52b127040a54e31f6a0097c324f67ad9752e33cf20c9ebe89eb5bb6a78767291",
+    "rust-controls": "6589320f46f8dc0998e31e99059ff54e360ff1c36e33689fd3cec713ff49e12c"
+  },
+  "prerequisite": "c622686055b1ebb3c06adcae4855b8cdaf7ff76b6309067a0269f6573673b712",
+  "protocol": "c0628ceb4856ca84949621bc89a7cbf3eb8ab9ea826e3f955b37b199b25e2d37",
+  "revision": "2c36f4ca4bc1c38a94e61edcf93c285c286fd5a1",
+  "runs": {
+    "paired-128-384-128": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "paired",
+        "128",
+        "384",
+        "128"
+      ],
+      "command_sha256": "b2639949949cc73d8353fa7ee55e4dbb4b599a371c820ace516ba9691969c385",
+      "cpu": 1,
+      "created_utc": "2026-12-27T11:20:05Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "00be48505e117f50fdd497f4720e2c04bcbd870f8155f886cfec63f19d684615"
+      },
+      "memory": "2Gi",
+      "name": "om26-pac27r128-paired-128-384-128.1",
+      "threads": 1
+    },
+    "paired-128-768-128": {
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "paired",
+        "128",
+        "768",
+        "128"
+      ],
+      "command_sha256": "35522bf72bf3ba26431ce86eb8037ba2a98ff6f723e025566cea80d845c90167",
+      "cpu": 1,
+      "created_utc": "2026-12-27T11:20:05Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "00be48505e117f50fdd497f4720e2c04bcbd870f8155f886cfec63f19d684615"
+      },
+      "memory": "2Gi",
+      "name": "om26-pac27r128-paired-128-768-128.1",
+      "threads": 1
+    }
+  }
+}
