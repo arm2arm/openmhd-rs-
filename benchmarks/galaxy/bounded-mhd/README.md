@@ -320,6 +320,30 @@ includes the 15 original names and four additional arithmetic checks.
 
 The directed preflight verified all 19 test names and the executable digest.
 
+The [complete receipts](records/serial/directed.json) bind each test to
+the corrected release executable. Three interrupted uploads resumed
+in their original workflows. The scaled-fit submission lacked its
+final acknowledgement and its original run returned the receipt.
+
+<!-- replay: python3 serial_controls.py directed -->
+
+Of 19 executed tests on the directed build, 19 passed and 0 failed.
+- `scalar-map` maximum absolute entry error 5.02672658454722516e-16
+- `vector-map` maximum absolute entry error 5.49941451033996033e-16
+- `interior-map` maximum absolute entry error 7.32053306862212594e-16
+The thin attempt gave a final pivot ratio in [1.37107187115560797e-17, 4.85372506643100153e-17] and a condition lower bound of 7.97940405193833120e16.
+
+The tenth pivot is positive, yet even the upper bound on its ratio
+is below the required 10⁻¹⁰. The fit correctly refused this thin
+geometry. The condition number also exceeds the limit of 10⁸.
+The three map errors are unchanged from the earlier build.
+
+This checks the isolated solver. Before exporting the full set of
+225 cases, the proof must also enclose the independent decimal
+replay at each step, propagating its outward rounding separately
+from the pivot scores. The fit comparisons, adjoints, projection
+and moving magnetic step remain open.
+
 ### Rejecting hidden maps
 
 The [schema for 31 rejected cases](fit-export/README.md) restricts
