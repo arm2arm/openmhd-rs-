@@ -155,6 +155,10 @@ limit and all recorded inputs, outputs and numerical checks are unchanged.
 
 ## Full-history reduction
 
+The [compact clock archive](CLOCKS.md) records the first completed
+trajectory and separates the offline bin audit from the full
+particle, spectrum and halo replay.
+
 After all five full jobs have supplied valid receipts, store them in
 the sibling `full/` receipt directory. Verify their command hashes,
 workflow IDs, resources, solver, script and initial data against the
