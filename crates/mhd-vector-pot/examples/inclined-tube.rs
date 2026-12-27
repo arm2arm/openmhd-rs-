@@ -13,6 +13,9 @@ use moving_mesh::three_d::{
 };
 use std::io::{self, Write};
 
+#[path = "inclined_tube/faces.rs"]
+mod faces;
+
 const N: u32 = 16;
 const SHORT: usize = 64;
 const CROSSING: usize = 1024;
@@ -36,7 +39,7 @@ fn potential([x, y, z]: Vec3) -> Vec3 {
     [-a, 0., 2. * a]
 }
 
-fn initialize(motion: &str) -> Result<PeriodicMhd3> {
+fn initialize(motion: &str, methods: CoupledMethods3) -> Result<PeriodicMhd3> {
     let (mesh, velocity) = match motion {
         "seed" | "fixed" => ([0.; 3], FLOW),
         "comoving" => (FLOW, FLOW),
@@ -60,11 +63,6 @@ fn initialize(motion: &str) -> Result<PeriodicMhd3> {
         mean_field: [0.; 3],
         reference_velocity: velocity,
         field_scale: SCALE,
-    };
-    let methods = CoupledMethods3 {
-        face: FaceReconstruction3::CartesianDriftHlld,
-        correction: InductionCorrection3::MeshScaledResidual,
-        ..CoupledMethods3::default()
     };
     let [u, v, w] = velocity;
     let energy = 1. / (GAMMA - 1.) + 0.5 * dot(velocity, velocity);
@@ -120,22 +118,39 @@ fn snapshot(out: &mut impl Write, sim: &PeriodicMhd3, step: usize) -> Result<()>
     Ok(())
 }
 
-fn run(motion: &str, crossing: bool) -> Result<()> {
-    let mut sim = initialize(motion)?;
+fn run(motion: &str, crossing: bool, experiment: Option<faces::Case>) -> Result<()> {
+    let methods = experiment.map_or_else(faces::baseline, |case| case.methods);
+    let mut sim = initialize(motion, methods)?;
+    if sim.face_reconstruction() != methods.face || sim.induction_correction() != methods.correction
+    {
+        return Err("unmatched tube method".into());
+    }
     let mut out = io::BufWriter::new(io::stdout().lock());
-    let (steps, cadence) = match (motion, crossing) {
-        ("seed", false) => (0, 8),
-        ("seed", true) => return Err("seed has no crossing".into()),
-        (_, false) => (SHORT, 8),
-        (_, true) => (CROSSING, SHORT),
+    let (steps, cadence) = match (motion, crossing, experiment) {
+        ("fixed", false, Some(case)) => (case.steps, SHORT),
+        (_, _, Some(_)) => return Err("face comparison requires fixed generators".into()),
+        ("seed", false, None) => (0, 8),
+        ("seed", true, None) => return Err("seed has no crossing".into()),
+        (_, false, None) => (SHORT, 8),
+        (_, true, None) => (CROSSING, SHORT),
     };
-    writeln!(out, "INCLINED_TUBE_V1 {motion} {N} {steps} {DT:.17e}")?;
+    if let Some(case) = experiment {
+        writeln!(out, "INCLINED_FACES_V1 {} {N} {steps} {DT:.17e}", case.name)?;
+    } else {
+        writeln!(out, "INCLINED_TUBE_V1 {motion} {N} {steps} {DT:.17e}")?;
+    }
     snapshot(&mut out, &sim, 0)?;
     for step in 1..=steps {
         if DT > sim.timestep_limit() {
             return Err("registered step exceeds CFL limit".into());
         }
-        let report = sim.step(DT)?;
+        let (report, jumps) = if experiment.is_some() {
+            let first = faces::measure(sim.primitives())?;
+            let (report, predictor) = sim.step_with_predictor(DT)?;
+            (report, Some([first, faces::predicted(&predictor)?]))
+        } else {
+            (sim.step(DT)?, None)
+        };
         for (stage, row) in [report.predictor, report.corrector].iter().enumerate() {
             writeln!(
                 out,
@@ -146,6 +161,14 @@ fn run(motion: &str, crossing: bool) -> Result<()> {
                 row.max_gcl_residual,
                 row.solve.true_residual
             )?;
+            if let Some(pair) = &jumps {
+                let (jump, weight, count) = pair[stage];
+                let fallback = report.face_reconstruction_fallbacks[stage];
+                writeln!(
+                    out,
+                    "J {step} {stage} {jump:.17e} {weight:.17e} {count} {fallback}"
+                )?;
+            }
         }
         if step.is_multiple_of(cadence) {
             snapshot(&mut out, &sim, step)?;
@@ -158,12 +181,20 @@ fn run(motion: &str, crossing: bool) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [verb, name, steps, threads] = args.as_slice()
+        && verb == "faces"
+    {
+        let case = faces::Case::parse(name, steps)?;
+        return moving_mesh::parallel::with_threads(threads.parse()?, || {
+            run("fixed", false, Some(case))
+        })?;
+    }
     let (motion, threads, crossing) = match args.as_slice() {
         [motion, threads] => (motion, threads, false),
         [motion, threads, flag] if flag == "--crossing" => (motion, threads, true),
-        _ => return Err("expected seed|fixed|comoving|boost THREADS [--crossing]".into()),
+        _ => return Err("expected seed|fixed|comoving|boost THREADS [--crossing] or faces PROFILE 64|512 THREADS".into()),
     };
-    moving_mesh::parallel::with_threads(threads.parse()?, || run(motion, crossing))?
+    moving_mesh::parallel::with_threads(threads.parse()?, || run(motion, crossing, None))?
 }
 
 #[cfg(test)]
