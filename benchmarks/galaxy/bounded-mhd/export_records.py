@@ -9,6 +9,7 @@ from records import HERE, PINS, read, read_tar, require, sha
 
 
 PIN = "4c437e4ad41299f83581b6840a4825476c8535f734d37f8469d2e1e43e426976"
+PARTIAL = "26f747e06c86879cce0985f05df5cc09e35d0b8750a06e8090b5a77510bfeeee"
 IMAGE = "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
 PREFIX = "om-fitex-d593ed78-"
 ROOT = HERE / "records"
@@ -68,9 +69,13 @@ def pilot(item):
     return p
 
 
-def check(rows, p, preflight):
-    require(rows.keys() == p["controls"].keys(), "complete control set")
-    for name, (case, expected) in p["controls"].items():
+def check(rows, p, preflight, *, partial=False):
+    if partial:
+        require(0 < len(rows) < len(p["controls"]) and rows.keys() < p["controls"].keys(), "partial inventory")
+    else:
+        require(rows.keys() == p["controls"].keys(), "complete control set")
+    for name in rows:
+        case, expected = p["controls"][name]
         item = rows[name]
         require(item["status"]["started"] >= preflight["status"]["ended"], name)
         files = completed(name, item)
@@ -92,7 +97,7 @@ def check(rows, p, preflight):
 
 def main():
     mode, *args = sys.argv[1:]
-    require(mode in ("preflight", "controls"), "mode")
+    require(mode in ("preflight", "controls", "partial"), "mode")
     path = ROOT / "export-preflight.json"
     if args and mode == "preflight":
         record = collect(Path(args[0]) / "preflight")
@@ -105,13 +110,25 @@ def main():
     if mode == "preflight":
         print("The schema preflight binds 31 rejected cases and 76 controls, including 42 intended rejections.")
         return
-    archive = ROOT / "export-controls.json.xz"
+    partial = mode == "partial"
+    archive = ROOT / ("export-pending.json.xz" if partial else "export-controls.json.xz")
     if args:
-        records = {name: collect(Path(args[0]) / name) for name in p["controls"]}
-        check(records, p, record)
+        records = {name: collect(Path(args[0]) / name) for name in p["controls"]
+                   if not partial or (Path(args[0]) / name / "out/verified").is_file()}
+        check(records, p, record, partial=partial)
         with archive.open("xb") as f:
             f.write(lzma.compress(json.dumps(records, sort_keys=True).encode()))
-    check(json.loads(lzma.decompress(archive.read_bytes())), p, record)
+    payload = archive.read_bytes()
+    if partial:
+        require(sha(payload) == PARTIAL, "partial archive digest")
+    rows = json.loads(lzma.decompress(payload))
+    check(rows, p, record, partial=partial)
+    if partial:
+        passed = sum(p["controls"][name][1] == "pass" for name in rows)
+        print(f"Of 76 controls, {len(rows)} have verified receipts, with {passed} allowed "
+              f"exports and {len(rows)-passed} intended rejections.")
+        print("Missing controls are " + ", ".join(f"`{k}`" for k in sorted(p["controls"].keys()-rows.keys())) + ".")
+        return
     print("All 34 accepted and 42 deliberately malformed exports gave the registered outcomes.")
 
 

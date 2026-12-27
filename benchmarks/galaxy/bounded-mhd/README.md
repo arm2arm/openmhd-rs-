@@ -237,3 +237,13 @@ The outcome of this preflight concerns the inventory only. To establish
 the results of the controls, require all baseline and tested bytes,
 including the altered reference where used, and one matching finished
 workflow per case.
+
+The [partial archive](records/export-pending.json.xz) preserves the
+receipts available on 27 December at 11:26 UTC. Counts below refer to
+that snapshot only. A workflow without a returned control report has
+no verdict. The full audit still requires all 76 cases.
+
+<!-- replay: python3 export_records.py partial -->
+
+Of 76 controls, 65 have verified receipts, with 33 allowed exports and 32 intended rejections.
+Missing controls are `decision-duplicate`, `decision-extra`, `decision-nonfinite`, `decision-underflow`, `kappa-Z-proof`, `kappa-omit-null`, `rho-proof-duplicate`, `rho-wrong-bounds`, `zero-empty-row`, `zero-raw-map`, `zero-scale-proof`.
