@@ -87,3 +87,22 @@ and three algebra cases in the magnetic integration test binary.
 <!-- replay: python3 frame_controls.py -->
 
 The layered frame preflight and all 12 individual controls passed.
+
+## Submitted pair
+
+The two jobs are `oc3-lfrpair7f01c6e-thermal.1` and
+`oc3-lfrpair7f01c6e-kinetic.1`. The thermal upload was interrupted.
+Only missing files were transferred, on the same workflow, with all
+sizes checked before starting. The remote wrapper verifies the contents
+of each executable and runner by SHA-256 before invocation. Both requests
+use the declared four CPUs and 16 GiB. Allocation requests alone cannot
+establish actual execution.
+
+The [paired report](frame_report.py) takes the private workflow download
+root as its argument at first collection. It requires the two original
+checkpoint hashes, the sample and placement pins, one selected test per
+mode, the time-zero save, final file comparison, named diagnostics, and
+consistent verdicts and exit codes. The nine physical digests and the
+two sets of diagnostic values must agree. Run `python3 -B frame_report.py`
+without arguments to read a sealed pair. An absent archive, incomplete
+output or timeout cannot qualify the mesh.

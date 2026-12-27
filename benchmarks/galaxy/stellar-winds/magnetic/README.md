@@ -89,3 +89,11 @@ Changing just the [atmosphere](GRADED.md) eliminates all 180 overfull
 supports per galaxy. The old disc still fails the field tests, including
 a reconstructed peak of 0.28642 μG. See the [replacement gas design](REDESIGN.md)
 and [isolated sampling protocol](LAYERED_DISC.md) for the next checks.
+
+The revised disc sample has 2,181,464 sites and preserves all 1,275,000
+stars and dark matter particles. After the first atmosphere proposal
+exhausted its site budget, the [volume-based rule](VOLUME_GRADE.md)
+placed 403,775 atmospheric sites. The [paired Voronoi and field
+screen](LAYERED_FRAME.md) checks those 2,585,239 gas sites before either
+matched control or magnetic evolution. Site generation alone does not
+establish resolution.
