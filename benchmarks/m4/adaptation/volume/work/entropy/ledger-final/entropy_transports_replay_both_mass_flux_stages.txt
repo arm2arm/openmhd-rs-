@@ -1,0 +1,6 @@
+
+running 1 test
+test ledger::entropy_transports_replay_both_mass_flux_stages ... VARIABLE faces=81 different=47 signs=[78, 75]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.07s
