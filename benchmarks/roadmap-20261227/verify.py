@@ -18,7 +18,9 @@ SHAPE_STOP = 'om26-vsh27p-path-order.1'
 FIXTURE_STOP = 'om26-exd27p-replay.1'
 STREAM_STOP = 'om26-xms27r192-stream-64-192-192.1'
 CAPACITY_STOP = 'om26-rect27s-seed-32.1'
-VERDICTS = {CAPACITY_STOP: 1, STREAM_STOP: 1, 'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1, FIXTURE_STOP: 1,
+SQUARE_FIXTURE = 'om26-sqf27p-receipt.1'
+VERDICTS = {SQUARE_FIXTURE: 1, CAPACITY_STOP: 1, STREAM_STOP: 1,
+            'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1, FIXTURE_STOP: 1,
             **dict.fromkeys(PARSER_STOPS, 1), **dict.fromkeys(CFL_STOPS, 1)}
 CAMPAIGNS = {
     'benchmarks/m2/inclined-tube/rectangular/capacity/provenance.json': {
@@ -44,6 +46,12 @@ CAMPAIGNS = {
         'ahp27p': (6, 'AdaptiveOverlap')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/controls/provenance.json': {
         'sah27p': (6, 'History')},
+    'benchmarks/discs/sheet-onset/balanced/square/first-controls/provenance.json': {
+        'sqf27p': (8, 'Square')},
+    'benchmarks/discs/sheet-onset/balanced/square/controls/provenance.json': {
+        'sqf27q': (8, 'Square')},
+    'benchmarks/discs/sheet-onset/balanced/square/rust-controls/provenance.json': {
+        'sqf27t': (25, 'sheet-onset-tests')},
     'benchmarks/discs/sheet-onset/balanced/strip/rust-controls/provenance.json': {
         'stp27t': (20, 'sheet-onset-tests')},
     'benchmarks/discs/sheet-onset/balanced/strip/controls/provenance.json': {
@@ -219,7 +227,7 @@ def campaign(meta, expected):
         args = job['args']
         if harness in meta.get('binaries', {}):
             options = ['--exact', '--nocapture']
-            if group in ('cld27t', 'iso27t') and key == 'gas_kick_is_atomic_and_preserves_thermal_state':
+            if group in ('cld27t', 'iso27t', 'tq27t') and key == 'gas_kick_is_atomic_and_preserves_thermal_state':
                 options.append('--ignored')  # This example explicitly reserves that test for REANA.
             require(args[0] == './solver' and args[2:] == options
                     and args[1].split('::')[-1] == key
@@ -272,6 +280,10 @@ def verify_packet(directory, key, job, binaries):
                 and b'AssertionError: 0.0 not greater than 0.0001' in raw
                 and raw.rstrip().endswith(b'FAILED (failures=1)'),
                 f'{name}: expected the original symmetric cancellation')
+    if name == SQUARE_FIXTURE:
+        require(job['args'] == ['python3', '-B', 'test_square.py', 'Square.test_receipt', '-v']
+                and b'ValueError: native completion' in raw and raw.rstrip().endswith(b'FAILED (errors=1)'),
+                f'{name}: expected rejection of the duplicate synthetic terminator')
     if name == FIXTURE_STOP:
         require(job['args'] == ['python3', '-B', 'test_extended.py', 'Extended.test_replay', '-v']
                 and b'max_abs_source_error' in raw and b"KeyError: 'error'" in raw

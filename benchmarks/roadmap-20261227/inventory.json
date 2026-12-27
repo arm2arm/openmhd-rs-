@@ -450,6 +450,21 @@
     "jobs": 58
   },
   {
+    "receipt": "benchmarks/discs/sheet-onset/balanced/square/controls/provenance.json",
+    "sha256": "0f85d82839edbc1ee7bee3f6a64e22ee24d8665915385e178092737e81e32890",
+    "jobs": 8
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/balanced/square/first-controls/provenance.json",
+    "sha256": "edc204ce6fc4486d7bc19d663dffe429f3e0d08977cb28b12388554350bf6f2f",
+    "jobs": 8
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/balanced/square/rust-controls/provenance.json",
+    "sha256": "7887f16a5b8cd66e9a362efd6255ca247c1f81058974f889199deebeceabc5ba",
+    "jobs": 25
+  },
+  {
     "receipt": "benchmarks/discs/sheet-onset/balanced/strip/controls/provenance.json",
     "sha256": "4f3d938182e8d7a1e9b092ca140624723b4576e224f8475ef8568170c090275d",
     "jobs": 7

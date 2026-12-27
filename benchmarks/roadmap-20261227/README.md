@@ -249,8 +249,8 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **2,223 REANA outputs in 143 manifests**
-and 90 additional files tied to individual runs. Thirteen processes exited
+[The inventory](inventory.json) covers **2,264 REANA outputs in 146 manifests**
+and 90 additional files tied to individual runs. Fourteen processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
 stopped at the input parser, before the first physical step.
@@ -262,6 +262,9 @@ The corrected check retains that cancellation and requires the
 analytic result on an asymmetric path.
 The [first synthetic sheet replay](../discs/sheet-onset/extended/first-controls/README.md)
 omitted a source residual. The corrected example and all its peers passed.
+The [first square receipt](../discs/sheet-onset/balanced/square/PROTOCOL.md#synthetic-receipt-correction-before-any-trajectory)
+incorrectly declared an extra newline after the completion digest.
+The reader rejected the fixture before any new history ran.
 The [expanding material solve](../cosmology/coupled-box/material/crossing/RESULTS.md#the-final-group-stopped-at-the-iteration-limit)
 exhausted its 32 iterations on the 64-layer coarse clock.
 The [original N = 32 tube seed](../m2/inclined-tube/rectangular/RESULTS.md)
