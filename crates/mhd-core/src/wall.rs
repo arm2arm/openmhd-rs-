@@ -92,6 +92,7 @@ pub enum Error {
     NonfiniteIncident,
     InvalidGeometry,
     NormalField,
+    RelativeVelocityUnresolved,
     VacuumEncounter(Probe),
     VacuumThresholdUnresolved(Probe),
     PressureUnresolved {
@@ -236,6 +237,18 @@ pub fn solve(q: Incident, expected: Owner, limits: Limits) -> Result<Exchange, E
     let a = vt[axis] * normal[axis];
     vt[axis] = 0.0;
     let state = pressure::solve(&q, a, limits)?;
+    for (j, &difference) in vt.iter().enumerate() {
+        if j != axis {
+            // Exact subtraction residual from TwoSum(v, -W). A relative
+            // velocity which lost an incident-scale term is unusable.
+            let v = q.gas.velocity[j];
+            let z = difference - v;
+            let tail = (v - (difference - z)) + (-q.wall[j] - z);
+            if !tail.is_finite() || tail.abs() > state.speed_limit {
+                return Err(Error::RelativeVelocityUnresolved);
+            }
+        }
+    }
     let star = Primitive {
         density: q.gas.density * state.ratio,
         velocity: vt,
@@ -268,7 +281,11 @@ pub fn solve(q: Incident, expected: Owner, limits: Limits) -> Result<Exchange, E
         torque: gas.torque.map(|x| -x),
         work: -gas.work,
     };
-    let emf = cross(std::array::from_fn(|i| q.wall[i] + vt[i]), star.magnetic);
+    // At a slip wall the lab tangential velocity is already available.
+    // Subtracting and adding W can destroy it in a large joint boost.
+    let mut lab_velocity = q.gas.velocity;
+    lab_velocity[axis] = q.wall[axis];
+    let emf = cross(lab_velocity, star.magnetic);
     let normal_emf = dot(normal, cross(vt, star.magnetic));
     if impulse[axis] == 0.0
         || !impulse

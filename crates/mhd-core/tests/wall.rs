@@ -45,9 +45,13 @@ fn contact_keeps_thermal_and_magnetic_pressure_distinct() {
     near(s.traction, 213.0 / 200.0, 1.0);
     near(s.normal_emf, 0.17, 1.0);
     assert_eq!(s.wall_flux.induction, [0.0; 3]);
-    // The true mixed-field speed is strictly between adjacent floats.
-    let c = (539.0_f64 / 300.0).sqrt();
-    assert!(s.cfl == c || s.cfl == c.next_up());
+    // Exact integer comparison at the common denominator 2^55.
+    let denom = 1_u128 << 55;
+    let scaled = |x: f64| (x * denom as f64) as u128;
+    assert!((1.0..2.0).contains(&s.cfl));
+    let threshold = 5 * denom.pow(2) + 3 * (scaled(0.2).pow(2) + scaled(0.3).pow(2));
+    assert!(3 * scaled(s.cfl).pow(2) >= threshold);
+    assert!(3 * scaled(s.cfl.next_down()).pow(2) < threshold);
     assert_eq!(s.root.bisections, 0);
 }
 
@@ -118,6 +122,57 @@ fn strong_shock_keeps_the_transformed_bracket() {
     let exponent = i32::from(root.expansions) - i32::from(root.bisections);
     assert_eq!(root.bracket[1] - root.bracket[0], 2.0_f64.powi(exponent));
     assert!(s.cfl >= -s.waves[0]);
+}
+
+fn check_weak_shock(a: f64) {
+    let mut q = incident(a);
+    q.gas.velocity = [a, 0.0, 0.0];
+    q.gas.magnetic = [0.0; 3];
+    let s = solve(q, q.owner, Limits::default()).unwrap();
+    // Gas Hugoniot gives 3 |s|^2 + 2 a |s| - a^2 - 5 = 0.
+    let exact = ((15.0 + 4.0 * a * a).sqrt() - a) / 3.0;
+    assert_eq!(s.branch, Branch::Shock);
+    near(-s.waves[0], exact, exact);
+    assert_eq!(s.waves[0], s.waves[1]);
+    assert!(s.cfl >= exact);
+}
+
+#[test]
+fn weak_shock_speed_near_contact() {
+    check_weak_shock(2.0_f64.powi(-43));
+}
+
+#[test]
+fn small_compression_has_the_gas_hugoniot_speed() {
+    check_weak_shock(2.0_f64.powi(-22));
+}
+
+#[test]
+fn weak_shock_speed_at_two_to_minus_fifty() {
+    check_weak_shock(2.0_f64.powi(-50));
+}
+
+#[test]
+fn large_wall_boost_cannot_drop_a_resolved_relative_velocity() {
+    let mut q = incident(0.0);
+    q.gas.velocity = [0.0, 1.0, 0.0];
+    q.wall = [0.0, 2.0_f64.powi(55), 0.0];
+    q.gas.magnetic = [0.0, 0.0, 1.0];
+    assert_eq!(
+        solve(q, q.owner, Limits::default()).unwrap_err(),
+        Error::RelativeVelocityUnresolved
+    );
+}
+
+#[test]
+fn lab_emf_retains_a_small_slip_component() {
+    let mut q = incident(0.0);
+    q.gas.velocity = [0.0, 2.0_f64.powi(-45), 0.0];
+    q.wall = [0.0, 1024.0, 0.0];
+    q.gas.magnetic = [0.0, 0.0, 1.0];
+    let s = solve(q, q.owner, Limits::default()).unwrap();
+    assert_eq!(s.emf, [q.gas.velocity[1], 0.0, 0.0]);
+    assert_eq!(s.normal_emf, -1024.0);
 }
 
 #[test]

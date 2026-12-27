@@ -12,6 +12,7 @@ pub(super) struct Solution {
     pub traction: f64,
     pub waves: [f64; 2],
     pub cfl: f64,
+    pub speed_limit: f64,
 }
 
 struct Curve {
@@ -156,6 +157,7 @@ pub(super) fn solve(q: &Incident, a: f64, limits: Limits) -> Result<Solution, Er
             waves: [0.0; 2],
             probe: None,
             cfl: curve.signs.contact_ceiling(cf).ok_or(incident_error)?,
+            speed_limit: tolerance(curve.cf.0),
         });
     }
 
@@ -253,10 +255,24 @@ pub(super) fn solve(q: &Incident, a: f64, limits: Limits) -> Result<Solution, Er
             }
             let thermal = p + x * (5.0 * p + m * h * h);
             let traction = p + m + x * (5.0 * p + (6.0 + h) * m);
-            let speed = a / h;
-            let x_low = Range::point(lo);
-            let min_h = x_low * Range::point(3.0) / (Range::point(1.0) + x_low);
-            let bound = (target / min_h).1;
+            // Cancel x in a_wave(x)/h(x) before rounding. A tiny shock
+            // can pass the incident-scale residual test even if its h
+            // has a large relative error. Enclose the speed separately.
+            let speed = (1.0 + x)
+                * ((5.0 * p + (6.0 + h) * m) / (3.0 * q.gas.density * (1.0 + 4.0 * x))).sqrt();
+            let f = Range::point;
+            let h_span = f(3.0) * bracket / (f(1.0) + bracket);
+            let factor = f(5.0) * curve.p + (f(6.0) + h_span) * curve.m;
+            let denom = f(3.0) * curve.rho * (f(1.0) + f(4.0) * bracket);
+            let speeds = (f(1.0) + bracket) * (factor / denom).sqrt();
+            if !speeds.valid()
+                || speed < speeds.0
+                || speed > speeds.1
+                || (speeds.1 - speeds.0).next_up() > speed_limit
+            {
+                continue;
+            }
+            let bound = speeds.1;
             (Branch::Shock, r, thermal, traction, [-speed; 2], bound)
         } else {
             let t = point;
@@ -298,6 +314,7 @@ pub(super) fn solve(q: &Incident, a: f64, limits: Limits) -> Result<Solution, Er
             traction,
             waves,
             cfl,
+            speed_limit,
         });
     }
     Err(unresolved(stage, expansions, max_steps))
