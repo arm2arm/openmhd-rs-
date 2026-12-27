@@ -1350,9 +1350,12 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   [paired pressure experiment](../benchmarks/cosmology/coupled-box/material/crossing/paired/RESULTS.md)
   kept 128 layers and 128 particles. Applying the dissipative pressure
   to pairs raised pre-fold excess heat from 2.49% to 8.91% at both
-  clocks. The original 64-layer result was 8.95%. Check the post-fold
-  response before mixed clocks, transport on deforming cells and
-  rank migration.
+  clocks. The original 64-layer result was 8.95%. After the fold,
+  live motion offset 99.5% of the increase predicted on the original
+  paths. Native entropy and jump ranges overlapped on 140 of 188
+  and 279 of 375 samples per side. The [same physical intervals](../benchmarks/cosmology/coupled-box/material/crossing/paired/support.png)
+  admitted no overlap at any of the 188 common epochs. The shock
+  remains unresolved.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse

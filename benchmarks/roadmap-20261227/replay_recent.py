@@ -569,6 +569,18 @@ def paired_material(last, full):
         stages[str(level)] = dict(intervals=intervals, flank_samples=frames)
     require(len(inputs) == 1 and str(last) in stages and released == meta["runs"].keys(),
             "paired material stages")
+    require(sha256((folder/"support.png").read_bytes()).hexdigest()
+            == "45cfdbe753fec42d853b7d3c58ae2b680c52f9eb4680247229aa8d5c5ad8aa94",
+            "changed paired pressure plot")
+    for clock, overlap in ((384, 140), (768, 279)):
+        case = report["cases"][f"paired-128-{clock}-{last}"]
+        require(len(case["profiles"]["screen"]["simultaneous_steps"]) == overlap,
+                "paired native jump count")
+        for side in ("left", "right"):
+            groups = report["physical_intervals"]["summaries"][side]["groups"]
+            for kind in ("log", "eos"):
+                require(groups[f"{clock}_{kind}"]["counts"] == dict(entropy_disjoint=68,
+                        incompatible_jump=110, no_separated_flanks=10), "paired interval jump count")
     return stages
 
 
@@ -1369,7 +1381,7 @@ if __name__ == "__main__":
                           archived_profiles=archived_profiles(args.volume_fft),
                           softening_launch=softening_launch(args.volume_fft),
                           gas_blast=gas_blast("16", args.volume_fft),
-                          paired_material=paired_material(128, args.material_paths),
+                          paired_material=paired_material(192, args.material_paths),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("32"), tube_launch=tube_launch(),

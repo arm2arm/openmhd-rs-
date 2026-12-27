@@ -187,6 +187,10 @@ The [paired pressure experiment](../cosmology/coupled-box/material/crossing/pair
 kept 128 live layers and 128 particles. At both clocks, pre-fold
 excess heat increased from 2.49% to 8.91%. The change of trajectory
 offset 9.73% of the direct increase in the mass-weighted K source.
+After the fold that offset rose to 99.5%. The [flank comparison](../cosmology/coupled-box/material/crossing/paired/support.png)
+shows why the shock measurement remains open. Both clocks admitted
+overlaps on their own grid cells. None of the 188 shared physical
+samples per side admitted a common jump.
 The [power comparison](../cosmology/coupled-box/material/POWER.md)
 uses 30 earlier fixed-cell records and retains the differences
 between signed and absolute sums.
@@ -255,7 +259,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **2,341 REANA outputs in 154 manifests**
+[The inventory](inventory.json) covers **2,343 REANA outputs in 154 manifests**
 and 90 additional files tied to individual runs. Fourteen processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)

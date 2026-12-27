@@ -106,8 +106,8 @@
   },
   {
     "receipt": "benchmarks/cosmology/coupled-box/material/crossing/paired/rows/provenance.json",
-    "sha256": "b405ad2ed181d666f93ca3c913399efd2b2e3be5968109f89a7dfab252216caa",
-    "jobs": 4
+    "sha256": "bb72bae2c78407fb34352e6af90f5671d79a642b65c762598235b0903db68db4",
+    "jobs": 6
   },
   {
     "receipt": "benchmarks/cosmology/coupled-box/material/crossing/paired/rust-controls/provenance.json",
