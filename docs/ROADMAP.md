@@ -1013,6 +1013,10 @@ Validation outline. Its gates are frozen before runs:
   all 32 transport comparisons passed, but the radial controls
   failed 22 energy windows at both sampling rates. The worst
   residual was 3.498 times cooling against a limit of 0.1.
+  The [stage powers](../benchmarks/discs/sheet-onset/extended/stages/RESULTS.md)
+  trace 14 of the 16 failed unit windows mainly to the difference
+  between high-order Riemann and mean trace fluxes. The applied
+  blend contributed most in the last γ = 5/3 unit of both runs.
   The [pressure-weighted stress](../benchmarks/discs/sheet-onset/extended/DRIFT.md)
   in [12,18] was about 64% below the steady prediction for γ = 2
   and 18% below it for γ = 5/3. Saturated transport remains unmeasured.
