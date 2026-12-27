@@ -148,9 +148,14 @@ Echo `cell_id`, `epochs`, `patch`, `face`, `wall`, `area`, `time` and
 Report `rho`, thermal `p`, total `traction` Π, wall-relative tangential
 `vt` and `bt` at the star, all vectors in global xyz order. Both normal
 components vanish. Return
-`waves` in the wall frame and a positive `cfl` speed bounding their
-magnitudes. The contact pair denotes no wave. Use the incident fast
-speed for its CFL estimate.
+`waves` in the wall frame in ascending order, with equality allowed.
+After the [wave-speed review](../WALL_POLICY_REVIEW.md), require a
+positive `cfl` speed at least as large as both reported magnitudes and
+both independent reference magnitudes. Round the independent maximum
+upward to binary64. For contact require two exact numerical zeros and
+the least binary64 number greater than or equal to the independent
+incident fast speed. Either sign of zero is valid. A small state error
+does not permit an underestimated time-step bound.
 
 | branch | root.coordinate | root.point | waves |
 | --- | --- | --- | --- |

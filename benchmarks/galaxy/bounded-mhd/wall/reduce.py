@@ -7,6 +7,7 @@ are recomputed from the sealed literals and the separately collected W2/W4 rows.
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from copy import deepcopy
@@ -91,8 +92,8 @@ def decode(layout, kind, value, path):
         require(type(value) is list and len(value) == size, f"{path}: expected {size} entries")
         subtype = {"epochs": "count", "interval": "precise"}.get(kind, "scalar")
         seq = tuple(decode(layout, subtype, x, f"{path}[{i}]") for i, x in enumerate(value))
-        if kind == "interval":
-            require(seq[0] <= seq[1], f"{path}: reversed interval")
+        if kind in ("pair", "interval"):
+            require(seq[0] <= seq[1], f"{path}: reversed {kind}")
         return seq
     if kind == "precise" and type(value) is str:
         return decimal(value)
@@ -422,6 +423,25 @@ def shock_jumps(audit, q, s, speed):
     audit.compare("W4.momentum", q.a**2, (s["traction"]-q.P)*volume_difference, q.P, STATE)
 
 
+def upward(value):
+    """Least binary64 value at least as large as the independent speed."""
+    nearest = float(value)
+    if D.from_float(nearest) < value:
+        nearest = math.nextafter(nearest, math.inf)
+    require(math.isfinite(nearest), "unrepresentable CFL speed")
+    return D.from_float(nearest)
+
+
+def check_signals(audit, q, s, waves):
+    audit.compare("state.waves", s["waves"], waves, q.V, STATE)
+    if q.branch == "contact":
+        audit.check("contact.zero_waves", s["waves"] == (D(0), D(0)))
+        audit.check("contact.fast_speed", s["cfl"] == upward(q.cf))
+    audit.check("state.cfl", s["cfl"] > 0
+                and s["cfl"] >= max(map(abs, s["waves"]))
+                and s["cfl"] >= upward(max(map(abs, waves))))
+
+
 def check_state(audit, q, ref, s):
     require(s["branch"] == q.branch, "wrong physical branch")
     r, p, total = s["rho"], s["p"], s["traction"]
@@ -452,8 +472,7 @@ def check_state(audit, q, ref, s):
         waves = (-q.a/(ref["rho"]-1),) * 2
         require(s["waves"][0] == s["waves"][1] < 0, "expected one shock entering the gas")
         shock_jumps(audit, q, s, s["waves"][0])
-    audit.compare("state.waves", s["waves"], waves, q.V, STATE)
-    audit.check("state.cfl", s["cfl"] > 0 and s["cfl"] >= max(map(abs, s["waves"])))
+    check_signals(audit, q, s, waves)
     check_root(audit, q, ref, s)
 
 
