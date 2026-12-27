@@ -27,9 +27,16 @@ pub struct StageLimit {
     pub conductance: f64,
 }
 
+#[derive(Default)]
+pub(super) struct StageTrace {
+    pub limits: [Option<StageLimit>; 3],
+    pub rejection: Option<(usize, super::ContactRejectionReason)>,
+}
+
 pub(super) struct StageSample<'a> {
     pub work: &'a mut StageWork,
-    pub limit: Option<&'a mut Option<StageLimit>>,
+    pub stage: usize,
+    pub trace: Option<&'a mut StageTrace>,
 }
 
 impl StageLimit {
@@ -69,7 +76,7 @@ impl StageLimit {
 /// Instantaneous powers at one unweighted SSPRK evaluation. For a face carrying
 /// peculiar y momentum flux F, the two lab-frame boosts give S Δx A F in
 /// peculiar energy. This also holds across the radial seam in the image chart.
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct StageWork {
     pub time: f64,
     /// S times the cell-centred Reynolds stress.
@@ -128,15 +135,17 @@ impl ShearingBox {
         limits: &mut [Option<StageLimit>; 3],
     ) -> Result<(), String> {
         *limits = [None; 3];
-        self.observe_step(dt, AverageFlux::Contact, Some(limits))
-            .map(|_| ())
+        let mut trace = StageTrace::default();
+        let result = self.observe_step(dt, AverageFlux::Contact, Some(&mut trace));
+        *limits = trace.limits;
+        result.map(|_| ())
     }
 
-    fn observe_step(
+    pub(super) fn observe_step(
         &mut self,
         dt: f64,
         averages: AverageFlux,
-        limits: Option<&mut [Option<StageLimit>; 3]>,
+        trace: Option<&mut StageTrace>,
     ) -> Result<[StageWork; 3], String> {
         if !matches!(self.snapshot.disc.gravity, Gravity::Sheet(_))
             || self.snapshot.config.vertical_speed != 0.
@@ -144,7 +153,7 @@ impl ShearingBox {
             return Err("stage work requires sheet gravity and zero vertical boost".into());
         }
         let mut stages = [StageWork::default(); 3];
-        self.advance(dt, averages, Some(&mut stages), limits)?;
+        self.advance(dt, averages, Some(&mut stages), trace)?;
         Ok(stages)
     }
 }

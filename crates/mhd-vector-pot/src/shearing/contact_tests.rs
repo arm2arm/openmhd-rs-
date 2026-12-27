@@ -384,3 +384,208 @@ fn stage_limits_expose_combined_rejection_and_clear_stale_rows() {
     );
     assert_eq!(reject(law, 0., "invalid shearing time step"), [None; 3]);
 }
+
+fn compare_accepted_step(original: &ShearingBox, result: &ShearingBox, step: &ContactStep) {
+    let mut native = original.clone();
+    let expected = native.step_contact_with_work(step.dt).unwrap();
+    assert_eq!(step.work, expected);
+    assert_eq!(native.checkpoint().unwrap(), result.checkpoint().unwrap());
+    let mut limits = [None; 3];
+    original
+        .clone()
+        .step_contact_with_limits(step.dt, &mut limits)
+        .unwrap();
+    assert_eq!(limits, step.limits.map(Some));
+}
+
+#[test]
+fn dyadic_acceptance_matches_native_contact() {
+    let mut sim = ShearingBox::new_with_transport(
+        Config {
+            orbit: OrbitalShear3 {
+                rate: 1.,
+                shear: 1.5,
+            },
+            ..config()
+        },
+        Disc {
+            beta: Some(20.),
+            ..disc()
+        },
+        Transport {
+            viscosity: 0.001,
+            conductivity: 0.06,
+            resistivity: 0.,
+        },
+        |[x, _, _]| Initial {
+            peculiar: [0.125, 0., 0.],
+            ..gas(if x < 0. { 1. } else { 1.5 })
+        },
+    )
+    .unwrap();
+    // A caller can disable retries or change to a finer aligned cap. The
+    // experiment's lower clock limit is a caller choice.
+    for (cap, depth) in [(DT, 0), (DT, 8), (1. / 131072., 0)] {
+        let start = sim.clone();
+        let step = sim.step_contact_dyadic(cap, depth).unwrap();
+        assert_eq!(step.dt, cap);
+        assert!(step.rejected.is_empty());
+        compare_accepted_step(&start, &sim, &step);
+    }
+}
+
+#[test]
+fn dyadic_retries_second_stage_face_failure() {
+    // The same laminar heating that rejects the second Euler evaluation
+    // in the fixed-clock control. The smaller trial restarts at t = 0.
+    let mut sim = ShearingBox::new_with_transport(
+        Config {
+            orbit: OrbitalShear3 {
+                rate: 1.,
+                shear: 1.5,
+            },
+            ..config()
+        },
+        disc(),
+        Transport {
+            viscosity: 2.,
+            resistivity: 1.,
+            conductivity: 0.,
+        },
+        |_| gas(2.),
+    )
+    .unwrap();
+    let original = sim.clone();
+    let cap = 1. / 16.;
+    let step = sim.step_contact_dyadic(cap, 1).unwrap();
+    let [failed] = step.rejected.as_slice() else {
+        panic!("expected exactly one rejected interval");
+    };
+    let mut limits = [None; 3];
+    assert_eq!(
+        original
+            .clone()
+            .step_contact_with_limits(cap, &mut limits)
+            .unwrap_err(),
+        "step exceeds shearing face CFL bound"
+    );
+    assert_eq!(failed.dt, cap);
+    assert_eq!(failed.reason.as_str(), "face");
+    assert_eq!(failed.limits, limits);
+    assert_eq!(
+        limits.map(|slot| slot.map(|r| r.time)),
+        [Some(0.), Some(cap), None]
+    );
+    let expected: String = mhd_io::digest(&[&original.checkpoint().unwrap()])
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
+    assert_eq!(failed.before, expected);
+    assert_eq!(failed.after, expected);
+    assert_eq!(step.dt, cap / 2.);
+    assert_eq!(sim.snapshot().time, step.dt);
+    compare_accepted_step(&original, &sim, &step);
+}
+
+fn conductive_contact() -> ShearingBox {
+    // V = 1, rho = 2, gamma = 2. Conductance 200 gives transport
+    // rate 100 and face rate 4. A 1/16 cap needs exactly three halvings.
+    ShearingBox::new_with_transport(
+        config(),
+        disc(),
+        Transport {
+            conductivity: 50.,
+            ..Transport::default()
+        },
+        |_| gas(2.),
+    )
+    .unwrap()
+}
+
+#[test]
+fn dyadic_records_every_transport_halving() {
+    let mut sim = conductive_contact();
+    let original = sim.clone();
+    let step = sim.step_contact_dyadic(1. / 16., 3).unwrap();
+    assert_eq!(step.dt, 1. / 128.);
+    assert_eq!(step.rejected.len(), 3);
+    for (failure, dt) in step.rejected.iter().zip([1. / 16., 1. / 32., 1. / 64.]) {
+        assert_eq!(failure.dt, dt);
+        assert_eq!(failure.reason.as_str(), "transport");
+        assert_eq!(failure.before, step.rejected[0].before);
+        assert_eq!(failure.after, failure.before);
+        let [Some(row), None, None] = failure.limits else {
+            panic!("transport must reject on the first evaluation");
+        };
+        assert_eq!((row.time, row.transport), (0., 100.));
+        assert!(dt * row.transport > 0.9);
+    }
+    compare_accepted_step(&original, &sim, &step);
+}
+
+#[test]
+fn dyadic_rejects_invalid_or_exhausted_clock() {
+    let mut sim = conductive_contact();
+    let before = sim.checkpoint().unwrap();
+    for depth in [0, 2] {
+        let error = sim.step_contact_dyadic(1. / 16., depth).unwrap_err();
+        assert!(error.contains("exhausted") && error.contains("transport bound"));
+        assert_eq!(sim.checkpoint().unwrap(), before);
+    }
+    for cap in [
+        0.,
+        -DT,
+        f64::INFINITY,
+        f64::NAN,
+        DT.next_up(),
+        f64::from_bits(1),
+    ] {
+        assert!(sim.step_contact_dyadic(cap, 0).is_err());
+        assert_eq!(sim.checkpoint().unwrap(), before);
+    }
+    assert!(sim.step_contact_dyadic(DT, u32::MAX).is_err());
+    assert_eq!(sim.checkpoint().unwrap(), before);
+
+    sim.step_contact(DT).unwrap();
+    let before = sim.checkpoint().unwrap();
+    // t = DT is not a multiple of 2 DT. At depth 52 the endpoint
+    // still advances by one ulp, but its half stage would round away.
+    assert!(
+        sim.step_contact_dyadic(2. * DT, 1)
+            .unwrap_err()
+            .contains("aligned")
+    );
+    assert!(
+        sim.step_contact_dyadic(DT, 52)
+            .unwrap_err()
+            .contains("half stage")
+    );
+    assert_eq!(sim.checkpoint().unwrap(), before);
+}
+
+#[test]
+fn dyadic_never_retries_other_errors() {
+    let mut sim = ShearingBox::new_disc(config(), disc(), |_| gas(2.)).unwrap();
+    let before = sim.checkpoint().unwrap();
+    // First trial fails the cleaning bound before either retryable check.
+    // Halving would work, so a permissive retry would be observable.
+    sim.clone().step_contact_with_work(1. / 16.).unwrap();
+    assert_eq!(
+        sim.step_contact_dyadic(1. / 8., 4).unwrap_err(),
+        "step exceeds shearing cleaning bound"
+    );
+    assert_eq!(sim.checkpoint().unwrap(), before);
+    let mut invalid = ShearingBox::new_disc(
+        config(),
+        Disc {
+            regularize: false,
+            ..disc()
+        },
+        |_| gas(2.),
+    )
+    .unwrap();
+    let before = invalid.checkpoint().unwrap();
+    let expected = invalid.clone().step_contact_with_work(DT).unwrap_err();
+    assert_eq!(invalid.step_contact_dyadic(DT, 4).unwrap_err(), expected);
+    assert_eq!(invalid.checkpoint().unwrap(), before);
+}

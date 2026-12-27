@@ -1,0 +1,224 @@
+//! Two starting caps for the same finite-amplitude sheet. Keep each halving
+//! for the rest of the trajectory and preserve every rejected stage.
+use super::{Blend, COLUMNS, Case, N, USAGE, digest, numbers, sample, verified_checkpoint};
+use mhd_vector_pot::shearing::{ContactStep, ShearingBox, StageLimit};
+use std::io::{BufWriter, Write};
+
+const TICKS: u32 = 1 << 16;
+const SAMPLE: u32 = TICKS / 16;
+
+struct Clock {
+    ticks: u32,
+    stride: u32,
+    steps: usize,
+}
+
+impl Clock {
+    fn new(cap: &str) -> Result<Self, String> {
+        let factor = match cap {
+            "256" => 256,
+            "512" => 512,
+            _ => return Err(USAGE.into()),
+        };
+        Ok(Self {
+            ticks: 0,
+            stride: TICKS / factor,
+            steps: 0,
+        })
+    }
+
+    fn ceiling(&self) -> f64 {
+        f64::from(self.stride) / f64::from(TICKS)
+    }
+
+    fn commit(&mut self, dt: f64, end: f64, rejections: usize) -> Result<(), String> {
+        if rejections > self.stride.trailing_zeros() as usize {
+            return Err("dyadic sheet exceeded the minimum interval".into());
+        }
+        let stride = self.stride >> rejections;
+        let ticks = self
+            .ticks
+            .checked_add(stride)
+            .ok_or("sheet clock overflow")?;
+        if dt * f64::from(TICKS) != f64::from(stride)
+            || end * f64::from(TICKS) != f64::from(ticks)
+            || !self.ticks.is_multiple_of(stride)
+        {
+            return Err("accepted interval disagrees with the dyadic clock".into());
+        }
+        self.steps += 1;
+        self.ticks = ticks;
+        self.stride = stride;
+        Ok(())
+    }
+}
+
+fn stage(out: &mut impl Write, step: usize, j: usize, r: &StageLimit) -> std::io::Result<()> {
+    writeln!(
+        out,
+        "LIMIT {step} {j} {} {} {} {} {} {} {}",
+        r.time, r.cell, r.signal, r.transport, r.low, r.high, r.conductance
+    )
+}
+
+fn trials(out: &mut impl Write, k: usize, attempt: &ContactStep) -> Result<(), String> {
+    for rejected in &attempt.rejected {
+        let count = rejected.limits.iter().take_while(|r| r.is_some()).count();
+        if count == 0
+            || rejected.limits[count..].iter().any(Option::is_some)
+            || rejected.before != rejected.after
+        {
+            return Err("incomplete or non-atomic rejected attempt".into());
+        }
+        writeln!(
+            out,
+            "TRY {k} {} {} {count} {} {}",
+            rejected.dt,
+            rejected.reason.as_str(),
+            rejected.before,
+            rejected.after
+        )
+        .map_err(|e| e.to_string())?;
+        for (i, r) in rejected.limits.iter().flatten().enumerate() {
+            stage(out, k, i + 1, r).map_err(|e| e.to_string())?;
+        }
+    }
+    writeln!(out, "TRY {k} {} ok 3 - -", attempt.dt).map_err(|e| e.to_string())?;
+    for (i, r) in attempt.limits.iter().enumerate() {
+        stage(out, k, i + 1, r).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+fn record(
+    out: &mut impl Write,
+    sim: &ShearingBox,
+    clock: &Clock,
+    blend: &mut Blend,
+) -> Result<(), String> {
+    let values = sample(sim, blend)?;
+    writeln!(
+        out,
+        "ROW {:.16e} {} {}",
+        sim.snapshot().time,
+        clock.steps,
+        numbers(&values)
+    )
+    .map_err(|e| e.to_string())
+}
+
+pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str) -> Result<(), String> {
+    let case = Case::parse(name, mode, end)?;
+    let mut clock = Clock::new(cap)?;
+    let mut sim = case.start(N)?;
+    let mut blend = Blend::default();
+    let executable = std::env::current_exe()
+        .and_then(std::fs::read)
+        .map_err(|e| e.to_string())?;
+    let mut out = BufWriter::new(std::io::stdout().lock());
+    writeln!(
+        out,
+        "SHEET_DYADIC_V1 {name} {mode} {cap} {end} {}",
+        digest(&executable)
+    )
+    .map_err(|e| e.to_string())?;
+    writeln!(out, "COLUMNS {COLUMNS}").map_err(|e| e.to_string())?;
+    record(&mut out, &sim, &clock, &mut blend)?;
+    let goal = TICKS * case.end as u32;
+    while clock.ticks < goal {
+        let trial = sim
+            .step_contact_dyadic(clock.ceiling(), clock.stride.trailing_zeros())
+            .map_err(|e| format!("step {} at tick {}: {e}", clock.steps + 1, clock.ticks))?;
+        clock.commit(trial.dt, sim.snapshot().time, trial.rejected.len())?;
+        trials(&mut out, clock.steps, &trial)?;
+        blend.observe_interval(trial.work, trial.dt)?;
+        if clock.ticks.is_multiple_of(SAMPLE) {
+            record(&mut out, &sim, &clock, &mut blend)?;
+            out.flush().map_err(|e| e.to_string())?;
+        }
+        if clock.ticks.is_multiple_of(6 * TICKS) {
+            let hash = verified_checkpoint(&sim)?;
+            writeln!(out, "CELLS {}", sim.snapshot().state.len()).map_err(|e| e.to_string())?;
+            for cell in &sim.snapshot().state {
+                writeln!(out, "CELL {}", numbers(&cell.conserved)).map_err(|e| e.to_string())?;
+            }
+            writeln!(out, "CHECKPOINT {hash}").map_err(|e| e.to_string())?;
+            if clock.ticks == goal {
+                writeln!(out, "COMPLETE {hash}").map_err(|e| e.to_string())?;
+            }
+        }
+    }
+    out.flush().map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mhd_vector_pot::shearing::StageWork;
+
+    #[test]
+    fn exact_boundaries_and_retained_halvings() -> Result<(), String> {
+        for cap in ["256", "512"] {
+            let mut clock = Clock::new(cap)?;
+            let dt = clock.ceiling();
+            clock.commit(dt, dt, 0)?;
+            clock.commit(dt / 4., 1.25 * dt, 2)?;
+            assert_eq!(clock.ceiling(), dt / 4.);
+            assert!(clock.commit(dt, 2.25 * dt, 0).is_err());
+            assert!(clock.commit(dt / 4., 1.5 * dt, 1).is_err());
+            assert!(clock.commit(dt / 4., 2. * dt, 0).is_err());
+            assert!(clock.commit(0., 1.25 * dt, 17).is_err());
+            assert_eq!(clock.steps, 2);
+            while clock.ticks < SAMPLE {
+                let t = f64::from(clock.ticks) / f64::from(TICKS);
+                clock.commit(dt / 4., t + dt / 4., 0)?;
+            }
+            assert_eq!(clock.ticks, SAMPLE);
+            let remaining = clock.stride.trailing_zeros() as usize;
+            let tick = f64::from(TICKS).recip();
+            clock.commit(tick, 1. / 16. + tick, remaining)?;
+            assert!(clock.commit(tick / 2., 1. / 16. + 1.5 * tick, 1).is_err());
+        }
+        for cap in ["", "0256", "128", "1024", "0"] {
+            assert!(Clock::new(cap).is_err());
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn only_accepted_time_weights_blend_work() -> Result<(), String> {
+        let mut blend = Blend::default();
+        let s = |face| StageWork {
+            face,
+            ..StageWork::default()
+        };
+        blend.observe_interval([s(1.), s(-5.), s(4.)], 1. / 256.)?;
+        blend.observe_interval([s(-2.); 3], 1. / 512.)?;
+        assert_eq!(blend.sample(), [1. / 256., 5.]);
+        assert!(blend.observe_interval([s(2.); 3], 0.).is_err());
+        assert_eq!(blend.sample(), [1. / 256., 0.]);
+        Ok(())
+    }
+
+    #[test]
+    fn sheet_attempts_and_native_restart_match() -> Result<(), String> {
+        let mut sim = Case::parse("g2", "lead", "6")?.start(16)?;
+        let mut base = sim.clone();
+        let mut clock = Clock::new("256")?;
+        for k in 1..=2 {
+            let cap = clock.ceiling();
+            let step = sim.step_contact_dyadic(cap, clock.stride.trailing_zeros())?;
+            clock.commit(step.dt, sim.snapshot().time, step.rejected.len())?;
+            let mut packet = vec![];
+            trials(&mut packet, k, &step)?;
+            let text = std::str::from_utf8(&packet).unwrap();
+            assert_eq!(text.lines().count(), 4);
+            assert!(text.starts_with(&format!("TRY {k} {cap} ok 3 - -\n")));
+            let stages = base.step_contact_with_work(cap)?;
+            assert_eq!(stages.map(|w| w.face), step.work.map(|w| w.face));
+            assert_eq!(sim.checkpoint()?, base.checkpoint()?);
+            sim = ShearingBox::restart(&sim.checkpoint()?)?;
+        }
+        Ok(())
+    }
+}

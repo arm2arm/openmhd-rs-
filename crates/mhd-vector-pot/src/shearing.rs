@@ -6,6 +6,7 @@
 //! Setting nz = 1 gives the 2.5D sheet. See benchmarks/discs/magnetic-shear.
 
 mod checkpoint;
+mod dyadic;
 mod gravity;
 mod mesh;
 mod stage_work;
@@ -13,6 +14,7 @@ pub mod stress;
 mod transport;
 use crate::gauge::Cleaning;
 use crate::moving3::{CellState3, OrbitalShear3};
+pub use dyadic::{ContactRejection, ContactRejectionReason, ContactStep};
 pub use gravity::{Disc, Field, Gravity};
 pub use mesh::Mesh;
 use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
@@ -744,17 +746,19 @@ impl Config {
         } else {
             None
         };
-        if let Some(slot) = sample.as_mut().and_then(|s| s.limit.as_deref_mut()) {
-            *slot = Some(StageLimit::measure(mesh, &q, &signals, bound.as_ref()));
+        if let Some(row) = &mut sample
+            && let Some(trace) = &mut row.trace
+        {
+            trace.limits[row.stage] = Some(StageLimit::measure(mesh, &q, &signals, bound.as_ref()));
         }
         if let Some(bound) = bound {
             available -= dt * bound.rate;
             if !available.is_finite() || available < 0. {
-                return Err("step exceeds shearing transport bound".into());
+                return Err(ContactRejectionReason::Transport.reject(sample));
             }
         }
         if signals.iter().any(|s| dt * s > available * mesh.volume) {
-            return Err("step exceeds shearing face CFL bound".into());
+            return Err(ContactRejectionReason::Face.reject(sample));
         }
         if let Some(stage_work::StageSample { work, .. }) = sample {
             work.viscous = viscous.total() / (self.lengths[0] * self.lengths[1]);
@@ -795,7 +799,7 @@ impl ShearingBox {
         dt: f64,
         averages: AverageFlux,
         mut work: Option<&mut [StageWork; 3]>,
-        mut limits: Option<&mut [Option<StageLimit>; 3]>,
+        mut trace: Option<&mut stage_work::StageTrace>,
     ) -> Result<(), String> {
         let s = &self.snapshot;
         let c = s.config;
@@ -835,7 +839,8 @@ impl ShearingBox {
         for (stage, (weight, time)) in stages.into_iter().enumerate() {
             let sample = work.as_deref_mut().map(|records| stage_work::StageSample {
                 work: &mut records[stage],
-                limit: limits.as_deref_mut().map(|slots| &mut slots[stage]),
+                stage,
+                trace: trace.as_deref_mut(),
             });
             let rate = c.rates(&mesh, &trial, self.eos, dt, averages, sample)?;
             for ((a, b), d) in s.state.iter().zip(&mut trial.state).zip(rate.cells) {

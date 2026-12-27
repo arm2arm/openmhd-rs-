@@ -8,6 +8,8 @@ use mhd_vector_pot::{
 use moving_mesh::parallel::with_threads;
 use std::f64::consts::{FRAC_PI_2, PI, TAU};
 
+#[path = "sheet_onset/dyadic.rs"]
+mod dyadic;
 #[path = "sheet_onset/limits.rs"]
 mod limits;
 
@@ -22,8 +24,7 @@ const K: f64 = 2. * TAU / L;
 const EPSILON: f64 = 0.01;
 const AMPLITUDE: f64 = 0.02 * C0;
 const COLUMNS: &str = "t steps density pressure q reynolds maxwell gravity viscous alpha kinetic magnetic potential cooled viscous_heat rho_min rho_max p_min p_max budget net_gravity gravity_balance mean_b centred face variance variance_y blend_work blend_peak";
-const USAGE: &str =
-    "sheet-onset g2|g53 axis|lead|phase 6|12|18 or sheet-onset limits g2|g53 lead|phase";
+const USAGE: &str = "sheet-onset g2|g53 axis|lead|phase 6|12|18, limits g2|g53 lead|phase, or dyadic g2|g53 axis|lead|phase 256|512 6|12|18";
 
 #[derive(Clone, Copy)]
 struct Case {
@@ -108,13 +109,17 @@ struct Blend {
 
 impl Blend {
     fn observe(&mut self, stages: [StageWork; 3]) -> Result<(), String> {
+        self.observe_interval(stages, DT)
+    }
+
+    fn observe_interval(&mut self, stages: [StageWork; 3], dt: f64) -> Result<(), String> {
         // Stage powers already include shear and divide by box area.
         // The three evaluations are at offsets (0, 1, 1/2) of a step.
         let b = stages.map(|stage| stage.face - stage.riemann);
-        if !b.into_iter().all(f64::is_finite) {
+        if !b.into_iter().all(f64::is_finite) || !(dt.is_finite() && dt > 0.) {
             return Err("nonfinite stage blend power".into());
         }
-        self.work += DT * (b[0] + b[1] + 4. * b[2]) / 6.;
+        self.work += dt * (b[0] + b[1] + 4. * b[2]) / 6.;
         for power in b {
             self.peak = self.peak.max(power.abs());
         }
@@ -211,6 +216,11 @@ fn verified_checkpoint(sim: &ShearingBox) -> Result<String, String> {
 }
 
 fn run(args: &[String]) -> Result<(), String> {
+    if let [command, name, mode, cap, end] = args
+        && command == "dyadic"
+    {
+        return dyadic::run(name, mode, cap, end);
+    }
     let [name, mode, end] = args else {
         return Err(USAGE.into());
     };
