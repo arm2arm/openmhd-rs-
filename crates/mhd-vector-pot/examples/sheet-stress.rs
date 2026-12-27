@@ -193,9 +193,6 @@ fn fingerprint(data: &[u8]) -> String {
 /// Re-evolve from the same analytic seed. Check every shorter interval
 /// before starting the next one, including the original pilot windows.
 fn balance(name: &str, end: &str, contact: bool) -> Result<(), String> {
-    if contact && end != "5" {
-        return Err("contact balance is registered through time 5 only".into());
-    }
     let frequency = if contact { 128 } else { 64 };
     let dt = 1. / frequency as f64;
     let label = if contact {
@@ -380,7 +377,7 @@ fn stage_work(name: &str, mode: Work) -> Result<(), String> {
 fn main() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let usage = "usage: sheet-stress g53|g2 or sheet-stress --balance g53|g2 5|10|20 \
-                 or sheet-stress --contact-balance g53|g2 5 or sheet-stress --stage-work g53|g2 or --grid-work g53|g2 SIDE RATE \
+                 or sheet-stress --contact-balance g53|g2 5|10|20 or sheet-stress --stage-work g53|g2 or --grid-work g53|g2 SIDE RATE \
                  or --contact-work g53|g2 32|64 128";
     with_threads(1, || match args.as_slice() {
         [name] => run(name),
