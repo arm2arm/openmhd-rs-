@@ -45,7 +45,8 @@ def measurements(directory, manifest, profile, stage, errors):
         head = [stage.upper(), profile, *key]
         if row[:len(head)] != head:
             raise ValueError(f"{case}: unexpected profile, grid, or gravity ordering")
-        yield int(key[0]), row[len(head):]
+        # Preserve the gravity flag for the hold comparison.
+        yield int(key[0]), row[3:]
 
 
 def numbers(fields, count, label):
