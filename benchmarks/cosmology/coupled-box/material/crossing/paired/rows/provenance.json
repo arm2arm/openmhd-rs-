@@ -1,0 +1,82 @@
+{
+  "binaries": {
+    "sheet-force": "00be48505e117f50fdd497f4720e2c04bcbd870f8155f886cfec63f19d684615"
+  },
+  "build_job": "612960",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "2c36f4ca4bc1c38a94e61edcf93c285c286fd5a1",
+  "runs": {
+    "paired-128-384-98": {
+      "archived_sha256": "88a3390ccf79ff8ffb1c8cd705481c57ed924e33631476ed0ea74a20a14efdc9",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "paired",
+        "128",
+        "384",
+        "98"
+      ],
+      "command_sha256": "d3a49163e652be2343a933dcf36bc856b7c007dafcbe58fb97de62dcf2872e17",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:18:02 AM UTC 2026",
+      "group": "pac27r98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "00be48505e117f50fdd497f4720e2c04bcbd870f8155f886cfec63f19d684615"
+      },
+      "memory": "2Gi",
+      "name": "om26-pac27r98-paired-128-384-98.1",
+      "output_sha256": "8f3351070b4bb3e46c009e1247eaeb9e6578cac0bfe807e5afa7ea4c98523f43",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:16:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "paired-128-768-98": {
+      "archived_sha256": "df5cd8322ab53f86164e09c112c88b764f4d4eeadec57cbc07e14f6719c9db5e",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "paired",
+        "128",
+        "768",
+        "98"
+      ],
+      "command_sha256": "7f7894bba8ea088ca8d19986ff05b18bff9ede67098ed993e7734c0a38b2e213",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:19:18 AM UTC 2026",
+      "group": "pac27r98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "00be48505e117f50fdd497f4720e2c04bcbd870f8155f886cfec63f19d684615"
+      },
+      "memory": "2Gi",
+      "name": "om26-pac27r98-paired-128-768-98.1",
+      "output_sha256": "7fa6f231eddc178ae0b8e7f8d9971fcecf8ee440882a9d08f60158a6f1e43d7a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:17:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "9a68e01128dbb3a67ff6fa4eb6e8ecc4760be2652ef22515eaca34ce9e938e56"
+}
