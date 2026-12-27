@@ -57,3 +57,9 @@ require examining stencil and transverse-grid effects. The fixed-width
 comparison with N = 16 tests the sign and size of that dependence.
 Even agreement at the initial instant cannot certify the later split
 update, remove the original failure or justify longer runs.
+
+Use `python3 -B rates.py DIRECTORY` from this folder to compare
+`<name>.txt` logs. The [reader](rates.py) checks the solve and reports
+both bias differences. The remaining fraction is (corrected − target)
+divided by (raw − target) for the signed mode biases. It is undefined
+when the raw and target biases coincide.

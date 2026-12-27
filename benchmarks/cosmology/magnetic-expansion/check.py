@@ -24,7 +24,7 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def records(path, case):
+def records(path, case, markers=("EXPAND ", "MODE ")):
     lines = path.read_text().splitlines()
     runs = [i for i, line in enumerate(lines) if line.startswith("running ")]
     ends = [i for i, line in enumerate(lines) if line.startswith("test result:")]
@@ -38,7 +38,7 @@ def records(path, case):
     body = [line.removeprefix(prefix) for line in body]
     require(body.count("ok") == 1, f"{case}: missing successful completion")
     for line in body:
-        if line.startswith(("EXPAND ", "MODE ")):
+        if line.startswith(markers):
             marker, *fields = line.split()
             values = list(map(float, fields))
             require(all(map(math.isfinite, values)), f"{case}: nonfinite record")
