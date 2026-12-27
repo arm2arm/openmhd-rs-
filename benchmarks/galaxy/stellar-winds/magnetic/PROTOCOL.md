@@ -75,3 +75,28 @@ while holding the original thermal energy and all gas momenta fixed.
    Report the existing wind and bar diagnostics alongside field strength,
    magnetic energy, magnetic pressure support and both divergence measures.
    Do not interpret vertical gas crossing as escape from this closed box.
+
+## Second input, registered before the repeat
+
+The 0.6 kpc trial at 2d1e06cd5d6a1e589798f0f6b8c3d9889eafe559 failed
+the pressure check in **both** initial conditions. See the [thermal](first/thermal.log)
+and [kinetic](first/kinetic.log) REANA records, workflows
+`oc3-magini2d1e06c-thermal.1` and `oc3-magini2d1e06c-kinetic.1`.
+The maximum magnetic to thermal pressure ratio was 2.62149 in the
+atmosphere. The peak and cell field hashes agreed. No step was taken.
+
+The archived frame-zero centroids show that the nearest atmospheric
+centre to the plane in the inner 9 kpc is about 0.140 kpc away. The gas
+layer flares. Near the initial peak at 6.84 kpc, the median |z| of
+disc cells is about 0.098 kpc and their mean cube root of volume about
+0.146 kpc. The stellar height used for the first cutoff was too large
+for the gas close to the centre.
+
+Repeat with **H = 0.125 kpc**, retaining R, the 0.1 μG peak, the same
+smooth ellipsoidal potential, gas, particles, model and every limit.
+Additionally require zero analytic field at all atmospheric centroids.
+Report how many cells sample nonzero B. The vertical support near the
+peak is only about ±0.081 kpc, comparable to a cell. Check the numerical
+curl, halo contamination and vertical resolution explicitly before any
+evolution. Analytic agreement alone cannot establish that this thin
+seed is resolved.
