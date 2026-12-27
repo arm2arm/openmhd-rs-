@@ -107,7 +107,7 @@ def review(directory, through):
             endpoints[clock] = dict(final=dict(a=result["balance"]["final"]["a"]), support16=result["support16"])
         clocks[str(end)] = c.precursor.difference(endpoints[192], endpoints[384])
     return dict(binary=binary, revision=meta["revision"], through=through, cases=cases, clock_changes=clocks,
-                passed=True, original_passed=False)
+                passed=True, original_passed=reports[through]["passed"])
 
 
 if __name__ == "__main__":
