@@ -15,6 +15,16 @@
     "jobs": 41
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/tail-attempt/provenance.json",
+    "sha256": "d29c9fc4a5c6d01e1bb861d5181e1c5ee7aa38fcc11df89b12722a62bda1e4ef",
+    "jobs": 38
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/tail-attempt/reader-tests/provenance.json",
+    "sha256": "d07439b24804df9c941fa5fea661b791b8546cf8d6178ad9b6b9c990f5628cb4",
+    "jobs": 5
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/entropy-faces/regression/provenance.json",
     "sha256": "6ca3b45c3f5c38988e2dc45e45d8334c2f71346ef2ad548b4aee980c526b1e30",
     "jobs": 3

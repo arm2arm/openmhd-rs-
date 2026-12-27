@@ -11,7 +11,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-VERDICTS = {'om26-bal5v402e-g2-5.1': 1}
+PARSER_STOPS = {f'om26-ttj71b1-{method}-scaled-16-{clock}.1'
+                for method in ('drift', 'linear') for clock in (6144, 12288)}
+VERDICTS = {'om26-bal5v402e-g2-5.1': 1, **dict.fromkeys(PARSER_STOPS, 1)}
 
 
 def require(ok, label):
@@ -53,6 +55,9 @@ def verify_packet(directory, key, job, binaries):
     removed = job['trailing_lfs_removed']
     require(isinstance(removed, int) and 0 <= removed <= 4, f'{name}: newline count')
     require(digest(raw + b'\n' * removed) == job['output_sha256'], f'{name}: raw digest')
+    if name in PARSER_STOPS:
+        require(raw == b'Error: "unsupported coupled controls"\n' and 'ledger_sha256' not in job,
+                f'{name}: expected the recorded pre-step parser rejection')
     if job['return_code'] is None:
         # Legacy manifests have no status field. Check the original unittest output.
         method = re.search(r'\.test_([a-z0-9_]+)', ' '.join(job['args']))

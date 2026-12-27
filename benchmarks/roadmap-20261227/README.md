@@ -77,9 +77,11 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **663 REANA outputs in 51 manifests**
-and 78 additional files tied to individual runs. The only recorded
-nonzero process exit is the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
+[The inventory](inventory.json) covers **706 REANA outputs in 53 manifests**
+and 82 additional files tied to individual runs. Five processes exited
+with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
+Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
+stopped at the input parser, before the first physical step.
 Other physical comparisons can fail even when the executable exits
 successfully.
 [The verifier](verify.py) checks unique workflow names, recorded
@@ -116,7 +118,7 @@ with all targets and features. A locked offline
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`e71b16482c`. No new MPI speed measurement is implied.
+`d04d4b3d60`. No new MPI speed measurement is implied.
 
 The archive contains reduced evidence. Original C03 states, the
 full cosmological force catalogues, native histories and large
