@@ -52,12 +52,16 @@ def read_stage(line, step, index, offset, dt):
     return s
 
 
-def replay(directory, meta, name, n, rate):
+def replay(directory, meta, name, n, rate, *, contact=False):
     baseline = rate == 64
     gamma, dt, stride = pilot.PILOTS[name], 1 / rate, rate // SAMPLES
     key = name if baseline else f'{name}-{n}-{rate}'
     args = ['--stage-work', name] if baseline else ['--grid-work', name, str(n), str(rate)]
     header = f'STAGE_WORK_V1 {name} 32 256' if baseline else f'GRID_WORK_V1 {name} {n} {rate}'
+    if contact:
+        require(rate == 128 and n in SIZES, 'unexpected contact grid')
+        args[0] = '--contact-work'
+        header = f'CONTACT_WORK_V1 {name} {n} {rate}'
     binary = meta['binaries']['sheet-stress']
     job = meta['runs'][key]
     raw = (directory / f'{key}.txt').read_bytes()
