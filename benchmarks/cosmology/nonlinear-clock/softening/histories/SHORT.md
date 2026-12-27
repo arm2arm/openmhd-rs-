@@ -46,6 +46,12 @@ two finer clocks, subject to bin occupancy and CPU availability.
 Keep the solver timeout of 23 hours and the same eight CPUs and
 20 GiB per workflow. No automatic retries.
 
+REANA accepted the [eight full workflows](launch.json) by 09:31 UTC
+on 27 December. The upload client interrupted three submissions.
+Resuming the missing files in the original workspaces kept a single
+run number per case. Queue acceptance makes no claim about the full
+trajectories or their measurements.
+
 ## Replay
 
 Use CPython 3.12 with NumPy and SciPy, the archived inputs and
@@ -58,6 +64,7 @@ SHARED contains the two unpacked 123-step references. The
     python3 -B short.py ROOT INITIAL SHARED > replay.json
     diff -u short.json replay.json
     python3 -B release.py
+    python3 -B release.py --launch
 
 After the released sets and the five middle-ε trajectories finish,
 authenticate the full receipts before comparing all three epochs.

@@ -79,8 +79,12 @@ def launch():
             and jobs["short_sha256"] == short.digest(HERE/"short.json")
             and jobs["response_controls_sha256"] == short.digest(HERE/"response-controls"/"provenance.json")
             and jobs["revision"] == short.reference.REVISION, "wrong release")
+    previous = {s: json.loads((HERE/s/"provenance.json").read_bytes())["runs"]
+                for s in ("early", "late")}
     for key, job in jobs["runs"].items():
         require(job["name"] == "om26-sah27f-"+key+".1"
+                and all(job[s] == previous[s][key]["name"]
+                        and job["image_sha256"] == previous[s][key]["image_sha256"] for s in previous)
                 and job["inputs"] == {"solver": h.base.SOLVER, "initial.csv": h.base.SOURCE,
                                       **{p.name: short.digest(p) for p in short.SCRIPTS}}
                 and job["args"] == ["python3", "-B", "history.py", "full", key]
@@ -91,6 +95,12 @@ def launch():
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(verify(), sort_keys=True))
+        if sys.argv[1:] == ["--launch"]:
+            tags, runs = launch()
+            print(json.dumps(dict(admitted=tags, workflows=sorted(r["name"] for r in runs.values()))))
+        elif not sys.argv[1:]:
+            print(json.dumps(verify(), sort_keys=True))
+        else:
+            sys.exit("usage: release.py [--launch]")
     except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
         sys.exit(f"invalid short evidence: {exc}")
