@@ -260,6 +260,16 @@
     "jobs": 5
   },
   {
+    "receipt": "benchmarks/cosmology/volume-expansion/magnetic/rows/provenance.json",
+    "sha256": "93ac36f4fca194c405b3f54bbedb59be5a61ca834fe57de412db172a8ed38cbf",
+    "jobs": 34
+  },
+  {
+    "receipt": "benchmarks/cosmology/volume-expansion/magnetic/source-controls/provenance.json",
+    "sha256": "5284003cc6a5d103e0965a22318bd8ac67b19cde5634f3215640539766619b04",
+    "jobs": 11
+  },
+  {
     "receipt": "benchmarks/cosmology/volume-expansion/rows/provenance.json",
     "sha256": "d1a67fb17926e6891c53d91b5594c134df44f8f4b372af6b086a91d920e079d0",
     "jobs": 22
@@ -373,6 +383,21 @@
     "receipt": "benchmarks/discs/sheet-instability/rows/provenance.json",
     "sha256": "b7106747a19a6bf07e0ecf618ca965067383d4ea74533db27c942c5b41af6886",
     "jobs": 26
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/balanced/controls/provenance.json",
+    "sha256": "ef28752b536072fd39d9757bf70a3102d0d370891427c7df474ece267edd2e42",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/balanced/ridge-controls/provenance.json",
+    "sha256": "87273030ffad3a754d49f8c269d82235ddb0e59d9136edb1cf37be3691fa5afb",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/balanced/rows/provenance.json",
+    "sha256": "cfec8a3072b38ea11e150845edc9ec8eead760bedad21d2cb73024866bba3eff",
+    "jobs": 22
   },
   {
     "receipt": "benchmarks/discs/sheet-onset/cadence/rows/provenance.json",
@@ -500,6 +525,16 @@
     "jobs": 24
   },
   {
+    "receipt": "benchmarks/m2/inclined-tube/rectangular/capacity/provenance.json",
+    "sha256": "4b3c4141a9b5e9a7c8269325c964ef461e8986a294d4bfc76803e06ef471b5b5",
+    "jobs": 21
+  },
+  {
+    "receipt": "benchmarks/m2/inclined-tube/rectangular/rows/provenance.json",
+    "sha256": "5a60cff989c37e803a11e4df420d667b28d6d320225b176f14e836a9b9c6df7b",
+    "jobs": 25
+  },
+  {
     "receipt": "benchmarks/m2/inclined-tube/rows/provenance.json",
     "sha256": "9457cbccaa3d2c481579c5ac622767fbf506e77698e456887805b9496da723aa",
     "jobs": 11
@@ -558,6 +593,11 @@
     "receipt": "tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/early/provenance.json",
     "sha256": "a38e81f976894a84d0e0012a0b81a981083e199c0f1b0d42e071ae2b3e25b045",
     "jobs": 13
+  },
+  {
+    "receipt": "tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/overlap-controls/provenance.json",
+    "sha256": "ec77c3b951d87e064d1f71e432d70ec4d51a8cc01b74e78a8f17d43448a5e9f2",
+    "jobs": 6
   },
   {
     "receipt": "tests/reference/c1_nonlinear_clock/foundation-1d7e6b3b46/provenance.json",

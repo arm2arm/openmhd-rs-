@@ -12,7 +12,7 @@ collapse failures and replicated M3 state remain on record.
 
 | Issue | What the data show | What remains unresolved |
 | --- | --- | --- |
-| [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | In the [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images), the vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Three full crossings](../m2/inclined-tube/RESULTS.md#one-full-crossing) pass the engineering checks. None of the [six profiles](../m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing) matched both Figure 15 measurements. | The 64³ maps resolve less structure than the published 256³ examples. The discrete tube starts with 84.95% of the continuum energy. Agreement on a deforming grid remains open. |
+| [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | In the [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images), the vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Three full crossings](../m2/inclined-tube/RESULTS.md#one-full-crossing) pass the engineering checks. None of the [six profiles](../m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing) matched both Figure 15 measurements. | The 64³ maps resolve less structure than the published 256³ examples. The [discrete tube](../m2/inclined-tube/rectangular/RESULTS.md) starts with 84.95% and 93.59% of the continuum energy at N = 16 and 32. Agreement on a deforming grid remains open. |
 | [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | [Adding the guide field](../gravity/blob-surface/field/RESULTS.md) reduces the change in specific angular momentum by 0.569 and 0.225 percentage points on 8³ and 16³ with periodic gravity. With [isolated gravity and periodic gas faces](../gravity/blob-surface/isolated/RESULTS.md), signed face work closed the total energy budget within 5.50 × 10⁻¹². | Both positive-spin magnetic face runs lost entropy on every step. The short fixed grids cannot establish an escaping wind or high-contrast cloud collapse. |
 | [#66 · matched cosmology](https://github.com/arm2arm/openmhd-rs-/issues/66) | [Six original histories](../cosmology/nonlinear-clock/HISTORY.md) retain their measured halo and power differences. At one late epoch [holding the split fixed](../cosmology/nonlinear-clock/late-force/physical/RESULTS.md) reduces force errors by about eightfold per mesh doubling. | A short [late restart](../cosmology/nonlinear-clock/LATE.md) passes all six adaptive cases. The coarse shared step misses both particle error limits. The full matched power and halo criteria still fail. |
 
@@ -197,7 +197,11 @@ perturbed boxes](../cosmology/magnetic-expansion/growth/RESULTS.md)
 passed the linear growth, phase and clock checks. With the transverse
 field, the gas error fell from 0.391% to 0.138% as the particle
 error rose from 0.048% to 0.144%. The raw work defect persisted
-under time refinement. The matched AREPO comparison remains open.
+under time refinement. The [moving magnetic expansion cases](../cosmology/volume-expansion/magnetic/RESULTS.md)
+passed 32 intervals and four restart comparisons. The expanding
+offset defect with the guide field fell from 1.30430 × 10⁻¹⁰ to
+1.30394 × 10⁻¹⁰ in code units when the time step was halved.
+The matched AREPO comparison remains open.
 
 **C3 · two items.** Existing isolated source and expanding gas tests
 do not establish a validated cosmological MHD model with cooling,
@@ -215,8 +219,8 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,873 REANA outputs in 116 manifests**
-and 90 additional files tied to individual runs. Twelve processes exited
+[The inventory](inventory.json) covers **2,003 REANA outputs in 124 manifests**
+and 90 additional files tied to individual runs. Thirteen processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
 stopped at the input parser, before the first physical step.
@@ -230,13 +234,17 @@ The [first synthetic sheet replay](../discs/sheet-onset/extended/first-controls/
 omitted a source residual. The corrected example and all its peers passed.
 The [expanding material solve](../cosmology/coupled-box/material/crossing/RESULTS.md#the-final-group-stopped-at-the-iteration-limit)
 exhausted its 32 iterations on the 64-layer coarse clock.
+The [original N = 32 tube seed](../m2/inclined-tube/rectangular/RESULTS.md)
+exceeded the default geometry capacity. The larger-capacity build
+reproduced the coarse seed byte for byte and passed both seed checks.
 Other physical comparisons can fail even when the executable exits
 successfully.
 [The verifier](verify.py) checks unique workflow names, recorded
 resources, solver fingerprints, packet digests, gzip decoding,
 recorded newline removal and identified sidecars. It checks the
-16 inputs to the historical reduction, the four maps and two
-signed Ewald sample archives. Ten early Python test records lack
+16 inputs to the historical reduction, the four maps, two
+signed Ewald sample archives, both original [Figure 15 panels](../m2/inclined-tube/figure-15/README.md)
+and all 495 digitized path vertices. Ten early Python test records lack
 an exit field. The verifier checks the named method and single-test
 success for every archived Python unittest and exact Rust test with
 a successful log, including those ten records. It also checks the
@@ -257,7 +265,8 @@ sampling, all twelve finer-sampling histories, three magnetic strip
 measurements, both sets of homogeneous boxes, eight perturbed boxes,
 twelve material sheets, the density and initial power comparisons
 and all [six tube profiles](../m2/inclined-tube/faces/RESULTS.md) at
-both lengths. The extension replay checks all twelve histories
+both lengths. The rectangular replay checks both seeds and the three
+coarse trajectories against the earlier solver. The extension replay checks all twelve histories
 at lengths 6, 12 and 18. It preserves the 22 energy failures
 and recomputes 72 stress and drift records. It also checks the
 18 integrated work records in each radial history against the
@@ -293,8 +302,10 @@ measurements, including both sides. With NumPy and one BLAS thread,
 `--material-paths` additionally reconstructs both quadrature rules
 over the 3,096 refined intervals, including repeated prefixes.
 The volume replay checks eight histories and the gas work account. The site replay
-checks all 14 histories, 112 kicks and both sampling policies. The
-default checks the recorded PM reductions. With NumPy installed,
+checks all 14 histories, 112 kicks and both sampling policies.
+The expanding magnetic replay checks all 12 histories, including
+both source records per interval and all four restart comparisons.
+The default checks the recorded PM reductions. With NumPy installed,
 add `--volume-fft` to recompute the gas assignment, deformation
 work and the [120 site force comparisons](../cosmology/volume-expansion/sites/SPLIT.md).
 It checks the short softening
@@ -313,7 +324,11 @@ The static cloud's difference between two quadrature estimates
 changed by up to 4.45 × 10⁻¹⁶ between Python versions. The archive
 comparison allows two floating-point steps at unity for this
 subtraction. Each reader independently applies the original 10⁻⁹
-quadrature bound before comparison.
+quadrature bound before comparison. Eight differences of gas or
+particle growth amplitude ratios in the moving magnetic cases
+changed by 2.22 × 10⁻¹⁶ across the same two Python versions.
+These subtractions use the same two-step comparison allowance
+as the earlier growth differences. No decision limit changed.
 
 A byte match reproduces an archived observation. Physical verdicts
 come from the corresponding readers. For example, from
@@ -330,11 +345,12 @@ independently generated seed.
 
 The workspace passed `cargo fmt --all -- --check` and strict Clippy
 with all targets and features. A locked offline
-`cargo test --workspace --no-run` compiled 95 test executables. This
+`cargo test --workspace --no-run` compiled 96 test executables. This
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`3b0b4da755` with Open MPI 4.1.1 and again at `1c5c028799`.
+`3b0b4da755` with Open MPI 4.1.1 and again at `1c5c028799`
+and `3a8edee14d`.
 The macOS linker warned that the library test harness
 exceeded the compact unwind table size. No new MPI speed measurement
 is implied.

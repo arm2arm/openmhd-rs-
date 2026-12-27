@@ -17,9 +17,30 @@ CFL_STOPS = {'om26-nsw24fc6-g2-lead-6.1': 1083, 'om26-nsw24fc6-g2-phase-6.1': 10
 SHAPE_STOP = 'om26-vsh27p-path-order.1'
 FIXTURE_STOP = 'om26-exd27p-replay.1'
 STREAM_STOP = 'om26-xms27r192-stream-64-192-192.1'
-VERDICTS = {STREAM_STOP: 1, 'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1, FIXTURE_STOP: 1,
+CAPACITY_STOP = 'om26-rect27s-seed-32.1'
+VERDICTS = {CAPACITY_STOP: 1, STREAM_STOP: 1, 'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1, FIXTURE_STOP: 1,
             **dict.fromkeys(PARSER_STOPS, 1), **dict.fromkeys(CFL_STOPS, 1)}
 CAMPAIGNS = {
+    'benchmarks/m2/inclined-tube/rectangular/capacity/provenance.json': {
+        'rect27t': (6, 'mhd_vector_pot'), 'rect27f': (1, 'mhd_vector_pot'),
+        'rect27e': (5, 'inclined-tube-tests'), 'rect27p': (7, 'Rectangular'), 'rect27s': (2, None)},
+    'benchmarks/m2/inclined-tube/rectangular/rows/provenance.json': {
+        'rct27t': (6, 'mhd_vector_pot'), 'rct27f': (1, 'mhd_vector_pot'),
+        'rct27e': (6, 'inclined-tube-tests'), 'rct27p': (7, 'Rectangular'), 'rct27s': (2, None),
+        'rct27a': (3, None)},
+    'benchmarks/discs/sheet-onset/balanced/controls/provenance.json': {
+        'bal27t': (5, 'mhd_vector_pot')},
+    'benchmarks/discs/sheet-onset/balanced/ridge-controls/provenance.json': {
+        'bsh27w': (6, 'Ridges')},
+    'benchmarks/discs/sheet-onset/balanced/rows/provenance.json': {
+        'bsh27t': (16, 'sheet-onset-tests'), 'bsh27p': (6, 'Balanced')},
+    'benchmarks/cosmology/volume-expansion/magnetic/source-controls/provenance.json': {
+        'vmg27f': (6, 'fixed_expansion'), 'vmg27m': (5, 'synchronized_expansion')},
+    'benchmarks/cosmology/volume-expansion/magnetic/rows/provenance.json': {
+        'vmg27t': (14, 'volume-expansion-tests'), 'vmg27p': (8, 'Magnetic'), 'vmg27a': (2, None),
+        'vmg27b': (4, None), 'vmg27c': (2, None), 'vmg27d': (4, None)},
+    'tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/overlap-controls/provenance.json': {
+        'ahp27p': (6, 'AdaptiveOverlap')},
     'benchmarks/gravity/blob-surface/isolated/entropy/controls/provenance.json': {
         'ebd27p': (6, 'Split')},
     'tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clock-controls/provenance.json': {
@@ -196,6 +217,10 @@ def verify_packet(directory, key, job, binaries):
     if name in PARSER_STOPS:
         require(raw == b'Error: "unsupported coupled controls"\n' and 'ledger_sha256' not in job,
                 f'{name}: expected the recorded pre-step parser rejection')
+    if name == CAPACITY_STOP:
+        require(job['args'] == ['timeout', '5400', './solver', 'rectangular', 'seed', '32', '4']
+                and raw == b'Error: TooManyGenerators { count: 65536, limit: 32768 }\n',
+                f'{name}: missing geometry capacity rejection')
     if name == STREAM_STOP:
         require(job['args'] == ['timeout', '1800', './solver', 'stream', '64', '192', '192']
                 and raw.splitlines()[-1] == b'Error: "material Picard solve failed to converge in 32 iterations"'
@@ -254,7 +279,15 @@ def linked_archives():
         packet = (force / name / 'samples.json.gz').read_bytes()
         require(digest(packet) == tags['gzip_sha256']
                 and digest(gzip.decompress(packet)) == tags['raw_sha256'], f'{name}: Ewald sample')
-    return dict(historical_inputs=len(inputs), maps=4, force_samples=2)
+    figure = ROOT / 'benchmarks/m2/inclined-tube/figure-15'
+    panels = {
+        'flux_loop_3d_B2.pdf': 'c9acf55dd13fe0767c5308ca52f4c3082dab5b27bc8e2879c283314856179851',
+        'flux_loop_3d_Bz.pdf': '659674c057acd2d213fa8e7910cbf4655d2ff9dfff40da27d7d9fbb17e39e9ba',
+        'figure-15.csv': '28eb05f255719eeb5a49ff3ebf95aa345bd6f344c040c618bd48a9adab2ce17c',
+    }
+    for name, tag in panels.items():
+        require(digest((figure / name).read_bytes()) == tag, f'{name}: Figure 15 source or vertices')
+    return dict(historical_inputs=len(inputs), maps=4, force_samples=2, figure15_sources=len(panels))
 
 
 def verify():

@@ -54,7 +54,10 @@ def compare_record(actual, saved, path):
         # both subtract order-one values computed with hypot. CPython 3.9
         # and 3.12 round those inputs differently. The readers apply the
         # original physical bounds before this cross-version comparison.
-        difference = "/versus_integrated/growth/" in path and path.endswith("/amplitude_ratio")
+        growth_pair = ("/versus_integrated/growth/" in path
+                       or (path.startswith("moving magnetic ") and "/comparisons/" in path
+                           and "/volume/growth/" in path))
+        difference = growth_pair and path.endswith("/amplitude_ratio")
         quadrature = path.startswith("cloud projection/cases/") and path.endswith("/integration_change")
         rounding = 2*math.ulp(1.) if difference or quadrature else 1e-16
         require(math.isfinite(actual) and math.isclose(actual, saved, rel_tol=1e-12, abs_tol=rounding),
@@ -322,6 +325,52 @@ def tube_faces():
                     [i for i in [64, 256, 512] if i <= steps], key+" incomplete trajectory")
         prior = cases
     return dict(histories=len(prior), failed=report["failed"])
+
+
+def rectangular(last):
+    folder = ROOT / "benchmarks/m2/inclined-tube/rectangular"
+    prior = {}
+    for level, count in (("seed", 2), ("16", 5), ("32", 8)):
+        saved = json.loads((folder/f"through-{level}.json").read_bytes())
+        report = json.loads(run(folder, ["rectangular.py", "rows", "--through", level],
+                                int(not saved["passed"])))
+        compare_record(report, saved, f"rectangular tube {level}")
+        cases = report["cases"]
+        require(report["through"] == level and len(cases) == count
+                and all(cases[k] == v for k, v in prior.items())
+                and report["passed"] == (not report["failed"]), "tube release inventory")
+        for key, case in cases.items():
+            motion, n = key.split("-")
+            if motion != "seed":
+                require(case["stages"]["count"] == 8*int(n)
+                        and len(case["history"]) == (9 if n == "16" else 3)
+                        and case["history"][-1]["time"] == 1/16, key+" tube coverage")
+        prior = cases
+        if level == last:
+            break
+    return dict(cases=len(prior), failed=report["failed"],
+                stages=sum(c["stages"]["count"] for c in prior.values() if "stages" in c))
+
+
+def moving_magnetic():
+    folder = COSMOLOGY / "volume-expansion/magnetic"
+    prior = {}
+    for level, count in zip("abcd", (2, 6, 8, 12)):
+        saved = json.loads((folder/f"through-{level}.json").read_bytes())
+        report = json.loads(run(folder, ["magnetic.py", "rows", "--through", level]))
+        compare_record(report, saved, f"moving magnetic {level}")
+        cases = report["cases"]
+        require(report["through"] == level and report["passed"] and len(cases) == count
+                and all(cases[k] == v for k, v in prior.items()), "moving magnetic inventory")
+        for key, case in cases.items():
+            steps = int(key.split("-")[-1])
+            require(len(case["states"]) == steps+1 and len(case["steps"]) == steps
+                    and ("restart" in case) == (steps == 4)
+                    and all(len(row["sources"]) == 2 for row in case["steps"]),
+                    key+" source coverage")
+        prior = cases
+    return dict(cases=len(prior), restarts=sum("restart" in case for case in prior.values()),
+                intervals=sum(len(case["steps"]) for case in prior.values()))
 
 
 def material():
@@ -963,10 +1012,12 @@ if __name__ == "__main__":
                           diagnostics=diagnostics(), entropy=entropy(), rotation=rotation(),
                           stage_limits=limits(), softening_report=softening(), dyadic=dyadic(),
                           trace=trace(), magnetic_screen=magnetic_screen(), volume=volume(args.volume_fft),
-                          live_sites=live_sites(args.volume_fft), cadence=cadence(),
+                          live_sites=live_sites(args.volume_fft), moving_magnetic=moving_magnetic(),
+                          cadence=cadence(),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
-                          tube_faces=tube_faces(), extension=extension(), collision=collision(),
+                          tube_faces=tube_faces(), rectangular=rectangular("16"),
+                          extension=extension(), collision=collision(),
                           stream=stream(args.material_paths), relaxed=relaxed(args.material_paths),
                           refined=refined(args.material_paths), cloud_pairs=cloud_pairs(),
                           isolated_gravity=isolated_gravity()), indent=2))
