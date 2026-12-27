@@ -74,3 +74,28 @@ timeout. With the verified executable as `solver` and initial state as
 and the native `endpoint.tar.gz` digest. Retain the large packets in
 the originating REANA workspaces. Recompute the signed statistics from
 those packets. The archived reports identify every workflow.
+
+## Replay from the native files
+
+Install NumPy and SciPy as for the [original reader](../../late_review.py).
+Use its [late packet extractor](../../late_packets.py) to restore the
+earlier nine snapshots under `previous/` if needed. The additional
+control here uses only `previous/refined/`. For each key in
+`rows/provenance.json` obtain `endpoint.tar.gz` from the indicated
+workflow and keep it at `packets/KEY/endpoint.tar.gz`. From this
+directory, run
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python3 -B review.py initial.csv native previous --packets packets > results.json
+```
+
+Omit `--packets packets` to recheck an existing extraction. The reader
+always redoes the Fourier sums and periodic groups. Full count vectors
+use the original seven bins. The required-bin entries extract the two
+preregistered lower edges, each with its reference count. Ratios in
+`clock_difference` compare the two vector responses before taking
+their RMS. The velocity denominator in `scaled` is the all-particle
+RMS for ε = 0.01 and 123 intervals. The position denominator there
+is always 0.01 comoving Mpc/h. Subset values retain their physical units.
+The clock verdict uses its own ε and same-ε finer reference instead.

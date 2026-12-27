@@ -1,0 +1,71 @@
+{
+  "revision": "fcfa7f6e07f47fe60ce0e32e05892b15fd1852e7",
+  "runs": {
+    "clock_matrix": {
+      "archived_sha256": "e1f185be64d68edc823b5ca2a366f6ab05af7a2bf4bfd904cc7100400acc8b33",
+      "args": [
+        "python3",
+        "-B",
+        "test_cases.py",
+        "CaseTests.test_clock_matrix",
+        "-v"
+      ],
+      "command_sha256": "1e7ef44425d3c3e2535c4857d982202e3f013d01f716a6e25546c9cd04fac348",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:02:43 AM UTC 2026",
+      "group": "sft27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "run_case.py": "e9d6faf65557490d5a83d773f60a268562489e110b0fc5ffdc520071bb346152",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "test_cases.py": "94e775b80cce854066eed476b4645a61cae950e1a88e0d10a117bc54d2d58f8c"
+      },
+      "memory": "1Gi",
+      "name": "om26-sft27a-clock-matrix.1",
+      "output_sha256": "e1f185be64d68edc823b5ca2a366f6ab05af7a2bf4bfd904cc7100400acc8b33",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:02:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "epoch_and_configuration": {
+      "archived_sha256": "45bcf0236745971982a26765e1cdf10472176574aed205a913f6d41ddc7e49e5",
+      "args": [
+        "python3",
+        "-B",
+        "test_cases.py",
+        "CaseTests.test_epoch_and_configuration",
+        "-v"
+      ],
+      "command_sha256": "99268a68995d6e1f52f9b21afb3f6a7d17b64ea62b6d4ea9ef60fd89fc6eb7de",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:01:42 AM UTC 2026",
+      "group": "sft27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "run_case.py": "e9d6faf65557490d5a83d773f60a268562489e110b0fc5ffdc520071bb346152",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "test_cases.py": "94e775b80cce854066eed476b4645a61cae950e1a88e0d10a117bc54d2d58f8c"
+      },
+      "memory": "1Gi",
+      "name": "om26-sft27a-epoch-and-configuration.1",
+      "output_sha256": "45bcf0236745971982a26765e1cdf10472176574aed205a913f6d41ddc7e49e5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:01:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

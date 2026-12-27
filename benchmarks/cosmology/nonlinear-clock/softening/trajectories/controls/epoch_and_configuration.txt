@@ -1,0 +1,6 @@
+test_epoch_and_configuration (__main__.CaseTests.test_epoch_and_configuration) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
