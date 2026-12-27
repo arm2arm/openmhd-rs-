@@ -674,8 +674,11 @@ above the printed value. None matched both quantities.
 The [source panels and 495 path vertices](../benchmarks/m2/inclined-tube/figure-15/README.md)
 preserve all visible curves. With the [rectangular transform](../benchmarks/m2/inclined-tube/rectangular/RESULTS.md)
 all 27 snapshots matched the iterative solver at N = 16.
-The N = 32 seed retained 93.59% of the continuum energy. The
-fixed-grid discrepancies leave paper agreement open.
+The N = 32 seed retained 93.59% of the continuum energy.
+At t = 1/16 the fixed-grid translation error fell by 20.76%, but
+the measured energy and axial ratios were 0.999860 and 0.000518
+against 0.983916 and 0.001117 in Figure 15. All three raw RMS
+divergences increased. Paper agreement remains open.
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 

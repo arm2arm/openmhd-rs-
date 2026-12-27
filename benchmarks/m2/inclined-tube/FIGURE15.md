@@ -109,3 +109,12 @@ and both original panel hashes before extracting the curves.
         python3 -B figure15.py PATH_TO_V1_PDF --side "$n" > "measurements-$n.json"
     done
     python3 -B recover_figure15.py PATH_TO_V1_PDF PATH_TO_SOURCE_TAR_GZ OUT
+
+## Fixed grid at N = 32
+
+The [independent 32 × 32 × 64 run](rectangular/RESULTS.md)
+reached t = 1/16 with energy ratio 0.999860 and axial ratio
+0.000518. The values from Figure 15 are 0.983916 and 0.001117.
+Doubling the grid reduced the energy discrepancy but increased
+the absolute axial discrepancy. Neither lies within the sensitivity
+to the printed line width.

@@ -42,6 +42,47 @@ problem to another frame. The comoving run uses rigid translation,
 so it does not test a deforming mesh. The paper omits moving-mesh
 axial curves.
 
+## At t = 1/16 on 32 × 32 × 64 cells
+
+All three [128-step runs](through-32.json) passed the registered
+engineering checks. Each of the 768 stages had an active right-hand
+side, with no iterative fallback. The largest projection residual
+was 7.67 × 10⁻¹⁴. After unboosting, the final field differed from the
+fixed case by 1.65 × 10⁻¹⁵ in volume-weighted vector L₁ divided by
+10⁻³. The largest conserved-density component L₁ difference was
+1.25 × 10⁻¹⁴. Translation in the last column uses the original
+discrete field displaced by exactly (2, 2, 4) cell widths in the
+fixed frame, or zero relative to comoving owners.
+
+| Motion | N | Energy / initial | Mean absolute axial field / initial RMS | Translated field vector L₁ / 10⁻³ |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed | 16 | 0.99978295 | 0.000510385 | 0.00517066 |
+| Fixed | 32 | 0.99985975 | 0.000517633 | 0.00409706 |
+| Boost | 32 | 0.99985975 | 0.000517633 | 0.00409706 |
+| Comoving | 16 | 0.999999740 | 4.5510 × 10⁻⁷ | 7.5208 × 10⁻⁷ |
+| Comoving | 32 | 0.999999753 | 3.9606 × 10⁻⁷ | 6.5669 × 10⁻⁷ |
+
+The fixed-grid translation error fell by 20.76%. Its axial ratio
+**increased** by 7.25 × 10⁻⁶. The three raw RMS divergences also
+increased, by 3.66 × 10⁻⁵, 3.66 × 10⁻⁵ and 5.19 × 10⁻⁵ respectively
+in field per unit length. The initial field has a discontinuity
+at the tube boundary. These two samples do not establish an order
+of convergence.
+
+| N and motion | Least-squares trace | Arithmetic faces | Limited faces |
+| --- | ---: | ---: | ---: |
+| 16 fixed | 9.9445 × 10⁻⁵ | 9.9445 × 10⁻⁵ | 1.7576 × 10⁻⁴ |
+| 32 fixed or boost | 1.3606 × 10⁻⁴ | 1.3606 × 10⁻⁴ | 2.2762 × 10⁻⁴ |
+| 32 comoving | 1.3847 × 10⁻⁴ | 1.3847 × 10⁻⁴ | 2.7744 × 10⁻⁴ |
+
+The [published N = 32 fixed-grid readings](../figure-15/readings.csv)
+are 0.983916 [0.983231, 0.984622] and 0.00111697
+[0.00107366, 0.00114802]. OpenMHD's signed differences are
++0.015944 in energy ratio and −0.00059933 in axial ratio.
+Both exceed the sensitivity to line width. The paper's native
+initial data and timing are unavailable. The comparison cannot
+identify the source of the discrepancy.
+
 ## Replay
 
 The [workflow records](rows/provenance.json) preserve the binary
@@ -50,3 +91,4 @@ Run from this directory with Python 3.
 
     python3 -B rectangular.py rows --through seed
     python3 -B rectangular.py rows --through 16
+    python3 -B rectangular.py rows --through 32

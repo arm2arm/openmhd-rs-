@@ -12,7 +12,7 @@ collapse failures and replicated M3 state remain on record.
 
 | Issue | What the data show | What remains unresolved |
 | --- | --- | --- |
-| [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | In the [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images), the vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Three full crossings](../m2/inclined-tube/RESULTS.md#one-full-crossing) pass the engineering checks. None of the [six profiles](../m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing) matched both Figure 15 measurements. | The 64³ maps resolve less structure than the published 256³ examples. The [discrete tube](../m2/inclined-tube/rectangular/RESULTS.md) starts with 84.95% and 93.59% of the continuum energy at N = 16 and 32. Agreement on a deforming grid remains open. |
+| [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | In the [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images), the vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Three full crossings](../m2/inclined-tube/RESULTS.md#one-full-crossing) pass the engineering checks. None of the [six profiles](../m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing) matched both Figure 15 measurements. | The 64³ maps resolve less structure than the published 256³ examples. The [discrete tube](../m2/inclined-tube/rectangular/RESULTS.md) starts with 84.95% and 93.59% of the continuum energy at N = 16 and 32. At N = 32 both fixed-grid ratios still lie outside the published stroke ranges. Agreement on a deforming grid remains open. |
 | [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | [Adding the guide field](../gravity/blob-surface/field/RESULTS.md) reduces the change in specific angular momentum by 0.569 and 0.225 percentage points on 8³ and 16³ with periodic gravity. With [isolated gravity and periodic gas faces](../gravity/blob-surface/isolated/RESULTS.md), signed face work closed the total energy budget within 5.50 × 10⁻¹². | Both positive-spin magnetic face runs lost entropy on every step. The short fixed grids cannot establish an escaping wind or high-contrast cloud collapse. |
 | [#66 · matched cosmology](https://github.com/arm2arm/openmhd-rs-/issues/66) | [Six original histories](../cosmology/nonlinear-clock/HISTORY.md) retain their measured halo and power differences. At one late epoch [holding the split fixed](../cosmology/nonlinear-clock/late-force/physical/RESULTS.md) reduces force errors by about eightfold per mesh doubling. | A short [late restart](../cosmology/nonlinear-clock/LATE.md) passes all six adaptive cases. The coarse shared step misses both particle error limits. The full matched power and halo criteria still fail. |
 
@@ -266,8 +266,9 @@ sampling, all twelve finer-sampling histories, three magnetic strip
 measurements, both sets of homogeneous boxes, eight perturbed boxes,
 twelve material sheets, the density and initial power comparisons
 and all [six tube profiles](../m2/inclined-tube/faces/RESULTS.md) at
-both lengths. The rectangular replay checks both seeds and the three
-coarse trajectories against the earlier solver. The extension replay checks all twelve histories
+both lengths. The rectangular replay checks both seeds, the three
+coarse trajectories against the earlier solver and all three fine
+trajectories through t = 1/16. The extension replay checks all twelve histories
 at lengths 6, 12 and 18. It preserves the 22 energy failures
 and recomputes 72 stress and drift records. It also checks the
 18 integrated work records in each radial history against the
