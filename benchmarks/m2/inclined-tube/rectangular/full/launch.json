@@ -1,0 +1,73 @@
+{
+  "controls_sha256": "60ea8234493dbe438042fa4bf8d0fc8ba0c03b2677e4a213dc07d21c73f9c780",
+  "features": [
+    "moving-mesh/large-geometry-budget"
+  ],
+  "previous_sha256": "2933819153e696b05a8dee94000af39a1e9723f600232290689d20d2936eaba5",
+  "revision": "a105c3aad4b3574c287d22b89dfbbfc604f773e2",
+  "runs": {
+    "boost-32": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "rectangular-crossing",
+        "boost",
+        "32",
+        "4"
+      ],
+      "command_sha256": "3fc39a1bdd8c3e89e7207b5aab41c55a5647bd945bd134ceffecc757350d5400",
+      "cpu": 4,
+      "created_utc": "2026-12-27T09:40:02Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "3508047864a98ddbc303094c2294cd1f7fce2386c1887618aa75ee40bc5d5b2c"
+      },
+      "memory": "12Gi",
+      "name": "om26-fct27f-boost-32.1",
+      "threads": 4
+    },
+    "comoving-32": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "rectangular-crossing",
+        "comoving",
+        "32",
+        "4"
+      ],
+      "command_sha256": "51a724b7273c6212ee0264ea3c1e75de26761f5611a35264cfcc75834e4c5cf0",
+      "cpu": 4,
+      "created_utc": "2026-12-27T09:40:02Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "3508047864a98ddbc303094c2294cd1f7fce2386c1887618aa75ee40bc5d5b2c"
+      },
+      "memory": "12Gi",
+      "name": "om26-fct27f-comoving-32.1",
+      "threads": 4
+    },
+    "fixed-32": {
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "rectangular-crossing",
+        "fixed",
+        "32",
+        "4"
+      ],
+      "command_sha256": "9650635eb52f1437673cf0c784a22d68b47f057e3397eacfb26a7f060f06853b",
+      "cpu": 4,
+      "created_utc": "2026-12-27T09:40:02Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "3508047864a98ddbc303094c2294cd1f7fce2386c1887618aa75ee40bc5d5b2c"
+      },
+      "memory": "12Gi",
+      "name": "om26-fct27f-fixed-32.1",
+      "threads": 4
+    }
+  }
+}

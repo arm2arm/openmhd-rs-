@@ -678,7 +678,9 @@ The N = 32 seed retained 93.59% of the continuum energy.
 At t = 1/16 the fixed-grid translation error fell by 20.76%, but
 the measured energy and axial ratios were 0.999860 and 0.000518
 against 0.983916 and 0.001117 in Figure 15. All three raw RMS
-divergences increased. Paper agreement remains open.
+divergences increased. The [full N = 32 crossing](../benchmarks/m2/inclined-tube/rectangular/full/PROTOCOL.md)
+passed 23 preliminary checks and entered the queue for all three
+motions on 27 December. Paper agreement remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
 reached 0.02 on 8³ with 8.34% peak relative volume deformation.

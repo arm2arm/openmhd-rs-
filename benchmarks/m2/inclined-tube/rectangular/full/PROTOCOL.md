@@ -86,3 +86,12 @@ the seven Python controls plus a new regression in group fct27q.
 Require these eight controls and a complete replay of the 15 Rust
 receipts and all prior short histories before launching. No numerical
 or solver change.
+
+## Launch record
+
+All [23 controls](rows/provenance.json) passed with the revised
+reader. The three prior releases matched their archived bytes.
+At 09:40 UTC on 27 December REANA accepted the [three independent
+workflows](launch.json). The record includes the original binary,
+resource requests and hashes of the controls and short release.
+No full trajectory is counted at submission.
