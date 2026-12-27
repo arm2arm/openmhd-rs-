@@ -229,3 +229,43 @@ output and each workflow's receipt and test output.
 <!-- replay: python3 graded_controls.py -->
 
 The build preflight and all 22 individual controls passed.
+
+## Atmosphere-only result
+
+**Both starts clear the necessary geometry checks and fail the magnetic
+resolution checks.** Workflows `oc3-maggraded215703-{thermal,kinetic}.1`
+returned status 1 from the field screen. The [thermal](graded/thermal.log)
+and [kinetic](graded/kinetic.log) measurements agree on every physical
+row and on the ordered hashes of the bodies, input tuples, sites, gas,
+IDs, atmosphere, sampled potential and support counts. The feedback
+checkpoint hashes differ, as expected. Neither original frame changed.
+
+<!-- replay: python3 graded_report.py -->
+
+| Population | Cells | Minimum | Median | Maximum | Above 256 |
+|:---|---:|---:|---:|---:|---:|
+| disc | 100000 | 34 | 66 | 179 | 0 |
+| ambient | 112216 | 20 | 81 | 164 | 0 |
+
+Both starts FAIL the field screen with peak 0.28642 μG, vector L1 2.54601 and energy ratio 2.27588.
+The fitted gradient and face divergence ratios are 0.38708 and 0.35762.
+Atmospheric magnetic energy is 0.57851 times the reference energy and the largest atmospheric magnetic to thermal pressure ratio is 11.232.
+
+The original atmosphere had 127,521 cells and 180 overfull supports.
+The new one has 112,216 cells and no overfull supports. The largest
+count fell from 935 to 164. The largest adjacent h ratio across the
+206,685 transition faces is 2.417. There are 1,033 wall faces. Relative
+volume closure error is 1.44 × 10⁻¹⁴. Both runs have zero singular
+gradients, opposite-wall cells, failed fits and unresolved or failed
+diameters. This census tests first supports, without qualifying the
+bounded constrained operators.
+
+Inside 9 kpc the nearest atmospheric centroid is 133.31 pc above or
+below the midplane. The analytic field vanishes in every atmospheric
+cell and its peak is 0.0999884 μG. The numerical curl still leaks into
+the atmosphere. With the old disc the median full vertical support
+near the peak spans just 1.36 local cell lengths. Even the analytic
+samples give integrated divergence ratios of 0.591 and 0.575. The
+first number uses the weighted gradient trace, the second the shared
+arithmetic face flux. The [revised disc](LAYERED_DISC.md) is a separate
+experiment with its own sampling and construction checks.

@@ -84,3 +84,8 @@ and a validated moving-mesh update with gravity and stellar sources remain
 prerequisites. No 500 Myr magnetic evolution has been submitted.
 
 The [anisotropic spacing study](LAYERS.md) selects 100 pc horizontally and 5 pc vertically for a new frame-zero test. The original pair remains rejected.
+
+Changing just the [atmosphere](GRADED.md) eliminates all 180 overfull
+supports per galaxy. The old disc still fails the field tests, including
+a reconstructed peak of 0.28642 μG. See the [replacement gas design](REDESIGN.md)
+and [isolated sampling protocol](LAYERED_DISC.md) for the next checks.
