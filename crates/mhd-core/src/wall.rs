@@ -5,6 +5,7 @@
 //! gamma = 5/3 and mu0 = 1. No mesh reconstruction or cell update occurs.
 //! This entry point is independent of the interior Riemann solver.
 mod bounds;
+pub mod diagnostics;
 mod predicates;
 mod pressure;
 
