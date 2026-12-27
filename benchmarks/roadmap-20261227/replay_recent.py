@@ -161,6 +161,59 @@ def rotation():
     return {"core_budgets": sum(len(r) for r in report["cases"].values())}
 
 
+def limits():
+    folder = SHEET.parent / "sheet-onset/limits"
+    report = reproduce(folder, ["limits.py", "rows"], "results.json", True)
+    require(len(report["cases"]) == 4 and report["samples"] == 282
+            and report["complete_windows"] == 16, "CFL sample inventory")
+    for key, case in report["cases"].items():
+        stop = case["rejected"]
+        require(stop["stage"] == 2 and max(stop["signal_cost"], stop["transport_cost"]) < 0.9
+                < stop["total"] and stop["thermal_cost"] > max(stop["signal_cost"], stop["viscous_cost"])
+                and case["max_scaled_errors"]["trajectory"] == 0., f"{key}: changed limiting stage")
+    stages = sum(case["evaluated_stages"] for case in report["cases"].values())
+    require(stages == 13442, "stage inventory")
+    return {"rejections_reproduced": 4, "stage_evaluations": stages}
+
+
+def softening():
+    """Audit the stored trajectory report. Native replay is separate."""
+    folder = COSMOLOGY / "nonlinear-clock/softening/trajectories"
+    data = json.loads((folder/"results.json").read_bytes())
+    jobs = json.loads((folder/"rows/provenance.json").read_bytes())
+    expected = {f"eps{eps}-s{count}" for eps in ("005", "010", "020") for count in (62, 123)}
+    require(set(jobs["runs"]) == expected and set(data["endpoints"]) == expected | {"refined"}
+            and data["passed"] and len(data["checks"]) == 16 and all(data["checks"].values()),
+            "softening inventory")
+    for key in expected:
+        receipt = json.loads((folder/"rows"/(key+".txt")).read_bytes())
+        require(receipt["case"] == key and receipt["initial"] == data["source"]
+                and receipt["binary"] == data["binary"] == jobs["binaries"]["cosmology-box"]
+                and receipt["files"]["particles-0001.csv"] == data["endpoints"][key],
+                f"{key}: changed initial state, binary or endpoint")
+    require(set(data["clock"]) == {"eps005", "eps010", "eps020"}
+            and data["limits"] == dict(position_rms_over_softening=0.00207873,
+                                       relative_velocity_rms=0.0005504), "missing clock or changed limits")
+    for eps, row in data["clock"].items():
+        require(row["candidate"] == eps+"-s62" and row["reference"] == eps+"-s123"
+                and all(row[name] <= limit for name, limit in data["limits"].items())
+                and len(row["bands"]) == 4 and all(b["passed"] for b in row["bands"])
+                and row["groups"]["added_pairs"] == row["groups"]["lost_pairs"] == 0,
+                f"{eps}: changed clock decision")
+    for pair, added, lost in [("eps005_minus_eps010", 67, 0), ("eps010_minus_eps020", 0, 637)]:
+        for count in ("62", "123"):
+            result = data["response"][pair][count]
+            groups = result["groups"]
+            require((groups["added_pairs"], groups["lost_pairs"]) == (added, lost)
+                    and len(result["bands"]) == 4
+                    and all(b["diagnostic"] and b["passed"] is None for b in result["bands"])
+                    and result["required_bins"] == {k: {"candidate": n, "reference": n}
+                                                     for k, n in [("128", 51), ("256", 33)]},
+                    f"{pair}: changed softening comparison")
+    return {"endpoints_checked": len(expected), "clock_comparisons": len(data["clock"])}
+
+
 if __name__ == "__main__":
     print(json.dumps(dict(receipts=verify(), sheet=sheet(), matched=matched(), heating=heating(),
-                          diagnostics=diagnostics(), entropy=entropy(), rotation=rotation()), indent=2))
+                          diagnostics=diagnostics(), entropy=entropy(), rotation=rotation(),
+                          stage_limits=limits(), softening_report=softening()), indent=2))

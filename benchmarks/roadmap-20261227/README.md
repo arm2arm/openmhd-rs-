@@ -27,7 +27,9 @@ the final density errors fell from 7.26% and 9.30% on 64² to 1.29%
 and 1.67% on 128². The four laminar controls show why matching α
 alone cannot establish gravitational transport. Four [finite-amplitude
 runs](../discs/sheet-onset/RESULTS.md) reached the face CFL limit before
-Ωt = 6. Both radial controls passed. Saturated stress and the
+Ωt = 6. The [stage records](../discs/sheet-onset/limits/RESULTS.md)
+show that wave speeds and diffusion used up the combined allowance
+in the second stage. Both radial controls passed. Saturated stress and the
 magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
@@ -41,7 +43,11 @@ flow with a measurable concentration gradient.
 conditions, adaptive evolution over the full history and the
 power and halo comparison are separate requirements. Keep the
 [50.37% softening response](../cosmology/nonlinear-clock/softening/RESULTS.md)
-in view when changing the grid. At all three evolved epochs,
+in view when changing the grid. Over a = 1 to 1.0048 the [same change
+in softening](../cosmology/nonlinear-clock/softening/trajectories/RESULTS.md)
+changed velocities by 9.70 km/s RMS. All three time comparisons
+passed. The halo counts stayed fixed even as membership changed.
+At all three evolved epochs,
 [tightening the opening](../cosmology/nonlinear-clock/opening/RESULTS.md)
 reduced force errors for both multipole orders. The initial walk
 accepted no groups. The [active import study](../cosmology/treepm/distributed/active-imports/RESULTS.md)
@@ -93,7 +99,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **845 REANA outputs in 69 manifests**
+[The inventory](inventory.json) covers **876 REANA outputs in 71 manifests**
 and 90 additional files tied to individual runs. Nine processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -116,9 +122,13 @@ historical matched-box verdicts, the high-redshift receipt inventory
 and both gas-heating ladders. It also checks the four face CFL stops,
 the signed dust tests, four opening sweeps and the direction of the
 gas force error on all three grids. It reproduces the signed spin
-budgets and all twelve moving-face entropy comparisons. It requires the recorded
-failures to recur. It ran with CPython 3.9.6 and 3.12.13. Full
-native gravity packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
+budgets, all twelve moving-face entropy comparisons and the exact
+stage of all four rejected sheet steps. It checks the short softening
+report against its endpoint records. Recomputing its Fourier modes
+and group memberships requires the [native packets](../cosmology/nonlinear-clock/softening/trajectories/PROTOCOL.md#replay-from-the-native-files).
+The replay requires the recorded failures to recur. It returned the
+same decisions with CPython 3.9.6 and 3.12.13. Full native gravity
+packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
 
 A byte match reproduces an archived observation. Physical verdicts
 come from the corresponding readers. For example, from

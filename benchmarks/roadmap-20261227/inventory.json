@@ -145,6 +145,11 @@
     "jobs": 2
   },
   {
+    "receipt": "benchmarks/cosmology/nonlinear-clock/softening/trajectories/rows/provenance.json",
+    "sha256": "e37eec09e108730aa64cff921befd1376246100c25a920228c5cf7f716942b72",
+    "jobs": 6
+  },
+  {
     "receipt": "benchmarks/cosmology/treepm/distributed/active-imports/rows/provenance.json",
     "sha256": "3a1fb94c686777867fe52f851f381931e60289a4534baa4483443e390cfe54cb",
     "jobs": 3
@@ -233,6 +238,11 @@
     "receipt": "benchmarks/discs/sheet-instability/rows/provenance.json",
     "sha256": "b7106747a19a6bf07e0ecf618ca965067383d4ea74533db27c942c5b41af6886",
     "jobs": 26
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/limits/rows/provenance.json",
+    "sha256": "09542ea5692466505747c5d6bfa00475bdce1eded00a6ef01881544b0605898d",
+    "jobs": 25
   },
   {
     "receipt": "benchmarks/discs/sheet-onset/rows/provenance.json",

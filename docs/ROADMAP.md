@@ -960,8 +960,11 @@ Validation outline. Its gates are frozen before runs:
   these errors fell to 1.29% and 1.67% at 128². Both short linear
   comparisons passed. In the [finite-amplitude comparison](../benchmarks/discs/sheet-onset/RESULTS.md)
   both radial controls reached Ωt = 6. Four runs with leading waves
-  stopped at the face CFL limit between 4.22 and 4.53. Mean gravitational
-  stress was negative over [3,4]. Saturated transport remains unmeasured.
+  stopped at the face CFL limit between 4.22 and 4.53. A [stage trace](../benchmarks/discs/sheet-onset/limits/RESULTS.md)
+  reproduced all four rejections. Neither the face nor diffusion
+  term alone exceeded 0.9. Their sum crossed it in the second stage.
+  Mean gravitational stress was negative over [3,4]. Saturated
+  transport remains unmeasured.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.

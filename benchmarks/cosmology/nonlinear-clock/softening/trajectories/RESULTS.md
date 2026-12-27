@@ -78,4 +78,5 @@ changes, power and coherence at both step sizes. Cross-softening
 power flags are null because those bands are descriptive. Follow
 the [native replay instructions](PROTOCOL.md#replay-from-the-native-files)
 with the original retained endpoint packets and the earlier
-31-step control. The local reduction used CPython 3.12.13.
+31-step control. A fresh extraction of all six packets and a second
+reduction under CPython 3.12.13 reproduced the report byte for byte.

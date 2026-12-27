@@ -4,7 +4,7 @@
 The transport test alone passed, and the face waves alone would
 also have fitted. Their sum crossed the unchanged limit of 0.9.
 Thermal conduction was the largest individual term in every
-rejection. The solver restored the exact state in all four cases.
+rejection. The accepted state stayed unchanged in all four cases.
 
 The [diagnostic](PROTOCOL.md) retained the original steps and
 compared 7,614 values at 282 common sample times across the four
@@ -35,8 +35,9 @@ increases as the minimum density falls. The initial minimum of
 0.9900 fell to 0.4001–0.4008 at γ = 2 and 0.3334–0.3353 at γ = 5/3
 in the rejected trials. The viscosity bound uses the simultaneous
 density contrast. These global bounds need not be attained at the
-wave cell. They constrain the timestep and cannot diagnose local heating. The data do not establish that halving the step would suffice
-at later times.
+wave cell. They constrain the timestep and cannot diagnose local
+heating. The data do not establish that halving the step would
+suffice at later times.
 
 ## Verification
 

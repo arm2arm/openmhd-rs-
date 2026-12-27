@@ -40,10 +40,13 @@ transport.
 
 Stresses are area and time means in surface pressure units. Negative
 storage indicates depletion. Both preregistered transport windows
-remain unobserved, and the transport verdict is null. A new experiment
-would have to measure the limiting signal or diffusion rate on the
-accepted states before selecting a stable schedule. There is no
+remain unobserved, and the transport verdict is null. There is no
 measurement of sustained turbulence or saturation here.
+
+The [subsequent stage trace](limits/RESULTS.md) matched every common
+physical sample and stopped at each original rejection. In all four
+cases the first evaluation fitted the combined budget and the second
+one exceeded it. Conduction consumed the largest share.
 
 ## Replay
 
