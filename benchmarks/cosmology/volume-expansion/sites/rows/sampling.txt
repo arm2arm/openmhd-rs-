@@ -1,0 +1,6 @@
+test_sampling (__main__.Sites.test_sampling) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

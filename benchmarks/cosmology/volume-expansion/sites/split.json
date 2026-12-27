@@ -1,0 +1,2858 @@
+{
+  "arithmetic_passed": true,
+  "binary": "2d91a1d84caad0d0f2dd2cd9dccdc49a89ef9d23f4e382ff665a9c21468d2951",
+  "cases": {
+    "expanding-fresh-0": [
+      {
+        "state": "179069e4a98993eab80fa55fb489ad3ecebd2bc2383df7a3774551863c248231",
+        "step": 0,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.843629662198393e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.359641747031795e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.843629662198393e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001790759147130275,
+              "deposit_rms": 4.1289470418352843e-07,
+              "gather_rms": 0.00013867673764568687,
+              "maximum_replay_error": 1.215888991731719e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013892512756665638,
+              "twice_cross": 6.878302332433664e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "e3575076a8ccfc1ec420cadb14c314e6c6e838ec17ae54bffbf01350dc53e4f9",
+        "step": 1,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.840985533734747e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.941129316364994e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.840985533734747e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001723265538676417,
+              "deposit_rms": 3.981080603200952e-07,
+              "gather_rms": 0.00013838569690725102,
+              "maximum_replay_error": 1.714311645474876e-16,
+              "maximum_split_error": 6.175001152151042e-33,
+              "total_rms": 0.00013862421679069242,
+              "twice_cross": 6.591388229964896e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "80ed6be3a08bc4ea76427a732558b38ea812951893221e6ed8f2e871b47970fb",
+        "step": 2,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.838346384869593e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.5858469632493167e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.838346384869593e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0016559229200946623,
+              "deposit_rms": 3.833160144243057e-07,
+              "gather_rms": 0.00013809597099490254,
+              "maximum_replay_error": 1.919171828551536e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 0.0001383246839825863,
+              "twice_cross": 6.307406269049509e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "fec251d7d1649d7a4539a837d6602936d4f801a560bbbe525508eb28a4972637",
+        "step": 3,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.835712222568265e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 6.275460543188996e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.835712222568265e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0015887395577098371,
+              "deposit_rms": 3.6851857666067224e-07,
+              "gather_rms": 0.00013780756732402968,
+              "maximum_replay_error": 4.0614804818165255e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013802653727856942,
+              "twice_cross": 6.026357540399925e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "ee667e7b964de66bdbf94c5039e6f26ec5e1212717c1aeedb6367190b73c34c9",
+        "step": 4,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.833083053815423e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 3.3839096823242864e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.833083053815423e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0015217238271099237,
+              "deposit_rms": 3.537157571240647e-07,
+              "gather_rms": 0.00013752049333319664,
+              "maximum_replay_error": 2.0496071722053592e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013772978484215758,
+              "twice_cross": 5.748243122440309e-11
+            }
+          }
+        }
+      }
+    ],
+    "expanding-fresh-1": [
+      {
+        "state": "179069e4a98993eab80fa55fb489ad3ecebd2bc2383df7a3774551863c248231",
+        "step": 0,
+        "variants": {
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96675465244749e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.482855583253981e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96675465244749e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13529330385452593,
+              "deposit_rms": 5.294074742948585e-07,
+              "gather_rms": 3.0672556659848705e-06,
+              "maximum_replay_error": 1.3043629332533735e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.537495007951442e-06,
+              "twice_cross": 2.825541336925817e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "0acacbc4bb79963cc474d0b3b3ef2f83f704043020c8eb1a9a9ea1c881cec601",
+        "step": 1,
+        "variants": {
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96377297545313e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 7.443862519251839e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96377297545313e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13429383516299506,
+              "deposit_rms": 5.313270661075622e-07,
+              "gather_rms": 3.1146499149638606e-06,
+              "maximum_replay_error": 4.905324231376693e-16,
+              "maximum_split_error": 3.445208220441799e-33,
+              "total_rms": 3.588518299498055e-06,
+              "twice_cross": 2.89411104186956e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "8521a96941c0816dcfb383a3622c276fb67dc7c662ef2827028e5a43023ff903",
+        "step": 2,
+        "variants": {
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.960789576168257e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.087666981274007e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.960789576168257e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13329996095732305,
+              "deposit_rms": 5.332552833404146e-07,
+              "gather_rms": 3.162374147219864e-06,
+              "maximum_replay_error": 2.817146404817459e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.6398110840686493e-06,
+              "twice_cross": 2.9632532834939706e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "4fe947fdf5af2d0e41daf16ebc3b58068aa9975358968f04662aaa6861807da0",
+        "step": 3,
+        "variants": {
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.957804548702714e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.3156673954291183e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.957804548702714e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13231259971425058,
+              "deposit_rms": 5.351921166946614e-07,
+              "gather_rms": 3.210418473021247e-06,
+              "maximum_replay_error": 2.4248718947247075e-16,
+              "maximum_split_error": 3.445208220441799e-33,
+              "total_rms": 3.6913668479732227e-06,
+              "twice_cross": 3.032971832627576e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "261d7d96f288439eaa6b75fe130ff13522b18e028f92c35317d59398c51ce3cf",
+        "step": 4,
+        "variants": {
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.954817987821097e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 5.238978722499805e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.954817987821097e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.131332561621879,
+              "deposit_rms": 5.37137556731356e-07,
+              "gather_rms": 3.2587734895803746e-06,
+              "maximum_replay_error": 3.6429686489273577e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.743179380590337e-06,
+              "twice_cross": 3.1032704640334715e-12
+            }
+          }
+        }
+      }
+    ],
+    "expanding-fresh-2": [
+      {
+        "state": "179069e4a98993eab80fa55fb489ad3ecebd2bc2383df7a3774551863c248231",
+        "step": 0,
+        "variants": {
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7966783274335968e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.281860802789944e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7966783274335968e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.24658345046413166,
+              "deposit_rms": 3.830781928499637e-08,
+              "gather_rms": 1.1419536503873356e-07,
+              "maximum_replay_error": 1.2681224809530503e-16,
+              "maximum_split_error": 1.3888078334879376e-33,
+              "total_rms": 1.5110965893759568e-07,
+              "twice_cross": 8.32605860953494e-15
+            }
+          }
+        }
+      },
+      {
+        "state": "61a47b65d6ac208667ea0ffb96e65b608d83bb99f0ecbe9a67a07dcade2d7117",
+        "step": 1,
+        "variants": {
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7744489861329724e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.725920927890787e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7744489861329724e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.22275619003250155,
+              "deposit_rms": 3.891017218550961e-08,
+              "gather_rms": 1.330758735367812e-07,
+              "maximum_replay_error": 2.528556480979372e-16,
+              "maximum_split_error": 1.3888078334879376e-33,
+              "total_rms": 1.7090196309385101e-07,
+              "twice_cross": 9.984291372248625e-15
+            }
+          }
+        }
+      },
+      {
+        "state": "67fc331aa0ad7ed1851a780d6305563169a9feefb0072f88a9e0f663316814ef",
+        "step": 2,
+        "variants": {
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.754038528256662e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 1.8056096128292478e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.754038528256662e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.2035585132490557,
+              "deposit_rms": 3.950321073062682e-08,
+              "gather_rms": 1.520226623330017e-07,
+              "maximum_replay_error": 1.3897368196536764e-16,
+              "maximum_split_error": 1.3481509610710651e-33,
+              "total_rms": 1.906527349033546e-07,
+              "twice_cross": 1.167707180528664e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "de28e862c050b511e1ad85d62735e449021a36d5d675c3bfffc43dd06c231cb4",
+        "step": 3,
+        "variants": {
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7354774893712191e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.1189471946570997e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7354774893712191e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.18779953089985219,
+              "deposit_rms": 4.008694409524542e-08,
+              "gather_rms": 1.7097063204995432e-07,
+              "maximum_replay_error": 1.4549313364937606e-16,
+              "maximum_split_error": 2.3131212403085587e-33,
+              "total_rms": 2.103349591750044e-07,
+              "twice_cross": 1.3402874940694571e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "129ac53b4806aa4802f9517b0e48a9ed40e294d552df1868ca8a78764aa42bd7",
+        "step": 4,
+        "variants": {
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7187920627405683e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.832161398874201e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7187920627405683e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.1746498519420735,
+              "deposit_rms": 4.0661381616566295e-08,
+              "gather_rms": 1.898809584358557e-07,
+              "maximum_replay_error": 2.418475319300824e-16,
+              "maximum_split_error": 5.7777898331617076e-34,
+              "total_rms": 2.2993111658642348e-07,
+              "twice_cross": 1.5160192043192273e-14
+            }
+          }
+        }
+      }
+    ],
+    "expanding-integrated-0": [
+      {
+        "state": "179069e4a98993eab80fa55fb489ad3ecebd2bc2383df7a3774551863c248231",
+        "step": 0,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.843629662198393e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.359641747031795e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.843629662198393e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001790759147130275,
+              "deposit_rms": 4.1289470418352843e-07,
+              "gather_rms": 0.00013867673764568687,
+              "maximum_replay_error": 1.215888991731719e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013892512756665638,
+              "twice_cross": 6.878302332433664e-11
+            }
+          },
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96675465244749e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.482855583253981e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96675465244749e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13529330385452593,
+              "deposit_rms": 5.294074742948585e-07,
+              "gather_rms": 3.0672556659848705e-06,
+              "maximum_replay_error": 1.3043629332533735e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.537495007951442e-06,
+              "twice_cross": 2.825541336925817e-12
+            }
+          },
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7966783274335968e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.281860802789944e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7966783274335968e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.24658345046413166,
+              "deposit_rms": 3.830781928499637e-08,
+              "gather_rms": 1.1419536503873356e-07,
+              "maximum_replay_error": 1.2681224809530503e-16,
+              "maximum_split_error": 1.3888078334879376e-33,
+              "total_rms": 1.5110965893759568e-07,
+              "twice_cross": 8.32605860953494e-15
+            }
+          },
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.843629662198393e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.359641747031795e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.843629662198393e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001790759147130275,
+              "deposit_rms": 4.1289470418352843e-07,
+              "gather_rms": 0.00013867673764568687,
+              "maximum_replay_error": 1.215888991731719e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013892512756665638,
+              "twice_cross": 6.878302332433664e-11
+            }
+          },
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96675465244749e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.482855583253981e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96675465244749e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13529330385452593,
+              "deposit_rms": 5.294074742948585e-07,
+              "gather_rms": 3.0672556659848705e-06,
+              "maximum_replay_error": 1.3043629332533735e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.537495007951442e-06,
+              "twice_cross": 2.825541336925817e-12
+            }
+          },
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7966783274335968e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.281860802789944e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7966783274335968e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.24658345046413166,
+              "deposit_rms": 3.830781928499637e-08,
+              "gather_rms": 1.1419536503873356e-07,
+              "maximum_replay_error": 1.2681224809530503e-16,
+              "maximum_split_error": 1.3888078334879376e-33,
+              "total_rms": 1.5110965893759568e-07,
+              "twice_cross": 8.32605860953494e-15
+            }
+          }
+        }
+      },
+      {
+        "state": "295f38d5e47e5a4603c1cc8511eff80b97180f63f2fdf26750c6dc33c3bface5",
+        "step": 1,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.84098553553988e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.636250714568221e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.84098553553988e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0017232655479114318,
+              "deposit_rms": 3.981080612691527e-07,
+              "gather_rms": 0.00013838569697484596,
+              "maximum_replay_error": 3.8151337056635258e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.0001386242168596863,
+              "twice_cross": 6.591388271899694e-11
+            }
+          },
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.963772975466548e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 5.13597643513157e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.963772975466548e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13429383514464446,
+              "deposit_rms": 5.313270660687625e-07,
+              "gather_rms": 3.1146499151890693e-06,
+              "maximum_replay_error": 3.988011710807935e-16,
+              "maximum_split_error": 3.445208220441799e-33,
+              "total_rms": 3.5885182996831253e-06,
+              "twice_cross": 2.894111041836155e-12
+            }
+          },
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7744489861324625e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.583162008060879e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7744489861324625e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.22275618994971866,
+              "deposit_rms": 3.891017216664942e-08,
+              "gather_rms": 1.330758735352069e-07,
+              "maximum_replay_error": 3.5269877068508025e-16,
+              "maximum_split_error": 1.925929944387236e-33,
+              "total_rms": 1.7090196307386932e-07,
+              "twice_cross": 9.984291367305508e-15
+            }
+          },
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.865444638103513e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.600448821981082e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.865444638103513e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001332580472519305,
+              "deposit_rms": 3.0749246014316936e-07,
+              "gather_rms": 0.0001384746442019234,
+              "maximum_replay_error": 3.5373772480029717e-16,
+              "maximum_split_error": 4.357881996052624e-33,
+              "total_rms": 0.00013865920061832232,
+              "twice_cross": 5.105227764984137e-11
+            }
+          },
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.094574501375738e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.979520995528058e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.094574501375738e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.15438617889941497,
+              "deposit_rms": 6.236121254451056e-07,
+              "gather_rms": 3.094607086577259e-06,
+              "maximum_replay_error": 3.9324866180584774e-16,
+              "maximum_split_error": 4.357881996052624e-33,
+              "total_rms": 3.6458003016417177e-06,
+              "twice_cross": 3.3263747361544885e-12
+            }
+          },
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.3255021591663923e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.674360092824508e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.3255021591663923e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.29917620644713977,
+              "deposit_rms": 5.275889482033226e-08,
+              "gather_rms": 1.7627455245248185e-07,
+              "maximum_replay_error": 3.4382290753357964e-16,
+              "maximum_split_error": 1.6817460241960313e-33,
+              "total_rms": 1.3303753577622116e-07,
+              "twice_cross": -1.6157232899576328e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "7ce1f4f43d720ad4d74ef82b7b7e40d01e82dcfb93b19ffa3382b77f6fdbb9ac",
+        "step": 2,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.838346392081128e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.3498666188680536e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.838346392081128e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0016559229565586843,
+              "deposit_rms": 3.8331601816928846e-07,
+              "gather_rms": 0.00013809597126493428,
+              "maximum_replay_error": 2.971353619646441e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.0001383246842581176,
+              "twice_cross": 6.307406433258495e-11
+            }
+          },
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96078957618226e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.2020502054911877e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96078957618226e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.1332999609198998,
+              "deposit_rms": 5.332552833191317e-07,
+              "gather_rms": 3.162374148113875e-06,
+              "maximum_replay_error": 2.8800100339272047e-16,
+              "maximum_split_error": 3.105468723363237e-33,
+              "total_rms": 3.6398110849462703e-06,
+              "twice_cross": 2.963253284251024e-12
+            }
+          },
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7540385280328287e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.3885384315043817e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7540385280328287e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.20355851334706304,
+              "deposit_rms": 3.9503210748772083e-08,
+              "gather_rms": 1.520226623271801e-07,
+              "maximum_replay_error": 3.002536719128895e-16,
+              "maximum_split_error": 1.1555579666323415e-33,
+              "total_rms": 1.906527349206998e-07,
+              "twice_cross": 1.1677071812236888e-14
+            }
+          },
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.887464620992198e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.24356638582348e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.887464620992198e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0008752788906473539,
+              "deposit_rms": 2.0213289969424631e-07,
+              "gather_rms": 0.00013827294840255286,
+              "maximum_replay_error": 2.646329640082612e-16,
+              "maximum_split_error": 6.210937446726474e-33,
+              "total_rms": 0.00013839398705415328,
+              "twice_cross": 3.344653510096098e-11
+            }
+          },
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.2747699034830315e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.1044832504588074e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.2747699034830315e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.17213791684944013,
+              "deposit_rms": 7.177776676856884e-07,
+              "gather_rms": 3.1250518889157454e-06,
+              "maximum_replay_error": 2.7761823931366694e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.7560187270688498e-06,
+              "twice_cross": 3.826522589447725e-12
+            }
+          },
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 9.084765893664043e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.532263292030525e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 9.084765893664043e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.20643932029526826,
+              "deposit_rms": 1.4378763875955678e-07,
+              "gather_rms": 2.7112814105411037e-07,
+              "maximum_replay_error": 3.1596307634047855e-16,
+              "maximum_split_error": 1.1555579666323415e-33,
+              "total_rms": 1.9337967475081e-07,
+              "twice_cross": -5.678965532477731e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "15afe4453ad9bd9bddd708a9dd98f0447ae94e5f4ed2c1a3a556e460baddeae7",
+        "step": 3,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.835712238797953e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 8.185728611856196e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.835712238797953e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0015887396394441348,
+              "deposit_rms": 3.685185850086439e-07,
+              "gather_rms": 0.00013780756793106282,
+              "maximum_replay_error": 5.189314091346415e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 0.00013802653789786657,
+              "twice_cross": 6.026357904920535e-11
+            }
+          },
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.957804548586242e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 8.394579960113927e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.957804548586242e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13231259965064204,
+              "deposit_rms": 5.351921167010938e-07,
+              "gather_rms": 3.2104184750659496e-06,
+              "maximum_replay_error": 5.452696893019609e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.691366850070878e-06,
+              "twice_cross": 3.032971834978421e-12
+            }
+          },
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7354774894846512e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 8.498780411305641e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7354774894846512e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.18779953110990838,
+              "deposit_rms": 4.0086944145517305e-08,
+              "gather_rms": 1.7097063202980192e-07,
+              "maximum_replay_error": 5.503037678399645e-16,
+              "maximum_split_error": 7.703719777548943e-34,
+              "total_rms": 2.1033495920418464e-07,
+              "twice_cross": 1.3402874955830264e-14
+            }
+          },
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.909687567295586e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 8.380846288419932e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.909687567295586e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.00041888491032863095,
+              "deposit_rms": 9.681600486748249e-08,
+              "gather_rms": 0.0001380716516539188,
+              "maximum_replay_error": 5.490112106558571e-16,
+              "maximum_split_error": 6.175001152151042e-33,
+              "total_rms": 0.00013812949019277395,
+              "twice_cross": 1.59656971357406e-11
+            }
+          },
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.500988343009937e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 8.510075653193733e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.500988343009937e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.188633371952765,
+              "deposit_rms": 8.119041184447095e-07,
+              "gather_rms": 3.1584958563325465e-06,
+              "maximum_replay_error": 5.602833004815004e-16,
+              "maximum_split_error": 3.445208220441799e-33,
+              "total_rms": 3.867985779545665e-06,
+              "twice_cross": 4.326029618750138e-12
+            }
+          },
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.3951228315201169e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 8.458717073469801e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.3951228315201169e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.01994173226891453,
+              "deposit_rms": 2.3477842962892269e-07,
+              "gather_rms": 3.745655433643679e-07,
+              "maximum_replay_error": 5.687153713725495e-16,
+              "maximum_split_error": 2.311115933264683e-33,
+              "total_rms": 2.8620188687638547e-07,
+              "twice_cross": -1.135087372432638e-13
+            }
+          }
+        }
+      },
+      {
+        "state": "2d91950d76572cc1b1a62c2fc13cfb48be6cf65a452ea4dd27aeb0ebcaa71e3e",
+        "step": 4,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.833083082646674e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 6.061353251760723e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.833083082646674e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0015217239736703525,
+              "deposit_rms": 3.5371577200006833e-07,
+              "gather_rms": 0.00013752049441149216,
+              "maximum_replay_error": 3.9553106610425094e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013772978594231035,
+              "twice_cross": 5.748243768601943e-11
+            }
+          },
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.954817987679132e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 5.934682420528335e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.954817987679132e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13133256151087747,
+              "deposit_rms": 5.371375567812662e-07,
+              "gather_rms": 3.2587734932424995e-06,
+              "maximum_replay_error": 4.083050696297239e-16,
+              "maximum_split_error": 4.357881996052624e-33,
+              "total_rms": 3.743179384341071e-06,
+              "twice_cross": 3.1032704681911293e-12
+            }
+          },
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7187920623730256e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 5.784835391511234e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7187920623730256e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.17464985187186866,
+              "deposit_rms": 4.066138158358944e-08,
+              "gather_rms": 1.8988095838472428e-07,
+              "maximum_replay_error": 3.6640490744908524e-16,
+              "maximum_split_error": 1.2518544638517033e-33,
+              "total_rms": 2.299311165056862e-07,
+              "twice_cross": 1.516019202816378e-14
+            }
+          },
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.932111440982276e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 6.116666292824439e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.932111440982276e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -3.657060435987802e-05,
+              "deposit_rms": 8.458242137395029e-09,
+              "gather_rms": 0.00013787075536690762,
+              "maximum_replay_error": 4.2072176023073456e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013786571336718472,
+              "twice_cross": -1.39033474081486e-12
+            }
+          },
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.766619076594442e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 6.205025995845719e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.766619076594442e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.20395753977558634,
+              "deposit_rms": 9.059914951454791e-07,
+              "gather_rms": 3.1948401034068543e-06,
+              "maximum_replay_error": 4.447799159034882e-16,
+              "maximum_split_error": 1.5407439555097887e-33,
+              "total_rms": 3.981553002640822e-06,
+              "twice_cross": 4.824940437225481e-12
+            }
+          },
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.8840412481140024e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 6.289975754394037e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.8840412481140024e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.08579305643110395,
+              "deposit_rms": 3.2573128474238916e-07,
+              "gather_rms": 4.810249405765228e-07,
+              "maximum_replay_error": 4.248284122091291e-16,
+              "maximum_split_error": 1.1754485489084855e-33,
+              "total_rms": 3.8888781385342846e-07,
+              "twice_cross": -1.862521315528759e-13
+            }
+          }
+        }
+      }
+    ],
+    "expanding-retained-0": [
+      {
+        "state": "179069e4a98993eab80fa55fb489ad3ecebd2bc2383df7a3774551863c248231",
+        "step": 0,
+        "variants": {
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.843629662198393e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.359641747031795e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.843629662198393e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001790759147130275,
+              "deposit_rms": 4.1289470418352843e-07,
+              "gather_rms": 0.00013867673764568687,
+              "maximum_replay_error": 1.215888991731719e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013892512756665638,
+              "twice_cross": 6.878302332433664e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "bb694a6a0e3e24e14dcf4a7460020210f77b7fdaff7bae027c723d0d9c4a8c8f",
+        "step": 1,
+        "variants": {
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.865444643341334e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.5722091687059135e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.865444643341334e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0013325803803953926,
+              "deposit_rms": 3.074924526426929e-07,
+              "gather_rms": 0.0001384746441481685,
+              "maximum_replay_error": 1.4923859143890637e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013865920055170427,
+              "twice_cross": 5.105227406741188e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "a794ea0a627a1edce8eb03a30468e0910fcd7627effca460bb0468f7086fbaad",
+        "step": 2,
+        "variants": {
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.88746464192779e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.1506486199114266e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.88746464192779e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0008752785217734136,
+              "deposit_rms": 2.0213286978950348e-07,
+              "gather_rms": 0.00013827294818755974,
+              "maximum_replay_error": 2.851888504804279e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.0001383939867878758,
+              "twice_cross": 3.344652086611148e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "154cfbaf22d34f47eea7733a5709318c21a0fd02b10cc95cfb5ca662f87ecd15",
+        "step": 3,
+        "variants": {
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.909687614379463e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 3.83570060611631e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.909687614379463e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0004188840776564502,
+              "deposit_rms": 9.68159377682616e-08,
+              "gather_rms": 0.0001380716511702123,
+              "maximum_replay_error": 1.9204845658557972e-16,
+              "maximum_split_error": 6.890416440883599e-33,
+              "total_rms": 0.00013812948959379863,
+              "twice_cross": 1.5965665248734088e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "dd6fa5ef91819cad0cf20e38b1dc14dfc48328d2b8a09b07bab6a90e4e8f19fe",
+        "step": 4,
+        "variants": {
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.932111524663627e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 1.1837876739589254e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.932111524663627e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -3.6572090141374076e-05,
+              "deposit_rms": 8.458361256908352e-09,
+              "gather_rms": 0.00013787075450690303,
+              "maximum_replay_error": 6.699849839749449e-17,
+              "maximum_split_error": 6.210937446726474e-33,
+              "total_rms": 0.0001378657123023809,
+              "twice_cross": -1.3903912037337725e-12
+            }
+          }
+        }
+      }
+    ],
+    "expanding-retained-1": [
+      {
+        "state": "179069e4a98993eab80fa55fb489ad3ecebd2bc2383df7a3774551863c248231",
+        "step": 0,
+        "variants": {
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96675465244749e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.482855583253981e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96675465244749e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13529330385452593,
+              "deposit_rms": 5.294074742948585e-07,
+              "gather_rms": 3.0672556659848705e-06,
+              "maximum_replay_error": 1.3043629332533735e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.537495007951442e-06,
+              "twice_cross": 2.825541336925817e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "2644800cbc6f514fd00b94aa886e5e1210388739758975fb0dd5bb0febf1986a",
+        "step": 1,
+        "variants": {
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.0945745016306765e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 6.384180931186948e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.0945745016306765e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.15438617884412162,
+              "deposit_rms": 6.236121251903595e-07,
+              "gather_rms": 3.094607086324936e-06,
+              "maximum_replay_error": 3.9917628720849996e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.6458003011032703e-06,
+              "twice_cross": 3.326374734107752e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "e15fb89e98a3368f3a4d5f68b327c7af1d8d6bb9ec00a7c3348af7832a958a7a",
+        "step": 2,
+        "variants": {
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.274769903883503e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.112049749171401e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.274769903883503e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.17213791666310363,
+              "deposit_rms": 7.17777666692139e-07,
+              "gather_rms": 3.125051887853182e-06,
+              "maximum_replay_error": 2.6668758760510185e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.7560187249428327e-06,
+              "twice_cross": 3.826522581544434e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "2932fa177dcdb631a2654c4b2bae8f862d5d1c8aedbbd63b473bd11bf72546f4",
+        "step": 3,
+        "variants": {
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.500988342534253e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 6.449763246290752e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.500988342534253e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.18863337155363832,
+              "deposit_rms": 8.119041161066698e-07,
+              "gather_rms": 3.1584958538030076e-06,
+              "maximum_replay_error": 4.3032613190656064e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.867985774537728e-06,
+              "twice_cross": 4.326029599784487e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "7cefce8be947fb2fb18a62ee202b9fa35cb57bed79ad6b38ba6006d62f8b2b77",
+        "step": 4,
+        "variants": {
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.766619073496414e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 3.1568128460246765e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.766619073496414e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.20395753911134767,
+              "deposit_rms": 9.05991490863345e-07,
+              "gather_rms": 3.1948400987105504e-06,
+              "maximum_replay_error": 2.1282783494893345e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.981552993455183e-06,
+              "twice_cross": 4.824940401846307e-12
+            }
+          }
+        }
+      }
+    ],
+    "expanding-retained-2": [
+      {
+        "state": "179069e4a98993eab80fa55fb489ad3ecebd2bc2383df7a3774551863c248231",
+        "step": 0,
+        "variants": {
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7966783274335968e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.281860802789944e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7966783274335968e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.24658345046413166,
+              "deposit_rms": 3.830781928499637e-08,
+              "gather_rms": 1.1419536503873356e-07,
+              "maximum_replay_error": 1.2681224809530503e-16,
+              "maximum_split_error": 1.3888078334879376e-33,
+              "total_rms": 1.5110965893759568e-07,
+              "twice_cross": 8.32605860953494e-15
+            }
+          }
+        }
+      },
+      {
+        "state": "c05d689121e89454452037e1d1833f0aae17af7ed356e3de8f801f1c3b2a2033",
+        "step": 1,
+        "variants": {
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.3255021600389046e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.653321131207775e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.3255021600389046e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.29917620646018206,
+              "deposit_rms": 5.275889483653816e-08,
+              "gather_rms": 1.762745524659973e-07,
+              "maximum_replay_error": 2.6986967881736467e-16,
+              "maximum_split_error": 2.5839061653313495e-33,
+              "total_rms": 1.3303753578231871e-07,
+              "twice_cross": -1.6157232904428792e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "b2bc4c4c1c71c65de1b181642f679f701da6d8f4fea07a0266ac0af7cf728e7b",
+        "step": 2,
+        "variants": {
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 9.084765895883449e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 3.7137579320783715e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 9.084765895883449e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.2064393200753364,
+              "deposit_rms": 1.4378763880009668e-07,
+              "gather_rms": 2.71128141098241e-07,
+              "maximum_replay_error": 3.1293119980037265e-16,
+              "maximum_split_error": 1.5407439555097887e-33,
+              "total_rms": 1.9337967480336957e-07,
+              "twice_cross": -5.6789655340037795e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "79e0df3b9732952997804cc87e73905f8a63a2326e3950204e0adfc0f7d34daa",
+        "step": 3,
+        "variants": {
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.3951228319337076e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.5892830856587405e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.3951228319337076e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.01994173213695159,
+              "deposit_rms": 2.3477842974857247e-07,
+              "gather_rms": 3.745655434691502e-07,
+              "maximum_replay_error": 8.006031355393362e-17,
+              "maximum_split_error": 3.268411497039467e-33,
+              "total_rms": 2.862018869501917e-07,
+              "twice_cross": -1.1350873733569496e-13
+            }
+          }
+        }
+      },
+      {
+        "state": "f6d9e8add7ee877e4c3b00296344b8c624e69a525be8ce4e6fade5dfd770d620",
+        "step": 4,
+        "variants": {
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.8840412487291175e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.255092005937129e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.8840412487291175e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.08579305649101471,
+              "deposit_rms": 3.2573128489651073e-07,
+              "gather_rms": 4.810249407764431e-07,
+              "maximum_replay_error": 1.7312034380088634e-16,
+              "maximum_split_error": 2.1185229388259594e-33,
+              "total_rms": 3.888878140242286e-07,
+              "twice_cross": -1.8625213171276952e-13
+            }
+          }
+        }
+      }
+    ],
+    "static-fresh-0": [
+      {
+        "state": "0c0bd23939c62afa2d9f393cf282f66056269d193f3af73dd655313a732007a3",
+        "step": 0,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.843629662198393e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.359641747031795e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.843629662198393e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001790759147130275,
+              "deposit_rms": 4.1289470418352843e-07,
+              "gather_rms": 0.00013867673764568687,
+              "maximum_replay_error": 1.215888991731719e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013892512756665638,
+              "twice_cross": 6.878302332433664e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "8f36b84cc1b825d5de99f37d1f4241b01c3b40fb91dcece2ed1ef30d5fea083e",
+        "step": 1,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.840986020843492e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.666162590936986e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.840986020843492e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001723271222688004,
+              "deposit_rms": 3.981093390751317e-07,
+              "gather_rms": 0.0001383857267241598,
+              "maximum_replay_error": 2.538474325386404e-16,
+              "maximum_split_error": 4.357881996052624e-33,
+              "total_rms": 0.00013862424744622224,
+              "twice_cross": 6.591412801175298e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "29c8a97305dd529c6c242c70c343c34ef0a282acc5028db9853d2b9aec9a697b",
+        "step": 2,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.838347687473615e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.406886526711756e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.838347687473615e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0016559291767200962,
+              "deposit_rms": 3.8331751810427125e-07,
+              "gather_rms": 0.00013809601919009872,
+              "maximum_replay_error": 3.089486990687963e-16,
+              "maximum_split_error": 6.210937446726474e-33,
+              "total_rms": 0.0001383247331221158,
+              "twice_cross": 6.307434483276869e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "639e4f481819f42c05a423d349447ff7f7d7a8d183f5348ac93565fc14360acd",
+        "step": 3,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.835714669733072e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.615071687223531e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.835714669733072e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0015887413139072863,
+              "deposit_rms": 3.68519250464928e-07,
+              "gather_rms": 0.0001378076226975025,
+              "maximum_replay_error": 2.933975936422803e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013802659298179469,
+              "twice_cross": 6.026369018684578e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "345315f853fc4da39ec817b5aee7e998f5ee4276530b31e11f17a999e8c6760a",
+        "step": 4,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.833086975268375e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 1.6749289453555157e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.833086975268375e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0015217160503107527,
+              "deposit_rms": 3.537145449206322e-07,
+              "gather_rms": 0.00013752054492589144,
+              "maximum_replay_error": 1.4238175375167003e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 0.00013772983544246844,
+              "twice_cross": 5.7482180316015974e-11
+            }
+          }
+        }
+      }
+    ],
+    "static-fresh-1": [
+      {
+        "state": "0c0bd23939c62afa2d9f393cf282f66056269d193f3af73dd655313a732007a3",
+        "step": 0,
+        "variants": {
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96675465244749e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.482855583253981e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96675465244749e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13529330385452593,
+              "deposit_rms": 5.294074742948585e-07,
+              "gather_rms": 3.0672556659848705e-06,
+              "maximum_replay_error": 1.3043629332533735e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.537495007951442e-06,
+              "twice_cross": 2.825541336925817e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "eabb0e406ceda5dc4f3cbe95c39d78f9086cee38f2e310e308a79d2c98e9812c",
+        "step": 1,
+        "variants": {
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.963773353165913e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.0476487170801746e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.963773353165913e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13429391095370424,
+              "deposit_rms": 5.313268993730646e-07,
+              "gather_rms": 3.114646067008835e-06,
+              "maximum_replay_error": 1.0073058106295235e-16,
+              "maximum_split_error": 3.445208220441799e-33,
+              "total_rms": 3.5885141388292566e-06,
+              "twice_cross": 2.8941053278464826e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "ef9a713439d4ac5c7289fd0589acd92aa3c4e61e15ded832a17a9e3b08fd475d",
+        "step": 2,
+        "variants": {
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.960790359057548e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 5.39733391728406e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.960790359057548e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13330002100236085,
+              "deposit_rms": 5.332550856145917e-07,
+              "gather_rms": 3.1623703353076407e-06,
+              "maximum_replay_error": 3.6976240616032543e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.6398069057486177e-06,
+              "twice_cross": 2.9632471871677415e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "34072afcad4cb2b8b8269671565131ba469aee3bb248d2a3e725322d41d96d01",
+        "step": 3,
+        "variants": {
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.9578057641543664e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.515711811179741e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.9578057641543664e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13231255495399,
+              "deposit_rms": 5.351920254200582e-07,
+              "gather_rms": 3.2104186492519847e-06,
+              "maximum_replay_error": 3.1840862826260986e-16,
+              "maximum_split_error": 4.357881996052624e-33,
+              "total_rms": 3.691366849709096e-06,
+              "twice_cross": 3.032970811593093e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "a9ad1643b904feea930ea2ed60e5f70fe3b11556062176e02137475eb9085a76",
+        "step": 4,
+        "variants": {
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.954819663073752e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 3.1237174672182956e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.954819663073752e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13133232583811183,
+              "deposit_rms": 5.371377112235552e-07,
+              "gather_rms": 3.2587816698955357e-06,
+              "maximum_replay_error": 1.318518805725314e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.743187812235485e-06,
+              "twice_cross": 3.103280104802663e-12
+            }
+          }
+        }
+      }
+    ],
+    "static-fresh-2": [
+      {
+        "state": "0c0bd23939c62afa2d9f393cf282f66056269d193f3af73dd655313a732007a3",
+        "step": 0,
+        "variants": {
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7966783274335968e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.281860802789944e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7966783274335968e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.24658345046413166,
+              "deposit_rms": 3.830781928499637e-08,
+              "gather_rms": 1.1419536503873356e-07,
+              "maximum_replay_error": 1.2681224809530503e-16,
+              "maximum_split_error": 1.3888078334879376e-33,
+              "total_rms": 1.5110965893759568e-07,
+              "twice_cross": 8.32605860953494e-15
+            }
+          }
+        }
+      },
+      {
+        "state": "c522c883bc47681f3e821929634d76fff62efd0dc831dc35dde57b1427457b0d",
+        "step": 1,
+        "variants": {
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7744508684682366e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 3.084528003525004e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7744508684682366e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.22275800299194376,
+              "deposit_rms": 3.891012107795977e-08,
+              "gather_rms": 1.3307425524475694e-07,
+              "maximum_replay_error": 1.8979133285190035e-16,
+              "maximum_split_error": 1.5407439555097887e-33,
+              "total_rms": 1.709002702861142e-07,
+              "twice_cross": 9.98414745261868e-15
+            }
+          }
+        }
+      },
+      {
+        "state": "00f5dc03729306143f3ab4e89dc96b8c7d68e9dbe9821303f947f3baf605936c",
+        "step": 2,
+        "variants": {
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7540406642761903e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.366430161964923e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7540406642761903e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.20356019193200178,
+              "deposit_rms": 3.9503153076794044e-08,
+              "gather_rms": 1.5202080478774248e-07,
+              "maximum_replay_error": 2.8470746837135294e-16,
+              "maximum_split_error": 1.5407439555097887e-33,
+              "total_rms": 1.9065079660981158e-07,
+              "twice_cross": 1.1676902056634217e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "4e16e4538bbd370f6792d986aafdaba8158a9312b20887374dba461e5d85ed58",
+        "step": 3,
+        "variants": {
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7354786470118885e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 3.4547661307193354e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7354786470118885e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.18780004073940887,
+              "deposit_rms": 4.008692260731906e-08,
+              "gather_rms": 1.7096991911547695e-07,
+              "maximum_replay_error": 1.5965848986124717e-16,
+              "maximum_split_error": 3.445208220441799e-33,
+              "total_rms": 2.1033420937420282e-07,
+              "twice_cross": 1.3402805026593066e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "571d6d1c7b610b4b7b5622973f8cb18d1b79bb27bf5b2e0cd5bfc1ad073892f4",
+        "step": 4,
+        "variants": {
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.718791415763341e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.390407486131788e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.718791415763341e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.17464866059802417,
+              "deposit_rms": 4.0661436891110255e-08,
+              "gather_rms": 1.898827609260083e-07,
+              "maximum_replay_error": 2.7629392246203014e-16,
+              "maximum_split_error": 1.5407439555097887e-33,
+              "total_rms": 2.2993296816446486e-07,
+              "twice_cross": 1.516035450198744e-14
+            }
+          }
+        }
+      }
+    ],
+    "static-integrated-0": [
+      {
+        "state": "0c0bd23939c62afa2d9f393cf282f66056269d193f3af73dd655313a732007a3",
+        "step": 0,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.843629662198393e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.359641747031795e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.843629662198393e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001790759147130275,
+              "deposit_rms": 4.1289470418352843e-07,
+              "gather_rms": 0.00013867673764568687,
+              "maximum_replay_error": 1.215888991731719e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013892512756665638,
+              "twice_cross": 6.878302332433664e-11
+            }
+          },
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96675465244749e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.482855583253981e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96675465244749e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13529330385452593,
+              "deposit_rms": 5.294074742948585e-07,
+              "gather_rms": 3.0672556659848705e-06,
+              "maximum_replay_error": 1.3043629332533735e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.537495007951442e-06,
+              "twice_cross": 2.825541336925817e-12
+            }
+          },
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7966783274335968e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.281860802789944e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7966783274335968e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.24658345046413166,
+              "deposit_rms": 3.830781928499637e-08,
+              "gather_rms": 1.1419536503873356e-07,
+              "maximum_replay_error": 1.2681224809530503e-16,
+              "maximum_split_error": 1.3888078334879376e-33,
+              "total_rms": 1.5110965893759568e-07,
+              "twice_cross": 8.32605860953494e-15
+            }
+          },
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.843629662198393e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.359641747031795e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.843629662198393e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001790759147130275,
+              "deposit_rms": 4.1289470418352843e-07,
+              "gather_rms": 0.00013867673764568687,
+              "maximum_replay_error": 1.215888991731719e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013892512756665638,
+              "twice_cross": 6.878302332433664e-11
+            }
+          },
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96675465244749e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.482855583253981e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96675465244749e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13529330385452593,
+              "deposit_rms": 5.294074742948585e-07,
+              "gather_rms": 3.0672556659848705e-06,
+              "maximum_replay_error": 1.3043629332533735e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.537495007951442e-06,
+              "twice_cross": 2.825541336925817e-12
+            }
+          },
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7966783274335968e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.281860802789944e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7966783274335968e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.24658345046413166,
+              "deposit_rms": 3.830781928499637e-08,
+              "gather_rms": 1.1419536503873356e-07,
+              "maximum_replay_error": 1.2681224809530503e-16,
+              "maximum_split_error": 1.3888078334879376e-33,
+              "total_rms": 1.5110965893759568e-07,
+              "twice_cross": 8.32605860953494e-15
+            }
+          }
+        }
+      },
+      {
+        "state": "fdc95e680bae7ad14d8d7a33a793db2f652ca9189f2a2825d471af1984053e54",
+        "step": 1,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.840986028069194e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.605437078756634e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.840986028069194e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0017232712581202814,
+              "deposit_rms": 3.981093427766509e-07,
+              "gather_rms": 0.00013838572699441485,
+              "maximum_replay_error": 1.557751521561734e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013862424772186343,
+              "twice_cross": 6.591412963102875e-11
+            }
+          },
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96377335311827e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.114579706599961e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96377335311827e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13429391093864626,
+              "deposit_rms": 5.31326899431206e-07,
+              "gather_rms": 3.1146460678979673e-06,
+              "maximum_replay_error": 1.3305858643355757e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.5885141397987196e-06,
+              "twice_cross": 2.8941053292038957e-12
+            }
+          },
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.774450868573744e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.5829438684595045e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.774450868573744e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.22275800291938877,
+              "deposit_rms": 3.891012106373334e-08,
+              "gather_rms": 1.3307425523957177e-07,
+              "maximum_replay_error": 1.552209404289485e-16,
+              "maximum_split_error": 1.1555579666323415e-33,
+              "total_rms": 1.709002702623116e-07,
+              "twice_cross": 9.984147446970072e-15
+            }
+          },
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.865443103930781e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.334945097474051e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.865443103930781e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0013326189423400949,
+              "deposit_rms": 3.075015741283894e-07,
+              "gather_rms": 0.000138474666708674,
+              "maximum_replay_error": 1.5337692435279675e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.0001386592284833653,
+              "twice_cross": 5.105376630566523e-11
+            }
+          },
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.094560289859414e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.8026644036298297e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.094560289859414e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.15438458534683483,
+              "deposit_rms": 6.236039813780311e-07,
+              "gather_rms": 3.0946049592951006e-06,
+              "maximum_replay_error": 1.6198093321899776e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.645791299699795e-06,
+              "twice_cross": 3.326332421282358e-12
+            }
+          },
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.325109467322466e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.6054034282056766e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.325109467322466e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.29915417083971557,
+              "deposit_rms": 5.2751021495110256e-08,
+              "gather_rms": 1.7626701317242186e-07,
+              "maximum_replay_error": 1.927995915327277e-16,
+              "maximum_split_error": 1.5407439555097887e-33,
+              "total_rms": 1.3303507336510588e-07,
+              "twice_cross": -1.6154399456245233e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "f054e849b10733a2889f1246ead80c2140f9fd2ba8f01d1a66d682a5d2c68a16",
+        "step": 2,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.838347716325326e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.888337948232856e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.838347716325326e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0016559293223500186,
+              "deposit_rms": 3.833175331292625e-07,
+              "gather_rms": 0.0001380960202699541,
+              "maximum_replay_error": 3.652300220854425e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 0.0001383247342239374,
+              "twice_cross": 6.307435139213435e-11
+            }
+          },
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.960790358945186e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.644780775884728e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.960790358945186e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13330002090038984,
+              "deposit_rms": 5.332550857146772e-07,
+              "gather_rms": 3.1623703389186455e-06,
+              "maximum_replay_error": 3.022836888349358e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.639806909500361e-06,
+              "twice_cross": 2.963247191533572e-12
+            }
+          },
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.754040664627937e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.706545139068864e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.754040664627937e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.20356019200198247,
+              "deposit_rms": 3.950315308610134e-08,
+              "gather_rms": 1.520208047431204e-07,
+              "maximum_replay_error": 3.6606460459811406e-16,
+              "maximum_split_error": 1.0592614694129797e-33,
+              "total_rms": 1.90650796569049e-07,
+              "twice_cross": 1.1676902053923016e-14
+            }
+          },
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.887463817111616e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.809249833273086e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.887463817111616e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0008753209058631388,
+              "deposit_rms": 2.0214361731174103e-07,
+              "gather_rms": 0.00013827298907242435,
+              "maximum_replay_error": 3.402365382352404e-16,
+              "maximum_split_error": 6.352650070598816e-33,
+              "total_rms": 0.00013839403356888301,
+              "twice_cross": 3.344815840030945e-11
+            }
+          },
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.274745987935748e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.478847580045348e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.274745987935748e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.17213616137425336,
+              "deposit_rms": 7.177680952984646e-07,
+              "gather_rms": 3.1250501175350344e-06,
+              "maximum_replay_error": 3.027222391633406e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.75600921376374e-06,
+              "twice_cross": 3.826475938143988e-12
+            }
+          },
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 9.084281375888539e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.770919996581629e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 9.084281375888539e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.20645958462441077,
+              "deposit_rms": 1.437783831313608e-07,
+              "gather_rms": 2.711174633103816e-07,
+              "maximum_replay_error": 3.633580600999214e-16,
+              "maximum_split_error": 1.5407439555097887e-33,
+              "total_rms": 1.9337117631082003e-07,
+              "twice_cross": -5.678449053989424e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "f8735c11e57e53374b97516a904a77ab9893e169cb9fa3d7098d33595d8533cb",
+        "step": 3,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.835714734616765e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.740312219141286e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.835714734616765e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0015887416428050456,
+              "deposit_rms": 3.6851928409711023e-07,
+              "gather_rms": 0.00013780762512516633,
+              "maximum_replay_error": 2.743196629266362e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013802659545878463,
+              "twice_cross": 6.026370484185827e-11
+            }
+          },
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.957805763846853e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 5.031572735814772e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.957805763846853e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13231255472120906,
+              "deposit_rms": 5.351920255985883e-07,
+              "gather_rms": 3.2104186574345288e-06,
+              "maximum_replay_error": 2.751865916601645e-16,
+              "maximum_split_error": 3.105468723363237e-33,
+              "total_rms": 3.6913668581827014e-06,
+              "twice_cross": 3.0329708214215818e-12
+            }
+          },
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7354786470119727e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.7897033767023e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7354786470119727e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.18780004081776144,
+              "deposit_rms": 4.0086922602699506e-08,
+              "gather_rms": 1.7096991901001447e-07,
+              "maximum_replay_error": 2.8142114207907145e-16,
+              "maximum_split_error": 3.928141747297273e-33,
+              "total_rms": 2.103342092647146e-07,
+              "twice_cross": 1.3402805016967035e-14
+            }
+          },
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.909689803618883e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.909511474177956e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.909689803618883e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.00041889574242161525,
+              "deposit_rms": 9.682082392477314e-08,
+              "gather_rms": 0.00013807170620575484,
+              "maximum_replay_error": 2.7779047807636084e-16,
+              "maximum_split_error": 4.357881996052624e-33,
+              "total_rms": 0.00013812954626159476,
+              "twice_cross": 1.5966121593816823e-11
+            }
+          },
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.500970269904096e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.3894998427838797e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.500970269904096e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.1886325946552315,
+              "deposit_rms": 8.118998260503831e-07,
+              "gather_rms": 3.158497559460078e-06,
+              "maximum_replay_error": 2.3512147085773403e-16,
+              "maximum_split_error": 3.176325035299408e-33,
+              "total_rms": 3.867984631609843e-06,
+              "twice_cross": 4.3260169497140266e-12
+            }
+          },
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.395101796239262e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.771996596049533e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.395101796239262e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.019943203318639302,
+              "deposit_rms": 2.3477427558280904e-07,
+              "gather_rms": 3.7455984993645593e-07,
+              "maximum_replay_error": 2.3821585207623724e-16,
+              "maximum_split_error": 3.856671708125617e-33,
+              "total_rms": 2.861975935145127e-07,
+              "twice_cross": -1.1350497912635491e-13
+            }
+          }
+        }
+      },
+      {
+        "state": "585a382c8e0aa96c8044d0ffe8bb85eec0467206328006f48b69883f7adf408a",
+        "step": 4,
+        "variants": {
+          "fresh-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.8330870905657e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 1.260114916340618e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.8330870905657e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0015217166375604075,
+              "deposit_rms": 3.537146045915153e-07,
+              "gather_rms": 0.00013752054923841102,
+              "maximum_replay_error": 1.2452030781094594e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 0.00013772983984255475,
+              "twice_cross": 5.7482206200045856e-11
+            }
+          },
+          "fresh-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.954819662517197e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 1.0962142064690861e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.954819662517197e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13133232542163797,
+              "deposit_rms": 5.371377115160366e-07,
+              "gather_rms": 3.2587816845359026e-06,
+              "maximum_replay_error": 9.701334658011169e-17,
+              "maximum_split_error": 6.210937446726474e-33,
+              "total_rms": 3.7431878273505158e-06,
+              "twice_cross": 3.1032801222257317e-12
+            }
+          },
+          "fresh-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7187914160140529e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 1.029096150295649e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7187914160140529e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.17464866087752406,
+              "deposit_rms": 4.066143692648474e-08,
+              "gather_rms": 1.8988276073284198e-07,
+              "maximum_replay_error": 1.3452266395297552e-16,
+              "maximum_split_error": 1.6342057485197336e-33,
+              "total_rms": 2.299329680084649e-07,
+              "twice_cross": 1.516035450072952e-14
+            }
+          },
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.932119071889307e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 1.328379044278823e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.932119071889307e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -3.662547792890642e-05,
+              "deposit_rms": 8.466816877640815e-09,
+              "gather_rms": 0.00013787081958230811,
+              "maximum_replay_error": 1.2923332710330603e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.0001378657700150774,
+              "twice_cross": -1.3924221341278981e-12
+            }
+          },
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.766630643497054e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 1.0994346635702312e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.766630643497054e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.2039586287083933,
+              "deposit_rms": 9.059991836710781e-07,
+              "gather_rms": 3.194848993003895e-06,
+              "maximum_replay_error": 1.0693311665588542e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.981569417963992e-06,
+              "twice_cross": 4.825000421155459e-12
+            }
+          },
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.8840829934751293e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 1.2497056996559406e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.8840829934751293e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0858056908875614,
+              "deposit_rms": 3.2573870884354283e-07,
+              "gather_rms": 4.810322621354945e-07,
+              "maximum_replay_error": 1.8399274115349614e-16,
+              "maximum_split_error": 3.176325035299408e-33,
+              "total_rms": 3.8889717069716047e-07,
+              "twice_cross": -1.8625673427799304e-13
+            }
+          }
+        }
+      }
+    ],
+    "static-retained-0": [
+      {
+        "state": "0c0bd23939c62afa2d9f393cf282f66056269d193f3af73dd655313a732007a3",
+        "step": 0,
+        "variants": {
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.843629662198393e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.359641747031795e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.843629662198393e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.001790759147130275,
+              "deposit_rms": 4.1289470418352843e-07,
+              "gather_rms": 0.00013867673764568687,
+              "maximum_replay_error": 1.215888991731719e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013892512756665638,
+              "twice_cross": 6.878302332433664e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "6279b253a6a45b7e211344a5d5462e000f1513c8a60bc4fd2e9dd2050df11dc3",
+        "step": 1,
+        "variants": {
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.865443124861516e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.509270100818994e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.865443124861516e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0013326185755732608,
+              "deposit_rms": 3.075015442124942e-07,
+              "gather_rms": 0.00013847466649379213,
+              "maximum_replay_error": 2.496679497664268e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013865922821727097,
+              "twice_cross": 5.105375204258823e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "f91e01d86f9fda0e434398e44ec14090a6dabf77fa10487e3e9a1f5737bbcd93",
+        "step": 2,
+        "variants": {
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.887463900820066e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 5.603605572768087e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.887463900820066e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0008753194315252935,
+              "deposit_rms": 2.0214349777542416e-07,
+              "gather_rms": 0.0001382729882127084,
+              "maximum_replay_error": 3.625576957829505e-16,
+              "maximum_split_error": 6.890416440883599e-33,
+              "total_rms": 0.00013839403250419014,
+              "twice_cross": 3.344810150534439e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "53a51431870e40d19d48838d9e223d2fb15d97fed101aa6bc5a9a90e5408f785",
+        "step": 3,
+        "variants": {
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.909689991912714e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 3.866606019289808e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.909689991912714e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.0004188924126452829,
+              "deposit_rms": 9.682055558424934e-08,
+              "gather_rms": 0.00013807170427123137,
+              "maximum_replay_error": 2.1572748289040836e-16,
+              "maximum_split_error": 4.357881996052624e-33,
+              "total_rms": 0.000138129543866122,
+              "twice_cross": 1.5965994080575203e-11
+            }
+          }
+        }
+      },
+      {
+        "state": "3d2e5153b4a46ca5aa2bf04f445e1ea92cc41f3b091d980df661eb5d9ae5fe56",
+        "step": 4,
+        "variants": {
+          "retained-0": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 7.932119406555266e-05,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 5.604410500872931e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 7.932119406555266e-05,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -3.66314204656571e-05,
+              "deposit_rms": 8.467293527662384e-09,
+              "gather_rms": 0.00013787081614289584,
+              "maximum_replay_error": 3.7876807835697494e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 0.00013786576575654943,
+              "twice_cross": -1.3926479634871203e-12
+            }
+          }
+        }
+      }
+    ],
+    "static-retained-1": [
+      {
+        "state": "0c0bd23939c62afa2d9f393cf282f66056269d193f3af73dd655313a732007a3",
+        "step": 0,
+        "variants": {
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 3.96675465244749e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.482855583253981e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 3.96675465244749e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.13529330385452593,
+              "deposit_rms": 5.294074742948585e-07,
+              "gather_rms": 3.0672556659848705e-06,
+              "maximum_replay_error": 1.3043629332533735e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.537495007951442e-06,
+              "twice_cross": 2.825541336925817e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "d3b03c4267d249cf83f876b106ba846c1cdc41157793bd92a9e4190fdb9b6b84",
+        "step": 1,
+        "variants": {
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.09456029094017e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.4138350691613663e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.09456029094017e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.15438458512720163,
+              "deposit_rms": 6.236039803398618e-07,
+              "gather_rms": 3.094604958286402e-06,
+              "maximum_replay_error": 1.1542504507076135e-16,
+              "maximum_split_error": 6.162975822039155e-33,
+              "total_rms": 3.645791297559614e-06,
+              "twice_cross": 3.3263324132149076e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "6635a3749f32dd307347554353f707ac1a18a9b15c8b89972b9777b03b6e557b",
+        "step": 2,
+        "variants": {
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.274745989475723e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 3.954434333438745e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.274745989475723e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.17213616058615677,
+              "deposit_rms": 7.177680911243812e-07,
+              "gather_rms": 3.1250501132467324e-06,
+              "maximum_replay_error": 2.7741919255534246e-16,
+              "maximum_split_error": 3.445208220441799e-33,
+              "total_rms": 3.756009205024805e-06,
+              "twice_cross": 3.826475905291314e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "b6d06810872d9d031f9fa38be98ceac3c0ce87b6076981b8aed6157299dd5140",
+        "step": 3,
+        "variants": {
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.500970267867419e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.538034559307364e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.500970267867419e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.18863259302653143,
+              "deposit_rms": 8.118998165172421e-07,
+              "gather_rms": 3.1584975493451285e-06,
+              "maximum_replay_error": 2.972510744454209e-16,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.867984611443369e-06,
+              "twice_cross": 4.3260168730827965e-12
+            }
+          }
+        }
+      },
+      {
+        "state": "cec19e1dfcb8fb5e56091afef559329be55a6ede9a463018839586c832a89f1c",
+        "step": 4,
+        "variants": {
+          "retained-1": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.766630631035969e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 6.560654756555036e-17,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.766630631035969e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.203958626069907,
+              "deposit_rms": 9.059991665976616e-07,
+              "gather_rms": 3.1948489742354966e-06,
+              "maximum_replay_error": 5.0244469973736115e-17,
+              "maximum_split_error": 3.0814879110195774e-33,
+              "total_rms": 3.981569381347098e-06,
+              "twice_cross": 4.825000280431452e-12
+            }
+          }
+        }
+      }
+    ],
+    "static-retained-2": [
+      {
+        "state": "0c0bd23939c62afa2d9f393cf282f66056269d193f3af73dd655313a732007a3",
+        "step": 0,
+        "variants": {
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.7966783274335968e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.281860802789944e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.7966783274335968e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.24658345046413166,
+              "deposit_rms": 3.830781928499637e-08,
+              "gather_rms": 1.1419536503873356e-07,
+              "maximum_replay_error": 1.2681224809530503e-16,
+              "maximum_split_error": 1.3888078334879376e-33,
+              "total_rms": 1.5110965893759568e-07,
+              "twice_cross": 8.32605860953494e-15
+            }
+          }
+        }
+      },
+      {
+        "state": "2dcced5bd76fba9377a67bc75360c4cce6fcdcda8a22fe4a71fb715012e31f87",
+        "step": 1,
+        "variants": {
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 4.325109469881064e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 2.9910330437910613e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 4.325109469881064e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.2991541711801588,
+              "deposit_rms": 5.275102156153818e-08,
+              "gather_rms": 1.7626701320805995e-07,
+              "maximum_replay_error": 1.7078255761950244e-16,
+              "maximum_split_error": 1.9355356396083993e-33,
+              "total_rms": 1.3303507334983244e-07,
+              "twice_cross": -1.615439947988094e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "aa956ee3beb6255430cc95c574c695d989ff00ce98ee1d7239923059acb08e63",
+        "step": 2,
+        "variants": {
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 9.084281384506598e-07,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 5.272705416249714e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 9.084281384506598e-07,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.20645958403909506,
+              "deposit_rms": 1.437783833134102e-07,
+              "gather_rms": 2.7111746348861484e-07,
+              "maximum_replay_error": 3.7836044028703386e-16,
+              "maximum_split_error": 1.5407439555097887e-33,
+              "total_rms": 1.933711764719872e-07,
+              "twice_cross": -5.6784490626557897e-14
+            }
+          }
+        }
+      },
+      {
+        "state": "ac5083e359f09e5d41829de3d1c5572ba54b804884ba3aeaef8a34e35bba173e",
+        "step": 3,
+        "variants": {
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.3951017977860337e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 3.233345571617153e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.3951017977860337e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": -0.019943203020544052,
+              "deposit_rms": 2.347742758878178e-07,
+              "gather_rms": 3.745598503703014e-07,
+              "maximum_replay_error": 2.0652713731523334e-16,
+              "maximum_split_error": 5.790615131591314e-33,
+              "total_rms": 2.8619759390196077e-07,
+              "twice_cross": -1.1350497937280012e-13
+            }
+          }
+        }
+      },
+      {
+        "state": "423717362e30837d68b783b9958ab4ee6d49053e5dadc8ff45c0a38f395f2a88",
+        "step": 4,
+        "variants": {
+          "retained-2": {
+            "dm": {
+              "deposit_fraction": 1.0,
+              "deposit_rms": 1.8840829957817512e-06,
+              "gather_rms": 0.0,
+              "maximum_replay_error": 4.129613747872765e-16,
+              "maximum_split_error": 0.0,
+              "total_rms": 1.8840829957817512e-06,
+              "twice_cross": 0.0
+            },
+            "gas": {
+              "deposit_fraction": 0.08580569089572662,
+              "deposit_rms": 3.257387093481264e-07,
+              "gather_rms": 4.810322629232791e-07,
+              "maximum_replay_error": 2.548809080747098e-16,
+              "maximum_split_error": 2.1316138333647797e-33,
+              "total_rms": 3.888971713670875e-07,
+              "twice_cross": -1.8625673484355212e-13
+            }
+          }
+        }
+      }
+    ]
+  },
+  "manifest": "f72dd28327651a681d8ae4615b2e990156c9371f1752c3e4e1303fbdad25da1a",
+  "maximum_error": 8.510075653193733e-16,
+  "original_sampling_passed": true,
+  "tolerance": 1e-12
+}
