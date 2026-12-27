@@ -1,0 +1,6 @@
+test_archived_frame (__main__.Induction.test_archived_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

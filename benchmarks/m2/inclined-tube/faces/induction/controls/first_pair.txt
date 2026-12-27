@@ -1,0 +1,6 @@
+test_first_pair (__main__.Induction.test_first_pair) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK
