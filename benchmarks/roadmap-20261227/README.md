@@ -113,6 +113,10 @@ excluded a common ideal jump in each. The 64-layer run at 192
 stopped at step 173. Its [pressure response](../cosmology/coupled-box/material/crossing/iteration/RESULTS.md)
 at the last accepted step was over twice as large as on the
 finer clock. The calculation excludes gravitational derivatives.
+[Smaller trial gas corrections](../cosmology/coupled-box/material/crossing/relaxed/RESULTS.md)
+recovered the endpoint within the same iteration limit. They
+increased the iteration count over the common histories. None of
+the 282 samples after the fold supported a common jump.
 The [power comparison](../cosmology/coupled-box/material/POWER.md)
 uses 30 earlier fixed-cell records and retains the differences
 between signed and absolute sums.
@@ -167,7 +171,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,476 REANA outputs in 101 manifests**
+[The inventory](inventory.json) covers **1,517 REANA outputs in 104 manifests**
 and 90 additional files tied to individual runs. Twelve processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -226,6 +230,10 @@ the joint entropy comparisons and all 1,708 pressure responses.
 With `--material-paths` it reconstructs the loads and work over
 2,034 intervals through the first two releases and 1,708 in the
 final group, including the incomplete history.
+The relaxed solver replay checks 960 intervals, including repeated
+prefixes. It compares all 940 shared steps with the original solver
+and remeasures the entropy intervals on both sides. The same option
+reconstructs all four relaxed histories from their native records.
 The volume replay checks eight histories and the gas work account. The site replay
 checks all 14 histories, 112 kicks and both sampling policies. The
 default checks the recorded PM reductions. With NumPy installed,

@@ -85,6 +85,16 @@
     "jobs": 6
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/relaxed/report-controls/provenance.json",
+    "sha256": "3011c90a96962048dc99dde20b9c3128e1ba8e7eb1e86dd10f86b6a32fbf84a6",
+    "jobs": 3
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/relaxed/rows/provenance.json",
+    "sha256": "3543e64083f59aed41f45b2cc07779eaff2cb348b4b3b7975e974e5e6ea93d37",
+    "jobs": 34
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/crossing/rows/provenance.json",
     "sha256": "c3d4f62df79fb93d4ed79202dcedde49f5f07251b54dbe7a3a32847eddc9783a",
     "jobs": 55
@@ -357,6 +367,11 @@
   {
     "receipt": "benchmarks/discs/sheet-onset/dyadic/sampling-controls/provenance.json",
     "sha256": "75489048bc315c91dca64c541a440736a17387ddd9c64b83ef6129da96bb2e97",
+    "jobs": 4
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/extended/drift-controls/provenance.json",
+    "sha256": "b23a326f70aa3a0ec2ab6a4d002becf78b61020d52c5aa2703f15afc1ca76be1",
     "jobs": 4
   },
   {

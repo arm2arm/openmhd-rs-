@@ -604,6 +604,58 @@ def stream(full):
                 paths_recomputed=full, intervals=sum(c["steps"] for c in result["cases"].values()))
 
 
+def relaxed(full):
+    folder = COSMOLOGY / "coupled-box/material/crossing/relaxed"
+    meta = json.loads((folder/"rows/provenance.json").read_bytes())
+    old = json.loads((folder.parent/"rows/provenance.json").read_bytes())
+    saved = json.loads((folder/"through-192.json").read_bytes())
+    require(saved["revision"] == meta["revision"] and saved["binary"] == meta["binaries"]["sheet-force"]
+            and saved["binary"] != old["binaries"]["sheet-force"] and saved["passed"]
+            and saved["through"] == 192 and not saved["original_passed"], "solver comparison release")
+    if full:
+        actual = json.loads(run(folder, ["relaxed.py", "rows", "--through", "192"]))
+        compare_record(actual, saved, "relaxed iteration")
+    names = {f"relaxed-64-{clock}-{end}" for clock in (192, 384) for end in (128, 192)}
+    require(saved["cases"].keys() == names and set(saved["clock_changes"]) == {"128", "192"},
+            "relaxed inventory")
+    subset = dict(saved, through=128, original_passed=True,
+                  cases={k: v for k, v in saved["cases"].items() if k.endswith("-128")},
+                  clock_changes={"128": saved["clock_changes"]["128"]})
+    compare_record(subset, json.loads((folder/"through-128.json").read_bytes()), "first relaxed release")
+    for key, case in saved["cases"].items():
+        job = meta["runs"][key]
+        _, n, clock, end = key.split("-")
+        count = int(clock)*int(end)//192
+        common = 172 if key == "relaxed-64-192-192" else count
+        original = old["runs"][key.replace("relaxed-", "stream-")]
+        require(job["args"] == ["timeout", "1800", "./solver", "relaxed", n, clock, end]
+                and job["inputs"] == {"solver": saved["binary"]} and case["passed"]
+                and all(case[k] == job[k] for k in ("archived_sha256", "output_sha256"))
+                and case["old_sha256"] == original["output_sha256"]
+                and (case["prefix_sha256"] is None) == (end == "128")
+                and case["balance"]["passed"] and case["balance"]["steps"] == case["steps"] == count
+                and case["comparison"]["last_step"] == common
+                and case["comparison"]["boundaries"] == common+1
+                and case["old"]["epochs"] == case["new"]["epochs"][:common],
+                key+" clock and common boundaries")
+        for label, size in (("old", common), ("new", count)):
+            history = case[label]
+            require(history["steps"] == len(history["iterations"]) == len(history["residuals"])
+                    == len(history["epochs"]) == size and history["completed"] == (size == count)
+                    and (history["error"] is None) == (size == count)
+                    and all(1 <= i <= 32 for i in history["iterations"])
+                    and all(0 <= r <= 5e-13 for r in history["residuals"]), key+" "+label+" iteration")
+    jump = json.loads(run(folder, ["entropy.py"]))
+    compare_record(jump, json.loads((folder/"entropy.json").read_bytes()), "relaxed jump")
+    require(jump["end"] == 192 and jump["cases"].keys() == {k for k in names if k.endswith("-192")}
+            and all(row["frames"] == len(row["measurements"]) == saved["cases"][k]["profiles"]["screen"]["frames"]
+                    for k, row in jump["cases"].items()), "relaxed entropy inventory")
+    return dict(releases=[128, 192], paths_recomputed=full, original_final_group_passed=saved["original_passed"],
+                intervals=sum(c["steps"] for c in saved["cases"].values()),
+                shared_steps=sum(c["comparison"]["last_step"] for c in saved["cases"].values()),
+                joint_overlap={k: len(v["simultaneous_steps"]) for k, v in jump["cases"].items()})
+
+
 def live_sites(recompute):
     folder = COSMOLOGY / "volume-expansion/sites"
     saved = json.loads((folder/"results.json").read_bytes())
@@ -728,5 +780,5 @@ if __name__ == "__main__":
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), extension=extension(), collision=collision(),
-                          stream=stream(args.material_paths),
+                          stream=stream(args.material_paths), relaxed=relaxed(args.material_paths),
                           cloud_pairs=cloud_pairs()), indent=2))

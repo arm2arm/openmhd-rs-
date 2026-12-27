@@ -38,3 +38,34 @@ Q, stress components and α_w. Divide pressure and Q changes by
 their full-window means and the α_w change by α_eq. Report the
 signs. A coefficient near its steady prediction in one window
 cannot establish saturation.
+
+## What changed during the second interval
+
+The table uses the leading perturbations at 64 samples per unit.
+The ranges cover both phases and both starting steps. Their close
+agreement does not measure the effect of spatial resolution.
+
+| γ | α_w in [6,12] | α_eq | Mean Q | Change in α_w / α_eq between halves |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 0.0097590 to 0.0097621 | 1/90 | 1.90059 to 1.90062 | −0.9989 to −0.9988 |
+| 5/3 | 0.018121 to 0.018124 | 0.02 | 1.55908 to 1.55912 | −0.8398 to −0.8381 |
+
+For γ = 2, the stress coefficient was 12.14% to 12.17% below the
+steady prediction. Release of stored energy accounted for 11.69 to
+11.71 percentage points. The signed residual term accounted for
+another 0.45 to 0.46 points. For γ = 5/3 the shortfall was 9.38%
+to 9.40%, with 8.71 to 8.73 points from storage and 0.66 to 0.67
+from the residual. In both gases the cooling-law term contributed
+less than 0.00004 percentage points in magnitude.
+
+From the first half to the second, mean pressure dropped by about
+4.5% for γ = 2 and 5.6% for γ = 5/3 relative to its interval mean.
+Mean Q dropped by about 3.4% and 3.2%. The stress changes within
+the interval were much larger than the gaps between the six-unit
+averages and the steady predictions.
+
+All four [analytic controls](drift-controls/provenance.json) passed
+on REANA. Each used a single CPU, one thread and 1 GiB, with
+`python3 -B test_drift.py Drift.test_NAME -v`. The controls check
+constant stress, time and pressure weighting, signs and exclusion
+of incomplete or repeated intervals.

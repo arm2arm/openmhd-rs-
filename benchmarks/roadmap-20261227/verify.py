@@ -29,6 +29,8 @@ CAMPAIGNS = {
         'cad27t': (12, 'sheet-onset-tests'), 'cad27p': (5, 'Cadence'), 'cad27r': (12, None)},
     'benchmarks/discs/sheet-onset/extended/first-controls/provenance.json': {
         'exd27p': (6, 'Extended')},
+    'benchmarks/discs/sheet-onset/extended/drift-controls/provenance.json': {
+        'sdf27d': (4, 'Drift')},
     'benchmarks/discs/sheet-onset/extended/rows/provenance.json': {
         'exd27t': (12, 'sheet-onset-tests'), 'exd27q': (6, 'Extended'),
         'exd27r6': (12, None), 'exd27r12': (12, None)},
@@ -48,6 +50,11 @@ CAMPAIGNS = {
         'ejp27p': (6, 'EntropyJump')},
     'benchmarks/cosmology/coupled-box/material/crossing/iteration/controls/provenance.json': {
         'mdp27d': (5, 'Slope'), 'mdp27e': (6, 'Spectrum')},
+    'benchmarks/cosmology/coupled-box/material/crossing/relaxed/report-controls/provenance.json': {
+        'rxp27q': (3, 'Relaxed')},
+    'benchmarks/cosmology/coupled-box/material/crossing/relaxed/rows/provenance.json': {
+        'rxp27t': (22, 'sheet-force-tests'), 'rxp27p': (3, 'Relaxed'), 'rxp27c': (5, 'Compare'),
+        'rxp27r128': (2, None), 'rxp27r192': (2, None)},
     'benchmarks/cosmology/coupled-box/material/rows/provenance.json': {
         'mat27t': (44, 'sheet-force-tests'), 'mat27p': (5, 'Material'), 'mat27r': (12, None)},
     'benchmarks/cosmology/coupled-box/material/controls/provenance.json': {
