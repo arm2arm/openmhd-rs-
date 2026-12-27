@@ -73,3 +73,5 @@ This control isolates the pressure update. It omits dark matter,
 gravity, expansion and remapping. The [earlier cosmological profiles](../../shock-profile/README.md)
 still have local entropy losses and no supported jump measurement.
 The [pre-fold reference](../precursor/RESULTS.md) remains isentropic.
+The [separate strain law](strain/RESULTS.md) completed five cases
+and stopped at the iteration limit in the sixth.

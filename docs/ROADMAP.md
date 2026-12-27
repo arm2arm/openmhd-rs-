@@ -1340,6 +1340,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   the two measured shock speeds reached 0.87499 versus 0.875.
   All three profile errors fell on grid refinement. Time refinement
   increased some errors. This control omits gravity and expansion.
+  [Subtracting common compression](../benchmarks/cosmology/coupled-box/material/collision/strain/RESULTS.md)
+  reduced all three profile errors at 256 layers on the finer clock,
+  but pressure variation grew with spatial refinement. On the coarser
+  clock the 256-layer iteration stopped at step 1,258. The experimental
+  pressure has no release for the expanding sheet.
   In the [expanding sheet with live particles](../benchmarks/cosmology/coupled-box/material/crossing/RESULTS.md)
   the 64-layer gas already held 8.95% more heat than the reversible
   run before the cold fold on the finer clock. All 90 fine-grid
