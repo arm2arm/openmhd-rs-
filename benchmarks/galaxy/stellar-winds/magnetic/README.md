@@ -18,11 +18,43 @@ the two cases have the same field digest and diagnostics.
 | 600 | unrecorded | 0.0999992 | 6.82785e+43 | 2.62149 | 2.62149 | 270.93 | FAIL |
 | 125 | 60263 | 0.0999910 | 1.25194e+43 | 0.000161417 | 0 | 0.21561 | pass |
 
-The thinner field has less integrated energy. At the peak, its support
-is only about one cell thick. A numerical curl on irregular cells may
-leak field into the atmosphere or give a different energy. Both effects
-need measurement. The current seed supplies A and a zero cleaning scalar.
-No magnetic force, magnetic heating or star formation has been applied.
+The thinner field has less integrated energy. The current seed supplies
+A and a zero cleaning scalar. No magnetic force, magnetic heating or star
+formation has been applied.
+
+## Can the mesh represent the field?
+
+**The 125 pc seed fails on both 5× galaxies.** In the 1,556 disc cells
+inside the seed between radii 6.6 and 7.1 kpc, the median full vertical
+support spans only 1.33 local cell lengths. Even sampling the analytic
+field directly gives large independent divergence measures. Taking the
+numerical curl of the stored potential also leaks field into the tenuous
+atmosphere. See the [registered test](RESOLUTION.md) and the separate
+[local resolution study](PATCH.md).
+
+Both L1 columns below give Σ V h |div B| / Σ V |B|. The first uses a
+fresh linear gradient, the second shared arithmetic face fluxes. The
+limit for the reconstructed field is 0.1 for each. The two-ring fit
+exceeded 256 rows in 104 active stencils. For diagnosis alone, zero
+replaces each unavailable curl. These partial numbers cannot qualify a
+field for evolution.
+
+<!-- replay: python3 resolution/report.py -->
+| Field | Peak (μG) | Energy (J) | Max ambient pressure ratio | Gradient L1 | Face L1 |
+|:---|---:|---:|---:|---:|---:|
+| Analytic | 0.099991 | 1.25194e+43 | 0 | 1.01771 | 0.982507 |
+| Partial curl | 0.860688 | 8.05542e+43 | 56.5577 | 0.606299 | 0.57268 |
+
+Both cases FAIL with 104 rejected stencils, vector L1 5.01890, energy ratio 6.43434 and atmospheric energy 2.08780 times the total reference energy.
+
+The [thermal](resolution/thermal.log) and [kinetic](resolution/kinetic.log)
+measurements used source `7d18db53` with ten separate passing
+[REANA controls](resolution/controls.json). The [runner](resolution.sh)
+recreates frame zero using the original fivefold driver, checks the
+snapshot and the new seed, then runs `wind-disc magnetic-resolution
+MODE frames/restart.bin field.seed`. The two workflows
+`oc3-magres7d18db5-{thermal,kinetic}.1` each recorded exit 1 for the
+scientific failure and verified the input bytes after the comparison.
 
 ## Evidence
 
