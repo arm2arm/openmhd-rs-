@@ -118,7 +118,7 @@ impl Force {
         Ok(())
     }
 
-    fn write(&self, out: &mut String, i: usize, side: &str) -> Result<()> {
+    pub(super) fn write(&self, out: &mut String, i: usize, side: &str) -> Result<()> {
         let f = &self.value;
         let [gx, gy, gz] = self.gas;
         let [dx, dy, dz] = self.dm;

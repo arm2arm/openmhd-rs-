@@ -22,6 +22,10 @@ use std::time::Instant;
 
 #[path = "volume_expansion/measure.rs"]
 mod measure;
+#[path = "volume_expansion/sampling.rs"]
+mod sampling;
+#[path = "volume_expansion/sites.rs"]
+mod sites;
 use measure::{Force, Sample, Step};
 #[cfg(test)]
 #[path = "volume_expansion/tests.rs"]
@@ -384,11 +388,21 @@ fn kick_points(
     Ok((work, residual))
 }
 
-fn run(setup: Setup) -> Result<()> {
+fn run(setup: Setup, policy: Option<sampling::Policy>) -> Result<()> {
     let timer = Instant::now();
     let mut run = State::new(setup)?;
-    let pm = ParticleMesh::gaussian_split(setup.pm, 1., SOFTENING)?;
-    let solve = |gas: &PeriodicMhd3, dm: &[Point]| Force::base(&pm, gas, dm);
+    let mut pm = ParticleMesh::gaussian_split(setup.pm, 1., SOFTENING)?;
+    let sampling = sampling::Sampling::new(policy, &run)?;
+    if let Some(p) = policy {
+        pm = pm.with_octree(0., cosmology::Multipole::Quadrupole)?;
+        let (label, level) = p.label();
+        let regime = if setup.expanding {
+            "expanding"
+        } else {
+            "static"
+        };
+        println!("SITES regime={regime} policy={label} level={level}");
+    }
     println!(
         "CASE version=1 regime={} seed={} pm={} steps={} restart={} refine={}",
         if setup.expanding {
@@ -412,9 +426,9 @@ fn run(setup: Setup) -> Result<()> {
     let mut tail = Vec::new();
     let half = setup.steps / 2;
     for i in 1..=setup.steps {
-        let step = run.advance(solve)?;
+        let (step, mut text) = sampling.advance(&mut run, &pm)?;
         let new = Sample::read(&run)?;
-        let text = step.record(&run, &old, &new, &mut totals)?;
+        text.push_str(&step.record(&run, &old, &new, &mut totals)?);
         print!("{text}");
         if i == 1 {
             start += setup.a(0) * step.open.value.energy();
@@ -431,6 +445,7 @@ fn run(setup: Setup) -> Result<()> {
         last = Some(step.close);
         old = new;
     }
+    drop(sampling);
     let last = last.ok_or("empty trajectory")?;
     check(
         run.gas.is_finished()
@@ -452,15 +467,20 @@ fn run(setup: Setup) -> Result<()> {
     )?;
     if setup.restart {
         let mut copy = State::restore(setup, &mid)?;
+        // The retained stencil is a deterministic function of the named
+        // initial mesh and the explicitly supplied policy, never of the
+        // deformed midpoint. Rebuild it independently before the replay.
+        let sampling = match policy {
+            Some(_) => sampling::Sampling::new(policy, &State::new(setup)?)?,
+            None => sampling::Sampling::default(),
+        };
         let mut before = Sample::read(&copy)?;
         let mut replay = measure::Totals::default();
         for expected in tail {
-            let step = copy.advance(solve)?;
+            let (step, mut text) = sampling.advance(&mut copy, &pm)?;
             let after = Sample::read(&copy)?;
-            check(
-                expected == step.record(&copy, &before, &after, &mut replay)?,
-                "different restart records",
-            )?;
+            text.push_str(&step.record(&copy, &before, &after, &mut replay)?);
+            check(expected == text, "different restart records")?;
             before = after;
         }
         let bytes = run.save()?;
@@ -504,6 +524,12 @@ fn run(setup: Setup) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let setup = Setup::parse(&args.iter().map(String::as_str).collect::<Vec<_>>())?;
-    mhd_parallel::with_threads(1, || run(setup))?
+    let fields = args.iter().map(String::as_str).collect::<Vec<_>>();
+    let (setup, policy) = if let ["sites", rest @ ..] = fields.as_slice() {
+        let (setup, p) = sampling::Policy::parse(rest)?;
+        (setup, Some(p))
+    } else {
+        (Setup::parse(&fields)?, None)
+    };
+    mhd_parallel::with_threads(1, || run(setup, policy))?
 }
