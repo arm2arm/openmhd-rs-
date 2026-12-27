@@ -1,0 +1,243 @@
+{
+  "revision": "f7d18963c44bc0abd91f9c3d051e25beea53a72b",
+  "runs": {
+    "fixed_orientation": {
+      "archived_sha256": "4510a225b55736225138d1ac48a6a30b800e0ff57af60a8e6596fb372b3f10a1",
+      "args": [
+        "python3",
+        "-B",
+        "test_widths.py",
+        "Widths.test_fixed_orientation",
+        "-v"
+      ],
+      "command_sha256": "71afadede8e86a670c26eb42f3cec4d8d9801423144d0b09f91ec516361b1e03",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:28:57 AM UTC 2026",
+      "group": "wid27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_widths.py": "aaf7bf11f65adf4f9d65dda3be56a4f0f7b6d5684a14cdbe9f460bdfd51a4977",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-wid27p-fixed-orientation.1",
+      "output_sha256": "4510a225b55736225138d1ac48a6a30b800e0ff57af60a8e6596fb372b3f10a1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:28:57 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "identity_check": {
+      "archived_sha256": "7d4d4eb94ba909f0fffe4ee6cc2021396c7b647ea34b1824d8274a538e2204fb",
+      "args": [
+        "python3",
+        "-B",
+        "test_widths.py",
+        "Widths.test_identity_check",
+        "-v"
+      ],
+      "command_sha256": "d46aab4e190e715ee83e6f96d1a7e49d6a39665d6233d7dd99e0d8e77ca0e6bf",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:28:53 AM UTC 2026",
+      "group": "wid27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_widths.py": "aaf7bf11f65adf4f9d65dda3be56a4f0f7b6d5684a14cdbe9f460bdfd51a4977",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-wid27p-identity-check.1",
+      "output_sha256": "7d4d4eb94ba909f0fffe4ee6cc2021396c7b647ea34b1824d8274a538e2204fb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:28:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "linear_momentum": {
+      "archived_sha256": "a516ec8d1e430632fc59da4e0c3b53c065daac616ff653a8ad9039bf8b85b883",
+      "args": [
+        "python3",
+        "-B",
+        "test_widths.py",
+        "Widths.test_linear_momentum",
+        "-v"
+      ],
+      "command_sha256": "c2dbd8f6a7f870f8f2590f8894018b632ea4fe47dbfdd3065291bed333ee45e9",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:28:49 AM UTC 2026",
+      "group": "wid27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_widths.py": "aaf7bf11f65adf4f9d65dda3be56a4f0f7b6d5684a14cdbe9f460bdfd51a4977",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-wid27p-linear-momentum.1",
+      "output_sha256": "a516ec8d1e430632fc59da4e0c3b53c065daac616ff653a8ad9039bf8b85b883",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:28:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "missing_support": {
+      "archived_sha256": "c721f2a10b8d21d2e4f61f372e39c7a65fe4dd70773193d5d4e14b8f4f3eefe0",
+      "args": [
+        "python3",
+        "-B",
+        "test_widths.py",
+        "Widths.test_missing_support",
+        "-v"
+      ],
+      "command_sha256": "e5454ca26348328b167bd404994c8cec8b870902bf953c2c034b9ab1a9d428bd",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:28:51 AM UTC 2026",
+      "group": "wid27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_widths.py": "aaf7bf11f65adf4f9d65dda3be56a4f0f7b6d5684a14cdbe9f460bdfd51a4977",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-wid27p-missing-support.1",
+      "output_sha256": "c721f2a10b8d21d2e4f61f372e39c7a65fe4dd70773193d5d4e14b8f4f3eefe0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:28:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "nonuniform_entropy": {
+      "archived_sha256": "7c542f039263842519fb35f4a3dcdc23640c0143defd2d761d7de9b2d5140a86",
+      "args": [
+        "python3",
+        "-B",
+        "test_widths.py",
+        "Widths.test_nonuniform_entropy",
+        "-v"
+      ],
+      "command_sha256": "f7ed692e7f20422923179473505210a4c9f038aab53cfcb709def5ad6420596b",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:28:59 AM UTC 2026",
+      "group": "wid27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_widths.py": "aaf7bf11f65adf4f9d65dda3be56a4f0f7b6d5684a14cdbe9f460bdfd51a4977",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-wid27p-nonuniform-entropy.1",
+      "output_sha256": "7c542f039263842519fb35f4a3dcdc23640c0143defd2d761d7de9b2d5140a86",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:28:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "pairing_and_gap": {
+      "archived_sha256": "53f49f0fdc7b5b719213ea7f86ac779048409073bb1a96d7221b4094af26dcfd",
+      "args": [
+        "python3",
+        "-B",
+        "test_widths.py",
+        "Widths.test_pairing_and_gap",
+        "-v"
+      ],
+      "command_sha256": "b7959141fe900a86551e2130834ce659cbc2443019c8215c4c4f159258265140",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:28:55 AM UTC 2026",
+      "group": "wid27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_widths.py": "aaf7bf11f65adf4f9d65dda3be56a4f0f7b6d5684a14cdbe9f460bdfd51a4977",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-wid27p-pairing-and-gap.1",
+      "output_sha256": "53f49f0fdc7b5b719213ea7f86ac779048409073bb1a96d7221b4094af26dcfd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:28:55 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "partial_overlap": {
+      "archived_sha256": "bacfe97c177a8790c776cf08e92e9a6a4872bed7688df8a779323c9add71a921",
+      "args": [
+        "python3",
+        "-B",
+        "test_widths.py",
+        "Widths.test_partial_overlap",
+        "-v"
+      ],
+      "command_sha256": "36a70b9f96af1b66e527592a1c6045ddb39b2236618c96d4b17801180096bc9c",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:29:01 AM UTC 2026",
+      "group": "wid27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_widths.py": "aaf7bf11f65adf4f9d65dda3be56a4f0f7b6d5684a14cdbe9f460bdfd51a4977",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-wid27p-partial-overlap.1",
+      "output_sha256": "bacfe97c177a8790c776cf08e92e9a6a4872bed7688df8a779323c9add71a921",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:29:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
