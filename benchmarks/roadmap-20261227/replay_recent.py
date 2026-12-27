@@ -675,6 +675,87 @@ def relaxed(full):
                 joint_overlap={k: len(v["simultaneous_steps"]) for k, v in jump["cases"].items()})
 
 
+def refined(full):
+    folder = COSMOLOGY / "coupled-box/material/crossing/refine"
+    meta = json.loads((folder/"rows/provenance.json").read_bytes())
+    earlier = None
+    inputs = set()
+    intervals = 0
+    for end in (98, 128, 192):
+        body = (folder/f"through-{end}.json").read_bytes()
+        report = json.loads(body)
+        if full:
+            actual = json.loads(run(folder, ["refine.py", "rows", "--through", str(end)]))
+            compare_record(actual, report, "refined material")
+        modes = ("smooth", "relaxed") if end == 98 else ("relaxed",)
+        names = {f"refine-{mode}-128-{clock}-{end}" for clock in (384, 768) for mode in modes}
+        require(report["cases"].keys() == names and report["passed"] and report["through"] == end
+                and report["prior_sha256"] == earlier and report["revision"] == meta["revision"]
+                and report["binary"] == meta["binaries"]["sheet-force"], "refinement release")
+        earlier = sha256(body).hexdigest()
+        for key in names:
+            _, mode, n, clock, label = key.split("-")
+            case, job = report["cases"][key], meta["runs"][key]
+            count = int(clock)*end//192
+            inputs.add(case["initial_sha256"])
+            require(job["args"] == ["timeout", "1800", "./solver", "refine", mode, n, clock, label]
+                    and job["inputs"] == {"solver": report["binary"]} and case["passed"]
+                    and all(case[k] == job[k] for k in ("archived_sha256", "output_sha256"))
+                    and case["steps"] == count and case["boundaries"] == count+1
+                    and case["scalar_crosscheck_max"] <= 1e-11
+                    and len(case["iterations"]) == count and max(case["iterations"]) <= 32
+                    and len(case["undamped_residual"]) == count
+                    and max(case["undamped_residual"]) <= 5e-13, key+" material history")
+            if mode == "relaxed":
+                screen = case["profiles"]["screen"]
+                require(len(screen["track"]) == screen["frames"]
+                        and all(sum(d.values()) == screen["frames"] for d in screen["counts"].values()),
+                        key+" material flanks")
+            intervals += count
+    require(len(inputs) == 1, "refined initial states differ")
+    fixed = json.loads(run(folder, ["widths.py", "rows", "--through", "192"]))
+    compare_record(fixed, json.loads((folder/"widths.json").read_bytes()), "fixed gas intervals")
+    require(len(fixed["rows"]) == 376 and len(fixed["inputs"]) == 9
+            and fixed["reports_sha256"]["192"] == earlier, "fixed interval coverage")
+    for side in ("left", "right"):
+        summary = fixed["summaries"]["192"][side]
+        for clock in (384, 768):
+            change = summary["paired"][f"{clock}_eos_minus_coarse"]
+            require(change["count"] == 36 and change["minimum"] > 0, "fixed physical support")
+    return dict(intervals=intervals, paths_recomputed=full,
+                simultaneous={k: len(v["profiles"]["screen"]["simultaneous_steps"])
+                              for k, v in report["cases"].items()})
+
+
+def isolated_gravity():
+    base = ROOT / "benchmarks/gravity"
+    initial = base / "collapse-initial"
+    static = json.loads(run(initial, ["replay.py"]))
+    compare_record(static, json.loads((initial/"results.json").read_bytes()), "cloud projection")
+    require(static["passed"] and len(static["cases"]) == 9, "cloud preflight")
+    folder = base / "blob-surface/isolated"
+    pair = json.loads(run(folder, ["pairs.py", "rows"]))
+    compare_record(pair, json.loads((folder/"results.json").read_bytes()), "isolated force and work")
+    require(pair["passed"] and len(pair["cases"]) == 16 and len(pair["reflection"]) == 8,
+            "isolated spin inventory")
+    errors = {}
+    for mode in ("kinetic", "face"):
+        errors[mode] = max(v["energy"]["max_abs_defect"] for k, v in pair["cases"].items()
+                           if k.startswith(mode+"-"))
+    require(errors["face"] < 1e-10 < errors["kinetic"], "isolated energy comparison")
+    for n in (8, 16):
+        steps = pair["cases"][f"face-guide-plus-{n}"]["thermal"]["step_changes"]
+        require(len(steps) == 32 and max(steps) < 0, "missing magnetic entropy loss")
+    radial = base / "collapse-radial"
+    record = json.loads(run(radial, ["radial.py", "rows", "--through", "125"], 1))
+    compare_record(record, json.loads((radial/"through-125.json").read_bytes()), "radial convergence")
+    require(len(record["cases"]) == 18 and record["engineering_passed"] and not record["passed"]
+            and record["usable"] == dict.fromkeys(("0.1", "0.05", "0.025"), False)
+            and all(grid[1]["profiles_ok"] and not grid[1]["front_ok"] for grid in record["grid"].values()),
+            "radial profile and shock comparisons")
+    return dict(projections=9, histories=16, energy_errors=errors, radial_usable=record["usable"])
+
+
 def live_sites(recompute):
     folder = COSMOLOGY / "volume-expansion/sites"
     saved = json.loads((folder/"results.json").read_bytes())
@@ -800,4 +881,5 @@ if __name__ == "__main__":
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), extension=extension(), collision=collision(),
                           stream=stream(args.material_paths), relaxed=relaxed(args.material_paths),
-                          cloud_pairs=cloud_pairs()), indent=2))
+                          refined=refined(args.material_paths), cloud_pairs=cloud_pairs(),
+                          isolated_gravity=isolated_gravity()), indent=2))

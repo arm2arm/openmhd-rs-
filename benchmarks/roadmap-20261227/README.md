@@ -13,8 +13,15 @@ collapse failures and replicated M3 state remain on record.
 | Issue | What the data show | What remains unresolved |
 | --- | --- | --- |
 | [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | In the [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images), the vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Three full crossings](../m2/inclined-tube/RESULTS.md#one-full-crossing) pass the engineering checks. None of the [six profiles](../m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing) matched both Figure 15 measurements. | The 64³ maps resolve less structure than the published 256³ examples. The discrete tube starts with 84.95% of the continuum energy. Agreement on a deforming grid remains open. |
-| [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | With gravity the specific angular momentum falls by 0.284% on 8³ and rises by 4.552% on 16³ at the same clock. [Adding the guide field](../gravity/blob-surface/field/RESULTS.md) reduces these changes by 0.569 and 0.225 percentage points. The largest term comes from momentum crossing the boundary. | The field response differs between resolutions. The short fixed-mesh periodic tests cannot establish an escaping wind or high-contrast cloud collapse. |
+| [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | [Adding the guide field](../gravity/blob-surface/field/RESULTS.md) reduces the change in specific angular momentum by 0.569 and 0.225 percentage points on 8³ and 16³ with periodic gravity. With [isolated gravity and periodic gas faces](../gravity/blob-surface/isolated/RESULTS.md), signed face work closed the total energy budget within 5.50 × 10⁻¹². | Both positive-spin magnetic face runs lost entropy on every step. The short fixed grids cannot establish an escaping wind or high-contrast cloud collapse. |
 | [#66 · matched cosmology](https://github.com/arm2arm/openmhd-rs-/issues/66) | [Six original histories](../cosmology/nonlinear-clock/HISTORY.md) retain their measured halo and power differences. At one late epoch [holding the split fixed](../cosmology/nonlinear-clock/late-force/physical/RESULTS.md) reduces force errors by about eightfold per mesh doubling. | A short [late restart](../cosmology/nonlinear-clock/LATE.md) passes all six adaptive cases. The coarse shared step misses both particle error limits. The full matched power and halo criteria still fail. |
+
+The separate unmagnetized [initial cloud](../gravity/collapse-initial/README.md)
+passed all nine static field and mass checks. All 18 [radial reference
+runs](../gravity/collapse-radial/RESULTS.md) reached t = 1.25, including
+half-step, larger-domain and lower-ambient controls. The 256 to 512
+grid change passed the profile limits and failed the shock-location
+requirements at every softening.
 
 ## The twelve unchecked items
 
@@ -122,6 +129,11 @@ finer clock. The calculation excludes gravitational derivatives.
 recovered the endpoint within the same iteration limit. They
 increased the iteration count over the common histories. None of
 the 282 samples after the fold supported a common jump.
+At [128 layers](../cosmology/coupled-box/material/crossing/refine/RESULTS.md)
+the heat excess before the fold fell from 8.95% to 2.49%. No common
+jump survived the 563 post-fold frames. When each grid selected
+its own flanks the entropy shortfall decreased on refinement. It
+increased at all 36 comparable times with the same physical intervals.
 The [power comparison](../cosmology/coupled-box/material/POWER.md)
 uses 30 earlier fixed-cell records and retains the differences
 between signed and absolute sums.
@@ -176,7 +188,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,529 REANA outputs in 104 manifests**
+[The inventory](inventory.json) covers **1,711 REANA outputs in 109 manifests**
 and 90 additional files tied to individual runs. Twelve processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -222,6 +234,9 @@ both lengths. The extension replay checks all twelve histories
 at lengths 6, 12 and 18. It preserves the 22 energy failures
 and recomputes 72 stress and drift records. The cloud replay checks eight matched field
 pairs, all four gravity contrasts and the original guide records.
+It also verifies the isolated work and field pairs, the static
+projections, all original radial pilots and full trajectories,
+and their failed reference decisions.
 For the [pre-fold comparison](../cosmology/coupled-box/material/precursor/RESULTS.md)
 it checks all three releases and recomputes eight fixed-volume pairs.
 Add `--material-paths` to reconstruct the gravitational loads and
@@ -240,6 +255,10 @@ The relaxed solver replay checks 960 intervals, including repeated
 prefixes. It compares all 940 shared steps with the original solver
 and remeasures the entropy intervals on both sides. The same option
 reconstructs all four relaxed histories from their native records.
+For the refined grid the default recomputes 376 fixed-interval
+measurements, including both sides. With NumPy and one BLAS thread,
+`--material-paths` additionally reconstructs both quadrature rules
+over the 3,096 refined intervals, including repeated prefixes.
 The volume replay checks eight histories and the gas work account. The site replay
 checks all 14 histories, 112 kicks and both sampling policies. The
 default checks the recorded PM reductions. With NumPy installed,
@@ -275,7 +294,7 @@ with all targets and features. A locked offline
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`e8c5fb61c0` with Open MPI 4.1.1. The macOS linker warned that the library test harness
+`3b0b4da755` with Open MPI 4.1.1. The macOS linker warned that the library test harness
 exceeded the compact unwind table size. No new MPI speed measurement
 is implied.
 

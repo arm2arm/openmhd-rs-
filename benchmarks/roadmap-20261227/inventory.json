@@ -85,6 +85,16 @@
     "jobs": 6
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/refine/rows/provenance.json",
+    "sha256": "2ce829c0f80c22aff92dfa7417750edc7184951cd31720e3886d5be0e70bf2a2",
+    "jobs": 40
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/refine/width-controls/provenance.json",
+    "sha256": "d2350513e83f0fd4f7ff7bd1ae8ae74149e5a71243b1e046a8d838f8f31be038",
+    "jobs": 7
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/crossing/relaxed/report-controls/provenance.json",
     "sha256": "3011c90a96962048dc99dde20b9c3128e1ba8e7eb1e86dd10f86b6a32fbf84a6",
     "jobs": 3
@@ -420,6 +430,11 @@
     "jobs": 34
   },
   {
+    "receipt": "benchmarks/gravity/blob-surface/isolated/rows/provenance.json",
+    "sha256": "60fd488c373be380c2e25a93243ba9135863649a0af130d11d070e61a95d2735",
+    "jobs": 65
+  },
+  {
     "receipt": "benchmarks/gravity/blob-surface/rows/provenance.json",
     "sha256": "e7f93e7aae3edddd6d390a76d781424ba805276b2cb22980034475ed47a0754e",
     "jobs": 9
@@ -433,6 +448,16 @@
     "receipt": "benchmarks/gravity/blob-surface/spin/provenance.json",
     "sha256": "562d11c21a211e1828a11f66475922f8503c37f24dc12cd031324a206c1fbb9e",
     "jobs": 18
+  },
+  {
+    "receipt": "benchmarks/gravity/collapse-initial/rows/provenance.json",
+    "sha256": "f9d2814d639beef696dde468b38bde9b4b23a0ad609567380eef29ec2116b6ca",
+    "jobs": 12
+  },
+  {
+    "receipt": "benchmarks/gravity/collapse-radial/rows/provenance.json",
+    "sha256": "d56110d92a2812665d72e212f05157a09840404649bb49beed78ed175fee10c7",
+    "jobs": 58
   },
   {
     "receipt": "benchmarks/m2/inclined-tube/crossing/provenance.json",

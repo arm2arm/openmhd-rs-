@@ -324,8 +324,13 @@ The [magnetized fixed periodic gas test](../benchmarks/gravity/gas-blob/MAGNETIC
 passed 22 checks and two impulse regressions. On the 8³ gas grid, core
 mass rose 6.4% versus the control over 16 synchronized steps. The
 energy-minus-work residual reached 6.37e−15. This measures the gravity
-source update and leaves the gas plus gravitational potential energy
-budget to be verified.
+source update. With [isolated gravity and periodic gas faces](../benchmarks/gravity/blob-surface/isolated/RESULTS.md)
+on fixed grids, using signed mass transfers reduced the largest
+gas plus potential energy error from 0.00959 to 5.50 × 10⁻¹² or less.
+In both positive-spin magnetic cases the resulting entropy decreased
+on all 32 steps. The field reduced the rise in specific angular
+momentum by 0.497 percentage points on 8³ and 0.241 on 16³.
+Adiabatic collapse and moving-face energy closure remain open.
 
 Two unmerged experiments test unmagnetized gas on moving meshes.
 The left panel follows the same ten core owners on a 100-cell product
@@ -344,6 +349,15 @@ bounce or outgoing shock. The archived bytes remain available for
 reproduction. Before replacing the movie, verify the initial mass and
 force profiles, then compare the resolved collapse to the matched
 [one-dimensional reference required by G-COLLAPSE](galaxy/GRAVITY_PARTICLES_SPEC.md).
+The [new static cloud](../benchmarks/gravity/collapse-initial/README.md)
+passed all nine griddings and softenings. At 64 cells per radius the
+largest cloud acceleration error was 0.1233% and only 5.71 × 10⁻⁶
+of the initial cloud mass lay outside R.
+All 18 [spherical reference cases](../benchmarks/gravity/collapse-radial/RESULTS.md)
+reached t = 1.25. The 256 to 512 profile differences were below
+0.693%. At ε = 0.025 the apparent shock moved by one fine face
+at t = 0.80, a 1.33% shift against the 0.5% reference budget.
+The other softenings failed the core or entropy checks.
 
 **Individual timesteps, #14.** The [integrated solver](../benchmarks/m4/moving-bins/RESULTS.md)
 uses power-of-two time bins with deferred conservative updates
@@ -1253,6 +1267,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   [Reducing the trial gas correction](../benchmarks/cosmology/coupled-box/material/crossing/relaxed/RESULTS.md)
   let both clocks reach a = 0.625 with the original convergence test.
   None of 282 samples after the fold supported a joint jump.
+  At [128 layers](../benchmarks/cosmology/coupled-box/material/crossing/refine/RESULTS.md)
+  the pre-fold heat excess fell to 2.49%. The jump test still
+  rejected all 563 post-fold frames. Comparing the same physical
+  intervals on both grids increased the measured entropy shortfall
+  on refinement at every one of 36 comparable epochs.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.
 

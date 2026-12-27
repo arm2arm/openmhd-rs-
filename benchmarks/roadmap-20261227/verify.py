@@ -20,6 +20,21 @@ STREAM_STOP = 'om26-xms27r192-stream-64-192-192.1'
 VERDICTS = {STREAM_STOP: 1, 'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1, FIXTURE_STOP: 1,
             **dict.fromkeys(PARSER_STOPS, 1), **dict.fromkeys(CFL_STOPS, 1)}
 CAMPAIGNS = {
+    'benchmarks/cosmology/coupled-box/material/crossing/refine/width-controls/provenance.json': {
+        'wid27p': (7, 'Widths')},
+    'benchmarks/cosmology/coupled-box/material/crossing/refine/rows/provenance.json': {
+        'rfs27t': (25, 'sheet-force-tests'), 'rfs27p': (7, 'Refinement'),
+        'rfs27r98': (4, None), 'rfs27r128': (2, None), 'rfs27r192': (2, None)},
+    'benchmarks/gravity/collapse-initial/rows/provenance.json': {
+        'sci27t': (3, 'collapse-initial-tests'), 'sci27r': (9, None)},
+    'benchmarks/gravity/collapse-radial/rows/provenance.json': {
+        'rad27t': (10, 'collapse-radial-tests'), 'rad27p': (7, 'Profiles'), 'rad27q': (5, 'Radial'),
+        'rad27r20': (18, None), 'rad27r125': (18, None)},
+    'benchmarks/gravity/blob-surface/isolated/rows/provenance.json': {
+        'iso27t': (17, 'gas-blob-tests'), 'iso27m': (2, 'mhd_vector_pot'),
+        'iso27u': (6, 'Surface'), 'iso27v': (3, 'Spin'), 'iso27w': (5, 'SpinGrid'),
+        'iso27f': (5, 'Field'), 'iso27p': (7, 'Isolated'), 'iso27q': (4, 'Pairs'),
+        'iso27r': (16, None)},
     'benchmarks/discs/sheet-onset/trace/rows/provenance.json': {
         'trc27t': (22, 'mhd_vector_pot'), 'trc27s': (9, 'sheet-onset-tests'),
         'trc27p': (5, 'Dyadic'), 'trc27q': (4, 'Compare'), 'trc27r': (14, None)},
@@ -123,7 +138,7 @@ def campaign(meta, expected):
         args = job['args']
         if harness in meta.get('binaries', {}):
             options = ['--exact', '--nocapture']
-            if group == 'cld27t' and key == 'gas_kick_is_atomic_and_preserves_thermal_state':
+            if group in ('cld27t', 'iso27t') and key == 'gas_kick_is_atomic_and_preserves_thermal_state':
                 options.append('--ignored')  # This example explicitly reserves that test for REANA.
             require(args[0] == './solver' and args[2:] == options
                     and args[1].split('::')[-1] == key
