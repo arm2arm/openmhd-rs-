@@ -45,8 +45,13 @@ reproduced all 32,882 accepted steps before the next release.
 The [twelve-unit histories](../discs/sheet-onset/extended/RESULTS.md#through-ωt--12)
 passed all 180 windows at both finer sampling rates. In [6,12]
 the leading waves exceeded the radial and viscous stresses and
-released energy from storage. This is the first of two required
-transport windows.
+released energy from storage. [Through 18](../discs/sheet-onset/extended/RESULTS.md#through-ωt--18)
+all 32 transport comparisons passed. The group failed overall
+because the four radial controls missed the energy limit in 22
+windows at both finer sampling rates. The worst discrepancy was
+3.498 times cooling. [Stored energy](../discs/sheet-onset/extended/DRIFT.md)
+continued to supply cooling in the leading waves, with substantial
+changes in their stress between the halves of each six-unit interval.
 Saturated stress and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
@@ -171,7 +176,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,517 REANA outputs in 104 manifests**
+[The inventory](inventory.json) covers **1,529 REANA outputs in 104 manifests**
 and 90 additional files tied to individual runs. Twelve processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -213,8 +218,9 @@ sampling, all twelve finer-sampling histories, three magnetic strip
 measurements, both sets of homogeneous boxes, eight perturbed boxes,
 twelve material sheets, the density and initial power comparisons
 and all [six tube profiles](../m2/inclined-tube/faces/RESULTS.md) at
-both lengths. The extension replay checks all twelve repeated
-six-unit histories and their twelve-unit extensions. The cloud replay checks eight matched field
+both lengths. The extension replay checks all twelve histories
+at lengths 6, 12 and 18. It preserves the 22 energy failures
+and recomputes 72 stress and drift records. The cloud replay checks eight matched field
 pairs, all four gravity contrasts and the original guide records.
 For the [pre-fold comparison](../cosmology/coupled-box/material/precursor/RESULTS.md)
 it checks all three releases and recomputes eight fixed-volume pairs.

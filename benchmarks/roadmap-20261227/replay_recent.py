@@ -403,7 +403,7 @@ def warm_growth():
 def extension():
     folder = SHEET.parent / "sheet-onset/extended"
     reports = {}
-    for level in (6, 12):
+    for level in (6, 12, 18):
         saved = json.loads((folder/f"through-{level}.json").read_bytes())
         report = json.loads(run(folder, ["extended.py", "rows", "--through", str(level)],
                                 int(not saved["passed"])))
@@ -421,6 +421,25 @@ def extension():
         reports[level] = dict(accepted=sum(r["legacy"]["steps"] for r in current),
                               failed=report["failed_windows"], coarse=report["failed_windows_16"],
                               numerical=report["numerical"], transport=report["transport"])
+    failed = {f"{gas}-axis-{cap}-18/{span}" for cap in (256, 512) for gas, spans in (
+        ("g2", ("15-16", "16-17", "17-18", "12-18")),
+        ("g53", ("13-14", "14-15", "15-16", "16-17", "17-18", "12-18", "0-18")))
+        for span in spans}
+    require(reports[6]["numerical"] and reports[12]["numerical"] and not reports[18]["numerical"]
+            and reports[18]["transport"] and not report["passed"] and report["failed_windows"] == sorted(failed),
+            "radial energy failures or transport verdict changed")
+    for rate in ("32", "64"):
+        observed = {f"{name}/{span}" for name, history in report["cases"].items()
+                    for span, window in history["windows"].items()
+                    if abs(window["samples"][rate]["residual_over_cooling"]) >= .1}
+        require(observed == failed, "changed radial energy comparison at "+rate)
+    drift = json.loads(run(folder, ["drift.py"]))
+    compare_record(drift, json.loads((folder/"drift.json").read_bytes()), "finite-window stress")
+    require(drift["decision_sha256"] == sha256((folder/"through-18.json").read_bytes()).hexdigest()
+            and drift["through"] == 18 and drift["numerical"] == reports[18]["numerical"]
+            and drift["transport"] == reports[18]["transport"] and len(drift["rows"]) == 72,
+            "finite-window stress inventory")
+    reports[18]["drift_windows"] = len(drift["rows"])
     return reports
 
 

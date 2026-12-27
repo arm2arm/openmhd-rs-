@@ -983,7 +983,13 @@ Validation outline. Its gates are frozen before runs:
   energy at 3.17 to 4.87 times the cooling rate. Over [6,12] the
   same waves released stored energy at 8.7% to 11.7% of the cooling
   rate. All 16 transport measurements met the diagnostic conditions
-  in that interval. Saturated transport remains unmeasured.
+  in that interval. [Through 18](../benchmarks/discs/sheet-onset/extended/RESULTS.md#through-ωt--18)
+  all 32 transport comparisons passed, but the radial controls
+  failed 22 energy windows at both sampling rates. The worst
+  residual was 3.498 times cooling against a limit of 0.1.
+  The [pressure-weighted stress](../benchmarks/discs/sheet-onset/extended/DRIFT.md)
+  in [12,18] was about 64% below the steady prediction for γ = 2
+  and 18% below it for γ = 5/3. Saturated transport remains unmeasured.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
