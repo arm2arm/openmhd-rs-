@@ -206,3 +206,26 @@ peak and analytic atmosphere checks. Keep incomplete diameter evidence
 separate. A confirmed geometric failure still allows diagnostic reporting
 of the reconstructed field. No matched control or coupled evolution is
 released by this measurement.
+
+### Preflight and controls on the original disc
+
+The [independent review](GRADED_REVIEW.md) covers the assembly at
+`06c18cdc`. The two frame-zero diagnostics use the integrated release
+driver at `d2157038509d822782006096274e9bf4ec874dcf`, including the
+direct check for nonzero analytic field in the atmosphere. Rust 1.101.0
+on x86_64 built it with the lock file and LTO disabled. The executable
+SHA-256 is `3a9fa231cd7cfeb0346480dd4edf05c9c33a58275bdf15935a86c65bbfc2d732`.
+The original executable has SHA-256
+`1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3`.
+
+REANA preflight `oc3-gradepred215703-build.1` checked the linked
+libraries, script, both drivers, four test binaries and 22 exact names.
+The eight assembly checks above ran alongside the 14 prior magnetic
+and driver controls. One upload stopped at 65,536 bytes. The missing
+binary data was uploaded to the same unstarted workspace before its
+first execution. The [archive](graded/controls.json) retains the preflight
+output and each workflow's receipt and test output.
+
+<!-- replay: python3 graded_controls.py -->
+
+The build preflight and all 22 individual controls passed.
