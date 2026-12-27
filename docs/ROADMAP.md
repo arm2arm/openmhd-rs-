@@ -1159,7 +1159,9 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   and every retained group. All [five high-redshift starts](../benchmarks/cosmology/nonlinear-clock/ADAPTIVE.md#early-controls-and-full-history-launch-on-27-december-2026-utc)
   passed. The [coarse adaptive history](../benchmarks/cosmology/nonlinear-clock/CLOCKS.md)
   reached a = 1 with 976 mixed intervals in 1,664 steps. Its maximum
-  relative momentum drift was 2.95 × 10⁻¹⁴. The five histories still
+  relative momentum drift was 2.95 × 10⁻¹⁴. Reducing the local η
+  fourfold with the same PM clock increased mixed intervals to
+  1,230 and nearly doubled scheduled pair kicks. The five histories still
   need their synchronized power and halo comparisons.
 
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies

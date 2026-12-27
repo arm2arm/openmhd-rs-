@@ -155,8 +155,8 @@ limit and all recorded inputs, outputs and numerical checks are unchanged.
 
 ## Full-history reduction
 
-The [compact clock archive](CLOCKS.md) records the first completed
-trajectory and separates the offline bin audit from the full
+The [compact clock archive](CLOCKS.md) records the coarse and local
+trajectories and separates the offline bin audit from the full
 particle, spectrum and halo replay.
 
 After all five full jobs have supplied valid receipts, store them in

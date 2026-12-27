@@ -1,0 +1,28 @@
+{
+  "name": "om26-adpf26-local.1",
+  "args": [
+    "python3",
+    "-B",
+    "adaptive_run.py",
+    "local"
+  ],
+  "threads": 8,
+  "cpu": 8,
+  "memory": "20Gi",
+  "inputs": {
+    "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9",
+    "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+    "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9"
+  },
+  "command_sha256": "802e1b351ed9e351f4bfc1314c87a794b86c6e90028b9dca3628be3a808b9118",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "output_sha256": "59f8998436e5e6647d3ca8d1ef244814ff665568ea03b758372913c4db3ba5ff",
+  "start": "Sun Dec 27 02:22:30 AM UTC 2026",
+  "end": "Sun Dec 27 08:32:09 AM UTC 2026",
+  "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "21474836480"
+  ]
+}

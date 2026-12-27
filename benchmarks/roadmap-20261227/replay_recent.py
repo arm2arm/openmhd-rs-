@@ -101,7 +101,7 @@ def matched():
     require(len(starts) == 5, "high-redshift inventory")
     ledgers = ROOT / "tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clocks"
     compact = {}
-    for key in ("coarse",):
+    for key in ("coarse", "local"):
         record = json.loads(run(COSMOLOGY, ["nonlinear-clock/adaptive_clocks.py", "--case", key]))
         compare_record(record, json.loads((ledgers/key/"summary.json").read_bytes()), key+" clock")
         require(record["coverage"] == "partial" and not record["full_receipts_checked"]

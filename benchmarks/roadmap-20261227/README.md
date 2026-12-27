@@ -102,8 +102,10 @@ preserve the original power and halo decisions. All five
 [high-redshift starts](../cosmology/nonlinear-clock/ADAPTIVE.md#early-controls-and-full-history-launch-on-27-december-2026-utc)
 passed. The five full histories started at 02:22 UTC. The [coarse
 clock](../cosmology/nonlinear-clock/CLOCKS.md) reached a = 1 with
-976 mixed intervals and 82,866,635,843 scheduled pair kicks.
-The compact record is separate from the five-history release.
+976 mixed intervals and 82,866,635,843 scheduled pair kicks. The
+local run reached the same endpoint with 1,230 mixed intervals
+and 161,628,005,017 pair kicks. These two compact records are
+separate from the five-history release.
 
 **C2 · four items.** The [face records](../cosmology/coupled-box/entropy-faces/RESULTS.md)
 locate entropy losses. An [explicit dissipative exchange](../cosmology/coupled-box/common-viscosity/RESULTS.md)
@@ -303,8 +305,8 @@ same decisions with CPython 3.9.6 and 3.12.13. Reconstructing the
 guide box's final maximum speed differed by one floating-point step
 (1.93 × 10⁻³⁴), breaking a tie with the initial sample. Each replay
 checks the reported peak against both endpoints before comparing
-the error magnitudes. The compact clock replay reads the coarse
-ledger and verifies its receipt separately from the manifest inventory.
+the error magnitudes. The compact clock replay reads the coarse and
+local ledgers and verifies both receipts separately from the manifest inventory.
 Full native gravity
 packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
 The static cloud's difference between two quadrature estimates
