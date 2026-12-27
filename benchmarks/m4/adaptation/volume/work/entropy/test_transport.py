@@ -57,6 +57,33 @@ class Transport(unittest.TestCase):
             with self.assertRaises(ValueError):
                 t.read(packet.encode(), "off")
 
+    def test_cell_reference_change(self):
+        state = dict(m0=1., m1=1., v0=1., rhop=1., before=0., s0=0., sp=0.,
+                     after=0., s1=0., up=0., mean=0.)
+        cells = {0: state, 1: dict(state, m1=1.+5e-14)}
+        with self.assertRaisesRegex(ValueError, "cell reference change"):
+            t.balance(cells, {(0, 1, 0, 0, 0): (0.,)*7})
+
+    def test_fixed_image_support(self):
+        rows = [f"FACE_ENTROPY_V1 off {t.DT} 4 64 64"]
+        for k in range(t.COUNT):
+            witness = f"{k:064x}"
+            rows.append(f"STEP {k+1} {k*t.DT} {(k+1)*t.DT} 64 32 {witness} {witness}")
+            rows.extend(f"CELL {i} 0.015625 0.015625 0.015625 0.015625 0 0 0 0 0 0 0 1"
+                        for i in range(64))
+            rows.extend(f"FACE {i} {i+1} 0 0 0 0 1 1 {t.DT} 0 0 0" for i in range(0, 64, 2))
+        packet = "\n".join(rows+["END 4"]).encode()
+        self.assertEqual(len(t.read(packet, "off")[1]), 4)
+        for edit, reason in [(b"FACE 0 0 0", "invalid image"), (b"FACE 0 1 1", "changed face support")]:
+            with self.assertRaisesRegex(ValueError, reason):
+                t.read(packet.replace(b"FACE 0 1 0", edit, 1), "off")
+        # A small jump at every cell may violate global conservation.
+        start, rest = packet.split(b"STEP 2")
+        moved = rest.replace(b"0.015625 0.015625 0.015625 0.015625",
+                             b"0.015625000005 0.015625000005 0.015625 0.015625")
+        with self.assertRaisesRegex(ValueError, "periodic mass"):
+            t.read(start+b"STEP 2"+moved, "off")
+
 
 if __name__ == "__main__":
     unittest.main()

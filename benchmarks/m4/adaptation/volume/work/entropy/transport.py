@@ -52,8 +52,9 @@ def summary(values):
 
 
 def balance(cells, faces):
-    incoming = {i: [[], [], []] for i in cells}
+    incoming = {i: [[], [], [], [], []] for i in cells}
     peak, different, reversal = 0., 0, 0
+    peak_shift = 0.
     for (lo, hi, *_), (mass, a, b, dv, corr, up, mean) in faces.items():
         args = (cells[lo], cells[hi], (a, b), dv)
         exact = flux(*args, self_image=lo == hi)
@@ -63,32 +64,39 @@ def balance(cells, faces):
         for j, x in enumerate((up, mean)):
             peak = max(peak, close(shifted[j+2], x+3*mass, "reference change"))
         if lo != hi:
-            for j, x in enumerate((mass, up, mean)):
+            for j, x in enumerate((mass, up, mean, shifted[2], shifted[3])):
                 incoming[lo][j].append(-x)
                 incoming[hi][j].append(x)
         reversal += int(a*b < 0)
         different += int(abs(up-mean) >= 1e-15)
     residual = {k: [] for k in ESTIMATES}
-    changes, kicks, sensitivity = [], [], []
+    changes, opening, closing, sensitivity = [], [], [], []
     for i, c in cells.items():
         require(incoming[i][0], "isolated cell")
         delta = c["m1"]*c["s1"]-c["m0"]*c["s0"]
         changes.append(delta)
-        kicks.extend([c["m0"]*(c["s0"]-c["before"]), c["m1"]*(c["after"]-c["s1"])])
+        opening.append(c["m0"]*(c["s0"]-c["before"]))
+        closing.append(c["m1"]*(c["after"]-c["s1"]))
         close(c["s0"], c["before"], "opening pressure", 1e-11)
         close(c["s1"], c["after"], "closing pressure", 1e-11)
         transfers = list(map(math.fsum, incoming[i]))
         peak = max(peak, close(c["m1"]-c["m0"], transfers[0], "cell mass"))
+        shifted_delta = c["m1"]*(c["s1"]+3.)-c["m0"]*(c["s0"]+3.)
         for j, name in enumerate(ESTIMATES, 1):
             peak = max(peak, close(c[name], transfers[j], "cell entropy transport"))
-            residual[name].append(delta-transfers[j])
+            value = delta-transfers[j]
+            residual[name].append(value)
+            peak_shift = max(peak_shift, close(shifted_delta-transfers[j+2], value,
+                                                "cell reference change"))
         sensitivity.append(c["up"]-c["mean"])
     for values in residual.values():
         close(math.fsum(values), math.fsum(changes), "periodic entropy", 1e-11)
     return dict(face_count=len(faces), stage_sign_changes=reversal, distinct_estimates=different,
-                max_replay_error=peak, peak_volume_correction=max(abs(f[3]) for f in faces.values()),
+                max_replay_error=peak, max_cell_shift_error=peak_shift,
+                peak_volume_correction=max(abs(f[3]) for k, f in faces.items() if k[0] != k[1]),
                 absolute_gcl_transport=math.fsum(abs(f[4]) for f in faces.values()),
-                change=summary(changes), kicks=summary(kicks), method_difference=summary(sensitivity),
+                change=summary(changes), kicks=summary(opening+closing), opening=summary(opening),
+                closing=summary(closing), method_difference=summary(sensitivity),
                 residual={k: summary(v) for k, v in residual.items()})
 
 
@@ -104,6 +112,7 @@ def read(raw, case):
     require(key == case and float(dt) == DT and int(count) == COUNT and int(cells) == int(dm) == N,
             "case, clock or size")
     previous, first, history = None, None, []
+    support = None
     for step in range(1, COUNT+1):
         k, start, end, size, number, ref, trial = take("STEP", 7)
         require(int(k) == step and float(start) == (step-1)*DT and float(end) == step*DT
@@ -123,12 +132,18 @@ def read(raw, case):
             close(math.fsum(c[v] for c in cells.values()), 1., "periodic volume", 1e-11)
         if first is None:
             first = [(cells[i]["m0"], cells[i]["v0"], cells[i]["before"]) for i in range(N)]
+        for m in ("m0", "m1"):
+            close(math.fsum(c[m] for c in cells.values()), math.fsum(c[0] for c in first),
+                  "periodic mass", 1e-11)
         for _ in range(int(number)):
             parts = take("FACE", 12)
             key = tuple(map(int, parts[:5]))
-            require(key not in faces and key[0] in cells and key[1] in cells and key[0] <= key[1],
+            require(key not in faces and key[0] in cells and key[1] in cells and key[0] < key[1],
                     "duplicate or invalid image")
             faces[key] = numbers(parts[5:], 7)
+        if support is None:
+            support = set(faces)
+        require(support == faces.keys(), "changed face support")
         result = balance(cells, faces)
         result.update(step=step, checkpoint=ref)
         history.append(result)
@@ -141,6 +156,8 @@ def read(raw, case):
 def review(directory):
     meta = json.loads((directory/"provenance.json").read_bytes())
     binary = meta["binaries"]["adaptive-gravity"]
+    require(re.fullmatch("[0-9a-f]{64}", binary) and re.fullmatch("[0-9a-f]{40}", meta["revision"]),
+            "binary or source identity")
     initial, results = None, {}
     for case in CASES:
         run = meta["runs"][case]
