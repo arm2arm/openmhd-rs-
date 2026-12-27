@@ -59,15 +59,18 @@ Use B₀ for both fields as the denominator of magnetic errors including
 h max|div B*|/(√a B₀) with h = 1/8. Require errors ≤ 10⁻¹⁰ for
 these quantities, source pressure and flux preservation, maximum speed,
 maximum acceleration, total momentum and net force, with absolute
-units for the latter four. Check the recorded clocks and the following
-budgets to 10⁻¹² absolute in code units.
+units for the latter four. Require clock errors ≤ 10⁻¹³ absolute.
+Check the following budgets per step and cumulatively to 10⁻¹²
+absolute. Retain the sum of absolute residuals separately. Total
+unsigned mass transport and the largest A* and φ* are diagnostics.
 
 * Recover U as half the sum of mass times potential of both species.
   Exclude the mesh diagonal from pair energy. Check the native gas
   and particle energy sums, mass transfers, midpoint kick work and
   cumulative signed work.
 * Each source a → b contributes (b−a) ∫ |Bc|²/2 d³x. Check against
-  the pre-source field. Compare cumulative work with
+  the pre-source field to 10⁻¹⁰ relative for nonzero work. Compare
+  cumulative work with
   (a−a₀)|Bc|²/2, also to 10⁻¹⁰ relative when nonzero.
 * Retain the signed step defect
   Δ(E* + Tdm + aU) − (U_old + U_new)Δa/2 − ΔW_B.
