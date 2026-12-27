@@ -1,4 +1,4 @@
-//! Frame zero only. The test binary has no option to advance this state.
+//! Frame zero, and in `moved` a few steps of the gas without a magnetic field.
 use super::{GradedError, MAX_ATMOSPHERE, columns_then_fill, fill_with, volume_envelope};
 use crate::{
     gas::{Conserved, Gas, Motion},
@@ -445,4 +445,101 @@ fn columns_thermal() {
 #[ignore = "requires sealed kinetic frame and reviewed column atmosphere"]
 fn columns_kinetic() {
     screen(true, Around::Columns);
+}
+
+/// Put the initial potential on the present mesh and apply the limits of frame
+/// zero. This asks whether the cells could still hold that field. It does not
+/// follow a field in time.
+fn holds_the_field(s: &mut System, seed: Toroidal) -> bool {
+    let (time, steps) = (s.time, s.steps);
+    (s.time, s.steps) = (0., 0);
+    let (samples, stats) = seed.sample(s).unwrap();
+    let rows = survey(&s.gas, &samples).unwrap();
+    let result = compare(s, seed, &samples);
+    (s.time, s.steps) = (time, steps);
+    let over = rows.iter().filter(|r| r.count > 256).count();
+    let singular = rows.iter().filter(|r| r.singular).count();
+    let opposite = rows.iter().filter(|r| r.opposite).count();
+    let long = rows.iter().filter(|r| r.reach_h > 4.).count();
+    let c = match result {
+        Ok(c) => c,
+        Err(reason) => {
+            println!("FIELD {steps} {reason}");
+            return false;
+        }
+    };
+    let peaks = [stats.peak, c.reconstructed.peak].map(|b| b * tesla() / 1e-10);
+    let ratio = c.reconstructed.energy / c.analytic.energy;
+    let leakage = c.reconstructed.ambient_energy / c.analytic.energy;
+    let [gradient, face] = c.reconstructed.divergence_l1;
+    let failed: usize = c.failures.values().sum();
+    println!(
+        "FIELD {steps} over {over} singular {singular} opposite {opposite} long {long} \
+         failed_fits {failed} analytic_peak_uG {:.8e} peak_uG {:.8e} pressure_ratio {:.6e} \
+         vector_l1 {:.6e} energy_ratio {ratio:.6e} leakage {leakage:.6e} gradient_l1 {gradient:.6e} \
+         face_l1 {face:.6e} width_h {:.4} ring_cells {}",
+        peaks[0], peaks[1], c.reconstructed.max_ratio, c.l1, c.widths, c.ring_cells
+    );
+    over + singular + opposite + long + failed == 0
+        && peaks.iter().all(|b| (b / 0.1 - 1.).abs() <= 0.01)
+        && c.analytic.max_ratio < 1.
+        && c.reconstructed.max_ratio < 1.
+        && c.l1 <= 0.1
+        && (0.9..=1.1).contains(&ratio)
+        && leakage < 0.01
+        && gradient.max(face) <= 0.1
+}
+
+/// Eight steps of gas, gravity and stars from the accepted thermal start.
+fn moved(merging: bool) {
+    let mut s = build(false, Around::Columns);
+    if !merging {
+        s.settings.cell_mass = 0.;
+    }
+    let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
+    let before = s.totals();
+    let mut good = holds_the_field(&mut s, seed);
+    println!("PASS 0 {good}");
+    for step in 1..=8_u32 {
+        let clock = std::time::Instant::now();
+        let dt = s.step(1.).unwrap();
+        let seconds = clock.elapsed().as_secs_f64();
+        let disc = BODIES as u64..(BODIES + DISC) as u64;
+        let left = s.names.iter().filter(|name| disc.contains(name)).count();
+        let holding = (0..s.gas.len())
+            .filter(|&i| seed.at(s.gas.center(i).map(|p| p - 250.)).1 != [0.; 3])
+            .count();
+        let now = s.totals();
+        println!(
+            "STEP {step} time {:.9e} dt {dt:.6e} cells {} disc_left {left} in_field {holding} merged {} \
+             split {} gas {:.15e} bodies {:.15e} energy {:.12e} seconds {seconds:.1}",
+            s.time,
+            s.gas.len(),
+            s.ledger.merged,
+            s.ledger.split,
+            now.gas,
+            now.bodies,
+            now.energy()
+        );
+        let mass = |t: &crate::system::Totals| t.gas + t.bodies;
+        assert!((mass(&now) / mass(&before) - 1.).abs() < 1e-11, "mass");
+        if step.is_power_of_two() {
+            let pass = holds_the_field(&mut s, seed);
+            println!("PASS {step} {pass}");
+            good &= pass;
+        }
+    }
+    assert!(good, "the moved mesh cannot hold the initial field");
+}
+
+#[test]
+#[ignore = "advances the accepted thermal start for eight steps on REANA"]
+fn moved_with_merging() {
+    moved(true);
+}
+
+#[test]
+#[ignore = "advances the accepted thermal start for eight steps on REANA"]
+fn moved_without_merging() {
+    moved(false);
 }
