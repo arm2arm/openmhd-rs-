@@ -391,11 +391,13 @@ includes the altered inputs, reports, factors and receipts.
 
 The 42 proof controls gave eight passes and 34 rejections for their registered reasons.
 
-These are individual factors. The corner tests still use mask order.
-The next step is to propagate the entire null basis interval into the
-weighted factorization in persistent cell order, then compare the
-assembled maps and their reverse-order peers. The original 225
-measurements remain reference results only.
+These results cover individual factors with the archived packager.
+The [weighted packager and signed-zero controls](fit-proof/README.md#weighted-and-signed-zero-controls)
+now carry the full null basis intervals into the reduced QR and derive
+zero signs independently of submitted endpoints. The 26 new controls
+await review and execution. The corner witnesses use synthetic mask IDs.
+Persistent mesh IDs, assembled maps and reverse-order peer comparisons
+remain separate. The original 225 measurements remain reference results only.
 
 ### Rejecting hidden maps
 

@@ -1,8 +1,9 @@
-# Packaging a complete serial B-FIT QR witness
+# Packaging serial B-FIT QR witnesses
 
 This diagnostic covers one [O2a/b](../../../../docs/galaxy/BOUNDARY_MHD_SPEC.md#711-numerical-qr-policy-without-changing-the-exact-map-o2a)
-factor at fixed geometry. It consumes a real Rust `Audit`, including a
-completed rejection with positive pivots. It never requests a map, changes
+factor or a constraint and weighted fit on one fixed support. It consumes
+completed Rust audits, including rejections with positive pivots.
+It never requests a map, changes
 a decision or runs a solver. The Python files use only the standard library.
 The [directed arithmetic review](../DIRECTED_KERNEL_REVIEW.md) explains
 why raw grid endpoints alone cannot serve as the decimal proof.
@@ -35,25 +36,45 @@ Each entry must be an `int`, a `fractions.Fraction` or
 two finite, ordered `decimal.Decimal` endpoints from the previous proof
 stage. The score may lie outside them. For an exact binary64 literal
 use `Fraction.from_float`. Bare floats and booleans are invalid exact inputs.
-For example, the following recovers a certified entry for subsequent
-arithmetic from an admissible constraint factor.
+For a weighted attempt use the original witness bytes and the exact
+inputs from the same rank-qualified dyadic design.
 
 ```python
-from decimal import Decimal
-from qr_proof import Certified
+from qr_proof import package_weighted
 
-z_00 = Certified(audit["Z"][0][0], *map(Decimal, proof["Z.0.0"]))
+audit = package_weighted(constraint_raw, reduced_raw, raw_l=raw_l,
+                         retained=retained, observations=observations,
+                         components=components, divisor=divisor)
 ```
 
-`Certified.exact`, arithmetic on certified operands, `.root()` and
-`qr_proof.dot` support ordered assembly of subsequent inputs. For a
-design row use the exact coefficients, the full certified Z column and
-the O1 weight in the specified order. With exact rational `w_squared`,
-form `t = Certified.exact(1 / w_squared)` using fraction division, then
-`w = (Certified.exact(1) / t.root()).root()` and `w * dot(row, column)`.
-Use no rounded diagnostic bounds as inputs. Empty constraints, an empty
-physical space, a zero scale, an incomplete factor or a missing audit
-require separate routing by the caller.
+* Give `raw_l` in original row order and `retained` as increasing
+  zero-based indices of the independent rows. Each observation is
+  `(CellId, scalar_design_row, W_squared)`. Use unsigned 128-bit integer
+  IDs, exact dyadic numerator entries and positive rational squares with
+  dyadic reciprocals. Supply integers or `Fraction` objects throughout.
+* Both L and the scalar design use the common **numerator** convention of
+  [Rust Design](../../../../crates/moving-mesh/src/three_d/bounded/design.rs).
+  P2 uses ten coefficients per component and divisor 1 for scalar or
+  three-component vector fields. The scalar P3 corner uses twenty and
+  divisor 3. Multiply the true coefficients by that divisor exactly
+  before calling. Weights have no basis divisor.
+* The packager sorts complete records by CellId, then constructs the
+  component-major blocks. Each column entry is
+  `sqrt(1 / sqrt(1 / W_squared)) * dot(row, Z_column)`. The reciprocal
+  inside the first root is exact. Follow the [frozen order](../fit-comparison/enclosures.py#L198-L220)
+  even on the binary64 path. Each dot product uses the live Z scores,
+  entire submitted intervals and grid state. Reconstructing Z from the
+  output JSON loses the grid state.
+* The result is the trial's `audit` object. With no constraints give
+  empty lists for L and retained IDs and `None` for `constraint_raw`.
+  This uses identity Z. A rejected constraint requires `reduced_raw=None`
+  and returns no fit. A completed rejected fit keeps both the audit and
+  its verdict. Other missing witnesses fail.
+
+The caller still binds the chart, support, exact dependencies, rank
+and attempt order independently. Handle zero spaces, insufficient or
+deficient supports, zero scales and incomplete arithmetic exits outside
+this completed-audit API. No map, retry or export guard is supplied here.
 
 ## Raw object and checked result
 
@@ -84,8 +105,20 @@ nearest result even for √1, retaining exact zero for a zero endpoint.
 Every checkpoint must overlap the compiled enclosure. Submit the hull
 of those **two proof intervals** as decimal strings and use its full
 width in subsequent operations. Required positive divisors must stay
-positive. The package does not independently reproduce each native
-integer rounding operation or authenticate the source of a witness.
+positive.
+
+For signed zero, replay the native grid's singleton state independently.
+Track an exact integer in units of 2⁻²⁸⁸ when possible. A nonconstant
+interval stays nonconstant under addition, squaring, positive reciprocal
+and square root. A product can collapse to zero through an exact zero
+factor. Round the reciprocal to the grid before multiplication. An
+off-grid result has positive width. This state survives widened decimal
+cuts. Only a zero score with an exact native zero gets Rust's zero
+shortcut on negation. Check every score bit without consulting submitted
+endpoints for its sign. For a zero score the submitted grid must also
+match the independently derived point or have positive width when the
+replay does. This check does not authenticate every native endpoint.
+Keep the original producer digests mandatory.
 
 The returned factor carries the observed R and Z or scales, the signs,
 pivots, comparison-format `float.hex()` step scores and the proof table.
@@ -98,7 +131,54 @@ must agree with the wire, applying ambiguity before ρ below 10⁻¹⁰ and
 then κ above 10⁸. A mismatch raises `Rejected`. Any other exception
 also fails the job. A returned rejection remains a rejection.
 
-## Registered REANA controls
+## Weighted and signed-zero controls
+
+[weighted_controls.py](weighted_controls.py) registers **26 separate
+REANA workflows** in `PLAN`. These are prospective checks. First verify
+the [Rust receipts](../records/serial/witness.json.xz) from `7a90b8252`
+with [witness_report.py](../witness_report.py) in its witness mode.
+Stage that archive unchanged, the four [pinned literals](../fit/SHA256SUMS)
+and the two reviewed Python files in their repository layout. Use a
+clean pinned Python image without cached bytecode. The preflight reads
+the seven original files by producer name, including the final LF, checks
+their receipt hashes and binds the archive, literals, sources, runtime and
+complete plan. It performs no factor replay.
+
+```sh
+python3 -B weighted_controls.py preflight pilot
+python3 -B weighted_controls.py control "$ID" pilot/receipt.json "$PILOT_SHA256" out
+```
+
+Run the first command once after source review. Verify the receipt against
+the approved inputs and pin its SHA-256 externally. Then run the second
+command once per ID, concurrently when ready, with that immutable receipt
+and digest. Use fresh output directories, one CPU, one thread, 4 GiB and
+900 seconds per workflow, including preflight. Each control requires
+byte-for-byte agreement with the preflight before replay.
+
+| Fixture | Independent inputs and required result |
+|---|---|
+| Scalar and vector corners | Use the lower unit8 chart from `design.json`, the factorial powers and the raw trace rows at offsets −1/2. Remap the seven observations to the [Rust fixture's](../../../../crates/moving-mesh/src/three_d/bounded/qr/witness/tests/graphs.rs) xyz mask IDs. Both factors must admit. Reversing storage must preserve the whole audit byte for byte. |
+| Wider Z | Add 2⁻³² to the upper endpoint of the largest constant coefficient by magnitude in completion column zero. Require unchanged reduced R and pivot scores, with strictly wider enclosing bounds for size zero, both norms and κ in each field. |
+| Scalar interior and thin | Use the twelve ring6 final-support observations and the twelve thin first-support observations from `support.json`. Both have identity Z. The interior admits. The thin fit must retain its positive last pivot and rank-ratio rejection ahead of condition. |
+| Repivot | Require −0 and positive width across zero at `R.1.2`. Changing the sign, replacing the interval with [0,0], and doing both are separate rejections. |
+| Arithmetic | Negating √1 − √1 must preserve +0 despite decimal padding. Negating (1 + 2⁻⁶⁰) − 1 must give a −0 score and proof exactly −2⁻⁶⁰. |
+
+The other negatives remove required factors or Z, change a divisor,
+retained order, owner association, weight, row length or rejected verdict.
+Each mutation requires a successful untouched baseline first. Only the
+registered `Rejected` label counts. Require 11 passing paths and 15 named
+rejections, exit zero and `weighted-proof-control-only` for every report.
+Keep the receipt, input manifests, original and mutated bytes, audits,
+reports, hashes, workflow status, logs and failures. The synthetic mask
+ordering does not qualify the persistent-ID mesh comparisons.
+
+## Original single-factor REANA controls
+
+The original 42 receipts use the [archived packager](../records/serial/qr_proof_v1.py.txt)
+reviewed in [FIT_PROOF_REVIEW.md](../FIT_PROOF_REVIEW.md). Their results
+apply only to those bytes. The old registry and runner remain available
+for fresh regression jobs after matching preflight on the new source.
 
 Use reviewed, pinned sources and the coordinator's immutable preflight.
 Keep the compiled release binary, image, workflow receipts and witness

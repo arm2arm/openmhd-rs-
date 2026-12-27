@@ -108,7 +108,12 @@ def check_proofs(rows, archive):
     wires = check_witness(archive)
     pilot = rows["preflight"]
     check(set(rows) == {"preflight", *PLAN} and len(PLAN) == 42, "proof inventory")
-    sources = {k: sha((PROOF / k).read_bytes()) for k in ("controls.py", "qr_proof.py", "controls.json")}
+    # These 42 receipts predate the weighted replay. Bind the actual original
+    # source bytes, including the then-current zero handling, to that archive.
+    sources = {k: sha((PROOF / k).read_bytes()) for k in ("controls.py", "controls.json")}
+    sources["qr_proof.py"] = sha((HERE / "records/serial/qr_proof_v1.py.txt").read_bytes())
+    check(sources["qr_proof.py"] == "af6e5db535432f6dbb489872714806676cb1dd0a8db5704370837ff341e69307",
+          "historical proof source")
     passed = 0
     for k, row in rows.items():
         lines = row["receipt"].splitlines()
