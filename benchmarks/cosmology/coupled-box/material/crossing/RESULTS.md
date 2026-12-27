@@ -41,3 +41,38 @@ controls and 19 Python controls. All passed before the first
 six evolutions. The Linux release used revision `6e69ad125c`.
 Use `python3 -B crossing.py rows --through 98` here to check the
 initial states, both force quadratures and every work update.
+
+## First reversal of the central particle labels
+
+All six [histories to a = 0.46050394](through-128.json) reproduced
+the earlier releases exactly through END = 98. All 1,152 recorded
+steps passed the work and entropy checks. The particle coordinates
+crossed without reordering the labels or reversing a gas layer.
+The table reports the first zero of the interpolated separation
+of labels N/2 ± 1. The last two columns use the 384 clock at the
+end of the run.
+
+| Layers | Reversal a at 192 | Reversal a at 384 | Central K / K₀ | Mean Δ log K |
+| ---: | ---: | ---: | ---: | ---: |
+| 16 | 0.44638900 | 0.44638691 | 2.49899 | 0.49586 |
+| 32 | 0.43680781 | 0.43680728 | 1.60742 | 0.24789 |
+| 64 | 0.43443012 | 0.43442907 | 1.19761 | 0.09454 |
+
+Each measured reversal came later than the analytic unsoftened
+cold fold at 0.4. The maximum absolute density difference on the
+same 16 material intervals at 384 increased from 0.03665 on the
+16 to 32 comparison to 0.03724 on the 32 to 64 comparison.
+The largest clock difference was below 6.60 × 10⁻⁷. The signed
+raw expansion defect reached 1.18 × 10⁻¹¹ in magnitude over
+one step. The mismatch with its predicted offset stayed below
+4.28 × 10⁻¹⁹. The two quantities are reported separately.
+
+The original screen covered 270 samples after a = 0.4 across both
+clocks. Both sides gave the same counts. All 90 on 16 layers
+lacked support. At 32 layers the two flanks failed to separate
+in 12 samples, and the other 78 had incompatible jumps. At 64
+layers the two independent interval tests overlapped in all 90
+samples, including before the particle reversal. This is a
+necessary condition. It does not show that the same jump can
+explain the density, velocity, pressure and entropy ranges.
+Replay with `python3 -B crossing.py rows --through 128`.

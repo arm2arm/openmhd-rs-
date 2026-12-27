@@ -1143,6 +1143,40 @@
       "threads": 1,
       "trailing_lfs_removed": 0
     },
+    "stream-16-192-128": {
+      "archived_sha256": "63e8de4b852577923cbd23ba7ff3b331733636b8a9f11ba24c49eb90ee384140",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "stream",
+        "16",
+        "192",
+        "128"
+      ],
+      "command_sha256": "294e5c768da23de6444afad57f13be821fb8dbe660141a00a566af610d147ccc",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:14:37 AM UTC 2026",
+      "group": "xms27r128",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "b74f190961d22cf9ae7dfe9dc9758cbf8b9251ea1efbca892e21aacab7e2b2ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-xms27r128-stream-16-192-128.1",
+      "output_sha256": "a3e3df510b97e63f4392b84ec906a18a14a8da4501d3400786b9138e26bbe76a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:14:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
     "stream-16-192-98": {
       "archived_sha256": "a31af5a4bc9b854a0417d541b7751a744ba062dbf4d8bfbd4d26095f58500278",
       "args": [
@@ -1174,6 +1208,40 @@
       ],
       "return_code": 0,
       "start": "Sun Dec 27 06:11:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "stream-16-384-128": {
+      "archived_sha256": "c7db8a649692676c9643eced4cf19cfc9f6b2ebc8488fb5c533f263019b6000d",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "stream",
+        "16",
+        "384",
+        "128"
+      ],
+      "command_sha256": "63114637d08632c13f69b9f20049d0c5be4c8c004f30d88ae66b921b71ee381e",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:14:48 AM UTC 2026",
+      "group": "xms27r128",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "b74f190961d22cf9ae7dfe9dc9758cbf8b9251ea1efbca892e21aacab7e2b2ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-xms27r128-stream-16-384-128.1",
+      "output_sha256": "33a4309ef74b0c0d6babba834c7435c6acd89baad00bdfb1638a95d6fb581e31",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:14:47 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 0
     },
@@ -1211,6 +1279,40 @@
       "threads": 1,
       "trailing_lfs_removed": 0
     },
+    "stream-32-192-128": {
+      "archived_sha256": "dbabaa47c2d2da3e658755cfe5169a3d497221775ea27885d95a40c57d2675c0",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "stream",
+        "32",
+        "192",
+        "128"
+      ],
+      "command_sha256": "fdb34bc967a9501d1c2108c9ba4330717fa1a4582952584dd7c9e86093354c4a",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:14:42 AM UTC 2026",
+      "group": "xms27r128",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "b74f190961d22cf9ae7dfe9dc9758cbf8b9251ea1efbca892e21aacab7e2b2ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-xms27r128-stream-32-192-128.1",
+      "output_sha256": "ae8e104a7f0dfd6c2e5ecb32e8975a0fdc630eae052e828a47d5b833690c2b96",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:14:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
     "stream-32-192-98": {
       "archived_sha256": "23e2ebe921bf6cf9b9bf12a375dc3878ffc456e63cd4c330ca8aa79b28635c7f",
       "args": [
@@ -1242,6 +1344,40 @@
       ],
       "return_code": 0,
       "start": "Sun Dec 27 06:11:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "stream-32-384-128": {
+      "archived_sha256": "d46ce936da5c7e07536c069097c2b5a7261c313c79f91bf51a325963e403c2ab",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "stream",
+        "32",
+        "384",
+        "128"
+      ],
+      "command_sha256": "7c4df9abd9bc29846e068de4b1cb703d1cdc1f80583787947f774a4df2edc9e3",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:14:47 AM UTC 2026",
+      "group": "xms27r128",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "b74f190961d22cf9ae7dfe9dc9758cbf8b9251ea1efbca892e21aacab7e2b2ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-xms27r128-stream-32-384-128.1",
+      "output_sha256": "2e776440790ad064248bf8cdbe6cbdddbba0201ea3ccba4c55bdf6ee33369df9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:14:44 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 0
     },
@@ -1279,6 +1415,40 @@
       "threads": 1,
       "trailing_lfs_removed": 0
     },
+    "stream-64-192-128": {
+      "archived_sha256": "983d147deed6dbaffcbe06693d6f61a233cf0646980a60b56abb960f16912562",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "stream",
+        "64",
+        "192",
+        "128"
+      ],
+      "command_sha256": "2f0a7dbc0920a868bbf0cb954080773501a2248d557e00297bd19d44da7c2b25",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:14:50 AM UTC 2026",
+      "group": "xms27r128",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "b74f190961d22cf9ae7dfe9dc9758cbf8b9251ea1efbca892e21aacab7e2b2ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-xms27r128-stream-64-192-128.1",
+      "output_sha256": "3b8f3f235cdfc29dd79f2b1aa8ecba7ea6140ee540f8bf85992deb285cc3aea4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:14:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
     "stream-64-192-98": {
       "archived_sha256": "4d8579adf6c1f15189ee4dd7e72a6e1db33a6f22be46054e489127a112f38689",
       "args": [
@@ -1310,6 +1480,40 @@
       ],
       "return_code": 0,
       "start": "Sun Dec 27 06:12:00 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "stream-64-384-128": {
+      "archived_sha256": "b40dca7364b6490e6c943a84ba013250cb33d96195a9e6500b874fe99c024938",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "stream",
+        "64",
+        "384",
+        "128"
+      ],
+      "command_sha256": "ac53e9806e89ab362403086d83d45ca82656a02629effd3df745ddefb7e44feb",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:14:50 AM UTC 2026",
+      "group": "xms27r128",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "b74f190961d22cf9ae7dfe9dc9758cbf8b9251ea1efbca892e21aacab7e2b2ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-xms27r128-stream-64-384-128.1",
+      "output_sha256": "8afed772a18f823078baa72502a0fe9b52eaf9651fbdb06e3caa9e65d27d146a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:14:38 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 0
     },
