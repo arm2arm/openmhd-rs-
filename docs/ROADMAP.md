@@ -963,8 +963,13 @@ Validation outline. Its gates are frozen before runs:
   stopped at the face CFL limit between 4.22 and 4.53. A [stage trace](../benchmarks/discs/sheet-onset/limits/RESULTS.md)
   reproduced all four rejections. Neither the face nor diffusion
   term alone exceeded 0.9. Their sum crossed it in the second stage.
-  Mean gravitational stress was negative over [3,4]. Saturated
-  transport remains unmeasured.
+  Mean gravitational stress was negative over [3,4]. With
+  [step halving after rejection](../benchmarks/discs/sheet-onset/dyadic/RESULTS.md)
+  all twelve histories reached six. Gravitational stress turned
+  positive in the leading waves, but 16 of 84 windows failed
+  the energy limit. [Four sampling rules](../benchmarks/discs/sheet-onset/dyadic/SAMPLING.md#results)
+  gave the same energy failures. The 12- and 18-unit histories
+  were withheld. Saturated transport remains unmeasured.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
@@ -1237,8 +1242,14 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   and centred estimates gave 40 and 112 negative local residuals per
   256 updates respectively, with either PM grid or no force. Separate
   advective uncertainty from heating and compare reciprocal updates.
-  Measure long-time errors and bound storage at larger cell counts
-  before repeating with expansion and short forces.
+  The [expanding volume control](../benchmarks/cosmology/volume-expansion/RESULTS.md)
+  kept net force below 5.04 × 10⁻¹⁹ on 27 deforming cells and 27
+  particles with reciprocal short forces. Both restarts matched.
+  Halving the step reduced the energy defect by just 0.025%.
+  [Motion of the extended gas weights](../benchmarks/cosmology/volume-expansion/ASSIGNMENT.md#what-the-archive-shows)
+  contributed about eleven times the magnitude of the PM mass
+  transfer with opposite sign. Test the spatial force derivatives,
+  long-time errors and storage on larger, changing meshes.
 
 The first target for joint collapse is non-radiative gas plus dark
 matter. Star formation is a later C3 question. A regularized mesh

@@ -48,6 +48,11 @@ physical sample and stopped at each original rejection. In all four
 cases the first evaluation fitted the combined budget and the second
 one exceeded it. Conduction consumed the largest share.
 
+The [separate comparison with step halving](dyadic/RESULTS.md)
+reached six at both starting steps. Sixteen short windows then
+failed the energy check. All four [time quadratures](dyadic/SAMPLING.md)
+retain the discrepancy. The original fixed-step results above stand.
+
 ## Replay
 
 The [receipts](rows/provenance.json) preserve all 15 REANA workflows
