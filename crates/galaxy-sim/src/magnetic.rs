@@ -8,6 +8,8 @@ use crate::{
 use galaxy_types::{CellId, EntityId};
 use std::collections::HashSet;
 
+pub mod resolution;
+
 /// CODATA 2022, N A⁻². Magnetic pressure in code units is B²/2.
 pub const MU_0: f64 = 1.256_637_061_27e-6;
 

@@ -8,6 +8,57 @@ use galaxy_sim::{
 };
 
 #[test]
+fn quadratic_curl_on_irregular_points() {
+    let points: Vec<_> = (0..64)
+        .map(|k| {
+            let [x, y, z] = [k % 4, k / 4 % 4, k / 16].map(|i| f64::from(i) - 1.5);
+            let x = x + 0.07 * y * z;
+            let y = y + 0.1 * z;
+            (
+                [x, y, z],
+                [
+                    y * z + 2. * y + 3. * z,
+                    x * x + 4. * x - 2. * z,
+                    x * y + x - 5. * y,
+                ],
+            )
+        })
+        .collect();
+    let b = galaxy_sim::magnetic::resolution::interior_curl(&points, 1.3).unwrap();
+    assert!(norm(sub(b, [-3., 2., 2.])) < 1e-10);
+}
+
+#[test]
+fn a_planar_stencil_cannot_determine_the_curl() {
+    let points: Vec<_> = (0..25)
+        .map(|i| ([f64::from(i / 5), f64::from(i % 5), 0.], [1.; 3]))
+        .collect();
+    assert!(galaxy_sim::magnetic::resolution::interior_curl(&points, 1.).is_err());
+}
+
+#[test]
+fn linear_divergence_interior() {
+    let s = cube();
+    let gas = &s.gas;
+    let b: Vec<_> = (0..gas.len())
+        .map(|i| {
+            let [x, y, z] = gas.center(i);
+            [2. * x + y, x - y + z, 4. * z - x]
+        })
+        .collect();
+    let mut checked = 0;
+    for i in 0..gas.len() {
+        if gas.center(i).iter().all(|v| (1.0..3.0).contains(v)) {
+            for d in galaxy_sim::magnetic::resolution::divergence(gas, &b, i) {
+                assert!((d - 5.).abs() < 1e-10);
+            }
+            checked += 1;
+        }
+    }
+    assert_eq!(checked, 8);
+}
+
+#[test]
 fn peak_and_physical_energy() {
     let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
     let r = 9.0 / 3.0_f64.powf(0.25);

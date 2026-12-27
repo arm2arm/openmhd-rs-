@@ -1,6 +1,7 @@
 //! Matched isolated, rotating discs. See benchmarks/galaxy/stellar-winds/PROTOCOL.md.
 //! Usage: wind-disc {thermal|kinetic} LAST_FRAME DIRECTORY [--fivefold] [--snapshots]
 //! Prepare only the registered seed: wind-disc magnetic-start {thermal|kinetic} FRAME_ZERO OUTPUT
+//! Check its spatial representation: wind-disc magnetic-resolution {thermal|kinetic} FRAME_ZERO SEED
 //! Each frame spans 5 Myr. The intermediate files are measurements for display,
 //! not initial conditions. Restart only from the full double-precision checkpoint.
 
@@ -153,6 +154,11 @@ fn options(flags: &[String]) -> Result<(u32, bool)> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [command, case, input, seed] = args.as_slice()
+        && command == "magnetic-resolution"
+    {
+        return initial::check_resolution(case, Path::new(input), Path::new(seed));
+    }
     if let [command, case, input, output] = args.as_slice()
         && command == "magnetic-start"
     {

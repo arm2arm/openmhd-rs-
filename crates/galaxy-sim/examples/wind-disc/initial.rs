@@ -13,7 +13,7 @@ use std::{fs, io::Write, path::Path};
 const THERMAL: &str = "f5dd7f742abca5a2f339a8bab38c66b38607c181af13e93f94365c4eb9ec689a";
 const KINETIC: &str = "330de79cdb9d975397e8a4833d0c9b526176bbf1d5cd1d0e6b60f62af72a8de4";
 
-pub(super) fn prepare(case: &str, from: &Path, to: &Path) -> Result<()> {
+fn load(case: &str, from: &Path) -> Result<(System, [u8; 32])> {
     let (expected, model) = match case {
         "thermal" => (THERMAL, None),
         "kinetic" => (KINETIC, Some(Wind::new(0.25, 2.0)?)),
@@ -35,11 +35,16 @@ pub(super) fn prepare(case: &str, from: &Path, to: &Path) -> Result<()> {
     {
         return Err("fivefold gas, particle or restart mismatch".into());
     }
+    Ok((s, digest.into()))
+}
+
+pub(super) fn prepare(case: &str, from: &Path, to: &Path) -> Result<()> {
+    let (s, digest) = load(case, from)?;
     let (radius, height, peak) = (9.0_f64, 0.125_f64, 0.1_f64);
     let seed = Toroidal::new(radius, height, peak)?;
     let (samples, stats) = seed.sample(&s)?;
     let measured = stats.peak * tesla() / 1e-10;
-    println!("input_sha256 {digest:x}");
+    println!("input_sha256 {}", hex(&digest));
     println!("field_cells {}", stats.field_cells);
     println!("analytic_peak_uG {measured:.15e}");
     println!("analytic_energy_J {:.15e}", stats.energy * ENERGY);
@@ -78,5 +83,82 @@ pub(super) fn prepare(case: &str, from: &Path, to: &Path) -> Result<()> {
         return Err("local magnetic pressure requires equilibrium review".into());
     }
     println!("INITIAL DATA ONLY");
+    Ok(())
+}
+
+fn hex(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    bytes.iter().fold(String::new(), |mut s, v| {
+        write!(s, "{v:02x}").unwrap();
+        s
+    })
+}
+
+pub(super) fn check_resolution(case: &str, from: &Path, file: &Path) -> Result<()> {
+    use galaxy_sim::magnetic::{Potential, resolution::compare};
+    use galaxy_types::{CellId, EntityId};
+    let (s, digest) = load(case, from)?;
+    let bytes = fs::read(file)?;
+    let end = 80 + 48 * s.gas.len();
+    let word = |p: usize| u64::from_le_bytes(bytes[p..p + 8].try_into().unwrap());
+    if bytes.len() != end + 32
+        || &bytes[..8] != b"MWseed01"
+        || bytes[8..40] != digest
+        || [40, 48, 56, 64].map(|p| f64::from_bits(word(p))) != [9., 0.125, 0.1, tesla()]
+        || word(72) != s.gas.len() as u64
+        || Sha256::digest(&bytes[..end])[..] != bytes[end..]
+    {
+        return Err("unbound or corrupt initial seed".into());
+    }
+    let hash = hex(&Sha256::digest(&bytes[80..end]));
+    if hash != "e57aee83647a8d52dff5877cf7fa7a086b55879616e8cd918677eeae7d8adb08" {
+        return Err("unregistered potential payload".into());
+    }
+    let samples: Vec<_> = (80..end)
+        .step_by(48)
+        .map(|p| Potential {
+            id: CellId::new(EntityId::new(word(p), word(p + 8))),
+            a: [16, 24, 32].map(|k| f64::from_bits(word(p + k))),
+            phi: f64::from_bits(word(p + 40)),
+        })
+        .collect();
+    let seed = Toroidal::new(9., 0.125, 0.1)?;
+    let result = compare(&s, seed, &samples)?;
+    println!("input_sha256 {}", hex(&digest));
+    println!("field_sha256 {hash}");
+    println!("gas_cells {}", samples.len());
+    println!("failed_fits {}", result.failures.values().sum::<usize>());
+    for (failure, count) in &result.failures {
+        println!("REJECT {failure} {count}");
+    }
+    println!("ring_cells {}", result.ring_cells);
+    println!("median_width_h {:.15e}", result.widths);
+    println!("vector_l1 {:.15e}", result.l1);
+    let (a, b) = (&result.analytic, &result.reconstructed);
+    for (label, d) in [("analytic", a), ("fit", b)] {
+        println!("{label}_peak_uG {:.15e}", d.peak * tesla() / 1e-10);
+        println!("{label}_energy_J {:.15e}", d.energy * ENERGY);
+        println!("{label}_max_pressure_ratio {:.15e}", d.max_ratio);
+        println!("{label}_ambient_max_ratio {:.15e}", d.ambient_ratio);
+        for (k, key) in ["ls", "face"].into_iter().enumerate() {
+            println!("{label}_{key}_l1 {:.15e}", d.divergence_l1[k]);
+            println!("{label}_{key}_max {:.15e}", d.divergence_max[k]);
+        }
+    }
+    let energy = b.energy / a.energy;
+    let leakage = b.ambient_energy / a.energy;
+    println!("energy_ratio {energy:.15e}");
+    println!("ambient_energy_over_reference {leakage:.15e}");
+    if !(result.failures.is_empty()
+        && (b.peak * tesla() / 1e-11 - 1.).abs() <= 0.01
+        && result.l1 <= 0.1
+        && (energy - 1.).abs() <= 0.1
+        && b.max_ratio < 1.
+        && leakage < 0.01
+        && b.divergence_l1.iter().all(|d| *d <= 0.1))
+    {
+        return Err("FAIL magnetic resolution".into());
+    }
+    println!("PASS magnetic resolution");
     Ok(())
 }
