@@ -1,0 +1,197 @@
+{
+  "revision": "25de171c731c6dda74349346ee6b9158b5b18639",
+  "runs": {
+    "capacity": {
+      "archived_sha256": "9b6f36ef2b5b409e6ea11af9db2160a4c2b45abf163b92fe882bc503f49603a8",
+      "args": [
+        "python3",
+        "-B",
+        "test_split.py",
+        "Split.test_capacity",
+        "-v"
+      ],
+      "command_sha256": "da93031f94a126b4b1ba8bdb55c211cff11f59b970d8332702f887e1585c503f",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:07:29 AM UTC 2026",
+      "group": "ebd27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "split.py": "dfdce02cd2eaf5833184164bdaa090a35650eae3e22a0b4363767da524c9946f",
+        "test_split.py": "a5f27109baa4ba58489533fe6e9435938e2d0ae2c722b56bb8a4d08063ee1c30"
+      },
+      "memory": "1Gi",
+      "name": "om26-ebd27p-capacity.1",
+      "output_sha256": "9b6f36ef2b5b409e6ea11af9db2160a4c2b45abf163b92fe882bc503f49603a8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:07:29 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "coupled_faces": {
+      "archived_sha256": "e93dd1e250eb0b91f6fc64b3bc1a34acf41be70a47d26a9511b6af7eb1e27d84",
+      "args": [
+        "python3",
+        "-B",
+        "test_split.py",
+        "Split.test_coupled_faces",
+        "-v"
+      ],
+      "command_sha256": "889651f1efd1abe07230254d98e77b9f9399b121bf402388abc9b46c7dad41dd",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:07:33 AM UTC 2026",
+      "group": "ebd27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "split.py": "dfdce02cd2eaf5833184164bdaa090a35650eae3e22a0b4363767da524c9946f",
+        "test_split.py": "a5f27109baa4ba58489533fe6e9435938e2d0ae2c722b56bb8a4d08063ee1c30"
+      },
+      "memory": "1Gi",
+      "name": "om26-ebd27p-coupled-faces.1",
+      "output_sha256": "e93dd1e250eb0b91f6fc64b3bc1a34acf41be70a47d26a9511b6af7eb1e27d84",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:07:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "disconnected": {
+      "archived_sha256": "c206b92cea36fa3ea75509d591c51bb2753656d435b23bef9c7f771e39078b49",
+      "args": [
+        "python3",
+        "-B",
+        "test_split.py",
+        "Split.test_disconnected",
+        "-v"
+      ],
+      "command_sha256": "0c31e48cc0eba7eecc83fa4827b07cc70585ffd0dfd54a5b9bf19f75744e6183",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:07:31 AM UTC 2026",
+      "group": "ebd27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "split.py": "dfdce02cd2eaf5833184164bdaa090a35650eae3e22a0b4363767da524c9946f",
+        "test_split.py": "a5f27109baa4ba58489533fe6e9435938e2d0ae2c722b56bb8a4d08063ee1c30"
+      },
+      "memory": "1Gi",
+      "name": "om26-ebd27p-disconnected.1",
+      "output_sha256": "c206b92cea36fa3ea75509d591c51bb2753656d435b23bef9c7f771e39078b49",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:07:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "equal_specific_energy": {
+      "archived_sha256": "b14175bdaafccd10f0b2525804222cada5435d358e4f6e2b5489724b53d15ef5",
+      "args": [
+        "python3",
+        "-B",
+        "test_split.py",
+        "Split.test_equal_specific_energy",
+        "-v"
+      ],
+      "command_sha256": "806ccdbe4b3ab26c49b2f0cb1f706512112e0e76e5b62f2ca2fa5d8cb1307546",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:07:36 AM UTC 2026",
+      "group": "ebd27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "split.py": "dfdce02cd2eaf5833184164bdaa090a35650eae3e22a0b4363767da524c9946f",
+        "test_split.py": "a5f27109baa4ba58489533fe6e9435938e2d0ae2c722b56bb8a4d08063ee1c30"
+      },
+      "memory": "1Gi",
+      "name": "om26-ebd27p-equal-specific-energy.1",
+      "output_sha256": "b14175bdaafccd10f0b2525804222cada5435d358e4f6e2b5489724b53d15ef5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:07:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guard": {
+      "archived_sha256": "4507097add3f85d98be5ff541409428aacefd4251effebce45c212f4a6657cbc",
+      "args": [
+        "python3",
+        "-B",
+        "test_split.py",
+        "Split.test_guard",
+        "-v"
+      ],
+      "command_sha256": "68e5a60cd793ea4bee57ceea33b76da42299dcf80f16220af872b90d3935ae0c",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:07:38 AM UTC 2026",
+      "group": "ebd27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "split.py": "dfdce02cd2eaf5833184164bdaa090a35650eae3e22a0b4363767da524c9946f",
+        "test_split.py": "a5f27109baa4ba58489533fe6e9435938e2d0ae2c722b56bb8a4d08063ee1c30"
+      },
+      "memory": "1Gi",
+      "name": "om26-ebd27p-guard.1",
+      "output_sha256": "4507097add3f85d98be5ff541409428aacefd4251effebce45c212f4a6657cbc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:07:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid_inputs": {
+      "archived_sha256": "7264da39f403f942965ad4155ed72b47140671ff676861a209ec4ec51ee06acd",
+      "args": [
+        "python3",
+        "-B",
+        "test_split.py",
+        "Split.test_invalid_inputs",
+        "-v"
+      ],
+      "command_sha256": "04fa09fb23a9e593299ce8a29675f85be2990476ccaecedd1d2831b5a8bda627",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:07:27 AM UTC 2026",
+      "group": "ebd27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "split.py": "dfdce02cd2eaf5833184164bdaa090a35650eae3e22a0b4363767da524c9946f",
+        "test_split.py": "a5f27109baa4ba58489533fe6e9435938e2d0ae2c722b56bb8a4d08063ee1c30"
+      },
+      "memory": "1Gi",
+      "name": "om26-ebd27p-invalid-inputs.1",
+      "output_sha256": "7264da39f403f942965ad4155ed72b47140671ff676861a209ec4ec51ee06acd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:07:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
