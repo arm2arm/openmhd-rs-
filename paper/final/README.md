@@ -2,7 +2,7 @@
 
 [Read the paper](main.pdf) · [Changes](CHANGES.md) · [Open editorial items](REVIEW.md)
 
-This 90-page methods and verification draft uses the plain LaTeX article class
+This 91-page methods and verification draft uses the plain LaTeX article class
 (11pt, A4). The [3D wave matrix](../../benchmarks/m2/deforming-ladder/c4/README.md)
 is in §3, the [comparison with GADGET-4](../../benchmarks/cosmology/nonlinear-clock/MATCHED.md) in §3.7, the [magnetic timings](../../benchmarks/m2/shared-solve/README.md) in §4.1
 and the [dust profiles and Voronoi sections](../../benchmarks/discs/dust-layers/README.md) in §8.4.
@@ -36,16 +36,16 @@ latexmk -pdf -interaction=nonstopmode main.tex
 
 Sources: `main.tex` + `sections/*.tex`; figures in `figures/`; bibliography in
 `references.bib` and `references_kg.bib`. The build cites 134 keys. `kg_keys.json` maps knowledge-graph keys
-to bibliography keys. `main.pdf` is the v25 build (90 pages) and `main.bbl` its bibliography.
+to bibliography keys. `main.pdf` is the v25 build (91 pages) and `main.bbl` its bibliography.
 
-Figures 38–40 use the checked-in linear-map reductions and previews in
+Figures 40–42 use the checked-in linear-map reductions and previews in
 [`stellar-winds`](../../benchmarks/galaxy/stellar-winds/README.md#from-stellar-spectra-to-camera-images).
 Build from this checkout so LaTeX can read the original figures there.
 Use `python3 -B data/update_starlight.py --check` to compare Tables 18 and
 19 against all four wind histories and the two transfer records. Omit
 `--check` to update the marked rows.
 
-Figure 41 is a schematic drawn by `figures/make_domain.py`. Figures 45 and 46 use
+Figure 43 is a schematic drawn by `figures/make_domain.py`. Figures 47 and 48 use
 the original D and W generators and cell data at Ωt = 100. See the [rendering
 instructions and checks](../../benchmarks/discs/dust-layers/README.md#midplane-cells-and-the-dust-column).
 
@@ -62,7 +62,7 @@ python3 -B ../../benchmarks/discs/stratified-magnetic/plot_refinement.py figures
 ## Checks
 
 After a build, run `verify_checks.py` (needs `main.log`, `main.aux`, `main.bbl`):
-0 LaTeX errors, 0 undefined references/citations, 0 overfull boxes, 90 pages,
+0 LaTeX errors, 0 undefined references/citations, 0 overfull boxes, 91 pages,
 abstract 249 words, 134 cited keys / 134 bibitems.
 
 Check the six development tables and lists with the standard library.

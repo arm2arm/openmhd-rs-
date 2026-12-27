@@ -245,10 +245,21 @@ $0.02\%$ of the disc mass, so the influence must come through the gas. We have n
 \paragraph{A finer pair.} One pair ran with four times as many particles. After 3~Gyr the strength is $0.34$ without and $0.38$ with a black hole, and the pattern speed is
 $26.9$ and $21.8\,\mathrm{km\,s^{-1}\,kpc^{-1}}$. With the black hole, $41\%$ fewer stars form. The main changes
 therefore keep their direction. The strength changes by less than half as much as in the coarse pairs.
-One pair gives no measure of the scatter.
+One pair gives no measure of the scatter. Figure~\ref{fig:barmaps} shows this pair. The spiral arms of the stars fade
+after the first Gyr and leave the bar. Without a black hole, gas gathers in a dense centre. After 3~Gyr the inner 2~kpc hold $0.13\times10^9\,M_\odot$ of gas without and $0.02\times10^9\,M_\odot$ with a black hole,
+although the whole galaxy with the black hole keeps more gas, $4.1$ instead of $2.6\times10^9\,M_\odot$.
 
 \paragraph{Limits of this result.} The size of the changes has not converged. The runs have one mass of the black hole and one model of its heat. Films of a coarse pair and of the finer one are on the
 \href{https://arm2arm.github.io/blog/openmhd-rs-bar-black-hole-2026-12-25.html}{project blog}.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v25_bar_maps.pdf}
+  \caption{The finer pair from above at four times, turned so that the inner bar is horizontal. The discs rotate counterclockwise. Upper rows: surface density of all stars.
+  Lower rows: surface density of the gas. White circles mark the black hole. All panels are 20~kpc wide, and both rows of a kind share one logarithmic scale. Particles and
+  gas cells are smoothed over the distance to their 16th neighbour, between 0.06 and 1~kpc.}
+  \label{fig:barmaps}
+\end{figure}
 
 \subsection{Orbital analysis of the bars}
 \label{sec:orbits}
@@ -310,9 +321,20 @@ and the classification was corrected on these tests before any barred galaxy was
   \label{fig:orbits}
 \end{figure}
 
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v25_orbit_maps.pdf}
+  \caption{Where the stars of four orbit types are, without (top) and with (bottom) a black hole. Each panel adds the starting places of the stars in all three galaxies at ten times
+  between $2.1$ and $3.0$~Gyr, scaled to a sample of 100\,000 disc stars. The bar is horizontal. Each star is mirrored at both axes of the bar, like the potential, and smoothed.
+  Dashed circles show the mean corotation radius, $6.7$ and $7.9$~kpc. The numbers are the shares of Table~\ref{tab:orbits}.}
+  \label{fig:orbitmaps}
+\end{figure}
+
 \paragraph{Result.} With a black hole more stars follow the bar. The share of $x_1$ orbits, the backbone of a bar, rises from $9.3\%$ to $15.7\%$, by eleven times the scatter
 (Table~\ref{tab:orbits}). The share of box orbits falls from $12.4\%$ to $9.0\%$, by twice the scatter. That of irregular orbits shows no influence. Eight of the ten classes meet the
 rule. They are not independent, because the shares add up to $100\%$, and a slower bar moves its corotation radius outward, which by itself puts more stars inside it.
+Figure~\ref{fig:orbitmaps} shows where these stars are. The box orbits fill the inner bar and the $x_1$ orbits reach farther out. With a black hole both extend farther along the bar in every pair. The mean over the
+galaxies of the rms distance along it is $3.0$ instead of $2.3$~kpc for $x_1$ and $1.2$ instead of $0.8$~kpc for box orbits. We measured this after the runs, and it is not a registered test.
 
 The $x_1$ share differs early (Figure~\ref{fig:orbits}). Between $0.5$ and $1.0$~Gyr it is $18\%$ with and $12$--$13\%$ without a black hole, although the bars have a similar strength until about
 $1.7$~Gyr. We noticed this after the runs, so it is an observation and not a registered test. After $2$~Gyr no star of the six galaxies follows an $x_2$ orbit across

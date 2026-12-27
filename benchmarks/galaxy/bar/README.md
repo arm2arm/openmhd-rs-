@@ -137,3 +137,12 @@ python3 wide.py FRAMES PATHS.npz -- TITLE RUN BAR.tsv ORBITS TITLE RUN BAR.tsv O
 ```
 
 RUN is the folder of a galaxy run with its pictures. They are not in the repository. `wide.py` draws the same film in full HD (1920 × 1080).
+
+`maps/` holds the reduced maps of the two still pictures in the paper: the finer pair at 0.5, 1, 2 and 3 Gyr, and the disk stars of the three pairs by orbit class.
+`stills.py` made them from the snapshots and orbit files, and [make_bar_maps.py](../../../paper/final/figures/make_bar_maps.py) draws them.
+The shares it finds are those of the table above. The maps are smoothed for display, so measure on the snapshots and not on them.
+
+```sh
+python3 stills.py time maps/pair.npz FINE_NONE_RUN FINE_HOLE_RUN
+python3 stills.py orbits maps/orbits.npz ORBITS rows
+```

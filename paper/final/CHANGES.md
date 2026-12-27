@@ -8,10 +8,12 @@
   now state this result and its scope: one box, one softening, few haloes, no gas.
 - §7.7 is a new section on the orbits of the stars in the bars, with the definition
   of the classes, the tests of the program, all ten shares (Table 17) and their
-  change over time (Figure 37). Before, five sentences in §7.6 covered this.
+  change over time (Figure 38). Before, five sentences in §7.6 covered this.
+- Figure 37 shows the finer pair without and with a black hole at four times, and
+  Figure 39 maps the stars of four orbit types. `figures/make_bar_maps.py` draws both.
 - Corrected: no star follows an x2 orbit only after 2 Gyr. While the bars form,
   up to 18% are classified as x2 in one galaxy. The bar report has the same change.
-- Later sections, tables and figures move up by one or two numbers.
+- Later sections, tables and figures move up by one to three numbers.
 - The roadmap count is 132 of 142, up from 120. The table in Appendix E shows
   the counts of 26 and 27 December side by side.
 - The token counters end at 21:00 UTC on 27 December: 21.37 billion tokens in
