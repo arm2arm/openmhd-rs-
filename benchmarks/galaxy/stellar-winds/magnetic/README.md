@@ -82,3 +82,5 @@ matches the corresponding original hydro file in order. The two
 The [M2d boundary checks](../../../../docs/galaxy/BOUNDARY_MHD_SPEC.md#11-concrete-prospective-reana-fixtures-and-gates)
 and a validated moving-mesh update with gravity and stellar sources remain
 prerequisites. No 500 Myr magnetic evolution has been submitted.
+
+The [anisotropic spacing study](LAYERS.md) selects 100 pc horizontally and 5 pc vertically for a new frame-zero test. The original pair remains rejected.
