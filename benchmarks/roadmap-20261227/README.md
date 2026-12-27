@@ -1,8 +1,9 @@
 # Roadmap evidence for 27 December 2026
 
-The [roadmap](../../docs/ROADMAP.md) records 129 of 142 items checked.
+The [roadmap](../../docs/ROADMAP.md) records 130 of 142 items checked.
 Since the 26 December count, three sheet items, three stratified disc
-items and three dark matter items have been checked. Scoped engineering
+items, three dark matter items and the gas sampling measurement have
+been checked. Scoped engineering
 decisions can coexist with failed physical criteria. The original C03
 failures, evolving gauge and nonlinear limitations, high-contrast
 collapse failures and replicated M3 state remain on record.
@@ -15,7 +16,7 @@ collapse failures and replicated M3 state remain on record.
 | [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | With gravity the specific angular momentum falls by 0.284% on 8³ and rises by 4.552% on 16³ at the same clock. The largest term in the [change between grids](../gravity/blob-surface/RESULTS.md#why-the-measured-rotation-changes-sign-on-refinement) comes from momentum crossing the boundary. | The experiment has periodic boundaries, a fixed mesh and short duration. It does not resolve an escaping wind or establish high-contrast cloud collapse. |
 | [#66 · matched cosmology](https://github.com/arm2arm/openmhd-rs-/issues/66) | [Six original histories](../cosmology/nonlinear-clock/HISTORY.md) retain their measured halo and power differences. At one late epoch [holding the split fixed](../cosmology/nonlinear-clock/late-force/physical/RESULTS.md) reduces force errors by about eightfold per mesh doubling. | A short [late restart](../cosmology/nonlinear-clock/LATE.md) passes all six adaptive cases. The coarse shared step misses both particle error limits. The full matched power and halo criteria still fail. |
 
-## The thirteen unchecked items
+## The twelve unchecked items
 
 **M6a and M6b · three items.** The [transport](../discs/sheet-transport/RESULTS.md)
 and [linear instability](../discs/sheet-instability/RESULTS.md) controls
@@ -33,7 +34,11 @@ in the second stage. Both radial controls passed. With [step halving
 after rejection](../discs/sheet-onset/dyadic/RESULTS.md), all twelve
 runs reached six, but 16 of 84 windows failed the energy limit.
 All [four quadratures](../discs/sheet-onset/dyadic/SAMPLING.md#results)
-retain these energy discrepancies. The longer runs were withheld.
+retain these energy discrepancies. The [face-trace sensor](../discs/sheet-onset/trace/RESULTS.md)
+passed all 84 energy checks. Both starting steps and both leading
+waves failed the pressure check for γ = 2 between 4 and 5. The
+largest discrepancy was 0.00110824 against 0.001. The longer runs
+were withheld.
 Saturated stress and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
@@ -62,7 +67,7 @@ preserve the original power and halo decisions. All five
 passed. The five full histories started at 02:22 UTC. Only the early
 controls count toward the completed packet inventory.
 
-**C2 · five items.** The [face records](../cosmology/coupled-box/entropy-faces/RESULTS.md)
+**C2 · four items.** The [face records](../cosmology/coupled-box/entropy-faces/RESULTS.md)
 locate entropy losses. An [explicit dissipative exchange](../cosmology/coupled-box/common-viscosity/RESULTS.md)
 passes short common-epoch budgets while adding excess heat. In the
 [24-case follow-up](../cosmology/coupled-box/common-viscosity/refinement/README.md)
@@ -86,7 +91,12 @@ expanding 30³ case fell by only 0.025% on halving the step.
 The [independent PM reconstruction](../cosmology/volume-expansion/ASSIGNMENT.md)
 agrees with the stored binding changes. Changing the cell widths
 contributed 56.1% of the [signed gas motion term](../cosmology/volume-expansion/SHAPE.md#results)
-in the expanding four-step 30³ case. In the [magnetic expansion study](../cosmology/magnetic-expansion/RESULTS.md)
+in the expanding four-step 30³ case. With [live gas quadrature](../cosmology/volume-expansion/sites/RESULTS.md)
+the peak dark matter RMS acceleration error in expansion was 10.49
+times larger with retained sites than with regenerated sites at
+the finest sampling. The comparison covers continuous deformation.
+Split and merge during expansion need a separate measurement.
+In the [magnetic expansion study](../cosmology/magnetic-expansion/RESULTS.md)
 absolute limits pass while the original refinement test fails. The
 [native harmonic update](../cosmology/magnetic-expansion/HARMONIC.md)
 and [time-splitting analysis](../cosmology/magnetic-expansion/TIME_SPLIT.md)
@@ -114,7 +124,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **977 REANA outputs in 81 manifests**
+[The inventory](inventory.json) covers **1,074 REANA outputs in 85 manifests**
 and 90 additional files tied to individual runs. Ten processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -132,8 +142,12 @@ resources, solver fingerprints, packet digests, gzip decoding,
 recorded newline removal and identified sidecars. It checks the
 16 inputs to the historical reduction, the four maps and two
 signed Ewald sample archives. Ten early Python test records lack
-an exit field. Their test names and one-test success messages are
-checked separately.
+an exit field. The verifier checks the named method and single-test
+success for every archived Python unittest and exact Rust test with
+a successful log, including those ten records. It also checks the
+two new campaign inventories and their harnesses. The [three reader
+controls](controls/provenance.json) include zero selected tests,
+wrong methods and missing cases.
 
 The [recent replay](replay_recent.py) runs the receipt audit and
 recomputes the original and finer cooled-wave decisions, both
@@ -143,10 +157,13 @@ the signed dust tests, four opening sweeps and the direction of the
 gas force error on all three grids. It reproduces the signed spin
 budgets, all twelve moving-face entropy comparisons and the exact
 stage of all four rejected sheet steps. It replays the twelve dyadic
-histories and their time sampling, three magnetic strip measurements,
-eight volume histories and the gas work account. The default checks
-the recorded PM reductions. With NumPy installed, add
-`--volume-fft` to recompute the gas assignment and deformation work.
+histories, the fourteen trace and control histories, their time
+sampling, three magnetic strip measurements,
+eight volume histories and the gas work account. The site replay
+checks all 14 histories, 112 kicks and both sampling policies. The
+default checks the recorded PM reductions. With NumPy installed,
+add `--volume-fft` to recompute the gas assignment, deformation
+work and the [120 site force comparisons](../cosmology/volume-expansion/sites/SPLIT.md).
 It checks the short softening
 report against its endpoint records. Recomputing its Fourier modes
 and group memberships requires the [native packets](../cosmology/nonlinear-clock/softening/trajectories/PROTOCOL.md#replay-from-the-native-files).
@@ -173,7 +190,7 @@ with all targets and features. A locked offline
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`ee87e0515b`. The macOS linker warned that the library test harness
+`eeba8610f0`. The macOS linker warned that the library test harness
 exceeded the compact unwind table size. No new MPI speed measurement
 is implied.
 

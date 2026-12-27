@@ -190,6 +190,16 @@
     "jobs": 5
   },
   {
+    "receipt": "benchmarks/cosmology/volume-expansion/sites/rows/provenance.json",
+    "sha256": "f72dd28327651a681d8ae4615b2e990156c9371f1752c3e4e1303fbdad25da1a",
+    "jobs": 30
+  },
+  {
+    "receipt": "benchmarks/cosmology/volume-expansion/sites/split-controls/provenance.json",
+    "sha256": "ba991f08bdaea124d17729d9e37d6c88ac37ce665d6c7d69a5f072c68cfdd367",
+    "jobs": 10
+  },
+  {
     "receipt": "benchmarks/cosmology/volume-expansion/work-controls/provenance.json",
     "sha256": "630709ca4d25593a3f6ecaee68c5fa248257fa540652ebd7802100d1a4e7db7d",
     "jobs": 5
@@ -300,6 +310,11 @@
     "jobs": 15
   },
   {
+    "receipt": "benchmarks/discs/sheet-onset/trace/rows/provenance.json",
+    "sha256": "46a13c511e585c659a2efae911f4b168a7f7833aada6b7d412082c9808b21cff",
+    "jobs": 54
+  },
+  {
     "receipt": "benchmarks/discs/sheet-stress/rows/provenance.json",
     "sha256": "71abeb6dfa4acf40980adc01e1e491e6677e752e258212071cf924b5b4c36b11",
     "jobs": 5
@@ -378,6 +393,11 @@
     "receipt": "benchmarks/mhd-archive/rows/mhda26.json",
     "sha256": "aa4a94ad80ed5d616e2fa7b681a5c843dc245464d9e13503a0ba489f600b2b20",
     "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/roadmap-20261227/controls/provenance.json",
+    "sha256": "afb8d5f58ed50fe934cd4ebbf89a3d64c9dbd1d2f777577945323a35d8a73e40",
+    "jobs": 3
   },
   {
     "receipt": "tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/early/provenance.json",

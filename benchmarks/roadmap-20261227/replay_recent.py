@@ -38,6 +38,28 @@ def decisions(value, path=""):
             yield from decisions(element, f"{path}/{i}")
 
 
+def compare_record(actual, saved, path):
+    """Compare every field, including IDs, checkpoint hashes and failed intervals."""
+    require(type(actual) is type(saved), path+" changed type")
+    if isinstance(saved, dict):
+        require(actual.keys() == saved.keys(), path+" changed keys")
+        for key, value in saved.items():
+            compare_record(actual[key], value, f"{path}/{key}")
+    elif isinstance(saved, list):
+        require(len(actual) == len(saved), path+" changed length")
+        for i, value in enumerate(saved):
+            compare_record(actual[i], value, f"{path}/{i}")
+    elif isinstance(saved, float):
+        # A reported change of amplitude ratio subtracts two near-unit ratios.
+        # CPython 3.9 and 3.12 round the underlying hypot calls differently.
+        difference = "/versus_integrated/growth/" in path and path.endswith("/amplitude_ratio")
+        rounding = 2*math.ulp(1.) if difference else 1e-16
+        require(math.isfinite(actual) and math.isclose(actual, saved, rel_tol=1e-12, abs_tol=rounding),
+                f"{path}: {actual} vs {saved}")
+    else:
+        require(actual == saved, path+" changed value")
+
+
 def reproduce(directory, command, stored, expected):
     archive = json.loads((directory / stored).read_bytes())
     require(archive["passed"] is expected, f"{stored}: wrong archived verdict")
@@ -203,6 +225,63 @@ def dyadic():
                 pressure_failures=len(failures["pressure"]), transport=report["transport"])
 
 
+def trace():
+    folder = SHEET.parent / "sheet-onset/trace"
+    saved = json.loads((folder/"results.json").read_bytes())
+    report = json.loads(run(folder, ["compare.py", "rows"], 1))
+    compare_record(report, saved, "sheet trace")
+    require(len(report["baseline"]["failed_windows"]) == 16 and not report["baseline"]["passed"]
+            and report["transport"] is None and len(report["cases"]) == 12
+            and report["passed"] is report["numerical"] is (not report["failed_windows"]),
+            "changed trace decision")
+    require(set(report["controls"]) == {f"control-{gas}-lead-256-6" for gas in ("g2", "g53")}
+            and all(r["physical_identity"] and not r["original_passed"] for r in report["controls"].values()),
+            "changed baseline controls")
+    for key, case in report["cases"].items():
+        require(case["physical_identity_through"] == (6 if "-axis-" in key else 0)
+                and len(case["windows"]) == 7 and set(case["checkpoints"]) == {"6"}
+                and case["windows"].keys() == report["signed_changes"][key].keys(),
+                key+" trace comparison")
+    sensitivity = json.loads(run(folder, ["sensitivity.py", "rows"]))
+    compare_record(sensitivity, json.loads((folder/"sensitivity.json").read_bytes()), "trace averaging")
+    failures = sensitivity["registered_failures"]
+    expected = {f"g2-{mode}-{cap}-6/4-5" for mode in ("lead", "phase") for cap in (256, 512)}
+    require(not failures["energy"] and set(failures["pressure"]) == expected
+            and expected == set(report["failed_windows"]), "changed pressure window inventory")
+    return dict(trajectories=12, failed_windows=len(report["failed_windows"]),
+                passed=report["passed"], transport=report["transport"])
+
+
+def live_sites(recompute):
+    folder = COSMOLOGY / "volume-expansion/sites"
+    saved = json.loads((folder/"results.json").read_bytes())
+    report = json.loads(run(folder, ["compare_sites.py", "rows", "--through", "expanding"]))
+    compare_record(report, saved, "live quadrature")
+    require(report["engineering_passed"] and report["sampling_passed"]
+            and set(report["regimes"]) == {"static", "expanding"},
+            "missing quadrature regime")
+    variants = {f"{policy}-{level}" for policy in ("fresh", "retained") for level in range(3)}
+    for regime, data in report["regimes"].items():
+        require(len(data["cases"]) == 7, regime+" site case inventory")
+        for key, case in data["cases"].items():
+            option = key.removeprefix(regime+"-")
+            choices = variants if option == "integrated-0" else {option}
+            require(len(case["kicks"]) == 8 and all(set(k["samples"]) == choices for k in case["kicks"])
+                    and set(case["impulse_bounds"]) == choices and "restart" in case["trajectory"],
+                    key+" kick inventory")
+    stored = json.loads((folder/"split.json").read_bytes())
+    split = json.loads(run(folder, ["split.py", "rows"])) if recompute else stored
+    compare_record(split, stored, "site force split")
+    require(split["arithmetic_passed"] and split["manifest"] == report["manifest"]
+            and split["binary"] == report["binary"]
+            and split["original_sampling_passed"] is report["sampling_passed"]
+            and set(split["cases"]) == {k for d in report["regimes"].values() for k in d["cases"]}
+            and sum(len(r["variants"]) for rows in split["cases"].values() for r in rows) == 120,
+            "unmatched gas force comparison")
+    return dict(histories=14, kicks=112, sampling_passed=report["sampling_passed"],
+                split_passed=split["arithmetic_passed"], recomputed_fft=recompute)
+
+
 def magnetic_screen():
     folder = COSMOLOGY / "magnetic-expansion/screen"
     report = json.loads(run(folder, ["compare.py", "rows"]))
@@ -290,4 +369,5 @@ if __name__ == "__main__":
     print(json.dumps(dict(receipts=verify(), sheet=sheet(), matched=matched(), heating=heating(),
                           diagnostics=diagnostics(), entropy=entropy(), rotation=rotation(),
                           stage_limits=limits(), softening_report=softening(), dyadic=dyadic(),
-                          magnetic_screen=magnetic_screen(), volume=volume(args.volume_fft)), indent=2))
+                          trace=trace(), magnetic_screen=magnetic_screen(), volume=volume(args.volume_fft),
+                          live_sites=live_sites(args.volume_fft)), indent=2))
