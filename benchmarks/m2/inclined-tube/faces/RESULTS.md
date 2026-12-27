@@ -8,6 +8,8 @@ quantities differently. At t = 1/16, compact reconstruction and the
 screened correction retain similar magnetic energy, but the compact
 profile has 31.5 times the axial leakage. Neither quantity falls in
 the corresponding printed range for any profile.
+The [stage energy budgets](induction/RESULTS.md) separate the face
+update from field recovery for the same six trajectories.
 
 | Profile | Energy / initial | Mean absolute axial field / initial RMS | Mean vector error / 10⁻³ |
 | --- | ---: | ---: | ---: |

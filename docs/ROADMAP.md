@@ -671,6 +671,11 @@ energy ratio was 0.9988 against about 0.8518 from
 In the [six-profile comparison](../benchmarks/m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing)
 compact reconstruction gave 0.8550 but the axial ratio was 38%
 above the printed value. None matched both quantities.
+The [first 64 steps of the induction budget](../benchmarks/m2/inclined-tube/faces/induction/RESULTS.md)
+reproduce the original six histories byte for byte after removing
+the new records. Compact lost 2.64% of its initial magnetic energy,
+almost entirely in the face update. Screened lost 2.54%, with 99.42%
+of the loss between the target and the recovered curl field.
 The [source panels and 495 path vertices](../benchmarks/m2/inclined-tube/figure-15/README.md)
 preserve all visible curves. With the [rectangular transform](../benchmarks/m2/inclined-tube/rectangular/RESULTS.md)
 all 27 snapshots matched the iterative solver at N = 16.
