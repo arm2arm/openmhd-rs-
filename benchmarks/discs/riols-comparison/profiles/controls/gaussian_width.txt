@@ -1,0 +1,6 @@
+test_gaussian_width (__main__.Profiles.test_gaussian_width) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

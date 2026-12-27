@@ -78,8 +78,12 @@ uses gas gravity and adiabatic sound speed in the Epstein time, with
 turbulent gas. Here a single species starts at 0.01 with the gas, contributes
 to [gravity](../../../crates/galaxy-sim/src/disc.rs) and uses the
 [isothermal speed](../../../crates/galaxy-sim/src/dust.rs) in drag. The
-histories cannot recover the dust density crossing or the turbulent dust
-flux used to measure diffusion.
+[archived projections](profiles/RESULTS.md) give two-sided dust
+density crossings at Ωt = 200. Gas profiles cover 51 pictures, so
+simultaneous fitted ratios are unavailable. The [matched centroid
+moments](sampling/RESULTS.md) show that the long-window D ratio
+shifts by −0.0663 when taking the last picture alone. The turbulent
+dust flux remains unmeasured in these runs.
 
 ## Replay
 

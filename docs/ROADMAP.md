@@ -1077,8 +1077,11 @@ Validation outline. Its gates are frozen before runs:
   [Converting the archived gas histories to the published units](../benchmarks/discs/riols-comparison/README.md)
   gives mean Q near 1.19 for both long windows. Mean α changes
   from 0.02039 at β = 20 to 0.04214 at β = 10. The early resolution
-  test failed. The dust heights follow the expected ordering, but
-  the saved histories lack the density crossings and turbulent flux.
+  test failed. The [last dust maps](../benchmarks/discs/riols-comparison/profiles/RESULTS.md)
+  yield four two-sided density crossings. Coarser bins raise their
+  widths by 10.6–49.1%. The [matched RMS histories](../benchmarks/discs/riols-comparison/sampling/RESULTS.md)
+  preserve the box-width failures. Simultaneous fitted gas heights
+  and turbulent flux are unavailable for those runs.
   The [new dust observer](../benchmarks/discs/dust-flux/RESULTS.md)
   preserved native restarts and sampled the vertical flux. The
   initial concentration gradient was unresolved. With a [prescribed

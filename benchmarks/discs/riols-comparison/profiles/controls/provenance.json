@@ -1,0 +1,197 @@
+{
+  "revision": "a7796143638aed1e71bd55595ae4a7f9cb6e7c13",
+  "runs": {
+    "conservative_coarsening": {
+      "archived_sha256": "eb5f74cbe50691c97461a140052f67d1741288f041edd4d5c7d570de255d6364",
+      "args": [
+        "python3",
+        "-B",
+        "test_profiles.py",
+        "Profiles.test_conservative_coarsening",
+        "-v"
+      ],
+      "command_sha256": "77dd731168970cfbdce85148283e62805083edbe40fc05950132ecbb90bb514e",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:56 AM UTC 2026",
+      "group": "rio27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profiles.py": "a9e2faaa5717123617761ab47d85c667f5c3fddf91a0f368b6663280683c2ed2",
+        "test_profiles.py": "c704ae5c92dabe917076951780c481e703efd64b86b46c2f33b4f01435990f66"
+      },
+      "memory": "1Gi",
+      "name": "om26-rio27p-conservative-coarsening.1",
+      "output_sha256": "eb5f74cbe50691c97461a140052f67d1741288f041edd4d5c7d570de255d6364",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:56 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "crossings_and_brackets": {
+      "archived_sha256": "30ee4addaafe2d23e1f7a68c115ad7e3a521d8b125f58ed90931a630fe289c54",
+      "args": [
+        "python3",
+        "-B",
+        "test_profiles.py",
+        "Profiles.test_crossings_and_brackets",
+        "-v"
+      ],
+      "command_sha256": "b52977e3f79b53d5bbe8e033da58a5ff1be2d9de44661d0bc5dba2f0dfa8d30d",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:54 AM UTC 2026",
+      "group": "rio27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profiles.py": "a9e2faaa5717123617761ab47d85c667f5c3fddf91a0f368b6663280683c2ed2",
+        "test_profiles.py": "c704ae5c92dabe917076951780c481e703efd64b86b46c2f33b4f01435990f66"
+      },
+      "memory": "1Gi",
+      "name": "om26-rio27p-crossings-and-brackets.1",
+      "output_sha256": "30ee4addaafe2d23e1f7a68c115ad7e3a521d8b125f58ed90931a630fe289c54",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:54 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "damaged_input": {
+      "archived_sha256": "3a79128d8ea3b18f62ece61810aaec8f21f304d0779372cfe96927dc61c6dc53",
+      "args": [
+        "python3",
+        "-B",
+        "test_profiles.py",
+        "Profiles.test_damaged_input",
+        "-v"
+      ],
+      "command_sha256": "b55a45aa9aa74b39f8001f578a2547eaaebe089f9af0382ee69b7e9f9bf159cb",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:48 AM UTC 2026",
+      "group": "rio27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profiles.py": "a9e2faaa5717123617761ab47d85c667f5c3fddf91a0f368b6663280683c2ed2",
+        "test_profiles.py": "c704ae5c92dabe917076951780c481e703efd64b86b46c2f33b4f01435990f66"
+      },
+      "memory": "1Gi",
+      "name": "om26-rio27p-damaged-input.1",
+      "output_sha256": "3a79128d8ea3b18f62ece61810aaec8f21f304d0779372cfe96927dc61c6dc53",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "gaussian_width": {
+      "archived_sha256": "1d9b0152dac9711c54028b8964f5f096aa701194231e59e5c4935839785ffa88",
+      "args": [
+        "python3",
+        "-B",
+        "test_profiles.py",
+        "Profiles.test_gaussian_width",
+        "-v"
+      ],
+      "command_sha256": "227b541868148cb1deac69c9ceaf98aef0ae8f9865be106f2012e63b26c46819",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:46 AM UTC 2026",
+      "group": "rio27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profiles.py": "a9e2faaa5717123617761ab47d85c667f5c3fddf91a0f368b6663280683c2ed2",
+        "test_profiles.py": "c704ae5c92dabe917076951780c481e703efd64b86b46c2f33b4f01435990f66"
+      },
+      "memory": "1Gi",
+      "name": "om26-rio27p-gaussian-width.1",
+      "output_sha256": "1d9b0152dac9711c54028b8964f5f096aa701194231e59e5c4935839785ffa88",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "missing_support": {
+      "archived_sha256": "05fff41c634fc221c895cdb22a529f00abecf5d4fdceb8511881d42a0438d7a1",
+      "args": [
+        "python3",
+        "-B",
+        "test_profiles.py",
+        "Profiles.test_missing_support",
+        "-v"
+      ],
+      "command_sha256": "a769ce63abbb6307dd857ba62c7b81ac039cef9bd07fbee1cc68cbd26dab4044",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:52 AM UTC 2026",
+      "group": "rio27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profiles.py": "a9e2faaa5717123617761ab47d85c667f5c3fddf91a0f368b6663280683c2ed2",
+        "test_profiles.py": "c704ae5c92dabe917076951780c481e703efd64b86b46c2f33b4f01435990f66"
+      },
+      "memory": "1Gi",
+      "name": "om26-rio27p-missing-support.1",
+      "output_sha256": "05fff41c634fc221c895cdb22a529f00abecf5d4fdceb8511881d42a0438d7a1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "projection_and_mass": {
+      "archived_sha256": "31efc6323e384b46a57694468274b5c9724e78d098a04f16d7ff7f25cd2c3b1c",
+      "args": [
+        "python3",
+        "-B",
+        "test_profiles.py",
+        "Profiles.test_projection_and_mass",
+        "-v"
+      ],
+      "command_sha256": "a64c02e8baae85847cecab3a72772aeafb947a5b0aa7632c93f9390c9777ff51",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:50 AM UTC 2026",
+      "group": "rio27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profiles.py": "a9e2faaa5717123617761ab47d85c667f5c3fddf91a0f368b6663280683c2ed2",
+        "test_profiles.py": "c704ae5c92dabe917076951780c481e703efd64b86b46c2f33b4f01435990f66"
+      },
+      "memory": "1Gi",
+      "name": "om26-rio27p-projection-and-mass.1",
+      "output_sha256": "31efc6323e384b46a57694468274b5c9724e78d098a04f16d7ff7f25cd2c3b1c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

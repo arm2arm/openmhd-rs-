@@ -78,7 +78,10 @@ changes in their stress between the halves of each six-unit interval.
 Saturated stress and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
-still miss resolution and width limits. In the [short dust histories](../discs/dust-flux/RESULTS.md)
+still miss resolution and width limits. The [four endpoint dust maps](../discs/riols-comparison/profiles/RESULTS.md)
+yield two-sided widths. The [matched centroid histories](../discs/riols-comparison/sampling/RESULTS.md)
+show that the final D ratio is 0.0663 below its long-window value.
+In the [short dust histories](../discs/dust-flux/RESULTS.md)
 the concentration gradient is initially too small to infer a reliable
 diffusion coefficient. The [two-stream experiment](../discs/dust-flux/lanes/RESULTS.md)
 recovered the predicted sign reversal on both grids in a controlled
