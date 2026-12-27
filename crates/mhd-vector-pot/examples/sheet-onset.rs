@@ -8,6 +8,9 @@ use mhd_vector_pot::{
 use moving_mesh::parallel::with_threads;
 use std::f64::consts::{FRAC_PI_2, PI, TAU};
 
+#[path = "sheet_onset/limits.rs"]
+mod limits;
+
 const N: usize = 128;
 const RATE: usize = 256;
 const DT: f64 = 1. / RATE as f64;
@@ -19,7 +22,8 @@ const K: f64 = 2. * TAU / L;
 const EPSILON: f64 = 0.01;
 const AMPLITUDE: f64 = 0.02 * C0;
 const COLUMNS: &str = "t steps density pressure q reynolds maxwell gravity viscous alpha kinetic magnetic potential cooled viscous_heat rho_min rho_max p_min p_max budget net_gravity gravity_balance mean_b centred face variance variance_y blend_work blend_peak";
-const USAGE: &str = "sheet-onset g2|g53 axis|lead|phase 6|12|18";
+const USAGE: &str =
+    "sheet-onset g2|g53 axis|lead|phase 6|12|18 or sheet-onset limits g2|g53 lead|phase";
 
 #[derive(Clone, Copy)]
 struct Case {
@@ -210,6 +214,9 @@ fn run(args: &[String]) -> Result<(), String> {
     let [name, mode, end] = args else {
         return Err(USAGE.into());
     };
+    if name == "limits" {
+        return limits::run(mode, end);
+    }
     let case = Case::parse(name, mode, end)?;
     let executable = std::env::current_exe()
         .and_then(std::fs::read)

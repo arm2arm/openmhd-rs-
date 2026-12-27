@@ -17,7 +17,7 @@ pub use gravity::{Disc, Field, Gravity};
 pub use mesh::Mesh;
 use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
 use moving_mesh::parallel::{self, peers};
-pub use stage_work::StageWork;
+pub use stage_work::{StageLimit, StageWork};
 pub use transport::Transport;
 
 // Odd components under z reflection. A is polar, B is axial, phi is even.
@@ -533,7 +533,7 @@ impl Config {
         eos: IdealGas,
         dt: f64,
         averages: AverageFlux,
-        work: Option<&mut StageWork>,
+        mut sample: Option<stage_work::StageSample<'_>>,
     ) -> Result<Rate, String> {
         let time = snapshot.time;
         let disc = snapshot.disc;
@@ -733,15 +733,22 @@ impl Config {
         let mut rate = Rate { cells, exchange };
         let mut available = 0.9;
         let mut viscous = Sum::default();
-        if snapshot.transport != Transport::default() {
-            let bound = snapshot.transport.add_rates(
+        let bound = if snapshot.transport != Transport::default() {
+            Some(snapshot.transport.add_rates(
                 mesh,
                 &q,
                 &slopes,
                 &mut rate,
-                work.is_some().then_some(&mut viscous),
-            )?;
-            available -= dt * bound;
+                sample.is_some().then_some(&mut viscous),
+            )?)
+        } else {
+            None
+        };
+        if let Some(slot) = sample.as_mut().and_then(|s| s.limit.as_deref_mut()) {
+            *slot = Some(StageLimit::measure(mesh, &q, &signals, bound.as_ref()));
+        }
+        if let Some(bound) = bound {
+            available -= dt * bound.rate;
             if !available.is_finite() || available < 0. {
                 return Err("step exceeds shearing transport bound".into());
             }
@@ -749,7 +756,7 @@ impl Config {
         if signals.iter().any(|s| dt * s > available * mesh.volume) {
             return Err("step exceeds shearing face CFL bound".into());
         }
-        if let Some(work) = work {
+        if let Some(stage_work::StageSample { work, .. }) = sample {
             work.viscous = viscous.total() / (self.lengths[0] * self.lengths[1]);
             work.measure(mesh, snapshot, &values, &slopes, &faces, &rate)?;
         }
@@ -772,7 +779,7 @@ impl ShearingBox {
     /// SSPRK(3,3) with contacts evaluated at t, t+dt and t+dt/2.
     /// No state or bookkeeping is published if a stage is rejected.
     pub fn step(&mut self, dt: f64) -> Result<(), String> {
-        self.advance(dt, AverageFlux::Rusanov, None)
+        self.advance(dt, AverageFlux::Rusanov, None, None)
     }
 
     /// One experimental regularized sheet step. Use the zero-field contact
@@ -780,7 +787,7 @@ impl ShearingBox {
     /// also for cell averages. Requires zero vertical boost, mean field, A and
     /// phi. The selection is not stored in the box or its checkpoint.
     pub fn step_contact(&mut self, dt: f64) -> Result<(), String> {
-        self.advance(dt, AverageFlux::Contact, None)
+        self.advance(dt, AverageFlux::Contact, None, None)
     }
 
     fn advance(
@@ -788,6 +795,7 @@ impl ShearingBox {
         dt: f64,
         averages: AverageFlux,
         mut work: Option<&mut [StageWork; 3]>,
+        mut limits: Option<&mut [Option<StageLimit>; 3]>,
     ) -> Result<(), String> {
         let s = &self.snapshot;
         let c = s.config;
@@ -825,7 +833,10 @@ impl ShearingBox {
         let mut mesh = self.mesh.clone();
         let stages = [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)];
         for (stage, (weight, time)) in stages.into_iter().enumerate() {
-            let sample = work.as_deref_mut().map(|records| &mut records[stage]);
+            let sample = work.as_deref_mut().map(|records| stage_work::StageSample {
+                work: &mut records[stage],
+                limit: limits.as_deref_mut().map(|slots| &mut slots[stage]),
+            });
             let rate = c.rates(&mesh, &trial, self.eos, dt, averages, sample)?;
             for ((a, b), d) in s.state.iter().zip(&mut trial.state).zip(rate.cells) {
                 b.conserved = average(a.conserved, b.conserved, d.conserved, dt, weight);

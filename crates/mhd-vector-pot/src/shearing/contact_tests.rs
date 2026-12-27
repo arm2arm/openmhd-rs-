@@ -233,3 +233,154 @@ fn rejected_contact_steps_are_atomic() {
     // Valid scope, but the SSPRK rate evaluation must reject an unsafe step.
     reject(c, d, p, 1.);
 }
+
+#[test]
+fn stage_limits_match_uniform_rates() {
+    // At rest, c_s = 1. Each 2 x 1 cell has four incident faces of
+    // total area six and volume two. All cells tie for the maximum.
+    let c = Config {
+        lengths: [16., 8., 1.],
+        ..config()
+    };
+    let law = Transport {
+        viscosity: 0.125,
+        conductivity: 0.25,
+        resistivity: 0.25,
+    };
+    // Conductance = 2 kappa (1/2 + 2). The dissipative rate is
+    // (1/4 + 1)(eta + 2 nu) + conductance/(V rho) = 15/16.
+    for (model, transport, conductance) in [(Transport::default(), 0., 0.), (law, 15. / 16., 1.25)]
+    {
+        let mut sim = ShearingBox::new_with_transport(c, disc(), model, |_| gas(2.)).unwrap();
+        let mut limits = [None; 3];
+        sim.step_contact_with_limits(DT, &mut limits).unwrap();
+        assert_eq!(
+            limits,
+            [0., DT, DT / 2.].map(|time| Some(StageLimit {
+                time,
+                cell: 0,
+                signal: 3.,
+                transport,
+                low: 2.,
+                high: 2.,
+                conductance,
+            }))
+        );
+    }
+}
+
+#[test]
+fn stage_limits_preserve_contact_trajectory() {
+    let c = Config {
+        orbit: OrbitalShear3 {
+            rate: 1.,
+            shear: 1.5,
+        },
+        ..config()
+    };
+    let law = Transport {
+        viscosity: 0.125,
+        conductivity: 0.25,
+        resistivity: 0.,
+    };
+    let mut observed = ShearingBox::new_with_transport(
+        c,
+        Disc {
+            beta: Some(20.),
+            ..disc()
+        },
+        law,
+        |[x, _, _]| Initial {
+            peculiar: [0.125, 0., 0.],
+            ..gas(if x == 0.5 { 1. } else { 2. })
+        },
+    )
+    .unwrap();
+    let mut control = observed.clone();
+    let mut limits = [None; 3];
+    for start in [0., DT] {
+        let stages = control.step_contact_with_work(DT).unwrap();
+        observed.step_contact_with_limits(DT, &mut limits).unwrap();
+        assert_eq!(
+            control.checkpoint().unwrap(),
+            observed.checkpoint().unwrap()
+        );
+        let rows = limits.map(Option::unwrap);
+        assert_eq!(rows.map(|s| s.time), stages.map(|s| s.time));
+        assert_eq!(rows[0].time, start);
+        if start == 0. {
+            assert_eq!((rows[0].low, rows[0].high), (1., 2.));
+            // Only the isolated light column sees the faster sound
+            // speed on all four faces. Its upwind neighbour is denser.
+            assert_eq!(rows[0].cell, 4);
+            assert!(rows[1].low > rows[0].low);
+        }
+        for r in rows {
+            assert_eq!(
+                r.transport,
+                2. * (2. * law.viscosity * r.high / r.low) + r.conductance / r.low
+            );
+            assert!(DT * (r.signal + r.transport) < 0.9);
+        }
+    }
+}
+
+#[test]
+fn stage_limits_expose_combined_rejection_and_clear_stale_rows() {
+    // Laminar shear heats the uniform gas in the first Euler stage.
+    // With dt = 1/16, P rises from 1 to 25/16. The wave speed grows
+    // from 1 to 5/4, using up the remaining face CFL allowance.
+    let c = Config {
+        orbit: OrbitalShear3 {
+            rate: 1.,
+            shear: 1.5,
+        },
+        ..config()
+    };
+    let law = Transport {
+        viscosity: 2.,
+        resistivity: 1.,
+        conductivity: 0.,
+    };
+    let make = |law| ShearingBox::new_with_transport(c, disc(), law, |_| gas(2.)).unwrap();
+    let dt = 1. / 16.;
+    let mut limits = [None; 3];
+    make(law).step_contact_with_limits(DT, &mut limits).unwrap();
+    assert!(limits.iter().all(Option::is_some));
+    let mut reject = |law, dt, message: &str| {
+        let mut sim = make(law);
+        let original = sim.checkpoint().unwrap();
+        let expected = sim.clone().step_contact_with_work(dt).unwrap_err();
+        assert_eq!(expected, message);
+        assert_eq!(
+            sim.step_contact_with_limits(dt, &mut limits).unwrap_err(),
+            expected
+        );
+        assert_eq!(sim.checkpoint().unwrap(), original);
+        limits
+    };
+    let [Some(first), Some(second), None] = reject(law, dt, "step exceeds shearing face CFL bound")
+    else {
+        panic!("lost the rejected stage or retained a stale observation");
+    };
+    assert_eq!((first.time, second.time), (0., dt));
+    assert_eq!((first.transport, second.transport), (10., 10.));
+    assert!(dt * (first.transport + first.signal) < 0.9);
+    assert!(dt * second.transport < 0.9 && dt * second.signal < 0.9);
+    assert!(dt * (second.transport + second.signal) > 0.9);
+
+    let stronger = Transport {
+        conductivity: 4.,
+        ..law
+    };
+    let [Some(first), None, None] = reject(stronger, dt, "step exceeds shearing transport bound")
+    else {
+        panic!("expected only the first transport check");
+    };
+    assert_eq!(first.transport, 18.);
+    assert_eq!(
+        reject(law, 1. / 8., "step exceeds shearing cleaning bound"),
+        [None; 3]
+    );
+    assert_eq!(reject(law, 0., "invalid shearing time step"), [None; 3]);
+}

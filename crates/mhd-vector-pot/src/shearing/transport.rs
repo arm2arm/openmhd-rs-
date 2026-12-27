@@ -18,6 +18,14 @@ pub struct Transport {
     pub conductivity: f64,
 }
 
+/// Values from the actual dissipative stencil, before the time-step test.
+pub(super) struct TransportLimit {
+    pub rate: f64,
+    pub low: f64,
+    pub high: f64,
+    pub conductance: f64,
+}
+
 struct Local {
     stress: [Vec3; 2],
     potential_rate: Vec3,
@@ -90,7 +98,7 @@ impl Transport {
         slopes: &[[Values; 3]],
         rate: &mut Rate,
         mut viscous_work: Option<&mut Sum>,
-    ) -> Result<f64, String> {
+    ) -> Result<TransportLimit, String> {
         let c = mesh.config;
         let mut heat = [Sum::default(); 2];
         let mut low = f64::INFINITY;
@@ -158,7 +166,12 @@ impl Transport {
         let k2 = mesh.spacing[0].recip().powi(2) + mesh.spacing[1].recip().powi(2);
         let viscous = 2. * self.viscosity * high / low;
         let thermal = (c.gamma - 1.) * conductance / (mesh.volume * low);
-        Ok(k2 * (self.resistivity + viscous) + thermal)
+        Ok(TransportLimit {
+            rate: k2 * (self.resistivity + viscous) + thermal,
+            low,
+            high,
+            conductance,
+        })
     }
 }
 

@@ -6,6 +6,66 @@ use super::{
 };
 use mhd_core::{IdealGas, Primitive};
 
+/// Actual inputs to the transport and face CFL checks at one SSPRK evaluation.
+/// The two rates have units of inverse time. The solver still applies its
+/// original inequalities in extensive units.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct StageLimit {
+    /// Time of this trial state, before the stage update.
+    pub time: f64,
+    /// First cell in storage order with maximal incident area-weighted speed.
+    pub cell: usize,
+    /// Sum of incident face area times wave speed, divided by cell volume.
+    pub signal: f64,
+    /// Additive transport rate from the dissipative stencil.
+    pub transport: f64,
+    /// Smallest cell density in this trial state.
+    pub low: f64,
+    /// Largest cell density in this trial state.
+    pub high: f64,
+    /// Sum of twice the thermal conductance over the positive face directions.
+    pub conductance: f64,
+}
+
+pub(super) struct StageSample<'a> {
+    pub work: &'a mut StageWork,
+    pub limit: Option<&'a mut Option<StageLimit>>,
+}
+
+impl StageLimit {
+    pub(super) fn measure(
+        mesh: &Mesh,
+        q: &[Primitive],
+        signals: &[f64],
+        bound: Option<&super::transport::TransportLimit>,
+    ) -> Self {
+        let mut cell = 0;
+        for i in 1..signals.len() {
+            if signals[i] > signals[cell] {
+                cell = i;
+            }
+        }
+        let (transport, low, high, conductance) = if let Some(b) = bound {
+            (b.rate, b.low, b.high, b.conductance)
+        } else {
+            // Zero coefficients skip the whole dissipative stencil.
+            let (low, high) = q.iter().fold((f64::INFINITY, 0_f64), |(lo, hi), p| {
+                (lo.min(p.density), hi.max(p.density))
+            });
+            (0., low, high, 0.)
+        };
+        Self {
+            time: mesh.time,
+            cell,
+            signal: signals[cell] / mesh.volume,
+            transport,
+            low,
+            high,
+            conductance,
+        }
+    }
+}
+
 /// Instantaneous powers at one unweighted SSPRK evaluation. For a face carrying
 /// peculiar y momentum flux F, the two lab-frame boosts give S Δx A F in
 /// peculiar energy. This also holds across the radial seam in the image chart.
@@ -49,23 +109,42 @@ impl ShearingBox {
     /// stage in evaluation order (t, t + dt, t + dt/2). Multiply their
     /// powers by dt times (1/6, 1/6, 2/3). Cooling is applied separately.
     pub fn step_with_work(&mut self, dt: f64) -> Result<[StageWork; 3], String> {
-        self.observe_step(dt, AverageFlux::Rusanov)
+        self.observe_step(dt, AverageFlux::Rusanov, None)
     }
 
     /// As [`Self::step_contact`], with the same three stage observations as
     /// [`Self::step_with_work`]. The face power uses the actual blended flux.
     pub fn step_contact_with_work(&mut self, dt: f64) -> Result<[StageWork; 3], String> {
-        self.observe_step(dt, AverageFlux::Contact)
+        self.observe_step(dt, AverageFlux::Contact, None)
     }
 
-    fn observe_step(&mut self, dt: f64, averages: AverageFlux) -> Result<[StageWork; 3], String> {
+    /// Follow [Self::step_contact_with_work], exposing the limits even on
+    /// rejection. Slots start empty. A stage fills its slot only if it reaches
+    /// the transport and face tests, in order t, t + dt, t + dt/2. Rejection
+    /// retains these observations but leaves the solver unchanged.
+    pub fn step_contact_with_limits(
+        &mut self,
+        dt: f64,
+        limits: &mut [Option<StageLimit>; 3],
+    ) -> Result<(), String> {
+        *limits = [None; 3];
+        self.observe_step(dt, AverageFlux::Contact, Some(limits))
+            .map(|_| ())
+    }
+
+    fn observe_step(
+        &mut self,
+        dt: f64,
+        averages: AverageFlux,
+        limits: Option<&mut [Option<StageLimit>; 3]>,
+    ) -> Result<[StageWork; 3], String> {
         if !matches!(self.snapshot.disc.gravity, Gravity::Sheet(_))
             || self.snapshot.config.vertical_speed != 0.
         {
             return Err("stage work requires sheet gravity and zero vertical boost".into());
         }
         let mut stages = [StageWork::default(); 3];
-        self.advance(dt, averages, Some(&mut stages))?;
+        self.advance(dt, averages, Some(&mut stages), limits)?;
         Ok(stages)
     }
 }
