@@ -1,7 +1,7 @@
 //! Live diagnostic only. Retain the three-dimensional fixed gas grid,
 //! but replace gravity in both kicks with the exact layer model.
 use super::{Catalogue, Layer, MEAN, ParticleMesh, Point, coupled};
-use coupled::{Execution, Field};
+use coupled::{Execution, Field, Gravity};
 use mhd_vector_pot::moving3::{FaceReconstruction3, PeriodicMhd3, Result, StepReport3};
 use std::path::PathBuf;
 
@@ -96,8 +96,12 @@ impl Slabs {
 }
 
 impl Execution for Slabs {
-    fn paired_impulse(&self) -> bool {
-        self.paired
+    fn gravity(&self) -> Gravity {
+        if self.paired {
+            Gravity::PairedLayer
+        } else {
+            Gravity::Layer
+        }
     }
 
     fn first_step_only(&self) -> bool {
@@ -300,6 +304,17 @@ mod tests {
                 .collect()
         };
         let old = row(&run(false, "old", "1", None)?);
+        // Even in this same executable a TreePM reader must reject the layer image.
+        let args = ["crossing", "8", "64", "192", "0", "--face-work"].map(str::to_owned);
+        let (tree, _) = coupled::Setup::parse(&args)?;
+        let bytes = fs::read(root.join("old/restart.chk"))?;
+        let err = coupled::State::restore(tree, &bytes)
+            .err()
+            .expect("TreePM accepted an unpaired layer checkpoint");
+        assert!(
+            err.to_string()
+                .contains("wrong coupled checkpoint protocol")
+        );
         let new = row(&run(true, "new", "1", None)?);
         assert!(!old.contains_key("impulse_change_l1"));
         for key in [

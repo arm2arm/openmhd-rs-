@@ -1,16 +1,49 @@
 //! The native gas checkpoint seals both payloads in the same digest.
-use super::{EntityId, FB, GAMMA, ParticleId, PeriodicMhd3, Point, Result, Setup, State};
+use super::{
+    Case, EntityId, FB, FaceReconstruction3, GAMMA, Gravity, ParticleId, PeriodicMhd3, Point,
+    Result, Setup, State,
+};
 use mhd_io::{Decoder, Encoder};
+
+const LEGACY_FACE_WORK: &str = "c2-fixed-face-work-v1";
 
 impl Setup {
     fn protocol(self) -> &'static str {
-        if self.paired_impulse {
-            "c2-layer-paired-impulse-v1"
-        } else if self.face_work {
-            "c2-fixed-face-work-v1"
-        } else {
-            "c2-fixed-treepm-v1"
+        match self.gravity {
+            Gravity::PairedLayer => "c2-layer-paired-impulse-v1",
+            Gravity::Layer => "c2-layer-face-work-v2",
+            Gravity::TreePm if self.face_work => "c2-treepm-face-work-v2",
+            Gravity::TreePm => "c2-fixed-treepm-v1",
         }
+    }
+
+    /// Called only after matching the saved controls and native face policy.
+    /// Keep the v1 intersection frozen even if either CLI is extended later.
+    fn check_protocol(self, tag: &str) -> Result<()> {
+        if tag == self.protocol() {
+            return Ok(());
+        }
+        if tag == LEGACY_FACE_WORK && self.face_work && self.gravity != Gravity::PairedLayer {
+            let layer_controls = self.case == Case::Crossing
+                && self.pm == 64
+                && self.theta == 0.
+                && matches!(self.steps, 192 | 384)
+                && ((matches!(self.side, 8 | 16)
+                    && [1. / 8., 1. / 16., 1. / 32.].contains(&self.softening))
+                    || (self.side == 32 && self.softening == 1. / 16.));
+            let legacy_gravity = match self.face {
+                FaceReconstruction3::CartesianDriftHlld if layer_controls => {
+                    return Err("wrong coupled checkpoint protocol: ambiguous legacy layer/TreePM gravity, start a fresh run".into());
+                }
+                FaceReconstruction3::CartesianDriftHlld => Some(Gravity::TreePm),
+                FaceReconstruction3::LimitedLinear if layer_controls => Some(Gravity::Layer),
+                _ => None,
+            };
+            if legacy_gravity == Some(self.gravity) {
+                return Ok(());
+            }
+        }
+        Err("wrong coupled checkpoint protocol".into())
     }
 }
 
@@ -39,8 +72,8 @@ impl State {
     pub(crate) fn restore(setup: Setup, bytes: &[u8]) -> Result<Self> {
         let (gas, data) = PeriodicMhd3::from_checkpoint(bytes)?;
         let mut d = Decoder::new(&data);
-        if d.string()? != setup.protocol()
-            || d.string()? != format!("{:?}", setup.case)
+        let tag = d.string()?;
+        if d.string()? != format!("{:?}", setup.case)
             || d.usize()? != setup.side
             || d.usize()? != setup.pm
             || d.usize()? != setup.steps
@@ -55,6 +88,7 @@ impl State {
         {
             return Err("wrong coupled clock or reconstruction".into());
         }
+        setup.check_protocol(&tag)?;
         let mut time = 0.;
         for j in 0..step {
             time += setup.factors(j)?.1;
@@ -159,6 +193,104 @@ mod tests {
     use super::*;
     use crate::coupled::{Serial, run_in};
     use std::fs;
+
+    fn crossing() -> Result<Setup> {
+        let args = ["crossing", "8", "64", "192", "0", "--face-work"].map(str::to_owned);
+        Ok(Setup::parse(&args)?.0)
+    }
+
+    #[test]
+    fn gravity_law_seals_face_work_checkpoints() -> Result<()> {
+        let tree = crossing()?;
+        let controls = [
+            tree,
+            Setup {
+                gravity: Gravity::Layer,
+                ..tree
+            },
+            Setup {
+                gravity: Gravity::PairedLayer,
+                ..tree
+            },
+        ];
+        // All three share the same initial conditions, mesh, clock and work policy.
+        let state = State::initial(tree)?;
+        for writer in controls {
+            let bytes = state.checkpoint(writer)?;
+            for reader in controls {
+                let restored = State::restore(reader, &bytes);
+                if reader == writer {
+                    assert_eq!(restored?.checkpoint(reader)?, bytes);
+                } else {
+                    assert!(restored.is_err(), "{writer:?} accepted as {reader:?}");
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// Exercise historical case metadata inside a valid same-build native image.
+    fn legacy_checkpoint(setup: Setup) -> Result<Vec<u8>> {
+        let state = State::initial(setup)?;
+        let (_, metadata) = PeriodicMhd3::from_checkpoint(&state.checkpoint(setup)?)?;
+        let mut reader = Decoder::new(&metadata);
+        assert_eq!(reader.string()?, setup.protocol());
+        let mut prefix = Encoder::new();
+        prefix.string(LEGACY_FACE_WORK);
+        let mut data = prefix.finish();
+        data.extend_from_slice(&metadata[reader.consumed().len()..]);
+        state.gas.checkpoint_bytes(&data)
+    }
+
+    #[test]
+    fn legacy_face_work_requires_an_unambiguous_gravity_law() -> Result<()> {
+        let tree = crossing()?;
+        let layer = Setup {
+            gravity: Gravity::Layer,
+            ..tree
+        };
+        // Cover the finer and alternate-softening controls without building large meshes.
+        for (side, softening, ambiguous) in [
+            (8, 1. / 8., true),
+            (16, 1. / 32., true),
+            (32, 1. / 16., true),
+            (32, 1. / 32., false),
+        ] {
+            let setup = Setup {
+                side,
+                softening,
+                steps: 384,
+                ..tree
+            };
+            assert_eq!(setup.check_protocol(LEGACY_FACE_WORK).is_err(), ambiguous);
+        }
+        let ambiguous = legacy_checkpoint(tree)?;
+        for setup in [tree, layer] {
+            let err = State::restore(setup, &ambiguous)
+                .err()
+                .expect("ambiguous v1 accepted");
+            assert!(err.to_string().contains("ambiguous legacy layer/TreePM"));
+        }
+        let linear = Setup {
+            face: FaceReconstruction3::LimitedLinear,
+            ..layer
+        };
+        let tree_only = Setup { pm: 32, ..tree };
+        for setup in [linear, tree_only] {
+            let bytes = legacy_checkpoint(setup)?;
+            let state = State::restore(setup, &bytes)?;
+            assert_eq!(state.step, 0);
+            let fresh = state.checkpoint(setup)?;
+            assert_ne!(fresh, bytes);
+            assert_eq!(State::restore(setup, &fresh)?.checkpoint(setup)?, fresh);
+            for gravity in [Gravity::TreePm, Gravity::Layer, Gravity::PairedLayer] {
+                if gravity != setup.gravity {
+                    assert!(State::restore(Setup { gravity, ..setup }, &bytes).is_err());
+                }
+            }
+        }
+        Ok(())
+    }
 
     #[test]
     fn stop_is_absolute_and_cadence_does_not_change_the_clock() -> Result<()> {

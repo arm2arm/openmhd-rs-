@@ -202,12 +202,19 @@ pub trait CommonEpoch {
     ) -> Result<()>;
 }
 
+/// The gravity model must be known before loading a checkpoint or evaluating a field.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Gravity {
+    TreePm,
+    Layer,
+    PairedLayer,
+}
+
 /// The serial and MPI examples share the same face policy. The isolated
 /// layer experiment can also compare the existing limited-linear policy.
 pub trait Execution {
-    /// Only the reflection-symmetric layer experiment supplies this impulse.
-    fn paired_impulse(&self) -> bool {
-        false
+    fn gravity(&self) -> Gravity {
+        Gravity::TreePm
     }
     /// One-step experiments without a native restart identity must neither
     /// consume nor publish a checkpoint under a different method's name.
@@ -342,7 +349,7 @@ pub(super) struct Setup {
     theta: f64,
     softening: f64,
     face_work: bool,
-    paired_impulse: bool,
+    gravity: Gravity,
     face: FaceReconstruction3,
 }
 
@@ -373,7 +380,7 @@ impl Setup {
         };
         let setup = Self {
             face_work,
-            paired_impulse: false,
+            gravity: Gravity::TreePm,
             face: FaceReconstruction3::CartesianDriftHlld,
             case,
             side: n.parse()?,
@@ -513,7 +520,7 @@ impl State {
             budget::Transport::from_faces(&report, old, &gravity, a, b, pending.as_deref_mut())?;
         // Keep the sampled gravitational field for diagnostics and the next
         // opening kick. Only this closing impulse can be changed.
-        let correction = if setup.paired_impulse {
+        let correction = if setup.gravity == Gravity::PairedLayer {
             Some(paired::closing(
                 &self.gas,
                 &gravity,
@@ -579,9 +586,9 @@ pub(crate) fn run_in(
     exec.agree(args.join("\0").as_bytes())?;
     let (mut setup, tail) = Setup::parse(args)?;
     setup.face = exec.reconstruction();
-    setup.paired_impulse = exec.paired_impulse();
-    if setup.paired_impulse && (setup.case != Case::Crossing || !setup.face_work) {
-        return Err("paired impulses require the layer crossing with face work".into());
+    setup.gravity = exec.gravity();
+    if setup.gravity != Gravity::TreePm && (setup.case != Case::Crossing || !setup.face_work) {
+        return Err("layer gravity requires the crossing with face work".into());
     }
     let first_only = exec.first_step_only();
     if first_only && tail != ["--stop-at-step", "1"] {
@@ -589,7 +596,7 @@ pub(crate) fn run_in(
     }
     let common = exec.common_epoch().is_some();
     if common
-        && (!setup.paired_impulse
+        && (setup.gravity != Gravity::PairedLayer
             || !matches!(setup.side, 8 | 16 | 32)
             || setup.softening != 1. / 16.
             || !matches!(
@@ -647,7 +654,7 @@ mod tests {
             theta: 0.,
             softening: DEFAULT_SOFTENING,
             face_work: false,
-            paired_impulse: false,
+            gravity: Gravity::TreePm,
             face: FaceReconstruction3::CartesianDriftHlld,
         }
     }

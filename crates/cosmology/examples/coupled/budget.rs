@@ -131,7 +131,7 @@ impl Sample {
             ("cfl", work.cfl),
         ];
         let extra = work.paired.columns();
-        let extra = if setup.paired_impulse {
+        let extra = if setup.gravity == super::Gravity::PairedLayer {
             &extra[..]
         } else {
             &[]
