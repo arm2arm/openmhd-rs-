@@ -1,0 +1,6 @@
+test_live_inventory (__main__.Live.test_live_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
