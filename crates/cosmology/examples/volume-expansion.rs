@@ -1,4 +1,4 @@
-//! Bounded, zero-field volume TreePM comparison on deforming product cells.
+//! Bounded volume TreePM comparisons on deforming product cells.
 //! In supercomoving variables (γ=5/3) the fluid advances in dτ=dt/a²,
 //! each body receives dq=g dt/a and the peculiar velocity is q/a.
 //! The reference gravity is a serial, budgeted double volume integral.
@@ -20,6 +20,8 @@ use std::f64::consts::{PI, TAU};
 use std::fmt::Write;
 use std::time::Instant;
 
+#[path = "volume_expansion/magnetic.rs"]
+mod magnetic;
 #[path = "volume_expansion/measure.rs"]
 mod measure;
 #[path = "volume_expansion/sampling.rs"]
@@ -172,7 +174,9 @@ struct State {
 }
 
 impl State {
-    fn new(setup: Setup) -> Result<Self> {
+    // The initial periodic potential vanishes, so the entire initial field
+    // is harmonic. The primitive conversion includes its energy exactly once.
+    fn seed(setup: Setup, mean_field: Vec3) -> Result<(PeriodicMhd3, Vec<Point>)> {
         let mut sites = Vec::new();
         let mut points = Vec::new();
         for i in 0..N {
@@ -196,7 +200,7 @@ impl State {
         let eos = IdealGas::new(GAMMA)?;
         let model = Model3 {
             eos,
-            mean_field: [0.; 3],
+            mean_field,
             reference_velocity: [0.; 3],
             field_scale: 1.,
         };
@@ -218,7 +222,7 @@ impl State {
                 density: MG * f,
                 velocity: [-0.06 * s * sin, 0., 0.],
                 pressure: PRESSURE * f.powf(GAMMA),
-                magnetic: [0.; 3],
+                magnetic: mean_field,
             };
             Ok(CellState3 {
                 conserved: eos.conservative(q)?.map(|x| x * cell.volume),
@@ -226,6 +230,11 @@ impl State {
                 phi: 0.,
             })
         })?;
+        Ok((gas, points))
+    }
+
+    fn new(setup: Setup) -> Result<Self> {
+        let (gas, points) = Self::seed(setup, [0.; 3])?;
         let gas = MovingSteps3::new(gas, MOTION, setup.time(setup.steps)?, WIDTH, 100_000)?;
         Ok(Self {
             gas,
@@ -237,31 +246,35 @@ impl State {
 
     // The native moving checkpoint covers the gas, clocks, motion and metadata
     // under one digest. Observation flags do not affect the evolution identity.
-    fn save(&self) -> Result<Vec<u8>> {
+    fn metadata(tag: &str, setup: Setup, step: usize, points: &[Point]) -> Vec<u8> {
         let mut w = Encoder::new();
-        w.string("volume-expansion-v1");
-        w.boolean(self.setup.expanding);
-        w.boolean(self.setup.offset);
-        w.usize(self.setup.pm);
-        w.usize(self.setup.steps);
-        w.usize(self.step);
-        w.float(self.setup.a(self.step));
-        w.usize(self.points.len());
-        for p in &self.points {
+        w.string(tag);
+        w.boolean(setup.expanding);
+        w.boolean(setup.offset);
+        w.usize(setup.pm);
+        w.usize(setup.steps);
+        w.usize(step);
+        w.float(setup.a(step));
+        w.usize(points.len());
+        for p in points {
             w.u64(p.id().entity().namespace());
             w.u64(p.id().entity().counter());
             w.float(p.mass());
             w.floats(&p.position());
             w.floats(&p.canonical_momentum());
         }
-        self.gas.checkpoint_bytes(&w.finish())
+        w.finish()
     }
 
-    fn restore(setup: Setup, bytes: &[u8]) -> Result<Self> {
-        let (gas, metadata) = MovingSteps3::from_checkpoint(bytes)?;
-        let mut r = Decoder::new(&metadata);
+    fn read_metadata(
+        tag: &str,
+        setup: Setup,
+        time: f64,
+        metadata: &[u8],
+    ) -> Result<(usize, Vec<Point>)> {
+        let mut r = Decoder::new(metadata);
         check(
-            r.string()? == "volume-expansion-v1"
+            r.string()? == tag
                 && r.boolean()? == setup.expanding
                 && r.boolean()? == setup.offset
                 && r.usize()? == setup.pm
@@ -273,8 +286,7 @@ impl State {
             step <= setup.steps
                 && r.float()? == setup.a(step)
                 && r.usize()? == N
-                && gas.pending_cells() == 0
-                && gas.synchronized().time() == setup.time(step)?,
+                && time == setup.time(step)?,
             "wrong checkpoint clock or inventory",
         )?;
         let mut points = Vec::new();
@@ -296,6 +308,30 @@ impl State {
             )?);
         }
         r.finish()?;
+        Ok((step, points))
+    }
+
+    fn save(&self) -> Result<Vec<u8>> {
+        self.gas.checkpoint_bytes(&Self::metadata(
+            "volume-expansion-v1",
+            self.setup,
+            self.step,
+            &self.points,
+        ))
+    }
+
+    fn restore(setup: Setup, bytes: &[u8]) -> Result<Self> {
+        let (gas, metadata) = MovingSteps3::from_checkpoint(bytes)?;
+        check(
+            gas.pending_cells() == 0,
+            "wrong checkpoint clock or inventory",
+        )?;
+        let (step, points) = Self::read_metadata(
+            "volume-expansion-v1",
+            setup,
+            gas.synchronized().time(),
+            &metadata,
+        )?;
         let state = Self {
             gas,
             points,
@@ -501,12 +537,7 @@ fn run(setup: Setup, policy: Option<sampling::Policy>) -> Result<()> {
             }
         }
     }
-    let rss = std::fs::read_to_string("/proc/self/status")?
-        .lines()
-        .find_map(|s| s.strip_prefix("VmHWM:"))
-        .and_then(|v| v.trim().strip_suffix(" kB"))
-        .ok_or("missing Linux high-water mark")?
-        .parse::<usize>()?;
+    let rss = peak_kib()?;
     let measure::Totals {
         work_error,
         mass_error,
@@ -522,9 +553,22 @@ fn run(setup: Setup, policy: Option<sampling::Policy>) -> Result<()> {
     Ok(())
 }
 
+fn peak_kib() -> Result<usize> {
+    Ok(std::fs::read_to_string("/proc/self/status")?
+        .lines()
+        .find_map(|s| s.strip_prefix("VmHWM:"))
+        .and_then(|v| v.trim().strip_suffix(" kB"))
+        .ok_or("missing Linux high-water mark")?
+        .parse()?)
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let fields = args.iter().map(String::as_str).collect::<Vec<_>>();
+    if let ["magnetic", rest @ ..] = fields.as_slice() {
+        let case = magnetic::Case::parse(rest)?;
+        return mhd_parallel::with_threads(1, || magnetic::run(case))?;
+    }
     let (setup, policy) = if let ["sites", rest @ ..] = fields.as_slice() {
         let (setup, p) = sampling::Policy::parse(rest)?;
         (setup, Some(p))

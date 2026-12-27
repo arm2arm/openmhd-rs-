@@ -2,16 +2,21 @@
 use super::*;
 
 pub(super) fn row(out: &mut String, head: &str, keys: &str, values: &[f64]) -> Result<()> {
+    out.push_str(head);
+    columns(out, keys, values)?;
+    out.push('\n');
+    Ok(())
+}
+
+fn columns(out: &mut String, keys: &str, values: &[f64]) -> Result<()> {
     check(
         keys.split_whitespace().count() == values.len(),
         "diagnostic schema",
     )?;
-    out.push_str(head);
     for (key, x) in keys.split_whitespace().zip(values) {
         check(x.is_finite(), "nonfinite diagnostic")?;
         write!(out, " {key}={x:.17e}")?;
     }
-    out.push('\n');
     Ok(())
 }
 
@@ -201,11 +206,27 @@ pub(super) struct Sample {
 
 impl Sample {
     pub fn read(state: &State) -> Result<Self> {
-        let gas = state.gas.synchronized();
-        let i = state.step;
-        let a = state.setup.a(i);
+        Self::snapshot(
+            state.gas.synchronized(),
+            &state.points,
+            state.setup,
+            state.step,
+            &digest(&state.save()?),
+            None,
+        )
+    }
+
+    pub(super) fn snapshot(
+        gas: &PeriodicMhd3,
+        points: &[Point],
+        setup: Setup,
+        i: usize,
+        sha: &str,
+        fields: Option<&magnetic::Fields>,
+    ) -> Result<Self> {
+        let a = setup.a(i);
         check(
-            gas.cells().len() == N && gas.geometry().cells().len() == N && state.points.len() == N,
+            gas.cells().len() == N && gas.geometry().cells().len() == N && points.len() == N,
             "synchronized inventory",
         )?;
         let mut body = String::new();
@@ -225,9 +246,10 @@ impl Sample {
             check(
                 c.generator.id.entity() == EntityId::new(1, id as u64)
                     && c.incidences.len() == 6
-                    && cell.potential == [0.; 3]
-                    && cell.phi == 0.
-                    && gas.field()[id] == [0.; 3]
+                    && (fields.is_some_and(|f| f.guide)
+                        || (cell.potential == [0.; 3]
+                            && cell.phi == 0.
+                            && gas.field()[id] == [0.; 3]))
                     && q.density > 0.
                     && q.pressure > 0.,
                 "invalid product-cell state",
@@ -254,16 +276,24 @@ impl Sample {
             entropy += m * (q.pressure.ln() - GAMMA * q.density.ln());
             q_max = q_max.max(norm(q.velocity));
             volume_change = volume_change.max((c.volume * N as f64 - 1.).abs());
-            row(
+            write!(body, "GAS i={i} id={id}")?;
+            columns(
                 &mut body,
-                &format!("GAS i={i} id={id}"),
                 "x y z cx cy cz volume width mass px py pz energy pressure",
                 &[
                     x, y, z, cx, cy, cz, c.volume, width, m, px, py, pz, e, q.pressure,
                 ],
             )?;
+            if let Some(fields) = fields {
+                columns(
+                    &mut body,
+                    "ax ay az phi bx by bz wx wy wz div_ls div_face div_limited",
+                    &fields.cells[id],
+                )?;
+            }
+            body.push('\n');
         }
-        for (id, point) in state.points.iter().enumerate() {
+        for (id, point) in points.iter().enumerate() {
             let m = point.mass();
             let q = point.canonical_momentum();
             let [x, y, z] = point.position();
@@ -293,16 +323,15 @@ impl Sample {
             (mg / MG - 1.).abs() <= 1e-10 && (md / MD - 1.).abs() <= 1e-10 && norm(p) <= 1e-10,
             "mass or combined momentum",
         )?;
-        if !state.setup.offset {
+        if !setup.offset {
             check(
                 rho_error.max(p_error).max(q_max) <= 1e-10,
                 "homogeneous gas or particle drift",
             )?;
         }
-        let mut text = String::new();
-        row(
+        let mut text = format!("STATE i={i} sha={sha}");
+        columns(
             &mut text,
-            &format!("STATE i={i} sha={}", digest(&state.save()?)),
             "tau a mg md px py pz eg kd rho_min p_min p_phys_min rho_error p_error q_max entropy volume_change gas_cos gas_sin dm_cos dm_sin",
             &[
                 gas.time(),
@@ -328,6 +357,14 @@ impl Sample {
                 dm_mode[1] / md,
             ],
         )?;
+        if let Some(fields) = fields {
+            columns(
+                &mut text,
+                "bx by bz eb div_ls div_face div_limited",
+                &fields.summary,
+            )?;
+        }
+        text.push('\n');
         text.push_str(&body);
         Ok(Self {
             text,
