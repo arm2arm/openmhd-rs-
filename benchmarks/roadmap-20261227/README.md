@@ -10,6 +10,9 @@ collapse failures and replicated M3 state remain on record.
 
 ## Three open issues
 
+The matched power and halo limits of issue 66 [passed later that day](../cosmology/nonlinear-clock/MATCHED.md)
+with adaptive steps.
+
 Issue 15 was [closed later that day](../gravity/ISSUE_15.md) on a magnetized slab.
 Its open part moved to [issue 492](https://github.com/arm2arm/openmhd-rs-/issues/492).
 
@@ -99,7 +102,8 @@ diffusion coefficient. The [two-stream experiment](../discs/dust-flux/lanes/RESU
 recovered the predicted sign reversal on both grids in a controlled
 flow with a measurable concentration gradient.
 
-**C1 · three items.** Force and clock convergence on the matched
+**C1 · three items.** Two of them were [closed later that day](../cosmology/nonlinear-clock/MATCHED.md).
+Force and clock convergence on the matched
 conditions, adaptive evolution over the full history and the
 power and halo comparison are separate requirements. Keep the
 [50.37% softening response](../cosmology/nonlinear-clock/softening/RESULTS.md)

@@ -1,0 +1,2828 @@
+{
+  "comparisons": {
+    "coarse_fine": {
+      "bands": 12,
+      "haloes_passed": true,
+      "haloes_required": true,
+      "passed": true,
+      "passing_bands": 12
+    },
+    "coarse_local": {
+      "bands": 12,
+      "haloes_passed": true,
+      "haloes_required": true,
+      "passed": true,
+      "passing_bands": 12
+    },
+    "fine_joint": {
+      "bands": 12,
+      "haloes_passed": true,
+      "haloes_required": true,
+      "passed": true,
+      "passing_bands": 12
+    },
+    "gadget_force": {
+      "bands": 12,
+      "haloes_passed": null,
+      "haloes_required": false,
+      "passed": true,
+      "passing_bands": 12
+    },
+    "gadget_time": {
+      "bands": 12,
+      "haloes_passed": true,
+      "haloes_required": true,
+      "passed": true,
+      "passing_bands": 12
+    },
+    "local_joint": {
+      "bands": 12,
+      "haloes_passed": true,
+      "haloes_required": true,
+      "passed": true,
+      "passing_bands": 12
+    },
+    "matched": {
+      "bands": 12,
+      "haloes_passed": true,
+      "haloes_required": true,
+      "passed": true,
+      "passing_bands": 12
+    },
+    "mesh_joint": {
+      "bands": 12,
+      "haloes_passed": true,
+      "haloes_required": false,
+      "passed": true,
+      "passing_bands": 12
+    }
+  },
+  "epochs": [
+    {
+      "archived_controls": {
+        "gadget_force": {
+          "candidate": "gadget-time",
+          "haloes": null,
+          "policy": "gadget_force",
+          "power": [
+            {
+              "candidate_power": 484.18468613474914,
+              "coherence": 0.9999999959941415,
+              "cross_power": 484.23476588926576,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 484.28485470353974,
+              "relative_difference": 0.0002068381197919411,
+              "resolved": true,
+              "signed_difference": -0.0002068381197919411
+            },
+            {
+              "candidate_power": 180.43199211000535,
+              "coherence": 0.9999999093830075,
+              "cross_power": 180.48642177276705,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 180.5409005750915,
+              "relative_difference": 0.0006032343072358559,
+              "resolved": true,
+              "signed_difference": -0.0006032343072358559
+            },
+            {
+              "candidate_power": 84.76643520943617,
+              "coherence": 0.9999991182558464,
+              "cross_power": 84.80366903414664,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 84.84106883005532,
+              "relative_difference": 0.0008796874161103307,
+              "resolved": true,
+              "signed_difference": -0.0008796874161103307
+            },
+            {
+              "candidate_power": 53.36904329794063,
+              "coherence": 0.9999955007558273,
+              "cross_power": 53.38821474529884,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 53.40787366855088,
+              "relative_difference": 0.000727053296508906,
+              "resolved": true,
+              "signed_difference": -0.000727053296508906
+            }
+          ],
+          "reference": "gadget-force"
+        },
+        "gadget_time": {
+          "candidate": "gadget-base",
+          "haloes": null,
+          "policy": "gadget_time",
+          "power": [
+            {
+              "candidate_power": 484.1558997084797,
+              "coherence": 0.9999999540152579,
+              "cross_power": 484.17027044323066,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 484.18468613474914,
+              "relative_difference": 5.9453400931053224e-05,
+              "resolved": true,
+              "signed_difference": -5.9453400931053224e-05
+            },
+            {
+              "candidate_power": 180.43093489698225,
+              "coherence": 0.9999996199467891,
+              "cross_power": 180.43139492916242,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 180.43199211000535,
+              "relative_difference": 5.859343516267934e-06,
+              "resolved": true,
+              "signed_difference": -5.859343516267934e-06
+            },
+            {
+              "candidate_power": 84.76954957997766,
+              "coherence": 0.999998284595092,
+              "cross_power": 84.76784696897403,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 84.76643520943617,
+              "relative_difference": 3.674061005165541e-05,
+              "resolved": true,
+              "signed_difference": 3.674061005165541e-05
+            },
+            {
+              "candidate_power": 53.37955719164395,
+              "coherence": 0.9999932101813568,
+              "cross_power": 53.37393758409131,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 53.36904329794063,
+              "relative_difference": 0.00019700360084451418,
+              "resolved": true,
+              "signed_difference": 0.00019700360084451418
+            }
+          ],
+          "reference": "gadget-time"
+        }
+      },
+      "pairs": {
+        "coarse_fine": {
+          "candidate": "coarse",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 87130,
+            "common_pairs": 287107,
+            "counts": [
+              39,
+              10,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "entered": 793,
+            "left": 529,
+            "lost_pairs": 47969,
+            "particles": 5563,
+            "reference_pairs": 335076,
+            "same_group_pairs": 374237
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 484.3809177150858,
+              "coherence": 0.999999998422949,
+              "cross_power": 484.3802601161479,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 484.3796040458854,
+              "relative_difference": 2.7120654739754e-06,
+              "resolved": true,
+              "signed_difference": 2.7120654739754e-06
+            },
+            {
+              "candidate_power": 180.67700802819627,
+              "coherence": 0.9999999286392319,
+              "cross_power": 180.67855686105185,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 180.6801314941296,
+              "relative_difference": 1.7287268431198655e-05,
+              "resolved": true,
+              "signed_difference": -1.7287268431198655e-05
+            },
+            {
+              "candidate_power": 84.9495837515015,
+              "coherence": 0.9999990926404996,
+              "cross_power": 84.95358943527472,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 84.95774948230292,
+              "relative_difference": 9.611519668506485e-05,
+              "resolved": true,
+              "signed_difference": -9.611519668506485e-05
+            },
+            {
+              "candidate_power": 53.49532050731082,
+              "coherence": 0.9999947437583757,
+              "cross_power": 53.49773114716614,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 53.50070431943105,
+              "relative_difference": 0.00010063067745957888,
+              "resolved": true,
+              "signed_difference": -0.00010063067745957888
+            }
+          ],
+          "reference": "fine"
+        },
+        "coarse_local": {
+          "candidate": "coarse",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 84245,
+            "common_pairs": 289992,
+            "counts": [
+              39,
+              10,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "entered": 693,
+            "left": 551,
+            "lost_pairs": 46994,
+            "particles": 5563,
+            "reference_pairs": 336986,
+            "same_group_pairs": 374237
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 484.3809177150858,
+              "coherence": 0.9999999976813588,
+              "cross_power": 484.3804080839768,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 484.37990069961046,
+              "relative_difference": 2.099623609197465e-06,
+              "resolved": true,
+              "signed_difference": 2.099623609197465e-06
+            },
+            {
+              "candidate_power": 180.67700802819627,
+              "coherence": 0.9999999074355236,
+              "cross_power": 180.6771961741331,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 180.67741776888545,
+              "relative_difference": 2.2678024417244202e-06,
+              "resolved": true,
+              "signed_difference": -2.2678024417244202e-06
+            },
+            {
+              "candidate_power": 84.9495837515015,
+              "coherence": 0.9999989155739845,
+              "cross_power": 84.9491691713095,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 84.9489388347194,
+              "relative_difference": 7.591816813201646e-06,
+              "resolved": true,
+              "signed_difference": 7.591816813201646e-06
+            },
+            {
+              "candidate_power": 53.49532050731082,
+              "coherence": 0.9999936157288273,
+              "cross_power": 53.494259550142935,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 53.493881650729435,
+              "relative_difference": 2.6897591593355585e-05,
+              "resolved": true,
+              "signed_difference": 2.6897591593355585e-05
+            }
+          ],
+          "reference": "local"
+        },
+        "fine_joint": {
+          "candidate": "fine",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 56369,
+            "common_pairs": 278707,
+            "counts": [
+              39,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "entered": 654,
+            "left": 537,
+            "lost_pairs": 57293,
+            "particles": 5299,
+            "reference_pairs": 336000,
+            "same_group_pairs": 335076
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 484.3796040458854,
+              "coherence": 0.9999999989428728,
+              "cross_power": 484.3800809299934,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 484.38055883867463,
+              "relative_difference": 1.9711624915652592e-06,
+              "resolved": true,
+              "signed_difference": -1.9711624915652592e-06
+            },
+            {
+              "candidate_power": 180.6801314941296,
+              "coherence": 0.9999999441494339,
+              "cross_power": 180.6784676162756,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 180.67682393554946,
+              "relative_difference": 1.8306490606301296e-05,
+              "resolved": true,
+              "signed_difference": 1.8306490606301296e-05
+            },
+            {
+              "candidate_power": 84.95774948230292,
+              "coherence": 0.999999284894223,
+              "cross_power": 84.95569102725817,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 84.95375412388532,
+              "relative_difference": 4.7029804142173504e-05,
+              "resolved": true,
+              "signed_difference": 4.7029804142173504e-05
+            },
+            {
+              "candidate_power": 53.50070431943105,
+              "coherence": 0.9999959847413439,
+              "cross_power": 53.49955465881364,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 53.498834645356226,
+              "relative_difference": 3.4947940216190077e-05,
+              "resolved": true,
+              "signed_difference": 3.4947940216190077e-05
+            }
+          ],
+          "reference": "joint"
+        },
+        "local_joint": {
+          "candidate": "local",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 51276,
+            "common_pairs": 285710,
+            "counts": [
+              42,
+              9,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "entered": 674,
+            "left": 435,
+            "lost_pairs": 50290,
+            "particles": 5421,
+            "reference_pairs": 336000,
+            "same_group_pairs": 336986
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 484.37990069961046,
+              "coherence": 0.9999999987526381,
+              "cross_power": 484.3802291648333,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 484.38055883867463,
+              "relative_difference": 1.3587231200151706e-06,
+              "resolved": true,
+              "signed_difference": -1.3587231200151706e-06
+            },
+            {
+              "candidate_power": 180.67741776888545,
+              "coherence": 0.9999999541348905,
+              "cross_power": 180.67711256519755,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 180.67682393554946,
+              "relative_difference": 3.286715601014123e-06,
+              "resolved": true,
+              "signed_difference": 3.286715601014123e-06
+            },
+            {
+              "candidate_power": 84.9489388347194,
+              "coherence": 0.9999994344888493,
+              "cross_power": 84.95129840425061,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 84.95375412388532,
+              "relative_difference": 5.6681299320793244e-05,
+              "resolved": true,
+              "signed_difference": -5.6681299320793244e-05
+            },
+            {
+              "candidate_power": 53.493881650729435,
+              "coherence": 0.9999968314769959,
+              "cross_power": 53.496188586279565,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 53.498834645356226,
+              "relative_difference": 9.258135545608948e-05,
+              "resolved": true,
+              "signed_difference": -9.258135545608948e-05
+            }
+          ],
+          "reference": "joint"
+        },
+        "matched": {
+          "candidate": "joint",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 61496,
+            "common_pairs": 274504,
+            "counts": [
+              37,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "entered": 726,
+            "left": 523,
+            "lost_pairs": 48612,
+            "particles": 5182,
+            "reference_pairs": 323116,
+            "same_group_pairs": 336000
+          },
+          "policy": "matched",
+          "power": [
+            {
+              "candidate_power": 484.38055883867463,
+              "coherence": 0.999999893492627,
+              "cross_power": 484.33265282221123,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 484.28485470353974,
+              "relative_difference": 0.0001976195088599919,
+              "resolved": true,
+              "signed_difference": 0.0001976195088599919
+            },
+            {
+              "candidate_power": 180.67682393554946,
+              "coherence": 0.9999994996393541,
+              "cross_power": 180.60875909903925,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 180.5409005750915,
+              "relative_difference": 0.0007528674113455036,
+              "resolved": true,
+              "signed_difference": 0.0007528674113455036
+            },
+            {
+              "candidate_power": 84.95375412388532,
+              "coherence": 0.9999980664324886,
+              "cross_power": 84.89722862606976,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 84.84106883005533,
+              "relative_difference": 0.001328192765412961,
+              "resolved": true,
+              "signed_difference": 0.001328192765412961
+            },
+            {
+              "candidate_power": 53.498834645356226,
+              "coherence": 0.9999929560368646,
+              "cross_power": 53.45295828522019,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 53.40787366855089,
+              "relative_difference": 0.001703137956209133,
+              "resolved": true,
+              "signed_difference": 0.001703137956209133
+            }
+          ],
+          "reference": "gadget-force"
+        },
+        "mesh_joint": {
+          "candidate": "mesh",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 65358,
+            "common_pairs": 271290,
+            "counts": [
+              37,
+              10,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "entered": 691,
+            "left": 661,
+            "lost_pairs": 64710,
+            "particles": 5212,
+            "reference_pairs": 336000,
+            "same_group_pairs": 336648
+          },
+          "policy": "rust_mesh",
+          "power": [
+            {
+              "candidate_power": 484.37698841001725,
+              "coherence": 0.9999999973676451,
+              "cross_power": 484.3787723459993,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 484.38055883867463,
+              "relative_difference": 7.371122957455789e-06,
+              "resolved": true,
+              "signed_difference": -7.371122957455789e-06
+            },
+            {
+              "candidate_power": 180.67300524204305,
+              "coherence": 0.9999998691619898,
+              "cross_power": 180.6748909395611,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 180.67682393554946,
+              "relative_difference": 2.1135491665380535e-05,
+              "resolved": true,
+              "signed_difference": -2.1135491665380535e-05
+            },
+            {
+              "candidate_power": 84.95333301351768,
+              "coherence": 0.9999984547605477,
+              "cross_power": 84.95341229487343,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 84.95375412388532,
+              "relative_difference": 4.956936535460699e-06,
+              "resolved": true,
+              "signed_difference": -4.956936535460699e-06
+            },
+            {
+              "candidate_power": 53.49750379102418,
+              "coherence": 0.9999913613333113,
+              "cross_power": 53.49770706119951,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 53.498834645356226,
+              "relative_difference": 2.487632377168314e-05,
+              "resolved": true,
+              "signed_difference": -2.487632377168314e-05
+            }
+          ],
+          "reference": "joint"
+        }
+      },
+      "scale_factor": 0.3535533905932738,
+      "snapshots": {
+        "coarse": {
+          "case": "coarse",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 1.4426950408889635e-05,
+                "groups": 10,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 2.8853900817779268e-06,
+                "groups": 2,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 5.626510659466957e-05,
+                "groups": 39,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 208895
+          },
+          "epoch": 1,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "303cae75350c9cc1e02a0686a0b052e429b075b9bce4fac314cdd25e10f31b78",
+          "snapshot": "30718179828296ee14ad2a049021e35345ffc3a9722ac26110ed57e60bd7d889"
+        },
+        "fine": {
+          "case": "fine",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 1.4426950408889635e-05,
+                "groups": 10,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 1.4426950408889634e-06,
+                "groups": 1,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 5.626510659466957e-05,
+                "groups": 39,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 208991
+          },
+          "epoch": 1,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "991db597fd826cb8e4a3e6a10d92de27c2ca93ca5e0148ce010e6fcb3db9ac84",
+          "snapshot": "3b13e289281615b07628df5605ac350f722a0da1c8837d61e7f2f33761ba03e7"
+        },
+        "gadget-force": {
+          "case": "gadget-force",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 1.4426950408889635e-05,
+                "groups": 10,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 1.4426950408889634e-06,
+                "groups": 1,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 5.049432643111372e-05,
+                "groups": 35,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 208999
+          },
+          "epoch": 1,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "dae6f311f626721a7f48fcbf3ae56d5f568ecdd0f1b43d41397c817261eff056",
+          "snapshot": "7e0a5a797179f382596adad032dd96ebdf52794224f90a7b2713a75905e636a7"
+        },
+        "joint": {
+          "case": "joint",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 1.4426950408889635e-05,
+                "groups": 10,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 1.4426950408889634e-06,
+                "groups": 1,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 5.337971651289165e-05,
+                "groups": 37,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 208936
+          },
+          "epoch": 1,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "c2cb328398417daf0cd3b102ef120b25cbe785650901721a8fba8f4f6fb56b91",
+          "snapshot": "91ae982089d8679cb5bfc818b5b1c7537ac149e60420358f87ab3f40343df9f0"
+        },
+        "local": {
+          "case": "local",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 1.2984255368000671e-05,
+                "groups": 9,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 1.4426950408889634e-06,
+                "groups": 1,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 6.0593191717336465e-05,
+                "groups": 42,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 208917
+          },
+          "epoch": 1,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "4fdf091de526ddc8e7b23be21695f01bdef619542f842657a6a6d24cdfd2490c",
+          "snapshot": "7c925b3784b8557f7b7f8e7ec88cc222956eead30c9b1b09c87d11479c74f341"
+        },
+        "mesh": {
+          "case": "mesh",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 1.4426950408889635e-05,
+                "groups": 10,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 1.4426950408889634e-06,
+                "groups": 1,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 5.337971651289165e-05,
+                "groups": 37,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 209019
+          },
+          "epoch": 1,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "a0f16034a9fe0ce8bc9551d36dddf288baf8edeb3e4a3e732a62b19bc6ac4094",
+          "snapshot": "4e18b535ca856a71b1401e6ea36ea5955767b0ac117899207572296f18039dcf"
+        }
+      }
+    },
+    {
+      "archived_controls": {
+        "gadget_force": {
+          "candidate": "gadget-time",
+          "haloes": null,
+          "policy": "gadget_force",
+          "power": [
+            {
+              "candidate_power": 1180.9421656937186,
+              "coherence": 0.9999999768894227,
+              "cross_power": 1181.1253594040863,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 1181.3086361338358,
+              "relative_difference": 0.00031022412679260203,
+              "resolved": true,
+              "signed_difference": -0.00031022412679260203
+            },
+            {
+              "candidate_power": 494.57127781493267,
+              "coherence": 0.9999993561512143,
+              "cross_power": 494.78385891796523,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 494.99716880097856,
+              "relative_difference": 0.0008603907514814768,
+              "resolved": true,
+              "signed_difference": -0.0008603907514814768
+            },
+            {
+              "candidate_power": 282.72625788757983,
+              "coherence": 0.9999939897051774,
+              "cross_power": 282.8940725284819,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 283.0653893798936,
+              "relative_difference": 0.0011980676728323703,
+              "resolved": true,
+              "signed_difference": -0.0011980676728323703
+            },
+            {
+              "candidate_power": 197.9073848278088,
+              "coherence": 0.9999689495430379,
+              "cross_power": 198.04800163129931,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 198.20102661939328,
+              "relative_difference": 0.0014815351695849355,
+              "resolved": true,
+              "signed_difference": -0.0014815351695849355
+            }
+          ],
+          "reference": "gadget-force"
+        },
+        "gadget_time": {
+          "candidate": "gadget-base",
+          "haloes": null,
+          "policy": "gadget_time",
+          "power": [
+            {
+              "candidate_power": 1180.8129086771032,
+              "coherence": 0.9999999368007902,
+              "cross_power": 1180.87746078635,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 1180.9421656937186,
+              "relative_difference": 0.00010945245277060867,
+              "resolved": true,
+              "signed_difference": -0.00010945245277060867
+            },
+            {
+              "candidate_power": 494.57138633297836,
+              "coherence": 0.9999990412834965,
+              "cross_power": 494.5708579202543,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 494.57127781493267,
+              "relative_difference": 2.1941841454875544e-07,
+              "resolved": true,
+              "signed_difference": 2.1941841454875544e-07
+            },
+            {
+              "candidate_power": 282.77159918688966,
+              "coherence": 0.9999923422462894,
+              "cross_power": 282.74676240672505,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 282.72625788757983,
+              "relative_difference": 0.00016037173076388633,
+              "resolved": true,
+              "signed_difference": 0.00016037173076388633
+            },
+            {
+              "candidate_power": 197.99467605451002,
+              "coherence": 0.99996309926306,
+              "cross_power": 197.94372109079214,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 197.9073848278088,
+              "relative_difference": 0.00044107109382074405,
+              "resolved": true,
+              "signed_difference": 0.00044107109382074405
+            }
+          ],
+          "reference": "gadget-time"
+        }
+      },
+      "pairs": {
+        "coarse_fine": {
+          "candidate": "coarse",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 767570,
+            "common_pairs": 3230103,
+            "counts": [
+              130,
+              39,
+              20,
+              7,
+              0,
+              0,
+              0
+            ],
+            "entered": 3627,
+            "left": 3746,
+            "lost_pairs": 707050,
+            "particles": 29938,
+            "reference_pairs": 3937153,
+            "same_group_pairs": 3997673
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 1181.8492285210232,
+              "coherence": 0.9999999871543073,
+              "cross_power": 1181.8676273868334,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 1181.8860569033645,
+              "relative_difference": 3.1160687721354385e-05,
+              "resolved": true,
+              "signed_difference": -3.1160687721354385e-05
+            },
+            {
+              "candidate_power": 495.5831339998046,
+              "coherence": 0.9999992987905869,
+              "cross_power": 495.6266960605661,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 495.67095708849746,
+              "relative_difference": 0.00017718021892731972,
+              "resolved": true,
+              "signed_difference": -0.00017718021892731972
+            },
+            {
+              "candidate_power": 283.5904381218728,
+              "coherence": 0.9999938127433887,
+              "cross_power": 283.62702076340867,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 283.66711835568503,
+              "relative_difference": 0.0002703176676123187,
+              "resolved": true,
+              "signed_difference": -0.0002703176676123187
+            },
+            {
+              "candidate_power": 198.4231175597047,
+              "coherence": 0.9999711254836808,
+              "cross_power": 198.53765948906624,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 198.66374001219026,
+              "relative_difference": 0.0012112046842105428,
+              "resolved": true,
+              "signed_difference": -0.0012112046842105428
+            }
+          ],
+          "reference": "fine"
+        },
+        "coarse_local": {
+          "candidate": "coarse",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 806313,
+            "common_pairs": 3191360,
+            "counts": [
+              130,
+              39,
+              20,
+              7,
+              0,
+              0,
+              0
+            ],
+            "entered": 3840,
+            "left": 3777,
+            "lost_pairs": 721371,
+            "particles": 29938,
+            "reference_pairs": 3912731,
+            "same_group_pairs": 3997673
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 1181.8492285210232,
+              "coherence": 0.9999999877357711,
+              "cross_power": 1181.8541180427849,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 1181.8590365739544,
+              "relative_difference": 8.298834825226642e-06,
+              "resolved": true,
+              "signed_difference": -8.298834825226642e-06
+            },
+            {
+              "candidate_power": 495.5831339998046,
+              "coherence": 0.9999994916874986,
+              "cross_power": 495.62696074097795,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 495.6712952696595,
+              "relative_difference": 0.0001778623670489754,
+              "resolved": true,
+              "signed_difference": -0.0001778623670489754
+            },
+            {
+              "candidate_power": 283.5904381218728,
+              "coherence": 0.9999940527725409,
+              "cross_power": 283.64022825460967,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 283.6934014973687,
+              "relative_difference": 0.000362938915577371,
+              "resolved": true,
+              "signed_difference": -0.000362938915577371
+            },
+            {
+              "candidate_power": 198.4231175597047,
+              "coherence": 0.9999695751803019,
+              "cross_power": 198.5118409412967,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 198.61268932154613,
+              "relative_difference": 0.0009544796079695717,
+              "resolved": true,
+              "signed_difference": -0.0009544796079695717
+            }
+          ],
+          "reference": "local"
+        },
+        "fine_joint": {
+          "candidate": "fine",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 756434,
+            "common_pairs": 3180719,
+            "counts": [
+              136,
+              39,
+              19,
+              7,
+              0,
+              0,
+              0
+            ],
+            "entered": 4122,
+            "left": 3595,
+            "lost_pairs": 720748,
+            "particles": 30057,
+            "reference_pairs": 3901467,
+            "same_group_pairs": 3937153
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 1181.8860569033645,
+              "coherence": 0.9999999837396425,
+              "cross_power": 1181.8698561260908,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 1181.853694005617,
+              "relative_difference": 2.7383167571226608e-05,
+              "resolved": true,
+              "signed_difference": 2.7383167571226608e-05
+            },
+            {
+              "candidate_power": 495.67095708849746,
+              "coherence": 0.9999993573260342,
+              "cross_power": 495.61345277736433,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 495.5565920999191,
+              "relative_difference": 0.0002307808843662329,
+              "resolved": true,
+              "signed_difference": 0.0002307808843662329
+            },
+            {
+              "candidate_power": 283.66711835568503,
+              "coherence": 0.9999926638662516,
+              "cross_power": 283.58866244010704,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 283.5143880073442,
+              "relative_difference": 0.0005387040474886806,
+              "resolved": true,
+              "signed_difference": 0.0005387040474886806
+            },
+            {
+              "candidate_power": 198.66374001219026,
+              "coherence": 0.9999691611765057,
+              "cross_power": 198.53431722916542,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 198.41721647908878,
+              "relative_difference": 0.0012424503149275345,
+              "resolved": true,
+              "signed_difference": 0.0012424503149275345
+            }
+          ],
+          "reference": "joint"
+        },
+        "local_joint": {
+          "candidate": "local",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 730075,
+            "common_pairs": 3182656,
+            "counts": [
+              132,
+              42,
+              17,
+              7,
+              0,
+              0,
+              0
+            ],
+            "entered": 3686,
+            "left": 3341,
+            "lost_pairs": 718811,
+            "particles": 29875,
+            "reference_pairs": 3901467,
+            "same_group_pairs": 3912731
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 1181.8590365739544,
+              "coherence": 0.999999988692292,
+              "cross_power": 1181.85635192268,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 1181.853694005617,
+              "relative_difference": 4.520498911642079e-06,
+              "resolved": true,
+              "signed_difference": 4.520498911642079e-06
+            },
+            {
+              "candidate_power": 495.6712952696595,
+              "coherence": 0.9999995234541476,
+              "cross_power": 495.61370418370865,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 495.5565920999191,
+              "relative_difference": 0.00023146331129275666,
+              "resolved": true,
+              "signed_difference": 0.00023146331129275666
+            },
+            {
+              "candidate_power": 283.6934014973687,
+              "coherence": 0.9999947712164942,
+              "cross_power": 283.6023977246846,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 283.5143880073442,
+              "relative_difference": 0.0006314088370704685,
+              "resolved": true,
+              "signed_difference": 0.0006314088370704685
+            },
+            {
+              "candidate_power": 198.61268932154613,
+              "coherence": 0.9999754126046803,
+              "cross_power": 198.51004787561493,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 198.41721647908878,
+              "relative_difference": 0.0009851606928370504,
+              "resolved": true,
+              "signed_difference": 0.0009851606928370504
+            }
+          ],
+          "reference": "joint"
+        },
+        "matched": {
+          "candidate": "joint",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 783236,
+            "common_pairs": 3118231,
+            "counts": [
+              126,
+              41,
+              19,
+              7,
+              0,
+              0,
+              0
+            ],
+            "entered": 3726,
+            "left": 3873,
+            "lost_pairs": 763156,
+            "particles": 29530,
+            "reference_pairs": 3881387,
+            "same_group_pairs": 3901467
+          },
+          "policy": "matched",
+          "power": [
+            {
+              "candidate_power": 1181.853694005617,
+              "coherence": 0.9999998598584183,
+              "cross_power": 1181.5809680519956,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 1181.3086361338355,
+              "relative_difference": 0.0004614017498130174,
+              "resolved": true,
+              "signed_difference": 0.0004614017498130174
+            },
+            {
+              "candidate_power": 495.5565920999191,
+              "coherence": 0.9999987257437973,
+              "cross_power": 495.27617035619073,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 494.99716880097833,
+              "relative_difference": 0.0011301545426933846,
+              "resolved": true,
+              "signed_difference": 0.0011301545426933846
+            },
+            {
+              "candidate_power": 283.5143880073442,
+              "coherence": 0.9999916290290907,
+              "cross_power": 283.28742832821865,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 283.06538937989336,
+              "relative_difference": 0.0015862010839067242,
+              "resolved": true,
+              "signed_difference": 0.0015862010839067242
+            },
+            {
+              "candidate_power": 198.41721647908878,
+              "coherence": 0.9999609968460925,
+              "cross_power": 198.30135740884486,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 198.20102661939336,
+              "relative_difference": 0.0010907605443970514,
+              "resolved": true,
+              "signed_difference": 0.0010907605443970514
+            }
+          ],
+          "reference": "gadget-force"
+        },
+        "mesh_joint": {
+          "candidate": "mesh",
+          "haloes": null,
+          "membership": {
+            "added_pairs": 810437,
+            "common_pairs": 3129701,
+            "counts": [
+              137,
+              43,
+              18,
+              7,
+              0,
+              0,
+              0
+            ],
+            "entered": 4589,
+            "left": 3698,
+            "lost_pairs": 771766,
+            "particles": 30421,
+            "reference_pairs": 3901467,
+            "same_group_pairs": 3940138
+          },
+          "policy": "rust_mesh",
+          "power": [
+            {
+              "candidate_power": 1181.805562085364,
+              "coherence": 0.9999999797152355,
+              "cross_power": 1181.8296038273234,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 1181.853694005617,
+              "relative_difference": 4.072578568481422e-05,
+              "resolved": true,
+              "signed_difference": -4.072578568481422e-05
+            },
+            {
+              "candidate_power": 495.5466763434304,
+              "coherence": 0.9999992198232767,
+              "cross_power": 495.55124757902337,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 495.5565920999191,
+              "relative_difference": 2.00093322271222e-05,
+              "resolved": true,
+              "signed_difference": -2.00093322271222e-05
+            },
+            {
+              "candidate_power": 283.5092848266306,
+              "coherence": 0.9999916759062311,
+              "cross_power": 283.5094764263945,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 283.5143880073442,
+              "relative_difference": 1.7999723927464295e-05,
+              "resolved": true,
+              "signed_difference": -1.7999723927464295e-05
+            },
+            {
+              "candidate_power": 198.35877431111552,
+              "coherence": 0.999963767022343,
+              "cross_power": 198.3808050553508,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 198.41721647908878,
+              "relative_difference": 0.00029454181955734793,
+              "resolved": true,
+              "signed_difference": -0.00029454181955734793
+            }
+          ],
+          "reference": "joint"
+        }
+      },
+      "scale_factor": 0.5946035575013605,
+      "snapshots": {
+        "coarse": {
+          "case": "coarse",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 5.626510659466957e-05,
+                "groups": 39,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 2.885390081777927e-05,
+                "groups": 20,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 1.0098865286222745e-05,
+                "groups": 7,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00018755035531556525,
+                "groups": 130,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 162711
+          },
+          "epoch": 2,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "303cae75350c9cc1e02a0686a0b052e429b075b9bce4fac314cdd25e10f31b78",
+          "snapshot": "247520c1cae580253d8f91186d3179872a62853e54875cdd3b77e11494294169"
+        },
+        "fine": {
+          "case": "fine",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 5.626510659466957e-05,
+                "groups": 39,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 2.7411205776890304e-05,
+                "groups": 19,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 1.0098865286222745e-05,
+                "groups": 7,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00019620652556089904,
+                "groups": 136,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 162678
+          },
+          "epoch": 2,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "991db597fd826cb8e4a3e6a10d92de27c2ca93ca5e0148ce010e6fcb3db9ac84",
+          "snapshot": "3fd5949c0cba74e613f8eb5559a561b7b4fedca759c3745d980a8bb39173ff6a"
+        },
+        "gadget-force": {
+          "case": "gadget-force",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 5.91504966764475e-05,
+                "groups": 41,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 2.452581569511238e-05,
+                "groups": 17,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 1.0098865286222745e-05,
+                "groups": 7,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00019043574539734316,
+                "groups": 132,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 162908
+          },
+          "epoch": 2,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "dae6f311f626721a7f48fcbf3ae56d5f568ecdd0f1b43d41397c817261eff056",
+          "snapshot": "ce6a42427c2f0a61aa630e59bff2cebc7b1eb7a8bb15366a512cc2ef63aae945"
+        },
+        "joint": {
+          "case": "joint",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 5.91504966764475e-05,
+                "groups": 41,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 2.7411205776890304e-05,
+                "groups": 19,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 1.0098865286222745e-05,
+                "groups": 7,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.0001817795751520094,
+                "groups": 126,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 162615
+          },
+          "epoch": 2,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "c2cb328398417daf0cd3b102ef120b25cbe785650901721a8fba8f4f6fb56b91",
+          "snapshot": "24660dad047d82d71bee561aa5c2f1080002fe6bad17775345f59b2781238c63"
+        },
+        "local": {
+          "case": "local",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 6.0593191717336465e-05,
+                "groups": 42,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 2.452581569511238e-05,
+                "groups": 17,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 1.0098865286222745e-05,
+                "groups": 7,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00019043574539734316,
+                "groups": 132,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 162759
+          },
+          "epoch": 2,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "4fdf091de526ddc8e7b23be21695f01bdef619542f842657a6a6d24cdfd2490c",
+          "snapshot": "e4f300b8d91946a78f1f3d68e7e35f848456f6571d6eb4b779ae08576b27a675"
+        },
+        "mesh": {
+          "case": "mesh",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 6.203588675822543e-05,
+                "groups": 43,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 2.5968510736001342e-05,
+                "groups": 18,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 1.0098865286222745e-05,
+                "groups": 7,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.000197649220601788,
+                "groups": 137,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 162952
+          },
+          "epoch": 2,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "a0f16034a9fe0ce8bc9551d36dddf288baf8edeb3e4a3e732a62b19bc6ac4094",
+          "snapshot": "497ccd19971dd42e6b38b88376ed7e498011c0861adda1bbbcc20d627ab7be97"
+        }
+      }
+    },
+    {
+      "archived_controls": {
+        "gadget_force": {
+          "candidate": "gadget-time",
+          "haloes": null,
+          "policy": "gadget_force",
+          "power": [
+            {
+              "candidate_power": 2335.1416908448095,
+              "coherence": 0.9999999432805968,
+              "cross_power": 2335.5253958718486,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 2335.909428931171,
+              "relative_difference": 0.00032866774578366176,
+              "resolved": true,
+              "signed_difference": -0.00032866774578366176
+            },
+            {
+              "candidate_power": 1050.8774618378773,
+              "coherence": 0.9999980343367358,
+              "cross_power": 1051.2301956880758,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 1051.587182064206,
+              "relative_difference": 0.0006749038391049567,
+              "resolved": true,
+              "signed_difference": -0.0006749038391049567
+            },
+            {
+              "candidate_power": 669.4153454915577,
+              "coherence": 0.9999857480716923,
+              "cross_power": 669.6157601602716,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 669.835327584735,
+              "relative_difference": 0.0006269930472190266,
+              "resolved": true,
+              "signed_difference": -0.0006269930472190266
+            },
+            {
+              "candidate_power": 501.05979050534626,
+              "coherence": 0.9999373876952443,
+              "cross_power": 500.9510553750542,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 500.9050675191881,
+              "relative_difference": 0.0003088868454146354,
+              "resolved": true,
+              "signed_difference": 0.0003088868454146354
+            }
+          ],
+          "reference": "gadget-force"
+        },
+        "gadget_time": {
+          "candidate": "gadget-base",
+          "haloes": {
+            "128": {
+              "candidate": 72,
+              "count_limit": 10.5,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 4.2768147762303235,
+              "reference": 70,
+              "resolved": true
+            },
+            "256": {
+              "candidate": 40,
+              "count_limit": 6.324555320336759,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 5.388448963074016,
+              "reference": 40,
+              "resolved": true
+            }
+          },
+          "policy": "gadget_time",
+          "power": [
+            {
+              "candidate_power": 2334.6029739188207,
+              "coherence": 0.9999998657636637,
+              "cross_power": 2334.8720034200755,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 2335.1416908448095,
+              "relative_difference": 0.00023069988776314165,
+              "resolved": true,
+              "signed_difference": -0.00023069988776314165
+            },
+            {
+              "candidate_power": 1050.531317637905,
+              "coherence": 0.9999974465445395,
+              "cross_power": 1050.7016925568419,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 1050.8774618378773,
+              "relative_difference": 0.0003293858823149032,
+              "resolved": true,
+              "signed_difference": -0.0003293858823149032
+            },
+            {
+              "candidate_power": 668.7885146356857,
+              "coherence": 0.9999826484799361,
+              "cross_power": 669.0902467255405,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 669.4153454915577,
+              "relative_difference": 0.0009363855491117956,
+              "resolved": true,
+              "signed_difference": -0.0009363855491117956
+            },
+            {
+              "candidate_power": 500.0829760750131,
+              "coherence": 0.9999271653878421,
+              "cross_power": 500.5346861155963,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 501.05979050534626,
+              "relative_difference": 0.001949496744386492,
+              "resolved": true,
+              "signed_difference": -0.001949496744386492
+            }
+          ],
+          "reference": "gadget-time"
+        }
+      },
+      "pairs": {
+        "coarse_fine": {
+          "candidate": "coarse",
+          "haloes": {
+            "128": {
+              "candidate": 69,
+              "count_limit": 10.35,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 4.2768147762303235,
+              "reference": 69,
+              "resolved": true
+            },
+            "256": {
+              "candidate": 39,
+              "count_limit": 6.164414002968976,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 5.388448963074016,
+              "reference": 38,
+              "resolved": true
+            }
+          },
+          "membership": {
+            "added_pairs": 2817490,
+            "common_pairs": 11551468,
+            "counts": [
+              157,
+              69,
+              39,
+              17,
+              7,
+              0,
+              0
+            ],
+            "entered": 6951,
+            "left": 7137,
+            "lost_pairs": 2394916,
+            "particles": 60686,
+            "reference_pairs": 13946384,
+            "same_group_pairs": 14368958
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 2337.6196614713326,
+              "coherence": 0.9999999473823395,
+              "cross_power": 2337.5692200548206,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 2337.519025716297,
+              "relative_difference": 4.3052379008923225e-05,
+              "resolved": true,
+              "signed_difference": 4.3052379008923225e-05
+            },
+            {
+              "candidate_power": 1053.3047489379153,
+              "coherence": 0.9999976794384657,
+              "cross_power": 1053.290075196488,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 1053.2802900572628,
+              "relative_difference": 2.322162569967645e-05,
+              "resolved": true,
+              "signed_difference": 2.322162569967645e-05
+            },
+            {
+              "candidate_power": 671.8581622002175,
+              "coherence": 0.9999812952644058,
+              "cross_power": 671.6664398191854,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 671.4998923692599,
+              "relative_difference": 0.0005335366915599771,
+              "resolved": true,
+              "signed_difference": 0.0005335366915599771
+            },
+            {
+              "candidate_power": 502.11302539444034,
+              "coherence": 0.9999251641368229,
+              "cross_power": 502.15294552844966,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 502.26804134821646,
+              "relative_difference": 0.00030863192760588465,
+              "resolved": true,
+              "signed_difference": -0.00030863192760588465
+            }
+          ],
+          "reference": "fine"
+        },
+        "coarse_local": {
+          "candidate": "coarse",
+          "haloes": {
+            "128": {
+              "candidate": 69,
+              "count_limit": 10.5,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 4.2768147762303235,
+              "reference": 70,
+              "resolved": true
+            },
+            "256": {
+              "candidate": 39,
+              "count_limit": 6.4031242374328485,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 5.388448963074016,
+              "reference": 41,
+              "resolved": true
+            }
+          },
+          "membership": {
+            "added_pairs": 3001000,
+            "common_pairs": 11367958,
+            "counts": [
+              157,
+              69,
+              39,
+              17,
+              7,
+              0,
+              0
+            ],
+            "entered": 7259,
+            "left": 7624,
+            "lost_pairs": 2566859,
+            "particles": 60686,
+            "reference_pairs": 13934817,
+            "same_group_pairs": 14368958
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 2337.6196614713326,
+              "coherence": 0.9999999428298785,
+              "cross_power": 2337.6059171736183,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 2337.592440237595,
+              "relative_difference": 1.1644987068404333e-05,
+              "resolved": true,
+              "signed_difference": 1.1644987068404333e-05
+            },
+            {
+              "candidate_power": 1053.3047489379153,
+              "coherence": 0.9999977405800876,
+              "cross_power": 1053.6515307519085,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 1054.0031896038406,
+              "relative_difference": 0.0006626551729770336,
+              "resolved": true,
+              "signed_difference": -0.0006626551729770336
+            },
+            {
+              "candidate_power": 671.8581622002175,
+              "coherence": 0.9999797223839563,
+              "cross_power": 672.2479193607548,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 672.6651824425256,
+              "relative_difference": 0.001199735415734926,
+              "resolved": true,
+              "signed_difference": -0.001199735415734926
+            },
+            {
+              "candidate_power": 502.11302539444034,
+              "coherence": 0.9999158865328182,
+              "cross_power": 502.91168696632724,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 503.79636744429615,
+              "relative_difference": 0.0033413143854038596,
+              "resolved": true,
+              "signed_difference": -0.0033413143854038596
+            }
+          ],
+          "reference": "local"
+        },
+        "fine_joint": {
+          "candidate": "fine",
+          "haloes": {
+            "128": {
+              "candidate": 69,
+              "count_limit": 10.95,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 4.2768147762303235,
+              "reference": 73,
+              "resolved": true
+            },
+            "256": {
+              "candidate": 38,
+              "count_limit": 6.164414002968976,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 5.388448963074016,
+              "reference": 38,
+              "resolved": true
+            }
+          },
+          "membership": {
+            "added_pairs": 2493982,
+            "common_pairs": 11452402,
+            "counts": [
+              162,
+              69,
+              38,
+              19,
+              6,
+              0,
+              0
+            ],
+            "entered": 7495,
+            "left": 7181,
+            "lost_pairs": 2605638,
+            "particles": 60872,
+            "reference_pairs": 14058040,
+            "same_group_pairs": 13946384
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 2337.519025716297,
+              "coherence": 0.9999999532226809,
+              "cross_power": 2337.5372834110217,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 2337.55575993753,
+              "relative_difference": 1.571479999007419e-05,
+              "resolved": true,
+              "signed_difference": -1.571479999007419e-05
+            },
+            {
+              "candidate_power": 1053.2802900572628,
+              "coherence": 0.9999981350411048,
+              "cross_power": 1053.2135781968136,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 1053.150798723946,
+              "relative_difference": 0.00012295611746537816,
+              "resolved": true,
+              "signed_difference": 0.00012295611746537816
+            },
+            {
+              "candidate_power": 671.4998923692599,
+              "coherence": 0.9999834469705693,
+              "cross_power": 671.4725872871272,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 671.4675127743138,
+              "relative_difference": 4.822213186805868e-05,
+              "resolved": true,
+              "signed_difference": 4.822213186805868e-05
+            },
+            {
+              "candidate_power": 502.26804134821646,
+              "coherence": 0.999931582797726,
+              "cross_power": 501.94056526828103,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 501.68194770325704,
+              "relative_difference": 0.0011682573942366492,
+              "resolved": true,
+              "signed_difference": 0.0011682573942366492
+            }
+          ],
+          "reference": "joint"
+        },
+        "local_joint": {
+          "candidate": "local",
+          "haloes": {
+            "128": {
+              "candidate": 70,
+              "count_limit": 10.95,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 4.2768147762303235,
+              "reference": 73,
+              "resolved": true
+            },
+            "256": {
+              "candidate": 41,
+              "count_limit": 6.164414002968976,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 5.388448963074016,
+              "reference": 38,
+              "resolved": true
+            }
+          },
+          "membership": {
+            "added_pairs": 2471892,
+            "common_pairs": 11462925,
+            "counts": [
+              160,
+              70,
+              41,
+              18,
+              6,
+              0,
+              0
+            ],
+            "entered": 7190,
+            "left": 6697,
+            "lost_pairs": 2595115,
+            "particles": 61051,
+            "reference_pairs": 14058040,
+            "same_group_pairs": 13934817
+          },
+          "policy": "rust_time",
+          "power": [
+            {
+              "candidate_power": 2337.592440237595,
+              "coherence": 0.9999999624441714,
+              "cross_power": 2337.5740122260836,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 2337.55575993753,
+              "relative_difference": 1.5691732660805258e-05,
+              "resolved": true,
+              "signed_difference": 1.5691732660805258e-05
+            },
+            {
+              "candidate_power": 1054.0031896038406,
+              "coherence": 0.9999981641767572,
+              "cross_power": 1053.574973780124,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 1053.150798723946,
+              "relative_difference": 0.0008093721059958536,
+              "resolved": true,
+              "signed_difference": 0.0008093721059958536
+            },
+            {
+              "candidate_power": 672.6651824425256,
+              "coherence": 0.9999842848699139,
+              "cross_power": 672.0555192109947,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 671.4675127743138,
+              "relative_difference": 0.0017836598873761655,
+              "resolved": true,
+              "signed_difference": 0.0017836598873761655
+            },
+            {
+              "candidate_power": 503.79636744429615,
+              "coherence": 0.999931366011708,
+              "cross_power": 502.70354105238783,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 501.68194770325704,
+              "relative_difference": 0.004214661800607145,
+              "resolved": true,
+              "signed_difference": 0.004214661800607145
+            }
+          ],
+          "reference": "joint"
+        },
+        "matched": {
+          "candidate": "joint",
+          "haloes": {
+            "128": {
+              "candidate": 73,
+              "count_limit": 10.799999999999999,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 4.2768147762303235,
+              "reference": 72,
+              "resolved": true
+            },
+            "256": {
+              "candidate": 38,
+              "count_limit": 6.557438524302,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 5.388448963074016,
+              "reference": 43,
+              "resolved": true
+            }
+          },
+          "membership": {
+            "added_pairs": 2578881,
+            "common_pairs": 11479159,
+            "counts": [
+              154,
+              73,
+              38,
+              17,
+              7,
+              0,
+              0
+            ],
+            "entered": 7241,
+            "left": 7410,
+            "lost_pairs": 2570134,
+            "particles": 60558,
+            "reference_pairs": 14049293,
+            "same_group_pairs": 14058040
+          },
+          "policy": "matched",
+          "power": [
+            {
+              "candidate_power": 2337.55575993753,
+              "coherence": 0.9999998053901746,
+              "cross_power": 2336.7319946941634,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 2335.9094289311656,
+              "relative_difference": 0.0007047923117111665,
+              "resolved": true,
+              "signed_difference": 0.0007047923117111665
+            },
+            {
+              "candidate_power": 1053.150798723946,
+              "coherence": 0.999997056021844,
+              "cross_power": 1052.365601839601,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 1051.5871820642046,
+              "relative_difference": 0.0014869111058126716,
+              "resolved": true,
+              "signed_difference": 0.0014869111058126716
+            },
+            {
+              "candidate_power": 671.4675127743138,
+              "coherence": 0.9999806293638881,
+              "cross_power": 670.637932706867,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 669.8353275847344,
+              "relative_difference": 0.002436696188397036,
+              "resolved": true,
+              "signed_difference": 0.002436696188397036
+            },
+            {
+              "candidate_power": 501.68194770325704,
+              "coherence": 0.9999255811171927,
+              "cross_power": 501.25605142323616,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 500.9050675191883,
+              "relative_difference": 0.0015509529338888495,
+              "resolved": true,
+              "signed_difference": 0.0015509529338888495
+            }
+          ],
+          "reference": "gadget-force"
+        },
+        "mesh_joint": {
+          "candidate": "mesh",
+          "haloes": {
+            "128": {
+              "candidate": 67,
+              "count_limit": 10.95,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 4.2768147762303235,
+              "reference": 73,
+              "resolved": true
+            },
+            "256": {
+              "candidate": 41,
+              "count_limit": 6.164414002968976,
+              "passed": true,
+              "radius_in_fine_mesh_cells": 5.388448963074016,
+              "reference": 38,
+              "resolved": true
+            }
+          },
+          "membership": {
+            "added_pairs": 2770698,
+            "common_pairs": 11396307,
+            "counts": [
+              153,
+              67,
+              41,
+              16,
+              7,
+              0,
+              0
+            ],
+            "entered": 7443,
+            "left": 7478,
+            "lost_pairs": 2661733,
+            "particles": 60523,
+            "reference_pairs": 14058040,
+            "same_group_pairs": 14167005
+          },
+          "policy": "rust_mesh",
+          "power": [
+            {
+              "candidate_power": 2337.5338128104545,
+              "coherence": 0.999999958789041,
+              "cross_power": 2337.5446900157726,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 2337.55575993753,
+              "relative_difference": 9.388921304864795e-06,
+              "resolved": true,
+              "signed_difference": -9.388921304864795e-06
+            },
+            {
+              "candidate_power": 1053.5234402161757,
+              "coherence": 0.9999982947866798,
+              "cross_power": 1053.3353068268225,
+              "modes": 926,
+              "passed": true,
+              "reference_power": 1053.150798723946,
+              "relative_difference": 0.0003538348854514872,
+              "resolved": true,
+              "signed_difference": 0.0003538348854514872
+            },
+            {
+              "candidate_power": 672.0820731938387,
+              "coherence": 0.9999849994495991,
+              "cross_power": 671.7646457161195,
+              "modes": 2510,
+              "passed": true,
+              "reference_power": 671.4675127743138,
+              "relative_difference": 0.0009152496700632895,
+              "resolved": true,
+              "signed_difference": 0.0009152496700632895
+            },
+            {
+              "candidate_power": 503.1140592583587,
+              "coherence": 0.9999366490452547,
+              "cross_power": 502.3656658311641,
+              "modes": 4977,
+              "passed": true,
+              "reference_power": 501.68194770325704,
+              "relative_difference": 0.0028546204655319762,
+              "resolved": true,
+              "signed_difference": 0.0028546204655319762
+            }
+          ],
+          "reference": "joint"
+        }
+      },
+      "scale_factor": 1.0,
+      "snapshots": {
+        "coarse": {
+          "case": "coarse",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 1.0098865286222745e-05,
+                "groups": 7,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 9.954595782133847e-05,
+                "groups": 69,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 5.626510659466957e-05,
+                "groups": 39,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 2.452581569511238e-05,
+                "groups": 17,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00022650312141956727,
+                "groups": 157,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 130315
+          },
+          "epoch": 3,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "303cae75350c9cc1e02a0686a0b052e429b075b9bce4fac314cdd25e10f31b78",
+          "snapshot": "ddeaec0921c206881dc861d7186b14d8b164ae4eab9926bd9b3893585a76348e"
+        },
+        "fine": {
+          "case": "fine",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 8.65617024533378e-06,
+                "groups": 6,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 9.954595782133847e-05,
+                "groups": 69,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 5.482241155378061e-05,
+                "groups": 38,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 2.7411205776890304e-05,
+                "groups": 19,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00023371659662401207,
+                "groups": 162,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 130329
+          },
+          "epoch": 3,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "991db597fd826cb8e4a3e6a10d92de27c2ca93ca5e0148ce010e6fcb3db9ac84",
+          "snapshot": "8e7d091ed8286a6bbc250351057a6f433a9bab063fb54bffda00554cb111ff90"
+        },
+        "gadget-force": {
+          "case": "gadget-force",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 1.0098865286222745e-05,
+                "groups": 7,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00010387404294400537,
+                "groups": 72,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 6.203588675822543e-05,
+                "groups": 43,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 2.3083120654223414e-05,
+                "groups": 16,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00021928964621512244,
+                "groups": 152,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 130459
+          },
+          "epoch": 3,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "dae6f311f626721a7f48fcbf3ae56d5f568ecdd0f1b43d41397c817261eff056",
+          "snapshot": "b04314b4416230595866523d6f200d91ae0187651d7eb2fa113fcd0d2ff55c72"
+        },
+        "joint": {
+          "case": "joint",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 1.0098865286222745e-05,
+                "groups": 7,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00010531673798489434,
+                "groups": 73,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 5.482241155378061e-05,
+                "groups": 38,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 2.452581569511238e-05,
+                "groups": 17,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00022217503629690037,
+                "groups": 154,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 130396
+          },
+          "epoch": 3,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "c2cb328398417daf0cd3b102ef120b25cbe785650901721a8fba8f4f6fb56b91",
+          "snapshot": "f6f5d6ec5bc7820526df55ddf9cda65642c0955d47d95974742f3c8c709f85d5"
+        },
+        "local": {
+          "case": "local",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 8.65617024533378e-06,
+                "groups": 6,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00010098865286222744,
+                "groups": 70,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 5.91504966764475e-05,
+                "groups": 41,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 2.5968510736001342e-05,
+                "groups": 18,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00023083120654223416,
+                "groups": 160,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 130284
+          },
+          "epoch": 3,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "4fdf091de526ddc8e7b23be21695f01bdef619542f842657a6a6d24cdfd2490c",
+          "snapshot": "7fa1c94cbb9be7e3c1587dd4f2a6b85b5489e5f0fb626a9438f9a386413d5f10"
+        },
+        "mesh": {
+          "case": "mesh",
+          "catalogue": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 1.0098865286222745e-05,
+                "groups": 7,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 9.666056773956055e-05,
+                "groups": 67,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 5.91504966764475e-05,
+                "groups": 41,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 262145,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 2.3083120654223414e-05,
+                "groups": 16,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00022073234125601142,
+                "groups": 153,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "total_groups": 130364
+          },
+          "epoch": 3,
+          "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+          "receipt": "a0f16034a9fe0ce8bc9551d36dddf288baf8edeb3e4a3e732a62b19bc6ac4094",
+          "snapshot": "6c88b5aaa016a53eecb2026ecd01a02fc16a06aa34890a63cc3531a9a33f7924"
+        }
+      }
+    }
+  ],
+  "halo_edges": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    262145
+  ],
+  "mode_edges": [
+    2,
+    4,
+    8,
+    12,
+    16
+  ],
+  "passed": true,
+  "schema": "openmhd-c1-adaptive-comparison-v1",
+  "source": {
+    "epochs": [
+      {
+        "bytes": 47767,
+        "sha256": "931e7b6d2c6fa4b20dc42edd1076da106d049834ae63b2928fa6bc09a4a3d618"
+      },
+      {
+        "bytes": 128298,
+        "sha256": "ab3229882700bcad4e938c082b53569aa93f9b0b2d674d97a7ec108534d6272e"
+      },
+      {
+        "bytes": 184725,
+        "sha256": "c9b96cf37858f4859abe1b7f943c6e52e34d407bed76387d609c1a04af49c47c"
+      }
+    ],
+    "protocol": {
+      "bytes": 4635,
+      "sha256": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681"
+    },
+    "revision": "3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af"
+  }
+}
