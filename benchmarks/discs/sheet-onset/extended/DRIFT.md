@@ -69,3 +69,24 @@ on REANA. Each used a single CPU, one thread and 1 GiB, with
 `python3 -B test_drift.py Drift.test_NAME -v`. The controls check
 constant stress, time and pressure weighting, signs and exclusion
 of incomplete or repeated intervals.
+
+## What changed during the third interval
+
+The [complete record](drift.json) covers all 72 disjoint intervals
+and sampling choices from the twelve longest histories. The same
+selection of leading perturbations gives the following measurements
+in [12,18].
+
+| γ | α_w | Mean Q | Change in α_w / α_eq between halves | Difference from α_eq |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 0.004036 to 0.004041 | 1.73763 to 1.73771 | +0.2247 to +0.2295 | −63.68% to −63.63% |
+| 5/3 | 0.016304 to 0.016401 | 1.45325 to 1.45383 | +0.5336 to +0.5673 | −18.48% to −18.00% |
+
+For γ = 2, the release of stored energy accounted for 63.55 to
+63.60 percentage points of the shortfall. For γ = 5/3 it accounted
+for 17.47 to 17.95 points. In both sets the coefficient rose within
+the interval while mean Q fell. The mean over the third interval
+was lower than over the second for both gases. The radial controls
+failed the [energy requirement](RESULTS.md#radial-controls).
+These finite-window differences remain diagnostic. Run
+`python3 -B drift.py` from this directory to reproduce them.
