@@ -1,3 +1,18 @@
+# Changes in version 25, 27 December 2026
+
+- §3.7 and the new Table 5 report the [adaptive histories](../../benchmarks/cosmology/nonlinear-clock/MATCHED.md)
+  of the 64³ dark matter box. All 12 power bands agree with GADGET-4 within 0.24%
+  and both halo counts are within their limits. The failed runs with shared steps
+  stay in the same table. Later tables move up by one number.
+- The abstract, findings, Table 7, §5.1, limitations, conclusions and provenance
+  now state this result and its scope: one box, one softening, few haloes, no gas.
+- The roadmap count is 132 of 142, up from 120. The table in Appendix E shows
+  the counts of 26 and 27 December side by side.
+- The token counters end at 21:00 UTC on 27 December: 21.37 billion tokens in
+  124,482 responses. Every complete earlier day is unchanged.
+- Not updated: core-hours (morning of 25 December) and the knowledge graph,
+  its catalogue and the timeline (26 December).
+
 # Changes in version 24, 27 December 2026
 
 - §7.7 and Table 16 add the [fivefold pair](../../benchmarks/galaxy/stellar-winds/fivefold/README.md).

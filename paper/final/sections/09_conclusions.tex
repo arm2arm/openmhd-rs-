@@ -19,8 +19,8 @@ conclusions.
   \item \textbf{Parallel results are reproducible, and the shared mesh limits the speed.} Dark matter, whose particles are divided among the
         ranks, runs $5.4$ times faster on eight nodes. A box of dark matter and unmagnetized gas, divided in the same way, runs $64$ times faster on 96 processes than
         on one, and $148$ times on 256; a galaxy merger and a disc of gas and dust gain $27$ and $34$ times on 96. The magnetic wave with projection reuse gains $3.02$ times on eight nodes. Each rank still holds the full magnetic state.
-  \item \textbf{The applications run, within limits that must be quoted with them.} Dark matter and gas form structure down to $z=0$, but their
-        agreement with a reference code is not shown. A disc galaxy keeps its disc for 1~Gyr, two such galaxies merge, a black hole changes the
+  \item \textbf{The applications run, within limits that must be quoted with them.} Dark matter and gas form structure down to $z=0$. Dark
+        matter alone matches GADGET-4 within $0.24\%$ in a $64^3$ box. The larger boxes have no such comparison. A disc galaxy keeps its disc for 1~Gyr, two such galaxies merge, a black hole changes the
         bar of a galaxy, and a cooling disc holds the predicted balance over ten cooling times. In a separate pair, kinetic
         feedback increases outward flow while inward flow dominates. Both original dusty models are redder in $g-r$ than NGC~3184.
         None of these runs has a magnetic field.

@@ -21,8 +21,9 @@ and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). 
   \item \textbf{The expanding boxes with gas are small.} The nonradiative sequence has at most $128^3$ cells,
     which do not split or merge. The separate source controls use manufactured gas. The gas
     temperatures have not converged. The dark matter box has no convergence study.
-  \item \textbf{Structure growth lacks an accepted comparison with a reference code.} The last one passed only 6 of 12 bands of the power
-    spectrum and 1 of 12 timestep checks at $64^3$. It has not been repeated with the new solver.
+  \item \textbf{Structure growth is compared with a reference code in one small box.} With adaptive steps, dark matter in a $64^3$ box
+    agrees with GADGET-4 in all 12 bands of the power spectrum. The test of the softening length is not complete. The larger
+    boxes and the gas have no such comparison.
   \item \textbf{The planar encounters are simplified.} Their gas is isothermal, the pressure softening exceeds the size of about $45\%$ of the
     cells near coalescence, and an isolated disc contracts on its own.
   \item \textbf{The star-forming galaxies omit magnetic fields and metal cooling.} Two resolutions do not show convergence, and the peak of
@@ -39,6 +40,6 @@ and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). 
 \paragraph{Next steps.}
 The next magnetic tests should address the gauge error, local divergence during nonlinear
 motion and stability under stronger collapse. Larger problems need distributed storage of
-the magnetic state and mesh. The cosmological calculations need a new gravity comparison,
-refinement and cooling. The merger needs a resolved starburst before we can interpret the
+the magnetic state and mesh. The cosmological calculations need a comparison with
+gas, refinement and cooling. The merger needs a resolved starburst before we can interpret the
 effect of adding a magnetic field. The galaxy and cosmological runs here are demonstrations.

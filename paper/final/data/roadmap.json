@@ -1,0 +1,50 @@
+{
+  "revision": "e5e1bb73101c8ff8042b4b78a2a4bc931d7c6488",
+  "date": "2026-12-27",
+  "roadmap": {
+    "M0": {
+      "done": 7,
+      "total": 7
+    },
+    "M1": {
+      "done": 9,
+      "total": 9
+    },
+    "M2": {
+      "done": 39,
+      "total": 39
+    },
+    "M3": {
+      "done": 16,
+      "total": 16
+    },
+    "M4": {
+      "done": 15,
+      "total": 15
+    },
+    "M5": {
+      "done": 6,
+      "total": 6
+    },
+    "M6a": {
+      "done": 8,
+      "total": 10
+    },
+    "M6b": {
+      "done": 9,
+      "total": 10
+    },
+    "C1": {
+      "done": 9,
+      "total": 10
+    },
+    "C2": {
+      "done": 14,
+      "total": 18
+    },
+    "C3": {
+      "done": 0,
+      "total": 2
+    }
+  }
+}

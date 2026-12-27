@@ -4356,3 +4356,11 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 **17:09 UTC · Claude in Orca (user)**
 
 > can u finalize this also: https://github.com/arm2arm/openmhd-rs-/issues/15
+
+**21:51 UTC · Claude in Orca (user)**
+
+> in parallel session  check the full status of the paper
+
+**21:54 UTC · Claude in Orca (user)**
+
+> yes, write v25 with the GADGET-4 result and new counts

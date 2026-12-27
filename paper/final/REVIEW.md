@@ -1,3 +1,14 @@
+# Review of version 25, 27 December 2026
+
+The GADGET-4 comparison replaces item R8 on the matched box. The version 5 review
+below keeps its original wording. Three points stay open for this comparison: the
+softening runs over the full history, the differences in halo membership, for
+which no limit was registered, and any comparison with gas or more particles.
+
+Before submission the authors must still supply the author list and contributions,
+the BMFTR grant number, the ErUM-Data-Hub reference and a target journal. At 88 pages
+the draft probably needs shortening. The build and number checks are not peer review.
+
 # Review of version 24, 27 December 2026
 
 Table 16 uses the same slab definition for two matched pairs. The

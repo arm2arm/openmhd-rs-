@@ -59,7 +59,9 @@ Each statement holds only for the configuration registered for it. The levels L1
         faster on 96 processes than on one.
   \item \textbf{Cosmological boxes (L1--L2).} A box with $128^3$ dark matter particles reaches $z=0$. Its largest waves grow within $1.5\%$
         of linear theory up to $z=7$. Boxes with $32^3$, $64^3$ and $128^3$ gas cells on a moving mesh and as many dark matter particles
-        reach $z=0$ within all registered limits. An earlier comparison with GADGET-4 failed.
+        reach $z=0$ within all registered limits. In a separate
+        $64^3$ box of dark matter, all 12 bands of the power spectrum agree with GADGET-4 within $0.24\%$. This needs shorter
+        steps for particles in dense regions. With shared steps the comparison failed.
   \item \textbf{Galaxies without a magnetic field (L1--L2).} A disc galaxy with cooling, star formation and supernova feedback evolves for
         1~Gyr within all registered limits at two resolutions. Two such galaxies merge in about $1.8$~Gyr with a burst of star formation, whose
         peak has not converged. In three pairs and one finer pair the bar is stronger and slower with a black hole. Simpler planar
@@ -85,11 +87,10 @@ an archived run report (Appendix~\ref{app:provenance}). We use four evidence lev
 \end{itemize}
 The distinction matters. A passing regression at L1 is not a statement about physical
 correctness, and an L2 qualification is deliberately scoped to the registered configuration.
-On 26 December 2026 the project had closed all 92 core and release
+On 27 December 2026 the project had closed all 92 core and release
 items, up from 80 on 16 December. Some decisions retain failed numerical
-limits. The two stratified gas checks in \S\ref{sec:maglayer} bring
-the full roadmap to 120 of 142 items checked (84.5\%).
+limits. The full roadmap has 132 of 142 items checked (93.0\%).
 
 A companion public report \citep{khalatyan2026progress} and an illustrated atlas of equations and plots
-\citep{khalatyan2026equations} describe earlier stages of the project. This manuscript includes results up to 26 December
+\citep{khalatyan2026equations} describe earlier stages of the project. This manuscript includes results up to 27 December
 2026. The scope of each result follows its registered test.
