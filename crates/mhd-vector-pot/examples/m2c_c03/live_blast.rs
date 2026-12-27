@@ -10,18 +10,24 @@ use moving_mesh::three_d::LloydConfig3;
 mod tests;
 
 const THREADS: usize = 4;
-const USAGE: &str = "expected live-blast seed|fixed|planes|boost 8|16 4";
+const USAGE: &str =
+    "expected live-blast seed|fixed|planes|boost 8|16 4 or live-blast fixed|planes|boost 16 4 half";
 
 #[derive(Clone, Copy)]
 struct Case<'a> {
     mode: &'a str,
     n: u32,
+    half: bool,
 }
 
 impl<'a> Case<'a> {
     fn parse(args: &'a [String]) -> Result<Self> {
-        let [mode, n, threads] = args else {
-            return Err(USAGE.into());
+        let (mode, n, threads, half) = match args {
+            [mode, n, threads] => (mode, n, threads, false),
+            [mode, n, threads, clock] if n == "16" && mode != "seed" && clock == "half" => {
+                (mode, n, threads, true)
+            }
+            _ => return Err(USAGE.into()),
         };
         if !matches!(mode.as_str(), "seed" | "fixed" | "planes" | "boost")
             || !matches!(n.as_str(), "8" | "16")
@@ -32,19 +38,24 @@ impl<'a> Case<'a> {
         Ok(Self {
             mode,
             n: n.parse()?,
+            half,
         })
+    }
+
+    fn intervals(self) -> u32 {
+        if self.half { 32 * self.n } else { 16 * self.n }
     }
 
     fn steps(self) -> usize {
         if self.mode == "seed" {
             0
         } else {
-            16 * self.n as usize
+            self.intervals() as usize
         }
     }
 
     fn time(self, step: usize) -> f64 {
-        Fixture::Blast.end_time() * step as f64 / f64::from(16 * self.n)
+        Fixture::Blast.end_time() * step as f64 / f64::from(self.intervals())
     }
 
     fn initial(self) -> Result<PeriodicMhd3> {

@@ -38,10 +38,16 @@ fn registered_blast_cases() -> Result<()> {
 
 #[test]
 fn analytic_blast_seed_and_boost() -> Result<()> {
-    let seed = Case { mode: "seed", n: 8 }.initial()?;
+    let seed = Case {
+        mode: "seed",
+        n: 8,
+        half: false,
+    }
+    .initial()?;
     let boost = Case {
         mode: "boost",
         n: 8,
+        half: false,
     }
     .initial()?;
     let shift = [2., -1., 0.5];
@@ -79,6 +85,7 @@ fn planes_respond_to_pressure() -> Result<()> {
     let case = Case {
         mode: "planes",
         n: 8,
+        half: false,
     };
     let mut sim = case.initial()?;
     let initial = totals(sim.cells());
@@ -107,6 +114,7 @@ fn blast_checkpoint_identity() -> Result<()> {
     let case = Case {
         mode: "boost",
         n: 8,
+        half: false,
     };
     let mut sim = case.initial()?;
     let initial = totals(sim.cells());
@@ -133,5 +141,49 @@ fn blast_checkpoint_identity() -> Result<()> {
     let endpoint = case.save(&sim, 2)?;
     assert_eq!(case.save(&replay, 2)?, endpoint);
     assert_eq!(case.save(&native, 2)?, endpoint);
+    Ok(())
+}
+
+#[test]
+fn half_clock_matches_all_even_boundaries() -> Result<()> {
+    for mode in ["fixed", "planes", "boost"] {
+        let args = [mode, "16", "4", "half"].map(String::from);
+        let half = Case::parse(&args)?;
+        let base = Case::parse(&args[..3])?;
+        assert_eq!((base.steps(), half.steps()), (256, 512));
+        for j in 0..=base.steps() {
+            assert_eq!(base.time(j).to_bits(), half.time(2 * j).to_bits());
+        }
+        for j in 1..=half.steps() {
+            let t = half.time(j - 1);
+            let dt = half.time(j) - t;
+            assert!(dt > 0.);
+            assert_eq!(t + dt, half.time(j));
+        }
+    }
+    for raw in [
+        "seed 16 4 half",
+        "boost 8 4 half",
+        "fixed 16 4 twice",
+        "planes 16 2 half",
+        "rigid 16 4 half",
+        "boost 16 4 half half",
+    ] {
+        let args = raw.split_whitespace().map(String::from).collect::<Vec<_>>();
+        assert!(Case::parse(&args).is_err());
+    }
+    Ok(())
+}
+
+#[test]
+fn half_clock_binds_the_restart() -> Result<()> {
+    let args = ["planes", "16", "4", "half"].map(String::from);
+    let half = Case::parse(&args)?;
+    let base = Case::parse(&args[..3])?;
+    let sim = half.initial()?;
+    let bytes = half.save(&sim, 0)?;
+    assert!(base.restore(&bytes, 0).is_err());
+    let restored = half.restore(&bytes, 0)?;
+    assert_eq!(half.save(&restored, 0)?, bytes);
     Ok(())
 }
