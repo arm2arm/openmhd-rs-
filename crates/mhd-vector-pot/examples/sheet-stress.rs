@@ -1,5 +1,6 @@
 //! Short transient only. Release after the controls in
-//! benchmarks/discs/sheet-stress/PROTOCOL.md. No saturation inference.
+//! benchmarks/discs/sheet-stress/PROTOCOL.md. For the optional duration
+//! ladder see benchmarks/discs/sheet-balance/PROTOCOL.md. No saturation inference.
 use mhd_vector_pot::{
     moving3::OrbitalShear3,
     shearing::{
@@ -112,7 +113,7 @@ fn report(rows: &[Sample]) -> Result<(), String> {
     Ok(())
 }
 
-fn run(name: &str) -> Result<(), String> {
+fn initialize(name: &str) -> Result<ShearingBox, String> {
     let gamma = match name {
         "g53" => 5. / 3.,
         "g2" => 2.,
@@ -139,7 +140,7 @@ fn run(name: &str) -> Result<(), String> {
         conductivity: 0.06,
         resistivity: 0.,
     };
-    let mut sim = ShearingBox::new_with_transport(config, disc, law, |[x, y, _]| {
+    ShearingBox::new_with_transport(config, disc, law, |[x, y, _]| {
         let c = (TAU * (y - 2. * x) / L).cos();
         let s = (TAU * (x + y) / L).sin();
         let density = 1. + 0.04 * c + 0.02 * s;
@@ -150,7 +151,11 @@ fn run(name: &str) -> Result<(), String> {
             potential: [0.; 3],
             phi: 0.,
         }
-    })?;
+    })
+}
+
+fn run(name: &str) -> Result<(), String> {
+    let mut sim = initialize(name)?;
     println!("RUN {name} {N}");
     println!("COLUMNS {COLUMNS}");
     let mut rows = vec![observe(&sim, 0)?];
@@ -170,10 +175,75 @@ fn run(name: &str) -> Result<(), String> {
     Ok(())
 }
 
+fn fingerprint(data: &[u8]) -> String {
+    mhd_io::digest(&[data])
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+
+/// Re-evolve from the same analytic seed. Check every shorter interval
+/// before starting the next one, including the original pilot windows.
+fn balance(name: &str, end: &str) -> Result<(), String> {
+    let duration = match end {
+        "5" => 5,
+        "10" => 10,
+        "20" => 20,
+        _ => return Err("balance endpoints are 5, 10 and 20".into()),
+    };
+    let mut sim = initialize(name)?;
+    let path = std::env::current_exe().map_err(|e| e.to_string())?;
+    let executable = std::fs::read(path).map_err(|e| e.to_string())?;
+    println!(
+        "BALANCE_V1 {name} {N} {duration} {}",
+        fingerprint(&executable)
+    );
+    println!("COLUMNS {COLUMNS}");
+    println!("MEANS {MEANS}");
+    let mut rows = vec![observe(&sim, 0)?];
+    for step in 1..=64 * duration {
+        sim.step(DT)?;
+        if step % 4 != 0 {
+            continue;
+        }
+        let row = observe(&sim, step)?;
+        if row.cooled <= rows[rows.len() - 1].cooled {
+            return Err(format!("non-increasing cooling at step {step}"));
+        }
+        rows.push(row);
+        let last = rows.len() - 1;
+        if step % 64 == 0 {
+            report(&rows[last - 16..])?;
+        }
+        // The first half of each duration has already been checked
+        // separately by the time its second half is complete.
+        if step == 160 {
+            report(&rows)?; // [0, 2.5]
+        }
+        if matches!(step, 128 | 320 | 640 | 1280) {
+            if step > 128 {
+                report(&rows[last / 2..])?;
+            }
+            report(&rows)?;
+            println!("STATE {} {}", step / 64, fingerprint(&sim.checkpoint()?));
+        }
+    }
+    // Preserve the actual lab-frame conserved integrals in row order.
+    // The independent reader reconstructs the endpoint pressure, peculiar
+    // motion, viscous gradients and Fourier gravity from these cells.
+    println!("CELLS {}", N * N);
+    for cell in &sim.snapshot().state {
+        record("CELL", &cell.conserved)?;
+    }
+    println!("END {duration}");
+    Ok(())
+}
+
 fn main() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [name] = args.as_slice() else {
-        return Err("usage: sheet-stress g53|g2".into());
-    };
-    with_threads(1, || run(name))?
+    with_threads(1, || match args.as_slice() {
+        [name] => run(name),
+        [flag, name, end] if flag == "--balance" => balance(name, end),
+        _ => Err("usage: sheet-stress g53|g2 or sheet-stress --balance g53|g2 5|10|20".into()),
+    })?
 }
