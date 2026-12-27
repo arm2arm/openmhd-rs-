@@ -173,7 +173,10 @@ expanding 30³ case fell by only 0.025% on halving the step.
 The [independent PM reconstruction](../cosmology/volume-expansion/ASSIGNMENT.md)
 agrees with the stored binding changes. Changing the cell widths
 contributed 56.1% of the [signed gas motion term](../cosmology/volume-expansion/SHAPE.md#results)
-in the expanding four-step 30³ case. With [live gas quadrature](../cosmology/volume-expansion/sites/RESULTS.md)
+in the expanding four-step 30³ case. An [independent frozen-force
+check](../cosmology/volume-expansion/adjoint/RESULTS.md) balanced power
+at the price of a 34.72% RMS change in gas acceleration for its
+Gaussian kernel. With [live gas quadrature](../cosmology/volume-expansion/sites/RESULTS.md)
 the peak dark matter RMS acceleration error in expansion was 10.49
 times larger with retained sites than with regenerated sites at
 the finest sampling. The comparison covers continuous deformation.

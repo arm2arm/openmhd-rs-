@@ -1365,7 +1365,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   contributed about eleven times the magnitude of the PM mass
   transfer with opposite sign. [Width changes](../benchmarks/cosmology/volume-expansion/SHAPE.md#results)
   supplied 56.1% of that signed motion term in the expanding
-  four-step 30³ case. Test the short forces, long-time errors
+  four-step 30³ case. With an [independent periodic kernel](../benchmarks/cosmology/volume-expansion/adjoint/RESULTS.md),
+  the moving force closed the instantaneous power balance but
+  differed by 34.72% RMS from the physical gas force at the final
+  sample. Test the short forces, long-time errors
   and storage on larger, changing meshes.
 
 The first target for joint collapse is non-radiative gas plus dark
