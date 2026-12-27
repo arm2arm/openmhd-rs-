@@ -301,3 +301,18 @@ All 34 accepted and 42 deliberately malformed exports gave the registered outcom
 This closes the rejected-export schema controls. The failed attempts
 inside successful retries still require their own guard. No compiled
 physical fit has been compared with a reference here.
+
+### Failed attempts inside successful fits
+
+The [retry preflight](records/retry-preflight.json) began after all 76
+schema controls finished. The [receipt audit](retry_records.py) checks
+that ordering, the unchanged checker and the four original reference
+hashes. The preflight receipt SHA-256 is
+`2c3909b8262a812a176f69f870096480aad50b9d6a9ee05adccc082d97502c51`.
+The two four-ring cases each have one unsuccessful attempt. Each
+six-ring case has two. Check every failed attempt even if the last
+attempt succeeds.
+
+<!-- replay: python3 retry_records.py preflight -->
+
+The retry preflight verified six failed attempts in four maps and 36 control names.

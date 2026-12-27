@@ -34,9 +34,9 @@ def collect(d):
                 files={k: v.decode() for k, v in read_tar(result).items()})
 
 
-def completed(name, item):
+def completed(name, item, prefix=PREFIX):
     status = item["status"]
-    job = PREFIX + name.lower() + ".1"
+    job = prefix + name.lower() + ".1"
     require(item["job"] == job == status["name"] + "." + str(status["run_number"])
             and status["status"] == "finished" and status["started"] <= status["ended"], name)
     receipt = item["receipt"].splitlines()
