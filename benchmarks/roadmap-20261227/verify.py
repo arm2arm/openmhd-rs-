@@ -47,6 +47,8 @@ CAMPAIGNS = {
         'rsp27p': (7, 'Response')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/early/provenance.json': {
         'sah27e': (8, None)},
+    'benchmarks/cosmology/nonlinear-clock/softening/histories/late/provenance.json': {
+        'sah27l': (8, None)},
     'benchmarks/discs/riols-comparison/profiles/controls/provenance.json': {
         'rio27p': (6, 'Profiles')},
     'benchmarks/discs/riols-comparison/sampling/controls/provenance.json': {
@@ -54,7 +56,8 @@ CAMPAIGNS = {
     'benchmarks/cosmology/volume-expansion/adjoint/controls/provenance.json': {
         'adj27p': (7, 'Adjoint')},
     'benchmarks/m2/c03/live-blast/rows/provenance.json': {
-        'lbl27t': (5, 'm2c-c03-initial-tests'), 'lbl27p': (7, 'LiveBlast'), 'lbl27s': (2, None)},
+        'lbl27t': (5, 'm2c-c03-initial-tests'), 'lbl27p': (7, 'LiveBlast'), 'lbl27s': (2, None),
+        'lbl27a': (3, None)},
     'benchmarks/gravity/blob-surface/isolated/entropy/controls/provenance.json': {
         'ebd27p': (6, 'Split')},
     'tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clock-controls/provenance.json': {

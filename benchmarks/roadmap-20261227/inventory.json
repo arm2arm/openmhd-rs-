@@ -245,6 +245,11 @@
     "jobs": 8
   },
   {
+    "receipt": "benchmarks/cosmology/nonlinear-clock/softening/histories/late/provenance.json",
+    "sha256": "6e4af0b08d6c6214e58b50fbab0451aceb55bd0ea9b7b2f3f2d079369536edfd",
+    "jobs": 8
+  },
+  {
     "receipt": "benchmarks/cosmology/nonlinear-clock/softening/histories/response-controls/provenance.json",
     "sha256": "cfef82ce28bb89a4ece5fbcd62e463303a8da2dc453c0a0ee5d7b9d8dfb7996e",
     "jobs": 7
@@ -546,8 +551,8 @@
   },
   {
     "receipt": "benchmarks/m2/c03/live-blast/rows/provenance.json",
-    "sha256": "bf1f19aa284e095cb1b0f2a23ccf99c5d4ffe3e80a816a1ea7da508b3e31a18d",
-    "jobs": 14
+    "sha256": "cc73585062505408e1a31085eac6742b5494c4d0c3153f4c40388d5393bc7988",
+    "jobs": 17
   },
   {
     "receipt": "benchmarks/m2/inclined-tube/crossing/provenance.json",

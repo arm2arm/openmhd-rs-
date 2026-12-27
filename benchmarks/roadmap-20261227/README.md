@@ -230,7 +230,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **2,072 REANA outputs in 131 manifests**
+[The inventory](inventory.json) covers **2,083 REANA outputs in 132 manifests**
 and 90 additional files tied to individual runs. Thirteen processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -322,11 +322,13 @@ five frozen samples and the five independent transverse probes. The site replay
 checks all 14 histories, 112 kicks and both sampling policies.
 The expanding magnetic replay checks all 12 histories, including
 both source records per interval and all four restart comparisons.
-The default checks the recorded PM reductions. With NumPy installed,
+The default checks the recorded PM reductions. With NumPy, SciPy and h5py installed,
 add `--volume-fft` to recompute the gas assignment, deformation
 work and the [120 site force comparisons](../cosmology/volume-expansion/sites/SPLIT.md).
 The same option refits the four time-mean gas profiles and remaps
-the two [matched blast seeds and three 8³ endpoints](../m2/c03/live-blast/RESULTS.md). The
+the two [matched blast seeds and three 8³ endpoints](../m2/c03/live-blast/RESULTS.md).
+It also recomputes the [late clock decisions](../cosmology/nonlinear-clock/softening/histories/SHORT.md)
+from their signed shell statistics and verifies the eight launch records. The
 standard-library replay checks the dust crossings independently and
 compares six matched sampling windows. It checks the short softening
 report against its endpoint records. Recomputing its Fourier modes

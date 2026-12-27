@@ -352,6 +352,28 @@ def rectangular(last):
                 stages=sum(c["stages"]["count"] for c in prior.values() if "stages" in c))
 
 
+def softening_launch(recompute):
+    folder = COSMOLOGY/"nonlinear-clock/softening/histories"
+    report = json.loads((folder/"short.json").read_bytes())
+    launch = json.loads((folder/"launch.json").read_bytes())
+    require(launch["short_sha256"] == sha256((folder/"short.json").read_bytes()).hexdigest()
+            and report["released"] == {"eps005": True, "eps020": True}
+            and set(launch["runs"]) == set(report["late"]) == set(report["early"])
+            and len(launch["runs"]) == 8, "softening launch coverage")
+    for stage in ("early", "late"):
+        manifest = (folder/stage/"provenance.json").read_bytes()
+        require(sha256(manifest).hexdigest() == report["manifests"][stage], stage+" provenance")
+        for key, job in json.loads(manifest)["runs"].items():
+            require(job["name"] == launch["runs"][key][stage], stage+" reference "+key)
+    if recompute:
+        replay = json.loads(run(folder, ["release.py", "--launch"]))
+        require(replay["admitted"] == launch["admitted"]
+                and replay["workflows"] == sorted(r["name"] for r in launch["runs"].values()),
+                "changed admission")
+    return dict(early=len(report["early"]), late=len(report["late"]), accepted=len(launch["runs"]),
+                replayed_decisions=recompute)
+
+
 def archived_profiles(recompute):
     root = SHEET.parent/"riols-comparison"
     data = json.loads(run(root/"sampling", ["sampling.py"]))
@@ -1109,6 +1131,7 @@ if __name__ == "__main__":
                           live_sites=live_sites(args.volume_fft), moving_magnetic=moving_magnetic(),
                           cadence=cadence(), volume_adjoint=volume_adjoint(),
                           archived_profiles=archived_profiles(args.volume_fft),
+                          softening_launch=softening_launch(args.volume_fft),
                           gas_blast=gas_blast("8", args.volume_fft),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
