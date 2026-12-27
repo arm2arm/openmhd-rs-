@@ -2,7 +2,7 @@
 
 **Vector-potential magnetohydrodynamics on Voronoi meshes, in Rust.**
 
-[Development status](docs/DEVELOPMENT_STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Methods paper](paper/final/main.pdf)
+[Development status](docs/DEVELOPMENT_STATUS.md) · [Architecture](docs/architecture/README.md) · [Roadmap](docs/ROADMAP.md) · [Methods paper](paper/final/main.pdf)
 
 **26 December 2026.** All twelve [full-period Alfvén wave families](benchmarks/m2/deforming-ladder/c4/README.md)
 meet their registered limits on fixed, rigidly moving and prescribed deforming 3D meshes.

@@ -1,4 +1,16 @@
-# Proposed Rust software architecture
+# Software architecture
+
+The [software map](architecture/README.md) shows the implemented packages,
+their Cargo dependencies and the separate solver paths.
+Use the [PDF diagrams](architecture/architecture.pdf) or download the
+[interactive module explorer](architecture/architecture.html) to search by
+module, target or file.
+
+## Historical bootstrap proposal
+
+The following design records the intended boundaries at bootstrap.
+Its statements about future work and its pseudocode belong to that stage.
+Consult the map above for the current package boundaries.
 
 **Target architecture.** The Cargo workspace has the Cartesian `mhd-vector-pot`/`field-loop` pilot and a coupled `mhd-planar`/`openmhd` reference using `mhd-core` and `moving-mesh`. See [KINEMATIC_2D.md](KINEMATIC_2D.md) and [COUPLED_2D.md](COUPLED_2D.md). The latter is strictly planar with fixed/rigidly translating geometry; `mhd-vector-pot::general` now implements the separate [2.5D endpoint scheme](VECTOR_POTENTIAL_REFERENCE.md) with persistent-cell deforming geometry. Full 3D gauge/geometry and parallel modules remain planned.
 
