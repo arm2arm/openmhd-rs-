@@ -5,7 +5,8 @@ from fractions import Fraction
 import mpmath as mp
 
 from algebra import AXES, evaluate, spectrum
-from common import ADJOINT, LIMITS, exact, mat, number, require, vector
+from common import (ADJOINT, LIMITS, exact, exact_matrix, fraction, mat, matrix_shape,
+                    number, require, vector)
 from owners import BASIS, MESHES
 
 
@@ -23,7 +24,27 @@ def diagonal(review, label, actual, expected):
             review.gate(name, v - target, target, ADJOINT)
 
 
-def projection(review, data, ref, c, mass, rhs):
+def projection_literals(data, ref, columns, prescribed=None):
+    """Identify fixed columns and check their literal data before any mpf conversion."""
+    n = len(ref['diagonal'])
+    matrix_shape(columns, n, n, 'projection.C.shape')
+    fixed = [j for j in range(n) if all(fraction(row[j]) == 0 for row in columns)]
+    exact(fixed, ref['fixed'], 'projection.fixed-columns')
+    h, d, b = data['H'], data['diagonal'], data['rhs']
+    matrix_shape(h, n, n, 'projection.H.shape')
+    matrix_shape(b, n, 1, 'projection.rhs.shape')
+    require(type(d) is list and len(d) == n, 'projection.diagonal.shape')
+    for j in fixed:
+        require(fraction(h[j][j]) == 0, f'projection.H-to-norm.{j}.zero')
+        require(fraction(d[j]) == 0, f'projection.D-to-norm.{j}.zero')
+        require(all(fraction(h[i][j]) == fraction(h[j][i]) == 0 for i in range(n)),
+                'projection.fixed-H')
+        literal = fraction(prescribed[j]) if prescribed is not None else 0
+        require(fraction(b[j][0]) == literal, 'projection.fixed-rhs')
+    return fixed
+
+
+def projection(review, data, ref, c, mass, rhs, fixed):
     exact(data['screening'], LIMITS['screening'], 'projection.screening')
     h, d, b = mat(data['H']), list(vector(data['diagonal'])), mat(data['rhs'])
     full = c.T * mass * c
@@ -42,11 +63,7 @@ def projection(review, data, ref, c, mass, rhs):
     diagonal(review, 'projection.norm-to-reference', direct, expected)
     # Retain the original absolute block gate in addition to the per-column checks.
     review.array('projection.diagonal', mp.matrix(d), mp.matrix(expected), ADJOINT)
-    fixed = [j for j in range(c.cols) if all(c[i, j] == 0 for i in range(c.rows))]
-    for j in fixed:
-        require(all(h[i, j] == h[j, i] == 0 for i in range(c.cols)), 'projection.fixed-H')
-        require(b[j] == rhs[j], 'projection.fixed-rhs')
-    bad_rhs = any(b[j] != 0 for j in fixed)
+    bad_rhs = any(fraction(data['rhs'][j][0]) != 0 for j in fixed)
     for label, entries in (('norm', direct), ('H', hd), ('D', d)):
         threshold = number(LIMITS['min_active_diagonal_ratio']) * max(entries)
         active, near = [], []
@@ -68,8 +85,9 @@ def projection_control(review, data, ref, rec):
     rows = [[Fraction(0)] * 3 for _ in range(3)]
     for i, j, x in rec['entries']:
         rows[i][j] += Fraction(x)
-    c = mat([[str(x) for x in row] for row in rows])
-    projection(review, data, ref, c, mp.eye(3), vector(rec['rhs']))
+    literal = [[str(x) for x in row] for row in rows]
+    fixed = projection_literals(data, ref, literal, rec['rhs'])
+    projection(review, data, ref, mat(literal), mp.eye(3), vector(rec['rhs']), fixed)
 
 
 def coefficients(review, cells, field, data, ref, op, ma, d_ls):
@@ -173,10 +191,14 @@ def diagnostics(review, ref, c, g, kc, d, d_ls):
 def adjoint(review, case, data, ref):
     cells = sorted(MESHES[case['mesh']]['cells'], key=lambda x: x['id'])
     exact(data['ids'], ref['ids'], 'owner-order')
+    volumes_exact = [fraction(cell['volume']) for cell in cells]
+    n = len(cells)
+    for name, copies in (('Ms', 1), ('Ma', 3)):
+        exact_matrix(data[name], n * copies, n * copies,
+                     lambda i, j: volumes_exact[i // copies] if i == j else 0, 'mass.literal')
+    fixed = projection_literals(data['projection'], ref['projection'], data['C'])
     volumes = [number(cell['volume']) for cell in cells]
     ms, ma = mat(data['Ms']), mat(data['Ma'])
-    require(ms == mp.diag(volumes) and ma == mp.diag([v for v in volumes for _ in range(3)]),
-            'mass.literal')
     c, g, d, d_ls = (mat(data[key]) for key in ('C', 'G', 'D_clean', 'D_LS'))
     review.array('CG.derived', mat(data['CG']), c * g, ADJOINT)
     review.record('CG', c * g)
@@ -189,7 +211,7 @@ def adjoint(review, case, data, ref):
         coefficients(review, cells, field, data, ref, op, ma, d_ls)
     extension(review, data, ref, c, ma)
     rhs = c.T * ma * mat(ref['C_pair']['y'])
-    projection(review, data['projection'], ref['projection'], c, ma, rhs)
+    projection(review, data['projection'], ref['projection'], c, ma, rhs, fixed)
     for name, op in (('C', c), ('G', g)):
         transpose = mat(data[name + 't'])
         review.array(name + '.transpose', transpose, op.T, ADJOINT)

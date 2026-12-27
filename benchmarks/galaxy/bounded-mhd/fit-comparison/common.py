@@ -1,5 +1,6 @@
 """Shared comparison gates. Imported only after the frozen packet preflight."""
 
+from decimal import Decimal
 from fractions import Fraction
 import json
 
@@ -26,17 +27,35 @@ def require(ok, label):
 def exact(actual, expected, label):
     # JSON identity distinguishes true from 1, including nested identities and indices.
     def key(obj):
-        return json.dumps(obj, sort_keys=True, allow_nan=False, separators=(',', ':'))
+        try:
+            return json.dumps(obj, sort_keys=True, allow_nan=False, separators=(',', ':'))
+        except TypeError as exc:
+            # A bare floating token (Decimal) cannot stand for an integer identity.
+            raise Rejected(label) from exc
     require(key(actual) == key(expected), label)
 
 
 def fraction(x):
-    require(type(x) in (str, int, float), 'numeric type')
+    # Decimal carries the original candidate JSON token, including digits beyond
+    # binary64 and the working precision. Fractions compare without either rounding.
+    require(type(x) in (str, int, float, Decimal), 'numeric type')
     return Fraction(x)
 
 
+def matrix_shape(rows, height, width, label):
+    require(type(rows) is list and len(rows) == height
+            and all(type(row) is list and len(row) == width for row in rows), label)
+
+
+def exact_matrix(rows, height, width, entry, label):
+    matrix_shape(rows, height, width, label + '.shape')
+    require(all(fraction(x) == entry(i, j) for i, row in enumerate(rows)
+                for j, x in enumerate(row)), label)
+
+
 def number(x):
-    v = fraction(x)
+    # Ordinary measured JSON floats retain the frozen binary64 interpretation.
+    v = fraction(float(x) if type(x) is Decimal else x)
     return mp.mpf(v.numerator) / v.denominator
 
 

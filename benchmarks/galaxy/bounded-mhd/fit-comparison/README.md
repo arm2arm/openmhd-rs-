@@ -2,9 +2,11 @@
 
 **Author revision for independent review. No execution or numerical verdict.**
 This directory addresses findings 1–4 in `FIT_REVIEW.md` at
-`553533ab3fa363671369184883c5e07ae729f7ab`. It replaces only the prospective
-comparison command in the [original packet](../fit/README.md). The reference
-workflows, measurements and [limits](../fit/freeze.json) remain unchanged.
+`553533ab3fa363671369184883c5e07ae729f7ab` and the three export issues in
+`FIT_CORRECTION_REVIEW.md` at `9a0218abba7bbc29c25107f60b2ec3e0ad37270e`.
+It replaces only the prospective comparison command in the
+[original packet](../fit/README.md). The reference workflows, measurements
+and [limits](../fit/freeze.json) remain unchanged.
 These are dimensionless stationary conducting slip boxes at time zero with
 no imposed mean, fluid EOS or evolution.
 
@@ -15,7 +17,14 @@ no imposed mean, fluid EOS or evolution.
 | SHA-256 of `fit/SHA256SUMS` | `4b4a48cd01d5ed91272d2bdf36b4d6ba0e5925c0d01897bceeb4fc05737f1400` |
 | Registry | [225 B-FIT and 10 B-ADJOINT cases](../fit/cases.json) |
 | Comparison inventory | [SHA256SUMS](SHA256SUMS), pinned externally along with the comparison commit |
-| Reducer controls | [36 individual mutations](negatives.json) |
+| Reducer controls | [50 individual mutations](negatives.json), 32 B-FIT and 18 B-ADJOINT |
+
+This revision retains the 36 controls at `771d09039d28832db5c38847ab39e54c246ce887`
+and appends 14 isolated cases. The original comparison inventory digest
+`56f1d0c2f495477692bdb39b052cfccc7d07befd8824a633068213a47a92777f`
+identifies that earlier revision. Use a fresh comparison preflight and keep
+the receipts and outcomes separate. The 12 distinct B-FIT and seven distinct
+B-ADJOINT reference inputs are unchanged.
 
 ## Workflow contracts
 
@@ -72,7 +81,14 @@ including failures. No client, submitter or reference generator is included.
    QR proof records. It additionally checks the full adjoint fixture's
    recomputed sample vectors against the archived ones at the internal
    `1e-45` tolerance and verifies diagnostic counts on the unchanged copy.
-   A `path` entry sets one value or deletes it when `set` is absent.
+   The unchanged copy and mutant pass through the same candidate JSON
+   decoder. A `path` entry replaces one value using `set` or `dyadic`,
+   or deletes it when both are absent. A `dyadic` pair [e, d] requires
+   the original value 2ᵉ/2ᵈ and writes the rational string (2ᵉ+1)/2ᵈ
+   with both integers expanded in decimal. A `bare` entry inserts the
+   supplied decimal as a raw JSON number, after checking that its rational
+   value differs while its binary64 value coincides. The mutant digest is
+   taken over the actual data bytes supplied to the decoder.
    `shifts` entries are [field, row, column or null for a vector, scaled delta].
    Each of those blocks must independently remain inside its reference gate.
    Only the exact named rejection from the mutated comparison succeeds.
@@ -98,19 +114,42 @@ supports, maps and QR decisions. B-ADJOINT candidate work requires B-FIT
 and O4 review. Workflow success, family completeness, candidate provenance
 and release decisions remain external. Stop escalation on a failed gate.
 
+### Additional isolated controls
+
+The names below are individual `reduce.py control` IDs. The referenced case
+for each ID is pinned in [negatives.json](negatives.json).
+
+| IDs | Target and required rejection |
+| --- | --- |
+| `affine-wall-normal` | On `fit-cube27-04-A-given`, coefficient [22,0] of the physical offset is 9e−11. This y coefficient of A_z adds 3.6e−10 to raw B_x at h=1/4. Reject at `affine.nonzero` before evaluating K alone. |
+| `affine-missing`, `affine-short`, `affine-wide-row`, `affine-tiny-phi` | Missing column, deleted coefficient, two-entry row and a nonzero scalar intercept of 1e−120 fail the corresponding affine presence, shape or exact-zero check. |
+| `chart-string`, `chart-short-list`, `chart-bare-alias` | Reject the string `"000"` and a two-entry list at `cell.chart.shape`. Reject a decimal token rounded to −1/2 at `xlo.chart`. |
+| `gather-rational-alias`, `lower-R-nonzero` | Adding 2⁻⁴⁰⁰ to a unit gather entry or inserting 1e−120 below the QR diagonal violates exact structure. |
+| `bad-rhs-rational-alias` | In `control-column-bad-rhs`, (2³⁸⁰+1)/2⁴⁰⁰ differs from the prescribed 2⁻²⁰ by 2⁻⁴⁰⁰. Require `projection.fixed-rhs` even though both round to the same working value. |
+| `scalar-mass-rational-alias`, `vector-mass-rational-alias`, `fixed-D-roundoff` | Perturb each unit8 mass separately by 2⁻⁴⁰⁰ or set the fixed diagonal to 1e−120. Require `mass.literal` or `projection.D-to-norm.2.zero`, respectively. |
+
 ## Candidate JSON
 
 The root has exactly `case` (registry key), `manifest` (original **fit**
 inventory SHA-256 above) and `data`. Use measured values in the reference
 orientation and shapes. Matrix rows are nested lists, including N×1 columns.
 Vectors explicitly identified below are flat lists. All indices are zero-based.
-Use finite binary64 JSON numbers, integers, decimal strings or rational strings
-for numeric fields. QR endpoints are finite decimal **strings**. Literal
-nonfinite decision injections come only from the frozen controls. Duplicate
-keys, nonfinite JSON numbers, nonzero JSON floats rounded to zero, booleans
-as numbers, ragged shapes and inexact identifiers are invalid. Additional
-reference-only diagnostics within `data` do not supply a measurement or affect
-the decision. Rejected fits cannot supply extra physical outputs.
+Use finite JSON numbers in binary64 range, integers, decimal strings or
+rational strings for numeric fields. QR endpoints are finite decimal
+**strings**. Literal nonfinite decision injections come only from the frozen
+controls. Duplicate keys, nonfinite JSON numbers, nonzero JSON floats rounded
+to zero, booleans as numbers, ragged shapes and inexact identifiers are invalid.
+Additional reference-only diagnostics within `data` do not supply a measurement
+or affect the decision. Rejected fits cannot supply extra physical outputs.
+
+For exact numerical fields, compare the rational value of the original
+decimal token, integer or string before any working-precision rounding.
+This covers the entire gather S, both volume matrices including all
+off-diagonal zeros, physical offsets, diagnostic zero maps, charts,
+strictly lower R entries, structural zero columns, their H rows and
+columns, diagonal D and prescribed fixed-column RHS. JSON metadata and
+indices retain type-sensitive identity. Ordinary measured JSON floats keep
+the original binary64 interpretation. All numerical tolerances are unchanged.
 
 The following measured fields are required where applicable. `data.verdict`
 always equals the registered expectation, including for typed rejections.
@@ -121,7 +160,7 @@ always equals the registered expectation, including for typed rejections.
 | Owner or graph support | `attempts` in order with the reference presence and values of `rings,radius,ids,rank,reason,M,W_squared,audit`. `W_squared` is a vector. Early diameter/opposite guards provide `reason` instead. |
 | Empty space | `diagnostic_zero_K` with the exact reference dimensions and every entry exactly zero, together with physical `BoundaryResolutionUnresolved`. |
 | Successful support or owner | `K,Kt,W`. Owner maps additionally require `S,operator,operator_t,affine_offset`, `baseline.{KJ,centred,restored,owner_K,owner_Kt}` and `diagnostic_lift.{K,Kt,offset,field,field_offset}`. |
-| Successful owner sites | `evaluations[site].d` (exact three-vector) and `.maps.{value,derivatives,curl,div}` for A or `.maps.{value,derivatives,grad}` for phi. Include the cell and every nonempty subset of incident planes under the reference keys. |
+| Successful owner sites | `evaluations[site].d` (JSON list of exactly three exact coordinates) and `.maps.{value,derivatives,curl,div}` for A or `.maps.{value,derivatives,grad}` for phi. Include the cell and every nonempty subset of incident planes under the reference keys. |
 | L or reduced controls | `audit` is a single QR factor below. L also supplies `retained,dependencies`. Successful reduced controls supply `inverse`. Decision injections supply only `verdict`. |
 | Projection controls or full-case `projection` | `H,diagonal,rhs,active,fixed,near,screening,verdict`. The diagonal is a vector. The RHS is a column. |
 | Full B-ADJOINT | `ids,Ms,Ma,C,Ct,G,Gt,D_clean,D_LS,CG,Kc,projection`, `B9.{adot,phidot}`, `extension.{transpose,diagonal}` and both `K_A,K_phi` with `offsets,K,Kt,lift,lift_t,lift_offset`. `K_A` also supplies `lift_diagonal`. Both extra diagonals are vectors. |
@@ -176,10 +215,15 @@ the actual compiled implementation still require independent review.
 
 ## Gates and report
 
-[owners.py](owners.py) rebuilds the physical chart from the frozen owner
-centroid, h and incident face centroids, then applies each physical evaluator
-to the submitted K. It checks submitted and rebuilt maps and their actions
-on all basis columns, KJ restoration, owner gather, transpose and lift.
+[owners.py](owners.py) first requires a physical `affine_offset` of shape
+rows(K) × 1 with identically zero entries for every successful mesh owner.
+This homogeneous O3 condition applies independently to both input orders,
+and offset parity is recorded. The nonzero diagnostic lift and its offset
+retain their separate checks. The reducer rebuilds the physical chart from
+the frozen owner centroid, h and incident face centroids, then applies each
+physical evaluator to the submitted K. It checks submitted and rebuilt maps
+and their actions on all basis columns, KJ restoration, owner gather,
+transpose and lift.
 Each tangential A, raw normal curl, div A and phi trace is tested separately
 on every incident plane, including edge and corner subsets. Raw L K is
 checked directly. Prescribed zero rows have unit scale and tolerance 1e−10.

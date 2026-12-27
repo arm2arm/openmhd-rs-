@@ -147,5 +147,62 @@
   "graded-mass": {
     "case": "adjoint-graded8-variable", "path": ["Ma", 0, 0], "set": "1/32",
     "reject": "mass.literal"
+  },
+  "affine-wall-normal": {
+    "case": "fit-cube27-04-A-given", "path": ["affine_offset", 22, 0], "set": "9e-11",
+    "reject": "affine.nonzero"
+  },
+  "affine-missing": {
+    "case": "fit-cube27-04-A-given", "path": ["affine_offset"],
+    "reject": "affine.missing"
+  },
+  "affine-short": {
+    "case": "fit-cube27-04-A-given", "path": ["affine_offset", 22],
+    "reject": "affine.shape"
+  },
+  "affine-wide-row": {
+    "case": "fit-unit8-00-phi-given", "path": ["affine_offset", 0], "set": [0, 0],
+    "reject": "affine.shape"
+  },
+  "affine-tiny-phi": {
+    "case": "fit-unit8-00-phi-given", "path": ["affine_offset", 0, 0], "set": "1e-120",
+    "reject": "affine.nonzero"
+  },
+  "chart-string": {
+    "case": "fit-cube27-04-A-given", "path": ["evaluations", "cell", "d"], "set": "000",
+    "reject": "cell.chart.shape"
+  },
+  "chart-short-list": {
+    "case": "fit-cube27-04-A-given", "path": ["evaluations", "cell", "d"], "set": [0, 0],
+    "reject": "cell.chart.shape"
+  },
+  "chart-bare-alias": {
+    "case": "fit-cube27-04-A-given", "path": ["evaluations", "xlo", "d", 0],
+    "set": "-0.50000000000000000000000000000000001", "bare": true,
+    "reject": "xlo.chart"
+  },
+  "gather-rational-alias": {
+    "case": "fit-unit8-00-A-given", "path": ["S", 0, 0], "dyadic": [400, 400],
+    "reject": "real-owner gather"
+  },
+  "lower-R-nonzero": {
+    "case": "control-exact", "path": ["audit", "R", 1, 0], "set": "1e-120",
+    "reject": "control.triangular"
+  },
+  "bad-rhs-rational-alias": {
+    "case": "control-column-bad-rhs", "path": ["rhs", 2, 0], "dyadic": [380, 400],
+    "reject": "projection.fixed-rhs"
+  },
+  "scalar-mass-rational-alias": {
+    "case": "adjoint-unit8-zero", "path": ["Ms", 0, 0], "dyadic": [397, 400],
+    "reject": "mass.literal"
+  },
+  "vector-mass-rational-alias": {
+    "case": "adjoint-unit8-variable", "path": ["Ma", 2, 2], "dyadic": [397, 400],
+    "reject": "mass.literal"
+  },
+  "fixed-D-roundoff": {
+    "case": "control-column-zero", "path": ["diagonal", 2], "set": "1e-120",
+    "reject": "projection.D-to-norm.2.zero"
   }
 }

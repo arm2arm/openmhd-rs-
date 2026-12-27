@@ -32,7 +32,7 @@ def write(path, obj):
         f.write(encode(obj))
 
 
-def parse(raw):
+def parse(raw, *, candidate_numbers=False):
     def pairs(items):
         result = dict(items)
         if len(result) != len(items):
@@ -40,10 +40,13 @@ def parse(raw):
         return result
 
     def finite(token):
+        literal = Decimal(token)
         value = float(token)
-        if not math.isfinite(value) or (value == 0 and Decimal(token) != 0):
+        if not math.isfinite(value) or (value == 0 and literal != 0):
             raise ValueError('nonfinite or underflowing JSON float')
-        return value
+        # Preserve the token for exact fields. The range check above never
+        # supplies the value used in an exact comparison.
+        return literal if candidate_numbers else value
 
     return json.loads(raw, object_pairs_hook=pairs, parse_float=finite, parse_constant=finite)
 
@@ -101,7 +104,7 @@ def candidate(path, name, report, key):
     from common import exact
     raw = path.read_bytes()
     report[key + '_sha256'] = sha(raw)
-    obj = parse(raw)
+    obj = parse(raw, candidate_numbers=True)
     exact(sorted(obj), ['case', 'data', 'manifest'], key + '.schema')
     exact(obj['case'], name, key + '.case')
     exact(obj['manifest'], PIN, key + '.manifest')
@@ -131,7 +134,7 @@ def compare(review, case, data, ref, peer=None, fixture=False):
 
 def mutate(item, data, review):
     from algebra import maximum
-    from common import ADJOINT, mat, number, require, vector
+    from common import ADJOINT, fraction, mat, number, require, vector
     if 'shifts' in item:
         # Both blocks must still pass their individual reference gates.
         for field, i, j, delta in item['shifts']:
@@ -149,9 +152,17 @@ def mutate(item, data, review):
         target = target[key]
     key = item['path'][-1]
     old = target[key]
-    if 'set' in item:
+    if 'dyadic' in item:
+        # Serialize the specified one-bit perturbation with both integers in full.
+        exponent, denominator = item['dyadic']
+        require(fraction(old) * (1 << denominator) == (1 << exponent), 'control.dyadic-base')
+        target[key] = f'{(1 << exponent) + 1}/{1 << denominator}'
+    elif 'set' in item:
         target[key] = item['set']
         require(old != target[key], 'control.no-change')
+        if item.get('bare'):
+            a, b = fraction(old), fraction(target[key])
+            require(a != b and float(a) == float(b), 'control.bare-alias')
     else:
         del target[key]
 
@@ -165,7 +176,8 @@ def negative(item, case, ref, review, report):
     # Check the completed object through the ordinary candidate path before mutation.
     if case['family'] == 'B-FIT':
         compare(Review(), case, data, ref, fixture=True)
-    compare(baseline, case, data, ref)
+    original = encode(data)
+    compare(baseline, case, parse(original, candidate_numbers=True), ref)
     if case['kind'] == 'adjoint':
         for name in ('G_error', 'D_clean_error', 'D_LS_error', 'C_error', 'C_G_phi',
                      'C_analytic_grad'):
@@ -175,10 +187,17 @@ def negative(item, case, ref, review, report):
             measured = baseline.diagnostics['spectra'][key]['measured']
             for name in ('near_count', 'left_excess', 'right_excess'):
                 exact(measured[name], ref['spectra'][key][name], 'fixture.' + key + '.' + name)
-    report['baseline'].update(status='reference-copy-only', data_sha256=sha(encode(data)))
+    report['baseline'].update(status='reference-copy-only', data_sha256=sha(original))
     mutate(item, data, review)
-    report.update(mutant_data_sha256=sha(encode(data)), expected_rejection=item['reject'])
+    raw = encode(data)
+    if item.get('bare'):
+        # Inject a bare decimal token without first converting it to a float.
+        quoted = encode(item['set']).strip()
+        require(raw.count(quoted) == 1, 'control.ambiguous-token')
+        raw = raw.replace(quoted, item['set'].encode('ascii'), 1)
+    report.update(mutant_data_sha256=sha(raw), expected_rejection=item['reject'])
     require(report['mutant_data_sha256'] != report['baseline']['data_sha256'], 'control.no-change')
+    data = parse(raw, candidate_numbers=True)
     try:
         compare(review, case, data, ref)
     except Rejected as exc:

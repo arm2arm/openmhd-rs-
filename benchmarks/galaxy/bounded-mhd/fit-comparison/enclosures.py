@@ -5,7 +5,7 @@ from fractions import Fraction
 import math
 
 import audit as q
-from common import exact, fraction, number, require, vector
+from common import exact, fraction, matrix_shape, number, require, vector
 
 D = Decimal
 
@@ -155,19 +155,17 @@ def factor(review, data, ref, name, columns, identities, complete, fixture):
     for key, actual in (('pivots', ids), ('beta_signs', signs), ('scores', scores)):
         exact(data[key], ref[key], name + '.' + key)
         exact(data[key], actual, name + '.replay.' + key)
-    require(len(data['R']) == n and all(len(row) == n for row in data['R']), name + '.R.shape')
+    matrix_shape(data['R'], n, n, name + '.R.shape')
     for i in range(n):
+        require(all(fraction(x) == 0 for x in data['R'][i][:i]), name + '.triangular')
         require(binary(data['R'][i][i]) > 0, f'{name}.R.{i}.positive')
     review.fields(data, ref, ['R'], name + '.')
     r = [[q.ZERO] * n for _ in range(n)]
     for i, sign in enumerate(signs):
-        for j in range(n):
+        for j in range(i, n):
             x = data['R'][i][j]
-            if j < i:
-                require(fraction(x) == 0, name + '.triangular')
-            else:
-                value = columns[j][i] if sign > 0 else -columns[j][i]
-                r[i][j] = proof.point(f'R.{i}.{j}', value, positive=i == j, observed=x)
+            value = columns[j][i] if sign > 0 else -columns[j][i]
+            r[i][j] = proof.point(f'R.{i}.{j}', value, positive=i == j, observed=x)
     z = []
     if complete:
         review.fields(data, ref, ['Z'], name + '.')

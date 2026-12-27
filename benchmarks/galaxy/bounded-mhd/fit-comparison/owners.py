@@ -5,11 +5,23 @@ from fractions import Fraction
 import mpmath as mp
 
 from algebra import AXES, evaluate, load
-from common import LIMITS, TRACE, exact, fraction, mat, require, vector
+from common import LIMITS, TRACE, exact, exact_matrix, fraction, mat, matrix_shape, require, vector
 import enclosures
 
 BASIS = load('basis.json')
 MESHES = load('meshes.json')
+
+
+def zero_map(data, key, height, width, label):
+    require(key in data, label + '.missing')
+    matrix_shape(data[key], height, width, label + '.shape')
+    require(all(fraction(x) == 0 for row in data[key] for x in row), label + '.nonzero')
+
+
+def chart(entry, expected, label):
+    values = entry.get('d')
+    require(type(values) is list and len(values) == 3, label + '.shape')
+    require(list(map(fraction, values)) == expected, label)
 
 
 def trace(review, label, maps, walls, field):
@@ -46,8 +58,10 @@ def evaluations(review, case, data, ref, peer, k, limit):
             axis = AXES.index(wall[0])
             d[axis] = (Fraction(faces[wall][axis]) - Fraction(cell['centre'][axis])) / h
         entry = data['evaluations'][site]
-        require(list(map(fraction, entry['d'])) == d == list(map(fraction, expected['d'])),
-                site + '.chart')
+        chart(expected, d, site + '.reference-chart')
+        chart(entry, d, site + '.chart')
+        if peer is not None:
+            chart(peer['evaluations'][site], d, site + '.peer-chart')
         ops = evaluate(powers, components, d, h)
         exact(sorted(entry['maps']), sorted(ops), site + '.maps')
         submitted = {key: mat(entry['maps'][key]) for key in ops}
@@ -68,7 +82,6 @@ def evaluations(review, case, data, ref, peer, k, limit):
             review.array(label + '.derived-basis', derived[kind] * q, target, tolerance)
             if peer is not None:
                 other = peer['evaluations'][site]
-                require(list(map(fraction, other['d'])) == d, label + '.peer-chart')
                 review.array(label + '.parity', a, mat(other['maps'][kind]))
         if not walls:
             cell_op = ops['curl' if field == 'A' else 'grad']
@@ -76,9 +89,10 @@ def evaluations(review, case, data, ref, peer, k, limit):
 
 
 def expansion(review, data, ref, k, e, limit):
+    exact_matrix(data['S'], len(ref['S']), len(ref['S'][0]),
+                 lambda i, j: fraction(ref['S'][i][j]), 'real-owner gather')
     review.fields(data, ref, ['S', 'operator', 'operator_t', 'affine_offset'], limit=limit)
     s = mat(data['S'])
-    require(s == mat(ref['S']), 'real-owner gather')
     op = mat(data['operator'])
     review.array('operator.same-K', op, e * k * s, limit)
     review.array('operator.transpose', mat(data['operator_t']), op.T)
@@ -129,11 +143,8 @@ def fit(review, case, data, ref, peer, fixture=False):
             condition = enclosures.trial(review, trial['audit'], r['audit'], ref, r, name, fixture)
     if 'diagnostic_zero_K' in ref:
         exact(data['verdict'], 'BoundaryResolutionUnresolved', 'zero-space.rejection')
-        require('diagnostic_zero_K' in data, 'zero-space.missing')
-        zero = mat(data['diagnostic_zero_K'])
-        expected = mat(ref['diagnostic_zero_K'])
-        require((zero.rows, zero.cols) == (expected.rows, expected.cols), 'zero-space.shape')
-        require(all(x == 0 for x in zero), 'zero-space.nonzero')
+        expected = ref['diagnostic_zero_K']
+        zero_map(data, 'diagnostic_zero_K', len(expected), len(expected[0]), 'zero-space')
     if ref['verdict'] != 'map':
         return
     require(condition is not None, 'map.without-accepted-audit')
@@ -142,8 +153,15 @@ def fit(review, case, data, ref, peer, fixture=False):
     review.fields(data, ref, ['K', 'Kt', 'W'], limit=limit)
     k = mat(data['K'])
     review.array('K.transpose', mat(data['Kt']), k.T)
+    if 'evaluations' in ref or 'affine_offset' in data:
+        # Homogeneous O3 has no physical lift. Establish this before checking E K
+        # alone, independently of the nonzero diagnostic lift and algebra tolerance.
+        zero_map(data, 'affine_offset', k.rows, 1, 'affine')
+        if peer is not None:
+            zero_map(peer, 'affine_offset', k.rows, 1, 'peer-affine')
     if 'evaluations' in ref:
         e = evaluations(review, case, data, ref, peer, k, limit)
         expansion(review, data, ref, k, e, limit)
     if peer is not None:
-        review.fields(data, peer, ['K', 'Kt', 'W', 'operator', 'operator_t'], 'order.')
+        review.fields(data, peer, ['K', 'Kt', 'W', 'operator', 'operator_t', 'affine_offset'],
+                      'order.')
