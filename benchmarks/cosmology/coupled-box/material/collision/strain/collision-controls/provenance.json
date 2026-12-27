@@ -1,0 +1,175 @@
+{
+  "revision": "be302b8fad6279fd764dbd616a62e84040b1cd45",
+  "runs": {
+    "changes": {
+      "archived_sha256": "d13b3f821e62d99bb5661f1d7b31dea45f8ea78078f035fc2b82e83e1a5e61cb",
+      "args": [
+        "python3",
+        "-B",
+        "test_collision.py",
+        "Collision.test_changes",
+        "-v"
+      ],
+      "command_sha256": "4d3e3557639c63b736c0eaa3cbdcbce72bb8c96febb39924de4a3bc7dc9f3c63",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:21:15 PM UTC 2026",
+      "group": "str27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "collision.py": "245a801854130e3243397f5d482c5faeb2406f2ff36dfc1068120939e145ab02",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_collision.py": "c0c7f6105b0db6800639a37cb888bcd5f5e81f3ee3b15ab9755549af68567e37"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27c-changes.1",
+      "output_sha256": "d13b3f821e62d99bb5661f1d7b31dea45f8ea78078f035fc2b82e83e1a5e61cb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:21:15 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "diagnostics": {
+      "archived_sha256": "5296a80374b2e0e0c000fb321871a0f1fabf60e5bd8bf1f77f37d544de9768a3",
+      "args": [
+        "python3",
+        "-B",
+        "test_collision.py",
+        "Collision.test_diagnostics",
+        "-v"
+      ],
+      "command_sha256": "b4379430a2a429ca2193c201f0b657e398035336a231921a5bf46e291c546f4b",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:21:39 PM UTC 2026",
+      "group": "str27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "collision.py": "245a801854130e3243397f5d482c5faeb2406f2ff36dfc1068120939e145ab02",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_collision.py": "c0c7f6105b0db6800639a37cb888bcd5f5e81f3ee3b15ab9755549af68567e37"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27c-diagnostics.1",
+      "output_sha256": "5296a80374b2e0e0c000fb321871a0f1fabf60e5bd8bf1f77f37d544de9768a3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:21:39 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "inventory": {
+      "archived_sha256": "e8babd411eef3979c681b25a3131d89eb86e13b4c9af5e1e2b26fcae8f56cbec",
+      "args": [
+        "python3",
+        "-B",
+        "test_collision.py",
+        "Collision.test_inventory",
+        "-v"
+      ],
+      "command_sha256": "5e686d1443939c498e9bcf2cb7b79a4883813b86628c503011b96c2d4053a543",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:21:08 PM UTC 2026",
+      "group": "str27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "collision.py": "245a801854130e3243397f5d482c5faeb2406f2ff36dfc1068120939e145ab02",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_collision.py": "c0c7f6105b0db6800639a37cb888bcd5f5e81f3ee3b15ab9755549af68567e37"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27c-inventory.1",
+      "output_sha256": "e8babd411eef3979c681b25a3131d89eb86e13b4c9af5e1e2b26fcae8f56cbec",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:21:08 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "receipt": {
+      "archived_sha256": "c1a23c675ed1cb3f520a9be20a27a7626a2219bd866b0dbcca0dae578fff8905",
+      "args": [
+        "python3",
+        "-B",
+        "test_collision.py",
+        "Collision.test_receipt",
+        "-v"
+      ],
+      "command_sha256": "d8edbceb12b39aae2f01c961bf0cb45814df3ece0feb05e349a34725c1d9cd58",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:21:14 PM UTC 2026",
+      "group": "str27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "collision.py": "245a801854130e3243397f5d482c5faeb2406f2ff36dfc1068120939e145ab02",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_collision.py": "c0c7f6105b0db6800639a37cb888bcd5f5e81f3ee3b15ab9755549af68567e37"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27c-receipt.1",
+      "output_sha256": "c1a23c675ed1cb3f520a9be20a27a7626a2219bd866b0dbcca0dae578fff8905",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:21:14 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "replay": {
+      "archived_sha256": "111cd5cdb574e0b5d4ad42e1ab433a5a9033514151b3a1f4dbe9f184839e6ccb",
+      "args": [
+        "python3",
+        "-B",
+        "test_collision.py",
+        "Collision.test_replay",
+        "-v"
+      ],
+      "command_sha256": "67e1214fb65efffabff24c6674a072bc475a0415e109b2af877dff391fc63c02",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:21:24 PM UTC 2026",
+      "group": "str27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "collision.py": "245a801854130e3243397f5d482c5faeb2406f2ff36dfc1068120939e145ab02",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_collision.py": "c0c7f6105b0db6800639a37cb888bcd5f5e81f3ee3b15ab9755549af68567e37"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27c-replay.1",
+      "output_sha256": "111cd5cdb574e0b5d4ad42e1ab433a5a9033514151b3a1f4dbe9f184839e6ccb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:21:23 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

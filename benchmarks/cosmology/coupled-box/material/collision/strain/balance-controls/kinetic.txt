@@ -1,0 +1,6 @@
+test_kinetic (__main__.Balance.test_kinetic) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
