@@ -971,9 +971,12 @@ Validation outline. Its gates are frozen before runs:
   gave the same energy failures. The [face-trace sensor](../benchmarks/discs/sheet-onset/trace/RESULTS.md)
   reduced the largest absolute residual to 7.29% of cooling and
   passed all 84 energy checks. Four γ = 2 pressure checks still
-  failed between 4 and 5. Their discrepancies depend on the sampling
-  cadence. The 12- and 18-unit histories were withheld. Saturated
-  transport remains unmeasured.
+  failed between 4 and 5. [Recording every accepted step](../benchmarks/discs/sheet-onset/cadence/RESULTS.md)
+  reproduced those four failures at 16 intervals per unit. On the
+  same trajectories all 84 windows passed at both 32 and 64 intervals
+  per unit. The largest pressure discrepancy fell from 0.001108
+  to 0.0000684 or less at 64. The [longer histories](../benchmarks/discs/sheet-onset/extended/PROTOCOL.md)
+  require a fresh six-unit replay. Saturated transport remains unmeasured.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
@@ -1199,6 +1202,12 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   closing impulse. The [initial force and power integrals](../benchmarks/cosmology/coupled-box/common-viscosity/covariance/RESULTS.md)
   show a larger force error with the correction on all three grids.
   At 64³ the nominal error of 0.0816% rises to 0.4997% or 0.5649%.
+  A [smooth material sheet](../benchmarks/cosmology/coupled-box/material/RESULTS.md)
+  with moving layer boundaries closed the mechanical work budget
+  to 5.11 × 10⁻²⁰ in all 45 intervals. On the finest clock the
+  maximum density difference grew from 4.49 × 10⁻⁸ to 6.03 × 10⁻⁸
+  on grid refinement. This one-dimensional isentropic model omits
+  shock heating and changes the initial velocity representation.
   Check momentum, energy, local entropy, central heating and pressure
   together before extending the short interval to 3D.
 - [ ] Resolve the gas shock and quantify heating before the fold.
@@ -1316,8 +1325,11 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   attributes 98.95% of the signed width effect to the factor multiplying
   the curl solve's diagonal. The [Appendix A review](../benchmarks/cosmology/magnetic-expansion/CONVENTIONS.md)
   derives the project fluxes and identifies differences in the printed
-  pressure, momentum and energy fluxes and magnetic source. General
-  cosmological gauge cleaning and the matched box remain open.
+  pressure, momentum and energy fluxes and magnetic source. With
+  [both species sourcing gravity](../benchmarks/cosmology/magnetic-expansion/joint/RESULTS.md)
+  two homogeneous 8³ boxes reproduced the analytic expansion ratios
+  and all 34 restart states. Symmetry suppressed the accelerations.
+  General cosmological gauge cleaning and the matched box remain open.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five

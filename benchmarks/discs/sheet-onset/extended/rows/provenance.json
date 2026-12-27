@@ -1,0 +1,602 @@
+{
+  "binaries": {
+    "sheet-onset-tests": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+  },
+  "build_job": "612871",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "63bb8eed2e9fe393fca083754365b046fb8f0208",
+  "runs": {
+    "blend_quadrature_and_checkpoint_identity": {
+      "archived_sha256": "cdfc2bff3addb3dff48a898e4f3cb20302a15987323e4c0c6e51a3901657f004",
+      "args": [
+        "./solver",
+        "tests::blend_quadrature_and_checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "104c0bd10748574b7939d67fdab052dcb3eae7a19ab02af5ec9a90d3d199a820",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:12:50 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-blend-quadrature-and-checkpoint-identity.1",
+      "output_sha256": "26c09ed6feac2c38c21a5aeee09e6ecda5468d8eb64dc12d9dc84d5349adf168",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:12:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "cadence_uses_registered_endpoints_and_trace_stays_short": {
+      "archived_sha256": "655abb49075ae43952f341f34465b42d1108b199a1818eb7b2cb5f90411eb0ac",
+      "args": [
+        "./solver",
+        "dyadic::tests::cadence_uses_registered_endpoints_and_trace_stays_short",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "10704b5a1fcaa24fb23c095fa398277fff5571db531eb6343dce73f24b650ccb",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:12:48 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-cadence-uses-registered-endpoints-and-trace-stays-short.1",
+      "output_sha256": "08031ae0f1aedc89350365dd204c050977a36106b99956344c817ad45b2f62a0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:12:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "exact_boundaries_and_retained_halvings": {
+      "archived_sha256": "3c01795364592311b6da146da5c5b140da8590039e6fab8f64c746ff3f1e3fd3",
+      "args": [
+        "./solver",
+        "dyadic::tests::exact_boundaries_and_retained_halvings",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "caadf6ce0ed1f0d5984cb1be4c7ccc80e40c2a7019e3d0ec7af22904df14b814",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:13:05 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-exact-boundaries-and-retained-halvings.1",
+      "output_sha256": "0dde70b569afa662e4a02df3eed1ac3fd8a571f193299f7e970da8919c499429",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:13:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "fine_observations_preserve_coarse_history": {
+      "archived_sha256": "26176fbc22b52711811a0686ae83802d62014727f296e806c5b8cf4e1dfe28ae",
+      "args": [
+        "./solver",
+        "cadence::tests::fine_observations_preserve_coarse_history",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8f12e1edc27575565bd7448bae371d0ea055fbc6f6c91732d273b1b288081cfa",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:12:52 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-fine-observations-preserve-coarse-history.1",
+      "output_sha256": "9c1736cb8d586e8b8e2050eee724d9a6fade5d0080a9bac055c97c9bbf0af13e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:12:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "inventory": {
+      "archived_sha256": "bc13b4cada92c38138ce4f2040599779d8498435d14211c631e3595a5939dbee",
+      "args": [
+        "python3",
+        "-B",
+        "test_extended.py",
+        "Extended.test_inventory",
+        "-v"
+      ],
+      "command_sha256": "8e3e8e1c622e22d2554bfae52b53cdaa2495fc5b2bdbb7dde234a1ea824515b7",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:14:49 AM UTC 2026",
+      "group": "exd27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "extended.py": "0c828d59bd8803353bc494906fc306f5c1052abc7a95c14200753aef1d7ba386",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_extended.py": "1c5ec199eab7ad891bc35788f7fa709a4913f492223affb950fa5a02c7c9f001"
+      },
+      "memory": "1Gi",
+      "name": "om26-exd27q-inventory.1",
+      "output_sha256": "bc13b4cada92c38138ce4f2040599779d8498435d14211c631e3595a5939dbee",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:14:49 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "lab_pressure_uses_all_three_momenta": {
+      "archived_sha256": "a497ab4c7e3b78467285f1b92e5bc19b5c77e5d5cd1860f5ceb75a7f6fc88e9c",
+      "args": [
+        "./solver",
+        "cadence::tests::lab_pressure_uses_all_three_momenta",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "261f2799d2bcb969fad7b60339946a05bbc0e077d2014ab1d2aaed716f41c641",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:13:11 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-lab-pressure-uses-all-three-momenta.1",
+      "output_sha256": "797cb5d90b2c88ba6200c637db229bb0463742991836325f9c6b4d24edca9df2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:13:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "leading_modes_have_the_prescribed_energy_and_stress": {
+      "archived_sha256": "0cdc1c3f3a44096bf2cce8f83089b64ec4623ccc0bcb6a7b08c608675d954ad3",
+      "args": [
+        "./solver",
+        "tests::leading_modes_have_the_prescribed_energy_and_stress",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "6afe6f4bb7a1756d2d22e036cde5eaad4387443e2ea62761a3f55bac9e1172f5",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:13:03 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-leading-modes-have-the-prescribed-energy-and-stress.1",
+      "output_sha256": "0fd94b1327e9a78f86bad8c1bd238f102d113351660e49602ba0d97693066d66",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:13:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "limits_only_cover_the_failed_prefixes": {
+      "archived_sha256": "9f1bbee2e457ba698e970adfed9bf57ab863c2758dec9aa9fa7f4046970f5a5a",
+      "args": [
+        "./solver",
+        "limits::tests::limits_only_cover_the_failed_prefixes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d927488f993fb9a44118ed560a0f7e2035a0027d8f6443c881da01b1852f1add",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:12:59 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-limits-only-cover-the-failed-prefixes.1",
+      "output_sha256": "414923304643aaf83eb0bcf9487ca7598c97dbfb1b1d777141738f51c9c12f91",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:12:58 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "only_accepted_time_weights_blend_work": {
+      "archived_sha256": "4b0ad819602dc32d3b724a508f2b83705cab7ac5c1a31ad2abc0717f6ff1092b",
+      "args": [
+        "./solver",
+        "dyadic::tests::only_accepted_time_weights_blend_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "158b63e2799b686c0ff4b5207f97ba0516849919d7a2419ce1ed69092032fdfc",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:13:09 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-only-accepted-time-weights-blend-work.1",
+      "output_sha256": "30a3d9d0961170e80f57784a689d89c3ca0ab6883bb6b4b889de443f9060ba53",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:13:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "physical": {
+      "archived_sha256": "677c27d3f8ed478929faacd9aba712727ae435ec870b47d99ded65c2fc97d6d4",
+      "args": [
+        "python3",
+        "-B",
+        "test_extended.py",
+        "Extended.test_physical",
+        "-v"
+      ],
+      "command_sha256": "84e68eb014f6d07d018c2b5655a8a7cf93555f5eabdcda65a748ed7f663934aa",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:14:47 AM UTC 2026",
+      "group": "exd27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "extended.py": "0c828d59bd8803353bc494906fc306f5c1052abc7a95c14200753aef1d7ba386",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_extended.py": "1c5ec199eab7ad891bc35788f7fa709a4913f492223affb950fa5a02c7c9f001"
+      },
+      "memory": "1Gi",
+      "name": "om26-exd27q-physical.1",
+      "output_sha256": "677c27d3f8ed478929faacd9aba712727ae435ec870b47d99ded65c2fc97d6d4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:14:47 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "physical_columns_exclude_blend_work": {
+      "archived_sha256": "9d0c4965fd8a1785aa40fbefc58f8800ae28ca579c8623aacbf82cba76607dac",
+      "args": [
+        "./solver",
+        "limits::tests::physical_columns_exclude_blend_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "546b0cb56b50ec55107ff53dc7d45e547186721cfb334bde576aa0018bde5083",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:12:56 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-physical-columns-exclude-blend-work.1",
+      "output_sha256": "79dca935f65c4f799e103f39e90bfd478903227b14f23fb98631001d615ed4b8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:12:56 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "prefix": {
+      "archived_sha256": "2cc3b749e045c5737c7dbf702420e2ada92b7b860f17ff6ef952470ff9137b00",
+      "args": [
+        "python3",
+        "-B",
+        "test_extended.py",
+        "Extended.test_prefix",
+        "-v"
+      ],
+      "command_sha256": "f5498415b01c7604e487465cb8ca81aa2d498264684c337be5884d694fe925d2",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:14:51 AM UTC 2026",
+      "group": "exd27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "extended.py": "0c828d59bd8803353bc494906fc306f5c1052abc7a95c14200753aef1d7ba386",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_extended.py": "1c5ec199eab7ad891bc35788f7fa709a4913f492223affb950fa5a02c7c9f001"
+      },
+      "memory": "1Gi",
+      "name": "om26-exd27q-prefix.1",
+      "output_sha256": "2cc3b749e045c5737c7dbf702420e2ada92b7b860f17ff6ef952470ff9137b00",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:14:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "receipt": {
+      "archived_sha256": "5d817138121ef3c46aa2cbcf975f639722e4213aeb56e3701eacb83ff281ea58",
+      "args": [
+        "python3",
+        "-B",
+        "test_extended.py",
+        "Extended.test_receipt",
+        "-v"
+      ],
+      "command_sha256": "19f3df17ffeca719a5d4e4a16e56090ac9b23634293afe21643c8d11547def64",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:14:53 AM UTC 2026",
+      "group": "exd27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "extended.py": "0c828d59bd8803353bc494906fc306f5c1052abc7a95c14200753aef1d7ba386",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_extended.py": "1c5ec199eab7ad891bc35788f7fa709a4913f492223affb950fa5a02c7c9f001"
+      },
+      "memory": "1Gi",
+      "name": "om26-exd27q-receipt.1",
+      "output_sha256": "5d817138121ef3c46aa2cbcf975f639722e4213aeb56e3701eacb83ff281ea58",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:14:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "registered_cases_and_invalid_arguments": {
+      "archived_sha256": "b5a9ef55495b6feabdbaf5b67bef26f121a5b8775ced9e085fa89975ad486b9b",
+      "args": [
+        "./solver",
+        "tests::registered_cases_and_invalid_arguments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b3c10c717e230794aefdb61d42fbcb972ff9dd6b7f95f04890da54f7df4ed245",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:13:01 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-registered-cases-and-invalid-arguments.1",
+      "output_sha256": "63110cee62ef6b7ab95b955e368d37e49135fe031e46fab383192104160819c1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:13:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "replay": {
+      "archived_sha256": "5efa1cfd698e41dd1382af3e2defbff00d8b6228991d117aa35000d7718c530f",
+      "args": [
+        "python3",
+        "-B",
+        "test_extended.py",
+        "Extended.test_replay",
+        "-v"
+      ],
+      "command_sha256": "966cd4c88352cf7936d17ea122734847e14e89cb5a99340b1c246a5c73b6c327",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:14:45 AM UTC 2026",
+      "group": "exd27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "extended.py": "0c828d59bd8803353bc494906fc306f5c1052abc7a95c14200753aef1d7ba386",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_extended.py": "1c5ec199eab7ad891bc35788f7fa709a4913f492223affb950fa5a02c7c9f001"
+      },
+      "memory": "1Gi",
+      "name": "om26-exd27q-replay.1",
+      "output_sha256": "5efa1cfd698e41dd1382af3e2defbff00d8b6228991d117aa35000d7718c530f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:14:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "screens": {
+      "archived_sha256": "f8dfa193207b5d4a5b2014b8f3118744bed135285ebe3228562624a61fe6f5f5",
+      "args": [
+        "python3",
+        "-B",
+        "test_extended.py",
+        "Extended.test_screens",
+        "-v"
+      ],
+      "command_sha256": "4457e01164b46f8b31bf85e72d5e6ea6efa3bdb4451c92f2e2f7a93de4521f6d",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:15:25 AM UTC 2026",
+      "group": "exd27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "extended.py": "0c828d59bd8803353bc494906fc306f5c1052abc7a95c14200753aef1d7ba386",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_extended.py": "1c5ec199eab7ad891bc35788f7fa709a4913f492223affb950fa5a02c7c9f001"
+      },
+      "memory": "1Gi",
+      "name": "om26-exd27q-screens.1",
+      "output_sha256": "f8dfa193207b5d4a5b2014b8f3118744bed135285ebe3228562624a61fe6f5f5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:15:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "sheet_attempts_and_native_restart_match": {
+      "archived_sha256": "fdb547e78f9294201899c3df9eba140d60b654ba6803e055154f2cc575bb9641",
+      "args": [
+        "./solver",
+        "dyadic::tests::sheet_attempts_and_native_restart_match",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e6bed95cd11efbe841bf89b0e6a69f4abb34f042e2e581ab2891ddf48e7291fa",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:13:08 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-sheet-attempts-and-native-restart-match.1",
+      "output_sha256": "407629a2d17f25607c747f27e5212afe88eb79f2c46e5365035db955e050f4c7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:13:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "variances_separate_axisymmetric_and_oblique_density": {
+      "archived_sha256": "cc443a25fa6a30a97b2f62bd7cb493fe7ffa99defb7d9ba76ccc90ba4c7ee1e6",
+      "args": [
+        "./solver",
+        "tests::variances_separate_axisymmetric_and_oblique_density",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "dba466ab1a3bd2962377d522bc8fd373f2c704fa67a4f6b95577386836a06c5d",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:12:54 AM UTC 2026",
+      "group": "exd27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "bf3fe0c0e32f827b95650d2f9c68d20d9f0f56d6dda00385592286b779184a50"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27t-variances-separate-axisymmetric-and-oblique-density.1",
+      "output_sha256": "f2d8683955d5632059ebfa0f8940889bd37af3fee7ac787d81264ef2848b369e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:12:54 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "09cf13b153fa5e96c7f991613b49d8a00c3fbcd91d96adf9f72c324b32ababe4"
+}
