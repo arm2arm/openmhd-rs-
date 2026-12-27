@@ -1118,7 +1118,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   explain 89% of the worst Drift loss. The [face ledger](../benchmarks/cosmology/coupled-box/entropy-faces/RESULTS.md)
   locates it in the first flux evaluation. A separate [viscosity trial](../benchmarks/cosmology/coupled-box/entropy-viscosity/RESULTS.md)
   passed all 12 first steps at the cost of dissipating more than twice
-  the minimum heat deficit. Establish convergence of the added heating
+  the minimum heat deficit. At a [common endpoint](../benchmarks/cosmology/coupled-box/common-viscosity/RESULTS.md)
+  the smallest common impulse passed all 12 scaled cases. It dissipated
+  1.18 to 1.97 times the deficit. Heating fell on refinement with
+  limited linear reconstruction and peaked at 16³ with Drift.
+  Establish convergence of the added heating
   before a longer evolution or a common 3D potential test. Verify momentum,
   energy, local entropy, central heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
