@@ -1,0 +1,197 @@
+{
+  "revision": "9f59022540cdf917646ab37ce8c6745e7bef7be6",
+  "runs": {
+    "compression_weight": {
+      "archived_sha256": "4e955be7663be5694e64da1aa77a7e3eec396d4539b18a5960d027dfbe899991",
+      "args": [
+        "python3",
+        "-B",
+        "test_localize.py",
+        "Localization.test_compression_weight",
+        "-v"
+      ],
+      "command_sha256": "71f2e1b8649f179ba00f89b1150d5cf5f786bf928db81551d7f7c497f58b795f",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:04:14 AM UTC 2026",
+      "group": "loc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "localize.py": "066561c6a9288edd3c73f671b7cb51c1196335d34eaf3f0dfe6eaad16084b35a",
+        "test_localize.py": "c437136e3c24a8de7e7bfae217f4192a4c07b93aac70877601085d08053a27b5"
+      },
+      "memory": "1Gi",
+      "name": "om26-loc27p-compression-weight.1",
+      "output_sha256": "4e955be7663be5694e64da1aa77a7e3eec396d4539b18a5960d027dfbe899991",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:04:14 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "free_speed": {
+      "archived_sha256": "4561d2a87017edcd7b4bf0c0ea6c15ac84fa8abe2754a947b62e2350634aa287",
+      "args": [
+        "python3",
+        "-B",
+        "test_localize.py",
+        "Localization.test_free_speed",
+        "-v"
+      ],
+      "command_sha256": "719c15ca00f2436b245cde78a9639e7946319be926a7ed4cae74957be76439b3",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:04:13 AM UTC 2026",
+      "group": "loc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "localize.py": "066561c6a9288edd3c73f671b7cb51c1196335d34eaf3f0dfe6eaad16084b35a",
+        "test_localize.py": "c437136e3c24a8de7e7bfae217f4192a4c07b93aac70877601085d08053a27b5"
+      },
+      "memory": "1Gi",
+      "name": "om26-loc27p-free-speed.1",
+      "output_sha256": "4561d2a87017edcd7b4bf0c0ea6c15ac84fa8abe2754a947b62e2350634aa287",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:04:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid_inputs": {
+      "archived_sha256": "f24114750714004eadac2a816738c6d379451160899c695d4444f4709a3a7c8e",
+      "args": [
+        "python3",
+        "-B",
+        "test_localize.py",
+        "Localization.test_invalid_inputs",
+        "-v"
+      ],
+      "command_sha256": "b5f9e1bcdae1d11c30f6a6abee2106c50c362a662e3dc8e43cdcf03203fe0598",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:04:22 AM UTC 2026",
+      "group": "loc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "localize.py": "066561c6a9288edd3c73f671b7cb51c1196335d34eaf3f0dfe6eaad16084b35a",
+        "test_localize.py": "c437136e3c24a8de7e7bfae217f4192a4c07b93aac70877601085d08053a27b5"
+      },
+      "memory": "1Gi",
+      "name": "om26-loc27p-invalid-inputs.1",
+      "output_sha256": "f24114750714004eadac2a816738c6d379451160899c695d4444f4709a3a7c8e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:04:22 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "layer_variance": {
+      "archived_sha256": "c23224ee1c91676efbe8700501a6830389432c0b62ed3fd0d2f651e51219acc7",
+      "args": [
+        "python3",
+        "-B",
+        "test_localize.py",
+        "Localization.test_layer_variance",
+        "-v"
+      ],
+      "command_sha256": "9a49c5c21cc43bf2521b11eae260de037cecd1d53f49a5331f2fe96a258a3312",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:04:25 AM UTC 2026",
+      "group": "loc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "localize.py": "066561c6a9288edd3c73f671b7cb51c1196335d34eaf3f0dfe6eaad16084b35a",
+        "test_localize.py": "c437136e3c24a8de7e7bfae217f4192a4c07b93aac70877601085d08053a27b5"
+      },
+      "memory": "1Gi",
+      "name": "om26-loc27p-layer-variance.1",
+      "output_sha256": "c23224ee1c91676efbe8700501a6830389432c0b62ed3fd0d2f651e51219acc7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:04:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reflected_ties": {
+      "archived_sha256": "1d346401bca26f6b9f10726743ca5dd86c182cbc30ce9d901fcce5b749fd1a8d",
+      "args": [
+        "python3",
+        "-B",
+        "test_localize.py",
+        "Localization.test_reflected_ties",
+        "-v"
+      ],
+      "command_sha256": "94ec8f547b4b60e327a8f58e9ef78b5fa92cbc1d22b1b4bb525dc61b0bdd14b7",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:04:18 AM UTC 2026",
+      "group": "loc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "localize.py": "066561c6a9288edd3c73f671b7cb51c1196335d34eaf3f0dfe6eaad16084b35a",
+        "test_localize.py": "c437136e3c24a8de7e7bfae217f4192a4c07b93aac70877601085d08053a27b5"
+      },
+      "memory": "1Gi",
+      "name": "om26-loc27p-reflected-ties.1",
+      "output_sha256": "1d346401bca26f6b9f10726743ca5dd86c182cbc30ce9d901fcce5b749fd1a8d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:04:18 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero_amount": {
+      "archived_sha256": "011da07482cad417982674bd30b89888b10c43fb46096cd52c9b2e8dbf2715b6",
+      "args": [
+        "python3",
+        "-B",
+        "test_localize.py",
+        "Localization.test_zero_amount",
+        "-v"
+      ],
+      "command_sha256": "17ae72b3b9bbee352120244703d487a113c32ec7bd11a3bfe7c133ae7cb98c9b",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:04:28 AM UTC 2026",
+      "group": "loc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "localize.py": "066561c6a9288edd3c73f671b7cb51c1196335d34eaf3f0dfe6eaad16084b35a",
+        "test_localize.py": "c437136e3c24a8de7e7bfae217f4192a4c07b93aac70877601085d08053a27b5"
+      },
+      "memory": "1Gi",
+      "name": "om26-loc27p-zero-amount.1",
+      "output_sha256": "011da07482cad417982674bd30b89888b10c43fb46096cd52c9b2e8dbf2715b6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:04:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
