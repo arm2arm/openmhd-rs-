@@ -52,3 +52,78 @@ Keep the original time tolerances. Report pairs lost and gained
 without a new threshold. Stop on invalid inputs or missing particle
 identities. Failure blocks escalation. No full-history acceptance or
 production clock selection follows from these short controls.
+
+## Short restart results on 27 December 2026 UTC
+
+All seven prerequisite tests passed on REANA. The six adaptive cases
+kept mixed bins in every interval and passed both particle limits.
+The two-step shared diagnostic exceeded both limits, even though its
+largest power difference was only 2.85 × 10⁻⁷. The membership comparison
+alone also missed this error. Each case kept the same 48,930 members
+and 12,115,553 same-group pairs as the reference.
+
+The table gives periodic position RMS in units of ε and relative
+peculiar velocity RMS against each of the two shared references.
+See the [full measurements](../../../tests/reference/c1_nonlinear_clock/late-1d7e6b3b46/results.json)
+for the signed power ratios, coherences, bin populations and pair kicks.
+
+| Case | Position, 16 steps | Velocity, 16 steps | Position, 31 steps | Velocity, 31 steps |
+| --- | ---: | ---: | ---: | ---: |
+| coarse | 7.2691e−3 | 4.3472e−3 | 7.3187e−3 | 4.3745e−3 |
+| bucket | 1.2860e−4 | 4.1915e−5 | 1.4378e−4 | 5.3707e−5 |
+| local | 1.2881e−4 | 3.9349e−5 | 1.1482e−4 | 1.0528e−5 |
+| meshclock | 7.3104e−5 | 3.7468e−5 | 9.1349e−5 | 4.3889e−5 |
+| opened | 1.2860e−4 | 4.1915e−5 | 1.4378e−4 | 5.3707e−5 |
+| tight | 1.2860e−4 | 4.1915e−5 | 1.4378e−4 | 5.3707e−5 |
+| quad | 1.2863e−4 | 4.1931e−5 | 1.4381e−4 | 5.3723e−5 |
+
+Against direct buckets the opened tree differed by 5.09 × 10⁻¹⁴ ε
+or less in position RMS and 3.67 × 10⁻¹⁵ or less in relative velocity.
+The interval boundaries, populations and pair kicks matched. TreePM
+caches the initial long field in its constructor, so the first interval
+reports one PM evaluation for TreePM and two for direct buckets.
+The [reader](late_review.py) checks these counts separately. Normalized
+momentum drift was below 3.5 × 10⁻¹⁶ in all nine runs.
+
+These results apply to the interval from a = 1 to 1.0048 only. They
+cannot resolve the earlier [matched-history discrepancies](HISTORY.md)
+or establish convergence over a full mixed-clock history.
+
+## Reproduce the reduction
+
+The [receipts](../../../tests/reference/c1_nonlinear_clock/late-1d7e6b3b46/provenance.json)
+identify the release build at `1d7e6b3b46` and the input, executable,
+driver and stdout digests. The registration is at `6290fe40` and
+the [REANA driver](late_case.py) at `79375c6d`. The repository retains
+the receipts and reduced data. Native particles need the retained
+matched snapshot and the nine REANA workspaces or their local copies.
+
+From the repository root with the archived Git history, Python, NumPy,
+SciPy and h5py, set SNAPSHOT to the matched third-epoch
+`rust512-half.gz`. Use a new directory for the extraction. The first
+command below verifies all 16 receipts and lists the workflow names.
+Skip the download loop if each packet is already under its case name.
+The unpacker verifies each compressed packet and its individual files
+before installing the archived case receipt as `receipt.json`.
+
+```sh
+set -e
+base=benchmarks/cosmology/nonlinear-clock
+python3 -B "$base/late_packets.py" > runs.txt
+while read -r key run; do
+    mkdir -p "packets/$key"
+    reana-client download -w "$run" -o "packets/$key" endpoint.tar.gz
+done < runs.txt
+gzip -dc "$SNAPSHOT" > initial.csv
+python3 -B "$base/late_packets.py" --unpack packets native
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+while read -r key run; do
+    python3 -B "$base/late_review.py" initial.csv native --extract "$key"
+done < runs.txt
+python3 -B "$base/late_review.py" initial.csv native > measured.json
+```
+
+Compare against the retained measurements allowing for floating-point
+roundoff across platforms. Each extraction recomputes the direct modes
+and periodic groups from the verified endpoint. Recreate these caches
+when checking the reduction independently.

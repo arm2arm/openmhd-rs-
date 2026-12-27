@@ -1002,7 +1002,10 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   [All 18 matched snapshots](../benchmarks/cosmology/nonlinear-clock/HISTORY.md)
   now have membership comparisons. Changing the mesh at fixed step
   changes 8,101,734 same-halo pairs at a = 1 despite passing all four
-  power bands. Later mixed-clock tests remain open.
+  power bands. In a [late restart](../benchmarks/cosmology/nonlinear-clock/LATE.md)
+  from a = 1 to 1.0048, all six mixed clocks passed. Two shared steps
+  failed both particle limits despite matching all four power bands
+  and every retained group. Full mixed-clock histories remain open.
 
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including
