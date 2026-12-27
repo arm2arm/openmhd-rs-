@@ -88,3 +88,15 @@ the case identities, successful test exits, complete resolution pairs,
 finite errors, refinement and force bounds. Horizontal force errors for
 the mean columns are absolute. The replay uses the reported field
 errors. Recomputing them from the solver requires the Rust tests.
+
+## Local construction regression
+
+After the first joint controls, code review identified a risk of waiting
+for other ranks when constructing a purely local, unpartitioned box
+without self-gravity. In the revised implementation, require construction
+and rejection of bad dust to complete under a peer whose communication
+methods fail immediately. Repeat the six earlier controls and run
+`local_boxes_do_not_exchange_without_distributed_work` on the same
+locked release in a separate REANA job. Use two CPUs and 4 GiB per
+test, one Rayon thread and single-threaded BLAS. A passing result says
+nothing about turbulent equilibrium or the MPI scaling limit.

@@ -15,6 +15,27 @@ enum Trial {
     Viscosity(PathBuf),
 }
 
+impl Trial {
+    fn parse(args: &[String]) -> Result<(Option<Self>, &[String])> {
+        let [flag, path, rest @ ..] = args else {
+            return Ok((None, args));
+        };
+        let ledger = match flag.as_str() {
+            "--audit-faces" => Self::Audit,
+            "--entropy-viscosity" => Self::Viscosity,
+            _ => return Ok((None, args)),
+        };
+        // The paired audit also publishes restart.chk at the first stop.
+        // Its atomic rename would replace a ledger with that name.
+        let path = PathBuf::from(path);
+        let extension = path.extension().unwrap_or_default();
+        if path.file_name().is_none() || extension.eq_ignore_ascii_case("chk") {
+            return Err("expected a fresh trial ledger distinct from checkpoints".into());
+        }
+        Ok((Some(ledger(path)), rest))
+    }
+}
+
 struct Slabs {
     trial: Option<Trial>,
     paired: bool,
@@ -138,19 +159,7 @@ pub(super) fn run(args: &[String]) -> Result<()> {
         [flag, rest @ ..] if flag == "--paired-impulse" => (true, rest),
         _ => (false, args),
     };
-    let (trial, args) = match args {
-        [flag, path, rest @ ..] if flag == "--audit-faces" => {
-            (Some(Trial::Audit(path.into())), rest)
-        }
-        [flag, path, rest @ ..] if flag == "--entropy-viscosity" => {
-            let path = PathBuf::from(path);
-            if path.file_name().is_none() || path.extension().is_some_and(|ext| ext == "chk") {
-                return Err("expected a fresh viscosity ledger distinct from checkpoints".into());
-            }
-            (Some(Trial::Viscosity(path)), rest)
-        }
-        _ => (None, args),
-    };
+    let (trial, args) = Trial::parse(args)?;
     let [side, steps, length, tail @ ..] = args else {
         return Err(
             "expected [--limited-linear] [--paired-impulse] [--audit-faces FILE | --entropy-viscosity FILE] SIDE STEPS EPS and optional segment or resume flags"
@@ -201,6 +210,26 @@ pub(super) fn run(args: &[String]) -> Result<()> {
 mod tests {
     use super::*;
     use cosmology::{EntityId, ParticleId};
+
+    #[test]
+    fn trial_ledgers_reject_checkpoint_paths() -> Result<()> {
+        for flag in ["--audit-faces", "--entropy-viscosity"] {
+            for path in ["restart.chk", "./restart.CHK", "dir/end.chk", ""] {
+                let args = [flag, path, "8"].map(str::to_owned);
+                assert!(Trial::parse(&args).is_err(), "{flag} {path}");
+            }
+            let args = [flag, "restart.chk.flux", "8"].map(str::to_owned);
+            let (trial, rest) = Trial::parse(&args)?;
+            assert_eq!(rest, ["8"]);
+            let path = match trial.unwrap() {
+                Trial::Audit(path) if flag == "--audit-faces" => path,
+                Trial::Viscosity(path) if flag == "--entropy-viscosity" => path,
+                _ => panic!("wrong ledger for {flag}"),
+            };
+            assert_eq!(path, PathBuf::from("restart.chk.flux"));
+        }
+        Ok(())
+    }
 
     #[test]
     fn paired_impulse_preserves_transport_and_seals_the_restart() -> Result<()> {

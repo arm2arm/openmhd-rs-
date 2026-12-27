@@ -185,3 +185,15 @@ rejects the audit. Exit zero denotes successful accounting only.
 `physical_pass` retains the separate local and total thermal bounds of
 the paired protocol, including the 10⁻¹⁰ tolerance. No change of limits,
 longer run, shock or C2 qualification follows from this measurement.
+
+## Ledger path regression
+
+A trial must not name the native restart as its output. Check that
+the face and viscosity paths reject empty names and checkpoint
+extensions before opening files, including mixed-case extensions.
+Run `infall::tests::trial_ledgers_reject_checkpoint_paths` and repeat
+`infall::face_audit::tests::audit_preserves_the_paired_trace_and_checkpoint`
+and `infall::viscosity::tests::first_step_is_isolated_from_native_restarts`
+on one locked release on REANA. Use a separate exact-test workflow
+per case with four CPUs, four Rayon threads and 10 GiB. Keep BLAS
+and OpenMP single-threaded. This does not release a longer run.

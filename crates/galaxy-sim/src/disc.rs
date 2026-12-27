@@ -119,6 +119,12 @@ pub struct DiscBox {
     pub potential: Vec<f64>,
 }
 
+// A divided gas gathers deposits, and Layer::pull shares the FFT even
+// for replicated gas. Otherwise each rank can construct a local box.
+fn shared_deposit(gas: &Gas, physics: Physics) -> bool {
+    gas.part().is_some() || physics.gravity.is_some()
+}
+
 impl DiscBox {
     pub fn new(
         orbit: Orbit,
@@ -140,7 +146,7 @@ impl DiscBox {
         dust: Option<Dust>,
     ) -> Result<Self, DiscError> {
         // The fluid choice changes which collective operations follow.
-        if !agree(dust.is_some()) && !agree(dust.is_none()) {
+        if shared_deposit(&gas, physics) && !agree(dust.is_some()) && !agree(dust.is_none()) {
             return Err(DiscError::Gravity(
                 "inconsistent dust configuration across peers".into(),
             ));
@@ -213,7 +219,12 @@ impl DiscBox {
                     let (g, d) = (gas.cells[i].mass, dust.cells[i].mass);
                     g > 0.0 && d >= 0.0 && (g + d).is_finite()
                 });
-            if !agree(valid) {
+            let accepted = if shared_deposit(gas, self.physics) {
+                agree(valid)
+            } else {
+                valid
+            };
+            if !accepted {
                 return Err(DiscError::Gravity(
                     "invalid gas or dust mass or cell count".into(),
                 ));

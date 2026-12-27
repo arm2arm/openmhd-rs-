@@ -240,6 +240,41 @@ fn both_fluids_receive_the_same_acceleration() {
 }
 
 #[test]
+fn local_boxes_do_not_exchange_without_distributed_work() {
+    use mhd_parallel::peers::{Peers, scope};
+    use std::sync::Arc;
+
+    // Fail immediately instead of blocking if a local constructor starts a
+    // collective while another rank is doing unrelated work.
+    struct LocalOnly;
+    impl Peers for LocalOnly {
+        fn rank(&self) -> usize {
+            0
+        }
+        fn size(&self) -> usize {
+            2
+        }
+        fn exchange(&self, _: Vec<Vec<f64>>, _: &[usize]) -> Result<Vec<Vec<f64>>, String> {
+            panic!("unexpected collective for an undivided box without self-gravity")
+        }
+    }
+
+    let (gas, dust) = fluids(4, 0.0, 0.0, 0.0);
+    assert!(gas.part().is_none());
+    scope(Arc::new(LocalOnly), || {
+        let gas_only = DiscBox::new(ORBIT, LIMITS, Physics::NONE, gas).unwrap();
+        let both = gas_only.with_dust(dust).unwrap();
+        assert_eq!(both.pull, vec![[0.0; 3]; both.gas.len()]);
+        let mut bad = both.dust.unwrap();
+        bad.cells[0].mass = -1.0;
+        assert!(matches!(
+            DiscBox::from_fluids(ORBIT, LIMITS, Physics::NONE, both.gas, Some(bad)),
+            Err(DiscError::Gravity(_))
+        ));
+    });
+}
+
+#[test]
 fn invalid_deposits_are_rejected_on_every_peer() {
     for case in 0..5 {
         let results = local::run(2, |rank| {
