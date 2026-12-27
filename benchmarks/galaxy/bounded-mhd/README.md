@@ -186,8 +186,17 @@ gathers real neighbours in a closed box. The [O2a trace module](../../../crates/
 forms wall rows and checks exact dependency certificates before the
 floating-point QR. The [O1 controls](SUPPORT_KERNEL.md) and
 [trace controls](TRACE_KERNEL.md) are separate from the 225 complete
-fit comparisons. Neither module supplies the QR solution, its outward
-bounds, an adjoint, a moving projection or a galaxy step.
+fit comparisons.
+
+The [QR module](../../../crates/moving-mesh/src/three_d/bounded/qr.rs)
+factors the [literal matrices](QR_KERNEL.md) with a fixed binary64
+pivot order and outward error bounds. It refuses to apply an inverse
+to a rejected fit. The [independent review](QR_KERNEL_REVIEW.md)
+covers nine isolated controls on `6a009612`. It identifies a conservative
+comparison for 1/7 in one test. Wider use requires exact cross-products
+for that check and propagation of the original rational inputs and
+intervals through the weighted design. The full operator, its adjoint,
+moving projection and coupled galaxy step remain open.
 
 The [O1 review](SUPPORT_KERNEL_REVIEW.md) identified a test which
 could accept an inexact dyadic coefficient. Revision `0539e31f` requires
