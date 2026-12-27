@@ -3,8 +3,11 @@ use super::{GradedError, MAX_ATMOSPHERE, fill_with, volume_envelope};
 use crate::{
     gas::{Conserved, Motion},
     magnetic::{
-        Toroidal,
-        resolution::{compare, support::survey},
+        Potential, Toroidal,
+        resolution::{
+            compare, locations,
+            support::{Support, survey},
+        },
         tesla,
     },
     models::{Counts, Galaxy, assemble_with, layered_barred_disc},
@@ -260,7 +263,7 @@ fn geometry(s: &System, seed: Toroidal) {
     assert!(closure <= 1e-9);
 }
 
-fn screen(kinetic: bool) {
+fn initial(kinetic: bool) -> (System, Toroidal, Vec<Potential>, f64, Vec<Support>) {
     let s = build(kinetic);
     let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
     geometry(&s, seed);
@@ -275,13 +278,27 @@ fn screen(kinetic: bool) {
     let rows = survey(&s.gas, &samples).unwrap();
     assert_eq!(rows.len(), TOTAL);
     let mut support = Sha256::new();
-    let mut fail = false;
     for (i, row) in rows.iter().enumerate() {
         assert_eq!(row.ambient, i >= DISC);
         support.update(s.names[i].to_le_bytes());
         support.update((row.count as u64).to_le_bytes());
     }
     println!("support_sha256 {}", finish(support));
+    (s, seed, samples, stats.peak, rows)
+}
+
+#[test]
+#[ignore = "locate errors on the already rejected thermal frame, without advancing it"]
+fn locate() {
+    let (s, seed, samples, _, rows) = initial(false);
+    locations::report(&s, seed, &samples, &rows);
+    assert!(s.time == 0. && s.steps == 0);
+    println!("DIAGNOSTIC ONLY, FRAME STILL REJECTED");
+}
+
+fn screen(kinetic: bool) {
+    let (s, seed, samples, peak, rows) = initial(kinetic);
+    let mut fail = false;
     for (name, part) in [("disc", &rows[..DISC]), ("atmosphere", &rows[DISC..])] {
         let mut counts: Vec<_> = part.iter().map(|r| r.count).collect();
         counts.sort_unstable();
@@ -352,7 +369,7 @@ fn screen(kinetic: bool) {
         !fail
             && result.failures.is_empty()
             && ambient_clear
-            && (stats.peak * tesla() / 1e-11 - 1.).abs() <= 0.01
+            && (peak * tesla() / 1e-11 - 1.).abs() <= 0.01
             && (b.peak * tesla() / 1e-11 - 1.).abs() <= 0.01
             && a.max_ratio < 1.
             && b.max_ratio < 1.

@@ -9,6 +9,8 @@ use crate::{
 };
 use rayon::prelude::*;
 
+#[cfg(test)]
+pub(crate) mod locations;
 pub mod patch;
 pub mod support;
 
