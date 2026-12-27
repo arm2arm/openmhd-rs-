@@ -1171,7 +1171,9 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   on this snapshot. The [opening-angle comparison](../benchmarks/cosmology/nonlinear-clock/opening/RESULTS.md)
   found decreasing errors for both multipole orders on all three
   evolved catalogues. At z = 63 no group was accepted. The opening
-  and PM force measurements were static.
+  and PM force measurements were static. A separate [trajectory
+  comparison](../benchmarks/cosmology/nonlinear-clock/opening/trajectories/PROTOCOL.md)
+  varies θ with the time intervals held fixed.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
@@ -1204,8 +1206,13 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   interval at the original η instead gave 1,896 mixed intervals
   over 3,328 steps and increased the kick count by 6.32%. The
   maximum relative momentum drift was 5.50 × 10⁻¹⁴. At 256³ the mesh
-  run reached a = 1 with 1,953 mixed intervals in 3,328 steps. The
-  five histories still need synchronized power and halo comparisons.
+  run reached a = 1 with 1,953 mixed intervals in 3,328 steps.
+  [Matching particle IDs](../benchmarks/cosmology/nonlinear-clock/particle-clocks/RESULTS.md)
+  at a = 1 gave RMS displacements of 0.434 and 0.437 comoving Mpc/h
+  from coarse when changing the PM cap and local η separately.
+  Only 955 of the 2,622 largest displacements shared an ID across
+  the two changes. The five histories still need synchronized power
+  and halo comparisons.
   The [two outer force softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/SHORT.md)
   passed eight high-redshift starts and eight clustered restarts.
   The latter preserved all retained same-group particle pairs over

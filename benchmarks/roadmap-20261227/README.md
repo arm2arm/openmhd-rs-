@@ -119,7 +119,10 @@ local run reached the same endpoint with 1,230 mixed intervals
 and 161,628,005,017 pair kicks. The 256³ mesh run finished 3,328 steps
 with 1,953 mixed intervals. The fine PM512 clock reached a = 1
 with 1,896 mixed steps and 88,103,004,142 kicks. These four compact records are
-separate from the five-history release. The [outer softening
+separate from the five-history release. The [individual particle
+comparison](../cosmology/nonlinear-clock/particle-clocks/RESULTS.md)
+shows that the largest 1% accounted for about 69% of the squared
+displacement at the first saved epoch and 31% at the last. The [outer softening
 checks](../cosmology/nonlinear-clock/softening/histories/SHORT.md) at
 0.005 and 0.020 passed all 32 late power comparisons and preserved
 every retained particle pair over a = 1 to 1.0048. Full history

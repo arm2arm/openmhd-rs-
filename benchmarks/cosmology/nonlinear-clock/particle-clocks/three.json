@@ -1,0 +1,218 @@
+{
+  "controls": "e303796a9f6fffb3cc2b314959dc3f32c304e4f2b72d3fb075020bb4afd1718c",
+  "coverage": "three 512 PM clocks, joint excluded",
+  "epochs": [
+    {
+      "position": {
+        "cosine": 0.5352675529443004,
+        "responses": {
+          "local": {
+            "maximum": 2.501373533549304,
+            "maximum_id": 262142,
+            "median": 9.466225454628535e-06,
+            "p95": 0.08065928535827678,
+            "p99": 0.41923988071512414,
+            "rms": 0.08387105139154562,
+            "upper_count": 2622,
+            "upper_share": 0.6898021208640195,
+            "wrapped": 68
+          },
+          "pm": {
+            "maximum": 2.2999010950089565,
+            "maximum_id": 257623,
+            "median": 9.551403590939745e-06,
+            "p95": 0.07278356119835182,
+            "p99": 0.40266195388550896,
+            "rms": 0.0805708694293427,
+            "upper_count": 2622,
+            "upper_share": 0.6975741155065461,
+            "wrapped": 50
+          }
+        },
+        "shared_upper_ids": 1371
+      },
+      "scale_factor": 0.3535533905932738,
+      "velocity": {
+        "cosine": 0.5088961741952645,
+        "responses": {
+          "local": {
+            "maximum": 2846.2525272513158,
+            "maximum_id": 261527,
+            "median": 0.009838126133589807,
+            "p95": 175.41633110275305,
+            "p99": 675.0564357961548,
+            "rms": 128.66593411791254,
+            "upper_count": 2622,
+            "upper_share": 0.6102253027756177,
+            "wrapped": 0
+          },
+          "pm": {
+            "maximum": 3234.6493472220236,
+            "maximum_id": 261716,
+            "median": 0.008341233908935935,
+            "p95": 161.98905241066436,
+            "p99": 655.8761900713552,
+            "rms": 126.03692793019809,
+            "upper_count": 2622,
+            "upper_share": 0.6172522667837792,
+            "wrapped": 0
+          }
+        },
+        "shared_upper_ids": 1424
+      }
+    },
+    {
+      "position": {
+        "cosine": 0.5095493408164408,
+        "responses": {
+          "local": {
+            "maximum": 5.517942677276425,
+            "maximum_id": 8509,
+            "median": 0.0006233226891978363,
+            "p95": 0.5711407604421982,
+            "p99": 1.1224978618736263,
+            "rms": 0.26024458340367734,
+            "upper_count": 2622,
+            "upper_share": 0.3826713056087536,
+            "wrapped": 340
+          },
+          "pm": {
+            "maximum": 4.439284424879674,
+            "maximum_id": 101867,
+            "median": 0.0005557760604329931,
+            "p95": 0.5651326363779976,
+            "p99": 1.1121656696794398,
+            "rms": 0.2568528466903519,
+            "upper_count": 2622,
+            "upper_share": 0.3819569031707692,
+            "wrapped": 314
+          }
+        },
+        "shared_upper_ids": 1026
+      },
+      "scale_factor": 0.5946035575013605,
+      "velocity": {
+        "cosine": 0.5061625955296559,
+        "responses": {
+          "local": {
+            "maximum": 3651.0543912774137,
+            "maximum_id": 106029,
+            "median": 0.42468005679160015,
+            "p95": 711.8454295219107,
+            "p99": 1358.627919006863,
+            "rms": 308.2519937529896,
+            "upper_count": 2622,
+            "upper_share": 0.32405103091669807,
+            "wrapped": 0
+          },
+          "pm": {
+            "maximum": 4114.3669918495625,
+            "maximum_id": 101997,
+            "median": 0.37478253382679716,
+            "p95": 709.6348404297376,
+            "p99": 1357.7607234441289,
+            "rms": 307.6087510495391,
+            "upper_count": 2622,
+            "upper_share": 0.326482536101914,
+            "wrapped": 0
+          }
+        },
+        "shared_upper_ids": 994
+      }
+    },
+    {
+      "position": {
+        "cosine": 0.5051718842390958,
+        "responses": {
+          "local": {
+            "maximum": 6.903603991412343,
+            "maximum_id": 114347,
+            "median": 0.01855229404277421,
+            "p95": 0.9492158628139431,
+            "p99": 1.7610049403749566,
+            "rms": 0.43716709974522994,
+            "upper_count": 2622,
+            "upper_share": 0.31430211161551974,
+            "wrapped": 1222
+          },
+          "pm": {
+            "maximum": 7.262508862406466,
+            "maximum_id": 51347,
+            "median": 0.017220281089691147,
+            "p95": 0.9429041682063138,
+            "p99": 1.7489728784161447,
+            "rms": 0.434179382422423,
+            "upper_count": 2622,
+            "upper_share": 0.3162371267964111,
+            "wrapped": 1224
+          }
+        },
+        "shared_upper_ids": 955
+      },
+      "scale_factor": 1.0,
+      "velocity": {
+        "cosine": 0.5004352529470512,
+        "responses": {
+          "local": {
+            "maximum": 4229.530626859337,
+            "maximum_id": 62657,
+            "median": 15.193745009406824,
+            "p95": 1068.6513746325795,
+            "p99": 1779.8181908712445,
+            "rms": 455.95727306846067,
+            "upper_count": 2622,
+            "upper_share": 0.23067256405938652,
+            "wrapped": 0
+          },
+          "pm": {
+            "maximum": 4158.6478151431465,
+            "maximum_id": 66431,
+            "median": 13.968205937117911,
+            "p95": 1059.3304065854115,
+            "p99": 1764.2832454839104,
+            "rms": 453.51099431755006,
+            "upper_count": 2622,
+            "upper_share": 0.22963552523561426,
+            "wrapped": 0
+          }
+        },
+        "shared_upper_ids": 813
+      }
+    }
+  ],
+  "histories": {
+    "coarse": {
+      "output": "5c601181832f100b6cae3b4449c960312f6a592b0294c9ed47741546d15ab6ae",
+      "snapshots": [
+        "71350b163cbacd16bf781e880135b5d0ab139e1904e261db83fadb72fe8768d9",
+        "30718179828296ee14ad2a049021e35345ffc3a9722ac26110ed57e60bd7d889",
+        "247520c1cae580253d8f91186d3179872a62853e54875cdd3b77e11494294169",
+        "ddeaec0921c206881dc861d7186b14d8b164ae4eab9926bd9b3893585a76348e"
+      ],
+      "workflow": "om26-adpf26-coarse.1"
+    },
+    "fine": {
+      "output": "6480f168a00b1ce52259b5dedded8b325d21c5536adb9119ca56e3ce6685d15a",
+      "snapshots": [
+        "71350b163cbacd16bf781e880135b5d0ab139e1904e261db83fadb72fe8768d9",
+        "3b13e289281615b07628df5605ac350f722a0da1c8837d61e7f2f33761ba03e7",
+        "3fd5949c0cba74e613f8eb5559a561b7b4fedca759c3745d980a8bb39173ff6a",
+        "8e7d091ed8286a6bbc250351057a6f433a9bab063fb54bffda00554cb111ff90"
+      ],
+      "workflow": "om26-adpf26-fine.1"
+    },
+    "local": {
+      "output": "59f8998436e5e6647d3ca8d1ef244814ff665568ea03b758372913c4db3ba5ff",
+      "snapshots": [
+        "71350b163cbacd16bf781e880135b5d0ab139e1904e261db83fadb72fe8768d9",
+        "7c925b3784b8557f7b7f8e7ec88cc222956eead30c9b1b09c87d11479c74f341",
+        "e4f300b8d91946a78f1f3d68e7e35f848456f6571d6eb4b779ae08576b27a675",
+        "7fa1c94cbb9be7e3c1587dd4f2a6b85b5489e5f0fb626a9438f9a386413d5f10"
+      ],
+      "workflow": "om26-adpf26-local.1"
+    }
+  },
+  "launch": "264fe13a2447411eed755a75a00dfa3eaf7612d3c3823301f44d61b381223743",
+  "particles": 262144,
+  "schema": "openmhd-c1-particle-clock-response-v1"
+}
