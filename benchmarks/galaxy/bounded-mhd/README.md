@@ -84,3 +84,27 @@ conditions for a candidate export, including a zero physical affine offset.
 | B-FIT | map | 189 |
 | B-FIT | rank-ratio | 1 |
 | B-FIT | zero-scale | 1 |
+
+## Transposes and cleaning energy
+
+The ten jobs used the same fit preflight and resource settings. Both
+weighted transpose pairings agree at printed precision in all six mesh
+cases. The only visible difference between the instantaneous energy
+derivative and the predicted value is −4.79 × 10⁻⁹³ on graded8 with
+zero damping. The diagonal equals the recorded matrix diagonal throughout.
+In the four synthetic cases the last column is respectively active,
+fixed with a rejected nonzero right-hand side, unresolved near zero,
+and fixed at zero. The [archive](records/B-ADJOINT.tar.xz) SHA-256 is
+`c3a0540db1f7f13fff06a4b2a6077cf9e0fece30bd144c5deecfdccb005bfbee`.
+These results cover reference algebra. The [map review](FIT_REVIEW.md)
+and [comparison rules](fit-comparison/README.md) still govern production
+operators and their comparisons.
+
+<!-- replay: python3 records.py B-ADJOINT -->
+
+| Family | Reference disposition | Count |
+|:---|:---|---:|
+| B-ADJOINT | UnresolvedProjectionObservable | 1 |
+| B-ADJOINT | admissible | 2 |
+| B-ADJOINT | map | 6 |
+| B-ADJOINT | zero-column-rhs | 1 |

@@ -140,6 +140,25 @@ def verify(family, files, cases):
                                "input_sha256": sha(raw), "verdict": expected["expect"],
                                "status": "reference-only"}, name)
             require(data["verdict"] == expected["expect"], name)
+            if family == "B-ADJOINT":
+                projection = data.get("projection", data)
+                diagonal = projection["diagonal"]
+                H = projection["H"]
+                require(len(H) == len(diagonal) and all(
+                    len(row) == len(H) and row[i] == diagonal[i] for i, row in enumerate(H)), name)
+                if case.startswith("adjoint-"):
+                    n = 3 * len(data["ids"])
+                    require(len(H) == n and projection["active"] == list(range(n))
+                            and not projection["fixed"] and not projection["near"]
+                            and projection["verdict"] == "admissible", name)
+                    for pair in ("C_pair", "G_pair"):
+                        require(data[pair]["lhs"] == data[pair]["rhs"], name)
+                    budget = data["B9"]
+                    difference = abs(Fraction(budget["derivative"]) - Fraction(budget["predicted"]))
+                    require(difference <= Fraction(budget["scale"]) / 10**12, name)
+                else:
+                    require(projection["fixed"] == ([2] if case.endswith(("-zero", "-bad-rhs")) else [])
+                            and projection["near"] == ([2] if case.endswith("-near") else []), name)
             if case.startswith("fit-"):
                 attempt, = data["attempts"]
                 require((attempt["rings"], attempt["radius"], attempt["audit"]["verdict"])
