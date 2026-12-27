@@ -1,0 +1,224 @@
+{
+  "binaries": {
+    "inclined-tube": "7e90f47e97bc272b999add45452c2947fc49593e1cf03284eeb1334f6b9cf39b"
+  },
+  "build_job": "612970",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "c43b318d22dccc6d6b5ec6b55d5d66dba24ec885",
+  "runs": {
+    "cold-64": {
+      "archived_sha256": "b0faa5d40b99613fd947a7e54cfcb6ea6131094d4b8384187da71060fd4e832c",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces-audit",
+        "cold",
+        "64",
+        "4"
+      ],
+      "base_output_sha256": "f2c4daeb53628875ad7c420df2335da2744a56945e49852b34ee4011940d6988",
+      "command_sha256": "288129f0dfef80a62ee724735f11be93e222772d86d02cf14ea6f16b51fd9e6e",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:18:29 PM UTC 2026",
+      "group": "ind27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7e90f47e97bc272b999add45452c2947fc49593e1cf03284eeb1334f6b9cf39b"
+      },
+      "memory": "8Gi",
+      "name": "om26-ind27a-cold-64.1",
+      "output_sha256": "93e8219dd08ac253e115e6c042d4622c402b016c6ffc0ae26975075d91f7c7ab",
+      "reconstruction": "faces-before-s0-v1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:17:31 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "compact-64": {
+      "archived_sha256": "6bc361977f61582f7396b86db3bbad93ff23aba195d9c4e5c11a85356672ca70",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces-audit",
+        "compact",
+        "64",
+        "4"
+      ],
+      "base_output_sha256": "e525f3a458a60683d04a07c9525119b16b35b28c0a3ea952d3edeaa1fe13b370",
+      "command_sha256": "4b218cd7811b840f206edf9ba9d37fbfa1d6e0fdd145d1cb38700718f397bd8e",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:20:44 PM UTC 2026",
+      "group": "ind27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7e90f47e97bc272b999add45452c2947fc49593e1cf03284eeb1334f6b9cf39b"
+      },
+      "memory": "8Gi",
+      "name": "om26-ind27a-compact-64.1",
+      "output_sha256": "9b727274004776dd87c78ad3f729675ac2290f0916aecaa66b73479cfbc77f61",
+      "reconstruction": "faces-before-s0-v1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:17:20 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-64": {
+      "archived_sha256": "1af9431565eafbab13fbfa688f5508f75ed79268facfdf6f131668b3db0530ab",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces-audit",
+        "drift",
+        "64",
+        "4"
+      ],
+      "base_output_sha256": "da2f209d635f4709dbd9db5de6dbd57bc7577a0111aedaeb643a7016a6b4a619",
+      "command_sha256": "4044034eb2114f0234aa429edae162875bbd5735a868bcbd9f069c77021c031c",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:20:37 PM UTC 2026",
+      "group": "ind27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7e90f47e97bc272b999add45452c2947fc49593e1cf03284eeb1334f6b9cf39b"
+      },
+      "memory": "8Gi",
+      "name": "om26-ind27a-drift-64.1",
+      "output_sha256": "127b48445759dab1ee46b969594b1f8a5bb7d1b1b771bbc7e399ff031411835f",
+      "reconstruction": "faces-before-s0-v1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:19:36 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-64": {
+      "archived_sha256": "c11f15e4cf46ccfeea2ea052f57737e839b27d59a3faedc893905f3707b1d311",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces-audit",
+        "linear",
+        "64",
+        "4"
+      ],
+      "base_output_sha256": "3721cad56258c79dc7773ddac63f4e5284c2c83139d3e07f432450ce417a65c8",
+      "command_sha256": "b440e66db414acc18c7dccccea8a325f64422d3203323ed1ed37430e99c43070",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:19:32 PM UTC 2026",
+      "group": "ind27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7e90f47e97bc272b999add45452c2947fc49593e1cf03284eeb1334f6b9cf39b"
+      },
+      "memory": "8Gi",
+      "name": "om26-ind27a-linear-64.1",
+      "output_sha256": "313d47bc968bc5d1720f19a7b946f5ebb554fa6ef587f8a2d5163027489f04a6",
+      "reconstruction": "faces-before-s0-v1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:18:33 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "resolved-64": {
+      "archived_sha256": "1af9431565eafbab13fbfa688f5508f75ed79268facfdf6f131668b3db0530ab",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces-audit",
+        "resolved",
+        "64",
+        "4"
+      ],
+      "base_output_sha256": "d30fd8c4e4c37ebf00104c19c54f0f253d100bda3b8bfd7626ad15e93d2cfb30",
+      "command_sha256": "99c8ca5f5eab4e659bbb8a5d10671f0fc6f9bc22d96aa677fdd8dd112c3364b1",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:21:42 PM UTC 2026",
+      "group": "ind27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7e90f47e97bc272b999add45452c2947fc49593e1cf03284eeb1334f6b9cf39b"
+      },
+      "memory": "8Gi",
+      "name": "om26-ind27a-resolved-64.1",
+      "output_sha256": "c02baa730a467c4ea4cf5e94df32f4ff805974bcf337d9834d1630814810b85b",
+      "reconstruction": "faces-before-s0-v1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:20:40 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "screened-64": {
+      "archived_sha256": "75a2bc597764dabb8784dab1f0c0b293398686d2cbe1e42f35c0a0bf42c4125d",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces-audit",
+        "screened",
+        "64",
+        "4"
+      ],
+      "base_output_sha256": "75ddd8937037dc6a11e47c13b078246b5dc16ac07d4bfedd140fa784ac16eb22",
+      "command_sha256": "aeddf72035f9b7444297601c6967d9c90ef748ce7be33cdedcf94de8918060f6",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:17:27 PM UTC 2026",
+      "group": "ind27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7e90f47e97bc272b999add45452c2947fc49593e1cf03284eeb1334f6b9cf39b"
+      },
+      "memory": "8Gi",
+      "name": "om26-ind27a-screened-64.1",
+      "output_sha256": "c12aaf7fdeec660917309ac5c0878f6f6d9f4b8edc9bc3ac900cc3a34520f9ec",
+      "reconstruction": "faces-before-s0-v1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:17:17 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "bb005843d80b759cea78da09a19c36a5b1ea4fc622929f69197df1defe6c8731"
+}

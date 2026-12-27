@@ -1,0 +1,566 @@
+{
+  "binary": "7e90f47e97bc272b999add45452c2947fc49593e1cf03284eeb1334f6b9cf39b",
+  "cases": {
+    "cold-64": {
+      "base_output_sha256": "f2c4daeb53628875ad7c420df2335da2744a56945e49852b34ee4011940d6988",
+      "corrector": {
+        "first": {
+          "absolute": 4.49344726133192e-09,
+          "axis_rms": 6.465619780557286e-09,
+          "budget_error": 1.247479112195665e-16,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.685438378860853e-07,
+          "closed_axial": 8.191522916912105e-09,
+          "closed_field": "8b00d62cc373204ec5862866a6b0fdaecd9ff45ca699bbb4584a99c6edebd411",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 3.8414215655096185e-10,
+          "cross": -3.2922759886574753e-15,
+          "exchanges": "a1e485700d5488095cb59e4b24df0718a3e1e070e46615b2bc94f2fc17bb1a05",
+          "face": -4.2614555539245085e-12,
+          "gap_rms": 2.1405901585048348e-08,
+          "geometry": 0.0,
+          "geometry_raw": "073c45ade9126393e3e49716661bf2d05ed5a18ea1ff99801fcb56438b42535e",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.8840644616825364e-10,
+          "square": 4.582126226687754e-16,
+          "target": 2.6854384072014863e-07,
+          "target_axial": 9.094743436853997e-09,
+          "target_field": "96bb02a19dc5e364a769057d9e1bb7666007771b4b803532206b376af347ed3f"
+        },
+        "max_axis_gap_over_initial_rms": 1.2476682340316118e-05,
+        "max_gap_over_initial_rms": 4.130688833386639e-05,
+        "maxima": {
+          "budget_error": 1.894320133334158e-16,
+          "cell_energy_error": 2.5849394142282115e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "history": [
+        {
+          "closed_axial_over_initial_rms": 0.0007012317981175133,
+          "cumulative_error": 1.1032678253370147e-16,
+          "energy_over_initial": 0.9990975767237904,
+          "step": 64,
+          "transfer_over_initial": {
+            "absolute": 1.0844640693128769,
+            "closure": -4.939835114685566e-07,
+            "correction": 0.09131813913019,
+            "cross": -5.849200714144978e-07,
+            "face": -0.0009019292926980174,
+            "geometry": 0.0,
+            "raw": -0.09222056240639952,
+            "square": 9.093655994594117e-08
+          }
+        }
+      ],
+      "initial_energy": 2.685481021757026e-07,
+      "native_sha256": "93e8219dd08ac253e115e6c042d4622c402b016c6ffc0ae26975075d91f7c7ab",
+      "predictor": {
+        "first": {
+          "absolute": 4.49228497456829e-09,
+          "axis_rms": 6.50480572307743e-09,
+          "budget_error": 1.078068368564155e-16,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.6860696942670543e-07,
+          "closed_axial": 8.234142910831623e-09,
+          "closed_field": "392978577d4ee6e7d9966ed18be472d89b73ed46e972aa4d580b6cff3544151f",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 3.840996700425132e-10,
+          "cross": -3.3123199246981244e-15,
+          "exchanges": "d3e6ec8484eef0467c56dd1e627cd3da66034f419f37cf1754a5717682d8ef5d",
+          "face": 5.887010365490955e-11,
+          "gap_rms": 2.143986677606458e-08,
+          "geometry": 0.0,
+          "geometry_raw": "b0e7c1b42bdfd7949488f553b288afc0716880c8edbe876f0929f3b62c1bc906",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.252324190396413e-10,
+          "square": 4.596678873753978e-16,
+          "target": 2.686069722793575e-07,
+          "target_axial": 9.141244083291904e-09,
+          "target_field": "bc9086fc7cb8890a79d16ad5c7de4a76b589961103994d4676da0fe7afd95690"
+        },
+        "max_axis_gap_over_initial_rms": 1.2552299307230863e-05,
+        "max_gap_over_initial_rms": 4.137243083610445e-05,
+        "maxima": {
+          "budget_error": 1.8596679357731672e-16,
+          "cell_energy_error": 2.5849394142282115e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "t_sha256": "b0faa5d40b99613fd947a7e54cfcb6ea6131094d4b8384187da71060fd4e832c"
+    },
+    "compact-64": {
+      "base_output_sha256": "e525f3a458a60683d04a07c9525119b16b35b28c0a3ea952d3edeaa1fe13b370",
+      "corrector": {
+        "first": {
+          "absolute": 4.4969635509241225e-09,
+          "axis_rms": 1.5111539609692656e-08,
+          "budget_error": 1.2705805772363255e-17,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.6841859794433576e-07,
+          "closed_axial": 3.8652192122684764e-08,
+          "closed_field": "613536c3efd41a1ad955ae9d9f064606a4c3a441780aae94c858eb317d473586",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 2.6569368976725266e-10,
+          "cross": -3.641874507721802e-14,
+          "exchanges": "5e3c5d16a4a23100121da02869858dc3a59d5b02768d9173e986d300f087071e",
+          "face": -1.2948520841872638e-10,
+          "gap_rms": 1.318931271052696e-07,
+          "geometry": 0.0,
+          "geometry_raw": "6a2b380ed4a940abaf06e05429c3f7106d129b15899e966d7ba51c21dc3d67ee",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.951979211340794e-10,
+          "square": 1.7395796977606807e-14,
+          "target": 2.6841861696728386e-07,
+          "target_axial": 3.669373862274533e-08,
+          "target_field": "804182871d6783238c6c336da2687f4d38ba35adbaafe35f0e56e2d6d8bdd4e2"
+        },
+        "max_axis_gap_over_initial_rms": 2.916068154056981e-05,
+        "max_gap_over_initial_rms": 0.0002545136747310479,
+        "maxima": {
+          "budget_error": 1.9364997415544293e-16,
+          "cell_energy_error": 5.169878828456423e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "history": [
+        {
+          "closed_axial_over_initial_rms": 0.002952428626139895,
+          "cumulative_error": 2.0816681711721685e-17,
+          "energy_over_initial": 0.9735706485332553,
+          "step": 64,
+          "transfer_over_initial": {
+            "absolute": 1.0883772472915716,
+            "closure": -2.955044548322315e-06,
+            "correction": 0.05774852692616867,
+            "cross": -5.69873327868914e-06,
+            "face": -0.02642639642219643,
+            "geometry": 0.0,
+            "raw": -0.08417787839291344,
+            "square": 2.743688730366825e-06
+          }
+        }
+      ],
+      "initial_energy": 2.685481021757026e-07,
+      "native_sha256": "9b727274004776dd87c78ad3f729675ac2290f0916aecaa66b73479cfbc77f61",
+      "predictor": {
+        "first": {
+          "absolute": 4.494921488232285e-09,
+          "axis_rms": 1.5414248362519687e-08,
+          "budget_error": 7.854498113824558e-17,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.684805214394053e-07,
+          "closed_axial": 3.9077583175174775e-08,
+          "closed_field": "b83a5b4a468be4820edbaaf5e95b451d31b70521f97347339f17649db790839c",
+          "component_error": 1.0842021724855044e-16,
+          "correction": 2.653983827793757e-10,
+          "cross": -3.6704036468894375e-14,
+          "exchanges": "86d22311c1922cdb0a8a73f6a7d54169b83434de800f4318b66483d135f1903e",
+          "face": -6.756156420260985e-11,
+          "gap_rms": 1.3240823911756044e-07,
+          "geometry": 0.0,
+          "geometry_raw": "50d8afe97abbd88d8d941868982ee2b469c492e4cedebfec91bcfe5c109ab886",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.3297911907666784e-10,
+          "square": 1.7531941786213065e-14,
+          "target": 2.6848054061149996e-07,
+          "target_axial": 3.7123397258299685e-08,
+          "target_field": "05d9116d4c138da7efb57477daec07a9195c55919ce85ac8390c02d2a82290f2"
+        },
+        "max_axis_gap_over_initial_rms": 2.974481749022978e-05,
+        "max_gap_over_initial_rms": 0.0002555076844571317,
+        "maxima": {
+          "budget_error": 1.8069212473487883e-16,
+          "cell_energy_error": 2.5849394142282115e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "t_sha256": "6bc361977f61582f7396b86db3bbad93ff23aba195d9c4e5c11a85356672ca70"
+    },
+    "drift-64": {
+      "base_output_sha256": "da2f209d635f4709dbd9db5de6dbd57bc7577a0111aedaeb643a7016a6b4a619",
+      "corrector": {
+        "first": {
+          "absolute": 4.494786696265849e-09,
+          "axis_rms": 4.639868498964908e-09,
+          "budget_error": 5.859277011666423e-17,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.685470867419254e-07,
+          "closed_axial": 5.55773679262213e-09,
+          "closed_field": "2a54689d928cc82eb8c77704cc983510612f02c72ed642193042fb32d4c10917",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 3.8740652149065274e-10,
+          "cross": -2.7047356572492987e-15,
+          "exchanges": "6e4ac96f9aafbb9d8f6389262b73d7608259c39cc438fabfc72c847841d500c1",
+          "face": -1.0128379816240726e-12,
+          "gap_rms": 1.0437436021310387e-08,
+          "geometry": 0.0,
+          "geometry_raw": "b786e0114955f4539f22152055c9ff880a205f680e8aa7eed477e99b71af3f28",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.8842195526786043e-10,
+          "square": 1.0894007069894761e-16,
+          "target": 2.6854708933772096e-07,
+          "target_axial": 6.509594102358764e-09,
+          "target_field": "346b3edc0ab900075c320d6c6b3760b0c638f319551717149c529cecc2a4f3f0"
+        },
+        "max_axis_gap_over_initial_rms": 8.953536911728955e-06,
+        "max_gap_over_initial_rms": 2.0141081304666246e-05,
+        "maxima": {
+          "budget_error": 1.968708053966389e-16,
+          "cell_energy_error": 2.5849394142282115e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "history": [
+        {
+          "closed_axial_over_initial_rms": 0.0005103854524343807,
+          "cumulative_error": 1.1219216084179225e-16,
+          "energy_over_initial": 0.99978295081747,
+          "step": 64,
+          "transfer_over_initial": {
+            "absolute": 1.0841381616199788,
+            "closure": -4.6685393825633866e-07,
+            "correction": 0.09257457880999036,
+            "cross": -4.881377325716953e-07,
+            "face": -0.00021658232859181616,
+            "geometry": 0.0,
+            "raw": -0.09279162799252041,
+            "square": 2.1283794315356604e-08
+          }
+        }
+      ],
+      "initial_energy": 2.685481021757026e-07,
+      "native_sha256": "127b48445759dab1ee46b969594b1f8a5bb7d1b1b771bbc7e399ff031411835f",
+      "predictor": {
+        "first": {
+          "absolute": 4.4940213805648305e-09,
+          "axis_rms": 4.6550216736676735e-09,
+          "budget_error": 1.0978008699530525e-16,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.686103805831276e-07,
+          "closed_axial": 5.576480753939385e-09,
+          "closed_field": "4fafb6d2f0561f9a2c4ec59ba5e2b93fe3ca41aa4715357775917d05ab8bec78",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 3.87424325474152e-10,
+          "cross": -2.7259877218027428e-15,
+          "exchanges": "ed69cf8e910b823c2900752e70f1d85edd88b1b54677671a5b41ec16d19fbff1",
+          "face": 6.228102414018168e-11,
+          "gap_rms": 1.0453350580118655e-08,
+          "geometry": 0.0,
+          "geometry_raw": "6d0f3538b463bc47785062bfabb8cc3f95b160c3ac64be584574a67c7545a512",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.2514591804915417e-10,
+          "square": 1.0927253835086701e-16,
+          "target": 2.6861038319984274e-07,
+          "target_axial": 6.53424355926655e-09,
+          "target_field": "b22729fe2cf07ddeec021dc79b4bfbe020557cd14689fd84737612488bcde02c"
+        },
+        "max_axis_gap_over_initial_rms": 8.982777936353112e-06,
+        "max_gap_over_initial_rms": 2.0171791569354887e-05,
+        "maxima": {
+          "budget_error": 1.952073795935809e-16,
+          "cell_energy_error": 2.5849394142282115e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "t_sha256": "1af9431565eafbab13fbfa688f5508f75ed79268facfdf6f131668b3db0530ab"
+    },
+    "linear-64": {
+      "base_output_sha256": "3721cad56258c79dc7773ddac63f4e5284c2c83139d3e07f432450ce417a65c8",
+      "corrector": {
+        "first": {
+          "absolute": 4.534505944570816e-09,
+          "axis_rms": 9.67176547081707e-08,
+          "budget_error": 8.489586302223656e-17,
+          "cell_energy_error": 3.2311742677852644e-21,
+          "closed": 2.6831549420469e-07,
+          "closed_axial": 7.594589776244229e-08,
+          "closed_field": "ea1497cde768c3555f40824654e8fc613af1243579b6a5d45d35850f79675c1b",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 1.7374657292131874e-10,
+          "cross": -1.3465342390953338e-13,
+          "exchanges": "8bcf70498180da7f7070edd3907c0fe0315f9b7599202e6f0a7ddc5f1cd8a21d",
+          "face": -2.325389777382092e-10,
+          "gap_rms": 2.5624236476733384e-07,
+          "geometry": 0.0,
+          "geometry_raw": "e1ed23b1f473f7d9d154fb718b8eecee692816fdcf1b8c05824689b7a6e5830f",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -4.063545439339362e-10,
+          "square": 6.566014950155537e-14,
+          "target": 2.6831556319796437e-07,
+          "target_axial": 4.143970859386411e-08,
+          "target_field": "d07049763d4b965d3ef924d4bd0929bb24bf2defa1e2dc6b4213845fca77726b"
+        },
+        "max_axis_gap_over_initial_rms": 0.00018663569703293256,
+        "max_gap_over_initial_rms": 0.0004944699341812942,
+        "maxima": {
+          "budget_error": 1.7375874184449025e-16,
+          "cell_energy_error": 5.169878828456423e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "history": [
+        {
+          "closed_axial_over_initial_rms": 0.0035532861075553627,
+          "cumulative_error": 9.020562075079397e-17,
+          "energy_over_initial": 0.9535244346397475,
+          "step": 64,
+          "transfer_over_initial": {
+            "absolute": 1.0745651510581042,
+            "closure": -2.0318266577088343e-05,
+            "correction": 0.04395635356952709,
+            "cross": -3.3267757356060615e-05,
+            "face": -0.04645524709367537,
+            "geometry": 0.0,
+            "raw": -0.09043191892977955,
+            "square": 1.2949490778972274e-05
+          }
+        }
+      ],
+      "initial_energy": 2.685481021757026e-07,
+      "native_sha256": "313d47bc968bc5d1720f19a7b946f5ebb554fa6ef587f8a2d5163027489f04a6",
+      "predictor": {
+        "first": {
+          "absolute": 4.5312989427736976e-09,
+          "axis_rms": 9.810509167109194e-08,
+          "budget_error": 1.174735723346012e-16,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.6838021778343694e-07,
+          "closed_axial": 7.781267387794683e-08,
+          "closed_field": "91d08c73eede5f61d0bdb8ac104739f15d8817795ae31fe273f4870214f0169b",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 1.7287306416728813e-10,
+          "cross": -1.3676220674633995e-13,
+          "exchanges": "a78d12df9fcd0085f178acc631d699695c50976617d865fb1c38ae0bdb2022b0",
+          "face": -1.678142752342574e-10,
+          "gap_rms": 2.5815726867507014e-07,
+          "geometry": 0.0,
+          "geometry_raw": "0ef0f177bbbd0794e96613cdf48bcb2ca0373880e686769b7aaaced223bdfb4b",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.4075745643292317e-10,
+          "square": 6.664517536977235e-14,
+          "target": 2.6838028790046835e-07,
+          "target_axial": 4.148470700060968e-08,
+          "target_field": "25c9cdf33bd2e26f293c1293037ebdec914c5535f18b028c3cef78fe374dffa2"
+        },
+        "max_axis_gap_over_initial_rms": 0.00018931302895796096,
+        "max_gap_over_initial_rms": 0.0004981651170995506,
+        "maxima": {
+          "budget_error": 1.9329062351592748e-16,
+          "cell_energy_error": 5.169878828456423e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "t_sha256": "c11f15e4cf46ccfeea2ea052f57737e839b27d59a3faedc893905f3707b1d311"
+    },
+    "resolved-64": {
+      "base_output_sha256": "d30fd8c4e4c37ebf00104c19c54f0f253d100bda3b8bfd7626ad15e93d2cfb30",
+      "corrector": {
+        "first": {
+          "absolute": 4.494786696265849e-09,
+          "axis_rms": 4.639868498964908e-09,
+          "budget_error": 5.859277011666423e-17,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.685470867419254e-07,
+          "closed_axial": 5.55773679262213e-09,
+          "closed_field": "2a54689d928cc82eb8c77704cc983510612f02c72ed642193042fb32d4c10917",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 3.8740652149065274e-10,
+          "cross": -2.7047356572492987e-15,
+          "exchanges": "6e4ac96f9aafbb9d8f6389262b73d7608259c39cc438fabfc72c847841d500c1",
+          "face": -1.0128379816240726e-12,
+          "gap_rms": 1.0437436021310387e-08,
+          "geometry": 0.0,
+          "geometry_raw": "b786e0114955f4539f22152055c9ff880a205f680e8aa7eed477e99b71af3f28",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.8842195526786043e-10,
+          "square": 1.0894007069894761e-16,
+          "target": 2.6854708933772096e-07,
+          "target_axial": 6.509594102358764e-09,
+          "target_field": "346b3edc0ab900075c320d6c6b3760b0c638f319551717149c529cecc2a4f3f0"
+        },
+        "max_axis_gap_over_initial_rms": 8.953536911728955e-06,
+        "max_gap_over_initial_rms": 2.0141081304666246e-05,
+        "maxima": {
+          "budget_error": 1.968708053966389e-16,
+          "cell_energy_error": 2.5849394142282115e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "history": [
+        {
+          "closed_axial_over_initial_rms": 0.0005103854524343807,
+          "cumulative_error": 1.1219216084179225e-16,
+          "energy_over_initial": 0.99978295081747,
+          "step": 64,
+          "transfer_over_initial": {
+            "absolute": 1.0841381616199788,
+            "closure": -4.6685393825633866e-07,
+            "correction": 0.09257457880999036,
+            "cross": -4.881377325716953e-07,
+            "face": -0.00021658232859181616,
+            "geometry": 0.0,
+            "raw": -0.09279162799252041,
+            "square": 2.1283794315356604e-08
+          }
+        }
+      ],
+      "initial_energy": 2.685481021757026e-07,
+      "native_sha256": "c02baa730a467c4ea4cf5e94df32f4ff805974bcf337d9834d1630814810b85b",
+      "predictor": {
+        "first": {
+          "absolute": 4.4940213805648305e-09,
+          "axis_rms": 4.6550216736676735e-09,
+          "budget_error": 1.0978008699530525e-16,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.686103805831276e-07,
+          "closed_axial": 5.576480753939385e-09,
+          "closed_field": "4fafb6d2f0561f9a2c4ec59ba5e2b93fe3ca41aa4715357775917d05ab8bec78",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 3.87424325474152e-10,
+          "cross": -2.7259877218027428e-15,
+          "exchanges": "ed69cf8e910b823c2900752e70f1d85edd88b1b54677671a5b41ec16d19fbff1",
+          "face": 6.228102414018168e-11,
+          "gap_rms": 1.0453350580118655e-08,
+          "geometry": 0.0,
+          "geometry_raw": "6d0f3538b463bc47785062bfabb8cc3f95b160c3ac64be584574a67c7545a512",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.2514591804915417e-10,
+          "square": 1.0927253835086701e-16,
+          "target": 2.6861038319984274e-07,
+          "target_axial": 6.53424355926655e-09,
+          "target_field": "b22729fe2cf07ddeec021dc79b4bfbe020557cd14689fd84737612488bcde02c"
+        },
+        "max_axis_gap_over_initial_rms": 8.982777936353112e-06,
+        "max_gap_over_initial_rms": 2.0171791569354887e-05,
+        "maxima": {
+          "budget_error": 1.952073795935809e-16,
+          "cell_energy_error": 2.5849394142282115e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "t_sha256": "1af9431565eafbab13fbfa688f5508f75ed79268facfdf6f131668b3db0530ab"
+    },
+    "screened-64": {
+      "base_output_sha256": "75ddd8937037dc6a11e47c13b078246b5dc16ac07d4bfedd140fa784ac16eb22",
+      "corrector": {
+        "first": {
+          "absolute": 4.493616745483845e-09,
+          "axis_rms": 6.610665957517931e-09,
+          "budget_error": 8.080399158688307e-17,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.6842123009136683e-07,
+          "closed_axial": 2.351937885875716e-09,
+          "closed_field": "cf799fb195994ce3ce29fe1fc42d2f5fc8cb5179f2a684b56ef278e38bebf1e0",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 2.6114906808366966e-10,
+          "cross": -1.259434486240569e-10,
+          "exchanges": "9dcf9ac9b38ae0c316974318f57cafd271a4ad9cb678bb5b2a2b2b989652328a",
+          "face": -1.0739249804720243e-12,
+          "gap_rms": 3.811682945672492e-07,
+          "geometry": 0.0,
+          "geometry_raw": "e6b3a16b33924394be397cf9b345cc9f2475cf991795fdb49fe4b78823f82597",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.8802115241941517e-10,
+          "square": 1.4528926878330526e-13,
+          "target": 2.685470282507221e-07,
+          "target_axial": 6.404749398067799e-09,
+          "target_field": "6fe79dd11a54d1facc12d0c3db390f261267039eaf78d1c4fa3d973bc295eb9b"
+        },
+        "max_axis_gap_over_initial_rms": 1.2756577406224133e-05,
+        "max_gap_over_initial_rms": 0.0007355390342959054,
+        "maxima": {
+          "budget_error": 1.927047208808427e-16,
+          "cell_energy_error": 2.5849394142282115e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "history": [
+        {
+          "closed_axial_over_initial_rms": 9.37174996301099e-05,
+          "cumulative_error": 7.632783294297951e-17,
+          "energy_over_initial": 0.9745880350424205,
+          "step": 64,
+          "transfer_over_initial": {
+            "absolute": 1.0829623613777302,
+            "closure": -0.02526333462902848,
+            "correction": 0.06044875700567324,
+            "cross": -0.025281837072596697,
+            "face": -0.00014863032855106563,
+            "geometry": 0.0,
+            "raw": -0.08586072196325277,
+            "square": 1.8502443568217028e-05
+          }
+        }
+      ],
+      "initial_energy": 2.685481021757026e-07,
+      "native_sha256": "c12aaf7fdeec660917309ac5c0878f6f6d9f4b8edc9bc3ac900cc3a34520f9ec",
+      "predictor": {
+        "first": {
+          "absolute": 4.4940213805648305e-09,
+          "axis_rms": 6.67318814843001e-09,
+          "budget_error": 1.0978008699530525e-16,
+          "cell_energy_error": 6.462348535570529e-21,
+          "closed": 2.684841633080851e-07,
+          "closed_axial": 2.4780625929080086e-09,
+          "closed_field": "97ab195e305c4faa9fb382390d2a0dc0e03972ad359a237fb6dd6f0a36cde75d",
+          "component_error": 2.1684043449710089e-16,
+          "correction": 2.6120705043168195e-10,
+          "cross": -1.263688008777894e-10,
+          "exchanges": "ed69cf8e910b823c2900752e70f1d85edd88b1b54677671a5b41ec16d19fbff1",
+          "face": 6.228102414018168e-11,
+          "gap_rms": 3.858874449074734e-07,
+          "geometry": 0.0,
+          "geometry_raw": "6d0f3538b463bc47785062bfabb8cc3f95b160c3ac64be584574a67c7545a512",
+          "old": 2.685481021757026e-07,
+          "old_field": "1bee14a748083c54eb45a2ad1651a635c810e309ef9d26dd9466ce036d8ca2d4",
+          "raw": -3.2514591804915417e-10,
+          "square": 1.4890912013721833e-13,
+          "target": 2.6861038319984274e-07,
+          "target_axial": 6.53424355926655e-09,
+          "target_field": "b22729fe2cf07ddeec021dc79b4bfbe020557cd14689fd84737612488bcde02c"
+        },
+        "max_axis_gap_over_initial_rms": 1.287722624449581e-05,
+        "max_gap_over_initial_rms": 0.0007446455610805809,
+        "maxima": {
+          "budget_error": 1.779294088652536e-16,
+          "cell_energy_error": 2.5849394142282115e-20,
+          "component_error": 2.1684043449710089e-16
+        }
+      },
+      "t_sha256": "75a2bc597764dabb8784dab1f0c0b293398686d2cbe1e42f35c0a0bf42c4125d"
+    }
+  },
+  "paired": {
+    "64": {
+      "corrector_identical": {
+        "closed_field": false,
+        "exchanges": false,
+        "geometry_raw": false,
+        "old_field": true,
+        "target_field": false
+      },
+      "predictor_identical": {
+        "closed_field": false,
+        "exchanges": true,
+        "geometry_raw": true,
+        "old_field": true,
+        "target_field": true
+      }
+    }
+  },
+  "passed": true,
+  "revision": "c43b318d22dccc6d6b5ec6b55d5d66dba24ec885",
+  "through": 64
+}
