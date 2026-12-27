@@ -1,0 +1,8 @@
+{
+  "stage": "literal",
+  "decision": "approved",
+  "reviewer": "Codex coordinator, independent AI review of the auxiliary author packet",
+  "packet_sha256": "6e7187668233fd867746b77c903a5eb3245a0250e50dc99b65e09fab2b16a754",
+  "subject": "5f6be12a15d999edd70b9946a63d06adaee91a5a",
+  "scope": "REANA import preflight, reducer control, then independent kernel references only"
+}
