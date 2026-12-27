@@ -351,8 +351,8 @@
   },
   {
     "receipt": "benchmarks/discs/sheet-onset/extended/rows/provenance.json",
-    "sha256": "f60f95fe337c6eecf96047bc0539e62ffa7839f25e237e35b7f513fb30c2b71b",
-    "jobs": 30
+    "sha256": "a4bd10b64796ccae487db50001ceb90d667cb21953a9c743568ec6233fb8bbd4",
+    "jobs": 42
   },
   {
     "receipt": "benchmarks/discs/sheet-onset/limits/rows/provenance.json",

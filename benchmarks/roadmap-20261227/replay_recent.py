@@ -403,7 +403,7 @@ def warm_growth():
 def extension():
     folder = SHEET.parent / "sheet-onset/extended"
     reports = {}
-    for level in (6,):
+    for level in (6, 12):
         saved = json.loads((folder/f"through-{level}.json").read_bytes())
         report = json.loads(run(folder, ["extended.py", "rows", "--through", str(level)],
                                 int(not saved["passed"])))

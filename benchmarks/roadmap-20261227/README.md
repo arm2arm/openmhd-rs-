@@ -42,6 +42,11 @@ on identical trajectories passed all 84 windows at both 32 and 64
 intervals per unit. The original 16-interval failures reproduced.
 The [six-unit replay](../discs/sheet-onset/extended/RESULTS.md)
 reproduced all 32,882 accepted steps before the next release.
+The [twelve-unit histories](../discs/sheet-onset/extended/RESULTS.md#through-ωt--12)
+passed all 180 windows at both finer sampling rates. In [6,12]
+the leading waves exceeded the radial and viscous stresses and
+released energy from storage. This is the first of two required
+transport windows.
 Saturated stress and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
@@ -152,7 +157,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,392 REANA outputs in 98 manifests**
+[The inventory](inventory.json) covers **1,404 REANA outputs in 98 manifests**
 and 90 additional files tied to individual runs. Eleven processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -193,7 +198,7 @@ measurements, both sets of homogeneous boxes, eight perturbed boxes,
 twelve material sheets, the density and initial power comparisons
 and all [six tube profiles](../m2/inclined-tube/faces/RESULTS.md) at
 both lengths. The extension replay checks all twelve repeated
-six-unit histories. The cloud replay checks eight matched field
+six-unit histories and their twelve-unit extensions. The cloud replay checks eight matched field
 pairs, all four gravity contrasts and the original guide records.
 For the [pre-fold comparison](../cosmology/coupled-box/material/precursor/RESULTS.md)
 it checks all three releases and recomputes eight fixed-volume pairs.
