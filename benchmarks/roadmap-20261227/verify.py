@@ -104,6 +104,8 @@ CAMPAIGNS = {
         'tq27w': (6, 'TorqueComparison')},
     'benchmarks/cosmology/coupled-box/material/crossing/budget/localization-controls/provenance.json': {
         'loc27p': (6, 'Localization')},
+    'benchmarks/cosmology/coupled-box/material/crossing/budget/versioned-controls/provenance.json': {
+        'cal27p': (6, 'Localization')},
     'benchmarks/cosmology/coupled-box/material/crossing/budget/controls/provenance.json': {
         'exc27p': (7, 'Exchange')},
     'benchmarks/cosmology/coupled-box/material/crossing/budget/affine/controls/provenance.json': {

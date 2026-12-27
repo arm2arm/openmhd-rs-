@@ -120,6 +120,11 @@
     "jobs": 6
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/budget/versioned-controls/provenance.json",
+    "sha256": "f468c8aa576123c0e0e4e8d5011b7b07a8082cb349310f68a33d53db77eff75e",
+    "jobs": 6
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/crossing/iteration/controls/provenance.json",
     "sha256": "ac7269f7d9679ef59fdf6173fff697fecc1eadd168bca00f182a0a25bfdaf5d6",
     "jobs": 11

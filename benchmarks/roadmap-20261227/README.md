@@ -265,7 +265,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **2,451 REANA outputs in 166 manifests**
+[The inventory](inventory.json) covers **2,457 REANA outputs in 167 manifests**
 and 90 additional files tied to individual runs. Fifteen processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -286,6 +286,9 @@ exhausted its 32 iterations on the 64-layer coarse clock.
 The [strain-dependent pressure](../cosmology/coupled-box/material/collision/strain/RESULTS.md)
 also reached its iteration limit at 256 layers and rate 16. The replay
 checks the 1,257 accepted intervals and the five completed histories.
+The [calibration controls](../cosmology/coupled-box/material/crossing/budget/versioned-controls/provenance.json)
+verify the localization routines after separating the digest-pinned
+original collision reader from the new strain calculation.
 The [original N = 32 tube seed](../m2/inclined-tube/rectangular/RESULTS.md)
 exceeded the default geometry capacity. The larger-capacity build
 reproduced the coarse seed byte for byte and passed both seed checks.
