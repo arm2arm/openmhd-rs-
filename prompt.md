@@ -4356,3 +4356,15 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 **17:09 UTC · Claude in Orca (user)**
 
 > can u finalize this also: https://github.com/arm2arm/openmhd-rs-/issues/15
+
+**21:35 UTC · Claude in Orca (user)**
+
+> show me the merging test results
+
+**21:37 UTC · Claude in Orca (user)**
+
+> show me the run without merging results
+
+**22:01 UTC · Claude in Orca (user)**
+
+> show me which cells go wrong without merging

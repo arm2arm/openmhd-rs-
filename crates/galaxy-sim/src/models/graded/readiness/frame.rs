@@ -543,3 +543,32 @@ fn moved_with_merging() {
 fn moved_without_merging() {
     moved(false);
 }
+
+/// Where the field is lost without merging. Takes the same steps as
+/// `moved_without_merging` and saves the cells near the field. It has no limit.
+#[test]
+#[ignore = "saves the cells of the moved mesh without merging on REANA"]
+fn moved_where() {
+    let mut s = build(false, Around::Columns);
+    s.settings.cell_mass = 0.;
+    let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
+    for step in 0..=8_u32 {
+        if step > 0 {
+            s.step(1.).unwrap();
+        }
+        let pass = holds_the_field(&mut s, seed);
+        println!("PASS {step} {pass}");
+        let (time, steps) = (s.time, s.steps);
+        (s.time, s.steps) = (0., 0);
+        let (samples, _) = seed.sample(&s).unwrap();
+        (s.time, s.steps) = (time, steps);
+        let rows = survey(&s.gas, &samples).unwrap();
+        let table = locations::table(&s, seed, &samples, &rows);
+        println!(
+            "TABLE {step} time {time:.9e} cells {} sha256 {:x}",
+            table.len() / (4 * locations::COLUMNS),
+            Sha256::digest(&table)
+        );
+        std::fs::write(format!("frames/cells-{step}.bin"), table).unwrap();
+    }
+}
