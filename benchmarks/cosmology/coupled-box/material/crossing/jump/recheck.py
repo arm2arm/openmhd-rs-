@@ -70,6 +70,26 @@ def expanding_states(raw, n, clock, end):
     return states
 
 
+def measure(raw, old, name, n, clock, end):
+    states = expanding_states(raw, n, clock, end)
+    prior = profiles.measure(states, n, clock, end)
+    require(prior["screen"] == old["profiles"]["screen"]
+            and prior["reversal_a"] == old["profiles"]["reversal_a"], name+" changed screen")
+    track = []
+    for item in prior["screen"]["track"]:
+        j = item["step"]
+        cells = profiles.layers(states[j].gas)
+        record = dict(step=j, a=item["a"])
+        for side, sign in front.SIDES:
+            candidate = profiles.candidate(cells, sign)
+            require({k: candidate[k] for k in profiles.RETAIN if k in candidate} == item[side],
+                    name+" candidate")
+            record[side] = candidate
+        track.append(record)
+    require(len(track) == clock*end//192-prior["pre_fold"]["step"], name+" missing frames")
+    return summary(track, prior["reversal_a"])
+
+
 def expanding(end):
     rows = SHEET/"rows"
     meta = json.loads((rows/"provenance.json").read_bytes(), object_pairs_hook=crossing.unique)
@@ -87,23 +107,7 @@ def expanding(end):
                     ("output_sha256", "archived_sha256")), name+" receipt")
             packed = (rows/(name+".txt.gz")).read_bytes()
             raw = crossing.packet(packed, job, binary, n, clock, end)
-            states = expanding_states(raw, n, clock, end)
-            prior = profiles.measure(states, n, clock, end)
-            require(prior["screen"] == old["profiles"]["screen"]
-                    and prior["reversal_a"] == old["profiles"]["reversal_a"], name+" changed screen")
-            track = []
-            for item in prior["screen"]["track"]:
-                j = item["step"]
-                cells = profiles.layers(states[j].gas)
-                record = dict(step=j, a=item["a"])
-                for side, sign in front.SIDES:
-                    candidate = profiles.candidate(cells, sign)
-                    require({k: candidate[k] for k in profiles.RETAIN if k in candidate} == item[side],
-                            name+" candidate")
-                    record[side] = candidate
-                track.append(record)
-            require(len(track) == clock*end//192-prior["pre_fold"]["step"], name+" missing frames")
-            cases[name] = summary(track, prior["reversal_a"])
+            cases[name] = measure(raw, old, name, n, clock, end)
     return dict(decision_sha256=sha256(body).hexdigest(), cases=cases)
 
 
