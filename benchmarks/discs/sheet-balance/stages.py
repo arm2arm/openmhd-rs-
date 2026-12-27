@@ -19,14 +19,14 @@ EDGE = ('step time energy cooled gravity_balance shear_work seam orbit gravity_w
 DT = 1 / 64
 
 
-def integrate(stages):
+def integrate(stages, dt=DT):
     require(len(stages) > 0 and len(stages) % 3 == 0, 'incomplete stage set')
-    return {key: DT * math.fsum(row[key] * (1, 1, 4)[i % 3]
+    return {key: dt * math.fsum(row[key] * (1, 1, 4)[i % 3]
                                 for i, row in enumerate(stages)) / 6 for key in STAGE[3:]}
 
 
-def balance(segment, start, end):
-    total = integrate(segment)
+def balance(segment, start, end, dt=DT):
+    total = integrate(segment, dt)
     change = {k: end[k] - start[k] for k in EDGE}
     for key in ('seam', 'orbit', 'gravity_work', 'background', 'shear_work', 'lab'):
         measured = change[key] + (change['cooled'] if key == 'lab' else 0)
@@ -37,9 +37,9 @@ def balance(segment, start, end):
     return total, error
 
 
-def window(rows, edges, stages, gamma):
+def window(rows, edges, stages, gamma, dt=DT):
     require(len(rows) == 17 and rows[-1]['t'] - rows[0]['t'] == 1, 'window')
-    total, closure = balance(stages, edges[0], edges[-1])
+    total, closure = balance(stages, edges[0], edges[-1], dt)
     old = ledger(rows, gamma)
     require(old['cooling'] > 0, 'nonpositive cooling')
     residual = old['storage'] + old['cooling'] - old['shear_power']
