@@ -44,6 +44,10 @@ CAMPAIGNS = {
         'ahp27p': (6, 'AdaptiveOverlap')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/controls/provenance.json': {
         'sah27p': (6, 'History')},
+    'benchmarks/cosmology/coupled-box/material/crossing/budget/localization-controls/provenance.json': {
+        'loc27p': (6, 'Localization')},
+    'benchmarks/cosmology/coupled-box/material/crossing/budget/controls/provenance.json': {
+        'exc27p': (7, 'Exchange')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/response-controls/provenance.json': {
         'rsp27p': (7, 'Response')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/early/provenance.json': {
@@ -58,7 +62,7 @@ CAMPAIGNS = {
         'adj27p': (7, 'Adjoint')},
     'benchmarks/m2/c03/live-blast/rows/provenance.json': {
         'lbl27t': (5, 'm2c-c03-initial-tests'), 'lbl27p': (7, 'LiveBlast'), 'lbl27s': (2, None),
-        'lbl27a': (3, None)},
+        'lbl27a': (3, None), 'lbl27b': (3, None)},
     'benchmarks/m2/inclined-tube/rectangular/full/initial-controls/provenance.json': {
         'fct27p': (7, 'Full')},
     'benchmarks/m2/inclined-tube/rectangular/full/rows/provenance.json': {

@@ -75,6 +75,16 @@
     "jobs": 5
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/budget/controls/provenance.json",
+    "sha256": "da460aec9373a44b67ab2a5fbd634e29c43b2ec846b74587b7effb26811e3d00",
+    "jobs": 7
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/budget/localization-controls/provenance.json",
+    "sha256": "4c40378541fce721d3a1fef48eadac862305b27a559a4dac7d0eb94cb368b3a9",
+    "jobs": 6
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/crossing/iteration/controls/provenance.json",
     "sha256": "ac7269f7d9679ef59fdf6173fff697fecc1eadd168bca00f182a0a25bfdaf5d6",
     "jobs": 11
@@ -551,8 +561,8 @@
   },
   {
     "receipt": "benchmarks/m2/c03/live-blast/rows/provenance.json",
-    "sha256": "cc73585062505408e1a31085eac6742b5494c4d0c3153f4c40388d5393bc7988",
-    "jobs": 17
+    "sha256": "e08cad4da3594507b8a11b114be39c8b26bb90b50949fe38f68a2e8d01687abd",
+    "jobs": 20
   },
   {
     "receipt": "benchmarks/m2/inclined-tube/crossing/provenance.json",
