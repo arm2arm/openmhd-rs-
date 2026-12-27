@@ -1,0 +1,6 @@
+test_missing_and_mixed (__main__.TorqueComparison.test_missing_and_mixed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

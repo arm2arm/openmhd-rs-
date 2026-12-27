@@ -1,0 +1,251 @@
+{
+  "revision": "5658f80d9fd477ef2274746d0a17e515e6320536",
+  "runs": {
+    "budget_replay": {
+      "archived_sha256": "37d6bb5fdc04d910aac15c5aed38c4b5a23e6f4e51abd604c8928e8f124f18d3",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "TorqueComparison.test_budget_replay",
+        "-v"
+      ],
+      "command_sha256": "f7fb3b39a6e27201737f1739533c851a53138286aaa7a124131636b39b989547",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:25:48 AM UTC 2026",
+      "group": "tq27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "compare.py": "ed5110f8b847705207d40916c804e6a79ebbb8c1350da372bcababc092aac2d7",
+        "contrast.py": "d220bd2cfc6e854dd1372c0270baca5a161b6e6b357a461ba00e141c76f6a89a",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "pairs.py": "dc1cbba873c81a15572b34195cb749c4f1d4216cbed56ce518c13ac341b94867",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_compare.py": "1c5c5b31ace4ca163548fcca2e42eabde58795f70a75b7a10b94ac12c1e58eeb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27q-budget-replay.1",
+      "output_sha256": "37d6bb5fdc04d910aac15c5aed38c4b5a23e6f4e51abd604c8928e8f124f18d3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:25:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "missing_and_mixed": {
+      "archived_sha256": "02ea194260f0091733bd8a963a2548f3959c7cd3b6a47d2596a56397c6e49576",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "TorqueComparison.test_missing_and_mixed",
+        "-v"
+      ],
+      "command_sha256": "0e274c4bb6ca2a7a2366a73ee0dfa6434b01b69968a4d4349bed9aa9bd859018",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:25:45 AM UTC 2026",
+      "group": "tq27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "compare.py": "ed5110f8b847705207d40916c804e6a79ebbb8c1350da372bcababc092aac2d7",
+        "contrast.py": "d220bd2cfc6e854dd1372c0270baca5a161b6e6b357a461ba00e141c76f6a89a",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "pairs.py": "dc1cbba873c81a15572b34195cb749c4f1d4216cbed56ce518c13ac341b94867",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_compare.py": "1c5c5b31ace4ca163548fcca2e42eabde58795f70a75b7a10b94ac12c1e58eeb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27q-missing-and-mixed.1",
+      "output_sha256": "02ea194260f0091733bd8a963a2548f3959c7cd3b6a47d2596a56397c6e49576",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:25:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reflection_and_walls": {
+      "archived_sha256": "ffc0d31544100722ac0e92b861d3164adf1a9a3a024ef487b1e3225942b71adb",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "TorqueComparison.test_reflection_and_walls",
+        "-v"
+      ],
+      "command_sha256": "6f126ce10c8385259d01e173e9ded6fedbbba3a787a37184b09ea44ccc24541b",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:25:37 AM UTC 2026",
+      "group": "tq27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "compare.py": "ed5110f8b847705207d40916c804e6a79ebbb8c1350da372bcababc092aac2d7",
+        "contrast.py": "d220bd2cfc6e854dd1372c0270baca5a161b6e6b357a461ba00e141c76f6a89a",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "pairs.py": "dc1cbba873c81a15572b34195cb749c4f1d4216cbed56ce518c13ac341b94867",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_compare.py": "1c5c5b31ace4ca163548fcca2e42eabde58795f70a75b7a10b94ac12c1e58eeb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27q-reflection-and-walls.1",
+      "output_sha256": "ffc0d31544100722ac0e92b861d3164adf1a9a3a024ef487b1e3225942b71adb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:25:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "required_native_matches": {
+      "archived_sha256": "52ff623c78216d7973097cd15376e4fc4f52e34042b3e92284e3296e32803220",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "TorqueComparison.test_required_native_matches",
+        "-v"
+      ],
+      "command_sha256": "3375582297bf72a8cb1aefbb3cdcd8015ab5fe523d314401f02e7b03ea42d0cd",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:25:41 AM UTC 2026",
+      "group": "tq27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "compare.py": "ed5110f8b847705207d40916c804e6a79ebbb8c1350da372bcababc092aac2d7",
+        "contrast.py": "d220bd2cfc6e854dd1372c0270baca5a161b6e6b357a461ba00e141c76f6a89a",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "pairs.py": "dc1cbba873c81a15572b34195cb749c4f1d4216cbed56ce518c13ac341b94867",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_compare.py": "1c5c5b31ace4ca163548fcca2e42eabde58795f70a75b7a10b94ac12c1e58eeb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27q-required-native-matches.1",
+      "output_sha256": "52ff623c78216d7973097cd15376e4fc4f52e34042b3e92284e3296e32803220",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:25:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "spin_field_pairs": {
+      "archived_sha256": "bb6375a1a51dc29e9bb16e0c30939e76f32c4243dd6223c1b3867918d318fce9",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "TorqueComparison.test_spin_field_pairs",
+        "-v"
+      ],
+      "command_sha256": "55e850c41f5c3028710277daf70f3fad1b202ac381ca97cbc235842fc8130add",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:25:39 AM UTC 2026",
+      "group": "tq27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "compare.py": "ed5110f8b847705207d40916c804e6a79ebbb8c1350da372bcababc092aac2d7",
+        "contrast.py": "d220bd2cfc6e854dd1372c0270baca5a161b6e6b357a461ba00e141c76f6a89a",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "pairs.py": "dc1cbba873c81a15572b34195cb749c4f1d4216cbed56ce518c13ac341b94867",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_compare.py": "1c5c5b31ace4ca163548fcca2e42eabde58795f70a75b7a10b94ac12c1e58eeb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27q-spin-field-pairs.1",
+      "output_sha256": "bb6375a1a51dc29e9bb16e0c30939e76f32c4243dd6223c1b3867918d318fce9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:25:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "workflow_identity": {
+      "archived_sha256": "e0e06b720a58f3b78e890ee6e1f192f7f3b2ace56605b400ab1c7333fe5fe0ce",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "TorqueComparison.test_workflow_identity",
+        "-v"
+      ],
+      "command_sha256": "098f86d5d44788f6ce055b3aa1785c55d9fbc174c991836e98184faa2f0e0776",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:25:46 AM UTC 2026",
+      "group": "tq27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "compare.py": "ed5110f8b847705207d40916c804e6a79ebbb8c1350da372bcababc092aac2d7",
+        "contrast.py": "d220bd2cfc6e854dd1372c0270baca5a161b6e6b357a461ba00e141c76f6a89a",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "pairs.py": "dc1cbba873c81a15572b34195cb749c4f1d4216cbed56ce518c13ac341b94867",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_compare.py": "1c5c5b31ace4ca163548fcca2e42eabde58795f70a75b7a10b94ac12c1e58eeb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27q-workflow-identity.1",
+      "output_sha256": "e0e06b720a58f3b78e890ee6e1f192f7f3b2ace56605b400ab1c7333fe5fe0ce",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:25:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

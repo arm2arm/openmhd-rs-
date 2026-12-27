@@ -1,0 +1,6 @@
+test_budget_replay (__main__.TorqueComparison.test_budget_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
