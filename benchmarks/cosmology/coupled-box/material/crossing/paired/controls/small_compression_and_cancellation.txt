@@ -1,0 +1,6 @@
+test_small_compression_and_cancellation (__main__.Paired.test_small_compression_and_cancellation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

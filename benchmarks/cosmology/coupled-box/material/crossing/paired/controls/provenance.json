@@ -1,0 +1,392 @@
+{
+  "revision": "2bced812a40a8d17a036aee7971f03e0d3d4759d",
+  "runs": {
+    "chain_and_opening": {
+      "archived_sha256": "d636752552fa64d9fed1da0feece49e3e08f4603a5752ed8ab104a42b69bd43d",
+      "args": [
+        "python3",
+        "-B",
+        "test_paired.py",
+        "Paired.test_chain_and_opening",
+        "-v"
+      ],
+      "command_sha256": "0dea1559dd921c2eec9f7c33bb5e7c3a30f6948ddd6dedbf32b958c98e1fd55a",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:13:17 AM UTC 2026",
+      "group": "pac27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "paired.py": "78842af5ddd3376a2199eae03e0445493b206a9d1c97ae675b808320f4ccf990",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "refine.py": "84b2bb0061db9edc3bee029305dc2b3cf42490e1eb177d8dc9e10332ff776f24",
+        "replay.py": "ddd4c7b44abdf78cecb967b27b012e51a091a87184fa42157b83b4d446c38386",
+        "stream.py": "9d3b2172c2946cd41a1205fd515c01fbe9caef666fd93f994bb9d14262bd6d3f",
+        "support.py": "73366da68050a29f5c7855aaaa38939530f0a645ca81d49e8f06325a434d183e",
+        "test_paired.py": "af591057b4b94407921185392f88ed8b86d3302ac7d2d55019e25640c896d67a",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-pac27p-chain-and-opening.1",
+      "output_sha256": "d636752552fa64d9fed1da0feece49e3e08f4603a5752ed8ab104a42b69bd43d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:13:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid_inputs": {
+      "archived_sha256": "924b6f7fb97f70909526638345098b0b1700572a2a071598b8f90e51864f5a3b",
+      "args": [
+        "python3",
+        "-B",
+        "test_paired.py",
+        "Paired.test_invalid_inputs",
+        "-v"
+      ],
+      "command_sha256": "fb73fe7d5f649130cfce3a9560d46c44203457aab965790b34e56966f0cb254b",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:13:47 AM UTC 2026",
+      "group": "pac27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "paired.py": "78842af5ddd3376a2199eae03e0445493b206a9d1c97ae675b808320f4ccf990",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "refine.py": "84b2bb0061db9edc3bee029305dc2b3cf42490e1eb177d8dc9e10332ff776f24",
+        "replay.py": "ddd4c7b44abdf78cecb967b27b012e51a091a87184fa42157b83b4d446c38386",
+        "stream.py": "9d3b2172c2946cd41a1205fd515c01fbe9caef666fd93f994bb9d14262bd6d3f",
+        "support.py": "73366da68050a29f5c7855aaaa38939530f0a645ca81d49e8f06325a434d183e",
+        "test_paired.py": "af591057b4b94407921185392f88ed8b86d3302ac7d2d55019e25640c896d67a",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-pac27p-invalid-inputs.1",
+      "output_sha256": "924b6f7fb97f70909526638345098b0b1700572a2a071598b8f90e51864f5a3b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:13:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "measured_entropy_and_work": {
+      "archived_sha256": "8fee127500aee15098c5c44fbe3d4456e7a99e30616b35f7fe82b35a3010a46d",
+      "args": [
+        "python3",
+        "-B",
+        "test_paired.py",
+        "Paired.test_measured_entropy_and_work",
+        "-v"
+      ],
+      "command_sha256": "71ad040dc3d8dbe291a9f5df8f29335ad2f04261c75ba256d4e31b961f85973a",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:13:44 AM UTC 2026",
+      "group": "pac27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "paired.py": "78842af5ddd3376a2199eae03e0445493b206a9d1c97ae675b808320f4ccf990",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "refine.py": "84b2bb0061db9edc3bee029305dc2b3cf42490e1eb177d8dc9e10332ff776f24",
+        "replay.py": "ddd4c7b44abdf78cecb967b27b012e51a091a87184fa42157b83b4d446c38386",
+        "stream.py": "9d3b2172c2946cd41a1205fd515c01fbe9caef666fd93f994bb9d14262bd6d3f",
+        "support.py": "73366da68050a29f5c7855aaaa38939530f0a645ca81d49e8f06325a434d183e",
+        "test_paired.py": "af591057b4b94407921185392f88ed8b86d3302ac7d2d55019e25640c896d67a",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-pac27p-measured-entropy-and-work.1",
+      "output_sha256": "8fee127500aee15098c5c44fbe3d4456e7a99e30616b35f7fe82b35a3010a46d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:13:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mixed_and_reversed_labels": {
+      "archived_sha256": "de51d8438af80d20c0bf255ddf3d792499bc90d656b20f628c79b135a21cbd95",
+      "args": [
+        "python3",
+        "-B",
+        "test_paired.py",
+        "Paired.test_mixed_and_reversed_labels",
+        "-v"
+      ],
+      "command_sha256": "8ce2e7e06e569bedf26656377c1a5f2f2bb9cba022fd97daa7cfd1361c190d0c",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:13:18 AM UTC 2026",
+      "group": "pac27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "paired.py": "78842af5ddd3376a2199eae03e0445493b206a9d1c97ae675b808320f4ccf990",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "refine.py": "84b2bb0061db9edc3bee029305dc2b3cf42490e1eb177d8dc9e10332ff776f24",
+        "replay.py": "ddd4c7b44abdf78cecb967b27b012e51a091a87184fa42157b83b4d446c38386",
+        "stream.py": "9d3b2172c2946cd41a1205fd515c01fbe9caef666fd93f994bb9d14262bd6d3f",
+        "support.py": "73366da68050a29f5c7855aaaa38939530f0a645ca81d49e8f06325a434d183e",
+        "test_paired.py": "af591057b4b94407921185392f88ed8b86d3302ac7d2d55019e25640c896d67a",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-pac27p-mixed-and-reversed-labels.1",
+      "output_sha256": "de51d8438af80d20c0bf255ddf3d792499bc90d656b20f628c79b135a21cbd95",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:13:18 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "native_packet": {
+      "archived_sha256": "877ea9387b120515fa94d699458172b48d5038195675332a01d08bdebe51a5e0",
+      "args": [
+        "python3",
+        "-B",
+        "test_paired.py",
+        "Paired.test_native_packet",
+        "-v"
+      ],
+      "command_sha256": "612e9aa051746b12dc97f7ba9c03a06a4a3cb9b1664b31b478d01c7ac921d30f",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:13:08 AM UTC 2026",
+      "group": "pac27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "paired.py": "78842af5ddd3376a2199eae03e0445493b206a9d1c97ae675b808320f4ccf990",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "refine.py": "84b2bb0061db9edc3bee029305dc2b3cf42490e1eb177d8dc9e10332ff776f24",
+        "replay.py": "ddd4c7b44abdf78cecb967b27b012e51a091a87184fa42157b83b4d446c38386",
+        "stream.py": "9d3b2172c2946cd41a1205fd515c01fbe9caef666fd93f994bb9d14262bd6d3f",
+        "support.py": "73366da68050a29f5c7855aaaa38939530f0a645ca81d49e8f06325a434d183e",
+        "test_paired.py": "af591057b4b94407921185392f88ed8b86d3302ac7d2d55019e25640c896d67a",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-pac27p-native-packet.1",
+      "output_sha256": "877ea9387b120515fa94d699458172b48d5038195675332a01d08bdebe51a5e0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:13:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "proportional_compression": {
+      "archived_sha256": "fdbf5914f21a55a201548fe7c6d22ba8668ed74883220e44ad5b13b9dfc5970f",
+      "args": [
+        "python3",
+        "-B",
+        "test_paired.py",
+        "Paired.test_proportional_compression",
+        "-v"
+      ],
+      "command_sha256": "c38107d66c0e26d95a2d505059cf533b1140403c806a2fe739cbf785382e60ae",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:13:15 AM UTC 2026",
+      "group": "pac27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "paired.py": "78842af5ddd3376a2199eae03e0445493b206a9d1c97ae675b808320f4ccf990",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "refine.py": "84b2bb0061db9edc3bee029305dc2b3cf42490e1eb177d8dc9e10332ff776f24",
+        "replay.py": "ddd4c7b44abdf78cecb967b27b012e51a091a87184fa42157b83b4d446c38386",
+        "stream.py": "9d3b2172c2946cd41a1205fd515c01fbe9caef666fd93f994bb9d14262bd6d3f",
+        "support.py": "73366da68050a29f5c7855aaaa38939530f0a645ca81d49e8f06325a434d183e",
+        "test_paired.py": "af591057b4b94407921185392f88ed8b86d3302ac7d2d55019e25640c896d67a",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-pac27p-proportional-compression.1",
+      "output_sha256": "fdbf5914f21a55a201548fe7c6d22ba8668ed74883220e44ad5b13b9dfc5970f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:13:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_windows": {
+      "archived_sha256": "8e2a36009945fe46bc15f838eb44511ef0e1468eb6c86d0176ea42d57e563f96",
+      "args": [
+        "python3",
+        "-B",
+        "test_paired.py",
+        "Paired.test_signed_windows",
+        "-v"
+      ],
+      "command_sha256": "5146e4b128b51cd659c7f45345abe7423a6a4102d22ed5fcb2e5055fec57befe",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:13:10 AM UTC 2026",
+      "group": "pac27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "paired.py": "78842af5ddd3376a2199eae03e0445493b206a9d1c97ae675b808320f4ccf990",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "refine.py": "84b2bb0061db9edc3bee029305dc2b3cf42490e1eb177d8dc9e10332ff776f24",
+        "replay.py": "ddd4c7b44abdf78cecb967b27b012e51a091a87184fa42157b83b4d446c38386",
+        "stream.py": "9d3b2172c2946cd41a1205fd515c01fbe9caef666fd93f994bb9d14262bd6d3f",
+        "support.py": "73366da68050a29f5c7855aaaa38939530f0a645ca81d49e8f06325a434d183e",
+        "test_paired.py": "af591057b4b94407921185392f88ed8b86d3302ac7d2d55019e25640c896d67a",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-pac27p-signed-windows.1",
+      "output_sha256": "8e2a36009945fe46bc15f838eb44511ef0e1468eb6c86d0176ea42d57e563f96",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:13:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "small_compression_and_cancellation": {
+      "archived_sha256": "8d1ece35c3cfa17c69916ef6fab1b92880063c303abc904ca5f6f13d143c0f3e",
+      "args": [
+        "python3",
+        "-B",
+        "test_paired.py",
+        "Paired.test_small_compression_and_cancellation",
+        "-v"
+      ],
+      "command_sha256": "cbf45700cf49332b1193156bbba54833f79d03dd49125ccaef7f247d4170641d",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:13:11 AM UTC 2026",
+      "group": "pac27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "paired.py": "78842af5ddd3376a2199eae03e0445493b206a9d1c97ae675b808320f4ccf990",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "refine.py": "84b2bb0061db9edc3bee029305dc2b3cf42490e1eb177d8dc9e10332ff776f24",
+        "replay.py": "ddd4c7b44abdf78cecb967b27b012e51a091a87184fa42157b83b4d446c38386",
+        "stream.py": "9d3b2172c2946cd41a1205fd515c01fbe9caef666fd93f994bb9d14262bd6d3f",
+        "support.py": "73366da68050a29f5c7855aaaa38939530f0a645ca81d49e8f06325a434d183e",
+        "test_paired.py": "af591057b4b94407921185392f88ed8b86d3302ac7d2d55019e25640c896d67a",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-pac27p-small-compression-and-cancellation.1",
+      "output_sha256": "8d1ece35c3cfa17c69916ef6fab1b92880063c303abc904ca5f6f13d143c0f3e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:13:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "staged_inventory": {
+      "archived_sha256": "a077aa51398a32ef37748ce36d006cf641bdcae49f098f7b2248d65b42f35a4b",
+      "args": [
+        "python3",
+        "-B",
+        "test_paired.py",
+        "Paired.test_staged_inventory",
+        "-v"
+      ],
+      "command_sha256": "9ec0f140d754deca372a0443296e7a2f07d3196a54c61987755ec935ed028172",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:13:26 AM UTC 2026",
+      "group": "pac27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "paired.py": "78842af5ddd3376a2199eae03e0445493b206a9d1c97ae675b808320f4ccf990",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "refine.py": "84b2bb0061db9edc3bee029305dc2b3cf42490e1eb177d8dc9e10332ff776f24",
+        "replay.py": "ddd4c7b44abdf78cecb967b27b012e51a091a87184fa42157b83b4d446c38386",
+        "stream.py": "9d3b2172c2946cd41a1205fd515c01fbe9caef666fd93f994bb9d14262bd6d3f",
+        "support.py": "73366da68050a29f5c7855aaaa38939530f0a645ca81d49e8f06325a434d183e",
+        "test_paired.py": "af591057b4b94407921185392f88ed8b86d3302ac7d2d55019e25640c896d67a",
+        "widths.py": "06ae0915e8c32d0a040b9980db4c540d5d2344716f27748716af7337c87ca5e8"
+      },
+      "memory": "1Gi",
+      "name": "om26-pac27p-staged-inventory.1",
+      "output_sha256": "a077aa51398a32ef37748ce36d006cf641bdcae49f098f7b2248d65b42f35a4b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:13:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
