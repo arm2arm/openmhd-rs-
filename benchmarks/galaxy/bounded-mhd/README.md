@@ -51,6 +51,30 @@ and zero normal numerator on each of its three walls.
 | kernel | reject-plane | 1 |
 | kernel | value | 118 |
 
+### Grid references in progress
+
+The [partial archive](records/grid-pending.tar.xz) from 27 December at
+10:13 UTC contains 32 of 33 grid references and both prerequisite
+receipts. All 32 outcomes agree with the registration. One interrupted
+upload resumed on its original workflow. Another creation was retried
+after two service checks confirmed that no workflow existed. Both ran
+as run 1. The service still listed `om-aux-6e718766-stale-chart-sha256.1`
+as pending, with no start time or logs. Stop requests for that unstarted
+job were declined. Its chart digest rejection remains unobserved.
+The full `grid` verifier still requires all 33. This snapshot cannot
+release an auxiliary operator or substitute for a candidate comparison.
+
+<!-- replay: python3 records.py grid-pending -->
+
+| Family | Reference disposition | Count |
+|:---|:---|---:|
+| grid-pending | rebuild-identical | 1 |
+| grid-pending | rebuilt | 1 |
+| grid-pending | reject-cache | 11 |
+| grid-pending | reject-coarsening | 1 |
+| grid-pending | requested-grid | 3 |
+| grid-pending | value | 15 |
+
 ## Constrained fits
 
 The [source review](FIT_REVIEW.md) applies to `92dfb616`. Preflight

@@ -211,13 +211,19 @@ def verify(family, files, cases):
 
 
 def main():
-    family = sys.argv[1]
+    label = sys.argv[1]
+    family = "grid" if label == "grid-pending" else label
     packet = FAMILIES[family][0]
     cases = inventory(family)
+    if label == "grid-pending":
+        # A separate, explicitly incomplete snapshot. The 'grid' path
+        # always requires the original 33-case inventory.
+        cases.pop("stale-chart-sha256")
+        require(len(cases) == 32, "unexpected pending grid inventory")
     pre = ["preflight"] + (["reducer-check"] if packet == "auxiliary" else [])
     directory = HERE / "records"
-    archive = directory / (family + ".tar.xz")
-    index = directory / (family + ".json")
+    archive = directory / (label + ".tar.xz")
+    index = directory / (label + ".json")
     if len(sys.argv) == 3:
         files = collect(family, Path(sys.argv[2]), pre + list(cases))
         rows = verify(family, files, cases)
@@ -237,7 +243,7 @@ def main():
     require(rows == record["cases"], family)
     totals = Counter(v[0] for v in rows.values())
     for key in sorted(totals):
-        print(f"| {family} | {key} | {totals[key]} |")
+        print(f"| {label} | {key} | {totals[key]} |")
 
 
 if __name__ == "__main__":
