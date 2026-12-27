@@ -412,18 +412,24 @@ def tube_launch():
     expected = {mode+"-32" for mode in ("fixed", "comoving", "boost")}
     published = set(manifest["runs"]) - set(controls)
     complete = (folder/"results.json").is_file()
-    require(set(launch["runs"]) == expected and published == (expected if complete else set())
+    require(set(launch["runs"]) == expected and published == (expected if complete else {"fixed-32"})
             and {p.name for p in rows.glob("*.txt.gz")} == {k+".txt.gz" for k in published}
-            and manifest["binaries"].get("inclined-tube") == (binary if complete else None),
+            and manifest["binaries"].get("inclined-tube") == binary,
             "incomplete N32 tube release")
     for key, job in launch["runs"].items():
         require(job["name"] == f"om26-fct27f-{key}.1" and job["inputs"] == {"solver": binary}
                 and job["args"] == ["timeout", "28800", "./solver", "rectangular-crossing",
                                     key[:-3], "32", "4"]
                 and job["threads"] == job["cpu"] == 4 and job["memory"] == "12Gi", key+" tube launch")
-        if complete:
+        if key in published:
             receipt = manifest["runs"][key]
             require(all(receipt[k] == v for k, v in job.items()), key+" changed workflow")
+    fixed = json.loads((folder/"fixed.json").read_bytes())
+    require(fixed["case_passed"] is True and fixed["passed"] is None and not fixed["complete"]
+            and fixed["boost"] is None and fixed["motion"] == "fixed" and not fixed["failed"]
+            and set(fixed["cases"]) == {"fixed-32"} and set(fixed["figure15"]) == {"B2", "Bz"}
+            and all(len(panel) == 5 and not any(row["inside_stroke"] for row in panel)
+                    for panel in fixed["figure15"].values()), "single fixed-grid result")
     passed = None
     if complete:
         saved = json.loads((folder/"results.json").read_bytes())
@@ -431,8 +437,15 @@ def tube_launch():
         compare_record(report, saved, "full rectangular tube")
         require(report["complete"] is True and report["passed"] is (not report["failed"])
                 and set(report["cases"]) == expected, "N32 full crossing coverage")
+        for field in ("cases", "fine_minus_coarse"):
+            compare_record(report[field]["fixed-32"], fixed[field]["fixed-32"], "N32 fixed "+field)
+        compare_record(report["figure15"], fixed["figure15"], "N32 Figure 15")
         passed = report["passed"]
-    return dict(controls=sum(counts.values()), launched=len(expected), complete=complete, passed=passed)
+    else:
+        report = json.loads(run(folder, ["full.py", "rows", "--motion", "fixed"]))
+        compare_record(report, fixed, "N32 fixed grid")
+    return dict(controls=sum(counts.values()), launched=len(expected), complete=complete, passed=passed,
+                fixed_passed=fixed["case_passed"], outside_printed_stroke=10)
 
 
 def softening_launch(recompute):

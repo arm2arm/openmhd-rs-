@@ -1,5 +1,6 @@
 {
   "binaries": {
+    "inclined-tube": "3508047864a98ddbc303094c2294cd1f7fce2386c1887618aa75ee40bc5d5b2c",
     "inclined-tube-tests": "e5a03e28a1dad6aa6e724197fcfcb47034208e1340c24e18c11ead8c06714dc4",
     "mhd_vector_pot": "f10af784cddb4137969a32cfb9896c617e54f517cb96da22d87bb7a27adcdaf2"
   },
@@ -74,6 +75,41 @@
       "return_code": 0,
       "start": "Sun Dec 27 09:39:18 AM UTC 2026",
       "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "fixed-32": {
+      "archived_sha256": "f48ff7ee491a47f92d16c998642dcd43fdd8b1c048b8d20f5a360046ae885de1",
+      "args": [
+        "timeout",
+        "28800",
+        "./solver",
+        "rectangular-crossing",
+        "fixed",
+        "32",
+        "4"
+      ],
+      "command_sha256": "9650635eb52f1437673cf0c784a22d68b47f057e3397eacfb26a7f060f06853b",
+      "compression": "gzip",
+      "cpu": 4,
+      "created_utc": "2026-12-27T09:40:02Z",
+      "end": "Sun Dec 27 11:48:27 AM UTC 2026",
+      "group": "fct27f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "3508047864a98ddbc303094c2294cd1f7fce2386c1887618aa75ee40bc5d5b2c"
+      },
+      "memory": "12Gi",
+      "name": "om26-fct27f-fixed-32.1",
+      "output_sha256": "3d001c78ef90685d6913ef7074732831a7abb2f4dab52208e25ffffa116590a7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "12884901888"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:26:18 AM UTC 2026",
+      "threads": 4,
       "trailing_lfs_removed": 0
     },
     "full_rectangular_crossing_inputs": {
