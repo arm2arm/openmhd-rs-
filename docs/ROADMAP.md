@@ -1026,6 +1026,9 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   The [late force comparisons](../benchmarks/cosmology/nonlinear-clock/late-force/RESULTS.md)
   passed the absolute limits. The errors did not fall monotonically,
   and none of the 64 direct-reference targets lay inside spline support.
+  A [direct sum over all 2,339 affected particles](../benchmarks/cosmology/nonlinear-clock/late-force/close/RESULTS.md)
+  and 128 dense neighbours passed all 36 limits. In both sets
+  the origin error rose on each PM refinement.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
