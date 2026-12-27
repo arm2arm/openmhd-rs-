@@ -1,0 +1,427 @@
+{
+  "revision": "1055c3a699e63a22fa522a09ae33084be0a01551",
+  "source_tgz_sha256": "10ef075bca867a8745684fe38885db423e8787dbcaccdc41f4bb7b275a64f41a",
+  "compiler": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "build_job": "612975",
+  "build_cpus": 8,
+  "build_mem": "16G",
+  "profile": "release",
+  "lto": "off",
+  "codegen_units": 16,
+  "binaries": {
+    "isolated-disk": "2335901a7f1c184ef51319882231ba192df7589c69979557e12e55f0f1f7c6da",
+    "isolated-disk-tests": "6c0eaabdcfd89920ebbbff9bfdeefda2a114a5f76050213235aa6a94fd3df47e"
+  },
+  "workflows": {
+    "test": {
+      "predicted_lloyd_and_shared_fluxes": {
+        "name": "isph27-1055c3a6test-predicted-lloyd-and-shared-fluxes.1",
+        "args": [
+          "./solver",
+          "predicted_lloyd_and_shared_fluxes",
+          "--exact",
+          "--nocapture"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "6c0eaabdcfd89920ebbbff9bfdeefda2a114a5f76050213235aa6a94fd3df47e"
+        },
+        "command_sha256": "d4d001b7cf3d3508b2c33e22ec302d936ccf68de70368e63909b496da5295224",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "dcf9fe2001d6da647985428cba74f1df47a99fc6d7e1d6243330f28969ed603a",
+        "start": "Sun Dec 27 12:53:41 PM UTC 2026",
+        "end": "Sun Dec 27 12:53:41 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "result": [
+          "running 1 test",
+          "test predicted_lloyd_and_shared_fluxes ... ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s"
+        ],
+        "status": 0
+      },
+      "pressure_pair_work_and_boost": {
+        "name": "isph27-1055c3a6test-pressure-pair-work-and-boost.1",
+        "args": [
+          "./solver",
+          "sph::pressure_pair_work_and_boost",
+          "--exact",
+          "--nocapture"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "6c0eaabdcfd89920ebbbff9bfdeefda2a114a5f76050213235aa6a94fd3df47e"
+        },
+        "command_sha256": "266fe54fe1e1f0d6cc4339db7442c1b587b5ef4a4e32fb728172798442d662aa",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "d94920220482b488baab4725d2eafb421c8f12d21586f77db65c1416e7439b00",
+        "start": "Sun Dec 27 12:53:38 PM UTC 2026",
+        "end": "Sun Dec 27 12:53:38 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "result": [
+          "running 1 test",
+          "test sph::pressure_pair_work_and_boost ... ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s"
+        ],
+        "status": 0
+      },
+      "shared_disk_and_planar_geometry": {
+        "name": "isph27-1055c3a6test-shared-disk-and-planar-geometry.1",
+        "args": [
+          "./solver",
+          "shared_disk_and_planar_geometry",
+          "--exact",
+          "--nocapture"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "6c0eaabdcfd89920ebbbff9bfdeefda2a114a5f76050213235aa6a94fd3df47e"
+        },
+        "command_sha256": "af92a8524ce4b2f93be41fb63269c20a4dae115a2379099fc219f8294a9ee922",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "cc2c976b6b695ce3307c86763ed17968f0fc5168e07748f475f173c18de7ac79",
+        "start": "Sun Dec 27 12:53:36 PM UTC 2026",
+        "end": "Sun Dec 27 12:53:36 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "result": [
+          "running 1 test",
+          "test shared_disk_and_planar_geometry ... ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s"
+        ],
+        "status": 0
+      }
+    },
+    "preview": {
+      "lloyd": {
+        "name": "isph27-1055c3a6preview-lloyd.1",
+        "args": [
+          "./solver",
+          "lloyd",
+          "80",
+          "1",
+          "6",
+          "snapshots"
+        ],
+        "threads": 4,
+        "cpu": 4,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "2335901a7f1c184ef51319882231ba192df7589c69979557e12e55f0f1f7c6da"
+        },
+        "command_sha256": "33ad6663c3c82195f29fad49077612364d828edf9bba83adf0f0c95b5550b325",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "091a49955d8ceeb0ecc7becf7be409a9b5d38afe8358dc708e0fbf620c11e85b",
+        "start": "Sun Dec 27 12:54:11 PM UTC 2026",
+        "end": "Sun Dec 27 12:54:11 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "snapshots_sha256": "4b0f983cc51f0dfe1b8f442e31c7d0bbcf1a6ab82ee822e26f79228ab7008101",
+        "status": 0
+      },
+      "sph": {
+        "name": "isph27-1055c3a6preview-sph.1",
+        "args": [
+          "./solver",
+          "sph",
+          "80",
+          "1",
+          "6",
+          "snapshots"
+        ],
+        "threads": 4,
+        "cpu": 4,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "2335901a7f1c184ef51319882231ba192df7589c69979557e12e55f0f1f7c6da"
+        },
+        "command_sha256": "6fee5c4758edbc7e6df19e14e2f840ebbe25c3e75f664bf98110016baecb66bc",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "337313f86c2f33f9316edccfd2b27dac9b778668aad7ebb271cfe3bb815c855b",
+        "start": "Sun Dec 27 12:54:08 PM UTC 2026",
+        "end": "Sun Dec 27 12:54:08 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "snapshots_sha256": "bb0c330a2d39dca7ceffedd75186c1ee9e5e183f4ce62140c0c47964cb546646",
+        "status": 0
+      }
+    },
+    "main": {
+      "fluid": {
+        "name": "isph27-1055c3a6main-fluid.1",
+        "args": [
+          "./solver",
+          "fluid",
+          "80",
+          "96",
+          "6",
+          "snapshots"
+        ],
+        "threads": 4,
+        "cpu": 4,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "2335901a7f1c184ef51319882231ba192df7589c69979557e12e55f0f1f7c6da"
+        },
+        "command_sha256": "622e6d692c73d54eca7d6aa02d114a53e573f8c207464ada7cdf257a74a0553f",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "a059dbeb0a9acc09e77946e0a7d6f89d9ab9a45603bd24d9dedee224c81693f5",
+        "start": "Sun Dec 27 12:54:52 PM UTC 2026",
+        "end": "Sun Dec 27 12:56:02 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "snapshots_sha256": "63a4ec29694b88d9a30e9dc2d76e3ced9056590da9dd1e224b4084fbd56b5163",
+        "status": 0
+      },
+      "lloyd": {
+        "name": "isph27-1055c3a6main-lloyd.1",
+        "args": [
+          "./solver",
+          "lloyd",
+          "80",
+          "96",
+          "6",
+          "snapshots"
+        ],
+        "threads": 4,
+        "cpu": 4,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "2335901a7f1c184ef51319882231ba192df7589c69979557e12e55f0f1f7c6da"
+        },
+        "command_sha256": "44c873792fe0c331446133bbcc87a704d42065b00381a49a2ef4e7613bfe2da7",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "fffa41353d2585ca4cc26fde386fecc90b4042353efd7792fcc395152ad29c73",
+        "start": "Sun Dec 27 12:54:48 PM UTC 2026",
+        "end": "Sun Dec 27 12:55:53 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "snapshots_sha256": "b93ff0da1992b21cba4a06bcaf66115d226a83145ede6e3881fb2238cced453d",
+        "status": 0
+      },
+      "lloyd56": {
+        "name": "isph27-1055c3a6main-lloyd56.1",
+        "args": [
+          "./solver",
+          "lloyd",
+          "56",
+          "96",
+          "6",
+          "snapshots"
+        ],
+        "threads": 4,
+        "cpu": 4,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "2335901a7f1c184ef51319882231ba192df7589c69979557e12e55f0f1f7c6da"
+        },
+        "command_sha256": "04743e53d19891e30edbe962fd164802a3c2f65d95567557ce1943d749940ca3",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "c09282e5e8d2a2525905a47ae0345627a595d81a287960ed90eb409da8256d9e",
+        "start": "Sun Dec 27 12:54:46 PM UTC 2026",
+        "end": "Sun Dec 27 12:54:57 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "snapshots_sha256": "d53158c0260ec8a08376dedb51e1788d079ef3932fb42629b77f90c28dd39152",
+        "status": 0
+      },
+      "lloydhalf": {
+        "name": "isph27-1055c3a6main-lloydhalf.1",
+        "args": [
+          "./solver",
+          "lloyd",
+          "80",
+          "96",
+          "12",
+          "snapshots"
+        ],
+        "threads": 4,
+        "cpu": 4,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "2335901a7f1c184ef51319882231ba192df7589c69979557e12e55f0f1f7c6da"
+        },
+        "command_sha256": "d5c24b20e503fb09890dc27d18e22818c801684e61c7c7d6bf6318a21f7ef219",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "84255067dd488e93cb58009b86105b89e1b508e776ec83ed952c8e655f2badac",
+        "start": "Sun Dec 27 12:54:44 PM UTC 2026",
+        "end": "Sun Dec 27 12:55:25 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "snapshots_sha256": "bcf04c44954b2137e4ffff2b5bc7337854372d5fa5db4f98b3274374318e6bae",
+        "status": 0
+      },
+      "sph": {
+        "name": "isph27-1055c3a6main-sph.1",
+        "args": [
+          "./solver",
+          "sph",
+          "80",
+          "96",
+          "6",
+          "snapshots"
+        ],
+        "threads": 4,
+        "cpu": 4,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "2335901a7f1c184ef51319882231ba192df7589c69979557e12e55f0f1f7c6da"
+        },
+        "command_sha256": "cc7339f7b540031713ee2106671a92cc27b514ca4ceb61864e4fda0d6eaa28bc",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "cdf6c15d45db1bc6b780d51918e4bab980254a3e77da0f6759c27935d9f195bd",
+        "start": "Sun Dec 27 12:54:41 PM UTC 2026",
+        "end": "Sun Dec 27 12:54:49 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "snapshots_sha256": "5112cfba25533ab0625860753b25150eedf863541eee5bd208c7e69b5a802600",
+        "status": 0
+      },
+      "sph56": {
+        "name": "isph27-1055c3a6main-sph56.1",
+        "args": [
+          "./solver",
+          "sph",
+          "56",
+          "96",
+          "6",
+          "snapshots"
+        ],
+        "threads": 4,
+        "cpu": 4,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "2335901a7f1c184ef51319882231ba192df7589c69979557e12e55f0f1f7c6da"
+        },
+        "command_sha256": "276b9e65698b3a012a391c633bd39c65ea754cb516db25b5d9f1f750633741f0",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "daf5855b25ba5256457b9cd8e1b337b9aa19f4309f46735ab412131404968f63",
+        "start": "Sun Dec 27 12:54:38 PM UTC 2026",
+        "end": "Sun Dec 27 12:54:41 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "snapshots_sha256": "b2b2ccb057ccea489be844aee2c147fb8df59c11324fe76af0b3bb447cc1aa41",
+        "status": 0
+      },
+      "sphhalf": {
+        "name": "isph27-1055c3a6main-sphhalf.1",
+        "args": [
+          "./solver",
+          "sph",
+          "80",
+          "96",
+          "12",
+          "snapshots"
+        ],
+        "threads": 4,
+        "cpu": 4,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "2335901a7f1c184ef51319882231ba192df7589c69979557e12e55f0f1f7c6da"
+        },
+        "command_sha256": "fb64ae2b09f58a1fd85bf009868aa5a208d0f6a801c651c8149239500e67288b",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "bc1152555121e816011cc148ac3dc9245af7ab47f828eb781fb246e6b1ef493c",
+        "start": "Sun Dec 27 12:54:39 PM UTC 2026",
+        "end": "Sun Dec 27 12:54:55 PM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ],
+        "snapshots_sha256": "db4a1cc28624346ef078400e23aeecb89e4a8a02a0fe03ca83d49d1ad9cfabd2",
+        "status": 0
+      }
+    }
+  },
+  "media": {
+    "disk-000.png": {
+      "sha256": "3962d817b209efa4519e703a8655a9c014d5c6c9f9236e8e7809adee00a6fab3",
+      "bytes": 1159359
+    },
+    "disk-001.png": {
+      "sha256": "ad259495e5b040d5954ebe5951e6138933c2b3ab26779c98dede8ea8814d48f6",
+      "bytes": 1175636
+    },
+    "disk-048.png": {
+      "sha256": "1ef4b15e4af490483f23a09fa8338ec29237ed8be69c591789da4f7482b2edf4",
+      "bytes": 1266284
+    },
+    "disk-096.png": {
+      "sha256": "e7345280e0c13fb9ca06fe7da206a9d05646cfd15fe16f8c1b2aede6ccfa6c8c",
+      "bytes": 1263500
+    },
+    "isolated-disk.mp4": {
+      "sha256": "3594514ebf13152dc1c1c21dd044d666faf9536d4ebfe5727a1e4589fdcc250e",
+      "bytes": 14798084
+    },
+    "profiles.png": {
+      "sha256": "8276b210db0c73c1353ee6aa49a2d3a68a7af7af20c296e33ef55575ee6a613f",
+      "bytes": 135720
+    }
+  },
+  "movie": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "12/1",
+    "duration": "8.083008",
+    "nb_read_frames": "97"
+  }
+}

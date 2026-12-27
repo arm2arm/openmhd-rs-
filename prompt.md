@@ -4277,3 +4277,11 @@ This followed the first film of a barred galaxy without and with a black hole.
 **12:50 UTC · Codex in Orca (user)**
 
 > can we see first frames now?
+
+**12:53 UTC · Codex in Orca (user)**
+
+> can we see 1.5 Myr frames now?
+
+**13:01 UTC · Codex in Orca (user)**
+
+> publish to blog if not done yet
