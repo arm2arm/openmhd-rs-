@@ -70,6 +70,16 @@
     "jobs": 5
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/precursor/fixed-controls/provenance.json",
+    "sha256": "33bff97af80d30faaf5a70262ccee87dcadf000d051756672180f77a010ae7f2",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/precursor/rows/provenance.json",
+    "sha256": "220b6032a7ae602deb84418342ce62d9009a936478515fb29b5273b8be471d31",
+    "jobs": 30
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/rows/provenance.json",
     "sha256": "2b289797c1357df2d74b23345d07ea1fc056bf5d314d1c16decfc1289d91c38e",
     "jobs": 61

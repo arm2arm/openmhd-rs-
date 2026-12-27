@@ -86,6 +86,12 @@ all 45 intervals satisfied the work checks. On the finest clock the
 maximum density difference grew from 4.49 × 10⁻⁸ to 6.03 × 10⁻⁸
 with grid refinement. The second difference fell to 1.38 × 10⁻⁸
 when measured on [the same 16 mass intervals](../cosmology/coupled-box/material/RESULTS.md#why-the-largest-density-difference-grows).
+All six [longer material histories](../cosmology/coupled-box/material/precursor/RESULTS.md)
+reached a = 0.3990756424 with their layer order intact. At 32 layers
+on the finer clock they contained 1.17% less heat than the fixed
+Drift run and 1.86% less than limited linear. Motion within the
+fixed slabs carried 12.52% of the moving layers’ heat in kinetic
+energy. Mixing this into the heat would reverse both comparisons.
 The [power comparison](../cosmology/coupled-box/material/POWER.md)
 uses 30 earlier fixed-cell records and retains the differences
 between signed and absolute sums.
@@ -140,7 +146,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,320 REANA outputs in 95 manifests**
+[The inventory](inventory.json) covers **1,356 REANA outputs in 97 manifests**
 and 90 additional files tied to individual runs. Eleven processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -183,6 +189,11 @@ and all [six tube profiles](../m2/inclined-tube/faces/RESULTS.md) at
 both lengths. The extension replay checks all twelve repeated
 six-unit histories. The cloud replay checks eight matched field
 pairs, all four gravity contrasts and the original guide records.
+For the [pre-fold comparison](../cosmology/coupled-box/material/precursor/RESULTS.md)
+it checks all three releases and recomputes eight fixed-volume pairs.
+Add `--material-paths` to reconstruct the gravitational loads and
+pressure work for all 1,323 recorded intervals, including repeated
+prefixes.
 It also checks eight volume histories and the gas work account. The site replay
 checks all 14 histories, 112 kicks and both sampling policies. The
 default checks the recorded PM reductions. With NumPy installed,

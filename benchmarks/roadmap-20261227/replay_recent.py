@@ -436,6 +436,68 @@ def cloud_pairs():
     return dict(pairs=8, interactions=4, passed=report["passed"])
 
 
+def precursor(full):
+    folder = COSMOLOGY / "coupled-box/material/precursor"
+    releases = (1, 48, 98)
+    level = releases[-1]
+    result = json.loads((folder/f"through-{level}.json").read_bytes())
+    # Long native replays integrate the spline between every pair of layers
+    # at all 12 quadrature nodes and every recorded state.
+    if full:
+        actual = json.loads(run(folder, ["precursor.py", "rows", "--through", str(level)]))
+        compare_record(actual, result, "material path quadrature")
+    meta = json.loads((folder/"rows/provenance.json").read_bytes())
+    require(result["passed"] and result["through"] == level and result["revision"] == meta["revision"]
+            and result["binary"] == meta["binaries"]["sheet-force"], "pre-fold stage")
+    for i, stop in enumerate(releases, 1):
+        earlier = json.loads((folder/f"through-{stop}.json").read_bytes())
+        names = {f"{'material' if end == 1 else 'precursor'}-{n}-{c}-{end}"
+                 for n in (16, 32, 64) for c in (192, 384) for end in releases[:i]}
+        subset = dict(result, through=stop)
+        for key, count in (("cases", 6), ("grid_changes", 4), ("clock_changes", 3)):
+            subset[key] = {k: v for k, v in result[key].items() if k in names}
+            require(len(subset[key]) == count*i, "material time or space inventory")
+        require(set(subset["cases"]) == names, "material prefix inventory")
+        compare_record(subset, earlier, f"material precursor {stop}")
+    for key, case in result["cases"].items():
+        kind, n, clock, end = key.split("-")
+        expected = int(clock)*int(end)//192
+        job = meta["runs"][key]
+        args = (["./solver", kind, n, clock] if kind == "material" else
+                ["timeout", "1800", "./solver", kind, n, clock, end])
+        require(job["args"] == args and job["inputs"] == {"solver": result["binary"]}
+                and all(case[k] == job[k] for k in ("archived_sha256", "output_sha256"))
+                and case["steps"] == expected and case["boundaries"] == expected+1
+                and case["passed"] and case["extrema"]["max_abs_k_error"]["value"] <= 1e-10
+                and case["extrema"]["thermal_error"]["value"] <= 1e-10
+                and case["max_abs"]["mech_residual"] <= 1e-11
+                and case["max_abs"]["work_chain"] <= 1e-11, key+" material identity")
+    return dict(releases=list(releases), cases=len(result["cases"]), passed=result["passed"],
+                paths_recomputed=full, intervals=sum(c["steps"] for c in result["cases"].values()))
+
+
+def fixed_slabs():
+    folder = COSMOLOGY / "coupled-box/material/precursor"
+    names = {f"{policy}-{n}-{clock}" for n in (16, 32) for clock in (192, 384)
+             for policy in ("drift", "linear")}
+    reports = {}
+    for level in (48, 98):
+        prior = json.loads((folder/f"fixed-{level}.json").read_bytes())
+        replay = json.loads(run(folder, ["fixed.py", "rows", "--through", str(level)]))
+        compare_record(replay, prior, f"fixed slabs {level}")
+        require(set(replay["cases"]) == names and replay["through"] == level
+                and replay["material"]["precursor_passed"] and len(replay["historical"]["cases"]) == 12,
+                "matched volumes")
+        samples = {str(t) for t in (0, 48, 98) if t <= level}
+        for key, case in replay["cases"].items():
+            require(set(case["samples"]) == samples, key+" epochs")
+            for epoch, record in case["samples"].items():
+                require(record["step"] == int(epoch)*case["clock"]//192
+                        and len(record["difference"]["slabs"]) == case["n"], key+" slabs")
+        reports[level] = dict(pairs=len(names), epochs=len(samples))
+    return reports
+
+
 def live_sites(recompute):
     folder = COSMOLOGY / "volume-expansion/sites"
     saved = json.loads((folder/"results.json").read_bytes())
@@ -549,6 +611,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--volume-fft", action="store_true",
                         help="also recompute the volume work from PM fields using NumPy")
+    parser.add_argument("--material-paths", action="store_true",
+                        help="also integrate both force quadratures on every material step")
     args = parser.parse_args()
     print(json.dumps(dict(receipts=verify(), sheet=sheet(), matched=matched(), heating=heating(),
                           diagnostics=diagnostics(), entropy=entropy(), rotation=rotation(),
@@ -556,5 +620,6 @@ if __name__ == "__main__":
                           trace=trace(), magnetic_screen=magnetic_screen(), volume=volume(args.volume_fft),
                           live_sites=live_sites(args.volume_fft), cadence=cadence(),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
+                          precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), extension=extension(),
                           cloud_pairs=cloud_pairs()), indent=2))
