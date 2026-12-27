@@ -352,6 +352,61 @@ def rectangular(last):
                 stages=sum(c["stages"]["count"] for c in prior.values() if "stages" in c))
 
 
+def archived_profiles(recompute):
+    root = SHEET.parent/"riols-comparison"
+    data = json.loads(run(root/"sampling", ["sampling.py"]))
+    compare_record(data, json.loads((root/"sampling/results.json").read_bytes()), "centroid sampling")
+    profiles = json.loads((root/"profiles/results.json").read_bytes())
+    if recompute:
+        compare_record(json.loads(run(root/"profiles", ["profiles.py"])), profiles, "archived profiles")
+    require(set(data["cases"]) == {"e-100", "f-100", "d-100", "g-100", "d-50", "w-50"}
+            and set(profiles["cases"]) == set("efdg") and data["cases"]["g-100"]["unresolved_upper_limit"]
+            and data["simultaneous_crossing_over_fitted_gas_height"] is None
+            and data["dust_velocity_covariance"] is None, "missing sampling limitations")
+    for key, row in profiles["cases"].items():
+        other = data["cases"][key+"-100"]["dust_map"]
+        native = row["dust_endpoint"]["native"]
+        require(row["simultaneous_Hd_over_Hg"] is None and native["bins"] == 60, key+" gas window")
+        for field in ("Hd", "minus", "plus", "rms", "column"):
+            recorded = native[field]["distance"] if field in ("minus", "plus") else native[field]
+            compare_record(recorded, other["map_rms" if field == "rms" else field], key+" "+field)
+    return dict(windows=len(data["cases"]), endpoints=len(profiles["cases"]), refit_gas=recompute)
+
+
+def volume_adjoint():
+    folder = COSMOLOGY/"volume-expansion/adjoint"
+    result = json.loads(run(folder, ["adjoint.py", "../rows"]))
+    compare_record(result, json.loads((folder/"results.json").read_bytes()), "moving-volume force")
+    samples = [tick for case in result["samples"].values() for tick in case["snapshots"]]
+    require(result["analytic_kernel_only"] is True and len(samples) == 5
+            and all(t["transverse_probe"]["abs_face_mass_rate"] > 0 for t in samples),
+            "frozen force sample coverage")
+    return dict(archived=len(samples), transverse=len(samples))
+
+
+def gas_blast(last, recompute):
+    folder = ROOT/"benchmarks/m2/c03/live-blast"
+    previous = {}
+    for level, count in (("seed", 2), ("8", 5), ("16", 8)):
+        saved = json.loads((folder/f"through-{level}.json").read_bytes())
+        if recompute:
+            data = json.loads(run(folder, ["live_blast.py", "rows", "--through", level],
+                                  int(not saved["passed"])))
+            compare_record(data, saved, "live blast "+level)
+        rows = saved["cases"]
+        require(len(rows) == count and saved["through"] == level
+                and saved["passed"] == (not saved["failed"])
+                and all(v == rows[k] for k, v in previous.items()), "blast release "+level)
+        for key, row in rows.items():
+            mode, n = key.split("-")
+            require(row["steps"] == (0 if mode == "seed" else 16*int(n)), key+" blast steps")
+        previous = rows
+        if level == last:
+            break
+        require(saved["passed"], "blast prerequisite "+level)
+    return dict(cases=len(previous), failed=saved["failed"], remap=recompute)
+
+
 def moving_magnetic():
     folder = COSMOLOGY / "volume-expansion/magnetic"
     prior = {}
@@ -1052,7 +1107,9 @@ if __name__ == "__main__":
                           stage_limits=limits(), softening_report=softening(), dyadic=dyadic(),
                           trace=trace(), magnetic_screen=magnetic_screen(), volume=volume(args.volume_fft),
                           live_sites=live_sites(args.volume_fft), moving_magnetic=moving_magnetic(),
-                          cadence=cadence(),
+                          cadence=cadence(), volume_adjoint=volume_adjoint(),
+                          archived_profiles=archived_profiles(args.volume_fft),
+                          gas_blast=gas_blast("seed", args.volume_fft),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("32"),

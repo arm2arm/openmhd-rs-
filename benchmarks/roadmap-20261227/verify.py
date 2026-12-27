@@ -27,7 +27,7 @@ CAMPAIGNS = {
     'benchmarks/m2/inclined-tube/rectangular/rows/provenance.json': {
         'rct27t': (6, 'mhd_vector_pot'), 'rct27f': (1, 'mhd_vector_pot'),
         'rct27e': (6, 'inclined-tube-tests'), 'rct27p': (7, 'Rectangular'), 'rct27s': (2, None),
-        'rct27a': (3, None)},
+        'rct27a': (3, None), 'rct27b': (3, None)},
     'benchmarks/discs/sheet-onset/balanced/controls/provenance.json': {
         'bal27t': (5, 'mhd_vector_pot')},
     'benchmarks/discs/sheet-onset/balanced/ridge-controls/provenance.json': {
@@ -41,6 +41,20 @@ CAMPAIGNS = {
         'vmg27b': (4, None), 'vmg27c': (2, None), 'vmg27d': (4, None)},
     'tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/overlap-controls/provenance.json': {
         'ahp27p': (6, 'AdaptiveOverlap')},
+    'benchmarks/cosmology/nonlinear-clock/softening/histories/controls/provenance.json': {
+        'sah27p': (6, 'History')},
+    'benchmarks/cosmology/nonlinear-clock/softening/histories/response-controls/provenance.json': {
+        'rsp27p': (7, 'Response')},
+    'benchmarks/cosmology/nonlinear-clock/softening/histories/early/provenance.json': {
+        'sah27e': (8, None)},
+    'benchmarks/discs/riols-comparison/profiles/controls/provenance.json': {
+        'rio27p': (6, 'Profiles')},
+    'benchmarks/discs/riols-comparison/sampling/controls/provenance.json': {
+        'smp27p': (6, 'Sampling')},
+    'benchmarks/cosmology/volume-expansion/adjoint/controls/provenance.json': {
+        'adj27p': (7, 'Adjoint')},
+    'benchmarks/m2/c03/live-blast/rows/provenance.json': {
+        'lbl27t': (5, 'm2c-c03-initial-tests'), 'lbl27p': (7, 'LiveBlast'), 'lbl27s': (2, None)},
     'benchmarks/gravity/blob-surface/isolated/entropy/controls/provenance.json': {
         'ebd27p': (6, 'Split')},
     'tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clock-controls/provenance.json': {

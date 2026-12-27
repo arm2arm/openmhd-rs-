@@ -226,7 +226,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **2,015 REANA outputs in 124 manifests**
+[The inventory](inventory.json) covers **2,072 REANA outputs in 131 manifests**
 and 90 additional files tied to individual runs. Thirteen processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -313,14 +313,18 @@ For the refined grid the default recomputes 376 fixed-interval
 measurements, including both sides. With NumPy and one BLAS thread,
 `--material-paths` additionally reconstructs both quadrature rules
 over the 3,096 refined intervals, including repeated prefixes.
-The volume replay checks eight histories and the gas work account. The site replay
+The volume replay checks eight histories, the gas work account,
+five frozen samples and the five independent transverse probes. The site replay
 checks all 14 histories, 112 kicks and both sampling policies.
 The expanding magnetic replay checks all 12 histories, including
 both source records per interval and all four restart comparisons.
 The default checks the recorded PM reductions. With NumPy installed,
 add `--volume-fft` to recompute the gas assignment, deformation
 work and the [120 site force comparisons](../cosmology/volume-expansion/sites/SPLIT.md).
-It checks the short softening
+The same option refits the four time-mean gas profiles and remaps
+the two [matched blast seeds](../m2/c03/live-blast/RESULTS.md). The
+standard-library replay checks the dust crossings independently and
+compares six matched sampling windows. It checks the short softening
 report against its endpoint records. Recomputing its Fourier modes
 and group memberships requires the [native packets](../cosmology/nonlinear-clock/softening/trajectories/PROTOCOL.md#replay-from-the-native-files).
 The replay requires the recorded failures to recur. It returned the
@@ -328,8 +332,8 @@ same decisions with CPython 3.9.6 and 3.12.13. Reconstructing the
 guide box's final maximum speed differed by one floating-point step
 (1.93 × 10⁻³⁴), breaking a tie with the initial sample. Each replay
 checks the reported peak against both endpoints before comparing
-the error magnitudes. The compact clock replay reads the coarse and
-local ledgers and verifies both receipts separately from the manifest inventory.
+the error magnitudes. The compact clock replay reads the coarse, local
+and mesh ledgers and verifies their three receipts separately from the manifest inventory.
 Full native gravity
 packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
 The static cloud's difference between two quadrature estimates
