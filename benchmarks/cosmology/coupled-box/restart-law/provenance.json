@@ -1,0 +1,555 @@
+{
+  "binaries": {
+    "coupled-box-tests": "1c0cfb5b4e23eacd5d910c6bd94baef99971539b5754548f6293ae8631f1dd4f",
+    "sheet-force-tests": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+  },
+  "build_job": "612826",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "18ab22f8cb2b7a73c9302ada23c91e029daf9557",
+  "runs": {
+    "box-clock": {
+      "archived_sha256": "fa986a61c4bf338df3f7617d58a8502ba70cf9eb547be18302c615d1beff9fd8",
+      "args": [
+        "./solver",
+        "coupled::crossing::tests::crossing_has_a_distinct_clock_and_restart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "dada52fb8ae183535ce887822765258890ce64deb8127b0e4edf9bca8cd4e83f",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:36 AM UTC 2026",
+      "group": "seal18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1c0cfb5b4e23eacd5d910c6bd94baef99971539b5754548f6293ae8631f1dd4f"
+      },
+      "memory": "6Gi",
+      "name": "om26-seal18ab-box-clock.1",
+      "output_sha256": "7246e1bf7dc2f0f3e829f7af9c56d5d0a20cd15c75d849d35cf0d172844248f3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:36 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "box-inventory": {
+      "archived_sha256": "8a2f3cf99fba66e344a60d016c1b8dac97f7e5d87dc245ecb4c41c147e668840",
+      "args": [
+        "./solver",
+        "coupled::tests::sealing_binds_both_clocks_and_all_particles",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d0562a0afec98b8d15e76b41a1b0865903f79d0906c920edb3292f9726e82ec8",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:30 AM UTC 2026",
+      "group": "seal18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1c0cfb5b4e23eacd5d910c6bd94baef99971539b5754548f6293ae8631f1dd4f"
+      },
+      "memory": "6Gi",
+      "name": "om26-seal18ab-box-inventory.1",
+      "output_sha256": "d9e40b5f8c9d9d79b23756eae380637f7c8e4b65dc7dc542a99f068ee1209327",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:30 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "box-law": {
+      "archived_sha256": "29c294c00ba09ea83d16c9d3aa4360d2caf6a8c00b365991bbded4d93c05c8d1",
+      "args": [
+        "./solver",
+        "coupled::restart::tests::gravity_law_seals_face_work_checkpoints",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "faf3dcbfc6676fcc6d9ad7b8aa6d2d5590dd95a694c6d2d1443f8f552ae5ae97",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:51 AM UTC 2026",
+      "group": "seal18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1c0cfb5b4e23eacd5d910c6bd94baef99971539b5754548f6293ae8631f1dd4f"
+      },
+      "memory": "6Gi",
+      "name": "om26-seal18ab-box-law.1",
+      "output_sha256": "6e14d2f904453100e1bd0521990962e39c3516305da7e0546e10c428cc480b77",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:49 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "box-legacy": {
+      "archived_sha256": "38f80b60a5b3c94aeca8cdd7fc9c774832f2c413faa5002969afac28b18338fb",
+      "args": [
+        "./solver",
+        "coupled::restart::tests::legacy_face_work_requires_an_unambiguous_gravity_law",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "628e020d1932843f63b415dbba4955bf21f5bfa6409e3a9cba5b8838c37ce97b",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:19 AM UTC 2026",
+      "group": "seal18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1c0cfb5b4e23eacd5d910c6bd94baef99971539b5754548f6293ae8631f1dd4f"
+      },
+      "memory": "6Gi",
+      "name": "om26-seal18ab-box-legacy.1",
+      "output_sha256": "37d27f6a0522660bd4e96f3725ea8423971da8ef757fd0b69f105c477d53e242",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:17 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "box-policy": {
+      "archived_sha256": "bca03b6d3c02bed0b881cefe76440458941b53723691e7b3649a063991d17a70",
+      "args": [
+        "./solver",
+        "coupled::tests::changing_the_face_policy_requires_a_matching_native_state",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "42b9da15c53de8b8d76320cad20a6d61527e6065b306fb57c5d9ba0fcc5df288",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:32 AM UTC 2026",
+      "group": "seal18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1c0cfb5b4e23eacd5d910c6bd94baef99971539b5754548f6293ae8631f1dd4f"
+      },
+      "memory": "6Gi",
+      "name": "om26-seal18ab-box-policy.1",
+      "output_sha256": "a19dade84c709e95dbafefdd229224ffee7d5c7a1982da9e9e63ed4a84884e95",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:32 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "box-restart": {
+      "archived_sha256": "ea05997bde676a46ef857070d7b26a957264ba5aebd2fd7baede423a4de57522",
+      "args": [
+        "./solver",
+        "coupled::restart::tests::resume_between_scheduled_outputs_matches_the_uninterrupted_run",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "ac687621420f25b60008dfdf71696254ca02ee3065b4cb878cbdd6002becec28",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:56 AM UTC 2026",
+      "group": "seal18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1c0cfb5b4e23eacd5d910c6bd94baef99971539b5754548f6293ae8631f1dd4f"
+      },
+      "memory": "6Gi",
+      "name": "om26-seal18ab-box-restart.1",
+      "output_sha256": "7308d114684493777b0b6e313402f387ac4130b28b35e9b791f5c986d21d0287",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:56 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "box-softening": {
+      "archived_sha256": "210df367602e8b2a4b926d821a773ee96259de108ee8e1442e667d9f7e0d3850",
+      "args": [
+        "./solver",
+        "coupled::tests::softening_is_explicit_and_bound_to_the_native_restart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "0cab41ce2fcd58c0379352efc8033b1e6b8430c3b6a2f0532c7ac441259ef96c",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:52 AM UTC 2026",
+      "group": "seal18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1c0cfb5b4e23eacd5d910c6bd94baef99971539b5754548f6293ae8631f1dd4f"
+      },
+      "memory": "6Gi",
+      "name": "om26-seal18ab-box-softening.1",
+      "output_sha256": "12bed6aa8060e0d03177777e0c42b90ac9847ce27b9fe8b5fdd18791ea8ef8f9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:52 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "box-work": {
+      "archived_sha256": "79dbd1222b91fd180bdea8e33a64f9304a03e311bdc32de3a686aa290fc1a83b",
+      "args": [
+        "./solver",
+        "coupled::budget::tests::face_work_replaces_both_kicks_and_seals_the_choice",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "0aaf34bc4881006f4ca30abe062e76d92825d82d76d7bd8296f8d9fd24bfbac3",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:55 AM UTC 2026",
+      "group": "seal18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1c0cfb5b4e23eacd5d910c6bd94baef99971539b5754548f6293ae8631f1dd4f"
+      },
+      "memory": "6Gi",
+      "name": "om26-seal18ab-box-work.1",
+      "output_sha256": "bca9745175ff4138ca32305f0296f3e3b420bcd24074ec92ebcfc54ced6fdbde",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:54 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "layer-clock": {
+      "archived_sha256": "56afe0cbfca934a781748c2e4dd97cd4aabe17c509c31a3b05920a7fab1735c5",
+      "args": [
+        "./solver",
+        "coupled::crossing::tests::crossing_has_a_distinct_clock_and_restart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b7d8b85b6ef99f9418734951ceb91da6850c1b335933fe94c7d4385dbe2d05e7",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:40 AM UTC 2026",
+      "group": "seals18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+      },
+      "memory": "6Gi",
+      "name": "om26-seals18ab-layer-clock.1",
+      "output_sha256": "bc4e2191c6ee3beaaf83a8b34477c6ca1237ce5a22c5f609368644f6afa22d74",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:39 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "layer-inventory": {
+      "archived_sha256": "69affef5d45b7fb92a7169ff6e97eba0f49224c41bbc414c88a61053cc7e6468",
+      "args": [
+        "./solver",
+        "coupled::tests::sealing_binds_both_clocks_and_all_particles",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "db290cb82d69b007046cca65a4909c7acc5fcc5ea8e75957f394a9eaf21ea934",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:26 AM UTC 2026",
+      "group": "seals18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+      },
+      "memory": "6Gi",
+      "name": "om26-seals18ab-layer-inventory.1",
+      "output_sha256": "78c09be5e01b2d2221391fde8eafa902cfbf00ba90c61a2d54dc86c67110a477",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:26 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "layer-law": {
+      "archived_sha256": "cd1fdf4e38293f17f173e0c0aead9ae11e4b055649577dd3572446c335165027",
+      "args": [
+        "./solver",
+        "coupled::restart::tests::gravity_law_seals_face_work_checkpoints",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "69a9959fc750dbcd4f77cff2012e73636f6bdf109a185166589eb45e622552be",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:36 AM UTC 2026",
+      "group": "seals18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+      },
+      "memory": "6Gi",
+      "name": "om26-seals18ab-layer-law.1",
+      "output_sha256": "89c200d4aaacbd2cb1a90bf24d6310dfbc94701fb963b949a3950a399d69f5c0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:34 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "layer-legacy": {
+      "archived_sha256": "c707ebc5942bde5c9db3fe40ace86a6a2650310da633aac021791bec6206f8fb",
+      "args": [
+        "./solver",
+        "coupled::restart::tests::legacy_face_work_requires_an_unambiguous_gravity_law",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9fcf2b997220cadca39dc6b93dc1efbc303a8ce5b88bc40253eba04f2a130bf0",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:42 AM UTC 2026",
+      "group": "seals18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+      },
+      "memory": "6Gi",
+      "name": "om26-seals18ab-layer-legacy.1",
+      "output_sha256": "ba83a95d84c5299aafd43ab2420e976e99925d0b55b536bdcbd8a15a9e23d605",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:41 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "layer-paired": {
+      "archived_sha256": "4f6366f59b7dfb7ad4b638f3cf658cc9be9aea136a388a9fb01f0e8d40815bcd",
+      "args": [
+        "./solver",
+        "infall::tests::paired_impulse_preserves_transport_and_seals_the_restart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d04770b66ced50576cb71f50fb662120268584657a9c423adc509c487bf1a6dc",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:23 AM UTC 2026",
+      "group": "seals18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+      },
+      "memory": "6Gi",
+      "name": "om26-seals18ab-layer-paired.1",
+      "output_sha256": "d812efd9913b82f55e24244e4b56ad20332317f3755164eaf6e82a397a4c2464",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:22 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "layer-policy": {
+      "archived_sha256": "b0f1c8fd0025fdae9394be4ee8cee7e5be999ed22e60c815324bed5aaaea32e5",
+      "args": [
+        "./solver",
+        "coupled::tests::changing_the_face_policy_requires_a_matching_native_state",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "cc5bd8648fba0598a8ee6a3dc94007e68d74fcfd34ae76343c4c9f3e0b760cc2",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:15 AM UTC 2026",
+      "group": "seals18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+      },
+      "memory": "6Gi",
+      "name": "om26-seals18ab-layer-policy.1",
+      "output_sha256": "3f03db145ae139b2ffc5a4a34c854ab16b463415ab2f1e3b05621660dc7f06a5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:15 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "layer-restart": {
+      "archived_sha256": "73d48d8c29834ffd7ec14d4d6d1609d9a65e4d2f21d5101b43f74aeba3be7838",
+      "args": [
+        "./solver",
+        "coupled::restart::tests::resume_between_scheduled_outputs_matches_the_uninterrupted_run",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a919a23b5398bdaf4feca7a34c00b73d3de546742ee32c71b5b2a7893ba20910",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:20 AM UTC 2026",
+      "group": "seals18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+      },
+      "memory": "6Gi",
+      "name": "om26-seals18ab-layer-restart.1",
+      "output_sha256": "288c5e164d1073784feda65725e13159eff83b8b80663d3119e399a95ff71a89",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:19 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "layer-softening": {
+      "archived_sha256": "1dc4fa12dd7c77ea861ce8964f67cbc252ab1fff12464fad5fdfa29997aca11e",
+      "args": [
+        "./solver",
+        "coupled::tests::softening_is_explicit_and_bound_to_the_native_restart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "409c81700fa3c74500f2d8b9ee548c877684c4c1f385c14466eb7cae79d03fb4",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:42 AM UTC 2026",
+      "group": "seals18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+      },
+      "memory": "6Gi",
+      "name": "om26-seals18ab-layer-softening.1",
+      "output_sha256": "1eea101fba98a92b1f7818f2b8dfbbb8fdc8613ecf8c93547692e76cd6e8f7c7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:42 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "layer-trial": {
+      "archived_sha256": "fcc4934605962ef1039de659de7fe94817bd76773dbc4ababe2f0f8e82685fba",
+      "args": [
+        "./solver",
+        "infall::tests::trial_ledgers_reject_checkpoint_paths",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "df7c4c76d37d29e43965ed1ed2fe88db4fbcc7f08e7c3cada3af106b9cc7e85c",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:24 AM UTC 2026",
+      "group": "seals18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+      },
+      "memory": "6Gi",
+      "name": "om26-seals18ab-layer-trial.1",
+      "output_sha256": "22ebb169b488cd6ab8b11dc206af91b10169c7d50094b075eb88f82122933711",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:24 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "layer-work": {
+      "archived_sha256": "6bda0dada933c24daa1effa110d7ab7119bbd9e689abc62603590cd470ac4b6f",
+      "args": [
+        "./solver",
+        "coupled::budget::tests::face_work_replaces_both_kicks_and_seals_the_choice",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d82618678b76f82d096d98659685af2bd441630b33cf726b23830cec9e8d4e69",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:38:29 AM UTC 2026",
+      "group": "seals18ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "cf9036c43bc82ae1d199b1262ca2547805e41b5251f1e11ad5f8bf28599ffab0"
+      },
+      "memory": "6Gi",
+      "name": "om26-seals18ab-layer-work.1",
+      "output_sha256": "f7e34bd4444b531ed75832a6abb7e51e105d06eeb7e3cdf21989ea9ebae6fe8b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:38:28 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "e49f168739755dc357f08a0be0b7da89e7641fcb328d5624af8c78f87999ace6"
+}

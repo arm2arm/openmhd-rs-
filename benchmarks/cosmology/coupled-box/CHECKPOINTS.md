@@ -39,3 +39,12 @@ could mean either law, so both readers reject it and require a fresh
 run. Outside that set only Drift TreePM is accepted. These rules do
 not migrate historical files across builds or change the archived
 comparisons above.
+
+[All 18 REANA controls](restart-law/provenance.json) passed on
+`18ab22f8cb`. Each exact test ran with four CPU threads and 6 GiB
+in its own workflow. Both example harnesses checked the two force
+tags, ambiguous legacy metadata, clock, reconstruction, softening,
+inventory, kick work and continuation between scheduled outputs.
+The sheet harness also checked paired and unpaired impulses and
+output path collisions. These tests exercise the reader. They
+leave the measured heating and entropy failures unchanged.
