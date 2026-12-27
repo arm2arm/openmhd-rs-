@@ -1,0 +1,170 @@
+{
+  "revision": "e557f8b14c336b08b9be23e33fe5c2ba5ced3723",
+  "runs": {
+    "projected_loads": {
+      "archived_sha256": "da6d2baa1f1a770d40be815cf088386b4c500bb52da2809a323bd8c0a703c65a",
+      "args": [
+        "python3",
+        "-B",
+        "test_support.py",
+        "Support.test_projected_loads",
+        "-v"
+      ],
+      "command_sha256": "97b23d08240ac6f57f39f94060b932c5402e91023c0b9c2ae979b3d18e1985ff",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:23:33 AM UTC 2026",
+      "group": "msp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "support.py": "ec48dbe297e8936d4acea25025cadabec927aaf6de46c1aa8307b25cc55cb436",
+        "test_support.py": "5e0d97b4178184ce294826641d4b1d043113eb1cb98032688fa34dc4dab5e5a4"
+      },
+      "memory": "1Gi",
+      "name": "om26-msp27p-projected-loads.1",
+      "output_sha256": "da6d2baa1f1a770d40be815cf088386b4c500bb52da2809a323bd8c0a703c65a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:23:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reflected_extrema": {
+      "archived_sha256": "46f7e5229fc9a8e3244d070acd6a17176f5e5c57256b113d8850ca65ccda7079",
+      "args": [
+        "python3",
+        "-B",
+        "test_support.py",
+        "Support.test_reflected_extrema",
+        "-v"
+      ],
+      "command_sha256": "04541f58731b53de9929f4a2743669901956277ad53ec6e4bc9f6a4a11d4ff3f",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:23:25 AM UTC 2026",
+      "group": "msp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "support.py": "ec48dbe297e8936d4acea25025cadabec927aaf6de46c1aa8307b25cc55cb436",
+        "test_support.py": "5e0d97b4178184ce294826641d4b1d043113eb1cb98032688fa34dc4dab5e5a4"
+      },
+      "memory": "1Gi",
+      "name": "om26-msp27p-reflected-extrema.1",
+      "output_sha256": "46f7e5229fc9a8e3244d070acd6a17176f5e5c57256b113d8850ca65ccda7079",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:23:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "restriction": {
+      "archived_sha256": "90be5b4dab07d14160954cf37e8188e1e48283598da5846af295fd89f620e7dd",
+      "args": [
+        "python3",
+        "-B",
+        "test_support.py",
+        "Support.test_restriction",
+        "-v"
+      ],
+      "command_sha256": "1557bc4532c6a48862185b3b7f5b3305de562d8c00dbe96f50db726f01541077",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:23:32 AM UTC 2026",
+      "group": "msp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "support.py": "ec48dbe297e8936d4acea25025cadabec927aaf6de46c1aa8307b25cc55cb436",
+        "test_support.py": "5e0d97b4178184ce294826641d4b1d043113eb1cb98032688fa34dc4dab5e5a4"
+      },
+      "memory": "1Gi",
+      "name": "om26-msp27p-restriction.1",
+      "output_sha256": "90be5b4dab07d14160954cf37e8188e1e48283598da5846af295fd89f620e7dd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:23:32 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "temporal_weights": {
+      "archived_sha256": "c6c38df34e2b10f0065ab1cdce1e79bba4df64762d87abf19b24663a138d410d",
+      "args": [
+        "python3",
+        "-B",
+        "test_support.py",
+        "Support.test_temporal_weights",
+        "-v"
+      ],
+      "command_sha256": "760e2acb366cae6081a456fcf25f8a6dd5dce4f6f01ed6f025caf4c224cb2fe7",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:23:26 AM UTC 2026",
+      "group": "msp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "support.py": "ec48dbe297e8936d4acea25025cadabec927aaf6de46c1aa8307b25cc55cb436",
+        "test_support.py": "5e0d97b4178184ce294826641d4b1d043113eb1cb98032688fa34dc4dab5e5a4"
+      },
+      "memory": "1Gi",
+      "name": "om26-msp27p-temporal-weights.1",
+      "output_sha256": "c6c38df34e2b10f0065ab1cdce1e79bba4df64762d87abf19b24663a138d410d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:23:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "width_density_identity": {
+      "archived_sha256": "02aae6844ae423403e9a2f6a13a4030e592c879891c2ecf43afdd4c1db7e3735",
+      "args": [
+        "python3",
+        "-B",
+        "test_support.py",
+        "Support.test_width_density_identity",
+        "-v"
+      ],
+      "command_sha256": "826cc31185756b77718b93ca199f277268b7035e5a2386705ebfa27a9c12bb5b",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:23:28 AM UTC 2026",
+      "group": "msp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "support.py": "ec48dbe297e8936d4acea25025cadabec927aaf6de46c1aa8307b25cc55cb436",
+        "test_support.py": "5e0d97b4178184ce294826641d4b1d043113eb1cb98032688fa34dc4dab5e5a4"
+      },
+      "memory": "1Gi",
+      "name": "om26-msp27p-width-density-identity.1",
+      "output_sha256": "02aae6844ae423403e9a2f6a13a4030e592c879891c2ecf43afdd4c1db7e3735",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:23:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

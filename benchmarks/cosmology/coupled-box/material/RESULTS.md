@@ -63,6 +63,57 @@ to the old initial thermal energy, the net change in initial kinetic
 energy was −0.7936%, −0.07746% and −0.01724% at 16, 32 and 64 layers.
 A comparison of integrated energies must include both changes.
 
+## Why the largest density difference grows
+
+The original comparison uses 16 material intervals for the first
+grid pair and 32 for the second. Its largest discrepancy is in the
+second layer on each side of the centre. Those layers move closer
+to the density peak when the number of intervals doubles. On the
+finest clock, the density of the coarser solution there rises from
+0.02586 to 0.03709. The absolute difference increases despite a
+decrease in its magnitude relative to this density, from 1.735 to
+1.625 parts per million.
+
+As a post hoc comparison, group both pairs by the same 16 original
+material intervals. Sum the mass between their matched outer faces
+and divide by the evolved width. The last column uses the same
+32- and 64-layer histories as the third column.
+
+| Intervals in time | 16 vs 32 on 16 layers | 32 vs 64 on 32 layers | 32 vs 64 on 16 layers |
+|---:|---:|---:|---:|
+| 1 | 4.5070e−8 | 6.0580e−8 | 1.3906e−8 |
+| 2 | 4.4909e−8 | 6.0338e−8 | 1.3858e−8 |
+| 4 | 4.4869e−8 | 6.0278e−8 | 1.3846e−8 |
+| 8 | 4.4859e−8 | 6.0262e−8 | 1.3843e−8 |
+
+These are maximum absolute density differences. At eight time
+intervals the difference on the common set of material labels
+decreases by a factor of 3.24. The original maximum still grows
+at every clock. Averaging over the same mass can conceal changes
+on smaller scales. Neither comparison determines an asymptotic order.
+
+The [reconstruction](support.py) also separates the edge motions.
+Write h for width and m for mass with c and f denoting the two
+solutions restricted to the same labels. The density difference is
+
+    ρf − ρc = (mf − mc)/hf − mc (hf − hc)/(hc hf).
+
+Initial widths and outer velocity jumps agree, so the subsequent
+width difference comes from acceleration. Invert the periodic mass
+matrix separately for the pressure and gravity impulses. Each
+velocity increment contributes half its own drift plus every later
+drift to the final displacement. At the two original maxima on the
+finest clock, the pressure contributions to the width differences
+are +1.143 × 10⁻⁷ and +4.756 × 10⁻⁸. Gravity contributes
+−6.048 × 10⁻⁹ and +2.991 × 10⁻⁹. Pressure dominates both.
+This attribution uses the loads along the recorded trajectories.
+It does not predict the trajectories with either force removed.
+
+All [five analytic controls](support-controls/provenance.json)
+passed separately on REANA. The [full record](support.json) retains
+the initial acceleration errors, both extrema, reflected partners
+and all impulse contributions. No additional evolution was used.
+
 ## Which terms move the initial power?
 
 The [independent split](POWER.md) compares only the initial instant.
@@ -118,4 +169,5 @@ ledgers. From this directory use
 ```sh
 python3 -B material.py rows | cmp - results.json
 python3 -B power.py rows | cmp - power.json
+python3 -B support.py rows | cmp - support.json
 ```
