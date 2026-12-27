@@ -42,7 +42,7 @@ with the independently calculated uniform-target force to within
 K denotes nominal kinetic power from the kicks. For sampled sources
 acting on smooth gas targets, write Fₛ and Pₛ for force and power,
 and Cₛ = Pₛ − q̄ Fₛ for the covariance with velocity. F₀ uses uniform
-gas targets. The first four numerical columns are **signed sums** in
+gas targets. The four power columns are **signed sums** in
 ppm of the smooth power norm. The last column divides the signed
 covariance sum by the signed mismatch sum. The identity also includes
 the small remainder Σ(q̄ F₀ − K), between +1.27 and +1.37 ppm.
@@ -71,8 +71,8 @@ Changing the pair of clocks used for extrapolation to 384 and 768
 changes the force estimates by at most 1.93 ppm and the power
 estimates by at most 4.47 ppm of their respective reference norms.
 At 16³ the two finest adjacent clock pairs differ by less than
-0.070 ppm in all four rates. These are sensitivity measurements,
-not uncertainty bounds. Doubling quadrature resolution and Fourier
+0.070 ppm in all four rates. These sensitivities do not bound
+the full error. Doubling quadrature resolution and Fourier
 mode count separately changes the normalized reference values by
 less than 3.2 × 10⁻¹⁷ and 3.8 × 10⁻¹⁶ respectively. The largest
 uniform-target acceleration discrepancy from the recorded initial

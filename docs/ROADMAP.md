@@ -958,7 +958,10 @@ Validation outline. Its gates are frozen before runs:
   7.26% and 9.30%, above the 5% limit for both gases. On a
   [finer ladder](../benchmarks/discs/sheet-cooled/RESULTS.md#short-linear-response-on-the-finer-ladder)
   these errors fell to 1.29% and 1.67% at 128². Both short linear
-  comparisons passed. Saturated transport remains unmeasured.
+  comparisons passed. In the [finite-amplitude comparison](../benchmarks/discs/sheet-onset/RESULTS.md)
+  both radial controls reached Ωt = 6. Four runs with leading waves
+  stopped at the face CFL limit between 4.22 and 4.53. Mean gravitational
+  stress was negative over [3,4]. Saturated transport remains unmeasured.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
@@ -1007,8 +1010,11 @@ Validation outline. Its gates are frozen before runs:
   the saved histories lack the density crossings and turbulent flux.
   The [new dust observer](../benchmarks/discs/dust-flux/RESULTS.md)
   preserved native restarts and sampled the vertical flux. The
-  initial concentration gradient was unresolved. Matched dust runs
-  and the paper II comparison remain open.
+  initial concentration gradient was unresolved. With a [prescribed
+  gradient and two streams](../benchmarks/discs/dust-flux/lanes/RESULTS.md),
+  the inferred flux coefficient reversed sign in all 21 selected
+  bins at both resolutions, as predicted. This short drag test
+  leaves the turbulent dust comparison and paper II open.
 
 **Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
 
@@ -1060,7 +1066,10 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   With the [physical Gaussian split held fixed](../benchmarks/cosmology/nonlinear-clock/late-force/physical/RESULTS.md),
   the origin and half-cell errors instead fell by about eightfold
   per refinement in all three sets. All 66 force comparisons passed
-  on this snapshot. The experiment took no time steps.
+  on this snapshot. The [opening-angle comparison](../benchmarks/cosmology/nonlinear-clock/opening/RESULTS.md)
+  found decreasing errors for both multipole orders on all three
+  evolved catalogues. At z = 63 no group was accepted. These force
+  experiments took no time steps.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
@@ -1170,8 +1179,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   With limited linear reconstruction at 16³, refining eight intervals to
   64 leaves the absolute work mismatch near 271 parts per million of the
   initial thermal energy. The correction still changes 3.75% of the
-  closing impulse. Check momentum, energy, local entropy, central heating
-  and pressure together before extending the short interval to 3D.
+  closing impulse. The [initial force and power integrals](../benchmarks/cosmology/coupled-box/common-viscosity/covariance/RESULTS.md)
+  show a larger force error with the correction on all three grids.
+  At 64³ the nominal error of 0.0816% rises to 0.4997% or 0.5649%.
+  Check momentum, energy, local entropy, central heating and pressure
+  together before extending the short interval to 3D.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
   quantify pre-fold heating. At 32³ the two fine-clock runs still
