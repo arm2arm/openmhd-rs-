@@ -7,9 +7,16 @@ use std::path::PathBuf;
 
 #[path = "face_audit.rs"]
 mod face_audit;
+#[path = "viscosity.rs"]
+mod viscosity;
+
+enum Trial {
+    Audit(PathBuf),
+    Viscosity(PathBuf),
+}
 
 struct Slabs {
-    audit: Option<PathBuf>,
+    trial: Option<Trial>,
     paired: bool,
     face: FaceReconstruction3,
     n: usize,
@@ -62,14 +69,22 @@ impl Execution for Slabs {
         self.paired
     }
 
+    fn first_step_only(&self) -> bool {
+        matches!(self.trial, Some(Trial::Viscosity(_)))
+    }
+
     fn reconstruction(&self) -> FaceReconstruction3 {
         self.face
     }
 
     fn hydro(&self, gas: &mut PeriodicMhd3, dt: f64) -> Result<StepReport3> {
-        match &self.audit {
+        match &self.trial {
             None => gas.step(dt),
-            Some(path) => face_audit::advance(path, self.n, self.face, gas, dt),
+            Some(Trial::Audit(path)) => face_audit::advance(path, self.n, self.face, gas, dt),
+            Some(Trial::Viscosity(path)) if self.paired && self.eps == 1. / 16. => {
+                viscosity::advance(path, self.n, self.face, gas, dt)
+            }
+            Some(Trial::Viscosity(_)) => Err("viscosity requires the paired layer control".into()),
         }
     }
 
@@ -123,13 +138,22 @@ pub(super) fn run(args: &[String]) -> Result<()> {
         [flag, rest @ ..] if flag == "--paired-impulse" => (true, rest),
         _ => (false, args),
     };
-    let (audit, args) = match args {
-        [flag, path, rest @ ..] if flag == "--audit-faces" => (Some(PathBuf::from(path)), rest),
+    let (trial, args) = match args {
+        [flag, path, rest @ ..] if flag == "--audit-faces" => {
+            (Some(Trial::Audit(path.into())), rest)
+        }
+        [flag, path, rest @ ..] if flag == "--entropy-viscosity" => {
+            let path = PathBuf::from(path);
+            if path.file_name().is_none() || path.extension().is_some_and(|ext| ext == "chk") {
+                return Err("expected a fresh viscosity ledger distinct from checkpoints".into());
+            }
+            (Some(Trial::Viscosity(path)), rest)
+        }
         _ => (None, args),
     };
     let [side, steps, length, tail @ ..] = args else {
         return Err(
-            "expected [--limited-linear] [--paired-impulse] [--audit-faces FILE] SIDE STEPS EPS and optional segment or resume flags"
+            "expected [--limited-linear] [--paired-impulse] [--audit-faces FILE | --entropy-viscosity FILE] SIDE STEPS EPS and optional segment or resume flags"
                 .into(),
         );
     };
@@ -143,8 +167,8 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     {
         return Err("unsupported layer controls".into());
     }
-    if audit.is_some() && (!paired || eps != 1. / 16. || tail != ["--stop-at-step", "1"]) {
-        return Err("face audit requires the paired first step at epsilon 1/16".into());
+    if trial.is_some() && (!paired || eps != 1. / 16. || tail != ["--stop-at-step", "1"]) {
+        return Err("layer trial requires the paired first step at epsilon 1/16".into());
     }
     // The setup still allocates the same PM plan as the comparison.
     // Slabs::field never evaluates that plan or an octree.
@@ -164,7 +188,7 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     coupled::run(
         &input,
         &Slabs {
-            audit,
+            trial,
             n,
             eps,
             face,
@@ -185,7 +209,7 @@ mod tests {
         fs::create_dir(&root)?;
         let run = |paired, label: &str, stop: &str, resume: Option<&str>| -> Result<String> {
             let model = Slabs {
-                audit: None,
+                trial: None,
                 paired,
                 face: FaceReconstruction3::CartesianDriftHlld,
                 n: 8,
@@ -280,7 +304,7 @@ mod tests {
     #[test]
     fn only_a_transversely_uniform_catalogue_can_use_layer_gravity() -> Result<()> {
         let model = Slabs {
-            audit: None,
+            trial: None,
             paired: false,
             face: FaceReconstruction3::CartesianDriftHlld,
             n: 8,

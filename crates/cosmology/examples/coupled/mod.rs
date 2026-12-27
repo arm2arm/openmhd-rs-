@@ -185,6 +185,11 @@ pub trait Execution {
     fn paired_impulse(&self) -> bool {
         false
     }
+    /// One-step experiments without a native restart identity must neither
+    /// consume nor publish a checkpoint under a different method's name.
+    fn first_step_only(&self) -> bool {
+        false
+    }
     fn reconstruction(&self) -> FaceReconstruction3 {
         FaceReconstruction3::CartesianDriftHlld
     }
@@ -527,6 +532,10 @@ pub(crate) fn run_in(
     if setup.paired_impulse && (setup.case != Case::Crossing || !setup.face_work) {
         return Err("paired impulses require the layer crossing with face work".into());
     }
+    let first_only = exec.first_step_only();
+    if first_only && tail != ["--stop-at-step", "1"] {
+        return Err("unrestartable trial requires a fresh first step".into());
+    }
     let plan = restart::Plan::parse(tail, setup.steps)?;
     let mut state = match plan.resume {
         None => State::initial(setup)?,
@@ -545,7 +554,7 @@ pub(crate) fn run_in(
         sample = new;
         sample.write(&mut trace, setup, &state, &work, false)?;
         let paths = plan.paths(state.step, setup.steps);
-        if paths.iter().any(Option::is_some) {
+        if !first_only && paths.iter().any(Option::is_some) {
             let bytes = state.checkpoint(setup)?;
             exec.agree(&bytes)?;
             if exec.primary() {

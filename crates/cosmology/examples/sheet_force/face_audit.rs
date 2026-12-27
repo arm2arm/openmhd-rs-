@@ -22,16 +22,15 @@ impl Sum {
     }
 }
 
-fn states(
-    out: &mut impl Write,
-    tag: &str,
+pub(super) fn plane_states(
     n: usize,
     cells: &[CellState3],
     field: &[[f64; 3]],
-) -> Result<()> {
+) -> Result<Vec<[f64; 5]>> {
     if cells.len() != n.pow(3) || field.len() != cells.len() {
         return Err("missing plane state".into());
     }
+    let mut planes = Vec::with_capacity(n);
     for i in 0..n {
         let mut sums = [Sum::default(); 5];
         for j in (i..cells.len()).step_by(n) {
@@ -42,9 +41,22 @@ fn states(
                 s.add(v);
             }
         }
+        planes.push(sums.map(|s| s.total));
+    }
+    Ok(planes)
+}
+
+fn states(
+    out: &mut impl Write,
+    tag: &str,
+    n: usize,
+    cells: &[CellState3],
+    field: &[[f64; 3]],
+) -> Result<()> {
+    for (i, plane) in plane_states(n, cells, field)?.iter().enumerate() {
         write!(out, "{tag} {i}")?;
-        for s in sums {
-            write!(out, " {:.17e}", s.total)?;
+        for s in plane {
+            write!(out, " {s:.17e}")?;
         }
         writeln!(out)?;
     }
@@ -182,10 +194,10 @@ mod tests {
         let root = std::env::temp_dir().join(format!("c2-face-audit-{}", std::process::id()));
         fs::create_dir(&root)?;
         let file = root.join("observed.flux");
-        let run = |tag: &str, audit| -> Result<_> {
+        let run = |tag: &str, audit: Option<std::path::PathBuf>| -> Result<_> {
             let model = super::super::Slabs {
                 paired: true,
-                audit,
+                trial: audit.map(super::super::Trial::Audit),
                 n: 8,
                 eps: 1. / 16.,
                 face: FaceReconstruction3::CartesianDriftHlld,
