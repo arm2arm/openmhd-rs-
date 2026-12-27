@@ -1,12 +1,17 @@
 # Adaptive clocks in the matched 64³ box
 
-Two PM512 trajectories reached a = 1 on 27 December 2026 UTC.
+Two PM512 trajectories and one PM256 trajectory reached a = 1 on 27 December 2026 UTC.
 Holding the PM clock fixed and reducing η from 0.0025 to 0.000625
 increased the number of short-range pair kicks by a factor of
 **1.95046**. The first mixed interval moved from step 689
 (a = 0.08725826) to step 435 (a = 0.04624125). Mixed intervals
 increased from 976 to 1,230 out of 1,664. The finest occupied bin
 rose from 5 to 6, or 32 to 64 subdivisions of its parent interval.
+The PM256 run took 3,328 steps. Its first mixed interval began at
+a = 0.08714925 (step 1,376). It used 1,953 mixed intervals, occupied
+bins 0 through 5 and scheduled 446,199,544,167 pair kicks. The
+PM256 calculation has a longer physical force split than PM512.
+Only the pending joint run matches its two clock parameters.
 The time, mesh, power and halo decisions require the complete
 [five-history matrix](ADAPTIVE.md).
 
@@ -16,10 +21,13 @@ The time, mesh, power and halo decisions require the complete
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Coarse | 0.35355339 | 1,248 | 560 | 3.83% | 8,525,752,691 |
 | Local | 0.35355339 | 1,248 | 814 | 28.02% | 13,466,072,877 |
+| Mesh | 0.35355339 | 2,496 | 1,121 | 3.82% | 99,154,605,763 |
 | Coarse | 0.59460356 | 208 | 208 | 48.38% | 18,569,125,443 |
 | Local | 0.59460356 | 208 | 208 | 95.73% | 37,023,142,669 |
+| Mesh | 0.59460356 | 416 | 416 | 48.28% | 106,156,800,301 |
 | Coarse | 1 | 208 | 208 | 58.55% | 55,771,757,709 |
 | Local | 1 | 208 | 208 | 94.70% | 111,138,789,471 |
+| Mesh | 1 | 416 | 416 | 58.50% | 240,888,138,103 |
 
 For each interval between saved outputs, sum the population above
 bin zero at the start of each PM step times that step's Δ ln a.
@@ -38,12 +46,12 @@ actual number of cores used.
 
 ## Verification
 
-Both native packets downloaded from REANA passed the recorded
+All three native packets downloaded from REANA passed the recorded
 SHA-256 checks. Using CPython 3.12, [native replay](adaptive_packets.py)
-reproduced both clock summaries and all eight particle inventories. The
+reproduced all three clock summaries and twelve particle inventories. The
 maximum total momentum drift divided by the sum of initial momentum
-magnitudes was 2.95 × 10⁻¹⁴ for coarse and 5.98 × 10⁻¹⁴ for local.
-All eight outputs retained the original
+magnitudes was 2.95 × 10⁻¹⁴ for coarse, 5.98 × 10⁻¹⁴ for local
+and 2.43 × 10⁻¹⁴ for mesh. All twelve outputs retained the original
 262,144 particle IDs and masses. This audit leaves the matched
 spectra and halo membership unmeasured.
 
@@ -58,6 +66,6 @@ passed separately on REANA with one CPU and 1 GiB apiece.
 
 From this directory, reproduce the [coarse report](../../../tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clocks/coarse/summary.json)
 with `python3 -B adaptive_clocks.py --case coarse` and the [local report](../../../tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clocks/local/summary.json)
-with `python3 -B adaptive_clocks.py --case local`. The unqualified
+with `python3 -B adaptive_clocks.py --case local`. Use `--case mesh` for the [PM256 report](../../../tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clocks/mesh/summary.json). The unqualified
 command requires all five native clock bundles and the final full
 receipt archive. Each single-case command reports partial coverage.

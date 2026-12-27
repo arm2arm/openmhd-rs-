@@ -104,7 +104,8 @@ passed. The five full histories started at 02:22 UTC. The [coarse
 clock](../cosmology/nonlinear-clock/CLOCKS.md) reached a = 1 with
 976 mixed intervals and 82,866,635,843 scheduled pair kicks. The
 local run reached the same endpoint with 1,230 mixed intervals
-and 161,628,005,017 pair kicks. These two compact records are
+and 161,628,005,017 pair kicks. The 256³ mesh run finished 3,328 steps
+with 1,953 mixed intervals. These three compact records are
 separate from the five-history release.
 
 **C2 · four items.** The [face records](../cosmology/coupled-box/entropy-faces/RESULTS.md)

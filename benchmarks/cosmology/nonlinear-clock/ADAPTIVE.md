@@ -155,7 +155,7 @@ limit and all recorded inputs, outputs and numerical checks are unchanged.
 
 ## Full-history reduction
 
-The [compact clock archive](CLOCKS.md) records the coarse and local
+The [compact clock archive](CLOCKS.md) records the coarse, local and mesh
 trajectories and separates the offline bin audit from the full
 particle, spectrum and halo replay.
 

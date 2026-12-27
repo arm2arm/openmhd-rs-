@@ -1171,8 +1171,9 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   reached a = 1 with 976 mixed intervals in 1,664 steps. Its maximum
   relative momentum drift was 2.95 × 10⁻¹⁴. Reducing the local η
   fourfold with the same PM clock increased mixed intervals to
-  1,230 and nearly doubled scheduled pair kicks. The five histories still
-  need their synchronized power and halo comparisons.
+  1,230 and nearly doubled scheduled pair kicks. At 256³ the mesh
+  run reached a = 1 with 1,953 mixed intervals in 3,328 steps. The
+  five histories still need synchronized power and halo comparisons.
 
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including
