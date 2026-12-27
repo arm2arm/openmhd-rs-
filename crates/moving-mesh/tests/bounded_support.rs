@@ -189,8 +189,12 @@ fn target_planes_and_corner_basis() {
         assert_eq!(other.displacement, [-1., 2., -0.5]);
         assert_eq!(other.weight_squared, 0.16);
         assert_eq!(other.monomials.len(), expected.len());
-        for (x, y) in other.monomials.iter().zip(expected) {
-            assert!((x - y).abs() <= 1e-15);
+        for (i, (&x, y)) in other.monomials.iter().zip(expected).enumerate() {
+            if field == Field::CleaningScalar && matches!(i, 10 | 16 | 19) {
+                assert!((x - y).abs() <= 1e-15);
+            } else {
+                assert_eq!(x, y);
+            }
         }
     }
     let neighbour = graph
