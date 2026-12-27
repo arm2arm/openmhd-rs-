@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Verify the stored REANA stdout packets in the 27 December roadmap review."""
+
+from collections import Counter
+import gzip
+from hashlib import sha256
+import json
+import re
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+VERDICTS = {'om26-bal5v402e-g2-5.1': 1}
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def legacy(rows):
+    """These early preflight archives preserve stdout without any edits."""
+    for row in rows:
+        key = row['name'].split('-', 2)[2].removesuffix('.1').replace('-', '_')
+        yield key, dict(row, archived_sha256=row['output_sha256'], trailing_lfs_removed=0,
+                        return_code=None)
+
+
+def verify_packet(directory, key, job, binaries):
+    name = job['name']
+    if job['return_code'] is not None:
+        require(type(job['return_code']) is int and job['return_code'] == VERDICTS.get(name, 0),
+                f'{name}: unexpected process status')
+    else:
+        require(directory.name in ('rows', 'overlap-tests')
+                and name.startswith(('om26-mhda26-', 'om26-fofdec26-')), f'{name}: missing status')
+    require(0 < job['threads'] <= job['cpu'] and job['memory'], f'{name}: resources')
+    if 'solver' in job['inputs']:
+        require(job['inputs']['solver'] in binaries, f'{name}: binary')
+    paths = [directory / (key + suffix) for suffix in ('.txt', '.csv', '.txt.gz')]
+    paths = [p for p in paths if p.is_file()]
+    require(len(paths) == 1, f'{name}: missing or ambiguous output')
+    packet = paths[0].read_bytes()
+    require(digest(packet) == job['archived_sha256'], f'{name}: archive digest')
+    compressed = paths[0].suffix == '.gz'
+    require(job.get('compression') == ('gzip' if compressed else None), f'{name}: compression')
+    raw = gzip.decompress(packet) if compressed else packet
+    removed = job['trailing_lfs_removed']
+    require(isinstance(removed, int) and 0 <= removed <= 4, f'{name}: newline count')
+    require(digest(raw + b'\n' * removed) == job['output_sha256'], f'{name}: raw digest')
+    if job['return_code'] is None:
+        # Legacy manifests have no status field. Check the original unittest output.
+        method = re.search(r'\.test_([a-z0-9_]+)', ' '.join(job['args']))
+        require(method and raw.startswith(('test_' + method[1] + ' ').encode())
+                and b'Ran 1 test in ' in raw and raw.rstrip().endswith(b'\nOK'),
+                f'{name}: invalid unittest result')
+    extra = 0
+    sidecars = [('.flux', 'flux_sha256'), ('.visc', 'ledger_sha256')]
+    old_surface = directory.parent.name == 'blob-surface' and directory.name == 'rows'
+    if not old_surface:
+        sidecars.append(('.faces.gz', 'faces_sha256'))
+    for suffix, column in sidecars:
+        path = directory / (key + suffix)
+        require(path.is_file() == (column in job), f'{name}: sidecar inventory')
+        if column in job:
+            require(digest(path.read_bytes()) == job[column], f'{name}: {suffix} digest')
+            extra += 1
+    if old_surface and key in ('control', 'gravity'):
+        result = json.loads((directory.parent / 'balances.json').read_bytes())['cases'][key]
+        path = directory / (key + '.faces.gz')
+        require(digest(path.read_bytes()) == result['sha256']
+                and digest(raw) == result['stdout_sha256'], f'{name}: surface ledger')
+        extra += 1
+    return extra
+
+
+def linked_archives():
+    """Verify displayed planes, the original inputs and signed Ewald samples."""
+    archive = ROOT / 'benchmarks/mhd-archive'
+    inputs = json.loads((archive / 'inputs.json').read_bytes())
+    for name, tag in inputs.items():
+        require(digest((ROOT / name).read_bytes()) == tag, f'{name}: historical input')
+    planes = archive / 'paper-planes'
+    plots = json.loads((planes / 'display.json').read_bytes())
+    for name, tag in [('planes.npz', 'planes_sha256'), ('reduction.json', 'reduction_sha256')]:
+        require(digest((planes / name).read_bytes()) == plots[tag], f'{name}: plane evidence')
+    for key in ('vortex', 'vortex-log', 'blast', 'blast-log'):
+        require(digest((planes / (key + '.png')).read_bytes()) == plots[key]['sha256'],
+                f'{key}: displayed map')
+    force = ROOT / 'benchmarks/cosmology/nonlinear-clock/late-force'
+    for name in ('close', 'physical'):
+        tags = json.loads((force / name / 'results.json').read_bytes())['samples']
+        packet = (force / name / 'samples.json.gz').read_bytes()
+        require(digest(packet) == tags['gzip_sha256']
+                and digest(gzip.decompress(packet)) == tags['raw_sha256'], f'{name}: Ewald sample')
+    return dict(historical_inputs=len(inputs), maps=4, force_samples=2)
+
+
+def verify():
+    catalogue = json.loads((HERE / 'inventory.json').read_bytes())
+    totals = Counter()
+    seen = set()
+    for entry in catalogue:
+        path = ROOT / entry['receipt']
+        body = path.read_bytes()
+        require(digest(body) == entry['sha256'], f'{path}: manifest digest')
+        meta = json.loads(body)
+        if isinstance(meta, list):
+            rows, binaries = list(legacy(meta)), []
+        else:
+            rows = list(meta['runs'].items())
+            binaries = list(meta.get('binaries', {}).values())
+        require(len(rows) == entry['jobs'], f'{path}: job count')
+        for key, job in rows:
+            name = job['name']
+            require(name not in seen, f'{name}: duplicate job')
+            seen.add(name)
+            totals['sidecars'] += verify_packet(path.parent, key, job, binaries)
+            totals['stdout_packets'] += 1
+            totals['unittest_logs_without_exit_field'] += int(job['return_code'] is None)
+            totals['nonzero_exits'] += int(job['return_code'] not in (0, None))
+        totals['manifests'] += 1
+    require(set(VERDICTS) <= seen, 'missing failure record')
+    return dict(totals, **linked_archives())
+
+
+if __name__ == '__main__':
+    print(json.dumps(verify(), indent=2, sort_keys=True))

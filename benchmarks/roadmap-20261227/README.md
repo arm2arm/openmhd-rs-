@@ -1,0 +1,91 @@
+# Roadmap evidence for 27 December 2026
+
+The [roadmap](../../docs/ROADMAP.md) records 129 of 142 items checked.
+Since the 26 December count, three sheet items, three stratified disc
+items and three dark matter items have been checked. Scoped engineering
+decisions can coexist with failed physical criteria. The original C03
+failures, evolving gauge and nonlinear limitations, high-contrast
+collapse failures and replicated M3 state remain on record.
+
+## Three open issues
+
+| Issue | What the data show | What remains unresolved |
+| --- | --- | --- |
+| [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | The [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images) use magnetic and kinetic energies before remapping. The vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Inclined advection](../m2/inclined-tube/RESULTS.md) uses the published tube geometry. | The 64³ maps resolve less structure than the published 256³ examples. The discrete tube starts with 84.95% of the continuum energy. Neither comparison establishes agreement on a deforming grid. |
+| [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | [Signed surface budgets](../gravity/blob-surface/RESULTS.md) separate mass, angular momentum, gravity work and magnetic energy. With gravity the specific angular momentum falls by 0.284% on 8³ and rises by 4.552% on 16³ at the same clock. | The experiment has periodic boundaries, a fixed mesh and short duration. It does not resolve an escaping wind or establish high-contrast cloud collapse. |
+| [#66 · matched cosmology](https://github.com/arm2arm/openmhd-rs-/issues/66) | [Six original histories](../cosmology/nonlinear-clock/HISTORY.md) retain their measured halo and power differences. At one late epoch [holding the split fixed](../cosmology/nonlinear-clock/late-force/physical/RESULTS.md) reduces force errors by about eightfold per mesh doubling. | A short [late restart](../cosmology/nonlinear-clock/LATE.md) passes all six adaptive cases. The coarse shared step misses both particle error limits. The full matched power and halo criteria still fail. |
+
+## The thirteen unchecked items
+
+**M6a and M6b · three items.** The [transport](../discs/sheet-transport/RESULTS.md)
+and [linear instability](../discs/sheet-instability/RESULTS.md) controls
+pass. The [sheet energy records](../discs/sheet-balance/RESULTS.md)
+isolate work from the low-order flux. Stored energy still contributes
+to cooling. Saturated stress and the magnetised run series remain open.
+The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
+the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
+still miss resolution and width limits. In the [short dust histories](../discs/dust-flux/RESULTS.md)
+the concentration gradient is initially too small to infer a reliable
+diffusion coefficient.
+
+**C1 · three items.** Force and clock convergence on the matched
+conditions, adaptive evolution over the full history and the
+power and halo comparison are separate requirements. Keep the
+[50.37% softening response](../cosmology/nonlinear-clock/softening/RESULTS.md)
+in view when changing the grid. The [active import study](../cosmology/treepm/distributed/active-imports/RESULTS.md)
+measures transferred particle counts on simulated ranks. It provides
+no cluster timing.
+
+**C2 · five items.** The [face records](../cosmology/coupled-box/entropy-faces/RESULTS.md)
+locate entropy losses. An [explicit dissipative exchange](../cosmology/coupled-box/common-viscosity/RESULTS.md)
+passes short common-epoch budgets while adding excess heat. The
+[pre-crossing profiles](../cosmology/coupled-box/shock-profile/README.md)
+do not resolve the shock. [Rebuilding volume weights](../m4/adaptation/volume/stream/RESULTS.md)
+bounds temporary gas weights. Expansion and reciprocal short-range
+gravity still need a joint test. In the [magnetic expansion study](../cosmology/magnetic-expansion/RESULTS.md)
+absolute limits pass while the original refinement test fails. The
+[native harmonic update](../cosmology/magnetic-expansion/HARMONIC.md)
+and [time-splitting analysis](../cosmology/magnetic-expansion/TIME_SPLIT.md)
+explain separate numerical sensitivities. The combined magnetized box
+and matched AREPO comparison remain open.
+
+**C3 · two items.** Existing isolated source and expanding gas tests
+do not establish a validated cosmological MHD model with cooling,
+star formation and feedback. Galaxy populations and zoom comparisons
+depend on those outstanding requirements.
+
+## Verify the archive
+
+From the repository root, use Python 3.9 or later for the packet
+check and the compact matched-box replay.
+
+    python3 -B benchmarks/roadmap-20261227/verify.py
+    python3 -B benchmarks/cosmology/replay_matched_boxes.py --source bundle --json
+    python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
+    python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
+
+[The inventory](inventory.json) pins receipt contents and counts.
+[The verifier](verify.py) checks unique workflow names, recorded
+resources, solver fingerprints, packet digests, gzip decoding,
+recorded newline removal and identified sidecars. It checks the
+16 inputs to the historical reduction, the four maps and two
+signed Ewald sample archives. Ten early Python test records lack
+an exit field. Their test names and one-test success messages are
+checked separately.
+
+A byte match reproduces an archived observation. Physical verdicts
+come from the corresponding readers. For example, from
+[the sheet directory](../discs/sheet-balance/), `python3 -B failure.py`
+must confirm the old rejected interval. The commands
+`python3 -B stages.py stages` and `python3 -B grid.py grid` return
+status 1 for the recorded cross-build checkpoint mismatches and two
+failed stress windows. The [paired contact reader](../discs/sheet-balance/contact.py)
+keeps the failed default window and separately reports the alternative.
+
+The archive contains reduced evidence. Original C03 states, the
+full cosmological force catalogues, native histories and large
+per-face ledgers may require the separately retained inputs described
+in each protocol. Solver source revisions identify builds. Input
+hashes in the individual receipts identify the readers staged with
+them, which sometimes changed independently. No receipt proves
+all earlier binaries can be rebuilt bit for bit from a shallow clone.

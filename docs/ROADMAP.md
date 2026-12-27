@@ -29,6 +29,7 @@ and ten cosmology items remain open.
 | C2 · expanding gas and MHD | 13/18 | 5 | Reconcile gravitational work, resolve the shock, measure sampling error and test comoving induction and flux freezing. |
 | C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
 
+The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links the three open issues to measurements and replay commands.
 The [development overview](DEVELOPMENT_STATUS.md) distinguishes the moving
 magnetic solver, the separate gas applications and their remaining validation.
 The dated notes that follow describe earlier stages.
@@ -801,6 +802,9 @@ faster but remains replicated, and this 64-plane test uses at most 64 ranks.
   gravity increased core mass by 5.91% and the magnitude of angular
   momentum by 5.61% for either spin. No gas left through the two
   axial sides of the core during these 16 steps.
+  With [fixed physical boundaries](../benchmarks/gravity/blob-surface/RESULTS.md#the-sign-of-the-specific-angular-momentum-change-depends-on-resolution)
+  at the finer clock, specific angular momentum decreased by 0.284%
+  on 8³ and increased by 4.552% on 16³. Its sign of change is unresolved.
   The [growing gravitational wave](../benchmarks/m4/jeans-wave/README.md) of gas and particles passed its registered limits at 8³, 16³ and 32³, with and without a magnetic field, on cells that follow the gas or shear through it. At 32³ the largest wave error is 0.88% and the energy defect 0.064% of the potential energy released. Contrasts are small there, and force and gas share one clock.
   The [periodic point reference](../benchmarks/m4/adaptation/volume/work/force/README.md) measures the force and work of 64 particles on two saved paths through a moving contact. Fully opened TSC TreePM gave the lowest force error on 32³ and 64³ grids. The [live gas and particle comparison](../benchmarks/m4/adaptation/volume/work/force/live/README.md) passed all 12 short trajectories and exact restarts across a 27-cell contact. Refining the direct-force timestep reduced successive position and momentum differences by factors of 3.98 and 4.02. The full energy change still reached 3.95e-5 at H/4 with direct particle forces. The [source-by-source energy replay](../benchmarks/m4/adaptation/volume/work/force/live/budget/README.md) attributed 94.27% of that change to the gas response to particles.
   The [face transfer and entropy checks](../benchmarks/m4/adaptation/volume/work/force/live/transfer/README.md) reproduced all 12 trajectories including the accepted transfers through the contact. At direct H/4 the changing keys accounted for 0.00091% of absolute transport in the particle potential over the contact interval. A shared face potential reduced the energy discrepancy in an endpoint replay but decreased the resolved gas entropy in 52 of 56 intervals. Keep the existing kicks.
@@ -937,6 +941,9 @@ Validation outline. Its gates are frozen before runs:
   A [contact-resolving alternative](../benchmarks/discs/sheet-balance/RESULTS.md#contact-resolving-low-order-flux)
   reduced the 32² residual to 7.87% and passed all 16 short windows
   through Ωt = 4. The default retains the original failure.
+  [Both contact runs through time 5](../benchmarks/discs/sheet-balance/RESULTS.md#quarter-cooling-time-with-the-contact-flux)
+  passed all 18 windows. Energy from storage still supplied 61–79%
+  of cooling. Neither run reached saturation.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
@@ -946,7 +953,7 @@ Validation outline. Its gates are frozen before runs:
 Targets:
 
 - Rendon Restrepo, Ziegler, Villenave & Gressel (2025), *Gravito-turbulent bi-fluid protoplanetary discs I. An analytical perspective to stratification*, A&A 697, A126, [arXiv:2503.13136](https://arxiv.org/abs/2503.13136). Paper I approximates the vertical hydrostatic equilibrium of a self-gravitating gas and dust disc and defines a bi-fluid Toomre parameter. It also gives exact solutions for benchmarking self-gravity solvers.
-- The announced paper II of the same series. Paper I describes it as 3D hydrodynamical shearing-box simulations. The 13 December check still found no verified identifier. [Part 2 of the thin-disc series](https://arxiv.org/abs/2605.13461) concerns a different model.
+- The announced paper II of the same series. Paper I describes it as 3D hydrodynamical shearing-box simulations. A 27 December search by title and authors found no verified identifier for this sequel. [Part 2 of the thin-disc series](https://arxiv.org/abs/2605.13461) concerns a different model.
 - Rendon Restrepo & Gressel (2026), A&A 706, A65, [arXiv:2510.10070](https://arxiv.org/abs/2510.10070): a spectral Poisson solver for the shearing box with vertical vacuum boundaries. Use its mixed-boundary solver tests for the horizontal mean layer and nonzero modes.
 - Background: Riols, Latter & Paardekooper (2017), [arXiv:1706.06537](https://arxiv.org/abs/1706.06537), on 3D stratified gravitoturbulence, and Riols et al. (2020), [arXiv:2003.01167](https://arxiv.org/abs/2003.01167), on dust settling in 3D self-gravitating shearing boxes.
 

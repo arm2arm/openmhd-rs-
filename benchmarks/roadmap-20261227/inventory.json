@@ -1,0 +1,217 @@
+[
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/rows/provenance.json",
+    "sha256": "790d9c15e4a79e1a140ef3f1ecb96d01f9df6d73a64565da245e67227fa252e7",
+    "jobs": 41
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/entropy-faces/regression/provenance.json",
+    "sha256": "6ca3b45c3f5c38988e2dc45e45d8334c2f71346ef2ad548b4aee980c526b1e30",
+    "jobs": 3
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/entropy-faces/rows/provenance.json",
+    "sha256": "6c4e1557ff9069528e3cf3244a2ace751e0a2d6e6820549728898ec4fa5a6115",
+    "jobs": 21
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/entropy-viscosity/rows/provenance.json",
+    "sha256": "9b081a1473fb8ba8aca7640332e0622bb14236f4b64b2421fff18f4a2d86c1a5",
+    "jobs": 25
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/paired-impulse/rows/provenance.json",
+    "sha256": "547044d2badc82ad8f7423cd79b4f0e5694ddafc242f19c0d3d58a7bcd0d4403",
+    "jobs": 14
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/restart-law/provenance.json",
+    "sha256": "9b1488a3a021a87c65d1b3fe41dce363c0c70cc75a95bf7c4f03e9c081015e0f",
+    "jobs": 18
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/shock-profile/rows/provenance.json",
+    "sha256": "80a622bbccaa3685ca679f251bdfcc102aa6b38fbb4ee3c3961332a11c4afb88",
+    "jobs": 7
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/followup/provenance.json",
+    "sha256": "0401782b7699897f6fcc6216e3c84e44b0e09f3d399dfedee4635cf702d4a37e",
+    "jobs": 7
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/harmonic/provenance.json",
+    "sha256": "d23681642788d28bec4710b29c3cdfdcdc689ff29d7338ace58f35b8a693cbf1",
+    "jobs": 7
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/native/provenance.json",
+    "sha256": "63c90ca8c940665cfc5fba50e2680ccb95a7d04da00c5a282884f47d7876903a",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/rates/provenance.json",
+    "sha256": "3260e9daa6f409d048d8fcb67cd6e23217310097d6428dfcd9e10d45fba205f2",
+    "jobs": 3
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/rows/provenance.json",
+    "sha256": "58e43b1068d1eb2d529645f91199538afa299ee0f10c12a72fead1b9769f4a60",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/time-split/provenance.json",
+    "sha256": "f2b4b0ad0a3db5934820cd934c891be95d57359ccb7d8ab62f16103cf76f5e3e",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/cosmology/nonlinear-clock/late-force/close/logs/provenance.json",
+    "sha256": "263a7a062e40dc25f68543dc044056e63bf7a05994c9f9e5174271497362de30",
+    "jobs": 15
+  },
+  {
+    "receipt": "benchmarks/cosmology/nonlinear-clock/late-force/logs/provenance.json",
+    "sha256": "b2c459bc01c9c44d3f0bb36296a9ddc7264492872d0a59a66862ab87d35b5f7e",
+    "jobs": 15
+  },
+  {
+    "receipt": "benchmarks/cosmology/nonlinear-clock/late-force/physical/logs/provenance.json",
+    "sha256": "0ba2ae4de4b8c0b73f9e1ce9ee2bc38948da4b3f802153b9ea825296b5de6c71",
+    "jobs": 21
+  },
+  {
+    "receipt": "benchmarks/cosmology/nonlinear-clock/softening/logs/provenance.json",
+    "sha256": "944169e2d7c100c38f0ef83f5e49e479f72bc6d744a73cf31711f7e15dd47cb9",
+    "jobs": 8
+  },
+  {
+    "receipt": "benchmarks/cosmology/treepm/distributed/active-imports/rows/provenance.json",
+    "sha256": "3a1fb94c686777867fe52f851f381931e60289a4534baa4483443e390cfe54cb",
+    "jobs": 3
+  },
+  {
+    "receipt": "benchmarks/discs/dust-flux/logs/provenance.json",
+    "sha256": "303589332305e1f180077338172c40f684f3ab55c53c5165864756132f5284cb",
+    "jobs": 16
+  },
+  {
+    "receipt": "benchmarks/discs/dust-support/rows/provenance.json",
+    "sha256": "703a783d1aac29faca4451b31ee5d733e33f7773e0ae18959a4b873e4aa21f73",
+    "jobs": 4
+  },
+  {
+    "receipt": "benchmarks/discs/joint-gravity/regression/provenance.json",
+    "sha256": "a7b5cac1098e59fed8e16ad565cea7226abfe6d5619cd67a501616191804677e",
+    "jobs": 7
+  },
+  {
+    "receipt": "benchmarks/discs/joint-gravity/rows/provenance.json",
+    "sha256": "1459a2d25f09ab426248f93332a6dff25fad7196afc2425cb754ce74327a93eb",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/discs/joint-vertical/rows/provenance.json",
+    "sha256": "973bffa0d1fca9618c866ac9921a8fe8e25fd8291ba00bd345978430ff1ee746",
+    "jobs": 4
+  },
+  {
+    "receipt": "benchmarks/discs/riols-comparison/logs/provenance.json",
+    "sha256": "5fb962199e7678c6523c4c0c299d14380dd8978a7653b4f839c89e3949643c35",
+    "jobs": 2
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-balance/contact/provenance.json",
+    "sha256": "b52901582f3e2bfd469f6d18414847c361beedf3b08025b347dbcf55f9e086a9",
+    "jobs": 13
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-balance/control/provenance.json",
+    "sha256": "55b9b02f9203cdc874ca8e121592f8734b7f811b05237bd821357086c0fa52ae",
+    "jobs": 4
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-balance/duration/provenance.json",
+    "sha256": "640ec37058bc1e2d552ebd5f5cf5bb12e8128f85308cf3c30e33706bc5d987f9",
+    "jobs": 11
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-balance/grid/provenance.json",
+    "sha256": "515520559e98be475ce671cace74fc28fadae246a2b6218a7bf65fc8e856218a",
+    "jobs": 8
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-balance/rows/provenance.json",
+    "sha256": "2abfb6045ad8614ad68ef3e557fb48dcc825afb68def4e884941a5c62cfb70c8",
+    "jobs": 2
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-balance/stages/provenance.json",
+    "sha256": "90933bd6de524e4b4f2d88b0b6ae888b2869c30b582ea41ee76c90b34917b4c6",
+    "jobs": 2
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-instability/rows/provenance.json",
+    "sha256": "b7106747a19a6bf07e0ecf618ca965067383d4ea74533db27c942c5b41af6886",
+    "jobs": 26
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-stress/rows/provenance.json",
+    "sha256": "71abeb6dfa4acf40980adc01e1e491e6677e752e258212071cf924b5b4c36b11",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-transport/rows/provenance.json",
+    "sha256": "573424db962223ed2b326591639b45fbb282e91e8ce1f7d04cf3f516a8df3a1e",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/gravity/blob-surface/grid/provenance.json",
+    "sha256": "c3ae28e9b985fcffe878f9695ddc29f988a9630bbce21b84bef2ab57e558b2be",
+    "jobs": 34
+  },
+  {
+    "receipt": "benchmarks/gravity/blob-surface/rows/provenance.json",
+    "sha256": "e7f93e7aae3edddd6d390a76d781424ba805276b2cb22980034475ed47a0754e",
+    "jobs": 9
+  },
+  {
+    "receipt": "benchmarks/gravity/blob-surface/spin/provenance.json",
+    "sha256": "562d11c21a211e1828a11f66475922f8503c37f24dc12cd031324a206c1fbb9e",
+    "jobs": 18
+  },
+  {
+    "receipt": "benchmarks/m2/inclined-tube/rows/provenance.json",
+    "sha256": "9457cbccaa3d2c481579c5ac622767fbf506e77698e456887805b9496da723aa",
+    "jobs": 11
+  },
+  {
+    "receipt": "benchmarks/m4/adaptation/volume/remap/sampling/rows/provenance.json",
+    "sha256": "85ee2bbedbb7296445f4ed8542842f1d03dfec1598d36d9c2db312d88ec5a39c",
+    "jobs": 8
+  },
+  {
+    "receipt": "benchmarks/m4/adaptation/volume/stream/rows/provenance.json",
+    "sha256": "c21932c96c4fa747fd52e86cce3a5255efedf00990e09860ee6bf9b2ce685492",
+    "jobs": 48
+  },
+  {
+    "receipt": "benchmarks/mhd-archive/rows/mhda26.json",
+    "sha256": "aa4a94ad80ed5d616e2fa7b681a5c843dc245464d9e13503a0ba489f600b2b20",
+    "jobs": 6
+  },
+  {
+    "receipt": "tests/reference/c1_nonlinear_clock/foundation-1d7e6b3b46/provenance.json",
+    "sha256": "957e8ffd7a2f443d0cbb2e5601350099894c9d00b5db790de9694b65a58e36c9",
+    "jobs": 11
+  },
+  {
+    "receipt": "tests/reference/c1_nonlinear_clock/late-1d7e6b3b46/provenance.json",
+    "sha256": "24d523c2ef7c21f5972349bf81fe778ccb56981831ee14348a7ccae7d3c22559",
+    "jobs": 16
+  },
+  {
+    "receipt": "tests/reference/c1_nonlinear_clock/overlap-tests/fofdec26.json",
+    "sha256": "4e33d13cda6940ae86f170c2a0f47070d15141ad1427a4ba0dc4e2fde0aba3ea",
+    "jobs": 4
+  }
+]

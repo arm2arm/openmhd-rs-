@@ -11,7 +11,7 @@ a magnetized cosmological volume or a galaxy merger.
 
 **129 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
 separates the 92 closed core and release items from 13 open application
-items. [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
+items. [Roadmap measurements and replay](../benchmarks/roadmap-20261227/README.md) · [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
 · [Manuscript](../paper/final/main.pdf)
 
 ## Which magnetic solver runs
