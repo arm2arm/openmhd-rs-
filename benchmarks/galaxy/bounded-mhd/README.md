@@ -158,3 +158,23 @@ hashes. No compiled fit or adjoint candidate was evaluated.
 |:---|---:|---:|
 | B-FIT | 12 | 32 |
 | B-ADJOINT | 7 | 18 |
+
+The [independent control review](FIT_CONTROLS_REVIEW.md) confirmed these
+outcomes and found that a failed attempt could include an unused nested
+map. A separate export check is required before comparing a compiled
+candidate. The [submission audit](control_workflows.py) reconciles the
+private submission packets and downloads with the control archive,
+including the original preflight, map inputs and both families of
+reference outputs. The [public record](records/control-workflows.json.xz)
+retains status, times, image digest, requested resources, wrapper bytes
+and member hashes. It excludes the registry and third-party wheel.
+
+<!-- replay: python3 control_workflows.py -->
+
+All 51 finished workflows match their submitted packets, wrappers and archived outputs.
+
+The submitted shell checks the packet hash before extraction. It sends
+that check to the job log, outside the receipt. This ties the local
+packet to the submitted command without providing an independent remote
+packet receipt. The CPU request and limit each say one. The reported
+cgroup value `max 100000` does not confirm that the limit was enforced.
