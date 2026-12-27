@@ -1,0 +1,6 @@
+test_peak_support (__main__.Profiles.test_peak_support) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
