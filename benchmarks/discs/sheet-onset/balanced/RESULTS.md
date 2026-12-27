@@ -17,8 +17,8 @@ readers were staged separately from their hashed Python files.
 
 The [six-unit histories](through-6.json) contain 32,829 attempts,
 32,817 accepted steps, 4,620 full stress samples and 72 integrated
-work records. The largest absolute closure error in the signed
-decomposition was 9.46 × 10⁻¹⁵ per area. Closure measures agreement
+work records. The largest absolute closure errors per area were 9.46 × 10⁻¹⁵
+for peculiar energy and 9.87 × 10⁻¹⁵ or less in the lab frame. Closure measures agreement
 between the work records and the measured energy change. The
 residual against the sampled shear power is a separate comparison.
 
@@ -52,6 +52,7 @@ No new maximum replaced the 7.57% peak residual at the finest sampling
 rate. Across 91,197 attempts, 91,185 accepted steps, 9,228 stress
 samples and 144 integrated work records, the largest absolute closure
 error in peculiar energy was 1.22 × 10⁻¹⁴ per area or less.
+The corresponding lab-frame discrepancy was 1.39 × 10⁻¹⁴ or less.
 
 All 16 transport screens for [6,12] passed as diagnostics. For the
 unshifted leading wave at cap 1/512 and 64 samples per unit the measured
