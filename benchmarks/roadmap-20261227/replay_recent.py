@@ -126,6 +126,26 @@ def diagnostics():
                 layer_histories=len(split["cases"]), force_comparisons=6)
 
 
+def entropy():
+    folder = ROOT / "benchmarks/m4/adaptation/volume/work/entropy"
+    data = reproduce(folder, ["transport.py", "rows"], "results.json", True)
+    archived = json.loads((folder/"results.json").read_bytes())
+    require(data["revision"] == archived["revision"] and data["binary"] == archived["binary"]
+            and set(data["cases"]) == {"off", "4", "8"}, "entropy run inventory")
+    for key, case in data["cases"].items():
+        rows = case["steps"]
+        require([r["checkpoint"] for r in rows] ==
+                [r["checkpoint"] for r in archived["cases"][key]["steps"]]
+                and len(rows) == 4 and all(r["face_count"] == 537 for r in rows),
+                f"{key}: changed endpoint or face count")
+        for estimator, count in (("up", 40), ("mean", 112)):
+            require(sum(r["residual"][estimator]["negative"] for r in rows) == count,
+                    f"{key}: changed residual signs")
+        require(case["change"] > 0 and case["residual_l1"]["up"] < case["residual_l1"]["mean"],
+                f"{key}: changed passive transport comparison")
+    return {"checkpoints": 12, "face_updates": 12 * 537}
+
+
 if __name__ == "__main__":
     print(json.dumps(dict(receipts=verify(), sheet=sheet(), matched=matched(), heating=heating(),
-                          diagnostics=diagnostics()), indent=2))
+                          diagnostics=diagnostics(), entropy=entropy()), indent=2))

@@ -1223,8 +1223,12 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   The [face transfer replay](../benchmarks/m4/adaptation/volume/work/README.md)
   reproduces that residual on equal and mixed clocks. Both candidate
   energy allocations worsen the minimum local entropy ratio. Changing
-  just the particle gather would leave a net impulse. Measure entropy
-  flux through moving faces and compare reciprocal force updates.
+  just the particle gather would leave a net impulse. The [passive
+  entropy comparison](../benchmarks/m4/adaptation/volume/work/entropy/RESULTS.md)
+  preserved all twelve synchronized gas and particle states. The donor
+  and centred estimates gave 40 and 112 negative local residuals per
+  256 updates respectively, with either PM grid or no force. Separate
+  advective uncertainty from heating and compare reciprocal updates.
   Measure long-time errors and bound storage at larger cell counts
   before repeating with expansion and short forces.
 
