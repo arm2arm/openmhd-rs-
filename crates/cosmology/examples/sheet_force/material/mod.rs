@@ -1,10 +1,10 @@
-//! Smooth plane-symmetric reference only. Gas moves with the two edges of
-//! each fixed-mass layer. The canonical velocity is continuous and linear
-//! within a layer. No independent centre kick, remap or shock viscosity.
+//! Gas moves with the two edges of each fixed-mass layer, with continuous
+//! piecewise linear velocity. Only the isolated collision adds viscosity.
 use super::{FB, Layer, MEAN, PI, Result};
 use std::f64::consts::TAU;
 use std::io::{BufWriter, Write, stdout};
 
+pub(super) mod collision;
 mod gravity;
 mod step;
 #[cfg(test)]
