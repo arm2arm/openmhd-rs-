@@ -1387,7 +1387,10 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   by 1.88 × 10⁻⁵ when the transverse width doubles at N = 32.
   At the initial instant the [crossed screen comparison](../benchmarks/cosmology/magnetic-expansion/screen/RESULTS.md)
   attributes 98.95% of the signed width effect to the factor multiplying
-  the curl solve's diagonal. The [Appendix A review](../benchmarks/cosmology/magnetic-expansion/CONVENTIONS.md)
+  the curl solve's diagonal. With an [opt-in longest-side scale](../benchmarks/cosmology/magnetic-expansion/extent/RESULTS.md)
+  the joint error fell by a factor of 3.91 to 3.99 from 16 to 32
+  cells per wavelength on both clocks and widths. The volume scale
+  failed three of the six comparisons. The [Appendix A review](../benchmarks/cosmology/magnetic-expansion/CONVENTIONS.md)
   derives the project fluxes and identifies differences in the printed
   pressure, momentum and energy fluxes and magnetic source. With
   [both species sourcing gravity](../benchmarks/cosmology/magnetic-expansion/joint/RESULTS.md)
