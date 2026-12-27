@@ -403,11 +403,33 @@ includes the altered inputs, reports, factors and receipts.
 
 The 42 proof controls gave eight passes and 34 rejections for their registered reasons.
 
-These are individual factors. The corner tests still use mask order.
-The next step is to propagate the entire null basis interval into the
-weighted factorization in persistent cell order, then compare the
-assembled maps and their reverse-order peers. The original 225
-measurements remain reference results only.
+### Chaining the wall constraints and weighted fit
+
+The [next check](fit-chain/README.md) carried every submitted null
+basis interval from the wall constraints into the weighted factorization.
+The [independent review](FIT_CHAIN_REVIEW.md) checked six original
+Rust outputs. Preflight on the same image produced receipt SHA-256
+`84896350ef18e92a22482a7ee78ae1eba7c6e59c222667ccd59306b7dc68cb75`.
+Each of the nine jobs used one CPU, one thread, 4 GiB and 900 seconds.
+The [archive](records/serial/chain.json.xz) retains the original
+inputs, altered copies, reports, controls and receipts, with SHA-256
+`d5b7ea00b3bb12f0806723f6cd8a7031d4a4d183e8a7b72f4814f5583fa0e723`.
+
+<!-- replay: python3 chain_report.py -->
+
+All four weighted baselines matched. All five altered inputs failed for their registered reasons.
+
+The scalar and vector corners and the interior fit were admissible.
+The thin fit was correctly rejected on the pivot ratio. The five
+changes exercised interval width, score, wall order, observation order
+and a weight rounded to unity. The receiver initially counted the
+Python version request as a second payload. It now checks both lines
+against the submitted scripts. No scientific job was repeated.
+
+The corners still use synthetic mask order. Before physical use,
+check persistent cell order and retries, the effect of smaller interval
+widenings on the final metrics, and the assembled maps against the
+225 references and their reverse-order peers.
 
 ### Rejecting hidden maps
 
