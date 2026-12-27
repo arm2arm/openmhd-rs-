@@ -4,7 +4,9 @@ Time ranges below are historical estimates. Scientific tests determine acceptanc
 See the [development status and implementation order](DEVELOPMENT_STATUS.md) and
 the [paper-to-code review](SOLVER_REVIEW.md).
 
-## Current progress, 26 December 2026
+## Current progress, 27 December 2026
+
+<a id="current-progress-26-december-2026"></a>
 
 **All 92 M0–M5 items are checked.** The [full-period 3D waves](../benchmarks/m2/deforming-ladder/c4/README.md)
 pass under the registered C4 amendment. The result satisfies the last prerequisite
@@ -13,17 +15,17 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 125 of 142 items are checked (88.0%).** The
+**Across all milestones, 129 of 142 items are checked (90.8%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-recorded 101. Eight more core and release decisions and sixteen disc items
-account for the increase. The 17 open items comprise four in the disc
-programmes and 13 in cosmology.
+recorded 101. Eight core and release decisions, seventeen disc items
+and three dark matter items account for the increase. Three disc items
+and ten cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Measure saturated stress and mean Q, then compare the magnetised run series. |
-| M6b · stratified disc | 8/10 | 2 | Test the joint self-gravitating vertical profiles and turbulent settling. |
-| C1 · dark matter | 4/10 | 6 | Repeat force and clock convergence and the matched power and halo comparison. |
+| M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
+| C1 · dark matter | 7/10 | 3 | Repeat force and clock convergence and the matched power and halo comparison. |
 | C2 · expanding gas and MHD | 13/18 | 5 | Reconcile gravitational work, resolve the shock, measure sampling error and test comoving induction and flux freezing. |
 | C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
 
@@ -958,7 +960,7 @@ Dependencies and blockers:
 Validation outline. Its gates are frozen before runs:
 
 - [x] Drag: relaxation of a uniform gas and dust velocity difference against the exponential solution, also with time steps far above the stopping time, and a dusty sound wave against its analytic dispersion relation. Total momentum is conserved to round-off. [Passed](../benchmarks/discs/dust/README.md).
-- [ ] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution. The [gas slab](../benchmarks/discs/stratified-magnetic/README.md) and [low-loading terminal drift](../benchmarks/discs/dust-support/RESULTS.md) pass. A joint self-gravitating vertical equilibrium still needs a direct comparison.
+- [x] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution. The [gas slab](../benchmarks/discs/stratified-magnetic/README.md) and [low-loading terminal drift](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint equilibrium tests](../benchmarks/discs/joint-vertical/RESULTS.md) pass in the tightly coupled and trace-dust limits, including short moving-cell holds with drag recoil. They use prescribed support and do not measure turbulent diffusion.
 - [x] Self-gravity: the 3D Poisson solve against analytic potentials with vacuum vertical boundaries. [Errors of 0.2% for a Gaussian layer and 1.4% for a wave on a 32³ grid](../benchmarks/discs/shearing-box/README.md).
 - [ ] Stratified gravitoturbulence against Riols et al. (2017), dust scale heights against Riols et al. (2020), then the paper II results.
 
@@ -984,13 +986,17 @@ The existing collisionless merger starts from two assembled galaxies in isolated
 - [x] [Static 64³ particle MPI comparison](../benchmarks/cosmology/treepm/README.md#newton-results).
   Peano–Hilbert ownership distributes reciprocal octree jobs over
   96 ranks. A separate FFT on rank zero supplies the long force.
-- [ ] Distribute storage and FFT work beyond the small synchronized 3D pilot.
+- [x] Distribute storage and FFT work beyond the small synchronized 3D pilot.
   The [four-rank slab solve](../benchmarks/cosmology/treepm/SLABS.md)
   reproduced the rank-zero PM path byte for byte with 64³ particles
   and a 128³ force mesh. Each rank owned a quarter of the grid per
-  phase. The median full step took 15.0% longer. The tree catalogue,
-  reduced short field and parts of the adaptive gas state remain
-  replicated. Distributed evolving storage and scaling remain open.
+  phase. The median full step took 15.0% longer. In the later
+  [rank-owned solver](../benchmarks/cosmology/treepm/distributed/README.md),
+  each process stores its own particles, builds local trees and imports
+  nearby cells. A clustered 128³ restart covered 14 steps and four bins.
+  At 512³, four nodes reproduced the earlier final file with 696.8 s per
+  step and 99.6 s mean wait. Cell summaries remain replicated and all
+  trees rebuild at each finest substep. This covers dark matter only.
 - [ ] Verify on the matched 3D cosmological initial conditions.
   Require convergence in opening angle, local and coarse time limits,
   PM resolution and softening separately.
@@ -1025,8 +1031,8 @@ block steps. The matched GADGET-4 power checks passed 0/12 bands at 32³ and
 6/12 at 64³. The independent 64³ timestep comparison passed only 1/12
 bands. Both matched campaigns remain failed under [#66](https://github.com/arm2arm/openmhd-rs-/issues/66).
 
-- [ ] Evolve a small dark-matter-only box in an expanding ΛCDM universe. Specify the expansion history, scale-factor integration and comoving units. Read the same high-redshift particle initial conditions as a pinned GADGET-4 run, with explicit mass, position and velocity conventions.
-- [ ] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution.
+- [x] Evolve a small dark-matter-only box in an expanding ΛCDM universe. Specify the expansion history, scale-factor integration and comoving units. Read the same high-redshift particle initial conditions as a pinned GADGET-4 run, with explicit mass, position and velocity conventions. The [64³ matched histories](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) run from z = 63 to zero.
+- [x] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution. All [16 analytic and code controls](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md#analytic-control-replay-on-27-december-2026-utc) pass. This covers linear refinement. The nonlinear comparisons below still fail.
 - [ ] Compare the matter power spectrum and halo mass function at matched redshifts using the same estimators and halo definition. Register tolerances and statistically resolved scales and mass bins before running. Archive the inputs, reference version, REANA outputs and measured differences. C1 passes when the analytic checks and matched-box comparisons meet those thresholds. [GitHub milestone](https://github.com/arm2arm/openmhd-rs-/milestone/1) · [Tracking issue #66](https://github.com/arm2arm/openmhd-rs-/issues/66)
 
 ### C2 — Gas and magnetic fields in an expanding box
