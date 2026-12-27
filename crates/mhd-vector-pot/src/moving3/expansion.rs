@@ -1,4 +1,4 @@
-//! Isolated expansion source for the fixed comoving mesh experiment in
+//! Synchronized expansion source using the comoving convention in
 //! benchmarks/cosmology/magnetic-expansion/PROTOCOL.md. This independent
 //! convention leaves the Appendix A pressure, source and cleaning questions open.
 
@@ -23,14 +23,37 @@ impl PeriodicMhd3 {
     /// leaves the complete accepted state unchanged. Neither a source nor
     /// its inverse advances the solver time, geometry or auxiliary origin.
     pub fn expand_fixed_mhd(&mut self, a: f64, b: f64) -> Result<f64> {
-        if self.dual.is_some()
-            || self.epoch.translation.is_some()
-            || self.velocity.values().any(|w| *w != [0.; 3])
-            || self.model.reference_velocity != [0.; 3]
-            || self.model.eos.gamma() != 5. / 3.
-        {
+        if !self.supports_expansion() || self.velocity.values().any(|w| *w != [0.; 3]) {
             return Err("expansion needs fixed, zero-frame, gamma=5/3 total-energy MHD".into());
         }
+        self.expand_instantaneous(a, b)
+    }
+
+    /// Apply [`Self::expand_fixed_mhd`]'s source between complete, globally
+    /// synchronized moving intervals. Use the accepted volumes and curl at
+    /// this boundary. Neither generators nor their velocities dx/dτ change
+    /// during the source. The next interval can retain the prescribed path
+    /// or choose a new one with [`Self::step_with_motion`].
+    ///
+    /// Requires an unsplit chart, zero reference velocity, γ = 5/3 and
+    /// total-energy closure. The caller owns the scale factor, phase and
+    /// drift clock. Return the signed energy increment on success and leave
+    /// the accepted state intact on rejection.
+    pub fn expand_synchronized_mhd(&mut self, a: f64, b: f64) -> Result<f64> {
+        if !self.supports_expansion() {
+            return Err("expansion needs unsplit, zero-frame, gamma=5/3 total-energy MHD".into());
+        }
+        self.expand_instantaneous(a, b)
+    }
+
+    fn supports_expansion(&self) -> bool {
+        self.dual.is_none()
+            && self.epoch.translation.is_none()
+            && self.model.reference_velocity == [0.; 3]
+            && self.model.eos.gamma() == 5. / 3.
+    }
+
+    fn expand_instantaneous(&mut self, a: f64, b: f64) -> Result<f64> {
         if !(a.is_finite() && b.is_finite() && a > 0. && b > 0.) {
             return Err("scale factors must be positive and finite".into());
         }
