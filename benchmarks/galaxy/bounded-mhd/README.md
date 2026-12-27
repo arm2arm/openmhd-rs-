@@ -306,6 +306,20 @@ Of 14 executed tests on the weighted build, 14 passed and 0 failed.
 - `vector-map` maximum absolute entry error 5.49941451033996033e-16
 - `interior-map` maximum absolute entry error 7.32053306862212594e-16
 
+### Can the thin fit be rejected for the right reason?
+
+The [directed arithmetic](../../../crates/moving-mesh/src/three_d/bounded/qr/directed.rs)
+uses a separate interval for the exact expression with the chosen
+pivot order. The [repair](DIRECTED_KERNEL.md) retains binary64 for
+the calculation and uses multiples of 2⁻²⁸⁸ for the proof, with a
+bounded range. The [review](DIRECTED_KERNEL_REVIEW.md) lifted the
+hold on the thin control. The [new preflight](records/serial/directed-preflight.json)
+includes the 15 original names and four additional arithmetic checks.
+
+<!-- replay: python3 serial_controls.py directed --build-only -->
+
+The directed preflight verified all 19 test names and the executable digest.
+
 ### Rejecting hidden maps
 
 The [schema for 31 rejected cases](fit-export/README.md) restricts

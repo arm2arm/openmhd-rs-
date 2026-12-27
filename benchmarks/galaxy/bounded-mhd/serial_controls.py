@@ -17,6 +17,7 @@ STAGES = {
     "qr": ("6a0096121050be9e517b44d387ffe4d9c16a6d3e", "qrpre", "qrrows", 9),
     "design": ("7ec9f31fe00da2db794c5867c08ecca52900220b", "dmpre", "dmrows", 7),
     "weighted": ("6c5f361a58b237c982628085f0961a67a6e57553", "wmpre", "wmrows", 15),
+    "directed": ("5537a0397ee5b76190efd238cf6a25a68878cacf", "wfpre", "wfrows", 19),
 }
 
 
@@ -74,6 +75,11 @@ def weighted_result(key, row, binary, names):
         value, = re.findall(r"^maximum_entry_error (\S+)\nok$", result)
         require(math.isfinite(float(value)) and 0 <= float(value) <= 1e-10, key)
         return value
+    if key == "thin-map":
+        bounds, = re.findall(r"^rho_last (\S+) (\S+)\nkappa_lower (\S+)\nok$", result)
+        lo, hi, kappa = map(float, bounds)
+        require(0 < lo <= hi < 1e-10 and math.isfinite(kappa) and kappa > 1e8, key)
+        return bounds
     require(result == "ok", key)
     return "pass"
 
@@ -141,6 +147,9 @@ def main():
         print(f"Of {len(result)} executed tests on the {stage} build, {len(result)-len(failed)} passed and {len(failed)} failed.")
         for key in ("scalar-map", "vector-map", "interior-map"):
             print(f"- `{key}` maximum absolute entry error {result[key]}")
+        if stage == "directed" and result["thin-map"] != "FAIL":
+            lo, hi, kappa = result["thin-map"]
+            print(f"The thin attempt gave a final pivot ratio in [{lo}, {hi}] and a condition lower bound of {kappa}.")
         if failed:
             print("Failed tests include " + ", ".join(f"`{k}`" for k in failed) + ".")
             raise SystemExit(1)
