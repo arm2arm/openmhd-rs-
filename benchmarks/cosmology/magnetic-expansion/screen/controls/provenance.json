@@ -1,0 +1,133 @@
+{
+  "revision": "5d7c227c7b78ba7cc315ac064756fa17e5ad8b2d",
+  "runs": {
+    "archive_identity": {
+      "archived_sha256": "131c3fd3e2752e3113c964aaa6c42357437970d8af06778998d785a83b723810",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "Screen.test_archive_identity",
+        "-v"
+      ],
+      "command_sha256": "64007bb1f842c46d6e7caa204f78dc5c29ef3a81d4d1c913549a542a465d7d32",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:20 AM UTC 2026",
+      "group": "stp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "a6dd6808c15313965220a3964f6baccca00db46d42daf252aa414653598e54dd",
+        "test_compare.py": "54e8fb2b420b7ad5a727d700f17c4b5bd47a77aaab2120efeb50dde9cd691cdf"
+      },
+      "memory": "1Gi",
+      "name": "om26-stp27p-archive-identity.1",
+      "output_sha256": "131c3fd3e2752e3113c964aaa6c42357437970d8af06778998d785a83b723810",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:20 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "crossed_bias_paths": {
+      "archived_sha256": "9c070aae09fb09b54ec116a861b0e02e821cbaa074a3a240c030427988a4504e",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "Screen.test_crossed_bias_paths",
+        "-v"
+      ],
+      "command_sha256": "d3f944d82f52fd7beccdea83fafdedcc48bc4da8a3f09c51b423909bd333d257",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:26 AM UTC 2026",
+      "group": "stp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "a6dd6808c15313965220a3964f6baccca00db46d42daf252aa414653598e54dd",
+        "test_compare.py": "54e8fb2b420b7ad5a727d700f17c4b5bd47a77aaab2120efeb50dde9cd691cdf"
+      },
+      "memory": "1Gi",
+      "name": "om26-stp27p-crossed-bias-paths.1",
+      "output_sha256": "9c070aae09fb09b54ec116a861b0e02e821cbaa074a3a240c030427988a4504e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid_records": {
+      "archived_sha256": "3f6eef5de2ba4a28eb39d283352f21fb3d7dbac6bb57c06c7a74cd54ab5d7a34",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "Screen.test_invalid_records",
+        "-v"
+      ],
+      "command_sha256": "a522e185a383d029b94ea7d127f191ebcad987f05b72abb50c540a89c9036b56",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:22 AM UTC 2026",
+      "group": "stp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "a6dd6808c15313965220a3964f6baccca00db46d42daf252aa414653598e54dd",
+        "test_compare.py": "54e8fb2b420b7ad5a727d700f17c4b5bd47a77aaab2120efeb50dde9cd691cdf"
+      },
+      "memory": "1Gi",
+      "name": "om26-stp27p-invalid-records.1",
+      "output_sha256": "3f6eef5de2ba4a28eb39d283352f21fb3d7dbac6bb57c06c7a74cd54ab5d7a34",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:22 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "screen_prediction": {
+      "archived_sha256": "ebedfa0090223e044166de80f0d06d7924d5709a7458da41947fca21d5dae999",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "Screen.test_screen_prediction",
+        "-v"
+      ],
+      "command_sha256": "de4243ea1e5b3520e0bced41ff0529e23ad35e31658663b7e88996c4f7e02eda",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:23 AM UTC 2026",
+      "group": "stp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "a6dd6808c15313965220a3964f6baccca00db46d42daf252aa414653598e54dd",
+        "test_compare.py": "54e8fb2b420b7ad5a727d700f17c4b5bd47a77aaab2120efeb50dde9cd691cdf"
+      },
+      "memory": "1Gi",
+      "name": "om26-stp27p-screen-prediction.1",
+      "output_sha256": "ebedfa0090223e044166de80f0d06d7924d5709a7458da41947fca21d5dae999",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

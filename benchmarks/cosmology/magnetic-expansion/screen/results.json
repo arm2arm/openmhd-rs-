@@ -1,0 +1,152 @@
+{
+  "cases": {
+    "strip_16": {
+      "by_source_side": {
+        "4": {
+          "bias": -1.9602558044827826e-05,
+          "difference": -7.134050294954619e-16,
+          "expected_scale": 0.024803141437003122,
+          "measured": 0.0014755916006157054,
+          "observed": 0.0014755916006157054,
+          "predicted": 0.0014755916006164182,
+          "residual": 2.952505527535982e-12,
+          "scale": 0.02480314143700312,
+          "theory": 0.0014755916006164189
+        }
+      },
+      "diagonal": 0.015244390082880721,
+      "eigen_residual": 1.6014333092941188e-15,
+      "eigenvalue": 0.009465031092344497,
+      "n": 16,
+      "native_minus_archive": {
+        "corrected": 0.0,
+        "raw": 0.0,
+        "target": 0.0
+      },
+      "raw": -0.013284540726110114,
+      "relative_diagonal_spread": 4.6629367034256575e-15,
+      "side": 4,
+      "target": -1.3333098977041156e-12
+    },
+    "strip_32": {
+      "by_source_side": {
+        "4": {
+          "bias": -2.3168427492788665e-05,
+          "difference": -3.469446951953614e-16,
+          "expected_scale": 0.015625000000000003,
+          "measured": 0.008145334335023924,
+          "observed": 0.008145334335023924,
+          "predicted": 0.008145334335024271,
+          "residual": 4.8274329676641026e-12,
+          "scale": 0.015625,
+          "theory": 0.008145334335024271
+        },
+        "8": {
+          "bias": -4.081006476928697e-06,
+          "difference": -1.0989473220313073e-15,
+          "expected_scale": 0.006200785359250781,
+          "measured": 0.0014347612581417446,
+          "observed": 0.0014347612581417446,
+          "predicted": 0.0014347612581428425,
+          "residual": 9.140305360101504e-12,
+          "scale": 0.00620078535925078,
+          "theory": 0.0014347612581428436
+        }
+      },
+      "diagonal": 0.0076221950414403555,
+      "eigen_residual": 3.099230203451586e-15,
+      "eigenvalue": 0.0012005132877018637,
+      "n": 32,
+      "native_minus_archive": {
+        "corrected": 0.0,
+        "raw": 0.0,
+        "target": 0.0
+      },
+      "raw": -0.0028443801739698065,
+      "relative_diagonal_spread": 4.6629367034256575e-15,
+      "side": 4,
+      "target": 1.0981466687176775e-16
+    },
+    "strip_32_wide": {
+      "by_source_side": {
+        "4": {
+          "bias": -2.2830328262498137e-05,
+          "difference": 7.806255641895632e-17,
+          "expected_scale": 0.015625000000000003,
+          "measured": 0.008026468638594025,
+          "observed": 0.008026468638594025,
+          "predicted": 0.008026468638593942,
+          "residual": 8.082817918220279e-12,
+          "scale": 0.015625,
+          "theory": 0.008026468638593947
+        },
+        "8": {
+          "bias": -4.018063199058838e-06,
+          "difference": -4.163336342344337e-16,
+          "expected_scale": 0.006200785359250781,
+          "measured": 0.0014126322620090042,
+          "observed": 0.0014126322620090042,
+          "predicted": 0.0014126322620094198,
+          "residual": 9.665086641558271e-12,
+          "scale": 0.00620078535925078,
+          "theory": 0.0014126322620094205
+        }
+      },
+      "diagonal": 0.007560881824668186,
+      "eigen_residual": 8.502671910304732e-15,
+      "eigenvalue": 0.0012005132877018752,
+      "n": 32,
+      "native_minus_archive": {
+        "corrected": 0.0,
+        "raw": 0.0,
+        "target": 0.0
+      },
+      "raw": -0.002844380173969782,
+      "relative_diagonal_spread": 1.3322676295501878e-15,
+      "side": 8,
+      "target": 1.0981466687176628e-16
+    }
+  },
+  "corrected_bias_32": {
+    "closure": -4.235164736271502e-22,
+    "geometry_first": {
+      "geometry": 3.3809923029052823e-07,
+      "scale": 1.88122650634393e-05
+    },
+    "interaction": -2.751559524206694e-07,
+    "narrow_native": -2.3168427492788665e-05,
+    "narrow_with_wide_scale": -4.081006476928697e-06,
+    "scale_first": {
+      "geometry": 6.294327786985883e-08,
+      "scale": 1.9087421015859967e-05
+    },
+    "signed_share": {
+      "geometry": 0.01047088457454816,
+      "scale": 0.9895291154254519
+    },
+    "symmetric": {
+      "geometry": 2.0052125408019353e-07,
+      "scale": 1.8949843039649633e-05
+    },
+    "wide_minus_narrow": 1.9150364293729827e-05,
+    "wide_native": -4.018063199058838e-06,
+    "wide_with_narrow_scale": -2.2830328262498137e-05
+  },
+  "legacy": {
+    "clocks_pass": true,
+    "fixed_width_pairs": [
+      false,
+      true
+    ],
+    "individual_pass": true,
+    "original_ladder": [
+      true,
+      false
+    ]
+  },
+  "manifest": "fe4dbf8d5eaf2fa6a5dd92b69a8421683038850e3a9b29a0e4080b41ba5db64a",
+  "rate_manifest": "3260e9daa6f409d048d8fcb67cd6e23217310097d6428dfcd9e10d45fba205f2",
+  "revision": "ee87e0515b68f50f1b2f45386e66449da301f115",
+  "solver": "7c3a6977d362f8babf4df4aa159820c6e775576b70a219657ecc8bc30b62cf6b",
+  "width_manifest": "0401782b7699897f6fcc6216e3c84e44b0e09f3d399dfedee4635cf702d4a37e"
+}

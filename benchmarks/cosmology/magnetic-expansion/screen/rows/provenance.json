@@ -1,0 +1,104 @@
+{
+  "binaries": {
+    "mhd_vector_pot": "7c3a6977d362f8babf4df4aa159820c6e775576b70a219657ecc8bc30b62cf6b"
+  },
+  "build_job": "612858",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "ee87e0515b68f50f1b2f45386e66449da301f115",
+  "runs": {
+    "strip_16": {
+      "archived_sha256": "8d3cdd2ab4963a49c0c08b1b05a67fe8530c0c2cf35d2418238b70432e92634b",
+      "args": [
+        "./solver",
+        "moving3::projection::strips::strip_16",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9978a07c256f2eb6e903b72e0a620310f93e78350c34398e5d7b76604d11df63",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:58:21 AM UTC 2026",
+      "group": "stp27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7c3a6977d362f8babf4df4aa159820c6e775576b70a219657ecc8bc30b62cf6b"
+      },
+      "memory": "2Gi",
+      "name": "om26-stp27r-strip-16.1",
+      "output_sha256": "8806f3f6ec39a4b01f1a554c730849369777a0f1bebdc0b0cb4d24bc0cb97e2e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:58:20 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "strip_32": {
+      "archived_sha256": "d9b3eed6b2d9652c9d9a48e7324c1aa785f2f7f19385a8041256189af0614ee3",
+      "args": [
+        "./solver",
+        "moving3::projection::strips::strip_32",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "99a47365f9823a5bd5445741ae2009212719330926048eb64b233ef459042edf",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:58:20 AM UTC 2026",
+      "group": "stp27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7c3a6977d362f8babf4df4aa159820c6e775576b70a219657ecc8bc30b62cf6b"
+      },
+      "memory": "2Gi",
+      "name": "om26-stp27r-strip-32.1",
+      "output_sha256": "7066f3b703858a5e5af1bf9cd90f30a0b64d2d9888df0a1ce931702fa99d5ede",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:58:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "strip_32_wide": {
+      "archived_sha256": "266fba1087706dcfd78fc0f1d654836516e8c7daa49dc0aeec3e2f014c84015a",
+      "args": [
+        "./solver",
+        "moving3::projection::strips::strip_32_wide",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "07a06246bfb74be1ca3c9730c49c329f91a8a71d02b93d2c266621d844b4cecd",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:58:23 AM UTC 2026",
+      "group": "stp27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7c3a6977d362f8babf4df4aa159820c6e775576b70a219657ecc8bc30b62cf6b"
+      },
+      "memory": "2Gi",
+      "name": "om26-stp27r-strip-32-wide.1",
+      "output_sha256": "5b1bd44b75f877d1126fed582f7f7dc3be6b80dde772affad0bb3e56d99bf1da",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:58:22 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "d91e2a30e619bb0c498582283a00600997cb8a302709edf34865f0f4275785d4"
+}
