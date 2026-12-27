@@ -191,11 +191,20 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     let n: usize = side.parse()?;
     let count: usize = steps.parse()?;
     let eps: f64 = length.parse()?;
-    // The finer spatial comparison keeps the physical smoothing fixed.
-    if !(matches!(n, 8 | 16) || (n == 32 && eps == 1. / 16.))
-        || !matches!(count, 192 | 384)
-        || ![1. / 8., 1. / 16., 1. / 32.].contains(&eps)
-    {
+    // Extended clocks and 64³ are confined to the unrestartable
+    // common-epoch trial. All earlier layer controls keep their limits.
+    let supported = match &trial {
+        Some(Trial::Common(ledger)) => {
+            use coupled::CommonEpoch;
+            paired && eps == 1. / 16. && ledger.last_step(n, count).is_some()
+        }
+        _ => {
+            (matches!(n, 8 | 16) || (n == 32 && eps == 1. / 16.))
+                && matches!(count, 192 | 384)
+                && [1. / 8., 1. / 16., 1. / 32.].contains(&eps)
+        }
+    };
+    if !supported {
         return Err("unsupported layer controls".into());
     }
     if matches!(trial, Some(Trial::Viscosity(_) | Trial::Audit(_)))

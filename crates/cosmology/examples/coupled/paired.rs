@@ -58,7 +58,7 @@ pub(super) fn closing(
         .ok_or("expected layer gravity")?
         .len();
     let cells = gas.cells();
-    if !matches!(n, 8 | 16 | 32)
+    if !matches!(n, 8 | 16 | 32 | 64)
         || cells.len() != n.pow(3)
         || pending.len() != cells.len()
         || field.force.len() != 2 * cells.len()

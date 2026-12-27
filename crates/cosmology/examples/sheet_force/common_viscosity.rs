@@ -1,4 +1,4 @@
-//! Two bounded clocks for the same smooth interval in the paired layer test.
+//! Bounded clock refinement at one expansion factor in the paired layer test.
 //! All ledger rows are integrated over an x plane. The positive-x interface
 //! belongs to the plane on its left, including across the periodic seam.
 use super::{
@@ -140,6 +140,7 @@ struct Live {
     out: BufWriter<File>,
     n: usize,
     clock: usize,
+    last: usize,
     step: usize,
     dt: f64,
     after: f64,
@@ -214,6 +215,13 @@ impl Ledger {
 }
 
 impl CommonEpoch for Ledger {
+    fn last_step(&self, side: usize, clock: usize) -> Option<usize> {
+        let original = matches!(side, 8 | 16 | 32) && matches!(clock, 192 | 384);
+        let refinement =
+            self.scaled && matches!(side, 16 | 32 | 64) && matches!(clock, 192 | 384 | 768 | 1536);
+        (original || refinement).then_some(clock / 192)
+    }
+
     fn start(
         &self,
         step: usize,
@@ -233,6 +241,7 @@ impl CommonEpoch for Ledger {
             FaceReconstruction3::CartesianDriftHlld => "drift",
             _ => return Err("unregistered common layer method".into()),
         };
+        let last = self.last_step(n, clock).ok_or("unregistered layer clock")?;
         let start = read_planes(gas, n)?;
         let k0 = initial_entropy();
         let mut slot = self.live.borrow_mut();
@@ -256,6 +265,7 @@ impl CommonEpoch for Ledger {
                 out,
                 n,
                 clock,
+                last,
                 step: 0,
                 dt,
                 after,
@@ -263,7 +273,7 @@ impl CommonEpoch for Ledger {
             });
         }
         let live = slot.as_mut().ok_or("missing common trajectory")?;
-        if live.step + 1 != step || live.n != n || live.clock != clock || step > clock / 192 {
+        if live.step + 1 != step || live.n != n || live.clock != clock || step > live.last {
             return Err("inconsistent common trajectory".into());
         }
         live.step = step;
@@ -312,7 +322,7 @@ impl CommonEpoch for Ledger {
         }
         states(out, "FINAL", &final_state)?;
         writeln!(out, "DONE {}", live.step)?;
-        let last = live.step == live.clock / 192;
+        let last = live.step == live.last;
         if last {
             writeln!(out, "END {}", live.step)?;
         }
@@ -444,6 +454,71 @@ mod tests {
             );
         }
         assert_eq!(fs::read_dir(&dir)?.count(), 0);
+        fs::remove_dir_all(dir)?;
+        Ok(())
+    }
+
+    #[test]
+    fn refinement_clock_matrix() -> Result<()> {
+        for rule in ["full", "scaled"] {
+            let ledger = Ledger::new(rule, "unused".into())?;
+            for n in [0, 4, 8, 16, 32, 64, 128, usize::MAX] {
+                for clock in [0, 96, 192, 384, 576, 768, 1536, 3072, usize::MAX] {
+                    let allowed = match (rule, n) {
+                        ("scaled", 16 | 32 | 64) => [192, 384, 768, 1536].contains(&clock),
+                        (_, 8 | 16 | 32) => [192, 384].contains(&clock),
+                        _ => false,
+                    };
+                    let selected = ledger.last_step(n, clock);
+                    assert_eq!(selected.is_some(), allowed, "{rule} {n} {clock}");
+                    if let Some(last) = selected {
+                        assert_eq!(192 * last, clock);
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn finest_clock_requires_eight_fresh_steps() -> Result<()> {
+        let dir = directory("eight")?;
+        let path = dir.join("profile");
+        let run = |rule: &str, tail: &str| -> Result<_> {
+            let model = Slabs {
+                trial: Some(Trial::Common(Ledger::new(rule, path.clone())?)),
+                paired: true,
+                face: FaceReconstruction3::LimitedLinear,
+                n: 16,
+                eps: 1. / 16.,
+            };
+            let args = format!("crossing 16 64 1536 0 --face-work {tail}")
+                .split_whitespace()
+                .map(str::to_owned)
+                .collect::<Vec<_>>();
+            let mut trace = Vec::new();
+            coupled::run_in(&args, &model, &dir, &mut trace)?;
+            Ok(String::from_utf8(trace)?)
+        };
+        for tail in [
+            "--stop-at-step 7",
+            "--stop-at-step 9",
+            "--stop-at-step 8 --checkpoint-steps 4",
+            "--stop-at-step 8 resume missing.chk",
+        ] {
+            assert!(run("scaled", tail).is_err());
+        }
+        assert!(run("full", "--stop-at-step 8").is_err());
+        assert_eq!(fs::read_dir(&dir)?.count(), 0);
+        let trace = run("scaled", "--stop-at-step 8")?;
+        assert_eq!(trace.lines().count(), 10);
+        let last = trace.lines().last().unwrap().split(',').collect::<Vec<_>>();
+        assert_eq!(last[0].parse::<f64>()?, 8.);
+        assert!((last[1].parse::<f64>()? - 0.25 * 2.5_f64.powf(1. / 192.)).abs() < 1e-15);
+        let data = fs::read_to_string(path)?;
+        assert_eq!(data.lines().filter(|l| l.starts_with("DONE ")).count(), 8);
+        assert!(data.ends_with("DONE 8\nEND 8\n"));
+        assert_eq!(fs::read_dir(&dir)?.count(), 1);
         fs::remove_dir_all(dir)?;
         Ok(())
     }

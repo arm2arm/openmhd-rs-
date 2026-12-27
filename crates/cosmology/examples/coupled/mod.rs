@@ -181,6 +181,10 @@ pub struct Field {
 /// Optional observations on either side of the bounded layer experiment.
 /// The middle (fluid) update remains in Execution::hydro.
 pub trait CommonEpoch {
+    /// Number of exact synchronized steps registered for this grid and clock.
+    /// No continuation may extend the selected physical interval.
+    fn last_step(&self, side: usize, clock: usize) -> Option<usize>;
+
     fn start(
         &self,
         step: usize,
@@ -594,20 +598,16 @@ pub(crate) fn run_in(
     if first_only && tail != ["--stop-at-step", "1"] {
         return Err("unrestartable trial requires a fresh first step".into());
     }
-    let common = exec.common_epoch().is_some();
-    if common
-        && (setup.gravity != Gravity::PairedLayer
-            || !matches!(setup.side, 8 | 16 | 32)
+    let common = exec.common_epoch();
+    if let Some(record) = common {
+        let target = record.last_step(setup.side, setup.steps);
+        if setup.gravity != Gravity::PairedLayer
             || setup.softening != 1. / 16.
-            || !matches!(
-                (setup.steps, tail),
-                (192, [flag, stop]) if flag == "--stop-at-step" && stop == "1"
-            ) && !matches!(
-                (setup.steps, tail),
-                (384, [flag, stop]) if flag == "--stop-at-step" && stop == "2"
-            ))
-    {
-        return Err("common epoch requires a fresh paired 192x1 or 384x2 layer trial".into());
+            || !matches!(tail, [flag, stop] if flag == "--stop-at-step"
+                && target.is_some_and(|j| *stop == j.to_string()))
+        {
+            return Err("common epoch requires a fresh paired trial with the registered grid, step count and stop".into());
+        }
     }
     let plan = restart::Plan::parse(tail, setup.steps)?;
     let mut state = match plan.resume {
@@ -627,7 +627,7 @@ pub(crate) fn run_in(
         sample = new;
         sample.write(&mut trace, setup, &state, &work, false)?;
         let paths = plan.paths(state.step, setup.steps);
-        if !first_only && !common && paths.iter().any(Option::is_some) {
+        if !first_only && common.is_none() && paths.iter().any(Option::is_some) {
             let bytes = state.checkpoint(setup)?;
             exec.agree(&bytes)?;
             if exec.primary() {
