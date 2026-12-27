@@ -86,3 +86,21 @@ Keep every workflow identity, solver and input digest and native
 stdout, with lossless compression for seeds and histories. The
 reader returns 0 for successful checks, 1 for missed measurement
 limits and 2 for invalid evidence.
+
+## Geometry capacity correction, before the second build
+
+On the initial build at `17248ada24` the [19 controls and the
+16 seed](capacity/provenance.json) completed. The [32 seed](capacity/seed-32.txt)
+stopped at the geometry capacity check, before initialization.
+The 65,536 cells exceeded the default product limit of 32,768.
+No trajectory started. Keep the failed record.
+
+Use the existing `--features moving-mesh/large-geometry-budget`
+for each binary in a new release. The product limit is then
+262,144. Do not edit the limits or change the grid, workflow
+memory or measurement criteria. Check the requested cell count
+against the compiled capacity before allocating sites. Repeat all
+controls, including a new capacity control, then both seeds in
+new workflows. Require the 16 seed to match the first release
+byte for byte. Continue only on full prerequisite success. Use
+`rct27s`, `rct27a` and `rct27b` as the three new physical groups.

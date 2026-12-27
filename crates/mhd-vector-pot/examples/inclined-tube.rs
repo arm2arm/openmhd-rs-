@@ -211,7 +211,18 @@ fn run(
 
 fn rectangle(motion: &str, n: &str) -> Result<u32> {
     match (motion, n) {
-        ("fixed" | "comoving" | "boost" | "seed", "16" | "32") => Ok(n.parse()?),
+        ("fixed" | "comoving" | "boost" | "seed", "16" | "32") => {
+            let n: u32 = n.parse()?;
+            if 2 * (n as usize).pow(3)
+                > moving_mesh::three_d::HalfSpaceOracle3::MAX_PRODUCT_GENERATORS
+            {
+                return Err(
+                    "rebuild with --features moving-mesh/large-geometry-budget for this tube"
+                        .into(),
+                );
+            }
+            Ok(n)
+        }
         _ => Err("expected rectangular seed|fixed|comoving|boost 16|32 THREADS".into()),
     }
 }
@@ -249,9 +260,7 @@ mod tests {
     #[test]
     fn registered_rectangular_inputs() {
         for motion in ["fixed", "comoving", "boost", "seed"] {
-            for n in [16, 32] {
-                assert_eq!(rectangle(motion, &n.to_string()).unwrap(), n);
-            }
+            assert_eq!(rectangle(motion, "16").unwrap(), 16);
         }
         for (motion, n) in [
             ("fixed", "8"),
@@ -260,6 +269,24 @@ mod tests {
             ("boost", "016"),
         ] {
             assert!(rectangle(motion, n).is_err());
+        }
+    }
+
+    #[test]
+    fn tube_checks_compiled_geometry_capacity() {
+        let large = moving_mesh::three_d::HalfSpaceOracle3::MAX_PRODUCT_GENERATORS >= 65_536;
+        for motion in ["fixed", "comoving", "boost", "seed"] {
+            let result = rectangle(motion, "32");
+            if large {
+                assert_eq!(result.unwrap(), 32);
+            } else {
+                assert!(
+                    result
+                        .unwrap_err()
+                        .to_string()
+                        .contains("large-geometry-budget")
+                );
+            }
         }
     }
 

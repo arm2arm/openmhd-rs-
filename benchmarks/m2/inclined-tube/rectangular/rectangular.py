@@ -16,7 +16,7 @@ TUBE = HERE.parent
 CHECK = HERE / "check.py" if (HERE / "check.py").is_file() else TUBE / "check.py"
 ORIGINAL = "9457cbccaa3d2c481579c5ac622767fbf506e77698e456887805b9496da723aa"
 MOTIONS = ("fixed", "comoving", "boost")
-GROUP = {16: "rect27a", 32: "rect27b"}
+GROUP = {16: "rct27a", 32: "rct27b"}
 
 
 def grid(n):
@@ -53,7 +53,7 @@ def packet(packed, run):
 
 
 def receipt(motion, n, run, binary):
-    group = "rect27s" if motion == "seed" else GROUP[n]
+    group = "rct27s" if motion == "seed" else GROUP[n]
     key = f"{motion}-{n}"
     args = ["timeout", "5400", "./solver", "rectangular", motion, str(n), "4"]
     require(run["args"] == args and run["inputs"] == {"solver": binary}
@@ -206,6 +206,12 @@ def review(directory, through):
     raw = (archive / "provenance.json").read_bytes()
     require(sha256(raw).hexdigest() == ORIGINAL, "original manifest digest")
     legacy = json.loads(raw, object_pairs_hook=unique)["runs"]
+    require(manifest["features"] == ["moving-mesh/large-geometry-budget"], "geometry capacity")
+    first = HERE / "capacity"
+    prior = json.loads((first/"provenance.json").read_bytes(), object_pairs_hook=unique)["runs"]["seed-16"]
+    with packet((first/"seed-16.txt.gz").read_bytes(), prior) as initial:
+        require(initial.read() and manifest["runs"]["seed-16"]["output_sha256"] == prior["output_sha256"],
+                "changed initial 16 seed after capacity correction")
     cases, boosts, failed = {}, {}, {}
     report = dict(through=through, binary=binary, revision=manifest["revision"],
                   original_manifest_sha256=ORIGINAL, cases=cases, boost=boosts, failed=failed)

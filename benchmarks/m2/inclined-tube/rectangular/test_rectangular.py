@@ -94,16 +94,16 @@ class Rectangular(unittest.TestCase):
         packed = gzip.compress(native[:-1])
         solver = "a"*64
         job = dict(args=["timeout", "5400", "./solver", "rectangular", "seed", "32", "4"],
-                   cpu=4, threads=4, memory="12Gi", group="rect27s", inputs={"solver": solver},
+                   cpu=4, threads=4, memory="12Gi", group="rct27s", inputs={"solver": solver},
                    return_code=0, command_sha256="b"*64, image_sha256="c"*64,
-                   name="om26-rect27s-seed-32.1", resources=["x86_64", "1", "max 100000", "12884901888"],
+                   name="om26-rct27s-seed-32.1", resources=["x86_64", "1", "max 100000", "12884901888"],
                    compression="gzip", trailing_lfs_removed=1,
                    output_sha256=sha256(native).hexdigest(), archived_sha256=sha256(packed).hexdigest())
         r.receipt("seed", 32, job, solver)
         with r.packet(packed, job) as stream:
             self.assertEqual(stream.read(), native.decode("ascii"))
-        for change in (dict(group="rect27b"), dict(inputs={"solver": "b"*64}), dict(memory="8Gi"),
-                       dict(name="om26-rect27s-seed-16.1"), dict(return_code=1),
+        for change in (dict(group="rct27b"), dict(inputs={"solver": "b"*64}), dict(memory="8Gi"),
+                       dict(name="om26-rct27s-seed-16.1"), dict(return_code=1),
                        dict(args=job["args"][:-2]+["16", "4"])):
             with self.assertRaises(ValueError):
                 r.receipt("seed", 32, dict(job, **change), solver)
