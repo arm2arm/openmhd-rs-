@@ -33,7 +33,8 @@ CAMPAIGNS = {
     'benchmarks/discs/sheet-onset/balanced/ridge-controls/provenance.json': {
         'bsh27w': (6, 'Ridges')},
     'benchmarks/discs/sheet-onset/balanced/rows/provenance.json': {
-        'bsh27t': (16, 'sheet-onset-tests'), 'bsh27p': (6, 'Balanced'), 'bsh27r6': (12, None)},
+        'bsh27t': (16, 'sheet-onset-tests'), 'bsh27p': (6, 'Balanced'), 'bsh27r6': (12, None),
+        'bsh27r12': (12, None)},
     'benchmarks/cosmology/volume-expansion/magnetic/source-controls/provenance.json': {
         'vmg27f': (6, 'fixed_expansion'), 'vmg27m': (5, 'synchronized_expansion')},
     'benchmarks/cosmology/volume-expansion/magnetic/rows/provenance.json': {
