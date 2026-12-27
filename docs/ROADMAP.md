@@ -1326,6 +1326,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   rejected all 563 post-fold frames. Comparing the same physical
   intervals on both grids increased the measured entropy shortfall
   on refinement at every one of 36 comparable epochs.
+  At both 128-layer rates the [two cells beside the steepest pressure drop](../benchmarks/cosmology/coupled-box/material/crossing/budget/RESULTS.md)
+  produced 89% of the post-fold entropy per side. The moving window
+  changes which layers it includes. Those exchanges reversed the sign
+  of the late momentum change at 128/768. The ideal jump remains unresolved.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.
 

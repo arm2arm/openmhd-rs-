@@ -162,6 +162,12 @@ the heat excess before the fold fell from 8.95% to 2.49%. No common
 jump survived the 563 post-fold frames. When each grid selected
 its own flanks the entropy shortfall decreased on refinement. It
 increased at all 36 comparable times with the same physical intervals.
+The [finite-width balance](../cosmology/coupled-box/material/crossing/budget/RESULTS.md)
+locates 89% of the post-fold entropy production in the two layers
+omitted by the 128-layer flank measurement. An isolated collision
+recovers a speed of 0.874957 against 0.875 at 256 layers and rate 32.
+All 751 original post-fold boundaries per side still failed the
+joint jump screen in the expanding sheet.
 The [power comparison](../cosmology/coupled-box/material/POWER.md)
 uses 30 earlier fixed-cell records and retains the differences
 between signed and absolute sums.
@@ -321,6 +327,9 @@ For the refined grid the default recomputes 376 fixed-interval
 measurements, including both sides. With NumPy and one BLAS thread,
 `--material-paths` additionally reconstructs both quadrature rules
 over the 3,096 refined intervals, including repeated prefixes.
+The default replay checks all six entropy calibrations and the
+pressure, work and layer exchanges over 187 matched intervals on
+each side of three expanding sheets.
 The volume replay checks eight histories, the gas work account,
 five frozen samples and the five independent transverse probes. The site replay
 checks all 14 histories, 112 kicks and both sampling policies.

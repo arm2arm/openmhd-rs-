@@ -353,6 +353,24 @@ def rectangular(last):
                 stages=sum(c["stages"]["count"] for c in prior.values() if "stages" in c))
 
 
+def material_budget():
+    """Rebuild the localized balance without revising any ideal jump verdict."""
+    folder = COSMOLOGY/"coupled-box/material/crossing/budget"
+    saved = json.loads((folder/"results.json").read_bytes())
+    report = json.loads(run(folder, ["budget.py"]))
+    compare_record(report, saved, "material budget")
+    calibration = report["calibration"]["cases"]
+    cases = report["cases"]
+    require(len(calibration) == 6 and set(cases) == {"64-384", "128-384", "128-768"}
+            and report["ideal_shock_accepted"] is None, "material budget coverage")
+    for case in cases.values():
+        sides = case["sides"]
+        require(set(sides) == {"left", "right"}
+                and all(len(side["rows"]) == 187 for side in sides.values()),
+                "material budget intervals")
+    return dict(calibrations=len(calibration), sheets=len(cases), intervals_per_side=187)
+
+
 def tube_launch():
     """Verify the immutable launch before or after collecting all three crossings."""
     folder = ROOT/"benchmarks/m2/inclined-tube/rectangular/full"
@@ -1191,6 +1209,7 @@ if __name__ == "__main__":
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("32"), tube_launch=tube_launch(),
                           extension=extension(), balanced=balanced(12), collision=collision(),
+                          material_budget=material_budget(),
                           stream=stream(args.material_paths), relaxed=relaxed(args.material_paths),
                           refined=refined(args.material_paths), cloud_pairs=cloud_pairs(),
                           isolated_gravity=isolated_gravity()), indent=2))
