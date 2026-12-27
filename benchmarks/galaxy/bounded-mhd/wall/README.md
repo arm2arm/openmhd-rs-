@@ -72,3 +72,34 @@ undersized contact speed, reversed pair, ordered nonzero contact waves
 and underestimated fan bound were rejected for their intended reasons.
 This permits work on a prescribed isolated wall face. The 263 candidate
 observations and independent source and rollback checks remain outstanding.
+
+## Prescribed-face engineering tests
+
+The [isolated Rust routine](../../../../crates/mhd-core/src/wall.rs)
+returns one proposed exchange given the owner, signed axis, wall speed,
+geometry, time weight and primitive state. It has no access to mutable
+galaxy cells or ledgers. It uses t for fans and x throughout shock
+pressure evaluation. The [sign calculations](../../../../crates/mhd-core/src/wall/predicates.rs)
+clear positive denominators and use dyadic expansions when the two
+outward bounds overlap. The pressure and speed limits apply in the
+incident units. Contact uses the least enclosing binary64 fast speed.
+The physical EMF and the zero induction flux are distinct observables.
+
+The [tests](../../../../crates/mhd-core/tests/wall.rs) ran separately on
+REANA after the binary digest and test list were checked there. Each used
+the image above, one CPU, one thread, 2 GiB and 300 s. Built with Rust
+1.101.0, LTO disabled, using
+`cargo test --locked --release --no-run -p mhd-core --test wall`.
+The [archive](unit.json) includes the source and binary digests,
+per-case scripts, full outputs, receipts and workflow names. Its test
+count does not include the preflight.
+
+<!-- replay: python3 unit_report.py -->
+
+| Source | Listed | Passed |
+|:---|---:|---:|
+| `8b829bcd` | 13 | 13 |
+
+These are engineering tests at fixed geometry. A separate harness still
+needs to measure the raw mirror solvers and committed bytes and compare
+all registered cases. The galaxy driver does not call this routine.
