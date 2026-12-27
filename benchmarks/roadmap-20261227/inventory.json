@@ -75,6 +75,11 @@
     "jobs": 61
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/support-controls/provenance.json",
+    "sha256": "8928554a9b9035b3c3cac4a9a04e638378329a47c0632cece5631cf7f0bf6af0",
+    "jobs": 5
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/paired-impulse/rows/provenance.json",
     "sha256": "547044d2badc82ad8f7423cd79b4f0e5694ddafc242f19c0d3d58a7bcd0d4403",
     "jobs": 14
@@ -98,6 +103,11 @@
     "receipt": "benchmarks/cosmology/magnetic-expansion/followup/provenance.json",
     "sha256": "0401782b7699897f6fcc6216e3c84e44b0e09f3d399dfedee4635cf702d4a37e",
     "jobs": 7
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/growth/rows/provenance.json",
+    "sha256": "f24dea3db3830b81655e620402f6157dcf9657f8f3592c545ca6ef0d62508acf",
+    "jobs": 23
   },
   {
     "receipt": "benchmarks/cosmology/magnetic-expansion/harmonic/provenance.json",

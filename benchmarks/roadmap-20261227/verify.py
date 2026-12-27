@@ -34,8 +34,13 @@ CAMPAIGNS = {
         'mat27t': (44, 'sheet-force-tests'), 'mat27p': (5, 'Material'), 'mat27r': (12, None)},
     'benchmarks/cosmology/coupled-box/material/controls/provenance.json': {
         'mpw27p': (5, 'Power')},
+    'benchmarks/cosmology/coupled-box/material/support-controls/provenance.json': {
+        'msp27p': (5, 'Support')},
     'benchmarks/cosmology/magnetic-expansion/joint/rows/provenance.json': {
         'jmg27t': (4, 'expanding-guide-tests'), 'jmg27p': (5, 'Joint'), 'jmg27r': (2, None)},
+    'benchmarks/cosmology/magnetic-expansion/growth/rows/provenance.json': {
+        'gwv27t': (7, 'expanding-guide-tests'), 'gwv27p': (6, 'Growth'), 'gwv27n': (2, None),
+        'gwv27a': (4, None), 'gwv27b': (4, None)},
     'benchmarks/m2/inclined-tube/faces/rows/provenance.json': {
         'tfc27t': (4, 'inclined-tube-tests'), 'tfc27p': (8, 'Faces'), 'tfc27s': (6, None)},
 }

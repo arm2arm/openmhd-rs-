@@ -84,7 +84,9 @@ shows that matching face work with a reflected correction worsens
 the force on all three grids. In a separate [smooth material sheet](../cosmology/coupled-box/material/RESULTS.md)
 all 45 intervals satisfied the work checks. On the finest clock the
 maximum density difference grew from 4.49 × 10⁻⁸ to 6.03 × 10⁻⁸
-with grid refinement. The [power comparison](../cosmology/coupled-box/material/POWER.md)
+with grid refinement. The second difference fell to 1.38 × 10⁻⁸
+when measured on [the same 16 mass intervals](../cosmology/coupled-box/material/RESULTS.md#why-the-largest-density-difference-grows).
+The [power comparison](../cosmology/coupled-box/material/POWER.md)
 uses 30 earlier fixed-cell records and retains the differences
 between signed and absolute sums.
 The [pre-crossing profiles](../cosmology/coupled-box/shock-profile/README.md)
@@ -115,8 +117,12 @@ width. The [source review](../cosmology/magnetic-expansion/CONVENTIONS.md)
 records the differences between the printed equations and the
 variables used in the code. In [two homogeneous boxes with joint gravity](../cosmology/magnetic-expansion/joint/RESULTS.md)
 the final physical density, pressure and nonzero field ratios were
-0.512, 0.32768 and 0.64. All 34 restart states agreed. The matched
-AREPO comparison remains open.
+0.512, 0.32768 and 0.64. All 34 restart states agreed. [All eight
+perturbed boxes](../cosmology/magnetic-expansion/growth/RESULTS.md)
+passed the linear growth, phase and clock checks. With the transverse
+field, the gas error fell from 0.391% to 0.138% as the particle
+error rose from 0.048% to 0.144%. The raw work defect persisted
+under time refinement. The matched AREPO comparison remains open.
 
 **C3 · two items.** Existing isolated source and expanding gas tests
 do not establish a validated cosmological MHD model with cooling,
@@ -134,7 +140,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,222 REANA outputs in 92 manifests**
+[The inventory](inventory.json) covers **1,250 REANA outputs in 94 manifests**
 and 90 additional files tied to individual runs. Eleven processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -171,8 +177,9 @@ budgets, all twelve moving-face entropy comparisons and the exact
 stage of all four rejected sheet steps. It replays the twelve dyadic
 histories, the fourteen trace and control histories, their time
 sampling, all twelve finer-sampling histories, three magnetic strip
-measurements, the coupled homogeneous boxes, twelve material sheets,
-the initial power comparison and six short [tube profiles](../m2/inclined-tube/faces/RESULTS.md).
+measurements, both sets of homogeneous boxes, eight perturbed boxes,
+twelve material sheets, the density and initial power comparisons
+and six short [tube profiles](../m2/inclined-tube/faces/RESULTS.md).
 It also checks eight volume histories and the gas work account. The site replay
 checks all 14 histories, 112 kicks and both sampling policies. The
 default checks the recorded PM reductions. With NumPy installed,
@@ -208,7 +215,7 @@ with all targets and features. A locked offline
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`cc6c3eb971`. The macOS linker warned that the library test harness
+`37f04ba34a`. The macOS linker warned that the library test harness
 exceeded the compact unwind table size. No new MPI speed measurement
 is implied.
 

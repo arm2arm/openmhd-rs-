@@ -329,8 +329,13 @@ def material():
         for name in ("drift", "linear"):
             require(len(grid[name]["matched"]["planes"]) == int(n)
                     and ("tail" in grid[name]) == (n == "16"), "gas flux estimates "+name+" "+n)
+    support = json.loads(run(folder, ["support.py", "rows"]))
+    compare_record(support, json.loads((folder/"support.json").read_bytes()), "layer supports")
+    require(len(support["streams"]) == 12 and len(support["clocks"]) == 4
+            and all(row["fixed_density_decreases"] and not row["original_density_decreases"]
+                    for row in support["clocks"].values()), "density refinement directions")
     return dict(trajectories=len(report["cases"]), steps=count, passed=report["passed"],
-                prior_ledgers=len(power["ledger_sha256"]))
+                prior_ledgers=len(power["ledger_sha256"]), fixed_support_clocks=len(support["clocks"]))
 
 
 def check_uniform_speed(case):
@@ -369,6 +374,30 @@ def joint_guide():
         require(len(case["intervals"]) == 32 and set(case["endpoints"]) == {"0", "32"} and
                 [c["step"] for c in case["checkpoints"]] == list(range(16, 33)), key+" expansion")
     return dict(steps=64, checkpoint_pairs=34, passed=report["passed"])
+
+
+def warm_growth():
+    folder = COSMOLOGY / "magnetic-expansion/growth"
+    previous = {}
+    for level, count in (("null", 2), ("8", 6), ("16", 10)):
+        saved = json.loads((folder/("through-"+level+".json")).read_bytes())
+        report = json.loads(run(folder, ["growth.py", "rows", "--through", level]))
+        compare_expansion(report, saved, "transverse compression "+level)
+        cases = report["cases"]
+        require(report["through"] == level and len(cases) == count and report["passed"]
+                and all(cases[k] == v for k, v in previous.items()), "growth release order")
+        for key in ("guide", "zero"):
+            require(cases[key]["identical_physics"], "changed homogeneous records")
+        previous = cases
+    expected = {f"warm-{field}-{n}-{steps}" for field in ("guide", "zero")
+                for n in (8, 16) for steps in (32, 64)}
+    require(set(cases) == expected | {"guide", "zero"}, "warm box inventory")
+    for key in expected:
+        steps = int(key.split("-")[-1])
+        case = cases[key]
+        require(len(case["rows"]) == steps+1 and len(case["intervals"]) == steps
+                and len(case["checkpoints"]) == steps//2+1 and not case["failures"], key+" boundaries")
+    return dict(histories=len(expected), restarts=200, passed=report["passed"])
 
 
 def live_sites(recompute):
@@ -490,4 +519,5 @@ if __name__ == "__main__":
                           stage_limits=limits(), softening_report=softening(), dyadic=dyadic(),
                           trace=trace(), magnetic_screen=magnetic_screen(), volume=volume(args.volume_fft),
                           live_sites=live_sites(args.volume_fft), cadence=cadence(),
-                          material=material(), joint_guide=joint_guide(), tube_faces=tube_faces()), indent=2))
+                          material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
+                          tube_faces=tube_faces()), indent=2))

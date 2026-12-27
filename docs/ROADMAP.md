@@ -1206,7 +1206,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   with moving layer boundaries closed the mechanical work budget
   to 5.11 × 10⁻²⁰ in all 45 intervals. On the finest clock the
   maximum density difference grew from 4.49 × 10⁻⁸ to 6.03 × 10⁻⁸
-  on grid refinement. This one-dimensional isentropic model omits
+  on grid refinement. [Using the same 16 mass intervals](../benchmarks/cosmology/coupled-box/material/RESULTS.md#why-the-largest-density-difference-grows)
+  reduced the second difference to 1.38 × 10⁻⁸. Pressure dominated
+  the width difference at both original maxima.
+  This one-dimensional isentropic model omits
   shock heating and changes the initial velocity representation.
   Check momentum, energy, local entropy, central heating and pressure
   together before extending the short interval to 3D.
@@ -1329,6 +1332,11 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   [both species sourcing gravity](../benchmarks/cosmology/magnetic-expansion/joint/RESULTS.md)
   two homogeneous 8³ boxes reproduced the analytic expansion ratios
   and all 34 restart states. Symmetry suppressed the accelerations.
+  In [eight warm boxes](../benchmarks/cosmology/magnetic-expansion/growth/RESULTS.md)
+  a uniform transverse field slowed the growing compression. The
+  gas growth error fell from 0.391% to 0.138% on the 64-step guide
+  pair. The particle error rose from 0.048% to 0.144%. All growth,
+  phase, clock and work checks passed on these fixed cells.
   General cosmological gauge cleaning and the matched box remain open.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
