@@ -1,0 +1,6 @@
+test_entropy_guard (__main__.EntropyJump.test_entropy_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

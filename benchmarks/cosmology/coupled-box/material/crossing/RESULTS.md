@@ -76,3 +76,9 @@ samples, including before the particle reversal. This is a
 necessary condition. It does not show that the same jump can
 explain the density, velocity, pressure and entropy ranges.
 Replay with `python3 -B crossing.py rows --through 128`.
+
+A [retrospective entropy comparison](jump/RESULTS.md) excludes
+the same ideal jump for all 90 fine-grid samples on both sides.
+At the last sample on the 384 clock, the required ratio of
+downstream to upstream entropy variables was at least 2.394.
+The largest sampled ratio was 1.370.

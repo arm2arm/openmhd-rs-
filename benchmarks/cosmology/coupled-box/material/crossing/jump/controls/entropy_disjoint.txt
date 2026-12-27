@@ -1,0 +1,6 @@
+test_entropy_disjoint (__main__.EntropyJump.test_entropy_disjoint) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
