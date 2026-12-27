@@ -25,7 +25,25 @@ def pins(cls):
     return {f.name: digest(f) for f in files}
 
 
+def launches(early):
+    """Bind the intended full jobs to the five verified controls."""
+    record = json.loads((STORE/"launch.json").read_bytes())
+    first = json.loads((STORE/"early"/"provenance.json").read_bytes())
+    jobs = record["launches"]
+    require(record["schema"] == "openmhd-c1-matched-adaptive-launch-v1"
+            and record["revision"] == first["revision"] and set(jobs) == set(CASES),
+            "full launch inventory")
+    for key, job in jobs.items():
+        prior = first["runs"][key]
+        require(job["name"] == f"om26-adpf26-{key}.1" and job["early_workflow"] == early[key][0]
+                and job["args"] == prior["args"][:-1]
+                and all(job[k] == prior[k] for k in ("cpu", "threads", "memory", "inputs", "image_sha256")),
+                f"{key}: full launch differs from high-redshift control")
+    return jobs
+
+
 def receipts(early):
+    expected = None if early else launches(receipts(True))
     folder = STORE / ("early" if early else "full")
     manifest = json.loads((folder/"provenance.json").read_bytes())
     require(manifest["revision"] == "1d7e6b3b4644b535b36dd5622f53b03e8a318333"
@@ -51,6 +69,10 @@ def receipts(early):
                     and b"Ran 1 test in " in body and body.rstrip().endswith(b"\nOK"),
                     f"{name}: invalid control")
             continue
+        if expected is not None:
+            require(all(run[k] == expected[name][k] for k in (
+                "name", "args", "threads", "cpu", "memory", "inputs", "command_sha256", "image_sha256")),
+                f"{name}: wrong full workflow")
         row = json.loads(body)
         args = ["python3", "-B", "adaptive_run.py", name] + (["--early"] if early else [])
         files = {"configuration.txt", "snapshots.csv", "block_timesteps.csv",
@@ -85,9 +107,9 @@ if __name__ == "__main__":
     mode.add_argument("--unpack", nargs=2, type=Path, metavar=("PACKETS", "OUTPUT"))
     mode.add_argument("--replay", type=Path, metavar="OUTPUT")
     args = cli.parse_args()
-    if args.full:
-        receipts(True)
     rows = receipts(not args.full)
+    if not args.full:
+        launches(rows)
     for key, (workflow, record) in rows.items():
         dest = args.replay
         if args.unpack:

@@ -152,3 +152,26 @@ the final mesh momentum diagnostic was 9.683812008353616 × 10⁻¹⁹
 instead of the recorded 9.683812008353618 × 10⁻¹⁹. That exact
 comparison failed. Use 3.12 for the native replay. The 10⁻¹⁰ physical
 limit and all recorded inputs, outputs and numerical checks are unchanged.
+
+## Full-history reduction
+
+After all five full jobs have supplied valid receipts, store them in
+the sibling `full/` receipt directory. Verify their command hashes,
+workflow IDs, resources, solver, script and initial data against the
+[launch record](../../../tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/launch.json).
+The native comparison needs the original three matched review directories
+under MATCHED, plus NumPy, h5py and SciPy. Starting with fresh output
+and each full packet in FULL_PACKETS/CASE, use
+
+```sh
+python3.12 -B adaptive_packets.py --full --unpack FULL_PACKETS FULL_OUTPUT
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python3.12 -B adaptive_comparison.py FULL_OUTPUT MATCHED > comparison.json
+```
+
+The [comparison reader](adaptive_comparison.py) reports the four clock
+pairs, mesh pair, matched pair and the two archived internal controls
+separately. A complete failed comparison prints JSON and exits with
+status 1. Discard any interrupted output. The cache under FULL_OUTPUT
+is disposable. Use a fresh cache when independently reproducing the
+spectra and membership partitions.
