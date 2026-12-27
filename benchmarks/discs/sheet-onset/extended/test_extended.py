@@ -98,7 +98,7 @@ class Extended(unittest.TestCase):
 
     def test_replay(self):
         h = e.c.History(2.)
-        h.steps = [dict(t=i/256, pressure=1., cooled=i/5120) for i in range(18*256+1)]
+        h.steps = [dict(t=i/256, pressure=1., cooled=i/5120, error=0.) for i in range(18*256+1)]
         h.fine = [record(i) for i in range(18*64+1)]
 
         def legacy():
@@ -108,6 +108,8 @@ class Extended(unittest.TestCase):
 
         result = e.measure(h, legacy(), 18)
         self.assertTrue(result["passed"])
+        self.assertEqual(result["max_abs_source_error"], 0.)
+        self.assertEqual(result["cumulative_source_error"], 0.)
         self.assertEqual(result["windows"]["6-12"]["accepted"]["steps"], 1536)
         for rate in e.RATES:
             row = result["windows"]["12-18"]["samples"][rate]
