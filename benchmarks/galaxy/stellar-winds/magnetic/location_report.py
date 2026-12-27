@@ -155,7 +155,7 @@ def report(bins, total, maxima, points):
     print(f"Of {len(points)} overfull supports, {total[2]} touch nonzero potential and {total[3]} lack a curl.")
     print(f"{total[4]:,} cells exceed 0.101 μG and {total[5]:,} reach or exceed pressure equality.")
     print()
-    print("| Population | Touches other gas | Cells | Overfull | Missing | Share of vector error |")
+    print("| Population | Direct interface face | Cells | Overfull | Missing | Share of vector error |")
     print("|:---|:---|---:|---:|---:|---:|")
     for phase in ("disc", "atmosphere"):
         for edge in (0, 1):
@@ -164,11 +164,30 @@ def report(bins, total, maxima, points):
             print(f"| {phase} | {'yes' if edge else 'no'} | {fields[0]:,} | {fields[1]} | "
                   f"{fields[2]} | {fields[3] / total[6]:.3%} |")
     print()
+    print("| Radius (kpc) | Overfull | Missing | Above 0.101 μG | Pressure ratio ≥ 1 | Share of vector error |")
+    print("|:---|---:|---:|---:|---:|---:|")
+    for r, label in enumerate(["0–3", "3–6", "6–7.5", "7.5–9", "≥ 9"]):
+        subset = [v for k, v in bins.items() if k[2] == r]
+        fields = [sum(v[i] for v in subset) for i in (1, 3, 4, 5, 6)]
+        print(f"| {label} | {fields[0]} | {fields[1]} | {fields[2]} | {fields[3]} | {fields[4] / total[6]:.3%} |")
+    print()
     print("| Maximum | Cell ID | Radius (kpc) | Absolute height (pc) | Owners | Field (μG) | Pressure ratio |")
     print("|:---|---:|---:|---:|---:|---:|---:|")
     for k in ("PEAK", "PRESSURE", "ERROR"):
         i, r, z, n, field, ratio = maxima[k]
         print(f"| {k.lower()} | {i} | {r:.4f} | {1000*z:.3f} | {n} | {field:.6g} | {ratio:.6g} |")
+    print()
+    contact = sum(v[6] for k, v in bins.items() if k[1])
+    excess = [k for k, v in bins.items() if v[4]]
+    strong = [k for k, v in bins.items() if v[5]]
+    require(all(k[:2] == ("disc", 1) and k[3] in (1, 2) for k in excess) and
+            strong == [("atmosphere", 1, 0, 4)], "field and pressure excess locations")
+    missing = [v for v in points.values() if v[4]]
+    print(f"Cells on either side of the interface account for {contact / total[6]:.3%} of the vector error.")
+    print("Every excessive field magnitude is in disc gas 50–125 pc from the plane with an atmospheric neighbour.")
+    print("All pressure violations are in atmospheric gas 140–200 pc from the plane within 3 kpc of the centre.")
+    print(f"The missing curls span radii {min(v[0] for v in missing):.3f}–{max(v[0] for v in missing):.3f} kpc "
+          f"and absolute heights {1000 * min(v[1] for v in missing):.1f}–{1000 * max(v[1] for v in missing):.1f} pc.")
 
 
 def main():
