@@ -624,3 +624,161 @@ fn dyadic_terminal_attempts_reach_the_observer() {
     assert_eq!(rejected[0].limits, [None; 3]);
     assert_eq!(sim.checkpoint().unwrap(), before);
 }
+
+#[test]
+fn trace_jump_preserves_plateaux_and_reverses() {
+    // At a step the centred slopes continue each value a quarter of
+    // the jump. At a resolved linear ramp both traces meet in the middle.
+    for (a, b) in [(1., 1.25), (1., 2.), (1., 8.), (5., 1.)] {
+        let d = (b - a) / 4.;
+        let full = unresolved_jump(a, b, a, b);
+        assert_eq!(unresolved_jump(a, b, a + d, b - d), full);
+        assert_eq!(unresolved_jump(a, b, a + 2. * d, b - 2. * d), 0.);
+        for t in [0., 0.5, 1., 1.75, 2., 3., 4.] {
+            let (left, right) = (a + t * d, b - t * d);
+            let jump = unresolved_jump(a, b, left, right);
+            assert!((0. ..=full).contains(&jump));
+            assert_eq!(jump, unresolved_jump(b, a, right, left));
+            assert_eq!(jump, unresolved_jump(4. * a, 4. * b, 4. * left, 4. * right));
+        }
+    }
+}
+
+#[test]
+fn trace_contact_advects_resolved_slope() {
+    // Rows 0..4 have densities .5,1,1.5,2,2.5. At row 2 the
+    // reconstructed upwind fluxes use 1.25 and 1.75, with no blend.
+    let sim = ShearingBox::new_disc(config(), disc(), |[_, y, _]| Initial {
+        peculiar: [0., 0.25, 0.],
+        ..gas(0.5 * (1. + y.floor()))
+    })
+    .unwrap();
+    let rate = |kind| {
+        config()
+            .rates(sim.mesh(), sim.snapshot(), sim.eos, DT, kind, None)
+            .unwrap()
+    };
+    let new = rate(AverageFlux::TraceContact);
+    let old = rate(AverageFlux::Contact);
+    let exact = 0.25 * (1.25 - 1.75);
+    let expected = 0.25 * ((1.25 - 0.16 * 0.25) - (1.75 - 0.25 / 49.));
+    assert!((new.cells[16].conserved[0] - exact).abs() < 1e-14);
+    assert!((old.cells[16].conserved[0] - expected).abs() < 1e-14);
+    assert!(totals(&new.cells)[0].abs() < 1e-14);
+}
+
+#[test]
+fn trace_contact_keeps_the_expansion_fallback() {
+    let sim = ShearingBox::new_disc(config(), disc(), |[_, y, _]| Initial {
+        pressure: if y < 4. { 2. } else { 1. },
+        peculiar: [0., if y < 4. { -3. } else { 1. }, 0.],
+        ..gas(1.)
+    })
+    .unwrap();
+    let rate = config()
+        .rates(
+            sim.mesh(),
+            sim.snapshot(),
+            sim.eos,
+            DT,
+            AverageFlux::TraceContact,
+            None,
+        )
+        .unwrap();
+    assert!((rate.cells[3 * 8].conserved[0] + 2.5).abs() < 1e-14);
+}
+
+#[test]
+fn trace_contact_rolls_back_and_rejects_magnetic_input() {
+    let mut sim = conductive_contact();
+    let initial = sim.checkpoint().unwrap();
+    let mut calls = 0;
+    let mut report = |r: &ContactRejection| {
+        calls += 1;
+        assert_eq!(r.before, r.after);
+        assert_eq!(r.reason, ContactRejectionReason::Transport);
+        Ok(())
+    };
+    assert!(
+        sim.step_trace_contact_dyadic(1. / 16., 2, &mut report)
+            .is_err()
+    );
+    assert_eq!(sim.checkpoint().unwrap(), initial);
+    let step = sim
+        .step_trace_contact_dyadic(1. / 16., 3, &mut report)
+        .unwrap();
+    assert_eq!(calls, 6);
+    assert_eq!(step.dt, DT);
+    let mut control = conductive_contact();
+    control.step_contact(DT).unwrap();
+    assert_eq!(sim.checkpoint().unwrap(), control.checkpoint().unwrap());
+    let mut magnetic = ShearingBox::new_disc(
+        Config {
+            mean: [0., 1., 0.],
+            ..config()
+        },
+        disc(),
+        |_| gas(1.),
+    )
+    .unwrap();
+    let before = magnetic.checkpoint().unwrap();
+    let err = magnetic
+        .step_trace_contact_dyadic(DT, 4, |r| {
+            assert_eq!(r.reason, ContactRejectionReason::Other);
+            Ok(())
+        })
+        .unwrap_err();
+    assert!(err.contains("nonmagnetic"));
+    assert_eq!(magnetic.checkpoint().unwrap(), before);
+}
+
+#[test]
+fn trace_contact_restart_on_sliding_faces() {
+    let c = Config {
+        orbit: OrbitalShear3 {
+            rate: 1.,
+            shear: 1.5,
+        },
+        ..config()
+    };
+    let law = Transport {
+        viscosity: 0.001,
+        conductivity: 0.06,
+        resistivity: 0.,
+    };
+    let mut sim = ShearingBox::new_with_transport(
+        c,
+        Disc {
+            beta: Some(20.),
+            ..disc()
+        },
+        law,
+        |[x, y, _]| Initial {
+            peculiar: [0.125, 0.2 * (x + y).sin(), 0.],
+            ..gas(0.5 + 0.25 * (x + 3.5) + 0.05 * y)
+        },
+    )
+    .unwrap();
+    let mut legacy = sim.clone();
+    for _ in 0..4 {
+        let mut restart = ShearingBox::restart(&sim.checkpoint().unwrap()).unwrap();
+        let step = sim
+            .step_trace_contact_dyadic(DT, 0, |_| Err("unexpected retry".into()))
+            .unwrap();
+        let work = restart
+            .observe_step(DT, AverageFlux::TraceContact, None)
+            .unwrap();
+        assert_eq!(step.work, work);
+        assert_eq!(sim.checkpoint().unwrap(), restart.checkpoint().unwrap());
+        let d = sim.diagnostics().unwrap();
+        assert!(d.budget.iter().all(|v| v.abs() < 1e-10));
+        assert!(d.minimum_density > 0. && d.minimum_pressure > 0.);
+        legacy.step_contact(DT).unwrap();
+    }
+    assert_ne!(sim.checkpoint().unwrap(), legacy.checkpoint().unwrap());
+    // The branch choice is an instruction per interval, never hidden state.
+    let mut reset = ShearingBox::restart(&sim.checkpoint().unwrap()).unwrap();
+    reset.step_contact_with_work(DT).unwrap();
+    sim.step_contact(DT).unwrap();
+    assert_eq!(sim.checkpoint().unwrap(), reset.checkpoint().unwrap());
+}

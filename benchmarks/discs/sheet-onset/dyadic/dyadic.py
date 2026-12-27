@@ -23,11 +23,11 @@ MIN_DT = 2**-16
 HASH = re.compile("[0-9a-f]{64}")
 
 
-def packet(directory, job, binary, name, mode, cap, end):
+def packet(directory, job, binary, name, mode, cap, end, *, trace=False, prefix=""):
     """Stream each capture, retaining only a pair of earlier/current lines for prefix comparison."""
-    key = f"{name}-{mode}-{cap}-{end}"
+    key = f"{prefix}{name}-{mode}-{cap}-{end}"
     path = directory / (key + ".txt.gz")
-    args = ["timeout", "5400", "./solver", "dyadic", name, mode, str(cap), str(end)]
+    args = ["timeout", "5400", "./solver", "trace" if trace else "dyadic", name, mode, str(cap), str(end)]
     lfs = job["trailing_lfs_removed"]
     require(job["return_code"] == 0 and job["inputs"] == {"solver": binary}
             and job["args"] == args and job["threads"] == job["cpu"] == 1
@@ -189,9 +189,10 @@ def finish(stream, digest):
             "changed checkpoint or trailing records")
 
 
-def read(stream, name, mode, cap, end, binary, original, previous=None):
+def read(stream, name, mode, cap, end, binary, original, previous=None, *, trace=False):
     def header(stop):
-        return f"SHEET_DYADIC_V1 {name} {mode} {cap} {stop} {binary}\n"
+        tag = "SHEET_TRACE_V1" if trace else "SHEET_DYADIC_V1"
+        return f"{tag} {name} {mode} {cap} {stop} {binary}\n"
 
     require(next(stream, "") == header(end) and ((previous is None) == (end == 6)), "header or history")
     if previous is not None:
@@ -226,7 +227,7 @@ def read(stream, name, mode, cap, end, binary, original, previous=None):
                 finish(previous, match[1])
                 previous = None
     finish(stream, checkpoints[end])
-    if cap == 256:
+    if cap == 256 and not trace:
         clock.baseline(name, mode)
     intervals = windows(rows, gamma, end)
     contrast = {k: [r[k+"_max"]/r[k+"_min"] for r in rows] for k in ("rho", "p")}

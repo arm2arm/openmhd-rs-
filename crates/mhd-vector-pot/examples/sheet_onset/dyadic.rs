@@ -106,7 +106,7 @@ fn record(
     .map_err(|e| e.to_string())
 }
 
-pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str) -> Result<(), String> {
+pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str, trace: bool) -> Result<(), String> {
     let case = Case::parse(name, mode, end)?;
     let mut clock = Clock::new(cap)?;
     let mut sim = case.start(N)?;
@@ -115,9 +115,14 @@ pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str) -> Result<(), St
         .and_then(std::fs::read)
         .map_err(|e| e.to_string())?;
     let mut out = BufWriter::new(std::io::stdout().lock());
+    let header = if trace {
+        "SHEET_TRACE_V1"
+    } else {
+        "SHEET_DYADIC_V1"
+    };
     writeln!(
         out,
-        "SHEET_DYADIC_V1 {name} {mode} {cap} {end} {}",
+        "{header} {name} {mode} {cap} {end} {}",
         digest(&executable)
     )
     .map_err(|e| e.to_string())?;
@@ -125,11 +130,14 @@ pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str) -> Result<(), St
     record(&mut out, &sim, &clock, &mut blend)?;
     let goal = TICKS * case.end as u32;
     while clock.ticks < goal {
-        let trial = sim
-            .step_contact_dyadic_traced(clock.ceiling(), clock.stride.trailing_zeros(), |r| {
-                reject(&mut out, clock.steps + 1, r)
-            })
-            .map_err(|e| format!("step {} at tick {}: {e}", clock.steps + 1, clock.ticks))?;
+        let report = |r: &ContactRejection| reject(&mut out, clock.steps + 1, r);
+        let depth = clock.stride.trailing_zeros();
+        let trial = if trace {
+            sim.step_trace_contact_dyadic(clock.ceiling(), depth, report)
+        } else {
+            sim.step_contact_dyadic_traced(clock.ceiling(), depth, report)
+        }
+        .map_err(|e| format!("step {} at tick {}: {e}", clock.steps + 1, clock.ticks))?;
         clock.commit(trial.dt, sim.snapshot().time, trial.rejected.len())?;
         accepted(&mut out, clock.steps, &trial)?;
         blend.observe_interval(trial.work, trial.dt)?;

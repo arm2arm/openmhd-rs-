@@ -128,6 +128,29 @@ impl ShearingBox {
         &mut self,
         cap: f64,
         max_halvings: u32,
+        on_rejection: impl FnMut(&ContactRejection) -> Result<(), String>,
+    ) -> Result<ContactStep, String> {
+        self.contact_interval(cap, max_halvings, AverageFlux::Contact, on_rejection)
+    }
+
+    /// Opt in to sensing unresolved density and pressure jumps between
+    /// clamped face traces. Retains the shared conservative contact flux,
+    /// scope, clock and rejection semantics of [Self::step_contact_dyadic_traced].
+    /// The caller selects the sensor again on the next step or after restart.
+    pub fn step_trace_contact_dyadic(
+        &mut self,
+        cap: f64,
+        max_halvings: u32,
+        on_rejection: impl FnMut(&ContactRejection) -> Result<(), String>,
+    ) -> Result<ContactStep, String> {
+        self.contact_interval(cap, max_halvings, AverageFlux::TraceContact, on_rejection)
+    }
+
+    fn contact_interval(
+        &mut self,
+        cap: f64,
+        max_halvings: u32,
+        averages: AverageFlux,
         mut on_rejection: impl FnMut(&ContactRejection) -> Result<(), String>,
     ) -> Result<ContactStep, String> {
         let start = self.snapshot.time;
@@ -137,7 +160,7 @@ impl ShearingBox {
         let mut dt = cap;
         loop {
             let mut trace = StageTrace::default();
-            let result = trial.observe_step(dt, AverageFlux::Contact, Some(&mut trace));
+            let result = trial.observe_step(dt, averages, Some(&mut trace));
             let times = [start, start + dt, start + 0.5 * dt];
             match result {
                 Ok(work) => {

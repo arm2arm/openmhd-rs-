@@ -525,6 +525,15 @@ fn pressure_slope(i: usize, plane: usize, dz: f64, q: &[Primitive], field: &Fiel
 enum AverageFlux {
     Rusanov,
     Contact,
+    TraceContact,
+}
+
+// For a step between two constant plateaux the two centred linear
+// reconstructions leave half the original jump at the face. Restore
+// that jump, but never turn up diffusion above the cell sensor. An
+// affine profile has identical traces even on a slanted sheet face.
+fn unresolved_jump(a: f64, b: f64, left: f64, right: f64) -> f64 {
+    (b - a).abs().min(2. * (right - left).abs()) / (a + b)
 }
 
 impl Config {
@@ -609,8 +618,18 @@ impl Config {
                     0.
                 };
                 let jump = |a: f64, b: f64| ((b - a) / (a + b) - expected).abs();
-                let sensor =
-                    jump(q[i].density, q[j].density).max(jump(q[i].pressure, q[j].pressure));
+                let sensor = if averages == AverageFlux::TraceContact {
+                    unresolved_jump(q[i].density, q[j].density, left.density, right.density).max(
+                        unresolved_jump(
+                            q[i].pressure,
+                            q[j].pressure,
+                            left.pressure,
+                            right.pressure,
+                        ),
+                    )
+                } else {
+                    jump(q[i].density, q[j].density).max(jump(q[i].pressure, q[j].pressure))
+                };
                 let weight = ((9. * sensor - 1.) * 0.5).clamp(0., 1.).powi(2);
                 if weight > 0. {
                     let average = |k: usize| Primitive {
@@ -619,7 +638,7 @@ impl Config {
                     };
                     let solve_average = match averages {
                         AverageFlux::Rusanov => riemann_rusanov,
-                        AverageFlux::Contact => riemann,
+                        AverageFlux::Contact | AverageFlux::TraceContact => riemann,
                     };
                     let low = solve_average(eos, average(i), average(j), f.normal, [0.; 3])?;
                     for (v, base) in row[..8]
@@ -806,7 +825,7 @@ impl ShearingBox {
     ) -> Result<(), String> {
         let s = &self.snapshot;
         let c = s.config;
-        if averages == AverageFlux::Contact
+        if averages != AverageFlux::Rusanov
             && (!s.disc.regularize
                 || !matches!(s.disc.gravity, Gravity::Sheet(_))
                 || c.vertical_speed != 0.
