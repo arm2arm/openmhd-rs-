@@ -1,0 +1,44 @@
+{
+  "failure": {
+    "case": "thermal",
+    "view": "edge",
+    "first_myr": 435,
+    "tau_550_limit": 50,
+    "tau_550_max": 54.4375431,
+    "rays_above_limit": 215,
+    "error": "One of the requested xi is out of bounds in dimension 2",
+    "log_sha256": "039a94e65add900c9db3c47536670aa9181e7fc1200c45da55aa022a20c25fbb"
+  },
+  "extension": {
+    "tau_550_max": 250,
+    "additional_samples": 1200,
+    "grid": "log1p(tau)",
+    "bc03_half_grid_log_error": 0.001584326685311055,
+    "error_limit": 0.003
+  },
+  "narrow_band_control": {
+    "workflow": "oc3-wf5-depth-r1-narrow.1",
+    "exit": 0,
+    "threads": 1,
+    "memory": "4Gi",
+    "log_sha256": "86673a9b8b77ddb02fc2b034f580097fa91b1ee521e67f6066a45c8b04488469",
+    "receipt_sha256": "ff6f7ff2a557ebf7d5e738a0798c502f61688bf65ad7c17050f98480e2164b94",
+    "source_sha256": {
+      "dust.py": "f38fabfeaf5d5bb04aaacd9c5c19deb9543c9f04d4580df594d842184e968a2c",
+      "fivefold/test_depth.py": "ea4df077d73090ebd1bd0635f479762e235db2dc173953c533f29914253253ad"
+    },
+    "max_abs_log_error": 8.6779253e-05
+  },
+  "original_500_myr_sha256": {
+    "kinetic": {
+      "0500.json": "683985f0fddbbeb1c7efa8b04386a9b588761adfdbf94df4b1de6e26f69ad5e3",
+      "face-0500.png": "9f23903a1a1f59602e1e294167460c4e7af1ece9ac463bbbb93880fbb0e10b9a",
+      "edge-0500.png": "bf0835253c1e7005a871ce00d98bea35f26301d452d2f061e918cf269463a835"
+    },
+    "thermal": {
+      "0500.json": "b9a5b5d6c1924d273f7f36884b5bfadfd8858eef53dbf3ec3e9d960b4107179d",
+      "face-0500.png": "01124f5d955fcccac6295f90c75a9c08f5eb09048a24e0c859cd12e07ae83c5a",
+      "edge-0500.png": "92291e3f92e5ce59a0737ea2021871b568167fbf7a4bcbb971c877279ce547e0"
+    }
+  }
+}

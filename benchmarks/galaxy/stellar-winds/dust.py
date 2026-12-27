@@ -39,9 +39,15 @@ def extinction(path):
     return opacity
 
 
-def transmission(directory, opacity):
+def transmission(directory, opacity, *, extended=False):
     """Integrate attenuated SSP spectra over each complete photon response."""
-    depth = np.linspace(0, np.log1p(50.), 481)
+    # The fivefold thermal disc reaches beyond the original optical grid.
+    # Preserve every existing node and integrate the extra band weights
+    # separately so the original matrix products keep their exact shape.
+    blocks = [np.linspace(0, np.log1p(50.), 481)]
+    if extended:
+        blocks.append(np.linspace(np.log1p(50.), np.log1p(250.), 1201)[1:])
+    depth = np.concatenate(blocks)
     grids = []
     with tarfile.open(directory/"bc03.tar.gz") as archive, zipfile.ZipFile(directory/"UVIS.zip") as filters:
         for i, z in enumerate(light.Z_GRID):
@@ -51,11 +57,12 @@ def transmission(directory, opacity):
                 weights = light.bands(wave, filters)
                 support = np.any(weights > 0, axis=1)
                 k = opacity(wave[support]*1.e-4)/opacity(.55)
-                atten = np.exp(-k[:, None]*np.expm1(depth))
+                atten = [np.exp(-k[:, None]*np.expm1(block)) for block in blocks]
             np.testing.assert_array_equal(wave, wavelength)
             np.testing.assert_array_equal(time, ages)
-            grid = np.stack([sed[:, support] @ (atten*w[support, None])
-                             for w in weights.T], axis=-1)
+            band_blocks = [np.stack([sed[:, support] @ (a*w[support, None])
+                                     for w in weights.T], axis=-1) for a in atten]
+            grid = np.concatenate(band_blocks, axis=1)
             np.testing.assert_allclose(grid[:, 0], sed @ weights, rtol=5.e-13, atol=0)
             if not (np.all(grid > 0) and np.all(np.diff(grid, axis=1) < 0)):
                 raise ValueError("band light must decrease with column")

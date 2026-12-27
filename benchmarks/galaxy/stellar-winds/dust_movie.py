@@ -25,7 +25,7 @@ def setup(filters, curve):
     global luminosity, attenuate, depth_per_column
     luminosity = light.model(filters)
     opacity = extinction(curve)
-    attenuate, _ = transmission(filters, opacity)
+    attenuate, _ = transmission(filters, opacity, extended=True)
     depth_per_column = SURFACE_CGS * opacity(.55)
 
 

@@ -1,16 +1,17 @@
-# OpenMHD-RS manuscript (v23, 27 December 2026)
+# OpenMHD-RS manuscript (v24, 27 December 2026)
 
 [Read the paper](main.pdf) · [Changes](CHANGES.md) · [Open editorial items](REVIEW.md)
 
-This 87-page methods and verification draft uses the plain LaTeX article class
+This 88-page methods and verification draft uses the plain LaTeX article class
 (11pt, A4). The [3D wave matrix](../../benchmarks/m2/deforming-ladder/c4/README.md)
 is in §3, the [magnetic timings](../../benchmarks/m2/shared-solve/README.md) in §4.1
 and the [dust profiles and Voronoi sections](../../benchmarks/discs/dust-layers/README.md) in §8.4.
 The three large gas boxes in §5 have no star formation. The separate
 [expanding-box controls](../../benchmarks/cosmology/k08/README.md) in §5.5 use manufactured gas,
 new stars and a black hole. Sections 7.7–7.8 measure [flow above a barred
-disc](../../benchmarks/galaxy/stellar-winds/README.md) and follow its stellar
-light through dust to a mock Hubble detector. The star-forming galaxies
+disc](../../benchmarks/galaxy/stellar-winds/README.md) at the original and
+[fivefold sampling](../../benchmarks/galaxy/stellar-winds/fivefold/README.md)
+and follow the original pair's light through dust to a mock Hubble detector. The star-forming galaxies
 in §7 and the discs in §8 have no magnetic field. The independent
 [magnetic box](../../benchmarks/discs/magnetic-disc/RECOVERY.md) in §3.8
 tests linear growth, heat accounting and nonlinear transport. The
@@ -35,13 +36,13 @@ latexmk -pdf -interaction=nonstopmode main.tex
 
 Sources: `main.tex` + `sections/*.tex`; figures in `figures/`; bibliography in
 `references.bib` and `references_kg.bib`. The build cites 134 keys. `kg_keys.json` maps knowledge-graph keys
-to bibliography keys. `main.pdf` is the v23 build (87 pages) and `main.bbl` its bibliography.
+to bibliography keys. `main.pdf` is the v24 build (88 pages) and `main.bbl` its bibliography.
 
 Figures 37–39 use the checked-in linear-map reductions and previews in
 [`stellar-winds`](../../benchmarks/galaxy/stellar-winds/README.md#from-stellar-spectra-to-camera-images).
 Build from this checkout so LaTeX can read the original figures there.
 Use `python3 -B data/update_starlight.py --check` to compare Tables 16 and
-17 against the wind histories and the two transfer records. Omit
+17 against all four wind histories and the two transfer records. Omit
 `--check` to update the marked rows.
 
 Figure 40 is a schematic drawn by `figures/make_domain.py`. Figures 44 and 45 use
