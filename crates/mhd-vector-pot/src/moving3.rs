@@ -2173,6 +2173,20 @@ impl PeriodicMhd3 {
         work: &[f64],
     ) -> Result<()> {
         self.require_unmagnetized_kick()?;
+        self.kick_fixed_mhd_with_work(acceleration, duration, work)
+    }
+
+    /// Apply a synchronized fixed-mesh impulse and an integrated total-energy
+    /// increment per cell. The supplied work replaces the kinetic-only increment.
+    /// Magnetic state and clock stay fixed. As for the ordinary kick, require
+    /// total-energy closure and rebuild the primitive state and staged rates
+    /// before committing any change, including the source budget.
+    pub fn kick_fixed_mhd_with_work(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        work: &[f64],
+    ) -> Result<()> {
         if work.len() != self.state.len() || work.iter().any(|w| !w.is_finite()) {
             return Err("invalid gas work or count".into());
         }
@@ -3807,6 +3821,66 @@ mod tests {
         } else {
             sim
         }
+    }
+
+    #[test]
+    fn fixed_mhd_supplied_work_updates_energy_and_restart() -> Result<()> {
+        let mut gas = dual_wave(ObliqueWave3::Travelling, false);
+        let old = gas.cells().to_vec();
+        let field = gas.field().to_vec();
+        let n = old.len();
+        let dt = 1. / 256.;
+        let acceleration = vec![[1., -0.5, 0.]; n];
+        let work: Vec<_> = (0..n).map(|i| (i as f64 - 28.) * 1e-8).collect();
+        gas.kick_fixed_mhd_with_work(&acceleration, dt, &work)?;
+        assert_eq!(gas.time(), 0.);
+        assert_eq!(gas.field(), field);
+        for (i, (a, b)) in old.iter().zip(gas.cells()).enumerate() {
+            assert_eq!(a.potential, b.potential);
+            assert_eq!(a.phi, b.phi);
+            let mut q = a.conserved;
+            for k in 0..3 {
+                q[k + 1] += q[0] * (dt * acceleration[i][k]);
+            }
+            q[4] += work[i];
+            assert_eq!(b.conserved, q);
+        }
+        let bytes = gas.checkpoint_bytes(b"work")?;
+        let (mut restored, _) = PeriodicMhd3::from_checkpoint(&bytes)?;
+        assert_eq!(bytes, restored.checkpoint_bytes(b"work")?);
+        gas.step(1. / 4096.)?;
+        restored.step(1. / 4096.)?;
+        assert_eq!(gas.checkpoint_bytes(&[])?, restored.checkpoint_bytes(&[])?);
+        Ok(())
+    }
+
+    #[test]
+    fn fixed_mhd_invalid_work_rolls_back() -> Result<()> {
+        let mut gas = dual_wave(ObliqueWave3::Travelling, false);
+        let saved = gas.checkpoint_bytes(&[])?;
+        let n = gas.cells().len();
+        let g = vec![[1., 0., 0.]; n];
+        let dt = 1. / 256.;
+        let mut work = vec![0.; n];
+        assert!(
+            gas.kick_fixed_unmagnetized_gas_with_work(&g, dt, &work)
+                .is_err()
+        );
+        assert!(gas.kick_fixed_mhd_with_work(&g, dt, &work[1..]).is_err());
+        assert!(gas.kick_fixed_mhd_with_work(&g[1..], dt, &work).is_err());
+        assert!(gas.kick_fixed_mhd_with_work(&g, 0., &work).is_err());
+        for bad in [
+            f64::NAN,
+            f64::INFINITY,
+            -2. * gas.cells()[n - 1].conserved[4],
+        ] {
+            work[n - 1] = bad;
+            assert!(gas.kick_fixed_mhd_with_work(&g, dt, &work).is_err());
+            assert_eq!(saved, gas.checkpoint_bytes(&[])?);
+        }
+        let mut dual = dual_wave(ObliqueWave3::Travelling, true);
+        assert!(dual.kick_fixed_mhd_with_work(&g, dt, &vec![0.; n]).is_err());
+        Ok(())
     }
 
     #[test]

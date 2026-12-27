@@ -11,6 +11,10 @@
 //! resolution and global clock at the same final time of 1/8.
 //! `--spin-zero NAME N 32 --surface FILE` removes the guide and its energy
 //! while retaining the rotating MHD update and paired field scale.
+//! `--isolated RULE SEED SPIN N --surface FILE --work FILE` couples the same
+//! periodic gas to isolated gravity, with kinetic or face-integrated work.
+#[path = "gas_blob/isolated.rs"]
+mod isolated;
 #[path = "gas_blob/moving.rs"]
 mod moving;
 #[path = "gas_blob/surface.rs"]
@@ -184,8 +188,8 @@ fn centroid(cell: &moving_mesh::three_d::CellGeometry3) -> Vec3 {
     std::array::from_fn(|k| cell.generator.position[k] + cell.centroid_offset[k])
 }
 
-fn forces(mesh: &ParticleMesh, gas: &PeriodicMhd3, uniform: bool) -> Result<Vec<Vec3>> {
-    let particles = gas
+fn particles(gas: &PeriodicMhd3, uniform: bool) -> Result<Vec<ComovingParticle>> {
+    Ok(gas
         .geometry()
         .cells()
         .iter()
@@ -204,8 +208,11 @@ fn forces(mesh: &ParticleMesh, gas: &PeriodicMhd3, uniform: bool) -> Result<Vec<
                 SCALE_FACTOR,
             )
         })
-        .collect::<std::result::Result<Vec<_>, _>>()?;
-    Ok(mesh.forces(&particles, G)?)
+        .collect::<std::result::Result<Vec<_>, _>>()?)
+}
+
+fn forces(mesh: &ParticleMesh, gas: &PeriodicMhd3, uniform: bool) -> Result<Vec<Vec3>> {
+    Ok(mesh.forces(&particles(gas, uniform)?, G)?)
 }
 
 fn core_average(gas: &PeriodicMhd3, vectors: impl IntoIterator<Item = Vec3>) -> (f64, f64) {
@@ -326,6 +333,23 @@ impl Budget {
     }
 
     fn kick(&mut self, gas: &mut PeriodicMhd3, acceleration: &[Vec3]) -> Result<()> {
+        self.source(gas, acceleration, None, None)
+    }
+
+    fn source(
+        &mut self,
+        gas: &mut PeriodicMhd3,
+        acceleration: &[Vec3],
+        supplied: Option<&[f64]>,
+        mut receipt: Option<&mut [f64]>,
+    ) -> Result<()> {
+        if receipt
+            .as_ref()
+            .is_some_and(|r| r.len() != gas.cells().len())
+            || (self.seed == Seed::Gas && supplied.is_some())
+        {
+            return Err("invalid gas-blob work request".into());
+        }
         let before = gas.cells().to_vec();
         let h = self.grid.dt() / 2.;
         if self.seed == Seed::Gas {
@@ -333,7 +357,11 @@ impl Budget {
         } else {
             let time = gas.time();
             let field = gas.field().to_vec();
-            gas.kick_fixed_mhd(acceleration, h)?;
+            if let Some(work) = supplied {
+                gas.kick_fixed_mhd_with_work(acceleration, h, work)?;
+            } else {
+                gas.kick_fixed_mhd(acceleration, h)?;
+            }
             if gas.time() != time
                 || gas.field() != field
                 || before
@@ -345,13 +373,23 @@ impl Budget {
             }
         }
         let mut l1_error = 0.;
-        for ((old, new), &g) in before.iter().zip(gas.cells()).zip(acceleration) {
+        for (i, ((old, new), &g)) in before.iter().zip(gas.cells()).zip(acceleration).enumerate() {
             let (old, new) = (old.conserved, new.conserved);
             if old[0] != new[0] {
                 return Err("gas kick changed a cell mass".into());
             }
             let mean_velocity = std::array::from_fn(|k| (old[k + 1] + new[k + 1]) / (2. * old[0]));
-            let work = old[0] * h * dot(g, mean_velocity);
+            let work = supplied.map_or_else(|| old[0] * h * dot(g, mean_velocity), |w| w[i]);
+            if let Some(out) = receipt.as_deref_mut() {
+                // Record the increment added by the kick before rounding it
+                // into total energy. The kinetic budget above uses mean v.
+                let twice_kinetic = |q: Conservative| {
+                    let p = [q[1], q[2], q[3]];
+                    dot(p, p.map(|x| x / q[0]))
+                };
+                out[i] = supplied
+                    .map_or_else(|| 0.5 * (twice_kinetic(new) - twice_kinetic(old)), |w| w[i]);
+            }
             self.work += work;
             l1_error += (new[4] - old[4] - work).abs();
         }
@@ -500,15 +538,19 @@ fn run_case(
     if let Some(out) = &mut frames {
         out.flush()?;
     }
+    finish(&gas, &budget, initial_core_mass)
+}
+
+fn finish(gas: &PeriodicMhd3, budget: &Budget, initial_core_mass: f64) -> Result<()> {
     let (core_mass, core_inward_speed) =
-        core_average(&gas, gas.primitives().iter().map(|q| q.velocity));
+        core_average(gas, gas.primitives().iter().map(|q| q.velocity));
     println!("time {}", gas.time());
     println!("initial_core_mass {initial_core_mass}");
     println!("core_mass {core_mass}");
     println!("core_inward_speed {core_inward_speed}");
     budget.print();
-    if seed != Seed::Gas {
-        magnetic_endpoint(&gas, &budget)?;
+    if budget.seed != Seed::Gas {
+        magnetic_endpoint(gas, budget)?;
     }
     Ok(())
 }
@@ -578,6 +620,7 @@ impl<'a> SpinRun<'a> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
+        [arg, options @ ..] if arg == "--isolated" => isolated::run(options)?,
         [arg] if arg.starts_with("moving-") => moving::run(arg)?,
         [arg] if arg == "--registration" => print_parameters(LEGACY),
         [arg, ..]
