@@ -90,10 +90,11 @@ def main():
             json.dump(data, f, indent=2)
             f.write("\n")
     check(stage, read(path), build_only)
+    label = {"owners": "neighbour selection", "qr": "QR"}.get(stage, stage)
     if build_only:
-        print(f"The {stage} preflight verified all {len(names)} test names and the executable digest.")
+        print(f"The {label} preflight verified all {len(names)} test names and the executable digest.")
     else:
-        print(f"All {len(names)} individual {stage} controls passed on the preflighted binary.")
+        print(f"All {len(names)} individual {label} controls passed on the preflighted binary.")
 
 
 if __name__ == "__main__":

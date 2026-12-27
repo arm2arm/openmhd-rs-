@@ -215,7 +215,14 @@ per completed job. Preflight alone supplies no numerical verdict.
 
 <!-- replay: python3 serial_controls.py owners --build-only -->
 
-The owners preflight verified all 8 test names and the executable digest.
+The neighbour selection preflight verified all 8 test names and the executable digest.
+
+The [owner receipts](records/serial/owners.json) were retrieved after
+the initial polling window ended. No repeat submissions were needed.
+
+<!-- replay: python3 serial_controls.py owners -->
+
+All 8 individual neighbour selection controls passed on the preflighted binary.
 
 <!-- replay: python3 serial_controls.py trace --build-only -->
 
@@ -234,7 +241,16 @@ test target on the third, separately built executable.
 
 <!-- replay: python3 serial_controls.py qr --build-only -->
 
-The qr preflight verified all 9 test names and the executable digest.
+The QR preflight verified all 9 test names and the executable digest.
+
+The [QR receipts](records/serial/qr.json) cover both unscaled inverse
+controls, rank and condition decisions, and the five decision injections.
+The scaled-fit submission lacked its final acknowledgement. Its original
+run completed and the returned receipt verified.
+
+<!-- replay: python3 serial_controls.py qr -->
+
+All 9 individual QR controls passed on the preflighted binary.
 
 ### Rejecting hidden maps
 
@@ -271,3 +287,17 @@ no verdict. The full audit still requires all 76 cases.
 
 Of 76 controls, 65 have verified receipts, with 33 allowed exports and 32 intended rejections.
 Missing controls are `decision-duplicate`, `decision-extra`, `decision-nonfinite`, `decision-underflow`, `kappa-Z-proof`, `kappa-omit-null`, `rho-proof-duplicate`, `rho-wrong-bounds`, `zero-empty-row`, `zero-raw-map`, `zero-scale-proof`.
+
+The remaining eleven reports subsequently arrived. The
+[complete archive](records/export-controls.json.xz) retains every
+baseline, tested export, changed reference where applicable, report
+and receipt. Its SHA-256 is
+`7d1cc67fc79b99e60ab4b8f7666b09a6de79c88be9370fe2a2b6cba10cc1757d`.
+
+<!-- replay: python3 export_records.py controls -->
+
+All 34 accepted and 42 deliberately malformed exports gave the registered outcomes.
+
+This closes the rejected-export schema controls. The failed attempts
+inside successful retries still require their own guard. No compiled
+physical fit has been compared with a reference here.
