@@ -1,7 +1,7 @@
 //! Two starting caps for the same finite-amplitude sheet. Keep each halving
 //! for the rest of the trajectory and preserve every rejected stage.
 use super::{
-    Blend, COLUMNS, Case, N, USAGE, cadence, digest, numbers, sample, verified_checkpoint,
+    Blend, COLUMNS, Case, N, USAGE, cadence, digest, numbers, sample, verified_checkpoint, work,
 };
 use mhd_vector_pot::shearing::{ContactRejection, ContactStep, ShearingBox, StageLimit};
 use std::io::{BufWriter, Write};
@@ -14,6 +14,7 @@ pub(super) enum Series {
     Dyadic,
     Trace,
     Cadence,
+    Work,
 }
 
 impl Series {
@@ -22,6 +23,7 @@ impl Series {
             ("dyadic", "6" | "12" | "18") => Ok(Self::Dyadic),
             ("trace", "6") => Ok(Self::Trace),
             ("cadence", "6" | "12" | "18") => Ok(Self::Cadence),
+            ("stage-work", "18") => Ok(Self::Work),
             _ => Err(USAGE.into()),
         }
     }
@@ -30,8 +32,15 @@ impl Series {
         match self {
             Self::Dyadic => "SHEET_DYADIC_V1",
             Self::Trace => "SHEET_TRACE_V1",
-            Self::Cadence => "SHEET_CADENCE_V1",
+            Self::Cadence | Self::Work => "SHEET_CADENCE_V1",
         }
+    }
+
+    fn case(self, name: &str, mode: &str, end: &str) -> Result<Case, String> {
+        if self == Self::Work && (mode != "axis" || end != "18") {
+            return Err(USAGE.into());
+        }
+        Case::parse(name, mode, end)
     }
 }
 
@@ -141,7 +150,7 @@ pub(super) fn run(
     end: &str,
     series: Series,
 ) -> Result<(), String> {
-    let case = Case::parse(name, mode, end)?;
+    let case = series.case(name, mode, end)?;
     let mut clock = Clock::new(cap)?;
     let mut sim = case.start(N)?;
     let mut blend = Blend::default();
@@ -150,7 +159,8 @@ pub(super) fn run(
         .map_err(|e| e.to_string())?;
     let mut out = BufWriter::new(std::io::stdout().lock());
     let header = series.header();
-    let mut fine = (series == Series::Cadence).then(Blend::default);
+    let mut fine = matches!(series, Series::Cadence | Series::Work).then(Blend::default);
+    let mut ledger = (series == Series::Work).then(|| work::Ledger::new(&sim));
     writeln!(
         out,
         "{header} {name} {mode} {cap} {end} {}",
@@ -175,6 +185,9 @@ pub(super) fn run(
         clock.commit(trial.dt, sim.snapshot().time, trial.rejected.len())?;
         accepted(&mut out, clock.steps, &trial)?;
         blend.observe_interval(trial.work, trial.dt)?;
+        if let Some(ledger) = &mut ledger {
+            ledger.accept(clock.steps, trial.dt, trial.work)?;
+        }
         if let Some(fine) = &mut fine {
             fine.observe_interval(trial.work, trial.dt)?;
             let boundary = clock.ticks.is_multiple_of(TICKS / 64);
@@ -182,6 +195,11 @@ pub(super) fn run(
         }
         if clock.ticks.is_multiple_of(SAMPLE) {
             record(&mut out, &sim, &clock, &mut blend)?;
+            if let Some(ledger) = &mut ledger
+                && clock.ticks.is_multiple_of(TICKS)
+            {
+                ledger.record(&mut out, &sim)?;
+            }
             out.flush().map_err(|e| e.to_string())?;
         }
         if clock.ticks.is_multiple_of(6 * TICKS) {
@@ -203,6 +221,23 @@ pub(super) fn run(
 mod tests {
     use super::*;
     use mhd_vector_pot::shearing::StageWork;
+
+    #[test]
+    fn stage_work_requires_extended_axis() -> Result<(), String> {
+        let series = Series::parse("stage-work", "18")?;
+        assert!(series == Series::Work);
+        assert_eq!(series.header(), Series::Cadence.header());
+        for name in ["g2", "g53"] {
+            assert!(series.case(name, "axis", "18")?.phase.is_none());
+            for mode in ["lead", "phase"] {
+                assert!(series.case(name, mode, "18").is_err());
+            }
+        }
+        for end in ["6", "12", "018", "24"] {
+            assert!(Series::parse("stage-work", end).is_err());
+        }
+        Ok(())
+    }
 
     #[test]
     fn cadence_uses_registered_endpoints_and_trace_stays_short() {
