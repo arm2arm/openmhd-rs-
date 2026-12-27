@@ -51,3 +51,26 @@ source review, resource assessment and fresh preflight. It cannot
 establish whether the cells retain resolution during motion. The existing
 mass-based adaptation check, wall operators, all field measurements,
 matched controls and coupled gates are separate.
+
+## Site result
+
+The [independent review](VOLUME_GRADE_REVIEW.md) covers the test-only
+candidate at `5b9ea66a`. The [workflow records](layered/volume-budget.json)
+include the [immutable preflight](layered/volume-pilot.sh), each of the
+six controls and the [site proposal](layered/volume-cost.sh). The
+review found the mixed pitch transition and cube exhaustion covered
+only by source inspection. The earlier failed construction remains
+[on record](REDESIGN.md).
+
+<!-- replay: python3 volume_report.py -->
+
+All six atmosphere controls passed.
+The volume-based rule produced 403,775 atmospheric sites and 2,585,239 total gas sites.
+The ordered atmospheric coordinates have SHA-256 `183fd8efadcd860228713e217ee22bdb84e451bb5f3a642e15fb327bc993d6b3`.
+
+Both sampled input digests matched the [whole-disc check](LAYERED_DISC.md).
+The recorded site generation time for the test was 27.92 seconds.
+The number of gas sites below half the original mass target is unchanged.
+This permits preparation of a separate frame-zero diagnostic, with the
+site hashes checked before allocating any cells. No tessellation, mass
+assignment to the atmosphere or magnetic step took place in this job.
