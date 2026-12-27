@@ -48,12 +48,35 @@ def receipt(motion, run, binary):
     require(arch == "x86_64" and int(cores) > 0 and memory == "12884901888", "observed resources")
 
 
+def successful_rust_test(log, method):
+    """Rust --nocapture inserts the two strip measurements before its verdict."""
+    lines = log.strip().splitlines()
+    if (len(lines) < 4 or lines[0] != "running 1 test" or lines[-2] != ""
+            or not lines[-1].startswith("test result: ok. 1 passed; 0 failed; 0 ignored;")):
+        return False
+    header = "test "+method+" ... "
+    if method != "moving3::projection::strips::rectangular_strip_restart_and_screen_scale":
+        return lines[1:-2] == [header+"ok"]
+    if len(lines) != 6 or not lines[1].startswith(header) or lines[3] != "ok":
+        return False
+    strip = lines[1][len(header):].split()
+    screen = lines[2].split()
+    if (strip[:3] != ["STRIP", "16", "4"] or len(strip) != 9
+            or screen[:4] != ["SCREEN", "16", "4", "4"] or len(screen) != 9):
+        return False
+    try:
+        return all(math.isfinite(float(x)) for x in strip[3:]+screen[4:])
+    except ValueError:
+        return False
+
+
 def controls(directory, manifest):
     """Bind the required independent tests, their input bytes and actual success lines."""
     project = "moving3::projection::"
     methods = {
-        "fct27p": ["Full.test_"+key for key in ("prefix", "prefix_measurements", "cadence",
-                                               "common_times", "strokes", "receipt", "scoped_status")],
+        "fct27q": ["Full.test_"+key for key in ("prefix", "prefix_measurements", "cadence",
+                                               "common_times", "strokes", "receipt", "scoped_status",
+                                               "rust_diagnostics")],
         "fct27e": ["tests::"+key for key in (
             "full_rectangular_output_times", "full_rectangular_crossing_inputs",
             "registered_rectangular_inputs", "tube_checks_compiled_geometry_capacity",
@@ -72,7 +95,7 @@ def controls(directory, manifest):
     runs = manifest["runs"]
     expected = set()
     for group, tests in methods.items():
-        python = group == "fct27p"
+        python = group == "fct27q"
         cpu = 4 if group == "fct27w" else 1
         gib = 1 if python else 2
         for method in tests:
@@ -94,9 +117,8 @@ def controls(directory, manifest):
                 args = ["./solver", method, "--exact", "--nocapture"]
                 binary = "inclined-tube-tests" if group == "fct27e" else "mhd_vector_pot"
                 inputs = {"solver": manifest["binaries"][binary]}
-                valid = (re.fullmatch("[0-9a-f]{64}", inputs["solver"]) and "running 1 test" in log
-                         and "test "+method+" ... ok" in log
-                         and "test result: ok. 1 passed; 0 failed; 0 ignored;" in log)
+                valid = (re.fullmatch("[0-9a-f]{64}", inputs["solver"])
+                         and successful_rust_test(log, method))
             arch, cores, _, memory = run["resources"]
             require(valid and run["group"] == group and run["args"] == args and run["inputs"] == inputs
                     and run["return_code"] == 0 and run["cpu"] == run["threads"] == cpu

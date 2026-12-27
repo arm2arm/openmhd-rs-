@@ -1,0 +1,6 @@
+test_prefix_measurements (__main__.Full.test_prefix_measurements) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

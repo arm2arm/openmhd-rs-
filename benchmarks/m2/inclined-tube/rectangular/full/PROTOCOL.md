@@ -68,3 +68,21 @@ measurements only. From this directory use
     python3 -B full.py rows
 
 An unsuccessful physical check returns 1. Invalid evidence returns 2.
+
+## Preflight log repair before any full crossing
+
+The [seven original reader controls](initial-controls/provenance.json)
+passed. The preflight reader then rejected the strip control from
+the set of 15 successful Rust tests. With output capture disabled
+the test prints STRIP and SCREEN measurements between its name and
+the final ok. The first parser required ok on the line with the name.
+No full trajectory was submitted.
+
+Keep all Rust receipts. Check the exact name, single execution, both
+diagnostic records, their dimensions and finite values, followed by
+the separate verdict and the original successful harness summary.
+Keep the ordinary single-line format for every other test. Repeat
+the seven Python controls plus a new regression in group fct27q.
+Require these eight controls and a complete replay of the 15 Rust
+receipts and all prior short histories before launching. No numerical
+or solver change.

@@ -1,0 +1,6 @@
+test_common_times (__main__.Full.test_common_times) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

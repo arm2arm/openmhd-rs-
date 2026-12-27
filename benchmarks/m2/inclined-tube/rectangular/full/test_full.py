@@ -14,6 +14,20 @@ def history(fine):
 
 
 class Full(unittest.TestCase):
+    def test_rust_diagnostics(self):
+        method = "moving3::projection::strips::rectangular_strip_restart_and_screen_scale"
+        log = (f"\nrunning 1 test\ntest {method} ... STRIP 16 4 1 2 3 4 5 6\n"
+               "SCREEN 16 4 4 1 2 3 4 5\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured\n")
+        self.assertTrue(f.successful_rust_test(log, method))
+        for bad in (log.replace("STRIP", "OTHER"), log.replace(" 6\n", " inf\n"),
+                    log.replace("SCREEN", "STRIP"), log.replace("\nok\n", "\nFAILED\n"),
+                    log.replace("1 passed", "0 passed"), log.replace(method, "wrong")):
+            self.assertFalse(f.successful_rust_test(bad, method))
+        simple = log.replace(method, "ordinary").replace(
+            "STRIP 16 4 1 2 3 4 5 6\nSCREEN 16 4 4 1 2 3 4 5\n", "")
+        self.assertTrue(f.successful_rust_test(simple, "ordinary"))
+        self.assertFalse(f.successful_rust_test(log.replace(method, "ordinary"), "ordinary"))
+
     def test_prefix(self):
         body = "FRAME 128 0.06250\nC 0 1.0\n"
         tail = "S 129 0 1 1 0 0 0\n"
