@@ -51,7 +51,7 @@ and zero normal numerator on each of its three walls.
 | kernel | reject-plane | 1 |
 | kernel | value | 118 |
 
-### Grid references in progress
+### Grid references
 
 The [partial archive](records/grid-pending.tar.xz) from 27 December at
 10:13 UTC contains 32 of 33 grid references and both prerequisite
@@ -60,7 +60,7 @@ upload resumed on its original workflow. Another creation was retried
 after two service checks confirmed that no workflow existed. Both ran
 as run 1. The service still listed `om-aux-6e718766-stale-chart-sha256.1`
 as pending, with no start time or logs. Stop requests for that unstarted
-job were declined. Its chart digest rejection remains unobserved.
+job were declined. Its chart digest rejection was unobserved at that time.
 The full `grid` verifier still requires all 33. This snapshot cannot
 release an auxiliary operator or substitute for a candidate comparison.
 
@@ -74,6 +74,26 @@ release an auxiliary operator or substitute for a candidate comparison.
 | grid-pending | reject-coarsening | 1 |
 | grid-pending | requested-grid | 3 |
 | grid-pending | value | 15 |
+
+After the original remained pending for more than two hours, the
+unchanged workflow and packet ran as `om-aux-rescue-6e718766-stale-chart-sha256.1`.
+The receipt confirms the expected cache rejection for the stale chart.
+The [complete archive](records/grid.tar.xz) and [index](records/grid.json)
+retain one outcome per case. Any later original is separate evidence.
+
+<!-- replay: python3 records.py grid -->
+
+| Family | Reference disposition | Count |
+|:---|:---|---:|
+| grid | rebuild-identical | 1 |
+| grid | rebuilt | 1 |
+| grid | reject-cache | 12 |
+| grid | reject-coarsening | 1 |
+| grid | requested-grid | 3 |
+| grid | value | 15 |
+
+This completes the reference side of the auxiliary grid checks. It
+does not validate a compiled auxiliary velocity or a moving stage.
 
 ## Constrained fits
 

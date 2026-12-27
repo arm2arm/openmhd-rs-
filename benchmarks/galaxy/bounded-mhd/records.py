@@ -17,6 +17,8 @@ import tarfile
 
 
 HERE = Path(__file__).resolve().parent
+GRID_RETRY = "stale-chart-sha256"
+GRID_PACKET = "2fa946ab8143f059b36ec6a77297e4d84c4fce1dfa8243f261185b359c34da79"
 FAMILIES = {
     "kernel": ("auxiliary", "om-aux-6e718766-", 137),
     "grid": ("auxiliary", "om-aux-6e718766-", 33),
@@ -75,14 +77,26 @@ def read_tar(path):
         return data
 
 
+def workflow_name(family, case):
+    if family == "grid" and case == GRID_RETRY:
+        return "om-aux-rescue-6e718766-" + case
+    return FAMILIES[family][1] + case.lower()
+
+
 def collect(family, root, names):
     packet, prefix, _ = FAMILIES[family]
     files = {}
     for case in names:
         directory = root / case
+        if family == "grid" and case == GRID_RETRY:
+            directory = root.parent / "aux-rescue" / case
+            for key in ("reana.yaml", "packet.txz"):
+                require((directory / key).read_bytes() == (root / case / key).read_bytes(),
+                        "changed stalled submission " + key)
+            require(sha((directory / "packet.txz").read_bytes()) == GRID_PACKET, "retry packet")
         out = directory / "out"
         status, = read(directory / "status.last")
-        require(status["name"] == prefix + case.lower() and str(status["run_number"]) == "1"
+        require(status["name"] == workflow_name(family, case) and str(status["run_number"]) == "1"
                 and status["status"] == "finished", case)
         require((directory / "intent").read_text().strip() == status["name"], case)
         files[case + "/receipt"] = raw = (out / "receipt").read_bytes()
@@ -125,7 +139,7 @@ def verify(family, files, cases):
                 and info["mpmath"] == "1.3.0", "runtime")
     index = {}
     for case, expected in cases.items():
-        name = prefix + case.lower() + ".1"
+        name = workflow_name(family, case) + ".1"
         receipt = files[case + "/receipt"]
         require(receipt.rstrip().endswith(b"complete"), name)
         payload = files[case + "/reference.json"]

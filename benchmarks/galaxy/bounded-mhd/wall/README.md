@@ -117,7 +117,7 @@ These are engineering tests at fixed geometry. A separate harness still
 needs to measure the raw mirror solvers and committed bytes and compare
 all registered cases. The galaxy driver does not call this routine.
 
-## Candidate measurements in progress
+## Candidate measurements
 
 The [independent export review](../WALL_EXPORT_REVIEW.md) covers the
 adapter and serial wall solver at `cd6c23e3`. The x86_64 Rust 1.101.0
@@ -152,3 +152,16 @@ rollback bytes, the raw vectors, signed intermediate pressures, HLL
 fallbacks and the adapter output. The other five jobs exercise the full
 reducer on the original stream and four damaged copies. An unfinished
 observation, unexpected failure or missing negative control holds release.
+
+The original `minus-xp-0` remained pending without a start or a job.
+REANA declined the stop request. One new submission of the identical
+workflow and packet, `om-wall-rescue-cd6c23e-minus-xp-0.1`, returned
+the measurement. The [complete archive](exports.tar.xz) and its
+[index](exports.json) retain a single result per case. The collector
+checks the retry against the initial packet and workflow before sealing.
+The ordered [stream](candidates.jsonl) has SHA-256
+`c032405ec363858c4e8c7b277f3a51bdc9ba8a38cdc55ca28532852cf1b67391`.
+
+<!-- replay: python3 exports.py -->
+
+Verified 263 exports against the pinned requests and original receipts.

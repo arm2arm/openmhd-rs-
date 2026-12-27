@@ -15,6 +15,8 @@ PILOT = "9fc0adfcc5c6fb38ef5d325eb5c5b4622086beda2a441a0d5e122ac13b61aa82"
 REQUESTS = "b5b6fd9dfd1b8509e9a18f0569b54a0dbd31d388be319db2e574c3690f3e993d"
 PREFIX = "om-wall-run-cd6c23e-"
 RETRY = "ten-xp-2"
+RESCUE = "minus-xp-0"
+RESCUE_PACKET = "f35f87cc49b91d80dffe8117d150ad967c5ffa34565cb2933aa82ba7230284ce"
 IMAGE = "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
 FILES = {"wire", "raw", "stderr", "states.json", "state_before", "state_after",
          "ledgers_before", "ledgers_after", "candidate.json", "request.json"}
@@ -30,6 +32,8 @@ def require(value, label):
 
 
 def expected_workflow(name):
+    if name == RESCUE:
+        return "om-wall-rescue-cd6c23e-" + name + ".1"
     prefix = "om-wall-retry-cd6c23e-" if name == RETRY else PREFIX
     return prefix + name + ".1"
 
@@ -50,6 +54,11 @@ def gather(root, requests):
     with tarfile.open(fileobj=payload, mode="w:xz") as archive:
         for name in ["preflight", *requests]:
             directory = (root.parent / "wall-retry" if name == RETRY else root) / name
+            if name == RESCUE:
+                directory = root.parent / "wall-rescue" / name
+                for key in ("reana.yaml", "packet.txz"):
+                    require((directory / key).read_bytes() == (root / name / key).read_bytes(),
+                            "changed stalled submission " + key)
             out = directory / "out"
             workflow = (directory / "intent").read_text().strip() + ".1"
             require(workflow == expected_workflow(name), name)
@@ -99,6 +108,8 @@ def read_exports(blob, records, requests):
     for name in ["preflight", *requests]:
         index = records[name]
         require(index["workflow"] == expected_workflow(name), name)
+        if name == RESCUE:
+            require(index["packet"] == RESCUE_PACKET, "resubmitted wall packet")
         require(index["image"] == IMAGE, name)
         files = {k: all_files[name + "/" + k] for k in index["files"]}
         require(all(sha(v) == index["files"][k] for k, v in files.items()), name)
