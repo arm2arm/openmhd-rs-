@@ -1,7 +1,7 @@
 //! Frame zero only. The test binary has no option to advance this state.
-use super::{GradedError, MAX_ATMOSPHERE, fill_with, volume_envelope};
+use super::{GradedError, MAX_ATMOSPHERE, columns_then_fill, fill_with, volume_envelope};
 use crate::{
-    gas::{Conserved, Motion},
+    gas::{Conserved, Gas, Motion},
     magnetic::{
         Potential, Toroidal,
         resolution::{
@@ -25,6 +25,15 @@ const CENTRED_BODIES: &str = "8d52ab3d96039b1982f536bf87d4eeedcc348fdbbc6b13b0c7
 const PLACED_BODIES: &str = "dd994e2e691df5f43c1553c71726c80355e0b361838e4f232a9f4771dc72e34f";
 const CENTRED_GAS: &str = "5e9a8dcef111a2ec266bf0e64b4317a837472c71d153d11844f4cf50377efdfd";
 const ATMOSPHERE: &str = "183fd8efadcd860228713e217ee22bdb84e451bb5f3a642e15fb327bc993d6b3";
+
+/// How the surroundings of the same gas disc are filled.
+#[derive(Clone, Copy, PartialEq)]
+enum Around {
+    /// The rejected start. The random fill begins at the surface of the gas.
+    Volume,
+    /// The gas columns go on through the atmosphere until their cells are cubic.
+    Columns,
+}
 
 fn values(hash: &mut Sha256, data: impl IntoIterator<Item = f64>) {
     for x in data {
@@ -100,7 +109,7 @@ fn original(kinetic: bool) -> (Settings, Stars) {
     (old.settings, stars())
 }
 
-fn build(kinetic: bool) -> System {
+fn build(kinetic: bool, around: Around) -> System {
     let (settings, stars) = original(kinetic);
     let counts = Counts {
         halo: 750_000,
@@ -130,16 +139,22 @@ fn build(kinetic: bool) -> System {
     assert_eq!(finish(raw), CENTRED_GAS);
     println!("centred_bodies_sha256 {CENTRED_BODIES}\ncentred_gas_sha256 {CENTRED_GAS}");
     matter.around.clear();
+    let mut on_columns = DISC;
     let (mut gas, bodies) =
         assemble_with::<GradedError>(vec![matter], 500., 1e-9, 2.1e4, |sites, extra| {
             assert!(extra.is_empty());
             assert_eq!(sites.len(), DISC);
             assert_eq!(positions(sites), finish(placed));
-            let sizing = volume_envelope(sites)?;
-            fill_with(sites, 500., MAX_ATMOSPHERE, sizing)?;
-            assert_eq!(sites.len(), TOTAL);
-            assert_eq!(positions(&sites[DISC..]), ATMOSPHERE);
-            println!("atmosphere_sha256 {ATMOSPHERE}");
+            if around == Around::Columns {
+                on_columns = columns_then_fill(sites)?;
+                println!("column_sites {on_columns}\ntotal_sites {}", sites.len());
+            } else {
+                let sizing = volume_envelope(sites)?;
+                fill_with(sites, 500., MAX_ATMOSPHERE, sizing)?;
+                assert_eq!(sites.len(), TOTAL);
+                assert_eq!(positions(&sites[DISC..]), ATMOSPHERE);
+            }
+            println!("atmosphere_sha256 {}", positions(&sites[DISC..]));
             println!("sites_sha256 {}", positions(sites));
             Ok(())
         })
@@ -147,7 +162,9 @@ fn build(kinetic: bool) -> System {
     assert_eq!(gas.domain, Domain::cube(500., false));
     assert_eq!(gas.motion, Motion::Flow);
     assert_eq!(gas.gamma, 5. / 3.);
-    assert_eq!(gas.len(), TOTAL);
+    if around == Around::Columns {
+        exposed(&gas, on_columns);
+    }
     assert_eq!(bodies_hash(&bodies), PLACED_BODIES);
     let mut actual = Sha256::new();
     for &q in &gas.cells[..DISC] {
@@ -163,10 +180,28 @@ fn build(kinetic: bool) -> System {
     s
 }
 
+/// Gas cells that still touch the random fill, and the smallest cylindrical
+/// radius (kpc) at which that happens.
+fn exposed(gas: &Gas, on_columns: usize) {
+    let mut cells = std::collections::BTreeSet::new();
+    for f in &gas.mesh.faces {
+        let (a, b) = (f.left.min(f.right) as usize, f.left.max(f.right) as usize);
+        if f.right != WALL && a < DISC && b >= on_columns {
+            cells.insert(a);
+        }
+    }
+    let radius = |&i: &usize| (gas.sites[i][0] - 250.).hypot(gas.sites[i][1] - 250.);
+    println!(
+        "exposed_gas_cells {}\nexposed_from_kpc {:.6}",
+        cells.len(),
+        cells.iter().map(radius).fold(f64::INFINITY, f64::min)
+    );
+}
+
 fn geometry(s: &System, seed: Toroidal) {
     let gas = &s.gas;
     let mesh = &gas.mesh;
-    let mut smallest = vec![f64::INFINITY; TOTAL];
+    let mut smallest = vec![f64::INFINITY; gas.len()];
     let (mut max_jump, mut wall, mut transition) = (0.0_f64, 0, 0);
     for f in &mesh.faces {
         if f.right == WALL {
@@ -190,7 +225,7 @@ fn geometry(s: &System, seed: Toroidal) {
     let mut counts = [[0usize; 2]; 2];
     let (mut gas_hash, mut ids) = (Sha256::new(), Sha256::new());
     let (mut volume, mut energy, mut affected, mut contaminated) = (0., 0., 0., 0);
-    assert_eq!(s.names.len(), TOTAL);
+    assert_eq!(s.names.len(), gas.len());
     for (i, &near) in smallest.iter().enumerate() {
         let q = gas.cells[i];
         let primitive = gas.primitive(i);
@@ -263,8 +298,8 @@ fn geometry(s: &System, seed: Toroidal) {
     assert!(closure <= 1e-9);
 }
 
-fn initial(kinetic: bool) -> (System, Toroidal, Vec<Potential>, f64, Vec<Support>) {
-    let s = build(kinetic);
+fn initial(kinetic: bool, around: Around) -> (System, Toroidal, Vec<Potential>, f64, Vec<Support>) {
+    let s = build(kinetic, around);
     let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
     geometry(&s, seed);
     let (samples, stats) = seed.sample(&s).unwrap();
@@ -276,7 +311,7 @@ fn initial(kinetic: bool) -> (System, Toroidal, Vec<Potential>, f64, Vec<Support
     }
     println!("field_sha256 {}", finish(field));
     let rows = survey(&s.gas, &samples).unwrap();
-    assert_eq!(rows.len(), TOTAL);
+    assert_eq!(rows.len(), s.gas.len());
     let mut support = Sha256::new();
     for (i, row) in rows.iter().enumerate() {
         assert_eq!(row.ambient, i >= DISC);
@@ -290,14 +325,18 @@ fn initial(kinetic: bool) -> (System, Toroidal, Vec<Potential>, f64, Vec<Support
 #[test]
 #[ignore = "locate errors on the already rejected thermal frame, without advancing it"]
 fn locate() {
-    let (s, seed, samples, _, rows) = initial(false);
-    locations::report(&s, seed, &samples, &rows);
+    let (s, seed, samples, _, rows) = initial(false, Around::Volume);
+    let (counts, [peak, ratio, error]) = locations::report(&s, seed, &samples, &rows);
+    assert_eq!(counts, [TOTAL, 849, 7]);
+    assert!((peak - 0.1439201065608593).abs() < 1e-13);
+    assert!((ratio - 1.323_998_352_905_98).abs() < 1e-12);
+    assert!((error - 0.1095733776755472).abs() < 1e-13);
     assert!(s.time == 0. && s.steps == 0);
     println!("DIAGNOSTIC ONLY, FRAME STILL REJECTED");
 }
 
-fn screen(kinetic: bool) {
-    let (s, seed, samples, peak, rows) = initial(kinetic);
+fn screen(kinetic: bool, around: Around) {
+    let (s, seed, samples, peak, rows) = initial(kinetic, around);
     let mut fail = false;
     for (name, part) in [("disc", &rows[..DISC]), ("atmosphere", &rows[DISC..])] {
         let mut counts: Vec<_> = part.iter().map(|r| r.count).collect();
@@ -336,7 +375,6 @@ fn screen(kinetic: bool) {
         println!("{name} {count}");
         fail |= count != 0;
     }
-    drop(rows);
     let result = compare(&s, seed, &samples).unwrap();
     println!("failed_fits {}", result.failures.values().sum::<usize>());
     for (label, count) in &result.failures {
@@ -363,8 +401,11 @@ fn screen(kinetic: bool) {
         result.l1
     );
     let ambient_clear =
-        (DISC..TOTAL).all(|i| seed.at(s.gas.center(i).map(|p| p - 250.)).1 == [0.; 3]);
+        (DISC..s.gas.len()).all(|i| seed.at(s.gas.center(i).map(|p| p - 250.)).1 == [0.; 3]);
     assert!(s.time == 0. && s.steps == 0);
+    if around == Around::Columns {
+        locations::report(&s, seed, &samples, &rows);
+    }
     assert!(
         !fail
             && result.failures.is_empty()
@@ -385,11 +426,23 @@ fn screen(kinetic: bool) {
 #[test]
 #[ignore = "requires sealed thermal frame and layered construction preflight"]
 fn thermal() {
-    screen(false);
+    screen(false, Around::Volume);
 }
 
 #[test]
 #[ignore = "requires sealed kinetic frame and layered construction preflight"]
 fn kinetic() {
-    screen(true);
+    screen(true, Around::Volume);
+}
+
+#[test]
+#[ignore = "requires sealed thermal frame and reviewed column atmosphere"]
+fn columns_thermal() {
+    screen(false, Around::Columns);
+}
+
+#[test]
+#[ignore = "requires sealed kinetic frame and reviewed column atmosphere"]
+fn columns_kinetic() {
+    screen(true, Around::Columns);
 }

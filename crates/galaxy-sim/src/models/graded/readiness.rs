@@ -1,6 +1,6 @@
 //! Independent, non-evolving stop before allocating a full Voronoi mesh.
 use super::{GradedError, MAX_ATMOSPHERE, Sizing, Vec3, fill, fill_with};
-use crate::models::{Counts, Galaxy, layered_barred_disc};
+use crate::models::{Counts, Galaxy, layered::continuation, layered_barred_disc};
 use sha2::{Digest, Sha256};
 
 mod frame;
@@ -96,6 +96,66 @@ fn volume_envelope(sites: &[Vec3]) -> Result<Sizing, GradedError> {
     }
     sizing.index(0);
     Ok(sizing)
+}
+
+/// Continue every gas column upwards before the random fill starts. The fill
+/// then sees the column width everywhere, which keeps it out of the gaps.
+/// Returns the number of sites on columns, gas included.
+fn columns_then_fill(sites: &mut Vec<Vec3>) -> Result<usize, GradedError> {
+    let (mut widths, above) = continuation();
+    assert_eq!(widths.len(), sites.len());
+    for (p, width) in above {
+        sites.push(p.map(|x| 250. + x));
+        widths.push(width);
+    }
+    let mut sizing = Sizing::new(sites, 500.)?;
+    for (pitch, width) in sizing.base.iter_mut().zip(widths) {
+        *pitch = width.min(sizing.cap);
+    }
+    sizing.index(0);
+    let count = sites.len();
+    fill_with(sites, 500., MAX_ATMOSPHERE, sizing)?;
+    Ok(count)
+}
+
+#[test]
+fn fill_stays_out_of_the_columns() {
+    // A slab of 9 x 9 columns, 100 pc apart, with 5 pc layers in the middle.
+    let mut heights = vec![];
+    let (mut low, mut step) = (0., 0.005);
+    while low < 0.6 {
+        heights.push(low + 0.5 * step);
+        low += step;
+        step = (1.25_f64 * step).min(0.1);
+    }
+    let mut sites = vec![];
+    for i in 0..81 {
+        for &z in &heights {
+            for z in [z, -z] {
+                sites.push([
+                    249.6 + 0.1 * f64::from(i % 9),
+                    249.6 + 0.1 * f64::from(i / 9),
+                    250. + z,
+                ]);
+            }
+        }
+    }
+    let count = sites.len();
+    let mut old = sites.clone();
+    let inside = |p: &Vec3| {
+        (249.6..250.4).contains(&p[0])
+            && (249.6..250.4).contains(&p[1])
+            && (p[2] - 250.).abs() < low
+    };
+    let mut sizing = Sizing::new(&sites, 500.).unwrap();
+    sizing.base.fill(0.1);
+    sizing.index(0);
+    fill_with(&mut sites, 500., MAX_ATMOSPHERE, sizing).unwrap();
+    assert!(!sites[count..].iter().any(inside));
+    // The earlier rule does enter the gaps of the same columns.
+    let sizing = volume_envelope(&old).unwrap();
+    fill_with(&mut old, 500., MAX_ATMOSPHERE, sizing).unwrap();
+    assert!(old[count..].iter().any(inside));
 }
 
 #[test]

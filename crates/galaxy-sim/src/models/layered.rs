@@ -75,32 +75,49 @@ impl Column {
         }
     }
 
-    /// Keep a nominal centre only if inside the cut. The last retained
-    /// centre takes the whole remaining integral, even for a fractional bin.
-    fn slabs(&self) -> impl Iterator<Item = (f64, f64, f64)> + '_ {
+    /// Centre, lower edge, upper edge and width of every bin above the plane.
+    fn nominal(&self) -> impl Iterator<Item = [f64; 4]> + '_ {
         let (mut k, mut lo, mut width) = (0, 0.0, self.step);
-        std::iter::from_fn(move || {
-            if lo >= self.top {
-                return None;
-            }
-            let (z, edge) = if k < self.uniform {
+        std::iter::repeat_with(move || {
+            let (z, hi) = if k < self.uniform {
                 ((k as f64 + 0.5) * width, (k + 1) as f64 * width)
             } else {
                 (lo + 0.5 * width, lo + width)
             };
+            let bin = [z, lo, hi, width];
             k += 1;
             if k >= self.uniform {
                 width = (1.25 * width).min(self.cap);
             }
-            let hi = if edge + 0.5 * width >= self.top {
-                self.top
-            } else {
-                edge
-            };
-            let slab = (z, lo, hi);
             lo = hi;
-            Some(slab)
+            bin
         })
+    }
+
+    /// Keep a nominal centre only if inside the cut. The last retained
+    /// centre takes the whole remaining integral, even for a fractional bin.
+    fn slabs(&self) -> impl Iterator<Item = (f64, f64, f64)> + '_ {
+        let mut bins = self.nominal().peekable();
+        std::iter::from_fn(move || {
+            let [z, lo, hi, _] = bins.next_if(|bin| bin[0] < self.top)?;
+            let last = bins.peek().is_none_or(|next| next[0] >= self.top);
+            Some((z, lo, if last { self.top } else { hi }))
+        })
+    }
+
+    /// Centres of the same bins above the gas, up to the second one that is
+    /// as tall as the column is wide.
+    #[cfg(test)]
+    fn above(&self) -> impl Iterator<Item = f64> + '_ {
+        let mut cubic = 0;
+        self.nominal()
+            .skip_while(|bin| bin[0] < self.top)
+            .take_while(move |bin| {
+                let inside = cubic < 2;
+                cubic += usize::from(bin[3] >= self.cap);
+                inside
+            })
+            .map(|bin| bin[0])
     }
 
     fn half_mass(&self, lo: f64, hi: f64) -> f64 {
@@ -159,6 +176,26 @@ fn columns(galaxy: &Galaxy) -> Vec<Column> {
         lo = hi;
     }
     plan
+}
+
+/// The column widths of all gas sites in sample order, then the atmospheric
+/// sites that continue each column with their widths. Centred, in kpc.
+#[cfg(test)]
+pub(super) fn continuation() -> (Vec<f64>, Vec<(Vec3, f64)>) {
+    let (mut widths, mut sites) = (Vec::new(), Vec::new());
+    for column in columns(&Galaxy::barred()) {
+        widths.resize(widths.len() + 8 * column.slabs().count(), column.cap);
+        let [x, y] = column.xy;
+        for z in column.above() {
+            for z in [z, -z] {
+                for y in [y, -y] {
+                    sites.push(([x, y, z], column.cap));
+                    sites.push(([-x, -y, -z], column.cap));
+                }
+            }
+        }
+    }
+    (widths, sites)
 }
 
 fn sample(
@@ -241,6 +278,43 @@ mod tests {
             assert_eq!(bins.last().unwrap().2, top);
             assert!(bins.iter().all(|&(z, lo, hi)| lo < z && z < hi));
             assert!(bins.windows(2).all(|pair| pair[0].2 == pair[1].1));
+        }
+    }
+
+    #[test]
+    fn columns_continue_until_their_cells_are_cubic() {
+        for (top, width) in [(0.14, 0.00625), (0.15, 0.0078125), (0.9, 0.1)] {
+            let mut column = inner();
+            column.top = top;
+            let below: Vec<_> = column.slabs().collect();
+            let above: Vec<_> = column.above().collect();
+            let bins: Vec<_> = column.nominal().take(below.len() + above.len()).collect();
+            // No bin is skipped or used twice at the surface of the gas.
+            let joined = below.iter().map(|b| b.0).chain(above.iter().copied());
+            assert!(joined.eq(bins.iter().map(|b| b[0])));
+            assert!(above[0] >= top);
+            assert!((bins[below.len()][3] - width).abs() < 1e-15);
+            assert_eq!(bins.iter().rev().take(2).map(|b| b[3]).sum::<f64>(), 0.2);
+            assert!(bins.windows(2).all(|p| p[1][3] <= 1.25 * p[0][3]));
+        }
+    }
+
+    #[test]
+    fn continuation_matches_the_gas_columns() {
+        let galaxy = Galaxy::barred();
+        let gas = sample(&columns(&galaxy), &galaxy, 216.0, MAX_SITES).unwrap();
+        let (widths, sites) = continuation();
+        assert_eq!(widths.len(), gas.len());
+        assert!(widths.iter().all(|&w| w >= 0.09));
+        let mut tops = std::collections::HashMap::new();
+        for &([x, y, z], ..) in &gas {
+            let top = tops.entry([x, y].map(f64::to_bits)).or_insert(0.0_f64);
+            *top = top.max(z);
+        }
+        for &([x, y, z], _) in &sites {
+            // Every site stands on a gas column, outside the seed field.
+            assert!(z.abs() > tops[&[x, y].map(f64::to_bits)]);
+            assert!(z.abs() > 0.14);
         }
     }
 

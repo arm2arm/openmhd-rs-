@@ -93,7 +93,16 @@ fn region([x, y, z]: Vec3) -> (usize, usize) {
     )
 }
 
-pub(crate) fn report(s: &System, seed: Toroidal, samples: &[Potential], rows: &[Support]) {
+/// Total cells, overfull supports and failed fits, then the largest field,
+/// the largest pressure ratio and the relative vector error.
+type Totals = ([usize; 3], [f64; 3]);
+
+pub(crate) fn report(
+    s: &System,
+    seed: Toroidal,
+    samples: &[Potential],
+    rows: &[Support],
+) -> Totals {
     let gas = &s.gas;
     let mut interface = vec![false; gas.len()];
     for f in &gas.mesh.faces {
@@ -118,7 +127,7 @@ pub(crate) fn report(s: &System, seed: Toroidal, samples: &[Potential], rows: &[
         let analytic = seed.at(centre).1;
         let v = gas.mesh.shapes[i].volume;
         let missing = fit.is_err();
-        // These are checks on this specific failed sample, not a recovery path.
+        // A check on the cause of a missing curl, not a recovery path.
         if missing {
             assert_eq!(fit, Err("stencil exceeds capacity"));
             assert!(row.ambient && row.count > 256 && row.active);
@@ -171,10 +180,10 @@ pub(crate) fn report(s: &System, seed: Toroidal, samples: &[Potential], rows: &[
         bin.show(&format!("BIN {phase} {direct} {r} {z}"));
     }
     total.show("TOTAL");
-    assert_eq!((total.cells, total.over, total.failed), (2_585_239, 849, 7));
-    assert!((total.peak - 0.1439201065608593).abs() < 1e-13);
-    assert!((total.ratio - 1.323_998_352_905_98).abs() < 1e-12);
-    assert!((total.error / total.reference - 0.1095733776755472).abs() < 1e-13);
+    (
+        [total.cells, total.over, total.failed],
+        [total.peak, total.ratio, total.error / total.reference],
+    )
 }
 
 #[test]
