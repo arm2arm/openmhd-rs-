@@ -923,7 +923,10 @@ Validation outline. Its gates are frozen before runs:
   energy drawn from storage supplied 89% and 79% of cooling. Neither
   reached a stationary state. The [duration ladder](../benchmarks/discs/sheet-balance/RESULTS.md)
   stopped when the γ = 2 residual reached 10.0937% of cooling in
-  the interval from 3 to 4, above the 10% limit.
+  the interval from 3 to 4, above the 10% limit. The
+  [stage replay](../benchmarks/discs/sheet-balance/RESULTS.md#stage-by-stage-replay-through-ωt--4)
+  attributes 61% of the discrepancy to the flux blend. All 65 saved
+  samples matched. The cross-build checkpoint hashes differed.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
@@ -1003,7 +1006,10 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   steps. Cluster speedup remains unmeasured. This covers dark matter only.
 - [ ] Verify on the matched 3D cosmological initial conditions.
   Require convergence in opening angle, local and coarse time limits,
-  PM resolution and softening separately.
+  PM resolution and softening separately. At a = 1 the
+  [spline difference check](../benchmarks/cosmology/nonlinear-clock/softening/RESULTS.md)
+  matched the independent force change to within 3.07 × 10⁻¹⁵ relative
+  RMS. Halving ε from 0.01 changed the field by 50.37% in RMS.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
@@ -1100,6 +1106,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   before a longer evolution or a common 3D potential test. Verify momentum,
   energy, local entropy, central heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
+  The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
+  quantify pre-fold heating. At 32³ the two fine-clock runs still
+  had 11.36% and 16.10% of gas mass below the entropy bound. None
+  of 1,323 post-fold snapshots supported a two-sided jump measurement.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.
 
@@ -1117,7 +1127,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   have now been compared through four shared gravity intervals.
   At 8³ the respective gas acceleration RMS differences from the
   uncorrected integral were 1.464 and 0.006211. Both differences grew
-  with finer PM sampling. The [centroid transport test](../benchmarks/m4/adaptation/volume/transport/README.md)
+  with finer PM sampling. [Refining the retained sites](../benchmarks/m4/adaptation/volume/remap/sampling/RESULTS.md)
+  reduced the 8³ gas error to 0.1161, against 0.0005155 with fresh sites.
+  The first split alone separated these forces, before drift or kicks.
+  The [centroid transport test](../benchmarks/m4/adaptation/volume/transport/README.md)
   now covers periodic translation, shear and mass changes. It leaves
   grid dependence and energy drift in the short two-species runs.
   The [common translating grid](../benchmarks/m4/adaptation/volume/grid/README.md)

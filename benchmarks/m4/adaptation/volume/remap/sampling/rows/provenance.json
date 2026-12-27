@@ -1,0 +1,280 @@
+{
+  "revision": "c094998a576e55598833af9571f3d8a2a354a8ae",
+  "runs": {
+    "fixed-8": {
+      "archived_sha256": "f96e11990a71e7cdad98647a20864d5c0268de73bbfa6236986889d0272be990",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "tar xf inputs.tar && cd benchmarks/m4/adaptation/volume/remap/sampling && exec python3 -B \"$@\"",
+        "native",
+        "measure.py",
+        "fixed-8"
+      ],
+      "command_sha256": "7b688105885030b353b28ba44091b9449fd5e826d1867953dc6c64891882efec",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:45:02 AM UTC 2026",
+      "group": "smprdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "inputs.tar": "735402defa613f772bd8bd5bbe3a58c337706450fabdb13347b30639fbed9815"
+      },
+      "memory": "2Gi",
+      "name": "om26-smprdec27-fixed-8.1",
+      "output_sha256": "f96e11990a71e7cdad98647a20864d5c0268de73bbfa6236986889d0272be990",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:44:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid_fan_transfer_and_drift": {
+      "archived_sha256": "7d821df7e8635892ea2ee6cc4d18a9a47332b659e2fc5179a6fecfacd7f8ee22",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "tar xf inputs.tar && cd benchmarks/m4/adaptation/volume/remap/sampling && exec python3 -B \"$@\"",
+        "native",
+        "test_sampling.py",
+        "Sampling.test_invalid_fan_transfer_and_drift",
+        "-v"
+      ],
+      "command_sha256": "6f231507cee01b5cbf0b58b5c844c98a3ed85fa4d00380d24cffbc295d1bc824",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:44:01 AM UTC 2026",
+      "group": "smpudec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "inputs.tar": "735402defa613f772bd8bd5bbe3a58c337706450fabdb13347b30639fbed9815"
+      },
+      "memory": "2Gi",
+      "name": "om26-smpudec27-invalid-fan-transfer-and-drift.1",
+      "output_sha256": "7d821df7e8635892ea2ee6cc4d18a9a47332b659e2fc5179a6fecfacd7f8ee22",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:44:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mixed-16": {
+      "archived_sha256": "e67994f63d7ff9f406146f20a8a63609c11966ea9a405a80bcfda574f6f61b10",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "tar xf inputs.tar && cd benchmarks/m4/adaptation/volume/remap/sampling && exec python3 -B \"$@\"",
+        "native",
+        "measure.py",
+        "mixed-16"
+      ],
+      "command_sha256": "d2ce8fe50a35a9607a9647aca4e0c868385d924e7b9956db160bb1f8dbec4e54",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:45:07 AM UTC 2026",
+      "group": "smprdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "inputs.tar": "735402defa613f772bd8bd5bbe3a58c337706450fabdb13347b30639fbed9815"
+      },
+      "memory": "2Gi",
+      "name": "om26-smprdec27-mixed-16.1",
+      "output_sha256": "e67994f63d7ff9f406146f20a8a63609c11966ea9a405a80bcfda574f6f61b10",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:45:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mixed-4": {
+      "archived_sha256": "59fb6ee012c2c679274a0b70820b05dc95a39a410680ffdc2f49a4da6a91e17c",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "tar xf inputs.tar && cd benchmarks/m4/adaptation/volume/remap/sampling && exec python3 -B \"$@\"",
+        "native",
+        "measure.py",
+        "mixed-4"
+      ],
+      "command_sha256": "37778bc3c12355ac6f8ad14870ed3c022b2108f92944fa7ea57d2ffba98fb3ab",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:45:09 AM UTC 2026",
+      "group": "smprdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "inputs.tar": "735402defa613f772bd8bd5bbe3a58c337706450fabdb13347b30639fbed9815"
+      },
+      "memory": "2Gi",
+      "name": "om26-smprdec27-mixed-4.1",
+      "output_sha256": "59fb6ee012c2c679274a0b70820b05dc95a39a410680ffdc2f49a4da6a91e17c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:45:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mixed-8": {
+      "archived_sha256": "81aff534261cf4b5c6318374811930b842f984f236f15aa6703ac46916b3b6f8",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "tar xf inputs.tar && cd benchmarks/m4/adaptation/volume/remap/sampling && exec python3 -B \"$@\"",
+        "native",
+        "measure.py",
+        "mixed-8"
+      ],
+      "command_sha256": "95cab72f72477724ab8018bcd76e407dd8f70e84c280b6f42fc80b2309171d37",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:45:12 AM UTC 2026",
+      "group": "smprdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "inputs.tar": "735402defa613f772bd8bd5bbe3a58c337706450fabdb13347b30639fbed9815"
+      },
+      "memory": "2Gi",
+      "name": "om26-smprdec27-mixed-8.1",
+      "output_sha256": "81aff534261cf4b5c6318374811930b842f984f236f15aa6703ac46916b3b6f8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:45:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "off-8": {
+      "archived_sha256": "5dc1dcdbc81c866574180ff65d9cd6f172c4291fa6067bbbabddad14b9baf121",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "tar xf inputs.tar && cd benchmarks/m4/adaptation/volume/remap/sampling && exec python3 -B \"$@\"",
+        "native",
+        "measure.py",
+        "off-8"
+      ],
+      "command_sha256": "3ed7cea136256bda76f5eee473b90ee81d12f862442a3887f381fd667ab9639e",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:45:04 AM UTC 2026",
+      "group": "smprdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "inputs.tar": "735402defa613f772bd8bd5bbe3a58c337706450fabdb13347b30639fbed9815"
+      },
+      "memory": "2Gi",
+      "name": "om26-smprdec27-off-8.1",
+      "output_sha256": "5dc1dcdbc81c866574180ff65d9cd6f172c4291fa6067bbbabddad14b9baf121",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:45:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "split_opening_drift_and_merge": {
+      "archived_sha256": "a7d64462f040c31bd37425c28604b76c8e53103b015584f3c7f57ffe2aabdf14",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "tar xf inputs.tar && cd benchmarks/m4/adaptation/volume/remap/sampling && exec python3 -B \"$@\"",
+        "native",
+        "test_sampling.py",
+        "Sampling.test_split_opening_drift_and_merge",
+        "-v"
+      ],
+      "command_sha256": "f7a7a5f3ed09399f56a4c7d273870a0eaf3c78d83fe88a2fb2400efa43d87fe7",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:44:05 AM UTC 2026",
+      "group": "smpudec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "inputs.tar": "735402defa613f772bd8bd5bbe3a58c337706450fabdb13347b30639fbed9815"
+      },
+      "memory": "2Gi",
+      "name": "om26-smpudec27-split-opening-drift-and-merge.1",
+      "output_sha256": "a7d64462f040c31bd37425c28604b76c8e53103b015584f3c7f57ffe2aabdf14",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:44:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "streamed_corners_and_periodic_wrap": {
+      "archived_sha256": "c2e1e731369ca86c05d885d551551a4327b85398e06c800e6c9de92f48e5163b",
+      "args": [
+        "timeout",
+        "900",
+        "bash",
+        "-ec",
+        "tar xf inputs.tar && cd benchmarks/m4/adaptation/volume/remap/sampling && exec python3 -B \"$@\"",
+        "native",
+        "test_sampling.py",
+        "Sampling.test_streamed_corners_and_periodic_wrap",
+        "-v"
+      ],
+      "command_sha256": "1f1178d6e64f048f2533f877676c34cbd163515db77adb84f057976d59ae98db",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:44:04 AM UTC 2026",
+      "group": "smpudec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "inputs.tar": "735402defa613f772bd8bd5bbe3a58c337706450fabdb13347b30639fbed9815"
+      },
+      "memory": "2Gi",
+      "name": "om26-smpudec27-streamed-corners-and-periodic-wrap.1",
+      "output_sha256": "c2e1e731369ca86c05d885d551551a4327b85398e06c800e6c9de92f48e5163b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:44:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
