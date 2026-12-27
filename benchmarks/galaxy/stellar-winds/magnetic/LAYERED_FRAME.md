@@ -106,3 +106,18 @@ consistent verdicts and exit codes. The nine physical digests and the
 two sets of diagnostic values must agree. Run `python3 -B frame_report.py`
 without arguments to read a sealed pair. An absent archive, incomplete
 output or timeout cannot qualify the mesh.
+
+### Observation on 27 December 2026 at 12:09 UTC
+
+REANA listed the thermal workflow as running and the kinetic workflow
+as pending. For both, the file names and sizes matched the submitted
+inputs. Neither workspace contained any additional files or job log
+text. A workflow start time cannot establish when the timed command
+began. There is no mesh or field verdict from this observation.
+
+Collect the two original runs before deciding on the new gas mesh.
+Preserve any partial output if a command fails. Even a passing pair
+would still need a check that adaptation preserves the resolved layer,
+matched hydrodynamic controls on this gas sample, and the independent
+[bounded magnetic solver checks](../../bounded-mhd/README.md) before
+either magnetic galaxy can evolve.
