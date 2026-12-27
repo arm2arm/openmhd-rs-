@@ -31,3 +31,33 @@ The [workflow records](rows/provenance.json) include twelve exact
 Rust controls and six reader controls. The [first reader attempt](first-controls/README.md)
 is archived separately. From this directory use
 `python3 -B extended.py rows --through 6` to verify the first stage.
+
+## Through Ωt = 12
+
+Every [twelve-unit history](through-12.json) repeated its shorter
+prefix byte for byte through the checkpoint. The twelve longer
+runs include 91,250 accepted steps, twelve rejected attempts,
+9,228 full stress samples and 24 checkpoints. The 180 windows
+passed at 32 and 64 intervals per unit and passed the pressure
+check on every accepted step. At 16 intervals per unit the same
+four pressure failures recurred in [4,5]. The cumulative report
+lists them once for each length. At 64 the largest energy residual
+over all windows was still 7.158% of cooling or less.
+
+Over [6,12] the leading waves had positive gravitational stress.
+Their combined gravitational and Reynolds stress exceeded both
+the viscous stress and the corresponding radial control. The
+azimuthal fraction of integrated density variance exceeded 0.10.
+All 16 comparisons at the two finer sampling rates satisfied
+the four diagnostic conditions. The table uses 64 samples per
+unit and shows both phases and both initial step limits.
+
+| γ | Reynolds + gravity | Viscous | Azimuthal fraction | Storage / cooling |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 0.019548 to 0.019556 | 0.001500 | 0.8630 | −0.1171 to −0.1169 |
+| 5/3 | 0.025454 to 0.025459 | 0.001466 | 0.8071 to 0.8074 | −0.0873 to −0.0871 |
+
+Storage changed sign between the first two segments. Part of the
+cooling now comes from stored energy. The [registered screen](PROTOCOL.md)
+also requires [12,18] before assigning a transport verdict. Replay
+this stage with `python3 -B extended.py rows --through 12`.

@@ -129,6 +129,41 @@
       "threads": 1,
       "trailing_lfs_removed": 1
     },
+    "g2-axis-256-12": {
+      "archived_sha256": "d54dddf2814efa5e7ffaa0dbea336acdbf895f818c4a3205c7955ee12583cfbe",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "axis",
+        "256",
+        "12"
+      ],
+      "command_sha256": "1de00dfca1b44a205d4b43c514193b403c21a29088a168b8daaafd74c8816f37",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:40:30 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g2-axis-256-12.1",
+      "output_sha256": "b20b64e38bdf6fed7ea1b5f6add9ef07c176afcd1a88f0cd1e46456a333e1e75",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
     "g2-axis-256-6": {
       "archived_sha256": "c0229b7051288a29ef15b1367dbf34922cd8f6bec15dfd15ef203fe70113c565",
       "args": [
@@ -161,6 +196,41 @@
       ],
       "return_code": 0,
       "start": "Sun Dec 27 05:16:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-axis-512-12": {
+      "archived_sha256": "a8cb2a1636604e4ad3b061e9db1e2939ddd3d1f3857257afa76a3b39ebd5312b",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "axis",
+        "512",
+        "12"
+      ],
+      "command_sha256": "f8436b557c74a94b0455509992dd8c40f7d26dd6c17f9a6d98fffcd592346c40",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:50:22 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g2-axis-512-12.1",
+      "output_sha256": "ad7aa30abfeb0c565e235b80f3984aa3c806066156fcdf227a939129baf9c7fd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:18 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 0
     },
@@ -199,6 +269,41 @@
       "threads": 1,
       "trailing_lfs_removed": 0
     },
+    "g2-lead-256-12": {
+      "archived_sha256": "6398895a7df863ff18cdb1ae14782341c21a31061633335667fedc9ad30a50c6",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "lead",
+        "256",
+        "12"
+      ],
+      "command_sha256": "14beb1fa17c9c1d97c6fab99be69de31639bf52161930b5210dfc4dd166793ff",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:57:58 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g2-lead-256-12.1",
+      "output_sha256": "5edd67cfa68f47c5e69617678a9659180275e236e30b3c54f8171ccc190f0c76",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
     "g2-lead-256-6": {
       "archived_sha256": "378af4adaa622de0cfe5a341b59eb3a6daaa222fc2f73fe65818331242ecb6c8",
       "args": [
@@ -231,6 +336,41 @@
       ],
       "return_code": 0,
       "start": "Sun Dec 27 05:16:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-lead-512-12": {
+      "archived_sha256": "b492e42e32c295dec8e160c43b3005ae99468811369b6a6481336cb85cef616d",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "lead",
+        "512",
+        "12"
+      ],
+      "command_sha256": "6ef64c45c18006cb44d7ada668be0053f2692daf99ac6b32fdfd28f346a04d55",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:01:19 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g2-lead-512-12.1",
+      "output_sha256": "9aa843bdb7a0df6da9c8c51fc29e2e6ec9bd652a90c29b2c43399e5c4fa19b59",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:06 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 0
     },
@@ -269,6 +409,41 @@
       "threads": 1,
       "trailing_lfs_removed": 0
     },
+    "g2-phase-256-12": {
+      "archived_sha256": "0d5583b8d01402ed781b7305433f2ab3209d61c37d47703368d15f597f232f8c",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "phase",
+        "256",
+        "12"
+      ],
+      "command_sha256": "2034df56003acd273ffbee1edae718bec3eea1e5ffb76fca6511302eb5a60982",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:58:01 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g2-phase-256-12.1",
+      "output_sha256": "fc749444af05b01b16c3bc035f2f9ef809954e02aeafe44e13b7fa8072a1c942",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
     "g2-phase-256-6": {
       "archived_sha256": "d32231d526207c0299e080f36e1d0e3264c564c6b673b34d42a4697fd8390a6a",
       "args": [
@@ -301,6 +476,41 @@
       ],
       "return_code": 0,
       "start": "Sun Dec 27 05:16:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-phase-512-12": {
+      "archived_sha256": "6a754b01173249271086bcbcd22e75f4e5048fc36c5d8f7390f71801e1113dba",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "phase",
+        "512",
+        "12"
+      ],
+      "command_sha256": "71b6eaa8bcce056d8c0a2c94aac9f2abf82f3891951de73a1a0fc9935cd5aa90",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:01:19 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g2-phase-512-12.1",
+      "output_sha256": "19d4e93acadff3cf3b896a05df8e8fa93869f6050f42b678b721129cb1f6eec0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:12 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 0
     },
@@ -339,6 +549,41 @@
       "threads": 1,
       "trailing_lfs_removed": 0
     },
+    "g53-axis-256-12": {
+      "archived_sha256": "d81142e14efbbb7b0471efd367dec885bbe1524206a1ec750cce4e30304f664e",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "axis",
+        "256",
+        "12"
+      ],
+      "command_sha256": "4a4fdcb59abb0c2998bb84744bbc5e2a7c86c71713421b2f0aa1371a532fbf22",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:40:22 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g53-axis-256-12.1",
+      "output_sha256": "fdb69693be28212baf4d2d6c103c95e70ac4e03ce851504c2b410b62f789f22b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
     "g53-axis-256-6": {
       "archived_sha256": "d06840d8eef8e4d330bc6b67f2634d791336820e7bbaff81dad8ceea64e3daf6",
       "args": [
@@ -371,6 +616,41 @@
       ],
       "return_code": 0,
       "start": "Sun Dec 27 05:16:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-axis-512-12": {
+      "archived_sha256": "0f14e6b08bef444d1239af408da77fab691e19fdd35d327a695bd3a1a9d958d0",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "axis",
+        "512",
+        "12"
+      ],
+      "command_sha256": "a2ac79f3e529c637a69896b387b0c1de940e90d9ed9e06ae02879d13f124a527",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:50:07 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g53-axis-512-12.1",
+      "output_sha256": "9bdc24a39544d39c17ad35d29d942400bdb7dbc0b3005d9d7c67ae21fc3a81e2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:22 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 0
     },
@@ -409,6 +689,41 @@
       "threads": 1,
       "trailing_lfs_removed": 0
     },
+    "g53-lead-256-12": {
+      "archived_sha256": "0fb30271bc6451748ecabfab64d9d2a3bbdea6fba7d11e14af4c658c3521200b",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "lead",
+        "256",
+        "12"
+      ],
+      "command_sha256": "dc8124c5b131b5c3007431c8b11c2adb57c44d0e559217a59d978c3169838a15",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:57:48 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g53-lead-256-12.1",
+      "output_sha256": "c3cde26cb3e0685203f728b6f3435859c3e3daf3a4fb209490eb5b4fcd111599",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
     "g53-lead-256-6": {
       "archived_sha256": "82c52ed620f51790c27465d4166d402b6659b0c31d0b44b6cccfbab06de7fce4",
       "args": [
@@ -441,6 +756,41 @@
       ],
       "return_code": 0,
       "start": "Sun Dec 27 05:16:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-lead-512-12": {
+      "archived_sha256": "3f5df949485e22ed98e641031840d384a1ece616627154a5e6743a202a6c386f",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "lead",
+        "512",
+        "12"
+      ],
+      "command_sha256": "ea907721170bb7382a757d31c476e4243465c4ce83b5c853019a7696b5f6827a",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:00:55 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g53-lead-512-12.1",
+      "output_sha256": "b3e9fa1352080f63f659ec716d9a7b9686615c45abb3484036be9300fbfb8cb8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:14 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 0
     },
@@ -479,6 +829,41 @@
       "threads": 1,
       "trailing_lfs_removed": 0
     },
+    "g53-phase-256-12": {
+      "archived_sha256": "648670945f22f08e565ce5721585183b9d3c6eb504e2d401b299197b861c8407",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "phase",
+        "256",
+        "12"
+      ],
+      "command_sha256": "4a34e956dadae1f6d941df8132c5b382b26410431ca137c2e8134d7cc103f70d",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:57:46 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g53-phase-256-12.1",
+      "output_sha256": "d71b46480cffffc0ae1601c3531d3d883e5ca8d58e3c00d4a065324219eba7ab",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
     "g53-phase-256-6": {
       "archived_sha256": "7b788e918491824f26a0d3626cf3acf555a45f325dc82f6cc183d825327161a2",
       "args": [
@@ -511,6 +896,41 @@
       ],
       "return_code": 0,
       "start": "Sun Dec 27 05:16:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-phase-512-12": {
+      "archived_sha256": "fa84d8c9cb13cb01c677cf1257c07586f48ca6ae7bdbe3ba7a34f8b49d23b6b3",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "phase",
+        "512",
+        "12"
+      ],
+      "command_sha256": "73ed73c7a10152180e97ae678049b5fe4c4c32592f34201a72b4e5be4ccfe5c7",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:00:24 AM UTC 2026",
+      "group": "exd27r12",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "ff7927656a0109b49b32f16ecec514638e990c9318e7e06a16abccb0244e1f9c"
+      },
+      "memory": "2Gi",
+      "name": "om26-exd27r12-g53-phase-512-12.1",
+      "output_sha256": "d090dd32d3072d33b2aba80935d53e99ba46c67b7a3dcd5a4011f9f02f600970",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:30:03 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 0
     },
