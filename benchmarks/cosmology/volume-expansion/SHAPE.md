@@ -68,3 +68,21 @@ before reducing the stored trajectories with NumPy. Use
 python3 -B test_shape.py Shape.test_NAME -v
 python3 -B shape.py rows
 ```
+
+## Correction to the path-order control before reduction
+
+In the [first attempt](shape-attempt/provenance.json) four controls
+passed and `test_path_order` failed. It expected a nonzero interaction
+for a path from −0.05 to +0.05 through the periodic origin. In this
+example the interpolated potential is 2 + 5x − 20 max(x,0) throughout
+both intervals. Its even part contributes identically at opposite
+centres for either width. The odd part is linear, so its average
+does not depend on width. Zero is the correct interaction.
+
+Keep the symmetric case with an explicit zero check. For a second
+case change only the final centre to +0.075. Integrating the same
+linear pieces at widths 0.125 and 0.25 gives translation terms
+0.8625 and 0.75, hence an interaction of −0.1125. Require each
+value to 10⁻¹⁴. Repeat all five controls with the same reader and
+the corrected test before any reduction. No trajectory or physical
+limit changed.

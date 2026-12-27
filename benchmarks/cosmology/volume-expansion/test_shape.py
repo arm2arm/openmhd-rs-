@@ -51,13 +51,18 @@ class Shape(unittest.TestCase):
     def test_path_order(self):
         phi = [2., -1., 3., .5, 1.]
         force = [1., -2., 4., 1., 3.]
-        old, new = (.95, .125), (.05, .25)
+        symmetric, _ = s.split(.95, .05, .125, .25, phi, force)
+        self.assertAlmostEqual(symmetric["interaction"], 0., delta=1e-14)
+        old, new = (.95, .125), (.075, .25)
         a, b = old
         c, d = new
         forward, error = s.split(a, c, b, d, phi, force)
         reverse, _ = s.split(c, a, d, b, phi, force)
         self.assertLess(error, 1e-14)
-        self.assertGreater(abs(forward["interaction"]), 1e-4)
+        # Near zero the interpolant is 2 + 5x - 20 max(x, 0).
+        self.assertAlmostEqual(forward["translate_first"], .8625, delta=1e-14)
+        self.assertAlmostEqual(forward["translate_last"], .75, delta=1e-14)
+        self.assertAlmostEqual(forward["interaction"], -.1125, delta=1e-14)
         for key in ("translation", "shape", "spectral", "spatial"):
             self.assertAlmostEqual(forward[key], -reverse[key], delta=1e-14)
         self.assertAlmostEqual(forward["translate_first"], -reverse["translate_last"], delta=1e-14)
