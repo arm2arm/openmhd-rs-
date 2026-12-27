@@ -6,7 +6,7 @@ softening runs over the full history, the differences in halo membership, for
 which no limit was registered, and any comparison with gas or more particles.
 
 Before submission the authors must still supply the author list and contributions,
-the BMFTR grant number, the ErUM-Data-Hub reference and a target journal. At 88 pages
+the BMFTR grant number, the ErUM-Data-Hub reference and a target journal. At 90 pages
 the draft probably needs shortening. The build and number checks are not peer review.
 
 # Review of version 24, 27 December 2026

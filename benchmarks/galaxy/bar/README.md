@@ -27,8 +27,8 @@ Means over 2.1 to 3.0 Gyr, in percent of the disk stars.
 | Disk outside corotation | 15.9, 16.2, 20.4 | 11.2, 9.6, 11.5 | −6.8 | 2.5 | yes |
 
 Ten classes were compared and eight show an influence. They are not independent: the shares add up to 100%, and a slower bar moves corotation outward, which by
-itself puts more stars inside it. The clearest change is that of **x1, by eleven times the scatter**. No star follows an x2 orbit in any
-of the six galaxies.
+itself puts more stars inside it. The clearest change is that of **x1, by eleven times the scatter**. In this window no star follows an x2 orbit in any
+of the six galaxies. While the bars form, up to 18% are classified as x2 (second start without a hole, 0.4 Gyr).
 
 The galaxies with a hole form 37% fewer new stars within 3 Gyr (2.2 instead of 3.4 billion solar masses). There is no rule for this number in the protocol.
 

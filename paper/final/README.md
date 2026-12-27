@@ -2,13 +2,14 @@
 
 [Read the paper](main.pdf) · [Changes](CHANGES.md) · [Open editorial items](REVIEW.md)
 
-This 88-page methods and verification draft uses the plain LaTeX article class
+This 90-page methods and verification draft uses the plain LaTeX article class
 (11pt, A4). The [3D wave matrix](../../benchmarks/m2/deforming-ladder/c4/README.md)
 is in §3, the [comparison with GADGET-4](../../benchmarks/cosmology/nonlinear-clock/MATCHED.md) in §3.7, the [magnetic timings](../../benchmarks/m2/shared-solve/README.md) in §4.1
 and the [dust profiles and Voronoi sections](../../benchmarks/discs/dust-layers/README.md) in §8.4.
 The three large gas boxes in §5 have no star formation. The separate
 [expanding-box controls](../../benchmarks/cosmology/k08/README.md) in §5.5 use manufactured gas,
-new stars and a black hole. Sections 7.7–7.8 measure [flow above a barred
+new stars and a black hole. Section 7.7 analyses the
+[orbits in the bars](../../benchmarks/galaxy/bar/README.md#orbits). Sections 7.8–7.9 measure [flow above a barred
 disc](../../benchmarks/galaxy/stellar-winds/README.md) at the original and
 [fivefold sampling](../../benchmarks/galaxy/stellar-winds/fivefold/README.md)
 and follow the original pair's light through dust to a mock Hubble detector. The star-forming galaxies
@@ -18,11 +19,11 @@ tests linear growth, heat accounting and nonlinear transport. The
 [stratified gas](../../benchmarks/discs/stratified-magnetic/README.md) in
 §3.9 adds vacuum self-gravity, reflecting vertical-field walls, a
 linear MRI eigenmode and a short 3D cooling comparison on five grids.
-Table 20 includes the completed fine gas disc, and Table 22 compares two
+Table 21 includes the completed fine gas disc, and Table 23 compares two
 normalisations of the [vertical profile](../../benchmarks/discs/vertical-equilibrium/README.md).
 
 The development record in §9 and Appendix E uses [8ed8270a](https://github.com/arm2arm/openmhd-rs-/tree/8ed8270a9ae947f515d785060a74e11124b1068a).
-Table 27 counts 118 of 142 roadmap items at that cutoff and 132 on
+Table 28 counts 118 of 142 roadmap items at that cutoff and 132 on
 27 December (`data/roadmap.json`). The usage counters end at 21:00 UTC on
 27 December (`data/usage.json`). Computing time ends on the morning of 25 December.
 
@@ -35,16 +36,16 @@ latexmk -pdf -interaction=nonstopmode main.tex
 
 Sources: `main.tex` + `sections/*.tex`; figures in `figures/`; bibliography in
 `references.bib` and `references_kg.bib`. The build cites 134 keys. `kg_keys.json` maps knowledge-graph keys
-to bibliography keys. `main.pdf` is the v25 build (88 pages) and `main.bbl` its bibliography.
+to bibliography keys. `main.pdf` is the v25 build (90 pages) and `main.bbl` its bibliography.
 
-Figures 37–39 use the checked-in linear-map reductions and previews in
+Figures 38–40 use the checked-in linear-map reductions and previews in
 [`stellar-winds`](../../benchmarks/galaxy/stellar-winds/README.md#from-stellar-spectra-to-camera-images).
 Build from this checkout so LaTeX can read the original figures there.
-Use `python3 -B data/update_starlight.py --check` to compare Tables 17 and
-18 against all four wind histories and the two transfer records. Omit
+Use `python3 -B data/update_starlight.py --check` to compare Tables 18 and
+19 against all four wind histories and the two transfer records. Omit
 `--check` to update the marked rows.
 
-Figure 40 is a schematic drawn by `figures/make_domain.py`. Figures 44 and 45 use
+Figure 41 is a schematic drawn by `figures/make_domain.py`. Figures 45 and 46 use
 the original D and W generators and cell data at Ωt = 100. See the [rendering
 instructions and checks](../../benchmarks/discs/dust-layers/README.md#midplane-cells-and-the-dust-column).
 
@@ -61,7 +62,7 @@ python3 -B ../../benchmarks/discs/stratified-magnetic/plot_refinement.py figures
 ## Checks
 
 After a build, run `verify_checks.py` (needs `main.log`, `main.aux`, `main.bbl`):
-0 LaTeX errors, 0 undefined references/citations, 0 overfull boxes, 88 pages,
+0 LaTeX errors, 0 undefined references/citations, 0 overfull boxes, 90 pages,
 abstract 249 words, 134 cited keys / 134 bibitems.
 
 Check the six development tables and lists with the standard library.
@@ -71,6 +72,8 @@ The figure commands use NumPy and Matplotlib.
 ```sh
 python3 -B data/update_record.py --check
 python3 -B data/update_gravity.py --check
+python3 -B data/update_orbits.py --check
+python3 -B figures/make_orbits.py
 python3 -B figures/make_usage.py
 python3 -B -c "import sys; sys.path.insert(0, 'figures'); import make_disc; make_disc.curves('../../benchmarks/discs/gravitoturbulence/rows', 'figures/v21_disc_curves.pdf')"
 python3 -B -c "import sys; sys.path.insert(0, 'figures'); import make_v6; make_v6.wave_matrix()"
