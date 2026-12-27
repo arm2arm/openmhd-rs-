@@ -1,6 +1,9 @@
 //! Optional power accounting for a nonmagnetic, unit-depth sheet.
 //! All powers are per unit area. These observations are not restart state.
-use super::{Gravity, Mesh, Rate, ShearingBox, Snapshot, Sum, Values, dot, limit, riemann, trace};
+use super::{
+    AverageFlux, Gravity, Mesh, Rate, ShearingBox, Snapshot, Sum, Values, dot, limit, riemann,
+    trace,
+};
 use mhd_core::{IdealGas, Primitive};
 
 /// Instantaneous powers at one unweighted SSPRK evaluation. For a face carrying
@@ -46,13 +49,23 @@ impl ShearingBox {
     /// stage in evaluation order (t, t + dt, t + dt/2). Multiply their
     /// powers by dt times (1/6, 1/6, 2/3). Cooling is applied separately.
     pub fn step_with_work(&mut self, dt: f64) -> Result<[StageWork; 3], String> {
+        self.observe_step(dt, AverageFlux::Rusanov)
+    }
+
+    /// As [`Self::step_contact`], with the same three stage observations as
+    /// [`Self::step_with_work`]. The face power uses the actual blended flux.
+    pub fn step_contact_with_work(&mut self, dt: f64) -> Result<[StageWork; 3], String> {
+        self.observe_step(dt, AverageFlux::Contact)
+    }
+
+    fn observe_step(&mut self, dt: f64, averages: AverageFlux) -> Result<[StageWork; 3], String> {
         if !matches!(self.snapshot.disc.gravity, Gravity::Sheet(_))
             || self.snapshot.config.vertical_speed != 0.
         {
             return Err("stage work requires sheet gravity and zero vertical boost".into());
         }
         let mut stages = [StageWork::default(); 3];
-        self.advance(dt, Some(&mut stages))?;
+        self.advance(dt, averages, Some(&mut stages))?;
         Ok(stages)
     }
 }

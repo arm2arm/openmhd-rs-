@@ -518,6 +518,13 @@ fn pressure_slope(i: usize, plane: usize, dz: f64, q: &[Primitive], field: &Fiel
     source(i) + slope
 }
 
+/// Low-order side of the regularized blend, selected afresh for each step.
+#[derive(Clone, Copy, PartialEq)]
+enum AverageFlux {
+    Rusanov,
+    Contact,
+}
+
 impl Config {
     fn rates(
         &self,
@@ -525,6 +532,7 @@ impl Config {
         snapshot: &Snapshot,
         eos: IdealGas,
         dt: f64,
+        averages: AverageFlux,
         work: Option<&mut StageWork>,
     ) -> Result<Rate, String> {
         let time = snapshot.time;
@@ -607,7 +615,11 @@ impl Config {
                         velocity: plus(q[k].velocity, -1., mesh.auxiliary(x(k))),
                         ..q[k]
                     };
-                    let low = riemann_rusanov(eos, average(i), average(j), f.normal, [0.; 3])?;
+                    let solve_average = match averages {
+                        AverageFlux::Rusanov => riemann_rusanov,
+                        AverageFlux::Contact => riemann,
+                    };
+                    let low = solve_average(eos, average(i), average(j), f.normal, [0.; 3])?;
                     for (v, base) in row[..8]
                         .iter_mut()
                         .zip(low.fluid.into_iter().chain(low.electromotive))
@@ -760,12 +772,36 @@ impl ShearingBox {
     /// SSPRK(3,3) with contacts evaluated at t, t+dt and t+dt/2.
     /// No state or bookkeeping is published if a stage is rejected.
     pub fn step(&mut self, dt: f64) -> Result<(), String> {
-        self.advance(dt, None)
+        self.advance(dt, AverageFlux::Rusanov, None)
     }
 
-    fn advance(&mut self, dt: f64, mut work: Option<&mut [StageWork; 3]>) -> Result<(), String> {
+    /// One experimental regularized sheet step. Use the zero-field contact
+    /// limit of the reconstructed-state solver (including its HLL fallback)
+    /// also for cell averages. Requires zero vertical boost, mean field, A and
+    /// phi. The selection is not stored in the box or its checkpoint.
+    pub fn step_contact(&mut self, dt: f64) -> Result<(), String> {
+        self.advance(dt, AverageFlux::Contact, None)
+    }
+
+    fn advance(
+        &mut self,
+        dt: f64,
+        averages: AverageFlux,
+        mut work: Option<&mut [StageWork; 3]>,
+    ) -> Result<(), String> {
         let s = &self.snapshot;
         let c = s.config;
+        if averages == AverageFlux::Contact
+            && (!s.disc.regularize
+                || !matches!(s.disc.gravity, Gravity::Sheet(_))
+                || c.vertical_speed != 0.
+                || c.mean != [0.; 3]
+                || s.state
+                    .iter()
+                    .any(|cell| cell.potential != [0.; 3] || cell.phi != 0.))
+        {
+            return Err("contact blend requires a regularized nonmagnetic gravity sheet with zero vertical boost".into());
+        }
         let end = s.time + dt;
         if !dt.is_finite()
             || dt <= 0.
@@ -790,7 +826,7 @@ impl ShearingBox {
         let stages = [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)];
         for (stage, (weight, time)) in stages.into_iter().enumerate() {
             let sample = work.as_deref_mut().map(|records| &mut records[stage]);
-            let rate = c.rates(&mesh, &trial, self.eos, dt, sample)?;
+            let rate = c.rates(&mesh, &trial, self.eos, dt, averages, sample)?;
             for ((a, b), d) in s.state.iter().zip(&mut trial.state).zip(rate.cells) {
                 b.conserved = average(a.conserved, b.conserved, d.conserved, dt, weight);
                 b.potential = average(a.potential, b.potential, d.potential, dt, weight);
@@ -858,5 +894,7 @@ impl ShearingBox {
     }
 }
 
+#[cfg(test)]
+mod contact_tests;
 #[cfg(test)]
 mod geometry_tests;

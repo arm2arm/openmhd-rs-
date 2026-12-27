@@ -275,13 +275,25 @@ fn edge(sim: &ShearingBox, step: usize, frequency: usize) -> Result<(), String> 
     )
 }
 
-/// Post-hoc accounting up to the failed window only. Duplicate the original
-/// trajectory without instrumentation and compare the entire serialized state.
-fn stage_work(name: &str, grid: Option<(usize, usize)>) -> Result<(), String> {
-    let (n, frequency) = match grid {
-        None => (N, 64),
-        Some(pair @ (32 | 64, 128 | 256)) => pair,
-        _ => return Err("grid work requires side 32 or 64 and 128 or 256 steps per unit".into()),
+enum Work {
+    Stage,
+    Grid(usize, usize),
+    Contact(usize, usize),
+}
+
+/// Accounting up to the failed window only. Duplicate the selected trajectory
+/// without instrumentation and compare the entire serialized state.
+fn stage_work(name: &str, mode: Work) -> Result<(), String> {
+    let (n, frequency) = match mode {
+        Work::Stage => (N, 64),
+        Work::Grid(n @ (32 | 64), rate @ (128 | 256)) => (n, rate),
+        Work::Contact(n @ (32 | 64), 128) => (n, 128),
+        Work::Grid(..) => {
+            return Err("grid work requires side 32 or 64 and 128 or 256 steps per unit".into());
+        }
+        Work::Contact(..) => {
+            return Err("contact work requires side 32 or 64 and 128 steps per unit".into());
+        }
     };
     let dt = 1. / frequency as f64;
     let mut sim = initialize_grid(name, n)?;
@@ -289,10 +301,10 @@ fn stage_work(name: &str, grid: Option<(usize, usize)>) -> Result<(), String> {
     let path = std::env::current_exe().map_err(|e| e.to_string())?;
     let executable = std::fs::read(path).map_err(|e| e.to_string())?;
     let digest = fingerprint(&executable);
-    if grid.is_some() {
-        println!("GRID_WORK_V1 {name} {n} {frequency} {digest}");
-    } else {
-        println!("STAGE_WORK_V1 {name} {N} 256 {digest}");
+    match mode {
+        Work::Stage => println!("STAGE_WORK_V1 {name} {N} 256 {digest}"),
+        Work::Grid(..) => println!("GRID_WORK_V1 {name} {n} {frequency} {digest}"),
+        Work::Contact(..) => println!("CONTACT_WORK_V1 {name} {n} {frequency} {digest}"),
     }
     println!("COLUMNS {COLUMNS}");
     println!(
@@ -303,8 +315,15 @@ fn stage_work(name: &str, grid: Option<(usize, usize)>) -> Result<(), String> {
     );
     edge(&sim, 0, frequency)?;
     for step in 1..=4 * frequency {
-        let stages = sim.step_with_work(dt)?;
-        plain.step(dt)?;
+        let stages = if matches!(mode, Work::Contact(..)) {
+            let stages = sim.step_contact_with_work(dt)?;
+            plain.step_contact(dt)?;
+            stages
+        } else {
+            let stages = sim.step_with_work(dt)?;
+            plain.step(dt)?;
+            stages
+        };
         let bytes = sim.checkpoint()?;
         if bytes != plain.checkpoint()? {
             return Err(format!(
@@ -346,18 +365,26 @@ fn stage_work(name: &str, grid: Option<(usize, usize)>) -> Result<(), String> {
 fn main() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let usage = "usage: sheet-stress g53|g2 or sheet-stress --balance g53|g2 5|10|20 \
-                 or sheet-stress --stage-work g53|g2 or --grid-work g53|g2 SIDE RATE";
+                 or sheet-stress --stage-work g53|g2 or --grid-work g53|g2 SIDE RATE \
+                 or --contact-work g53|g2 32|64 128";
     with_threads(1, || match args.as_slice() {
         [name] => run(name),
         [flag, name, end] if flag == "--balance" => balance(name, end),
-        [flag, name] if flag == "--stage-work" => stage_work(name, None),
-        [flag, name, n, rate] if flag == "--grid-work" => stage_work(
-            name,
-            Some((
-                n.parse().map_err(|_| usage)?,
-                rate.parse().map_err(|_| usage)?,
-            )),
-        ),
+        [flag, name] if flag == "--stage-work" => stage_work(name, Work::Stage),
+        [flag, name, n, rate] if flag == "--grid-work" || flag == "--contact-work" => {
+            let work = if flag == "--grid-work" {
+                Work::Grid
+            } else {
+                Work::Contact
+            };
+            stage_work(
+                name,
+                work(
+                    n.parse().map_err(|_| usage)?,
+                    rate.parse().map_err(|_| usage)?,
+                ),
+            )
+        }
         _ => Err(usage.into()),
     })?
 }
