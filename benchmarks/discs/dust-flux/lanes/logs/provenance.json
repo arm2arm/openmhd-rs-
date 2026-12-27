@@ -1,0 +1,577 @@
+{
+  "binaries": {
+    "disc-lanes": "0aebdb1ea6bcc98665c234e515a39bb5b6d9037529338cbd3764601f2f4384f4",
+    "disc-lanes-tests": "19ab606e004563324b52848f0db7ef5fc9af9157beb8e8f7cd971ebca255c3b1"
+  },
+  "build_job": "612847",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "9ac5730e4aa2dd2df270b2d0f17d516f4f37fd3a",
+  "runs": {
+    "damaged_packet": {
+      "archived_sha256": "bde1cd02d4d7171a12ae7cb5ec95079aaee3c7553a39a03c18b6c47ee9f7c167",
+      "args": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_lanes.Lanes.test_damaged_packet"
+      ],
+      "command_sha256": "055a45623c72771366bf3050fa0ccbefda723df4e37da023730c1d6fcfd89070",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:07:31 AM UTC 2026",
+      "group": "lanep9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_lanes.py": "336817d96671730b19619c747b6a59e0a7963a45d9c0aff60703f23dfb756d2b",
+        "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+        "test_lanes.py": "7a4970e73ef0e880afb50846f142e8697884ac29051e3f5a2f0a8bf024749738"
+      },
+      "memory": "1Gi",
+      "name": "om26-lanep9ac-damaged-packet.1",
+      "output_sha256": "bde1cd02d4d7171a12ae7cb5ec95079aaee3c7553a39a03c18b6c47ee9f7c167",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:07:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "dust_flux_is_a_final_opt_in": {
+      "archived_sha256": "67775cec8c386e8b33f2a8c40c19a6239ffeefc456cbc6fcc6cc46382a910a72",
+      "args": [
+        "./solver",
+        "dust_flux::tests::dust_flux_is_a_final_opt_in",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "fbe3577e42ae957fcb82cc13f7cbf291e4d972303dad79c673c134a364a75ec3",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:46 AM UTC 2026",
+      "group": "laner9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "19ab606e004563324b52848f0db7ef5fc9af9157beb8e8f7cd971ebca255c3b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-laner9ac-dust-flux-is-a-final-opt-in.1",
+      "output_sha256": "b3d0f48010f59c809ace4605950de3f0dbdcdadc0b8217f67dd872d7e7c8bbee",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "equal_area_contrast_and_drift": {
+      "archived_sha256": "43fe0aadd79b091a59edc18fa67add0eab4212ae08e45d730b63489add8f3b6d",
+      "args": [
+        "./solver",
+        "tests::equal_area_contrast_and_drift",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "53cfb68dd93592456f61f5020853c08966ef35da9f2a10faf0831987e15dae5b",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:32 AM UTC 2026",
+      "group": "lanet9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "19ab606e004563324b52848f0db7ef5fc9af9157beb8e8f7cd971ebca255c3b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lanet9ac-equal-area-contrast-and-drift.1",
+      "output_sha256": "ee7bc21fc8792858e00089a5ec4b213554c570278d5764a3349f021689836b3d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "exact_packet": {
+      "archived_sha256": "64b43d385128c30a60cfadd718f09e1beec4d914663f89077b44116600986559",
+      "args": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_lanes.Lanes.test_exact_packet"
+      ],
+      "command_sha256": "9deb8015d943096565559b666da91c28c005e5380fe6ad3327b9e85d89f4d9d4",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:07:25 AM UTC 2026",
+      "group": "lanep9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_lanes.py": "336817d96671730b19619c747b6a59e0a7963a45d9c0aff60703f23dfb756d2b",
+        "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+        "test_lanes.py": "7a4970e73ef0e880afb50846f142e8697884ac29051e3f5a2f0a8bf024749738"
+      },
+      "memory": "1Gi",
+      "name": "om26-lanep9ac-exact-packet.1",
+      "output_sha256": "64b43d385128c30a60cfadd718f09e1beec4d914663f89077b44116600986559",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:07:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "interfaces_and_walls_conserve_every_weight": {
+      "archived_sha256": "57ad3c849f8cd5cffbfe70b5da5befd4974f1f80b2a26b2c9084589fb6b84905",
+      "args": [
+        "./solver",
+        "dust_flux::tests::interfaces_and_walls_conserve_every_weight",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "ea20fe0813c319413dbe01a1076cc9c6334eaabfe3d04194eb116c128ee0a33b",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:44 AM UTC 2026",
+      "group": "laner9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "19ab606e004563324b52848f0db7ef5fc9af9157beb8e8f7cd971ebca255c3b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-laner9ac-interfaces-and-walls-conserve-every-weight.1",
+      "output_sha256": "9a8e4693d6382666d382a6206e392c2b6406434405189a162b9eaac58615d0c7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "invalid_data_and_metadata_leave_no_record": {
+      "archived_sha256": "287db97981e93b664ad38212b2a402affc99b52aefcd3501d2da933e0bcf3344",
+      "args": [
+        "./solver",
+        "dust_flux::tests::invalid_data_and_metadata_leave_no_record",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d9644a16481de8d2669d51674fffe7fd837909181ff3eb316ab0e19d481b95c2",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:36 AM UTC 2026",
+      "group": "laner9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "19ab606e004563324b52848f0db7ef5fc9af9157beb8e8f7cd971ebca255c3b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-laner9ac-invalid-data-and-metadata-leave-no-record.1",
+      "output_sha256": "a2f571633109a1d74c04a92a03a27ebec000f0c5b83c01b839cb0ad9dc664fa1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "null-122": {
+      "archived_sha256": "d0e1953730b3c6d901ee0620846d5deddd9d2a7e6ec500ab41f81dee4e15fa03",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "null",
+        "122"
+      ],
+      "command_sha256": "12534d54dd1614908b31e7b35a033b3700635918b606e0981e87cceb4138d7ce",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:08:40 AM UTC 2026",
+      "group": "lanew9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "0aebdb1ea6bcc98665c234e515a39bb5b6d9037529338cbd3764601f2f4384f4"
+      },
+      "memory": "4Gi",
+      "name": "om26-lanew9ac-null-122.1",
+      "output_sha256": "d0e1953730b3c6d901ee0620846d5deddd9d2a7e6ec500ab41f81dee4e15fa03",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:08:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "null-61": {
+      "archived_sha256": "679a71c0d584f17cbce60de71c590329cfe959277adc93a55ad0d458f99b6017",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "null",
+        "61"
+      ],
+      "command_sha256": "235279fdf1403bc77c2e7a3e2fc37e6437716c5bc50d250761b32974e10d1ad4",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:08:46 AM UTC 2026",
+      "group": "lanew9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "0aebdb1ea6bcc98665c234e515a39bb5b6d9037529338cbd3764601f2f4384f4"
+      },
+      "memory": "4Gi",
+      "name": "om26-lanew9ac-null-61.1",
+      "output_sha256": "679a71c0d584f17cbce60de71c590329cfe959277adc93a55ad0d458f99b6017",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:08:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "plane_inventory_rejects_damage": {
+      "archived_sha256": "bea630f0c1b5b2db0d2c3e3d0716374714921e75aa671084ae37c8e50632dcba",
+      "args": [
+        "./solver",
+        "tests::plane_inventory_rejects_damage",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "429aa1e4c9512fc96c7f94605d44ecf668e3461537e0e4b5b521fdeba9a49768",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:40 AM UTC 2026",
+      "group": "lanet9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "19ab606e004563324b52848f0db7ef5fc9af9157beb8e8f7cd971ebca255c3b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lanet9ac-plane-inventory-rejects-damage.1",
+      "output_sha256": "f6ab19448fe1d2f16e10136ad33bf0c0a3477e2a7fb77fc2a7a49c72ce90a257",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "pooled_moments": {
+      "archived_sha256": "345f1a752e69931ac9c41638db0f706717f9230f898c24a2396f5dde6bb35dc3",
+      "args": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_lanes.Lanes.test_pooled_moments"
+      ],
+      "command_sha256": "d8d25f604110c1ea182bb957d75c049e6235bb4d14c55e709bdf989ce44ed45f",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:07:29 AM UTC 2026",
+      "group": "lanep9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_lanes.py": "336817d96671730b19619c747b6a59e0a7963a45d9c0aff60703f23dfb756d2b",
+        "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+        "test_lanes.py": "7a4970e73ef0e880afb50846f142e8697884ac29051e3f5a2f0a8bf024749738"
+      },
+      "memory": "1Gi",
+      "name": "om26-lanep9ac-pooled-moments.1",
+      "output_sha256": "345f1a752e69931ac9c41638db0f706717f9230f898c24a2396f5dde6bb35dc3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:07:29 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "positive-122": {
+      "archived_sha256": "f223b08ef8f1f647e4944a4995b37a7ebbef894e3f93d75120458f517007bce4",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "positive",
+        "122"
+      ],
+      "command_sha256": "352e9fabf96398a5f3def6a0aedf2655561d544a483ebcbe945cf0a7f7fb60d4",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:08:38 AM UTC 2026",
+      "group": "lanew9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "0aebdb1ea6bcc98665c234e515a39bb5b6d9037529338cbd3764601f2f4384f4"
+      },
+      "memory": "4Gi",
+      "name": "om26-lanew9ac-positive-122.1",
+      "output_sha256": "f223b08ef8f1f647e4944a4995b37a7ebbef894e3f93d75120458f517007bce4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:08:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "positive-61": {
+      "archived_sha256": "25a97c9c178a9b67c058c8082eaf20d329a97c8cc0b6e5be5b7adc4c499c90ff",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "positive",
+        "61"
+      ],
+      "command_sha256": "796e35570f8ffce9d6b012751d3cf2b3956df036ec11e4c47f0956b4485f249a",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:08:43 AM UTC 2026",
+      "group": "lanew9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "0aebdb1ea6bcc98665c234e515a39bb5b6d9037529338cbd3764601f2f4384f4"
+      },
+      "memory": "4Gi",
+      "name": "om26-lanew9ac-positive-61.1",
+      "output_sha256": "25a97c9c178a9b67c058c8082eaf20d329a97c8cc0b6e5be5b7adc4c499c90ff",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:08:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "registered_cases_only": {
+      "archived_sha256": "72ad43f2072ad0afdf7b51fa39c4e1d58c6da7b57d90e1c74e773207c8f97e52",
+      "args": [
+        "./solver",
+        "tests::registered_cases_only",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "0f2aacc2ee84733dbf450c3398302284df8151d2530db9e154d61203a9bd2707",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:34 AM UTC 2026",
+      "group": "lanet9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "19ab606e004563324b52848f0db7ef5fc9af9157beb8e8f7cd971ebca255c3b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lanet9ac-registered-cases-only.1",
+      "output_sha256": "3d8c154043368a0591b55fc66587a9a49c8c1098b4a6b83e33d60fb346e3232a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "reversal-122": {
+      "archived_sha256": "1e39528701283dd42d6a84443bd56d92cf2a456f90f012615a03010e21caa407",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "reversal",
+        "122"
+      ],
+      "command_sha256": "cc99150ba228b6607a5243433a150ac67b2a8485543268c7865d4d188f0f0843",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:08:36 AM UTC 2026",
+      "group": "lanew9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "0aebdb1ea6bcc98665c234e515a39bb5b6d9037529338cbd3764601f2f4384f4"
+      },
+      "memory": "4Gi",
+      "name": "om26-lanew9ac-reversal-122.1",
+      "output_sha256": "1e39528701283dd42d6a84443bd56d92cf2a456f90f012615a03010e21caa407",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:08:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reversal-61": {
+      "archived_sha256": "033df459911283679ef062c0444dcc21f6d60595cd0881f6b23905c12f56290e",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "reversal",
+        "61"
+      ],
+      "command_sha256": "1ec7ec5322264cc8a29bee86b8e58ba513876318d80bb8f8611f2b934fb96f60",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:08:40 AM UTC 2026",
+      "group": "lanew9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "0aebdb1ea6bcc98665c234e515a39bb5b6d9037529338cbd3764601f2f4384f4"
+      },
+      "memory": "4Gi",
+      "name": "om26-lanew9ac-reversal-61.1",
+      "output_sha256": "033df459911283679ef062c0444dcc21f6d60595cd0881f6b23905c12f56290e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:08:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "root_only_output_and_replay": {
+      "archived_sha256": "0f7c3005cb223150a5e75d7444826a20931155f6da3647e9eee7c2d84d42a267",
+      "args": [
+        "./solver",
+        "dust_flux::tests::root_only_output_and_replay",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "7491141baadb245f68aa6eec6893261267dee3f7119b723e7ee9f54da50d9300",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:48 AM UTC 2026",
+      "group": "laner9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "19ab606e004563324b52848f0db7ef5fc9af9157beb8e8f7cd971ebca255c3b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-laner9ac-root-only-output-and-replay.1",
+      "output_sha256": "6721d91ce446c5b121e319790e9ef3114734d11c9e2875502e44a34f514bcf5f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "signed_clock": {
+      "archived_sha256": "d42ab717acbae56e3b0e7329dd2ee7baa1a0f166d1fcc21e660495a6a1e87b7d",
+      "args": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_lanes.Lanes.test_signed_clock"
+      ],
+      "command_sha256": "770f326288e05b05d5d987742bd6d4efbc929f739822b411f3bdb0522c0267f0",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:07:26 AM UTC 2026",
+      "group": "lanep9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_lanes.py": "336817d96671730b19619c747b6a59e0a7963a45d9c0aff60703f23dfb756d2b",
+        "reduce_flux.py": "3cc9a53a88e33f77fb969cda83d390349bf228ff91f3bdba09e6b4f02553b5bd",
+        "test_lanes.py": "7a4970e73ef0e880afb50846f142e8697884ac29051e3f5a2f0a8bf024749738"
+      },
+      "memory": "1Gi",
+      "name": "om26-lanep9ac-signed-clock.1",
+      "output_sha256": "d42ab717acbae56e3b0e7329dd2ee7baa1a0f166d1fcc21e660495a6a1e87b7d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:07:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "vertical_moments_use_grain_velocity": {
+      "archived_sha256": "430415e06737a8c1c85db5b71f3452b755b31cd1848f8cb615e8784c7258ba91",
+      "args": [
+        "./solver",
+        "dust_flux::tests::vertical_moments_use_grain_velocity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3033a4bdb9f413d7563b7aeb49fc328b8c4c0421bbebe67aa6a0b8757470e1f7",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:37 AM UTC 2026",
+      "group": "laner9ac",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "19ab606e004563324b52848f0db7ef5fc9af9157beb8e8f7cd971ebca255c3b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-laner9ac-vertical-moments-use-grain-velocity.1",
+      "output_sha256": "716a8b934b9f3c000586b6f44d1b726e2bd56f0d3a6eb9924031771d7f4e2680",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "766e16a83b27e12c4c1628b0b9161d1623b7a5eb562fdae302361d28d99b6ce4"
+}

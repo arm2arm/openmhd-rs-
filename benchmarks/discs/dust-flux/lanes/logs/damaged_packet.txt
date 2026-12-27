@@ -1,0 +1,6 @@
+test_damaged_packet (test_lanes.Lanes.test_damaged_packet) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK
