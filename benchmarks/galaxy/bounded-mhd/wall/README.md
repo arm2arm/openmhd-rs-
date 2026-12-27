@@ -116,3 +116,39 @@ squaring. No reference case, scientific threshold or prior archive changed.
 These are engineering tests at fixed geometry. A separate harness still
 needs to measure the raw mirror solvers and committed bytes and compare
 all registered cases. The galaxy driver does not call this routine.
+
+## Candidate measurements in progress
+
+The [independent export review](../WALL_EXPORT_REVIEW.md) covers the
+adapter and serial wall solver at `cd6c23e3`. The x86_64 Rust 1.101.0
+release build of `wall-measure` (LTO off) has SHA-256
+`9cd5091034d77ea4f30dedb8a55e8a566211a154ccd6bff59cb7de2a3a2597dd`.
+Preflight `om-wall-run-cd6c23e-preflight.1` verified that executable,
+the [adapter](observe.py) and all [263 serialized requests](requests.jsonl)
+against the frozen input digest. Its pilot SHA-256 is
+`9fc0adfcc5c6fb38ef5d325eb5c5b4622086beda2a441a0d5e122ac13b61aa82`.
+Each request has a separate workflow with one CPU, one thread, 2 GiB and
+a 300 s timeout.
+
+The [snapshot](exports-pending.tar.xz) at 10:20 UTC on 27 December
+includes the original output archives, scripts and receipts, with an
+[index](exports-pending.json). The service reported a database submission
+failure for `ten-xp-2` despite complete measurement files. A separate
+workflow repeated its exact packet after confirmed terminal failure.
+All ten files matched byte for byte. Both outputs are retained. The
+workflow for `minus-xp-0` was still pending without a start time.
+
+<!-- replay: python3 exports.py --pending -->
+
+Archived 262 of 263 measurements. Missing minus-xp-0. No comparison verdict.
+
+The [collector](exports.py) keeps this snapshot separate from the complete
+candidate stream. The latter requires all requests before the checks in
+[check_exports.py](check_exports.py). Use a new immutable preflight, then
+one workflow each for `snapshots`, `complete`, `small`, `reversed`,
+`nonzero` and `low-fan`. The snapshot check independently assembles the
+owner and primitive bytes and both journal records. It compares all
+rollback bytes, the raw vectors, signed intermediate pressures, HLL
+fallbacks and the adapter output. The other five jobs exercise the full
+reducer on the original stream and four damaged copies. An unfinished
+observation, unexpected failure or missing negative control holds release.

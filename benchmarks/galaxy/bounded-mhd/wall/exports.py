@@ -14,6 +14,7 @@ ADAPTER = "30343cba5333b5b60494fa6ee13675b2e576b33988daae68b19ce3cb46f8d546"
 PILOT = "9fc0adfcc5c6fb38ef5d325eb5c5b4622086beda2a441a0d5e122ac13b61aa82"
 REQUESTS = "b5b6fd9dfd1b8509e9a18f0569b54a0dbd31d388be319db2e574c3690f3e993d"
 PREFIX = "om-wall-run-cd6c23e-"
+RETRY = "ten-xp-2"
 IMAGE = "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
 FILES = {"wire", "raw", "stderr", "states.json", "state_before", "state_after",
          "ledgers_before", "ledgers_after", "candidate.json", "request.json"}
@@ -26,6 +27,11 @@ def sha(blob):
 def require(value, label):
     if not value:
         raise ValueError(label)
+
+
+def expected_workflow(name):
+    prefix = "om-wall-retry-cd6c23e-" if name == RETRY else PREFIX
+    return prefix + name + ".1"
 
 
 def unpack(blob):
@@ -43,10 +49,10 @@ def gather(root, requests):
     records, payload = {}, io.BytesIO()
     with tarfile.open(fileobj=payload, mode="w:xz") as archive:
         for name in ["preflight", *requests]:
-            directory = root / name
+            directory = (root.parent / "wall-retry" if name == RETRY else root) / name
             out = directory / "out"
             workflow = (directory / "intent").read_text().strip() + ".1"
-            require(workflow == PREFIX + name + ".1", name)
+            require(workflow == expected_workflow(name), name)
             status, = json.loads((directory / "status.last").read_bytes())
             require(status["name"] + "." + str(status["run_number"]) == workflow
                     and status["status"] == "finished", name)
@@ -65,6 +71,15 @@ def gather(root, requests):
                 require((directory / "packet.json").read_bytes() == requests[name], name)
             files = {key: (out / key).read_bytes(), "receipt": (out / "receipt").read_bytes(),
                      "execute.sh": (directory / "execute.sh").read_bytes()}
+            if name == RETRY:
+                first = root / name
+                old, = json.loads((first / "status.last").read_bytes())
+                require(old["name"] == PREFIX + name and old["status"] == "failed"
+                        and str(old["run_number"]) == "1", "original failed workflow")
+                require((first / "packet.txz").read_bytes() == (directory / "packet.txz").read_bytes(),
+                        "changed retry input")
+                for k in ("receipt", "output.txz"):
+                    files["original-" + k] = (first / "out" / k).read_bytes()
             records[name] = dict(workflow=workflow, image=image,
                                  packet=sha((directory / "packet.txz").read_bytes()),
                                  files={k: sha(v) for k, v in files.items()})
@@ -79,11 +94,11 @@ def read_exports(blob, records, requests):
     """The original .txz files are retained, including the archive metadata."""
     all_files = unpack(blob)
     require(set(records) == {"preflight", *requests}, "index")
-    require(len(all_files) == 3 * len(records), "file count")
+    require(len(all_files) == 3 * len(records) + 2, "file count")
     result = {}
     for name in ["preflight", *requests]:
         index = records[name]
-        require(index["workflow"] == PREFIX + name + ".1", name)
+        require(index["workflow"] == expected_workflow(name), name)
         require(index["image"] == IMAGE, name)
         files = {k: all_files[name + "/" + k] for k in index["files"]}
         require(all(sha(v) == index["files"][k] for k, v in files.items()), name)
@@ -98,6 +113,10 @@ def read_exports(blob, records, requests):
         require(sha(files["output.txz"]) + "  output.txz" in receipt, name)
         require(sha(requests[name]) + "  packet.json" in receipt, name)
         inner = unpack(files["output.txz"])
+        if name == RETRY:
+            previous = files["original-output.txz"]
+            require(sha(previous) + "  output.txz" in files["original-receipt"].decode().splitlines()
+                    and unpack(previous) == inner, "retry differs from preserved output")
         require(set(inner) == {"output/" + k for k in FILES}, name)
         row = {k: inner["output/" + k] for k in FILES}
         for key, data in row.items():
@@ -110,11 +129,42 @@ def read_exports(blob, records, requests):
     return result
 
 
-def verify(source, collect=None):
+def inventory(source):
     raw = (source / "requests.jsonl").read_bytes()
     require(sha(raw) == REQUESTS, "request pin")
     requests = {json.loads(b)["case"]: b for b in raw.splitlines(keepends=True)}
     require(len(requests) == 263, "requests")
+    return requests
+
+
+def snapshot(source, collect=None):
+    """Keep the one missing observation explicit, without a candidate archive."""
+    requests = inventory(source)
+    missing = "minus-xp-0"
+    requests.pop(missing)
+    archive = source / "exports-pending.tar.xz"
+    index = source / "exports-pending.json"
+    if collect:
+        status, = json.loads((collect / missing / "status.last").read_bytes())
+        require(status["name"] == PREFIX + missing and status["status"] == "pending"
+                and not status.get("started"), "pending observation")
+        records, blob = gather(collect, requests)
+        read_exports(blob, records, requests)
+        info = dict(archive=sha(blob), workflows=records, missing=missing)
+        with archive.open("xb") as file:
+            file.write(blob)
+        with index.open("x") as file:
+            json.dump(info, file, indent=2)
+            file.write("\n")
+    info = json.loads(index.read_bytes())
+    blob = archive.read_bytes()
+    require(info["missing"] == missing and sha(blob) == info["archive"], "partial archive")
+    rows = read_exports(blob, info["workflows"], requests)
+    print(f"Archived {len(rows)} of 263 measurements. Missing {missing}. No comparison verdict.")
+
+
+def verify(source, collect=None):
+    requests = inventory(source)
     if collect:
         index, blob = gather(collect, requests)
     else:
@@ -137,5 +187,8 @@ def verify(source, collect=None):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--pending"]:
+        snapshot(HERE, Path(sys.argv[2]) if len(sys.argv) == 3 else None)
+        sys.exit(0)
     data = verify(HERE, Path(sys.argv[1]) if len(sys.argv) == 2 else None)
     print(f"Verified {len(data)} exports against the pinned requests and original receipts.")
