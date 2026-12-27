@@ -4259,3 +4259,9 @@ This followed the first film of a barred galaxy without and with a black hole.
 **23:34 UTC · Codex in Orca (user goal)**
 
 > checkbroadmap and issues implement all roadmap.
+
+## 2026-12-27
+
+**08:41 UTC · Codex in Orca (user)**
+
+> can we recover plot of original paperbor V.Springel 2026  fig 15?
