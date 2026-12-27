@@ -980,7 +980,10 @@ Validation outline. Its gates are frozen before runs:
   from 0.02039 at β = 20 to 0.04214 at β = 10. The early resolution
   test failed. The dust heights follow the expected ordering, but
   the saved histories lack the density crossings and turbulent flux.
-  Matched dust runs and the paper II comparison remain open.
+  The [new dust observer](../benchmarks/discs/dust-flux/RESULTS.md)
+  preserved native restarts and sampled the vertical flux. The
+  initial concentration gradient was unresolved. Matched dust runs
+  and the paper II comparison remain open.
 
 **Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
 
