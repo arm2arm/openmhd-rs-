@@ -72,3 +72,18 @@ proposal 28 seconds. A full tessellation and reconstruction on a
 20:1 mesh have no measured runtime. Limit the original preparation to
 240 s and the revised diagnostic to 1,800 s. Stop on a resource failure,
 preserve all output and do not start an evolution.
+
+## Preflight and controls
+
+The [source review](LAYERED_FRAME_REVIEW.md) covers the registered
+[diagnostic](../../../../crates/galaxy-sim/src/models/graded/readiness/frame.rs)
+and [runner](layered-frame.sh) at `7f01c6e9`. The [preflight](layered/frame-preflight.sh)
+bound the source archive, both test executables, original driver, runner,
+the twelve control names and the two ignored frame names. The
+[individual receipts](layered/frame-controls.json) include one selected
+test per control, with six atmosphere and three layer cases in the library
+and three algebra cases in the magnetic integration test binary.
+
+<!-- replay: python3 frame_controls.py -->
+
+The layered frame preflight and all 12 individual controls passed.
