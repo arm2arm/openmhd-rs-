@@ -35,11 +35,12 @@ pub(super) fn prepare(case: &str, from: &Path, to: &Path) -> Result<()> {
     {
         return Err("fivefold gas, particle or restart mismatch".into());
     }
-    let (radius, height, peak) = (9.0_f64, 0.6_f64, 0.1_f64);
+    let (radius, height, peak) = (9.0_f64, 0.125_f64, 0.1_f64);
     let seed = Toroidal::new(radius, height, peak)?;
     let (samples, stats) = seed.sample(&s)?;
     let measured = stats.peak * tesla() / 1e-10;
     println!("input_sha256 {digest:x}");
+    println!("field_cells {}", stats.field_cells);
     println!("analytic_peak_uG {measured:.15e}");
     println!("analytic_energy_J {:.15e}", stats.energy * ENERGY);
     println!("max_magnetic_over_gas {:.15e}", stats.max_pressure_ratio);
@@ -73,7 +74,7 @@ pub(super) fn prepare(case: &str, from: &Path, to: &Path) -> Result<()> {
     let mut out = fs::File::create_new(to)?;
     out.write_all(&buffer)?;
     out.sync_all()?;
-    if stats.max_pressure_ratio >= 1.0 {
+    if stats.max_pressure_ratio >= 1.0 || stats.ambient_pressure_ratio != 0.0 {
         return Err("local magnetic pressure requires equilibrium review".into());
     }
     println!("INITIAL DATA ONLY");

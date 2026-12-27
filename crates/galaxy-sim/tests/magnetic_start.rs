@@ -9,7 +9,7 @@ use galaxy_sim::{
 
 #[test]
 fn peak_and_physical_energy() {
-    let seed = Toroidal::new(9., 0.6, 0.1).unwrap();
+    let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
     let r = 9.0 / 3.0_f64.powf(0.25);
     let b = seed.at([r, 0., 0.]).1;
     assert!(b[1] > 0. && b[0] == 0. && b[2] == 0.);
@@ -23,9 +23,9 @@ fn peak_and_physical_energy() {
 
 #[test]
 fn finite_difference_curl_and_compact_support() {
-    let seed = Toroidal::new(9., 0.6, 0.1).unwrap();
+    let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
     for x in [
-        [1., 2., 0.3],
+        [1., 2., 0.0625],
         [-5., -1., -0.1],
         [7.6, 0.2, 0.],
         [0., 0., 0.],
@@ -48,7 +48,7 @@ fn finite_difference_curl_and_compact_support() {
     for x in [
         [9., 0., 0.],
         [0., -9., 0.],
-        [0., 0., 0.6],
+        [0., 0., 0.125],
         [0., 0., -0.7],
         [20., 0., 1.],
     ] {

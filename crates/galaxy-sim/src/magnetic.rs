@@ -106,6 +106,7 @@ impl Toroidal {
             {
                 return Err("invalid seed thermodynamics");
             }
+            stats.field_cells += usize::from(b != [0.0; 3]);
             stats.peak = stats.peak.max(norm(b));
             stats.energy += pressure * volume;
             stats.max_pressure_ratio = stats.max_pressure_ratio.max(ratio);
@@ -135,6 +136,7 @@ pub struct Potential {
 /// Centroid estimates for the analytic seed in galaxy code units.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Reference {
+    pub field_cells: usize,
     pub peak: f64,
     pub energy: f64,
     pub max_pressure_ratio: f64,
