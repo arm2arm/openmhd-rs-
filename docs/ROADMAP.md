@@ -1180,6 +1180,10 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   1,230 and nearly doubled scheduled pair kicks. At 256³ the mesh
   run reached a = 1 with 1,953 mixed intervals in 3,328 steps. The
   five histories still need synchronized power and halo comparisons.
+  The [two outer force softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/SHORT.md)
+  passed eight high-redshift starts and eight clustered restarts.
+  The latter preserved all retained same-group particle pairs over
+  the short interval. The full response remains unmeasured.
 
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including

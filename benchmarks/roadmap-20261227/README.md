@@ -109,7 +109,11 @@ clock](../cosmology/nonlinear-clock/CLOCKS.md) reached a = 1 with
 local run reached the same endpoint with 1,230 mixed intervals
 and 161,628,005,017 pair kicks. The 256³ mesh run finished 3,328 steps
 with 1,953 mixed intervals. These three compact records are
-separate from the five-history release.
+separate from the five-history release. The [outer softening
+checks](../cosmology/nonlinear-clock/softening/histories/SHORT.md) at
+0.005 and 0.020 passed all 32 late power comparisons and preserved
+every retained particle pair over a = 1 to 1.0048. Full history
+sensitivity to softening remains unmeasured.
 
 **C2 · four items.** The [face records](../cosmology/coupled-box/entropy-faces/RESULTS.md)
 locate entropy losses. An [explicit dissipative exchange](../cosmology/coupled-box/common-viscosity/RESULTS.md)
