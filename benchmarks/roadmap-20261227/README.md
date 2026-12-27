@@ -10,6 +10,9 @@ collapse failures and replicated M3 state remain on record.
 
 ## Three open issues
 
+Issue 15 was [closed later that day](../gravity/ISSUE_15.md) on a magnetized slab.
+Its open part moved to [issue 492](https://github.com/arm2arm/openmhd-rs-/issues/492).
+
 | Issue | What the data show | What remains unresolved |
 | --- | --- | --- |
 | [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | In the [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images), the vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Three full crossings](../m2/inclined-tube/RESULTS.md#one-full-crossing) pass the engineering checks. None of the [six profiles](../m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing) matched both Figure 15 measurements. | The 64³ maps resolve less structure than the published 256³ examples. The [discrete tube](../m2/inclined-tube/rectangular/RESULTS.md) starts with 84.95% and 93.59% of the continuum energy at N = 16 and 32. At N = 32 both fixed-grid ratios still lie outside the published stroke ranges. Agreement on a deforming grid remains open. |

@@ -4352,3 +4352,7 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 **17:00 UTC · Claude in Orca (user)**
 
 > ok push the roadmap code and tables, raw outputs as release files
+
+**17:09 UTC · Claude in Orca (user)**
+
+> can u finalize this also: https://github.com/arm2arm/openmhd-rs-/issues/15

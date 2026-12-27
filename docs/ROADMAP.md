@@ -318,7 +318,10 @@ and independent force clocks remain open.
 
 ![Moving cloud with gravity on and off, and magnetic error under actual clock halving](images/m4_pilots_20261212/gravity-timesteps.png)
 
-**Self-gravity, #15.** The collisionless direct solver passed
+**Self-gravity, #15.** [Closed on 27 December 2026](../benchmarks/gravity/ISSUE_15.md)
+on a magnetized slab that collapses to 3.28 times the mean density.
+Rotation, outflow and higher contrast moved to [#492](https://github.com/arm2arm/openmhd-rs-/issues/492).
+The collisionless direct solver passed
 [63 static comparisons in nine small catalogs](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md).
 The [magnetized fixed periodic gas test](../benchmarks/gravity/gas-blob/MAGNETIC.md)
 passed 22 checks and two impulse regressions. On the 8³ gas grid, core
