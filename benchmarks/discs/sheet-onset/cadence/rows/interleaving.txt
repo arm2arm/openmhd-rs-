@@ -1,0 +1,6 @@
+test_interleaving (__main__.Cadence.test_interleaving) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

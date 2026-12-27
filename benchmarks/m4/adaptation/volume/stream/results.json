@@ -1,0 +1,256 @@
+{
+  "revision": "21973da52e318248212b656475f5ac876e420765",
+  "solver_sha256": "746a9c64838aa1baaffd5735807bd2f8405fdd061c3467a8d7cd16b8b4c80432",
+  "pairs": {
+    "mixed-4": {
+      "forces": 8,
+      "steps": 4,
+      "max_nodes": 3408,
+      "max_entries": 2737,
+      "worst_net": 7.216449660063518e-16,
+      "cached": {
+        "peak_rss_kib": 87620,
+        "seconds": 0.008948117,
+        "sum_batches_per_pass": 8,
+        "max_batches_per_pass": 1,
+        "peak_nodes": 3408,
+        "peak_entries": 2737,
+        "largest": 0
+      },
+      "stream": {
+        "peak_rss_kib": 87260,
+        "seconds": 0.038767329,
+        "sum_batches_per_pass": 8,
+        "max_batches_per_pass": 1,
+        "peak_nodes": 3408,
+        "peak_entries": 2737,
+        "largest": 64
+      },
+      "peak_cached_over_stream": {
+        "peak_nodes": 1.0,
+        "peak_entries": 1.0
+      },
+      "stream_over_cached": {
+        "seconds": 4.332456649818057,
+        "peak_rss_kib": 0.995891349007076
+      },
+      "min_pressure": 0.9978604975792608,
+      "max_gcl": 1.843982655403449e-15,
+      "max_projection": 9.757777177720994e-12,
+      "max_absolute_work_residual": 1.1742296342956381e-16
+    },
+    "mixed-8": {
+      "forces": 8,
+      "steps": 4,
+      "max_nodes": 6987,
+      "max_entries": 5739,
+      "worst_net": 8.604228440844963e-16,
+      "cached": {
+        "peak_rss_kib": 87044,
+        "seconds": 0.015914164,
+        "sum_batches_per_pass": 8,
+        "max_batches_per_pass": 1,
+        "peak_nodes": 6987,
+        "peak_entries": 5739,
+        "largest": 0
+      },
+      "stream": {
+        "peak_rss_kib": 87252,
+        "seconds": 0.05087485,
+        "sum_batches_per_pass": 16,
+        "max_batches_per_pass": 2,
+        "peak_nodes": 3998,
+        "peak_entries": 3313,
+        "largest": 125
+      },
+      "peak_cached_over_stream": {
+        "peak_nodes": 1.747623811905953,
+        "peak_entries": 1.7322668276486568
+      },
+      "stream_over_cached": {
+        "seconds": 3.196828309674325,
+        "peak_rss_kib": 1.0023895960663571
+      },
+      "min_pressure": 0.9978604975597387,
+      "max_gcl": 1.5366522006443982e-15,
+      "max_projection": 9.75788991758015e-12,
+      "max_absolute_work_residual": 1.1725534752215704e-16
+    },
+    "mixed-16": {
+      "forces": 8,
+      "steps": 4,
+      "max_nodes": 20250,
+      "max_entries": 16853,
+      "worst_net": 1.942890293094024e-15,
+      "cached": {
+        "peak_rss_kib": 87400,
+        "seconds": 0.018269771,
+        "sum_batches_per_pass": 8,
+        "max_batches_per_pass": 1,
+        "peak_nodes": 20250,
+        "peak_entries": 16853,
+        "largest": 0
+      },
+      "stream": {
+        "peak_rss_kib": 87420,
+        "seconds": 0.09112674800000001,
+        "sum_batches_per_pass": 48,
+        "max_batches_per_pass": 6,
+        "peak_nodes": 3983,
+        "peak_entries": 3359,
+        "largest": 576
+      },
+      "peak_cached_over_stream": {
+        "peak_nodes": 5.084107456690936,
+        "peak_entries": 5.017267043763025
+      },
+      "stream_over_cached": {
+        "seconds": 4.987842923701671,
+        "peak_rss_kib": 1.000228832951945
+      },
+      "min_pressure": 0.997860497593567,
+      "max_gcl": 2.868419226203095e-15,
+      "max_projection": 9.757842402602868e-12,
+      "max_absolute_work_residual": 1.1723754275754766e-16
+    },
+    "fixed-8": {
+      "forces": 8,
+      "steps": 4,
+      "max_nodes": 6862,
+      "max_entries": 5669,
+      "worst_net": 1.7486012637846216e-15,
+      "cached": {
+        "peak_rss_kib": 87504,
+        "seconds": 0.016941836000000002,
+        "sum_batches_per_pass": 8,
+        "max_batches_per_pass": 1,
+        "peak_nodes": 6862,
+        "peak_entries": 5669,
+        "largest": 0
+      },
+      "stream": {
+        "peak_rss_kib": 87712,
+        "seconds": 0.054619192999999996,
+        "sum_batches_per_pass": 16,
+        "max_batches_per_pass": 2,
+        "peak_nodes": 3998,
+        "peak_entries": 3317,
+        "largest": 125
+      },
+      "peak_cached_over_stream": {
+        "peak_nodes": 1.7163581790895448,
+        "peak_entries": 1.7090744648779017
+      },
+      "stream_over_cached": {
+        "seconds": 3.223924077650143,
+        "peak_rss_kib": 1.0023770341927227
+      },
+      "min_pressure": 0.9978603884821582,
+      "max_gcl": 1.1268782221620151e-15,
+      "max_projection": 9.622504949833237e-12,
+      "max_absolute_work_residual": 1.2117010058143894e-16
+    },
+    "product-8": {
+      "forces": 1,
+      "steps": 0,
+      "max_nodes": 32768,
+      "max_entries": 27000,
+      "worst_net": 6.886852199627924e-15,
+      "cached": {
+        "peak_rss_kib": 10712,
+        "seconds": 0.002920764,
+        "sum_batches_per_pass": 1,
+        "max_batches_per_pass": 1,
+        "peak_nodes": 32768,
+        "peak_entries": 27000,
+        "largest": 0
+      },
+      "stream": {
+        "peak_rss_kib": 9976,
+        "seconds": 0.021331426,
+        "sum_batches_per_pass": 9,
+        "max_batches_per_pass": 9,
+        "peak_nodes": 4096,
+        "peak_entries": 3660,
+        "largest": 125
+      },
+      "peak_cached_over_stream": {
+        "peak_nodes": 8.0,
+        "peak_entries": 7.377049180327869
+      },
+      "stream_over_cached": {
+        "seconds": 7.3033719944507665,
+        "peak_rss_kib": 0.9312920089619119
+      }
+    },
+    "product-16": {
+      "forces": 1,
+      "steps": 0,
+      "max_nodes": 274625,
+      "max_entries": 247066,
+      "worst_net": 2.17729480278539e-15,
+      "cached": {
+        "peak_rss_kib": 34828,
+        "seconds": 0.031431214,
+        "sum_batches_per_pass": 1,
+        "max_batches_per_pass": 1,
+        "peak_nodes": 274625,
+        "peak_entries": 247066,
+        "largest": 0
+      },
+      "stream": {
+        "peak_rss_kib": 30624,
+        "seconds": 0.123348104,
+        "sum_batches_per_pass": 68,
+        "max_batches_per_pass": 68,
+        "peak_nodes": 4096,
+        "peak_entries": 3936,
+        "largest": 125
+      },
+      "peak_cached_over_stream": {
+        "peak_nodes": 67.047119140625,
+        "peak_entries": 62.770833333333336
+      },
+      "stream_over_cached": {
+        "seconds": 3.9243824307899784,
+        "peak_rss_kib": 0.8792925232571495
+      }
+    },
+    "product-32": {
+      "forces": 1,
+      "steps": 0,
+      "max_nodes": 2097152,
+      "max_entries": 2000376,
+      "worst_net": 1.6877138250305512e-14,
+      "cached": {
+        "peak_rss_kib": 229192,
+        "seconds": 0.140935779,
+        "sum_batches_per_pass": 1,
+        "max_batches_per_pass": 1,
+        "peak_nodes": 2097152,
+        "peak_entries": 2000376,
+        "largest": 0
+      },
+      "stream": {
+        "peak_rss_kib": 202340,
+        "seconds": 1.254583298,
+        "sum_batches_per_pass": 513,
+        "max_batches_per_pass": 513,
+        "peak_nodes": 4096,
+        "peak_entries": 4040,
+        "largest": 125
+      },
+      "peak_cached_over_stream": {
+        "peak_nodes": 512.0,
+        "peak_entries": 495.14257425742574
+      },
+      "stream_over_cached": {
+        "seconds": 8.901808376139886,
+        "peak_rss_kib": 0.8828405878041118
+      }
+    }
+  },
+  "matched_forces": 35,
+  "matched_steps": 16,
+  "worst_net": 1.6877138250305512e-14
+}

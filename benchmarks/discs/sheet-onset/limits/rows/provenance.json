@@ -1,0 +1,782 @@
+{
+  "binaries": {
+    "mhd_vector_pot": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1",
+    "sheet-onset": "5fb3e15c829121b0bfc4fc7bf9d6a80cc312761c4b981fb57c6c47f81c8053c0",
+    "sheet-onset-tests": "f23407c18173131e846ed5030c6cad596944246360f16ae6b6be4ecbb5245023"
+  },
+  "build_job": "612853",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "05c27a7393c3022b32e79403d65341e658be8767",
+  "runs": {
+    "blend_quadrature_and_checkpoint_identity": {
+      "archived_sha256": "f30a61f5dcb6ad2fe4d140d24e29efe2729091ac9b3d8d67135440b6982186b2",
+      "args": [
+        "./solver",
+        "tests::blend_quadrature_and_checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "eebef364b5b69ffde8da816ee0e9b25dc16583227e3043fe4bd4675aed2c225c",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:12 AM UTC 2026",
+      "group": "lim27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f23407c18173131e846ed5030c6cad596944246360f16ae6b6be4ecbb5245023"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27s-blend-quadrature-and-checkpoint-identity.1",
+      "output_sha256": "b7f70ea2867c364b967afef48096511caaedd13596967ce85c45fc1e88b7d743",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:12 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "corruption": {
+      "archived_sha256": "a73b6c52fd117b76e671de34aa90788d1c34afe9be16a887f7b1cf8b6dec0ee8",
+      "args": [
+        "python3",
+        "-B",
+        "test_limits.py",
+        "Limits.test_corruption",
+        "-v"
+      ],
+      "command_sha256": "273b804cd6da7b745dacb3c2bdeec4f5e354a154597cd2e3ca305dfc9336a9f2",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:26:28 AM UTC 2026",
+      "group": "lim27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "test_limits.py": "cbf8a53cdaa1d4e4380267daf59aa8b9f67d89be1c9df45e6d334b4645f4c551"
+      },
+      "memory": "1Gi",
+      "name": "om26-lim27p-corruption.1",
+      "output_sha256": "a73b6c52fd117b76e671de34aa90788d1c34afe9be16a887f7b1cf8b6dec0ee8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:26:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "fourier_symbols_and_heat_recovery": {
+      "archived_sha256": "939e0c9ee9305b5c80fdb0087bb3c79c6ed47b91db7f3d03b51c36d87852e6d1",
+      "args": [
+        "./solver",
+        "shearing::transport::tests::fourier_symbols_and_heat_recovery",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "02d6bad9f86238ec22090742bcb8ccfa8f130611687e4f9cf365086c08982b84",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:32:03 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-fourier-symbols-and-heat-recovery.1",
+      "output_sha256": "d44c600cc7d431aa024365f92a6378e4a6cb2f578001c8f41cac09f0330ef5ed",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:32:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "g2-lead": {
+      "archived_sha256": "ee3f0d05749f81c3393f29a03a547b4ed6d16a03ea265cd9682b658be68b6af4",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "limits",
+        "g2",
+        "lead"
+      ],
+      "command_sha256": "9b9250390b8c583ed13aae4e04bce296845dbe0628340b7c40e39a4881270f57",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:36:25 AM UTC 2026",
+      "group": "lim27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5fb3e15c829121b0bfc4fc7bf9d6a80cc312761c4b981fb57c6c47f81c8053c0"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27r-g2-lead.1",
+      "output_sha256": "ee3f0d05749f81c3393f29a03a547b4ed6d16a03ea265cd9682b658be68b6af4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:32:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-phase": {
+      "archived_sha256": "ec0903c7825ca5cc7878aa9fd90cff6dda4efbb1fcf7421505bf809265d74347",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "limits",
+        "g2",
+        "phase"
+      ],
+      "command_sha256": "0005067da409b441ca720a393298ca1082ea1ed733b7c68bcd350760e39ff2f4",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:36:33 AM UTC 2026",
+      "group": "lim27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5fb3e15c829121b0bfc4fc7bf9d6a80cc312761c4b981fb57c6c47f81c8053c0"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27r-g2-phase.1",
+      "output_sha256": "ec0903c7825ca5cc7878aa9fd90cff6dda4efbb1fcf7421505bf809265d74347",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:33:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-lead": {
+      "archived_sha256": "2a6a6e3cf4b586516263f40c62ffdc20de2e4c6f961dc70ae8a124b727f8ec30",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "limits",
+        "g53",
+        "lead"
+      ],
+      "command_sha256": "dfa2126a3c01e2b87cb7e8af5befae70e4e137b671214a642f01f65d42e88570",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:36:45 AM UTC 2026",
+      "group": "lim27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5fb3e15c829121b0bfc4fc7bf9d6a80cc312761c4b981fb57c6c47f81c8053c0"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27r-g53-lead.1",
+      "output_sha256": "2a6a6e3cf4b586516263f40c62ffdc20de2e4c6f961dc70ae8a124b727f8ec30",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:33:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-phase": {
+      "archived_sha256": "5f398af22291fc8c9a024a08cd8880b7fff9310a99ff5a5dbab197f42bcabcd8",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "limits",
+        "g53",
+        "phase"
+      ],
+      "command_sha256": "f9bc83e741f4548cef021f86c7d7f04a3e62cb4bc7735885f46d77879f615128",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:36:36 AM UTC 2026",
+      "group": "lim27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5fb3e15c829121b0bfc4fc7bf9d6a80cc312761c4b981fb57c6c47f81c8053c0"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27r-g53-phase.1",
+      "output_sha256": "5f398af22291fc8c9a024a08cd8880b7fff9310a99ff5a5dbab197f42bcabcd8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:32:56 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "inactive_blend_keeps_legacy_bytes": {
+      "archived_sha256": "036eb73af50c9a88ce11314f1931e35600a3b8400c45837179064c434acc6384",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::inactive_blend_keeps_legacy_bytes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "468645affcbf233a03cea0fb0f869cd7972e1f1ac5226c581b2c6d6d10103246",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:52 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-inactive-blend-keeps-legacy-bytes.1",
+      "output_sha256": "73bb4d35771743c22a58ca8b64ac9145f5b796744dac26682fefa2385201ad68",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "leading_modes_have_the_prescribed_energy_and_stress": {
+      "archived_sha256": "bfead76cdfcd56cd0287f6c4403ded2e7090f33ad8214f79b829e47495d16bef",
+      "args": [
+        "./solver",
+        "tests::leading_modes_have_the_prescribed_energy_and_stress",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b0dfda44828cf0597ccc2dddc50d5d3a09234052a4b4d9263f8ecd18162d5194",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:30:50 AM UTC 2026",
+      "group": "lim27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f23407c18173131e846ed5030c6cad596944246360f16ae6b6be4ecbb5245023"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27s-leading-modes-have-the-prescribed-energy-and-stress.1",
+      "output_sha256": "29f8ebb897ed49e591771120c3ca221dc9a7d4a5c732831361ff220d9aa5fd34",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:30:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "limits_only_cover_the_failed_prefixes": {
+      "archived_sha256": "fdac65da0b1110460a3c78dc8cf36ec7ec5e7951588ffda9285904d1f0d6c024",
+      "args": [
+        "./solver",
+        "limits::tests::limits_only_cover_the_failed_prefixes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e8b238fc824e952dcef0a58a4e6f35d1a23bd77235cfa05925adc760ad63cc9b",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:30 AM UTC 2026",
+      "group": "lim27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f23407c18173131e846ed5030c6cad596944246360f16ae6b6be4ecbb5245023"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27s-limits-only-cover-the-failed-prefixes.1",
+      "output_sha256": "df7421b8b29b477b990fea7f29960e3f27fd3d7a127a043ff252b770c315e9cc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:29 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "partial_blend_uses_cell_averages_and_the_original_sensor": {
+      "archived_sha256": "071d91f903dab9193d9d4da1503084c7dd34d8446b9ca608d53c84c19d3e4e1e",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::partial_blend_uses_cell_averages_and_the_original_sensor",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8a24c377592fab55a8a97424dadc5146724e97aa2894fe8b7f6ad0913606eaa4",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:59 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-partial-blend-uses-cell-averages-and-the-original-sensor.1",
+      "output_sha256": "205cf68976c7f0997717162e9d438786bfc37ad1d15d2547642983eb73644f68",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:58 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "physical_columns_exclude_blend_work": {
+      "archived_sha256": "d6dd36cd634b2188e3a44645988b2617f12d70f2614250bf668229ed4bbf1bb7",
+      "args": [
+        "./solver",
+        "limits::tests::physical_columns_exclude_blend_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "466e66a802cfa1795afb06d8891110a138f43bcb4a56d32b049ca3cfd6160d57",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:33 AM UTC 2026",
+      "group": "lim27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f23407c18173131e846ed5030c6cad596944246360f16ae6b6be4ecbb5245023"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27s-physical-columns-exclude-blend-work.1",
+      "output_sha256": "2c54130a6a5e6e0cf46d92de9fc4edf99a0e31658bf89f895a2adb9582a1f7a3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rates": {
+      "archived_sha256": "a400a0b206d8b8bc8b4513ef008cc1029fe19fd261c35681257ca3bed2cfd564",
+      "args": [
+        "python3",
+        "-B",
+        "test_limits.py",
+        "Limits.test_rates",
+        "-v"
+      ],
+      "command_sha256": "687498bc8bbe48e0e6684c82eba2278372c5eb8eecf3da9018ea82ad3ee03f1d",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:26:27 AM UTC 2026",
+      "group": "lim27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "test_limits.py": "cbf8a53cdaa1d4e4380267daf59aa8b9f67d89be1c9df45e6d334b4645f4c551"
+      },
+      "memory": "1Gi",
+      "name": "om26-lim27p-rates.1",
+      "output_sha256": "a400a0b206d8b8bc8b4513ef008cc1029fe19fd261c35681257ca3bed2cfd564",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:26:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "receipts": {
+      "archived_sha256": "192152790e16ca9b3cfb8cd377e1f538df661f87ab5c0058e8f7474096439549",
+      "args": [
+        "python3",
+        "-B",
+        "test_limits.py",
+        "Limits.test_receipts",
+        "-v"
+      ],
+      "command_sha256": "abc46c3892ca4a9dd6460cd61b255a200384ffb40f7d899bdeb7ded26fe8751c",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:26:58 AM UTC 2026",
+      "group": "lim27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "test_limits.py": "cbf8a53cdaa1d4e4380267daf59aa8b9f67d89be1c9df45e6d334b4645f4c551"
+      },
+      "memory": "1Gi",
+      "name": "om26-lim27p-receipts.1",
+      "output_sha256": "192152790e16ca9b3cfb8cd377e1f538df661f87ab5c0058e8f7474096439549",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:26:58 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "registered_cases_and_invalid_arguments": {
+      "archived_sha256": "79f90aa83264dc17e065d9540457ee7351a0cde5acc369e70206fcd4a150a8ac",
+      "args": [
+        "./solver",
+        "tests::registered_cases_and_invalid_arguments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "730c53f9c012d97734fa8d1bb0e4bcb2afbe5d38f411091388951bf701cdaa7c",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:25 AM UTC 2026",
+      "group": "lim27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f23407c18173131e846ed5030c6cad596944246360f16ae6b6be4ecbb5245023"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27s-registered-cases-and-invalid-arguments.1",
+      "output_sha256": "b851232e208bf009bfdbe1ba315e2b7f61f1d438e951d273bcdb6e4086d19a0a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rejected_contact_steps_are_atomic": {
+      "archived_sha256": "09ae63cd317620dc202caa73502806e4d15028d9b27e8d70eec37d30ae64ee29",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::rejected_contact_steps_are_atomic",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "6a2fb75415de7bef3eb259a0b974905b002520f695092c4f5f386ac2656f4e32",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:48 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-rejected-contact-steps-are-atomic.1",
+      "output_sha256": "2849bdbecdb6977c18ad3a9623ce8218f3bcdf3838d9d066795e9f1d90f7709b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:47 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "sequence": {
+      "archived_sha256": "9048ee195d16716e1600d5826d91738506c5919196d9016faa8bdc44e62d2562",
+      "args": [
+        "python3",
+        "-B",
+        "test_limits.py",
+        "Limits.test_sequence",
+        "-v"
+      ],
+      "command_sha256": "fe20f534cdeb5d50f44a9d463e3b547a1a79884c01ae4fa6986063b65caf1fa0",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:26:30 AM UTC 2026",
+      "group": "lim27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "test_limits.py": "cbf8a53cdaa1d4e4380267daf59aa8b9f67d89be1c9df45e6d334b4645f4c551"
+      },
+      "memory": "1Gi",
+      "name": "om26-lim27p-sequence.1",
+      "output_sha256": "9048ee195d16716e1600d5826d91738506c5919196d9016faa8bdc44e62d2562",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:26:30 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "sliding_cell_heating_and_pair_balance": {
+      "archived_sha256": "378dd054472baa730f1085d76990f2389329b5090b6f88fa20ea7a33406a21d1",
+      "args": [
+        "./solver",
+        "shearing::transport::tests::sliding_cell_heating_and_pair_balance",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "86810fb02f4693c6b48948a9e29f51bf1df5bb803e22aca7d3343caa5ca93d0a",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:32:10 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-sliding-cell-heating-and-pair-balance.1",
+      "output_sha256": "2e58d1007f2d92b51b92a8307e062d23e038481a3b6d909bd7c6d27a4803ca0d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:32:10 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_limits_expose_combined_rejection_and_clear_stale_rows": {
+      "archived_sha256": "749fa48675acf5566385a2a6370f4f29494f703aee2eb1e6e67a90a8bddf5697",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_limits_expose_combined_rejection_and_clear_stale_rows",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "53dbe597aaa32afeb3185792bb13aa4dbf05558f488ecdc22d8e0e9a02473540",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:32:08 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-stage-limits-expose-combined-rejection-and-clear-stale-rows.1",
+      "output_sha256": "0f54a734f09bbf3e56daa1c5e16df06d8be470a44b3161869b86ba78e7e2c673",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:32:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_limits_match_uniform_rates": {
+      "archived_sha256": "1440de711b4c3c8b9f726f337b4e9bdc62c1df72b4a6d82e0107c5e2be8e2ec9",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_limits_match_uniform_rates",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f41a3197143c022edcb849ef4a8d7aad0bc8e3ec941dda334ec7a51e9d0b445e",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:37 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-stage-limits-match-uniform-rates.1",
+      "output_sha256": "38d5adf69edd3e7777281bffa857f4634e1df3448f76d4cacc270688ff83d6cc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_limits_preserve_contact_trajectory": {
+      "archived_sha256": "52c23c1dd0ebc0fad82d13464eb104ce8a2c18c7a144bfe02cdbd3c97d111f91",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_limits_preserve_contact_trajectory",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "2a99a0f12fcdcbacd0c0aef9dd8170c0625eb6381be384e8f53b02e578ebe13b",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:32:05 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-stage-limits-preserve-contact-trajectory.1",
+      "output_sha256": "65dcb8bb4e0f6eff4e44b81878c56b471a964c165ab9ba1d8258e03d76956756",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:32:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_observation_and_restart_preserve_the_per_step_choice": {
+      "archived_sha256": "e3cb0e1ce02116fa14bf2b396168bfca4077252cb907d26f7a52dd79ae10c4ee",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_observation_and_restart_preserve_the_per_step_choice",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5f5f828ed9eaa6cf6bbbe4f97209b51b3973366c9447ff43d30598ce9c69b05d",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:40 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-stage-observation-and-restart-preserve-the-per-step-choice.1",
+      "output_sha256": "6ce382e1d3f438e5c73a442b153a286a3d97b7b5f40849d49d12e01823080036",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stationary_contacts_keep_their_density": {
+      "archived_sha256": "a0404ebea083b624d0bdd867c127f8c0bfe8abeb71e03e8cfdbf2d1c1533d1b7",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stationary_contacts_keep_their_density",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "765354249414cfb11ef84f3a4a98cdeb1cb95a48e26ee9175582911fb4f3b4c3",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:50 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-stationary-contacts-keep-their-density.1",
+      "output_sha256": "65aaa7ac6f34ab4e9a0ec19f34523bbce21fb5724fc83292d560f257c015e298",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "strong_expansion_keeps_the_two_wave_fallback": {
+      "archived_sha256": "f8014f99c06f8e1687c98a36d40b456ff9f3ddbbda475439e4c974a869521d92",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::strong_expansion_keeps_the_two_wave_fallback",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3a271e9f2824ea8a62f6ebfd7c87a903849deb64a00f107ec89a34c8bad8d1d6",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:31:45 AM UTC 2026",
+      "group": "lim27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7ddefda04f700dd7345cc424e6302d0eb94a2bdc771698fc3929c1d9e36a13b1"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27t-strong-expansion-keeps-the-two-wave-fallback.1",
+      "output_sha256": "5e87e055682fffa151c53acfe038693d92c9b88271c6b28a7ace43105ae9f08a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:31:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "variances_separate_axisymmetric_and_oblique_density": {
+      "archived_sha256": "c403f05082a167a0b092eeff420cdf40cde9290ad3f93ddfb422dd94accf67cc",
+      "args": [
+        "./solver",
+        "tests::variances_separate_axisymmetric_and_oblique_density",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9b4f37d120b7274bab42854b6990ac8a4b92ed6a62c091ff5e21e9a6e67823a9",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:30:58 AM UTC 2026",
+      "group": "lim27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f23407c18173131e846ed5030c6cad596944246360f16ae6b6be4ecbb5245023"
+      },
+      "memory": "2Gi",
+      "name": "om26-lim27s-variances-separate-axisymmetric-and-oblique-density.1",
+      "output_sha256": "28e9b12e38313777126f029e26fe31fdb1be777574211b389218188987ee8953",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:30:58 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "be46f29180618bc05643a66d4b2dcda07f6723b168279c05529a15241ce0e7c0"
+}

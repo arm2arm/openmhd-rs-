@@ -1,0 +1,1147 @@
+{
+  "binary": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9",
+  "checks": {
+    "eps005-coarse": {
+      "position_rms_over_softening": true,
+      "power": true,
+      "relative_velocity_rms": true
+    },
+    "eps005-fine": {
+      "position_rms_over_softening": true,
+      "power": true,
+      "relative_velocity_rms": true
+    },
+    "eps005-joint": {
+      "position_rms_over_softening": true,
+      "power": true,
+      "relative_velocity_rms": true
+    },
+    "eps005-local": {
+      "position_rms_over_softening": true,
+      "power": true,
+      "relative_velocity_rms": true
+    },
+    "eps020-coarse": {
+      "position_rms_over_softening": true,
+      "power": true,
+      "relative_velocity_rms": true
+    },
+    "eps020-fine": {
+      "position_rms_over_softening": true,
+      "power": true,
+      "relative_velocity_rms": true
+    },
+    "eps020-joint": {
+      "position_rms_over_softening": true,
+      "power": true,
+      "relative_velocity_rms": true
+    },
+    "eps020-local": {
+      "position_rms_over_softening": true,
+      "power": true,
+      "relative_velocity_rms": true
+    }
+  },
+  "early": {
+    "eps005-coarse": {
+      "first_mixed": null,
+      "highest_bin": 0,
+      "mixed_steps": 0,
+      "pair_kicks_per_bin": [
+        4702345,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "particles_per_bin": [
+        262144,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pm_evaluations": 2,
+      "steps": 1,
+      "total_pair_kicks": 4702345
+    },
+    "eps005-fine": {
+      "first_mixed": null,
+      "highest_bin": 0,
+      "mixed_steps": 0,
+      "pair_kicks_per_bin": [
+        9404677,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "particles_per_bin": [
+        524288,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pm_evaluations": 3,
+      "steps": 2,
+      "total_pair_kicks": 9404677
+    },
+    "eps005-joint": {
+      "first_mixed": null,
+      "highest_bin": 0,
+      "mixed_steps": 0,
+      "pair_kicks_per_bin": [
+        9404677,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "particles_per_bin": [
+        524288,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pm_evaluations": 3,
+      "steps": 2,
+      "total_pair_kicks": 9404677
+    },
+    "eps005-local": {
+      "first_mixed": null,
+      "highest_bin": 0,
+      "mixed_steps": 0,
+      "pair_kicks_per_bin": [
+        4702345,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "particles_per_bin": [
+        262144,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pm_evaluations": 2,
+      "steps": 1,
+      "total_pair_kicks": 4702345
+    },
+    "eps020-coarse": {
+      "first_mixed": null,
+      "highest_bin": 0,
+      "mixed_steps": 0,
+      "pair_kicks_per_bin": [
+        4702345,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "particles_per_bin": [
+        262144,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pm_evaluations": 2,
+      "steps": 1,
+      "total_pair_kicks": 4702345
+    },
+    "eps020-fine": {
+      "first_mixed": null,
+      "highest_bin": 0,
+      "mixed_steps": 0,
+      "pair_kicks_per_bin": [
+        9404677,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "particles_per_bin": [
+        524288,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pm_evaluations": 3,
+      "steps": 2,
+      "total_pair_kicks": 9404677
+    },
+    "eps020-joint": {
+      "first_mixed": null,
+      "highest_bin": 0,
+      "mixed_steps": 0,
+      "pair_kicks_per_bin": [
+        9404677,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "particles_per_bin": [
+        524288,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pm_evaluations": 3,
+      "steps": 2,
+      "total_pair_kicks": 9404677
+    },
+    "eps020-local": {
+      "first_mixed": null,
+      "highest_bin": 0,
+      "mixed_steps": 0,
+      "pair_kicks_per_bin": [
+        4702345,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "particles_per_bin": [
+        262144,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pm_evaluations": 2,
+      "steps": 1,
+      "total_pair_kicks": 4702345
+    }
+  },
+  "endpoints": {
+    "eps005-coarse": "2a2d31b8eb2fefe99dd3c8a1a9926041f2f89d10bcd3ae2c31adb1818e6f05b0",
+    "eps005-fine": "a76f0fbbb84ebb380f02abb02e1eed4457837348bbc1fa7086b7ec2b46f2ff19",
+    "eps005-joint": "9beaeb8b8b3311a54adc11cf3e65e76d6166e0799bf44bf63846d339d42ac51a",
+    "eps005-local": "25505ca52b1bfe4692f9096468aafd3b043574e05220f7d52d8703277353297c",
+    "eps005-s123": "27db87f31b1416402d78ea963e51e40f26e064165ba3934e50634e1d500db44a",
+    "eps020-coarse": "8f504a43af0e6d223eaea4815ad3050ecefceace9b4fc6a1b6ceb235973e978d",
+    "eps020-fine": "cc6b0927b9897056d661ea617f608b7e3641826c1d14b59ec413d604a0071c02",
+    "eps020-joint": "92f809194dbd5c5e7bfa0edc031767b7dd5290e3969ab7fc9afcb048050486d3",
+    "eps020-local": "0d55d6c1f0f38bbbdd2a976dcec25531827062edbeb8c8de47c0daae70df76c6",
+    "eps020-s123": "7ca7f7a4ae0a2428f7a95c858f17ba8ee372a3d478e5d4172dabff5fa91da1be"
+  },
+  "initial": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+  "late": {
+    "eps005-coarse": {
+      "bands": [
+        {
+          "candidate_power": 2317.639333124834,
+          "coherence": 0.9999999999999998,
+          "cross_power": 2317.63933753378,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2317.6393419427263,
+          "relative_difference": 3.8046870098895624e-09,
+          "resolved": true,
+          "signed": -3.8046870098895624e-09
+        },
+        {
+          "candidate_power": 1005.0489712337903,
+          "coherence": 0.9999999999999999,
+          "cross_power": 1005.0489827095935,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 1005.0489941853971,
+          "relative_difference": 2.2836306401430306e-08,
+          "resolved": true,
+          "signed": -2.2836306401430306e-08
+        },
+        {
+          "candidate_power": 611.9791702913716,
+          "coherence": 0.9999999999999992,
+          "cross_power": 611.9791887586147,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 611.9792072258592,
+          "relative_difference": 6.035252053671059e-08,
+          "resolved": true,
+          "signed": -6.035252053671059e-08
+        },
+        {
+          "candidate_power": 432.7647511473976,
+          "coherence": 0.9999999999999973,
+          "cross_power": 432.7647745187898,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 432.76479789018555,
+          "relative_difference": 1.0800968142099521e-07,
+          "resolved": true,
+          "signed": -1.0800968142099521e-07
+        }
+      ],
+      "cap": 0.0025,
+      "eta": 0.005,
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12115620,
+        "counts": [
+          110,
+          51,
+          33,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48931,
+        "reference_pairs": 12115620,
+        "same_group_pairs": 12115620
+      },
+      "highest_bin": 5,
+      "mixed": 2,
+      "pair_kicks": 419615200,
+      "position_rms": 2.1184156152665633e-06,
+      "position_rms_over_softening": 0.00042368312305331266,
+      "reference": "eps005-s123",
+      "relative_velocity_rms": 0.0002669986444802993,
+      "softening": 0.005,
+      "steps": 2,
+      "velocity_rms": 0.14029177578734894
+    },
+    "eps005-fine": {
+      "bands": [
+        {
+          "candidate_power": 2317.6393396212734,
+          "coherence": 1.0,
+          "cross_power": 2317.639340782,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2317.6393419427263,
+          "relative_difference": 1.0016454332628655e-09,
+          "resolved": true,
+          "signed": -1.0016454332628655e-09
+        },
+        {
+          "candidate_power": 1005.0489881943761,
+          "coherence": 1.0,
+          "cross_power": 1005.0489911898866,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 1005.0489941853971,
+          "relative_difference": 5.960924309711402e-09,
+          "resolved": true,
+          "signed": -5.960924309711402e-09
+        },
+        {
+          "candidate_power": 611.9791975969694,
+          "coherence": 1.0,
+          "cross_power": 611.9792024114142,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 611.9792072258592,
+          "relative_difference": 1.5734014757740056e-08,
+          "resolved": true,
+          "signed": -1.5734014757740056e-08
+        },
+        {
+          "candidate_power": 432.76478569143177,
+          "coherence": 0.9999999999999996,
+          "cross_power": 432.7647917908085,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 432.76479789018555,
+          "relative_difference": 2.8187952971769903e-08,
+          "resolved": true,
+          "signed": -2.8187952971769903e-08
+        }
+      ],
+      "cap": 0.00125,
+      "eta": 0.005,
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12115620,
+        "counts": [
+          110,
+          51,
+          33,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48931,
+        "reference_pairs": 12115620,
+        "same_group_pairs": 12115620
+      },
+      "highest_bin": 4,
+      "mixed": 4,
+      "pair_kicks": 425029834,
+      "position_rms": 1.7157033668351201e-06,
+      "position_rms_over_softening": 0.000343140673367024,
+      "reference": "eps005-s123",
+      "relative_velocity_rms": 0.00013146134062895463,
+      "softening": 0.005,
+      "steps": 4,
+      "velocity_rms": 0.06907505077458337
+    },
+    "eps005-joint": {
+      "bands": [
+        {
+          "candidate_power": 2317.639339736381,
+          "coherence": 1.0,
+          "cross_power": 2317.639340839554,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2317.6393419427263,
+          "relative_difference": 9.51979606256259e-10,
+          "resolved": true,
+          "signed": -9.51979606256259e-10
+        },
+        {
+          "candidate_power": 1005.048988442627,
+          "coherence": 0.9999999999999999,
+          "cross_power": 1005.0489913140119,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 1005.0489941853971,
+          "relative_difference": 5.713920558925167e-09,
+          "resolved": true,
+          "signed": -5.713920558925167e-09
+        },
+        {
+          "candidate_power": 611.9791980045386,
+          "coherence": 0.9999999999999998,
+          "cross_power": 611.9792026151988,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 611.9792072258592,
+          "relative_difference": 1.5068029268761052e-08,
+          "resolved": true,
+          "signed": -1.5068029268761052e-08
+        },
+        {
+          "candidate_power": 432.76478626389274,
+          "coherence": 0.9999999999999999,
+          "cross_power": 432.76479207703903,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 432.76479789018555,
+          "relative_difference": 2.6865153657240626e-08,
+          "resolved": true,
+          "signed": -2.6865153657240626e-08
+        }
+      ],
+      "cap": 0.00125,
+      "eta": 0.00125,
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12115620,
+        "counts": [
+          110,
+          51,
+          33,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48931,
+        "reference_pairs": 12115620,
+        "same_group_pairs": 12115620
+      },
+      "highest_bin": 5,
+      "mixed": 4,
+      "pair_kicks": 839057741,
+      "position_rms": 4.930950235911153e-07,
+      "position_rms_over_softening": 9.861900471822306e-05,
+      "reference": "eps005-s123",
+      "relative_velocity_rms": 3.126315256067331e-05,
+      "softening": 0.005,
+      "steps": 4,
+      "velocity_rms": 0.016426911821911087
+    },
+    "eps005-local": {
+      "bands": [
+        {
+          "candidate_power": 2317.6393333118526,
+          "coherence": 1.0,
+          "cross_power": 2317.6393376272895,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2317.6393419427263,
+          "relative_difference": 3.7239934469468494e-09,
+          "resolved": true,
+          "signed": -3.7239934469468494e-09
+        },
+        {
+          "candidate_power": 1005.0489716577043,
+          "coherence": 0.9999999999999999,
+          "cross_power": 1005.0489829215505,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 1005.0489941853971,
+          "relative_difference": 2.241452190521187e-08,
+          "resolved": true,
+          "signed": -2.241452190521187e-08
+        },
+        {
+          "candidate_power": 611.979171042421,
+          "coherence": 0.9999999999999994,
+          "cross_power": 611.9791891341395,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 611.9792072258592,
+          "relative_difference": 5.9125274010085604e-08,
+          "resolved": true,
+          "signed": -5.9125274010085604e-08
+        },
+        {
+          "candidate_power": 432.7647522846765,
+          "coherence": 0.9999999999999977,
+          "cross_power": 432.76477508742937,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 432.76479789018555,
+          "relative_difference": 1.0538174377572318e-07,
+          "resolved": true,
+          "signed": -1.0538174377572318e-07
+        }
+      ],
+      "cap": 0.0025,
+      "eta": 0.00125,
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12115620,
+        "counts": [
+          110,
+          51,
+          33,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48931,
+        "reference_pairs": 12115620,
+        "same_group_pairs": 12115620
+      },
+      "highest_bin": 6,
+      "mixed": 2,
+      "pair_kicks": 838835244,
+      "position_rms": 1.2230018120550351e-06,
+      "position_rms_over_softening": 0.000244600362411007,
+      "reference": "eps005-s123",
+      "relative_velocity_rms": 4.943765185600076e-05,
+      "softening": 0.005,
+      "steps": 2,
+      "velocity_rms": 0.025976521278357385
+    },
+    "eps020-coarse": {
+      "bands": [
+        {
+          "candidate_power": 2317.639304414911,
+          "coherence": 1.0,
+          "cross_power": 2317.6393088560667,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2317.6393132972225,
+          "relative_difference": 3.832482331489473e-09,
+          "resolved": true,
+          "signed": -3.832482331489473e-09
+        },
+        {
+          "candidate_power": 1005.0489025595546,
+          "coherence": 0.9999999999999999,
+          "cross_power": 1005.0489141177287,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 1005.0489256759032,
+          "relative_difference": 2.300022228229892e-08,
+          "resolved": true,
+          "signed": -2.300022228229892e-08
+        },
+        {
+          "candidate_power": 611.9790441067306,
+          "coherence": 0.9999999999999994,
+          "cross_power": 611.9790627179076,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 611.9790813290858,
+          "relative_difference": 6.082292081099894e-08,
+          "resolved": true,
+          "signed": -6.082292081099894e-08
+        },
+        {
+          "candidate_power": 432.7645589886729,
+          "coherence": 0.9999999999999973,
+          "cross_power": 432.76458258267047,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 432.7646061766716,
+          "relative_difference": 1.0903848890464474e-07,
+          "resolved": true,
+          "signed": -1.0903848890464474e-07
+        }
+      ],
+      "cap": 0.0025,
+      "eta": 0.00125,
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12116190,
+        "counts": [
+          110,
+          51,
+          33,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48937,
+        "reference_pairs": 12116190,
+        "same_group_pairs": 12116190
+      },
+      "highest_bin": 3,
+      "mixed": 2,
+      "pair_kicks": 404325664,
+      "position_rms": 1.4379003655810983e-06,
+      "position_rms_over_softening": 7.189501827905491e-05,
+      "reference": "eps020-s123",
+      "relative_velocity_rms": 2.9274440049810482e-05,
+      "softening": 0.02,
+      "steps": 2,
+      "velocity_rms": 0.015377655542552401
+    },
+    "eps020-fine": {
+      "bands": [
+        {
+          "candidate_power": 2317.6393108484585,
+          "coherence": 1.0,
+          "cross_power": 2317.6393120728408,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2317.6393132972225,
+          "relative_difference": 1.056576826030664e-09,
+          "resolved": true,
+          "signed": -1.056576826030664e-09
+        },
+        {
+          "candidate_power": 1005.0489193517399,
+          "coherence": 1.0,
+          "cross_power": 1005.0489225138216,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 1005.0489256759032,
+          "relative_difference": 6.292393495144211e-09,
+          "resolved": true,
+          "signed": -6.292393495144211e-09
+        },
+        {
+          "candidate_power": 611.979071063661,
+          "coherence": 0.9999999999999998,
+          "cross_power": 611.9790761963733,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 611.9790813290858,
+          "relative_difference": 1.6774143407616293e-08,
+          "resolved": true,
+          "signed": -1.6774143407616293e-08
+        },
+        {
+          "candidate_power": 432.76459293787565,
+          "coherence": 0.9999999999999996,
+          "cross_power": 432.7645995572734,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 432.7646061766716,
+          "relative_difference": 3.0591216892972284e-08,
+          "resolved": true,
+          "signed": -3.0591216892972284e-08
+        }
+      ],
+      "cap": 0.00125,
+      "eta": 0.00125,
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12116190,
+        "counts": [
+          110,
+          51,
+          33,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48937,
+        "reference_pairs": 12116190,
+        "same_group_pairs": 12116190
+      },
+      "highest_bin": 2,
+      "mixed": 4,
+      "pair_kicks": 409216202,
+      "position_rms": 8.507324877870015e-07,
+      "position_rms_over_softening": 4.253662438935007e-05,
+      "reference": "eps020-s123",
+      "relative_velocity_rms": 2.6634828210793495e-05,
+      "softening": 0.02,
+      "steps": 4,
+      "velocity_rms": 0.013991086181793295
+    },
+    "eps020-joint": {
+      "bands": [
+        {
+          "candidate_power": 2317.639311057663,
+          "coherence": 1.0,
+          "cross_power": 2317.639312177443,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2317.6393132972225,
+          "relative_difference": 9.66310698125028e-10,
+          "resolved": true,
+          "signed": -9.66310698125028e-10
+        },
+        {
+          "candidate_power": 1005.0489198456443,
+          "coherence": 1.0,
+          "cross_power": 1005.0489227607737,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 1005.0489256759032,
+          "relative_difference": 5.800970259706162e-09,
+          "resolved": true,
+          "signed": -5.800970259706162e-09
+        },
+        {
+          "candidate_power": 611.9790719391218,
+          "coherence": 1.0,
+          "cross_power": 611.9790766341038,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 611.9790813290858,
+          "relative_difference": 1.5343602943751478e-08,
+          "resolved": true,
+          "signed": -1.5343602943751478e-08
+        },
+        {
+          "candidate_power": 432.764594274556,
+          "coherence": 1.0,
+          "cross_power": 432.7646002256137,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 432.7646061766716,
+          "relative_difference": 2.7502516264377164e-08,
+          "resolved": true,
+          "signed": -2.7502516264377164e-08
+        }
+      ],
+      "cap": 0.00125,
+      "eta": 0.0003125,
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12116190,
+        "counts": [
+          110,
+          51,
+          33,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48937,
+        "reference_pairs": 12116190,
+        "same_group_pairs": 12116190
+      },
+      "highest_bin": 3,
+      "mixed": 4,
+      "pair_kicks": 807431243,
+      "position_rms": 3.5648781469860985e-07,
+      "position_rms_over_softening": 1.7824390734930492e-05,
+      "reference": "eps020-s123",
+      "relative_velocity_rms": 6.570113148705438e-06,
+      "softening": 0.02,
+      "steps": 4,
+      "velocity_rms": 0.0034512337965979527
+    },
+    "eps020-local": {
+      "bands": [
+        {
+          "candidate_power": 2317.6393046464095,
+          "coherence": 1.0,
+          "cross_power": 2317.6393089718167,
+          "high": 4,
+          "low": 2,
+          "modes": 112,
+          "passed": true,
+          "reference_power": 2317.6393132972225,
+          "relative_difference": 3.732596787209275e-09,
+          "resolved": true,
+          "signed": -3.732596787209275e-09
+        },
+        {
+          "candidate_power": 1005.0489030970266,
+          "coherence": 0.9999999999999999,
+          "cross_power": 1005.0489143864647,
+          "high": 8,
+          "low": 4,
+          "modes": 926,
+          "passed": true,
+          "reference_power": 1005.0489256759032,
+          "relative_difference": 2.2465450166819778e-08,
+          "resolved": true,
+          "signed": -2.2465450166819778e-08
+        },
+        {
+          "candidate_power": 611.9790450529075,
+          "coherence": 0.9999999999999992,
+          "cross_power": 611.9790631909959,
+          "high": 12,
+          "low": 8,
+          "modes": 2510,
+          "passed": true,
+          "reference_power": 611.9790813290858,
+          "relative_difference": 5.927682733553041e-08,
+          "resolved": true,
+          "signed": -5.927682733553041e-08
+        },
+        {
+          "candidate_power": 432.764560426171,
+          "coherence": 0.9999999999999977,
+          "cross_power": 432.76458330141963,
+          "high": 16,
+          "low": 12,
+          "modes": 4977,
+          "passed": true,
+          "reference_power": 432.7646061766716,
+          "relative_difference": 1.0571682607096733e-07,
+          "resolved": true,
+          "signed": -1.0571682607096733e-07
+        }
+      ],
+      "cap": 0.0025,
+      "eta": 0.0003125,
+      "groups": {
+        "added_pairs": 0,
+        "common_pairs": 12116190,
+        "counts": [
+          110,
+          51,
+          33,
+          15,
+          6,
+          0,
+          0
+        ],
+        "entered": 0,
+        "left": 0,
+        "lost_pairs": 0,
+        "particles": 48937,
+        "reference_pairs": 12116190,
+        "same_group_pairs": 12116190
+      },
+      "highest_bin": 4,
+      "mixed": 2,
+      "pair_kicks": 808256310,
+      "position_rms": 1.174951350012594e-06,
+      "position_rms_over_softening": 5.87475675006297e-05,
+      "reference": "eps020-s123",
+      "relative_velocity_rms": 7.626646538155344e-06,
+      "softening": 0.02,
+      "steps": 2,
+      "velocity_rms": 0.0040062232858767135
+    }
+  },
+  "limits": {
+    "position_rms_over_softening": 0.00207873,
+    "relative_velocity_rms": 0.0005504
+  },
+  "manifests": {
+    "controls": "abd3b1276ceb7858a30c370a87fd372cef6b65e792d53a2d37b7452a168420e9",
+    "early": "92a6683562e936edf8844d20c4344e5cc4de6789d350e109346fa195031a0c0f",
+    "late": "6e4af0b08d6c6214e58b50fbab0451aceb55bd0ea9b7b2f3f2d079369536edfd"
+  },
+  "momentum": {
+    "early": {
+      "eps005-coarse": [
+        0.0,
+        3.0092495337437287e-19
+      ],
+      "eps005-fine": [
+        0.0,
+        6.496293395073209e-19
+      ],
+      "eps005-joint": [
+        0.0,
+        6.496293395073209e-19
+      ],
+      "eps005-local": [
+        0.0,
+        3.0092495337437287e-19
+      ],
+      "eps020-coarse": [
+        0.0,
+        3.0092495337437287e-19
+      ],
+      "eps020-fine": [
+        0.0,
+        6.496293395073209e-19
+      ],
+      "eps020-joint": [
+        0.0,
+        6.496293395073209e-19
+      ],
+      "eps020-local": [
+        0.0,
+        3.0092495337437287e-19
+      ]
+    },
+    "late": {
+      "eps005-coarse": [
+        0.0,
+        3.21442840313588e-18
+      ],
+      "eps005-fine": [
+        0.0,
+        4.490627797388336e-18
+      ],
+      "eps005-joint": [
+        0.0,
+        5.660038777021496e-18
+      ],
+      "eps005-local": [
+        0.0,
+        1.1124189092158289e-17
+      ],
+      "eps020-coarse": [
+        0.0,
+        5.890506822599845e-18
+      ],
+      "eps020-fine": [
+        0.0,
+        5.006032176072751e-18
+      ],
+      "eps020-joint": [
+        0.0,
+        7.945139655620835e-18
+      ],
+      "eps020-local": [
+        0.0,
+        1.2966053480613888e-17
+      ]
+    }
+  },
+  "protocol": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+  "released": {
+    "eps005": true,
+    "eps020": true
+  },
+  "shared": "c8274ff842ded21ed73e3988a649f30f93b43275d819e008b41fc4d68785fc58"
+}

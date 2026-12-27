@@ -1,0 +1,6 @@
+test_rejections (__main__.Portable.test_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

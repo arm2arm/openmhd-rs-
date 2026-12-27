@@ -1,0 +1,6 @@
+test_centroid_moments (__main__.Fan.test_centroid_moments) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.019s
+
+OK

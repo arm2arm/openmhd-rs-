@@ -1,0 +1,6 @@
+test_wave_indices (__main__.Shape.test_wave_indices) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

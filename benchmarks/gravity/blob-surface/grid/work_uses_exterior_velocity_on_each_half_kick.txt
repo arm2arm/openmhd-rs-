@@ -1,0 +1,6 @@
+test_work_uses_exterior_velocity_on_each_half_kick (__main__.Surface.test_work_uses_exterior_velocity_on_each_half_kick) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

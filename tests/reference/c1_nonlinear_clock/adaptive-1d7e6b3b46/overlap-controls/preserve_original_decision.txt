@@ -1,0 +1,6 @@
+test_preserve_original_decision (__main__.AdaptiveOverlap.test_preserve_original_decision) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

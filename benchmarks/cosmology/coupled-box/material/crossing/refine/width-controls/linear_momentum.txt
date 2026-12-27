@@ -1,0 +1,6 @@
+test_linear_momentum (__main__.Widths.test_linear_momentum) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

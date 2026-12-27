@@ -1,0 +1,175 @@
+{
+  "revision": "d33428a42aa889ac5b12b248566ed9f661e7d0c8",
+  "runs": {
+    "eds_clock": {
+      "archived_sha256": "39836f8f6f4bef7593bb24aa94f7abe5985464f7a80063f85a5f241e678c8a6d",
+      "args": [
+        "python3",
+        "-B",
+        "test_time_split.py",
+        "TimeSplit.test_eds_clock",
+        "-v"
+      ],
+      "command_sha256": "d7a1043fde37ab700f092956b8140b34cb467d463d31ac7c8ea9f4bee57551e9",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:01:27 AM UTC 2026",
+      "group": "tspud334",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "2a18984d4c9b180d0d1e34ff1e4b50b1e982fb79771d7d74cfa4378773f8f935",
+        "test_time_split.py": "7dfad9eec823bd0a03bc09d2b55fd7423a61546f6167562161733759e8af89cf",
+        "time_split.py": "919938401aa8f8bf983e459816ddf733d35559cec079cb21b924f257e9f0f3e9",
+        "width.py": "dd7ed3613740a81d1591eb84b136d8b2f38059890f0ee9260ff61b199ba0bc59"
+      },
+      "memory": "1Gi",
+      "name": "om26-tspud334-eds-clock.1",
+      "output_sha256": "39836f8f6f4bef7593bb24aa94f7abe5985464f7a80063f85a5f241e678c8a6d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:01:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "frozen_rotation": {
+      "archived_sha256": "4984a52deec09a920b1b8ae6dc16c4b681b5bf23cd5de550d327f969b6c66c61",
+      "args": [
+        "python3",
+        "-B",
+        "test_time_split.py",
+        "TimeSplit.test_frozen_rotation",
+        "-v"
+      ],
+      "command_sha256": "629cf3394a6f04785e321a5133a04ae752b0a73b9079b588728dc3bf636127ec",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:01:23 AM UTC 2026",
+      "group": "tspud334",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "2a18984d4c9b180d0d1e34ff1e4b50b1e982fb79771d7d74cfa4378773f8f935",
+        "test_time_split.py": "7dfad9eec823bd0a03bc09d2b55fd7423a61546f6167562161733759e8af89cf",
+        "time_split.py": "919938401aa8f8bf983e459816ddf733d35559cec079cb21b924f257e9f0f3e9",
+        "width.py": "dd7ed3613740a81d1591eb84b136d8b2f38059890f0ee9260ff61b199ba0bc59"
+      },
+      "memory": "1Gi",
+      "name": "om26-tspud334-frozen-rotation.1",
+      "output_sha256": "4984a52deec09a920b1b8ae6dc16c4b681b5bf23cd5de550d327f969b6c66c61",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:01:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "heun_stages": {
+      "archived_sha256": "60439de35cb78df976b6ab6f6b5a8daaf0daa052ea12f097e411af61c55f3bdd",
+      "args": [
+        "python3",
+        "-B",
+        "test_time_split.py",
+        "TimeSplit.test_heun_stages",
+        "-v"
+      ],
+      "command_sha256": "9083b3c2ac6810a1e062b99ee5a00202060ce15f6e617514f9efb4d44329ec50",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:01:20 AM UTC 2026",
+      "group": "tspud334",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "2a18984d4c9b180d0d1e34ff1e4b50b1e982fb79771d7d74cfa4378773f8f935",
+        "test_time_split.py": "7dfad9eec823bd0a03bc09d2b55fd7423a61546f6167562161733759e8af89cf",
+        "time_split.py": "919938401aa8f8bf983e459816ddf733d35559cec079cb21b924f257e9f0f3e9",
+        "width.py": "dd7ed3613740a81d1591eb84b136d8b2f38059890f0ee9260ff61b199ba0bc59"
+      },
+      "memory": "1Gi",
+      "name": "om26-tspud334-heun-stages.1",
+      "output_sha256": "60439de35cb78df976b6ab6f6b5a8daaf0daa052ea12f097e411af61c55f3bdd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:01:20 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "measurement": {
+      "archived_sha256": "f881e7bcedb253d2888929f286e620958884573ae01f126daa720a9628d97533",
+      "args": [
+        "timeout",
+        "300",
+        "bash",
+        "-ec",
+        "tar xf rows.tar && exec python3 -B time_split.py followup"
+      ],
+      "command_sha256": "cfeeaf9780ebecc50775f39d1de2626ae4ce5670e5113057570bcebee5927f0d",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:02:06 AM UTC 2026",
+      "group": "tspmd334",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "2a18984d4c9b180d0d1e34ff1e4b50b1e982fb79771d7d74cfa4378773f8f935",
+        "rows.tar": "b95f6304098c3e7325b08fb82398bef101b0b457e9ae7fc8c8b17aa18260271e",
+        "time_split.py": "919938401aa8f8bf983e459816ddf733d35559cec079cb21b924f257e9f0f3e9",
+        "width.py": "dd7ed3613740a81d1591eb84b136d8b2f38059890f0ee9260ff61b199ba0bc59"
+      },
+      "memory": "1Gi",
+      "name": "om26-tspmd334-measurement.1",
+      "output_sha256": "f881e7bcedb253d2888929f286e620958884573ae01f126daa720a9628d97533",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:02:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mode_decomposition": {
+      "archived_sha256": "803d7cca8de1aa751670fbf33530f425e08f46b630422146c4135295ff10dd4b",
+      "args": [
+        "python3",
+        "-B",
+        "test_time_split.py",
+        "TimeSplit.test_mode_decomposition",
+        "-v"
+      ],
+      "command_sha256": "a0079057f1da52bf9112b54cf3be1a542b2142ec8438fe78002b3ea556bad7eb",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:01:24 AM UTC 2026",
+      "group": "tspud334",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "2a18984d4c9b180d0d1e34ff1e4b50b1e982fb79771d7d74cfa4378773f8f935",
+        "test_time_split.py": "7dfad9eec823bd0a03bc09d2b55fd7423a61546f6167562161733759e8af89cf",
+        "time_split.py": "919938401aa8f8bf983e459816ddf733d35559cec079cb21b924f257e9f0f3e9",
+        "width.py": "dd7ed3613740a81d1591eb84b136d8b2f38059890f0ee9260ff61b199ba0bc59"
+      },
+      "memory": "1Gi",
+      "name": "om26-tspud334-mode-decomposition.1",
+      "output_sha256": "803d7cca8de1aa751670fbf33530f425e08f46b630422146c4135295ff10dd4b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:01:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

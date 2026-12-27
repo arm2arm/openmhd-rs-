@@ -6,7 +6,7 @@ use std::io::Write;
 impl Layer {
     /// Third primitive of the projected CDF minus homogeneous background.
     /// Its derivative is the odd, seam-continuous second primitive.
-    fn third(&self, x: f64) -> f64 {
+    pub(super) fn third(&self, x: f64) -> f64 {
         let x = (x - x.round()).abs();
         let r = self.radius;
         let t = x / r;

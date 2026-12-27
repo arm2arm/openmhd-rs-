@@ -1,0 +1,6 @@
+test_mirrored (__main__.Spectrum.test_mirrored) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

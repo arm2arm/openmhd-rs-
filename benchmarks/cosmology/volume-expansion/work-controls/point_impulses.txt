@@ -1,0 +1,6 @@
+test_point_impulses (__main__.Work.test_point_impulses) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

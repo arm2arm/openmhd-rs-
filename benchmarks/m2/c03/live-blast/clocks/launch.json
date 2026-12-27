@@ -1,0 +1,80 @@
+{
+  "binary": "f9366388000b1b029f513c5d784c6c5e9434c7bb42473a397c1ac74279185e79",
+  "controls": {
+    "controls": "3f6e9156e4898b9cddd44c66ee6b2dbae237702fcf7f34b02419faa375126e5b",
+    "original-controls": "fecdcbb231fe9fd7f365bc8aaab321ab31a90795bece7a1abafd2afcc2108775",
+    "reference-controls": "9169e229c796458d217a69050612c2afc49e16b4283c20321b146364046b6af0",
+    "rust-controls": "e9b0cf237ba8ee0cd9dc0ca2338fd3f135b1f8e3d859cecc03ef27bbe1347bd7"
+  },
+  "prerequisite": "d8ca8efc4a515fedf9b13bb2a4fdb03a79afdd3686bfac15c7d539470a5e50ab",
+  "protocol": "a8bd3b7b8623a58c7f028e10af3244593fcdabf93c7afd9845fb6f78c32b4ac4",
+  "revision": "d649fd53776e7ca911b3ccbede94448c3c1efc31",
+  "runs": {
+    "boost-16": {
+      "args": [
+        "timeout",
+        "7200",
+        "./solver",
+        "live-blast",
+        "boost",
+        "16",
+        "4",
+        "half"
+      ],
+      "command_sha256": "98d764df835d18855bad76d42eba89353ea870a02b13a459d8e55bf8f4902b34",
+      "cpu": 4,
+      "created_utc": "2026-12-27T11:07:15Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f9366388000b1b029f513c5d784c6c5e9434c7bb42473a397c1ac74279185e79"
+      },
+      "memory": "8Gi",
+      "name": "om26-hbl27r-boost-16.1",
+      "threads": 4
+    },
+    "fixed-16": {
+      "args": [
+        "timeout",
+        "7200",
+        "./solver",
+        "live-blast",
+        "fixed",
+        "16",
+        "4",
+        "half"
+      ],
+      "command_sha256": "1ac1ff8cedf6fbc86af645a8d5d30f3e2f7fd135d90eabd0cd536dd5d004b11e",
+      "cpu": 4,
+      "created_utc": "2026-12-27T11:07:15Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f9366388000b1b029f513c5d784c6c5e9434c7bb42473a397c1ac74279185e79"
+      },
+      "memory": "8Gi",
+      "name": "om26-hbl27r-fixed-16.1",
+      "threads": 4
+    },
+    "planes-16": {
+      "args": [
+        "timeout",
+        "7200",
+        "./solver",
+        "live-blast",
+        "planes",
+        "16",
+        "4",
+        "half"
+      ],
+      "command_sha256": "a5e6d8b345b86fa54aa11dc9e90e370f675d71e767568c89749e6d2b1e30caf0",
+      "cpu": 4,
+      "created_utc": "2026-12-27T11:07:15Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f9366388000b1b029f513c5d784c6c5e9434c7bb42473a397c1ac74279185e79"
+      },
+      "memory": "8Gi",
+      "name": "om26-hbl27r-planes-16.1",
+      "threads": 4
+    }
+  }
+}

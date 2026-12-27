@@ -1,0 +1,6 @@
+test_schedule (__main__.Stream.test_schedule) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

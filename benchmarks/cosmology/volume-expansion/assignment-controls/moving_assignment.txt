@@ -1,0 +1,6 @@
+test_moving_assignment (__main__.Assignment.test_moving_assignment) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

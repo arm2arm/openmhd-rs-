@@ -1,0 +1,197 @@
+{
+  "revision": "be302b8fad6279fd764dbd616a62e84040b1cd45",
+  "runs": {
+    "analytic_pair": {
+      "archived_sha256": "c1105c3cb2b1bd3f0e23e6b5aa4635075d9422ef20ac8639742f2fc695d86c8d",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_analytic_pair",
+        "-v"
+      ],
+      "command_sha256": "7775b65b1d45124e97b1af42d1a092b30fa1520df8b7c00e17cb503e932a5718",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:21:04 PM UTC 2026",
+      "group": "str27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "test_balance.py": "c5157e43a405e67bcc19e6a5e8c71739eaf569412910d773ae611b742f926a0b"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27b-analytic-pair.1",
+      "output_sha256": "c1105c3cb2b1bd3f0e23e6b5aa4635075d9422ef20ac8639742f2fc695d86c8d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:21:04 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "archive": {
+      "archived_sha256": "99864c2b2f58019e1fab2e729b666b80a9a5886530929a1dd0da4682bd129061",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_archive",
+        "-v"
+      ],
+      "command_sha256": "1ad077991bf10e5b09c979a709bbff07a628b123cdfa89d09c483b7cb4e0af57",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:20:49 PM UTC 2026",
+      "group": "str27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "test_balance.py": "c5157e43a405e67bcc19e6a5e8c71739eaf569412910d773ae611b742f926a0b"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27b-archive.1",
+      "output_sha256": "99864c2b2f58019e1fab2e729b666b80a9a5886530929a1dd0da4682bd129061",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:20:49 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "kinetic": {
+      "archived_sha256": "ff062ca66e47081e8cf4aed14d1ba96c936cd00a83141360bb73488feb0cf742",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_kinetic",
+        "-v"
+      ],
+      "command_sha256": "e0e834d023f2498c0a1ec27b237a5dad45a998d255d8d9186fb7f0fd1e5eecfd",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:21:11 PM UTC 2026",
+      "group": "str27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "test_balance.py": "c5157e43a405e67bcc19e6a5e8c71739eaf569412910d773ae611b742f926a0b"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27b-kinetic.1",
+      "output_sha256": "ff062ca66e47081e8cf4aed14d1ba96c936cd00a83141360bb73488feb0cf742",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:21:11 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "limits": {
+      "archived_sha256": "9df0df5a92fc8fd5981152887229b90c34fa7085ecb50d1ad49a556514300499",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_limits",
+        "-v"
+      ],
+      "command_sha256": "71c0df0f457f159fb46b0f05160d0284bf84e8718eed4a38b742130a02f0e47f",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:20:55 PM UTC 2026",
+      "group": "str27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "test_balance.py": "c5157e43a405e67bcc19e6a5e8c71739eaf569412910d773ae611b742f926a0b"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27b-limits.1",
+      "output_sha256": "9df0df5a92fc8fd5981152887229b90c34fa7085ecb50d1ad49a556514300499",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:20:55 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "pressure": {
+      "archived_sha256": "4a9bbf8e2c7de775003e1b1ec9230f0f85b35da04c41f3879542931cfde48196",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_pressure",
+        "-v"
+      ],
+      "command_sha256": "383e542f3f149c324aea88e591cff116bcc36d48a9b9ca6cda5c5bf51f617d48",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:20:54 PM UTC 2026",
+      "group": "str27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "test_balance.py": "c5157e43a405e67bcc19e6a5e8c71739eaf569412910d773ae611b742f926a0b"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27b-pressure.1",
+      "output_sha256": "4a9bbf8e2c7de775003e1b1ec9230f0f85b35da04c41f3879542931cfde48196",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:20:53 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reflection": {
+      "archived_sha256": "c114575e0e2f1305e49cb49781ca4595baff39c496109f58586a1bad30ce24f6",
+      "args": [
+        "python3",
+        "-B",
+        "test_balance.py",
+        "Balance.test_reflection",
+        "-v"
+      ],
+      "command_sha256": "cb75f083d2a8e2a934e9311c5683c6d2860713883b38ccbff5ca82764b92cc4c",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:20:56 PM UTC 2026",
+      "group": "str27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "balance.py": "129b44b9d596d59afcf2fdc884505e226a36bc9779a462ed982d35c57393d317",
+        "test_balance.py": "c5157e43a405e67bcc19e6a5e8c71739eaf569412910d773ae611b742f926a0b"
+      },
+      "memory": "1Gi",
+      "name": "om26-str27b-reflection.1",
+      "output_sha256": "c114575e0e2f1305e49cb49781ca4595baff39c496109f58586a1bad30ce24f6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:20:56 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

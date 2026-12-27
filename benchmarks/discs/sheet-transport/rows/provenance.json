@@ -1,0 +1,195 @@
+{
+  "binaries": {
+    "mhd_vector_pot": "1c3b63e78128d30ac65d11419b074382e38a0661f4d715ca14a1576b78a19b74",
+    "sheet_transport": "adf11e0f2969da521c1b967bcff3b1277d4fc970ba90008f83d48b988a867abd"
+  },
+  "build_job": "612781",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "d7c992c64f679fc0989c29b87215fcaa58a2f3db",
+  "runs": {
+    "circular_modes_thermalize_without_external_work": {
+      "archived_sha256": "0a3ddc35db606639054d16a143231940a94b6de80b5ef98aa57c932d73551ca8",
+      "args": [
+        "./solver",
+        "circular_modes_thermalize_without_external_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "ddfad20e236d8aa1e1d5aa58e6b0ca17f6450ee6452e2ec1069b3c20dacdd34e",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:48:15 PM UTC 2026",
+      "group": "trid7c9",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "adf11e0f2969da521c1b967bcff3b1277d4fc970ba90008f83d48b988a867abd"
+      },
+      "memory": "2Gi",
+      "name": "om26-trid7c9-circular-modes-thermalize-without-external-work.1",
+      "output_sha256": "abcb70e2c64f9fc12164b4fa49a7e0181f6147be08f7a1602d216615979a4de8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:48:15 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "diffusion_restart_boost_and_rollback": {
+      "archived_sha256": "7bbe858cf3688fe12a161d08ad45053a66f6cba7e360c8f68494316adbd0f358",
+      "args": [
+        "./solver",
+        "diffusion_restart_boost_and_rollback",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "98bc202f4ef16b88988dcb9ccee71ade3d6ebf7ee7f06a45ca7166054eebf801",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:48:13 PM UTC 2026",
+      "group": "trid7c9",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "adf11e0f2969da521c1b967bcff3b1277d4fc970ba90008f83d48b988a867abd"
+      },
+      "memory": "2Gi",
+      "name": "om26-trid7c9-diffusion-restart-boost-and-rollback.1",
+      "output_sha256": "192b397ef1eb5a2f5e9195fc49e722cfebf8d5d04646aa0a64866ac7fd044a3f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:48:13 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "fourier_symbols_and_heat_recovery": {
+      "archived_sha256": "9c91a4d020ca6216dc3819c79989964c154e7f3049aa81f6a61496794eff1fb8",
+      "args": [
+        "./solver",
+        "shearing::transport::tests::fourier_symbols_and_heat_recovery",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "cb7a07a97194cedab7b3e8f2016d8f5819115485cd43cac680547269db354f10",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:48:34 PM UTC 2026",
+      "group": "trld7c9",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1c3b63e78128d30ac65d11419b074382e38a0661f4d715ca14a1576b78a19b74"
+      },
+      "memory": "2Gi",
+      "name": "om26-trld7c9-fourier-symbols-and-heat-recovery.1",
+      "output_sha256": "326a3856479d7645f0f76d470b4bc123dee3a352722cc8a980239b6943a583d4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:48:34 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "ideal_defaults_and_invalid_coefficients": {
+      "archived_sha256": "1fb51fbc0318465f057ee26a110ae0aa680a8deb16920f7c213a83a9e13e615c",
+      "args": [
+        "./solver",
+        "ideal_defaults_and_invalid_coefficients",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "97fe6c2de678d05915face4871f4a3f3cb12e4d8c6141b204fe6c7dea076987e",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:48:17 PM UTC 2026",
+      "group": "trid7c9",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "adf11e0f2969da521c1b967bcff3b1277d4fc970ba90008f83d48b988a867abd"
+      },
+      "memory": "2Gi",
+      "name": "om26-trid7c9-ideal-defaults-and-invalid-coefficients.1",
+      "output_sha256": "08b6d5964823a37193b3ec7fc24db381f5a4081d8e5698e9222ad4cc85a10b9a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:48:17 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "laminar_viscous_heating_matches_seam_work": {
+      "archived_sha256": "5f7d58e6d286138c4dde1a18024b371246fc042423f5baa628be01082d394233",
+      "args": [
+        "./solver",
+        "laminar_viscous_heating_matches_seam_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9ae1e3e0584cf5c7b4c40d9a677a350f659076debf7a08c327a087e90f27fe65",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:48:06 PM UTC 2026",
+      "group": "trid7c9",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "adf11e0f2969da521c1b967bcff3b1277d4fc970ba90008f83d48b988a867abd"
+      },
+      "memory": "2Gi",
+      "name": "om26-trid7c9-laminar-viscous-heating-matches-seam-work.1",
+      "output_sha256": "064584f2dec8b13910169b76ee2166c030196722d5087ae902faaa0c8f9c8bbf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:48:06 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "sliding_cell_heating_and_pair_balance": {
+      "archived_sha256": "d11a975367bbe8cbb5b660167ebbebedd815b1f32b77dff64e9c2594f6d88ecc",
+      "args": [
+        "./solver",
+        "shearing::transport::tests::sliding_cell_heating_and_pair_balance",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3974a76ecd4c5cae0e65fd8e8ea83bc5b3418658a8cc4115460a8c42ccd48d2d",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:48:32 PM UTC 2026",
+      "group": "trld7c9",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1c3b63e78128d30ac65d11419b074382e38a0661f4d715ca14a1576b78a19b74"
+      },
+      "memory": "2Gi",
+      "name": "om26-trld7c9-sliding-cell-heating-and-pair-balance.1",
+      "output_sha256": "2490571791b92e6053604f07ba48a4f14b294ef73998787b30b1254c5692c81d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:48:32 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "c3b42bb931aad947406e4da119fe5d1ab0d0deb3bf3a1cfd00511ab0cecabc72"
+}

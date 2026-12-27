@@ -1,0 +1,6 @@
+test_fixed_volumes_and_sphere (__main__.SpinGrid.test_fixed_volumes_and_sphere) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.023s
+
+OK

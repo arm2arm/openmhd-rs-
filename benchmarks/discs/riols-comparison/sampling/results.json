@@ -1,0 +1,838 @@
+{
+  "schema": "openmhd-riols-centroid-sampling-v1",
+  "source_sha256": {
+    "benchmarks/discs/riols-comparison/inputs.sha256": "975a6736dfd954eafe9d5d6b486545be883bcb7d7c9bc267f44d92e2eed5a5cf",
+    "paper/final/data/dust-sides.npz": "8f68f7416c0c04fa1cf7eb53021e0330440b649f798a81ff91bf6e4f052bdffe",
+    "paper/final/figures/make_layers.py": "f386ac6459a791a3470e5d0b51805bdc10c2bc9d54b9bcc7eace0cfd94096113",
+    "crates/galaxy-sim/examples/disc.rs": "e9e7d82cfa2ece75bb7a64e17dc40e1fb666d490a81c98e3740bed3baaa7ccf7",
+    "benchmarks/discs/dust-layers/layers.py": "b54ec91d8d20eec3263bad818a699659e3f0ca6dcde657a18bdab19d29d079f5"
+  },
+  "parent_input_sha256": {
+    "gravitoturbulence/rows/a-long.tsv.gz": "522dff30098cfcb601aa6f3f3eb416ef7232438c813c96a2b342cb3eb6e469ea",
+    "gravitoturbulence/rows/b.tsv.gz": "c12350993e2d986ced7adea346486b0b378950734830d4d99c3b3c934968cde2",
+    "gravitoturbulence/rows/c-long.tsv.gz": "831dded404bdaeedf327b8080396ac1407a1e76d9a8ff45bed6547c5241fd5f1",
+    "dust-layers/rows/e.tsv.gz": "b14ac629b17bfb65c824a73d71679216e249ad2d346ec08a09aab5edde26fb0b",
+    "dust-layers/rows/f.tsv.gz": "1febaabf96403e49243bf1ccf6a1f7acfa3add81b1909dcdfd27f653d65e2f54",
+    "dust-layers/rows/d.tsv.gz": "a3070d6eca73a33082a97363c05337293b08bca6ec4e9638e0123856e383a8a7",
+    "dust-layers/rows/g.tsv.gz": "6711cb488f82ddef283305e56cae689ef576a2e1c516a350a1073d6db5f320d8",
+    "dust-layers/rows/w.tsv.gz": "04657d2cafefe9021b3efdfc2ac50d3adcae2f8b1bfbb5dbdc6dedcdbb3b887e",
+    "dust-layers/layers.tsv": "d9a886e178de0fa05baf8e9ff5be7db4b1443021b0e843c538b111dc3db0fc2d"
+  },
+  "cases": {
+    "e-100": {
+      "window": [
+        100,
+        200
+      ],
+      "initial_St": 0.01,
+      "estimated_St": 0.00845277,
+      "layer_cells": 2.0552315514635153,
+      "unresolved_upper_limit": false,
+      "endpoint": {
+        "times": [
+          200.0,
+          200.0
+        ],
+        "count": 1,
+        "gas": 0.61959,
+        "dust": 0.43131,
+        "ratio": 0.6961216288190578,
+        "instantaneous_ratio": {
+          "mean": 0.6961216288190578,
+          "population_std": 0.0,
+          "minimum": 0.6961216288190578,
+          "maximum": 0.6961216288190578
+        }
+      },
+      "dense": {
+        "times": [
+          100.0,
+          200.0
+        ],
+        "count": 1001,
+        "gas": 0.5422765212194183,
+        "dust": 0.3711028237141714,
+        "ratio": 0.6843424142348479,
+        "instantaneous_ratio": {
+          "mean": 0.6797508812866401,
+          "population_std": 0.0370391945173072,
+          "minimum": 0.5722639035191436,
+          "maximum": 0.7841020144383847
+        }
+      },
+      "pictures": {
+        "times": [
+          100.0,
+          200.0
+        ],
+        "count": 51,
+        "gas": 0.5411345291199614,
+        "dust": 0.3688902359143451,
+        "ratio": 0.6816978330957101,
+        "instantaneous_ratio": {
+          "mean": 0.6778750347473792,
+          "population_std": 0.03910555980275715,
+          "minimum": 0.5855487533628487,
+          "maximum": 0.7540375231942822
+        }
+      },
+      "layer": {
+        "gas": 0.545098,
+        "dust": 0.373898,
+        "ratio": 0.685929
+      },
+      "first_half": {
+        "times": [
+          100.0,
+          150.0
+        ],
+        "count": 501,
+        "gas": 0.5450112585855726,
+        "dust": 0.37466215991484364,
+        "ratio": 0.687439303340589,
+        "instantaneous_ratio": {
+          "mean": 0.6844441069329013,
+          "population_std": 0.03439067377919054,
+          "minimum": 0.5722639035191436,
+          "maximum": 0.7572214799261945
+        }
+      },
+      "second_half": {
+        "times": [
+          150.0,
+          200.0
+        ],
+        "count": 501,
+        "gas": 0.5395217477851414,
+        "dust": 0.36751976949093046,
+        "ratio": 0.681195468022711,
+        "instantaneous_ratio": {
+          "mean": 0.6750942490176148,
+          "population_std": 0.03892694923105261,
+          "minimum": 0.5868511411835993,
+          "maximum": 0.7841020144383847
+        }
+      },
+      "second_minus_first": {
+        "gas": -0.005489510800431252,
+        "dust": -0.007142390423913181,
+        "ratio": -0.006243835317877977
+      },
+      "endpoint_minus_dense": {
+        "gas": 0.0773134787805817,
+        "dust": 0.06020717628582861,
+        "ratio": 0.01177921458420994
+      },
+      "dense_minus_pictures": {
+        "gas": 0.0011419920994568677,
+        "dust": 0.0022125877998263044,
+        "ratio": 0.0026445811391377916
+      },
+      "pictures_minus_layer": {
+        "gas": -0.0039634708800385665,
+        "dust": -0.005007764085654898,
+        "ratio": -0.004231166904289929
+      },
+      "endpoint_minus_layer": {
+        "gas": 0.074492,
+        "dust": 0.05741200000000002,
+        "ratio": 0.010192628819057803
+      },
+      "dust_map": {
+        "time": 200,
+        "column": 0.009976031328013408,
+        "history_column": 0.0099760313283,
+        "relative_column_error": -2.8728019962898088e-11,
+        "map_rms": 0.4357358550113458,
+        "centroid_rms": 0.43131,
+        "map_rms_minus_centroid": 0.004425855011345792,
+        "minus": 0.3087553999074958,
+        "plus": 0.330568328461043,
+        "Hd": 0.3196618641842694,
+        "Hd_over_centroid_rms": 0.7411417870772052,
+        "Hd_over_map_rms": 0.7336138637843929
+      }
+    },
+    "f-100": {
+      "window": [
+        100,
+        200
+      ],
+      "initial_St": 0.03,
+      "estimated_St": 0.0233979,
+      "layer_cells": 2.766596680951422,
+      "unresolved_upper_limit": false,
+      "endpoint": {
+        "times": [
+          200.0,
+          200.0
+        ],
+        "count": 1,
+        "gas": 1.00701,
+        "dust": 0.55563,
+        "ratio": 0.5517621473470968,
+        "instantaneous_ratio": {
+          "mean": 0.5517621473470968,
+          "population_std": 0.0,
+          "minimum": 0.5517621473470968,
+          "maximum": 0.5517621473470968
+        }
+      },
+      "dense": {
+        "times": [
+          100.0,
+          200.0
+        ],
+        "count": 1001,
+        "gas": 0.8248608215236164,
+        "dust": 0.47798298156475666,
+        "ratio": 0.5794710684426314,
+        "instantaneous_ratio": {
+          "mean": 0.5667028916602553,
+          "population_std": 0.0654643243612892,
+          "minimum": 0.41447872612188125,
+          "maximum": 0.7360646491364556
+        }
+      },
+      "pictures": {
+        "times": [
+          100.0,
+          200.0
+        ],
+        "count": 51,
+        "gas": 0.8273682143233139,
+        "dust": 0.47722342350636693,
+        "ratio": 0.5767969028114978,
+        "instantaneous_ratio": {
+          "mean": 0.5639333287055941,
+          "population_std": 0.0664573622426531,
+          "minimum": 0.41592290501202833,
+          "maximum": 0.7299868130163286
+        }
+      },
+      "layer": {
+        "gas": 0.829972,
+        "dust": 0.480959,
+        "ratio": 0.579488
+      },
+      "first_half": {
+        "times": [
+          100.0,
+          150.0
+        ],
+        "count": 501,
+        "gas": 0.7244475758397704,
+        "dust": 0.40040880773476606,
+        "ratio": 0.5527091553458748,
+        "instantaneous_ratio": {
+          "mean": 0.5504784121672617,
+          "population_std": 0.05211919745077941,
+          "minimum": 0.41447872612188125,
+          "maximum": 0.6498982748529862
+        }
+      },
+      "second_half": {
+        "times": [
+          150.0,
+          200.0
+        ],
+        "count": 501,
+        "gas": 0.914227732869936,
+        "dust": 0.5445663007481998,
+        "ratio": 0.5956571663372121,
+        "instantaneous_ratio": {
+          "mean": 0.5829470580376199,
+          "population_std": 0.07293338217840308,
+          "minimum": 0.46926076804610267,
+          "maximum": 0.7360646491364556
+        }
+      },
+      "second_minus_first": {
+        "gas": 0.1897801570301656,
+        "dust": 0.14415749301343372,
+        "ratio": 0.04294801099133727
+      },
+      "endpoint_minus_dense": {
+        "gas": 0.18214917847638357,
+        "dust": 0.0776470184352433,
+        "ratio": -0.027708921095534578
+      },
+      "dense_minus_pictures": {
+        "gas": -0.002507392799697472,
+        "dust": 0.000759558058389731,
+        "ratio": 0.0026741656311336515
+      },
+      "pictures_minus_layer": {
+        "gas": -0.0026037856766861767,
+        "dust": -0.003735576493633097,
+        "ratio": -0.002691097188502245
+      },
+      "endpoint_minus_layer": {
+        "gas": 0.17703799999999992,
+        "dust": 0.07467099999999993,
+        "ratio": -0.02772585265290317
+      },
+      "dust_map": {
+        "time": 200,
+        "column": 0.009976031315044176,
+        "history_column": 0.0099760313283,
+        "relative_column_error": -1.3287672073758472e-09,
+        "map_rms": 0.5589974270600752,
+        "centroid_rms": 0.55563,
+        "map_rms_minus_centroid": 0.003367427060075201,
+        "minus": 0.30439097691618483,
+        "plus": 0.23235406699784505,
+        "Hd": 0.26837252195701494,
+        "Hd_over_centroid_rms": 0.4830058167431833,
+        "Hd_over_map_rms": 0.48009616675422206
+      }
+    },
+    "d-100": {
+      "window": [
+        100,
+        200
+      ],
+      "initial_St": 0.1,
+      "estimated_St": 0.0856583,
+      "layer_cells": 1.5099330210043254,
+      "unresolved_upper_limit": false,
+      "endpoint": {
+        "times": [
+          200.0,
+          200.0
+        ],
+        "count": 1,
+        "gas": 0.45829,
+        "dust": 0.18274,
+        "ratio": 0.39874315389818676,
+        "instantaneous_ratio": {
+          "mean": 0.39874315389818676,
+          "population_std": 0.0,
+          "minimum": 0.39874315389818676,
+          "maximum": 0.39874315389818676
+        }
+      },
+      "dense": {
+        "times": [
+          100.0,
+          200.0
+        ],
+        "count": 1001,
+        "gas": 0.5271017098955619,
+        "dust": 0.24513776190193487,
+        "ratio": 0.4650672864455431,
+        "instantaneous_ratio": {
+          "mean": 0.45608548795962744,
+          "population_std": 0.06657215026109066,
+          "minimum": 0.3076685637117778,
+          "maximum": 0.6550498214256593
+        }
+      },
+      "pictures": {
+        "times": [
+          100.0,
+          200.0
+        ],
+        "count": 51,
+        "gas": 0.5273126954775171,
+        "dust": 0.24553669223424293,
+        "ratio": 0.4656377408321128,
+        "instantaneous_ratio": {
+          "mean": 0.4554580975343539,
+          "population_std": 0.06811852670662899,
+          "minimum": 0.3328452439812878,
+          "maximum": 0.6514259769960316
+        }
+      },
+      "layer": {
+        "gas": 0.531354,
+        "dust": 0.252035,
+        "ratio": 0.474326
+      },
+      "first_half": {
+        "times": [
+          100.0,
+          150.0
+        ],
+        "count": 501,
+        "gas": 0.5402845822899996,
+        "dust": 0.25559261177430925,
+        "ratio": 0.4730703413578421,
+        "instantaneous_ratio": {
+          "mean": 0.46156031638322503,
+          "population_std": 0.0718041876491146,
+          "minimum": 0.3076685637117778,
+          "maximum": 0.6550498214256593
+        }
+      },
+      "second_half": {
+        "times": [
+          150.0,
+          200.0
+        ],
+        "count": 501,
+        "gas": 0.5136688256815337,
+        "dust": 0.23427423886421908,
+        "ratio": 0.456080313134411,
+        "instantaneous_ratio": {
+          "mean": 0.4506527100732195,
+          "population_std": 0.060335827471883735,
+          "minimum": 0.3328452439812878,
+          "maximum": 0.6016411263456886
+        }
+      },
+      "second_minus_first": {
+        "gas": -0.026615756608465935,
+        "dust": -0.021318372910090172,
+        "ratio": -0.016990028223431097
+      },
+      "endpoint_minus_dense": {
+        "gas": -0.06881170989556196,
+        "dust": -0.062397761901934856,
+        "ratio": -0.06632413254735636
+      },
+      "dense_minus_pictures": {
+        "gas": -0.00021098558195520312,
+        "dust": -0.00039893033230806174,
+        "ratio": -0.0005704543865696632
+      },
+      "pictures_minus_layer": {
+        "gas": -0.004041304522482858,
+        "dust": -0.006498307765757078,
+        "ratio": -0.008688259167887236
+      },
+      "endpoint_minus_layer": {
+        "gas": -0.07306400000000002,
+        "dust": -0.069295,
+        "ratio": -0.07558284610181326
+      },
+      "dust_map": {
+        "time": 200,
+        "column": 0.009976031333197452,
+        "history_column": 0.0099760313283,
+        "relative_column_error": 4.909219697424305e-10,
+        "map_rms": 0.19048644910257648,
+        "centroid_rms": 0.18274,
+        "map_rms_minus_centroid": 0.007746449102576464,
+        "minus": 0.1316798982712261,
+        "plus": 0.17569880645098704,
+        "Hd": 0.15368935236110656,
+        "Hd_over_centroid_rms": 0.8410274289214542,
+        "Hd_over_map_rms": 0.8068256460507867
+      }
+    },
+    "g-100": {
+      "window": [
+        100,
+        200
+      ],
+      "initial_St": 1.0,
+      "estimated_St": 0.853053,
+      "layer_cells": 0.7942871444706849,
+      "unresolved_upper_limit": true,
+      "endpoint": {
+        "times": [
+          200.0,
+          200.0
+        ],
+        "count": 1,
+        "gas": 0.51895,
+        "dust": 0.10195,
+        "ratio": 0.19645437903458907,
+        "instantaneous_ratio": {
+          "mean": 0.19645437903458907,
+          "population_std": 0.0,
+          "minimum": 0.19645437903458907,
+          "maximum": 0.19645437903458907
+        }
+      },
+      "dense": {
+        "times": [
+          100.0,
+          200.0
+        ],
+        "count": 1001,
+        "gas": 0.5143571011681262,
+        "dust": 0.11263331219530001,
+        "ratio": 0.21897882218308082,
+        "instantaneous_ratio": {
+          "mean": 0.21692457883156596,
+          "population_std": 0.0286159353495135,
+          "minimum": 0.16672060923369822,
+          "maximum": 0.3403829256829931
+        }
+      },
+      "pictures": {
+        "times": [
+          100.0,
+          200.0
+        ],
+        "count": 51,
+        "gas": 0.5125227452341534,
+        "dust": 0.11131916907667595,
+        "ratio": 0.21719849530935098,
+        "instantaneous_ratio": {
+          "mean": 0.21549392576092896,
+          "population_std": 0.02410278306804433,
+          "minimum": 0.1724229241535843,
+          "maximum": 0.2733213464029542
+        }
+      },
+      "layer": {
+        "gas": 0.516668,
+        "dust": 0.123769,
+        "ratio": 0.239552
+      },
+      "first_half": {
+        "times": [
+          100.0,
+          150.0
+        ],
+        "count": 501,
+        "gas": 0.5142914305303619,
+        "dust": 0.11040743835318603,
+        "ratio": 0.2146787439940981,
+        "instantaneous_ratio": {
+          "mean": 0.21266137795299547,
+          "population_std": 0.024090828484795847,
+          "minimum": 0.16672060923369822,
+          "maximum": 0.27678425941013524
+        }
+      },
+      "second_half": {
+        "times": [
+          150.0,
+          200.0
+        ],
+        "count": 501,
+        "gas": 0.5144517865939825,
+        "dust": 0.11477799799244492,
+        "ratio": 0.22310739506291274,
+        "instantaneous_ratio": {
+          "mean": 0.22109895405209656,
+          "population_std": 0.03200146275963496,
+          "minimum": 0.1724229241535843,
+          "maximum": 0.3403829256829931
+        }
+      },
+      "second_minus_first": {
+        "gas": 0.00016035606362063692,
+        "dust": 0.004370559639258892,
+        "ratio": 0.008428651068814658
+      },
+      "endpoint_minus_dense": {
+        "gas": 0.0045928988318738595,
+        "dust": -0.010683312195300013,
+        "ratio": -0.022524443148491752
+      },
+      "dense_minus_pictures": {
+        "gas": 0.0018343559339727422,
+        "dust": 0.0013141431186240587,
+        "ratio": 0.0017803268737298372
+      },
+      "pictures_minus_layer": {
+        "gas": -0.0041452547658465955,
+        "dust": -0.012449830923324051,
+        "ratio": -0.022353504690649006
+      },
+      "endpoint_minus_layer": {
+        "gas": 0.0022820000000000062,
+        "dust": -0.021819000000000005,
+        "ratio": -0.04309762096541092
+      },
+      "dust_map": {
+        "time": 200,
+        "column": 0.009976031323260871,
+        "history_column": 0.0099760313283,
+        "relative_column_error": -5.051236096065281e-10,
+        "map_rms": 0.11434699824439432,
+        "centroid_rms": 0.10195,
+        "map_rms_minus_centroid": 0.012396998244394317,
+        "minus": 0.143937675889185,
+        "plus": 0.09849083688165765,
+        "Hd": 0.12121425638542133,
+        "Hd_over_centroid_rms": 1.1889578850948634,
+        "Hd_over_map_rms": 1.0600563044632758
+      }
+    },
+    "d-50": {
+      "window": [
+        50,
+        100
+      ],
+      "initial_St": 0.1,
+      "estimated_St": 0.0850183,
+      "layer_cells": 1.5562642397149897,
+      "unresolved_upper_limit": false,
+      "endpoint": {
+        "times": [
+          100.0,
+          100.0
+        ],
+        "count": 1,
+        "gas": 0.48278,
+        "dust": 0.21335,
+        "ratio": 0.44191971498405075,
+        "instantaneous_ratio": {
+          "mean": 0.44191971498405075,
+          "population_std": 0.0,
+          "minimum": 0.44191971498405075,
+          "maximum": 0.44191971498405075
+        }
+      },
+      "dense": {
+        "times": [
+          50.0,
+          100.0
+        ],
+        "count": 501,
+        "gas": 0.5755006405118425,
+        "dust": 0.25075774673318985,
+        "ratio": 0.43572105586219556,
+        "instantaneous_ratio": {
+          "mean": 0.43097187652965746,
+          "population_std": 0.047675771199498965,
+          "minimum": 0.3041972221283498,
+          "maximum": 0.5447582357580537
+        }
+      },
+      "pictures": {
+        "times": [
+          50.0,
+          100.0
+        ],
+        "count": 26,
+        "gas": 0.571171637769513,
+        "dust": 0.24582810176875788,
+        "ratio": 0.43039269724376233,
+        "instantaneous_ratio": {
+          "mean": 0.42592449972167734,
+          "population_std": 0.05012993298360207,
+          "minimum": 0.31063142687176,
+          "maximum": 0.5431376453109923
+        }
+      },
+      "layer": {
+        "gas": 0.574869,
+        "dust": 0.252051,
+        "ratio": 0.438449
+      },
+      "first_half": {
+        "times": [
+          50.0,
+          75.0
+        ],
+        "count": 251,
+        "gas": 0.5784186865282791,
+        "dust": 0.25359408437006187,
+        "ratio": 0.4384265070897974,
+        "instantaneous_ratio": {
+          "mean": 0.4333644321462152,
+          "population_std": 0.057026551582139415,
+          "minimum": 0.3041972221283498,
+          "maximum": 0.5439790913784203
+        }
+      },
+      "second_half": {
+        "times": [
+          75.0,
+          100.0
+        ],
+        "count": 251,
+        "gas": 0.5726508535007517,
+        "dust": 0.24781004546439947,
+        "ratio": 0.4327419472955944,
+        "instantaneous_ratio": {
+          "mean": 0.42840237378485474,
+          "population_std": 0.035782778746514185,
+          "minimum": 0.3737126042177538,
+          "maximum": 0.5447582357580537
+        }
+      },
+      "second_minus_first": {
+        "gas": -0.005767833027527369,
+        "dust": -0.0057840389056623975,
+        "ratio": -0.005684559794203015
+      },
+      "endpoint_minus_dense": {
+        "gas": -0.09272064051184248,
+        "dust": -0.037407746733189834,
+        "ratio": 0.006198659121855188
+      },
+      "dense_minus_pictures": {
+        "gas": 0.004329002742329502,
+        "dust": 0.004929644964431962,
+        "ratio": 0.0053283586184332266
+      },
+      "pictures_minus_layer": {
+        "gas": -0.003697362230487,
+        "dust": -0.006222898231242141,
+        "ratio": -0.008056302756237643
+      },
+      "endpoint_minus_layer": {
+        "gas": -0.09208899999999998,
+        "dust": -0.03870100000000001,
+        "ratio": 0.003470714984050771
+      }
+    },
+    "w-50": {
+      "window": [
+        50,
+        100
+      ],
+      "initial_St": 0.1,
+      "estimated_St": 0.0916329,
+      "layer_cells": 1.931448048759352,
+      "unresolved_upper_limit": false,
+      "endpoint": {
+        "times": [
+          100.0,
+          100.0
+        ],
+        "count": 1,
+        "gas": 0.69852,
+        "dust": 0.36752,
+        "ratio": 0.526140983794308,
+        "instantaneous_ratio": {
+          "mean": 0.526140983794308,
+          "population_std": 0.0,
+          "minimum": 0.526140983794308,
+          "maximum": 0.526140983794308
+        }
+      },
+      "dense": {
+        "times": [
+          50.0,
+          100.0
+        ],
+        "count": 501,
+        "gas": 0.6699581261187113,
+        "dust": 0.33193002042911973,
+        "ratio": 0.49544890566832883,
+        "instantaneous_ratio": {
+          "mean": 0.4911268988775229,
+          "population_std": 0.056000144807812645,
+          "minimum": 0.28218927119711457,
+          "maximum": 0.6157578299776287
+        }
+      },
+      "pictures": {
+        "times": [
+          50.0,
+          100.0
+        ],
+        "count": 26,
+        "gas": 0.6705956963143922,
+        "dust": 0.3291637411275381,
+        "ratio": 0.49085274918498406,
+        "instantaneous_ratio": {
+          "mean": 0.4864309422235754,
+          "population_std": 0.062095851846204045,
+          "minimum": 0.28218927119711457,
+          "maximum": 0.5809009322993813
+        }
+      },
+      "layer": {
+        "gas": 0.673959,
+        "dust": 0.334324,
+        "ratio": 0.49606
+      },
+      "first_half": {
+        "times": [
+          50.0,
+          75.0
+        ],
+        "count": 251,
+        "gas": 0.6562427064792198,
+        "dust": 0.31007347328634316,
+        "ratio": 0.472498162988973,
+        "instantaneous_ratio": {
+          "mean": 0.4699622046532107,
+          "population_std": 0.05813415688474374,
+          "minimum": 0.28218927119711457,
+          "maximum": 0.5562192026280425
+        }
+      },
+      "second_half": {
+        "times": [
+          75.0,
+          100.0
+        ],
+        "count": 251,
+        "gas": 0.6833855682203077,
+        "dust": 0.3525278100900021,
+        "ratio": 0.5158549236093252,
+        "instantaneous_ratio": {
+          "mean": 0.5124631365975967,
+          "population_std": 0.044543967605293035,
+          "minimum": 0.43577233269716187,
+          "maximum": 0.6157578299776287
+        }
+      },
+      "second_minus_first": {
+        "gas": 0.02714286174108793,
+        "dust": 0.042454336803658954,
+        "ratio": 0.04335676062035215
+      },
+      "endpoint_minus_dense": {
+        "gas": 0.028561873881288724,
+        "dust": 0.03558997957088028,
+        "ratio": 0.030692078125979128
+      },
+      "dense_minus_pictures": {
+        "gas": -0.0006375701956808921,
+        "dust": 0.002766279301581631,
+        "ratio": 0.004596156483344771
+      },
+      "pictures_minus_layer": {
+        "gas": -0.003363303685607777,
+        "dust": -0.005160258872461909,
+        "ratio": -0.00520725081501594
+      },
+      "endpoint_minus_layer": {
+        "gas": 0.024561000000000055,
+        "dust": 0.033196,
+        "ratio": 0.03008098379430796
+      }
+    }
+  },
+  "W_relative_to_D_50_100": {
+    "endpoint": {
+      "gas": 0.44687021003355576,
+      "dust": 0.7226154206702602,
+      "ratio": 0.19058047413272083
+    },
+    "dense": {
+      "gas": 0.1641309825873689,
+      "dust": 0.32370794024680105,
+      "ratio": 0.13707818110360792
+    },
+    "pictures": {
+      "gas": 0.17407037039363682,
+      "dust": 0.3389996455212887,
+      "ratio": 0.14047648189295092
+    },
+    "layer": {
+      "gas": 0.17236970509803107,
+      "dust": 0.3264140987339863,
+      "ratio": 0.13139726627270232
+    },
+    "first_half": {
+      "gas": 0.13454617176711126,
+      "dust": 0.2227157193219962,
+      "ratio": 0.0777134943900577
+    },
+    "second_half": {
+      "gas": 0.19337212900776835,
+      "dust": 0.4225727186698993,
+      "ratio": 0.1920612892582807
+    }
+  },
+  "historical_failures": [
+    "D/W gas height",
+    "D/W dust height",
+    "W energy"
+  ],
+  "simultaneous_crossing_over_fitted_gas_height": null,
+  "dust_velocity_covariance": null
+}

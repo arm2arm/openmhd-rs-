@@ -1,0 +1,6 @@
+test_active_and_exact_rows (__main__.OpeningReview.test_active_and_exact_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

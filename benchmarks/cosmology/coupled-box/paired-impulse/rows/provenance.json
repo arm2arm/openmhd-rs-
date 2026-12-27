@@ -1,0 +1,513 @@
+{
+  "binaries": {
+    "sheet-force": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f",
+    "sheet-force-tests": "051d6e3447a5fba7782d44926676248ce91f368ffeeec68f912c8b5595d757b3"
+  },
+  "build_job": "612784",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "c8f75810ae4039e10087f56d36da4998845bd81f",
+  "runs": {
+    "drift-16-192": {
+      "archived_sha256": "5629818eedfab08e58ee0ef1095df14562056dfa63cf06a94b9bd7078e202a13",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "16",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "f534b97da4728e21d54054fa361cb51ee9dd941ba91f9fef3659cade69ddda10",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:16 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-drift-16-192.1",
+      "output_sha256": "5629818eedfab08e58ee0ef1095df14562056dfa63cf06a94b9bd7078e202a13",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:16 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-16-384": {
+      "archived_sha256": "d0da4b79d4936f6eed517560eaeac358ef229e78d50cfc5675201cb53f670640",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "16",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "85288a18dd7586361e372b3fb8a7b7231ccdc3ccd6440c0cc691fc832e212f37",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:18 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-drift-16-384.1",
+      "output_sha256": "d0da4b79d4936f6eed517560eaeac358ef229e78d50cfc5675201cb53f670640",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:17 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-32-192": {
+      "archived_sha256": "f24ab7fbce2a0ae6fff2aab11de34a4808697ace674471526dff1b70e71ce4ff",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "32",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "25a42c1a05c0a85d4a987f4ca56f0a8e5fbaf8c7e8d7a14320f2cca8dd1714ec",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:25 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-drift-32-192.1",
+      "output_sha256": "f24ab7fbce2a0ae6fff2aab11de34a4808697ace674471526dff1b70e71ce4ff",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:22 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-32-384": {
+      "archived_sha256": "641c73e32bb6c41c931c8b3c9216c8e4f42e11dcbb509c5c50f4e34a1c15a85d",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "32",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "3daa150fadc9f5e13037e13c50d1ebcbd14239bbcbb81dfc5d6bd5c23c9265d6",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:40 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-drift-32-384.1",
+      "output_sha256": "641c73e32bb6c41c931c8b3c9216c8e4f42e11dcbb509c5c50f4e34a1c15a85d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:37 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-8-192": {
+      "archived_sha256": "c94494e0128b39de56042863ce50ed7d71dbb456f2bba6aaa4a7483411861b82",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "8",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "321c33b260504c16ffaede15b073e70e51d2521faad9bd9f091aa44b9c314b56",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:30 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-drift-8-192.1",
+      "output_sha256": "c94494e0128b39de56042863ce50ed7d71dbb456f2bba6aaa4a7483411861b82",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:30 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-8-384": {
+      "archived_sha256": "832e688cedd2c1f8483c6f3cae07e30a651a453bff1ee26baf175297944165eb",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "8",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "26c62eea22c7029c13385ce26a60af13d8d715c3a6b8e7c9eee4201f8616695b",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:14 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-drift-8-384.1",
+      "output_sha256": "832e688cedd2c1f8483c6f3cae07e30a651a453bff1ee26baf175297944165eb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:13 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-16-192": {
+      "archived_sha256": "341a349df9a340f216f120bc673208d0d893bd26a9457810478ddc422173fbb6",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "16",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "7e691038fabb4ea7f351d5218e935b5e2978842b68386bd5785b05f5b4e06873",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:26 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-linear-16-192.1",
+      "output_sha256": "341a349df9a340f216f120bc673208d0d893bd26a9457810478ddc422173fbb6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:26 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-16-384": {
+      "archived_sha256": "1feb3bc183069a3912c5edfa9bb8567226909459b580b66b106cf6ea7ccf9b5f",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "16",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "a1a37eee6c082d03a0353a744971af03d8d37dc06b52d2bbdb80b4590f9f2068",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:33 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-linear-16-384.1",
+      "output_sha256": "1feb3bc183069a3912c5edfa9bb8567226909459b580b66b106cf6ea7ccf9b5f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:32 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-32-192": {
+      "archived_sha256": "d9ccb8cb0aac8cfecc1df590d2d34d9f74e0ee69d766bf5c6a33e3808d1fa39e",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "32",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "c390dfd34377af7d93345371432e6608206cff1b542eb02567810b835c3fe2ff",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:31 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-linear-32-192.1",
+      "output_sha256": "d9ccb8cb0aac8cfecc1df590d2d34d9f74e0ee69d766bf5c6a33e3808d1fa39e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:28 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-32-384": {
+      "archived_sha256": "705e91699cd5f05a61583ede544c0b44ab32f009a9ccf370b65db1266dbc540d",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "32",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "c18b0323db8c15d6b2e2950d529bff2d4ce861ce0ac82c5e8fe6f983afef5c72",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:23 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-linear-32-384.1",
+      "output_sha256": "705e91699cd5f05a61583ede544c0b44ab32f009a9ccf370b65db1266dbc540d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:20 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-8-192": {
+      "archived_sha256": "1fddec079b997b3fdf71ca2c2f8cb26c3593ce4c25b637781eaf9676844f8138",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "8",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "c428749cb1d0d6ff3b8e49fad1cf5e883f3eea4bb060188b35437cf21c47fc8e",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:24 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-linear-8-192.1",
+      "output_sha256": "1fddec079b997b3fdf71ca2c2f8cb26c3593ce4c25b637781eaf9676844f8138",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:24 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-8-384": {
+      "archived_sha256": "e7439ba8818adc6270863df7b12c75613e410919931e9bb89d6285b93c925399",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "8",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "6c0d3fff9d34b25beac9c4933a779b82e5accd6b1f3c9d1c5a5cab0d7ef9ca6a",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:53:35 PM UTC 2026",
+      "group": "pairac8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5cd38d1b323ca3a07018cfc2becf72c6f1fad15e9d450863bd9835162ba17d2f"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairac8f7-linear-8-384.1",
+      "output_sha256": "e7439ba8818adc6270863df7b12c75613e410919931e9bb89d6285b93c925399",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:53:34 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "restart": {
+      "archived_sha256": "6693688a17126a448e4fa888b9dbd2c99130dd00925c9aad1731ebccbfef6308",
+      "args": [
+        "./solver",
+        "infall::tests::paired_impulse_preserves_transport_and_seals_the_restart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "0a9ee40fd92487cb2b1e29a61dcb3997b228b70304ef4b24c0780967996231a0",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:51:30 PM UTC 2026",
+      "group": "pairtc8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "051d6e3447a5fba7782d44926676248ce91f368ffeeec68f912c8b5595d757b3"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairtc8f7-restart.1",
+      "output_sha256": "e8d76b3d85ef4c23ca24fb11a281d968c83f3fd778cde12bbd56aaf397b46e7d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:51:29 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "root": {
+      "archived_sha256": "4d39b2a3d752202369a0b5e0a29476f534042206b5083b576d07a985545b3463",
+      "args": [
+        "./solver",
+        "coupled::paired::tests::nearest_root_keeps_relative_direction_and_rejects_impossible_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "72a442921e4093628ea20e87494b3f066a543632c2679f1884d8a0b272764f7f",
+      "cpu": 4,
+      "end": "Sat Dec 26 11:51:20 PM UTC 2026",
+      "group": "pairtc8f7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "051d6e3447a5fba7782d44926676248ce91f368ffeeec68f912c8b5595d757b3"
+      },
+      "memory": "10Gi",
+      "name": "om26-pairtc8f7-root.1",
+      "output_sha256": "fccaae01d2c9da500c31648a282f4d675542de3adc6b240964e77574ad6bb972",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:51:20 PM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "9db04899c0d354054b0a6a90d044e09aedf796afbf14f187925c066d1ac3ff1d"
+}

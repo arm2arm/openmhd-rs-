@@ -14,6 +14,8 @@ mod retained;
 pub(super) use retained::Retained;
 type Coefficients = Arc<[Vec<(usize, Vec3)>]>;
 mod spectral;
+#[cfg(test)]
+mod strips;
 mod team;
 pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
@@ -255,7 +257,14 @@ impl ScreenedCurl {
             let own = team::own_cells(volumes.len(), method, peers.rank(), peers.size());
             if let Some(own) = own.filter(|_| Self::can_restrict(method, volumes.iter().copied())) {
                 let mine = assemble(own.clone()).map(|mut rows| rows.drain(own.clone()).collect());
-                if let Some(part) = Self::divide(&**peers, &volumes, own, mine.ok(), method)? {
+                if let Some(part) = Self::divide(
+                    &**peers,
+                    &volumes,
+                    own,
+                    mine.ok(),
+                    method,
+                    mesh.domain().width,
+                )? {
                     return Ok(part);
                 }
             }
@@ -292,7 +301,13 @@ impl ScreenedCurl {
                 team: Arc::default(),
             });
         }
-        let mut operator = Self::finish(volumes, cell_rows, method, mask.as_deref())?;
+        let mut operator = Self::finish(
+            volumes,
+            cell_rows,
+            method,
+            mask.as_deref(),
+            mesh.domain().width,
+        )?;
         if let Some(ids) = indices {
             operator.restricted = Some(ids.to_vec());
             return Ok(operator);
@@ -303,6 +318,7 @@ impl ScreenedCurl {
                 &operator.rows[0],
                 &operator.volumes,
                 operator.diagonal[0].map(|d| d * scales[0]),
+                method == InductionCorrection3::RectangularResidual,
             );
         }
         Ok(operator)
@@ -312,8 +328,9 @@ impl ScreenedCurl {
         volumes: Vec<f64>,
         cell_rows: Vec<BTreeMap<usize, Vec3>>,
         method: InductionCorrection3,
+        width: Vec3,
     ) -> Result<Self> {
-        Self::finish(volumes, cell_rows, method, None)
+        Self::finish(volumes, cell_rows, method, None, width)
     }
 
     fn finish(
@@ -321,6 +338,7 @@ impl ScreenedCurl {
         cell_rows: Vec<BTreeMap<usize, Vec3>>,
         method: InductionCorrection3,
         keep: Option<&[bool]>,
+        width: Vec3,
     ) -> Result<Self> {
         let kept = |j: usize| keep.is_none_or(|mask| mask[j]);
         let mut rows: Vec<Vec<_>> = parallel::map_indexed(cell_rows.len(), CELL_GRAIN, |i| {
@@ -339,7 +357,33 @@ impl ScreenedCurl {
         let diagonal = parallel::map_indexed(volumes.len(), CELL_GRAIN, |j| {
             column_size(&transpose[j], &volumes)
         });
-        Self::with_screen(volumes, rows, transpose, diagonal, method)
+        Self::with_screen(volumes, rows, transpose, diagonal, method, width)
+    }
+
+    pub(super) fn scales(&self) -> Option<&[f64]> {
+        self.screen_scales.as_deref()
+    }
+
+    fn mesh_scales(volumes: &[f64], width: Vec3, method: InductionCorrection3) -> Result<Vec<f64>> {
+        if method == InductionCorrection3::LongestSideResidual {
+            if width.iter().any(|&v| !v.is_finite() || v <= 0.) {
+                return Err("invalid periodic lengths for the longest-side curl screen".into());
+            }
+            let length = width.into_iter().fold(0., f64::max);
+            return Ok(volumes
+                .iter()
+                .map(|&v| (v.cbrt() / length).powi(2))
+                .collect());
+        }
+        // Keep the original operation order on each historical path.
+        let total: f64 = volumes.iter().sum();
+        if !total.is_finite() || total <= 0. {
+            return Err("invalid box volume for mesh-scaled curl screen".into());
+        }
+        Ok(volumes
+            .iter()
+            .map(|&volume| (volume / total).cbrt().powi(2))
+            .collect())
     }
 
     /// Check the complete diagonal and add the screen.
@@ -349,6 +393,7 @@ impl ScreenedCurl {
         transpose: Vec<Vec<(usize, Vec3)>>,
         diagonal: Vec<Vec3>,
         method: InductionCorrection3,
+        width: Vec3,
     ) -> Result<Self> {
         let peak = diagonal.iter().flatten().copied().fold(0., f64::max);
         if diagonal
@@ -359,14 +404,9 @@ impl ScreenedCurl {
             return Err("screened curl has a nonfinite or poorly scaled column".into());
         }
         let screen_scales = if method.mesh_scaled() {
-            let total: f64 = volumes.iter().sum();
-            if !total.is_finite() || total <= 0. {
-                return Err("invalid box volume for mesh-scaled curl screen".into());
-            }
-            let scales: Vec<_> = volumes
-                .iter()
-                .map(|&volume| (volume / total).cbrt().powi(2))
-                .collect();
+            // Select the scale before constructing the Fourier plan. Its
+            // symbol, the matrix product and the preconditioner must agree.
+            let scales = Self::mesh_scales(&volumes, width, method)?;
             if scales
                 .iter()
                 .zip(&volumes)
@@ -912,7 +952,8 @@ mod tests {
             .map(|i| [0., (angle * (i % n) as f64).sin(), 0.])
             .collect();
         let measure = |method, scale: f64| {
-            let screen = ScreenedCurl::from_rows(volumes.clone(), rows.clone(), method).unwrap();
+            let screen =
+                ScreenedCurl::from_rows(volumes.clone(), rows.clone(), method, [1.; 3]).unwrap();
             let target = screen.curl(&potential);
             let (increment, solve) = screen.correction(&target, 1.).unwrap();
             assert!(solve.iterations >= 2 && solve.true_residual <= 1e-9);

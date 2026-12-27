@@ -1,0 +1,6 @@
+test_amplitudes_and_unwrapped_frequency (__main__.SheetChecks.test_amplitudes_and_unwrapped_frequency) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

@@ -221,9 +221,13 @@ impl Mesh {
     // Product of three centred binomial averages. In x, interpolate the
     // two adjacent rows at fixed physical y, just as for the curl below.
     // Both shifts of a pair have identical weights, even at a row change.
-    pub(super) fn binomial(&self, values: &[[f64; 4]], axis: usize) -> Vec<[f64; 4]> {
+    pub(super) fn binomial<const N: usize>(
+        &self,
+        values: &[[f64; N]],
+        axis: usize,
+    ) -> Vec<[f64; N]> {
         super::parallel::map(values.len(), |i| {
-            let pair = |shift: [isize; 3]| -> [f64; 4] {
+            let pair = |shift: [isize; 3]| -> [f64; N] {
                 let a = self.sample(i, shift, super::POLAR, |j| values[j]);
                 let b = self.sample(i, shift.map(|v| -v), super::POLAR, |j| values[j]);
                 std::array::from_fn(|k| 0.5 * (a[k] + b[k]))
@@ -240,6 +244,22 @@ impl Mesh {
             };
             std::array::from_fn(|k| 0.5 * (values[i][k] + side[k]))
         })
+    }
+
+    // The coefficient of the positive neighbour in the centred horizontal
+    // derivative below. Radial faces interpolate to constant physical y.
+    // These are derivative weights, not the physical Voronoi face areas.
+    pub(super) fn horizontal_weight(&self, face: Face) -> (usize, f64) {
+        if face.shift[0] == 0 {
+            (1, 0.5 / self.spacing[1])
+        } else {
+            let fraction = if face.shift[1] == self.upper {
+                1. - self.fraction
+            } else {
+                self.fraction
+            };
+            (0, 0.5 * fraction / self.spacing[0])
+        }
     }
 
     // Central differences at constant *physical* y. On either side of x,

@@ -1,0 +1,6 @@
+test_velocity_variance (__main__.Fixed.test_velocity_variance) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

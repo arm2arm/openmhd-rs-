@@ -1,0 +1,6 @@
+test_periodic_hats (__main__.Assignment.test_periodic_hats) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

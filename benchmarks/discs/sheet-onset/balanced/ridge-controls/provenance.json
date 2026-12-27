@@ -1,0 +1,197 @@
+{
+  "revision": "1d2ddd5be5c1ff7f25f8ac1501f365cdcbc457aa",
+  "runs": {
+    "cell_blocks": {
+      "archived_sha256": "7899c8a5d4b3295b87e79774a5acfa307051f930535063ed25f06e88974eb5d3",
+      "args": [
+        "python3",
+        "-B",
+        "test_ridges.py",
+        "Ridges.test_cell_blocks",
+        "-v"
+      ],
+      "command_sha256": "0fefa52e167c4dcd8996dca6a5e15096824a2a0df1ee4ab42e9a753165e435d6",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:43:17 AM UTC 2026",
+      "group": "bsh27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "ridges.py": "d2b968c7638dfa2b6559acef16fdc7a58ae0c148f9de9f1f94656124e5d3c84a",
+        "test_ridges.py": "456cb02a9db651e578d105443c39fcf4d15600731e97110bcb509cbc3d4b7291"
+      },
+      "memory": "1Gi",
+      "name": "om26-bsh27w-cell-blocks.1",
+      "output_sha256": "7899c8a5d4b3295b87e79774a5acfa307051f930535063ed25f06e88974eb5d3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:43:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "contiguous_concentration": {
+      "archived_sha256": "6f2314750741347450016e49fcd339b5a4ffc28731aa025371a76ad7fce3a1d2",
+      "args": [
+        "python3",
+        "-B",
+        "test_ridges.py",
+        "Ridges.test_contiguous_concentration",
+        "-v"
+      ],
+      "command_sha256": "94a0d22574036a12661373d7d63707b5562998efb66a67e3fec14238acadaf55",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:43:19 AM UTC 2026",
+      "group": "bsh27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "ridges.py": "d2b968c7638dfa2b6559acef16fdc7a58ae0c148f9de9f1f94656124e5d3c84a",
+        "test_ridges.py": "456cb02a9db651e578d105443c39fcf4d15600731e97110bcb509cbc3d4b7291"
+      },
+      "memory": "1Gi",
+      "name": "om26-bsh27w-contiguous-concentration.1",
+      "output_sha256": "6f2314750741347450016e49fcd339b5a4ffc28731aa025371a76ad7fce3a1d2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:43:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "matched_differences": {
+      "archived_sha256": "9e1f1c07ea9747cc60603cc84ecfa8f20f0256a10b0195684e92013c207886e0",
+      "args": [
+        "python3",
+        "-B",
+        "test_ridges.py",
+        "Ridges.test_matched_differences",
+        "-v"
+      ],
+      "command_sha256": "87a23570b4227f77bdfa34012342a36172a4d7b6299fa477be09afed32b2c45b",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:43:23 AM UTC 2026",
+      "group": "bsh27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "ridges.py": "d2b968c7638dfa2b6559acef16fdc7a58ae0c148f9de9f1f94656124e5d3c84a",
+        "test_ridges.py": "456cb02a9db651e578d105443c39fcf4d15600731e97110bcb509cbc3d4b7291"
+      },
+      "memory": "1Gi",
+      "name": "om26-bsh27w-matched-differences.1",
+      "output_sha256": "9e1f1c07ea9747cc60603cc84ecfa8f20f0256a10b0195684e92013c207886e0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:43:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "pedestal_and_ties": {
+      "archived_sha256": "74983000ea19a87c2d8a928a9fc682dda932d25798fe255e9d87b36cc7ba6863",
+      "args": [
+        "python3",
+        "-B",
+        "test_ridges.py",
+        "Ridges.test_pedestal_and_ties",
+        "-v"
+      ],
+      "command_sha256": "dee0ad5a7ee39e28becf43ea6f49ce6813a56e19f24bee7d078048b4071d33bf",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:43:14 AM UTC 2026",
+      "group": "bsh27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "ridges.py": "d2b968c7638dfa2b6559acef16fdc7a58ae0c148f9de9f1f94656124e5d3c84a",
+        "test_ridges.py": "456cb02a9db651e578d105443c39fcf4d15600731e97110bcb509cbc3d4b7291"
+      },
+      "memory": "1Gi",
+      "name": "om26-bsh27w-pedestal-and-ties.1",
+      "output_sha256": "74983000ea19a87c2d8a928a9fc682dda932d25798fe255e9d87b36cc7ba6863",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:43:14 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "periodic_peak": {
+      "archived_sha256": "436d99aab6f1526d3ce6b032e38401e62f62cb9a744677e6d87f97771e48424e",
+      "args": [
+        "python3",
+        "-B",
+        "test_ridges.py",
+        "Ridges.test_periodic_peak",
+        "-v"
+      ],
+      "command_sha256": "63e200715851476b6c4b77adc4ad664324c3dc93a5acb1e195266107e974faa3",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:28 AM UTC 2026",
+      "group": "bsh27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "ridges.py": "d2b968c7638dfa2b6559acef16fdc7a58ae0c148f9de9f1f94656124e5d3c84a",
+        "test_ridges.py": "456cb02a9db651e578d105443c39fcf4d15600731e97110bcb509cbc3d4b7291"
+      },
+      "memory": "1Gi",
+      "name": "om26-bsh27w-periodic-peak.1",
+      "output_sha256": "436d99aab6f1526d3ce6b032e38401e62f62cb9a744677e6d87f97771e48424e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "weighted_peculiar_velocities": {
+      "archived_sha256": "b06d5bc5554cd555c06eea1a4506219249bfdc067e364b97005036520bb87342",
+      "args": [
+        "python3",
+        "-B",
+        "test_ridges.py",
+        "Ridges.test_weighted_peculiar_velocities",
+        "-v"
+      ],
+      "command_sha256": "03dbaaa2fc8048f7d1b343cc7eb20f90dd85c672cb0cc9d16981784dbe01e3f5",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:43:21 AM UTC 2026",
+      "group": "bsh27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "ridges.py": "d2b968c7638dfa2b6559acef16fdc7a58ae0c148f9de9f1f94656124e5d3c84a",
+        "test_ridges.py": "456cb02a9db651e578d105443c39fcf4d15600731e97110bcb509cbc3d4b7291"
+      },
+      "memory": "1Gi",
+      "name": "om26-bsh27w-weighted-peculiar-velocities.1",
+      "output_sha256": "b06d5bc5554cd555c06eea1a4506219249bfdc067e364b97005036520bb87342",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:43:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

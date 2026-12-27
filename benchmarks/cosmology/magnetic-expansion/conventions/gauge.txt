@@ -1,0 +1,6 @@
+test_gauge (__main__.Conventions.test_gauge) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

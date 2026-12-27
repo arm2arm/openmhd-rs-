@@ -47,7 +47,7 @@ pub fn mirror(q: Incident) -> Result<Mirror, String> {
         std::array::from_fn(|i| (sr * fl[i] - sl * fr[i] + sl * sr * (r[i] - l[i])) / (sr - sl));
     let hll: State = std::array::from_fn(|i| (sr * r[i] - sl * l[i] - fr[i] + fl[i]) / (sr - sl));
     let signal = std::array::from_fn(|i| (sr * l[i] - sl * r[i]) / (sr - sl));
-    let candidate = hlld(eos, l, r, [sl, sr], [p, p], 1.0);
+    let candidate = hlld(eos, l, r, [sl, sr], [p, p], 1.0, &mut ());
     let (flux, selected) = candidate.unwrap_or((hll_flux, hll));
     let hll_p = signed_pressure(eos, hll);
     let hlld_p = signed_pressure(eos, selected);

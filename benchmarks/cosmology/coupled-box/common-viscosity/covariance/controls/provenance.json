@@ -1,0 +1,170 @@
+{
+  "revision": "dc942895f41a90d5f7464aa590ceead7f870f862",
+  "runs": {
+    "affine": {
+      "archived_sha256": "12a441cf0cb95461e8451858e4085e73b4d0e1ba4382b937636791b719028617",
+      "args": [
+        "python3",
+        "-B",
+        "test_covariance.py",
+        "Covariance.test_affine",
+        "-v"
+      ],
+      "command_sha256": "6c80219014e920c92c2a6c941786f3fd1ab8f733b642d5b135380931f11b41d7",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:05:28 AM UTC 2026",
+      "group": "cvt27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "covariance.py": "9f6cb67fbe28d00fc74e45a8bdc279c84fabbb3cca864168c32a7d00d0c18f93",
+        "review.py": "e626d668417cbf2c3b276b3bcc6f89b3dddccf137b096fc86cecca636796140c",
+        "test_covariance.py": "539908b529c1c7f0cafadcd3632b0b7719c465342ebd45445e134e3fbfa80630"
+      },
+      "memory": "1Gi",
+      "name": "om26-cvt27a-affine.1",
+      "output_sha256": "12a441cf0cb95461e8451858e4085e73b4d0e1ba4382b937636791b719028617",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:05:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "integrity": {
+      "archived_sha256": "fa424cb90772c5b6c6b3d33078d2cdb6843ad8da3e1c2867db53249a8f0cb1c6",
+      "args": [
+        "python3",
+        "-B",
+        "test_covariance.py",
+        "Covariance.test_integrity",
+        "-v"
+      ],
+      "command_sha256": "6a0dec03d2c419039b7e29398815a5069f99a289d74fb0edb33f178bf6c31ea3",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:05:33 AM UTC 2026",
+      "group": "cvt27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "covariance.py": "9f6cb67fbe28d00fc74e45a8bdc279c84fabbb3cca864168c32a7d00d0c18f93",
+        "review.py": "e626d668417cbf2c3b276b3bcc6f89b3dddccf137b096fc86cecca636796140c",
+        "test_covariance.py": "539908b529c1c7f0cafadcd3632b0b7719c465342ebd45445e134e3fbfa80630"
+      },
+      "memory": "1Gi",
+      "name": "om26-cvt27a-integrity.1",
+      "output_sha256": "fa424cb90772c5b6c6b3d33078d2cdb6843ad8da3e1c2867db53249a8f0cb1c6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:05:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "rates": {
+      "archived_sha256": "e2eff15e8ce5428fdef10fd707ea0f21180b056699915833e80eaa4a49158eea",
+      "args": [
+        "python3",
+        "-B",
+        "test_covariance.py",
+        "Covariance.test_rates",
+        "-v"
+      ],
+      "command_sha256": "58a4ce75314fe17b3c5268144ae03aa5a84ad368ba3f088daad3c46161d38609",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:05:35 AM UTC 2026",
+      "group": "cvt27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "covariance.py": "9f6cb67fbe28d00fc74e45a8bdc279c84fabbb3cca864168c32a7d00d0c18f93",
+        "review.py": "e626d668417cbf2c3b276b3bcc6f89b3dddccf137b096fc86cecca636796140c",
+        "test_covariance.py": "539908b529c1c7f0cafadcd3632b0b7719c465342ebd45445e134e3fbfa80630"
+      },
+      "memory": "1Gi",
+      "name": "om26-cvt27a-rates.1",
+      "output_sha256": "e2eff15e8ce5428fdef10fd707ea0f21180b056699915833e80eaa4a49158eea",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:05:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "source": {
+      "archived_sha256": "c8864ed6e6888e933d515c9f89c215807c15e215dbe215a90971208edb5146c5",
+      "args": [
+        "python3",
+        "-B",
+        "test_covariance.py",
+        "Covariance.test_source",
+        "-v"
+      ],
+      "command_sha256": "426d0642d2a835f069d7f770440b2a4d77d4c7634618f40435d28b9a99b0440e",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:05:26 AM UTC 2026",
+      "group": "cvt27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "covariance.py": "9f6cb67fbe28d00fc74e45a8bdc279c84fabbb3cca864168c32a7d00d0c18f93",
+        "review.py": "e626d668417cbf2c3b276b3bcc6f89b3dddccf137b096fc86cecca636796140c",
+        "test_covariance.py": "539908b529c1c7f0cafadcd3632b0b7719c465342ebd45445e134e3fbfa80630"
+      },
+      "memory": "1Gi",
+      "name": "om26-cvt27a-source.1",
+      "output_sha256": "c8864ed6e6888e933d515c9f89c215807c15e215dbe215a90971208edb5146c5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:05:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "uniform": {
+      "archived_sha256": "32bd31912f58b7b4bdea7c695f255a6b85b327e302d658d906ecc99826dafaab",
+      "args": [
+        "python3",
+        "-B",
+        "test_covariance.py",
+        "Covariance.test_uniform",
+        "-v"
+      ],
+      "command_sha256": "93ba662ab1b59ca5b5004bacd214dd532d9a9aad556fc79c6351993dbdc65b1a",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:05:33 AM UTC 2026",
+      "group": "cvt27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "covariance.py": "9f6cb67fbe28d00fc74e45a8bdc279c84fabbb3cca864168c32a7d00d0c18f93",
+        "review.py": "e626d668417cbf2c3b276b3bcc6f89b3dddccf137b096fc86cecca636796140c",
+        "test_covariance.py": "539908b529c1c7f0cafadcd3632b0b7719c465342ebd45445e134e3fbfa80630"
+      },
+      "memory": "1Gi",
+      "name": "om26-cvt27a-uniform.1",
+      "output_sha256": "32bd31912f58b7b4bdea7c695f255a6b85b327e302d658d906ecc99826dafaab",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:05:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

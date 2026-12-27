@@ -1,0 +1,6 @@
+test_unit_scale (__main__.Conventions.test_unit_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

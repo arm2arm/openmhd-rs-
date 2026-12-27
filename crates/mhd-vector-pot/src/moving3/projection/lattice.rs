@@ -626,7 +626,8 @@ pub(super) mod tests {
                 })
                 .collect::<Vec<_>>()
         };
-        let make = |method| ScreenedCurl::from_rows(vec![0.5; 70], rows(70), method).unwrap();
+        let make =
+            |method| ScreenedCurl::from_rows(vec![0.5; 70], rows(70), method, [1.; 3]).unwrap();
         let fast = make(InductionCorrection3::MeshScaledResidualLattice);
         assert!(team::Team::new(&fast).is_none());
         let slow = make(InductionCorrection3::MeshScaledResidualOnePass);

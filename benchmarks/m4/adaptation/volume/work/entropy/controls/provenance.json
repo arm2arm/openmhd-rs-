@@ -1,0 +1,133 @@
+{
+  "revision": "1be52dd69a495668bbbf42aa709b84c5ca2c5b25",
+  "runs": {
+    "malformed_records": {
+      "archived_sha256": "b789ede05966ca6461be0ae9601ba79c88122f2860f8480e3265714852b91c68",
+      "args": [
+        "python3",
+        "-B",
+        "test_transport.py",
+        "Transport.test_malformed_records",
+        "-v"
+      ],
+      "command_sha256": "bf5ea6297a70cc809e4c811061ff24d302445f7b27299fd3dcfc4d865f0c8edb",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:16:28 AM UTC 2026",
+      "group": "fep27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_transport.py": "57919b8aeab84af8ace5d5e2f3bcc1731cbb688f8f390a12e013e3a588e7a6d7",
+        "transport.py": "982480bfc94c7a04fdb46a0e5339701dc1ffdbe1fc5ec9969f3f279bb2ce72e2"
+      },
+      "memory": "1Gi",
+      "name": "om26-fep27a-malformed-records.1",
+      "output_sha256": "b789ede05966ca6461be0ae9601ba79c88122f2860f8480e3265714852b91c68",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:16:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "metric_shift": {
+      "archived_sha256": "0951f646a9caae2f07b779749672194b5adc261b77563abe43feabeb03634b7a",
+      "args": [
+        "python3",
+        "-B",
+        "test_transport.py",
+        "Transport.test_metric_shift",
+        "-v"
+      ],
+      "command_sha256": "79f9e7b03ab68bf152662b55881b54dacc2915de53bc4923e651513eeff90488",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:16:21 AM UTC 2026",
+      "group": "fep27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_transport.py": "57919b8aeab84af8ace5d5e2f3bcc1731cbb688f8f390a12e013e3a588e7a6d7",
+        "transport.py": "982480bfc94c7a04fdb46a0e5339701dc1ffdbe1fc5ec9969f3f279bb2ce72e2"
+      },
+      "memory": "1Gi",
+      "name": "om26-fep27a-metric-shift.1",
+      "output_sha256": "0951f646a9caae2f07b779749672194b5adc261b77563abe43feabeb03634b7a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:16:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_incidence": {
+      "archived_sha256": "a61a28c99e2f5608550a4b71d7ec154f5d8995355dc257184108a79077efc2ab",
+      "args": [
+        "python3",
+        "-B",
+        "test_transport.py",
+        "Transport.test_signed_incidence",
+        "-v"
+      ],
+      "command_sha256": "1f479b5c2908090b8b5581a508b55a5ce6cfe789e00c63a50db67db058a9d600",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:16:27 AM UTC 2026",
+      "group": "fep27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_transport.py": "57919b8aeab84af8ace5d5e2f3bcc1731cbb688f8f390a12e013e3a588e7a6d7",
+        "transport.py": "982480bfc94c7a04fdb46a0e5339701dc1ffdbe1fc5ec9969f3f279bb2ce72e2"
+      },
+      "memory": "1Gi",
+      "name": "om26-fep27a-signed-incidence.1",
+      "output_sha256": "a61a28c99e2f5608550a4b71d7ec154f5d8995355dc257184108a79077efc2ab",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:16:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "two_donors": {
+      "archived_sha256": "1f3d9d6abc028f5387f1026d76458d68ab442b47f042133850a9ae4314452804",
+      "args": [
+        "python3",
+        "-B",
+        "test_transport.py",
+        "Transport.test_two_donors",
+        "-v"
+      ],
+      "command_sha256": "c46a8806de26243c8097f8cb8331ab9142dad514c22fb51843f54cdc767d45d7",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:16:24 AM UTC 2026",
+      "group": "fep27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_transport.py": "57919b8aeab84af8ace5d5e2f3bcc1731cbb688f8f390a12e013e3a588e7a6d7",
+        "transport.py": "982480bfc94c7a04fdb46a0e5339701dc1ffdbe1fc5ec9969f3f279bb2ce72e2"
+      },
+      "memory": "1Gi",
+      "name": "om26-fep27a-two-donors.1",
+      "output_sha256": "1f3d9d6abc028f5387f1026d76458d68ab442b47f042133850a9ae4314452804",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:16:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

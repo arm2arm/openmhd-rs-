@@ -1,0 +1,229 @@
+{
+  "revision": "a01e1ba0022cc835a9d2057ee69280f0ac1c9bf9",
+  "runs": {
+    "degenerate": {
+      "archived_sha256": "7462f8afc0a51038f3e23b24a4283107c54f67039970239108276fd93e379c50",
+      "args": [
+        "python3",
+        "-B",
+        "test_response.py",
+        "Sensitivity.test_degenerate",
+        "-v"
+      ],
+      "command_sha256": "ae23af87991429d3b23f24deb09744f16e9a88886649376981d78493884529a4",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:47:30 AM UTC 2026",
+      "group": "idc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "particle_response.py": "e61d030ae57e87cdfb8282ad10cc600f3aaa91951a2be5d716a108656fbcb14e",
+        "test_response.py": "0d27a8f9d7062ba543e323d81120fd9b630f1169e92900aaf7fd392e329a0fc4"
+      },
+      "memory": "1Gi",
+      "name": "om26-idc27p-degenerate.1",
+      "output_sha256": "7462f8afc0a51038f3e23b24a4283107c54f67039970239108276fd93e379c50",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:47:30 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "interaction": {
+      "archived_sha256": "fed1716fb68863ca2c4bdf70045cb6d39909447339cec1c266a6e0c485674308",
+      "args": [
+        "python3",
+        "-B",
+        "test_response.py",
+        "Sensitivity.test_interaction",
+        "-v"
+      ],
+      "command_sha256": "36388ced4313992847c396085a22da80a83b77511466442d704124bedb4d202d",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:47:42 AM UTC 2026",
+      "group": "idc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "particle_response.py": "e61d030ae57e87cdfb8282ad10cc600f3aaa91951a2be5d716a108656fbcb14e",
+        "test_response.py": "0d27a8f9d7062ba543e323d81120fd9b630f1169e92900aaf7fd392e329a0fc4"
+      },
+      "memory": "1Gi",
+      "name": "om26-idc27p-interaction.1",
+      "output_sha256": "fed1716fb68863ca2c4bdf70045cb6d39909447339cec1c266a6e0c485674308",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:47:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid": {
+      "archived_sha256": "b8d49149f648f23568f56a21b5c4a2393a07a3495bb8e2f0b3cdac159bb6fa12",
+      "args": [
+        "python3",
+        "-B",
+        "test_response.py",
+        "Sensitivity.test_invalid",
+        "-v"
+      ],
+      "command_sha256": "bee6ea06456613cccdc5bd0fe01f6da5d071073f9977291548aa97343107c36f",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:47:43 AM UTC 2026",
+      "group": "idc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "particle_response.py": "e61d030ae57e87cdfb8282ad10cc600f3aaa91951a2be5d716a108656fbcb14e",
+        "test_response.py": "0d27a8f9d7062ba543e323d81120fd9b630f1169e92900aaf7fd392e329a0fc4"
+      },
+      "memory": "1Gi",
+      "name": "om26-idc27p-invalid.1",
+      "output_sha256": "b8d49149f648f23568f56a21b5c4a2393a07a3495bb8e2f0b3cdac159bb6fa12",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:47:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "linear_quantiles": {
+      "archived_sha256": "d45e6b048ff0f304bfb7f30a21a7a32c4852c403b80dec856d695c9f2e4f7827",
+      "args": [
+        "python3",
+        "-B",
+        "test_response.py",
+        "Sensitivity.test_linear_quantiles",
+        "-v"
+      ],
+      "command_sha256": "1c5f5c9a9e687e2f8de183f6d378c4a971e32d091d3b8dc139b4f5dcf2150c42",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:47:52 AM UTC 2026",
+      "group": "idc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "particle_response.py": "e61d030ae57e87cdfb8282ad10cc600f3aaa91951a2be5d716a108656fbcb14e",
+        "test_response.py": "0d27a8f9d7062ba543e323d81120fd9b630f1169e92900aaf7fd392e329a0fc4"
+      },
+      "memory": "1Gi",
+      "name": "om26-idc27p-linear-quantiles.1",
+      "output_sha256": "d45e6b048ff0f304bfb7f30a21a7a32c4852c403b80dec856d695c9f2e4f7827",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:47:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "periodic": {
+      "archived_sha256": "9839a852f07890e6e952519e5ddf000b9aa3ec6d8605b124423272988171d041",
+      "args": [
+        "python3",
+        "-B",
+        "test_response.py",
+        "Sensitivity.test_periodic",
+        "-v"
+      ],
+      "command_sha256": "4cb47dfc8a2e2fc199c4c85dbf51fa01d643bd52b7e4498741a8fdd076027b4f",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:47:28 AM UTC 2026",
+      "group": "idc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "particle_response.py": "e61d030ae57e87cdfb8282ad10cc600f3aaa91951a2be5d716a108656fbcb14e",
+        "test_response.py": "0d27a8f9d7062ba543e323d81120fd9b630f1169e92900aaf7fd392e329a0fc4"
+      },
+      "memory": "1Gi",
+      "name": "om26-idc27p-periodic.1",
+      "output_sha256": "9839a852f07890e6e952519e5ddf000b9aa3ec6d8605b124423272988171d041",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:47:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "rank": {
+      "archived_sha256": "9c9cd85bb54f1ef17c7f70a7f0cf81822ef66257231f6c65a26119ad89c2eb35",
+      "args": [
+        "python3",
+        "-B",
+        "test_response.py",
+        "Sensitivity.test_rank",
+        "-v"
+      ],
+      "command_sha256": "207ccbab346321b9ef00e399a0b6496cd4b189e8b07651a1e132e12a91760f4a",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:47:33 AM UTC 2026",
+      "group": "idc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "particle_response.py": "e61d030ae57e87cdfb8282ad10cc600f3aaa91951a2be5d716a108656fbcb14e",
+        "test_response.py": "0d27a8f9d7062ba543e323d81120fd9b630f1169e92900aaf7fd392e329a0fc4"
+      },
+      "memory": "1Gi",
+      "name": "om26-idc27p-rank.1",
+      "output_sha256": "9c9cd85bb54f1ef17c7f70a7f0cf81822ef66257231f6c65a26119ad89c2eb35",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:47:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "three": {
+      "archived_sha256": "2a55119bbc230933d2829dd962acde60493109f707b3ddfcdce5df9a951a9523",
+      "args": [
+        "python3",
+        "-B",
+        "test_response.py",
+        "Sensitivity.test_three",
+        "-v"
+      ],
+      "command_sha256": "a16ca675494e2082c74d5293125c98f0519c84054bc31474c438b0106e8d638f",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:47:36 AM UTC 2026",
+      "group": "idc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "particle_response.py": "e61d030ae57e87cdfb8282ad10cc600f3aaa91951a2be5d716a108656fbcb14e",
+        "test_response.py": "0d27a8f9d7062ba543e323d81120fd9b630f1169e92900aaf7fd392e329a0fc4"
+      },
+      "memory": "1Gi",
+      "name": "om26-idc27p-three.1",
+      "output_sha256": "2a55119bbc230933d2829dd962acde60493109f707b3ddfcdce5df9a951a9523",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:47:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "controls": {
+    "SOURCE": [
+      0.039452904440516294,
+      0.03945290444051625,
+      -0.0394529044405163,
+      2.220446049250313e-16,
+      1.1102230246251565e-16
+    ],
+    "RESTART": [
+      0.001953125,
+      0.03945213728445518,
+      1.3877787807814457e-16
+    ]
+  },
+  "uniform": {
+    "CFL": 0.7271612616634504,
+    "energy_residual": 4.4182344857531744e-15,
+    "div_ls": 0.0,
+    "div_mean": 0.0,
+    "div_limited": 0.0,
+    "resumed_steps": 8,
+    "max_row_change": 6.591949208711867e-17,
+    "max_transverse": 0.0
+  },
+  "wave": {
+    "CFL": 0.7271612616634504,
+    "energy_residual": 1.908195820615955e-15,
+    "div_ls": 2.7757024051888493e-14,
+    "div_mean": 2.777839616461287e-14,
+    "div_limited": 1.0799563637289552e-13,
+    "q_error": 0.00016029642980439906,
+    "field_error": 0.00031979930853659477,
+    "joint": 0.0003577241159727993,
+    "q_mode": {
+      "amplitude": -0.00016029642967458293,
+      "quadrature": -2.2393799862533523e-10,
+      "outside": 6.447323249524105e-09
+    },
+    "field_mode": {
+      "amplitude": -0.00031979930822583505,
+      "quadrature": -8.526429333642764e-10,
+      "outside": 1.4072472550591981e-08
+    },
+    "wave_pass": true,
+    "resumed_steps": 8,
+    "max_row_change": 7.806255641895632e-18,
+    "comparison_pass": true,
+    "relative_changes": [
+      0.0,
+      0.0
+    ]
+  },
+  "comparisons": {
+    "reset_repeat": {
+      "relative_wave": [
+        0.0,
+        0.0
+      ],
+      "max_row_change": 0.0,
+      "within_limits": true
+    },
+    "ratio_vs_previous_native": {
+      "relative_wave": [
+        0.0,
+        0.0
+      ],
+      "max_row_change": 8.456776945386935e-18,
+      "within_limits": true
+    },
+    "native_vs_reset": {
+      "relative_wave": [
+        0.0,
+        0.0
+      ],
+      "max_row_change": 7.806255641895632e-18,
+      "within_limits": true
+    }
+  },
+  "arithmetic_only": {
+    "relative_wave": [
+      6.3781489841373076e-09,
+      1.6024995625657523e-08
+    ],
+    "max_row_change": 7.838174553853605e-14,
+    "within_limits": false
+  },
+  "passed": true
+}

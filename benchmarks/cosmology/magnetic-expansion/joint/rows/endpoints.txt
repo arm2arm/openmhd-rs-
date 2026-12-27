@@ -1,0 +1,6 @@
+test_endpoints (__main__.Joint.test_endpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK

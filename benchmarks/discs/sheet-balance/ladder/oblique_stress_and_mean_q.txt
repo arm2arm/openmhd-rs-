@@ -1,0 +1,7 @@
+
+running 1 test
+test oblique_stress_and_mean_q ... OBLIQUE -2 Stress { reynolds: -0.030000000000000006, maxwell: 0.015, gravity: -0.003512407365520363, viscous: 0.015225079079039278 } -0.0020896802774611626 1.5915494309189535
+OBLIQUE 2 Stress { reynolds: -0.030000000000000002, maxwell: 0.015, gravity: 0.003512407365520362, viscous: 0.014774920920960725 } 0.0020896802774611582 1.5915494309189535
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s

@@ -1,0 +1,6 @@
+test_malformed_histories (__main__.SheetChecks.test_malformed_histories) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+OK

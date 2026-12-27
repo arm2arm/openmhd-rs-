@@ -1,0 +1,6 @@
+test_polynomial (__main__.Sampling.test_polynomial) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

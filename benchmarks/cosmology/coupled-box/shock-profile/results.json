@@ -1,0 +1,1083 @@
+{
+  "archives": {
+    "infall": "92c2c7a4fba5ca16dfe3aece6bbe6e59e42f3263489f4a97bb3dc1315e4903ed",
+    "linear": "9d33acebea2fefee491c992b55c07ba1cee6523725a8dfe1dec91a5b296a5cde",
+    "spatial": "dcca9d3760192576d78ff770706163ece162db6c1c2ad897e57645c10132e89a"
+  },
+  "cases": {
+    "drift-16-192": {
+      "complete": true,
+      "last_accepted": {
+        "a": 0.625,
+        "below_mass": 0.5917700216244455,
+        "central_k": 0.680998848188529,
+        "mean_log_k": -0.08088282983810924,
+        "minimum_k": 0.6809988481884981,
+        "negative": -0.22735488473403792,
+        "peak": 4.7341601729955896,
+        "positive": 0.14647205489592868,
+        "step": 192,
+        "thermal_ratio": 0.7856977647956812
+      },
+      "minimum_k": 0.6809988481884981,
+      "minimum_thermal_ratio": 0.7856977647956812,
+      "original_entropy_loss": true,
+      "original_finish_pass": false,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.0,
+        "central_k": 1.1659099967974171,
+        "mean_log_k": 0.1239095677409829,
+        "minimum_k": 1.0187708327672185,
+        "negative": 0.0,
+        "peak": 3.4423271142827763,
+        "positive": 0.1239095677409829,
+        "step": 98,
+        "thermal_ratio": 1.1500042920790567
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.16622124533443225,
+        "hydro": 0.48500368223173196,
+        "transport_minus_kicks": -0.4853149307686799
+      },
+      "pre_reversal": {
+        "a": 0.44537426465060165,
+        "below_mass": 0.08866578472972732,
+        "central_k": 1.1595304327111333,
+        "mean_log_k": 0.14659583480543364,
+        "minimum_k": 0.9876636436293246,
+        "negative": -0.0011006155561112951,
+        "peak": 3.7670943564901096,
+        "positive": 0.14769645036154494,
+        "step": 121,
+        "thermal_ratio": 1.162722981585336
+      },
+      "reversal_a": 0.4464368142164657,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 94
+          },
+          "right": {
+            "insufficient_cells": 94
+          }
+        },
+        "frames": 94,
+        "last": {
+          "left": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 2.3342150216584137,
+            "reason": "insufficient_cells",
+            "x": 0.4375
+          },
+          "right": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 2.3342150216585016,
+            "reason": "insufficient_cells",
+            "x": 0.5625
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.2843808332527702,
+        "curvature": -0.006163762769130896,
+        "hydro": -0.026941977635756433,
+        "plane": 6,
+        "ratio": 0.9419001072047193,
+        "step": 27,
+        "transport_minus_kicks": -0.024994152390406477
+      }
+    },
+    "drift-16-384": {
+      "complete": true,
+      "last_accepted": {
+        "a": 0.625,
+        "below_mass": 0.5917698638223003,
+        "central_k": 0.6762437255421108,
+        "mean_log_k": -0.08530014688705682,
+        "minimum_k": 0.676243725542099,
+        "negative": -0.23150139281775428,
+        "peak": 4.734158910578418,
+        "positive": 0.14620124593069744,
+        "step": 384,
+        "thermal_ratio": 0.7813648711823965
+      },
+      "minimum_k": 0.676243725542099,
+      "minimum_thermal_ratio": 0.7813648711823965,
+      "original_entropy_loss": true,
+      "original_finish_pass": false,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.0,
+        "central_k": 1.1657774558134821,
+        "mean_log_k": 0.12374614944592299,
+        "minimum_k": 1.0191950229626134,
+        "negative": 0.0,
+        "peak": 3.4423222553579866,
+        "positive": 0.12374614944592299,
+        "step": 196,
+        "thermal_ratio": 1.1498173276093957
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.166529864367551,
+        "hydro": 0.48548023503929116,
+        "transport_minus_kicks": -0.486232643593223
+      },
+      "pre_reversal": {
+        "a": 0.44537426465060165,
+        "below_mass": 0.08866511232412981,
+        "central_k": 1.1590723502594256,
+        "mean_log_k": 0.1462649307919979,
+        "minimum_k": 0.9888423502606812,
+        "negative": -0.0009948547669637628,
+        "peak": 3.767087713121601,
+        "positive": 0.14725978555896166,
+        "step": 242,
+        "thermal_ratio": 1.1622500011908465
+      },
+      "reversal_a": 0.4464355080287646,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 188
+          },
+          "right": {
+            "insufficient_cells": 188
+          }
+        },
+        "frames": 188,
+        "last": {
+          "left": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 2.3303909874748046,
+            "reason": "insufficient_cells",
+            "x": 0.4375
+          },
+          "right": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 2.3303909874748534,
+            "reason": "insufficient_cells",
+            "x": 0.5625
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.2843808332527702,
+        "curvature": -0.006160572165254139,
+        "hydro": -0.026899141505147113,
+        "plane": 6,
+        "ratio": 0.9419591695062729,
+        "step": 54,
+        "transport_minus_kicks": -0.02498111682329838
+      }
+    },
+    "drift-32-192": {
+      "complete": true,
+      "last_accepted": {
+        "a": 0.625,
+        "below_mass": 0.0,
+        "central_k": 1.7764979208515959,
+        "mean_log_k": 0.3841341571606512,
+        "minimum_k": 1.05297129230798,
+        "negative": 0.0,
+        "peak": 8.681521684683732,
+        "positive": 0.3841341571606512,
+        "step": 192,
+        "thermal_ratio": 1.7121146328056513
+      },
+      "minimum_k": 0.8505256344690805,
+      "minimum_thermal_ratio": 1.000000000000015,
+      "original_entropy_loss": true,
+      "original_finish_pass": true,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.11363498372537174,
+        "central_k": 1.0987437388318864,
+        "mean_log_k": 0.029340427678111597,
+        "minimum_k": 0.8578839037285259,
+        "negative": -0.01741870881795207,
+        "peak": 5.074493898518033,
+        "positive": 0.04675913649606367,
+        "step": 98,
+        "thermal_ratio": 1.053510506856356
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.06524145171586093,
+        "hydro": 0.10698941491785982,
+        "transport_minus_kicks": -0.07348712780156491
+      },
+      "pre_reversal": {
+        "a": 0.4348726523615287,
+        "below_mass": 0.09987507738283681,
+        "central_k": 1.147005875101772,
+        "mean_log_k": 0.06852751409353304,
+        "minimum_k": 0.9169500337727674,
+        "negative": -0.008659398622909417,
+        "peak": 5.825635574843927,
+        "positive": 0.07718691271644246,
+        "step": 116,
+        "thermal_ratio": 1.1085250581927124
+      },
+      "reversal_a": 0.43681248821103325,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 94
+          },
+          "right": {
+            "insufficient_cells": 94
+          }
+        },
+        "frames": 94,
+        "last": {
+          "left": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 4.048385975511938,
+            "reason": "insufficient_cells",
+            "x": 0.46875
+          },
+          "right": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 4.048385975511939,
+            "reason": "insufficient_cells",
+            "x": 0.53125
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.3804776751990247,
+        "curvature": -0.005353338379832593,
+        "hydro": -0.016594788150365723,
+        "plane": 14,
+        "ratio": 0.8505256344690805,
+        "step": 88,
+        "transport_minus_kicks": -0.1275262390006186
+      }
+    },
+    "drift-32-384": {
+      "complete": true,
+      "last_accepted": {
+        "a": 0.625,
+        "below_mass": 0.0,
+        "central_k": 1.7754717368532407,
+        "mean_log_k": 0.3835513025019972,
+        "minimum_k": 1.0528962887717224,
+        "negative": 0.0,
+        "peak": 8.681516318086793,
+        "positive": 0.3835513025019972,
+        "step": 384,
+        "thermal_ratio": 1.7110843305279773
+      },
+      "minimum_k": 0.8509516014187695,
+      "minimum_thermal_ratio": 1.000000000000015,
+      "original_entropy_loss": true,
+      "original_finish_pass": true,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.11362808302871874,
+        "central_k": 1.0985657623775498,
+        "mean_log_k": 0.029322611451665367,
+        "minimum_k": 0.8584761489684178,
+        "negative": -0.017339234278050668,
+        "peak": 5.074561517297912,
+        "positive": 0.04666184572971603,
+        "step": 196,
+        "thermal_ratio": 1.0534425053959902
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.06544334570178172,
+        "hydro": 0.10683632868016074,
+        "transport_minus_kicks": -0.07371391200513772
+      },
+      "pre_reversal": {
+        "a": 0.4359115731124093,
+        "below_mass": 0.09946617265241345,
+        "central_k": 1.1487982107104293,
+        "mean_log_k": 0.06988238618387789,
+        "minimum_k": 0.9204442831832808,
+        "negative": -0.008245627248885237,
+        "peak": 5.846849020222954,
+        "positive": 0.07812801343276313,
+        "step": 233,
+        "thermal_ratio": 1.110469355519705
+      },
+      "reversal_a": 0.43681282245222613,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 188
+          },
+          "right": {
+            "insufficient_cells": 188
+          }
+        },
+        "frames": 188,
+        "last": {
+          "left": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 4.0505649703076525,
+            "reason": "insufficient_cells",
+            "x": 0.46875
+          },
+          "right": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 4.0505649703077,
+            "reason": "insufficient_cells",
+            "x": 0.53125
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.379570871671904,
+        "curvature": -0.004995318577947264,
+        "hydro": -0.017116642852926398,
+        "plane": 14,
+        "ratio": 0.8509516014187728,
+        "step": 175,
+        "transport_minus_kicks": -0.1269364371505491
+      }
+    },
+    "drift-8-192": {
+      "complete": false,
+      "last_accepted": {
+        "a": 0.5018110537516869,
+        "below_mass": 0.6136847052492809,
+        "central_k": 0.026238846258336054,
+        "mean_log_k": -2.0872923427658896,
+        "minimum_k": 0.026238846258328324,
+        "negative": -2.23412793575352,
+        "peak": 2.454738820997126,
+        "positive": 0.14683559298763,
+        "step": 146,
+        "thermal_ratio": 0.294793899703597
+      },
+      "minimum_k": 0.026238846258328324,
+      "minimum_thermal_ratio": 0.294793899703597,
+      "original_entropy_loss": true,
+      "original_finish_pass": false,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.555322636778961,
+        "central_k": 0.42726407572348357,
+        "mean_log_k": -0.40870875287686725,
+        "minimum_k": 0.4272640757234824,
+        "negative": -0.47222027714668746,
+        "peak": 2.221290547115844,
+        "positive": 0.06351152426982017,
+        "step": 98,
+        "thermal_ratio": 0.6085471092022241
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.2834965930880925,
+        "hydro": 0.8173427566510658,
+        "transport_minus_kicks": -1.6735752740156637
+      },
+      "pre_reversal": {
+        "a": 0.48764592380065114,
+        "below_mass": 0.6063063382866275,
+        "central_k": 0.09164551344555541,
+        "mean_log_k": -1.313106186177716,
+        "minimum_k": 0.09164551344554785,
+        "negative": -1.4489674145573432,
+        "peak": 2.4252253531465104,
+        "positive": 0.13586122837962705,
+        "step": 140,
+        "thermal_ratio": 0.34764452915275806
+      },
+      "reversal_a": 0.4880192313989783,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 48
+          },
+          "right": {
+            "insufficient_cells": 48
+          }
+        },
+        "frames": 48,
+        "last": {
+          "left": {
+            "face_from_centre": 3,
+            "log_pressure_drop": 0.47926372678096796,
+            "reason": "insufficient_cells",
+            "x": 0.125
+          },
+          "right": {
+            "face_from_centre": 3,
+            "log_pressure_drop": 0.4792637267809832,
+            "reason": "insufficient_cells",
+            "x": 0.875
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.3990756424204657,
+        "curvature": 0.2834965930880926,
+        "hydro": 0.817342756651057,
+        "plane": 3,
+        "ratio": 0.4272640757234824,
+        "step": 98,
+        "transport_minus_kicks": -1.6735752740156673
+      }
+    },
+    "drift-8-384": {
+      "complete": false,
+      "last_accepted": {
+        "a": 0.5042115940608272,
+        "below_mass": 0.6149314166872608,
+        "central_k": 0.016724038782652453,
+        "mean_log_k": -2.3664165747442056,
+        "minimum_k": 0.016724038782649723,
+        "negative": -2.515627942070025,
+        "peak": 2.4597256667490472,
+        "positive": 0.14921136732581927,
+        "step": 294,
+        "thermal_ratio": 0.2874212957431312
+      },
+      "minimum_k": 0.016724038782649723,
+      "minimum_thermal_ratio": 0.2874212957431312,
+      "original_entropy_loss": true,
+      "original_finish_pass": false,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.5553245101027031,
+        "central_k": 0.4302622403903965,
+        "mean_log_k": -0.40444177722897356,
+        "minimum_k": 0.4302622403903908,
+        "negative": -0.4683386980886556,
+        "peak": 2.2212980404108174,
+        "positive": 0.06389692085968197,
+        "step": 196,
+        "thermal_ratio": 0.6110431671024789
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.28376349867731565,
+        "hydro": 0.8211725717675504,
+        "transport_minus_kicks": -1.674673830054433
+      },
+      "pre_reversal": {
+        "a": 0.48764592380065114,
+        "below_mass": 0.6063198082351771,
+        "central_k": 0.10166722231690475,
+        "mean_log_k": -1.2489471749236274,
+        "minimum_k": 0.1016672223169019,
+        "negative": -1.3860775950614,
+        "peak": 2.425279232940713,
+        "positive": 0.13713042013777252,
+        "step": 280,
+        "thermal_ratio": 0.35667070077396024
+      },
+      "reversal_a": 0.48801912969477185,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 98
+          },
+          "right": {
+            "insufficient_cells": 98
+          }
+        },
+        "frames": 98,
+        "last": {
+          "left": {
+            "face_from_centre": 3,
+            "log_pressure_drop": 0.4924583831833733,
+            "reason": "insufficient_cells",
+            "x": 0.125
+          },
+          "right": {
+            "face_from_centre": 3,
+            "log_pressure_drop": 0.4924583831833538,
+            "reason": "insufficient_cells",
+            "x": 0.875
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.3990756424204657,
+        "curvature": 0.2837634986773115,
+        "hydro": 0.8211725717675598,
+        "plane": 3,
+        "ratio": 0.4302622403903908,
+        "step": 196,
+        "transport_minus_kicks": -1.6746738300544464
+      }
+    },
+    "linear-16-192": {
+      "complete": true,
+      "last_accepted": {
+        "a": 0.625,
+        "below_mass": 0.591529182372498,
+        "central_k": 0.6598948939854257,
+        "mean_log_k": -0.1292048975480998,
+        "minimum_k": 0.6598948939854042,
+        "negative": -0.2458837202630988,
+        "peak": 4.732233458979991,
+        "positive": 0.11667882271499902,
+        "step": 192,
+        "thermal_ratio": 0.754312919597796
+      },
+      "minimum_k": 0.6598948939854042,
+      "minimum_thermal_ratio": 0.754312919597796,
+      "original_entropy_loss": true,
+      "original_finish_pass": false,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.0,
+        "central_k": 1.1487609336106632,
+        "mean_log_k": 0.11209481050378034,
+        "minimum_k": 1.0023385855654694,
+        "negative": 0.0,
+        "peak": 3.443477533396436,
+        "positive": 0.11209481050378034,
+        "step": 98,
+        "thermal_ratio": 1.136637618081465
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.16515549622546033,
+        "hydro": 0.4877912149029604,
+        "transport_minus_kicks": -0.5041857775178024
+      },
+      "pre_reversal": {
+        "a": 0.44537426465060165,
+        "below_mass": 0.08842266756998832,
+        "central_k": 1.1422284535619909,
+        "mean_log_k": 0.126998782342024,
+        "minimum_k": 0.9578158095828102,
+        "negative": -0.003810997967391076,
+        "peak": 3.76692259369887,
+        "positive": 0.13080978030941506,
+        "step": 121,
+        "thermal_ratio": 1.1441450592209206
+      },
+      "reversal_a": 0.44639875201352697,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 94
+          },
+          "right": {
+            "insufficient_cells": 94
+          }
+        },
+        "frames": 94,
+        "last": {
+          "left": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 2.3440062730980316,
+            "reason": "insufficient_cells",
+            "x": 0.4375
+          },
+          "right": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 2.344006273097957,
+            "reason": "insufficient_cells",
+            "x": 0.5625
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.25,
+        "curvature": 0.0,
+        "hydro": 0.0,
+        "plane": 0,
+        "ratio": 1.0,
+        "step": 0,
+        "transport_minus_kicks": 0.0
+      }
+    },
+    "linear-16-384": {
+      "complete": true,
+      "last_accepted": {
+        "a": 0.625,
+        "below_mass": 0.5915296143914708,
+        "central_k": 0.6550282040847373,
+        "mean_log_k": -0.1338101069043905,
+        "minimum_k": 0.6550282040847355,
+        "negative": -0.25026256555986537,
+        "peak": 4.732236915131766,
+        "positive": 0.11645245865547492,
+        "step": 384,
+        "thermal_ratio": 0.7499075200573896
+      },
+      "minimum_k": 0.6550282040847355,
+      "minimum_thermal_ratio": 0.7499075200573896,
+      "original_entropy_loss": true,
+      "original_finish_pass": false,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.0,
+        "central_k": 1.1485921650247668,
+        "mean_log_k": 0.11192543184099983,
+        "minimum_k": 1.0028460950198366,
+        "negative": 0.0,
+        "peak": 3.4434652432363664,
+        "positive": 0.11192543184099983,
+        "step": 196,
+        "thermal_ratio": 1.136426841030654
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.16545982090044634,
+        "hydro": 0.48827795660510726,
+        "transport_minus_kicks": -0.50514561248093
+      },
+      "pre_reversal": {
+        "a": 0.44537426465060165,
+        "below_mass": 0.08842190811974032,
+        "central_k": 1.14172285372124,
+        "mean_log_k": 0.12666246039800727,
+        "minimum_k": 0.9590272331413915,
+        "negative": -0.0036992018884706816,
+        "peak": 3.7669107311494123,
+        "positive": 0.13036166228647794,
+        "step": 242,
+        "thermal_ratio": 1.143642487234391
+      },
+      "reversal_a": 0.44639752249970105,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 188
+          },
+          "right": {
+            "insufficient_cells": 188
+          }
+        },
+        "frames": 188,
+        "last": {
+          "left": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 2.3398464242165837,
+            "reason": "insufficient_cells",
+            "x": 0.4375
+          },
+          "right": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 2.339846424216561,
+            "reason": "insufficient_cells",
+            "x": 0.5625
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.25,
+        "curvature": 0.0,
+        "hydro": 0.0,
+        "plane": 0,
+        "ratio": 1.0,
+        "step": 0,
+        "transport_minus_kicks": 0.0
+      }
+    },
+    "linear-32-192": {
+      "complete": true,
+      "last_accepted": {
+        "a": 0.625,
+        "below_mass": 0.07983383372106322,
+        "central_k": 1.754063987269928,
+        "mean_log_k": 0.34287050764125454,
+        "minimum_k": 0.9270668935922088,
+        "negative": -0.004502357026113801,
+        "peak": 8.649437436332448,
+        "positive": 0.34737286466736833,
+        "step": 192,
+        "thermal_ratio": 1.6798158305918918
+      },
+      "minimum_k": 0.876996491350084,
+      "minimum_thermal_ratio": 1.000000000000015,
+      "original_entropy_loss": true,
+      "original_finish_pass": true,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.1609811242379733,
+        "central_k": 1.0823975125878542,
+        "mean_log_k": 0.03691050534298534,
+        "minimum_k": 0.9631316310973538,
+        "negative": -0.00585243565815198,
+        "peak": 5.123434670063424,
+        "positive": 0.04276294100113732,
+        "step": 98,
+        "thermal_ratio": 1.0559237536582418
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.06530393424766753,
+        "hydro": 0.10527266101074242,
+        "transport_minus_kicks": -0.08817908266991537
+      },
+      "pre_reversal": {
+        "a": 0.4348726523615287,
+        "below_mass": 0.04698359695633637,
+        "central_k": 1.1431655357137707,
+        "mean_log_k": 0.07127665380616832,
+        "minimum_k": 0.9600132069686179,
+        "negative": -0.0019173177764282632,
+        "peak": 5.856499641609457,
+        "positive": 0.07319397158259658,
+        "step": 116,
+        "thermal_ratio": 1.1113977662170498
+      },
+      "reversal_a": 0.4367868906519332,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 94
+          },
+          "right": {
+            "insufficient_cells": 94
+          }
+        },
+        "frames": 94,
+        "last": {
+          "left": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 4.167875305429116,
+            "reason": "insufficient_cells",
+            "x": 0.46875
+          },
+          "right": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 4.167875305429196,
+            "reason": "insufficient_cells",
+            "x": 0.53125
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.37506916937165197,
+        "curvature": -0.005993617362347609,
+        "hydro": 0.03449386112228607,
+        "plane": 14,
+        "ratio": 0.9523134538368335,
+        "step": 85,
+        "transport_minus_kicks": -0.07618678992331074
+      }
+    },
+    "linear-32-384": {
+      "complete": true,
+      "last_accepted": {
+        "a": 0.625,
+        "below_mass": 0.07983228845763368,
+        "central_k": 1.7529636277066583,
+        "mean_log_k": 0.34232635370853004,
+        "minimum_k": 0.9312049610138264,
+        "negative": -0.004437418728018323,
+        "peak": 8.649437808222475,
+        "positive": 0.3467637724365484,
+        "step": 384,
+        "thermal_ratio": 1.6787406923959765
+      },
+      "minimum_k": 0.8802588535074581,
+      "minimum_thermal_ratio": 1.000000000000015,
+      "original_entropy_loss": true,
+      "original_finish_pass": true,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.16098013178679543,
+        "central_k": 1.082291004084773,
+        "mean_log_k": 0.03686965684055598,
+        "minimum_k": 0.9635718320996908,
+        "negative": -0.005788725667871169,
+        "peak": 5.123433434711884,
+        "positive": 0.04265838250842715,
+        "step": 196,
+        "thermal_ratio": 1.0558634056604204
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.06550617169858197,
+        "hydro": 0.10523071884742678,
+        "transport_minus_kicks": -0.08844588646146112
+      },
+      "pre_reversal": {
+        "a": 0.4359115731124093,
+        "below_mass": 0.04688610745408367,
+        "central_k": 1.1452536231083759,
+        "mean_log_k": 0.07240749746342576,
+        "minimum_k": 0.9612317832176079,
+        "negative": -0.0018538630674239651,
+        "peak": 5.877063357462555,
+        "positive": 0.07426136053084972,
+        "step": 233,
+        "thermal_ratio": 1.113304037959452
+      },
+      "reversal_a": 0.43678719826515344,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 188
+          },
+          "right": {
+            "insufficient_cells": 188
+          }
+        },
+        "frames": 188,
+        "last": {
+          "left": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 4.171098504261172,
+            "reason": "insufficient_cells",
+            "x": 0.46875
+          },
+          "right": {
+            "face_from_centre": 1,
+            "log_pressure_drop": 4.171098504261156,
+            "reason": "insufficient_cells",
+            "x": 0.53125
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.37506916937165197,
+        "curvature": -0.0059824338956246115,
+        "hydro": 0.034817465085448564,
+        "plane": 14,
+        "ratio": 0.9526239310571213,
+        "step": 170,
+        "transport_minus_kicks": -0.07621110013270642
+      }
+    },
+    "linear-8-192": {
+      "complete": false,
+      "last_accepted": {
+        "a": 0.43074167131582763,
+        "below_mass": 0.7452815894573398,
+        "central_k": 0.01794146873931553,
+        "mean_log_k": -2.28149171496497,
+        "minimum_k": 0.017941468739306667,
+        "negative": -2.3224103193616044,
+        "peak": 2.29767730741762,
+        "positive": 0.040918604396634695,
+        "step": 114,
+        "thermal_ratio": 0.2561781045968663
+      },
+      "minimum_k": 0.017941468739306667,
+      "minimum_thermal_ratio": 0.2561781045968663,
+      "original_entropy_loss": true,
+      "original_finish_pass": false,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.7346853139172944,
+        "central_k": 0.328714239049169,
+        "mean_log_k": -0.5884826703605512,
+        "minimum_k": 0.3287142390491646,
+        "negative": -0.6233167498536031,
+        "peak": 2.2211660180324087,
+        "positive": 0.03483407949305183,
+        "step": 98,
+        "thermal_ratio": 0.5134792691139682
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.2833343131951461,
+        "hydro": 0.7394492855577284,
+        "transport_minus_kicks": -1.6940693597037033
+      },
+      "pre_reversal": null,
+      "reversal_a": null,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 16
+          },
+          "right": {
+            "insufficient_cells": 16
+          }
+        },
+        "frames": 16,
+        "last": {
+          "left": {
+            "face_from_centre": 2,
+            "log_pressure_drop": 0.2624676857038693,
+            "reason": "insufficient_cells",
+            "x": 0.25
+          },
+          "right": {
+            "face_from_centre": 2,
+            "log_pressure_drop": 0.26246768570387613,
+            "reason": "insufficient_cells",
+            "x": 0.75
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.3990756424204657,
+        "curvature": 0.28333431319514296,
+        "hydro": 0.7394492855577184,
+        "plane": 3,
+        "ratio": 0.3287142390491646,
+        "step": 98,
+        "transport_minus_kicks": -1.6940693597036949
+      }
+    },
+    "linear-8-384": {
+      "complete": false,
+      "last_accepted": {
+        "a": 0.43177072305814546,
+        "below_mass": 0.7456123692096199,
+        "central_k": 0.0034890061189867694,
+        "mean_log_k": -3.2253610362202974,
+        "minimum_k": 0.003489006118979553,
+        "negative": -3.2664271315085767,
+        "peak": 2.300081294974716,
+        "positive": 0.0410660952882795,
+        "step": 229,
+        "thermal_ratio": 0.24435975509427998
+      },
+      "minimum_k": 0.003489006118979553,
+      "minimum_thermal_ratio": 0.24435975509427998,
+      "original_entropy_loss": true,
+      "original_finish_pass": false,
+      "pre_fold": {
+        "a": 0.3990756424204657,
+        "below_mass": 0.7346858684295829,
+        "central_k": 0.3274725889163338,
+        "mean_log_k": -0.5905449225954367,
+        "minimum_k": 0.3274725889163307,
+        "negative": -0.6253526217784966,
+        "peak": 2.2211687674270637,
+        "positive": 0.034807699183059974,
+        "step": 196,
+        "thermal_ratio": 0.5125742367749507
+      },
+      "pre_fold_central_terms": {
+        "curvature": 0.28359719129251615,
+        "hydro": 0.7397386568034219,
+        "transport_minus_kicks": -1.6958632591796032
+      },
+      "pre_reversal": null,
+      "reversal_a": null,
+      "screen": {
+        "counts": {
+          "left": {
+            "insufficient_cells": 33
+          },
+          "right": {
+            "insufficient_cells": 33
+          }
+        },
+        "frames": 33,
+        "last": {
+          "left": {
+            "face_from_centre": 2,
+            "log_pressure_drop": 0.2615311018799309,
+            "reason": "insufficient_cells",
+            "x": 0.25
+          },
+          "right": {
+            "face_from_centre": 2,
+            "log_pressure_drop": 0.2615311018799512,
+            "reason": "insufficient_cells",
+            "x": 0.75
+          }
+        },
+        "simultaneous_steps": []
+      },
+      "worst_pre_fold": {
+        "a": 0.3990756424204657,
+        "curvature": 0.28359719129251465,
+        "hydro": 0.7397386568033985,
+        "plane": 3,
+        "ratio": 0.3274725889163307,
+        "step": 196,
+        "transport_minus_kicks": -1.6958632591795848
+      }
+    }
+  },
+  "max_closure": 1.4650503032953566e-12,
+  "max_mode_change": 9.801881528659351e-14,
+  "refinement": {
+    "clock-drift-16-192": {
+      "a": 0.3990756424204657,
+      "density_l1": 2.3804251752307437e-06,
+      "log_k_l1": 0.0002432857294708438,
+      "planes": 16
+    },
+    "clock-drift-32-192": {
+      "a": 0.3990756424204657,
+      "density_l1": 1.458145967028356e-05,
+      "log_k_l1": 0.00017626595434109543,
+      "planes": 32
+    },
+    "clock-drift-8-192": {
+      "a": 0.3990756424204657,
+      "density_l1": 1.9384329321290177e-05,
+      "log_k_l1": 0.004338469831410435,
+      "planes": 8
+    },
+    "clock-linear-16-192": {
+      "a": 0.3990756424204657,
+      "density_l1": 4.4479023736302995e-06,
+      "log_k_l1": 0.0002664740867682102,
+      "planes": 16
+    },
+    "clock-linear-32-192": {
+      "a": 0.3990756424204657,
+      "density_l1": 3.0903417869890453e-06,
+      "log_k_l1": 0.00016981745686445269,
+      "planes": 32
+    },
+    "clock-linear-8-192": {
+      "a": 0.3990756424204657,
+      "density_l1": 1.3746973286259285e-06,
+      "log_k_l1": 0.0021973758210840962,
+      "planes": 8
+    },
+    "space-drift-16-192": {
+      "a": 0.3990756424204657,
+      "density_l1": 0.0024031393120041524,
+      "log_k_l1": 0.09943136733955521,
+      "planes": 16
+    },
+    "space-drift-16-384": {
+      "a": 0.3990756424204657,
+      "density_l1": 0.0024027003086096654,
+      "log_k_l1": 0.09918946544173782,
+      "planes": 16
+    },
+    "space-drift-8-192": {
+      "a": 0.3990756424204657,
+      "density_l1": 0.010898062393045941,
+      "log_k_l1": 0.6104850566685189,
+      "planes": 8
+    },
+    "space-drift-8-384": {
+      "a": 0.3990756424204657,
+      "density_l1": 0.010914178649478499,
+      "log_k_l1": 0.6064775218038438,
+      "planes": 8
+    },
+    "space-linear-16-192": {
+      "a": 0.3990756424204657,
+      "density_l1": 0.0013798517191591644,
+      "log_k_l1": 0.07523906752004746,
+      "planes": 16
+    },
+    "space-linear-16-384": {
+      "a": 0.3990756424204657,
+      "density_l1": 0.0013792544056444097,
+      "log_k_l1": 0.07511023464820009,
+      "planes": 16
+    },
+    "space-linear-8-192": {
+      "a": 0.3990756424204657,
+      "density_l1": 0.011581845315306358,
+      "log_k_l1": 0.7426057077479133,
+      "planes": 8
+    },
+    "space-linear-8-384": {
+      "a": 0.3990756424204657,
+      "density_l1": 0.011582412231643338,
+      "log_k_l1": 0.7445051226031463,
+      "planes": 8
+    }
+  }
+}

@@ -1,0 +1,6 @@
+test_prefix (__main__.Precursor.test_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

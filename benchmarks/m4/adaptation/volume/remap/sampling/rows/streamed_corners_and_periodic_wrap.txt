@@ -1,0 +1,6 @@
+test_streamed_corners_and_periodic_wrap (__main__.Sampling.test_streamed_corners_and_periodic_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+OK

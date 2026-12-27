@@ -1,0 +1,209 @@
+{
+  "revision": "a5ca3be10c830d92858f2c703423c39d223caf06",
+  "runs": {
+    "configuration": {
+      "archived_sha256": "fd8be65ee053a172e86830677ea2fc7adf6d8485bd81889e93e6bdb0f902dffd",
+      "args": [
+        "python3",
+        "-B",
+        "test_history.py",
+        "History.test_configuration",
+        "-v"
+      ],
+      "command_sha256": "bbd3039b809324be86f5f1ae5a839d9c018effa63b54f0f5afb6451183240b31",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:42 AM UTC 2026",
+      "group": "sah27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "decision.py": "c2a70ff22d8d454f55efbce13417a7410898b9daa88bdec158390128caa21418",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "test_history.py": "394231357c8f0381284f78b05b251861ae75f274e8d444511d5f34611043a4fa"
+      },
+      "memory": "1Gi",
+      "name": "om26-sah27p-configuration.1",
+      "output_sha256": "fd8be65ee053a172e86830677ea2fc7adf6d8485bd81889e93e6bdb0f902dffd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "epochs": {
+      "archived_sha256": "23fc98807c850dd47067a4bc81709c910b92e3ea4fbfe3b7550360c7b63dab73",
+      "args": [
+        "python3",
+        "-B",
+        "test_history.py",
+        "History.test_epochs",
+        "-v"
+      ],
+      "command_sha256": "d01cc384a16e4e5e3f4359158db33f86951b026b44a57682f4bbe54517bb1609",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:40 AM UTC 2026",
+      "group": "sah27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "decision.py": "c2a70ff22d8d454f55efbce13417a7410898b9daa88bdec158390128caa21418",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "test_history.py": "394231357c8f0381284f78b05b251861ae75f274e8d444511d5f34611043a4fa"
+      },
+      "memory": "1Gi",
+      "name": "om26-sah27p-epochs.1",
+      "output_sha256": "23fc98807c850dd47067a4bc81709c910b92e3ea4fbfe3b7550360c7b63dab73",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "inventory": {
+      "archived_sha256": "62d090445f23bddf3c24df50e6cb8b39319eb9c437d8d8cc53005e7ca9fa0d18",
+      "args": [
+        "python3",
+        "-B",
+        "test_history.py",
+        "History.test_inventory",
+        "-v"
+      ],
+      "command_sha256": "d755bf759bd56556b8a4565a78d80eaa661cb1d44e59e9001173e7363f17c1d1",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:38 AM UTC 2026",
+      "group": "sah27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "decision.py": "c2a70ff22d8d454f55efbce13417a7410898b9daa88bdec158390128caa21418",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "test_history.py": "394231357c8f0381284f78b05b251861ae75f274e8d444511d5f34611043a4fa"
+      },
+      "memory": "1Gi",
+      "name": "om26-sah27p-inventory.1",
+      "output_sha256": "62d090445f23bddf3c24df50e6cb8b39319eb9c437d8d8cc53005e7ca9fa0d18",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "late_clock": {
+      "archived_sha256": "bb216de964f488a7ec47857a6bbd73aaa09feba03ae2b6086df240b3667de408",
+      "args": [
+        "python3",
+        "-B",
+        "test_history.py",
+        "History.test_late_clock",
+        "-v"
+      ],
+      "command_sha256": "535dc0a1af412798f6df9e6996c1d850f8694f1ef3bd0051c2a0413cd9f04d82",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:44 AM UTC 2026",
+      "group": "sah27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "decision.py": "c2a70ff22d8d454f55efbce13417a7410898b9daa88bdec158390128caa21418",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "test_history.py": "394231357c8f0381284f78b05b251861ae75f274e8d444511d5f34611043a4fa"
+      },
+      "memory": "1Gi",
+      "name": "om26-sah27p-late-clock.1",
+      "output_sha256": "bb216de964f488a7ec47857a6bbd73aaa09feba03ae2b6086df240b3667de408",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "scales": {
+      "archived_sha256": "e3bb11a1442e13f697d06f0bc380bf2dee1dccf95244beabd34e6e3a9577488a",
+      "args": [
+        "python3",
+        "-B",
+        "test_history.py",
+        "History.test_scales",
+        "-v"
+      ],
+      "command_sha256": "deff421d7b3d4bbd04047d539e4c7bcd27a99c661b8b431f4863a2b75f6b15ac",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:35 AM UTC 2026",
+      "group": "sah27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "decision.py": "c2a70ff22d8d454f55efbce13417a7410898b9daa88bdec158390128caa21418",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "test_history.py": "394231357c8f0381284f78b05b251861ae75f274e8d444511d5f34611043a4fa"
+      },
+      "memory": "1Gi",
+      "name": "om26-sah27p-scales.1",
+      "output_sha256": "e3bb11a1442e13f697d06f0bc380bf2dee1dccf95244beabd34e6e3a9577488a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "square": {
+      "archived_sha256": "5551d8b0df9e3dafbf9ba3c06fe077cf4e46d553eccb5444e732b2b3205abadb",
+      "args": [
+        "python3",
+        "-B",
+        "test_history.py",
+        "History.test_square",
+        "-v"
+      ],
+      "command_sha256": "c95ea23bc95765f125a803cb7da7ab1c9a279a85a91e1387348d9873ed6b0cdf",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:12:34 AM UTC 2026",
+      "group": "sah27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "decision.py": "c2a70ff22d8d454f55efbce13417a7410898b9daa88bdec158390128caa21418",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "test_history.py": "394231357c8f0381284f78b05b251861ae75f274e8d444511d5f34611043a4fa"
+      },
+      "memory": "1Gi",
+      "name": "om26-sah27p-square.1",
+      "output_sha256": "5551d8b0df9e3dafbf9ba3c06fe077cf4e46d553eccb5444e732b2b3205abadb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:12:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+test_extent_scale (__main__.Extent.test_extent_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

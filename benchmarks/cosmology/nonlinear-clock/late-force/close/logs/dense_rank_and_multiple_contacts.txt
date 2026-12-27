@@ -1,0 +1,6 @@
+test_dense_rank_and_multiple_contacts (__main__.Selection.test_dense_rank_and_multiple_contacts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

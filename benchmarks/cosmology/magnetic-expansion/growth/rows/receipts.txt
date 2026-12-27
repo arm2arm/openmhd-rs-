@@ -1,0 +1,6 @@
+test_receipts (__main__.Growth.test_receipts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

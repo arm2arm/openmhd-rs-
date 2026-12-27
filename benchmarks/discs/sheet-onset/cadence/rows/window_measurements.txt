@@ -1,0 +1,6 @@
+test_window_measurements (__main__.Cadence.test_window_measurements) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

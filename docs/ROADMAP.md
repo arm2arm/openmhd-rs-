@@ -4,7 +4,9 @@ Time ranges below are historical estimates. Scientific tests determine acceptanc
 See the [development status and implementation order](DEVELOPMENT_STATUS.md) and
 the [paper-to-code review](SOLVER_REVIEW.md).
 
-## Current progress, 26 December 2026
+## Current progress, 27 December 2026
+
+<a id="current-progress-26-december-2026"></a>
 
 **All 92 M0–M5 items are checked.** The [full-period 3D waves](../benchmarks/m2/deforming-ladder/c4/README.md)
 pass under the registered C4 amendment. The result satisfies the last prerequisite
@@ -13,20 +15,21 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 120 of 142 items are checked (84.5%).** The
+**Across all milestones, 130 of 142 items are checked (91.5%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-recorded 101. Eight more core and release decisions and eleven disc items
-account for the increase. The 22 open items comprise nine in the disc
-programmes and 13 in cosmology.
+recorded 101. Eight core and release decisions, seventeen disc items,
+three dark matter items and one gas sampling measurement account for
+the increase. Three disc items and nine cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
-| M6a · magnetic sheet | 5/10 | 5 | Test gravitational modes against the sheet dispersion relation and isolate explicit transport from grid diffusion. |
-| M6b · stratified disc | 6/10 | 4 | Test joint gas and dust gravity, settling and transport. Check magnetic fluctuations across grids. |
-| C1 · dark matter | 4/10 | 6 | Repeat force and clock convergence and the matched power and halo comparison. |
-| C2 · expanding gas and MHD | 13/18 | 5 | Reconcile gravitational work, resolve the shock, measure sampling error and test comoving induction and flux freezing. |
+| M6a · magnetic sheet | 8/10 | 2 | Measure saturated stress and mean Q, then compare the magnetised run series. |
+| M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
+| C1 · dark matter | 7/10 | 3 | Repeat force and clock convergence and the matched power and halo comparison. |
+| C2 · expanding gas and MHD | 14/18 | 4 | Reconcile gravitational work, resolve the shock, test comoving induction and flux freezing, then compare a matched box. |
 | C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
 
+The [27 December evidence](../benchmarks/roadmap-20261227/README.md) links the three open issues to measurements and replay commands.
 The [development overview](DEVELOPMENT_STATUS.md) distinguishes the moving
 magnetic solver, the separate gas applications and their remaining validation.
 The dated notes that follow describe earlier stages.
@@ -321,8 +324,16 @@ The [magnetized fixed periodic gas test](../benchmarks/gravity/gas-blob/MAGNETIC
 passed 22 checks and two impulse regressions. On the 8³ gas grid, core
 mass rose 6.4% versus the control over 16 synchronized steps. The
 energy-minus-work residual reached 6.37e−15. This measures the gravity
-source update and leaves the gas plus gravitational potential energy
-budget to be verified.
+source update. With [isolated gravity and periodic gas faces](../benchmarks/gravity/blob-surface/isolated/RESULTS.md)
+on fixed grids, using signed mass transfers reduced the largest
+gas plus potential energy error from 0.00959 to 5.50 × 10⁻¹² or less.
+In both positive-spin magnetic cases the resulting entropy decreased
+on all 32 steps. The field reduced the rise in specific angular
+momentum by 0.497 percentage points on 8³ and 0.241 on 16³.
+Across both fields and spin signs, [redistributing the same face work](../benchmarks/gravity/blob-surface/isolated/entropy/RESULTS.md)
+at fixed transfers cannot prevent entropy loss in 220 of 256 steps.
+The other 36 admit a different split when considered individually.
+Adiabatic collapse and moving-face energy closure remain open.
 
 Two unmerged experiments test unmagnetized gas on moving meshes.
 The left panel follows the same ten core owners on a 100-cell product
@@ -341,6 +352,24 @@ bounce or outgoing shock. The archived bytes remain available for
 reproduction. Before replacing the movie, verify the initial mass and
 force profiles, then compare the resolved collapse to the matched
 [one-dimensional reference required by G-COLLAPSE](galaxy/GRAVITY_PARTICLES_SPEC.md).
+The [new static cloud](../benchmarks/gravity/collapse-initial/README.md)
+passed all nine griddings and softenings. At 64 cells per radius the
+largest cloud acceleration error was 0.1233% and only 5.71 × 10⁻⁶
+of the initial cloud mass lay outside R.
+All 18 [spherical reference cases](../benchmarks/gravity/collapse-radial/RESULTS.md)
+reached t = 1.25. The 256 to 512 profile differences were below
+0.693%. At ε = 0.025 the apparent shock moved by one fine face
+at t = 0.80, a 1.33% shift against the 0.5% reference budget.
+The other softenings failed the core or entropy checks.
+At ε = 0.025 the [next doubling](../benchmarks/gravity/collapse-radial/finer/RESULTS.md)
+gave identical radii at 0.80, passing the discrete comparison.
+The positions differed by one fine face at 0.75 and 0.85. One
+fine cell at 0.80 spans 0.67% of the radius, so the accuracy
+within that cell is unresolved. At [2,048 cells per radius](../benchmarks/gravity/collapse-radial/resolution/RESULTS.md),
+the fine spacing and the shift from 1,024 were below 0.5% at all
+three times. The maximum shift was 0.2865% at 0.85. All three
+controls agreed with the 2,048 shock positions. This supports a
+spherical gas reference at ε = 0.025 only.
 
 **Individual timesteps, #14.** The [integrated solver](../benchmarks/m4/moving-bins/RESULTS.md)
 uses power-of-two time bins with deferred conservative updates
@@ -630,7 +659,52 @@ On 8 December 2026 the owner scoped C03 to the scoped C02 (regular fixed or rigi
 
 The 12 December [Drift recovery](../tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
 passed the six checks on regular fixed and rigid-rest grids. The original
-method retains its failure record.
+method retains its failure record. For [#9](https://github.com/arm2arm/openmhd-rs-/issues/9),
+the [archived midplanes](../benchmarks/mhd-archive/README.md)
+supply blast and vortex measurements. The [inclined tube](../benchmarks/m2/inclined-tube/RESULTS.md)
+passed the short transport and joint boost controls at 16 × 16 × 32.
+Its discrete initial field has 84.95% of the continuum magnetic energy.
+All [three full crossings](../benchmarks/m2/inclined-tube/RESULTS.md#one-full-crossing)
+passed their engineering checks. At half a crossing the fixed-grid
+energy ratio was 0.9988 against about 0.8518 from
+[Figure 15](../benchmarks/m2/inclined-tube/FIGURE15.md).
+In the [six-profile comparison](../benchmarks/m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing)
+compact reconstruction gave 0.8550 but the axial ratio was 38%
+above the printed value. None matched both quantities.
+The [first 64 steps of the induction budget](../benchmarks/m2/inclined-tube/faces/induction/RESULTS.md)
+reproduce the original six histories byte for byte after removing
+the new records. Compact lost 2.64% of its initial magnetic energy,
+almost entirely in the face update. Screened lost 2.54%, with 99.42%
+of the loss between the target and the recovered curl field.
+The [source panels and 495 path vertices](../benchmarks/m2/inclined-tube/figure-15/README.md)
+preserve all visible curves. With the [rectangular transform](../benchmarks/m2/inclined-tube/rectangular/RESULTS.md)
+all 27 snapshots matched the iterative solver at N = 16.
+The N = 32 seed retained 93.59% of the continuum energy.
+At t = 1/16 the fixed-grid translation error fell by 20.76%, but
+the measured energy and axial ratios were 0.999860 and 0.000518
+against 0.983916 and 0.001117 in Figure 15. All three raw RMS
+divergences increased. The [full N = 32 crossing](../benchmarks/m2/inclined-tube/rectangular/full/PROTOCOL.md)
+passed 23 preliminary checks. The [fixed-grid run](../benchmarks/m2/inclined-tube/rectangular/full/FIXED.md)
+retained 99.89% of its initial magnetic energy at t = 1 against
+92.08% in the printed curve. All ten measurements fell outside
+the stroke intervals. The moving controls and paper agreement remain open.
+
+The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
+passed all six runs through t = 0.02, including boosts and exact
+midpoint restarts. On 8³ and 16³ the moving planes changed cell
+volumes by up to 8.34% and 10.92%. Relative to fixed sites, the
+magnetic-vector L₁ difference from the matched CT solution fell
+by 4.13% and 3.69%. All three raw RMS divergences rose at 8³.
+At 16³ only the limited-face measure rose, by 8.19%. Connectivity
+stayed fixed. The hot fraction halved from 1/64 to 1/128, so these
+two grids do not establish a convergence order.
+The [second CT clock](../benchmarks/m2/c03/live-blast/clocks/RESULTS.md)
+gave a 3.6900% reduction at 16³, compared with 3.6922% on the
+original clock. The 8³ donor-cell control gave a 2.50% reduction.
+With [512 synchronized steps](../benchmarks/m2/c03/live-blast/clocks/RESULTS.md#halving-the-openmhd-rs-step)
+at 16³ the two reductions were 3.7413% and 3.7390%. All three
+midpoint restarts matched exactly. Raw limited-face RMS divergence
+was still 8.16% higher with moving planes.
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 
@@ -786,6 +860,18 @@ faster but remains replicated, and this 64-plane test uses at most 64 ranks.
   A [count of the global solves](../benchmarks/m4/moving-bins/COST.md) shows that individual clocks can at best break even with a magnetic field, at any number of clocks. A speedup needs a local induction correction, which changes the method.
 - [x] Measure gas and particle work and periodic potential energy in a [shared-clock, fixed-grid control](../benchmarks/cosmology/coupled-box/RESULTS.md#static-force-and-gravitational-work).
 - [x] Qualify self-gravity for combined gas and particles on moving meshes, including work and potential energy. Closed by the owner on 23 December 2026 on the growing gravitational wave below. This covers small contrasts only, not collapse. The [fixed periodic prototype](../benchmarks/gravity/gas-blob/README.md) and [magnetized pair](../benchmarks/gravity/gas-blob/MAGNETIC.md) cover a limited source check. Accepting collapse remains gated on core MHD.
+  The [fixed-surface audit](../benchmarks/gravity/blob-surface/RESULTS.md)
+  for [#15](https://github.com/arm2arm/openmhd-rs-/issues/15) closes
+  the two measured mass, energy and angular momentum balances. The core
+  gained 6.40% in mass and 10.80% in magnetic energy. This initially
+  stationary gas supplies no evidence of a rotating outflow.
+  In the [rotating pairs](../benchmarks/gravity/blob-surface/RESULTS.md#reversing-the-initial-spin)
+  gravity increased core mass by 5.91% and the magnitude of angular
+  momentum by 5.61% for either spin. No gas left through the two
+  axial sides of the core during these 16 steps.
+  With [fixed physical boundaries](../benchmarks/gravity/blob-surface/RESULTS.md#the-sign-of-the-specific-angular-momentum-change-depends-on-resolution)
+  at the finer clock, specific angular momentum decreased by 0.284%
+  on 8³ and increased by 4.552% on 16³. Its sign of change is unresolved.
   The [growing gravitational wave](../benchmarks/m4/jeans-wave/README.md) of gas and particles passed its registered limits at 8³, 16³ and 32³, with and without a magnetic field, on cells that follow the gas or shear through it. At 32³ the largest wave error is 0.88% and the energy defect 0.064% of the potential energy released. Contrasts are small there, and force and gas share one clock.
   The [periodic point reference](../benchmarks/m4/adaptation/volume/work/force/README.md) measures the force and work of 64 particles on two saved paths through a moving contact. Fully opened TSC TreePM gave the lowest force error on 32³ and 64³ grids. The [live gas and particle comparison](../benchmarks/m4/adaptation/volume/work/force/live/README.md) passed all 12 short trajectories and exact restarts across a 27-cell contact. Refining the direct-force timestep reduced successive position and momentum differences by factors of 3.98 and 4.02. The full energy change still reached 3.95e-5 at H/4 with direct particle forces. The [source-by-source energy replay](../benchmarks/m4/adaptation/volume/work/force/live/budget/README.md) attributed 94.27% of that change to the gas response to particles.
   The [face transfer and entropy checks](../benchmarks/m4/adaptation/volume/work/force/live/transfer/README.md) reproduced all 12 trajectories including the accepted transfers through the contact. At direct H/4 the changing keys accounted for 0.00091% of absolute transport in the particle potential over the contact interval. A shared face potential reduced the energy discrepancy in an endpoint replay but decreased the resolved gas entropy in 52 of 56 intervals. Keep the existing kicks.
@@ -885,15 +971,16 @@ cover a regular Voronoi lattice advected by the background shear, with
 periodic y and z and synchronized steps. The solver has its own update
 for the potential. The [coupled disc tests](../benchmarks/discs/magnetic-disc/README.md)
 now include two gravity kernels, thermal cooling and an unstratified MRI
-channel. This channel tests magnetic instability. The gravitational
-instability and saturated sheet comparisons below remain open.
+channel. This channel tests magnetic instability. The [linear gravitational modes](../benchmarks/discs/sheet-instability/RESULTS.md)
+pass in the adiabatic sheet. Nonlinear stress and the published
+magnetised comparisons remain open.
 
 - [x] Shearing-sheet source terms (Coriolis and tidal forces) and shear-periodic boundaries for this moving Voronoi lattice.
 - [x] Vector-potential and gauge consistency across this boundary, including the imposed mean toroidal field, the cleaning scalar and the affine auxiliary grid. Independent offset and boost controls pass.
 - [x] Self-gravity of the razor-thin gas disc coupled to the magnetic update on the affine lattice. The [sheared Fourier solve](../crates/mhd-vector-pot/src/shearing/gravity.rs) uses $\Phi_k=-2\pi G\Sigma_k/|k|$. The sliding rows supply the unsheared coordinates directly. Each cell coincides with its grid node for deposit and gather. [Force and work checks](../benchmarks/discs/magnetic-disc/README.md#source-and-restart-checks) cover both this sheet and a separate 3D periodic kernel. Irregular cells would need another transfer operator.
 - [x] β-cooling, $t_{\rm cool}=\beta/\Omega$. Tested in the [3D gas box](../benchmarks/discs/shearing-box/README.md) and with [magnetic winding and disc gravity](../benchmarks/discs/magnetic-disc/README.md#source-and-restart-checks).
-- [ ] Explicit Ohmic resistivity for the paper's resistive runs. Its Section 4 varies the magnetic Reynolds number from 10 to 5000. Its ideal runs rely on grid diffusion.
-- [ ] Explicit viscosity and thermal conduction, with viscous and Ohmic heating. The paper uses a uniform viscosity (Reynolds number 1000) and thermal conductivity $\kappa_{\rm th}=0.06$ in its runs (Section 2.4.3).
+- [x] [Explicit Ohmic resistivity](../benchmarks/discs/sheet-transport/RESULTS.md) on the unit-depth sheet. The rate, heat and circular decay controls pass. Section 4’s resistive run sequence at magnetic Reynolds numbers from 10 to 5000 is a separate comparison below.
+- [x] [Explicit viscosity and thermal conduction, with viscous and Ohmic heating](../benchmarks/discs/sheet-transport/RESULTS.md). The full shear enters the stress. The laminar heat equals the radial seam work. Matching the paper's Reynolds number 1000 and conductivity 0.06 requires the corresponding physical units and background-shear convention.
 
 Dependencies and blockers:
 
@@ -905,8 +992,81 @@ Dependencies and blockers:
 Validation outline. Its gates are frozen before runs:
 
 - [x] Steady shear, epicycles, hydrodynamic and magnetic waves and advection of a magnetic pattern across the radial edge on the affine lattice. The [measured budgets](../benchmarks/discs/magnetic-shear/README.md#measurements) include mass, momentum, mean field, energy, boundary work and two divergence operators. The independent face diagnostic is nonzero and decreases on the 3D ladder.
-- [ ] Linear gravitational instability: axisymmetric growth rates and oscillation frequencies against the dispersion relation as a function of Toomre $Q$ (the paper's Appendix A), then non-axisymmetric waves. The paper's test is isothermal, so it needs an isothermal closure or the adiabatic form of the dispersion relation.
+- [x] [Linear gravitational instability](../benchmarks/discs/sheet-instability/RESULTS.md) in the adiabatic form of the Appendix A comparison. At 64² all four axisymmetric rates agree within 0.267%. The unmagnetised and magnetised leading waves pass the independent linear system and refinement tests.
 - [ ] Saturated hydrodynamic gravitoturbulence: the stress parameter α against the cooling-time energy-balance relation for $\gamma=5/3$ and 2, as in the paper's Fig. 1, and the mean $Q$. The paper describes fragmentation as stochastic and resolution dependent, so its boundary is a comparison only.
+  In [two short runs](../benchmarks/discs/sheet-stress/RESULTS.md),
+  energy drawn from storage supplied 89% and 79% of cooling. Neither
+  reached a stationary state. The [duration ladder](../benchmarks/discs/sheet-balance/RESULTS.md)
+  stopped when the γ = 2 residual reached 10.0937% of cooling in
+  the interval from 3 to 4, above the 10% limit. The
+  [stage replay](../benchmarks/discs/sheet-balance/RESULTS.md#stage-by-stage-replay-through-ωt--4)
+  attributes 61% of the discrepancy to the flux blend. All 65 saved
+  samples matched. The cross-build checkpoint hashes differed.
+  The [grid comparison](../benchmarks/discs/sheet-balance/RESULTS.md#short-grid-and-clock-comparison)
+  reproduced the failure on 32² at both smaller steps. The residual
+  fell to 1.76% on 64², still within a short transient.
+  A [contact-resolving alternative](../benchmarks/discs/sheet-balance/RESULTS.md#contact-resolving-low-order-flux)
+  reduced the 32² residual to 7.87% and passed all 16 short windows
+  through Ωt = 4. The default retains the original failure.
+  [Both contact runs through time 5](../benchmarks/discs/sheet-balance/RESULTS.md#quarter-cooling-time-with-the-contact-flux)
+  passed all 18 windows. Energy from storage still supplied 61–79%
+  of cooling. [After one cooling time](../benchmarks/discs/sheet-balance/RESULTS.md#contact-cooling-time-ladder)
+  all 28 windows per trajectory passed the balance checks. Stored
+  energy supplied 77–87% of the losses and pressure-weighted α
+  averaged only 13–22% of its equilibrium prediction. Neither run
+  reached saturation. In the [cooled linear control](../benchmarks/discs/sheet-cooled/RESULTS.md)
+  both homogeneous sheets reproduced the equilibrium stress with
+  viscosity alone. At 64² the final density amplitudes fell short by
+  7.26% and 9.30%, above the 5% limit for both gases. On a
+  [finer ladder](../benchmarks/discs/sheet-cooled/RESULTS.md#short-linear-response-on-the-finer-ladder)
+  these errors fell to 1.29% and 1.67% at 128². Both short linear
+  comparisons passed. In the [finite-amplitude comparison](../benchmarks/discs/sheet-onset/RESULTS.md)
+  both radial controls reached Ωt = 6. Four runs with leading waves
+  stopped at the face CFL limit between 4.22 and 4.53. A [stage trace](../benchmarks/discs/sheet-onset/limits/RESULTS.md)
+  reproduced all four rejections. Neither the face nor diffusion
+  term alone exceeded 0.9. Their sum crossed it in the second stage.
+  Mean gravitational stress was negative over [3,4]. With
+  [step halving after rejection](../benchmarks/discs/sheet-onset/dyadic/RESULTS.md)
+  all twelve histories reached six. Gravitational stress turned
+  positive in the leading waves, but 16 of 84 windows failed
+  the energy limit. [Four sampling rules](../benchmarks/discs/sheet-onset/dyadic/SAMPLING.md#results)
+  gave the same energy failures. The [face-trace sensor](../benchmarks/discs/sheet-onset/trace/RESULTS.md)
+  reduced the largest absolute residual to 7.29% of cooling and
+  passed all 84 energy checks. Four γ = 2 pressure checks still
+  failed between 4 and 5. [Recording every accepted step](../benchmarks/discs/sheet-onset/cadence/RESULTS.md)
+  reproduced those four failures at 16 intervals per unit. On the
+  same trajectories all 84 windows passed at both 32 and 64 intervals
+  per unit. The largest pressure discrepancy fell from 0.001108
+  to 0.0000684 or less at 64. A [fresh six-unit replay](../benchmarks/discs/sheet-onset/extended/RESULTS.md)
+  reproduced all twelve trajectories. The leading waves stored
+  energy at 3.17 to 4.87 times the cooling rate. Over [6,12] the
+  same waves released stored energy at 8.7% to 11.7% of the cooling
+  rate. All 16 transport measurements met the diagnostic conditions
+  in that interval. [Through 18](../benchmarks/discs/sheet-onset/extended/RESULTS.md#through-ωt--18)
+  all 32 transport comparisons passed, but the radial controls
+  failed 22 energy windows at both sampling rates. The worst
+  residual was 3.498 times cooling against a limit of 0.1.
+  The [stage powers](../benchmarks/discs/sheet-onset/extended/stages/RESULTS.md)
+  trace 14 of the 16 failed unit windows mainly to the difference
+  between high-order Riemann and mean trace fluxes. The applied
+  blend contributed most in the last γ = 5/3 unit of both runs.
+  The [pressure-weighted stress](../benchmarks/discs/sheet-onset/extended/DRIFT.md)
+  in [12,18] was about 64% below the steady prediction for γ = 2
+  and 18% below it for γ = 5/3. Saturated transport remains unmeasured.
+  With [radial pressure support](../benchmarks/discs/sheet-onset/balanced/RESULTS.md)
+  all 276 windows through Ωt = 18 passed at 32 and 64 intervals per
+  unit, including the late radial energy check. All 16 late transport
+  screens passed. The peak absolute residual was 7.57% of cooling at
+  64. Four pressure failures at 16 intervals persist. The half-peak
+  widths narrowed to 3.96 and 3.54 columns for γ = 2 and 5/3.
+  The [strip preflight](../benchmarks/discs/sheet-onset/balanced/strip/RESULTS.md)
+  rules out repeating a 128 × 4 strip at γ = 5/3. At 18, the square
+  requires incompatible values in 246 and 289 groups at the two
+  caps. The [full-width study](../benchmarks/discs/sheet-onset/balanced/square/README.md)
+  has 12 first-stage histories submitted on 128², 192² and 256².
+  At γ = 2 stored energy supplied
+  about 65% of late cooling in the unshifted leading wave.
+
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
@@ -916,7 +1076,7 @@ Validation outline. Its gates are frozen before runs:
 Targets:
 
 - Rendon Restrepo, Ziegler, Villenave & Gressel (2025), *Gravito-turbulent bi-fluid protoplanetary discs I. An analytical perspective to stratification*, A&A 697, A126, [arXiv:2503.13136](https://arxiv.org/abs/2503.13136). Paper I approximates the vertical hydrostatic equilibrium of a self-gravitating gas and dust disc and defines a bi-fluid Toomre parameter. It also gives exact solutions for benchmarking self-gravity solvers.
-- The announced paper II of the same series. Paper I describes it as 3D hydrodynamical shearing-box simulations. The 13 December check still found no verified identifier. [Part 2 of the thin-disc series](https://arxiv.org/abs/2605.13461) concerns a different model.
+- The announced paper II of the same series. Paper I describes it as 3D hydrodynamical shearing-box simulations. A 27 December search by title and authors found no verified identifier for this sequel. [Part 2 of the thin-disc series](https://arxiv.org/abs/2605.13461) concerns a different model.
 - Rendon Restrepo & Gressel (2026), A&A 706, A65, [arXiv:2510.10070](https://arxiv.org/abs/2510.10070): a spectral Poisson solver for the shearing box with vertical vacuum boundaries. Use its mixed-boundary solver tests for the horizontal mean layer and nonzero modes.
 - Background: Riols, Latter & Paardekooper (2017), [arXiv:1706.06537](https://arxiv.org/abs/1706.06537), on 3D stratified gravitoturbulence, and Riols et al. (2020), [arXiv:2003.01167](https://arxiv.org/abs/2003.01167), on dust settling in 3D self-gravitating shearing boxes.
 
@@ -930,8 +1090,8 @@ Paper I describes paper II as hydrodynamical, so the first M6b target needs no m
 
 - [x] A pressureless dust fluid on the moving mesh. Its fluxes are separate from the gas fluxes because dust moves relative to the cells. [Results](../benchmarks/discs/dust/README.md), for stopping times up to about 1/Ω.
 - [x] Drag coupling with equal and opposite momentum exchange. Small stopping times make it stiff, so the update must be implicit or exponential and stay accurate when the time step exceeds the stopping time. [Done](../benchmarks/discs/dust/README.md).
-- [ ] Self-gravity of gas plus dust with shear-periodic horizontal boundaries and vacuum vertical boundaries. Preserve the gravity of the horizontal mean layer. Compare the centred and displaced Gaussian columns and the horizontal cosine product in Eqs. 16 and 20 of the [Poisson paper](https://arxiv.org/html/2510.10070v2). The [gas-only comparisons](../benchmarks/discs/stratified-magnetic/README.md#gravity-in-a-vacuum) pass. The joint deposition and force test remains open.
-- [ ] Specify diffusion of the dust-to-gas ratio (diffusion with a constant coefficient [is tested](../benchmarks/discs/dust/README.md), turbulent support is not) and turbulent support for [paper I, Eqs. 4–10](https://arxiv.org/html/2503.13136v1). Test prescribed diffusion before comparing with turbulent settling.
+- [x] [Self-gravity of gas plus dust](../benchmarks/discs/joint-gravity/RESULTS.md) with shear-periodic horizontal images and vacuum vertical boundaries. The centred and displaced Gaussian columns and horizontal cosine product from [Eqs. 16 and 20](https://arxiv.org/html/2510.10070v2) pass, including the mean layer, a sheared product and short kicks to both fluids. The [gas-only comparisons](../benchmarks/discs/stratified-magnetic/README.md#gravity-in-a-vacuum) remain separate.
+- [x] [Prescribed diffusion of the dust-to-gas ratio and vertical support](../benchmarks/discs/dust-support/RESULTS.md) for a low-loading limit of [paper I, Eqs. 4–10](https://arxiv.org/html/2503.13136v1). Constant and Epstein stopping and the concentration flux pass. The pressure prescription does not predict the turbulence.
 - [x] A [3D vertically stratified magnetic gas box](../benchmarks/discs/stratified-magnetic/README.md) with stellar tide, vacuum self-gravity and reflecting gas walls. The cooled 48-plane case reaches 0.00976 of the central density with positive pressure. The wall model excludes outflow.
 - [x] Extend the M6a shear-periodic lattice and vector potential to a stratified column with β cooling. The [17 evolution checks](../benchmarks/discs/stratified-magnetic/README.md#magnetic-support-growth-and-cooling) cover linear growth and short 3D disturbances. The cooled transverse energy differs by a factor of 2.60 on the original grids. The eight finer runs bring the 96 to 144 plane difference below 2.65% in both thermal models. Saturation and dust remain open.
 
@@ -945,9 +1105,24 @@ Dependencies and blockers:
 Validation outline. Its gates are frozen before runs:
 
 - [x] Drag: relaxation of a uniform gas and dust velocity difference against the exponential solution, also with time steps far above the stopping time, and a dusty sound wave against its analytic dispersion relation. Total momentum is conserved to round-off. [Passed](../benchmarks/discs/dust/README.md).
-- [ ] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution. The [gas slab](../benchmarks/discs/stratified-magnetic/README.md) passes.
+- [x] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution. The [gas slab](../benchmarks/discs/stratified-magnetic/README.md) and [low-loading terminal drift](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint equilibrium tests](../benchmarks/discs/joint-vertical/RESULTS.md) pass in the tightly coupled and trace-dust limits, including short moving-cell holds with drag recoil. They use prescribed support and do not measure turbulent diffusion.
 - [x] Self-gravity: the 3D Poisson solve against analytic potentials with vacuum vertical boundaries. [Errors of 0.2% for a Gaussian layer and 1.4% for a wave on a 32³ grid](../benchmarks/discs/shearing-box/README.md).
 - [ ] Stratified gravitoturbulence against Riols et al. (2017), dust scale heights against Riols et al. (2020), then the paper II results.
+  [Converting the archived gas histories to the published units](../benchmarks/discs/riols-comparison/README.md)
+  gives mean Q near 1.19 for both long windows. Mean α changes
+  from 0.02039 at β = 20 to 0.04214 at β = 10. The early resolution
+  test failed. The [last dust maps](../benchmarks/discs/riols-comparison/profiles/RESULTS.md)
+  yield four two-sided density crossings. Coarser bins raise their
+  widths by 10.6–49.1%. The [matched RMS histories](../benchmarks/discs/riols-comparison/sampling/RESULTS.md)
+  preserve the box-width failures. Simultaneous fitted gas heights
+  and turbulent flux are unavailable for those runs.
+  The [new dust observer](../benchmarks/discs/dust-flux/RESULTS.md)
+  preserved native restarts and sampled the vertical flux. The
+  initial concentration gradient was unresolved. With a [prescribed
+  gradient and two streams](../benchmarks/discs/dust-flux/lanes/RESULTS.md),
+  the inferred flux coefficient reversed sign in all 21 selected
+  bins at both resolutions, as predicted. This short drag test
+  leaves the turbulent dust comparison and paper II open.
 
 **Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
 
@@ -971,16 +1146,45 @@ The existing collisionless merger starts from two assembled galaxies in isolated
 - [x] [Static 64³ particle MPI comparison](../benchmarks/cosmology/treepm/README.md#newton-results).
   Peano–Hilbert ownership distributes reciprocal octree jobs over
   96 ranks. A separate FFT on rank zero supplies the long force.
-- [ ] Distribute storage and FFT work beyond the small synchronized 3D pilot.
+- [x] Distribute storage and FFT work beyond the small synchronized 3D pilot.
   The [four-rank slab solve](../benchmarks/cosmology/treepm/SLABS.md)
   reproduced the rank-zero PM path byte for byte with 64³ particles
   and a 128³ force mesh. Each rank owned a quarter of the grid per
-  phase. The median full step took 15.0% longer. The tree catalogue,
-  reduced short field and parts of the adaptive gas state remain
-  replicated. Distributed evolving storage and scaling remain open.
+  phase. The median full step took 15.0% longer. In the later
+  [rank-owned solver](../benchmarks/cosmology/treepm/distributed/README.md),
+  each process stores its own particles, builds local trees and imports
+  nearby cells. A clustered 128³ restart covered 14 steps and four bins.
+  At 512³, four nodes reproduced the earlier final file with 696.8 s per
+  step and 99.6 s mean wait. Cell summaries remain replicated and all
+  trees rebuild at each finest substep. An [opt-in import filter](../benchmarks/cosmology/treepm/distributed/active-imports/RESULTS.md)
+  saved 1.09% to 17.97% of particle rows in two simulated eight-rank
+  steps. Cluster speedup remains unmeasured. This covers dark matter only.
 - [ ] Verify on the matched 3D cosmological initial conditions.
   Require convergence in opening angle, local and coarse time limits,
-  PM resolution and softening separately.
+  PM resolution and softening separately. At a = 1 the
+  [spline difference check](../benchmarks/cosmology/nonlinear-clock/softening/RESULTS.md)
+  matched the independent force change to within 3.07 × 10⁻¹⁵ relative
+  RMS. Halving ε from 0.01 changed the field by 50.37% in RMS.
+  In [six short restarts](../benchmarks/cosmology/nonlinear-clock/softening/trajectories/RESULTS.md)
+  over a = 1 to 1.0048 all three clock comparisons passed. The same
+  softening change gave a velocity difference of 9.70 km/s RMS and
+  added 67 same-group pairs without changing any binned halo count.
+  This continuation does not test the original expansion history.
+  The [late force comparisons](../benchmarks/cosmology/nonlinear-clock/late-force/RESULTS.md)
+  passed the absolute limits. The errors did not fall monotonically,
+  and none of the 64 direct-reference targets lay inside spline support.
+  A [direct sum over all 2,339 affected particles](../benchmarks/cosmology/nonlinear-clock/late-force/close/RESULTS.md)
+  and 128 dense neighbours passed all 36 limits. In both sets
+  the origin error rose on each PM refinement.
+  With the [physical Gaussian split held fixed](../benchmarks/cosmology/nonlinear-clock/late-force/physical/RESULTS.md),
+  the origin and half-cell errors instead fell by about eightfold
+  per refinement in all three sets. All 66 force comparisons passed
+  on this snapshot. The [opening-angle comparison](../benchmarks/cosmology/nonlinear-clock/opening/RESULTS.md)
+  found decreasing errors for both multipole orders on all three
+  evolved catalogues. At z = 63 no group was accepted. The opening
+  and PM force measurements were static. A separate [trajectory
+  comparison](../benchmarks/cosmology/nonlinear-clock/opening/trajectories/PROTOCOL.md)
+  varies θ with the time intervals held fixed.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
@@ -998,6 +1202,32 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   full history. Track halo membership as well as Fourier power. On
   this short window, the 0.005 shared step passed all four power bands
   yet changed 6,463 same-group pairs relative to the reference.
+  [All 18 matched snapshots](../benchmarks/cosmology/nonlinear-clock/HISTORY.md)
+  now have membership comparisons. Changing the mesh at fixed step
+  changes 8,101,734 same-halo pairs at a = 1 despite passing all four
+  power bands. In a [late restart](../benchmarks/cosmology/nonlinear-clock/LATE.md)
+  from a = 1 to 1.0048, all six mixed clocks passed. Two shared steps
+  failed both particle limits despite matching all four power bands
+  and every retained group. All [five high-redshift starts](../benchmarks/cosmology/nonlinear-clock/ADAPTIVE.md#early-controls-and-full-history-launch-on-27-december-2026-utc)
+  passed. The [coarse adaptive history](../benchmarks/cosmology/nonlinear-clock/CLOCKS.md)
+  reached a = 1 with 976 mixed intervals in 1,664 steps. Its maximum
+  relative momentum drift was 2.95 × 10⁻¹⁴. Reducing the local η
+  fourfold with the same PM clock increased mixed intervals to
+  1,230 and nearly doubled scheduled pair kicks. Halving the PM
+  interval at the original η instead gave 1,896 mixed intervals
+  over 3,328 steps and increased the kick count by 6.32%. The
+  maximum relative momentum drift was 5.50 × 10⁻¹⁴. At 256³ the mesh
+  run reached a = 1 with 1,953 mixed intervals in 3,328 steps.
+  [Matching particle IDs](../benchmarks/cosmology/nonlinear-clock/particle-clocks/RESULTS.md)
+  at a = 1 gave RMS displacements of 0.434 and 0.437 comoving Mpc/h
+  from coarse when changing the PM cap and local η separately.
+  Only 955 of the 2,622 largest displacements shared an ID across
+  the two changes. The five histories still need synchronized power
+  and halo comparisons.
+  The [two outer force softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/SHORT.md)
+  passed eight high-redshift starts and eight clustered restarts.
+  The latter preserved all retained same-group particle pairs over
+  the short interval. The full response remains unmeasured.
 
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including
@@ -1005,8 +1235,8 @@ block steps. The matched GADGET-4 power checks passed 0/12 bands at 32³ and
 6/12 at 64³. The independent 64³ timestep comparison passed only 1/12
 bands. Both matched campaigns remain failed under [#66](https://github.com/arm2arm/openmhd-rs-/issues/66).
 
-- [ ] Evolve a small dark-matter-only box in an expanding ΛCDM universe. Specify the expansion history, scale-factor integration and comoving units. Read the same high-redshift particle initial conditions as a pinned GADGET-4 run, with explicit mass, position and velocity conventions.
-- [ ] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution.
+- [x] Evolve a small dark-matter-only box in an expanding ΛCDM universe. Specify the expansion history, scale-factor integration and comoving units. Read the same high-redshift particle initial conditions as a pinned GADGET-4 run, with explicit mass, position and velocity conventions. The [64³ matched histories](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) run from z = 63 to zero.
+- [x] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution. All [16 analytic and code controls](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md#analytic-control-replay-on-27-december-2026-utc) pass. The linear test refines particles and mesh together. The nonlinear comparisons below still fail.
 - [ ] Compare the matter power spectrum and halo mass function at matched redshifts using the same estimators and halo definition. Register tolerances and statistically resolved scales and mass bins before running. Archive the inputs, reference version, REANA outputs and measured differences. C1 passes when the analytic checks and matched-box comparisons meet those thresholds. [GitHub milestone](https://github.com/arm2arm/openmhd-rs-/milestone/1) · [Tracking issue #66](https://github.com/arm2arm/openmhd-rs-/issues/66)
 
 ### C2 — Gas and magnetic fields in an expanding box
@@ -1058,13 +1288,97 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   [opt-in face source](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
   balances transported work but loses pressure at all three tested
   softening lengths. Preserve those rejections. [First-update bounds](../benchmarks/cosmology/coupled-box/RESULTS.md#can-sharing-work-alone-prevent-the-first-loss)
-  rule out a change of work shares alone at 8³. Test an impulse
-  consistent with the measured mass transfer on the same short layer
-  histories, then check the common 3D potential. Verify momentum,
-  energy, local entropy, central heating and pressure together.
+  rule out a change of work shares alone at 8³. A [reflected closing
+  impulse](../benchmarks/cosmology/coupled-box/paired-impulse/RESULTS.md)
+  balances first-step work in all 12 layer cases. Each still fails local
+  entropy. The [first-step decomposition](../benchmarks/cosmology/coupled-box/entropy-projection/README.md)
+  separates initial cell averaging from flux errors. At 32³ the latter
+  explain 89% of the worst Drift loss. The [face ledger](../benchmarks/cosmology/coupled-box/entropy-faces/RESULTS.md)
+  locates it in the first flux evaluation. A separate [viscosity trial](../benchmarks/cosmology/coupled-box/entropy-viscosity/RESULTS.md)
+  passed all 12 first steps at the cost of dissipating more than twice
+  the minimum heat deficit. At a [common endpoint](../benchmarks/cosmology/coupled-box/common-viscosity/RESULTS.md)
+  the smallest common impulse passed all 12 scaled cases. It dissipated
+  1.18 to 1.97 times the deficit. Heating fell on refinement with
+  limited linear reconstruction and peaked at 16³ with Drift.
+  In the [16³ to 64³ refinement](../benchmarks/cosmology/coupled-box/common-viscosity/refinement/README.md)
+  all 24 cases passed entropy and work checks. Both reconstructions
+  added less heat on finer grids. Drift passed the clock test. Limited
+  linear failed at 16³. In the [eight to 64 interval study](../benchmarks/cosmology/coupled-box/common-viscosity/tail/README.md)
+  both methods passed on that grid. The original failure reflects
+  a loss of cancellation between layers. The excess over the summed
+  deficits still grows with the linear method. The [work decomposition](../benchmarks/cosmology/coupled-box/common-viscosity/source-split/README.md)
+  shows why the reflected impulse needs a separate force check.
+  With limited linear reconstruction at 16³, refining eight intervals to
+  64 leaves the absolute work mismatch near 271 parts per million of the
+  initial thermal energy. The correction still changes 3.75% of the
+  closing impulse. The [initial force and power integrals](../benchmarks/cosmology/coupled-box/common-viscosity/covariance/RESULTS.md)
+  show a larger force error with the correction on all three grids.
+  At 64³ the nominal error of 0.0816% rises to 0.4997% or 0.5649%.
+  A [smooth material sheet](../benchmarks/cosmology/coupled-box/material/RESULTS.md)
+  with moving layer boundaries closed the mechanical work budget
+  to 5.11 × 10⁻²⁰ in all 45 intervals. On the finest clock the
+  maximum density difference grew from 4.49 × 10⁻⁸ to 6.03 × 10⁻⁸
+  on grid refinement. [Using the same 16 mass intervals](../benchmarks/cosmology/coupled-box/material/RESULTS.md#why-the-largest-density-difference-grows)
+  reduced the second difference to 1.38 × 10⁻⁸. Pressure dominated
+  the width difference at both original maxima.
+  This one-dimensional isentropic model omits
+  shock heating and changes the initial velocity representation.
+  Check momentum, energy, local entropy, central heating and pressure
+  together before extending the short interval to 3D.
 - [ ] Resolve the gas shock and quantify heating before the fold.
-  Separate work discretization from spatial sampling, then test
-  mixed clocks, transport on deforming cells and rank migration.
+  The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
+  quantify pre-fold heating. At 32³ the two fine-clock runs still
+  had 11.36% and 16.10% of gas mass below the entropy bound. None
+  of 1,323 post-fold snapshots supported a two-sided jump measurement.
+  The [isentropic reference](../benchmarks/cosmology/coupled-box/material/precursor/RESULTS.md)
+  reached the last common epoch before the fold on all six clocks
+  and grids. On the finer clock at 32 layers its integrated heat
+  was 1.17% below Drift and 1.86% below limited linear. Velocity
+  variation inside the same slabs carried kinetic energy equal to
+  12.52% of the reference heat. The comparison keeps this separate.
+  In a separate [Mach-two gas collision](../benchmarks/cosmology/coupled-box/material/collision/RESULTS.md)
+  the two measured shock speeds reached 0.87499 versus 0.875.
+  All three profile errors fell on grid refinement. Time refinement
+  increased some errors. This control omits gravity and expansion.
+  [Subtracting common compression](../benchmarks/cosmology/coupled-box/material/collision/strain/RESULTS.md)
+  reduced all three profile errors at 256 layers on the finer clock,
+  but pressure variation grew with spatial refinement. On the coarser
+  clock the 256-layer iteration stopped at step 1,258. The experimental
+  pressure has no release for the expanding sheet.
+  In the [expanding sheet with live particles](../benchmarks/cosmology/coupled-box/material/crossing/RESULTS.md)
+  the 64-layer gas already held 8.95% more heat than the reversible
+  run before the cold fold on the finer clock. All 90 fine-grid
+  samples after the fold through the second release passed the
+  independent jump checks. [Including entropy](../benchmarks/cosmology/coupled-box/material/crossing/jump/RESULTS.md)
+  ruled out a common ideal shock in all 90. The 64-layer solve
+  on the coarser clock stopped at step 173. On the preceding
+  boundary the [pressure response](../benchmarks/cosmology/coupled-box/material/crossing/iteration/RESULTS.md)
+  had spectral radius 0.5174 against 0.2418 at the finer step.
+  [Reducing the trial gas correction](../benchmarks/cosmology/coupled-box/material/crossing/relaxed/RESULTS.md)
+  let both clocks reach a = 0.625 with the original convergence test.
+  None of 282 samples after the fold supported a joint jump.
+  At [128 layers](../benchmarks/cosmology/coupled-box/material/crossing/refine/RESULTS.md)
+  the pre-fold heat excess fell to 2.49%. The jump test still
+  rejected all 563 post-fold frames. Comparing the same physical
+  intervals on both grids increased the measured entropy shortfall
+  on refinement at every one of 36 comparable epochs.
+  At both 128-layer rates the [two cells beside the steepest pressure drop](../benchmarks/cosmology/coupled-box/material/crossing/budget/RESULTS.md)
+  produced 89% of the post-fold entropy per side. The moving window
+  changes which layers it includes. Those exchanges reversed the sign
+  of the late momentum change at 128/768. The ideal jump remains unresolved.
+  [Exact pressure work along the recorded paths](../benchmarks/cosmology/coupled-box/material/crossing/budget/affine/RESULTS.md)
+  raised the post-fold K change by 0.01175% at 128/768. All 751
+  samples per side retained their jump verdicts. The much larger
+  spatial and trajectory contributions have opposite signs. The
+  [paired pressure experiment](../benchmarks/cosmology/coupled-box/material/crossing/paired/RESULTS.md)
+  kept 128 layers and 128 particles. Applying the dissipative pressure
+  to pairs raised pre-fold excess heat from 2.49% to 8.91% at both
+  clocks. The original 64-layer result was 8.95%. After the fold,
+  live motion offset 99.5% of the increase predicted on the original
+  paths. Native entropy and jump ranges overlapped on 140 of 188
+  and 279 of 375 samples per side. The [same physical intervals](../benchmarks/cosmology/coupled-box/material/crossing/paired/support.png)
+  admitted no overlap at any of the 188 common epochs. The shock
+  remains unresolved.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse
@@ -1072,7 +1386,15 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   and synchronized time. The 3D and magnetic tests below remain separate.
 
 - [x] [Test regularized 3D gas with live dark matter](../benchmarks/m4/adaptation/GRAVITY.md) over four short PM intervals without expansion, including two splits, two merges and local gas steps.
-- [ ] Check the evolution of the gas quadrature sites against a refined force reference. Bound sampling error and memory as the mesh changes. Repeat with expansion and reciprocal short-range forces.
+- [x] Check the evolution of the gas quadrature sites against a refined force reference. Bound sampling error and memory as the mesh changes. Repeat with expansion and reciprocal short-range forces.
+  The [live comparison](../benchmarks/cosmology/volume-expansion/sites/RESULTS.md)
+  covers 27 continuously deforming product cells and 27 particles.
+  All 64 fresh sampling refinements reduced the mass-weighted RMS
+  error. At the finest level during expansion the peak particle
+  error was 1.80 × 10⁻⁷ with fresh sites and 1.88 × 10⁻⁶ with retained
+  sites. The largest rule used 42,473,376 bytes of arrays. Peak
+  resident memory reached 64,876 KiB. Split and merge with expansion,
+  long histories and general cell shapes remain outside this result.
   The [volume-integrated reference](../benchmarks/m4/adaptation/volume/README.md)
   now covers 4³, 8³ and 16³ periodic PM meshes. Refined tetrahedral
   samples approached the integrated forces for gas and particles.
@@ -1080,7 +1402,15 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   have now been compared through four shared gravity intervals.
   At 8³ the respective gas acceleration RMS differences from the
   uncorrected integral were 1.464 and 0.006211. Both differences grew
-  with finer PM sampling. The [centroid transport test](../benchmarks/m4/adaptation/volume/transport/README.md)
+  with finer PM sampling. [Refining the retained sites](../benchmarks/m4/adaptation/volume/remap/sampling/RESULTS.md)
+  reduced the 8³ gas error to 0.1161, against 0.0005155 with fresh sites.
+  The first split alone separated these forces, before drift or kicks.
+  [Rebuilding the volume weights in batches](../benchmarks/m4/adaptation/volume/stream/RESULTS.md)
+  matched 35 cached forces and all 16 live checkpoints. On a static
+  32³ product, the 4,096-node batch limit reduced peak resident memory
+  by 11.7% and increased force time by a factor of 8.90. Expansion
+  and reciprocal short-range forces were absent.
+  The [centroid transport test](../benchmarks/m4/adaptation/volume/transport/README.md)
   now covers periodic translation, shear and mass changes. It leaves
   grid dependence and energy drift in the short two-species runs.
   The [common translating grid](../benchmarks/m4/adaptation/volume/grid/README.md)
@@ -1089,10 +1419,25 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   The [face transfer replay](../benchmarks/m4/adaptation/volume/work/README.md)
   reproduces that residual on equal and mixed clocks. Both candidate
   energy allocations worsen the minimum local entropy ratio. Changing
-  just the particle gather would leave a net impulse. Measure entropy
-  flux through moving faces and compare reciprocal force updates.
-  Measure long-time errors and bound storage at larger cell counts
-  before repeating with expansion and short forces.
+  just the particle gather would leave a net impulse. The [passive
+  entropy comparison](../benchmarks/m4/adaptation/volume/work/entropy/RESULTS.md)
+  preserved all twelve synchronized gas and particle states. The donor
+  and centred estimates gave 40 and 112 negative local residuals per
+  256 updates respectively, with either PM grid or no force. Separate
+  advective uncertainty from heating and compare reciprocal updates.
+  The [expanding volume control](../benchmarks/cosmology/volume-expansion/RESULTS.md)
+  kept net force below 5.04 × 10⁻¹⁹ on 27 deforming cells and 27
+  particles with reciprocal short forces. Both restarts matched.
+  Halving the step reduced the energy defect by just 0.025%.
+  [Motion of the extended gas weights](../benchmarks/cosmology/volume-expansion/ASSIGNMENT.md#what-the-archive-shows)
+  contributed about eleven times the magnitude of the PM mass
+  transfer with opposite sign. [Width changes](../benchmarks/cosmology/volume-expansion/SHAPE.md#results)
+  supplied 56.1% of that signed motion term in the expanding
+  four-step 30³ case. With an [independent periodic kernel](../benchmarks/cosmology/volume-expansion/adjoint/RESULTS.md),
+  the moving force closed the instantaneous power balance but
+  differed by 34.72% RMS from the physical gas force at the final
+  sample. Test the short forces, long-time errors
+  and storage on larger, changing meshes.
 
 The first target for joint collapse is non-radiative gas plus dark
 matter. Star formation is a later C3 question. A regularized mesh
@@ -1132,6 +1477,40 @@ zero-field subset of steps 1 and 2. Register each extension before running.
 
 - [ ] Build on C1 and the validated moving 3D MHD operators. Review the scale-factor conventions for gas, magnetic field and vector potential in Appendix A, and couple gas and dark matter to the same periodic gravity solver. [Equation map](PAPER_IMPLEMENTATION_SPEC.md)
 - [ ] Verify homogeneous adiabatic expansion and magnetic flux freezing, then compare a non-radiative gas and dark-matter box with AREPO from matched initial conditions. Measure convergence, baryon mass conservation and independent magnetic-divergence diagnostics. [AREPO cosmological examples](https://arepo-code.org/wp-content/userguide/simtypes.html#cosmological-simulations)
+  The [isolated magnetic expansion test](../benchmarks/cosmology/magnetic-expansion/RESULTS.md)
+  passed the homogeneous limits. The Alfvén wave failed joint refinement.
+  Holding the transverse lengths fixed improved the error but gave only
+  a factor of 1.37 at the original cadence against a required two.
+  The [in-place expansion source](../benchmarks/cosmology/magnetic-expansion/HARMONIC.md)
+  reproduced the reset waveform at N = 8 after a guide rounding fix.
+  [Separating the time error](../benchmarks/cosmology/magnetic-expansion/TIME_SPLIT.md#results-on-27-december-2026-utc)
+  shows near cancellation at N = 16. The magnetic remainder changes
+  by 1.88 × 10⁻⁵ when the transverse width doubles at N = 32.
+  At the initial instant the [crossed screen comparison](../benchmarks/cosmology/magnetic-expansion/screen/RESULTS.md)
+  attributes 98.95% of the signed width effect to the factor multiplying
+  the curl solve's diagonal. With an [opt-in longest-side scale](../benchmarks/cosmology/magnetic-expansion/extent/RESULTS.md)
+  the joint error fell by a factor of 3.91 to 3.99 from 16 to 32
+  cells per wavelength on both clocks and widths. The volume scale
+  failed three of the six comparisons. The [in-place source](../benchmarks/cosmology/magnetic-expansion/extent/live/RESULTS.md)
+  reproduced all eight longest-side waveforms with 272 identical
+  checkpoints after restart. The [Appendix A review](../benchmarks/cosmology/magnetic-expansion/CONVENTIONS.md)
+  derives the project fluxes and identifies differences in the printed
+  pressure, momentum and energy fluxes and magnetic source. With
+  [both species sourcing gravity](../benchmarks/cosmology/magnetic-expansion/joint/RESULTS.md)
+  two homogeneous 8³ boxes reproduced the analytic expansion ratios
+  and all 34 restart states. Symmetry suppressed the accelerations.
+  In [eight warm boxes](../benchmarks/cosmology/magnetic-expansion/growth/RESULTS.md)
+  a uniform transverse field slowed the growing compression. The
+  gas growth error fell from 0.391% to 0.138% on the 64-step guide
+  pair. The particle error rose from 0.048% to 0.144%. All growth,
+  phase, clock and work checks passed on these fixed cells.
+  The [synchronized moving-volume cases](../benchmarks/cosmology/volume-expansion/magnetic/RESULTS.md)
+  passed all 32 intervals and four restart comparisons with 27 live
+  gas cells and 27 particles. With a transverse guide field the
+  expanding offset case retained a positive energy defect of
+  1.304 × 10⁻¹⁰ in code units. Halving the time step changed that
+  defect by only 0.027%. General cosmological gauge cleaning, energy
+  convergence and the matched box remain open.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five

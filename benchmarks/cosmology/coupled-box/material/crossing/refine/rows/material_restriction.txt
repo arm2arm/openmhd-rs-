@@ -1,0 +1,6 @@
+test_material_restriction (__main__.Refinement.test_material_restriction) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

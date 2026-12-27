@@ -1,0 +1,6 @@
+test_trailer_and_clock (__main__.Torque.test_trailer_and_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+OK

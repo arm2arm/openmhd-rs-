@@ -1,0 +1,6 @@
+test_homogeneous (__main__.Conventions.test_homogeneous) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

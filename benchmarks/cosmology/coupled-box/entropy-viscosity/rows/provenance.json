@@ -1,0 +1,889 @@
+{
+  "binaries": {
+    "sheet-force": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501",
+    "sheet-force-tests": "8bafbd14fef4159b89fdfecfaa3e57b355f00bd68ff076185e60ba5b3d703a78"
+  },
+  "build_job": "612812",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "4dc796b0fb3e4d3b5a259795e2d457a9f2db69cd",
+  "runs": {
+    "boost_and_conservation": {
+      "archived_sha256": "980d150fd5ffea17919cf3a7c8027b3e0899fe0ec91ba8e1e4b27cee50fc8b72",
+      "args": [
+        "python3",
+        "-B",
+        "test_check.py",
+        "Viscosity.test_boost_and_conservation",
+        "-v"
+      ],
+      "command_sha256": "a14b71dfd72ae744801791d48f8c9f2b39486477d2634a29eafa9c6e2f8d6777",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:32:30 AM UTC 2026",
+      "group": "vicdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_viscosity.py": "34b7883a73b736f618c0e62e98be9d07804410dc7d76f20cdb56d884c44e1481",
+        "test_check.py": "dc15a5f2f0d535805b4c7795a1696e421163a780783513fe16bca7e5977429ed"
+      },
+      "memory": "1Gi",
+      "name": "om26-vicdec27-boost-and-conservation.1",
+      "output_sha256": "980d150fd5ffea17919cf3a7c8027b3e0899fe0ec91ba8e1e4b27cee50fc8b72",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:32:30 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "checkpoint": {
+      "archived_sha256": "d7fbc45002d59547f933e324042307d1bf736769d4504867e71fa554aee35dd2",
+      "args": [
+        "./solver",
+        "infall::face_audit::tests::audit_preserves_the_paired_trace_and_checkpoint",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d1d17624db8735d61ab1f0378f44c3257d0a3e2b9df7e50658c7f574de030a07",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:36:11 AM UTC 2026",
+      "group": "vir4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "8bafbd14fef4159b89fdfecfaa3e57b355f00bd68ff076185e60ba5b3d703a78"
+      },
+      "memory": "10Gi",
+      "name": "om26-vir4dc7-checkpoint.1",
+      "output_sha256": "d11f32ff66ce8d94c88c533a30331520e4cad37b2c83a71ac742e33342e9aad6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:36:11 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "damaged_record": {
+      "archived_sha256": "6f7926cd8cd598040da7214b7d20983f85b2191008f81592d8aec598c5ebd413",
+      "args": [
+        "python3",
+        "-B",
+        "test_check.py",
+        "Viscosity.test_damaged_record",
+        "-v"
+      ],
+      "command_sha256": "4f8b317d17496ee8277e0b87ea66df3b86f4a1df777f68b07774ff5768d2e74d",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:32:38 AM UTC 2026",
+      "group": "vicdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_viscosity.py": "34b7883a73b736f618c0e62e98be9d07804410dc7d76f20cdb56d884c44e1481",
+        "test_check.py": "dc15a5f2f0d535805b4c7795a1696e421163a780783513fe16bca7e5977429ed"
+      },
+      "memory": "1Gi",
+      "name": "om26-vicdec27-damaged-record.1",
+      "output_sha256": "6f7926cd8cd598040da7214b7d20983f85b2191008f81592d8aec598c5ebd413",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:32:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "drift-16-192": {
+      "archived_sha256": "7ed39537031789ca8d2dc32f55f09b899e6cf6665494496dedca58603c234a82",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "16",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "ece4ce460cdb43526619fddf3741182c6d39fb0b66a0877eea72231ecf37d590",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:16 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "5ddc4b9cb8fb694a7410f4750c023c25a76ac99d59964e6bb5055d4dd92eb4db",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-drift-16-192.1",
+      "output_sha256": "7ed39537031789ca8d2dc32f55f09b899e6cf6665494496dedca58603c234a82",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:15 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-16-384": {
+      "archived_sha256": "f1c0a54e3475c2a519ae782177bf52de83c0ef1f817b1898668fe1d74c86c91f",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "16",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "dd0395bcd24d41fc54dd9eefa3add8f2ad455527bc376ebd89360f5f3aed5b39",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:39:40 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "96fe154e588199f732eda3dcf6793efc503ba50fadb5042b086e629ee0800ed2",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-drift-16-384.1",
+      "output_sha256": "f1c0a54e3475c2a519ae782177bf52de83c0ef1f817b1898668fe1d74c86c91f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:39:39 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-32-192": {
+      "archived_sha256": "eacbf99e3519325da0fa0f4639d0a0f67e0cde97218f6dfae7bc0de2ec34c289",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "32",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "57709bdfbfa54ffe5811f6271c7af51b9a907a78805b14bd91b6807471b25cd8",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:29 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "2eb66f73b732c17281b26e45afa321e45790deabb1d6c9bc667a6e9e5fc707a7",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-drift-32-192.1",
+      "output_sha256": "eacbf99e3519325da0fa0f4639d0a0f67e0cde97218f6dfae7bc0de2ec34c289",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:24 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-32-384": {
+      "archived_sha256": "0b4b987089ec86e44df43dbe96c1b19829c90f3bc48f9e5331381fa1186fcc42",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "32",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "dfbad4f7b1e09dc590f71f09f182225cb2911d63b2802d6e16ce86925d53b2dd",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:32 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "85946eb4feb3e6eb46b3a73f9d23b197f1e27c6f70924e3f6e99d8c090821275",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-drift-32-384.1",
+      "output_sha256": "0b4b987089ec86e44df43dbe96c1b19829c90f3bc48f9e5331381fa1186fcc42",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:27 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-8-192": {
+      "archived_sha256": "889b73b4eef2739c20b74b727754e4f96a0b443b66dee7bcfeec08452e7429d9",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "8",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "3a4591233dc3715c01335ec369dbbe80d56b30c173f7b448550ac8b433899bd1",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:31 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "8697a058cd76c97b4b8d4b0211487ce0edcbe721b12358f2646f112c63207252",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-drift-8-192.1",
+      "output_sha256": "889b73b4eef2739c20b74b727754e4f96a0b443b66dee7bcfeec08452e7429d9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:31 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-8-384": {
+      "archived_sha256": "5933d658ae88d466f01be0371386497e7e93e7f4e8589ef746568a6f296152a2",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "8",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "c27f62a0e5e674d7239f8a1e603707896df1366848862d247fe27112eb7b1269",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:17 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "567b211461c1121017326f4e72f6c954bcb4d53051c37814e43b5fae8c62f130",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-drift-8-384.1",
+      "output_sha256": "5933d658ae88d466f01be0371386497e7e93e7f4e8589ef746568a6f296152a2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:16 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "energy": {
+      "archived_sha256": "dab8c8cf4aa9f26ff7a795e511fd27101ce624a97b80d0051470d05754c96f28",
+      "args": [
+        "./solver",
+        "infall::viscosity::tests::certified_exchange_conserves_energy_and_momentum_under_a_boost",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "fe7c9e88fe9c36c253f8b7fdb834b6cda872598077a64240b48312a3dc1fad19",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:36:14 AM UTC 2026",
+      "group": "vir4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "8bafbd14fef4159b89fdfecfaa3e57b355f00bd68ff076185e60ba5b3d703a78"
+      },
+      "memory": "10Gi",
+      "name": "om26-vir4dc7-energy.1",
+      "output_sha256": "e07b59d5ed7de65e5b9755c9922123a0319b70e7ca7ffb39648c2cd879391cda",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:36:14 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "exact_oriented_pair": {
+      "archived_sha256": "f5c9d99718b0f0089d7cfd3f7e96db46ae52c5112e82f871e0abfadf92e3e358",
+      "args": [
+        "python3",
+        "-B",
+        "test_check.py",
+        "Viscosity.test_exact_oriented_pair",
+        "-v"
+      ],
+      "command_sha256": "de5df5ca5af765e2461afaabfa2d46879500585d975cabdb5c494f7772e8f884",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:32:32 AM UTC 2026",
+      "group": "vicdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_viscosity.py": "34b7883a73b736f618c0e62e98be9d07804410dc7d76f20cdb56d884c44e1481",
+        "test_check.py": "dc15a5f2f0d535805b4c7795a1696e421163a780783513fe16bca7e5977429ed"
+      },
+      "memory": "1Gi",
+      "name": "om26-vicdec27-exact-oriented-pair.1",
+      "output_sha256": "f5c9d99718b0f0089d7cfd3f7e96db46ae52c5112e82f871e0abfadf92e3e358",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:32:32 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid": {
+      "archived_sha256": "22d12cfa9107eb67cc7772d84d6baaa19a6cacdaa8412a203fbee8393da59529",
+      "args": [
+        "./solver",
+        "infall::viscosity::tests::trial_rejects_bad_controls_and_damaged_layers",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "86b561445d03f9c3665f4f622a2cba298b67ca82f5c6b8b101b23166dbaf2d76",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:36:19 AM UTC 2026",
+      "group": "vir4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "8bafbd14fef4159b89fdfecfaa3e57b355f00bd68ff076185e60ba5b3d703a78"
+      },
+      "memory": "10Gi",
+      "name": "om26-vir4dc7-invalid.1",
+      "output_sha256": "b7fa5628528fce64a2d6e857e27a7078751c861f465128580cb4c596268181ad",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:36:18 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "isolated": {
+      "archived_sha256": "791a10cd92088f9b9162c01a5b92992e67358325c2bcc33bd97ccb14ef9cc71f",
+      "args": [
+        "./solver",
+        "infall::viscosity::tests::first_step_is_isolated_from_native_restarts",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9a21f52d2da1c35a6c7dc5f5c20ab329e05a2b1c9981f50027b4e7aeb3e80ac9",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:36:24 AM UTC 2026",
+      "group": "vir4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "8bafbd14fef4159b89fdfecfaa3e57b355f00bd68ff076185e60ba5b3d703a78"
+      },
+      "memory": "10Gi",
+      "name": "om26-vir4dc7-isolated.1",
+      "output_sha256": "79728b9efda077ba0d70ac43b40ee90e8415f0acd5863e53a905694ba3188ad9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:36:23 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "linear-16-192": {
+      "archived_sha256": "8a50761a53aab6dafbc22c37dadefb29166af9c20cc37b55c81b130b75a08181",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "16",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "c96a3e108f214ef6703e2dfb1e029e9cf9e4ec31287199734047dd011d243e5a",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:20 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "c4097268ce4140c4468c0889361f76b9ce57d9e8f819a80b8db94b1623ab3ba3",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-linear-16-192.1",
+      "output_sha256": "8a50761a53aab6dafbc22c37dadefb29166af9c20cc37b55c81b130b75a08181",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:19 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-16-384": {
+      "archived_sha256": "76e35612e7c4359f976fa38656bd7f60ed60fd564e4b7a7586caf9e4d900376a",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "16",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "237255145def600f126c4beafbe282e402cad240a06ac11c187e382ef498f870",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:30 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "b73099f1f6b3ac4c04d0ca12710c7c538ecb9e27c5ee50d8379b79a6ef3b68b7",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-linear-16-384.1",
+      "output_sha256": "76e35612e7c4359f976fa38656bd7f60ed60fd564e4b7a7586caf9e4d900376a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:29 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-32-192": {
+      "archived_sha256": "6e9408ce1c92fe0fb8dfb6f779505d9bb541bf128bb59547d8fe0fb944354ad7",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "32",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "cddc80611e8e092be318cc71c9e47b7d56de92020c9c0a043414fc80e02d92fc",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:25 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "0f66f53862825b5101e8d78a1fb3eb98a57184faa402a97299f2180d5e75795f",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-linear-32-192.1",
+      "output_sha256": "6e9408ce1c92fe0fb8dfb6f779505d9bb541bf128bb59547d8fe0fb944354ad7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:20 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-32-384": {
+      "archived_sha256": "fe116d4ec741d1ef997895e89acf6d3bce363f650cbd1511cc49dcd2ad066a1b",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "32",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "d2fe45aa022ceae3aebab6cdeee50ed23b4f050be4f20ab3c9d560add28e0b27",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:40 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "020d57a830bc48ab13650f7602b9c12d26af4f92c044a04992f9faf51ff5b2e7",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-linear-32-384.1",
+      "output_sha256": "fe116d4ec741d1ef997895e89acf6d3bce363f650cbd1511cc49dcd2ad066a1b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:35 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-8-192": {
+      "archived_sha256": "a7c86eed3fabef3e51480b0d01f99d22dd76741b5884cc8a4a696b51e01e9581",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "8",
+        "192",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "a63c19bc63cbe91f2981818c57eb9fa7d8c92e4caea53e5decabfff68ffa8edf",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:35 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "9e46fa8a703635c4ebd6388da71ce24d1678db57e70dae31408b372669faa6d1",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-linear-8-192.1",
+      "output_sha256": "a7c86eed3fabef3e51480b0d01f99d22dd76741b5884cc8a4a696b51e01e9581",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:35 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-8-384": {
+      "archived_sha256": "d1baced2ca2ed8e41bc67dbf3a92c81eb03820b7dcb5d47da82b826478d3b031",
+      "args": [
+        "./solver",
+        "--infall",
+        "--threads",
+        "4",
+        "--limited-linear",
+        "--paired-impulse",
+        "--entropy-viscosity",
+        "exchange.visc",
+        "8",
+        "384",
+        "0.0625",
+        "--stop-at-step",
+        "1"
+      ],
+      "command_sha256": "924a5bd7e721f8ab4630376c935feeea5df0f9fe9b74fad4c80cbaeedc11601a",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:38:26 AM UTC 2026",
+      "group": "vic4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a8f8b47465eb06253303559860b0095d1f9d131e45a3fb5bb542d2ddb8f1e501"
+      },
+      "ledger_sha256": "9327fcf173caac75ec77b24511c9a1985e5a1fd47a674c681160475ae6bca689",
+      "memory": "10Gi",
+      "name": "om26-vic4dc7-linear-8-384.1",
+      "output_sha256": "d1baced2ca2ed8e41bc67dbf3a92c81eb03820b7dcb5d47da82b826478d3b031",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:38:26 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "noop": {
+      "archived_sha256": "59ebcd654d5c129eedae6ff1a0f2b150d9cc92dc8e49d57515c6b2514cd30a2d",
+      "args": [
+        "./solver",
+        "infall::viscosity::tests::zero_shear_no_op_and_infeasible_deficits",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5e7ac32cafdf2628219593bc2bbe5e914c6c9a1320b1a56bc86f38d8e7937bef",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:36:22 AM UTC 2026",
+      "group": "vir4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "8bafbd14fef4159b89fdfecfaa3e57b355f00bd68ff076185e60ba5b3d703a78"
+      },
+      "memory": "10Gi",
+      "name": "om26-vir4dc7-noop.1",
+      "output_sha256": "44333d39b300d0b03bf3a656a0c39ccc674c91adc9f7fff6de802bad40b88f36",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:36:22 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "noop_and_infeasible_shear": {
+      "archived_sha256": "e33fffc96eb5ae2e54c00d8be6732b59214cf3a55701f773f22b5542079b69f5",
+      "args": [
+        "python3",
+        "-B",
+        "test_check.py",
+        "Viscosity.test_noop_and_infeasible_shear",
+        "-v"
+      ],
+      "command_sha256": "8102a7519d507c54ca1bf878a136475131edf758e8fedb7271889e290074859b",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:32:34 AM UTC 2026",
+      "group": "vicdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_viscosity.py": "34b7883a73b736f618c0e62e98be9d07804410dc7d76f20cdb56d884c44e1481",
+        "test_check.py": "dc15a5f2f0d535805b4c7795a1696e421163a780783513fe16bca7e5977429ed"
+      },
+      "memory": "1Gi",
+      "name": "om26-vicdec27-noop-and-infeasible-shear.1",
+      "output_sha256": "e33fffc96eb5ae2e54c00d8be6732b59214cf3a55701f773f22b5542079b69f5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:32:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "periodic_rotation": {
+      "archived_sha256": "53d4e43fd91bcc2d57af89739987cebc80970ba8044e5235f3d3c2ed7104db06",
+      "args": [
+        "python3",
+        "-B",
+        "test_check.py",
+        "Viscosity.test_periodic_rotation",
+        "-v"
+      ],
+      "command_sha256": "dbc028f22c3b04ac048632b1a7ff61fe12d678846920a72749ff1efe70cc603d",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:32:36 AM UTC 2026",
+      "group": "vicdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_viscosity.py": "34b7883a73b736f618c0e62e98be9d07804410dc7d76f20cdb56d884c44e1481",
+        "test_check.py": "dc15a5f2f0d535805b4c7795a1696e421163a780783513fe16bca7e5977429ed"
+      },
+      "memory": "1Gi",
+      "name": "om26-vicdec27-periodic-rotation.1",
+      "output_sha256": "53d4e43fd91bcc2d57af89739987cebc80970ba8044e5235f3d3c2ed7104db06",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:32:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "restart": {
+      "archived_sha256": "438395f40882b7a72d959ac356f0559e6ea2f8bd16c4f68d70424c7a4f61bbab",
+      "args": [
+        "./solver",
+        "infall::tests::paired_impulse_preserves_transport_and_seals_the_restart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "314e97e5f0cc0328a0802d999fb6ba58abcab7aa60871cdf30a7a142100f68b0",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:36:26 AM UTC 2026",
+      "group": "vir4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "8bafbd14fef4159b89fdfecfaa3e57b355f00bd68ff076185e60ba5b3d703a78"
+      },
+      "memory": "10Gi",
+      "name": "om26-vir4dc7-restart.1",
+      "output_sha256": "38e3d3b9064864b437758b60299686b299221f44bd527d65c921d74cf9c9829a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:36:25 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "root": {
+      "archived_sha256": "c1c9d1693df1e219f9e4b5676e07e73c83c620a3c04a5791cae0d32104c0dc8c",
+      "args": [
+        "./solver",
+        "coupled::paired::tests::nearest_root_keeps_relative_direction_and_rejects_impossible_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "92d50c706e06737d08fb29b81d244f449fc039e72bf341f12b338f4d565cb52d",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:36:13 AM UTC 2026",
+      "group": "vir4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "8bafbd14fef4159b89fdfecfaa3e57b355f00bd68ff076185e60ba5b3d703a78"
+      },
+      "memory": "10Gi",
+      "name": "om26-vir4dc7-root.1",
+      "output_sha256": "82d46510003eb3cdf9e13442c56ddad26af92d0a0d31d633840fb524a8d9ba76",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:36:13 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "sign": {
+      "archived_sha256": "a2604abfb4738c0ae582fdfd37ff8848e901ee4de85109f2e87f9f55faffb7e9",
+      "args": [
+        "./solver",
+        "infall::face_audit::tests::periodic_layer_flux_has_the_physical_sign",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "985f300459b5416669913fe47b75874c36bb0db28f54731c2325a16339dc5430",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:36:16 AM UTC 2026",
+      "group": "vir4dc7",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "8bafbd14fef4159b89fdfecfaa3e57b355f00bd68ff076185e60ba5b3d703a78"
+      },
+      "memory": "10Gi",
+      "name": "om26-vir4dc7-sign.1",
+      "output_sha256": "d8e29bfd56045aeaba0ca7364c28600378ac8f5a8a2fe46827a15a0d9e81ab55",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:36:16 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "1da66e70f628fe16797433a8f1e4e92c8fe151c7dffd3600d3a6fbfdc41eb3cf"
+}

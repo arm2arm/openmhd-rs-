@@ -391,3 +391,131 @@ fn bad_catalogues_are_rejected_on_every_rank() {
     });
     assert_eq!(out, [false]);
 }
+
+mod active;
+
+#[test]
+fn active_imports_mixed_clocks() {
+    use active::{Step::*, trajectory};
+    let p = catalogue("clustered", 600);
+    let [a, b, c] = EPOCHS;
+    let full = [Full(a, 0.02), Shared(b), Full(c, 0.02)];
+    let active = [Active(a, 0.02), Shared(b), Active(c, 0.02)];
+    let serial = trajectory(&p, 1, 0.5, &full);
+    for ranks in [1, 3, 8] {
+        let reference = trajectory(&p, ranks, 0.5, &full);
+        let candidate = trajectory(&p, ranks, 0.5, &active);
+        for (i, (old, new)) in reference.iter().zip(&candidate).enumerate() {
+            old.same_as(&serial[i]);
+            new.same_as(old);
+            println!(
+                "IMPORTS {ranks} {i} {} {} {} {} {:?}",
+                old.interior[0], new.interior[0], old.endpoint[0], new.endpoint[0], new.bins
+            );
+            if let Some(bins) = &new.bins {
+                assert!(bins.particles_per_bin.iter().filter(|&&n| n > 0).count() >= 2);
+                if ranks > 1 {
+                    assert!(new.interior[0] < old.interior[0]);
+                }
+            } else {
+                assert_eq!(old.interior, [0; 2]);
+                assert_eq!(new.interior, [0; 2]);
+            }
+        }
+    }
+    // The highest bin here exceeds the last separate work-estimate slot.
+    let p = active::rectangle(&catalogue("uniform", 64));
+    let end = 0.5001;
+    let eta = active::eta_for_ratio(&p, end, 160.);
+    let old = trajectory(&p, 4, 0.5, &[Full(end, eta)]);
+    let new = trajectory(&p, 4, 0.5, &[Active(end, eta)]);
+    new[0].same_as(&old[0]);
+    let bins = new[0].bins.as_ref().unwrap();
+    println!(
+        "DEEP {} {} {bins:?}",
+        old[0].interior[0], new[0].interior[0]
+    );
+    assert_eq!(bins.particles_per_bin, [0, 0, 0, 0, 0, 0, 0, 32, 32]);
+    assert_eq!(bins.finest_intervals, 256);
+    // Four owners. Every odd drift omits just the two directed slow-slow
+    // transfers. Clamping the physical clock to level seven would omit none.
+    assert_eq!(old[0].interior[0], 255 * 64 * 3);
+    assert_eq!(new[0].interior[0], 255 * 64 * 3 - 128 * 32);
+}
+
+#[test]
+fn active_imports_restore_across_layouts() {
+    use active::{Step::*, trajectory};
+    let p = catalogue("clustered", 600);
+    let [a, _, b] = EPOCHS;
+    let reference = trajectory(&p, 1, 0.5, &[Full(a, 0.02), Full(b, 0.02)]);
+    // Restore only the synchronized particle fields and epoch, in another ID
+    // order and on a different layout. Neither a cached tree nor bins survive.
+    for (before, after) in [
+        (Active(a, 0.02), Full(b, 0.02)),
+        (Full(a, 0.02), Active(b, 0.02)),
+    ] {
+        let saved = trajectory(&p, 2, 0.5, &[before]);
+        saved[0].same_as(&reference[0]);
+        let mut rows = saved[0].particles();
+        rows.reverse();
+        let resumed = trajectory(&rows, 4, a, &[after]);
+        resumed[0].same_as(&reference[1]);
+        println!(
+            "RESTORE 2 4 {} {} {:?}",
+            saved[0].interior[0], resumed[0].interior[0], resumed[0].bins
+        );
+    }
+}
+
+#[test]
+fn active_imports_collective_and_single_clock() {
+    use active::{Step::*, trajectory};
+    let p = active::symmetric(&catalogue("uniform", 64));
+    let end = 0.501;
+    let eta = active::eta_for_ratio(&p, end, 3.);
+    let old = trajectory(&p, 4, 0.5, &[Full(end, eta)]);
+    let new = trajectory(&p, 4, 0.5, &[Active(end, eta)]);
+    new[0].same_as(&old[0]);
+    let bins = new[0].bins.as_ref().unwrap();
+    println!(
+        "SINGLE {} {} {bins:?}",
+        old[0].interior[0], new[0].interior[0]
+    );
+    assert_eq!(bins.particles_per_bin, [0, 0, 64]);
+    assert!(new[0].interior[0] > 0);
+    assert_eq!(new[0].interior, old[0].interior);
+    assert_eq!(new[0].endpoint, old[0].endpoint);
+
+    let p = catalogue("uniform", 9);
+    let old = trajectory(&p, 1, 0.5, &[Full(end, eta)]);
+    let new = trajectory(&p, 4, 0.5, &[Active(end, eta)]);
+    new[0].same_as(&old[0]);
+    assert_eq!(new[0].empty, 3);
+
+    // Incompatible participation must fail collectively before any mutation.
+    let outcomes = run(4, 1, |l| {
+        let rank = l_rank(l);
+        let mut state =
+            DistributedTreePm::new(l, background(), mesh(32, 0.5), 0.5, slice(&p, rank, 4))
+                .unwrap();
+        let before = state.particles().copied().collect::<Vec<_>>();
+        let force = state.forces().unwrap();
+        let rejected = if rank == 1 {
+            state.block_step_to(end, eta, 16)
+        } else {
+            state.block_step_with_active_imports(end, eta, 16)
+        }
+        .is_err();
+        let intact = state.scale_factor() == 0.5
+            && state.particles().copied().eq(before)
+            && state.forces().unwrap() == force;
+        let retry = state.block_step_with_active_imports(end, eta, 16).unwrap();
+        (rejected, intact, retry)
+    });
+    for (rejected, intact, retry) in outcomes {
+        assert!(rejected && intact);
+        assert_eq!(&retry, old[0].bins.as_ref().unwrap());
+    }
+    println!("COLLECTIVE 4 3 rejected intact retried");
+}

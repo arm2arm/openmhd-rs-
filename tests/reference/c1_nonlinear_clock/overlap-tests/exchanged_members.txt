@@ -1,0 +1,6 @@
+test_exchanged_members (__main__.HaloHistory.test_exchanged_members) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

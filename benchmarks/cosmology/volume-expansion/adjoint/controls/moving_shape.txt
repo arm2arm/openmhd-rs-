@@ -1,0 +1,6 @@
+test_moving_shape (__main__.Adjoint.test_moving_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

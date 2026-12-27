@@ -1,0 +1,6 @@
+test_registered_matrix (__main__.AdaptiveRun.test_registered_matrix) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,6 @@
+test_spin_field_pairs (__main__.TorqueComparison.test_spin_field_pairs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

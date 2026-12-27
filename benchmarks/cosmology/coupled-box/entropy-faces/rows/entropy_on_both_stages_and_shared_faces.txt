@@ -1,0 +1,6 @@
+test_entropy_on_both_stages_and_shared_faces (__main__.TestReader.test_entropy_on_both_stages_and_shared_faces) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

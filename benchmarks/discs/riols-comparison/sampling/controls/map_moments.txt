@@ -1,0 +1,6 @@
+test_map_moments (__main__.Sampling.test_map_moments) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

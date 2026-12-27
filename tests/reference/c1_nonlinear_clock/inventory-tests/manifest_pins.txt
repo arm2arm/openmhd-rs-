@@ -1,0 +1,6 @@
+test_manifest_pins (test_review_inventory.ReviewInventory.test_manifest_pins) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.022s
+
+OK

@@ -1,0 +1,5 @@
+
+running 1 test
+test coupled::budget::tests::face_work_replaces_both_kicks_and_seals_the_choice ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 0.16s

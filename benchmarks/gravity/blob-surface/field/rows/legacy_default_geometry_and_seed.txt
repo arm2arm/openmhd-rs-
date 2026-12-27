@@ -1,0 +1,6 @@
+test_legacy_default_geometry_and_seed (__main__.SpinGrid.test_legacy_default_geometry_and_seed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.024s
+
+OK

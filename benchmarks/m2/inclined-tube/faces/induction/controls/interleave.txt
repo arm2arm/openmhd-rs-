@@ -1,0 +1,6 @@
+test_interleave (__main__.Induction.test_interleave) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

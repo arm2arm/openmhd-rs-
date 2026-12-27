@@ -1,0 +1,261 @@
+{
+  "revision": "5d9d79f1145ff345aba9b5d28cfa0357170bd552",
+  "runs": {
+    "archived_frame": {
+      "archived_sha256": "2f413214d76adf2b09a565d4dbeb0cf8fea8ac40f869d77aa17cc887d6b7e9e4",
+      "args": [
+        "python3",
+        "-B",
+        "test_induction.py",
+        "Induction.test_archived_frame",
+        "-v"
+      ],
+      "command_sha256": "484ddf1050e8ab3a859fb58db54e0319335be91d9e48528daed21914886c41b0",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:15:15 PM UTC 2026",
+      "group": "ind27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "induction.py": "1c44154094be3bc6e5ed104342b44634bef3af7d9e5cc610deead7a70ac599f7",
+        "test_induction.py": "a4fabc104364baa725dabc6274ae760f3322265cda844ea909f82c98aa422697"
+      },
+      "memory": "1Gi",
+      "name": "om26-ind27p-archived-frame.1",
+      "output_sha256": "2f413214d76adf2b09a565d4dbeb0cf8fea8ac40f869d77aa17cc887d6b7e9e4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:15:15 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "both_budgets": {
+      "archived_sha256": "56e8d9db383c0b64c50b1a026691fecaf361fd2c73a7faa666877b8772ff785d",
+      "args": [
+        "python3",
+        "-B",
+        "test_induction.py",
+        "Induction.test_both_budgets",
+        "-v"
+      ],
+      "command_sha256": "d10940a86ed41564d19d8306fc64b5e3271cd149dec297fb85720074bbd285f7",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:15:13 PM UTC 2026",
+      "group": "ind27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "induction.py": "1c44154094be3bc6e5ed104342b44634bef3af7d9e5cc610deead7a70ac599f7",
+        "test_induction.py": "a4fabc104364baa725dabc6274ae760f3322265cda844ea909f82c98aa422697"
+      },
+      "memory": "1Gi",
+      "name": "om26-ind27p-both-budgets.1",
+      "output_sha256": "56e8d9db383c0b64c50b1a026691fecaf361fd2c73a7faa666877b8772ff785d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:15:13 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "corrector_only": {
+      "archived_sha256": "9347e5d08e2e20041a2c369a5a4b613669e8365561e35952f66df56a5bc5b8ed",
+      "args": [
+        "python3",
+        "-B",
+        "test_induction.py",
+        "Induction.test_corrector_only",
+        "-v"
+      ],
+      "command_sha256": "0e896dec5de0848c1722ae0f1fa7fb23b630e99d62e0daf98fff795196951476",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:15:06 PM UTC 2026",
+      "group": "ind27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "induction.py": "1c44154094be3bc6e5ed104342b44634bef3af7d9e5cc610deead7a70ac599f7",
+        "test_induction.py": "a4fabc104364baa725dabc6274ae760f3322265cda844ea909f82c98aa422697"
+      },
+      "memory": "1Gi",
+      "name": "om26-ind27p-corrector-only.1",
+      "output_sha256": "9347e5d08e2e20041a2c369a5a4b613669e8365561e35952f66df56a5bc5b8ed",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:15:05 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "first_pair": {
+      "archived_sha256": "ce856a23d32a415231fad8642d1577ed328b8ab75dae6cc03bbe261d5abdeb89",
+      "args": [
+        "python3",
+        "-B",
+        "test_induction.py",
+        "Induction.test_first_pair",
+        "-v"
+      ],
+      "command_sha256": "367beb3be139d005450cf37550fe90685a89ad54e2e779114bad61badc3293df",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:15:17 PM UTC 2026",
+      "group": "ind27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "induction.py": "1c44154094be3bc6e5ed104342b44634bef3af7d9e5cc610deead7a70ac599f7",
+        "test_induction.py": "a4fabc104364baa725dabc6274ae760f3322265cda844ea909f82c98aa422697"
+      },
+      "memory": "1Gi",
+      "name": "om26-ind27p-first-pair.1",
+      "output_sha256": "ce856a23d32a415231fad8642d1577ed328b8ab75dae6cc03bbe261d5abdeb89",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:15:17 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "interleave": {
+      "archived_sha256": "b302d9d5997ce567f5d7f3cceb1693ce822938cb542f0f8f2d5124fab3c0da80",
+      "args": [
+        "python3",
+        "-B",
+        "test_induction.py",
+        "Induction.test_interleave",
+        "-v"
+      ],
+      "command_sha256": "067b5bc9ce96cf5f11e193c337d3080a995a30014c5c399d77480dc6565a9cfb",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:15:07 PM UTC 2026",
+      "group": "ind27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "induction.py": "1c44154094be3bc6e5ed104342b44634bef3af7d9e5cc610deead7a70ac599f7",
+        "test_induction.py": "a4fabc104364baa725dabc6274ae760f3322265cda844ea909f82c98aa422697"
+      },
+      "memory": "1Gi",
+      "name": "om26-ind27p-interleave.1",
+      "output_sha256": "b302d9d5997ce567f5d7f3cceb1693ce822938cb542f0f8f2d5124fab3c0da80",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:15:06 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "local_checks": {
+      "archived_sha256": "c23ff50b3b57d6b91325e2c91d9c0c849614e3f97d8ae9ffeda1f9beb4cb70f2",
+      "args": [
+        "python3",
+        "-B",
+        "test_induction.py",
+        "Induction.test_local_checks",
+        "-v"
+      ],
+      "command_sha256": "dd9ac9ad2f67801a55dfd4ac50aca54c9ec6e149cd27f73fd85fdbd7ee50a2b3",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:15:11 PM UTC 2026",
+      "group": "ind27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "induction.py": "1c44154094be3bc6e5ed104342b44634bef3af7d9e5cc610deead7a70ac599f7",
+        "test_induction.py": "a4fabc104364baa725dabc6274ae760f3322265cda844ea909f82c98aa422697"
+      },
+      "memory": "1Gi",
+      "name": "om26-ind27p-local-checks.1",
+      "output_sha256": "c23ff50b3b57d6b91325e2c91d9c0c849614e3f97d8ae9ffeda1f9beb4cb70f2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:15:11 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "old_field": {
+      "archived_sha256": "15eae865cf47ab0bf729e18e57bd55dbe033f40cc08769f7ed62448797aa8a3d",
+      "args": [
+        "python3",
+        "-B",
+        "test_induction.py",
+        "Induction.test_old_field",
+        "-v"
+      ],
+      "command_sha256": "6ab1e59c23b1f55eaf88fcd6a16ba75e6062e559d3590c42b2dd04f0c69460b7",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:15:03 PM UTC 2026",
+      "group": "ind27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "induction.py": "1c44154094be3bc6e5ed104342b44634bef3af7d9e5cc610deead7a70ac599f7",
+        "test_induction.py": "a4fabc104364baa725dabc6274ae760f3322265cda844ea909f82c98aa422697"
+      },
+      "memory": "1Gi",
+      "name": "om26-ind27p-old-field.1",
+      "output_sha256": "15eae865cf47ab0bf729e18e57bd55dbe033f40cc08769f7ed62448797aa8a3d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:15:03 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "schema": {
+      "archived_sha256": "5a268b673aa7f8dc51f78ce759b762950b645427f8b157a4bc9b2f511515a491",
+      "args": [
+        "python3",
+        "-B",
+        "test_induction.py",
+        "Induction.test_schema",
+        "-v"
+      ],
+      "command_sha256": "876840c47c09a2f2bdd576fc9285a29e5070010a7bbc7fffd20109ccfaaf184b",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:15:10 PM UTC 2026",
+      "group": "ind27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "induction.py": "1c44154094be3bc6e5ed104342b44634bef3af7d9e5cc610deead7a70ac599f7",
+        "test_induction.py": "a4fabc104364baa725dabc6274ae760f3322265cda844ea909f82c98aa422697"
+      },
+      "memory": "1Gi",
+      "name": "om26-ind27p-schema.1",
+      "output_sha256": "5a268b673aa7f8dc51f78ce759b762950b645427f8b157a4bc9b2f511515a491",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:15:10 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

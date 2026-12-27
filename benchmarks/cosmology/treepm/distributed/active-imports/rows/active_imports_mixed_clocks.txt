@@ -1,0 +1,15 @@
+
+running 1 test
+test active_imports_mixed_clocks ... IMPORTS 1 0 0 0 0 0 Some(BlockStepReport { particles_per_bin: [135, 12, 13, 143, 196, 101], pair_kicks_per_bin: [4050, 1325, 4299, 173184, 1018269, 1783492], finest_intervals: 32, mesh_evaluations: 1 })
+IMPORTS 1 1 0 0 0 0 None
+IMPORTS 1 2 0 0 0 0 Some(BlockStepReport { particles_per_bin: [105, 37, 9, 35, 138, 276], pair_kicks_per_bin: [2642, 3611, 2255, 25299, 389583, 3659860], finest_intervals: 32, mesh_evaluations: 1 })
+IMPORTS 3 0 35538 31180 1199 1199 Some(BlockStepReport { particles_per_bin: [135, 12, 13, 143, 196, 101], pair_kicks_per_bin: [4050, 1325, 4299, 173184, 1018269, 1783492], finest_intervals: 32, mesh_evaluations: 1 })
+IMPORTS 3 1 0 0 1199 1199 None
+IMPORTS 3 2 36997 36906 1200 1200 Some(BlockStepReport { particles_per_bin: [105, 37, 9, 35, 138, 276], pair_kicks_per_bin: [2642, 3611, 2255, 25299, 389583, 3659860], finest_intervals: 32, mesh_evaluations: 1 })
+IMPORTS 8 0 117697 96547 3810 3810 Some(BlockStepReport { particles_per_bin: [135, 12, 13, 143, 196, 101], pair_kicks_per_bin: [4050, 1325, 4299, 173184, 1018269, 1783492], finest_intervals: 32, mesh_evaluations: 1 })
+IMPORTS 8 1 0 0 3819 3819 None
+IMPORTS 8 2 119221 117923 3874 3874 Some(BlockStepReport { particles_per_bin: [105, 37, 9, 35, 138, 276], pair_kicks_per_bin: [2642, 3611, 2255, 25299, 389583, 3659860], finest_intervals: 32, mesh_evaluations: 1 })
+DEEP 48960 44864 BlockStepReport { particles_per_bin: [0, 0, 0, 0, 0, 0, 0, 32, 32], pair_kicks_per_bin: [0, 0, 0, 0, 0, 0, 0, 126976, 778240], finest_intervals: 256, mesh_evaluations: 1 }
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 4.97s

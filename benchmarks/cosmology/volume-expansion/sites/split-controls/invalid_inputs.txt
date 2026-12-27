@@ -1,0 +1,6 @@
+test_invalid_inputs (__main__.Fan.test_invalid_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

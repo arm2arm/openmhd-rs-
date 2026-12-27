@@ -1,0 +1,6 @@
+test_equal_specific_energy (__main__.Split.test_equal_specific_energy) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

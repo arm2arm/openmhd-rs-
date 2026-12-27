@@ -1,0 +1,7 @@
+
+running 1 test
+test horizontal_product ... JOINT 0 0 true 16 2.335282113592e-2 3.392897514921e-2 3.392897514921e-2 4.385915412120e-2 2.762399110963e-16
+JOINT 0 0 true 32 6.091756772141e-3 8.943482059741e-3 8.943482059741e-3 1.144848242920e-2 7.701320754070e-16
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.86s

@@ -1,0 +1,6 @@
+test_linear_interpolation_and_field_axes (test_reduce.Diagnostics.test_linear_interpolation_and_field_axes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK

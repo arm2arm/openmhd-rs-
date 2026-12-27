@@ -1,0 +1,101 @@
+{
+  "revision": "0584394d858f70e6d098fbf385d9e3a16d0557e1",
+  "runs": {
+    "incomplete_budget": {
+      "archived_sha256": "09661b13386f2cc066f2d775e81f4b39677bfc62eac0acbd96226477fbf8b104",
+      "args": [
+        "python3",
+        "-B",
+        "test_specific.py",
+        "Specific.test_incomplete_budget",
+        "-v"
+      ],
+      "command_sha256": "856360a5bdabbb610308d316ca6c1a7bce556117201ea9cda5008dfeb32274c8",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:28:21 AM UTC 2026",
+      "group": "spc27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "test_specific.py": "914ee20c7cda36bdffa4d7fee9b0731bcb544aa4b90b28e572f4acb259c923ba"
+      },
+      "memory": "1Gi",
+      "name": "om26-spc27a-incomplete-budget.1",
+      "output_sha256": "09661b13386f2cc066f2d775e81f4b39677bfc62eac0acbd96226477fbf8b104",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:28:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_growth_with_dilution": {
+      "archived_sha256": "6709ab970a73e13d9ce5d574ec71ffddcf028f68b8c9bdaccc3d8ec7b40da7cc",
+      "args": [
+        "python3",
+        "-B",
+        "test_specific.py",
+        "Specific.test_signed_growth_with_dilution",
+        "-v"
+      ],
+      "command_sha256": "f6646ef049287db13dd1804c3402b3c48e39c1418657264123fc48b81ff7db23",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:28:24 AM UTC 2026",
+      "group": "spc27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "test_specific.py": "914ee20c7cda36bdffa4d7fee9b0731bcb544aa4b90b28e572f4acb259c923ba"
+      },
+      "memory": "1Gi",
+      "name": "om26-spc27a-signed-growth-with-dilution.1",
+      "output_sha256": "6709ab970a73e13d9ce5d574ec71ffddcf028f68b8c9bdaccc3d8ec7b40da7cc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:28:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "two_changes": {
+      "archived_sha256": "4810e08aac9e6dd3d748faed448fe4fae057a393f3b0c047790ffc20846c58f8",
+      "args": [
+        "python3",
+        "-B",
+        "test_specific.py",
+        "Specific.test_two_changes",
+        "-v"
+      ],
+      "command_sha256": "ad4b86caf057340f9967830aba332bfcadb5a0707b870538e348daec41695151",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:28:26 AM UTC 2026",
+      "group": "spc27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "test_specific.py": "914ee20c7cda36bdffa4d7fee9b0731bcb544aa4b90b28e572f4acb259c923ba"
+      },
+      "memory": "1Gi",
+      "name": "om26-spc27a-two-changes.1",
+      "output_sha256": "4810e08aac9e6dd3d748faed448fe4fae057a393f3b0c047790ffc20846c58f8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:28:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

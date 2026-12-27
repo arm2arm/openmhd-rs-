@@ -1,0 +1,6 @@
+test_smooth_symmetry_and_pressure_at_seam (__main__.TestReader.test_smooth_symmetry_and_pressure_at_seam) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

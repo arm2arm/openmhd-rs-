@@ -1,0 +1,6 @@
+test_phase_decomposition (__main__.Physical.test_phase_decomposition) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,6 @@
+
+running 1 test
+test nonuniform_time_windows ... WINDOW 0.04519533927837717 0.040254932661704074 1.327432335676896 0.00000000000000030531133177191805
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.04s

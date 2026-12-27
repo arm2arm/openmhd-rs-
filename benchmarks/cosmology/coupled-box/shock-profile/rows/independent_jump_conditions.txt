@@ -1,0 +1,6 @@
+test_independent_jump_conditions (__main__.TestProfileReplay.test_independent_jump_conditions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

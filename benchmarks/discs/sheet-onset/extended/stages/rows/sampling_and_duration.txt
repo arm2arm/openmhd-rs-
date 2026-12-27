@@ -1,0 +1,6 @@
+test_sampling_and_duration (__main__.Stages.test_sampling_and_duration) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

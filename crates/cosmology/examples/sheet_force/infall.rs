@@ -1,10 +1,54 @@
 //! Live diagnostic only. Retain the three-dimensional fixed gas grid,
 //! but replace gravity in both kicks with the exact layer model.
 use super::{Catalogue, Layer, MEAN, ParticleMesh, Point, coupled};
-use coupled::{Execution, Field};
-use mhd_vector_pot::moving3::{FaceReconstruction3, Result};
+use coupled::{Execution, Field, Gravity};
+use mhd_vector_pot::moving3::{FaceReconstruction3, PeriodicMhd3, Result, StepReport3};
+use std::path::PathBuf;
+
+#[path = "face_audit.rs"]
+mod face_audit;
+#[path = "viscosity.rs"]
+mod viscosity;
+use viscosity::common;
+
+enum Trial {
+    Audit(PathBuf),
+    Viscosity(PathBuf),
+    Common(common::Ledger),
+}
+
+impl Trial {
+    fn parse(args: &[String]) -> Result<(Option<Self>, &[String])> {
+        let (ledger, path, rest) = match args {
+            [flag, mode, path, rest @ ..] if flag == "--common-viscosity" => {
+                (Some(mode.as_str()), path, rest)
+            }
+            [flag, path, rest @ ..]
+                if matches!(flag.as_str(), "--audit-faces" | "--entropy-viscosity") =>
+            {
+                (None, path, rest)
+            }
+            _ => return Ok((None, args)),
+        };
+        // The paired audit also publishes restart.chk at the first stop.
+        // Its atomic rename would replace a ledger with that name.
+        let path = PathBuf::from(path);
+        let extension = path.extension().unwrap_or_default();
+        if path.file_name().is_none() || extension.eq_ignore_ascii_case("chk") {
+            return Err("expected a fresh trial ledger distinct from checkpoints".into());
+        }
+        let trial = match ledger {
+            Some(mode) => Self::Common(common::Ledger::new(mode, path)?),
+            None if args[0] == "--audit-faces" => Self::Audit(path),
+            None => Self::Viscosity(path),
+        };
+        Ok((Some(trial), rest))
+    }
+}
 
 struct Slabs {
+    trial: Option<Trial>,
+    paired: bool,
     face: FaceReconstruction3,
     n: usize,
     eps: f64,
@@ -52,8 +96,39 @@ impl Slabs {
 }
 
 impl Execution for Slabs {
+    fn gravity(&self) -> Gravity {
+        if self.paired {
+            Gravity::PairedLayer
+        } else {
+            Gravity::Layer
+        }
+    }
+
+    fn first_step_only(&self) -> bool {
+        matches!(self.trial, Some(Trial::Viscosity(_)))
+    }
+
+    fn common_epoch(&self) -> Option<&dyn coupled::CommonEpoch> {
+        match &self.trial {
+            Some(Trial::Common(ledger)) => Some(ledger),
+            _ => None,
+        }
+    }
+
     fn reconstruction(&self) -> FaceReconstruction3 {
         self.face
+    }
+
+    fn hydro(&self, gas: &mut PeriodicMhd3, dt: f64) -> Result<StepReport3> {
+        match &self.trial {
+            None => gas.step(dt),
+            Some(Trial::Audit(path)) => face_audit::advance(path, self.n, self.face, gas, dt),
+            Some(Trial::Viscosity(path)) if self.paired && self.eps == 1. / 16. => {
+                viscosity::advance(path, self.n, self.face, gas, dt)
+            }
+            Some(Trial::Viscosity(_)) => Err("viscosity requires the paired layer control".into()),
+            Some(Trial::Common(ledger)) => ledger.hydro(gas, dt),
+        }
     }
 
     fn field(&self, _mesh: &ParticleMesh, list: &[Point]) -> Result<Field> {
@@ -102,21 +177,40 @@ pub(super) fn run(args: &[String]) -> Result<()> {
         }
         _ => (FaceReconstruction3::CartesianDriftHlld, args),
     };
+    let (paired, args) = match args {
+        [flag, rest @ ..] if flag == "--paired-impulse" => (true, rest),
+        _ => (false, args),
+    };
+    let (trial, args) = Trial::parse(args)?;
     let [side, steps, length, tail @ ..] = args else {
         return Err(
-            "expected [--limited-linear] SIDE STEPS EPS and optional segment or resume flags"
+            "expected [--limited-linear] [--paired-impulse] [--audit-faces FILE | --entropy-viscosity FILE | --common-viscosity full|scaled FILE] SIDE STEPS EPS and optional segment or resume flags"
                 .into(),
         );
     };
     let n: usize = side.parse()?;
     let count: usize = steps.parse()?;
     let eps: f64 = length.parse()?;
-    // The finer spatial comparison keeps the physical smoothing fixed.
-    if !(matches!(n, 8 | 16) || (n == 32 && eps == 1. / 16.))
-        || !matches!(count, 192 | 384)
-        || ![1. / 8., 1. / 16., 1. / 32.].contains(&eps)
-    {
+    // Extended clocks and 64³ are confined to the unrestartable
+    // common-epoch trial. All earlier layer controls keep their limits.
+    let supported = match &trial {
+        Some(Trial::Common(ledger)) => {
+            use coupled::CommonEpoch;
+            paired && eps == 1. / 16. && ledger.last_step(n, count).is_some()
+        }
+        _ => {
+            (matches!(n, 8 | 16) || (n == 32 && eps == 1. / 16.))
+                && matches!(count, 192 | 384)
+                && [1. / 8., 1. / 16., 1. / 32.].contains(&eps)
+        }
+    };
+    if !supported {
         return Err("unsupported layer controls".into());
+    }
+    if matches!(trial, Some(Trial::Viscosity(_) | Trial::Audit(_)))
+        && (!paired || eps != 1. / 16. || tail != ["--stop-at-step", "1"])
+    {
+        return Err("layer trial requires the paired first step at epsilon 1/16".into());
     }
     // The setup still allocates the same PM plan as the comparison.
     // Slabs::field never evaluates that plan or an octree.
@@ -133,7 +227,16 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     .map(str::to_owned)
     .to_vec();
     input.extend_from_slice(tail);
-    coupled::run(&input, &Slabs { n, eps, face })
+    coupled::run(
+        &input,
+        &Slabs {
+            trial,
+            n,
+            eps,
+            face,
+            paired,
+        },
+    )
 }
 
 #[cfg(test)]
@@ -142,8 +245,140 @@ mod tests {
     use cosmology::{EntityId, ParticleId};
 
     #[test]
+    fn trial_ledgers_reject_checkpoint_paths() -> Result<()> {
+        for flag in ["--audit-faces", "--entropy-viscosity"] {
+            for path in ["restart.chk", "./restart.CHK", "dir/end.chk", ""] {
+                let args = [flag, path, "8"].map(str::to_owned);
+                assert!(Trial::parse(&args).is_err(), "{flag} {path}");
+            }
+            let args = [flag, "restart.chk.flux", "8"].map(str::to_owned);
+            let (trial, rest) = Trial::parse(&args)?;
+            assert_eq!(rest, ["8"]);
+            let path = match trial.unwrap() {
+                Trial::Audit(path) if flag == "--audit-faces" => path,
+                Trial::Viscosity(path) if flag == "--entropy-viscosity" => path,
+                _ => panic!("wrong ledger for {flag}"),
+            };
+            assert_eq!(path, PathBuf::from("restart.chk.flux"));
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn paired_impulse_preserves_transport_and_seals_the_restart() -> Result<()> {
+        use std::{collections::BTreeMap, fs};
+        let root = std::env::temp_dir().join(format!("c2-layer-pair-{}", std::process::id()));
+        fs::create_dir(&root)?;
+        let run = |paired, label: &str, stop: &str, resume: Option<&str>| -> Result<String> {
+            let model = Slabs {
+                trial: None,
+                paired,
+                face: FaceReconstruction3::CartesianDriftHlld,
+                n: 8,
+                eps: 1. / 16.,
+            };
+            let mut args = [
+                "crossing",
+                "8",
+                "64",
+                "192",
+                "0",
+                "--face-work",
+                "--stop-at-step",
+                stop,
+            ]
+            .map(str::to_owned)
+            .to_vec();
+            if let Some(from) = resume {
+                let file = root.join(from).join("restart.chk");
+                args.extend([
+                    "resume".to_owned(),
+                    file.to_str().ok_or("invalid path")?.to_owned(),
+                ]);
+            }
+            let directory = root.join(label);
+            fs::create_dir(&directory)?;
+            let mut trace = Vec::new();
+            coupled::run_in(&args, &model, &directory, &mut trace)?;
+            Ok(String::from_utf8(trace)?)
+        };
+        let row = |trace: &str| -> BTreeMap<String, f64> {
+            let mut lines = trace.lines();
+            let header = lines.next().unwrap();
+            let data = lines.nth(1).unwrap();
+            header
+                .split(',')
+                .map(str::to_owned)
+                .zip(data.split(',').map(|v| v.parse().unwrap()))
+                .collect()
+        };
+        let old = row(&run(false, "old", "1", None)?);
+        // Even in this same executable a TreePM reader must reject the layer image.
+        let args = ["crossing", "8", "64", "192", "0", "--face-work"].map(str::to_owned);
+        let (tree, _) = coupled::Setup::parse(&args)?;
+        let bytes = fs::read(root.join("old/restart.chk"))?;
+        let err = coupled::State::restore(tree, &bytes)
+            .err()
+            .expect("TreePM accepted an unpaired layer checkpoint");
+        assert!(
+            err.to_string()
+                .contains("wrong coupled checkpoint protocol")
+        );
+        let new = row(&run(true, "new", "1", None)?);
+        assert!(!old.contains_key("impulse_change_l1"));
+        for key in [
+            "a",
+            "gas_energy",
+            "gas_work",
+            "face_work",
+            "mass_transport",
+            "dm_kinetic",
+            "layer_energy",
+        ] {
+            assert_eq!(old[key], new[key], "{key}");
+        }
+        for i in 0..8 {
+            for name in ["rho", "dm_x", "dm_q"] {
+                let key = format!("{name}_{i}");
+                assert_eq!(old[&key], new[&key], "{key}");
+            }
+        }
+        assert!(new["impulse_change_l1"] > 0. && new["original_heat_l1"] > 1e-14);
+        assert!(new["corrected_heat_l1"] < 1e-14 && new["impulse_imbalance_l1"] < 1e-14);
+        assert!(new["momentum"] < 1e-10 && new["min_p"] > 0.);
+        assert!((new["gas_work"] - new["face_work"]).abs() < 1e-11);
+        for (paired, from) in [(true, "old"), (false, "new")] {
+            let err = run(paired, &format!("reject-{from}"), "2", Some(from)).unwrap_err();
+            assert!(
+                err.to_string()
+                    .contains("wrong coupled checkpoint protocol")
+            );
+        }
+        let full = run(true, "full", "2", None)?;
+        let replay = run(true, "replay", "2", Some("new"))?;
+        assert_eq!(full.lines().last(), replay.lines().last());
+        assert_eq!(
+            fs::read(root.join("full/restart.chk"))?,
+            fs::read(root.join("replay/restart.chk"))?
+        );
+        fs::remove_dir_all(&root)?;
+        println!(
+            "PAIRED {} {} {} {} {} {}",
+            new["original_heat_l1"],
+            new["corrected_heat_l1"],
+            new["closing_impulse_l1"],
+            new["impulse_change_l1"],
+            new["impulse_imbalance_l1"],
+            new["min_p"]
+        );
+        Ok(())
+    }
+
+    #[test]
     fn only_a_transversely_uniform_catalogue_can_use_layer_gravity() -> Result<()> {
         let model = Slabs {
+            trial: None,
+            paired: false,
             face: FaceReconstruction3::CartesianDriftHlld,
             n: 8,
             eps: 1. / 16.,

@@ -1,0 +1,6 @@
+test_seed_stresses (__main__.Onset.test_seed_stresses) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.030s
+
+OK

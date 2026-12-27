@@ -1,0 +1,6 @@
+test_slab_budget_columns_and_incomplete_history (test_reduce.Diagnostics.test_slab_budget_columns_and_incomplete_history) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

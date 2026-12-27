@@ -1,0 +1,6 @@
+test_brackets (__main__.Portable.test_brackets) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

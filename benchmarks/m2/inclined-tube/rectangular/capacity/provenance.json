@@ -1,0 +1,674 @@
+{
+  "binaries": {
+    "inclined-tube": "7c86e5706677db2ccd873a8bb473a3e49532e93967cdf2aa4d3a2d7cdb5de62f",
+    "inclined-tube-tests": "4541aca909b0af5616108935583aeb7ff501d6f05812c750b6660477169d8eea",
+    "mhd_vector_pot": "d599e62d1625221f12adb05d8f93569da0d2eeab86c9f44d73570efbc99c9570"
+  },
+  "build_job": "612916",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "17248ada24e6e2df10d58cfebb309e3da4d21601",
+  "runs": {
+    "archived_frame_limits": {
+      "archived_sha256": "0c010a497f18d3a188cfc7eca401d9fd3b59ec129584a9bbd450d381bf8b3a5f",
+      "args": [
+        "python3",
+        "-B",
+        "test_rectangular.py",
+        "Rectangular.test_archived_frame_limits",
+        "-v"
+      ],
+      "command_sha256": "7da4eaef715e6b71e60870d65b4079a4caab1d2710794c56fd68e090238ff2a2",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:29:30 AM UTC 2026",
+      "group": "rect27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "rectangular.py": "0e341e6b5a0b01b13b8cee7dd422200cdfadbfb9579cf867026ff00e8e77e787",
+        "test_rectangular.py": "b45c1cb60f81aa11b9f872d3b0ac36c8e8b8a171c76427c230042b1889eb1800"
+      },
+      "memory": "1Gi",
+      "name": "om26-rect27p-archived-frame-limits.1",
+      "output_sha256": "0c010a497f18d3a188cfc7eca401d9fd3b59ec129584a9bbd450d381bf8b3a5f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:29:30 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "bad_fourier": {
+      "archived_sha256": "2176b9c7ed60c335457ec305e850211acf7abed3f1c4322100092560b668cf01",
+      "args": [
+        "python3",
+        "-B",
+        "test_rectangular.py",
+        "Rectangular.test_bad_fourier",
+        "-v"
+      ],
+      "command_sha256": "a7603690ff7da32c325a2de2012c5b4328d7e86adb84a2a7d7bfe731e6f8f5c2",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:29:26 AM UTC 2026",
+      "group": "rect27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "rectangular.py": "0e341e6b5a0b01b13b8cee7dd422200cdfadbfb9579cf867026ff00e8e77e787",
+        "test_rectangular.py": "b45c1cb60f81aa11b9f872d3b0ac36c8e8b8a171c76427c230042b1889eb1800"
+      },
+      "memory": "1Gi",
+      "name": "om26-rect27p-bad-fourier.1",
+      "output_sha256": "2176b9c7ed60c335457ec305e850211acf7abed3f1c4322100092560b668cf01",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:29:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "boost": {
+      "archived_sha256": "25342ae6cac16522e32aa7b1e0d0ba810845c56bd4649f856f74ef65ab48e9ac",
+      "args": [
+        "python3",
+        "-B",
+        "test_rectangular.py",
+        "Rectangular.test_boost",
+        "-v"
+      ],
+      "command_sha256": "f46d2838994f3ccb485d8acaaf6fc776e00a42c3a63969173a5153df85560305",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:29:34 AM UTC 2026",
+      "group": "rect27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "rectangular.py": "0e341e6b5a0b01b13b8cee7dd422200cdfadbfb9579cf867026ff00e8e77e787",
+        "test_rectangular.py": "b45c1cb60f81aa11b9f872d3b0ac36c8e8b8a171c76427c230042b1889eb1800"
+      },
+      "memory": "1Gi",
+      "name": "om26-rect27p-boost.1",
+      "output_sha256": "25342ae6cac16522e32aa7b1e0d0ba810845c56bd4649f856f74ef65ab48e9ac",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:29:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "isolated_methods_and_endpoints": {
+      "archived_sha256": "cfd53184ddea6451ac65fafa2353aad0e9e324a99b0ada4ad6c8395f9a08910b",
+      "args": [
+        "./solver",
+        "faces::tests::isolated_methods_and_endpoints",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d56d18b358b3ea4604dcfbc58f5d21cf3878b36883e96f76d1791ae478d2cd0e",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:33:35 AM UTC 2026",
+      "group": "rect27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "4541aca909b0af5616108935583aeb7ff501d6f05812c750b6660477169d8eea"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27e-isolated-methods-and-endpoints.1",
+      "output_sha256": "d5c75142cd61ba72fc7870536c753e91e67e4f1b798beb473951e92ba1437a53",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:33:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "periodic_jump_counts_and_thresholds": {
+      "archived_sha256": "6acd69d8667fb763793c8d968cc360b8bc6b10069e85ac719b8b7f7488b28be1",
+      "args": [
+        "./solver",
+        "faces::tests::periodic_jump_counts_and_thresholds",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c6e319b5ff14b696e2758a69b92d83768ed22394b8a5338c74f583222b6f64fb",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:33:20 AM UTC 2026",
+      "group": "rect27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "4541aca909b0af5616108935583aeb7ff501d6f05812c750b6660477169d8eea"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27e-periodic-jump-counts-and-thresholds.1",
+      "output_sha256": "bdaab15b48c105a71ecdc48418c438df75b3760c5b3fc8f37ea8a6d874f60eb1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:33:20 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "periodic_screen_matches_cg_on_shuffled_owners": {
+      "archived_sha256": "e1b31d6eaa0f587f543c464c5eedbdd92cdc0e1bf5b1178cb73dfc2af1db4e5d",
+      "args": [
+        "./solver",
+        "moving3::projection::tests::periodic_screen_matches_cg_on_shuffled_owners",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "78c8a0c9ba78d0fd0f9545efeb813e00470ca7c5a675d2c7d5ebba00f5c1c6f9",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:34:00 AM UTC 2026",
+      "group": "rect27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d599e62d1625221f12adb05d8f93569da0d2eeab86c9f44d73570efbc99c9570"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27t-periodic-screen-matches-cg-on-shuffled-owners.1",
+      "output_sha256": "474eb3ec5ff88ce3f951a22b1b5a739befb6582c5bd3db740548c3a3f331923a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:33:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "periodic_screen_rejects_mismatched_sparse_rows": {
+      "archived_sha256": "0352da63ef0381b104e754173933a895775e467a4fc0c73a401d0fe9a3ae4cdf",
+      "args": [
+        "./solver",
+        "moving3::projection::tests::periodic_screen_rejects_mismatched_sparse_rows",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e808153de1ad65b54e16ef5ea5f441919685a056016403631fd4de32da6eb20f",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:34:04 AM UTC 2026",
+      "group": "rect27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d599e62d1625221f12adb05d8f93569da0d2eeab86c9f44d73570efbc99c9570"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27t-periodic-screen-rejects-mismatched-sparse-rows.1",
+      "output_sha256": "12e5fd710cd70869022ff081f0039c74700c9a63ef086e781fe033190a166b48",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:34:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "receipt": {
+      "archived_sha256": "3a1180afe2e7aa29d8fc17ac08061160b0a16456f7ddf05ce7d89c221944a1bc",
+      "args": [
+        "python3",
+        "-B",
+        "test_rectangular.py",
+        "Rectangular.test_receipt",
+        "-v"
+      ],
+      "command_sha256": "6c68f311261026e7b94d5fb8c1d6fde9fdb98d9ffd55ef56e0fdae44be6113fc",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:29:43 AM UTC 2026",
+      "group": "rect27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "rectangular.py": "0e341e6b5a0b01b13b8cee7dd422200cdfadbfb9579cf867026ff00e8e77e787",
+        "test_rectangular.py": "b45c1cb60f81aa11b9f872d3b0ac36c8e8b8a171c76427c230042b1889eb1800"
+      },
+      "memory": "1Gi",
+      "name": "om26-rect27p-receipt.1",
+      "output_sha256": "3a1180afe2e7aa29d8fc17ac08061160b0a16456f7ddf05ce7d89c221944a1bc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:29:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "rectangular_plan_checks_coordinates_and_volume": {
+      "archived_sha256": "bf56294cc835f8962aec8953572a28add53fccb95853d1f719b28802a81aef22",
+      "args": [
+        "./solver",
+        "moving3::projection::spectral::rectangular::rectangular_plan_checks_coordinates_and_volume",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f1d45903c7de896cc19af9853a1a692077afe32e20b0e4eece60359711eef933",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:34:06 AM UTC 2026",
+      "group": "rect27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d599e62d1625221f12adb05d8f93569da0d2eeab86c9f44d73570efbc99c9570"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27t-rectangular-plan-checks-coordinates-and-volume.1",
+      "output_sha256": "e20119e202a5588dc43243b21f0c0951d47dbbb9224b97a8b4d49a9b48d82dfe",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:34:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rectangular_screen_matches_iterative_shuffled_owners": {
+      "archived_sha256": "ed673f53cb59fd36da001693715b44101c8052fb8193c86eeabbc55d1c2b6e4e",
+      "args": [
+        "./solver",
+        "moving3::projection::spectral::rectangular::rectangular_screen_matches_iterative_shuffled_owners",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a0cbb2a846f8065ad73a9a28e3f5044105100e52fb2568878110861789a721c5",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:34:02 AM UTC 2026",
+      "group": "rect27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d599e62d1625221f12adb05d8f93569da0d2eeab86c9f44d73570efbc99c9570"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27t-rectangular-screen-matches-iterative-shuffled-owners.1",
+      "output_sha256": "664d96afb36c748c2d11ae4ace6539f0557e6fd1fc6462cb84d64ade1faeb7a6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:34:02 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rectangular_strip_restart_and_screen_scale": {
+      "archived_sha256": "e1e2d31e5f150dff4ff10620fc29c71f62bfd4c2b09c36cd43d0bd464cd5b65b",
+      "args": [
+        "./solver",
+        "moving3::projection::strips::rectangular_strip_restart_and_screen_scale",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "529cab82f81b93fdf37343e239966e01c27fb696af2008fc558d0759384b31e3",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:33:58 AM UTC 2026",
+      "group": "rect27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d599e62d1625221f12adb05d8f93569da0d2eeab86c9f44d73570efbc99c9570"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27t-rectangular-strip-restart-and-screen-scale.1",
+      "output_sha256": "2f652bafa2d35f98b6f823458c95f18731905e041c63414a073d0d388b38fb8c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:33:57 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rectangular_tiles_match_one_and_four_threads": {
+      "archived_sha256": "dd642fa12b3da9fe182769298afd41f316ae809a6afcb7f3cb9134bf7cbfd606",
+      "args": [
+        "./solver",
+        "moving3::projection::spectral::rectangular::rectangular_tiles_match_one_and_four_threads",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f5b51b1c3c4af87895cfbb47897be946e721dd05a5e9adf4edac69e47e1941fe",
+      "cpu": 4,
+      "end": "Sun Dec 27 08:33:55 AM UTC 2026",
+      "group": "rect27f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d599e62d1625221f12adb05d8f93569da0d2eeab86c9f44d73570efbc99c9570"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27f-rectangular-tiles-match-one-and-four-threads.1",
+      "output_sha256": "607b6a749367cc1c3823455a2e7db5339b1c82e01671cd8ccff81eb7f44c6a60",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:33:55 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "registered_rectangular_inputs": {
+      "archived_sha256": "652367d5bfe8a6402bebb0ab0fadf22d56d669a2427ec2cacec40ca40a45a3fb",
+      "args": [
+        "./solver",
+        "tests::registered_rectangular_inputs",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9aa7b031df69262f86f809fdd1ccdaa5692d5e95ae1db446bdc458713ce3d027",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:33:08 AM UTC 2026",
+      "group": "rect27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "4541aca909b0af5616108935583aeb7ff501d6f05812c750b6660477169d8eea"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27e-registered-rectangular-inputs.1",
+      "output_sha256": "f322e945ad0199c7752bec9e51b9952e6de57b8383cad0f56ef437e573f3759c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:33:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "seed-16": {
+      "archived_sha256": "10bd8e1ed74a974432ae5c2cab30a72e1ae102bb3fcc40aba90d812fd51ad9c4",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "rectangular",
+        "seed",
+        "16",
+        "4"
+      ],
+      "command_sha256": "014fcc50a76985272b4a1ae545d025b58f2b20414234b76b16e5d17db61cc3b5",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 08:34:57 AM UTC 2026",
+      "group": "rect27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7c86e5706677db2ccd873a8bb473a3e49532e93967cdf2aa4d3a2d7cdb5de62f"
+      },
+      "memory": "12Gi",
+      "name": "om26-rect27s-seed-16.1",
+      "output_sha256": "a0a95abfb87cc5fec5d4c65aa27a69263222282d04ddc5e66992757f7f12546b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "12884901888"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:34:56 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "seed-32": {
+      "archived_sha256": "2c32972b2d6e053c9c54b7a3724d39b4c6577344a17d0ec2021c0e4979443083",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "rectangular",
+        "seed",
+        "32",
+        "4"
+      ],
+      "command_sha256": "a25349a9784bb8fe40f4bd65625971fb742e9abbefb0e277a8859248db602920",
+      "cpu": 4,
+      "end": "Sun Dec 27 08:34:54 AM UTC 2026",
+      "group": "rect27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "7c86e5706677db2ccd873a8bb473a3e49532e93967cdf2aa4d3a2d7cdb5de62f"
+      },
+      "memory": "12Gi",
+      "name": "om26-rect27s-seed-32.1",
+      "output_sha256": "2c32972b2d6e053c9c54b7a3724d39b4c6577344a17d0ec2021c0e4979443083",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "12884901888"
+      ],
+      "return_code": 1,
+      "start": "Sun Dec 27 08:34:54 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "seed_identity": {
+      "archived_sha256": "b09a518751b3fab21eb64a32353976c1af71d800e7b365f29e7d7440bccd798e",
+      "args": [
+        "python3",
+        "-B",
+        "test_rectangular.py",
+        "Rectangular.test_seed_identity",
+        "-v"
+      ],
+      "command_sha256": "bcd770338d3bf5c5d9ba5f0294db8a690b10f3a85fb785492611e38f1ab0c68b",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:29:24 AM UTC 2026",
+      "group": "rect27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "rectangular.py": "0e341e6b5a0b01b13b8cee7dd422200cdfadbfb9579cf867026ff00e8e77e787",
+        "test_rectangular.py": "b45c1cb60f81aa11b9f872d3b0ac36c8e8b8a171c76427c230042b1889eb1800"
+      },
+      "memory": "1Gi",
+      "name": "om26-rect27p-seed-identity.1",
+      "output_sha256": "b09a518751b3fab21eb64a32353976c1af71d800e7b365f29e7d7440bccd798e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:29:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "stage_eligibility": {
+      "archived_sha256": "8ce2341aab5d64150dfc86512348a86940bb0c5bae5fee87e3220863bf8a5662",
+      "args": [
+        "python3",
+        "-B",
+        "test_rectangular.py",
+        "Rectangular.test_stage_eligibility",
+        "-v"
+      ],
+      "command_sha256": "f7a5e97f07d60ab678749f46ded88754c749bbb85861f4465f1e4748406f6de9",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:29:28 AM UTC 2026",
+      "group": "rect27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "rectangular.py": "0e341e6b5a0b01b13b8cee7dd422200cdfadbfb9579cf867026ff00e8e77e787",
+        "test_rectangular.py": "b45c1cb60f81aa11b9f872d3b0ac36c8e8b8a171c76427c230042b1889eb1800"
+      },
+      "memory": "1Gi",
+      "name": "om26-rect27p-stage-eligibility.1",
+      "output_sha256": "8ce2341aab5d64150dfc86512348a86940bb0c5bae5fee87e3220863bf8a5662",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:29:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "translation": {
+      "archived_sha256": "080696e5845931e2160c04afb37dc975996a83b22599037d3cbfedd8c9dabebc",
+      "args": [
+        "python3",
+        "-B",
+        "test_rectangular.py",
+        "Rectangular.test_translation",
+        "-v"
+      ],
+      "command_sha256": "5aa10ba7c390f00181f6aa3308233875be861eaf51c5f3f5e806f7472f2bfcf6",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:29:32 AM UTC 2026",
+      "group": "rect27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "rectangular.py": "0e341e6b5a0b01b13b8cee7dd422200cdfadbfb9579cf867026ff00e8e77e787",
+        "test_rectangular.py": "b45c1cb60f81aa11b9f872d3b0ac36c8e8b8a171c76427c230042b1889eb1800"
+      },
+      "memory": "1Gi",
+      "name": "om26-rect27p-translation.1",
+      "output_sha256": "080696e5845931e2160c04afb37dc975996a83b22599037d3cbfedd8c9dabebc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:29:32 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "tube_curl_has_azimuthal_orientation": {
+      "archived_sha256": "03f203562c974c22b9a93f497491571c2e5a71f86a85d8d9a821679767c96e2d",
+      "args": [
+        "./solver",
+        "tests::tube_curl_has_azimuthal_orientation",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a1400f4b673c2837329ae42320f1697e8bc054b1d604d0d4156239812e96ea7a",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:33:43 AM UTC 2026",
+      "group": "rect27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "4541aca909b0af5616108935583aeb7ff501d6f05812c750b6660477169d8eea"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27e-tube-curl-has-azimuthal-orientation.1",
+      "output_sha256": "6c0e768f01cab23ece945e5597ac11e897e7562e0a86efbd18bc32894eb09475",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:33:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "tube_periods_axis_and_return": {
+      "archived_sha256": "f254d3c90361bf06a1e395acd9107b4d90178e9557f2e0d8c376e76f1116cc61",
+      "args": [
+        "./solver",
+        "tests::tube_periods_axis_and_return",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "2872814560cfcfd8764b0f6a70689549550d55d13769978d9d8fc2fc10615a16",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:33:53 AM UTC 2026",
+      "group": "rect27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "4541aca909b0af5616108935583aeb7ff501d6f05812c750b6660477169d8eea"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27e-tube-periods-axis-and-return.1",
+      "output_sha256": "f30a695be3ce4199ff4fae4bca1f729ce678d2fe9d1c1943ab9bd3f9609b7aeb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:33:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "unequal_lengths_match_an_impulse_and_invert": {
+      "archived_sha256": "2bc2c63b95d3b59fe29c0d9ffa9c4c9fde5fda59c501ba5cb85093e01a55eec0",
+      "args": [
+        "./solver",
+        "moving3::projection::spectral::rectangular::unequal_lengths_match_an_impulse_and_invert",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "4d34c489847089ec318a75e15718cb93bf2c8474a4daec6c77c2cf60e51e10c0",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:34:08 AM UTC 2026",
+      "group": "rect27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d599e62d1625221f12adb05d8f93569da0d2eeab86c9f44d73570efbc99c9570"
+      },
+      "memory": "2Gi",
+      "name": "om26-rect27t-unequal-lengths-match-an-impulse-and-invert.1",
+      "output_sha256": "ae97e35e806eea38a3c11d3c71b59f05cb8e0391a5c9559daa603aadeee0296d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:34:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "758da9275788cd1a91b383f9024b98c907516321e5f04e716e384286ff04d04e"
+}

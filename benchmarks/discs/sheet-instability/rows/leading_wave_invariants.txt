@@ -1,0 +1,6 @@
+test_leading_wave_invariants (__main__.SheetChecks.test_leading_wave_invariants) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+OK

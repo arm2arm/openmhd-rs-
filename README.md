@@ -2,7 +2,7 @@
 
 **Vector-potential magnetohydrodynamics on Voronoi meshes, in Rust.**
 
-[Development status](docs/DEVELOPMENT_STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Methods paper](paper/final/main.pdf)
+[Development status](docs/DEVELOPMENT_STATUS.md) · [Architecture](docs/architecture/README.md) · [Roadmap](docs/ROADMAP.md) · [Methods paper](paper/final/main.pdf)
 
 **26 December 2026.** All twelve [full-period Alfvén wave families](benchmarks/m2/deforming-ladder/c4/README.md)
 meet their registered limits on fixed, rigidly moving and prescribed deforming 3D meshes.
@@ -43,7 +43,15 @@ resolve a discrepancy on the coarse grids. At 96 and 144 planes the
 transverse energy agrees within 2.65% for a short disturbance. This
 model has no dust or vertical outflow.
 
-The [roadmap](docs/ROADMAP.md) records 120 of 142 items checked, including
+The [adiabatic sheet](benchmarks/discs/sheet-instability/RESULTS.md)
+passes the linear growth and leading-wave checks. [Explicit transport](benchmarks/discs/sheet-transport/RESULTS.md)
+accounts for seam work and heat. The separate nonmagnetic solver passes
+[joint gas and dust gravity](benchmarks/discs/joint-gravity/RESULTS.md),
+[prescribed vertical support](benchmarks/discs/dust-support/RESULTS.md)
+and [two self-gravitating profile checks](benchmarks/discs/joint-vertical/RESULTS.md).
+Nonlinear saturation and turbulent settling remain open.
+
+The [roadmap](docs/ROADMAP.md) records 130 of 142 items checked, including
 all 92 core and release decisions. The remaining items cover discs and
 cosmology. The [knowledge graph](docs/KNOWLEDGE_GRAPH.md) links the methods
 to their citations and records the development history.

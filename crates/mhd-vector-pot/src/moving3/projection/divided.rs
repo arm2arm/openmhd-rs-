@@ -25,6 +25,7 @@ impl ScreenedCurl {
         own: Range<usize>,
         mine: Option<Vec<BTreeMap<usize, Vec3>>>,
         method: InductionCorrection3,
+        width: Vec3,
     ) -> Result<Option<Self>> {
         let good = peers::agree(mine.is_some());
         let Some(mine) = mine.filter(|_| good) else {
@@ -89,7 +90,8 @@ impl ScreenedCurl {
         if diagonal.len() != count {
             return Err("incomplete diagonal of a divided matrix".into());
         }
-        let mut part = Self::with_screen(volumes.to_vec(), rows, transpose, diagonal, method)?;
+        let mut part =
+            Self::with_screen(volumes.to_vec(), rows, transpose, diagonal, method, width)?;
         part.divided = Some(own);
         Ok(Some(part))
     }

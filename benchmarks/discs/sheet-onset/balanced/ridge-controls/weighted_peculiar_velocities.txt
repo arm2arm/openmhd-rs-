@@ -1,0 +1,6 @@
+test_weighted_peculiar_velocities (__main__.Ridges.test_weighted_peculiar_velocities) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

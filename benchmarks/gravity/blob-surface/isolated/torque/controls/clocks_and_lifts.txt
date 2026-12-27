@@ -1,0 +1,6 @@
+test_clocks_and_lifts (__main__.Torque.test_clocks_and_lifts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+OK

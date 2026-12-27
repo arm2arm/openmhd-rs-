@@ -1,0 +1,5 @@
+
+running 1 test
+test coupled::tests::uniform_expansion_keeps_comoving_pressure_and_centroids ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.03s

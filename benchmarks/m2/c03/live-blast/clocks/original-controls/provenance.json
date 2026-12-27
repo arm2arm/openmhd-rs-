@@ -1,0 +1,229 @@
+{
+  "revision": "fc48792bd944458100f8c8fb730c57783e4f0cff",
+  "runs": {
+    "divergence": {
+      "archived_sha256": "aaf101a9c00bd993c9ad0b093aa87afbf8c04e21d9c83032104337d143fc229c",
+      "args": [
+        "python3",
+        "-B",
+        "test_live_blast.py",
+        "LiveBlast.test_divergence",
+        "-v"
+      ],
+      "command_sha256": "26d2567c3adabfbcb7c911876fff56747043ff89985f1f75f5d3d4c276ad76cb",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:22 AM UTC 2026",
+      "group": "hbl27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "live_blast.py": "757cabef4e1025087a296a1fec615dc08f768999c8fb1b250b882f8b464d1eb7",
+        "test_live_blast.py": "2ebc60108db68bcdf9c387317f9ec911dd078c1baa0a80cb1ef470bd486a6c05"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27p-divergence.1",
+      "output_sha256": "aaf101a9c00bd993c9ad0b093aa87afbf8c04e21d9c83032104337d143fc229c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:22 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "hex_clock": {
+      "archived_sha256": "6c5ca6170a06c261d4a0dfbdbc4921caee5f515cb53c0684e98889e6e6966152",
+      "args": [
+        "python3",
+        "-B",
+        "test_live_blast.py",
+        "LiveBlast.test_hex_clock",
+        "-v"
+      ],
+      "command_sha256": "89e26ef1de6f6ac7448961060e8e736113b544e551d8f5eea06b3b354649648c",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:06 AM UTC 2026",
+      "group": "hbl27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "live_blast.py": "757cabef4e1025087a296a1fec615dc08f768999c8fb1b250b882f8b464d1eb7",
+        "test_live_blast.py": "2ebc60108db68bcdf9c387317f9ec911dd078c1baa0a80cb1ef470bd486a6c05"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27p-hex-clock.1",
+      "output_sha256": "6c5ca6170a06c261d4a0dfbdbc4921caee5f515cb53c0684e98889e6e6966152",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "planes_and_wrap": {
+      "archived_sha256": "37aedadaef005847f23f35ad6edfc4a05a3ec9a84832bbfa9b9e63ea46147265",
+      "args": [
+        "python3",
+        "-B",
+        "test_live_blast.py",
+        "LiveBlast.test_planes_and_wrap",
+        "-v"
+      ],
+      "command_sha256": "f74705ef1273f024dcf60a1350dfc97162d55c32c2066d7a38189cc1e62298ea",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:17 AM UTC 2026",
+      "group": "hbl27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "live_blast.py": "757cabef4e1025087a296a1fec615dc08f768999c8fb1b250b882f8b464d1eb7",
+        "test_live_blast.py": "2ebc60108db68bcdf9c387317f9ec911dd078c1baa0a80cb1ef470bd486a6c05"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27p-planes-and-wrap.1",
+      "output_sha256": "37aedadaef005847f23f35ad6edfc4a05a3ec9a84832bbfa9b9e63ea46147265",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "polygon_pairs": {
+      "archived_sha256": "e922c8423e3dfd85d4f63ac3ff06816863b903838d0dda0d849498fff74f0749",
+      "args": [
+        "python3",
+        "-B",
+        "test_live_blast.py",
+        "LiveBlast.test_polygon_pairs",
+        "-v"
+      ],
+      "command_sha256": "6b8099d6a1094a3cb78cfd0d4c1c11ffcbd051d75775a80fc90083c60ff273f4",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:04 AM UTC 2026",
+      "group": "hbl27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "live_blast.py": "757cabef4e1025087a296a1fec615dc08f768999c8fb1b250b882f8b464d1eb7",
+        "test_live_blast.py": "2ebc60108db68bcdf9c387317f9ec911dd078c1baa0a80cb1ef470bd486a6c05"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27p-polygon-pairs.1",
+      "output_sha256": "e922c8423e3dfd85d4f63ac3ff06816863b903838d0dda0d849498fff74f0749",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "receipt": {
+      "archived_sha256": "7a6bc6c58b0e709464e6f49c0720e8a241b52ac7849b42f5439a8250cf3afd88",
+      "args": [
+        "python3",
+        "-B",
+        "test_live_blast.py",
+        "LiveBlast.test_receipt",
+        "-v"
+      ],
+      "command_sha256": "307f32da88fe808b128d652946d6979dfd94fa3878fe9c140723c304b8f92b22",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:20 AM UTC 2026",
+      "group": "hbl27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "live_blast.py": "757cabef4e1025087a296a1fec615dc08f768999c8fb1b250b882f8b464d1eb7",
+        "test_live_blast.py": "2ebc60108db68bcdf9c387317f9ec911dd078c1baa0a80cb1ef470bd486a6c05"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27p-receipt.1",
+      "output_sha256": "7a6bc6c58b0e709464e6f49c0720e8a241b52ac7849b42f5439a8250cf3afd88",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:20 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "restart": {
+      "archived_sha256": "36c03bfb1e3a08a44199950c83ee000a74bf1bea1a013726b30062ec1707644e",
+      "args": [
+        "python3",
+        "-B",
+        "test_live_blast.py",
+        "LiveBlast.test_restart",
+        "-v"
+      ],
+      "command_sha256": "3fa92e03ca202bdac0c03f1e6762f14b55b37fcc35ec43b655302ce5b619608b",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:15 AM UTC 2026",
+      "group": "hbl27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "live_blast.py": "757cabef4e1025087a296a1fec615dc08f768999c8fb1b250b882f8b464d1eb7",
+        "test_live_blast.py": "2ebc60108db68bcdf9c387317f9ec911dd078c1baa0a80cb1ef470bd486a6c05"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27p-restart.1",
+      "output_sha256": "36c03bfb1e3a08a44199950c83ee000a74bf1bea1a013726b30062ec1707644e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "stage_budgets": {
+      "archived_sha256": "2498fcca820430e4fda6cc5852e8e2e868292fbc3d4f0c677bd380fbdf580dc6",
+      "args": [
+        "python3",
+        "-B",
+        "test_live_blast.py",
+        "LiveBlast.test_stage_budgets",
+        "-v"
+      ],
+      "command_sha256": "e86db1968ddf6707ea84adc5e4e6610d5afe7a2148eda64e966ac053a6715fad",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:14 AM UTC 2026",
+      "group": "hbl27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "live_blast.py": "757cabef4e1025087a296a1fec615dc08f768999c8fb1b250b882f8b464d1eb7",
+        "test_live_blast.py": "2ebc60108db68bcdf9c387317f9ec911dd078c1baa0a80cb1ef470bd486a6c05"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27p-stage-budgets.1",
+      "output_sha256": "2498fcca820430e4fda6cc5852e8e2e868292fbc3d4f0c677bd380fbdf580dc6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

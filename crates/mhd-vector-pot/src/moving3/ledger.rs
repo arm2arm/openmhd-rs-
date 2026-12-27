@@ -1,4 +1,8 @@
 //! Time-resolved exposure of the numerical face flux on accepted periodic Heun steps.
+mod entropy;
+pub use entropy::{CellEntropy3, FaceEntropy3, FaceEntropyLedger3};
+mod momentum;
+pub use momentum::{FaceMomentum3, HeunMomentumLedger3, MomentumRate3};
 mod ticks;
 use super::{AcceptedStages, Result};
 use moving_mesh::three_d::{

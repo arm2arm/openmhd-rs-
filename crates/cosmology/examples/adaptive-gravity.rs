@@ -2,6 +2,8 @@
 //! collisionless sources. See benchmarks/m4/adaptation/GRAVITY.md.
 #[path = "adaptive_gravity/contacts.rs"]
 mod contacts;
+#[path = "adaptive_gravity/entropy.rs"]
+mod entropy;
 #[path = "../../mhd-vector-pot/examples/adaptive_mesh/fixture.rs"]
 mod fixture;
 #[path = "adaptive_gravity/joint.rs"]
@@ -13,6 +15,8 @@ use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
 
 #[path = "adaptive_gravity/remap.rs"]
 mod remap;
+#[path = "adaptive_gravity/stream.rs"]
+mod stream;
 #[path = "adaptive_gravity/volume.rs"]
 mod volume;
 
@@ -105,6 +109,18 @@ fn execute(mode: &str, retain: bool) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [command, case, threads] = args.as_slice()
+        && command == "entropy"
+    {
+        return moving_mesh::parallel::with_threads(threads.parse()?, || entropy::run(case))?;
+    }
+    if let [command, mode, side, method, threads] = args.as_slice()
+        && command == "stream-volume"
+    {
+        return moving_mesh::parallel::with_threads(threads.parse()?, || {
+            stream::run(mode, side.parse()?, method)
+        })?;
+    }
     if let [mode, side, motion, clocks, force, threads] = args.as_slice() {
         let subdivisions = match mode.as_str() {
             "induction-grid" => Some(1),

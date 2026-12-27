@@ -1,0 +1,6 @@
+test_grid_control_rejections (__main__.SpinGrid.test_grid_control_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK

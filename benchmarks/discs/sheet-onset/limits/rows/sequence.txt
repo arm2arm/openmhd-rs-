@@ -1,0 +1,6 @@
+test_sequence (__main__.Limits.test_sequence) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK

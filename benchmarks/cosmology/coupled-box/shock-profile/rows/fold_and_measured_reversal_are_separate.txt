@@ -1,0 +1,6 @@
+test_fold_and_measured_reversal_are_separate (__main__.TestProfileReplay.test_fold_and_measured_reversal_are_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

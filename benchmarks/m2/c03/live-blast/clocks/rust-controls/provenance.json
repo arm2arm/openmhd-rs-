@@ -1,0 +1,224 @@
+{
+  "binaries": {
+    "m2c-c03-initial-tests": "97df5cf2a9a67ca167407a771dfc90452ef5c03e296a6a310e9c36fc5e581aa5"
+  },
+  "build_job": "612956",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "d649fd53776e7ca911b3ccbede94448c3c1efc31",
+  "runs": {
+    "analytic_blast_seed_and_boost": {
+      "archived_sha256": "69a0aa43add70f0a06201bc2deff92a3d7632e684c81bde767d526e465c9e9b6",
+      "args": [
+        "./solver",
+        "live_blast::tests::analytic_blast_seed_and_boost",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3b8a3b764645a01dc2253a60406b3ba9e83fc0333cb9c179ab227b7a9c6ec4d3",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:06:27 AM UTC 2026",
+      "group": "hbl27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "97df5cf2a9a67ca167407a771dfc90452ef5c03e296a6a310e9c36fc5e581aa5"
+      },
+      "memory": "2Gi",
+      "name": "om26-hbl27t-analytic-blast-seed-and-boost.1",
+      "output_sha256": "8ea7564df1232a799594180bac8d4b87daf6ecfb3d549ce0440afd47ac2c307c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:06:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "blast_checkpoint_identity": {
+      "archived_sha256": "6592d979f1665c8d5b3093eefd4a38442d3192b21dfa4c292008c09fc7f6f3c0",
+      "args": [
+        "./solver",
+        "live_blast::tests::blast_checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "462ddd76187c03f416a460f8ccc6283936068e05d0bd28afbf7177ed973a4a4a",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:06:30 AM UTC 2026",
+      "group": "hbl27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "97df5cf2a9a67ca167407a771dfc90452ef5c03e296a6a310e9c36fc5e581aa5"
+      },
+      "memory": "2Gi",
+      "name": "om26-hbl27t-blast-checkpoint-identity.1",
+      "output_sha256": "870ab008ea592bdb614cf93138aaab0bbd0d6e204ae5f4049755afdad75ad2bd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:06:29 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "half_clock_binds_the_restart": {
+      "archived_sha256": "a06bb163006a967cec31dbb7048a6baa7093e71fa35589fc5b8db652261b236f",
+      "args": [
+        "./solver",
+        "live_blast::tests::half_clock_binds_the_restart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "cb71809ea7114ce2f2d1c133f7c5c544d9460c113f0460ccfa86724cfa12e7d4",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:06:34 AM UTC 2026",
+      "group": "hbl27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "97df5cf2a9a67ca167407a771dfc90452ef5c03e296a6a310e9c36fc5e581aa5"
+      },
+      "memory": "2Gi",
+      "name": "om26-hbl27t-half-clock-binds-the-restart.1",
+      "output_sha256": "7c9d6960d02f89ce0255e7e3b78da9d31af32dec1c1ba2966046abbe7236e11f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:06:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "half_clock_matches_all_even_boundaries": {
+      "archived_sha256": "5107fde7b2cb50a401c39cff062dbf72f9badb243ea917f131d94ede7937caab",
+      "args": [
+        "./solver",
+        "live_blast::tests::half_clock_matches_all_even_boundaries",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "57bc613cb5e899385081383b9bdca02948a873feea28fe01d583b506afab26c0",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:06:34 AM UTC 2026",
+      "group": "hbl27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "97df5cf2a9a67ca167407a771dfc90452ef5c03e296a6a310e9c36fc5e581aa5"
+      },
+      "memory": "2Gi",
+      "name": "om26-hbl27t-half-clock-matches-all-even-boundaries.1",
+      "output_sha256": "1d0a125dac3fe33c1ab29d1f09210aad106542b6a9b491cafe1af25b5a5c72b7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:06:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "mass_frame_matches_independent_box_integrals_in_each_chart": {
+      "archived_sha256": "7f5f6265a6dc6a2cf19f3604f2ea21a704b100afe8b276127ad568f706703260",
+      "args": [
+        "./solver",
+        "tests::mass_frame_matches_independent_box_integrals_in_each_chart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "23547b86be04aeba08566458b138a6ed2cdcd9e82712d787895c8c6568fa102a",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:06:25 AM UTC 2026",
+      "group": "hbl27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "97df5cf2a9a67ca167407a771dfc90452ef5c03e296a6a310e9c36fc5e581aa5"
+      },
+      "memory": "2Gi",
+      "name": "om26-hbl27t-mass-frame-matches-independent-box-integrals-in-each-chart.1",
+      "output_sha256": "136167cfd310f794097160ad8bf98017ac2ab1f1e10b4462d6630ea42793369b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:06:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "planes_respond_to_pressure": {
+      "archived_sha256": "f130a61843d742cd3590d8f81c1275fdd6dd74ee18b95b9c9268c1ffecfa5a25",
+      "args": [
+        "./solver",
+        "live_blast::tests::planes_respond_to_pressure",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5fa69fbb55e608abc300bcba55d9db2c3109adbf53a39e93470d41084bdce04e",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:06:39 AM UTC 2026",
+      "group": "hbl27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "97df5cf2a9a67ca167407a771dfc90452ef5c03e296a6a310e9c36fc5e581aa5"
+      },
+      "memory": "2Gi",
+      "name": "om26-hbl27t-planes-respond-to-pressure.1",
+      "output_sha256": "42d0db873579f20c6ec3e3bfa56ca3c5713514c3a14da685386c7a08a2b10c8c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:06:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "registered_blast_cases": {
+      "archived_sha256": "289e99d9a24b54dd5bbc36bb966154f30bc417928e6cae723cad717536ee80d7",
+      "args": [
+        "./solver",
+        "live_blast::tests::registered_blast_cases",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "4ae48628604e45669b0ac7f211f55d8d380bea052213baf1e9a883df92b6f714",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:06:40 AM UTC 2026",
+      "group": "hbl27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "97df5cf2a9a67ca167407a771dfc90452ef5c03e296a6a310e9c36fc5e581aa5"
+      },
+      "memory": "2Gi",
+      "name": "om26-hbl27t-registered-blast-cases.1",
+      "output_sha256": "4c447cfab9ca3e84c355e54590a3ec21efd9f28224c2950fd20906c3b95d0719",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:06:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "e58cf1b10fa44e018b122d041eabec369b85b988e024fa0d1f21cdf19ea9fb0d"
+}

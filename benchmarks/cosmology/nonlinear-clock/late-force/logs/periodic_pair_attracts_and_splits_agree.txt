@@ -1,0 +1,6 @@
+test_periodic_pair_attracts_and_splits_agree (__main__.TestEwald.test_periodic_pair_attracts_and_splits_agree) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+OK

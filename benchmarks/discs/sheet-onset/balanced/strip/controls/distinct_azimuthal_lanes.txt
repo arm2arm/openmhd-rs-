@@ -1,0 +1,6 @@
+test_distinct_azimuthal_lanes (__main__.Compatibility.test_distinct_azimuthal_lanes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

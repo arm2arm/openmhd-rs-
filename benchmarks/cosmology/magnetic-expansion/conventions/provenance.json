@@ -1,0 +1,160 @@
+{
+  "revision": "c59845356e98893755bbaaa5460cb2ee880fe550",
+  "runs": {
+    "flux_factors": {
+      "archived_sha256": "2476ee06bc315b0c5ed6e9934848360d2f7e9f38053d7997bae12d88d1558f26",
+      "args": [
+        "python3",
+        "-B",
+        "test_conventions.py",
+        "Conventions.test_flux_factors",
+        "-v"
+      ],
+      "command_sha256": "bedd5a089d378e82b835256f53a3a8871c448e6a1ce1a8fcaed9327a69653c98",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:59:50 AM UTC 2026",
+      "group": "flx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_conventions.py": "7012892bfcf563fa2aa784f39f99cf71dac9720bc08a7eed506b3fd2a7c37566"
+      },
+      "memory": "1Gi",
+      "name": "om26-flx27p-flux-factors.1",
+      "output_sha256": "2476ee06bc315b0c5ed6e9934848360d2f7e9f38053d7997bae12d88d1558f26",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:59:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "fluxes": {
+      "archived_sha256": "1283bb5e1bd3cb80895d0f23733afd98e81e5459c2f55d12a324834be9aedbd5",
+      "args": [
+        "python3",
+        "-B",
+        "test_conventions.py",
+        "Conventions.test_fluxes",
+        "-v"
+      ],
+      "command_sha256": "10cff45b29cc50e606807014c8768c3836d513baf957f0a31b8cc2ae7c28d78a",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:59:42 AM UTC 2026",
+      "group": "flx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_conventions.py": "7012892bfcf563fa2aa784f39f99cf71dac9720bc08a7eed506b3fd2a7c37566"
+      },
+      "memory": "1Gi",
+      "name": "om26-flx27p-fluxes.1",
+      "output_sha256": "1283bb5e1bd3cb80895d0f23733afd98e81e5459c2f55d12a324834be9aedbd5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:59:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "gauge": {
+      "archived_sha256": "4f4086a73d00b08c7596183948ce307eb99179c160ba8a9900103215636bc176",
+      "args": [
+        "python3",
+        "-B",
+        "test_conventions.py",
+        "Conventions.test_gauge",
+        "-v"
+      ],
+      "command_sha256": "8dff5d5d84ef4ec53e9b6be4fecd971bfc74aab5f7c5401899688fc417c00a40",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:59:40 AM UTC 2026",
+      "group": "flx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_conventions.py": "7012892bfcf563fa2aa784f39f99cf71dac9720bc08a7eed506b3fd2a7c37566"
+      },
+      "memory": "1Gi",
+      "name": "om26-flx27p-gauge.1",
+      "output_sha256": "4f4086a73d00b08c7596183948ce307eb99179c160ba8a9900103215636bc176",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:59:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "homogeneous": {
+      "archived_sha256": "be18fd2dd029abf36b31ed1a29346d3a39fdd2052145782012ffec6a9e08a007",
+      "args": [
+        "python3",
+        "-B",
+        "test_conventions.py",
+        "Conventions.test_homogeneous",
+        "-v"
+      ],
+      "command_sha256": "ba89ecb76f8e6edd55bc66978e981400510f7d3281142c6d0818e1c19d66a8e8",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:59:46 AM UTC 2026",
+      "group": "flx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_conventions.py": "7012892bfcf563fa2aa784f39f99cf71dac9720bc08a7eed506b3fd2a7c37566"
+      },
+      "memory": "1Gi",
+      "name": "om26-flx27p-homogeneous.1",
+      "output_sha256": "be18fd2dd029abf36b31ed1a29346d3a39fdd2052145782012ffec6a9e08a007",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:59:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "unit_scale": {
+      "archived_sha256": "fb53d2914d168356e70dd33a7773f8425c085b416f70fb635241ab0e4b21247a",
+      "args": [
+        "python3",
+        "-B",
+        "test_conventions.py",
+        "Conventions.test_unit_scale",
+        "-v"
+      ],
+      "command_sha256": "d0ce0584a9188be4b1c22abaeb2c8fd0f63116687c92c64267fb6b9828911027",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:59:45 AM UTC 2026",
+      "group": "flx27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_conventions.py": "7012892bfcf563fa2aa784f39f99cf71dac9720bc08a7eed506b3fd2a7c37566"
+      },
+      "memory": "1Gi",
+      "name": "om26-flx27p-unit-scale.1",
+      "output_sha256": "fb53d2914d168356e70dd33a7773f8425c085b416f70fb635241ab0e4b21247a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:59:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

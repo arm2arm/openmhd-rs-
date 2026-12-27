@@ -1,0 +1,6 @@
+test_reference (__main__.Growth.test_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK

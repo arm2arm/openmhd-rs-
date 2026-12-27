@@ -54,7 +54,7 @@ enum At {
     Home(usize),
     Upper(usize),
     Cell(usize, usize),
-    /// Too far for any pair with the target cell.
+    /// Too far or inactive for all pairs with the target cell.
     Absent(usize),
 }
 
@@ -450,6 +450,15 @@ impl Forest {
         weights: Weights<'_>,
         potential: bool,
     ) -> Result<Pull> {
+        // A restricted forest cannot supply a full force or a slower clock.
+        if self.first_bin > 0 {
+            let Weights::Clocks(factors) = weights else {
+                return Err("complete force requested from a partial TreePM forest".into());
+            };
+            if factors[..self.first_bin].iter().any(|&f| f != 0.) {
+                return Err("missing active clock in TreePM imports".into());
+            }
+        }
         let run = self.domain.owned[l.rank()].clone();
         l.with_local_team(|| {
             let rows = mhd_parallel::map_indexed(run.len(), std::num::NonZeroUsize::MIN, |i| {

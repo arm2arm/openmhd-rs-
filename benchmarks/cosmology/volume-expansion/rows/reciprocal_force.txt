@@ -1,0 +1,6 @@
+test_reciprocal_force (__main__.Review.test_reciprocal_force) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,175 @@
+{
+  "revision": "9099bdd468531a4e7207df04499f5529224cd5fd",
+  "runs": {
+    "knot_crossings": {
+      "archived_sha256": "434639f6b0167cb8a567ea1d741bbe9b16e3a915448d04b1f4f9b8c99a0c9bf8",
+      "args": [
+        "python3",
+        "-B",
+        "test_shape.py",
+        "Shape.test_knot_crossings",
+        "-v"
+      ],
+      "command_sha256": "7a735bb27ba5cea76c413926bcbf6459d7a2052027ae027e8a2b2c1ecf58d7da",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:14:51 AM UTC 2026",
+      "group": "vsh27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "shape.py": "08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0",
+        "test_shape.py": "6f4cf87192c519b56861280cebb42d15dee06c25815408d059b14f99c2985729"
+      },
+      "memory": "1Gi",
+      "name": "om26-vsh27p-knot-crossings.1",
+      "output_sha256": "434639f6b0167cb8a567ea1d741bbe9b16e3a915448d04b1f4f9b8c99a0c9bf8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:14:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "path_order": {
+      "archived_sha256": "b65eb4b1a15d5f72e7b1af45786e7d1c8aef39dd0a34ecedf81798e0cb91c33e",
+      "args": [
+        "python3",
+        "-B",
+        "test_shape.py",
+        "Shape.test_path_order",
+        "-v"
+      ],
+      "command_sha256": "91155004ea263c6e2664284ed057fa66ded5430316c41e80f54b2d56e9837eab",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:14:53 AM UTC 2026",
+      "group": "vsh27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "shape.py": "08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0",
+        "test_shape.py": "6f4cf87192c519b56861280cebb42d15dee06c25815408d059b14f99c2985729"
+      },
+      "memory": "1Gi",
+      "name": "om26-vsh27p-path-order.1",
+      "output_sha256": "b65eb4b1a15d5f72e7b1af45786e7d1c8aef39dd0a34ecedf81798e0cb91c33e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 1,
+      "start": "Sun Dec 27 04:14:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "spectral_sign": {
+      "archived_sha256": "362753b1ac7f888c48f2a0ea3f762bf0a5134a58e5075e0159eb13d3d4dcd57c",
+      "args": [
+        "python3",
+        "-B",
+        "test_shape.py",
+        "Shape.test_spectral_sign",
+        "-v"
+      ],
+      "command_sha256": "7c1b2d3b84012a22cc219e80c47f2d2ac69ec27b99c6e681b5d78925237135c7",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:14:55 AM UTC 2026",
+      "group": "vsh27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "shape.py": "08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0",
+        "test_shape.py": "6f4cf87192c519b56861280cebb42d15dee06c25815408d059b14f99c2985729"
+      },
+      "memory": "1Gi",
+      "name": "om26-vsh27p-spectral-sign.1",
+      "output_sha256": "362753b1ac7f888c48f2a0ea3f762bf0a5134a58e5075e0159eb13d3d4dcd57c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:14:55 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "transverse_contraction": {
+      "archived_sha256": "13f214220d2ca71423f5022a5f339f8812b59916739fdee0acb54edd16be7aa2",
+      "args": [
+        "python3",
+        "-B",
+        "test_shape.py",
+        "Shape.test_transverse_contraction",
+        "-v"
+      ],
+      "command_sha256": "846987000f8b691e33c2ee6527c17150a054753227b4aade46ccff2fb7b9c2f9",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:14:57 AM UTC 2026",
+      "group": "vsh27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "shape.py": "08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0",
+        "test_shape.py": "6f4cf87192c519b56861280cebb42d15dee06c25815408d059b14f99c2985729"
+      },
+      "memory": "1Gi",
+      "name": "om26-vsh27p-transverse-contraction.1",
+      "output_sha256": "13f214220d2ca71423f5022a5f339f8812b59916739fdee0acb54edd16be7aa2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:14:57 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wave_indices": {
+      "archived_sha256": "67e8c155896ec53838dcb04ac76e040c799a7a20dc52ccbb44bdec26f38fb714",
+      "args": [
+        "python3",
+        "-B",
+        "test_shape.py",
+        "Shape.test_wave_indices",
+        "-v"
+      ],
+      "command_sha256": "7a355acfce45a3f0f20fc715b427794b705125bdb4574d65eac7f670402b22b6",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:14:59 AM UTC 2026",
+      "group": "vsh27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "shape.py": "08e0431159af80d5586cb3353777b4ea0f6faaeee04ca3e1eda5273e62595dc0",
+        "test_shape.py": "6f4cf87192c519b56861280cebb42d15dee06c25815408d059b14f99c2985729"
+      },
+      "memory": "1Gi",
+      "name": "om26-vsh27p-wave-indices.1",
+      "output_sha256": "67e8c155896ec53838dcb04ac76e040c799a7a20dc52ccbb44bdec26f38fb714",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:14:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

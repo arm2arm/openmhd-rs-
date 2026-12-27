@@ -1,0 +1,6 @@
+test_fixed_image_support (__main__.Transport.test_fixed_image_support) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK

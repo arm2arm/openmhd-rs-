@@ -1,0 +1,170 @@
+{
+  "revision": "4401fc82d697d3de6a8f750d2cce4bda57605caf",
+  "runs": {
+    "moving_assignment": {
+      "archived_sha256": "272060c2179533abaa28b742d1a7d73fd04c0ba9c259d265c1605d27a3e2ebab",
+      "args": [
+        "python3",
+        "-B",
+        "test_assignment.py",
+        "Assignment.test_moving_assignment",
+        "-v"
+      ],
+      "command_sha256": "18de00dca04ce12fafc24df2ee0bb2eb3b1369c9653c5e293b2ee6728208869c",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:08:07 AM UTC 2026",
+      "group": "vap27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_assignment.py": "04f9d4cd2ecb2e343380d7f1480ade25c41a98c7cfc9b9d1f24db7b2b8a51c4b"
+      },
+      "memory": "1Gi",
+      "name": "om26-vap27p-moving-assignment.1",
+      "output_sha256": "272060c2179533abaa28b742d1a7d73fd04c0ba9c259d265c1605d27a3e2ebab",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:08:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "periodic_hats": {
+      "archived_sha256": "e6e0c5445df0bd1da396149a838ff430231b404e399ed4b195a1330931e3fa1f",
+      "args": [
+        "python3",
+        "-B",
+        "test_assignment.py",
+        "Assignment.test_periodic_hats",
+        "-v"
+      ],
+      "command_sha256": "4237ef43be319e6c66975affb569b899042f55d790d7d2b8631404ef18bcf0a8",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:08:08 AM UTC 2026",
+      "group": "vap27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_assignment.py": "04f9d4cd2ecb2e343380d7f1480ade25c41a98c7cfc9b9d1f24db7b2b8a51c4b"
+      },
+      "memory": "1Gi",
+      "name": "om26-vap27p-periodic-hats.1",
+      "output_sha256": "e6e0c5445df0bd1da396149a838ff430231b404e399ed4b195a1330931e3fa1f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:08:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "point_diagonal": {
+      "archived_sha256": "ca82083b46d3bdb1bc1ea902759acb23369b384368f576a9d694c1fcedf8e729",
+      "args": [
+        "python3",
+        "-B",
+        "test_assignment.py",
+        "Assignment.test_point_diagonal",
+        "-v"
+      ],
+      "command_sha256": "0771faa766609a551acccb63e82d317d0139e2d2f3d274eebfaa50354bdfef79",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:08:05 AM UTC 2026",
+      "group": "vap27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_assignment.py": "04f9d4cd2ecb2e343380d7f1480ade25c41a98c7cfc9b9d1f24db7b2b8a51c4b"
+      },
+      "memory": "1Gi",
+      "name": "om26-vap27p-point-diagonal.1",
+      "output_sha256": "ca82083b46d3bdb1bc1ea902759acb23369b384368f576a9d694c1fcedf8e729",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:08:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "short_pairs": {
+      "archived_sha256": "1ffe9f42017f00c507a354153f3d05d0a7320bedbd82f92efdab8f82d1583a85",
+      "args": [
+        "python3",
+        "-B",
+        "test_assignment.py",
+        "Assignment.test_short_pairs",
+        "-v"
+      ],
+      "command_sha256": "d4bd6c5a1dae33b6819a7162fc7c46670bf1c9b9ba8e0e3d1e7e3e8085e9f9f5",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:08:13 AM UTC 2026",
+      "group": "vap27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_assignment.py": "04f9d4cd2ecb2e343380d7f1480ade25c41a98c7cfc9b9d1f24db7b2b8a51c4b"
+      },
+      "memory": "1Gi",
+      "name": "om26-vap27p-short-pairs.1",
+      "output_sha256": "1ffe9f42017f00c507a354153f3d05d0a7320bedbd82f92efdab8f82d1583a85",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:08:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "spectral_quadratic": {
+      "archived_sha256": "17ac7c8a3b7a0f66ed3f2dc83bf097ff464d243df0138e7c6697c3a58429e810",
+      "args": [
+        "python3",
+        "-B",
+        "test_assignment.py",
+        "Assignment.test_spectral_quadratic",
+        "-v"
+      ],
+      "command_sha256": "24568d59824aba3dc9f5c813d82f5adc1404d1f4447e7e42dd6c3fd152b2681a",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:08:11 AM UTC 2026",
+      "group": "vap27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_assignment.py": "04f9d4cd2ecb2e343380d7f1480ade25c41a98c7cfc9b9d1f24db7b2b8a51c4b"
+      },
+      "memory": "1Gi",
+      "name": "om26-vap27p-spectral-quadratic.1",
+      "output_sha256": "17ac7c8a3b7a0f66ed3f2dc83bf097ff464d243df0138e7c6697c3a58429e810",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:08:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

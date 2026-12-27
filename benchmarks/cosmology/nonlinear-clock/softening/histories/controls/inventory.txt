@@ -1,0 +1,6 @@
+test_inventory (__main__.History.test_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

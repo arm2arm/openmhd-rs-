@@ -1,0 +1,6 @@
+test_inventory (__main__.Response.test_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

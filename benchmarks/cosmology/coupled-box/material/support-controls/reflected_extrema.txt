@@ -1,0 +1,6 @@
+test_reflected_extrema (__main__.Support.test_reflected_extrema) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

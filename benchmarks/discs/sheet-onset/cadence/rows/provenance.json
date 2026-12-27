@@ -1,0 +1,980 @@
+{
+  "binaries": {
+    "sheet-onset": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4",
+    "sheet-onset-tests": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+  },
+  "build_job": "612865",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "736963445d992f9ec685aeefe89bb2d81ac37be6",
+  "runs": {
+    "blend_quadrature_and_checkpoint_identity": {
+      "archived_sha256": "cdfc2bff3addb3dff48a898e4f3cb20302a15987323e4c0c6e51a3901657f004",
+      "args": [
+        "./solver",
+        "tests::blend_quadrature_and_checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "217b57a83d3f40deb4c98e2e8150b9f2bd719cda9db14c5a0dd5c04c2e79ea5c",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:21 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-blend-quadrature-and-checkpoint-identity.1",
+      "output_sha256": "26c09ed6feac2c38c21a5aeee09e6ecda5468d8eb64dc12d9dc84d5349adf168",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "cadence_is_a_separate_short_measurement": {
+      "archived_sha256": "3bb6b14d1143389c64af720bdf5f4fc61f9dbe4d0b60659f2451c56c800a9a30",
+      "args": [
+        "./solver",
+        "dyadic::tests::cadence_is_a_separate_short_measurement",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9fa7dabe1dc08e000597659bcf2488d6d8f3e8a20478d8707646500e111fc8c7",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:08 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-cadence-is-a-separate-short-measurement.1",
+      "output_sha256": "b0b3cef002762f18f4216d5e7be673f54722e5099d9516d5f24bf87e1bea7c95",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "exact_boundaries_and_retained_halvings": {
+      "archived_sha256": "3c01795364592311b6da146da5c5b140da8590039e6fab8f64c746ff3f1e3fd3",
+      "args": [
+        "./solver",
+        "dyadic::tests::exact_boundaries_and_retained_halvings",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5bca7857018f973a05323b648f4f025995bc2ea54708ded9a2c3d384d724f06d",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:13 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-exact-boundaries-and-retained-halvings.1",
+      "output_sha256": "0dde70b569afa662e4a02df3eed1ac3fd8a571f193299f7e970da8919c499429",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "fine_observations_preserve_coarse_history": {
+      "archived_sha256": "26176fbc22b52711811a0686ae83802d62014727f296e806c5b8cf4e1dfe28ae",
+      "args": [
+        "./solver",
+        "cadence::tests::fine_observations_preserve_coarse_history",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "68afe9dbc971271fcab5677b37dfc2036e7974210da6293e2b1bf5b2ad1801e9",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:19 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-fine-observations-preserve-coarse-history.1",
+      "output_sha256": "9c1736cb8d586e8b8e2050eee724d9a6fade5d0080a9bac055c97c9bbf0af13e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "fine_samples": {
+      "archived_sha256": "25e8b746aa9d8957183f77bb04daf3aaa53e99f6358bc9ff42ddeb5ea6483cbd",
+      "args": [
+        "python3",
+        "-B",
+        "test_cadence.py",
+        "Cadence.test_fine_samples",
+        "-v"
+      ],
+      "command_sha256": "8d42ed21873ba8f8804d511c3e4ac614ff0b19f4121e4abc7c46b60066965773",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:50:55 AM UTC 2026",
+      "group": "cad27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_cadence.py": "f7338f6d08de0e9e03a5eacefdef1ffc359172968a4bed7b59fb76e4aba44c73"
+      },
+      "memory": "1Gi",
+      "name": "om26-cad27p-fine-samples.1",
+      "output_sha256": "25e8b746aa9d8957183f77bb04daf3aaa53e99f6358bc9ff42ddeb5ea6483cbd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:50:55 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-axis-256-6": {
+      "archived_sha256": "2f46693073915881eed1e0bdfef0ac5558ad1a7c3801dabab0db3a3a029e0bb7",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "axis",
+        "256",
+        "6"
+      ],
+      "command_sha256": "c8c30b5512840fe8846e5936a95b0445ca3324945825132df3a225d5594c899a",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:59:38 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g2-axis-256-6.1",
+      "output_sha256": "afda020f5f230627dd51ab6f713808fcb0f529d4b83b78b5266faa0c66d284df",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-axis-512-6": {
+      "archived_sha256": "69f59609888d6289c67590b9810248877e18f2d83b0a1cc2984f8a4f8b26a61b",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "axis",
+        "512",
+        "6"
+      ],
+      "command_sha256": "8ef7ef1435dd3f2774e24e719e6fd2ae987bf0f92c993e5486efd7c897cc803e",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:04:48 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g2-axis-512-6.1",
+      "output_sha256": "8f91610292c6a33e2938cfe390d83d3186d6ef3042755527df6330c404ed3109",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-lead-256-6": {
+      "archived_sha256": "224c745965ad4fc13fc9e310f4060c8211e5c6ed43d17c7d453490809d32e195",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "lead",
+        "256",
+        "6"
+      ],
+      "command_sha256": "bbf48905b9f373e22c5c423c81fa4bb07acd1dcf6422917e00711371baa8679b",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:02:33 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g2-lead-256-6.1",
+      "output_sha256": "04dd9ac283318cc2bea605d7cf20fb39cc7c6516d00b07ff11fd87c89711cab8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-lead-512-6": {
+      "archived_sha256": "78d14f0ec4097ce17692c7134103d16ed5546d3487fb156faf69a0ab6a530f23",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "lead",
+        "512",
+        "6"
+      ],
+      "command_sha256": "b2e3187a56f000706eec8783e0d9221fcbb0631931733fab018ce2aac84b05b5",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:06:04 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g2-lead-512-6.1",
+      "output_sha256": "b2088b7abce2d976862471fae409596f932bb530739451d8557e3002b9d28c67",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-phase-256-6": {
+      "archived_sha256": "923d831d7329d574607e9dd9eb3337d45eec4df579aeb9d443ef207520fbfff4",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "phase",
+        "256",
+        "6"
+      ],
+      "command_sha256": "17673bad74302cfacefc09454b83a0683054ae5f7fa64d03f7303c87f41de4f1",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:02:24 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g2-phase-256-6.1",
+      "output_sha256": "9d4e4a7055d192481637995bf835bebd7cf404e6d7b31a03abc887bc181987fc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-phase-512-6": {
+      "archived_sha256": "f25a4a1c8d69671f67b88064959ea844301e72d16c4f47ad56877e76d4a753ea",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g2",
+        "phase",
+        "512",
+        "6"
+      ],
+      "command_sha256": "cca51c672c95d3bb9b6ba1aa4fce6c77c3870fb2072f7290725726c69141b26c",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:07:26 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g2-phase-512-6.1",
+      "output_sha256": "0e01aa2b1ada753e0783e58697e0777f3f16fe1425776182a5af87889166891e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:55:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-axis-256-6": {
+      "archived_sha256": "c7f0f4c29a8570a52554c6a51259d8d694625743467c245a37f671335af9ed68",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "axis",
+        "256",
+        "6"
+      ],
+      "command_sha256": "119e94d06fa71b487a05eac60babb0d74d70f6aeba06f933f09dffc47be766b3",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:59:38 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g53-axis-256-6.1",
+      "output_sha256": "061fe42039daef0a53a20cc5f1c2317bcf908039b3296842f6c07bd7e9cab892",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:29 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-axis-512-6": {
+      "archived_sha256": "341ddeea5cf3223bdf6e5fbb9050fbd151c513b041fb6083b14b6cdd8cbcd64c",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "axis",
+        "512",
+        "6"
+      ],
+      "command_sha256": "2da6b825eff8a41b27b5909c123ff23c023a81f3b50b8cb684f08b50e1ba7d0d",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:04:59 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g53-axis-512-6.1",
+      "output_sha256": "254a70ce5c8aef1250085ace03705e7ba143e4362dfaf57119c9a61eb5d3b0f6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-lead-256-6": {
+      "archived_sha256": "a91c68ab9fbdf1592aa1ce4701cc0be4881849f8735577b8e97eac19d210af16",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "lead",
+        "256",
+        "6"
+      ],
+      "command_sha256": "713234351f96a9060c8a65dd5b4bd155d6fe35aff6616b63fbcc087280babeac",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:02:14 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g53-lead-256-6.1",
+      "output_sha256": "aa2fa8e8beec676ecacbfd4e5a1570d94537a007b20672dd432badae862a4062",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-lead-512-6": {
+      "archived_sha256": "66d00e8b666ffcdc647279f6fedd82a501898d5ee6a73325f7cc088257df7634",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "lead",
+        "512",
+        "6"
+      ],
+      "command_sha256": "7437faf31f97ef7c78833e0e544b88029be54d8bf01753f39120b67539c5aca3",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:06:15 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g53-lead-512-6.1",
+      "output_sha256": "acc30b8becda9178b321ecde147f5e6267b7ba5f077bf40b09326b9aaebac160",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-phase-256-6": {
+      "archived_sha256": "845ffa9a33ae98c13534e208920014467c7c32d98aecb860c8bab337d1e493e3",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "phase",
+        "256",
+        "6"
+      ],
+      "command_sha256": "c129531d96ed744013d0c9cf4f3fabab6f3afb0d4d64f815b46eca441f269caa",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:01:43 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g53-phase-256-6.1",
+      "output_sha256": "9e4644f4c2dffeef1c38a04835c03a53c625a113fa5ffcd8665a0b820bf6006d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:22 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-phase-512-6": {
+      "archived_sha256": "a7fbb915f5995767d16d52f6efb95e2e410ab84ac64eebba565c440b1c68dc95",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "cadence",
+        "g53",
+        "phase",
+        "512",
+        "6"
+      ],
+      "command_sha256": "2918aab3a75720125439d1763a2a6e56caab12ffa80c91f0e891f6c494bda664",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:05:53 AM UTC 2026",
+      "group": "cad27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e7649a33eb47f1ecb840efc78beabe757dcca46c614c6daf8fab6e3bcf2d77c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27r-g53-phase-512-6.1",
+      "output_sha256": "c6d12c1a9a20e971e0e2f9e163975ea4fc17bc27cebd0f075b189763f3709f97",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:54:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "interleaving": {
+      "archived_sha256": "51031258440f527b626363ec4d7af35b7182c4194503e1e24b2a90ee12fcd344",
+      "args": [
+        "python3",
+        "-B",
+        "test_cadence.py",
+        "Cadence.test_interleaving",
+        "-v"
+      ],
+      "command_sha256": "83b36b68c2b09c3fa9b8a125734545947f0d66b3f0b174b91ebd4e346a6058fa",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:51:00 AM UTC 2026",
+      "group": "cad27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_cadence.py": "f7338f6d08de0e9e03a5eacefdef1ffc359172968a4bed7b59fb76e4aba44c73"
+      },
+      "memory": "1Gi",
+      "name": "om26-cad27p-interleaving.1",
+      "output_sha256": "51031258440f527b626363ec4d7af35b7182c4194503e1e24b2a90ee12fcd344",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:50:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "lab_pressure_uses_all_three_momenta": {
+      "archived_sha256": "a497ab4c7e3b78467285f1b92e5bc19b5c77e5d5cd1860f5ceb75a7f6fc88e9c",
+      "args": [
+        "./solver",
+        "cadence::tests::lab_pressure_uses_all_three_momenta",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "7b7e088abc79cc6d281d4515aa18d30fe46f2195f07c7424a70781f63e75e309",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:27 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-lab-pressure-uses-all-three-momenta.1",
+      "output_sha256": "797cb5d90b2c88ba6200c637db229bb0463742991836325f9c6b4d24edca9df2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "leading_modes_have_the_prescribed_energy_and_stress": {
+      "archived_sha256": "0cdc1c3f3a44096bf2cce8f83089b64ec4623ccc0bcb6a7b08c608675d954ad3",
+      "args": [
+        "./solver",
+        "tests::leading_modes_have_the_prescribed_energy_and_stress",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3ee192341a355ffeaa83a757463a2d5befb18f67cb4a53d7d48b58862011f617",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:17 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-leading-modes-have-the-prescribed-energy-and-stress.1",
+      "output_sha256": "0fd94b1327e9a78f86bad8c1bd238f102d113351660e49602ba0d97693066d66",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "limits_only_cover_the_failed_prefixes": {
+      "archived_sha256": "9f1bbee2e457ba698e970adfed9bf57ab863c2758dec9aa9fa7f4046970f5a5a",
+      "args": [
+        "./solver",
+        "limits::tests::limits_only_cover_the_failed_prefixes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "38803af4a9d91fa47d2643922b0b5e375113ec62ae9369278229e265daff4a35",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:25 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-limits-only-cover-the-failed-prefixes.1",
+      "output_sha256": "414923304643aaf83eb0bcf9487ca7598c97dbfb1b1d777141738f51c9c12f91",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "only_accepted_time_weights_blend_work": {
+      "archived_sha256": "4b0ad819602dc32d3b724a508f2b83705cab7ac5c1a31ad2abc0717f6ff1092b",
+      "args": [
+        "./solver",
+        "dyadic::tests::only_accepted_time_weights_blend_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "cbb4f4df10b0d818caaa35c3a415f6dcc0f45a427af75022e15b4cd541dbf92a",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:23 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-only-accepted-time-weights-blend-work.1",
+      "output_sha256": "30a3d9d0961170e80f57784a689d89c3ca0ab6883bb6b4b889de443f9060ba53",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "physical_columns_exclude_blend_work": {
+      "archived_sha256": "9d0c4965fd8a1785aa40fbefc58f8800ae28ca579c8623aacbf82cba76607dac",
+      "args": [
+        "./solver",
+        "limits::tests::physical_columns_exclude_blend_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "bddef6f7379c5c0ac2e04693c43da32e5bb2cdef70710cefc103b1043ba28ab6",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:11 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-physical-columns-exclude-blend-work.1",
+      "output_sha256": "79dca935f65c4f799e103f39e90bfd478903227b14f23fb98631001d615ed4b8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "registered_cases_and_invalid_arguments": {
+      "archived_sha256": "b5a9ef55495b6feabdbaf5b67bef26f121a5b8775ced9e085fa89975ad486b9b",
+      "args": [
+        "./solver",
+        "tests::registered_cases_and_invalid_arguments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "32253e16a27b98c664fa8adfc4e07be442d388b0b9f9906c3566688f2c10819f",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:29 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-registered-cases-and-invalid-arguments.1",
+      "output_sha256": "63110cee62ef6b7ab95b955e368d37e49135fe031e46fab383192104160819c1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:29 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "sheet_attempts_and_native_restart_match": {
+      "archived_sha256": "fdb547e78f9294201899c3df9eba140d60b654ba6803e055154f2cc575bb9641",
+      "args": [
+        "./solver",
+        "dyadic::tests::sheet_attempts_and_native_restart_match",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b64286898cb57006eaff5c7636dd5fc4742155a69a4e606817b1946ffa4a2534",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:06 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-sheet-attempts-and-native-restart-match.1",
+      "output_sha256": "407629a2d17f25607c747f27e5212afe88eb79f2c46e5365035db955e050f4c7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "strict_limits": {
+      "archived_sha256": "240ac976f14be41ef8aed25e076a75eb28389d6bf942ed543508cb94c77b3c34",
+      "args": [
+        "python3",
+        "-B",
+        "test_cadence.py",
+        "Cadence.test_strict_limits",
+        "-v"
+      ],
+      "command_sha256": "0960856ca53f745c2cf78342d2368e38b940859f46312990abcf20b456add806",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:51:01 AM UTC 2026",
+      "group": "cad27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_cadence.py": "f7338f6d08de0e9e03a5eacefdef1ffc359172968a4bed7b59fb76e4aba44c73"
+      },
+      "memory": "1Gi",
+      "name": "om26-cad27p-strict-limits.1",
+      "output_sha256": "240ac976f14be41ef8aed25e076a75eb28389d6bf942ed543508cb94c77b3c34",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:51:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "thermal_source": {
+      "archived_sha256": "e9fd1c6daae998224476be8f146e2405eda46cc896b3bd5945735c8ce84a2cb0",
+      "args": [
+        "python3",
+        "-B",
+        "test_cadence.py",
+        "Cadence.test_thermal_source",
+        "-v"
+      ],
+      "command_sha256": "21303bc61910de95b3254cd6dceecf25ee6e749bb8299d4203f63ef3391ca93c",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:50:53 AM UTC 2026",
+      "group": "cad27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_cadence.py": "f7338f6d08de0e9e03a5eacefdef1ffc359172968a4bed7b59fb76e4aba44c73"
+      },
+      "memory": "1Gi",
+      "name": "om26-cad27p-thermal-source.1",
+      "output_sha256": "e9fd1c6daae998224476be8f146e2405eda46cc896b3bd5945735c8ce84a2cb0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:50:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "variances_separate_axisymmetric_and_oblique_density": {
+      "archived_sha256": "cc443a25fa6a30a97b2f62bd7cb493fe7ffa99defb7d9ba76ccc90ba4c7ee1e6",
+      "args": [
+        "./solver",
+        "tests::variances_separate_axisymmetric_and_oblique_density",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "785d147b82c40c1361f54db1558124a4f21d1b9e74a0af24c8d26a3debc96697",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:53:15 AM UTC 2026",
+      "group": "cad27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "957029cf2848349a9218da5907474f038dfc33624afa58e5a4d7ffa3b3d70c93"
+      },
+      "memory": "2Gi",
+      "name": "om26-cad27t-variances-separate-axisymmetric-and-oblique-density.1",
+      "output_sha256": "f2d8683955d5632059ebfa0f8940889bd37af3fee7ac787d81264ef2848b369e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:53:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "window_measurements": {
+      "archived_sha256": "a6f573914e28fcdcce43034f463abc517d0b4398a6a59c182d61edc8c13bbdd4",
+      "args": [
+        "python3",
+        "-B",
+        "test_cadence.py",
+        "Cadence.test_window_measurements",
+        "-v"
+      ],
+      "command_sha256": "80c6bbb5a0b683ec46fa8cf2068569de9eb01ae899218368d38194b64fc56ddb",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:50:57 AM UTC 2026",
+      "group": "cad27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "cadence.py": "d5797e3a03487a36b2ba317c073ff4e928a272c8b616fe5f485ce823a7616e48",
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_cadence.py": "f7338f6d08de0e9e03a5eacefdef1ffc359172968a4bed7b59fb76e4aba44c73"
+      },
+      "memory": "1Gi",
+      "name": "om26-cad27p-window-measurements.1",
+      "output_sha256": "a6f573914e28fcdcce43034f463abc517d0b4398a6a59c182d61edc8c13bbdd4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:50:57 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "4b615d91cadd7269d8551f52bbf0f15bbf110af552aa83329378ed04d4e70483"
+}

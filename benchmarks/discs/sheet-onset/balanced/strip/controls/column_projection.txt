@@ -1,0 +1,6 @@
+test_column_projection (__main__.Compatibility.test_column_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

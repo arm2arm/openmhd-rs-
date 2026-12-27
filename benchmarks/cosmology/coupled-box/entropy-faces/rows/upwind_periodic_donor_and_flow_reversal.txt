@@ -1,0 +1,6 @@
+test_upwind_periodic_donor_and_flow_reversal (__main__.TestReader.test_upwind_periodic_donor_and_flow_reversal) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,7 @@
+
+running 1 test
+test ledger::two_active_steps_reproduce_cell_gas_and_induction_budgets ... ACTIVE_BUDGET t=1.95312500000000000e-3 faces=81 varying_induction=73 max_error=1.38777878078144568e-17
+ACTIVE_BUDGET t=2.92968750000000000e-3 faces=81 varying_induction=72 max_error=1.38777878078144568e-17
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.01s

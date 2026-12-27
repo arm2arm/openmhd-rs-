@@ -1,0 +1,6 @@
+test_common_root (__main__.Common.test_common_root) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

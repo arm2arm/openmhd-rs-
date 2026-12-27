@@ -1,0 +1,6 @@
+test_first_sample_and_full_coverage (__main__.Compatibility.test_first_sample_and_full_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

@@ -1,0 +1,6 @@
+test_source (__main__.Covariance.test_source) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

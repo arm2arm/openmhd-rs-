@@ -160,6 +160,9 @@ pub enum RiemannSolver {
 
 mod shock;
 pub use shock::ShockSensor;
+mod momentum;
+use momentum::{Fan, Observe};
+pub use momentum::{MomentumBranch, MomentumSplit, riemann_with_momentum_split};
 
 /// State used to complete the A-face source's undetermined normal EMF.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -298,6 +301,7 @@ fn hlld(
     speeds: [f64; 2],
     pressures: [f64; 2],
     theta: f64,
+    observer: &mut impl Observe,
 ) -> Option<(State, State)> {
     let [sl, sr] = speeds;
     let [pl, pr] = pressures;
@@ -334,21 +338,27 @@ fn hlld(
     let fr = physical_flux(r, pr);
     let fls = jump_flux(fl, sl, l, ls);
     let frs = jump_flux(fr, sr, r, rs);
+    // Sample the branch that supplies the flux, before any pressure blend
+    // or change of the state used to complete the face electromotive force.
+    let mut accept = |fan, f: State, u: State| {
+        observer.star(fan, ps, f[0], &u);
+        Some((f, u))
+    };
     // At Bn=0 the rotational waves collapse to the contact: no division by Bn.
     if sal >= 0.0 {
-        return Some((fls, ls));
+        return accept(Fan::Left, fls, ls);
     }
     if sar <= 0.0 {
-        return Some((frs, rs));
+        return accept(Fan::Right, frs, rs);
     }
     let (lss, rss) = double_stars(ls, rs);
     if !admissible(eos, lss) || !admissible(eos, rss) {
         return None;
     }
     if sm >= 0.0 {
-        Some((jump_flux(fls, sal, ls, lss), lss))
+        accept(Fan::DoubleLeft, jump_flux(fls, sal, ls, lss), lss)
     } else {
-        Some((jump_flux(frs, sar, rs, rss), rss))
+        accept(Fan::DoubleRight, jump_flux(frs, sar, rs, rss), rss)
     }
 }
 
@@ -410,7 +420,7 @@ pub fn riemann_rusanov(
         normal,
         face_velocity,
         FaceCompletion::Intermediate,
-        (RiemannSolver::Hlld, None, 1., true),
+        (RiemannSolver::Hlld, None, 1., true, ()),
     )
 }
 
@@ -438,7 +448,7 @@ pub fn riemann_with_solver(
         normal,
         face_velocity,
         completion,
-        (solver, None, 1., false),
+        (solver, None, 1., false, ()),
     )
 }
 
@@ -460,7 +470,7 @@ pub fn riemann_with_shock_sensor(
         normal,
         face_velocity,
         completion,
-        (RiemannSolver::HlldShock, Some(sensor), 1., false),
+        (RiemannSolver::HlldShock, Some(sensor), 1., false, ()),
     )
 }
 
@@ -476,6 +486,26 @@ pub fn riemann_with_pressure_blend(
     completion: FaceCompletion,
     omega: f64,
 ) -> Result<FaceFlux, String> {
+    pressure_blend(
+        eos,
+        left,
+        right,
+        normal,
+        face_velocity,
+        completion,
+        (omega, ()),
+    )
+}
+
+fn pressure_blend<O: Observe>(
+    eos: IdealGas,
+    left: Primitive,
+    right: Primitive,
+    normal: Vec3,
+    face_velocity: Vec3,
+    completion: FaceCompletion,
+    (omega, observer): (f64, O),
+) -> Result<O::Output, String> {
     if !omega.is_finite() || !(0. ..=1.).contains(&omega) {
         return Err("HLLD blend weight must be finite and in [0,1]".into());
     }
@@ -486,7 +516,7 @@ pub fn riemann_with_pressure_blend(
         normal,
         face_velocity,
         completion,
-        (RiemannSolver::HlldPressure, None, omega, false),
+        (RiemannSolver::HlldPressure, None, omega, false, observer),
     )
 }
 
@@ -576,17 +606,18 @@ pub fn riemann_signal_speed(
     Ok(s.sl.abs().max(s.sr.abs()))
 }
 
-/// `selection` is (solver, shock sensor, HLLD weight, Rusanov comparator).
-fn riemann_selected(
+/// `selection` is (solver, shock sensor, HLLD weight, Rusanov comparator, observer).
+fn riemann_selected<O: Observe>(
     eos: IdealGas,
     left: Primitive,
     right: Primitive,
     normal: Vec3,
     face_velocity: Vec3,
     completion: FaceCompletion,
-    selection: (RiemannSolver, Option<ShockSensor>, f64, bool),
-) -> Result<FaceFlux, String> {
-    let (solver, sensor, omega, rusanov) = selection;
+    selection: (RiemannSolver, Option<ShockSensor>, f64, bool, O),
+) -> Result<O::Output, String> {
+    let (solver, sensor, omega, rusanov, mut observer) = selection;
+    let signals = face_signals(eos, left, right, normal, face_velocity)?;
     let FaceSignals {
         frame,
         bn,
@@ -597,7 +628,7 @@ fn riemann_selected(
         cf,
         sl,
         sr,
-    } = face_signals(eos, left, right, normal, face_velocity)?;
+    } = signals;
     let rotate = |v: Vec3| std::array::from_fn(|k| (0..3).map(|j| frame[j][k] * v[j]).sum());
     let theta = match sensor {
         Some(s) => s.factor(cf)?,
@@ -617,7 +648,7 @@ fn riemann_selected(
     } else if sr <= 0.0 {
         (fr, r, FluxMethod::Upwind)
     } else if let Some((f, u)) = (solver != RiemannSolver::Hll && omega != 0.)
-        .then(|| hlld(eos, l, r, [sl, sr], [pl, pr], theta))
+        .then(|| hlld(eos, l, r, [sl, sr], [pl, pr], theta, &mut observer))
         .flatten()
     {
         if solver == RiemannSolver::HlldPressure && omega < 1. {
@@ -726,7 +757,7 @@ fn riemann_selected(
     {
         return Err("laboratory flux conversion overflow".into());
     }
-    Ok(result)
+    observer.finish(&signals, face_velocity, result)
 }
 
 #[test]

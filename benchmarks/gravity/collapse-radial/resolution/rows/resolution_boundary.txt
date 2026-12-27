@@ -1,0 +1,6 @@
+test_resolution_boundary (__main__.Resolution.test_resolution_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

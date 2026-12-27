@@ -1,0 +1,6 @@
+
+running 1 test
+test block_clocks_refine_close_periodic_pair_and_conserve_momentum ... mixed bins [2, 0, 0, 2], pair kicks [2, 0, 0, 16], momentum errors 4.54266e-6 and 1.36685e-4
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.38s

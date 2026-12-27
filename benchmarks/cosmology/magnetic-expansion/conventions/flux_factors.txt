@@ -1,0 +1,6 @@
+test_flux_factors (__main__.Conventions.test_flux_factors) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,6 @@
+test_mode_decomposition (__main__.TimeSplit.test_mode_decomposition) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

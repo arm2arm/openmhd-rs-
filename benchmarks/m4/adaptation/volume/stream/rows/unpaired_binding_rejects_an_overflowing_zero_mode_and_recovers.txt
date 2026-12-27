@@ -1,0 +1,5 @@
+
+running 1 test
+test mesh::volume::tests::unpaired_binding_rejects_an_overflowing_zero_mode_and_recovers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.00s

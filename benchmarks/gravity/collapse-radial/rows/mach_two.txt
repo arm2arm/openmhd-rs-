@@ -1,0 +1,6 @@
+test_mach_two (__main__.Profiles.test_mach_two) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

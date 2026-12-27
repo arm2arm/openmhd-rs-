@@ -1,0 +1,895 @@
+{
+  "checkpoints": {
+    "g2-axis-256-18": [
+      "c3e9b7a2dc319f8c88e2621f5fbd8d38fa01fb61ce10a4fa447dacd08005164c",
+      "5bcf848cb66c3f56659055f181d91b24d0cc6d50960ceb72dcb3a0a6b47d0fe0",
+      "2275d4c5b7efbfbe8411471c3f06c69dc75a0a4e51e0bc0d01549b0844fa0bc7"
+    ],
+    "g2-axis-512-18": [
+      "757db0998d0f16ccad1dd1140a7aee0e3ce718fecdc88b7db76ec74362bf99aa",
+      "6b6aadc50c1694b2a4cae450e6b3a8a39de152900630f59dd7bb536decde4d52",
+      "76d92afbd73002db70413c9dc178d1e945fd2d21fba69dbc99eaac23693d90b3"
+    ],
+    "g53-axis-256-18": [
+      "b0fdc0b55e5de8d35f5475c12130581a1bf9d2d5f4337f595d6887b9cb183222",
+      "705199d5ccd238c1cf6dc0d9c7cb072e1ddd663dca536308a50725761424e9af",
+      "fa9440ef5ef0f749cc6c76207f571828458b368ad3b6c5b7178e9d65525bf875"
+    ],
+    "g53-axis-512-18": [
+      "88828cf1cee6f84416aad30882b23182dc2c9ec0aa5e69550fa7c9999d4be143",
+      "b81b6920d0259bbb7d68d5bf3f9cf69dbb41610bb0ceef1e6eba63dd6433d51e",
+      "3696a57e58aee11a160c26f8adc42399974421adfb4e655289ba814e337e01e5"
+    ]
+  },
+  "counts": {
+    "cap": {
+      "256": 11,
+      "512": 11
+    },
+    "eos": {
+      "g2": 8,
+      "g53": 14
+    },
+    "history": {
+      "g2-axis-256-18": 4,
+      "g2-axis-512-18": 4,
+      "g53-axis-256-18": 7,
+      "g53-axis-512-18": 7
+    },
+    "interval": {
+      "0-18": 2,
+      "12-18": 4,
+      "13-14": 2,
+      "14-15": 2,
+      "15-16": 4,
+      "16-17": 4,
+      "17-18": 4
+    },
+    "kind": {
+      "prefix": 2,
+      "segment": 4,
+      "unit": 16
+    },
+    "largest_by_rate": {
+      "16": {
+        "blend": 6,
+        "riemann": 16
+      },
+      "32": {
+        "blend": 6,
+        "riemann": 16
+      },
+      "64": {
+        "blend": 6,
+        "riemann": 16
+      }
+    }
+  },
+  "failed_count": 22,
+  "failed_windows_over_cooling": {
+    "g2-axis-256-18/12-18": {
+      "decision_changed": false,
+      "delta": 1.728746929344216e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 9.611257022281405e-05,
+          "gross": 0.14094825172755346,
+          "largest": "riemann",
+          "negative": -9.611257022281405e-05,
+          "passed": false,
+          "positive": 0.14085213915733064,
+          "residual": 0.1407560265871024,
+          "signed": 0.11190674230085097
+        },
+        "32": {
+          "cancelled": 2.406752871858405e-05,
+          "gross": 0.14087620668604922,
+          "largest": "riemann",
+          "negative": -2.406752871858405e-05,
+          "passed": false,
+          "positive": 0.14085213915733064,
+          "residual": 0.14082807162860672,
+          "signed": 0.11190674230085097
+        },
+        "64": {
+          "cancelled": 6.780059425103659e-06,
+          "gross": 0.14085891921675575,
+          "largest": "riemann",
+          "negative": -6.780059425103659e-06,
+          "passed": false,
+          "positive": 0.14085213915733064,
+          "residual": 0.14084535909790016,
+          "signed": 0.11190674230085097
+        }
+      }
+    },
+    "g2-axis-256-18/15-16": {
+      "decision_changed": false,
+      "delta": -1.3127800565754244e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 5.4380965230929745e-24,
+          "gross": 0.12185078789643568,
+          "largest": "riemann",
+          "negative": -5.4380965230929745e-24,
+          "passed": false,
+          "positive": 0.12185078789643568,
+          "residual": 0.12185078789648118,
+          "signed": 0.10855801587515576
+        },
+        "32": {
+          "cancelled": 1.370434244217833e-24,
+          "gross": 0.1217999615715096,
+          "largest": "riemann",
+          "negative": -1.370434244217833e-24,
+          "passed": false,
+          "positive": 0.1217999615715096,
+          "residual": 0.12179996157155512,
+          "signed": 0.10855801587515576
+        },
+        "64": {
+          "cancelled": 3.4313239873934465e-25,
+          "gross": 0.12178683377094388,
+          "largest": "riemann",
+          "negative": -3.4313239873934465e-25,
+          "passed": false,
+          "positive": 0.12178683377094388,
+          "residual": 0.12178683377098937,
+          "signed": 0.10855801587515576
+        }
+      }
+    },
+    "g2-axis-256-18/16-17": {
+      "decision_changed": false,
+      "delta": -7.364884324428944e-06,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 3.088907603896768e-06,
+          "gross": 0.1969133281076039,
+          "largest": "riemann",
+          "negative": -3.088907603896768e-06,
+          "passed": false,
+          "positive": 0.1969102392,
+          "residual": 0.19690715029240757,
+          "signed": 0.15948460008816895
+        },
+        "32": {
+          "cancelled": 8.438875250793261e-07,
+          "gross": 0.1968752346041919,
+          "largest": "riemann",
+          "negative": -8.438875250793261e-07,
+          "passed": false,
+          "positive": 0.19687439071666682,
+          "residual": 0.19687354682915315,
+          "signed": 0.15948460008816895
+        },
+        "64": {
+          "cancelled": 2.0274106995210899e-07,
+          "gross": 0.1968665874269572,
+          "largest": "riemann",
+          "negative": -2.0274106995210899e-07,
+          "passed": false,
+          "positive": 0.19686638468588724,
+          "residual": 0.19686618194482872,
+          "signed": 0.15948460008816895
+        }
+      }
+    },
+    "g2-axis-256-18/17-18": {
+      "decision_changed": false,
+      "delta": -1.5705649295427726e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 2.8998983097333436e-21,
+          "gross": 0.2775602726163122,
+          "largest": "riemann",
+          "negative": -2.8998983097333436e-21,
+          "passed": false,
+          "positive": 0.2775602726163122,
+          "residual": 0.2775602726163307,
+          "signed": 0.20791966591530925
+        },
+        "32": {
+          "cancelled": 7.303640405998206e-22,
+          "gross": 0.2775035022472936,
+          "largest": "riemann",
+          "negative": -7.303640405998206e-22,
+          "passed": false,
+          "positive": 0.2775035022472936,
+          "residual": 0.27750350224731213,
+          "signed": 0.20791966591530925
+        },
+        "64": {
+          "cancelled": 1.7929032080319773e-22,
+          "gross": 0.27748779659799827,
+          "largest": "riemann",
+          "negative": -1.7929032080319773e-22,
+          "passed": false,
+          "positive": 0.27748779659799827,
+          "residual": 0.2774877965980167,
+          "signed": 0.20791966591530925
+        }
+      }
+    },
+    "g2-axis-512-18/12-18": {
+      "decision_changed": false,
+      "delta": 1.728989452878804e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 9.589207243354672e-05,
+          "gross": 0.1409480008554083,
+          "largest": "riemann",
+          "negative": -9.589207243354672e-05,
+          "passed": false,
+          "positive": 0.14085210878297474,
+          "residual": 0.14075621671054053,
+          "signed": 0.11190672078308035
+        },
+        "32": {
+          "cancelled": 2.3841520438988876e-05,
+          "gross": 0.14087595030341374,
+          "largest": "riemann",
+          "negative": -2.3841520438988876e-05,
+          "passed": false,
+          "positive": 0.14085210878297474,
+          "residual": 0.1408282672625353,
+          "signed": 0.11190672078308035
+        },
+        "64": {
+          "cancelled": 6.551625910078138e-06,
+          "gross": 0.1408586604088848,
+          "largest": "riemann",
+          "negative": -6.551625910078138e-06,
+          "passed": false,
+          "positive": 0.14085210878297474,
+          "residual": 0.1408455571570641,
+          "signed": 0.11190672078308035
+        }
+      }
+    },
+    "g2-axis-512-18/15-16": {
+      "decision_changed": false,
+      "delta": -1.3127805020093919e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 8.727981981538781e-24,
+          "gross": 0.12185075998321257,
+          "largest": "riemann",
+          "negative": -8.727981981538781e-24,
+          "passed": false,
+          "positive": 0.12185075998321257,
+          "residual": 0.12185075998311519,
+          "signed": 0.10855799845562494
+        },
+        "32": {
+          "cancelled": 2.1941714938864433e-24,
+          "gross": 0.12179993363931775,
+          "largest": "riemann",
+          "negative": -2.1941714938864433e-24,
+          "passed": false,
+          "positive": 0.12179993363931775,
+          "residual": 0.12179993363922031,
+          "signed": 0.10855799845562494
+        },
+        "64": {
+          "cancelled": 5.569390391920123e-25,
+          "gross": 0.12178680583429766,
+          "largest": "riemann",
+          "negative": -5.569390391920123e-25,
+          "passed": false,
+          "positive": 0.12178680583429766,
+          "residual": 0.12178680583420022,
+          "signed": 0.10855799845562494
+        }
+      }
+    },
+    "g2-axis-512-18/16-17": {
+      "decision_changed": false,
+      "delta": -7.364886485367039e-06,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 3.0889064610731847e-06,
+          "gross": 0.19691329202398647,
+          "largest": "riemann",
+          "negative": -3.0889064610731847e-06,
+          "passed": false,
+          "positive": 0.19691020311752538,
+          "residual": 0.19690711421108187,
+          "signed": 0.15948457567897584
+        },
+        "32": {
+          "cancelled": 8.438872286403219e-07,
+          "gross": 0.19687519851381896,
+          "largest": "riemann",
+          "negative": -8.438872286403219e-07,
+          "passed": false,
+          "positive": 0.1968743546265903,
+          "residual": 0.1968735107393792,
+          "signed": 0.15948457567897584
+        },
+        "64": {
+          "cancelled": 2.0274100040379133e-07,
+          "gross": 0.19686655133487704,
+          "largest": "riemann",
+          "negative": -2.0274100040379133e-07,
+          "passed": false,
+          "positive": 0.19686634859387664,
+          "residual": 0.19686614585289383,
+          "signed": 0.15948457567897584
+        }
+      }
+    },
+    "g2-axis-512-18/17-18": {
+      "decision_changed": false,
+      "delta": -1.5705645204533436e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 6.296477142507958e-21,
+          "gross": 0.2775602319398774,
+          "largest": "riemann",
+          "negative": -6.296477142507958e-21,
+          "passed": false,
+          "positive": 0.2775602319398774,
+          "residual": 0.27756023193995877,
+          "signed": 0.20791964757958944
+        },
+        "32": {
+          "cancelled": 1.5936483526851027e-21,
+          "gross": 0.2775034615872599,
+          "largest": "riemann",
+          "negative": -1.5936483526851027e-21,
+          "passed": false,
+          "positive": 0.2775034615872599,
+          "residual": 0.2775034615873413,
+          "signed": 0.20791964757958944
+        },
+        "64": {
+          "cancelled": 3.913080339557166e-22,
+          "gross": 0.27748775594205544,
+          "largest": "riemann",
+          "negative": -3.913080339557166e-22,
+          "passed": false,
+          "positive": 0.27748775594205544,
+          "residual": 0.27748775594213676,
+          "signed": 0.20791964757958944
+        }
+      }
+    },
+    "g53-axis-256-18/0-18": {
+      "decision_changed": false,
+      "delta": -6.358649111382064e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 3.2975682425519132e-09,
+          "gross": 0.6314613586922391,
+          "largest": "blend",
+          "negative": -3.2975682425519132e-09,
+          "passed": false,
+          "positive": 0.6314613553946709,
+          "residual": 0.6314613520970909,
+          "signed": 0.3421253582196018
+        },
+        "32": {
+          "cancelled": 3.2992036359921656e-09,
+          "gross": 0.6312146129737262,
+          "largest": "blend",
+          "negative": -3.2992036359921656e-09,
+          "passed": false,
+          "positive": 0.6312146096745225,
+          "residual": 0.6312146063753066,
+          "signed": 0.3421253582196018
+        },
+        "64": {
+          "cancelled": 3.2975682425519132e-09,
+          "gross": 0.6311510264793412,
+          "largest": "blend",
+          "negative": -3.2975682425519132e-09,
+          "passed": false,
+          "positive": 0.631151023181773,
+          "residual": 0.6311510198841928,
+          "signed": 0.3421253582196018
+        }
+      }
+    },
+    "g53-axis-256-18/12-18": {
+      "decision_changed": false,
+      "delta": -0.00013053291440878745,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 6.332363130364386e-09,
+          "gross": 1.379044207981587,
+          "largest": "blend",
+          "negative": -6.332363130364386e-09,
+          "passed": false,
+          "positive": 1.379044201649224,
+          "residual": 1.379044195316845,
+          "signed": 0.74708608640789
+        },
+        "32": {
+          "cancelled": 6.335934276599711e-09,
+          "gross": 1.3785386671859214,
+          "largest": "blend",
+          "negative": -6.335934276599711e-09,
+          "passed": false,
+          "positive": 1.3785386608499872,
+          "residual": 1.3785386545140372,
+          "signed": 0.74708608640789
+        },
+        "64": {
+          "cancelled": 6.332363130364386e-09,
+          "gross": 1.3784081342643697,
+          "largest": "blend",
+          "negative": -6.332363130364386e-09,
+          "passed": false,
+          "positive": 1.3784081279320066,
+          "residual": 1.3784081215996284,
+          "signed": 0.74708608640789
+        }
+      }
+    },
+    "g53-axis-256-18/13-14": {
+      "decision_changed": false,
+      "delta": 0.00017434741434196876,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 0.0009791551368206006,
+          "gross": 0.347147772763379,
+          "largest": "riemann",
+          "negative": -0.0009791551368206006,
+          "passed": false,
+          "positive": 0.3461686176265584,
+          "residual": 0.3451894624896962,
+          "signed": 0.2039467428994204
+        },
+        "32": {
+          "cancelled": 0.00023761227228857241,
+          "gross": 0.34640622989884695,
+          "largest": "riemann",
+          "negative": -0.00023761227228857241,
+          "passed": false,
+          "positive": 0.3461686176265584,
+          "residual": 0.3459310053542271,
+          "signed": 0.2039467428994204
+        },
+        "64": {
+          "cancelled": 6.326485794664177e-05,
+          "gross": 0.34623188248450504,
+          "largest": "riemann",
+          "negative": -6.326485794664177e-05,
+          "passed": false,
+          "positive": 0.3461686176265584,
+          "residual": 0.3461053527685691,
+          "signed": 0.2039467428994204
+        }
+      }
+    },
+    "g53-axis-256-18/14-15": {
+      "decision_changed": false,
+      "delta": 9.52350546890024e-06,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 3.7457115692449236e-05,
+          "gross": 0.5282666445299061,
+          "largest": "riemann",
+          "negative": -3.7457115692449236e-05,
+          "passed": false,
+          "positive": 0.5282291874142137,
+          "residual": 0.5281917302985437,
+          "signed": 0.28597285208495987
+        },
+        "32": {
+          "cancelled": 1.2972637883355022e-05,
+          "gross": 0.528242160052097,
+          "largest": "riemann",
+          "negative": -1.2972637883355022e-05,
+          "passed": false,
+          "positive": 0.5282291874142137,
+          "residual": 0.5282162147763534,
+          "signed": 0.28597285208495987
+        },
+        "64": {
+          "cancelled": 3.449132414888105e-06,
+          "gross": 0.5282326365466286,
+          "largest": "riemann",
+          "negative": -3.449132414888105e-06,
+          "passed": false,
+          "positive": 0.5282291874142137,
+          "residual": 0.5282257382818223,
+          "signed": 0.28597285208495987
+        }
+      }
+    },
+    "g53-axis-256-18/15-16": {
+      "decision_changed": false,
+      "delta": -9.369579643625503e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": -0.0,
+          "gross": 0.8460193359157309,
+          "largest": "riemann",
+          "negative": 0.0,
+          "passed": false,
+          "positive": 0.8460193359157309,
+          "residual": 0.8460193359156762,
+          "signed": 0.4417417491759703
+        },
+        "32": {
+          "cancelled": -0.0,
+          "gross": 0.8456607171580082,
+          "largest": "riemann",
+          "negative": 0.0,
+          "passed": false,
+          "positive": 0.8456607171580082,
+          "residual": 0.8456607171579532,
+          "signed": 0.4417417491759703
+        },
+        "64": {
+          "cancelled": -0.0,
+          "gross": 0.8455670213615717,
+          "largest": "riemann",
+          "negative": 0.0,
+          "passed": false,
+          "positive": 0.8455670213615717,
+          "residual": 0.845567021361517,
+          "signed": 0.4417417491759703
+        }
+      }
+    },
+    "g53-axis-256-18/16-17": {
+      "decision_changed": false,
+      "delta": 1.7211079683221442e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 5.714977626004629e-05,
+          "gross": 1.5993056179408003,
+          "largest": "riemann",
+          "negative": -5.714977626004629e-05,
+          "passed": false,
+          "positive": 1.5992484681645402,
+          "residual": 1.5991913183883084,
+          "signed": 0.7365548110748948
+        },
+        "32": {
+          "cancelled": 2.301327481679247e-05,
+          "gross": 1.5992714814393565,
+          "largest": "riemann",
+          "negative": -2.301327481679247e-05,
+          "passed": false,
+          "positive": 1.5992484681645398,
+          "residual": 1.5992254548897513,
+          "signed": 0.7365548110748948
+        },
+        "64": {
+          "cancelled": 5.802195132685869e-06,
+          "gross": 1.5992542703596724,
+          "largest": "riemann",
+          "negative": -5.802195132685869e-06,
+          "passed": false,
+          "positive": 1.5992484681645398,
+          "residual": 1.5992426659694345,
+          "signed": 0.7365548110748948
+        }
+      }
+    },
+    "g53-axis-256-18/17-18": {
+      "decision_changed": false,
+      "delta": -0.0005727411502354229,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 0.20496142260877323,
+          "gross": 3.911070275726088,
+          "largest": "blend",
+          "negative": -0.20496142260877323,
+          "passed": false,
+          "positive": 3.7061088531173145,
+          "residual": 3.501147430508483,
+          "signed": 2.4380234874818876
+        },
+        "32": {
+          "cancelled": 0.20496142262534708,
+          "gross": 3.9088584179963566,
+          "largest": "blend",
+          "negative": -0.20496142262534708,
+          "passed": false,
+          "positive": 3.7038969953710095,
+          "residual": 3.498935572745606,
+          "signed": 2.4380234874818876
+        },
+        "64": {
+          "cancelled": 0.20496142260877323,
+          "gross": 3.9082856768129743,
+          "largest": "blend",
+          "negative": -0.20496142260877323,
+          "passed": false,
+          "positive": 3.703324254204201,
+          "residual": 3.4983628315953705,
+          "signed": 2.4380234874818876
+        }
+      }
+    },
+    "g53-axis-512-18/0-18": {
+      "decision_changed": false,
+      "delta": -6.34874736156199e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 1.1585065157124956e-09,
+          "gross": 0.6314168989932414,
+          "largest": "blend",
+          "negative": -1.1585065157124956e-09,
+          "passed": false,
+          "positive": 0.6314168978347349,
+          "residual": 0.6314168966762117,
+          "signed": 0.34210025905896413
+        },
+        "32": {
+          "cancelled": 1.1594951755874944e-09,
+          "gross": 0.6311707842156301,
+          "largest": "blend",
+          "negative": -1.1594951755874944e-09,
+          "passed": false,
+          "positive": 0.6311707830561349,
+          "residual": 0.6311707818966229,
+          "signed": 0.34210025905896413
+        },
+        "64": {
+          "cancelled": 1.1585065157124956e-09,
+          "gross": 0.6311072967400367,
+          "largest": "blend",
+          "negative": -1.1585065157124956e-09,
+          "passed": false,
+          "positive": 0.6311072955815302,
+          "residual": 0.6311072944230073,
+          "signed": 0.34210025905896413
+        }
+      }
+    },
+    "g53-axis-512-18/12-18": {
+      "decision_changed": false,
+      "delta": -0.00013031675364483242,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 2.421329270391208e-09,
+          "gross": 1.3789477908448555,
+          "largest": "blend",
+          "negative": -2.421329270391208e-09,
+          "passed": false,
+          "positive": 1.3789477884235262,
+          "residual": 1.3789477860021981,
+          "signed": 0.7470316425098521
+        },
+        "32": {
+          "cancelled": 2.423488170277269e-09,
+          "gross": 1.378443627566137,
+          "largest": "blend",
+          "negative": -2.423488170277269e-09,
+          "passed": false,
+          "positive": 1.3784436251426488,
+          "residual": 1.3784436227191614,
+          "signed": 0.7470316425098521
+        },
+        "64": {
+          "cancelled": 2.421329270391208e-09,
+          "gross": 1.3783133108081738,
+          "largest": "blend",
+          "negative": -2.421329270391208e-09,
+          "passed": false,
+          "positive": 1.3783133083868444,
+          "residual": 1.3783133059655166,
+          "signed": 0.7470316425098521
+        }
+      }
+    },
+    "g53-axis-512-18/13-14": {
+      "decision_changed": false,
+      "delta": 0.00017432527234806372,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 0.0009769857231677222,
+          "gross": 0.3471462941893459,
+          "largest": "riemann",
+          "negative": -0.0009769857231677222,
+          "passed": false,
+          "positive": 0.34616930846617816,
+          "residual": 0.3451923227430215,
+          "signed": 0.20394772971295977
+        },
+        "32": {
+          "cancelled": 0.00023549380003295533,
+          "gross": 0.3464048022662111,
+          "largest": "riemann",
+          "negative": -0.00023549380003295533,
+          "passed": false,
+          "positive": 0.34616930846617816,
+          "residual": 0.3459338146661561,
+          "signed": 0.20394772971295977
+        },
+        "64": {
+          "cancelled": 6.11685276853736e-05,
+          "gross": 0.34623047699386356,
+          "largest": "riemann",
+          "negative": -6.11685276853736e-05,
+          "passed": false,
+          "positive": 0.34616930846617816,
+          "residual": 0.34610813993850414,
+          "signed": 0.20394772971295977
+        }
+      }
+    },
+    "g53-axis-512-18/14-15": {
+      "decision_changed": false,
+      "delta": 9.523151282331277e-06,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 3.7456473934515895e-05,
+          "gross": 0.528266878172182,
+          "largest": "riemann",
+          "negative": -3.7456473934515895e-05,
+          "passed": false,
+          "positive": 0.5282294216982475,
+          "residual": 0.5281919652242236,
+          "signed": 0.28597348639316417
+        },
+        "32": {
+          "cancelled": 1.2972130120740944e-05,
+          "gross": 0.5282423938283682,
+          "largest": "riemann",
+          "negative": -1.2972130120740944e-05,
+          "passed": false,
+          "positive": 0.5282294216982475,
+          "residual": 0.5282164495680377,
+          "signed": 0.28597348639316417
+        },
+        "64": {
+          "cancelled": 3.448978838968607e-06,
+          "gross": 0.5282328706770865,
+          "largest": "riemann",
+          "negative": -3.448978838968607e-06,
+          "passed": false,
+          "positive": 0.5282294216982475,
+          "residual": 0.52822597271932,
+          "signed": 0.28597348639316417
+        }
+      }
+    },
+    "g53-axis-512-18/15-16": {
+      "decision_changed": false,
+      "delta": -9.369565922401346e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 3.0292377193703845e-22,
+          "gross": 0.8460194215926053,
+          "largest": "riemann",
+          "negative": -3.0292377193703845e-22,
+          "passed": false,
+          "positive": 0.8460194215926053,
+          "residual": 0.8460194215925936,
+          "signed": 0.44174187429447426
+        },
+        "32": {
+          "cancelled": 1.4715070459719545e-23,
+          "gross": 0.8456608032264308,
+          "largest": "riemann",
+          "negative": -1.4715070459719545e-23,
+          "passed": false,
+          "positive": 0.8456608032264308,
+          "residual": 0.8456608032264191,
+          "signed": 0.44174187429447426
+        },
+        "64": {
+          "cancelled": -0.0,
+          "gross": 0.8455671075672074,
+          "largest": "riemann",
+          "negative": 0.0,
+          "passed": false,
+          "positive": 0.8455671075672074,
+          "residual": 0.8455671075671951,
+          "signed": 0.44174187429447426
+        }
+      }
+    },
+    "g53-axis-512-18/16-17": {
+      "decision_changed": false,
+      "delta": 1.7214214395711025e-05,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 5.7166275004575625e-05,
+          "gross": 1.5993043088569836,
+          "largest": "riemann",
+          "negative": -5.7166275004575625e-05,
+          "passed": false,
+          "positive": 1.599247142581979,
+          "residual": 1.599189976307017,
+          "signed": 0.7365545163061276
+        },
+        "32": {
+          "cancelled": 2.3017342466977496e-05,
+          "gross": 1.5992701599244457,
+          "largest": "riemann",
+          "negative": -2.3017342466977496e-05,
+          "passed": false,
+          "positive": 1.5992471425819788,
+          "residual": 1.599224125239554,
+          "signed": 0.7365545163061276
+        },
+        "64": {
+          "cancelled": 5.803128071386934e-06,
+          "gross": 1.5992529457100502,
+          "largest": "riemann",
+          "negative": -5.803128071386934e-06,
+          "passed": false,
+          "positive": 1.5992471425819788,
+          "residual": 1.5992413394539498,
+          "signed": 0.7365545163061276
+        }
+      }
+    },
+    "g53-axis-512-18/17-18": {
+      "decision_changed": false,
+      "delta": -0.0005717285779205383,
+      "largest_changed": false,
+      "samples": {
+        "16": {
+          "cancelled": 0.2050077038277201,
+          "gross": 3.910722374154314,
+          "largest": "blend",
+          "negative": -0.2050077038277201,
+          "passed": false,
+          "positive": 3.7057146703265937,
+          "residual": 3.5007069664988615,
+          "signed": 2.437779336546876
+        },
+        "32": {
+          "cancelled": 0.20500770383773964,
+          "gross": 3.9085169239656383,
+          "largest": "blend",
+          "negative": -0.20500770383773964,
+          "passed": false,
+          "positive": 3.7035092201278985,
+          "residual": 3.4985015162901476,
+          "signed": 2.437779336546876
+        },
+        "64": {
+          "cancelled": 0.2050077038277201,
+          "gross": 3.907945195367679,
+          "largest": "blend",
+          "negative": -0.2050077038277201,
+          "passed": false,
+          "positive": 3.702937491539959,
+          "residual": 3.497929787712227,
+          "signed": 2.437779336546876
+        }
+      }
+    }
+  },
+  "original_sha256": "034f4ef8ffb518505c35a6b40357231f6d7329e915f419361e6923c38919ca0a",
+  "physical_passed": false,
+  "results_sha256": "8f3f5598483b65cdc2012ef6b4f4188db9d22e2ac9623f076fcce0a86d6d52a0",
+  "sensitivity_64_minus_32": {
+    "decision_changed": [],
+    "largest_changed": [],
+    "peak_signed_delta": -0.0005727411502354229,
+    "peak_window": "g53-axis-256-18/17-18",
+    "windows": 92
+  }
+}

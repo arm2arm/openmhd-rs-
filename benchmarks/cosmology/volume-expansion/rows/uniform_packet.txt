@@ -1,0 +1,6 @@
+test_uniform_packet (__main__.Review.test_uniform_packet) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+OK

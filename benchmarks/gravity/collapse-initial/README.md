@@ -60,3 +60,29 @@ cargo build --locked --release -p gravity --example collapse-initial
 target/release/examples/collapse-initial 64 0.05 > initial.txt
 python3 check.py initial.txt 64 0.05
 ```
+
+## Static measurements on 27 December 2026 UTC
+
+The three example tests and nine independent projections passed on
+REANA with the Linux release at `a81ac9b7ed`. The table gives maximum
+absolute enclosed mass error for the volume-overlap measurement,
+cloud mass attributed to r > 1, and maximum relative error in the
+cloud acceleration vector over both directions and all six radii.
+
+| Cells per R | Mass error | Outside R | ε = 0.1 | ε = 0.05 | ε = 0.025 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 0.0010272 | 0.0010273 | 1.323% | 1.746% | 9.897% |
+| 32 | 0.0001758 | 0.0000812 | 0.332% | 0.448% | 0.808% |
+| 64 | 0.0000443 | 0.00000571 | 0.0831% | 0.1118% | 0.1233% |
+
+The finest grid improved both errors at each fixed softening.
+The largest absolute cloud mass error was below 9.65 × 10⁻⁹.
+Doubling the integration intervals in the continuous radial force
+comparison changed the acceleration by at most 6.53 × 10⁻¹³.
+The smallest softening was poorly sampled on the coarsest grid.
+These measurements concern the initial cloud only.
+
+From this directory run `python3 -B replay.py` to reproduce the
+[complete report](results.json) from the [recorded outputs](rows/provenance.json).
+The workflows preserve each native projection. The comparison uses
+the original `check.py` and applies the cross-grid criteria separately.

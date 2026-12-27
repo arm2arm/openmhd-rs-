@@ -1,0 +1,146 @@
+{
+  "binaries": {
+    "sheet-stress": "a6582855edcc8f41bdf1a23bf009d7235590e671574615b8f7d43c04e294fd0c"
+  },
+  "build_job": "612827",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "78120527613c99215a0494bf78198889f5f7f3ea",
+  "runs": {
+    "g2-32-128": {
+      "archived_sha256": "896325f067af5b5ec471c3b280793acc2e8ac4f44034dd1a0f1adbacd610ac44",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--grid-work",
+        "g2",
+        "32",
+        "128"
+      ],
+      "command_sha256": "155a5d438e55184f560904faa603fc29a264dbaf28084758c2a03c848f0cdf85",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:42:14 AM UTC 2026",
+      "group": "cfa7812",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a6582855edcc8f41bdf1a23bf009d7235590e671574615b8f7d43c04e294fd0c"
+      },
+      "memory": "2Gi",
+      "name": "om26-cfa7812-g2-32-128.1",
+      "output_sha256": "896325f067af5b5ec471c3b280793acc2e8ac4f44034dd1a0f1adbacd610ac44",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:42:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-64-128": {
+      "archived_sha256": "c17488a041299d10a90bd09a0bcc6f3d9c47afa7c3c9ee038b2980546191da27",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--grid-work",
+        "g2",
+        "64",
+        "128"
+      ],
+      "command_sha256": "fcd8937b6f88c4a7976a485a9e375082add83d7900c0fa31e0d0ca6d1d511526",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:42:34 AM UTC 2026",
+      "group": "cfa7812",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a6582855edcc8f41bdf1a23bf009d7235590e671574615b8f7d43c04e294fd0c"
+      },
+      "memory": "2Gi",
+      "name": "om26-cfa7812-g2-64-128.1",
+      "output_sha256": "c17488a041299d10a90bd09a0bcc6f3d9c47afa7c3c9ee038b2980546191da27",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:41:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-32-128": {
+      "archived_sha256": "6d2c3abed5bdb67fd2bf2ffde70fea2ff7dadf4bbd6a2d6f037e85f8184c7ba2",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--grid-work",
+        "g53",
+        "32",
+        "128"
+      ],
+      "command_sha256": "5508148608a23c723b6db587efb85c9ec6be85b1ce55f874dfcb5a531a811a00",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:42:17 AM UTC 2026",
+      "group": "cfa7812",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a6582855edcc8f41bdf1a23bf009d7235590e671574615b8f7d43c04e294fd0c"
+      },
+      "memory": "2Gi",
+      "name": "om26-cfa7812-g53-32-128.1",
+      "output_sha256": "6d2c3abed5bdb67fd2bf2ffde70fea2ff7dadf4bbd6a2d6f037e85f8184c7ba2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:42:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-64-128": {
+      "archived_sha256": "ada669dc8e316d5cd8b00fc4790d22860a4b840485f679d20a273dc967272d3e",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--grid-work",
+        "g53",
+        "64",
+        "128"
+      ],
+      "command_sha256": "0172f8a3954a2bb2000fd6c613b68d788b0d0503443a3f4e12e3256b549c14c8",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:42:38 AM UTC 2026",
+      "group": "cfa7812",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a6582855edcc8f41bdf1a23bf009d7235590e671574615b8f7d43c04e294fd0c"
+      },
+      "memory": "2Gi",
+      "name": "om26-cfa7812-g53-64-128.1",
+      "output_sha256": "ada669dc8e316d5cd8b00fc4790d22860a4b840485f679d20a273dc967272d3e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:41:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "87c81c94aab36ca2408c5d9e3d76776d4d44a74da85bb8c8da3131a90a1e7003"
+}

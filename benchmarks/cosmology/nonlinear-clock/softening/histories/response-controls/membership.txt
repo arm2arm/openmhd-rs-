@@ -1,0 +1,6 @@
+test_membership (__main__.Response.test_membership) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

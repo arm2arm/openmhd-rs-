@@ -28,6 +28,8 @@ use std::{fs, io::ErrorKind};
 #[path = "m2c_c03/advection.rs"]
 mod advection;
 use advection::{AdvectedField, Targets};
+#[path = "m2c_c03/live_blast.rs"]
+mod live_blast;
 #[path = "m2c_c03/local_steps.rs"]
 mod local_steps;
 
@@ -1292,6 +1294,9 @@ fn evolve(
 
 pub fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.first().is_some_and(|arg| arg == "live-blast") {
+        return live_blast::dispatch(&args[1..]);
+    }
     let profile = if args.first().is_some_and(|arg| arg == PROJECTED_OPTION) {
         Profile::ProjectedInitial
     } else {

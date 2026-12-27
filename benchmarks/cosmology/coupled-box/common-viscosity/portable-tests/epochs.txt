@@ -1,0 +1,6 @@
+test_epochs (__main__.Refinement.test_epochs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+OK

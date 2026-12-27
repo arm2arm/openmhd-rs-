@@ -1,0 +1,6 @@
+test_missing_inventories (__main__.AdaptiveComparison.test_missing_inventories) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

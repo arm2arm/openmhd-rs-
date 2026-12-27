@@ -1,0 +1,6 @@
+test_live_comparison (__main__.Live.test_live_comparison) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

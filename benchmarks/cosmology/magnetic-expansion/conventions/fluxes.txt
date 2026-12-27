@@ -1,0 +1,6 @@
+test_fluxes (__main__.Conventions.test_fluxes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

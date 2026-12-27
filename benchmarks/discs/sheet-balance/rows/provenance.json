@@ -1,0 +1,78 @@
+{
+  "binaries": {
+    "sheet-stress": "544d11108ccb904dc835a0a1f5c53bb29376bcca966b27ddb97dd6619b33bb64"
+  },
+  "build_job": "612809",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "402e74733021ebab86e90fb339edd5562bc7c4b1",
+  "runs": {
+    "g2-5": {
+      "archived_sha256": "74988c89b5b9162da7d38287bc196e9d71686a938164d830e70bdc97ef201629",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--balance",
+        "g2",
+        "5"
+      ],
+      "command_sha256": "6aa64f540bec176041eeeda90a5943db25794879b2eec56741616515ffc7620f",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:26:27 AM UTC 2026",
+      "group": "bal5v402e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "544d11108ccb904dc835a0a1f5c53bb29376bcca966b27ddb97dd6619b33bb64"
+      },
+      "memory": "2Gi",
+      "name": "om26-bal5v402e-g2-5.1",
+      "output_sha256": "74988c89b5b9162da7d38287bc196e9d71686a938164d830e70bdc97ef201629",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 1,
+      "start": "Sun Dec 27 12:26:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-5": {
+      "archived_sha256": "2f6285548e705d229668aab41e59108803087547cc0cf170453ca71b80479694",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "--balance",
+        "g53",
+        "5"
+      ],
+      "command_sha256": "59121d4e8f85e0a287c41767961a00e13a0cce6f6ed8f8277b6529b3c759ba45",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:26:29 AM UTC 2026",
+      "group": "bal5v402e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "544d11108ccb904dc835a0a1f5c53bb29376bcca966b27ddb97dd6619b33bb64"
+      },
+      "memory": "2Gi",
+      "name": "om26-bal5v402e-g53-5.1",
+      "output_sha256": "2f6285548e705d229668aab41e59108803087547cc0cf170453ca71b80479694",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:26:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "331fe70103fe52bb6de20749ddb0561e9b32bbe8c03642b0195bd4354becf909"
+}

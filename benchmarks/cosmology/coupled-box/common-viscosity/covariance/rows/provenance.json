@@ -1,0 +1,129 @@
+{
+  "revision": "dc942895f41a90d5f7464aa590ceead7f870f862",
+  "runs": {
+    "16": {
+      "archived_sha256": "83a5c4d26ea8925d17efc899d8583b0ef1ec50d46cf877f4a4d0dddc154fc01f",
+      "args": [
+        "python3",
+        "-B",
+        "covariance.py",
+        "16"
+      ],
+      "command_sha256": "93da6f6480b5db56c7800abb94e722756012d447658c9d6628652e53137595fc",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:20 AM UTC 2026",
+      "group": "cvx27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "covariance.py": "9f6cb67fbe28d00fc74e45a8bdc279c84fabbb3cca864168c32a7d00d0c18f93"
+      },
+      "memory": "1Gi",
+      "name": "om26-cvx27a-16.1",
+      "output_sha256": "83a5c4d26ea8925d17efc899d8583b0ef1ec50d46cf877f4a4d0dddc154fc01f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "32": {
+      "archived_sha256": "60f6bf2aba06b0df954b114d78661de44f679d2813cc7dd165d62a979a4a5554",
+      "args": [
+        "python3",
+        "-B",
+        "covariance.py",
+        "32"
+      ],
+      "command_sha256": "6d562d3a4df7c9134bfff72593518717c02d34ae396cc96e8baee7c76fa48817",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:17 AM UTC 2026",
+      "group": "cvx27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "covariance.py": "9f6cb67fbe28d00fc74e45a8bdc279c84fabbb3cca864168c32a7d00d0c18f93"
+      },
+      "memory": "1Gi",
+      "name": "om26-cvx27a-32.1",
+      "output_sha256": "60f6bf2aba06b0df954b114d78661de44f679d2813cc7dd165d62a979a4a5554",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "64": {
+      "archived_sha256": "d6de0941ad55e2413a62a72dadc3cf22b0b1f806f62e6bcdbb90f3ad0cd25a88",
+      "args": [
+        "python3",
+        "-B",
+        "covariance.py",
+        "64"
+      ],
+      "command_sha256": "f9758d9563b0959a1e7b444469ec49f5e344c27618c4533404aab0ee5cd1d2b3",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:06:22 AM UTC 2026",
+      "group": "cvx27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "covariance.py": "9f6cb67fbe28d00fc74e45a8bdc279c84fabbb3cca864168c32a7d00d0c18f93"
+      },
+      "memory": "1Gi",
+      "name": "om26-cvx27a-64.1",
+      "output_sha256": "d6de0941ad55e2413a62a72dadc3cf22b0b1f806f62e6bcdbb90f3ad0cd25a88",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:06:18 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "comparison": {
+      "archived_sha256": "29b2c4850ab9e8a39b35344d294bc37d6fef094efc8d6e0c793596e14ac01718",
+      "args": [
+        "bash",
+        "-ec",
+        "mkdir archive && tar xf archive.tar -C archive && python3 -B review.py . --archive archive"
+      ],
+      "command_sha256": "f63b3485e5800ec70aba1dc4543cb46f58e746f10479146f1162525a1e3a3140",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:07:35 AM UTC 2026",
+      "group": "cvr27a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "16.json": "83a5c4d26ea8925d17efc899d8583b0ef1ec50d46cf877f4a4d0dddc154fc01f",
+        "32.json": "60f6bf2aba06b0df954b114d78661de44f679d2813cc7dd165d62a979a4a5554",
+        "64.json": "d6de0941ad55e2413a62a72dadc3cf22b0b1f806f62e6bcdbb90f3ad0cd25a88",
+        "archive.tar": "22ba71202f8fd2c7e48740205828e670e0e066267abe13bbd3789ec386e506ab",
+        "covariance.py": "9f6cb67fbe28d00fc74e45a8bdc279c84fabbb3cca864168c32a7d00d0c18f93",
+        "review.py": "e626d668417cbf2c3b276b3bcc6f89b3dddccf137b096fc86cecca636796140c"
+      },
+      "memory": "1Gi",
+      "name": "om26-cvr27a-comparison.1",
+      "output_sha256": "29b2c4850ab9e8a39b35344d294bc37d6fef094efc8d6e0c793596e14ac01718",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:07:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

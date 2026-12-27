@@ -1,0 +1,6 @@
+test_only_one_softening (__main__.Finer.test_only_one_softening) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

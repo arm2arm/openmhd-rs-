@@ -1,0 +1,6 @@
+test_orientation_periodicity_and_curl (__main__.TubeControl.test_orientation_periodicity_and_curl) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

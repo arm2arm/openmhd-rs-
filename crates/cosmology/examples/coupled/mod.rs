@@ -13,6 +13,7 @@ use moving_mesh::three_d::{Boundary3, Domain3, Generator3, HalfSpaceOracle3, Ima
 use std::f64::consts::{PI, TAU};
 mod budget;
 mod crossing;
+mod paired;
 mod restart;
 
 const GAMMA: f64 = 5. / 3.;
@@ -177,9 +178,56 @@ pub struct Field {
     pub pair_count: u64,
 }
 
+/// Optional observations on either side of the bounded layer experiment.
+/// The middle (fluid) update remains in Execution::hydro.
+pub trait CommonEpoch {
+    /// Number of exact synchronized steps registered for this grid and clock.
+    /// No continuation may extend the selected physical interval.
+    fn last_step(&self, side: usize, clock: usize) -> Option<usize>;
+
+    fn start(
+        &self,
+        step: usize,
+        clock: usize,
+        interval: [f64; 5],
+        gas: &PeriodicMhd3,
+        dm: &[Point],
+        field: &Field,
+    ) -> Result<()>;
+
+    fn finish(
+        &self,
+        gas: &PeriodicMhd3,
+        dm: &[Point],
+        field: &Field,
+        closing: &[Vec3],
+        opening_debit: &[f64],
+        pending: &[f64],
+    ) -> Result<()>;
+}
+
+/// The gravity model must be known before loading a checkpoint or evaluating a field.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Gravity {
+    TreePm,
+    Layer,
+    PairedLayer,
+}
+
 /// The serial and MPI examples share the same face policy. The isolated
 /// layer experiment can also compare the existing limited-linear policy.
 pub trait Execution {
+    fn gravity(&self) -> Gravity {
+        Gravity::TreePm
+    }
+    /// One-step experiments without a native restart identity must neither
+    /// consume nor publish a checkpoint under a different method's name.
+    fn first_step_only(&self) -> bool {
+        false
+    }
+    fn common_epoch(&self) -> Option<&dyn CommonEpoch> {
+        None
+    }
     fn reconstruction(&self) -> FaceReconstruction3 {
         FaceReconstruction3::CartesianDriftHlld
     }
@@ -305,11 +353,19 @@ pub(super) struct Setup {
     theta: f64,
     softening: f64,
     face_work: bool,
+    gravity: Gravity,
     face: FaceReconstruction3,
 }
 
 impl Setup {
     pub(super) fn parse(args: &[String]) -> Result<(Self, &[String])> {
+        Self::parse_clock(args, None)
+    }
+
+    fn parse_clock<'a>(
+        args: &'a [String],
+        common: Option<&dyn CommonEpoch>,
+    ) -> Result<(Self, &'a [String])> {
         let [name, n, m, s, t, tail @ ..] = args else {
             return Err(
                 "expected CASE SIDE PM STEPS THETA [--softening EPS] [--face-work] [--checkpoint-steps K] [--stop-at-step J] [resume CHECKPOINT]".into(),
@@ -335,6 +391,7 @@ impl Setup {
         };
         let setup = Self {
             face_work,
+            gravity: Gravity::TreePm,
             face: FaceReconstruction3::CartesianDriftHlld,
             case,
             side: n.parse()?,
@@ -343,9 +400,19 @@ impl Setup {
             theta: t.parse()?,
             softening,
         };
+        // A registered common epoch uses the count for the entire reference
+        // expansion only as a denominator. The fresh stop below must match
+        // its exact, much shorter execution budget. All other runs and
+        // checkpoint readers keep the full-history limit.
+        let bounded_trial = setup.case == Case::Crossing
+            && setup.face_work
+            && setup.softening == 1. / 16.
+            && setup.side == 16
+            && matches!(setup.steps, 6144 | 12288)
+            && common.and_then(|c| c.last_step(setup.side, setup.steps)) == Some(setup.steps / 192);
         if !matches!(setup.side, 4 | 8 | 16 | 32 | 64)
             || !matches!(setup.pm, 32 | 48 | 64 | 96 | 128)
-            || !(1..=4096).contains(&setup.steps)
+            || (!(1..=4096).contains(&setup.steps) && !bounded_trial)
             || !(0.0..=0.5).contains(&setup.theta)
         {
             return Err("unsupported coupled controls".into());
@@ -424,6 +491,19 @@ impl State {
         exec: &impl Execution,
     ) -> Result<(Self, budget::Sample, budget::Work)> {
         let (before, dt, after) = setup.factors(self.step)?;
+        let a = setup.a(self.step);
+        let b = setup.a(self.step + 1);
+        let ledger = exec.common_epoch();
+        if let Some(record) = ledger {
+            record.start(
+                self.step + 1,
+                setup.steps,
+                [a, b, before, dt, after],
+                &self.gas,
+                &self.dm,
+                &old.gravity,
+            )?;
+        }
         // The first impulse predicts the velocity for the Riemann problem.
         // Debit only its actual energy increment from the subsequent face work.
         let mut pending = setup.face_work.then(|| {
@@ -454,20 +534,49 @@ impl State {
         // Both components now have their endpoint masses and coordinates.
         // Velocity does not enter the force or the potential.
         let gravity = exec.field(mesh, &catalogue(&self.gas, &self.dm)?)?;
-        let a = setup.a(self.step);
-        let b = setup.a(self.step + 1);
+        // Save the actual debit before from_faces adds the work of each
+        // transfer. The ordinary solver needs only the running balance.
+        let debit = ledger.and_then(|_| pending.clone());
         let transport =
             budget::Transport::from_faces(&report, old, &gravity, a, b, pending.as_deref_mut())?;
+        // Keep the sampled gravitational field for diagnostics and the next
+        // opening kick. Only this closing impulse can be changed.
+        let correction = if setup.gravity == Gravity::PairedLayer {
+            Some(paired::closing(
+                &self.gas,
+                &gravity,
+                after,
+                pending.as_deref().ok_or("missing layer work")?,
+            )?)
+        } else {
+            None
+        };
+        let closing = correction
+            .as_ref()
+            .map_or(&gravity.force, |(force, _)| force);
         residual += kick(
             &mut self.gas,
             &mut self.dm,
-            &gravity.force,
+            closing,
             after,
             pending.as_deref(),
         )?;
+        if let Some(record) = ledger {
+            record.finish(
+                &self.gas,
+                &self.dm,
+                &gravity,
+                closing,
+                debit.as_deref().ok_or("missing opening debit")?,
+                pending.as_deref().ok_or("missing closing work")?,
+            )?;
+        }
         let list = catalogue(&self.gas, &self.dm)?;
         let new = budget::Sample::new(&self.gas, list, gravity)?;
         let mut work = budget::Work::measure(transport, old, &new, a, b);
+        if let Some((_, stats)) = correction {
+            work.paired = stats;
+        }
         work.kick_error = residual;
         work.cfl = fraction;
         self.step += 1;
@@ -489,15 +598,37 @@ pub fn run(args: &[String], exec: &impl Execution) -> Result<()> {
     )
 }
 
-fn run_in(
+pub(crate) fn run_in(
     args: &[String],
     exec: &impl Execution,
     output: &std::path::Path,
     mut trace: impl std::io::Write,
 ) -> Result<()> {
     exec.agree(args.join("\0").as_bytes())?;
-    let (mut setup, tail) = Setup::parse(args)?;
+    let common = exec.common_epoch();
+    let (mut setup, tail) = match common {
+        Some(ledger) => Setup::parse_clock(args, Some(ledger))?,
+        None => Setup::parse(args)?,
+    };
     setup.face = exec.reconstruction();
+    setup.gravity = exec.gravity();
+    if setup.gravity != Gravity::TreePm && (setup.case != Case::Crossing || !setup.face_work) {
+        return Err("layer gravity requires the crossing with face work".into());
+    }
+    let first_only = exec.first_step_only();
+    if first_only && tail != ["--stop-at-step", "1"] {
+        return Err("unrestartable trial requires a fresh first step".into());
+    }
+    if let Some(record) = common {
+        let target = record.last_step(setup.side, setup.steps);
+        if setup.gravity != Gravity::PairedLayer
+            || setup.softening != 1. / 16.
+            || !matches!(tail, [flag, stop] if flag == "--stop-at-step"
+                && target.is_some_and(|j| *stop == j.to_string()))
+        {
+            return Err("common epoch requires a fresh paired trial with the registered grid, step count and stop".into());
+        }
+    }
     let plan = restart::Plan::parse(tail, setup.steps)?;
     let mut state = match plan.resume {
         None => State::initial(setup)?,
@@ -516,7 +647,7 @@ fn run_in(
         sample = new;
         sample.write(&mut trace, setup, &state, &work, false)?;
         let paths = plan.paths(state.step, setup.steps);
-        if paths.iter().any(Option::is_some) {
+        if !first_only && common.is_none() && paths.iter().any(Option::is_some) {
             let bytes = state.checkpoint(setup)?;
             exec.agree(&bytes)?;
             if exec.primary() {
@@ -543,6 +674,7 @@ mod tests {
             theta: 0.,
             softening: DEFAULT_SOFTENING,
             face_work: false,
+            gravity: Gravity::TreePm,
             face: FaceReconstruction3::CartesianDriftHlld,
         }
     }
@@ -564,6 +696,22 @@ mod tests {
         assert!(norm(impulse(&p[..n], &v[..n])) > 1e-8);
         assert!(norm(impulse(&p, &v)) < 2e-13);
         Ok(())
+    }
+
+    #[test]
+    fn ordinary_clocks_keep_the_full_history_limit() {
+        for steps in [0, 1, 4096, 4097, 6144, 12288, usize::MAX] {
+            let args = [
+                "crossing",
+                "16",
+                "64",
+                &steps.to_string(),
+                "0",
+                "--face-work",
+            ]
+            .map(str::to_owned);
+            assert_eq!(Setup::parse(&args).is_ok(), (1..=4096).contains(&steps));
+        }
     }
 
     #[test]

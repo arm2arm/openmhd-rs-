@@ -1,0 +1,6 @@
+test_domain_integrals (__main__.Radial.test_domain_integrals) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+OK

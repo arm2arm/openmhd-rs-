@@ -1,0 +1,6 @@
+test_no_plateau_cannot_be_a_measured_shock (__main__.TestProfileReplay.test_no_plateau_cannot_be_a_measured_shock) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

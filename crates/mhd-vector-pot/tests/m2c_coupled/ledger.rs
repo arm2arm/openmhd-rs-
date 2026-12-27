@@ -245,3 +245,121 @@ fn invalid_bins_and_mixed_trajectories_are_rejected() {
     assert!(sim.step_with_face_ledger(-dt).is_err());
     assert_eq!(sim.checkpoint_bytes(b"fork").unwrap(), old);
 }
+
+#[test]
+fn entropy_follows_mass_on_deforming_uniform_gas() {
+    use mhd_vector_pot::moving3::MeshMotion3;
+    let sites = sites();
+    let mut sim = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), |c| {
+        let mut state = init(c)?;
+        state.conserved[4] += c.volume / (model().eos.gamma() - 1.);
+        Ok(state)
+    })
+    .unwrap();
+    let original = sim.checkpoint_bytes(b"").unwrap();
+    let dt = 1. / 256.;
+    assert!(
+        sim.step_with_face_entropy(MeshMotion3::Prescribed, -dt, 100_000)
+            .is_err()
+    );
+    assert_eq!(sim.checkpoint_bytes(b"").unwrap(), original);
+    let (step, ledger) = sim
+        .step_with_face_entropy(MeshMotion3::Prescribed, dt, 100_000)
+        .unwrap();
+    assert_eq!(step.corrector.exchanges.len(), ledger.faces.len());
+    let specific = 2_f64.ln();
+    let mut peak_gcl = 0_f64;
+    for (key, face) in &ledger.faces {
+        for transported in face.transported {
+            near(
+                transported,
+                step.corrector.exchanges[key][0] * specific,
+                3e-15,
+            );
+        }
+        near(
+            face.entropy_correction,
+            -specific * face.volume_correction,
+            3e-15,
+        );
+        peak_gcl = peak_gcl.max(face.entropy_correction.abs());
+    }
+    assert!(peak_gcl > 1e-13);
+    for cell in ledger.cells.values() {
+        for s in cell.specific {
+            near(s, specific, 3e-12);
+        }
+    }
+    println!(
+        "CONSTANT faces={} peak_gcl={peak_gcl:.17e}",
+        ledger.faces.len()
+    );
+}
+
+#[test]
+fn entropy_transports_replay_both_mass_flux_stages() {
+    use mhd_vector_pot::moving3::MeshMotion3;
+    use std::collections::BTreeMap;
+    let start = || {
+        let sites = sites();
+        PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), |c| {
+            let mut state = init(c)?;
+            state.conserved[4] += c.generator.position[0] * c.volume;
+            Ok(state)
+        })
+        .unwrap()
+    };
+    let mut plain = start();
+    let mut sim = start();
+    let dt = 1. / 256.;
+    let control = plain
+        .step_with_motion(MeshMotion3::Prescribed, dt, 100_000)
+        .unwrap();
+    let (step, ledger) = sim
+        .step_with_face_entropy(MeshMotion3::Prescribed, dt, 100_000)
+        .unwrap();
+    assert_eq!(
+        plain.checkpoint_bytes(b"").unwrap(),
+        sim.checkpoint_bytes(b"").unwrap()
+    );
+    assert_eq!(step.corrector.exchanges, control.corrector.exchanges);
+    let mut sums = BTreeMap::new();
+    let mut different = 0;
+    let mut signs = [0; 2];
+    for (&key, face) in &ledger.faces {
+        let FaceKey3::Interior { lo, hi, .. } = key else {
+            panic!("periodic face")
+        };
+        let mut expected = [face.entropy_correction; 2];
+        for (stage, mass) in face.mass_rates.into_iter().enumerate() {
+            let sign = usize::from(mass < 0.);
+            signs[sign] += usize::from(mass != 0.);
+            let s = [lo, hi].map(|id| ledger.cells[&id].specific[stage]);
+            expected[0] += dt * mass * s[sign] / 2.;
+            expected[1] += dt * mass * (s[0] + s[1]) / 4.;
+        }
+        for (j, value) in expected.into_iter().enumerate() {
+            near(value, face.transported[j], 1e-16);
+            sums.entry(lo).or_insert([0.; 2])[j] -= value;
+            sums.entry(hi).or_insert([0.; 2])[j] += value;
+        }
+        different += usize::from((expected[0] - expected[1]).abs() > 1e-10);
+    }
+    assert!(different > 0 && !signs.contains(&0));
+    for (id, cell) in &ledger.cells {
+        for (actual, expected) in cell.transported.into_iter().zip(sums[id]) {
+            near(actual, expected, 1e-15);
+        }
+    }
+    for j in 0..2 {
+        near(
+            ledger.cells.values().map(|c| c.transported[j]).sum(),
+            0.,
+            1e-15,
+        );
+    }
+    println!(
+        "VARIABLE faces={} different={different} signs={signs:?}",
+        ledger.faces.len()
+    );
+}

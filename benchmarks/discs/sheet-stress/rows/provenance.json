@@ -1,0 +1,165 @@
+{
+  "binaries": {
+    "sheet-stress": "6c1c2c8cb0b37413535ae0cb888cc76adf2146d0a1487999b664edd08ad18562",
+    "sheet_stress": "056b45cd0d198d52ada45524a3554f807f07e9c1461b5d7406a3aff7c1387370"
+  },
+  "build_job": "612792",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "0e8a8997651387de48369a1dd668f2a10a94dbe0",
+  "runs": {
+    "g2": {
+      "archived_sha256": "1da04724026d72d4ccd06d80eca9347873e11377a00e2793bb0aba49cd6e6e60",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "g2"
+      ],
+      "command_sha256": "51ce6420227f7eef51b21e7cacbdd60daebdafdcbdea802d1fe02957ef312830",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:04:02 AM UTC 2026",
+      "group": "srun0e8a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "6c1c2c8cb0b37413535ae0cb888cc76adf2146d0a1487999b664edd08ad18562"
+      },
+      "memory": "2Gi",
+      "name": "om26-srun0e8a-g2.1",
+      "output_sha256": "1da04724026d72d4ccd06d80eca9347873e11377a00e2793bb0aba49cd6e6e60",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:04:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53": {
+      "archived_sha256": "890b941b519abf354ed126fad6f352fd02d2e18e64d4753c707cce1472956d8f",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "g53"
+      ],
+      "command_sha256": "8088f22dcab2a3009e4d6c460d2523498194506ec06e37fee033cfec9c836285",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:04:04 AM UTC 2026",
+      "group": "srun0e8a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "6c1c2c8cb0b37413535ae0cb888cc76adf2146d0a1487999b664edd08ad18562"
+      },
+      "memory": "2Gi",
+      "name": "om26-srun0e8a-g53.1",
+      "output_sha256": "890b941b519abf354ed126fad6f352fd02d2e18e64d4753c707cce1472956d8f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:04:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "laminar_cooling_balance": {
+      "archived_sha256": "dbc6389a85356106294feaf0a55fe6269b72c5205df574a928f2d03075c2d3e9",
+      "args": [
+        "./solver",
+        "laminar_cooling_balance",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b1e09e900ae1a7a94cfb1d230520fa8eadc569a93a7fa4449a16272290c0f228",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:03:07 AM UTC 2026",
+      "group": "stress0e8a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "056b45cd0d198d52ada45524a3554f807f07e9c1461b5d7406a3aff7c1387370"
+      },
+      "memory": "2Gi",
+      "name": "om26-stress0e8a-laminar-cooling-balance.1",
+      "output_sha256": "bff2f753fac09cc1db64d91a63a60865250c931cd4a33903dd108a8f2e20883a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:03:07 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "nonuniform_time_windows": {
+      "archived_sha256": "1881425f2e3d3a6e31a4f64d4881b9ec85a903a2f2b4ef8242c2df1efbc480f6",
+      "args": [
+        "./solver",
+        "nonuniform_time_windows",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8ebf2f9f3f0ce4e725c7f50939658fc23b322c0500073e4cac3f07d5bc6fc581",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:02:45 AM UTC 2026",
+      "group": "stress0e8a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "056b45cd0d198d52ada45524a3554f807f07e9c1461b5d7406a3aff7c1387370"
+      },
+      "memory": "2Gi",
+      "name": "om26-stress0e8a-nonuniform-time-windows.1",
+      "output_sha256": "bc988f4441394237eb638d8f1063352d43aaa80e158e6eec4c41faeae1e1409b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:02:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "oblique_stress_and_mean_q": {
+      "archived_sha256": "12b17bbce32604633c4f8d93c60c35fee34af6d39b9686a8fde40d64aaa8f599",
+      "args": [
+        "./solver",
+        "oblique_stress_and_mean_q",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "492c69b4298d18cd9f1bd36f34ab5103d4c271fbb8fc7d8d4bf84cbf1fbc4ab9",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:02:51 AM UTC 2026",
+      "group": "stress0e8a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "056b45cd0d198d52ada45524a3554f807f07e9c1461b5d7406a3aff7c1387370"
+      },
+      "memory": "2Gi",
+      "name": "om26-stress0e8a-oblique-stress-and-mean-q.1",
+      "output_sha256": "46e85e8595abd83be32cc9cf80b1a086c941867f367996b8acebe6f71dbed20d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:02:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "3739d8db4e230b8a96c276b6d712959ebcc7c9fc6f22601fa081e8feca5eca97"
+}

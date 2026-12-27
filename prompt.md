@@ -4278,9 +4278,17 @@ This followed the first film of a barred galaxy without and with a black hole.
 
 > Weak 0.1 μG peak in both discs
 
+**08:41 UTC · Codex in Orca (user)**
+
+> can we recover plot of original paperbor V.Springel 2026  fig 15?
+
 **08:52 UTC · Codex in Orca (user)**
 
 > ok now validate magnetic field resolution and finish MHD coupling then launch both 5x simulations
+
+**09:41 UTC · Codex in Orca (user)**
+
+> meke in parallel the full openmhd-rs sortware and modules architecture diagram
 
 **10:01 UTC · Codex in Orca (user, on the choice of magnetic galaxy mesh)**
 
@@ -4290,9 +4298,17 @@ This followed the first film of a barred galaxy without and with a black hole.
 
 > ok
 
+**10:05 UTC · Codex in Orca (user)**
+
+> put architecture info and diagrams to blog
+
 **12:13 UTC · Codex in Orca (user)**
 
 > can u fix the stalled REANA jobs and continue MHD coupling in parallel?
+
+**12:33 UTC · Codex in Orca (user)**
+
+> can we run or do we run simulations showing fig 15 results are same with our code ?
 
 **12:44 UTC · Codex in Orca (user)**
 
@@ -4332,3 +4348,7 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 **16:25 UTC · Claude in Orca (user)**
 
 > ok publish the SPH comparison and blog post, delete merged branches
+
+**17:00 UTC · Claude in Orca (user)**
+
+> ok push the roadmap code and tables, raw outputs as release files

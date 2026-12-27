@@ -1,0 +1,6 @@
+test_width_density_identity (__main__.Support.test_width_density_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

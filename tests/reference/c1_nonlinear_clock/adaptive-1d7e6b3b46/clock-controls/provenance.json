@@ -1,0 +1,137 @@
+{
+  "revision": "42aec4514e2dddd15b67bc216190d0b26952790b",
+  "runs": {
+    "compact_hashes": {
+      "archived_sha256": "fa31804623ef1b440d423d407ae91468eb53dfbe632ffa11a5d9a792e4bc5c04",
+      "args": [
+        "python3",
+        "-B",
+        "test_adaptive_clocks.py",
+        "AdaptiveClocks.test_compact_hashes",
+        "-v"
+      ],
+      "command_sha256": "433a46e243d2889525942495830005c52185e61d258a06568016c1afb54fcd71",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:54:13 AM UTC 2026",
+      "group": "acp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_clocks.py": "1ad601b272e79a8dab8a5f5d40d3bdb32208cb3517bae0c95e2bc5f44d01f3ac",
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "test_adaptive_clocks.py": "5649ed7a799ce945e8c2c93e9baab455b04777e90b4f9df969a135190ac17bf4"
+      },
+      "memory": "1Gi",
+      "name": "om26-acp27p-compact-hashes.1",
+      "output_sha256": "fa31804623ef1b440d423d407ae91468eb53dfbe632ffa11a5d9a792e4bc5c04",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:54:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "epoch_accounting": {
+      "archived_sha256": "079e050a430feebfb9f40013807d8d5e757691ad659a12ea0f0f7210232794cc",
+      "args": [
+        "python3",
+        "-B",
+        "test_adaptive_clocks.py",
+        "AdaptiveClocks.test_epoch_accounting",
+        "-v"
+      ],
+      "command_sha256": "4154a3908a4e63fb2591802a65ecc83dfdbc89bb41a782633da36e77ac80457e",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:54:17 AM UTC 2026",
+      "group": "acp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_clocks.py": "1ad601b272e79a8dab8a5f5d40d3bdb32208cb3517bae0c95e2bc5f44d01f3ac",
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "test_adaptive_clocks.py": "5649ed7a799ce945e8c2c93e9baab455b04777e90b4f9df969a135190ac17bf4"
+      },
+      "memory": "1Gi",
+      "name": "om26-acp27p-epoch-accounting.1",
+      "output_sha256": "079e050a430feebfb9f40013807d8d5e757691ad659a12ea0f0f7210232794cc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:54:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "native_bindings": {
+      "archived_sha256": "ca6b0114646ce0233e934d5de6ec8c8f4baacb9e5863922819dad5ae3fd9b0ec",
+      "args": [
+        "python3",
+        "-B",
+        "test_adaptive_clocks.py",
+        "AdaptiveClocks.test_native_bindings",
+        "-v"
+      ],
+      "command_sha256": "a1d24544cbc24eed2d7e8a0da611051a3d32d31986694a6e37d782794dcea9bd",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:54:15 AM UTC 2026",
+      "group": "acp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_clocks.py": "1ad601b272e79a8dab8a5f5d40d3bdb32208cb3517bae0c95e2bc5f44d01f3ac",
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "test_adaptive_clocks.py": "5649ed7a799ce945e8c2c93e9baab455b04777e90b4f9df969a135190ac17bf4"
+      },
+      "memory": "1Gi",
+      "name": "om26-acp27p-native-bindings.1",
+      "output_sha256": "ca6b0114646ce0233e934d5de6ec8c8f4baacb9e5863922819dad5ae3fd9b0ec",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:54:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "release_identity": {
+      "archived_sha256": "8a47bcef965b6a2617a785fdb492ef6c514331461ff1a94fa95e623d88422481",
+      "args": [
+        "python3",
+        "-B",
+        "test_adaptive_clocks.py",
+        "AdaptiveClocks.test_release_identity",
+        "-v"
+      ],
+      "command_sha256": "69ba40c09e8f7f66c883b5ec2eaa5c29d6dad6ac8faf44ee150b2b3b0a4ad62c",
+      "cpu": 1,
+      "end": "Sun Dec 27 07:54:11 AM UTC 2026",
+      "group": "acp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_clocks.py": "1ad601b272e79a8dab8a5f5d40d3bdb32208cb3517bae0c95e2bc5f44d01f3ac",
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "test_adaptive_clocks.py": "5649ed7a799ce945e8c2c93e9baab455b04777e90b4f9df969a135190ac17bf4"
+      },
+      "memory": "1Gi",
+      "name": "om26-acp27p-release-identity.1",
+      "output_sha256": "8a47bcef965b6a2617a785fdb492ef6c514331461ff1a94fa95e623d88422481",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 07:54:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

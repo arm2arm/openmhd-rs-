@@ -1,0 +1,1552 @@
+{
+  "cases": {
+    "g2-axis-256-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -3.295618222765029e-10,
+          "residual_over_cooling": 3.2721542680642806e-07
+        },
+        "simpson_8": {
+          "pressure_error": -3.181667151963552e-10,
+          "residual_over_cooling": 3.2707490017375903e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.407456945023426e-07,
+          "residual_over_cooling": 3.8160697425997344e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.5639714629210886e-06,
+          "residual_over_cooling": 5.447816166206098e-07
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": -4.2572867453571916e-10,
+          "residual_over_cooling": -2.0056680644722784e-06
+        },
+        "simpson_8": {
+          "pressure_error": -3.613572774341378e-10,
+          "residual_over_cooling": -2.004311161395483e-06
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.393467260057406e-07,
+          "residual_over_cooling": -1.6712106413719514e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.558664090157592e-06,
+          "residual_over_cooling": -6.678383717582384e-07
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -3.544775584174431e-10,
+          "residual_over_cooling": 1.8893492685445196e-07
+        },
+        "simpson_8": {
+          "pressure_error": -3.535391979170299e-10,
+          "residual_over_cooling": 1.891877581283246e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.367914648919282e-07,
+          "residual_over_cooling": 2.3146152374673988e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.548229291576831e-06,
+          "residual_over_cooling": 3.590413144236037e-07
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": -3.7673675290506026e-10,
+          "residual_over_cooling": -1.8930885773187784e-07
+        },
+        "simpson_8": {
+          "pressure_error": -3.46492834424339e-10,
+          "residual_over_cooling": -1.890155769284627e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.317527461163763e-07,
+          "residual_over_cooling": -1.2651147845977605e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.5281411943911536e-06,
+          "residual_over_cooling": 6.18806595323255e-08
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": -4.102529427285617e-10,
+          "residual_over_cooling": -1.0641270340707683e-06
+        },
+        "simpson_8": {
+          "pressure_error": -3.7092473537114756e-10,
+          "residual_over_cooling": -1.063466571591955e-06
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.290474425796333e-07,
+          "residual_over_cooling": -8.98089253123336e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.5174205293687635e-06,
+          "residual_over_cooling": -3.9997591050937856e-07
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": -4.768839767521627e-10,
+          "residual_over_cooling": -3.196706195150992e-06
+        },
+        "simpson_8": {
+          "pressure_error": -3.9538716745113334e-10,
+          "residual_over_cooling": -3.194788614530335e-06
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.34877979077686e-07,
+          "residual_over_cooling": -2.7255518075238047e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.5409425683520226e-06,
+          "residual_over_cooling": -1.3120886446422422e-06
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -6.436575716861626e-10,
+          "residual_over_cooling": -9.200793718300632e-06
+        },
+        "simpson_8": {
+          "pressure_error": -3.937900006079076e-10,
+          "residual_over_cooling": -9.194976857265575e-06
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.64878122114132e-07,
+          "residual_over_cooling": -7.843107741987714e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.6614434611715865e-06,
+          "residual_over_cooling": -3.770049813098203e-06
+        }
+      }
+    },
+    "g2-axis-512-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -8.161171738407802e-11,
+          "residual_over_cooling": 3.272835338295953e-07
+        },
+        "simpson_8": {
+          "pressure_error": -7.021694337083773e-11,
+          "residual_over_cooling": 3.271430089447863e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.409936446072351e-07,
+          "residual_over_cooling": 3.8167508243458334e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.5642194143582486e-06,
+          "residual_over_cooling": 5.448497281682501e-07
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": -1.033282348572584e-10,
+          "residual_over_cooling": -2.0055460020990985e-06
+        },
+        "simpson_8": {
+          "pressure_error": -3.895572753265242e-11,
+          "residual_over_cooling": -2.004189104785096e-06
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.396691218935047e-07,
+          "residual_over_cooling": -1.6710886639587041e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.5589864718345012e-06,
+          "residual_over_cooling": -6.677166494481681e-07
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -8.774903026420589e-11,
+          "residual_over_cooling": 1.8899460773310012e-07
+        },
+        "simpson_8": {
+          "pressure_error": -8.681089180839763e-11,
+          "residual_over_cooling": 1.8924742518284086e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.370581919767915e-07,
+          "residual_over_cooling": 2.3152119279897262e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.5484960153310254e-06,
+          "residual_over_cooling": 3.591009479543143e-07
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": -9.303480208444626e-11,
+          "residual_over_cooling": -1.8924731823001094e-07
+        },
+        "simpson_8": {
+          "pressure_error": -6.278255693104029e-11,
+          "residual_over_cooling": -1.88954058873649e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.320364485112862e-07,
+          "residual_over_cooling": -1.2644995902613608e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.5284248978962864e-06,
+          "residual_over_cooling": 6.194211849759045e-08
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": -1.0110257075979234e-10,
+          "residual_over_cooling": -1.0640469929348562e-06
+        },
+        "simpson_8": {
+          "pressure_error": -6.177480749158804e-11,
+          "residual_over_cooling": -1.063386530547192e-06
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.293565899539999e-07,
+          "residual_over_cooling": -8.980092570146741e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.517729668305435e-06,
+          "residual_over_cooling": -3.9989604920846014e-07
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": -1.1437606417530333e-10,
+          "residual_over_cooling": -3.1965555774620854e-06
+        },
+        "simpson_8": {
+          "pressure_error": -3.287925487427401e-11,
+          "residual_over_cooling": -3.19463799755224e-06
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.352404799958578e-07,
+          "residual_over_cooling": -2.72540131242609e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.541305047065734e-06,
+          "residual_over_cooling": -1.311938517318104e-06
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -1.5023837729444267e-10,
+          "residual_over_cooling": -9.200450189435018e-06
+        },
+        "simpson_8": {
+          "pressure_error": 9.96274174269729e-11,
+          "residual_over_cooling": -9.194633328052408e-06
+        },
+        "trapezoid_16": {
+          "pressure_error": 6.653715214355316e-07,
+          "residual_over_cooling": -7.84276456442609e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.661936800318898e-06,
+          "residual_over_cooling": -3.7697076894977766e-06
+        }
+      }
+    },
+    "g2-lead-256-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -3.5992678837359904e-09,
+          "residual_over_cooling": 0.00011853366332371788
+        },
+        "simpson_8": {
+          "pressure_error": -2.6728451674173925e-09,
+          "residual_over_cooling": 0.00011858653647464007
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.5156961687967652e-06,
+          "residual_over_cooling": 0.00015803178255489398
+        },
+        "trapezoid_8": {
+          "pressure_error": 6.073582479615425e-06,
+          "residual_over_cooling": 0.000276526140248341
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": 6.7043273561662176e-06,
+          "residual_over_cooling": 0.026044613872821035
+        },
+        "simpson_8": {
+          "pressure_error": 9.822801020131777e-05,
+          "residual_over_cooling": 0.026791554996470922
+        },
+        "trapezoid_16": {
+          "pressure_error": 8.194261645222412e-06,
+          "residual_over_cooling": 0.02692577744259217
+        },
+        "trapezoid_8": {
+          "pressure_error": 1.2664064512168949e-05,
+          "residual_over_cooling": 0.029569268151903867
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -8.530059436573367e-09,
+          "residual_over_cooling": 1.7490105630189217e-05
+        },
+        "simpson_8": {
+          "pressure_error": 1.0419077156598178e-08,
+          "residual_over_cooling": 2.0288644660777132e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 2.9558151632969043e-06,
+          "residual_over_cooling": -4.799510696684206e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 1.184885083116427e-05,
+          "residual_over_cooling": -7.166835967736767e-05
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": -2.8747086600056093e-08,
+          "residual_over_cooling": -0.00013154406466787168
+        },
+        "simpson_8": {
+          "pressure_error": 3.3602002358357197e-07,
+          "residual_over_cooling": -0.0001384502262215438
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.2981547014678796e-05,
+          "residual_over_cooling": 0.0001766819753115039
+        },
+        "trapezoid_8": {
+          "pressure_error": 5.2012429317738196e-05,
+          "residual_over_cooling": 0.001101360095249609
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": -5.282017458974053e-07,
+          "residual_over_cooling": 0.0007780266027620712
+        },
+        "simpson_8": {
+          "pressure_error": 4.280811648715854e-06,
+          "residual_over_cooling": 0.0009001310011246868
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.00021109389827400626,
+          "residual_over_cooling": -0.01059952368127616
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0008459601983337173,
+          "residual_over_cooling": -0.044732174533390685
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": 4.040764234058969e-05,
+          "residual_over_cooling": 0.045917138626646516
+        },
+        "simpson_8": {
+          "pressure_error": -0.0005881268217540203,
+          "residual_over_cooling": 0.031620434557125966
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.0011079261119231187,
+          "residual_over_cooling": 0.062091549700418094
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.00431048152067115,
+          "residual_over_cooling": 0.11061478292172379
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -2.1104528933335587e-06,
+          "residual_over_cooling": 0.0445379003516942
+        },
+        "simpson_8": {
+          "pressure_error": 0.0005346869364513118,
+          "residual_over_cooling": 0.05331897619206147
+        },
+        "trapezoid_16": {
+          "pressure_error": -0.0005759266834439725,
+          "residual_over_cooling": 0.04204205988076565
+        },
+        "trapezoid_8": {
+          "pressure_error": -0.002297375375095556,
+          "residual_over_cooling": 0.03455453846797853
+        }
+      }
+    },
+    "g2-lead-512-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -7.112502808936938e-10,
+          "residual_over_cooling": 0.00011853333952468513
+        },
+        "simpson_8": {
+          "pressure_error": 2.1510482284270438e-10,
+          "residual_over_cooling": 0.00011858622203706826
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.5185842205944766e-06,
+          "residual_over_cooling": 0.00015803146170455576
+        },
+        "trapezoid_8": {
+          "pressure_error": 6.076470632665476e-06,
+          "residual_over_cooling": 0.00027652582824424897
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": 6.835663331816733e-06,
+          "residual_over_cooling": 0.02604458314116437
+        },
+        "simpson_8": {
+          "pressure_error": 9.835941903935108e-05,
+          "residual_over_cooling": 0.026791525093802053
+        },
+        "trapezoid_16": {
+          "pressure_error": 8.325557184774013e-06,
+          "residual_over_cooling": 0.026925746161244733
+        },
+        "trapezoid_8": {
+          "pressure_error": 1.2795238743867898e-05,
+          "residual_over_cooling": 0.029569235221485822
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -1.0126741667448869e-09,
+          "residual_over_cooling": 1.7496102218206508e-05
+        },
+        "simpson_8": {
+          "pressure_error": 1.793665638238906e-08,
+          "residual_over_cooling": 2.0294638661667167e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 2.9633328171296824e-06,
+          "residual_over_cooling": -4.793509495939936e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 1.1856369291907143e-05,
+          "residual_over_cooling": -7.166234463840033e-05
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": 9.557201030574447e-09,
+          "residual_over_cooling": -0.00013152547269354973
+        },
+        "simpson_8": {
+          "pressure_error": 3.743243237597227e-07,
+          "residual_over_cooling": -0.00013843163272568763
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.3019852314943847e-05,
+          "residual_over_cooling": 0.00017670058729206878
+        },
+        "trapezoid_8": {
+          "pressure_error": 5.2050737657127755e-05,
+          "residual_over_cooling": 0.001101378767248881
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": 1.0807502670573399e-07,
+          "residual_over_cooling": 0.0007779255358152469
+        },
+        "simpson_8": {
+          "pressure_error": 4.917085050015757e-06,
+          "residual_over_cooling": 0.0009000303321120157
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.0002117303023383421,
+          "residual_over_cooling": -0.010599632608258039
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0008465969842730292,
+          "residual_over_cooling": -0.044732307040478224
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": 4.0717711750959396e-05,
+          "residual_over_cooling": 0.04591702665456671
+        },
+        "simpson_8": {
+          "pressure_error": -0.0005878174767248723,
+          "residual_over_cooling": 0.03162030851588591
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.001108236495574566,
+          "residual_over_cooling": 0.062091445030393023
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.004310792847044498,
+          "residual_over_cooling": 0.11061470015787496
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -2.110405645350255e-06,
+          "residual_over_cooling": 0.044537894124211226
+        },
+        "simpson_8": {
+          "pressure_error": 0.0005346874073941521,
+          "residual_over_cooling": 0.05331897663880546
+        },
+        "trapezoid_16": {
+          "pressure_error": -0.0005759267477072338,
+          "residual_over_cooling": 0.04204205067953082
+        },
+        "trapezoid_8": {
+          "pressure_error": -0.0022973757738922185,
+          "residual_over_cooling": 0.03455452034548523
+        }
+      }
+    },
+    "g2-phase-256-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -3.690369232423052e-09,
+          "residual_over_cooling": 0.00011932782939151284
+        },
+        "simpson_8": {
+          "pressure_error": -2.7771432931089635e-09,
+          "residual_over_cooling": 0.00011938037135993008
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.5156285919637469e-06,
+          "residual_over_cooling": 0.0001588259448311549
+        },
+        "trapezoid_8": {
+          "pressure_error": 6.073585476329413e-06,
+          "residual_over_cooling": 0.0002773202911499998
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": 6.159749678769089e-06,
+          "residual_over_cooling": 0.026102002261002382
+        },
+        "simpson_8": {
+          "pressure_error": 9.78588813753678e-05,
+          "residual_over_cooling": 0.026825358819494532
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.806360020179426e-06,
+          "residual_over_cooling": 0.0269798627116582
+        },
+        "trapezoid_8": {
+          "pressure_error": 1.2746191043966348e-05,
+          "residual_over_cooling": 0.02961344406362142
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -8.497023196163411e-09,
+          "residual_over_cooling": 1.6155876601537988e-05
+        },
+        "simpson_8": {
+          "pressure_error": 1.0279179507577396e-08,
+          "residual_over_cooling": 1.895320165812778e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 2.9557889218434497e-06,
+          "residual_over_cooling": -6.134653931802475e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 1.1848646756629222e-05,
+          "residual_over_cooling": -7.300624553169746e-05
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": -2.847938218586421e-08,
+          "residual_over_cooling": -0.00013147437788916546
+        },
+        "simpson_8": {
+          "pressure_error": 3.353712072495796e-07,
+          "residual_over_cooling": -0.00013838499335200435
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.2981726998706478e-05,
+          "residual_over_cooling": 0.00017674988323533085
+        },
+        "trapezoid_8": {
+          "pressure_error": 5.201234614160555e-05,
+          "residual_over_cooling": 0.0011014226666087982
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": -5.310669205504936e-07,
+          "residual_over_cooling": 0.0007723103908870528
+        },
+        "simpson_8": {
+          "pressure_error": 4.276841136352516e-06,
+          "residual_over_cooling": 0.0008942053072375518
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.00021108900128896657,
+          "residual_over_cooling": -0.010605179047208951
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0008459492059176288,
+          "residual_over_cooling": -0.04473764736149721
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": 4.0552763811430026e-05,
+          "residual_over_cooling": 0.04616527245704184
+        },
+        "simpson_8": {
+          "pressure_error": -0.0005905184264044516,
+          "residual_over_cooling": 0.03177819958145569
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.0011076805610317209,
+          "residual_over_cooling": 0.0623260090949631
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.004309063952691705,
+          "residual_over_cooling": 0.11080821900872387
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -3.5785723736525554e-06,
+          "residual_over_cooling": 0.044567434000778346
+        },
+        "simpson_8": {
+          "pressure_error": 0.0005348952792580963,
+          "residual_over_cooling": 0.053331602169959455
+        },
+        "trapezoid_16": {
+          "pressure_error": -0.0005768056172770208,
+          "residual_over_cooling": 0.042069680730685406
+        },
+        "trapezoid_8": {
+          "pressure_error": -0.002296486751987792,
+          "residual_over_cooling": 0.03457642092040224
+        }
+      }
+    },
+    "g2-phase-512-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -8.022095210336033e-10,
+          "residual_over_cooling": 0.00011932701083273138
+        },
+        "simpson_8": {
+          "pressure_error": 1.1076628503303709e-10,
+          "residual_over_cooling": 0.00011937956115105158
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.5185166639675174e-06,
+          "residual_over_cooling": 0.00015882512888028586
+        },
+        "trapezoid_8": {
+          "pressure_error": 6.076473284988282e-06,
+          "residual_over_cooling": 0.00027731948302303064
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": 6.2900925379416606e-06,
+          "residual_over_cooling": 0.026101975482337985
+        },
+        "simpson_8": {
+          "pressure_error": 9.798929148296942e-05,
+          "residual_over_cooling": 0.026825332866805603
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.93666695630968e-06,
+          "residual_over_cooling": 0.026979835452155897
+        },
+        "trapezoid_8": {
+          "pressure_error": 1.287639021119169e-05,
+          "residual_over_cooling": 0.02961341536161048
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -9.795809718937676e-10,
+          "residual_over_cooling": 1.6161727739393256e-05
+        },
+        "simpson_8": {
+          "pressure_error": 1.779666192192053e-08,
+          "residual_over_cooling": 1.895905104424511e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 2.9633065605771947e-06,
+          "residual_over_cooling": -6.128797684280722e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 1.1856164984003215e-05,
+          "residual_over_cooling": -7.300037395530266e-05
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": 9.825557922837902e-09,
+          "residual_over_cooling": -0.00013145593010120956
+        },
+        "simpson_8": {
+          "pressure_error": 3.73676730003325e-07,
+          "residual_over_cooling": -0.0001383665584985576
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.302003305125865e-05,
+          "residual_over_cooling": 0.00017676834707731442
+        },
+        "trapezoid_8": {
+          "pressure_error": 5.205065553193222e-05,
+          "residual_over_cooling": 0.0011014411786128702
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": 1.0520443427530779e-07,
+          "residual_over_cooling": 0.0007722130414350853
+        },
+        "simpson_8": {
+          "pressure_error": 4.913088420099854e-06,
+          "residual_over_cooling": 0.0008941083672187588
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.00021172539620284425,
+          "residual_over_cooling": -0.010605284236646473
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0008465859715087731,
+          "residual_over_cooling": -0.044737776070890654
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": 4.0857568815999556e-05,
+          "residual_over_cooling": 0.04616517963525944
+        },
+        "simpson_8": {
+          "pressure_error": -0.0005902143386965486,
+          "residual_over_cooling": 0.031778093198254316
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.001107985689581481,
+          "residual_over_cooling": 0.062325923442798734
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.004309370051878592,
+          "residual_over_cooling": 0.11080815486541964
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -3.5785364288498656e-06,
+          "residual_over_cooling": 0.04456742785018203
+        },
+        "simpson_8": {
+          "pressure_error": 0.0005348957277646615,
+          "residual_over_cooling": 0.0533316024686629
+        },
+        "trapezoid_16": {
+          "pressure_error": -0.0005768056869671634,
+          "residual_over_cooling": 0.04206967180935129
+        },
+        "trapezoid_8": {
+          "pressure_error": -0.00229648713858166,
+          "residual_over_cooling": 0.03457640368685472
+        }
+      }
+    },
+    "g53-axis-256-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -1.833678764384672e-10,
+          "residual_over_cooling": 1.4830648473700873e-07
+        },
+        "simpson_8": {
+          "pressure_error": -1.854553177693674e-10,
+          "residual_over_cooling": 1.4825627278640393e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.171607838696303e-07,
+          "residual_over_cooling": 1.712791302424119e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.8691932389968144e-06,
+          "residual_over_cooling": 2.401970667359867e-07
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": -2.1960566698453476e-10,
+          "residual_over_cooling": -3.581792141495885e-07
+        },
+        "simpson_8": {
+          "pressure_error": -2.0165336067634598e-10,
+          "residual_over_cooling": -3.5789901289867857e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.104794015333482e-07,
+          "residual_over_cooling": -2.858576836011183e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.842576422912302e-06,
+          "residual_over_cooling": -6.889309193053406e-08
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -1.9636270387479726e-10,
+          "residual_over_cooling": 1.2889841806209538e-07
+        },
+        "simpson_8": {
+          "pressure_error": -1.8658874445520723e-10,
+          "residual_over_cooling": 1.2892069952448408e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.142446503127786e-07,
+          "residual_over_cooling": 1.4628323387273948e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.857567689806828e-06,
+          "residual_over_cooling": 1.9843768130467182e-07
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": -2.0613866169583162e-10,
+          "residual_over_cooling": 1.0756219125413097e-07
+        },
+        "simpson_8": {
+          "pressure_error": -1.924204129366558e-10,
+          "residual_over_cooling": 1.0772471392047116e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.105333608148356e-07,
+          "residual_over_cooling": 1.2377076986420647e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.84275185924443e-06,
+          "residual_over_cooling": 1.72396505694433e-07
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": -2.2153889833731455e-10,
+          "residual_over_cooling": -1.924029990223802e-07
+        },
+        "simpson_8": {
+          "pressure_error": -2.0671608869093916e-10,
+          "residual_over_cooling": -1.9225755418921053e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.068683651745289e-07,
+          "residual_over_cooling": -1.5783675281710917e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.828138077948239e-06,
+          "residual_over_cooling": -5.413801412387373e-08
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": -2.4133750553545497e-10,
+          "residual_over_cooling": -6.78417906741833e-07
+        },
+        "simpson_8": {
+          "pressure_error": -2.200198911950224e-10,
+          "residual_over_cooling": -6.780275604688827e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.047577077479161e-07,
+          "residual_over_cooling": -5.815916357300413e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.8197548440633824e-06,
+          "residual_over_cooling": -2.911128226407754e-07
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -2.8280677799585874e-10,
+          "residual_over_cooling": -1.9431664508716587e-06
+        },
+        "simpson_8": {
+          "pressure_error": -2.2551416289928738e-10,
+          "residual_over_cooling": -1.94200319167625e-06
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.075463890338085e-07,
+          "residual_over_cooling": -1.664770544105836e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.83103397591411e-06,
+          "residual_over_cooling": -8.295828237521194e-07
+        }
+      }
+    },
+    "g53-axis-512-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -4.6135983922113155e-11,
+          "residual_over_cooling": 1.4834356532812643e-07
+        },
+        "simpson_8": {
+          "pressure_error": -4.8222537074593674e-11,
+          "residual_over_cooling": 1.4829335923991972e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.172980163172582e-07,
+          "residual_over_cooling": 1.7131621294166762e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.8693304729987545e-06,
+          "residual_over_cooling": 2.402341557822912e-07
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": -5.391587176717394e-11,
+          "residual_over_cooling": -3.581342048601413e-07
+        },
+        "simpson_8": {
+          "pressure_error": -3.5962566258262996e-11,
+          "residual_over_cooling": -3.578540027532819e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.106450903293648e-07,
+          "residual_over_cooling": -2.858126970827541e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.8427421090437832e-06,
+          "residual_over_cooling": -6.884817377576606e-08
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -4.878764059412788e-11,
+          "residual_over_cooling": 1.289310078207708e-07
+        },
+        "simpson_8": {
+          "pressure_error": -3.901312606302554e-11,
+          "residual_over_cooling": 1.2895329065503257e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.143922255981039e-07,
+          "residual_over_cooling": 1.4631582159970963e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.857715265758287e-06,
+          "residual_over_cooling": 1.9847026298383208e-07
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": -4.959044286323433e-11,
+          "residual_over_cooling": 1.0759621480878647e-07
+        },
+        "simpson_8": {
+          "pressure_error": -3.586742014505262e-11,
+          "residual_over_cooling": 1.0775873517710048e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.106899102549136e-07,
+          "residual_over_cooling": 1.2380478884981094e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.842908412681311e-06,
+          "residual_over_cooling": 1.7243051097288435e-07
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": -5.4941384775020197e-11,
+          "residual_over_cooling": -1.9237026882020584e-07
+        },
+        "simpson_8": {
+          "pressure_error": -4.011835308403988e-11,
+          "residual_over_cooling": -1.9222482403862937e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.070349621329797e-07,
+          "residual_over_cooling": -1.5780403605545072e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.8283046726862437e-06,
+          "residual_over_cooling": -5.4105337735377897e-08
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": -5.892264454132601e-11,
+          "residual_over_cooling": -6.783695653137683e-07
+        },
+        "simpson_8": {
+          "pressure_error": -3.7605141223195915e-11,
+          "residual_over_cooling": -6.779792192024266e-07
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.049401207215311e-07,
+          "residual_over_cooling": -5.815433287493398e-07
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.819937250597704e-06,
+          "residual_over_cooling": -2.9106461905605425e-07
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -6.82598422230285e-11,
+          "residual_over_cooling": -1.9430744158001155e-06
+        },
+        "simpson_8": {
+          "pressure_error": -1.0967560193364534e-11,
+          "residual_over_cooling": -1.941911156829471e-06
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.077609305294885e-07,
+          "residual_over_cooling": -1.6646786060644506e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.831248501200534e-06,
+          "residual_over_cooling": -8.294911768574565e-07
+        }
+      }
+    },
+    "g53-lead-256-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -2.0382187049250433e-09,
+          "residual_over_cooling": 6.518889659349026e-05
+        },
+        "simpson_8": {
+          "pressure_error": -2.49038956123826e-09,
+          "residual_over_cooling": 6.518570428567662e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.1984753485183575e-06,
+          "residual_over_cooling": 8.676345401433478e-05
+        },
+        "trapezoid_8": {
+          "pressure_error": 4.800016050854339e-06,
+          "residual_over_cooling": 0.00015148712627682307
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": -1.907278009860569e-06,
+          "residual_over_cooling": 0.03224196723297877
+        },
+        "simpson_8": {
+          "pressure_error": -7.024750396766866e-05,
+          "residual_over_cooling": 0.032290129792627284
+        },
+        "trapezoid_16": {
+          "pressure_error": -1.0865832890116778e-05,
+          "residual_over_cooling": 0.033144482522007274
+        },
+        "trapezoid_8": {
+          "pressure_error": -3.7741497530885404e-05,
+          "residual_over_cooling": 0.03585202838909448
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -4.0407578394408006e-09,
+          "residual_over_cooling": 1.8563884353992172e-05
+        },
+        "simpson_8": {
+          "pressure_error": 7.499146192913031e-09,
+          "residual_over_cooling": 1.9972559913114775e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.8018516565465603e-06,
+          "residual_over_cooling": -4.258218832419213e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 7.219528899371497e-06,
+          "residual_over_cooling": -7.272452839167699e-05
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": -1.4208817455951817e-08,
+          "residual_over_cooling": -2.330751755760847e-05
+        },
+        "simpson_8": {
+          "pressure_error": 1.8277528002208498e-07,
+          "residual_over_cooling": -2.638914351025576e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.093390198553706e-06,
+          "residual_over_cooling": 9.382678108040922e-05
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.841618724613859e-05,
+          "residual_over_cooling": 0.0004452296769944132
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": -2.3022532169569843e-07,
+          "residual_over_cooling": 0.0005430149082047391
+        },
+        "simpson_8": {
+          "pressure_error": 3.7529942922276405e-06,
+          "residual_over_cooling": 0.0005717171526907535
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.0001238613372267494,
+          "residual_over_cooling": -0.005172682792042555
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0004961360248723068,
+          "residual_over_cooling": -0.022319775892784832
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": 3.767153099842879e-05,
+          "residual_over_cooling": 0.05176368211999482
+        },
+        "simpson_8": {
+          "pressure_error": 0.0006926419282597962,
+          "residual_over_cooling": 0.06286007119260534
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.00038052579941627585,
+          "residual_over_cooling": 0.0575859212549436
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.001409088604669373,
+          "residual_over_cooling": 0.07505263865978994
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -2.5603439047894305e-05,
+          "residual_over_cooling": 0.07049230905657522
+        },
+        "simpson_8": {
+          "pressure_error": -0.0005808860271353522,
+          "residual_over_cooling": 0.06476855087119998
+        },
+        "trapezoid_16": {
+          "pressure_error": -0.00028331601186271094,
+          "residual_over_cooling": 0.07222080467976927
+        },
+        "trapezoid_8": {
+          "pressure_error": -0.001056453730308049,
+          "residual_over_cooling": 0.07740629154935029
+        }
+      }
+    },
+    "g53-lead-512-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -4.481028881286875e-10,
+          "residual_over_cooling": 6.518855444084802e-05
+        },
+        "simpson_8": {
+          "pressure_error": -9.003019441067295e-10,
+          "residual_over_cooling": 6.518536698804266e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.2000654998622906e-06,
+          "residual_over_cooling": 8.676311341060543e-05
+        },
+        "trapezoid_8": {
+          "pressure_error": 4.8016063081135485e-06,
+          "residual_over_cooling": 0.00015148679031985504
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": -1.7767285781511433e-06,
+          "residual_over_cooling": 0.03224192548988991
+        },
+        "simpson_8": {
+          "pressure_error": -7.011694647951483e-05,
+          "residual_over_cooling": 0.03229008177096717
+        },
+        "trapezoid_16": {
+          "pressure_error": -1.0735303370257299e-05,
+          "residual_over_cooling": 0.03314444075064399
+        },
+        "trapezoid_8": {
+          "pressure_error": -3.7611027747130876e-05,
+          "residual_over_cooling": 0.03585198653290509
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -4.723483826296615e-10,
+          "residual_over_cooling": 1.856656142190797e-05
+        },
+        "simpson_8": {
+          "pressure_error": 1.1067367244876891e-08,
+          "residual_over_cooling": 1.9975236041296705e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.8054201280648385e-06,
+          "residual_over_cooling": -4.255540105672446e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 7.223097556519065e-06,
+          "residual_over_cooling": -7.27218446884255e-05
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": 5.576249462180272e-09,
+          "residual_over_cooling": -2.3299550696872626e-05
+        },
+        "simpson_8": {
+          "pressure_error": 2.0256035337951062e-07,
+          "residual_over_cooling": -2.6381183053780017e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.1131756278486336e-06,
+          "residual_over_cooling": 9.383474969013649e-05
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.843597376278595e-05,
+          "residual_over_cooling": 0.0004452376508511025
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": 1.4175422569095986e-07,
+          "residual_over_cooling": 0.0005429800387147281
+        },
+        "simpson_8": {
+          "pressure_error": 4.124970471863776e-06,
+          "residual_over_cooling": 0.0005716824895777371
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.00012423336122791007,
+          "residual_over_cooling": -0.00517272005021232
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0004965081822341233,
+          "residual_over_cooling": -0.022319820316993366
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": 3.814678998881327e-05,
+          "residual_over_cooling": 0.051763500809859156
+        },
+        "simpson_8": {
+          "pressure_error": 0.0006931179179872071,
+          "residual_over_cooling": 0.06285986277040526
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.0003810011231730748,
+          "residual_over_cooling": 0.05758574488332036
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0014095641227251932,
+          "residual_over_cooling": 0.07505247710370834
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -2.5603417306285792e-05,
+          "residual_over_cooling": 0.07049228595561596
+        },
+        "simpson_8": {
+          "pressure_error": -0.00058088618907437,
+          "residual_over_cooling": 0.06476852542543286
+        },
+        "trapezoid_16": {
+          "pressure_error": -0.0002833160022578385,
+          "residual_over_cooling": 0.07222077991825648
+        },
+        "trapezoid_8": {
+          "pressure_error": -0.0010564537571128296,
+          "residual_over_cooling": 0.07740626180617227
+        }
+      }
+    },
+    "g53-phase-256-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -2.105227547843924e-09,
+          "residual_over_cooling": 6.565936426922222e-05
+        },
+        "simpson_8": {
+          "pressure_error": -2.4879226456775427e-09,
+          "residual_over_cooling": 6.565606589916676e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.1984460639435923e-06,
+          "residual_over_cooling": 8.723395159357253e-05
+        },
+        "trapezoid_8": {
+          "pressure_error": 4.80009993886199e-06,
+          "residual_over_cooling": 0.0001519577135666461
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": -2.5180790725887192e-06,
+          "residual_over_cooling": 0.032404789175818675
+        },
+        "simpson_8": {
+          "pressure_error": -6.639617561965405e-05,
+          "residual_over_cooling": 0.0324622425074452
+        },
+        "trapezoid_16": {
+          "pressure_error": -1.1435476374388465e-05,
+          "residual_over_cooling": 0.033295748027685125
+        },
+        "trapezoid_8": {
+          "pressure_error": -3.818766827967668e-05,
+          "residual_over_cooling": 0.0359686245832805
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -4.002710385364594e-09,
+          "residual_over_cooling": 1.7943443916777097e-05
+        },
+        "simpson_8": {
+          "pressure_error": 7.185855244173922e-09,
+          "residual_over_cooling": 1.9352207153090732e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.8018392125007665e-06,
+          "residual_over_cooling": -4.878844784563792e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 7.219364980937115e-06,
+          "residual_over_cooling": -7.334571088853923e-05
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": -1.4141245840981753e-08,
+          "residual_over_cooling": -2.3219387235081707e-05
+        },
+        "simpson_8": {
+          "pressure_error": 1.8230435738786355e-07,
+          "residual_over_cooling": -2.6298172304589004e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.093451152462293e-06,
+          "residual_over_cooling": 9.391247992179275e-05
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.8416228347261097e-05,
+          "residual_over_cooling": 0.00044530808139239163
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": -2.318349155983057e-07,
+          "residual_over_cooling": 0.00054058122556504
+        },
+        "simpson_8": {
+          "pressure_error": 3.7514036292929376e-06,
+          "residual_over_cooling": 0.0005693175965147197
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.00012386008642839563,
+          "residual_over_cooling": -0.005175064529342834
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0004961358504604885,
+          "residual_over_cooling": -0.022322001794066654
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": 3.661405850308164e-05,
+          "residual_over_cooling": 0.05140106322331679
+        },
+        "simpson_8": {
+          "pressure_error": 0.0006926613399589332,
+          "residual_over_cooling": 0.0624305153653178
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.0003793160050447053,
+          "residual_over_cooling": 0.05719713490405501
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0014074218446700204,
+          "residual_over_cooling": 0.07458534994627185
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -2.6902406592976824e-05,
+          "residual_over_cooling": 0.07118067708630639
+        },
+        "simpson_8": {
+          "pressure_error": -0.0005691922736084098,
+          "residual_over_cooling": 0.06552040457598768
+        },
+        "trapezoid_16": {
+          "pressure_error": -0.0002844142093292312,
+          "residual_over_cooling": 0.07288784795029564
+        },
+        "trapezoid_8": {
+          "pressure_error": -0.0010569496175381055,
+          "residual_over_cooling": 0.078009360542268
+        }
+      }
+    },
+    "g53-phase-512-6": {
+      "0-1": {
+        "simpson_16": {
+          "pressure_error": -5.150753157323607e-10,
+          "residual_over_cooling": 6.565930644429761e-05
+        },
+        "simpson_8": {
+          "pressure_error": -8.975709064884541e-10,
+          "residual_over_cooling": 6.56560124501334e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.2000362681341414e-06,
+          "residual_over_cooling": 8.723389524338375e-05
+        },
+        "trapezoid_8": {
+          "pressure_error": 4.801690297817629e-06,
+          "residual_over_cooling": 0.00015195766164057426
+        }
+      },
+      "0-6": {
+        "simpson_16": {
+          "pressure_error": -2.3877384478510066e-06,
+          "residual_over_cooling": 0.03240475561893245
+        },
+        "simpson_8": {
+          "pressure_error": -6.62658413471684e-05,
+          "residual_over_cooling": 0.03246220877524831
+        },
+        "trapezoid_16": {
+          "pressure_error": -1.130515787917119e-05,
+          "residual_over_cooling": 0.033295716003142954
+        },
+        "trapezoid_8": {
+          "pressure_error": -3.805741617357583e-05,
+          "residual_over_cooling": 0.03596859715577503
+        }
+      },
+      "1-2": {
+        "simpson_16": {
+          "pressure_error": -4.3440218089330074e-10,
+          "residual_over_cooling": 1.7946107446269645e-05
+        },
+        "simpson_8": {
+          "pressure_error": 1.0754204859964034e-08,
+          "residual_over_cooling": 1.935487019145542e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 1.8054076196261093e-06,
+          "residual_over_cooling": -4.876179308996956e-06
+        },
+        "trapezoid_8": {
+          "pressure_error": 7.222933685158139e-06,
+          "residual_over_cooling": -7.334303957476135e-05
+        }
+      },
+      "2-3": {
+        "simpson_16": {
+          "pressure_error": 5.643856049175611e-09,
+          "residual_over_cooling": -2.321134443491624e-05
+        },
+        "simpson_8": {
+          "pressure_error": 2.020895262244693e-07,
+          "residual_over_cooling": -2.6290131889711843e-05
+        },
+        "trapezoid_16": {
+          "pressure_error": 7.1132366521453605e-06,
+          "residual_over_cooling": 9.392052483860866e-05
+        },
+        "trapezoid_8": {
+          "pressure_error": 2.843601504110005e-05,
+          "residual_over_cooling": 0.00044531613265922016
+        }
+      },
+      "3-4": {
+        "simpson_16": {
+          "pressure_error": 1.4015614890894312e-07,
+          "residual_over_cooling": 0.00054054469904153
+        },
+        "simpson_8": {
+          "pressure_error": 4.123395085597892e-06,
+          "residual_over_cooling": 0.0005692812366655816
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.0001242321210168651,
+          "residual_over_cooling": -0.005175103470288985
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0004965080156216217,
+          "residual_over_cooling": -0.022322047978280826
+        }
+      },
+      "4-5": {
+        "simpson_16": {
+          "pressure_error": 3.708820316417061e-05,
+          "residual_over_cooling": 0.05140095134492062
+        },
+        "simpson_8": {
+          "pressure_error": 0.0006931355245880511,
+          "residual_over_cooling": 0.06243040420052483
+        },
+        "trapezoid_16": {
+          "pressure_error": 0.0003797902779589801,
+          "residual_over_cooling": 0.05719703867167374
+        },
+        "trapezoid_8": {
+          "pressure_error": 0.0014078965023438528,
+          "residual_over_cooling": 0.07458530065192656
+        }
+      },
+      "5-6": {
+        "simpson_16": {
+          "pressure_error": -2.6902437893272513e-05,
+          "residual_over_cooling": 0.07118064220467224
+        },
+        "simpson_8": {
+          "pressure_error": -0.0005691921686318269,
+          "residual_over_cooling": 0.06552037122922488
+        },
+        "trapezoid_16": {
+          "pressure_error": -0.00028441429166292664,
+          "residual_over_cooling": 0.07288781049054098
+        },
+        "trapezoid_8": {
+          "pressure_error": -0.001056949852971889,
+          "residual_over_cooling": 0.07800931534814605
+        }
+      }
+    }
+  },
+  "decision_sha256": "f18130ad597911727e2a89084afc4ba4ddbb2307828d36f30d096ec3473fda4f",
+  "passed": false,
+  "registered_failures": {
+    "energy": [],
+    "pressure": [
+      "g2-lead-256-6/4-5",
+      "g2-lead-512-6/4-5",
+      "g2-phase-256-6/4-5",
+      "g2-phase-512-6/4-5"
+    ]
+  },
+  "transport": null
+}

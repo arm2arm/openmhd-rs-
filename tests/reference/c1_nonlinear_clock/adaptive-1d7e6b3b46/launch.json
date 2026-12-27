@@ -1,0 +1,111 @@
+{
+  "launches": {
+    "coarse": {
+      "args": [
+        "python3",
+        "-B",
+        "adaptive_run.py",
+        "coarse"
+      ],
+      "command_sha256": "9f54521aa15db5ab0c56fffcb10e18eebb8441c24bf53e6ac416d1eed01d50e5",
+      "cpu": 8,
+      "early_workflow": "om26-adpe26-coarse.1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-adpf26-coarse.1",
+      "started_utc": "2026-12-27T02:22:24Z",
+      "threads": 8
+    },
+    "fine": {
+      "args": [
+        "python3",
+        "-B",
+        "adaptive_run.py",
+        "fine"
+      ],
+      "command_sha256": "597c0232bc68f92e00f22524cb0d0056d86679388495355dc7c8ef9f8c137329",
+      "cpu": 8,
+      "early_workflow": "om26-adpe26-fine.1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-adpf26-fine.1",
+      "started_utc": "2026-12-27T02:22:22Z",
+      "threads": 8
+    },
+    "joint": {
+      "args": [
+        "python3",
+        "-B",
+        "adaptive_run.py",
+        "joint"
+      ],
+      "command_sha256": "6aebf89b34ba827b215ce9479a4dc0dcbec64c35479b0b72c3b212345021a52e",
+      "cpu": 8,
+      "early_workflow": "om26-adpe26-joint.1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-adpf26-joint.1",
+      "started_utc": "2026-12-27T02:22:19Z",
+      "threads": 8
+    },
+    "local": {
+      "args": [
+        "python3",
+        "-B",
+        "adaptive_run.py",
+        "local"
+      ],
+      "command_sha256": "802e1b351ed9e351f4bfc1314c87a794b86c6e90028b9dca3628be3a808b9118",
+      "cpu": 8,
+      "early_workflow": "om26-adpe26-local.1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-adpf26-local.1",
+      "started_utc": "2026-12-27T02:22:28Z",
+      "threads": 8
+    },
+    "mesh": {
+      "args": [
+        "python3",
+        "-B",
+        "adaptive_run.py",
+        "mesh"
+      ],
+      "command_sha256": "73d699da2ac95b8e5624c5ca8fe1ac4a2ea420a97ff99c37d43847cc6f5d7e64",
+      "cpu": 8,
+      "early_workflow": "om26-adpe26-mesh.1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-adpf26-mesh.1",
+      "started_utc": "2026-12-27T02:22:26Z",
+      "threads": 8
+    }
+  },
+  "revision": "1d7e6b3b4644b535b36dd5622f53b03e8a318333",
+  "schema": "openmhd-c1-matched-adaptive-launch-v1"
+}

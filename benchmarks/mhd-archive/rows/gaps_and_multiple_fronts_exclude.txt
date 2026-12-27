@@ -1,0 +1,6 @@
+test_gaps_and_multiple_fronts_exclude_angular_comparison (test_reduce.Diagnostics.test_gaps_and_multiple_fronts_exclude_angular_comparison) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

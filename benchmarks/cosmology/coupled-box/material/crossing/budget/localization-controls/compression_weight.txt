@@ -1,0 +1,6 @@
+test_compression_weight (__main__.Localization.test_compression_weight) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

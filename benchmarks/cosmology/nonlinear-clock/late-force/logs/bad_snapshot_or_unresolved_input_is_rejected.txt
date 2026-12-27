@@ -1,0 +1,6 @@
+test_bad_snapshot_or_unresolved_input_is_rejected (__main__.TestEwald.test_bad_snapshot_or_unresolved_input_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

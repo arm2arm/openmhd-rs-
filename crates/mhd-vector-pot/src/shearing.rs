@@ -1,26 +1,34 @@
-//! Local ideal MHD on a shearing Voronoi lattice, with periodic y and
+//! Local MHD on a shearing Voronoi lattice, with periodic y and
 //! either periodic z or reflecting vertical-field walls.
 //!
 //! This is an opt-in solver. It carries the three-dimensional residual vector
 //! potential with a shear-advective gauge and a separate, winding mean field.
 //! Setting nz = 1 gives the 2.5D sheet. See benchmarks/discs/magnetic-shear.
 
+mod balanced;
 mod checkpoint;
+mod dyadic;
 mod gravity;
 mod mesh;
+mod stage_work;
+pub mod stress;
+mod transport;
 use crate::gauge::Cleaning;
 use crate::moving3::{CellState3, OrbitalShear3};
+pub use dyadic::{ContactRejection, ContactRejectionReason, ContactStep};
 pub use gravity::{Disc, Field, Gravity};
 pub use mesh::Mesh;
 use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
 use moving_mesh::parallel::{self, peers};
+pub use stage_work::{StageLimit, StageWork};
+pub use transport::Transport;
 
 // Odd components under z reflection. A is polar, B is axial, phi is even.
 const POLAR: u8 = 0b100;
 const AXIAL: u8 = 0b011;
 const PRIMITIVE_ODD: u8 = 0b0110_1000; // vz, Bx, By in packed order
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Config {
     pub cells: [usize; 3],
     pub lengths: Vec3,
@@ -69,6 +77,10 @@ pub struct Exchange {
     pub shear_work: f64,
     /// Positive thermal loss to beta cooling.
     pub cooled: f64,
+    /// Integrated physical dissipation. Both channels are already in the
+    /// conservative energy exchange, not additional box energy sources.
+    pub ohmic_heat: f64,
+    pub viscous_heat: f64,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -92,6 +104,7 @@ pub struct Diagnostics {
 pub struct Snapshot {
     pub config: Config,
     pub disc: Disc,
+    pub transport: Transport,
     pub initial_potential: f64,
     pub time: f64,
     pub state: Vec<CellState3>,
@@ -220,8 +233,20 @@ impl ShearingBox {
     pub fn new_disc(
         config: Config,
         disc: Disc,
+        initial: impl FnMut(Vec3) -> Initial,
+    ) -> Result<Self, String> {
+        Self::new_with_transport(config, disc, Transport::default(), initial)
+    }
+
+    /// The nonzero transport coefficients are supported on the unit-depth
+    /// 2.5D sheet only. Zero coefficients use the original ideal solver.
+    pub fn new_with_transport(
+        config: Config,
+        disc: Disc,
+        transport: Transport,
         mut initial: impl FnMut(Vec3) -> Initial,
     ) -> Result<Self, String> {
+        transport.validate(config)?;
         let mesh = Mesh::for_disc(config, disc, 0.)?;
         disc.validate(config)?;
         let eos = IdealGas::new(config.gamma)?;
@@ -247,6 +272,7 @@ impl ShearingBox {
         Self::restore(Snapshot {
             config,
             disc,
+            transport,
             initial_potential: mesh.pull(disc, &state)?.map_or(0., |p| p.energy),
             time: 0.,
             initial: totals(&state),
@@ -269,6 +295,8 @@ impl ShearingBox {
         let eos = IdealGas::new(config.gamma)?;
         let mesh = Mesh::for_disc(config, snapshot.disc, snapshot.time)?;
         snapshot.disc.validate(config)?;
+        snapshot.transport.validate(config)?;
+        snapshot.transport.validate_heat(snapshot.exchange)?;
         let ex = snapshot.exchange;
         if snapshot.time < 0.
             || ex.cooled < 0.
@@ -493,16 +521,78 @@ fn pressure_slope(i: usize, plane: usize, dz: f64, q: &[Primitive], field: &Fiel
     source(i) + slope
 }
 
+/// Low-order side of the regularized blend, selected afresh for each step.
+#[derive(Clone, Copy, PartialEq)]
+enum AverageFlux {
+    Rusanov,
+    Contact,
+    TraceContact,
+    Balanced,
+}
+
+struct Reconstruction<'a> {
+    values: &'a [Values],
+    slopes: &'a [[Values; 3]],
+    regularize: bool,
+    pressure: Option<Vec<balanced::Pressure>>,
+}
+
+struct FaceStates {
+    left: Primitive,
+    right: Primitive,
+    sensor_pressure: [f64; 2],
+    low_pressure: [f64; 2],
+}
+
+impl Reconstruction<'_> {
+    // The stage observer must use the exact same high-order states as the
+    // production face solve, including the pressure fallback on either side.
+    fn pair(&self, i: usize, j: usize, dx: Vec3) -> FaceStates {
+        let [a, b] = [self.values[i], self.values[j]];
+        let mut left = trace(a, &self.slopes[i], dx, 1.);
+        let mut right = trace(b, &self.slopes[j], dx, -1.);
+        if self.regularize {
+            limit(&mut left, a, b);
+            limit(&mut right, a, b);
+        }
+        let sensor_pressure = [left.pressure, right.pressure];
+        let mut low_pressure = [a[4], b[4]];
+        if let Some(p) = &self.pressure
+            && let Some([high, low]) = p[i].pair(&p[j], dx)
+        {
+            [left.pressure, right.pressure] = high;
+            low_pressure = low;
+        }
+        FaceStates {
+            left,
+            right,
+            sensor_pressure,
+            low_pressure,
+        }
+    }
+}
+
+// For a step between two constant plateaux the two centred linear
+// reconstructions leave half the original jump at the face. Restore
+// that jump, but never turn up diffusion above the cell sensor. An
+// affine profile has identical traces even on a slanted sheet face.
+fn unresolved_jump(a: f64, b: f64, left: f64, right: f64) -> f64 {
+    (b - a).abs().min(2. * (right - left).abs()) / (a + b)
+}
+
 impl Config {
     fn rates(
         &self,
         mesh: &Mesh,
-        time: f64,
-        state: &[CellState3],
+        snapshot: &Snapshot,
         eos: IdealGas,
         dt: f64,
-        disc: Disc,
+        averages: AverageFlux,
+        mut sample: Option<stage_work::StageSample<'_>>,
     ) -> Result<Rate, String> {
+        let time = snapshot.time;
+        let disc = snapshot.disc;
+        let state = &snapshot.state;
         let n = state.len();
         let q = mesh.recover(state, self.mean_at(time), eos)?;
         let pull = mesh.pull(disc, state)?;
@@ -522,12 +612,23 @@ impl Config {
             }
             grad
         });
+        let reconstruction = Reconstruction {
+            values: &values,
+            slopes: &slopes,
+            regularize: disc.regularize,
+            pressure: if averages == AverageFlux::Balanced {
+                let field = pull.as_ref().ok_or("missing radial support field")?;
+                Some(balanced::Pressure::radial(mesh, field, &values, &slopes))
+            } else {
+                None
+            },
+        };
         // One Riemann problem per unoriented contact. Solve it in the
         // common face frame, where the residual velocities are periodic.
         let solve = |id: usize| -> Result<[f64; 9], String> {
             let (i, f, neighbour) = mesh.contact(id);
-            let mut left = trace(values[i], &slopes[i], f.offset, 1.);
             let Some(j) = neighbour else {
+                let mut left = trace(values[i], &slopes[i], f.offset, 1.);
                 // The mirror Riemann problem has zero mass, energy and
                 // tangential momentum flux. Keep the normal stress and
                 // the tangential electric field, including magnetic tension.
@@ -550,11 +651,12 @@ impl Config {
                 row[8] = flux.max_speed;
                 return Ok(row);
             };
-            let mut right = trace(values[j], &slopes[j], f.offset, -1.);
-            if disc.regularize {
-                limit(&mut left, values[i], values[j]);
-                limit(&mut right, values[i], values[j]);
-            }
+            let FaceStates {
+                left,
+                right,
+                sensor_pressure,
+                low_pressure,
+            } = reconstruction.pair(i, j, f.offset);
             let flux = riemann(eos, left, right, f.normal, [0.; 3])?;
             let mut row = [0.; 9];
             row[..5].copy_from_slice(&flux.fluid);
@@ -573,14 +675,37 @@ impl Config {
                 };
                 let jump = |a: f64, b: f64| ((b - a) / (a + b) - expected).abs();
                 let sensor =
-                    jump(q[i].density, q[j].density).max(jump(q[i].pressure, q[j].pressure));
+                    if matches!(averages, AverageFlux::TraceContact | AverageFlux::Balanced) {
+                        unresolved_jump(q[i].density, q[j].density, left.density, right.density)
+                            .max(unresolved_jump(
+                                q[i].pressure,
+                                q[j].pressure,
+                                sensor_pressure[0],
+                                sensor_pressure[1],
+                            ))
+                    } else {
+                        jump(q[i].density, q[j].density).max(jump(q[i].pressure, q[j].pressure))
+                    };
                 let weight = ((9. * sensor - 1.) * 0.5).clamp(0., 1.).powi(2);
                 if weight > 0. {
-                    let average = |k: usize| Primitive {
+                    let average = |k: usize, pressure: f64| Primitive {
                         velocity: plus(q[k].velocity, -1., mesh.auxiliary(x(k))),
+                        pressure,
                         ..q[k]
                     };
-                    let low = riemann_rusanov(eos, average(i), average(j), f.normal, [0.; 3])?;
+                    let solve_average = match averages {
+                        AverageFlux::Rusanov => riemann_rusanov,
+                        AverageFlux::Contact
+                        | AverageFlux::TraceContact
+                        | AverageFlux::Balanced => riemann,
+                    };
+                    let low = solve_average(
+                        eos,
+                        average(i, low_pressure[0]),
+                        average(j, low_pressure[1]),
+                        f.normal,
+                        [0.; 3],
+                    )?;
                     for (v, base) in row[..8]
                         .iter_mut()
                         .zip(low.fluid.into_iter().chain(low.electromotive))
@@ -691,10 +816,42 @@ impl Config {
                 signals[k] += f.area * row[8];
             }
         }
-        if signals.iter().any(|s| dt * s > 0.9 * mesh.volume) {
-            return Err("step exceeds shearing face CFL bound".into());
+        let mut rate = Rate { cells, exchange };
+        let mut available = 0.9;
+        let mut viscous = Sum::default();
+        let bound = if snapshot.transport != Transport::default() {
+            Some(snapshot.transport.add_rates(
+                mesh,
+                &q,
+                &slopes,
+                &mut rate,
+                sample.is_some().then_some(&mut viscous),
+            )?)
+        } else {
+            None
+        };
+        if let Some(row) = &mut sample
+            && let Some(trace) = &mut row.trace
+        {
+            trace.limits[row.stage] = Some(StageLimit::measure(mesh, &q, &signals, bound.as_ref()));
         }
-        Ok(Rate { cells, exchange })
+        if let Some(bound) = bound {
+            available -= dt * bound.rate;
+            if !available.is_finite() {
+                return Err("step exceeds shearing transport bound".into());
+            }
+            if available < 0. {
+                return Err(ContactRejectionReason::Transport.reject(sample));
+            }
+        }
+        if signals.iter().any(|s| dt * s > available * mesh.volume) {
+            return Err(ContactRejectionReason::Face.reject(sample));
+        }
+        if let Some(stage_work::StageSample { work, .. }) = sample {
+            work.viscous = viscous.total() / (self.lengths[0] * self.lengths[1]);
+            work.measure(mesh, snapshot, &reconstruction, &faces, &rate)?;
+        }
+        Ok(rate)
     }
 }
 
@@ -713,8 +870,37 @@ impl ShearingBox {
     /// SSPRK(3,3) with contacts evaluated at t, t+dt and t+dt/2.
     /// No state or bookkeeping is published if a stage is rejected.
     pub fn step(&mut self, dt: f64) -> Result<(), String> {
+        self.advance(dt, AverageFlux::Rusanov, None, None)
+    }
+
+    /// One experimental regularized sheet step. Use the zero-field contact
+    /// limit of the reconstructed-state solver (including its HLL fallback)
+    /// also for cell averages. Requires zero vertical boost, mean field, A and
+    /// phi. The selection is not stored in the box or its checkpoint.
+    pub fn step_contact(&mut self, dt: f64) -> Result<(), String> {
+        self.advance(dt, AverageFlux::Contact, None, None)
+    }
+
+    fn advance(
+        &mut self,
+        dt: f64,
+        averages: AverageFlux,
+        mut work: Option<&mut [StageWork; 3]>,
+        mut trace: Option<&mut stage_work::StageTrace>,
+    ) -> Result<(), String> {
         let s = &self.snapshot;
         let c = s.config;
+        if averages != AverageFlux::Rusanov
+            && (!s.disc.regularize
+                || !matches!(s.disc.gravity, Gravity::Sheet(_))
+                || c.vertical_speed != 0.
+                || c.mean != [0.; 3]
+                || s.state
+                    .iter()
+                    .any(|cell| cell.potential != [0.; 3] || cell.phi != 0.))
+        {
+            return Err("contact blend requires a regularized nonmagnetic gravity sheet with zero vertical boost".into());
+        }
         let end = s.time + dt;
         if !dt.is_finite()
             || dt <= 0.
@@ -736,8 +922,14 @@ impl ShearingBox {
         };
         let mut trial = s.clone();
         let mut mesh = self.mesh.clone();
-        for (weight, time) in [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)] {
-            let rate = c.rates(&mesh, trial.time, &trial.state, self.eos, dt, s.disc)?;
+        let stages = [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)];
+        for (stage, (weight, time)) in stages.into_iter().enumerate() {
+            let sample = work.as_deref_mut().map(|records| stage_work::StageSample {
+                work: &mut records[stage],
+                stage,
+                trace: trace.as_deref_mut(),
+            });
+            let rate = c.rates(&mesh, &trial, self.eos, dt, averages, sample)?;
             for ((a, b), d) in s.state.iter().zip(&mut trial.state).zip(rate.cells) {
                 b.conserved = average(a.conserved, b.conserved, d.conserved, dt, weight);
                 b.potential = average(a.potential, b.potential, d.potential, dt, weight);
@@ -764,11 +956,21 @@ impl ShearingBox {
                 dt,
                 weight,
             );
-            let work = |e: Exchange| [e.background_work, e.shear_work, e.wall];
+            let work = |e: Exchange| {
+                [
+                    e.background_work,
+                    e.shear_work,
+                    e.wall,
+                    e.ohmic_heat,
+                    e.viscous_heat,
+                ]
+            };
             [
                 trial.exchange.background_work,
                 trial.exchange.shear_work,
                 trial.exchange.wall,
+                trial.exchange.ohmic_heat,
+                trial.exchange.viscous_heat,
             ] = average(
                 work(s.exchange),
                 work(trial.exchange),
@@ -785,6 +987,9 @@ impl ShearingBox {
             mesh,
             eos: self.eos,
         };
+        next.snapshot
+            .transport
+            .validate_heat(next.snapshot.exchange)?;
         next.primitives()?;
         next.check_budget()?;
         *self = next;
@@ -792,5 +997,7 @@ impl ShearingBox {
     }
 }
 
+#[cfg(test)]
+mod contact_tests;
 #[cfg(test)]
 mod geometry_tests;

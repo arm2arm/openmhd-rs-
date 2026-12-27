@@ -1,0 +1,6 @@
+test_missing (__main__.Response.test_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+OK

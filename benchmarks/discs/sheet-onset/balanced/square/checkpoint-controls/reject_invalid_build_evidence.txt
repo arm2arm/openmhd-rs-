@@ -1,0 +1,6 @@
+test_reject_invalid_build_evidence (__main__.Square.test_reject_invalid_build_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

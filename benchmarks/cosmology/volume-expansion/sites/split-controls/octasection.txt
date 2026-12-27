@@ -1,0 +1,6 @@
+test_octasection (__main__.Fan.test_octasection) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

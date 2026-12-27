@@ -1,0 +1,6 @@
+test_projected_loads (__main__.Support.test_projected_loads) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

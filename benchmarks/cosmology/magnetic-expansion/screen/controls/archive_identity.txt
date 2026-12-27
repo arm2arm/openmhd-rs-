@@ -1,0 +1,6 @@
+test_archive_identity (__main__.Screen.test_archive_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

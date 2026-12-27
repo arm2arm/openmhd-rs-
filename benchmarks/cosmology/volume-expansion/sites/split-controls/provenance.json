@@ -1,0 +1,337 @@
+{
+  "revision": "f264178ae7496ecedb4396ca31f44002b0ededae",
+  "runs": {
+    "centroid_moments": {
+      "archived_sha256": "ae1a04d12f4506ddef4c4007c16a424fd200f74b296e4bdb0cda43c8399dfe42",
+      "args": [
+        "python3",
+        "-B",
+        "test_fan.py",
+        "Fan.test_centroid_moments",
+        "-v"
+      ],
+      "command_sha256": "9cc552257f1a69c19608fd0bb606f0d317114fb845e3ad333d6012152b9a231d",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:38:15 AM UTC 2026",
+      "group": "vfs27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fan.py": "d0a4ec4174b73364ace37f81fa8a0fd0d3b1d16dfa5404fed1f0720dd2c185ea",
+        "test_fan.py": "56170847bbd57bb67f25397eb00178b9ce295f7bffedc2d48e02bad51eabaf13"
+      },
+      "memory": "1Gi",
+      "name": "om26-vfs27p-centroid-moments.1",
+      "output_sha256": "ae1a04d12f4506ddef4c4007c16a424fd200f74b296e4bdb0cda43c8399dfe42",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:38:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "changing_width": {
+      "archived_sha256": "7c4ab5d991dca15194f26aa28e223e8e742b7a186637692fe7143b7e4fb86d3e",
+      "args": [
+        "python3",
+        "-B",
+        "test_fan.py",
+        "Fan.test_changing_width",
+        "-v"
+      ],
+      "command_sha256": "daa7e2c1db72c028f042101a0363131305cf8a126116ac47110b37746e7683fa",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:38:19 AM UTC 2026",
+      "group": "vfs27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fan.py": "d0a4ec4174b73364ace37f81fa8a0fd0d3b1d16dfa5404fed1f0720dd2c185ea",
+        "test_fan.py": "56170847bbd57bb67f25397eb00178b9ce295f7bffedc2d48e02bad51eabaf13"
+      },
+      "memory": "1Gi",
+      "name": "om26-vfs27p-changing-width.1",
+      "output_sha256": "7c4ab5d991dca15194f26aa28e223e8e742b7a186637692fe7143b7e4fb86d3e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:38:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "deposit": {
+      "archived_sha256": "43fe28cd10685642f2fba2e562964cdc808806840a7ba3632e562277f8a392bf",
+      "args": [
+        "python3",
+        "-B",
+        "test_fan.py",
+        "Fan.test_deposit",
+        "-v"
+      ],
+      "command_sha256": "db03ac6e90738bf17ac688e527e38c4b41f663b2fc1d5211cb699d34eb50b56b",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:38:56 AM UTC 2026",
+      "group": "vfs27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fan.py": "d0a4ec4174b73364ace37f81fa8a0fd0d3b1d16dfa5404fed1f0720dd2c185ea",
+        "test_fan.py": "56170847bbd57bb67f25397eb00178b9ce295f7bffedc2d48e02bad51eabaf13"
+      },
+      "memory": "1Gi",
+      "name": "om26-vfs27p-deposit.1",
+      "output_sha256": "43fe28cd10685642f2fba2e562964cdc808806840a7ba3632e562277f8a392bf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:38:56 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid_inputs": {
+      "archived_sha256": "31fb3215ce4fce1d76de61674565cd930b232306815eb07e3b04449a1bbbb015",
+      "args": [
+        "python3",
+        "-B",
+        "test_fan.py",
+        "Fan.test_invalid_inputs",
+        "-v"
+      ],
+      "command_sha256": "003019edbdeabe2b3791e412f16ef5e03f482f23145692208f078f9915996212",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:38:20 AM UTC 2026",
+      "group": "vfs27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fan.py": "d0a4ec4174b73364ace37f81fa8a0fd0d3b1d16dfa5404fed1f0720dd2c185ea",
+        "test_fan.py": "56170847bbd57bb67f25397eb00178b9ce295f7bffedc2d48e02bad51eabaf13"
+      },
+      "memory": "1Gi",
+      "name": "om26-vfs27p-invalid-inputs.1",
+      "output_sha256": "31fb3215ce4fce1d76de61674565cd930b232306815eb07e3b04449a1bbbb015",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:38:20 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mass_weights": {
+      "archived_sha256": "7d7d45820ff9944e92179482f3a4385897d69c252b0aec06e7b92b8cdc77e946",
+      "args": [
+        "python3",
+        "-B",
+        "test_split.py",
+        "Split.test_mass_weights",
+        "-v"
+      ],
+      "command_sha256": "5e8edbe6d9a204b513c2720839162ddca6b23a350499f884cc4929cda4e0015a",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:38:23 AM UTC 2026",
+      "group": "vfs27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "compare_sites.py": "7db7a8658bccc2b0721338bb57b143a4a537ee9e69e6be9299a198c792a8ee4f",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "split.py": "10fd62d9c41647cce44ba210a0bc39b4caae6f3e7ca15187bf8f370eb0aaad25",
+        "test_split.py": "ec628c504c743e0ae9ff69f13031dd7376dd956a1429299e4a2555b1af23aca2"
+      },
+      "memory": "1Gi",
+      "name": "om26-vfs27q-mass-weights.1",
+      "output_sha256": "7d7d45820ff9944e92179482f3a4385897d69c252b0aec06e7b92b8cdc77e946",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:38:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mixed_stencil": {
+      "archived_sha256": "a3cede0f5206c6fcaa9e22d0649de3264e95c55560cfb5d0a9491314d0ba5ba9",
+      "args": [
+        "python3",
+        "-B",
+        "test_split.py",
+        "Split.test_mixed_stencil",
+        "-v"
+      ],
+      "command_sha256": "f56b84ed009e1d028799501c4816c9213c94758ad69a00e328375d6e582d4a77",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:38:25 AM UTC 2026",
+      "group": "vfs27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "compare_sites.py": "7db7a8658bccc2b0721338bb57b143a4a537ee9e69e6be9299a198c792a8ee4f",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "split.py": "10fd62d9c41647cce44ba210a0bc39b4caae6f3e7ca15187bf8f370eb0aaad25",
+        "test_split.py": "ec628c504c743e0ae9ff69f13031dd7376dd956a1429299e4a2555b1af23aca2"
+      },
+      "memory": "1Gi",
+      "name": "om26-vfs27q-mixed-stencil.1",
+      "output_sha256": "a3cede0f5206c6fcaa9e22d0649de3264e95c55560cfb5d0a9491314d0ba5ba9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:38:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "nyquist": {
+      "archived_sha256": "965f42a3ba49a7abee438d87f2de19d35f6f90de55a662433609ba9101d5cab7",
+      "args": [
+        "python3",
+        "-B",
+        "test_split.py",
+        "Split.test_nyquist",
+        "-v"
+      ],
+      "command_sha256": "6e2ef2c62ba269b9dd19aa4b8ec645438226425aa8689d32d2613c7022497909",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:38:21 AM UTC 2026",
+      "group": "vfs27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "compare_sites.py": "7db7a8658bccc2b0721338bb57b143a4a537ee9e69e6be9299a198c792a8ee4f",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "split.py": "10fd62d9c41647cce44ba210a0bc39b4caae6f3e7ca15187bf8f370eb0aaad25",
+        "test_split.py": "ec628c504c743e0ae9ff69f13031dd7376dd956a1429299e4a2555b1af23aca2"
+      },
+      "memory": "1Gi",
+      "name": "om26-vfs27q-nyquist.1",
+      "output_sha256": "965f42a3ba49a7abee438d87f2de19d35f6f90de55a662433609ba9101d5cab7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:38:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "octasection": {
+      "archived_sha256": "d07d635f66e8083b8f58e9cc633bb5466463152504c144ee82553354b61f8517",
+      "args": [
+        "python3",
+        "-B",
+        "test_fan.py",
+        "Fan.test_octasection",
+        "-v"
+      ],
+      "command_sha256": "1f20438055764cd8af5cede10b7d527aef45680cf1596d72db00c27d1309d888",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:38:51 AM UTC 2026",
+      "group": "vfs27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fan.py": "d0a4ec4174b73364ace37f81fa8a0fd0d3b1d16dfa5404fed1f0720dd2c185ea",
+        "test_fan.py": "56170847bbd57bb67f25397eb00178b9ce295f7bffedc2d48e02bad51eabaf13"
+      },
+      "memory": "1Gi",
+      "name": "om26-vfs27p-octasection.1",
+      "output_sha256": "d07d635f66e8083b8f58e9cc633bb5466463152504c144ee82553354b61f8517",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:38:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "translation": {
+      "archived_sha256": "d2ac250f8442a44a2d6cad1b9c05898137032f30c39b1009d218ab07e18bd768",
+      "args": [
+        "python3",
+        "-B",
+        "test_fan.py",
+        "Fan.test_translation",
+        "-v"
+      ],
+      "command_sha256": "6ef00e85388a533cd1469639b565cd6afc2f81de747bae1524c0b3c9bbee5994",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:38:17 AM UTC 2026",
+      "group": "vfs27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "fan.py": "d0a4ec4174b73364ace37f81fa8a0fd0d3b1d16dfa5404fed1f0720dd2c185ea",
+        "test_fan.py": "56170847bbd57bb67f25397eb00178b9ce295f7bffedc2d48e02bad51eabaf13"
+      },
+      "memory": "1Gi",
+      "name": "om26-vfs27p-translation.1",
+      "output_sha256": "d2ac250f8442a44a2d6cad1b9c05898137032f30c39b1009d218ab07e18bd768",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:38:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wave": {
+      "archived_sha256": "e73b1f44c8f1b934a82401e04c1f0d3e80fe66bb0ae066ada81086621ad7ef47",
+      "args": [
+        "python3",
+        "-B",
+        "test_split.py",
+        "Split.test_wave",
+        "-v"
+      ],
+      "command_sha256": "0ce8332fa30624be41111aac101547cbb9c7772015e53b8b96793d4abc5c5d89",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:38:28 AM UTC 2026",
+      "group": "vfs27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "assignment.py": "eafb25fc71fb9047a7506ddd6ccf868d0936f390d62c2be90d3e71688b8ba677",
+        "compare_sites.py": "7db7a8658bccc2b0721338bb57b143a4a537ee9e69e6be9299a198c792a8ee4f",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "split.py": "10fd62d9c41647cce44ba210a0bc39b4caae6f3e7ca15187bf8f370eb0aaad25",
+        "test_split.py": "ec628c504c743e0ae9ff69f13031dd7376dd956a1429299e4a2555b1af23aca2"
+      },
+      "memory": "1Gi",
+      "name": "om26-vfs27q-wave.1",
+      "output_sha256": "e73b1f44c8f1b934a82401e04c1f0d3e80fe66bb0ae066ada81086621ad7ef47",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:38:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

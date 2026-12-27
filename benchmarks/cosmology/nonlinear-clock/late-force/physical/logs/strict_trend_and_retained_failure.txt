@@ -1,0 +1,6 @@
+test_strict_trend_and_retained_failure (__main__.Physical.test_strict_trend_and_retained_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

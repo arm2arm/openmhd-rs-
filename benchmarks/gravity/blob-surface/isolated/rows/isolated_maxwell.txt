@@ -1,0 +1,6 @@
+test_isolated_maxwell (__main__.Isolated.test_isolated_maxwell) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

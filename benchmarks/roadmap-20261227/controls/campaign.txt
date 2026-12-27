@@ -1,0 +1,6 @@
+test_campaign (__main__.Evidence.test_campaign) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,6 @@
+test_reject_stage_or_exchange_corruption (__main__.TestReader.test_reject_stage_or_exchange_corruption) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

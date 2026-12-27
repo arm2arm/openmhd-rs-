@@ -1,0 +1,125 @@
+{
+  "revision": "91d3ee9e7da94859b9858f0ec7b6fa3c314e1830",
+  "runs": {
+    "identical_relaxed_prefix": {
+      "archived_sha256": "c1d3c58c8d66a3c998e66241fabfcd0271c45eaf90ee83eaf12e56c8dcb278f7",
+      "args": [
+        "python3",
+        "-B",
+        "test_relaxed.py",
+        "Relaxed.test_identical_relaxed_prefix",
+        "-v"
+      ],
+      "command_sha256": "a7404f377d8ad933adaedb2f06653960c1704f76935be4e30897d63f5764da0c",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:35:40 AM UTC 2026",
+      "group": "rxp27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "83430d79cfdb5fa85290735fbec14304acbdf492c6544fa1ee445dff28317ed9",
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "relaxed.py": "2a9d7a7c8d2a7173be57d117af2e27ac997f8e462a723294a94692077d9bdd1b",
+        "stopped.py": "dbb4573795a2f532853812642f4dda3d413752a5d8df7edc9f5cb44728aac75f",
+        "stream.py": "e8f2d3e88017c5d7a7356b7a99c1138348555d031ec3eca7b5c1703f2f1a17f2",
+        "test_relaxed.py": "2ce78b64bb6f2de22661ff164d900e795173e1f1de1e4d2810c08a709f7cbb26"
+      },
+      "memory": "1Gi",
+      "name": "om26-rxp27q-identical-relaxed-prefix.1",
+      "output_sha256": "c1d3c58c8d66a3c998e66241fabfcd0271c45eaf90ee83eaf12e56c8dcb278f7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:35:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "paired_release": {
+      "archived_sha256": "c2a84a6c833ecad3028673f1f941f616f8f7c75dfbc0b5e04a4debce6108e867",
+      "args": [
+        "python3",
+        "-B",
+        "test_relaxed.py",
+        "Relaxed.test_paired_release",
+        "-v"
+      ],
+      "command_sha256": "109bb5323e42696736b50384e627e99ba9a788331095082c314b8533330ca1ca",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:35:37 AM UTC 2026",
+      "group": "rxp27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "83430d79cfdb5fa85290735fbec14304acbdf492c6544fa1ee445dff28317ed9",
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "relaxed.py": "2a9d7a7c8d2a7173be57d117af2e27ac997f8e462a723294a94692077d9bdd1b",
+        "stopped.py": "dbb4573795a2f532853812642f4dda3d413752a5d8df7edc9f5cb44728aac75f",
+        "stream.py": "e8f2d3e88017c5d7a7356b7a99c1138348555d031ec3eca7b5c1703f2f1a17f2",
+        "test_relaxed.py": "2ce78b64bb6f2de22661ff164d900e795173e1f1de1e4d2810c08a709f7cbb26"
+      },
+      "memory": "1Gi",
+      "name": "om26-rxp27q-paired-release.1",
+      "output_sha256": "c2a84a6c833ecad3028673f1f941f616f8f7c75dfbc0b5e04a4debce6108e867",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:35:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "relaxed_command": {
+      "archived_sha256": "c293c135634aeba9442a2d34e4f411a4ff4ff0f6aa75dc1d1b959e86dcee3544",
+      "args": [
+        "python3",
+        "-B",
+        "test_relaxed.py",
+        "Relaxed.test_relaxed_command",
+        "-v"
+      ],
+      "command_sha256": "ec4c0f3440812d3ca0b77debc0a582ae7866ff9e22f8d96698eafa996909bdfd",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:35:41 AM UTC 2026",
+      "group": "rxp27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "83430d79cfdb5fa85290735fbec14304acbdf492c6544fa1ee445dff28317ed9",
+        "crossing.py": "2ce7a8b730f8baf9e485a2f59757b28dbb00d587d74cf9dd5ddfecf4638bfdc4",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "material.py": "f75d8be669ea529dca8a99b6c43dfd016fe1c17898cb21c48bf7e742a0fa68ee",
+        "precursor.py": "865643a5279f6b16f1ade5877667822aaed5d1d1cb0bea7de00bc8949803f8a3",
+        "profiles.py": "9ff3b384dbe423c7940b06918d980b32a8e75541c6be541ddde61c19460d2b14",
+        "relaxed.py": "2a9d7a7c8d2a7173be57d117af2e27ac997f8e462a723294a94692077d9bdd1b",
+        "stopped.py": "dbb4573795a2f532853812642f4dda3d413752a5d8df7edc9f5cb44728aac75f",
+        "stream.py": "e8f2d3e88017c5d7a7356b7a99c1138348555d031ec3eca7b5c1703f2f1a17f2",
+        "test_relaxed.py": "2ce78b64bb6f2de22661ff164d900e795173e1f1de1e4d2810c08a709f7cbb26"
+      },
+      "memory": "1Gi",
+      "name": "om26-rxp27q-relaxed-command.1",
+      "output_sha256": "c293c135634aeba9442a2d34e4f411a4ff4ff0f6aa75dc1d1b959e86dcee3544",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:35:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

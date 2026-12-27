@@ -1,0 +1,6 @@
+test_spline_mass_and_periodic_nearest_image_replacement (__main__.TestEwald.test_spline_mass_and_periodic_nearest_image_replacement) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+OK

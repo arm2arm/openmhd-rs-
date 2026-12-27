@@ -1,0 +1,6 @@
+test_split_opening_drift_and_merge (__main__.Sampling.test_split_opening_drift_and_merge) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.015s
+
+OK

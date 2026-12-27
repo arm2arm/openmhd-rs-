@@ -1,0 +1,224 @@
+{
+  "binaries": {
+    "m2c_coupled": "d5bd5e7e2f498f152a3243bdbc3317fb30d31c51b9ff4046252fb78035e8e55d"
+  },
+  "build_job": "612851",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "171c5e855b8ea0e716b27d058b680547ab2a02dc",
+  "runs": {
+    "entropy_follows_mass_on_deforming_uniform_gas": {
+      "archived_sha256": "4a851d45492ce1c14548feaca5c3e624be66c43f0e8c57c2087ab978839ad789",
+      "args": [
+        "./solver",
+        "ledger::entropy_follows_mass_on_deforming_uniform_gas",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "23ff111ffe71a18e2e32815d73ae3f907c978b8eef6ad167e25634258f3edf3c",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:20:29 AM UTC 2026",
+      "group": "fen27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d5bd5e7e2f498f152a3243bdbc3317fb30d31c51b9ff4046252fb78035e8e55d"
+      },
+      "memory": "4Gi",
+      "name": "om26-fen27b-entropy-follows-mass-on-deforming-uniform-gas.1",
+      "output_sha256": "99c138d33c8423ab47d5144f5eca536616d30432b4af376fe8573112f140d27f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:20:29 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "entropy_transports_replay_both_mass_flux_stages": {
+      "archived_sha256": "eb2649a13cc30ee07b911647689362facca0df79e34f4aac90ca11b035f9ce73",
+      "args": [
+        "./solver",
+        "ledger::entropy_transports_replay_both_mass_flux_stages",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3ab47854a06c31f576566a60be29d9d6dd304d32631892160bdf329c89fb506c",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:20:19 AM UTC 2026",
+      "group": "fen27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d5bd5e7e2f498f152a3243bdbc3317fb30d31c51b9ff4046252fb78035e8e55d"
+      },
+      "memory": "4Gi",
+      "name": "om26-fen27b-entropy-transports-replay-both-mass-flux-stages.1",
+      "output_sha256": "89f55b875b0df13f29697e912a4e5d1e49b2aed9cd90c4fa841d243ad67c85db",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:20:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "finer_bins_split_at_step_boundaries_and_keep_periodic_images_separate": {
+      "archived_sha256": "43dd4f35c1162d68d1eef154e36a4e82fbf52d2c2feb9fa08da6c035600a3cd8",
+      "args": [
+        "./solver",
+        "ledger::finer_bins_split_at_step_boundaries_and_keep_periodic_images_separate",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "37ba2186b6ef0f32214d2b8d7d698c1fd89b09d4757530b7870829e6a362e037",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:20:23 AM UTC 2026",
+      "group": "fen27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d5bd5e7e2f498f152a3243bdbc3317fb30d31c51b9ff4046252fb78035e8e55d"
+      },
+      "memory": "4Gi",
+      "name": "om26-fen27b-finer-bins-split-at-step-boundaries-and-keep-periodic-images-separate.1",
+      "output_sha256": "5cee548b332a9cb9b3339b5a251d21154a385983a569f24803458a08b7d068ac",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:20:22 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "invalid_bins_and_mixed_trajectories_are_rejected": {
+      "archived_sha256": "b6c39c0e6e51c6305e3c8d4ebfe7ee92e9751b3f08ddd5081e950d80557544b9",
+      "args": [
+        "./solver",
+        "ledger::invalid_bins_and_mixed_trajectories_are_rejected",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d189d671f183d6ea0612737a50d56143703dc0636dad4a433b874a1d6ca3a87c",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:20:27 AM UTC 2026",
+      "group": "fen27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d5bd5e7e2f498f152a3243bdbc3317fb30d31c51b9ff4046252fb78035e8e55d"
+      },
+      "memory": "4Gi",
+      "name": "om26-fen27b-invalid-bins-and-mixed-trajectories-are-rejected.1",
+      "output_sha256": "770c0a3b394ec6d7b9c78a4043e362d8c315a6fc3d9898527173a3bb11039fd6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:20:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "physical_flux_and_independent_gcl_reconstruct_all_eight_corrected_exchanges": {
+      "archived_sha256": "82759c64558c065d170b5920e313e4a37a2af27716948e82d2a708ed668c8607",
+      "args": [
+        "./solver",
+        "ledger::physical_flux_and_independent_gcl_reconstruct_all_eight_corrected_exchanges",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "1f6d04450ceab3b397a9903a55e403266fe42b480105f62dd9ec0917948a2ef5",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:20:17 AM UTC 2026",
+      "group": "fen27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d5bd5e7e2f498f152a3243bdbc3317fb30d31c51b9ff4046252fb78035e8e55d"
+      },
+      "memory": "4Gi",
+      "name": "om26-fen27b-physical-flux-and-independent-gcl-reconstruct-all-eight-corrected-exchanges.1",
+      "output_sha256": "9d2e9b8845c61c950fd877d879b607b8e49c88ef3e23aecaff864451b4c1f496",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:20:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "recorded_mass_rates_use_stage_areas_and_the_moving_face_frame": {
+      "archived_sha256": "35a45ed6227aff3a2f51e55f9ea36c6c8fe35725856416e78c7f699b3407c80f",
+      "args": [
+        "./solver",
+        "ledger::recorded_mass_rates_use_stage_areas_and_the_moving_face_frame",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "25dc79b2e930d30910802635bcabf6c15e0d6b8bd1d16b16cbdd95b86c95cb82",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:20:24 AM UTC 2026",
+      "group": "fen27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d5bd5e7e2f498f152a3243bdbc3317fb30d31c51b9ff4046252fb78035e8e55d"
+      },
+      "memory": "4Gi",
+      "name": "om26-fen27b-recorded-mass-rates-use-stage-areas-and-the-moving-face-frame.1",
+      "output_sha256": "1e0b004a4d2aaa173054ca6057ca301241ff43ac8f69cb469e9dbac84562d96b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:20:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "two_active_steps_reproduce_cell_gas_and_induction_budgets": {
+      "archived_sha256": "300a28cc869e63bb3dc5696b07022d8ac1115e88aff13495508f3b2d6f7739b5",
+      "args": [
+        "./solver",
+        "ledger::two_active_steps_reproduce_cell_gas_and_induction_budgets",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "de4359149f3e30c78a46d347e1255c42d1b1bf5e61438fcde69125d186ab93ec",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:20:14 AM UTC 2026",
+      "group": "fen27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d5bd5e7e2f498f152a3243bdbc3317fb30d31c51b9ff4046252fb78035e8e55d"
+      },
+      "memory": "4Gi",
+      "name": "om26-fen27b-two-active-steps-reproduce-cell-gas-and-induction-budgets.1",
+      "output_sha256": "0e276bf4d4e592b36f773fff6d6ea7f6b5240c516045d66ac2070a90c19fe5a3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:20:14 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "44d2c02f9b13ece8fb31be5add7ee48389ea1db12ce438492f43257c5a35d7e5"
+}

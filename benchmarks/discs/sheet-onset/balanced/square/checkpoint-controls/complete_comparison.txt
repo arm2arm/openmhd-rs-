@@ -1,0 +1,6 @@
+test_complete_comparison (__main__.Square.test_complete_comparison) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

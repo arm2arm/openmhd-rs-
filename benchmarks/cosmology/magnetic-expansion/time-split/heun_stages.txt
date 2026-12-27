@@ -1,0 +1,6 @@
+test_heun_stages (__main__.TimeSplit.test_heun_stages) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

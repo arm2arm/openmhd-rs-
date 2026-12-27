@@ -1,0 +1,6 @@
+test_equal_halves (__main__.AdaptiveOverlap.test_equal_halves) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

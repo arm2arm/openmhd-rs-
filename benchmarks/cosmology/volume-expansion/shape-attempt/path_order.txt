@@ -1,0 +1,14 @@
+test_path_order (__main__.Shape.test_path_order) ... FAIL
+
+======================================================================
+FAIL: test_path_order (__main__.Shape.test_path_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/reana/users/d94d6259-190f-4665-bb05-96e420944ff2/workflows/f3160d6b-0a1e-44aa-ba1c-593ac9d18fd3/test_shape.py", line 60, in test_path_order
+    self.assertGreater(abs(forward["interaction"]), 1e-4)
+AssertionError: 0.0 not greater than 0.0001
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

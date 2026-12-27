@@ -1,0 +1,6 @@
+test_extent_echo (__main__.Extent.test_extent_echo) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
