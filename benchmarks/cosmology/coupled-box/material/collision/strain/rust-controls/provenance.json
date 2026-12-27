@@ -1,0 +1,1064 @@
+{
+  "binaries": {
+    "sheet-force-tests": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+  },
+  "build_job": "612971",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "f9d109ce463487e3e34c5379d74f702b318a72e4",
+  "runs": {
+    "acceptance_uses_the_full_picard_change": {
+      "archived_sha256": "ea63df32cd293451ff45fec451c95047900e2f4aae6ac8fc7d4c5eec5516b8db",
+      "args": [
+        "./solver",
+        "material::tests::acceptance_uses_the_full_picard_change",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "fb579390179538e9b400054ff039f47eaabc644d39e44b57a5c4b15aeaf04b23",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:23 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-acceptance-uses-the-full-picard-change.1",
+      "output_sha256": "3795cf3b19314c1976182aae517a8eed71d6aeb7bc9fd3ca0976001cfa9d2c78",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:22 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "adiabatic_secant_and_short_step": {
+      "archived_sha256": "09b80bab506f4573ceb15b4e973e385d689d4357bb45610174dc2ca0677471cf",
+      "args": [
+        "./solver",
+        "material::tests::adiabatic_secant_and_short_step",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "6a890b53fbff74b16b25d54eba4d10ce013416c290121d00bd384c037f48f0e5",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:22:59 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-adiabatic-secant-and-short-step.1",
+      "output_sha256": "c08cbc030982ab1804ea075166fd79924414c111efcb2e4f8113266d975dc494",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:22:59 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "affine_load_power_and_consistent_inertia": {
+      "archived_sha256": "c7ee853004106e3952f2b4dce1c7f2b31a424ea5a3417ad8fa46f510eafd9a21",
+      "args": [
+        "./solver",
+        "material::tests::affine_load_power_and_consistent_inertia",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f0125bc3ac9ea2335a47bd373ae1e492ef50253b3696ba3deb191ae6c24389f4",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:22:43 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-affine-load-power-and-consistent-inertia.1",
+      "output_sha256": "018deeb06a1d57236c0dfb335d0aa53f493ea8fa2c2f82e3480e6e458d031eb7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:22:43 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "affine_patch_across_seam": {
+      "archived_sha256": "5f5210c70f80f5b57e4036f0c410a9771a3b849eda1b0022fed54671508d3abc",
+      "args": [
+        "./solver",
+        "material::strain::tests::affine_patch_across_seam",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "347a07ee052bd92eb3e9c29c6f0c62bdd2a1287efc12a461452d1694da753501",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:49 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-affine-patch-across-seam.1",
+      "output_sha256": "02cc23fa3bed9c9f52dbe31a63f5d68386eba809278c8a511aec3bf1f205a4cd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:49 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "coincident_particles_keep_finite_forces_and_gas_order": {
+      "archived_sha256": "416a3ea09cb28e0fb90191bf0e9c4d29b877922b1a418a37f6aebca41619771e",
+      "args": [
+        "./solver",
+        "material::tests::coincident_particles_keep_finite_forces_and_gas_order",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "194ecac3b31f2400d1e1cbcbeb366f2965a4aadb3664a9b2c11ef602eb55acbf",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:23:21 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-coincident-particles-keep-finite-forces-and-gas-order.1",
+      "output_sha256": "845537ed247d6bbaabba4615cc98c5d80276be207a723bd2c2fb9bd84e84572c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:23:20 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "collision_first_step_energy_and_boost": {
+      "archived_sha256": "0425b4e4c824cabcccc5cb286dfacaf183b8b1d01d363cc37211398098155a0b",
+      "args": [
+        "./solver",
+        "material::collision::tests::collision_first_step_energy_and_boost",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "54aa438c2fd8d8f60b9b72bfd2c7cf051c61582a1bf0c25b5295a63425b0d36e",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:46 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-collision-first-step-energy-and-boost.1",
+      "output_sha256": "9e0725c233ba2953e9687eb04223ecc7203f1b63afbf6144b3c07b9c2cd89a6e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:46 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "collision_grid_and_frame_inventory": {
+      "archived_sha256": "b21e94254267028254c4b2837b6aafabcd9e9a68a4287c65b9b5677ea0667f8b",
+      "args": [
+        "./solver",
+        "material::collision::tests::collision_grid_and_frame_inventory",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3e154c6c90e0ffdf9b9866e1f984bdd19f14328a30e22835cfcebb88f52cc3b7",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:35 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-collision-grid-and-frame-inventory.1",
+      "output_sha256": "d7a6ec88a828021525918271762f2901406757c449639e4c7e3c3fdab63b4271",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:35 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "collision_impulses_cancel_pairwise": {
+      "archived_sha256": "4afccc520d0fcafe7f7b6f5f3cde80172d545cd86485d6f16c01d74315faaa12",
+      "args": [
+        "./solver",
+        "material::collision::tests::collision_impulses_cancel_pairwise",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "832aefd66f15eb1a0d65a6b687a1a38772b48baf59b1d0ad493c5a5d77007715",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:41 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-collision-impulses-cancel-pairwise.1",
+      "output_sha256": "8e145130ea0ab5190faf8879e98b92b4a084733712d68cec351999557e836bb2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:41 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "common_precursor_epochs_before_the_cold_fold": {
+      "archived_sha256": "96f27c2ecd8eb0806f2d1a5c719fb79d9b40516a5acbf4ee5d541efac7172c43",
+      "args": [
+        "./solver",
+        "material::tests::common_precursor_epochs_before_the_cold_fold",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "7b14babee807431a66a6e4edd39d1cc7315492bd8aeb29e8bd4e7b1ec7bf166d",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:23:07 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-common-precursor-epochs-before-the-cold-fold.1",
+      "output_sha256": "6c0d4f03c1232899673ab9f7e753d487a126bd3d379b47410bf33bb6dccb841e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:23:06 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "compression_has_the_predicted_entropy_increment": {
+      "archived_sha256": "a742050af0fb1bb46bef2d783d4369919cf97391f92be4d1ac0d1aee807a68b7",
+      "args": [
+        "./solver",
+        "material::collision::tests::compression_has_the_predicted_entropy_increment",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "af4c522650e016dd1917262ac19518d0d0b3c2353f425376c4824e99ffc63f2d",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:44 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-compression-has-the-predicted-entropy-increment.1",
+      "output_sha256": "55c9eb7b6a2b3aac72ac080ef89c1bb78733afbc9d353b79986c3a908496ac1c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:44 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "discrete_collision_kinetic_deficit": {
+      "archived_sha256": "49a0a2f59c1eb0e5d1b1c10a149537a96ecf5085f63278789ab05581154d7cd2",
+      "args": [
+        "./solver",
+        "material::collision::tests::discrete_collision_kinetic_deficit",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "efc3073fd1b00e02a24007617f6229ee9fcd820ad70cafee336d68cb36335afc",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:27:58 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-discrete-collision-kinetic-deficit.1",
+      "output_sha256": "d5005ce490acc907dfc457518ac9433f9d0415afc1e60791c4da6db99c2cb342",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:27:58 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "exchanged_particles_preserve_the_binding_gradient": {
+      "archived_sha256": "dfb00061e5fd56a879771b8ec2998f717b721525f9340facb5d20b4c5f8204a9",
+      "args": [
+        "./solver",
+        "material::tests::exchanged_particles_preserve_the_binding_gradient",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "2f57f8d84f8e5f9293022f3760e418a2d80af9a74917b8fa21959002323c9628",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:23:15 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-exchanged-particles-preserve-the-binding-gradient.1",
+      "output_sha256": "6dc277e5bba7f25ffea4083e4a6873d07a73ba31b79e536939e91407e660f4d9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:23:15 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "expanding_stream_only_heats_compressed_layers": {
+      "archived_sha256": "0dc05d51297c58f71900a872d55a7fefebeb04b4049bd872b319b919102f3323",
+      "args": [
+        "./solver",
+        "material::tests::expanding_stream_only_heats_compressed_layers",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "531861dd41fc506ad8693214eb609d42c7c325ab318d1e761adc386ec62b51f7",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:27:31 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-expanding-stream-only-heats-compressed-layers.1",
+      "output_sha256": "c4482c52dcfe3aae6b03f3bcac7b4f46f29f5c210203103de45584945af4fd23",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:27:31 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "integrated_field_recovers_uniform_width_oracle": {
+      "archived_sha256": "54d1bcfec9bcb18c1c39fb6e8fb664796e42af263f9193692d39725f8ca18ede",
+      "args": [
+        "./solver",
+        "material::tests::integrated_field_recovers_uniform_width_oracle",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a01006d331c3373d2ebc57a42933ec535ce3b95faab47454d64a6e10536c871f",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:22:36 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-integrated-field-recovers-uniform-width-oracle.1",
+      "output_sha256": "e4a35c39cb2325305835e6364b9b6cf97ebcac1a44df0b76064d8f4daf1f3d17",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:22:36 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "invalid_strain_inputs": {
+      "archived_sha256": "a27479528fca59bef5b0f227944b6913314798b48ef05b5de9cb77e8deec6030",
+      "args": [
+        "./solver",
+        "material::strain::tests::invalid_strain_inputs",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "befced4131001d82f5982ea70ea2eed24de42df756f0a10ca30547bae3b57977",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:55 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-invalid-strain-inputs.1",
+      "output_sha256": "1c3f6d0486d9057004067e36d23af2e193e0c79053b357b6b307debcd9c95e4d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:55 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "no_artificial_heat_for_expansion_or_rest": {
+      "archived_sha256": "f480b30e0244281c6d8fcf0dd8d1ccf442d397b17a006540da04b4477df55182",
+      "args": [
+        "./solver",
+        "material::collision::tests::no_artificial_heat_for_expansion_or_rest",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "926d611e707dff98dcc14ed51ffc9b66ba2700f847e0dac3bfcf7010a21d99ba",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:48 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-no-artificial-heat-for-expansion-or-rest.1",
+      "output_sha256": "d7a9eb287c703571d3465b8c98322b2e420cb603e519260e514a751add6548e8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:48 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "paired_homologous_children_recover_parent": {
+      "archived_sha256": "b4a2dbb074a23a3ef30953b4b64b73dd4b716a85370cffcdf6023c143ec3904d",
+      "args": [
+        "./solver",
+        "material::tests::paired_homologous_children_recover_parent",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "24658769b03b1ecf094d08576e64b5c9b1c0aaaad36524b38865b413cf1f64fb",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:28 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-paired-homologous-children-recover-parent.1",
+      "output_sha256": "282bdb611a3bdebe2e8690b5e52ee6fa81628b7c3b0aeac73047dfa3eeb10f00",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:28 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "paired_nonuniform_entropy_and_reversal": {
+      "archived_sha256": "ed2d231ae2d36aa47eab1442dc7bcaa3e9ac0cc9497c7b0b8f774d0f4eb6f1d7",
+      "args": [
+        "./solver",
+        "material::tests::paired_nonuniform_entropy_and_reversal",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9a973e039fdeac3cad7f097db9758fd764b2230cc999b65693792147c1960562",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:33 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-paired-nonuniform-entropy-and-reversal.1",
+      "output_sha256": "51f02cf1f58d417b2de76b41976f24a876a599aae70076e0ebe5bbce398a41ef",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:33 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "paired_relaxed_trials_and_coupled_step": {
+      "archived_sha256": "41486cb0b521e8cccb5f2159f0358f949a17acf38349142e2864ebb2f7f239fd",
+      "args": [
+        "./solver",
+        "material::tests::paired_relaxed_trials_and_coupled_step",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "2e22be90bb9c5564b62ccef17c73e5fd2a5b01584c649cc03fc7a52acb7d5a7f",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:28 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-paired-relaxed-trials-and-coupled-step.1",
+      "output_sha256": "0b6912bedb11d36460fbf731153636fbd080c52ccc984de4eed43dab37db9096",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:27 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "paired_schedule_and_rejected_extensions": {
+      "archived_sha256": "0a7dd4a51ce4909a4352f446133258b02427d018db177de3b172a24623697e42",
+      "args": [
+        "./solver",
+        "material::tests::paired_schedule_and_rejected_extensions",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "cf44ac420a4cc5db5d787bb65950abbc91c1bed5e7808067bd6d5b0e3bf1ddaf",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:25 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-paired-schedule-and-rejected-extensions.1",
+      "output_sha256": "ea5f500de677c8dc9802f18a4b07bae76ce03b5b545183c2b7f70d2197a8c394",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:25 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "paired_vanishing_compression_and_invalid_inputs": {
+      "archived_sha256": "a0d4573cfc3d3231ebd328b3beee184bd59054070a2764b884baf8bdfcb3580a",
+      "args": [
+        "./solver",
+        "material::tests::paired_vanishing_compression_and_invalid_inputs",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "54bebfd9f60e19ecb0b42aa94af7d1fff271850dc86e9946f8d262796b8916a0",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:38 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-paired-vanishing-compression-and-invalid-inputs.1",
+      "output_sha256": "bb890b08e277cd754fe55cd36b2114defb9dd3c4ca0bafde89d306400acd606d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:38 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "partial_strain_uses_full_work": {
+      "archived_sha256": "1931e91639be22e58127392bca59c63857980a346a3f3e3b8eecaceb6fc9e976",
+      "args": [
+        "./solver",
+        "material::strain::tests::partial_strain_uses_full_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "cd96fdc0df04253f3751c359c6e6277a616ac9375e791ebe1cdbeaac54dec66c",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:52 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-partial-strain-uses-full-work.1",
+      "output_sha256": "eff03ab9d2b1d5a78cfa9b92b7b68983147a2b3d582f895087c1b4d018a3593a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:52 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "particle_labels_pass_through_the_centre": {
+      "archived_sha256": "d0b0c1b299b79041df04c052c9e08c862adfe571155c04af87212321896e7da8",
+      "args": [
+        "./solver",
+        "material::tests::particle_labels_pass_through_the_centre",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "4cdabe6a02633152c63113c5ba39ea95d5e913611efb0a23e1a5de50832c093f",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:23:23 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-particle-labels-pass-through-the-centre.1",
+      "output_sha256": "597855361e95b96dc19a10fe7e85b815d4888118f506aad3230cda72d30fd077",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:23:23 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "particle_residual_and_bad_trial_are_not_hidden": {
+      "archived_sha256": "f4e56a9d1727f80068c3f6d88c96b0a85a7fc16ebb5e71687c2cc40cfc8dc55b",
+      "args": [
+        "./solver",
+        "material::tests::particle_residual_and_bad_trial_are_not_hidden",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a2ceb318037737ece3f16c5e7aad14be6762bc31514709918df6023ba300983d",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:21 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-particle-residual-and-bad-trial-are-not-hidden.1",
+      "output_sha256": "ecc857455ed62aefb276758996f0ecefc87c4e7b44d639a4729f589039cd8d08",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:21 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "refined_initial_state_subdivides_the_original_mass": {
+      "archived_sha256": "3250bdef8e4ad26948c6432b8fde41aa2fc46aac32e19ae7b5c8587c5dcaf270",
+      "args": [
+        "./solver",
+        "material::tests::refined_initial_state_subdivides_the_original_mass",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "34c389e2f52f8d6618aaebd72835c232f61dd47df440df5b63767f7f37a4029d",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:15 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-refined-initial-state-subdivides-the-original-mass.1",
+      "output_sha256": "eba407ceadb126994e4f93b7519d8ef78efe4cd220be138e7a108b76b2eddf92",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:15 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "refinement_keeps_historical_inventories_closed": {
+      "archived_sha256": "527b37ca56c61246b9ef5a987f1ab4ea1cb76574d595ba902531fd9f89d74225",
+      "args": [
+        "./solver",
+        "material::tests::refinement_keeps_historical_inventories_closed",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "ab16b3a1b7ea18bed60bd35c15ea97def6041eefe3a50ed0a0f47a3657ec972f",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:18 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-refinement-keeps-historical-inventories-closed.1",
+      "output_sha256": "4cf3f403030b2e1de126e63ff94db7fd174a6b72cb210fe370f0efdf05bb85e8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:17 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "refinement_selects_only_matched_clocks": {
+      "archived_sha256": "da2a9eba7175116f9dd6e8305004f0c9271de4e3fece33c832a757a5153df6de",
+      "args": [
+        "./solver",
+        "material::tests::refinement_selects_only_matched_clocks",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "65fdcb23bdf5ef13191befc906b9efb920b882661eb2a36bd232c82ed6fdb725",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:23:41 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-refinement-selects-only-matched-clocks.1",
+      "output_sha256": "ba87d11f04637e55737dd18640303d8ca4b839c890f5dce117c13fd9a80da3d4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:23:41 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "registered_stream_endpoints": {
+      "archived_sha256": "da1b969bbd446c3c304d70556c66add04cef82a96870e9ab3b9f7aede5c02203",
+      "args": [
+        "./solver",
+        "material::tests::registered_stream_endpoints",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f1ced2b8d3b4c1fb75501d2cb2b6dbb58f3e656ed4ef2d2a878f94036b474155",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:27:40 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-registered-stream-endpoints.1",
+      "output_sha256": "20a0708d3e5b42ec380fdaa0e5bd6a4aa5a0ce3a7bb16fd02c29d902731f9086",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:27:39 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "reject_unregistered_material_extensions": {
+      "archived_sha256": "25fecc54a19b95c534f5fe272ce8ad05ca30f95b9922ef58f92e62f883f8cc15",
+      "args": [
+        "./solver",
+        "material::tests::reject_unregistered_material_extensions",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "46460e328ce1bc6fb107fa352ea237092feb1171fc201b89c45475463750273f",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:22:21 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-reject-unregistered-material-extensions.1",
+      "output_sha256": "06c353309629651b47558b90e59f52f5aaf16dc7c6b2d56f76d36a74b8fccaaa",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:22:21 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "relaxed_first_step_preserves_the_equations": {
+      "archived_sha256": "3d1eaac9720191f4e92caf069ed2ccf5f4074079e7522e25e2d149b206906f75",
+      "args": [
+        "./solver",
+        "material::tests::relaxed_first_step_preserves_the_equations",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "6f8b3fa2fcbb44dc4fa78d7c52768162e6bce932b89817a52400246e82ea2663",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:15 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-relaxed-first-step-preserves-the-equations.1",
+      "output_sha256": "1bff37ce57c976d4de35b0ade5ebf6944c7cd7cef51bd5e8a7071c31a6922c9f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:14 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "relaxed_stream_has_only_two_paired_releases": {
+      "archived_sha256": "c4ba6e782c1f4a16dcdd63bcd72e31f5f8ac88437afd4ae26ce9e2690898e665",
+      "args": [
+        "./solver",
+        "material::tests::relaxed_stream_has_only_two_paired_releases",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c03c342cb10b546b81099ec15100d7868254a9148d2ecb07e90aa6ecf5b82192",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:11 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-relaxed-stream-has-only-two-paired-releases.1",
+      "output_sha256": "59e05971c99c789a942226c71d62fb585f8475681c55cc5c0914e7dde9b4af32",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:11 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "restricted_clock_and_ordered_layers": {
+      "archived_sha256": "98997dbc58b295e8be64c86690008b89d529eec0b4099c22209e01b3e5d730ee",
+      "args": [
+        "./solver",
+        "material::tests::restricted_clock_and_ordered_layers",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "52de4e6a047da7bc78755a64b51ce9720335127ae8d34a1103282987bad0dc62",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:22:58 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-restricted-clock-and-ordered-layers.1",
+      "output_sha256": "e1c5253c4243606bcf3cf64c8001b6f56a03eb840e007fb2d5957d065e98633b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:22:58 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "strain_first_step_energy_and_boost": {
+      "archived_sha256": "1db4496d62fefbec8fdb9bb9e7d59f1c087b035c91ad2a54e2747d58cd7d2ef7",
+      "args": [
+        "./solver",
+        "material::collision::tests::strain_first_step_energy_and_boost",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a756db225affdba0c431993ab1c7dd608fdecc903366e031f4b829f2a57f4c32",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:42 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-strain-first-step-energy-and-boost.1",
+      "output_sha256": "c3fb06a140548976a6e277d8976591ed6914a4c89e5c476ecc0ecfc7093b331d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:42 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "strain_is_symmetric_under_material_relabeling": {
+      "archived_sha256": "a7340baddb8106af11c56afe11d9fc2dff11230b6d578fc3d8156dba97d19a1a",
+      "args": [
+        "./solver",
+        "material::strain::tests::strain_is_symmetric_under_material_relabeling",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "43d5fac600466a1a90f7d1cf7d8685c91950a2e5d1f446771030f414ee4f7ef2",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:24:56 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-strain-is-symmetric-under-material-relabeling.1",
+      "output_sha256": "64a882f2ef3e266cdfc9633b1cfe52c490840442ac3bf6ee72e89c350036a9f9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:24:56 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "unequal_slabs_differentiate_full_binding": {
+      "archived_sha256": "2ef8a0696346eb9f7d5a6940d933efaf73e7a822966ce4b91d5e0ccd27af6acc",
+      "args": [
+        "./solver",
+        "material::tests::unequal_slabs_differentiate_full_binding",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "90bac229d9934eaac87fd8c53dc14e827f994ca4c19c8a549b135fb9e2a996ec",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:22:28 PM UTC 2026",
+      "group": "str27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c93f6d27b2820f16709a8e888c7947c8ed5f531da50c5297742b4337c6e9c87a"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27t-unequal-slabs-differentiate-full-binding.1",
+      "output_sha256": "f31e9cb2193747c562a86181f4dd508915d3f043a10a78f863610a10b2d6e993",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:22:28 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "6650d8929819b61a091b019e4ddb15a9347245d810201258c4cb01d2d16dfdb1"
+}
