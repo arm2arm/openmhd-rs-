@@ -262,7 +262,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **2,343 REANA outputs in 154 manifests**
+[The inventory](inventory.json) covers **2,359 REANA outputs in 156 manifests**
 and 90 additional files tied to individual runs. Fourteen processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -315,8 +315,10 @@ both lengths. The rectangular replay checks both seeds, the three
 coarse trajectories against the earlier solver and all three fine
 trajectories through t = 1/16. The [full-crossing launch](../m2/inclined-tube/rectangular/full/launch.json)
 replay binds all 23 controls to the prior short release, the solver hash,
-the three workflow identities and their resource requests. The physical
-verdict remains unset until all three histories are available.
+the three workflow identities and their resource requests. The
+[fixed N = 32 replay](../m2/inclined-tube/rectangular/full/FIXED.md)
+checks 4,096 stages and all ten readings against Figure 15. The
+three-motion verdict remains unset until all histories are available.
 The extension replay checks all twelve histories
 at lengths 6, 12 and 18. It preserves the 22 energy failures
 and recomputes 72 stress and drift records. It also checks the

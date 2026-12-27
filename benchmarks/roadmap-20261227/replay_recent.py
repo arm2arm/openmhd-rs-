@@ -425,6 +425,8 @@ def tube_launch():
             receipt = manifest["runs"][key]
             require(all(receipt[k] == v for k, v in job.items()), key+" changed workflow")
     fixed = json.loads((folder/"fixed.json").read_bytes())
+    require(sha256((folder/"fixed.png").read_bytes()).hexdigest() ==
+            "c34f1861c639c401266567c2c068d7a1900580ab9a6ef925278ec2b02c186870", "changed N32 plot")
     require(fixed["case_passed"] is True and fixed["passed"] is None and not fixed["complete"]
             and fixed["boost"] is None and fixed["motion"] == "fixed" and not fixed["failed"]
             and set(fixed["cases"]) == {"fixed-32"} and set(fixed["figure15"]) == {"B2", "Bz"}

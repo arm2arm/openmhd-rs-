@@ -679,8 +679,10 @@ At t = 1/16 the fixed-grid translation error fell by 20.76%, but
 the measured energy and axial ratios were 0.999860 and 0.000518
 against 0.983916 and 0.001117 in Figure 15. All three raw RMS
 divergences increased. The [full N = 32 crossing](../benchmarks/m2/inclined-tube/rectangular/full/PROTOCOL.md)
-passed 23 preliminary checks and entered the queue for all three
-motions on 27 December. Paper agreement remains open.
+passed 23 preliminary checks. The [fixed-grid run](../benchmarks/m2/inclined-tube/rectangular/full/FIXED.md)
+retained 99.89% of its initial magnetic energy at t = 1 against
+92.08% in the printed curve. All ten measurements fell outside
+the stroke intervals. The moving controls and paper agreement remain open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
 passed all six runs through t = 0.02, including boosts and exact

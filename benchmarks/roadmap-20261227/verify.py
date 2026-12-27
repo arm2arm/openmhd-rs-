@@ -46,6 +46,10 @@ CAMPAIGNS = {
         'ahp27p': (6, 'AdaptiveOverlap')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/controls/provenance.json': {
         'sah27p': (6, 'History')},
+    'benchmarks/cosmology/nonlinear-clock/opening/trajectories/controls/provenance.json': {
+        'oat27p': (8, 'Opening')},
+    'benchmarks/cosmology/nonlinear-clock/particle-clocks/controls/provenance.json': {
+        'idc27p': (7, 'Sensitivity')},
     'benchmarks/discs/sheet-onset/balanced/square/checkpoint-controls/provenance.json': {
         'sqf27v': (11, 'Square')},
     'benchmarks/m2/c03/live-blast/clocks/original-controls/provenance.json': {
@@ -105,7 +109,7 @@ CAMPAIGNS = {
         'fct27p': (7, 'Full')},
     'benchmarks/m2/inclined-tube/rectangular/full/rows/provenance.json': {
         'fct27q': (8, 'Full'), 'fct27e': (8, 'inclined-tube-tests'), 'fct27t': (6, 'mhd_vector_pot'),
-        'fct27w': (1, 'mhd_vector_pot')},
+        'fct27w': (1, 'mhd_vector_pot'), 'fct27f': (1, None)},
     'benchmarks/gravity/blob-surface/isolated/entropy/controls/provenance.json': {
         'ebd27p': (6, 'Split')},
     'tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clock-controls/provenance.json': {
