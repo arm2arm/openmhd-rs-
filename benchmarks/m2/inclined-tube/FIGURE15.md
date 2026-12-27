@@ -69,3 +69,35 @@ the half-crossing energy ratios range from 0.766136 to 0.998753.
 The compact case reaches 0.855016, with axial ratio 0.006216.
 All six profiles miss both reading intervals at all three sampled
 times. The comparison keeps the original fixed grid and seed.
+
+## The original vector panels and all visible curves
+
+The [recovered figure](figure-15/README.md) includes the authors'
+two source PDFs, their [side-by-side layout](figure-15/figure-15.pdf)
+and [all printed vertices](figure-15/figure-15.csv). The v1 source
+archive contains the individual drawings. The embedded streams
+Im55 and Im56 on page 27 match those drawings byte for byte.
+Each source panel has its own horizontal calibration. The three
+complete fixed-mesh energy curves end at t = 1. The N = 16 path
+ends on the bottom border. Only one red energy segment is present.
+The logarithmic axial curves all start at the lower border.
+
+At N = 32 use the blue dash-dot paths 84 and 179 on page 27,
+with legend samples 85 and 180. Their full stroke is about 0.690
+PDF points. At t = 1/16 the [page measurements](rectangular/figure15-32.json)
+give 0.983916 [0.983231, 0.984622] for the energy ratio and 0.001117
+[0.001074, 0.001148] for the axial ratio. At t = 1 the estimates
+are 0.920756 and 0.002392. The early axial estimate exceeds the
+N = 16 value. The late ordering alone cannot establish monotonic
+improvement at every time. All 18 readings for the two resolutions
+inside the frame agree with interpolation of the source panels
+within the quoted stroke ranges. The maximum absolute difference
+from the page estimates was 1.37 × 10⁻⁸.
+
+To reproduce, use the [v1 paper](https://arxiv.org/pdf/2609.35989v1)
+and the [v1 TeX source archive](https://arxiv.org/src/2609.35989v1)
+with PyMuPDF 2.3 from this directory. The reader checks the paper
+and both original panel hashes before extracting the curves.
+
+    python3 -B figure15.py PATH_TO_V1_PDF --side 32
+    python3 -B recover_figure15.py PATH_TO_V1_PDF PATH_TO_SOURCE_TAR_GZ OUT

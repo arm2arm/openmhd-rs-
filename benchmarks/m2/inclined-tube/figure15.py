@@ -17,13 +17,18 @@ PDF_SHA = '6e12da18a86c57536fc26f2baf86d15d6db2e378e040a59bc9b82870b2dfcb84'
 TIMES = (1/16, 1/4, 1/2, 3/4, 1.)
 
 
-def digitize(paths, curve, bottom, tick_a, tick_b, a, b, *, logarithmic=False):
+def digitize(paths, curve, bottom, tick_a, tick_b, a, b, *, side=16, logarithmic=False):
     """Use the two major tick positions, the bottom axis and the stroke width."""
     axis = paths[bottom]['rect']
     y0, y1 = [paths[k]['rect'].y0 for k in (tick_a, tick_b)]
     drawing = paths[curve]
-    if drawing['color'] != (0., 0., 1.) or not drawing['dashes'].startswith('[ .689'):
-        raise ValueError('unexpected N = 16 curve')
+    pattern = {16: '[ .6899085 1.7247712 ] 0',
+               32: '[ 3.4495424 1.7247712 .8623886 1.7247712 ] 0'}[side]
+    key = paths[curve + 1]
+    if (drawing['color'] != (0., 0., 1.) or drawing['dashes'] != pattern
+            or any(drawing[k] != key[k] for k in ('color', 'width', 'dashes'))
+            or len(key['items']) != 1):
+        raise ValueError(f'unexpected N = {side} curve or legend')
     segments = drawing['items']
     if not all(t == 'l' and r.x > l.x for t, l, r in segments):
         raise ValueError('expected left-to-right segments')
@@ -64,7 +69,7 @@ def digitize(paths, curve, bottom, tick_a, tick_b, a, b, *, logarithmic=False):
     return result
 
 
-def read(path):
+def read(path, side=16):
     import pymupdf
     raw = path.read_bytes()
     if sha256(raw).hexdigest() != PDF_SHA:
@@ -75,13 +80,17 @@ def read(path):
         if 'Figure 15.' not in page.get_text():
             raise ValueError('unexpected page')
         # Tick marks at 1.0 and 0.85 on the left, 10^-2 and 10^-3 on the right.
-        energy = digitize(paths, 82, 0, 48, 45, 1., 0.85)
-        leakage = digitize(paths, 177, 95, 141, 140, -2., -3., logarithmic=True)
-    return dict(source=PAPER, pdf_sha256=PDF_SHA, page=27, figure=15, side=16, mesh='fixed',
+        # Each fixed-mesh path is followed by its legend sample.
+        left, right = {16: (82, 177), 32: (84, 179)}[side]
+        energy = digitize(paths, left, 0, 48, 45, 1., 0.85, side=side)
+        leakage = digitize(paths, right, 95, 141, 140, -2., -3., side=side, logarithmic=True)
+    return dict(source=PAPER, pdf_sha256=PDF_SHA, page=27, figure=15, side=side, mesh='fixed',
                 energy_over_initial=energy, mean_abs_axial_over_initial_rms=leakage)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('paper', type=Path)
-    print(json.dumps(read(parser.parse_args().paper), indent=2, allow_nan=False))
+    parser.add_argument('--side', type=int, choices=(16, 32), default=16)
+    args = parser.parse_args()
+    print(json.dumps(read(args.paper, args.side), indent=2, allow_nan=False))
