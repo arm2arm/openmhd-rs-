@@ -450,6 +450,16 @@
     "jobs": 58
   },
   {
+    "receipt": "benchmarks/discs/sheet-onset/balanced/strip/controls/provenance.json",
+    "sha256": "4f3d938182e8d7a1e9b092ca140624723b4576e224f8475ef8568170c090275d",
+    "jobs": 7
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/balanced/strip/rust-controls/provenance.json",
+    "sha256": "315e00302adbd097b5c0c5cb6fecb22de8e60b5acc4215cecedaff32bc7f7d30",
+    "jobs": 20
+  },
+  {
     "receipt": "benchmarks/discs/sheet-onset/cadence/rows/provenance.json",
     "sha256": "ccd1ad3f5c459c5ab9bf15889134dffffe3af3d959218f13d74ccec7fb49e656",
     "jobs": 29
@@ -538,6 +548,16 @@
     "receipt": "benchmarks/gravity/blob-surface/isolated/torque/controls/provenance.json",
     "sha256": "f6c5aa4088877ec03ffefc2a8b1ed69ca4122007ecbbb9fe9ef8bfc11b3f6019",
     "jobs": 11
+  },
+  {
+    "receipt": "benchmarks/gravity/blob-surface/isolated/torque/strict-comparison-controls/provenance.json",
+    "sha256": "c4d7290c1dd7f8ff911aa85e1d1cd97af1e720aace7d5c689314831e95324b80",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/gravity/blob-surface/isolated/torque/strict-controls/provenance.json",
+    "sha256": "3e1cbfe355a9346f090638032920710a893e00d3fdccfa489e578ef961e398af",
+    "jobs": 12
   },
   {
     "receipt": "benchmarks/gravity/blob-surface/rows/provenance.json",

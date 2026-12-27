@@ -44,6 +44,14 @@ CAMPAIGNS = {
         'ahp27p': (6, 'AdaptiveOverlap')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/controls/provenance.json': {
         'sah27p': (6, 'History')},
+    'benchmarks/discs/sheet-onset/balanced/strip/rust-controls/provenance.json': {
+        'stp27t': (20, 'sheet-onset-tests')},
+    'benchmarks/discs/sheet-onset/balanced/strip/controls/provenance.json': {
+        'sct27x': (7, 'Compatibility')},
+    'benchmarks/gravity/blob-surface/isolated/torque/strict-controls/provenance.json': {
+        'tq27v': (12, 'Torque')},
+    'benchmarks/gravity/blob-surface/isolated/torque/strict-comparison-controls/provenance.json': {
+        'tq27w': (6, 'TorqueComparison')},
     'benchmarks/cosmology/coupled-box/material/crossing/budget/localization-controls/provenance.json': {
         'loc27p': (6, 'Localization')},
     'benchmarks/cosmology/coupled-box/material/crossing/budget/controls/provenance.json': {
