@@ -2,13 +2,14 @@
 """Extract the original vector panels and calibrated path vertices from arXiv v1."""
 import argparse
 import csv
+import json
 from hashlib import sha256
 from pathlib import Path
 import tarfile
 
 import pymupdf as pdf
 
-from figure15 import PAPER, PDF_SHA
+from figure15 import PAPER, PDF_SHA, read
 
 PANELS = {
     "B2": ("c9acf55dd13fe0767c5308ca52f4c3082dab5b27bc8e2879c283314856179851", "Im55", 95),
@@ -57,6 +58,31 @@ def vertices(panel, drawings):
                    index, n, kind, t, y, point.x, point.y)
 
 
+def page_readings(paper, out, rows):
+    """Check page estimates against standalone panels in the printed axis scales."""
+    readings = []
+    for side in (16, 32, 64, 128):
+        record = read(paper, side)
+        for key, panel in (("energy_over_initial", "B2"), ("mean_abs_axial_over_initial_rms", "Bz")):
+            points = [(row[6], row[7]) for row in rows if row[:3] == (panel, "fixed", side)]
+            for sample in record[key]["readings"]:
+                t = sample["time"]
+                edge = next(((p, q) for p, q in zip(points, points[1:]) if p[0] <= t <= q[0]), None)
+                require(edge is not None, "page position outside source path")
+                (a, y), (b, z) = edge
+                f = (t-a)/(b-a)
+                value = y+f*(z-y) if panel == "B2" else y*(z/y)**f
+                low, high = sample["reading_range"]
+                require(low <= value <= high, "page and source panel disagree")
+                readings.append((panel, "fixed", side, t, sample["estimate"], low, high))
+        (out/f"measurements-{side}.json").write_text(json.dumps(record, indent=2, allow_nan=False)+"\n")
+    require(len(readings) == 38, "incomplete page measurements")
+    with (out/"readings.csv").open("w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(["panel", "mesh", "N", "t", "estimate", "lower_stroke", "upper_stroke"])
+        writer.writerows(readings)
+
+
 def recover(paper, source, out):
     out.mkdir(exist_ok=True, parents=True)
     require(sha256(paper.read_bytes()).hexdigest() == PDF_SHA, "wrong v1 paper")
@@ -93,6 +119,7 @@ def recover(paper, source, out):
         writer.writerow(["panel", "mesh", "N", "panel_path", "point", "kind", "t", "ratio",
                          "x_pt_from_left", "y_pt_from_top"])
         writer.writerows(rows)
+    page_readings(paper, out, rows)
 
 
 if __name__ == "__main__":
