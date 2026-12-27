@@ -84,3 +84,21 @@ cmp fresh.json tests/reference/c1_nonlinear_clock/matched-history.json
 Four [partition controls](test_history.py) passed on REANA using the
 reader sources at `4e8adbdc`, before the portable bundle was added.
 Each used a single CPU and 1 GiB. See the [run receipts](../../../tests/reference/c1_nonlinear_clock/overlap-tests/fofdec26.json).
+
+## Inventory controls on 27 December 2026 UTC
+
+The original particle reviewer could skip a comparison when an endpoint
+was absent and could return success for an empty set of gates. The
+[updated reviewer](../review_matched_box.py) checks the selected
+protocol, the manifest of pinned files, directed pairs, limits, epoch
+index, four power shells and both final halo bins. It preserves the
+32³ diagnostic coarse pair and the Rust-only comparison scope.
+The earlier epochs still have no halo decision.
+
+All five [inventory controls](../test_review_inventory.py) passed in
+separate REANA workflows at one CPU and 1 GiB, including the archived
+decisions for both protocols and both scopes. See the [receipts](../../../tests/reference/c1_nonlinear_clock/inventory-tests/provenance.json).
+The portable replay retained the original six epoch decisions.
+Reconstructing the 64³ membership archive from all 18 native snapshots
+again gave the same complete file, byte for byte. The original failures
+and the measured power and halo limits are unchanged.

@@ -1,0 +1,6 @@
+test_modes_bins_and_epochs (test_review_inventory.ReviewInventory.test_modes_bins_and_epochs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+OK
