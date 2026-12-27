@@ -921,7 +921,9 @@ Validation outline. Its gates are frozen before runs:
 - [ ] Saturated hydrodynamic gravitoturbulence: the stress parameter α against the cooling-time energy-balance relation for $\gamma=5/3$ and 2, as in the paper's Fig. 1, and the mean $Q$. The paper describes fragmentation as stochastic and resolution dependent, so its boundary is a comparison only.
   In [two short runs](../benchmarks/discs/sheet-stress/RESULTS.md),
   energy drawn from storage supplied 89% and 79% of cooling. Neither
-  reached a stationary state.
+  reached a stationary state. The [duration ladder](../benchmarks/discs/sheet-balance/RESULTS.md)
+  stopped when the γ = 2 residual reached 10.0937% of cooling in
+  the interval from 3 to 4, above the 10% limit.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
@@ -996,7 +998,9 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   nearby cells. A clustered 128³ restart covered 14 steps and four bins.
   At 512³, four nodes reproduced the earlier final file with 696.8 s per
   step and 99.6 s mean wait. Cell summaries remain replicated and all
-  trees rebuild at each finest substep. This covers dark matter only.
+  trees rebuild at each finest substep. An [opt-in import filter](../benchmarks/cosmology/treepm/distributed/active-imports/RESULTS.md)
+  saved 1.09% to 17.97% of particle rows in two simulated eight-rank
+  steps. Cluster speedup remains unmeasured. This covers dark matter only.
 - [ ] Verify on the matched 3D cosmological initial conditions.
   Require convergence in opening angle, local and coarse time limits,
   PM resolution and softening separately.
@@ -1089,8 +1093,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   balances first-step work in all 12 layer cases. Each still fails local
   entropy. The [first-step decomposition](../benchmarks/cosmology/coupled-box/entropy-projection/README.md)
   separates initial cell averaging from flux errors. At 32³ the latter
-  explain 89% of the worst Drift loss. Resolve both before a longer
-  evolution or a common 3D potential test. Verify momentum,
+  explain 89% of the worst Drift loss. The [face ledger](../benchmarks/cosmology/coupled-box/entropy-faces/RESULTS.md)
+  locates it in the first flux evaluation. A separate [viscosity trial](../benchmarks/cosmology/coupled-box/entropy-viscosity/RESULTS.md)
+  passed all 12 first steps at the cost of dissipating more than twice
+  the minimum heat deficit. Establish convergence of the added heating
+  before a longer evolution or a common 3D potential test. Verify momentum,
   energy, local entropy, central heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   Separate work discretization from spatial sampling, then test

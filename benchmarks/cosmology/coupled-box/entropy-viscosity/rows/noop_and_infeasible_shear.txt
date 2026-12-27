@@ -1,0 +1,6 @@
+test_noop_and_infeasible_shear (__main__.Viscosity.test_noop_and_infeasible_shear) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
