@@ -43,12 +43,47 @@ undefined. The interpolated half-contrast widths are 30.05 and
 30.46 columns, respectively. Neither the old nor the new profile
 at this time can establish the width of a late contracting ridge.
 
+## Through Ωt = 12
+
+The [twelve longer histories](through-12.json) repeated their six-unit
+prefixes exactly. Each of the 180 windows passed at both 32 and 64
+samples per unit. The four coarsest pressure misses recur in [4,5].
+No new maximum replaced the 7.57% peak residual at the finest sampling
+rate. Across 91,197 attempts, 91,185 accepted steps, 9,228 stress
+samples and 144 integrated work records, the largest absolute closure
+error in peculiar energy was 1.22 × 10⁻¹⁴ per area or less.
+
+All 16 transport screens for [6,12] passed as diagnostics. For the
+unshifted leading wave at cap 1/512 and 64 samples per unit the measured
+α was 0.009608 versus a steady prediction of 0.011111 for γ = 2,
+and 0.018110 versus 0.020000 for γ = 5/3. These finite windows cannot
+establish stationarity. The [original radial energy failures](../extended/RESULTS.md)
+occurred later. The next group tests that same interval.
+
+### Radial concentration at 12
+
+The [surface density profiles](ridges-12.json) now have separate
+half-peak crossings. At 1/512 the effect of radial pressure support
+changes sign with the equation of state. The peak drops by 0.41%
+for γ = 2 but rises by 0.87% for γ = 5/3. Widths below are interpolated
+in columns on the same 128-column mesh. The two starting caps agree
+to within 0.00002 columns for each half-peak width.
+
+| γ | Pressure support | Peak column mean | Half-peak width | Half-contrast width |
+| --- | --- | ---: | ---: | ---: |
+| 2 | Original | 3.18651 | 9.08678 | 7.44130 |
+| 2 | Balanced | 3.17352 | 9.15938 | 7.58367 |
+| 5/3 | Original | 1.88206 | 22.13737 | 11.55513 |
+| 5/3 | Balanced | 1.89850 | 21.38714 | 11.43760 |
+
 ## Replay
 
-From this directory, the first two commands use the receipts for
-the six-unit release. The [roadmap replay](../../../roadmap-20261227/replay_recent.py)
+From this directory, use the receipts for the corresponding
+release. The [roadmap replay](../../../roadmap-20261227/replay_recent.py)
 reconstructs that exact manifest from the archived subgroups
 when later rows have been added.
 
     python3 -B balanced.py rows --through 6
     python3 -B ridges.py rows --through 6
+    python3 -B balanced.py rows --through 12
+    python3 -B ridges.py rows --through 12

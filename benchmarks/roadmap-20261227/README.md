@@ -230,7 +230,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **2,083 REANA outputs in 132 manifests**
+[The inventory](inventory.json) covers **2,095 REANA outputs in 132 manifests**
 and 90 additional files tied to individual runs. Thirteen processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -284,8 +284,8 @@ and recomputes 72 stress and drift records. It also checks the
 18 integrated work records in each radial history against the
 original samples at all three cadences. The [radial pressure support
 experiment](../discs/sheet-onset/balanced/RESULTS.md) passed the first
-84 numerical windows at both finer rates. Its replay checks the
-six-unit release manifest, integrated work and radial concentration
+180 numerical windows through 12 at both finer rates. Its replay checks
+both release manifests, integrated work and radial concentration
 with both equations of state. The cloud replay checks eight matched field
 pairs, all four gravity contrasts and the original guide records.
 It also verifies the isolated work and field pairs, the 256 stored

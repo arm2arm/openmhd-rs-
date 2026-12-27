@@ -1034,10 +1034,11 @@ Validation outline. Its gates are frozen before runs:
   in [12,18] was about 64% below the steady prediction for γ = 2
   and 18% below it for γ = 5/3. Saturated transport remains unmeasured.
   With [radial pressure support](../benchmarks/discs/sheet-onset/balanced/RESULTS.md)
-  all 84 windows through Ωt = 6 passed at 32 and 64 intervals per
+  all 180 windows through Ωt = 12 passed at 32 and 64 intervals per
   unit. The peak absolute residual at 64 rose to 7.57% of cooling.
-  The four pressure failures at 16 intervals persisted. This short
-  control leaves the late energy discrepancy open.
+  The four pressure failures at 16 intervals persisted. The radial
+  half-peak widths at 12 were 9.16 and 21.39 columns for γ = 2 and
+  5/3. The late energy discrepancy remains open.
 
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
