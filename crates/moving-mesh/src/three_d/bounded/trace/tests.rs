@@ -53,7 +53,11 @@ fn sparse(row: &[D]) -> Vec<(usize, f64)> {
     row.iter()
         .enumerate()
         .filter(|(_, x)| x.sign() != 0)
-        .map(|(i, x)| (i, x.rounded_binary64().unwrap()))
+        .map(|(i, x)| {
+            let value = x.rounded_binary64().unwrap();
+            assert_eq!(x.components(), D::from_f64(value).components());
+            (i, value)
+        })
         .collect()
 }
 
