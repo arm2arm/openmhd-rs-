@@ -80,6 +80,11 @@
     "jobs": 7
   },
   {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/conventions/provenance.json",
+    "sha256": "2a7bad542899667e922841105b813cade409c3916f05cb76d0a66aa4c818c673",
+    "jobs": 5
+  },
+  {
     "receipt": "benchmarks/cosmology/magnetic-expansion/followup/provenance.json",
     "sha256": "0401782b7699897f6fcc6216e3c84e44b0e09f3d399dfedee4635cf702d4a37e",
     "jobs": 7
@@ -103,6 +108,16 @@
     "receipt": "benchmarks/cosmology/magnetic-expansion/rows/provenance.json",
     "sha256": "58e43b1068d1eb2d529645f91199538afa299ee0f10c12a72fead1b9769f4a60",
     "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/screen/controls/provenance.json",
+    "sha256": "a8f3220808dca08935f922a5eb070de8c1b109926e432f34161e013b26969f21",
+    "jobs": 4
+  },
+  {
+    "receipt": "benchmarks/cosmology/magnetic-expansion/screen/rows/provenance.json",
+    "sha256": "fe4dbf8d5eaf2fa6a5dd92b69a8421683038850e3a9b29a0e4080b41ba5db64a",
+    "jobs": 3
   },
   {
     "receipt": "benchmarks/cosmology/magnetic-expansion/time-split/provenance.json",
@@ -153,6 +168,31 @@
     "receipt": "benchmarks/cosmology/treepm/distributed/active-imports/rows/provenance.json",
     "sha256": "3a1fb94c686777867fe52f851f381931e60289a4534baa4483443e390cfe54cb",
     "jobs": 3
+  },
+  {
+    "receipt": "benchmarks/cosmology/volume-expansion/assignment-controls/provenance.json",
+    "sha256": "017dd66cc0ab8bb4afb9af1eff0ea31ac171e99bf2442597de3ac378e192b8eb",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/cosmology/volume-expansion/rows/provenance.json",
+    "sha256": "d1a67fb17926e6891c53d91b5594c134df44f8f4b372af6b086a91d920e079d0",
+    "jobs": 22
+  },
+  {
+    "receipt": "benchmarks/cosmology/volume-expansion/shape-attempt/provenance.json",
+    "sha256": "5d282a722dd17635edd1c9feb5866d6bffe85312dd02c93a506c99df7737be36",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/cosmology/volume-expansion/shape-controls/provenance.json",
+    "sha256": "6770177257d4668ff25e67ee0e251695407a435c3661ff59179639169d492666",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/cosmology/volume-expansion/work-controls/provenance.json",
+    "sha256": "630709ca4d25593a3f6ecaee68c5fa248257fa540652ebd7802100d1a4e7db7d",
+    "jobs": 5
   },
   {
     "receipt": "benchmarks/discs/dust-flux/lanes/logs/provenance.json",
@@ -238,6 +278,16 @@
     "receipt": "benchmarks/discs/sheet-instability/rows/provenance.json",
     "sha256": "b7106747a19a6bf07e0ecf618ca965067383d4ea74533db27c942c5b41af6886",
     "jobs": 26
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/dyadic/rows/provenance.json",
+    "sha256": "c114cc73d86f685f8f73840ebe2e745d1a64a2103dd1e0971d1a084725266be0",
+    "jobs": 43
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/dyadic/sampling-controls/provenance.json",
+    "sha256": "75489048bc315c91dca64c541a440736a17387ddd9c64b83ef6129da96bb2e97",
+    "jobs": 4
   },
   {
     "receipt": "benchmarks/discs/sheet-onset/limits/rows/provenance.json",

@@ -15,7 +15,9 @@ PARSER_STOPS = {f'om26-ttj71b1-{method}-scaled-16-{clock}.1'
                 for method in ('drift', 'linear') for clock in (6144, 12288)}
 CFL_STOPS = {'om26-nsw24fc6-g2-lead-6.1': 1083, 'om26-nsw24fc6-g2-phase-6.1': 1082,
              'om26-nsw24fc6-g53-lead-6.1': 1158, 'om26-nsw24fc6-g53-phase-6.1': 1159}
-VERDICTS = {'om26-bal5v402e-g2-5.1': 1, **dict.fromkeys(PARSER_STOPS, 1), **dict.fromkeys(CFL_STOPS, 1)}
+SHAPE_STOP = 'om26-vsh27p-path-order.1'
+VERDICTS = {'om26-bal5v402e-g2-5.1': 1, SHAPE_STOP: 1,
+            **dict.fromkeys(PARSER_STOPS, 1), **dict.fromkeys(CFL_STOPS, 1)}
 
 
 def require(ok, label):
@@ -64,6 +66,11 @@ def verify_packet(directory, key, job, binaries):
     if name in PARSER_STOPS:
         require(raw == b'Error: "unsupported coupled controls"\n' and 'ledger_sha256' not in job,
                 f'{name}: expected the recorded pre-step parser rejection')
+    if name == SHAPE_STOP:
+        require(job['args'] == ['python3', '-B', 'test_shape.py', 'Shape.test_path_order', '-v']
+                and b'AssertionError: 0.0 not greater than 0.0001' in raw
+                and raw.rstrip().endswith(b'FAILED (failures=1)'),
+                f'{name}: expected the original symmetric cancellation')
     if job['return_code'] is None:
         # Legacy manifests have no status field. Check the original unittest output.
         method = re.search(r'\.test_([a-z0-9_]+)', ' '.join(job['args']))

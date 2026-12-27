@@ -1248,8 +1248,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   Halving the step reduced the energy defect by just 0.025%.
   [Motion of the extended gas weights](../benchmarks/cosmology/volume-expansion/ASSIGNMENT.md#what-the-archive-shows)
   contributed about eleven times the magnitude of the PM mass
-  transfer with opposite sign. Test the spatial force derivatives,
-  long-time errors and storage on larger, changing meshes.
+  transfer with opposite sign. [Width changes](../benchmarks/cosmology/volume-expansion/SHAPE.md#results)
+  supplied 56.1% of that signed motion term in the expanding
+  four-step 30³ case. Test the short forces, long-time errors
+  and storage on larger, changing meshes.
 
 The first target for joint collapse is non-radiative gas plus dark
 matter. Star formation is a later C3 question. A regularized mesh

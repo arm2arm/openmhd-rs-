@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Replay shortlisted physical decisions, including the registered failed comparisons."""
 
+import argparse
+from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -176,6 +179,72 @@ def limits():
     return {"rejections_reproduced": 4, "stage_evaluations": stages}
 
 
+def dyadic():
+    folder = SHEET.parent / "sheet-onset/dyadic"
+    original = json.loads((folder/"through-6.json").read_bytes())
+    report = json.loads(run(folder, ["sampling.py", "rows"]))
+    stored = json.loads((folder/"sampling.json").read_bytes())
+    require(list(decisions(report)) == list(decisions(stored))
+            and report["transport"] is None and not report["numerical"] and not report["passed"]
+            and len(report["cases"]) == 12, "dyadic decisions")
+    keys = [k for k in original["cases"] if "-axis-" not in k]
+    failures = report["registered_failures"]
+    require(len(keys) == 8 and sorted(failures["energy"]) ==
+            sorted(k+"/"+span for k in keys for span in ("4-5", "5-6"))
+            and sorted(failures["pressure"]) == sorted(k+"/4-5" for k in keys if k.startswith("g2-")),
+            "changed failed windows")
+    for key in failures["energy"]:
+        case, span = key.split("/")
+        q = report["cases"][case][span]["quadrature"]
+        require(set(q) == {"trapezoid_16", "trapezoid_8", "simpson_16", "simpson_8"}
+                and all(v["residual_over_cooling"] > .1 for v in q.values()),
+                key+" sampling sensitivity")
+    return dict(trajectories=len(report["cases"]), energy_failures=len(failures["energy"]),
+                pressure_failures=len(failures["pressure"]), transport=report["transport"])
+
+
+def magnetic_screen():
+    folder = COSMOLOGY / "magnetic-expansion/screen"
+    report = json.loads(run(folder, ["compare.py", "rows"]))
+    saved = json.loads((folder/"results.json").read_bytes())
+    share = report["corrected_bias_32"]["signed_share"]["scale"]
+    require(report["manifest"] == saved["manifest"] and report["solver"] == saved["solver"]
+            and len(report["cases"]) == 3 and report["legacy"] == saved["legacy"]
+            and report["legacy"]["original_ladder"] == [True, False]
+            and math.isclose(share, saved["corrected_bias_32"]["signed_share"]["scale"],
+                             rel_tol=0., abs_tol=1e-10), "magnetic strip response")
+    return dict(strips=3, scale_share=share)
+
+
+def volume(recompute):
+    folder = COSMOLOGY / "volume-expansion"
+    data = reproduce(folder, ["review.py", "rows", "--through", "expanding"], "expanding.json", True)
+    work = json.loads(run(folder, ["work.py", "rows"]))
+    manifest = sha256((folder/"rows/provenance.json").read_bytes()).hexdigest()
+    require(len(data["cases"]) == 8 and sum(len(r["states"]) for r in data["cases"].values()) == 32
+            and sum("restart" in r for r in data["cases"].values()) == 2, "volume inventory")
+    for name in ("work", "assignment", "shape"):
+        stored = json.loads((folder/(name+".json")).read_bytes())
+        report = work if name == "work" else (
+            json.loads(run(folder, [name+".py", "rows"])) if recompute else stored)
+        require(report["manifest"] == stored["manifest"] == manifest
+                and report["revision"] == stored["revision"] == data["revision"]
+                and report["arithmetic_passed"] and stored["arithmetic_passed"]
+                and report["cases"].keys() == stored["cases"].keys() == data["cases"].keys(),
+                name+" volume inputs and checks")
+        for key, case in report["cases"].items():
+            saved = stored["cases"][key]
+            require(len(case["steps"]) == len(data["cases"][key]["steps"])
+                    and case["signed"].keys() == saved["signed"].keys()
+                    and all(math.isclose(x, saved["signed"][k], rel_tol=0., abs_tol=1e-14)
+                            for k, x in case["signed"].items()), key+" "+name+" work terms")
+    for prefix in ("static", "expanding"):
+        coarse, fine = (work["cases"][prefix+"-offset-30-"+n]["signed"] for n in ("2", "4"))
+        require(fine["gas_work"] > 0 > fine["face"] and
+                .999 < fine["defect"]/coarse["defect"] < 1., prefix+" work discrepancy")
+    return dict(histories=8, restarts=2, boundaries=32, recomputed_fft=recompute)
+
+
 def softening():
     """Audit the stored trajectory report. Native replay is separate."""
     folder = COSMOLOGY / "nonlinear-clock/softening/trajectories"
@@ -214,6 +283,11 @@ def softening():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--volume-fft", action="store_true",
+                        help="also recompute the volume work from PM fields using NumPy")
+    args = parser.parse_args()
     print(json.dumps(dict(receipts=verify(), sheet=sheet(), matched=matched(), heating=heating(),
                           diagnostics=diagnostics(), entropy=entropy(), rotation=rotation(),
-                          stage_limits=limits(), softening_report=softening()), indent=2))
+                          stage_limits=limits(), softening_report=softening(), dyadic=dyadic(),
+                          magnetic_screen=magnetic_screen(), volume=volume(args.volume_fft)), indent=2))

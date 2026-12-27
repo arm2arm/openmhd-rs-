@@ -29,8 +29,12 @@ alone cannot establish gravitational transport. Four [finite-amplitude
 runs](../discs/sheet-onset/RESULTS.md) reached the face CFL limit before
 Ωt = 6. The [stage records](../discs/sheet-onset/limits/RESULTS.md)
 show that wave speeds and diffusion used up the combined allowance
-in the second stage. Both radial controls passed. Saturated stress and the
-magnetised run series remain open.
+in the second stage. Both radial controls passed. With [step halving
+after rejection](../discs/sheet-onset/dyadic/RESULTS.md), all twelve
+runs reached six, but 16 of 84 windows failed the energy limit.
+All [four quadratures](../discs/sheet-onset/dyadic/SAMPLING.md#results)
+retain these energy discrepancies. The longer runs were withheld.
+Saturated stress and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
 still miss resolution and width limits. In the [short dust histories](../discs/dust-flux/RESULTS.md)
@@ -75,13 +79,24 @@ do not resolve the shock. [Rebuilding volume weights](../m4/adaptation/volume/st
 bounds temporary gas weights. [Moving-face entropy estimates](../m4/adaptation/volume/work/entropy/RESULTS.md)
 preserved all twelve synchronized states. The number of negative
 local residuals changed from 40 to 112 per 256 updates with the
-choice of interpolation. Expansion and reciprocal short-range
-gravity still need a joint test. In the [magnetic expansion study](../cosmology/magnetic-expansion/RESULTS.md)
+choice of interpolation. The [deforming gas control](../cosmology/volume-expansion/RESULTS.md)
+combines expansion with reciprocal short forces on 27 cells and
+27 particles. Both restarts matched. The signed defect in the
+expanding 30³ case fell by only 0.025% on halving the step.
+The [independent PM reconstruction](../cosmology/volume-expansion/ASSIGNMENT.md)
+agrees with the stored binding changes. Changing the cell widths
+contributed 56.1% of the [signed gas motion term](../cosmology/volume-expansion/SHAPE.md#results)
+in the expanding four-step 30³ case. In the [magnetic expansion study](../cosmology/magnetic-expansion/RESULTS.md)
 absolute limits pass while the original refinement test fails. The
 [native harmonic update](../cosmology/magnetic-expansion/HARMONIC.md)
 and [time-splitting analysis](../cosmology/magnetic-expansion/TIME_SPLIT.md)
-explain separate numerical sensitivities. The combined magnetized box
-and matched AREPO comparison remain open.
+explain separate numerical sensitivities. In the [static strip
+comparison](../cosmology/magnetic-expansion/screen/RESULTS.md) the
+screen scale accounts for 98.95% of the signed initial change with
+width. The [source review](../cosmology/magnetic-expansion/CONVENTIONS.md)
+records the differences between the printed equations and the
+variables used in the code. The combined magnetized box and matched
+AREPO comparison remain open.
 
 **C3 · two items.** Existing isolated source and expanding gas tests
 do not establish a validated cosmological MHD model with cooling,
@@ -99,13 +114,17 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **876 REANA outputs in 71 manifests**
-and 90 additional files tied to individual runs. Nine processes exited
+[The inventory](inventory.json) covers **977 REANA outputs in 81 manifests**
+and 90 additional files tied to individual runs. Ten processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
 stopped at the input parser, before the first physical step.
 Four [leading-wave histories](../discs/sheet-onset/RESULTS.md)
 stopped at their original timestep bound.
+The first [path-order test](../cosmology/volume-expansion/SHAPE.md#correction-to-the-path-order-control-before-reduction)
+incorrectly expected a nonzero interaction on a symmetric path.
+The corrected check retains that cancellation and requires the
+analytic result on an asymmetric path.
 Other physical comparisons can fail even when the executable exits
 successfully.
 [The verifier](verify.py) checks unique workflow names, recorded
@@ -123,7 +142,12 @@ and both gas-heating ladders. It also checks the four face CFL stops,
 the signed dust tests, four opening sweeps and the direction of the
 gas force error on all three grids. It reproduces the signed spin
 budgets, all twelve moving-face entropy comparisons and the exact
-stage of all four rejected sheet steps. It checks the short softening
+stage of all four rejected sheet steps. It replays the twelve dyadic
+histories and their time sampling, three magnetic strip measurements,
+eight volume histories and the gas work account. The default checks
+the recorded PM reductions. With NumPy installed, add
+`--volume-fft` to recompute the gas assignment and deformation work.
+It checks the short softening
 report against its endpoint records. Recomputing its Fourier modes
 and group memberships requires the [native packets](../cosmology/nonlinear-clock/softening/trajectories/PROTOCOL.md#replay-from-the-native-files).
 The replay requires the recorded failures to recur. It returned the
@@ -149,7 +173,7 @@ with all targets and features. A locked offline
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`05c27a7393`. The macOS linker warned that the library test harness
+`ee87e0515b`. The macOS linker warned that the library test harness
 exceeded the compact unwind table size. No new MPI speed measurement
 is implied.
 
