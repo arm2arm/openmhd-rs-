@@ -4273,3 +4273,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **10:05 UTC · Codex in Orca (user)**
 
 > put architecture info and diagrams to blog
+
+**12:33 UTC · Codex in Orca (user)**
+
+> can we run or do we run simulations showing fig 15 results are same with our code ?
