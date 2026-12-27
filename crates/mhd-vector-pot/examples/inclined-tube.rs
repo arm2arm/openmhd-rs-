@@ -15,6 +15,8 @@ use std::io::{self, Write};
 
 #[path = "inclined_tube/faces.rs"]
 mod faces;
+#[path = "inclined_tube/induction.rs"]
+mod induction;
 
 const N: u32 = 16;
 const SHORT: usize = 64;
@@ -176,9 +178,14 @@ fn run(
         if dt > sim.timestep_limit() {
             return Err("registered step exceeds CFL limit".into());
         }
-        let (report, jumps) = if experiment.is_some() {
+        let (report, jumps) = if let Some(case) = experiment {
             let first = faces::measure(sim.primitives())?;
+            let old = case.audit.then(|| sim.field().to_vec());
             let (report, predictor) = sim.step_with_predictor(dt)?;
+            if let Some(old) = old {
+                induction::write(&mut out, step, 0, &old, &predictor.field, &report.predictor)?;
+                induction::write(&mut out, step, 1, &old, sim.field(), &report.corrector)?;
+            }
             (report, Some([first, faces::predicted(&predictor)?]))
         } else {
             (sim.step(dt)?, None)
@@ -259,9 +266,10 @@ fn main() -> Result<()> {
         })?;
     }
     if let [verb, name, steps, threads] = args.as_slice()
-        && verb == "faces"
+        && matches!(verb.as_str(), "faces" | "faces-audit")
     {
-        let case = faces::Case::parse(name, steps)?;
+        let mut case = faces::Case::parse(name, steps)?;
+        case.audit = verb == "faces-audit";
         return moving_mesh::parallel::with_threads(threads.parse()?, || {
             run("fixed", false, Some(case), None)
         })?;
@@ -269,7 +277,7 @@ fn main() -> Result<()> {
     let (motion, threads, crossing) = match args.as_slice() {
         [motion, threads] => (motion, threads, false),
         [motion, threads, flag] if flag == "--crossing" => (motion, threads, true),
-        _ => return Err("expected seed|fixed|comoving|boost THREADS [--crossing] or faces PROFILE 64|512 THREADS".into()),
+        _ => return Err("expected seed|fixed|comoving|boost THREADS [--crossing] or faces|faces-audit PROFILE 64|512 THREADS".into()),
     };
     moving_mesh::parallel::with_threads(threads.parse()?, || run(motion, crossing, None, None))?
 }

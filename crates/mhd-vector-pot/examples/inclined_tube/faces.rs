@@ -17,6 +17,7 @@ pub(super) struct Case<'a> {
     pub name: &'a str,
     pub steps: usize,
     pub methods: CoupledMethods3,
+    pub audit: bool,
 }
 
 impl<'a> Case<'a> {
@@ -41,6 +42,7 @@ impl<'a> Case<'a> {
             name,
             steps,
             methods,
+            audit: false,
         })
     }
 }
