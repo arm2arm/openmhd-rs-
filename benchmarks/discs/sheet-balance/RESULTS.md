@@ -155,3 +155,37 @@ The largest single-step energy closure error was 4.44 × 10⁻¹⁶.
 Run `python3 -B grid.py grid` here for the [report](grid/summary.json).
 Exit 1 retains the two failures. This short comparison does not
 demonstrate saturation or release a longer duration.
+
+## Contact-resolving low-order flux
+
+The [opt-in comparison](CONTACT.md) reduced the original γ = 2,
+32² residual from **10.094% to 7.866%** of cooling. The blend
+contribution fell from 6.162% to 3.847%. All 16 new unit windows
+met the existing stress and cooling limits. The four simultaneous
+[default runs](control/provenance.json) reproduced every earlier
+sample, stage and step boundary, including the failed window.
+
+The table reports trapezoid means and signed powers over [3,4].
+Every run used 128 steps per unit time. Percentages divide by
+each run's own measured cooling.
+
+| γ | Cells | Default residual | Contact residual | Contact blend | Contact mean Q | Contact mean α |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 32² | 10.0939% | 7.8656% | 3.8466% | 1.48480 | 0.00718543 |
+| 2 | 64² | 1.7552% | 1.6249% | 0.3532% | 1.48240 | 0.00762870 |
+| 5/3 | 32² | 3.8271% | 3.3822% | 0.9607% | 1.46727 | 0.00730336 |
+| 5/3 | 64² | 0.8578% | 0.8450% | 0.0728% | 1.46535 | 0.00771260 |
+
+The [REANA archive](contact/provenance.json) includes nine controls
+and the four contact runs on revision `7812052761`. Across both rules
+all 12,288 stage checks passed. Turning the observer on preserved the
+native checkpoint bytes in every step. The largest one-step energy
+closure error was below 3.97 × 10⁻¹⁶ and the largest relative cooling
+error below 2.43 × 10⁻⁵. Run `python3 -B contact.py control contact`
+here for the [paired report](contact/summary.json).
+
+The change acts only on cell-average fluxes at nonzero sensor weights.
+It alters subsequent states and fluxes. The new blend power cannot
+be subtracted as a correction to the original trajectory. The new
+option has not been qualified for general shocks or magnetic runs.
+The original duration ladder remains stopped.

@@ -934,6 +934,9 @@ Validation outline. Its gates are frozen before runs:
   The [grid comparison](../benchmarks/discs/sheet-balance/RESULTS.md#short-grid-and-clock-comparison)
   reproduced the failure on 32² at both smaller steps. The residual
   fell to 1.76% on 64², still within a short transient.
+  A [contact-resolving alternative](../benchmarks/discs/sheet-balance/RESULTS.md#contact-resolving-low-order-flux)
+  reduced the 32² residual to 7.87% and passed all 16 short windows
+  through Ωt = 4. The default retains the original failure.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
