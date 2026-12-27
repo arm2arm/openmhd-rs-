@@ -55,3 +55,27 @@ image is captured before a possible late mutation. The altered image
 changes only the support journal work, preserving the original receipt.
 Use the full boundary images for byte comparisons. A duplicate after
 publication must retain that publication, including all signed zeros.
+
+## Results on 27 December 2026
+
+**All 17 cases gave their registered outcomes.** The [implementation
+review](WALL_FACE_REVIEW.md) allowed the run of `9fa1d9a2`. The preflight
+`oc3-wfpre9fa1d9a-build.1` passed before the seventeen separate workflows
+`oc3-wface9fa1d9a-CASE.1`. The [archive](records/wall-face.json.xz) keeps
+every script, receipt and raw witness. Its SHA-256 is
+`6ca0129094cc8181b925c7a8bc3660b000fb3d03174468a41fde00d7e298bc3d`.
+The [replay](wall_face_report.py) decodes the state bytes itself and
+compares them with the frozen packet in exact fractions.
+
+<!-- replay: python3 wall_face_report.py -->
+
+All 17 cases gave their registered outcomes: 1 accepted and 16 refused.
+The 65 committed states match the opening budget or the one published exchange byte for byte.
+
+The gas gained an x impulse of 111/256 and the wall support lost the same
+amount, with matching torque and work. Repeating the exchange, before or
+after publication, changed nothing. Flipping the sign of the support work
+after staging was caught before any total changed.
+
+This covers one prescribed contact on one face of one cell. A fitted wall
+field, moving stages, restart and the galaxy remain open.
