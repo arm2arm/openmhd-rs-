@@ -8,6 +8,7 @@
 mod checkpoint;
 mod gravity;
 mod mesh;
+mod stage_work;
 pub mod stress;
 mod transport;
 use crate::gauge::Cleaning;
@@ -16,6 +17,7 @@ pub use gravity::{Disc, Field, Gravity};
 pub use mesh::Mesh;
 use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
 use moving_mesh::parallel::{self, peers};
+pub use stage_work::StageWork;
 pub use transport::Transport;
 
 // Odd components under z reflection. A is polar, B is axial, phi is even.
@@ -523,6 +525,7 @@ impl Config {
         snapshot: &Snapshot,
         eos: IdealGas,
         dt: f64,
+        work: Option<&mut StageWork>,
     ) -> Result<Rate, String> {
         let time = snapshot.time;
         let disc = snapshot.disc;
@@ -717,8 +720,15 @@ impl Config {
         }
         let mut rate = Rate { cells, exchange };
         let mut available = 0.9;
+        let mut viscous = Sum::default();
         if snapshot.transport != Transport::default() {
-            let bound = snapshot.transport.add_rates(mesh, &q, &slopes, &mut rate)?;
+            let bound = snapshot.transport.add_rates(
+                mesh,
+                &q,
+                &slopes,
+                &mut rate,
+                work.is_some().then_some(&mut viscous),
+            )?;
             available -= dt * bound;
             if !available.is_finite() || available < 0. {
                 return Err("step exceeds shearing transport bound".into());
@@ -726,6 +736,10 @@ impl Config {
         }
         if signals.iter().any(|s| dt * s > available * mesh.volume) {
             return Err("step exceeds shearing face CFL bound".into());
+        }
+        if let Some(work) = work {
+            work.viscous = viscous.total() / (self.lengths[0] * self.lengths[1]);
+            work.measure(mesh, snapshot, &values, &slopes, &faces, &rate)?;
         }
         Ok(rate)
     }
@@ -746,6 +760,10 @@ impl ShearingBox {
     /// SSPRK(3,3) with contacts evaluated at t, t+dt and t+dt/2.
     /// No state or bookkeeping is published if a stage is rejected.
     pub fn step(&mut self, dt: f64) -> Result<(), String> {
+        self.advance(dt, None)
+    }
+
+    fn advance(&mut self, dt: f64, mut work: Option<&mut [StageWork; 3]>) -> Result<(), String> {
         let s = &self.snapshot;
         let c = s.config;
         let end = s.time + dt;
@@ -769,8 +787,10 @@ impl ShearingBox {
         };
         let mut trial = s.clone();
         let mut mesh = self.mesh.clone();
-        for (weight, time) in [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)] {
-            let rate = c.rates(&mesh, &trial, self.eos, dt)?;
+        let stages = [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)];
+        for (stage, (weight, time)) in stages.into_iter().enumerate() {
+            let sample = work.as_deref_mut().map(|records| &mut records[stage]);
+            let rate = c.rates(&mesh, &trial, self.eos, dt, sample)?;
             for ((a, b), d) in s.state.iter().zip(&mut trial.state).zip(rate.cells) {
                 b.conserved = average(a.conserved, b.conserved, d.conserved, dt, weight);
                 b.potential = average(a.potential, b.potential, d.potential, dt, weight);

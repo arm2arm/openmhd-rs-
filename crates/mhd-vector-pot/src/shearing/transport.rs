@@ -89,6 +89,7 @@ impl Transport {
         q: &[Primitive],
         slopes: &[[Values; 3]],
         rate: &mut Rate,
+        mut viscous_work: Option<&mut Sum>,
     ) -> Result<f64, String> {
         let c = mesh.config;
         let mut heat = [Sum::default(); 2];
@@ -129,6 +130,11 @@ impl Transport {
                 let mut image = q[j].velocity;
                 image[1] -= jump;
                 let momentum = plus(a.stress[axis], 1., b.stress[axis]).map(|x| volume_weight * x);
+                if let Some(sum) = &mut viscous_work {
+                    // This transfer is added to i and subtracted from j.
+                    // Subtracting the local affine velocity gives (U_j-U_i) Δp_y.
+                    sum.add(-c.shear() * face.offset[0] * momentum[1]);
+                }
                 let work = dot(q[i].velocity, b.stress[axis]) + dot(image, a.stress[axis]);
                 let magnetic = cross(a.potential_rate, q[j].magnetic)[axis]
                     + cross(b.potential_rate, q[i].magnetic)[axis];

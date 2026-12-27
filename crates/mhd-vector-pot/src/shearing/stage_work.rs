@@ -1,0 +1,138 @@
+//! Optional power accounting for a nonmagnetic, unit-depth sheet.
+//! All powers are per unit area. These observations are not restart state.
+use super::{Gravity, Mesh, Rate, ShearingBox, Snapshot, Sum, Values, dot, limit, riemann, trace};
+use mhd_core::{IdealGas, Primitive};
+
+/// Instantaneous powers at one unweighted SSPRK evaluation. For a face carrying
+/// peculiar y momentum flux F, the two lab-frame boosts give S Δx A F in
+/// peculiar energy. This also holds across the radial seam in the image chart.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct StageWork {
+    pub time: f64,
+    /// S times the cell-centred Reynolds stress.
+    pub reynolds: f64,
+    /// Arithmetic mean of the reconstructed advective contributions at each face.
+    pub trace_adv: f64,
+    /// Corresponding pressure contribution from oblique face normals.
+    pub trace_pressure: f64,
+    /// Riemann flux of the reconstructed states before any low-order blend.
+    pub riemann: f64,
+    /// Flux actually used, including the low-order blend.
+    pub face: f64,
+    /// Part of the preceding power supplied by faces on the radial seam.
+    pub face_seam: f64,
+    /// Shear work of the applied viscous momentum transfers.
+    pub viscous: f64,
+    /// Independent cell-gradient evaluation of the same power.
+    pub viscous_cell: f64,
+    /// Partial derivative of the gravitational energy at fixed row masses.
+    pub gravity: f64,
+    /// Lab energy exchange at the seam, including the viscous part.
+    pub seam: f64,
+    /// Lab energy rate of Coriolis and tidal terms together.
+    pub orbit: f64,
+    /// Total lab-frame gravity work including the affine motion.
+    pub gravity_work: f64,
+    /// Part of gravity_work associated with affine motion.
+    pub background: f64,
+    /// Sum of the conserved lab energy rates before the split cooling.
+    pub lab: f64,
+    /// Sum after transforming each rate to its fixed local affine frame.
+    pub peculiar: f64,
+}
+
+impl ShearingBox {
+    /// Advance exactly one production step, also reporting each accepted
+    /// stage in evaluation order (t, t + dt, t + dt/2). Multiply their
+    /// powers by dt times (1/6, 1/6, 2/3). Cooling is applied separately.
+    pub fn step_with_work(&mut self, dt: f64) -> Result<[StageWork; 3], String> {
+        if !matches!(self.snapshot.disc.gravity, Gravity::Sheet(_))
+            || self.snapshot.config.vertical_speed != 0.
+        {
+            return Err("stage work requires sheet gravity and zero vertical boost".into());
+        }
+        let mut stages = [StageWork::default(); 3];
+        self.advance(dt, Some(&mut stages))?;
+        Ok(stages)
+    }
+}
+
+impl StageWork {
+    pub(super) fn measure(
+        &mut self,
+        mesh: &Mesh,
+        snapshot: &Snapshot,
+        values: &[Values],
+        slopes: &[[Values; 3]],
+        faces: &[[f64; 9]],
+        rate: &Rate,
+    ) -> Result<(), String> {
+        let c = snapshot.config;
+        let area = c.lengths[0] * c.lengths[1];
+        let shear = c.shear();
+        let eos = IdealGas::new(c.gamma)?;
+        let mut matter = [Sum::default(); 4];
+        for (i, q) in values.iter().enumerate() {
+            if q[5..] != [0.; 3] {
+                return Err("stage work decomposition requires a nonmagnetic sheet".into());
+            }
+            let d = &slopes[i];
+            let u = mesh.auxiliary(mesh.position(i)[0])[1];
+            let [mass, _, py, _, energy] = rate.cells[i].conserved;
+            matter[0].add(mesh.volume * shear * q[0] * q[1] * q[2]);
+            matter[1].add(
+                mesh.volume
+                    * shear
+                    * snapshot.transport.viscosity
+                    * q[0]
+                    * (shear - d[0][2] - d[1][1]),
+            );
+            matter[2].add(energy);
+            matter[3].add(energy - u * py + 0.5 * u * u * mass);
+        }
+        [self.reynolds, self.viscous_cell, self.lab, self.peculiar] =
+            matter.map(|v| v.total() / area);
+
+        let mut transport = [Sum::default(); 5];
+        for (id, row) in faces.iter().enumerate() {
+            let (i, f, neighbour) = mesh.contact(id);
+            if f.offset[0] == 0. {
+                continue;
+            }
+            let j = neighbour.ok_or("missing radial neighbour")?;
+            // Re-evaluate only for this diagnostic. The original flux row and
+            // the payload exchanged by the production solve are unchanged.
+            let mut a = trace(values[i], &slopes[i], f.offset, 1.);
+            let mut b = trace(values[j], &slopes[j], f.offset, -1.);
+            if snapshot.disc.regularize {
+                limit(&mut a, values[i], values[j]);
+                limit(&mut b, values[i], values[j]);
+            }
+            let adv = |p: Primitive| p.density * p.velocity[1] * dot(p.velocity, f.normal);
+            let weight = shear * f.area * f.offset[0];
+            let high = riemann(eos, a, b, f.normal, [0.; 3])?;
+            transport[0].add(weight * 0.5 * (adv(a) + adv(b)));
+            transport[1].add(weight * 0.5 * (a.pressure + b.pressure) * f.normal[1]);
+            transport[2].add(weight * high.fluid[2]);
+            transport[3].add(weight * row[2]);
+            if i % c.cells[0] == c.cells[0] - 1 {
+                transport[4].add(weight * row[2]);
+            }
+        }
+        [
+            self.trace_adv,
+            self.trace_pressure,
+            self.riemann,
+            self.face,
+            self.face_seam,
+        ] = transport.map(|v| v.total() / area);
+        self.time = snapshot.time;
+        let e = rate.exchange;
+        self.gravity = e.shear_work / area;
+        self.seam = e.seam[4] / area;
+        self.orbit = e.orbit[4] / area;
+        self.gravity_work = e.gravity[4] / area;
+        self.background = e.background_work / area;
+        Ok(())
+    }
+}

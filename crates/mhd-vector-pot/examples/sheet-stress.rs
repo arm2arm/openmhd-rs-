@@ -239,11 +239,99 @@ fn balance(name: &str, end: &str) -> Result<(), String> {
     Ok(())
 }
 
+// Stage powers are instantaneous. Boundaries report the state plus the
+// existing cumulative exchanges, all in the same per-area normalization.
+fn edge(sim: &ShearingBox, step: usize) -> Result<(), String> {
+    let a = if step.is_multiple_of(4) {
+        observe(sim, step)?
+    } else {
+        Sample::measure(sim)?
+    };
+    let s = sim.snapshot();
+    let e = s.exchange;
+    let lab = s.state.iter().map(|c| c.conserved[4]).sum::<f64>() / AREA;
+    record(
+        &format!("EDGE {step}"),
+        &[
+            a.time,
+            a.energy(),
+            a.cooled,
+            sim.diagnostics()?.gravity_balance / AREA,
+            e.shear_work / AREA,
+            e.seam[4] / AREA,
+            e.orbit[4] / AREA,
+            e.gravity[4] / AREA,
+            e.background_work / AREA,
+            lab,
+        ],
+    )
+}
+
+/// Post-hoc accounting up to the failed window only. Duplicate the original
+/// trajectory without instrumentation and compare the entire serialized state.
+fn stage_work(name: &str) -> Result<(), String> {
+    let mut sim = initialize(name)?;
+    let mut plain = sim.clone();
+    let path = std::env::current_exe().map_err(|e| e.to_string())?;
+    let executable = std::fs::read(path).map_err(|e| e.to_string())?;
+    println!("STAGE_WORK_V1 {name} {N} 256 {}", fingerprint(&executable));
+    println!("COLUMNS {COLUMNS}");
+    println!(
+        "STAGE_COLUMNS step stage time reynolds trace_adv trace_pressure riemann face face_seam viscous viscous_cell gravity seam orbit gravity_work background lab peculiar"
+    );
+    println!(
+        "EDGE_COLUMNS step time energy cooled gravity_balance shear_work seam orbit gravity_work background lab"
+    );
+    edge(&sim, 0)?;
+    for step in 1..=256 {
+        let stages = sim.step_with_work(DT)?;
+        plain.step(DT)?;
+        let bytes = sim.checkpoint()?;
+        if bytes != plain.checkpoint()? {
+            return Err(format!(
+                "stage observations changed checkpoint at step {step}"
+            ));
+        }
+        for (stage, w) in stages.iter().enumerate() {
+            record(
+                &format!("STAGE {step} {stage}"),
+                &[
+                    w.time,
+                    w.reynolds,
+                    w.trace_adv,
+                    w.trace_pressure,
+                    w.riemann,
+                    w.face,
+                    w.face_seam,
+                    w.viscous,
+                    w.viscous_cell,
+                    w.gravity,
+                    w.seam,
+                    w.orbit,
+                    w.gravity_work,
+                    w.background,
+                    w.lab,
+                    w.peculiar,
+                ],
+            )?;
+        }
+        edge(&sim, step)?;
+        if step.is_multiple_of(128) {
+            println!("STATE {} {}", step / 64, fingerprint(&bytes));
+        }
+    }
+    println!("END 4");
+    Ok(())
+}
+
 fn main() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    let usage = "usage: sheet-stress g53|g2 or sheet-stress --balance g53|g2 5|10|20 \
+                 or sheet-stress --stage-work g53|g2";
     with_threads(1, || match args.as_slice() {
         [name] => run(name),
         [flag, name, end] if flag == "--balance" => balance(name, end),
-        _ => Err("usage: sheet-stress g53|g2 or sheet-stress --balance g53|g2 5|10|20".into()),
+        [flag, name] if flag == "--stage-work" => stage_work(name),
+        _ => Err(usage.into()),
     })?
 }

@@ -39,7 +39,7 @@ fn isolate(m: &Mesh, q: &[Primitive], k: Transport) -> Rate {
         ],
         exchange: Exchange::default(),
     };
-    let bound = k.add_rates(m, q, &gradient, &mut rate).unwrap();
+    let bound = k.add_rates(m, q, &gradient, &mut rate, None).unwrap();
     assert!(bound.is_finite() && bound > 0.);
     for (change, seam) in totals(&rate.cells).into_iter().zip(rate.exchange.seam) {
         close(change, seam);
