@@ -141,4 +141,3 @@ The gas in neighbouring layers moves in the plane with speeds that differ by
 face by half a layer. The columns therefore break up even if every site follows
 its own gas exactly, as in the run without steering. The push along the layer
 probably adds to the slip, but this was not tested separately.
-
