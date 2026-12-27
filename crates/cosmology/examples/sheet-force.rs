@@ -154,6 +154,7 @@ fn main() -> Result<()> {
             "precursor" => return material::precursor(rest),
             "stream" => return material::stream(rest),
             "relaxed" => return material::relaxed(rest),
+            "refine" => return material::refine(rest),
             "collision" => return material::collision::run(rest),
             _ => {}
         }

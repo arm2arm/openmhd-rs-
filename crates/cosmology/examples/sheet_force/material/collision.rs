@@ -250,7 +250,7 @@ mod tests {
                 let steps = n * rate;
                 let saved: Vec<_> = (0..=steps).filter(|&j| capture(j, steps)).collect();
                 assert_eq!(saved.len(), 66);
-                for (i, pair) in saved.chunks_exact(2).enumerate() {
+                for (i, &pair) in saved.as_chunks::<2>().0.iter().enumerate() {
                     let end = if i == 0 { 1 } else { i * (steps / 32) };
                     assert_eq!(pair, [end - 1, end]);
                 }

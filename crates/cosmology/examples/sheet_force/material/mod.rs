@@ -309,6 +309,29 @@ pub(super) fn relaxed(args: &[String]) -> Result<()> {
     evolve(n, clock, count, Mode::Relaxed)
 }
 
+// Keep the refined grid separate from all historical release inventories.
+// The reversible control ends before the cold fold on both clocks.
+fn refinement_schedule(args: &[String]) -> Result<(Mode, usize, usize)> {
+    let [model, side, clock, end] = args else {
+        return Err("expected refine smooth|relaxed 128 CLOCK END".into());
+    };
+    let mode = match (model.as_str(), end.as_str()) {
+        ("smooth", "98") => Mode::Smooth,
+        ("relaxed", "98" | "128" | "192") => Mode::Relaxed,
+        _ => return Err("unregistered refinement mode or endpoint".into()),
+    };
+    if side != "128" || !matches!(clock.as_str(), "384" | "768") {
+        return Err("unregistered refinement grid or clock".into());
+    }
+    let clock = clock.parse::<usize>()?;
+    Ok((mode, clock, end.parse::<usize>()? * (clock / 192)))
+}
+
+pub(super) fn refine(args: &[String]) -> Result<()> {
+    let (mode, clock, count) = refinement_schedule(args)?;
+    evolve(128, clock, count, mode)
+}
+
 fn evolve(n: usize, clock: usize, count: usize, mode: Mode) -> Result<()> {
     let mut out = BufWriter::new(stdout().lock());
     let k0 = SOUND.powi(2) / (GAMMA * RHO.powf(GAMMA - 1.));

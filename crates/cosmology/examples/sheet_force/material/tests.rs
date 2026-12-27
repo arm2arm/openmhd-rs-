@@ -313,6 +313,80 @@ fn relaxed_stream_has_only_two_paired_releases() -> Result<()> {
 }
 
 #[test]
+fn refinement_selects_only_matched_clocks() -> Result<()> {
+    for c in [384, 768] {
+        for end in [98, 128, 192] {
+            for name in ["smooth", "relaxed"] {
+                let args = [name.into(), "128".into(), c.to_string(), end.to_string()];
+                if name == "smooth" && end != 98 {
+                    assert!(refinement_schedule(&args).is_err());
+                    continue;
+                }
+                let (mode, clock, count) = refinement_schedule(&args)?;
+                assert!(
+                    mode == if name == "smooth" {
+                        Mode::Smooth
+                    } else {
+                        Mode::Relaxed
+                    }
+                );
+                assert_eq!((clock, count), (c, end * (c / 192)));
+                assert_eq!(epoch(count, clock), epoch(end, 192));
+            }
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn refinement_keeps_historical_inventories_closed() {
+    for line in [
+        "",
+        "relaxed 128 384",
+        "relaxed 128 384 128 extra",
+        "relaxed 64 384 128",
+        "stream 128 384 98",
+        "smooth 128 192 98",
+        "smooth 128 768 99",
+        "relaxed 128 1536 192",
+        "relaxed 128 384 173",
+    ] {
+        let args: Vec<_> = line.split_whitespace().map(str::to_string).collect();
+        assert!(refinement_schedule(&args).is_err(), "{line}");
+    }
+    for c in [384, 768] {
+        for end in [98, 128, 192] {
+            let args = [128, c, end].map(|v: usize| v.to_string());
+            assert!(parse(&args[..2]).is_err());
+            assert!(precursor_schedule(&args).is_err());
+            assert!(stream_schedule(&args).is_err());
+            assert!(relaxed_schedule(&args).is_err());
+        }
+    }
+}
+
+#[test]
+fn refined_initial_state_subdivides_the_original_mass() -> Result<()> {
+    let (coarse, a) = initial(64, &mut std::io::sink())?;
+    let (fine, b) = initial(128, &mut std::io::sink())?;
+    let k0 = SOUND.powi(2) / (GAMMA * RHO.powf(GAMMA - 1.));
+    for i in 0..64 {
+        let j = 2 * i;
+        assert_eq!(b.x[j].add_scaled(-1., a.x[i]).max_abs(), 0.);
+        assert_eq!(b.q[j].add_scaled(-1., a.q[i]).max_abs(), 0.);
+        let pair = fine.mass[j].add_scaled(1., fine.mass[j + 1]);
+        assert!(pair.add_scaled(-1., coarse.mass[i]).max_abs() < 1e-17);
+        for l in [j, j + 1] {
+            let h = width(&b.x, l).gas;
+            let rho = fine.mass[l].gas / h;
+            let pressure = (GAMMA - 1.) * b.internal[l] / h;
+            assert!((pressure / (k0 * rho.powf(GAMMA)) - 1.).abs() < 1e-13);
+        }
+    }
+    Ok(())
+}
+
+#[test]
 fn acceptance_uses_the_full_picard_change() -> Result<()> {
     let candidate = [
         Pair { gas: 6e-13, dm: 0. },
