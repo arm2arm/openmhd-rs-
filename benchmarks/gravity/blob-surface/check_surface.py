@@ -85,7 +85,7 @@ def numbers(stream, prefix, count):
     return values
 
 
-def frame(stream, step, case):
+def frame(stream, step, case, seed_check=None):
     require(numbers(stream, ["FRAME", str(step)], 1) == (step * DT,), "clock")
     cells = []
     for i in range(N**3):
@@ -98,7 +98,10 @@ def frame(stream, step, case):
         if case == "control":
             require(cell.g == ZERO, "acceleration on gravity-off branch")
         if step == 0:
-            require(tuple(p) == ZERO and cell.b == (0, 0, GUIDE), "initial velocity or field")
+            if seed_check is None:
+                require(tuple(p) == ZERO and cell.b == (0, 0, GUIDE), "initial velocity or field")
+            else:
+                seed_check(i, cell)
         cells.append(cell)
     return cells
 
@@ -207,9 +210,15 @@ def summarize(region, initial, final, rows):
     return result
 
 
-def read_case(stream, case):
-    require(numbers(stream, ["BLOB_SURFACE_V1", case, str(N), str(STEPS)], 1) == (DT,), "dt")
-    initial = before = frame(stream, 0, case)
+def read_case(stream, case, *, spin=None, seed_check=None):
+    if spin is None:
+        require(seed_check is None, "stationary seed must use the original checks")
+        tag, label = "BLOB_SURFACE_V1", case
+    else:
+        require(spin in ("plus", "minus") and seed_check is not None, "missing spin controls")
+        tag, label = "BLOB_SPIN_V1", f"{spin}-{case}"
+    require(numbers(stream, [tag, label, str(N), str(STEPS)], 1) == (DT,), "dt")
+    initial = before = frame(stream, 0, case, seed_check)
     history = {name: [] for name in REGIONS}
     scale = {key: scales(state(initial, region)["conserved"]) for key, region in REGIONS.items()}
     worst = 0.
@@ -237,19 +246,20 @@ def read_case(stream, case):
             [(c.q, c.b) for c in initial])
 
 
-def link_stdout(path, case, result):
+def link_stdout(path, case, result, *, prefix="magnetic"):
     stream = {}
     for line in path.read_text().splitlines():
         key, value = line.split()
         require(key not in stream, f"duplicate stdout metric {key}")
         stream[key] = value
-    require(stream["case"] == f"magnetic-{case}", "wrong case in stdout")
+    require(stream["case"] == f"{prefix}-{case}", "wrong case in stdout")
     core = result["regions"]["core"]
     for key, value in (("initial_core_mass", core["initial"]["conserved"][0]),
                        ("core_mass", core["final"]["conserved"][0]),
                        ("relative_field_rms", result["relative_field_rms"])):
         require(math.isclose(float(stream[key]), value, rel_tol=1e-12), f"stdout mismatch for {key}")
     result["stdout_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return stream
 
 
 def main():

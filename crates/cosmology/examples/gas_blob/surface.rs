@@ -1,5 +1,5 @@
 //! Sidecar for the fixed, magnetized blob. No interpolation from snapshots.
-use super::{DT, DX, SIDE, STEPS, centroid};
+use super::{DT, DX, SIDE, STEPS, Spin, centroid};
 use cosmology::Vec3;
 use mhd_vector_pot::moving3::{PeriodicMhd3, Result, StepReport3, ledger::HeunFaceLedger3};
 use moving_mesh::three_d::FaceKey3;
@@ -8,16 +8,26 @@ use std::io::{BufWriter, Write};
 
 pub(super) struct Record(BufWriter<File>);
 
+fn header(gravity: bool, spin: Option<Spin>) -> String {
+    let case = if gravity { "gravity" } else { "control" };
+    let prefix = match spin {
+        None => "BLOB_SURFACE_V1 ",
+        Some(Spin::Plus) => "BLOB_SPIN_V1 plus-",
+        Some(Spin::Minus) => "BLOB_SPIN_V1 minus-",
+    };
+    format!("{prefix}{case} {SIDE} {STEPS} {DT:.17e}")
+}
+
 impl Record {
     pub(super) fn create(
         path: &str,
         gravity: bool,
+        spin: Option<Spin>,
         gas: &PeriodicMhd3,
         acceleration: &[Vec3],
     ) -> Result<Self> {
         let mut record = Self(BufWriter::new(File::create_new(path)?));
-        let case = if gravity { "gravity" } else { "control" };
-        writeln!(record.0, "BLOB_SURFACE_V1 {case} {SIDE} {STEPS} {DT:.17e}")?;
+        writeln!(record.0, "{}", header(gravity, spin))?;
         record.frame(0, gas, acceleration)?;
         Ok(record)
     }
@@ -118,6 +128,22 @@ mod tests {
     use super::*;
     use crate::{GUIDE, forces, gas};
     use cosmology::ParticleMesh;
+
+    #[test]
+    fn spin_headers_keep_legacy_baseline() {
+        for (gravity, case) in [(true, "gravity"), (false, "control")] {
+            let suffix = format!("{case} 8 16 7.81250000000000000e-3");
+            assert_eq!(header(gravity, None), format!("BLOB_SURFACE_V1 {suffix}"));
+            assert_eq!(
+                header(gravity, Some(Spin::Plus)),
+                format!("BLOB_SPIN_V1 plus-{suffix}")
+            );
+            assert_eq!(
+                header(gravity, Some(Spin::Minus)),
+                format!("BLOB_SPIN_V1 minus-{suffix}")
+            );
+        }
+    }
 
     #[test]
     fn ledger_preserves_the_kicked_magnetic_step() -> Result<()> {
