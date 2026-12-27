@@ -1,0 +1,6 @@
+test_reject_bad_streams (__main__.TubeControl.test_reject_bad_streams) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
