@@ -445,7 +445,7 @@ impl PredictorState3 {
     fn capture(step: AcceptedStages<'_>) -> Result<Self> {
         Ok(Self {
             cells: step.predictor.to_vec(),
-            field: step.field.to_vec(),
+            field: step.predictor_closure.b.clone(),
             origin: step.origin,
             gauge_offset: step.gauge_offset,
         })
@@ -457,7 +457,7 @@ struct AcceptedStages<'a> {
     predictor: &'a [CellState3],
     predictor_gas: &'a [mhd_core::Primitive],
     corrector_gas: &'a [mhd_core::Primitive],
-    field: &'a [Vec3],
+    predictor_closure: &'a Closure,
     origin: AuxiliaryOrigin3,
     gauge_offset: Vec3,
     old: &'a PeriodicMhd3,
@@ -3142,7 +3142,7 @@ impl PeriodicMhd3 {
             predictor: &trial,
             predictor_gas: &closure_p.gas,
             corrector_gas: &closure.gas,
-            field: &closure_p.b,
+            predictor_closure: &closure_p,
             origin: op,
             gauge_offset: offset,
             old: self,
