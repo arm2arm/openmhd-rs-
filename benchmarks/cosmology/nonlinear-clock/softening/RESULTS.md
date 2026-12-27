@@ -26,6 +26,11 @@ by the RMS at larger ε. Error divides the RMS residual by the RMS of
 the independent difference. Neither ratio describes halo mass or power
 sensitivity after evolving from matched initial conditions.
 
+The [six short restarts](trajectories/RESULTS.md) follow these same
+particles to a = 1.0048. The 2,339 initially selected particles account
+for 90.38% of the squared velocity response to halving ε from 0.010 to
+0.005. The change in halo membership is visible in the pair counts.
+
 All five reader controls and three [REANA captures](logs/provenance.json)
 passed. The executable was built at `1d7e6b3b46` and the scripts were
 recorded in `40b5becf9a`. The [report](results.json) contains the

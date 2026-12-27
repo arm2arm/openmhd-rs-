@@ -1057,6 +1057,11 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   [spline difference check](../benchmarks/cosmology/nonlinear-clock/softening/RESULTS.md)
   matched the independent force change to within 3.07 × 10⁻¹⁵ relative
   RMS. Halving ε from 0.01 changed the field by 50.37% in RMS.
+  In [six short restarts](../benchmarks/cosmology/nonlinear-clock/softening/trajectories/RESULTS.md)
+  over a = 1 to 1.0048 all three clock comparisons passed. The same
+  softening change gave a velocity difference of 9.70 km/s RMS and
+  added 67 same-group pairs without changing any binned halo count.
+  This continuation does not test the original expansion history.
   The [late force comparisons](../benchmarks/cosmology/nonlinear-clock/late-force/RESULTS.md)
   passed the absolute limits. The errors did not fall monotonically,
   and none of the 64 direct-reference targets lay inside spline support.
@@ -1068,8 +1073,8 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   per refinement in all three sets. All 66 force comparisons passed
   on this snapshot. The [opening-angle comparison](../benchmarks/cosmology/nonlinear-clock/opening/RESULTS.md)
   found decreasing errors for both multipole orders on all three
-  evolved catalogues. At z = 63 no group was accepted. These force
-  experiments took no time steps.
+  evolved catalogues. At z = 63 no group was accepted. The opening
+  and PM force measurements were static.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
