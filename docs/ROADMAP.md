@@ -701,6 +701,10 @@ two grids do not establish a convergence order.
 The [second CT clock](../benchmarks/m2/c03/live-blast/clocks/RESULTS.md)
 gave a 3.6900% reduction at 16³, compared with 3.6922% on the
 original clock. The 8³ donor-cell control gave a 2.50% reduction.
+With [512 synchronized steps](../benchmarks/m2/c03/live-blast/clocks/RESULTS.md#halving-the-openmhd-rs-step)
+at 16³ the two reductions were 3.7413% and 3.7390%. All three
+midpoint restarts matched exactly. Raw limited-face RMS divergence
+was still 8.16% higher with moving planes.
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 
