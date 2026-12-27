@@ -4285,3 +4285,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **10:01 UTC · Codex in Orca (user, on the choice of magnetic galaxy mesh)**
 
 > what do u recommend?
+
+**10:01 UTC · Codex in Orca (user decision after the recommendation to keep the 5× stars, dark matter, field and feedback and redesign the gas mesh with matched controls)**
+
+> ok
