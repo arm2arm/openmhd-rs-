@@ -156,7 +156,10 @@ fn main() -> Result<()> {
             "relaxed" => return material::relaxed(rest),
             "refine" => return material::refine(rest),
             "paired" => return material::paired::run(rest),
-            "collision" => return material::collision::run(rest),
+            "collision" => return material::collision::run(rest, material::collision::Law::Local),
+            "strain-collision" => {
+                return material::collision::run(rest, material::collision::Law::Strain);
+            }
             _ => {}
         }
     }

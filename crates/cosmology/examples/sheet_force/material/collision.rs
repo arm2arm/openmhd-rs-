@@ -2,12 +2,18 @@
 //! stream share a pressure operator. Smooth runs keep the original secant.
 #[cfg(test)]
 use super::step::secant;
-use super::step::{Inertia, Stress, stress};
-use super::{GAMMA, Pair, Result, kinetic, next};
+use super::step::{Inertia, Stress, stress, stress_with_speed};
+use super::{GAMMA, Pair, Result, kinetic, next, strain};
 use std::io::{BufWriter, Write, stdout};
 
 const PRESSURE: f64 = 3. / 5.;
 const SPEED: f64 = 9. / 8.;
+
+#[derive(Clone, Copy)]
+pub(crate) enum Law {
+    Local,
+    Strain,
+}
 
 fn schedule(args: &[String]) -> Result<(usize, usize)> {
     let [side, rate] = args else {
@@ -77,17 +83,28 @@ struct Path {
 }
 
 impl Path {
-    fn new(old: &State, q: &[f64], mass: f64, dt: f64) -> Result<Self> {
+    fn new(old: &State, q: &[f64], mass: f64, dt: f64, law: Law) -> Result<Self> {
         let x: Vec<_> = q
             .iter()
             .enumerate()
             .map(|(i, &v)| old.x[i] + 0.5 * dt * (v + old.q[i]))
             .collect();
+        let widths = |i| (width(&old.x, i), width(&x, i));
+        let speeds = match law {
+            Law::Local => None,
+            Law::Strain => Some(strain::speeds(q.len(), dt, widths)?),
+        };
         let loads = old
             .internal
             .iter()
             .enumerate()
-            .map(|(i, &e)| stress(mass, dt, e, width(&old.x, i), width(&x, i)))
+            .map(|(i, &e)| {
+                let (h0, h1) = widths(i);
+                match &speeds {
+                    None => stress(mass, dt, e, h0, h1),
+                    Some(w) => stress_with_speed(mass, w[i], e, h0, h1),
+                }
+            })
             .collect::<Result<_>>()?;
         Ok(Self { x, loads })
     }
@@ -99,6 +116,7 @@ impl Path {
 }
 
 struct Grid {
+    law: Law,
     inertia: Inertia,
     mass: f64,
     dt: f64,
@@ -106,10 +124,11 @@ struct Grid {
 }
 
 impl Grid {
-    fn new(state: &State, steps: usize) -> Result<Self> {
+    fn new(state: &State, steps: usize, law: Law) -> Result<Self> {
         let n = state.q.len();
         let mass = 1. / n as f64;
         Ok(Self {
+            law,
             inertia: Inertia::new(&vec![Pair { gas: mass, dm: 0. }; n])?,
             mass,
             dt: 0.125 / steps as f64,
@@ -120,7 +139,7 @@ impl Grid {
     fn solve(&self, old: &State) -> Result<(Vec<f64>, usize, f64)> {
         let mut q = old.q.clone();
         for iteration in 1..=32 {
-            let path = Path::new(old, &q, self.mass, self.dt)?;
+            let path = Path::new(old, &q, self.mass, self.dt, self.law)?;
             let impulse = (0..q.len()).map(|i| path.impulse(i, self.dt)).collect();
             let delta = self.inertia.solve(impulse);
             let mut change = 0_f64;
@@ -142,7 +161,7 @@ impl Grid {
     fn advance(&self, old: &State, step: usize, out: &mut impl Write) -> Result<State> {
         let (q, iterations, change) = self.solve(old)?;
         let (m, dt, n) = (self.mass, self.dt, q.len());
-        let path = Path::new(old, &q, m, dt)?;
+        let path = Path::new(old, &q, m, dt, self.law)?;
         let mut internal = Vec::with_capacity(n);
         let mut minima = [f64::INFINITY; 3];
         let mut maxima = [0_f64; 4];
@@ -216,11 +235,15 @@ fn capture(step: usize, steps: usize) -> bool {
     step == 1 || step.is_multiple_of(stride) || (step + 1).is_multiple_of(stride)
 }
 
-fn evolve(n: usize, rate: usize, out: &mut impl Write) -> Result<()> {
+fn evolve(n: usize, rate: usize, law: Law, out: &mut impl Write) -> Result<()> {
     let steps = n * rate;
     let mut state = State::new(n);
-    let grid = Grid::new(&state, steps)?;
-    writeln!(out, "COLLISION_V1 {n} {rate} {steps}")?;
+    let grid = Grid::new(&state, steps, law)?;
+    let header = match law {
+        Law::Local => "COLLISION_V1",
+        Law::Strain => "STRAIN_COLLISION_V1",
+    };
+    writeln!(out, "{header} {n} {rate} {steps}")?;
     state.frame(out, 0)?;
     for step in 1..=steps {
         state = grid.advance(&state, step, out)?;
@@ -233,9 +256,9 @@ fn evolve(n: usize, rate: usize, out: &mut impl Write) -> Result<()> {
     Ok(())
 }
 
-pub(crate) fn run(args: &[String]) -> Result<()> {
+pub(crate) fn run(args: &[String], law: Law) -> Result<()> {
     let (n, rate) = schedule(args)?;
-    evolve(n, rate, &mut BufWriter::new(stdout().lock()))
+    evolve(n, rate, law, &mut BufWriter::new(stdout().lock()))
 }
 
 #[cfg(test)]
@@ -310,7 +333,7 @@ mod tests {
     fn collision_impulses_cancel_pairwise() -> Result<()> {
         let s = State::new(64);
         let dt = 0.125 / 1024.;
-        let path = Path::new(&s, &s.q, 1. / 64., dt)?;
+        let path = Path::new(&s, &s.q, 1. / 64., dt, Law::Local)?;
         let sum: f64 = (0..64).map(|i| path.impulse(i, dt)).sum();
         assert!(sum.abs() < 1e-14);
         assert!(path.loads[31].heat > 0. && path.loads[32].heat > 0.);
@@ -321,8 +344,17 @@ mod tests {
 
     #[test]
     fn collision_first_step_energy_and_boost() -> Result<()> {
+        energy_and_boost(Law::Local)
+    }
+
+    #[test]
+    fn strain_first_step_energy_and_boost() -> Result<()> {
+        energy_and_boost(Law::Strain)
+    }
+
+    fn energy_and_boost(law: Law) -> Result<()> {
         let mut s = State::new(64);
-        let grid = Grid::new(&s, 1024)?;
+        let grid = Grid::new(&s, 1024, law)?;
         let a = grid.advance(&s, 1, &mut std::io::sink())?;
         assert!((a.energy(grid.mass) - grid.energy).abs() < 1e-11);
         let boost = 0.5;
@@ -331,7 +363,7 @@ mod tests {
         }
         // The global zero-momentum check is specific to the unboosted box.
         let (q, _, _) = grid.solve(&s)?;
-        let path = Path::new(&s, &q, grid.mass, grid.dt)?;
+        let path = Path::new(&s, &q, grid.mass, grid.dt, law)?;
         for (i, &v) in q.iter().enumerate() {
             assert!((v - boost - a.q[i]).abs() < 1e-11);
             assert!((path.x[i] - grid.dt * boost - a.x[i]).abs() < 1e-14);

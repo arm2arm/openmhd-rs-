@@ -89,13 +89,32 @@ pub(super) struct Stress {
 /// The same pressure multiplies the width change in the energy update
 /// and the two opposite nodal impulses. Heat is zero during expansion.
 pub(super) fn stress(mass: f64, dt: f64, e: f64, h0: f64, h1: f64) -> Result<Stress> {
+    if !(dt > 0. && dt.is_finite()) {
+        return Err("invalid compression interval".into());
+    }
+    stress_with_speed(mass, ((h0 - h1) / dt).max(0.), e, h0, h1)
+}
+
+/// Only Q uses the chosen speed. Thermal work always uses the full width change.
+pub(super) fn stress_with_speed(
+    mass: f64,
+    compression: f64,
+    e: f64,
+    h0: f64,
+    h1: f64,
+) -> Result<Stress> {
     let reversible = secant(e, h0, h1)?;
     let ratio = (h1 / h0).powf(1. - GAMMA);
-    let compression = ((h0 - h1) / dt).max(0.);
     let extra = (2. * mass / (h0 + h1)) * compression * compression;
     let pressure = reversible + (2. * ratio / (1. + ratio)) * extra;
     let heat = extra * (h0 - h1);
-    if !(mass > 0. && dt > 0. && pressure.is_finite() && ratio.is_finite() && heat.is_finite()) {
+    if !(mass > 0.
+        && compression >= 0.
+        && (compression == 0. || h0 > h1)
+        && pressure.is_finite()
+        && ratio.is_finite()
+        && heat.is_finite())
+    {
         return Err("invalid compression stress".into());
     }
     Ok(Stress {

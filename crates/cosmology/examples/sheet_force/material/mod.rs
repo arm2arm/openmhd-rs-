@@ -8,6 +8,7 @@ pub(super) mod collision;
 mod gravity;
 pub(super) mod paired;
 mod step;
+mod strain;
 #[cfg(test)]
 mod tests;
 
