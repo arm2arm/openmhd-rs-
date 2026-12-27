@@ -1,0 +1,80 @@
+{
+  "build": {
+    "workflow": "oc3-lfrpre7f01c6e-build.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:46:05 AM UTC 2026\nx86_64\nmax 100000\na4624447af2ce49e90f7250f53d904ffc935413c87259934dde9d513940eb68a  solver\nSun Dec 27 10:46:05 AM UTC 2026\nstatus 0\n",
+    "progress": "7f01c6e9c02cc052b012fe304c5d28d71892bece\n3c1cacc250dbf981fba1d3cf8239308a753a4a1e4a9bf7db74618db95147b732\n1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3  original\n8171792f0e266e5b8eeb188a1f1d3bab33be3e134d82286b86dabf40f01f7bf6  runner\nf865964786436a735eb0ad4f6ebf9c957750dca611458a50c4f11bedc78bc765  magnetic_start\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  galaxy_sim\nquadratic_curl_on_irregular_points: test\na_planar_stencil_cannot_determine_the_curl: test\nlinear_divergence_interior: test\nmodels::graded::tests::exhausting_the_site_budget_is_an_error: test\nmodels::graded::tests::envelope_matches_an_exhaustive_search: test\nmodels::graded::tests::boundary_between_bin_sizes_does_not_hide_conflicts: test\nmodels::graded::readiness::thin_column_envelope: test\nmodels::graded::readiness::sparse_envelope_unchanged: test\nmodels::graded::readiness::floor_cannot_hide_invalid_raw_pitch: test\nmodels::layered::tests::inner_buffer_has_twenty_eight_positive_slabs: test\nmodels::layered::tests::fractional_edge_does_not_create_a_sliver: test\nmodels::layered::tests::exact_cost_or_rejection_before_sampling: test\nmodels::graded::readiness::frame::thermal: test\nmodels::graded::readiness::frame::kinetic: test\nverified\n"
+  },
+  "polynomial": {
+    "workflow": "oc3-lfrmag7f01c6e-polynomial.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:46:44 AM UTC 2026\nx86_64\nmax 100000\nf865964786436a735eb0ad4f6ebf9c957750dca611458a50c4f11bedc78bc765  solver\nSun Dec 27 10:46:44 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest quadratic_curl_on_irregular_points ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n"
+  },
+  "planar": {
+    "workflow": "oc3-lfrmag7f01c6e-planar.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:46:58 AM UTC 2026\nx86_64\nmax 100000\nf865964786436a735eb0ad4f6ebf9c957750dca611458a50c4f11bedc78bc765  solver\nSun Dec 27 10:46:58 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest a_planar_stencil_cannot_determine_the_curl ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n"
+  },
+  "divergence": {
+    "workflow": "oc3-lfrmag7f01c6e-divergence.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:46:41 AM UTC 2026\nx86_64\nmax 100000\nf865964786436a735eb0ad4f6ebf9c957750dca611458a50c4f11bedc78bc765  solver\nSun Dec 27 10:46:41 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest linear_divergence_interior ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n"
+  },
+  "buffer": {
+    "workflow": "oc3-lfrlib7f01c6e-buffer.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:46:49 AM UTC 2026\nx86_64\nmax 100000\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  solver\nSun Dec 27 10:46:49 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::layered::tests::inner_buffer_has_twenty_eight_positive_slabs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s\n\n"
+  },
+  "edge": {
+    "workflow": "oc3-lfrlib7f01c6e-edge.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:46:47 AM UTC 2026\nx86_64\nmax 100000\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  solver\nSun Dec 27 10:46:47 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::layered::tests::fractional_edge_does_not_create_a_sliver ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s\n\n"
+  },
+  "layercost": {
+    "workflow": "oc3-lfrlib7f01c6e-layercost.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:46:53 AM UTC 2026\nx86_64\nmax 100000\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  solver\nSun Dec 27 10:46:53 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::layered::tests::exact_cost_or_rejection_before_sampling ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s\n\n"
+  },
+  "cost": {
+    "workflow": "oc3-lfrlib7f01c6e-cost.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:47:03 AM UTC 2026\nx86_64\nmax 100000\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  solver\nSun Dec 27 10:47:03 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::tests::exhausting_the_site_budget_is_an_error ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s\n\n"
+  },
+  "envelope": {
+    "workflow": "oc3-lfrlib7f01c6e-envelope.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:46:51 AM UTC 2026\nx86_64\nmax 100000\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  solver\nSun Dec 27 10:46:51 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::tests::envelope_matches_an_exhaustive_search ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s\n\n"
+  },
+  "bins": {
+    "workflow": "oc3-lfrlib7f01c6e-bins.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:47:04 AM UTC 2026\nx86_64\nmax 100000\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  solver\nSun Dec 27 10:47:04 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::tests::boundary_between_bin_sizes_does_not_hide_conflicts ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s\n\n"
+  },
+  "thin": {
+    "workflow": "oc3-lfrlib7f01c6e-thin.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:46:55 AM UTC 2026\nx86_64\nmax 100000\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  solver\nSun Dec 27 10:46:55 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::readiness::thin_column_envelope ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s\n\n"
+  },
+  "sparse": {
+    "workflow": "oc3-lfrlib7f01c6e-sparse.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:47:03 AM UTC 2026\nx86_64\nmax 100000\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  solver\nSun Dec 27 10:47:03 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::readiness::sparse_envelope_unchanged ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s\n\n"
+  },
+  "raw": {
+    "workflow": "oc3-lfrlib7f01c6e-raw.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:46:42 AM UTC 2026\nx86_64\nmax 100000\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  solver\nSun Dec 27 10:46:42 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::readiness::floor_cannot_hide_invalid_raw_pitch ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s\n\n"
+  }
+}

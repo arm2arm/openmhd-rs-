@@ -58,7 +58,7 @@ initial thermal energy. Their sum is 0.44772%, much larger than the
 dissipation measured here. These are differences between smooth and
 cell-integrated initial states. They have not been subtracted from the
 heating. The largest quadrature sensitivity in the [full
-reduction](linux-audit.txt) was 1.25 × 10⁻¹² or less.
+reduction](../../../../RAW_OUTPUTS.md) was 1.25 × 10⁻¹² or less.
 
 ## Reproduction and arithmetic
 
@@ -67,13 +67,13 @@ The [receipts](provenance.json) preserve the build at `4e06137454`,
 strict Linux reduction. Each ran separately on REANA. Two interrupted
 uploads were completed in their original workflows before starting
 the corresponding calculations. The strict reader used the scripts
-at `30e26fc2`. Its standard output is archived as [JSON](linux-audit.txt).
+at `30e26fc2`. Its standard output is archived as [JSON](../../../../RAW_OUTPUTS.md).
 A successful reduction produced the report with `passed: false`.
 
 From the parent directory, `python3 -B refinement.py refinement`
 returns status 1 with the measured failure on the Linux baseline.
 On the original macOS replay this command instead stopped at
-[Drift, 64³, eight intervals](drift-scaled-64-1536.visc), step 7,
+[Drift, 64³, eight intervals](../../../../RAW_OUTPUTS.md), step 7,
 plane 61. The implementation of the fractional power in the entropy
 bound changed the bound by 6.62 × 10⁻²⁴. Subtracting the nearly equal
 thermal energy amplified this difference. The reconstructed root

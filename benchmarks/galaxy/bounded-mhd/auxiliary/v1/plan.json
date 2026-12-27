@@ -1,0 +1,2086 @@
+{
+  "schema": "openmhd.b-aux-reana.v1",
+  "environment_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "preflight": {
+    "resources": {
+      "cpu_request": 1,
+      "cpu_limit": 1,
+      "threads": 1,
+      "memory": "2Gi",
+      "seconds": 300
+    },
+    "requires": [
+      "scoped-M1",
+      "independent-literal-review"
+    ]
+  },
+  "reducer-check": {
+    "resources": {
+      "cpu_request": 1,
+      "cpu_limit": 1,
+      "threads": 1,
+      "memory": "2Gi",
+      "seconds": 300
+    },
+    "requires": [
+      "verified-preflight"
+    ],
+    "checks": {
+      "center-000": "accepted",
+      "bad-weight": "rejected",
+      "wrong-partner": "rejected"
+    }
+  },
+  "phases": {
+    "kernel": [
+      "verified-preflight",
+      "verified-reducer-check"
+    ],
+    "grid": [
+      "kernel-reviewed"
+    ]
+  },
+  "scheduling": "one independent workflow per row, all ready rows concurrently",
+  "jobs": [
+    {
+      "case": "km2",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "3271912e9c9273832f6ac712b1c06ef17562f13b101f8327832af550349417b4"
+    },
+    {
+      "case": "km2-left8",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "cb15abf50bc833a975aeac33d862bbe7dc119fd232aa2f18feaae8d39f8b1b8c"
+    },
+    {
+      "case": "km2-left20",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "ddb0779288689c8bf6063d197b6003371c0607cdeb758aa408f1281cba028003"
+    },
+    {
+      "case": "km2-left40",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "648513e1ad4e8015d0cbf8a186de01fad3f3442bd33e6ec6a25e148514bd4207"
+    },
+    {
+      "case": "km2-right8",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "a1c295bb4b35100eb9768d4f1d17089b3ab62f709bc1511fcdfafaf052b2eccd"
+    },
+    {
+      "case": "km2-right20",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "121fa4839b0cb2a25e9cf038181cbaba29d8926f2a839605f59cfc8dbe4808ad"
+    },
+    {
+      "case": "km2-right40",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "3b222fa878fac8dea733429e73b49d17d48e934e4324430f275099b689210c14"
+    },
+    {
+      "case": "km1",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "2a70afca1d3133799f963cd4c58ac2be2ca58d453bb66c51eccdd2b23f233e8d"
+    },
+    {
+      "case": "km1-left8",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "d39028c71de80131f85d26cc7ff7f0f29b25f7efbda5f2c1ad5e7b3de8131b59"
+    },
+    {
+      "case": "km1-left20",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "5761d1a94bff7e31e1762c56f95e3fe830141e5770078d35260a12b74fcb44da"
+    },
+    {
+      "case": "km1-left40",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "06853eb8091c53ee168c3456109dbb22a8a051f999105eb3c2b404e47d803022"
+    },
+    {
+      "case": "km1-right8",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "b6660f3107568668bbd82550e5f2ee7653fdbc3bc1316142324547155147f871"
+    },
+    {
+      "case": "km1-right20",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "fed4481b0aebe5a23fcf74f9c3bc8ac87231e9ede8954257713a864ad291f8b7"
+    },
+    {
+      "case": "km1-right40",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "60c9a706039dca117adefed30db2ec9c5c83923a381c61b1c9cfae598dc04fc7"
+    },
+    {
+      "case": "k0",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "c3f144f3b3308e085b6d3e0e934b275edfdeee50bd4aac8c61dd26c36ffde19c"
+    },
+    {
+      "case": "k0-left8",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "435fae6150511b4c9c84e300c8f37af95a381db513b8bc540740a4b43852562c"
+    },
+    {
+      "case": "k0-left20",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "86be6af4c65ff14ed365eb3a158547aeb5255e2816f3e8a4000f9699bea893a5"
+    },
+    {
+      "case": "k0-left40",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "2a8bbb737fb5f5b839e86bc02fc0a0dac78865d976aafe64fd2c3e0c9487d14d"
+    },
+    {
+      "case": "k0-right8",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "e139cf82e4bc295a064e0686ed053b11e9d6bf2bff1b77ececb45fa2e579ccaf"
+    },
+    {
+      "case": "k0-right20",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "811b754e01cd207761cc4895d34acbd20722bae46bb285f3e38c132d81d2e623"
+    },
+    {
+      "case": "k0-right40",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "f7eb49d2f2535d7404b939a21ed7ab128c8b4b859cbb0e745687cf3c85fba35d"
+    },
+    {
+      "case": "k1",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "8ec2df04106f4e09c858ec0284796c68435fe294ecc9bfbf24f5c50f36438b84"
+    },
+    {
+      "case": "k1-left8",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "e3a3d423a13e02a048ca71f18574a1bc71a4f8d22941e799c8a6a9a2b49ec112"
+    },
+    {
+      "case": "k1-left20",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "0d59f7cb9138c03c943f9b15055af3a5d92f4e6272bdf220c4637321d97effbc"
+    },
+    {
+      "case": "k1-left40",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "fc4a9d6a9d80abfedfe111e3f70cadd86417f87dac763f51f3144557b43fa68d"
+    },
+    {
+      "case": "k1-right8",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "198e64ee0cb56b443e37784e0c67d80879acaa87a92996953fe6daca50ac9e67"
+    },
+    {
+      "case": "k1-right20",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "d6c0924fdeaa8d6a6cb1011dd59fa7f33976386bc7d350fad03c611f33bc67f1"
+    },
+    {
+      "case": "k1-right40",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "c08fdf1d1d14f931cc9b50cbc98a6f144ee7b7273bfc5d458bd9065d13ffc816"
+    },
+    {
+      "case": "k2",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "fc1d265994b011eb3017c97bf7d7450705ebf50533eca46c08696fe82c4110d2"
+    },
+    {
+      "case": "k2-left8",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "b4a5c434e916108dba3b3fe9bce4d5c5f8e546eeccf0c2f7198a664a6050b0f0"
+    },
+    {
+      "case": "k2-left20",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "28f3fef6b32a65b52479065e2e225476c89e1eace132f3a868f958ec39e57c12"
+    },
+    {
+      "case": "k2-left40",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "f4fb8d65b1ee205949ac7edf6c02923f1395dcd72e86a720b57e9db8a5c95475"
+    },
+    {
+      "case": "k2-right8",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "bdac9ce209a51589b06b4d6360bd6e1b9c65bf5980784bdea128cdcff4daacdc"
+    },
+    {
+      "case": "k2-right20",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "dfcd45214a4092b7b3b457ad7a599dcd4a88eb1d70345e2bcf0ce68cdd59a751"
+    },
+    {
+      "case": "k2-right40",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "22abeda58e1d0a9783bd120107f8de81963f1896f695d9653186cb270870dbf1"
+    },
+    {
+      "case": "probe-m0p75",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "22bff0f2b75d2cbd18ea7481a274725802fcb7a7d80c691811362056de9d98f8"
+    },
+    {
+      "case": "probe-m0p5",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "1b8b6eb761f7b99d3c930da1995f29b48d9354629816eca494dd9970f0a857a3"
+    },
+    {
+      "case": "probe-0p5",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "34cf7ba0f2b1449b04d992304b734e291e4c5a0b2f66329956b81346432b897b"
+    },
+    {
+      "case": "probe-0p75",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "1ee36f805850d9f725493ddf3f1967729562bd14c4ab1c9f8f4be1a6c08d4159"
+    },
+    {
+      "case": "signed-75",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "371f48fccf14186d64216f4c01426833b6eda98fd6b1068bf105967cca810957"
+    },
+    {
+      "case": "signed-5",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "4a75f0a9799a5c6ba76b7d1fdb88f87f5c222d7a8dbaa1f8017531db39d39597"
+    },
+    {
+      "case": "root-000",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "7cb9368c2ae872d1616c823d8156c4da39cec6020db618d46dec88dd4a8422dd"
+    },
+    {
+      "case": "plane-000",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "b9f91ef9243884191b90c72e3c5a3b2b6b02021c6a0374c1678ed6365440ee50"
+    },
+    {
+      "case": "corner-000",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "fb3e0464baac28b7d363a0f1d094f59a39fb54b9c194edf4785453b12376c3a0"
+    },
+    {
+      "case": "root-001",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "24e770c2f3a68977837f2e149ab6e057119350dbb2e8736316ef7e1b492c4664"
+    },
+    {
+      "case": "plane-001",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "51d02695cb9caa42141b8451f650bd61f978c630239b759d7b8f98fed5bf92c6"
+    },
+    {
+      "case": "corner-001",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "7a3c77d6b2c9a73101fabfae381a264d4cf0f6046cdf3cb1f11f334680fdcdd3"
+    },
+    {
+      "case": "root-010",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "f5dc74f437cb153657998f3e12eee4ac35b4afddd09780ff3ecbfed5fe0d4ee2"
+    },
+    {
+      "case": "plane-010",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "1c3ab0d36006d659dcf05e51b73577ea2f3360ed4e8d4cd9b2190920d74d52f2"
+    },
+    {
+      "case": "corner-010",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "9bd9f3063884c37eb3957b062331661443361aa2f0e2ac8306b01266a83a34ad"
+    },
+    {
+      "case": "root-011",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "0cef5ca728ecdc70c07748c52c5af15bca21fba76b6be51f52019499e0c39d37"
+    },
+    {
+      "case": "plane-011",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "87edab5b0c2216759beb0ad13d5262fb4df09d45bdcb9c34a62acac8dcb68b55"
+    },
+    {
+      "case": "corner-011",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "ffbe0be43736d99281d0adda12793b59ce425ec87fa859e7256ae203504beebe"
+    },
+    {
+      "case": "root-100",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "33d485d9c1ab28e163e01e416592fe585749d4b3e2a8c4bb3e5f74e948bbd4a8"
+    },
+    {
+      "case": "plane-100",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "38a462944d7ff3141f3c924577dc3a2e8d2c69c2f63d9e299d065c69a741deca"
+    },
+    {
+      "case": "corner-100",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "bf3fdf3e2acc9e7d63aaed2b7d59fad491ce4191c3a23bf0b213dd929922435e"
+    },
+    {
+      "case": "root-101",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "dc94d5a4d647b81c374f64a56ac29990ede345caee24cb650773d2ee6ec4f1b8"
+    },
+    {
+      "case": "plane-101",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "e43c11a2a9bfb7b3519057c68db15122201c2e2841084114f8ea9015a10f1106"
+    },
+    {
+      "case": "corner-101",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "1fb97fd148abbc817b20b69de4eea845098bbb2510fb7d565ebcd883a487dcfa"
+    },
+    {
+      "case": "root-110",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "4f248be8c2b2ee3fcfbf736bcc75ce61c9a8e1361918786008e0bf4d4d54b5e9"
+    },
+    {
+      "case": "plane-110",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "596efee007a4604893a813f72d4a968e297606c994ddba21b36185a640f4d852"
+    },
+    {
+      "case": "corner-110",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "46b841255cc201627adec7d848352ca672632de9b71d15fc60aa9b39e5065df6"
+    },
+    {
+      "case": "root-111",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "709ef804d1bcc6594de5408a05905ccc9bd724b7c344b534e54b0e6f4a1a723e"
+    },
+    {
+      "case": "plane-111",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "27ea759fe0d73ed11f70f57e964ebee3412c766187c3bb326d2eca53f510d8d3"
+    },
+    {
+      "case": "corner-111",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "14b63d40fb906f8e20d74396e34a4a16914c3e3196e409c9b50743790452e13f"
+    },
+    {
+      "case": "unequal-000",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "f284560e7b5faf2cc61f006377d294dbe680478e7b110ee68844075916b4d66e"
+    },
+    {
+      "case": "jet-000",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "c4272be6550c02cbc1acd13a256f2d028869de812e0c3d897a5471131671be95"
+    },
+    {
+      "case": "unequal-001",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "8e319783adc8c621c1c565a05f9f500c77e440e0904687458b0bd111c78c4372"
+    },
+    {
+      "case": "jet-001",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "69535a8efabb61d6d3bf74fb057336b99ff84bcf29570bc88139315c51bff79c"
+    },
+    {
+      "case": "unequal-002",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "b784639620c447b163d910f86de07b45013e5fd150e10b3062158b0f803df3a7"
+    },
+    {
+      "case": "jet-002",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "951eb2a2042b58cbed73a3199d2b365cc944a4728335a7b7539196a32f308e26"
+    },
+    {
+      "case": "unequal-010",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "9fcbddd566d3ffb8ce15da8f841e430bb992c91cabb4281b03dace21ec5878af"
+    },
+    {
+      "case": "jet-010",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "c12904048651832bcbedbc3b58cd0f2b30d9b11e51721fa25afb03de7cc82d21"
+    },
+    {
+      "case": "unequal-011",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "c4070029125b01fdaea183ac59f47b40c4fb9d4958f81c92c441311ee714b0df"
+    },
+    {
+      "case": "jet-011",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "3bb2fcd152cd11c2517a72ac586f4c93dc2826222d0f0bd58fef4deb61384e0a"
+    },
+    {
+      "case": "unequal-012",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "475c8200101bb382c69b461b757bca5204f393b79db5837ac38e3662b531c2e5"
+    },
+    {
+      "case": "jet-012",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "e655dabdceaec9e51214add49911a62040f3c21758e459fb4247f38988119941"
+    },
+    {
+      "case": "unequal-020",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "af2baba72a5429e728809b89cf5a91d5570b3d29899281b69eebc209adc848ad"
+    },
+    {
+      "case": "jet-020",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "f238971057a93d2c040a0966e67a33429e6f90f6c4df0827db3e3348f1f304ca"
+    },
+    {
+      "case": "unequal-021",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "48cf2ed5015da89d00b63e3bc47e13365bc1f7428f0a2e8986c364a904bdf642"
+    },
+    {
+      "case": "jet-021",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "66eba179e5627698dc27d4ea6e69620b1b60cc0d83fdef8acab18ed07990070b"
+    },
+    {
+      "case": "unequal-022",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "989d3cccabdd25a9f4deea3bf5e85a5a014f39d9cc1171d5bc020e955e0bca7f"
+    },
+    {
+      "case": "jet-022",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "6ecb040c0f403f375227a50a0bdf089e3e524a513f7c5724f95c82ac039a247a"
+    },
+    {
+      "case": "unequal-100",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "e0c2ee1d28d17abc7fd11fac802cc4ea9c0c4148bc50db512836450802a0526f"
+    },
+    {
+      "case": "jet-100",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "da25a5abe6bb9dab703529c2c11b3985f367753a89a1990827577dbad32c6dfb"
+    },
+    {
+      "case": "unequal-101",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "af3144fb5f875931f4ebf30c0d02efa7e147368a912c747ccd715055eefaa6b3"
+    },
+    {
+      "case": "jet-101",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "9b82997bdc36c1148db3b4a645a51a6bdad118743c41342c1700acd9594d58ee"
+    },
+    {
+      "case": "unequal-102",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "cb2034830e37f00b218eb8f9a01cef2fae68072d9b6e2472ec3391b2498e9556"
+    },
+    {
+      "case": "jet-102",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "5c3c96fb9f2105efc59b0aa1bb2ba9610d47aeef90b8dc1ff908f67d9cb6c856"
+    },
+    {
+      "case": "unequal-110",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "ff1809939ff0c14bd7e4d109d860fa7f9575ca6e1a49dbd40721c5d7194c72ed"
+    },
+    {
+      "case": "jet-110",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "5f0d1ecf09fd45af4e43ad43a0923ed8c79de72cc01ff85ac6a96c7a7ff5f4de"
+    },
+    {
+      "case": "unequal-111",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "aec4bbdb5d3ed0521c2eec23d3e31c5aa49f1eba1bdae6ef731e6d47cace3e2f"
+    },
+    {
+      "case": "jet-111",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "333f5d0c343e20b30f00f24fdffeb5418edb0e0899b9f887c8114ed0b6cc2b91"
+    },
+    {
+      "case": "unequal-112",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "25b2d95feb4e78f5faeff891539855bf719ff72a44768cfb04801ec0a50172a6"
+    },
+    {
+      "case": "jet-112",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "4feea097e5d0f845432ea598f2dc9c0a4f4411619519c7541957707aa9001920"
+    },
+    {
+      "case": "unequal-120",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "10a9fd8aad0474c593901c760b53a35fb41caa728ec86b974a0f1c8803a28233"
+    },
+    {
+      "case": "jet-120",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "79879402b3ff43300afe6b584ade2553b77149917a2411ecf4d74314df2f9d4d"
+    },
+    {
+      "case": "unequal-121",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "df6978e5f16008c2c12c91a1d5039ba9273b6bfc77b20fd4fdd0df1ef653e1e3"
+    },
+    {
+      "case": "jet-121",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "618f934add49e13aea6c70ee3a0b34b460e0ee428ef2ac76aa04b02233c4e523"
+    },
+    {
+      "case": "unequal-122",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "9c3ef7c0f9b207390d2b93250bc8d4380dfc2bb257c555bb6f9c54e0e27a486a"
+    },
+    {
+      "case": "jet-122",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "e1de13c42288dfccb2e7498c57761f3af379964f19e2e5396c3f1b1f821aa34c"
+    },
+    {
+      "case": "unequal-200",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "e2b2ee35dda4b8c827dbcc18955f940b03ff93b6466c0e6a13f9a3870e9a379f"
+    },
+    {
+      "case": "jet-200",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "b2fea403f59603c3ce8873704bc3784710fd813d75105ba96c334ef62b33eeaf"
+    },
+    {
+      "case": "unequal-201",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "ddfc05082243bda0b5da5b63c07ef2caddfcaec29d8fbc3d713a52e7385fefe3"
+    },
+    {
+      "case": "jet-201",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "0a54eed6a11397d862d6ea2c4bb5e78c4a5534837e571a472c1f0f4998b85ceb"
+    },
+    {
+      "case": "unequal-202",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "a0897c9ffceb987728b6a71bdb9044231c9785ebae7a76a1b5aea1c7f24c31fa"
+    },
+    {
+      "case": "jet-202",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "cd1607c3fa9235becaec2d95aad8a3fc087d66665bd5a2e0e94ece2b97ce8888"
+    },
+    {
+      "case": "unequal-210",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "40bc2d2b905f34c5e25f1bca04a00c0359aa2cef4cd232786065e75fab2d84ca"
+    },
+    {
+      "case": "jet-210",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "a93ea2313bb600791933f7e96d855d3efb44d8442c9071183691ff6a9dd1194c"
+    },
+    {
+      "case": "unequal-211",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "d71be9e95f0ef28eefff86aeac2fc7bc24954ceed9f2e7f83dc14e83b9f0ff5a"
+    },
+    {
+      "case": "jet-211",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "8fa059412c1cb61c44185fa29a0c369ea33a968a1181c17cb2ff9c253187f807"
+    },
+    {
+      "case": "unequal-212",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "7608d673d0b88ee0ccfe5fabeb27405953d8328d16a659fea497f57751edec1a"
+    },
+    {
+      "case": "jet-212",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "1fcd4aac9249e0401a28325b77aac303f6fc878fd0725b6091b0f157ad0b3c4e"
+    },
+    {
+      "case": "unequal-220",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "406eb7f85b65d6002ca061f13a2cae6f06021a98f93523831508edfccbdc8e76"
+    },
+    {
+      "case": "jet-220",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "54ae598f5e0ed70e960a479df9ed3b7c4eb5245248f9bdf89642474325ba0210"
+    },
+    {
+      "case": "unequal-221",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "54a486957c8567848fd0aa4cd7c43cdc179d05327ede58d06384e0dd35dff0b8"
+    },
+    {
+      "case": "jet-221",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "60770dfe43a58b5e877df166e53595a3b5ac5bea7ac7b1604ec64ee377b18b92"
+    },
+    {
+      "case": "unequal-222",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "2e40b75fe95d2e04d1f7dd9a07fd3c1ea19e6bd7fc1950ea8904a4eb99f70a04"
+    },
+    {
+      "case": "jet-222",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "53a1b2a9657582b2c8b8b2f72bdbedaa8264f2f729faa91b79e8c330761a5ed7"
+    },
+    {
+      "case": "bad-nearest",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "e802e0b4c8e881062f5b6729773e52b7230d0c501ac7190460ca626a6947611c"
+    },
+    {
+      "case": "bad-unsigned",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "5d917a255197de56317a849315b3fcef8049cb6fcab715723aa95efe38f850c3"
+    },
+    {
+      "case": "bad-deduplicate",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "1b38715c4a48d6ef481f22b8f05750bb756fbd21cc1bf26c9fa6989d7706037c"
+    },
+    {
+      "case": "bad-unpaired",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "856c09c7de92addd79d6ff0cd741c62926c69c9918f90b3d369da034df8275b6"
+    },
+    {
+      "case": "bad-unequal",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "05b8e286283ce8d332e6970810d91955ffe642d0c49f4bc5fce8b1aec8d5de39"
+    },
+    {
+      "case": "bad-endpoint",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "97f306a32b058e112dac266cac12a254624fab3d54c85c96c2ea10552049c9f5"
+    },
+    {
+      "case": "bad-odd-gradient",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "d8dd3fcf98103828903362a1755764ef8699db8f47a5efdf230daacaa42ee646"
+    },
+    {
+      "case": "bad-even-gradient",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "a66e3288da24be18adaa239a44185f41ef90a023f262f7cae86a549928f3fa59"
+    },
+    {
+      "case": "uncertain-minus",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "cf014296bc89943f2ebf9c2bd5247eb0809d1ee82b3502ec51bd0051eb8724ce"
+    },
+    {
+      "case": "uncertain-plus",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "c2cb741d8546c9d79e2f407d01959f5390582e48e890595ad0df69f8b7c8456d"
+    },
+    {
+      "case": "center-000",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "35ce62cb8b77587310d24864046b486680c58429d35076bab5fc1f9ffe817684"
+    },
+    {
+      "case": "bad-bound-beta",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "a26e224e3c6e987a1d86647fe01a1bb5c5c30407c99f21fdf114a05209a3b026"
+    },
+    {
+      "case": "bad-bound-d",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "8cc74d969a9602200d4b6a9c11aa69e28bb03fbda9f3f687b3bf96ead48fdf26"
+    },
+    {
+      "case": "bad-bound-n",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "cd8a495e0be5295932b91d9d8cc772fef5c72cce2851ee93bbefe834b7c20a49"
+    },
+    {
+      "case": "underflow",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "395eb29a770fae8547508d3900b0eed76306eb9d9fc492b6085f8c2006e69130"
+    },
+    {
+      "case": "empty",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "3b59196f1adb19a50e375b79476e780592f31d8537aab340d1de949f3fd5a17f"
+    },
+    {
+      "case": "uncertain-d",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "51c4502f602e276f135fb566587292160bd60263d7d018807ab7e1ae98d4823a"
+    },
+    {
+      "case": "plane-as-real",
+      "phase": "kernel",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "d14dda871ea7549d7636dbcbf266a9fe3c7aa8afdd1073e1d8a23d2d09af8d2f"
+    },
+    {
+      "case": "hermite-x-lower",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "bc477110d6f111f11530a8a84619e9b325885edd438be7280ddf300fd15c0449"
+    },
+    {
+      "case": "hermite-x-left",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "14e97feb16af5f41a86d8ce4e7b3c766e5a27746704b1d22a76f1baa3d55563a"
+    },
+    {
+      "case": "hermite-x-right",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "99537806f75bd2d275bba3db6215f200c438c048e4d83bcc78e7c350db7ba8dd"
+    },
+    {
+      "case": "hermite-x-upper",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "acb81688ae72fd0abff5a63f62cea90e613580ed990e79715b36d3b748951453"
+    },
+    {
+      "case": "hermite-y-lower",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "df21159d11bd8bfa12758f3a8f80457cde8d23b0facf50053260a910d0044273"
+    },
+    {
+      "case": "hermite-y-left",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "180f07eb5092363f12a7fe8120c85dc35c06f77fa686fb6242cd837d93b869cc"
+    },
+    {
+      "case": "hermite-y-right",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "ed8038de9ff9dbe0cdc8d1be55c683da8ae360f3036dde9e62bf2e009ae4bbac"
+    },
+    {
+      "case": "hermite-y-upper",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "1a1596ce8c98af11eaa5bd47fec8d2000cbc49a0cfa877fd8f02ee12b7da6cbb"
+    },
+    {
+      "case": "hermite-z-lower",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "19971695121204dc833c39e1a2ca3910587701b7fe2bdaaaa3088842cb885e3d"
+    },
+    {
+      "case": "hermite-z-left",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "d303e0b9a39178e163951c63db73f05aef256f425bec9e74b4e674bc26fb22e3"
+    },
+    {
+      "case": "hermite-z-right",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "bf54d5dce4b6c306d912f87bc1cf13ed23c54c350561b84046000b1af5250f2b"
+    },
+    {
+      "case": "hermite-z-upper",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "74914731af766bd9c177020e4694790c9c1e47a1ea3d0f59959268abcd520333"
+    },
+    {
+      "case": "reorder",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "40f67f8d5fd5ba47d5607fa937fcd7d00d020f2b1015721a88fe14b8cd60f11c"
+    },
+    {
+      "case": "boost-a",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "53d66ccc6eed02464a532313d689d339e6387c7d0dc238b755fccacea34a5129"
+    },
+    {
+      "case": "boost-b",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "32de906e052b4c820859f67d1aff68ce555530f5925a3160a14c0617f787337c"
+    },
+    {
+      "case": "covered-4",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "f1e1d253a91dba196db559daf3265e53015a372852750d306f35d4a4ebf77d8f"
+    },
+    {
+      "case": "covered-8",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "28b858e3b2a6ab4d6f431e689fb1cbd91c900475851c7de8d83386ec494736e6"
+    },
+    {
+      "case": "covered-16",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "48e0252ee96820c3d7e0e5633249aedd339c4962e2637357d1487b5de4ed9eec"
+    },
+    {
+      "case": "fallback-algebra",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "79f43a4c765bee914391e136e0e7c251ee65e6409750bc1e34da0c34e143f797"
+    },
+    {
+      "case": "fallback-restart",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "d331f2bc76b971357aebbd0139bba1ca8aa157c51f4554a38b9825629b909ac9"
+    },
+    {
+      "case": "fallback-physical",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "9f91f68811a8bc8a666dc4882d936f0ac4fb279dfc339bde0a98387b5eaa96bc"
+    },
+    {
+      "case": "stale-kernel",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "8ddcce8e69ef1fb8b209f55f7f04920f0925deb32a688930813ada8a77cd065a"
+    },
+    {
+      "case": "stale-qr",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "475d5d4a6cd545e3e9c425a139631635fc4a0d06289bfb626753481fad3eb010"
+    },
+    {
+      "case": "stale-stage",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "71a601aa2c56b933294b97431cb888eef63af6e3a1378649c9c76bcfb244cdbf"
+    },
+    {
+      "case": "stale-geometry-epoch",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "7431708228a5023eee0f320aacda14fc68acb69855fc35bd090217b279113cf0"
+    },
+    {
+      "case": "stale-state-epoch",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "9b342ad17b86026135c2061e1b70f4a6110fafd5a04c5654d29cd5e61284ee3f"
+    },
+    {
+      "case": "stale-source-epoch",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "879e6c34d509931c27621c0aba0ca18e7a1beba3ef8915b714c9791541c875bc"
+    },
+    {
+      "case": "stale-active",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "c38e01f9fc57d320143a5605c76765067f39c689148d5c5b4b97982d6e4306eb"
+    },
+    {
+      "case": "stale-anchor",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "d1e0aca20e93bef8960f29f7b2b11d5e639eeb1dd51c1e3535e53fc55b473156"
+    },
+    {
+      "case": "stale-time",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "a2a365cc0cd2ab5bba4f3e53b78a42bc6da6410204f0a1db025cd16c0a19bafc"
+    },
+    {
+      "case": "stale-source-sha256",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "b06ea04e35e499757e1f28b0d58a6649a4f299c16b056bc230750c78e57a85ff"
+    },
+    {
+      "case": "stale-sorted-owner-map-sha256",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "3afec59edc081af4fde3439786edeae952ba693f4bd033d7f53a40bb82d0feb0"
+    },
+    {
+      "case": "stale-chart-sha256",
+      "phase": "grid",
+      "resources": {
+        "cpu_request": 1,
+        "cpu_limit": 1,
+        "threads": 1,
+        "memory": "2Gi",
+        "seconds": 300
+      },
+      "case_sha256": "b706556ddc25f51514037e43b24b8e7efd781f81ee8c10c4839d0fef7efb1562"
+    }
+  ]
+}

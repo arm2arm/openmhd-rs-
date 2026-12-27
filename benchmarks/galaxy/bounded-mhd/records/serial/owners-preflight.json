@@ -1,0 +1,10 @@
+{
+  "build": {
+    "job": "oc3-o1build0539e31-build.1",
+    "status": "finished",
+    "started": "2026-12-27T11:02:49",
+    "ended": "2026-12-27T11:07:16",
+    "progress": "72e537f9cef2fd7cf6b3f8763b93c8ba63b1dba47514f4f1d9ddf542a97ceb97  observations\n4294967296\n0539e31fd8e44ac2d15d7d063fc9d77cf46d84c2\n48f49224892dc19c34c5c74c2d62aa7b68dd53435d1b2891e748606286843407\ntwo_rings: test\nfour_rings: test\nsix_rings: test\nradius_is_not_a_traversal_cut: test\ncapacity_keeps_the_complete_diagnostic: test\ntarget_planes_and_corner_basis: test\nopposites_and_diameter: test\nbad_graph_and_domain: test\nverified\n",
+    "receipt": "Sun Dec 27 11:07:10 AM UTC 2026\nx86_64\nmax 100000\n2a13c39a2ff87ee2a800f103619153797e6ffb808309250d1ab47b89f987cae8  solver\nSun Dec 27 11:07:10 AM UTC 2026\nstatus 0\n"
+  }
+}

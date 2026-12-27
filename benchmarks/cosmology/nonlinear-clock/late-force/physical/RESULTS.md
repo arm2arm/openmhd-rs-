@@ -45,7 +45,7 @@ Python preflights and nine independent measurements. The solver was
 built from `5d98476e05`. The [reader](reduce_physical.py) checks the
 nine native tables, previous references, exact catalogue and all
 translations. See the [replay command](PROTOCOL.md#execution).
-The [signed samples](samples.json.gz) and packet digests are retained
+The [signed samples](../../../../RAW_OUTPUTS.md) and packet digests are retained
 here. The complete force tables remain in the REANA workspaces as
 `forces.csv.gz`.
 

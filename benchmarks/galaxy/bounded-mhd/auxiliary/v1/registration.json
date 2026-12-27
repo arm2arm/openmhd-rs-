@@ -1,0 +1,103 @@
+{
+  "schema": "openmhd.b-aux-kernel.v1",
+  "baseline": "48d2cd14947e437cdcbb8f5066093c63f623e497",
+  "sources": {
+    "docs/galaxy/BOUNDARY_MHD_SPEC.md": "2d5c189ab185f9e7db753fea344eb087efee7bf45163916cdf2f431869c2c14a",
+    "docs/galaxy/BOUNDARY_MHD_KERNEL_REVIEW.md": "49f46b2979a66792ae2d9db66f7683e4b044f86022b75a8bfe51e60126adb805",
+    "docs/galaxy/BOUNDARY_MHD_DESIGN_REVIEW.md": "94a6ad765b33ee9347a48f2f906a33d91ed72fc5818975f102da9f69c6039085",
+    "docs/galaxy/BOUNDARY_MHD_REVISION_REVIEW.md": "aa82834ddb52fbc20f8efd0e77bd457a8208b04d6ec655f30361d96342d04eb6",
+    "docs/galaxy/boundary_mhd_sources.json": "51270f1b9356745942a0bc2cf231f754b1c4c244bc63882ac7a86ee6244b0fd0",
+    "docs/galaxy/boundary_mhd_kernel_review_sources.json": "6611d96939bee161d549efc0ee2cd4197135289d274cf65a163e58404293b907",
+    "docs/REANA.md": "84d0086448acf67adf82c89e926e9d35e469e59cb544c635bc5df9af543f5978",
+    "tests/reference/m1_final_acceptance/acceptance.json": "274b4af78a3b0a3845e8210825c3a1b573df4bdfac9a1d305f7d3a7f05d8eebb"
+  },
+  "scope": "author registration only, non-evolving algebra, independent review pending",
+  "kernel": "anchored-even-beta3-v1",
+  "qr": "boundary-qr-frobenius-v1",
+  "profile": "box-conducting-slip-relative-v1",
+  "images": "O7-complete-strict",
+  "root_policy": "whole-grid-halving",
+  "jet_policy": "shared-centered-xyz",
+  "L": [
+    "0x1.0000000000000p+0",
+    "0x1.8000000000000p+0",
+    "0x1.8000000000000p-1"
+  ],
+  "X0": [
+    "0x1.0000000000000p-1",
+    "-0x1.0000000000000p-2",
+    "0x1.0000000000000p+1"
+  ],
+  "W": [
+    "0x1.0000000000000p-2",
+    "-0x1.0000000000000p-1",
+    "0x1.0000000000000p-3"
+  ],
+  "t0": "0x0.0p+0",
+  "time": "0x1.0000000000000p-1",
+  "stage": "old",
+  "geometry_epoch": 11,
+  "state_epoch": 13,
+  "source_epoch": 15,
+  "source_sha256": "1b0000fd111a67688feb00caa327ce694e9036d4df7fddcd3d7458513833ef22",
+  "seed": null,
+  "nominal": {
+    "a": [
+      "3/10",
+      "-1/5",
+      "7/10"
+    ],
+    "widths": [
+      "1",
+      "3/2",
+      "3/4"
+    ],
+    "offset_fraction": [
+      "1/4",
+      "1/3",
+      "2/5"
+    ],
+    "y": [
+      "11/20",
+      "3/10",
+      "1"
+    ]
+  },
+  "jet_axes": {
+    "normal": [
+      0,
+      1,
+      0
+    ],
+    "tangential": [
+      1,
+      2,
+      3
+    ],
+    "amplitude": [
+      1,
+      2,
+      3
+    ]
+  },
+  "tolerance": "1/1000000000000",
+  "kernel_scales": [
+    1,
+    1,
+    1
+  ],
+  "algebra_tolerance": "1/10000000000",
+  "image_box": [
+    -4,
+    4
+  ],
+  "word_order": [
+    "CellId",
+    "mx",
+    "my",
+    "mz",
+    "sx",
+    "sy",
+    "sz"
+  ]
+}

@@ -9,7 +9,7 @@ There is no release for the expanding sheet.
 ## The incomplete history
 
 The last accepted boundary was at t = 0.038360595703125.
-The [native output](rows/collision-256-16.txt.gz) contains all
+The [native output](../../../../../RAW_OUTPUTS.md) contains all
 1,257 accepted step summaries and 20 saved states. The last saved
 state is at step 1,152. Through the accepted prefix the largest
 total energy error was 9.33 × 10⁻¹⁵ or less. Pressure stayed above

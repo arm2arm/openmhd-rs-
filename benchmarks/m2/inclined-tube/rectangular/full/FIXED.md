@@ -64,7 +64,7 @@ discrete seed, divided by 10⁻³, was 0.01014. The [three-motion
 decision](PROTOCOL.md) requires the separate comoving and boosted runs.
 The single-motion report leaves that decision unset.
 
-From this directory, replay the [complete compressed fixed states](rows/fixed-32.txt.gz)
+From this directory, replay the [complete compressed fixed states](../../../../RAW_OUTPUTS.md)
 with the standard library. The byte comparison uses the original
 CPython 3.9 interpreter. The plot uses Matplotlib.
 

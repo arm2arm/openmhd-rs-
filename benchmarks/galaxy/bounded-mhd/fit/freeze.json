@@ -1,0 +1,35 @@
+{
+  "schema": "openmhd-bounded-fit-v1",
+  "status": "author proposal, unexecuted, independent review required",
+  "baseline": "48d2cd14947e437cdcbb8f5066093c63f623e497",
+  "sources": {
+    "docs/galaxy/BOUNDARY_MHD_SPEC.md": "2d5c189ab185f9e7db753fea344eb087efee7bf45163916cdf2f431869c2c14a",
+    "docs/galaxy/BOUNDARY_MHD_KERNEL_REVIEW.md": "49f46b2979a66792ae2d9db66f7683e4b044f86022b75a8bfe51e60126adb805"
+  },
+  "profile": "relative-local-quadratic-adjoint-v2",
+  "qr": "boundary-qr-frobenius-v1",
+  "chart": "stationary conducting slip, zero imposed mean, dimensionless, mu0=1",
+  "epochs": {"geometry": 17, "state": 29, "source": 0, "time": 0, "stage": "fixed"},
+  "support": [[2,4],[4,6],[6,8]],
+  "capacity": 256,
+  "diameter_over_h_max": 8,
+  "surplus": {"A": 6, "phi": 2},
+  "tolerance": {
+    "rho_min": "1e-10",
+    "kappa_F_max": "1e8",
+    "algebra_floor": "1e-10",
+    "algebra_eps_multiplier": 64,
+    "trace": "1e-10",
+    "baseline_and_order": "1e-12",
+    "adjoint_and_energy": "1e-12",
+    "min_active_diagonal_ratio": "1e-14",
+    "screening": 1,
+    "oracle_internal_scaled": "1e-45",
+    "diagnostic_singular_ratio": "1e-14"
+  },
+  "runtime": {
+    "mpmath": "1.3.0", "decimal_digits": 90, "interval_digits": 120,
+    "cpu": 1, "memory_GiB": 4, "seconds": 900,
+    "threads": {"OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1","RAYON_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1","VECLIB_MAXIMUM_THREADS":"1"}
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "archive_sha256": "c3a0540db1f7f13fff06a4b2a6077cf9e0fece30bd144c5deecfdccb005bfbee",
+  "cases": {
+    "om-fit-4b4a48cd-adjoint-cube27-variable.1": [
+      "map",
+      "54651d12cdc69a4b9815c321f7382047aadf8b26c5f16f7a2f4b777c6e1bc208",
+      "05e2d00bacd97cc7061fca7b3d396049062ac718b907aa110b48087cf11571a7"
+    ],
+    "om-fit-4b4a48cd-adjoint-cube27-zero.1": [
+      "map",
+      "c6890eba655d7f7246b2dfbbb04e4b72062e3972b76678347cdec0c12a39db16",
+      "be5784df6150b506956c8baf5bda7526b95535b44c2b68df0354dc173b8d656e"
+    ],
+    "om-fit-4b4a48cd-adjoint-graded8-variable.1": [
+      "map",
+      "b0387ff770451fde526ddd155c8c77eefa1f65243a4344d2ed7b3bfcad624562",
+      "f6c2095d033fa004db14dbc94ec8a4568787b3e5c7962c3f661f1193f9f0ec49"
+    ],
+    "om-fit-4b4a48cd-adjoint-graded8-zero.1": [
+      "map",
+      "ea8ba746eb2aa051abe9766528d9941d5780bcf868efc53f670e5e7c00af8048",
+      "0ca914538a3043c7f5e2abe101337ebac9bdd8f0a78dc00bddfb678a27dffb4a"
+    ],
+    "om-fit-4b4a48cd-adjoint-unit8-variable.1": [
+      "map",
+      "6145acccd74e18b5943900e97300cf35cca7330a5a1daf20d35968e34c41f1aa",
+      "3b7d8cb87032829ad68e42ae1409b03181a2eee730db01a9987a6d412884ade6"
+    ],
+    "om-fit-4b4a48cd-adjoint-unit8-zero.1": [
+      "map",
+      "5c12fc190391cb97c32ec701d9aba54892f3b02a255ba7b3620e748d5978ace1",
+      "e77c023e284e0270fd8502db63b47c9e859f0677bd6313d2911397a8d5cab353"
+    ],
+    "om-fit-4b4a48cd-control-column-active.1": [
+      "admissible",
+      "652c5e1ee306a2420d1d66a4dde5a5a7e82bf079bf3e62e6bbbd21bfb0592102",
+      "21d89889cec2f88db8a5dcc3295ce596b63e855b9fb051f59be424d5c24458bb"
+    ],
+    "om-fit-4b4a48cd-control-column-bad-rhs.1": [
+      "zero-column-rhs",
+      "42f0b30c8cfe5b2729dd863ab61ddb7099deaa12e23d19905512769980a31c1b",
+      "93527e75b66537c083140072d2e931d5dd4cbd93427923cc98a8e1364fb2118c"
+    ],
+    "om-fit-4b4a48cd-control-column-near.1": [
+      "UnresolvedProjectionObservable",
+      "47f9caf11105c1f4b15983cc13442f8ba9c7c3454d8fb9c88e37ba6116a39518",
+      "6a0cc0476e8d8a19851847e425147138e6497608e1a9590a5264fb3321d1e415"
+    ],
+    "om-fit-4b4a48cd-control-column-zero.1": [
+      "admissible",
+      "243be78d64aa17be34d5831f778f6b1e5968af70d7b5ec56a6e639a9298ae3d3",
+      "1dd8e5fc43e182332dfed0af559f451ae921b88017ae9da33e859f3923382130"
+    ]
+  }
+}

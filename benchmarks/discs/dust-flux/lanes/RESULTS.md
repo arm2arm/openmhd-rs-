@@ -35,7 +35,7 @@ these means by less than 4×10⁻¹³. A single time average hides the reversal.
 
 Both signed RMS errors decreased. The null met its absolute 10⁻⁷ limit
 but grew on refinement. Each fine observer bin combines two planes.
-In the [fine null capture](logs/null-122.txt), within-plane |C| stayed
+In the [fine null capture](../../../RAW_OUTPUTS.md), within-plane |C| stayed
 below 4.6×10⁻²⁴. With f the first plane's volume fraction, the between-plane
 term f(1−f) Δρd Δw reached −1.1057934×10⁻¹⁸, accounting for the peak
 apparent Dz. The maximum scaled discrepancy between reconstructed and

@@ -1,0 +1,10 @@
+{
+  "build": {
+    "job": "oc3-qrpre6a00961-build.1",
+    "status": "finished",
+    "started": "2026-12-27T11:38:40",
+    "ended": "2026-12-27T11:43:07",
+    "progress": "887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  observations\n4294967296\n6a0096121050be9e517b44d387ffe4d9c16a6d3e\n8f80878569087d26d2b0f76cc93b822d07e0ab84c7c5a0b1d5ccebd49494216f\nthree_d::bounded::qr::tests::identity_and_completion: test\nthree_d::bounded::qr::tests::tiny: test\nthree_d::bounded::qr::tests::condition: test\nthree_d::bounded::qr::tests::rank_ratio: test\nthree_d::bounded::qr::tests::scaled_fit: test\nthree_d::bounded::qr::tests::repivot: test\nthree_d::bounded::qr::tests::zero_scale_and_rank: test\nthree_d::bounded::qr::tests::decision_edges: test\nthree_d::bounded::qr::tests::unsupported_inputs: test\nverified\n",
+    "receipt": "Sun Dec 27 11:43:00 AM UTC 2026\nx86_64\nmax 100000\n1dc74f1f796a570ce0b41e5e6c2e27ef2e67f4e1c676ea80605a71afeffd3aa8  solver\nSun Dec 27 11:43:00 AM UTC 2026\nstatus 0\n"
+  }
+}

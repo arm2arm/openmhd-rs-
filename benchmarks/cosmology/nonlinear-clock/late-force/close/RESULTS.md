@@ -44,7 +44,7 @@ The [geometry manifest](targets.json) was frozen at `f894563b` before
 the two direct sums. The [REANA receipts](logs/provenance.json)
 identify the three selection controls and twelve force jobs. The
 [report](results.json) retains signed biases, absolute and relative
-errors and the original packet digests. The [compressed samples](samples.json.gz)
+errors and the original packet digests. The [compressed samples](../../../../RAW_OUTPUTS.md)
 store both reference vectors and all nine native vectors for each ID.
 Use the [registered commands](PROTOCOL.md#execution) and the existing
 native packets for a full replay. Write the sample file to a fresh

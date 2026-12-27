@@ -1,0 +1,38 @@
+{
+  "build": {
+    "workflow": "oc3-laypre28fb1e2-build.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:27:48 AM UTC 2026\nx86_64\nmax 100000\n002af8f031560ac1b231243c754e6b8303e838c87933de23ab4eb086a6cc7f35  solver\nSun Dec 27 10:27:48 AM UTC 2026\nstatus 0\n",
+    "progress": "28fb1e2e2783698c55f4b44badb8f0fabc93a4e1\n8eaf77fbaff250f8b73413894e65cfb415a98d6d00e450c6c822f919271863a0\ne6e2aa6d8668ca0a6b2dcbcdeb258ad96939ab9fe6bed0f4d36ee6cd5fcfeea5  galaxy_sim\nmodels::layered::tests::inner_buffer_has_twenty_eight_positive_slabs: test\nmodels::layered::tests::fractional_edge_does_not_create_a_sliver: test\nmodels::layered::tests::exact_cost_or_rejection_before_sampling: test\n0d738097e596d739b84190e03af1a7aa68928b0b4270bb34862dfc17bacaed05  layered\ninvalid_start_does_not_change_any_population: test\nf357d89f5d7f591a224c895fe5a9fdd3f9dd4318467fd28b9c22710f5e8976ab  full\nwhole_sample_preflight: test\nverified\n"
+  },
+  "buffer": {
+    "workflow": "oc3-laylib28fb1e2-buffer.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:30:16 AM UTC 2026\nx86_64\nmax 100000\ne6e2aa6d8668ca0a6b2dcbcdeb258ad96939ab9fe6bed0f4d36ee6cd5fcfeea5  solver\nSun Dec 27 10:30:16 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::layered::tests::inner_buffer_has_twenty_eight_positive_slabs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s\n\n"
+  },
+  "edge": {
+    "workflow": "oc3-laylib28fb1e2-edge.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:30:20 AM UTC 2026\nx86_64\nmax 100000\ne6e2aa6d8668ca0a6b2dcbcdeb258ad96939ab9fe6bed0f4d36ee6cd5fcfeea5  solver\nSun Dec 27 10:30:20 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::layered::tests::fractional_edge_does_not_create_a_sliver ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s\n\n"
+  },
+  "cost": {
+    "workflow": "oc3-laylib28fb1e2-cost.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:30:18 AM UTC 2026\nx86_64\nmax 100000\ne6e2aa6d8668ca0a6b2dcbcdeb258ad96939ab9fe6bed0f4d36ee6cd5fcfeea5  solver\nSun Dec 27 10:30:18 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::layered::tests::exact_cost_or_rejection_before_sampling ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s\n\n"
+  },
+  "atomic": {
+    "workflow": "oc3-layint28fb1e2-atomic.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:30:11 AM UTC 2026\nx86_64\nmax 100000\n0d738097e596d739b84190e03af1a7aa68928b0b4270bb34862dfc17bacaed05  solver\nSun Dec 27 10:30:11 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest invalid_start_does_not_change_any_population ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.03s\n\n"
+  },
+  "sample": {
+    "workflow": "oc3-laywhole28fb1e2-sample.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:31:10 AM UTC 2026\nx86_64\nmax 100000\nf357d89f5d7f591a224c895fe5a9fdd3f9dd4318467fd28b9c22710f5e8976ab  solver\nSun Dec 27 10:31:19 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest whole_sample_preflight ... original_kinetic=8.74382438942250701e3 original_Lz=5.75084831845616122e2\nbodies=1275000 bodies_sha256=8d52ab3d96039b1982f536bf87d4eeedcc348fdbbc6b13b0c7c10cf336251867\ncolumns=35272 core_columns=27768 extended_columns=5940 extended_mass=9.40945989759796905e-4 fine_sites=1555008 disc_sites=2181464\ngas_sha256=5e9a8dcef111a2ec266bf0e64b4317a837472c71d153d11844f4cf50377efdfd mass=5.00000000000000111e-1 metals=5.00000000000000097e-3 momentum=[0.0, 0.0, 0.0] heat=1.08000000000000043e2 kinetic=8.74371149674836488e3 Lz=5.75193057264548088e2\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 8.24s\n\n"
+  }
+}

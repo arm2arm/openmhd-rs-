@@ -81,7 +81,7 @@ field is 1.41 × 10⁻¹⁴ in code units.
 The [five controls](controls/provenance.json), [three reference jobs
 and comparison](rows/provenance.json) passed on REANA. The archived
 stdout hashes, Python source hashes, three reference input hashes
-and all 30 ledger hashes agree. The [full comparison](rows/comparison.txt)
+and all 30 ledger hashes agree. The [full comparison](../../../../RAW_OUTPUTS.md)
 reproduced exactly for both methods on all grids. From this directory,
 supply the raw JSON records under the filenames expected by the reader.
 

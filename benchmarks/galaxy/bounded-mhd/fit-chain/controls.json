@@ -1,0 +1,11 @@
+{
+  "scalar": ["scalar", "pass"],
+  "vector": ["vector", "pass"],
+  "interior": ["interior", "pass"],
+  "thin": ["thin", "pass"],
+  "z-width": ["scalar", "reduced.positive:size.0"],
+  "z-score": ["vector", "reduced.score:size.0"],
+  "wall-order": ["vector", "constraints.score:size.0"],
+  "owner-order": ["interior", "reduced.score:unit.1.1"],
+  "thin-rounded-weight": ["thin", "reduced.disjoint:size.0"]
+}

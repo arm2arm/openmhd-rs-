@@ -60,10 +60,10 @@ Integrals use composite Simpson weights (1, 4, 2, …, 4, 1) times
 
 | γ | History | r_D | r_V |
 | --- | --- | ---: | ---: |
-| 2 | [32²](rows/g2-32-wave.txt) | −0.039185 | +0.044518 |
-| 2 | [64²](rows/g2-64-wave.txt) | −0.003124 | +0.007919 |
-| 5/3 | [32²](rows/g53-32-wave.txt) | −0.034849 | +0.030392 |
-| 5/3 | [64²](rows/g53-64-wave.txt) | −0.004129 | +0.005969 |
+| 2 | [32²](../../RAW_OUTPUTS.md) | −0.039185 | +0.044518 |
+| 2 | [64²](../../RAW_OUTPUTS.md) | −0.003124 | +0.007919 |
+| 5/3 | [32²](../../RAW_OUTPUTS.md) | −0.034849 | +0.030392 |
+| 5/3 | [64²](../../RAW_OUTPUTS.md) | −0.004129 | +0.005969 |
 
 Repeating the sums with every other sample changes each entry by less
 than 10⁻⁶. These are differences in projected wave evolution, distinct

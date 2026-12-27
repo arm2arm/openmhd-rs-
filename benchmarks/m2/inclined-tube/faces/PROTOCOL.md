@@ -40,7 +40,7 @@ for thermodynamics, geometry and the budget, with positive density
 and pressure, scaled total changes ≤ 10⁻¹⁰, scaled mean field and
 projection residual ≤ 10⁻⁹ and relative GCL defect ≤ 10⁻¹². Require
 each initial cell record and all Drift frames and predictor and
-corrector diagnostics to match the corresponding [fixed crossing](../crossing/fixed.txt.gz)
+corrector diagnostics to match the corresponding [fixed crossing](../../../RAW_OUTPUTS.md)
 within 10⁻¹¹ absolute per number. Require identical bytes from frame
 zero to the end of frame 64 between both lengths of each new profile.
 

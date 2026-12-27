@@ -258,6 +258,8 @@ depend on those outstanding requirements.
 
 From the repository root, use Python 3.9 or later for the packet
 check and the compact matched-box replay.
+First [download the large raw outputs](../RAW_OUTPUTS.md), which are kept
+outside Git.
 
     python3 -B benchmarks/roadmap-20261227/verify.py
     python3 -B benchmarks/roadmap-20261227/replay_recent.py

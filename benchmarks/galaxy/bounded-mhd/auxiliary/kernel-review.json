@@ -1,0 +1,8 @@
+{
+  "stage": "kernel",
+  "decision": "approved",
+  "reviewer": "Codex coordinator, independent AI review of the auxiliary author packet",
+  "packet_sha256": "6e7187668233fd867746b77c903a5eb3245a0250e50dc99b65e09fab2b16a754",
+  "reference_sha256": "1af56db786115c2d3db31fc894ada04137c9b1dc385c692673192ee493861389",
+  "scope": "33 grid references only. All 137 committed reference decisions match, including 19 rejection or uncertainty controls. All 52 depositions match the ordered literal keys and each wall reflection has an equal weight and opposite normal velocity, with a zero normal numerator at positive D. The 64 center-000 words have D=1 and S=(1,2,3). Each of the 27 jets has 24 entries and all odd wall values vanish."
+}

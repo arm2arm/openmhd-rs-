@@ -54,7 +54,7 @@ then compare their weighted integrals with the sampled stresses.
 
 ## Completed γ = 5/3 transient
 
-All 81 samples and nine windows in the [complete log](rows/g53-5.txt)
+All 81 samples and nine windows in the [complete log](../../RAW_OUTPUTS.md)
 pass. Reconstructing the endpoint from all 1024 cells, including the
 direct Fourier sum, gives a maximum absolute difference of
 5.56 × 10⁻¹⁷ or less across the checked observables. Both cases agree

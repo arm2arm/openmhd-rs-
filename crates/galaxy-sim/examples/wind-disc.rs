@@ -1,11 +1,23 @@
 //! Matched isolated, rotating discs. See benchmarks/galaxy/stellar-winds/PROTOCOL.md.
 //! Usage: wind-disc {thermal|kinetic} LAST_FRAME DIRECTORY [--fivefold] [--snapshots]
+//! Prepare only the registered seed: wind-disc magnetic-start {thermal|kinetic} FRAME_ZERO OUTPUT
+//! Check its spatial representation: wind-disc magnetic-resolution {thermal|kinetic} FRAME_ZERO SEED
+//! A local spatial test: wind-disc magnetic-patch {regular|jitter} {vertical|radial} SPACING_PC
+//! Layered test: wind-disc magnetic-layers {regular|columns|perturbed} HORIZONTAL_PC VERTICAL_PC
+//! All real owners: wind-disc magnetic-support {thermal|kinetic} FRAME_ZERO
+//! Change atmosphere only: wind-disc magnetic-graded {thermal|kinetic} FRAME_ZERO
 //! Each frame spans 5 Myr. The intermediate files are measurements for display,
 //! not initial conditions. Restart only from the full double-precision checkpoint.
 
 #[path = "galaxy.rs"]
 #[allow(dead_code)]
 mod galaxy;
+
+#[path = "wind-disc/initial.rs"]
+mod initial;
+
+#[path = "wind-disc/graded.rs"]
+mod graded;
 
 use galaxy_sim::{
     models::Galaxy,
@@ -149,6 +161,36 @@ fn options(flags: &[String]) -> Result<(u32, bool)> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [command, case, input] = args.as_slice()
+        && command == "magnetic-graded"
+    {
+        return graded::inspect(case, Path::new(input));
+    }
+    if let [command, layout, dx, dz] = args.as_slice()
+        && command == "magnetic-layers"
+    {
+        return initial::layers(layout, dx.parse()?, dz.parse()?);
+    }
+    if let [command, case, input] = args.as_slice()
+        && command == "magnetic-support"
+    {
+        return initial::support(case, Path::new(input));
+    }
+    if let [command, layout, gauge, spacing] = args.as_slice()
+        && command == "magnetic-patch"
+    {
+        return initial::patch(layout, gauge, spacing.parse()?);
+    }
+    if let [command, case, input, seed] = args.as_slice()
+        && command == "magnetic-resolution"
+    {
+        return initial::check_resolution(case, Path::new(input), Path::new(seed));
+    }
+    if let [command, case, input, output] = args.as_slice()
+        && command == "magnetic-start"
+    {
+        return initial::prepare(case, Path::new(input), Path::new(output));
+    }
     let [case, last, folder, flags @ ..] = args.as_slice() else {
         return Err("expected {thermal|kinetic} LAST_FRAME DIRECTORY".into());
     };

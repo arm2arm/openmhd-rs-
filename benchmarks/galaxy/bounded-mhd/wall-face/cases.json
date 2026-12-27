@@ -1,0 +1,25 @@
+{
+  "schema": "openmhd-wall-face-cases-v1",
+  "input_sha256": "06af731b101c1f5f2b5ba3ff7694c49c4721e8cd992f7eb03d9e0d7865a2ad7c",
+  "oracle_sha256": "1f0798334101a2ae5b8cc8f96c58b8535c899c547b3e05af33945704c8e04ac9",
+  "columns": ["case", "actions", "expected", "solves", "stages", "publishes", "final_budget"],
+  "cases": [
+    ["contact_xm", ["stage", "publish"], "accepted", 1, 1, 1, "after_one"],
+    ["old_handle", [["set", "face_ref", "previous_xm"], "stage"], "GeometryError3::EpochMismatch", 0, 0, 0, "opening"],
+    ["key_cell", [["set", "key.Boundary.cell", "00000000000000070000000000000001"], "stage"], "trial.key", 0, 0, 0, "opening"],
+    ["key_patch", [["set", "key.Boundary.patch", 1], "stage"], "trial.key", 0, 0, 0, "opening"],
+    ["owner_cell", [["set", "incident.owner.cell_id", "00000000000000070000000000000001"], "stage"], "wall::Error::CellMismatch", 1, 0, 0, "opening"],
+    ["owner_patch", [["set", "incident.owner.patch", "Xp"], "stage"], "wall::Error::PatchMismatch", 1, 0, 0, "opening"],
+    ["old_geometry", [["set", "incident.owner.epochs.0", "previous_G"], "stage"], "wall::Error::GeometryEpochMismatch", 1, 0, 0, "opening"],
+    ["old_state", [["set", "incident.owner.epochs.1", 7], "stage"], "wall::Error::StateEpochMismatch", 1, 0, 0, "opening"],
+    ["old_time", [["set", "incident.owner.epochs.2", 12], "stage"], "wall::Error::TimeEpochMismatch", 1, 0, 0, "opening"],
+    ["offset_as_point", [["set", "incident.face", [-1.25, 0.5, -1]], "stage"], "trial.geometry", 0, 0, 0, "opening"],
+    ["stale_field", [["set", "incident.gas.magnetic.1", -0.5], "stage"], "trial.incident", 0, 0, 0, "opening"],
+    ["stale_tracer", [["set", "metal_fraction", 0.03125], "stage"], "trial.incident", 0, 0, 0, "opening"],
+    ["same_product", [["set", "dt", 0.03125], ["set", "weight", 1], "stage"], "trial.quadrature", 0, 0, 0, "opening"],
+    ["bad_digest", [["xor_byte", "incident_sha256", 0, 1], "stage"], "trial.digest", 0, 0, 0, "opening"],
+    ["duplicate_staged", ["stage", "stage"], "trial.duplicate", 1, 1, 0, "opening"],
+    ["duplicate_published", ["stage", "publish", "begin", "stage"], "trial.duplicate", 1, 1, 1, "after_one"],
+    ["late_work", ["stage", ["set", "scratch.support.last.work", 0.8671875], "publish"], "trial.support_work", 1, 1, 0, "opening"]
+  ]
+}

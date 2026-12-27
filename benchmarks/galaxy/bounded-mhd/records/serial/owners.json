@@ -1,0 +1,74 @@
+{
+  "build": {
+    "job": "oc3-o1build0539e31-build.1",
+    "status": "finished",
+    "started": "2026-12-27T11:02:49",
+    "ended": "2026-12-27T11:07:16",
+    "progress": "72e537f9cef2fd7cf6b3f8763b93c8ba63b1dba47514f4f1d9ddf542a97ceb97  observations\n4294967296\n0539e31fd8e44ac2d15d7d063fc9d77cf46d84c2\n48f49224892dc19c34c5c74c2d62aa7b68dd53435d1b2891e748606286843407\ntwo_rings: test\nfour_rings: test\nsix_rings: test\nradius_is_not_a_traversal_cut: test\ncapacity_keeps_the_complete_diagnostic: test\ntarget_planes_and_corner_basis: test\nopposites_and_diameter: test\nbad_graph_and_domain: test\nverified\n",
+    "receipt": "Sun Dec 27 11:07:10 AM UTC 2026\nx86_64\nmax 100000\n2a13c39a2ff87ee2a800f103619153797e6ffb808309250d1ab47b89f987cae8  solver\nSun Dec 27 11:07:10 AM UTC 2026\nstatus 0\n"
+  },
+  "capacity": {
+    "job": "oc3-o1rows0539e31-capacity.1",
+    "status": "finished",
+    "started": "2026-12-27T11:10:36",
+    "ended": "2026-12-27T11:44:19",
+    "progress": "\nrunning 1 test\ntest capacity_keeps_the_complete_diagnostic ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:44:14 AM UTC 2026\nx86_64\nmax 100000\n72e537f9cef2fd7cf6b3f8763b93c8ba63b1dba47514f4f1d9ddf542a97ceb97  solver\nSun Dec 27 11:44:14 AM UTC 2026\nstatus 0\n"
+  },
+  "corner": {
+    "job": "oc3-o1rows0539e31-corner.1",
+    "status": "finished",
+    "started": "2026-12-27T11:10:42",
+    "ended": "2026-12-27T11:44:26",
+    "progress": "\nrunning 1 test\ntest target_planes_and_corner_basis ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:44:19 AM UTC 2026\nx86_64\nmax 100000\n72e537f9cef2fd7cf6b3f8763b93c8ba63b1dba47514f4f1d9ddf542a97ceb97  solver\nSun Dec 27 11:44:19 AM UTC 2026\nstatus 0\n"
+  },
+  "diameter": {
+    "job": "oc3-o1rows0539e31-diameter.1",
+    "status": "finished",
+    "started": "2026-12-27T11:10:37",
+    "ended": "2026-12-27T11:44:21",
+    "progress": "\nrunning 1 test\ntest opposites_and_diameter ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:44:16 AM UTC 2026\nx86_64\nmax 100000\n72e537f9cef2fd7cf6b3f8763b93c8ba63b1dba47514f4f1d9ddf542a97ceb97  solver\nSun Dec 27 11:44:16 AM UTC 2026\nstatus 0\n"
+  },
+  "edge": {
+    "job": "oc3-o1rows0539e31-edge.1",
+    "status": "finished",
+    "started": "2026-12-27T11:10:28",
+    "ended": "2026-12-27T11:43:44",
+    "progress": "\nrunning 1 test\ntest radius_is_not_a_traversal_cut ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:43:36 AM UTC 2026\nx86_64\nmax 100000\n72e537f9cef2fd7cf6b3f8763b93c8ba63b1dba47514f4f1d9ddf542a97ceb97  solver\nSun Dec 27 11:43:37 AM UTC 2026\nstatus 0\n"
+  },
+  "four": {
+    "job": "oc3-o1rows0539e31-four.1",
+    "status": "finished",
+    "started": "2026-12-27T11:10:40",
+    "ended": "2026-12-27T11:44:22",
+    "progress": "\nrunning 1 test\ntest four_rings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:44:17 AM UTC 2026\nx86_64\nmax 100000\n72e537f9cef2fd7cf6b3f8763b93c8ba63b1dba47514f4f1d9ddf542a97ceb97  solver\nSun Dec 27 11:44:17 AM UTC 2026\nstatus 0\n"
+  },
+  "graph": {
+    "job": "oc3-o1rows0539e31-graph.1",
+    "status": "finished",
+    "started": "2026-12-27T11:10:33",
+    "ended": "2026-12-27T11:43:50",
+    "progress": "\nrunning 1 test\ntest bad_graph_and_domain ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:43:45 AM UTC 2026\nx86_64\nmax 100000\n72e537f9cef2fd7cf6b3f8763b93c8ba63b1dba47514f4f1d9ddf542a97ceb97  solver\nSun Dec 27 11:43:45 AM UTC 2026\nstatus 0\n"
+  },
+  "six": {
+    "job": "oc3-o1rows0539e31-six.1",
+    "status": "finished",
+    "started": "2026-12-27T11:10:33",
+    "ended": "2026-12-27T11:43:50",
+    "progress": "\nrunning 1 test\ntest six_rings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:43:42 AM UTC 2026\nx86_64\nmax 100000\n72e537f9cef2fd7cf6b3f8763b93c8ba63b1dba47514f4f1d9ddf542a97ceb97  solver\nSun Dec 27 11:43:42 AM UTC 2026\nstatus 0\n"
+  },
+  "two": {
+    "job": "oc3-o1rows0539e31-two.1",
+    "status": "finished",
+    "started": "2026-12-27T11:10:29",
+    "ended": "2026-12-27T11:43:46",
+    "progress": "\nrunning 1 test\ntest two_rings ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:43:39 AM UTC 2026\nx86_64\nmax 100000\n72e537f9cef2fd7cf6b3f8763b93c8ba63b1dba47514f4f1d9ddf542a97ceb97  solver\nSun Dec 27 11:43:39 AM UTC 2026\nstatus 0\n"
+  }
+}

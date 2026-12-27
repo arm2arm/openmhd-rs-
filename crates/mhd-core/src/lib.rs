@@ -1,6 +1,8 @@
 //! Independent ideal-MHD kernels in Lorentz-Heaviside units (mu_0 = 1).
 //! See docs/COUPLED_2D.md for equations, fallback policy and limitations.
 
+pub mod wall;
+
 pub type Vec3 = [f64; 3];
 /// Density, three momentum densities and total energy density. B is supplied separately.
 pub type Conservative = [f64; 5];

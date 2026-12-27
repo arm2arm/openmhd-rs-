@@ -133,7 +133,7 @@ cmp measured.json results.json
 ```
 
 [The reader](split.py) pins both original provenance files and the
-[Linux audit](../refinement/linux-audit.txt) and [tail report](../tail/results.json).
+[Linux audit](../../../../RAW_OUTPUTS.md) and [tail report](../tail/results.json).
 It checks the exact raw inventory, invocation, successful status, solver
 digest and both stream hashes for every recorded run. Two repeated
 pairs must be byte-identical. The 32 runs therefore give 30 distinct
