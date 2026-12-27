@@ -2,6 +2,7 @@
 """Compare 24 scaled layer exchanges at a single expansion factor. See REFINEMENT.md."""
 
 import argparse
+from decimal import Decimal, localcontext
 from hashlib import sha256
 import json
 import math
@@ -133,11 +134,59 @@ def inventory(directory):
         identical(directory, HERE / "rows", name, previous[name])
 
 
-def review(directory, name, reference):
+def power_bracket(base, exponent):
+    """Binary64 values on either side of the power, nearest first.
+
+    Preserve the actual binary64 operands, including the rounded exponent.
+    Converting decimal spellings or using the rational 5/3 changes the power.
+    """
+    c.require(0 < base < math.inf and math.isfinite(exponent), "invalid power operands")
+    with localcontext() as ctx:
+        ctx.prec = 80
+        value = Decimal.from_float(base) ** Decimal.from_float(exponent)
+        nearest = float(value)
+        c.require(0 < nearest < math.inf, "unrepresentable power")
+        rounded = Decimal.from_float(nearest)
+        if rounded == value:
+            return (nearest,)
+        other = math.nextafter(nearest, math.inf if rounded < value else 0.)
+        return nearest, other
+
+
+def portable_k0():
+    # The common header is fixed across all cases. Compute it independently
+    # of the local libm and require this particular binary64 value.
+    return (0.018 * 0.018) / (c.GAMMA * power_bracket(GAS, c.GAMMA-1)[0])
+
+
+def verified_bounds(before, planes):
+    """Verify only the power choice. All derived transfers are rebuilt by check_common."""
+    n = len(before)
+    c.require(n == len(planes), "wrong number of heat bounds")
+    k0 = portable_k0()
+    bounds = []
+    for i, (state, row) in enumerate(zip(before, planes)):
+        mass = state[0]
+        heat = c.thermal(state)
+        reference = c.bound(mass, n)
+        # Keep the original absolute checks before resolving cancellation
+        # between the thermal energy and the entropy floor.
+        c.check(row[:3], (reference, heat, max(reference-heat, 0.)), f"plane {i} heat coefficients")
+        candidates = [k0*p / ((c.GAMMA-1)*n) for p in power_bracket(n*mass, c.GAMMA)]
+        c.require(row[0] in candidates, f"plane {i} bound outside power bracket")
+        c.require(row[1] == heat and row[2] == max(row[0]-heat, 0.), f"plane {i} heat or deficit")
+        bounds.append(row[0])
+    return bounds
+
+
+def review(directory, name, reference, *, portable=False):
     policy, n, clock = CASES[name]
     stop = clock // 192
     csv_path, record = [directory / f"{name}.{ext}" for ext in ("csv", "visc")]
-    steps = c.parse(record.read_text(), policy, "scaled", n, clock, stop=stop)
+    text = record.read_text()
+    steps = c.parse(text, policy, "scaled", n, clock, stop=stop)
+    if portable:
+        c.require(float(text.partition("\n")[0].split()[-1]) == portable_k0(), "portable K0")
     data = c.rows(csv_path, stop)
     expected = BASE + WORK + [f"{k}_{i}" for i in range(n) for k in PROFILE]
     c.require(list(data[0]) == expected, f"{name}: CSV header")
@@ -145,7 +194,8 @@ def review(directory, name, reference):
     c.check([data[-1]["a"]], [END], "common endpoint")
     gas, dm, smooth_energy = reference
     seed(steps[0], gas, dm)
-    report, final = c.review_steps(csv_path, record, "scaled", n, steps, data)
+    report, final = c.review_steps(csv_path, record, "scaled", n, steps, data,
+                                   verify_bounds=verified_bounds if portable else None)
     initial = report["initial_thermal"]
     for k in ("variance", "convexity", "smooth_excess"):
         report[f"{k}_fraction"] = smooth_energy[k] / initial
@@ -185,10 +235,11 @@ def ladders(cases, policy):
                 convergence_pass=spatial and temporal, physical_pass=physical)
 
 
-def audit(directory):
+def audit(directory, *, portable=False):
     inventory(directory)
     reference = {n: smooth(n) for n in SIDES}
-    results = {name: review(directory, name, reference[n]) for name, (_, n, _) in CASES.items()}
+    results = {name: review(directory, name, reference[n], portable=portable)
+               for name, (_, n, _) in CASES.items()}
     cases = {name: result[0] for name, result in results.items()}
     policies = {p: ladders(cases, p) for p in POLICIES}
     clock, mesh = {}, {}
@@ -212,6 +263,9 @@ def audit(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    result = audit(parser.parse_args().directory)
+    parser.add_argument("--portable", action="store_true",
+                        help="independently bracket the binary64 power in each recorded heat bound")
+    args = parser.parse_args()
+    result = audit(args.directory, portable=args.portable)
     print(json.dumps(result, indent=2, allow_nan=False))
     raise SystemExit(int(not result["passed"]))

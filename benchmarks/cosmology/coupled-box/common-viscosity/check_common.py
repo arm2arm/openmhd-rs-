@@ -117,14 +117,18 @@ def bound(m, n):
     return K0 * (n*m)**GAMMA / ((GAMMA-1)*n)
 
 
-def project(states, rule):
+def project(states, rule, *, bounds=None):
     """Construct the unscaled face pair first, then solve the common heat constraint."""
     n = len(states)
     require(n >= 3 and rule in ("full", "scaled"), "invalid projection")
     heat = [thermal(u) for u in states]
     mass = [u[0] for u in states]
     q = [u[1]/u[0] for u in states]
-    deficit = [max(bound(m, n)-h, 0.) for m, h in zip(mass, heat)]
+    if bounds is None:
+        bounds = [bound(m, n) for m in mass]
+    else:
+        require(len(bounds) == n and all(0 < b < math.inf for b in bounds), "invalid heat bounds")
+    deficit = [max(b-h, 0.) for b, h in zip(bounds, heat)]
     edges = [(i, (i+1) % n) for i in range(n)]
     capacity = [min(mass[i], mass[j])/2 for i, j in edges]
     jump = [q[i]-q[j] for i, j in edges]
@@ -151,16 +155,17 @@ def project(states, rule):
     for i, (a, b, root) in enumerate(coefficients):
         load = faces[i-1][1] + faces[i][1]
         gain = scale*(a-scale*b)
-        require(0 <= load <= mass[i]/2 and gain >= deficit[i]-1e-10*bound(mass[i], n),
+        require(0 <= load <= mass[i]/2 and gain >= deficit[i]-1e-10*bounds[i],
                 "heat or mixing certificate")
-        planes.append((bound(mass[i], n), heat[i], deficit[i], shear[i], ratio[i],
+        planes.append((bounds[i], heat[i], deficit[i], shear[i], ratio[i],
                        load, gain, a, b, root))
     return (minimum, scale), planes, faces
 
 
-def exchange(step, rule):
+def exchange(step, rule, *, verify_bounds=None):
     before, after = step["BEFORE"], step["AFTER"]
-    scales, planes, faces = project(before, rule)
+    bounds = None if verify_bounds is None else verify_bounds(before, step["PLANE"])
+    scales, planes, faces = project(before, rule, bounds=bounds)
     check(step["SCALE"], scales, "common scale", 1e-10)
     gains, speeds = [], []
     for i, u in enumerate(before):
@@ -441,7 +446,7 @@ def review(directory, key):
     return review_steps(csv_path, record, rule, n, steps, data)
 
 
-def review_steps(csv_path, record, rule, n, steps, data):
+def review_steps(csv_path, record, rule, n, steps, data, *, verify_bounds=None):
     """Shared ledger reduction after the caller has verified its initial conditions."""
     require(steps and len(data) == len(steps) + 1 and len(steps[0]["START"]) == n,
             "inconsistent records")
@@ -451,7 +456,7 @@ def review_steps(csv_path, record, rule, n, steps, data):
     initial = math.fsum(map(thermal, start))
     intervals = []
     for j, step in enumerate(steps, 1):
-        stats = exchange(step, rule)
+        stats = exchange(step, rule, verify_bounds=verify_bounds)
         accounting(data[j-1], data[j], step)
         stats.update(boundary(step["FINAL"], step["FIELD1"], data[j]))
         stats.update(normalized(stats["dissipated"], stats["required_heat"], initial))
