@@ -952,7 +952,10 @@ Validation outline. Its gates are frozen before runs:
   all 28 windows per trajectory passed the balance checks. Stored
   energy supplied 77–87% of the losses and pressure-weighted α
   averaged only 13–22% of its equilibrium prediction. Neither run
-  reached saturation.
+  reached saturation. In the [cooled linear control](../benchmarks/discs/sheet-cooled/RESULTS.md)
+  both homogeneous sheets reproduced the equilibrium stress with
+  viscosity alone. At 64² the final density amplitudes fell short by
+  7.26% and 9.30%, above the 5% limit for both gases.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
