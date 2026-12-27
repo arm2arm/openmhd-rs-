@@ -41,8 +41,13 @@ case. Preserve binary and stream digests, timings and failures.
 "$DRIVER" fixed 4 --crossing > fixed.txt
 "$DRIVER" comoving 4 --crossing > comoving.txt
 "$DRIVER" boost 4 --crossing > boost.txt
-python3 -B check.py --crossing seed.txt fixed.txt comoving.txt boost.txt > crossing.json
 ```
+
+With the four saved streams in the working directory, reduce them with
+`python3 -B check.py --crossing seed.txt fixed.txt comoving.txt boost.txt`.
+For a byte-for-byte replay of the archived `crossing/summary.json`, use
+the [compressed inputs](RESULTS.md#one-full-crossing) instead. The
+report hashes the supplied files including any compression headers.
 
 The Python command is a separate single-threaded reduction on saved
 streams. It accepts gzip input. Stop on any failed prerequisite. No

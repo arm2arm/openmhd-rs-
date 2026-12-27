@@ -638,6 +638,11 @@ the [archived midplanes](../benchmarks/mhd-archive/README.md)
 supply blast and vortex measurements. The [inclined tube](../benchmarks/m2/inclined-tube/RESULTS.md)
 passed the short transport and joint boost controls at 16 × 16 × 32.
 Its discrete initial field has 84.95% of the continuum magnetic energy.
+All [three full crossings](../benchmarks/m2/inclined-tube/RESULTS.md#one-full-crossing)
+passed their engineering checks. At half a crossing the fixed-grid
+energy ratio was 0.9988 against about 0.8518 from
+[Figure 15](../benchmarks/m2/inclined-tube/FIGURE15.md).
+The discrepancy and single resolution leave paper agreement open.
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 

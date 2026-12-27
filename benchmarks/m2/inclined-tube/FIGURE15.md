@@ -37,3 +37,29 @@ Run `python3 -B figure15.py PATH_TO_V1_PDF` to recreate the
 [extraction](figure15.json). It used Python 3.12 and PyMuPDF 2.3.
 Path numbering is specific to this PDF and reader version.
 Only the measurements are retained here.
+
+## The fixed-mesh crossing differs from the published curve
+
+In the [fixed N = 16 run](crossing/summary.json), the ratio of
+magnetic energy to its own initial value exceeds the value read
+from the printed curve by about 0.032 at t = 1/16, 0.088 at t = 1/4
+and **0.147 at t = 1/2**. The discrepancies are much larger than
+the sensitivity to stroke width. At t = 1 the measured axial
+leakage is about one fifth of the value read from the paper.
+The final fixed-mesh energy comparison is unavailable because
+the reference curve leaves the plot.
+
+| Time | Measured energy ratio | Published estimate | Measured axial ratio | Published estimate |
+| ---: | ---: | ---: | ---: | ---: |
+| 1/16 | 0.999783 | 0.9675 | 0.000510 | 0.000952 |
+| 1/4 | 0.999279 | 0.9108 | 0.000984 | 0.003471 |
+| 1/2 | 0.998753 | 0.8518 | 0.001052 | 0.004493 |
+| 3/4 | 0.998328 | — | 0.001107 | 0.005277 |
+| 1 | 0.997977 | — | 0.001193 | 0.006114 |
+
+Both energy curves are normalized separately. The discrete curl in
+this implementation already removes 15.05% of the continuum energy
+at initialization. A ratio close to one therefore coexists with a
+substantial absolute deficit. The reference's native initial field,
+time steps and detailed numerical dissipation are unavailable for
+a matched comparison. The differences cannot rank the solvers.
