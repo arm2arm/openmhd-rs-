@@ -218,3 +218,18 @@ these six subtrees. Its [review](FIT_RETRIES_REVIEW.md) leaves the
 final operator, sibling exports and numerical comparisons separate.
 Use unmodified candidate bytes for both guards and the numerical
 reducer. Structural controls alone cannot qualify a magnetic operator.
+
+The [schema preflight](records/export-preflight.json) used CPython
+3.11.6 on the image above with one CPU, one thread and 4 GiB. Its
+receipt SHA-256 is `4c437e4ad41299f83581b6840a4825476c8535f734d37f8469d2e1e43e426976`.
+The [audit](export_records.py) checks the source, registry and reference
+pins, the packet and wrapper hashes and the exact list of control IDs.
+
+<!-- replay: python3 export_records.py preflight -->
+
+The schema preflight binds 31 rejected cases and 76 controls, including 42 intended rejections.
+
+The outcome of this preflight concerns the inventory only. To establish
+the results of the controls, require all baseline and tested bytes,
+including the altered reference where used, and one matching finished
+workflow per case.
