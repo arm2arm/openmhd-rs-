@@ -1,0 +1,6 @@
+test_boundary_and_internal_arms (__main__.Torque.test_boundary_and_internal_arms) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

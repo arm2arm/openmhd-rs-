@@ -1,0 +1,423 @@
+{
+  "revision": "f5526417982b943f5df0f1937f66d8d7d24db977",
+  "runs": {
+    "boundary_and_internal_arms": {
+      "archived_sha256": "7be65cdd83bc3e2982c7abe75545f2b51cd5b44cb42932bd75dd9937281255e5",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_boundary_and_internal_arms",
+        "-v"
+      ],
+      "command_sha256": "65dd69dcef83e499ed31434976ee4f09838dec1920de0e61257c9e5891bd1cb0",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:20 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-boundary-and-internal-arms.1",
+      "output_sha256": "7be65cdd83bc3e2982c7abe75545f2b51cd5b44cb42932bd75dd9937281255e5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:20 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "clocks_and_lifts": {
+      "archived_sha256": "b35467148fcf9c198d3bba59630a8f8f5a6e6a777dafad144dfdb507a35cc28f",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_clocks_and_lifts",
+        "-v"
+      ],
+      "command_sha256": "42fc3769ecdd7355f49b24bfb5b899a247390d104453726b05a821c1b6c9d055",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:32 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-clocks-and-lifts.1",
+      "output_sha256": "b35467148fcf9c198d3bba59630a8f8f5a6e6a777dafad144dfdb507a35cc28f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:32 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "field_stress": {
+      "archived_sha256": "bcc4727f9da140968195074ec166278b59389b76f7ebe55f4445418ebcff8fd4",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_field_stress",
+        "-v"
+      ],
+      "command_sha256": "c43eaa020d32c2db2535f69d8b12681d238e7fd10e2e6bf5ce0451523232841d",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:28 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-field-stress.1",
+      "output_sha256": "bcc4727f9da140968195074ec166278b59389b76f7ebe55f4445418ebcff8fd4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "gravity_kicks": {
+      "archived_sha256": "3da0c7b4b321728922c416af31296d562cbfa0ceb85ec03d3bbdcf963ee2c96e",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_gravity_kicks",
+        "-v"
+      ],
+      "command_sha256": "e9ccc59d7b0d3c85a4a6aa7e93611ee366eac530699a14a7e60045a6ccba1b64",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:29 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-gravity-kicks.1",
+      "output_sha256": "3da0c7b4b321728922c416af31296d562cbfa0ceb85ec03d3bbdcf963ee2c96e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:29 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "hll_jump": {
+      "archived_sha256": "7423170d99c9d67dedf4297aab547bf0ee4abaa3c63ea045addbf3f5f1e45fbf",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_hll_jump",
+        "-v"
+      ],
+      "command_sha256": "6a9738f29546adc4b16b9bc30062184694deb5609b006bd9b8a2c37e5c49b933",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:25 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-hll-jump.1",
+      "output_sha256": "7423170d99c9d67dedf4297aab547bf0ee4abaa3c63ea045addbf3f5f1e45fbf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "rate_and_finiteness": {
+      "archived_sha256": "41ca520d2d61cc369ea814bdc4d7f3b211ff0303480458913c4ae21c91316399",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_rate_and_finiteness",
+        "-v"
+      ],
+      "command_sha256": "a7459bc8936bbd98feae1ed92e17a717665b8b4fab438cfe4349ac12b11445a1",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:35 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-rate-and-finiteness.1",
+      "output_sha256": "41ca520d2d61cc369ea814bdc4d7f3b211ff0303480458913c4ae21c91316399",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_balance": {
+      "archived_sha256": "fe752b36f28f932ac674b2ebbc9c5c979328794ba7b845e7c966e9f64e294a24",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_signed_balance",
+        "-v"
+      ],
+      "command_sha256": "9718dee12a21f8c3658c6f06db842f766ec22735119e25a868cf61a83abb532d",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:24 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-signed-balance.1",
+      "output_sha256": "fe752b36f28f932ac674b2ebbc9c5c979328794ba7b845e7c966e9f64e294a24",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "stage_order": {
+      "archived_sha256": "fca36a406304ab277e57fc94ae629700334d84c09f91fb5ab4b8d5b52bc802b3",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_stage_order",
+        "-v"
+      ],
+      "command_sha256": "f21243ebac10ef72661651ebc03d7c462c286f280446d0f348150bbd69695f77",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:33 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-stage-order.1",
+      "output_sha256": "fca36a406304ab277e57fc94ae629700334d84c09f91fb5ab4b8d5b52bc802b3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "trailer_and_clock": {
+      "archived_sha256": "60426be22a251a0dfb716bc3c72090fb4111046697dfa77ee1df16a6a6931e05",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_trailer_and_clock",
+        "-v"
+      ],
+      "command_sha256": "b0e001975fb64527d473757b1f3733fc3584e844bd33323c73fc41d2985792ad",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:17 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-trailer-and-clock.1",
+      "output_sha256": "60426be22a251a0dfb716bc3c72090fb4111046697dfa77ee1df16a6a6931e05",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "wave_selection": {
+      "archived_sha256": "30a5f6f151d059e2b1ccb824a4e64afe4296560e11afe63ea27f603467d995bd",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_wave_selection",
+        "-v"
+      ],
+      "command_sha256": "3494e105165ff2d75b315c3abd0cede3242a43a078cee3d69e5a8e736319110b",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:14 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-wave-selection.1",
+      "output_sha256": "30a5f6f151d059e2b1ccb824a4e64afe4296560e11afe63ea27f603467d995bd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:14 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "weight_stencil": {
+      "archived_sha256": "d932f3f28ccc6feaa22cea1f5bcf94384e5518f9ae79b209b1012d06359d01ab",
+      "args": [
+        "python3",
+        "-B",
+        "test_torque.py",
+        "Torque.test_weight_stencil",
+        "-v"
+      ],
+      "command_sha256": "3d909700c1f07e59f0951f2bc780caa0eb0b01d77d5b70d6ed9ac2983b8018d6",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:23:19 AM UTC 2026",
+      "group": "tq27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_torque.py": "d0883a9aaf6ff6352c0232b75c11771d5a0e1bcab45317baba2d0004710223bb",
+        "torque.py": "e173ce4a942dc08d07c83ced27dd3c72f856f68bcff24e517ee913b4310264b4"
+      },
+      "memory": "1Gi",
+      "name": "om26-tq27p-weight-stencil.1",
+      "output_sha256": "d932f3f28ccc6feaa22cea1f5bcf94384e5518f9ae79b209b1012d06359d01ab",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:23:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
