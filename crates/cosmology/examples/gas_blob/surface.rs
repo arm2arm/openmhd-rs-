@@ -1,33 +1,47 @@
 //! Sidecar for the fixed, magnetized blob. No interpolation from snapshots.
-use super::{DT, DX, SIDE, STEPS, Spin, centroid};
+use super::{Grid, Spin, centroid};
 use cosmology::Vec3;
 use mhd_vector_pot::moving3::{PeriodicMhd3, Result, StepReport3, ledger::HeunFaceLedger3};
 use moving_mesh::three_d::FaceKey3;
 use std::fs::File;
 use std::io::{BufWriter, Write};
 
-pub(super) struct Record(BufWriter<File>);
+pub(super) struct Record {
+    out: BufWriter<File>,
+    grid: Grid,
+    gravity: bool,
+}
 
-fn header(gravity: bool, spin: Option<Spin>) -> String {
+fn header(grid: Grid, gravity: bool, spin: Option<Spin>) -> String {
     let case = if gravity { "gravity" } else { "control" };
     let prefix = match spin {
         None => "BLOB_SURFACE_V1 ",
         Some(Spin::Plus) => "BLOB_SPIN_V1 plus-",
         Some(Spin::Minus) => "BLOB_SPIN_V1 minus-",
     };
-    format!("{prefix}{case} {SIDE} {STEPS} {DT:.17e}")
+    format!(
+        "{prefix}{case} {} {} {:.17e}",
+        grid.side,
+        grid.steps,
+        grid.dt()
+    )
 }
 
 impl Record {
     pub(super) fn create(
         path: &str,
+        grid: Grid,
         gravity: bool,
         spin: Option<Spin>,
         gas: &PeriodicMhd3,
         acceleration: &[Vec3],
     ) -> Result<Self> {
-        let mut record = Self(BufWriter::new(File::create_new(path)?));
-        writeln!(record.0, "{}", header(gravity, spin))?;
+        let mut record = Self {
+            out: BufWriter::new(File::create_new(path)?),
+            grid,
+            gravity,
+        };
+        writeln!(record.out, "{}", header(grid, gravity, spin))?;
         record.frame(0, gas, acceleration)?;
         Ok(record)
     }
@@ -39,14 +53,24 @@ impl Record {
         gas: &PeriodicMhd3,
         acceleration: &[Vec3],
     ) -> Result<()> {
-        writeln!(self.0, "FRAME {step} {:.17e}", gas.time())?;
+        let cells = self.grid.side.pow(3);
+        let force_count = if self.gravity { cells } else { 0 };
+        if gas.geometry().cells().len() != cells
+            || gas.cells().len() != cells
+            || gas.field().len() != cells
+            || acceleration.len() != force_count
+            || gas.time() != step as f64 * self.grid.dt()
+        {
+            return Err("invalid static cell inventory or clock".into());
+        }
+        writeln!(self.out, "FRAME {step} {:.17e}", gas.time())?;
         for (i, cell) in gas.geometry().cells().iter().enumerate() {
             let g = if acceleration.is_empty() {
                 [0.; 3]
             } else {
                 acceleration[i]
             };
-            write!(self.0, "C {}", cell.generator.id.entity().counter())?;
+            write!(self.out, "C {}", cell.generator.id.entity().counter())?;
             for q in centroid(cell)
                 .into_iter()
                 .chain([cell.volume])
@@ -54,9 +78,9 @@ impl Record {
                 .chain(gas.field()[i])
                 .chain(g)
             {
-                write!(self.0, " {q:.17e}")?;
+                write!(self.out, " {q:.17e}")?;
             }
-            writeln!(self.0)?;
+            writeln!(self.out)?;
         }
         Ok(())
     }
@@ -70,20 +94,22 @@ impl Record {
         ledger: &HeunFaceLedger3,
     ) -> Result<()> {
         let [start, end] = ledger.interval();
-        if ledger.faces().len() != 3 * SIDE.pow(3)
+        let dx = self.grid.dx();
+        let dt = self.grid.dt();
+        if ledger.faces().len() != 3 * self.grid.side.pow(3)
             || report.corrector.exchanges.len() != ledger.faces().len()
-            || start != (step - 1) as f64 * DT
-            || end != step as f64 * DT
+            || start != (step - 1) as f64 * dt
+            || end != step as f64 * dt
         {
             return Err("invalid static face inventory or clock".into());
         }
-        writeln!(self.0, "STEP {step}")?;
+        writeln!(self.out, "STEP {step}")?;
         for (&key, row) in ledger.faces() {
             let FaceKey3::Interior { lo, hi, hi_image } = key else {
                 return Err("wall in periodic blob".into());
             };
-            if row.old.area != DX * DX
-                || row.predictor.area != DX * DX
+            if row.old.area != dx * dx
+                || row.predictor.area != dx * dx
                 || row.raw_swept_volume != 0.
                 || row.swept_volume_correction != 0.
                 || row.gcl_exchange != [0.; 8]
@@ -98,7 +124,7 @@ impl Record {
             let absolute_mass = ledger.exposure(key, start, end)?.absolute_net[0];
             let [x, y, z] = hi_image.0;
             write!(
-                self.0,
+                self.out,
                 "F {} {} {x} {y} {z}",
                 lo.entity().counter(),
                 hi.entity().counter()
@@ -109,16 +135,16 @@ impl Record {
                 .chain(&exchange[..5])
                 .chain([&absolute_mass])
             {
-                write!(self.0, " {q:.17e}")?;
+                write!(self.out, " {q:.17e}")?;
             }
-            writeln!(self.0)?;
+            writeln!(self.out)?;
         }
         Ok(())
     }
 
     pub(super) fn finish(mut self) -> Result<()> {
-        writeln!(self.0, "END {STEPS}")?;
-        self.0.flush()?;
+        writeln!(self.out, "END {}", self.grid.steps)?;
+        self.out.flush()?;
         Ok(())
     }
 }
@@ -126,21 +152,35 @@ impl Record {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{GUIDE, forces, gas};
+    use crate::{DT, GUIDE, LEGACY, SIDE, forces, gas};
     use cosmology::ParticleMesh;
 
     #[test]
     fn spin_headers_keep_legacy_baseline() {
         for (gravity, case) in [(true, "gravity"), (false, "control")] {
             let suffix = format!("{case} 8 16 7.81250000000000000e-3");
-            assert_eq!(header(gravity, None), format!("BLOB_SURFACE_V1 {suffix}"));
             assert_eq!(
-                header(gravity, Some(Spin::Plus)),
+                header(LEGACY, gravity, None),
+                format!("BLOB_SURFACE_V1 {suffix}")
+            );
+            assert_eq!(
+                header(LEGACY, gravity, Some(Spin::Plus)),
                 format!("BLOB_SPIN_V1 plus-{suffix}")
             );
             assert_eq!(
-                header(gravity, Some(Spin::Minus)),
+                header(LEGACY, gravity, Some(Spin::Minus)),
                 format!("BLOB_SPIN_V1 minus-{suffix}")
+            );
+        }
+    }
+
+    #[test]
+    fn spin_grid_headers_follow_resolution_and_clock() {
+        for side in [8, 16] {
+            let grid = Grid { side, steps: 32 };
+            assert_eq!(
+                header(grid, false, Some(Spin::Minus)),
+                format!("BLOB_SPIN_V1 minus-control {side} 32 3.90625000000000000e-3")
             );
         }
     }

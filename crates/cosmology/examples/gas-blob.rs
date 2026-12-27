@@ -7,6 +7,8 @@
 //! subvolume checks in benchmarks/gravity/blob-surface/PROTOCOL.md.
 //! The rotating magnetic cases `spin-{plus,minus}-{gravity,control}` require
 //! that sidecar. Only the initial gas velocity and its kinetic energy change.
+//! `--spin-grid NAME N STEPS --surface FILE` varies the common gas and PM
+//! resolution and global clock at the same final time of 1/8.
 #[path = "gas_blob/moving.rs"]
 mod moving;
 #[path = "gas_blob/surface.rs"]
@@ -30,12 +32,33 @@ const BLOB_RADIUS: f64 = 3. / 8.;
 const CORE_RADIUS: f64 = 3. / 16.;
 const G: f64 = 1.;
 const SCALE_FACTOR: f64 = 1.;
-const DT: f64 = 1. / 128.;
-const STEPS: usize = 16;
-const DX: f64 = BOX_LENGTH / SIDE as f64;
 
-fn print_parameters() {
-    println!("side {SIDE}");
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Grid {
+    side: usize,
+    steps: usize,
+}
+
+const LEGACY: Grid = Grid {
+    side: SIDE,
+    steps: 16,
+};
+
+#[cfg(test)]
+const DT: f64 = 1. / 128.;
+
+impl Grid {
+    fn dt(self) -> f64 {
+        1. / (8 * self.steps) as f64
+    }
+
+    fn dx(self) -> f64 {
+        BOX_LENGTH / self.side as f64
+    }
+}
+
+fn print_parameters(grid: Grid) {
+    println!("side {}", grid.side);
     println!("box_length {BOX_LENGTH}");
     println!("gamma {GAMMA}");
     println!("pressure {PRESSURE}");
@@ -45,8 +68,8 @@ fn print_parameters() {
     println!("core_radius {CORE_RADIUS}");
     println!("gravitational_constant {G}");
     println!("scale_factor {SCALE_FACTOR}");
-    println!("dt {DT}");
-    println!("steps {STEPS}");
+    println!("dt {}", grid.dt());
+    println!("steps {}", grid.steps);
 }
 
 fn radial_offset(position: Vec3) -> Vec3 {
@@ -58,31 +81,37 @@ fn norm(vector: Vec3) -> f64 {
 }
 
 fn gas(guide: Vec3, velocity: Vec3) -> Result<PeriodicMhd3> {
-    gas_at_centroids(guide, |_| velocity)
+    gas_at_centroids(LEGACY, guide, |_| velocity)
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Spin {
     Plus,
     Minus,
 }
 
-fn spinning_gas(spin: Spin) -> Result<PeriodicMhd3> {
+fn spinning_gas(grid: Grid, spin: Spin) -> Result<PeriodicMhd3> {
     let omega = match spin {
         Spin::Plus => 0.5,
         Spin::Minus => -0.5,
     };
-    gas_at_centroids(GUIDE, |r| {
+    gas_at_centroids(grid, GUIDE, |r| {
         let rate = omega * (1. - dot(r, r) / BLOB_RADIUS.powi(2)).max(0.).powi(2);
         [-rate * r[1], rate * r[0], 0.]
     })
 }
 
-fn gas_at_centroids(guide: Vec3, velocity: impl Fn(Vec3) -> Vec3) -> Result<PeriodicMhd3> {
-    let sites: Vec<_> = (0..SIDE.pow(3))
+fn gas_at_centroids(
+    grid: Grid,
+    guide: Vec3,
+    velocity: impl Fn(Vec3) -> Vec3,
+) -> Result<PeriodicMhd3> {
+    let side = grid.side;
+    let dx = grid.dx();
+    let sites: Vec<_> = (0..side.pow(3))
         .map(|i| Generator3 {
             id: CellId::new(EntityId::new(1, i as u64)),
-            position: [i % SIDE, i / SIDE % SIDE, i / SIDE.pow(2)].map(|j| DX * (j as f64 + 0.5)),
+            position: [i % side, i / side % side, i / side.pow(2)].map(|j| dx * (j as f64 + 0.5)),
             winding: Image3::ZERO,
         })
         .collect();
@@ -104,7 +133,7 @@ fn gas_at_centroids(guide: Vec3, velocity: impl Fn(Vec3) -> Vec3) -> Result<Peri
         },
         |cell| {
             let displacement = radial_offset(centroid(cell));
-            let quadrature_offset = DX / (2. * 3.0_f64.sqrt());
+            let quadrature_offset = dx / (2. * 3.0_f64.sqrt());
             let mut average_excess = 0.;
             for corner in 0..8 {
                 let sample = std::array::from_fn(|axis| {
@@ -181,6 +210,7 @@ fn totals(cells: &[CellState3]) -> Conservative {
 }
 
 struct Budget {
+    grid: Grid,
     guide: Vec3,
     mean_drift: f64,
     initial: Conservative,
@@ -194,8 +224,9 @@ struct Budget {
 }
 
 impl Budget {
-    fn new(gas: &PeriodicMhd3, guide: Vec3) -> Self {
+    fn new(gas: &PeriodicMhd3, guide: Vec3, grid: Grid) -> Self {
         Self {
+            grid,
             guide,
             mean_drift: 0.,
             initial: totals(gas.cells()),
@@ -220,7 +251,7 @@ impl Budget {
             && min_density > 0.
             && min_pressure.is_finite()
             && min_pressure > 0.)
-            || cells.len() != SIDE.pow(3)
+            || cells.len() != self.grid.side.pow(3)
             || field.len() != cells.len()
             || cells.iter().any(|c| {
                 !c.conserved
@@ -274,7 +305,7 @@ impl Budget {
 
     fn kick(&mut self, gas: &mut PeriodicMhd3, acceleration: &[Vec3]) -> Result<()> {
         let before = gas.cells().to_vec();
-        let h = DT / 2.;
+        let h = self.grid.dt() / 2.;
         if self.guide == [0.; 3] {
             gas.kick_fixed_unmagnetized_gas(acceleration, h)?;
         } else {
@@ -363,6 +394,7 @@ fn write_frame(out: &mut impl Write, step: usize, gas: &PeriodicMhd3) -> Result<
 }
 
 fn run_case(
+    grid: Grid,
     gravity: bool,
     guide: Vec3,
     spin: Option<Spin>,
@@ -370,10 +402,10 @@ fn run_case(
     surface_path: Option<&str>,
 ) -> Result<()> {
     let mut gas = match spin {
-        Some(direction) => spinning_gas(direction)?,
-        None => gas(guide, [0.; 3])?,
+        Some(direction) => spinning_gas(grid, direction)?,
+        None => gas_at_centroids(grid, guide, |_| [0.; 3])?,
     };
-    let mut budget = Budget::new(&gas, guide);
+    let mut budget = Budget::new(&gas, guide, grid);
     budget.observe_endpoint(&gas)?;
     let mut frames = frames_path
         .map(|path| OpenOptions::new().write(true).create_new(true).open(path))
@@ -386,9 +418,9 @@ fn run_case(
         )?;
         write_frame(out, 0, &gas)?;
     }
-    let (initial_core_mass, _) = core_average(&gas, [[0.; 3]; SIDE.pow(3)]);
+    let (initial_core_mass, _) = core_average(&gas, std::iter::repeat_n([0.; 3], grid.side.pow(3)));
     let mesh = gravity
-        .then(|| ParticleMesh::new(SIDE, BOX_LENGTH))
+        .then(|| ParticleMesh::new(grid.side, BOX_LENGTH))
         .transpose()?;
     let mut field = if let Some(mesh) = &mesh {
         let uniform_max = forces(mesh, &gas, true)?
@@ -404,19 +436,20 @@ fn run_case(
         Vec::new()
     };
     let mut surface = surface_path
-        .map(|path| surface::Record::create(path, gravity, spin, &gas, &field))
+        .map(|path| surface::Record::create(path, grid, gravity, spin, &gas, &field))
         .transpose()?;
-    for step in 1..=STEPS {
+    let dt = grid.dt();
+    for step in 1..=grid.steps {
         let update = (|| -> Result<()> {
             if gravity {
                 budget.kick(&mut gas, &field)?;
             }
             let (report, predictor) = if let Some(record) = &mut surface {
-                let (report, predictor, ledger) = gas.step_with_face_ledger_and_predictor(DT)?;
+                let (report, predictor, ledger) = gas.step_with_face_ledger_and_predictor(dt)?;
                 record.faces(step, &report, &ledger)?;
                 (report, predictor)
             } else {
-                gas.step_with_predictor(DT)?
+                gas.step_with_predictor(dt)?
             };
             budget.observe(
                 &predictor.cells,
@@ -458,24 +491,73 @@ fn run_case(
     Ok(())
 }
 
-const USAGE: &str = "usage: gas-blob {gravity|control|magnetic-gravity|magnetic-control} [--frames CSV | --surface FILE (magnetic cases only)] | spin-{plus,minus}-{gravity,control} --surface FILE | moving-{equal,mixed,restart,control} | --registration";
+const USAGE: &str = "usage: gas-blob {gravity|control|magnetic-gravity|magnetic-control} [--frames CSV | --surface FILE (magnetic cases only)] | spin-{plus,minus}-{gravity,control} --surface FILE | --spin-grid {plus,minus}-{gravity,control} {8 16|8 32|16 32} --surface FILE | moving-{equal,mixed,restart,control} | --registration";
+
+#[derive(Debug, PartialEq, Eq)]
+struct SpinRun<'a> {
+    name: &'a str,
+    spin: Spin,
+    gravity: bool,
+    grid: Grid,
+    path: &'a str,
+}
+
+impl<'a> SpinRun<'a> {
+    fn parse(args: &'a [String]) -> Result<Self> {
+        let (name, grid, path) = match args {
+            [arg, flag, path] if flag == "--surface" => {
+                (arg.strip_prefix("spin-").ok_or(USAGE)?, LEGACY, path)
+            }
+            [arg, name, n, steps, flag, path] if arg == "--spin-grid" && flag == "--surface" => {
+                // At N=16 even the exterior sound speed alone gives
+                // 0.3 dx/(6 c_s) < 1/128. Keep the existing CFL bound.
+                let grid = match (n.as_str(), steps.as_str()) {
+                    ("8", "16") => LEGACY,
+                    ("8", "32") => Grid { side: 8, steps: 32 },
+                    ("16", "32") => Grid {
+                        side: 16,
+                        steps: 32,
+                    },
+                    _ => return Err(USAGE.into()),
+                };
+                (name.as_str(), grid, path)
+            }
+            _ => return Err(USAGE.into()),
+        };
+        let (spin, gravity) = match name {
+            "plus-gravity" => (Spin::Plus, true),
+            "plus-control" => (Spin::Plus, false),
+            "minus-gravity" => (Spin::Minus, true),
+            "minus-control" => (Spin::Minus, false),
+            _ => return Err(USAGE.into()),
+        };
+        Ok(Self {
+            name,
+            spin,
+            gravity,
+            grid,
+            path,
+        })
+    }
+}
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
         [arg] if arg.starts_with("moving-") => moving::run(arg)?,
-        [arg] if arg == "--registration" => print_parameters(),
-        [arg, flag, path] if arg.starts_with("spin-") && flag == "--surface" => {
-            let (spin, gravity) = match arg.as_str() {
-                "spin-plus-gravity" => (Spin::Plus, true),
-                "spin-plus-control" => (Spin::Plus, false),
-                "spin-minus-gravity" => (Spin::Minus, true),
-                "spin-minus-control" => (Spin::Minus, false),
-                _ => return Err(USAGE.into()),
-            };
-            println!("case {arg}");
-            print_parameters();
-            run_case(gravity, GUIDE, Some(spin), None, Some(path))?;
+        [arg] if arg == "--registration" => print_parameters(LEGACY),
+        [arg, ..] if arg.starts_with("spin-") || arg == "--spin-grid" => {
+            let run = SpinRun::parse(&args)?;
+            println!("case spin-{}", run.name);
+            print_parameters(run.grid);
+            run_case(
+                run.grid,
+                run.gravity,
+                GUIDE,
+                Some(run.spin),
+                None,
+                Some(run.path),
+            )?;
         }
         [arg, options @ ..]
             if matches!(
@@ -492,13 +574,20 @@ fn main() -> Result<()> {
                 _ => return Err(USAGE.into()),
             };
             println!("case {arg}");
-            print_parameters();
+            print_parameters(LEGACY);
             let guide = if arg.starts_with("magnetic-") {
                 GUIDE
             } else {
                 [0.; 3]
             };
-            run_case(arg.ends_with("gravity"), guide, None, frames, surface)?;
+            run_case(
+                LEGACY,
+                arg.ends_with("gravity"),
+                guide,
+                None,
+                frames,
+                surface,
+            )?;
         }
         _ => return Err(USAGE.into()),
     }
@@ -509,6 +598,56 @@ fn main() -> Result<()> {
 mod tests {
     use super::*;
 
+    fn args(line: &str) -> Vec<String> {
+        line.split_whitespace().map(str::to_string).collect()
+    }
+
+    #[test]
+    fn spin_grid_preserves_legacy_and_fixed_endpoint() -> Result<()> {
+        for name in [
+            "plus-gravity",
+            "minus-gravity",
+            "plus-control",
+            "minus-control",
+        ] {
+            let old = args(&format!("spin-{name} --surface data"));
+            let legacy = SpinRun::parse(&old)?;
+            assert_eq!(legacy.grid.dt(), DT);
+            assert_eq!(legacy.grid.side, 8);
+            assert_eq!(legacy.grid.steps, 16);
+            for (n, steps) in [(8, 16), (8, 32), (16, 32)] {
+                let new = args(&format!("--spin-grid {name} {n} {steps} --surface data"));
+                let run = SpinRun::parse(&new)?;
+                assert_eq!(
+                    run,
+                    SpinRun {
+                        grid: Grid { side: n, steps },
+                        ..legacy
+                    }
+                );
+                assert_eq!(run.grid.dx() * n as f64, 1.);
+                assert_eq!(run.grid.dt() * steps as f64, 0.125);
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn spin_grid_rejects_invalid_requests() {
+        for line in [
+            "--spin-grid plus-gravity 16 16 --surface data",
+            "--spin-grid minus-control 32 32 --surface data",
+            "--spin-grid plus-control 8 64 --surface data",
+            "--spin-grid spin-plus-gravity 8 16 --surface data",
+            "--spin-grid plus-gravity 8 16 --frames data",
+            "--spin-grid minus-gravity 16 32",
+            "spin-plus-gravity 8 16 --surface data",
+            "spin-minus-control --surface data extra",
+        ] {
+            assert!(SpinRun::parse(&args(line)).is_err(), "{line}");
+        }
+    }
+
     #[test]
     fn spin_pair_preserves_blob_density_pressure_and_guide() -> Result<()> {
         let rest = gas(GUIDE, [0.; 3])?;
@@ -516,7 +655,7 @@ mod tests {
         let (mass, _) = core_average(&rest, [[0.; 3]; SIDE.pow(3)]);
         assert!((mass - 0.03783007544581619).abs() < 1e-14);
         for (spin, sign) in [(Spin::Plus, 1.), (Spin::Minus, -1.)] {
-            let cloud = spinning_gas(spin)?;
+            let cloud = spinning_gas(LEGACY, spin)?;
             for (i, cell) in cloud.geometry().cells().iter().enumerate() {
                 let initial = rest.primitives()[i];
                 let q = cloud.primitives()[i];
@@ -558,8 +697,8 @@ mod tests {
             }
             angular
         };
-        let plus = moment(&spinning_gas(Spin::Plus)?);
-        let minus = moment(&spinning_gas(Spin::Minus)?);
+        let plus = moment(&spinning_gas(LEGACY, Spin::Plus)?);
+        let minus = moment(&spinning_gas(LEGACY, Spin::Minus)?);
         assert!(plus[0].abs() < 1e-14 && plus[1].abs() < 1e-14 && plus[2] > 0.);
         assert_eq!(minus, plus.map(|x| -x));
         assert_eq!(moment(&gas(GUIDE, [0.; 3])?), [0.; 3]);
@@ -606,7 +745,7 @@ mod tests {
         assert_eq!(gas.time(), 0.);
 
         acceleration.last_mut().unwrap()[0] = valid[0];
-        let mut budget = Budget::new(&gas, [0.; 3]);
+        let mut budget = Budget::new(&gas, [0.; 3], LEGACY);
         budget.kick(&mut gas, &acceleration)?;
         assert_eq!(gas.time(), 0.);
         assert!(budget.kick_error < 1e-14);
