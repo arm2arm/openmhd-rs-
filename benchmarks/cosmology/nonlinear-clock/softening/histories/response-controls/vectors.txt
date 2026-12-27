@@ -1,0 +1,6 @@
+test_vectors (__main__.Response.test_vectors) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

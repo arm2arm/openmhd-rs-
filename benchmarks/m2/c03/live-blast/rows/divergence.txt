@@ -1,0 +1,6 @@
+test_divergence (__main__.LiveBlast.test_divergence) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

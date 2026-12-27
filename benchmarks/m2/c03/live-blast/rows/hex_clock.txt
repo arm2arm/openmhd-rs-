@@ -1,0 +1,6 @@
+test_hex_clock (__main__.LiveBlast.test_hex_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
