@@ -1,0 +1,6 @@
+test_layer_variance (__main__.Localization.test_layer_variance) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

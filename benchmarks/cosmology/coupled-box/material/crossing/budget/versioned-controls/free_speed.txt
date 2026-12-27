@@ -1,0 +1,6 @@
+test_free_speed (__main__.Localization.test_free_speed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
