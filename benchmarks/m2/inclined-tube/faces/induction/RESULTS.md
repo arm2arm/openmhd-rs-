@@ -27,6 +27,35 @@ Rounding can affect the final digit.
 | Screened | −0.014863 | −2.526333 | −2.541196 | −8.586072 | +6.044876 |
 | Limited linear | −4.645525 | −0.002032 | −4.647557 | −9.043192 | +4.395635 |
 
+## Half a box crossing
+
+**The first-crossing pattern holds through 512 steps.** Compact loses
+14.50% of the initial energy, almost all in the face update. Screened
+loses 15.43%, and 99.69% of that appears between the target and the
+recovered field. Each entry is a percentage of the initial energy at
+t = 1/2, with the same columns as above.
+
+| Profile | Face induction | Target to curl | Net | Raw potential | Correction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Drift | −0.1245 | −0.0002 | −0.1247 | −74.3694 | +74.2447 |
+| Resolved | −0.1245 | −0.0002 | −0.1247 | −74.3694 | +74.2447 |
+| Cold | −0.4493 | −0.0002 | −0.4495 | −70.7825 | +70.3330 |
+| Compact | −14.4977 | −0.0007 | −14.4984 | −48.8704 | +34.3720 |
+| Screened | −0.0484 | −15.3840 | −15.4324 | −51.3520 | +35.9196 |
+| Limited linear | −23.3757 | −0.0107 | −23.3864 | −48.4965 | +25.1101 |
+
+The net changes match the [energies of the original half crossing](../RESULTS.md#half-a-box-crossing).
+Compact and Screened end with similar energies and very different mean
+axial fields, 0.006216 and 0.000235 of the initial RMS. Losing energy in
+one update or the other therefore does not decide on its own whether a
+profile resembles Figure 15. Neither agrees with both printed curves.
+
+The [six receipts](steps-512/provenance.json) and the [complete measurements](results.json)
+are in this folder. The six T records are [raw outputs](../../../../RAW_OUTPUTS.md).
+After fetching them, replay with
+
+    python3 -B induction.py . --through 512 | cmp - results.json
+
 ### The first difference between Drift and Screened
 
 At the first predictor the two runs have identical hashes for the

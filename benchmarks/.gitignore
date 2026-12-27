@@ -388,6 +388,12 @@
 /m2/inclined-tube/crossing/comoving.txt.gz
 /m2/inclined-tube/crossing/fixed.txt.gz
 /m2/inclined-tube/crossing/seed.txt.gz
+/m2/inclined-tube/faces/induction/steps-512/cold-512.txt
+/m2/inclined-tube/faces/induction/steps-512/compact-512.txt
+/m2/inclined-tube/faces/induction/steps-512/drift-512.txt
+/m2/inclined-tube/faces/induction/steps-512/linear-512.txt
+/m2/inclined-tube/faces/induction/steps-512/resolved-512.txt
+/m2/inclined-tube/faces/induction/steps-512/screened-512.txt
 /m2/inclined-tube/faces/rows/cold-512.txt.gz
 /m2/inclined-tube/faces/rows/cold-64.txt.gz
 /m2/inclined-tube/faces/rows/compact-512.txt.gz

@@ -45,6 +45,10 @@
    "bytes": 15206400,
    "sha256": "9b734927bf53bb76c7a42998d55bbb4b34b781cf038d2f4b24f587667c6ba4b2"
   },
+  "raw-m2-inclined-tube-induction-512.tar": {
+   "bytes": 4433920,
+   "sha256": "5aefe980f7e27f747f9075be7578d630bd10d4e3b0ab6e3d059754e0cd4f66cb"
+  },
   "raw-m2-inclined-tube.tar": {
    "bytes": 328796160,
    "sha256": "ec6abef75fa1c22ee153c345518e5f686801f3f3fb5577de662c0cbef3fc7e4d"
@@ -2003,6 +2007,36 @@
    "archive": "raw-m2-inclined-tube.tar",
    "bytes": 493595,
    "sha256": "651f2697e15af882b8b527483bf16361d96421c8a808bdc375a925abc526c79c"
+  },
+  "benchmarks/m2/inclined-tube/faces/induction/steps-512/cold-512.txt": {
+   "archive": "raw-m2-inclined-tube-induction-512.tar",
+   "bytes": 737674,
+   "sha256": "dd405ef10e6f2f0fa8b0d2e0371ee01f3158f9bf30e1e338e1902294b179c1b5"
+  },
+  "benchmarks/m2/inclined-tube/faces/induction/steps-512/compact-512.txt": {
+   "archive": "raw-m2-inclined-tube-induction-512.tar",
+   "bytes": 736960,
+   "sha256": "a66c7402a7d07661ff72f97a757058ddc147ac0bdf3469b8c9784751344075fc"
+  },
+  "benchmarks/m2/inclined-tube/faces/induction/steps-512/drift-512.txt": {
+   "archive": "raw-m2-inclined-tube-induction-512.tar",
+   "bytes": 737562,
+   "sha256": "1418a3b901ecf053b487437297a087590ab9ccd9be50cb13b3525f5f4ec973cf"
+  },
+  "benchmarks/m2/inclined-tube/faces/induction/steps-512/linear-512.txt": {
+   "archive": "raw-m2-inclined-tube-induction-512.tar",
+   "bytes": 736634,
+   "sha256": "fa7375170f401b9c822a67ff54f8b00c60e2c1f461b2f45bd977662561e90396"
+  },
+  "benchmarks/m2/inclined-tube/faces/induction/steps-512/resolved-512.txt": {
+   "archive": "raw-m2-inclined-tube-induction-512.tar",
+   "bytes": 737562,
+   "sha256": "1418a3b901ecf053b487437297a087590ab9ccd9be50cb13b3525f5f4ec973cf"
+  },
+  "benchmarks/m2/inclined-tube/faces/induction/steps-512/screened-512.txt": {
+   "archive": "raw-m2-inclined-tube-induction-512.tar",
+   "bytes": 737244,
+   "sha256": "7448df944ae74b76da509815fb72f79fcffbb0c3dd0202335a7f20744559f6d7"
   },
   "benchmarks/m2/inclined-tube/faces/rows/cold-512.txt.gz": {
    "archive": "raw-m2-inclined-tube.tar",

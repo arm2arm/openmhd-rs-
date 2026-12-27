@@ -1,7 +1,7 @@
 # Raw outputs outside Git
 
-The roadmap runs of 26 and 27 December 2026 wrote 420 raw text and binary
-outputs larger than 100 kB, 977 MB in total. They are attached to the
+The roadmap runs of 26 and 27 December 2026 wrote 426 raw text and binary
+outputs larger than 100 kB, 982 MB in total. They are attached to the
 [release](https://github.com/arm2arm/openmhd-rs-/releases/tag/roadmap-evidence-2026-12-27)
 instead of being stored in Git. Code, result tables, plots, receipts and
 smaller outputs are in the repository.
@@ -39,6 +39,7 @@ pull request does not need them.
 | [`raw-gravity-collapse-radial.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-gravity-collapse-radial.tar) | 50 | 51.0 |
 | [`raw-m2-c03.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-m2-c03.tar) | 10 | 15.2 |
 | [`raw-m2-inclined-tube.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-m2-inclined-tube.tar) | 30 | 328.8 |
+| [`raw-m2-inclined-tube-induction-512.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-m2-inclined-tube-induction-512.tar) | 6 | 4.4 |
 | [`raw-m4-adaptation.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-m4-adaptation.tar) | 3 | 1.7 |
 | [`raw-reference-c1-nonlinear-clock.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-reference-c1-nonlinear-clock.tar) | 2 | 0.3 |
 
