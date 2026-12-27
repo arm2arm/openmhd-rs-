@@ -1190,7 +1190,10 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   reached a = 1 with 976 mixed intervals in 1,664 steps. Its maximum
   relative momentum drift was 2.95 × 10⁻¹⁴. Reducing the local η
   fourfold with the same PM clock increased mixed intervals to
-  1,230 and nearly doubled scheduled pair kicks. At 256³ the mesh
+  1,230 and nearly doubled scheduled pair kicks. Halving the PM
+  interval at the original η instead gave 1,896 mixed intervals
+  over 3,328 steps and increased the kick count by 6.32%. The
+  maximum relative momentum drift was 5.50 × 10⁻¹⁴. At 256³ the mesh
   run reached a = 1 with 1,953 mixed intervals in 3,328 steps. The
   five histories still need synchronized power and halo comparisons.
   The [two outer force softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/SHORT.md)

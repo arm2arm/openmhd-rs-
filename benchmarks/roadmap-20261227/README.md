@@ -108,7 +108,8 @@ clock](../cosmology/nonlinear-clock/CLOCKS.md) reached a = 1 with
 976 mixed intervals and 82,866,635,843 scheduled pair kicks. The
 local run reached the same endpoint with 1,230 mixed intervals
 and 161,628,005,017 pair kicks. The 256³ mesh run finished 3,328 steps
-with 1,953 mixed intervals. These three compact records are
+with 1,953 mixed intervals. The fine PM512 clock reached a = 1
+with 1,896 mixed steps and 88,103,004,142 kicks. These four compact records are
 separate from the five-history release. The [outer softening
 checks](../cosmology/nonlinear-clock/softening/histories/SHORT.md) at
 0.005 and 0.020 passed all 32 late power comparisons and preserved
@@ -351,8 +352,8 @@ same decisions with CPython 3.9.6 and 3.12.13. Reconstructing the
 guide box's final maximum speed differed by one floating-point step
 (1.93 × 10⁻³⁴), breaking a tie with the initial sample. Each replay
 checks the reported peak against both endpoints before comparing
-the error magnitudes. The compact clock replay reads the coarse, local
-and mesh ledgers and verifies their three receipts separately from the manifest inventory.
+the error magnitudes. The compact clock replay reads the coarse, local,
+fine and mesh ledgers and verifies their four receipts separately from the manifest inventory.
 Full native gravity
 packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
 The static cloud's difference between two quadrature estimates
