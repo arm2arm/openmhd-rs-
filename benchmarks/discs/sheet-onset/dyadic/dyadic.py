@@ -26,12 +26,17 @@ HASH = re.compile("[0-9a-f]{64}")
 def packet(directory, job, binary, name, mode, cap, end, *, trace=False, prefix=""):
     """Stream each capture, retaining only a pair of earlier/current lines for prefix comparison."""
     key = f"{prefix}{name}-{mode}-{cap}-{end}"
-    path = directory / (key + ".txt.gz")
     args = ["timeout", "5400", "./solver", "trace" if trace else "dyadic", name, mode, str(cap), str(end)]
+    yield from capture(directory, key, job, binary, args, "2Gi")
+
+
+def capture(directory, key, job, binary, args, memory):
+    """Authenticate the archived and original bytes of a complete run."""
+    path = directory / (key + ".txt.gz")
     lfs = job["trailing_lfs_removed"]
     require(job["return_code"] == 0 and job["inputs"] == {"solver": binary}
             and job["args"] == args and job["threads"] == job["cpu"] == 1
-            and job["memory"] == "2Gi" and job["compression"] == "gzip"
+            and job["memory"] == memory and job["compression"] == "gzip"
             and lfs in (0, 1), key + " receipt")
     stored, output = sha256(), sha256()
     with path.open("rb") as f:
@@ -73,18 +78,19 @@ def verdict(transport_cost, total):
     return "face" if total > fixed.CAP else "ok"
 
 
-def stage(parts, k, j, start, dt, gamma):
+def stage(parts, k, j, start, dt, gamma, *, n=o.N):
     # The fixed-clock reader assumes a 1/256 interval and a face rejection.
     # Here either check may reject and time follows the accepted increments.
     require(len(parts) == 10 and parts[:3] == ["LIMIT", str(k), str(j)], "stage sequence")
     cell = int(parts[4])
     t, signal, transport, low, high, conductance = fixed.numbers([parts[3], *parts[5:]])
-    require(t == start + (0., 1., 0.5)[j-1]*dt and 0 <= cell < o.N**2, "stage epoch or cell")
+    require(t == start + (0., 1., 0.5)[j-1]*dt and 0 <= cell < n**2, "stage epoch or cell")
     require(0 < low <= 1 <= high and min(signal, transport, conductance) > 0, "stage bounds")
     r = (o.S*t) % 1
     expected = 2*o.cooled.CHI*(2-r*(1-r))
-    viscous = 4*o.cooled.NU*high/(low*fixed.H**2)
-    thermal = (gamma-1)*expected/(low*fixed.H**2)
+    h = o.L/n
+    viscous = 4*o.cooled.NU*high/(low*h**2)
+    thermal = (gamma-1)*expected/(low*h**2)
     errors = dict(conductance=fixed.compare(conductance, expected, "conductance"),
                   transport=fixed.compare(transport, viscous+thermal, "transport rate"))
     rate = signal+transport
@@ -98,8 +104,13 @@ def stage(parts, k, j, start, dt, gamma):
 
 
 class Clock:
-    def __init__(self, cap, gamma):
-        require(cap in CAPS, "unregistered starting rate")
+    def __init__(self, cap, gamma, *, square=None):
+        if square is None:
+            require(cap in CAPS, "unregistered starting rate")
+            self.n = o.N
+        else:
+            require(square in (128, 192, 256) and cap in (512, 1024), "square clock or grid")
+            self.n = square
         self.dt, self.gamma = 1/cap, gamma
         self.t, self.steps, self.evaluations = 0., 0, 0
         self.rejections = []
@@ -123,7 +134,7 @@ class Clock:
                 require(before == self.rejections[-1]["after"], "rollback between retries")
         evaluations = []
         for j in range(1, count+1):
-            row, mismatch = stage(take().split(), k, j, self.t, dt, self.gamma)
+            row, mismatch = stage(take().split(), k, j, self.t, dt, self.gamma, n=self.n)
             require(row["verdict"] == (result if j == count else "ok"), "wrong first failing stage")
             if j == 1 and self.t == sampled["t"]:
                 # Half cooling does not change the density.
@@ -189,7 +200,8 @@ def finish(stream, digest):
             "changed checkpoint or trailing records")
 
 
-def read(stream, name, mode, cap, end, binary, original, previous=None, *, trace=False):
+def read(stream, name, mode, cap, end, binary, original, previous=None, *, trace=False,
+         square=None, on_frame=None):
     def header(stop):
         tag = "SHEET_TRACE_V1" if trace else "SHEET_DYADIC_V1"
         return f"{tag} {name} {mode} {cap} {stop} {binary}\n"
@@ -207,19 +219,22 @@ def read(stream, name, mode, cap, end, binary, original, previous=None, *, trace
 
     require(take().split() == ["COLUMNS", *o.COLUMNS], "columns")
     gamma = fixed.GAMMA[name]
-    clock = Clock(cap, gamma)
+    clock = Clock(cap, gamma, square=square)
+    n = clock.n
     rows, checkpoints, checks = [], {}, {}
     for i in range(16*end+1):
         while clock.t < i/16:
             clock.attempt(take, i/16, rows[-1])
         sample(take(), i, clock, rows, original)
         if i == 0:
-            checks[0] = o.compare(o.reconstruct(o.seed(o.N, gamma, mode), gamma, 0), rows[0])
+            checks[0] = o.compare(o.reconstruct(o.seed(n, gamma, mode), gamma, 0, n), rows[0])
         elif i % 96 == 0:
             t = i//16
-            require(take() == f"CELLS {o.N**2}\n", "cell header")
-            cells = (o.cooled.numbers(take(), "CELL", 5) for _ in range(o.N**2))
-            checks[t] = o.compare(o.reconstruct(cells, gamma, t), rows[-1])
+            require(take() == f"CELLS {n**2}\n", "cell header")
+            cells = [o.cooled.numbers(take(), "CELL", 5) for _ in range(n**2)]
+            checks[t] = o.compare(o.reconstruct(cells, gamma, t, n), rows[-1])
+            if on_frame is not None:
+                on_frame(t, cells)
             match = re.fullmatch(r"CHECKPOINT ([0-9a-f]{64})\n", take())
             require(match, "checkpoint digest")
             checkpoints[t] = match[1]

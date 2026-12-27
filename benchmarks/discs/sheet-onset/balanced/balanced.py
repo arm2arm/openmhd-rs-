@@ -64,8 +64,8 @@ def initial(current, old, name, mode, cap, binary, prior):
 class Ledger:
     """Remove only the WORK rows. Leave the entire clock and cell stream for the earlier readers."""
 
-    def __init__(self, end):
-        self.end = end
+    def __init__(self, end, *, n=e.o.N):
+        self.end, self.n = end, n
         self.work, self.lab = [], []
 
     def strip(self, lines):
@@ -82,7 +82,7 @@ class Ledger:
             elif line.startswith("CELL "):
                 energy.append(float(line.split()[-1]))
             elif line.startswith("CHECKPOINT "):
-                require(len(energy) == e.o.N**2 and len(self.work) == 6*(len(self.lab)+1),
+                require(len(energy) == self.n**2 and len(self.work) == 6*(len(self.lab)+1),
                         "lab energy checkpoint")
                 self.lab.append(math.fsum(energy)/s.AREA)
                 energy.clear()
