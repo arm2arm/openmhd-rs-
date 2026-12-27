@@ -43,7 +43,12 @@ impl PeriodicMhd3 {
             return Err("unrepresentable expansion ratio".into());
         }
         let mut model = self.model;
-        model.mean_field = model.mean_field.map(|v| scale * v);
+        // Recover the comoving harmonic flux at the old epoch first.
+        // Repeated products of rounded scale ratios drift even for an
+        // exactly representable constant Bc such as the axial strip guide.
+        let old_root = a.sqrt();
+        let new_root = b.sqrt();
+        model.mean_field = model.mean_field.map(|v| (v / old_root) * new_root);
         Self::validate_initial_model(self.geometry().domain(), &model)?;
         let mut state = self.state.clone();
         for row in &mut state {

@@ -59,14 +59,14 @@ impl Strip {
         angle.sin() / angle
     }
 
-    fn assemble(&self, a: f64, material: &[CellMaterial3]) -> Result<PeriodicMhd3> {
+    fn assemble(&self, guide: f64, material: &[CellMaterial3]) -> Result<PeriodicMhd3> {
         PeriodicMhd3::from_material_integrals_with_methods(
             self.domain,
             &self.sites,
             (self.sites.iter().map(|g| (g.id, [0.; 3])).collect(), None),
             Model3 {
                 eos: IdealGas::new(GAMMA)?,
-                mean_field: [a.sqrt() * GUIDE, 0., 0.],
+                mean_field: [guide, 0., 0.],
                 reference_velocity: [0.; 3],
                 field_scale: GUIDE,
             },
@@ -100,12 +100,19 @@ impl Strip {
                 phi: 0.,
             });
         }
-        self.assemble(START, &material)
+        self.assemble(START.sqrt() * GUIDE, &material)
     }
 
     // The energy closure adds the new magnetic energy from the reconstructed
     // field. Independently integrate dE*/da = |Bc|²/2 using the old field.
-    fn source(&self, gas: &mut PeriodicMhd3, a: f64, b: f64, work: &mut f64) -> Result<()> {
+    fn source(
+        &self,
+        gas: &mut PeriodicMhd3,
+        a: f64,
+        b: f64,
+        work: &mut f64,
+        guide: f64,
+    ) -> Result<()> {
         let scale = (b / a).sqrt();
         let mut material = Vec::new();
         for (i, cell) in gas.geometry().cells().iter().enumerate() {
@@ -122,7 +129,7 @@ impl Strip {
                 phi: state.phi * scale.powi(3),
             });
         }
-        let next = self.assemble(b, &material)?;
+        let next = self.assemble(guide, &material)?;
         for (before, after) in gas.primitives().iter().zip(next.primitives()) {
             assert!((after.pressure / before.pressure - 1.).abs() < 1e-10);
             for (x, y) in before.magnetic.into_iter().zip(after.magnetic) {
@@ -187,7 +194,7 @@ fn run(n: usize, steps: usize, amplitude: f64) -> Result<()> {
 }
 
 fn run_strip(strip: Strip, steps: usize, amplitude: f64) -> Result<()> {
-    compare_source(strip, steps, amplitude, false)
+    compare_source(strip, steps, amplitude, Split::Reset)
 }
 
 fn native_step(
@@ -225,7 +232,23 @@ fn image(gas: &PeriodicMhd3, a: f64, work: f64) -> Result<Vec<u8>> {
     gas.checkpoint_bytes(&[a.to_le_bytes(), work.to_le_bytes()].concat())
 }
 
-fn compare_source(strip: Strip, steps: usize, amplitude: f64, native: bool) -> Result<()> {
+#[derive(PartialEq)]
+enum Split {
+    Reset,
+    RatioControl,
+    Native,
+}
+
+fn compare_source(strip: Strip, steps: usize, amplitude: f64, split: Split) -> Result<()> {
+    let mut guide = START.sqrt() * GUIDE;
+    let mut harmonic = |a: f64, b: f64| {
+        if split == Split::RatioControl {
+            guide *= (b / a).sqrt();
+            guide
+        } else {
+            b.sqrt() * GUIDE
+        }
+    };
     let mut restarted = None;
     let n = strip.n;
     let background = FlatLambdaCdm::new(1., 1., 3. / (8. * PI))?;
@@ -240,7 +263,7 @@ fn compare_source(strip: Strip, steps: usize, amplitude: f64, native: bool) -> R
         let dt = background.step_factors(a, b)?.1;
         // The middle of the *drift time* interval, not of the scale factors.
         let mid = (2. / (a.sqrt().recip() + b.sqrt().recip())).powi(2);
-        let cfl = if native {
+        let cfl = if split == Split::Native {
             let ratio = native_step(&mut gas, a, mid, b, dt, &mut work)?;
             assert_eq!(gas.time(), tau + dt);
             if j == steps / 2 {
@@ -265,11 +288,11 @@ fn compare_source(strip: Strip, steps: usize, amplitude: f64, native: bool) -> R
             }
             ratio
         } else {
-            strip.source(&mut gas, a, mid, &mut work)?;
+            strip.source(&mut gas, a, mid, &mut work, harmonic(a, mid))?;
             let ratio = dt / gas.timestep_limit();
             assert!(ratio > 0. && ratio <= 1., "CFL ratio {ratio}");
             gas.step(dt)?;
-            strip.source(&mut gas, mid, b, &mut work)?;
+            strip.source(&mut gas, mid, b, &mut work, harmonic(mid, b))?;
             ratio
         };
         a = b;
@@ -412,10 +435,15 @@ fn alfven_32_wide_half_step() -> Result<()> {
 
 #[test]
 fn native_homogeneous() -> Result<()> {
-    compare_source(Strip::new(8), 16, 0., true)
+    compare_source(Strip::new(8), 16, 0., Split::Native)
 }
 
 #[test]
 fn native_alfven_8() -> Result<()> {
-    compare_source(Strip::new(8), 16, EPS, true)
+    compare_source(Strip::new(8), 16, EPS, Split::Native)
+}
+
+#[test]
+fn reset_ratio_alfven_8() -> Result<()> {
+    compare_source(Strip::new(8), 16, EPS, Split::RatioControl)
 }
