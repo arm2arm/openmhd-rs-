@@ -3,6 +3,7 @@
 
 import argparse
 import cmath
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -45,8 +46,21 @@ def records(path, case):
 
 
 def relative_difference(left, right, reference):
-    errors = math.fsum((x - y) ** 2 for x, y in zip(left, right, strict=True))
+    require(len(left) == len(right) == len(reference) > 0, "unequal or empty sample vectors")
+    errors = math.fsum((x - y) ** 2 for x, y in zip(left, right))
     return math.sqrt(errors / math.fsum(y * y for y in reference))
+
+
+def components(actual, exact, quadrature):
+    """Signed errors along the analytic mode and its quarter-period shift."""
+    require(len(actual) == len(exact) == len(quadrature) > 0, "invalid mode vectors")
+    residual = [x - y for x, y in zip(actual, exact)]
+    norm = math.fsum(x * x for x in exact)
+    amplitude, orthogonal = (math.fsum(x * y for x, y in zip(residual, basis)) / norm
+                             for basis in (exact, quadrature))
+    outside = math.sqrt(math.fsum((d - amplitude * a - orthogonal * b) ** 2
+                                  for d, a, b in zip(residual, exact, quadrature)) / norm)
+    return dict(amplitude=amplitude, quadrature=orthogonal, outside=outside)
 
 
 def reference(n):
@@ -89,16 +103,22 @@ def check(directory, case):
     if not limit:
         return report, None
     q, b = reference(n)
-    numerical, exact = [[], []], [[], []]
+    numerical, exact, quadrature = [[], []], [[], []], [[], []]
     for i, (_, (index, x, velocity, field)) in enumerate(rows[steps:]):
         require(i == index and x == (i % n + 0.5) / n, f"{case}: changed cell {i}")
         numerical[0].append(velocity)
         numerical[1].append(field)
         exact[0].append(q * math.sin(math.tau * x))
         exact[1].append(b * math.cos(math.tau * x))
+        quadrature[0].append(q * math.cos(math.tau * x))
+        quadrature[1].append(b * math.sin(math.tau * x))
     eq, eb = map(relative_difference, numerical, exact, exact)
-    require(max(eq, eb) < limit, f"{case}: waveform errors {eq}, {eb}")
-    report.update(q_error=eq, field_error=eb, joint=math.hypot(eq, eb))
+    q_mode, b_mode = map(components, numerical, exact, quadrature)
+    for rms, mode in ((eq, q_mode), (eb, b_mode)):
+        require(math.isclose(rms, math.hypot(*mode.values()), rel_tol=1e-10, abs_tol=1e-15),
+                f"{case}: mode decomposition")
+    report.update(q_error=eq, field_error=eb, joint=math.hypot(eq, eb), q_mode=q_mode,
+                  field_mode=b_mode, wave_pass=max(eq, eb) < limit)
     return report, (numerical, exact)
 
 
@@ -107,16 +127,26 @@ def main():
     parser.add_argument("directory", type=Path)
     options = parser.parse_args()
     reports, samples = {}, {}
+    receipt = options.directory / "provenance.json"
+    runs = json.loads(receipt.read_text())["runs"] if receipt.exists() else None
     for case in CASES:
+        if runs is not None:
+            data = (options.directory / f"{case}.txt").read_bytes()
+            require(hashlib.sha256(data).hexdigest() == runs[case]["archived_sha256"],
+                    f"{case}: changed archived log")
         reports[case], samples[case] = check(options.directory, case)
     joint = [reports[f"alfven_{n}"]["joint"] for n in (8, 16, 32)]
-    require(joint[0] >= 2 * joint[1] >= 4 * joint[2], f"joint refinement errors {joint}")
+    ladder = [joint[0] >= 2 * joint[1], joint[1] >= 2 * joint[2]]
     base, exact = samples["alfven_16"]
     fine, _ = samples["alfven_16_half_step"]
     changes = list(map(relative_difference, base, fine, exact))
-    require(max(changes) < 1e-3, f"halved step RMS changes {changes}")
-    print(json.dumps(dict(cases=reports, half_step_changes=changes), indent=2, allow_nan=False))
+    half_pass = max(changes) < 1e-3
+    passed = all(ladder) and half_pass and all(r.get("wave_pass", True) for r in reports.values())
+    result = dict(cases=reports, joint_errors=joint, ladder_pass=ladder, half_step_changes=changes,
+                  half_step_pass=half_pass, passed=passed)
+    print(json.dumps(result, indent=2, allow_nan=False))
+    return int(not passed)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

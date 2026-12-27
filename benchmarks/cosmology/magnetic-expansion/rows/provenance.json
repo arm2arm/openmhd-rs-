@@ -1,0 +1,164 @@
+{
+  "binaries": {
+    "magnetic_expansion": "23c40e037512d379a6de1ebbcfb0475ad09ee169da73c033ae4d5b78e0243e06"
+  },
+  "build_job": "612789",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "14e06abcead2b89009482f00ca5e4cd1a07300b8",
+  "runs": {
+    "alfven_16": {
+      "archived_sha256": "771d5d06ecdb5331ba4c17ca17e57bb9ae432214659cf44545835fe1a2e78833",
+      "args": [
+        "./solver",
+        "alfven_16",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "7143e3da269cbbf0a81acce6ccf9d8136b57837343e01372a33438ee810dba52",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:57:53 PM UTC 2026",
+      "group": "wave14e0",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "23c40e037512d379a6de1ebbcfb0475ad09ee169da73c033ae4d5b78e0243e06"
+      },
+      "memory": "2Gi",
+      "name": "om26-wave14e0-alfven-16.1",
+      "output_sha256": "0368b44339bc376d9d982fb289b3ff9ff15a8615ca1e23bffbfbeac6d7cd9f7a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:57:49 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "alfven_16_half_step": {
+      "archived_sha256": "37513ff3cf66feca1fe04c6c2306e2a9800ec4d546e6a1b5fd6a77f4532f1e4a",
+      "args": [
+        "./solver",
+        "alfven_16_half_step",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "db7aebe4ecee1f7b90e694b8c984f3aac094d46ea17aca14aa6065f724215de4",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:57:54 PM UTC 2026",
+      "group": "wave14e0",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "23c40e037512d379a6de1ebbcfb0475ad09ee169da73c033ae4d5b78e0243e06"
+      },
+      "memory": "2Gi",
+      "name": "om26-wave14e0-alfven-16-half-step.1",
+      "output_sha256": "9e3db53f67cd0e15d3ef5cc63a55bf93c639f6e43e3fe7dafcebcd18083ce3fd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:57:46 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "alfven_32": {
+      "archived_sha256": "eb2811a9c86fe01f8fd9c9703667e50d931fe8e53aad6764e4e5784fa50ed44a",
+      "args": [
+        "./solver",
+        "alfven_32",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a8ef40ea88f1c7832f9e44ab8c4f011ceb435fe760308f15187a1364c59204df",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:57:59 PM UTC 2026",
+      "group": "wave14e0",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "23c40e037512d379a6de1ebbcfb0475ad09ee169da73c033ae4d5b78e0243e06"
+      },
+      "memory": "2Gi",
+      "name": "om26-wave14e0-alfven-32.1",
+      "output_sha256": "3d95109058a8bf52385d5f86e6acee04b32cdbdb171161f02b7f65f67f215012",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:57:43 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "alfven_8": {
+      "archived_sha256": "8908d9dcafec7c98216250689fd0f6c25f165a0c39ca4f0085412b88b58cc3bb",
+      "args": [
+        "./solver",
+        "alfven_8",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8a4428feb619ee3077c44d5480da29b2c940c6f193437954eaebb8a813a9bddb",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:57:45 PM UTC 2026",
+      "group": "wave14e0",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "23c40e037512d379a6de1ebbcfb0475ad09ee169da73c033ae4d5b78e0243e06"
+      },
+      "memory": "2Gi",
+      "name": "om26-wave14e0-alfven-8.1",
+      "output_sha256": "1f8322ce1d4ae735884617f5cd0dfdcfb7775b45c3c9d88466b057c93ca9b5b0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:57:44 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "homogeneous_expansion": {
+      "archived_sha256": "6caeb0b36ee41aa95a4b9c983c45c37300b1bdf2e9f3522340123f0e1a88fcf4",
+      "args": [
+        "./solver",
+        "homogeneous_expansion",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "722e97567f51c363b4cdf82ae8cb2a6c6cbd29bb86f226244268f193ef5facb4",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:56:57 PM UTC 2026",
+      "group": "hom14e0",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "23c40e037512d379a6de1ebbcfb0475ad09ee169da73c033ae4d5b78e0243e06"
+      },
+      "memory": "2Gi",
+      "name": "om26-hom14e0-homogeneous-expansion.1",
+      "output_sha256": "ca19adf6c313e2db54c550cee6deea1d66d10b4989f54fd6f7e58df8b93d671b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:56:56 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "b51da1203e2f2d4476e2bb31880ee20ad63ca73d22dfd65b9bed605f6b3b924d"
+}
