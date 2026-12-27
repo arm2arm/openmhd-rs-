@@ -1,0 +1,459 @@
+{
+  "builds": {
+    "eight": {
+      "cpu": "4",
+      "created": "2026-12-27T12:31:14",
+      "ended": "2026-12-27T12:33:08",
+      "files": {
+        "execute.sh": "0587f2c878aebb325ba410cfaa89b024c42723f7356547119bfa2e8b55714cd7",
+        "galaxy_sim.000": "d89baf0649ca28e109fb5768cef1399644d1b818be5b5dd827ac3b2bbacbdac5",
+        "magnetic_start.000": "33582f2664fe5cc989427fb16806dddb83a93805e93fa41fee20c8580ea4f616",
+        "original.000": "66aefb6ae0ad6d59f262997495b15e703440158942de281a97de4d9b08f5e4af",
+        "reana.yaml": "1bebc4202ff35b5d0691159cd8c9114c7701b39716865c2726d45e5c814793da",
+        "runner.000": "07b9aae9dd0f514750ece8fa129c7e363106849737806972ad0f4b92214a15db",
+        "solver.000": "88f66e596b0c51b5617d57105b86232b148cee8800363eb6c94769f9dd747a16"
+      },
+      "memory": "8Gi",
+      "outputs": {
+        "progress": "7f01c6e9c02cc052b012fe304c5d28d71892bece\n3c1cacc250dbf981fba1d3cf8239308a753a4a1e4a9bf7db74618db95147b732\n1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3  original\n8171792f0e266e5b8eeb188a1f1d3bab33be3e134d82286b86dabf40f01f7bf6  runner\nf865964786436a735eb0ad4f6ebf9c957750dca611458a50c4f11bedc78bc765  magnetic_start\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  galaxy_sim\nquadratic_curl_on_irregular_points: test\na_planar_stencil_cannot_determine_the_curl: test\nlinear_divergence_interior: test\nmodels::graded::tests::exhausting_the_site_budget_is_an_error: test\nmodels::graded::tests::envelope_matches_an_exhaustive_search: test\nmodels::graded::tests::boundary_between_bin_sizes_does_not_hide_conflicts: test\nmodels::graded::readiness::thin_column_envelope: test\nmodels::graded::readiness::sparse_envelope_unchanged: test\nmodels::graded::readiness::floor_cannot_hide_invalid_raw_pitch: test\nmodels::layered::tests::inner_buffer_has_twenty_eight_positive_slabs: test\nmodels::layered::tests::fractional_edge_does_not_create_a_sliver: test\nmodels::layered::tests::exact_cost_or_rejection_before_sampling: test\nmodels::graded::readiness::frame::thermal: test\nmodels::graded::readiness::frame::kinetic: test\nverified\n",
+        "receipt": "Sun Dec 27 12:33:00 PM UTC 2026\nx86_64\nmax 100000\na4624447af2ce49e90f7250f53d904ffc935413c87259934dde9d513940eb68a  solver\nSun Dec 27 12:33:01 PM UTC 2026\nstatus 0\n"
+      },
+      "request": null,
+      "started": "2026-12-27T12:31:55",
+      "state": "finished",
+      "workflow": "oc3-lfeightpre7f01c6e-build.1"
+    },
+    "twelve": {
+      "cpu": "4",
+      "created": "2026-12-27T12:26:12",
+      "ended": "2026-12-27T12:33:14",
+      "files": {
+        "execute.sh": "0587f2c878aebb325ba410cfaa89b024c42723f7356547119bfa2e8b55714cd7",
+        "galaxy_sim.000": "d89baf0649ca28e109fb5768cef1399644d1b818be5b5dd827ac3b2bbacbdac5",
+        "magnetic_start.000": "33582f2664fe5cc989427fb16806dddb83a93805e93fa41fee20c8580ea4f616",
+        "original.000": "66aefb6ae0ad6d59f262997495b15e703440158942de281a97de4d9b08f5e4af",
+        "reana.yaml": "1879f74252588af6ef2a95a8c0148104e0d8b032e5c2d147c43513ca35bddb37",
+        "runner.000": "07b9aae9dd0f514750ece8fa129c7e363106849737806972ad0f4b92214a15db",
+        "solver.000": "88f66e596b0c51b5617d57105b86232b148cee8800363eb6c94769f9dd747a16"
+      },
+      "memory": "12Gi",
+      "outputs": {
+        "progress": "7f01c6e9c02cc052b012fe304c5d28d71892bece\n3c1cacc250dbf981fba1d3cf8239308a753a4a1e4a9bf7db74618db95147b732\n1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3  original\n8171792f0e266e5b8eeb188a1f1d3bab33be3e134d82286b86dabf40f01f7bf6  runner\nf865964786436a735eb0ad4f6ebf9c957750dca611458a50c4f11bedc78bc765  magnetic_start\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  galaxy_sim\nquadratic_curl_on_irregular_points: test\na_planar_stencil_cannot_determine_the_curl: test\nlinear_divergence_interior: test\nmodels::graded::tests::exhausting_the_site_budget_is_an_error: test\nmodels::graded::tests::envelope_matches_an_exhaustive_search: test\nmodels::graded::tests::boundary_between_bin_sizes_does_not_hide_conflicts: test\nmodels::graded::readiness::thin_column_envelope: test\nmodels::graded::readiness::sparse_envelope_unchanged: test\nmodels::graded::readiness::floor_cannot_hide_invalid_raw_pitch: test\nmodels::layered::tests::inner_buffer_has_twenty_eight_positive_slabs: test\nmodels::layered::tests::fractional_edge_does_not_create_a_sliver: test\nmodels::layered::tests::exact_cost_or_rejection_before_sampling: test\nmodels::graded::readiness::frame::thermal: test\nmodels::graded::readiness::frame::kinetic: test\nverified\n",
+        "receipt": "Sun Dec 27 12:33:07 PM UTC 2026\nx86_64\nmax 100000\na4624447af2ce49e90f7250f53d904ffc935413c87259934dde9d513940eb68a  solver\nSun Dec 27 12:33:07 PM UTC 2026\nstatus 0\n"
+      },
+      "request": "12Gi",
+      "started": "2026-12-27T12:26:29",
+      "state": "finished",
+      "workflow": "oc3-lftwelvepre7f01c6e-build.1"
+    },
+    "two": {
+      "cpu": "2",
+      "created": "2026-12-27T12:28:49",
+      "ended": "2026-12-27T12:33:11",
+      "files": {
+        "execute.sh": "47337791856d3f0a6c5cd72c3902d730964997f1b4f760f8acfd85dc5ad69ab0",
+        "galaxy_sim.000": "d89baf0649ca28e109fb5768cef1399644d1b818be5b5dd827ac3b2bbacbdac5",
+        "magnetic_start.000": "33582f2664fe5cc989427fb16806dddb83a93805e93fa41fee20c8580ea4f616",
+        "original.000": "66aefb6ae0ad6d59f262997495b15e703440158942de281a97de4d9b08f5e4af",
+        "reana.yaml": "fe7ed0b1766b5168ebcbbd1cb577213537367f01410e47c922ee18cbbfd4996c",
+        "runner.000": "e0ad23ff83765e42d69a4ea12376ecd3cd33c8e506de0c87e85f5c9a239a6cb5",
+        "solver.000": "88f66e596b0c51b5617d57105b86232b148cee8800363eb6c94769f9dd747a16"
+      },
+      "memory": "12Gi",
+      "outputs": {
+        "progress": "7f01c6e9c02cc052b012fe304c5d28d71892bece\n3c1cacc250dbf981fba1d3cf8239308a753a4a1e4a9bf7db74618db95147b732\n1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3  original\n4fe4c653723ac1c05ff6ddb3119d8cb9b813ba2dfd6ef83e3803b76ece56553c  runner\nf865964786436a735eb0ad4f6ebf9c957750dca611458a50c4f11bedc78bc765  magnetic_start\n393ff2f6f07fc4a6705fa5182104250388bd3e92c40dc9a7269123e516a4cca4  galaxy_sim\nquadratic_curl_on_irregular_points: test\na_planar_stencil_cannot_determine_the_curl: test\nlinear_divergence_interior: test\nmodels::graded::tests::exhausting_the_site_budget_is_an_error: test\nmodels::graded::tests::envelope_matches_an_exhaustive_search: test\nmodels::graded::tests::boundary_between_bin_sizes_does_not_hide_conflicts: test\nmodels::graded::readiness::thin_column_envelope: test\nmodels::graded::readiness::sparse_envelope_unchanged: test\nmodels::graded::readiness::floor_cannot_hide_invalid_raw_pitch: test\nmodels::layered::tests::inner_buffer_has_twenty_eight_positive_slabs: test\nmodels::layered::tests::fractional_edge_does_not_create_a_sliver: test\nmodels::layered::tests::exact_cost_or_rejection_before_sampling: test\nmodels::graded::readiness::frame::thermal: test\nmodels::graded::readiness::frame::kinetic: test\nverified\n",
+        "receipt": "Sun Dec 27 12:33:04 PM UTC 2026\nx86_64\nmax 100000\na4624447af2ce49e90f7250f53d904ffc935413c87259934dde9d513940eb68a  solver\nSun Dec 27 12:33:04 PM UTC 2026\nstatus 0\n"
+      },
+      "request": null,
+      "started": "2026-12-27T12:29:04",
+      "state": "finished",
+      "workflow": "oc3-lftwopre7f01c6e-build.1"
+    }
+  },
+  "diagnostics": {
+    "kinetic": {
+      "cpu": "4",
+      "created": "2026-12-27T12:33:39",
+      "files": {
+        "disc.000": "d89baf0649ca28e109fb5768cef1399644d1b818be5b5dd827ac3b2bbacbdac5",
+        "execute.sh": "d00130ff3a60f22cbe3155885903e7ddd46fba973963246c2fb877705b78784d",
+        "original.000": "66aefb6ae0ad6d59f262997495b15e703440158942de281a97de4d9b08f5e4af",
+        "reana.yaml": "bd9e9b3a7151db53115ff5a7b0490606f19f291aa17fcc1aec5cec184d756d29",
+        "solver.000": "07b9aae9dd0f514750ece8fa129c7e363106849737806972ad0f4b92214a15db"
+      },
+      "memory": "12Gi",
+      "request": "12Gi",
+      "workflow": "oc3-lftwelvepair7f01c6e-kinetic.1"
+    },
+    "thermal": {
+      "cpu": "4",
+      "created": "2026-12-27T12:33:39",
+      "files": {
+        "disc.000": "d89baf0649ca28e109fb5768cef1399644d1b818be5b5dd827ac3b2bbacbdac5",
+        "execute.sh": "0504a8939a369dd707e54215616c91857edefef91e4b01a2d830639686a35cac",
+        "original.000": "66aefb6ae0ad6d59f262997495b15e703440158942de281a97de4d9b08f5e4af",
+        "reana.yaml": "bd9e9b3a7151db53115ff5a7b0490606f19f291aa17fcc1aec5cec184d756d29",
+        "solver.000": "07b9aae9dd0f514750ece8fa129c7e363106849737806972ad0f4b92214a15db"
+      },
+      "memory": "12Gi",
+      "request": "12Gi",
+      "workflow": "oc3-lftwelvepair7f01c6e-thermal.1"
+    }
+  },
+  "probes": {
+    "four-8": {
+      "cpu": "4",
+      "created": "2026-12-27T12:20:48",
+      "ended": "2026-12-27T12:21:43",
+      "files": {
+        "reana.yaml": "336fdfb68a3147e1a8479a2cedd314aedbd2f8f136b67b157a7014b982488854",
+        "slot.sh": "c1a55536c34774dc19c0f3ea6c718f1e88f36a39bef9d08735626540fb7b79b9"
+      },
+      "memory": "8Gi",
+      "outputs": {
+        "receipt": "Sun Dec 27 12:21:35 PM UTC 2026\nx86_64\nmax 100000\n8589934592\nc1a55536c34774dc19c0f3ea6c718f1e88f36a39bef9d08735626540fb7b79b9  slot.sh\nfour-8-complete\n"
+      },
+      "request": null,
+      "started": "2026-12-27T12:21:33",
+      "state": "finished",
+      "workflow": "om-slot-7f01c6e-four-8.1"
+    },
+    "one-16": {
+      "all_input_sizes_match": true,
+      "at": "2026-12-27T12:28:00+00:00",
+      "created": "2026-12-27T12:20:48",
+      "ended": "2026-12-27T12:28:00",
+      "extra_file_count": 0,
+      "group": "scheduling",
+      "job": "om-slot-7f01c6e-one-16.1",
+      "jobs": [
+        {
+          "log_size": 0,
+          "started": "2026-12-27T12:21:29",
+          "state": "stopped"
+        }
+      ],
+      "progress": "0/1",
+      "started": "2026-12-27T12:21:28",
+      "status": "stopped",
+      "workflow_sha256": "a94b367b54fffbd12df4f3c3ce3794659757b5003ba3ef2fa9911a7dae8cd122"
+    },
+    "reserve": {
+      "all_input_sizes_match": true,
+      "at": "2026-12-27T12:33:49+00:00",
+      "created": "2026-12-27T12:24:30",
+      "ended": "2026-12-27T12:33:48",
+      "extra_file_count": 0,
+      "group": "lfreservepre7f01c6e",
+      "job": "oc3-lfreservepre7f01c6e-build.1",
+      "jobs": [
+        {
+          "log_size": 0,
+          "started": "2026-12-27T12:25:04",
+          "state": "stopped"
+        }
+      ],
+      "progress": "0/1",
+      "started": "2026-12-27T12:25:04",
+      "status": "stopped",
+      "workflow_sha256": "22bfc3fb2dca392dbe4fdb39fa70c1c72a65ab7ebd35ffe75a55d2e603f1ec84"
+    },
+    "two-12": {
+      "cpu": "2",
+      "created": "2026-12-27T12:20:48",
+      "ended": "2026-12-27T12:21:40",
+      "files": {
+        "reana.yaml": "6c8a64d888aeb341cce57bace552a92d3be6cf90c0f4136976a052927464adff",
+        "slot.sh": "3bbaa228e72e401cc94b3c04370fb9f06df2a9e8026f5e499976fd634b284d36"
+      },
+      "memory": "12Gi",
+      "outputs": {
+        "receipt": "Sun Dec 27 12:21:32 PM UTC 2026\nx86_64\nmax 100000\n12884901888\n3bbaa228e72e401cc94b3c04370fb9f06df2a9e8026f5e499976fd634b284d36  slot.sh\ntwo-12-complete\n"
+      },
+      "request": null,
+      "started": "2026-12-27T12:21:31",
+      "state": "finished",
+      "workflow": "om-slot-7f01c6e-two-12.1"
+    }
+  },
+  "recovery": {
+    "kinetic": {
+      "at": "2026-12-27T12:18:04+00:00",
+      "before_retry_stop": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:27:58+00:00",
+        "created": "2026-12-27T12:18:05",
+        "ended": null,
+        "extra_file_count": 0,
+        "group": "lfrretry7f01c6e",
+        "job": "oc3-lfrretry7f01c6e-kinetic.1",
+        "jobs": [
+          {
+            "log_size": 0,
+            "started": "2026-12-27T12:18:22",
+            "state": "running"
+          }
+        ],
+        "progress": "0/1",
+        "started": "2026-12-27T12:18:21",
+        "status": "running",
+        "workflow_sha256": "d9f0bd7642d7207b49c72eb72577ed5252d0928758c7cc79eb375f5ac77cb2e8"
+      },
+      "before_stop": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:17:54+00:00",
+        "created": "2026-12-27T10:47:51",
+        "ended": null,
+        "extra_file_count": 0,
+        "group": "lfrpair7f01c6e",
+        "job": "oc3-lfrpair7f01c6e-kinetic.1",
+        "jobs": [],
+        "progress": null,
+        "started": null,
+        "status": "pending",
+        "workflow_sha256": "d9f0bd7642d7207b49c72eb72577ed5252d0928758c7cc79eb375f5ac77cb2e8"
+      },
+      "files": {
+        "disc.000": "d89baf0649ca28e109fb5768cef1399644d1b818be5b5dd827ac3b2bbacbdac5",
+        "execute.sh": "d00130ff3a60f22cbe3155885903e7ddd46fba973963246c2fb877705b78784d",
+        "original.000": "66aefb6ae0ad6d59f262997495b15e703440158942de281a97de4d9b08f5e4af",
+        "reana.yaml": "d9f0bd7642d7207b49c72eb72577ed5252d0928758c7cc79eb375f5ac77cb2e8",
+        "solver.000": "07b9aae9dd0f514750ece8fa129c7e363106849737806972ad0f4b92214a15db"
+      },
+      "original": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:18:02+00:00",
+        "created": "2026-12-27T10:47:51",
+        "ended": null,
+        "extra_file_count": 0,
+        "group": "lfrpair7f01c6e",
+        "job": "oc3-lfrpair7f01c6e-kinetic.1",
+        "jobs": [],
+        "progress": null,
+        "started": null,
+        "status": "pending",
+        "workflow_sha256": "d9f0bd7642d7207b49c72eb72577ed5252d0928758c7cc79eb375f5ac77cb2e8"
+      },
+      "retry": "oc3-lfrretry7f01c6e-kinetic.1",
+      "retry_observation": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:28:01+00:00",
+        "created": "2026-12-27T12:18:05",
+        "ended": "2026-12-27T12:28:00",
+        "extra_file_count": 0,
+        "group": "lfrretry7f01c6e",
+        "job": "oc3-lfrretry7f01c6e-kinetic.1",
+        "jobs": [
+          {
+            "log_size": 0,
+            "started": "2026-12-27T12:18:22",
+            "state": "stopped"
+          }
+        ],
+        "progress": "0/1",
+        "started": "2026-12-27T12:18:21",
+        "status": "stopped",
+        "workflow_sha256": "d9f0bd7642d7207b49c72eb72577ed5252d0928758c7cc79eb375f5ac77cb2e8"
+      },
+      "stop": "declined pending"
+    },
+    "minus-xp-0": {
+      "at": "2026-12-27T12:18:04+00:00",
+      "before_stop": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:17:54+00:00",
+        "created": "2026-12-27T10:02:20",
+        "ended": null,
+        "extra_file_count": 0,
+        "group": "wall-candidate",
+        "job": "om-wall-run-cd6c23e-minus-xp-0.1",
+        "jobs": [],
+        "progress": null,
+        "started": null,
+        "status": "pending",
+        "workflow_sha256": "0b681b5e15959b7051897e51a947bcd8cb7e4e1622693510eae536355c59f61a"
+      },
+      "files": {
+        "packet.txz": "f35f87cc49b91d80dffe8117d150ad967c5ffa34565cb2933aa82ba7230284ce",
+        "reana.yaml": "0b681b5e15959b7051897e51a947bcd8cb7e4e1622693510eae536355c59f61a"
+      },
+      "original": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:18:02+00:00",
+        "created": "2026-12-27T10:02:20",
+        "ended": null,
+        "extra_file_count": 0,
+        "group": "wall-candidate",
+        "job": "om-wall-run-cd6c23e-minus-xp-0.1",
+        "jobs": [],
+        "progress": null,
+        "started": null,
+        "status": "pending",
+        "workflow_sha256": "0b681b5e15959b7051897e51a947bcd8cb7e4e1622693510eae536355c59f61a"
+      },
+      "receipt": "b93a5c52534c120171da6673bdae2b8a9d1875c946a0b65af7599810c5bc6369",
+      "retry": "om-wall-rescue-cd6c23e-minus-xp-0.1",
+      "retry_observation": {
+        "cpu": "1",
+        "created": "2026-12-27T12:18:05",
+        "ended": "2026-12-27T12:18:31",
+        "files": {
+          "packet.txz": "f35f87cc49b91d80dffe8117d150ad967c5ffa34565cb2933aa82ba7230284ce",
+          "reana.yaml": "0b681b5e15959b7051897e51a947bcd8cb7e4e1622693510eae536355c59f61a"
+        },
+        "memory": "2Gi",
+        "outputs": {},
+        "request": null,
+        "started": "2026-12-27T12:18:20",
+        "state": "finished",
+        "workflow": "om-wall-rescue-cd6c23e-minus-xp-0.1"
+      },
+      "stop": "declined pending"
+    },
+    "stale-chart-sha256": {
+      "at": "2026-12-27T12:18:04+00:00",
+      "before_stop": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:17:54+00:00",
+        "created": "2026-12-27T09:35:15",
+        "ended": null,
+        "extra_file_count": 0,
+        "group": "aux",
+        "job": "om-aux-6e718766-stale-chart-sha256.1",
+        "jobs": [],
+        "progress": null,
+        "started": null,
+        "status": "pending",
+        "workflow_sha256": "0dd13f13a5c75bc68e31533d4cb0e67b8e40c58c0f2d5b3271477524e3280a1c"
+      },
+      "files": {
+        "packet.txz": "2fa946ab8143f059b36ec6a77297e4d84c4fce1dfa8243f261185b359c34da79",
+        "reana.yaml": "0dd13f13a5c75bc68e31533d4cb0e67b8e40c58c0f2d5b3271477524e3280a1c"
+      },
+      "original": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:18:02+00:00",
+        "created": "2026-12-27T09:35:15",
+        "ended": null,
+        "extra_file_count": 0,
+        "group": "aux",
+        "job": "om-aux-6e718766-stale-chart-sha256.1",
+        "jobs": [],
+        "progress": null,
+        "started": null,
+        "status": "pending",
+        "workflow_sha256": "0dd13f13a5c75bc68e31533d4cb0e67b8e40c58c0f2d5b3271477524e3280a1c"
+      },
+      "receipt": "94a61830107e2f6483690f0f1e7acb2e286dcf0aeeeb33b4ea25017745ee9c38",
+      "retry": "om-aux-rescue-6e718766-stale-chart-sha256.1",
+      "retry_observation": {
+        "cpu": "1",
+        "created": "2026-12-27T12:18:05",
+        "ended": "2026-12-27T12:18:24",
+        "files": {
+          "packet.txz": "2fa946ab8143f059b36ec6a77297e4d84c4fce1dfa8243f261185b359c34da79",
+          "reana.yaml": "0dd13f13a5c75bc68e31533d4cb0e67b8e40c58c0f2d5b3271477524e3280a1c"
+        },
+        "memory": "2Gi",
+        "outputs": {},
+        "request": null,
+        "started": "2026-12-27T12:18:17",
+        "state": "finished",
+        "workflow": "om-aux-rescue-6e718766-stale-chart-sha256.1"
+      },
+      "stop": "declined pending"
+    },
+    "thermal": {
+      "at": "2026-12-27T12:17:51+00:00",
+      "before_retry_stop": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:27:58+00:00",
+        "created": "2026-12-27T12:17:52",
+        "ended": null,
+        "extra_file_count": 0,
+        "group": "lfrretry7f01c6e",
+        "job": "oc3-lfrretry7f01c6e-thermal.1",
+        "jobs": [
+          {
+            "log_size": 0,
+            "started": "2026-12-27T12:18:07",
+            "state": "running"
+          }
+        ],
+        "progress": "0/1",
+        "started": "2026-12-27T12:18:07",
+        "status": "running",
+        "workflow_sha256": "d9f0bd7642d7207b49c72eb72577ed5252d0928758c7cc79eb375f5ac77cb2e8"
+      },
+      "before_stop": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:17:35+00:00",
+        "created": "2026-12-27T10:47:51",
+        "ended": null,
+        "extra_file_count": 0,
+        "group": "lfrpair7f01c6e",
+        "job": "oc3-lfrpair7f01c6e-thermal.1",
+        "jobs": [
+          {
+            "log_size": 0,
+            "started": "2026-12-27T10:50:16",
+            "state": "running"
+          }
+        ],
+        "progress": "0/1",
+        "started": "2026-12-27T10:50:16",
+        "status": "running",
+        "workflow_sha256": "d9f0bd7642d7207b49c72eb72577ed5252d0928758c7cc79eb375f5ac77cb2e8"
+      },
+      "files": {
+        "disc.000": "d89baf0649ca28e109fb5768cef1399644d1b818be5b5dd827ac3b2bbacbdac5",
+        "execute.sh": "0504a8939a369dd707e54215616c91857edefef91e4b01a2d830639686a35cac",
+        "original.000": "66aefb6ae0ad6d59f262997495b15e703440158942de281a97de4d9b08f5e4af",
+        "reana.yaml": "d9f0bd7642d7207b49c72eb72577ed5252d0928758c7cc79eb375f5ac77cb2e8",
+        "solver.000": "07b9aae9dd0f514750ece8fa129c7e363106849737806972ad0f4b92214a15db"
+      },
+      "original": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:17:49+00:00",
+        "created": "2026-12-27T10:47:51",
+        "ended": "2026-12-27T12:17:37",
+        "extra_file_count": 0,
+        "group": "lfrpair7f01c6e",
+        "job": "oc3-lfrpair7f01c6e-thermal.1",
+        "jobs": [
+          {
+            "log_size": 0,
+            "started": "2026-12-27T10:50:16",
+            "state": "stopped"
+          }
+        ],
+        "progress": "0/1",
+        "started": "2026-12-27T10:50:16",
+        "status": "stopped",
+        "workflow_sha256": "d9f0bd7642d7207b49c72eb72577ed5252d0928758c7cc79eb375f5ac77cb2e8"
+      },
+      "retry": "oc3-lfrretry7f01c6e-thermal.1",
+      "retry_observation": {
+        "all_input_sizes_match": true,
+        "at": "2026-12-27T12:28:00+00:00",
+        "created": "2026-12-27T12:17:52",
+        "ended": "2026-12-27T12:28:00",
+        "extra_file_count": 0,
+        "group": "lfrretry7f01c6e",
+        "job": "oc3-lfrretry7f01c6e-thermal.1",
+        "jobs": [
+          {
+            "log_size": 0,
+            "started": "2026-12-27T12:18:07",
+            "state": "stopped"
+          }
+        ],
+        "progress": "0/1",
+        "started": "2026-12-27T12:18:07",
+        "status": "stopped",
+        "workflow_sha256": "d9f0bd7642d7207b49c72eb72577ed5252d0928758c7cc79eb375f5ac77cb2e8"
+      },
+      "stop": "stopped"
+    }
+  }
+}

@@ -168,3 +168,23 @@ other buffers still have to fit. This is an estimate, with neither a
 face-count bound nor a memory guarantee. Check the original preflight
 bytes and 8 GiB cgroup value. Use the same hard stop on a resource
 failure and preserve the original scientific criteria.
+
+The [recovery record](layered/scheduling.json) contains the observations
+before and after the stop requests, input hashes, receipts and the three
+successful resource preflights. The smaller jobs began executing within
+seconds of one another around 12:33 UTC despite different workflow
+start times. Queue delays therefore also affected the probes. The
+four-CPU jobs at 8 and 12 GiB passed with the original runner, as did
+the two-CPU alternative with the registered thread change. The preflight
+with a 16 GiB limit and 12 GiB request was stopped with no additional files.
+
+Only the four-CPU **12 GiB** configuration was selected for the two
+diagnostics. The workflow names are `oc3-lftwelvepair7f01c6e-thermal.1`
+and `oc3-lftwelvepair7f01c6e-kinetic.1`. Collect both using
+`python3 -B frame_report.py DOWNLOAD_ROOT --twelve`. This checks the
+unchanged payloads against the original local submissions and enforces
+the new cgroup limit, keeping every physical comparison intact.
+
+<!-- replay: python3 frame_report.py --scheduling -->
+
+The 12 GiB preflight reproduced the original inventory. Both frame requests retain every input file.

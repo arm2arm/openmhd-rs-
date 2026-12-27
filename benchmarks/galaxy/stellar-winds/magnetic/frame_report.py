@@ -7,7 +7,7 @@ import re
 import sys
 
 import frame_controls as controls
-from graded_controls import HERE, require
+from graded_controls import HERE, digest, require
 from layered_report import record, verify
 from volume_report import ROOT
 
@@ -17,11 +17,59 @@ DIGESTS = ("centred_bodies", "centred_gas", "atmosphere", "sites",
            "placed_bodies", "gas", "ids", "field", "support")
 PHASES = ("disc", "atmosphere")
 IMAGE = "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
+TWELVE = "lftwelvepair" + controls.REV[:7]
+PILOT = "lftwelvepre" + controls.REV[:7]
+MEMORY = {"kubernetes_memory_request": "12Gi", "kubernetes_memory_limit": "12Gi"}
+SPEC = "bd9e9b3a7151db53115ff5a7b0490606f19f291aa17fcc1aec5cec184d756d29"
+PILOT_HASH = "a1883a420679eca4b307a0a8fc7fb61dfc90695b034fb6bd624b22b61bce805e"
 
 
-def collect(base):
+def scheduling():
+    raw = (ROOT / "scheduling.json").read_bytes()
+    require(digest(raw) == "b08aed0a7119c2e01caa4c6adad3ece7ca4fe808c0756f9df7fbbd7319069c71",
+            "recovery archive")
+    rows = json.loads(raw)
+    old = json.loads(controls.TARGET.read_bytes())
+    controls.verify(old)
+    pilot = rows["builds"]["twelve"]
+    require(pilot["workflow"] == "oc3-" + PILOT + "-build.1" and pilot["state"] == "finished"
+            and pilot["outputs"]["progress"] == old["build"]["progress"]
+            and digest(pilot["outputs"]["receipt"].encode()) == PILOT_HASH, "resource preflight")
+    for mode in controls.MODES:
+        retry = rows["recovery"][mode]
+        stopped = retry["retry_observation"]
+        require(stopped["status"] == "stopped" and stopped["extra_file_count"] == 0
+                and stopped["all_input_sizes_match"] and stopped["job"] == retry["retry"], mode)
+        planned = rows["diagnostics"][mode]
+        require(planned["workflow"] == "oc3-" + TWELVE + "-" + mode + ".1"
+                and max(stopped["ended"], pilot["ended"]) <= planned["created"]
+                and planned["cpu"] == "4" and planned["memory"] == planned["request"] == "12Gi", mode)
+        require(planned["files"] == {**retry["files"], "reana.yaml": SPEC}, "input payload " + mode)
+    return pilot
+
+
+def check_resources(base, group, mode):
+    """Only allocation fields may change in a byte-identical input campaign."""
+    earlier = base / group.replace("lftwelve", "lfr") / mode
+    directory = base / group / mode
+    previous = json.loads((earlier / "reana.yaml").read_bytes())
+    step, = previous["workflow"]["specification"]["steps"]
+    step.update(MEMORY, kubernetes_cpu_request="4", kubernetes_cpu_limit="4")
+    raw = (directory / "reana.yaml").read_bytes()
+    require(json.loads(raw) == previous, "resource-only change")
+    for key in previous["inputs"]["files"]:
+        require((directory / key).read_bytes() == (earlier / key).read_bytes(), "changed " + key)
+    return digest(raw)
+
+
+def collect(base, twelve=False):
     rows = {}
-    group = "lfrpair" + controls.REV[:7]
+    group = TWELVE if twelve else "lfrpair" + controls.REV[:7]
+    if twelve:
+        require(check_resources(base, PILOT, "build") ==
+                "1879f74252588af6ef2a95a8c0148104e0d8b032e5c2d147c43513ca35bddb37", "pilot spec")
+        rows["preflight"] = record(base, PILOT, "build")
+        pilot, = json.loads((base / PILOT / "build/status.last").read_bytes())
     for mode in controls.MODES:
         item = record(base, group, mode)
         spec = json.loads((base / group / mode / "reana.yaml").read_bytes())
@@ -29,6 +77,11 @@ def collect(base):
         item["resources"] = {key: step[key] for key in
                              ("kubernetes_cpu_request", "kubernetes_cpu_limit", "kubernetes_memory_limit")}
         item["image"] = step["environment"].split("@")[-1]
+        if twelve:
+            state, = json.loads((base / group / mode / "status.last").read_bytes())
+            require(pilot["ended"] <= state["created"], "frame before pilot")
+            item["spec"] = check_resources(base, group, mode)
+            item["resources"]["kubernetes_memory_request"] = step["kubernetes_memory_request"]
         rows[mode] = item
     return rows
 
@@ -46,16 +99,19 @@ def pins(mode):
                 centred_bodies=sample["bodies_sha256"], atmosphere=atmosphere, placed_bodies=bodies)
 
 
-def header(item, mode, binary):
-    label = "oc3-lfrpair" + controls.REV[:7] + "-" + mode + ".1"
-    require(item["workflow"] == label and item["image"] == IMAGE and
-            item["resources"] == dict(kubernetes_cpu_request="4", kubernetes_cpu_limit="4",
-                                      kubernetes_memory_limit="16Gi"), label)
+def header(item, mode, binary, twelve=False):
+    group = TWELVE if twelve else "lfrpair" + controls.REV[:7]
+    label = "oc3-" + group + "-" + mode + ".1"
+    expected = dict(kubernetes_cpu_request="4", kubernetes_cpu_limit="4", kubernetes_memory_limit="16Gi")
+    if twelve:
+        expected.update(MEMORY)
+        require(item["spec"] == SPEC, "frame resource spec")
+    require(item["workflow"] == label and item["image"] == IMAGE and item["resources"] == expected, label)
     receipt = item["receipt"].splitlines()
     require("x86_64" in receipt and binary["runner"] + "  solver" in receipt, label)
     output = item["progress"].splitlines()
     require(output[:2] == [binary["galaxy_sim"] + "  disc", binary["original"] + "  original"]
-            and int(output[3]) == 16 * 1024**3, mode)
+            and int(output[3]) == (12 if twelve else 16) * 1024**3, mode)
     require(output[4].split()[:5] == ["ROW", "0", "0", "0", "227521"]
             and output[5].startswith("SAVED 0 ") and output[-1] == "frame unchanged", mode)
     require(output.count("running 1 test") == 1, mode)
@@ -126,13 +182,21 @@ def limits(d):
 
 
 def paired(rows):
-    binary = controls.verify(json.loads(controls.TARGET.read_bytes()))
-    require(set(rows) == set(controls.MODES), "feedback modes")
+    original_controls = json.loads(controls.TARGET.read_bytes())
+    binary = controls.verify(original_controls)
+    twelve = "preflight" in rows
+    require(set(rows) == set(controls.MODES) | ({"preflight"} if twelve else set()), "feedback modes")
+    if twelve:
+        pre = rows["preflight"]
+        require(scheduling()["outputs"] == {k: pre[k] for k in ("receipt", "progress")}, "pilot receipts")
+        require(pre["progress"] == original_controls["build"]["progress"] and
+                digest(pre["receipt"].encode()) == PILOT_HASH, "identical preflight")
+        controls.checked(pre, "oc3-" + PILOT + "-build.1", digest((ROOT / "frame-preflight.sh").read_bytes()))
     results = []
     original = set()
     for mode in controls.MODES:
         item = rows[mode]
-        lines = header(item, mode, binary)
+        lines = header(item, mode, binary, twelve)
         data, rejected = parse(lines, mode)
         failures = limits(data)
         original.add(data.pop("original_sha256"))
@@ -151,8 +215,13 @@ def paired(rows):
 
 
 def main():
-    if len(sys.argv) == 2:
-        rows = collect(Path(sys.argv[1]))
+    if sys.argv[1:] == ["--scheduling"]:
+        scheduling()
+        print("The 12 GiB preflight reproduced the original inventory. Both frame requests retain every input file.")
+        return
+    if len(sys.argv) > 1:
+        require(len(sys.argv) == 2 or sys.argv[2:] == ["--twelve"], "frame report arguments")
+        rows = collect(Path(sys.argv[1]), len(sys.argv) == 3)
         # Preserve unexpected failures before interpreting the measurements.
         # A missing receipt is an incomplete download, never a paired result.
         with TARGET.open("x") as f:
