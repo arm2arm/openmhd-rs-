@@ -94,10 +94,18 @@ inside the frame agree with interpolation of the source panels
 within the quoted stroke ranges. The maximum absolute difference
 from the page estimates was 1.37 × 10⁻⁸.
 
+The [complete reading table](figure-15/readings.csv) adds paths
+86 and 181 for N = 64 and 88 and 183 for N = 128. Across all four
+resolutions, 38 of the 40 requested positions are visible. All 38
+agree within the stroke ranges, with a maximum absolute difference
+of 1.56 × 10⁻⁸ between the page and the individual source drawings.
+
 To reproduce, use the [v1 paper](https://arxiv.org/pdf/2609.35989v1)
 and the [v1 TeX source archive](https://arxiv.org/src/2609.35989v1)
 with PyMuPDF 2.3 from this directory. The reader checks the paper
 and both original panel hashes before extracting the curves.
 
-    python3 -B figure15.py PATH_TO_V1_PDF --side 32
+    for n in 16 32 64 128; do
+        python3 -B figure15.py PATH_TO_V1_PDF --side "$n" > "measurements-$n.json"
+    done
     python3 -B recover_figure15.py PATH_TO_V1_PDF PATH_TO_SOURCE_TAR_GZ OUT

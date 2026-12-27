@@ -23,7 +23,8 @@ def digitize(paths, curve, bottom, tick_a, tick_b, a, b, *, side=16, logarithmic
     y0, y1 = [paths[k]['rect'].y0 for k in (tick_a, tick_b)]
     drawing = paths[curve]
     pattern = {16: '[ .6899085 1.7247712 ] 0',
-               32: '[ 3.4495424 1.7247712 .8623886 1.7247712 ] 0'}[side]
+               32: '[ 3.4495424 1.7247712 .8623886 1.7247712 ] 0',
+               64: '[ 3.4495424 3.4495424 ] 0', 128: '[] 0'}[side]
     key = paths[curve + 1]
     if (drawing['color'] != (0., 0., 1.) or drawing['dashes'] != pattern
             or any(drawing[k] != key[k] for k in ('color', 'width', 'dashes'))
@@ -81,7 +82,7 @@ def read(path, side=16):
             raise ValueError('unexpected page')
         # Tick marks at 1.0 and 0.85 on the left, 10^-2 and 10^-3 on the right.
         # Each fixed-mesh path is followed by its legend sample.
-        left, right = {16: (82, 177), 32: (84, 179)}[side]
+        left, right = {16: (82, 177), 32: (84, 179), 64: (86, 181), 128: (88, 183)}[side]
         energy = digitize(paths, left, 0, 48, 45, 1., 0.85, side=side)
         leakage = digitize(paths, right, 95, 141, 140, -2., -3., side=side, logarithmic=True)
     return dict(source=PAPER, pdf_sha256=PDF_SHA, page=27, figure=15, side=side, mesh='fixed',
@@ -91,6 +92,6 @@ def read(path, side=16):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('paper', type=Path)
-    parser.add_argument('--side', type=int, choices=(16, 32), default=16)
+    parser.add_argument('--side', type=int, choices=(16, 32, 64, 128), default=16)
     args = parser.parse_args()
     print(json.dumps(read(args.paper, args.side), indent=2, allow_nan=False))
