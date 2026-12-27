@@ -54,3 +54,31 @@ record clipping, with no information beyond the edge.
 
 These are readings of the publication. They supply no acceptance
 threshold for a separate implementation.
+
+## Do the OpenMHD-RS simulations reproduce the figure?
+
+**The fixed grids disagree at both tested resolutions.** All 18
+comparisons after initialization lie beyond the visible line widths.
+OpenMHD-RS retains more magnetic energy and generates a smaller
+mean absolute axial field. At N = 32 after one crossing the two
+energy ratios are 0.998937 and 0.920756. The corresponding axial
+ratios are 0.001123 and 0.002392.
+
+![Measured fixed-grid histories overlaid on both published observables at N = 16 and N = 32](fixed-comparison.png)
+
+The [overlay PDF](fixed-comparison.pdf) and [18 paired measurements](fixed-comparison.csv)
+use the [full N = 16 histories](../RESULTS.md#one-full-crossing)
+and [fixed N = 32 history](../rectangular/full/FIXED.md). Eight
+readings are available at N = 16 and ten at N = 32. The printed
+line widths measure digitization sensitivity. They supply no
+statistical uncertainty. Each energy ratio uses its own initial
+field, so the comparison alone cannot establish relative accuracy.
+
+The rigidly comoving N = 16 run retained 99.99986% of its starting
+energy. This is consistent with the red line at the printed scale.
+There is no published moving axial series to compare. The boost
+run changes the frame of the fixed-grid problem and is a separate
+invariance check. The N = 64 and 128 paths above are paper data only.
+
+From this directory, `python3 -B compare_fixed.py` regenerates
+the plot and table from four digest-checked files with Matplotlib.
