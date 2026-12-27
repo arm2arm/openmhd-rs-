@@ -55,6 +55,12 @@ starting field was 0.01417 in those units.
 
 ![Energy and axial leakage over one crossing compared with the visible N = 16 fixed-grid measurements from Figure 15](crossing/history.png)
 
+The orange lines trace the [authors’ source PDFs](figure-15/README.md)
+for N = 16. The diamonds are independent readings of the printed
+page. Only the visible segments are drawn. The published curves are
+adapted from Springel, Mayer & Pakmor (2026), [Figure 15](https://arxiv.org/pdf/2609.35989v1#page=27),
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 The [comparison with Figure 15](FIGURE15.md) shows a large difference
 in the fixed-mesh curves. At t = 1/2 the energy ratio here was 0.9988
 and the value read from the paper was about 0.8518. At t = 1 the
