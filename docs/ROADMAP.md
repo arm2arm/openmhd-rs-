@@ -1333,7 +1333,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   produced 89% of the post-fold entropy per side. The moving window
   changes which layers it includes. Those exchanges reversed the sign
   of the late momentum change at 128/768. The ideal jump remains unresolved.
-  Separate work discretization from spatial sampling, then test
+  [Exact pressure work along the recorded paths](../benchmarks/cosmology/coupled-box/material/crossing/budget/affine/RESULTS.md)
+  raised the post-fold K change by 0.01175% at 128/768. All 751
+  samples per side retained their jump verdicts. The much larger
+  spatial and trajectory contributions have opposite signs. Test
+  the coupled pressure response at fixed physical support before
   mixed clocks, transport on deforming cells and rank migration.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).

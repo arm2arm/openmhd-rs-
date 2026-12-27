@@ -1,0 +1,6 @@
+test_heat_ratio (__main__.Affine.test_heat_ratio) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

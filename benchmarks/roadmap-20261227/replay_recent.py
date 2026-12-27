@@ -368,7 +368,18 @@ def material_budget():
         require(set(sides) == {"left", "right"}
                 and all(len(side["rows"]) == 187 for side in sides.values()),
                 "material budget intervals")
-    return dict(calibrations=len(calibration), sheets=len(cases), intervals_per_side=187)
+    affine = folder/"affine"
+    paths = json.loads(run(affine, ["paths.py"]))
+    compare_record(paths, json.loads((affine/"results.json").read_bytes()), "thermal paths")
+    require(paths["histories"].keys() == cases.keys() and paths["coupled_solution"] is False
+            and set(paths["windows"]) == {"pre", "fold", "post", "late"}, "imposed paths")
+    for side in ("left", "right"):
+        screens = [case["native"][side] for case in paths["histories"].values()]
+        require(sum(c["rows"] for c in screens) == 751
+                and all(c["original_overlap"] == c["imposed_overlap"] == 0 for c in screens),
+                "material jump inventory")
+    return dict(calibrations=len(calibration), sheets=len(cases), intervals_per_side=187,
+                post_fold_per_side=751)
 
 
 def tube_launch():

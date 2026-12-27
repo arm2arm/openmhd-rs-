@@ -57,6 +57,7 @@ def history(n, clock):
     for i, step in enumerate(steps[1:], 1):
         info = exchange.step(states[i-1].gas, states[i].gas, step.drift,
                              step.before+step.after, sources[i])
+        info["drift"] = step.drift
         for k, v in info["worst"].items():
             errors[k] = max(v, errors.get(k, 0.))
         packets.append(info)

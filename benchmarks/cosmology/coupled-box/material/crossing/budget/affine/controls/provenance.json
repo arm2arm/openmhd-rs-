@@ -1,0 +1,261 @@
+{
+  "revision": "6fb7d64fd4cad9974ffebae6e9fa4bfd640ee321",
+  "runs": {
+    "heat_ratio": {
+      "archived_sha256": "557790d7dee9cb2ea5582a6c2d39e0c56da930a95eae35d21860af5d0ce35ddc",
+      "args": [
+        "python3",
+        "-B",
+        "test_source.py",
+        "Affine.test_heat_ratio",
+        "-v"
+      ],
+      "command_sha256": "177eeedfcc562264cf614a28a3d4ecffdd420037a486aa66c526692c02183526",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:29:43 AM UTC 2026",
+      "group": "aff27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "source.py": "bb1e18ed22fea348dc649b92d87ab54e5ecd80b12337302ecad8e5ad4f542bae",
+        "test_source.py": "3178607a1c66ad27eda656fc6d772564d361060b5cf3d2eb2f4514d7c49bfb52"
+      },
+      "memory": "1Gi",
+      "name": "om26-aff27p-heat-ratio.1",
+      "output_sha256": "557790d7dee9cb2ea5582a6c2d39e0c56da930a95eae35d21860af5d0ce35ddc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:29:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid_inputs": {
+      "archived_sha256": "f6a3bfebab06ddcdeed8da8114247b30e8d7de877a2b3c1e0bed5530b4368c4a",
+      "args": [
+        "python3",
+        "-B",
+        "test_source.py",
+        "Affine.test_invalid_inputs",
+        "-v"
+      ],
+      "command_sha256": "9e8a3b3f5b96bf0f581570597f447c52e30accb1db0d180ce54790d26c825991",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:29:50 AM UTC 2026",
+      "group": "aff27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "source.py": "bb1e18ed22fea348dc649b92d87ab54e5ecd80b12337302ecad8e5ad4f542bae",
+        "test_source.py": "3178607a1c66ad27eda656fc6d772564d361060b5cf3d2eb2f4514d7c49bfb52"
+      },
+      "memory": "1Gi",
+      "name": "om26-aff27p-invalid-inputs.1",
+      "output_sha256": "f6a3bfebab06ddcdeed8da8114247b30e8d7de877a2b3c1e0bed5530b4368c4a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:29:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "irregular_time_split": {
+      "archived_sha256": "4d029ec08ece5e14d4e828f88b78427f101c7b51663f7489c2d1f931199b92c5",
+      "args": [
+        "python3",
+        "-B",
+        "test_source.py",
+        "Affine.test_irregular_time_split",
+        "-v"
+      ],
+      "command_sha256": "c727c47c28ccb701f11e1eb5a655240214cf772c45be45cee3af8f0f4060d51e",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:29:35 AM UTC 2026",
+      "group": "aff27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "source.py": "bb1e18ed22fea348dc649b92d87ab54e5ecd80b12337302ecad8e5ad4f542bae",
+        "test_source.py": "3178607a1c66ad27eda656fc6d772564d361060b5cf3d2eb2f4514d7c49bfb52"
+      },
+      "memory": "1Gi",
+      "name": "om26-aff27p-irregular-time-split.1",
+      "output_sha256": "4d029ec08ece5e14d4e828f88b78427f101c7b51663f7489c2d1f931199b92c5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:29:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "isentropic": {
+      "archived_sha256": "d517c0019010fe583d5338d59b745ec555e7c6beccf7c564b7321a023d18fa60",
+      "args": [
+        "python3",
+        "-B",
+        "test_source.py",
+        "Affine.test_isentropic",
+        "-v"
+      ],
+      "command_sha256": "adc7bd9aa47bbccdcfcf1104e862a4ba2af904d51304fe791b73ae7e9419a489",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:29:39 AM UTC 2026",
+      "group": "aff27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "source.py": "bb1e18ed22fea348dc649b92d87ab54e5ecd80b12337302ecad8e5ad4f542bae",
+        "test_source.py": "3178607a1c66ad27eda656fc6d772564d361060b5cf3d2eb2f4514d7c49bfb52"
+      },
+      "memory": "1Gi",
+      "name": "om26-aff27p-isentropic.1",
+      "output_sha256": "d517c0019010fe583d5338d59b745ec555e7c6beccf7c564b7321a023d18fa60",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:29:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reversal": {
+      "archived_sha256": "b949424c83d72a7d59b2bfad8a6a783195b5fa41b78b98688811bb133c149081",
+      "args": [
+        "python3",
+        "-B",
+        "test_source.py",
+        "Affine.test_reversal",
+        "-v"
+      ],
+      "command_sha256": "e212c9f017e91e09a4f50a225011dcfeea13efe3ad9350e5879cb5ec17a6ae93",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:29:41 AM UTC 2026",
+      "group": "aff27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "source.py": "bb1e18ed22fea348dc649b92d87ab54e5ecd80b12337302ecad8e5ad4f542bae",
+        "test_source.py": "3178607a1c66ad27eda656fc6d772564d361060b5cf3d2eb2f4514d7c49bfb52"
+      },
+      "memory": "1Gi",
+      "name": "om26-aff27p-reversal.1",
+      "output_sha256": "b949424c83d72a7d59b2bfad8a6a783195b5fa41b78b98688811bb133c149081",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:29:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_contrasts": {
+      "archived_sha256": "22a811af0b5d502ac70b80e2ed27684d49b809c112af626c2df440e53aa436b3",
+      "args": [
+        "python3",
+        "-B",
+        "test_source.py",
+        "Affine.test_signed_contrasts",
+        "-v"
+      ],
+      "command_sha256": "bd46307b5d531fc0403ef75300c2544fa526232744aca52b61e42db652c59f7a",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:29:37 AM UTC 2026",
+      "group": "aff27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "source.py": "bb1e18ed22fea348dc649b92d87ab54e5ecd80b12337302ecad8e5ad4f542bae",
+        "test_source.py": "3178607a1c66ad27eda656fc6d772564d361060b5cf3d2eb2f4514d7c49bfb52"
+      },
+      "memory": "1Gi",
+      "name": "om26-aff27p-signed-contrasts.1",
+      "output_sha256": "22a811af0b5d502ac70b80e2ed27684d49b809c112af626c2df440e53aa436b3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:29:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "spatial_split": {
+      "archived_sha256": "c4ed77db2e26f57112bc8c76829d5803f7995b952e93368e63065bc360f14e62",
+      "args": [
+        "python3",
+        "-B",
+        "test_source.py",
+        "Affine.test_spatial_split",
+        "-v"
+      ],
+      "command_sha256": "43b65cd3f921ab8d468a815761ea1710422e0fc39b2540933870d95711251994",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:29:48 AM UTC 2026",
+      "group": "aff27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "source.py": "bb1e18ed22fea348dc649b92d87ab54e5ecd80b12337302ecad8e5ad4f542bae",
+        "test_source.py": "3178607a1c66ad27eda656fc6d772564d361060b5cf3d2eb2f4514d7c49bfb52"
+      },
+      "memory": "1Gi",
+      "name": "om26-aff27p-spatial-split.1",
+      "output_sha256": "c4ed77db2e26f57112bc8c76829d5803f7995b952e93368e63065bc360f14e62",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:29:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "thermal_replay": {
+      "archived_sha256": "99788c5c8bd4b2206c42973a5306dd62e25dd03486e20531b96721e3dd4f53aa",
+      "args": [
+        "python3",
+        "-B",
+        "test_source.py",
+        "Affine.test_thermal_replay",
+        "-v"
+      ],
+      "command_sha256": "77fab7fb28eb5b43534eec2a438fec49a934ba528d9f552f2ced602fd66af042",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:29:45 AM UTC 2026",
+      "group": "aff27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "source.py": "bb1e18ed22fea348dc649b92d87ab54e5ecd80b12337302ecad8e5ad4f542bae",
+        "test_source.py": "3178607a1c66ad27eda656fc6d772564d361060b5cf3d2eb2f4514d7c49bfb52"
+      },
+      "memory": "1Gi",
+      "name": "om26-aff27p-thermal-replay.1",
+      "output_sha256": "99788c5c8bd4b2206c42973a5306dd62e25dd03486e20531b96721e3dd4f53aa",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:29:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
