@@ -178,3 +178,43 @@ that check to the job log, outside the receipt. This ties the local
 packet to the submitted command without providing an independent remote
 packet receipt. The CPU request and limit each say one. The reported
 cgroup value `max 100000` does not confirm that the limit was enforced.
+
+## Fixed-geometry implementation
+
+The [O1 support module](../../../crates/moving-mesh/src/three_d/bounded.rs)
+gathers real neighbours in a closed box. The [O2a trace module](../../../crates/moving-mesh/src/three_d/bounded/trace.rs)
+forms wall rows and checks exact dependency certificates before the
+floating-point QR. The [O1 controls](SUPPORT_KERNEL.md) and
+[trace controls](TRACE_KERNEL.md) are separate from the 225 complete
+fit comparisons. Neither module supplies the QR solution, its outward
+bounds, an adjoint, a moving projection or a galaxy step.
+
+The [O1 review](SUPPORT_KERNEL_REVIEW.md) identified a test which
+could accept an inexact dyadic coefficient. Revision `0539e31f` requires
+exact equality on those terms. The [trace review](TRACE_KERNEL_REVIEW.md)
+required a lossless conversion check before comparing sparse rows.
+Revision `21e425e5` adds it. Keep the first build attempts separate.
+No earlier executable may satisfy a corrected test.
+
+The [build records and scripts](records/serial/) use rustc 1.101.0,
+locked release mode, offline dependencies and LTO off. The test target
+is `-p moving-mesh --test bounded_support` for O1 and `-p moving-mesh
+--lib` for O2a. Each preflight and each selected test requests one
+CPU and 4 GiB. [Receipt verification](serial_controls.py) checks the
+solver and source digests, test inventory and one exact selected test
+per completed job. Preflight alone supplies no numerical verdict.
+
+<!-- replay: python3 serial_controls.py owners --build-only -->
+
+The owners preflight verified all 8 test names and the executable digest.
+
+### Rejecting hidden maps
+
+The [schema for 31 rejected cases](fit-export/README.md) restricts
+both top-level and nested fields. Its [review](FIT_EXPORT_REVIEW.md)
+also identified six unsuccessful attempts within four ultimately
+successful cases. The [companion guard](fit-retries/README.md) covers
+these six subtrees. Its [review](FIT_RETRIES_REVIEW.md) leaves the
+final operator, sibling exports and numerical comparisons separate.
+Use unmodified candidate bytes for both guards and the numerical
+reducer. Structural controls alone cannot qualify a magnetic operator.
