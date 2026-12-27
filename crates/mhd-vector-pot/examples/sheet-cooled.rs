@@ -28,7 +28,7 @@ struct Case {
 
 impl Case {
     fn parse(name: &str, side: &str, mode: &str) -> Result<Self, String> {
-        let usage = "sheet-cooled g2|g53 {16|32|64 wave | 32 null|fixed|half|weak}";
+        let usage = "sheet-cooled g2|g53 {16|32|64 wave | 32 null|fixed|weak | 32|64|128 half | 64 quarter|faint}";
         let gamma = match name {
             "g2" => 2.,
             "g53" => 5. / 3.,
@@ -36,18 +36,23 @@ impl Case {
         };
         let n = match (side, mode) {
             ("16", "wave") => 16,
-            ("64", "wave") => 64,
+            ("64", "wave" | "half" | "quarter" | "faint") => 64,
+            ("128", "half") => 128,
             ("32", "wave" | "half" | "weak" | "null" | "fixed") => 32,
             _ => return Err(usage.into()),
         };
         Ok(Self {
             gamma,
             n,
-            frequency: if mode == "half" { 256 } else { 128 },
+            frequency: match mode {
+                "half" | "faint" => 256,
+                "quarter" => 512,
+                _ => 128,
+            },
             end: if mode == "fixed" { 1 } else { 6 },
             epsilon: match mode {
                 "null" | "fixed" => 0.,
-                "weak" => 5e-6,
+                "weak" | "faint" => 5e-6,
                 _ => 1e-5,
             },
             fixed: mode == "fixed",
@@ -243,13 +248,41 @@ mod tests {
         }
         for (name, n, mode) in [
             ("g2", "8", "wave"),
-            ("g2", "64", "half"),
+            ("g2", "128", "wave"),
             ("g2", "16", "fixed"),
             ("g1", "32", "wave"),
             ("g53", "32", "legacy"),
         ] {
             assert!(Case::parse(name, n, mode).is_err());
         }
+    }
+
+    #[test]
+    fn refined_modes_keep_the_physics_and_change_one_control() -> Result<(), String> {
+        for name in ["g2", "g53"] {
+            let wave = Case::parse(name, "64", "wave")?;
+            for n in ["32", "64", "128"] {
+                let half = Case::parse(name, n, "half")?;
+                assert_eq!(half.n.to_string(), n);
+                assert_eq!(half.dt(), wave.dt() / 2.);
+                assert_eq!(half.epsilon, wave.epsilon);
+                assert_eq!(half.gamma, wave.gamma);
+                assert_eq!(half.end, 6);
+                assert!(!half.fixed);
+            }
+            let faint = Case::parse(name, "64", "faint")?;
+            let quarter = Case::parse(name, "64", "quarter")?;
+            assert_eq!(faint.epsilon, wave.epsilon / 2.);
+            assert_eq!(faint.dt(), wave.dt() / 2.);
+            assert_eq!(quarter.epsilon, wave.epsilon);
+            assert_eq!(quarter.dt(), wave.dt() / 4.);
+            for mode in ["quarter", "faint"] {
+                for n in ["16", "32", "128"] {
+                    assert!(Case::parse(name, n, mode).is_err());
+                }
+            }
+        }
+        Ok(())
     }
 
     #[test]

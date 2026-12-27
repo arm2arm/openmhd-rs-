@@ -149,9 +149,9 @@ def vector(r):
 
 def read(raw, name, n, mode, binary):
     gamma = GAMMAS[name]
-    rate = 256 if mode == "half" else 128
+    rate = {"half": 256, "faint": 256, "quarter": 512}.get(mode, 128)
     fixed = mode == "fixed"
-    eps = 0. if mode in ("null", "fixed") else (5e-6 if mode == "weak" else 1e-5)
+    eps = 0. if mode in ("null", "fixed") else (5e-6 if mode in ("weak", "faint") else 1e-5)
     count = 17 if fixed else 97
     lines = raw.decode("ascii").splitlines()
     require(len(lines) == count + n*n + 4 and
