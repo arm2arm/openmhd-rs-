@@ -1,11 +1,15 @@
 //! Matched isolated, rotating discs. See benchmarks/galaxy/stellar-winds/PROTOCOL.md.
 //! Usage: wind-disc {thermal|kinetic} LAST_FRAME DIRECTORY [--fivefold] [--snapshots]
+//! Prepare only the registered seed: wind-disc magnetic-start {thermal|kinetic} FRAME_ZERO OUTPUT
 //! Each frame spans 5 Myr. The intermediate files are measurements for display,
 //! not initial conditions. Restart only from the full double-precision checkpoint.
 
 #[path = "galaxy.rs"]
 #[allow(dead_code)]
 mod galaxy;
+
+#[path = "wind-disc/initial.rs"]
+mod initial;
 
 use galaxy_sim::{
     models::Galaxy,
@@ -149,6 +153,11 @@ fn options(flags: &[String]) -> Result<(u32, bool)> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [command, case, input, output] = args.as_slice()
+        && command == "magnetic-start"
+    {
+        return initial::prepare(case, Path::new(input), Path::new(output));
+    }
     let [case, last, folder, flags @ ..] = args.as_slice() else {
         return Err("expected {thermal|kinetic} LAST_FRAME DIRECTORY".into());
     };
