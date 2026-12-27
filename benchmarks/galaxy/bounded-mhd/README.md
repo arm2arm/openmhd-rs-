@@ -208,6 +208,10 @@ per completed job. Preflight alone supplies no numerical verdict.
 
 The owners preflight verified all 8 test names and the executable digest.
 
+<!-- replay: python3 serial_controls.py trace --build-only -->
+
+The trace preflight verified all 7 test names and the executable digest.
+
 ### Rejecting hidden maps
 
 The [schema for 31 rejected cases](fit-export/README.md) restricts
