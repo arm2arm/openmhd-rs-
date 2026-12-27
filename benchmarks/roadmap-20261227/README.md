@@ -11,7 +11,7 @@ collapse failures and replicated M3 state remain on record.
 
 | Issue | What the data show | What remains unresolved |
 | --- | --- | --- |
-| [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | The [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images) use magnetic and kinetic energies before remapping. The vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Inclined advection](../m2/inclined-tube/RESULTS.md) uses the published tube geometry. | The 64³ maps resolve less structure than the published 256³ examples. The discrete tube starts with 84.95% of the continuum energy. Neither comparison establishes agreement on a deforming grid. |
+| [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | The [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images) use magnetic and kinetic energies before remapping. The vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Three full crossings](../m2/inclined-tube/RESULTS.md#one-full-crossing) pass the engineering checks. At half a crossing the fixed-grid energy ratio is 0.9988 against about 0.8518 from [Figure 15](../m2/inclined-tube/FIGURE15.md). | The 64³ maps resolve less structure than the published 256³ examples. The discrete tube starts with 84.95% of the continuum energy. Neither comparison establishes agreement on a deforming grid. |
 | [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | [Signed surface budgets](../gravity/blob-surface/RESULTS.md) separate mass, angular momentum, gravity work and magnetic energy. With gravity the specific angular momentum falls by 0.284% on 8³ and rises by 4.552% on 16³ at the same clock. | The experiment has periodic boundaries, a fixed mesh and short duration. It does not resolve an escaping wind or establish high-contrast cloud collapse. |
 | [#66 · matched cosmology](https://github.com/arm2arm/openmhd-rs-/issues/66) | [Six original histories](../cosmology/nonlinear-clock/HISTORY.md) retain their measured halo and power differences. At one late epoch [holding the split fixed](../cosmology/nonlinear-clock/late-force/physical/RESULTS.md) reduces force errors by about eightfold per mesh doubling. | A short [late restart](../cosmology/nonlinear-clock/LATE.md) passes all six adaptive cases. The coarse shared step misses both particle error limits. The full matched power and halo criteria still fail. |
 
@@ -20,8 +20,9 @@ collapse failures and replicated M3 state remain on record.
 **M6a and M6b · three items.** The [transport](../discs/sheet-transport/RESULTS.md)
 and [linear instability](../discs/sheet-instability/RESULTS.md) controls
 pass. The [sheet energy records](../discs/sheet-balance/RESULTS.md)
-isolate work from the low-order flux. Stored energy still contributes
-to cooling. Saturated stress and the magnetised run series remain open.
+isolate work from the low-order flux. After [one cooling time](../discs/sheet-balance/RESULTS.md#contact-cooling-time-ladder)
+the contact-flux runs still draw 77–87% of cooling from stored energy.
+Saturated stress and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
 still miss resolution and width limits. In the [short dust histories](../discs/dust-flux/RESULTS.md)
@@ -64,7 +65,11 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) pins receipt contents and counts.
+[The inventory](inventory.json) covers **531 REANA outputs in 45 manifests**
+and 54 additional files tied to individual runs. The only recorded
+nonzero process exit is the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
+Other physical comparisons can fail even when the executable exits
+successfully.
 [The verifier](verify.py) checks unique workflow names, recorded
 resources, solver fingerprints, packet digests, gzip decoding,
 recorded newline removal and identified sidecars. It checks the
@@ -81,6 +86,18 @@ must confirm the old rejected interval. The commands
 status 1 for the recorded cross-build checkpoint mismatches and two
 failed stress windows. The [paired contact reader](../discs/sheet-balance/contact.py)
 keeps the failed default window and separately reports the alternative.
+Run `python3 -B duration.py ladder --through 20` in the same directory
+to replay all three subsequent pairs. The [tube replay](../m2/inclined-tube/RESULTS.md#one-full-crossing)
+reads all 51 saved frames from the three full crossings and the
+independently generated seed.
+
+The workspace passed `cargo fmt --all -- --check` and strict Clippy
+with all targets and features. A locked offline
+`cargo test --workspace --no-run` compiled the test targets. This
+was a build check. Individual new tests and evolutions ran on REANA
+under the [owner execution policy](../../docs/REANA.md). The separate
+MPI examples passed the locked Linux compilation check on revision
+`7812052761`. No new MPI speed measurement is implied.
 
 The archive contains reduced evidence. Original C03 states, the
 full cosmological force catalogues, native histories and large

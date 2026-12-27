@@ -140,6 +140,11 @@
     "jobs": 8
   },
   {
+    "receipt": "benchmarks/discs/sheet-balance/ladder/provenance.json",
+    "sha256": "6ee9b308e5c9d8dc06f1bc086f1b5a3b3423566cbeacc6f4625ad583f30e3b94",
+    "jobs": 15
+  },
+  {
     "receipt": "benchmarks/discs/sheet-balance/rows/provenance.json",
     "sha256": "2abfb6045ad8614ad68ef3e557fb48dcc825afb68def4e884941a5c62cfb70c8",
     "jobs": 2
@@ -178,6 +183,11 @@
     "receipt": "benchmarks/gravity/blob-surface/spin/provenance.json",
     "sha256": "562d11c21a211e1828a11f66475922f8503c37f24dc12cd031324a206c1fbb9e",
     "jobs": 18
+  },
+  {
+    "receipt": "benchmarks/m2/inclined-tube/crossing/provenance.json",
+    "sha256": "23640f8f213e82e446ffb9dd8eaee6268242e275507b6ffbf4f58cb7e1720644",
+    "jobs": 12
   },
   {
     "receipt": "benchmarks/m2/inclined-tube/rows/provenance.json",
