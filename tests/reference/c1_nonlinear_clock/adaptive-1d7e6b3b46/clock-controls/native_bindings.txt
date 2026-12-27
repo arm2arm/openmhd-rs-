@@ -1,0 +1,6 @@
+test_native_bindings (__main__.AdaptiveClocks.test_native_bindings) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+OK

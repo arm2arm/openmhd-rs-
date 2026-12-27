@@ -1,0 +1,6 @@
+test_epoch_accounting (__main__.AdaptiveClocks.test_epoch_accounting) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
