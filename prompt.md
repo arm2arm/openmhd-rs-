@@ -4269,3 +4269,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **09:41 UTC · Codex in Orca (user)**
 
 > meke in parallel the full openmhd-rs sortware and modules architecture diagram
+
+**10:05 UTC · Codex in Orca (user)**
+
+> put architecture info and diagrams to blog
