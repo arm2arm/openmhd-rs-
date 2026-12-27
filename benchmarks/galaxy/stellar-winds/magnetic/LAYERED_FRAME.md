@@ -255,3 +255,7 @@ and population before choosing another spacing. Also check how the
 layer could survive adaptation given its energy overlap with candidates.
 Keep the same field, support capacity and thresholds. Neither matched
 hydrodynamic control nor magnetic evolution advanced on this mesh.
+
+The [independent review](LOCATIONS_REVIEW.md) confirms the lower
+bound on the vector error and checks the [follow-up diagnostic](LOCATIONS.md)
+on one copy of the rejected sample.

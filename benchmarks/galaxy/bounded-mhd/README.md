@@ -92,8 +92,20 @@ retain one outcome per case. Any later original is separate evidence.
 | grid | requested-grid | 3 |
 | grid | value | 15 |
 
-This completes the reference side of the auxiliary grid checks. It
-does not validate a compiled auxiliary velocity or a moving stage.
+The [independent archive review](AUX_RESULTS_REVIEW.md) checked all
+137 kernel and 33 grid references, including the recovered stale chart.
+These are inputs for a fixed-geometry implementation. The compiled
+auxiliary velocity and moving stage still require validation.
+
+## Physical wall exchange
+
+The [prescribed wall tests](wall/README.md) exercise the Rust solver on
+263 cases, with 180 solutions and 83 byte-preserving refusals. The
+[independent review](WALL_RESULTS_REVIEW.md) covers the recovered shock
+case, boost and rotation comparisons, ledger checks and four damaged
+streams. The [one-face trial](wall-face/README.md) next binds a prescribed
+contact to the signed incidence of an actual bounded Voronoi mesh.
+Neither test supplies the magnetic trace from a reconstructed galaxy.
 
 ## Constrained fits
 
