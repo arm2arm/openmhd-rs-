@@ -121,3 +121,37 @@ retains this failure, emits the [complete signed ledger](stages/summary.json)
 and exits 1. Run `python3 -B stages.py stages` from this directory.
 The physical stress criterion remains failed. The observed face
 contribution cannot be counted as physical turbulent stress.
+
+## Short grid and clock comparison
+
+The [eight new runs](grid/provenance.json) reproduced the γ = 2
+failure on 32² cells at both smaller timesteps. Refining to 64²
+reduced its [3,4] residual from **10.094% to 1.755% of cooling**.
+The blend contribution fell from 6.162% to 0.487% of cooling.
+At either resolution, halving Δt from 1/128 to 1/256 changed the
+residual by less than 0.0001 percentage points. The sensitivity is
+primarily spatial on these two grids.
+
+The table reports mean Q and instantaneous α averaged by trapezoids
+over [3,4]. Residual and blend columns give percentages of measured
+cooling. The blend is part of the residual.
+
+| γ | Cells | Steps per Ω⁻¹ | Q | Mean α | Residual | Blend |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 32² | 128 | 1.48524 | 0.00717419 | 10.09385% | 6.16191% |
+| 2 | 32² | 256 | 1.48524 | 0.00717419 | 10.09394% | 6.16193% |
+| 2 | 64² | 128 | 1.48241 | 0.00762980 | 1.75520% | 0.48726% |
+| 2 | 64² | 256 | 1.48241 | 0.00762980 | 1.75522% | 0.48727% |
+| 5/3 | 32² | 128 | 1.46740 | 0.00729936 | 3.82706% | 1.42987% |
+| 5/3 | 32² | 256 | 1.46740 | 0.00729936 | 3.82710% | 1.42988% |
+| 5/3 | 64² | 128 | 1.46536 | 0.00771311 | 0.85784% | 0.08622% |
+| 5/3 | 64² | 256 | 1.46536 | 0.00771311 | 0.85784% | 0.08622% |
+
+The [registered replay](GRID.md) preserved all 32 window decisions.
+Two windows failed stress balance. All cooling-law checks passed, with
+largest relative error 2.45 × 10⁻⁵ or less. All 18,432 stage records
+passed the power identities and no observer changed a native checkpoint.
+The largest single-step energy closure error was 4.44 × 10⁻¹⁶.
+Run `python3 -B grid.py grid` here for the [report](grid/summary.json).
+Exit 1 retains the two failures. This short comparison does not
+demonstrate saturation or release a longer duration.

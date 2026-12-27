@@ -52,3 +52,8 @@ cmp measured.json "$d/results.json"
 
 The [report](results.json) retains both clock resolutions. The
 expected results are `accounting_pass=true` and `physical_pass=false`.
+
+The [three ledger regressions](regression/provenance.json) passed
+at `1995f492e7`. Both output options reject checkpoint extensions
+before a run can overwrite the ledger. The face audit still preserves
+paired checkpoint bytes and the viscosity trial still forbids restart.

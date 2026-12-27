@@ -38,3 +38,13 @@ the table and the verdict from this directory with
 ```sh
 python3 -B check.py rows
 ```
+
+## Local construction and collective rejection
+
+The [seven regression workflows](regression/provenance.json) at
+`1995f492e7` passed. A rank can again construct an undivided local
+box without self-gravity without calling other peers. A mock peer
+rejects any communication in that control. The shared gravity path
+still rejects all five invalid deposits on both peers. Running
+`python3 -B check.py regression` here reproduces the six original
+measurements on the revised implementation.

@@ -1,0 +1,7 @@
+
+running 1 test
+test centred_column ... JOINT 0 0 false 16 2.528541724411e-3 1.942924074336e-15 1.822580338485e-15 5.977814267065e-3 4.781847183721e-17
+JOINT 0 0 false 32 6.302683753181e-4 1.730041077749e-15 1.642804911140e-15 1.543786557719e-3 1.453075101029e-18
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.44s

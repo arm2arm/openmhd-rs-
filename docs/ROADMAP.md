@@ -927,6 +927,9 @@ Validation outline. Its gates are frozen before runs:
   [stage replay](../benchmarks/discs/sheet-balance/RESULTS.md#stage-by-stage-replay-through-ωt--4)
   attributes 61% of the discrepancy to the flux blend. All 65 saved
   samples matched. The cross-build checkpoint hashes differed.
+  The [grid comparison](../benchmarks/discs/sheet-balance/RESULTS.md#short-grid-and-clock-comparison)
+  reproduced the failure on 32² at both smaller steps. The residual
+  fell to 1.76% on 64², still within a short transient.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
