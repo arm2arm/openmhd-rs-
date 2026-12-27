@@ -4259,3 +4259,13 @@ This followed the first film of a barred galaxy without and with a black hole.
 **23:34 UTC · Codex in Orca (user goal)**
 
 > checkbroadmap and issues implement all roadmap.
+
+## 2026-12-27
+
+**08:34 UTC (time recorded) · Codex in Orca (user)**
+
+> is 5x more stars simulation finished?
+
+**08:30 UTC · Codex in Orca (user)**
+
+> can u run the same 5x galaxy simulations with MHD now?
