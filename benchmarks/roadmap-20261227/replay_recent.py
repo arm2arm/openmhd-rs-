@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 from verify import require, verify
 
@@ -95,5 +96,36 @@ def heating():
             "failed": failures, "finer_clock_16": tail["clock_pass"]}
 
 
+def diagnostics():
+    onset_dir = SHEET.parent / "sheet-onset"
+    onset = json.loads(run(onset_dir, ["failure.py"]))
+    require(list(decisions(onset)) == list(decisions(json.loads((onset_dir/"through-6.json").read_bytes())))
+            and not onset["passed"] and onset["transport"] is None
+            and sum("stop" in v for v in onset["cases"].values()) == 4, "onset failure inventory")
+    dust = reproduce(SHEET.parent/"dust-flux/lanes", ["check_lanes.py", "logs"], "results.json", True)
+    opening = COSMOLOGY / "nonlinear-clock/opening"
+    report = json.loads(run(opening, ["review_opening.py", "rows"]))
+    require(report == json.loads((opening/"results.json").read_bytes())
+            and report["engineering_checks_passed"], "opening record")
+    split = json.loads(run(GAS/"source-split", ["split.py"]))
+    require(len(split["cases"]) == 30, "work split inventory")
+    covariance = GAS/"covariance"
+    with tempfile.TemporaryDirectory() as path:
+        for n in (16, 32, 64):
+            (Path(path)/f"{n}.json").write_bytes((covariance/"rows"/f"{n}.txt").read_bytes())
+        replay = json.loads(run(covariance, ["review.py", path]))
+    saved = json.loads((covariance/"rows/comparison.txt").read_bytes())
+    require(set(replay["grids"]) == set(saved["grids"]) == {"16", "32", "64"}, "covariance grids")
+    for n, result in replay["grids"].items():
+        require(result["sha256"] == saved["grids"][n]["sha256"], "reference hash")
+        for method in ("drift", "linear"):
+            row = result[method]["matched"]["summary"]
+            require(row["nominal_force_error"]["relative_l1"] < row["paired_force_error"]["relative_l1"],
+                    f"force comparison changed on {n}, {method}")
+    return dict(onset=onset["passed"], signed_dust=dust["passed"], openings=len(report["epochs"]),
+                layer_histories=len(split["cases"]), force_comparisons=6)
+
+
 if __name__ == "__main__":
-    print(json.dumps(dict(receipts=verify(), sheet=sheet(), matched=matched(), heating=heating()), indent=2))
+    print(json.dumps(dict(receipts=verify(), sheet=sheet(), matched=matched(), heating=heating(),
+                          diagnostics=diagnostics()), indent=2))

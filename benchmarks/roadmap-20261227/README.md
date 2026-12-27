@@ -25,19 +25,26 @@ the contact-flux runs still draw 77–87% of cooling from stored energy.
 In the [cooled radial wave study](../discs/sheet-cooled/RESULTS.md#short-linear-response-on-the-finer-ladder)
 the final density errors fell from 7.26% and 9.30% on 64² to 1.29%
 and 1.67% on 128². The four laminar controls show why matching α
-alone cannot establish gravitational transport. Saturated stress
-and the magnetised run series remain open.
+alone cannot establish gravitational transport. Four [finite-amplitude
+runs](../discs/sheet-onset/RESULTS.md) reached the face CFL limit before
+Ωt = 6. Both radial controls passed. Saturated stress and the
+magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
 still miss resolution and width limits. In the [short dust histories](../discs/dust-flux/RESULTS.md)
 the concentration gradient is initially too small to infer a reliable
-diffusion coefficient.
+diffusion coefficient. The [two-stream experiment](../discs/dust-flux/lanes/RESULTS.md)
+recovered the predicted sign reversal on both grids in a controlled
+flow with a measurable concentration gradient.
 
 **C1 · three items.** Force and clock convergence on the matched
 conditions, adaptive evolution over the full history and the
 power and halo comparison are separate requirements. Keep the
 [50.37% softening response](../cosmology/nonlinear-clock/softening/RESULTS.md)
-in view when changing the grid. The [active import study](../cosmology/treepm/distributed/active-imports/RESULTS.md)
+in view when changing the grid. At all three evolved epochs,
+[tightening the opening](../cosmology/nonlinear-clock/opening/RESULTS.md)
+reduced force errors for both multipole orders. The initial walk
+accepted no groups. The [active import study](../cosmology/treepm/distributed/active-imports/RESULTS.md)
 measures transferred particle counts on simulated ranks. It provides
 no cluster timing. The [stricter inventory checks](../cosmology/nonlinear-clock/HISTORY.md#inventory-controls-on-27-december-2026-utc)
 preserve the original power and halo decisions. All five
@@ -53,6 +60,10 @@ both methods added less heat with grid refinement. The 16³ limited-linear
 case failed the clock criterion. On the [finer clocks](../cosmology/coupled-box/common-viscosity/tail/README.md)
 both methods passed at 16³. Plane budgets reproduce the earlier loss
 of cancellation and the rising linear excess over local deficits.
+The [work discrepancy](../cosmology/coupled-box/common-viscosity/source-split/README.md)
+persists after time refinement. The [initial force comparison](../cosmology/coupled-box/common-viscosity/covariance/RESULTS.md)
+shows that matching face work with a reflected correction worsens
+the force on all three grids.
 The [pre-crossing profiles](../cosmology/coupled-box/shock-profile/README.md)
 do not resolve the shock. [Rebuilding volume weights](../m4/adaptation/volume/stream/RESULTS.md)
 bounds temporary gas weights. Expansion and reciprocal short-range
@@ -79,11 +90,13 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **751 REANA outputs in 55 manifests**
-and 90 additional files tied to individual runs. Five processes exited
+[The inventory](inventory.json) covers **812 REANA outputs in 63 manifests**
+and 90 additional files tied to individual runs. Nine processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
 stopped at the input parser, before the first physical step.
+Four [leading-wave histories](../discs/sheet-onset/RESULTS.md)
+stopped at their original timestep bound.
 Other physical comparisons can fail even when the executable exits
 successfully.
 [The verifier](verify.py) checks unique workflow names, recorded
@@ -97,7 +110,9 @@ checked separately.
 The [recent replay](replay_recent.py) runs the receipt audit and
 recomputes the original and finer cooled-wave decisions, both
 historical matched-box verdicts, the high-redshift receipt inventory
-and both gas-heating ladders. It requires the recorded
+and both gas-heating ladders. It also checks the four face CFL stops,
+the signed dust tests, four opening sweeps and the direction of the
+gas force error on all three grids. It requires the recorded
 failures to recur. It ran with CPython 3.9.6 and 3.12.13. Full
 native gravity packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
 

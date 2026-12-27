@@ -1,5 +1,15 @@
 [
   {
+    "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/covariance/controls/provenance.json",
+    "sha256": "91c80ccbd36ea586f07707a3f2c7b5453d00b3ab3c108283367608b5750c803f",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/covariance/rows/provenance.json",
+    "sha256": "aa4de21ebd1d646bb3f187663f742bfd66509d6945c71238ac085bc4bfa31e84",
+    "jobs": 4
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/portable-tests/provenance.json",
     "sha256": "a50d7290c5a9e208f1b179ecd400b817b2f317d838c167b69055003bcefd0611",
     "jobs": 15
@@ -13,6 +23,11 @@
     "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/rows/provenance.json",
     "sha256": "790d9c15e4a79e1a140ef3f1ecb96d01f9df6d73a64565da245e67227fa252e7",
     "jobs": 41
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/source-split/controls/provenance.json",
+    "sha256": "19356d679f0e2d4c397ab0f56919417500aec92ba5383503d8aeb6ca1d6778c4",
+    "jobs": 5
   },
   {
     "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/tail-attempt/provenance.json",
@@ -110,14 +125,34 @@
     "jobs": 21
   },
   {
+    "receipt": "benchmarks/cosmology/nonlinear-clock/opening/controls/provenance.json",
+    "sha256": "ace2480db935b14e07ab5d30fd947153a839fb298b96abbce5664d3fa541d8db",
+    "jobs": 4
+  },
+  {
+    "receipt": "benchmarks/cosmology/nonlinear-clock/opening/rows/provenance.json",
+    "sha256": "f0bbda6fceea3201b7cf9bfdf1336b6242e3d4e551135337047334cca908ae8b",
+    "jobs": 8
+  },
+  {
     "receipt": "benchmarks/cosmology/nonlinear-clock/softening/logs/provenance.json",
     "sha256": "944169e2d7c100c38f0ef83f5e49e479f72bc6d744a73cf31711f7e15dd47cb9",
     "jobs": 8
   },
   {
+    "receipt": "benchmarks/cosmology/nonlinear-clock/softening/trajectories/controls/provenance.json",
+    "sha256": "58c5493232c566548c17a412b464fdd61f70b57823aa1fd1b53b115f7fefd33d",
+    "jobs": 2
+  },
+  {
     "receipt": "benchmarks/cosmology/treepm/distributed/active-imports/rows/provenance.json",
     "sha256": "3a1fb94c686777867fe52f851f381931e60289a4534baa4483443e390cfe54cb",
     "jobs": 3
+  },
+  {
+    "receipt": "benchmarks/discs/dust-flux/lanes/logs/provenance.json",
+    "sha256": "ba6776cc2753856cdce087353faeb58ef9b81c10c9c075c041006ab974808615",
+    "jobs": 18
   },
   {
     "receipt": "benchmarks/discs/dust-flux/logs/provenance.json",
@@ -198,6 +233,11 @@
     "receipt": "benchmarks/discs/sheet-instability/rows/provenance.json",
     "sha256": "b7106747a19a6bf07e0ecf618ca965067383d4ea74533db27c942c5b41af6886",
     "jobs": 26
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-onset/rows/provenance.json",
+    "sha256": "6a16e5d261c97ef3927f768563dc8fdf0ee6dd0d7dbe62d0b7b7197b652876d8",
+    "jobs": 15
   },
   {
     "receipt": "benchmarks/discs/sheet-stress/rows/provenance.json",
