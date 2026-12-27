@@ -1,0 +1,57 @@
+# Conducting wall pressure references at fixed geometry
+
+**27 December 2026. All 252 independent scalar calculations completed.**
+These are the target states for a perpendicular ideal-MHD Riemann problem
+at a slip wall. They describe the wall at rest relative to the box, with
+γ = 5/3, code permeability one, incident density and thermal pressure one.
+They omit the candidate flux, moving mesh, gravity and stellar sources.
+
+<!-- replay: python3 collect.py -->
+| Contacts | Fans | Shocks | Vacuum gaps | Thresholds | Positive edge distances | Negative |
+|---:|---:|---:|---:|---:|---:|---:|
+| 18 | 90 | 72 | 36 | 36 | 9 | 27 |
+
+The 180 regular cases have positive density, thermal pressure and total
+normal stress. The receding example `recede-xp-0` gives a positive stress
+of 0.2491837794. The predicted raw mirrored HLL traction is negative for
+that example. Keep the two quantities separate. The nominal compression
+by two gives ρ = 2, p = 3.5325 and total stress 3.7925 to printed precision.
+
+Each of the 36 rounded near-vacuum inputs has the sign predicted by the
+[separate literal review](REVIEW.md#edge-signs-and-rejection). The
+positive distances are smaller than the solve tolerance. **All 36 must
+reject as unresolved**, in addition to the 36 resolved vacuum rejections.
+These are expected decisions for a future solver. The reference label
+alone cannot verify a typed rejection or unchanged ledgers.
+
+## Provenance and replay
+
+* The [input packet](REVIEW_INPUTS.md) and [independent calculation](reference.py)
+  come from `c54ead60`. The [single-case runner](oracle_job.sh) was frozen
+  at `f0910f6b`. The [input review](REVIEW.md) is `19f01cfc`.
+* The first preflight failed before the numerical step when the workflow
+  template parsed the shell exit-status expression. Moving that expression
+  into the sealed runner fixed submission. No reference case used the first
+  package. The successful preflight regenerated all literals byte for byte.
+* The REANA package SHA-256 is
+  `c0c7e921eebd1f78800d884e496365e6e6d7b08d44d051f8d9fb8cd33024d143`.
+  Each `om-wall-c0c7e921-CASE.1` ran with Python 3.11.6 in the project
+  image pinned by digest `aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7`,
+  one requested CPU, one thread, 2 GiB and a 300-second timeout. The
+  first CASE is `preflight`, the others are the literal names. Seven
+  interrupted uploads were completed in their existing workflows. One
+  failed creation was repeated after verifying absence. All 253 receipts
+  have status zero, with one run per name.
+* The [raw JSONL](references.jsonl) retains the full decimal strings in
+  literal order. Its SHA-256 is
+  `96c43c45438a8eaa8eeb258f81cb674043cd0463653df927520d5cb7e7587bf5`.
+  [Receipt hashes](receipts.jsonl) record case, receipt and progress
+  SHA-256 in that order. The [collector](collect.py) verified input hash
+  checks, recorded workflow names, terminal states and receipts before
+  extraction. Replay the signs, counts and scalars with `python3 collect.py`.
+  Reproduction from the original download tree takes its root as a single
+  argument in a fresh directory without the two generated archives.
+* Both decimal precisions must agree within 10⁻⁸⁵ on every reported
+  quantity. The [candidate comparison](POLICY.md) still requires its own
+  independent review and 263 separate observations, including eleven
+  extra faults. The scalar archive does not qualify B-WALL or M2d.
