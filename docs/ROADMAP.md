@@ -671,7 +671,11 @@ energy ratio was 0.9988 against about 0.8518 from
 In the [six-profile comparison](../benchmarks/m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing)
 compact reconstruction gave 0.8550 but the axial ratio was 38%
 above the printed value. None matched both quantities.
-The discrepancy and single resolution leave paper agreement open.
+The [source panels and 495 path vertices](../benchmarks/m2/inclined-tube/figure-15/README.md)
+preserve all visible curves. With the [rectangular transform](../benchmarks/m2/inclined-tube/rectangular/RESULTS.md)
+all 27 snapshots matched the iterative solver at N = 16.
+The N = 32 seed retained 93.59% of the continuum energy. The
+fixed-grid discrepancies leave paper agreement open.
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 
@@ -1416,7 +1420,13 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   gas growth error fell from 0.391% to 0.138% on the 64-step guide
   pair. The particle error rose from 0.048% to 0.144%. All growth,
   phase, clock and work checks passed on these fixed cells.
-  General cosmological gauge cleaning and the matched box remain open.
+  The [synchronized moving-volume cases](../benchmarks/cosmology/volume-expansion/magnetic/RESULTS.md)
+  passed all 32 intervals and four restart comparisons with 27 live
+  gas cells and 27 particles. With a transverse guide field the
+  expanding offset case retained a positive energy defect of
+  1.304 × 10⁻¹⁰ in code units. Halving the time step changed that
+  defect by only 0.027%. General cosmological gauge cleaning, energy
+  convergence and the matched box remain open.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five
