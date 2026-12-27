@@ -123,7 +123,8 @@ def calibration(collision_directory: Path) -> dict:
         directory = directory.parent
     rows = directory/"rows"
     manifest = (rows/"provenance.json").read_bytes()
-    source = directory/"balance.py"
+    # Keep the exact calibration reader, even after the strain extension.
+    source = directory/"balance_da41b153be.py"
     require(sha256(manifest).hexdigest() == MANIFEST and sha256(source.read_bytes()).hexdigest() == BALANCE,
             "changed collision manifest or balance reader")
     spec = importlib.util.spec_from_file_location("collision_balance", source)

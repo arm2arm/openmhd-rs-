@@ -31,7 +31,7 @@ Do not reflect one side onto the other or average their measurements.
 Use the [original six collisions](../../collision/PROTOCOL.md) at
 N = 64, 128 and 256 with RATE = 16 and 32. Require the pinned receipt
 inventory, compressed and native hashes, solver identity and the original
-[balance audit](../../collision/balance.py). Retain exactly 33 paired
+[balance audit](../../collision/balance_da41b153be.py). Retain exactly 33 paired
 steps in each case, the first step and those ending at k/32 of the run
 for k = 1,…,32. Each pair spans the single interval immediately before
 that endpoint. These samples do not constitute a time integral.
