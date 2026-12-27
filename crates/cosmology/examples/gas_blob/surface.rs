@@ -1,5 +1,5 @@
-//! Sidecar for the fixed, magnetized blob. No interpolation from snapshots.
-use super::{Grid, Spin, centroid};
+//! Sidecar for fixed MHD blobs and their zero-guide controls.
+use super::{Grid, Seed, Spin, centroid};
 use cosmology::Vec3;
 use mhd_vector_pot::moving3::{PeriodicMhd3, Result, StepReport3, ledger::HeunFaceLedger3};
 use moving_mesh::three_d::FaceKey3;
@@ -12,10 +12,12 @@ pub(super) struct Record {
     gravity: bool,
 }
 
-fn header(grid: Grid, gravity: bool, spin: Option<Spin>) -> String {
+fn header(grid: Grid, gravity: bool, spin: Option<Spin>, seed: Seed) -> String {
     let case = if gravity { "gravity" } else { "control" };
     let prefix = match spin {
         None => "BLOB_SURFACE_V1 ",
+        Some(Spin::Plus) if seed == Seed::ZeroMhd => "BLOB_SPIN_ZERO_V1 plus-",
+        Some(Spin::Minus) if seed == Seed::ZeroMhd => "BLOB_SPIN_ZERO_V1 minus-",
         Some(Spin::Plus) => "BLOB_SPIN_V1 plus-",
         Some(Spin::Minus) => "BLOB_SPIN_V1 minus-",
     };
@@ -33,6 +35,7 @@ impl Record {
         grid: Grid,
         gravity: bool,
         spin: Option<Spin>,
+        seed: Seed,
         gas: &PeriodicMhd3,
         acceleration: &[Vec3],
     ) -> Result<Self> {
@@ -41,7 +44,7 @@ impl Record {
             grid,
             gravity,
         };
-        writeln!(record.out, "{}", header(grid, gravity, spin))?;
+        writeln!(record.out, "{}", header(grid, gravity, spin, seed))?;
         record.frame(0, gas, acceleration)?;
         Ok(record)
     }
@@ -160,15 +163,15 @@ mod tests {
         for (gravity, case) in [(true, "gravity"), (false, "control")] {
             let suffix = format!("{case} 8 16 7.81250000000000000e-3");
             assert_eq!(
-                header(LEGACY, gravity, None),
+                header(LEGACY, gravity, None, Seed::Guide),
                 format!("BLOB_SURFACE_V1 {suffix}")
             );
             assert_eq!(
-                header(LEGACY, gravity, Some(Spin::Plus)),
+                header(LEGACY, gravity, Some(Spin::Plus), Seed::Guide),
                 format!("BLOB_SPIN_V1 plus-{suffix}")
             );
             assert_eq!(
-                header(LEGACY, gravity, Some(Spin::Minus)),
+                header(LEGACY, gravity, Some(Spin::Minus), Seed::Guide),
                 format!("BLOB_SPIN_V1 minus-{suffix}")
             );
         }
@@ -179,9 +182,29 @@ mod tests {
         for side in [8, 16] {
             let grid = Grid { side, steps: 32 };
             assert_eq!(
-                header(grid, false, Some(Spin::Minus)),
+                header(grid, false, Some(Spin::Minus), Seed::Guide),
                 format!("BLOB_SPIN_V1 minus-control {side} 32 3.90625000000000000e-3")
             );
+        }
+    }
+
+    #[test]
+    fn spin_zero_headers_are_distinct() {
+        for side in [8, 16] {
+            let grid = Grid { side, steps: 32 };
+            for (spin, sense) in [(Spin::Plus, "plus"), (Spin::Minus, "minus")] {
+                for (gravity, case) in [(true, "gravity"), (false, "control")] {
+                    let name = format!("{sense}-{case} {side} 32 3.90625000000000000e-3");
+                    assert_eq!(
+                        header(grid, gravity, Some(spin), Seed::ZeroMhd),
+                        format!("BLOB_SPIN_ZERO_V1 {name}")
+                    );
+                    assert_eq!(
+                        header(grid, gravity, Some(spin), Seed::Guide),
+                        format!("BLOB_SPIN_V1 {name}")
+                    );
+                }
+            }
         }
     }
 
