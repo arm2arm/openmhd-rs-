@@ -331,7 +331,6 @@ fn alfven_initial_rate_32_wide() -> Result<()> {
     initial_rate(32, 8)
 }
 
-
 // Same axial resolution and endpoint as the original N=32 case.
 // Preserve both transverse lengths of the N=16 box.
 #[test]
