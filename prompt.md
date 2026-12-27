@@ -4259,3 +4259,21 @@ This followed the first film of a barred galaxy without and with a black hole.
 **23:34 UTC · Codex in Orca (user goal)**
 
 > checkbroadmap and issues implement all roadmap.
+
+## 2026-12-27
+
+**12:44 UTC · Codex in Orca (user)**
+
+> in separate parallel thread: make a simulation of isolated galaxy  where gas behaving like SPH simulation , use also Lloyd-regularized cells,
+
+**12:46 UTC · Codex in Orca (user)**
+
+> ok make a side by side movie of both simulations showing also the voronoi cells
+
+**12:47 UTC · Codex in Orca (user)**
+
+> can we see first frames of both simulations?
+
+**12:50 UTC · Codex in Orca (user)**
+
+> can we see first frames now?
