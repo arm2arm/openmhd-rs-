@@ -16,7 +16,15 @@ const KINETIC: &str = "330de79cdb9d975397e8a4833d0c9b526176bbf1d5cd1d0e6b60f62af
 pub(super) fn support(case: &str, from: &Path) -> Result<()> {
     let (s, digest) = load(case, from)?;
     let (samples, _) = Toroidal::new(9., 0.125, 0.1)?.sample(&s)?;
-    let rows = galaxy_sim::magnetic::resolution::support::survey(&s.gas, &samples)?;
+    print_support(&s, &samples, &digest).map(|_| ())
+}
+
+pub(super) fn print_support(
+    s: &System,
+    samples: &[galaxy_sim::magnetic::Potential],
+    digest: &[u8; 32],
+) -> Result<usize> {
+    let rows = galaxy_sim::magnetic::resolution::support::survey(&s.gas, samples)?;
     let mut sha = Sha256::new();
     for (sample, row) in samples.iter().zip(&rows) {
         let id = sample.id.entity();
@@ -24,7 +32,7 @@ pub(super) fn support(case: &str, from: &Path) -> Result<()> {
         sha.update(id.counter().to_le_bytes());
         sha.update((row.count as u64).to_le_bytes());
     }
-    println!("input_sha256 {}", hex(&digest));
+    println!("input_sha256 {}", hex(digest));
     println!("ordered_counts_sha256 {:x}", sha.finalize());
     for (ambient, name) in [(false, "disc"), (true, "ambient")] {
         let mut counts: Vec<_> = rows
@@ -64,7 +72,7 @@ pub(super) fn support(case: &str, from: &Path) -> Result<()> {
         return Err("FAIL necessary geometric conditions".into());
     }
     println!("NO CONFIRMED VIOLATION");
-    Ok(())
+    Ok(uncertain)
 }
 
 pub(super) fn patch(layout: &str, gauge: &str, spacing: f64) -> Result<()> {
@@ -120,7 +128,7 @@ fn print_patch(result: &galaxy_sim::magnetic::resolution::patch::ResultRow) {
     println!("PATCH MEASURED");
 }
 
-fn load(case: &str, from: &Path) -> Result<(System, [u8; 32])> {
+pub(super) fn load(case: &str, from: &Path) -> Result<(System, [u8; 32])> {
     let (expected, model) = match case {
         "thermal" => (THERMAL, None),
         "kinetic" => (KINETIC, Some(Wind::new(0.25, 2.0)?)),
@@ -193,7 +201,7 @@ pub(super) fn prepare(case: &str, from: &Path, to: &Path) -> Result<()> {
     Ok(())
 }
 
-fn hex(bytes: &[u8]) -> String {
+pub(super) fn hex(bytes: &[u8]) -> String {
     use std::fmt::Write;
     bytes.iter().fold(String::new(), |mut s, v| {
         write!(s, "{v:02x}").unwrap();
@@ -233,7 +241,14 @@ pub(super) fn check_resolution(case: &str, from: &Path, file: &Path) -> Result<(
     let result = compare(&s, seed, &samples)?;
     println!("input_sha256 {}", hex(&digest));
     println!("field_sha256 {hash}");
-    println!("gas_cells {}", samples.len());
+    print_resolution(&result, samples.len())
+}
+
+pub(super) fn print_resolution(
+    result: &galaxy_sim::magnetic::resolution::Comparison,
+    count: usize,
+) -> Result<()> {
+    println!("gas_cells {count}");
     println!("failed_fits {}", result.failures.values().sum::<usize>());
     for (failure, count) in &result.failures {
         println!("REJECT {failure} {count}");

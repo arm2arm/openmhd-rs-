@@ -179,3 +179,30 @@ pressure, curl and both divergence diagnostics on each new mesh.
 The original disc resolution failure remains open. Fresh matched
 hydrodynamic controls and all coupled MHD prerequisites still precede
 any evolution.
+
+## Atmosphere-only comparison
+
+The first pair uses the original 100,000 disc cells, including their
+velocities, masses, energies and tracers. It isolates the effect of
+changing the atmosphere. It cannot repair the original disc resolution.
+Use [graded.sh](graded.sh) with four CPUs, 16 GiB, four Rayon workers
+and one thread per native library. Each feedback case is independent.
+The original movie executable produces frame zero only. The new
+`wind-disc magnetic-graded MODE FRAME_ZERO` checks that frame's existing
+SHA-256, regenerates the disc and compares every disc generator and gas
+state with the original. It compares all bodies by their ordered byte
+digest both before and after the new system initialization. No checkpoint
+from the new setup is written and no step is taken.
+
+Record all totals in the isolated model units of kpc, km/s and 10¹⁰
+solar masses. Test relative box volume error ≤ 10⁻⁹, finite totals,
+positive volume, closed walls and a disc–atmosphere interface. Hash the
+ordered input tuples and body records, and the final gas, sites and IDs.
+Report the smallest absolute atmospheric centroid height inside 9 kpc and
+the largest adjacent h ratio across the transition. These two descriptive
+statistics have no new cutoff. Apply the existing [all-owner checks](SUPPORT.md)
+and [resolution thresholds](RESOLUTION.md), including the exact original
+peak and analytic atmosphere checks. Keep incomplete diameter evidence
+separate. A confirmed geometric failure still allows diagnostic reporting
+of the reconstructed field. No matched control or coupled evolution is
+released by this measurement.

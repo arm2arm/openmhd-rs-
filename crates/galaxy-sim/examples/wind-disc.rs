@@ -5,6 +5,7 @@
 //! A local spatial test: wind-disc magnetic-patch {regular|jitter} {vertical|radial} SPACING_PC
 //! Layered test: wind-disc magnetic-layers {regular|columns|perturbed} HORIZONTAL_PC VERTICAL_PC
 //! All real owners: wind-disc magnetic-support {thermal|kinetic} FRAME_ZERO
+//! Change atmosphere only: wind-disc magnetic-graded {thermal|kinetic} FRAME_ZERO
 //! Each frame spans 5 Myr. The intermediate files are measurements for display,
 //! not initial conditions. Restart only from the full double-precision checkpoint.
 
@@ -14,6 +15,9 @@ mod galaxy;
 
 #[path = "wind-disc/initial.rs"]
 mod initial;
+
+#[path = "wind-disc/graded.rs"]
+mod graded;
 
 use galaxy_sim::{
     models::Galaxy,
@@ -157,6 +161,11 @@ fn options(flags: &[String]) -> Result<(u32, bool)> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [command, case, input] = args.as_slice()
+        && command == "magnetic-graded"
+    {
+        return graded::inspect(case, Path::new(input));
+    }
     if let [command, layout, dx, dz] = args.as_slice()
         && command == "magnetic-layers"
     {
