@@ -373,6 +373,45 @@ def moving_magnetic():
                 intervals=sum(len(case["steps"]) for case in prior.values()))
 
 
+def balanced(last):
+    folder = SHEET.parent / "sheet-onset/balanced"
+    archive = folder/"rows"
+    manifest = json.loads((archive/"provenance.json").read_bytes())
+    reports = {}
+    for level in range(6, last+1, 6):
+        release = folder/f"through-{level}.json"
+        saved = json.loads(release.read_bytes())
+        # Preserve the exact receipts available at the time of each decision.
+        groups = {"bsh27p", "bsh27t"} | {f"bsh27r{i}" for i in range(6, level+1, 6)}
+        subset = {k: v for k, v in manifest["runs"].items() if v["group"] in groups}
+        raw = (json.dumps(dict(manifest, runs=subset), sort_keys=True, indent=2)+"\n").encode()
+        require(len(subset) == 22+2*level and sha256(raw).hexdigest() == saved["manifest_sha256"],
+                "balanced prefix manifest")
+        with tempfile.TemporaryDirectory() as work:
+            rows = Path(work)/"rows"
+            rows.mkdir()
+            (rows/"provenance.json").write_bytes(raw)
+            (rows.parent/release.name).symlink_to(release)
+            for key, job in subset.items():
+                if job["group"].startswith("bsh27r"):
+                    (rows/(key+".txt.gz")).symlink_to(archive/(key+".txt.gz"))
+            command = [str(rows), "--through", str(level)]
+            report = json.loads(run(folder, ["balanced.py", *command], int(not saved["passed"])))
+            compare_record(report, saved, f"balanced {level}")
+            ridges = json.loads(run(folder, ["ridges.py", *command]))
+            compare_record(ridges, json.loads((folder/f"ridges-{level}.json").read_bytes()),
+                           f"ridges {level}")
+        current = [v for k, v in report["cases"].items() if k.endswith("-"+str(level))]
+        require(report["through"] == level and len(current) == 12
+                and len(report["baseline"]["failed_windows"]) == 22
+                and all(len(history["stage_work"]["work"]) == level for history in current)
+                and all(len(v) == 4*(level//6) for v in ridges["boundaries"].values())
+                and (level == last or report["passed"]), "balanced stage or boundary coverage")
+        reports[level] = dict(failed=report["failed_windows"], numerical=report["numerical"],
+                              transport=report["transport"], passed=report["passed"])
+    return reports
+
+
 def material():
     folder = COSMOLOGY / "coupled-box/material"
     saved = json.loads((folder/"results.json").read_bytes())
@@ -1017,7 +1056,7 @@ if __name__ == "__main__":
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("16"),
-                          extension=extension(), collision=collision(),
+                          extension=extension(), balanced=balanced(6), collision=collision(),
                           stream=stream(args.material_paths), relaxed=relaxed(args.material_paths),
                           refined=refined(args.material_paths), cloud_pairs=cloud_pairs(),
                           isolated_gravity=isolated_gravity()), indent=2))
