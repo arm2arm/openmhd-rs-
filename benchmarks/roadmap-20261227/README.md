@@ -265,7 +265,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **2,359 REANA outputs in 156 manifests**
+[The inventory](inventory.json) covers **2,410 REANA outputs in 164 manifests**
 and 90 additional files tied to individual runs. Fourteen processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -314,7 +314,11 @@ sampling, all twelve finer-sampling histories, three magnetic strip
 measurements, both sets of homogeneous boxes, eight perturbed boxes,
 twelve material sheets, the density and initial power comparisons
 and all [six tube profiles](../m2/inclined-tube/faces/RESULTS.md) at
-both lengths. The rectangular replay checks both seeds, the three
+both lengths. The [stage replay](../m2/inclined-tube/faces/induction/RESULTS.md)
+checks 768 predictor and corrector records and reconstructs the six
+complete native outputs at 64 steps. Compact lost 2.64% of its initial
+energy almost entirely in the face update. Screened lost 2.54% almost
+entirely in field recovery. The rectangular replay checks both seeds, the three
 coarse trajectories against the earlier solver and all three fine
 trajectories through t = 1/16. The [full-crossing launch](../m2/inclined-tube/rectangular/full/launch.json)
 replay binds all 23 controls to the prior short release, the solver hash,
@@ -379,6 +383,10 @@ The same option refits the four time-mean gas profiles and remaps
 the two [matched blast seeds and six 8³ and 16³ endpoints](../m2/c03/live-blast/RESULTS.md).
 It also compares the [five matched CT tables](../m2/c03/live-blast/clocks/RESULTS.md)
 at two linear reconstruction timesteps and with an 8³ donor-cell control.
+The [three 512-step histories](../m2/c03/live-blast/clocks/RESULTS.md#halving-the-openmhd-rs-step)
+passed the same restart and boost checks. Motion reduced the vector
+distance to both 16³ references by about 3.74% while increasing the
+raw limited-face RMS divergence by 8.16%.
 It also recomputes the [late clock decisions](../cosmology/nonlinear-clock/softening/histories/SHORT.md)
 from their signed shell statistics and verifies the eight launch records. The
 standard-library replay checks the dust crossings independently and

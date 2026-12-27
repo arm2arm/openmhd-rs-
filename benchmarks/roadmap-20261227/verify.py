@@ -6,6 +6,7 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+import runpy
 
 
 HERE = Path(__file__).resolve().parent
@@ -46,6 +47,20 @@ CAMPAIGNS = {
         'ahp27p': (6, 'AdaptiveOverlap')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/controls/provenance.json': {
         'sah27p': (6, 'History')},
+    'benchmarks/m2/inclined-tube/faces/induction/rust-controls/provenance.json': {
+        'ind27t': (11, 'inclined-tube-tests')},
+    'benchmarks/m2/inclined-tube/faces/induction/controls/provenance.json': {
+        'ind27p': (8, 'Induction')},
+    'benchmarks/m2/inclined-tube/faces/induction/steps-64/provenance.json': {
+        'ind27a': (6, None)},
+    'benchmarks/cosmology/coupled-box/material/collision/strain/balance-controls/provenance.json': {
+        'str27b': (6, 'Balance')},
+    'benchmarks/cosmology/coupled-box/material/collision/strain/front-controls/provenance.json': {
+        'str27f': (6, 'Front')},
+    'benchmarks/cosmology/coupled-box/material/collision/strain/collision-controls/provenance.json': {
+        'str27c': (5, 'Collision')},
+    'benchmarks/cosmology/coupled-box/material/collision/strain/strain-controls/provenance.json': {
+        'str27p': (6, 'Strain')},
     'benchmarks/cosmology/nonlinear-clock/opening/trajectories/controls/provenance.json': {
         'oat27p': (8, 'Opening')},
     'benchmarks/cosmology/nonlinear-clock/particle-clocks/controls/provenance.json': {
@@ -60,6 +75,8 @@ CAMPAIGNS = {
         'hbl27c': (6, 'References')},
     'benchmarks/m2/c03/live-blast/clocks/rust-controls/provenance.json': {
         'hbl27t': (7, 'm2c-c03-initial-tests')},
+    'benchmarks/m2/c03/live-blast/clocks/rows/provenance.json': {
+        'hbl27r': (3, None)},
     'benchmarks/cosmology/coupled-box/material/crossing/paired/rust-controls/provenance.json': {
         'pac27t': (30, 'sheet-force-tests')},
     'benchmarks/cosmology/coupled-box/material/crossing/paired/controls/provenance.json': {
@@ -276,6 +293,12 @@ def verify_packet(directory, key, job, binaries):
     compressed = paths[0].suffix == '.gz'
     require(job.get('compression') == ('gzip' if compressed else None), f'{name}: compression')
     raw = gzip.decompress(packet) if compressed else packet
+    induction = ROOT / 'benchmarks/m2/inclined-tube/faces/induction'
+    if directory in (induction / 'steps-64', induction / 'steps-512'):
+        require(key.endswith('-' + directory.name.split('-')[1]), f'{name}: wrong duration')
+        raw = runpy.run_path(str(induction / 'induction.py'))['restore'](key, job, raw)
+    else:
+        require('reconstruction' not in job, f'{name}: unexpected stdout reconstruction')
     removed = job['trailing_lfs_removed']
     require(isinstance(removed, int) and 0 <= removed <= 4, f'{name}: newline count')
     require(digest(raw + b'\n' * removed) == job['output_sha256'], f'{name}: raw digest')

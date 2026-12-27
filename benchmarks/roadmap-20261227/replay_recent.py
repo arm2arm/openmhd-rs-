@@ -354,6 +354,33 @@ def tube_faces():
     return dict(histories=len(prior), failed=report["failed"])
 
 
+def induction(through):
+    folder = ROOT/"benchmarks/m2/inclined-tube/faces/induction"
+    profiles = {"drift", "resolved", "cold", "compact", "linear", "screened"}
+    controls = json.loads((folder/"rust-controls/provenance.json").read_bytes())
+    prior = {}
+    for steps, name in ((64, "short.json"), (512, "results.json")):
+        if steps > through:
+            break
+        report = json.loads(run(folder, ["induction.py", ".", "--through", str(steps)]))
+        compare_record(report, json.loads((folder/name).read_bytes()), "induction "+str(steps))
+        meta = json.loads((folder/f"steps-{steps}/provenance.json").read_bytes())
+        cases = report["cases"]
+        keys = {f"{p}-{n}" for p in profiles for n in (64, 512) if n <= steps}
+        require(report["through"] == steps and report["passed"] and set(cases) == keys
+                and all(cases[k] == v for k, v in prior.items())
+                and meta["revision"] == controls["revision"] == report["revision"]
+                and meta["build_job"] == controls["build_job"]
+                and meta["source_tgz_sha256"] == controls["source_tgz_sha256"], "induction release")
+        for key, job in meta["runs"].items():
+            case = cases[key]
+            require(case["native_sha256"] == job["output_sha256"]
+                    and [r["step"] for r in case["history"]] == list(range(64, steps+1, 64)),
+                    key+" induction history")
+        prior = cases
+    return dict(histories=len(prior), stages=sum(2*int(k.split("-")[1]) for k in prior))
+
+
 def rectangular(last):
     folder = ROOT / "benchmarks/m2/inclined-tube/rectangular"
     prior = {}
@@ -668,6 +695,28 @@ def gas_blast(last, recompute):
                         "references.json", {"controls": 3, "original-controls": 7,
                                             "reference-controls": 6, "rust-controls": 7},
                         commands, "hbl27r", 4, "8Gi")
+    launch = json.loads((clocks/"launch.json").read_bytes())
+    raw = (clocks/"rows/provenance.json").read_bytes()
+    meta = json.loads(raw)
+    fine = json.loads((clocks/"results.json").read_bytes())
+    if recompute:
+        compare_record(json.loads(run(clocks, ["clocks.py", "rows"])), fine, "blast half step")
+    require(fine["passed"] and not fine["failed"] and fine["boost"]["passed"]
+            and fine["manifest_sha256"] == sha256(raw).hexdigest()
+            and fine["revision"] == meta["revision"] == launch["revision"]
+            and fine["binary"] == meta["binaries"]["m2c-c03-initial"] == launch["binary"]
+            and fine["original"] == tables and set(fine["signs"]) == set(tables["16"]["cases"])
+            and all(row == dict(original=-1, half=-1) for row in fine["signs"].values())
+            and fine["cases"].keys() == commands.keys() == meta["runs"].keys(), "blast half release")
+    for key, case in fine["cases"].items():
+        job = meta["runs"][key]
+        require(all(job[k] == value for k, value in launch["runs"][key].items() if k != "created_utc")
+                and job["output_sha256"] == case["output_sha256"] and job["name"] == case["workflow"]
+                and case["initial"]["sha256"] == previous[key]["initial"]["sha256"]
+                and case["steps"] == 512 and set(case["checkpoints"]) == {"initial", "midpoint", "final"}
+                and all(case["stages"][stage]["count"] == 512 for stage in ("predictor", "corrector")),
+                key+" blast half history")
+    half.update(verified=len(fine["cases"]), steps=512)
     return dict(cases=len(previous), failed=saved["failed"], remap=recompute, ct_tables=5, half=half)
 
 
@@ -1432,7 +1481,8 @@ if __name__ == "__main__":
                           paired_material=paired_material(192, args.material_paths),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
-                          tube_faces=tube_faces(), rectangular=rectangular("32"), tube_launch=tube_launch(),
+                          tube_faces=tube_faces(), induction=induction(64),
+                          rectangular=rectangular("32"), tube_launch=tube_launch(),
                           extension=extension(), balanced=balanced(18), strip=strip_compatibility(),
                           square_launch=square_launch(), collision=collision(),
                           material_budget=material_budget(),

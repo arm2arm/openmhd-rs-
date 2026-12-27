@@ -70,6 +70,26 @@
     "jobs": 36
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/collision/strain/balance-controls/provenance.json",
+    "sha256": "71805ec4afb10d87003b7745394f237a9058b4a0a9e3d6014e0b2e0c3438150d",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/collision/strain/collision-controls/provenance.json",
+    "sha256": "6ac32f0b70a5babc0b6064c40aa355af2940a50938df3a0b37bdc9f85cdf46e5",
+    "jobs": 5
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/collision/strain/front-controls/provenance.json",
+    "sha256": "b0b2746de8c115cd363edcec7935c00faf3cebda15dbbc9a080e8a072deddeac",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/collision/strain/strain-controls/provenance.json",
+    "sha256": "798820c5912bebf42745f0ebb6347ad37e0acb9e77c381076308b0f0a87fa362",
+    "jobs": 6
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/controls/provenance.json",
     "sha256": "c5f7d37f7c63c03184bc88d3fb7930e2377a33741347dc5906788698ce13049c",
     "jobs": 5
@@ -655,6 +675,11 @@
     "jobs": 6
   },
   {
+    "receipt": "benchmarks/m2/c03/live-blast/clocks/rows/provenance.json",
+    "sha256": "5a8a6a1f66c25056779eecf4f68d4c0de35abd8dd1e78d096c53d9f06bf932f9",
+    "jobs": 3
+  },
+  {
     "receipt": "benchmarks/m2/c03/live-blast/clocks/rust-controls/provenance.json",
     "sha256": "e9b0cf237ba8ee0cd9dc0ca2338fd3f135b1f8e3d859cecc03ef27bbe1347bd7",
     "jobs": 7
@@ -668,6 +693,21 @@
     "receipt": "benchmarks/m2/inclined-tube/crossing/provenance.json",
     "sha256": "23640f8f213e82e446ffb9dd8eaee6268242e275507b6ffbf4f58cb7e1720644",
     "jobs": 12
+  },
+  {
+    "receipt": "benchmarks/m2/inclined-tube/faces/induction/controls/provenance.json",
+    "sha256": "cf72496be1c2ab5a364b0a843f818681964cb5aecbb0d774b6bdf59ff116a135",
+    "jobs": 8
+  },
+  {
+    "receipt": "benchmarks/m2/inclined-tube/faces/induction/rust-controls/provenance.json",
+    "sha256": "d9f790b463b472e3b7d3a122c37218390416cd63d7de9f5cac93243923a41882",
+    "jobs": 11
+  },
+  {
+    "receipt": "benchmarks/m2/inclined-tube/faces/induction/steps-64/provenance.json",
+    "sha256": "c983157b87951270a0b4e07b8d36ad844a7446338ae4bc13940654079a340370",
+    "jobs": 6
   },
   {
     "receipt": "benchmarks/m2/inclined-tube/faces/rows/provenance.json",
