@@ -17,15 +17,34 @@ pub(super) enum Series {
     Work,
     Balanced,
     Strip(usize),
+    Square(usize),
 }
 
 impl Series {
-    pub fn strip(command: &str, nx: &str) -> Result<Self, String> {
-        match (command, nx) {
-            ("strip", "128") => Ok(Self::Strip(128)),
-            ("strip", "192") => Ok(Self::Strip(192)),
-            ("strip", "256") => Ok(Self::Strip(256)),
+    pub fn sized(command: &str, nx: &str) -> Result<Self, String> {
+        let n = match nx {
+            "128" => 128,
+            "192" => 192,
+            "256" => 256,
+            _ => return Err(USAGE.into()),
+        };
+        match command {
+            "strip" => Ok(Self::Strip(n)),
+            "square" => Ok(Self::Square(n)),
             _ => Err(USAGE.into()),
+        }
+    }
+
+    fn clock(self, cap: &str) -> Result<Clock, String> {
+        match (self, cap) {
+            (Self::Square(_), "1024") => Ok(Clock {
+                ticks: 0,
+                stride: TICKS / 1024,
+                steps: 0,
+            }),
+            (Self::Square(_), "512") => Clock::new(cap),
+            (Self::Square(_), _) => Err(USAGE.into()),
+            _ => Clock::new(cap),
         }
     }
 
@@ -46,12 +65,16 @@ impl Series {
             Self::Trace => "SHEET_TRACE_V1",
             Self::Balanced => "SHEET_BALANCED_V1",
             Self::Strip(_) => "SHEET_STRIP_V1",
+            Self::Square(_) => "SHEET_SQUARE_V1",
             Self::Cadence | Self::Work => "SHEET_CADENCE_V1",
         }
     }
 
     fn case(self, name: &str, mode: &str, end: &str) -> Result<Case, String> {
         if matches!(self, Self::Work | Self::Strip(_)) && (mode != "axis" || end != "18") {
+            return Err(USAGE.into());
+        }
+        if matches!(self, Self::Square(_)) && mode != "axis" {
             return Err(USAGE.into());
         }
         Case::parse(name, mode, end)
@@ -165,9 +188,10 @@ pub(super) fn run(
     series: Series,
 ) -> Result<(), String> {
     let case = series.case(name, mode, end)?;
-    let mut clock = Clock::new(cap)?;
+    let mut clock = series.clock(cap)?;
     let mut sim = match series {
         Series::Strip(nx) => case.strip(nx)?,
+        Series::Square(n) => case.start(n)?,
         _ => case.start(N)?,
     };
     let mut blend = Blend::default();
@@ -176,11 +200,15 @@ pub(super) fn run(
         .map_err(|e| e.to_string())?;
     let mut out = BufWriter::new(std::io::stdout().lock());
     let header = series.header();
-    let balanced = matches!(series, Series::Balanced | Series::Strip(_));
+    let balanced = matches!(
+        series,
+        Series::Balanced | Series::Strip(_) | Series::Square(_)
+    );
     let mut fine =
         (balanced || matches!(series, Series::Cadence | Series::Work)).then(Blend::default);
     let mut ledger = (balanced || series == Series::Work).then(|| work::Ledger::new(&sim));
     let shape = match series {
+        Series::Square(n) => format!(" {n} {n}"),
         Series::Strip(nx) => format!(" {nx} {}", nx / 32),
         _ => String::new(),
     };
@@ -248,14 +276,89 @@ mod tests {
     use mhd_vector_pot::shearing::StageWork;
 
     #[test]
+    fn square_selection_and_clocks() -> Result<(), String> {
+        assert!(Series::parse("square", "6").is_err());
+        for raw in ["64", "0128", "192x192", "256 ", "384"] {
+            assert!(Series::sized("square", raw).is_err());
+        }
+        for n in [128, 192, 256] {
+            let series = Series::sized("square", &n.to_string())?;
+            assert!(matches!(series, Series::Square(k) if k == n));
+            assert_eq!(series.header(), "SHEET_SQUARE_V1");
+            for mode in ["lead", "phase"] {
+                assert!(series.case("g2", mode, "6").is_err());
+            }
+            for end in ["6", "12", "18"] {
+                series.case("g53", "axis", end)?;
+            }
+            assert!(series.case("g2", "axis", "24").is_err());
+            for cap in ["256", "0512", "2048"] {
+                assert!(series.clock(cap).is_err());
+            }
+            assert_eq!(series.clock("512")?.ceiling(), 1. / 512.);
+            assert_eq!(series.clock("1024")?.ceiling(), 1. / 1024.);
+            assert!(Series::Strip(n).clock("1024").is_err());
+            assert!(Series::Balanced.clock("1024").is_err());
+        }
+        Ok(())
+    }
+
+    fn square_step(name: &str, n: usize) -> Result<(), String> {
+        let series = Series::sized("square", &n.to_string())?;
+        let case = series.case(name, "axis", "6")?;
+        let mut sim = case.start(n)?;
+        let c = sim.snapshot().config;
+        assert_eq!(c.cells, [n, n, 1]);
+        assert_eq!(c.lengths, [8., 8., 1.]);
+        assert_eq!(sim.snapshot().state.len(), n * n);
+        let mut blend = Blend::default();
+        let initial = sample(&sim, &mut blend)?;
+        assert!((initial[0] - 1.).abs() < 1e-12);
+        assert!(initial[24] < 1e-25);
+        let mut clock = series.clock("1024")?;
+        let step = sim.step_balanced_contact_dyadic(
+            clock.ceiling(),
+            clock.stride.trailing_zeros(),
+            |_| Ok(()),
+        )?;
+        clock.commit(step.dt, sim.snapshot().time, step.rejected.len())?;
+        assert_eq!(step.dt, 1. / 1024.);
+        blend.observe_interval(step.work, step.dt)?;
+        let after = sample(&sim, &mut blend)?;
+        assert!((after[0] - 1.).abs() < 1e-12 && after[11] > 0.);
+        verified_checkpoint(&sim)?;
+        Ok(())
+    }
+
+    #[test]
+    fn square_g2_192() -> Result<(), String> {
+        square_step("g2", 192)
+    }
+
+    #[test]
+    fn square_g53_192() -> Result<(), String> {
+        square_step("g53", 192)
+    }
+
+    #[test]
+    fn square_g2_256() -> Result<(), String> {
+        square_step("g2", 256)
+    }
+
+    #[test]
+    fn square_g53_256() -> Result<(), String> {
+        square_step("g53", 256)
+    }
+
+    #[test]
     fn strip_is_radial_only() -> Result<(), String> {
         assert!(Series::parse("strip", "18").is_err());
-        assert!(Series::strip("balanced", "128").is_err());
+        assert!(Series::sized("balanced", "128").is_err());
         for raw in ["64", "0128", "128x4", "256 ", "384"] {
-            assert!(Series::strip("strip", raw).is_err());
+            assert!(Series::sized("strip", raw).is_err());
         }
         for (nx, ny) in [(128, 4), (192, 6), (256, 8)] {
-            let series = Series::strip("strip", &nx.to_string())?;
+            let series = Series::sized("strip", &nx.to_string())?;
             assert_eq!(series.header(), "SHEET_STRIP_V1");
             for mode in ["lead", "phase"] {
                 assert!(series.case("g2", mode, "18").is_err());
