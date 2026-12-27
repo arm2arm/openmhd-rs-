@@ -23,10 +23,11 @@ refinement and galaxy validations have separate gates.
 | [registration.json](v1/registration.json) | Source hashes, common chart and policy identities, scales, epoch and jet data |
 | [cases.jsonl](v1/cases.jsonl) | One literal input and expected branch per line, including faults |
 | [words.jsonl](v1/words.jsonl) | 55 full ordered word arrays, one per deposition case |
-| [plan.json](v1/plan.json) | 137 first-phase and 33 later reference workflows, resource declarations and row hashes |
+| [plan.json](v1/plan.json) | Import preflight, reducer check, 137 first-phase and 33 later reference workflows, resources and row hashes |
 | [serialize.py](serialize.py) | Data transcription and Cartesian products of hand-specified word sets |
 | [oracle.py](oracle.py) | Single-case rational reference, independent of production code and the serializer |
 | [compare.py](compare.py) | Reducer for future instrumented kernel, word, jet, Hermite and rejection records |
+| [reducer_check.py](reducer_check.py) | Standalone REANA check of the reducer using the centre fixture and two fault injections |
 | [prepare.py](prepare.py) | Single-workflow REANA packager with review and preflight dependencies |
 | [SHA256SUMS](SHA256SUMS) | Packet inventory, excluding the inventory itself |
 
@@ -235,12 +236,32 @@ blocks a pass. Deliberate mutants and whole-grid/restart records use the
 separate reference witnesses above. This reducer makes no aggregate
 acceptance decision.
 
+### Reducer check before the kernel phase
+
+Source review of `10b6bd28` found that the weight test and its diagnostic
+looked for D inside a word. D belongs to the entire node. Both now use
+that common unsigned sum. Discrete indices require JSON integers and
+interior partners use null. The case inputs, word arrays, reference
+formulas and scientific limits are unchanged.
+
+The separate `reducer-check` job builds a synthetic `center-000` observation
+from its 64 literal keys. Each axis has |r|=1/2 or 3/2, hence β=23/48
+or 1/48. The observation uses direct rational products, mirrored offsets
+for partner lookup and adjacent binary64 bounds. The normal reducer must
+accept this record, report zero relative D error and zero normal residuals,
+and report a nonzero enclosed weight error from rounding. Two independent
+copies then widen only the first weight's upper bound to 1 or replace only
+its x partner by its own index. Require rejection for the tolerance and
+pairing errors respectively. An unrelated exception fails the job.
+The check exercises the reducer only. The registered `center-000`
+reference workflow remains required.
+
 ## REANA plan and custody
 
 The [execution policy](../../../../docs/REANA.md#current-execution-policy-2026-11-11)
 requires a separate workflow per independent case, with ready cases
-submitted concurrently. Each reference job and its prerequisite import
-preflight request one CPU, one thread, 2 GiB and 300 seconds. Native pools
+submitted concurrently. Each reference job, the import preflight and the
+reducer check request one CPU, one thread, 2 GiB and 300 seconds. Native pools
 are fixed at one. Use the image digest in the plan. The packager reads the
 configured image from the existing repository runner. It has no client
 or submission path.
@@ -254,14 +275,20 @@ or submission path.
    `python3 -B prepare.py preflight DEST --review REVIEW`. Run only on
    REANA. Require successful terminal status, complete receipt and verified
    output hashes before using its `preflight.json`.
-3. Prepare one fresh workspace per kernel row with
-   `python3 -B prepare.py ID DEST --review REVIEW --preflight PREFLIGHT`.
+3. Package the separate reducer check with
+   `python3 -B prepare.py reducer-check DEST --review REVIEW --preflight PREFLIGHT`.
+   Verify successful REANA completion, the receipt, the three expected
+   decisions and the output hash of `reducer-check.json`. This record
+   binds the packet, environment, review and exact preflight file.
+4. Prepare one fresh workspace per kernel row with
+   `python3 -B prepare.py ID DEST --review REVIEW --preflight PREFLIGHT --reducer-check CHECK`,
+   where `CHECK` is the verified `reducer-check.json`. Both phases require it.
    After independent review of the kernel results, prepare the grid rows
    with the additional `--kernel-review DECISION` for stage `kernel`.
    Each workflow evaluates only the named reference. Parent references
    inside fault cases define the invalid observation. No case launches a
    peer. Do not use the historical aggregate runner.
-4. Save the exact commit, inventory, decision files, workflow IDs, input
+5. Save the exact commit, inventory, decision files, workflow IDs, input
    and output hashes, runtime receipts, actual CPU/memory limits, raw
    reference JSON and any failures. Retain partial evidence and stop
    escalation on a verified required failure. Missing evidence is unresolved.

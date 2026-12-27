@@ -54,17 +54,28 @@ def prepare(args):
     require(image.endswith("@sha256:" + plan["environment_sha256"]), "image pin mismatch")
     provenance = dict(packet_sha256=packet_hash, environment_sha256=plan["environment_sha256"],
                       literal_review_sha256=review(args.review, "literal", packet_hash))
+    if args.case != "preflight":
+        preflight = read(args.preflight) if args.preflight else {}
+        require(preflight.get("passed") is True and preflight == provenance | {"passed": True},
+                "verified matching preflight required")
+        provenance["preflight_sha256"] = digest(args.preflight)
     if args.case == "preflight":
         resources = plan["preflight"]["resources"]
         command = "python3 -B prepare.py --check-import"
         output = "preflight.json"
+    elif args.case == "reducer-check":
+        resources = plan["reducer-check"]["resources"]
+        command = "python3 -B reducer_check.py > reducer-check.json"
+        output = "reducer-check.json"
     else:
         jobs = [job for job in plan["jobs"] if job["case"] == args.case]
         require(len(jobs) == 1 and re.fullmatch("[a-z0-9-]+", args.case), "invalid case")
         job = jobs[0]
-        require(args.preflight is not None and read(args.preflight) == provenance | {"passed": True},
-                "verified matching preflight required")
-        provenance["preflight_sha256"] = digest(args.preflight)
+        receipt = read(args.reducer_check) if args.reducer_check else {}
+        expected = provenance | {"passed": True, "checks": plan["reducer-check"]["checks"]}
+        require(receipt.get("passed") is True and receipt == expected,
+                "verified matching reducer check required")
+        provenance["reducer_check_sha256"] = digest(args.reducer_check)
         if job["phase"] == "grid":
             provenance["kernel_review_sha256"] = review(args.kernel_review, "kernel", packet_hash)
         resources = job["resources"]
@@ -109,6 +120,7 @@ def preflight():
     """REANA only. Verify inventory and imports without evaluating any numeric case."""
     import compare
     import oracle
+    import reducer_check
 
     verify_files()
     plan = read(HERE/"v1/plan.json")
@@ -123,7 +135,7 @@ def preflight():
         _, case = oracle.load(name)
         if "words_sha256" in case:
             require(oracle.row("words.jsonl", name)[1] == case["words_sha256"], "word hash")
-    require(callable(compare.check), "missing reducer")
+    require(callable(compare.check) and callable(reducer_check.exercise), "missing reducer or check")
     receipt = read(HERE/"provenance.json")
     require(receipt["packet_sha256"] == digest(HERE/"SHA256SUMS"), "packet hash")
     (HERE/"preflight.json").write_text(json.dumps(receipt | {"passed": True}) + "\n")
@@ -138,5 +150,6 @@ if __name__ == "__main__":
         parser.add_argument("destination", type=Path)
         parser.add_argument("--review", type=Path, required=True)
         parser.add_argument("--preflight", type=Path)
+        parser.add_argument("--reducer-check", type=Path)
         parser.add_argument("--kernel-review", type=Path)
         prepare(parser.parse_args())

@@ -215,7 +215,11 @@ def freeze(dest):
         "schema": "openmhd.b-aux-reana.v1", "environment_sha256":
             "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
         "preflight": {"resources": LIMITS, "requires": ["scoped-M1", "independent-literal-review"]},
-        "phases": {"kernel": ["verified-preflight"], "grid": ["kernel-reviewed"]},
+        "reducer-check": {
+            "resources": LIMITS, "requires": ["verified-preflight"],
+            "checks": {"center-000": "accepted", "bad-weight": "rejected", "wrong-partner": "rejected"},
+        },
+        "phases": {"kernel": ["verified-preflight", "verified-reducer-check"], "grid": ["kernel-reviewed"]},
         "scheduling": "one independent workflow per row, all ready rows concurrently",
         "jobs": jobs,
     }

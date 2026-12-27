@@ -10,7 +10,7 @@ from oracle import XYZ, canonical, dyadic, load, require, run
 
 def triple(bits, exact, bound, *, positive=False, nonnegative=False):
     """Check both the reported point and the entire outward enclosure."""
-    lo, point, hi = map(dyadic, bits)
+    lo, point, hi = map(dyadic, array(bits, 3))
     require(lo <= point <= hi and lo <= exact <= hi, "missing point or reference")
     require(not positive or lo > 0, "uncertified positivity")
     require(not nonnegative or lo >= 0, "uncertified nonnegativity")
@@ -22,6 +22,12 @@ def triple(bits, exact, bound, *, positive=False, nonnegative=False):
 def array(xs, size):
     require(type(xs) is list and len(xs) == size, "wrong array size")
     return xs
+
+
+def indices(actual, expected):
+    """Keep JSON booleans and floating values distinct from integer indices."""
+    return (type(actual) is list and actual == list(expected)
+            and all(type(i) is int or i is None for i in actual))
 
 
 def check_kernel(data, observed, tol, scales):
@@ -67,12 +73,13 @@ def check_pair(left, right):
 
 
 def check_deposit(data, observed, tol, algebra):
-    require(observed["node"] == data["node"] and observed["raw"] is True,
+    require(indices(observed["node"], data["node"]) and observed["raw"] is True,
             "wrong location or missing pre-zero observation")
     errors = {}
+    D = data["D"]
     words = array(observed["words"], len(data["words"]))
     for obs, ref in zip(words, data["words"]):
-        require(obs["key"] == ref["key"] and obs["partners"] == ref["partners"],
+        require(indices(obs["key"], ref["key"]) and indices(obs["partners"], ref["partners"]),
                 "incomplete, unsorted or incorrectly paired reflection words")
         for field in ("r", "beta", "v"):
             for interval, exact in zip(array(obs[field], 3), ref[field]):
@@ -82,9 +89,8 @@ def check_deposit(data, observed, tol, algebra):
                     require(-2 < dyadic(interval[0]) <= dyadic(interval[2]) < 2,
                             "unresolved included word")
                 errors[field] = max(errors.get(field, 0), err)
-        err = triple(obs["w"], ref["w"], algebra*ref["D"], nonnegative=True)
-        errors["weight_over_D"] = max(errors.get("weight_over_D", 0), err/ref["D"])
-    D = data["D"]
+        err = triple(obs["w"], ref["w"], algebra*D, nonnegative=True)
+        errors["weight_over_D"] = max(errors.get("weight_over_D", 0), err/D)
     errors["D_abs"] = triple(observed["D"], D, tol*D, positive=True)
     errors["D_relative"] = errors["D_abs"]/D
     for field in ("N", "S", "u_relative", "anchor_lab", "W_lab"):
@@ -103,8 +109,9 @@ def check_deposit(data, observed, tol, algebra):
 def check_jets(data, observed, tol):
     errors = []
     for obs, ref in zip(array(observed["jets"], 24), data["jets"]):
-        require(obs["component"] == ref["component"] and tuple(obs["alpha"]) == ref["alpha"]
-                and obs["odd_walls"] == ref["odd_walls"], "wrong combined jet parity")
+        require(type(obs["component"]) is int and obs["component"] == ref["component"]
+                and indices(obs["alpha"], ref["alpha"]) and indices(obs["odd_walls"], ref["odd_walls"]),
+                "wrong combined jet parity")
         errors.append(triple(obs["value"], ref["value"], tol))
         if ref["odd_walls"]:
             require(dyadic(obs["value"][1]) == 0, "missing exact odd boundary zero")
@@ -129,12 +136,13 @@ def check(observation):
     elif kind == "jets":
         errors = check_jets(data, obs, tol)
     elif kind == "hermite":
-        require(obs["element"] == data["element"], "wrong element")
+        require(indices(obs["element"], data["element"]), "wrong element")
         errors = {"value_jacobian": [
             [triple(interval, exact, tol) for interval, exact in zip(array(actual, 4), target)]
             for actual, target in zip(array(obs["value_jacobian"], 3), data["value_jacobian"])]}
     elif kind in ("support-interval", "root-failure", "real-owner", "cache"):
-        require(obs == {"committed": False, "reason": data.get("reason", ref["outcome"])},
+        require(obs == {"committed": False, "reason": data.get("reason", ref["outcome"])}
+                and obs["committed"] is False,
                 "expected typed rejection with no committed grid")
         errors = {}
     else:
