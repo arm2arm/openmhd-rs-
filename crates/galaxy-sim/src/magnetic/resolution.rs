@@ -2,7 +2,7 @@
 //! No projection, time integrator or conducting-wall fit is selected here.
 use super::{Potential, Toroidal};
 use crate::{
-    gas::{Gas, gradients},
+    gas::{Gas, checked_gradients},
     system::System,
     vector::{Vec3, add, dot, norm, scale, sub},
     voronoi::WALL,
@@ -10,6 +10,7 @@ use crate::{
 use rayon::prelude::*;
 
 pub mod patch;
+pub mod support;
 
 /// Quadratic least squares in the centroid chart. The final three columns
 /// carry the RHSs through each Householder reflection. This diagnostic
@@ -84,7 +85,7 @@ pub fn interior_curl(points: &[(Vec3, Vec3)], h: f64) -> Result<Vec3, &'static s
 /// Wall ghosts give an odd normal field and zero surface flux.
 pub fn divergence(gas: &Gas, field: &[Vec3], i: usize) -> [f64; 2] {
     let b = field[i];
-    let grads = gradients(
+    let grads = checked_gradients(
         &gas.mesh,
         i,
         b,
@@ -101,7 +102,7 @@ pub fn divergence(gas: &Gas, field: &[Vec3], i: usize) -> [f64; 2] {
         }
     }
     [
-        grads[0][0] + grads[1][1] + grads[2][2],
+        grads.map_or(f64::NAN, |g| g[0][0] + g[1][1] + g[2][2]),
         flux / gas.mesh.shapes[i].volume,
     ]
 }

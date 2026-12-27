@@ -8,6 +8,29 @@ use galaxy_sim::{
 };
 
 #[test]
+fn owner_audit_counts_all_real_cells_even_on_zero_stencils() {
+    use galaxy_sim::magnetic::resolution::support::survey;
+    let mut s = cube();
+    let (mut samples, _) = Toroidal::new(1.9, 1.8, 0.1).unwrap().sample(&s).unwrap();
+    for p in &mut samples {
+        p.a = [0.; 3];
+    }
+    let counts = survey(&s.gas, &samples).unwrap();
+    assert_eq!(counts.len(), 64);
+    for (i, row) in counts.iter().enumerate() {
+        let a = s.gas.center(i);
+        let expected = (0..64)
+            .filter(|&j| sub(s.gas.center(j), a).iter().map(|x| x.abs()).sum::<f64>() < 2.5)
+            .count();
+        assert_eq!(row.count, expected);
+        assert!(!row.active && !row.singular && !row.opposite && row.reach_h < 1.);
+    }
+    assert!(survey(&s.gas, &samples[1..]).is_err());
+    s.gas.domain.periodic[1] = true;
+    assert!(survey(&s.gas, &samples).is_err());
+}
+
+#[test]
 fn local_radial_gauge_has_the_same_curl() {
     use galaxy_sim::magnetic::resolution::patch::radial;
     let seed = Toroidal::new(9., 0.125, 0.1).unwrap();

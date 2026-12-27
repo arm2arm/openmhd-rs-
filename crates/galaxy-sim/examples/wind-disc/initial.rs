@@ -13,6 +13,60 @@ use std::{fs, io::Write, path::Path};
 const THERMAL: &str = "f5dd7f742abca5a2f339a8bab38c66b38607c181af13e93f94365c4eb9ec689a";
 const KINETIC: &str = "330de79cdb9d975397e8a4833d0c9b526176bbf1d5cd1d0e6b60f62af72a8de4";
 
+pub(super) fn support(case: &str, from: &Path) -> Result<()> {
+    let (s, digest) = load(case, from)?;
+    let (samples, _) = Toroidal::new(9., 0.125, 0.1)?.sample(&s)?;
+    let rows = galaxy_sim::magnetic::resolution::support::survey(&s.gas, &samples)?;
+    let mut sha = Sha256::new();
+    for (sample, row) in samples.iter().zip(&rows) {
+        let id = sample.id.entity();
+        sha.update(id.namespace().to_le_bytes());
+        sha.update(id.counter().to_le_bytes());
+        sha.update((row.count as u64).to_le_bytes());
+    }
+    println!("input_sha256 {}", hex(&digest));
+    println!("ordered_counts_sha256 {:x}", sha.finalize());
+    for (ambient, name) in [(false, "disc"), (true, "ambient")] {
+        let mut counts: Vec<_> = rows
+            .iter()
+            .filter(|r| r.ambient == ambient)
+            .map(|r| r.count)
+            .collect();
+        counts.sort_unstable();
+        let n = counts.len();
+        if n == 0 {
+            return Err("missing gas phase".into());
+        }
+        println!("{name}_cells {n}");
+        println!("{name}_min {}", counts[0]);
+        println!(
+            "{name}_median {}",
+            (counts[n / 2] + counts[(n - 1) / 2]) as f64 / 2.
+        );
+        println!("{name}_max {}", counts[n - 1]);
+        println!(
+            "{name}_over {}",
+            counts.iter().filter(|x| **x > 256).count()
+        );
+    }
+    let over = rows.iter().filter(|r| r.count > 256).count();
+    let active = rows.iter().filter(|r| r.active && r.count > 256).count();
+    let singular = rows.iter().filter(|r| r.singular).count();
+    let opposite = rows.iter().filter(|r| r.opposite).count();
+    let diameter = rows.iter().filter(|r| r.reach_h > 8.).count();
+    let uncertain = rows
+        .iter()
+        .filter(|r| r.reach_h > 4. && r.reach_h <= 8.)
+        .count();
+    println!("overfull {over}\nactive_overfull {active}\nsingular_gradient {singular}");
+    println!("opposite {opposite}\ndiameter_failed {diameter}\ndiameter_unresolved {uncertain}");
+    if over + singular + opposite + diameter > 0 {
+        return Err("FAIL necessary geometric conditions".into());
+    }
+    println!("NO CONFIRMED VIOLATION");
+    Ok(())
+}
+
 pub(super) fn patch(layout: &str, gauge: &str, spacing: f64) -> Result<()> {
     let jitter = match layout {
         "regular" => false,
