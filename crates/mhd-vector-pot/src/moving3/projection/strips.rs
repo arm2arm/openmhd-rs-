@@ -5,7 +5,7 @@ use mhd_core::Primitive;
 use moving_mesh::parallel::partition::EntityId;
 use std::f64::consts::{PI, TAU};
 
-fn measure(n: usize, side: usize) -> Result<()> {
+fn measure(n: usize, side: usize, correction: InductionCorrection3) -> Result<()> {
     let count = n * side * side;
     let h = 1. / n as f64;
     let width = h * side as f64;
@@ -36,7 +36,7 @@ fn measure(n: usize, side: usize) -> Result<()> {
         },
         CoupledMethods3 {
             face: FaceReconstruction3::CartesianDriftHlld,
-            correction: InductionCorrection3::MeshScaledResidual,
+            correction,
             ..CoupledMethods3::default()
         },
         |geometry, owner| {
@@ -56,6 +56,17 @@ fn measure(n: usize, side: usize) -> Result<()> {
     )?;
     let screen = &gas.epoch.screen;
     screen.complete()?;
+    if correction == InductionCorrection3::LongestSideResidual {
+        let bytes = gas.checkpoint_bytes(b"rectangular strip")?;
+        let (copy, metadata) = PeriodicMhd3::from_checkpoint(&bytes)?;
+        assert_eq!(copy.induction_correction(), correction);
+        assert_eq!(metadata, b"rectangular strip");
+        assert_eq!(
+            copy.induction_screen_scales(),
+            gas.induction_screen_scales()
+        );
+        assert!(copy.checkpoint_bytes(&metadata)? == bytes);
+    }
     let mut psi = Vec::new();
     let mut exact = Vec::new();
     for (site, cell) in sites.iter().zip(gas.geometry().cells()) {
@@ -95,13 +106,18 @@ fn measure(n: usize, side: usize) -> Result<()> {
     assert!((raw - target).abs() > 1e-6);
     assert!(rates.geometry.iter().flatten().all(|v| v.abs() < 1e-14));
     let variants: &[usize] = match (n, side) {
+        _ if correction == InductionCorrection3::LongestSideResidual => std::slice::from_ref(&side),
         (16, 4) => &[4],
         (32, 4) => &[4, 8],
         (32, 8) => &[8, 4],
         _ => return Err("unregistered strip".into()),
     };
     for &source in variants {
-        let scale = (1. / (n * source * source) as f64).cbrt().powi(2);
+        let scale = if correction == InductionCorrection3::LongestSideResidual {
+            h * h
+        } else {
+            (1. / (n * source * source) as f64).cbrt().powi(2)
+        };
         // Keep the native solve intact. A copied, rescaled system needs a
         // fresh solve without the Fourier plan for the original diagonal.
         let (field, solve) = if source == side {
@@ -121,6 +137,7 @@ fn measure(n: usize, side: usize) -> Result<()> {
                 screen.transpose.to_vec(),
                 screen.diagonal.clone(),
                 screen.method,
+                domain.width,
             )?;
             probe.screen_scales.as_mut().unwrap().fill(scale);
             assert!(probe.periodic.is_none());
@@ -151,15 +168,49 @@ fn measure(n: usize, side: usize) -> Result<()> {
 
 #[test]
 fn strip_16() -> Result<()> {
-    measure(16, 4)
+    measure(16, 4, InductionCorrection3::MeshScaledResidual)
 }
 
 #[test]
 fn strip_32() -> Result<()> {
-    measure(32, 4)
+    measure(32, 4, InductionCorrection3::MeshScaledResidual)
 }
 
 #[test]
 fn strip_32_wide() -> Result<()> {
-    measure(32, 8)
+    measure(32, 8, InductionCorrection3::MeshScaledResidual)
+}
+
+#[test]
+fn extent_scaling_is_direction_and_unit_independent() -> Result<()> {
+    let method = InductionCorrection3::LongestSideResidual;
+    for width in [[2., 0.5, 1.], [1., 2., 0.5], [0.5, 1., 2.]] {
+        for unit in [1.0_f64, 2.] {
+            let width = width.map(|x| x * unit);
+            let volumes = [0.125, 0.015625].map(|v| v * unit.powi(3));
+            let scales = ScreenedCurl::mesh_scales(&volumes, width, method)?;
+            for (s, expected) in scales.iter().zip([1. / 16., 1. / 64.]) {
+                assert!((s - expected).abs() < 1e-14);
+            }
+        }
+    }
+    for invalid in [0., -1., f64::NAN, f64::INFINITY] {
+        assert!(ScreenedCurl::mesh_scales(&[1.], [1., invalid, 1.], method).is_err());
+    }
+    Ok(())
+}
+
+#[test]
+fn extent_initial_16() -> Result<()> {
+    measure(16, 4, InductionCorrection3::LongestSideResidual)
+}
+
+#[test]
+fn extent_initial_32() -> Result<()> {
+    measure(32, 4, InductionCorrection3::LongestSideResidual)
+}
+
+#[test]
+fn extent_initial_32_wide() -> Result<()> {
+    measure(32, 8, InductionCorrection3::LongestSideResidual)
 }

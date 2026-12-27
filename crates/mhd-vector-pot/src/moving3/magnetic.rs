@@ -357,7 +357,12 @@ impl MagneticStage {
             Curl::Quadratic(op) | Curl::Synchronized(op) => ScreenedCurl::new(op.field(), method),
             Curl::Cubic { op, samples } => {
                 let volumes = samples.mesh().cells().iter().map(|c| c.volume).collect();
-                ScreenedCurl::from_rows(volumes, op.static_rows(), method)
+                ScreenedCurl::from_rows(
+                    volumes,
+                    op.static_rows(),
+                    method,
+                    samples.mesh().domain().width,
+                )
             }
         }
     }

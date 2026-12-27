@@ -241,6 +241,9 @@ pub enum InductionCorrection3 {
     RefineResidual,
     /// Scale the normal-matrix screen by the squared cell-to-box length ratio.
     MeshScaledResidual,
+    /// Two residual passes, with (cell volume)^(2/3) divided by the square
+    /// of the longest periodic length. Opt in for rectangular domains.
+    LongestSideResidual,
     /// The same equations with one pass over the matrix in each iteration.
     /// Sums are grouped differently, so results agree up to rounding. Serial
     /// (one rank, any team) only.
@@ -255,6 +258,7 @@ impl InductionCorrection3 {
         matches!(
             self,
             Self::MeshScaledResidual
+                | Self::LongestSideResidual
                 | Self::MeshScaledResidualOnePass
                 | Self::MeshScaledResidualLattice
         )
@@ -1902,6 +1906,12 @@ impl PeriodicMhd3 {
 
     pub fn induction_correction(&self) -> InductionCorrection3 {
         self.methods.correction
+    }
+
+    /// Multipliers applied to the normal diagonal on the accepted geometry,
+    /// in cell order. Unscaled correction schemes return None.
+    pub fn induction_screen_scales(&self) -> Option<&[f64]> {
+        self.epoch.screen.scales()
     }
     /// Number of pairs that used limited linear traces at this accepted state.
     pub fn face_reconstruction_fallbacks(&self) -> usize {
@@ -3719,6 +3729,15 @@ mod tests {
     fn mesh_scaled_residual_preserves_the_compact_wave_restart() {
         check_compact_wave_correction_restart(
             InductionCorrection3::MeshScaledResidual,
+            ObliqueWave3::Standing,
+            [1. / 256., -1. / 512., 1. / 1024.],
+        );
+    }
+
+    #[test]
+    fn longest_side_residual_preserves_the_compact_wave_restart() {
+        check_compact_wave_correction_restart(
+            InductionCorrection3::LongestSideResidual,
             ObliqueWave3::Standing,
             [1. / 256., -1. / 512., 1. / 1024.],
         );

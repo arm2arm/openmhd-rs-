@@ -196,7 +196,13 @@ mod tests {
             })
             .collect();
         let volumes = (0..n).map(|i| 1. + 0.3 * (i as f64).cos()).collect();
-        ScreenedCurl::from_rows(volumes, rows, InductionCorrection3::MeshScaledResidual).unwrap()
+        ScreenedCurl::from_rows(
+            volumes,
+            rows,
+            InductionCorrection3::MeshScaledResidual,
+            [1.; 3],
+        )
+        .unwrap()
     }
 
     #[test]

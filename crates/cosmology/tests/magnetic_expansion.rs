@@ -27,6 +27,7 @@ struct Strip {
     n: usize,
     sites: Vec<Generator3>,
     domain: Domain3,
+    screen: Option<InductionCorrection3>,
 }
 
 impl Strip {
@@ -39,6 +40,7 @@ impl Strip {
         let width = side as f64 * h;
         Self {
             n,
+            screen: None,
             sites: (0..n * side * side)
                 .map(|i| Generator3 {
                     id: CellId::new(EntityId::new(1, i as u64)),
@@ -72,7 +74,9 @@ impl Strip {
             },
             CoupledMethods3 {
                 face: FaceReconstruction3::CartesianDriftHlld,
-                correction: InductionCorrection3::MeshScaledResidual,
+                correction: self
+                    .screen
+                    .unwrap_or(InductionCorrection3::MeshScaledResidual),
                 ..CoupledMethods3::default()
             },
             |geometry, owner| {
@@ -101,6 +105,19 @@ impl Strip {
             });
         }
         self.assemble(START.sqrt() * GUIDE, &material)
+    }
+
+    fn measured_screen(&self, gas: &PeriodicMhd3, method: InductionCorrection3) -> f64 {
+        assert_eq!(gas.induction_correction(), method);
+        let scales = gas.induction_screen_scales().unwrap();
+        assert_eq!(scales.len(), self.sites.len());
+        let expected = match method {
+            InductionCorrection3::MeshScaledResidual => (self.sites.len() as f64).powf(-2. / 3.),
+            InductionCorrection3::LongestSideResidual => (self.n as f64).powi(-2),
+            _ => unreachable!(),
+        };
+        assert!(scales.iter().all(|s| (s - expected).abs() <= 1e-14));
+        scales[0]
     }
 
     // The energy closure adds the new magnetic energy from the reconstructed
@@ -263,6 +280,7 @@ fn compare_source(strip: Strip, steps: usize, amplitude: f64, split: Split) -> R
         let dt = background.step_factors(a, b)?.1;
         // The middle of the *drift time* interval, not of the scale factors.
         let mid = (2. / (a.sqrt().recip() + b.sqrt().recip())).powi(2);
+        let mut solve = None;
         let cfl = if split == Split::Native {
             let ratio = native_step(&mut gas, a, mid, b, dt, &mut work)?;
             assert_eq!(gas.time(), tau + dt);
@@ -291,7 +309,16 @@ fn compare_source(strip: Strip, steps: usize, amplitude: f64, split: Split) -> R
             strip.source(&mut gas, a, mid, &mut work, harmonic(a, mid))?;
             let ratio = dt / gas.timestep_limit();
             assert!(ratio > 0. && ratio <= 1., "CFL ratio {ratio}");
-            gas.step(dt)?;
+            let report = gas.step(dt)?;
+            if let Some(method) = strip.screen {
+                let scale = strip.measured_screen(&gas, method);
+                let residuals = [
+                    report.predictor.solve.true_residual,
+                    report.corrector.solve.true_residual,
+                ];
+                assert!(residuals.iter().all(|x| (0.0..=1e-9).contains(x)));
+                solve = Some((method, scale, residuals));
+            }
             strip.source(&mut gas, mid, b, &mut work, harmonic(mid, b))?;
             ratio
         };
@@ -333,6 +360,22 @@ fn compare_source(strip: Strip, steps: usize, amplitude: f64, split: Split) -> R
             assert!(rows.len() == strip.sites.len() && rows.iter().all(|x| x.is_finite()));
             rows.iter().map(|x| x.abs()).fold(0., f64::max) / (n as f64 * a.sqrt() * GUIDE)
         });
+        if let Some((method, scale, [predictor, corrector])) = solve {
+            assert_eq!(strip.measured_screen(&gas, method), scale);
+            let mut ac = 0.0_f64;
+            let mut phic = 0.0_f64;
+            for cell in gas.cells() {
+                for component in cell.potential {
+                    assert!(component.is_finite());
+                    ac = ac.max(component.abs() / a.sqrt());
+                }
+                assert!(cell.phi.is_finite());
+                phic = phic.max(cell.phi.abs() / a.powf(1.5));
+            }
+            println!(
+                "SOLVE {j} {scale:.17e} {predictor:.17e} {corrector:.17e} {ac:.17e} {phic:.17e}"
+            );
+        }
         println!(
             "EXPAND {n} {j} {a:.17e} {tau:.17e} {cfl:.17e} {mass:.17e} {px:.17e} {py:.17e} {pz:.17e} {delta:.17e} {source:.17e} {ls:.17e} {arithmetic:.17e} {limited:.17e}"
         );
@@ -447,3 +490,66 @@ fn native_alfven_8() -> Result<()> {
 fn reset_ratio_alfven_8() -> Result<()> {
     compare_source(Strip::new(8), 16, EPS, Split::RatioControl)
 }
+
+// Each pair shares the same geometry, time map, expansion split and wave.
+macro_rules! screen_pair {
+    ($volume:ident, $extent:ident, $n:expr, $side:expr, $steps:expr, $amplitude:expr) => {
+        #[test]
+        fn $volume() -> Result<()> {
+            let mut strip = Strip::with_side($n, $side);
+            strip.screen = Some(InductionCorrection3::MeshScaledResidual);
+            run_strip(strip, $steps, $amplitude)
+        }
+        #[test]
+        fn $extent() -> Result<()> {
+            let mut strip = Strip::with_side($n, $side);
+            strip.screen = Some(InductionCorrection3::LongestSideResidual);
+            run_strip(strip, $steps, $amplitude)
+        }
+    };
+}
+
+screen_pair!(
+    volume_homogeneous_expansion,
+    extent_homogeneous_expansion,
+    8,
+    4,
+    16,
+    0.
+);
+screen_pair!(volume_alfven_8, extent_alfven_8, 8, 4, 16, EPS);
+screen_pair!(
+    volume_alfven_8_half_step,
+    extent_alfven_8_half_step,
+    8,
+    4,
+    32,
+    EPS
+);
+screen_pair!(volume_alfven_16, extent_alfven_16, 16, 4, 32, EPS);
+screen_pair!(
+    volume_alfven_16_half_step,
+    extent_alfven_16_half_step,
+    16,
+    4,
+    64,
+    EPS
+);
+screen_pair!(volume_alfven_32, extent_alfven_32, 32, 4, 64, EPS);
+screen_pair!(
+    volume_alfven_32_half_step,
+    extent_alfven_32_half_step,
+    32,
+    4,
+    128,
+    EPS
+);
+screen_pair!(volume_alfven_32_wide, extent_alfven_32_wide, 32, 8, 64, EPS);
+screen_pair!(
+    volume_alfven_32_wide_half_step,
+    extent_alfven_32_wide_half_step,
+    32,
+    8,
+    128,
+    EPS
+);
