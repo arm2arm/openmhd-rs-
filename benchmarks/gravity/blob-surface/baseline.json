@@ -1,0 +1,150 @@
+{
+  "id": "gas-blob-periodic-fixed-magnetic-v1",
+  "divergence": {
+    "gravity": {
+      "div_cell_ls_rms": 0.00017339483427154706,
+      "div_face_mean_rms": 0.00017339483427154863,
+      "div_face_limited_rms": 0.0007992573975944817
+    },
+    "control": {
+      "div_cell_ls_rms": 1.0857802627983712e-17,
+      "div_face_mean_rms": 3.812822505827263e-18,
+      "div_face_limited_rms": 4.959012564516309e-18
+    }
+  },
+  "pass": true,
+  "checks": {
+    "uniform_acceleration": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-12,
+      "pass": true
+    },
+    "initial_core_inward_acceleration": {
+      "value": 0.41618944628450266,
+      "relation": ">=",
+      "limit": 0.15,
+      "pass": true
+    },
+    "gravity.min_density": {
+      "value": 0.993034915698084,
+      "relation": ">=",
+      "limit": 5e-324,
+      "pass": true
+    },
+    "gravity.min_pressure": {
+      "value": 0.09884067063694414,
+      "relation": ">=",
+      "limit": 5e-324,
+      "pass": true
+    },
+    "gravity.relative_mass_error": {
+      "value": 4.78480203475444e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "gravity.relative_momentum_error": {
+      "value": 1.0639614971618853e-17,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "gravity.relative_energy_work_error": {
+      "value": 6.373820613217738e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "gravity.relative_kick_work_error": {
+      "value": 5.249573569142553e-17,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control.min_density": {
+      "value": 1.0,
+      "relation": ">=",
+      "limit": 5e-324,
+      "pass": true
+    },
+    "control.min_pressure": {
+      "value": 0.1,
+      "relation": ">=",
+      "limit": 5e-324,
+      "pass": true
+    },
+    "control.relative_mass_error": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control.relative_momentum_error": {
+      "value": 1.706524197298857e-36,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control.relative_energy_work_error": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control.relative_kick_work_error": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control_core_mass_relative_change": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control_core_radial_speed_abs": {
+      "value": 1.1421499267547476e-20,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "core_mass_relative_gain_over_control": {
+      "value": 0.06403031328514297,
+      "relation": ">=",
+      "limit": 0.01,
+      "pass": true
+    },
+    "core_inward_speed_gain_over_control": {
+      "value": 0.0526505074814648,
+      "relation": ">=",
+      "limit": 0.02,
+      "pass": true
+    },
+    "gravity.relative_mean_drift": {
+      "value": 3.663735981585343e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control.relative_mean_drift": {
+      "value": 1.8447098427233348e-34,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control.relative_field_rms": {
+      "value": 1.4546238760121566e-17,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "gravity.relative_field_rms": {
+      "value": 0.01227776823645296,
+      "relation": ">=",
+      "limit": 1e-08,
+      "pass": true
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "binaries": {
+    "gas-blob": "4fe3686c1bbfbdd6c22d1c7cbb75d502aae30d12c9f1cfdccf52422f3ccebe48",
+    "gas-blob-tests": "a0e0bebdea1bf839ebb3fcb6c47845a7a539b388fc87e66a80cb6333d98497f7"
+  },
+  "build_job": "612793",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "673a22f248be1690e5de1f898bb33f53d48b170c",
+  "runs": {
+    "control": {
+      "archived_sha256": "a0b1e60acf53b98e6a7ae2a82eaded404270a5a89214714447ceecd51187c8aa",
+      "args": [
+        "bash",
+        "-ec",
+        "./solver magnetic-control --surface record.faces && gzip -n -c record.faces > record.gz && sha256sum record.gz > record.sum"
+      ],
+      "command_sha256": "e7bb0265ccd2643141ffda5890e0ad05758bc39161bb19353cf58b08a312bae2",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:04:59 AM UTC 2026",
+      "group": "blob673a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "4fe3686c1bbfbdd6c22d1c7cbb75d502aae30d12c9f1cfdccf52422f3ccebe48"
+      },
+      "memory": "2Gi",
+      "name": "om26-blob673a-control.1",
+      "output_sha256": "a0b1e60acf53b98e6a7ae2a82eaded404270a5a89214714447ceecd51187c8aa",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:04:58 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "face_and_internal_lever_arm_are_both_needed": {
+      "archived_sha256": "62c5a1692db997c6b62b1fe5c91c98817e919f82889a15b38e2c1151dda2bb40",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_face_and_internal_lever_arm_are_both_needed",
+        "-v"
+      ],
+      "command_sha256": "a5f96b2fe8efd8101271a6ccf7bbc2a1b4b0aa395bdeffd5df7400ddc8e5e7a4",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:03:54 AM UTC 2026",
+      "group": "blobp673a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "9a6aa26064a54557ccf8fd9d6d7a0816eef3fc3ea3e5b598995fd571d0d9cd3c",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-blobp673a-face-and-internal-lever-arm-are-both-needed.1",
+      "output_sha256": "62c5a1692db997c6b62b1fe5c91c98817e919f82889a15b38e2c1151dda2bb40",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:03:54 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "face_rejects_bad_quadrature_or_gross_exposure": {
+      "archived_sha256": "8a81d6c14329b9e8655f1f15dd632ea1e05e1dd1b8728129899ef2d02685feee",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_face_rejects_bad_quadrature_or_gross_exposure",
+        "-v"
+      ],
+      "command_sha256": "f3004657c2022c48dcb955fc20111bd8d91731aae3003d56d14a75c2f1f235cd",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:03:52 AM UTC 2026",
+      "group": "blobp673a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "9a6aa26064a54557ccf8fd9d6d7a0816eef3fc3ea3e5b598995fd571d0d9cd3c",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-blobp673a-face-rejects-bad-quadrature-or-gross-exposure.1",
+      "output_sha256": "8a81d6c14329b9e8655f1f15dd632ea1e05e1dd1b8728129899ef2d02685feee",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:03:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "gravity": {
+      "archived_sha256": "5da987ab17b489abf827b7c5dc920ef859d50577f0f5fbac62ef710ba32f699b",
+      "args": [
+        "bash",
+        "-ec",
+        "./solver magnetic-gravity --surface record.faces && gzip -n -c record.faces > record.gz && sha256sum record.gz > record.sum"
+      ],
+      "command_sha256": "02a44860646197d67514aaad9b72ff2d5effd580ede7d902848068b528e558e4",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:05:01 AM UTC 2026",
+      "group": "blob673a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "4fe3686c1bbfbdd6c22d1c7cbb75d502aae30d12c9f1cfdccf52422f3ccebe48"
+      },
+      "memory": "2Gi",
+      "name": "om26-blob673a-gravity.1",
+      "output_sha256": "5da987ab17b489abf827b7c5dc920ef859d50577f0f5fbac62ef710ba32f699b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:05:00 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "inventory_and_masks": {
+      "archived_sha256": "0c1a2e01d4ad7c484bb938c35a7b26a5c17d714ea720c57e4e1623b3a2cdd2f9",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_inventory_and_masks",
+        "-v"
+      ],
+      "command_sha256": "866e5726a7a1688e535c691f1fcc9940512e02c8a64986033a3787b978dc9b44",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:03:51 AM UTC 2026",
+      "group": "blobp673a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "9a6aa26064a54557ccf8fd9d6d7a0816eef3fc3ea3e5b598995fd571d0d9cd3c",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-blobp673a-inventory-and-masks.1",
+      "output_sha256": "0c1a2e01d4ad7c484bb938c35a7b26a5c17d714ea720c57e4e1623b3a2cdd2f9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:03:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "ledger_preserves_the_kicked_magnetic_step": {
+      "archived_sha256": "3e6cd7935a5c9ffb28544f8d5edfedc1445b9a7e8941b712ae19bc1365c1264f",
+      "args": [
+        "./solver",
+        "surface::tests::ledger_preserves_the_kicked_magnetic_step",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "391d6be213d5760e5dcca533598bdef721b972524db58b7f5fdb4d946167a3c8",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:04:10 AM UTC 2026",
+      "group": "blobr673a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a0e0bebdea1bf839ebb3fcb6c47845a7a539b388fc87e66a80cb6333d98497f7"
+      },
+      "memory": "2Gi",
+      "name": "om26-blobr673a-ledger-preserves-the-kicked-magnetic-step.1",
+      "output_sha256": "341c02f52723fd4cb955147c46e2a7c70f71378a868e7b465314b60088c511bd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:04:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "mass_reversal": {
+      "archived_sha256": "f4a3af8d12468b5e4a28f788aca751ccd7afed1faefd9418a27990fc26a7a159",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_mass_reversal",
+        "-v"
+      ],
+      "command_sha256": "dc6472dbe454dfcaa733b14caf2c80451e23cc71a61cfe26c7b23bc75527cbe8",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:03:57 AM UTC 2026",
+      "group": "blobp673a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "9a6aa26064a54557ccf8fd9d6d7a0816eef3fc3ea3e5b598995fd571d0d9cd3c",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-blobp673a-mass-reversal.1",
+      "output_sha256": "f4a3af8d12468b5e4a28f788aca751ccd7afed1faefd9418a27990fc26a7a159",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:03:56 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reject_incomplete_nonfinite_and_mislabelled_data": {
+      "archived_sha256": "55f36e329873579ed881367814638d9fde31b905f40d39dd61f18e7fae344876",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_reject_incomplete_nonfinite_and_mislabelled_data",
+        "-v"
+      ],
+      "command_sha256": "e54284e0a7bf1e13258e86305faf5db0981fbea51cc1f9d2faeceb16dc6afc41",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:03:50 AM UTC 2026",
+      "group": "blobp673a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "9a6aa26064a54557ccf8fd9d6d7a0816eef3fc3ea3e5b598995fd571d0d9cd3c",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-blobp673a-reject-incomplete-nonfinite-and-mislabelled-data.1",
+      "output_sha256": "55f36e329873579ed881367814638d9fde31b905f40d39dd61f18e7fae344876",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:03:47 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "work_uses_exterior_velocity_on_each_half_kick": {
+      "archived_sha256": "30d77f7d41be77b1f91e391736eb6bd58f46c2b384c3d4352235f521315d01be",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_work_uses_exterior_velocity_on_each_half_kick",
+        "-v"
+      ],
+      "command_sha256": "0798b94d36b1f81754c7a6fdad00d6f06965aa07f24b2146012bfff01bae6177",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:03:50 AM UTC 2026",
+      "group": "blobp673a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "9a6aa26064a54557ccf8fd9d6d7a0816eef3fc3ea3e5b598995fd571d0d9cd3c",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-blobp673a-work-uses-exterior-velocity-on-each-half-kick.1",
+      "output_sha256": "30d77f7d41be77b1f91e391736eb6bd58f46c2b384c3d4352235f521315d01be",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:03:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "40582c0cc781a5fbf4308a38e59eaefe87aab0cf8f35a40e238b6a40faa980d9"
+}
