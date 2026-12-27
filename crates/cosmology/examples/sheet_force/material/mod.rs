@@ -108,6 +108,7 @@ struct State {
 enum Mode {
     Smooth,
     Stream,
+    Relaxed,
 }
 
 struct Model {
@@ -295,12 +296,25 @@ pub(super) fn stream(args: &[String]) -> Result<()> {
     evolve(n, clock, count, Mode::Stream)
 }
 
+fn relaxed_schedule(args: &[String]) -> Result<(usize, usize, usize)> {
+    let (n, clock, count) = stream_schedule(args)?;
+    if n != 64 || count < 128 * (clock / 192) {
+        return Err("unregistered relaxed stream parameters".into());
+    }
+    Ok((n, clock, count))
+}
+
+pub(super) fn relaxed(args: &[String]) -> Result<()> {
+    let (n, clock, count) = relaxed_schedule(args)?;
+    evolve(n, clock, count, Mode::Relaxed)
+}
+
 fn evolve(n: usize, clock: usize, count: usize, mode: Mode) -> Result<()> {
     let mut out = BufWriter::new(stdout().lock());
     let k0 = SOUND.powi(2) / (GAMMA * RHO.powf(GAMMA - 1.));
     let tag = match mode {
         Mode::Smooth => "MATERIAL_V1",
-        Mode::Stream => "STREAM_V1",
+        Mode::Stream | Mode::Relaxed => "STREAM_V1",
     };
     writeln!(
         out,

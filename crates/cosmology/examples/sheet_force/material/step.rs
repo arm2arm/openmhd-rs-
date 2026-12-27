@@ -122,6 +122,31 @@ impl Path {
     }
 }
 
+/// Test the undamped residual before changing either species. At convergence
+/// both species take the entire candidate. Only the gas trial is relaxed.
+pub(super) fn update_trial(mode: Mode, q: &mut [Pair], candidate: &[Pair]) -> Result<f64> {
+    if q.is_empty() || q.len() != candidate.len() {
+        return Err("material trial size".into());
+    }
+    let mut delta = 0_f64;
+    for (&v, &new) in q.iter().zip(candidate) {
+        let residual = new.add_scaled(-1., v);
+        if !residual.gas.is_finite() || !residual.dm.is_finite() {
+            return Err("nonfinite material velocity".into());
+        }
+        delta = delta.max(residual.max_abs());
+    }
+    for (v, &new) in q.iter_mut().zip(candidate) {
+        if mode == Mode::Relaxed && delta > 5e-13 {
+            v.gas += 0.8 * (new.gas - v.gas);
+            v.dm = new.dm;
+        } else {
+            *v = new;
+        }
+    }
+    Ok(delta)
+}
+
 impl Model {
     fn path(&self, old: &State, q: &[Pair], d: f64) -> Result<Path> {
         let x: Vec<_> = q
@@ -138,7 +163,9 @@ impl Model {
                 let (h0, h1) = (width(&old.x, i).gas, width(&x, i).gas);
                 match self.mode {
                     Mode::Smooth => secant(e, h0, h1),
-                    Mode::Stream => Ok(stress(self.mass[i].gas, d, e, h0, h1)?.pressure),
+                    Mode::Stream | Mode::Relaxed => {
+                        Ok(stress(self.mass[i].gas, d, e, h0, h1)?.pressure)
+                    }
                 }
             })
             .collect::<Result<Vec<_>>>()?;
@@ -153,18 +180,13 @@ impl Model {
             let path = self.path(old, &q, d)?;
             let impulse: Vec<_> = (0..n).map(|i| path.impulse(i, d, k)).collect();
             let gas = self.inertia.solve(impulse.iter().map(|v| v.gas).collect());
-            let mut delta = 0_f64;
-            for (i, v) in q.iter_mut().enumerate() {
-                let new = Pair {
+            let candidate: Vec<_> = (0..n)
+                .map(|i| Pair {
                     gas: old.q[i].gas + gas[i],
                     dm: old.q[i].dm + impulse[i].dm / self.mass[i].dm,
-                };
-                if !new.gas.is_finite() || !new.dm.is_finite() {
-                    return Err("nonfinite material velocity".into());
-                }
-                delta = delta.max(new.add_scaled(-1., *v).max_abs());
-                *v = new;
-            }
+                })
+                .collect();
+            let delta = update_trial(self.mode, &mut q, &candidate)?;
             if delta <= 5e-13 {
                 return Ok((q, iteration, delta));
             }
@@ -222,7 +244,7 @@ impl Model {
             if !(e > 0. && e.is_finite()) {
                 return Err("invalid material internal energy".into());
             }
-            if self.mode == Mode::Stream {
+            if self.mode != Mode::Smooth {
                 let (h0, h1) = (width(&old.x, i).gas, width(&path.x, i).gas);
                 let e0 = old.internal[i];
                 let s = stress(self.mass[i].gas, d, e0, h0, h1)?;

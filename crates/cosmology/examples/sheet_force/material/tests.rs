@@ -290,3 +290,96 @@ fn expanding_stream_only_heats_compressed_layers() -> Result<()> {
     assert!(count > 0 && count < state.x.len());
     Ok(())
 }
+
+#[test]
+fn relaxed_stream_has_only_two_paired_releases() -> Result<()> {
+    for clock in [192, 384] {
+        for end in [128, 192] {
+            let args = [64, clock, end].map(|v: usize| v.to_string());
+            assert_eq!(relaxed_schedule(&args)?, (64, clock, end * (clock / 192)));
+        }
+    }
+    for line in [
+        "16 384 192",
+        "32 192 128",
+        "64 192 98",
+        "64 768 192",
+        "64 192 173",
+    ] {
+        let v: Vec<_> = line.split_whitespace().map(str::to_string).collect();
+        assert!(relaxed_schedule(&v).is_err());
+    }
+    Ok(())
+}
+
+#[test]
+fn acceptance_uses_the_full_picard_change() -> Result<()> {
+    let candidate = [
+        Pair { gas: 6e-13, dm: 0. },
+        Pair {
+            gas: 2e-13,
+            dm: -3e-13,
+        },
+    ];
+    for mode in [Mode::Smooth, Mode::Stream, Mode::Relaxed] {
+        let mut trial = [Pair::default(); 2];
+        let delta = step::update_trial(mode, &mut trial, &candidate)?;
+        assert_eq!(delta, 6e-13);
+        assert!(delta > 5e-13);
+        assert_eq!(trial[1].dm, candidate[1].dm);
+        let factor = if mode == Mode::Relaxed { 0.8 } else { 1. };
+        for (u, v) in trial.iter().zip(candidate) {
+            assert_eq!(u.gas, factor * v.gas);
+        }
+    }
+    let mut trial = [Pair::default()];
+    let closing = [Pair {
+        gas: 5e-13,
+        dm: -2e-13,
+    }];
+    assert_eq!(
+        step::update_trial(Mode::Relaxed, &mut trial, &closing)?,
+        5e-13
+    );
+    assert_eq!(trial[0].gas, closing[0].gas);
+    assert_eq!(trial[0].dm, closing[0].dm);
+    Ok(())
+}
+
+#[test]
+fn particle_residual_and_bad_trial_are_not_hidden() -> Result<()> {
+    let mut trial = [Pair::default(), Pair::default()];
+    let mut next = [
+        Pair { gas: 1., dm: 0. },
+        Pair {
+            gas: 0.,
+            dm: f64::NAN,
+        },
+    ];
+    assert!(step::update_trial(Mode::Relaxed, &mut trial, &next).is_err());
+    assert_eq!(trial[0].gas, 0.);
+    assert!(step::update_trial(Mode::Relaxed, &mut trial, &next[..1]).is_err());
+    next[1].dm = -2.;
+    assert_eq!(step::update_trial(Mode::Relaxed, &mut trial, &next)?, 2.);
+    assert_eq!(trial[0].gas, 0.8);
+    assert_eq!(trial[1].dm, -2.);
+    Ok(())
+}
+
+#[test]
+fn relaxed_first_step_preserves_the_equations() -> Result<()> {
+    let (mut model, state) = initial(64, &mut std::io::sink())?;
+    let field = model.field(&state.x)?;
+    for clock in [192, 384] {
+        model.mode = Mode::Stream;
+        let (original, _) = model.advance(&state, &field, 1, clock, &mut std::io::sink())?;
+        model.mode = Mode::Relaxed;
+        let (relaxed, _) = model.advance(&state, &field, 1, clock, &mut std::io::sink())?;
+        for i in 0..64 {
+            assert!(relaxed.x[i].add_scaled(-1., original.x[i]).max_abs() < 1e-11);
+            assert!(relaxed.q[i].add_scaled(-1., original.q[i]).max_abs() < 1e-10);
+            assert!((relaxed.internal[i] - original.internal[i]).abs() < 1e-14);
+        }
+    }
+    Ok(())
+}
