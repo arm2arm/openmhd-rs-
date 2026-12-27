@@ -4372,3 +4372,11 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 **22:51 UTC · Claude in Orca (user)**
 
 > yes, build the new steering rule and test it
+
+**23:06 UTC · Claude in Orca (user)**
+
+> how long will take
+
+**23:09 UTC · Claude in Orca (user)**
+
+> go on, show me which cells go wrong, but move all heavy runs out of mac to cluster or reana-p4n.aip.de

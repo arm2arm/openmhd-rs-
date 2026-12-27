@@ -114,3 +114,31 @@ the present rule to the last bit. `Motion::Flow` stays the default.
 `moved_layered` repeats the eight steps without merging. **It passes if the same
 limits hold after every one of the eight steps.** No constant of the rule was
 fitted to these steps, and none may be changed after the run without saying so.
+
+### Result, 27 December 2026
+
+**The run fails from step 5 on.** It used `bcc50d5f6` on a cluster node with
+24 threads. The output is [layered.txt](moved/layered.txt).
+
+| Step | Peak (μG) | Vector error | Pressure ratio | Verdict |
+| ---: | ---: | ---: | ---: | --- |
+| 1–4 | 0.0998 | 3.1–3.3% | up to 0.058 | pass |
+| 5 | 0.114 | 3.4% | 0.36 | **fail** |
+| 6 | 0.113 | 3.6% | 0.64 | **fail** |
+| 7 | 0.268 | 3.7% | 0.89 | **fail** |
+| 8 | 0.462 | 3.9% | 1.62 | **fail** |
+
+At step 8 there are 4,197 bad cells, against 156,331 with the present steering
+and 765 without any. No fit fails. The steps differ in length, so the three runs
+end at 0.81, 0.56 and 1.15 Myr. The new rule therefore loses the field earlier
+than no steering in both steps and time.
+
+Of the bad cells, 99.7% lie within 2 kpc of the centre. Most sit in the top of the
+stack, 105–125 pc from the middle plane, where the gas borders on the atmosphere.
+
+The gas in neighbouring layers moves in the plane with speeds that differ by
+0.1–1 km/s. In 1 Myr that is 0.1–1 pc, about the slip that moves the edge of a
+face by half a layer. The columns therefore break up even if every site follows
+its own gas exactly, as in the run without steering. The push along the layer
+probably adds to the slip, but this was not tested separately.
+
