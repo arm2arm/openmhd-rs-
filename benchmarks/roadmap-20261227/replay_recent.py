@@ -1109,7 +1109,7 @@ if __name__ == "__main__":
                           live_sites=live_sites(args.volume_fft), moving_magnetic=moving_magnetic(),
                           cadence=cadence(), volume_adjoint=volume_adjoint(),
                           archived_profiles=archived_profiles(args.volume_fft),
-                          gas_blast=gas_blast("seed", args.volume_fft),
+                          gas_blast=gas_blast("8", args.volume_fft),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("32"),

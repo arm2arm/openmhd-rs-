@@ -680,6 +680,12 @@ the measured energy and axial ratios were 0.999860 and 0.000518
 against 0.983916 and 0.001117 in Figure 15. All three raw RMS
 divergences increased. Paper agreement remains open.
 
+The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
+reached 0.02 on 8³ with 8.34% peak relative volume deformation.
+Its difference from the matched CT magnetic field fell by 4.13%
+relative to fixed sites. All three raw RMS divergences rose with
+motion. The coordinate planes preserve connectivity.
+
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 
 **November 28, 2026. The global-timestep MPI + Rayon reference passed its one-node layout comparisons.**

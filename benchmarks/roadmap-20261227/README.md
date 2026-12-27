@@ -326,7 +326,7 @@ The default checks the recorded PM reductions. With NumPy installed,
 add `--volume-fft` to recompute the gas assignment, deformation
 work and the [120 site force comparisons](../cosmology/volume-expansion/sites/SPLIT.md).
 The same option refits the four time-mean gas profiles and remaps
-the two [matched blast seeds](../m2/c03/live-blast/RESULTS.md). The
+the two [matched blast seeds and three 8³ endpoints](../m2/c03/live-blast/RESULTS.md). The
 standard-library replay checks the dust crossings independently and
 compares six matched sampling windows. It checks the short softening
 report against its endpoint records. Recomputing its Fourier modes
