@@ -1,0 +1,6 @@
+test_storage_and_blend (__main__.Sampling.test_storage_and_blend) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
