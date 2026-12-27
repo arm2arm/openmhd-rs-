@@ -2,9 +2,15 @@
 //! Compare ordinary kinetic kicks and a conservative face-work coupling.
 use super::*;
 use cosmology::{ShortForces, isolated_share_with_lanes};
-use mhd_vector_pot::moving3::{StepReport3, ledger::HeunFaceLedger3};
+use mhd_vector_pot::moving3::{
+    StepReport3,
+    ledger::{HeunFaceLedger3, HeunMomentumLedger3},
+};
 use moving_mesh::three_d::FaceKey3;
 use std::{collections::BTreeMap, fs::File, num::NonZeroUsize};
+
+#[path = "isolated/torque.rs"]
+mod torque;
 
 const EPS: f64 = 1. / 16.;
 const USAGE: &str =
@@ -47,22 +53,33 @@ fn parse(args: &[String]) -> Result<Options<'_>> {
     {
         return Err(USAGE.into());
     }
-    let rule = match rule.as_str() {
+    options(rule, seed, spin, side, surface, work)
+}
+
+fn options<'a>(
+    rule: &str,
+    seed: &str,
+    spin: &str,
+    side: &str,
+    surface: &'a str,
+    work: &'a str,
+) -> Result<Options<'a>> {
+    let rule = match rule {
         "kinetic" => Rule::Kinetic,
         "face" => Rule::Face,
         _ => return Err(USAGE.into()),
     };
-    let seed = match seed.as_str() {
+    let seed = match seed {
         "guide" => Seed::Guide,
         "zero" => Seed::ZeroMhd,
         _ => return Err(USAGE.into()),
     };
-    let spin = match spin.as_str() {
+    let spin = match spin {
         "plus" => Spin::Plus,
         "minus" => Spin::Minus,
         _ => return Err(USAGE.into()),
     };
-    let side = match side.as_str() {
+    let side = match side {
         "8" => 8,
         "16" => 16,
         _ => return Err(USAGE.into()),
@@ -171,6 +188,7 @@ struct Accepted {
     work: Work,
     report: StepReport3,
     ledger: HeunFaceLedger3,
+    momentum: Option<HeunMomentumLedger3>,
 }
 
 fn advance(
@@ -178,10 +196,21 @@ fn advance(
     budget: &mut Budget,
     old: &ShortForces,
     rule: Rule,
+    capture: bool,
 ) -> Result<Accepted> {
+    if capture && rule != Rule::Kinetic {
+        return Err("torque requires kinetic kicks".into());
+    }
     let mut opening = vec![0.; gas.cells().len()];
     budget.source(gas, &old.acceleration, None, Some(&mut opening))?;
-    let (report, predictor, ledger) = gas.step_with_face_ledger_and_predictor(budget.grid.dt())?;
+    let dt = budget.grid.dt();
+    let (report, predictor, ledger, momentum) = if capture {
+        let (report, predictor, ledger, rates) = gas.step_with_momentum_ledger(dt)?;
+        (report, predictor, ledger, Some(rates))
+    } else {
+        let (report, predictor, ledger) = gas.step_with_face_ledger_and_predictor(dt)?;
+        (report, predictor, ledger, None)
+    };
     budget.observe(
         &predictor.cells,
         &predictor.field,
@@ -219,13 +248,28 @@ fn advance(
         work,
         report,
         ledger,
+        momentum,
     })
 }
 
 pub(super) fn run(args: &[String]) -> Result<()> {
     let opts = parse(args)?;
+    evolve(opts, &args[..3].join(" "), None)
+}
+
+pub(super) fn run_torque(args: &[String]) -> Result<()> {
+    let (opts, path) = torque::parse(args)?;
+    torque::check_paths([opts.surface, opts.work, path])?;
+    evolve(
+        opts,
+        &format!("kinetic {} {}", args[0], args[1]),
+        Some(path),
+    )
+}
+
+fn evolve(opts: Options<'_>, label: &str, momentum: Option<&str>) -> Result<()> {
     let grid = opts.grid;
-    println!("case isolated-{}", args[..3].join("-"));
+    println!("case isolated-{}", label.replace(' ', "-"));
     print_parameters(grid);
     let mut gas = spinning_gas(grid, opts.spin, opts.seed)?;
     let mut budget = Budget::new(&gas, opts.seed, grid);
@@ -249,24 +293,39 @@ pub(super) fn run(args: &[String]) -> Result<()> {
         &old.acceleration,
     )?;
     let mut out = BufWriter::new(File::create_new(opts.work)?);
+    let mut trace = momentum
+        .map(|path| torque::create(path, label, grid))
+        .transpose()?;
     writeln!(
         out,
         "ISOLATED_V1 {} {} {} {:.17e} {EPS:.17e}",
-        args[..3].join(" "),
+        label,
         grid.side,
         grid.steps,
         grid.dt()
     )?;
     Work::initial(gas.cells().len()).write(&mut out, 0, gas.time(), &old)?;
     for j in 1..=grid.steps {
-        let next = advance(&mut gas, &mut budget, &old, opts.rule)
+        let next = advance(&mut gas, &mut budget, &old, opts.rule, trace.is_some())
             .map_err(|e| format!("isolated step {j}: {e}"))?;
         surface.faces(j, &next.report, &next.ledger)?;
+        if let Some(writer) = &mut trace {
+            torque::faces(
+                writer,
+                j,
+                &next.ledger,
+                next.momentum.as_ref().ok_or("missing momentum ledger")?,
+            )?;
+        }
         surface.frame(j, &gas, &next.field.acceleration)?;
         next.work.write(&mut out, j, gas.time(), &next.field)?;
         old = next.field;
     }
     surface.finish()?;
+    if let Some(mut writer) = trace {
+        writeln!(writer, "END {}", grid.steps)?;
+        writer.flush()?;
+    }
     writeln!(out, "END {}", grid.steps)?;
     out.flush()?;
     finish(&gas, &budget, initial_mass)
@@ -366,7 +425,7 @@ mod tests {
         let mut gas = spinning_gas(grid, Spin::Plus, Seed::Guide)?;
         let mut budget = Budget::new(&gas, Seed::Guide, grid);
         let before = field(&gas, false)?;
-        let step = advance(&mut gas, &mut budget, &before, Rule::Face)?;
+        let step = advance(&mut gas, &mut budget, &before, Rule::Face, false)?;
         let du = step.field.energy - before.energy;
         assert!(du < 0.);
         assert_eq!(step.ledger.faces().len(), 3 * grid.side.pow(3));
