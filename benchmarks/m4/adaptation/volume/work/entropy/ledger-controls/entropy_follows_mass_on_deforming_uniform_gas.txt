@@ -1,0 +1,6 @@
+
+running 1 test
+test ledger::entropy_follows_mass_on_deforming_uniform_gas ... CONSTANT faces=81 peak_gcl=1.45695293859293692e-10
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.06s

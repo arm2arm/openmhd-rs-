@@ -1,0 +1,6 @@
+
+running 1 test
+test ledger::recorded_mass_rates_use_stage_areas_and_the_moving_face_frame ... MASS_RATES faces=81 varying=72 periodic=27 max_error=2.77555756156289135e-17
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.01s
