@@ -1,0 +1,18 @@
+#!/bin/bash
+# Independent frame-zero exercise. No checkpoint is advanced.
+set -euo pipefail
+export RAYON_NUM_THREADS=4 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RUST_TEST_THREADS=1
+case "$1" in
+    thermal|kinetic) ;;
+    *) exit 2 ;;
+esac
+chmod +x disc original
+sha256sum disc original
+cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max
+timeout 240 ./original "$1" 0 frames --fivefold --snapshots
+cmp frames/snapshots/0000.bin frames/restart.bin
+status=0
+timeout 900 ./disc magnetic-graded "$1" frames/restart.bin || status=$?
+cmp frames/snapshots/0000.bin frames/restart.bin
+echo 'frame unchanged'
+exit "$status"

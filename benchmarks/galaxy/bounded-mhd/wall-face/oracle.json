@@ -1,0 +1,73 @@
+{
+  "schema": "openmhd-wall-face-oracle-v1",
+  "geometry": {
+    "cells": 1,
+    "faces": 6,
+    "boundary_patches": [0, 1, 2, 3, 4, 5],
+    "incidences": 6,
+    "volume": 24,
+    "cell_centroid": [0, -0.5, -1],
+    "cell_centroid_offset": [-0.25, 0.5, -1],
+    "key": {"Boundary": {"cell": "00000000000000060000000000000001", "patch": 0}},
+    "left": 0,
+    "right": null,
+    "right_wrapped_image": [0, 0, 0],
+    "sign": 1,
+    "neighbour": null,
+    "chart_translation": [0, 0, 0],
+    "face_centroid_offset": [-1.25, 0.5, -1],
+    "face": [-1, -0.5, -1],
+    "area": 12,
+    "plane_distance": 1.25,
+    "normal": [-1, 0, 0]
+  },
+  "dt_weight": 0.03125,
+  "area_dt_weight": 0.375,
+  "relative_normal_velocity": 0,
+  "normal_field": 0,
+  "conservative_density": [1, 2, -0.75, 1, 4.4375],
+  "exchange": {
+    "branch": "Contact",
+    "probe": null,
+    "star": {"density": 1, "pressure": 1, "velocity": [0, 0.25, 0.5], "magnetic": [0, 0.5, 0.25]},
+    "traction": 1.15625,
+    "waves": [0, 0],
+    "cfl": {"round": "binary64_ceiling_sqrt", "numerator": 95, "denominator": 48},
+    "root": {
+      "point": 1,
+      "bracket": [1, 1],
+      "pressure_must_enclose": 1.15625,
+      "maximum_scaled_pressure_width": "1e-12",
+      "velocity_error_bound": 0,
+      "expansions": 0,
+      "bisections": 0
+    },
+    "wall_flux": {
+      "mass": 0, "momentum": [-1.15625, 0, 0], "energy": 0,
+      "cold": 0, "metal": 0, "induction": [0, 0, 0]
+    },
+    "lab_flux": {
+      "mass": 0, "momentum": [-1.15625, 0, 0], "energy": -2.3125,
+      "cold": 0, "metal": 0, "induction": [0, 0, 0]
+    },
+    "emf": [-0.6875, -0.5, 1],
+    "normal_emf": 0.1875,
+    "gas": {"impulse": [0.43359375, 0, 0], "torque": [0, -0.43359375, 0.216796875], "work": 0.8671875},
+    "support": {"impulse": [-0.43359375, 0, 0], "torque": [0, 0.43359375, -0.216796875], "work": -0.8671875}
+  },
+  "relative_emf": [-0.1875, 0, 0],
+  "representation_torque": [0, 0, 0],
+  "outward_integrals": [0, -0.43359375, 0, 0, -0.8671875],
+  "delta_integrals": [0, 0.43359375, 0, 0, 0.8671875],
+  "after_one": {
+    "integrals": [24, 48.43359375, -18, 24, 107.3671875],
+    "cold_mass": 6,
+    "metal_mass": 0.375,
+    "gas_entries": 2,
+    "support_entries": 2,
+    "applied_ids": 2,
+    "patch_counts": [2, 0, 0, 0, 0, 0],
+    "gas_total": {"impulse": [0.55859375, 0, 0], "torque": [0, -0.55859375, 0.279296875], "work": 1.1171875},
+    "support_total": {"impulse": [-0.55859375, 0, 0], "torque": [0, 0.55859375, -0.279296875], "work": -1.1171875}
+  }
+}

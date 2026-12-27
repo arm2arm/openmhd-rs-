@@ -1,0 +1,82 @@
+{
+  "build": {
+    "job": "oc3-qrpre6a00961-build.1",
+    "status": "finished",
+    "started": "2026-12-27T11:38:40",
+    "ended": "2026-12-27T11:43:07",
+    "progress": "887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  observations\n4294967296\n6a0096121050be9e517b44d387ffe4d9c16a6d3e\n8f80878569087d26d2b0f76cc93b822d07e0ab84c7c5a0b1d5ccebd49494216f\nthree_d::bounded::qr::tests::identity_and_completion: test\nthree_d::bounded::qr::tests::tiny: test\nthree_d::bounded::qr::tests::condition: test\nthree_d::bounded::qr::tests::rank_ratio: test\nthree_d::bounded::qr::tests::scaled_fit: test\nthree_d::bounded::qr::tests::repivot: test\nthree_d::bounded::qr::tests::zero_scale_and_rank: test\nthree_d::bounded::qr::tests::decision_edges: test\nthree_d::bounded::qr::tests::unsupported_inputs: test\nverified\n",
+    "receipt": "Sun Dec 27 11:43:00 AM UTC 2026\nx86_64\nmax 100000\n1dc74f1f796a570ce0b41e5e6c2e27ef2e67f4e1c676ea80605a71afeffd3aa8  solver\nSun Dec 27 11:43:00 AM UTC 2026\nstatus 0\n"
+  },
+  "condition": {
+    "job": "oc3-qrrows6a00961-condition.1",
+    "status": "finished",
+    "started": "2026-12-27T11:43:51",
+    "ended": "2026-12-27T11:44:01",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::condition ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:43:53 AM UTC 2026\nx86_64\nmax 100000\n887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  solver\nSun Dec 27 11:43:54 AM UTC 2026\nstatus 0\n"
+  },
+  "decision-edges": {
+    "job": "oc3-qrrows6a00961-decision-edges.1",
+    "status": "finished",
+    "started": "2026-12-27T11:43:57",
+    "ended": "2026-12-27T11:44:06",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::decision_edges ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:43:59 AM UTC 2026\nx86_64\nmax 100000\n887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  solver\nSun Dec 27 11:44:00 AM UTC 2026\nstatus 0\n"
+  },
+  "identity-and-completion": {
+    "job": "oc3-qrrows6a00961-identity-and-completion.1",
+    "status": "finished",
+    "started": "2026-12-27T11:43:48",
+    "ended": "2026-12-27T11:43:58",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::identity_and_completion ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:43:50 AM UTC 2026\nx86_64\nmax 100000\n887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  solver\nSun Dec 27 11:43:51 AM UTC 2026\nstatus 0\n"
+  },
+  "rank-ratio": {
+    "job": "oc3-qrrows6a00961-rank-ratio.1",
+    "status": "finished",
+    "started": "2026-12-27T11:44:02",
+    "ended": "2026-12-27T11:44:11",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::rank_ratio ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:44:05 AM UTC 2026\nx86_64\nmax 100000\n887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  solver\nSun Dec 27 11:44:05 AM UTC 2026\nstatus 0\n"
+  },
+  "repivot": {
+    "job": "oc3-qrrows6a00961-repivot.1",
+    "status": "finished",
+    "started": "2026-12-27T11:43:53",
+    "ended": "2026-12-27T11:44:03",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::repivot ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:43:56 AM UTC 2026\nx86_64\nmax 100000\n887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  solver\nSun Dec 27 11:43:56 AM UTC 2026\nstatus 0\n"
+  },
+  "scaled-fit": {
+    "job": "oc3-qrrows6a00961-scaled-fit.1",
+    "status": "finished",
+    "started": "2026-12-27T11:43:45",
+    "ended": "2026-12-27T11:43:54",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::scaled_fit ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:43:48 AM UTC 2026\nx86_64\nmax 100000\n887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  solver\nSun Dec 27 11:43:48 AM UTC 2026\nstatus 0\n"
+  },
+  "tiny": {
+    "job": "oc3-qrrows6a00961-tiny.1",
+    "status": "finished",
+    "started": "2026-12-27T11:43:55",
+    "ended": "2026-12-27T11:44:17",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::tiny ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:44:08 AM UTC 2026\nx86_64\nmax 100000\n887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  solver\nSun Dec 27 11:44:08 AM UTC 2026\nstatus 0\n"
+  },
+  "unsupported-inputs": {
+    "job": "oc3-qrrows6a00961-unsupported-inputs.1",
+    "status": "finished",
+    "started": "2026-12-27T11:43:47",
+    "ended": "2026-12-27T11:44:18",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::unsupported_inputs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:44:11 AM UTC 2026\nx86_64\nmax 100000\n887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  solver\nSun Dec 27 11:44:12 AM UTC 2026\nstatus 0\n"
+  },
+  "zero-scale-and-rank": {
+    "job": "oc3-qrrows6a00961-zero-scale-and-rank.1",
+    "status": "finished",
+    "started": "2026-12-27T11:43:59",
+    "ended": "2026-12-27T11:44:09",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::zero_scale_and_rank ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 235 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:44:02 AM UTC 2026\nx86_64\nmax 100000\n887ba3582ab08a4184eaf910d50659733e8fb55523c950402badf7c096a574d7  solver\nSun Dec 27 11:44:02 AM UTC 2026\nstatus 0\n"
+  }
+}

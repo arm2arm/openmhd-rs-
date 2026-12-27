@@ -1,0 +1,81 @@
+{
+  "row": {
+    "schema": "text",
+    "case": "text",
+    "input_sha256": "digest",
+    "binary_sha256": "digest",
+    "probe": "probe?",
+    "raw": "raw?",
+    "solution": "solution?",
+    "rejection": "rejection?"
+  },
+  "probe": {
+    "a": "scalar",
+    "vacuum": "interval"
+  },
+  "raw": {
+    "hll_traction": "scalar",
+    "hlld_traction": "scalar",
+    "hlld_fallback": "bool",
+    "hll_p": "scalar",
+    "hlld_p": "scalar",
+    "signal_p": "scalar"
+  },
+  "solution": {
+    "branch": "text",
+    "cell_id": "text",
+    "epochs": "epochs",
+    "patch": "text",
+    "face": "vec3",
+    "wall": "vec3",
+    "area": "scalar",
+    "time": "scalar",
+    "dt_weight": "scalar",
+    "rho": "scalar",
+    "p": "scalar",
+    "traction": "scalar",
+    "vt": "vec3",
+    "bt": "vec3",
+    "waves": "pair",
+    "cfl": "scalar",
+    "root": "root",
+    "wall_flux": "flux",
+    "lab_flux": "flux",
+    "emf": "vec3",
+    "normal_emf": "scalar",
+    "gas": "ledger",
+    "support": "ledger"
+  },
+  "root": {
+    "coordinate": "text",
+    "point": "precise",
+    "bracket": "interval",
+    "pressure": "interval",
+    "velocity_error_bound": "precise",
+    "expansions": "count",
+    "bisections": "count"
+  },
+  "flux": {
+    "mass": "scalar",
+    "cold": "scalar",
+    "metal": "scalar",
+    "momentum": "vec3",
+    "energy": "scalar",
+    "induction": "vec3"
+  },
+  "ledger": {
+    "impulse": "vec3",
+    "torque": "vec3",
+    "work": "scalar"
+  },
+  "rejection": {
+    "reason": "text",
+    "stage": "text",
+    "expansions": "count",
+    "bisections": "count",
+    "state_before": "digest",
+    "state_after": "digest",
+    "ledgers_before": "digest",
+    "ledgers_after": "digest"
+  }
+}

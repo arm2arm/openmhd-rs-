@@ -1,0 +1,50 @@
+{
+  "cost": {
+    "workflow": "oc3-laycostck5b9ea66-cost.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:37:26 AM UTC 2026\nx86_64\nmax 100000\n4c96d2f9ed42ac8336d9da95f9bd03d09e1bf877ce80348c6915436eac764a32  solver\nSun Dec 27 10:37:26 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::tests::exhausting_the_site_budget_is_an_error ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.00s\n\n"
+  },
+  "envelope": {
+    "workflow": "oc3-laycostck5b9ea66-envelope.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:37:19 AM UTC 2026\nx86_64\nmax 100000\n4c96d2f9ed42ac8336d9da95f9bd03d09e1bf877ce80348c6915436eac764a32  solver\nSun Dec 27 10:37:20 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::tests::envelope_matches_an_exhaustive_search ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.00s\n\n"
+  },
+  "bins": {
+    "workflow": "oc3-laycostck5b9ea66-bins.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:37:24 AM UTC 2026\nx86_64\nmax 100000\n4c96d2f9ed42ac8336d9da95f9bd03d09e1bf877ce80348c6915436eac764a32  solver\nSun Dec 27 10:37:24 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::tests::boundary_between_bin_sizes_does_not_hide_conflicts ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.00s\n\n"
+  },
+  "thin": {
+    "workflow": "oc3-laycostck5b9ea66-thin.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:37:17 AM UTC 2026\nx86_64\nmax 100000\n4c96d2f9ed42ac8336d9da95f9bd03d09e1bf877ce80348c6915436eac764a32  solver\nSun Dec 27 10:37:17 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::readiness::thin_column_envelope ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.00s\n\n"
+  },
+  "sparse": {
+    "workflow": "oc3-laycostck5b9ea66-sparse.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:37:28 AM UTC 2026\nx86_64\nmax 100000\n4c96d2f9ed42ac8336d9da95f9bd03d09e1bf877ce80348c6915436eac764a32  solver\nSun Dec 27 10:37:28 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::readiness::sparse_envelope_unchanged ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.00s\n\n"
+  },
+  "raw": {
+    "workflow": "oc3-laycostck5b9ea66-raw.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:37:21 AM UTC 2026\nx86_64\nmax 100000\n4c96d2f9ed42ac8336d9da95f9bd03d09e1bf877ce80348c6915436eac764a32  solver\nSun Dec 27 10:37:22 AM UTC 2026\nstatus 0\n",
+    "progress": "\nrunning 1 test\ntest models::graded::readiness::floor_cannot_hide_invalid_raw_pitch ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.00s\n\n"
+  },
+  "build": {
+    "workflow": "oc3-laycostpre5b9ea66-build.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:36:12 AM UTC 2026\nx86_64\nmax 100000\ne557ea9e94a345ec5747264c0af53d2083d507d64337e3224bcfb569a0961841  solver\nSun Dec 27 10:36:12 AM UTC 2026\nstatus 0\n",
+    "progress": "4c96d2f9ed42ac8336d9da95f9bd03d09e1bf877ce80348c6915436eac764a32  budget\n8589934592\n5b9ea66a438376ff798557aeed084dec11b75f41\n28965390f0791f47e90fa817dd99a75fe29c37bb3fe86a9de0f0838c9b40e022\nmodels::graded::readiness::volume_atmosphere_budget: test\nmodels::graded::tests::exhausting_the_site_budget_is_an_error: test\nmodels::graded::tests::envelope_matches_an_exhaustive_search: test\nmodels::graded::tests::boundary_between_bin_sizes_does_not_hide_conflicts: test\nmodels::graded::readiness::thin_column_envelope: test\nmodels::graded::readiness::sparse_envelope_unchanged: test\nmodels::graded::readiness::floor_cannot_hide_invalid_raw_pitch: test\nverified\n"
+  },
+  "sites": {
+    "workflow": "oc3-laycost5b9ea66-atmosphere.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:38:10 AM UTC 2026\nx86_64\nmax 100000\nf75568df798ec735dc4fdba5e54ae0415872e4a8c8d5d06099b60b947025019a  solver\nSun Dec 27 10:38:38 AM UTC 2026\nstatus 0\n",
+    "progress": "4c96d2f9ed42ac8336d9da95f9bd03d09e1bf877ce80348c6915436eac764a32  budget\n8589934592\n\nrunning 1 test\ntest models::graded::readiness::volume_atmosphere_budget ... OPENMHD_LAYERED_BODIES 8d52ab3d96039b1982f536bf87d4eeedcc348fdbbc6b13b0c7c10cf336251867\nOPENMHD_LAYERED_GAS 5e9a8dcef111a2ec266bf0e64b4317a837472c71d153d11844f4cf50377efdfd\ndisc_sites 2181464\nbelow_half_original_mass_target 2148648\natmospheric_points_retained 403775\natmosphere_sha256 183fd8efadcd860228713e217ee22bdb84e451bb5f3a642e15fb327bc993d6b3\nSITES ONLY\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 27.92s\n\n"
+  }
+}

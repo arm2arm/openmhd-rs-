@@ -1,0 +1,208 @@
+{
+  "condition-cannot-hide-uncertainty": {
+    "case": "control-kappa", "path": ["audit", "rho", 0], "set": ["0", "2"],
+    "reject": "control.precedence"
+  },
+  "rank-cannot-hide-uncertainty": {
+    "case": "control-rho", "path": ["audit", "rho", 0], "set": ["0", "2"],
+    "reject": "control.precedence"
+  },
+  "leading-pivot": {
+    "case": "control-exact", "path": ["audit", "R", 0, 0], "set": -1,
+    "reject": "control.R.0.positive"
+  },
+  "later-pivot": {
+    "case": "control-tiny", "path": ["audit", "R", 1, 1], "set": 0,
+    "reject": "control.R.1.positive"
+  },
+  "scale-contains-zero": {
+    "case": "control-scaled-fit", "path": ["audit", "scale_bounds", 0], "set": ["0", "4"],
+    "reject": "control.scale.0.positive"
+  },
+  "scale-misses-reference": {
+    "case": "control-scaled-fit", "path": ["audit", "scale_bounds", 0], "set": ["1", "1"],
+    "reject": "control.scale.0.enclosure"
+  },
+  "proof-missing": {
+    "case": "control-repivot", "path": ["audit", "proof"],
+    "reject": "control.proof"
+  },
+  "normalization-width": {
+    "case": "control-exact", "path": ["audit", "proof", "size.0"], "set": ["0.5", "2"],
+    "reject": "control.proof.unit.0.0.enclosure"
+  },
+  "reflector-divisor": {
+    "case": "control-exact", "path": ["audit", "proof", "vv.0"], "set": ["0", "8"],
+    "reject": "control.proof.vv.0.positive"
+  },
+  "inverse-misses-action": {
+    "case": "control-scaled-fit", "path": ["audit", "proof", "inv.0.0"], "set": ["0", "0"],
+    "reject": "control.proof.inv.0.0.enclosure"
+  },
+  "completion-misses-column": {
+    "case": "control-exact", "path": ["audit", "proof", "Z.2.0"], "set": ["0", "0"],
+    "reject": "control.proof.Z.2.0.enclosure"
+  },
+  "nested-verdict": {
+    "case": "fit-unit8-00-A-given", "path": ["attempts", 0, "audit", "verdict"], "set": "condition",
+    "reject": "attempt.0.verdict"
+  },
+  "missing-zero-map": {
+    "case": "diagnostic-00-phi-p2", "path": ["diagnostic_zero_K"],
+    "reject": "zero-space.missing"
+  },
+  "short-zero-map": {
+    "case": "diagnostic-00-A-p1", "path": ["diagnostic_zero_K", 0],
+    "reject": "zero-space.shape"
+  },
+  "nonzero-diagnostic": {
+    "case": "diagnostic-01-phi-p1", "path": ["diagnostic_zero_K", 0, 0], "set": "1e-40",
+    "reject": "zero-space.nonzero"
+  },
+  "zero-space-physical-pass": {
+    "case": "diagnostic-00-phi-p2", "path": ["verdict"], "set": "map",
+    "reject": "candidate.verdict"
+  },
+  "wall-tangential": {
+    "case": "fit-cube27-04-A-given", "path": ["evaluations", "xlo", "maps", "value", 1, 0], "set": "1.01e-10",
+    "reject": "xlo.submitted.xlo.Ay"
+  },
+  "wall-normal-curl": {
+    "case": "fit-cube27-04-A-given", "path": ["evaluations", "xlo", "maps", "curl", 0, 0], "set": "1.01e-10",
+    "reject": "xlo.submitted.xlo.Bn"
+  },
+  "edge-div": {
+    "case": "fit-unit8-00-A-given", "path": ["evaluations", "xlo/ylo", "maps", "div", 0, 0], "set": "1.01e-10",
+    "reject": "xlo/ylo.submitted.xlo.div"
+  },
+  "corner-phi": {
+    "case": "fit-unit8-00-phi-given", "path": ["evaluations", "xlo/ylo/zlo", "maps", "value", 0, 0], "set": "1.01e-10",
+    "reject": "xlo/ylo/zlo.submitted.xlo.phi"
+  },
+  "wrong-chart": {
+    "case": "fit-cube27-04-A-given", "path": ["evaluations", "xlo", "d", 0], "set": "1/2",
+    "reject": "xlo.chart"
+  },
+  "wrong-polynomial": {
+    "case": "fit-cube27-04-A-given", "path": ["evaluations", "xlo", "maps", "derivatives", 0, 0], "set": 100,
+    "reject": "xlo.derivatives.same-K"
+  },
+  "near-H-erased": {
+    "case": "control-column-near", "path": ["H", 2, 2], "set": 0,
+    "reject": "projection.H-to-norm.2"
+  },
+  "active-H-erased": {
+    "case": "control-column-active", "path": ["H", 2, 2], "set": 0,
+    "reject": "projection.H-to-norm.2"
+  },
+  "near-D-erased": {
+    "case": "control-column-near", "path": ["diagonal", 2], "set": 0,
+    "reject": "projection.D-to-norm.2"
+  },
+  "fixed-H-roundoff": {
+    "case": "control-column-zero", "path": ["H", 2, 2], "set": "1e-40",
+    "reject": "projection.H-to-norm.2.zero"
+  },
+  "fixed-H-off-diagonal": {
+    "case": "control-column-zero", "path": ["H", 2, 0], "set": "1e-40",
+    "reject": "projection.fixed-H"
+  },
+  "fixed-rhs-roundoff": {
+    "case": "control-column-zero", "path": ["rhs", 2, 0], "set": "1e-40",
+    "reject": "projection.fixed-rhs"
+  },
+  "bad-rhs-altered": {
+    "case": "control-column-bad-rhs", "path": ["rhs", 2, 0], "set": "0.00000095367431640626",
+    "reject": "projection.fixed-rhs"
+  },
+  "near-as-active": {
+    "case": "control-column-near", "path": ["active"], "set": [0, 1, 2],
+    "reject": "projection.norm.active"
+  },
+  "H-D-disagreement": {
+    "case": "control-column-active",
+    "shifts": [["H", 0, 0, "7.5e-13"], ["diagonal", 0, null, "-7.5e-13"]],
+    "reject": "projection.H-to-D.0"
+  },
+  "CG-inconsistent": {
+    "case": "adjoint-unit8-zero",
+    "shifts": [["G", 6, 0, "9e-13"], ["CG", 10, 0, "-9e-13"]],
+    "reject": "CG.derived"
+  },
+  "Kc-inconsistent": {
+    "case": "adjoint-unit8-variable",
+    "shifts": [["G", 6, 0, "9e-13"], ["Kc", 6, 0, "-9e-13"]],
+    "reject": "Kc.derived"
+  },
+  "adot-inconsistent": {
+    "case": "adjoint-unit8-variable",
+    "shifts": [["G", 6, 2, "7e-13"], ["B9.adot", 6, 0, "9e-13"]],
+    "reject": "B9.adot-derived"
+  },
+  "phidot-inconsistent": {
+    "case": "adjoint-unit8-variable",
+    "shifts": [["D_clean", 3, 8, "9e-13"], ["B9.phidot", 3, 0, "9e-13"]],
+    "reject": "B9.phidot-derived"
+  },
+  "graded-mass": {
+    "case": "adjoint-graded8-variable", "path": ["Ma", 0, 0], "set": "1/32",
+    "reject": "mass.literal"
+  },
+  "affine-wall-normal": {
+    "case": "fit-cube27-04-A-given", "path": ["affine_offset", 22, 0], "set": "9e-11",
+    "reject": "affine.nonzero"
+  },
+  "affine-missing": {
+    "case": "fit-cube27-04-A-given", "path": ["affine_offset"],
+    "reject": "affine.missing"
+  },
+  "affine-short": {
+    "case": "fit-cube27-04-A-given", "path": ["affine_offset", 22],
+    "reject": "affine.shape"
+  },
+  "affine-wide-row": {
+    "case": "fit-unit8-00-phi-given", "path": ["affine_offset", 0], "set": [0, 0],
+    "reject": "affine.shape"
+  },
+  "affine-tiny-phi": {
+    "case": "fit-unit8-00-phi-given", "path": ["affine_offset", 0, 0], "set": "1e-120",
+    "reject": "affine.nonzero"
+  },
+  "chart-string": {
+    "case": "fit-cube27-04-A-given", "path": ["evaluations", "cell", "d"], "set": "000",
+    "reject": "cell.chart.shape"
+  },
+  "chart-short-list": {
+    "case": "fit-cube27-04-A-given", "path": ["evaluations", "cell", "d"], "set": [0, 0],
+    "reject": "cell.chart.shape"
+  },
+  "chart-bare-alias": {
+    "case": "fit-cube27-04-A-given", "path": ["evaluations", "xlo", "d", 0],
+    "set": "-0.50000000000000000000000000000000001", "bare": true,
+    "reject": "xlo.chart"
+  },
+  "gather-rational-alias": {
+    "case": "fit-unit8-00-A-given", "path": ["S", 0, 0], "dyadic": [400, 400],
+    "reject": "real-owner gather"
+  },
+  "lower-R-nonzero": {
+    "case": "control-exact", "path": ["audit", "R", 1, 0], "set": "1e-120",
+    "reject": "control.triangular"
+  },
+  "bad-rhs-rational-alias": {
+    "case": "control-column-bad-rhs", "path": ["rhs", 2, 0], "dyadic": [380, 400],
+    "reject": "projection.fixed-rhs"
+  },
+  "scalar-mass-rational-alias": {
+    "case": "adjoint-unit8-zero", "path": ["Ms", 0, 0], "dyadic": [397, 400],
+    "reject": "mass.literal"
+  },
+  "vector-mass-rational-alias": {
+    "case": "adjoint-unit8-variable", "path": ["Ma", 2, 2], "dyadic": [397, 400],
+    "reject": "mass.literal"
+  },
+  "fixed-D-roundoff": {
+    "case": "control-column-zero", "path": ["diagonal", 2], "set": "1e-120",
+    "reject": "projection.D-to-norm.2.zero"
+  }
+}

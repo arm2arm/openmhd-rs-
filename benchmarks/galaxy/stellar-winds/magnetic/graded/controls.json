@@ -1,0 +1,94 @@
+{
+  "oc3-gradepred215703-build.1": {
+    "progress": "d2157038509d822782006096274e9bf4ec874dcf\n8a343af75e96d42eeca7c01940444e44f4dc7b8c10954efb5a07b44ce282bb68\n3a9fa231cd7cfeb0346480dd4edf05c9c33a58275bdf15935a86c65bbfc2d732  disc\n1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3  original\ndd72b2645b0f9c4032c53ff5d12bc561367aa654fd96b111e76ac6fd6adbc925  runner\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  magnetic_start\n25fdbc33aa4486b35f7db180b8a8c2fc8f31851b25d027515d8d030ebca2b531  wind_disc\nd4a52869f116452332e3ea7290796daf407a16ebe657a71bb7df3599f8a0d003  galaxy_sim\ne653c78c75b7b51ec6e90ebd785ac4dcc722885692abb5791304a4ef870e3145  graded\noriginal_isotropic_jitter_matches_the_archived_five_pc_measurement: test\nowner_audit_counts_all_real_cells_even_on_zero_stencils: test\nlocal_radial_gauge_has_the_same_curl: test\nquadratic_curl_on_irregular_points: test\na_planar_stencil_cannot_determine_the_curl: test\nlinear_divergence_interior: test\npeak_and_physical_energy: test\nfinite_difference_curl_and_compact_support: test\nreal_cells_are_bound_by_identity_and_the_hydro_state_is_unchanged: test\ninvalid_scales_geometry_epoch_and_cell_ids_are_rejected: test\ntests::exact_fivefold_sampling: test\ntests::distinct_sample_and_archive_options: test\ngalaxy::options::tests::wind_flags_are_required_together_and_preserve_positional_arguments: test\nmagnetic::resolution::patch::columns_preserve_vertical_lines_while_perturbed_sites_move_independently: test\nmodels::graded::tests::envelope_matches_an_exhaustive_search: test\nmodels::graded::tests::boundary_between_bin_sizes_does_not_hide_conflicts: test\nmodels::graded::tests::exhausting_the_site_budget_is_an_error: test\nold_and_graded_assembly_preserve_the_supplied_matter: test\nignored_around_and_thread_count_do_not_change_the_mesh: test\nrevised_disc_obeys_the_continuous_separation_rule: test\ncomplete_first_support_on_the_small_disc: test\nreject_invalid_or_unrepresentable_starts: test\nverified\n",
+    "receipt": "Sun Dec 27 10:21:15 AM UTC 2026\nx86_64\nmax 100000\n53babfb225a67b5250ce1857f05b4c5b6aaed6114652fd8d9a2e0cbdace1260e  solver\nSun Dec 27 10:21:16 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-magd215703-curl.1": {
+    "progress": "\nrunning 1 test\ntest finite_difference_curl_and_compact_support ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:20 AM UTC 2026\nx86_64\nmax 100000\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  solver\nSun Dec 27 10:22:20 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-magd215703-divergence.1": {
+    "progress": "\nrunning 1 test\ntest linear_divergence_interior ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:31 AM UTC 2026\nx86_64\nmax 100000\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  solver\nSun Dec 27 10:22:31 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-magd215703-gauge.1": {
+    "progress": "\nrunning 1 test\ntest local_radial_gauge_has_the_same_curl ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:23 AM UTC 2026\nx86_64\nmax 100000\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  solver\nSun Dec 27 10:22:23 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-magd215703-identity.1": {
+    "progress": "\nrunning 1 test\ntest real_cells_are_bound_by_identity_and_the_hydro_state_is_unchanged ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.01s\n\n",
+    "receipt": "Sun Dec 27 10:22:02 AM UTC 2026\nx86_64\nmax 100000\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  solver\nSun Dec 27 10:22:02 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-magd215703-invalid.1": {
+    "progress": "\nrunning 1 test\ntest invalid_scales_geometry_epoch_and_cell_ids_are_rejected ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:28 AM UTC 2026\nx86_64\nmax 100000\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  solver\nSun Dec 27 10:22:28 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-magd215703-isotropic.1": {
+    "progress": "\nrunning 1 test\ntest original_isotropic_jitter_matches_the_archived_five_pc_measurement ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.17s\n\n",
+    "receipt": "Sun Dec 27 10:22:04 AM UTC 2026\nx86_64\nmax 100000\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  solver\nSun Dec 27 10:22:04 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-magd215703-owners.1": {
+    "progress": "\nrunning 1 test\ntest owner_audit_counts_all_real_cells_even_on_zero_stencils ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:39 AM UTC 2026\nx86_64\nmax 100000\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  solver\nSun Dec 27 10:22:39 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-magd215703-peak.1": {
+    "progress": "\nrunning 1 test\ntest peak_and_physical_energy ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:11 AM UTC 2026\nx86_64\nmax 100000\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  solver\nSun Dec 27 10:22:11 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-magd215703-planar.1": {
+    "progress": "\nrunning 1 test\ntest a_planar_stencil_cannot_determine_the_curl ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:33 AM UTC 2026\nx86_64\nmax 100000\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  solver\nSun Dec 27 10:22:33 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-magd215703-polynomial.1": {
+    "progress": "\nrunning 1 test\ntest quadratic_curl_on_irregular_points ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:25 AM UTC 2026\nx86_64\nmax 100000\n7bd3958b42a2ba2a762e8e343c3c2ce12f5deaec4a3d4accf3da472c0c904e04  solver\nSun Dec 27 10:22:25 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-wmagd215703-flags.1": {
+    "progress": "\nrunning 1 test\ntest galaxy::options::tests::wind_flags_are_required_together_and_preserve_positional_arguments ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:21:58 AM UTC 2026\nx86_64\nmax 100000\n25fdbc33aa4486b35f7db180b8a8c2fc8f31851b25d027515d8d030ebca2b531  solver\nSun Dec 27 10:21:58 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-wmagd215703-options.1": {
+    "progress": "\nrunning 1 test\ntest tests::distinct_sample_and_archive_options ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:21:55 AM UTC 2026\nx86_64\nmax 100000\n25fdbc33aa4486b35f7db180b8a8c2fc8f31851b25d027515d8d030ebca2b531  solver\nSun Dec 27 10:21:55 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-wmagd215703-sample.1": {
+    "progress": "\nrunning 1 test\ntest tests::exact_fivefold_sampling ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:39 AM UTC 2026\nx86_64\nmax 100000\n25fdbc33aa4486b35f7db180b8a8c2fc8f31851b25d027515d8d030ebca2b531  solver\nSun Dec 27 10:22:39 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-gmagd215703-boundary.1": {
+    "progress": "\nrunning 1 test\ntest models::graded::tests::boundary_between_bin_sizes_does_not_hide_conflicts ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:36 AM UTC 2026\nx86_64\nmax 100000\nd4a52869f116452332e3ea7290796daf407a16ebe657a71bb7df3599f8a0d003  solver\nSun Dec 27 10:22:36 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-gmagd215703-budget.1": {
+    "progress": "\nrunning 1 test\ntest models::graded::tests::exhausting_the_site_budget_is_an_error ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:08 AM UTC 2026\nx86_64\nmax 100000\nd4a52869f116452332e3ea7290796daf407a16ebe657a71bb7df3599f8a0d003  solver\nSun Dec 27 10:22:09 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-gmagd215703-columns.1": {
+    "progress": "\nrunning 1 test\ntest magnetic::resolution::patch::columns_preserve_vertical_lines_while_perturbed_sites_move_independently ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:14 AM UTC 2026\nx86_64\nmax 100000\nd4a52869f116452332e3ea7290796daf407a16ebe657a71bb7df3599f8a0d003  solver\nSun Dec 27 10:22:14 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-gmagd215703-envelope.1": {
+    "progress": "\nrunning 1 test\ntest models::graded::tests::envelope_matches_an_exhaustive_search ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:24 AM UTC 2026\nx86_64\nmax 100000\nd4a52869f116452332e3ea7290796daf407a16ebe657a71bb7df3599f8a0d003  solver\nSun Dec 27 10:22:24 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-gradedd215703-preservation.1": {
+    "progress": "\nrunning 1 test\ntest old_and_graded_assembly_preserve_the_supplied_matter ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.08s\n\n",
+    "receipt": "Sun Dec 27 10:22:17 AM UTC 2026\nx86_64\nmax 100000\ne653c78c75b7b51ec6e90ebd785ac4dcc722885692abb5791304a4ef870e3145  solver\nSun Dec 27 10:22:17 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-gradedd215703-reject.1": {
+    "progress": "\nrunning 1 test\ntest reject_invalid_or_unrepresentable_starts ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 10:22:05 AM UTC 2026\nx86_64\nmax 100000\ne653c78c75b7b51ec6e90ebd785ac4dcc722885692abb5791304a4ef870e3145  solver\nSun Dec 27 10:22:05 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-gradedd215703-spacing.1": {
+    "progress": "\nrunning 1 test\ntest revised_disc_obeys_the_continuous_separation_rule ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.05s\n\n",
+    "receipt": "Sun Dec 27 10:22:30 AM UTC 2026\nx86_64\nmax 100000\ne653c78c75b7b51ec6e90ebd785ac4dcc722885692abb5791304a4ef870e3145  solver\nSun Dec 27 10:22:30 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-gradedd215703-support.1": {
+    "progress": "\nrunning 1 test\ntest complete_first_support_on_the_small_disc ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.07s\n\n",
+    "receipt": "Sun Dec 27 10:22:13 AM UTC 2026\nx86_64\nmax 100000\ne653c78c75b7b51ec6e90ebd785ac4dcc722885692abb5791304a4ef870e3145  solver\nSun Dec 27 10:22:13 AM UTC 2026\nstatus 0\n"
+  },
+  "oc3-gradedd215703-threads.1": {
+    "progress": "\nrunning 1 test\ntest ignored_around_and_thread_count_do_not_change_the_mesh ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.09s\n\n",
+    "receipt": "Sun Dec 27 10:22:00 AM UTC 2026\nx86_64\nmax 100000\ne653c78c75b7b51ec6e90ebd785ac4dcc722885692abb5791304a4ef870e3145  solver\nSun Dec 27 10:22:00 AM UTC 2026\nstatus 0\n"
+  }
+}
