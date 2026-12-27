@@ -1346,8 +1346,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   [Exact pressure work along the recorded paths](../benchmarks/cosmology/coupled-box/material/crossing/budget/affine/RESULTS.md)
   raised the post-fold K change by 0.01175% at 128/768. All 751
   samples per side retained their jump verdicts. The much larger
-  spatial and trajectory contributions have opposite signs. Test
-  the coupled pressure response at fixed physical support before
+  spatial and trajectory contributions have opposite signs. The
+  [paired pressure experiment](../benchmarks/cosmology/coupled-box/material/crossing/paired/PROTOCOL.md)
+  holds the number of gas layers and particles fixed while changing
+  the support of the dissipative pressure. Check both clocks before
   mixed clocks, transport on deforming cells and rank migration.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).

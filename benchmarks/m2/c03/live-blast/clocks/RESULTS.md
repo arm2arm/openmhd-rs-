@@ -50,3 +50,5 @@ checks](controls/provenance.json) and [six reference checks](reference-controls/
 The [separate 512-step protocol](PROTOCOL.md#clocks-and-motion)
 requires all three motions, exact restarts and the original numerical
 limits before a timestep comparison can be accepted.
+The [launch record](launch.json) binds all three submitted cases to
+the release binary, control receipts and reference comparison.

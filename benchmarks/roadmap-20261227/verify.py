@@ -46,6 +46,20 @@ CAMPAIGNS = {
         'ahp27p': (6, 'AdaptiveOverlap')},
     'benchmarks/cosmology/nonlinear-clock/softening/histories/controls/provenance.json': {
         'sah27p': (6, 'History')},
+    'benchmarks/discs/sheet-onset/balanced/square/checkpoint-controls/provenance.json': {
+        'sqf27v': (11, 'Square')},
+    'benchmarks/m2/c03/live-blast/clocks/original-controls/provenance.json': {
+        'hbl27p': (7, 'LiveBlast')},
+    'benchmarks/m2/c03/live-blast/clocks/controls/provenance.json': {
+        'hbl27q': (3, 'Clocks')},
+    'benchmarks/m2/c03/live-blast/clocks/reference-controls/provenance.json': {
+        'hbl27c': (6, 'References')},
+    'benchmarks/m2/c03/live-blast/clocks/rust-controls/provenance.json': {
+        'hbl27t': (7, 'm2c-c03-initial-tests')},
+    'benchmarks/cosmology/coupled-box/material/crossing/paired/rust-controls/provenance.json': {
+        'pac27t': (30, 'sheet-force-tests')},
+    'benchmarks/cosmology/coupled-box/material/crossing/paired/controls/provenance.json': {
+        'pac27p': (9, 'Paired')},
     'benchmarks/discs/sheet-onset/balanced/square/first-controls/provenance.json': {
         'sqf27p': (8, 'Square')},
     'benchmarks/discs/sheet-onset/balanced/square/controls/provenance.json': {

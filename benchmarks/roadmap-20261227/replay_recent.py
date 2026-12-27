@@ -489,6 +489,40 @@ def volume_adjoint():
     return dict(archived=len(samples), transverse=len(samples))
 
 
+def check_launch(folder, filename, pin, prerequisite, controls, commands, group, cpu, memory):
+    """Bind the submitted jobs to the actual prerequisite, solver and independent checks."""
+    data = (folder/filename).read_bytes()
+    require(sha256(data).hexdigest() == pin, "changed launch "+filename)
+    record = json.loads(data)
+    require(record["controls"].keys() == controls.keys() and record["runs"].keys() == commands.keys()
+            and sha256((folder/"PROTOCOL.md").read_bytes()).hexdigest() == record["protocol"]
+            and record["prerequisite"] == sha256((folder/prerequisite).read_bytes()).hexdigest(),
+            "launch prerequisite "+filename)
+    for name, count in controls.items():
+        raw = (folder/name/"provenance.json").read_bytes()
+        meta = json.loads(raw)
+        require(sha256(raw).hexdigest() == record["controls"][name] and len(meta["runs"]) == count
+                and all(job["return_code"] == 0 for job in meta["runs"].values())
+                and (name != "rust-controls" or meta["revision"] == record["revision"]),
+                "launch controls "+name)
+    for name, args in commands.items():
+        job = record["runs"][name]
+        require(job["name"] == f"om26-{group}-{name}.1" and job["args"] == args
+                and job["inputs"] == {"solver": record["binary"]} and job["memory"] == memory
+                and job["cpu"] == job["threads"] == cpu, "launch command "+name)
+    return dict(submitted=len(commands), controls=sum(controls.values()))
+
+
+def paired_launch():
+    folder = COSMOLOGY/"coupled-box/material/crossing/paired"
+    commands = {f"paired-128-{clock}-98": ["timeout", "1800", "./solver", "paired", "128", clock, "98"]
+                for clock in ("384", "768")}
+    return check_launch(folder, "launch-98.json",
+                        "b9eae0f3f620b197e75f9d1672b732858f5087b877e3c9be54fba271038498ec",
+                        "../refine/through-98.json", {"controls": 9, "rust-controls": 30},
+                        commands, "pac27r98", 1, "2Gi")
+
+
 def gas_blast(last, recompute):
     folder = ROOT/"benchmarks/m2/c03/live-blast"
     previous = {}
@@ -519,7 +553,14 @@ def gas_blast(last, recompute):
             and {n: len(row["cases"]) for n, row in tables.items()} == {"8": 3, "16": 2}
             and all(row["passed"] and all(case["magnetic_sign"] == -1 for case in row["cases"].values())
                     for row in tables.values()), "blast CT motion comparisons")
-    return dict(cases=len(previous), failed=saved["failed"], remap=recompute, ct_tables=5)
+    commands = {mode+"-16": ["timeout", "7200", "./solver", "live-blast", mode, "16", "4", "half"]
+                for mode in ("fixed", "planes", "boost")}
+    half = check_launch(clocks, "launch.json",
+                        "1cbcf4efd73b71a2bc1b9bf69ead76c5b0395f19187b7fd503865574539ebc6a",
+                        "references.json", {"controls": 3, "original-controls": 7,
+                                            "reference-controls": 6, "rust-controls": 7},
+                        commands, "hbl27r", 4, "8Gi")
+    return dict(cases=len(previous), failed=saved["failed"], remap=recompute, ct_tables=5, half=half)
 
 
 def moving_magnetic():
@@ -625,7 +666,14 @@ def square_launch():
         require(job["name"] == f"om26-sqf27r6-{key}.1" and job["inputs"] == {"solver": launch["binary"]}
                 and job["args"] == ["timeout", "28800", "./solver", "square", *args]
                 and job["threads"] == job["cpu"] == 1 and job["memory"] == "4Gi", key+" square launch")
-    return dict(submitted=len(cases), through=6, controls=counts)
+    correction = (folder/"checkpoint-controls/provenance.json").read_bytes()
+    checks = json.loads(correction)["runs"]
+    require(sha256(correction).hexdigest() == "08d4d4820392034361dbecbc769a8e57449316894b645ff2ffc0a301019cb3f6"
+            and sha256((folder/"CHECKPOINTS.md").read_bytes()).hexdigest()
+            == "94a9e489e37bed8d2241d9d0dd9da51d37d3e55d955f3954302651a76f78649f"
+            and len(checks) == 11 and all(v["return_code"] == 0 for v in checks.values()),
+            "square cross-build checks")
+    return dict(submitted=len(cases), through=6, controls=counts, checkpoint_controls=len(checks))
 
 
 def material():
@@ -1271,7 +1319,7 @@ if __name__ == "__main__":
                           cadence=cadence(), volume_adjoint=volume_adjoint(),
                           archived_profiles=archived_profiles(args.volume_fft),
                           softening_launch=softening_launch(args.volume_fft),
-                          gas_blast=gas_blast("16", args.volume_fft),
+                          gas_blast=gas_blast("16", args.volume_fft), paired_launch=paired_launch(),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("32"), tube_launch=tube_launch(),

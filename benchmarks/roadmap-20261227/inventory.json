@@ -100,6 +100,16 @@
     "jobs": 6
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/paired/controls/provenance.json",
+    "sha256": "52b127040a54e31f6a0097c324f67ad9752e33cf20c9ebe89eb5bb6a78767291",
+    "jobs": 9
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/material/crossing/paired/rust-controls/provenance.json",
+    "sha256": "6589320f46f8dc0998e31e99059ff54e360ff1c36e33689fd3cec713ff49e12c",
+    "jobs": 30
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/crossing/refine/rows/provenance.json",
     "sha256": "2ce829c0f80c22aff92dfa7417750edc7184951cd31720e3886d5be0e70bf2a2",
     "jobs": 40
@@ -450,6 +460,11 @@
     "jobs": 58
   },
   {
+    "receipt": "benchmarks/discs/sheet-onset/balanced/square/checkpoint-controls/provenance.json",
+    "sha256": "08d4d4820392034361dbecbc769a8e57449316894b645ff2ffc0a301019cb3f6",
+    "jobs": 11
+  },
+  {
     "receipt": "benchmarks/discs/sheet-onset/balanced/square/controls/provenance.json",
     "sha256": "0f85d82839edbc1ee7bee3f6a64e22ee24d8665915385e178092737e81e32890",
     "jobs": 8
@@ -608,6 +623,26 @@
     "receipt": "benchmarks/gravity/collapse-radial/rows/provenance.json",
     "sha256": "d56110d92a2812665d72e212f05157a09840404649bb49beed78ed175fee10c7",
     "jobs": 58
+  },
+  {
+    "receipt": "benchmarks/m2/c03/live-blast/clocks/controls/provenance.json",
+    "sha256": "3f6e9156e4898b9cddd44c66ee6b2dbae237702fcf7f34b02419faa375126e5b",
+    "jobs": 3
+  },
+  {
+    "receipt": "benchmarks/m2/c03/live-blast/clocks/original-controls/provenance.json",
+    "sha256": "fecdcbb231fe9fd7f365bc8aaab321ab31a90795bece7a1abafd2afcc2108775",
+    "jobs": 7
+  },
+  {
+    "receipt": "benchmarks/m2/c03/live-blast/clocks/reference-controls/provenance.json",
+    "sha256": "9169e229c796458d217a69050612c2afc49e16b4283c20321b146364046b6af0",
+    "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/m2/c03/live-blast/clocks/rust-controls/provenance.json",
+    "sha256": "e9b0cf237ba8ee0cd9dc0ca2338fd3f135b1f8e3d859cecc03ef27bbe1347bd7",
+    "jobs": 7
   },
   {
     "receipt": "benchmarks/m2/c03/live-blast/rows/provenance.json",
