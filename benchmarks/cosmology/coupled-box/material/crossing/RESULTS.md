@@ -82,3 +82,31 @@ the same ideal jump for all 90 fine-grid samples on both sides.
 At the last sample on the 384 clock, the required ratio of
 downstream to upstream entropy variables was at least 2.394.
 The largest sampled ratio was 1.370.
+
+## The final group stopped at the iteration limit
+
+**The group failed.** At 64 layers with the 192 clock, step 172
+reached a = 0.56810411245. The next Picard solve failed to converge
+within 32 iterations. The last twelve accepted steps used 26, 27,
+28, 29, 30, 30, 31, 31, 31, 31, 24 and 32 iterations. There is no
+state or final velocity change for the rejected step. The other
+five runs reached a = 0.625. No clock or limit changed.
+
+The [stop audit](stopped.json) verified the six original digests
+and earlier prefixes. It reconstructed all 1,708 accepted steps
+in the final group. The largest absolute mechanical residual was
+below 8.32 × 10⁻¹⁹. The incomplete run's minimum gas width was
+0.00152650 at the last accepted boundary. Its raw expansion defect
+had accumulated to −1.4382 × 10⁻⁹.
+
+The completed 64-layer run at 384 used at most 18 iterations.
+At the endpoint the thermal ratio relative to the adiabat for
+the current density was 1.7681. At 16 and 32 layers with the same
+clock the values were 3.5180 and 2.2905. These are measurements
+from individual runs. The missing endpoint prevents a paired
+fine-grid comparison and holds the last release at 128.
+
+Run `python3 -B stopped.py` in this directory to reproduce the
+record. A verified stop prints the complete JSON and returns
+status 1. An error in the archive or failed reconstruction does
+not produce that report.
