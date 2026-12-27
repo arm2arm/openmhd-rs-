@@ -1,0 +1,816 @@
+{
+  "binary": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+  "cases": {
+    "guide-16-minus-control": {
+      "budget": {
+        "j0": -0.003603164614181365,
+        "j1": -0.0035810757141496773,
+        "measured": -0.006130416563470353,
+        "residual": 3.2959746043559335e-17,
+        "terms": {
+          "arm": -0.001263723899042883,
+          "body": -0.0,
+          "face": -0.006834056959959296,
+          "mass": 0.0019673642955317923
+        }
+      },
+      "faces": "b1798ff237f5f739a36551b66d4650575c62222bb86ec730312a0c6e2d453239",
+      "hydro": "828ee2fdfd370d5a0ecd57e840576f696a794be3eeaf27f403f0d9eaa06d31d4",
+      "initial": "9a4bf50fec3462ff533033e2aedff35777b0d483ba09322d01a6db102614fb15",
+      "metrics": {
+        "angular_ratio": 0.991918119144833,
+        "inward": 0.0006199526724761503,
+        "magnetic_ratio": 0.9965126319467624,
+        "mass_ratio": 0.9980364986269635,
+        "outward": 0.0006942596956068311,
+        "polar_outward": 4.909914949225104e-09,
+        "specific_angular_ratio": 0.9938695834365298
+      },
+      "stdout": "6ed15f84aef1883f0acfb5f5108acdb218e94e9ec70a350ac39abf23681ec6ca"
+    },
+    "guide-16-minus-gravity": {
+      "budget": {
+        "j0": -0.003603164614181365,
+        "j1": -0.0037671821380686715,
+        "measured": 0.045520408155032666,
+        "residual": 6.245004513516506e-17,
+        "terms": {
+          "arm": -0.006854388043778098,
+          "body": -7.967003654643736e-05,
+          "face": 0.14801679609642637,
+          "mass": -0.0955623298610691
+        }
+      },
+      "faces": "4173c9f908b8391adfdb9e633763e7618d29443e1536e8e0a1a59aa1981f235e",
+      "hydro": "828ee2fdfd370d5a0ecd57e840576f696a794be3eeaf27f403f0d9eaa06d31d4",
+      "initial": "9a4bf50fec3462ff533033e2aedff35777b0d483ba09322d01a6db102614fb15",
+      "metrics": {
+        "angular_ratio": 1.1559894536396635,
+        "inward": 0.0041069916346587985,
+        "magnetic_ratio": 1.1651600435810325,
+        "mass_ratio": 1.105659387060238,
+        "outward": 0.00010840287578366425,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 1.0455204081550329
+      },
+      "stdout": "bc533882360492fd1a113e00a729cb31fa81c78ef5305322cef36ae0694c00d1"
+    },
+    "guide-16-plus-control": {
+      "budget": {
+        "j0": 0.003603164614181365,
+        "j1": 0.0035810757141496773,
+        "measured": -0.006130416563470353,
+        "residual": 3.9898639947466563e-17,
+        "terms": {
+          "arm": -0.0012637238990428825,
+          "body": 0.0,
+          "face": -0.0068340569599593054,
+          "mass": 0.001967364295531795
+        }
+      },
+      "faces": "948d9cd9e6bd53281fd34f0cdcf8984dc62482328074e6f80494015b12d8f6dd",
+      "hydro": "864e7d93086e4b7c6edae9a117492a3bdfb61553a155bf0f6ab085797c312cf3",
+      "initial": "9172e3d70d44798202af65fea28329d6ff952a9368bda800bd2f3e93e7f95248",
+      "metrics": {
+        "angular_ratio": 0.991918119144833,
+        "inward": 0.0006199526724761502,
+        "magnetic_ratio": 0.9965126319467624,
+        "mass_ratio": 0.9980364986269635,
+        "outward": 0.0006942596956068311,
+        "polar_outward": 4.909914949232805e-09,
+        "specific_angular_ratio": 0.9938695834365298
+      },
+      "stdout": "42a52a05e1b3bc3c339fd764caf1d49517a98a141eb6591cccd4eee7e4c500b2"
+    },
+    "guide-16-plus-gravity": {
+      "budget": {
+        "j0": 0.003603164614181365,
+        "j1": 0.0037671821380686724,
+        "measured": 0.04552040815503289,
+        "residual": 1.8735013540549517e-16,
+        "terms": {
+          "arm": -0.006854388043778093,
+          "body": -7.967003654644487e-05,
+          "face": 0.14801679609642635,
+          "mass": -0.0955623298610691
+        }
+      },
+      "faces": "5a19b9295c5978efc588f29ff0fc60b2e6bb829f65bbc935ced41a4db413af66",
+      "hydro": "864e7d93086e4b7c6edae9a117492a3bdfb61553a155bf0f6ab085797c312cf3",
+      "initial": "9172e3d70d44798202af65fea28329d6ff952a9368bda800bd2f3e93e7f95248",
+      "metrics": {
+        "angular_ratio": 1.1559894536396638,
+        "inward": 0.0041069916346587985,
+        "magnetic_ratio": 1.1651600435810325,
+        "mass_ratio": 1.105659387060238,
+        "outward": 0.00010840287578366421,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 1.0455204081550329
+      },
+      "stdout": "d044ace6bc134f9640f1a6c6fd92a500cb73f86d07a69bdc699d6aee9e3bc8a6"
+    },
+    "guide-8-minus-control": {
+      "budget": {
+        "j0": -0.0032823350694444445,
+        "j1": -0.003159464935130638,
+        "measured": -0.03743375728383602,
+        "residual": 2.914335439641036e-16,
+        "terms": {
+          "arm": -0.006169756950980132,
+          "body": -0.0,
+          "face": -0.039082679781170686,
+          "mass": 0.007818679448315085
+        }
+      },
+      "faces": "b49f9a66c19ad1b45def95b63d7e7082146ea2b97a40ec68454dfda4d0ca5755",
+      "hydro": "bcc4d09a90ef1e9d9081054b6f5c0de339b9ff5e3e82c6f09378e6ebde545019",
+      "initial": "ac82020a76a9a428e383878a88bf16ad5a33fb969ee009616b99984d1d587867",
+      "metrics": {
+        "angular_ratio": 0.955098632665826,
+        "inward": 0.0006080883056089567,
+        "magnetic_ratio": 0.9971429581478998,
+        "mass_ratio": 0.9922419780385544,
+        "outward": 0.0009015748617207408,
+        "polar_outward": 1.8583192529085165e-05,
+        "specific_angular_ratio": 0.9625662427161641
+      },
+      "stdout": "8af9fc9e4d6f29b8533dd6f5f18d3ed327ea7f50dee9ed54b1ea95856ccf5989"
+    },
+    "guide-8-minus-gravity": {
+      "budget": {
+        "j0": -0.0032823350694444445,
+        "j1": -0.0032730126264982314,
+        "measured": -0.002840186254290944,
+        "residual": 8.265957363029486e-16,
+        "terms": {
+          "arm": -0.02234995771687914,
+          "body": 7.455298317768632e-05,
+          "face": 0.07528371237680574,
+          "mass": -0.05584849389739606
+        }
+      },
+      "faces": "aa5ec2e53d5a5cd86b47dd3c602ef0180ab35d17f2397684f425f87c437f6bf1",
+      "hydro": "bcc4d09a90ef1e9d9081054b6f5c0de339b9ff5e3e82c6f09378e6ebde545019",
+      "initial": "ac82020a76a9a428e383878a88bf16ad5a33fb969ee009616b99984d1d587867",
+      "metrics": {
+        "angular_ratio": 1.056143857527612,
+        "inward": 0.00242340734878598,
+        "magnetic_ratio": 1.1016340496493882,
+        "mass_ratio": 1.0591520466116024,
+        "outward": 0.00018568096269461703,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 0.9971598137457091
+      },
+      "stdout": "1e390560ea58fe7521f0ee02677852bf7f0e7f1cd30c1b1c2518f7d1339973c2"
+    },
+    "guide-8-plus-control": {
+      "budget": {
+        "j0": 0.0032823350694444445,
+        "j1": 0.003159464935130638,
+        "measured": -0.03743375728383602,
+        "residual": 2.8449465006019636e-16,
+        "terms": {
+          "arm": -0.006169756950980135,
+          "body": 0.0,
+          "face": -0.039082679781170686,
+          "mass": 0.007818679448315085
+        }
+      },
+      "faces": "903ca4fd38bc04d032846b379b7fe7acc02a4e461d1630038d1df31b810f85e8",
+      "hydro": "c402f8642d52499926839e71ba0ad4e7cfaed2dbed4a3c7573cb79e1beab274a",
+      "initial": "d5b28aee7fb7c005792b4bf786935ae6c3ff79556e3cbdcfd8adbd6818cf7c71",
+      "metrics": {
+        "angular_ratio": 0.955098632665826,
+        "inward": 0.0006080883056089567,
+        "magnetic_ratio": 0.9971429581478998,
+        "mass_ratio": 0.9922419780385544,
+        "outward": 0.0009015748617207408,
+        "polar_outward": 1.858319252908514e-05,
+        "specific_angular_ratio": 0.9625662427161641
+      },
+      "stdout": "32c6859787863fb832d04832103d9026e17a47d91afc8245d113f4b899163b57"
+    },
+    "guide-8-plus-gravity": {
+      "budget": {
+        "j0": 0.0032823350694444445,
+        "j1": 0.0032730126264982305,
+        "measured": -0.002840186254291166,
+        "residual": 6.179952383167375e-16,
+        "terms": {
+          "arm": -0.022349957716879126,
+          "body": 7.455298317768671e-05,
+          "face": 0.07528371237680571,
+          "mass": -0.05584849389739606
+        }
+      },
+      "faces": "6bf85135878257a58b5a541d29673ac90c1bf6ce40a37adfc47938e8daef1ea7",
+      "hydro": "c402f8642d52499926839e71ba0ad4e7cfaed2dbed4a3c7573cb79e1beab274a",
+      "initial": "d5b28aee7fb7c005792b4bf786935ae6c3ff79556e3cbdcfd8adbd6818cf7c71",
+      "metrics": {
+        "angular_ratio": 1.0561438575276119,
+        "inward": 0.00242340734878598,
+        "magnetic_ratio": 1.1016340496493882,
+        "mass_ratio": 1.0591520466116024,
+        "outward": 0.00018568096269461703,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 0.997159813745709
+      },
+      "stdout": "a8bececb233824ed67cd04bbccdb584ec0b04bcb13acc24413aaf44b3bcaafe1"
+    },
+    "zero-16-minus-control": {
+      "budget": {
+        "j0": -0.003603164614181365,
+        "j1": -0.0035886066002837917,
+        "measured": -0.004040341049164287,
+        "residual": 2.0816681711721685e-16,
+        "terms": {
+          "arm": -0.001257290195354288,
+          "body": -0.0,
+          "face": -0.00475811746759968,
+          "mass": 0.001975066613789474
+        }
+      },
+      "faces": "f6705fb5f111923072a7a41c9e0a44c8729a1c745a3856259127e11755f4b165",
+      "hydro": "828ee2fdfd370d5a0ecd57e840576f696a794be3eeaf27f403f0d9eaa06d31d4",
+      "initial": "400098ce1dbc7d351afb2b6b3d067de014f932904c85d0b329309d50723725dd",
+      "metrics": {
+        "angular_ratio": 0.9939964497487115,
+        "inward": 0.0006204960755346439,
+        "magnetic_ratio": null,
+        "mass_ratio": 0.9980288265850122,
+        "outward": 0.0006950934405039211,
+        "polar_outward": 9.169656896933842e-10,
+        "specific_angular_ratio": 0.9959596589508357
+      },
+      "stdout": "88b73475fec1de9f7fc534f0dbb2fa28f74e4a2cf0dff16eaa1c65ceda0dce6f"
+    },
+    "zero-16-minus-gravity": {
+      "budget": {
+        "j0": -0.003603164614181365,
+        "j1": -0.0037752787780581487,
+        "measured": 0.047767499491800924,
+        "residual": 1.0408340855860843e-16,
+        "terms": {
+          "arm": -0.006836330357187829,
+          "body": -8.041589934819654e-05,
+          "face": 0.15035664352829328,
+          "mass": -0.09567239777995644
+        }
+      },
+      "faces": "ff10d891023fda7c0e0ccd66ddbb2a855493831fbcdbcfd2dcf4577b0aa2148b",
+      "hydro": "828ee2fdfd370d5a0ecd57e840576f696a794be3eeaf27f403f0d9eaa06d31d4",
+      "initial": "400098ce1dbc7d351afb2b6b3d067de014f932904c85d0b329309d50723725dd",
+      "metrics": {
+        "angular_ratio": 1.1586149719632854,
+        "inward": 0.004112096784458683,
+        "magnetic_ratio": null,
+        "mass_ratio": 1.1057939595618769,
+        "outward": 0.00010841524483515582,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 1.0477674994918011
+      },
+      "stdout": "41fe9bfb5ea481d8b2a2f216518961ec52b69394fbce4704b2944501451e0d1a"
+    },
+    "zero-16-plus-control": {
+      "budget": {
+        "j0": 0.003603164614181365,
+        "j1": 0.0035886066002837917,
+        "measured": -0.004040341049164287,
+        "residual": 2.203098814490545e-16,
+        "terms": {
+          "arm": -0.0012572901953542847,
+          "body": 0.0,
+          "face": -0.004758117467599702,
+          "mass": 0.00197506661378948
+        }
+      },
+      "faces": "7c83a0b3d8d08f965c0c4f170ff4e97f1caeecd78a39cd45b591964b8ebc939d",
+      "hydro": "864e7d93086e4b7c6edae9a117492a3bdfb61553a155bf0f6ab085797c312cf3",
+      "initial": "7cf3ccbc997b623f5179b1bdbf3ca363e928d0e0fba354bad294d0773336067d",
+      "metrics": {
+        "angular_ratio": 0.9939964497487115,
+        "inward": 0.0006204960755346438,
+        "magnetic_ratio": null,
+        "mass_ratio": 0.9980288265850122,
+        "outward": 0.0006950934405039212,
+        "polar_outward": 9.16965689693824e-10,
+        "specific_angular_ratio": 0.9959596589508357
+      },
+      "stdout": "984ae057150e5c6008c9d80fbd816fc307e26eff179d3b25eaa23f83a8ab9620"
+    },
+    "zero-16-plus-gravity": {
+      "budget": {
+        "j0": 0.003603164614181365,
+        "j1": 0.0037752787780581487,
+        "measured": 0.047767499491800924,
+        "residual": 1.1102230246251565e-16,
+        "terms": {
+          "arm": -0.00683633035718782,
+          "body": -8.041589934819628e-05,
+          "face": 0.15035664352829325,
+          "mass": -0.09567239777995643
+        }
+      },
+      "faces": "0247f478d5e13218e303e886be51976b84944e695fae22d7a8288ebb7978a905",
+      "hydro": "864e7d93086e4b7c6edae9a117492a3bdfb61553a155bf0f6ab085797c312cf3",
+      "initial": "7cf3ccbc997b623f5179b1bdbf3ca363e928d0e0fba354bad294d0773336067d",
+      "metrics": {
+        "angular_ratio": 1.1586149719632854,
+        "inward": 0.004112096784458683,
+        "magnetic_ratio": null,
+        "mass_ratio": 1.1057939595618769,
+        "outward": 0.00010841524483515584,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 1.0477674994918011
+      },
+      "stdout": "4120269eeccc9844f5a771cc526518492b8baf140959f792ae129e90ac80081d"
+    },
+    "zero-8-minus-control": {
+      "budget": {
+        "j0": -0.0032823350694444445,
+        "j1": -0.0031804808160261024,
+        "measured": -0.031031034694328552,
+        "residual": 1.0061396160665481e-16,
+        "terms": {
+          "arm": -0.006070402087684081,
+          "body": -0.0,
+          "face": -0.032658179509264175,
+          "mass": 0.007697546902619804
+        }
+      },
+      "faces": "3c722315cd39baae0fc99c240d49050b2491245a87e8bf55b985418abcc8ac16",
+      "hydro": "bcc4d09a90ef1e9d9081054b6f5c0de339b9ff5e3e82c6f09378e6ebde545019",
+      "initial": "814170e55fdbb02f4fa6c02ee198f423bf85549208c0fffeb038507419d6f88f",
+      "metrics": {
+        "angular_ratio": 0.9615672562506585,
+        "inward": 0.0006128300026847177,
+        "magnetic_ratio": null,
+        "mass_ratio": 0.9923612527128999,
+        "outward": 0.0009018043888672379,
+        "polar_outward": 1.7874921123577938e-05,
+        "specific_angular_ratio": 0.9689689653056714
+      },
+      "stdout": "9bc09c200a3667671c97bb3fe90569220a4bfd2bd86d824a32234892f7c52c6e"
+    },
+    "zero-8-minus-gravity": {
+      "budget": {
+        "j0": -0.0032823350694444445,
+        "j1": -0.0032916975899750373,
+        "measured": 0.002852396337518881,
+        "residual": 8.916478666520788e-16,
+        "terms": {
+          "arm": -0.022407865273364802,
+          "body": 7.338535721459012e-05,
+          "face": 0.08132787586398492,
+          "mass": -0.05614099961031672
+        }
+      },
+      "faces": "5dce2cb14ae79b225811caf9c3785b5f9ac31ec653d85a505b0377d05bded6d5",
+      "hydro": "bcc4d09a90ef1e9d9081054b6f5c0de339b9ff5e3e82c6f09378e6ebde545019",
+      "initial": "814170e55fdbb02f4fa6c02ee198f423bf85549208c0fffeb038507419d6f88f",
+      "metrics": {
+        "angular_ratio": 1.0625023397811317,
+        "inward": 0.002435779012957394,
+        "magnetic_ratio": null,
+        "mass_ratio": 1.0594802821047826,
+        "outward": 0.00018563545339502844,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 1.0028523963375189
+      },
+      "stdout": "ff1b9e844dc9c870fc8fcd5d4a7aaf9432367f544199a3ebccb428a1e102a3cc"
+    },
+    "zero-8-plus-control": {
+      "budget": {
+        "j0": 0.0032823350694444445,
+        "j1": 0.003180480816026103,
+        "measured": -0.03103103469432844,
+        "residual": 1.734723475976807e-17,
+        "terms": {
+          "arm": -0.006070402087684075,
+          "body": 0.0,
+          "face": -0.03265817950926419,
+          "mass": 0.007697546902619805
+        }
+      },
+      "faces": "27b1190acfb1539199f50d7e7af590aefb56a474edaac23013bfe8b8a8e3de72",
+      "hydro": "c402f8642d52499926839e71ba0ad4e7cfaed2dbed4a3c7573cb79e1beab274a",
+      "initial": "17807a212f336c3623431ad4cc57d693fec51f4a8d49f81641bb620ef130fb9a",
+      "metrics": {
+        "angular_ratio": 0.9615672562506586,
+        "inward": 0.0006128300026847177,
+        "magnetic_ratio": null,
+        "mass_ratio": 0.9923612527128999,
+        "outward": 0.0009018043888672379,
+        "polar_outward": 1.787492112357789e-05,
+        "specific_angular_ratio": 0.9689689653056714
+      },
+      "stdout": "5331e29ad0c2ba1f3d6d693069ba1d218fbc8d9077fd5d782d79c3d5e2de4f94"
+    },
+    "zero-8-plus-gravity": {
+      "budget": {
+        "j0": 0.0032823350694444445,
+        "j1": 0.003291697589975036,
+        "measured": 0.002852396337518437,
+        "residual": 4.657732532997727e-16,
+        "terms": {
+          "arm": -0.022407865273364788,
+          "body": 7.33853572146066e-05,
+          "face": 0.08132787586398485,
+          "mass": -0.0561409996103167
+        }
+      },
+      "faces": "236c421c307ebc57457639c507bc8187c8649b22e79648d9e1c2ffd1f9bb4f89",
+      "hydro": "c402f8642d52499926839e71ba0ad4e7cfaed2dbed4a3c7573cb79e1beab274a",
+      "initial": "17807a212f336c3623431ad4cc57d693fec51f4a8d49f81641bb620ef130fb9a",
+      "metrics": {
+        "angular_ratio": 1.0625023397811315,
+        "inward": 0.0024357790129573937,
+        "magnetic_ratio": null,
+        "mass_ratio": 1.0594802821047828,
+        "outward": 0.0001856354533950285,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 1.0028523963375184
+      },
+      "stdout": "6168f18fb728e27a23b5ad1130342758a7ac7e7cfbe275454b634c0474d42ea3"
+    }
+  },
+  "direction": {
+    "minus-control": [
+      -1,
+      -1
+    ],
+    "minus-gravity": [
+      -1,
+      -1
+    ],
+    "plus-control": [
+      -1,
+      -1
+    ],
+    "plus-gravity": [
+      -1,
+      -1
+    ]
+  },
+  "gravity_minus_control": {
+    "16-minus": {
+      "budget": {
+        "measured": -0.00015701582246219203,
+        "terms": {
+          "arm": -1.1623982901674216e-05,
+          "body": 7.45862801759177e-07,
+          "face": -0.00026390793950729387,
+          "mass": 0.00011777023714501424
+        }
+      },
+      "metrics": {
+        "angular_ratio": -0.0005471877197433805,
+        "inward": -4.5617467413907676e-06,
+        "mass_ratio": -0.00014224454359013095,
+        "outward": 8.213758455985108e-07,
+        "polar_outward": -3.99294925953172e-09,
+        "specific_angular_ratio": -0.00015701582246230306
+      }
+    },
+    "16-plus": {
+      "budget": {
+        "measured": -0.00015701582246197,
+        "terms": {
+          "arm": -1.1623982901674866e-05,
+          "body": 7.458628017514114e-07,
+          "face": -0.000263907939507306,
+          "mass": 0.00011777023714500384
+        }
+      },
+      "metrics": {
+        "angular_ratio": -0.0005471877197431585,
+        "inward": -4.5617467413907676e-06,
+        "mass_ratio": -0.00014224454359013095,
+        "outward": 8.21375845598565e-07,
+        "polar_outward": -3.992949259538981e-09,
+        "specific_angular_ratio": -0.00015701582246230306
+      }
+    },
+    "8-minus": {
+      "budget": {
+        "measured": 0.0007101399976976452,
+        "terms": {
+          "arm": 0.0001572624197817129,
+          "body": 1.1676259630962008e-06,
+          "face": 0.0003803367847273337,
+          "mass": 0.00017137316722537748
+        }
+      },
+      "metrics": {
+        "angular_ratio": 0.00011014133131292958,
+        "inward": -7.629967095653225e-06,
+        "mass_ratio": -0.00020896081883470252,
+        "outward": 2.7503644608564454e-07,
+        "polar_outward": -7.08271405507227e-07,
+        "specific_angular_ratio": 0.0007101399976975342
+      }
+    },
+    "8-plus": {
+      "budget": {
+        "measured": 0.0007101399976979783,
+        "terms": {
+          "arm": 0.00015726241978172243,
+          "body": 1.167625963080114e-06,
+          "face": 0.00038033678472736143,
+          "mass": 0.00017137316722535753
+        }
+      },
+      "metrics": {
+        "angular_ratio": 0.0001101413313130406,
+        "inward": -7.629967095652791e-06,
+        "mass_ratio": -0.00020896081883492457,
+        "outward": 2.7503644608559033e-07,
+        "polar_outward": -7.082714055072508e-07,
+        "specific_angular_ratio": 0.0007101399976978673
+      }
+    }
+  },
+  "guide_minus_zero": {
+    "16-minus-control": {
+      "budget": {
+        "measured": -0.0020900755143060668,
+        "terms": {
+          "arm": -6.4337036885949404e-06,
+          "body": 0.0,
+          "face": -0.0020759394923596155,
+          "mass": -7.70231825768155e-06
+        }
+      },
+      "metrics": {
+        "angular_ratio": -0.00207833060387852,
+        "inward": -5.43403058493575e-07,
+        "mass_ratio": 7.672041951289899e-06,
+        "outward": -8.337448970900793e-07,
+        "polar_outward": 3.99294925953172e-09,
+        "specific_angular_ratio": -0.0020900755143059557
+      }
+    },
+    "16-minus-gravity": {
+      "budget": {
+        "measured": -0.002247091336768259,
+        "terms": {
+          "arm": -1.8057686590269156e-05,
+          "body": 7.45862801759177e-07,
+          "face": -0.0023398474318669094,
+          "mass": 0.0001100679188873327
+        }
+      },
+      "metrics": {
+        "angular_ratio": -0.0026255183236219004,
+        "inward": -5.105149799884343e-06,
+        "mass_ratio": -0.00013457250163884105,
+        "outward": -1.2369051491568526e-08,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": -0.002247091336768259
+      }
+    },
+    "16-plus-control": {
+      "budget": {
+        "measured": -0.0020900755143060668,
+        "terms": {
+          "arm": -6.433703688597759e-06,
+          "body": 0.0,
+          "face": -0.0020759394923596033,
+          "mass": -7.702318257685019e-06
+        }
+      },
+      "metrics": {
+        "angular_ratio": -0.00207833060387852,
+        "inward": -5.43403058493575e-07,
+        "mass_ratio": 7.672041951289899e-06,
+        "outward": -8.337448970901877e-07,
+        "polar_outward": 3.992949259538981e-09,
+        "specific_angular_ratio": -0.0020900755143059557
+      }
+    },
+    "16-plus-gravity": {
+      "budget": {
+        "measured": -0.0022470913367680367,
+        "terms": {
+          "arm": -1.8057686590272626e-05,
+          "body": 7.458628017514114e-07,
+          "face": -0.0023398474318669094,
+          "mass": 0.00011006791888731882
+        }
+      },
+      "metrics": {
+        "angular_ratio": -0.0026255183236216784,
+        "inward": -5.105149799884343e-06,
+        "mass_ratio": -0.00013457250163884105,
+        "outward": -1.2369051491622736e-08,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": -0.002247091336768259
+      }
+    },
+    "8-minus-control": {
+      "budget": {
+        "measured": -0.00640272258950747,
+        "terms": {
+          "arm": -9.935486329605038e-05,
+          "body": 0.0,
+          "face": -0.006424500271906511,
+          "mass": 0.00012113254569528099
+        }
+      },
+      "metrics": {
+        "angular_ratio": -0.006468623584832578,
+        "inward": -4.7416970757609925e-06,
+        "mass_ratio": -0.0001192746743454709,
+        "outward": -2.2952714649705427e-07,
+        "polar_outward": 7.08271405507227e-07,
+        "specific_angular_ratio": -0.006402722589507359
+      }
+    },
+    "8-minus-gravity": {
+      "budget": {
+        "measured": -0.005692582591809825,
+        "terms": {
+          "arm": 5.790755648566251e-05,
+          "body": 1.1676259630962008e-06,
+          "face": -0.006044163487179177,
+          "mass": 0.00029250571292065847
+        }
+      },
+      "metrics": {
+        "angular_ratio": -0.006358482253519648,
+        "inward": -1.2371664171414217e-05,
+        "mass_ratio": -0.0003282354931801734,
+        "outward": 4.5509299588590265e-08,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": -0.005692582591809825
+      }
+    },
+    "8-plus-control": {
+      "budget": {
+        "measured": -0.006402722589507581,
+        "terms": {
+          "arm": -9.935486329605992e-05,
+          "body": 0.0,
+          "face": -0.006424500271906497,
+          "mass": 0.00012113254569528012
+        }
+      },
+      "metrics": {
+        "angular_ratio": -0.006468623584832689,
+        "inward": -4.7416970757609925e-06,
+        "mass_ratio": -0.0001192746743454709,
+        "outward": -2.2952714649705427e-07,
+        "polar_outward": 7.082714055072508e-07,
+        "specific_angular_ratio": -0.006402722589507359
+      }
+    },
+    "8-plus-gravity": {
+      "budget": {
+        "measured": -0.005692582591809603,
+        "terms": {
+          "arm": 5.790755648566251e-05,
+          "body": 1.167625963080114e-06,
+          "face": -0.0060441634871791355,
+          "mass": 0.00029250571292063765
+        }
+      },
+      "metrics": {
+        "angular_ratio": -0.006358482253519648,
+        "inward": -1.2371664171413783e-05,
+        "mass_ratio": -0.00032823549318039547,
+        "outward": 4.5509299588536055e-08,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": -0.005692582591809492
+      }
+    }
+  },
+  "passed": true,
+  "prior_sha256": "c3ae28e9b985fcffe878f9695ddc29f988a9630bbce21b84bef2ab57e558b2be",
+  "reflection": {
+    "guide-16-control": {
+      "errors": {
+        "angular_ratio": 0.0,
+        "arm": 4.336808689942018e-19,
+        "body": 0.0,
+        "face": 9.540979117872439e-18,
+        "inward": 1.0842021724855044e-19,
+        "magnetic_ratio": 0.0,
+        "mass": 2.6020852139652106e-18,
+        "mass_ratio": 0.0,
+        "outward": 0.0,
+        "polar_outward": 7.701051502868688e-21,
+        "specific_angular_ratio": 0.0
+      },
+      "passed": true
+    },
+    "guide-16-gravity": {
+      "errors": {
+        "angular_ratio": 2.220446049250313e-16,
+        "arm": 5.204170427930421e-18,
+        "body": 7.508100044462118e-18,
+        "face": 2.7755575615628914e-17,
+        "inward": 0.0,
+        "magnetic_ratio": 0.0,
+        "mass": 0.0,
+        "mass_ratio": 0.0,
+        "outward": 4.0657581468206416e-20,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 0.0
+      },
+      "passed": true
+    },
+    "guide-8-control": {
+      "errors": {
+        "angular_ratio": 0.0,
+        "arm": 3.469446951953614e-18,
+        "body": 0.0,
+        "face": 0.0,
+        "inward": 0.0,
+        "magnetic_ratio": 0.0,
+        "mass": 0.0,
+        "mass_ratio": 0.0,
+        "outward": 0.0,
+        "polar_outward": 2.371692252312041e-20,
+        "specific_angular_ratio": 0.0
+      },
+      "passed": true
+    },
+    "guide-8-gravity": {
+      "errors": {
+        "angular_ratio": 2.220446049250313e-16,
+        "arm": 1.3877787807814457e-17,
+        "body": 3.9302328752599536e-19,
+        "face": 2.7755575615628914e-17,
+        "inward": 0.0,
+        "magnetic_ratio": 0.0,
+        "mass": 0.0,
+        "mass_ratio": 0.0,
+        "outward": 0.0,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 1.1102230246251565e-16
+      },
+      "passed": true
+    },
+    "zero-16-control": {
+      "errors": {
+        "angular_ratio": 0.0,
+        "arm": 3.2526065174565133e-18,
+        "body": 0.0,
+        "face": 2.168404344971009e-17,
+        "inward": 1.0842021724855044e-19,
+        "mass": 6.071532165918825e-18,
+        "mass_ratio": 0.0,
+        "outward": 1.0842021724855044e-19,
+        "polar_outward": 4.397498931485033e-22,
+        "specific_angular_ratio": 0.0
+      },
+      "passed": true
+    },
+    "zero-16-gravity": {
+      "errors": {
+        "angular_ratio": 0.0,
+        "arm": 8.673617379884035e-18,
+        "body": 2.574980159653073e-19,
+        "face": 2.7755575615628914e-17,
+        "inward": 0.0,
+        "mass": 1.3877787807814457e-17,
+        "mass_ratio": 0.0,
+        "outward": 1.3552527156068805e-20,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 0.0
+      },
+      "passed": true
+    },
+    "zero-8-control": {
+      "errors": {
+        "angular_ratio": 1.1102230246251565e-16,
+        "arm": 6.071532165918825e-18,
+        "body": 0.0,
+        "face": 1.3877787807814457e-17,
+        "inward": 0.0,
+        "mass": 8.673617379884035e-19,
+        "mass_ratio": 0.0,
+        "outward": 0.0,
+        "polar_outward": 4.743384504624082e-20,
+        "specific_angular_ratio": 0.0
+      },
+      "passed": true
+    },
+    "zero-8-gravity": {
+      "errors": {
+        "angular_ratio": 2.220446049250313e-16,
+        "arm": 1.3877787807814457e-17,
+        "body": 1.6479873021779667e-17,
+        "face": 6.938893903907228e-17,
+        "inward": 4.336808689942018e-19,
+        "mass": 2.0816681711721685e-17,
+        "mass_ratio": 2.220446049250313e-16,
+        "outward": 5.421010862427522e-20,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 4.440892098500626e-16
+      },
+      "passed": true
+    }
+  },
+  "revision": "37f04ba34a9713877fd9e3a609aed356a75b8594"
+}

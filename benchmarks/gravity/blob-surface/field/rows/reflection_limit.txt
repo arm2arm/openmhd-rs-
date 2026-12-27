@@ -1,0 +1,6 @@
+test_reflection_limit (__main__.Contrast.test_reflection_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

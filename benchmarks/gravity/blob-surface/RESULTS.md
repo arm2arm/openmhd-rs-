@@ -153,6 +153,13 @@ profile at different centroids changes the initial discrete moment.
 The surface term includes the full numerical momentum flux. It does
 not isolate magnetic stress or establish a converged braking rate.
 
+In the [field pairs](field/RESULTS.md) at the same clock, the
+zero-field self-gravitating core gained 0.285% on 8³ and 4.777%
+on 16³ in specific angular momentum. Adding the field reduced
+those changes by 0.569 and 0.225 percentage points. The difference
+between the gravity-on and gravity-off field effects changed sign
+under refinement.
+
 Run `python3 -B specific.py | cmp - grid/specific.json` in this
 directory to reproduce the [signed decomposition](grid/specific.json).
 The [reader](specific.py) first verifies the original comparison,
