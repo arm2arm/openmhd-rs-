@@ -61,7 +61,7 @@ CAMPAIGNS = {
     'benchmarks/cosmology/coupled-box/material/crossing/paired/controls/provenance.json': {
         'pac27p': (9, 'Paired')},
     'benchmarks/cosmology/coupled-box/material/crossing/paired/rows/provenance.json': {
-        'pac27r98': (2, None)},
+        'pac27r98': (2, None), 'pac27r128': (2, None)},
     'benchmarks/discs/sheet-onset/balanced/square/first-controls/provenance.json': {
         'sqf27p': (8, 'Square')},
     'benchmarks/discs/sheet-onset/balanced/square/controls/provenance.json': {

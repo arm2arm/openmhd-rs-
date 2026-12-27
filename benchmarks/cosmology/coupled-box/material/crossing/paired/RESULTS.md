@@ -67,8 +67,34 @@ The pair identity constrains mass-weighted K, allowing these
 differences in thermal work. Neither clock had a particle reversal
 before this endpoint.
 
-The [next two submissions](launch-128.json) follow the same release
-rule. The [original iteration stop](../RESULTS.md#the-final-group-stopped-at-the-iteration-limit)
+## First reversals and the effect of flank selection
+
+The [next two runs](launch-128.json) reached a = 0.460504. Both
+passed the [engineering checks](through-128.json), including every
+earlier step byte for byte. Interpolated central particle reversal
+occurred at a = 0.43384693 and 0.43384685. In the interval from
+step 197 to 256 on clock 384, the direct change in the K source
+was +0.038978 and the live response was −0.009404. The original
+64-layer result exceeded the paired value by 0.000503.
+
+On each side the native 128-layer samples admitted a common jump
+at all 60 boundaries on clock 384 and all 119 on clock 768 after
+a = 0.4. This included 25 and 50 samples after particle reversal.
+When both clocks used the [same four physical intervals](../refine/WIDTHS.md)
+as the 64-layer calculation, entropy ruled out a common jump at
+**all 60 shared epochs per side** for both entropy averages.
+
+For clock 768 the median signed lower bound on the entropy gap
+was −12.36% on the native flanks, +27.13% with the equation of
+state on the shared intervals and +27.29% with mean log entropy
+on those intervals. A positive gap rules out a jump. A negative
+gap alone cannot establish one. With the equation of state the gap
+fell at all 36 epochs with a defined value in both versions. The
+other 24 original samples lacked separated flanks or compatible jumps.
+The [final pair of workflows](launch-192.json) continues the same
+check through a = 0.625.
+
+The [original iteration stop](../RESULTS.md#the-final-group-stopped-at-the-iteration-limit)
 and the [failed jump measurements](../refine/RESULTS.md) remain
 on record.
 
@@ -81,3 +107,4 @@ directly from the saved states. It compares scalar and vector gravity
 and checks both native and compressed digests.
 
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B paired.py rows --through 98
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B paired.py rows --through 128

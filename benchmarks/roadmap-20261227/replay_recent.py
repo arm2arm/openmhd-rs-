@@ -518,6 +518,7 @@ def paired_material(last, full):
     launches = {
         98: "b9eae0f3f620b197e75f9d1672b732858f5087b877e3c9be54fba271038498ec",
         128: "e7490d1cc7d83945d04241eaa3732485395150d1c007f20fcdd9d43279f62818",
+        192: "6ba6a9fa26ecc8763c86493bfb85be7220e161c85d6f55bf27a9537489e9f487",
     }
     meta = json.loads((folder/"rows/provenance.json").read_bytes())
     prerequisite, previous = "../refine/through-98.json", None
@@ -1368,7 +1369,7 @@ if __name__ == "__main__":
                           archived_profiles=archived_profiles(args.volume_fft),
                           softening_launch=softening_launch(args.volume_fft),
                           gas_blast=gas_blast("16", args.volume_fft),
-                          paired_material=paired_material(98, args.material_paths),
+                          paired_material=paired_material(128, args.material_paths),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("32"), tube_launch=tube_launch(),
