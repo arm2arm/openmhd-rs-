@@ -1,0 +1,6 @@
+test_zero_and_infeasible (__main__.Common.test_zero_and_infeasible) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

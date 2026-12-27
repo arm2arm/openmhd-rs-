@@ -1156,8 +1156,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   the smallest common impulse passed all 12 scaled cases. It dissipated
   1.18 to 1.97 times the deficit. Heating fell on refinement with
   limited linear reconstruction and peaked at 16³ with Drift.
-  Establish convergence of the added heating
-  before a longer evolution or a common 3D potential test. Verify momentum,
+  In the [16³ to 64³ refinement](../benchmarks/cosmology/coupled-box/common-viscosity/refinement/README.md)
+  all 24 cases passed entropy and work checks. Both reconstructions
+  added less heat on finer grids. Drift passed the clock test. Limited
+  linear failed at 16³. Resolve that failure before a longer evolution
+  or a common 3D potential test. Verify momentum,
   energy, local entropy, central heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
