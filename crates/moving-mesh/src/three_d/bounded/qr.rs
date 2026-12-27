@@ -7,6 +7,7 @@ mod number;
 #[cfg(test)]
 mod tests;
 pub mod weighted;
+mod witness;
 
 pub use decision::{Metrics, Verdict};
 pub use directed::{Endpoint, Interval};
