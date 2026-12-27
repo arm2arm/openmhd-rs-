@@ -1,0 +1,6 @@
+test_extent_records (__main__.Extent.test_extent_records) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
