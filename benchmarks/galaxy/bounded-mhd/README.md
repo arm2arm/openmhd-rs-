@@ -316,3 +316,17 @@ attempt succeeds.
 <!-- replay: python3 retry_records.py preflight -->
 
 The retry preflight verified six failed attempts in four maps and 36 control names.
+
+The [complete retry archive](records/retry-controls.json.xz) has SHA-256
+`3f3dc8655e455484c2e5c68fe809d29c238883d55a6c38806042d788a86006e5`.
+Two interrupted uploads resumed in their original workflows. One
+interrupted download required a second request for the receipt. Each
+case ran once.
+
+<!-- replay: python3 retry_records.py controls -->
+
+All six valid retry controls and 30 intended rejections gave their registered outcomes.
+
+The two structural guards now cover the registered failed exports and
+failed attempts in successful retries. This leaves the final map,
+compiled path, reverse peers and numerical comparisons to check separately.
