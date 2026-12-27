@@ -1,0 +1,150 @@
+{
+  "python": "3.12.13",
+  "machine": "arm64",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pillow": "13.0.0"
+  },
+  "source_sha256": {
+    "stellar-winds/dust.py": "715946fdee6782ec1814ba1b5358c4e2d968072a3a094bcbe550b0bd8b68a5bf",
+    "stellar-winds/light.py": "75c8cdda533773664819b73efaa530b82473bce640921dfa6219ecfe7a5562db",
+    "stellar-winds/measure.py": "9988a1135685fbac17873070115f8dbf6ba85789f669a686b220400cd9d0418b",
+    "stellar-winds/sightlines.py": "41400de85ad5eed91f28b736acff8599837cc2a5624da17e9f726eb7a9b24754",
+    "stellar-winds/starlight.py": "4b022ae539d0cacc9645625cf13375d6c06bc797ac37a2d48e3678497b09545c",
+    "stellar-winds/drawing.py": "56776e7b5041e73eb11f98cac7b9ad52946400b871b14c74da9713e717c474c2",
+    "bar/orbits.py": "3fd9b2643e5d88e45ec26d58630c7fdf5a6d29d30609eb0e6616f4b922dd3bf4",
+    "stellar-winds/photometry/common.py": "42f73bcc063e689899c346f4baa4076e149709bd08e05b83ac25b541355cf7e5",
+    "stellar-winds/photometry/inputs.py": "6fda21cf4e2e6584bba782da2dcce3c781260f229da0f9ab896c68cf75622a22",
+    "stellar-winds/photometry/spiral.py": "b2bc4a5cabf877d523026766462ef5b297a470e5c9fbb44a805924d10e51c33f"
+  },
+  "input_sha256": {
+    "g.dat": "238edfa6c0a4cb2f643621be2fb45488f15f92f626995469ac493ae44abca3f3",
+    "r.dat": "088496c1c911b23897cd71e61c9f76bde15541bd65c0132c51baccd0e4170df4",
+    "i.dat": "62291bba0281c534ded1da20e0685bc7fd131af637ef48621b53dce588928e82",
+    "ngc3184.csv": "7000aceeb00f92c0a9803afcd7d633217f217820242ee6753a98b3ac6b2270a9",
+    "bc03.tar.gz": "d7b51afa4749591d23bb7af0cfb08acc042ed1523661581d0cffa01c603dcd7b",
+    "mw31.dat": "b56680cc38b85f051f20c4405303e8c480cc9bec714fd5ba722a257a40ae840c",
+    "evidence.json": "9dcbcaf34648d309de7e61cf798f6d4e1b04f9f7ab7cf1954774f180147a9cc5",
+    "kinetic/restart.bin": "b7394b7eae4f1db745de81d74e25a03f4a4568bbad960c72a65edccc5c561138",
+    "kinetic/frame-0100.bin": "bf741cfba121d2174974e4334b11423889a7663d404943f56de6d3a8b1c465ad",
+    "kinetic/kinetic.tsv": "53c6824293f174e3dead55b846f257671a084d4fe2339e15e8ea7bf0f2d66669",
+    "thermal/restart.bin": "e6d14df465ce882f329b248ba7146eb1e9208261dca59aa6e71adaa0eb89a75e",
+    "thermal/frame-0100.bin": "9fdc889b5ddd02ff2b7db77bb67a15efef90381b6ffb479d9e31b51702bde21d",
+    "thermal/thermal.tsv": "ebdf80debd773ee646cfd89dbf9d8daafb50667bf9fc430dcce665270ed584e6"
+  },
+  "distance_Mpc": 8.6,
+  "redshift": 0.001979035776810636,
+  "axis_ratio": 0.9324324324324325,
+  "seeing_fwhm_arcsec": 1.4,
+  "time_Myr": 500,
+  "colours": [
+    "g-r",
+    "r-i"
+  ],
+  "aperture_arcsec": [
+    6,
+    192
+  ],
+  "gradient_arcsec": [
+    24,
+    192
+  ],
+  "cases": {
+    "kinetic": {
+      "gas_cells": 16879,
+      "dusty_cells": 7423,
+      "dust_msun": 13885657.721649408,
+      "max_relative_volume_error": 5.951779336044183e-08,
+      "max_column_check_Msun_kpc2": 2.3283064365386963e-10,
+      "stars": 115381,
+      "tau550_max": 7.7964509982261925
+    },
+    "thermal": {
+      "gas_cells": 18434,
+      "dusty_cells": 6849,
+      "dust_msun": 11507837.35788297,
+      "max_relative_volume_error": 5.9045742517582767e-08,
+      "max_column_check_Msun_kpc2": 4.656612873077393e-10,
+      "stars": 113590,
+      "tau550_max": 22.858578459358785
+    }
+  },
+  "summary": {
+    "NGC3184": {
+      "colours_mag": [
+        0.49920234350874226,
+        0.28263804674086956
+      ],
+      "gradient_mag_kpc": [
+        -0.027981659762203147,
+        -0.015024635044729588
+      ],
+      "colour_error_mag": [
+        0.004611477506119487,
+        0.004792522845276523
+      ],
+      "gradient_error_mag_kpc": [
+        0.004189114921165103,
+        0.004848116314670265
+      ]
+    },
+    "kinetic_direct": {
+      "colours_mag": [
+        0.6095140950559758,
+        0.3383016327286792
+      ],
+      "gradient_mag_kpc": [
+        -0.018478382065705738,
+        -0.014588634788621544
+      ],
+      "minus_observed_colours_mag": [
+        0.1103117515472335,
+        0.05566358598780963
+      ],
+      "minus_observed_gradient_mag_kpc": [
+        0.00950327769649741,
+        0.0004360002561080434
+      ]
+    },
+    "kinetic_intrinsic": {
+      "colours_mag": [
+        0.485718513274378,
+        0.26435025473614926
+      ],
+      "gradient_mag_kpc": [
+        0.007844619241248975,
+        0.002178081300444052
+      ]
+    },
+    "thermal_direct": {
+      "colours_mag": [
+        0.6130683845768492,
+        0.33279934383704635
+      ],
+      "gradient_mag_kpc": [
+        -0.008457624907997303,
+        -0.011117456442786508
+      ],
+      "minus_observed_colours_mag": [
+        0.11386604106810694,
+        0.05016129709617678
+      ],
+      "minus_observed_gradient_mag_kpc": [
+        0.019524034854205844,
+        0.0039071786019430794
+      ]
+    },
+    "thermal_intrinsic": {
+      "colours_mag": [
+        0.4945008772723025,
+        0.2671650361133743
+      ],
+      "gradient_mag_kpc": [
+        0.014639360073588754,
+        0.004141004418783133
+      ]
+    }
+  }
+}
