@@ -188,3 +188,70 @@ the new cgroup limit, keeping every physical comparison intact.
 <!-- replay: python3 frame_report.py --scheduling -->
 
 The 12 GiB preflight reproduced the original inventory. Both frame requests retain every input file.
+
+## Both layered starts failed on 27 December 2026
+
+Both 12 GiB workflows reached the scientific decision at time zero. Each
+selected one test, returned status 101 for the rejected frame and verified
+that its original checkpoint was unchanged. The [paired archive](layered/frames.json)
+includes the successful preflight, both receipts and both full measurement logs.
+Run `python3 -B frame_report.py` here to check that evidence without a simulation.
+The minimum, median and maximum below count real owners in the two-ring
+support within four local cell lengths. The split and merge columns count
+candidates before conflicts. Neither operation took place.
+
+<!-- replay: python3 frame_report.py -->
+
+Both original checkpoints are distinct. All nine physical digests and both reports agree.
+
+| Population | Cells | Minimum | Median | Maximum | Above 256 | Merge candidates | Split candidates |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| disc | 2,181,464 | 20 | 60 | 237 | 0 | 2,140,571 | 32 |
+| atmosphere | 403,775 | 18 | 85 | 315 | 849 | 308,814 | 12,421 |
+
+The relative box volume error is 3.35e-14. The largest h ratio across the disc boundary is 2.849.
+The adaptation candidates contain 99.558% of the analytic magnetic energy.
+There are 0 diameter violations and 0 unresolved diameter bounds.
+Failed curl fits total 7.
+- stencil exceeds capacity (7)
+
+| Field | Peak (μG) | Max magnetic / thermal pressure | Max in atmosphere | Gradient divergence | Face divergence |
+|:---|---:|---:|---:|---:|---:|
+| analytic | 0.0999653 | 0.000821828 | 0 | 0.00750717 | 0.000167416 |
+| fit | 0.14392 | 1.324 | 1.324 | 0.0797297 | 0.0261977 |
+
+Vector L1 is 0.109573, energy ratio 1.01934 and atmospheric energy relative to the analytic total 0.00437678.
+Both frame-zero checks FAIL on `atmosphere_over`, `failed_fits`, `fit_peak_uG`, `fit_pressure_ratio`, `vector_l1`.
+
+The sampled peak is within 1% of the requested 0.1 μG. The recovered
+peak is 44% high. The largest ratio of magnetic to thermal pressure
+occurs in the atmosphere, where the analytic field vanishes. It exceeds
+unity even though the total spurious magnetic energy there is below
+the 1% limit. The two divergence columns give the integrated, volume-
+weighted absolute gradient trace and the flux of a shared arithmetic
+face field, each scaled locally by the cube root of the cell volume
+and normalized by the volume integral of field magnitude.
+
+**Filling seven missing curls alone cannot rescue this field.** The
+[owner census](../../../../crates/galaxy-sim/src/magnetic/resolution/support.rs)
+and [diagnostic curl](../../../../crates/galaxy-sim/src/magnetic/resolution.rs)
+use the same two rings, physical centroids and radius. All capacity
+failures must be in the atmosphere because the disc maximum is 237.
+The seven missing values are set to zero solely for this failed report.
+Zero is the analytic value at each of those sites, so each already
+contributes zero to the vector error. Its denominator uses the analytic
+field alone. Holding the successful fits fixed, any replacement leaves
+the relative L1 at least 0.109573, above the 0.1 limit. The peak and
+maximum pressure ratio also cannot decrease. The divergence and energy
+figures describe the partial field only.
+
+The full geometry check includes zero-potential neighbourhoods that
+the curl calculation can skip. The two failure counts therefore answer
+different questions. The archive has counts, without positions of the
+largest errors or a separate active-support census. It cannot identify
+the cause from those counts alone. Locate the excessive supports, peak
+and pressure offenders and partition the vector error by radius, height
+and population before choosing another spacing. Also check how the
+layer could survive adaptation given its energy overlap with candidates.
+Keep the same field, support capacity and thresholds. Neither matched
+hydrodynamic control nor magnetic evolution advanced on this mesh.

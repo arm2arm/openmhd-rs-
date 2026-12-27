@@ -94,6 +94,9 @@ The revised disc sample has 2,181,464 sites and preserves all 1,275,000
 stars and dark matter particles. After the first atmosphere proposal
 exhausted its site budget, the [volume-based rule](VOLUME_GRADE.md)
 placed 403,775 atmospheric sites. The [paired Voronoi and field
-screen](LAYERED_FRAME.md) checks those 2,585,239 gas sites before either
-matched control or magnetic evolution. Site generation alone does not
-establish resolution.
+screen](LAYERED_FRAME.md) rejected both starts. All nine physical
+digests agree across modes. In each mesh 849 atmospheric cells exceed
+the 256-owner limit. Seven curl fits fail. Even with zero error assigned
+to those seven, the recovered peak is 0.14392 μG, the maximum magnetic
+to thermal pressure ratio is 1.324 and the relative vector error is
+10.96%. Both revised hydro controls and both magnetic runs remain on hold.
