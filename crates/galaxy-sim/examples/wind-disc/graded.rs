@@ -146,16 +146,34 @@ pub(super) fn inspect(case: &str, from: &Path) -> Result<()> {
         return Err("assembly changed the supplied fivefold sample".into());
     }
     let settings = old.settings;
+    let legacy_ids = old.names[..count].to_vec();
     drop(old);
     let stars = Stars::with_wind(SEED, settings.cell_mass, model)?;
     gas.floor = stars.floor();
     let s = System::new(settings, Some(stars), gas, bodies)?;
-    if bodies_hash(s.bodies()) != body_hash {
-        return Err("changed bodies during initialization".into());
+    if bodies_hash(s.bodies()) != body_hash || s.names[..count] != legacy_ids {
+        return Err("changed bodies or disc identities during initialization".into());
     }
     geometry(&s, count)?;
     let seed = Toroidal::new(9., 0.125, 0.1)?;
     let (samples, stats) = seed.sample(&s)?;
+    let mut field = Sha256::new();
+    let mut atmosphere = Sha256::new();
+    let mut contaminated = 0;
+    for (i, sample) in samples.iter().enumerate() {
+        let id = sample.id.entity();
+        field.update(id.namespace().to_le_bytes());
+        field.update(id.counter().to_le_bytes());
+        hash_values(&mut field, sample.a.into_iter().chain([sample.phi]));
+        if i >= count {
+            hash_values(&mut atmosphere, s.gas.sites[i]);
+            let (_, b) = seed.at(s.gas.center(i).map(|p| p - 250.));
+            contaminated += usize::from(b != [0.; 3]);
+        }
+    }
+    println!("field_sha256 {:x}", field.finalize());
+    println!("atmosphere_sha256 {:x}", atmosphere.finalize());
+    println!("analytic_ambient_nonzero {contaminated}");
     let input = Sha256::digest(s.to_bytes()).into();
     let support = initial::print_support(&s, &samples, &input);
     // Keep diagnostics even on a rejected geometry. No evolution is exposed.
@@ -166,7 +184,8 @@ pub(super) fn inspect(case: &str, from: &Path) -> Result<()> {
     resolution?;
     if !((stats.peak * tesla() / 1e-11 - 1.).abs() <= 0.01
         && stats.max_pressure_ratio < 1.
-        && stats.ambient_pressure_ratio == 0.)
+        && stats.ambient_pressure_ratio == 0.
+        && contaminated == 0)
     {
         return Err("analytic field clearance or pressure".into());
     }
