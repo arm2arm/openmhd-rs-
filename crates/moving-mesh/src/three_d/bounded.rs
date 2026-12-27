@@ -5,6 +5,7 @@ use super::{Boundary3, BoundaryPatch3, Domain3, GeometryError3, Vec3, exact::D};
 use galaxy_types::CellId;
 use std::collections::{BTreeMap, BTreeSet};
 
+pub mod qr;
 pub mod trace;
 
 /// One cell in a single fixed geometry. Lengths use the box coordinates.
