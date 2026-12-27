@@ -76,3 +76,16 @@ only the serial symbolic stage before normalization and QR.
 
 The fit tree matches `92dfb616`. The basis, constraints, direct controls
 and specification match the original inventory and freeze pins.
+
+## Addendum · 27 December 2026 UTC
+
+**Both holds are lifted for `21e425e5b7219b8d55b81b05ea64b0ef7dab44fc`.**
+The [revised helper](../../../crates/moving-mesh/src/three_d/bounded/trace/tests.rs#L52-L62)
+requires every nonzero coefficient to retain its exact sign, exponent
+and limbs through the binary64 round trip. This closes the rounding gap
+in `vector_wall` and `scalar_corner`. The kernel, literals and seven test
+names are unchanged. All seven may use the same locked Linux release
+library test executable after its own successful immutable preflight,
+one REANA workflow per exact name. Revised test source SHA-256
+`12e281b52bbcc7d6f97c745e42d8f40870fac35c349a2fb5950b36cb8fdcace3`.
+Source inspection only. No build, preflight or test was run here.
