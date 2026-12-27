@@ -56,10 +56,18 @@ fn measure(n: usize, side: usize, correction: InductionCorrection3) -> Result<()
     )?;
     let screen = &gas.epoch.screen;
     screen.complete()?;
-    if correction == InductionCorrection3::LongestSideResidual {
+    if matches!(
+        correction,
+        InductionCorrection3::LongestSideResidual | InductionCorrection3::RectangularResidual
+    ) {
         let bytes = gas.checkpoint_bytes(b"rectangular strip")?;
         let (copy, metadata) = PeriodicMhd3::from_checkpoint(&bytes)?;
         assert_eq!(copy.induction_correction(), correction);
+        assert_eq!(
+            gas.has_fourier_candidate(),
+            correction == InductionCorrection3::RectangularResidual
+        );
+        assert_eq!(copy.has_fourier_candidate(), gas.has_fourier_candidate());
         assert_eq!(metadata, b"rectangular strip");
         assert_eq!(
             copy.induction_screen_scales(),
@@ -164,6 +172,11 @@ fn measure(n: usize, side: usize, correction: InductionCorrection3) -> Result<()
     }
     assert_eq!(gas.time(), 0.);
     Ok(())
+}
+
+#[test]
+fn rectangular_strip_restart_and_screen_scale() -> Result<()> {
+    measure(16, 4, InductionCorrection3::RectangularResidual)
 }
 
 #[test]

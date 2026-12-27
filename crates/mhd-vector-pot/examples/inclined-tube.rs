@@ -19,7 +19,6 @@ mod faces;
 const N: u32 = 16;
 const SHORT: usize = 64;
 const CROSSING: usize = 1024;
-const DT: f64 = 1. / 1024.;
 const FLOW: Vec3 = [1., 1., 2.];
 const BOOST: Vec3 = [2., -1., 0.5];
 const SCALE: f64 = 1e-3;
@@ -39,20 +38,20 @@ fn potential([x, y, z]: Vec3) -> Vec3 {
     [-a, 0., 2. * a]
 }
 
-fn initialize(motion: &str, methods: CoupledMethods3) -> Result<PeriodicMhd3> {
+fn initialize(n: u32, motion: &str, methods: CoupledMethods3) -> Result<PeriodicMhd3> {
     let (mesh, velocity) = match motion {
         "seed" | "fixed" => ([0.; 3], FLOW),
         "comoving" => (FLOW, FLOW),
         "boost" => (BOOST, std::array::from_fn(|k| FLOW[k] + BOOST[k])),
         _ => return Err("select seed, fixed, comoving or boost".into()),
     };
-    let sites = (0..2 * N.pow(3))
+    let sites = (0..2 * n.pow(3))
         .map(|i| {
             let entity = format!("{:016x}{i:016x}", 609_u64).parse()?;
             Ok(Generator3 {
                 id: CellId::new(entity),
-                position: [i % N, (i / N) % N, i / (N * N)]
-                    .map(|j| (f64::from(j) + 0.5) / f64::from(N)),
+                position: [i % n, (i / n) % n, i / (n * n)]
+                    .map(|j| (f64::from(j) + 0.5) / f64::from(n)),
                 winding: Image3::ZERO,
             })
         })
@@ -74,7 +73,7 @@ fn initialize(motion: &str, methods: CoupledMethods3) -> Result<PeriodicMhd3> {
         methods,
         |g, owner| {
             let cell = g.cell(owner)?;
-            if cell.volume != f64::from(N).powi(-3) || cell.centroid_offset != [0.; 3] {
+            if cell.volume != f64::from(n).powi(-3) || cell.centroid_offset != [0.; 3] {
                 return Err("expected regular cubic Voronoi cells".into());
             }
             // The constructor adds the energy of the discrete curl once.
@@ -118,15 +117,34 @@ fn snapshot(out: &mut impl Write, sim: &PeriodicMhd3, step: usize) -> Result<()>
     Ok(())
 }
 
-fn run(motion: &str, crossing: bool, experiment: Option<faces::Case>) -> Result<()> {
-    let methods = experiment.map_or_else(faces::baseline, |case| case.methods);
-    let mut sim = initialize(motion, methods)?;
+fn run(
+    motion: &str,
+    crossing: bool,
+    experiment: Option<faces::Case>,
+    rectangular: Option<u32>,
+) -> Result<()> {
+    let n = rectangular.unwrap_or(N);
+    let mut methods = experiment.map_or_else(faces::baseline, |case| case.methods);
+    if rectangular.is_some() {
+        methods.correction = InductionCorrection3::RectangularResidual;
+    }
+    let mut sim = initialize(n, motion, methods)?;
     if sim.face_reconstruction() != methods.face || sim.induction_correction() != methods.correction
     {
         return Err("unmatched tube method".into());
     }
     let mut out = io::BufWriter::new(io::stdout().lock());
+    let dt = 1. / (64. * f64::from(n));
     let (steps, cadence) = match (motion, crossing, experiment) {
+        (_, false, None) if rectangular.is_some() => {
+            if !sim.has_fourier_candidate() {
+                return Err("missing rectangular Fourier plan".into());
+            }
+            (
+                if motion == "seed" { 0 } else { 4 * n as usize },
+                if n == 16 { 8 } else { 64 },
+            )
+        }
         ("fixed", false, Some(case)) => (case.steps, SHORT),
         (_, _, Some(_)) => return Err("face comparison requires fixed generators".into()),
         ("seed", false, None) => (0, 8),
@@ -134,22 +152,27 @@ fn run(motion: &str, crossing: bool, experiment: Option<faces::Case>) -> Result<
         (_, false, None) => (SHORT, 8),
         (_, true, None) => (CROSSING, SHORT),
     };
-    if let Some(case) = experiment {
-        writeln!(out, "INCLINED_FACES_V1 {} {N} {steps} {DT:.17e}", case.name)?;
+    if rectangular.is_some() {
+        writeln!(
+            out,
+            "INCLINED_RECTANGULAR_V1 {motion} {n} {steps} {dt:.17e}"
+        )?;
+    } else if let Some(case) = experiment {
+        writeln!(out, "INCLINED_FACES_V1 {} {N} {steps} {dt:.17e}", case.name)?;
     } else {
-        writeln!(out, "INCLINED_TUBE_V1 {motion} {N} {steps} {DT:.17e}")?;
+        writeln!(out, "INCLINED_TUBE_V1 {motion} {N} {steps} {dt:.17e}")?;
     }
     snapshot(&mut out, &sim, 0)?;
     for step in 1..=steps {
-        if DT > sim.timestep_limit() {
+        if dt > sim.timestep_limit() {
             return Err("registered step exceeds CFL limit".into());
         }
         let (report, jumps) = if experiment.is_some() {
             let first = faces::measure(sim.primitives())?;
-            let (report, predictor) = sim.step_with_predictor(DT)?;
+            let (report, predictor) = sim.step_with_predictor(dt)?;
             (report, Some([first, faces::predicted(&predictor)?]))
         } else {
-            (sim.step(DT)?, None)
+            (sim.step(dt)?, None)
         };
         for (stage, row) in [report.predictor, report.corrector].iter().enumerate() {
             writeln!(
@@ -161,6 +184,13 @@ fn run(motion: &str, crossing: bool, experiment: Option<faces::Case>) -> Result<
                 row.max_gcl_residual,
                 row.solve.true_residual
             )?;
+            if rectangular.is_some() {
+                writeln!(
+                    out,
+                    "F {step} {stage} {} {:.17e}",
+                    row.solve.iterations, row.solve.rhs_norm
+                )?;
+            }
             if let Some(pair) = &jumps {
                 let (jump, weight, count) = pair[stage];
                 let fallback = report.face_reconstruction_fallbacks[stage];
@@ -179,14 +209,29 @@ fn run(motion: &str, crossing: bool, experiment: Option<faces::Case>) -> Result<
     Ok(())
 }
 
+fn rectangle(motion: &str, n: &str) -> Result<u32> {
+    match (motion, n) {
+        ("fixed" | "comoving" | "boost" | "seed", "16" | "32") => Ok(n.parse()?),
+        _ => Err("expected rectangular seed|fixed|comoving|boost 16|32 THREADS".into()),
+    }
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [verb, motion, n, threads] = args.as_slice()
+        && verb == "rectangular"
+    {
+        let n = rectangle(motion, n)?;
+        return moving_mesh::parallel::with_threads(threads.parse()?, || {
+            run(motion, false, None, Some(n))
+        })?;
+    }
     if let [verb, name, steps, threads] = args.as_slice()
         && verb == "faces"
     {
         let case = faces::Case::parse(name, steps)?;
         return moving_mesh::parallel::with_threads(threads.parse()?, || {
-            run("fixed", false, Some(case))
+            run("fixed", false, Some(case), None)
         })?;
     }
     let (motion, threads, crossing) = match args.as_slice() {
@@ -194,12 +239,29 @@ fn main() -> Result<()> {
         [motion, threads, flag] if flag == "--crossing" => (motion, threads, true),
         _ => return Err("expected seed|fixed|comoving|boost THREADS [--crossing] or faces PROFILE 64|512 THREADS".into()),
     };
-    moving_mesh::parallel::with_threads(threads.parse()?, || run(motion, crossing, None))?
+    moving_mesh::parallel::with_threads(threads.parse()?, || run(motion, crossing, None, None))?
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn registered_rectangular_inputs() {
+        for motion in ["fixed", "comoving", "boost", "seed"] {
+            for n in [16, 32] {
+                assert_eq!(rectangle(motion, &n.to_string()).unwrap(), n);
+            }
+        }
+        for (motion, n) in [
+            ("fixed", "8"),
+            ("moving", "16"),
+            ("seed", "64"),
+            ("boost", "016"),
+        ] {
+            assert!(rectangle(motion, n).is_err());
+        }
+    }
 
     #[test]
     fn tube_periods_axis_and_return() {

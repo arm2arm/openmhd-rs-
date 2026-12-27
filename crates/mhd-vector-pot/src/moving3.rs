@@ -241,6 +241,10 @@ pub enum InductionCorrection3 {
     RefineResidual,
     /// Scale the normal-matrix screen by the squared cell-to-box length ratio.
     MeshScaledResidual,
+    /// Same two-pass equations and volume scale. Also try a direct Fourier
+    /// solve when the uniform lattice has different counts along its axes.
+    /// Each candidate must pass the full sparse residual check.
+    RectangularResidual,
     /// Two residual passes, with (cell volume)^(2/3) divided by the square
     /// of the longest periodic length. Opt in for rectangular domains.
     LongestSideResidual,
@@ -258,6 +262,7 @@ impl InductionCorrection3 {
         matches!(
             self,
             Self::MeshScaledResidual
+                | Self::RectangularResidual
                 | Self::LongestSideResidual
                 | Self::MeshScaledResidualOnePass
                 | Self::MeshScaledResidualLattice
@@ -1906,6 +1911,12 @@ impl PeriodicMhd3 {
 
     pub fn induction_correction(&self) -> InductionCorrection3 {
         self.methods.correction
+    }
+
+    /// Is a direct Fourier candidate available on the current accepted geometry?
+    /// A failed sparse residual check still falls back to conjugate gradients.
+    pub fn has_fourier_candidate(&self) -> bool {
+        self.epoch.screen.uses_fourier()
     }
 
     /// Multipliers applied to the normal diagonal on the accepted geometry,

@@ -318,6 +318,7 @@ impl ScreenedCurl {
                 &operator.rows[0],
                 &operator.volumes,
                 operator.diagonal[0].map(|d| d * scales[0]),
+                method == InductionCorrection3::RectangularResidual,
             );
         }
         Ok(operator)

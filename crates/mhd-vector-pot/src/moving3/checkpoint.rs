@@ -37,6 +37,7 @@ const MESH_SCALED_ONE_PASS_FORMAT: u64 = 0x4d32_4333_0000_001a;
 const MESH_SCALED_LATTICE_FORMAT: u64 = 0x4d32_4333_0000_001b;
 /// A complete image in one of the formats above and the earlier projections.
 const EARLIER_PROJECTIONS_FORMAT: u64 = 0x4d32_4333_0000_001c;
+const RECTANGULAR_RESIDUAL_FORMAT: u64 = 0x4d32_4333_0000_001e;
 const LONGEST_SIDE_RESIDUAL_FORMAT: u64 = 0x4d32_4333_0000_001d;
 pub(super) const RECORD_BYTES: usize = 20 * 8;
 
@@ -335,6 +336,7 @@ impl PeriodicMhd3 {
             InductionCorrection3::RefineResidual => w.u64(REFINED_CORRECTION_FORMAT),
             InductionCorrection3::MeshScaledResidual => w.u64(MESH_SCALED_RESIDUAL_FORMAT),
             InductionCorrection3::LongestSideResidual => w.u64(LONGEST_SIDE_RESIDUAL_FORMAT),
+            InductionCorrection3::RectangularResidual => w.u64(RECTANGULAR_RESIDUAL_FORMAT),
             InductionCorrection3::MeshScaledResidualOnePass => w.u64(MESH_SCALED_ONE_PASS_FORMAT),
             InductionCorrection3::MeshScaledResidualLattice => w.u64(MESH_SCALED_LATTICE_FORMAT),
         }
@@ -464,6 +466,7 @@ impl PeriodicMhd3 {
                 InductionCorrection3::MeshScaledResidualLattice => MESH_SCALED_LATTICE_FORMAT,
                 InductionCorrection3::MeshScaledResidualOnePass => MESH_SCALED_ONE_PASS_FORMAT,
                 InductionCorrection3::LongestSideResidual => LONGEST_SIDE_RESIDUAL_FORMAT,
+                InductionCorrection3::RectangularResidual => RECTANGULAR_RESIDUAL_FORMAT,
                 _ => return Err("unregistered mesh-scaled checkpoint method".into()),
             }
         } else if self.methods.induction == InductionTransport3::DirectionalUpwind {
@@ -671,6 +674,10 @@ impl PeriodicMhd3 {
             (
                 MESH_SCALED_RESIDUAL_FORMAT,
                 InductionCorrection3::MeshScaledResidual,
+            ),
+            (
+                RECTANGULAR_RESIDUAL_FORMAT,
+                InductionCorrection3::RectangularResidual,
             ),
             (
                 LONGEST_SIDE_RESIDUAL_FORMAT,

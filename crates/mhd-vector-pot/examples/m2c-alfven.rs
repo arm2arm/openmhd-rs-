@@ -449,6 +449,7 @@ fn induction_rates(
                 }
                 InductionCorrection3::MeshScaledResidual
                 | InductionCorrection3::MeshScaledResidualOnePass
+                | InductionCorrection3::RectangularResidual
                 | InductionCorrection3::LongestSideResidual
                 | InductionCorrection3::MeshScaledResidualLattice => {
                     return Err(
@@ -492,6 +493,7 @@ fn induction_rates(
                         "m2c-oblique-induction-compact-cell-averages-mesh-scaled-residual-v1"
                     }
                     InductionCorrection3::MeshScaledResidualOnePass
+                    | InductionCorrection3::RectangularResidual
                     | InductionCorrection3::LongestSideResidual
                     | InductionCorrection3::MeshScaledResidualLattice => {
                         return Err("unregistered Alfvén rate profile".into());
@@ -1195,6 +1197,7 @@ fn calibrate_compact(
             "m2c-oblique-compact-mesh-scaled-residual-calibration-v1"
         }
         InductionCorrection3::MeshScaledResidualOnePass
+        | InductionCorrection3::RectangularResidual
         | InductionCorrection3::LongestSideResidual
         | InductionCorrection3::MeshScaledResidualLattice => {
             return Err("unregistered calibration profile".into());
