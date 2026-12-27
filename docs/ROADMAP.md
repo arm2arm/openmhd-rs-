@@ -1223,6 +1223,12 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   quantify pre-fold heating. At 32³ the two fine-clock runs still
   had 11.36% and 16.10% of gas mass below the entropy bound. None
   of 1,323 post-fold snapshots supported a two-sided jump measurement.
+  The [isentropic reference](../benchmarks/cosmology/coupled-box/material/precursor/RESULTS.md)
+  reached the last common epoch before the fold on all six clocks
+  and grids. On the finer clock at 32 layers its integrated heat
+  was 1.17% below Drift and 1.86% below limited linear. Velocity
+  variation inside the same slabs carried kinetic energy equal to
+  12.52% of the reference heat. The comparison keeps this separate.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.
 
