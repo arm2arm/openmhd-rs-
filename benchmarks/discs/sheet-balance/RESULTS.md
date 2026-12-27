@@ -218,3 +218,42 @@ and two histories on revision `2d3be3f555`. From this directory use
 `python3 -B duration.py duration` for the [full reduction](duration/summary.json).
 This comparison ends at a quarter cooling time. It does not release
 the original failed ladder or establish saturated transport.
+
+## Contact cooling-time ladder
+
+**Cooling still draws mainly on stored energy.** Over one cooling
+time it supplied 77.42% of the losses for γ = 2 and 86.95% for
+γ = 5/3. Its contribution grew in the second half for both gases.
+The pressure-weighted stress parameter α reached only 21.92%
+and 12.74% of the respective equilibrium predictions over the full
+duration. Neither trajectory represents saturated gravitoturbulence.
+
+| γ | Interval in Ωt | Mean Q | Pressure-weighted α | Storage / cooling | Residual / cooling |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2 | 0–10 | 1.45629 | 0.00287457 | −73.04% | +1.0855% |
+| 2 | 10–20 | 1.19269 | 0.00177494 | −84.03% | +0.0003% |
+| 2 | 0–20 | 1.32449 | 0.00243586 | −77.42% | +0.6525% |
+| 5/3 | 0–10 | 1.43325 | 0.00295890 | −84.70% | +0.5068% |
+| 5/3 | 10–20 | 1.15083 | 0.00190683 | −90.46% | +0.0011% |
+| 5/3 | 0–20 | 1.29204 | 0.00254829 | −86.95% | +0.3094% |
+
+Between halves, pressure declined by 40.41% and 43.89% of the
+respective full means. Q fell by 19.90% and 21.86%. Reynolds and
+gravitational stresses both declined. In the second half, almost
+all shear work came from the explicit viscosity.
+
+The [registered stages](CONTACT_LADDER.md) ran in pairs on REANA.
+Nine unit checks passed on revision `bde1644966`. Both 640-step
+repeats matched all earlier rows, windows and endpoint cells exactly.
+The 1,280-step and 2,560-step runs reproduced all common histories,
+including the checkpoint digests from this build. All 28 windows per
+full trajectory passed. The largest absolute energy residual was
+7.866% of cooling and the largest relative cooling-law error was
+below 1.325 × 10⁻⁵. Across the six endpoints the largest absolute
+reconstruction error was below 8.89 × 10⁻¹⁶.
+
+See the [receipts](ladder/provenance.json) and the reductions through
+[5](ladder/through-5.json), [10](ladder/through-10.json) and
+[20](ladder/through-20.json). From this directory use
+`python3 -B duration.py ladder --through 20`. The 32² contact-flux
+study ends here. The default flux retains its failed interval.

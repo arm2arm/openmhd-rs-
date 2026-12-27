@@ -948,7 +948,11 @@ Validation outline. Its gates are frozen before runs:
   through Ωt = 4. The default retains the original failure.
   [Both contact runs through time 5](../benchmarks/discs/sheet-balance/RESULTS.md#quarter-cooling-time-with-the-contact-flux)
   passed all 18 windows. Energy from storage still supplied 61–79%
-  of cooling. Neither run reached saturation.
+  of cooling. [After one cooling time](../benchmarks/discs/sheet-balance/RESULTS.md#contact-cooling-time-ladder)
+  all 28 windows per trajectory passed the balance checks. Stored
+  energy supplied 77–87% of the losses and pressure-weighted α
+  averaged only 13–22% of its equilibrium prediction. Neither run
+  reached saturation.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
