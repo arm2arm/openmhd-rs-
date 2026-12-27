@@ -26,6 +26,33 @@ starts at 93.59% of the continuum energy after discretization. Dividing
 by each series' own starting energy hides this initial loss. The
 discrepancies cannot establish which solver is more accurate.
 
+## What the energy ratio misses
+
+The [fixed-grid state analysis](energy.json) compares the magnetic
+field with a translated copy of its **own discrete seed**. Every
+saved time corresponds to an integer shift of (s, s, 2s) cells
+with s = step / 64. Write R for that periodic copy and D = B − R.
+All volumes are equal. The energy change relative to the starting
+energy is (2 Σ R·D + Σ |D|²) / Σ |R|². The positive second term is
+the square of the relative vector RMS difference.
+
+| Grid | Cross term at t = 1 | Squared difference | Net change | Relative vector RMS |
+| --- | ---: | ---: | ---: | ---: |
+| 16 × 16 × 32 | −0.00320638 | +0.00118308 | −0.00202329 | 3.440% |
+| 32 × 32 × 64 | −0.00165209 | +0.00058901 | −0.00106308 | 2.427% |
+
+At N = 32, the positive term cancels 35.65% of the negative cross
+term. Only 0.492% of the squared vector difference lies along the
+tube axis. The nearly unchanged magnetic energy therefore coexists
+with a measurable transverse field change. The axial fraction here
+uses squared differences, whereas Figure 15 uses the mean absolute
+axial field. The energy identity does not attribute the change to
+any particular update in the solver.
+
+Run `python3 -B energy.py` to repeat this post hoc reduction of all 17
+coarse and seven fine frames. The largest absolute closure residual
+across the total, axial and transverse terms was 2.05 × 10⁻¹⁶.
+
 ## Preliminary result for one motion
 
 The [fixed workflow](rows/provenance.json) passed its engineering checks.
@@ -38,13 +65,23 @@ decision](PROTOCOL.md) requires the separate comoving and boosted runs.
 The single-motion report leaves that decision unset.
 
 From this directory, replay the [complete compressed fixed states](rows/fixed-32.txt.gz)
-with the standard library. The second command uses Matplotlib.
+with the standard library. The byte comparison uses the original
+CPython 3.9 interpreter. The plot uses Matplotlib.
 
 ```sh
 python3 -B full.py rows --motion fixed > replay.json
 cmp replay.json fixed.json
 python3 -B plot_fixed.py
 ```
+
+For cross-version replay use `python3 -B portable.py rows --motion fixed`.
+CPython 3.12 recomputed seven N = 16 mean-field norms one or two
+units in the last place away from the original 3.9 values. The largest
+affected norm was below 1.45 × 10⁻¹⁸. The [portable reader](portable.py)
+allows two such units on that field alone, verifies every other coarse
+value exactly and requires the same decisions. Both versions recompute
+the 10⁻⁹ physical limit from the raw states. Neither the native hashes
+nor any physical limit changed.
 
 Blue lines adapted from Springel, Mayer & Pakmor (2026),
 [Divergence-free magnetohydrodynamics on a moving mesh, Figure 15](https://arxiv.org/pdf/2609.35989v1#page=27),

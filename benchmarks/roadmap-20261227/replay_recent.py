@@ -461,7 +461,7 @@ def tube_launch():
     passed = None
     if complete:
         saved = json.loads((folder/"results.json").read_bytes())
-        report = json.loads(run(folder, ["full.py", "rows"], int(not saved["passed"])))
+        report = json.loads(run(folder, ["portable.py", "rows"], int(not saved["passed"])))
         compare_record(report, saved, "full rectangular tube")
         require(report["complete"] is True and report["passed"] is (not report["failed"])
                 and set(report["cases"]) == expected, "N32 full crossing coverage")
@@ -470,10 +470,16 @@ def tube_launch():
         compare_record(report["figure15"], fixed["figure15"], "N32 Figure 15")
         passed = report["passed"]
     else:
-        report = json.loads(run(folder, ["full.py", "rows", "--motion", "fixed"]))
+        report = json.loads(run(folder, ["portable.py", "rows", "--motion", "fixed"]))
         compare_record(report, fixed, "N32 fixed grid")
+    energy = json.loads(run(folder, ["energy.py"]))
+    compare_record(energy, json.loads((folder/"energy.json").read_bytes()), "translated field energy")
+    require(set(energy) == {"16", "32"} and len(energy["16"]["history"]) == 17
+            and len(energy["32"]["history"]) == 7
+            and energy["32"]["native_sha256"] == fixed["cases"]["fixed-32"]["output_sha256"],
+            "translated state inventory")
     return dict(controls=sum(counts.values()), launched=len(expected), complete=complete, passed=passed,
-                fixed_passed=fixed["case_passed"], outside_printed_stroke=10)
+                fixed_passed=fixed["case_passed"], outside_printed_stroke=10, translated_frames=24)
 
 
 def softening_launch(recompute):
