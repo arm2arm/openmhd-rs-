@@ -50,7 +50,10 @@ The atmosphere contains 32.45% of the partial curl's magnetic energy.
 
 The [independent review](SPATIAL_REVIEW.md) shows that even filling in
 every missing value cannot reduce the present peak or energy. A separate
-[all-owner census](SUPPORT.md) also checks the initially zero regions.
+[all-owner census](SUPPORT.md) finds 180 overfull supports in each
+galaxy. All are in the atmosphere, with a maximum of 935 real owners
+against the limit of 256. The 100,000 disc cells reach at most 203.
+Changing only the field cannot remove these geometry failures.
 The [local ladder](PATCH.md) finds a first passing irregular spacing of
 5 pc for the compact potential and 10 pc for the alternative gauge.
 Those are sampled local results. Neither changes the full-mesh verdict.

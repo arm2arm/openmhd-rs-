@@ -53,3 +53,39 @@ original timeouts. Use `support.sh MODE 4`. Demand byte-identical input
 checkpoints against the original hydro movies and identical counts in
 both cases. Keep both executable digests, the scientific criteria and
 the prohibition on evolution unchanged.
+
+## Result on the sealed 5× pair
+
+**Both starts fail the required capacity check.** All overfull supports
+belong to atmospheric cells. The counts include the central owner itself.
+The [thermal](support/thermal.log) and [kinetic](support/kinetic.log)
+frames give the same ordered counts across 227,521 owners, SHA-256
+`451a411610df360153c63b5305b49790456021568ff41188b5356317f0333c73`.
+The 104 failures in the earlier sample are reproduced. The remaining
+76 are in stencils with zero potential at every sampled point.
+
+<!-- replay: python3 support_report.py -->
+
+| Gas | Cells | Minimum | Median | Maximum | Above 256 |
+|:---|---:|---:|---:|---:|---:|
+| disc | 100000 | 30 | 58 | 203 | 0 |
+| ambient | 127521 | 18 | 70 | 935 | 180 |
+
+Overfull supports per galaxy total 180, including 104 in the original active sample.
+The audit found 0 singular gradients, 0 opposite-wall cells, 0 definite diameter failures and 437 unresolved diameters.
+
+The original snapshots matched their movie hashes and were unchanged
+after the audit. REANA workflows `oc3-magsup4c4b18e75-{thermal,kinetic}.1`
+both returned status 1 from the geometric check. The audit used source
+`4b18e752`, [twelve controls](support/controls.json), and the [runner](support.sh)
+at `b7718f3c`. Both [receipts](support/) report x86_64. The memory
+cgroup shows 16 GiB. The CPU cgroup reported `max 100000` and the script
+used four Rayon threads.
+
+The smallest permitted stencil already exceeds the limit, so widening
+the search cannot rescue these sites. A change of gauge or seed profile
+leaves this count unchanged. A new gas mesh must address both the
+atmospheric transition and the [disc resolution](PATCH.md). It would
+need new matched hydrodynamic controls. Truncating the lists, skipping
+ambient cells or raising the limit would change the registered method.
+The diameter bounds do not decide the remaining 437 cells.
