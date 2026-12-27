@@ -1,0 +1,6 @@
+test_physical_identity (__main__.Compare.test_physical_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,6 @@
+test_rollback (__main__.Dyadic.test_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
