@@ -52,9 +52,14 @@ equations, with gravity omitted, have the following fluxes.
 | Bc | (Bc vᵀ − v Bcᵀ)/a | 0 |
 | ρc s | ρc s v/a | 0 for smooth adiabatic motion |
 
-Here s = P/ρ^γ = P*/ρc^γ. A shock can produce entropy. At a moving
-control surface one must also subtract the transport of the stored
-quantity by that surface, using its velocity in the same time units.
+Here s = P/ρ^γ = P*/ρc^γ is the entropy proxy for γ = 5/3. The
+specific thermodynamic entropy is cᵥ log(s/s₀) plus a constant. The
+[passive ledger](../../../crates/mhd-vector-pot/src/moving3/ledger/entropy.rs)
+tracks log s. A shock can produce entropy. For a comoving cell of
+volume Vc the stored energy is E* Vc. Physical volumes and areas
+are a³ Vc and a² times the comoving area. At a moving control surface
+subtract the stored density times the surface speed. In x the speed
+is v_face,pec/a per t and a v_face,pec per τ.
 The momentum and energy source entries above exclude peculiar
 gravity and any explicit nonadiabatic sources.
 
@@ -65,7 +70,11 @@ the kinetic part is constant and the magnetic part is a |Bc|²/2.
 Only for γ = 5/3 does the thermal term have zero derivative. A pure
 source update a → b therefore adds (b−a) |Bc|²/2 per comoving
 volume. In τ the instantaneous source is a² times its cosmic-time
-value. This is the work accounted for in `expand_fixed_mhd`.
+value. The native source accumulates (b−a)/a times the old starred
+magnetic energy independently of the cell update. The latter replaces
+each old magnetic term by the energy of the recomputed field. The
+implementation requires fixed generators, no chart translation, a
+zero reference velocity, γ = 5/3 and the single total-energy closure.
 
 | Printed v1 term | Consequence under the stated variables |
 | --- | --- |
@@ -84,7 +93,7 @@ of t has been applied to selected rows.
 Since ∇_x = a ∇_r, the physical curl relation gives Bc = ∇_x × Ac
 locally. On a periodic box the curl of a periodic potential has zero
 mean. The harmonic flux must be carried separately. At fixed a,
-multiply A6 by a²√a to obtain the τ equation for the periodic part
+multiply A6 by a²√a to obtain the local τ equation
 
     ∂τ A* + ∇(q_g · A*) = q × B* + ∇φ*.
 
@@ -92,9 +101,19 @@ For a changing a the rescaling adds (∂τ log a) A*/2. The corresponding
 source for the harmonic B* has the same half factor. The curl of
 each gradient is zero in the continuum. This does not ensure that an
 independent discrete divergence operator annihilates the numerical
-field. The full-field gauge on a torus also requires compatible
-harmonic and gauge boundary terms. A6 fixes how a supplied scalar
-enters this gradient. It gives no independent cosmological evolution
+field. For a torus, specifying the periodic gauge is a further choice.
+Write B* = B₀* + curl A_per*. Use the periodic potential inside
+the gauge gradient and the **total field** in the electromotive
+term. With D_g = ∂τ + q_g · ∇, the fixed-a material equation becomes
+
+    D_g A_per* = (q − q_g) × B* − (∇q_g)ᵀ A_per* + q_g × B₀* + ∇φ*.
+
+The guide term agrees with the [stage source](../../../crates/mhd-vector-pot/src/moving3/stage.rs)
+in the required zero reference frame. The auxiliary smoothing grid
+origin is advected by the bulk flow during drift. Expansion alone
+leaves this coordinate and the gauge offset fixed.
+
+A6 fixes how a supplied scalar enters the gradient. It gives no independent cosmological evolution
 or damping law for that scalar. Holding φc fixed during a source
 substep is a project convention. The zero-scalar transverse wave
 cannot establish that convention for a general gauge.
@@ -115,3 +134,12 @@ These algebra checks exercise no spatial solver. Retain the
 and all independent divergence diagnostics. A coupled magnetic box,
 matched AREPO comparison and general cosmological cleaning test
 remain open.
+
+All [five exact substitution controls](conventions/provenance.json)
+passed on REANA at `c59845356e`. At a = 1/4 with zero magnetic
+field, the printed momentum and energy fluxes in the chosen normal
+direction are four and sixteen times the derived ones, respectively.
+At a = 1 the isotropic pressure still differs by |Bc|²/2. For the
+homogeneous nonzero-field source from 1/4 to 5/16, even the lower
+bound 1 − a/b on log(b/a) exceeds b−a. These checks isolate the
+factors without relying on truncation or cancellation in a wave.

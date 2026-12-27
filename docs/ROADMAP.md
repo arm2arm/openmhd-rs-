@@ -1287,7 +1287,12 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   [Separating the time error](../benchmarks/cosmology/magnetic-expansion/TIME_SPLIT.md#results-on-27-december-2026-utc)
   shows near cancellation at N = 16. The magnetic remainder changes
   by 1.88 × 10⁻⁵ when the transverse width doubles at N = 32.
-  The Appendix A pressure and source conventions remain under review.
+  At the initial instant the [crossed screen comparison](../benchmarks/cosmology/magnetic-expansion/screen/RESULTS.md)
+  attributes 98.95% of the signed width effect to the factor multiplying
+  the curl solve's diagonal. The [Appendix A review](../benchmarks/cosmology/magnetic-expansion/CONVENTIONS.md)
+  derives the project fluxes and identifies differences in the printed
+  pressure, momentum and energy fluxes and magnetic source. General
+  cosmological gauge cleaning and the matched box remain open.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five
