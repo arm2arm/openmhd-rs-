@@ -3,6 +3,7 @@ mod band;
 mod clocks;
 mod interlaced;
 mod short;
+mod stream;
 mod transport;
 mod treepm;
 

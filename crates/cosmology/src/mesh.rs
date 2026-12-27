@@ -19,7 +19,8 @@ use std::{f64::consts::PI, sync::Arc};
 pub use volume::{
     CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, RemapReport,
     ShortCross, ShortGas, SlabKicks, TreePmKick, TreePmKicks, VolumeCic, VolumeEnergy,
-    VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins, VolumeShort, VolumeTreePm,
+    VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins, VolumeShort, VolumeStreamWork,
+    VolumeTreePm,
 };
 
 // Transpose eight neighbouring lines at a time for contiguous grid access.
@@ -321,6 +322,14 @@ impl ParticleMesh {
         )
     }
 
+    fn force_scale(&self, gravitational_constant: f64) -> Result<f64, Error> {
+        let volume = self.box_length.powi(3);
+        positive(
+            4.0 * PI * gravitational_constant / volume,
+            "Fourier force scale",
+        )
+    }
+
     // Both representations share the same transform and transpose gather.
     // Point-only calls keep their array stencils, with no per-point allocations.
     fn assigned_forces<S: AsRef<[(usize, f64)]> + Sync>(
@@ -330,11 +339,7 @@ impl ParticleMesh {
         gravitational_constant: f64,
         transfer: interlace::Transfer<'_>,
     ) -> Result<Vec<Vec3>, Error> {
-        let volume = self.box_length.powi(3);
-        let coefficient = positive(
-            4.0 * PI * gravitational_constant / volume,
-            "Fourier force scale",
-        )?;
+        let coefficient = self.force_scale(gravitational_constant)?;
         let zero = Complex64::new(0.0, 0.0);
         let mut mass = allocate(self.cells, zero)?;
         let extra = |i: usize| {
@@ -345,6 +350,38 @@ impl ParticleMesh {
         for (i, (m, stencil)) in masses.zip(stencils).enumerate() {
             interlace::deposit(&mut mass, m, stencil.as_ref(), extra(i));
         }
+        let mut long_range = allocate(stencils.len(), [0.0; 3])?;
+        self.deposited_force_axes(mass, coefficient, &transfer, |axis, work| {
+            let gather = |(i, (force, stencil)): (usize, (&mut Vec3, &S))| {
+                force[axis] = interlace::gather(work, stencil.as_ref(), extra(i));
+            };
+            if mhd_parallel::team_size() > 1 {
+                long_range
+                    .par_iter_mut()
+                    .zip(stencils)
+                    .enumerate()
+                    .for_each(gather);
+            } else {
+                long_range
+                    .iter_mut()
+                    .zip(stencils)
+                    .enumerate()
+                    .for_each(gather);
+            }
+            Ok(())
+        })?;
+        Ok(long_range)
+    }
+
+    // Consume each component before reusing the inverse transform buffer.
+    fn deposited_force_axes(
+        &self,
+        mut mass: Vec<Complex64>,
+        coefficient: f64,
+        transfer: &interlace::Transfer<'_>,
+        mut gather: impl FnMut(usize, &[Complex64]) -> Result<(), Error>,
+    ) -> Result<(), Error> {
+        let zero = Complex64::new(0.0, 0.0);
         if mass.iter().any(|m| !m.re.is_finite() || !m.im.is_finite()) {
             return Err(Error::Nonrepresentable("deposited mesh mass"));
         }
@@ -376,7 +413,6 @@ impl ParticleMesh {
         }
 
         let mut work = allocate(self.cells, zero)?;
-        let mut long_range = allocate(stencils.len(), [0.0; 3])?;
         let dimensions = if self.planar { 2 } else { 3 };
         for axis in 0..dimensions {
             self.spectral_force(&mass, &mut work, axis, coefficient);
@@ -391,27 +427,9 @@ impl ParticleMesh {
                 &mut scratch,
                 &mut tile,
             );
-            // Gather while this inverse transform is still in the work buffer.
-            // Every particle component sees its stencil in the same order.
-            let gather = |(i, (force, stencil)): (usize, (&mut Vec3, &S))| {
-                force[axis] = interlace::gather(&work, stencil.as_ref(), extra(i));
-            };
-            if mhd_parallel::team_size() > 1 {
-                long_range
-                    .par_iter_mut()
-                    .zip(stencils)
-                    .enumerate()
-                    .for_each(gather);
-            } else {
-                long_range
-                    .iter_mut()
-                    .zip(stencils)
-                    .enumerate()
-                    .for_each(gather);
-            }
+            gather(axis, &work)?;
         }
-
-        Ok(long_range)
+        Ok(())
     }
 
     pub(crate) fn short_range(

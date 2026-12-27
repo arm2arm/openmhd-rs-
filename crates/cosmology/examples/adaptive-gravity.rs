@@ -13,6 +13,8 @@ use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
 
 #[path = "adaptive_gravity/remap.rs"]
 mod remap;
+#[path = "adaptive_gravity/stream.rs"]
+mod stream;
 #[path = "adaptive_gravity/volume.rs"]
 mod volume;
 
@@ -105,6 +107,13 @@ fn execute(mode: &str, retain: bool) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [command, mode, side, method, threads] = args.as_slice()
+        && command == "stream-volume"
+    {
+        return moving_mesh::parallel::with_threads(threads.parse()?, || {
+            stream::run(mode, side.parse()?, method)
+        })?;
+    }
     if let [mode, side, motion, clocks, force, threads] = args.as_slice() {
         let subdivisions = match mode.as_str() {
             "induction-grid" => Some(1),
