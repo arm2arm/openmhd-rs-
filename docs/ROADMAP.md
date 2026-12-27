@@ -1032,6 +1032,10 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   A [direct sum over all 2,339 affected particles](../benchmarks/cosmology/nonlinear-clock/late-force/close/RESULTS.md)
   and 128 dense neighbours passed all 36 limits. In both sets
   the origin error rose on each PM refinement.
+  With the [physical Gaussian split held fixed](../benchmarks/cosmology/nonlinear-clock/late-force/physical/RESULTS.md),
+  the origin and half-cell errors instead fell by about eightfold
+  per refinement in all three sets. All 66 force comparisons passed
+  on this snapshot. The experiment took no time steps.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls

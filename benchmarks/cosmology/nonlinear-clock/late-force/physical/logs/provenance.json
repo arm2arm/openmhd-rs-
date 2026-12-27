@@ -1,0 +1,673 @@
+{
+  "binaries": {
+    "cosmology": "db99f1cfc296b1e021ae05b235f7ea3293f819b6d4a60fe5889e0d46e7b4251b",
+    "cosmology-box": "63908ef5b2470bd4fc48740c06c64efad4b1d54eefb1848118ce550508d0e00c",
+    "cosmology-box-tests": "e520ccc2ecdbc7cfbc3e48907f71e26d81e705a82c9e63925ca8f848fdd1caae",
+    "periodic_box": "41409288b67c2a4513e54f22c02b9ea6b805b0af899070ce3333b0ab85e5d460"
+  },
+  "build_job": "612825",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "5d98476e05d9914dbbc3fe3aab11d4a927f68f18",
+  "runs": {
+    "128-half": {
+      "archived_sha256": "f6353a2fe00fa2e12f2b52ad4764ba12a9a0e9886da5bb2ffc17eff7fe4d574f",
+      "args": [
+        "python3",
+        "-B",
+        "physical_case.py",
+        "128-half"
+      ],
+      "command_sha256": "26d310208c376f8b2581637ea371cebc9c400da55445a0b52ad0e73920f9f4ce",
+      "cpu": 8,
+      "end": "Sun Dec 27 01:32:37 AM UTC 2026",
+      "group": "phx5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "physical_case.py": "8b210819f428d8d79e810d14f6f421e9fa91bf192aef6d0d1bcbe06ae1fd4afa",
+        "solver": "63908ef5b2470bd4fc48740c06c64efad4b1d54eefb1848118ce550508d0e00c"
+      },
+      "memory": "20Gi",
+      "name": "om26-phx5d98-128-half.1",
+      "output_sha256": "f6353a2fe00fa2e12f2b52ad4764ba12a9a0e9886da5bb2ffc17eff7fe4d574f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:32:30 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "128-origin": {
+      "archived_sha256": "c934a10fa952fd26e0e64daca144a42b3530a1d6fd12643b192b29b9f4bfe9d6",
+      "args": [
+        "python3",
+        "-B",
+        "physical_case.py",
+        "128-origin"
+      ],
+      "command_sha256": "e33f1a5f3ef7b46f8941d490e3507206836d8dd99639e16ba364bd9dec6a0250",
+      "cpu": 8,
+      "end": "Sun Dec 27 01:32:41 AM UTC 2026",
+      "group": "phx5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "physical_case.py": "8b210819f428d8d79e810d14f6f421e9fa91bf192aef6d0d1bcbe06ae1fd4afa",
+        "solver": "63908ef5b2470bd4fc48740c06c64efad4b1d54eefb1848118ce550508d0e00c"
+      },
+      "memory": "20Gi",
+      "name": "om26-phx5d98-128-origin.1",
+      "output_sha256": "c934a10fa952fd26e0e64daca144a42b3530a1d6fd12643b192b29b9f4bfe9d6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:32:34 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "128-whole": {
+      "archived_sha256": "f62f2fcba7e05e8cd7939470e4a5c96590d12e506bd2c3537fb6c0d97c816c17",
+      "args": [
+        "python3",
+        "-B",
+        "physical_case.py",
+        "128-whole"
+      ],
+      "command_sha256": "f3e31d950eb6a42270f1d1f90b17ddcd121bb07cf92d7130ba6f677297cc891b",
+      "cpu": 8,
+      "end": "Sun Dec 27 01:32:32 AM UTC 2026",
+      "group": "phx5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "physical_case.py": "8b210819f428d8d79e810d14f6f421e9fa91bf192aef6d0d1bcbe06ae1fd4afa",
+        "solver": "63908ef5b2470bd4fc48740c06c64efad4b1d54eefb1848118ce550508d0e00c"
+      },
+      "memory": "20Gi",
+      "name": "om26-phx5d98-128-whole.1",
+      "output_sha256": "f62f2fcba7e05e8cd7939470e4a5c96590d12e506bd2c3537fb6c0d97c816c17",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:32:26 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "256-half": {
+      "archived_sha256": "05e97b95e0a04ea21408eb4e6f7ab9a65dc1367e7280be806e8ac724f5fa5353",
+      "args": [
+        "python3",
+        "-B",
+        "physical_case.py",
+        "256-half"
+      ],
+      "command_sha256": "7c2f971694a42cae1709a3d67d88a9506cfaf163e41ded99074629fcf892d856",
+      "cpu": 8,
+      "end": "Sun Dec 27 01:32:31 AM UTC 2026",
+      "group": "phx5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "physical_case.py": "8b210819f428d8d79e810d14f6f421e9fa91bf192aef6d0d1bcbe06ae1fd4afa",
+        "solver": "63908ef5b2470bd4fc48740c06c64efad4b1d54eefb1848118ce550508d0e00c"
+      },
+      "memory": "20Gi",
+      "name": "om26-phx5d98-256-half.1",
+      "output_sha256": "05e97b95e0a04ea21408eb4e6f7ab9a65dc1367e7280be806e8ac724f5fa5353",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:32:23 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "256-origin": {
+      "archived_sha256": "570cb94710e624b784ba68635b7f90dce39f9af4a562bf243004d2d6ce0474a4",
+      "args": [
+        "python3",
+        "-B",
+        "physical_case.py",
+        "256-origin"
+      ],
+      "command_sha256": "3cf528d10427c2e3aceb2daa455840561a492b89b74b9f2c52e463af4cf9cb0e",
+      "cpu": 8,
+      "end": "Sun Dec 27 01:32:39 AM UTC 2026",
+      "group": "phx5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "physical_case.py": "8b210819f428d8d79e810d14f6f421e9fa91bf192aef6d0d1bcbe06ae1fd4afa",
+        "solver": "63908ef5b2470bd4fc48740c06c64efad4b1d54eefb1848118ce550508d0e00c"
+      },
+      "memory": "20Gi",
+      "name": "om26-phx5d98-256-origin.1",
+      "output_sha256": "570cb94710e624b784ba68635b7f90dce39f9af4a562bf243004d2d6ce0474a4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:32:32 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "256-whole": {
+      "archived_sha256": "4365d5233b1ec8c96750482697d4220e15d7f250e8b6da02dcbfd8f545a23d3c",
+      "args": [
+        "python3",
+        "-B",
+        "physical_case.py",
+        "256-whole"
+      ],
+      "command_sha256": "6430a2be990cfa4e2d4fee0e8d06f8ea225b3017e3dae3d9c4cf80a669112dae",
+      "cpu": 8,
+      "end": "Sun Dec 27 01:32:26 AM UTC 2026",
+      "group": "phx5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "physical_case.py": "8b210819f428d8d79e810d14f6f421e9fa91bf192aef6d0d1bcbe06ae1fd4afa",
+        "solver": "63908ef5b2470bd4fc48740c06c64efad4b1d54eefb1848118ce550508d0e00c"
+      },
+      "memory": "20Gi",
+      "name": "om26-phx5d98-256-whole.1",
+      "output_sha256": "4365d5233b1ec8c96750482697d4220e15d7f250e8b6da02dcbfd8f545a23d3c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:32:19 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "512-half": {
+      "archived_sha256": "bacffa0d58809d335e8b6044e19d1210cf027c913326996786ba00a4a0b9b42f",
+      "args": [
+        "python3",
+        "-B",
+        "physical_case.py",
+        "512-half"
+      ],
+      "command_sha256": "d6cc751efbf80b8e22f9ed933659ca080daff36b5a4224e8c26c9e099eaa9cfe",
+      "cpu": 8,
+      "end": "Sun Dec 27 01:32:39 AM UTC 2026",
+      "group": "phx5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "physical_case.py": "8b210819f428d8d79e810d14f6f421e9fa91bf192aef6d0d1bcbe06ae1fd4afa",
+        "solver": "63908ef5b2470bd4fc48740c06c64efad4b1d54eefb1848118ce550508d0e00c"
+      },
+      "memory": "20Gi",
+      "name": "om26-phx5d98-512-half.1",
+      "output_sha256": "bacffa0d58809d335e8b6044e19d1210cf027c913326996786ba00a4a0b9b42f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:32:21 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "512-origin": {
+      "archived_sha256": "c7a154b040f443012793590b0c25597f1a1dc50b495ada96f958a3029f79da3c",
+      "args": [
+        "python3",
+        "-B",
+        "physical_case.py",
+        "512-origin"
+      ],
+      "command_sha256": "a8da2b7e8bb15612130438cf26aecb23487798ca0abe1b5d39818727c51b71b2",
+      "cpu": 8,
+      "end": "Sun Dec 27 01:32:47 AM UTC 2026",
+      "group": "phx5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "physical_case.py": "8b210819f428d8d79e810d14f6f421e9fa91bf192aef6d0d1bcbe06ae1fd4afa",
+        "solver": "63908ef5b2470bd4fc48740c06c64efad4b1d54eefb1848118ce550508d0e00c"
+      },
+      "memory": "20Gi",
+      "name": "om26-phx5d98-512-origin.1",
+      "output_sha256": "c7a154b040f443012793590b0c25597f1a1dc50b495ada96f958a3029f79da3c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:32:28 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "512-whole": {
+      "archived_sha256": "4c02371e7ea40a3c90e76fce8a6c2314a7286e5330ac036fb2475ec812d9134a",
+      "args": [
+        "python3",
+        "-B",
+        "physical_case.py",
+        "512-whole"
+      ],
+      "command_sha256": "0263bf397261b588886a1d4f7fbff42a637d29cf780c87e6a54e5e7a7f0a57cf",
+      "cpu": 8,
+      "end": "Sun Dec 27 01:33:47 AM UTC 2026",
+      "group": "phx5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "physical_case.py": "8b210819f428d8d79e810d14f6f421e9fa91bf192aef6d0d1bcbe06ae1fd4afa",
+        "solver": "63908ef5b2470bd4fc48740c06c64efad4b1d54eefb1848118ce550508d0e00c"
+      },
+      "memory": "20Gi",
+      "name": "om26-phx5d98-512-whole.1",
+      "output_sha256": "4c02371e7ea40a3c90e76fce8a6c2314a7286e5330ac036fb2475ec812d9134a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:33:35 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "cli": {
+      "archived_sha256": "1f613d49bf3267f3f80c962d9b0826a85d9c0b65d11b16fa80ed034515564c36",
+      "args": [
+        "./solver",
+        "tests::physical_split_requires_direct_initial_forces",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "ae8e1c9ae05c37d259148d6a8f27d8ba9ff9a3f298f5a7066e969d5d94c97113",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:28:28 AM UTC 2026",
+      "group": "phc5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e520ccc2ecdbc7cfbc3e48907f71e26d81e705a82c9e63925ca8f848fdd1caae"
+      },
+      "memory": "6Gi",
+      "name": "om26-phc5d98-cli.1",
+      "output_sha256": "bfaa744fab80995789229127ef205c3045770d4b6f1392760f85549e56e918e7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:28 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "common_digest_and_signed_samples": {
+      "archived_sha256": "eb35289d95693329ea6ebb2f005c60df58e37514ce2eb55eb462f295565f51f0",
+      "args": [
+        "python3",
+        "-B",
+        "test_physical.py",
+        "Physical.test_common_digest_and_signed_samples",
+        "-v"
+      ],
+      "command_sha256": "2a4eec93ab2a0b538fb271ac95d00b2d4ca5c851ffc3fc48e642a320b3e31007",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:28:06 AM UTC 2026",
+      "group": "php5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "reduce_physical.py": "ce9156c1f9403bf34628bd8ab33ac87e5a9cd2060ce743c1e482154bdde6d6cd",
+        "test_physical.py": "7e5b8b265e29e4ba309d04975dd30e8bc2ea3c5df7616eeb221ece6e63eebc1c"
+      },
+      "memory": "1Gi",
+      "name": "om26-php5d98-common-digest-and-signed-samples.1",
+      "output_sha256": "eb35289d95693329ea6ebb2f005c60df58e37514ce2eb55eb462f295565f51f0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "filter": {
+      "archived_sha256": "6d40dc00f7842b647ecfca62aab5936c2f4c5a447aa5504b20d2de7d5bfe57eb",
+      "args": [
+        "./solver",
+        "split::tests::physical_split_matches_filter_and_short_kernel",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "0ba4452ee82e6ecca8f6ec57bb7a02eafe87b8a766b57cfa8b6dbed82bbf4055",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:28:42 AM UTC 2026",
+      "group": "phl5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "db99f1cfc296b1e021ae05b235f7ea3293f819b6d4a60fe5889e0d46e7b4251b"
+      },
+      "memory": "6Gi",
+      "name": "om26-phl5d98-filter.1",
+      "output_sha256": "8e7b704cdb9fbb5405520f07746a7745c9a0a349ef31db576d6adcb83348a822",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:42 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "initial": {
+      "archived_sha256": "4a73662361336b8002928a1a0b0975fe55d28d65d3af835d9f708041de9c0b41",
+      "args": [
+        "./solver",
+        "tests::initial_particle_csv_converts_peculiar_velocity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "7a9d8a72107ba9a45ca77e018401149d00a8a417bbddac22eea512f6257427be",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:28:36 AM UTC 2026",
+      "group": "phc5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e520ccc2ecdbc7cfbc3e48907f71e26d81e705a82c9e63925ca8f848fdd1caae"
+      },
+      "memory": "6Gi",
+      "name": "om26-phc5d98-initial.1",
+      "output_sha256": "419b9ee5205a584b07a780972b16d98c45042fd3ebabb01ba96f7c28a98466ed",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:36 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "invalid": {
+      "archived_sha256": "89ca32f5bcfa6fdfbaed0b07a34c63891cdb258daa97b9576b22652113a7e91e",
+      "args": [
+        "./solver",
+        "split::tests::physical_split_rejects_invalid_lengths",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "882c257d74c6fe875b743157d9bf31cee62df36f230d2fe383ddaa5058d16fc6",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:28:40 AM UTC 2026",
+      "group": "phl5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "db99f1cfc296b1e021ae05b235f7ea3293f819b6d4a60fe5889e0d46e7b4251b"
+      },
+      "memory": "6Gi",
+      "name": "om26-phl5d98-invalid.1",
+      "output_sha256": "347eb22375433bbf0e71d361b6f435252547141483e7d5833774c37d1d21fea8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:40 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "momentum": {
+      "archived_sha256": "52b8f6642525d53332230a07ced68d838cb75931b1d61acdb8d3aa84596a5404",
+      "args": [
+        "./solver",
+        "tests::physical_split_reproduces_legacy_and_conserves_momentum",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e145f579b51a1f5cfec00097163f1699dc529eec3215569e23c7192c42888b2d",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:28:27 AM UTC 2026",
+      "group": "phc5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e520ccc2ecdbc7cfbc3e48907f71e26d81e705a82c9e63925ca8f848fdd1caae"
+      },
+      "memory": "6Gi",
+      "name": "om26-phc5d98-momentum.1",
+      "output_sha256": "fef8bcc91f120f48a3612b78d5e4a0c31bd559821414f1792d7b3711705ba7a0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:27 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "native_inventory_and_shift": {
+      "archived_sha256": "38848dbad97f85e13345947dfc2d5af4317caa28fc3567e50ac89a628b0d4b62",
+      "args": [
+        "python3",
+        "-B",
+        "test_physical.py",
+        "Physical.test_native_inventory_and_shift",
+        "-v"
+      ],
+      "command_sha256": "b89076f0ebdf13d85bc08b30cdcdd5eb7f4a9221130f8c6eaf7e361e693c587a",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:28:15 AM UTC 2026",
+      "group": "php5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "reduce_physical.py": "ce9156c1f9403bf34628bd8ab33ac87e5a9cd2060ce743c1e482154bdde6d6cd",
+        "test_physical.py": "7e5b8b265e29e4ba309d04975dd30e8bc2ea3c5df7616eeb221ece6e63eebc1c"
+      },
+      "memory": "1Gi",
+      "name": "om26-php5d98-native-inventory-and-shift.1",
+      "output_sha256": "38848dbad97f85e13345947dfc2d5af4317caa28fc3567e50ac89a628b0d4b62",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "phase_decomposition": {
+      "archived_sha256": "ab093e40baa10e4f824253882e4e411448405df46a0930c0c61c362767f14dda",
+      "args": [
+        "python3",
+        "-B",
+        "test_physical.py",
+        "Physical.test_phase_decomposition",
+        "-v"
+      ],
+      "command_sha256": "dc67169dfda4e2b7025d163fd4345c67fb3faf544f0bb690e336482d5214eef0",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:28:03 AM UTC 2026",
+      "group": "php5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "reduce_physical.py": "ce9156c1f9403bf34628bd8ab33ac87e5a9cd2060ce743c1e482154bdde6d6cd",
+        "test_physical.py": "7e5b8b265e29e4ba309d04975dd30e8bc2ea3c5df7616eeb221ece6e63eebc1c"
+      },
+      "memory": "1Gi",
+      "name": "om26-php5d98-phase-decomposition.1",
+      "output_sha256": "ab093e40baa10e4f824253882e4e411448405df46a0930c0c61c362767f14dda",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "seam": {
+      "archived_sha256": "737ce0bd5db42d29df01391f323343b40d1590c11ee4e321d749a126d1b495e5",
+      "args": [
+        "./solver",
+        "gaussian_split_resolves_a_softened_pair_across_the_periodic_seam",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "1a09c00c99447c793e2a0ae7cee4da0d59e7bb8f2097f38bfcd18d961376542d",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:28:37 AM UTC 2026",
+      "group": "phb5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "41409288b67c2a4513e54f22c02b9ea6b805b0af899070ce3333b0ab85e5d460"
+      },
+      "memory": "6Gi",
+      "name": "om26-phb5d98-seam.1",
+      "output_sha256": "797967051f31d16a265d743e2c622c1ea47b6fac520be34331e01b5a2b729b88",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:37 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "stored": {
+      "archived_sha256": "cde80eb1da34f5bb4dd6731dbcf2dd741fa7a8a8918e2d4c3fce9284763f7c38",
+      "args": [
+        "./solver",
+        "tests::snapshot_preserves_stored_canonical_momentum",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "eaa2d4a210f74e5109d0c7d5f06c5d77f500513d918629917f85b9002b4666fe",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:28:31 AM UTC 2026",
+      "group": "phc5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "e520ccc2ecdbc7cfbc3e48907f71e26d81e705a82c9e63925ca8f848fdd1caae"
+      },
+      "memory": "6Gi",
+      "name": "om26-phc5d98-stored.1",
+      "output_sha256": "16fdd82f04eefa194902146c2a0e8496da02e1dcec74c0a8066f327fd4c879c5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:31 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "strict_trend_and_retained_failure": {
+      "archived_sha256": "2efe0360c81bd65185749bad05e437fbc9cb9ef7d21723dd1931460765a7de97",
+      "args": [
+        "python3",
+        "-B",
+        "test_physical.py",
+        "Physical.test_strict_trend_and_retained_failure",
+        "-v"
+      ],
+      "command_sha256": "769061789952021203945c5db6e07149a98e594669bfa49e7555b5a302b00ac2",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:28:08 AM UTC 2026",
+      "group": "php5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "reduce_physical.py": "ce9156c1f9403bf34628bd8ab33ac87e5a9cd2060ce743c1e482154bdde6d6cd",
+        "test_physical.py": "7e5b8b265e29e4ba309d04975dd30e8bc2ea3c5df7616eeb221ece6e63eebc1c"
+      },
+      "memory": "1Gi",
+      "name": "om26-php5d98-strict-trend-and-retained-failure.1",
+      "output_sha256": "2efe0360c81bd65185749bad05e437fbc9cb9ef7d21723dd1931460765a7de97",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "uniform": {
+      "archived_sha256": "34de437cde7db73368c2e8ef969db5b64d7f768b80e2ef0b26cfe2f8c24de179",
+      "args": [
+        "./solver",
+        "gaussian_split_preserves_zero_force_on_coincident_and_uniform_particles",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "cf137947c9190683f829da7dadb2b08600a3dbfd3c1d07e559b357f8b075703f",
+      "cpu": 4,
+      "end": "Sun Dec 27 01:28:32 AM UTC 2026",
+      "group": "phb5d98",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "41409288b67c2a4513e54f22c02b9ea6b805b0af899070ce3333b0ab85e5d460"
+      },
+      "memory": "6Gi",
+      "name": "om26-phb5d98-uniform.1",
+      "output_sha256": "d100d4f2b10f544e98f3e471bfc87b27dde982695694f2423d9a6e22c61d7911",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:28:32 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "87af5bf19a7f4f1e1b027a91e103a90d00c329d0f0f20c93c79d0160218d986f"
+}
