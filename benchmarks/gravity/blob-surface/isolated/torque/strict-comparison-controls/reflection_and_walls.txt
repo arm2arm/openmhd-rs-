@@ -1,0 +1,6 @@
+test_reflection_and_walls (__main__.TorqueComparison.test_reflection_and_walls) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

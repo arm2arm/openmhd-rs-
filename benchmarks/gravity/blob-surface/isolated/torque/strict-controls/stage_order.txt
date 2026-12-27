@@ -1,0 +1,6 @@
+test_stage_order (__main__.Torque.test_stage_order) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+OK

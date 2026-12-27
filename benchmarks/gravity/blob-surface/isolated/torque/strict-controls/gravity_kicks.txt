@@ -1,0 +1,6 @@
+test_gravity_kicks (__main__.Torque.test_gravity_kicks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

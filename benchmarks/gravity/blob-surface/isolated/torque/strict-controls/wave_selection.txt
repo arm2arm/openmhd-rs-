@@ -1,0 +1,6 @@
+test_wave_selection (__main__.Torque.test_wave_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
