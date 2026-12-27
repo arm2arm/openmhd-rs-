@@ -12,8 +12,8 @@ different questions.
 Write j = Lz/M for the fixed cube [3/8,5/8)³. The first two columns
 give 100(j₁/j₀ − 1) at t = 1/8 for positive spin. The next column
 subtracts the zero-field change from the guide change. The initial
-masses and momenta matched exactly on each pair of grids of the
-same size. Reversing the spin reproduced the normalized terms and
+masses and momenta matched exactly across the two field choices
+at each resolution. Reversing the spin reproduced the normalized terms and
 the transport diagnostics to within 4.45 × 10⁻¹⁶.
 
 | Gravity | Grid | Zero field | Bz = 1/8 | Guide minus zero, percentage points |

@@ -978,8 +978,10 @@ Validation outline. Its gates are frozen before runs:
   reproduced those four failures at 16 intervals per unit. On the
   same trajectories all 84 windows passed at both 32 and 64 intervals
   per unit. The largest pressure discrepancy fell from 0.001108
-  to 0.0000684 or less at 64. The [longer histories](../benchmarks/discs/sheet-onset/extended/PROTOCOL.md)
-  require a fresh six-unit replay. Saturated transport remains unmeasured.
+  to 0.0000684 or less at 64. A [fresh six-unit replay](../benchmarks/discs/sheet-onset/extended/RESULTS.md)
+  reproduced all twelve trajectories. The leading waves stored
+  energy at 3.17 to 4.87 times the cooling rate. Saturated transport
+  remains unmeasured.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.

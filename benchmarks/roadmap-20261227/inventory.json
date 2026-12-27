@@ -336,8 +336,8 @@
   },
   {
     "receipt": "benchmarks/discs/sheet-onset/extended/rows/provenance.json",
-    "sha256": "396e21b852caa1c920ceb65ad9addbbf56df80c4080b6698081c1648c264ad4f",
-    "jobs": 18
+    "sha256": "f60f95fe337c6eecf96047bc0539e62ffa7839f25e237e35b7f513fb30c2b71b",
+    "jobs": 30
   },
   {
     "receipt": "benchmarks/discs/sheet-onset/limits/rows/provenance.json",
@@ -363,6 +363,11 @@
     "receipt": "benchmarks/discs/sheet-transport/rows/provenance.json",
     "sha256": "573424db962223ed2b326591639b45fbb282e91e8ce1f7d04cf3f516a8df3a1e",
     "jobs": 6
+  },
+  {
+    "receipt": "benchmarks/gravity/blob-surface/field/rows/provenance.json",
+    "sha256": "aeabe881466c98011d179bc3a3f05a6ff4bf6b148796a48be07866cc898bdd80",
+    "jobs": 52
   },
   {
     "receipt": "benchmarks/gravity/blob-surface/grid/provenance.json",
@@ -391,8 +396,8 @@
   },
   {
     "receipt": "benchmarks/m2/inclined-tube/faces/rows/provenance.json",
-    "sha256": "610f724ab3d861941dee7351902b5e664910b17ed1e058d5db895503c629d103",
-    "jobs": 18
+    "sha256": "8a5c3122c58e33b1661b5ad8a94b04e9f5565e90146775d22a79de27f53f6529",
+    "jobs": 24
   },
   {
     "receipt": "benchmarks/m2/inclined-tube/rows/provenance.json",

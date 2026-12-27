@@ -29,7 +29,7 @@ CAMPAIGNS = {
     'benchmarks/discs/sheet-onset/extended/first-controls/provenance.json': {
         'exd27p': (6, 'Extended')},
     'benchmarks/discs/sheet-onset/extended/rows/provenance.json': {
-        'exd27t': (12, 'sheet-onset-tests'), 'exd27q': (6, 'Extended')},
+        'exd27t': (12, 'sheet-onset-tests'), 'exd27q': (6, 'Extended'), 'exd27r6': (12, None)},
     'benchmarks/cosmology/coupled-box/material/rows/provenance.json': {
         'mat27t': (44, 'sheet-force-tests'), 'mat27p': (5, 'Material'), 'mat27r': (12, None)},
     'benchmarks/cosmology/coupled-box/material/controls/provenance.json': {
@@ -42,7 +42,12 @@ CAMPAIGNS = {
         'gwv27t': (7, 'expanding-guide-tests'), 'gwv27p': (6, 'Growth'), 'gwv27n': (2, None),
         'gwv27a': (4, None), 'gwv27b': (4, None)},
     'benchmarks/m2/inclined-tube/faces/rows/provenance.json': {
-        'tfc27t': (4, 'inclined-tube-tests'), 'tfc27p': (8, 'Faces'), 'tfc27s': (6, None)},
+        'tfc27t': (4, 'inclined-tube-tests'), 'tfc27p': (8, 'Faces'),
+        'tfc27s': (6, None), 'tfc27r': (6, None)},
+    'benchmarks/gravity/blob-surface/field/rows/provenance.json': {
+        'cld27t': (13, 'gas-blob-tests'), 'cld27u': (6, 'Surface'), 'cld27v': (3, 'Spin'),
+        'cld27w': (5, 'SpinGrid'), 'cld27p': (5, 'Field'), 'cld27q': (4, 'Contrast'),
+        'cld27r': (16, None)},
 }
 
 
@@ -92,7 +97,10 @@ def campaign(meta, expected):
             continue  # The physical reader validates every command in this group.
         args = job['args']
         if harness in meta.get('binaries', {}):
-            require(len(args) == 4 and args[0] == './solver' and args[2:] == ['--exact', '--nocapture']
+            options = ['--exact', '--nocapture']
+            if group == 'cld27t' and key == 'gas_kick_is_atomic_and_preserves_thermal_state':
+                options.append('--ignored')  # This example explicitly reserves that test for REANA.
+            require(args[0] == './solver' and args[2:] == options
                     and args[1].split('::')[-1] == key
                     and job['inputs'] == {'solver': meta['binaries'][harness]}, key+' Rust control')
         else:

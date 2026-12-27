@@ -12,8 +12,8 @@ collapse failures and replicated M3 state remain on record.
 
 | Issue | What the data show | What remains unresolved |
 | --- | --- | --- |
-| [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | The [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images) use magnetic and kinetic energies before remapping. The vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Three full crossings](../m2/inclined-tube/RESULTS.md#one-full-crossing) pass the engineering checks. At half a crossing the fixed-grid energy ratio is 0.9988 against about 0.8518 from [Figure 15](../m2/inclined-tube/FIGURE15.md). | The 64³ maps resolve less structure than the published 256³ examples. The discrete tube starts with 84.95% of the continuum energy. Neither comparison establishes agreement on a deforming grid. |
-| [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | With gravity the specific angular momentum falls by 0.284% on 8³ and rises by 4.552% on 16³ at the same clock. The largest term in the [change between grids](../gravity/blob-surface/RESULTS.md#why-the-measured-rotation-changes-sign-on-refinement) comes from momentum crossing the boundary. | The experiment has periodic boundaries, a fixed mesh and short duration. It does not resolve an escaping wind or establish high-contrast cloud collapse. |
+| [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | In the [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images), the vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Three full crossings](../m2/inclined-tube/RESULTS.md#one-full-crossing) pass the engineering checks. None of the [six profiles](../m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing) matched both Figure 15 measurements. | The 64³ maps resolve less structure than the published 256³ examples. The discrete tube starts with 84.95% of the continuum energy. Agreement on a deforming grid remains open. |
+| [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | With gravity the specific angular momentum falls by 0.284% on 8³ and rises by 4.552% on 16³ at the same clock. [Adding the guide field](../gravity/blob-surface/field/RESULTS.md) reduces these changes by 0.569 and 0.225 percentage points. The largest term comes from momentum crossing the boundary. | The field response differs between resolutions. The short fixed-mesh periodic tests cannot establish an escaping wind or high-contrast cloud collapse. |
 | [#66 · matched cosmology](https://github.com/arm2arm/openmhd-rs-/issues/66) | [Six original histories](../cosmology/nonlinear-clock/HISTORY.md) retain their measured halo and power differences. At one late epoch [holding the split fixed](../cosmology/nonlinear-clock/late-force/physical/RESULTS.md) reduces force errors by about eightfold per mesh doubling. | A short [late restart](../cosmology/nonlinear-clock/LATE.md) passes all six adaptive cases. The coarse shared step misses both particle error limits. The full matched power and halo criteria still fail. |
 
 ## The twelve unchecked items
@@ -40,8 +40,8 @@ waves failed the pressure check for γ = 2 between 4 and 5. The
 largest discrepancy was 0.00110824 against 0.001. [Finer sampling](../discs/sheet-onset/cadence/RESULTS.md)
 on identical trajectories passed all 84 windows at both 32 and 64
 intervals per unit. The original 16-interval failures reproduced.
-The [next comparison](../discs/sheet-onset/extended/PROTOCOL.md)
-requires a fresh six-unit replay before extending the histories.
+The [six-unit replay](../discs/sheet-onset/extended/RESULTS.md)
+reproduced all 32,882 accepted steps before the next release.
 Saturated stress and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
@@ -140,7 +140,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,250 REANA outputs in 94 manifests**
+[The inventory](inventory.json) covers **1,320 REANA outputs in 95 manifests**
 and 90 additional files tied to individual runs. Eleven processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -179,7 +179,10 @@ histories, the fourteen trace and control histories, their time
 sampling, all twelve finer-sampling histories, three magnetic strip
 measurements, both sets of homogeneous boxes, eight perturbed boxes,
 twelve material sheets, the density and initial power comparisons
-and six short [tube profiles](../m2/inclined-tube/faces/RESULTS.md).
+and all [six tube profiles](../m2/inclined-tube/faces/RESULTS.md) at
+both lengths. The extension replay checks all twelve repeated
+six-unit histories. The cloud replay checks eight matched field
+pairs, all four gravity contrasts and the original guide records.
 It also checks eight volume histories and the gas work account. The site replay
 checks all 14 histories, 112 kicks and both sampling policies. The
 default checks the recorded PM reductions. With NumPy installed,

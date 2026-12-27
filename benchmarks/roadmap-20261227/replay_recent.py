@@ -285,7 +285,7 @@ def tube_faces():
     folder = ROOT / "benchmarks/m2/inclined-tube/faces"
     profiles = {"drift", "resolved", "cold", "compact", "linear", "screened"}
     prior = {}
-    for length, name in [(64, "short.json")]:
+    for length, name in [(64, "short.json"), (512, "results.json")]:
         saved = json.loads((folder/name).read_bytes())
         report = json.loads(run(folder, ["faces.py", "rows", "--through", str(length)],
                                 int(not saved["passed"])))
@@ -398,6 +398,42 @@ def warm_growth():
         require(len(case["rows"]) == steps+1 and len(case["intervals"]) == steps
                 and len(case["checkpoints"]) == steps//2+1 and not case["failures"], key+" boundaries")
     return dict(histories=len(expected), restarts=200, passed=report["passed"])
+
+
+def extension():
+    folder = SHEET.parent / "sheet-onset/extended"
+    reports = {}
+    for level in (6,):
+        saved = json.loads((folder/f"through-{level}.json").read_bytes())
+        report = json.loads(run(folder, ["extended.py", "rows", "--through", str(level)],
+                                int(not saved["passed"])))
+        compare_record(report, saved, f"sheet extension {level}")
+        current = [v for k, v in report["cases"].items() if k.endswith("-"+str(level))]
+        require(report["through"] == level and len(report["cases"]) == level*2
+                and len(current) == 12 and len(report["screens"]) == (level//6-1)*16
+                and (report["transport"] is None) == (level < 18), "extended history inventory")
+        for history in current:
+            require(len(history["windows"]) == {6: 7, 12: 15, 18: 23}[level]
+                    and len(history["legacy"]["checkpoints"]) == level//6
+                    and history["fine_samples"] == 64*level+1
+                    and history["thermal_samples"] == history["legacy"]["steps"]+1,
+                    "sheet extension samples")
+        reports[level] = dict(accepted=sum(r["legacy"]["steps"] for r in current),
+                              failed=report["failed_windows"], coarse=report["failed_windows_16"],
+                              numerical=report["numerical"], transport=report["transport"])
+    return reports
+
+
+def cloud_pairs():
+    folder = ROOT / "benchmarks/gravity/blob-surface/field"
+    saved = json.loads((folder/"results.json").read_bytes())
+    report = json.loads(run(folder, ["contrast.py", "rows"], int(not saved["passed"])))
+    compare_record(report, saved, "spin and field")
+    require(len(report["cases"]) == 16 and len(report["guide_minus_zero"]) == 8
+            and len(report["gravity_minus_control"]) == 4 and len(report["reflection"]) == 8
+            and report["passed"] == all(v["passed"] for v in report["reflection"].values()),
+            "incomplete field pairs")
+    return dict(pairs=8, interactions=4, passed=report["passed"])
 
 
 def live_sites(recompute):
@@ -520,4 +556,5 @@ if __name__ == "__main__":
                           trace=trace(), magnetic_screen=magnetic_screen(), volume=volume(args.volume_fft),
                           live_sites=live_sites(args.volume_fft), cadence=cadence(),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
-                          tube_faces=tube_faces()), indent=2))
+                          tube_faces=tube_faces(), extension=extension(),
+                          cloud_pairs=cloud_pairs()), indent=2))
