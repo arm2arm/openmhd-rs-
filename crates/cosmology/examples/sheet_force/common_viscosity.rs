@@ -219,7 +219,9 @@ impl CommonEpoch for Ledger {
         let original = matches!(side, 8 | 16 | 32) && matches!(clock, 192 | 384);
         let refinement =
             self.scaled && matches!(side, 16 | 32 | 64) && matches!(clock, 192 | 384 | 768 | 1536);
-        (original || refinement).then_some(clock / 192)
+        // The extra clock comparison is restricted to the failed 16³ grid.
+        let tail = self.scaled && side == 16 && matches!(clock, 3072 | 6144 | 12288);
+        (original || refinement || tail).then_some(clock / 192)
     }
 
     fn start(
@@ -463,9 +465,24 @@ mod tests {
         for rule in ["full", "scaled"] {
             let ledger = Ledger::new(rule, "unused".into())?;
             for n in [0, 4, 8, 16, 32, 64, 128, usize::MAX] {
-                for clock in [0, 96, 192, 384, 576, 768, 1536, 3072, usize::MAX] {
+                for clock in [
+                    0,
+                    96,
+                    192,
+                    384,
+                    576,
+                    768,
+                    1536,
+                    3072,
+                    6144,
+                    9216,
+                    12288,
+                    24576,
+                    usize::MAX,
+                ] {
                     let allowed = match (rule, n) {
-                        ("scaled", 16 | 32 | 64) => [192, 384, 768, 1536].contains(&clock),
+                        ("scaled", 16) => [192, 384, 768, 1536, 3072, 6144, 12288].contains(&clock),
+                        ("scaled", 32 | 64) => [192, 384, 768, 1536].contains(&clock),
                         (_, 8 | 16 | 32) => [192, 384].contains(&clock),
                         _ => false,
                     };
@@ -482,7 +499,16 @@ mod tests {
 
     #[test]
     fn finest_clock_requires_eight_fresh_steps() -> Result<()> {
-        let dir = directory("eight")?;
+        check_fresh_clock("eight", 8)
+    }
+
+    #[test]
+    fn tail_clock_rejects_partial_or_resumed_runs() -> Result<()> {
+        check_fresh_clock("tail", 16)
+    }
+
+    fn check_fresh_clock(label: &str, steps: usize) -> Result<()> {
+        let dir = directory(label)?;
         let path = dir.join("profile");
         let run = |rule: &str, tail: &str| -> Result<_> {
             let model = Slabs {
@@ -492,7 +518,7 @@ mod tests {
                 n: 16,
                 eps: 1. / 16.,
             };
-            let args = format!("crossing 16 64 1536 0 --face-work {tail}")
+            let args = format!("crossing 16 64 {} 0 --face-work {tail}", 192 * steps)
                 .split_whitespace()
                 .map(str::to_owned)
                 .collect::<Vec<_>>();
@@ -500,24 +526,28 @@ mod tests {
             coupled::run_in(&args, &model, &dir, &mut trace)?;
             Ok(String::from_utf8(trace)?)
         };
+        let stop = format!("--stop-at-step {steps}");
         for tail in [
-            "--stop-at-step 7",
-            "--stop-at-step 9",
-            "--stop-at-step 8 --checkpoint-steps 4",
-            "--stop-at-step 8 resume missing.chk",
+            format!("--stop-at-step {}", steps - 1),
+            format!("--stop-at-step {}", steps + 1),
+            format!("{stop} --checkpoint-steps 4"),
+            format!("{stop} resume missing.chk"),
         ] {
-            assert!(run("scaled", tail).is_err());
+            assert!(run("scaled", &tail).is_err());
         }
-        assert!(run("full", "--stop-at-step 8").is_err());
+        assert!(run("full", &stop).is_err());
         assert_eq!(fs::read_dir(&dir)?.count(), 0);
-        let trace = run("scaled", "--stop-at-step 8")?;
-        assert_eq!(trace.lines().count(), 10);
+        let trace = run("scaled", &stop)?;
+        assert_eq!(trace.lines().count(), steps + 2);
         let last = trace.lines().last().unwrap().split(',').collect::<Vec<_>>();
-        assert_eq!(last[0].parse::<f64>()?, 8.);
+        assert_eq!(last[0].parse::<f64>()?, steps as f64);
         assert!((last[1].parse::<f64>()? - 0.25 * 2.5_f64.powf(1. / 192.)).abs() < 1e-15);
         let data = fs::read_to_string(path)?;
-        assert_eq!(data.lines().filter(|l| l.starts_with("DONE ")).count(), 8);
-        assert!(data.ends_with("DONE 8\nEND 8\n"));
+        assert_eq!(
+            data.lines().filter(|l| l.starts_with("DONE ")).count(),
+            steps
+        );
+        assert!(data.ends_with(&format!("DONE {steps}\nEND {steps}\n")));
         assert_eq!(fs::read_dir(&dir)?.count(), 1);
         fs::remove_dir_all(dir)?;
         Ok(())
