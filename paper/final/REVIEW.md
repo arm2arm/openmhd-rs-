@@ -1,3 +1,17 @@
+# Review of version 24, 27 December 2026
+
+Table 16 uses the same slab definition for two matched pairs. The
+100–500 Myr window was added after the initial expansion was evident.
+The original full interval remains the primary measurement. Sampling,
+the random realisation and the force scale change together. Tracking
+individual trajectories and repeating the pairs with independent starts
+remain open. Neither pair establishes escape or numerical convergence.
+
+The [fivefold archive](../../benchmarks/galaxy/stellar-winds/fivefold/README.md)
+includes a separate direct-light movie. The revised populations, scattering
+and camera measurements in §7.8 still refer to the original pair.
+The editorial and scientific limitations below continue to apply.
+
 # Review of version 23, 27 December 2026
 
 The fivefold repeat is registered separately. All wind and light results

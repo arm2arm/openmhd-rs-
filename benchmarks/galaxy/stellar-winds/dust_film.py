@@ -16,11 +16,13 @@ SIZES = {"both": (2880, 2160), "face": (2880, 1640), "edge": (2016, 1640)}
 FILTERS = (("F555W", "#ff8c70"), ("F438W", "#78dba5"), ("F336W", "#82baff"))
 
 
-def header(draw, size, tick, kind, measured):
+def header(draw, size, tick, kind, measured, fivefold):
     width, height = size
     margin = 48 if kind == "edge" else 72
     title = {"both": "Starlight through dust", "face": "Starlight through dust   /   Face-on",
              "edge": "Starlight through dust   /   Edge-on"}[kind]
+    if fivefold:
+        title += "   /   5× sample"
     label(draw, (margin, 31), title, 53, bold=True)
     label(draw, (width-margin, 31), f"{tick} Myr", 53, GOLD, True, "rt")
     start, stop = margin, width-margin
@@ -60,7 +62,15 @@ def frame(folder, tick, kind="both", measured=False):
     size = SIZES[kind]
     out = Image.new("RGB", size, MATTE)
     draw = ImageDraw.Draw(out)
-    header(draw, size, tick, kind, measured)
+    # The initial maps include both the old stellar disc and the bulge.
+    initial = [folder / case / "0000.json" for case in RUNS]
+    fivefold = False
+    if all(path.exists() for path in initial):
+        counts = {json.loads(path.read_text())["stars"] for path in initial}
+        if counts not in ({105000}, {525000}):
+            raise ValueError("unmatched initial stellar counts")
+        fivefold = counts == {525000}
+    header(draw, size, tick, kind, measured, fivefold)
     for j, case in enumerate(RUNS):
         path = folder/case
         record = json.loads((path/f"{tick:04d}.json").read_text())

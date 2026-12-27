@@ -13,16 +13,23 @@ def gas_rows():
     spec = importlib.util.spec_from_file_location("wind_summary", ROOT / "summary.py")
     summary = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(summary)
-    runs = [summary.verify(ROOT / "rows" / (key + ".tsv")) for key in ("kinetic", "thermal")]
-    if runs[0][0] != runs[1][0]:
-        raise ValueError("the disc pair has different initial measurements")
-    pairs = [summary.measures(rows) for rows in runs]
+    pairs = []
+    for archive in (ROOT, ROOT / "fivefold"):
+        runs = [summary.verify(archive / "rows" / (key + ".tsv"), archive)
+                for key in ("kinetic", "thermal")]
+        if runs[0][0] != runs[1][0]:
+            raise ValueError(f"{archive}: the disc pair has different initial measurements")
+        for rows in runs:
+            result = summary.measures(rows)
+            result["late"] = f'{summary.average(rows[20:], "out"):.4f}'
+            pairs.append(result)
     for key, name in [
         ("Instantaneous SFR", "Star formation"),
         ("Out on both sides", "Outward"),
         ("Out above 50 km/s", r"Outward above $50\,\mathrm{km\,s^{-1}}$"),
         ("In on both sides", "Inward"),
         ("Net outward", "Net outward"),
+        ("late", "Outward, 100--500 Myr"),
         ("Paired kicks", "Kick pairs"),
         ("First sustained A₂ ≥ 0.2, aligned rings (Myr)", "Bar onset (Myr)"),
         ("Final A₂, aligned rings", "Final aligned $A_2$"),

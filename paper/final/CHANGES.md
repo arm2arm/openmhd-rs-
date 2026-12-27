@@ -1,3 +1,13 @@
+# Changes in version 24, 27 December 2026
+
+- §7.7 and Table 16 add the [fivefold pair](../../benchmarks/galaxy/stellar-winds/fivefold/README.md).
+  The full mean outward rate in the kinetic model rises by a factor of 4.2.
+  The component above 50 km/s changes by less than 5%. An early expansion
+  precedes the first kick. Table 16 also reports the later 100–500 Myr window.
+- Both bars appear later at finer sampling. Their order reverses. The new
+  runs retain the same mass profiles and change both the particle sampling
+  and gravitational softening. §7.8 still describes the original images.
+
 # Changes in version 23, 27 December 2026
 
 - §5.5 reports 25 short [stellar and black hole controls](../../benchmarks/cosmology/k08/README.md)

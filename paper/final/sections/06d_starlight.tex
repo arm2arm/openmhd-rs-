@@ -30,24 +30,28 @@ change in this comparison.
 
 \begin{table}[tbp]
 \centering
-\caption{Matched discs over 500~Myr. The first five rows are trapezoidal
-means in $M_\odot\,{\rm yr}^{-1}$ from 101 outputs. The two sides of the
-disc are summed. The bar requires 200~Myr with aligned-ring amplitude
-$A_2\geq0.2$.}
+\caption{Two pairs of isolated discs. The first five rows give trapezoidal
+means over 500~Myr from 101 outputs in $M_\odot\,{\rm yr}^{-1}$, summing
+the two sides for the gas rates. The sixth uses only the last 400~Myr.
+Bar onset requires 200~Myr with aligned-ring amplitude $A_2\geq0.2$.}
 \label{tab:windflow}
-\begin{tabular}{lrr}
+\small
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Quantity & With kicks & Thermal only \\
+ & \multicolumn{2}{c}{Original sample} & \multicolumn{2}{c}{Fivefold sample} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Quantity & Kicks & Thermal & Kicks & Thermal \\
 \midrule
 % begin gas rows
-Star formation & 3.0844 & 2.4522 \\
-Outward & 0.2001 & 0.0084 \\
-Outward above $50\,\mathrm{km\,s^{-1}}$ & 0.0664 & 0.0000 \\
-Inward & 20.4716 & 25.4590 \\
-Net outward & -20.2716 & -25.4506 \\
-Kick pairs & 4180 & 0 \\
-Bar onset (Myr) & 165 & 190 \\
-Final aligned $A_2$ & 0.370 & 0.376 \\
+Star formation & 3.0844 & 2.4522 & 3.1277 & 2.7572 \\
+Outward & 0.2001 & 0.0084 & 0.8331 & 0.0016 \\
+Outward above $50\,\mathrm{km\,s^{-1}}$ & 0.0664 & 0.0000 & 0.0632 & 0.0000 \\
+Inward & 20.4716 & 25.4590 & 10.4783 & 4.8131 \\
+Net outward & -20.2716 & -25.4506 & -9.6452 & -4.8114 \\
+Outward, 100--500 Myr & 0.2483 & 0.0105 & 0.5655 & 0.0001 \\
+Kick pairs & 4180 & 0 & 19416 & 0 \\
+Bar onset (Myr) & 165 & 190 & 290 & 280 \\
+Final aligned $A_2$ & 0.370 & 0.376 & 0.295 & 0.342 \\
 % end gas rows
 \bottomrule
 \end{tabular}
@@ -58,8 +62,8 @@ We measure position and velocity relative to the bulge, with fixed axes.
 For $R<15$~kpc and $0.75\leq |z|/{\rm kpc}<1.25$ we sum
 $m_i\max(0,\mathrm{sgn}(z_i)v_{z,i})/(0.5\,{\rm kpc})$ over gas cell
 centres. Reversing the velocity gives the inward rate.
-Table~\ref{tab:windflow} shows an increase by a factor of about 24 in
-the outward estimate. Inward motion dominates both runs. Cells wider
+In the original pair (Table~\ref{tab:windflow}), the outward estimate
+increases by a factor of about 24. Inward motion dominates. Cells wider
 than the layer account for $66.2\%$ of outward flow with kicks and
 $75.2\%$ without them. The diagnostic neither tracks repeated crossings
 nor establishes escape. The run with kicks spends $38.3\%$ of its credit.
@@ -68,14 +72,36 @@ The corrected total energy changes by up to $2.68\times10^{-4}$ with
 kicks and $1.54\times10^{-3}$ without. The source skips cooling in 36
 and five cell steps respectively.
 
-A registered repeat increases each of the four component counts fivefold,
-with 1\,375\,000 particles and disc sites before ambient gas. The gas target
-falls to $5\times10^4\,M_\odot$ and softening to $150/\sqrt[3]{5}$~pc.
-This changes force resolution as well as mass sampling. All measurements
-in this section use the original pair.
+\paragraph{A fivefold increase in sampling.}
+The repeat starts with 1\,375\,000 particles and disc sites before
+adding the atmosphere. The gas target falls to $5\times10^4\,M_\odot$
+and softening to 87.72~pc. The two new runs share identical gas and
+particle data. Across resolutions, the same random key gives a different
+realisation of the same mass profiles.
+
+The finer kinetic model already gives an outward rate of
+$13.92\,M_\odot\,{\rm yr}^{-1}$ at 20~Myr. The first kick occurs
+between 55 and 60~Myr in each kinetic run. Thus direct kicks cannot
+explain the early peak. The first 55~Myr account for $43.0\%$ of
+the integrated outward rate of the finer kinetic run. The additional
+100--500~Myr mean separates this transient from later motion. We chose
+that interval after inspecting the early outputs.
+
+With kinetic feedback the full mean outward rate rises by a factor
+of 4.2 with finer sampling, while the component above
+$50\,{\rm km\,s^{-1}}$ changes by less than $5\%$. The share of the
+outward estimate from cells wider than the layer falls from $66.2\%$
+to $1.4\%$. Inward motion still dominates all four runs. The fine kinetic
+and thermal runs skip cooling in 198 and 7 cell steps. Their corrected
+energy changes by at most $1.64\times10^{-4}$ and $3.45\times10^{-4}$,
+respectively. Both bars
+appear later in the finer pair, and their order reverses. One realisation
+at each sampling cannot distinguish a systematic delay from scatter.
 
 \subsection{Stellar light through the gas and dust}
 \label{sec:mocklight}
+
+The light measurements in this subsection use the original pair.
 
 \paragraph{From stellar particles to three filters.}
 A particle represents a population with a distribution of stellar
@@ -114,7 +140,7 @@ Photometry uses the linear maps before these operations.
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=0.93\linewidth]{../../benchmarks/galaxy/stellar-winds/detector/sci.png}
+\includegraphics[width=0.87\linewidth]{../../benchmarks/galaxy/stellar-winds/detector/sci.png}
 \caption{Mock WFC3/UVIS2 cutouts of the original direct beam at
 500~Myr. The two columns compare kinetic and thermal feedback from
 above and from the side. The assumed distance is 75~Mpc. Each band
@@ -239,6 +265,7 @@ calculation.}
 \label{fig:ngc3184}
 \end{figure}
 
+\newpage
 \paragraph{A comparison with NGC~3184.}
 We integrate the spectra through the Sloan $g,r,i$ responses to match
 the elliptical profiles of \citet{munoz2009}. For the same $6$--$192$
