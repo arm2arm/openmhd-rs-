@@ -2,9 +2,14 @@
 //! but replace gravity in both kicks with the exact layer model.
 use super::{Catalogue, Layer, MEAN, ParticleMesh, Point, coupled};
 use coupled::{Execution, Field};
-use mhd_vector_pot::moving3::{FaceReconstruction3, Result};
+use mhd_vector_pot::moving3::{FaceReconstruction3, PeriodicMhd3, Result, StepReport3};
+use std::path::PathBuf;
+
+#[path = "face_audit.rs"]
+mod face_audit;
 
 struct Slabs {
+    audit: Option<PathBuf>,
     paired: bool,
     face: FaceReconstruction3,
     n: usize,
@@ -61,6 +66,13 @@ impl Execution for Slabs {
         self.face
     }
 
+    fn hydro(&self, gas: &mut PeriodicMhd3, dt: f64) -> Result<StepReport3> {
+        match &self.audit {
+            None => gas.step(dt),
+            Some(path) => face_audit::advance(path, self.n, self.face, gas, dt),
+        }
+    }
+
     fn field(&self, _mesh: &ParticleMesh, list: &[Point]) -> Result<Field> {
         let c = self.catalogue(list)?;
         let n = self.n;
@@ -111,9 +123,13 @@ pub(super) fn run(args: &[String]) -> Result<()> {
         [flag, rest @ ..] if flag == "--paired-impulse" => (true, rest),
         _ => (false, args),
     };
+    let (audit, args) = match args {
+        [flag, path, rest @ ..] if flag == "--audit-faces" => (Some(PathBuf::from(path)), rest),
+        _ => (None, args),
+    };
     let [side, steps, length, tail @ ..] = args else {
         return Err(
-            "expected [--limited-linear] [--paired-impulse] SIDE STEPS EPS and optional segment or resume flags"
+            "expected [--limited-linear] [--paired-impulse] [--audit-faces FILE] SIDE STEPS EPS and optional segment or resume flags"
                 .into(),
         );
     };
@@ -126,6 +142,9 @@ pub(super) fn run(args: &[String]) -> Result<()> {
         || ![1. / 8., 1. / 16., 1. / 32.].contains(&eps)
     {
         return Err("unsupported layer controls".into());
+    }
+    if audit.is_some() && (!paired || eps != 1. / 16. || tail != ["--stop-at-step", "1"]) {
+        return Err("face audit requires the paired first step at epsilon 1/16".into());
     }
     // The setup still allocates the same PM plan as the comparison.
     // Slabs::field never evaluates that plan or an octree.
@@ -145,6 +164,7 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     coupled::run(
         &input,
         &Slabs {
+            audit,
             n,
             eps,
             face,
@@ -165,6 +185,7 @@ mod tests {
         fs::create_dir(&root)?;
         let run = |paired, label: &str, stop: &str, resume: Option<&str>| -> Result<String> {
             let model = Slabs {
+                audit: None,
                 paired,
                 face: FaceReconstruction3::CartesianDriftHlld,
                 n: 8,
@@ -259,6 +280,7 @@ mod tests {
     #[test]
     fn only_a_transversely_uniform_catalogue_can_use_layer_gravity() -> Result<()> {
         let model = Slabs {
+            audit: None,
             paired: false,
             face: FaceReconstruction3::CartesianDriftHlld,
             n: 8,
