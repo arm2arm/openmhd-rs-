@@ -114,20 +114,22 @@ The counts measure neither general scientific validity nor time remaining.
 ## What changed since the 25 December snapshot?
 
 The [earlier inventory](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-had 101 items checked. The increase of 24 comprises three in M2, one
-in M3, two in M4, two in M5, eight in M6a and eight in M6b. The three
-cosmology counts are unchanged even though the 128³ gas box reached
-redshift zero. Its five endpoint checks do not resolve the matched-box
-and magnetic tests.
+had 101 items checked. The increase of 28 comprises three in M2, one
+in M3, two in M4, two in M5, eight in M6a, nine in M6b and three in
+C1. The C2 and C3 counts are unchanged. The 128³ gas box reached
+redshift zero, but its five endpoint checks do not resolve the
+matched-box and magnetic tests.
 
 ### Recommended order of work
 
-1. **Magnetic discs.** Measure saturated stress and mean Toomre Q in the
-   cooled sheet. Establish the contribution of numerical
+1. **Magnetic discs.** The [measured flux blend](../benchmarks/discs/sheet-balance/RESULTS.md)
+   accounts for 61% of the failed γ = 2 energy residual in the cooled
+   sheet. Check its resolution dependence before extending the stress
+   and Toomre Q comparison. Establish the contribution of numerical
    dissipation to the stress in the 3D box. Keep the two seeds, the
    original averaging window and the earlier failures in each comparison.
-2. **Stratification and dust.** Test joint gas and dust gravity,
-   equilibrium, turbulent support and the dust diffusion prescription. The
+2. **Stratification and dust.** Compare turbulent support and dust
+   diffusion with the [joint equilibrium controls](../benchmarks/discs/joint-vertical/RESULTS.md). The
    [one-dimensional comparison](../benchmarks/discs/vertical-equilibrium/README.md)
    agrees with the published profile widths only after an exploratory
    change in normalization. The 3D box-width and resolution limits still fail.

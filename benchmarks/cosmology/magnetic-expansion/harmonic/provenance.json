@@ -1,0 +1,225 @@
+{
+  "binaries": {
+    "fixed_expansion": "c3c248a5e61cf13f5fa4f7fda26dbcb6343ee7e9df763dfb3609efaab05a6363",
+    "magnetic_expansion": "29a2997b153be3de218420ca07a41189c66d8f6bce1764bd4659ebddf9d0c3ae"
+  },
+  "build_job": "612816",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "d6544b7b7df88b3e9070971a74d53e1e42cc4f73",
+  "runs": {
+    "alfven_8": {
+      "archived_sha256": "c35c2aa58f9044e6a896730ee5e40dc44878fee1fa30b3cc7b9acc5e2d724e07",
+      "args": [
+        "./solver",
+        "alfven_8",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5f18ae6a85bac79b0b38e673bedbc2615bcf7de229feba786868365cf42aa8fd",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:52:09 AM UTC 2026",
+      "group": "nwad654",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "29a2997b153be3de218420ca07a41189c66d8f6bce1764bd4659ebddf9d0c3ae"
+      },
+      "memory": "2Gi",
+      "name": "om26-nwad654-alfven-8.1",
+      "output_sha256": "6f681ca9b4ead04240f537b1475d0122d4da445c40ab61c497a6446c34d85550",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:52:07 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "native_alfven_8": {
+      "archived_sha256": "8abb36b1f276ea6d9e4832279913b6c14c04c72b1dcc09a88ec86fdd61fb5028",
+      "args": [
+        "./solver",
+        "native_alfven_8",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "25cae1fc3306f7bfaaa6c1945d02089bead636a31c81852779099661bdc241c8",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:52:05 AM UTC 2026",
+      "group": "nwad654",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "29a2997b153be3de218420ca07a41189c66d8f6bce1764bd4659ebddf9d0c3ae"
+      },
+      "memory": "2Gi",
+      "name": "om26-nwad654-native-alfven-8.1",
+      "output_sha256": "aabfadc22fb265c805d16c43418bbc409eae7293f32df2a33c2ddd7c4f45ef91",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:52:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "native_homogeneous": {
+      "archived_sha256": "486b001082d04baf1bc5d30c20ed5861ea4bade4ef5cd160e114c8b23787823b",
+      "args": [
+        "./solver",
+        "native_homogeneous",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8283a9b9f5c50b10b5db9807162a77bec1374fdddf00d02f2b8b6e22b3d380fe",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:51:31 AM UTC 2026",
+      "group": "nhod654",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "29a2997b153be3de218420ca07a41189c66d8f6bce1764bd4659ebddf9d0c3ae"
+      },
+      "memory": "2Gi",
+      "name": "om26-nhod654-native-homogeneous.1",
+      "output_sha256": "f44975f89d08a505234f2c6b2572fed88fbace777dc22951364d418da96a3095",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:51:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "native_restart_preserves_expansion": {
+      "archived_sha256": "da38baa5da9895e46d65de685a98aa51ccc0e2b7b1697a380de03f85d704d4e0",
+      "args": [
+        "./solver",
+        "native_restart_preserves_expansion",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c8f49eb06862740a27088333ee2ea8274ef487e3b20d66dd4ef58146456407b5",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:50:41 AM UTC 2026",
+      "group": "natd654",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c3c248a5e61cf13f5fa4f7fda26dbcb6343ee7e9df763dfb3609efaab05a6363"
+      },
+      "memory": "2Gi",
+      "name": "om26-natd654-native-restart-preserves-expansion.1",
+      "output_sha256": "60281e6e6c984178c663083292540dc4257c31b7a3a30460f54e139d1001d43d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:50:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "nonuniform_field_scalar_and_work": {
+      "archived_sha256": "024fda6410aae30529c9c59912c4012fdba364b179b49cbe8825d39eb3860f73",
+      "args": [
+        "./solver",
+        "nonuniform_field_scalar_and_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9a78c4b70f8a82d7801e1ae53a1f1ab220a657cbbed57b31f93f4a2e7dd46720",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:50:42 AM UTC 2026",
+      "group": "natd654",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c3c248a5e61cf13f5fa4f7fda26dbcb6343ee7e9df763dfb3609efaab05a6363"
+      },
+      "memory": "2Gi",
+      "name": "om26-natd654-nonuniform-field-scalar-and-work.1",
+      "output_sha256": "40bd7093be819d03793a75906aa6fee0fb34f1b83fbbd2df439c79634dd58ab6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:50:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rejects_incompatible_sources_atomically": {
+      "archived_sha256": "047b826e7158ac9bd19b0e2b18917522883a80b46fec1a8c2d91c4b9da7f31c6",
+      "args": [
+        "./solver",
+        "rejects_incompatible_sources_atomically",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a50a6e1ab239e50d424b9a1785b1819849e478662d47317be04c837339a19ac0",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:50:38 AM UTC 2026",
+      "group": "natd654",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "c3c248a5e61cf13f5fa4f7fda26dbcb6343ee7e9df763dfb3609efaab05a6363"
+      },
+      "memory": "2Gi",
+      "name": "om26-natd654-rejects-incompatible-sources-atomically.1",
+      "output_sha256": "69d66a6fb44e09b838a7cfa2f87575addb0145329b3fdfd1ea285a81f534fad0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:50:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "reset_ratio_alfven_8": {
+      "archived_sha256": "6b443a222bc7bfaf6d24c5acbe8ce287c32a302a32927bb6926361f05d0b5949",
+      "args": [
+        "./solver",
+        "reset_ratio_alfven_8",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9f083ec858f76e65cea919947904dae39d5be301757ee60b0517ba82f4039788",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:52:04 AM UTC 2026",
+      "group": "nwad654",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "29a2997b153be3de218420ca07a41189c66d8f6bce1764bd4659ebddf9d0c3ae"
+      },
+      "memory": "2Gi",
+      "name": "om26-nwad654-reset-ratio-alfven-8.1",
+      "output_sha256": "5d1dfa76d9b57d6296830093dfe202c8f0b7b9110f4fb213fff0c7059b843218",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:52:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "7bbe7c0c7c1d050eea6f7e6c5da60a545110d1d721d27e88038b83882af5326c"
+}

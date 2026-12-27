@@ -39,3 +39,23 @@ below 10⁻¹⁰ in the budget rows. Report the two reset paths' difference
 with the same normalization. Check all original analytic limits,
 continuation identity and reconstruction invariants. No higher
 resolution, longer evolution or new convergence claim is released.
+
+## Results on 27 December 2026 UTC
+
+All seven [REANA cases](harmonic/provenance.json) passed on revision
+`d6544b7b7d`. The revised in-place source produced **identical final
+velocity and field samples** to the reset control. All eight continued
+checkpoint images agreed exactly with the uninterrupted solver. The
+largest per-step budget change between these two paths was 7.81 × 10⁻¹⁸.
+
+Changing only the harmonic arithmetic in the reset path reproduced the
+former native waveform exactly. It also reproduced the former failure
+against the original reset, with velocity and magnetic differences of
+6.37815 × 10⁻⁹ and 1.60250 × 10⁻⁸ of their analytic RMS amplitudes.
+This isolates the discrepancy on this strip to rounding of the guide.
+The rerun of the original reset reproduced every recorded value.
+
+From this directory run `python3 -B harmonic.py harmonic` to reproduce
+the [report](harmonic/summary.json). The [earlier failed trajectory](NATIVE.md)
+remains part of this comparison. The [resolution failure](RATES.md)
+and the choice of cosmological source equations remain separate.

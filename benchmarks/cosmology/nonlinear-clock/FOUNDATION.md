@@ -39,6 +39,9 @@ The Fourier test measures the discrete oblique Poisson force. The
 uniform lattice has zero force initially and free-streams across the
 periodic boundary. The growth tests compare to independent integration
 with the continuum or fixed-grid force response as appropriate.
+The continuum test doubles the linear size of both the particle
+lattice and the force mesh. The [late force comparison](late-force/RESULTS.md)
+separately holds all particle positions fixed.
 
 | Comparison | Coarse | Middle | Fine | Original rule |
 | --- | ---: | ---: | ---: | --- |

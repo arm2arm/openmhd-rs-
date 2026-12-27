@@ -1,0 +1,6 @@
+test_axis_factors_match_direct_archived_modes_across_blocks (__main__.TestEwald.test_axis_factors_match_direct_archived_modes_across_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+OK

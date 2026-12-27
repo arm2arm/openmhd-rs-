@@ -1010,6 +1010,9 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   [spline difference check](../benchmarks/cosmology/nonlinear-clock/softening/RESULTS.md)
   matched the independent force change to within 3.07 × 10⁻¹⁵ relative
   RMS. Halving ε from 0.01 changed the field by 50.37% in RMS.
+  The [late force comparisons](../benchmarks/cosmology/nonlinear-clock/late-force/RESULTS.md)
+  passed the absolute limits. The errors did not fall monotonically,
+  and none of the 64 direct-reference targets lay inside spline support.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
@@ -1042,7 +1045,7 @@ block steps. The matched GADGET-4 power checks passed 0/12 bands at 32³ and
 bands. Both matched campaigns remain failed under [#66](https://github.com/arm2arm/openmhd-rs-/issues/66).
 
 - [x] Evolve a small dark-matter-only box in an expanding ΛCDM universe. Specify the expansion history, scale-factor integration and comoving units. Read the same high-redshift particle initial conditions as a pinned GADGET-4 run, with explicit mass, position and velocity conventions. The [64³ matched histories](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) run from z = 63 to zero.
-- [x] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution. All [16 analytic and code controls](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md#analytic-control-replay-on-27-december-2026-utc) pass. This covers linear refinement. The nonlinear comparisons below still fail.
+- [x] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution. All [16 analytic and code controls](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md#analytic-control-replay-on-27-december-2026-utc) pass. The linear test refines particles and mesh together. The nonlinear comparisons below still fail.
 - [ ] Compare the matter power spectrum and halo mass function at matched redshifts using the same estimators and halo definition. Register tolerances and statistically resolved scales and mass bins before running. Archive the inputs, reference version, REANA outputs and measured differences. C1 passes when the analytic checks and matched-box comparisons meet those thresholds. [GitHub milestone](https://github.com/arm2arm/openmhd-rs-/milestone/1) · [Tracking issue #66](https://github.com/arm2arm/openmhd-rs-/issues/66)
 
 ### C2 — Gas and magnetic fields in an expanding box
@@ -1186,6 +1189,8 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   passed the homogeneous limits. The Alfvén wave failed joint refinement.
   Holding the transverse lengths fixed improved the error but gave only
   a factor of 1.37 at the original cadence against a required two.
+  The [in-place expansion source](../benchmarks/cosmology/magnetic-expansion/HARMONIC.md)
+  reproduced the reset waveform at N = 8 after a guide rounding fix.
   The Appendix A pressure and source conventions remain under review.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate

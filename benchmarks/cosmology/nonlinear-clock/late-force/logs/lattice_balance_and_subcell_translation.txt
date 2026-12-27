@@ -1,0 +1,6 @@
+test_lattice_balance_and_subcell_translation (__main__.TestEwald.test_lattice_balance_and_subcell_translation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.190s
+
+OK
