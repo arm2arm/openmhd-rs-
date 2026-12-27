@@ -1244,6 +1244,9 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   on the coarser clock stopped at step 173. On the preceding
   boundary the [pressure response](../benchmarks/cosmology/coupled-box/material/crossing/iteration/RESULTS.md)
   had spectral radius 0.5174 against 0.2418 at the finer step.
+  [Reducing the trial gas correction](../benchmarks/cosmology/coupled-box/material/crossing/relaxed/RESULTS.md)
+  let both clocks reach a = 0.625 with the original convergence test.
+  None of 282 samples after the fold supported a joint jump.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.
 

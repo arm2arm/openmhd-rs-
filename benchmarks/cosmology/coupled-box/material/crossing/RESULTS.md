@@ -110,3 +110,8 @@ Run `python3 -B stopped.py` in this directory to reproduce the
 record. A verified stop prints the complete JSON and returns
 status 1. An error in the archive or failed reconstruction does
 not produce that report.
+
+The [pressure response](iteration/RESULTS.md) grew near the stop.
+A [separate comparison](relaxed/RESULTS.md) reached the endpoint
+with smaller trial gas corrections. It retains the original
+failure here and finds no common entropy jump in the sampled ranges.
