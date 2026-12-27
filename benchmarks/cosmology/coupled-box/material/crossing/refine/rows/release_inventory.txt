@@ -1,0 +1,6 @@
+test_release_inventory (__main__.Refinement.test_release_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

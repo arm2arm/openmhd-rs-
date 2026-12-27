@@ -1,0 +1,6 @@
+test_compressed_identity (__main__.Refinement.test_compressed_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
