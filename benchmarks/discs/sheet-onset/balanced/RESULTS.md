@@ -77,6 +77,58 @@ to within 0.00002 columns for each half-peak width.
 | 5/3 | Original | 1.88206 | 22.13737 | 11.55513 |
 | 5/3 | Balanced | 1.89850 | 21.38714 | 11.43760 |
 
+## Through Ωt = 18
+
+The [last twelve histories](through-18.json) reproduce both shorter
+prefixes. All **276 windows** passed at both 32 and 64 samples per
+unit. The four γ = 2 pressure misses in [4,5] persist at 16 samples
+per unit. They appear in all three releases. The 18-unit runs used
+151,978 attempts, 151,962 accepted steps, 13,836 full stress samples
+and 216 integrated work records. The largest absolute closure errors
+per area were 1.39 × 10⁻¹⁴ in peculiar energy and 1.87 × 10⁻¹⁴ in
+laboratory energy.
+
+The largest late absolute residual at 64 samples per unit was
+6.46% of cooling, in the γ = 5/3 radial control with starting cap
+1/256 over [13,14]. The overall peak was still 7.57% in [5,6].
+The [earlier reconstruction](../extended/RESULTS.md) failed 22
+windows at both finer sampling rates. Those failures remain in the
+baseline. The new comparison changes the radial pressure traces.
+
+All 16 scored transport comparisons in [12,18] passed, as did the
+16 earlier diagnostics in [6,12]. The table shows the unshifted
+leading wave with cap 1/512 at 64 samples per unit. The last column
+is the signed change in stored energy divided by integrated cooling.
+
+| γ | Interval | Mean Q | Mean α | Pressure-weighted α | Steady prediction | Storage / cooling |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | [6,12] | 1.90051 | 0.009608 | 0.009785 | 0.011111 | −0.1140 |
+| 2 | [12,18] | 1.73913 | 0.003949 | 0.003886 | 0.011111 | −0.6491 |
+| 5/3 | [6,12] | 1.55859 | 0.018110 | 0.018231 | 0.020000 | −0.0811 |
+| 5/3 | [12,18] | 1.46544 | 0.017938 | 0.018076 | 0.020000 | −0.0901 |
+
+For γ = 2, the decrease in stored energy supplies about 65% of
+the late cooling. The full history spans just 0.9 cooling times.
+Positive transport alone cannot establish stationary turbulence.
+
+### Radial concentration at 18
+
+The [radial profiles](ridges-18.json) broaden relative to the
+original reconstruction at the same time and cap 1/512. Both
+balanced ridges still narrow sharply between Ωt = 12 and 18.
+Widths below use the original 128 columns with spacing 1/16.
+
+| γ | Pressure support | Peak column mean | Half-peak width | Half-contrast width |
+| --- | --- | ---: | ---: | ---: |
+| 2 | Original | 9.62801 | 3.56278 | 3.49825 |
+| 2 | Balanced | 8.83815 | 3.96406 | 3.89906 |
+| 5/3 | Original | 15.99886 | 2.80797 | 2.79736 |
+| 5/3 | Balanced | 12.12675 | 3.54254 | 3.51697 |
+
+The [radial refinement study](strip/PROTOCOL.md) tests whether
+these widths persist in physical units. No longer trajectory is
+released by the present experiment.
+
 ## Replay
 
 From this directory, use the receipts for the corresponding
@@ -88,3 +140,5 @@ when later rows have been added.
     python3 -B ridges.py rows --through 6
     python3 -B balanced.py rows --through 12
     python3 -B ridges.py rows --through 12
+    python3 -B balanced.py rows --through 18
+    python3 -B ridges.py rows --through 18

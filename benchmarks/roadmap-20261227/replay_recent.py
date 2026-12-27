@@ -1219,7 +1219,7 @@ if __name__ == "__main__":
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("32"), tube_launch=tube_launch(),
-                          extension=extension(), balanced=balanced(12), collision=collision(),
+                          extension=extension(), balanced=balanced(18), collision=collision(),
                           material_budget=material_budget(),
                           stream=stream(args.material_paths), relaxed=relaxed(args.material_paths),
                           refined=refined(args.material_paths), cloud_pairs=cloud_pairs(),

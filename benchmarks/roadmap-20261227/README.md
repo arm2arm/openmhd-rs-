@@ -75,6 +75,11 @@ Riemann and mean trace fluxes. Blending led in the remaining two.
 [Stored energy](../discs/sheet-onset/extended/DRIFT.md)
 continued to supply cooling in the leading waves, with substantial
 changes in their stress between the halves of each six-unit interval.
+The [pressure-supported calculation](../discs/sheet-onset/balanced/RESULTS.md#through-ωt--18)
+passed all 276 windows through Ωt = 18 at both finer sampling rates,
+including the late radial checks. Its two radial ridges are less
+than four columns wide at half peak. Stored energy still contributes
+about 65% of late cooling for the unshifted γ = 2 wave at cap 1/512.
 Saturated stress and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
@@ -299,9 +304,9 @@ at lengths 6, 12 and 18. It preserves the 22 energy failures
 and recomputes 72 stress and drift records. It also checks the
 18 integrated work records in each radial history against the
 original samples at all three cadences. The [radial pressure support
-experiment](../discs/sheet-onset/balanced/RESULTS.md) passed the first
-180 numerical windows through 12 at both finer rates. Its replay checks
-both release manifests, integrated work and radial concentration
+experiment](../discs/sheet-onset/balanced/RESULTS.md) passed the
+276 numerical windows through 18 at both finer rates. Its replay checks
+all three release manifests, integrated work and radial concentration
 with both equations of state. The cloud replay checks eight matched field
 pairs, all four gravity contrasts and the original guide records.
 It also verifies the isolated work and field pairs, the 256 stored
