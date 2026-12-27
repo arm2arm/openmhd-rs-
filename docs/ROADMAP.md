@@ -1081,7 +1081,9 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   power bands. In a [late restart](../benchmarks/cosmology/nonlinear-clock/LATE.md)
   from a = 1 to 1.0048, all six mixed clocks passed. Two shared steps
   failed both particle limits despite matching all four power bands
-  and every retained group. Full mixed-clock histories remain open.
+  and every retained group. All [five high-redshift starts](../benchmarks/cosmology/nonlinear-clock/ADAPTIVE.md#early-controls-and-full-history-launch-on-27-december-2026-utc)
+  passed. The five full mixed-clock histories launched on 27 December
+  still need their synchronized power and halo comparisons.
 
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including

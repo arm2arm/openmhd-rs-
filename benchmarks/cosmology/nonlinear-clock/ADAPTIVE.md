@@ -116,3 +116,39 @@ Recheck the original internal GADGET-4 decisions. Keep time, force
 and matched verdicts separate, including all unresolved bins.
 These five histories do not measure softening or opening-angle
 convergence. The instantaneous force studies retain their own scope.
+
+## Early controls and full-history launch on 27 December 2026 UTC
+
+All [eight reader tests and five initial trajectories](../../../tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/early/provenance.json)
+passed on REANA. Each early trajectory preserved all 262,144 IDs,
+individual masses and the initial state digest. All particles stayed
+in bin zero. This is expected to be possible at high redshift and
+does not satisfy the mixed-clock requirement for a full history.
+
+| Early run | Intervals | PM evaluations | Pair kicks | Relative momentum error |
+| --- | ---: | ---: | ---: | ---: |
+| coarse and local, each | 1 | 2 | 4,702,345 | 3.00925 × 10⁻¹⁹ |
+| fine and joint, each | 2 | 3 | 9,404,677 | 6.49629 × 10⁻¹⁹ |
+| mesh | 2 | 3 | 56,033,855 | 9.68381 × 10⁻¹⁹ |
+
+All five [full histories](../../../tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/launch.json)
+started on REANA between 02:22:19 and 02:22:28 UTC. The launch record
+identifies inputs and submitted commands. No power, halo or full-history
+decision follows from a launch. The previous matched failures remain.
+
+Run `python3 -B adaptive_packets.py` in this directory to verify the
+archived early control receipts. For a native replay, recover each
+workflow's `trajectory.tar.gz` under `PACKETS/CASE/`, then run
+
+```sh
+python3.12 -B adaptive_packets.py --unpack PACKETS OUTPUT
+python3.12 -B adaptive_packets.py --replay OUTPUT
+```
+
+The [reader](adaptive_packets.py) checks every packet member and
+reconstructs the clock, particle and momentum records. All five
+downloads replayed exactly using CPython 3.12.13. On CPython 3.9.6
+the final mesh momentum diagnostic was 9.683812008353616 × 10⁻¹⁹
+instead of the recorded 9.683812008353618 × 10⁻¹⁹. That exact
+comparison failed. Use 3.12 for the native replay. The 10⁻¹⁰ physical
+limit and all recorded inputs, outputs and numerical checks are unchanged.

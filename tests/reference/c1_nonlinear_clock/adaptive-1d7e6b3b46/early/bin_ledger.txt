@@ -1,0 +1,6 @@
+test_bin_ledger (__main__.AdaptiveRun.test_bin_ledger) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
