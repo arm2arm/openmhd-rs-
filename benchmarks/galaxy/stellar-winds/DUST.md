@@ -64,7 +64,9 @@ attributed solely to the kicks.
    the spectrum by exp(−κ(λ) Σ_dust) before integrating over each full
    UVIS2 photon response. [Interpolate log transmission](dust.py) in log age,
    log metal fraction and log(1 + τ at 550 nm) on 481 optical depth samples
-   from 0 to 50. Apply this transmission to each population before projection.
+   from 0 to 50. The [fivefold movie](fivefold/README.md) keeps these nodes
+   and adds 1,200 samples up to 250 for the denser sightlines. Apply this
+   transmission to each population before projection.
    The original disc and bulge ages at the start are assumed to be 5 and
    10 Gyr. New stars use their own birth times.
 

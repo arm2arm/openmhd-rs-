@@ -8,13 +8,15 @@ import sys
 HERE = Path(__file__).resolve().parent
 CASES = ("kinetic", "thermal")
 VIEWS = ("face", "edge")
-PROOF = json.loads((HERE/"evidence.json").read_text())["cases"]
 
 
-def manifests(output):
-    for case in CASES:
-        ref = PROOF[case]
-        lines = (HERE/ref["frame_index"]).read_text().splitlines()[1:]
+def cases(archive):
+    return json.loads((archive/"evidence.json").read_text())["cases"]
+
+
+def manifests(output, archive=HERE):
+    for case, ref in cases(archive).items():
+        lines = (archive/ref["frame_index"]).read_text().splitlines()[1:]
         text = "".join(f"{line.split()[-1]}  frames/frame-{i:04d}.bin\n"
                        for i, line in enumerate(lines))
         text += f'{ref["history_sha256"]}  history.tsv\n{ref["restart_sha256"]}  frames/restart.bin\n'
@@ -23,13 +25,14 @@ def manifests(output):
         (output/f"{case}.manifest").write_text(text)
 
 
-def collect(states, cache, maps, output):
+def collect(states, cache, maps, output, archive=HERE):
+    proof = cases(archive)
     output.mkdir(exist_ok=True, parents=True)
     for case in CASES:
         run = states/case
         digests = (run/"checksums").read_text().splitlines()
         if (len(digests) != 101 or
-                sha256((run/"history.tsv").read_bytes()).hexdigest() != PROOF[case]["history_sha256"]):
+                sha256((run/"history.tsv").read_bytes()).hexdigest() != proof[case]["history_sha256"]):
             raise ValueError(f"{case} incomplete or changed measurements")
         rows = []
         for i, check in enumerate(digests):
@@ -47,7 +50,8 @@ def collect(states, cache, maps, output):
         (output/f"{case}.jsonl").write_text("\n".join(rows)+"\n")
 
 
-def table(directory):
+def table(directory, archive=HERE):
+    proof = cases(archive)
     results = {}
     for case in CASES:
         lines = (directory/f"{case}.jsonl").read_text().splitlines()
@@ -65,7 +69,7 @@ def table(directory):
             if not all(0 < direct <= intrinsic for direct, intrinsic in row["v_flux"]):
                 raise ValueError("invalid direct light")
             losses.append([1-direct/intrinsic for direct, intrinsic in row["v_flux"]])
-        if losses[0] != [0., 0.] or row["checkpoint"] != PROOF[case]["restart_sha256"]:
+        if losses[0] != [0., 0.] or row["checkpoint"] != proof[case]["restart_sha256"]:
             raise ValueError("unexpected initial or final state")
         results[case] = losses
     print("| Myr | Winds face-on | Winds edge-on | Thermal face-on | Thermal edge-on |")

@@ -87,6 +87,11 @@ def frame(root, number, catalogues, isolate):
     image = Image.new("RGB", (1920, 1080), NIGHT)
     draw = ImageDraw.Draw(image)
     title = "Gas moving away from the disc" if isolate else "Star formation and vertical gas flow"
+    counts = {np.count_nonzero(c.tag == 1) for c in catalogues.values()}
+    if len(counts) != 1:
+        raise ValueError("unmatched initial disc counts")
+    if counts == {400000}:
+        title += "   /   5× sample"
     label(draw, (34, 24), title, 42, bold=True)
     label(draw, (36, 82), "Mock HST starlight in V, B, U    /    Edge-on gas in the same galaxy    /    Fixed viewing axes",
           22, SOFT)

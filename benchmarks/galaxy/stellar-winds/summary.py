@@ -8,8 +8,8 @@ from pathlib import Path
 import sys
 
 
-def verify(path):
-    case = json.loads((Path(__file__).with_name("evidence.json")).read_text())["cases"][path.stem]
+def verify(path, archive=Path(__file__).resolve().parent):
+    case = json.loads((archive / "evidence.json").read_text())["cases"][path.stem]
     # The first 23 columns reproduce the driver history exactly. The final
     # column of each data row reproduces the separate frame manifest.
     lines = path.read_text().splitlines()

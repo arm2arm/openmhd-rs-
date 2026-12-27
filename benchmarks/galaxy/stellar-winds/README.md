@@ -1,5 +1,8 @@
 # Stellar light and gas above a barred spiral
 
+These results describe the original pair. The [fivefold repeat](fivefold/README.md)
+compares both samplings and separates the initial expansion from later flow.
+
 Both [registered discs](PROTOCOL.md) formed a bar and spiral arms over
 500 million years. The model with kinetic feedback produced gas moving
 outward on both sides. At a height of 1 kpc the estimated outward rate
@@ -20,8 +23,8 @@ external atmosphere. The first frames are byte-identical. There is no
 central black hole or magnetic field. The model with winds reserves 25%
 of supernova energy, with a target mass loading of two. This also reduces
 thermal feedback and changes the density threshold. The larger stellar
-mass in this run measures the combined effect. One pair cannot determine
-the scatter or the effect of increasing resolution.
+mass in this run measures the combined effect. The two samplings still
+provide only one realisation each.
 
 ## Reading the movies
 
@@ -100,8 +103,9 @@ this measure. The signed sum is a velocity-weighted estimate from cell
 centres. It cannot be integrated to count distinct crossings, infer the
 mass permanently lost, or establish escape. The actual galaxy has a
 finite static atmosphere initially and reflecting gas walls at the edges
-of its 500 kpc box. A finer mesh, a surface flux measurement and a check of
-returning material are needed before interpreting a galactic mass loading.
+of its 500 kpc box. The finer pair tests the sampling of these layers.
+A surface flux measurement and a check of returning material are still
+needed before interpreting a galactic mass loading.
 
 **Conservation.** Relative changes use the initial value and include every
 output. Corrected metals subtract synthesis. Corrected energy subtracts

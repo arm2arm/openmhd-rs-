@@ -16,6 +16,9 @@ throughout. The bright knots represent populations of stars. The comparison
 shows starlight, while the [gas movies](README.md#reading-the-movies) show
 vertical gas motion.
 
+The [fivefold repeat](fivefold/README.md) uses the same views, spectra and
+measurements. It extends the optical depth table for the densest sightlines.
+
 ## How to read the percentages
 
 Each percentage is the fraction of direct F555W light removed by dust,

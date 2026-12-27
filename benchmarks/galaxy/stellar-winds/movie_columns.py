@@ -26,17 +26,22 @@ def velocities(path):
     return identifiers, (light[:, 8:11] - bulk)/GYR  # kpc per Gyr
 
 
-def measure(runs, states, output, case, i):
+def measure(runs, states, output, case, i, archive=HERE):
     path = states/case/"snapshots"/f"{i:04d}.bin"
     frame = runs/case/f"frame-{i:04d}.bin"
-    record = (HERE/"rows"/f"{case}.tsv").read_text().splitlines()[i+1].split("\t")
+    record = (archive/"rows"/f"{case}.tsv").read_text().splitlines()[i+1].split("\t")
     if int(record[0]) != i or sha256(frame.read_bytes()).hexdigest() != record[-1]:
         raise ValueError(f"{case} frame {i} does not match the published data")
     digest = sha256(path.read_bytes()).hexdigest()
     if i == 100:
-        evidence = json.loads((HERE/"evidence.json").read_text())["cases"][case]
+        evidence = json.loads((archive/"evidence.json").read_text())["cases"][case]
         if digest != evidence["restart_sha256"]:
             raise ValueError("the final checkpoint changed")
+    return columns(path, frame, output, case, i, digest)
+
+
+def columns(path, frame, output, case, i, digest):
+    """Render a sealed state. The paired archive is checked separately on collection."""
     t, gas, star = picture(frame)
     end, tag, x, mass, z, born = catalogue(path)
     ids, v = velocities(path)
@@ -70,5 +75,6 @@ def measure(runs, states, output, case, i):
 
 if __name__ == "__main__":
     runs, states, dest = map(Path, sys.argv[1:4])
+    archive = Path(sys.argv[7]) if len(sys.argv) > 7 else HERE
     for number in range(int(sys.argv[5]), int(sys.argv[6])+1):
-        print(measure(runs, states, dest, sys.argv[4], number), flush=True)
+        print(measure(runs, states, dest, sys.argv[4], number, archive), flush=True)
