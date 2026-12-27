@@ -92,6 +92,12 @@ on the finer clock they contained 1.17% less heat than the fixed
 Drift run and 1.86% less than limited linear. Motion within the
 fixed slabs carried 12.52% of the moving layers’ heat in kinetic
 energy. Mixing this into the heat would reverse both comparisons.
+The [isolated collision](../cosmology/coupled-box/material/collision/RESULTS.md)
+added a compression-only pressure. On 256 layers the shock speed
+was 0.87499 versus 0.875. The total log entropy change at the
+finer time step differed from the analytic value by 0.191%.
+All three profile errors fell with grid refinement. Time refinement
+increased the density and pressure errors on the two finer grids.
 The [power comparison](../cosmology/coupled-box/material/POWER.md)
 uses 30 earlier fixed-cell records and retains the differences
 between signed and absolute sums.
@@ -146,7 +152,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,356 REANA outputs in 97 manifests**
+[The inventory](inventory.json) covers **1,392 REANA outputs in 98 manifests**
 and 90 additional files tied to individual runs. Eleven processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -194,6 +200,10 @@ it checks all three releases and recomputes eight fixed-volume pairs.
 Add `--material-paths` to reconstruct the gravitational loads and
 pressure work for all 1,323 recorded intervals, including repeated
 prefixes.
+The gas collision replay checks all 21,504 step summaries and
+reconstructs the pressure and entropy updates for 198 stored
+transitions. It also checks the position and jump comparisons
+at 32 times in each run.
 It also checks eight volume histories and the gas work account. The site replay
 checks all 14 histories, 112 kicks and both sampling policies. The
 default checks the recorded PM reductions. With NumPy installed,
@@ -229,7 +239,7 @@ with all targets and features. A locked offline
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`37f04ba34a`. The macOS linker warned that the library test harness
+`16cdf7b834` with Open MPI 4.1.1. The macOS linker warned that the library test harness
 exceeded the compact unwind table size. No new MPI speed measurement
 is implied.
 

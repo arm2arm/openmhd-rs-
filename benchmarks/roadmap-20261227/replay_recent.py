@@ -498,6 +498,25 @@ def fixed_slabs():
     return reports
 
 
+def collision():
+    folder = COSMOLOGY / "coupled-box/material/collision"
+    saved = json.loads((folder/"results.json").read_bytes())
+    report = json.loads(run(folder, ["collision.py", "rows"]))
+    compare_record(report, saved, "gas collision")
+    expected = {f"collision-{n}-{rate}" for n in (64, 128, 256) for rate in (16, 32)}
+    require(report["passed"] and set(report["cases"]) == expected
+            and len(report["grid_changes"]) == 4 and len(report["clock_changes"]) == 3,
+            "gas collision inventory")
+    for key, case in report["cases"].items():
+        balance, front = case["balance"], case["front"]
+        require(balance["passed"] and balance["pairs"] == 33 and balance["frames"] == 66
+                and balance["steps"] == case["n"]*case["rate"] and len(front["track"]) == 32
+                and all(sum(front["counts"][side].values()) == 32 for side in ("left", "right")),
+                key+" collision frames")
+    return dict(cases=len(expected), steps=sum(v["steps"] for v in report["cases"].values()),
+                checked_pairs=33*len(expected), passed=report["passed"])
+
+
 def live_sites(recompute):
     folder = COSMOLOGY / "volume-expansion/sites"
     saved = json.loads((folder/"results.json").read_bytes())
@@ -621,5 +640,5 @@ if __name__ == "__main__":
                           live_sites=live_sites(args.volume_fft), cadence=cadence(),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
-                          tube_faces=tube_faces(), extension=extension(),
+                          tube_faces=tube_faces(), extension=extension(), collision=collision(),
                           cloud_pairs=cloud_pairs()), indent=2))

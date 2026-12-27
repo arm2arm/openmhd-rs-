@@ -35,6 +35,9 @@ CAMPAIGNS = {
         'mfp27r1': (6, None), 'mfp27r48': (6, None), 'mfp27r98': (6, None)},
     'benchmarks/cosmology/coupled-box/material/precursor/fixed-controls/provenance.json': {
         'mfx27p': (6, 'Fixed')},
+    'benchmarks/cosmology/coupled-box/material/collision/rows/provenance.json': {
+        'sgc27t': (13, 'sheet-force-tests'), 'sgc27b': (6, 'Balance'), 'sgc27f': (6, 'Front'),
+        'sgc27p': (5, 'Collision'), 'sgc27r': (6, None)},
     'benchmarks/cosmology/coupled-box/material/rows/provenance.json': {
         'mat27t': (44, 'sheet-force-tests'), 'mat27p': (5, 'Material'), 'mat27r': (12, None)},
     'benchmarks/cosmology/coupled-box/material/controls/provenance.json': {

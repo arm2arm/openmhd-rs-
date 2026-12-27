@@ -65,6 +65,11 @@
     "jobs": 25
   },
   {
+    "receipt": "benchmarks/cosmology/coupled-box/material/collision/rows/provenance.json",
+    "sha256": "359b4512e8065a88b7465a0a3ef7a121acd172352bf864128078dcdce51a7609",
+    "jobs": 36
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/material/controls/provenance.json",
     "sha256": "c5f7d37f7c63c03184bc88d3fb7930e2377a33741347dc5906788698ce13049c",
     "jobs": 5

@@ -1229,6 +1229,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   was 1.17% below Drift and 1.86% below limited linear. Velocity
   variation inside the same slabs carried kinetic energy equal to
   12.52% of the reference heat. The comparison keeps this separate.
+  In a separate [Mach-two gas collision](../benchmarks/cosmology/coupled-box/material/collision/RESULTS.md)
+  the two measured shock speeds reached 0.87499 versus 0.875.
+  All three profile errors fell on grid refinement. Time refinement
+  increased some errors. This control omits gravity and expansion.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.
 
