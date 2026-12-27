@@ -117,6 +117,11 @@ fn snapshot(out: &mut impl Write, sim: &PeriodicMhd3, step: usize) -> Result<()>
     Ok(())
 }
 
+fn save_frame(step: usize, cadence: usize, full_rectangle: bool) -> bool {
+    // At N = 32 keep the entire short history, then save at quarter crossings.
+    step.is_multiple_of(cadence) || (full_rectangle && matches!(step, 64 | 128))
+}
+
 fn run(
     motion: &str,
     crossing: bool,
@@ -136,14 +141,18 @@ fn run(
     let mut out = io::BufWriter::new(io::stdout().lock());
     let dt = 1. / (64. * f64::from(n));
     let (steps, cadence) = match (motion, crossing, experiment) {
-        (_, false, None) if rectangular.is_some() => {
+        (_, _, None) if rectangular.is_some() => {
             if !sim.has_fourier_candidate() {
                 return Err("missing rectangular Fourier plan".into());
             }
-            (
-                if motion == "seed" { 0 } else { 4 * n as usize },
-                if n == 16 { 8 } else { 64 },
-            )
+            if crossing {
+                (64 * n as usize, 16 * n as usize)
+            } else {
+                (
+                    if motion == "seed" { 0 } else { 4 * n as usize },
+                    if n == 16 { 8 } else { 64 },
+                )
+            }
         }
         ("fixed", false, Some(case)) => (case.steps, SHORT),
         (_, _, Some(_)) => return Err("face comparison requires fixed generators".into()),
@@ -200,7 +209,7 @@ fn run(
                 )?;
             }
         }
-        if step.is_multiple_of(cadence) {
+        if save_frame(step, cadence, crossing && rectangular.is_some()) {
             snapshot(&mut out, &sim, step)?;
         }
     }
@@ -227,14 +236,26 @@ fn rectangle(motion: &str, n: &str) -> Result<u32> {
     }
 }
 
+fn crossing_grid(motion: &str, n: &str, threads: &str) -> Result<u32> {
+    if !matches!(motion, "fixed" | "comoving" | "boost") || n != "32" || threads != "4" {
+        return Err("expected rectangular-crossing fixed|comoving|boost 32 4".into());
+    }
+    rectangle(motion, n)
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if let [verb, motion, n, threads] = args.as_slice()
-        && verb == "rectangular"
+        && matches!(verb.as_str(), "rectangular" | "rectangular-crossing")
     {
-        let n = rectangle(motion, n)?;
+        let crossing = verb == "rectangular-crossing";
+        let n = if crossing {
+            crossing_grid(motion, n, threads)?
+        } else {
+            rectangle(motion, n)?
+        };
         return moving_mesh::parallel::with_threads(threads.parse()?, || {
-            run(motion, false, None, Some(n))
+            run(motion, crossing, None, Some(n))
         })?;
     }
     if let [verb, name, steps, threads] = args.as_slice()
@@ -256,6 +277,33 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn full_rectangular_output_times() {
+        let frames: Vec<_> = (0..=2048).filter(|&j| save_frame(j, 512, true)).collect();
+        assert_eq!(frames, [0, 64, 128, 512, 1024, 1536, 2048]);
+        for cadence in [8, 64] {
+            for step in 0..=1024 {
+                assert_eq!(save_frame(step, cadence, false), step % cadence == 0);
+            }
+        }
+    }
+
+    #[test]
+    fn full_rectangular_crossing_inputs() {
+        let large = moving_mesh::three_d::HalfSpaceOracle3::MAX_PRODUCT_GENERATORS >= 65_536;
+        for motion in ["fixed", "comoving", "boost"] {
+            assert_eq!(crossing_grid(motion, "32", "4").is_ok(), large);
+        }
+        for (motion, n, threads) in [
+            ("seed", "32", "4"),
+            ("fixed", "16", "4"),
+            ("boost", "32", "1"),
+            ("moving", "32", "4"),
+        ] {
+            assert!(crossing_grid(motion, n, threads).is_err());
+        }
+    }
 
     #[test]
     fn registered_rectangular_inputs() {
