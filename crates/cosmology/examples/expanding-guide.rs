@@ -1,4 +1,5 @@
-//! Homogeneous C2 null on fixed comoving cells with live dark matter.
+//! Homogeneous C2 null and warm longitudinal mode on fixed comoving cells
+//! with live dark matter and an optional transverse comoving guide.
 //! The kinetic gravity impulse and magnetic expansion have separate work
 //! ledgers. Neither the measured face work nor the potential defect is applied.
 use cosmology::{
@@ -12,7 +13,7 @@ use mhd_vector_pot::moving3::{
 };
 use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3};
 use std::array::from_fn;
-use std::f64::consts::PI;
+use std::f64::consts::{PI, TAU};
 use std::io::{BufWriter, Write, stdout};
 
 #[path = "expanding_guide/observe.rs"]
@@ -23,15 +24,11 @@ mod restart;
 #[path = "expanding_guide/tests.rs"]
 mod tests;
 
-const N: usize = 8;
-const CELLS: usize = N * N * N;
-const PM: usize = 32;
-const STEPS: usize = 32;
+const AMPLITUDE: f64 = 1e-3;
 const EPS: f64 = 1. / 16.;
 const FB: f64 = 0.16;
 const RHO: f64 = 3. / (8. * PI);
 const GAS: f64 = FB * RHO;
-const POINT_MASS: f64 = (1. - FB) * RHO / CELLS as f64;
 const GAMMA: f64 = 5. / 3.;
 const PRESSURE: f64 = GAS * 0.12 * 0.12 / GAMMA;
 const START: f64 = 0.25;
@@ -41,6 +38,11 @@ const END: f64 = 0.3125;
 enum Case {
     Zero,
     Guide,
+    Warm {
+        magnetic: bool,
+        side: usize,
+        steps: usize,
+    },
 }
 
 impl Case {
@@ -48,7 +50,18 @@ impl Case {
         match args {
             [name, n] if n == "32" && name == "zero" => Ok(Self::Zero),
             [name, n] if n == "32" && name == "guide" => Ok(Self::Guide),
-            _ => Err("expected zero|guide 32".into()),
+            [name, side, steps]
+                if matches!(name.as_str(), "warm-zero" | "warm-guide")
+                    && matches!(side.as_str(), "8" | "16")
+                    && matches!(steps.as_str(), "32" | "64") =>
+            {
+                Ok(Self::Warm {
+                    magnetic: name == "warm-guide",
+                    side: side.parse()?,
+                    steps: steps.parse()?,
+                })
+            }
+            _ => Err("expected zero|guide 32 or warm-zero|warm-guide 8|16 32|64".into()),
         }
     }
 
@@ -56,27 +69,84 @@ impl Case {
         match self {
             Self::Zero => "zero",
             Self::Guide => "guide",
+            Self::Warm {
+                magnetic: false, ..
+            } => "warm-zero",
+            Self::Warm { magnetic: true, .. } => "warm-guide",
         }
     }
 
     fn guide(self) -> f64 {
         match self {
-            Self::Zero => 0.,
-            Self::Guide => GAS.sqrt() / 4.,
+            Self::Zero
+            | Self::Warm {
+                magnetic: false, ..
+            } => 0.,
+            Self::Guide | Self::Warm { magnetic: true, .. } => GAS.sqrt() / 4.,
         }
     }
-}
 
-fn epoch(j: usize) -> f64 {
-    if j == STEPS {
-        END
-    } else {
-        START * ((END / START).ln() * j as f64 / STEPS as f64).exp()
+    fn warm(self) -> bool {
+        matches!(self, Self::Warm { .. })
     }
-}
 
-fn clock(j: usize) -> Result<(f64, f64, f64)> {
-    Ok(FlatLambdaCdm::new(1., 1., 1.)?.step_factors(epoch(j), epoch(j + 1))?)
+    fn side(self) -> usize {
+        match self {
+            Self::Warm { side, .. } => side,
+            Self::Zero | Self::Guide => 8,
+        }
+    }
+
+    fn cells(self) -> usize {
+        self.side().pow(3)
+    }
+
+    fn pm(self) -> usize {
+        4 * self.side()
+    }
+
+    fn point_mass(self) -> f64 {
+        (1. - FB) * RHO / self.cells() as f64
+    }
+
+    fn steps(self) -> usize {
+        match self {
+            Self::Warm { steps, .. } => steps,
+            Self::Zero | Self::Guide => 32,
+        }
+    }
+
+    fn epoch(self, j: usize) -> f64 {
+        if j == self.steps() {
+            END
+        } else {
+            START * ((END / START).ln() * j as f64 / self.steps() as f64).exp()
+        }
+    }
+
+    fn clock(self, j: usize) -> Result<(f64, f64, f64)> {
+        Ok(FlatLambdaCdm::new(1., 1., 1.)?.step_factors(self.epoch(j), self.epoch(j + 1))?)
+    }
+
+    // Same x-cell averages of the primitive perturbations as coupled::Case::Warm.
+    // The material initializer adds the harmonic magnetic energy separately.
+    fn material(self, x: f64) -> Primitive {
+        let mut u = Primitive {
+            density: GAS,
+            velocity: [0.; 3],
+            pressure: PRESSURE,
+            magnetic: [0.; 3],
+        };
+        if self.warm() {
+            let half = PI / self.side() as f64;
+            let sinc = half.sin() / half;
+            let factor = 1. + AMPLITUDE * sinc * (TAU * x).cos();
+            u.density = GAS * factor;
+            u.velocity[0] = -START.sqrt() * AMPLITUDE * sinc * (TAU * x).sin() / TAU;
+            u.pressure = GAS * 0.12 * 0.12 * factor.powf(GAMMA) / GAMMA;
+        }
+        u
+    }
 }
 
 fn plus(a: Vec3, b: Vec3) -> Vec3 {
@@ -121,29 +191,32 @@ struct Source {
 
 impl State {
     fn initial(case: Case) -> Result<Self> {
-        let mut sites = Vec::with_capacity(CELLS);
-        let mut dm = Vec::with_capacity(CELLS);
-        for i in 0..CELLS {
-            let at = [i % N, i / N % N, i / N / N];
+        let n = case.side();
+        let mut sites = Vec::with_capacity(case.cells());
+        let mut dm = Vec::with_capacity(case.cells());
+        for i in 0..case.cells() {
+            let at = [i % n, i / n % n, i / n / n];
             sites.push(Generator3 {
                 id: CellId::new(EntityId::new(1, i as u64)),
-                position: at.map(|j| (j as f64 + 0.5) / N as f64),
+                position: at.map(|j| (j as f64 + 0.5) / n as f64),
                 winding: Image3::ZERO,
             });
+            let mut x = at.map(|j| j as f64 / n as f64);
+            let mut q = [0.; 3];
+            if case.warm() {
+                let shift = -AMPLITUDE * (TAU * x[0]).sin() / TAU;
+                x[0] += shift;
+                q[0] = START.sqrt() * shift;
+                x = x.map(wrap);
+            }
             dm.push(Point::from_canonical_momentum(
                 ParticleId::new(EntityId::new(2, i as u64)),
-                POINT_MASS,
-                at.map(|j| j as f64 / N as f64),
-                [0.; 3],
+                case.point_mass(),
+                x,
+                q,
             )?);
         }
         let eos = IdealGas::new(GAMMA)?;
-        let material = eos.conservative(Primitive {
-            density: GAS,
-            velocity: [0.; 3],
-            pressure: PRESSURE,
-            magnetic: [0.; 3],
-        })?;
         let gas = PeriodicMhd3::from_material_integrals_with_methods(
             Domain3 {
                 anchor: [0.; 3],
@@ -164,9 +237,10 @@ impl State {
                 ..CoupledMethods3::default()
             },
             |geometry, owner| {
-                let v = geometry.cell(owner)?.volume;
+                let cell = geometry.cell(owner)?;
+                let material = eos.conservative(case.material(cell.generator.position[0]))?;
                 Ok(CellMaterial3 {
-                    gas_conserved: material.map(|x| v * x),
+                    gas_conserved: material.map(|x| cell.volume * x),
                     potential: [0.; 3],
                     phi: 0.,
                 })
@@ -183,7 +257,7 @@ impl State {
     }
 
     fn catalogue(&self) -> Result<Vec<Point>> {
-        let mut points = Vec::with_capacity(2 * CELLS);
+        let mut points = Vec::with_capacity(2 * self.case.cells());
         for (i, (cell, row)) in self
             .gas
             .geometry()
@@ -203,7 +277,7 @@ impl State {
                 [x / m, y / m, z / m],
             )?);
         }
-        if points.len() != CELLS || self.dm.len() != CELLS {
+        if points.len() != self.case.cells() || self.dm.len() != self.case.cells() {
             return Err("wrong species inventory".into());
         }
         points.extend_from_slice(&self.dm);
@@ -244,12 +318,13 @@ impl State {
     }
 
     fn kick(&mut self, acceleration: &[Vec3], dt: f64) -> Result<Kick> {
-        if acceleration.len() != 2 * CELLS {
+        let cells = self.case.cells();
+        if acceleration.len() != 2 * cells {
             return Err("wrong kick count".into());
         }
         let mut work = Kick::default();
         let old = self.gas.cells().to_vec();
-        self.gas.kick_fixed_mhd(&acceleration[..CELLS], dt)?;
+        self.gas.kick_fixed_mhd(&acceleration[..cells], dt)?;
         // Compare measured total energy increments to force times midpoint velocity.
         for ((u, v), &g) in old.iter().zip(self.gas.cells()).zip(acceleration) {
             if u.conserved[0] != v.conserved[0] || u.potential != v.potential || u.phi != v.phi {
@@ -260,7 +335,7 @@ impl State {
             work.gas += change;
             work.error += (change - dt * dot(g, mean)).abs();
         }
-        for (p, &g) in self.dm.iter_mut().zip(&acceleration[CELLS..]) {
+        for (p, &g) in self.dm.iter_mut().zip(&acceleration[cells..]) {
             let old = p.canonical_momentum();
             let q = plus(old, g.map(|x| dt * x));
             let change = 0.5 * p.mass() * (dot(q, q) - dot(old, old));
@@ -305,13 +380,13 @@ impl State {
     }
 
     fn advance(&mut self, mesh: &ParticleMesh, old: &Field) -> Result<(Field, [f64; 17])> {
-        if self.j >= STEPS {
+        if self.j >= self.case.steps() {
             return Err("end of expanding guide interval".into());
         }
-        let a = epoch(self.j);
-        let b = epoch(self.j + 1);
+        let a = self.case.epoch(self.j);
+        let b = self.case.epoch(self.j + 1);
         let mid = (2. / (a.sqrt().recip() + b.sqrt().recip())).powi(2);
-        let (before, dt, after) = clock(self.j)?;
+        let (before, dt, after) = self.case.clock(self.j)?;
         let start = self.kick(&old.acceleration, before)?;
         let first = self.expand(a, mid)?;
         let cfl = dt / self.gas.timestep_limit();
@@ -357,20 +432,26 @@ impl State {
 }
 
 fn run(case: Case) -> Result<()> {
+    let (n, pm, steps) = (case.side(), case.pm(), case.steps());
+    let tag = if case.warm() {
+        "EXPANDING_WARM_V1"
+    } else {
+        "EXPANDING_GUIDE_V1"
+    };
     let mesh =
-        ParticleMesh::gaussian_split_tsc(PM, 1., EPS)?.with_octree(0., Multipole::Quadrupole)?;
+        ParticleMesh::gaussian_split_tsc(pm, 1., EPS)?.with_octree(0., Multipole::Quadrupole)?;
     let mut state = State::initial(case)?;
     let mut field = state.field(&mesh)?;
     let mut out = BufWriter::new(stdout().lock());
     writeln!(
         out,
-        "EXPANDING_GUIDE_V1 {} {N} {PM} {STEPS} {:.17e}",
+        "{tag} {} {n} {pm} {steps} {:.17e}",
         case.name(),
         case.guide()
     )?;
     observe::boundary(&mut out, &state, &field)?;
     let mut restored: Option<(State, Field)> = None;
-    for j in 1..=STEPS {
+    for j in 1..=steps {
         let (next, data) = state.advance(&mesh, &field)?;
         field = next;
         observe::line(&mut out, "STEP", j, &data)?;
@@ -382,9 +463,9 @@ fn run(case: Case) -> Result<()> {
             }
             *prior = new;
         }
-        if j >= STEPS / 2 {
+        if j >= steps / 2 {
             let bytes = state.checkpoint()?;
-            if j == STEPS / 2 {
+            if j == steps / 2 {
                 let copy = State::restore(case, &bytes)?;
                 let recomputed = copy.field(&mesh)?;
                 restored = Some((copy, recomputed));
@@ -405,7 +486,7 @@ fn run(case: Case) -> Result<()> {
             )?;
         }
     }
-    writeln!(out, "END {STEPS}")?;
+    writeln!(out, "END {steps}")?;
     out.flush()?;
     Ok(())
 }

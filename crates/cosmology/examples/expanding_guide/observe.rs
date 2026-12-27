@@ -25,12 +25,12 @@ pub(super) fn transport(
     a: f64,
     b: f64,
 ) -> Result<[f64; 3]> {
-    let mut delta = vec![0.; CELLS];
+    let mut delta = vec![0.; mass.len()];
     let mut total = 0.;
     let mut work = 0.;
     let index = |id: CellId| -> Result<usize> {
         let i = usize::try_from(id.entity().counter())?;
-        if i >= CELLS || gas.geometry().cells()[i].generator.id != id {
+        if i >= mass.len() || gas.geometry().cells()[i].generator.id != id {
             return Err("unknown face owner".into());
         }
         Ok(i)
@@ -62,10 +62,47 @@ fn norm(v: Vec3) -> f64 {
     dot(v, v).sqrt()
 }
 
+// Positive sine convention. The two density modes are normalized by their
+// measured species masses. Gas q_x, Bc_y and P* are volume projections on
+// the unit box, with the homogeneous reference subtracted before summation.
+pub(super) fn modes(state: &State, points: &[Point], r: usize) -> [f64; 10] {
+    let k = TAU * r as f64;
+    let root_a = state.case.epoch(state.j).sqrt();
+    let gas = &state.gas;
+    let (baryons, dark) = points.split_at(state.case.cells());
+    let mut values = [0.; 10];
+    for (species, body) in [baryons, dark].into_iter().enumerate() {
+        let mut mass = 0.;
+        for (i, p) in body.iter().enumerate() {
+            let (s, c) = (k * p.position()[0]).sin_cos();
+            mass += p.mass();
+            values[2 * species] += 2. * p.mass() * c;
+            values[2 * species + 1] += 2. * p.mass() * s;
+            if species == 0 {
+                let u = gas.primitives()[i];
+                let volume = gas.geometry().cells()[i].volume;
+                let fields = [
+                    u.velocity[0],
+                    u.magnetic[1] / root_a - state.case.guide(),
+                    u.pressure - PRESSURE,
+                ];
+                for (slot, field) in [4, 6, 8].into_iter().zip(fields) {
+                    values[slot] += 2. * volume * field * c;
+                    values[slot + 1] += 2. * volume * field * s;
+                }
+            }
+        }
+        values[2 * species] /= mass;
+        values[2 * species + 1] /= mass;
+    }
+    values
+}
+
 pub(super) fn boundary(out: &mut impl Write, state: &State, field: &Field) -> Result<()> {
     let gas = &state.gas;
     let points = state.catalogue()?;
-    let a = epoch(state.j);
+    let cells = state.case.cells();
+    let a = state.case.epoch(state.j);
     let mut momentum = [0.; 3];
     let mut force = [0.; 3];
     let mut half_sum = 0.;
@@ -103,12 +140,13 @@ pub(super) fn boundary(out: &mut impl Write, state: &State, field: &Field) -> Re
         .iter_mut()
         .zip([&div.cell_ls, &div.face_mean, &div.face_limited])
     {
-        if rows.len() != CELLS || rows.iter().any(|v| !v.is_finite()) {
+        if rows.len() != cells || rows.iter().any(|v| !v.is_finite()) {
             return Err("invalid divergence sample".into());
         }
-        *peak = rows.iter().map(|x| x.abs()).fold(0., f64::max) / (N as f64 * a.sqrt());
+        *peak =
+            rows.iter().map(|x| x.abs()).fold(0., f64::max) / (state.case.side() as f64 * a.sqrt());
     }
-    let mass = points[..CELLS].iter().map(Point::mass).sum();
+    let mass = points[..cells].iter().map(Point::mass).sum();
     let dark = state.dm.iter().map(Point::mass).sum();
     let gas_energy = gas.cells().iter().map(|c| c.conserved[4]).sum();
     let kinetic = state
@@ -161,13 +199,19 @@ pub(super) fn boundary(out: &mut impl Write, state: &State, field: &Field) -> Re
             state.gravity,
         ],
     )?;
-    if state.j == 0 || state.j == STEPS {
-        writeln!(out, "CELLS {CELLS}")?;
+    if state.case.warm() {
+        let tag = format!("MODE {}", state.j);
+        for r in 1..=3 {
+            line(out, &tag, r, &modes(state, &points, r))?;
+        }
+    }
+    if state.j == 0 || state.j == state.case.steps() {
+        writeln!(out, "CELLS {cells}")?;
         for (i, p) in points.iter().enumerate() {
             let [x, y, z] = p.position();
             let [gx, gy, gz] = field.acceleration[i];
             let potential = field.potential[i];
-            if i < CELLS {
+            if i < cells {
                 let row = gas.cells()[i];
                 let volume = gas.geometry().cells()[i].volume;
                 let [m, jx, jy, jz, e] = row.conserved;
@@ -187,7 +231,7 @@ pub(super) fn boundary(out: &mut impl Write, state: &State, field: &Field) -> Re
                 line(
                     out,
                     "DM",
-                    i - CELLS,
+                    i - cells,
                     &[x, y, z, p.mass(), qx, qy, qz, gx, gy, gz, potential],
                 )?;
             }

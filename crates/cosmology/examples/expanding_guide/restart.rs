@@ -4,7 +4,13 @@ use super::*;
 use mhd_io::{Decoder, Encoder};
 use std::fmt::Write as _;
 
-const TAG: &str = "c2-expanding-guide-synchronized-v1";
+fn tag(case: Case) -> &'static str {
+    if case.warm() {
+        "c2-expanding-warm-synchronized-v1"
+    } else {
+        "c2-expanding-guide-synchronized-v1"
+    }
+}
 
 pub(super) fn digest(bytes: &[u8]) -> String {
     let mut s = String::new();
@@ -35,14 +41,17 @@ fn controls(case: Case) -> [f64; 12] {
 impl State {
     pub(super) fn checkpoint(&self) -> Result<Vec<u8>> {
         let mut data = Encoder::new();
-        data.string(TAG);
+        data.string(tag(self.case));
         data.string(self.case.name());
-        data.usize(N);
-        data.usize(PM);
-        data.usize(STEPS);
+        data.usize(self.case.side());
+        data.usize(self.case.pm());
+        data.usize(self.case.steps());
         data.floats(&controls(self.case));
+        if self.case.warm() {
+            data.float(AMPLITUDE);
+        }
         data.usize(self.j);
-        data.floats(&[epoch(self.j), self.magnetic, self.gravity]);
+        data.floats(&[self.case.epoch(self.j), self.magnetic, self.gravity]);
         data.usize(self.dm.len());
         for p in &self.dm {
             data.u64(p.id().entity().namespace());
@@ -57,22 +66,23 @@ impl State {
     pub(super) fn restore(case: Case, bytes: &[u8]) -> Result<Self> {
         let (gas, metadata) = PeriodicMhd3::from_checkpoint(bytes)?;
         let mut data = Decoder::new(&metadata);
-        if data.string()? != TAG
+        if data.string()? != tag(case)
             || data.string()? != case.name()
-            || data.usize()? != N
-            || data.usize()? != PM
-            || data.usize()? != STEPS
+            || data.usize()? != case.side()
+            || data.usize()? != case.pm()
+            || data.usize()? != case.steps()
             || data.floats()? != controls(case)
+            || (case.warm() && data.float()? != AMPLITUDE)
         {
             return Err("incompatible expanding guide checkpoint".into());
         }
         let j = data.usize()?;
         let [a, magnetic, gravity] = data.floats()?;
-        if j > STEPS
-            || epoch(j) != a
+        if j > case.steps()
+            || case.epoch(j) != a
             || !magnetic.is_finite()
             || !gravity.is_finite()
-            || gas.cells().len() != CELLS
+            || gas.cells().len() != case.cells()
             || gas.face_reconstruction() != FaceReconstruction3::CartesianDriftHlld
             || gas.induction_correction() != InductionCorrection3::MeshScaledResidual
         {
@@ -80,18 +90,18 @@ impl State {
         }
         let mut time = 0.;
         for i in 0..j {
-            time += clock(i)?.1;
+            time += case.clock(i)?.1;
         }
-        if gas.time() != time || data.count(72)? != CELLS {
+        if gas.time() != time || data.count(72)? != case.cells() {
             return Err("desynchronized guide checkpoint".into());
         }
-        let mut dm = Vec::with_capacity(CELLS);
-        for i in 0..CELLS {
+        let mut dm = Vec::with_capacity(case.cells());
+        for i in 0..case.cells() {
             let id = EntityId::new(data.u64()?, data.u64()?);
             let mass = data.float()?;
             let x = data.floats()?;
             if id != EntityId::new(2, i as u64)
-                || mass != POINT_MASS
+                || mass != case.point_mass()
                 || x.iter().any(|v| !(0.0..1.0).contains(v))
             {
                 return Err("wrong restored particle identity, mass or position".into());
