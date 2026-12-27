@@ -1,0 +1,6 @@
+test_impulses (__main__.SourceSplit.test_impulses) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

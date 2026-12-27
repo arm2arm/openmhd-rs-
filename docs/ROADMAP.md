@@ -1165,10 +1165,13 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   linear failed at 16³. In the [eight to 64 interval study](../benchmarks/cosmology/coupled-box/common-viscosity/tail/README.md)
   both methods passed on that grid. The original failure reflects
   a loss of cancellation between layers. The excess over the summed
-  deficits still grows with the linear method. Convergence of total
-  heat on this interval leaves the longer evolution and common 3D
-  potential unverified. Check momentum, energy, local entropy,
-  central heating and pressure together.
+  deficits still grows with the linear method. The [work decomposition](../benchmarks/cosmology/coupled-box/common-viscosity/source-split/README.md)
+  shows why the reflected impulse needs a separate force check.
+  With limited linear reconstruction at 16³, refining eight intervals to
+  64 leaves the absolute work mismatch near 271 parts per million of the
+  initial thermal energy. The correction still changes 3.75% of the
+  closing impulse. Check momentum, energy, local entropy, central heating
+  and pressure together before extending the short interval to 3D.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
   quantify pre-fold heating. At 32³ the two fine-clock runs still
