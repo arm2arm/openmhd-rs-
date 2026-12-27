@@ -4300,3 +4300,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 > The prior provider session is read-only context; do not resume or modify it.
 
 The rest is Orca's standard hand-off text and the saved chat excerpt.
+
+**16:17 UTC · Claude in Orca (user)**
+
+> there are so many hanging parallel tasks left due to the token limit reached on my codex account, check all of them and see what is the situation with projects and branches? make issues if necessary
