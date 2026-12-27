@@ -58,13 +58,29 @@ pub(crate) fn start(
     first: u64,
     wind: Option<Wind>,
 ) -> Result<System, Box<dyn Error>> {
-    let more = 4_usize.pow(level - 1);
-    let counts = Counts {
+    start_sampled(galaxy, merger, 4_u32.pow(level - 1), hole, first, wind)
+}
+
+/// The wind experiment also needs a sample between the 4x and 16x levels.
+pub(crate) fn counts(multiplier: u32) -> Counts {
+    let more = multiplier as usize;
+    Counts {
         halo: 150_000 * more,
         bulge: 25_000 * more,
         disk: 80_000 * more,
         gas: 20_000 * more,
-    };
+    }
+}
+
+pub(crate) fn start_sampled(
+    galaxy: Galaxy,
+    merger: bool,
+    multiplier: u32,
+    hole: f64,
+    first: u64,
+    wind: Option<Wind>,
+) -> Result<System, Box<dyn Error>> {
+    let counts = counts(multiplier);
     let cell_mass = galaxy.gas_mass / counts.gas as f64;
     let sample = |seed: u64| {
         let mut matter = galaxy.sample(counts, seed);
@@ -97,7 +113,7 @@ pub(crate) fn start(
     gas.floor = stars.floor();
     let settings = Settings {
         gravity: galaxy_sim::system::GRAVITY,
-        softening: 0.15 / f64::from(more as u32).cbrt(),
+        softening: 0.15 / f64::from(multiplier).cbrt(),
         opening: 0.5,
         lanes: 96,
         courant: 0.3,
