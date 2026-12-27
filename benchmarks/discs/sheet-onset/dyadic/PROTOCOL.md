@@ -81,3 +81,14 @@ endpoint before launching the next group. At 18 require the original
 transport screen in both late windows for every wave at both caps.
 No result here can establish saturation. The longest endpoint is
 0.9 cooling times and lacks spatial and box-width controls.
+
+### Before the first solver run
+
+The first five reader controls used the Python files at `ee15ac5d41`.
+They are unchanged. During code review the Rust observer was extended
+to write each rejection before the next retry, including exhaustion and
+any terminal error. Record all stages that reached a stability check.
+An error before the first check has zero such stages. Nonfinite
+allowances are terminal. An observer write failure stops the step.
+The added regression covers exhaustion, hard failure and failed output.
+A missing or partial terminal record cannot support a pass.

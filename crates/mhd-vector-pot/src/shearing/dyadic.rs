@@ -12,6 +12,8 @@ pub enum ContactRejectionReason {
     Face,
     /// Transport alone exceeds the whole allowance.
     Transport,
+    /// A solver error outside the two retryable branches. Always terminal.
+    Other,
 }
 
 impl ContactRejectionReason {
@@ -19,6 +21,7 @@ impl ContactRejectionReason {
         match self {
             Self::Face => "face",
             Self::Transport => "transport",
+            Self::Other => "error",
         }
     }
 
@@ -36,12 +39,14 @@ impl ContactRejectionReason {
         match self {
             Self::Face => "step exceeds shearing face CFL bound",
             Self::Transport => "step exceeds shearing transport bound",
+            Self::Other => unreachable!("only CFL rejections are tagged at the comparison"),
         }
         .into()
     }
 }
 
-/// A rejected trial, including the failing stage. SHA-256 values refer to
+/// A rejected trial, including all stages that reached a CFL check.
+/// SHA-256 values refer to
 /// the complete native checkpoint immediately before and after the attempt.
 #[derive(Clone, Debug)]
 pub struct ContactRejection {
@@ -113,6 +118,18 @@ impl ShearingBox {
         cap: f64,
         max_halvings: u32,
     ) -> Result<ContactStep, String> {
+        self.step_contact_dyadic_traced(cap, max_halvings, |_| Ok(()))
+    }
+
+    /// As [Self::step_contact_dyadic], notifying the caller after each rejected
+    /// trial, including a terminal error or exhaustion of the clock. A failed
+    /// observer stops the step without publishing any changes to the box.
+    pub fn step_contact_dyadic_traced(
+        &mut self,
+        cap: f64,
+        max_halvings: u32,
+        mut on_rejection: impl FnMut(&ContactRejection) -> Result<(), String>,
+    ) -> Result<ContactStep, String> {
         let start = self.snapshot.time;
         validate_clock(start, cap, max_halvings)?;
         let mut trial = self.clone();
@@ -144,25 +161,35 @@ impl ShearingBox {
                     });
                 }
                 Err(error) => {
-                    let Some((stage, reason)) = trace.rejection else {
+                    // The untouched original is the pre-trial state. Encode it
+                    // only on rejection, keeping the successful path free of I/O.
+                    let before = self.checkpoint()?;
+                    let after = trial.checkpoint()?;
+                    let record = ContactRejection {
+                        dt,
+                        limits: trace.limits,
+                        reason: trace
+                            .rejection
+                            .map_or(ContactRejectionReason::Other, |(_, r)| r),
+                        before: digest(&before),
+                        after: digest(&after),
+                    };
+                    on_rejection(&record)?;
+                    if before != after {
+                        return Err(format!(
+                            "rejected contact step changed the checkpoint: {error}"
+                        ));
+                    }
+                    let Some((stage, _)) = trace.rejection else {
                         return Err(error);
                     };
-                    let limits = trace.limits;
-                    if limits
+                    if record
+                        .limits
                         .iter()
                         .enumerate()
                         .any(|(i, s)| s.map(|r| r.time) != (i <= stage).then_some(times[i]))
                     {
                         return Err(format!("incomplete contact rejection record: {error}"));
-                    }
-                    // The untouched original is the pre-trial state. Encode it
-                    // only on rejection, keeping the successful path free of I/O.
-                    let before = self.checkpoint()?;
-                    let after = trial.checkpoint()?;
-                    if before != after {
-                        return Err(format!(
-                            "rejected contact step changed the checkpoint: {error}"
-                        ));
                     }
                     if rejected.len() == max_halvings as usize {
                         return Err(format!(
@@ -170,13 +197,7 @@ impl ShearingBox {
                             stage + 1
                         ));
                     }
-                    rejected.push(ContactRejection {
-                        dt,
-                        limits,
-                        reason,
-                        before: digest(&before),
-                        after: digest(&after),
-                    });
+                    rejected.push(record);
                     dt *= 0.5;
                 }
             }

@@ -753,7 +753,10 @@ impl Config {
         }
         if let Some(bound) = bound {
             available -= dt * bound.rate;
-            if !available.is_finite() || available < 0. {
+            if !available.is_finite() {
+                return Err("step exceeds shearing transport bound".into());
+            }
+            if available < 0. {
                 return Err(ContactRejectionReason::Transport.reject(sample));
             }
         }

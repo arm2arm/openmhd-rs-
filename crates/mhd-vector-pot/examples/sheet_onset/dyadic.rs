@@ -1,7 +1,7 @@
 //! Two starting caps for the same finite-amplitude sheet. Keep each halving
 //! for the rest of the trajectory and preserve every rejected stage.
 use super::{Blend, COLUMNS, Case, N, USAGE, digest, numbers, sample, verified_checkpoint};
-use mhd_vector_pot::shearing::{ContactStep, ShearingBox, StageLimit};
+use mhd_vector_pot::shearing::{ContactRejection, ContactStep, ShearingBox, StageLimit};
 use std::io::{BufWriter, Write};
 
 const TICKS: u32 = 1 << 16;
@@ -61,28 +61,27 @@ fn stage(out: &mut impl Write, step: usize, j: usize, r: &StageLimit) -> std::io
     )
 }
 
-fn trials(out: &mut impl Write, k: usize, attempt: &ContactStep) -> Result<(), String> {
-    for rejected in &attempt.rejected {
-        let count = rejected.limits.iter().take_while(|r| r.is_some()).count();
-        if count == 0
-            || rejected.limits[count..].iter().any(Option::is_some)
-            || rejected.before != rejected.after
-        {
-            return Err("incomplete or non-atomic rejected attempt".into());
-        }
-        writeln!(
-            out,
-            "TRY {k} {} {} {count} {} {}",
-            rejected.dt,
-            rejected.reason.as_str(),
-            rejected.before,
-            rejected.after
-        )
-        .map_err(|e| e.to_string())?;
-        for (i, r) in rejected.limits.iter().flatten().enumerate() {
-            stage(out, k, i + 1, r).map_err(|e| e.to_string())?;
-        }
+fn reject(out: &mut impl Write, k: usize, rejected: &ContactRejection) -> Result<(), String> {
+    let count = rejected.limits.iter().take_while(|r| r.is_some()).count();
+    if rejected.limits[count..].iter().any(Option::is_some) {
+        return Err("incomplete or non-atomic rejected attempt".into());
     }
+    writeln!(
+        out,
+        "TRY {k} {} {} {count} {} {}",
+        rejected.dt,
+        rejected.reason.as_str(),
+        rejected.before,
+        rejected.after
+    )
+    .map_err(|e| e.to_string())?;
+    for (i, r) in rejected.limits.iter().flatten().enumerate() {
+        stage(out, k, i + 1, r).map_err(|e| e.to_string())?;
+    }
+    out.flush().map_err(|e| e.to_string())
+}
+
+fn accepted(out: &mut impl Write, k: usize, attempt: &ContactStep) -> Result<(), String> {
     writeln!(out, "TRY {k} {} ok 3 - -", attempt.dt).map_err(|e| e.to_string())?;
     for (i, r) in attempt.limits.iter().enumerate() {
         stage(out, k, i + 1, r).map_err(|e| e.to_string())?;
@@ -127,10 +126,12 @@ pub(super) fn run(name: &str, mode: &str, cap: &str, end: &str) -> Result<(), St
     let goal = TICKS * case.end as u32;
     while clock.ticks < goal {
         let trial = sim
-            .step_contact_dyadic(clock.ceiling(), clock.stride.trailing_zeros())
+            .step_contact_dyadic_traced(clock.ceiling(), clock.stride.trailing_zeros(), |r| {
+                reject(&mut out, clock.steps + 1, r)
+            })
             .map_err(|e| format!("step {} at tick {}: {e}", clock.steps + 1, clock.ticks))?;
         clock.commit(trial.dt, sim.snapshot().time, trial.rejected.len())?;
-        trials(&mut out, clock.steps, &trial)?;
+        accepted(&mut out, clock.steps, &trial)?;
         blend.observe_interval(trial.work, trial.dt)?;
         if clock.ticks.is_multiple_of(SAMPLE) {
             record(&mut out, &sim, &clock, &mut blend)?;
@@ -210,7 +211,7 @@ mod tests {
             let step = sim.step_contact_dyadic(cap, clock.stride.trailing_zeros())?;
             clock.commit(step.dt, sim.snapshot().time, step.rejected.len())?;
             let mut packet = vec![];
-            trials(&mut packet, k, &step)?;
+            accepted(&mut packet, k, &step)?;
             let text = std::str::from_utf8(&packet).unwrap();
             assert_eq!(text.lines().count(), 4);
             assert!(text.starts_with(&format!("TRY {k} {cap} ok 3 - -\n")));

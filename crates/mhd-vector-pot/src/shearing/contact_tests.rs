@@ -589,3 +589,38 @@ fn dyadic_never_retries_other_errors() {
     assert_eq!(invalid.step_contact_dyadic(DT, 4).unwrap_err(), expected);
     assert_eq!(invalid.checkpoint().unwrap(), before);
 }
+
+#[test]
+fn dyadic_terminal_attempts_reach_the_observer() {
+    let mut sim = conductive_contact();
+    let before = sim.checkpoint().unwrap();
+    let mut rejected = Vec::new();
+    let result = sim.step_contact_dyadic_traced(1. / 16., 2, |record| {
+        rejected.push(record.clone());
+        Ok(())
+    });
+    assert!(result.unwrap_err().contains("exhausted"));
+    assert_eq!(rejected.len(), 3);
+    for (r, dt) in rejected.iter().zip([1. / 16., 1. / 32., 1. / 64.]) {
+        assert_eq!(r.dt, dt);
+        assert_eq!(r.before, r.after);
+        assert_eq!(r.reason.as_str(), "transport");
+        assert!(matches!(r.limits, [Some(_), None, None]));
+    }
+    assert_eq!(sim.checkpoint().unwrap(), before);
+    let error = sim.step_contact_dyadic_traced(1. / 16., 3, |_| Err("output failed".into()));
+    assert_eq!(error.unwrap_err(), "output failed");
+    assert_eq!(sim.checkpoint().unwrap(), before);
+    let mut sim = ShearingBox::new_disc(config(), disc(), |_| gas(2.)).unwrap();
+    let before = sim.checkpoint().unwrap();
+    rejected.clear();
+    let result = sim.step_contact_dyadic_traced(1. / 8., 4, |r| {
+        rejected.push(r.clone());
+        Ok(())
+    });
+    assert_eq!(result.unwrap_err(), "step exceeds shearing cleaning bound");
+    assert_eq!(rejected.len(), 1);
+    assert_eq!(rejected[0].reason.as_str(), "error");
+    assert_eq!(rejected[0].limits, [None; 3]);
+    assert_eq!(sim.checkpoint().unwrap(), before);
+}
