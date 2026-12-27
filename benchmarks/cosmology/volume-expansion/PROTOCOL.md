@@ -135,3 +135,12 @@ Archive stdout and exit status, revision, receipt and hashes. Use
 STAGE in order static-uniform, static, expanding-uniform, expanding.
 A failed prerequisite stops the sequence. Retain the original
 records in any subsequent investigation.
+
+The separate reader checks absolute arithmetic agreement to 10⁻¹⁴
+for times, expansion factors and analytic clock integrals, 10⁻¹¹
+for geometry, drift and repeated derived quantities, 2 × 10⁻¹¹
+for force and potential identities, and 10⁻¹⁰ relative for recovered
+gas pressure. Use the base masses in the paired force RMS by ID.
+Full restart bytes and zero vector potential, cleaning scalar and
+field are native checks. Recompute the zero-field pressure and
+verify the associated digest records independently from stdout.
