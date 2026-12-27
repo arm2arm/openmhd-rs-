@@ -28,10 +28,14 @@ fn record(label: &str, values: &[f64]) -> Result<(), String> {
 }
 
 fn observe(sim: &ShearingBox, steps: usize) -> Result<Sample, String> {
+    observe_at(sim, steps, DT)
+}
+
+fn observe_at(sim: &ShearingBox, steps: usize, dt: f64) -> Result<Sample, String> {
     let a = Sample::measure(sim)?;
     let d = sim.diagnostics()?;
     let t = a.stress;
-    let h = L / N as f64;
+    let h = L / sim.snapshot().config.cells[0] as f64;
     let peak = |xs: &[f64]| xs.iter().copied().map(f64::abs).fold(0., f64::max);
     let impulse = peak(&sim.snapshot().exchange.gravity[1..4]) / AREA;
     let budget = peak(&d.budget) / AREA;
@@ -62,7 +66,7 @@ fn observe(sim: &ShearingBox, steps: usize) -> Result<Sample, String> {
             h * d.face,
         ],
     )?;
-    if !(a.time == steps as f64 * DT
+    if !(a.time == steps as f64 * dt
         && d.minimum_pressure > 0.
         && d.minimum_density > 0.
         && (a.density - 1.).abs() < 1e-10
@@ -114,13 +118,17 @@ fn report(rows: &[Sample]) -> Result<(), String> {
 }
 
 fn initialize(name: &str) -> Result<ShearingBox, String> {
+    initialize_grid(name, N)
+}
+
+fn initialize_grid(name: &str, n: usize) -> Result<ShearingBox, String> {
     let gamma = match name {
         "g53" => 5. / 3.,
         "g2" => 2.,
         _ => return Err("usage: sheet-stress g53|g2".into()),
     };
     let config = Config {
-        cells: [N, N, 1],
+        cells: [n, n, 1],
         lengths: [L, L, 1.],
         orbit: OrbitalShear3 {
             rate: 1.,
@@ -241,9 +249,9 @@ fn balance(name: &str, end: &str) -> Result<(), String> {
 
 // Stage powers are instantaneous. Boundaries report the state plus the
 // existing cumulative exchanges, all in the same per-area normalization.
-fn edge(sim: &ShearingBox, step: usize) -> Result<(), String> {
-    let a = if step.is_multiple_of(4) {
-        observe(sim, step)?
+fn edge(sim: &ShearingBox, step: usize, frequency: usize) -> Result<(), String> {
+    let a = if step.is_multiple_of(frequency / 16) {
+        observe_at(sim, step, 1. / frequency as f64)?
     } else {
         Sample::measure(sim)?
     };
@@ -269,12 +277,23 @@ fn edge(sim: &ShearingBox, step: usize) -> Result<(), String> {
 
 /// Post-hoc accounting up to the failed window only. Duplicate the original
 /// trajectory without instrumentation and compare the entire serialized state.
-fn stage_work(name: &str) -> Result<(), String> {
-    let mut sim = initialize(name)?;
+fn stage_work(name: &str, grid: Option<(usize, usize)>) -> Result<(), String> {
+    let (n, frequency) = match grid {
+        None => (N, 64),
+        Some(pair @ (32 | 64, 128 | 256)) => pair,
+        _ => return Err("grid work requires side 32 or 64 and 128 or 256 steps per unit".into()),
+    };
+    let dt = 1. / frequency as f64;
+    let mut sim = initialize_grid(name, n)?;
     let mut plain = sim.clone();
     let path = std::env::current_exe().map_err(|e| e.to_string())?;
     let executable = std::fs::read(path).map_err(|e| e.to_string())?;
-    println!("STAGE_WORK_V1 {name} {N} 256 {}", fingerprint(&executable));
+    let digest = fingerprint(&executable);
+    if grid.is_some() {
+        println!("GRID_WORK_V1 {name} {n} {frequency} {digest}");
+    } else {
+        println!("STAGE_WORK_V1 {name} {N} 256 {digest}");
+    }
     println!("COLUMNS {COLUMNS}");
     println!(
         "STAGE_COLUMNS step stage time reynolds trace_adv trace_pressure riemann face face_seam viscous viscous_cell gravity seam orbit gravity_work background lab peculiar"
@@ -282,10 +301,10 @@ fn stage_work(name: &str) -> Result<(), String> {
     println!(
         "EDGE_COLUMNS step time energy cooled gravity_balance shear_work seam orbit gravity_work background lab"
     );
-    edge(&sim, 0)?;
-    for step in 1..=256 {
-        let stages = sim.step_with_work(DT)?;
-        plain.step(DT)?;
+    edge(&sim, 0, frequency)?;
+    for step in 1..=4 * frequency {
+        let stages = sim.step_with_work(dt)?;
+        plain.step(dt)?;
         let bytes = sim.checkpoint()?;
         if bytes != plain.checkpoint()? {
             return Err(format!(
@@ -315,9 +334,9 @@ fn stage_work(name: &str) -> Result<(), String> {
                 ],
             )?;
         }
-        edge(&sim, step)?;
-        if step.is_multiple_of(128) {
-            println!("STATE {} {}", step / 64, fingerprint(&bytes));
+        edge(&sim, step, frequency)?;
+        if step.is_multiple_of(2 * frequency) {
+            println!("STATE {} {}", step / frequency, fingerprint(&bytes));
         }
     }
     println!("END 4");
@@ -327,11 +346,18 @@ fn stage_work(name: &str) -> Result<(), String> {
 fn main() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let usage = "usage: sheet-stress g53|g2 or sheet-stress --balance g53|g2 5|10|20 \
-                 or sheet-stress --stage-work g53|g2";
+                 or sheet-stress --stage-work g53|g2 or --grid-work g53|g2 SIDE RATE";
     with_threads(1, || match args.as_slice() {
         [name] => run(name),
         [flag, name, end] if flag == "--balance" => balance(name, end),
-        [flag, name] if flag == "--stage-work" => stage_work(name),
+        [flag, name] if flag == "--stage-work" => stage_work(name, None),
+        [flag, name, n, rate] if flag == "--grid-work" => stage_work(
+            name,
+            Some((
+                n.parse().map_err(|_| usage)?,
+                rate.parse().map_err(|_| usage)?,
+            )),
+        ),
         _ => Err(usage.into()),
     })?
 }
