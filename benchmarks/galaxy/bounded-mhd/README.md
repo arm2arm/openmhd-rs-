@@ -212,6 +212,14 @@ The owners preflight verified all 8 test names and the executable digest.
 
 The trace preflight verified all 7 test names and the executable digest.
 
+The [trace receipts](records/serial/trace.json) cover the corrected
+coefficient checks and the exact row dependencies on fixed geometry.
+They do not establish numerical conditioning or a magnetic fit.
+
+<!-- replay: python3 serial_controls.py trace -->
+
+All 7 individual trace controls passed on the preflighted binary.
+
 ### Rejecting hidden maps
 
 The [schema for 31 rejected cases](fit-export/README.md) restricts
