@@ -1,0 +1,6 @@
+test_integrated_error (__main__.Front.test_integrated_error) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
