@@ -92,9 +92,12 @@ def review(folder):
         if a['stdout_sha256'] != digest((previous / f'{name}.txt').read_bytes()):
             failures.append(f'{name}: original solver stdout')
         series = [item['core'] for item in (a, b, c)]
-        directions = {f: [(v[f] > 1) - (v[f] < 1) for v in series] for f in RATIOS}
+        domains = [item['regions']['core'] for item in (a, b, c)]
+        signed = {k: [r['final'][k]-r['initial'][k] for r in domains]
+                  for k in ('mass', 'lz', 'specific_lz', 'magnetic_energy')}
+        directions = {k: [(v > 0) - (v < 0) for v in values] for k, values in signed.items()}
         changes[name] = dict(values=series, clock=delta(*series[:2]), grid=delta(*series[1:]),
-                             direction=directions,
+                             final_minus_initial=signed, direction=directions,
                              same_direction={f: len(set(v)) == 1 for f, v in directions.items()})
     return dict(schema='blob-spin-grid-comparison-v1', settings=SETTINGS,
                 binary=meta['binaries']['gas-blob'], passed=not failures, failures=failures,

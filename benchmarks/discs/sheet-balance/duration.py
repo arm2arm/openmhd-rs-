@@ -73,8 +73,13 @@ def reduce_case(folder, meta, name, gamma):
     first, second, whole = windows[3], windows[-2], windows[-1]
     require((first['start'], first['end'], second['start'], second['end']) == (0, 2.5, 2.5, 5),
             'wrong half windows')
+    drift = {k: (second[k]-first[k])/whole[k] for k in ('pressure', 'q')}
+    drift['weighted_over_prediction'] = (second['weighted_over_prediction']
+                                         - first['weighted_over_prediction'])
+    drift['stress'] = {k: second[k]-first[k] for k in pilot.STRESSES}
     return dict(passed=True, samples=len(rows), windows=windows, endpoint_max_abs_error=error,
-                half_drift={k: (second[k]-first[k])/whole[k] for k in ('pressure', 'q')})
+                half_drift=drift)
+
 
 
 def review(folder):
