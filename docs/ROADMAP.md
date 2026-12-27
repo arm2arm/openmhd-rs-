@@ -642,6 +642,9 @@ All [three full crossings](../benchmarks/m2/inclined-tube/RESULTS.md#one-full-cr
 passed their engineering checks. At half a crossing the fixed-grid
 energy ratio was 0.9988 against about 0.8518 from
 [Figure 15](../benchmarks/m2/inclined-tube/FIGURE15.md).
+In the [six-profile comparison](../benchmarks/m2/inclined-tube/faces/RESULTS.md#half-a-box-crossing)
+compact reconstruction gave 0.8550 but the axial ratio was 38%
+above the printed value. None matched both quantities.
 The discrepancy and single resolution leave paper agreement open.
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)

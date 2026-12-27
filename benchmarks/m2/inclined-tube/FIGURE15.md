@@ -63,3 +63,9 @@ at initialization. A ratio close to one therefore coexists with a
 substantial absolute deficit. The reference's native initial field,
 time steps and detailed numerical dissipation are unavailable for
 a matched comparison. The differences cannot rank the solvers.
+
+In the subsequent [six-profile comparison](faces/RESULTS.md#half-a-box-crossing)
+the half-crossing energy ratios range from 0.766136 to 0.998753.
+The compact case reaches 0.855016, with axial ratio 0.006216.
+All six profiles miss both reading intervals at all three sampled
+times. The comparison keeps the original fixed grid and seed.
