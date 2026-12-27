@@ -61,6 +61,7 @@ table_text = tab_blocks + "\n" + lt_tables
 # canonical value pairs: (label, values expected equal after rounding)
 CLAIMS = [
  ("wind disc rates", ["3.0844", "2.4522", "0.2001", "0.0084", "20.4716", "25.4590"]),
+ ("fivefold disc rates", ["3.1277", "2.7572", "0.8331", "0.0016", "10.4783", "4.8131", "0.5655"]),
  ("stellar transfer", ["96.05", "35.30", "24.67", "28.34", "18.12", "19.57"]),
  ("synthetic photometry", ["0.002092", "0.00637", "0.499", "0.610", "0.613"]),
  ("M1 cases/checks/identities/boosts", ["214", "58", "238", "99"]),
