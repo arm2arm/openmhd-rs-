@@ -83,6 +83,12 @@ Both exceed the sensitivity to line width. The paper's native
 initial data and timing are unavailable. The comparison cannot
 identify the source of the discrepancy.
 
+[The comparison plot](grid-comparison.pdf) shows the two resolutions
+against both panels. Recreate it with Matplotlib using
+`python3 -B compare_grids.py grid-comparison.pdf`. The [registered
+full crossing](full/PROTOCOL.md) extends these three short histories
+and keeps their initial segments for a byte-for-byte comparison.
+
 ## Replay
 
 The [workflow records](rows/provenance.json) preserve the binary
