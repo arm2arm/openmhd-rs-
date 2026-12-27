@@ -71,3 +71,37 @@ records, the linear solution and both clocks. A complete JSON report
 with `ladder_pass` equal to `[true, false]`, `half_step_pass` true and
 exit status 1 reproduces the failure. An exception indicates malformed
 or missing evidence or a failed prerequisite.
+
+## Corrected homogeneous guard and fixed transverse width
+
+The original homogeneous Rust check compared the transverse B* to the
+comoving guide strength without the factor √a. Its original stdout
+cannot verify the tighter comoving limit independently. In the
+[repeat](followup/provenance.json) at `0533583002`, the maximum over
+cells of |B* transverse|/(√a Bc_x) was zero at each of the 16 endpoints.
+The [registered follow-up](RATES.md#fixed-width-follow-up-registered-27-december-2026-utc)
+then repeated the four waves and added two wider strips.
+
+| Grid | Intervals | Relative q_y RMS | Relative Bc_y RMS | Joint RMS |
+| --- | ---: | ---: | ---: | ---: |
+| 16 × 4 × 4 | 32 | 1.23483e−6 | 7.37686e−8 | 1.23703e−6 |
+| 32 × 8 × 8 | 64 | 2.45711e−7 | 8.71928e−7 | 9.05888e−7 |
+| 16 × 4 × 4 | 64 | 1.28237e−6 | 1.43907e−5 | 1.44478e−5 |
+| 32 × 8 × 8 | 128 | 2.62224e−7 | 2.73502e−6 | 2.74756e−6 |
+
+Keeping the transverse lengths at 1/4 reduced the joint error by a
+factor of 1.37 at the original cadence, short of the required two.
+With twice as many steps at each resolution, the factor was 5.26.
+On the wider N = 32 strip the relative changes on halving the step
+were 4.25 × 10⁻⁸ and 3.61 × 10⁻⁶, both below 10⁻³. All individual
+field bounds passed. Width accounts for part of the discrepancy.
+The sign and magnitude of the temporal contribution still matter.
+
+From the repository root, run
+
+```sh
+python3 -B benchmarks/cosmology/magnetic-expansion/width.py benchmarks/cosmology/magnetic-expansion/followup
+```
+
+The expected exit status is 1. The original ladder gives `[true, false]`
+again and the two fixed-width comparisons give `[false, true]`.

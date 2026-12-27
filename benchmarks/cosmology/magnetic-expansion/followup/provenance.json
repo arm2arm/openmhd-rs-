@@ -1,0 +1,224 @@
+{
+  "binaries": {
+    "magnetic_expansion": "9727ba225d15f2e10e19047685070a22807cfc5f19ee76bc4d226a11bd638ed3"
+  },
+  "build_job": "612804",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "053358300297ab2c4a4fd7ad478c8bce1f32b3e9",
+  "runs": {
+    "alfven_16": {
+      "archived_sha256": "117d8b17fc1aeddd1c67f96ff676e5d59fab2296d5ce85750e56ed312a910b7c",
+      "args": [
+        "./solver",
+        "alfven_16",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "909263c485c8ebfb684cba84f0f167314768c696b676aa2584f0cb58158a301c",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:11:16 AM UTC 2026",
+      "group": "wide0533",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "9727ba225d15f2e10e19047685070a22807cfc5f19ee76bc4d226a11bd638ed3"
+      },
+      "memory": "2Gi",
+      "name": "om26-wide0533-alfven-16.1",
+      "output_sha256": "d3003cbe33ce96159293f09dbc188cecad50018419fde1ec1cbfae37514ccc6f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:11:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "alfven_16_half_step": {
+      "archived_sha256": "1a3700395c5d927293d60d664e578b7fea1ecd1f8b568f1b3bbbbff9ce3b332b",
+      "args": [
+        "./solver",
+        "alfven_16_half_step",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d6cae644ac9fbd3256eae2d0ad22811114838672faa6c6b5af01c5b365b64837",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:11:22 AM UTC 2026",
+      "group": "wide0533",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "9727ba225d15f2e10e19047685070a22807cfc5f19ee76bc4d226a11bd638ed3"
+      },
+      "memory": "2Gi",
+      "name": "om26-wide0533-alfven-16-half-step.1",
+      "output_sha256": "d66eb55e1f8f8797578084e324c6adc43d71567ab2047550b64a558c8112b4fe",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:11:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "alfven_32": {
+      "archived_sha256": "3ab4253a8e6bb011fae535495a5a216b4c5828633b4b81bc3539f5279c733e46",
+      "args": [
+        "./solver",
+        "alfven_32",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "595a24db08f8090196d2a6672eeb65f47b7966b470c73b71966a83219e1276e8",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:11:37 AM UTC 2026",
+      "group": "wide0533",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "9727ba225d15f2e10e19047685070a22807cfc5f19ee76bc4d226a11bd638ed3"
+      },
+      "memory": "2Gi",
+      "name": "om26-wide0533-alfven-32.1",
+      "output_sha256": "2c9cff7a77b17392de0289a438d1f70ceea33da5e13d9729b7c8aaaa68c544dd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:11:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "alfven_32_wide": {
+      "archived_sha256": "aa60bce049411f354ef9ad3e72797a8d2c231eccd6d0197e482e80d96dbb1a64",
+      "args": [
+        "./solver",
+        "alfven_32_wide",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e7c34617fe96d3cdf753d27fec706600c5673f77ead656dcd375f27c127b227e",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:12:42 AM UTC 2026",
+      "group": "wide0533",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "9727ba225d15f2e10e19047685070a22807cfc5f19ee76bc4d226a11bd638ed3"
+      },
+      "memory": "2Gi",
+      "name": "om26-wide0533-alfven-32-wide.1",
+      "output_sha256": "791f583f609f56bf2d67a885b3c35b854386f4d52de3d942d6363dd793508412",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:11:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "alfven_32_wide_half_step": {
+      "archived_sha256": "6c5e7944b30f3942ef52c4cccab3672cec4cf11ad0c959e6603febf1f04fa698",
+      "args": [
+        "./solver",
+        "alfven_32_wide_half_step",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c23b6ccdbed84ac80514b2086b26489a63fc3205343a5b26b00cb21debda9460",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:14:19 AM UTC 2026",
+      "group": "wide0533",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "9727ba225d15f2e10e19047685070a22807cfc5f19ee76bc4d226a11bd638ed3"
+      },
+      "memory": "2Gi",
+      "name": "om26-wide0533-alfven-32-wide-half-step.1",
+      "output_sha256": "02feafdb30e88011f4fadf4f308af457b379972a27c731c7e6ae22b82dbb07f6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:11:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "alfven_8": {
+      "archived_sha256": "57fc552d743e54331ffad4a12966746e0e4fef3e1d6f0d4894bd1fbe07f50a12",
+      "args": [
+        "./solver",
+        "alfven_8",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "fcda0813210acc15eb92d33f25adff9c0fee6b52d66374c38f76d8790dbac4d3",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:11:12 AM UTC 2026",
+      "group": "wide0533",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "9727ba225d15f2e10e19047685070a22807cfc5f19ee76bc4d226a11bd638ed3"
+      },
+      "memory": "2Gi",
+      "name": "om26-wide0533-alfven-8.1",
+      "output_sha256": "3806311580057a3ac65ab0028cb062f176c08fbd1d7d9774e0e087db59260be2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:11:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "homogeneous_expansion": {
+      "archived_sha256": "d867a954735bc833deac0f563abc863bd97932df279d23a0e126d678725ca67e",
+      "args": [
+        "./solver",
+        "homogeneous_expansion",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "cb2981f326397d6a2ba38e48bb114da8aa3b48ca37623afcc56cd0150299e169",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:10:35 AM UTC 2026",
+      "group": "hom0533",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "9727ba225d15f2e10e19047685070a22807cfc5f19ee76bc4d226a11bd638ed3"
+      },
+      "memory": "2Gi",
+      "name": "om26-hom0533-homogeneous-expansion.1",
+      "output_sha256": "494d95b49de3e45bc1d3ccecd68fc6dabc5b7c6086ce3a16f4e5765a48252357",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:10:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "e7fb42c7b149904591fedc6738c1e3ee08a312ec19d754f9e9872480fec2d7f2"
+}

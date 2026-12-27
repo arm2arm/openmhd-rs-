@@ -74,10 +74,10 @@ def reference(n):
     return (b * math.sqrt(END) / omega * (root * solution).imag, b * solution.imag)
 
 
-def check(directory, case):
-    n, steps, limit = CASES[case]
+def check(directory, case, *, spec=None, side=4):
+    n, steps, limit = CASES[case] if spec is None else spec
     rows = list(records(directory / f"{case}.txt", case))
-    count = n * 16 if limit else 0
+    count = n * side * side if limit else 0
     require([tag for tag, _ in rows] == ["EXPAND"] * steps + ["MODE"] * count,
             f"{case}: incomplete or reordered data")
     energy = 0.005 / (5 / 3 - 1) + START * GUIDE ** 2 / 2

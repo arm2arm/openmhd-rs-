@@ -1069,8 +1069,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   rule out a change of work shares alone at 8³. A [reflected closing
   impulse](../benchmarks/cosmology/coupled-box/paired-impulse/RESULTS.md)
   balances first-step work in all 12 layer cases. Each still fails local
-  entropy. Isolate that loss before extending the history or testing
-  the common 3D potential. Verify momentum,
+  entropy. The [first-step decomposition](../benchmarks/cosmology/coupled-box/entropy-projection/README.md)
+  separates initial cell averaging from flux errors. At 32³ the latter
+  explain 89% of the worst Drift loss. Resolve both before a longer
+  evolution or a common 3D potential test. Verify momentum,
   energy, local entropy, central heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   Separate work discretization from spatial sampling, then test
@@ -1142,6 +1144,11 @@ zero-field subset of steps 1 and 2. Register each extension before running.
 
 - [ ] Build on C1 and the validated moving 3D MHD operators. Review the scale-factor conventions for gas, magnetic field and vector potential in Appendix A, and couple gas and dark matter to the same periodic gravity solver. [Equation map](PAPER_IMPLEMENTATION_SPEC.md)
 - [ ] Verify homogeneous adiabatic expansion and magnetic flux freezing, then compare a non-radiative gas and dark-matter box with AREPO from matched initial conditions. Measure convergence, baryon mass conservation and independent magnetic-divergence diagnostics. [AREPO cosmological examples](https://arepo-code.org/wp-content/userguide/simtypes.html#cosmological-simulations)
+  The [isolated magnetic expansion test](../benchmarks/cosmology/magnetic-expansion/RESULTS.md)
+  passed the homogeneous limits. The Alfvén wave failed joint refinement.
+  Holding the transverse lengths fixed improved the error but gave only
+  a factor of 1.37 at the original cadence against a required two.
+  The Appendix A pressure and source conventions remain under review.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five
