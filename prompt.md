@@ -4356,3 +4356,23 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 **17:09 UTC · Claude in Orca (user)**
 
 > can u finalize this also: https://github.com/arm2arm/openmhd-rs-/issues/15
+
+**21:51 UTC · Claude in Orca (user)**
+
+> in parallel session  check the full status of the paper
+
+**21:54 UTC · Claude in Orca (user)**
+
+> yes, write v25 with the GADGET-4 result and new counts
+
+**22:27 UTC · Claude in Orca (user)**
+
+> before continuing show last version of paper
+
+**22:31 UTC · Claude in Orca (user)**
+
+> i don't see bar orbiral analysis cgapter/section
+
+**22:34 UTC · Claude in Orca (user)**
+
+> A nice image with multiple panels, with and without BH runs, would be a good addition.
