@@ -4269,3 +4269,11 @@ This followed the first film of a barred galaxy without and with a black hole.
 **08:30 UTC · Codex in Orca (user)**
 
 > can u run the same 5x galaxy simulations with MHD now?
+
+**08:35 UTC · Codex in Orca (user)**
+
+> ok now couple MHD to isolated galaxy driver and validate then run both 5x simulations
+
+**08:38 UTC · Codex in Orca (user decision on the common initial field)**
+
+> Weak 0.1 μG peak in both discs
