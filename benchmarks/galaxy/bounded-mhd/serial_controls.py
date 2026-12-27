@@ -85,8 +85,12 @@ def check(stage, data, build_only):
     if build_only:
         require(set(data) == {"build"}, stage)
         return
-    require(len(data) == len(names)+1, "workflow count")
     if stage == "weighted":
+        # The independent review held this exact case before execution.
+        # The corrected executable has a different stage and no exclusion.
+        names.remove("three_d::bounded::design::tests::thin_map")
+    require(len(data) == len(names)+1, "workflow count")
+    if stage in ("weighted", "directed"):
         require(set(data) - {"build"} == {n.split("::")[-1].replace("_", "-") for n in names},
                 "weighted selection")
         for earlier in ("owners", "trace", "qr", "design"):
@@ -99,7 +103,7 @@ def check(stage, data, build_only):
         if key == "build":
             continue
         require(row["job"] == f"oc3-{group}-{key}.1" and row["started"] >= build["ended"], key)
-        if stage == "weighted":
+        if stage in ("weighted", "directed"):
             results[key] = weighted_result(key, row, binary, names)
             continue
         output = completed(row, binary)
@@ -107,7 +111,7 @@ def check(stage, data, build_only):
         require(output.count("running 1 test") == 1
                 and any(line.startswith("test result: ok. 1 passed; 0 failed;") for line in output), key)
         observed.append(test)
-    if stage == "weighted":
+    if stage in ("weighted", "directed"):
         return results
     require(sorted(observed) == sorted(names), "test selection")
 
@@ -132,9 +136,9 @@ def main():
     label = {"owners": "neighbour selection", "qr": "QR"}.get(stage, stage)
     if build_only:
         print(f"The {label} preflight verified all {len(names)} test names and the executable digest.")
-    elif stage == "weighted":
+    elif stage in ("weighted", "directed"):
         failed = sorted(k for k, v in result.items() if v == "FAIL")
-        print(f"Of {len(names)} tests on the weighted build, {len(names)-len(failed)} passed and {len(failed)} failed.")
+        print(f"Of {len(result)} executed tests on the {stage} build, {len(result)-len(failed)} passed and {len(failed)} failed.")
         for key in ("scalar-map", "vector-map", "interior-map"):
             print(f"- `{key}` maximum absolute entry error {result[key]}")
         if failed:

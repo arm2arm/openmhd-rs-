@@ -1,0 +1,122 @@
+{
+  "build": {
+    "job": "oc3-wmpre6c5f361-build.1",
+    "status": "finished",
+    "started": "2026-12-27T11:56:37",
+    "ended": "2026-12-27T11:56:46",
+    "progress": "d0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  observations\n4294967296\n6c5f361a58b237c982628085f0961a67a6e57553\n596147f46a4ff14da179e8483688af815b2cfaf488e53d43a873fbbc3614f8a2\nthree_d::bounded::qr::tests::identity_and_completion: test\nthree_d::bounded::qr::tests::tiny: test\nthree_d::bounded::qr::tests::condition: test\nthree_d::bounded::qr::tests::rank_ratio: test\nthree_d::bounded::qr::tests::scaled_fit: test\nthree_d::bounded::qr::tests::repivot: test\nthree_d::bounded::qr::tests::zero_scale_and_rank: test\nthree_d::bounded::qr::tests::decision_edges: test\nthree_d::bounded::qr::tests::unsupported_inputs: test\nthree_d::bounded::design::tests::quotient_rounding: test\nthree_d::bounded::design::tests::scalar_map: test\nthree_d::bounded::design::tests::vector_map: test\nthree_d::bounded::design::tests::interior_map: test\nthree_d::bounded::design::tests::deficient_map: test\nthree_d::bounded::design::tests::thin_map: test\nverified\n",
+    "receipt": "Sun Dec 27 11:56:38 AM UTC 2026\nx86_64\nmax 100000\n0f5d2c69872b73839f0a1b81fc5eba47cfd534ea8f0a3f7bca3584efdb3cd94b  solver\nSun Dec 27 11:56:38 AM UTC 2026\nstatus 0\n"
+  },
+  "condition": {
+    "job": "oc3-wmrows6c5f361-condition.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:04",
+    "ended": "2026-12-27T11:59:14",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::condition ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:06 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:06 AM UTC 2026\nstatus 0\n"
+  },
+  "decision-edges": {
+    "job": "oc3-wmrows6c5f361-decision-edges.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:18",
+    "ended": "2026-12-27T11:59:27",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::decision_edges ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:19 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:19 AM UTC 2026\nstatus 0\n"
+  },
+  "deficient-map": {
+    "job": "oc3-wmrows6c5f361-deficient-map.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:10",
+    "ended": "2026-12-27T11:59:19",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::deficient_map ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:11 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:11 AM UTC 2026\nstatus 0\n"
+  },
+  "identity-and-completion": {
+    "job": "oc3-wmrows6c5f361-identity-and-completion.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:13",
+    "ended": "2026-12-27T11:59:22",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::identity_and_completion ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:15 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:15 AM UTC 2026\nstatus 0\n"
+  },
+  "interior-map": {
+    "job": "oc3-wmrows6c5f361-interior-map.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:20",
+    "ended": "2026-12-27T11:59:29",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::interior_map ... maximum_entry_error 7.32053306862212594e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:22 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:22 AM UTC 2026\nstatus 0\n"
+  },
+  "quotient-rounding": {
+    "job": "oc3-wmrows6c5f361-quotient-rounding.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:26",
+    "ended": "2026-12-27T11:59:36",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::quotient_rounding ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.01s\n\n",
+    "receipt": "Sun Dec 27 11:59:28 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:28 AM UTC 2026\nstatus 0\n"
+  },
+  "rank-ratio": {
+    "job": "oc3-wmrows6c5f361-rank-ratio.1",
+    "status": "finished",
+    "started": "2026-12-27T11:58:59",
+    "ended": "2026-12-27T11:59:08",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::rank_ratio ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:01 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:01 AM UTC 2026\nstatus 0\n"
+  },
+  "repivot": {
+    "job": "oc3-wmrows6c5f361-repivot.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:24",
+    "ended": "2026-12-27T11:59:34",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::repivot ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:26 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:26 AM UTC 2026\nstatus 0\n"
+  },
+  "scalar-map": {
+    "job": "oc3-wmrows6c5f361-scalar-map.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:22",
+    "ended": "2026-12-27T11:59:32",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::scalar_map ... maximum_entry_error 5.02672658454722516e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:24 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:24 AM UTC 2026\nstatus 0\n"
+  },
+  "scaled-fit": {
+    "job": "oc3-wmrows6c5f361-scaled-fit.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:01",
+    "ended": "2026-12-27T11:59:08",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::scaled_fit ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:03 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:03 AM UTC 2026\nstatus 0\n"
+  },
+  "tiny": {
+    "job": "oc3-wmrows6c5f361-tiny.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:05",
+    "ended": "2026-12-27T11:59:15",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::tiny ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:07 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:07 AM UTC 2026\nstatus 0\n"
+  },
+  "unsupported-inputs": {
+    "job": "oc3-wmrows6c5f361-unsupported-inputs.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:12",
+    "ended": "2026-12-27T11:59:22",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::unsupported_inputs ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:15 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:15 AM UTC 2026\nstatus 0\n"
+  },
+  "vector-map": {
+    "job": "oc3-wmrows6c5f361-vector-map.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:15",
+    "ended": "2026-12-27T11:59:24",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::design::tests::vector_map ... maximum_entry_error 5.49941451033996033e-16\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:17 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:17 AM UTC 2026\nstatus 0\n"
+  },
+  "zero-scale-and-rank": {
+    "job": "oc3-wmrows6c5f361-zero-scale-and-rank.1",
+    "status": "finished",
+    "started": "2026-12-27T11:59:08",
+    "ended": "2026-12-27T11:59:18",
+    "progress": "\nrunning 1 test\ntest three_d::bounded::qr::tests::zero_scale_and_rank ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s\n\n",
+    "receipt": "Sun Dec 27 11:59:09 AM UTC 2026\nx86_64\nmax 100000\nd0b32b5878552366e041e1b6b0224af3b28d9deb978be98a9bf58475d860bd59  solver\nSun Dec 27 11:59:10 AM UTC 2026\nstatus 0\n"
+  }
+}

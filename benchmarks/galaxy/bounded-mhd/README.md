@@ -291,6 +291,21 @@ and executable hashes and the test names.
 
 The weighted preflight verified all 15 test names and the executable digest.
 
+The [source review](WEIGHTED_KERNEL_REVIEW.md) held `thin_map`.
+The original binary64 enclosure already includes a dependent column
+after the first reflection. This could safely refuse the map but
+could not prove the registered rank-ratio verdict. That test did
+not run on this revision. One interrupted upload resumed on the
+same workflow. The [fourteen receipts](records/serial/weighted.json)
+cover the other five new tests and the nine QR controls.
+
+<!-- replay: python3 serial_controls.py weighted -->
+
+Of 14 executed tests on the weighted build, 14 passed and 0 failed.
+- `scalar-map` maximum absolute entry error 5.02672658454722516e-16
+- `vector-map` maximum absolute entry error 5.49941451033996033e-16
+- `interior-map` maximum absolute entry error 7.32053306862212594e-16
+
 ### Rejecting hidden maps
 
 The [schema for 31 rejected cases](fit-export/README.md) restricts
