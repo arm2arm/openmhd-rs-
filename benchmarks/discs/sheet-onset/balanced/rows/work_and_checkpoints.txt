@@ -1,0 +1,6 @@
+test_work_and_checkpoints (__main__.Balanced.test_work_and_checkpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+OK

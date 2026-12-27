@@ -1,0 +1,6 @@
+test_unit_order (__main__.Balanced.test_unit_order) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+OK

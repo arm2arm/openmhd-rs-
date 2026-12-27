@@ -1,0 +1,6 @@
+test_pedestal_and_ties (__main__.Ridges.test_pedestal_and_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

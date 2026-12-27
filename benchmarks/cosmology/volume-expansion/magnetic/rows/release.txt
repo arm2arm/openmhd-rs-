@@ -1,0 +1,6 @@
+test_release (__main__.Magnetic.test_release) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

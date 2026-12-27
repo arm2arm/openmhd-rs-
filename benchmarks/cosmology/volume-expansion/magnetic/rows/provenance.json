@@ -1,0 +1,698 @@
+{
+  "binaries": {
+    "volume-expansion-tests": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+  },
+  "build_job": "612919",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "3a8edee14db365b6063eca3b726102186127ad70",
+  "runs": {
+    "checkpoint_identity": {
+      "archived_sha256": "264af83bd3a08d6d5a0dac3a57ede77724d6107eb9eb448118073792e3930a3d",
+      "args": [
+        "./solver",
+        "tests::checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e65c34d2f4e8ba120a255d556cee81641679363f2eb9b76043e32e0bde851760",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:13 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-checkpoint-identity.1",
+      "output_sha256": "abbe20e728927504d95e7e1e4c377ca15e8b44a79ef941e51179fc86cd0f62e2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "divergence": {
+      "archived_sha256": "6566d63db0975cf8df8a421f58238890f8e5a677867dc3134cd59cd498381cd5",
+      "args": [
+        "python3",
+        "-B",
+        "test_magnetic.py",
+        "Magnetic.test_divergence",
+        "-v"
+      ],
+      "command_sha256": "380fb7c93951433f5287e2146085f7eac61a0f66d1025aed5c3732768b9ebaf3",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:40:37 AM UTC 2026",
+      "group": "vmg27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+      },
+      "memory": "1Gi",
+      "name": "om26-vmg27p-divergence.1",
+      "output_sha256": "6566d63db0975cf8df8a421f58238890f8e5a677867dc3134cd59cd498381cd5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:40:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "eds_factors_and_impulses": {
+      "archived_sha256": "bb2f565d02ed3b607eaf9cce000be9f482a9a8489ba30784bc311e312cfbd733",
+      "args": [
+        "./solver",
+        "tests::eds_factors_and_impulses",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3b93d133d5b109d843bfbdb54f441e2a2c574708a5ab60e466e0950bffec2759",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:17 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-eds-factors-and-impulses.1",
+      "output_sha256": "3bb0c55cff14942f7fc96c5ae87e8aee02914656d93deb0ff265cdecbd77eadc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "finite_volume_modes": {
+      "archived_sha256": "9b742d14085270bdc747e27891d02ec567d43e93223e082d667f67e6c13ff4f2",
+      "args": [
+        "./solver",
+        "tests::finite_volume_modes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "929cb41113e28c5335fbda72349bc486c68de488f93651f591e46d962e2feed5",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:10 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-finite-volume-modes.1",
+      "output_sha256": "38ecede5b17bf1995b7c1bead519db2b5b5bc9c8449155cf714507ccdb5d80cd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:10 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "flux": {
+      "archived_sha256": "37a96114efcfbabc13cd728deb3462ff98da66e331f4bc6deb658231aa4fbca3",
+      "args": [
+        "python3",
+        "-B",
+        "test_magnetic.py",
+        "Magnetic.test_flux",
+        "-v"
+      ],
+      "command_sha256": "23d4173c0abe28209d2fa475681246ca6ec4b21506cd98a461d6007c1f74a62e",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:40:34 AM UTC 2026",
+      "group": "vmg27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+      },
+      "memory": "1Gi",
+      "name": "om26-vmg27p-flux.1",
+      "output_sha256": "37a96114efcfbabc13cd728deb3462ff98da66e331f4bc6deb658231aa4fbca3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:40:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "late_rejection_rolls_back": {
+      "archived_sha256": "a3227f1e61bd7543a403f9602a337fa5cbe070d515b5f58cc770fd64c28bdf2e",
+      "args": [
+        "./solver",
+        "tests::late_rejection_rolls_back",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b8ee6c7c93725d372a9eb0885449242723b5f12aac263cb6b1e4b1e3c869bac5",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:09 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-late-rejection-rolls-back.1",
+      "output_sha256": "51bbbccabbac9953e32cd3f2a29e96e050f4b1d3460a45a5e1a53babc4c98e68",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "magnetic_checkpoint_identity": {
+      "archived_sha256": "57ba08f3ff5f5d8a0cad797b391ff2a7db05edfebcbe534cc281011448916eab",
+      "args": [
+        "./solver",
+        "magnetic::tests::magnetic_checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c5ee47ce797042cdc06f6fe8ec9ece16ffc6e64fe21cc48e77dbf8076e7f13da",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:36 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-magnetic-checkpoint-identity.1",
+      "output_sha256": "ea2b556a8929e6846d350a8cd25411c651a2307084818f1acb62859eec73e7cb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "matched_long_force": {
+      "archived_sha256": "8c20607a451e68f8dc9509035bc8fdda4f2453cf332e0d78341818e90bee6dad",
+      "args": [
+        "./solver",
+        "sites::tests::matched_long_force",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "fa87facaec5e52ee52906c15534721fddb643ca848d4c97e21502f4a7c66e138",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:40 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-matched-long-force.1",
+      "output_sha256": "edc950b3249f79ac4f7890c8cf869df3eecdbf20c5dd0f5ee2fe449d71f22638",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "paired_material_and_harmonic_energy": {
+      "archived_sha256": "aa3877719a2c5c46c5d49147aba27dec86585cadc57181c5f08d5a8bf6925dc7",
+      "args": [
+        "./solver",
+        "magnetic::tests::paired_material_and_harmonic_energy",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "35bfe284f218de458e549ba4102eeeb4dbd78faacbaa5c13081326ec844f2a44",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:46 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-paired-material-and-harmonic-energy.1",
+      "output_sha256": "005a0105d6f74eb29694325195f78404feac221ea501cb0acc54ce9fc7a0babf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "policy_matrix": {
+      "archived_sha256": "dd7458662ea0cd23d7f220faa9a6f5a613d82b5a03e98e2576ee6b347b22d1f5",
+      "args": [
+        "./solver",
+        "sampling::tests::policy_matrix",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "bcc636f27dddebce0feab1fe531debf66b86a8807bd4c172e9f14ee9fd6b8a4c",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:34 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-policy-matrix.1",
+      "output_sha256": "d10d9f1cd2d2ed9648765be542f799decf16ab3e041f2e7a53942be76beaabe5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "receipt": {
+      "archived_sha256": "902a9e851550613438e2917ec10a94d6e4e51bdec444bab807d6ffc6973a9138",
+      "args": [
+        "python3",
+        "-B",
+        "test_magnetic.py",
+        "Magnetic.test_receipt",
+        "-v"
+      ],
+      "command_sha256": "56117c7544d8da891d66685e8c3b5b154fb17d284054c5af6f4b066c8e47f3db",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:40:44 AM UTC 2026",
+      "group": "vmg27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+      },
+      "memory": "1Gi",
+      "name": "om26-vmg27p-receipt.1",
+      "output_sha256": "902a9e851550613438e2917ec10a94d6e4e51bdec444bab807d6ffc6973a9138",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:40:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "registered_arguments": {
+      "archived_sha256": "c0db3c723d4cba22b17ff6e615da7b8318e2011ebbac52dcaa506b7ccb4ef919",
+      "args": [
+        "./solver",
+        "tests::registered_arguments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d31be26235657df2d0d64aa386d77485a86a6732dd836945464a3b8549fafc28",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:15 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-registered-arguments.1",
+      "output_sha256": "17c84162c03ce08db06727195acb93c3ca77b9501d970e9d3ee8ea45cb6c395e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "registered_cases": {
+      "archived_sha256": "78475476e5bd24e7b25c8c60516afc959e63e6764f1db494f4758ce83ae9b692",
+      "args": [
+        "./solver",
+        "magnetic::tests::registered_cases",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e2a459bbe712967cbce4fef55813bafd0a188adcef8fd9c8945ec3a27ea6b169",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:38 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-registered-cases.1",
+      "output_sha256": "0c3ea7b700aec12544d8923a8e986534839fa05f486a1ac63ba5401f6e7c6f4e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "reject": {
+      "archived_sha256": "c9423934a53d16b28a069307e551242a0675aac3cd7d9d8d14b2aea9ea1cd946",
+      "args": [
+        "python3",
+        "-B",
+        "test_magnetic.py",
+        "Magnetic.test_reject",
+        "-v"
+      ],
+      "command_sha256": "c62e4705a35ef110ed47375c0e139ae661cfcc0885adb0afae6bc660b35f0aba",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:40:59 AM UTC 2026",
+      "group": "vmg27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+      },
+      "memory": "1Gi",
+      "name": "om26-vmg27p-reject.1",
+      "output_sha256": "c9423934a53d16b28a069307e551242a0675aac3cd7d9d8d14b2aea9ea1cd946",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:40:58 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "release": {
+      "archived_sha256": "0b332aa93665093d841ef1aab732ec586189fa57d0e7b1efe9f40f979cd5ff37",
+      "args": [
+        "python3",
+        "-B",
+        "test_magnetic.py",
+        "Magnetic.test_release",
+        "-v"
+      ],
+      "command_sha256": "7d913ddb36f74e11449032739c59c192de54945a0a326517e060b74f8f42e268",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:40:40 AM UTC 2026",
+      "group": "vmg27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+      },
+      "memory": "1Gi",
+      "name": "om26-vmg27p-release.1",
+      "output_sha256": "0b332aa93665093d841ef1aab732ec586189fa57d0e7b1efe9f40f979cd5ff37",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:40:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "retained_shape_and_fresh_width": {
+      "archived_sha256": "8470a5f382ed0d0e4f0284a0d04232b45eca6f97fb655e637bac0e1bdedbf01c",
+      "args": [
+        "./solver",
+        "sites::tests::retained_shape_and_fresh_width",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e04af23c210c5d7c0038403203c82b2839ea8c17d379144591c374483e3db153",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:19 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-retained-shape-and-fresh-width.1",
+      "output_sha256": "3c007c17fd784348c8e5d8ac4e3556bc19133f006ad621e41fba956a0b90ad79",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "sampled_exchange_is_atomic": {
+      "archived_sha256": "f3adc631d5e736dd07e50bb1585f5d5279f137cfa45b0517453a78268d11b129",
+      "args": [
+        "./solver",
+        "sampling::tests::sampled_exchange_is_atomic",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "538b549aa29df3eaecbe10c7cac479ca3d734fff7fc34f5f3ec3b140c212f079",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:42 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-sampled-exchange-is-atomic.1",
+      "output_sha256": "96e60a99a1d0d6091d6883a9745221e64579c953d309b13c12ca28bcbde6d909",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "source": {
+      "archived_sha256": "d6036e0e709cd526ab1590eec0e26b9b5a02d01be2e13ad3e15491ccdc36b212",
+      "args": [
+        "python3",
+        "-B",
+        "test_magnetic.py",
+        "Magnetic.test_source",
+        "-v"
+      ],
+      "command_sha256": "5f135deeca567c0ef18aa7d5395200669371a2e0d6553353e11ba8197d3af879",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:40:42 AM UTC 2026",
+      "group": "vmg27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+      },
+      "memory": "1Gi",
+      "name": "om26-vmg27p-source.1",
+      "output_sha256": "d6036e0e709cd526ab1590eec0e26b9b5a02d01be2e13ad3e15491ccdc36b212",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:40:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "source_order_and_kick_work": {
+      "archived_sha256": "15250d84c9027dab971b70268304e05038b016e1c34cf085211b4826324d80ea",
+      "args": [
+        "./solver",
+        "magnetic::tests::source_order_and_kick_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f35ccc4ee08ce1d7d4d1aac6c3a10079d485eccadeab4bbe64029f4d83c24809",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:44 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-source-order-and-kick-work.1",
+      "output_sha256": "ff30f3dea4b89c8bac587f5a594a86881954b6bffc94fd3f233d34157cb75b02",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "sweeps": {
+      "archived_sha256": "9cb0c2fd7742ee76d9a32e758588e83b8da2161192e292e9beda7b7421b76df6",
+      "args": [
+        "python3",
+        "-B",
+        "test_magnetic.py",
+        "Magnetic.test_sweeps",
+        "-v"
+      ],
+      "command_sha256": "1268d83fe93a371000ba83a7be7d60539511109e91c3701f730f86c2080767a8",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:40:35 AM UTC 2026",
+      "group": "vmg27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+      },
+      "memory": "1Gi",
+      "name": "om26-vmg27p-sweeps.1",
+      "output_sha256": "9cb0c2fd7742ee76d9a32e758588e83b8da2161192e292e9beda7b7421b76df6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:40:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "tetrahedral_moments": {
+      "archived_sha256": "413a4fe67e07ff3849c3a80f2b84da8fbdb640ea3d385852b41f3cce39538798",
+      "args": [
+        "./solver",
+        "sites::tests::tetrahedral_moments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "631a25089fca330cbca1605d11e46b741af610e3f38072819d8664a5c224c9e0",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:45:07 AM UTC 2026",
+      "group": "vmg27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "940a926bc0715f0a0bff00c393ca94f2ec70128d037716721074a48986a44102"
+      },
+      "memory": "2Gi",
+      "name": "om26-vmg27t-tetrahedral-moments.1",
+      "output_sha256": "636152e92d432ee9074c2e31de7feef133c2096cfd3e266896fb8a0aa5911180",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:45:07 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "uniform": {
+      "archived_sha256": "de33c0415046a340b91bac9c493129958fc9545d1cc9e1fbc57fe33acb1a0aac",
+      "args": [
+        "python3",
+        "-B",
+        "test_magnetic.py",
+        "Magnetic.test_uniform",
+        "-v"
+      ],
+      "command_sha256": "b2adfa8fede8bd72464f90707e1ec31bde1018ff18df285be6aac3589d01fd04",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:40:31 AM UTC 2026",
+      "group": "vmg27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "magnetic.py": "e9d3d214a7b7aabb0c7621e6602bf7818a939ba0ba7e2d20578a8d06b681e7cc",
+        "review.py": "bf3921cbad53b92a9d49982e267bb555347e5c327f96f2b0727ed83aee59d794",
+        "test_magnetic.py": "3a255ced324d3980ca422ac1c2e6cfa8e992a7c6a79ec442f02301f34ae102bf"
+      },
+      "memory": "1Gi",
+      "name": "om26-vmg27p-uniform.1",
+      "output_sha256": "de33c0415046a340b91bac9c493129958fc9545d1cc9e1fbc57fe33acb1a0aac",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:40:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "958179fd08cf9bbd5973cdac4904bed864645fa9ade9e60655db0c5945a39a97"
+}

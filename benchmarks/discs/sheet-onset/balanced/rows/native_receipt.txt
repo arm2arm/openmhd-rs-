@@ -1,0 +1,6 @@
+test_native_receipt (__main__.Balanced.test_native_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
