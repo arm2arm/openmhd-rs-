@@ -1,8 +1,7 @@
 //! Optional power accounting for a nonmagnetic, unit-depth sheet.
 //! All powers are per unit area. These observations are not restart state.
 use super::{
-    AverageFlux, Gravity, Mesh, Rate, ShearingBox, Snapshot, Sum, Values, dot, limit, riemann,
-    trace,
+    AverageFlux, Gravity, Mesh, Rate, Reconstruction, ShearingBox, Snapshot, Sum, dot, riemann,
 };
 use mhd_core::{IdealGas, Primitive};
 
@@ -163,8 +162,7 @@ impl StageWork {
         &mut self,
         mesh: &Mesh,
         snapshot: &Snapshot,
-        values: &[Values],
-        slopes: &[[Values; 3]],
+        reconstruction: &Reconstruction<'_>,
         faces: &[[f64; 9]],
         rate: &Rate,
     ) -> Result<(), String> {
@@ -173,11 +171,11 @@ impl StageWork {
         let shear = c.shear();
         let eos = IdealGas::new(c.gamma)?;
         let mut matter = [Sum::default(); 4];
-        for (i, q) in values.iter().enumerate() {
+        for (i, q) in reconstruction.values.iter().enumerate() {
             if q[5..] != [0.; 3] {
                 return Err("stage work decomposition requires a nonmagnetic sheet".into());
             }
-            let d = &slopes[i];
+            let d = &reconstruction.slopes[i];
             let u = mesh.auxiliary(mesh.position(i)[0])[1];
             let [mass, _, py, _, energy] = rate.cells[i].conserved;
             matter[0].add(mesh.volume * shear * q[0] * q[1] * q[2]);
@@ -203,12 +201,8 @@ impl StageWork {
             let j = neighbour.ok_or("missing radial neighbour")?;
             // Re-evaluate only for this diagnostic. The original flux row and
             // the payload exchanged by the production solve are unchanged.
-            let mut a = trace(values[i], &slopes[i], f.offset, 1.);
-            let mut b = trace(values[j], &slopes[j], f.offset, -1.);
-            if snapshot.disc.regularize {
-                limit(&mut a, values[i], values[j]);
-                limit(&mut b, values[i], values[j]);
-            }
+            let states = reconstruction.pair(i, j, f.offset);
+            let (a, b) = (states.left, states.right);
             let adv = |p: Primitive| p.density * p.velocity[1] * dot(p.velocity, f.normal);
             let weight = shear * f.area * f.offset[0];
             let high = riemann(eos, a, b, f.normal, [0.; 3])?;

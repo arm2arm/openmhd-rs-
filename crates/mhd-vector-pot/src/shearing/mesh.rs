@@ -221,9 +221,13 @@ impl Mesh {
     // Product of three centred binomial averages. In x, interpolate the
     // two adjacent rows at fixed physical y, just as for the curl below.
     // Both shifts of a pair have identical weights, even at a row change.
-    pub(super) fn binomial(&self, values: &[[f64; 4]], axis: usize) -> Vec<[f64; 4]> {
+    pub(super) fn binomial<const N: usize>(
+        &self,
+        values: &[[f64; N]],
+        axis: usize,
+    ) -> Vec<[f64; N]> {
         super::parallel::map(values.len(), |i| {
-            let pair = |shift: [isize; 3]| -> [f64; 4] {
+            let pair = |shift: [isize; 3]| -> [f64; N] {
                 let a = self.sample(i, shift, super::POLAR, |j| values[j]);
                 let b = self.sample(i, shift.map(|v| -v), super::POLAR, |j| values[j]);
                 std::array::from_fn(|k| 0.5 * (a[k] + b[k]))

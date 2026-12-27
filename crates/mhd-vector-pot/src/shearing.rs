@@ -5,6 +5,7 @@
 //! potential with a shear-advective gauge and a separate, winding mean field.
 //! Setting nz = 1 gives the 2.5D sheet. See benchmarks/discs/magnetic-shear.
 
+mod balanced;
 mod checkpoint;
 mod dyadic;
 mod gravity;
@@ -526,6 +527,49 @@ enum AverageFlux {
     Rusanov,
     Contact,
     TraceContact,
+    Balanced,
+}
+
+struct Reconstruction<'a> {
+    values: &'a [Values],
+    slopes: &'a [[Values; 3]],
+    regularize: bool,
+    pressure: Option<Vec<balanced::Pressure>>,
+}
+
+struct FaceStates {
+    left: Primitive,
+    right: Primitive,
+    sensor_pressure: [f64; 2],
+    low_pressure: [f64; 2],
+}
+
+impl Reconstruction<'_> {
+    // The stage observer must use the exact same high-order states as the
+    // production face solve, including the pressure fallback on either side.
+    fn pair(&self, i: usize, j: usize, dx: Vec3) -> FaceStates {
+        let [a, b] = [self.values[i], self.values[j]];
+        let mut left = trace(a, &self.slopes[i], dx, 1.);
+        let mut right = trace(b, &self.slopes[j], dx, -1.);
+        if self.regularize {
+            limit(&mut left, a, b);
+            limit(&mut right, a, b);
+        }
+        let sensor_pressure = [left.pressure, right.pressure];
+        let mut low_pressure = [a[4], b[4]];
+        if let Some(p) = &self.pressure
+            && let Some([high, low]) = p[i].pair(&p[j], dx)
+        {
+            [left.pressure, right.pressure] = high;
+            low_pressure = low;
+        }
+        FaceStates {
+            left,
+            right,
+            sensor_pressure,
+            low_pressure,
+        }
+    }
 }
 
 // For a step between two constant plateaux the two centred linear
@@ -568,12 +612,23 @@ impl Config {
             }
             grad
         });
+        let reconstruction = Reconstruction {
+            values: &values,
+            slopes: &slopes,
+            regularize: disc.regularize,
+            pressure: if averages == AverageFlux::Balanced {
+                let field = pull.as_ref().ok_or("missing radial support field")?;
+                Some(balanced::Pressure::radial(mesh, field, &values, &slopes))
+            } else {
+                None
+            },
+        };
         // One Riemann problem per unoriented contact. Solve it in the
         // common face frame, where the residual velocities are periodic.
         let solve = |id: usize| -> Result<[f64; 9], String> {
             let (i, f, neighbour) = mesh.contact(id);
-            let mut left = trace(values[i], &slopes[i], f.offset, 1.);
             let Some(j) = neighbour else {
+                let mut left = trace(values[i], &slopes[i], f.offset, 1.);
                 // The mirror Riemann problem has zero mass, energy and
                 // tangential momentum flux. Keep the normal stress and
                 // the tangential electric field, including magnetic tension.
@@ -596,11 +651,12 @@ impl Config {
                 row[8] = flux.max_speed;
                 return Ok(row);
             };
-            let mut right = trace(values[j], &slopes[j], f.offset, -1.);
-            if disc.regularize {
-                limit(&mut left, values[i], values[j]);
-                limit(&mut right, values[i], values[j]);
-            }
+            let FaceStates {
+                left,
+                right,
+                sensor_pressure,
+                low_pressure,
+            } = reconstruction.pair(i, j, f.offset);
             let flux = riemann(eos, left, right, f.normal, [0.; 3])?;
             let mut row = [0.; 9];
             row[..5].copy_from_slice(&flux.fluid);
@@ -618,29 +674,38 @@ impl Config {
                     0.
                 };
                 let jump = |a: f64, b: f64| ((b - a) / (a + b) - expected).abs();
-                let sensor = if averages == AverageFlux::TraceContact {
-                    unresolved_jump(q[i].density, q[j].density, left.density, right.density).max(
-                        unresolved_jump(
-                            q[i].pressure,
-                            q[j].pressure,
-                            left.pressure,
-                            right.pressure,
-                        ),
-                    )
-                } else {
-                    jump(q[i].density, q[j].density).max(jump(q[i].pressure, q[j].pressure))
-                };
+                let sensor =
+                    if matches!(averages, AverageFlux::TraceContact | AverageFlux::Balanced) {
+                        unresolved_jump(q[i].density, q[j].density, left.density, right.density)
+                            .max(unresolved_jump(
+                                q[i].pressure,
+                                q[j].pressure,
+                                sensor_pressure[0],
+                                sensor_pressure[1],
+                            ))
+                    } else {
+                        jump(q[i].density, q[j].density).max(jump(q[i].pressure, q[j].pressure))
+                    };
                 let weight = ((9. * sensor - 1.) * 0.5).clamp(0., 1.).powi(2);
                 if weight > 0. {
-                    let average = |k: usize| Primitive {
+                    let average = |k: usize, pressure: f64| Primitive {
                         velocity: plus(q[k].velocity, -1., mesh.auxiliary(x(k))),
+                        pressure,
                         ..q[k]
                     };
                     let solve_average = match averages {
                         AverageFlux::Rusanov => riemann_rusanov,
-                        AverageFlux::Contact | AverageFlux::TraceContact => riemann,
+                        AverageFlux::Contact
+                        | AverageFlux::TraceContact
+                        | AverageFlux::Balanced => riemann,
                     };
-                    let low = solve_average(eos, average(i), average(j), f.normal, [0.; 3])?;
+                    let low = solve_average(
+                        eos,
+                        average(i, low_pressure[0]),
+                        average(j, low_pressure[1]),
+                        f.normal,
+                        [0.; 3],
+                    )?;
                     for (v, base) in row[..8]
                         .iter_mut()
                         .zip(low.fluid.into_iter().chain(low.electromotive))
@@ -784,7 +849,7 @@ impl Config {
         }
         if let Some(stage_work::StageSample { work, .. }) = sample {
             work.viscous = viscous.total() / (self.lengths[0] * self.lengths[1]);
-            work.measure(mesh, snapshot, &values, &slopes, &faces, &rate)?;
+            work.measure(mesh, snapshot, &reconstruction, &faces, &rate)?;
         }
         Ok(rate)
     }

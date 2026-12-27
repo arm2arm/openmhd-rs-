@@ -146,6 +146,19 @@ impl ShearingBox {
         self.contact_interval(cap, max_halvings, AverageFlux::TraceContact, on_rejection)
     }
 
+    /// As [Self::step_trace_contact_dyadic], with radial pressure support
+    /// from sheet gravity and Coriolis acceleration in both Riemann solves.
+    /// Retains the original jump sensor. This choice applies to one interval
+    /// only and is not stored in a checkpoint.
+    pub fn step_balanced_contact_dyadic(
+        &mut self,
+        cap: f64,
+        max_halvings: u32,
+        on_rejection: impl FnMut(&ContactRejection) -> Result<(), String>,
+    ) -> Result<ContactStep, String> {
+        self.contact_interval(cap, max_halvings, AverageFlux::Balanced, on_rejection)
+    }
+
     fn contact_interval(
         &mut self,
         cap: f64,
