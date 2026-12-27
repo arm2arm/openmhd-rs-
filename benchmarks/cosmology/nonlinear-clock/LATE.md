@@ -98,9 +98,12 @@ the [REANA driver](late_case.py) at `79375c6d`. The repository retains
 the receipts and reduced data. Native particles need the retained
 matched snapshot and the nine REANA workspaces or their local copies.
 
-From the repository root with the archived Git history, Python, NumPy,
-SciPy and h5py, set SNAPSHOT to the matched third-epoch
-`rust512-half.gz`. Use a new directory for the extraction. The first
+From the repository root with Python, NumPy, SciPy and h5py, set
+SNAPSHOT to the matched third-epoch `rust512-half.gz`. The [portable
+bundle](../../../docs/C1_PERIODIC_DARK_MATTER.md#replay-the-matched-gadget-4-verdicts)
+provides the original clustering protocol when the Git archive is absent.
+The native snapshot and endpoint packets are still required.
+Use a new directory for the extraction. The first
 command below verifies all 16 receipts and lists the workflow names.
 Skip the download loop if each packet is already under its case name.
 The unpacker verifies each compressed packet and its individual files

@@ -58,8 +58,11 @@ failed power verdict remain in force.
 
 ## Replay
 
-From a checkout containing the original archive commit
-`3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af`, run
+From the repository root, run the following command. The reader uses
+the original Git objects at `3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af`
+or the [bundled 64³ reports](../../../tests/reference/c1_nonlinear_clock/matched-3dc41ea718.tar.gz).
+See the [source comparison](../../../docs/C1_PERIODIC_DARK_MATTER.md#replay-the-matched-gadget-4-verdicts)
+for the independent Git and bundle commands.
 
 ```sh
 python3 -B benchmarks/cosmology/nonlinear-clock/history.py \
@@ -78,5 +81,6 @@ python3 -B benchmarks/cosmology/nonlinear-clock/history.py fresh.json --from-sna
 cmp fresh.json tests/reference/c1_nonlinear_clock/matched-history.json
 ```
 
-Four [partition controls](test_history.py) passed on REANA. Each used a
-single CPU and 1 GiB. See the [run receipts](../../../tests/reference/c1_nonlinear_clock/overlap-tests/fofdec26.json).
+Four [partition controls](test_history.py) passed on REANA using the
+reader sources at `4e8adbdc`, before the portable bundle was added.
+Each used a single CPU and 1 GiB. See the [run receipts](../../../tests/reference/c1_nonlinear_clock/overlap-tests/fofdec26.json).
