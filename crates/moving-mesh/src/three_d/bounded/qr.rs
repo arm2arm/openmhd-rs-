@@ -1,10 +1,11 @@
-//! Fixed-geometry O2a/b, for literal binary64 matrices. No physical fit.
+//! Fixed-geometry O2a/b for literal matrices and the bounded dyadic design.
 //! A returned audit may contain a failed condition or rank decision.
 
 mod decision;
 mod number;
 #[cfg(test)]
 mod tests;
+pub mod weighted;
 
 pub use decision::{Metrics, Verdict};
 pub use number::Value;
@@ -146,6 +147,15 @@ fn completion(mut q: Matrix, n: usize) -> (Vec<i8>, Matrix) {
 /// Empty constraints use the identity separately. This routine makes
 /// no decision about the physical admissibility of a zero nullspace.
 pub fn factor(kind: Kind, ids: &[usize], columns: &[Vec<f64>]) -> Result<Factor> {
+    factor_columns(kind, ids, columns, Value::input)
+}
+
+fn factor_columns<T: Copy>(
+    kind: Kind,
+    ids: &[usize],
+    columns: &[Vec<T>],
+    input: impl Fn(T) -> Result<Value>,
+) -> Result<Factor> {
     let n = ids.len();
     let m = columns.first().map_or(0, Vec::len);
     let max_rows = if kind == Kind::Constraints {
@@ -169,7 +179,7 @@ pub fn factor(kind: Kind, ids: &[usize], columns: &[Vec<f64>]) -> Result<Factor>
         let raw = col
             .iter()
             .copied()
-            .map(Value::input)
+            .map(&input)
             .collect::<Result<Vec<_>>>()?;
         let size = norm(raw.iter().copied())?;
         if size == ZERO {

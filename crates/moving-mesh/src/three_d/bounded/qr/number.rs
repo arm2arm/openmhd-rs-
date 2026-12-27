@@ -16,6 +16,73 @@ fn representable(x: f64) -> bool {
 }
 
 impl Value {
+    pub(super) fn root(self) -> Result<Self> {
+        let [lo, hi] = self.positive()?.bounds;
+        Self::outward(self.score.sqrt(), lo.sqrt(), hi.sqrt())?.positive()
+    }
+
+    /// Round a dyadic numerator divided by the common basis divisor.
+    /// A rounded numerator is used only to locate a bracket. All
+    /// comparisons, including the final midpoint test, use exact inputs.
+    pub(in super::super) fn rational(numerator: &super::super::D, divisor: u8) -> Result<Self> {
+        use super::super::D;
+        use std::cmp::Ordering::*;
+        if !matches!(divisor, 1 | 3) {
+            return Err(Unknown);
+        }
+        if numerator.sign() == 0 {
+            return Ok(ZERO);
+        }
+        if numerator.sign() < 0 {
+            return Ok(Self::rational(&numerator.neg(), divisor)?.neg());
+        }
+        let approx = numerator.rounded_binary64().map_err(|_| Unknown)? / f64::from(divisor);
+        let den = D::dyadic(u64::from(divisor), 0);
+        let product = |x: f64| {
+            if !x.is_normal() {
+                return Err(Unknown);
+            }
+            D::from_f64(x).mul(&den).map_err(|_| Unknown)
+        };
+        let mut a = approx;
+        // The dyadic rounding and division may err on opposite sides
+        // of a midpoint. Refuse an unproven bracket on exhaustion.
+        for _ in 0..4 {
+            let x = product(a)?;
+            let side = x.cmp(numerator).map_err(|_| Unknown)?;
+            if side == Equal {
+                return Ok(Self::point(a));
+            }
+            let b = if side == Less {
+                a.next_up()
+            } else {
+                a.next_down()
+            };
+            let y = product(b)?;
+            let other = y.cmp(numerator).map_err(|_| Unknown)?;
+            if other == Equal {
+                return Ok(Self::point(b));
+            }
+            if other != side {
+                let lo = a.min(b);
+                let hi = a.max(b);
+                let midpoint = x.add(&y).map_err(|_| Unknown)?.half();
+                let score = match midpoint.cmp(numerator).map_err(|_| Unknown)? {
+                    Greater => lo,
+                    Less => hi,
+                    Equal if lo.to_bits() & 1 == 0 => lo,
+                    Equal => hi,
+                };
+                return Ok(Self {
+                    score,
+                    bounds: [lo, hi],
+                });
+            }
+            a = b;
+        }
+        Err(Unknown)
+    }
+
     pub(super) const fn point(x: f64) -> Self {
         Self {
             score: x,

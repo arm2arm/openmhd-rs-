@@ -19,8 +19,8 @@ pub enum Rank {
 pub struct Design {
     support: Support,
     constraints: Constraints,
-    matrix: Vec<Vec<D>>,
-    denominators: Vec<D>,
+    pub(super) matrix: Vec<Vec<D>>,
+    pub(super) denominators: Vec<D>,
     rank: Rank,
 }
 

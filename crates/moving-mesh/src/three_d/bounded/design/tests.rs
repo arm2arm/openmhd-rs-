@@ -1,3 +1,7 @@
+use super::super::qr::{
+    Value, Verdict,
+    weighted::{Refusal, fit},
+};
 use super::super::{Boundary3, BoundaryPatch3 as Plane, Cell, Domain3, Vec3};
 use super::*;
 use galaxy_types::EntityId;
@@ -153,9 +157,8 @@ fn surplus() {
     }
 }
 
-#[test]
-fn plane() {
-    let cells = star([
+fn plane_cells() -> Vec<Cell> {
+    star([
         [0., 0., 0.],
         [-1., 0., 0.],
         [-1., 1., 0.],
@@ -168,7 +171,12 @@ fn plane() {
         [2., -1., 0.],
         [2., 0., 0.],
         [2., 1., 0.],
-    ]);
+    ])
+}
+
+#[test]
+fn plane() {
+    let cells = plane_cells();
     let g = Graph::new(BOX, &cells).unwrap();
     for (field, n) in [(PHI, 6), (A, 18)] {
         let q = g.dyadic_design(id(0), field, Attempt::First).unwrap();
@@ -177,10 +185,9 @@ fn plane() {
     }
 }
 
-#[test]
-fn thin() {
+fn thin_cells() -> Vec<Cell> {
     let e = 1. / 134_217_728.;
-    let cells = star([
+    star([
         [0., 0., 0.],
         [1., 0., 1.],
         [-1., 0., -1.],
@@ -193,7 +200,12 @@ fn thin() {
         [0., 1., e],
         [-1., -1., -1.],
         [0., -1., -e],
-    ]);
+    ])
+}
+
+#[test]
+fn thin() {
+    let cells = thin_cells();
     let q = Graph::new(BOX, &cells)
         .unwrap()
         .dyadic_design(id(0), PHI, Attempt::First)
@@ -205,8 +217,7 @@ fn thin() {
     );
 }
 
-#[test]
-fn ring_six() {
+fn ring_cells() -> Vec<Cell> {
     let mut cells =
         star(
             SHORT
@@ -229,6 +240,12 @@ fn ring_six() {
     link(5, 11);
     link(0, 12);
     link(11, 13);
+    cells
+}
+
+#[test]
+fn ring_six() {
+    let cells = ring_cells();
     let g = Graph::new(BOX, &cells).unwrap();
     for (attempt, n) in [(Attempt::First, 8), (Attempt::Second, 10)] {
         let q = g.dyadic_design(id(0), PHI, attempt).unwrap();
@@ -266,4 +283,178 @@ fn inexact_chart() {
         },
         &corner,
     );
+}
+
+#[test]
+fn quotient_rounding() {
+    let third = |n: D| Value::rational(&n, 3).unwrap();
+    let z = third(D::zero());
+    assert_eq!(z.bounds, [0., 0.]);
+    assert_eq!(z.score, 0.);
+    let sixth = 1_f64 / 6.;
+    for sign in [1., -1.] {
+        let q = third(D::from_f64(sign / 2.));
+        assert_eq!(q.score, sign * sixth);
+        let mut endpoints = [sign * sixth, sign * sixth.next_up()];
+        if sign < 0. {
+            endpoints.reverse();
+        }
+        assert_eq!(q.bounds, endpoints);
+    }
+    let numerator = D::dyadic((1_u64 << 53) + 1, 53);
+    let exact = (1_f64 / 3.).next_up();
+    assert_eq!(
+        D::from_f64(exact)
+            .mul(&D::dyadic(3, 0))
+            .unwrap()
+            .components(),
+        numerator.components()
+    );
+    let x = third(numerator);
+    assert_eq!(x.score, exact);
+    assert_eq!(x.bounds, [exact, exact]);
+    let first = 1_f64;
+    let second = first.next_up();
+    let last = second.next_up();
+    for (offset, bracket, expected) in [(1, [first, second], first), (3, [second, last], last)] {
+        let n = D::dyadic((1_u64 << 53) + offset, 53);
+        let x = Value::rational(&n, 1).unwrap();
+        assert_eq!(x.score, expected);
+        assert_eq!(x.bounds, bracket);
+    }
+}
+
+fn corner_map(field: Field, polys: &[&[f64]], samples: &[[f64; 7]], sums: [f64; 3]) {
+    let design = unit8(field);
+    let map = fit(&design).unwrap();
+    assert_eq!(
+        map.constraint.as_ref().unwrap().audit().metrics.verdict,
+        Verdict::Admissible
+    );
+    assert_eq!(map.reduced.audit().metrics.verdict, Verdict::Admissible);
+    let n = polys[0].len();
+    assert_eq!(map.k.len(), polys.len() * n);
+    assert_eq!(map.root_weights.len(), samples.len() * 7);
+    let denom = sums[0] + sums[1] / 2_f64.sqrt() + sums[2] / 3_f64.sqrt();
+    let mut max_error = 0_f64;
+    for (i, row) in map.k.iter().enumerate() {
+        assert_eq!(row.len(), samples.len() * 7);
+        for (j, &x) in row.iter().enumerate() {
+            let mask = j % 7;
+            let w = 1. / f64::from(1 + mask.count_ones()).sqrt();
+            assert_eq!(map.root_weights[j].score, w.sqrt());
+            let expected = if i / n == j / 7 {
+                polys[i / n][i % n] * samples[j / 7][mask] * w / denom
+            } else {
+                0.
+            };
+            assert!(x.bounds[0] <= x.score && x.score <= x.bounds[1]);
+            max_error = max_error.max((x.score - expected).abs());
+        }
+    }
+    println!("maximum_entry_error {max_error:.17e}");
+    assert!(max_error <= 1e-10);
+}
+
+#[test]
+fn scalar_map() {
+    corner_map(
+        PHI,
+        &[&[
+            1., 2., 2., 2., 0., 4., 4., 0., 4., 0., 0., 0., 0., 0., 8., 0., 0., 0., 0., 0.,
+        ]],
+        &[[1., 3., 3., 9., 3., 9., 9.]],
+        [1., 27., 243.],
+    );
+}
+
+#[test]
+fn vector_map() {
+    corner_map(
+        A,
+        &[
+            &[1., 0., 2., 2., 0., 0., 0., 0., 0., 4.],
+            &[1., 2., 0., 2., 0., 0., 0., 0., 4., 0.],
+            &[1., 2., 2., 0., 0., 0., 0., 4., 0., 0.],
+        ],
+        &[
+            [1., 3., 3., 9., 1., 3., 3.],
+            [1., 3., 1., 3., 3., 9., 3.],
+            [1., 1., 3., 3., 3., 3., 9.],
+        ],
+        [1., 19., 99.],
+    );
+}
+
+#[test]
+fn interior_map() {
+    let cells = ring_cells();
+    let g = Graph::new(BOX, &cells).unwrap();
+    for attempt in [Attempt::First, Attempt::Second] {
+        let design = g.dyadic_design(id(0), PHI, attempt).unwrap();
+        assert!(matches!(
+            fit(&design),
+            Err(Refusal::Observations(Rank::InsufficientSurplus))
+        ));
+    }
+    let design = g.dyadic_design(id(0), PHI, Attempt::Last).unwrap();
+    let map = fit(&design).unwrap();
+    assert!(map.constraint.is_none());
+    assert_eq!(map.k.len(), 10);
+    let mut max_error = 0_f64;
+    for (i, row) in map.k.iter().enumerate() {
+        assert_eq!(row.len(), 12);
+        for j in 0..10 {
+            let mut observed = 0.;
+            for (k, entry) in row.iter().enumerate() {
+                let [x, y, z] = design.support().rows[k].displacement;
+                let basis = [
+                    1.,
+                    x,
+                    y,
+                    z,
+                    x * x / 2.,
+                    y * y / 2.,
+                    z * z / 2.,
+                    x * y,
+                    x * z,
+                    y * z,
+                ];
+                observed += entry.score * basis[j];
+            }
+            assert!(observed.is_finite());
+            let expected = if i == j { 1. } else { 0. };
+            max_error = max_error.max((observed - expected).abs());
+        }
+    }
+    println!("maximum_entry_error {max_error:.17e}");
+    assert!(max_error <= 1e-10);
+}
+
+#[test]
+fn deficient_map() {
+    let cells = plane_cells();
+    let design = Graph::new(BOX, &cells)
+        .unwrap()
+        .dyadic_design(id(0), PHI, Attempt::First)
+        .unwrap();
+    assert!(matches!(
+        fit(&design),
+        Err(Refusal::Observations(Rank::Deficient(6)))
+    ));
+}
+
+#[test]
+fn thin_map() {
+    let cells = thin_cells();
+    let design = Graph::new(BOX, &cells)
+        .unwrap()
+        .dyadic_design(id(0), PHI, Attempt::First)
+        .unwrap();
+    assert_eq!(design.rank(), Rank::Full(10));
+    match fit(&design) {
+        Err(Refusal::Reduced(a)) => assert_eq!(a.metrics.verdict, Verdict::RankRatio),
+        Err(other) => panic!("wrong rejection {other:?}"),
+        Ok(_) => panic!("thin map was admitted"),
+    }
 }

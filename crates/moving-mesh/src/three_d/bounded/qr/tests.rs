@@ -121,7 +121,15 @@ fn reduced(
                 .map(|x| D::from_f64(x).mul(&D::dyadic(denominator, 0)).unwrap());
             assert!(scaled[0].cmp(&goal).unwrap().is_le());
             assert!(scaled[1].cmp(&goal).unwrap().is_ge());
-            assert!((value.score - f64::from(numerator) / (denominator as f64)).abs() <= 1e-12);
+            let d = D::dyadic(denominator, 0);
+            let delta = D::from_f64(value.score)
+                .mul(&d)
+                .unwrap()
+                .sub(&goal)
+                .unwrap();
+            let abs = if delta.sign() < 0 { delta.neg() } else { delta };
+            let error = abs.mul(&D::dyadic(1_000_000_000_000, 0)).unwrap();
+            assert!(error.cmp(&d).unwrap().is_le());
         }
     }
     f
