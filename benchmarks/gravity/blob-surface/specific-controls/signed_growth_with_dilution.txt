@@ -1,0 +1,6 @@
+test_signed_growth_with_dilution (__main__.Specific.test_signed_growth_with_dilution) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

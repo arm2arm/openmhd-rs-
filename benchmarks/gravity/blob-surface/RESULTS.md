@@ -118,3 +118,44 @@ The driver used revision `0df7f1ac13` and the [per-case reader](spin_grid.py)
 used `63138040`. Raw ledgers remain in the individual REANA workspaces.
 Run `python3 -B compare_grid.py grid` here to check the receipts
 and [signed comparison](grid/summary.json) from the reduced records.
+
+## Why the measured rotation changes sign on refinement
+
+**The largest change is in angular momentum crossing the boundary.**
+With gravity on and 32 steps, the two grids differ by 4.8361 percentage
+points in the change of specific angular momentum. The surface term
+adds 7.2733 points and the change in mass subtracts 3.9714. The
+cell-centre lever arms add 1.5496 points. The direct gravitational
+torque contributes only −0.0154 points. Gravity also affects the
+flow through the surface, so its total effect cannot be inferred
+from its direct torque.
+
+This post hoc reduction of the original twelve histories uses the
+same cube and endpoints. Write j = Lz/M. Divide each signed increment
+in Lz by M₁j₀ and subtract the net inward mass divided by M₁. The
+result is exactly j₁/j₀ − 1. The mass term includes both directions
+of transport. The lever-arm term shifts the momentum applied at each
+incident face to the discrete cell centre. It includes internal faces.
+
+| Gravity | Grid | Boundary | Lever arms | Direct torque | Mass | Change in j |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| On | 8³ | +7.5284 | −2.2350 | +0.0075 | −5.5848 | −0.2840% |
+| On | 16³ | +14.8017 | −0.6854 | −0.0080 | −9.5562 | +4.5520% |
+| Off | 8³ | −3.9083 | −0.6170 | 0 | +0.7819 | −3.7434% |
+| Off | 16³ | −0.6834 | −0.1264 | 0 | +0.1967 | −0.6130% |
+
+Entries are percentage-point contributions at 32 steps. The largest
+closure error across all histories was 8.27 × 10⁻¹⁶ in fractional
+units. The largest difference of any normalized term under spin
+reversal was 2.78 × 10⁻¹⁷. The initial j for positive spin is
+0.00328234 at 8³ and 0.00360316 at 16³. Sampling the same velocity
+profile at different centroids changes the initial discrete moment.
+The surface term includes the full numerical momentum flux. It does
+not isolate magnetic stress or establish a converged braking rate.
+
+Run `python3 -B specific.py | cmp - grid/specific.json` in this
+directory to reproduce the [signed decomposition](grid/specific.json).
+The [reader](specific.py) first verifies the original comparison,
+input manifest and output hashes. All [three analytic controls](specific-controls/provenance.json)
+passed separately on REANA. They cover mass dilution, cancellation
+between moment terms and rejection of incomplete budgets.
