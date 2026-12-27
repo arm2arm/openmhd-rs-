@@ -154,3 +154,20 @@ These project limits apply to these two closed forms, a short hold and
 the specified walls. They do not establish an exact finite-loading
 solution at arbitrary stopping time, turbulent settling, Figure 4's
 normalization, horizontal box convergence or long-time stability.
+
+## Replay
+
+Save each test's full output as `<test_name>.txt` in one directory.
+The [replay](check.py) uses the Python 3.9 standard library. If
+`provenance.json` is present, it checks the archived digests, exact
+test arguments and return codes. Run the first command before advancing
+to the holds and the second after collecting all four logs.
+
+```sh
+python3 check.py --static rows
+python3 check.py rows
+```
+
+The replay checks the printed metrics and refinement independently.
+It relies on Rust's exit status for per-cell validity and timestep
+checks, since the logs contain aggregate measurements only.

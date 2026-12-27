@@ -630,7 +630,11 @@ On 8 December 2026 the owner scoped C03 to the scoped C02 (regular fixed or rigi
 
 The 12 December [Drift recovery](../tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
 passed the six checks on regular fixed and rigid-rest grids. The original
-method retains its failure record.
+method retains its failure record. For [#9](https://github.com/arm2arm/openmhd-rs-/issues/9),
+the [archived midplanes](../benchmarks/mhd-archive/README.md)
+supply blast and vortex measurements. The [inclined tube](../benchmarks/m2/inclined-tube/RESULTS.md)
+passed the short transport and joint boost controls at 16 × 16 × 32.
+Its discrete initial field has 84.95% of the continuum magnetic energy.
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 
@@ -786,6 +790,11 @@ faster but remains replicated, and this 64-plane test uses at most 64 ranks.
   A [count of the global solves](../benchmarks/m4/moving-bins/COST.md) shows that individual clocks can at best break even with a magnetic field, at any number of clocks. A speedup needs a local induction correction, which changes the method.
 - [x] Measure gas and particle work and periodic potential energy in a [shared-clock, fixed-grid control](../benchmarks/cosmology/coupled-box/RESULTS.md#static-force-and-gravitational-work).
 - [x] Qualify self-gravity for combined gas and particles on moving meshes, including work and potential energy. Closed by the owner on 23 December 2026 on the growing gravitational wave below. This covers small contrasts only, not collapse. The [fixed periodic prototype](../benchmarks/gravity/gas-blob/README.md) and [magnetized pair](../benchmarks/gravity/gas-blob/MAGNETIC.md) cover a limited source check. Accepting collapse remains gated on core MHD.
+  The [fixed-surface audit](../benchmarks/gravity/blob-surface/RESULTS.md)
+  for [#15](https://github.com/arm2arm/openmhd-rs-/issues/15) closes
+  the two measured mass, energy and angular momentum balances. The core
+  gained 6.40% in mass and 10.80% in magnetic energy. This initially
+  stationary gas supplies no evidence of a rotating outflow.
   The [growing gravitational wave](../benchmarks/m4/jeans-wave/README.md) of gas and particles passed its registered limits at 8³, 16³ and 32³, with and without a magnetic field, on cells that follow the gas or shear through it. At 32³ the largest wave error is 0.88% and the energy defect 0.064% of the potential energy released. Contrasts are small there, and force and gas share one clock.
   The [periodic point reference](../benchmarks/m4/adaptation/volume/work/force/README.md) measures the force and work of 64 particles on two saved paths through a moving contact. Fully opened TSC TreePM gave the lowest force error on 32³ and 64³ grids. The [live gas and particle comparison](../benchmarks/m4/adaptation/volume/work/force/live/README.md) passed all 12 short trajectories and exact restarts across a 27-cell contact. Refining the direct-force timestep reduced successive position and momentum differences by factors of 3.98 and 4.02. The full energy change still reached 3.95e-5 at H/4 with direct particle forces. The [source-by-source energy replay](../benchmarks/m4/adaptation/volume/work/force/live/budget/README.md) attributed 94.27% of that change to the gas response to particles.
   The [face transfer and entropy checks](../benchmarks/m4/adaptation/volume/work/force/live/transfer/README.md) reproduced all 12 trajectories including the accepted transfers through the contact. At direct H/4 the changing keys accounted for 0.00091% of absolute transport in the particle potential over the contact interval. A shared face potential reduced the energy discrepancy in an endpoint replay but decreased the resolved gas entropy in 52 of 56 intervals. Keep the existing kicks.
@@ -908,6 +917,9 @@ Validation outline. Its gates are frozen before runs:
 - [x] Steady shear, epicycles, hydrodynamic and magnetic waves and advection of a magnetic pattern across the radial edge on the affine lattice. The [measured budgets](../benchmarks/discs/magnetic-shear/README.md#measurements) include mass, momentum, mean field, energy, boundary work and two divergence operators. The independent face diagnostic is nonzero and decreases on the 3D ladder.
 - [x] [Linear gravitational instability](../benchmarks/discs/sheet-instability/RESULTS.md) in the adiabatic form of the Appendix A comparison. At 64² all four axisymmetric rates agree within 0.267%. The unmagnetised and magnetised leading waves pass the independent linear system and refinement tests.
 - [ ] Saturated hydrodynamic gravitoturbulence: the stress parameter α against the cooling-time energy-balance relation for $\gamma=5/3$ and 2, as in the paper's Fig. 1, and the mean $Q$. The paper describes fragmentation as stochastic and resolution dependent, so its boundary is a comparison only.
+  In [two short runs](../benchmarks/discs/sheet-stress/RESULTS.md),
+  energy drawn from storage supplied 89% and 79% of cooling. Neither
+  reached a stationary state.
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
 
 **Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
