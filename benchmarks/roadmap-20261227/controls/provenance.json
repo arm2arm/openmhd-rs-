@@ -1,0 +1,101 @@
+{
+  "revision": "8c7f8e7077398be22b2113ab3993152c188eddf8",
+  "runs": {
+    "campaign": {
+      "archived_sha256": "0b4e547f07ce1712dc9f45ed9b5dd8f5921d96cd6f198798abdfaeababe8bc78",
+      "args": [
+        "python3",
+        "-B",
+        "test_verify.py",
+        "Evidence.test_campaign",
+        "-v"
+      ],
+      "command_sha256": "8c2c8651db7f654c7fb14d60c5846981dc821ad2cb81c1b363ea04e03744378f",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:33:55 AM UTC 2026",
+      "group": "qvr27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_verify.py": "8afa22f52303f396409169ac34894d892920e80273c3ecd30c41354b5e75ea95",
+        "verify.py": "66a0eb49739c5d83afb55e2a8cad00b0376812943a5d2c119e3deb43a9139e0d"
+      },
+      "memory": "1Gi",
+      "name": "om26-qvr27p-campaign.1",
+      "output_sha256": "0b4e547f07ce1712dc9f45ed9b5dd8f5921d96cd6f198798abdfaeababe8bc78",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:33:55 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "exact_python": {
+      "archived_sha256": "f63efd5f3dc4bdbebe8e56da4783b3d8d95ee73f068599abdc568992276d5573",
+      "args": [
+        "python3",
+        "-B",
+        "test_verify.py",
+        "Evidence.test_exact_python",
+        "-v"
+      ],
+      "command_sha256": "00c597eb35fe18264b407bb782adb2b11f3f7d23fb331276ad3f5bab2ce12a88",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:33:54 AM UTC 2026",
+      "group": "qvr27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_verify.py": "8afa22f52303f396409169ac34894d892920e80273c3ecd30c41354b5e75ea95",
+        "verify.py": "66a0eb49739c5d83afb55e2a8cad00b0376812943a5d2c119e3deb43a9139e0d"
+      },
+      "memory": "1Gi",
+      "name": "om26-qvr27p-exact-python.1",
+      "output_sha256": "f63efd5f3dc4bdbebe8e56da4783b3d8d95ee73f068599abdc568992276d5573",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:33:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "exact_rust": {
+      "archived_sha256": "4eddc5a68991d9376f56ad15af99f0d0e0c1010893791f4e33ce9a663ff92126",
+      "args": [
+        "python3",
+        "-B",
+        "test_verify.py",
+        "Evidence.test_exact_rust",
+        "-v"
+      ],
+      "command_sha256": "682e6d88e82c2e32a3b3c62bba139492c599592240976dbec0c15cfb76fb6a27",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:33:57 AM UTC 2026",
+      "group": "qvr27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "test_verify.py": "8afa22f52303f396409169ac34894d892920e80273c3ecd30c41354b5e75ea95",
+        "verify.py": "66a0eb49739c5d83afb55e2a8cad00b0376812943a5d2c119e3deb43a9139e0d"
+      },
+      "memory": "1Gi",
+      "name": "om26-qvr27p-exact-rust.1",
+      "output_sha256": "4eddc5a68991d9376f56ad15af99f0d0e0c1010893791f4e33ce9a663ff92126",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:33:56 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
