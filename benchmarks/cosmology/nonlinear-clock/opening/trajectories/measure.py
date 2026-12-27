@@ -10,7 +10,8 @@ import numpy as np
 
 import driver as d
 from driver import require
-from receipts import inventory, prerequisites, read, soft
+from receipts import inventory, prerequisites, read
+import review as soft
 
 old = soft.old
 

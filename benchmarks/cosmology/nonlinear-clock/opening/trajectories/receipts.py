@@ -7,7 +7,6 @@ from driver import BASE, HERE, require
 
 PRIOR = BASE / "softening/trajectories"
 sys.path[:0] = [str(PRIOR), str(HERE.parent)]
-import review as soft
 import review_opening as static
 
 CONTROLS = ("inventory", "shared_direct", "synchronization", "force", "clock",
@@ -21,6 +20,7 @@ def read(path):
 
 
 def prerequisites():
+    import review as soft
     static_report = HERE.parent/"results.json"
     previous = PRIOR/"results.json"
     pins = dict(static=d.early.digest(static_report), trajectories=d.early.digest(previous))
@@ -50,10 +50,37 @@ def prerequisites():
     pins["controls"] = d.early.digest(controls/"provenance.json")
     require(pins["controls"] == "55f0b1375e1af6f4ca5533ec50bbb31eb729c669a7c5732a69ae23ec99e9a823",
             "changed control manifest")
+    require(launch()["prerequisites"] == pins, "launch preflights")
     return pins, direct
 
 
+def launch():
+    """Rebuild the expected commands from the original executable and source hashes."""
+    path = HERE/"launch.json"
+    require(d.early.digest(path) == "a0291ed663a0338f66b26303ae72982fec26bd9b3a0b71a55d8cec94a1289379",
+            "changed launch manifest")
+    data = read(path)
+    require(data["schema"] == "openmhd-c1-opening-launch-v1" and data["revision"] == d.late.REVISION
+            and data["protocol"] == d.early.digest(HERE/"PROTOCOL.md") and set(data["runs"]) == set(d.CASES)
+            and data["prerequisites"] == dict(controls=d.early.digest(HERE/"controls/provenance.json"),
+                                               static=d.early.digest(HERE.parent/"results.json"),
+                                               trajectories=d.early.digest(PRIOR/"results.json")),
+            "launch sources")
+    for key, job in data["runs"].items():
+        # Staging order determines the shell script digest. JSON key order does not.
+        inputs = {"solver": d.late.BINARY, "initial.csv": d.setup(key)[2]}
+        inputs.update({script.name: d.early.digest(script) for script in SCRIPTS})
+        require(job["inputs"] == inputs and job["args"] == ["python3", "-B", "driver.py", key]
+                and job["command_sha256"] == static.command_digest(job["args"], inputs, 8)
+                and job["image_sha256"] == static.IMAGE
+                and job["cpu"] == job["threads"] == 8 and job["memory"] == "20Gi"
+                and job["name"] == f"om26-{GROUPS[d.stage(key)]}-{key}.1", f"{key} staging")
+    return data
+
+
 def inventory(stage):
+    import review as soft
+    jobs = launch()["runs"]
     folder = HERE/stage
     meta = read(folder/"provenance.json")
     previous = read(PRIOR/"rows/provenance.json")
@@ -62,14 +89,13 @@ def inventory(stage):
     require(set(meta["runs"]) == {k for k in d.CASES if d.stage(k) == stage}, "case inventory")
     records = {}
     for key, job in meta["runs"].items():
-        # The launcher writes the solver and input first, before the Python sources.
-        inputs = {"solver": d.late.BINARY, "initial.csv": d.setup(key)[2]}
-        inputs.update({script.name: d.early.digest(script) for script in SCRIPTS})
-        require(job["inputs"] == inputs and job["args"] == ["python3", "-B", "driver.py", key]
-                and job["command_sha256"] == static.command_digest(job["args"], inputs, 8)
-                and job["image_sha256"] == static.IMAGE
-                and job["cpu"] == job["threads"] == 8 and job["memory"] == "20Gi"
-                and job["group"] == GROUPS[stage] and job["name"] == f"om26-{GROUPS[stage]}-{key}.1",
-                f"{key} staging")
+        require(job["group"] == GROUPS[stage] and all(job[k] == v for k, v in jobs[key].items()
+                                                    if k != "created_utc"), f"{key} receipt")
         records[key] = d.receipt(key, json.loads(soft.archived_stdout(folder, key, job)))
     return records
+
+
+if __name__ == "__main__":
+    jobs = launch()["runs"]
+    print(json.dumps({stage: sorted(j["name"] for key, j in jobs.items() if d.stage(key) == stage)
+                      for stage in GROUPS}, indent=2))

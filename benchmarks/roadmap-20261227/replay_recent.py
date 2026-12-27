@@ -120,6 +120,32 @@ def matched():
     return {"matched_bands_32_and_64": counts, "early_controls": len(starts), "compact_clocks": compact}
 
 
+def particle_clocks():
+    """Check ID-matched output hashes. Native catalogues are needed to recompute the norms."""
+    root = COSMOLOGY/"nonlinear-clock"
+    folder = root/"particle-clocks"
+    jobs = json.loads(run(root/"opening/trajectories", ["receipts.py"]))
+    require(len(jobs["early"]) == 6 and len(jobs["late"]) == 10, "opening trial matrix")
+    archive = ROOT/"tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46"
+    digest = lambda path: sha256(path.read_bytes()).hexdigest()
+    data = json.loads((folder/"three.json").read_bytes())
+    require(digest(folder/"three.json") == "bb3e81f1b61dcc6dbfc396aea6d8e92c8ca380d81791d0d2ad7c3a9eeb58d2f2"
+            and digest(folder/"displacement.png") == "8c8dcf18aee5093a1926cbe7d26de4a91f17956a65b1c4d94c635062941fb8ad"
+            and data["controls"] == digest(folder/"controls/provenance.json")
+            and data["launch"] == digest(archive/"launch.json") and data["particles"] == 64**3
+            and set(data["histories"]) == {"coarse", "fine", "local"}, "particle clock scope")
+    for key, evidence in data["histories"].items():
+        case = archive/"clocks"/key
+        meta = json.loads((case/"verified.json").read_bytes())
+        raw = case/"progress.json"
+        row = json.loads(raw.read_bytes())
+        require(meta["name"] == evidence["workflow"]
+                and meta["output_sha256"] == digest(raw) == evidence["output"]
+                and [row["files"][f"particles-{i:04}.csv"] for i in range(4)] == evidence["snapshots"]
+                and row["epochs"][1:] == [e["scale_factor"] for e in data["epochs"]], key+" ID comparison")
+    return dict(particle_snapshots=9, native_norms_recomputed=False, opening_launches=sum(map(len, jobs.values())))
+
+
 def heating():
     result = reproduce(GAS, ["refinement.py", "--portable", "refinement"],
                        "refinement/linux-audit.txt", False)
@@ -1387,7 +1413,8 @@ if __name__ == "__main__":
     parser.add_argument("--material-paths", action="store_true",
                         help="also integrate both force quadratures on every material step")
     args = parser.parse_args()
-    print(json.dumps(dict(receipts=verify(), sheet=sheet(), matched=matched(), heating=heating(),
+    print(json.dumps(dict(receipts=verify(), sheet=sheet(), matched=matched(), particle_clocks=particle_clocks(),
+                          heating=heating(),
                           diagnostics=diagnostics(), entropy=entropy(), rotation=rotation(),
                           stage_limits=limits(), softening_report=softening(), dyadic=dyadic(),
                           trace=trace(), magnetic_screen=magnetic_screen(), volume=volume(args.volume_fft),

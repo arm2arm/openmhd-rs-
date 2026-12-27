@@ -107,7 +107,10 @@ passed. The halo counts stayed fixed even as membership changed.
 At all three evolved epochs,
 [tightening the opening](../cosmology/nonlinear-clock/opening/RESULTS.md)
 reduced force errors for both multipole orders. The initial walk
-accepted no groups. The [active import study](../cosmology/treepm/distributed/active-imports/RESULTS.md)
+accepted no groups. The [shared-clock opening comparison](../cosmology/nonlinear-clock/opening/trajectories/PROTOCOL.md)
+uses six early controls and ten late restarts on the two finer clocks.
+Its [launch record](../cosmology/nonlinear-clock/opening/trajectories/launch.json)
+binds all 16 commands to those starting states. The [active import study](../cosmology/treepm/distributed/active-imports/RESULTS.md)
 measures transferred particle counts on simulated ranks. It provides
 no cluster timing. The [stricter inventory checks](../cosmology/nonlinear-clock/HISTORY.md#inventory-controls-on-27-december-2026-utc)
 preserve the original power and halo decisions. All five
@@ -391,6 +394,9 @@ the error magnitudes. The compact clock replay reads the coarse, local,
 fine and mesh ledgers and verifies their four receipts separately from the manifest inventory.
 Full native gravity
 packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
+The compact check also binds the [three-history particle differences](../cosmology/nonlinear-clock/particle-clocks/RESULTS.md)
+to the hashes of all nine output catalogues and verifies the 16
+opening commands. Recomputing the percentiles requires native files.
 The static cloud's difference between two quadrature estimates
 changed by up to 4.45 × 10⁻¹⁶ between Python versions. The archive
 comparison allows two floating-point steps at unity for this
