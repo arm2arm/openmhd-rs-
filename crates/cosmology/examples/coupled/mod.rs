@@ -359,6 +359,13 @@ pub(super) struct Setup {
 
 impl Setup {
     pub(super) fn parse(args: &[String]) -> Result<(Self, &[String])> {
+        Self::parse_clock(args, None)
+    }
+
+    fn parse_clock<'a>(
+        args: &'a [String],
+        common: Option<&dyn CommonEpoch>,
+    ) -> Result<(Self, &'a [String])> {
         let [name, n, m, s, t, tail @ ..] = args else {
             return Err(
                 "expected CASE SIDE PM STEPS THETA [--softening EPS] [--face-work] [--checkpoint-steps K] [--stop-at-step J] [resume CHECKPOINT]".into(),
@@ -393,9 +400,19 @@ impl Setup {
             theta: t.parse()?,
             softening,
         };
+        // A registered common epoch uses the count for the entire reference
+        // expansion only as a denominator. The fresh stop below must match
+        // its exact, much shorter execution budget. All other runs and
+        // checkpoint readers keep the full-history limit.
+        let bounded_trial = setup.case == Case::Crossing
+            && setup.face_work
+            && setup.softening == 1. / 16.
+            && setup.side == 16
+            && matches!(setup.steps, 6144 | 12288)
+            && common.and_then(|c| c.last_step(setup.side, setup.steps)) == Some(setup.steps / 192);
         if !matches!(setup.side, 4 | 8 | 16 | 32 | 64)
             || !matches!(setup.pm, 32 | 48 | 64 | 96 | 128)
-            || !(1..=4096).contains(&setup.steps)
+            || (!(1..=4096).contains(&setup.steps) && !bounded_trial)
             || !(0.0..=0.5).contains(&setup.theta)
         {
             return Err("unsupported coupled controls".into());
@@ -588,7 +605,11 @@ pub(crate) fn run_in(
     mut trace: impl std::io::Write,
 ) -> Result<()> {
     exec.agree(args.join("\0").as_bytes())?;
-    let (mut setup, tail) = Setup::parse(args)?;
+    let common = exec.common_epoch();
+    let (mut setup, tail) = match common {
+        Some(ledger) => Setup::parse_clock(args, Some(ledger))?,
+        None => Setup::parse(args)?,
+    };
     setup.face = exec.reconstruction();
     setup.gravity = exec.gravity();
     if setup.gravity != Gravity::TreePm && (setup.case != Case::Crossing || !setup.face_work) {
@@ -598,7 +619,6 @@ pub(crate) fn run_in(
     if first_only && tail != ["--stop-at-step", "1"] {
         return Err("unrestartable trial requires a fresh first step".into());
     }
-    let common = exec.common_epoch();
     if let Some(record) = common {
         let target = record.last_step(setup.side, setup.steps);
         if setup.gravity != Gravity::PairedLayer
@@ -676,6 +696,22 @@ mod tests {
         assert!(norm(impulse(&p[..n], &v[..n])) > 1e-8);
         assert!(norm(impulse(&p, &v)) < 2e-13);
         Ok(())
+    }
+
+    #[test]
+    fn ordinary_clocks_keep_the_full_history_limit() {
+        for steps in [0, 1, 4096, 4097, 6144, 12288, usize::MAX] {
+            let args = [
+                "crossing",
+                "16",
+                "64",
+                &steps.to_string(),
+                "0",
+                "--face-work",
+            ]
+            .map(str::to_owned);
+            assert_eq!(Setup::parse(&args).is_ok(), (1..=4096).contains(&steps));
+        }
     }
 
     #[test]

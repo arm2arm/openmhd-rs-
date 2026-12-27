@@ -507,6 +507,12 @@ mod tests {
         check_fresh_clock("tail", 16)
     }
 
+    #[test]
+    fn coupled_driver_accepts_only_registered_subdivision_stops() -> Result<()> {
+        check_fresh_clock("fine32", 32)?;
+        check_fresh_clock("fine64", 64)
+    }
+
     fn check_fresh_clock(label: &str, steps: usize) -> Result<()> {
         let dir = directory(label)?;
         let path = dir.join("profile");

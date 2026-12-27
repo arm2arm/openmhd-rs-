@@ -64,3 +64,22 @@ largest signed contributions to each adjacent heat change. These
 diagnostics identify spatial contributions to a cancellation. A
 decrease of the global differences alone does not demonstrate a
 shock solution or determine a temporal order.
+
+## Driver correction before the second submission
+
+At `e71b16482c` the 35 controls passed, as did the processes for the
+two eight- and two sixteen-step cases. The other four jobs stopped
+before their first step with `unsupported coupled controls`. The
+general parser rejected any reference count above 4096 before
+consulting the trial's registered stop. Retain all eight records.
+They do not form a complete numerical comparison.
+
+For the corrected submission, keep the numerical method and all
+criteria unchanged. The two higher denominators are available only
+for this 16³ common-epoch trial. Recheck all earlier controls and
+add the ordinary full-history limit test and both high-denominator
+execution checks in the coupled driver. Verify rejection of a wrong
+stop, full rule, checkpoint request and restart. Require all preflight
+jobs to pass and rerun all eight cases on a single new build. Require
+the four previously completed histories to match in **both** streams
+byte for byte. Preserve the earlier launch failures separately.
