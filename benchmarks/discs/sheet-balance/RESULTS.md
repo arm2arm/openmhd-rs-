@@ -81,3 +81,43 @@ recomputes every field of that window independently. The JSON includes
 the complete γ = 5/3 reduction, the γ = 2 prefix, component rates and
 quadrature comparisons. Successful replay confirms the recorded stop.
 It provides no release arguments and leaves the original gate unchanged.
+
+## Stage-by-stage replay through Ωt = 4
+
+The [replay](STAGES.md) identifies the largest term in the failed
+window. For γ = 2, the contrast-dependent blend of the Riemann flux
+with the more diffusive flux contributed **61.0%** of the original
+residual. All four face terms together contributed 99.59%. Finer
+sampling of cell-centred stress alone would miss almost all of the
+difference. The table gives signed contributions per unit area and
+time, with the original residual on the last line.
+
+| Contribution in [3,4] | γ = 2 | γ = 5/3 |
+| --- | ---: | ---: |
+| Limited advective traces minus cell Reynolds power | +3.73085e−4 | +4.02758e−4 |
+| Oblique pressure flux | −2.74379e−5 | −1.92239e−5 |
+| Riemann flux minus both trace terms | +5.38239e−4 | +5.48263e−4 |
+| Applied flux minus Riemann flux | +1.39981e−3 | +5.61798e−4 |
+| Reynolds time sampling | +8.70448e−6 | +1.01176e−5 |
+| Viscous time sampling | −1.27886e−7 | −1.19258e−7 |
+| Gravity time sampling | +7.16734e−7 | +5.20229e−8 |
+| Change in gravity work defect | +8.15962e−8 | +7.37576e−8 |
+| Residual | +2.29307e−3 | +1.50372e−3 |
+
+Both [REANA runs](stages/provenance.json) used revision `8c164c8b93`.
+All 1,536 stage identities held. The largest single-step energy
+residual after accounting for the actual flux was 3.36 × 10⁻¹⁶ or
+less. The observer and the uninstrumented stepper produced identical
+native bytes after each of 256 steps per case. Every one of the
+65 saved stress rows per case matched the earlier run exactly.
+
+**The registered cross-build checkpoint comparison failed** for both
+cases. I specified an invalid expectation in the diagnostic plan.
+The [checkpoint writer](../../../crates/mhd-vector-pot/src/shearing/checkpoint.rs)
+includes the executable fingerprint in the image. The old and new
+binaries differ. Agreement of the printed samples cannot prove that
+every unprinted state word agreed across builds. The [reader](stages.py)
+retains this failure, emits the [complete signed ledger](stages/summary.json)
+and exits 1. Run `python3 -B stages.py stages` from this directory.
+The physical stress criterion remains failed. The observed face
+contribution cannot be counted as physical turbulent stress.

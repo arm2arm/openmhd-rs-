@@ -105,3 +105,7 @@ or smaller. Doubling the number of positive modes changed the cumulative
 contributions by less than 9.81 × 10⁻¹⁴. Allow floating-point roundoff
 across Fourier library builds. Successful reduction verifies the
 historical measurements. All physical failures stay in force.
+
+All seven [independent REANA tests](rows/provenance.json) passed on
+27 December 2026 UTC. They include a known Mach-two jump under
+reflection and boosts and rejection of an unresolved pressure drop.

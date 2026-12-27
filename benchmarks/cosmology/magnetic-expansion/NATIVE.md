@@ -65,3 +65,21 @@ thread, 2 GiB and single-threaded BLAS. Check executable digests.
 Use `./solver NAME --exact --nocapture`, retain the logs as
 `native/NAME.txt` and record their hashes and job identifiers.
 Run `python3 -B native.py native` from this directory.
+
+## First native comparison on 27 December 2026 UTC
+
+All five [REANA jobs](native/provenance.json) completed successfully
+on revision `c0fdf4e749`. The external waveform comparison **failed**.
+The field differed from the reset trajectory by 1.60250 × 10⁻⁸ of
+the analytic RMS, above 10⁻⁸. The velocity change was 6.37815 × 10⁻⁹.
+The [replay](native.py) emits the [complete report](native/summary.json)
+and exits 1. Both wave errors relative to the analytic solution stayed
+below 0.00032. The largest change in the per-step diagnostic rows was
+7.84 × 10⁻¹⁴. None of these other checks replaces the failed comparison.
+
+Both native strips restarted at step 8 and exactly reproduced the next
+eight checkpoints. The nonuniform source test preserved pressure to
+2.23 × 10⁻¹⁶ relative and Bc to 1.12 × 10⁻¹⁶ absolute. Its inverse
+returned the signed work to within 10⁻¹⁷ of zero. The short independent
+restart budget closed to 1.39 × 10⁻¹⁶. The homogeneous strip retained
+zero transverse field and zero on all three divergence diagnostics.

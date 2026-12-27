@@ -110,13 +110,17 @@ def replay(directory, name, gamma, meta):
             line = next(lines)
             require(re.fullmatch(f'STATE {step // 64} [0-9a-f]{{64}}', line), 'checkpoint syntax')
             if step == 128:
-                require(line in old, 'checkpoint changed from original trajectory')
+                # The native image embeds the executable fingerprint. Retain the
+                # failed cross-build condition while reducing all powers.
+                same_checkpoint = line in old
     require(list(lines) == ['END 4'], 'missing or trailing data')
     windows = [window(rows[j*16:j*16+17], edges[j*64:j*64+65], stages[j*192:j*192+192], gamma)
                for j in range(4)]
     require((abs(windows[-1]['original_ratio']) >= 0.1) == (name == 'g2'),
             'changed original [3,4] decision')
-    return dict(max_step_error=max(errors), stages=len(stages), windows=windows)
+    return dict(max_step_error=max(errors), stages=len(stages), windows=windows,
+                original_checkpoint_match=same_checkpoint,
+                identical_printed_samples=rows == reference[:len(rows)])
 
 
 if __name__ == '__main__':
@@ -126,4 +130,6 @@ if __name__ == '__main__':
     receipts()
     record = json.loads((folder / 'provenance.json').read_text())
     output = {name: replay(folder, name, gamma, record) for name, gamma in pilot.PILOTS.items()}
+    output['passed'] = all(row['original_checkpoint_match'] for row in output.values())
     print(json.dumps(output, indent=2, allow_nan=False))
+    raise SystemExit(int(not output['passed']))

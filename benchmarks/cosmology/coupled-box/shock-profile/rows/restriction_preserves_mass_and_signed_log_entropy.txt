@@ -1,0 +1,6 @@
+test_restriction_preserves_mass_and_signed_log_entropy (__main__.TestProfileReplay.test_restriction_preserves_mass_and_signed_log_entropy) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

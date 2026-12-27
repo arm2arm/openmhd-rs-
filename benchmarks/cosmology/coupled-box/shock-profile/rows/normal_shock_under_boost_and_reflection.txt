@@ -1,0 +1,6 @@
+test_normal_shock_under_boost_and_reflection (__main__.TestProfileReplay.test_normal_shock_under_boost_and_reflection) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

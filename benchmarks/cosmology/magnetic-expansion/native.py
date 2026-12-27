@@ -58,7 +58,7 @@ def comparison(directory, case, original):
     report.update(resumed_steps=len(resumed), max_row_change=delta)
     if wave:
         changes = list(map(relative_difference, wave[0], baseline[0], baseline[1]))
-        require(report['wave_pass'] and max(changes) < 1e-8, 'changed waveform')
+        report['comparison_pass'] = report['wave_pass'] and max(changes) < 1e-8
         report['relative_changes'] = changes
     else:
         trans = [v for _, v in records(path, case, ('TRANSVERSE ',))]
@@ -75,4 +75,6 @@ if __name__ == '__main__':
     output = dict(controls=sources(folder),
                   uniform=comparison(folder, 'native_homogeneous', 'homogeneous_expansion'),
                   wave=comparison(folder, 'native_alfven_8', 'alfven_8'))
+    output['passed'] = output['wave']['comparison_pass']
     print(json.dumps(output, indent=2, allow_nan=False))
+    raise SystemExit(int(not output['passed']))

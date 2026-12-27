@@ -1,0 +1,229 @@
+{
+  "revision": "14f66e15bc8aa3a0387b6a776c9391e768093fe9",
+  "runs": {
+    "fold_and_measured_reversal_are_separate": {
+      "archived_sha256": "4cd1ae661218a13c2ed5c5f8b34a9b6f6819214fdd43c55328977e771123b5c9",
+      "args": [
+        "python3",
+        "-B",
+        "test_profile_replay.py",
+        "TestProfileReplay.test_fold_and_measured_reversal_are_separate",
+        "-v"
+      ],
+      "command_sha256": "dfbadd170b190eafa4ca5921db4471b317b554d8a345048dfc01775b399b38f4",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:42:45 AM UTC 2026",
+      "group": "shkdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profile_replay.py": "7b627d714c3a895fe85efb86bb1af03603ccb80c702e7893c78f764b6e887a0a",
+        "test_profile_replay.py": "5ed83e9bf9eb8427e47fa3920e50ccbf36a9c73465acb386aec190ef733d39cf"
+      },
+      "memory": "1Gi",
+      "name": "om26-shkdec27-fold-and-measured-reversal-are-separate.1",
+      "output_sha256": "4cd1ae661218a13c2ed5c5f8b34a9b6f6819214fdd43c55328977e771123b5c9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:42:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "independent_jump_conditions": {
+      "archived_sha256": "16d0856baa74d0f188ea76f8893fd2f150eadf5e8079e4a6a7a60fcf1381210b",
+      "args": [
+        "python3",
+        "-B",
+        "test_profile_replay.py",
+        "TestProfileReplay.test_independent_jump_conditions",
+        "-v"
+      ],
+      "command_sha256": "703095af8a003d970ac1d8f77145cc69351262a00caeb92588b5ffe673c9bbe6",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:42:31 AM UTC 2026",
+      "group": "shkdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profile_replay.py": "7b627d714c3a895fe85efb86bb1af03603ccb80c702e7893c78f764b6e887a0a",
+        "test_profile_replay.py": "5ed83e9bf9eb8427e47fa3920e50ccbf36a9c73465acb386aec190ef733d39cf"
+      },
+      "memory": "1Gi",
+      "name": "om26-shkdec27-independent-jump-conditions.1",
+      "output_sha256": "16d0856baa74d0f188ea76f8893fd2f150eadf5e8079e4a6a7a60fcf1381210b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:42:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "isentropic_compression_has_no_entropy_jump": {
+      "archived_sha256": "97afaddd665c49852494d7ec8ecc7a24a2f3abc3a78fe80c8818ad0e2ac0c273",
+      "args": [
+        "python3",
+        "-B",
+        "test_profile_replay.py",
+        "TestProfileReplay.test_isentropic_compression_has_no_entropy_jump",
+        "-v"
+      ],
+      "command_sha256": "65bc6dc6cdf25d43815f00768f15712fa837d669210541f32fc0a292a1c61927",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:42:38 AM UTC 2026",
+      "group": "shkdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profile_replay.py": "7b627d714c3a895fe85efb86bb1af03603ccb80c702e7893c78f764b6e887a0a",
+        "test_profile_replay.py": "5ed83e9bf9eb8427e47fa3920e50ccbf36a9c73465acb386aec190ef733d39cf"
+      },
+      "memory": "1Gi",
+      "name": "om26-shkdec27-isentropic-compression-has-no-entropy-jump.1",
+      "output_sha256": "97afaddd665c49852494d7ec8ecc7a24a2f3abc3a78fe80c8818ad0e2ac0c273",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:42:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "no_plateau_cannot_be_a_measured_shock": {
+      "archived_sha256": "eff8f0d486057201cf6c607ce99b43051ab6f807eeb50891c706de2b53383d3b",
+      "args": [
+        "python3",
+        "-B",
+        "test_profile_replay.py",
+        "TestProfileReplay.test_no_plateau_cannot_be_a_measured_shock",
+        "-v"
+      ],
+      "command_sha256": "d5d7cf7eee9daa80dea086347360c8ea6daabe984e5b31f25a8c18706fbd65b7",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:42:35 AM UTC 2026",
+      "group": "shkdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profile_replay.py": "7b627d714c3a895fe85efb86bb1af03603ccb80c702e7893c78f764b6e887a0a",
+        "test_profile_replay.py": "5ed83e9bf9eb8427e47fa3920e50ccbf36a9c73465acb386aec190ef733d39cf"
+      },
+      "memory": "1Gi",
+      "name": "om26-shkdec27-no-plateau-cannot-be-a-measured-shock.1",
+      "output_sha256": "eff8f0d486057201cf6c607ce99b43051ab6f807eeb50891c706de2b53383d3b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:42:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "normal_shock_under_boost_and_reflection": {
+      "archived_sha256": "818f8fa773b2a5f2edaa3f5869518d611327a6acb25b786a9d430a38e2466d02",
+      "args": [
+        "python3",
+        "-B",
+        "test_profile_replay.py",
+        "TestProfileReplay.test_normal_shock_under_boost_and_reflection",
+        "-v"
+      ],
+      "command_sha256": "840843d8a67e925a70824ef99915c0b262807b1eedcffdab29837f9ce6444e08",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:42:40 AM UTC 2026",
+      "group": "shkdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profile_replay.py": "7b627d714c3a895fe85efb86bb1af03603ccb80c702e7893c78f764b6e887a0a",
+        "test_profile_replay.py": "5ed83e9bf9eb8427e47fa3920e50ccbf36a9c73465acb386aec190ef733d39cf"
+      },
+      "memory": "1Gi",
+      "name": "om26-shkdec27-normal-shock-under-boost-and-reflection.1",
+      "output_sha256": "818f8fa773b2a5f2edaa3f5869518d611327a6acb25b786a9d430a38e2466d02",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:42:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reject_inconsistent_pressure_or_entropy": {
+      "archived_sha256": "3d95189d9e840d4ad93c89057bef76e95c77de6361c6daf989ec0a418b74ef0d",
+      "args": [
+        "python3",
+        "-B",
+        "test_profile_replay.py",
+        "TestProfileReplay.test_reject_inconsistent_pressure_or_entropy",
+        "-v"
+      ],
+      "command_sha256": "a906a5bee8fcd512e001b85260bdbb6593fcd69252fae22bdd419b6269762c08",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:42:42 AM UTC 2026",
+      "group": "shkdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profile_replay.py": "7b627d714c3a895fe85efb86bb1af03603ccb80c702e7893c78f764b6e887a0a",
+        "test_profile_replay.py": "5ed83e9bf9eb8427e47fa3920e50ccbf36a9c73465acb386aec190ef733d39cf"
+      },
+      "memory": "1Gi",
+      "name": "om26-shkdec27-reject-inconsistent-pressure-or-entropy.1",
+      "output_sha256": "3d95189d9e840d4ad93c89057bef76e95c77de6361c6daf989ec0a418b74ef0d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:42:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "restriction_preserves_mass_and_signed_log_entropy": {
+      "archived_sha256": "39387dfcab0d5802c0f2c957eaf865f7f8c48ababc1a23ae9102e7bac37af25a",
+      "args": [
+        "python3",
+        "-B",
+        "test_profile_replay.py",
+        "TestProfileReplay.test_restriction_preserves_mass_and_signed_log_entropy",
+        "-v"
+      ],
+      "command_sha256": "e7c9c4c4515cd2c5ff5f06989a9280e208fc7a1ab3370e33fee81a8b36732c9a",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:42:34 AM UTC 2026",
+      "group": "shkdec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "profile_replay.py": "7b627d714c3a895fe85efb86bb1af03603ccb80c702e7893c78f764b6e887a0a",
+        "test_profile_replay.py": "5ed83e9bf9eb8427e47fa3920e50ccbf36a9c73465acb386aec190ef733d39cf"
+      },
+      "memory": "1Gi",
+      "name": "om26-shkdec27-restriction-preserves-mass-and-signed-log-entropy.1",
+      "output_sha256": "39387dfcab0d5802c0f2c957eaf865f7f8c48ababc1a23ae9102e7bac37af25a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:42:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
