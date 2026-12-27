@@ -325,6 +325,15 @@ impl Fill<'_> {
 
 fn fill(sites: &mut Vec<Vec3>, width: f64, limit: usize) -> Result<(), GradedError> {
     let sizing = Sizing::new(sites, width)?;
+    fill_with(sites, width, limit, sizing)
+}
+
+fn fill_with(
+    sites: &mut Vec<Vec3>,
+    width: f64,
+    limit: usize,
+    sizing: Sizing,
+) -> Result<(), GradedError> {
     let mut fill = Fill {
         sites,
         sizing,
