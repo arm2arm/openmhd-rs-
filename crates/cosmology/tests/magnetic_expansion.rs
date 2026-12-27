@@ -1,6 +1,6 @@
 //! Isolated C2 controls. See benchmarks/cosmology/magnetic-expansion/PROTOCOL.md.
-//! Only the source split lives here. The cosmological clock, energy closure,
-//! shared-face curl and coupled flux update are the production operators.
+//! Preserve the original reconstruction split as a control for the native
+//! fixed-mesh source. Both use the same clock, curl and coupled flux update.
 
 use cosmology::{EntityId, FlatLambdaCdm};
 use galaxy_types::CellId;
@@ -187,6 +187,46 @@ fn run(n: usize, steps: usize, amplitude: f64) -> Result<()> {
 }
 
 fn run_strip(strip: Strip, steps: usize, amplitude: f64) -> Result<()> {
+    compare_source(strip, steps, amplitude, false)
+}
+
+fn native_step(
+    gas: &mut PeriodicMhd3,
+    a: f64,
+    mid: f64,
+    b: f64,
+    dt: f64,
+    work: &mut f64,
+) -> Result<f64> {
+    let mut source = |gas: &mut PeriodicMhd3, from: f64, to: f64| -> Result<()> {
+        let old = gas.primitives().to_vec();
+        let time = gas.time();
+        *work += gas.expand_fixed_mhd(from, to)?;
+        assert_eq!(gas.time(), time);
+        for (u, v) in old.iter().zip(gas.primitives()) {
+            assert!((v.pressure / u.pressure - 1.).abs() < 1e-10);
+            for (x, y) in u.magnetic.into_iter().zip(v.magnetic) {
+                assert!((y / to.sqrt() - x / from.sqrt()).abs() < 1e-11 * GUIDE);
+            }
+        }
+        Ok(())
+    };
+    source(gas, a, mid)?;
+    let cfl = dt / gas.timestep_limit();
+    assert!(cfl > 0. && cfl <= 1.);
+    gas.step(dt)?;
+    source(gas, mid, b)?;
+    Ok(cfl)
+}
+
+// Checkpoints are taken at a complete source–flux–source boundary.
+// The external expansion phase and accumulated work belong to the caller.
+fn image(gas: &PeriodicMhd3, a: f64, work: f64) -> Result<Vec<u8>> {
+    gas.checkpoint_bytes(&[a.to_le_bytes(), work.to_le_bytes()].concat())
+}
+
+fn compare_source(strip: Strip, steps: usize, amplitude: f64, native: bool) -> Result<()> {
+    let mut restarted = None;
     let n = strip.n;
     let background = FlatLambdaCdm::new(1., 1., 3. / (8. * PI))?;
     let mut gas = strip.initial(amplitude)?;
@@ -200,11 +240,38 @@ fn run_strip(strip: Strip, steps: usize, amplitude: f64) -> Result<()> {
         let dt = background.step_factors(a, b)?.1;
         // The middle of the *drift time* interval, not of the scale factors.
         let mid = (2. / (a.sqrt().recip() + b.sqrt().recip())).powi(2);
-        strip.source(&mut gas, a, mid, &mut work)?;
-        let cfl = dt / gas.timestep_limit();
-        assert!(cfl > 0. && cfl <= 1., "CFL ratio {cfl}");
-        gas.step(dt)?;
-        strip.source(&mut gas, mid, b, &mut work)?;
+        let cfl = if native {
+            let ratio = native_step(&mut gas, a, mid, b, dt, &mut work)?;
+            assert_eq!(gas.time(), tau + dt);
+            if j == steps / 2 {
+                let bytes = image(&gas, b, work)?;
+                let (copy, data) = PeriodicMhd3::from_checkpoint(&bytes)?;
+                assert_eq!(data.len(), 16);
+                let scale = f64::from_le_bytes(data[..8].try_into()?);
+                let saved = f64::from_le_bytes(data[8..].try_into()?);
+                assert!(image(&copy, scale, saved)? == bytes);
+                restarted = Some((copy, scale, saved));
+            } else if let Some((copy, scale, saved)) = &mut restarted {
+                assert_eq!(*scale, a);
+                let other = native_step(copy, *scale, mid, b, dt, saved)?;
+                *scale = b;
+                assert_eq!(other, ratio);
+                assert!(image(copy, *scale, *saved)? == image(&gas, b, work)?);
+                println!(
+                    "CONTINUE {j} {:.17e} {b:.17e} {:.17e}",
+                    copy.time(),
+                    *saved / volume
+                );
+            }
+            ratio
+        } else {
+            strip.source(&mut gas, a, mid, &mut work)?;
+            let ratio = dt / gas.timestep_limit();
+            assert!(ratio > 0. && ratio <= 1., "CFL ratio {ratio}");
+            gas.step(dt)?;
+            strip.source(&mut gas, mid, b, &mut work)?;
+            ratio
+        };
         a = b;
         tau += dt;
         assert!((tau - 2. * (START.sqrt().recip() - a.sqrt().recip())).abs() < 1e-13);
@@ -341,4 +408,14 @@ fn alfven_32_wide() -> Result<()> {
 #[test]
 fn alfven_32_wide_half_step() -> Result<()> {
     run_strip(Strip::with_side(32, 8), 128, EPS)
+}
+
+#[test]
+fn native_homogeneous() -> Result<()> {
+    compare_source(Strip::new(8), 16, 0., true)
+}
+
+#[test]
+fn native_alfven_8() -> Result<()> {
+    compare_source(Strip::new(8), 16, EPS, true)
 }

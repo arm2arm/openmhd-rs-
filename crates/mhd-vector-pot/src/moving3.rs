@@ -6,6 +6,7 @@ pub mod characteristic;
 mod checkpoint;
 pub use checkpoint::{ParentAssembly3, ParentWork3, StoredState3};
 pub mod event;
+mod expansion;
 mod fluid_motion;
 mod gauge_rates;
 pub use fluid_motion::MeshMotion3;
