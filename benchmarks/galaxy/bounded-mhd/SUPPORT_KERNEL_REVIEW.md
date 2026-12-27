@@ -78,3 +78,15 @@ executable digest with the preflight binding. No numerical verdict follows.
 The fit tree is unchanged from `92dfb616`. The two literal files and O1
 document match their inventory and freeze pins. The only other Rust
 change is the public module declaration in `three_d/mod.rs`.
+
+## Addendum · 27 December 2026 UTC
+
+**The corner hold is lifted for `0539e31fd8e44ac2d15d7d063fc9d77cf46d84c2`.**
+All eight isolated O1 controls may proceed on one immutable Linux release
+executable after its own successful preflight, one REANA workflow per
+exact test name. The kernel, registration, inputs and eight names are
+unchanged. [Lines 191–198](../../../crates/moving-mesh/tests/bounded_support.rs#L191-L198)
+retain the length check, require exact equality for all 27 dyadic terms
+and apply 1e−15 only to scalar P3 indices 10, 16 and 19. The revised test
+source SHA-256 is `7be72b581f7e323462288781ad4d2e12515533c3f4ff522e4e49fa18fb555618`.
+Source inspection only. No build, preflight or test was run in this review.
