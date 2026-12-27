@@ -1,0 +1,14 @@
+{
+  "build": {
+    "workflow": "oc3-laycostpre06aba4f-build.1",
+    "status": "finished",
+    "receipt": "Sun Dec 27 10:31:16 AM UTC 2026\nx86_64\nmax 100000\nba0423be59dd9def4d462dc8ddc5e00957bc267cbfa6b1a8efa106b6c83a7c7d  solver\nSun Dec 27 10:31:16 AM UTC 2026\nstatus 0\n",
+    "progress": "c262ef978f7e04e543eb2dc95670a3861120655150a85d9cb0084636cefff131  budget\n8589934592\n06aba4ff6bd5059b89ddc00c56ce7d5720ac9701\n924067b96e97a4745637b188d8c4f6c2d8bdcb3e744a43ec24e0e67643db7d56\nmodels::graded::readiness::layered_atmosphere_budget: test\nmodels::graded::tests::exhausting_the_site_budget_is_an_error: test\nmodels::graded::tests::envelope_matches_an_exhaustive_search: test\nmodels::graded::tests::boundary_between_bin_sizes_does_not_hide_conflicts: test\nverified\n"
+  },
+  "sites": {
+    "workflow": "oc3-laycost06aba4f-atmosphere.1",
+    "status": "failed",
+    "receipt": "Sun Dec 27 10:32:01 AM UTC 2026\nx86_64\nmax 100000\n33145f405a967d5a608cae388e5501c579b186774528f59985690435c524f732  solver\nSun Dec 27 10:32:42 AM UTC 2026\nstatus 101\n",
+    "progress": "c262ef978f7e04e543eb2dc95670a3861120655150a85d9cb0084636cefff131  budget\n8589934592\n\nrunning 1 test\ntest models::graded::readiness::layered_atmosphere_budget ... OPENMHD_LAYERED_BODIES 8d52ab3d96039b1982f536bf87d4eeedcc348fdbbc6b13b0c7c10cf336251867\nOPENMHD_LAYERED_GAS 5e9a8dcef111a2ec266bf0e64b4317a837472c71d153d11844f4cf50377efdfd\ndisc_sites 2181464\nbelow_half_original_mass_target 2148648\natmospheric_points_retained 999999\nREJECT Limit(\"atmospheric sites\", 999999)\n\nthread 'models::graded::readiness::layered_atmosphere_budget' (27) panicked at crates/galaxy-sim/src/models/graded/readiness.rs:57:9:\nno complete atmosphere\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nFAILED\n\nfailures:\n\nfailures:\n    models::graded::readiness::layered_atmosphere_budget\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 40.61s\n\n"
+  }
+}

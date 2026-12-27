@@ -79,3 +79,24 @@ SHA-256 of the accepted atmospheric sites, in insertion order, with
 little-endian binary64 x, y and z coordinates in the box chart. No
 Voronoi cells, magnetic reconstruction, gas update or galaxy integration
 are performed by this test.
+
+### First site budget result
+
+**Construction failed before the atmosphere was complete.** The
+[preflight and full receipt](layered/first-budget.json) at `06aba4ff`
+bind the two population digests to source and the actual release binary.
+The [workflow](layered/first-cost.sh) stopped with test status 101 when
+the generator attempted to add its millionth atmospheric site.
+
+<!-- replay: python3 atmosphere_report.py -->
+
+Of 2,181,464 disc sites, 2,148,648 (98.50%) are below half the original mass target.
+The original sizing rule stopped at 999,999 atmospheric sites. The fill was incomplete.
+
+The mass count does not measure actual removals. Neither volume condition
+can be evaluated without a mesh, and the step later resolves conflicts.
+It does show why a mass target inherited unchanged from the coarse disc
+needs a separate study of the survival of the layers. No Voronoi build,
+field measurement, hydro control or evolution followed this incomplete
+fill. The [separate volume-spacing test](VOLUME_GRADE.md) retains the
+same disc and hard construction limits.
