@@ -3,6 +3,8 @@ use super::{GradedError, MAX_ATMOSPHERE, Sizing, Vec3, fill, fill_with};
 use crate::models::{Counts, Galaxy, layered_barred_disc};
 use sha2::{Digest, Sha256};
 
+mod frame;
+
 fn pinned(label: &str, digest: Sha256) {
     let value = format!("{:x}", digest.finalize());
     println!("{label} {value}");
