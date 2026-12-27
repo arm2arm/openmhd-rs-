@@ -1,0 +1,212 @@
+{
+  "binaries": {
+    "sheet-force": "5ce6e494b11cc5330fc9e8803a70b0d96d1adc938ad3de56ecd796814bdee31d"
+  },
+  "build_job": "612971",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "f9d109ce463487e3e34c5379d74f702b318a72e4",
+  "runs": {
+    "collision-128-16": {
+      "archived_sha256": "baed1c7e17dc79cc478926abfb3bf8c027086f4d42d5289d283f95d71c259760",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "strain-collision",
+        "128",
+        "16"
+      ],
+      "command_sha256": "d751809bc314f69f454f222c372e3bd1b968945eb34a1a020e8a76c9c198d1d5",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:28:53 PM UTC 2026",
+      "group": "str27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5ce6e494b11cc5330fc9e8803a70b0d96d1adc938ad3de56ecd796814bdee31d"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27r-collision-128-16.1",
+      "output_sha256": "f47d4a55a793d0b4c966ada234cdd5017f37901da97b28ed0327e6cc47e3efe6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:28:53 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "collision-128-32": {
+      "archived_sha256": "6ea79f3ab98940ee7fc2b2176afa97b1135f38f0071e4b99d07dfb9c18b561a2",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "strain-collision",
+        "128",
+        "32"
+      ],
+      "command_sha256": "a7be404a1d410a330400039931eff1cff52c5c9daead19d1abe2517abb9baa92",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:28:56 PM UTC 2026",
+      "group": "str27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5ce6e494b11cc5330fc9e8803a70b0d96d1adc938ad3de56ecd796814bdee31d"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27r-collision-128-32.1",
+      "output_sha256": "193605b2d81d5ff9481fd0a28047a44c188b7cfd2a3d3cb2dafd7814d0369a8c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:28:55 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "collision-256-16": {
+      "archived_sha256": "59fbe919167404dc5c7d3c9e60fbde0ba7938f6f62867ceab0e10e8874b3e7e9",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "strain-collision",
+        "256",
+        "16"
+      ],
+      "command_sha256": "2a56fedb453adb1c43fc0501be197ac57ccd128511e527c5687836eb34ac9610",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:28:51 PM UTC 2026",
+      "group": "str27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5ce6e494b11cc5330fc9e8803a70b0d96d1adc938ad3de56ecd796814bdee31d"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27r-collision-256-16.1",
+      "output_sha256": "0025e6d58028dd5afc9324bb4c4e2fa0a8b2b3892b03d68a546de2ba7813b60d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 1,
+      "start": "Sun Dec 27 12:28:51 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "collision-256-32": {
+      "archived_sha256": "1b0edd0c1f46e96fb8fb85352f7233a6ec64ca8513b8b030d73dd81229bf2dd4",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "strain-collision",
+        "256",
+        "32"
+      ],
+      "command_sha256": "e8a354a02aedc8e8fd5f89cf0eb3705993e069c93290d97c74ef0d45b0235515",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:29:01 PM UTC 2026",
+      "group": "str27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5ce6e494b11cc5330fc9e8803a70b0d96d1adc938ad3de56ecd796814bdee31d"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27r-collision-256-32.1",
+      "output_sha256": "d85d55da782baea680b45ed1545fa9aa9b59467334fa9ab8716b86d6fa7c3246",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:28:57 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "collision-64-16": {
+      "archived_sha256": "52116a873358570c480873679ec558ebeb470ad650e095f6de3233f73e2808d0",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "strain-collision",
+        "64",
+        "16"
+      ],
+      "command_sha256": "ea0189bf158b52fde643ccc572b7562ddc59243453a0d0c962fbcc921b01a51f",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:29:01 PM UTC 2026",
+      "group": "str27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5ce6e494b11cc5330fc9e8803a70b0d96d1adc938ad3de56ecd796814bdee31d"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27r-collision-64-16.1",
+      "output_sha256": "06338488e437a2e0df4fcfe894c8602536b2312ea5419ef64c35e8d4143ca716",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:29:00 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "collision-64-32": {
+      "archived_sha256": "8f69dfca3bd948bb83ebdc04fcd2e0e07cb6d8c363da011c7572551a3ec8a47f",
+      "args": [
+        "timeout",
+        "1800",
+        "./solver",
+        "strain-collision",
+        "64",
+        "32"
+      ],
+      "command_sha256": "fb72ef178fc676e991b2b59aeb5e0f6c71c42f4ccaef710e9d023a6324c97174",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 12:28:59 PM UTC 2026",
+      "group": "str27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5ce6e494b11cc5330fc9e8803a70b0d96d1adc938ad3de56ecd796814bdee31d"
+      },
+      "memory": "2Gi",
+      "name": "om26-str27r-collision-64-32.1",
+      "output_sha256": "adc7b553f18d733fc0f7855fc1962700db3b3f069dcd7a302702d61d3f956da5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:28:59 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "6650d8929819b61a091b019e4ddb15a9347245d810201258c4cb01d2d16dfdb1"
+}
