@@ -95,9 +95,14 @@ def replay(stream, steps, initial, middle, final):
     take(stream, f"RESTART {steps//2} {steps//2} {middle} {final}", 0)
 
 
-def timing(stream, n, j):
+def intervals(n, half):
+    require(type(half) is bool and (not half or n == 16), "unregistered blast clock")
+    return (32 if half else 16)*n
+
+
+def timing(stream, n, j, *, half=False):
     start, end, dt, limit, deformation = map(number, take(stream, f"STEP {j}", 5))
-    require(start == 0.02*(j-1)/(16*n) and end == 0.02*j/(16*n)
+    require(start == 0.02*(j-1)/intervals(n, half) and end == 0.02*j/intervals(n, half)
             and dt == end-start and min(dt, limit) > 0 and deformation >= 0, "live clock")
     return dt, limit, deformation
 
@@ -234,11 +239,11 @@ def diagnostics(cells):
     return dict(result, divergence_rms=raw, dimensionless_divergence_rms=scaled)
 
 
-def snapshot(stream, n, j, axes, boost):
+def snapshot(stream, n, j, axes, boost, *, half=False):
     start = stream.tell()
     count = n**3
     t, = take(stream, f"C03_SNAPSHOT {j} {count} {3*count}", 1)
-    require(number(t) == 0.02*j/(16*n), "wrong snapshot time")
+    require(number(t) == 0.02*j/intervals(n, half), "wrong snapshot time")
     rows, pending, seen = {}, {}, bytearray(3*count)
     geometry, eos, analytic = 0., 0., 0.
     for i in range(count):
@@ -308,14 +313,14 @@ def stage_summary(stages):
                 failed=[k for k, v in valid.items() if not v])
 
 
-def trajectory(stream, n, mode, initial):
+def trajectory(stream, n, mode, initial, *, half=False):
     axes, history = origin(n), []
     families = {"predictor": [], "corrector": []}
     margin, peak, smallest, error = math.inf, 0., math.inf, 0.
     boost = BOOST if mode == "boost" else ZERO
-    steps = 16*n
+    steps = intervals(n, half)
     for j in range(1, steps+1):
-        dt, limit, deformation = timing(stream, n, j)
+        dt, limit, deformation = timing(stream, n, j, half=half)
         axes, velocities, discrepancy = motion_step(stream, mode, axes, j, dt, deformation)
         margin, peak, error = min(margin, limit/dt), max(peak, deformation), max(error, discrepancy)
         smallest = min(smallest, deformation)
@@ -390,15 +395,16 @@ def snapshot_checks(stats, tag, failed):
     failed.extend(f"{tag} {key}" for key, passed in checks.items() if not passed)
 
 
-def read_case(stream, mode, n, ct_initial, ct_final=None, seed=None):
+def read_case(stream, mode, n, ct_initial, ct_final=None, seed=None, *, half=False):
     """Read each native line once except the separately authenticated remap pass."""
     from review_c03_fields import difference
 
-    steps = 0 if mode == "seed" else 16*n
+    require(not half or mode in MOTIONS, "half-step motion")
+    steps = 0 if mode == "seed" else intervals(n, half)
     boost = BOOST if mode == "boost" else ZERO
     take(stream, f"LIVE_BLAST_V1 {mode} {n} 4 {steps}", 0)
     hashes = {"initial": checkpoint(stream, "STATE 0")}
-    before, initial_bytes, initial = snapshot(stream, n, 0, origin(n), boost)
+    before, initial_bytes, initial = snapshot(stream, n, 0, origin(n), boost, half=half)
     initial_grid, comparison = common_grid(initial_bytes, n, boost, ct_initial)
     initial["max_ct_difference"] = comparison["max_component_difference"]
     initial["remap"] = comparison["coverage"]
@@ -411,12 +417,12 @@ def read_case(stream, mode, n, ct_initial, ct_final=None, seed=None):
     result = dict(initial=initial, checkpoints=hashes, steps=steps, failed=failed)
     endpoint, grid, history = None, None, []
     if steps:
-        path, axes, history, middle, last = trajectory(stream, n, mode, initial)
+        path, axes, history, middle, last = trajectory(stream, n, mode, initial, half=half)
         failed.extend(path.pop("failed"))
         result.update(path)
         hashes["midpoint"] = middle
         hashes["final"] = checkpoint(stream, f"STATE {steps}")
-        endpoint, raw, final = snapshot(stream, n, steps, axes, boost)
+        endpoint, raw, final = snapshot(stream, n, steps, axes, boost, half=half)
         replay(stream, steps, hashes["initial"], middle, hashes["final"])
         snapshot_checks(final, "final", failed)
         final["budget"] = budget(final["totals"], initial["totals"])
@@ -439,16 +445,17 @@ def read_case(stream, mode, n, ct_initial, ct_final=None, seed=None):
     return result, (before, endpoint, grid, history)
 
 
-def compare_boost(base, shifted, n):
+def compare_boost(base, shifted, n, *, half=False):
     from review_c03_boost import compare, scales
 
     scale = scales(base[0], GAMMA, 10.)
     samples = [compare(base[i], shifted[i], t, BOOST, scale) for i, t in enumerate((0., 0.02))]
+    require(len(base[3]) == len(shifted[3]) == intervals(n, half), "paired movement clock")
     path, speeds, means = 0., 0., 0.
     for j, (old, new) in enumerate(zip(base[3], shifted[3]), 1):
         for index, ((x, w, v), (y, u, z)) in enumerate(zip(old, new)):
             b = BOOST[index//n]
-            path = max(path, abs(math.fsum((y, -x, -b*(0.02*j/(16*n))))))
+            path = max(path, abs(math.fsum((y, -x, -b*(0.02*j/intervals(n, half))))))
             speeds = max(speeds, abs(u-w-b))
             means = max(means, abs(z-v-b))
     maximum = max(m["maximum"] for row in samples for m in row["measures"].values())
@@ -457,7 +464,7 @@ def compare_boost(base, shifted, n):
                 passed=maximum <= 1e-8 and all(s["geometry_passed"] for s in samples))
 
 
-def review(directory, through):
+def review(directory, through, *, capture=None):
     # Archive-independent controls import none of the reference stack.
     root, c03 = HERE.parents[3], HERE.parent
     sys.path[:0] = [str(p) for p in (c03, c03/"athena", c03.parent/"alfven",
@@ -487,6 +494,8 @@ def review(directory, through):
         seed = None if mode == "seed" else cases[f"seed-{n}"]["initial"]["sha256"]
         with packet((directory/(key+".txt.gz")).read_bytes(), run) as stream:
             result, data = read_case(stream, mode, n, cycle_zero, evolved, seed)
+        if capture is not None and mode != "seed":
+            capture[key] = data[2]
         cases[key] = dict(result, output_sha256=run["output_sha256"],
                           archived_sha256=run["archived_sha256"], workflow=run["name"])
         if result["failed"]:
