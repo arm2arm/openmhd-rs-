@@ -65,6 +65,8 @@ pub struct DistributedTreePm<'a, L: Reductions> {
     /// Complete short force at the present positions.
     short: Option<Pull>,
     slabs: SlabWork,
+    /// Particle rows received and sent at nonsynchronized drift endpoints.
+    interior: [u64; 2],
     seconds: TreePmSeconds,
     balance: TreePmBalance,
     /// Slowest clock with a kick at the present positions. The next walk
@@ -319,6 +321,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             long: Vec::new(),
             short: None,
             slabs: SlabWork::default(),
+            interior: [0; 2],
             seconds: TreePmSeconds::default(),
             balance,
             level: 0,
@@ -332,13 +335,13 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         state.weigh = weigh && !first;
         // Without known work start from equal particle counts, then balance the
         // measured work.
-        state.place()?;
+        state.place(0)?;
         state.complete_short()?;
         // Forces do not depend on the boundaries, and one rank has none.
         if first {
             state.weigh = weigh;
             state.work[0] = 0;
-            state.place()?;
+            state.place(0)?;
             state.complete_short()?;
         }
         state.close();
@@ -397,6 +400,13 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             .potential)
     }
 
+    /// Cumulative imported and exported particle rows on this rank at interior
+    /// drifts of the last step. Excludes ownership migration and shared moments.
+    /// The full synchronized endpoint is accounted for separately by [Self::load].
+    pub fn interior_exchange(&self) -> [u64; 2] {
+        self.interior
+    }
+
     pub fn load(&self) -> Result<TreePmLoad> {
         let f = self.forest.as_ref().ok_or("incomplete TreePM state")?;
         Ok(TreePmLoad {
@@ -412,7 +422,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
     }
 
     /// Give every particle to the owner of its cell and rebuild the trees.
-    fn place(&mut self) -> Result<()> {
+    fn place(&mut self, first_bin: usize) -> Result<()> {
         let (l, length) = (self.layout, self.mesh.box_length());
         self.forest = None;
         self.short = None;
@@ -426,15 +436,15 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             decompose(l, bodies, length, self.count, self.cut)
         })?;
         self.bodies = bodies;
-        self.grow(domain)
+        self.grow(domain, first_bin)
     }
 
     /// Trees and imports for the same ownership, after a change of bins.
-    fn grow(&mut self, domain: Domain) -> Result<()> {
+    fn grow(&mut self, domain: Domain, first_bin: usize) -> Result<()> {
         let cutoff = self.law.kernel.cutoff;
         let length = self.mesh.box_length();
         self.forest = Some(timed(&mut self.seconds.build, || {
-            Forest::new(self.layout, domain, &self.bodies, length, cutoff)
+            Forest::new(self.layout, domain, &self.bodies, length, cutoff, first_bin)
         })?);
         Ok(())
     }
@@ -498,7 +508,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         Ok(())
     }
 
-    fn drift(&mut self, factor: f64) -> Result<()> {
+    fn drift(&mut self, factor: f64, first_bin: usize) -> Result<()> {
         let length = self.mesh.box_length();
         let bodies = std::mem::take(&mut self.bodies);
         let moved = self
@@ -518,7 +528,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             })
             .and_then(|r| r);
         self.bodies = joined(self.layout, moved)?;
-        self.place()
+        self.place(first_bin)
     }
 
     fn guarded<T>(&mut self, work: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
@@ -559,7 +569,8 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
             let kicked = kick(&mut s.bodies, &force, first);
             joined(s.layout, kicked)?;
             s.level = 0;
-            s.drift(drift)?;
+            s.interior = [0; 2];
+            s.drift(drift, 0)?;
             s.complete_short()?;
             s.solve_mesh()?;
             let force = joined(s.layout, s.forces())?;
@@ -579,11 +590,35 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         eta: f64,
         maximum_bin: u8,
     ) -> Result<BlockStepReport> {
-        self.epoch(
-            "rank-owned-treepm-block",
-            end,
-            &[eta, f64::from(maximum_bin)],
-        )?;
+        self.block_step(end, eta, maximum_bin, false)
+    }
+
+    /// The same block step as [Self::block_step_to], importing a remote cell
+    /// at an interior drift only if it can have a pair on an active clock.
+    /// All ranks must choose the same method. Endpoints keep the full force
+    /// and need no extra restart state.
+    pub fn block_step_with_active_imports(
+        &mut self,
+        end: f64,
+        eta: f64,
+        maximum_bin: u8,
+    ) -> Result<BlockStepReport> {
+        self.block_step(end, eta, maximum_bin, true)
+    }
+
+    fn block_step(
+        &mut self,
+        end: f64,
+        eta: f64,
+        maximum_bin: u8,
+        active_imports: bool,
+    ) -> Result<BlockStepReport> {
+        let label = if active_imports {
+            "rank-owned-treepm-active-imports-v1"
+        } else {
+            "rank-owned-treepm-block"
+        };
+        self.epoch(label, end, &[eta, f64::from(maximum_bin)])?;
         let softening = self.mesh.comoving_softening().ok_or("missing softening")?;
         let rule = BinRule::new(
             self.background,
@@ -602,10 +637,11 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
                 .map(|&g| rule.bin(g).map_err(text))
                 .collect::<Result<Vec<_>>>(),
         )?;
-        self.guarded(|s| s.block(end, bins))
+        self.guarded(|s| s.block(end, bins, active_imports))
     }
 
-    fn block(&mut self, end: f64, bins: Vec<u8>) -> Result<BlockStepReport> {
+    fn block(&mut self, end: f64, bins: Vec<u8>, active_imports: bool) -> Result<BlockStepReport> {
+        self.interior = [0; 2];
         let mut population = [0i64; CLOCKS];
         let mut changed = false;
         for (b, bin) in self.bodies.iter_mut().zip(bins) {
@@ -618,7 +654,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         let single = population.iter().filter(|&&n| n > 0).count() == 1;
         if self.layout.sum_words([i64::from(changed)])[0] > 0 && !single {
             let forest = self.forest.take().ok_or("incomplete TreePM state")?;
-            self.grow(forest.domain)?;
+            self.grow(forest.domain, 0)?;
         }
         let (start, stop) = (self.scale.ln(), end.ln());
         let (first, _, last) = self
@@ -630,6 +666,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         let mut clock = Clock {
             finest,
             single,
+            active_imports,
             pending: [(0., 0); CLOCKS],
             pairs: [0; CLOCKS],
             drifts: 0,
@@ -657,8 +694,16 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
         clock.queue(bin, first);
         if bin == clock.finest {
             self.flush(clock)?;
-            self.level = clock.drifted().min(LEVELS - 1);
-            self.drift(drift)?;
+            // The work estimate has fewer slots than there are physical bins.
+            // Use the untruncated clock for the next pair walk.
+            let first = clock.drifted();
+            self.level = first.min(LEVELS - 1);
+            self.drift(drift, if clock.active_imports { first } else { 0 })?;
+            if clock.drifts < 1 << clock.finest {
+                let f = self.forest.as_ref().ok_or("incomplete TreePM state")?;
+                self.interior[0] += f.imported as u64;
+                self.interior[1] += f.sent as u64;
+            }
         } else {
             let middle = (start + end) / 2.;
             self.advance(clock, bin + 1, start, middle)?;
@@ -700,6 +745,7 @@ impl<'a, L: Reductions> DistributedTreePm<'a, L> {
 struct Clock {
     finest: usize,
     single: bool,
+    active_imports: bool,
     pending: [(f64, u64); CLOCKS],
     pairs: [u64; CLOCKS],
     drifts: u64,
@@ -735,6 +781,7 @@ mod tests {
             let mut clock = Clock {
                 finest,
                 single,
+                active_imports: false,
                 pending: [(0., 0); CLOCKS],
                 pairs: [0; CLOCKS],
                 drifts: 0,

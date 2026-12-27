@@ -47,7 +47,9 @@ pub(super) struct Forest {
     pub domain: Domain,
     /// Moments of every upper node, including cells of other ranks.
     pub upper: Vec<Node>,
-    /// Owned and imported cells. A missing cell is beyond the cutoff.
+    /// Below this bin all pair kick factors must vanish.
+    pub first_bin: usize,
+    /// Owned and imported cells. Missing cells are too distant or inactive.
     pub trees: Vec<Option<Grown>>,
     pub length: f64,
     pub imported: usize,
@@ -181,6 +183,7 @@ impl Forest {
         bodies: &[Body],
         length: f64,
         cutoff: f64,
+        first_bin: usize,
     ) -> Result<Self> {
         let run = domain.owned[l.rank()].clone();
         let grown = l
@@ -203,6 +206,7 @@ impl Forest {
         let mut forest = Self {
             domain,
             upper,
+            first_bin,
             trees,
             length,
             imported: 0,
@@ -212,11 +216,20 @@ impl Forest {
         Ok(forest)
     }
 
-    /// Marks the cells with a possible pair inside the cutoff, by the same tests on all
+    // A pair follows its faster member. Even a completely slow source is
+    // needed by a fast target. Each upper node bounds all cells below it.
+    fn active(&self, a: &Node, b: &Node) -> bool {
+        usize::from(a.high.max(b.high)) >= self.first_bin
+    }
+
+    /// Marks cells with a possible active pair inside the cutoff, by the same tests on all
     /// ranks. Other ranks sent all of these, since they passed [`Self::readers`].
     pub(super) fn reached(&self, c: usize, cutoff: f64) -> Vec<bool> {
         let tops = &self.domain.tops;
         let near = |a: &Node, b: &Node| {
+            if !self.active(a, b) {
+                return false;
+            }
             let r = minimum_image(a.center, b.center, self.length);
             gap(a, b, r, self.length) < cutoff
         };
@@ -258,6 +271,9 @@ impl Forest {
                 continue;
             }
             let node = &self.upper[t];
+            if !self.active(home, node) {
+                continue;
+            }
             let r = minimum_image(home.center, node.center, self.length);
             if gap(home, node, r, self.length) >= cutoff {
                 continue;
