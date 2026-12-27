@@ -1,0 +1,357 @@
+{
+  "revision": "613641979dfb9df90d2c289a54e548fcde73b7a3",
+  "runs": {
+    "centered_derivative": {
+      "archived_sha256": "46b854a267601a27a5a8216df7f13360efee853914103c5905c8030882ccb4d1",
+      "args": [
+        "python3",
+        "-B",
+        "test_slope.py",
+        "Slope.test_centered_derivative",
+        "-v"
+      ],
+      "command_sha256": "11bc0edc8a338c5368adabfb52ea2e4abf79f98d810b98a3af8776a40dd7e372",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:26:58 AM UTC 2026",
+      "group": "mdp27d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "slope.py": "39978fe4bd7520b011df04c29f61680a69c6e514ea02b4b95fd9019497f7bef8",
+        "test_slope.py": "64cb58c79baae923cba6f61704d685afac47d421c1e5d549f065c3aca6f12abb"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27d-centered-derivative.1",
+      "output_sha256": "46b854a267601a27a5a8216df7f13360efee853914103c5905c8030882ccb4d1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:26:58 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "domain": {
+      "archived_sha256": "a3e4155493eb629e9de25743779cb8cecd38379d0aa6d60eef38433ea0637a8b",
+      "args": [
+        "python3",
+        "-B",
+        "test_slope.py",
+        "Slope.test_domain",
+        "-v"
+      ],
+      "command_sha256": "8eaa3992ac9ca620dc04183f6bba6af5df13a0fade957102e62f71318747e894",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:27:04 AM UTC 2026",
+      "group": "mdp27d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "slope.py": "39978fe4bd7520b011df04c29f61680a69c6e514ea02b4b95fd9019497f7bef8",
+        "test_slope.py": "64cb58c79baae923cba6f61704d685afac47d421c1e5d549f065c3aca6f12abb"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27d-domain.1",
+      "output_sha256": "a3e4155493eb629e9de25743779cb8cecd38379d0aa6d60eef38433ea0637a8b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:27:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "equal_width": {
+      "archived_sha256": "4b31b437b8ea621a9849ed56e2b7d561bc67705e36dcac06d87c4b2cfd4136d8",
+      "args": [
+        "python3",
+        "-B",
+        "test_slope.py",
+        "Slope.test_equal_width",
+        "-v"
+      ],
+      "command_sha256": "33d8b5e9ad3578a8c195ae8c79de8e0ec292e24c36332e017c996abc780a08b9",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:26:50 AM UTC 2026",
+      "group": "mdp27d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "slope.py": "39978fe4bd7520b011df04c29f61680a69c6e514ea02b4b95fd9019497f7bef8",
+        "test_slope.py": "64cb58c79baae923cba6f61704d685afac47d421c1e5d549f065c3aca6f12abb"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27d-equal-width.1",
+      "output_sha256": "4b31b437b8ea621a9849ed56e2b7d561bc67705e36dcac06d87c4b2cfd4136d8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:26:49 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "expansion": {
+      "archived_sha256": "8000007d6c2e476a9120a2a4f4884ff82f517335761d604527709d9cb1f34025",
+      "args": [
+        "python3",
+        "-B",
+        "test_slope.py",
+        "Slope.test_expansion",
+        "-v"
+      ],
+      "command_sha256": "c56106f89fbf33840f5cfbdd0041069ede2de81f4ba174b85d8d456ccb3b3f66",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:26:56 AM UTC 2026",
+      "group": "mdp27d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "slope.py": "39978fe4bd7520b011df04c29f61680a69c6e514ea02b4b95fd9019497f7bef8",
+        "test_slope.py": "64cb58c79baae923cba6f61704d685afac47d421c1e5d549f065c3aca6f12abb"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27d-expansion.1",
+      "output_sha256": "8000007d6c2e476a9120a2a4f4884ff82f517335761d604527709d9cb1f34025",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:26:56 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "heterogeneous": {
+      "archived_sha256": "c53a6d6181f94421501817cf57ad865d205ed90f92957a177ae887a94120088f",
+      "args": [
+        "python3",
+        "-B",
+        "test_spectrum.py",
+        "Spectrum.test_heterogeneous",
+        "-v"
+      ],
+      "command_sha256": "8e248f06ccaded530d6ab45c2a30f15db34359d86423ad9656d0ea5b27c6cce3",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:26:54 AM UTC 2026",
+      "group": "mdp27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "spectrum.py": "316b40a144c115a230273a9a75035d81ade81f1283b5007eeac00851487e1efb",
+        "test_spectrum.py": "2489f2b2932e885a6d01d1ebb3b4674f523694ca612f82d8cc1f7713e2a4e51e"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27e-heterogeneous.1",
+      "output_sha256": "c53a6d6181f94421501817cf57ad865d205ed90f92957a177ae887a94120088f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:26:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid": {
+      "archived_sha256": "7926847b22ae0418c2349cc2b2411a7be6461cc9c67374b7d71c9065f1445765",
+      "args": [
+        "python3",
+        "-B",
+        "test_spectrum.py",
+        "Spectrum.test_invalid",
+        "-v"
+      ],
+      "command_sha256": "99bf5d5daf341a869113465b610e2d23e1d2916923ff57aa13293fd2152b1cdb",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:27:02 AM UTC 2026",
+      "group": "mdp27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "spectrum.py": "316b40a144c115a230273a9a75035d81ade81f1283b5007eeac00851487e1efb",
+        "test_spectrum.py": "2489f2b2932e885a6d01d1ebb3b4674f523694ca612f82d8cc1f7713e2a4e51e"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27e-invalid.1",
+      "output_sha256": "7926847b22ae0418c2349cc2b2411a7be6461cc9c67374b7d71c9065f1445765",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:27:02 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mirrored": {
+      "archived_sha256": "7bc0bbe896588d0eb86b6d15640ae46f4d6d84e5417d5d1ba75dd445d6546965",
+      "args": [
+        "python3",
+        "-B",
+        "test_spectrum.py",
+        "Spectrum.test_mirrored",
+        "-v"
+      ],
+      "command_sha256": "973ace3bcbb683d7951db7e2dbbc50ffc58852a12b33322e5a5b05ab9da8108b",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:26:51 AM UTC 2026",
+      "group": "mdp27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "spectrum.py": "316b40a144c115a230273a9a75035d81ade81f1283b5007eeac00851487e1efb",
+        "test_spectrum.py": "2489f2b2932e885a6d01d1ebb3b4674f523694ca612f82d8cc1f7713e2a4e51e"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27e-mirrored.1",
+      "output_sha256": "7bc0bbe896588d0eb86b6d15640ae46f4d6d84e5417d5d1ba75dd445d6546965",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:26:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "near_equal": {
+      "archived_sha256": "1183934d41ca7b250a039e2cfb07cadbb729e6b699ff26b41a7f6f5a350a30ff",
+      "args": [
+        "python3",
+        "-B",
+        "test_slope.py",
+        "Slope.test_near_equal",
+        "-v"
+      ],
+      "command_sha256": "6adb807e9f1630cde757ac277944b2cc73e6009e0e9050a243fc0a9f0e17fcf8",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:27:00 AM UTC 2026",
+      "group": "mdp27d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "slope.py": "39978fe4bd7520b011df04c29f61680a69c6e514ea02b4b95fd9019497f7bef8",
+        "test_slope.py": "64cb58c79baae923cba6f61704d685afac47d421c1e5d549f065c3aca6f12abb"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27d-near-equal.1",
+      "output_sha256": "1183934d41ca7b250a039e2cfb07cadbb729e6b699ff26b41a7f6f5a350a30ff",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:27:00 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "periodic": {
+      "archived_sha256": "b2810a5a70c153ec95a0a20decbcceb775108b38f990d75f0d889d6a21e07843",
+      "args": [
+        "python3",
+        "-B",
+        "test_spectrum.py",
+        "Spectrum.test_periodic",
+        "-v"
+      ],
+      "command_sha256": "298e5d605af23a400038a9988ceba6f732b8a1e1a5ce19e699b9386c44db2de4",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:26:47 AM UTC 2026",
+      "group": "mdp27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "spectrum.py": "316b40a144c115a230273a9a75035d81ade81f1283b5007eeac00851487e1efb",
+        "test_spectrum.py": "2489f2b2932e885a6d01d1ebb3b4674f523694ca612f82d8cc1f7713e2a4e51e"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27e-periodic.1",
+      "output_sha256": "b2810a5a70c153ec95a0a20decbcceb775108b38f990d75f0d889d6a21e07843",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:26:47 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "scaling": {
+      "archived_sha256": "856c201529afb1aa4fdddcf66bbd05fb9ad7d65ccf5aa79cff2221772a658e3a",
+      "args": [
+        "python3",
+        "-B",
+        "test_spectrum.py",
+        "Spectrum.test_scaling",
+        "-v"
+      ],
+      "command_sha256": "04bdfe0e4a3f64d188f0cc1ddc9968725620d1d16755e6d903d6118578f49259",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:26:45 AM UTC 2026",
+      "group": "mdp27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "spectrum.py": "316b40a144c115a230273a9a75035d81ade81f1283b5007eeac00851487e1efb",
+        "test_spectrum.py": "2489f2b2932e885a6d01d1ebb3b4674f523694ca612f82d8cc1f7713e2a4e51e"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27e-scaling.1",
+      "output_sha256": "856c201529afb1aa4fdddcf66bbd05fb9ad7d65ccf5aa79cff2221772a658e3a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:26:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "uniform": {
+      "archived_sha256": "859a60cdc084d2014bac97b47fcd162178e8b93b536efd131d9f9a821985a051",
+      "args": [
+        "python3",
+        "-B",
+        "test_spectrum.py",
+        "Spectrum.test_uniform",
+        "-v"
+      ],
+      "command_sha256": "43427d62199e70600c8f13a65904c72bbc29882f4c8cc889acdb4931e2d35cc5",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:26:43 AM UTC 2026",
+      "group": "mdp27e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "spectrum.py": "316b40a144c115a230273a9a75035d81ade81f1283b5007eeac00851487e1efb",
+        "test_spectrum.py": "2489f2b2932e885a6d01d1ebb3b4674f523694ca612f82d8cc1f7713e2a4e51e"
+      },
+      "memory": "1Gi",
+      "name": "om26-mdp27e-uniform.1",
+      "output_sha256": "859a60cdc084d2014bac97b47fcd162178e8b93b536efd131d9f9a821985a051",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:26:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+test_near_equal (__main__.Slope.test_near_equal) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

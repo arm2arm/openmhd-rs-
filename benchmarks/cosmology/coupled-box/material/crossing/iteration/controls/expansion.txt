@@ -1,0 +1,6 @@
+test_expansion (__main__.Slope.test_expansion) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
