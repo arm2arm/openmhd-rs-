@@ -1,0 +1,119 @@
+{
+  "binaries": {
+    "m2c-c03-initial": "f9366388000b1b029f513c5d784c6c5e9434c7bb42473a397c1ac74279185e79"
+  },
+  "build_job": "612956",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "d649fd53776e7ca911b3ccbede94448c3c1efc31",
+  "runs": {
+    "boost-16": {
+      "archived_sha256": "8cab80eaf6c656e2a7af66c79edb3733bb884bf06242738ee763b2661f5248a4",
+      "args": [
+        "timeout",
+        "7200",
+        "./solver",
+        "live-blast",
+        "boost",
+        "16",
+        "4",
+        "half"
+      ],
+      "command_sha256": "98d764df835d18855bad76d42eba89353ea870a02b13a459d8e55bf8f4902b34",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:06:59 PM UTC 2026",
+      "group": "hbl27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f9366388000b1b029f513c5d784c6c5e9434c7bb42473a397c1ac74279185e79"
+      },
+      "memory": "8Gi",
+      "name": "om26-hbl27r-boost-16.1",
+      "output_sha256": "f70f3466472f38467cdbf1241d9ff4f464def504675109209a0963eb479a1ada",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:51:43 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "fixed-16": {
+      "archived_sha256": "aeb5b74f5aab70fa5c1702529fae31771fd30ed7b830d82fd74b465339aaadf2",
+      "args": [
+        "timeout",
+        "7200",
+        "./solver",
+        "live-blast",
+        "fixed",
+        "16",
+        "4",
+        "half"
+      ],
+      "command_sha256": "1ac1ff8cedf6fbc86af645a8d5d30f3e2f7fd135d90eabd0cd536dd5d004b11e",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 11:51:53 AM UTC 2026",
+      "group": "hbl27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f9366388000b1b029f513c5d784c6c5e9434c7bb42473a397c1ac74279185e79"
+      },
+      "memory": "8Gi",
+      "name": "om26-hbl27r-fixed-16.1",
+      "output_sha256": "4ad7640694db902d7f269b26aa05b99b4b934ea27d7686367b036a977d705d9d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:48:32 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "planes-16": {
+      "archived_sha256": "6d5b5d6887b8140388316077996b13e9aa7f46e2973b47eb8f7c6f427be1dd0a",
+      "args": [
+        "timeout",
+        "7200",
+        "./solver",
+        "live-blast",
+        "planes",
+        "16",
+        "4",
+        "half"
+      ],
+      "command_sha256": "a5e6d8b345b86fa54aa11dc9e90e370f675d71e767568c89749e6d2b1e30caf0",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:23:30 PM UTC 2026",
+      "group": "hbl27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f9366388000b1b029f513c5d784c6c5e9434c7bb42473a397c1ac74279185e79"
+      },
+      "memory": "8Gi",
+      "name": "om26-hbl27r-planes-16.1",
+      "output_sha256": "5338c5495f700a00b328303bb37224df5753299bc3802bfef23c5781904df352",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:44:56 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "e58cf1b10fa44e018b122d041eabec369b85b988e024fa0d1f21cdf19ea9fb0d"
+}
