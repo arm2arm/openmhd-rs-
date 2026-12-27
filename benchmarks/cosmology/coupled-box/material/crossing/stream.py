@@ -89,8 +89,8 @@ def pressure(u, v, drift):
     return effective, heat, excess, gain
 
 
-def layer(u, v, drift):
-    effective, heat, excess, gain = pressure(u, v, drift)
+def layer(u, v, drift, *, terms=None):
+    effective, heat, excess, gain = pressure(u, v, drift) if terms is None else terms
     work = math.fsum((v.internal, -u.internal, effective*(v.h-u.h)))
     dissipative = v.internal-u.internal*(v.h/u.h)**(1-m.GAMMA)-excess
     ratio = (v.p/u.p)*(v.h/u.h)**m.GAMMA
@@ -100,7 +100,7 @@ def layer(u, v, drift):
     return effective, heat, excess, ratio, error, abs(work)
 
 
-def advance(old, new, left, right, step, loads):
+def advance(old, new, left, right, step, loads, *, coupled=None):
     check((old.a, new.a), (step.a, step.b), "step endpoints")
     require(step.iterations.is_integer() and 1 <= step.iterations <= 32 and 0 <= step.dq <= 5e-13,
             "reported iteration bound")
@@ -111,7 +111,13 @@ def advance(old, new, left, right, step, loads):
     def cells(state):
         widths = m.widths([u.x for u in state.gas])
         return [u._replace(h=h) for u, h in zip(state.gas, widths)]
-    terms = [layer(u, v, d) for u, v in zip(cells(old), cells(new))]
+    before, after = cells(old), cells(new)
+    if coupled is None:
+        terms = [layer(u, v, d) for u, v in zip(before, after)]
+    else:
+        stresses = coupled(before, after, d)
+        require(len(stresses) == n, "coupled pressure inventory")
+        terms = [layer(u, v, d, terms=term) for u, v, term in zip(before, after, stresses)]
     stress, heat, excess, ratios, errors, work = zip(*terms)
     require(min(l.pressure for l in loads) > 0, "nonpositive pressure load")
     pressure_error = check([l.pressure for l in loads], stress, "pressure loads", 1e-10)

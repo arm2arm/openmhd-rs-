@@ -32,7 +32,8 @@ def records(raw, mode, n, clock, end):
     """The first record is the initial state, without step data or path loads."""
     count = clock*end//192
     reader = m.Reader(raw.decode("ascii"))
-    m.check(reader.row(f"{TAGS[mode].decode()} {n} {clock} {count}", 3), (m.EPS, m.GAMMA, m.K0), "model")
+    tag = "PAIRED_V1" if mode == "paired" else TAGS[mode].decode()
+    m.check(reader.row(f"{tag} {n} {clock} {count}", 3), (m.EPS, m.GAMMA, m.K0), "model")
     labels = [reader.row(f"INITIAL {i}", 6) for i in range(n)]
     start = reader.state(0, n)
     m.check((start.a,), (m.A0,), "initial epoch")
@@ -115,9 +116,10 @@ def crosscheck(states, scalar):
     return m.check(fast, oracle, "scalar versus vector field and loads", 1e-11)
 
 
-def audit(raw, mode, clock, end, scalar):
+def audit(raw, mode, clock, end, scalar, *, coupled=None):
     """Reconstruct every state, load, path, impulse and work term of one new history."""
     smooth = mode == "smooth"
+    require((mode == "paired") == (coupled is not None), "pressure law or mode")
     states, boundaries, steps, iterations, residuals = [], [], [], [], []
     for j, (state, info, loads) in enumerate(records(raw, mode, N, clock, end)):
         try:
@@ -127,13 +129,14 @@ def audit(raw, mode, clock, end, scalar):
                 require(row["physical_pass"] and row["isentropic"], "smooth entropy")
             boundaries.append(row)
             if j:
-                step = (m.advance if smooth else stream.advance)(
-                    states[-2], state, boundaries[-2], row, info, loads)
+                args = (states[-2], state, boundaries[-2], row, info, loads)
+                step = m.advance(*args) if smooth else stream.advance(*args, coupled=coupled)
                 steps.append(step)
                 iterations.append(int(info.iterations))
                 residuals.append(info.dq)
         except (ValueError, ArithmeticError) as exc:
-            raise ValueError(f"{key(mode, clock, end)} step {j}: {exc}") from exc
+            name = f"paired-{N}-{clock}-{end}" if mode == "paired" else key(mode, clock, end)
+            raise ValueError(f"{name} step {j}: {exc}") from exc
     require(len(steps) == end*clock//192 and len(states) == len(steps)+1, "step inventory")
     # Keep signed work and extrema from every interval, including repeated prefixes.
     totals = ("binding_change", "kinetic_change", "internal_change", "gravity_work", "pressure_work",
