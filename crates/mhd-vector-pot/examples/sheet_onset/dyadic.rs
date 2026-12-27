@@ -16,9 +16,19 @@ pub(super) enum Series {
     Cadence,
     Work,
     Balanced,
+    Strip(usize),
 }
 
 impl Series {
+    pub fn strip(command: &str, nx: &str) -> Result<Self, String> {
+        match (command, nx) {
+            ("strip", "128") => Ok(Self::Strip(128)),
+            ("strip", "192") => Ok(Self::Strip(192)),
+            ("strip", "256") => Ok(Self::Strip(256)),
+            _ => Err(USAGE.into()),
+        }
+    }
+
     pub fn parse(command: &str, end: &str) -> Result<Self, String> {
         match (command, end) {
             ("dyadic", "6" | "12" | "18") => Ok(Self::Dyadic),
@@ -35,12 +45,13 @@ impl Series {
             Self::Dyadic => "SHEET_DYADIC_V1",
             Self::Trace => "SHEET_TRACE_V1",
             Self::Balanced => "SHEET_BALANCED_V1",
+            Self::Strip(_) => "SHEET_STRIP_V1",
             Self::Cadence | Self::Work => "SHEET_CADENCE_V1",
         }
     }
 
     fn case(self, name: &str, mode: &str, end: &str) -> Result<Case, String> {
-        if self == Self::Work && (mode != "axis" || end != "18") {
+        if matches!(self, Self::Work | Self::Strip(_)) && (mode != "axis" || end != "18") {
             return Err(USAGE.into());
         }
         Case::parse(name, mode, end)
@@ -155,20 +166,27 @@ pub(super) fn run(
 ) -> Result<(), String> {
     let case = series.case(name, mode, end)?;
     let mut clock = Clock::new(cap)?;
-    let mut sim = case.start(N)?;
+    let mut sim = match series {
+        Series::Strip(nx) => case.strip(nx)?,
+        _ => case.start(N)?,
+    };
     let mut blend = Blend::default();
     let executable = std::env::current_exe()
         .and_then(std::fs::read)
         .map_err(|e| e.to_string())?;
     let mut out = BufWriter::new(std::io::stdout().lock());
     let header = series.header();
+    let balanced = matches!(series, Series::Balanced | Series::Strip(_));
     let mut fine =
-        matches!(series, Series::Cadence | Series::Work | Series::Balanced).then(Blend::default);
-    let mut ledger =
-        matches!(series, Series::Work | Series::Balanced).then(|| work::Ledger::new(&sim));
+        (balanced || matches!(series, Series::Cadence | Series::Work)).then(Blend::default);
+    let mut ledger = (balanced || series == Series::Work).then(|| work::Ledger::new(&sim));
+    let shape = match series {
+        Series::Strip(nx) => format!(" {nx} {}", nx / 32),
+        _ => String::new(),
+    };
     writeln!(
         out,
-        "{header} {name} {mode} {cap} {end} {}",
+        "{header} {name} {mode} {cap} {end}{shape} {}",
         digest(&executable)
     )
     .map_err(|e| e.to_string())?;
@@ -181,7 +199,7 @@ pub(super) fn run(
     while clock.ticks < goal {
         let report = |r: &ContactRejection| reject(&mut out, clock.steps + 1, r);
         let depth = clock.stride.trailing_zeros();
-        let trial = if series == Series::Balanced {
+        let trial = if balanced {
             sim.step_balanced_contact_dyadic(clock.ceiling(), depth, report)
         } else if series != Series::Dyadic {
             sim.step_trace_contact_dyadic(clock.ceiling(), depth, report)
@@ -228,6 +246,91 @@ pub(super) fn run(
 mod tests {
     use super::*;
     use mhd_vector_pot::shearing::StageWork;
+
+    #[test]
+    fn strip_is_radial_only() -> Result<(), String> {
+        assert!(Series::parse("strip", "18").is_err());
+        assert!(Series::strip("balanced", "128").is_err());
+        for raw in ["64", "0128", "128x4", "256 ", "384"] {
+            assert!(Series::strip("strip", raw).is_err());
+        }
+        for (nx, ny) in [(128, 4), (192, 6), (256, 8)] {
+            let series = Series::strip("strip", &nx.to_string())?;
+            assert_eq!(series.header(), "SHEET_STRIP_V1");
+            for mode in ["lead", "phase"] {
+                assert!(series.case("g2", mode, "18").is_err());
+                assert!(Case::parse("g2", mode, "18")?.strip(nx).is_err());
+            }
+            assert!(series.case("g2", "axis", "12").is_err());
+            let sim = series.case("g2", "axis", "18")?.strip(nx)?;
+            let c = sim.snapshot().config;
+            assert_eq!(c.cells, [nx, ny, 1]);
+            assert_eq!(c.lengths, [8., 0.25, 1.]);
+            assert_eq!(c.lengths[0] / nx as f64, c.lengths[1] / ny as f64);
+            assert_eq!(sim.snapshot().state.len(), nx * ny);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn transverse_variance_uses_row_count() {
+        let variance = super::super::variances(&[3., 1., 3., 5., 3., 3.], 3., 2);
+        assert_eq!(variance, [8. / 6., 8. / 6.]);
+    }
+
+    fn short_strip(name: &str) -> Result<(), String> {
+        let case = Case::parse(name, "axis", "18")?;
+        let mut square = case.start(N)?;
+        let mut strip = case.strip(N)?;
+        let mut wide = Blend::default();
+        let mut narrow = Blend::default();
+        let mut clock = Clock::new("256")?;
+        let check = |x: f64, y: f64| {
+            assert!((x - y).abs() <= 1e-10 * x.abs().max(1.), "{x} versus {y}");
+        };
+        for j in 0..=4 {
+            if j != 0 {
+                let cap = clock.ceiling();
+                let depth = clock.stride.trailing_zeros();
+                let a = square.step_balanced_contact_dyadic(cap, depth, |_| Ok(()))?;
+                let b = strip.step_balanced_contact_dyadic(cap, depth, |_| Ok(()))?;
+                assert_eq!(a.dt, b.dt);
+                assert_eq!(a.rejected.len(), b.rejected.len());
+                clock.commit(a.dt, square.snapshot().time, a.rejected.len())?;
+                wide.observe_interval(a.work, a.dt)?;
+                narrow.observe_interval(b.work, b.dt)?;
+            }
+            let a = sample(&square, &mut wide)?;
+            let b = sample(&strip, &mut narrow)?;
+            for (x, y) in a.into_iter().zip(b) {
+                check(x, y);
+            }
+            let narrow_cells = &strip.snapshot().state;
+            for (i, u) in square.snapshot().state.iter().enumerate() {
+                let v = &narrow_cells[i % narrow_cells.len()];
+                for (x, y) in u.conserved.into_iter().zip(v.conserved) {
+                    if j == 0 {
+                        assert_eq!(x, y);
+                    }
+                    check(x, y);
+                }
+            }
+        }
+        for sim in [&square, &strip] {
+            verified_checkpoint(sim)?;
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn strip_matches_square_g2() -> Result<(), String> {
+        short_strip("g2")
+    }
+
+    #[test]
+    fn strip_matches_square_g53() -> Result<(), String> {
+        short_strip("g53")
+    }
 
     #[test]
     fn balanced_series_and_work_coverage() -> Result<(), String> {

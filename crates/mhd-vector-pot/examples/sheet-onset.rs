@@ -28,7 +28,7 @@ const K: f64 = 2. * TAU / L;
 const EPSILON: f64 = 0.01;
 const AMPLITUDE: f64 = 0.02 * C0;
 const COLUMNS: &str = "t steps density pressure q reynolds maxwell gravity viscous alpha kinetic magnetic potential cooled viscous_heat rho_min rho_max p_min p_max budget net_gravity gravity_balance mean_b centred face variance variance_y blend_work blend_peak";
-const USAGE: &str = "sheet-onset g2|g53 axis|lead|phase 6|12|18, limits g2|g53 lead|phase, dyadic|cadence|balanced g2|g53 axis|lead|phase 256|512 6|12|18, trace g2|g53 axis|lead|phase 256|512 6, or stage-work g2|g53 axis 256|512 18";
+const USAGE: &str = "sheet-onset g2|g53 axis|lead|phase 6|12|18, limits g2|g53 lead|phase, dyadic|cadence|balanced g2|g53 axis|lead|phase 256|512 6|12|18, trace g2|g53 axis|lead|phase 256|512 6, stage-work g2|g53 axis 256|512 18, or strip g2|g53 axis 256|512 18 128|192|256";
 
 #[derive(Clone, Copy)]
 struct Case {
@@ -83,9 +83,20 @@ impl Case {
     }
 
     fn start(self, n: usize) -> Result<ShearingBox, String> {
+        self.lattice(n, n, L)
+    }
+
+    fn strip(self, nx: usize) -> Result<ShearingBox, String> {
+        if self.phase.is_some() || self.end != 18 || !matches!(nx, 128 | 192 | 256) {
+            return Err(USAGE.into());
+        }
+        self.lattice(nx, nx / 32, L / 32.)
+    }
+
+    fn lattice(self, nx: usize, ny: usize, ly: f64) -> Result<ShearingBox, String> {
         let config = Config {
-            cells: [n, n, 1],
-            lengths: [L, L, 1.],
+            cells: [nx, ny, 1],
+            lengths: [L, ly, 1.],
             orbit: OrbitalShear3 { rate: 1., shear: S },
             gamma: self.gamma,
             mean: [0.; 3],
@@ -142,7 +153,7 @@ fn variances(rho: &[f64], mean: f64, n: usize) -> [f64; 2] {
     for x in 0..n {
         let column = || rho[x..].iter().step_by(n);
         let base = rho[x];
-        let local = base + column().map(|r| r - base).sum::<f64>() / n as f64;
+        let local = base + column().map(|r| r - base).sum::<f64>() / (rho.len() / n) as f64;
         along_y += column().map(|r| (r - local).powi(2)).sum::<f64>();
     }
     let total = rho.iter().map(|r| (r - mean).powi(2)).sum::<f64>();
@@ -168,7 +179,8 @@ fn sample(sim: &ShearingBox, blend: &mut Blend) -> Result<[f64; 27], String> {
     let max_abs = |xs: &[f64]| xs.iter().copied().map(f64::abs).fold(0., f64::max);
     let e = sim.snapshot().exchange;
     let h = L / n as f64;
-    let area = L * L;
+    let lengths = sim.snapshot().config.lengths;
+    let area = lengths[0] * lengths[1];
     let row = [
         s.density,
         s.pressure,
@@ -220,6 +232,9 @@ fn verified_checkpoint(sim: &ShearingBox) -> Result<String, String> {
 }
 
 fn run(args: &[String]) -> Result<(), String> {
+    if let [command, name, mode, cap, end, nx] = args {
+        return dyadic::run(name, mode, cap, end, dyadic::Series::strip(command, nx)?);
+    }
     if let [command, name, mode, cap, end] = args {
         return dyadic::run(name, mode, cap, end, dyadic::Series::parse(command, end)?);
     }
