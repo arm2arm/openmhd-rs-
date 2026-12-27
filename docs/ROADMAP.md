@@ -975,6 +975,12 @@ Validation outline. Its gates are frozen before runs:
 - [x] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution. The [gas slab](../benchmarks/discs/stratified-magnetic/README.md) and [low-loading terminal drift](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint equilibrium tests](../benchmarks/discs/joint-vertical/RESULTS.md) pass in the tightly coupled and trace-dust limits, including short moving-cell holds with drag recoil. They use prescribed support and do not measure turbulent diffusion.
 - [x] Self-gravity: the 3D Poisson solve against analytic potentials with vacuum vertical boundaries. [Errors of 0.2% for a Gaussian layer and 1.4% for a wave on a 32³ grid](../benchmarks/discs/shearing-box/README.md).
 - [ ] Stratified gravitoturbulence against Riols et al. (2017), dust scale heights against Riols et al. (2020), then the paper II results.
+  [Converting the archived gas histories to the published units](../benchmarks/discs/riols-comparison/README.md)
+  gives mean Q near 1.19 for both long windows. Mean α changes
+  from 0.02039 at β = 20 to 0.04214 at β = 10. The early resolution
+  test failed. The dust heights follow the expected ordering, but
+  the saved histories lack the density crossings and turbulent flux.
+  Matched dust runs and the paper II comparison remain open.
 
 **Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
 

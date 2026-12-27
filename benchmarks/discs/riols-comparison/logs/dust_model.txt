@@ -1,0 +1,6 @@
+test_dust_model (__main__.Reduction.test_dust_model) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

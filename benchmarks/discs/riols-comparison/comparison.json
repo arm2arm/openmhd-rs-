@@ -1,0 +1,221 @@
+{
+  "time_unit": "1/Omega",
+  "riols_2017_table_1": [
+    {
+      "run": "PL20-64",
+      "beta": 20,
+      "duration": 500,
+      "mean_Q": 1.14,
+      "reynolds": 0.00198,
+      "gravity": 0.00751,
+      "gravity_share": 0.7913593256059009,
+      "mean_alpha_2017": 0.0176
+    },
+    {
+      "run": "PL20-128",
+      "beta": 20,
+      "duration": 3000,
+      "mean_Q": 1.24,
+      "reynolds": 0.00411,
+      "gravity": 0.00915,
+      "gravity_share": 0.6900452488687783,
+      "mean_alpha_2017": 0.02005
+    },
+    {
+      "run": "PL20-512",
+      "beta": 20,
+      "duration": 200,
+      "mean_Q": 1.26,
+      "reynolds": 0.00594,
+      "gravity": 0.00963,
+      "gravity_share": 0.6184971098265896,
+      "mean_alpha_2017": 0.0226
+    },
+    {
+      "run": "PL20-512-β10",
+      "beta": 10,
+      "duration": 200,
+      "mean_Q": 1.27,
+      "reynolds": 0.0091,
+      "gravity": 0.0157,
+      "gravity_share": 0.6330645161290323,
+      "mean_alpha_2017": 0.039
+    }
+  ],
+  "gas": [
+    {
+      "run": "A",
+      "window": [
+        50,
+        100
+      ],
+      "beta": 10,
+      "cells_per_H0": 5,
+      "mean_Q": 1.149180606124752,
+      "mean_alpha_2017": 0.0335750664933147,
+      "alpha_2017_from_means": 0.032934743449266765,
+      "stress_over_pressure": 0.0823368586231669,
+      "gravity_share": 0.7012071388635309
+    },
+    {
+      "run": "A",
+      "window": [
+        100,
+        200
+      ],
+      "beta": 10,
+      "cells_per_H0": 5,
+      "mean_Q": 1.184799324871365,
+      "mean_alpha_2017": 0.042136877213449705,
+      "alpha_2017_from_means": 0.041090178316717255,
+      "stress_over_pressure": 0.10272544579179313,
+      "gravity_share": 0.6300572439845094
+    },
+    {
+      "run": "B",
+      "window": [
+        50,
+        100
+      ],
+      "beta": 10,
+      "cells_per_H0": 8,
+      "mean_Q": 1.5584129595035585,
+      "mean_alpha_2017": 0.03792153498768193,
+      "alpha_2017_from_means": 0.037739606780193516,
+      "stress_over_pressure": 0.09434901695048378,
+      "gravity_share": 0.43901828342275045
+    },
+    {
+      "run": "C",
+      "window": [
+        50,
+        100
+      ],
+      "beta": 20,
+      "cells_per_H0": 5,
+      "mean_Q": 1.1781128435545067,
+      "mean_alpha_2017": 0.01442766829012707,
+      "alpha_2017_from_means": 0.013736510911664869,
+      "stress_over_pressure": 0.03434127727916217,
+      "gravity_share": 0.7418008791195391
+    },
+    {
+      "run": "C",
+      "window": [
+        100,
+        300
+      ],
+      "beta": 20,
+      "cells_per_H0": 5,
+      "mean_Q": 1.1863385601272798,
+      "mean_alpha_2017": 0.020388025481962016,
+      "alpha_2017_from_means": 0.020433101382566085,
+      "stress_over_pressure": 0.05108275345641521,
+      "gravity_share": 0.7032456515025914
+    }
+  ],
+  "dust": [
+    {
+      "run": "E",
+      "window": [
+        100,
+        200
+      ],
+      "beta": 10,
+      "width_H0": 20,
+      "initial_St": 0.01,
+      "estimated_St": 0.00845277,
+      "gas_rms_H0": 0.545098,
+      "dust_rms_H0": 0.373898,
+      "rms_ratio": 0.685929,
+      "dust_height_in_cells": 2.0552315514635153,
+      "peak_dust_to_gas": 0.049787,
+      "model_2020_beta20": 0.7864163035554591
+    },
+    {
+      "run": "F",
+      "window": [
+        100,
+        200
+      ],
+      "beta": 10,
+      "width_H0": 20,
+      "initial_St": 0.03,
+      "estimated_St": 0.0233979,
+      "gas_rms_H0": 0.829972,
+      "dust_rms_H0": 0.480959,
+      "rms_ratio": 0.579488,
+      "dust_height_in_cells": 2.766596680951422,
+      "peak_dust_to_gas": 0.89092,
+      "model_2020_beta20": 0.6077093828013681
+    },
+    {
+      "run": "D",
+      "window": [
+        100,
+        200
+      ],
+      "beta": 10,
+      "width_H0": 20,
+      "initial_St": 0.1,
+      "estimated_St": 0.0856583,
+      "gas_rms_H0": 0.531354,
+      "dust_rms_H0": 0.252035,
+      "rms_ratio": 0.474326,
+      "dust_height_in_cells": 1.5099330210043254,
+      "peak_dust_to_gas": 0.24773,
+      "model_2020_beta20": 0.3713404982296714
+    },
+    {
+      "run": "G",
+      "window": [
+        100,
+        200
+      ],
+      "beta": 10,
+      "width_H0": 20,
+      "initial_St": 1.0,
+      "estimated_St": 0.853053,
+      "gas_rms_H0": 0.516668,
+      "dust_rms_H0": 0.123769,
+      "rms_ratio": 0.239552,
+      "dust_height_in_cells": 0.7942871444706849,
+      "peak_dust_to_gas": 4.714,
+      "model_2020_beta20": null
+    },
+    {
+      "run": "D",
+      "window": [
+        50,
+        100
+      ],
+      "beta": 10,
+      "width_H0": 20,
+      "initial_St": 0.1,
+      "estimated_St": 0.0850183,
+      "gas_rms_H0": 0.574869,
+      "dust_rms_H0": 0.252051,
+      "rms_ratio": 0.438449,
+      "dust_height_in_cells": 1.5562642397149897,
+      "peak_dust_to_gas": 0.3835,
+      "model_2020_beta20": 0.37254225866891544
+    },
+    {
+      "run": "W",
+      "window": [
+        50,
+        100
+      ],
+      "beta": 10,
+      "width_H0": 40,
+      "initial_St": 0.1,
+      "estimated_St": 0.0916329,
+      "gas_rms_H0": 0.673959,
+      "dust_rms_H0": 0.334324,
+      "rms_ratio": 0.49606,
+      "dust_height_in_cells": 1.931448048759352,
+      "peak_dust_to_gas": 0.39634,
+      "model_2020_beta20": 0.3606554499047985
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "revision": "b618ec9631894b5c6cb8b797c4a0884505e414f8",
+  "runs": {
+    "average": {
+      "archived_sha256": "558b19c96bccd82a6fa7f5d886fce889cea914f58712520ff79e9f9ab41460aa",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "Reduction.test_average",
+        "-v"
+      ],
+      "command_sha256": "f245ccf1b243fcd870ebd71d7bf6e5eb5db8a03e136508bd28a6be39d8c1639b",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:09:53 AM UTC 2026",
+      "group": "riodec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "0cdefcfbcd8d15faba96fed888e9c2378a033ba361698ca9195a61447d82537a",
+        "test_compare.py": "4427799fa446d46a8afc3bdd87a1e22b375ce30da99523fa8861fce60a745894"
+      },
+      "memory": "1Gi",
+      "name": "om26-riodec27-average.1",
+      "output_sha256": "558b19c96bccd82a6fa7f5d886fce889cea914f58712520ff79e9f9ab41460aa",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:09:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "dust_model": {
+      "archived_sha256": "c25057f4285d6d0722e048d78033f2e6d70f72108fb84a5fa9cfb153ffd5e629",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "Reduction.test_dust_model",
+        "-v"
+      ],
+      "command_sha256": "a2fca494713a27d520811ed96992e9b3260d90ad34730c73d8c50e2ecdcde704",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:10:05 AM UTC 2026",
+      "group": "riodec27",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "compare.py": "0cdefcfbcd8d15faba96fed888e9c2378a033ba361698ca9195a61447d82537a",
+        "test_compare.py": "4427799fa446d46a8afc3bdd87a1e22b375ce30da99523fa8861fce60a745894"
+      },
+      "memory": "1Gi",
+      "name": "om26-riodec27-dust-model.1",
+      "output_sha256": "c25057f4285d6d0722e048d78033f2e6d70f72108fb84a5fa9cfb153ffd5e629",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:10:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
