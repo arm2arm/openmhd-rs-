@@ -4365,6 +4365,10 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 
 > show me the run without merging results
 
-**22:01 UTC · Claude in Orca (user)**
+**22:02 UTC · Claude in Orca (user)**
 
 > show me which cells go wrong without merging
+
+**22:51 UTC · Claude in Orca (user)**
+
+> yes, build the new steering rule and test it

@@ -107,7 +107,7 @@ impl System {
         out.put(&gas.domain.width);
         out.count(u64::from(gas.domain.periodic == [true; 3]));
         assert!(
-            gas.motion != Motion::Drift,
+            matches!(gas.motion, Motion::Fixed | Motion::Flow),
             "the test motion has no restart"
         );
         out.count(u64::from(gas.motion == Motion::Flow));

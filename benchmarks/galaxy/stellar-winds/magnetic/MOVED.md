@@ -62,3 +62,55 @@ after eight steps. A step took 74–102 seconds in either run.
 A diagnostic without a limit, `moved.sh where`, repeats the run without
 merging. It applies the same limits after every step and saves position, shape, gas state
 and field of each cell with r < 9.5 kpc and |z| < 0.25 kpc.
+
+A bad cell differs from the exact field by more than 0.02 μG, a fifth of the
+largest value. There are 0, 2,501, 25,893, 57,359 and 156,331 of them at steps
+1, 2, 3, 4 and 8. All lie within 5 kpc of the centre. They first appear at the
+top of the gas layers, 100–125 pc from the middle plane, and have reached about
+50 pc by step 8. None lies below 40 pc. They hold 69% of the error at step 8.
+
+These cells were steered. The gas code pushes a site back towards the centre of
+its cell once it is 0.225 cell radii away. That is 5 pc here, little for a cell
+100 pc wide but as much as its thickness. Of the cells that slipped this far,
+9–59% were bad one step later, against less than 0.2% of the others.
+
+### Without steering
+
+`moved_unsteered` lets the sites follow the gas and never corrects them. It ran
+on a cluster node with 24 threads, not on REANA. Its start file is
+the same to the last byte as in the REANA runs. The output is
+[unsteered.txt](moved/unsteered.txt).
+
+| Step | Peak (μG) | Vector error | Pressure ratio | Verdict |
+| ---: | ---: | ---: | ---: | --- |
+| 1–6 | 0.0998 | 3.1–3.2% | up to 0.067 | pass |
+| 7 | 0.0998 | 3.3% | 0.19 | pass |
+| 8 | 0.273 | 3.4% | 0.46 | **fail**: 5 failed fits, 4 long supports |
+
+Steering is the main cause, but the mesh also needs it. At step 8, 765 cells are
+bad and 728 of them lie within 1 kpc of the centre. All failed fits are within
+0.3 kpc, where the gas moves up or down with up to 50 km/s. Sites there lie one
+to two cell radii from the centres of their cells.
+
+## Steering flat cells as layers
+
+**Registered 27 December 2026 before the run.** Two sites on top of each other
+are a thickness t apart in cells of width w. If one slips sideways by s, their
+face tilts by s/t, and its edge moves by half a thickness at s = t²/w. That is
+0.25 pc here. `Motion::Layered` therefore splits the offset of a flat cell:
+
+- **Across the layer** the offset is compared with the thickness, with the
+  limits that the present rule has for a cube. The push is a third of the
+  present one, because the time step is three times longer for a flat cell.
+- **Along the layer** the offset is compared with the width. The push is the
+  offset times the velocity gradient. The speed of sound is left out, since it
+  differs from layer to layer and would shear the stack.
+
+Thickness and width come from Σ A d dᵀ / 2V over the faces, with the area A and the
+vector d from site to site. The rule acts fully on cells more than four times as
+wide as thick. It fades out until the thickness is half the width. Rounder cells keep
+the present rule to the last bit. `Motion::Flow` stays the default.
+
+`moved_layered` repeats the eight steps without merging. **It passes if the same
+limits hold after every one of the eight steps.** No constant of the rule was
+fitted to these steps, and none may be changed after the run without saying so.

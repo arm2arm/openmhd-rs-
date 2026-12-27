@@ -1,0 +1,51 @@
+Sun Dec 27 22:18:57 UTC 2026
+af64c3249640e834a8d818f8ab58b52e2140a88e0b316970faef280db6d87781  disc
+1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3  original
+ROW 0	0	0	227521	0	0	0	0	0.000000000000002516696504182048	0.0000000000000025998074335025	0	0	0	0	0	0	43.81290287178188	0.05880725758400152	-516716.6546798707	0.0000000643408959727429	0	0	0
+SAVED 0 19.116
+f5dd7f742abca5a2f339a8bab38c66b38607c181af13e93f94365c4eb9ec689a  frames/restart.bin
+
+running 1 test
+test models::graded::readiness::frame::moved_unsteered ... original_sha256 f5dd7f742abca5a2f339a8bab38c66b38607c181af13e93f94365c4eb9ec689a
+centred_bodies_sha256 8d52ab3d96039b1982f536bf87d4eeedcc348fdbbc6b13b0c7c10cf336251867
+centred_gas_sha256 5e9a8dcef111a2ec266bf0e64b4317a837472c71d153d11844f4cf50377efdfd
+column_sites 2627824
+total_sites 2721851
+atmosphere_sha256 0a0ab1be024b186af59c6ceac5b0278207599ece6eb75d363e5ab20aeedeb274
+sites_sha256 de499411918894eae1d3408320d3d38ca2d88f3bde6192ad014c7daf11ca2baf
+exposed_gas_cells 672
+exposed_from_kpc 21.660804
+placed_bodies_sha256 dd994e2e691df5f43c1553c71726c80355e0b361838e4f232a9f4771dc72e34f
+FIELD 0 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99653434e-2 peak_uG 9.98190966e-2 pressure_ratio 8.791085e-4 vector_l1 2.176827e-2 energy_ratio 9.839008e-1 leakage 0.000000e0 gradient_l1 7.580263e-4 face_l1 7.580263e-4 width_h 4.3975 ring_cells 70216
+PASS 0 true
+TABLE 0 time 0.000000000e0 cells 1977024 sha256 866ce04603a2b43eeba99c92a432c0515444de094dcbfc844b374a67b46f9c60
+FIELD 1 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99653492e-2 peak_uG 9.97859390e-2 pressure_ratio 1.085865e-3 vector_l1 3.110888e-2 energy_ratio 9.772641e-1 leakage 0.000000e0 gradient_l1 4.649423e-3 face_l1 1.224745e-3 width_h 4.3975 ring_cells 70216
+PASS 1 true
+TABLE 1 time 4.963991038e-5 cells 1977144 sha256 1c60304a1b5c7d3a2ce335b005173210180b8cba03ec7acf33ee2b866445e255
+FIELD 2 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99653866e-2 peak_uG 9.97842428e-2 pressure_ratio 1.731720e-3 vector_l1 3.186719e-2 energy_ratio 9.764257e-1 leakage 0.000000e0 gradient_l1 9.398937e-3 face_l1 1.047176e-3 width_h 4.3974 ring_cells 70216
+PASS 2 true
+TABLE 2 time 1.403117459e-4 cells 1980316 sha256 80f9d6df147218e1dbb3cee6adcbfd13740d03af2f20d2f24acd041f85c20cc8
+FIELD 3 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99654873e-2 peak_uG 9.97634119e-2 pressure_ratio 2.296831e-3 vector_l1 3.187781e-2 energy_ratio 9.763007e-1 leakage 0.000000e0 gradient_l1 1.229510e-2 face_l1 9.814615e-4 width_h 4.3970 ring_cells 70212
+PASS 3 true
+TABLE 3 time 2.629899307e-4 cells 1980653 sha256 d9564694065425ff2a79cfe4164ba045c7dd608a68637f9f3f31089df08d89d8
+FIELD 4 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99656792e-2 peak_uG 9.97591818e-2 pressure_ratio 2.749339e-3 vector_l1 3.196678e-2 energy_ratio 9.760907e-1 leakage 0.000000e0 gradient_l1 2.256498e-2 face_l1 9.648721e-4 width_h 4.3960 ring_cells 70140
+PASS 4 true
+TABLE 4 time 4.147286072e-4 cells 1985437 sha256 b634b0b354c05f7411e2e1bca08ba2e39ef7fa8daeea7ca0e5ab61babca8157b
+FIELD 5 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99659962e-2 peak_uG 9.97812309e-2 pressure_ratio 3.822499e-2 vector_l1 3.217160e-2 energy_ratio 9.759636e-1 leakage 0.000000e0 gradient_l1 3.366178e-2 face_l1 9.862775e-4 width_h 4.3936 ring_cells 69928
+PASS 5 true
+TABLE 5 time 5.934921481e-4 cells 1983839 sha256 d5b540dca82d8d23cce3ed7b86e78c7b70ecbc99da8262685c5bebb05f6eabf9
+FIELD 6 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99666342e-2 peak_uG 9.97806417e-2 pressure_ratio 6.680859e-2 vector_l1 3.249629e-2 energy_ratio 9.759716e-1 leakage 0.000000e0 gradient_l1 4.452001e-2 face_l1 1.064760e-3 width_h 4.3895 ring_cells 69711
+PASS 6 true
+TABLE 6 time 7.785927958e-4 cells 1980191 sha256 2c89bf193e2628a1693123d29e461fc6b81b3ab7f58f14e7ea9bb9b31003e993
+FIELD 7 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99674595e-2 peak_uG 9.97796035e-2 pressure_ratio 1.899001e-1 vector_l1 3.304770e-2 energy_ratio 9.761611e-1 leakage 0.000000e0 gradient_l1 5.472437e-2 face_l1 1.295416e-3 width_h 4.3830 ring_cells 69424
+PASS 7 true
+TABLE 7 time 9.774400903e-4 cells 1979223 sha256 84abb7b65908ca25a2714274c59546329f8370ed6d7004cbadf6f3c4af4a5d35
+FIELD 8 over 0 singular 0 opposite 0 long 4 failed_fits 5 analytic_peak_uG 9.99683826e-2 peak_uG 2.72548810e-1 pressure_ratio 4.608509e-1 vector_l1 3.398684e-2 energy_ratio 9.765236e-1 leakage 0.000000e0 gradient_l1 6.822976e-2 face_l1 1.844948e-3 width_h 4.3756 ring_cells 68855
+PASS 8 false
+TABLE 8 time 1.174866799e-3 cells 1978571 sha256 ac77b643ae909dfe8238d02acdddda5def6df6cfa4ef487b7431420f7c2af901
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 599.74s
+
+COMPLETE 0
+Sun Dec 27 22:29:16 UTC 2026

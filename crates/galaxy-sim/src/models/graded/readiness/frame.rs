@@ -578,6 +578,13 @@ fn moved_where() {
     trace(Motion::Flow);
 }
 
+/// The same steps, but flat cells are steered as layers.
+#[test]
+#[ignore = "saves the cells of the moved mesh with layered steering"]
+fn moved_layered() {
+    trace(Motion::Layered);
+}
+
 /// The same steps, but the sites only follow the gas and nothing steers them.
 #[test]
 #[ignore = "saves the cells of the moved mesh without steering"]
