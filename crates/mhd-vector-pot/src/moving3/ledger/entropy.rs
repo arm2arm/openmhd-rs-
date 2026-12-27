@@ -13,6 +13,8 @@ use std::collections::BTreeMap;
 pub struct CellEntropy3 {
     /// Old, predicted and corrected values of log(P) − γ log(ρ).
     pub specific: [f64; 3],
+    /// The predictor density entering the geometric correction.
+    pub predictor_density: f64,
     /// Net inflow of mass times specific entropy, including the volume correction.
     pub transported: [f64; 2],
 }
@@ -109,6 +111,7 @@ impl FaceEntropyLedger3 {
                     id,
                     CellEntropy3 {
                         specific: specific[i],
+                        predictor_density: gas[1][i].density,
                         transported: [up, mean],
                     },
                 )
