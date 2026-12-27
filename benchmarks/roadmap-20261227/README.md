@@ -278,7 +278,11 @@ twelve material sheets, the density and initial power comparisons
 and all [six tube profiles](../m2/inclined-tube/faces/RESULTS.md) at
 both lengths. The rectangular replay checks both seeds, the three
 coarse trajectories against the earlier solver and all three fine
-trajectories through t = 1/16. The extension replay checks all twelve histories
+trajectories through t = 1/16. The [full-crossing launch](../m2/inclined-tube/rectangular/full/launch.json)
+replay binds all 23 controls to the prior short release, the solver hash,
+the three workflow identities and their resource requests. The physical
+verdict remains unset until all three histories are available.
+The extension replay checks all twelve histories
 at lengths 6, 12 and 18. It preserves the 22 energy failures
 and recomputes 72 stress and drift records. It also checks the
 18 integrated work records in each radial history against the

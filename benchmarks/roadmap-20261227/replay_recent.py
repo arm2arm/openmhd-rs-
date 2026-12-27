@@ -3,6 +3,7 @@
 
 import argparse
 from hashlib import sha256
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -350,6 +351,59 @@ def rectangular(last):
             break
     return dict(cases=len(prior), failed=report["failed"],
                 stages=sum(c["stages"]["count"] for c in prior.values() if "stages" in c))
+
+
+def tube_launch():
+    """Verify the immutable launch before or after collecting all three crossings."""
+    folder = ROOT/"benchmarks/m2/inclined-tube/rectangular/full"
+    rows = folder/"rows"
+    raw = (folder/"launch.json").read_bytes()
+    require(sha256(raw).hexdigest() == "99e65130ab2cf0601838ea64234836184cbed91be5e8504a3ac82b9c9fc11974",
+            "changed N32 tube launch")
+    launch = json.loads(raw)
+    binary = "3508047864a98ddbc303094c2294cd1f7fce2386c1887618aa75ee40bc5d5b2c"
+    manifest = json.loads((rows/"provenance.json").read_bytes())
+    controls = {k: v for k, v in manifest["runs"].items() if v["group"] != "fct27f"}
+    binaries = {k: v for k, v in manifest["binaries"].items() if k != "inclined-tube"}
+    prior = dict(manifest, runs=controls, binaries=binaries)
+    encoded = (json.dumps(prior, sort_keys=True, indent=2)+"\n").encode()
+    previous = (folder.parent/"through-32.json").read_bytes()
+    require(sha256(encoded).hexdigest() == launch["controls_sha256"]
+            and sha256(previous).hexdigest() == launch["previous_sha256"]
+            and json.loads(previous)["passed"] is True
+            and manifest["revision"] == launch["revision"]
+            and manifest["features"] == launch["features"], "tube launch prerequisites")
+    spec = importlib.util.spec_from_file_location("tube_full", folder/"full.py")
+    full = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(full)
+    counts = full.controls(rows, prior)
+    require(counts == {"fct27q": 8, "fct27e": 8, "fct27t": 6, "fct27w": 1}
+            and all(sha256((full.TUBE/name).read_bytes()).hexdigest() == digest
+                    for name, digest in full.PINS.items()), "tube controls or reference hashes")
+    expected = {mode+"-32" for mode in ("fixed", "comoving", "boost")}
+    published = set(manifest["runs"]) - set(controls)
+    complete = (folder/"results.json").is_file()
+    require(set(launch["runs"]) == expected and published == (expected if complete else set())
+            and {p.name for p in rows.glob("*.txt.gz")} == {k+".txt.gz" for k in published}
+            and manifest["binaries"].get("inclined-tube") == (binary if complete else None),
+            "incomplete N32 tube release")
+    for key, job in launch["runs"].items():
+        require(job["name"] == f"om26-fct27f-{key}.1" and job["inputs"] == {"solver": binary}
+                and job["args"] == ["timeout", "28800", "./solver", "rectangular-crossing",
+                                    key[:-3], "32", "4"]
+                and job["threads"] == job["cpu"] == 4 and job["memory"] == "12Gi", key+" tube launch")
+        if complete:
+            receipt = manifest["runs"][key]
+            require(all(receipt[k] == v for k, v in job.items()), key+" changed workflow")
+    passed = None
+    if complete:
+        saved = json.loads((folder/"results.json").read_bytes())
+        report = json.loads(run(folder, ["full.py", "rows"], int(not saved["passed"])))
+        compare_record(report, saved, "full rectangular tube")
+        require(report["complete"] is True and report["passed"] is (not report["failed"])
+                and set(report["cases"]) == expected, "N32 full crossing coverage")
+        passed = report["passed"]
+    return dict(controls=sum(counts.values()), launched=len(expected), complete=complete, passed=passed)
 
 
 def softening_launch(recompute):
@@ -1135,7 +1189,7 @@ if __name__ == "__main__":
                           gas_blast=gas_blast("8", args.volume_fft),
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
-                          tube_faces=tube_faces(), rectangular=rectangular("32"),
+                          tube_faces=tube_faces(), rectangular=rectangular("32"), tube_launch=tube_launch(),
                           extension=extension(), balanced=balanced(12), collision=collision(),
                           stream=stream(args.material_paths), relaxed=relaxed(args.material_paths),
                           refined=refined(args.material_paths), cloud_pairs=cloud_pairs(),
