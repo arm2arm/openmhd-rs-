@@ -1,0 +1,164 @@
+{
+  "binaries": {
+    "mhd_vector_pot": "fdfc3fe08550a2eed7c28060d40e443cf772aad971aa9469d76ea2228d8269f4"
+  },
+  "build_job": "612917",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "299df9c96f69a7b964aaf969792f45a857a67e0a",
+  "runs": {
+    "accepted_work_closes_and_preserves_observer_identity": {
+      "archived_sha256": "2346a161a0a6df712233f4bb03ade8a54a6d07ab4307d022c5383627110de717",
+      "args": [
+        "./solver",
+        "shearing::balanced::tests::accepted_work_closes_and_preserves_observer_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8839b8c9f42c7db55a230b4d7bebfd67e35db10e3fff5812a607edac1298754e",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:38:01 AM UTC 2026",
+      "group": "bal27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "fdfc3fe08550a2eed7c28060d40e443cf772aad971aa9469d76ea2228d8269f4"
+      },
+      "memory": "2Gi",
+      "name": "om26-bal27t-accepted-work-closes-and-preserves-observer-identity.1",
+      "output_sha256": "aa351283b0436419d0319ecbdff3ba5c23a74fd9ee20247741e463347fd3de86",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:38:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "coriolis_support_uses_peculiar_velocity": {
+      "archived_sha256": "15d5111a7b4cac6fa09b1a8568acab0d489e87ba1c7ea1eb2e0a35dae9c6972f",
+      "args": [
+        "./solver",
+        "shearing::balanced::tests::coriolis_support_uses_peculiar_velocity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "088eee0a232c20625a5e850bb7ce1b7945f6ef0f15b43408fa90b6f66135c6fb",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:38:07 AM UTC 2026",
+      "group": "bal27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "fdfc3fe08550a2eed7c28060d40e443cf772aad971aa9469d76ea2228d8269f4"
+      },
+      "memory": "2Gi",
+      "name": "om26-bal27t-coriolis-support-uses-peculiar-velocity.1",
+      "output_sha256": "6e81dd7a2b7a56fdaeb8bacc9cc26eef5a79485bdfde1c6980ec143534a8e8fb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:38:07 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "inadmissible_pressure_restores_both_sides_and_orders": {
+      "archived_sha256": "fb607ca8b4a5a4e1f572cf7905e9b0e90a106a79b1ce1a281d61a050b174dc89",
+      "args": [
+        "./solver",
+        "shearing::balanced::tests::inadmissible_pressure_restores_both_sides_and_orders",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "6e8d4e6e9004ae63d0e7e8a3764178fe740d2ffdf96e7e383febf35aacb78bdf",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:38:03 AM UTC 2026",
+      "group": "bal27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "fdfc3fe08550a2eed7c28060d40e443cf772aad971aa9469d76ea2228d8269f4"
+      },
+      "memory": "2Gi",
+      "name": "om26-bal27t-inadmissible-pressure-restores-both-sides-and-orders.1",
+      "output_sha256": "4fdd262fc38b9a554afcd362de3b989a5dfd462dbf464d7992b0f920e3b14ed7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:38:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "static_fourier_sheet_balances_on_sliding_faces": {
+      "archived_sha256": "386c3fba02da2fbb8109196934499aa104132859cc358aa3bbe166bf0fde69a7",
+      "args": [
+        "./solver",
+        "shearing::balanced::tests::static_fourier_sheet_balances_on_sliding_faces",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c09979ace3fd9bbfa473d756e91768807b292171b5aefd53ecfa1541f9694547",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:38:12 AM UTC 2026",
+      "group": "bal27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "fdfc3fe08550a2eed7c28060d40e443cf772aad971aa9469d76ea2228d8269f4"
+      },
+      "memory": "2Gi",
+      "name": "om26-bal27t-static-fourier-sheet-balances-on-sliding-faces.1",
+      "output_sha256": "fb8b8f6021c284ac8f24e9a8fde5dd93b332364507b3aa6739f1dcadceb8c66f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:38:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "zero_force_keeps_the_trace_contact_trajectory": {
+      "archived_sha256": "907d786134a17c0ac7f0d1e10135f19b254c30270bf3659c36497c151b5e977c",
+      "args": [
+        "./solver",
+        "shearing::balanced::tests::zero_force_keeps_the_trace_contact_trajectory",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "649a59e5ed0d487d454bc8c00ae6f96c23aa172c45a75bb4823393d351af3a93",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:38:05 AM UTC 2026",
+      "group": "bal27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "fdfc3fe08550a2eed7c28060d40e443cf772aad971aa9469d76ea2228d8269f4"
+      },
+      "memory": "2Gi",
+      "name": "om26-bal27t-zero-force-keeps-the-trace-contact-trajectory.1",
+      "output_sha256": "c265487174ed53bf06d76bc89c16f1d2dade502d42d0c164c5435e177d932270",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:38:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "ac59a30688b81a585d69729861c3f1125038ea93450d7865fdb08c413550382c"
+}

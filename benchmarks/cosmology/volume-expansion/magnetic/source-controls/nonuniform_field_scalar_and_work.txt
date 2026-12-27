@@ -1,0 +1,6 @@
+
+running 1 test
+test nonuniform_field_scalar_and_work ... SOURCE 3.94529044405162940e-2 3.94529044405162524e-2 -3.94529044405163010e-2 2.22044604925031308e-16 1.11022302462515654e-16
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s
