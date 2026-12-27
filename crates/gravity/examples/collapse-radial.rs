@@ -28,6 +28,7 @@ fn parse(args: &[String]) -> Result<Case, String> {
         "128" => 128,
         "256" => 256,
         "512" => 512,
+        "1024" if eps == "0.025" => 1024,
         _ => return Err(bad.into()),
     };
     let eps = match eps.as_str() {
@@ -43,9 +44,9 @@ fn parse(args: &[String]) -> Result<Case, String> {
     };
     let (cfl, radius, ambient) = match (clock.as_str(), outer.as_str(), ambient.as_str()) {
         ("1", "2", "6") => (0.3, 2, 1e-6),
-        ("2", "2", "6") if n == 512 => (0.15, 2, 1e-6),
-        ("1", "3", "6") if n == 512 => (0.3, 3, 1e-6),
-        ("1", "2", "7") if n == 512 => (0.3, 2, 1e-7),
+        ("2", "2", "6") if n >= 512 => (0.15, 2, 1e-6),
+        ("1", "3", "6") if n >= 512 => (0.3, 3, 1e-6),
+        ("1", "2", "7") if n >= 512 => (0.3, 2, 1e-7),
         _ => return Err(bad.into()),
     };
     Ok(Case {
@@ -239,6 +240,7 @@ mod tests {
             "128 0.05 1 2 6 20",
             "512 0.025 1 3 6 20",
             "512 0.05 1 2 7 125",
+            "1024 0.025 2 2 6 125",
         ] {
             assert!(args(command).is_ok())
         }
@@ -248,6 +250,8 @@ mod tests {
             "512 0 1 2 6 20",
             "512 0.1 1 2 6 75",
             "512 0.1 2 3 6 20",
+            "1024 0.05 1 2 6 125",
+            "1024 0.025 2 3 6 125",
         ] {
             assert!(args(command).is_err())
         }
