@@ -71,3 +71,50 @@ establishes escape or sustained outflow.
 The [receipts](spin/provenance.json) cover five Rust controls, nine
 reader controls and four trajectories on REANA at `2f7b40dce3`.
 Replay with `python3 -B spin.py spin` from this directory.
+
+## The sign of the specific angular momentum change depends on resolution
+
+With the [same physical cube](SPIN_GRID.md), positive initial spin and
+gravity on, the specific axial angular momentum **fell by 0.284% on
+8³ and rose by 4.552% on 16³** at the same time and step size.
+Halving the step on 8³ changed that measurement by less than 0.001
+percentage points. The coarser result does not establish magnetic
+braking. Both mass and total axial angular momentum grew on both
+meshes. Refinement changed which grew faster.
+
+Each column reports 100 times the final-to-initial ratio minus 100,
+for positive spin. The negative spin has reversed angular momenta
+and the same ratios to roundoff. No process reached a later epoch
+than 1/8.
+
+| Gravity | Grid | Steps | Mass | Axial angular momentum | Specific axial angular momentum | Magnetic energy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| On | 8³ | 16 | +5.9132% | +5.6116% | −0.2848% | +10.1620% |
+| On | 8³ | 32 | +5.9152% | +5.6144% | −0.2840% | +10.1634% |
+| On | 16³ | 32 | +10.5659% | +15.5989% | +4.5520% | +16.5160% |
+| Off | 8³ | 16 | −0.7760% | −4.4910% | −3.7440% | −0.2858% |
+| Off | 8³ | 32 | −0.7758% | −4.4901% | −3.7434% | −0.2857% |
+| Off | 16³ | 32 | −0.1964% | −0.8082% | −0.6130% | −0.3487% |
+
+In the 16³ gravity case the positive-spin core gained 0.004107
+mass units through inward transfers and lost 0.0001084 through
+outward ones. The two z sides had no outward mass. The gravity-off
+case transported 4.91 × 10⁻⁹ mass units outward across those sides.
+At 16³ the gravity-on volume RMS divergence was 2.7972 × 10⁻⁴
+for both the cell least-squares trace and the arithmetic-face sum,
+and 5.3298 × 10⁻⁴ for the limited-face sum. Only the last of these
+three decreased under spatial refinement. Both gas and force meshes
+changed and the initial velocity was sampled at different centroids.
+
+All [22 preflights and 12 runs](grid/provenance.json) completed
+on REANA. The four original solver streams and uncompressed face
+ledgers reproduced byte for byte. Across the new runs the largest
+local step residual was below 2.60 × 10⁻¹⁶, the largest normalized
+region residual below 6.12 × 10⁻¹⁶ and the largest spin reflection
+error below 2.23 × 10⁻¹⁶. These validate the accounting. The change
+of sign rules out a resolution-independent interpretation here.
+
+The driver used revision `0df7f1ac13` and the [per-case reader](spin_grid.py)
+used `63138040`. Raw ledgers remain in the individual REANA workspaces.
+Run `python3 -B compare_grid.py grid` here to check the receipts
+and [signed comparison](grid/summary.json) from the reduced records.

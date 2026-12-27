@@ -1,0 +1,6 @@
+test_clock_and_kick_scaling (__main__.SpinGrid.test_clock_and_kick_scaling) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+OK
