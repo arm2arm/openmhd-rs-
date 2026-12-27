@@ -1,0 +1,8 @@
+
+running 1 test
+test shearing::transport::tests::sliding_cell_heating_and_pair_balance ... SHEET_SLIDE 0.37 0.3387169708887616 0.08499801497353769
+SHEET_SLIDE 0.6666666666666666 0.41228413333333325 0.08525999231093155
+SHEET_SLIDE 1.13 0.3609598718852662 0.08485083669410293
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 331 filtered out; finished in 0.00s
