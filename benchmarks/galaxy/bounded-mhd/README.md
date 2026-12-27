@@ -364,6 +364,39 @@ replay at each step, propagating its outward rounding separately
 from the pivot scores. The fit comparisons, adjoints, projection
 and moving magnetic step remain open.
 
+### Can independent arithmetic check the compiled decisions?
+
+The [binary64 writer](QR_WITNESS.md) exports the score bits and two
+signed endpoints at each step of the factorization. The [source review](QR_WITNESS_REVIEW.md)
+required a separate check of the originating executable, inputs and
+number of values. The [Rust archive](records/serial/witness.json.xz)
+binds the unmodified files to their test names, release binary, preflight
+and individual receipts. It includes the six weighted tests selected
+with `--ignored`.
+
+<!-- replay: python3 witness_report.py witness -->
+
+All 13 Rust controls passed. All 11 emitted witnesses match the registered cut and metric counts.
+
+The [independent packager](fit-proof/README.md) propagates the full
+decimal intervals through each factorization. For example, even an
+exact square root of one has a nonzero interval in the independent
+decimal replay. The packager must preserve that width in later steps.
+The [review](FIT_PROOF_REVIEW.md) requires external input pins. All
+42 controls used the same five original compiled files and the three
+source files pinned in the import preflight. The [control archive](records/serial/proof.json.xz)
+includes the altered inputs, reports, factors and receipts.
+
+<!-- replay: python3 witness_report.py proof -->
+
+The 42 proof controls gave eight passes and 34 rejections for their registered reasons.
+
+These are individual factors. The corner tests still use mask order.
+The next step is to propagate the entire null basis interval into the
+weighted factorization in persistent cell order, then compare the
+assembled maps and their reverse-order peers. The original 225
+measurements remain reference results only.
+
 ### Rejecting hidden maps
 
 The [schema for 31 rejected cases](fit-export/README.md) restricts
