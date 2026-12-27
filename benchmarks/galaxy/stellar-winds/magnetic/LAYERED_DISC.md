@@ -196,3 +196,38 @@ both divergence diagnostics and all original magnetic limits. Retain
 the failures on the old meshes. The local patches and this quadrature
 cannot qualify an evolution, replace the matched hydro comparisons or
 establish stability under differential rotation.
+
+## Measured sample
+
+The [independent review](LAYERED_REVIEW.md) covers the sample source
+`6d2f1768`. The [build preflight](layered/preflight.sh), four individual
+controls and release sample ran on REANA at the integrated revision
+`28fb1e2e2783698c55f4b44badb8f0fabc93a4e1`.
+All six workflows finished successfully. The first request to create the
+whole-sample workflow failed before creation. After confirming absence
+twice, a fresh submission ran as `oc3-laywhole28fb1e2-sample.1`. Its
+[full record](layered/sample.json) includes the four test receipts,
+preflight, binary pins and original and replacement budgets.
+The release test executable SHA-256 is
+`f357d89f5d7f591a224c895fe5a9fdd3f9dd4318467fd28b9c22710f5e8976ab`.
+
+<!-- replay: python3 layered_report.py -->
+
+The revised disc has 2,181,464 sites in 35,272 columns, including 1,555,008 sites in the fine layers.
+The 5,940 extended columns put 0.1882% of the gas beyond the original vertical cut.
+
+| Quantity | Original | Layered | Relative change |
+|:---|---:|---:|---:|
+| Kinetic energy | 8743.824389 | 8743.711497 | -0.00129% |
+| Angular momentum about z | 575.084832 | 575.193057 | +0.01882% |
+
+Kinetic energy is in 10¹⁰ solar masses times (km/s)², angular momentum
+in 10¹⁰ solar masses times kpc km/s. The column extension above is a
+continuum integral. It includes a redistribution of mass within each
+extended column. The revised totals are 5 × 10⁹ solar masses of gas and
+5 × 10⁷ solar masses of metals. The specific heat is unchanged. The
+paired linear momentum sums to zero. The test verifies all 1,275,000
+ordered body records by digest before and after the operation. The
+review's caution about pooling symmetric column masses applies. The
+sample passes only the quadrature and initial population checks.
+The [atmosphere site budget](REDESIGN.md) is a separate measurement.
