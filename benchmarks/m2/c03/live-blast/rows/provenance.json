@@ -69,6 +69,40 @@
       "threads": 1,
       "trailing_lfs_removed": 1
     },
+    "boost-16": {
+      "archived_sha256": "9ea062469d2af871a1f8945978a5af9460be80190dacef414a44e7fb391a582d",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "live-blast",
+        "boost",
+        "16",
+        "4"
+      ],
+      "command_sha256": "51ee62ef49f184d8fccb39cc1dec6d6f06c86a4ce34e9c3c11f28986b1789824",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 09:58:16 AM UTC 2026",
+      "group": "lbl27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "656c479db9a29f7280b821bae78552b2a317d6690ac985604bd209c16742d8cc"
+      },
+      "memory": "8Gi",
+      "name": "om26-lbl27b-boost-16.1",
+      "output_sha256": "54e72758c8f2f22dbca1bc8a7cb97c7a7690f921cc213c5f261084654e543d55",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:36:43 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
     "boost-8": {
       "archived_sha256": "6463c4ba04a4d09ef4568993051c1682124be034f9b4bb7d2c316ee45285ec4c",
       "args": [
@@ -133,6 +167,40 @@
       "return_code": 0,
       "start": "Sun Dec 27 09:16:55 AM UTC 2026",
       "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "fixed-16": {
+      "archived_sha256": "6938674019588dcd08bf303199a2d8a287ee3ae3214dbd1017d9ce14c96fb4c9",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "live-blast",
+        "fixed",
+        "16",
+        "4"
+      ],
+      "command_sha256": "05732e1a36609bbb5e53512de32240b43db25a1d47a401a81f2703b524fa4275",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 09:37:22 AM UTC 2026",
+      "group": "lbl27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "656c479db9a29f7280b821bae78552b2a317d6690ac985604bd209c16742d8cc"
+      },
+      "memory": "8Gi",
+      "name": "om26-lbl27b-fixed-16.1",
+      "output_sha256": "306d25028d94b7bd1d13c552eb65182535ca1a861b857049fd8c9a4d72e63c8d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:36:49 AM UTC 2026",
+      "threads": 4,
       "trailing_lfs_removed": 0
     },
     "fixed-8": {
@@ -230,6 +298,40 @@
       "start": "Sun Dec 27 09:16:43 AM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 1
+    },
+    "planes-16": {
+      "archived_sha256": "2fdb31aceeaf49218d893be26d65d84847d0a544db9d72dc44a2f7b45745f569",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "live-blast",
+        "planes",
+        "16",
+        "4"
+      ],
+      "command_sha256": "0ccb6d799baee32221c1ffbf6e75da84218f90a91200e944b705c1d543ecafcf",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 09:58:14 AM UTC 2026",
+      "group": "lbl27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "656c479db9a29f7280b821bae78552b2a317d6690ac985604bd209c16742d8cc"
+      },
+      "memory": "8Gi",
+      "name": "om26-lbl27b-planes-16.1",
+      "output_sha256": "e9c7fd0687fe9ae24f46a75fad94c70dd9920d4a16dd7f7071d746475b927668",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:36:51 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
     },
     "planes-8": {
       "archived_sha256": "6e8445906b109eb33ebb6d81d73c6dccddb06600a84b285582061e6b3b8ebddf",

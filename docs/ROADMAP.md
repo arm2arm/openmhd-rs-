@@ -683,10 +683,14 @@ passed 23 preliminary checks and entered the queue for all three
 motions on 27 December. Paper agreement remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
-reached 0.02 on 8³ with 8.34% peak relative volume deformation.
-Its difference from the matched CT magnetic field fell by 4.13%
-relative to fixed sites. All three raw RMS divergences rose with
-motion. The coordinate planes preserve connectivity.
+passed all six runs through t = 0.02, including boosts and exact
+midpoint restarts. On 8³ and 16³ the moving planes changed cell
+volumes by up to 8.34% and 10.92%. Relative to fixed sites, the
+magnetic-vector L₁ difference from the matched CT solution fell
+by 4.13% and 3.69%. All three raw RMS divergences rose at 8³.
+At 16³ only the limited-face measure rose, by 8.19%. Connectivity
+stayed fixed. The hot fraction halved from 1/64 to 1/128, so these
+two grids do not establish a convergence order.
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 

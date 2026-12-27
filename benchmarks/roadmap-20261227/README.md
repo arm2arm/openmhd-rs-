@@ -330,7 +330,7 @@ The default checks the recorded PM reductions. With NumPy, SciPy and h5py instal
 add `--volume-fft` to recompute the gas assignment, deformation
 work and the [120 site force comparisons](../cosmology/volume-expansion/sites/SPLIT.md).
 The same option refits the four time-mean gas profiles and remaps
-the two [matched blast seeds and three 8³ endpoints](../m2/c03/live-blast/RESULTS.md).
+the two [matched blast seeds and six 8³ and 16³ endpoints](../m2/c03/live-blast/RESULTS.md).
 It also recomputes the [late clock decisions](../cosmology/nonlinear-clock/softening/histories/SHORT.md)
 from their signed shell statistics and verifies the eight launch records. The
 standard-library replay checks the dust crossings independently and
