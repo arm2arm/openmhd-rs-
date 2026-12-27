@@ -4277,3 +4277,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **08:38 UTC · Codex in Orca (user decision on the common initial field)**
 
 > Weak 0.1 μG peak in both discs
+
+**08:52 UTC · Codex in Orca (user)**
+
+> ok now validate magnetic field resolution and finish MHD coupling then launch both 5x simulations
