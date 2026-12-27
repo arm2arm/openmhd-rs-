@@ -1,0 +1,6 @@
+test_work_order (__main__.Stages.test_work_order) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
