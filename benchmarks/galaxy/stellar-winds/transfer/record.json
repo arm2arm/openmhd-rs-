@@ -1,0 +1,1151 @@
+{
+  "bands": [
+    "f555w",
+    "f438w",
+    "f336w"
+  ],
+  "cases": {
+    "kinetic": {
+      "convergence": {
+        "escape_fraction_pilot_minus_main": [
+          -0.0015091666666666725,
+          0.000789999999999999,
+          0.0007191666666666874
+        ],
+        "views": {
+          "edge": {
+            "scattered_fraction_pilot_minus_main": [
+              0.002819238267465232,
+              0.0030634283121163675,
+              -0.0005477552108798384
+            ],
+            "scattered_map_absolute_change_over_main": [
+              0.520382459627581,
+              0.8626907887790815,
+              1.1177067568242363
+            ]
+          },
+          "face": {
+            "scattered_fraction_pilot_minus_main": [
+              -0.0012628272570001375,
+              0.00629681819964828,
+              0.013706821164774119
+            ],
+            "scattered_map_absolute_change_over_main": [
+              0.5519312781206535,
+              0.8057575995136154,
+              1.0229893159032781
+            ]
+          }
+        }
+      },
+      "input": {
+        "below_912A_lsun": 2847342103.8256044,
+        "case": "kinetic",
+        "coarse_grid_max_absolute_fraction_of_intrinsic": 5.6168876706089183e-05,
+        "dust_bounds_kpc": [
+          [
+            -12.004331820340413,
+            -14.377598816363271,
+            -1.7750231922929096
+          ],
+          [
+            13.27881634241901,
+            14.687489643263673,
+            1.7220163316538872
+          ]
+        ],
+        "dust_msun": 13885657.721649408,
+        "dusty_cells": 7423,
+        "full_bc03_lsun": 82454557177.8745,
+        "gas_cells": 16879,
+        "max_relative_volume_error": 5.951779336044183e-08,
+        "model": "BC03-Padova1994-Chabrier-linear-SED",
+        "sha256": {
+          "UVIS.zip": "573fa11667da5501801d2d4cd92f3a7686e8069b4a37bd8c80acc759dc792e8e",
+          "bc03.tar.gz": "d7b51afa4749591d23bb7af0cfb08acc042ed1523661581d0cffa01c603dcd7b",
+          "dust/kinetic-edge.npz": "774f627f9b29e43ea7df31fd6bf00a49a238e80a8c13aa6b0e646480780ee797",
+          "dust/kinetic-face.npz": "750422ca4cd548d44906ce6c9ff611fdc97e41ac481ea86796faac7f1485caaa",
+          "edge.npz": "78600bf9807674a9d1e8e0aff4932ef47039659afd2c873b6a766133659f9896",
+          "face.npz": "091dcd74d8c3dcb90016c749df1214c6ceb4896cf55e4c8161ac69d94e75d798",
+          "frame-0100.bin": "bf741cfba121d2174974e4334b11423889a7663d404943f56de6d3a8b1c465ad",
+          "hst/kinetic-edge.npz": "0ba58d4e5db1b2548f8d6cb5a87122794de7f64142662918974b075a2a5b87be",
+          "hst/kinetic-face.npz": "2f80c86db844c081a8d6c477a83dc669a6f8b6da02e69fd264e3c5bac1f0427b",
+          "mesh.npz": "26c8938847c2b5a07897d3ed8ea9ea928f1496cc02804468053d0ed3b29cb5b0",
+          "mw31.dat": "b56680cc38b85f051f20c4405303e8c480cc9bec714fd5ba722a257a40ae840c",
+          "restart.bin": "b7394b7eae4f1db745de81d74e25a03f4a4568bbad960c72a65edccc5c561138",
+          "scene.bin": "ae930f016ca0e00cf98b3f0c44aaac2ad6599e035e7e6b7323c8214206aa5b93"
+        },
+        "source_nodes": 6779,
+        "stars": 115381,
+        "stellar_lsun": 79607215074.08475,
+        "templates": 301,
+        "time_gyr": 0.5,
+        "versions": {
+          "numpy": "2.5.5",
+          "python": "3.12.13",
+          "scipy": "1.18.1"
+        },
+        "wavelength_A": [
+          912.0,
+          1600000.0
+        ]
+      },
+      "runs": {
+        "main": {
+          "direct_escape_lsun": 50813484399.82598,
+          "equilibrium": {
+            "emission_cdf_sup": 0.0009576385902896897,
+            "heated_cells": 7420,
+            "mass_weighted_heated_K": 24.319027878884643,
+            "max_K": 47.266891212875066,
+            "max_relative_planck_interpolation_error": 1.2550863912830224e-05,
+            "min_heated_K": 13.103685095107261,
+            "peak_nu_lnu_um": 82.04696109024991,
+            "thermal_npz_sha256": "fd0036fae5a195e350dcf8452131f07872287112e9c6f70819a280b76b562bd5",
+            "unheated_mass_fraction": 0.00027138675529602265
+          },
+          "escape_fractions": [
+            0.6383025,
+            0.115,
+            0.2466975
+          ],
+          "escape_fractions_se": [
+            0.00020053290744837107,
+            0.00022783649772801918,
+            0.00019924240983984278
+          ],
+          "packet_lsun": 33169.67294753531,
+          "packets": 2400000,
+          "provenance": {
+            "execute_sha256": "555c7735682fc0296b54482a5b182ffcaa2ee316d2c6adf90900f5a53f9551c5",
+            "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+            "progress": [
+              "scene.bin: OK",
+              "worst column error 1.02999206386e-18 g/cm\u00b2",
+              "escaped 2400000 packets"
+            ],
+            "receipt": [
+              "Sat Dec 26 11:47:28 PM UTC 2026",
+              "x86_64",
+              "cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+              "max 100000",
+              "2147483648",
+              "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea  transport.c",
+              "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36  transport",
+              "ae930f016ca0e00cf98b3f0c44aaac2ad6599e035e7e6b7323c8214206aa5b93  scene.bin",
+              "181e4f5a70f38de583548482be57866b70572cbe59934b38039458d3dbe46065  result.bin",
+              "Sat Dec 26 11:47:49 PM UTC 2026",
+              "success"
+            ],
+            "sha256": {
+              "result.bin": "181e4f5a70f38de583548482be57866b70572cbe59934b38039458d3dbe46065",
+              "scene.bin": "ae930f016ca0e00cf98b3f0c44aaac2ad6599e035e7e6b7323c8214206aa5b93",
+              "transport": "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36",
+              "transport.c": "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea"
+            },
+            "workflow": "wdt-p2b-261226-kinetic-main.1"
+          },
+          "scattered_escape_lsun": 9154829733.519747,
+          "seed": 93241,
+          "signed_closure_packets": 0,
+          "stellar_absorbed_lsun": 19638900940.73902,
+          "stellar_scattering_events": 729072,
+          "thermal_emitted_lsun": 19768096816.869675,
+          "thermal_escape_lsun": 19638900940.73902,
+          "thermal_reabsorbed_lsun": 129195876.13065004,
+          "thermal_scattering_events": 0,
+          "views": {
+            "edge": {
+              "direct_fraction": [
+                0.2824121351885851,
+                0.2282234339962274,
+                0.17334987861944973
+              ],
+              "direct_lnu": [
+                1.536033358622653e-05,
+                8.348561955373818e-06,
+                2.4459881734701945e-06
+              ],
+              "direct_map_L1_over_legacy": [
+                0.005792836903813668,
+                0.00812764850264339,
+                0.01252474785415634
+              ],
+              "direct_minus_legacy_fraction": [
+                8.478348023971405e-05,
+                0.00021611415458336336,
+                0.00040229304003622235
+              ],
+              "directional_lsun": [
+                29453306094.5721,
+                3863895290.9275236,
+                19503788054.466766
+              ],
+              "directional_lsun_se": [
+                20168777.129976686,
+                12506871.853283653,
+                21746534.3501414
+              ],
+              "intrinsic_lnu": [
+                5.438977888102941e-05,
+                3.658065172883089e-05,
+                1.411012336985713e-05
+              ],
+              "legacy_direct_fraction": [
+                0.2823273517083454,
+                0.22800731984164405,
+                0.1729475855794135
+              ],
+              "legacy_direct_lnu": [
+                1.527186615636581e-05,
+                8.281254826979273e-06,
+                2.4157317425119393e-06
+              ],
+              "npz_sha256": "546708e9c2fffc2942c3b815bf746aaeb6a4322cb0fb8099e43ef88cfa178adf",
+              "scattered_fraction": [
+                0.07059779086675257,
+                0.06594636878002168,
+                0.05934827962734431
+              ],
+              "scattered_fraction_se": [
+                0.0009165973326125027,
+                0.0009390170188631648,
+                0.0020016803169125973
+              ],
+              "scattered_lnu": [
+                3.83979823473183e-06,
+                2.4123611491230192e-06,
+                8.374115473306068e-07
+              ],
+              "total_fraction": [
+                0.3530099260553371,
+                0.2941698027762485,
+                0.2326981582467939
+              ]
+            },
+            "face": {
+              "direct_fraction": [
+                0.7412218145963418,
+                0.6867891848052001,
+                0.622938870547711
+              ],
+              "direct_lnu": [
+                3.999052788068184e-05,
+                2.4959770811688572e-05,
+                8.750471667544675e-06
+              ],
+              "direct_map_L1_over_legacy": [
+                0.005559403617065557,
+                0.007454992275246377,
+                0.010745852424444471
+              ],
+              "direct_minus_legacy_fraction": [
+                5.665025583334593e-05,
+                0.0002047800269580069,
+                0.0003757053385410325
+              ],
+              "directional_lsun": [
+                59363474532.90443,
+                11092811134.214626,
+                19704539569.827805
+              ],
+              "directional_lsun_se": [
+                19755055.434347667,
+                17275870.27723513,
+                16162270.682570137
+              ],
+              "intrinsic_lnu": [
+                5.395217341580816e-05,
+                3.634269636725296e-05,
+                1.4047079226009663e-05
+              ],
+              "legacy_direct_fraction": [
+                0.7411651643405085,
+                0.6865844047782421,
+                0.62256316520917
+              ],
+              "legacy_direct_lnu": [
+                3.976943354796689e-05,
+                2.4775072835084314e-05,
+                8.657440093921877e-06
+              ],
+              "npz_sha256": "0f82da7a5221331e38bcafdd9210c00c5a7136eb12fe4ba00563e098bb53a27e",
+              "scattered_fraction": [
+                0.21930008705034765,
+                0.23291982090790392,
+                0.23041019342543573
+              ],
+              "scattered_fraction_se": [
+                0.001124223424164315,
+                0.0016639507793346643,
+                0.0028873356310094665
+              ],
+              "scattered_lnu": [
+                1.1831716326642182e-05,
+                8.46493432917089e-06,
+                3.2365902415273065e-06
+              ],
+              "total_fraction": [
+                0.9605219016466926,
+                0.9197090057130975,
+                0.8533490639731489
+              ]
+            }
+          },
+          "worst_column_g_cm2": 1.0299920638612292e-18
+        },
+        "pilot": {
+          "direct_escape_lsun": 50693343844.41001,
+          "equilibrium": {
+            "emission_cdf_sup": 0.0024185646817069047,
+            "heated_cells": 6759,
+            "mass_weighted_heated_K": 24.702326247626004,
+            "max_K": 47.35077893906496,
+            "max_relative_planck_interpolation_error": 1.2551124938586788e-05,
+            "min_heated_K": 17.033367751801713,
+            "peak_nu_lnu_um": 82.04696109024991,
+            "thermal_npz_sha256": "38e5fadcbd4a7028fc60a6066790b82f4db79281154be3bf84e432bcd737cdcb",
+            "unheated_mass_fraction": 0.06880309698849449
+          },
+          "escape_fractions": [
+            0.6367933333333333,
+            0.11579,
+            0.24741666666666667
+          ],
+          "escape_fractions_se": [
+            0.0008217768381483939,
+            0.0006301731363825197,
+            0.000864497869087348
+          ],
+          "packet_lsun": 265357.3835802825,
+          "packets": 300000,
+          "provenance": {
+            "execute_sha256": "c8142e0a830e04ceadb5e6218340ebe207bbb2bbf25d0408f1241270d269ba10",
+            "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+            "progress": [
+              "scene.bin: OK",
+              "worst column error 1.02999206386e-18 g/cm\u00b2",
+              "escaped 300000 packets"
+            ],
+            "receipt": [
+              "Sat Dec 26 11:47:34 PM UTC 2026",
+              "x86_64",
+              "cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+              "max 100000",
+              "2147483648",
+              "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea  transport.c",
+              "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36  transport",
+              "ae930f016ca0e00cf98b3f0c44aaac2ad6599e035e7e6b7323c8214206aa5b93  scene.bin",
+              "5cfc62e923a03724934ce708003c4984d7f78e6cef5ebe14b722e4fddb57788c  result.bin",
+              "Sat Dec 26 11:47:38 PM UTC 2026",
+              "success"
+            ],
+            "sha256": {
+              "result.bin": "5cfc62e923a03724934ce708003c4984d7f78e6cef5ebe14b722e4fddb57788c",
+              "scene.bin": "ae930f016ca0e00cf98b3f0c44aaac2ad6599e035e7e6b7323c8214206aa5b93",
+              "transport": "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36",
+              "transport.c": "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea"
+            },
+            "workflow": "wdt-p2b-261226-kinetic-pilot.1"
+          },
+          "scattered_escape_lsun": 9217719433.428274,
+          "seed": 38191,
+          "signed_closure_packets": 0,
+          "stellar_absorbed_lsun": 19696151796.246468,
+          "stellar_scattering_events": 91264,
+          "thermal_emitted_lsun": 19817154763.159077,
+          "thermal_escape_lsun": 19696151796.246468,
+          "thermal_reabsorbed_lsun": 121002966.91260882,
+          "thermal_scattering_events": 0,
+          "views": {
+            "edge": {
+              "direct_fraction": [
+                0.2824121351885851,
+                0.2282234339962274,
+                0.17334987861944973
+              ],
+              "direct_lnu": [
+                1.536033358622653e-05,
+                8.348561955373818e-06,
+                2.4459881734701945e-06
+              ],
+              "direct_map_L1_over_legacy": [
+                0.005792836903813668,
+                0.00812764850264339,
+                0.01252474785415634
+              ],
+              "direct_minus_legacy_fraction": [
+                8.478348023971405e-05,
+                0.00021611415458336336,
+                0.00040229304003622235
+              ],
+              "directional_lsun": [
+                29404520322.183376,
+                3914311690.020549,
+                19550865072.81348
+              ],
+              "directional_lsun_se": [
+                69597374.31288156,
+                38282916.422630996,
+                67123736.15313737
+              ],
+              "intrinsic_lnu": [
+                5.438977888102941e-05,
+                3.658065172883089e-05,
+                1.411012336985713e-05
+              ],
+              "legacy_direct_fraction": [
+                0.2823273517083454,
+                0.22800731984164405,
+                0.1729475855794135
+              ],
+              "legacy_direct_lnu": [
+                1.527186615636581e-05,
+                8.281254826979273e-06,
+                2.4157317425119393e-06
+              ],
+              "npz_sha256": "07ef48ab9d3cbc5f6e6bc7e5d78a8ac17bd2c3c7002603776d77d068e0ec27f2",
+              "scattered_fraction": [
+                0.0734170291342178,
+                0.06900979709213804,
+                0.058800524416464474
+              ],
+              "scattered_fraction_se": [
+                0.001752664450936865,
+                0.003467767706251873,
+                0.004553121387561271
+              ],
+              "scattered_lnu": [
+                3.9931359807122e-06,
+                2.5244233533047885e-06,
+                8.296826537286102e-07
+              ],
+              "total_fraction": [
+                0.35582916432280287,
+                0.2972332310883654,
+                0.23215040303591436
+              ]
+            },
+            "face": {
+              "direct_fraction": [
+                0.7412218145963418,
+                0.6867891848052001,
+                0.622938870547711
+              ],
+              "direct_lnu": [
+                3.999052788068184e-05,
+                2.4959770811688572e-05,
+                8.750471667544675e-06
+              ],
+              "direct_map_L1_over_legacy": [
+                0.005559403617065557,
+                0.007454992275246377,
+                0.010745852424444471
+              ],
+              "direct_minus_legacy_fraction": [
+                5.665025583334593e-05,
+                0.0002047800269580069,
+                0.0003757053385410325
+              ],
+              "directional_lsun": [
+                59338539616.81467,
+                11308051706.380733,
+                19753009407.608257
+              ],
+              "directional_lsun_se": [
+                46159428.8195016,
+                97891683.12477115,
+                68563742.4386077
+              ],
+              "intrinsic_lnu": [
+                5.395217341580816e-05,
+                3.634269636725296e-05,
+                1.4047079226009663e-05
+              ],
+              "legacy_direct_fraction": [
+                0.7411651643405085,
+                0.6865844047782421,
+                0.62256316520917
+              ],
+              "legacy_direct_lnu": [
+                3.976943354796689e-05,
+                2.4775072835084314e-05,
+                8.657440093921877e-06
+              ],
+              "npz_sha256": "6ce01d6c548a5873660ef6ed1fe1d32cb77573036883ead4cd4bc6aeb1f6df8b",
+              "scattered_fraction": [
+                0.2180372597933475,
+                0.2392166391075522,
+                0.24411701459020985
+              ],
+              "scattered_fraction_se": [
+                0.0034507119648920564,
+                0.007962479949688742,
+                0.010492312922164113
+              ],
+              "scattered_lnu": [
+                1.1763584051478302e-05,
+                8.6937776810805e-06,
+                3.4291310443656348e-06
+              ],
+              "total_fraction": [
+                0.9592590743896903,
+                0.9260058239127451,
+                0.867055885137922
+              ]
+            }
+          },
+          "worst_column_g_cm2": 1.0299920638612292e-18
+        }
+      }
+    },
+    "thermal": {
+      "convergence": {
+        "escape_fraction_pilot_minus_main": [
+          8.666666666667933e-05,
+          -0.00020833333333333814,
+          0.00012166666666663106
+        ],
+        "views": {
+          "edge": {
+            "scattered_fraction_pilot_minus_main": [
+              0.00177335627056497,
+              0.0036425065665828954,
+              0.00033044170855849736
+            ],
+            "scattered_map_absolute_change_over_main": [
+              0.5120594634341042,
+              0.786182715665237,
+              1.0020730204727106
+            ]
+          },
+          "face": {
+            "scattered_fraction_pilot_minus_main": [
+              0.0048000705413091815,
+              -0.0017812217789041074,
+              0.01103391752975344
+            ],
+            "scattered_map_absolute_change_over_main": [
+              0.5585176830052826,
+              0.7984538523194669,
+              1.0484638256366847
+            ]
+          }
+        }
+      },
+      "input": {
+        "below_912A_lsun": 3512138503.6617928,
+        "case": "thermal",
+        "coarse_grid_max_absolute_fraction_of_intrinsic": 5.617313913196876e-05,
+        "dust_bounds_kpc": [
+          [
+            -11.291170306398035,
+            -13.693270206709249,
+            -1.410890369630789
+          ],
+          [
+            12.491748631865525,
+            13.866313709942968,
+            1.4363936384388367
+          ]
+        ],
+        "dust_msun": 11507837.35788297,
+        "dusty_cells": 6849,
+        "full_bc03_lsun": 83019669234.59828,
+        "gas_cells": 18434,
+        "max_relative_volume_error": 5.9045742517582767e-08,
+        "model": "BC03-Padova1994-Chabrier-linear-SED",
+        "sha256": {
+          "UVIS.zip": "573fa11667da5501801d2d4cd92f3a7686e8069b4a37bd8c80acc759dc792e8e",
+          "bc03.tar.gz": "d7b51afa4749591d23bb7af0cfb08acc042ed1523661581d0cffa01c603dcd7b",
+          "dust/thermal-edge.npz": "00f192cc222bdf99b2a6a68305fcd9bb2048fd9c8eaf60d17606686bc004da0c",
+          "dust/thermal-face.npz": "7420af463eb91d681a27668b3b99fcc383791dff8915b6081e94e00967c0916a",
+          "edge.npz": "ea4d975a9bddd6633e2392fb511103e3ae1df1f0e8b3271e8b7afbb032a4a62e",
+          "face.npz": "c2ed5666ed749ebdc5abca030a5d4e6a03a7bf4511154ec5bfca8ab2d4bdec51",
+          "frame-0100.bin": "9fdc889b5ddd02ff2b7db77bb67a15efef90381b6ffb479d9e31b51702bde21d",
+          "hst/thermal-edge.npz": "38a70d7039043fe9776f2c10dca3ee04df378f8f4a229c82722f6fd2a4e219c9",
+          "hst/thermal-face.npz": "e5df28f45b03085d242b8d1aadb5dd12d898572c9fe4eb248e915cabb67ea02b",
+          "mesh.npz": "103c31102ae10244876ea1a3b18b9a7a0fd87d969bef6860053565516ce9ccc9",
+          "mw31.dat": "b56680cc38b85f051f20c4405303e8c480cc9bec714fd5ba722a257a40ae840c",
+          "restart.bin": "e6d14df465ce882f329b248ba7146eb1e9208261dca59aa6e71adaa0eb89a75e",
+          "scene.bin": "21d5ee424267d8428169fe8ce4280df85044db3ed66a6af6e8d1d021670f8906"
+        },
+        "source_nodes": 6779,
+        "stars": 113590,
+        "stellar_lsun": 79507530730.97234,
+        "templates": 309,
+        "time_gyr": 0.5,
+        "versions": {
+          "numpy": "2.5.5",
+          "python": "3.12.13",
+          "scipy": "1.18.1"
+        },
+        "wavelength_A": [
+          912.0,
+          1600000.0
+        ]
+      },
+      "runs": {
+        "main": {
+          "direct_escape_lsun": 49552273452.7712,
+          "equilibrium": {
+            "emission_cdf_sup": 0.0008518845364176817,
+            "heated_cells": 6848,
+            "mass_weighted_heated_K": 25.304672361204506,
+            "max_K": 52.68208868196824,
+            "max_relative_planck_interpolation_error": 1.2551953750605804e-05,
+            "min_heated_K": 13.163945362501137,
+            "peak_nu_lnu_um": 76.35060803383345,
+            "thermal_npz_sha256": "39173dac83234431b38e50218aeeaa9574941c0caa234a8bace5003bc954d7bb",
+            "unheated_mass_fraction": 0.00010048103317951139
+          },
+          "escape_fractions": [
+            0.62324,
+            0.09338166666666667,
+            0.28337833333333334
+          ],
+          "escape_fractions_se": [
+            0.0003708252467623579,
+            0.00012138302345813592,
+            0.00027395762040464906
+          ],
+          "packet_lsun": 33128.13780457181,
+          "packets": 2400000,
+          "provenance": {
+            "execute_sha256": "d4cc3d3962d556f52575053a7701cfb277fffb0c011ee316c609c1c385cd863c",
+            "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+            "progress": [
+              "scene.bin: OK",
+              "worst column error 1.19262238973e-18 g/cm\u00b2",
+              "escaped 2400000 packets"
+            ],
+            "receipt": [
+              "Sat Dec 26 11:47:43 PM UTC 2026",
+              "x86_64",
+              "cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+              "max 100000",
+              "2147483648",
+              "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea  transport.c",
+              "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36  transport",
+              "21d5ee424267d8428169fe8ce4280df85044db3ed66a6af6e8d1d021670f8906  scene.bin",
+              "f8fcb17a480823006f77090f753ffb8605e60aa83d4271b23be3bfd9a9044eee  result.bin",
+              "Sat Dec 26 11:48:07 PM UTC 2026",
+              "success"
+            ],
+            "sha256": {
+              "result.bin": "f8fcb17a480823006f77090f753ffb8605e60aa83d4271b23be3bfd9a9044eee",
+              "scene.bin": "21d5ee424267d8428169fe8ce4280df85044db3ed66a6af6e8d1d021670f8906",
+              "transport": "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36",
+              "transport.c": "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea"
+            },
+            "workflow": "wdt-p2b-261226-thermal-main.1"
+          },
+          "scattered_escape_lsun": 7424545732.209415,
+          "seed": 93241,
+          "signed_closure_packets": 0,
+          "stellar_absorbed_lsun": 22530711545.991722,
+          "stellar_scattering_events": 803341,
+          "thermal_emitted_lsun": 22941897992.42207,
+          "thermal_escape_lsun": 22530711545.991722,
+          "thermal_reabsorbed_lsun": 411186446.4303453,
+          "thermal_scattering_events": 1,
+          "views": {
+            "edge": {
+              "direct_fraction": [
+                0.32641189385263875,
+                0.26568503223385564,
+                0.1951589911982495
+              ],
+              "direct_lnu": [
+                1.7185697884956637e-05,
+                9.307251405474908e-06,
+                2.7065860316272197e-06
+              ],
+              "direct_map_L1_over_legacy": [
+                0.005985747473328272,
+                0.008631529400099622,
+                0.013702396319263316
+              ],
+              "direct_minus_legacy_fraction": [
+                0.00011558655490367942,
+                0.0003072786814038442,
+                0.0006749346027392633
+              ],
+              "directional_lsun": [
+                30976636431.67029,
+                3397270710.5804296,
+                22389063639.69822
+              ],
+              "directional_lsun_se": [
+                28591459.256678343,
+                13608061.629296519,
+                26866159.102131594
+              ],
+              "intrinsic_lnu": [
+                5.265034212483464e-05,
+                3.5031146945766506e-05,
+                1.3868620733326974e-05
+              ],
+              "legacy_direct_fraction": [
+                0.32629630729773507,
+                0.2653777535524518,
+                0.19448405659551024
+              ],
+              "legacy_direct_lnu": [
+                1.7083440722814328e-05,
+                9.227603078212886e-06,
+                2.6700006248922658e-06
+              ],
+              "npz_sha256": "ac9b82e60a99e918ed45044e69b88567aec622ace7618156be065ce24a9bfe7c",
+              "scattered_fraction": [
+                0.061863731334606716,
+                0.056660673770912905,
+                0.04876573659537105
+              ],
+              "scattered_fraction_se": [
+                0.0006767976605375614,
+                0.0006265585963296157,
+                0.0010821923171667538
+              ],
+              "scattered_lnu": [
+                3.2571466198858964e-06,
+                1.984888388914988e-06,
+                6.763135056225249e-07
+              ],
+              "total_fraction": [
+                0.3882756251872456,
+                0.32234570600476814,
+                0.2439247277936207
+              ]
+            },
+            "face": {
+              "direct_fraction": [
+                0.7399613925257821,
+                0.6787611071850195,
+                0.5827638493940024
+              ],
+              "direct_lnu": [
+                3.862922404857292e-05,
+                2.3613229587639477e-05,
+                8.044713528559408e-06
+              ],
+              "direct_map_L1_over_legacy": [
+                0.005751327240121842,
+                0.007909502867948587,
+                0.011494177108740917
+              ],
+              "direct_minus_legacy_fraction": [
+                9.521267794798671e-05,
+                0.0003112022455685759,
+                0.0007706831385025925
+              ],
+              "directional_lsun": [
+                56201120152.12258,
+                8885613449.591024,
+                22657354429.071243
+              ],
+              "directional_lsun_se": [
+                30005075.388772998,
+                17106044.466322925,
+                22307523.237494066
+              ],
+              "intrinsic_lnu": [
+                5.220437774018998e-05,
+                3.478871923815589e-05,
+                1.380441414978786e-05
+              ],
+              "legacy_direct_fraction": [
+                0.7398661798478341,
+                0.6784499049394509,
+                0.5819931662554998
+              ],
+              "legacy_direct_lnu": [
+                3.840832520159382e-05,
+                2.342792633708656e-05,
+                7.95329692510375e-06
+              ],
+              "npz_sha256": "8f44f58dbd4f7a10fd811c91ad3fb7562a4758e35bab2ad2e03cbc14cbee091a",
+              "scattered_fraction": [
+                0.1755344706259993,
+                0.18761302325065254,
+                0.1844210687255559
+              ],
+              "scattered_fraction_se": [
+                0.0005902728279255044,
+                0.0013811269471143983,
+                0.0016602951401796452
+              ],
+              "scattered_lnu": [
+                9.16366781098395e-06,
+                6.526816791288564e-06,
+                2.5458248106340633e-06
+              ],
+              "total_fraction": [
+                0.9154958631517829,
+                0.8663741304356736,
+                0.7671849181195518
+              ]
+            }
+          },
+          "worst_column_g_cm2": 1.1926223897340549e-18
+        },
+        "pilot": {
+          "direct_escape_lsun": 49559164105.434555,
+          "equilibrium": {
+            "emission_cdf_sup": 0.003334794954738112,
+            "heated_cells": 6445,
+            "mass_weighted_heated_K": 25.52621160047644,
+            "max_K": 52.15897073878056,
+            "max_relative_planck_interpolation_error": 1.2551494522283768e-05,
+            "min_heated_K": 17.299571084441236,
+            "peak_nu_lnu_um": 76.35060803383345,
+            "thermal_npz_sha256": "754637427bfc9474e1558c13e57894f465a5578714a4d0466013ac8ce5f87421",
+            "unheated_mass_fraction": 0.04812718744686536
+          },
+          "escape_fractions": [
+            0.6233266666666667,
+            0.09317333333333333,
+            0.2835
+          ],
+          "escape_fractions_se": [
+            0.0008289289669949001,
+            0.0004444494949207992,
+            0.0010241744643044628
+          ],
+          "packet_lsun": 265025.10243657447,
+          "packets": 300000,
+          "provenance": {
+            "execute_sha256": "28d01bad3053a2b3e65cb2b2930dc2f36e2b548b73f72470ec6d02865de50b01",
+            "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+            "progress": [
+              "scene.bin: OK",
+              "worst column error 1.19262238973e-18 g/cm\u00b2",
+              "escaped 300000 packets"
+            ],
+            "receipt": [
+              "Sat Dec 26 11:47:40 PM UTC 2026",
+              "x86_64",
+              "cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+              "max 100000",
+              "2147483648",
+              "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea  transport.c",
+              "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36  transport",
+              "21d5ee424267d8428169fe8ce4280df85044db3ed66a6af6e8d1d021670f8906  scene.bin",
+              "9e43860aefa7fdc6b4ac4fdf8dfe503b3555c7404c5b6813fdd7e9e3bc17ce5c  result.bin",
+              "Sat Dec 26 11:47:45 PM UTC 2026",
+              "success"
+            ],
+            "sha256": {
+              "result.bin": "9e43860aefa7fdc6b4ac4fdf8dfe503b3555c7404c5b6813fdd7e9e3bc17ce5c",
+              "scene.bin": "21d5ee424267d8428169fe8ce4280df85044db3ed66a6af6e8d1d021670f8906",
+              "transport": "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36",
+              "transport.c": "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea"
+            },
+            "workflow": "wdt-p2b-261226-thermal-pilot.1"
+          },
+          "scattered_escape_lsun": 7407981663.30713,
+          "seed": 38191,
+          "signed_closure_packets": 0,
+          "stellar_absorbed_lsun": 22540384962.23066,
+          "stellar_scattering_events": 100346,
+          "thermal_emitted_lsun": 22945608343.856182,
+          "thermal_escape_lsun": 22540384962.23066,
+          "thermal_reabsorbed_lsun": 405223381.6255224,
+          "thermal_scattering_events": 0,
+          "views": {
+            "edge": {
+              "direct_fraction": [
+                0.32641189385263875,
+                0.26568503223385564,
+                0.1951589911982495
+              ],
+              "direct_lnu": [
+                1.7185697884956637e-05,
+                9.307251405474908e-06,
+                2.7065860316272197e-06
+              ],
+              "direct_map_L1_over_legacy": [
+                0.005985747473328272,
+                0.008631529400099622,
+                0.013702396319263316
+              ],
+              "direct_minus_legacy_fraction": [
+                0.00011558655490367942,
+                0.0003072786814038442,
+                0.0006749346027392633
+              ],
+              "directional_lsun": [
+                30994372249.745193,
+                3401165032.5049386,
+                22390765534.78961
+              ],
+              "directional_lsun_se": [
+                52888840.710938364,
+                39609585.22345795,
+                88975839.48270819
+              ],
+              "intrinsic_lnu": [
+                5.265034212483464e-05,
+                3.5031146945766506e-05,
+                1.3868620733326974e-05
+              ],
+              "legacy_direct_fraction": [
+                0.32629630729773507,
+                0.2653777535524518,
+                0.19448405659551024
+              ],
+              "legacy_direct_lnu": [
+                1.7083440722814328e-05,
+                9.227603078212886e-06,
+                2.6700006248922658e-06
+              ],
+              "npz_sha256": "a32493bd913019204f477b0a5bd0576e9a683b52b008f73b6f39c80c535189e5",
+              "scattered_fraction": [
+                0.06363708760517169,
+                0.0603031803374958,
+                0.049096178303929545
+              ],
+              "scattered_fraction_se": [
+                0.00195792400543475,
+                0.002765057316893889,
+                0.0033027630406882377
+              ],
+              "scattered_lnu": [
+                3.3505144342403634e-06,
+                2.112489571699873e-06,
+                6.808962763529952e-07
+              ],
+              "total_fraction": [
+                0.39004898145781025,
+                0.3259882125713513,
+                0.24425516950217938
+              ]
+            },
+            "face": {
+              "direct_fraction": [
+                0.7399613925257821,
+                0.6787611071850195,
+                0.5827638493940024
+              ],
+              "direct_lnu": [
+                3.862922404857292e-05,
+                2.3613229587639477e-05,
+                8.044713528559408e-06
+              ],
+              "direct_map_L1_over_legacy": [
+                0.005751327240121842,
+                0.007909502867948587,
+                0.011494177108740917
+              ],
+              "direct_minus_legacy_fraction": [
+                9.521267794798671e-05,
+                0.0003112022455685759,
+                0.0007706831385025925
+              ],
+              "directional_lsun": [
+                56156481876.5645,
+                8931476769.800846,
+                22662226626.28831
+              ],
+              "directional_lsun_se": [
+                61849577.452254124,
+                61422531.418812625,
+                85421460.63707863
+              ],
+              "intrinsic_lnu": [
+                5.220437774018998e-05,
+                3.478871923815589e-05,
+                1.380441414978786e-05
+              ],
+              "legacy_direct_fraction": [
+                0.7398661798478341,
+                0.6784499049394509,
+                0.5819931662554998
+              ],
+              "legacy_direct_lnu": [
+                3.840832520159382e-05,
+                2.342792633708656e-05,
+                7.95329692510375e-06
+              ],
+              "npz_sha256": "a0cce1ade47ad9f5ec6dd126a482761ded395cebcfbc59e6e4f3f9f871ac77d0",
+              "scattered_fraction": [
+                0.1803345411673085,
+                0.18583180147174844,
+                0.19545498625530933
+              ],
+              "scattered_fraction_se": [
+                0.00337294447365701,
+                0.004212577773692441,
+                0.005680757309224265
+              ],
+              "scattered_lnu": [
+                9.414252506702013e-06,
+                6.464850366921381e-06,
+                2.698141577909384e-06
+              ],
+              "total_fraction": [
+                0.9202959336930903,
+                0.8645929086567686,
+                0.7782188356493106
+              ]
+            }
+          },
+          "worst_column_g_cm2": 1.1926223897340549e-18
+        }
+      }
+    }
+  },
+  "code_sha256": {
+    "campaign.py": "f1308af99217721bd567cf246cebee8020fa75c3e43ea2f2b729844c06c2d20f",
+    "checks.c": "2d0809c58cba22357505aed2be07651f268dc2fd6792ad2ebf49bb948df794ef",
+    "figure.py": "d8bb5818c6dee0c56c417d53c2ff0fd544d52da04d1bd73ca05058847d8fe9f0",
+    "from_populations.py": "bc1884d0a0c301b80e992b7ed724a53c6501109280eec9e66576d96404fffa01",
+    "prepare.py": "335890ff9ffcb8d76d4230308d331093f449e94990b9ed36f4d46e9f20a20cbb",
+    "reduce.py": "a4dca837a75b06d84c37619b98642deeaa8cb0e69d8b7ae5493546cab1cf99db",
+    "table.py": "23675128928b2db3320998dfd72120cfc6998e81ca895a388b8ef989b608bfee",
+    "transport.c": "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea"
+  },
+  "fixtures": {
+    "absorb": {
+      "execute_sha256": "69a0878d88e83a08176190617687d8adda4925780f6c39a7ed9c75e2a1052b5a",
+      "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "progress": [
+        "+z 1.7 expected 1.7 tolerance 1e-14",
+        "-y 1.4 expected 1.4 tolerance 1e-14",
+        "oblique 1.12249721603 expected 1.12249721603 tolerance 1e-14",
+        "outside receding 0 expected 0 tolerance 0",
+        "outside entering 2 expected 2 tolerance 1e-14",
+        "direct attenuation 0.496585303791 expected 0.496585303791 tolerance 1e-14",
+        "absorbed fraction 0.50514 expected 0.503414696209 tolerance 0.006"
+      ],
+      "receipt": [
+        "Sat Dec 26 11:45:08 PM UTC 2026",
+        "x86_64",
+        "cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+        "max 100000",
+        "2147483648",
+        "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea  transport.c",
+        "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36  transport",
+        "2d0809c58cba22357505aed2be07651f268dc2fd6792ad2ebf49bb948df794ef  checks.c",
+        "7d990837104c444e0a4be1ebe9c5940aa407e7e8d8d2ed43afbfeff66c26734e  checks",
+        "Sat Dec 26 11:45:09 PM UTC 2026",
+        "success"
+      ],
+      "sha256": {
+        "checks": "7d990837104c444e0a4be1ebe9c5940aa407e7e8d8d2ed43afbfeff66c26734e",
+        "checks.c": "2d0809c58cba22357505aed2be07651f268dc2fd6792ad2ebf49bb948df794ef",
+        "transport": "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36",
+        "transport.c": "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea"
+      },
+      "workflow": "wdt-p2b-261226-absorb.1"
+    },
+    "clear": {
+      "execute_sha256": "c35274c260313ffe0be867482ee30f7ab570d29485e4f6d3a9921b12601694d4",
+      "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "progress": [
+        "direct 200000 expected 200000 tolerance 0",
+        "processed 0 expected 0 tolerance 0",
+        "two eyes 400000 expected 400000 tolerance 0"
+      ],
+      "receipt": [
+        "Sat Dec 26 11:45:06 PM UTC 2026",
+        "x86_64",
+        "cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+        "max 100000",
+        "2147483648",
+        "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea  transport.c",
+        "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36  transport",
+        "2d0809c58cba22357505aed2be07651f268dc2fd6792ad2ebf49bb948df794ef  checks.c",
+        "7d990837104c444e0a4be1ebe9c5940aa407e7e8d8d2ed43afbfeff66c26734e  checks",
+        "Sat Dec 26 11:45:07 PM UTC 2026",
+        "success"
+      ],
+      "sha256": {
+        "checks": "7d990837104c444e0a4be1ebe9c5940aa407e7e8d8d2ed43afbfeff66c26734e",
+        "checks.c": "2d0809c58cba22357505aed2be07651f268dc2fd6792ad2ebf49bb948df794ef",
+        "transport": "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36",
+        "transport.c": "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea"
+      },
+      "workflow": "wdt-p2b-261226-clear.1"
+    },
+    "scatter": {
+      "execute_sha256": "995d52cb453a996286234dc6f3be91bdff0965952e787cb0498fa487c219e9fa",
+      "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "progress": [
+        "HG mean 0.600337757606 expected 0.6 tolerance 0.006",
+        "HG integral 0.999999999766 expected 1 tolerance 1e-08",
+        "forward peel 3.46304684532 expected 3.47609712654 tolerance 0.05",
+        "elastic escape 200000 expected 200000 tolerance 0",
+        "no thermal photons 0 expected 0 tolerance 0",
+        "cubic symmetry 0.587961822281 expected 0.592065852459 tolerance 0.025"
+      ],
+      "receipt": [
+        "Sat Dec 26 11:45:04 PM UTC 2026",
+        "x86_64",
+        "cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+        "max 100000",
+        "2147483648",
+        "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea  transport.c",
+        "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36  transport",
+        "2d0809c58cba22357505aed2be07651f268dc2fd6792ad2ebf49bb948df794ef  checks.c",
+        "7d990837104c444e0a4be1ebe9c5940aa407e7e8d8d2ed43afbfeff66c26734e  checks",
+        "Sat Dec 26 11:45:05 PM UTC 2026",
+        "success"
+      ],
+      "sha256": {
+        "checks": "7d990837104c444e0a4be1ebe9c5940aa407e7e8d8d2ed43afbfeff66c26734e",
+        "checks.c": "2d0809c58cba22357505aed2be07651f268dc2fd6792ad2ebf49bb948df794ef",
+        "transport": "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36",
+        "transport.c": "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea"
+      },
+      "workflow": "wdt-p2b-261226-scatter.1"
+    },
+    "thermal": {
+      "execute_sha256": "3ec216b0852bed3f5534daca4ec6c6b5c6ae4518c4cdf0dc32ecd6990f555978",
+      "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "progress": [
+        "thermal escape 0.50397 expected 0.503414696209 tolerance 0.006",
+        "IR balance 100794 expected 100794 tolerance 0",
+        "grey equilibrium K 25.0065842653 expected 25.0068913641 tolerance 0.003",
+        "emission CDF discrepancy 0.00309220795169 expected 0 tolerance 0.01",
+        "packet conservation 100794 expected 100794 tolerance 0"
+      ],
+      "receipt": [
+        "Sat Dec 26 11:45:02 PM UTC 2026",
+        "x86_64",
+        "cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+        "max 100000",
+        "2147483648",
+        "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea  transport.c",
+        "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36  transport",
+        "2d0809c58cba22357505aed2be07651f268dc2fd6792ad2ebf49bb948df794ef  checks.c",
+        "7d990837104c444e0a4be1ebe9c5940aa407e7e8d8d2ed43afbfeff66c26734e  checks",
+        "Sat Dec 26 11:45:03 PM UTC 2026",
+        "success"
+      ],
+      "sha256": {
+        "checks": "7d990837104c444e0a4be1ebe9c5940aa407e7e8d8d2ed43afbfeff66c26734e",
+        "checks.c": "2d0809c58cba22357505aed2be07651f268dc2fd6792ad2ebf49bb948df794ef",
+        "transport": "e4edf713cf791de0a6867e3a2001a82381a98573dbf1b1a29a5becd38c864d36",
+        "transport.c": "1dd516e1f6377d155493adf19dc1a1cbf6bdf27c2b1c2f94d2626cd9855cecea"
+      },
+      "workflow": "wdt-p2b-261226-thermal.1"
+    }
+  },
+  "parent_sha256": {
+    "../bar/orbits.py": "3fd9b2643e5d88e45ec26d58630c7fdf5a6d29d30609eb0e6616f4b922dd3bf4",
+    "drawing.py": "56776e7b5041e73eb11f98cac7b9ad52946400b871b14c74da9713e717c474c2",
+    "dust.json": "2993439423878426bca16ab9926020572b8d7087a08232758c11b7cb8ba0c335",
+    "dust.py": "715946fdee6782ec1814ba1b5358c4e2d968072a3a094bcbe550b0bd8b68a5bf",
+    "evidence.json": "9dcbcaf34648d309de7e61cf798f6d4e1b04f9f7ab7cf1954774f180147a9cc5",
+    "light.py": "75c8cdda533773664819b73efaa530b82473bce640921dfa6219ecfe7a5562db",
+    "measure.py": "9988a1135685fbac17873070115f8dbf6ba85789f669a686b220400cd9d0418b",
+    "movie_columns.py": "fec93ea77802396c55befc90973c18e1fb663306af0428283f11b61ed4e4e4d9",
+    "sightlines.py": "41400de85ad5eed91f28b736acff8599837cc2a5624da17e9f726eb7a9b24754",
+    "starlight.py": "4b022ae539d0cacc9645625cf13375d6c06bc797ac37a2d48e3678497b09545c"
+  },
+  "requested_cpus": 1,
+  "requested_memory": "2Gi",
+  "schema": 1
+}

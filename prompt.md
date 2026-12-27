@@ -4248,6 +4248,10 @@ This followed the first film of a barred galaxy without and with a black hole.
 
 > ok add to paper and blog this
 
+**23:32 UTC · Codex in Orca (user)**
+
+> in parallel do p0-p2
+
 **23:34 UTC · Codex in Orca (user)**
 
 > ok now commit prompt.md to main and delete the merged branch

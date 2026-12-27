@@ -128,6 +128,21 @@ to z = −0.75 kpc adds 0.00527 solar masses per year to the displayed-data
 inward estimate. Removing that contribution recovers the recorded rate.
 The [checker](measure.py) reports it and retains the original row.
 
+## From stellar spectra to camera images
+
+The [independent photometry checks](photometry/README.md) compare synthetic
+magnitudes with synphot and match SDSS apertures to NGC 3184. The
+[population experiment](populations/README.md) assigns initial age and
+abundance distributions, adds hydrogen emission and screens stars in
+their birth clouds. These are assumptions about how to calculate light
+from the same particle orbits.
+
+The [diffuse transfer calculation](transfer/README.md) follows scattered
+light and thermal emission for both the original sources and the
+[updated spectra](transfer/POPULATIONS.md). The [detector model](detector/README.md)
+produces WFC3/UVIS2 cutouts. See the [combined camera measurements](detector/COMBINED.md)
+for all stages together. The original film uses the direct beam only.
+
 ## Mock Hubble colours
 
 The static maps span 30 kpc horizontally and include the bulge from the
