@@ -152,6 +152,7 @@ fn main() -> Result<()> {
         match flag.as_str() {
             "material" => return material::run(rest),
             "precursor" => return material::precursor(rest),
+            "stream" => return material::stream(rest),
             "collision" => return material::collision::run(rest),
             _ => {}
         }

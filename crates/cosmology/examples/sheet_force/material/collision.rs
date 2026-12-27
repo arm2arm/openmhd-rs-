@@ -1,6 +1,8 @@
-//! Two colliding gas streams. Only this nonexpanding control has a
-//! dissipative stress. The smooth EdS runs keep their original secant.
-use super::step::{Inertia, secant};
+//! Two colliding gas streams. The nonexpanding control and the coupled
+//! stream share a pressure operator. Smooth runs keep the original secant.
+#[cfg(test)]
+use super::step::secant;
+use super::step::{Inertia, Stress, stress};
 use super::{GAMMA, Pair, Result, kinetic, next};
 use std::io::{BufWriter, Write, stdout};
 
@@ -67,31 +69,6 @@ impl State {
             .map(|(i, &l)| kinetic(mass, l, self.q[next(i, self.q.len())]) + self.internal[i])
             .sum()
     }
-}
-
-struct Stress {
-    pressure: f64,
-    ratio: f64,
-    heat: f64,
-}
-
-/// The same pressure multiplies the width change in the energy update
-/// and the two opposite nodal impulses. Heat is zero during expansion.
-fn stress(mass: f64, dt: f64, e: f64, h0: f64, h1: f64) -> Result<Stress> {
-    let reversible = secant(e, h0, h1)?;
-    let ratio = (h1 / h0).powf(1. - GAMMA);
-    let compression = ((h0 - h1) / dt).max(0.);
-    let extra = (2. * mass / (h0 + h1)) * compression * compression;
-    let pressure = reversible + (2. * ratio / (1. + ratio)) * extra;
-    let heat = extra * (h0 - h1);
-    if !(mass > 0. && dt > 0. && pressure.is_finite() && ratio.is_finite() && heat.is_finite()) {
-        return Err("invalid collision stress".into());
-    }
-    Ok(Stress {
-        pressure,
-        ratio,
-        heat,
-    })
 }
 
 struct Path {

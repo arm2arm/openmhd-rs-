@@ -3,7 +3,7 @@
 //! For a moving top hat of fixed mass, varying its left or right edge
 //! changes both its integration range and its density. The two derivatives
 //! are the loads on the linear basis functions, not half the mean force.
-use super::{Model, PI, Pair, Result, next, ordered, width};
+use super::{Model, PI, Pair, Result, next, width};
 
 #[derive(Clone, Copy, Default)]
 pub(super) struct Load {
@@ -40,7 +40,7 @@ pub(super) struct Field {
 
 impl Model {
     pub(super) fn field(&self, x: &[Pair]) -> Result<Field> {
-        ordered(x)?;
+        self.mode.validate(x)?;
         let n = x.len();
         let k = &self.layer;
         let mut edge = vec![0.; n];

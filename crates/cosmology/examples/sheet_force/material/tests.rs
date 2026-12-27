@@ -184,3 +184,109 @@ fn adiabatic_secant_and_short_step() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn registered_stream_endpoints() -> Result<()> {
+    for n in [16, 32, 64] {
+        for c in [192, 384] {
+            for e in [98, 128, 192] {
+                let args = [n, c, e].map(|v: usize| v.to_string());
+                assert_eq!(stream_schedule(&args)?, (n, c, e * (c / 192)));
+                assert_eq!(epoch(e * (c / 192), c), epoch(e, 192));
+            }
+        }
+    }
+    for line in [
+        "8 192 98",
+        "16 768 98",
+        "16 192 48",
+        "32 384 193",
+        "64 192",
+        "64 192 98 0",
+    ] {
+        let args: Vec<_> = line.split_whitespace().map(str::to_string).collect();
+        assert!(stream_schedule(&args).is_err());
+    }
+    Ok(())
+}
+
+#[test]
+fn coincident_particles_keep_finite_forces_and_gas_order() -> Result<()> {
+    let (mut model, mut state) = initial(16, &mut std::io::sink())?;
+    state.x[7].dm = state.x[8].dm;
+    assert!(model.field(&state.x).is_err());
+    model.mode = Mode::Stream;
+    let field = model.field(&state.x)?;
+    assert_eq!(field.loads[7].dm, field.loads[8].dm);
+    assert_eq!(field.phi[7].dm, field.phi[8].dm);
+    assert!(field.net.abs() < 1e-12);
+    let mut broken = state.x.clone();
+    broken[7].gas = broken[8].gas;
+    assert!(model.field(&broken).is_err());
+    state.x[8].dm = f64::NAN;
+    assert!(model.field(&state.x).is_err());
+    Ok(())
+}
+
+#[test]
+fn exchanged_particles_preserve_the_binding_gradient() -> Result<()> {
+    let (mut model, mut state) = initial(16, &mut std::io::sink())?;
+    let original = model.field(&state.x)?;
+    let (l, r) = (7, 9);
+    (state.x[l].dm, state.x[r].dm) = (state.x[r].dm, state.x[l].dm);
+    assert!(model.field(&state.x).is_err());
+    model.mode = Mode::Stream;
+    let swapped = model.field(&state.x)?;
+    assert!((swapped.binding - original.binding).abs() < 1e-14);
+    for (i, j) in [(l, r), (r, l)] {
+        assert!((swapped.loads[i].dm - original.loads[j].dm).abs() < 1e-14);
+        let sample = |d: f64| -> Result<f64> {
+            let mut x = state.x.clone();
+            x[i].dm += d;
+            Ok(model.field(&x)?.binding)
+        };
+        let delta = 2e-6;
+        let slope = (sample(delta)? - sample(-delta)?) / (2. * delta);
+        assert!((slope + swapped.loads[i].dm).abs() <= 1e-10);
+    }
+    Ok(())
+}
+
+#[test]
+fn particle_labels_pass_through_the_centre() -> Result<()> {
+    let (mut model, mut state) = initial(16, &mut std::io::sink())?;
+    model.mode = Mode::Stream;
+    state.x[7].dm = 0.5 - 1e-6;
+    state.x[9].dm = 0.5 + 1e-6;
+    let field = model.field(&state.x)?;
+    let (end, close) = model.advance(&state, &field, 1, 192, &mut std::io::sink())?;
+    assert!(end.x[7].dm > end.x[8].dm && end.x[8].dm > end.x[9].dm);
+    assert!(end.q[7].dm > 0. && end.q[9].dm < 0.);
+    let a = state.totals(&model);
+    let b = end.totals(&model);
+    let change = (b.gas - a.gas) + (b.dm - a.dm) + (b.internal - a.internal);
+    assert!((change + (A0 * epoch(1, 192)).sqrt() * (close.binding - field.binding)).abs() < 1e-11);
+    Ok(())
+}
+
+#[test]
+fn expanding_stream_only_heats_compressed_layers() -> Result<()> {
+    let (mut model, state) = initial(16, &mut std::io::sink())?;
+    model.mode = Mode::Stream;
+    let field = model.field(&state.x)?;
+    let (end, _) = model.advance(&state, &field, 1, 192, &mut std::io::sink())?;
+    let mut count = 0;
+    for i in 0..state.x.len() {
+        let a = width(&state.x, i).gas;
+        let b = width(&end.x, i).gas;
+        let excess = end.internal[i] - state.internal[i] * (b / a).powf(1. - GAMMA);
+        if b < a {
+            assert!(excess > 0.);
+            count += 1;
+        } else {
+            assert!(excess.abs() < 1e-14);
+        }
+    }
+    assert!(count > 0 && count < state.x.len());
+    Ok(())
+}

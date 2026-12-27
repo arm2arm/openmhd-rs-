@@ -1,8 +1,8 @@
 //! Implicit midpoint drift with the exact EdS drift and summed kick
 //! factors. The force is averaged along the drift, and the pressure
-//! is the negative secant of adiabatic internal energy versus width.
+//! uses the adiabatic energy secant plus an optional compression stress.
 use super::gravity::{Field, Load, assemble};
-use super::{GAMMA, Model, Pair, Result, State, epoch, next, ordered, width};
+use super::{GAMMA, Mode, Model, Pair, Result, State, epoch, next, width};
 use cosmology::FlatLambdaCdm;
 use std::io::Write;
 
@@ -80,6 +80,31 @@ pub(super) fn secant(e: f64, h0: f64, h1: f64) -> Result<f64> {
     Ok(p)
 }
 
+pub(super) struct Stress {
+    pub pressure: f64,
+    pub ratio: f64,
+    pub heat: f64,
+}
+
+/// The same pressure multiplies the width change in the energy update
+/// and the two opposite nodal impulses. Heat is zero during expansion.
+pub(super) fn stress(mass: f64, dt: f64, e: f64, h0: f64, h1: f64) -> Result<Stress> {
+    let reversible = secant(e, h0, h1)?;
+    let ratio = (h1 / h0).powf(1. - GAMMA);
+    let compression = ((h0 - h1) / dt).max(0.);
+    let extra = (2. * mass / (h0 + h1)) * compression * compression;
+    let pressure = reversible + (2. * ratio / (1. + ratio)) * extra;
+    let heat = extra * (h0 - h1);
+    if !(mass > 0. && dt > 0. && pressure.is_finite() && ratio.is_finite() && heat.is_finite()) {
+        return Err("invalid compression stress".into());
+    }
+    Ok(Stress {
+        pressure,
+        ratio,
+        heat,
+    })
+}
+
 struct Path {
     x: Vec<Pair>,
     p: Vec<f64>,
@@ -104,12 +129,18 @@ impl Model {
             .enumerate()
             .map(|(i, &v)| old.x[i].add_scaled(0.5 * d, v.add_scaled(1., old.q[i])))
             .collect();
-        ordered(&x)?;
+        self.mode.validate(&x)?;
         let p = old
             .internal
             .iter()
             .enumerate()
-            .map(|(i, &e)| secant(e, width(&old.x, i).gas, width(&x, i).gas))
+            .map(|(i, &e)| {
+                let (h0, h1) = (width(&old.x, i).gas, width(&x, i).gas);
+                match self.mode {
+                    Mode::Smooth => secant(e, h0, h1),
+                    Mode::Stream => Ok(stress(self.mass[i].gas, d, e, h0, h1)?.pressure),
+                }
+            })
             .collect::<Result<Vec<_>>>()?;
         let forces = self.average(&old.x, &x, EIGHT)?;
         Ok(Path { x, p, forces })
@@ -190,6 +221,20 @@ impl Model {
             let e = old.internal[i] - path.p[i] * dh;
             if !(e > 0. && e.is_finite()) {
                 return Err("invalid material internal energy".into());
+            }
+            if self.mode == Mode::Stream {
+                let (h0, h1) = (width(&old.x, i).gas, width(&path.x, i).gas);
+                let e0 = old.internal[i];
+                let s = stress(self.mass[i].gas, d, e0, h0, h1)?;
+                let error = e - s.ratio * e0 - 2. * s.ratio * s.heat / (1. + s.ratio);
+                let measured = (e / e0) * (h1 / h0).powf(GAMMA - 1.);
+                let predicted = 1. + 2. * s.heat / ((1. + s.ratio) * e0);
+                if !(error.abs() <= 1e-14
+                    && measured >= 1. - 1e-10
+                    && (measured - predicted).abs() <= 1e-10)
+                {
+                    return Err("material heating or entropy check failed".into());
+                }
             }
             internal.push(e);
         }

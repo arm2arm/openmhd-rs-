@@ -1,5 +1,5 @@
 //! Gas moves with the two edges of each fixed-mass layer, with continuous
-//! piecewise linear velocity. Only the isolated collision adds viscosity.
+//! piecewise linear velocity. The collision and stream add viscosity.
 use super::{FB, Layer, MEAN, PI, Result};
 use std::f64::consts::TAU;
 use std::io::{BufWriter, Write, stdout};
@@ -104,7 +104,14 @@ struct State {
     internal: Vec<f64>,
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Mode {
+    Smooth,
+    Stream,
+}
+
 struct Model {
+    mode: Mode,
     layer: Layer,
     mass: Vec<Pair>,
     inertia: step::Inertia,
@@ -123,14 +130,21 @@ fn width(x: &[Pair], i: usize) -> Pair {
     }
 }
 
-fn ordered(x: &[Pair]) -> Result<()> {
-    for i in 0..x.len() {
-        let h = width(x, i);
-        if !(h.gas > 0. && h.dm > 0. && h.gas.is_finite() && h.dm.is_finite()) {
-            return Err("material or particle crossing".into());
+impl Mode {
+    fn validate(self, x: &[Pair]) -> Result<()> {
+        // Only gas widths enter the layer integrals. Collisionless points
+        // keep their original labels on both sides of a crossing.
+        for i in 0..x.len() {
+            let h = width(x, i);
+            if !(h.gas > 0. && h.gas.is_finite() && h.dm.is_finite()) {
+                return Err("invalid material width or particle spacing".into());
+            }
+            if self == Self::Smooth && h.dm <= 0. {
+                return Err("particle crossing in smooth material run".into());
+            }
         }
+        Ok(())
     }
-    Ok(())
 }
 
 fn kinetic(m: f64, l: f64, r: f64) -> f64 {
@@ -175,6 +189,7 @@ fn initial(n: usize, out: &mut impl Write) -> Result<(Model, State)> {
         internal.push(pressure * h / (GAMMA - 1.));
     }
     let model = Model {
+        mode: Mode::Smooth,
         layer: Layer::new(EPS, n),
         inertia: step::Inertia::new(&mass)?,
         mass,
@@ -255,22 +270,44 @@ impl State {
 
 pub(super) fn run(args: &[String]) -> Result<()> {
     let (n, clock) = parse(args)?;
-    evolve(n, clock, clock / 192)
+    evolve(n, clock, clock / 192, Mode::Smooth)
 }
 
 pub(super) fn precursor(args: &[String]) -> Result<()> {
     let (n, clock, count) = precursor_schedule(args)?;
-    evolve(n, clock, count)
+    evolve(n, clock, count, Mode::Smooth)
 }
 
-fn evolve(n: usize, clock: usize, count: usize) -> Result<()> {
+fn stream_schedule(args: &[String]) -> Result<(usize, usize, usize)> {
+    let [base @ .., end] = args else {
+        return Err("expected stream N CLOCK END".into());
+    };
+    let (n, clock) = parse(base)?;
+    let end: usize = end.parse()?;
+    if !matches!(end, 98 | 128 | 192) || !matches!(clock, 192 | 384) {
+        return Err("unregistered stream endpoint or clock".into());
+    }
+    Ok((n, clock, end * (clock / 192)))
+}
+
+pub(super) fn stream(args: &[String]) -> Result<()> {
+    let (n, clock, count) = stream_schedule(args)?;
+    evolve(n, clock, count, Mode::Stream)
+}
+
+fn evolve(n: usize, clock: usize, count: usize, mode: Mode) -> Result<()> {
     let mut out = BufWriter::new(stdout().lock());
     let k0 = SOUND.powi(2) / (GAMMA * RHO.powf(GAMMA - 1.));
+    let tag = match mode {
+        Mode::Smooth => "MATERIAL_V1",
+        Mode::Stream => "STREAM_V1",
+    };
     writeln!(
         out,
-        "MATERIAL_V1 {n} {clock} {count} {EPS:.17e} {GAMMA:.17e} {k0:.17e}"
+        "{tag} {n} {clock} {count} {EPS:.17e} {GAMMA:.17e} {k0:.17e}"
     )?;
-    let (model, mut state) = initial(n, &mut out)?;
+    let (mut model, mut state) = initial(n, &mut out)?;
+    model.mode = mode;
     let mut field = model.field(&state.x)?;
     state.write(&model, &field, 0, A0, &mut out)?;
     for j in 1..=count {
