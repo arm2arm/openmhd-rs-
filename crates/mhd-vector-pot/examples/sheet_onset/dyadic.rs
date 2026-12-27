@@ -21,7 +21,7 @@ impl Series {
         match (command, end) {
             ("dyadic", "6" | "12" | "18") => Ok(Self::Dyadic),
             ("trace", "6") => Ok(Self::Trace),
-            ("cadence", "6") => Ok(Self::Cadence),
+            ("cadence", "6" | "12" | "18") => Ok(Self::Cadence),
             _ => Err(USAGE.into()),
         }
     }
@@ -205,12 +205,16 @@ mod tests {
     use mhd_vector_pot::shearing::StageWork;
 
     #[test]
-    fn cadence_is_a_separate_short_measurement() {
-        assert!(Series::parse("cadence", "6") == Ok(Series::Cadence));
+    fn cadence_uses_registered_endpoints_and_trace_stays_short() {
+        for end in ["6", "12", "18"] {
+            assert!(Series::parse("cadence", end) == Ok(Series::Cadence));
+        }
         assert!(Series::parse("trace", "6") == Ok(Series::Trace));
         assert!(Series::parse("dyadic", "18") == Ok(Series::Dyadic));
-        for end in ["06", "12", "18"] {
+        for end in ["", "0", "06", "012", "9", "24"] {
             assert!(Series::parse("cadence", end).is_err());
+        }
+        for end in ["06", "12", "18"] {
             assert!(Series::parse("trace", end).is_err());
         }
         assert!(Series::parse("other", "6").is_err());
