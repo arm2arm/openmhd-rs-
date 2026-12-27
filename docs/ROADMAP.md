@@ -1165,9 +1165,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   linear failed at 16³. In the [eight to 64 interval study](../benchmarks/cosmology/coupled-box/common-viscosity/tail/README.md)
   both methods passed on that grid. The original failure reflects
   a loss of cancellation between layers. The excess over the summed
-  deficits still grows with the linear method. Bound that excess
-  before a longer evolution or a common 3D potential test. Verify
-  momentum, energy, local entropy, central heating and pressure together.
+  deficits still grows with the linear method. Convergence of total
+  heat on this interval leaves the longer evolution and common 3D
+  potential unverified. Check momentum, energy, local entropy,
+  central heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   The [archived profiles](../benchmarks/cosmology/coupled-box/shock-profile/README.md)
   quantify pre-fold heating. At 32³ the two fine-clock runs still

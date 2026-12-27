@@ -81,7 +81,18 @@ def heating():
     failures = [(policy, n) for policy, record in result["policies"].items()
                 for n, row in record["clock_absolute_differences"].items() if not row["passed"]]
     require(failures == [("linear", "16")], "wrong failed clock")
-    return {"grid": result["mesh_pass"], "clock": result["clock_pass"], "failed": failures}
+    tail = reproduce(GAS, ["time_tail.py", "tail"], "tail/results.json", True)
+    require(tail["clock_pass"] and tail["physical_pass"] and tail["accounting_pass"]
+            and not tail["previous"]["linear"]["passed"]
+            and tail["previous"]["drift"]["passed"], "wrong short-interval comparison")
+    for policy in ("drift", "linear"):
+        for clock in (1536, 3072):
+            for suffix in ("csv", "visc"):
+                name = f"{policy}-scaled-16-{clock}.{suffix}"
+                require((GAS/"tail"/name).read_bytes() == (GAS/"tail-attempt"/name).read_bytes(),
+                        f"{name}: earlier completed run changed")
+    return {"grid": result["mesh_pass"], "original_clock": result["clock_pass"],
+            "failed": failures, "finer_clock_16": tail["clock_pass"]}
 
 
 if __name__ == "__main__":

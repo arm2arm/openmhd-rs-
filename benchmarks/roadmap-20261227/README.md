@@ -50,8 +50,10 @@ locate entropy losses. An [explicit dissipative exchange](../cosmology/coupled-b
 passes short common-epoch budgets while adding excess heat. In the
 [24-case follow-up](../cosmology/coupled-box/common-viscosity/refinement/README.md)
 both methods added less heat with grid refinement. The 16³ limited-linear
-case failed the clock criterion. The
-[pre-crossing profiles](../cosmology/coupled-box/shock-profile/README.md)
+case failed the clock criterion. On the [finer clocks](../cosmology/coupled-box/common-viscosity/tail/README.md)
+both methods passed at 16³. Plane budgets reproduce the earlier loss
+of cancellation and the rising linear excess over local deficits.
+The [pre-crossing profiles](../cosmology/coupled-box/shock-profile/README.md)
 do not resolve the shock. [Rebuilding volume weights](../m4/adaptation/volume/stream/RESULTS.md)
 bounds temporary gas weights. Expansion and reciprocal short-range
 gravity still need a joint test. In the [magnetic expansion study](../cosmology/magnetic-expansion/RESULTS.md)
@@ -77,8 +79,8 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **706 REANA outputs in 53 manifests**
-and 82 additional files tied to individual runs. Five processes exited
+[The inventory](inventory.json) covers **751 REANA outputs in 55 manifests**
+and 90 additional files tied to individual runs. Five processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
 stopped at the input parser, before the first physical step.
@@ -95,7 +97,7 @@ checked separately.
 The [recent replay](replay_recent.py) runs the receipt audit and
 recomputes the original and finer cooled-wave decisions, both
 historical matched-box verdicts, the high-redshift receipt inventory
-and the portable gas-heating comparison. It requires the recorded
+and both gas-heating ladders. It requires the recorded
 failures to recur. It ran with CPython 3.9.6 and 3.12.13. Full
 native gravity packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
 

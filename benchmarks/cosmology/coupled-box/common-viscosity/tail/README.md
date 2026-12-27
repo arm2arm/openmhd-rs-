@@ -35,8 +35,8 @@ heating prescription to the shocked flow.
 
 ## Why the first clock comparison failed
 
-The [reader](../time_tail.py) pairs each zero-based x layer i with
-15 − i for the following table. Entries are signed changes of the
+The table combines each zero-based x layer i with 15 − i using
+the [reader’s per-layer results](../time_tail.py). Entries are signed changes of the
 limited-linear heat in ppm, finer minus coarser. Each comes from the
 difference in thermal energy across the exchange. The last row
 includes all 16 planes. Per-plane deficits and excesses, with their
