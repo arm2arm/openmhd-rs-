@@ -12,7 +12,7 @@ collapse failures and replicated M3 state remain on record.
 | Issue | What the data show | What remains unresolved |
 | --- | --- | --- |
 | [#9 · 3D MHD](https://github.com/arm2arm/openmhd-rs-/issues/9) | The [recovered maps](../mhd-archive/README.md#comparison-with-the-published-images) use magnetic and kinetic energies before remapping. The vortex magnetic energy differs from CT by 15.70% fixed and 20.47% rigid on the displayed slab. [Three full crossings](../m2/inclined-tube/RESULTS.md#one-full-crossing) pass the engineering checks. At half a crossing the fixed-grid energy ratio is 0.9988 against about 0.8518 from [Figure 15](../m2/inclined-tube/FIGURE15.md). | The 64³ maps resolve less structure than the published 256³ examples. The discrete tube starts with 84.95% of the continuum energy. Neither comparison establishes agreement on a deforming grid. |
-| [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | [Signed surface budgets](../gravity/blob-surface/RESULTS.md) separate mass, angular momentum, gravity work and magnetic energy. With gravity the specific angular momentum falls by 0.284% on 8³ and rises by 4.552% on 16³ at the same clock. | The experiment has periodic boundaries, a fixed mesh and short duration. It does not resolve an escaping wind or establish high-contrast cloud collapse. |
+| [#15 · self-gravity](https://github.com/arm2arm/openmhd-rs-/issues/15) | With gravity the specific angular momentum falls by 0.284% on 8³ and rises by 4.552% on 16³ at the same clock. The largest term in the [change between grids](../gravity/blob-surface/RESULTS.md#why-the-measured-rotation-changes-sign-on-refinement) comes from momentum crossing the boundary. | The experiment has periodic boundaries, a fixed mesh and short duration. It does not resolve an escaping wind or establish high-contrast cloud collapse. |
 | [#66 · matched cosmology](https://github.com/arm2arm/openmhd-rs-/issues/66) | [Six original histories](../cosmology/nonlinear-clock/HISTORY.md) retain their measured halo and power differences. At one late epoch [holding the split fixed](../cosmology/nonlinear-clock/late-force/physical/RESULTS.md) reduces force errors by about eightfold per mesh doubling. | A short [late restart](../cosmology/nonlinear-clock/LATE.md) passes all six adaptive cases. The coarse shared step misses both particle error limits. The full matched power and halo criteria still fail. |
 
 ## The thirteen unchecked items
@@ -66,7 +66,10 @@ shows that matching face work with a reflected correction worsens
 the force on all three grids.
 The [pre-crossing profiles](../cosmology/coupled-box/shock-profile/README.md)
 do not resolve the shock. [Rebuilding volume weights](../m4/adaptation/volume/stream/RESULTS.md)
-bounds temporary gas weights. Expansion and reciprocal short-range
+bounds temporary gas weights. [Moving-face entropy estimates](../m4/adaptation/volume/work/entropy/RESULTS.md)
+preserved all twelve synchronized states. The number of negative
+local residuals changed from 40 to 112 per 256 updates with the
+choice of interpolation. Expansion and reciprocal short-range
 gravity still need a joint test. In the [magnetic expansion study](../cosmology/magnetic-expansion/RESULTS.md)
 absolute limits pass while the original refinement test fails. The
 [native harmonic update](../cosmology/magnetic-expansion/HARMONIC.md)
@@ -90,7 +93,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **812 REANA outputs in 63 manifests**
+[The inventory](inventory.json) covers **845 REANA outputs in 69 manifests**
 and 90 additional files tied to individual runs. Nine processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -112,7 +115,8 @@ recomputes the original and finer cooled-wave decisions, both
 historical matched-box verdicts, the high-redshift receipt inventory
 and both gas-heating ladders. It also checks the four face CFL stops,
 the signed dust tests, four opening sweeps and the direction of the
-gas force error on all three grids. It requires the recorded
+gas force error on all three grids. It reproduces the signed spin
+budgets and all twelve moving-face entropy comparisons. It requires the recorded
 failures to recur. It ran with CPython 3.9.6 and 3.12.13. Full
 native gravity packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
 
@@ -135,7 +139,9 @@ with all targets and features. A locked offline
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`d04d4b3d60`. No new MPI speed measurement is implied.
+`05c27a7393`. The macOS linker warned that the library test harness
+exceeded the compact unwind table size. No new MPI speed measurement
+is implied.
 
 The archive contains reduced evidence. Original C03 states, the
 full cosmological force catalogues, native histories and large

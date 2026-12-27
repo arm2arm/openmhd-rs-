@@ -146,6 +146,21 @@ def entropy():
     return {"checkpoints": 12, "face_updates": 12 * 537}
 
 
+def rotation():
+    folder = ROOT / "benchmarks/gravity/blob-surface"
+    report = json.loads(run(folder, ["specific.py"]))
+    require(report == json.loads((folder/"grid/specific.json").read_bytes()),
+            "changed spin decomposition")
+    for sign in ("plus", "minus"):
+        key = sign + "-gravity"
+        delta = report["differences"][key]["grid"]
+        require(report["cases"]["8-32"][key]["measured"] < 0 <
+                report["cases"]["16-32"][key]["measured"]
+                and delta["terms"]["face"] > delta["measured"] > 0,
+                "changed direction of the angular momentum difference")
+    return {"core_budgets": sum(len(r) for r in report["cases"].values())}
+
+
 if __name__ == "__main__":
     print(json.dumps(dict(receipts=verify(), sheet=sheet(), matched=matched(), heating=heating(),
-                          diagnostics=diagnostics(), entropy=entropy()), indent=2))
+                          diagnostics=diagnostics(), entropy=entropy(), rotation=rotation()), indent=2))
