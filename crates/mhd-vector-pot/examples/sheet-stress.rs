@@ -192,7 +192,17 @@ fn fingerprint(data: &[u8]) -> String {
 
 /// Re-evolve from the same analytic seed. Check every shorter interval
 /// before starting the next one, including the original pilot windows.
-fn balance(name: &str, end: &str) -> Result<(), String> {
+fn balance(name: &str, end: &str, contact: bool) -> Result<(), String> {
+    if contact && end != "5" {
+        return Err("contact balance is registered through time 5 only".into());
+    }
+    let frequency = if contact { 128 } else { 64 };
+    let dt = 1. / frequency as f64;
+    let label = if contact {
+        "CONTACT_BALANCE_V1"
+    } else {
+        "BALANCE_V1"
+    };
     let duration = match end {
         "5" => 5,
         "10" => 10,
@@ -202,38 +212,43 @@ fn balance(name: &str, end: &str) -> Result<(), String> {
     let mut sim = initialize(name)?;
     let path = std::env::current_exe().map_err(|e| e.to_string())?;
     let executable = std::fs::read(path).map_err(|e| e.to_string())?;
-    println!(
-        "BALANCE_V1 {name} {N} {duration} {}",
-        fingerprint(&executable)
-    );
+    println!("{label} {name} {N} {duration} {}", fingerprint(&executable));
     println!("COLUMNS {COLUMNS}");
     println!("MEANS {MEANS}");
-    let mut rows = vec![observe(&sim, 0)?];
-    for step in 1..=64 * duration {
-        sim.step(DT)?;
-        if step % 4 != 0 {
+    let mut rows = vec![observe_at(&sim, 0, dt)?];
+    for step in 1..=frequency * duration {
+        if contact {
+            sim.step_contact(dt)?;
+        } else {
+            sim.step(dt)?;
+        }
+        if step % (frequency / 16) != 0 {
             continue;
         }
-        let row = observe(&sim, step)?;
+        let row = observe_at(&sim, step, dt)?;
         if row.cooled <= rows[rows.len() - 1].cooled {
             return Err(format!("non-increasing cooling at step {step}"));
         }
         rows.push(row);
         let last = rows.len() - 1;
-        if step % 64 == 0 {
+        if last % 16 == 0 {
             report(&rows[last - 16..])?;
         }
         // The first half of each duration has already been checked
         // separately by the time its second half is complete.
-        if step == 160 {
+        if last == 40 {
             report(&rows)?; // [0, 2.5]
         }
-        if matches!(step, 128 | 320 | 640 | 1280) {
-            if step > 128 {
+        if matches!(last, 32 | 80 | 160 | 320) {
+            if last > 32 {
                 report(&rows[last / 2..])?;
             }
             report(&rows)?;
-            println!("STATE {} {}", step / 64, fingerprint(&sim.checkpoint()?));
+            println!(
+                "STATE {} {}",
+                step / frequency,
+                fingerprint(&sim.checkpoint()?)
+            );
         }
     }
     // Preserve the actual lab-frame conserved integrals in row order.
@@ -365,11 +380,12 @@ fn stage_work(name: &str, mode: Work) -> Result<(), String> {
 fn main() -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let usage = "usage: sheet-stress g53|g2 or sheet-stress --balance g53|g2 5|10|20 \
-                 or sheet-stress --stage-work g53|g2 or --grid-work g53|g2 SIDE RATE \
+                 or sheet-stress --contact-balance g53|g2 5 or sheet-stress --stage-work g53|g2 or --grid-work g53|g2 SIDE RATE \
                  or --contact-work g53|g2 32|64 128";
     with_threads(1, || match args.as_slice() {
         [name] => run(name),
-        [flag, name, end] if flag == "--balance" => balance(name, end),
+        [flag, name, end] if flag == "--balance" => balance(name, end, false),
+        [flag, name, end] if flag == "--contact-balance" => balance(name, end, true),
         [flag, name] if flag == "--stage-work" => stage_work(name, Work::Stage),
         [flag, name, n, rate] if flag == "--grid-work" || flag == "--contact-work" => {
             let work = if flag == "--grid-work" {
