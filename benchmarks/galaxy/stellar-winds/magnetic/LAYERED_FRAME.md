@@ -121,3 +121,26 @@ would still need a check that adaptation preserves the resolved layer,
 matched hydrodynamic controls on this gas sample, and the independent
 [bounded magnetic solver checks](../../bounded-mhd/README.md) before
 either magnetic galaxy can evolve.
+
+### Scheduling recovery on 27 December 2026
+
+The original thermal job remained at its input files for over 87 minutes.
+REANA confirmed it stopped. The kinetic job had no start time and REANA
+declined to stop it. A single retry per mode used byte-identical workflow
+files and payloads under the separate prefix `oc3-lfrretry7f01c6e-`.
+Both showed a start time without any additional files.
+
+Small jobs reading only cgroup settings completed at four CPUs and
+8 GiB and at two CPUs and 12 GiB. One CPU with 16 GiB still showed no
+output. This suggests testing the memory reservation. It cannot identify
+a scheduler fault or the memory required for the tessellation.
+
+For the resource preflight reserve 12 GiB explicitly and retain the
+16 GiB hard limit, four CPUs and all original payload bytes. Check
+the release executables, runner and test list against the original
+preflight. If that configuration cannot start, try a separate preflight
+with a 12 GiB hard limit. Use a single passing configuration for both
+diagnostics, only after confirming the preceding two retries are stopped
+with no outputs. A late original result stays separate. Keep every
+scientific threshold, cgroup observation and timeout. A memory failure
+ends this attempt before any evolution.
