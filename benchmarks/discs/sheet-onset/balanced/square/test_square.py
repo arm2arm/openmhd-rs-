@@ -18,8 +18,8 @@ def native(root, n=192, ny=192):
     (root/(key+".txt.gz")).write_bytes(blob)
     return dict(cpu=1, threads=1, memory="4Gi", return_code=0, group="sqf27r6",
                 name=f"om26-sqf27r6-{key}.1", args=s.command("g2", 512, 6, 192),
-                inputs={"solver": binary}, trailing_lfs_removed=1, compression="gzip",
-                archived_sha256=sha256(blob).hexdigest(), output_sha256=sha256(body+b"\n").hexdigest())
+                inputs={"solver": binary}, trailing_lfs_removed=0, compression="gzip",
+                archived_sha256=sha256(blob).hexdigest(), output_sha256=sha256(body).hexdigest())
 
 
 class Square(unittest.TestCase):
@@ -41,7 +41,7 @@ class Square(unittest.TestCase):
             job = native(folder)
             self.assertEqual(len(read(job)), 2)
             for k, v in (("cpu", True), ("threads", 2), ("memory", "2Gi"), ("return_code", 1),
-                         ("trailing_lfs_removed", 0), ("input", None), ("archived_sha256", "0"*64),
+                         ("trailing_lfs_removed", 1), ("input", None), ("archived_sha256", "0"*64),
                          ("output_sha256", "0"*64), ("name", job["name"]+"1"), ("group", "sqf27r12"),
                          ("args", s.command("g2", 512, 6, 256))):
                 bad = dict(job)

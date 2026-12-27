@@ -59,3 +59,13 @@ absolute changes of each profile across adjacent resolutions or
 caps. Keep the signed energy and stress contributions. These are
 measurements without a new spatial tolerance. They cannot establish
 statistical stationarity, disc-size independence or magnetic transport.
+
+## Synthetic receipt correction before any trajectory
+
+The initial reader control in group sqf27p represented the completion
+with a line feed already present and declared another stripped line
+feed. The reader rejected this double terminator. Preserve that error.
+Set the fixture to the single native line feed and test the extra
+terminator as invalid. Repeat all eight controls in sqf27q. Require
+all eight successes before the first history. The reader, executable
+and limits are unchanged.
