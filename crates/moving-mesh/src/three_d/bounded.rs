@@ -5,6 +5,8 @@ use super::{Boundary3, BoundaryPatch3, Domain3, GeometryError3, Vec3, exact::D};
 use galaxy_types::CellId;
 use std::collections::{BTreeMap, BTreeSet};
 
+pub mod trace;
+
 /// One cell in a single fixed geometry. Lengths use the box coordinates.
 /// Supply the physical diameter, not the site's reach or a fitted scale.
 #[derive(Clone, Debug)]
@@ -50,6 +52,7 @@ pub enum Resolution {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Error {
     InvalidDomain,
+    InvalidWallChart,
     InvalidCell(CellId),
     DuplicateCell(CellId),
     MissingCell(CellId),
