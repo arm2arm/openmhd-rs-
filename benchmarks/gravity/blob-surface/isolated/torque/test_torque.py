@@ -123,6 +123,17 @@ class Torque(unittest.TestCase):
         r = channel(g, "STEP 1\n", "STEP 2\n")
         self.assertRaises(ValueError, r.readline)
 
+    def test_marker_delimiters(self):
+        g = t.experiment("guide", "plus", 8, 32)
+        for marker in (" END 32", "END\t32", "FRAME\t1 0", " STEP 1", " F 1", " C 1", ""):
+            r = channel(g, marker+"\n", "END 32\nextra")
+            self.assertRaisesRegex(ValueError, "surface marker", r.readline)
+            self.assertRaisesRegex(ValueError, "unverified torque trailer", r.result, {})
+        r = channel(g, "END 32\n", "END 32\n")
+        r.step = 32
+        self.assertEqual(r.readline(), "END 32\n")
+        self.assertTrue(r.complete)
+
     def test_gravity_kicks(self):
         g = t.experiment("guide", "plus", 8, 32)
         i = min(g.regions["core"])

@@ -153,9 +153,14 @@ class Coupled(isolated.Native):
         self.weights = [[], []]
         self.frame = None
         self.step = 0
+        self.complete = False
 
     def readline(self):
         line = super().readline()
+        # The underlying surface parser splits on arbitrary whitespace. A
+        # noncanonical marker must never bypass the paired momentum check.
+        tag = line.split(maxsplit=1)
+        require(not self.complete and tag and line.startswith(tag[0]+" "), "surface marker")
         if line.startswith("C "):
             parts = line.split()
             i = int(parts[1])
@@ -191,9 +196,11 @@ class Coupled(isolated.Native):
         elif line.startswith("END "):
             numbers(self.momentum, ["END", str(self.grid.steps)], 0)
             require(self.step == self.grid.steps and not self.momentum.read(1), "torque trailer")
+            self.complete = True
         return line
 
     def result(self, core):
+        require(self.complete, "unverified torque trailer")
         stages = {name: stage.result(self.grid) for name, stage in zip(STAGES, self.stages)}
         require(all(len(v) == self.grid.steps*len(self.grid.regions["core"])
                     for v in self.kicks.values()), "kick inventory")
