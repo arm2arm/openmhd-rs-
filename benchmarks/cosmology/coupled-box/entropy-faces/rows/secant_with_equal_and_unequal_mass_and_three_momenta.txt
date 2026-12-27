@@ -1,0 +1,6 @@
+test_secant_with_equal_and_unequal_mass_and_three_momenta (__main__.TestReader.test_secant_with_equal_and_unequal_mass_and_three_momenta) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
