@@ -18,14 +18,16 @@ and individual clocks, and bit-identical parallel runs (Table~\ref{tab:gates}). 
   \item \textbf{The magnetic solver still replicates data.} Each rank keeps every cell's state and measures.
     Doubling the nodes from four to eight speeds up the magnetic interval by only $1.29\times$ with reuse.
     The separate gas solver scales up to 256 processes in our tests (\S\ref{sec:ranks}).
-  \item \textbf{The boxes with gas are small.} They have at most $128^3$ cells, which do not split or merge, and no cooling. The gas
+  \item \textbf{The expanding boxes with gas are small.} The nonradiative sequence has at most $128^3$ cells,
+    which do not split or merge. The separate source controls use manufactured gas. The gas
     temperatures have not converged. The dark matter box has no convergence study.
   \item \textbf{Structure growth lacks an accepted comparison with a reference code.} The last one passed only 6 of 12 bands of the power
     spectrum and 1 of 12 timestep checks at $64^3$. It has not been repeated with the new solver.
   \item \textbf{The planar encounters are simplified.} Their gas is isothermal, the pressure softening exceeds the size of about $45\%$ of the
     cells near coalescence, and an isolated disc contracts on its own.
-  \item \textbf{The star-forming galaxies have no magnetic field, winds or metal cooling.} Two resolutions do not show convergence, and the peak of
+  \item \textbf{The star-forming galaxies omit magnetic fields and metal cooling.} Two resolutions do not show convergence, and the peak of
     the starburst still rises with resolution. Only one pair tests the bar at higher resolution.
+    The kinetic feedback pair measures transport near the plane. Escape and the effects of resolution remain open.
   \item \textbf{The dust height depends on the box width.} A common mixing coefficient describes
     the three resolved grain sizes, but the wider box fails both height checks and energy closure.
     The gas sound speed also fails the resolution test without dust.

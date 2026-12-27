@@ -1,3 +1,22 @@
+# Review of version 23, 27 December 2026
+
+The fivefold repeat is registered separately. All wind and light results
+here describe the original matched pair. The thickness of the measurement
+layers limits the flow estimate. The two feedback cases also differ in
+their thermal regulation. No escape measurement follows from this comparison.
+
+The Hubble integration checks, the remaining Johnson absolute offset, the
+incomplete nebular energy budget and the 250 pc packet maps are documented
+in §7.8. The comparison with a nearby spiral is an aperture measurement.
+Independent transfer validation, other spirals and convergence in spatial
+and wavelength resolution remain open. No source control in §5.5 qualifies
+a resolved cosmological galaxy. Version 22 supersedes the older note below
+about the unfinished fine gas disc. The roadmap inventory remains dated.
+
+The author list, contributions, grant number and journal format still
+need author review. These build and measurement checks do not constitute
+scientific peer review.
+
 # Review of version 20, 26 December 2026
 
 The new figures in §8 use a schematic and two saved states from the original
