@@ -23,6 +23,69 @@ def native(root, n=192, ny=192):
 
 
 class Square(unittest.TestCase):
+    def test_build_bound_records(self):
+        def lines(tag, digit, count):
+            yield tag
+            yield f"TRY 1 0.001 face 1 {digit*64} {digit*64}\n"
+            for i in range(count):
+                digest = digit*63+str(i)
+                yield "CELL 1 2 3 4 5\n"
+                yield f"CHECKPOINT {digest}\n"
+            yield f"COMPLETE {digest}\n"
+
+        for n in (1, 2, 3):
+            result = {}
+            a, v = list(lines("new", "a", n)), list(lines("old", "b", n))
+            self.assertRaises(ValueError, list, s.identical(iter(a), iter(v), "new", "old"))
+            self.assertEqual(list(s.identical(iter(a), iter(v), "new", "old",
+                                              end=n*6, report=result)), a)
+            self.assertEqual(result["differing_digests"], dict(TRY=1, CHECKPOINT=n, COMPLETE=1))
+            self.assertFalse(result["literal_records_equal"])
+            self.assertTrue(result["physical_records_equal"])
+            self.assertEqual(result["first_difference"], dict(line=2, marker="TRY"))
+            result = {}
+            list(s.identical(iter(a), iter(a), "new", "new", end=6*n, report=result))
+            self.assertTrue(result["literal_records_equal"])
+
+    def test_reject_invalid_build_evidence(self):
+        h, j = "1"*64, "2"*64
+        trial = f"TRY 1 0.001 transport 2 {h} {h}\n"
+        line = "FINE 0.00\n"
+        point, done = f"CHECKPOINT {h}\n", f"COMPLETE {h}\n"
+        reference = [trial, trial, line, point, done]
+        def check(a, v, t=6):
+            list(s.identical(iter(["a", *a]), iter(["v", *v]), "a", "v", end=t, report={}))
+        for idx, wrong in ((0, trial.replace(h, j, 1)), (1, trial.replace(h, j)),
+                           (2, "FINE 0.0\n"), (3, "CHECKPOINT malformed\n"), (4, f"COMPLETE {j}\n")):
+            broken = reference.copy()
+            broken[idx] = wrong
+            self.assertRaises(ValueError, check, broken, reference)
+            self.assertRaises(ValueError, check, reference, broken)
+        self.assertRaises(ValueError, check, reference[:-1], reference[:-1])
+        self.assertRaises(ValueError, check, reference+[line], reference+[line])
+        self.assertRaises(ValueError, check, reference, reference, 12)
+        self.assertRaises(ValueError, check, [point, point, done], [point, point, done], 12)
+
+    def test_launch_binding(self):
+        binary = "b"*64
+        submitted = {k: dict(name=k, args=s.command(*args), threads=1, cpu=1, inputs={"solver": binary},
+                             memory="4Gi", command_sha256="a"*64, image_sha256="c"*64, created_utc="t")
+                     for k, args in s.inventory(6).items()}
+        jobs = {k: dict(v, resources=["x86_64", "1", "max 100000", "4294967296"])
+                for k, v in submitted.items()}
+        meta = dict(revision="1"*40, profile="release", lto="off", codegen_units=16,
+                    binaries={"sheet-onset": binary}, runs=jobs)
+        launch = dict(runs=submitted, binary=binary, revision=meta["revision"],
+                      prior=s.BASELINE, report=s.RELEASE)
+        s.bind(meta, launch, 6)
+        for k in ("revision", "binary", "prior", "report"):
+            self.assertRaises(ValueError, s.bind, meta, dict(launch, **{k: "bad"}), 6)
+        key = next(iter(jobs))
+        for k in ("args", "threads", "image_sha256", "command_sha256", "resources"):
+            changed = dict(jobs)
+            changed[key] = dict(jobs[key], **{k: "bad"})
+            self.assertRaises(ValueError, s.bind, dict(meta, runs=changed), launch, 6)
+
     def test_inventory(self):
         for end in (6, 12, 18):
             items = s.inventory(end)

@@ -21,6 +21,7 @@ SIZES, CAPS = (128, 192, 256), (512, 1024)
 BASELINE = "abd4652a7b7771a2e78aedf037efa4fde55eb1425f6bdce1b6880cde82544b1d"
 RELEASE = "ca7c4f9d2086eb17f2ae765e0d1b8c802a6304a529b2a6904bc19bcbd9653c66"
 FIELDS = ("density", "pressure", "u", "v", "w")
+FIRST_LAUNCH = "2746ca9b1c84127eeec9a6fea09163ad6d643ca58f5d762455fe4705a403cb79"
 
 
 def label(gas, cap, end, n):
@@ -69,12 +70,58 @@ def baseline():
     return meta
 
 
-def identical(current, old, header, prior):
+def bind(meta, launch, end):
+    """Match original submission metadata before opening any output."""
+    jobs = {k for k, args in inventory(end).items() if args[2] == end}
+    require(launch["runs"].keys() == jobs and launch["binary"] == e.build(meta)
+            and launch["revision"] == meta["revision"] and launch["prior"] == BASELINE
+            and launch["report"] == RELEASE, "submission build or inventory")
+    for key, original in launch["runs"].items():
+        job = meta["runs"][key]
+        fields = {"name", "args", "threads", "cpu", "inputs", "memory", "command_sha256", "image_sha256"}
+        require(original.keys() == fields | {"created_utc"}
+                and all(job[k] == original[k] for k in fields)
+                and job["resources"][:2] == ["x86_64", "1"]
+                and job["resources"][-1] == "4294967296", key+" submission or observed resources")
+
+
+def build_record(witness, line, count):
+    """Check each executable's final link at 6, 12 or 18. Keep all other records verbatim."""
+    require(not witness.complete, "data after completion")
+    if line.startswith("COMPLETE "):
+        require(len(witness.checkpoints) == len(set(witness.checkpoints)) == count
+                and line == f"COMPLETE {witness.checkpoints[-1]}\n", "completion or checkpoint count")
+        witness.complete = True
+        return "COMPLETE\n"
+    return witness.physical(line)
+
+
+def identical(current, old, header, prior, *, end=None, report=None):
     require(next(current, "") == header and next(old, "") == prior, "comparison header")
+    require((end is None and report is None) or (end in o.ENDS and report == {}), "comparison settings")
+    new, archived = b.s.Witness(), b.s.Witness()
+    changed = dict(TRY=0, CHECKPOINT=0, COMPLETE=0)
+    first = None
     yield header
     for i, (a, v) in enumerate(zip_longest(current, old)):
-        require(a == v, f"changed 128-square record {i+2}")
+        require(a is not None and v is not None, "different stream lengths")
+        if report is None:
+            require(a == v, f"changed 128-square record {i+2}")
+        else:
+            require(build_record(new, a, end//6) == build_record(archived, v, end//6),
+                    f"changed 128-square physical record {i+2}")
+            if a != v:
+                marker = a.split()[0]
+                require(marker in changed, "unexpected build-specific field")
+                changed[marker] += 1
+                if first is None:
+                    first = dict(line=i+2, marker=marker)
         yield a
+    if report is not None:
+        require(new.complete and archived.complete, "missing build completion")
+        report.update(literal_records_equal=first is None, physical_records_equal=True,
+                      first_difference=first, differing_digests=changed,
+                      current_checkpoints=new.checkpoints, archived_checkpoints=archived.checkpoints)
 
 
 def profile(cells, gamma, n):
@@ -135,12 +182,13 @@ def replay(directory, jobs, binary, old, gas, cap, end, n):
     gamma = d.fixed.GAMMA[gas]
     current, previous = get(end), None
     reference = n == 128 and cap == 512
+    comparison = {} if reference else None
     if reference:
         prior = e.build(old)
         archived = b.packet(BASE/"rows", old["runs"][f"{gas}-axis-{cap}-{end}"],
                             prior, gas, "axis", cap, end)
         current = identical(current, archived, e.header(gas, "axis", cap, end, binary),
-                            e.header(gas, "axis", cap, end, prior))
+                            e.header(gas, "axis", cap, end, prior), end=end, report=comparison)
     if end > 6:
         shorter, filtered = tee(get(end-6))
         current = e.prefix(current, shorter, gas, "axis", cap, end, binary)
@@ -155,7 +203,7 @@ def replay(directory, jobs, binary, old, gas, cap, end, n):
                     [], previous, trace=True, square=n, on_frame=record)
     case = e.measure(history, legacy, end)
     lab = math.fsum(row[4] for row in o.seed(n, gamma, "axis"))/b.s.AREA
-    case.update(physical_identity_through=end if reference else 0, frames=frames,
+    case.update(physical_identity_through=end if reference else 0, frames=frames, cross_build=comparison,
                 stage_work=ledger.measure(history, case, lab),
                 max_transverse_rms=math.sqrt(max(r["variance_y"] for r in history.fine)))
     return case, [row["t"] for row in history.steps]
@@ -169,6 +217,11 @@ def review(directory, through):
     selected = inventory(through)
     require(selected.keys() == jobs.keys() == {p.name[:-7] for p in directory.glob("*.txt.gz")}
             and meta["binaries"] == {"sheet-onset": binary}, "square inventory")
+    for end in o.ENDS:
+        if end <= through:
+            raw = (BASE/"square"/f"launch-{end}.json").read_bytes()
+            require(end != 6 or sha256(raw).hexdigest() == FIRST_LAUNCH, "changed first launch")
+            bind(meta, json.loads(raw, object_pairs_hook=e.unique), end)
     cases, clocks, changes = {}, {}, {}
     for key, (gas, cap, end, n) in selected.items():
         case, epochs = replay(directory, jobs, binary, old, gas, cap, end, n)
