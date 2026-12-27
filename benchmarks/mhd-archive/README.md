@@ -90,13 +90,46 @@ The largest relative difference in these three fields is in x momentum. The
 two Voronoi runs also differ in how the endpoint is remapped. This comparison
 cannot isolate transport error from remap error.
 
-**Remaining work for #9.** The [sphere and tube](../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
-are explicitly engineering fixtures. Establish the section 6.9 advection
-parameters and a matched numerical and visual paper reference, then freeze
-the comparison and its uncertainties before executing it. The data here
-compare to CT and analytic transport. They do not measure differences from
-the paper's plots or AREPO output. General deforming motion with shocks and
-full-volume energy histories cannot be inferred from display planes.
+### Comparison with the published images
+
+The [recovered energy maps](paper-planes/README.md) use the complete
+cell states. They reproduce all 18 previously displayed planes exactly,
+including the independent CT control. Squaring the saved *x* component
+alone would miss the other two components and the variance within the
+averaged layers. Both magnetic and kinetic energies are evaluated
+before projection.
+
+**Blast.** [Springel, Mayer & Pakmor, Figure 12](https://arxiv.org/pdf/2609.35989v1#page=25)
+uses a moving mesh initialized with 256³ cells. Our [64³ maps](paper-planes/blast.png)
+also show two opposing density caps and a high-pressure region elongated
+from lower left to upper right along the initial field. Magnetic energy
+is depleted along this axis and enhanced on either side. The thinner
+rim and the two small central features in the published magnetic energy
+panel are much less distinct here. The [logarithmic view](paper-planes/blast-log.png)
+separates the faint outer kinetic arcs from the two high-energy caps.
+The ratio of absolute differences to the CT sum is below 0.47% for
+magnetic energy on both meshes, but reaches 12.10% for kinetic energy.
+
+**Vortex.** [Figure 16](https://arxiv.org/pdf/2609.35989v1#page=27)
+plots magnetic energy through the midplane at 256³. Read the colour
+legends separately. High energies are blue in the paper and yellow
+in our [logarithmic maps](paper-planes/vortex-log.png). Both show
+two broad arms of strong field and narrow diagonal low-energy bands
+near the centre. The paper resolves curled ends and fine structure
+on the outer bands that are blurred or missing at 64³. The central
+bands change between the two [mesh motions](paper-planes/vortex.png).
+The magnetic energy differences from CT are 15.70% fixed and 20.47%
+rigid, larger than the corresponding density differences.
+
+The numerical map differences above are against the independent CT
+reference. We have no native AREPO fields at these pixels. The
+fourfold difference in linear resolution, the finite slab thickness,
+the laboratory remap and the motion law all affect these visual
+comparisons. For the advection problem, the [inclined tube](../m2/inclined-tube/PROTOCOL.md)
+uses the published geometry. The [readings from Figure 15](../m2/inclined-tube/FIGURE15.md)
+are independent of the earlier engineering sphere and tube. General
+deforming motion with shocks and matched-resolution comparisons
+remain open.
 
 ## #15 · What can we infer about compression, angular momentum and outflow?
 
@@ -187,3 +220,12 @@ time-integrated signed mass and angular momentum fluxes through specified
 surfaces. Demonstrate mass closure and convergence before interpreting
 outward transport as a wind. The archived magnetic cases have no such
 surface records and the one-dimensional slab cannot launch a bipolar wind.
+
+
+### Later fixed-surface measurements
+
+The [conservative ledgers](../gravity/blob-surface/RESULTS.md) now
+provide the missing surface terms for the periodic magnetic blob,
+including the two rotation senses. The moving unmagnetized cloud above
+has a different medium and thermal history. Its inferred flux mismatch
+remains on record.
