@@ -1045,8 +1045,10 @@ Validation outline. Its gates are frozen before runs:
   screens passed. The peak absolute residual was 7.57% of cooling at
   64. Four pressure failures at 16 intervals persist. The half-peak
   widths narrowed to 3.96 and 3.54 columns for γ = 2 and 5/3.
-  Test [radial resolution](../benchmarks/discs/sheet-onset/balanced/strip/PROTOCOL.md)
-  before inferring convergence. At γ = 2 stored energy supplied
+  The [strip preflight](../benchmarks/discs/sheet-onset/balanced/strip/RESULTS.md)
+  rules out repeating a 128 × 4 strip at γ = 5/3. At 18, the square
+  requires incompatible values in 246 and 289 groups at the two
+  caps. Full-width refinement remains open. At γ = 2 stored energy supplied
   about 65% of late cooling in the unshifted leading wave.
 
 - [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.

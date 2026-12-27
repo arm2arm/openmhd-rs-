@@ -78,7 +78,9 @@ changes in their stress between the halves of each six-unit interval.
 The [pressure-supported calculation](../discs/sheet-onset/balanced/RESULTS.md#through-ωt--18)
 passed all 276 windows through Ωt = 18 at both finer sampling rates,
 including the late radial checks. Its two radial ridges are less
-than four columns wide at half peak. Stored energy still contributes
+than four columns wide at half peak. A [repeated four-row strip](../discs/sheet-onset/balanced/strip/RESULTS.md)
+cannot reproduce the conserved cells at γ = 5/3 for either cap.
+Stored energy still contributes
 about 65% of late cooling for the unshifted γ = 2 wave at cap 1/512.
 Saturated stress and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support

@@ -125,9 +125,10 @@ Widths below use the original 128 columns with spacing 1/16.
 | 5/3 | Original | 15.99886 | 2.80797 | 2.79736 |
 | 5/3 | Balanced | 12.12675 | 3.54254 | 3.51697 |
 
-The [radial refinement study](strip/PROTOCOL.md) tests whether
-these widths persist in physical units. No longer trajectory is
-released by the present experiment.
+The [strip preflight](strip/RESULTS.md) found that no repeated
+four-row strip can match the γ = 5/3 square at 18 under the
+registered cell limits. Full-width refinement is needed to check
+whether these widths persist in physical units.
 
 ## Replay
 

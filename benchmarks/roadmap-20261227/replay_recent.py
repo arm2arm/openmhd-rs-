@@ -572,6 +572,20 @@ def balanced(last):
     return reports
 
 
+def strip_compatibility():
+    folder = SHEET.parent / "sheet-onset/balanced/strip"
+    saved = json.loads((folder/"compatibility.json").read_bytes())
+    report = json.loads(run(folder, ["compatibility.py"], 1))
+    compare_record(report, saved, "strip feasibility")
+    keys = [f"g53-axis-{cap}-18" for cap in (256, 512)]
+    frames = report["frames"]
+    require(len(frames) == 12 and report["feasible"] is False
+            and report["excluded_epochs"] == keys
+            and [frames[key]["disjoint"] for key in keys] == [246, 289]
+            and all(frames[key]["rms_excluded"] for key in keys), "strip exclusions")
+    return dict(frames=len(frames), excluded=keys, feasible=False)
+
+
 def material():
     folder = COSMOLOGY / "coupled-box/material"
     saved = json.loads((folder/"results.json").read_bytes())
@@ -1219,7 +1233,8 @@ if __name__ == "__main__":
                           material=material(), joint_guide=joint_guide(), warm_growth=warm_growth(),
                           precursor=precursor(args.material_paths), fixed_slabs=fixed_slabs(),
                           tube_faces=tube_faces(), rectangular=rectangular("32"), tube_launch=tube_launch(),
-                          extension=extension(), balanced=balanced(18), collision=collision(),
+                          extension=extension(), balanced=balanced(18), strip=strip_compatibility(),
+                          collision=collision(),
                           material_budget=material_budget(),
                           stream=stream(args.material_paths), relaxed=relaxed(args.material_paths),
                           refined=refined(args.material_paths), cloud_pairs=cloud_pairs(),
