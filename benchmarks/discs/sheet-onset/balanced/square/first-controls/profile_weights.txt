@@ -1,0 +1,6 @@
+test_profile_weights (__main__.Square.test_profile_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK
