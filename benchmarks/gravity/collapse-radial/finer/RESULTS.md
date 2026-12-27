@@ -30,7 +30,7 @@ run for the denominator. The limit is 1%.
 
 | Comparison | t = 0.80 | t = 1.25 |
 | --- | ---: | ---: |
-| 512 to 1,024 | 0.090766 | 0.115796 |
+| 512 to 1,024 | 0.090765 | 0.115796 |
 | Half step bound | 0.000486 | 0.004905 |
 | Wall radius 3 | <0.000001 | 0.000014 |
 | Ambient density 10⁻⁷ | 0.000617 | 0.005110 |

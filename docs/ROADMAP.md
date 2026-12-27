@@ -358,6 +358,11 @@ reached t = 1.25. The 256 to 512 profile differences were below
 0.693%. At ε = 0.025 the apparent shock moved by one fine face
 at t = 0.80, a 1.33% shift against the 0.5% reference budget.
 The other softenings failed the core or entropy checks.
+At ε = 0.025 the [next doubling](../benchmarks/gravity/collapse-radial/finer/RESULTS.md)
+gave identical radii at 0.80, passing the discrete comparison.
+The positions differed by one fine face at 0.75 and 0.85. One
+fine cell at 0.80 spans 0.67% of the radius, so the accuracy
+within that cell is unresolved.
 
 **Individual timesteps, #14.** The [integrated solver](../benchmarks/m4/moving-bins/RESULTS.md)
 uses power-of-two time bins with deferred conservative updates

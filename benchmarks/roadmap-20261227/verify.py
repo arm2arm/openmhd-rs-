@@ -30,6 +30,9 @@ CAMPAIGNS = {
     'benchmarks/gravity/collapse-radial/rows/provenance.json': {
         'rad27t': (10, 'collapse-radial-tests'), 'rad27p': (7, 'Profiles'), 'rad27q': (5, 'Radial'),
         'rad27r20': (18, None), 'rad27r125': (18, None)},
+    'benchmarks/gravity/collapse-radial/finer/rows/provenance.json': {
+        'rfn27t': (10, 'collapse-radial-tests'), 'rfn27p': (7, 'Profiles'), 'rfn27q': (5, 'Radial'),
+        'rfn27f': (2, 'Finer'), 'rfn27r20': (5, None), 'rfn27r125': (5, None)},
     'benchmarks/gravity/blob-surface/isolated/rows/provenance.json': {
         'iso27t': (17, 'gas-blob-tests'), 'iso27m': (2, 'mhd_vector_pot'),
         'iso27u': (6, 'Surface'), 'iso27v': (3, 'Spin'), 'iso27w': (5, 'SpinGrid'),

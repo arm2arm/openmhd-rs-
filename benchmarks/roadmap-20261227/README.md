@@ -22,6 +22,9 @@ runs](../gravity/collapse-radial/RESULTS.md) reached t = 1.25, including
 half-step, larger-domain and lower-ambient controls. The 256 to 512
 grid change passed the profile limits and failed the shock-location
 requirements at every softening.
+At ε = 0.025 the [1,024-grid follow-up](../gravity/collapse-radial/finer/RESULTS.md)
+agreed on the measured radius at 0.80 but differed by one fine face
+at both surrounding times. The discrete middle-epoch check passed.
 
 ## The twelve unchecked items
 
@@ -188,7 +191,7 @@ check and the compact matched-box replay.
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **1,711 REANA outputs in 109 manifests**
+[The inventory](inventory.json) covers **1,745 REANA outputs in 110 manifests**
 and 90 additional files tied to individual runs. Twelve processes exited
 with status 1. One was the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Four [fine clock attempts](../cosmology/coupled-box/common-viscosity/tail-attempt/README.md)
@@ -236,7 +239,7 @@ and recomputes 72 stress and drift records. The cloud replay checks eight matche
 pairs, all four gravity contrasts and the original guide records.
 It also verifies the isolated work and field pairs, the static
 projections, all original radial pilots and full trajectories,
-and their failed reference decisions.
+their failed reference decisions and the separate five-case grid doubling.
 For the [pre-fold comparison](../cosmology/coupled-box/material/precursor/RESULTS.md)
 it checks all three releases and recomputes eight fixed-volume pairs.
 Add `--material-paths` to reconstruct the gravitational loads and
@@ -274,6 +277,11 @@ guide box's final maximum speed differed by one floating-point step
 checks the reported peak against both endpoints before comparing
 the error magnitudes. Full native gravity
 packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
+The static cloud's difference between two quadrature estimates
+changed by up to 4.45 × 10⁻¹⁶ between Python versions. The archive
+comparison allows two floating-point steps at unity for this
+subtraction. Each reader independently applies the original 10⁻⁹
+quadrature bound before comparison.
 
 A byte match reproduces an archived observation. Physical verdicts
 come from the corresponding readers. For example, from

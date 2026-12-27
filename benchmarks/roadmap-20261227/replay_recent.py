@@ -50,10 +50,13 @@ def compare_record(actual, saved, path):
         for i, value in enumerate(saved):
             compare_record(actual[i], value, f"{path}/{i}")
     elif isinstance(saved, float):
-        # A reported change of amplitude ratio subtracts two near-unit ratios.
-        # CPython 3.9 and 3.12 round the underlying hypot calls differently.
+        # A change in amplitude ratio and the cloud's quadrature change
+        # both subtract order-one values computed with hypot. CPython 3.9
+        # and 3.12 round those inputs differently. The readers apply the
+        # original physical bounds before this cross-version comparison.
         difference = "/versus_integrated/growth/" in path and path.endswith("/amplitude_ratio")
-        rounding = 2*math.ulp(1.) if difference else 1e-16
+        quadrature = path.startswith("cloud projection/cases/") and path.endswith("/integration_change")
+        rounding = 2*math.ulp(1.) if difference or quadrature else 1e-16
         require(math.isfinite(actual) and math.isclose(actual, saved, rel_tol=1e-12, abs_tol=rounding),
                 f"{path}: {actual} vs {saved}")
     else:
@@ -753,7 +756,15 @@ def isolated_gravity():
             and record["usable"] == dict.fromkeys(("0.1", "0.05", "0.025"), False)
             and all(grid[1]["profiles_ok"] and not grid[1]["front_ok"] for grid in record["grid"].values()),
             "radial profile and shock comparisons")
-    return dict(projections=9, histories=16, energy_errors=errors, radial_usable=record["usable"])
+    fine = radial / "finer"
+    refined_cloud = json.loads(run(fine, ["finer.py", "rows", "--through", "125"]))
+    compare_record(refined_cloud, json.loads((fine/"through-125.json").read_bytes()), "radial doubling")
+    offsets = refined_cloud["paired"]["grid"]["locations"]
+    require(len(refined_cloud["cases"]) == 5 and refined_cloud["passed"]
+            and [offsets[str(t)]["signed_change"] for t in (75, 80, 85)] == [-1/1024, 0., -1/1024]
+            and offsets["80"]["face_fraction"] > .005, "front sampling scale")
+    return dict(projections=9, histories=16, energy_errors=errors, radial_usable=record["usable"],
+                fine_discrete_comparison=refined_cloud["passed"])
 
 
 def live_sites(recompute):

@@ -455,6 +455,11 @@
     "jobs": 12
   },
   {
+    "receipt": "benchmarks/gravity/collapse-radial/finer/rows/provenance.json",
+    "sha256": "09223bafb617a5fcdd9e12cfc57be3fb6af9afd0a0ef102d66bd0db473576f11",
+    "jobs": 34
+  },
+  {
     "receipt": "benchmarks/gravity/collapse-radial/rows/provenance.json",
     "sha256": "d56110d92a2812665d72e212f05157a09840404649bb49beed78ed175fee10c7",
     "jobs": 58
