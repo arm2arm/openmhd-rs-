@@ -144,3 +144,15 @@ diagnostics, only after confirming the preceding two retries are stopped
 with no outputs. A late original result stays separate. Keep every
 scientific threshold, cgroup observation and timeout. A memory failure
 ends this attempt before any evolution.
+
+The four-CPU preflights had no files beyond their inputs by 12:28 UTC.
+The two unsuccessful full-size retries were stopped and checked for
+outputs. A third preflight uses exactly the two-CPU, 12 GiB layout
+of the successful scheduling check, with no separate memory request.
+The sole change to the runner is reducing the Rayon pool from four
+threads to two. Verify that substitution byte for byte and require
+the preflight output to differ only in its runner digest. Reuse the
+12 passed single-thread controls on the unchanged executable. Require
+12 GiB in memory.max, all input pins, the original one-test selections
+and both modes under one layout. Keep the 240 and 1,800 second limits.
+Run at most one pair on a passing configuration.
