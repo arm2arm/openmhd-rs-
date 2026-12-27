@@ -22,7 +22,11 @@ and [linear instability](../discs/sheet-instability/RESULTS.md) controls
 pass. The [sheet energy records](../discs/sheet-balance/RESULTS.md)
 isolate work from the low-order flux. After [one cooling time](../discs/sheet-balance/RESULTS.md#contact-cooling-time-ladder)
 the contact-flux runs still draw 77–87% of cooling from stored energy.
-Saturated stress and the magnetised run series remain open.
+In the [cooled radial wave study](../discs/sheet-cooled/RESULTS.md#short-linear-response-on-the-finer-ladder)
+the final density errors fell from 7.26% and 9.30% on 64² to 1.29%
+and 1.67% on 128². The four laminar controls show why matching α
+alone cannot establish gravitational transport. Saturated stress
+and the magnetised run series remain open.
 The [joint vertical tests](../discs/joint-vertical/RESULTS.md) support
 the coupled force calculation. [Riols comparisons](../discs/riols-comparison/README.md)
 still miss resolution and width limits. In the [short dust histories](../discs/dust-flux/RESULTS.md)
@@ -35,11 +39,18 @@ power and halo comparison are separate requirements. Keep the
 [50.37% softening response](../cosmology/nonlinear-clock/softening/RESULTS.md)
 in view when changing the grid. The [active import study](../cosmology/treepm/distributed/active-imports/RESULTS.md)
 measures transferred particle counts on simulated ranks. It provides
-no cluster timing.
+no cluster timing. The [stricter inventory checks](../cosmology/nonlinear-clock/HISTORY.md#inventory-controls-on-27-december-2026-utc)
+preserve the original power and halo decisions. All five
+[high-redshift starts](../cosmology/nonlinear-clock/ADAPTIVE.md#early-controls-and-full-history-launch-on-27-december-2026-utc)
+passed. The five full histories started at 02:22 UTC. Only the early
+controls count toward the completed packet inventory.
 
 **C2 · five items.** The [face records](../cosmology/coupled-box/entropy-faces/RESULTS.md)
 locate entropy losses. An [explicit dissipative exchange](../cosmology/coupled-box/common-viscosity/RESULTS.md)
-passes short common-epoch budgets while adding excess heat. The
+passes short common-epoch budgets while adding excess heat. In the
+[24-case follow-up](../cosmology/coupled-box/common-viscosity/refinement/README.md)
+both methods added less heat with grid refinement. The 16³ limited-linear
+case failed the clock criterion. The
 [pre-crossing profiles](../cosmology/coupled-box/shock-profile/README.md)
 do not resolve the shock. [Rebuilding volume weights](../m4/adaptation/volume/stream/RESULTS.md)
 bounds temporary gas weights. Expansion and reciprocal short-range
@@ -61,12 +72,13 @@ From the repository root, use Python 3.9 or later for the packet
 check and the compact matched-box replay.
 
     python3 -B benchmarks/roadmap-20261227/verify.py
+    python3 -B benchmarks/roadmap-20261227/replay_recent.py
     python3 -B benchmarks/cosmology/replay_matched_boxes.py --source bundle --json
     python3 -B benchmarks/cosmology/nonlinear-clock/history.py tests/reference/c1_nonlinear_clock/matched-history.json
     python3 -B benchmarks/m4/adaptation/volume/stream/inspect_stream.py benchmarks/m4/adaptation/volume/stream/rows
 
-[The inventory](inventory.json) covers **531 REANA outputs in 45 manifests**
-and 54 additional files tied to individual runs. The only recorded
+[The inventory](inventory.json) covers **663 REANA outputs in 51 manifests**
+and 78 additional files tied to individual runs. The only recorded
 nonzero process exit is the [original γ = 2 balance stop](../discs/sheet-balance/RESULTS.md).
 Other physical comparisons can fail even when the executable exits
 successfully.
@@ -77,6 +89,13 @@ recorded newline removal and identified sidecars. It checks the
 signed Ewald sample archives. Ten early Python test records lack
 an exit field. Their test names and one-test success messages are
 checked separately.
+
+The [recent replay](replay_recent.py) runs the receipt audit and
+recomputes the original and finer cooled-wave decisions, both
+historical matched-box verdicts, the high-redshift receipt inventory
+and the portable gas-heating comparison. It requires the recorded
+failures to recur. It ran with CPython 3.9.6 and 3.12.13. Full
+native gravity packets need a separate [particle replay](../cosmology/nonlinear-clock/ADAPTIVE.md).
 
 A byte match reproduces an archived observation. Physical verdicts
 come from the corresponding readers. For example, from
@@ -93,11 +112,11 @@ independently generated seed.
 
 The workspace passed `cargo fmt --all -- --check` and strict Clippy
 with all targets and features. A locked offline
-`cargo test --workspace --no-run` compiled the test targets. This
+`cargo test --workspace --no-run` compiled 95 test executables. This
 was a build check. Individual new tests and evolutions ran on REANA
 under the [owner execution policy](../../docs/REANA.md). The separate
 MPI examples passed the locked Linux compilation check on revision
-`7812052761`. No new MPI speed measurement is implied.
+`e71b16482c`. No new MPI speed measurement is implied.
 
 The archive contains reduced evidence. Original C03 states, the
 full cosmological force catalogues, native histories and large

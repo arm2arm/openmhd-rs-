@@ -1,5 +1,15 @@
 [
   {
+    "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/portable-tests/provenance.json",
+    "sha256": "a50d7290c5a9e208f1b179ecd400b817b2f317d838c167b69055003bcefd0611",
+    "jobs": 15
+  },
+  {
+    "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/refinement/provenance.json",
+    "sha256": "3249ba2b5900c6eefcdb2237932ac05da71b2ea9c626b34968697a2214386acf",
+    "jobs": 50
+  },
+  {
     "receipt": "benchmarks/cosmology/coupled-box/common-viscosity/rows/provenance.json",
     "sha256": "790d9c15e4a79e1a140ef3f1ecb96d01f9df6d73a64565da245e67227fa252e7",
     "jobs": 41
@@ -155,6 +165,16 @@
     "jobs": 2
   },
   {
+    "receipt": "benchmarks/discs/sheet-cooled/finer/provenance.json",
+    "sha256": "23518c39590b52239fce5464501502cdad2f0a6c184bcff000eb53de1feefb4c",
+    "jobs": 28
+  },
+  {
+    "receipt": "benchmarks/discs/sheet-cooled/rows/provenance.json",
+    "sha256": "a2a36b82b14f9827b0cf034db59c8f2f331d57b001c79d387e658f2b017494f6",
+    "jobs": 21
+  },
+  {
     "receipt": "benchmarks/discs/sheet-instability/rows/provenance.json",
     "sha256": "b7106747a19a6bf07e0ecf618ca965067383d4ea74533db27c942c5b41af6886",
     "jobs": 26
@@ -210,9 +230,19 @@
     "jobs": 6
   },
   {
+    "receipt": "tests/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/early/provenance.json",
+    "sha256": "a38e81f976894a84d0e0012a0b81a981083e199c0f1b0d42e071ae2b3e25b045",
+    "jobs": 13
+  },
+  {
     "receipt": "tests/reference/c1_nonlinear_clock/foundation-1d7e6b3b46/provenance.json",
     "sha256": "957e8ffd7a2f443d0cbb2e5601350099894c9d00b5db790de9694b65a58e36c9",
     "jobs": 11
+  },
+  {
+    "receipt": "tests/reference/c1_nonlinear_clock/inventory-tests/provenance.json",
+    "sha256": "1be0a61c26dde8baeacbc21611483616c4a5c545cf56318f6aba3ae1c725f6e3",
+    "jobs": 5
   },
   {
     "receipt": "tests/reference/c1_nonlinear_clock/late-1d7e6b3b46/provenance.json",
