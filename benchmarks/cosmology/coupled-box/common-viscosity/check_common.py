@@ -66,11 +66,14 @@ class Reader:
         return result
 
 
-def parse(text, policy, rule, n, count):
+def parse(text, policy, rule, n, count, *, stop=None):
+    if stop is None:
+        stop = STOPS[count]
+    require(type(stop) is int and stop > 0 and stop * 192 == count, "wrong common endpoint")
     stream = Reader(text)
     check(stream.row(f"C2_COMMON_VISCOSITY_V1 {policy} {rule} {n} {count}", 1), [K0], "K0")
     steps = []
-    for j in range(1, STOPS[count]+1):
+    for j in range(1, stop+1):
         step = {"STEP": stream.row(f"STEP {j}", 5)}
         check(step["STEP"], factors(j, count), "clock")
         for tag in ("START", "FIELD0", "OPEN", "FLUX", "BEFORE", "AFTER"):
@@ -435,6 +438,13 @@ def review(directory, key):
     steps = parse(record.read_text(), policy, rule, n, count)
     data = rows(csv_path, len(steps))
     archived(policy, rule, n, count, data, steps[0])
+    return review_steps(csv_path, record, rule, n, steps, data)
+
+
+def review_steps(csv_path, record, rule, n, steps, data):
+    """Shared ledger reduction after the caller has verified its initial conditions."""
+    require(steps and len(data) == len(steps) + 1 and len(steps[0]["START"]) == n,
+            "inconsistent records")
     start = steps[0]["START"]
     boundary(start, steps[0]["FIELD0"], data[0])
     require(all(abs(thermal(u)/bound(u[0], n)-1) < 1e-10 for u in start), "initial entropy")
