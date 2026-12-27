@@ -80,6 +80,30 @@ pub(super) fn patch(layout: &str, gauge: &str, spacing: f64) -> Result<()> {
     };
     let result = galaxy_sim::magnetic::resolution::patch::probe(spacing, jitter, radial)?;
     println!("layout {layout}\ngauge {gauge}\nspacing_pc {spacing}");
+    print_patch(&result);
+    Ok(())
+}
+
+pub(super) fn layers(layout: &str, dx: f64, dz: f64) -> Result<()> {
+    use galaxy_sim::magnetic::resolution::patch::{Layout, layers};
+    let shape = match layout {
+        "regular" => Layout::Regular,
+        "columns" => Layout::Columns,
+        "perturbed" => Layout::Perturbed,
+        _ => return Err("unknown layer layout".into()),
+    };
+    println!("layout {layout}\nhorizontal_pc {dx}\nvertical_pc {dz}");
+    match layers(dx, dz, shape) {
+        Ok(row) => print_patch(&row),
+        Err(reason) => {
+            println!("REJECT {reason}");
+            return Err(reason.into());
+        }
+    }
+    Ok(())
+}
+
+fn print_patch(result: &galaxy_sim::magnetic::resolution::patch::ResultRow) {
     println!("cells {}\ncore {}", result.total, result.count);
     println!("vector_l1 {:.15e}", result.l1);
     println!(
@@ -94,7 +118,6 @@ pub(super) fn patch(layout: &str, gauge: &str, spacing: f64) -> Result<()> {
         }
     }
     println!("PATCH MEASURED");
-    Ok(())
 }
 
 fn load(case: &str, from: &Path) -> Result<(System, [u8; 32])> {

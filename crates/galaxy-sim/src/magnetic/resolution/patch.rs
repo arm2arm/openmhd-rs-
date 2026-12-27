@@ -50,26 +50,55 @@ pub struct ResultRow {
     pub fit: Diagnostics,
 }
 
-fn lattice(h: f64, jitter: bool) -> Result<Gas, &'static str> {
-    let nz = 2 * ((0.15 / h).ceil() as usize + 6);
-    let domain = Domain::cube(16. * h, false).with_width(scale(h, [16., 16., nz as f64]));
-    // Reproducible stream, three consecutive draws per generator.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Layout {
+    Regular,
+    Columns,
+    Perturbed,
+}
+
+fn sites(dx: f64, dz: f64, nz: usize, layout: Layout) -> Vec<Vec3> {
     let mut state = 0x9e37_79b9_7f4a_7c15u64;
-    let sites = (0..256 * nz)
+    let mut draw = || {
+        state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+        let u = (state >> 11) as f64 / (1u64 << 53) as f64;
+        0.2 * (u - 0.5)
+    };
+    let columns: [[f64; 3]; 256] = std::array::from_fn(|_| match layout {
+        Layout::Columns => [draw(), draw(), 0.],
+        _ => [0.; 3],
+    });
+    (0..256 * nz)
         .map(|i| {
-            [i % 16, (i / 16) % 16, i / 256].map(|index| {
-                state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
-                let u = (state >> 11) as f64 / (1u64 << 53) as f64;
-                h * (index as f64 + 0.5 + if jitter { 0.2 * (u - 0.5) } else { 0. })
+            let index = [i % 16, (i / 16) % 16, i / 256];
+            std::array::from_fn(|k| {
+                let stride = [dx, dx, dz][k];
+                let shift = if layout == Layout::Perturbed {
+                    draw() * (dz / stride)
+                } else {
+                    columns[i % 256][k]
+                };
+                stride * (index[k] as f64 + 0.5 + shift)
             })
         })
-        .collect();
-    Gas::new(domain, 5. / 3., Motion::Fixed, sites, |_| Primitive {
-        density: 1.,
-        pressure: 1.,
-        velocity: [0.; 3],
-        tracers: [0.; 4],
-    })
+        .collect()
+}
+
+fn lattice(dx: f64, dz: f64, layout: Layout) -> Result<Gas, &'static str> {
+    let nz = 2 * ((0.15 / dz).ceil() as usize + 6);
+    let domain = Domain::cube(16. * dx, false).with_width([16. * dx, 16. * dx, nz as f64 * dz]);
+    Gas::new(
+        domain,
+        5. / 3.,
+        Motion::Fixed,
+        sites(dx, dz, nz, layout),
+        |_| Primitive {
+            density: 1.,
+            pressure: 1.,
+            velocity: [0.; 3],
+            tracers: [0.; 4],
+        },
+    )
     .map_err(|_| "failed to build Voronoi patch")
 }
 
@@ -79,11 +108,33 @@ pub fn probe(spacing_pc: f64, jitter: bool, use_radial: bool) -> Result<ResultRo
     if ![40., 20., 10., 5., 2.5, 1.25].contains(&spacing_pc) {
         return Err("unregistered patch spacing");
     }
+    let layout = if jitter {
+        Layout::Perturbed
+    } else {
+        Layout::Regular
+    };
+    measure(spacing_pc, spacing_pc, layout, use_radial)
+}
+
+/// Isolate vertical spacing without changing the registered compact seed.
+pub fn layers(dx_pc: f64, dz_pc: f64, layout: Layout) -> Result<ResultRow, &'static str> {
+    if ![40., 60., 80., 100.].contains(&dx_pc) || ![5., 10.].contains(&dz_pc) {
+        return Err("unregistered layer spacing");
+    }
+    measure(dx_pc, dz_pc, layout, false)
+}
+
+fn measure(
+    dx_pc: f64,
+    dz_pc: f64,
+    layout: Layout,
+    use_radial: bool,
+) -> Result<ResultRow, &'static str> {
     let seed = Toroidal::new(9., 0.125, 0.1)?;
     let centre = [seed.radius / 3.0_f64.powf(0.25), 0., 0.];
     let peak = norm(seed.at(centre).1);
-    let h = spacing_pc / 1000.;
-    let gas = lattice(h, jitter)?;
+    let h = dx_pc / 1000.;
+    let gas = lattice(h, dz_pc / 1000., layout)?;
     let mid = scale(0.5, gas.domain.width);
     let mut samples = Vec::with_capacity(gas.len());
     let mut reference = Vec::with_capacity(gas.len());
@@ -135,4 +186,21 @@ pub fn probe(spacing_pc: f64, jitter: bool, use_radial: bool) -> Result<ResultRo
         reference,
         fit,
     })
+}
+
+#[test]
+fn columns_preserve_vertical_lines_while_perturbed_sites_move_independently() {
+    let regular = sites(0.08, 0.005, 3, Layout::Regular);
+    let columns = sites(0.08, 0.005, 3, Layout::Columns);
+    let perturbed = sites(0.08, 0.005, 3, Layout::Perturbed);
+    for (i, &v) in regular.iter().enumerate() {
+        assert_eq!(columns[i][2], v[2]);
+        assert_eq!(columns[i][..2], columns[i % 256][..2]);
+        for (k, original) in v.into_iter().enumerate() {
+            assert!((columns[i][k] - original).abs() <= 0.008);
+            assert!((perturbed[i][k] - original).abs() <= 0.0005);
+        }
+    }
+    assert_ne!(columns[0][..2], regular[0][..2]);
+    assert_ne!(perturbed[0][..2], perturbed[256][..2]);
 }

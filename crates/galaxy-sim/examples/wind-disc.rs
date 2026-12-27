@@ -3,6 +3,7 @@
 //! Prepare only the registered seed: wind-disc magnetic-start {thermal|kinetic} FRAME_ZERO OUTPUT
 //! Check its spatial representation: wind-disc magnetic-resolution {thermal|kinetic} FRAME_ZERO SEED
 //! A local spatial test: wind-disc magnetic-patch {regular|jitter} {vertical|radial} SPACING_PC
+//! Layered test: wind-disc magnetic-layers {regular|columns|perturbed} HORIZONTAL_PC VERTICAL_PC
 //! All real owners: wind-disc magnetic-support {thermal|kinetic} FRAME_ZERO
 //! Each frame spans 5 Myr. The intermediate files are measurements for display,
 //! not initial conditions. Restart only from the full double-precision checkpoint.
@@ -156,6 +157,11 @@ fn options(flags: &[String]) -> Result<(u32, bool)> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [command, layout, dx, dz] = args.as_slice()
+        && command == "magnetic-layers"
+    {
+        return initial::layers(layout, dx.parse()?, dz.parse()?);
+    }
     if let [command, case, input] = args.as_slice()
         && command == "magnetic-support"
     {

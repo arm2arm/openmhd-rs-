@@ -8,6 +8,15 @@ use galaxy_sim::{
 };
 
 #[test]
+fn original_isotropic_jitter_matches_the_archived_five_pc_measurement() {
+    let row = galaxy_sim::magnetic::resolution::patch::probe(5.0, true, false).unwrap();
+    assert_eq!((row.total, row.count), (18432, 960));
+    assert!((row.l1 - 3.156929506626434e-2).abs() < 1e-13);
+    assert!((row.fit.energy / row.reference.energy - 9.876039469160455e-1).abs() < 1e-13);
+    assert!((row.fit.divergence_l1[0] - 1.354756953976433e-2).abs() < 1e-13);
+}
+
+#[test]
 fn owner_audit_counts_all_real_cells_even_on_zero_stencils() {
     use galaxy_sim::magnetic::resolution::support::survey;
     let mut s = cube();
