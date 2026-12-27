@@ -14,17 +14,16 @@ def require(condition, label):
         raise ValueError(label)
 
 
-def main():
+def replay(filename, pin, count):
     directory = Path(__file__).resolve().parent
-    data = (directory / "unit.json").read_text()
-    require(digest(data) == "0bb9c87f8dd1016c7fe4cfd53e3eb7f1abb11b2013a859616a7a77757c04848e",
-            "different archive")
+    data = (directory / filename).read_text()
+    require(digest(data) == pin, "different archive")
     record = json.loads(data)
     prefix = "om-wall-unit-" + record["source"][:7] + "-"
     jobs = record["jobs"]
     pilot = jobs[prefix + "preflight.1"]
     tests = sorted(re.findall(r"^(\w+): test$", pilot["output"], re.M))
-    require(len(tests) == 13 and len(jobs) == 14, "incomplete test inventory")
+    require(len(tests) == count and len(jobs) == count + 1, "incomplete test inventory")
     observations = []
     for name, row in jobs.items():
         raw = row["receipt"].splitlines()
@@ -44,4 +43,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    replay("unit.json", "0bb9c87f8dd1016c7fe4cfd53e3eb7f1abb11b2013a859616a7a77757c04848e", 13)
+    replay("unit-corrected.json", "ce1daf935b3423b5fa5572aa6d3d2ac11b813e946e551c067a2ad92b2d90ed05", 18)

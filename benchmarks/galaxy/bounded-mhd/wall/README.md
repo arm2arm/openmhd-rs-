@@ -99,6 +99,19 @@ count does not include the preflight.
 | Source | Listed | Passed |
 |:---|---:|---:|
 | `8b829bcd` | 13 | 13 |
+| `99789b2c` | 18 | 18 |
+
+The [source review](../WALL_KERNEL_REVIEW.md) found two errors outside
+the initial fixtures. At an incoming speed of 2⁻⁴³, the original speed
+formula can underestimate a weak shock speed by about 31%. In a large
+tangential boost, subtracting and then adding the wall velocity can erase
+the laboratory EMF. The [corrected observations](unit-corrected.json)
+include three weak gas shocks, the unrepresentable relative velocity and
+the resolved laboratory slip. The revised solver cancels x analytically
+in the wave speed and checks its enclosing width. It uses the incident
+lab tangential velocity directly and rejects excessive subtraction error.
+The mixed contact test now checks the unique upward speed by integer
+squaring. No reference case, scientific threshold or prior archive changed.
 
 These are engineering tests at fixed geometry. A separate harness still
 needs to measure the raw mirror solvers and committed bytes and compare

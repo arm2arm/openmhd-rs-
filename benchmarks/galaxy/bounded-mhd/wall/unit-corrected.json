@@ -1,0 +1,121 @@
+{
+  "source": "99789b2cb364cea10391866a917c08a971b95376",
+  "archive": "3a8916ca1baacb202ae5bda6f8ce1ad1b4f66e62d81bb9f4860418b7586b4bce",
+  "binary": "fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e",
+  "jobs": {
+    "om-wall-unit-99789b2-preflight.1": {
+      "packet": "a2e3031f9a4de81121b623e7da354618dc960c33eb08837fa6aad8d2e00a781a",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --list >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:51:54 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\n6b33e2d46604723ccb21ac4b02a56da2635d9147ca52980aff38ebb8b9b4ee43  execute.sh\na7c001774460543256581e645807f59ff87c04d32a439379999a513f20c79362  progress\nSun Dec 27 09:51:54 AM UTC 2026\ncomplete\n",
+      "output": "bracket_overflow_is_typed: test\ncontact_keeps_thermal_and_magnetic_pressure_distinct: test\nexact_fast_speed_is_not_padded_at_contact: test\nexhausted_bisections_return_no_trial: test\ngas_only_fan_does_not_divide_by_field_strength: test\nincident_normal_field_is_rejected_before_projection: test\nlab_emf_retains_a_small_slip_component: test\nlarge_wall_boost_cannot_drop_a_resolved_relative_velocity: test\npositive_fan_even_when_mirror_traction_is_negative: test\nshock_compression_and_energy_jump: test\nsmall_compression_has_the_gas_hugoniot_speed: test\nstale_geometry_has_no_exchange: test\nstrong_shock_keeps_the_transformed_bracket: test\ntranslating_wall_transforms_work_once_and_balances_support: test\nunresolved_vacuum_edge_has_no_pressure_floor: test\nvacuum_without_a_positive_state_has_no_flux: test\nweak_shock_speed_at_two_to_minus_fifty: test\nweak_shock_speed_near_contact: test\n\n18 tests, 0 benchmarks\n"
+    },
+    "om-wall-unit-99789b2-test-00.1": {
+      "packet": "888b203d58568e9026e584db080da2ba7e99e253e5fa1fa2acd62adcf987e5e5",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact contact_keeps_thermal_and_magnetic_pressure_distinct --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:39 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\nf5734566c885c8ba80dd2f478501093d0fbc7da1615dcc7a2966b01d12647412  execute.sh\n84af0134704f3c563751923d14e04de9d833ec680cf36262ce116c5ae2e9e1f2  progress\nSun Dec 27 09:52:39 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest contact_keeps_thermal_and_magnetic_pressure_distinct ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-01.1": {
+      "packet": "b01c6517d810044ed6b5cb29d0bbe5b8d9cef956945c8d05e6da735219467407",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact exact_fast_speed_is_not_padded_at_contact --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:42 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\n6e00da7acbfde56b27183f974b47f104021fd5d110d5472bc8a4526568eda7b0  execute.sh\n9490441301a0460d83bbd5ce4fb114bf80d743bc8ac01ac30092753996fd6214  progress\nSun Dec 27 09:52:43 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest exact_fast_speed_is_not_padded_at_contact ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-02.1": {
+      "packet": "a85c73aa7073ed04be0ab6367c59c828eb9be06c083b31d32193687d8ed72ee5",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact positive_fan_even_when_mirror_traction_is_negative --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:32 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\ned601ac860937368627c862c310a283ea3f815d0bac2c02dd34a4077d93c3f79  execute.sh\n050b42b6c45446e8bf7505040b0c0afa15192af8516ba3e161e41ee33ab17e11  progress\nSun Dec 27 09:52:32 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest positive_fan_even_when_mirror_traction_is_negative ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-03.1": {
+      "packet": "424ebd7f6aa98c4f705b93ad57dcb333fa3383cd6d181745b63aca0fc40d3863",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact gas_only_fan_does_not_divide_by_field_strength --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:39 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\nf8a2d9374da6dc64d5b0b7a6275610adea9ef0704ce703429b1c6dab212eee54  execute.sh\n0d7eed823d843e13f7ad631b939b8c33475d62fd04265bf34c97205aed9c5400  progress\nSun Dec 27 09:52:39 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest gas_only_fan_does_not_divide_by_field_strength ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-04.1": {
+      "packet": "4a966498a972cb9c960a9e2bb49b350819aed7753932df613b3365c8f9a067d1",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact shock_compression_and_energy_jump --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:30 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\ncb6e14cbf1ef3d71888e9751b13d107b72492bc885900f3597bd9968d3542e24  execute.sh\nd8a4ac09cab8631ab783be4198849260f0808bc491513d26992d580566f3512e  progress\nSun Dec 27 09:52:30 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest shock_compression_and_energy_jump ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-05.1": {
+      "packet": "b6c2ef050c425af58c6e08c2e783cffeb868474d3e703c234b134d854e5e07aa",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact strong_shock_keeps_the_transformed_bracket --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:32 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\n69c0174490d96f689adf3e2451a3abc5ef0c9111177ae632eea0997796a2ce1d  execute.sh\n2f8e4c3764f68c1d77bf0afdb6c2b0f9b684afb495c30bafe6957c2fa5a80423  progress\nSun Dec 27 09:52:32 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest strong_shock_keeps_the_transformed_bracket ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-06.1": {
+      "packet": "eb5eabfb13904785a34e2b820a6c18631fbbf1191f0a4b661f9e56e77b4c1424",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact weak_shock_speed_near_contact --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:42 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\nb31b0a87e52b01ae5229321facfb72f916510ec5b225de43dcbfcfbccbdb932c  execute.sh\n33eb99b33a11ae4935dd69afbe573c702c1f5e7a7b153caf314f1dde98d5c6fc  progress\nSun Dec 27 09:52:42 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest weak_shock_speed_near_contact ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-07.1": {
+      "packet": "6f18dbbcc0f3ff29408d09dd23195a37b2fb62d36f607d061ab5db833aee3abc",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact small_compression_has_the_gas_hugoniot_speed --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:45 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\nd6d6b815c6ae91d5de40d3255ae3bebb23a6c3b7606fc53068289b3670c8771e  execute.sh\nb47b82ca8c04800124cd12674ce1ec3c18455898b19f21040f91b0171725ac05  progress\nSun Dec 27 09:52:45 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest small_compression_has_the_gas_hugoniot_speed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-08.1": {
+      "packet": "3bff5322ae36d21892716d4db16d27af451336042acd199e96e90357214c5bc6",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact weak_shock_speed_at_two_to_minus_fifty --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:48 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\n750fa4b1ec8cdebbbdfe1b41a81d6b794f30fad2815d8294be5a953b1b200b0a  execute.sh\nbc4afadfc72ef4d4a93f4f770127c76797ec2e93adec3ab688c7eeb34899a633  progress\nSun Dec 27 09:52:48 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest weak_shock_speed_at_two_to_minus_fifty ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-09.1": {
+      "packet": "24888d28465c86f7d9299119e18d7995d7895a12cd578badde8a22f34ff4499f",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact large_wall_boost_cannot_drop_a_resolved_relative_velocity --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:46 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\ne4669df2ccd37daef771d9b327409f41b3973370ebc33cb44dd44a3507697612  execute.sh\nb33f28ff10e95df2871cbf0d936966cbddebea8d1f5616b3468eb5e70c08c7df  progress\nSun Dec 27 09:52:46 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest large_wall_boost_cannot_drop_a_resolved_relative_velocity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-10.1": {
+      "packet": "e0c3b6fdb370b279671f56962088a1722319e3797b7921e85029e884884cf2c9",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact lab_emf_retains_a_small_slip_component --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:54 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\n2be3c651f4336d9656b24ac0395a96749794c15d6f69c3ea76a7fd12798cb708  execute.sh\n3d01417d865c6029024e4efcdb2aff2ddf52567d231c883dff18370e1042dd2f  progress\nSun Dec 27 09:52:54 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest lab_emf_retains_a_small_slip_component ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-11.1": {
+      "packet": "371520d4456821285916e08b0c64902fcdebc0c5e758963da6817b28f3e16d45",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact translating_wall_transforms_work_once_and_balances_support --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:50 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\n94ea8cd1ca5db197c3617df44252033f1c33c1a061cb95330df823a15e27fd84  execute.sh\n3f1e77ce42486d0730b16feb583aac7e8f6f85f196b2ac9c77a7cf718e5131ef  progress\nSun Dec 27 09:52:50 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest translating_wall_transforms_work_once_and_balances_support ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-12.1": {
+      "packet": "e6af1b29fc0512a35c5bd21439b4580cab059cab824858828b97a88ba031ff3a",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact vacuum_without_a_positive_state_has_no_flux --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:52 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\nea241661993d4bf357770027e5501dc6659e47c4753957f8efe44e33c75caaa7  execute.sh\n5cc0f806e52fa90b09d2e708cd3b3353acc15bdbec086ef33395ad618c079fba  progress\nSun Dec 27 09:52:52 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest vacuum_without_a_positive_state_has_no_flux ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-13.1": {
+      "packet": "dd592ca57f7349e3d28e23cc8b0338d11786b2a0a2f7e22a18f1ee1905d999c7",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact unresolved_vacuum_edge_has_no_pressure_floor --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:56 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\nbe9ff29a9ed6392b6ef0d9f776fb08c14a6d9b12b966020ce9d91d5dd8461166  execute.sh\nd570d4356720bc47a53412d88b2f08a28fcab8dad0602efe7f89a27887345c59  progress\nSun Dec 27 09:52:56 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest unresolved_vacuum_edge_has_no_pressure_floor ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-14.1": {
+      "packet": "c558b6592e9895bee47f490f6fc1da3f8625c341baeb0f572971a3c1d158259d",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact stale_geometry_has_no_exchange --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:52:57 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\ndc70502dc93517fa9c200aeef9894af23173ec1b3d7d6a557af163044a4b8120  execute.sh\n9c0f0552ab6f88db2364e0318ca06fb7fe2540934ab2f211d1aad5ad675896bd  progress\nSun Dec 27 09:52:57 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest stale_geometry_has_no_exchange ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-15.1": {
+      "packet": "c063dc06a84789870e9202ccde248448c0e05b788bfcb79588b504093432ea5a",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact incident_normal_field_is_rejected_before_projection --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:53:06 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\n07077777b25ec58d419b8ae1b3d87dd67d598b6c80a3c1f382dfb7de2b69e58a  execute.sh\n63f748062a92ddf42b420513e7b19f3a6d7d63dcf7f439c47d85091dad3b39dd  progress\nSun Dec 27 09:53:06 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest incident_normal_field_is_rejected_before_projection ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-16.1": {
+      "packet": "305ef6895315ff722952b1c595debc64f6b75ca213e226bc2852f7138cf8ede5",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact bracket_overflow_is_typed --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:53:09 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\n11e13669e6fbed11d986fe6409db9f4e96e534d123d66b8c955b4f37a75e0bef  execute.sh\n06244af6b0ea9115934d61df789a7d0addea7a2511fdf845f05169e0db07702e  progress\nSun Dec 27 09:53:09 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest bracket_overflow_is_typed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    },
+    "om-wall-unit-99789b2-test-17.1": {
+      "packet": "c0502f7e68ef9874564a23859f60580d92f9c4d9a5f3320a307691d06699c0bf",
+      "script": "set -eu\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1 RUST_TEST_THREADS=1\ndate -u\nuname -m\ncat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max\necho 'fda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall' | sha256sum -c -\nsha256sum wall execute.sh\nchmod +x wall\nrc=0\n./wall --exact exhausted_bisections_return_no_trial --nocapture >progress 2>&1 || rc=$?\nsha256sum progress\ndate -u\nif test \"$rc\" = 0; then echo complete; fi\nexit \"$rc\"\n",
+      "receipt": "Sun Dec 27 09:53:06 AM UTC 2026\nx86_64\nmax 100000\n2147483648\nwall: OK\nfda74db2f749c4e05572a3d96cf5572f9f93958e2c55f3f1ff2572b592ea1a1e  wall\nce3ab1b68abfa8ca18430dba5a0ab4faca826ab332e5567ca61f5d32c9b0a11c  execute.sh\nf3b187c084affc603632a31974d842560eb633dfc52cd670a7258550b59d26f0  progress\nSun Dec 27 09:53:06 AM UTC 2026\ncomplete\n",
+      "output": "\nrunning 1 test\ntest exhausted_bisections_return_no_trial ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n"
+    }
+  }
+}
