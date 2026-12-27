@@ -4289,3 +4289,7 @@ This followed the first film of a barred galaxy without and with a black hole.
 **10:01 UTC · Codex in Orca (user decision after the recommendation to keep the 5× stars, dark matter, field and feedback and redesign the gas mesh with matched controls)**
 
 > ok
+
+**12:13 UTC · Codex in Orca (user)**
+
+> can u fix the stalled REANA jobs and continue MHD coupling in parallel?
