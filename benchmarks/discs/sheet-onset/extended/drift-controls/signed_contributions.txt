@@ -1,0 +1,6 @@
+test_signed_contributions (__main__.Drift.test_signed_contributions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

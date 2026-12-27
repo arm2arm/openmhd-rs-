@@ -1,0 +1,133 @@
+{
+  "revision": "f02112d2f9d323fdca740eb22001a80817cfc0cc",
+  "runs": {
+    "constant_stress": {
+      "archived_sha256": "2be35ffbdac81f419d0c8813dd82c03edc9ac46c4da4114937de5c02a7ad0ab5",
+      "args": [
+        "python3",
+        "-B",
+        "test_drift.py",
+        "Drift.test_constant_stress",
+        "-v"
+      ],
+      "command_sha256": "5f68cd1a3e6e3091cf1a5ecc69fd93366f2c155e3d6c6715fc896a1052944c14",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:40:42 AM UTC 2026",
+      "group": "sdf27d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "drift.py": "e0961739a6146922803f7f1461e4003940488812365944bb304f1821194cdb21",
+        "test_drift.py": "ae269a0868da38fa5968eb4b709ffbf7e2d034da2e80df2e92d1955f5f555ea7"
+      },
+      "memory": "1Gi",
+      "name": "om26-sdf27d-constant-stress.1",
+      "output_sha256": "2be35ffbdac81f419d0c8813dd82c03edc9ac46c4da4114937de5c02a7ad0ab5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:40:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "disjoint_intervals": {
+      "archived_sha256": "aa0939be9b3ad8bd17becf925dc64cdc602ff5dda3868d5cfd135369cfef7148",
+      "args": [
+        "python3",
+        "-B",
+        "test_drift.py",
+        "Drift.test_disjoint_intervals",
+        "-v"
+      ],
+      "command_sha256": "6b88aeab3cd70d4bae04c2f2165f1424b536fa3b8c2ff55a9061b127cbe6faa9",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:40:39 AM UTC 2026",
+      "group": "sdf27d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "drift.py": "e0961739a6146922803f7f1461e4003940488812365944bb304f1821194cdb21",
+        "test_drift.py": "ae269a0868da38fa5968eb4b709ffbf7e2d034da2e80df2e92d1955f5f555ea7"
+      },
+      "memory": "1Gi",
+      "name": "om26-sdf27d-disjoint-intervals.1",
+      "output_sha256": "aa0939be9b3ad8bd17becf925dc64cdc602ff5dda3868d5cfd135369cfef7148",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:40:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "pressure_weighting": {
+      "archived_sha256": "ab525f55a8f0e793da6dbb8c558131149effce12ec56a5cc94194c6a7eb4f06b",
+      "args": [
+        "python3",
+        "-B",
+        "test_drift.py",
+        "Drift.test_pressure_weighting",
+        "-v"
+      ],
+      "command_sha256": "3f62844f43e7639a3224d8a5dc053a0e7c5a6ecc50341603d3c40ab0b7bf4a30",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:40:44 AM UTC 2026",
+      "group": "sdf27d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "drift.py": "e0961739a6146922803f7f1461e4003940488812365944bb304f1821194cdb21",
+        "test_drift.py": "ae269a0868da38fa5968eb4b709ffbf7e2d034da2e80df2e92d1955f5f555ea7"
+      },
+      "memory": "1Gi",
+      "name": "om26-sdf27d-pressure-weighting.1",
+      "output_sha256": "ab525f55a8f0e793da6dbb8c558131149effce12ec56a5cc94194c6a7eb4f06b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:40:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_contributions": {
+      "archived_sha256": "44dcb5900a2fd6bb8446dbd10a4c36daee8975d90eee1467084a802825da67e3",
+      "args": [
+        "python3",
+        "-B",
+        "test_drift.py",
+        "Drift.test_signed_contributions",
+        "-v"
+      ],
+      "command_sha256": "e694f278f1833da92c0750740cb338795b03bb146c353b4be66e4f1348dc2f12",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:40:38 AM UTC 2026",
+      "group": "sdf27d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "drift.py": "e0961739a6146922803f7f1461e4003940488812365944bb304f1821194cdb21",
+        "test_drift.py": "ae269a0868da38fa5968eb4b709ffbf7e2d034da2e80df2e92d1955f5f555ea7"
+      },
+      "memory": "1Gi",
+      "name": "om26-sdf27d-signed-contributions.1",
+      "output_sha256": "44dcb5900a2fd6bb8446dbd10a4c36daee8975d90eee1467084a802825da67e3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:40:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
