@@ -1,6 +1,6 @@
 # Adaptive timesteps in a 32,000-element rotating disk
 
-[Side-by-side film, 1080p](media/isolated-disk-1080p.mp4) · [Local timesteps and gas profiles](media/diagnostics.png) · [Run record](provenance.json)
+[Side-by-side film, 1080p](media/isolated-disk-1080p.mp4) · [4K film](https://arm2arm.github.io/openmhd-rs/movies/disc-sph-lloyd-32k-4k.mp4) · [Blog post](https://arm2arm.github.io/blog/openmhd-rs-adaptive-disc-2026-12-28.html) · [Local timesteps and gas profiles](media/diagnostics.png) · [Run record](provenance.json)
 
 [![Matched SPH particles and Lloyd-regularized Voronoi cells at 144 Myr](media/disk-096.jpg)](media/isolated-disk-1080p.mp4)
 
