@@ -1,0 +1,302 @@
+{
+  "binaries": {
+    "gas-blob": "bcfaa30bc60630fa41fc4953e202c289946aaf16458071f093fec0190499e106"
+  },
+  "build_job": "612944",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "21c58125a49eabb6bfffe88e9973b402da421a49",
+  "runs": {
+    "guide-minus-16": {
+      "archived_sha256": "a9b69e6da4c9840489f142c3e95daf8bf02b041a7f089fc924dd463010ad4380",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --torque guide minus 16 64 --surface record.faces --work work.txt --momentum torque.txt > solver.txt && timeout 1800 python3 -B torque.py guide minus 16 64 solver.txt record.faces work.txt torque.txt"
+      ],
+      "command_sha256": "6dda03336abd292a8fb66cd1768dc23797319e980c6c50d6105e2f27a957e6c0",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:10:53 PM UTC 2026",
+      "group": "tq27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "bcfaa30bc60630fa41fc4953e202c289946aaf16458071f093fec0190499e106",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "torque.py": "b9953b1c21fd1a5d4c3b9226cace5eb52d13665b7feb56bd92cd0f89fc84088e"
+      },
+      "memory": "6Gi",
+      "name": "om26-tq27b-guide-minus-16.1",
+      "output_sha256": "a9b69e6da4c9840489f142c3e95daf8bf02b041a7f089fc924dd463010ad4380",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:09:40 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-minus-8": {
+      "archived_sha256": "8a9028dd17d82ad75a31663bb4148975becd56f6ee5e07768f45b4be3ffcc8da",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --torque guide minus 8 64 --surface record.faces --work work.txt --momentum torque.txt > solver.txt && timeout 1800 python3 -B torque.py guide minus 8 64 solver.txt record.faces work.txt torque.txt"
+      ],
+      "command_sha256": "2f23c1b4b909f19dcb40f2bdc20676cfa507cb7471a1464015d70a172a8f97ce",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:09:51 PM UTC 2026",
+      "group": "tq27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "bcfaa30bc60630fa41fc4953e202c289946aaf16458071f093fec0190499e106",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "torque.py": "b9953b1c21fd1a5d4c3b9226cace5eb52d13665b7feb56bd92cd0f89fc84088e"
+      },
+      "memory": "6Gi",
+      "name": "om26-tq27b-guide-minus-8.1",
+      "output_sha256": "8a9028dd17d82ad75a31663bb4148975becd56f6ee5e07768f45b4be3ffcc8da",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:09:44 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-plus-16": {
+      "archived_sha256": "92806a368aa19c28ed486f362f4268eaa2f2da2a510131f0259ce9bdc37c839a",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --torque guide plus 16 64 --surface record.faces --work work.txt --momentum torque.txt > solver.txt && timeout 1800 python3 -B torque.py guide plus 16 64 solver.txt record.faces work.txt torque.txt"
+      ],
+      "command_sha256": "9af4b28d4058109d81619dde10fe0eeb847abae299724aa37dea2342f982fe09",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:11:02 PM UTC 2026",
+      "group": "tq27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "bcfaa30bc60630fa41fc4953e202c289946aaf16458071f093fec0190499e106",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "torque.py": "b9953b1c21fd1a5d4c3b9226cace5eb52d13665b7feb56bd92cd0f89fc84088e"
+      },
+      "memory": "6Gi",
+      "name": "om26-tq27b-guide-plus-16.1",
+      "output_sha256": "92806a368aa19c28ed486f362f4268eaa2f2da2a510131f0259ce9bdc37c839a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:09:48 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-plus-8": {
+      "archived_sha256": "9897cd0779c3a357f815fb4e4d4f9b8eac39bc9c082ca2688a383fee34d1b971",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --torque guide plus 8 64 --surface record.faces --work work.txt --momentum torque.txt > solver.txt && timeout 1800 python3 -B torque.py guide plus 8 64 solver.txt record.faces work.txt torque.txt"
+      ],
+      "command_sha256": "91a6a9c1eb7b458727487af7c686f52259f954bdca33962bb6685250b781c413",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:09:55 PM UTC 2026",
+      "group": "tq27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "bcfaa30bc60630fa41fc4953e202c289946aaf16458071f093fec0190499e106",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "torque.py": "b9953b1c21fd1a5d4c3b9226cace5eb52d13665b7feb56bd92cd0f89fc84088e"
+      },
+      "memory": "6Gi",
+      "name": "om26-tq27b-guide-plus-8.1",
+      "output_sha256": "9897cd0779c3a357f815fb4e4d4f9b8eac39bc9c082ca2688a383fee34d1b971",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:09:47 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-minus-16": {
+      "archived_sha256": "225b5870638fdd1cf53ea3bec0b0e5685e01ab40c70b515b582737d3d9d1b54d",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --torque zero minus 16 64 --surface record.faces --work work.txt --momentum torque.txt > solver.txt && timeout 1800 python3 -B torque.py zero minus 16 64 solver.txt record.faces work.txt torque.txt"
+      ],
+      "command_sha256": "75ce6318ee92986a241ee09981d71f32e389ff212ac7ea174fcf68afcfb4bbaa",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:10:46 PM UTC 2026",
+      "group": "tq27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "bcfaa30bc60630fa41fc4953e202c289946aaf16458071f093fec0190499e106",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "torque.py": "b9953b1c21fd1a5d4c3b9226cace5eb52d13665b7feb56bd92cd0f89fc84088e"
+      },
+      "memory": "6Gi",
+      "name": "om26-tq27b-zero-minus-16.1",
+      "output_sha256": "225b5870638fdd1cf53ea3bec0b0e5685e01ab40c70b515b582737d3d9d1b54d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:09:38 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-minus-8": {
+      "archived_sha256": "218a82ab2468c64a0463b7bb3a15f2da02107752cc281dbf99f0e722717e4a78",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --torque zero minus 8 64 --surface record.faces --work work.txt --momentum torque.txt > solver.txt && timeout 1800 python3 -B torque.py zero minus 8 64 solver.txt record.faces work.txt torque.txt"
+      ],
+      "command_sha256": "174a0bec09a1f3c586bce0302c0640277b12d1678041a67319aef43c3fb3626c",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:10:00 PM UTC 2026",
+      "group": "tq27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "bcfaa30bc60630fa41fc4953e202c289946aaf16458071f093fec0190499e106",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "torque.py": "b9953b1c21fd1a5d4c3b9226cace5eb52d13665b7feb56bd92cd0f89fc84088e"
+      },
+      "memory": "6Gi",
+      "name": "om26-tq27b-zero-minus-8.1",
+      "output_sha256": "218a82ab2468c64a0463b7bb3a15f2da02107752cc281dbf99f0e722717e4a78",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:09:53 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-plus-16": {
+      "archived_sha256": "a81e37a4daf2d45f603e433360e98b48f48cf811d45e8eafdc360270e684d5d2",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --torque zero plus 16 64 --surface record.faces --work work.txt --momentum torque.txt > solver.txt && timeout 1800 python3 -B torque.py zero plus 16 64 solver.txt record.faces work.txt torque.txt"
+      ],
+      "command_sha256": "07d93bd1c92d823bcf489d9bf32b6748820c1db3706f6e1e9f4a61e20910810e",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:11:03 PM UTC 2026",
+      "group": "tq27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "bcfaa30bc60630fa41fc4953e202c289946aaf16458071f093fec0190499e106",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "torque.py": "b9953b1c21fd1a5d4c3b9226cace5eb52d13665b7feb56bd92cd0f89fc84088e"
+      },
+      "memory": "6Gi",
+      "name": "om26-tq27b-zero-plus-16.1",
+      "output_sha256": "a81e37a4daf2d45f603e433360e98b48f48cf811d45e8eafdc360270e684d5d2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:09:51 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-plus-8": {
+      "archived_sha256": "bbdb4fe0c8f380a1848a1c007ebe0a07008c1e22fe0a9939108d295e46c44e40",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --torque zero plus 8 64 --surface record.faces --work work.txt --momentum torque.txt > solver.txt && timeout 1800 python3 -B torque.py zero plus 8 64 solver.txt record.faces work.txt torque.txt"
+      ],
+      "command_sha256": "dd54475a8bfe31b57eb07be45d9f80a9cac183e1b9c9c014e8e7d03dfaf598d7",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:09:49 PM UTC 2026",
+      "group": "tq27b",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "bcfaa30bc60630fa41fc4953e202c289946aaf16458071f093fec0190499e106",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "torque.py": "b9953b1c21fd1a5d4c3b9226cace5eb52d13665b7feb56bd92cd0f89fc84088e"
+      },
+      "memory": "6Gi",
+      "name": "om26-tq27b-zero-plus-8.1",
+      "output_sha256": "bbdb4fe0c8f380a1848a1c007ebe0a07008c1e22fe0a9939108d295e46c44e40",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:09:42 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "c4f18bdf3c7b7185369ab8396467ac6fa3f2b933e7269547a934d7bdb8c4cf11"
+}
