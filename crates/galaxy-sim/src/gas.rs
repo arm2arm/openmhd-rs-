@@ -522,7 +522,7 @@ impl Gas {
 
     /// The projection on the direction in which a cell is thinnest, its thickness
     /// there and its mean width in the other two.
-    fn widths(&self, cell: usize) -> ([Vec3; 3], f64, f64) {
+    pub(crate) fn widths(&self, cell: usize) -> ([Vec3; 3], f64, f64) {
         // Σ A d dᵀ / 2V over the faces, with d from site to site. A box gives its
         // three widths.
         let mut t = [[0.0; 3]; 3];

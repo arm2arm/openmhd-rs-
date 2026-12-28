@@ -5,7 +5,7 @@ use crate::{
     magnetic::{
         Potential, Toroidal,
         resolution::{
-            compare, locations,
+            Choice, compare, compare_with, locations,
             support::{Support, survey},
         },
         tesla,
@@ -451,11 +451,19 @@ fn columns_kinetic() {
 /// zero. This asks whether the cells could still hold that field. It does not
 /// follow a field in time.
 fn holds_the_field(s: &mut System, seed: Toroidal) -> bool {
+    holds_with(s, seed, Choice::Rings)
+}
+
+fn holds_with(s: &mut System, seed: Toroidal, choice: Choice) -> bool {
+    let label = match choice {
+        Choice::Rings => "FIELD",
+        Choice::Wide => "FIELD-WIDE",
+    };
     let (time, steps) = (s.time, s.steps);
     (s.time, s.steps) = (0., 0);
     let (samples, stats) = seed.sample(s).unwrap();
     let rows = survey(&s.gas, &samples).unwrap();
-    let result = compare(s, seed, &samples);
+    let result = compare_with(s, seed, &samples, choice);
     (s.time, s.steps) = (time, steps);
     let over = rows.iter().filter(|r| r.count > 256).count();
     let singular = rows.iter().filter(|r| r.singular).count();
@@ -464,7 +472,7 @@ fn holds_the_field(s: &mut System, seed: Toroidal) -> bool {
     let c = match result {
         Ok(c) => c,
         Err(reason) => {
-            println!("FIELD {steps} {reason}");
+            println!("{label} {steps} {reason}");
             return false;
         }
     };
@@ -474,7 +482,7 @@ fn holds_the_field(s: &mut System, seed: Toroidal) -> bool {
     let [gradient, face] = c.reconstructed.divergence_l1;
     let failed: usize = c.failures.values().sum();
     println!(
-        "FIELD {steps} over {over} singular {singular} opposite {opposite} long {long} \
+        "{label} {steps} over {over} singular {singular} opposite {opposite} long {long} \
          failed_fits {failed} analytic_peak_uG {:.8e} peak_uG {:.8e} pressure_ratio {:.6e} \
          vector_l1 {:.6e} energy_ratio {ratio:.6e} leakage {leakage:.6e} gradient_l1 {gradient:.6e} \
          face_l1 {face:.6e} width_h {:.4} ring_cells {}",
@@ -611,22 +619,18 @@ fn moved_columns() {
     trace(Motion::Columns);
 }
 
-/// The columns until 3 Myr, or until the field is lost. The limits are applied at
-/// every fourth step and have to hold until 1.2 Myr.
-#[test]
-#[ignore = "takes about 90 minutes on 24 threads"]
-fn moved_columns_longer() {
+/// A motion until 3 Myr, or until the field is lost with the wide choice of cells for
+/// the fit. The limits are applied at every fourth step, for both choices, and have to
+/// hold with the wide one until 1.2 Myr.
+fn longer(motion: Motion) {
     const MYR: f64 = 1. / 977.792;
     let mut s = build(false, Around::Columns);
-    s.gas.motion = Motion::Columns;
+    s.gas.motion = motion;
     s.settings.cell_mass = 0.;
     let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
     let before = s.totals();
     let mut held = 0.;
-    while held < 3. * MYR {
-        for _ in 0..4 {
-            s.step(1.).unwrap();
-        }
+    loop {
         let now = s.totals();
         let change = (now.gas + now.bodies) / (before.gas + before.bodies) - 1.;
         println!(
@@ -636,22 +640,53 @@ fn moved_columns_longer() {
             s.gas.len()
         );
         assert!(change.abs() < 1e-11, "mass");
-        let pass = holds_the_field(&mut s, seed);
-        println!("PASS {} {pass}", s.steps);
-        let (time, steps) = (s.time, s.steps);
-        (s.time, s.steps) = (0., 0);
-        let (samples, _) = seed.sample(&s).unwrap();
-        (s.time, s.steps) = (time, steps);
-        let rows = survey(&s.gas, &samples).unwrap();
-        let table = locations::table(&s, seed, &samples, &rows);
-        std::fs::write("frames/cells-last.bin", table).unwrap();
-        if !pass {
+        let rings = holds_the_field(&mut s, seed);
+        println!("RINGS {} {rings}", s.steps);
+        let pass = holds_with(&mut s, seed, Choice::Wide);
+        println!("WIDE {} {pass}", s.steps);
+        if pass {
+            held = s.time;
+        }
+        if !pass || held >= 3. * MYR {
             break;
         }
-        held = s.time;
+        for _ in 0..4 {
+            s.step(1.).unwrap();
+        }
     }
     println!("HELD {:.4}", held / MYR);
+    let (samples, _) = {
+        (s.time, s.steps) = (0., 0);
+        seed.sample(&s).unwrap()
+    };
+    let rows = survey(&s.gas, &samples).unwrap();
+    let table = locations::table(&s, seed, &samples, &rows);
+    std::fs::write("frames/cells-last.bin", table).unwrap();
     assert!(held >= 1.2 * MYR, "the field is lost too early");
+}
+
+#[test]
+#[ignore = "takes up to two hours on 24 threads"]
+fn longer_columns() {
+    longer(Motion::Columns);
+}
+
+#[test]
+#[ignore = "takes up to two hours on 24 threads"]
+fn longer_layered() {
+    longer(Motion::Layered);
+}
+
+#[test]
+#[ignore = "takes up to two hours on 24 threads"]
+fn longer_present() {
+    longer(Motion::Flow);
+}
+
+#[test]
+#[ignore = "takes up to two hours on 24 threads"]
+fn longer_unsteered() {
+    longer(Motion::Drift);
 }
 
 /// The same steps, but the sites only follow the gas and nothing steers them.

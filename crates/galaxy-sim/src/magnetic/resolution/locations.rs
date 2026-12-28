@@ -1,6 +1,6 @@
 //! Attribute errors of the failed frame without modifying any field or stencil.
 use super::{
-    Potential, System, Toroidal, Vec3, WALL, dot, norm, reconstruct, sub, support::Support,
+    Choice, Potential, System, Toroidal, Vec3, WALL, dot, norm, reconstruct, sub, support::Support,
 };
 use crate::magnetic::tesla;
 use rayon::prelude::*;
@@ -116,7 +116,7 @@ pub(crate) fn report(
     }
     let fits: Vec<_> = (0..gas.len())
         .into_par_iter()
-        .map(|i| reconstruct(gas, samples, i))
+        .map(|i| reconstruct(gas, samples, i, Choice::Rings))
         .collect();
     let mut bins = BTreeMap::<_, Bin>::new();
     let mut total = Bin::default();
@@ -222,7 +222,7 @@ pub(crate) fn table(
                 (low, high) = (low.min(apart), high.max(apart));
             }
             let state = gas.primitive(i);
-            let fit = reconstruct(gas, samples, i);
+            let fit = reconstruct(gas, samples, i, Choice::Rings);
             let missing = f64::from(u8::from(fit.is_err()));
             let fitted = fit.unwrap_or([0.; 3]).map(|b| b * unit);
             let exact = seed.at(centre).1.map(|b| b * unit);

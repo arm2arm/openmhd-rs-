@@ -195,3 +195,60 @@ from the same start with the same rule and limits. It applies the limits at ever
 fourth step until 3 Myr, or until the first failure. **It passes if they hold at every
 check until 1.2 Myr**, which is longer than any other run held the field. The time
 reached is reported in any case. The total mass has to stay the same to 10⁻¹¹.
+
+### Result, 28 December 2026
+
+**The run fails. The limits held until 0.56 Myr and not at the next check, 0.67 Myr
+(step 20).** It used `562198e59`. The output is
+[columns-longer.txt](moved/columns-longer.txt).
+
+| Step | Time (Myr) | Peak (μG) | Vector error | Pressure ratio | Verdict |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 4 | 0.18 | 0.0998 | 3.1% | 0.0013 | pass |
+| 8 | 0.33 | 0.0998 | 3.1% | 0.0014 | pass |
+| 12 | 0.45 | 0.0998 | 3.1% | 0.0014 | pass |
+| 16 | 0.56 | 0.0998 | 3.1% | 0.0014 | pass |
+| 20 | 0.67 | 21.0 | 6.8% | 121 | **fail** |
+
+**The cells are still good. The fit that measures the field lost its neighbours.** The
+1,015 bad cells lie within 2.4 kpc of the centre, in intact columns, in four narrow
+directions. Their sites are typically within 1% of a cell radius of the centre.
+The fit uses two rings of neighbours, but none farther than 4h, with h the cube root
+of the volume. As the layers settled, h fell from 36.8 pc to about 35 pc and
+4h from 147 pc to 140 pc. The diagonal columns are 1.41 widths away, about 139 pc. Without
+them a quadratic fit cannot tell the two directions in the layer apart. All bad
+cells have 4h below 141.6 pc, and none of the 51,000 others in that part of the disc is bad.
+
+A separate fit of the saved potential, outside the galaxy code, chose neighbours by
+distance only. It gave these errors in the bad cells:
+
+| Run | Bad cells | Tested | Still bad with 4h | Still bad with 5h | Largest error with 5h (μG) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Columns, step 20 | 1,015 | 1,015 | 1,009 | 0 | 0.0013 |
+| No steering, step 8 | 765 | 765 | 6 | 0 | 0.0099 |
+| Layered, step 8 | 4,197 | 1,500 | 21 | 5 | 0.030 |
+| Present steering, step 8 | 156,331 | 1,500 | 10 | 0 | 0.015 |
+
+In the three earlier runs the 4h limit is not the cause. There the tilted faces
+probably hide near neighbours from the two rings. This check looks at single
+cells and does not replace the limits on the whole field.
+
+## All four motions with a wider choice of neighbours
+
+**Registered 28 December 2026 before the runs, after the failure above was understood.**
+`Choice::Wide` adds cells to the fit of a flat cell: those within 1.7 widths along the
+layer and 2.5 thicknesses across it that can be reached in four steps from cell to
+cell. Rounder cells keep their fit. The verdicts above stay as they are, since they
+belong to the registered fit.
+
+`longer_columns`, `longer_unsteered`, `longer_layered` and `longer_present` start from
+the same galaxy, without merging. They apply the unchanged limits at the start and at every
+fourth step until 3 Myr, with the old fit and with the wide one. **A motion passes if
+the limits hold with the wide fit at every check until 1.2 Myr.** The old fit is reported
+next to it. A run stops when the wide fit fails.
+
+| Outcome | Meaning |
+| --- | --- |
+| The present steering passes | The mesh was never the problem. No new motion is needed for this. |
+| Only columns pass | The new motion is needed, together with the wide fit. |
+| None passes | Flat cells do not hold the field long enough. The mesh has to be redesigned. |
