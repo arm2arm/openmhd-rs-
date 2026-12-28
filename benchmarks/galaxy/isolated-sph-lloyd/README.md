@@ -2,6 +2,9 @@
 
 [Watch both disks evolve (MP4)](media/isolated-disk.mp4) · [Initial state](media/disk-000.png) · [1.5 Myr](media/disk-001.png) · [72 Myr](media/disk-048.png) · [144 Myr](media/disk-096.png)
 
+The [higher-resolution comparison](fivefold/README.md) follows 32,000 SPH
+particles and 32,000 Lloyd cells for 288 Myr with adaptive local timesteps.
+
 [![Gas at 72 Myr. The left panel shows SPH particles, the right panel the measured Voronoi polygons.](media/disk-048.png)](media/isolated-disk.mp4)
 
 The same 3 billion solar masses of gas rotate in a fixed halo for **144 Myr**.
