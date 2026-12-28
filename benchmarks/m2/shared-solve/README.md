@@ -187,9 +187,9 @@ planes limit a run to 64 ranks. Runs of one profile must end in the same checkpo
 
 ### Measured time for eight steps
 
-**The first interval now takes 157.5 s on eight nodes with projection reuse**, down from 210.4 s with the same
-profile. The speedup from one node to eight is 3.02× for `reuse` and 3.09× for `lattice`. From four nodes to eight,
-both gain about 1.3×. The complete state, cell measures and swept-volume graph still reside on each rank.
+**The first interval now takes 125.4 s on eight nodes with projection reuse**, down from 210.4 s and 157.5 s with the two
+earlier revisions and the same profile. The speedup from one node to eight is 3.59×, after 3.02× before. From four nodes to eight
+it is 1.37×. The complete state, cell measures and swept-volume graph still reside on each rank.
 The 16-node extension has no result. The partitions for this 48-core hardware allow at most ten nodes per job.
 
 Seconds for the first of 128 intervals of the standing wave on displaced, deforming 64³ cells. Each run uses
@@ -206,8 +206,10 @@ The iteration count includes the projections in the interval.
 | f59d86e0 | reuse | 9909 | 525.8 | 344.9 | 253.1 | 210.4 |
 | b623293e | lattice | 19232 | 670.5 | 412.1 | 282.0 | 217.0 |
 | b623293e | reuse | 9910 | 476.1 | 294.7 | 202.7 | 157.5 |
+| 46d5e717 | lattice | 19371 | – | – | – | 175.0 |
+| 46d5e717 | reuse | 9969 | 450.7 | 269.4 | 172.1 | 125.4 |
 
-18 runs. Checkpoints match within each revision and profile. Both STATE rows agree in all printed digits.
+23 runs. Checkpoints match within each revision and profile. Both STATE rows agree in all printed digits.
 
 The two state lines report the opening and end diagnostics, including magnetic error and all nine raw, exact
 and paired divergence norms. Agreement exceeds the required six digits. Different profiles and builds have
@@ -247,12 +249,50 @@ repeats, and 21 s on the transposes of the Fourier preconditioner. Revision `46d
 `46d5e717` repeats the runs of `b623293e` with `reuse` on 1, 2, 4 and 8 nodes, and with `lattice` on 8 nodes. Runs of one profile must
 end in the same checkpoint, byte for byte. The `STATE` lines must agree with those of `b623293e` in the first six digits. The time has no limit.
 
+**Both checks passed.** The four checkpoints of `reuse` are equal, and all `STATE` lines agree in every printed digit. The times are in the
+[table above](#measured-time-for-eight-steps). Seconds of rank 0 with `reuse`, initial solve included. Indented parts belong to the part above them:
+
+| Part | 1 node, before | 1 node, now | 8 nodes, before | 8 nodes, now |
+| --- | ---: | ---: | ---: | ---: |
+| Solve | 266.9 | 253.6 | 84.3 | 70.2 |
+| – Fourier preconditioner | 37.4 | 27.2 | 29.1 | 19.3 |
+| – halo exchange | 28.7 | 22.8 | 17.9 | 11.7 |
+| – scalar products | 15.2 | 16.8 | 10.6 | 12.3 |
+| Cells | 116.8 | 104.3 | 37.4 | 20.5 |
+| Operators | 106.8 | 107.6 | 28.0 | 28.0 |
+| Sweeps | 12.9 | 7.8 | 10.9 | 5.5 |
+| Rates and updates | 39.1 | 39.3 | 15.4 | 15.5 |
+| Largest memory, GB | 8.3 | 7.9 | 3.3 | 3.0 |
+
+"Before" is `b623293e`, "now" is `46d5e717`. The preconditioner in single precision costs 59 more iterations in 9,910 and still saves a third of its time.
+
 ### Eight times the cells on eight times the nodes
 
 Also written before the run. The geometry accepted at most 64³ cells, even with the feature `large-geometry-budget`. The feature now allows 128³. The first interval
 of the standing wave on 128³ displaced, deforming cells runs with `reuse` on 8 nodes, 8 ranks per node and 6 cores per rank. A rank then has as many own cells
 as with 64³ cells on one node. Recorded are the time, the iterations and the memory of rank 0. The run must keep all limits of the program. It has no limit on
 time and does not test the accuracy of the wave.
+
+**The run finished in 1,069.4 s for its eight steps and kept all limits of the program.** It is 2.4 times slower than 64³ on one node. The projections need
+16,699 iterations in place of 9,969, because the weak screen that holds the short waves falls as 1/N². Seconds and memory of rank 0, initial solve included:
+
+| Part | 64³, 1 node | 128³, 8 nodes |
+| --- | ---: | ---: |
+| Solve | 253.6 | 754.2 |
+| – Fourier preconditioner | 27.2 | 123.6 |
+| – halo exchange | 22.8 | 160.8 |
+| – scalar products | 16.8 | 97.6 |
+| – matrix and the rest | 186.8 | 372.2 |
+| Cells | 104.3 | 158.5 |
+| Operators | 107.6 | 182.6 |
+| Sweeps | 7.8 | 45.8 |
+| Rates and updates | 39.3 | 107.4 |
+| Largest memory, GB | 7.9 | 17.8 |
+
+Revision `23245408`, 64 ranks. The checkpoint has 738 MB and the SHA-256 `4a5e6b543d42eec0624ae936df0cbcc09a3085f2c2bee98ee9156a2916a7c7de`. A row of the
+matrix has about 220 entries and reaches three planes to each side. A rank now owns two planes in place of eight, so it imports three times as many cells as it
+owns and repeats more of the work on neighbouring cells. The matrix is still the largest single cost. With 28 bytes per entry, one iteration reads about 1.6 GB on
+every node.
 
 ### Fewer iterations are hard to get
 
