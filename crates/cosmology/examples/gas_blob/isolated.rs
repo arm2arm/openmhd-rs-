@@ -56,22 +56,22 @@ fn parse(args: &[String]) -> Result<Options<'_>> {
     {
         return Err(USAGE.into());
     }
+    let rule = match rule.as_str() {
+        "kinetic" => Rule::Kinetic,
+        "face" => Rule::Face,
+        _ => return Err(USAGE.into()),
+    };
     options(rule, seed, spin, side, surface, work)
 }
 
 fn options<'a>(
-    rule: &str,
+    rule: Rule,
     seed: &str,
     spin: &str,
     side: &str,
     surface: &'a str,
     work: &'a str,
 ) -> Result<Options<'a>> {
-    let rule = match rule {
-        "kinetic" => Rule::Kinetic,
-        "face" => Rule::Face,
-        _ => return Err(USAGE.into()),
-    };
     let seed = match seed {
         "guide" => Seed::Guide,
         "zero" => Seed::ZeroMhd,
@@ -85,6 +85,7 @@ fn options<'a>(
     let side = match side {
         "8" => 8,
         "16" => 16,
+        "32" if rule == Rule::Projected => 32,
         _ => return Err(USAGE.into()),
     };
     Ok(Options {
@@ -98,8 +99,19 @@ fn options<'a>(
 }
 
 fn pairs(points: &[ComovingParticle]) -> Result<ShortForces> {
+    // Keep the original accumulation order on the two reference grids.
+    // The finer projected grid fixes the reduction independently of Rayon.
+    let lanes = if points.len() == 32_usize.pow(3) {
+        projected::FINE_LANES
+    } else {
+        NonZeroUsize::MIN
+    };
+    pairs_with_lanes(points, lanes)
+}
+
+fn pairs_with_lanes(points: &[ComovingParticle], lanes: NonZeroUsize) -> Result<ShortForces> {
     let one = NonZeroUsize::MIN;
-    let field = isolated_share_with_lanes(points, G, EPS, 0., 0, one, one)?;
+    let field = isolated_share_with_lanes(points, G, EPS, 0., 0, one, lanes)?;
     let n = points.len() as u64;
     let expected = n * (n - 1) / 2;
     if field.exact_pairs != expected

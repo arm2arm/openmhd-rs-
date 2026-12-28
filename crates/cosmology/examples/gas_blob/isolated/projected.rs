@@ -3,7 +3,9 @@
 use super::*;
 
 const USAGE: &str =
-    "expected --projected guide|zero plus|minus 8|16 32|64 --surface FILE --work FILE";
+    "expected --projected guide|zero plus|minus 8|16|32 32|64 --surface FILE --work FILE";
+
+pub(super) const FINE_LANES: NonZeroUsize = NonZeroUsize::new(32).unwrap();
 
 pub(super) fn parse(args: &[String]) -> Result<Options<'_>> {
     let [seed, spin, side, steps, sf, surface, wf, work] = args else {
@@ -18,8 +20,7 @@ pub(super) fn parse(args: &[String]) -> Result<Options<'_>> {
     {
         return Err(USAGE.into());
     }
-    let mut opts = options("kinetic", seed, spin, side, surface, work).map_err(|_| USAGE)?;
-    opts.rule = Rule::Projected;
+    let mut opts = options(Rule::Projected, seed, spin, side, surface, work).map_err(|_| USAGE)?;
     opts.grid.steps = match steps.as_str() {
         "32" => 32,
         "64" => 64,
@@ -135,6 +136,36 @@ mod tests {
         assert!(
             super::super::parse(&words("projected guide plus 8 --surface f --work w")).is_err()
         );
+        Ok(())
+    }
+
+    #[test]
+    fn projected_fine_lanes_preserve_direct_pairs() -> Result<()> {
+        let args = "guide plus 32 32 --surface f --work w"
+            .split_whitespace()
+            .map(str::to_string)
+            .collect::<Vec<_>>();
+        let opts = parse(&args)?;
+        assert_eq!(
+            opts.grid,
+            Grid {
+                side: 32,
+                steps: 32
+            }
+        );
+        assert!(opts.rule == Rule::Projected);
+        let gas = spinning_gas(Grid { side: 8, steps: 32 }, Spin::Plus, Seed::Guide)?;
+        let points = particles(&gas, false)?;
+        let serial = pairs(&points)?;
+        let fine = pairs_with_lanes(&points, FINE_LANES)?;
+        assert_eq!(fine.exact_pairs, serial.exact_pairs);
+        assert!((fine.energy - serial.energy).abs() < 1e-10);
+        for i in 0..points.len() {
+            assert!((fine.potential[i] - serial.potential[i]).abs() < 1e-10);
+            for k in 0..3 {
+                assert!((fine.acceleration[i][k] - serial.acceleration[i][k]).abs() < 1e-10);
+            }
+        }
         Ok(())
     }
 

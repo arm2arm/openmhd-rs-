@@ -21,7 +21,7 @@ pub(super) fn parse(args: &[String]) -> Result<(Options<'_>, &str)> {
     {
         return Err(USAGE.into());
     }
-    let mut opts = options("kinetic", seed, spin, side, surface, work).map_err(|_| USAGE)?;
+    let mut opts = options(Rule::Kinetic, seed, spin, side, surface, work).map_err(|_| USAGE)?;
     opts.grid.steps = match steps.as_str() {
         "32" => 32,
         "64" => 64,
