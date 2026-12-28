@@ -807,6 +807,15 @@ fn settled(kinetic: bool, digest: &str) {
             half_height(&s, 2. ..5.),
             half_height(&s, 5. ..9.),
         );
+        let widest = (0..s.gas.len())
+            .filter(|&i| seed.at(s.gas.center(i).map(|x| x - 250.)).1 != [0.; 3])
+            .max_by(|&i, &j| {
+                let volume = |i: usize| s.gas.mesh.shapes[i].volume;
+                volume(i).total_cmp(&volume(j))
+            })
+            .unwrap();
+        let [x, y, z] = s.gas.center(widest).map(|x| x - 250.);
+        println!("WIDEST r_kpc {:.3} z_kpc {z:.3}", x.hypot(y));
         assert!(change.abs() < 1e-11, "mass");
         let pass = holds_the_field(&mut s, seed);
         println!("PASS {} {pass}", s.steps);

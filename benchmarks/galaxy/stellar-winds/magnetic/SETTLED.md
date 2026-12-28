@@ -79,3 +79,17 @@ Known gaps: 5 Myr is short against a rotation. Leakage into the atmosphere count
 only gas without metals, and little of that is left near a settled disc, so it
 says less than before. Stars form with at most half the mass of their cell, so small
 cells make lighter star particles than in the original pair.
+
+## A trial with 100 pc cells, 28 December 2026
+
+This size was never meant to pass and is no part of the decision above. It takes seven
+minutes and showed that the whole procedure works at `988604dd7`
+([thermal-100.txt](settled/thermal-100.txt)). Over 5 Myr no fit failed and no cell
+broke a limit on shape. The gas mass and half-heights stayed steady.
+The vector error went from 25.1% to 27.5%.
+
+The largest cell in the region of the field grew from 127 to 301 pc although its limit is 100 pc.
+A cell splits only if no neighbour splits or merges in the same step, and a large cell
+has many neighbours. After this trial the rule was changed: the cells that exceed the
+limit most now split first, before any merge. The 48 pc runs of `988604dd7` were already going and
+keep the old order.

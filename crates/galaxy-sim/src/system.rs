@@ -945,6 +945,37 @@ impl System {
             mass(a).total_cmp(&mass(b)).then(a.cmp(&b))
         });
         let mut busy = vec![false; count];
+        let mut sites = self.gas.sites.clone();
+        let mut added: Vec<(usize, Vec3, Vec<usize>)> = Vec::new();
+        let mut halve = |cell: usize, busy: &mut [bool]| {
+            let mut near: Vec<usize> = others(cell).collect();
+            near.sort_unstable();
+            near.dedup();
+            if busy[cell] || near.iter().any(|&other| busy[other]) {
+                return;
+            }
+            let away = self.halves(cell);
+            let middle = add(self.gas.sites[cell], mesh.shapes[cell].center);
+            let place = self.gas.domain.wrap(add(middle, away));
+            let back = self.gas.domain.wrap(sub(middle, away));
+            if self.gas.domain.contains(place) && self.gas.domain.contains(back) {
+                busy[cell] = true;
+                near.iter().for_each(|&other| busy[other] = true);
+                sites[cell] = back;
+                added.push((cell, place, near));
+            }
+        };
+        // A large cell has many neighbours, and one of them is nearly always busy.
+        // So the largest cells of the finest region come first.
+        if self.finest.is_some() {
+            let excess = |cell: usize| volume(cell) / largest(cell);
+            let mut order: Vec<_> = (0..count)
+                .map(|cell| (excess(cell), cell))
+                .filter(|(excess, _)| *excess > 1.0)
+                .collect();
+            order.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+            order.iter().for_each(|(_, cell)| halve(*cell, &mut busy));
+        }
         let mut removed: Vec<(usize, Vec<usize>)> = Vec::new();
         for cell in order {
             let mut near: Vec<usize> = others(cell).collect();
@@ -957,26 +988,8 @@ impl System {
             near.iter().for_each(|&other| busy[other] = true);
             removed.push((cell, near));
         }
-        let mut sites = self.gas.sites.clone();
-        let mut added: Vec<(usize, Vec3, Vec<usize>)> = Vec::new();
-        for cell in (0..count).filter(|&cell| heavy[cell]) {
-            let mut near: Vec<usize> = others(cell).collect();
-            near.sort_unstable();
-            near.dedup();
-            if busy[cell] || near.iter().any(|&other| busy[other]) {
-                continue;
-            }
-            let away = self.halves(cell);
-            let middle = add(self.gas.sites[cell], mesh.shapes[cell].center);
-            let place = self.gas.domain.wrap(add(middle, away));
-            let back = self.gas.domain.wrap(sub(middle, away));
-            if self.gas.domain.contains(place) && self.gas.domain.contains(back) {
-                busy[cell] = true;
-                near.iter().for_each(|&other| busy[other] = true);
-                sites[cell] = back;
-                added.push((cell, place, near));
-            }
-        }
+        let rest = (0..count).filter(|&cell| heavy[cell]);
+        rest.for_each(|cell| halve(cell, &mut busy));
         if removed.is_empty() && added.is_empty() {
             return Ok(());
         }
