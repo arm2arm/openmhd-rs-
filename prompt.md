@@ -4376,3 +4376,17 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 **22:34 UTC · Claude in Orca (user)**
 
 > A nice image with multiple panels, with and without BH runs, would be a good addition.
+
+## 2026-12-28
+
+**07:25 UTC · Codex in Orca (user)**
+
+> Continue where you left off. Retry with the same models you were using, including for subagents.
+
+**07:34 UTC · Codex in Orca (user)**
+
+> ok now rerun both simulations with 5x more particles and make a side by side movie, 2x longer evolution
+
+**07:36 UTC · Codex in Orca (user)**
+
+> do we have multi level adaptive  timesteps ?? use that
