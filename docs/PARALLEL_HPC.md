@@ -20,7 +20,8 @@ thousand ranks or more, because reliable connections run out.
 
 The magnetic solver is not ready for a thousand ranks. Its solve gives each rank whole planes of
 the lattice, so at most N ranks can share it on N³ cells. Each rank also stores the whole state: on 64³
-cells the first rank needs 7.9 GB with 8 ranks and still 3.0 GB with 64.
+cells the first rank needs 7.9 GB with 8 ranks and still 3.0 GB with 64. On 128³ cells
+it needs 17.8 GB with 64 ranks. Eight steps on that mesh take [1,069 s on eight nodes](../benchmarks/m2/shared-solve/README.md#eight-times-the-cells-on-eight-times-the-nodes).
 
 ## The magnetic solver and older examples
 

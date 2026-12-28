@@ -1,6 +1,6 @@
 //! S10–S12. Cache the shared-face curl rows for both actions in each normal solve.
 use super::*;
-use crate::operators3::{read_row, write_row};
+use crate::operators3::{Row, read_row, write_row};
 use mhd_core::cross;
 use std::ops::Range;
 
@@ -27,7 +27,7 @@ pub(super) struct ScreenedCurl {
     restricted: Option<Vec<usize>>,
     // Before the caller thread exchanges off-rank coefficients, an owned
     // assembly cannot be used for either a dense or partitioned solve.
-    pending: Option<Vec<BTreeMap<usize, Vec3>>>,
+    pending: Option<Vec<Row<Vec3>>>,
     // Cells of this process if the peers divide the matrix. Other rows and
     // columns are empty then, but the diagonal is complete.
     divided: Option<Range<usize>>,
@@ -197,8 +197,8 @@ impl ScreenedCurl {
                     .collect::<Vec<_>>()
             });
         // Rows of the cells in `own`. The others stay empty.
-        let assemble = |own: Range<usize>| -> Result<Vec<BTreeMap<usize, Vec3>>> {
-            let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
+        let assemble = |own: Range<usize>| -> Result<Vec<Row<Vec3>>> {
+            let mut cell_rows = vec![Row::<Vec3>::default(); volumes.len()];
             // Evaluate each shared-face row once. Accumulate its two oriented
             // contributions in face order, including across batch boundaries.
             parallel::accumulate_ordered(
@@ -221,7 +221,7 @@ impl ScreenedCurl {
                         }
                         return Ok(Some((right, op.weights_for(j, Some(keep))?)));
                     }
-                    Ok(Some((right, op.face_weights(j)?)))
+                    Ok(Some((right, op.face_row(j)?)))
                 },
                 |slot, computed| {
                     let left = mesh.endpoints_at(op.moment_face(slot)).left;
@@ -234,18 +234,15 @@ impl ScreenedCurl {
                     };
                     let f = &mesh.face_at(op.moment_face(slot));
                     let oriented_area = if i == f.left { f.area } else { -f.area };
-                    for (&source, &weight) in weights {
-                        if mask
-                            .as_ref()
-                            .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
-                        {
-                            continue;
-                        }
-                        let g = row.entry(source).or_default();
+                    let foreign = mask.as_ref().filter(|keep| !keep[i]);
+                    let kept = weights.iter().filter(|(source, _)| {
+                        foreign.is_none_or(|keep| !op.owner_columns() && keep[**source])
+                    });
+                    row.merge(kept.map(|(&source, &w)| (source, w)), |g, weight| {
                         for (x, n) in g.iter_mut().zip(f.normal) {
                             *x += oriented_area * n * weight;
                         }
-                    }
+                    });
                     Ok(())
                 },
             )?;
@@ -326,16 +323,17 @@ impl ScreenedCurl {
 
     pub(super) fn from_rows(
         volumes: Vec<f64>,
-        cell_rows: Vec<BTreeMap<usize, Vec3>>,
+        cell_rows: Vec<impl Into<Row<Vec3>>>,
         method: InductionCorrection3,
         width: Vec3,
     ) -> Result<Self> {
+        let cell_rows = cell_rows.into_iter().map(Into::into).collect();
         Self::finish(volumes, cell_rows, method, None, width)
     }
 
     fn finish(
         volumes: Vec<f64>,
-        cell_rows: Vec<BTreeMap<usize, Vec3>>,
+        cell_rows: Vec<Row<Vec3>>,
         method: InductionCorrection3,
         keep: Option<&[bool]>,
         width: Vec3,

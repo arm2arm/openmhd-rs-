@@ -266,6 +266,34 @@ end in the same checkpoint, byte for byte. The `STATE` lines must agree with tho
 
 "Before" is `b623293e`, "now" is `46d5e717`. The preconditioner in single precision costs 59 more iterations in 9,910 and still saves a third of its time.
 
+### Eight times the cells on eight times the nodes
+
+Also written before the run. The geometry accepted at most 64³ cells, even with the feature `large-geometry-budget`. The feature now allows 128³. The first interval
+of the standing wave on 128³ displaced, deforming cells runs with `reuse` on 8 nodes, 8 ranks per node and 6 cores per rank. A rank then has as many own cells
+as with 64³ cells on one node. Recorded are the time, the iterations and the memory of rank 0. The run must keep all limits of the program. It has no limit on
+time and does not test the accuracy of the wave.
+
+**The run finished in 1,069.4 s for its eight steps and kept all limits of the program.** It is 2.4 times slower than 64³ on one node. The projections need
+16,699 iterations in place of 9,969, because the weak screen that holds the short waves falls as 1/N². Seconds and memory of rank 0, initial solve included:
+
+| Part | 64³, 1 node | 128³, 8 nodes |
+| --- | ---: | ---: |
+| Solve | 253.6 | 754.2 |
+| – Fourier preconditioner | 27.2 | 123.6 |
+| – halo exchange | 22.8 | 160.8 |
+| – scalar products | 16.8 | 97.6 |
+| – matrix and the rest | 186.8 | 372.2 |
+| Cells | 104.3 | 158.5 |
+| Operators | 107.6 | 182.6 |
+| Sweeps | 7.8 | 45.8 |
+| Rates and updates | 39.3 | 107.4 |
+| Largest memory, GB | 7.9 | 17.8 |
+
+Revision `23245408`, 64 ranks. The checkpoint has 738 MB and the SHA-256 `4a5e6b543d42eec0624ae936df0cbcc09a3085f2c2bee98ee9156a2916a7c7de`. A row of the
+matrix has about 220 entries and reaches three planes to each side. A rank now owns two planes in place of eight, so it imports three times as many cells as it
+owns and repeats more of the work on neighbouring cells. The matrix is still the largest single cost. With 28 bytes per entry, one iteration reads about 1.6 GB on
+every node.
+
 ### Fewer iterations are hard to get
 
 One projection at 64³ takes about 600 iterations in each of its two solves. A 16³ system with the screen of a 64³ box takes as many (603), so

@@ -615,7 +615,7 @@ enum Keep {
 
 impl HalfSpaceOracle3 {
     pub const MAX_INDEXED_GENERATORS: usize = if cfg!(feature = "large-geometry-budget") {
-        64 * 64 * 64
+        128 * 128 * 128
     } else {
         Self::MAX_GENERATORS
     };
