@@ -233,3 +233,39 @@ sha256sum state.bin
 
 These times measure one short interval. The [full-period qualification](../deforming-ladder/README.md)
 uses its original executable throughout.
+
+## Less repeated work per process
+
+Written on 28 December 2026 before the runs. On eight nodes a process spends about 40 of 187 s, initial solve included, on work that every other process
+repeats, and 21 s on the transposes of the Fourier preconditioner. Revision `46d5e717` changes three parts:
+
+- **Faces.** Each process received and decoded all faces of the box, and then dropped those away from its cells. Now it receives only the faces of
+  its cells and their neighbours. The table that finds neighbouring sites uses all threads.
+- **Sweeps.** Each process gathered all edges of the mesh and sorted them into a graph. Now each builds the rows of its own cells and shares them.
+- **Fourier preconditioner.** It only steers the iteration, so its transforms and messages now have single precision.
+
+`46d5e717` repeats the runs of `b623293e` with `reuse` on 1, 2, 4 and 8 nodes, and with `lattice` on 8 nodes. Runs of one profile must
+end in the same checkpoint, byte for byte. The `STATE` lines must agree with those of `b623293e` in the first six digits. The time has no limit.
+
+### Fewer iterations are hard to get
+
+One projection at 64³ takes about 600 iterations in each of its two solves. A 16³ system with the screen of a 64³ box takes as many (603), so
+other preconditioners were tried on it, in a prototype outside this repository:
+
+| Preconditioner | Iterations | Extra work per iteration |
+| --- | ---: | --- |
+| Diagonal | 1,893 | |
+| Fourier average, the present one | 603 | |
+| and a Fourier solve at the true cell positions, linear to quintic interpolation | 558–578 | one more Fourier solve |
+
+The same test on 12³ cells, where the present one takes 583:
+
+| Added to the Fourier average | Iterations | Extra work per iteration |
+| --- | ---: | --- |
+| Inverse blocks of 2³, 3³ or 4³ cells | 567, 512, 468 | small |
+| Sparse approximate inverse on 3³ or 5³ cells | 454, 322 | up to about one matrix product |
+| Exact solve in the space of discrete gradients | 541 | a second sparse solve |
+
+The curl of irregular cells almost annihilates one field per cell. These fields are short waves that follow the local shape of the mesh, and only the
+weak screen (1/64² of the diagonal) holds them. None of the additions saves more than it costs. Starting the second solve from the search directions of
+the first saves 22 of 587 iterations in one case and 3 of 416 in another.
