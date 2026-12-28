@@ -846,7 +846,9 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - Divide the state, the cell measures and the balance of the swept volumes between processes. This is a matter of memory: 256³ still fits on nodes with 512 GB or more by the estimate above, larger meshes do not. Run times depend mostly on the projection solve, which is divided already. The balance needs a different solver, whose sums will probably change the last bits, so it needs its own protocol and validation.
 
 On 26 December the [64³ timing campaign](../benchmarks/m2/shared-solve/README.md#measured-time-for-eight-steps)
-measured 476.1 s on one node and 157.5 s on eight with projection reuse. In 18 runs
+measured 476.1 s on one node and 157.5 s on eight with projection reuse. On 28 December
+the same interval took 450.7 s and 125.4 s, after the processes stopped repeating part of the mesh
+and sweep work. In 23 runs
 the printed magnetic diagnostics matched across builds and profiles. Checkpoint
 equality holds within each build and profile. The swept-volume graph solve is
 faster but remains replicated, and this 64-plane test uses at most 64 ranks.

@@ -187,9 +187,9 @@ planes limit a run to 64 ranks. Runs of one profile must end in the same checkpo
 
 ### Measured time for eight steps
 
-**The first interval now takes 157.5 s on eight nodes with projection reuse**, down from 210.4 s with the same
-profile. The speedup from one node to eight is 3.02× for `reuse` and 3.09× for `lattice`. From four nodes to eight,
-both gain about 1.3×. The complete state, cell measures and swept-volume graph still reside on each rank.
+**The first interval now takes 125.4 s on eight nodes with projection reuse**, down from 210.4 s and 157.5 s with the two
+earlier revisions and the same profile. The speedup from one node to eight is 3.59×, after 3.02× before. From four nodes to eight
+it is 1.37×. The complete state, cell measures and swept-volume graph still reside on each rank.
 The 16-node extension has no result. The partitions for this 48-core hardware allow at most ten nodes per job.
 
 Seconds for the first of 128 intervals of the standing wave on displaced, deforming 64³ cells. Each run uses
@@ -206,8 +206,10 @@ The iteration count includes the projections in the interval.
 | f59d86e0 | reuse | 9909 | 525.8 | 344.9 | 253.1 | 210.4 |
 | b623293e | lattice | 19232 | 670.5 | 412.1 | 282.0 | 217.0 |
 | b623293e | reuse | 9910 | 476.1 | 294.7 | 202.7 | 157.5 |
+| 46d5e717 | lattice | 19371 | – | – | – | 175.0 |
+| 46d5e717 | reuse | 9969 | 450.7 | 269.4 | 172.1 | 125.4 |
 
-18 runs. Checkpoints match within each revision and profile. Both STATE rows agree in all printed digits.
+23 runs. Checkpoints match within each revision and profile. Both STATE rows agree in all printed digits.
 
 The two state lines report the opening and end diagnostics, including magnetic error and all nine raw, exact
 and paired divergence norms. Agreement exceeds the required six digits. Different profiles and builds have
@@ -233,3 +235,56 @@ sha256sum state.bin
 
 These times measure one short interval. The [full-period qualification](../deforming-ladder/README.md)
 uses its original executable throughout.
+
+## Less repeated work per process
+
+Written on 28 December 2026 before the runs. On eight nodes a process spends about 40 of 187 s, initial solve included, on work that every other process
+repeats, and 21 s on the transposes of the Fourier preconditioner. Revision `46d5e717` changes three parts:
+
+- **Faces.** Each process received and decoded all faces of the box, and then dropped those away from its cells. Now it receives only the faces of
+  its cells and their neighbours. The table that finds neighbouring sites uses all threads.
+- **Sweeps.** Each process gathered all edges of the mesh and sorted them into a graph. Now each builds the rows of its own cells and shares them.
+- **Fourier preconditioner.** It only steers the iteration, so its transforms and messages now have single precision.
+
+`46d5e717` repeats the runs of `b623293e` with `reuse` on 1, 2, 4 and 8 nodes, and with `lattice` on 8 nodes. Runs of one profile must
+end in the same checkpoint, byte for byte. The `STATE` lines must agree with those of `b623293e` in the first six digits. The time has no limit.
+
+**Both checks passed.** The four checkpoints of `reuse` are equal, and all `STATE` lines agree in every printed digit. The times are in the
+[table above](#measured-time-for-eight-steps). Seconds of rank 0 with `reuse`, initial solve included. Indented parts belong to the part above them:
+
+| Part | 1 node, before | 1 node, now | 8 nodes, before | 8 nodes, now |
+| --- | ---: | ---: | ---: | ---: |
+| Solve | 266.9 | 253.6 | 84.3 | 70.2 |
+| – Fourier preconditioner | 37.4 | 27.2 | 29.1 | 19.3 |
+| – halo exchange | 28.7 | 22.8 | 17.9 | 11.7 |
+| – scalar products | 15.2 | 16.8 | 10.6 | 12.3 |
+| Cells | 116.8 | 104.3 | 37.4 | 20.5 |
+| Operators | 106.8 | 107.6 | 28.0 | 28.0 |
+| Sweeps | 12.9 | 7.8 | 10.9 | 5.5 |
+| Rates and updates | 39.1 | 39.3 | 15.4 | 15.5 |
+| Largest memory, GB | 8.3 | 7.9 | 3.3 | 3.0 |
+
+"Before" is `b623293e`, "now" is `46d5e717`. The preconditioner in single precision costs 59 more iterations in 9,910 and still saves a third of its time.
+
+### Fewer iterations are hard to get
+
+One projection at 64³ takes about 600 iterations in each of its two solves. A 16³ system with the screen of a 64³ box takes as many (603), so
+other preconditioners were tried on it, in a prototype outside this repository:
+
+| Preconditioner | Iterations | Extra work per iteration |
+| --- | ---: | --- |
+| Diagonal | 1,893 | |
+| Fourier average, the present one | 603 | |
+| and a Fourier solve at the true cell positions, linear to quintic interpolation | 558–578 | one more Fourier solve |
+
+The same test on 12³ cells, where the present one takes 583:
+
+| Added to the Fourier average | Iterations | Extra work per iteration |
+| --- | ---: | --- |
+| Inverse blocks of 2³, 3³ or 4³ cells | 567, 512, 468 | small |
+| Sparse approximate inverse on 3³ or 5³ cells | 454, 322 | up to about one matrix product |
+| Exact solve in the space of discrete gradients | 541 | a second sparse solve |
+
+The curl of irregular cells almost annihilates one field per cell. These fields are short waves that follow the local shape of the mesh, and only the
+weak screen (1/64² of the diagonal) holds them. None of the additions saves more than it costs. Starting the second solve from the search directions of
+the first saves 22 of 587 iterations in one case and 3 of 416 in another.

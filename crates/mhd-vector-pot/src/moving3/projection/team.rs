@@ -440,11 +440,11 @@ impl Normal for Team<'_> {
         let all = self.collect(vec![f64::from(u8::from(valid))], &vec![1; self.share.size])?;
         Ok(all.into_iter().all(|v| v == 1.))
     }
-    fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) -> Result<()> {
+    fn precondition_into(&self, x: &[Vec3], size: f64, output: &mut [Vec3]) -> Result<()> {
         match &self.share.lattice {
             Some(lattice) => {
                 let peers = self.peers.as_deref();
-                peers::timed(peers, "fourier", || lattice.apply(peers, x, output))
+                peers::timed(peers, "fourier", || lattice.apply(peers, x, size, output))
             }
             None => {
                 self.scale_into(x, output);
