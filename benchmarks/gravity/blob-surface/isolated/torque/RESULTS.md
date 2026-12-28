@@ -18,6 +18,8 @@ normalized contribution by less than 5 × 10⁻¹⁶. The cube spans
 is 100(j₁/j₀ − 1) for j = Lz/M. Differences and components are in
 percentage points, guide minus zero.
 
+<!-- replay: python3 ../projected/tables.py torque -->
+
 | Grid | Steps to t = 1/8 | No field | Bz = 1/8 | Difference | Tension | Polar part of tension |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 8³ | 32 | +6.50316% | +6.02071% | −0.48245 | −0.36830 | −0.36682 |

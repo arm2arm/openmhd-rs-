@@ -37,10 +37,16 @@ def case(row, prior, seed, spin, n, steps):
             and row["name"] == f"projected-{seed}-{spin}" and row["field_mode"] == seed
             and row["side"] == n and row["steps"] == steps and row["dt"] == 1/(8*steps)
             and row["time"] == 1/8 and row["limit"] == LIMIT and row["passed"] is True
-            and row["failed"] == [] and row["initial_sha256"] == prior["initial"]
-            and row["initial_hydro_sha256"] == prior["hydro"], "case or matched seed")
-    require(all(contrast.FILTER.fullmatch(row[k]) for k in ("sha256", "work_sha256", "stdout_sha256")),
+            and row["failed"] == [] and row["max_initial_pressure_error"] < iso.field.SEED_LIMIT
+            and row["max_initial_integral_error"] < iso.field.SEED_LIMIT, "case or initial data")
+    require(all(contrast.FILTER.fullmatch(row[k]) for k in ("sha256", "work_sha256", "stdout_sha256",
+                                                            "initial_sha256", "initial_hydro_sha256")),
             "native digests")
+    if prior is None:
+        require(n == 32 and steps == 64, "missing kinetic partner")
+    else:
+        require(row["initial_sha256"] == prior["initial"]
+                and row["initial_hydro_sha256"] == prior["hydro"], "different kinetic seed")
     energy, thermal, direct = row["energy"], row["thermal"], row["gravity"]
     require(not iso.energy_failures("face", energy) and row["max_cell_step_residual"] < LIMIT
             and all(v < LIMIT for k, v in direct.items() if k.startswith("max_"))
@@ -82,40 +88,40 @@ def case(row, prior, seed, spin, n, steps):
         require(metrics["magnetic_ratio"] is None and core["final"]["magnetic_energy"] == 0.
                 and all(row["measured"][k] == 0 for k in iso.field.DIV), "zero field")
     scales = [s["scale"] for s in history]
-    return dict(budget=specific.decompose(core), metrics=metrics, initial=prior["initial"], hydro=prior["hydro"],
+    return dict(budget=specific.decompose(core), metrics=metrics, initial=row["initial_sha256"],
+                hydro=row["initial_hydro_sha256"],
                 scale_range=[min(scales), max(scales)], impulse_distortion=change, **heat,
                 initial_contrast=row["density_ratio"][0], peak_contrast=max(row["density_ratio"]),
                 final_contrast=row["density_ratio"][-1], min_pressure=row["measured"]["min_pressure"],
                 max_abs_defect=energy["max_abs_defect"], max_abs_step_defect=energy["max_abs_step_defect"],
                 divergence={k: row["measured"][k] for k in iso.field.DIV},
-                minus_kinetic={k: metrics[k]-prior["metrics"][k] for k in contrast.SCALARS})
+                minus_kinetic=None if prior is None else
+                {k: metrics[k]-prior["metrics"][k] for k in contrast.SCALARS})
 
 
-def release(steps, prior, inputs, build):
-    folder = HERE/f"steps-{steps}"
-    group, digest = RELEASES[steps]
+def histories(folder, steps, prior, inputs, build, *, group, digest, cases_to_run, command_line, cpu, memory):
     raw = (folder/"provenance.json").read_bytes()
     meta = json.loads(raw)
-    require(sha256(raw).hexdigest() == digest and meta["revision"] == SOURCE
-            and meta["binaries"] == {"gas-blob": SOLVER} and meta["profile"] == "release"
+    require(sha256(raw).hexdigest() == digest and meta["revision"] == build["revision"]
+            and meta["binaries"] == {"gas-blob": inputs["solver"]} and meta["profile"] == "release"
             and meta["lto"] == "off" and meta["codegen_units"] == 16
             and all(meta[k] == build[k] for k in ("build_job", "source_tgz_sha256", "rustc"))
-            and meta["runs"].keys() == inventory().keys(), "build or inventory")
+            and meta["runs"].keys() == cases_to_run.keys(), "build or inventory")
     cases = {}
-    for key, args in inventory().items():
+    for key, args in cases_to_run.items():
         job = meta["runs"][key]
         raw = (folder/(key+".txt")).read_bytes()
         require(job["group"] == group and job["name"] == f"om26-{group}-{key}.1"
-                and job["args"] == command(*args, steps) and job["inputs"] == inputs
-                and job["return_code"] == 0 and job["cpu"] == job["threads"] == 1
+                and job["args"] == command_line(*args, steps) and job["inputs"] == inputs
+                and job["return_code"] == 0 and job["cpu"] == job["threads"] == cpu
                 and job["resources"][:2] == ["x86_64", "1"]
-                and job["memory"] == "6Gi" and job["resources"][-1] == "6442450944"
+                and job["memory"] == f"{memory}Gi" and int(job["resources"][-1]) == memory*2**30
                 and sha256(raw).hexdigest() == job["archived_sha256"]
                 and sha256(raw+b"\n"*job["trailing_lfs_removed"]).hexdigest() == job["output_sha256"],
                 "history receipt "+key)
-        cases[key] = case(json.loads(raw), prior[key], *args, steps)
+        cases[key] = case(json.loads(raw), prior[key] if prior is not None else None, *args, steps)
     reflection, fields = {}, {}
-    for n in pairs.GRIDS:
+    for n in sorted({args[2] for args in cases_to_run.values()}):
         for seed in pairs.SEEDS:
             result = contrast.reflection(*(cases[f"{seed}-{sign}-{n}"] for sign in pairs.SIGNS))
             require(result["passed"], "spin reflection")
@@ -125,19 +131,25 @@ def release(steps, prior, inputs, build):
     return dict(manifest=digest, cases=cases, reflection=reflection, guide_minus_zero=fields)
 
 
-def review(last):
-    kinetic = verify.review()["clocks"]
+def reader_inputs():
     base = HERE.parent.parent
     files = [base/f for f in ("spin.py", "spin_grid.py", "check_surface.py", "field/field.py",
                               "isolated/isolated.py", "isolated/projected/audit.py")]
-    scripts = {f.name: sha256(f.read_bytes()).hexdigest() for f in files}
+    return {f.name: sha256(f.read_bytes()).hexdigest() for f in files}
+
+
+def review(last):
+    kinetic = verify.review()["clocks"]
+    scripts = reader_inputs()
     tests = dict(scripts, **{"test_audit.py": sha256((HERE/"test_audit.py").read_bytes()).hexdigest()})
     verify.control_packet(HERE/"controls", PYTHON, {"cp28p": 6}, tests)
     build = verify.control_packet(HERE/"rust-controls", RUST, {"cp28r": 24})
     require(build["revision"] == SOURCE, "different control build")
     result = {}
-    for steps in RELEASES:
-        result[str(steps)] = release(steps, kinetic[str(steps)]["cases"], dict(scripts, solver=SOLVER), build)
+    for steps, (group, digest) in RELEASES.items():
+        result[str(steps)] = histories(HERE/f"steps-{steps}", steps, kinetic[str(steps)]["cases"],
+                                       dict(scripts, solver=SOLVER), build, group=group, digest=digest,
+                                       cases_to_run=inventory(), command_line=command, cpu=1, memory=6)
         if steps == last:
             break
     return dict(source=SOURCE, binary=SOLVER, rust=RUST, python=PYTHON, clocks=result, passed=True)

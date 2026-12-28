@@ -310,7 +310,8 @@ periodic gas and isolated gravity. A periodic PM growth test cannot
 stand in for it.
 
 Two internal inconsistencies in [the 2026 PDF, p. 32](https://arxiv.org/pdf/2609.35989v1#page=32)
-affect the initial conditions for [#15](https://github.com/arm2arm/openmhd-rs-/issues/15).
+affect the initial conditions carried from [#15](https://github.com/arm2arm/openmhd-rs-/issues/15)
+to [#492](https://github.com/arm2arm/openmhd-rs-/issues/492).
 The following are dimensional checks, with G = 6.67430 × 10⁻⁸ in cgs.
 
 | Constraint | Printed numerical value | Independent substitution |
@@ -319,7 +320,13 @@ The following are dimensional checks, with G = 6.67430 × 10⁻⁸ in cgs.
 | Minimum softening L/50,000, L = 10¹⁷ cm | 2.5 × 10¹² cm | 2.0 × 10¹² cm |
 
 Resolve both choices against a reference input deck or author clarification
-before freezing a reproduction. A run using the dimensionless constraints
+before freezing a reproduction. On 28 December 2026 the
+[arXiv version](https://arxiv.org/abs/2609.35989) still listed v1.
+The [paper's data availability statement](https://arxiv.org/html/2609.35989v1)
+directs requests to the corresponding authors. The
+[rotating source experiments](../benchmarks/gravity/ISSUE_492.md) instead
+use a smooth overdensity, differential rotation, an adiabatic ideal gas
+and a fixed softening in code units. A run using the dimensionless constraints
 could be labelled an independent interpretation. Neither choice has been
 applied to the solver. Keep a separate ledger for gas work, gravity,
 magnetic amplification and angular momentum. The [existing gravity
