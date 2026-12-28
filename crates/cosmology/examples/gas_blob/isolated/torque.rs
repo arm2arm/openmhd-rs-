@@ -32,7 +32,7 @@ pub(super) fn parse(args: &[String]) -> Result<(Options<'_>, &str)> {
 
 /// Check all destinations before creating any files. Each writer also uses
 /// create_new, including when a destination appears after this preflight.
-pub(super) fn check_paths(paths: [&str; 3]) -> Result<()> {
+pub(super) fn check_paths<const N: usize>(paths: [&str; N]) -> Result<()> {
     let mut seen = BTreeSet::new();
     for path in paths.map(Path::new) {
         let parent = path
@@ -41,7 +41,7 @@ pub(super) fn check_paths(paths: [&str; 3]) -> Result<()> {
             .unwrap_or(Path::new("."));
         let dest = parent.canonicalize()?.join(path.file_name().ok_or(USAGE)?);
         if !seen.insert(dest) {
-            return Err("duplicate torque output path".into());
+            return Err("duplicate isolated output path".into());
         }
         match path.symlink_metadata() {
             Err(e) if e.kind() == ErrorKind::NotFound => (),
