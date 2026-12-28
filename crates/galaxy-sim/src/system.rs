@@ -103,16 +103,29 @@ pub struct Settings {
 
 /// A region around the middle of the box where no cell stays larger than a given
 /// volume. It holds the points with (x² + y²) / radius² + z² / height² < 1.
+/// Outside, the largest size grows with the distance, so that cells that fall in
+/// have split before they arrive.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Finest {
     pub radius: f64,
     pub height: f64,
     pub volume: f64,
+    /// Increase of the largest size, the cube root of the volume, per unit of distance.
+    pub growth: f64,
 }
 
 impl Finest {
-    fn contains(&self, [x, y, z]: Vec3) -> bool {
-        (x * x + y * y) / self.radius.powi(2) + (z / self.height).powi(2) < 1.0
+    /// The largest volume of a cell at a place. The distance from the region is exact
+    /// on the axis and in the middle plane, and correct to first order elsewhere.
+    fn largest(&self, [x, y, z]: Vec3) -> f64 {
+        let square = (x * x + y * y) / self.radius.powi(2) + (z / self.height).powi(2);
+        if square < 1.0 {
+            return self.volume;
+        }
+        let level = square.sqrt();
+        let slope = x.hypot(y) / self.radius.powi(2);
+        let slope = slope.hypot(z / self.height.powi(2)) / level;
+        (self.volume.cbrt() + self.growth * (level - 1.0) / slope).powi(3)
     }
 }
 
@@ -920,8 +933,8 @@ impl System {
         let middle = scale(0.5, self.gas.domain.width);
         let largest = |cell: usize| {
             let place = sub(self.gas.center(cell), middle);
-            let finest = self.finest.filter(|finest| finest.contains(place));
-            finest.map_or(f64::INFINITY, |finest| finest.volume)
+            self.finest
+                .map_or(f64::INFINITY, |finest| finest.largest(place))
         };
         let (light, heavy): (Vec<_>, Vec<_>) = (0..count)
             .into_par_iter()
@@ -1310,18 +1323,24 @@ mod tests {
             radius: 0.35,
             height: 0.12,
             volume: 0.05_f64.powi(3),
+            growth: 0.5,
         };
+        assert_eq!(finest.largest([0.2, 0.2, -0.05]), finest.volume);
+        for place in [[0.0, 0.0, -0.32], [0.33, 0.44, 0.0]] {
+            assert!((finest.largest(place).cbrt() - 0.05 - 0.5 * 0.2).abs() < 1e-12);
+        }
         system.finest = Some(finest);
-        // Within the given part of the region.
-        let largest = |system: &System, part: f64| {
+        // Volume over its limit, at most, where that is not above the given one.
+        let largest = |system: &System, limit: f64| {
             let mesh = &system.gas.mesh;
             (0..mesh.len())
-                .filter(|&i| finest.contains(system.gas.center(i).map(|x| (x - 0.5) / part)))
-                .map(|i| mesh.shapes[i].volume / finest.volume)
+                .map(|i| (i, finest.largest(system.gas.center(i).map(|x| x - 0.5))))
+                .filter(|(_, wanted)| *wanted <= limit)
+                .map(|(i, wanted)| mesh.shapes[i].volume / wanted)
                 .fold(0.0, f64::max)
         };
         let before = system.totals();
-        assert!(largest(&system, 1.0) > 4.0);
+        assert!(largest(&system, finest.volume) > 4.0);
         let heat = |system: &System, i: usize| system.gas.cells[i].thermal();
         let warm = heat(&system, 7);
         let place = [0.01, -0.02, 0.004];
@@ -1333,7 +1352,10 @@ mod tests {
             .displace(scale(-1.0, place), [-0.3, 0.0, 0.2])
             .unwrap();
         let rounds = system.refine(|_, _| ()).unwrap();
-        assert!(rounds > 2 && largest(&system, 1.0) <= 1.0, "{rounds}");
+        assert!(
+            rounds > 2 && largest(&system, f64::INFINITY) <= 1.0,
+            "{rounds}"
+        );
         let after = system.totals();
         let heat = |t: &Totals| t.thermal + t.kinetic;
         assert!((after.gas / before.gas - 1.0).abs() < 1e-12);
@@ -1343,12 +1365,14 @@ mod tests {
         for _ in 0..20 {
             system.step(1.0).unwrap();
         }
-        // Larger cells enter at the edge and wait for the next round.
         let (grown, most) = (
             system.gas.len() as f64 / count as f64,
-            largest(&system, 0.8),
+            largest(&system, finest.volume),
         );
         println!("{rounds} rounds, {count} cells, {grown:.3} later, largest {most:.3}");
-        assert!(most < 1.5 && (0.8..1.25).contains(&grown), "{most} {grown}");
+        assert!(
+            most < 1.25 && (0.8..1.25).contains(&grown),
+            "{most} {grown}"
+        );
     }
 }

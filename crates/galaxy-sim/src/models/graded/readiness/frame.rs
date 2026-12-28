@@ -764,6 +764,7 @@ fn settled(kinetic: bool, digest: &str) {
         radius: 9.,
         height: 0.6,
         volume: (1e-3 * size).powi(3),
+        growth: 0.25,
     };
     s.finest = Some(finest);
     let before = s.totals();

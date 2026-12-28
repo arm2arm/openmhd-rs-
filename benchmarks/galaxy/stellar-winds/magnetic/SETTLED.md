@@ -105,3 +105,51 @@ The same trial with the new order at `4422e9b80`
 From the second check on, the largest cell always lies within 0.6 kpc of the axis and 555–599 pc
 from the plane, at the edge of the region. Large cells from above the disc
 enter there, where the field is nearly zero. The order was not the main cause.
+
+## Cells of 48 pc, 28 December 2026
+
+Run at `988604dd7`, with cells split by position ([thermal-48.txt](settled/thermal-48.txt)).
+**The thermal run reached 5 Myr and does not pass.** The first eight checks pass, the last four fail.
+
+| Time (Myr) | Cells | Mean / largest (pc) | Peak (μG) | Magnetic / gas pressure | Vector error | Failed fits | Pass |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0 | 2,657,932 | 43.7 / 62 | 0.0996 | 0.0003 | 7.4% | 0 | yes |
+| 0.84 | 2,677,766 | 43.4 / 84 | 0.0996 | 0.0020 | 7.4% | 0 | yes |
+| 1.54 | 2,717,822 | 43.1 / 108 | 0.0997 | 0.0016 | 7.7% | 0 | yes |
+| 2.10 | 2,761,382 | 42.7 / 129 | 0.0997 | 0.0019 | 8.0% | 0 | yes |
+| 2.58 | 2,804,288 | 42.3 / 165 | 0.0997 | 0.0019 | 8.3% | 0 | yes |
+| 2.98 | 2,841,954 | 42.0 / 182 | 0.0997 | 0.0023 | 8.6% | 0 | yes |
+| 3.36 | 2,875,209 | 41.7 / 204 | 0.0997 | 0.0021 | 9.1% | 0 | yes |
+| 3.71 | 2,905,775 | 41.4 / 230 | 0.0997 | 0.0028 | 9.5% | 0 | yes |
+| 4.06 | 2,935,232 | 41.2 / 254 | 0.0997 | 0.0028 | 9.99% | 3 | **no** |
+| 4.40 | 2,964,173 | 41.0 / 263 | 0.0997 | 0.0042 | 10.5% | 19 | **no** |
+| 4.72 | 2,992,651 | 40.7 / 249 | 0.0997 | 0.0054 | 10.8% | 34 | **no** |
+| 5.00 | 3,020,672 | 40.6 / 273 | 0.0997 | 0.0060 | 11.0% | 31 | **no** |
+
+Every failed fit has more than 256 neighbours. The energy ratio stays between 0.966 and 0.982,
+the divergence below 0.045, and the mass to 5·10⁻¹⁵. The kinetic run also fails, first at
+3.45 Myr with two such fits. Its vector error falls. Its table follows when it has ended.
+
+### Where the error is
+
+`settled_where` at `1c9bbcaf9` reads the saved states and takes no step
+([where-48.txt](settled/where-48.txt)). It uses every fifth cell within 0.9 kpc of the plane.
+
+| Part of the vector error, thermal | Start | 5 Myr |
+| --- | ---: | ---: |
+| Within 3 kpc of the axis | 1.2% | 3.8% |
+| Farther out | 6.2% | 6.2% |
+
+All of the growth is within 3 kpc of the axis. All 31 failed fits lie within 1.51 kpc of the axis and 0.38–0.80 kpc
+from the plane, in cells of 122–367 pc that move towards the plane with 157–218 km/s. This is gas
+that falls back onto the disc. It crosses 0.1 kpc in half a million years and
+arrives in cells far above the limit, which need several rounds to split. Each touches many
+small cells, and its fit reaches from outside into the field.
+
+### The change
+
+The limit no longer ends at the edge of the region. Outside, the largest size grows by 0.25 pc
+per pc of distance (`Finest::growth`), so a cell 1 kpc away may have 298 pc and has split
+before it arrives. Inside, the limit is the same. The limits of the checks and the
+rule for the decision do not change. Both sizes run again in both models from the unrefined states at
+100 Myr. The results above stay as they are.
