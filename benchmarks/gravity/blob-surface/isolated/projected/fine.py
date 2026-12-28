@@ -15,7 +15,7 @@ def main():
     for arg in ("log", "faces", "work"):
         cli.add_argument(arg, type=Path)
     try:
-        row = audit.reduce_case(**vars(cli.parse_args()), n=32, steps=32)
+        row = audit.reduce_case(**vars(cli.parse_args()), n=32, steps=64)
         print(json.dumps(row, sort_keys=True, allow_nan=False, separators=(",", ":")))
     except (ValueError, KeyError, TypeError, IndexError, OSError, ArithmeticError) as error:
         cli.exit(2, f"invalid fine history: {error}\n")

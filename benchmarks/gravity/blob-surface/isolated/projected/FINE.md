@@ -42,3 +42,14 @@ The comparison extends the resolution range of one source test.
 It cannot establish convergence to an independently validated cloud,
 resolve the paper's input inconsistencies, or show escape through
 a periodic boundary. Keep the multiplier experimental.
+
+## Clock correction before the second submission
+
+At 15:27 UTC the [four 32³ attempts](fine-cfl.json) rejected the
+first step. The solver's old-stage CFL bound was smaller than 1/256.
+Zero steps were accepted. Preserve all four failures. Use the same
+verified executable and the same controls with **64 steps of 1/512**
+through t = 1/8, pairing them with the already measured 8³ and 16³
+64-step results. This replaces the failed 32-step comparison for the
+new grid only. Retain all other parameters, diagnostics, timeouts,
+resources and limits. Do not retry with a relaxed CFL criterion.
