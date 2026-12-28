@@ -252,3 +252,51 @@ next to it. A run stops when the wide fit fails.
 | The present steering passes | The mesh was never the problem. No new motion is needed for this. |
 | Only columns pass | The new motion is needed, together with the wide fit. |
 | None passes | Flat cells do not hold the field long enough. The mesh has to be redesigned. |
+
+### Result, 28 December 2026
+
+**None of the four motions passes. The columns come closest.** The runs used
+`0f072fbee` on cluster nodes with 24 threads each. The outputs are
+[wide-present.txt](moved/wide-present.txt), [wide-unsteered.txt](moved/wide-unsteered.txt),
+[wide-layered.txt](moved/wide-layered.txt) and [wide-columns.txt](moved/wide-columns.txt).
+All values are for the wide fit.
+
+| Motion | Last pass (Myr) | First fail (Myr) | Peak at the fail (μG) | Vector error | What fails |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Present steering | 0 | 0.24 | 0.195 | 13.4% | peak, pressure ratio, error, divergence |
+| Layered | 0.40 | 0.81 | 0.375 | 5.3% | peak, pressure ratio |
+| No steering | 0.41 | 1.15 | 0.273 | 4.2% | peak, pressure ratio, 14 fits, 4 long cells |
+| Columns | 1.14 | 1.25 | 0.0996 | 3.3% | 21 long cells |
+
+The checks are four steps apart, so the times are coarse.
+
+- **The wide fit does not rescue the earlier motions.** The separate fit of single bad
+  cells had suggested that it might. The present steering fails at the first check.
+- **The columns with the wide fit keep every limit on the field at every check.** They fail
+  the limit on cell shape at 1.25 Myr: 21 cells reach farther than 4h from site to
+  vertex. All lie in the four innermost columns, 0.08 kpc from the centre and
+  77–80 pc from the middle plane, where layers are squeezed to about half a parsec.
+- With the old fit the columns fail from 0.67 Myr on, as before.
+
+By the table above, this outcome asks for a new mesh. The next section shows that the
+starting gas has to be looked at first.
+
+### The gas disc is not at rest
+
+The saved cells of the column runs show that the disc swells. Gas with metals and
+|z| < 240 pc, by mass:
+
+| Radius (kpc) | Sound speed at 0 → 0.33 → 0.67 → 1.25 Myr (km/s) | Mean outward speed at 1.25 Myr (km/s) | Half-thickness, start → 1.25 Myr (pc) |
+| --- | --- | ---: | --- |
+| 0–1 | 15.5 → 28.3 → 35.1 → 39.3 | 26.5 | 18.2 → 36.1 |
+| 1–2 | 15.5 → 26.8 → 33.1 → 37.1 | 25.0 | 18.3 → 35.0 |
+| 2–3 | 15.5 → 24.7 → 30.5 → 35.2 | 19.8 | 23.2 → 35.2 |
+| 3–5 | 15.5 → 21.7 → 26.5 → 31.4 | 11.3 | 37.8 → 43.6 |
+| 5–9 | 15.5 → 18.3 → 20.8 → 24.1 | 3.1 | 85.0 → 86.4 |
+
+The start has the same sound speed everywhere. The gas then heats up, most where it is
+densest, and the heat per mass in the inner disc grows 6.4 times. The likely source is the
+star formation model, which holds dense gas at a higher pressure. It was not switched off
+to test this. The thin inner disc is then far from balance, and its
+expansion squeezes the layers above it. A mesh made for the first moment does not
+fit the disc that forms within 1 Myr.
