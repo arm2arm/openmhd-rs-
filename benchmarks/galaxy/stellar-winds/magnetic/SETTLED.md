@@ -1,0 +1,64 @@
+# The field in a settled disc
+
+**Registered 28 December 2026 before the first run on this mesh.** The owner decided
+to let the gas settle before the field is added and to rebuild the mesh for the settled disc.
+[The earlier mesh](MOVED.md) had 5 pc layers for a gas disc that swells within
+1 Myr.
+
+## How the gas settles
+
+The nonmagnetic [fivefold pair](../FIVEFOLD.md) starts from the same model and has
+101 saved states up to 500 Myr. The table gives the height below which half of the gas
+lies, in pc, for |z| < 1.5 kpc.
+
+| Model | Radius (kpc) | 0 | 5 Myr | 20 Myr | 50 Myr | 100 Myr | 200 Myr | 500 Myr |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Thermal | 0–1 | 21 | 116 | 117 | 132 | 129 | 136 | 122 |
+| Thermal | 2–3 | 39 | 107 | 210 | 161 | 160 | 170 | 151 |
+| Thermal | 5–7 | 83 | 133 | 319 | 187 | 184 | 182 | 189 |
+| Kinetic | 0–1 | 21 | 127 | 148 | 165 | 178 | 191 | 167 |
+| Kinetic | 2–3 | 39 | 116 | 282 | 239 | 214 | 253 | 230 |
+| Kinetic | 5–7 | 83 | 139 | 416 | 222 | 211 | 244 | 301 |
+
+The disc puffs up at once and overshoots until about 20 Myr. After 50 Myr the rings
+in the table stay within about 45% of their height at 100 Myr.
+**The field enters at 100 Myr.** Each feedback model continues from its own state, so the
+two no longer share the same bytes at the start of the field. The unmagnetized control of
+each model has to use the same refined state.
+
+## The field
+
+The first registered field had H = 0.6 kpc. It failed because the magnetic pressure
+reached 2.62 times the gas pressure in the thin gas above the unsettled disc.
+In the settled states the largest ratio is 0.0007 (thermal) and 0.0003 (kinetic). The
+field returns to **R = 9 kpc, H = 0.6 kpc and a peak of 0.1 μG**.
+
+## The mesh
+
+`System::finest` sets the largest volume of a cell inside the ellipsoid of the field.
+Larger cells split. A cell merges only if it is smaller than an eighth of the limit that
+holds for it and its neighbours. The rules for mass and for the ratio of neighbours stay
+as they are. At the start, cells split without merging until none is too large. Contents
+are divided by volume, so mass, momentum and energy stay the same. Later the rule acts at
+every step, together with merging. The present steering (`Motion::Flow`) moves the sites.
+
+The [patch test](PATCH.md) scaled to H = 0.6 kpc gives a vector error of 11.1% on an
+irregular mesh of 48 pc. No size between 24 and 48 pc was tested.
+
+## Runs and limits
+
+`settled_thermal` and `settled_kinetic` refine the state at 100 Myr to at most 48 pc or at
+most 40 pc, the cube root of the volume, and follow it for 5 Myr with gravity, cooling, star
+formation, feedback, splitting and merging. The magnetic field does not evolve. The initial
+potential is put on the mesh at the start and at every fourth step.
+The [limits of frame zero](LAYERED_FRAME.md#measurements) and the
+fit with two rings of neighbours are unchanged. The total mass has to stay the same to
+10⁻¹¹.
+
+**A size passes if every check passes in both models. The coarsest passing size is used
+next.** If neither passes, the errors are located before any further run.
+
+Known gaps: 5 Myr is short against a rotation. Leakage into the atmosphere counts
+only gas without metals, and little of that is left near a settled disc, so it
+says less than before. Stars form with at most half the mass of their cell, so small
+cells make lighter star particles than in the original pair.

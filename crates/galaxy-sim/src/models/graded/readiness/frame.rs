@@ -11,7 +11,7 @@ use crate::{
         tesla,
     },
     models::{Counts, Galaxy, assemble_with, layered_barred_disc},
-    system::{Body, Settings, Stars, System, wind::Wind},
+    system::{Body, Finest, Kind, Settings, Stars, System, wind::Wind},
     vector::{Vec3, dot},
     voronoi::{Domain, WALL},
 };
@@ -694,4 +694,115 @@ fn longer_unsteered() {
 #[ignore = "saves the cells of the moved mesh without steering"]
 fn moved_unsteered() {
     trace(Motion::Drift);
+}
+
+/// Half of the gas within the ring lies closer to the plane than this, pc.
+fn half_height(s: &System, ring: std::ops::Range<f64>) -> f64 {
+    let mut rows: Vec<_> = (0..s.gas.len())
+        .map(|i| (s.gas.center(i).map(|x| x - 250.), s.gas.cells[i].mass))
+        .filter(|([x, y, z], _)| ring.contains(&x.hypot(*y)) && z.abs() < 1.5)
+        .map(|([_, _, z], mass)| (1e3 * z.abs(), mass))
+        .collect();
+    rows.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let half = 0.5 * rows.iter().map(|row| row.1).sum::<f64>();
+    let mut sum = 0.;
+    for (height, mass) in rows {
+        sum += mass;
+        if sum >= half {
+            return height;
+        }
+    }
+    f64::NAN
+}
+
+/// The settled disc of a finished run, with small cells where the field will be.
+/// OPENMHD_CELL_PC is the largest size of a cell there, the cube root of its volume.
+fn settled(kinetic: bool, digest: &str) {
+    const MYR: f64 = 1. / 977.792;
+    let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
+    let data = std::fs::read("settled.bin").unwrap();
+    assert_eq!(format!("{:x}", Sha256::digest(&data)), digest);
+    let wind = kinetic.then(|| Wind::new(0.25, 2.).unwrap());
+    let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
+    let mut s = System::from_bytes(&data, Some(stars)).unwrap();
+    let start = s.time;
+    let mut middle = [0.; 4];
+    for b in s.bodies().iter().filter(|b| b.kind == Kind::Bulge) {
+        for (sum, x) in middle
+            .iter_mut()
+            .zip([1., b.position[0], b.position[1], b.position[2]])
+        {
+            *sum += b.mass * x;
+        }
+    }
+    let [mass, x, y, z] = middle;
+    println!(
+        "START myr {:.3} cells {} bulge_offset_pc {:?}",
+        start / MYR,
+        s.gas.len(),
+        [x, y, z].map(|x| 1e3 * (x / mass - 250.))
+    );
+    let finest = Finest {
+        radius: 9.,
+        height: 0.6,
+        volume: (1e-3 * size).powi(3),
+    };
+    s.finest = Some(finest);
+    let before = s.totals();
+    let rounds = s.refine().unwrap();
+    println!(
+        "REFINED rounds {rounds} split {} merged {}",
+        s.ledger.split, s.ledger.merged
+    );
+    let seed = Toroidal::new(9., 0.6, 0.1).unwrap();
+    loop {
+        let now = s.totals();
+        let change = (now.gas + now.bodies) / (before.gas + before.bodies) - 1.;
+        let sizes: Vec<f64> = (0..s.gas.len())
+            .filter(|&i| seed.at(s.gas.center(i).map(|x| x - 250.)).1 != [0.; 3])
+            .map(|i| 1e3 * s.gas.mesh.shapes[i].volume.cbrt())
+            .collect();
+        println!(
+            "TIME {} myr {:.4} cells {} in_field {} mean_pc {:.2} largest_pc {:.2} split {} merged {} \
+             half_height {:.1} {:.1} {:.1} mass_change {change:.2e}",
+            s.steps,
+            (s.time - start) / MYR,
+            s.gas.len(),
+            sizes.len(),
+            sizes.iter().sum::<f64>() / sizes.len() as f64,
+            sizes.iter().fold(0., |a: f64, b| a.max(*b)),
+            s.ledger.split,
+            s.ledger.merged,
+            half_height(&s, 0. ..2.),
+            half_height(&s, 2. ..5.),
+            half_height(&s, 5. ..9.),
+        );
+        assert!(change.abs() < 1e-11, "mass");
+        let pass = holds_the_field(&mut s, seed);
+        println!("PASS {} {pass}", s.steps);
+        if s.time - start >= 5. * MYR {
+            break;
+        }
+        for _ in 0..4 {
+            s.step(5. * MYR).unwrap();
+        }
+    }
+}
+
+#[test]
+#[ignore = "refines the thermal galaxy at 100 Myr and follows it for 5 Myr"]
+fn settled_thermal() {
+    settled(
+        false,
+        "8419c9e921dfdec5af61436a13e4f904923886669f85da17206819e182281ed4",
+    );
+}
+
+#[test]
+#[ignore = "refines the kinetic galaxy at 100 Myr and follows it for 5 Myr"]
+fn settled_kinetic() {
+    settled(
+        true,
+        "c6f5410bd4e15d6b56964d10b65aa625f50ec2fc939850b1a2935af02d4d328b",
+    );
 }

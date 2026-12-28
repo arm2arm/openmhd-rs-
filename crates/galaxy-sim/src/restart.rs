@@ -83,6 +83,10 @@ impl<'a> Reader<'a> {
 impl System {
     /// The state as bytes.
     pub fn to_bytes(&self) -> Vec<u8> {
+        assert!(
+            self.finest.is_none(),
+            "the region of small cells is not saved"
+        );
         let mut out = Writer(Vec::new());
         let (s, l, gas) = (&self.settings, &self.ledger, &self.gas);
         let wind = self

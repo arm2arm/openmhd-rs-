@@ -4396,3 +4396,7 @@ In answer to "Shall I build it?", about the version where whole columns move tog
 **07:43 UTC · Claude in Orca (user)**
 
 > show me the longer column run results
+
+**11:35 UTC · Claude in Orca (user)**
+
+> yes, let the gas settle first and rebuild the mesh

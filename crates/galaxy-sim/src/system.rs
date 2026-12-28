@@ -101,6 +101,21 @@ pub struct Settings {
     pub largest_volume: f64,
 }
 
+/// A region around the middle of the box where no cell stays larger than a given
+/// volume. It holds the points with (x² + y²) / radius² + z² / height² < 1.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Finest {
+    pub radius: f64,
+    pub height: f64,
+    pub volume: f64,
+}
+
+impl Finest {
+    fn contains(&self, [x, y, z]: Vec3) -> bool {
+        (x * x + y * y) / self.radius.powi(2) + (z / self.height).powi(2) < 1.0
+    }
+}
+
 /// Star formation with cooling.
 pub struct Stars {
     closure: Closure,
@@ -187,6 +202,8 @@ pub enum SystemError {
     Gravity(String),
     /// The box has walls and joined sides, or [`crate::voronoi::Shear`].
     Box,
+    /// Splitting did not come to an end.
+    Refinement,
 }
 
 impl std::fmt::Display for SystemError {
@@ -196,6 +213,7 @@ impl std::fmt::Display for SystemError {
             Self::Wind(error) => write!(formatter, "wind: {error}"),
             Self::Gravity(error) => write!(formatter, "gravity: {error}"),
             Self::Box => write!(formatter, "all sides must be of one kind"),
+            Self::Refinement => write!(formatter, "cells keep splitting"),
         }
     }
 }
@@ -244,6 +262,8 @@ pub struct System {
     pub settings: Settings,
     pub stars: Option<Stars>,
     pub gas: Gas,
+    /// Used when cells split and merge. A restart file cannot hold it yet.
+    pub finest: Option<Finest>,
     /// Identity of each gas cell.
     pub names: Vec<u64>,
     /// Read them with [`System::bodies`].
@@ -361,6 +381,7 @@ impl System {
             settings,
             stars,
             gas,
+            finest: None,
             names,
             bodies,
             time: 0.0,
@@ -639,7 +660,7 @@ impl System {
         // About every fourth step of the gas.
         let pause = u64::from(4_u32.div_ceil(self.settings.gas_steps));
         if self.settings.cell_mass > 0.0 && self.steps % pause == pause - 1 {
-            noted("split and merge", || self.adapt())?;
+            noted("split and merge", || self.adapt(true))?;
         }
         noted("gravity", || self.attract())?;
         self.kick_gas(0.5 * dt);
@@ -836,6 +857,21 @@ impl System {
         Ok(())
     }
 
+    /// Splits cells without a step in time, until none is too large for
+    /// [`System::finest`]. Returns the number of rounds.
+    pub fn refine(&mut self) -> Result<usize, SystemError> {
+        for round in 0..200 {
+            let before = self.ledger.split;
+            self.adapt(false)?;
+            self.attract()?;
+            if self.ledger.split == before {
+                self.pace = self.gas.prepare().courant;
+                return Ok(round);
+            }
+        }
+        Err(SystemError::Refinement)
+    }
+
     /// Splits heavy cells and removes light ones.
     ///
     /// A removed cell gives its contents to its neighbours in proportion to the
@@ -843,7 +879,7 @@ impl System {
     /// volumes. Their sites start well apart, which moves the faces to the
     /// neighbours, and the volume that changes its owner takes its contents along.
     /// The neighbourhoods of all removed and split cells are disjoint.
-    fn adapt(&mut self) -> Result<(), SystemError> {
+    fn adapt(&mut self, merging: bool) -> Result<(), SystemError> {
         let (count, wanted) = (self.gas.len(), self.settings.cell_mass);
         let mesh = &self.gas.mesh;
         let others = |cell: usize| {
@@ -858,15 +894,25 @@ impl System {
             })
         };
         let volume = |cell: usize| mesh.shapes[cell].volume;
+        let middle = scale(0.5, self.gas.domain.width);
+        let largest = |cell: usize| {
+            let place = sub(self.gas.center(cell), middle);
+            let finest = self.finest.filter(|finest| finest.contains(place));
+            finest.map_or(f64::INFINITY, |finest| finest.volume)
+        };
         let (light, heavy): (Vec<_>, Vec<_>) = (0..count)
             .into_par_iter()
             .map(|cell| {
                 let smallest = others(cell).map(volume).fold(f64::INFINITY, f64::min);
                 let (mass, size) = (self.gas.cells[cell].mass, volume(cell));
-                let light = mass < 0.5 * wanted
+                // The neighbours of a removed cell grow, and should not split again at once.
+                let room = others(cell).map(largest).fold(largest(cell), f64::min);
+                let light = merging
+                    && mass < 0.5 * wanted
+                    && size < 0.125 * room
                     && size < self.settings.largest_volume
                     && size < 4.0 * smallest;
-                let heavy = mass > 2.0 * wanted || size > 10.0 * smallest;
+                let heavy = mass > 2.0 * wanted || size > 10.0 * smallest || size > largest(cell);
                 (light, heavy)
             })
             .unzip();
@@ -1181,5 +1227,82 @@ mod tests {
         // Gas at the floor or below keeps its debt.
         assert_eq!(after([3.0, 1.0], -5.0), (4.0, -5.0));
         assert_eq!(after([4.0, 1.0], -5.0), (4.0, -5.0));
+    }
+
+    /// Cells in a flat region shrink to the wanted size and stay so while the gas moves.
+    /// Mass, momentum and energy do not change by it.
+    #[test]
+    fn the_finest_region_keeps_its_small_cells() {
+        use crate::{
+            gas::{Motion, Primitive, TRACERS},
+            voronoi::Domain,
+        };
+        let sites: Vec<Vec3> = (0..1000_u64)
+            .map(|i| {
+                let bump = |k: u64| (i * 7919 + k * 104_729) as f64 * 0.618_034 % 1.0;
+                let place = [i % 10, i / 10 % 10, i / 100];
+                std::array::from_fn(|k| (place[k] as f64 + 0.25 + 0.5 * bump(k as u64)) / 10.0)
+            })
+            .collect();
+        let state = |x: Vec3| Primitive {
+            density: 1.0 + x[0],
+            velocity: [0.5 - x[1], x[0] - 0.5, 0.1],
+            pressure: 1.0,
+            tracers: [0.0; TRACERS],
+        };
+        let gas = Gas::new(
+            Domain::cube(1.0, false),
+            5.0 / 3.0,
+            Motion::Flow,
+            sites,
+            state,
+        );
+        let settings = Settings {
+            gravity: 1e-6,
+            softening: 0.1,
+            opening: 0.5,
+            lanes: 16,
+            courant: 0.3,
+            gas_steps: 1,
+            fall: 0.025,
+            longest_step: 0.01,
+            cell_mass: 1.5e-3,
+            largest_volume: 1.0,
+        };
+        let mut system = System::new(settings, None, gas.unwrap(), Vec::new()).unwrap();
+        let finest = Finest {
+            radius: 0.35,
+            height: 0.12,
+            volume: 0.05_f64.powi(3),
+        };
+        system.finest = Some(finest);
+        // Within the given part of the region.
+        let largest = |system: &System, part: f64| {
+            let mesh = &system.gas.mesh;
+            (0..mesh.len())
+                .filter(|&i| finest.contains(system.gas.center(i).map(|x| (x - 0.5) / part)))
+                .map(|i| mesh.shapes[i].volume / finest.volume)
+                .fold(0.0, f64::max)
+        };
+        let before = system.totals();
+        assert!(largest(&system, 1.0) > 4.0);
+        let rounds = system.refine().unwrap();
+        assert!(rounds > 2 && largest(&system, 1.0) <= 1.0, "{rounds}");
+        let after = system.totals();
+        let heat = |t: &Totals| t.thermal + t.kinetic;
+        assert!((after.gas / before.gas - 1.0).abs() < 1e-12);
+        assert!((heat(&after) / heat(&before) - 1.0).abs() < 1e-12);
+        assert!(norm(sub(after.momentum, before.momentum)) < 1e-12 * before.momenta);
+        let count = system.gas.len();
+        for _ in 0..20 {
+            system.step(1.0).unwrap();
+        }
+        // Larger cells enter at the edge and wait for the next round.
+        let (grown, most) = (
+            system.gas.len() as f64 / count as f64,
+            largest(&system, 0.8),
+        );
+        println!("{rounds} rounds, {count} cells, {grown:.3} later, largest {most:.3}");
+        assert!(most < 1.5 && (0.8..1.25).contains(&grown), "{most} {grown}");
     }
 }
