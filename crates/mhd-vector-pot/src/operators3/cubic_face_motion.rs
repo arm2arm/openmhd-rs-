@@ -1,6 +1,6 @@
 //! Shared cubic Stokes map for smooth motion and one-sided Cartesian departures.
 use super::{
-    CubicFaceMoments3, cross, scatter, shared_face::validate_face_covariance,
+    CubicFaceMoments3, cross, row::Row, scatter, shared_face::validate_face_covariance,
     shared_face_motion::basis_rate, sub,
 };
 use moving_mesh::{
@@ -483,9 +483,9 @@ impl MovingCubicFaceCurl3 {
     }
 
     /// Unnormalized real-owner rows with all incident face terms coalesced.
-    pub(crate) fn static_rows(&self) -> Vec<BTreeMap<usize, Vec3>> {
+    pub(crate) fn static_rows(&self) -> Vec<Row<Vec3>> {
         let incidences = self.static_incidences();
-        parallel::map(self.cells.len(), |i| self.static_row(&incidences[i]))
+        parallel::map(self.cells.len(), |i| self.static_row(&incidences[i]).into())
     }
 
     /// Diagonal of the volume-weighted static Gram operator C^T V C.
