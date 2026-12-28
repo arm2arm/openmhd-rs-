@@ -65,9 +65,10 @@ magnetized dust remain open.
 
 The [eight-step magnetic benchmark](../benchmarks/m2/shared-solve/README.md#measured-time-for-eight-steps)
 uses 64³ displaced, deforming cells. Starting the projection from earlier solutions
-halves the iteration count. With reuse it takes 450.7 s on
-one 48-core node, 172.1 s on four and 125.4 s on eight. This gives a 3.59× speedup
-from 8 to 64 MPI ranks. On 26 December eight nodes took 157.5 s. Within each build and profile the checkpoints match
+halves the iteration count. With reuse it takes 376.1 s on
+one 48-core node, 148.5 s on four and 114.1 s on eight. This gives a 3.29× speedup
+from 8 to 64 MPI ranks. On 26 December one node took 476.1 s and eight took 157.5 s. The first run with 128³ cells
+takes 904.5 s on eight nodes. Within each build and profile the checkpoints match
 across layouts. The short timings and the full-period accuracy runs use different builds.
 
 MPI ranks share the projection solve, mesh construction and much of the curl
