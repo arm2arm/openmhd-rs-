@@ -1,0 +1,6 @@
+test_seam_sign (__main__.Transport.test_seam_sign) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
