@@ -1,0 +1,137 @@
+{
+  "revision": "ded746f7c189d93f1d87c0bea9d452f12774a471",
+  "runs": {
+    "covariance": {
+      "archived_sha256": "0b3a1495140d7a39c06a363479cbe591d0ab95688c6b2c621b1a7b3ca2b0c567",
+      "args": [
+        "python3",
+        "-B",
+        "test_transport.py",
+        "Transport.test_covariance",
+        "-v"
+      ],
+      "command_sha256": "9216d2240ea0f36f5e61100dea2753aa5c38dc1f18ab670ee8f963cfe0ed2060",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:25:18 PM UTC 2026",
+      "group": "cp28s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "test_transport.py": "eda5637309559f1ec33ef462237a05fea74679661507b7227d2b07fd292cbb94",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28s-covariance.1",
+      "output_sha256": "0b3a1495140d7a39c06a363479cbe591d0ab95688c6b2c621b1a7b3ca2b0c567",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:25:18 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "incomplete_exchange": {
+      "archived_sha256": "3043b81de2c71eb794b0aebc3fb16ad5d0f6e53833140b9301703ce99fcaa929",
+      "args": [
+        "python3",
+        "-B",
+        "test_transport.py",
+        "Transport.test_incomplete_exchange",
+        "-v"
+      ],
+      "command_sha256": "d7f205caac11776fe856a26ca618852fda333724f873310113edef45d1002ccb",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:25:16 PM UTC 2026",
+      "group": "cp28s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "test_transport.py": "eda5637309559f1ec33ef462237a05fea74679661507b7227d2b07fd292cbb94",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28s-incomplete-exchange.1",
+      "output_sha256": "3043b81de2c71eb794b0aebc3fb16ad5d0f6e53833140b9301703ce99fcaa929",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:25:16 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "seam_sign": {
+      "archived_sha256": "f9fdddf48cd6fb54bf85b0b376158f33aa347ff88d9b4b85345a04cec5198a3f",
+      "args": [
+        "python3",
+        "-B",
+        "test_transport.py",
+        "Transport.test_seam_sign",
+        "-v"
+      ],
+      "command_sha256": "bc00a31efc35a4dc8b70931ecef550d051f25236768d31c51c02fdb5feb65eae",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:25:14 PM UTC 2026",
+      "group": "cp28s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "test_transport.py": "eda5637309559f1ec33ef462237a05fea74679661507b7227d2b07fd292cbb94",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28s-seam-sign.1",
+      "output_sha256": "f9fdddf48cd6fb54bf85b0b376158f33aa347ff88d9b4b85345a04cec5198a3f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:25:14 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "uniform_gradient": {
+      "archived_sha256": "9643ac5e2184944ac3cfff0f64c2575d59032b0dc86b39c6eb7a3ceea65f1e26",
+      "args": [
+        "python3",
+        "-B",
+        "test_transport.py",
+        "Transport.test_uniform_gradient",
+        "-v"
+      ],
+      "command_sha256": "67bc9a8022e0295373a1ba0313f06f53192b434215efcb8e0a050bd9f98f8f0f",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:25:12 PM UTC 2026",
+      "group": "cp28s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "test_transport.py": "eda5637309559f1ec33ef462237a05fea74679661507b7227d2b07fd292cbb94",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28s-uniform-gradient.1",
+      "output_sha256": "9643ac5e2184944ac3cfff0f64c2575d59032b0dc86b39c6eb7a3ceea65f1e26",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:25:12 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

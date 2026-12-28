@@ -1,0 +1,294 @@
+{
+  "binaries": {
+    "gas-blob": "56e4876b78a6106e0d246eceee260b829e2172ca3f504e9062a5a8c804a4cb53"
+  },
+  "build_job": "613394",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "d2adaec331bb311b12f94026e84f53d61ecfbe6b",
+  "runs": {
+    "guide-minus-16": {
+      "archived_sha256": "681cfb1ec5686654aacfa8648284665f79995ef11ba16cfaede49c440cc4c407",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --projected guide minus 16 32 --surface record.faces --work work.txt > solver.txt && timeout 1800 python3 -B audit.py guide minus 16 32 solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "e806932c0b97a3080d8e7279d41c7971b6bbff63031715e9f7f7a9760c872e74",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:19:49 PM UTC 2026",
+      "group": "cp28a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "56e4876b78a6106e0d246eceee260b829e2172ca3f504e9062a5a8c804a4cb53",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cp28a-guide-minus-16.1",
+      "output_sha256": "681cfb1ec5686654aacfa8648284665f79995ef11ba16cfaede49c440cc4c407",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:19:21 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-minus-8": {
+      "archived_sha256": "f28ac5603fdd92d19d14a05a0e793413b24ee1fbc348ee67604ff47ae8f7642d",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --projected guide minus 8 32 --surface record.faces --work work.txt > solver.txt && timeout 1800 python3 -B audit.py guide minus 8 32 solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "37c8c969f3afed8dd7788497536585e9b379639147a3e2d76fcca671648c7f2e",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:19:34 PM UTC 2026",
+      "group": "cp28a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "56e4876b78a6106e0d246eceee260b829e2172ca3f504e9062a5a8c804a4cb53",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cp28a-guide-minus-8.1",
+      "output_sha256": "f28ac5603fdd92d19d14a05a0e793413b24ee1fbc348ee67604ff47ae8f7642d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:19:31 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-plus-16": {
+      "archived_sha256": "ae5c1b092205035c08e5e7111fd018e44604ac6fed3668c43e59d0c8fa14c162",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --projected guide plus 16 32 --surface record.faces --work work.txt > solver.txt && timeout 1800 python3 -B audit.py guide plus 16 32 solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "b417061c2630b254c324c9f8791453c441ed6751bfe448f7ad1486be75167b35",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:19:48 PM UTC 2026",
+      "group": "cp28a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "56e4876b78a6106e0d246eceee260b829e2172ca3f504e9062a5a8c804a4cb53",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cp28a-guide-plus-16.1",
+      "output_sha256": "ae5c1b092205035c08e5e7111fd018e44604ac6fed3668c43e59d0c8fa14c162",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:19:19 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-plus-8": {
+      "archived_sha256": "de262744dbfb61841c3fa207708020e9e34f82f49e78cd5d5c5872597ac140d2",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --projected guide plus 8 32 --surface record.faces --work work.txt > solver.txt && timeout 1800 python3 -B audit.py guide plus 8 32 solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "90b3ccd99ee486fe1cbf9fc1b9ca76fe50d38e453011fffe3c48236de6bc4838",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:19:28 PM UTC 2026",
+      "group": "cp28a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "56e4876b78a6106e0d246eceee260b829e2172ca3f504e9062a5a8c804a4cb53",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cp28a-guide-plus-8.1",
+      "output_sha256": "de262744dbfb61841c3fa207708020e9e34f82f49e78cd5d5c5872597ac140d2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:19:25 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-minus-16": {
+      "archived_sha256": "f26d313a7c97be0ab5dcfd7c2c2663177d49615f344d9ca709ccbc6bf470bb01",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --projected zero minus 16 32 --surface record.faces --work work.txt > solver.txt && timeout 1800 python3 -B audit.py zero minus 16 32 solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "26129e4f4411127f2779b6471eed223a01a062d28b8c134eeb51b21838fcd41a",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:19:56 PM UTC 2026",
+      "group": "cp28a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "56e4876b78a6106e0d246eceee260b829e2172ca3f504e9062a5a8c804a4cb53",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cp28a-zero-minus-16.1",
+      "output_sha256": "f26d313a7c97be0ab5dcfd7c2c2663177d49615f344d9ca709ccbc6bf470bb01",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:19:27 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-minus-8": {
+      "archived_sha256": "3ef4f264a66356ca573e7a554382149808088fdaa1c58fb7460807d7a55c7b89",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --projected zero minus 8 32 --surface record.faces --work work.txt > solver.txt && timeout 1800 python3 -B audit.py zero minus 8 32 solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "9e03e0291d94653f96a3d5782f57b88c8eb84486c3613ab77cafbfb439d29017",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:19:26 PM UTC 2026",
+      "group": "cp28a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "56e4876b78a6106e0d246eceee260b829e2172ca3f504e9062a5a8c804a4cb53",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cp28a-zero-minus-8.1",
+      "output_sha256": "3ef4f264a66356ca573e7a554382149808088fdaa1c58fb7460807d7a55c7b89",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:19:23 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-plus-16": {
+      "archived_sha256": "fb002d6a15d27a219bcc039069690b08e7379e7c5048c42983988beca06a23ff",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --projected zero plus 16 32 --surface record.faces --work work.txt > solver.txt && timeout 1800 python3 -B audit.py zero plus 16 32 solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "39f023e5d2cbd02d8d94218b1f10d98ebaac3b0cf27c80fe47b46588b8c6fdef",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:20:01 PM UTC 2026",
+      "group": "cp28a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "56e4876b78a6106e0d246eceee260b829e2172ca3f504e9062a5a8c804a4cb53",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cp28a-zero-plus-16.1",
+      "output_sha256": "fb002d6a15d27a219bcc039069690b08e7379e7c5048c42983988beca06a23ff",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:19:33 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-plus-8": {
+      "archived_sha256": "53f40b556842a1921c494c219e3ca1c9ed43b14014140f51378a4baa17317b40",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 1800 ./solver --projected zero plus 8 32 --surface record.faces --work work.txt > solver.txt && timeout 1800 python3 -B audit.py zero plus 8 32 solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "88d6ebd364ee55566912d67cfd6b5bcc6e31715161f879394ae1ab9b182da56b",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:19:32 PM UTC 2026",
+      "group": "cp28a",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "56e4876b78a6106e0d246eceee260b829e2172ca3f504e9062a5a8c804a4cb53",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cp28a-zero-plus-8.1",
+      "output_sha256": "53f40b556842a1921c494c219e3ca1c9ed43b14014140f51378a4baa17317b40",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:19:29 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "3b19e65e164f567c613fd1f6bdf0a272802d42ec45d6f1d650f78340ad4a03f4"
+}

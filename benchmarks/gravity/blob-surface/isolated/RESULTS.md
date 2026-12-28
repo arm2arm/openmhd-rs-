@@ -8,6 +8,11 @@ energy budget below 5.50 × 10⁻¹² across all eight histories using it.
 **The entropy fell on both grids.** The energy result alone gives
 no reason to adopt this source for adiabatic collapse.
 
+The [subsequent torque measurements](torque/RESULTS.md) use the
+kinetic rule on the same initial conditions. A separate
+[projected kick experiment](projected/RESULTS.md) changes the closing
+impulse and measures its impact on the dynamics.
+
 ## Energy and heat
 
 These are the positive-spin magnetic cases through t = 1/8.

@@ -1,0 +1,735 @@
+{
+  "binaries": {
+    "gas-blob-tests": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+  },
+  "build_job": "613394",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "d2adaec331bb311b12f94026e84f53d61ecfbe6b",
+  "runs": {
+    "finite_cube_has_no_periodic_images_or_self_force": {
+      "archived_sha256": "1cb8f574b7fbf046edf0bd24790ec8b0a81121a18c1b6244e72c6632562067db",
+      "args": [
+        "./solver",
+        "isolated::tests::finite_cube_has_no_periodic_images_or_self_force",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "82d11528a35f63a8711963d2f3472fbe991b6e0e6176ee21d2d799c506f2b040",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:02 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-finite-cube-has-no-periodic-images-or-self-force.1",
+      "output_sha256": "f5fa3738dced3f8ac33ddf7ddd885a0b97812783065cce512fcdf4c137c36bed",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:01 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "fixed_mhd_impulse_preserves_field_pressure_and_restart": {
+      "archived_sha256": "c38618978a8d050e94a27b94f32838e75d25b250c4bd5f3e6fc444ca94ec959d",
+      "args": [
+        "./solver",
+        "tests::fixed_mhd_impulse_preserves_field_pressure_and_restart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "33540c7d5732607da7b6f181471590248defb0f07fe3ddc3ea5fcd6e171312cc",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:25 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-fixed-mhd-impulse-preserves-field-pressure-and-restart.1",
+      "output_sha256": "d1634f93e29279c6c856706eb353985b80bf9a33f24e58128ea1312ac2bee34b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:25 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "gas_kick_is_atomic_and_preserves_thermal_state": {
+      "archived_sha256": "c677d28bc5b198081047e3950915159846d30a58496c2b57f0df9670886cfc66",
+      "args": [
+        "./solver",
+        "tests::gas_kick_is_atomic_and_preserves_thermal_state",
+        "--exact",
+        "--nocapture",
+        "--ignored"
+      ],
+      "command_sha256": "da6bad90f2c00cec8168963a110d61d3abba56d402a1d3db0b05aa32de59fe62",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:17:58 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-gas-kick-is-atomic-and-preserves-thermal-state.1",
+      "output_sha256": "8321ea82a208d047338fd7cbd276a32c3281009f864edb254ac97b3de3e88307",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:17:57 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "heun_work_closes_the_pair_energy": {
+      "archived_sha256": "817eac4ffa93b32b315750c37669200b2fdd33d941dcb0da3dc892a8a4ca526a",
+      "args": [
+        "./solver",
+        "isolated::tests::heun_work_closes_the_pair_energy",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "2ac22f0f3707b9f79f0c9ccecd38cfa8be72f3fc062fa54089a7010adf0cd8d9",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:36 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-heun-work-closes-the-pair-energy.1",
+      "output_sha256": "60bba23c8f237cbd6bf6c40804a8b78ea37a69189e1c9eabda215c2c0b70b34b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:35 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "initial_frame_records_every_cell_and_its_density": {
+      "archived_sha256": "be1a1286329ae2f3f1ac50036c557484dbd2541966ffc0adb0a97716fd67d2a6",
+      "args": [
+        "./solver",
+        "tests::initial_frame_records_every_cell_and_its_density",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "55268a4f42a01916b13e913aa28b550f68cc822073f2e6b9cd78c3abef55da0e",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:13 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-initial-frame-records-every-cell-and-its-density.1",
+      "output_sha256": "22687b6706a34ba7b51b7d3b91e9585188bf4202c66f0df3d7c93e754db8938b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:13 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "isolated_options_are_closed": {
+      "archived_sha256": "db828ff8e14f7d976b820b7bf55a9028091917dd7bb4593d11217c9b2114249c",
+      "args": [
+        "./solver",
+        "isolated::tests::isolated_options_are_closed",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "87aced2b0248e2ac2b16a60279b3ac833ca187399fb67f51183715c6bfd1c351",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:14 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-isolated-options-are-closed.1",
+      "output_sha256": "b51f45f893809d300baac494019de295080093719d655c46e4066ce1981d9ac1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:14 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "ledger_preserves_the_kicked_magnetic_step": {
+      "archived_sha256": "157e88e35d9b12b007b918248ea4a08218d77865aeeaa5895f54307eb9eaadf7",
+      "args": [
+        "./solver",
+        "surface::tests::ledger_preserves_the_kicked_magnetic_step",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "fdbaa83bbb60d11cb63e0039235ddd1d20b728c08a55d8710e97b6db07332e58",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:21 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-ledger-preserves-the-kicked-magnetic-step.1",
+      "output_sha256": "bac3ea2f57d30a192c3bdf0874716626a0b887bcef0ea031ef7eab50852c20c5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:21 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "magnetic_step_exchanges_gas_and_potential_energy": {
+      "archived_sha256": "82e48e98f1f456b753cc5357f7cbf04798dda48e877844c7d524d2c4ce7849bc",
+      "args": [
+        "./solver",
+        "isolated::tests::magnetic_step_exchanges_gas_and_potential_energy",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "08e056b7af5213bf39f0ee898c6340ab0fd96f1f4a05f75231c197b6da6dc8e3",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:46 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-magnetic-step-exchanges-gas-and-potential-energy.1",
+      "output_sha256": "20e4a630ff76ac982e5d68dc30c0eb17fa7958f26e97fdd8dabe61fa384c297b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:46 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "projected_impulse_keeps_the_raw_field_and_matches_pair_energy": {
+      "archived_sha256": "3794a2b3da7083c009890ee77097821de9dc37271bed5b81763c0ec508ec486f",
+      "args": [
+        "./solver",
+        "isolated::projected::tests::projected_impulse_keeps_the_raw_field_and_matches_pair_energy",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3b693ba7e510b2f1ca63ed59c83de2d87b00bf36231111dcaa58945d9b498f50",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:06 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-projected-impulse-keeps-the-raw-field-and-matches-pair-energy.1",
+      "output_sha256": "c68d5ed61658c2dfef7bbb362b6f99b969db34c1184608106176a89a82222cf9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:06 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "projected_options_keep_legacy_work_separate": {
+      "archived_sha256": "66f66831a9799240269a2592f9e60b590d2199699a8f6c1df9706e1be04045e2",
+      "args": [
+        "./solver",
+        "isolated::projected::tests::projected_options_keep_legacy_work_separate",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "637d28f69d6f24891644533a31be4060f2aaa616c5d1ea069b564635d6d844bb",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:44 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-projected-options-keep-legacy-work-separate.1",
+      "output_sha256": "8f5ddf8720c49d1db0b6df8b7ba42483a83b463c52eb2073b185fa663aaa8d2a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:43 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "projected_root_keeps_small_work_and_identity": {
+      "archived_sha256": "3cb130be700e910f1e0089ef2ae43ad4d02e1e5f3e330ba270bd83238efe2736",
+      "args": [
+        "./solver",
+        "isolated::projected::tests::projected_root_keeps_small_work_and_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c18f7ffec7303430f4461b58485b0a7bd7d55de5ca711cbc67246dfc52ae7d80",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:27 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-projected-root-keeps-small-work-and-identity.1",
+      "output_sha256": "bdef95ed38452fdcf9dcdcec2db69202d9829eeae024a59794c744881ed72750",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:27 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "projected_root_rejects_unsupported_work": {
+      "archived_sha256": "9316b6fd7346008b6dd606db358c394ed8769a02ec05298c420e0da2fae769cc",
+      "args": [
+        "./solver",
+        "isolated::projected::tests::projected_root_rejects_unsupported_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "793f4ecd54cc3df78e05952a82375e09b8780db8154df978fe36e0fa21e49dd0",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:04 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-projected-root-rejects-unsupported-work.1",
+      "output_sha256": "c1c1d842e9f764601973cb125481902c9b4bf925cba9209bd266fc0cb6c56736",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:04 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_grid_headers_follow_resolution_and_clock": {
+      "archived_sha256": "a461d0f774a3561da3b688da8c40d2b2b1aec55c5b1ce26c81cece6ab9e98f35",
+      "args": [
+        "./solver",
+        "surface::tests::spin_grid_headers_follow_resolution_and_clock",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "fec3e0f709c0dc73f9d981680f6885655ba9fda367818d9766fe23024cf66337",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:34 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-spin-grid-headers-follow-resolution-and-clock.1",
+      "output_sha256": "f08265bb143ab75abfdd2c6195fce1b2d85865a69e14dd338fcc309940448581",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:33 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_grid_preserves_legacy_and_fixed_endpoint": {
+      "archived_sha256": "c4350d51be41641f5be919780025eab6dc5d03fe40190309c4eaab5589dcc5ee",
+      "args": [
+        "./solver",
+        "tests::spin_grid_preserves_legacy_and_fixed_endpoint",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "6be1dcc7a0a568f87806de72c067133727ddd3d66319dc524da3a7091a2f98c9",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:29 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-spin-grid-preserves-legacy-and-fixed-endpoint.1",
+      "output_sha256": "d41d0c1083585b6862363993943ca2b1565a7b55fd887c4ea594bbf72ae1dc48",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:29 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_grid_rejects_invalid_requests": {
+      "archived_sha256": "9e89532e8f8a6ef8f52bd6a1cf84518f32e620776b541b700c3c3411804a3013",
+      "args": [
+        "./solver",
+        "tests::spin_grid_rejects_invalid_requests",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "56b10632c17f591abfd43823d8a740aad23868ed0ec5612b6bbb15ca512cd366",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:40 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-spin-grid-rejects-invalid-requests.1",
+      "output_sha256": "c715fc7a40603d5a7b859b65c05601c54214f3e245704006b4ad1829e87b7201",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:40 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_headers_keep_legacy_baseline": {
+      "archived_sha256": "755f27b6e851288dc6f7ce091a535cba03f997f0433ac8873dccb601703707f2",
+      "args": [
+        "./solver",
+        "surface::tests::spin_headers_keep_legacy_baseline",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "fdeefed30de48ed3e2bcd198016da338519b3f625d627fa1735453e8753b6b0b",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:42 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-spin-headers-keep-legacy-baseline.1",
+      "output_sha256": "e254bad036b543faab0ad9c807a601fb2aabd7893fb22dfb3de3256f3d905206",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:41 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_pair_preserves_blob_density_pressure_and_guide": {
+      "archived_sha256": "5d7462cd37f043a885fd15f100e2048f49210580c5aa9cc86311053165d2440f",
+      "args": [
+        "./solver",
+        "tests::spin_pair_preserves_blob_density_pressure_and_guide",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "1aa736d40c3ec8021162dcb42c21dba0bbd56c1b4c314f4fa1d5674ee7d71393",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:11 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-spin-pair-preserves-blob-density-pressure-and-guide.1",
+      "output_sha256": "a3ca931bcd5677e947906805a420a5ced812bdd1cb9572a2c6b769a0831402a3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:11 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_pair_reverses_angular_momentum_without_bulk_motion": {
+      "archived_sha256": "0e05374bc651db038ef89e71995460adec04d5c44dcc0bb2eba4cafb4130a6f0",
+      "args": [
+        "./solver",
+        "tests::spin_pair_reverses_angular_momentum_without_bulk_motion",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "caddf229275b479459433c9b64455f523135bc807c1dffc2aa31b27aba7a59f4",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:08 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-spin-pair-reverses-angular-momentum-without-bulk-motion.1",
+      "output_sha256": "f35caca808c81d3d0bff7aab77db39ed5e488ca811940d582ca6421745e4ee0e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:08 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_zero_headers_are_distinct": {
+      "archived_sha256": "fd12499d73c42ce6a55b9e9f5c68eb016e25eb731ffad0697a447928091da2ea",
+      "args": [
+        "./solver",
+        "surface::tests::spin_zero_headers_are_distinct",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e02e2ae00920eb786776927049b19ddc1fe972471e729f597dadd1ffec0c4ff5",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:37 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-spin-zero-headers-are-distinct.1",
+      "output_sha256": "71ef0b674d0e07aeb5eca5831f74f116a8e0f4ae7164a5008f2b3a080382d10b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:37 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_zero_matches_rotating_material": {
+      "archived_sha256": "0688eb3e28f8cf79c19e1d3303cad0b614ed3edd4c311fe9618bd230c3b5c25e",
+      "args": [
+        "./solver",
+        "tests::spin_zero_matches_rotating_material",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "10c4002bd12f1a0c15a5977def07d055141c5ba334d94dd1467186072da01875",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:31 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-spin-zero-matches-rotating-material.1",
+      "output_sha256": "71585bcea7a0062ae5af5bdc5ae23376a28abe6056129d68fb7e60062afd092e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:31 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_zero_restricts_grid_and_clock": {
+      "archived_sha256": "6d2c73849b01ef3731cc9188ee73f0649c1bd07e70c60ab0513f8928a6d1496e",
+      "args": [
+        "./solver",
+        "tests::spin_zero_restricts_grid_and_clock",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f5ecfdc57a95bcad3f0134eefb349095f2afc233ae765a3308962ccbae7e04c4",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:19 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-spin-zero-restricts-grid-and-clock.1",
+      "output_sha256": "966722a6d5999e03a96431aa384429caa929fef7660ab9c858790f15bbbeed1b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:19 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "torque_files_are_exclusive": {
+      "archived_sha256": "1277c0a880d479a6a7b1636a94835cceac4002b1ca1809e7b77febd59195fc6f",
+      "args": [
+        "./solver",
+        "isolated::torque::tests::torque_files_are_exclusive",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "575e375096915fc5ab18d4a6c48cfb59c454ecb794ca11e8977c8be5f9d282f8",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:16 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-torque-files-are-exclusive.1",
+      "output_sha256": "5a3689d18327c8d246c31f31e4374fafe029dc2c32de248c55f62406c4d26d0f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:16 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "torque_ledger_preserves_kinetic_step": {
+      "archived_sha256": "ffd79948b63a0f31bff7d7c7f2c4d856738af6ef7fccb8b299f36b6d20afebfc",
+      "args": [
+        "./solver",
+        "isolated::torque::tests::torque_ledger_preserves_kinetic_step",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e6c0f94e7a1a76e9d79c2126352b3db43884d2dd0bbeda479faa361d00b3ed38",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:00 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-torque-ledger-preserves-kinetic-step.1",
+      "output_sha256": "f37808b91b24ee78f367f25990685f4b98d953230460c67397775e1d2e93eb8c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:17:59 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "torque_options_are_closed": {
+      "archived_sha256": "0e79666b9b68198c87f8465634688697fd6b7482cf4d53d52c85bce1ceafb99b",
+      "args": [
+        "./solver",
+        "isolated::torque::tests::torque_options_are_closed",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c332c19f576383173e4c0575cd7c27ccba2f3c2889b74a5e7809cc7a5ca3c8e2",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:18:23 PM UTC 2026",
+      "group": "cp28r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d2bd3a33d76ce0fc869fd61469d4c6f4849d8a76951e780503b3e356f25b370e"
+      },
+      "memory": "2Gi",
+      "name": "om26-cp28r-torque-options-are-closed.1",
+      "output_sha256": "5dbb09e258c5789ba98c9a76dae51c4fdf02014918024cd2ebfc80b42fa0bbd0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:18:23 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "3b19e65e164f567c613fd1f6bdf0a272802d42ec45d6f1d650f78340ad4a03f4"
+}

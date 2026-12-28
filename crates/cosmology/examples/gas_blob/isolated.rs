@@ -1,5 +1,5 @@
 //! Fixed periodic gas with the isolated gravity of all centroid masses.
-//! Compare ordinary kinetic kicks and a conservative face-work coupling.
+//! Compare kinetic kicks, face work and an experimental impulse projection.
 use super::*;
 use cosmology::{ShortForces, isolated_share_with_lanes};
 use mhd_vector_pot::moving3::{
@@ -9,6 +9,8 @@ use mhd_vector_pot::moving3::{
 use moving_mesh::three_d::FaceKey3;
 use std::{collections::BTreeMap, fs::File, num::NonZeroUsize};
 
+#[path = "isolated/projected.rs"]
+mod projected;
 #[path = "isolated/torque.rs"]
 mod torque;
 
@@ -20,6 +22,7 @@ const USAGE: &str =
 enum Rule {
     Kinetic,
     Face,
+    Projected,
 }
 
 struct Options<'a> {
@@ -53,22 +56,22 @@ fn parse(args: &[String]) -> Result<Options<'_>> {
     {
         return Err(USAGE.into());
     }
+    let rule = match rule.as_str() {
+        "kinetic" => Rule::Kinetic,
+        "face" => Rule::Face,
+        _ => return Err(USAGE.into()),
+    };
     options(rule, seed, spin, side, surface, work)
 }
 
 fn options<'a>(
-    rule: &str,
+    rule: Rule,
     seed: &str,
     spin: &str,
     side: &str,
     surface: &'a str,
     work: &'a str,
 ) -> Result<Options<'a>> {
-    let rule = match rule {
-        "kinetic" => Rule::Kinetic,
-        "face" => Rule::Face,
-        _ => return Err(USAGE.into()),
-    };
     let seed = match seed {
         "guide" => Seed::Guide,
         "zero" => Seed::ZeroMhd,
@@ -82,6 +85,7 @@ fn options<'a>(
     let side = match side {
         "8" => 8,
         "16" => 16,
+        "32" if rule == Rule::Projected => 32,
         _ => return Err(USAGE.into()),
     };
     Ok(Options {
@@ -95,8 +99,19 @@ fn options<'a>(
 }
 
 fn pairs(points: &[ComovingParticle]) -> Result<ShortForces> {
+    // Keep the original accumulation order on the two reference grids.
+    // The finer projected grid fixes the reduction independently of Rayon.
+    let lanes = if points.len() == 32_usize.pow(3) {
+        projected::FINE_LANES
+    } else {
+        NonZeroUsize::MIN
+    };
+    pairs_with_lanes(points, lanes)
+}
+
+fn pairs_with_lanes(points: &[ComovingParticle], lanes: NonZeroUsize) -> Result<ShortForces> {
     let one = NonZeroUsize::MIN;
-    let field = isolated_share_with_lanes(points, G, EPS, 0., 0, one, one)?;
+    let field = isolated_share_with_lanes(points, G, EPS, 0., 0, one, lanes)?;
     let n = points.len() as u64;
     let expected = n * (n - 1) / 2;
     if field.exact_pairs != expected
@@ -189,6 +204,7 @@ struct Accepted {
     report: StepReport3,
     ledger: HeunFaceLedger3,
     momentum: Option<HeunMomentumLedger3>,
+    multiplier: Option<f64>,
 }
 
 fn advance(
@@ -232,12 +248,23 @@ fn advance(
             .collect::<Vec<_>>()
     });
     let mut closing = vec![0.; opening.len()];
-    budget.source(
-        gas,
-        &field.acceleration,
-        supplied.as_deref(),
-        Some(&mut closing),
-    )?;
+    // Keep the true direct field for the next opening kick and the audit.
+    // Only the projected experiment changes the closing impulse.
+    let projected = if rule == Rule::Projected {
+        let target = face.iter().sum::<f64>() - opening.iter().sum::<f64>();
+        Some(projected::closing(
+            gas.cells(),
+            &field.acceleration,
+            dt / 2.,
+            target,
+        )?)
+    } else {
+        None
+    };
+    let acceleration = projected
+        .as_ref()
+        .map_or(field.acceleration.as_slice(), |(_, g)| g);
+    budget.source(gas, acceleration, supplied.as_deref(), Some(&mut closing))?;
     let work = Work {
         opening,
         closing,
@@ -249,12 +276,19 @@ fn advance(
         report,
         ledger,
         momentum,
+        multiplier: projected.map(|(scale, _)| scale),
     })
 }
 
 pub(super) fn run(args: &[String]) -> Result<()> {
     let opts = parse(args)?;
     evolve(opts, &args[..3].join(" "), None)
+}
+
+pub(super) fn run_projected(args: &[String]) -> Result<()> {
+    let opts = projected::parse(args)?;
+    torque::check_paths([opts.surface, opts.work])?;
+    evolve(opts, &format!("projected {} {}", args[0], args[1]), None)
 }
 
 pub(super) fn run_torque(args: &[String]) -> Result<()> {
@@ -296,9 +330,14 @@ fn evolve(opts: Options<'_>, label: &str, momentum: Option<&str>) -> Result<()> 
     let mut trace = momentum
         .map(|path| torque::create(path, label, grid))
         .transpose()?;
+    let header = if opts.rule == Rule::Projected {
+        "PROJECTED_V1"
+    } else {
+        "ISOLATED_V1"
+    };
     writeln!(
         out,
-        "ISOLATED_V1 {} {} {} {:.17e} {EPS:.17e}",
+        "{header} {} {} {} {:.17e} {EPS:.17e}",
         label,
         grid.side,
         grid.steps,
@@ -318,6 +357,9 @@ fn evolve(opts: Options<'_>, label: &str, momentum: Option<&str>) -> Result<()> 
             )?;
         }
         surface.frame(j, &gas, &next.field.acceleration)?;
+        if let Some(scale) = next.multiplier {
+            writeln!(out, "SCALE {j} {scale:.17e}")?;
+        }
         next.work.write(&mut out, j, gas.time(), &next.field)?;
         old = next.field;
     }

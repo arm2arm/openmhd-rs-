@@ -1,0 +1,6 @@
+test_orthogonal_edges (__main__.Seam.test_orthogonal_edges) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
