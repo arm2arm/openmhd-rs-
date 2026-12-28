@@ -847,8 +847,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 
 On 26 December the [64³ timing campaign](../benchmarks/m2/shared-solve/README.md#measured-time-for-eight-steps)
 measured 476.1 s on one node and 157.5 s on eight with projection reuse. On 28 December
-the same interval took 450.7 s and 125.4 s, after the processes stopped repeating part of the mesh
-and sweep work. In 23 runs
+the same interval took 376.1 s and 114.1 s, after the processes stopped repeating part of the mesh
+and sweep work and the solve took its directions in single precision. In 29 runs
 the printed magnetic diagnostics matched across builds and profiles. Checkpoint
 equality holds within each build and profile. The swept-volume graph solve is
 faster but remains replicated, and this 64-plane test uses at most 64 ranks.

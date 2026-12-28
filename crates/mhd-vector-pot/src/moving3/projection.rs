@@ -9,6 +9,7 @@ mod divided;
 pub(super) use columns::ColumnExchange;
 mod distributed;
 mod lattice;
+mod light;
 mod one_pass;
 mod retained;
 pub(super) use retained::Retained;
@@ -487,8 +488,12 @@ impl ScreenedCurl {
     }
     /// Add the screen to the column sums `y` of the normal product.
     fn screened(&self, x: &[Vec3], i: usize, y: Vec3) -> Vec3 {
+        self.screened_value(x[i], i, y)
+    }
+    /// As [`Self::screened`] for the value `x` of cell `i`.
+    fn screened_value(&self, x: Vec3, i: usize, y: Vec3) -> Vec3 {
         let scale = self.screen_scales.as_ref().map_or(1., |scales| scales[i]);
-        std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[i][k])
+        std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[k])
     }
     fn normal_into(&self, x: &[Vec3], weighted: &mut [Vec3], output: &mut [Vec3]) {
         parallel::fill_indexed(weighted, CELL_GRAIN, |i| {
@@ -680,6 +685,11 @@ pub(super) trait Normal {
     fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
     fn adjoint(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
     fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()>;
+    /// The normal product in single precision for `x` of about the norm
+    /// `size`, the same number for all processes. `false` if there is none.
+    fn apply_light(&self, _x: &[Vec3], _size: f64, _out: &mut [Vec3]) -> Result<bool> {
+        Ok(false)
+    }
     fn check(&self, valid: bool) -> Result<bool>;
     fn residual_norm(
         &self,
@@ -885,8 +895,14 @@ pub(super) trait Normal {
         };
         self.precondition_into(&r, size, &mut p)?;
         let mut rz = self.product(&r, &p)?;
+        // About the norm of p, and the last residual of the complete product.
+        let (mut length, mut measured) = (rz / size, size);
+        let mut light = true;
         for iterations in 1..=24 * self.screen().rows.len() {
-            self.apply_normal(&p, &mut weighted, &mut hp)?;
+            light = light && self.apply_light(&p, length, &mut hp)?;
+            if !light {
+                self.apply_normal(&p, &mut weighted, &mut hp)?;
+            }
             let curvature = self.product(&p, &hp)?;
             if !(curvature.is_finite() && curvature > 0. && rz.is_finite() && rz > 0.) {
                 return Err("invalid screened induction curvature".into());
@@ -897,18 +913,23 @@ pub(super) trait Normal {
             self.precondition_into(&r, size, &mut z)?;
             let [square, next] = self.products([(&r, &r), (&r, &z)])?;
             size = square.sqrt();
-            if size <= SOLVE_TOLERANCE * scale {
+            let done = size <= SOLVE_TOLERANCE * scale;
+            if done || (light && size <= light::FALL * measured) {
                 let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / scale;
-                if !true_residual.is_finite() || true_residual > 1e-9 {
+                if !true_residual.is_finite() || (done && !light && true_residual > 1e-9) {
                     return Err("screened induction true residual exceeds tolerance".into());
                 }
-                if self.screen().require_true_residual && true_residual > SOLVE_TOLERANCE {
+                let strict = light || self.screen().require_true_residual;
+                if strict && true_residual > SOLVE_TOLERANCE {
                     // Recursive CG residuals can round below the target
                     // before the recomputed residual does. Restart from b-Hx.
                     r.copy_from_slice(&hp);
+                    // Without the expected fall single precision is no help.
+                    light = light && true_residual * scale <= 10. * size;
                     size = true_residual * scale;
                     self.precondition_into(&r, size, &mut p)?;
                     rz = self.product(&r, &p)?;
+                    (length, measured) = (rz / size, size);
                     continue;
                 }
                 return Ok((
@@ -921,6 +942,7 @@ pub(super) trait Normal {
                 ));
             }
             let ratio = next / rz;
+            length = next / size + ratio * length;
             parallel::update_indexed(&mut p, VECTOR_GRAIN, |i, p| *p = axpy(z[i], ratio, *p));
             rz = next;
         }

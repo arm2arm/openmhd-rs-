@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 FILE = Path(__file__).with_name("intervals.tsv")
-REVISIONS = ("0d36366c", "f59d86e0", "b623293e", "46d5e717")
+REVISIONS = ("0d36366c", "f59d86e0", "b623293e", "46d5e717", "44a870d1", "44a870d1v3")
 PROFILES = ("lattice", "reuse")
 COLUMNS = ["revision", "profile", "nodes", "iterations", "seconds", "sha256", "start", "end"]
 
@@ -56,6 +56,8 @@ def main():
     expected.update((REVISIONS[0], "lattice", n) for n in (2, 8))
     expected.update((REVISIONS[3], "reuse", n) for n in (1, 2, 4, 8))
     expected.add((REVISIONS[3], "lattice", 8))
+    expected.update((REVISIONS[4], "reuse", n) for n in (1, 2, 4, 8))
+    expected.update((REVISIONS[5], "reuse", n) for n in (1, 8))
     if data.keys() != expected:
         raise ValueError(f"unexpected or missing runs {expected ^ data.keys()}")
     print("| Revision | Profile | Iterations | 1 node | 2 nodes | 4 nodes | 8 nodes |")
