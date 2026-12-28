@@ -127,8 +127,28 @@ Run at `988604dd7`, with cells split by position ([thermal-48.txt](settled/therm
 | 5.00 | 3,020,672 | 40.6 / 273 | 0.0997 | 0.0060 | 11.0% | 31 | **no** |
 
 Every failed fit has more than 256 neighbours. The energy ratio stays between 0.966 and 0.982,
-the divergence below 0.045, and the mass to 5·10⁻¹⁵. The kinetic run also fails, first at
-3.45 Myr with two such fits. Its vector error falls. Its table follows when it has ended.
+the divergence below 0.045, and the mass to 5·10⁻¹⁵.
+
+**The kinetic run also reached 5 Myr and does not pass** ([kinetic-48.txt](settled/kinetic-48.txt)).
+Its vector error falls, but in five of the last six checks one to five fits have more than 256 neighbours.
+
+| Time (Myr) | Cells | Mean / largest (pc) | Peak (μG) | Magnetic / gas pressure | Vector error | Failed fits | Pass |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0.00 | 2,658,917 | 43.7 / 62 | 0.0997 | 0.0003 | 7.4% | 0 | yes |
+| 0.55 | 2,677,843 | 43.6 / 69 | 0.0997 | 0.0004 | 7.3% | 0 | yes |
+| 1.12 | 2,718,937 | 43.5 / 90 | 0.0997 | 0.0005 | 7.2% | 0 | yes |
+| 1.70 | 2,763,923 | 43.2 / 102 | 0.0997 | 0.0008 | 7.1% | 0 | yes |
+| 2.18 | 2,804,545 | 43.0 / 123 | 0.0997 | 0.0011 | 7.0% | 0 | yes |
+| 2.63 | 2,839,976 | 42.8 / 139 | 0.0997 | 0.0020 | 6.9% | 0 | yes |
+| 3.09 | 2,871,591 | 42.6 / 156 | 0.0997 | 0.0017 | 6.9% | 0 | yes |
+| 3.45 | 2,900,715 | 42.4 / 145 | 0.0997 | 0.0025 | 6.9% | 2 | **no** |
+| 3.77 | 2,928,041 | 42.3 / 166 | 0.0997 | 0.0018 | 6.9% | 0 | yes |
+| 4.08 | 2,953,484 | 42.1 / 165 | 0.0997 | 0.0038 | 6.8% | 1 | **no** |
+| 4.41 | 2,978,156 | 42.0 / 134 | 0.0997 | 0.0029 | 6.8% | 2 | **no** |
+| 4.71 | 3,002,603 | 41.8 / 154 | 0.0997 | 0.0022 | 6.7% | 5 | **no** |
+| 5.00 | 3,026,469 | 41.7 / 138 | 0.0997 | 0.0113 | 6.7% | 5 | **no** |
+
+So 48 pc does not pass in either model.
 
 ### Where the error is
 
@@ -153,3 +173,14 @@ per pc of distance (`Finest::growth`), so a cell 1 kpc away may have 298 pc and 
 before it arrives. Inside, the limit is the same. The limits of the checks and the
 rule for the decision do not change. Both sizes run again in both models from the unrefined states at
 100 Myr. The results above stay as they are.
+
+The trial with 100 pc cells, again never meant to pass, at `5626b0726`
+([thermal-100-graded.txt](settled/thermal-100-graded.txt)):
+
+| Outside the region | Largest cell, start → 5 Myr (pc) | Vector error, start → 5 Myr | Cells at 5 Myr |
+| --- | --- | --- | ---: |
+| No limit, largest first | 101 → 251 | 26.2% → 27.5% | 371,742 |
+| Limit grows with distance | 100 → 217 | 21.9% → 20.8% | 760,684 |
+
+The error no longer rises. Cells above the limit still arrive near the axis, so the change makes
+the problem smaller and does not remove it. It costs twice the cells at this size.
