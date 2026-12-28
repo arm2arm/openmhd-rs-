@@ -4428,3 +4428,11 @@ This answered the offer to open a small pull request with the second wall review
 **22:05 UTC · Codex in Orca (user)**
 
 > ok now commit prompt.md to main and delete the merged branch
+
+**22:14 UTC · Codex in Orca (user)**
+
+> ok now which branches are left and can we delete more?
+
+**22:22 UTC · Codex in Orca (user)**
+
+> ok delete the 7 fully merged branches and commit prompt.md to main
