@@ -164,3 +164,34 @@ through faces and no field.
 limits hold after every one of the eight steps.** No constant of the rule may be
 changed after the run without saying so. A pass would cover about 1 Myr, much less
 than one rotation, and would not cover merging.
+
+### Result, 28 December 2026
+
+**The run passes all eight steps, but it covers only 0.33 Myr.** It used
+`8e66321e8` on a cluster node with 24 threads. The output is
+[columns.txt](moved/columns.txt).
+
+| | Present steering | Layered | No steering | Columns |
+| --- | ---: | ---: | ---: | ---: |
+| Bad cells at step 8 | 156,331 | 4,197 | 765 | 0 |
+| Peak at step 8 (μG) | 2.263 | 0.462 | 0.273 | 0.0998 |
+| Vector error at step 8 | 24.7% | 3.9% | 3.4% | 3.1% |
+| Time at step 8 (Myr) | 0.56 | 0.81 | 1.15 | 0.33 |
+| First failed check (Myr) | 0.17 | 0.52 | 1.15 | none |
+
+At equal times this beats only the present steering. The layered rule and the run
+without steering also still passed at 0.33 Myr. The eight steps therefore do not
+show that the columns last longer than those two.
+
+The steps are shorter because the gas above the disc does not turn with it. More than
+150 pc from the middle plane and within 5 kpc of the centre, this gas slides past
+the columns at up to 207 km/s, and the time step has to resolve that. It was
+0.049 Myr at first and 0.035 Myr at step 8. Without steering it grew to 0.19 Myr.
+
+## The columns for a longer time
+
+**Registered 28 December 2026 before the run.** `moved_columns_longer` continues
+from the same start with the same rule and limits. It applies the limits at every
+fourth step until 3 Myr, or until the first failure. **It passes if they hold at every
+check until 1.2 Myr**, which is longer than any other run held the field. The time
+reached is reported in any case. The total mass has to stay the same to 10⁻¹¹.

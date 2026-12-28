@@ -611,6 +611,49 @@ fn moved_columns() {
     trace(Motion::Columns);
 }
 
+/// The columns until 3 Myr, or until the field is lost. The limits are applied at
+/// every fourth step and have to hold until 1.2 Myr.
+#[test]
+#[ignore = "takes about 90 minutes on 24 threads"]
+fn moved_columns_longer() {
+    const MYR: f64 = 1. / 977.792;
+    let mut s = build(false, Around::Columns);
+    s.gas.motion = Motion::Columns;
+    s.settings.cell_mass = 0.;
+    let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
+    let before = s.totals();
+    let mut held = 0.;
+    while held < 3. * MYR {
+        for _ in 0..4 {
+            s.step(1.).unwrap();
+        }
+        let now = s.totals();
+        let change = (now.gas + now.bodies) / (before.gas + before.bodies) - 1.;
+        println!(
+            "TIME {} myr {:.4} cells {} mass_change {change:.2e}",
+            s.steps,
+            s.time / MYR,
+            s.gas.len()
+        );
+        assert!(change.abs() < 1e-11, "mass");
+        let pass = holds_the_field(&mut s, seed);
+        println!("PASS {} {pass}", s.steps);
+        let (time, steps) = (s.time, s.steps);
+        (s.time, s.steps) = (0., 0);
+        let (samples, _) = seed.sample(&s).unwrap();
+        (s.time, s.steps) = (time, steps);
+        let rows = survey(&s.gas, &samples).unwrap();
+        let table = locations::table(&s, seed, &samples, &rows);
+        std::fs::write("frames/cells-last.bin", table).unwrap();
+        if !pass {
+            break;
+        }
+        held = s.time;
+    }
+    println!("HELD {:.4}", held / MYR);
+    assert!(held >= 1.2 * MYR, "the field is lost too early");
+}
+
 /// The same steps, but the sites only follow the gas and nothing steers them.
 #[test]
 #[ignore = "saves the cells of the moved mesh without steering"]
