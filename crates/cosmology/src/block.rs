@@ -1,3 +1,4 @@
+use crate::split::ShortRange;
 use crate::{ComovingParticle, ComovingSystem, Error, FlatLambdaCdm, ParticleMesh, Vec3};
 use crate::{finite_vector, positive, wrap};
 use rayon::prelude::*;
@@ -25,6 +26,28 @@ impl ComovingSystem {
         scale_end: f64,
         eta: f64,
         maximum_bin: u8,
+    ) -> Result<BlockStepReport, Error> {
+        self.advance_block(scale_end, eta, maximum_bin, false)
+    }
+
+    /// Advance the same dyadic clock, summing same-position kick factors
+    /// before evaluating the short-range force for each active bin.
+    /// Pair counts describe the actual, combined force evaluations.
+    pub fn block_step_fused_to(
+        &mut self,
+        scale_end: f64,
+        eta: f64,
+        maximum_bin: u8,
+    ) -> Result<BlockStepReport, Error> {
+        self.advance_block(scale_end, eta, maximum_bin, true)
+    }
+
+    fn advance_block(
+        &mut self,
+        scale_end: f64,
+        eta: f64,
+        maximum_bin: u8,
+        fuse_kicks: bool,
     ) -> Result<BlockStepReport, Error> {
         positive(eta, "block timestep accuracy")?;
         if maximum_bin > 16 {
@@ -84,8 +107,11 @@ impl ComovingSystem {
             particle_bins: &particle_bins,
             bins: &bins,
             pair_kicks: vec![0; bins.len()],
+            pending_kicks: vec![0.0; bins.len()],
+            fuse_kicks,
         };
         integrator.advance(0, start, end)?;
+        integrator.flush_kicks()?;
         let report = BlockStepReport {
             particles_per_bin: bins.iter().map(Vec::len).collect(),
             pair_kicks_per_bin: integrator.pair_kicks,
@@ -120,13 +146,16 @@ struct BlockIntegrator<'a> {
     particle_bins: &'a [u8],
     bins: &'a [Vec<usize>],
     pair_kicks: Vec<u64>,
+    pending_kicks: Vec<f64>,
+    fuse_kicks: bool,
 }
 
 impl BlockIntegrator<'_> {
     fn advance(&mut self, bin: usize, start: f64, end: f64) -> Result<(), Error> {
         let (first, drift, last) = self.background.log_step_factors(start, end)?;
-        self.kick_pairs(bin, first)?;
+        self.schedule_kick(bin, first)?;
         if bin + 1 == self.bins.len() {
+            self.flush_kicks()?;
             let length = self.mesh.box_length();
             let move_particle = |p: &mut ComovingParticle| -> Result<(), Error> {
                 let position =
@@ -145,12 +174,16 @@ impl BlockIntegrator<'_> {
             self.advance(bin + 1, start, midpoint)?;
             self.advance(bin + 1, midpoint, end)?;
         }
-        self.kick_pairs(bin, last)
+        self.schedule_kick(bin, last)
     }
 
-    fn kick_pairs(&mut self, bin: usize, factor: f64) -> Result<(), Error> {
-        let active = &self.bins[bin];
-        if active.is_empty() {
+    fn schedule_kick(&mut self, bin: usize, factor: f64) -> Result<(), Error> {
+        if self.bins[bin].is_empty() {
+            return Ok(());
+        }
+        if self.fuse_kicks {
+            self.pending_kicks[bin] =
+                positive(self.pending_kicks[bin] + factor, "grouped kick integral")?;
             return Ok(());
         }
         let short = self
@@ -159,6 +192,33 @@ impl BlockIntegrator<'_> {
             .ok_or(Error::Invalid(
                 "block timestep without Gaussian-split gravity",
             ))?;
+        self.kick_pairs(&short, bin, factor)
+    }
+
+    fn flush_kicks(&mut self) -> Result<(), Error> {
+        if !self.fuse_kicks {
+            return Ok(());
+        }
+        // All queued kicks use the same positions. Momentum updates can
+        // be combined within each bin and share one spatial index until
+        // the next drift. Apply bins in a fixed order.
+        let short = self
+            .mesh
+            .short_range(self.particles)?
+            .ok_or(Error::Invalid(
+                "block timestep without Gaussian-split gravity",
+            ))?;
+        for bin in 0..self.bins.len() {
+            let factor = std::mem::take(&mut self.pending_kicks[bin]);
+            if factor > 0.0 {
+                self.kick_pairs(&short, bin, factor)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn kick_pairs(&mut self, short: &ShortRange<'_>, bin: usize, factor: f64) -> Result<(), Error> {
+        let active = &self.bins[bin];
         let scaled_gravity = self.background.gravitational_constant() * factor;
         let mut count = 0_u64;
         // Compute disjoint owner lists in parallel and apply impulses in
