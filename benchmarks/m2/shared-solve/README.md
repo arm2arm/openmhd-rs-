@@ -374,3 +374,14 @@ With 128³ cells the projections take 17,087 iterations in place of 16,699. Seco
 | Operators | 107.6 | 85.0 | 182.6 | 158.3 |
 
 The operators gain from the sorted rows. The checkpoint with 128³ cells has the SHA-256 `05fe8715fa05020811acf43c68e0f86d959624ead60a17de5454c9c44d9b6b93`.
+
+## Fewer processes with more threads
+
+Written on 28 December 2026 before the runs. All runs above use 8 ranks per node with 5 threads and a core for messages each. A rank repeats the fits of the
+planes next to its own, and every rank goes through the whole cell list. With 128³ cells on 8 nodes a rank owns only two planes, and the repeated parts take
+about a quarter of the time. With fewer ranks per node each owns more planes and has more threads for the common work, but one core sends more messages.
+
+Revision `33365ec2` also rejects distant fit candidates before the exact distance test. Its AVX2 build runs the first interval with `reuse` on 8 nodes, with
+64³ and 128³ cells and three layouts per node: 8 ranks of 6 cores, 4 of 12 and 2 of 24. One core of each rank serves messages. Runs with the same cells must end in the
+same checkpoint, byte for byte. The `STATE` lines must agree with those of the earlier revisions in the first six digits. The time has no limit, and the fastest
+layout with 128³ cells becomes the recommended one.
