@@ -316,3 +316,32 @@ The same test on 12³ cells, where the present one takes 583:
 The curl of irregular cells almost annihilates one field per cell. These fields are short waves that follow the local shape of the mesh, and only the
 weak screen (1/64² of the diagonal) holds them. None of the additions saves more than it costs. Starting the second solve from the search directions of
 the first saves 22 of 587 iterations in one case and 3 of 416 in another.
+
+## Directions in single precision
+
+Written on 28 December 2026 before the runs. The matrix has about 220 entries per cell with 28 bytes each. It fits into no cache, so the memory limits the
+product. The conjugate directions now use a copy with 14 bytes per entry, and the messages of this product are half as long. The answer is still held to
+double precision: whenever the residual has fallen by 10⁴ and at the end, the complete product measures it, and the solve continues from there. It
+returns only when the measured residual is at most 10⁻¹¹. The values do not depend on the number of processes or threads.
+
+Two tests came first. One node of 48 cores with 40 threads forms the product for 64³ cells of a regular pattern with 203 entries per row:
+
+| Entries | Time per product |
+| --- | ---: |
+| Double precision, 28 bytes | 10.4 ms |
+| Single precision, 14 bytes | 6.4 ms |
+| Single precision, 16 bytes in one register | 7.3 ms |
+| Single precision, groups of eight entries | 9.8 ms |
+
+A prototype outside this repository solved a 16³ system with the screens of larger boxes, as [above](#fewer-iterations-are-hard-to-get):
+
+| Screen of a box with | Iterations, double | Iterations, single | Complete products |
+| --- | ---: | ---: | ---: |
+| 64³ cells | 606 | 617 | 4 |
+| 128³ cells | 1,120 | 1,134 | 4 |
+| 256³ cells | 2,078 | 2,139 | 5 |
+
+The new revision also merges the matrix rows as sorted lists, which changes no bits. It repeats the runs of `46d5e717` with `reuse` on 1, 2, 4 and 8 nodes, and the
+run with 128³ cells of `23245408` on 8 nodes. Runs with the same cells must end in the same checkpoint, byte for byte. The `STATE` lines must agree with those of the
+earlier revisions in the first six digits. A second build of the same source for processors with AVX2 (`-C target-cpu=x86-64-v3`) runs on 1 and 8 nodes.
+Rust does not fuse products and sums on its own, so its checkpoint must be the same too. The time has no limit.
