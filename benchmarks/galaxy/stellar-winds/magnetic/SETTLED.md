@@ -20,7 +20,7 @@ lies, in pc, for |z| < 1.5 kpc.
 | Kinetic | 2–3 | 39 | 116 | 282 | 239 | 214 | 253 | 230 |
 | Kinetic | 5–7 | 83 | 139 | 416 | 222 | 211 | 244 | 301 |
 
-The disc puffs up at once and overshoots until about 20 Myr. After 50 Myr the rings
+The disc puffs up at once and overshoots until about 20 Myr. At 50, 200 and 500 Myr the rings
 in the table stay within about 45% of their height at 100 Myr.
 **The field enters at 100 Myr.** Each feedback model continues from its own state, so the
 two no longer share the same bytes at the start of the field. The unmagnetized control of
@@ -32,6 +32,14 @@ The first registered field had H = 0.6 kpc. It failed because the magnetic press
 reached 2.62 times the gas pressure in the thin gas above the unsettled disc.
 In the settled states the largest ratio is 0.0007 (thermal) and 0.0003 (kinetic). The
 field returns to **R = 9 kpc, H = 0.6 kpc and a peak of 0.1 μG**.
+
+**Corrected before any field result, 28 December 2026.** The first submission
+(`e720dd0a7`) put the field at the middle of the box. After 100 Myr the gas disc lies 106 pc
+above it, moves up at 0.8–0.9 km/s, and has gas half-heights of 130–210 pc. That submission was
+cancelled while its cells were still splitting. Now the mean place and velocity of the gas
+with r < 9 kpc and |z| < 1.5 kpc are subtracted from all matter first. The bulge sits
+about 41 pc from the gas centre in the plane. It is not moved separately. The box walls are
+unchanged. The region of small cells does not follow the disc if it drifts again.
 
 ## The mesh
 

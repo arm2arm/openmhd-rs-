@@ -11,7 +11,7 @@ use crate::{
         tesla,
     },
     models::{Counts, Galaxy, assemble_with, layered_barred_disc},
-    system::{Body, Finest, Kind, Settings, Stars, System, wind::Wind},
+    system::{Body, Finest, Settings, Stars, System, wind::Wind},
     vector::{Vec3, dot},
     voronoi::{Domain, WALL},
 };
@@ -715,6 +715,20 @@ fn half_height(s: &System, ring: std::ops::Range<f64>) -> f64 {
     f64::NAN
 }
 
+/// Mean place of the gas disc from the middle of the box, and its velocity.
+fn drift(s: &System) -> (Vec3, Vec3) {
+    let (mut mass, mut place, mut speed) = (0., [0.; 3], [0.; 3]);
+    for (i, q) in s.gas.cells.iter().enumerate() {
+        let x = s.gas.center(i).map(|x| x - 250.);
+        if x[0].hypot(x[1]) < 9. && x[2].abs() < 1.5 {
+            mass += q.mass;
+            place = std::array::from_fn(|k| place[k] + q.mass * x[k]);
+            speed = std::array::from_fn(|k| speed[k] + q.momentum[k]);
+        }
+    }
+    (place.map(|x| x / mass), speed.map(|x| x / mass))
+}
+
 /// The settled disc of a finished run, with small cells where the field will be.
 /// OPENMHD_CELL_PC is the largest size of a cell there, the cube root of its volume.
 fn settled(kinetic: bool, digest: &str) {
@@ -726,22 +740,12 @@ fn settled(kinetic: bool, digest: &str) {
     let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
     let mut s = System::from_bytes(&data, Some(stars)).unwrap();
     let start = s.time;
-    let mut middle = [0.; 4];
-    for b in s.bodies().iter().filter(|b| b.kind == Kind::Bulge) {
-        for (sum, x) in middle
-            .iter_mut()
-            .zip([1., b.position[0], b.position[1], b.position[2]])
-        {
-            *sum += b.mass * x;
-        }
-    }
-    let [mass, x, y, z] = middle;
-    println!(
-        "START myr {:.3} cells {} bulge_offset_pc {:?}",
-        start / MYR,
-        s.gas.len(),
-        [x, y, z].map(|x| 1e3 * (x / mass - 250.))
-    );
+    println!("START myr {:.3} cells {}", start / MYR, s.gas.len());
+    let (place, speed) = drift(&s);
+    println!("DRIFT pc {:?} km/s {speed:?}", place.map(|x| 1e3 * x));
+    s.displace(place.map(|x| -x), speed.map(|x| -x)).unwrap();
+    let (place, speed) = drift(&s);
+    println!("LEFT pc {:?} km/s {speed:?}", place.map(|x| 1e3 * x));
     let finest = Finest {
         radius: 9.,
         height: 0.6,
@@ -749,7 +753,15 @@ fn settled(kinetic: bool, digest: &str) {
     };
     s.finest = Some(finest);
     let before = s.totals();
-    let rounds = s.refine().unwrap();
+    let clock = std::time::Instant::now();
+    let report = |round: usize, s: &System| {
+        if round % 5 == 0 {
+            let seconds = clock.elapsed().as_secs_f64();
+            println!("ROUND {round} cells {} seconds {seconds:.0}", s.gas.len());
+        }
+    };
+    let rounds = s.refine(report).unwrap();
+    println!("REFINE_SECONDS {:.0}", clock.elapsed().as_secs_f64());
     println!(
         "REFINED rounds {rounds} split {} merged {}",
         s.ledger.split, s.ledger.merged

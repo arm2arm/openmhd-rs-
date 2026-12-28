@@ -857,13 +857,34 @@ impl System {
         Ok(())
     }
 
+    /// Moves all matter by `place` and changes its velocity by `speed`. The box stays.
+    pub fn displace(&mut self, place: Vec3, speed: Vec3) -> Result<(), SystemError> {
+        for site in &mut self.gas.sites {
+            *site = add(*site, place);
+        }
+        for q in &mut self.gas.cells {
+            // Heat stays. The kinetic energy grows by v·dv + dv²/2 per mass.
+            q.energy += dot(q.momentum, speed) + 0.5 * q.mass * dot(speed, speed);
+            q.momentum = shift(q.momentum, q.mass, speed);
+        }
+        for body in &mut self.bodies {
+            body.position = add(body.position, place);
+            body.velocity = add(body.velocity, speed);
+        }
+        self.gas.remesh()?;
+        self.attract()?;
+        self.pace = self.gas.prepare().courant;
+        Ok(())
+    }
+
     /// Splits cells without a step in time, until none is too large for
-    /// [`System::finest`]. Returns the number of rounds.
-    pub fn refine(&mut self) -> Result<usize, SystemError> {
+    /// [`System::finest`]. Calls `watch` after every round and returns their number.
+    pub fn refine(&mut self, mut watch: impl FnMut(usize, &Self)) -> Result<usize, SystemError> {
         for round in 0..200 {
             let before = self.ledger.split;
             self.adapt(false)?;
             self.attract()?;
+            watch(round, self);
             if self.ledger.split == before {
                 self.pace = self.gas.prepare().courant;
                 return Ok(round);
@@ -1286,7 +1307,17 @@ mod tests {
         };
         let before = system.totals();
         assert!(largest(&system, 1.0) > 4.0);
-        let rounds = system.refine().unwrap();
+        let heat = |system: &System, i: usize| system.gas.cells[i].thermal();
+        let warm = heat(&system, 7);
+        let place = [0.01, -0.02, 0.004];
+        system.displace(place, [0.3, 0.0, -0.2]).unwrap();
+        assert!((heat(&system, 7) / warm - 1.0).abs() < 1e-12);
+        let moved = sub(system.totals().momentum, before.momentum);
+        assert!(norm(sub(moved, scale(before.gas, [0.3, 0.0, -0.2]))) < 1e-12);
+        system
+            .displace(scale(-1.0, place), [-0.3, 0.0, 0.2])
+            .unwrap();
+        let rounds = system.refine(|_, _| ()).unwrap();
         assert!(rounds > 2 && largest(&system, 1.0) <= 1.0, "{rounds}");
         let after = system.totals();
         let heat = |t: &Totals| t.thermal + t.kinetic;
