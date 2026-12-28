@@ -1,0 +1,227 @@
+{
+  "revision": "0542bb2e51c0e4a895ed68ddf17c2808d5a9308d",
+  "runs": {
+    "density_normalization": {
+      "archived_sha256": "b694edd04abaa2751adbbd1ed244b6b25fe2b9bc57e187eef1ab93905eb93cd5",
+      "args": [
+        "python3",
+        "-B",
+        "test_audit.py",
+        "Projection.test_density_normalization",
+        "-v"
+      ],
+      "command_sha256": "d4f5f38e47bf42a1b9196933a3f6699aa5b16262bd8d3fb760ffe5713b235e11",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:15:28 PM UTC 2026",
+      "group": "cp28p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_audit.py": "0d630bec216d30a4feb02f36b6ee2baf8b873abf15db4cf757364f58e6e80c60"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28p-density-normalization.1",
+      "output_sha256": "b694edd04abaa2751adbbd1ed244b6b25fe2b9bc57e187eef1ab93905eb93cd5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:15:28 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "domain": {
+      "archived_sha256": "5c910450c0aaf2153bff682813269f32885a157ea7cf9c1519000ab0dc2dc905",
+      "args": [
+        "python3",
+        "-B",
+        "test_audit.py",
+        "Projection.test_domain",
+        "-v"
+      ],
+      "command_sha256": "a497b6e12de3b57ecc5760a933b5f017e085d2ff1f2887eceac2f03d6ca90830",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:15:20 PM UTC 2026",
+      "group": "cp28p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_audit.py": "0d630bec216d30a4feb02f36b6ee2baf8b873abf15db4cf757364f58e6e80c60"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28p-domain.1",
+      "output_sha256": "5c910450c0aaf2153bff682813269f32885a157ea7cf9c1519000ab0dc2dc905",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:15:20 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "each_step": {
+      "archived_sha256": "1b55a247c527cd6f5e2c7520e4c22150f6601cc19742641a45f3e4f0bbd3e64c",
+      "args": [
+        "python3",
+        "-B",
+        "test_audit.py",
+        "Projection.test_each_step",
+        "-v"
+      ],
+      "command_sha256": "3bdde8a619cb18a088be4e1ef789e2e043edc133f7513a9c7f802edd17973ecc",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:15:26 PM UTC 2026",
+      "group": "cp28p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_audit.py": "0d630bec216d30a4feb02f36b6ee2baf8b873abf15db4cf757364f58e6e80c60"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28p-each-step.1",
+      "output_sha256": "1b55a247c527cd6f5e2c7520e4c22150f6601cc19742641a45f3e4f0bbd3e64c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:15:26 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "exchange": {
+      "archived_sha256": "1903b6e5ce6a943c456b4f1ab4e1bcd8a9712b626a157f3a57eadc0a7056769e",
+      "args": [
+        "python3",
+        "-B",
+        "test_audit.py",
+        "Projection.test_exchange",
+        "-v"
+      ],
+      "command_sha256": "33043bd7bbadf9cb7987b9944be4dae215c173fd6c86d778c3ff8f72d8230a1c",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:15:22 PM UTC 2026",
+      "group": "cp28p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_audit.py": "0d630bec216d30a4feb02f36b6ee2baf8b873abf15db4cf757364f58e6e80c60"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28p-exchange.1",
+      "output_sha256": "1903b6e5ce6a943c456b4f1ab4e1bcd8a9712b626a157f3a57eadc0a7056769e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:15:22 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "kick_entropy": {
+      "archived_sha256": "78cd0ca3ac3fdcd8a7e370e4bf7513f3416e586150c0bb42bd1da4f04afbcb6e",
+      "args": [
+        "python3",
+        "-B",
+        "test_audit.py",
+        "Projection.test_kick_entropy",
+        "-v"
+      ],
+      "command_sha256": "8a4796b1412f9c11632dd17c47967e0ce66ddd4484bb49819cc551d52fe3b9db",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:15:24 PM UTC 2026",
+      "group": "cp28p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_audit.py": "0d630bec216d30a4feb02f36b6ee2baf8b873abf15db4cf757364f58e6e80c60"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28p-kick-entropy.1",
+      "output_sha256": "78cd0ca3ac3fdcd8a7e370e4bf7513f3416e586150c0bb42bd1da4f04afbcb6e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:15:24 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "multiplier_and_work": {
+      "archived_sha256": "e98a156f3611b9e409c39e3ec3265fd3974701f7350bd430074220ea44aa63d8",
+      "args": [
+        "python3",
+        "-B",
+        "test_audit.py",
+        "Projection.test_multiplier_and_work",
+        "-v"
+      ],
+      "command_sha256": "59678f01e3ecac4ebbf65b8f62d08532edfc00f7f1ba6a094cf4e54fd0796697",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:15:30 PM UTC 2026",
+      "group": "cp28p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_audit.py": "0d630bec216d30a4feb02f36b6ee2baf8b873abf15db4cf757364f58e6e80c60"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28p-multiplier-and-work.1",
+      "output_sha256": "e98a156f3611b9e409c39e3ec3265fd3974701f7350bd430074220ea44aa63d8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:15:30 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

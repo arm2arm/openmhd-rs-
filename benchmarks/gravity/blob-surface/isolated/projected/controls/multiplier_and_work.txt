@@ -1,0 +1,6 @@
+test_multiplier_and_work (__main__.Projection.test_multiplier_and_work) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
