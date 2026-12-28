@@ -247,6 +247,13 @@ repeats, and 21 s on the transposes of the Fourier preconditioner. Revision `46d
 `46d5e717` repeats the runs of `b623293e` with `reuse` on 1, 2, 4 and 8 nodes, and with `lattice` on 8 nodes. Runs of one profile must
 end in the same checkpoint, byte for byte. The `STATE` lines must agree with those of `b623293e` in the first six digits. The time has no limit.
 
+### Eight times the cells on eight times the nodes
+
+Also written before the run. The geometry accepted at most 64³ cells, even with the feature `large-geometry-budget`. The feature now allows 128³. The first interval
+of the standing wave on 128³ displaced, deforming cells runs with `reuse` on 8 nodes, 8 ranks per node and 6 cores per rank. A rank then has as many own cells
+as with 64³ cells on one node. Recorded are the time, the iterations and the memory of rank 0. The run must keep all limits of the program. It has no limit on
+time and does not test the accuracy of the wave.
+
 ### Fewer iterations are hard to get
 
 One projection at 64³ takes about 600 iterations in each of its two solves. A 16³ system with the screen of a 64³ box takes as many (603), so

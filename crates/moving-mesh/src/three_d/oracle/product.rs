@@ -232,7 +232,7 @@ impl Product {
 impl HalfSpaceOracle3 {
     /// Capacity for a complete periodic product, also used when restoring a mesh.
     pub const MAX_PRODUCT_GENERATORS: usize = if cfg!(feature = "large-geometry-budget") {
-        64 * 64 * 64
+        128 * 128 * 128
     } else {
         32 * 32 * 32
     };
