@@ -160,6 +160,9 @@ def main():
                 label, digest, data = line[line.index("WITNESS "):].split()[1:]
                 data = bytes.fromhex(data)
                 check(sha(data) == digest, f"{case} {label}")
+                size = 555 if label in ("trusted", "offered", "request", "returned") else 3032
+                check(len(data) in ((1693, 3032) if label in ("before", "after", "final")
+                                    else (1693,) if label == "opening" else (size,)), f"{case} {label} size")
                 seen.append((label, data))
         opening = seen[0][1]
         budget(state(opening), "opening", packet, oracle)
@@ -177,7 +180,7 @@ def main():
         if case == "late_work":
             staged, altered = (dict(seen)[k] for k in ("stage", "altered"))
             changed = [i for i, (a, b) in enumerate(zip(staged, altered)) if a != b]
-            check(len(changed) == 1 and staged[changed[0]] ^ altered[changed[0]] == 0x80, case)
+            check(changed == [1012] and staged[changed[0]] ^ altered[changed[0]] == 0x80, case)
     good = sum(c[2] == "accepted" for c in plan["cases"])
     print(f"All 17 cases gave their registered outcomes: {good} accepted and {17 - good} refused.")
     print(f"The {states} committed states match the opening budget or the one published exchange byte for byte.")
