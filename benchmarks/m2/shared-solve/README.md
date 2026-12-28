@@ -385,3 +385,31 @@ Revision `33365ec2` also rejects distant fit candidates before the exact distanc
 64³ and 128³ cells and three layouts per node: 8 ranks of 6 cores, 4 of 12 and 2 of 24. One core of each rank serves messages. Runs with the same cells must end in the
 same checkpoint, byte for byte. The `STATE` lines must agree with those of the earlier revisions in the first six digits. The time has no limit, and the fastest
 layout with 128³ cells becomes the recommended one.
+
+**Four ranks per node are the fastest with 128³ cells.** They take 12% less time than eight. With 64³ cells, four and two ranks take 18% less. The three runs with the same
+cells end in the same checkpoint, byte for byte, and all `STATE` lines agree with those of the earlier revisions in every printed digit ([values](layouts.tsv)).
+
+| Eight steps on 8 nodes | 8 ranks per node | 4 ranks per node | 2 ranks per node |
+| --- | ---: | ---: | ---: |
+| 64³ cells, seconds | 109.6 | 90.4 | 90.1 |
+| 128³ cells, seconds | 873.9 | 769.6 | 774.9 |
+| 128³ cells, memory of rank 0, GB | 17.7 | 23.3 | 37.8 |
+| 128³ cells, about this memory on a node, GB | 141 | 93 | 76 |
+
+Seconds of rank 0 with 128³ cells, initial solve included:
+
+| Part | 8 ranks per node | 4 ranks per node | 2 ranks per node |
+| --- | ---: | ---: | ---: |
+| Solve | 558.6 | 510.9 | 511.5 |
+| – Fourier preconditioner | 127.6 | 103.7 | 112.7 |
+| – halo exchange | 93.8 | 83.7 | 90.4 |
+| – scalar products | 65.9 | 46.3 | 27.1 |
+| Cells | 160.1 | 142.3 | 154.8 |
+| Operators | 136.1 | 116.1 | 115.2 |
+| Rates and updates | 104.0 | 79.7 | 71.2 |
+| Sweeps | 45.4 | 36.4 | 35.4 |
+
+A run on N³ cells can use at most N ranks. With four ranks per node of 48 cores, this limit is 32 nodes or 1,536 cores for 128³ cells. That size is not measured.
+
+The comparison with one node needs the same layout. Also written before the runs: the same build runs 64³ cells with four ranks per node on 1, 2 and 4 nodes. The
+checkpoints must be those of the run on 8 nodes, byte for byte.
