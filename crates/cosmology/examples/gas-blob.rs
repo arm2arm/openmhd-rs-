@@ -15,6 +15,8 @@
 //! periodic gas to isolated gravity, with kinetic or face-integrated work.
 //! `--torque SEED SPIN N STEPS --surface FILE --work FILE --momentum FILE`
 //! adds per-stage momentum rates to the isolated kinetic run at 32 or 64 steps.
+//! `--projected SEED SPIN N STEPS --surface FILE --work FILE` tests a single
+//! work-constrained multiplier on the closing impulse in a collapsing flow.
 #[path = "gas_blob/isolated.rs"]
 mod isolated;
 #[path = "gas_blob/moving.rs"]
@@ -624,6 +626,7 @@ fn main() -> Result<()> {
     match args.as_slice() {
         [arg, options @ ..] if arg == "--isolated" => isolated::run(options)?,
         [arg, options @ ..] if arg == "--torque" => isolated::run_torque(options)?,
+        [arg, options @ ..] if arg == "--projected" => isolated::run_projected(options)?,
         [arg] if arg.starts_with("moving-") => moving::run(arg)?,
         [arg] if arg == "--registration" => print_parameters(LEGACY),
         [arg, ..]

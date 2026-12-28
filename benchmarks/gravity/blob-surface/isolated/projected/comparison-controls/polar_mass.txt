@@ -1,0 +1,6 @@
+test_polar_mass (__main__.Comparison.test_polar_mass) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

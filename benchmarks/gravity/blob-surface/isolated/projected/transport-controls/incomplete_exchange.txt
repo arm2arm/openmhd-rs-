@@ -1,0 +1,6 @@
+test_incomplete_exchange (__main__.Transport.test_incomplete_exchange) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
