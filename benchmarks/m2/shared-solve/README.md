@@ -187,9 +187,9 @@ planes limit a run to 64 ranks. Runs of one profile must end in the same checkpo
 
 ### Measured time for eight steps
 
-**The first interval now takes 125.4 s on eight nodes with projection reuse**, down from 210.4 s and 157.5 s with the two
-earlier revisions and the same profile. The speedup from one node to eight is 3.59×, after 3.02× before. From four nodes to eight
-it is 1.37×. The complete state, cell measures and swept-volume graph still reside on each rank.
+**The first interval now takes 114.1 s on eight nodes with projection reuse**, down from 210.4 s with the first
+revision and the same profile. One node takes 376.1 s, down from 525.8 s. The speedup from one node to eight is 3.29×. It was 3.59× one
+revision earlier, because the last change helps a single node more. `44a870d1v3` is `44a870d1` built for processors with AVX2. The complete state, cell measures and swept-volume graph still reside on each rank.
 The 16-node extension has no result. The partitions for this 48-core hardware allow at most ten nodes per job.
 
 Seconds for the first of 128 intervals of the standing wave on displaced, deforming 64³ cells. Each run uses
@@ -208,8 +208,10 @@ The iteration count includes the projections in the interval.
 | b623293e | reuse | 9910 | 476.1 | 294.7 | 202.7 | 157.5 |
 | 46d5e717 | lattice | 19371 | – | – | – | 175.0 |
 | 46d5e717 | reuse | 9969 | 450.7 | 269.4 | 172.1 | 125.4 |
+| 44a870d1 | reuse | 10156 | 376.1 | 220.8 | 148.5 | 114.1 |
+| 44a870d1v3 | reuse | 10156 | 362.8 | – | – | 112.8 |
 
-23 runs. Checkpoints match within each revision and profile. Both STATE rows agree in all printed digits.
+29 runs. Checkpoints match within each revision and profile. Both STATE rows agree in all printed digits.
 
 The two state lines report the opening and end diagnostics, including magnetic error and all nine raw, exact
 and paired divergence norms. Agreement exceeds the required six digits. Different profiles and builds have
@@ -345,3 +347,30 @@ The new revision also merges the matrix rows as sorted lists, which changes no b
 run with 128³ cells of `23245408` on 8 nodes. Runs with the same cells must end in the same checkpoint, byte for byte. The `STATE` lines must agree with those of the
 earlier revisions in the first six digits. A second build of the same source for processors with AVX2 (`-C target-cpu=x86-64-v3`) runs on 1 and 8 nodes.
 Rust does not fuse products and sums on its own, so its checkpoint must be the same too. The time has no limit.
+
+**Results.** The four runs of `44a870d1` with 64³ cells end in the same checkpoint, byte for byte. All `STATE` lines agree with those of the earlier revisions in
+every printed digit, also with 128³ cells.
+
+**The rule for the AVX2 build failed as written.** Its checkpoint is not the same file. A checkpoint also stores the fingerprints of its source and of its
+program with the compiler flags, so the rule could not be met by any second build. The two files differ in four fields of 32 bytes: these two fingerprints and two
+checksums that cover them. All other bytes of the 92,275,270 are equal, on one node and on eight.
+
+| Eight steps, seconds | 1 node | 2 nodes | 4 nodes | 8 nodes | 128³ cells, 8 nodes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `46d5e717`, and `23245408` for 128³ | 450.7 | 269.4 | 172.1 | 125.4 | 1,069.4 |
+| `44a870d1`, single precision | 376.1 | 220.8 | 148.5 | 114.1 | 904.5 |
+| `44a870d1v3`, built for AVX2 | 362.8 | – | – | 112.8 | – |
+
+With 128³ cells the projections take 17,087 iterations in place of 16,699. Seconds of rank 0, initial solve included:
+
+| Part | 64³, 1 node, before | now | 128³, 8 nodes, before | now |
+| --- | ---: | ---: | ---: | ---: |
+| Solve | 253.6 | 187.4 | 754.2 | 570.3 |
+| – matrix and the rest | 186.8 | 136.5 | 372.2 | 280.3 |
+| – halo exchange | 22.8 | 14.3 | 160.8 | 97.2 |
+| – Fourier preconditioner | 27.2 | 28.2 | 123.6 | 127.2 |
+| – scalar products | 16.8 | 8.4 | 97.6 | 65.6 |
+| Cells | 104.3 | 103.9 | 158.5 | 159.1 |
+| Operators | 107.6 | 85.0 | 182.6 | 158.3 |
+
+The operators gain from the sorted rows. The checkpoint with 128³ cells has the SHA-256 `05fe8715fa05020811acf43c68e0f86d959624ead60a17de5454c9c44d9b6b93`.
