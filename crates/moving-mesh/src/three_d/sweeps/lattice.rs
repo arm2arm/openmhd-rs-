@@ -23,8 +23,44 @@ const LIMIT: usize = 100;
 /// Entries of one partial sum.
 const BLOCK: usize = 4096;
 
+/// Unit of the averaged weights. Sums of its multiples below 2¹³ are exact, so
+/// they do not depend on the order of the edges or on the peers that add them.
+const UNIT: f64 = 1. / (1_u64 << 40) as f64;
+
+/// Sums of the weights of all edges with the same offset, and last of all edges.
+pub(super) struct Offsets(pub(super) [f64; SPAN * SPAN * SPAN + 1]);
+
+impl Default for Offsets {
+    fn default() -> Self {
+        Self([0.; SPAN * SPAN * SPAN + 1])
+    }
+}
+
+impl Offsets {
+    pub(super) fn of<'a>(side: usize, edges: impl Iterator<Item = &'a Edge>) -> Self {
+        let place = |i: usize| [i / (side * side), i / side % side, i % side];
+        let mut sums = Self::default();
+        for edge in edges {
+            let (a, b) = (place(edge.left), place(edge.right));
+            let shifted = [0, 1, 2].map(|k| (b[k] + side + REACH - a[k]) % side);
+            let weight = (edge.weight / UNIT).round() * UNIT;
+            sums.0[SPAN * SPAN * SPAN] += weight;
+            if shifted.iter().all(|&s| s < SPAN) {
+                sums.0[(shifted[0] * SPAN + shifted[1]) * SPAN + shifted[2]] += weight;
+            }
+        }
+        sums
+    }
+}
+
+/// Cells along one axis if `cells` can form a lattice with an average.
+pub(super) fn side(cells: usize) -> Option<usize> {
+    let side = (cells as f64).cbrt().round() as usize;
+    (side > SPAN && side.checked_pow(3)? == cells).then_some(side)
+}
+
 /// The inverse of the averaged graph on `side`³ cells.
-struct Average {
+pub(super) struct Average {
     side: usize,
     /// Kept modes over z. Those at -z are their conjugates.
     half: usize,
@@ -56,22 +92,9 @@ fn each<T: Send>(
 }
 
 impl Average {
-    fn new(cells: usize, edges: &[Edge]) -> Option<Self> {
-        let side = (cells as f64).cbrt().round() as usize;
-        if side <= SPAN || side.checked_pow(3)? != cells {
-            return None;
-        }
-        let place = |i: usize| [i / (side * side), i / side % side, i % side];
-        let mut weights = [0.; SPAN * SPAN * SPAN];
-        let mut total = 0.;
-        for edge in edges {
-            let (a, b) = (place(edge.left), place(edge.right));
-            let shifted = [0, 1, 2].map(|k| (b[k] + side + REACH - a[k]) % side);
-            total += edge.weight;
-            if shifted.iter().all(|&s| s < SPAN) {
-                weights[(shifted[0] * SPAN + shifted[1]) * SPAN + shifted[2]] += edge.weight;
-            }
-        }
+    pub(super) fn new(side: usize, Offsets(sums): &Offsets) -> Option<Self> {
+        let cells = side.pow(3);
+        let (&total, weights) = sums.split_last()?;
         let kept: f64 = weights.iter().sum();
         if !total.is_finite() || kept < 0.5 * total {
             return None;
@@ -225,13 +248,23 @@ fn largest(v: &[f64]) -> f64 {
 /// Potentials of one connected graph of all cells for a `defect` that sums to
 /// zero up to rounding, with zero in the first cell. `None` if the diagonal has
 /// to do it. The rounded sum is spread over all cells.
-pub(super) fn solve(defect: &[f64], edges: &[Edge]) -> Result<Option<Vec<f64>>, SweepError3> {
+pub(super) fn solve_edges(defect: &[f64], edges: &[Edge]) -> Result<Option<Vec<f64>>, SweepError3> {
     let n = defect.len();
-    let Some(average) = Average::new(n, edges) else {
+    let average = side(n).and_then(|side| Average::new(side, &Offsets::of(side, edges.iter())));
+    let Some(average) = average else {
         return Ok(None);
     };
     let every: Vec<_> = (0..n).map(Some).collect();
-    let graph = GroundedGraph::new(&every, n, edges)?;
+    solve(defect, &GroundedGraph::new(&every, n, edges)?, &average)
+}
+
+/// As [`solve_edges`] on a finished graph.
+pub(super) fn solve(
+    defect: &[f64],
+    graph: &GroundedGraph,
+    average: &Average,
+) -> Result<Option<Vec<f64>>, SweepError3> {
+    let n = defect.len();
     let mean = super::sum(defect.iter().copied()) / n as f64;
     let rhs: Vec<_> = defect.iter().map(|d| d - mean).collect();
     let scale = largest(&rhs);
@@ -284,11 +317,11 @@ pub(super) fn solve(defect: &[f64], edges: &[Edge]) -> Result<Option<Vec<f64>>, 
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
 
     /// A periodic lattice of n³ cells with uneven weights and a defect of zero sum.
-    fn graph(n: usize, name: impl Fn(usize) -> usize) -> (Vec<Edge>, Vec<f64>) {
+    pub(crate) fn graph(n: usize, name: impl Fn(usize) -> usize) -> (Vec<Edge>, Vec<f64>) {
         let at = |x: usize, y: usize, z: usize| (x % n * n + y % n) * n + z % n;
         let mut edges = Vec::new();
         for i in 0..n * n * n {
@@ -321,13 +354,13 @@ mod tests {
             let index: Vec<_> = (0..defect.len()).map(|i| i.checked_sub(1)).collect();
             let reference = GroundedGraph::new(&index, defect.len() - 1, &edges).unwrap();
             let reference = reference.solve(&defect[1..]).unwrap();
-            let alone = solve(&defect, &edges).unwrap().unwrap();
+            let alone = solve_edges(&defect, &edges).unwrap().unwrap();
             assert_eq!(alone[0], 0.);
             for (a, b) in alone[1..].iter().zip(&reference) {
                 assert!((a - b).abs() < 1e-9, "{a} {b}");
             }
             for threads in [2, 5] {
-                let team = mhd_parallel::with_threads(threads, || solve(&defect, &edges));
+                let team = mhd_parallel::with_threads(threads, || solve_edges(&defect, &edges));
                 let team = team.unwrap().unwrap().unwrap();
                 assert!(
                     team.iter()
@@ -344,7 +377,7 @@ mod tests {
         let mut order: Vec<_> = (0..729).collect();
         order.sort_by_key(|i| (31 * i * i + 17 * i) % 1009);
         let (edges, defect) = graph(9, |i| order[i]);
-        assert!(solve(&defect, &edges).unwrap().is_none());
-        assert!(solve(&defect[1..], &edges[..5]).unwrap().is_none());
+        assert!(solve_edges(&defect, &edges).unwrap().is_none());
+        assert!(solve_edges(&defect[1..], &edges[..5]).unwrap().is_none());
     }
 }
