@@ -737,8 +737,18 @@ fn settled(kinetic: bool, digest: &str) {
     let data = std::fs::read("settled.bin").unwrap();
     assert_eq!(format!("{:x}", Sha256::digest(&data)), digest);
     let wind = kinetic.then(|| Wind::new(0.25, 2.).unwrap());
-    let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
-    let mut s = System::from_bytes(&data, Some(stars)).unwrap();
+    let read = |data: &[u8]| {
+        let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
+        System::from_bytes(data, Some(stars)).unwrap()
+    };
+    // The region of small cells is not part of a restart file.
+    let save = |s: &mut System, name: &str| {
+        let finest = s.finest.take();
+        std::fs::write("new.bin", s.to_bytes()).unwrap();
+        std::fs::rename("new.bin", name).unwrap();
+        s.finest = finest;
+    };
+    let mut s = read(&data);
     let start = s.time;
     println!("START myr {:.3} cells {}", start / MYR, s.gas.len());
     let (place, speed) = drift(&s);
@@ -753,6 +763,7 @@ fn settled(kinetic: bool, digest: &str) {
     };
     s.finest = Some(finest);
     let before = s.totals();
+    let seed = Toroidal::new(9., 0.6, 0.1).unwrap();
     let clock = std::time::Instant::now();
     let report = |round: usize, s: &System| {
         if round % 5 == 0 {
@@ -760,13 +771,20 @@ fn settled(kinetic: bool, digest: &str) {
             println!("ROUND {round} cells {} seconds {seconds:.0}", s.gas.len());
         }
     };
-    let rounds = s.refine(report).unwrap();
-    println!("REFINE_SECONDS {:.0}", clock.elapsed().as_secs_f64());
-    println!(
-        "REFINED rounds {rounds} split {} merged {}",
-        s.ledger.split, s.ledger.merged
-    );
-    let seed = Toroidal::new(9., 0.6, 0.1).unwrap();
+    if let Ok(data) = std::fs::read("state.bin").or_else(|_| std::fs::read("refined.bin")) {
+        println!("CONTINUES sha256 {:x}", Sha256::digest(&data));
+        s = read(&data);
+        s.finest = Some(finest);
+    } else {
+        let rounds = s.refine(report).unwrap();
+        println!(
+            "REFINED rounds {rounds} seconds {:.0} split {} merged {}",
+            clock.elapsed().as_secs_f64(),
+            s.ledger.split,
+            s.ledger.merged
+        );
+        save(&mut s, "refined.bin");
+    }
     loop {
         let now = s.totals();
         let change = (now.gas + now.bodies) / (before.gas + before.bodies) - 1.;
@@ -792,6 +810,7 @@ fn settled(kinetic: bool, digest: &str) {
         assert!(change.abs() < 1e-11, "mass");
         let pass = holds_the_field(&mut s, seed);
         println!("PASS {} {pass}", s.steps);
+        save(&mut s, "state.bin");
         if s.time - start >= 5. * MYR {
             break;
         }

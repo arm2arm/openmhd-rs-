@@ -46,7 +46,9 @@ unchanged. The region of small cells does not follow the disc if it drifts again
 `System::finest` sets the largest volume of a cell inside the ellipsoid of the field.
 Larger cells split. A cell merges only if it is smaller than an eighth of the limit that
 holds for it and its neighbours. The rules for mass and for the ratio of neighbours stay
-as they are. At the start, cells split without merging until none is too large. Contents
+as they are. At the start, cells split without merging until none is too large. From
+`settled` runs after `868d002e5` on, at most one cell in 100,000 may be left for the next steps,
+and the refined state is saved. Contents
 are divided by volume, so mass, momentum and energy stay the same. Later the rule acts at
 every step, together with merging. The present steering (`Motion::Flow`) moves the sites.
 

@@ -878,14 +878,15 @@ impl System {
     }
 
     /// Splits cells without a step in time, until none is too large for
-    /// [`System::finest`]. Calls `watch` after every round and returns their number.
+    /// [`System::finest`], or at most one in 100,000. Those split in the next steps.
+    /// Calls `watch` after every round and returns their number.
     pub fn refine(&mut self, mut watch: impl FnMut(usize, &Self)) -> Result<usize, SystemError> {
-        for round in 0..200 {
+        for round in 0..400 {
             let before = self.ledger.split;
             self.adapt(false)?;
             self.attract()?;
             watch(round, self);
-            if self.ledger.split == before {
+            if self.ledger.split - before <= self.gas.len() as u64 / 100_000 {
                 self.pace = self.gas.prepare().courant;
                 return Ok(round);
             }
