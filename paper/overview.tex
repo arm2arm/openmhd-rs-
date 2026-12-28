@@ -1,0 +1,60 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage{booktabs,tabularx,array,xcolor,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\repo}{https://github.com/arm2arm/openmhd-rs-/blob/main/}
+\newcommand{\src}[2]{\href{\repo#1}{#2}}
+\begin{document}
+{\Large\bfseries OpenMHD-RS: scientific and technical overview}\\
+{\small Internal review draft | 28 December 2026 | Manuscript v25 (27 December)}
+\section*{1. Implemented algorithms and evidence}
+OpenMHD-RS independently implements vector-potential ideal MHD on moving Voronoi meshes in Rust. Conservative gas integrals exchange equal and opposite face fluxes; the magnetic field is reconstructed as $\mathbf B=\overline{\mathbf B}+\nabla\times\mathbf A$. Discrete divergence is measured independently rather than assumed to vanish. The separate galaxy and dust solver currently has no magnetic field.
+
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}X@{}}
+\toprule Algorithm & Implementation and validation scope \\ \midrule
+Finite-volume MHD & HLLD with HLL fallback, moving-face frames, quadratic reconstruction, limiters, Heun integration and screened induction projection. Named periodic fixed/rigid 2.5D reference: 214 cases, 58 checks. \\
+3D Voronoi geometry & Half-space clipping, exact predicates, swept-volume corrections, transient-face handling and Lloyd regularization. 252 static comparisons; sustained nonlinear topology changes remain limited. \\
+Magnetic evolution & Moving helix: order 2.57, error 0.216\% at $32^3$. Twelve prescribed-motion Alfv\'en families: 0.170--1.958\% error at $64^3$, order 2.516--2.934. Paired divergence passes; older raw RMS criterion fails in eight families. \\
+Adaptivity and clocks & Conservative overlap remapping, split/merge, dyadic local steps, pending flux registers and rollback. Self-gravitating wave errors at most 1.51\%; slab reaches 3.3 times mean density, stronger collapse fails positivity. \\
+Gravity and cosmology & Direct KDK, mutual octree/TreePM, periodic PM and adaptive clocks. $64^3$ dark matter matches GADGET-4 power within 0.24\%; $128^3$ gas and dark matter boxes reach $z=0$ without magnetic fields. \\
+MPI and Rayon & Weighted Peano--Hilbert ownership, local kernels and distributed restart. Small 96-rank restart: 125.46 to 26.09 s, identical final checkpoints. Magnetic state and accepted mesh remain replicated. \\
+Discs and galaxy physics & Linear MRI and stratified equilibria pass scoped tests. Nonmagnetic cooling, star formation, winds, black holes, dust drag and synthetic imaging are demonstrated; nonlinear transport and galaxy convergence remain open. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\section*{2. Readiness assessment}
+The roadmap records 132/142 checked items (92/92 core and release decisions). These counts include scoped closures with failed limits; they are not a measure of physical completeness. The strongest publication claim is a verified numerical reference with reproducible, explicitly bounded experiments, not a production-ready magnetized galaxy or cosmology code.
+
+\textbf{Evidence:} \src{paper/final/main.tex}{manuscript v25}, \src{docs/DEVELOPMENT_STATUS.md}{development review}, \src{docs/ROADMAP.md}{roadmap}, \src{benchmarks/m2/deforming-ladder/c4/README.md}{wave matrix}, \src{crates/mhd-vector-pot/src/moving3.rs}{3D solver}, \src{crates/mhd-core/src/lib.rs}{core kernels}.
+\newpage
+{\Large\bfseries Open problems and proposed roadmap}
+\section*{3. Outstanding scientific and HPC limitations}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Magnetic robustness: gauge convergence misses its target; a stronger fluid-following wave exceeds the local divergence bound. Higher-contrast collapse produces invalid states. Prescribed-motion tests do not establish general nonlinear accuracy.
+\item MRI saturation: fine/coarse stress-to-pressure ratio 2.534 exceeds the registered upper bound of 2. Heat-accounting correction reduces one energy residual 65-fold without changing the physical trajectory. Saturation is not converged.
+\item Distributed memory: magnetic projection reuse yields 3.02$\times$ speedup from one to eight nodes on a short $64^3$ test. Full-period accuracy uses a different build. Replicated state and lattice plane limits obstruct larger runs. The 64$\times$ speedup on 96 processes belongs to the nonmagnetic gas solver.
+\item Cosmology: matched dark-matter softening study remains open; gas gravitational work, shock heating and temperature convergence are unresolved. Magnetic expansion and flux freezing have not been validated in a coupled cosmological volume.
+\item Galaxy and dust physics: starburst peak is resolution dependent; metal cooling and magnetic fields are absent from the galaxy solver. Doubling disc width changes dust height by 32.6\%; turbulent settling remains unresolved.
+\end{itemize}
+\section*{4. Proposed implementation sequence}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}X@{}}
+\toprule Priority & Deliverable and acceptance evidence \\ \midrule
+P0: Core robustness & Preserve existing wave controls; isolate gauge, topology and positivity failures. Require predeclared convergence, independent divergence and conservative budget checks on stronger fluid-driven cases. \\
+P1: Disc physics & Resolve numerical heating and stress sensitivity; repeat MRI and gravitoturbulence with fixed seeds and averaging windows. Verify resistive and zero-net-flux cases, then stratified turbulent dust settling. \\
+P1: HPC (parallel track) & Replace replicated mesh/state with owner-local storage and bounded halos; remove projection plane bottleneck. Measure per-rank memory, communication, strong/weak scaling and restart equivalence on larger meshes. \\
+P2: Cosmology & Complete matched C1 softening tests; fix gas momentum/work and shock heating. Validate comoving magnetic expansion and flux freezing, then compare matched nonradiative gas+DM boxes with AREPO. \\
+P3: Galaxy formation & Couple validated C2 to cooling, multiphase ISM, stars and feedback. Require resolved halo tests, baryon accounting, cosmic star-formation density and stellar-to-halo mass convergence before magnetized production runs. \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\textbf{Official open checklist:} M6a 2; M6b 1; C1 1; C2 4; C3 2. P0 and the HPC track also revisit scoped limitations of closed milestones. Priorities are review recommendations, not newly approved project decisions.
+
+\textbf{Review basis and limitations:} selected v25 LaTeX sections, roadmap, development review, benchmark records and selected Rust source excerpts. No independent execution, full source audit or complete compiled-PDF review was performed. AI attribution and causal productivity claims require separate evidence.
+
+\textbf{Further evidence:} \src{paper/final/sections/08_discussion.tex}{manuscript limitations}, \src{benchmarks/discs/magnetic-disc/SATURATION.md}{MRI saturation}, \src{docs/CORE_SOLVER_LIMITS.md}{core limits}, \src{paper/final/sections/04_parallel.tex}{parallel results}.
+\end{document}
