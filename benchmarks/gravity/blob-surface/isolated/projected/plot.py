@@ -53,12 +53,13 @@ def history():
             ax.plot(x, series, color=color, lw=2.3)
             ax.scatter(x[-1], series[-1], color=color, s=24, zorder=3)
             ax.annotate(f"{series[-1]:.3f}", (x[-1], series[-1]), xytext=(6, 0),
-                        textcoords="offset points", va="center", color=color, weight="bold", fontsize=10)
+                        textcoords="offset points", va="center", color=color, weight="bold", fontsize=10,
+                        bbox=dict(boxstyle="square,pad=.03", fc="white", ec="none"))
     for ax in (left, right):
         ax.set_xticks([0., .025, .05, .075, .1, .125], ["0", ".025", ".050", ".075", ".100", ".125"])
         ax.set_xlim(0, .145)
         ax.set_xlabel("Time in code units", labelpad=9)
-    left.axhline(3.3, color=MUTED, ls="--", lw=1.1)
+    left.axhline(3.3, xmax=.85, color=MUTED, ls="--", lw=1.1)
     left.text(.004, 3.325, "3.3 threshold", color=MUTED, size=10, va="bottom")
     left.set_ylim(bottom=2.1, top=max(3.9, left.get_ylim()[1]+.05))
     right.set_ylim(.4, 1.03)

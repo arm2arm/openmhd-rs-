@@ -1,0 +1,6 @@
+test_intermediate_entropy (__main__.Comparison.test_intermediate_entropy) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

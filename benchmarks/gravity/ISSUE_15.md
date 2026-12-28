@@ -7,6 +7,10 @@ mean density and matches the exact solution within 1.8%.** The slab is
 one-dimensional, periodic and does not rotate. No run has collapsed a rotating
 cloud or launched an outflow. That work moves to [issue 492](https://github.com/arm2arm/openmhd-rs-/issues/492).
 
+For the subsequent 28 December measurements see the
+[rotating cloud follow-up](ISSUE_492.md). The results below record
+the scope at the time of closure.
+
 This scope follows the owner's decisions of 23 and 26 December in the
 [roadmap](../../docs/ROADMAP.md#m4--mesh-adaptation-and-physical-extensions-48-weeks). No limit was changed.
 
