@@ -25,6 +25,8 @@ PROGRAM = "gas-blob-evrard.gz"
 SIX_HOUR = "six-hour.json"
 SIX_PILOT = "pilot-indexed-six-hour"
 SIX_LONG = "long-indexed-six-hour"
+SEVEN_HOUR = "seven-hour.json"
+SEVEN_LONG = "long-indexed-seven-hour"
 
 
 def execution():
@@ -35,6 +37,20 @@ def execution():
         "pilot_job_seconds", "long_job_seconds", "reserve_seconds"))
     if total != plan["total_job_wall_seconds"] or total != 21600:
         raise ValueError("Incorrect six-hour budget")
+    return plan
+
+
+def extended_execution(previous):
+    plan = json.loads((HERE / SEVEN_HOUR).read_text())
+    charged = sum(previous[key] for key in ("prepare_job_seconds", "build_job_seconds",
+                                           "pilot_job_seconds", "reserve_seconds"))
+    wrapper = previous["long_job_seconds"] - previous["long_executor_seconds"]
+    if (plan["previous_plan_sha256"] != sha(HERE / SIX_HOUR)
+            or plan["previous_decision_sha256"] != sha(HERE / "evidence/20261211/six-hour/decision.json")
+            or plan["total_job_wall_seconds"] != 25200
+            or charged + plan["long_job_seconds"] != plan["total_job_wall_seconds"]
+            or plan["long_job_seconds"] - plan["long_executor_seconds"] != wrapper):
+        raise ValueError("Incorrect seven-hour budget or historical receipts")
     return plan
 
 
@@ -91,6 +107,8 @@ def prepare_build(dest, mode):
 
 
 def prepare_case(dest, case, resources=None, site_job_limit=None):
+    extended = case == SEVEN_LONG
+    case = SIX_LONG if extended else case
     build = dest.parent / "build"
     out = build / "outputs"
     executable = out / PROGRAM
@@ -139,6 +157,7 @@ def prepare_case(dest, case, resources=None, site_job_limit=None):
         timeout = calibration["timeout_seconds"]
     elif case in {SIX_PILOT, SIX_LONG}:
         plan = execution()
+        budget = extended_execution(plan) if extended else plan
         build_spec = json.loads((build / "reana.yaml").read_text())
         steps = build_spec["workflow"]["specification"]["steps"]
         if (steps[-1]["name"] != "six-hour-build"
@@ -146,7 +165,7 @@ def prepare_case(dest, case, resources=None, site_job_limit=None):
                 or steps[-1]["kubernetes_job_timeout"] != plan["build_job_seconds"]
                 or (cpus, memory) != (plan["compute_cpus"], plan["compute_memory"])):
             raise ValueError("The six-hour cases require their shared pinned build and resource profile")
-        extra["execution_plan_sha256"] = sha(HERE / SIX_HOUR)
+        extra["execution_plan_sha256"] = sha(HERE / (SEVEN_HOUR if extended else SIX_HOUR))
         if case == SIX_PILOT:
             deadline = plan["pilot_job_seconds"]
             timeout = plan["pilot_executor_seconds"]
@@ -166,14 +185,18 @@ def prepare_case(dest, case, resources=None, site_job_limit=None):
                     or run["binary_sha256"] != receipt["binary_sha256"]
                     or run["build_sha256"] != sha(out / "build.json")
                     or run["resource_profile_sha256"] != sha(resources)
-                    or run["execution_plan_sha256"] != extra["execution_plan_sha256"]
+                    or run["execution_plan_sha256"] != sha(HERE / SIX_HOUR)
                     or not math.isfinite(elapsed) or not 0 < elapsed <= plan["pilot_executor_seconds"]
                     or sha(archive) != plan["indexed_replay_sha256"]
                     or prefix_records(pilot_stdout, plan["indexed_replay_frame"])
                        != prefix_records(archive, plan["indexed_replay_frame"])):
                 raise ValueError("The original pilot gates and indexed replay prefix must pass")
-            deadline = min(site_job_limit, plan["long_job_seconds"])
-            timeout = plan["long_executor_seconds"] - (plan["long_job_seconds"] - deadline)
+            if extended and (budget["pilot_run_sha256"] != sha(pilot_receipt)
+                    or budget["build_sha256"] != sha(out / "build.json")
+                    or run["runner_sha256"] != sha(HERE / "remote.py")):
+                raise ValueError("The extended run requires the archived build, pilot and runner")
+            deadline = min(site_job_limit, budget["long_job_seconds"])
+            timeout = budget["long_executor_seconds"] - (budget["long_job_seconds"] - deadline)
             forecast = plan["projection_with_headroom_multiplier"] * elapsed
             if forecast > timeout:
                 raise ValueError(f"Measured pilot projects {forecast:.1f} s with headroom; {timeout} s is available")
@@ -205,7 +228,7 @@ def prepare_case(dest, case, resources=None, site_job_limit=None):
         event_profile_sha256=sha(HERE / "event-profile.json") if profile_case else None,
         **extra,
     ))
-    step = common.step(case, "python3 evrard.py run", cpus, memory)
+    step = common.step(SEVEN_LONG if extended else case, "python3 evrard.py run", cpus, memory)
     if deadline is not None:
         step["kubernetes_job_timeout"] = deadline
     common.workflow(dest, ["case.json", "evrard.py", *parts, *extra_files],
@@ -218,13 +241,13 @@ def main():
     parser.add_argument("directory", type=Path)
     parser.add_argument("stem")
     build_modes = {"build", "profile-build", "six-hour-build", "checks", "source-test"}
-    cases = build_modes | {"pilot", "long", "profile-baseline", "profile-indexed", SIX_PILOT, SIX_LONG}
+    cases = build_modes | {"pilot", "long", "profile-baseline", "profile-indexed", SIX_PILOT, SIX_LONG, SEVEN_LONG}
     parser.add_argument("case", choices=sorted(cases))
     parser.add_argument("--collect-only", action="store_true")
     parser.add_argument("--submit-only", action="store_true",
                         help="submit the workflow and return to a separate monitor")
     parser.add_argument("--site-job-limit", type=int,
-                        help="confirmed maximum Kubernetes pod deadline for the long six-hour case")
+                        help="confirmed maximum Kubernetes pod deadline for a budgeted long case")
     parser.add_argument("--resources", type=Path, help="frozen resource-only profile for a case")
     args = parser.parse_args()
     if "REANA_SERVER_URL" not in os.environ and "REANA_ACCESS_TOKEN" not in os.environ:
@@ -246,7 +269,7 @@ def main():
     workflow_name = name + ".1"
     # The common collector watches for 30 minutes at a time. A workspace
     # check has up to an hour for tests after preparation and Clippy.
-    windows = 12 if args.case == SIX_LONG else 3 if args.case in {"checks", "long", SIX_PILOT} else 1
+    windows = {SIX_LONG: 12, SEVEN_LONG: 14, "checks": 3, "long": 3, SIX_PILOT: 3}.get(args.case, 1)
     for window in range(windows):
         try:
             return 0 if common.collect(command, dest, workflow_name) else 1
