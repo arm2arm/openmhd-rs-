@@ -53,19 +53,19 @@ def render(frame, clocks, levels):
         label(x+28, 1786, "5 kpc", 40)
         # Aligned bars show the fraction of all owners at each local step.
         offset = x
-        label(x, 1952, "Local steps", 41, bold=True)
+        label(x, 1952, "Steps" if levels == 4 else "Local steps", 41, bold=True)
         for k in range(levels):
-            fraction = bins[k] if k < levels-1 else bins[k:].sum()
-            end = x + round(PANEL * bins[:k+1].sum()) if k < levels-1 else x + PANEL
+            fraction = bins[k]
+            end = x + round(PANEL * bins[:k+1].sum())
             if end > offset:
                 draw.rectangle((offset, 1890, end-1, 1906), fill=ACCENTS[k])
             offset = end
-            pos = x + 315 + k*(PANEL-295)/levels
+            start_key = 172 if levels == 4 else 315
+            pos = x + start_key + k*(PANEL-start_key)/levels
             step = f"{375 / 2**k:g} kyr"
-            if k == 3 and levels == 4:
-                step = "≤" + step
             label(pos, 1952, step, 40, ACCENTS[k], bold=True)
-            label(pos + (230 if levels == 3 else 242), 1952, f"{fraction:.1%}", 40)
+            share = "<0.1%" if 0 < fraction < 0.0005 else f"{fraction:.1%}"
+            label(pos + (230 if levels == 3 else 242), 1952, share, 40)
 
     draw.line((1920, 142, 1920, 1970), fill="#27304a", width=2)
     label(1920, 70, f"{t:.1f} Myr", 62, "#ffda98", True, "mm")
@@ -106,6 +106,8 @@ def main():
     bins = np.stack([read_clocks(args.summary/f"{m}-clocks.csv", count)
                      for m in ("sph", "lloyd")], axis=1)
     levels = 4 if np.any(bins[:, :, 3:]) else 3
+    if np.any(bins[:, :, levels:]):
+        raise ValueError("More local steps than this experiment's legend can display")
     pipe = encode(args.output) if args.movie else None
 
     def save(i, task):

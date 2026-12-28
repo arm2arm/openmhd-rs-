@@ -77,6 +77,8 @@ def summary(folder, method, count, adaptive):
                     local_updates=sum(int(b[2]) for b in bins),
                     owner_level_changes=changes,
                     windows_with_multiple_levels=int(np.sum((levels > 0).sum(axis=1)>1)),
+                    populated_windows_by_dt_myr={str(dt/2**level):int((col>0).sum())
+                        for level, col in enumerate(levels.T) if col.max()},
                     average_population_by_dt_myr={str(dt/2**level):float(col.mean())
                         for level, col in enumerate(levels.T) if col.max()})
     else:

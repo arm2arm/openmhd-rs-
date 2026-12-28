@@ -35,12 +35,24 @@ def main():
                                        "#566273", "#29495c", "#8e6118")):
             values = bins[f"level{level}"]
             if np.any(values):
-                ax.plot(.375*bins["window"], values/32000, lw=1.6, color=color,
-                        label=f"{375/2**level:g} kyr")
+                times = .375*bins["window"]
+                if values.max() < 32:
+                    # Individual cells lie below the resolution of the percent axis.
+                    mask = values > 0
+                    peak = int(np.argmax(values))
+                    ax.scatter(times[mask], values[mask]/32000, marker="D", s=32,
+                               color=color, clip_on=False, zorder=4)
+                    ax.annotate(f"{375/2**level:g} kyr in {mask.sum()} windows",
+                                xy=(times[peak], values[peak]/32000), xytext=(times[peak]-34, .064),
+                                fontsize=10.5, ha="center", color="#934606",
+                                arrowprops=dict(arrowstyle="-", color=color, lw=1.2))
+                else:
+                    ax.plot(times, values/32000, lw=1.6, color=color,
+                            label=f"{375/2**level:g} kyr")
         ax.set(xlim=(0, 288), xticks=np.arange(0, 289, 48), xlabel="Time (Myr)",
                ylim=(0, .56), yticks=np.arange(0, .51, .1))
         ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-        ax.legend(ncol=3, loc="lower center", frameon=False, handlelength=1.35, fontsize=11)
+        ax.legend(ncol=3, loc="upper center", frameon=False, handlelength=1.35, fontsize=11)
     profiles = np.genfromtxt(args.data/"profiles.csv", delimiter=",", names=True)
     radii = np.r_[profiles["r_in_kpc"], profiles["r_out_kpc"][-1]]
     for ax, time in zip(axes[1], (144, 288)):
