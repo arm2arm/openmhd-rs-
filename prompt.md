@@ -4412,3 +4412,7 @@ This answered the offer to open a small pull request with the second wall review
 **12:22 UTC · Codex in Orca (user)**
 
 > ok now commit prompt.md to main and delete the merged branch
+
+**15:02 UTC · Claude in Orca (user)**
+
+> Continue where you left off. Retry with the same models you were using, including for subagents.

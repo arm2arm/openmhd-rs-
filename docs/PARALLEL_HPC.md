@@ -4,19 +4,23 @@ OpenMHD-RS can run a simulation on MPI ranks, with one Rayon thread pool per ran
 
 ## Which layout for which program
 
-The programs without a magnetic field divide their work among ranks and threads as
-measured in the benchmarks. Their results do not depend on the layout, bit for bit.
+The programs divide their work among ranks and threads as measured in the benchmarks.
+Their results do not depend on the layout, bit for bit.
 
 | program | what a rank owns | good layout | measured |
 | --- | --- | --- | --- |
 | `cosmic-box-mpi` | its gas cells and particles, and copies of the neighbours | one rank for each core, up to one for each plane of the Fourier mesh | [1 to 1,024 ranks](../benchmarks/cosmology/gas-box-ranks/README.md) |
 | `galaxy-mpi` | its stars and dark matter with their part of the tree, and the gas during its steps. All ranks know all bodies | 8 threads for each rank | [1 to 256 ranks](../benchmarks/galaxy/node-scaling/README.md) |
 | `disc-mpi` | its gas and dust, and planes of the Fourier grid. All ranks know all accelerations | 8 threads for each rank | [1 to 256 ranks](../benchmarks/discs/node-scaling/README.md) |
+| `moving-wave-mpi` | planes of the magnetic solve and the clipping and fits of its cells. **Every rank stores the whole mesh** | 8 ranks for each node of 48 cores, 5 threads each and a core for messages, with the profile `reuse` | [1 to 8 nodes](../benchmarks/m2/shared-solve/README.md#measured-time-for-eight-steps), 3 times faster on 8 nodes than on 1 |
 
 On one node with Open MPI use `--mca pml ob1 --mca btl vader,self`. Between nodes use
 `--mca pml ucx -x UCX_TLS=self,sysv,rc_v -x UCX_RNDV_THRESH=inf`, and `ud_v` in place of `rc_v` for a
-thousand ranks or more, because reliable connections run out. The magnetic solver described below
-still stores the whole mesh on every rank.
+thousand ranks or more, because reliable connections run out.
+
+The magnetic solver is not ready for a thousand ranks. Its solve gives each rank whole planes of
+the lattice, so at most N ranks can share it on N³ cells. Each rank also stores the whole state: on 64³
+cells the first rank needed 8.3 GB with 8 ranks and still 3.3 GB with 64.
 
 ## The magnetic solver and older examples
 
