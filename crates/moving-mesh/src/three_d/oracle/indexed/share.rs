@@ -7,7 +7,8 @@
 //! left cell, so the closed faces of all ranges follow each other in key order.
 //! Every process receives them and publishes the complete geometry, equal to
 //! that of a build alone. On request the polygons and supports of the faces go
-//! only to the processes whose own cells they touch.
+//! only to the processes whose own cells they touch, and the faces themselves
+//! only to those whose own cells or their neighbours they touch.
 use super::super::{assembly::ClosedFace, clip, moments::LocalFaceFan};
 use super::*;
 use mhd_io::{Decoder, Encoder};
@@ -57,7 +58,7 @@ fn pack(packets: &[Vec<u8>]) -> Vec<f64> {
 }
 
 /// Each packet of a message as words with its length in bytes.
-fn unpack(message: &[f64]) -> Wire<Vec<(&[f64], usize)>> {
+fn unpack(message: &[f64]) -> Wire<Vec<Packet<'_>>> {
     let short = || "short message".to_owned();
     let count = *message.first().ok_or_else(short)? as usize;
     let lengths = message.get(1..1 + count).ok_or_else(short)?;
@@ -73,7 +74,7 @@ fn unpack(message: &[f64]) -> Wire<Vec<(&[f64], usize)>> {
         .collect()
 }
 
-fn bytes((words, length): (&[f64], usize)) -> Vec<u8> {
+fn bytes((words, length): Packet<'_>) -> Vec<u8> {
     let bytes = words.iter().flat_map(|w| w.to_bits().to_le_bytes());
     bytes.take(length).collect()
 }
@@ -146,7 +147,39 @@ struct Build<'a, 'b> {
     /// Cells of every process that need their polygons, or `None` if every
     /// process keeps all polygons.
     own: Option<Vec<Range<usize>>>,
+    /// Ascending runs of the cells of every process and their neighbours, or
+    /// `None` if every process receives all faces.
+    near: Option<Vec<Vec<Range<usize>>>>,
     rank: usize,
+}
+
+/// Runs of the marked cells.
+fn runs(marks: &[bool]) -> Vec<Range<usize>> {
+    let mut start = 0;
+    let parts = marks.chunk_by(|a, b| a == b).map(|part| {
+        start += part.len();
+        (part[0], start - part.len()..start)
+    });
+    parts.filter(|part| part.0).map(|part| part.1).collect()
+}
+
+/// Mark the cells in `own` and those that share a face with them.
+fn mark_near(
+    count: usize,
+    own: Range<usize>,
+    faces: impl Iterator<Item = [usize; 2]>,
+) -> Vec<bool> {
+    let mut near = vec![false; count];
+    near[own.clone()].fill(true);
+    for ends in faces.filter(|ends| ends.iter().any(|i| own.contains(i))) {
+        ends.into_iter().for_each(|i| near[i] = true);
+    }
+    near
+}
+
+/// Both cells of a periodic face.
+fn sides(face: &SharedFace3) -> [usize; 2] {
+    [face.left, face.right.unwrap_or(face.left)].map(|i| i as usize)
 }
 
 impl Build<'_, '_> {
@@ -265,11 +298,102 @@ impl Build<'_, '_> {
 
     /// Whether a process keeps the polygon of a face.
     fn keeps(&self, process: usize, face: &SharedFace3) -> bool {
-        self.own.as_ref().is_none_or(|own| {
-            let own = &own[process];
-            own.contains(&(face.left as usize))
-                || face.right.is_some_and(|r| own.contains(&(r as usize)))
+        let own = self.own.as_ref().map(|own| &own[process]);
+        own.is_none_or(|own| sides(face).iter().any(|i| own.contains(i)))
+    }
+
+    /// Whether a process receives a face.
+    fn wants(&self, process: usize, face: &SharedFace3) -> bool {
+        self.near.as_ref().is_none_or(|near| {
+            let runs = &near[process];
+            sides(face).iter().any(|&i| {
+                let k = runs.partition_point(|run| run.end <= i);
+                runs.get(k).is_some_and(|run| run.contains(&i))
+            })
         })
+    }
+
+    /// The runs of near cells of all processes. A process that met an error
+    /// has no faces to tell of, and reports it with its next message.
+    fn find_near(&self, peers: &dyn Peers, closed: &[ClosedFace]) -> Wire<Vec<Vec<Range<usize>>>> {
+        let Some(own) = &self.own else {
+            return Err("own cells of a divided build".into());
+        };
+        let of = |r: usize| {
+            let faces = closed.iter().filter(move |f| self.keeps(r, &f.face));
+            faces.map(|f| sides(&f.face))
+        };
+        let out = (0..self.ranges.len()).map(|r| {
+            let foreign = (r != self.rank).then(|| of(r));
+            let ends = foreign.into_iter().flatten().flatten();
+            ends.map(|i| i as f64).collect()
+        });
+        let found = peers::exchange_sized(peers, out.collect())?;
+        let count = self.work.generators.len();
+        let ends = found.iter().flat_map(|m| m.as_chunks::<2>().0);
+        let ends = ends.map(|ends| ends.map(|i| (i as usize).min(count - 1)));
+        let ends = ends.chain(of(self.rank));
+        let near = runs(&mark_near(count, own[self.rank].clone(), ends));
+        let message = near.iter().flat_map(|run| [run.start, run.end]);
+        let all = peers::share(peers, message.map(|i| i as f64).collect())?;
+        let read = |message: &Vec<f64>| {
+            let runs = message.as_chunks::<2>().0.iter();
+            runs.map(|run| run[0] as usize..run[1] as usize).collect()
+        };
+        Ok(all.iter().map(read).collect())
+    }
+
+    /// The faces for one process behind their number.
+    fn faces(&self, process: usize, closed: &[ClosedFace]) -> Wire<Vec<Vec<u8>>> {
+        let all = 0..closed.len();
+        let wanted: Vec<_> = all
+            .filter(|&k| self.wants(process, &closed[k].face))
+            .collect();
+        let mut number = Encoder::new();
+        number.usize(wanted.len());
+        let blocks = wanted.len().div_ceil(POLYGONS);
+        let encode = |b: usize| {
+            let mut out = Encoder::new();
+            for &k in &wanted[b * POLYGONS..wanted.len().min((b + 1) * POLYGONS)] {
+                write_closed(&mut out, &closed[k])?;
+            }
+            Ok(out.finish())
+        };
+        let blocks = crate::parallel::map_indexed(blocks, NonZeroUsize::MIN, encode);
+        std::iter::once(Ok(number.finish())).chain(blocks).collect()
+    }
+
+    /// The faces of `process` at the start of `packets`, and the rest.
+    fn read_faces<'p>(
+        &self,
+        process: usize,
+        packets: &'p [Packet<'p>],
+    ) -> Wire<(Vec<ClosedFace>, &'p [Packet<'p>])> {
+        let (&number, packets) = packets.split_first().ok_or("number of shared faces")?;
+        let number = Decoder::new(&bytes(number)).usize()?;
+        let (blocks, rest) = packets
+            .split_at_checked(number.div_ceil(POLYGONS))
+            .ok_or("number of shared faces")?;
+        let decode = |b: usize| -> Wire<Vec<_>> {
+            let packet = bytes(blocks[b]);
+            let mut input = Decoder::new(&packet);
+            let read = |_| -> Wire<_> {
+                let face = self.read_closed(&mut input)?;
+                if !self.ranges[process].contains(&(face.face.left as usize)) {
+                    return Err("left cell of a shared face".into());
+                }
+                Ok(face)
+            };
+            let count = POLYGONS.min(number - b * POLYGONS);
+            let faces = (0..count).map(read).collect::<Wire<Vec<_>>>()?;
+            input.finish().map(|()| faces)
+        };
+        let blocks = crate::parallel::map_indexed(blocks.len(), NonZeroUsize::MIN, decode);
+        let mut faces = Vec::with_capacity(number);
+        for block in blocks {
+            faces.extend(block?);
+        }
+        Ok((faces, rest))
     }
 
     /// Positions of the faces whose polygons a process keeps.
@@ -292,17 +416,28 @@ impl Build<'_, '_> {
     }
 
     /// One message for all processes and one for each. The first has the
-    /// cells and surfaces, and the polygons too if every process keeps them.
+    /// cells, and the faces and polygons too if every process receives them.
     fn messages(&self, parts: &Parts) -> Wire<(Vec<f64>, Vec<Vec<f64>>)> {
         let mut shared = self.surfaces(parts)?;
-        let mut each = vec![Vec::new(); self.ranges.len()];
+        if self.near.is_none() {
+            shared.extend(self.faces(self.rank, &parts.1)?);
+        }
         if self.own.is_none() {
             shared.extend(self.polygons(self.rank, &parts.1));
-        } else {
-            for r in (0..each.len()).filter(|&r| r != self.rank) {
-                each[r] = pack(&self.polygons(r, &parts.1));
-            }
+            return Ok((pack(&shared), vec![Vec::new(); self.ranges.len()]));
         }
+        let each = |r: usize| -> Wire<Vec<f64>> {
+            if r == self.rank {
+                return Ok(Vec::new());
+            }
+            let mut packets = Vec::new();
+            if self.near.is_some() {
+                packets = self.faces(r, &parts.1)?;
+            }
+            packets.extend(self.polygons(r, &parts.1));
+            Ok(pack(&packets))
+        };
+        let each = (0..self.ranges.len()).map(each).collect::<Wire<_>>()?;
         Ok((pack(&shared), each))
     }
 
@@ -319,12 +454,9 @@ impl Build<'_, '_> {
         }
     }
 
-    /// The own cells and the surfaces of the closed faces.
+    /// The own cells behind the measures of the build.
     fn surfaces(&self, (cells, closed, quality): &Parts) -> Wire<Vec<Vec<u8>>> {
-        let own = &self.ranges[self.rank];
         let blocks = cells.len().div_ceil(BLOCK);
-        let first =
-            |cell: usize| closed.partition_point(|f| (f.face.left as usize) < own.start + cell);
         let encode = |b: usize| -> Wire<Vec<u8>> {
             let (start, end) = (b * BLOCK, cells.len().min((b + 1) * BLOCK));
             let mut out = Encoder::new();
@@ -335,11 +467,6 @@ impl Build<'_, '_> {
                 out.float(cell.surface_area);
                 out.float(cell.bounding_radius);
                 out.float(cell.minimum_generator_face_distance);
-            }
-            let faces = &closed[first(start)..first(end)];
-            out.usize(faces.len());
-            for face in faces {
-                write_closed(&mut out, face)?;
             }
             Ok(out.finish())
         };
@@ -358,12 +485,14 @@ impl Build<'_, '_> {
         ] {
             out.usize(v);
         }
+        out.usize(closed.len());
         let blocks = crate::parallel::map_indexed(blocks, NonZeroUsize::MIN, encode);
         std::iter::once(Ok(out.finish())).chain(blocks).collect()
     }
 
-    /// The cells and faces of another process from its two messages.
-    fn receive(&self, process: usize, message: &[f64], polygons: &[f64]) -> Wire<Parts> {
+    /// The cells and faces of another process from its two messages, and the
+    /// number of all its faces.
+    fn receive(&self, process: usize, message: &[f64], each: &[f64]) -> Wire<(Parts, usize)> {
         let packets = unpack(message)?;
         let (&head, blocks) = packets.split_first().ok_or("empty message")?;
         let head = bytes(head);
@@ -377,12 +506,13 @@ impl Build<'_, '_> {
             clipping_planes: input.usize()?,
             predicate_operations: input.usize()?,
         };
+        let all_faces = input.usize()?;
         input.finish()?;
         let range = self.ranges[process].clone();
-        let (blocks, shared) = blocks
+        let (blocks, mut shared) = blocks
             .split_at_checked(range.len().div_ceil(BLOCK))
             .ok_or("number of shared blocks")?;
-        let decode = |b: usize| -> Wire<(Vec<_>, Vec<_>)> {
+        let decode = |b: usize| -> Wire<Vec<_>> {
             let start = range.start + b * BLOCK;
             let cells = start..range.end.min(start + BLOCK);
             let packet = bytes(blocks[b]);
@@ -399,32 +529,36 @@ impl Build<'_, '_> {
                     incidences: Vec::new(),
                 })
             };
-            let own = cells.clone().map(read).collect::<Wire<_>>()?;
-            let count = input.count(8)?;
-            let faces = (0..count).map(|_| {
-                let face = self.read_closed(&mut input)?;
-                if !cells.contains(&(face.face.left as usize)) {
-                    return Err("left cell of a shared face".into());
-                }
-                Ok(face)
-            });
-            let faces = faces.collect::<Wire<_>>()?;
-            input.finish()?;
-            Ok((own, faces))
+            let own = cells.map(read).collect::<Wire<_>>()?;
+            input.finish().map(|()| own)
         };
         let blocks = crate::parallel::map_indexed(blocks.len(), NonZeroUsize::MIN, decode);
-        let (mut cells, mut closed) = (Vec::new(), Vec::new());
+        let mut cells = Vec::with_capacity(range.len());
         for block in blocks {
-            let (own, faces) = block?;
-            cells.extend(own);
-            closed.extend(faces);
+            cells.extend(block?);
+        }
+        let each = if self.own.is_some() {
+            unpack(each)?
+        } else {
+            Vec::new()
+        };
+        let mut each = &each[..];
+        let faces = if self.near.is_some() {
+            &mut each
+        } else {
+            &mut shared
+        };
+        let (mut closed, rest) = self.read_faces(process, faces)?;
+        *faces = rest;
+        let (polygons, rest) = if self.own.is_some() {
+            (each, shared)
+        } else {
+            (shared, each)
+        };
+        if !rest.is_empty() {
+            return Err("number of shared blocks".into());
         }
         let kept = self.kept(self.rank, &closed);
-        let polygons = match self.own {
-            Some(_) if shared.is_empty() => unpack(polygons)?,
-            Some(_) => return Err("number of shared blocks".into()),
-            None => shared.to_vec(),
-        };
         if polygons.len() != kept.len().div_ceil(POLYGONS) {
             return Err("number of shared polygons".into());
         }
@@ -449,7 +583,7 @@ impl Build<'_, '_> {
                 face.support.planes = polygon.planes;
             }
         }
-        Ok((cells, closed, quality))
+        Ok(((cells, closed, quality), all_faces))
     }
 
     fn read_closed(&self, input: &mut Decoder<'_>) -> Wire<ClosedFace> {
@@ -488,6 +622,8 @@ impl Build<'_, '_> {
     }
 }
 
+/// A packet of a message with its length in bytes.
+type Packet<'a> = (&'a [f64], usize);
 /// Cells and image of a periodic face.
 type Ends = (usize, usize, Image3);
 
@@ -587,21 +723,24 @@ fn write_polygon(out: &mut Encoder, closed: &ClosedFace) {
 
 /// Clip and close all cells of `work` together. Call on the communicating
 /// thread of every process with the same sites. `None` if a process met an
-/// error. A build alone then reports it. With `divided` a process keeps the
-/// polygons of the faces of its [`peers::range`] of cells only.
+/// error. A build alone then reports it. Unless it keeps everything, a
+/// process has the polygons of the faces of its [`peers::range`] of cells
+/// only. With [`Keep::NearFaces`] it also lacks other faces that touch neither
+/// these cells nor their neighbours. The number of all faces is returned too.
 pub(super) fn build(
     work: &OwnerClipping<'_>,
     peers: &dyn Peers,
-    divided: bool,
-) -> Wire<Option<Parts>> {
+    keep: Keep,
+) -> Wire<Option<(Parts, usize)>> {
     let (rank, size) = (peers.rank(), peers.size());
-    let shared = Build {
+    let mut shared = Build {
         work,
         ranges: ranges(size, work.generators.len()),
-        own: divided.then(|| {
+        own: (keep != Keep::Everything).then(|| {
             let own = |r| peers::range(r, size, work.generators.len());
             (0..size).map(own).collect()
         }),
+        near: None,
         rank,
     };
     let failed = |message: &Vec<f64>| message.first() == Some(&FAILED);
@@ -625,7 +764,15 @@ pub(super) fn build(
         return Ok(None);
     };
     let own = timed(Some(peers), "cell joining", || {
-        let mut own = shared.close(assembly, &sides)?;
+        shared.close(assembly, &sides)
+    });
+    if keep == Keep::NearFaces {
+        shared.near = Some(timed(Some(peers), "cell messages", || {
+            shared.find_near(peers, own.as_ref().map_or(&[], |own| &own.1))
+        })?);
+    }
+    let own = timed(Some(peers), "cell joining", || {
+        let mut own = own?;
         let (surfaces, polygons) = shared.messages(&own)?;
         shared.trim(&mut own.1);
         Ok::<_, String>((own, surfaces, polygons))
@@ -645,23 +792,31 @@ pub(super) fn build(
     timed(Some(peers), "cell joining", || {
         let mut own = Some(own);
         let mut all = Parts::default();
+        let mut all_faces = 0;
         // Drop each message when its cells and faces are read.
         for (r, message) in messages.into_iter().zip(polygons).enumerate() {
             let part = if r == rank { own.take() } else { None };
-            let part = part.map_or_else(|| shared.receive(r, &message.0, &message.1), Ok)?;
+            let part = part.map(|own| {
+                let faces = own.1.len();
+                Ok((own, faces))
+            });
+            let (part, faces) =
+                part.unwrap_or_else(|| shared.receive(r, &message.0, &message.1))?;
+            all_faces += faces;
             all.0.extend(part.0);
             all.1.extend(part.1);
             merge(&mut all.2, &part.2);
         }
         let one_tile = work.generators.len() <= TILE;
         let within = !one_tile || all.2.predicate_operations <= clip::MAX_PREDICATES;
-        Ok(within.then_some(all))
+        Ok(within.then_some((all, all_faces)))
     })
 }
 
 /// Number the faces of `parts` and complete a geometry whose polygons are
 /// divided. The process of a cell sends its measured extent to all others.
-/// With `near` the faces away from the own cells are dropped first.
+/// With `near`, the number of all faces, those away from the own cells are
+/// dropped first.
 /// Returns the own faces too. Every process returns an error if one has one.
 pub(super) fn publish(
     domain: Domain3,
@@ -669,12 +824,23 @@ pub(super) fn publish(
     mut parts: Parts,
     support: Option<&mut Vec<FaceSupport3>>,
     peers: &dyn Peers,
-    near: bool,
+    near: Option<usize>,
 ) -> Result<(ValidatedGeometry3, Vec<usize>)> {
     let failed = GeometryError3::InvalidTopology("divided cells");
     let count = parts.0.len();
     let own = peers::range(peers.rank(), peers.size(), count);
-    let near = near.then(|| keep_near(&mut parts.1, count, own.clone()));
+    let near = near.map(|all_faces| {
+        let ends = parts.1.iter().map(|f| sides(&f.face));
+        let near = mark_near(count, own.clone(), ends);
+        let closed = &mut parts.1;
+        closed.retain(|f| sides(&f.face).iter().any(|&i| near[i]));
+        closed.shrink_to_fit();
+        Near3 {
+            cells: near.into(),
+            own: own.clone(),
+            all_faces,
+        }
+    });
     let numbered = assembly::number_closed(parts, support);
     let radii = numbered.as_ref().ok().map(|(cells, faces, _)| {
         crate::parallel::map_indexed(own.len(), NonZeroUsize::MIN, |k| {
@@ -686,10 +852,7 @@ pub(super) fn publish(
     for (cell, radius) in cells.iter_mut().zip(radii.ok_or(failed.clone())?) {
         cell.bounding_radius = radius;
     }
-    let touches = |face: &SharedFace3| {
-        own.contains(&(face.left as usize))
-            || face.right.is_some_and(|r| own.contains(&(r as usize)))
-    };
+    let touches = |face: &SharedFace3| sides(face).iter().any(|i| own.contains(i));
     let own_faces = (0..faces.len()).filter(|&j| touches(&faces[j])).collect();
     let Some(near) = near else {
         let geometry = publish_metrics(domain, cells, faces, length, quality, true)?;
@@ -734,27 +897,6 @@ pub(super) fn publish(
     let mut geometry = publish_checked_cells(domain, cells, faces, quality)?;
     geometry.near = Some(near);
     Ok((geometry, own_faces))
-}
-
-/// Keep the faces of the own cells and their neighbours, in their order.
-fn keep_near(closed: &mut Vec<ClosedFace>, count: usize, own: Range<usize>) -> Near3 {
-    let ends = |f: &ClosedFace| [Some(f.face.left), f.face.right].map(|i| i.map(|i| i as usize));
-    let mut near = vec![false; count];
-    near[own.clone()].fill(true);
-    for face in &*closed {
-        let ends = ends(face);
-        if ends.into_iter().flatten().any(|i| own.contains(&i)) {
-            ends.into_iter().flatten().for_each(|i| near[i] = true);
-        }
-    }
-    let all_faces = closed.len();
-    closed.retain(|face| ends(face).into_iter().flatten().any(|i| near[i]));
-    closed.shrink_to_fit();
-    Near3 {
-        cells: near.into(),
-        own,
-        all_faces,
-    }
 }
 
 /// Check the closure of all near cells and return its largest residuals.

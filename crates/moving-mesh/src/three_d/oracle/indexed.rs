@@ -13,6 +13,9 @@ pub use motion::{KineticPeriodicIndex3, PeriodicFaceTopology3, PeriodicFaceWitne
 const MAX_CANDIDATE_IMAGES: usize = 65_536;
 const MAX_CACHED_OWNER_VERTICES: usize = 1024;
 
+/// Sites or boxes that one thread takes at a time.
+const SITE_GRAIN: NonZeroUsize = NonZeroUsize::new(256).unwrap();
+
 enum CoverPhase {
     Anchored,
     Shifted,
@@ -101,7 +104,8 @@ fn shifted_cover_radius(
     size: i64,
 ) -> Result<Option<D>> {
     let mut witnesses: Vec<Option<D>> = vec![None; size.pow(3) as usize];
-    for point in points {
+    let found = crate::parallel::map_indexed(points.len(), SITE_GRAIN, |i| -> Result<_> {
+        let point = &points[i];
         let p = [
             wrap_to_cover(&point[0], &shifted[0], &width[0])?,
             wrap_to_cover(&point[1], &shifted[1], &width[1])?,
@@ -112,8 +116,11 @@ fn shifted_cover_radius(
             interval(&shifted[1], &p[1])? as i64,
             interval(&shifted[2], &p[2])? as i64,
         ];
-        let radius = corner_radius(&p, address, shifted)?;
-        let witness = &mut witnesses[flatten(address, size)];
+        Ok((flatten(address, size), corner_radius(&p, address, shifted)?))
+    });
+    for found in found {
+        let (index, radius) = found?;
+        let witness = &mut witnesses[index];
         let better = match witness.as_ref() {
             Some(previous) => radius.cmp(previous)? == Ordering::Less,
             None => true,
@@ -253,9 +260,8 @@ fn neighbour_cover_radius(
     width: &[D; 3],
     size: i64,
 ) -> Result<Option<D>> {
-    let mut radius = D::zero();
-    for (index, occupants) in owners.iter().enumerate() {
-        let index = index as i64;
+    let nearest = |index: usize| -> Result<Option<D>> {
+        let (occupants, index) = (&owners[index], index as i64);
         let address = [index / (size * size), index / size % size, index % size];
         let mut best: Option<D> = None;
         let mut consider = |point: &[D; 3]| -> Result<()> {
@@ -287,7 +293,11 @@ fn neighbour_cover_radius(
                 }
             }
         }
-        let Some(best) = best else {
+        Ok(best)
+    };
+    let mut radius = D::zero();
+    for best in crate::parallel::map_indexed(owners.len(), SITE_GRAIN, nearest) {
+        let Some(best) = best? else {
             return Ok(None);
         };
         if best.cmp(&radius)? == Ordering::Greater {
@@ -304,7 +314,9 @@ impl PeriodicBins {
         width: &[D; 3],
         phase: CoverPhase,
     ) -> Result<Self> {
-        let points: Vec<_> = sites.iter().map(|s| s.position.map(D::from_f64)).collect();
+        let points = crate::parallel::map_indexed(sites.len(), SITE_GRAIN, |i| {
+            sites[i].position.map(D::from_f64)
+        });
         let mut size = 1_i64;
         while (2 * size).pow(3) <= sites.len() as i64 {
             size *= 2;
@@ -316,15 +328,18 @@ impl PeriodicBins {
                 edges(domain.anchor[2], &width[2], size)?,
             ];
             let mut owners = vec![Vec::new(); size.pow(3) as usize];
-            let mut addresses = Vec::with_capacity(points.len());
-            for (owner, point) in points.iter().enumerate() {
-                let address = [
+            let address = |owner: usize| -> Result<[i64; 3]> {
+                let point = &points[owner];
+                Ok([
                     interval(&edges[0], &point[0])? as i64,
                     interval(&edges[1], &point[1])? as i64,
                     interval(&edges[2], &point[2])? as i64,
-                ];
+                ])
+            };
+            let addresses = crate::parallel::map_indexed(points.len(), SITE_GRAIN, address);
+            let addresses = addresses.into_iter().collect::<Result<Vec<_>>>()?;
+            for (owner, &address) in addresses.iter().enumerate() {
                 owners[flatten(address, size)].push(owner);
-                addresses.push(address);
             }
             let mut radius_squared = if owners.iter().any(Vec::is_empty) {
                 match phase {
@@ -338,8 +353,8 @@ impl PeriodicBins {
                     }
                 }
             } else {
-                let mut radius = D::zero();
-                for occupants in &owners {
+                let nearest = |index: usize| -> Result<D> {
+                    let occupants = &owners[index];
                     let witness = occupants[0];
                     let address = addresses[witness];
                     let mut best = corner_radius(&points[witness], address, &edges)?;
@@ -349,6 +364,11 @@ impl PeriodicBins {
                             best = squared;
                         }
                     }
+                    Ok(best)
+                };
+                let mut radius = D::zero();
+                for best in crate::parallel::map_indexed(owners.len(), SITE_GRAIN, nearest) {
+                    let best = best?;
                     if best.cmp(&radius)? == Ordering::Greater {
                         radius = best;
                     }
@@ -681,12 +701,12 @@ impl HalfSpaceOracle3 {
         })?;
         let work = cloud.clipping(support.is_some());
         if let Some(peers) = peers.filter(|p| p.size() > 1) {
-            let shared = share::build(&work, peers, keep != Keep::Everything)
+            let shared = share::build(&work, peers, keep)
                 .map_err(|_| GeometryError3::InvalidTopology("shared cells"))?;
-            if let Some(parts) = shared {
+            if let Some((parts, all_faces)) = shared {
                 return timed(Some(peers), "cell faces", || {
                     if keep != Keep::Everything {
-                        let near = keep == Keep::NearFaces;
+                        let near = (keep == Keep::NearFaces).then_some(all_faces);
                         return share::publish(domain, cloud.length, parts, support, peers, near)
                             .map(|(geometry, own)| (geometry, Some(own)));
                     }
