@@ -589,7 +589,9 @@ fn trace(motion: Motion) {
         let (samples, _) = seed.sample(&s).unwrap();
         (s.time, s.steps) = (time, steps);
         let rows = survey(&s.gas, &samples).unwrap();
-        let table = locations::table(&s, seed, &samples, &rows);
+        let table = locations::table(&s, seed, &samples, &rows, |_, [x, y, z]| {
+            x.hypot(y) < 9.5 && z.abs() < 0.25
+        });
         println!(
             "TABLE {step} time {time:.9e} cells {} sha256 {:x}",
             table.len() / (4 * locations::COLUMNS),
@@ -660,7 +662,9 @@ fn longer(motion: Motion) {
         seed.sample(&s).unwrap()
     };
     let rows = survey(&s.gas, &samples).unwrap();
-    let table = locations::table(&s, seed, &samples, &rows);
+    let table = locations::table(&s, seed, &samples, &rows, |_, [x, y, z]| {
+        x.hypot(y) < 9.5 && z.abs() < 0.25
+    });
     std::fs::write("frames/cells-last.bin", table).unwrap();
     assert!(held >= 1.2 * MYR, "the field is lost too early");
 }
@@ -848,4 +852,44 @@ fn settled_kinetic() {
         true,
         "c6f5410bd4e15d6b56964d10b65aa625f50ec2fc939850b1a2935af02d4d328b",
     );
+}
+
+/// Where the field is lost in the saved states of `settled`. Takes no step. Saves
+/// every fifth cell near the field, and all that are too large or have too many
+/// neighbours for a fit. OPENMHD_STATES lists the files.
+#[test]
+#[ignore = "reads saved states of the refined galaxies on the cluster"]
+fn settled_where() {
+    let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
+    let limit = (1e-3 * size).powi(3);
+    let seed = Toroidal::new(9., 0.6, 0.1).unwrap();
+    for name in std::env::var("OPENMHD_STATES").unwrap().split(' ') {
+        let data = std::fs::read(name).unwrap();
+        let wind = name
+            .contains("kinetic")
+            .then(|| Wind::new(0.25, 2.).unwrap());
+        let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
+        let mut s = System::from_bytes(&data, Some(stars)).unwrap();
+        println!(
+            "STATE {name} cells {} time {:.9e} sha256 {:x}",
+            s.gas.len(),
+            s.time,
+            Sha256::digest(&data)
+        );
+        (s.time, s.steps) = (0., 0);
+        let (samples, _) = seed.sample(&s).unwrap();
+        let rows = survey(&s.gas, &samples).unwrap();
+        let table = locations::table(&s, seed, &samples, &rows, |i, [x, y, z]| {
+            let large = s.gas.mesh.shapes[i].volume > limit;
+            x.hypot(y) < 9.5
+                && z.abs() < 0.9
+                && (s.names[i] % 5 == 0 || rows[i].count > 256 || large && z.abs() < 0.6)
+        });
+        println!(
+            "TABLE rows {} sha256 {:x}",
+            table.len() / (4 * locations::COLUMNS),
+            Sha256::digest(&table)
+        );
+        std::fs::write(format!("{}.table", name.replace('/', "-")), table).unwrap();
+    }
 }

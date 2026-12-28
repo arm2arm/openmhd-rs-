@@ -186,8 +186,7 @@ pub(crate) fn report(
     )
 }
 
-/// One row of [`COLUMNS`] numbers for every cell near the field, as little-endian
-/// `f32`. Changes nothing. Cell numbers stay below 2²⁴ and are exact.
+/// One row of [`COLUMNS`] numbers for every chosen cell, as little-endian `f32`. Changes nothing. Cell numbers stay below 2²⁴ and are exact.
 ///
 /// Columns: number, centre (3), volume, density, pressure, velocity (3), metals,
 /// distance of the site from the centre over the cell radius, distances to the
@@ -200,14 +199,12 @@ pub(crate) fn table(
     seed: Toroidal,
     samples: &[Potential],
     rows: &[Support],
+    chosen: impl Fn(usize, Vec3) -> bool,
 ) -> Vec<u8> {
     let gas = &s.gas;
     let unit = tesla() / 1e-10;
     let near: Vec<usize> = (0..gas.len())
-        .filter(|&i| {
-            let [x, y, z] = gas.center(i).map(|p| p - 250.);
-            x.hypot(y) < 9.5 && z.abs() < 0.25
-        })
+        .filter(|&i| chosen(i, gas.center(i).map(|p| p - 250.)))
         .collect();
     near.into_par_iter()
         .flat_map_iter(|i| {
