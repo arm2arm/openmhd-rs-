@@ -696,7 +696,8 @@ pub(super) trait Normal {
         }
         Ok(self.product(work, work)?.sqrt())
     }
-    fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) -> Result<()> {
+    /// `size` is about the norm of `x`, and the same for all processes.
+    fn precondition_into(&self, x: &[Vec3], _size: f64, output: &mut [Vec3]) -> Result<()> {
         self.scale_into(x, output);
         Ok(())
     }
@@ -878,7 +879,13 @@ pub(super) trait Normal {
         }
         let mut p = vec![[0.; 3]; b.len()];
         let mut z = vec![[0.; 3]; b.len()];
-        self.precondition_into(&r, &mut p)?;
+        // The norm of the last residual.
+        let mut size = if start.earlier.is_empty() {
+            norm
+        } else {
+            self.product(&r, &r)?.sqrt()
+        };
+        self.precondition_into(&r, size, &mut p)?;
         let mut rz = self.product(&r, &p)?;
         for iterations in 1..=24 * self.screen().rows.len() {
             self.apply_normal(&p, &mut weighted, &mut hp)?;
@@ -889,9 +896,10 @@ pub(super) trait Normal {
             let alpha = rz / curvature;
             parallel::update_indexed(&mut x, VECTOR_GRAIN, |i, x| *x = axpy(*x, alpha, p[i]));
             parallel::update_indexed(&mut r, VECTOR_GRAIN, |i, r| *r = axpy(*r, -alpha, hp[i]));
-            self.precondition_into(&r, &mut z)?;
+            self.precondition_into(&r, size, &mut z)?;
             let [square, next] = self.products([(&r, &r), (&r, &z)])?;
-            if square.sqrt() <= SOLVE_TOLERANCE * scale {
+            size = square.sqrt();
+            if size <= SOLVE_TOLERANCE * scale {
                 let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / scale;
                 if !true_residual.is_finite() || true_residual > 1e-9 {
                     return Err("screened induction true residual exceeds tolerance".into());
@@ -900,7 +908,8 @@ pub(super) trait Normal {
                     // Recursive CG residuals can round below the target
                     // before the recomputed residual does. Restart from b-Hx.
                     r.copy_from_slice(&hp);
-                    self.precondition_into(&r, &mut p)?;
+                    size = true_residual * scale;
+                    self.precondition_into(&r, size, &mut p)?;
                     rz = self.product(&r, &p)?;
                     continue;
                 }
