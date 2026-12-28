@@ -1,0 +1,130 @@
+{
+  "sph": {
+    "workflow": "isph28-45cbe056shortsph-adaptive.1",
+    "duration_myr": 3.0,
+    "elements": 32000,
+    "frame_count": 3,
+    "synchronizations": 8,
+    "max_relative_mass_drift": 0.0,
+    "angular_momentum_change": -1.1358742590950044e-07,
+    "energy_change": 1.2366791590778803e-08,
+    "minimum_pressure": 12.300468104225823,
+    "minimum_mass": 29.514961795429137,
+    "final_mass_change_by_id": 0.0,
+    "final_rms_offset": 0.0,
+    "finest_ticks": 32,
+    "local_updates": 597054,
+    "owner_level_changes": 312,
+    "windows_with_multiple_levels": 8,
+    "populated_windows_by_dt_myr": {
+      "0.375": 8,
+      "0.1875": 8,
+      "0.09375": 8
+    },
+    "average_population_by_dt_myr": {
+      "0.375": 14132.75,
+      "0.1875": 5485.0,
+      "0.09375": 12382.25
+    },
+    "final_half_mass_radius_kpc": 5.4291497530118775,
+    "final_ring_kms": 172.6004889450063,
+    "initial_ring_turns": 0.014101673412668872,
+    "total_edges": 0,
+    "min_edges": 0,
+    "max_edges": 0
+  },
+  "sph_fixed": {
+    "workflow": "isph28-45cbe056shortsph-fixed.1",
+    "duration_myr": 3.0,
+    "elements": 32000,
+    "frame_count": 3,
+    "synchronizations": 32,
+    "max_relative_mass_drift": 0.0,
+    "angular_momentum_change": -1.2659086956468002e-07,
+    "energy_change": 6.195406410114401e-10,
+    "minimum_pressure": 12.300468104225823,
+    "minimum_mass": 29.514961795429137,
+    "final_mass_change_by_id": 0.0,
+    "final_rms_offset": 0.0,
+    "final_half_mass_radius_kpc": 5.429148767804846,
+    "final_ring_kms": 172.60050829206978,
+    "initial_ring_turns": 0.01410140243197494,
+    "total_edges": 0,
+    "min_edges": 0,
+    "max_edges": 0
+  },
+  "sph_vs_fixed": {
+    "annular_tv": 0.0,
+    "max_enclosed_difference": 0.0008271699987160517,
+    "id_rms_kpc": 7.804028486357521e-06,
+    "rotation_difference_kms": -1.9347063471286674e-05
+  },
+  "lloyd": {
+    "workflow": "isph28-45cbe056shortlloyd-adaptive.1",
+    "duration_myr": 3.0,
+    "elements": 32000,
+    "frame_count": 3,
+    "synchronizations": 8,
+    "max_relative_mass_drift": 1.6431300764452317e-14,
+    "angular_momentum_change": -2.815148971158088e-06,
+    "energy_change": -2.6976256177757563e-06,
+    "minimum_pressure": 11.399234408879504,
+    "minimum_mass": 25.790971268709377,
+    "final_mass_change_by_id": 0.001062472750484442,
+    "final_rms_offset": 0.004040647919513512,
+    "finest_ticks": 32,
+    "local_updates": 554884,
+    "owner_level_changes": 1168,
+    "windows_with_multiple_levels": 8,
+    "populated_windows_by_dt_myr": {
+      "0.375": 8,
+      "0.1875": 8,
+      "0.09375": 8
+    },
+    "average_population_by_dt_myr": {
+      "0.375": 14435.5,
+      "0.1875": 7666.5,
+      "0.09375": 9898.0
+    },
+    "final_half_mass_radius_kpc": 5.4363784896253575,
+    "final_ring_kms": 172.6097790284729,
+    "initial_ring_turns": 0.014047035777455197,
+    "total_edges": 285843,
+    "min_edges": 95281,
+    "max_edges": 95281,
+    "max_face_midpoint_distance_difference_kpc": 3.909340558508334e-06
+  },
+  "lloyd_fixed": {
+    "workflow": "isph28-45cbe056shortlloyd-fixed.1",
+    "duration_myr": 3.0,
+    "elements": 32000,
+    "frame_count": 3,
+    "synchronizations": 32,
+    "max_relative_mass_drift": 1.9761969838327786e-14,
+    "angular_momentum_change": -2.7873130229449927e-06,
+    "energy_change": -2.636351755347377e-06,
+    "minimum_pressure": 11.399234408879504,
+    "minimum_mass": 25.782819684634706,
+    "final_mass_change_by_id": 0.001064638231610417,
+    "final_rms_offset": 0.004042747246368151,
+    "final_half_mass_radius_kpc": 5.436376045420398,
+    "final_ring_kms": 172.6097886210028,
+    "initial_ring_turns": 0.014046763796330165,
+    "total_edges": 285843,
+    "min_edges": 95281,
+    "max_edges": 95281,
+    "max_face_midpoint_distance_difference_kpc": 3.6344021771550494e-06
+  },
+  "lloyd_vs_fixed": {
+    "annular_tv": 2.228892480620145e-07,
+    "max_enclosed_difference": 0.0008269024816193296,
+    "id_rms_kpc": 8.369828772821666e-06,
+    "rotation_difference_kms": -9.592529892188395e-06
+  },
+  "end": {
+    "annular_tv": 0.0056485862266544735,
+    "max_enclosed_difference": 0.0021853831702504153,
+    "id_rms_kpc": 0.010805293673150402,
+    "rotation_difference_kms": -0.009290083466595433
+  }
+}
