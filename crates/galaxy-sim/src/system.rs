@@ -644,6 +644,7 @@ impl System {
             noted("sort", || self.sort())?;
         }
         let left = end - self.time;
+        assert!(left >= 0.0, "the end of the step lies in the past");
         let most = f64::from(self.settings.gas_steps) * self.settings.courant * self.pace;
         let mut dt = self.fall_step()?.min(most);
         let last = dt >= left * (1.0 - 1e-12);

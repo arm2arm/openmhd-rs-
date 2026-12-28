@@ -811,11 +811,14 @@ fn settled(kinetic: bool, digest: &str) {
         let pass = holds_the_field(&mut s, seed);
         println!("PASS {} {pass}", s.steps);
         save(&mut s, "state.bin");
-        if s.time - start >= 5. * MYR {
+        if s.time >= start + 5. * MYR {
             break;
         }
         for _ in 0..4 {
-            s.step(5. * MYR).unwrap();
+            // The argument is the time at which to stop.
+            let before = s.time;
+            let dt = s.step(start + 5. * MYR).unwrap();
+            assert!(dt >= 0. && s.time > before || s.time == start + 5. * MYR);
         }
     }
 }

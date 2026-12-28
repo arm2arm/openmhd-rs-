@@ -41,6 +41,13 @@ with r < 9 kpc and |z| < 1.5 kpc are subtracted from all matter first. The bulge
 about 41 pc from the gas centre in the plane. It is not moved separately. The box walls are
 unchanged. The region of small cells does not follow the disc if it drifts again.
 
+**Second correction, 28 December 2026.** In the runs of `868d002e5` the first step was told to
+end at 5 Myr of absolute time instead of 105 Myr. It moved stars and dark matter backwards by
+95 Myr and left the gas where it was. Those runs were cancelled. Every check after the
+first one is void. `System::step` now refuses an end in the past. The check before any
+step is not affected: with at most 48 pc the thermal state has a peak of 0.0996 μG, a vector
+error of 7.4% and passes every limit.
+
 ## The mesh
 
 `System::finest` sets the largest volume of a cell inside the ellipsoid of the field.
