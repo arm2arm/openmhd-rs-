@@ -141,3 +141,26 @@ The gas in neighbouring layers moves in the plane with speeds that differ by
 face by half a layer. The columns therefore break up even if every site follows
 its own gas exactly, as in the run without steering. The push along the layer
 probably adds to the slip, but this was not tested separately.
+
+## Moving whole columns together
+
+**Registered 28 December 2026 before the run.** `Motion::Columns` steers each cell
+as `Motion::Layered` does. All sites of a column then get the same velocity
+sideways: the mean of the column by mass. Along the column each site keeps its
+own motion. The gas that slides past the sites flows through the faces.
+
+Two cells belong to one column if one of them is less than half as thick as it is
+wide, and the sites lie on top of each other, with less than a quarter of that
+width between them sideways. Columns are found anew at every step. The rule needs
+the whole mesh in one process. `Motion::Flow` stays the default.
+
+A test of the motion alone came first. It moved the sites within 1 kpc with the gas
+speeds saved in the run without steering, and looked at the cells within 0.7 kpc
+after 1.15 Myr. With its own gas for each site, half of the cells had their site more
+than one radius off the centre. With whole columns, none had. That test has no flow
+through faces and no field.
+
+`moved_columns` repeats the eight steps without merging. **It passes if the same
+limits hold after every one of the eight steps.** No constant of the rule may be
+changed after the run without saying so. A pass would cover about 1 Myr, much less
+than one rotation, and would not cover merging.

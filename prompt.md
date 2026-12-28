@@ -4380,3 +4380,15 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 **23:09 UTC · Claude in Orca (user)**
 
 > go on, show me which cells go wrong, but move all heavy runs out of mac to cluster or reana-p4n.aip.de
+
+**23:17 UTC · Claude in Orca (user)**
+
+> are u sure this will help: build the version where whole columns move together
+
+## 2026-12-28
+
+**07:20 UTC · Claude in Orca (user)**
+
+In answer to "Shall I build it?", about the version where whole columns move together:
+
+> yes

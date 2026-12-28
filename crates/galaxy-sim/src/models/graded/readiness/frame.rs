@@ -555,6 +555,25 @@ fn trace(motion: Motion) {
         if step > 0 {
             s.step(1.).unwrap();
         }
+        if motion == Motion::Columns {
+            let columns = s.gas.columns();
+            let mut sizes = vec![0_usize; columns.axes.len()];
+            for &column in columns
+                .of
+                .iter()
+                .filter(|&&c| c != crate::gas::Columns::NONE)
+            {
+                sizes[column as usize] += 1;
+            }
+            sizes.sort_unstable();
+            println!(
+                "COLUMNS {step} count {} cells {} median {} largest {}",
+                sizes.len(),
+                sizes.iter().sum::<usize>(),
+                sizes[sizes.len() / 2],
+                sizes[sizes.len() - 1]
+            );
+        }
         let pass = holds_the_field(&mut s, seed);
         println!("PASS {step} {pass}");
         let (time, steps) = (s.time, s.steps);
@@ -583,6 +602,13 @@ fn moved_where() {
 #[ignore = "saves the cells of the moved mesh with layered steering"]
 fn moved_layered() {
     trace(Motion::Layered);
+}
+
+/// The same steps, but whole stacks of flat cells move sideways together.
+#[test]
+#[ignore = "saves the cells of the moved mesh with columns that move together"]
+fn moved_columns() {
+    trace(Motion::Columns);
 }
 
 /// The same steps, but the sites only follow the gas and nothing steers them.
