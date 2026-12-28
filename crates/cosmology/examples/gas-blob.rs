@@ -4,6 +4,8 @@ use galaxy_types::CellId;
 use mhd_core::{Conservative, IdealGas, Primitive, dot};
 use mhd_vector_pot::moving3::{CellState3, Model3, PeriodicMhd3, Result};
 use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3};
+use std::fs::OpenOptions;
+use std::io::{BufWriter, Write};
 
 const SIDE: usize = 8;
 const BOX_LENGTH: f64 = 1.;
@@ -18,6 +20,7 @@ const SCALE_FACTOR: f64 = 1.;
 const DT: f64 = 1. / 128.;
 const STEPS: usize = 16;
 const DX: f64 = BOX_LENGTH / SIDE as f64;
+const USAGE: &str = "usage: gas-blob {gravity|control} [--frames CSV] | --registration";
 
 fn print_parameters() {
     println!("side {SIDE}");
@@ -243,10 +246,39 @@ impl Budget {
     }
 }
 
-fn run_case(gravity: bool) -> Result<()> {
+fn write_frame(out: &mut impl Write, step: usize, gas: &PeriodicMhd3) -> Result<()> {
+    let time = gas.time();
+    for (cell, state) in gas.geometry().cells().iter().zip(gas.cells()) {
+        let id = cell.generator.id.entity();
+        let [gx, gy, gz] = cell.generator.position;
+        let [x, y, z] = centroid(cell);
+        let volume = cell.volume;
+        let mass = state.conserved[0];
+        let density = mass / volume;
+        let face_distance = cell.minimum_generator_face_distance;
+        writeln!(
+            out,
+            "{step},{time},{id},{gx},{gy},{gz},{x},{y},{z},{volume},{mass},{density},{face_distance}"
+        )?;
+    }
+    Ok(())
+}
+
+fn run_case(gravity: bool, frames_path: Option<&str>) -> Result<()> {
     let mut gas = gas()?;
     let mut budget = Budget::new(&gas);
     budget.observe_endpoint(&gas)?;
+    let mut frames = frames_path
+        .map(|path| OpenOptions::new().write(true).create_new(true).open(path))
+        .transpose()?
+        .map(BufWriter::new);
+    if let Some(out) = &mut frames {
+        writeln!(
+            out,
+            "step,time,id,gx,gy,gz,x,y,z,volume,mass,density,face_distance"
+        )?;
+        write_frame(out, 0, &gas)?;
+    }
     let (initial_core_mass, _) = core_average(&gas, [[0.; 3]; SIDE.pow(3)]);
     let mesh = gravity
         .then(|| ParticleMesh::new(SIDE, BOX_LENGTH))
@@ -284,6 +316,12 @@ fn run_case(gravity: bool) -> Result<()> {
             Ok(())
         })();
         update.map_err(|e| format!("step {step}: {e}"))?;
+        if let Some(out) = &mut frames {
+            write_frame(out, step, &gas)?;
+        }
+    }
+    if let Some(out) = &mut frames {
+        out.flush()?;
     }
     let (core_mass, core_inward_speed) =
         core_average(&gas, gas.primitives().iter().map(|q| q.velocity));
@@ -299,12 +337,17 @@ fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
         [arg] if arg == "--registration" => print_parameters(),
-        [arg] if arg == "gravity" || arg == "control" => {
+        [arg, options @ ..] if arg == "gravity" || arg == "control" => {
+            let frames = match options {
+                [] => None,
+                [flag, path] if flag == "--frames" => Some(path.as_str()),
+                _ => return Err(USAGE.into()),
+            };
             println!("case {arg}");
             print_parameters();
-            run_case(arg == "gravity")?;
+            run_case(arg == "gravity", frames)?;
         }
-        _ => return Err("usage: gas-blob {gravity|control|--registration}".into()),
+        _ => return Err(USAGE.into()),
     }
     Ok(())
 }
