@@ -93,3 +93,15 @@ A cell splits only if no neighbour splits or merges in the same step, and a larg
 has many neighbours. After this trial the rule was changed: the cells that exceed the
 limit most now split first, before any merge. The 48 pc runs of `988604dd7` were already going and
 keep the old order.
+
+The same trial with the new order at `4422e9b80`
+([thermal-100-largest-first.txt](settled/thermal-100-largest-first.txt)) helps only at the start:
+
+| Order | Largest cell, start → 5 Myr (pc) | Vector error, start → 5 Myr | Cells at 5 Myr |
+| --- | --- | --- | ---: |
+| By position | 127 → 301 | 25.1% → 27.5% | 384,863 |
+| Largest first | 101 → 251 | 26.2% → 27.5% | 371,742 |
+
+From the second check on, the largest cell always lies within 0.6 kpc of the axis and 555–599 pc
+from the plane, at the edge of the region. Large cells from above the disc
+enter there, where the field is nearly zero. The order was not the main cause.
