@@ -72,3 +72,27 @@ single-thread children. The coordinator waits for the children and joins
 by immutable ID. These are local OS processes with serialized exchange,
 not MPI, distributed gravity or an extension of production restart files.
 Only release measurements after build and test receipts are checked.
+
+## ST2 MPI transport extension
+
+Register separately before MPI preflight or MPI source execution. Keep
+the ST1 source executable, inputs, limits, reduction and references. Only
+proceed to the MPI sources if ST1 and an independent MPI transport
+preflight pass. Run each of dense, early, bare and drift as one REANA
+workflow with 4 CPUs, 2 GiB and single-thread kernels. Compare to the
+serial archived record at the same parameters.
+
+Use MPICH 4.3.2 and mpi4py 4.1.1. In a four-rank run assign parent i
+to (i+step) modulo three. Rank 3 contributes an empty batch, participates
+in all collectives and writes the step-two checkpoint. On step index 2
+introduce a bad parent on rank 1 before calling the Rust kernel. All
+ranks must reject the entire attempt and keep their accepted digest,
+then retry the identical interval. Exchange by allgather and commit by
+parent ID. Every rank must agree on every accepted digest. A new
+two-rank job in the same workflow reads the checkpoint on rank 1,
+broadcasts it, repartitions between both ranks and completes the last
+two steps without a fault. Require identical canonical midpoint and
+end states, including all worker records and stars, with and without the
+fault and across both ST1 owner counts. No edits to the production
+solution. The parent catalogue and accepted state are replicated. No
+claim of scaling or independent gravity ownership.
