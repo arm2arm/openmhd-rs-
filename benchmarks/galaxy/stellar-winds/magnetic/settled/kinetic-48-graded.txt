@@ -1,0 +1,98 @@
+nnew006.nnew
+Mon Dec 28 14:18:59 UTC 2026
+4a32f772d2aff42a0dbc6b7bdfd83ab56053f43b1bad7fc0fd3fcb77c8d51982  disc
+
+running 1 test
+test models::graded::readiness::frame::settled_kinetic ... START myr 100.000 cells 109392
+DRIFT pc [-5.997075104234464, 4.07687029462145, 106.70846593210874] km/s [0.3596144883056048, -0.567862898250433, 0.8139469443005274]
+LEFT pc [-1.9747552859162463, 2.725525039924357, 0.2912886523874761] km/s [-0.05676815844981613, -0.04136688379003085, -0.01898845943377601]
+ROUND 0 cells 112584 seconds 2
+ROUND 5 cells 129952 seconds 13
+ROUND 10 cells 150004 seconds 25
+ROUND 15 cells 173213 seconds 37
+ROUND 20 cells 200089 seconds 50
+ROUND 25 cells 231214 seconds 64
+ROUND 30 cells 267296 seconds 78
+ROUND 35 cells 308946 seconds 94
+ROUND 40 cells 357012 seconds 111
+ROUND 45 cells 412473 seconds 129
+ROUND 50 cells 476313 seconds 149
+ROUND 55 cells 549474 seconds 170
+ROUND 60 cells 632926 seconds 194
+ROUND 65 cells 727546 seconds 221
+ROUND 70 cells 833810 seconds 250
+ROUND 75 cells 950959 seconds 282
+ROUND 80 cells 1078476 seconds 317
+ROUND 85 cells 1215519 seconds 355
+ROUND 90 cells 1361292 seconds 398
+ROUND 95 cells 1516986 seconds 444
+ROUND 100 cells 1684247 seconds 494
+ROUND 105 cells 1863547 seconds 550
+ROUND 110 cells 2054323 seconds 610
+ROUND 115 cells 2254321 seconds 676
+ROUND 120 cells 2454810 seconds 746
+ROUND 125 cells 2641999 seconds 821
+ROUND 130 cells 2805860 seconds 898
+ROUND 135 cells 2948822 seconds 978
+ROUND 140 cells 3076821 seconds 1061
+ROUND 145 cells 3182429 seconds 1146
+ROUND 150 cells 3256232 seconds 1232
+ROUND 155 cells 3295708 seconds 1318
+ROUND 160 cells 3309243 seconds 1404
+ROUND 165 cells 3312630 seconds 1490
+ROUND 170 cells 3313844 seconds 1575
+REFINED rounds 172 seconds 1612 split 3245576 merged 159163
+TIME 314 myr 0.0000 cells 3313934 in_field 2254788 mean_pc 44.74 largest_pc 48.00 split 3245576 merged 159163 half_height 194.6 251.2 273.0 mass_change 1.55e-15
+WIDEST r_kpc 4.941 z_kpc -0.214
+FIELD 314 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999681e-2 peak_uG 9.96469588e-2 pressure_ratio 2.688096e-4 vector_l1 7.080695e-2 energy_ratio 9.627623e-1 leakage 0.000000e0 gradient_l1 2.579943e-2 face_l1 2.714382e-2 width_h 17.3505 ring_cells 185184
+PASS 314 true
+TIME 318 myr 0.5685 cells 3343875 in_field 2295843 mean_pc 44.48 largest_pc 53.53 split 3275517 merged 159163 half_height 195.0 251.5 268.7 mass_change 1.11e-15
+WIDEST r_kpc 0.477 z_kpc 0.597
+FIELD 318 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99998853e-2 peak_uG 9.96440089e-2 pressure_ratio 4.339957e-4 vector_l1 6.835558e-2 energy_ratio 9.636638e-1 leakage 0.000000e0 gradient_l1 2.396278e-2 face_l1 2.526967e-2 width_h 17.5057 ring_cells 189788
+PASS 318 true
+TIME 322 myr 1.2071 cells 3381631 in_field 2345466 mean_pc 44.15 largest_pc 61.88 split 3313273 merged 159163 half_height 195.4 251.8 264.0 mass_change 1.11e-15
+WIDEST r_kpc 0.368 z_kpc 0.593
+FIELD 322 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999070e-2 peak_uG 9.96621303e-2 pressure_ratio 5.928757e-4 vector_l1 6.704126e-2 energy_ratio 9.643482e-1 leakage 0.000000e0 gradient_l1 2.342112e-2 face_l1 2.471571e-2 width_h 17.6830 ring_cells 195517
+PASS 322 true
+TIME 326 myr 1.7967 cells 3423427 in_field 2392630 mean_pc 43.84 largest_pc 75.06 split 3355069 merged 159163 half_height 195.7 252.0 259.8 mass_change -6.66e-16
+WIDEST r_kpc 0.227 z_kpc 0.595
+FIELD 326 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999368e-2 peak_uG 9.96776258e-2 pressure_ratio 8.159004e-4 vector_l1 6.600614e-2 energy_ratio 9.650026e-1 leakage 0.000000e0 gradient_l1 2.300242e-2 face_l1 2.430260e-2 width_h 17.8482 ring_cells 200661
+PASS 326 true
+TIME 330 myr 2.3509 cells 3467729 in_field 2438280 mean_pc 43.55 largest_pc 88.30 split 3399374 merged 159166 half_height 195.6 252.0 255.9 mass_change -1.78e-15
+WIDEST r_kpc 0.154 z_kpc 0.586
+FIELD 330 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999073e-2 peak_uG 9.96656317e-2 pressure_ratio 1.428135e-3 vector_l1 6.515595e-2 energy_ratio 9.656935e-1 leakage 0.000000e0 gradient_l1 2.266548e-2 face_l1 2.396414e-2 width_h 18.0020 ring_cells 205712
+PASS 330 true
+TIME 334 myr 2.7979 cells 3508403 in_field 2476204 mean_pc 43.31 largest_pc 97.24 split 3440060 merged 159178 half_height 195.4 252.0 252.9 mass_change -1.67e-15
+WIDEST r_kpc 0.156 z_kpc 0.599
+FIELD 334 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999819e-2 peak_uG 9.96739163e-2 pressure_ratio 1.551069e-3 vector_l1 6.446415e-2 energy_ratio 9.662214e-1 leakage 0.000000e0 gradient_l1 2.241788e-2 face_l1 2.370124e-2 width_h 18.1326 ring_cells 210108
+PASS 334 true
+TIME 338 myr 3.2738 cells 3550139 in_field 2517142 mean_pc 43.05 largest_pc 100.91 split 3481813 merged 159195 half_height 195.0 251.9 249.9 mass_change 8.88e-16
+WIDEST r_kpc 0.241 z_kpc 0.579
+FIELD 338 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999661e-2 peak_uG 9.96742002e-2 pressure_ratio 1.828825e-3 vector_l1 6.386007e-2 energy_ratio 9.668104e-1 leakage 0.000000e0 gradient_l1 2.217905e-2 face_l1 2.347260e-2 width_h 18.2686 ring_cells 214756
+PASS 338 true
+TIME 342 myr 3.7510 cells 3591396 in_field 2559102 mean_pc 42.80 largest_pc 114.81 split 3523084 merged 159209 half_height 194.2 251.7 247.1 mass_change 2.66e-15
+WIDEST r_kpc 0.280 z_kpc 0.599
+FIELD 342 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999840e-2 peak_uG 9.96904196e-2 pressure_ratio 2.386974e-3 vector_l1 6.332299e-2 energy_ratio 9.673580e-1 leakage 0.000000e0 gradient_l1 2.201493e-2 face_l1 2.327563e-2 width_h 18.4079 ring_cells 219523
+PASS 342 true
+TIME 346 myr 4.1075 cells 3628948 in_field 2591640 mean_pc 42.60 largest_pc 112.52 split 3560643 merged 159216 half_height 193.6 251.5 244.9 mass_change 4.00e-15
+WIDEST r_kpc 0.198 z_kpc 0.593
+FIELD 346 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999868e-2 peak_uG 9.96945460e-2 pressure_ratio 2.118474e-3 vector_l1 6.292531e-2 energy_ratio 9.677310e-1 leakage 0.000000e0 gradient_l1 2.186749e-2 face_l1 2.312665e-2 width_h 18.5137 ring_cells 223297
+PASS 346 true
+TIME 350 myr 4.4566 cells 3664914 in_field 2623884 mean_pc 42.40 largest_pc 114.74 split 3596618 merged 159225 half_height 192.9 251.2 243.0 mass_change 6.88e-15
+WIDEST r_kpc 0.279 z_kpc 0.589
+FIELD 350 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999901e-2 peak_uG 9.96955186e-2 pressure_ratio 2.393080e-3 vector_l1 6.249957e-2 energy_ratio 9.680936e-1 leakage 0.000000e0 gradient_l1 2.177597e-2 face_l1 2.303259e-2 width_h 18.6188 ring_cells 227022
+PASS 350 true
+TIME 354 myr 4.8212 cells 3701346 in_field 2658481 mean_pc 42.19 largest_pc 119.24 split 3633064 merged 159239 half_height 191.8 250.8 241.0 mass_change 7.99e-15
+WIDEST r_kpc 0.347 z_kpc 0.596
+FIELD 354 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999973e-2 peak_uG 9.96923286e-2 pressure_ratio 2.649634e-3 vector_l1 6.207264e-2 energy_ratio 9.684382e-1 leakage 0.000000e0 gradient_l1 2.164678e-2 face_l1 2.290994e-2 width_h 18.7309 ring_cells 230972
+PASS 354 true
+TIME 358 myr 5.0000 cells 3730642 in_field 2677767 mean_pc 42.08 largest_pc 114.15 split 3662365 merged 159244 half_height 191.3 250.6 240.1 mass_change 8.22e-15
+WIDEST r_kpc 0.309 z_kpc 0.596
+FIELD 358 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999627e-2 peak_uG 9.97009280e-2 pressure_ratio 3.396532e-3 vector_l1 6.171790e-2 energy_ratio 9.686021e-1 leakage 0.000000e0 gradient_l1 2.156100e-2 face_l1 2.283917e-2 width_h 18.7871 ring_cells 233147
+PASS 358 true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 49 filtered out; finished in 5490.79s
+
+COMPLETE 0
+Mon Dec 28 15:50:30 UTC 2026

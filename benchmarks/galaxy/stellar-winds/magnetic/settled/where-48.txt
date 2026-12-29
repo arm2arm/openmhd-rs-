@@ -1,0 +1,190 @@
+
+## thermal-refined l1 0.0739
+q 0-0.25                   n   38320 vol%   1.6 ref%   0.5 err%   0.1 local 0.009 h 43.7 off 0.208 low 0.589 supp 82
+q 0.25-0.5                 n  264955 vol%  11.2 ref%   8.6 err%   1.0 local 0.008 h 43.6 off 0.206 low 0.589 supp 82
+q 0.5-0.75                 n  725280 vol%  30.7 ref%  44.7 err%   8.1 local 0.013 h 43.6 off 0.207 low 0.588 supp 82
+q 0.75-0.9                 n  748100 vol%  31.7 ref%  43.3 err%  40.4 local 0.069 h 43.7 off 0.206 low 0.588 supp 82
+q 0.9-1                    n  578825 vol%  24.7 ref%   2.9 err%  36.2 local 0.914 h 43.7 off 0.210 low 0.592 supp 75
+q 1-1.05                   n  153775 vol%  20.8 ref%   0.0 err%  10.8 local - h 61.3 off 0.544 low 0.524 supp 78
+q 1.05-9                   n  100585 vol% 136.5 ref%   0.0 err%   3.4 local - h 119.0 off 0.352 low 0.576 supp 100
+r 0-1                      n   47365 vol%   2.9 ref%   0.3 err%   1.8 local 0.440 h 45.7 off 0.212 low 0.588 supp 81
+r 1-2                      n  138710 vol%   8.6 ref%   2.1 err%   5.4 local 0.187 h 45.8 off 0.212 low 0.588 supp 81
+r 2-3                      n  226400 vol%  14.3 ref%   5.7 err%   9.1 local 0.117 h 45.9 off 0.211 low 0.588 supp 81
+r 3-4.5                    n  482445 vol%  32.5 ref%  18.7 err%  20.3 local 0.080 h 46.1 off 0.212 low 0.588 supp 81
+r 4.5-6                    n  604075 vol%  44.2 ref%  32.3 err%  26.7 local 0.061 h 46.5 off 0.213 low 0.588 supp 81
+r 6-7.5                    n  640020 vol%  57.4 ref%  34.4 err%  27.8 local 0.060 h 47.4 off 0.215 low 0.588 supp 81
+r 7.5-9                    n  463290 vol%  69.7 ref%   6.5 err%   8.9 local 0.102 h 50.6 off 0.221 low 0.587 supp 80
+r 9-9.5                    n    7535 vol%  27.6 ref%   0.0 err%   0.0 local - h 155.1 off 0.355 low 0.586 supp 86
+|z| 0-0.05                 n  305255 vol%  14.2 ref%  15.8 err%   2.8 local 0.013 h 44.0 off 0.207 low 0.589 supp 82
+|z| 0.05-0.1               n  301575 vol%  14.6 ref%  15.4 err%   3.0 local 0.014 h 44.1 off 0.207 low 0.589 supp 82
+|z| 0.1-0.2                n  576065 vol%  28.5 ref%  28.1 err%   8.7 local 0.023 h 44.4 off 0.209 low 0.588 supp 81
+|z| 0.2-0.3                n  517040 vol%  28.7 ref%  22.1 err%  16.0 local 0.053 h 45.1 off 0.210 low 0.588 supp 81
+|z| 0.3-0.4                n  423620 vol%  28.6 ref%  13.6 err%  24.4 local 0.132 h 46.4 off 0.214 low 0.588 supp 80
+|z| 0.4-0.5                n  296125 vol%  28.4 ref%   4.7 err%  26.3 local 0.411 h 49.1 off 0.223 low 0.587 supp 78
+|z| 0.5-0.6                n  139450 vol%  28.8 ref%   0.2 err%  15.6 local 5.013 h 58.8 off 0.287 low 0.581 supp 75
+|z| 0.6-0.9                n   50710 vol%  85.4 ref%   0.0 err%   3.2 local - h 123.7 off 0.392 low 0.567 supp 98
+h 30-36 q<1                n      35 vol%   0.0 ref%   0.0 err%   0.0 local 0.040 h 35.5 off 0.076 low 0.666 supp 62
+h 36-40 q<1                n   67640 vol%   2.1 ref%   2.1 err%   1.7 local 0.059 h 39.3 off 0.197 low 0.622 supp 71
+h 40-44 q<1                n 1251645 vol%  48.7 ref%  49.2 err%  40.5 local 0.061 h 42.5 off 0.210 low 0.589 supp 78
+h 44-48 q<1                n 1036125 vol%  49.2 ref%  48.8 err%  43.7 local 0.066 h 45.4 off 0.204 low 0.584 supp 84
+h 48-55 q<1                n      35 vol%   0.0 ref%   0.0 err%   0.0 local 1.615 h 49.0 off 0.181 low 0.711 supp 75
+offset 0-0.05 q<1          n   10575 vol%   0.5 ref%   0.4 err%   0.4 local 0.067 h 44.2 off 0.040 low 0.833 supp 81
+offset 0.05-0.1 q<1        n   88565 vol%   3.8 ref%   3.7 err%   3.4 local 0.067 h 44.0 off 0.084 low 0.783 supp 81
+offset 0.1-0.2 q<1         n  967675 vol%  41.2 ref%  41.8 err%  35.0 local 0.062 h 43.7 off 0.166 low 0.613 supp 81
+offset 0.2-0.3 q<1         n 1126905 vol%  47.6 ref%  48.1 err%  40.4 local 0.062 h 43.6 off 0.238 low 0.578 supp 80
+offset 0.3-0.5 q<1         n  161200 vol%   6.9 ref%   5.9 err%   6.5 local 0.082 h 43.7 off 0.323 low 0.567 supp 79
+offset 0.5-9 q<1           n     560 vol%   0.0 ref%   0.0 err%   0.0 local 5.522 h 46.1 off 0.526 low 0.531 supp 65
+support>256 0 failed 0
+
+## thermal-state l1 0.1005
+q 0-0.25                   n   45410 vol%   1.6 ref%   0.5 err%   0.0 local 0.008 h 40.9 off 0.179 low 0.708 supp 81
+q 0.25-0.5                 n  330050 vol%  11.1 ref%   8.6 err%   0.6 local 0.007 h 40.0 off 0.183 low 0.694 supp 80
+q 0.5-0.75                 n  936955 vol%  30.3 ref%  44.8 err%   7.3 local 0.016 h 39.1 off 0.189 low 0.691 supp 79
+q 0.75-0.9                 n  870105 vol%  31.2 ref%  43.2 err%  28.2 local 0.066 h 40.5 off 0.185 low 0.692 supp 79
+q 0.9-1                    n  589580 vol%  25.8 ref%   2.9 err%  29.8 local 1.031 h 43.2 off 0.175 low 0.713 supp 76
+q 1-1.05                   n  131080 vol%  17.8 ref%   0.0 err%   8.6 local - h 60.4 off 0.340 low 0.724 supp 73
+q 1.05-9                   n   74250 vol% 133.5 ref%   0.0 err%  25.4 local - h 127.4 off 0.388 low 0.703 supp 99
+r 0-1                      n   49550 vol%   2.8 ref%   0.3 err%   5.1 local 1.673 h 36.3 off 0.180 low 0.744 supp 77
+r 1-2                      n  149655 vol%   8.1 ref%   2.1 err%  13.3 local 0.638 h 37.7 off 0.186 low 0.731 supp 77
+r 2-3                      n  280770 vol%  14.3 ref%   5.7 err%  19.5 local 0.345 h 37.7 off 0.194 low 0.720 supp 78
+r 3-4.5                    n  533905 vol%  31.8 ref%  18.6 err%  21.5 local 0.116 h 42.1 off 0.192 low 0.695 supp 79
+r 4.5-6                    n  720640 vol%  43.5 ref%  32.4 err%  16.8 local 0.052 h 43.0 off 0.188 low 0.685 supp 79
+r 6-7.5                    n  722175 vol%  56.7 ref%  34.5 err%  17.9 local 0.052 h 44.6 off 0.188 low 0.688 supp 79
+r 7.5-9                    n  512160 vol%  68.2 ref%   6.4 err%   5.9 local 0.092 h 48.5 off 0.188 low 0.704 supp 77
+r 9-9.5                    n    8575 vol%  25.9 ref%   0.0 err%   0.0 local - h 140.7 off 0.311 low 0.753 supp 80
+|z| 0-0.05                 n  319925 vol%  13.9 ref%  15.8 err%   2.0 local 0.013 h 43.3 off 0.185 low 0.666 supp 80
+|z| 0.05-0.1               n  321475 vol%  14.3 ref%  15.4 err%   2.1 local 0.013 h 43.2 off 0.184 low 0.670 supp 80
+|z| 0.1-0.2                n  657165 vol%  28.4 ref%  28.2 err%   5.7 local 0.020 h 42.4 off 0.184 low 0.682 supp 80
+|z| 0.2-0.3                n  687510 vol%  28.2 ref%  22.1 err%   9.7 local 0.044 h 40.5 off 0.185 low 0.707 supp 79
+|z| 0.3-0.4                n  645290 vol%  28.6 ref%  13.6 err%  16.0 local 0.118 h 39.0 off 0.191 low 0.728 supp 76
+|z| 0.4-0.5                n  270965 vol%  27.4 ref%   4.6 err%  21.1 local 0.457 h 48.3 off 0.220 low 0.720 supp 75
+|z| 0.5-0.6                n   55435 vol%  27.6 ref%   0.2 err%  18.2 local 9.003 h 82.3 off 0.425 low 0.646 supp 83
+|z| 0.6-0.9                n   19665 vol%  82.9 ref%   0.0 err%  25.2 local - h 181.9 off 0.396 low 0.669 supp 111
+h 0-30 q<1                 n  152945 vol%   1.6 ref%   1.2 err%   0.3 local 0.026 h 27.6 off 0.162 low 0.758 supp 68
+h 30-36 q<1                n  276680 vol%   5.3 ref%   5.3 err%   3.1 local 0.059 h 33.6 off 0.192 low 0.732 supp 74
+h 36-40 q<1                n  607990 vol%  17.2 ref%  18.2 err%  10.3 local 0.057 h 38.3 off 0.184 low 0.697 supp 77
+h 40-44 q<1                n 1172985 vol%  43.8 ref%  48.0 err%  19.5 local 0.041 h 42.0 off 0.183 low 0.680 supp 80
+h 44-48 q<1                n  514160 vol%  24.0 ref%  25.2 err%  11.5 local 0.046 h 45.3 off 0.184 low 0.695 supp 83
+h 48-55 q<1                n   21550 vol%   1.4 ref%   0.5 err%   2.4 local 0.524 h 51.1 off 0.288 low 0.683 supp 78
+h 55-65 q<1                n   12320 vol%   1.3 ref%   0.5 err%   2.7 local 0.586 h 59.1 off 0.399 low 0.660 supp 85
+h 65-80 q<1                n    7265 vol%   1.3 ref%   0.5 err%   3.7 local 0.761 h 71.4 off 0.508 low 0.597 supp 95
+h 80-120 q<1               n    5180 vol%   2.2 ref%   0.5 err%   7.2 local 1.329 h 94.0 off 0.583 low 0.549 supp 116
+h 120-900 q<1              n    1025 vol%   1.7 ref%   0.2 err%   5.2 local 2.668 h 145.2 off 0.594 low 0.534 supp 167
+offset 0-0.05 q<1          n   32840 vol%   1.1 ref%   0.8 err%   0.7 local 0.094 h 39.3 off 0.039 low 0.838 supp 77
+offset 0.05-0.1 q<1        n  218290 vol%   7.2 ref%   6.2 err%   4.3 local 0.070 h 39.6 off 0.082 low 0.807 supp 77
+offset 0.1-0.2 q<1         n 1440920 vol%  49.1 ref%  52.9 err%  23.1 local 0.044 h 40.3 off 0.161 low 0.704 supp 79
+offset 0.2-0.3 q<1         n 1010010 vol%  34.8 ref%  37.6 err%  18.1 local 0.048 h 40.4 off 0.223 low 0.666 supp 79
+offset 0.3-0.5 q<1         n   41480 vol%   3.5 ref%   1.2 err%   7.9 local 0.636 h 48.9 off 0.378 low 0.696 supp 76
+offset 0.5-9 q<1           n   28560 vol%   4.4 ref%   1.2 err%  11.9 local 0.964 h 56.8 off 0.644 low 0.594 supp 82
+support>256 31 failed 31
+  r 1.40 z -0.535 q 0.906 h 179 supp 285 vz 157 off 0.45
+  r 1.23 z -0.636 q 1.069 h 256 supp 266 vz 160 off 0.54
+  r 1.31 z -0.681 q 1.144 h 287 supp 293 vz 166 off 0.50
+  r 0.76 z 0.508 q 0.851 h 209 supp 325 vz -195 off 0.45
+  r 1.01 z 0.465 q 0.782 h 170 supp 257 vz -189 off 0.50
+  r 0.83 z 0.627 q 1.049 h 289 supp 346 vz -218 off 0.56
+  r 0.56 z 0.796 q 1.328 h 367 supp 293 vz -218 off 0.43
+  r 0.19 z 0.650 q 1.084 h 299 supp 268 vz -216 off 0.64
+  r 1.51 z 0.571 q 0.966 h 197 supp 262 vz -170 off 0.62
+  r 1.17 z 0.670 q 1.124 h 260 supp 267 vz -184 off 0.51
+  r 1.02 z 0.487 q 0.820 h 174 supp 291 vz -183 off 0.58
+  r 0.65 z 0.505 q 0.846 h 187 supp 278 vz -201 off 0.60
+  r 0.92 z 0.379 q 0.640 h 122 supp 283 vz -180 off 0.46
+  r 0.44 z -0.589 q 0.983 h 273 supp 308 vz 198 off 0.53
+  r 0.56 z -0.671 q 1.120 h 315 supp 288 vz 185 off 0.39
+  r 1.14 z -0.396 q 0.672 h 135 supp 275 vz 162 off 0.35
+  r 0.10 z -0.534 q 0.891 h 217 supp 271 vz 201 off 0.69
+  r 0.48 z 0.654 q 1.091 h 316 supp 309 vz -197 off 0.50
+  r 1.15 z 0.622 q 1.044 h 246 supp 257 vz -169 off 0.52
+  r 0.37 z 0.658 q 1.097 h 323 supp 303 vz -202 off 0.36
+  r 0.70 z 0.389 q 0.653 h 143 supp 262 vz -189 off 0.63
+  r 1.17 z 0.605 q 1.016 h 260 supp 288 vz -165 off 0.34
+  r 0.75 z -0.606 q 1.013 h 262 supp 270 vz 169 off 0.30
+  r 0.38 z -0.577 q 0.963 h 243 supp 279 vz 186 off 0.37
+  r 0.92 z -0.484 q 0.814 h 172 supp 269 vz 167 off 0.49
+  r 1.13 z -0.446 q 0.754 h 136 supp 268 vz 162 off 0.44
+  r 1.24 z 0.719 q 1.207 h 311 supp 264 vz -184 off 0.43
+  r 1.36 z -0.548 q 0.926 h 182 supp 300 vz 164 off 0.62
+  r 1.22 z -0.405 q 0.688 h 143 supp 283 vz 157 off 0.44
+  r 0.92 z 0.696 q 1.164 h 293 supp 284 vz -191 off 0.25
+  r 0.85 z 0.541 q 0.907 h 201 supp 281 vz -187 off 0.51
+
+## kinetic-refined l1 0.0736
+q 0-0.25                   n   38650 vol%   1.6 ref%   0.5 err%   0.1 local 0.009 h 43.6 off 0.208 low 0.588 supp 82
+q 0.25-0.5                 n  266615 vol%  11.3 ref%   8.6 err%   1.0 local 0.008 h 43.6 off 0.207 low 0.588 supp 82
+q 0.5-0.75                 n  724140 vol%  30.7 ref%  44.8 err%   8.1 local 0.013 h 43.7 off 0.207 low 0.588 supp 82
+q 0.75-0.9                 n  743045 vol%  31.5 ref%  43.1 err%  40.5 local 0.069 h 43.7 off 0.206 low 0.588 supp 82
+q 0.9-1                    n  580775 vol%  24.8 ref%   2.9 err%  36.3 local 0.911 h 43.7 off 0.210 low 0.592 supp 75
+q 1-1.05                   n  153760 vol%  20.8 ref%   0.0 err%  10.7 local - h 61.3 off 0.542 low 0.523 supp 78
+q 1.05-9                   n  101260 vol% 135.6 ref%   0.0 err%   3.4 local - h 119.2 off 0.350 low 0.578 supp 100
+r 0-1                      n   46405 vol%   2.8 ref%   0.3 err%   1.7 local 0.417 h 45.6 off 0.211 low 0.588 supp 81
+r 1-2                      n  138260 vol%   8.5 ref%   2.1 err%   5.3 local 0.183 h 45.7 off 0.212 low 0.588 supp 81
+r 2-3                      n  226560 vol%  14.2 ref%   5.8 err%   9.1 local 0.116 h 45.9 off 0.211 low 0.588 supp 81
+r 3-4.5                    n  480420 vol%  32.1 ref%  18.6 err%  20.4 local 0.081 h 46.1 off 0.213 low 0.587 supp 81
+r 4.5-6                    n  605380 vol%  45.5 ref%  32.4 err%  26.6 local 0.060 h 46.6 off 0.213 low 0.587 supp 81
+r 6-7.5                    n  639010 vol%  57.4 ref%  34.3 err%  28.0 local 0.060 h 47.4 off 0.214 low 0.588 supp 81
+r 7.5-9                    n  464265 vol%  70.6 ref%   6.4 err%   8.9 local 0.102 h 50.7 off 0.221 low 0.587 supp 80
+r 9-9.5                    n    7945 vol%  25.4 ref%   0.0 err%   0.0 local - h 151.2 off 0.336 low 0.601 supp 86
+|z| 0-0.05                 n  304710 vol%  14.4 ref%  15.8 err%   2.8 local 0.013 h 44.0 off 0.207 low 0.588 supp 82
+|z| 0.05-0.1               n  304310 vol%  14.6 ref%  15.6 err%   3.0 local 0.014 h 44.1 off 0.208 low 0.588 supp 82
+|z| 0.1-0.2                n  573700 vol%  28.7 ref%  27.9 err%   8.7 local 0.023 h 44.4 off 0.209 low 0.588 supp 81
+|z| 0.2-0.3                n  518880 vol%  28.2 ref%  22.2 err%  16.1 local 0.053 h 45.0 off 0.211 low 0.588 supp 81
+|z| 0.3-0.4                n  423140 vol%  29.4 ref%  13.6 err%  24.5 local 0.133 h 46.5 off 0.215 low 0.588 supp 80
+|z| 0.4-0.5                n  294705 vol%  28.3 ref%   4.7 err%  26.2 local 0.412 h 49.1 off 0.223 low 0.587 supp 78
+|z| 0.5-0.6                n  138775 vol%  28.2 ref%   0.2 err%  15.6 local 5.183 h 59.1 off 0.289 low 0.581 supp 76
+|z| 0.6-0.9                n   50025 vol%  84.6 ref%   0.0 err%   3.0 local - h 124.8 off 0.385 low 0.571 supp 98
+h 30-36 q<1                n      25 vol%   0.0 ref%   0.0 err%   0.0 local 0.070 h 35.8 off 0.158 low 0.669 supp 64
+h 36-40 q<1                n   68450 vol%   2.1 ref%   2.1 err%   1.7 local 0.061 h 39.3 off 0.199 low 0.622 supp 70
+h 40-44 q<1                n 1247700 vol%  48.6 ref%  49.0 err%  40.6 local 0.061 h 42.5 off 0.210 low 0.589 supp 78
+h 44-48 q<1                n 1036995 vol%  49.3 ref%  48.9 err%  43.6 local 0.066 h 45.4 off 0.204 low 0.583 supp 84
+h 48-55 q<1                n      35 vol%   0.0 ref%   0.0 err%   0.0 local 6.101 h 50.9 off 0.250 low 0.540 supp 81
+h 55-65 q<1                n      20 vol%   0.0 ref%   0.0 err%   0.0 local 138468.211 h 59.3 off 0.531 low 0.515 supp 87
+offset 0-0.05 q<1          n   10440 vol%   0.5 ref%   0.4 err%   0.4 local 0.074 h 44.1 off 0.040 low 0.829 supp 80
+offset 0.05-0.1 q<1        n   88330 vol%   3.8 ref%   3.8 err%   3.4 local 0.067 h 44.0 off 0.084 low 0.783 supp 81
+offset 0.1-0.2 q<1         n  962475 vol%  41.0 ref%  41.6 err%  35.0 local 0.062 h 43.7 off 0.166 low 0.612 supp 81
+offset 0.2-0.3 q<1         n 1129345 vol%  47.7 ref%  48.3 err%  40.5 local 0.062 h 43.6 off 0.237 low 0.578 supp 81
+offset 0.3-0.5 q<1         n  161980 vol%   6.9 ref%   5.9 err%   6.5 local 0.081 h 43.7 off 0.323 low 0.566 supp 79
+offset 0.5-9 q<1           n     655 vol%   0.0 ref%   0.0 err%   0.0 local 9.067 h 46.4 off 0.521 low 0.530 supp 65
+support>256 0 failed 0
+
+## kinetic-state l1 0.0680
+q 0-0.25                   n   39205 vol%   1.6 ref%   0.5 err%   0.1 local 0.009 h 43.5 off 0.182 low 0.679 supp 81
+q 0.25-0.5                 n  279710 vol%  11.1 ref%   8.6 err%   1.0 local 0.008 h 42.9 off 0.187 low 0.662 supp 81
+q 0.5-0.75                 n  807950 vol%  30.1 ref%  44.8 err%   7.5 local 0.011 h 42.0 off 0.187 low 0.664 supp 81
+q 0.75-0.9                 n  899940 vol%  31.0 ref%  43.1 err%  38.9 local 0.061 h 40.9 off 0.180 low 0.683 supp 79
+q 0.9-1                    n  621255 vol%  26.2 ref%   2.9 err%  40.2 local 0.938 h 43.7 off 0.166 low 0.713 supp 75
+q 1-1.05                   n  139340 vol%  16.7 ref%   0.0 err%   7.0 local - h 58.7 off 0.270 low 0.753 supp 73
+q 1.05-9                   n  117860 vol% 133.8 ref%   0.0 err%   5.3 local - h 107.9 off 0.340 low 0.766 supp 89
+r 0-1                      n   51185 vol%   2.9 ref%   0.3 err%   4.0 local 0.896 h 42.3 off 0.181 low 0.714 supp 79
+r 1-2                      n  150120 vol%   8.1 ref%   2.1 err%   5.6 local 0.180 h 43.8 off 0.184 low 0.691 supp 79
+r 2-3                      n  258900 vol%  13.6 ref%   5.7 err%   8.3 local 0.099 h 43.5 off 0.185 low 0.681 supp 79
+r 3-4.5                    n  500300 vol%  31.2 ref%  18.7 err%  20.1 local 0.073 h 45.8 off 0.187 low 0.675 supp 79
+r 4.5-6                    n  694420 vol%  44.3 ref%  32.4 err%  25.9 local 0.054 h 44.3 off 0.186 low 0.682 supp 79
+r 6-7.5                    n  739770 vol%  55.8 ref%  34.3 err%  27.2 local 0.054 h 44.3 off 0.185 low 0.686 supp 79
+r 7.5-9                    n  502125 vol%  69.1 ref%   6.4 err%   8.8 local 0.094 h 49.5 off 0.188 low 0.704 supp 78
+r 9-9.5                    n    8440 vol%  25.5 ref%   0.0 err%   0.0 local - h 145.9 off 0.288 low 0.767 supp 82
+|z| 0-0.05                 n  334565 vol%  14.0 ref%  15.8 err%   2.7 local 0.012 h 42.6 off 0.187 low 0.662 supp 80
+|z| 0.05-0.1               n  333640 vol%  14.2 ref%  15.5 err%   2.9 local 0.013 h 42.7 off 0.187 low 0.664 supp 80
+|z| 0.1-0.2                n  642540 vol%  28.4 ref%  28.1 err%   8.2 local 0.020 h 42.8 off 0.185 low 0.671 supp 80
+|z| 0.2-0.3                n  592995 vol%  27.8 ref%  22.2 err%  15.0 local 0.046 h 43.0 off 0.179 low 0.693 supp 79
+|z| 0.3-0.4                n  474155 vol%  28.4 ref%  13.5 err%  24.6 local 0.124 h 44.5 off 0.185 low 0.696 supp 78
+|z| 0.4-0.5                n  325685 vol%  28.4 ref%   4.7 err%  26.8 local 0.389 h 47.2 off 0.184 low 0.715 supp 77
+|z| 0.5-0.6                n  151655 vol%  26.5 ref%   0.2 err%  15.1 local 4.541 h 55.9 off 0.216 low 0.751 supp 74
+|z| 0.6-0.9                n   50025 vol%  82.8 ref%   0.0 err%   4.7 local - h 119.8 off 0.348 low 0.754 supp 90
+h 0-30 q<1                 n    1435 vol%   0.0 ref%   0.0 err%   0.0 local 0.130 h 28.5 off 0.159 low 0.746 supp 67
+h 30-36 q<1                n   41910 vol%   0.9 ref%   1.0 err%   1.1 local 0.074 h 34.6 off 0.171 low 0.699 supp 72
+h 36-40 q<1                n  506515 vol%  14.6 ref%  20.5 err%  13.0 local 0.043 h 38.7 off 0.180 low 0.673 supp 76
+h 40-44 q<1                n 1454180 vol%  54.0 ref%  57.0 err%  42.5 local 0.051 h 42.1 off 0.180 low 0.675 supp 79
+h 44-48 q<1                n  621495 vol%  28.9 ref%  21.5 err%  27.1 local 0.086 h 45.3 off 0.180 low 0.698 supp 82
+h 48-55 q<1                n   18600 vol%   1.2 ref%   0.0 err%   2.5 local 7.676 h 50.1 off 0.224 low 0.719 supp 75
+h 55-65 q<1                n    3425 vol%   0.3 ref%   0.0 err%   0.9 local 18.224 h 58.5 off 0.313 low 0.772 supp 78
+h 65-80 q<1                n     395 vol%   0.1 ref%   0.0 err%   0.3 local 11.062 h 70.2 off 0.607 low 0.582 supp 89
+h 80-120 q<1               n      95 vol%   0.0 ref%   0.0 err%   0.2 local 25.597 h 90.7 off 0.849 low 0.385 supp 114
+h 120-900 q<1              n      10 vol%   0.0 ref%   0.0 err%   0.1 local - h 134.5 off 0.764 low 0.353 supp 183
+offset 0-0.05 q<1          n   33375 vol%   1.3 ref%   0.8 err%   1.6 local 0.132 h 42.4 off 0.040 low 0.855 supp 77
+offset 0.05-0.1 q<1        n  220325 vol%   8.4 ref%   6.4 err%   9.5 local 0.101 h 42.2 off 0.082 low 0.812 supp 78
+offset 0.1-0.2 q<1         n 1457530 vol%  54.5 ref%  54.8 err%  47.4 local 0.059 h 42.0 off 0.161 low 0.689 supp 79
+offset 0.2-0.3 q<1         n  930195 vol%  35.3 ref%  37.9 err%  27.5 local 0.049 h 42.2 off 0.221 low 0.645 supp 79
+offset 0.3-0.5 q<1         n    5235 vol%   0.4 ref%   0.0 err%   0.8 local 7.712 h 50.6 off 0.342 low 0.629 supp 69
+offset 0.5-9 q<1           n    1400 vol%   0.2 ref%   0.0 err%   0.9 local 10.426 h 60.8 off 0.631 low 0.572 supp 80
+support>256 0 failed 0

@@ -71,6 +71,31 @@ The block now sits at 11 kpc, where the oversized neighbourhoods were found.
 Its size, its layers and both assertions are unchanged, and so is the
 generator. The frame waits until all 17 controls pass at one commit.
 
+## Result of 27 December 2026
+
+**All 17 controls and both starts pass at `5064f3226`.** The thermal and the
+kinetic galaxy give the same numbers in every printed digit. REANA never started
+the controls `raw`, `counts` and `sparse`, so they were submitted again in the
+group `colsib`. The corrected gap test shows that the earlier rule does enter
+the gaps between outer columns and the new one does not.
+
+| Check | Limit | Before | Now |
+|:---|---:|---:|---:|
+| Neighbourhoods above 256 cells | 0 | 849 | 0 |
+| Missing curls | 0 | 7 | 0 |
+| Recovered peak (μG) | 0.099–0.101 | 0.14392 | 0.0998191 |
+| Largest magnetic / thermal pressure | < 1 | 1.324 | 0.000879109 |
+| Vector error | 0.1 | 0.109573 | 0.0217683 |
+| Magnetic energy / analytic | 0.9–1.1 | 1.01934 | 0.983901 |
+| Energy in the atmosphere / analytic | < 0.01 | 0.00437678 | 0 |
+| Gradient divergence | 0.1 | 0.0797297 | 0.000758026 |
+| Face divergence | 0.1 | 0.0261977 | 0.000758026 |
+
+The mesh has 2,721,851 cells: 2,181,464 gas, 446,360 atmosphere on columns, as
+predicted, and 94,027 random. `python3 columns_report.py` repeats this table
+from the [stored outputs](layered/columns.json.xz). The next test asks whether
+the layers [survive motion and merging](MOVED.md).
+
 ## What a pass would not show
 
 This start is a static mesh. In the last frame 2,140,571 of 2,181,464 gas

@@ -1,0 +1,16 @@
+nnew006.nnew
+Tue Dec 29 11:45:55 UTC 2026
+217d5fb94911678d1044390f7f94fa935ea6e963e2dd8ae83e16701017e5037b  disc-thermal
+563c851b555d168a8bed1983329318a774b24258bed6f78ad8ec3751e80db55e  ../settled-5626b0726/thermal-48/state.bin
+
+running 1 test
+test models::graded::readiness::frame::settled_restart ... STEP 354 time 1.077646928557e-1 cells 3836882 split 3808930 merged 199569 version galaxy08 sha256 2651640bf3ea493b4ab61cd283d33953dda4208c4daba2981af4cfeea6e66538 seconds 328
+STEP 358 time 1.081237164231e-1 cells 3880107 split 3856921 merged 204335 version galaxy08 sha256 ec8f988b5fe61a99363f005300650523e1323f8641d519c5534d18013d74cd2c seconds 321
+STEP 358 time 1.081237164231e-1 cells 3880107 split 3856921 merged 204335 version galaxy08 sha256 ec8f988b5fe61a99363f005300650523e1323f8641d519c5534d18013d74cd2c seconds 321
+SAME
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 50 filtered out; finished in 1015.04s
+
+COMPLETE 0
+Tue Dec 29 12:02:52 UTC 2026

@@ -1,0 +1,16 @@
+nnew006.nnew
+Tue Dec 29 11:45:55 UTC 2026
+217d5fb94911678d1044390f7f94fa935ea6e963e2dd8ae83e16701017e5037b  disc-kinetic
+c857d4446723f07d5e01689de4e363259b4d8a8e88b62789437f36fb1d4ae6f7  ../settled-5626b0726/kinetic-48/state.bin
+
+running 1 test
+test models::graded::readiness::frame::settled_restart ... STEP 362 time 1.077615441625e-1 cells 3764590 split 3696336 merged 159267 version galaxy09 sha256 37a6c58268a3a2650b79e38f4659e2e5c93dc5e7163e83348529914463584212 seconds 357
+STEP 366 time 1.081716424867e-1 cells 3802591 split 3734384 merged 159314 version galaxy09 sha256 804aa5f22f47dfb905506dc4495afc1b2d62b83f2e95a7fe1bbf09b2673933b8 seconds 362
+STEP 366 time 1.081716424867e-1 cells 3802591 split 3734384 merged 159314 version galaxy09 sha256 804aa5f22f47dfb905506dc4495afc1b2d62b83f2e95a7fe1bbf09b2673933b8 seconds 362
+SAME
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 50 filtered out; finished in 1125.16s
+
+COMPLETE 0
+Tue Dec 29 12:04:43 UTC 2026

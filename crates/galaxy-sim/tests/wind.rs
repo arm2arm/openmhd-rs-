@@ -9,7 +9,7 @@ use galaxy_ism::{
 use galaxy_sim::{
     gas::{Gas, Motion, Primitive},
     system::{
-        ENERGY, LENGTH, MASS, Settings, Stars, System, SystemError,
+        ENERGY, Finest, LENGTH, MASS, Settings, Stars, System, SystemError,
         wind::{Launch, Units, Wind, launch},
     },
     vector::{cross, norm, sub},
@@ -360,12 +360,33 @@ fn disabled_wind_keeps_the_legacy_state_and_restart_format() {
 
 #[test]
 fn a_wind_restart_keeps_the_model_and_ledgers_across_rank_counts() {
+    wind_restart(None, b"galaxy07");
+}
+
+#[test]
+fn a_wind_restart_keeps_the_region_of_small_cells() {
+    let finest = Finest {
+        radius: 3.0,
+        height: 2.0,
+        volume: 0.6,
+        growth: 0.5,
+    };
+    wind_restart(Some(finest), b"galaxy09");
+}
+
+fn wind_restart(finest: Option<Finest>, version: &[u8; 8]) {
     let wind = model(1e7);
     // More than one 1024-cell partition so both ranks own gas.
     let mut system = cube(11, 10.0, stars(Some(wind)));
+    system.finest = finest;
+    if finest.is_some() {
+        // Cells split for their size, and each half takes its part of the reserve.
+        system.settings.cell_mass = system.gas.cells[0].mass;
+    }
     system.step(1.0).unwrap();
+    assert_eq!(system.ledger.split > 0, finest.is_some());
     let saved = system.to_bytes();
-    assert_eq!(&saved[..8], b"galaxy07");
+    assert_eq!(&saved[..8], version);
     assert!(system.wind_budget().unwrap().launched.events > 0);
     assert!(System::from_bytes(&saved, None).is_err());
     assert!(System::from_bytes(&saved, Some(stars(None))).is_err());

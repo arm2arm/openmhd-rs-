@@ -4361,6 +4361,14 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 
 > can u finalize this also: https://github.com/arm2arm/openmhd-rs-/issues/15
 
+**21:35 UTC · Claude in Orca (user)**
+
+> show me the merging test results
+
+**21:37 UTC · Claude in Orca (user)**
+
+> show me the run without merging results
+
 **21:51 UTC · Claude in Orca (user)**
 
 > in parallel session  check the full status of the paper
@@ -4368,6 +4376,10 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 **21:54 UTC · Claude in Orca (user)**
 
 > yes, write v25 with the GADGET-4 result and new counts
+
+**22:02 UTC · Claude in Orca (user)**
+
+> show me which cells go wrong without merging
 
 **22:27 UTC · Claude in Orca (user)**
 
@@ -4381,7 +4393,29 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 
 > A nice image with multiple panels, with and without BH runs, would be a good addition.
 
+**22:51 UTC · Claude in Orca (user)**
+
+> yes, build the new steering rule and test it
+
+**23:06 UTC · Claude in Orca (user)**
+
+> how long will take
+
+**23:09 UTC · Claude in Orca (user)**
+
+> go on, show me which cells go wrong, but move all heavy runs out of mac to cluster or [private endpoint redacted]
+
+**23:17 UTC · Claude in Orca (user)**
+
+> are u sure this will help: build the version where whole columns move together
+
 ## 2026-12-28
+
+**07:20 UTC · Claude in Orca (user)**
+
+In answer to "Shall I build it?", about the version where whole columns move together:
+
+> yes
 
 **07:25 UTC · Codex in Orca (user)**
 
@@ -4401,21 +4435,67 @@ This answered the offer to open a small pull request with the second wall review
 
 > do we have multi level adaptive  timesteps ?? use that
 
+**07:43 UTC · Claude in Orca (user)**
+
+> show me the longer column run results
+
 **09:05 UTC · Codex in Orca (user)**
 
 > any results?
+
+**09:05 UTC · Claude in Orca (user)**
+
+About the leftover checkout and branch of the wall review:
+
+> good delete them
+
+**09:06 UTC · Claude in Orca (user)**
+
+> anything else to cleanup?
 
 **09:07 UTC · Codex in Orca (user)**
 
 > ok now publish the new movie and results to blog
 
+**09:07 UTC · Claude in Orca (user)**
+
+In answer to the offer to delete everything in the "Safe to delete" table:
+
+> yes
+
+**09:09 UTC · Claude in Orca (user)**
+
+In answer to the offer to push the isolated galaxy and Evrard work as backup branches, without merging:
+
+> yes
+
+**11:35 UTC · Claude in Orca (user)**
+
+> yes, let the gas settle first and rebuild the mesh
+
 **11:37 UTC · Codex in Orca (user)**
 
 > ok now make a PR for the simulations and merge to main when all checks are green
 
+**11:49 UTC · Claude in Orca (user)**
+
+> show me the settled disc results
+
+**11:57 UTC · Claude in Orca (user)**
+
+> show me the first field check on the thermal galaxy
+
+**12:21 UTC · Claude in Orca (user)**
+
+> show me the 48 pc thermal results after 5 million years
+
 **12:22 UTC · Codex in Orca (user)**
 
 > ok now commit prompt.md to main and delete the merged branch
+
+**15:00 UTC · Claude in Orca (user)**
+
+> show me the 48 pc results with the fix
 
 **15:02 UTC · Claude in Orca (user)**
 
@@ -4432,6 +4512,32 @@ This answered the offer to open a small pull request with the second wall review
 **22:05 UTC · Codex in Orca (user)**
 
 > ok now commit prompt.md to main and delete the merged branch
+
+**22:05 UTC · Claude in Orca (user)**
+
+In answer to the offer to back up two more local branches the same way:
+
+> yes
+
+**22:08 UTC · Claude in Orca (user)**
+
+> yes, I deleted them in Orca
+
+**22:08 UTC · Claude in Orca (user)**
+
+> yes, back up the unsaved files
+
+**22:12 UTC · Claude in Orca (user)**
+
+> yes, push the two PDF reports too
+
+**22:12 UTC · Claude in Orca (user)**
+
+> delete the c03-driver-review and opus-disc checkouts
+
+**22:13 UTC · Claude in Orca (user)**
+
+> check gas-blob-movie results and delete the checkout
 
 **22:14 UTC · Codex in Orca (user)**
 
@@ -4464,6 +4570,42 @@ This answered the offer to open a small pull request with the second wall review
 > ok
 
 This approved finishing PR #509 and merging the isolated wind results and the scientific overview through separate pull requests.
+
+**11:31 UTC · Claude in Orca (user)**
+
+> what is the development now?
+
+**11:34 UTC · Claude in Orca (user)**
+
+> yes, record the 48 pc result and open the PR
+
+**11:41 UTC · Claude in Orca (user)**
+
+In answer to the plan to save the refinement region in restart files before a run with an evolving field:
+
+> yes, add the restart support first
+
+**11:44 UTC · Claude in Orca (user)**
+
+> show me the restart check results on both galaxies
+
+**11:44 UTC · Claude in Orca (user)**
+
+> open the restart PR once both galaxy checks pass
+
+**11:46 UTC · Claude in Orca (user)**
+
+> show me the galaxy check results once they finish
+
+**11:46 UTC · Claude in Orca (user)**
+
+> start the 48 pc run with the evolving field
+
+**11:48 UTC · Claude in Orca (user)**
+
+The run needs a step that evolves the field, which did not exist. In answer to the offer to build a field that the gas carries without a force back:
+
+> yes, build the version where the gas carries the field
 
 **12:10 UTC · Codex in Orca (user)**
 

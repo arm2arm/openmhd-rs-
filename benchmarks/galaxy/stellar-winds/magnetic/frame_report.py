@@ -147,7 +147,7 @@ def parse(lines, mode):
     return data, rejected
 
 
-def limits(d):
+def limits(d, sizes=(2_181_464, 403_775)):
     require(d["ring_cells"] > 0 and d["median_width_h"] > 0, "annulus")
     for field in ("analytic", "fit"):
         require(0 <= d[field + "_ambient_ratio"] <= d[field + "_pressure_ratio"],
@@ -158,7 +158,7 @@ def limits(d):
     require(d["wall_faces"] > 0 and d["transition_faces"] > 0 and d["max_transition_h_ratio"] >= 1,
             "wall and transition faces")
     require(0 <= d["volume_relative_error"] <= 1e-9 and 0 <= d["adaptation_energy_share"] <= 1, "geometry")
-    for p, cells in zip(PHASES, (2_181_464, 403_775)):
+    for p, cells in zip(PHASES, sizes):
         require(d[p + "_cells"] == cells, p)
         require(0 < d[p + "_heat"] <= d[p + "_energy"] and d[p + "_mass"] > 0, p)
         for q in ("metal", "px", "py", "pz"):

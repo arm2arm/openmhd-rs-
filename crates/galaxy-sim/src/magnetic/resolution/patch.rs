@@ -1,6 +1,6 @@
 //! Frame-zero resolution study near the peak. Local gauges and artificial
 //! geometry here are for a spatial diagnostic, never for a galaxy restart.
-use super::{Diagnostics, Gas, Potential, Toroidal, measure_cells, reconstruct};
+use super::{Choice, Diagnostics, Gas, Potential, Toroidal, measure_cells, reconstruct};
 use crate::{
     gas::{Motion, Primitive},
     vector::{Vec3, add, norm, scale, sub},
@@ -170,7 +170,7 @@ fn measure(
     let mut fitted = vec![[f64::NAN; 3]; gas.len()];
     for (i, active) in needed.into_iter().enumerate() {
         if active {
-            fitted[i] = reconstruct(&gas, &samples, i)?;
+            fitted[i] = reconstruct(&gas, &samples, i, Choice::Rings)?;
         }
     }
     let error = cells

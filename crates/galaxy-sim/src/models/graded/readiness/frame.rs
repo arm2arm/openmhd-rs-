@@ -1,17 +1,17 @@
-//! Frame zero only. The test binary has no option to advance this state.
+//! Frame zero, and in `moved` a few steps of the gas without a magnetic field.
 use super::{GradedError, MAX_ATMOSPHERE, columns_then_fill, fill_with, volume_envelope};
 use crate::{
     gas::{Conserved, Gas, Motion},
     magnetic::{
         Potential, Toroidal,
         resolution::{
-            compare, locations,
+            Choice, compare, compare_with, locations,
             support::{Support, survey},
         },
         tesla,
     },
     models::{Counts, Galaxy, assemble_with, layered_barred_disc},
-    system::{Body, Settings, Stars, System, wind::Wind},
+    system::{Body, Finest, Settings, Stars, System, wind::Wind},
     vector::{Vec3, dot},
     voronoi::{Domain, WALL},
 };
@@ -445,4 +445,499 @@ fn columns_thermal() {
 #[ignore = "requires sealed kinetic frame and reviewed column atmosphere"]
 fn columns_kinetic() {
     screen(true, Around::Columns);
+}
+
+/// Put the initial potential on the present mesh and apply the limits of frame
+/// zero. This asks whether the cells could still hold that field. It does not
+/// follow a field in time.
+fn holds_the_field(s: &mut System, seed: Toroidal) -> bool {
+    holds_with(s, seed, Choice::Rings)
+}
+
+fn holds_with(s: &mut System, seed: Toroidal, choice: Choice) -> bool {
+    let label = match choice {
+        Choice::Rings => "FIELD",
+        Choice::Wide => "FIELD-WIDE",
+    };
+    let (time, steps) = (s.time, s.steps);
+    (s.time, s.steps) = (0., 0);
+    let (samples, stats) = seed.sample(s).unwrap();
+    let rows = survey(&s.gas, &samples).unwrap();
+    let result = compare_with(s, seed, &samples, choice);
+    (s.time, s.steps) = (time, steps);
+    let over = rows.iter().filter(|r| r.count > 256).count();
+    let singular = rows.iter().filter(|r| r.singular).count();
+    let opposite = rows.iter().filter(|r| r.opposite).count();
+    let long = rows.iter().filter(|r| r.reach_h > 4.).count();
+    let c = match result {
+        Ok(c) => c,
+        Err(reason) => {
+            println!("{label} {steps} {reason}");
+            return false;
+        }
+    };
+    let peaks = [stats.peak, c.reconstructed.peak].map(|b| b * tesla() / 1e-10);
+    let ratio = c.reconstructed.energy / c.analytic.energy;
+    let leakage = c.reconstructed.ambient_energy / c.analytic.energy;
+    let [gradient, face] = c.reconstructed.divergence_l1;
+    let failed: usize = c.failures.values().sum();
+    println!(
+        "{label} {steps} over {over} singular {singular} opposite {opposite} long {long} \
+         failed_fits {failed} analytic_peak_uG {:.8e} peak_uG {:.8e} pressure_ratio {:.6e} \
+         vector_l1 {:.6e} energy_ratio {ratio:.6e} leakage {leakage:.6e} gradient_l1 {gradient:.6e} \
+         face_l1 {face:.6e} width_h {:.4} ring_cells {}",
+        peaks[0], peaks[1], c.reconstructed.max_ratio, c.l1, c.widths, c.ring_cells
+    );
+    over + singular + opposite + long + failed == 0
+        && peaks.iter().all(|b| (b / 0.1 - 1.).abs() <= 0.01)
+        && c.analytic.max_ratio < 1.
+        && c.reconstructed.max_ratio < 1.
+        && c.l1 <= 0.1
+        && (0.9..=1.1).contains(&ratio)
+        && leakage < 0.01
+        && gradient.max(face) <= 0.1
+}
+
+/// Eight steps of gas, gravity and stars from the accepted thermal start.
+fn moved(merging: bool) {
+    let mut s = build(false, Around::Columns);
+    if !merging {
+        s.settings.cell_mass = 0.;
+    }
+    let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
+    let before = s.totals();
+    let mut good = holds_the_field(&mut s, seed);
+    println!("PASS 0 {good}");
+    for step in 1..=8_u32 {
+        let clock = std::time::Instant::now();
+        let dt = s.step(1.).unwrap();
+        let seconds = clock.elapsed().as_secs_f64();
+        let disc = BODIES as u64..(BODIES + DISC) as u64;
+        let left = s.names.iter().filter(|name| disc.contains(name)).count();
+        let holding = (0..s.gas.len())
+            .filter(|&i| seed.at(s.gas.center(i).map(|p| p - 250.)).1 != [0.; 3])
+            .count();
+        let now = s.totals();
+        println!(
+            "STEP {step} time {:.9e} dt {dt:.6e} cells {} disc_left {left} in_field {holding} merged {} \
+             split {} gas {:.15e} bodies {:.15e} energy {:.12e} seconds {seconds:.1}",
+            s.time,
+            s.gas.len(),
+            s.ledger.merged,
+            s.ledger.split,
+            now.gas,
+            now.bodies,
+            now.energy()
+        );
+        let mass = |t: &crate::system::Totals| t.gas + t.bodies;
+        assert!((mass(&now) / mass(&before) - 1.).abs() < 1e-11, "mass");
+        if step.is_power_of_two() {
+            let pass = holds_the_field(&mut s, seed);
+            println!("PASS {step} {pass}");
+            good &= pass;
+        }
+    }
+    assert!(good, "the moved mesh cannot hold the initial field");
+}
+
+#[test]
+#[ignore = "advances the accepted thermal start for eight steps on REANA"]
+fn moved_with_merging() {
+    moved(true);
+}
+
+#[test]
+#[ignore = "advances the accepted thermal start for eight steps on REANA"]
+fn moved_without_merging() {
+    moved(false);
+}
+
+/// Where the field is lost without merging. Takes the same steps as
+/// `moved_without_merging` and saves the cells near the field. It has no limit.
+fn trace(motion: Motion) {
+    let mut s = build(false, Around::Columns);
+    s.gas.motion = motion;
+    s.settings.cell_mass = 0.;
+    let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
+    for step in 0..=8_u32 {
+        if step > 0 {
+            s.step(1.).unwrap();
+        }
+        if motion == Motion::Columns {
+            let columns = s.gas.columns();
+            let mut sizes = vec![0_usize; columns.axes.len()];
+            for &column in columns
+                .of
+                .iter()
+                .filter(|&&c| c != crate::gas::Columns::NONE)
+            {
+                sizes[column as usize] += 1;
+            }
+            sizes.sort_unstable();
+            println!(
+                "COLUMNS {step} count {} cells {} median {} largest {}",
+                sizes.len(),
+                sizes.iter().sum::<usize>(),
+                sizes[sizes.len() / 2],
+                sizes[sizes.len() - 1]
+            );
+        }
+        let pass = holds_the_field(&mut s, seed);
+        println!("PASS {step} {pass}");
+        let (time, steps) = (s.time, s.steps);
+        (s.time, s.steps) = (0., 0);
+        let (samples, _) = seed.sample(&s).unwrap();
+        (s.time, s.steps) = (time, steps);
+        let rows = survey(&s.gas, &samples).unwrap();
+        let table = locations::table(&s, seed, &samples, &rows, |_, [x, y, z]| {
+            x.hypot(y) < 9.5 && z.abs() < 0.25
+        });
+        println!(
+            "TABLE {step} time {time:.9e} cells {} sha256 {:x}",
+            table.len() / (4 * locations::COLUMNS),
+            Sha256::digest(&table)
+        );
+        std::fs::write(format!("frames/cells-{step}.bin"), table).unwrap();
+    }
+}
+
+#[test]
+#[ignore = "saves the cells of the moved mesh without merging on REANA"]
+fn moved_where() {
+    trace(Motion::Flow);
+}
+
+/// The same steps, but flat cells are steered as layers.
+#[test]
+#[ignore = "saves the cells of the moved mesh with layered steering"]
+fn moved_layered() {
+    trace(Motion::Layered);
+}
+
+/// The same steps, but whole stacks of flat cells move sideways together.
+#[test]
+#[ignore = "saves the cells of the moved mesh with columns that move together"]
+fn moved_columns() {
+    trace(Motion::Columns);
+}
+
+/// A motion until 3 Myr, or until the field is lost with the wide choice of cells for
+/// the fit. The limits are applied at every fourth step, for both choices, and have to
+/// hold with the wide one until 1.2 Myr.
+fn longer(motion: Motion) {
+    const MYR: f64 = 1. / 977.792;
+    let mut s = build(false, Around::Columns);
+    s.gas.motion = motion;
+    s.settings.cell_mass = 0.;
+    let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
+    let before = s.totals();
+    let mut held = 0.;
+    loop {
+        let now = s.totals();
+        let change = (now.gas + now.bodies) / (before.gas + before.bodies) - 1.;
+        println!(
+            "TIME {} myr {:.4} cells {} mass_change {change:.2e}",
+            s.steps,
+            s.time / MYR,
+            s.gas.len()
+        );
+        assert!(change.abs() < 1e-11, "mass");
+        let rings = holds_the_field(&mut s, seed);
+        println!("RINGS {} {rings}", s.steps);
+        let pass = holds_with(&mut s, seed, Choice::Wide);
+        println!("WIDE {} {pass}", s.steps);
+        if pass {
+            held = s.time;
+        }
+        if !pass || held >= 3. * MYR {
+            break;
+        }
+        for _ in 0..4 {
+            s.step(1.).unwrap();
+        }
+    }
+    println!("HELD {:.4}", held / MYR);
+    let (samples, _) = {
+        (s.time, s.steps) = (0., 0);
+        seed.sample(&s).unwrap()
+    };
+    let rows = survey(&s.gas, &samples).unwrap();
+    let table = locations::table(&s, seed, &samples, &rows, |_, [x, y, z]| {
+        x.hypot(y) < 9.5 && z.abs() < 0.25
+    });
+    std::fs::write("frames/cells-last.bin", table).unwrap();
+    assert!(held >= 1.2 * MYR, "the field is lost too early");
+}
+
+#[test]
+#[ignore = "takes up to two hours on 24 threads"]
+fn longer_columns() {
+    longer(Motion::Columns);
+}
+
+#[test]
+#[ignore = "takes up to two hours on 24 threads"]
+fn longer_layered() {
+    longer(Motion::Layered);
+}
+
+#[test]
+#[ignore = "takes up to two hours on 24 threads"]
+fn longer_present() {
+    longer(Motion::Flow);
+}
+
+#[test]
+#[ignore = "takes up to two hours on 24 threads"]
+fn longer_unsteered() {
+    longer(Motion::Drift);
+}
+
+/// The same steps, but the sites only follow the gas and nothing steers them.
+#[test]
+#[ignore = "saves the cells of the moved mesh without steering"]
+fn moved_unsteered() {
+    trace(Motion::Drift);
+}
+
+/// Half of the gas within the ring lies closer to the plane than this, pc.
+fn half_height(s: &System, ring: std::ops::Range<f64>) -> f64 {
+    let mut rows: Vec<_> = (0..s.gas.len())
+        .map(|i| (s.gas.center(i).map(|x| x - 250.), s.gas.cells[i].mass))
+        .filter(|([x, y, z], _)| ring.contains(&x.hypot(*y)) && z.abs() < 1.5)
+        .map(|([_, _, z], mass)| (1e3 * z.abs(), mass))
+        .collect();
+    rows.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let half = 0.5 * rows.iter().map(|row| row.1).sum::<f64>();
+    let mut sum = 0.;
+    for (height, mass) in rows {
+        sum += mass;
+        if sum >= half {
+            return height;
+        }
+    }
+    f64::NAN
+}
+
+/// Mean place of the gas disc from the middle of the box, and its velocity.
+fn drift(s: &System) -> (Vec3, Vec3) {
+    let (mut mass, mut place, mut speed) = (0., [0.; 3], [0.; 3]);
+    for (i, q) in s.gas.cells.iter().enumerate() {
+        let x = s.gas.center(i).map(|x| x - 250.);
+        if x[0].hypot(x[1]) < 9. && x[2].abs() < 1.5 {
+            mass += q.mass;
+            place = std::array::from_fn(|k| place[k] + q.mass * x[k]);
+            speed = std::array::from_fn(|k| speed[k] + q.momentum[k]);
+        }
+    }
+    (place.map(|x| x / mass), speed.map(|x| x / mass))
+}
+
+/// The settled disc of a finished run, with small cells where the field will be.
+/// OPENMHD_CELL_PC is the largest size of a cell there, the cube root of its volume.
+fn settled(kinetic: bool, digest: &str) {
+    const MYR: f64 = 1. / 977.792;
+    let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
+    let data = std::fs::read("settled.bin").unwrap();
+    assert_eq!(format!("{:x}", Sha256::digest(&data)), digest);
+    let wind = kinetic.then(|| Wind::new(0.25, 2.).unwrap());
+    let read = |data: &[u8]| {
+        let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
+        System::from_bytes(data, Some(stars)).unwrap()
+    };
+    let save = |s: &System, name: &str| {
+        std::fs::write("new.bin", s.to_bytes()).unwrap();
+        std::fs::rename("new.bin", name).unwrap();
+    };
+    let mut s = read(&data);
+    let start = s.time;
+    println!("START myr {:.3} cells {}", start / MYR, s.gas.len());
+    let (place, speed) = drift(&s);
+    println!("DRIFT pc {:?} km/s {speed:?}", place.map(|x| 1e3 * x));
+    s.displace(place.map(|x| -x), speed.map(|x| -x)).unwrap();
+    let (place, speed) = drift(&s);
+    println!("LEFT pc {:?} km/s {speed:?}", place.map(|x| 1e3 * x));
+    let finest = Finest {
+        radius: 9.,
+        height: 0.6,
+        volume: (1e-3 * size).powi(3),
+        growth: 0.25,
+    };
+    s.finest = Some(finest);
+    let before = s.totals();
+    let seed = Toroidal::new(9., 0.6, 0.1).unwrap();
+    let clock = std::time::Instant::now();
+    let report = |round: usize, s: &System| {
+        if round % 5 == 0 {
+            let seconds = clock.elapsed().as_secs_f64();
+            println!("ROUND {round} cells {} seconds {seconds:.0}", s.gas.len());
+        }
+    };
+    if let Ok(data) = std::fs::read("state.bin").or_else(|_| std::fs::read("refined.bin")) {
+        println!("CONTINUES sha256 {:x}", Sha256::digest(&data));
+        s = read(&data);
+        // The first runs saved their states without the region.
+        assert!(s.finest.is_none_or(|saved| saved == finest));
+        s.finest = Some(finest);
+    } else {
+        let rounds = s.refine(report).unwrap();
+        println!(
+            "REFINED rounds {rounds} seconds {:.0} split {} merged {}",
+            clock.elapsed().as_secs_f64(),
+            s.ledger.split,
+            s.ledger.merged
+        );
+        save(&s, "refined.bin");
+    }
+    loop {
+        let now = s.totals();
+        let change = (now.gas + now.bodies) / (before.gas + before.bodies) - 1.;
+        let sizes: Vec<f64> = (0..s.gas.len())
+            .filter(|&i| seed.at(s.gas.center(i).map(|x| x - 250.)).1 != [0.; 3])
+            .map(|i| 1e3 * s.gas.mesh.shapes[i].volume.cbrt())
+            .collect();
+        println!(
+            "TIME {} myr {:.4} cells {} in_field {} mean_pc {:.2} largest_pc {:.2} split {} merged {} \
+             half_height {:.1} {:.1} {:.1} mass_change {change:.2e}",
+            s.steps,
+            (s.time - start) / MYR,
+            s.gas.len(),
+            sizes.len(),
+            sizes.iter().sum::<f64>() / sizes.len() as f64,
+            sizes.iter().fold(0., |a: f64, b| a.max(*b)),
+            s.ledger.split,
+            s.ledger.merged,
+            half_height(&s, 0. ..2.),
+            half_height(&s, 2. ..5.),
+            half_height(&s, 5. ..9.),
+        );
+        let widest = (0..s.gas.len())
+            .filter(|&i| seed.at(s.gas.center(i).map(|x| x - 250.)).1 != [0.; 3])
+            .max_by(|&i, &j| {
+                let volume = |i: usize| s.gas.mesh.shapes[i].volume;
+                volume(i).total_cmp(&volume(j))
+            })
+            .unwrap();
+        let [x, y, z] = s.gas.center(widest).map(|x| x - 250.);
+        println!("WIDEST r_kpc {:.3} z_kpc {z:.3}", x.hypot(y));
+        assert!(change.abs() < 1e-11, "mass");
+        let pass = holds_the_field(&mut s, seed);
+        println!("PASS {} {pass}", s.steps);
+        save(&s, "state.bin");
+        if s.time >= start + 5. * MYR {
+            break;
+        }
+        for _ in 0..4 {
+            // The argument is the time at which to stop.
+            let before = s.time;
+            let dt = s.step(start + 5. * MYR).unwrap();
+            assert!(dt >= 0. && s.time > before || s.time == start + 5. * MYR);
+        }
+    }
+}
+
+#[test]
+#[ignore = "refines the thermal galaxy at 100 Myr and follows it for 5 Myr"]
+fn settled_thermal() {
+    settled(
+        false,
+        "8419c9e921dfdec5af61436a13e4f904923886669f85da17206819e182281ed4",
+    );
+}
+
+#[test]
+#[ignore = "refines the kinetic galaxy at 100 Myr and follows it for 5 Myr"]
+fn settled_kinetic() {
+    settled(
+        true,
+        "c6f5410bd4e15d6b56964d10b65aa625f50ec2fc939850b1a2935af02d4d328b",
+    );
+}
+
+/// Continues a saved state of `settled` twice for eight steps, once without a stop and
+/// once from a file written after four steps. Both have to end in the same bytes.
+/// OPENMHD_STATES is the file.
+#[test]
+#[ignore = "takes twelve steps of a refined galaxy on the cluster"]
+fn settled_restart() {
+    let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
+    let name = std::env::var("OPENMHD_STATES").unwrap();
+    let wind = name
+        .contains("kinetic")
+        .then(|| Wind::new(0.25, 2.).unwrap());
+    let read = |data: &[u8]| {
+        let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
+        System::from_bytes(data, Some(stars)).unwrap()
+    };
+    let four = |s: &mut System| {
+        let clock = std::time::Instant::now();
+        (0..4).for_each(|_| assert!(s.step(1.).unwrap() > 0.));
+        let bytes = s.to_bytes();
+        println!(
+            "STEP {} time {:.12e} cells {} split {} merged {} version {} sha256 {:x} seconds {:.0}",
+            s.steps,
+            s.time,
+            s.gas.len(),
+            s.ledger.split,
+            s.ledger.merged,
+            String::from_utf8_lossy(&bytes[..8]),
+            Sha256::digest(&bytes),
+            clock.elapsed().as_secs_f64()
+        );
+        bytes
+    };
+    let mut s = read(&std::fs::read(&name).unwrap());
+    s.finest = Some(Finest {
+        radius: 9.,
+        height: 0.6,
+        volume: (1e-3 * size).powi(3),
+        growth: 0.25,
+    });
+    let split = s.ledger.split;
+    let middle = four(&mut s);
+    let last = four(&mut s);
+    assert!(s.ledger.split > split);
+    drop(s);
+    assert!(four(&mut read(&middle)) == last, "the restart differs");
+    println!("SAME");
+}
+
+/// Where the field is lost in the saved states of `settled`. Takes no step. Saves
+/// every fifth cell near the field, and all that are too large or have too many
+/// neighbours for a fit. OPENMHD_STATES lists the files.
+#[test]
+#[ignore = "reads saved states of the refined galaxies on the cluster"]
+fn settled_where() {
+    let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
+    let limit = (1e-3 * size).powi(3);
+    let seed = Toroidal::new(9., 0.6, 0.1).unwrap();
+    for name in std::env::var("OPENMHD_STATES").unwrap().split(' ') {
+        let data = std::fs::read(name).unwrap();
+        let wind = name
+            .contains("kinetic")
+            .then(|| Wind::new(0.25, 2.).unwrap());
+        let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
+        let mut s = System::from_bytes(&data, Some(stars)).unwrap();
+        println!(
+            "STATE {name} cells {} time {:.9e} sha256 {:x}",
+            s.gas.len(),
+            s.time,
+            Sha256::digest(&data)
+        );
+        (s.time, s.steps) = (0., 0);
+        let (samples, _) = seed.sample(&s).unwrap();
+        let rows = survey(&s.gas, &samples).unwrap();
+        let table = locations::table(&s, seed, &samples, &rows, |i, [x, y, z]| {
+            let large = s.gas.mesh.shapes[i].volume > limit;
+            x.hypot(y) < 9.5
+                && z.abs() < 0.9
+                && (s.names[i] % 5 == 0 || rows[i].count > 256 || large && z.abs() < 0.6)
+        });
+        println!(
+            "TABLE rows {} sha256 {:x}",
+            table.len() / (4 * locations::COLUMNS),
+            Sha256::digest(&table)
+        );
+        std::fs::write(format!("{}.table", name.replace('/', "-")), table).unwrap();
+    }
 }

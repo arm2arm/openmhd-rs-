@@ -1,0 +1,45 @@
+nnew006.nnew
+Mon Dec 28 10:14:00 UTC 2026
+4f83b659835d202aa1d2dffdffe969ec8ad335ffe5b95230f1f1e5da587ae6fa  disc
+1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3  original
+ROW 0	0	0	227521	0	0	0	0	0.000000000000002516696504182048	0.0000000000000025998074335025	0	0	0	0	0	0	43.81290287178188	0.05880725758400152	-516716.6546798707	0.0000000643408959727429	0	0	0
+SAVED 0 19.132
+f5dd7f742abca5a2f339a8bab38c66b38607c181af13e93f94365c4eb9ec689a  frames/restart.bin
+
+running 1 test
+test models::graded::readiness::frame::longer_present ... original_sha256 f5dd7f742abca5a2f339a8bab38c66b38607c181af13e93f94365c4eb9ec689a
+centred_bodies_sha256 8d52ab3d96039b1982f536bf87d4eeedcc348fdbbc6b13b0c7c10cf336251867
+centred_gas_sha256 5e9a8dcef111a2ec266bf0e64b4317a837472c71d153d11844f4cf50377efdfd
+column_sites 2627824
+total_sites 2721851
+atmosphere_sha256 0a0ab1be024b186af59c6ceac5b0278207599ece6eb75d363e5ab20aeedeb274
+sites_sha256 de499411918894eae1d3408320d3d38ca2d88f3bde6192ad014c7daf11ca2baf
+exposed_gas_cells 672
+exposed_from_kpc 21.660804
+placed_bodies_sha256 dd994e2e691df5f43c1553c71726c80355e0b361838e4f232a9f4771dc72e34f
+TIME 0 myr 0.0000 cells 2721851 mass_change 0.00e0
+FIELD 0 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99653434e-2 peak_uG 9.98190966e-2 pressure_ratio 8.791085e-4 vector_l1 2.176827e-2 energy_ratio 9.839008e-1 leakage 0.000000e0 gradient_l1 7.580263e-4 face_l1 7.580263e-4 width_h 4.3975 ring_cells 70216
+RINGS 0 true
+FIELD-WIDE 0 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99653434e-2 peak_uG 9.95914757e-2 pressure_ratio 6.450697e-4 vector_l1 3.496391e-2 energy_ratio 9.736195e-1 leakage 0.000000e0 gradient_l1 3.268024e-5 face_l1 3.268024e-5 width_h 4.3975 ring_cells 70216
+WIDE 0 true
+TIME 4 myr 0.2406 cells 2721851 mass_change 1.05e-13
+FIELD 4 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99654672e-2 peak_uG 1.92469887e-1 pressure_ratio 3.503792e0 vector_l1 1.156861e-1 energy_ratio 1.024720e0 leakage 0.000000e0 gradient_l1 1.016552e-1 face_l1 2.299955e-2 width_h 4.3970 ring_cells 70216
+RINGS 4 false
+FIELD-WIDE 4 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99654672e-2 peak_uG 1.95246641e-1 pressure_ratio 3.437167e0 vector_l1 1.341028e-1 energy_ratio 1.013594e0 leakage 0.000000e0 gradient_l1 1.417085e-1 face_l1 3.162781e-2 width_h 4.3970 ring_cells 70216
+WIDE 4 false
+HELD 0.0000
+
+thread 'models::graded::readiness::frame::longer_present' (1812171) panicked at crates/galaxy-sim/src/models/graded/readiness/frame.rs:665:5:
+the field is lost too early
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    models::graded::readiness::frame::longer_present
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 294.00s
+
+COMPLETE 101
+Mon Dec 28 10:19:13 UTC 2026

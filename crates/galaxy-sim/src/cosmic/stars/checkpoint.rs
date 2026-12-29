@@ -295,6 +295,10 @@ impl Universe {
             gas.added,
         ]);
         out.put(&gas.floor);
+        assert!(
+            matches!(gas.motion, Motion::Fixed | Motion::Flow),
+            "the test motion has no restart"
+        );
         out.number(u64::from(gas.motion == Motion::Flow));
         out.number(self.steps);
         out.number(self.repeated);

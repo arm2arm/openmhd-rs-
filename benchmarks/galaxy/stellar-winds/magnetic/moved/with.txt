@@ -1,0 +1,50 @@
+2f65f0f106b47027eaaf7bd6cfad476ec5637910000e0c6a34c599690712aba4  disc
+1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3  original
+max 100000
+25769803776
+ROW 0	0	0	227521	0	0	0	0	0.000000000000002516696504182048	0.0000000000000025998074335025	0	0	0	0	0	0	43.81290287178188	0.05880725758400152	-516716.6546798707	0.0000000643408959727429	0	0	0
+SAVED 0 13.248
+
+running 1 test
+test models::graded::readiness::frame::moved_with_merging ... original_sha256 f5dd7f742abca5a2f339a8bab38c66b38607c181af13e93f94365c4eb9ec689a
+centred_bodies_sha256 8d52ab3d96039b1982f536bf87d4eeedcc348fdbbc6b13b0c7c10cf336251867
+centred_gas_sha256 5e9a8dcef111a2ec266bf0e64b4317a837472c71d153d11844f4cf50377efdfd
+column_sites 2627824
+total_sites 2721851
+atmosphere_sha256 0a0ab1be024b186af59c6ceac5b0278207599ece6eb75d363e5ab20aeedeb274
+sites_sha256 de499411918894eae1d3408320d3d38ca2d88f3bde6192ad014c7daf11ca2baf
+exposed_gas_cells 672
+exposed_from_kpc 21.660804
+placed_bodies_sha256 dd994e2e691df5f43c1553c71726c80355e0b361838e4f232a9f4771dc72e34f
+FIELD 0 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99653434e-2 peak_uG 9.98190966e-2 pressure_ratio 8.791085e-4 vector_l1 2.176827e-2 energy_ratio 9.839008e-1 leakage 0.000000e0 gradient_l1 7.580263e-4 face_l1 7.580263e-4 width_h 4.3975 ring_cells 70216
+PASS 0 true
+STEP 1 time 4.963991038e-5 dt 4.963991e-5 cells 2605236 disc_left 2087398 in_field 809296 merged 116750 split 135 gas 6.249378173140917e-1 bodies 4.318796413924468e1 energy -5.167290848209e5 seconds 102.3
+FIELD 1 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99912823e-2 peak_uG 6.71165629e-1 pressure_ratio 4.501751e-3 vector_l1 3.673163e-2 energy_ratio 9.742301e-1 leakage 0.000000e0 gradient_l1 1.734303e-2 face_l1 2.733783e-3 width_h 4.3820 ring_cells 67070
+PASS 1 false
+STEP 2 time 1.096981555e-4 dt 6.005825e-5 cells 2498203 disc_left 2001774 in_field 775042 merged 223922 split 274 gas 6.248526266214049e-1 bodies 4.318804932993750e1 energy -5.167133211910e5 seconds 92.1
+FIELD 2 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99912829e-2 peak_uG 1.07263951e0 pressure_ratio 3.698865e-2 vector_l1 4.621137e-2 energy_ratio 9.726070e-1 leakage 0.000000e0 gradient_l1 3.945608e-2 face_l1 4.783890e-3 width_h 4.3480 ring_cells 64151
+PASS 2 false
+STEP 3 time 1.713425353e-4 dt 6.164438e-5 cells 2395571 disc_left 1919527 in_field 742022 merged 326693 split 413 gas 6.247773806308528e-1 bodies 4.318812457592808e1 energy -5.166948479210e5 seconds 84.8
+STEP 4 time 2.434603225e-4 dt 7.211779e-5 cells 2296719 disc_left 1840245 in_field 710958 merged 425696 split 564 gas 6.247178237379882e-1 bodies 4.318818413282100e1 energy -5.166774567134e5 seconds 85.4
+FIELD 4 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99912355e-2 peak_uG 1.75689825e-1 pressure_ratio 1.377050e0 vector_l1 1.119417e-1 energy_ratio 1.000391e0 leakage 0.000000e0 gradient_l1 1.122681e-1 face_l1 2.425338e-2 width_h 4.2643 ring_cells 58637
+PASS 4 false
+STEP 5 time 3.159930510e-4 dt 7.253273e-5 cells 2201739 disc_left 1764359 in_field 681551 merged 520833 split 721 gas 6.246168341916563e-1 bodies 4.318828512236729e1 energy -5.166558062374e5 seconds 82.8
+STEP 6 time 3.992576402e-4 dt 8.326459e-5 cells 2110884 disc_left 1691789 in_field 653844 merged 611844 split 877 gas 6.245219952167812e-1 bodies 4.318837996134211e1 energy -5.166332212844e5 seconds 80.3
+STEP 7 time 4.907160321e-4 dt 9.145839e-5 cells 2023990 disc_left 1622609 in_field 627206 merged 698906 split 1045 gas 6.244007854881327e-1 bodies 4.318850117107086e1 energy -5.166096899627e5 seconds 79.4
+STEP 8 time 5.762524349e-4 dt 8.553640e-5 cells 1941591 disc_left 1557295 in_field 601888 merged 781475 split 1215 gas 6.243010734375016e-1 bodies 4.318860088312143e1 energy -5.165885165215e5 seconds 73.6
+FIELD 8 over 7 singular 0 opposite 0 long 0 failed_fits 7 analytic_peak_uG 9.99911276e-2 peak_uG 1.95033135e0 pressure_ratio 5.791676e0 vector_l1 2.522458e-1 energy_ratio 1.045181e0 leakage 0.000000e0 gradient_l1 2.201227e-1 face_l1 9.042747e-2 width_h 3.8887 ring_cells 48769
+PASS 8 false
+
+thread 'models::graded::readiness::frame::moved_with_merging' (49) panicked at crates/galaxy-sim/src/models/graded/readiness/frame.rs:532:5:
+the moved mesh cannot hold the initial field
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    models::graded::readiness::frame::moved_with_merging
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 32 filtered out; finished in 735.85s
+
+peak memory 12121735168
