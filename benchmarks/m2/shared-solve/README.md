@@ -438,3 +438,9 @@ Seconds of rank 0, initial solve included:
 | Sweeps | 8.7 | 4.4 | 2.0 |
 
 The solve takes the largest share on eight nodes and gains only a factor of 3.1, so it limits the scaling on this mesh.
+
+### The larger mesh on fewer nodes
+
+Written on 29 December 2026 before the runs. The build `33365ec2v3` runs the first interval with `reuse` on 128³ cells with four ranks per node on 2 and 4 nodes. The
+checkpoints must be those of the 128³ runs on 8 nodes, byte for byte. The time has no limit. One node is left out: eight times the 13.3 GB that rank 0 needs with 64³
+cells, for each of four ranks, is about 425 GB, and a node has 385 GB. By the same estimate two nodes need about 268 GB each.
