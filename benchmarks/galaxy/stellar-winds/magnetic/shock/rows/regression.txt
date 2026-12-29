@@ -1,0 +1,19 @@
+om26-ms-c9cbae887-regression.1
+ebbd9ea0fd90d6cdccfb17c0186e79dd9f5e65f58927ca7d04384d691486d407  execute.sh
+
+running 1 test
+test magnetic::carried::heat::tests::a_magnetic_shock_heats_the_gas_as_the_exact_one ... shock [-0.0300, -0.0426, -0.0201] without heat [-0.0288, -0.0473, -0.0183]
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 77 filtered out; finished in 93.27s
+
+--- REANA receipt ---
+Tue Dec 29 11:26:53 PM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+b5e143cdb550ee4b118e7ff3d1cd56168605ecccad620d44a86b758ea10b040b  solver
+Tue Dec 29 11:28:26 PM UTC 2026
+status 0
+93ed9501bd643bcde83eabc64e1638514da79f8a60343a3a4858d4d400e6b6f0  progress
