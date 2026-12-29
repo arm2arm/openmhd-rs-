@@ -745,12 +745,9 @@ fn settled(kinetic: bool, digest: &str) {
         let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
         System::from_bytes(data, Some(stars)).unwrap()
     };
-    // The region of small cells is not part of a restart file.
-    let save = |s: &mut System, name: &str| {
-        let finest = s.finest.take();
+    let save = |s: &System, name: &str| {
         std::fs::write("new.bin", s.to_bytes()).unwrap();
         std::fs::rename("new.bin", name).unwrap();
-        s.finest = finest;
     };
     let mut s = read(&data);
     let start = s.time;
@@ -779,6 +776,8 @@ fn settled(kinetic: bool, digest: &str) {
     if let Ok(data) = std::fs::read("state.bin").or_else(|_| std::fs::read("refined.bin")) {
         println!("CONTINUES sha256 {:x}", Sha256::digest(&data));
         s = read(&data);
+        // The first runs saved their states without the region.
+        assert!(s.finest.is_none_or(|saved| saved == finest));
         s.finest = Some(finest);
     } else {
         let rounds = s.refine(report).unwrap();
@@ -788,7 +787,7 @@ fn settled(kinetic: bool, digest: &str) {
             s.ledger.split,
             s.ledger.merged
         );
-        save(&mut s, "refined.bin");
+        save(&s, "refined.bin");
     }
     loop {
         let now = s.totals();
@@ -824,7 +823,7 @@ fn settled(kinetic: bool, digest: &str) {
         assert!(change.abs() < 1e-11, "mass");
         let pass = holds_the_field(&mut s, seed);
         println!("PASS {} {pass}", s.steps);
-        save(&mut s, "state.bin");
+        save(&s, "state.bin");
         if s.time >= start + 5. * MYR {
             break;
         }
@@ -853,6 +852,54 @@ fn settled_kinetic() {
         true,
         "c6f5410bd4e15d6b56964d10b65aa625f50ec2fc939850b1a2935af02d4d328b",
     );
+}
+
+/// Continues a saved state of `settled` twice for eight steps, once without a stop and
+/// once from a file written after four steps. Both have to end in the same bytes.
+/// OPENMHD_STATES is the file.
+#[test]
+#[ignore = "takes twelve steps of a refined galaxy on the cluster"]
+fn settled_restart() {
+    let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
+    let name = std::env::var("OPENMHD_STATES").unwrap();
+    let wind = name
+        .contains("kinetic")
+        .then(|| Wind::new(0.25, 2.).unwrap());
+    let read = |data: &[u8]| {
+        let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
+        System::from_bytes(data, Some(stars)).unwrap()
+    };
+    let four = |s: &mut System| {
+        let clock = std::time::Instant::now();
+        (0..4).for_each(|_| assert!(s.step(1.).unwrap() > 0.));
+        let bytes = s.to_bytes();
+        println!(
+            "STEP {} time {:.12e} cells {} split {} merged {} version {} sha256 {:x} seconds {:.0}",
+            s.steps,
+            s.time,
+            s.gas.len(),
+            s.ledger.split,
+            s.ledger.merged,
+            String::from_utf8_lossy(&bytes[..8]),
+            Sha256::digest(&bytes),
+            clock.elapsed().as_secs_f64()
+        );
+        bytes
+    };
+    let mut s = read(&std::fs::read(&name).unwrap());
+    s.finest = Some(Finest {
+        radius: 9.,
+        height: 0.6,
+        volume: (1e-3 * size).powi(3),
+        growth: 0.25,
+    });
+    let split = s.ledger.split;
+    let middle = four(&mut s);
+    let last = four(&mut s);
+    assert!(s.ledger.split > split);
+    drop(s);
+    assert!(four(&mut read(&middle)) == last, "the restart differs");
+    println!("SAME");
 }
 
 /// Where the field is lost in the saved states of `settled`. Takes no step. Saves

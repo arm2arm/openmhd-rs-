@@ -5,7 +5,7 @@ use crate::{
     dust::Grains,
     gas::{Conserved, Gas, Motion, TRACERS},
     holes::Holes,
-    system::{Body, Kind, Ledger, MASS, Settings, Stars, System, wind::Launch},
+    system::{Body, Finest, Kind, Ledger, MASS, Settings, Stars, System, wind::Launch},
     voronoi::Domain,
 };
 use sha2::{Digest, Sha256};
@@ -18,6 +18,9 @@ const MAGIC: u64 = u64::from_le_bytes(*b"galaxy06");
 // Only the wind extension uses a new version. The original bytes, including
 // their checksum, remain unchanged with the historical thermal model.
 const WIND: u64 = u64::from_le_bytes(*b"galaxy07");
+// The same two with a region of small cells, which follows as the last four numbers.
+const FINEST: u64 = u64::from_le_bytes(*b"galaxy08");
+const FINEST_WIND: u64 = u64::from_le_bytes(*b"galaxy09");
 const DISC: u64 = u64::from_le_bytes(*b"discbx01");
 
 fn invalid(message: &str) -> Error {
@@ -82,10 +85,15 @@ impl<'a> Reader<'a> {
 
 impl System {
     /// The state as bytes.
+    ///
+    /// # Panics
+    ///
+    /// If the region of small cells is not a valid one, or for the motions that only
+    /// tests use.
     pub fn to_bytes(&self) -> Vec<u8> {
         assert!(
-            self.finest.is_none(),
-            "the region of small cells is not saved"
+            self.finest.is_none_or(|finest| finest.valid()),
+            "the region of small cells is not valid"
         );
         let mut out = Writer(Vec::new());
         let (s, l, gas) = (&self.settings, &self.ledger, &self.gas);
@@ -93,7 +101,12 @@ impl System {
             .stars
             .as_ref()
             .and_then(|stars| stars.wind.as_ref().map(|state| (state, stars.threshold())));
-        out.count(if wind.is_some() { WIND } else { MAGIC });
+        out.count(match (self.finest.is_some(), wind.is_some()) {
+            (false, false) => MAGIC,
+            (false, true) => WIND,
+            (true, false) => FINEST,
+            (true, true) => FINEST_WIND,
+        });
         out.put(&[
             s.gravity,
             s.softening,
@@ -158,6 +171,9 @@ impl System {
             out.count(state.credits_j.len() as u64);
             out.put(&state.credits_j);
         }
+        if let Some(finest) = self.finest {
+            out.put(&[finest.radius, finest.height, finest.volume, finest.growth]);
+        }
         out.sealed()
     }
 
@@ -166,13 +182,17 @@ impl System {
     pub fn from_bytes(bytes: &[u8], stars: Option<Stars>) -> Result<Self, Error> {
         let mut input = Reader::open(bytes)?;
         let version = input.count()?;
-        if !matches!(version, MAGIC | WIND) {
-            return Err(invalid("not a restart file of this version"));
-        }
+        let (windy, refined) = match version {
+            MAGIC => (false, false),
+            WIND => (true, false),
+            FINEST => (false, true),
+            FINEST_WIND => (true, true),
+            _ => return Err(invalid("not a restart file of this version")),
+        };
         let wind = stars
             .as_ref()
             .and_then(|stars| stars.wind.as_ref().map(|state| (state, stars.threshold())));
-        if (version == WIND) != wind.is_some() {
+        if windy != wind.is_some() {
             return Err(invalid("wind settings do not match the restart file"));
         }
         let [
@@ -323,6 +343,21 @@ impl System {
         } else {
             None
         };
+        let finest = if refined {
+            let [radius, height, volume, growth] = input.get()?;
+            let finest = Finest {
+                radius,
+                height,
+                volume,
+                growth,
+            };
+            if !finest.valid() {
+                return Err(invalid("the region of small cells is not valid"));
+            }
+            Some(finest)
+        } else {
+            None
+        };
         if !input.0.is_empty() {
             return Err(invalid("restart file is too long"));
         }
@@ -337,6 +372,7 @@ impl System {
         system.steps = steps;
         system.ledger = ledger;
         system.holes = holes;
+        system.finest = finest;
         if let Some((credits, earned, launched)) = saved_wind {
             let wind = system
                 .wind_mut()

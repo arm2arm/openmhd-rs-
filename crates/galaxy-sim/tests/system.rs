@@ -3,10 +3,11 @@
 
 use galaxy_sim::{
     gas::{Gas, Motion, Primitive, TRACERS},
-    system::{Body, Kind, Settings, Stars, System},
+    system::{Body, Finest, Kind, Settings, Stars, System},
     vector::{Vec3, norm, scale, shift, sub},
     voronoi::Domain,
 };
+use sha2::{Digest, Sha256};
 use std::f64::consts::PI;
 
 const GAMMA: f64 = 5.0 / 3.0;
@@ -176,6 +177,71 @@ fn a_restarted_run_is_identical_and_conserves_mass_and_metals() {
     assert!((last.metals - metals).abs() <= 1e-10 * metals);
     assert!(norm(sub(last.momentum, first.momentum)) <= 1e-3 * last.momenta);
     assert!(system.ledger.drawn > 0.0 && system.ledger.split > 0 && system.ledger.merged > 0);
+}
+
+/// A run with a region of small cells goes on from its file to the last bit, on one
+/// process and on several, and also from a mesh that is still being refined.
+#[test]
+fn a_restart_keeps_the_region_of_small_cells() {
+    let finest = Finest {
+        radius: 0.8,
+        height: 0.4,
+        volume: 0.07_f64.powi(3),
+        growth: 0.25,
+    };
+    let mut system = starry(200);
+    system.step(1.0).unwrap();
+    let plain = system.to_bytes();
+    system.finest = Some(finest);
+    let bytes = system.to_bytes();
+    // The older format, and the region behind it.
+    assert_eq!(
+        (&plain[..8], &bytes[..8]),
+        (&b"galaxy06"[..], &b"galaxy08"[..])
+    );
+    let end = plain.len() - 32;
+    assert!(plain[8..end] == bytes[8..end]);
+    let region = [finest.radius, finest.height, finest.volume, finest.growth];
+    let region: Vec<u8> = region.iter().flat_map(|x| x.to_le_bytes()).collect();
+    assert_eq!(bytes[end..end + 32], region);
+    assert_eq!(bytes.len(), end + 64);
+
+    let steps = |bytes: &[u8]| {
+        let mut system = System::from_bytes(bytes, stars()).unwrap();
+        let split = system.ledger.split;
+        for _ in 0..8 {
+            system.step(1.0).unwrap();
+        }
+        system.unite().unwrap();
+        (system.to_bytes(), system.ledger.split - split)
+    };
+    let again = System::from_bytes(&bytes, stars()).unwrap();
+    assert_eq!(again.finest, Some(finest));
+    assert!(again.to_bytes() == bytes);
+    for _ in 0..8 {
+        system.step(1.0).unwrap();
+    }
+    let expected = system.to_bytes();
+    let (alone, split) = steps(&bytes);
+    assert!(alone == expected);
+    // Without the region the run would be another one.
+    let (_, fewer) = steps(&plain);
+    println!("{split} cells split, {fewer} without the region");
+    assert!(split > 2 * fewer + 100);
+    for size in [2, 3] {
+        for (divided, _) in mhd_parallel::peers::local::run(size, |_| steps(&bytes)) {
+            assert!(divided == expected, "{size} processes");
+        }
+    }
+
+    // A region that makes no sense, in a file that is not damaged.
+    for (place, value) in [(0, -1.0), (1, f64::NAN), (2, 0.0), (3, -0.1)] {
+        let mut wrong = bytes[..end + 32].to_vec();
+        wrong[end + 8 * place..][..8].copy_from_slice(&f64::to_le_bytes(value));
+        let digest = Sha256::digest(&wrong);
+        wrong.extend(digest);
+        assert!(System::from_bytes(&wrong, stars()).is_err(), "{place}");
+    }
 }
 
 /// Processes divide the particles. New stars belong to all of them until the next sort.

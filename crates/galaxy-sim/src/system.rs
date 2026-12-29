@@ -115,6 +115,14 @@ pub struct Finest {
 }
 
 impl Finest {
+    /// Whether every size is positive and the limit does not shrink outside.
+    pub(crate) fn valid(&self) -> bool {
+        let sizes = [self.radius, self.height, self.volume];
+        sizes.iter().all(|x| x.is_finite() && *x > 0.0)
+            && self.growth.is_finite()
+            && self.growth >= 0.0
+    }
+
     /// The largest volume of a cell at a place. The distance from the region is exact
     /// on the axis and in the middle plane, and correct to first order elsewhere.
     fn largest(&self, [x, y, z]: Vec3) -> f64 {
@@ -275,7 +283,7 @@ pub struct System {
     pub settings: Settings,
     pub stars: Option<Stars>,
     pub gas: Gas,
-    /// Used when cells split and merge. A restart file cannot hold it yet.
+    /// Used when cells split and merge. Restart files hold it.
     pub finest: Option<Finest>,
     /// Identity of each gas cell.
     pub names: Vec<u64>,
