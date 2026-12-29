@@ -97,8 +97,8 @@ With 32 layers the final heat of `Flow` is closer to the reference wherever it f
 
 ## What is still open
 
-- The cosmological boxes keep `Flow`. None of them repeated a step, and their cells are not on a lattice.
-  `Collapsing` has not been compared with `Flow` in such a box.
+- The published cosmological boxes used `Flow`. None of them repeated a step, and their cells are not on a lattice.
+  `Collapsing` has since passed the [comparison in such boxes](../motion/README.md) up to 64³, and new boxes use it.
 - With 128 layers up to 12% of the steps are still repeated. In the worst case a single cell got 11 times too hot for a short time.
 - The galaxy and disc programs keep their motions. Whether their time step needs the same limit has not been measured.
 - Restart files know only `Fixed` and `Flow`.
