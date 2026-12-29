@@ -277,6 +277,8 @@ impl Universe {
             a: self.a,
             steps: self.steps,
             repeated: self.repeated,
+            lightest: self.lightest,
+            merged: self.merged,
             released: self.released,
             pace: self.pace,
             pull: self.pull.clone(),

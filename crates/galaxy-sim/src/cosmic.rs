@@ -28,6 +28,7 @@ use mhd_parallel::{
 use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
+mod merge;
 mod order;
 pub(crate) use order::hilbert;
 mod stars;
@@ -133,6 +134,12 @@ pub struct Universe {
     pub steps: u64,
     /// Steps of the gas that were refused and repeated with half the length.
     pub repeated: u64,
+    /// Cells with less mass than this are joined to their neighbours after a step.
+    /// Zero keeps all cells. Only for an undivided box without stars. Restart files
+    /// do not hold it.
+    pub lightest: f64,
+    /// Cells joined to their neighbours so far.
+    pub merged: u64,
     /// Integral of a dW, where W is the potential energy of the comoving box.
     /// With stars, also account for the scaled source and binding changes
     /// in [`SourceBudget`] and [`HoleBudget`].
@@ -238,6 +245,8 @@ impl Universe {
             a,
             steps: 0,
             repeated: 0,
+            lightest: 0.0,
+            merged: 0,
             released: 0.0,
             pace,
             pull: Vec::new(),
@@ -733,9 +742,13 @@ impl Universe {
             .background
             .step_factors(self.a, next)
             .map_err(|error| CosmicError::Gravity(error.to_string()))?;
+        let merging = self.may_merge()?;
         self.gas.cool = self.accuracy.cool * self.a * self.a;
         self.kick(first);
         noted("gas", || self.flow(drift, (first + last) / drift))?;
+        if merging {
+            noted("merge", || self.merge((first + last) / drift))?;
+        }
         let domain = self.gas.domain;
         self.dark
             .par_iter_mut()

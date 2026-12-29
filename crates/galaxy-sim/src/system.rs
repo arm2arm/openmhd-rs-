@@ -1269,7 +1269,7 @@ pub(crate) fn part_of(q: &Conserved, part: f64) -> Conserved {
     }
 }
 
-fn join(q: &mut Conserved, other: &Conserved, sign: f64) {
+pub(crate) fn join(q: &mut Conserved, other: &Conserved, sign: f64) {
     q.mass += sign * other.mass;
     q.momentum = shift(q.momentum, sign, other.momentum);
     q.energy += sign * other.energy;

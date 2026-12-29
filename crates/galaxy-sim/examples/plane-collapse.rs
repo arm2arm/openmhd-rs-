@@ -1,7 +1,7 @@
 //! A plane wave of cold gas and dark matter that collapses in an expanding box.
 //! See `benchmarks/cosmology/gas-box/shock/PROTOCOL.md`.
 //!
-//! `plane-collapse SIDE FINER RANKS FOLDER [SCATTER]`
+//! `plane-collapse SIDE FINER RANKS FOLDER [SCATTER [LIGHTEST]]`
 //!
 //! The box has `SIDE`³ cells and as many particles. All limits of the time step are
 //! divided by `FINER`. `RANKS` threads share the box as processes of a cluster would.
@@ -9,6 +9,7 @@
 //! gas in groups of `SIDE`² / 4 cells along x, and `dark-A.tsv` the layers of particles.
 //! With `SCATTER` the sites of the cells begin at random places up to half that part of
 //! the spacing away from the lattice, along each axis. The gas is the same.
+//! Cells with less than the part `LIGHTEST` of the mean mass are joined to their neighbours.
 
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
@@ -213,10 +214,11 @@ fn write_dark(path: &Path, mut dark: Vec<Particle>, n: usize) -> Result<()> {
 /// What the ranks put together at an epoch.
 type Shared = Mutex<(Vec<Cell>, Vec<Particle>)>;
 
-fn run([n, finer, scatter]: [f64; 3], folder: &Path, shared: &Shared) -> Result<()> {
+fn run([n, finer, scatter, lightest]: [f64; 4], folder: &Path, shared: &Shared) -> Result<()> {
     let n = n as usize;
     let clock = Instant::now();
     let mut universe = universe(n, finer, scatter)?;
+    universe.lightest = lightest * PART / (n * n * n) as f64;
     let first = peers::current().is_none_or(|peers| peers.rank() == 0);
     let mut history: Box<dyn Write> = if first {
         Box::new(File::create(folder.join("history.tsv"))?)
@@ -225,7 +227,7 @@ fn run([n, finer, scatter]: [f64; 3], folder: &Path, shared: &Shared) -> Result<
     };
     writeln!(
         history,
-        "step\ta\trepeated\theat\towed\tkinetic\tlightest\theaviest\tseconds"
+        "step\ta\trepeated\theat\towed\tkinetic\tlightest\theaviest\tmerged\tseconds"
     )?;
     let begin = universe.energy();
     for epoch in EPOCHS {
@@ -234,7 +236,7 @@ fn run([n, finer, scatter]: [f64; 3], folder: &Path, shared: &Shared) -> Result<
             let (e, masses) = (universe.energy(), universe.cell_masses());
             writeln!(
                 history,
-                "{}\t{:.6}\t{}\t{:.9e}\t{:.2e}\t{:.9e}\t{:.3e}\t{:.3e}\t{:.1}",
+                "{}\t{:.6}\t{}\t{:.9e}\t{:.2e}\t{:.9e}\t{:.3e}\t{:.3e}\t{}\t{:.1}",
                 universe.steps,
                 universe.a,
                 universe.repeated,
@@ -243,6 +245,7 @@ fn run([n, finer, scatter]: [f64; 3], folder: &Path, shared: &Shared) -> Result<
                 e.kinetic,
                 masses[0],
                 masses[1],
+                universe.merged,
                 clock.elapsed().as_secs_f64()
             )?;
             history.flush()?;
@@ -283,11 +286,12 @@ fn run([n, finer, scatter]: [f64; 3], folder: &Path, shared: &Shared) -> Result<
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [side, finer, ranks, folder, scatter @ ..] = &args[..] else {
-        return Err("expected SIDE FINER RANKS FOLDER [SCATTER]".into());
+        return Err("expected SIDE FINER RANKS FOLDER [SCATTER [LIGHTEST]]".into());
     };
     let side = side.parse::<usize>()? as f64;
-    let scatter = scatter.first().map_or(Ok(0.0), |x| x.parse())?;
-    let (case, ranks) = ([side, finer.parse()?, scatter], ranks.parse()?);
+    let more = |k: usize| scatter.get(k).map_or(Ok(0.0), |x| x.parse());
+    let case = [side, finer.parse()?, more(0)?, more(1)?];
+    let ranks = ranks.parse()?;
     let folder = Path::new(folder);
     fs::create_dir_all(folder)?;
     let shared = Shared::default();
