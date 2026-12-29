@@ -1403,8 +1403,11 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   live motion offset 99.5% of the increase predicted on the original
   paths. Native entropy and jump ranges overlapped on 140 of 188
   and 279 of 375 samples per side. The [same physical intervals](../benchmarks/cosmology/coupled-box/material/crossing/paired/support.png)
-  admitted no overlap at any of the 188 common epochs. The shock
-  remains unresolved.
+  admitted no overlap at any of the 188 common epochs. A
+  [joint solution](../benchmarks/cosmology/coupled-box/material/crossing/paired/states/RESULTS.md)
+  found one consistent pair of gas states at all of those 140 and 279
+  native samples per side. The same test missed the known shock in 3
+  to 12 of 32 isolated samples. The shock remains unresolved.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse

@@ -96,6 +96,7 @@ as the 64-layer calculation, entropy ruled out a common jump at
 
 Overlap is a necessary condition. It does not show that one pair
 of gas states satisfies every shock relation simultaneously.
+A [later calculation](states/RESULTS.md) found such a pair at every native overlap.
 For clock 768 at the 60 shared epochs, the median signed lower bound
 on the entropy gap
 was −12.36% on the native flanks, +27.13% with the equation of

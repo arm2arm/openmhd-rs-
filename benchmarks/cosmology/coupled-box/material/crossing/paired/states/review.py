@@ -5,6 +5,7 @@ import gzip
 from hashlib import sha256
 import json
 import re
+import sys
 
 from states import HERE, TOL, DEPTH, LIMIT, assess, require
 
@@ -20,6 +21,8 @@ PINS = {
 }
 ISOLATED = "7961c022bad8358f74dbb07cf7d1021fdc8f98ab5315450a8a8fd7fd2f5ea589"
 SOURCE = "c2344fec44c83e71f9c7f9ca126d29b49c29e2dd"
+# Three workflows never started and ran again with identical inputs on 29 December.
+AGAIN = {"exact_mach_two": "wit29p", "units_and_velocity_offset": "wit29p", "projection": "wit29p"}
 
 
 def controls():
@@ -36,7 +39,8 @@ def controls():
     for key, job in meta["runs"].items():
         blob = (folder/(key+".txt")).read_bytes()
         args = ["python3", "-B", test.name, "States.test_"+key, "-v"]
-        require(job["inputs"] == hashes and job["args"] == args and job["group"] == "wit27p"
+        require(job["inputs"] == hashes and job["args"] == args and job["group"] == AGAIN.get(key, "wit27p")
+                and job["name"] == f"om26-{job['group']}-{key.replace('_', '-')}.1"
                 and job["return_code"] == 0 and job["threads"] == job["cpu"] == 1
                 and job["memory"] == "1Gi" and job["resources"][-1] == "1073741824"
                 and job["trailing_lfs_removed"] in (0, 1)
@@ -129,5 +133,19 @@ def review():
                 depth=DEPTH, nodes_per_search=LIMIT, cases=cases)
 
 
+def compact(result):
+    """Counts, epochs and extremes without the state pair of every epoch."""
+    for case in result["cases"].values():
+        rows = case.pop("observations")
+        items = [r[s] for r in rows for s in SIDES]
+        case["max_nodes"] = max(i["nodes"] for i in items)
+        case["max_residual"] = max((i["witness"]["max_residual"] for i in items if i["witness"]), default=None)
+        case["excluded_steps"] = {s: [r["step"] for r in rows if r[s]["status"] == "excluded"] for s in SIDES}
+    return result
+
+
 if __name__ == "__main__":
-    print(json.dumps(review(), sort_keys=True, allow_nan=False, separators=(",", ":")))
+    out = review()
+    if sys.argv[1:] != ["--full"]:
+        out = compact(out)
+    print(json.dumps(out, sort_keys=True, allow_nan=False, separators=(",", ":")))
