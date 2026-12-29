@@ -1,0 +1,28 @@
+{
+  "case": "control",
+  "binary": "5a629b1b60dc5ce1f43e131530144c5c4703f677772f7cceaf36082f78559901",
+  "source": "4d300313b949b54fffd1179b6463be5f12beebd7",
+  "ranks": 2,
+  "threads_per_rank": 4,
+  "visible_cpus": 16,
+  "affinity": 16,
+  "scripts": {
+    "run.py": "eeee30a5da40153a0252075fa4316de76450c1b7ee0e69303d7f5bcdb522a885",
+    "measure.py": "b2736eb1434787703ffed2f7cdc348b313bf6c48c7f7db0983ccf22dbb9f526f",
+    "mpi_runtime.py": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775"
+  },
+  "began": 1798324447.0428011,
+  "complete": true,
+  "cpu.max": "max 100000",
+  "memory.max": "8589934592",
+  "myr": 200,
+  "steps": 519,
+  "latest": 1798325034.7655923,
+  "hashes": {
+    "flow.jsonl": "0b56a48b66b4012266947babd68a616d5d3e8124941440f43308770d82aab861",
+    "feedback.tsv": "92310ff42269693b0c6cacd3d8588809c0e4f44461eae25e085d81fd324849e7",
+    "history.tsv": "618ea47d84567e3f45d7c223349a18f7de1523fade489fb3a52696b583d6f6ab",
+    "solver.log": "1c87fe403b863e792d7a49799b8c063b78c27d81cf5873193868f7d420654649",
+    "restart.bin": "624ae568af9f060ab6933fb495f22868a92da6a0ec7f0f3c758881a576e25640"
+  }
+}

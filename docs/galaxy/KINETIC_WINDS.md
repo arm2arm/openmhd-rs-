@@ -194,5 +194,8 @@ stage needs the full assembled gas on each rank.
 
 The [MPI control](../../benchmarks/galaxy/wind-restart/README.md) compares one and
 two ranks and a restart from two to three. The [rotating disc experiment](../../benchmarks/galaxy/stellar-winds/PROTOCOL.md)
-compares measured vertical flow with the thermal control. For the expanding
+compares measured vertical flow with the thermal control. The
+[200 Myr isolated galaxy comparison](../../benchmarks/galaxy/wind-isolated/README.md)
+reports star formation rates and tests for unbound outward gas at 20 and
+200 kpc. For the expanding
 case see [cosmological stars](COSMIC_STARS.md).
