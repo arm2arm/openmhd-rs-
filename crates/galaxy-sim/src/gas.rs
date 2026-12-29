@@ -159,6 +159,10 @@ pub enum Motion {
     /// As `Layered`, but the sites of a stack of flat cells move sideways together.
     /// See [`Gas::columns`]. Not for a divided mesh.
     Columns,
+    /// As `Layered`, for layers that collapse faster than sound. The sites are
+    /// steered as fast as their neighbours come nearer, and the time step also ends
+    /// before two of them can meet.
+    Collapsing,
 }
 
 /// Stacks of flat cells.
@@ -393,10 +397,21 @@ impl Gas {
         };
         let slopes = self.rows(|cell| flat(&self.limited(cell, &states, &free)));
         let slopes: Vec<[Vec3; FIELDS]> = slopes.par_iter().map(folded).collect();
-        let mut wanted: Vec<_> = (0..self.len())
-            .into_par_iter()
-            .map(|cell| self.site_velocity(cell, &states[cell], &slopes[cell]))
-            .collect();
+        let collapsing = self.motion == Motion::Collapsing;
+        let wanted = |cell: usize| self.site_velocity(cell, &states[cell], &slopes[cell]);
+        // The steering of flat cells and their thickness need all of their faces.
+        let mut wanted: Vec<_> = if collapsing && self.part.is_some() {
+            self.rows(wanted)
+        } else {
+            (0..self.len()).into_par_iter().map(wanted).collect()
+        };
+        let sizes: Vec<_> = if collapsing {
+            let size = |cell: usize| radius(&self.mesh.shapes[cell]).min(self.widths(cell).1);
+            self.rows(|cell| [size(cell)])
+        } else {
+            let shapes = self.mesh.shapes.par_iter();
+            shapes.map(|shape| [radius(shape)]).collect()
+        };
         let columns = (self.motion == Motion::Columns).then(|| {
             let columns = self.columns();
             let sideways = self.sideways(&columns, &wanted);
@@ -404,11 +419,11 @@ impl Gas {
             (columns, sideways)
         });
         let mut velocities: Vec<_> = if self.part.is_some() {
-            self.rows(|cell| self.without_spin(cell, &wanted))
+            self.rows(|cell| self.without_spin(cell, &wanted, &sizes))
         } else {
             (0..self.len())
                 .into_par_iter()
-                .map(|cell| self.without_spin(cell, &wanted))
+                .map(|cell| self.without_spin(cell, &wanted, &sizes))
                 .collect()
         };
         if let Some((columns, sideways)) = columns {
@@ -424,6 +439,11 @@ impl Gas {
                 self.thickness(cell) / signal
             })
             .reduce(|| f64::INFINITY, f64::min);
+        let courant = if collapsing {
+            courant.min(self.meeting(&states, &velocities))
+        } else {
+            courant
+        };
         Prepared {
             states,
             slopes,
@@ -458,8 +478,10 @@ impl Gas {
             return state.velocity;
         }
         let round = self.steering(cell, slopes);
-        if matches!(self.motion, Motion::Layered | Motion::Columns)
-            && let Some((flat, push)) = self.layered(cell, slopes)
+        if matches!(
+            self.motion,
+            Motion::Layered | Motion::Columns | Motion::Collapsing
+        ) && let Some((flat, push)) = self.layered(cell, slopes)
         {
             let mixed = shift(scale(1.0 - flat, round), flat, push);
             return shift(state.velocity, 1.0, mixed);
@@ -483,6 +505,63 @@ impl Gas {
         scale(part * speed / distance, shape.center)
     }
 
+    /// How fast `b` comes nearer to `a`, for the velocities of the cells on the left
+    /// and on the right of a face. Negative if they move apart.
+    fn approach(face: &Face, a: Vec3, b: Vec3) -> f64 {
+        let mut apart = sub(b, a);
+        apart[1] += face.boost;
+        -dot(apart, face.offset) / norm(face.offset)
+    }
+
+    /// How fast the gas of the neighbours moves in a flat cell's view: how fast
+    /// those on top of it at most come nearer, and how fast those beside it at most
+    /// move along the layer. `across` is from [`Gas::widths`].
+    fn closing(&self, cell: usize, across: &[Vec3; 3]) -> [f64; 2] {
+        let normal = |x: Vec3| -> Vec3 { std::array::from_fn(|k| dot(across[k], x)) };
+        let velocity = |cell: u32| self.cells[cell as usize].velocity();
+        let mut speeds = [0.0_f64; 2];
+        for &index in self.mesh.faces_of(cell) {
+            let face = &self.mesh.faces[index as usize];
+            if face.right == WALL {
+                continue;
+            }
+            let high = normal(face.offset);
+            let (a, b) = (velocity(face.left), velocity(face.right));
+            if 2.0 * dot(high, high) > dot(face.offset, face.offset) {
+                speeds[0] = speeds[0].max(Self::approach(face, a, b));
+            } else {
+                let mut apart = sub(b, a);
+                apart[1] += face.boost;
+                speeds[1] = speeds[1].max(norm(sub(apart, normal(apart))));
+            }
+        }
+        speeds
+    }
+
+    /// The shortest time in which two neighbouring sites, or the gas of their cells,
+    /// would meet. The speed of sound says nothing about that in cold gas.
+    fn meeting(&self, states: &[Primitive], velocities: &[Vec3]) -> f64 {
+        let time = |&index: &u32| {
+            let face = &self.mesh.faces[index as usize];
+            if face.right == WALL {
+                return f64::INFINITY;
+            }
+            let (left, right) = (face.left as usize, face.right as usize);
+            let sites = Self::approach(face, velocities[left], velocities[right]);
+            let gas = Self::approach(face, states[left].velocity, states[right].velocity);
+            let speed = sites.max(gas);
+            if speed > 0.0 {
+                norm(face.offset) / speed
+            } else {
+                f64::INFINITY
+            }
+        };
+        let own = self.own().into_par_iter();
+        own.map(|cell| self.mesh.faces_of(cell).iter().map(time))
+            .map(|times| times.fold(f64::INFINITY, f64::min))
+            .reduce(|| f64::INFINITY, f64::min)
+    }
+
     /// How flat a cell is, from 0 to 1, and the steering of a flat cell. None for
     /// a cell more than half as thick as it is wide.
     ///
@@ -493,6 +572,12 @@ impl Gas {
     /// is compared with the thickness. Along the layer it is compared with the
     /// width, and the push is only as fast as the flow deforms the cell. The speed
     /// of sound would differ from layer to layer and shear the stack.
+    ///
+    /// In a collapse the gas falls onto a layer much faster than sound, and the site
+    /// of the next layer moves with it although it lies at the edge that hardly moves.
+    /// `Collapsing` therefore pushes across the layer as fast as the neighbours come
+    /// nearer. Along the layer it compares with the cells beside, because the
+    /// gradients in such a thin cell are wrong by more than what is needed.
     fn layered(&self, cell: usize, slopes: &[Vec3; FIELDS]) -> Option<(f64, Vec3)> {
         let shape = &self.mesh.shapes[cell];
         let (across, thickness, width) = self.widths(cell);
@@ -508,16 +593,22 @@ impl Gas {
         let shear = shear(slopes);
         let normal: Vec3 = std::array::from_fn(|k| dot(across[k], shape.center));
         let along = sub(shape.center, normal);
-        let mut push = [0.0; 3];
         let offset = norm(normal);
         let share = part(offset, thickness);
-        if share > 0.0 {
+        // Speed across the layer, and the rate at which an offset along it is taken back.
+        let (speed, rate) = if self.motion == Motion::Collapsing {
+            let [falling, sliding] = self.closing(cell, &across);
+            (self.sound(cell) / 3.0 + falling, 2.0 * sliding / width)
+        } else {
             // Volume over area is three times larger for a layer than for a cube of
             // its thickness, and so is the time step. The site must not overshoot.
-            let speed = (self.sound(cell) + RADIUS * thickness * shear) / 3.0;
+            ((self.sound(cell) + RADIUS * thickness * shear) / 3.0, shear)
+        };
+        let mut push = [0.0; 3];
+        if share > 0.0 {
             push = scale(share * speed / offset, normal);
         }
-        Some((flat, shift(push, part(norm(along), width) * shear, along)))
+        Some((flat, shift(push, part(norm(along), width) * rate, along)))
     }
 
     /// The projection on the direction in which a cell is thinnest, its thickness
@@ -636,7 +727,11 @@ impl Gas {
     /// The face between two sites turns with their sideways motion over their
     /// distance. Close sites would spin it by a large angle in one step, and
     /// sites that nearly meet would exchange their cells.
-    fn without_spin(&self, cell: usize, wanted: &[Vec3]) -> Vec3 {
+    ///
+    /// `sizes` holds the radius of each cell. In a stack of flat cells all neighbours
+    /// are closer than that, and what they ask for cancels. `Collapsing` gives the
+    /// thickness of flat cells instead.
+    fn without_spin(&self, cell: usize, wanted: &[Vec3], sizes: &[[f64; 1]]) -> Vec3 {
         let mut velocity = wanted[cell];
         for &index in self.mesh.faces_of(cell) {
             let face = &self.mesh.faces[index as usize];
@@ -644,7 +739,7 @@ impl Gas {
                 continue;
             }
             let (left, right) = (face.left as usize, face.right as usize);
-            let size = radius(&self.mesh.shapes[left]).min(radius(&self.mesh.shapes[right]));
+            let size = sizes[left][0].min(sizes[right][0]);
             let square = dot(face.offset, face.offset);
             // All of it below a quarter of the radius, nothing above half.
             let part = (2.0 - 4.0 * square.sqrt() / size).clamp(0.0, 1.0);
@@ -1243,7 +1338,8 @@ pub struct Prepared {
     pub states: Vec<Primitive>,
     slopes: Vec<[Vec3; FIELDS]>,
     pub velocities: Vec<Vec3>,
-    /// Smallest cell radius over signal speed.
+    /// Smallest cell radius over signal speed. For [`Motion::Collapsing`] also not
+    /// longer than two neighbouring sites need to meet.
     pub courant: f64,
     /// What other matter adds to the velocity of each cell during the step, or
     /// nothing. Only the fluxes at the end of the step use it. The caller changes

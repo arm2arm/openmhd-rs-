@@ -100,6 +100,14 @@ for each case and repeat the joint restart at the same physical time.
 
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
+## Tests that need an optimized build
+
+Pull requests run the tests without optimization. Tests marked `ignore = "takes minutes: run with --release"` are skipped
+there, and no scheduled job runs them. A green check says nothing about them. Run them with `cargo test --release` before
+a change of the gas solver, on Linux as well as on macOS. For `zeldovich_wave_collapses` the small collapse in
+`crates/galaxy-sim/tests/sheet.rs` stands in on every pull request. See
+[the failure that this hid](../benchmarks/cosmology/gas-box/collapse/README.md).
+
 ## Scheduled mesh regressions
 
 Run the ten ignored M01 cases with the [Slurm release launcher](M5_GEOMETRY_RELEASE.md).

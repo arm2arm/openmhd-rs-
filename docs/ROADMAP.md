@@ -1557,6 +1557,8 @@ zero-field subset of steps 1 and 2. Register each extension before running.
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five
   registered limits at z = 0. Their gas temperatures have not converged.
+  The separate [collapse of cold gas to a plane](../benchmarks/cosmology/gas-box/collapse/README.md) failed on Linux
+  until 29 December 2026. It passes with a new mesh motion, which the boxes do not use yet.
 
 ### C3 — Galaxy formation in large-scale structure
 
