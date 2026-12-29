@@ -23,7 +23,13 @@ def arepo(path):
         gas, dark = file["PartType0"], file["PartType1"]
         mass, speed = gas["Masses"][:], gas["Velocities"][:] * a**1.5
         heat = gas["InternalEnergy"][:] * a**2
-        place = gas["CenterOfMass" if "CenterOfMass" in gas else "Coordinates"][:] % WIDTH
+        # AREPO shifts the box at random while it runs. It takes the shift out of the sites, but not out of the centres.
+        sites = gas["Coordinates"][:]
+        away = lambda x: (x + 0.5 * WIDTH) % WIDTH - 0.5 * WIDTH
+        apart = away(gas["CenterOfMass"][:] - sites)
+        shift = np.median(apart, 0)
+        shift += away(apart - shift).mean(0)
+        place = (sites + away(apart - shift)) % WIDTH
         table = file["Header"].attrs["MassTable"][1]
         many = len(dark["Coordinates"])
         dark = dict(mass=dark["Masses"][:] if "Masses" in dark else np.full(many, table),
