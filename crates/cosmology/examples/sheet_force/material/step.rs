@@ -159,7 +159,11 @@ pub(super) fn update_trial(mode: Mode, q: &mut [Pair], candidate: &[Pair]) -> Re
         delta = delta.max(residual.max_abs());
     }
     for (v, &new) in q.iter_mut().zip(candidate) {
-        if matches!(mode, Mode::Relaxed | Mode::Paired | Mode::Strain) && delta > 5e-13 {
+        if matches!(
+            mode,
+            Mode::Relaxed | Mode::Paired | Mode::Strain | Mode::Mixed
+        ) && delta > 5e-13
+        {
             v.gas += 0.8 * (new.gas - v.gas);
             v.dm = new.dm;
         } else {
@@ -167,6 +171,49 @@ pub(super) fn update_trial(mode: Mode, q: &mut [Pair], candidate: &[Pair]) -> Re
         }
     }
     Ok(delta)
+}
+
+/// One prior gas residual and its relaxed image. A convex combination
+/// minimizes the predicted squared residual along this segment. Particle
+/// candidates and the full convergence test are untouched.
+#[derive(Default)]
+pub(super) struct Mixer {
+    previous: Vec<(f64, f64)>,
+}
+
+impl Mixer {
+    pub(super) fn update(&mut self, q: &mut [Pair], candidate: &[Pair]) -> Result<f64> {
+        let residual = q
+            .iter()
+            .zip(candidate)
+            .map(|(a, b)| b.gas - a.gas)
+            .collect::<Vec<_>>();
+        let delta = update_trial(Mode::Mixed, q, candidate)?;
+        if delta <= 5e-13 {
+            return Ok(delta);
+        }
+        let mut dot = 0.;
+        let mut norm = 0.;
+        for (&r, &(old, _)) in residual.iter().zip(&self.previous) {
+            dot += r * (r - old);
+            norm += (r - old).powi(2);
+        }
+        let weight = if norm > 0. {
+            (dot / norm).clamp(0., 1.)
+        } else {
+            0.
+        };
+        let images = residual
+            .into_iter()
+            .zip(q.iter())
+            .map(|(r, v)| (r, v.gas))
+            .collect();
+        for (v, &(_, old)) in q.iter_mut().zip(&self.previous) {
+            v.gas += weight * (old - v.gas);
+        }
+        self.previous = images;
+        Ok(delta)
+    }
 }
 
 impl Model {
@@ -182,7 +229,7 @@ impl Model {
         let mass = self.mass[i].gas;
         match self.mode {
             Mode::Paired => paired::stress(e, h0, h1, coupling[i]),
-            Mode::Strain => stress_with_speed(mass, coupling[i], e, h0, h1),
+            Mode::Strain | Mode::Mixed => stress_with_speed(mass, coupling[i], e, h0, h1),
             _ => stress(mass, d, e, h0, h1),
         }
     }
@@ -196,7 +243,7 @@ impl Model {
         self.mode.validate(&x)?;
         let coupling = match self.mode {
             Mode::Paired => paired::pressures(&self.mass, &old.x, &x, d)?,
-            Mode::Strain => strain::closing_speeds(
+            Mode::Strain | Mode::Mixed => strain::closing_speeds(
                 q.len(),
                 |i| (width(&old.x, i).gas, width(&x, i).gas),
                 |i| q[i].gas + old.q[i].gas,
@@ -228,6 +275,7 @@ impl Model {
         let mut q = old.q.clone();
         let n = q.len();
         let mut trials = String::new();
+        let mut mixer = Mixer::default();
         for iteration in 1..=32 {
             let path = self.path(old, &q, d)?;
             let impulse: Vec<_> = (0..n).map(|i| path.impulse(i, d, k)).collect();
@@ -238,7 +286,13 @@ impl Model {
                     dm: old.q[i].dm + impulse[i].dm / self.mass[i].dm,
                 })
                 .collect();
-            let delta = update_trial(self.mode, &mut q, &candidate)?;
+            // Preserve the established short solves. Seed on trial 15,
+            // so the first mixing opportunity is trial 16.
+            let delta = if self.mode == Mode::Mixed && iteration >= 15 {
+                mixer.update(&mut q, &candidate)?
+            } else {
+                update_trial(self.mode, &mut q, &candidate)?
+            };
             if delta <= 5e-13 {
                 return Ok((q, iteration, delta));
             }

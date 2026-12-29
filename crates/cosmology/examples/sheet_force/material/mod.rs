@@ -114,6 +114,8 @@ enum Mode {
     Paired,
     /// Only the compression beyond that of both neighbours dissipates.
     Strain,
+    /// Same law with depth-one mixing on slow gas trials.
+    Mixed,
 }
 
 struct Model {
@@ -357,6 +359,11 @@ pub(super) fn strained(args: &[String]) -> Result<()> {
     evolve(n, clock, count, Mode::Strain)
 }
 
+pub(super) fn mixed(args: &[String]) -> Result<()> {
+    let (n, clock, count) = strain_schedule(args)?;
+    evolve(n, clock, count, Mode::Mixed)
+}
+
 fn evolve(n: usize, clock: usize, count: usize, mode: Mode) -> Result<()> {
     let mut out = BufWriter::new(stdout().lock());
     let k0 = SOUND.powi(2) / (GAMMA * RHO.powf(GAMMA - 1.));
@@ -365,6 +372,7 @@ fn evolve(n: usize, clock: usize, count: usize, mode: Mode) -> Result<()> {
         Mode::Stream | Mode::Relaxed => "STREAM_V1",
         Mode::Paired => "PAIRED_V1",
         Mode::Strain => "STRAIN_V1",
+        Mode::Mixed => "MIXED_V1",
     };
     writeln!(
         out,

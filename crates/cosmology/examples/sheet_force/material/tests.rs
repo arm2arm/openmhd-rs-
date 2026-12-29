@@ -687,3 +687,48 @@ fn strain_sheet_step_keeps_energy_and_heats_less() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn mixing_cancels_an_alternating_gas_mode() -> Result<()> {
+    let mut mixer = step::Mixer::default();
+    let mut q = [Pair { gas: 1., dm: 0. }];
+    for i in 1..=2 {
+        let candidate = [Pair {
+            gas: -0.875 * q[0].gas,
+            dm: f64::from(i),
+        }];
+        assert!(mixer.update(&mut q, &candidate)? > 5e-13);
+        assert_eq!(q[0].dm, f64::from(i));
+    }
+    assert!(q[0].gas.abs() < 1e-15);
+    let last = [Pair { gas: 4e-13, dm: 2. }];
+    assert!(mixer.update(&mut q, &last)? <= 5e-13);
+    assert_eq!(q[0].gas, last[0].gas);
+    Ok(())
+}
+
+#[test]
+fn mixing_never_accepts_a_small_damped_update() -> Result<()> {
+    let mut mixer = step::Mixer::default();
+    let mut q = [Pair::default()];
+    for _ in 0..2 {
+        let target = [Pair {
+            gas: q[0].gas + 6e-13,
+            dm: 0.,
+        }];
+        assert!(mixer.update(&mut q, &target)? > 5e-13);
+        assert!(q[0].gas < target[0].gas);
+    }
+    assert!(
+        mixer
+            .update(
+                &mut q,
+                &[Pair {
+                    gas: f64::NAN,
+                    dm: 0.
+                }]
+            )
+            .is_err()
+    );
+    Ok(())
+}
