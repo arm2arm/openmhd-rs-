@@ -1,0 +1,6 @@
+test_signed_periodic (__main__.Cohort.test_signed_periodic) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

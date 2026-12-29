@@ -1,0 +1,198 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_cohort.py",
+      "Cohort.test_decompose",
+      "-v"
+    ],
+    "command_sha256": "1e9356e50eb221e0775ac5c2be2fbcf4e6a857b7db52212f018c3d4d5fab8c7c",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:40:07 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cohort.py": "cbd90ec77136fbb657700fddb922a857a44e3ad4e2fc098ff817329ca0016f41",
+      "test_cohort.py": "5fca7844d150ff9d6c0b695f807b28873b565bfb3a15aab2d044068161d2085c"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-cohort01-decompose.1",
+    "output_sha256": "b27732e76bb8c2b93db5d347ceefbebf638fa14a243f1e2ea96c002c63e61fa5",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:40:07 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_cohort.py",
+      "Cohort.test_interaction",
+      "-v"
+    ],
+    "command_sha256": "6c449268551d7af287236f290c65ebf44138b7ab81f5ff8c7d944bc32ceb838d",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:39:59 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cohort.py": "cbd90ec77136fbb657700fddb922a857a44e3ad4e2fc098ff817329ca0016f41",
+      "test_cohort.py": "5fca7844d150ff9d6c0b695f807b28873b565bfb3a15aab2d044068161d2085c"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-cohort01-interaction.1",
+    "output_sha256": "24befe065bc65e6cf0568ec25daaf9230b9243503daee18d5143fe8299d1ff32",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:39:59 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_cohort.py",
+      "Cohort.test_invalid",
+      "-v"
+    ],
+    "command_sha256": "82687cbcfa9bdb8a51172fcff9ad7be9c60ab76ccbe2cb754a2c050e81417ce6",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:40:02 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cohort.py": "cbd90ec77136fbb657700fddb922a857a44e3ad4e2fc098ff817329ca0016f41",
+      "test_cohort.py": "5fca7844d150ff9d6c0b695f807b28873b565bfb3a15aab2d044068161d2085c"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-cohort01-invalid.1",
+    "output_sha256": "4c782b72bdb368908c4b2da88d8019ce1c4bdfb2291b5f7214da836e75bb8d59",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:40:02 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_cohort.py",
+      "Cohort.test_neighbours",
+      "-v"
+    ],
+    "command_sha256": "967a569b10525dd67bcbcc4ae29364963861b77fad22152c03e313d8127b6bfe",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:39:54 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cohort.py": "cbd90ec77136fbb657700fddb922a857a44e3ad4e2fc098ff817329ca0016f41",
+      "test_cohort.py": "5fca7844d150ff9d6c0b695f807b28873b565bfb3a15aab2d044068161d2085c"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-cohort01-neighbours.1",
+    "output_sha256": "dbce61c2de85c588a10e24fcbcd75de4adf3df3ce669b8f4320f763acc73b2a1",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:39:54 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_cohort.py",
+      "Cohort.test_pool",
+      "-v"
+    ],
+    "command_sha256": "607d67fe90223e004e376b4688f69e68e4ac12c97f6408e23c6bf9a1ac6b4881",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:40:05 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cohort.py": "cbd90ec77136fbb657700fddb922a857a44e3ad4e2fc098ff817329ca0016f41",
+      "test_cohort.py": "5fca7844d150ff9d6c0b695f807b28873b565bfb3a15aab2d044068161d2085c"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-cohort01-pool.1",
+    "output_sha256": "86b318006ae8b3598f1c1379487fd6fea593206817e2e524415336e943e8f242",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:40:05 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_cohort.py",
+      "Cohort.test_relative",
+      "-v"
+    ],
+    "command_sha256": "a96c423d9fdef9c64d30378d53ee95e494f23596ac6c2301e1911b73506be40c",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:40:01 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cohort.py": "cbd90ec77136fbb657700fddb922a857a44e3ad4e2fc098ff817329ca0016f41",
+      "test_cohort.py": "5fca7844d150ff9d6c0b695f807b28873b565bfb3a15aab2d044068161d2085c"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-cohort01-relative.1",
+    "output_sha256": "c45fc9b0d07ac3232fc52352577da43231e921006884775a64071428e278ace9",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:40:01 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "python3",
+      "-B",
+      "test_cohort.py",
+      "Cohort.test_signed_periodic",
+      "-v"
+    ],
+    "command_sha256": "fb82003d32466f151ec68beb571119553879040c0ba39860d5d5608c244af1f4",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:39:57 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "cohort.py": "cbd90ec77136fbb657700fddb922a857a44e3ad4e2fc098ff817329ca0016f41",
+      "test_cohort.py": "5fca7844d150ff9d6c0b695f807b28873b565bfb3a15aab2d044068161d2085c"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-cohort01-signed-periodic.1",
+    "output_sha256": "21df8753ae91080d3b952348e2784db32566e3b52fb5e5ea41f95514465e6d40",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:39:57 PM UTC 2026",
+    "threads": 1
+  }
+]
