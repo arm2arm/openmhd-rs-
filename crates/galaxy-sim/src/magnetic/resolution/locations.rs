@@ -1,6 +1,6 @@
 //! Attribute errors of the failed frame without modifying any field or stencil.
 use super::{
-    Potential, System, Toroidal, Vec3, WALL, dot, norm, reconstruct, sub, support::Support,
+    Choice, Potential, System, Toroidal, Vec3, WALL, dot, norm, reconstruct, sub, support::Support,
 };
 use crate::magnetic::tesla;
 use rayon::prelude::*;
@@ -116,7 +116,7 @@ pub(crate) fn report(
     }
     let fits: Vec<_> = (0..gas.len())
         .into_par_iter()
-        .map(|i| reconstruct(gas, samples, i))
+        .map(|i| reconstruct(gas, samples, i, Choice::Rings))
         .collect();
     let mut bins = BTreeMap::<_, Bin>::new();
     let mut total = Bin::default();
@@ -184,6 +184,61 @@ pub(crate) fn report(
         [total.cells, total.over, total.failed],
         [total.peak, total.ratio, total.error / total.reference],
     )
+}
+
+/// One row of [`COLUMNS`] numbers for every chosen cell, as little-endian `f32`. Changes nothing. Cell numbers stay below 2²⁴ and are exact.
+///
+/// Columns: number, centre (3), volume, density, pressure, velocity (3), metals,
+/// distance of the site from the centre over the cell radius, distances to the
+/// nearest and farthest neighbour sites over h, faces, support count, reach over h,
+/// failed fit, potential, analytic field (3) and fitted field (3) in μG.
+pub(crate) const COLUMNS: usize = 25;
+
+pub(crate) fn table(
+    s: &System,
+    seed: Toroidal,
+    samples: &[Potential],
+    rows: &[Support],
+    chosen: impl Fn(usize, Vec3) -> bool,
+) -> Vec<u8> {
+    let gas = &s.gas;
+    let unit = tesla() / 1e-10;
+    let near: Vec<usize> = (0..gas.len())
+        .filter(|&i| chosen(i, gas.center(i).map(|p| p - 250.)))
+        .collect();
+    near.into_par_iter()
+        .flat_map_iter(|i| {
+            let centre = gas.center(i).map(|p| p - 250.);
+            let shape = &gas.mesh.shapes[i];
+            let h = shape.volume.cbrt();
+            let radius = (0.75 * shape.volume / std::f64::consts::PI).cbrt();
+            let faces = gas.mesh.faces_of(i);
+            let (mut low, mut high) = (f64::INFINITY, 0.0_f64);
+            for &index in faces {
+                let apart = norm(gas.mesh.faces[index as usize].offset);
+                (low, high) = (low.min(apart), high.max(apart));
+            }
+            let state = gas.primitive(i);
+            let fit = reconstruct(gas, samples, i, Choice::Rings);
+            let missing = f64::from(u8::from(fit.is_err()));
+            let fitted = fit.unwrap_or([0.; 3]).map(|b| b * unit);
+            let exact = seed.at(centre).1.map(|b| b * unit);
+            let row: Vec<f64> = [s.names[i] as f64]
+                .into_iter()
+                .chain(centre)
+                .chain([shape.volume, state.density, state.pressure])
+                .chain(state.velocity)
+                .chain([gas.cells[i].tracers[0] / gas.cells[i].mass])
+                .chain([norm(shape.center) / radius, low / h, high / h])
+                .chain([faces.len() as f64, rows[i].count as f64, rows[i].reach_h])
+                .chain([missing, samples[i].a[2]])
+                .chain(exact)
+                .chain(fitted)
+                .collect();
+            assert_eq!(row.len(), COLUMNS);
+            row.into_iter().flat_map(|x| (x as f32).to_le_bytes())
+        })
+        .collect()
 }
 
 #[test]

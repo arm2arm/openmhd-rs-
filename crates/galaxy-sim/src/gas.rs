@@ -6,7 +6,7 @@
 
 use crate::{
     cosmic::hilbert,
-    vector::{Vec3, add, dot, norm, scale, shift, sub},
+    vector::{Vec3, add, cross, dot, norm, scale, shift, sub},
     voronoi::{Domain, Face, Mesh, MeshError, Shape, WALL},
 };
 use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, share_joined, timed};
@@ -152,6 +152,37 @@ pub enum Motion {
     Fixed,
     /// The sites follow the gas and are steered towards the centres of their cells.
     Flow,
+    /// The sites follow the gas only. For tests of the steering.
+    Drift,
+    /// As `Flow`, but flat cells are steered by [`Gas::layered`].
+    Layered,
+    /// As `Layered`, but the sites of a stack of flat cells move sideways together.
+    /// See [`Gas::columns`]. Not for a divided mesh.
+    Columns,
+}
+
+/// Stacks of flat cells.
+pub(crate) struct Columns {
+    /// The column of each cell, or [`Columns::NONE`].
+    pub of: Vec<u32>,
+    /// The direction from site to site in each column.
+    pub axes: Vec<Vec3>,
+}
+
+impl Columns {
+    pub const NONE: u32 = u32::MAX;
+
+    /// Gives every site of a column the same sideways velocity.
+    fn align(&self, velocities: &mut [Vec3], sideways: &[Vec3]) {
+        velocities
+            .par_iter_mut()
+            .zip(&self.of)
+            .filter(|(_, column)| **column != Self::NONE)
+            .for_each(|(velocity, &column)| {
+                let axis = self.axes[column as usize];
+                *velocity = shift(sideways[column as usize], dot(*velocity, axis), axis);
+            });
+    }
 }
 
 /// The gas and its mesh.
@@ -362,11 +393,17 @@ impl Gas {
         };
         let slopes = self.rows(|cell| flat(&self.limited(cell, &states, &free)));
         let slopes: Vec<[Vec3; FIELDS]> = slopes.par_iter().map(folded).collect();
-        let wanted: Vec<_> = (0..self.len())
+        let mut wanted: Vec<_> = (0..self.len())
             .into_par_iter()
             .map(|cell| self.site_velocity(cell, &states[cell], &slopes[cell]))
             .collect();
-        let velocities: Vec<_> = if self.part.is_some() {
+        let columns = (self.motion == Motion::Columns).then(|| {
+            let columns = self.columns();
+            let sideways = self.sideways(&columns, &wanted);
+            columns.align(&mut wanted, &sideways);
+            (columns, sideways)
+        });
+        let mut velocities: Vec<_> = if self.part.is_some() {
             self.rows(|cell| self.without_spin(cell, &wanted))
         } else {
             (0..self.len())
@@ -374,6 +411,10 @@ impl Gas {
                 .map(|cell| self.without_spin(cell, &wanted))
                 .collect()
         };
+        if let Some((columns, sideways)) = columns {
+            // A close site outside the column may have pulled at one of its cells.
+            columns.align(&mut velocities, &sideways);
+        }
         // Radius over the fastest signal, relative to the moving site.
         let courant = self
             .own()
@@ -413,19 +454,179 @@ impl Gas {
         if self.motion == Motion::Fixed {
             return [0.0; 3];
         }
+        if self.motion == Motion::Drift {
+            return state.velocity;
+        }
+        let round = self.steering(cell, slopes);
+        if matches!(self.motion, Motion::Layered | Motion::Columns)
+            && let Some((flat, push)) = self.layered(cell, slopes)
+        {
+            let mixed = shift(scale(1.0 - flat, round), flat, push);
+            return shift(state.velocity, 1.0, mixed);
+        }
+        if round == [0.0; 3] {
+            return state.velocity;
+        }
+        shift(state.velocity, 1.0, round)
+    }
+
+    /// Velocity that brings a site back to the centre of a round cell.
+    fn steering(&self, cell: usize, slopes: &[Vec3; FIELDS]) -> Vec3 {
         let shape = &self.mesh.shapes[cell];
         let (radius, distance) = (radius(shape), norm(shape.center));
         // Springel (2010), Eq. (63), with the shear added to the speed of sound.
         let part = ((distance / (0.25 * radius) - 0.9) / 0.2).clamp(0.0, 1.0);
         if part == 0.0 {
-            return state.velocity;
+            return [0.0; 3];
         }
-        let shear = (1..4)
-            .map(|k| dot(slopes[k], slopes[k]))
-            .sum::<f64>()
-            .sqrt();
-        let speed = self.sound(cell) + radius * shear;
-        shift(state.velocity, part * speed / distance, shape.center)
+        let speed = self.sound(cell) + radius * shear(slopes);
+        scale(part * speed / distance, shape.center)
+    }
+
+    /// How flat a cell is, from 0 to 1, and the steering of a flat cell. None for
+    /// a cell more than half as thick as it is wide.
+    ///
+    /// Two sites on top of each other are only a thickness apart. If one of them
+    /// slips sideways by s, their common face tilts by s over the thickness, and
+    /// its edge moves by the thickness as soon as s reaches twice the thickness
+    /// squared over the width. The offset is therefore split. Across the layer it
+    /// is compared with the thickness. Along the layer it is compared with the
+    /// width, and the push is only as fast as the flow deforms the cell. The speed
+    /// of sound would differ from layer to layer and shear the stack.
+    fn layered(&self, cell: usize, slopes: &[Vec3; FIELDS]) -> Option<(f64, Vec3)> {
+        let shape = &self.mesh.shapes[cell];
+        let (across, thickness, width) = self.widths(cell);
+        let flat = (2.0 - 4.0 * thickness / width).clamp(0.0, 1.0);
+        if flat == 0.0 {
+            return None;
+        }
+        // The limits of a round cell, whose radius is 0.62 of its width.
+        const RADIUS: f64 = 0.62;
+        let part = |offset: f64, size: f64| {
+            ((offset / (0.25 * RADIUS * size) - 0.9) / 0.2).clamp(0.0, 1.0)
+        };
+        let shear = shear(slopes);
+        let normal: Vec3 = std::array::from_fn(|k| dot(across[k], shape.center));
+        let along = sub(shape.center, normal);
+        let mut push = [0.0; 3];
+        let offset = norm(normal);
+        let share = part(offset, thickness);
+        if share > 0.0 {
+            // Volume over area is three times larger for a layer than for a cube of
+            // its thickness, and so is the time step. The site must not overshoot.
+            let speed = (self.sound(cell) + RADIUS * thickness * shear) / 3.0;
+            push = scale(share * speed / offset, normal);
+        }
+        Some((flat, shift(push, part(norm(along), width) * shear, along)))
+    }
+
+    /// The projection on the direction in which a cell is thinnest, its thickness
+    /// there and its mean width in the other two.
+    pub(crate) fn widths(&self, cell: usize) -> ([Vec3; 3], f64, f64) {
+        // Σ A d dᵀ / 2V over the faces, with d from site to site. A box gives its
+        // three widths.
+        let mut t = [[0.0; 3]; 3];
+        for &index in self.mesh.faces_of(cell) {
+            let face = &self.mesh.faces[index as usize];
+            let size = face.area / (2.0 * self.mesh.shapes[cell].volume);
+            // A wall is a mirror.
+            let apart = if face.right == WALL {
+                scale(2.0 * dot(face.from_left, face.normal), face.normal)
+            } else {
+                face.offset
+            };
+            for (row, part) in t.iter_mut().zip(apart) {
+                *row = shift(*row, size * part, apart);
+            }
+        }
+        // The powers of the inverse tend to the projection on the least width.
+        let mut p = [cross(t[1], t[2]), cross(t[2], t[0]), cross(t[0], t[1])];
+        for _ in 0..7 {
+            let trace = p[0][0] + p[1][1] + p[2][2];
+            let q = p.map(|row| scale(1.0 / trace, row));
+            p = std::array::from_fn(|i| std::array::from_fn(|j| dot(q[i], q[j])));
+        }
+        let trace = p[0][0] + p[1][1] + p[2][2];
+        let p = p.map(|row| scale(1.0 / trace, row));
+        let thickness: f64 = (0..3).map(|i| dot(p[i], t[i])).sum();
+        let all = t[0][0] + t[1][1] + t[2][2];
+        (p, thickness, 0.5 * (all - thickness))
+    }
+
+    /// The columns of the present mesh. Two cells belong together if one of them is
+    /// flat, as in [`Gas::layered`], and the sites lie on top of each other: across
+    /// its layer, with less than a quarter of its width between them sideways.
+    pub(crate) fn columns(&self) -> Columns {
+        let whole = self.part.is_none() && own_range(self.mesh.len()).len() == self.mesh.len();
+        assert!(whole, "columns need the whole mesh in one process");
+        let flat: Vec<_> = (0..self.len())
+            .into_par_iter()
+            .map(|cell| {
+                let (across, thickness, width) = self.widths(cell);
+                (thickness < 0.5 * width).then_some((across, width))
+            })
+            .collect();
+        let above = |cell: u32, offset: Vec3| {
+            flat[cell as usize].is_some_and(|(across, width)| {
+                let normal: Vec3 = std::array::from_fn(|k| dot(across[k], offset));
+                norm(sub(offset, normal)) < 0.25 * width
+            })
+        };
+        let links: Vec<_> = self
+            .mesh
+            .faces
+            .par_iter()
+            .filter(|face| face.right != WALL && face.boost == 0.0)
+            .filter(|face| above(face.left, face.offset) || above(face.right, face.offset))
+            .map(|face| (face.left, face.right, face.offset))
+            .collect();
+        // Each cell points to one before it in its column, the first to itself.
+        let mut first: Vec<u32> = (0..self.len() as u32).collect();
+        let root = |first: &mut [u32], mut cell: u32| {
+            while first[cell as usize] != cell {
+                first[cell as usize] = first[first[cell as usize] as usize];
+                cell = first[cell as usize];
+            }
+            cell
+        };
+        for &(left, right, _) in &links {
+            let (a, b) = (root(&mut first, left), root(&mut first, right));
+            first[a.max(b) as usize] = a.min(b);
+        }
+        let mut of = vec![Columns::NONE; self.len()];
+        let mut axes: Vec<Vec3> = Vec::new();
+        for &(left, right, offset) in &links {
+            let head = root(&mut first, left) as usize;
+            if of[head] == Columns::NONE {
+                of[head] = axes.len() as u32;
+                axes.push([0.0; 3]);
+            }
+            let column = of[head];
+            (of[left as usize], of[right as usize]) = (column, column);
+            let axis = &mut axes[column as usize];
+            *axis = shift(*axis, 1.0_f64.copysign(dot(*axis, offset)), offset);
+        }
+        for axis in &mut axes {
+            *axis = scale(1.0 / norm(*axis), *axis);
+        }
+        Columns { of, axes }
+    }
+
+    /// The mean velocity of each column by mass, without the part along it.
+    fn sideways(&self, columns: &Columns, wanted: &[Vec3]) -> Vec<Vec3> {
+        let mut sums = vec![([0.0; 3], 0.0); columns.axes.len()];
+        for ((&column, cell), &velocity) in columns.of.iter().zip(&self.cells).zip(wanted) {
+            if column != Columns::NONE {
+                let (momentum, mass) = &mut sums[column as usize];
+                *momentum = shift(*momentum, cell.mass, velocity);
+                *mass += cell.mass;
+            }
+        }
+        let mean = |((momentum, mass), &axis): ((Vec3, f64), &Vec3)| {
+            let velocity = scale(1.0 / mass, momentum);
+            shift(velocity, -dot(velocity, axis), axis)
+        };
+        sums.into_iter().zip(&columns.axes).map(mean).collect()
     }
 
     /// The velocity of a site without the part that makes it circle or approach a
@@ -1078,6 +1279,14 @@ pub fn radius(shape: &Shape) -> f64 {
     (0.75 / std::f64::consts::PI * shape.volume).cbrt()
 }
 
+/// Size of the velocity gradient.
+fn shear(slopes: &[Vec3; FIELDS]) -> f64 {
+    (1..4)
+        .map(|k| dot(slopes[k], slopes[k]))
+        .sum::<f64>()
+        .sqrt()
+}
+
 /// Mass times P / ρ^γ.
 pub(crate) fn entropy(thermal: f64, mass: f64, volume: f64, gamma: f64) -> f64 {
     (gamma - 1.0) * thermal * (volume / mass).powf(gamma - 1.0)
@@ -1528,6 +1737,176 @@ fn invert(m: [[f64; 3]; 3]) -> Option<[[f64; 3]; 3]> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// 6 x 6 columns of 60 flat cells, ten times as wide as thick, in a resting gas.
+    /// One site may be moved.
+    fn stack(motion: Motion, moved: Vec3) -> (Gas, usize) {
+        let mut sites: Vec<Vec3> = (0..6 * 6 * 60)
+            .map(|i| {
+                let at = |k: usize, n: f64| (k as f64 + 0.5) / n;
+                [at(i % 6, 6.0), at(i / 6 % 6, 6.0), at(i / 36, 60.0)]
+            })
+            .collect();
+        let cell = 2 + 6 * 3 + 36 * 30;
+        sites[cell] = shift(sites[cell], 1.0, moved);
+        let gas = Gas::new(Domain::cube(1.0, true), 5.0 / 3.0, motion, sites, |_| {
+            Primitive {
+                density: 1.0,
+                velocity: [0.0; 3],
+                pressure: 1.0,
+                tracers: [0.0; TRACERS],
+            }
+        });
+        (gas.unwrap(), cell)
+    }
+
+    #[test]
+    fn widths_of_a_flat_cell() {
+        let (gas, cell) = stack(Motion::Layered, [0.0; 3]);
+        let (across, thickness, width) = gas.widths(cell);
+        assert!((thickness * 60.0 - 1.0).abs() < 1e-9, "{thickness}");
+        assert!((width * 6.0 - 1.0).abs() < 1e-9, "{width}");
+        assert!((across[2][2] - 1.0).abs() < 1e-9, "{across:?}");
+        assert_eq!(
+            gas.layered(cell, &[[0.0; 3]; FIELDS]),
+            Some((1.0, [0.0; 3]))
+        );
+    }
+
+    /// Sites that slip along their layer stay in the stack, and those that move
+    /// across it come back. The older rule pushes the first ones sideways.
+    #[test]
+    fn flat_cells_are_steered_across_their_layer() {
+        let slip = [0.004, 0.0, 0.0];
+        let push = |motion, moved| {
+            let (gas, cell) = stack(motion, moved);
+            gas.site_velocity(cell, &gas.primitive(cell), &[[0.0; 3]; FIELDS])
+        };
+        let old = push(Motion::Flow, slip);
+        let new = push(Motion::Layered, slip);
+        assert!(old[0].abs() > 0.1, "{old:?}");
+        assert!(new[0].abs() < 1e-9 && new[1].abs() < 1e-9, "{new:?}");
+        let back = push(Motion::Layered, [0.0, 0.0, 0.4 / 60.0]);
+        assert!(back[2] < -0.1, "{back:?}");
+        assert!(back[0].abs() + back[1].abs() < 1e-9, "{back:?}");
+    }
+
+    /// The gas of each layer slides and the gas of each cell moves up or down. The
+    /// sites of a column stay on top of each other, and columns keep their own motion.
+    #[test]
+    fn columns_move_together() {
+        let (mut gas, _) = stack(Motion::Layered, [0.0; 3]);
+        for (i, cell) in gas.cells.iter_mut().enumerate() {
+            let (column, layer) = ((i % 36) as f64, (i / 36) as f64);
+            let q = Primitive {
+                density: 1.0 + 0.5 * (0.3 * layer).sin(),
+                velocity: [
+                    0.02 * (1.7 * layer).sin() + 0.01 * column.cos(),
+                    0.02 * (2.9 * layer).cos(),
+                    0.005 * (0.2 * layer + column).sin(),
+                ],
+                pressure: 1.0,
+                tracers: [0.0; TRACERS],
+            };
+            *cell = conserved(&q, gas.mesh.shapes[i].volume, gas.gamma);
+        }
+        let start = gas.sites.clone();
+        // The largest sideways distance between the sites of a column, per width.
+        let slip = |gas: &Gas| {
+            let apart = |i: usize| {
+                let moved = |i: usize| sub(gas.sites[i], start[i]).map(|x| x - x.round());
+                let slip = sub(moved(i), moved(i % 36));
+                slip[0].hypot(slip[1]) * 6.0
+            };
+            (0..gas.len()).map(apart).fold(0.0, f64::max)
+        };
+        let mut layered = Gas::restore(
+            gas.domain,
+            gas.gamma,
+            Motion::Layered,
+            gas.sites.clone(),
+            gas.cells.clone(),
+        )
+        .unwrap();
+        gas.motion = Motion::Columns;
+
+        let columns = gas.columns();
+        assert_eq!(columns.axes.len(), 36);
+        assert!((0..gas.len()).all(|i| columns.of[i] == columns.of[i % 36]));
+        assert!(columns.axes.iter().all(|a| a[2].abs() > 1.0 - 1e-12));
+        let (own, shared) = (layered.prepare(), gas.prepare());
+        for column in 0..36 {
+            let cells = || (column..gas.len()).step_by(36);
+            let mass: f64 = cells().map(|i| gas.cells[i].mass).sum();
+            for k in 0..2 {
+                let momentum: f64 = cells().map(|i| gas.cells[i].momentum[k]).sum();
+                for i in cells() {
+                    assert!((shared.velocities[i][k] - momentum / mass).abs() < 1e-12);
+                }
+            }
+            for i in cells() {
+                assert!((shared.velocities[i][2] - own.velocities[i][2]).abs() < 1e-3);
+            }
+        }
+        assert_ne!(shared.velocities[0][0], shared.velocities[1][0]);
+        for gas in [&mut gas, &mut layered] {
+            for _ in 0..12 {
+                let prepared = gas.prepare();
+                gas.step(&prepared, 0.3 * prepared.courant).unwrap();
+            }
+        }
+        let (together, alone) = (slip(&gas), slip(&layered));
+        println!("{together:.2e} {alone:.2e}");
+        assert!(together < 1e-12 && alone > 1e-3, "{together} {alone}");
+    }
+
+    /// Cells as thick as wide keep the older rule to the last bit.
+    #[test]
+    fn round_cells_keep_their_steering() {
+        let mut state = 5_u64;
+        let mut random = || {
+            state = state
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            (state >> 11) as f64 / (1_u64 << 53) as f64
+        };
+        let sites: Vec<Vec3> = (0..512)
+            .map(|i| [i % 8, i / 8 % 8, i / 64].map(|k| (k as f64 + 0.2 + 0.6 * random()) / 8.0))
+            .collect();
+        let mut gas = Gas::new(
+            Domain::cube(1.0, true),
+            5.0 / 3.0,
+            Motion::Flow,
+            sites,
+            |x| Primitive {
+                density: 1.0 + 0.3 * x[0],
+                velocity: [x[1], 0.2, x[0] * x[2]],
+                pressure: 1.0,
+                tracers: [0.0; TRACERS],
+            },
+        )
+        .unwrap();
+        let old = gas.prepare();
+        gas.motion = Motion::Layered;
+        let (mut same, mut steered) = (0, 0);
+        for cell in 0..gas.len() {
+            if gas.layered(cell, &old.slopes[cell]).is_none() {
+                let q = &old.states[cell];
+                let new = gas.site_velocity(cell, q, &old.slopes[cell]);
+                gas.motion = Motion::Flow;
+                assert_eq!(new, gas.site_velocity(cell, q, &old.slopes[cell]));
+                gas.motion = Motion::Layered;
+                same += 1;
+                steered += usize::from(new != q.velocity);
+            }
+        }
+        assert!(same > 450 && steered > 50, "{same} {steered}");
+        // A lattice of cubes has no columns.
+        let sites = (0..512).map(|i| [i % 8, i / 8 % 8, i / 64].map(|k| (k as f64 + 0.5) / 8.0));
+        let (sites, cells) = (sites.collect(), gas.cells.clone());
+        let gas = Gas::restore(gas.domain, gas.gamma, Motion::Columns, sites, cells).unwrap();
+        assert!(gas.columns().axes.is_empty());
+    }
 
     /// Cells in clumps within clumps, as in a galaxy. The volumes differ by ten
     /// orders of magnitude, and the changes of all volumes do not quite add up to zero.

@@ -1,0 +1,52 @@
+nnew006.nnew
+Mon Dec 28 12:29:12 UTC 2026
+d560d7dff2d7808cc69b37c0159e1e507d0f22ef97b6196feb7bfad8bc80eddf  disc
+
+running 1 test
+test models::graded::readiness::frame::settled_thermal ... START myr 100.000 cells 113800
+DRIFT pc [-2.512189436618622, 4.899971964852332, 105.56602489040479] km/s [0.4108817381708273, -0.3934850612146688, 0.9756835672736618]
+LEFT pc [-1.605828486066338, 1.0745939570719572, 0.32268449364857954] km/s [-0.020106446139402687, -0.038330682396570184, -0.029525795371688954]
+ROUND 0 cells 116150 seconds 2
+ROUND 5 cells 128807 seconds 13
+ROUND 10 cells 142793 seconds 24
+ROUND 15 cells 158008 seconds 35
+ROUND 20 cells 174265 seconds 46
+ROUND 25 cells 191408 seconds 58
+ROUND 30 cells 209348 seconds 70
+ROUND 35 cells 227958 seconds 82
+ROUND 40 cells 247172 seconds 95
+ROUND 45 cells 266679 seconds 108
+ROUND 50 cells 286103 seconds 121
+ROUND 55 cells 304753 seconds 135
+ROUND 60 cells 321548 seconds 149
+ROUND 65 cells 335379 seconds 163
+ROUND 70 cells 345033 seconds 177
+ROUND 75 cells 350478 seconds 191
+ROUND 80 cells 352783 seconds 206
+ROUND 85 cells 353486 seconds 220
+ROUND 90 cells 353601 seconds 234
+REFINED rounds 92 seconds 240 split 296225 merged 170137
+TIME 306 myr 0.0000 cells 353609 in_field 253488 mean_pc 90.67 largest_pc 127.07 split 296225 merged 170137 half_height 144.3 185.0 188.4 mass_change -3.33e-16
+FIELD 306 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999706e-2 peak_uG 1.05824625e-1 pressure_ratio 6.536527e-3 vector_l1 2.510089e-1 energy_ratio 9.019662e-1 leakage 0.000000e0 gradient_l1 8.533976e-2 face_l1 8.225242e-2 width_h 8.5456 ring_cells 20558
+PASS 306 false
+TIME 310 myr 1.2593 cells 356914 in_field 261103 mean_pc 89.93 largest_pc 157.58 split 302189 merged 172796 half_height 145.4 183.5 186.9 mass_change 2.22e-16
+FIELD 310 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99990735e-2 peak_uG 1.03040940e-1 pressure_ratio 1.826986e-3 vector_l1 2.473706e-1 energy_ratio 9.077955e-1 leakage 0.000000e0 gradient_l1 8.110863e-2 face_l1 7.793954e-2 width_h 8.5903 ring_cells 20837
+PASS 310 false
+TIME 314 myr 2.3798 cells 363000 in_field 270293 mean_pc 88.80 largest_pc 194.90 split 309958 merged 174479 half_height 145.3 181.9 186.0 mass_change -1.33e-15
+FIELD 314 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99993661e-2 peak_uG 1.00928646e-1 pressure_ratio 2.327437e-3 vector_l1 2.510939e-1 energy_ratio 9.125132e-1 leakage 0.000000e0 gradient_l1 8.177264e-2 face_l1 7.804367e-2 width_h 8.6517 ring_cells 21155
+PASS 314 false
+TIME 318 myr 3.3525 cells 370160 in_field 278881 mean_pc 87.63 largest_pc 245.66 split 318277 merged 175638 half_height 144.1 180.8 185.4 mass_change -2.78e-15
+FIELD 318 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999133e-2 peak_uG 1.03869718e-1 pressure_ratio 4.735639e-3 vector_l1 2.568231e-1 energy_ratio 9.172154e-1 leakage 0.000000e0 gradient_l1 8.387129e-2 face_l1 7.974287e-2 width_h 8.7064 ring_cells 21534
+PASS 318 false
+TIME 322 myr 4.2883 cells 377651 in_field 287446 mean_pc 86.54 largest_pc 293.58 split 326782 merged 176652 half_height 141.2 179.6 184.9 mass_change -3.77e-15
+FIELD 322 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99999500e-2 peak_uG 1.03086424e-1 pressure_ratio 6.659497e-3 vector_l1 2.691616e-1 energy_ratio 9.242240e-1 leakage 0.000000e0 gradient_l1 8.720234e-2 face_l1 8.288859e-2 width_h 8.7653 ring_cells 22023
+PASS 322 false
+TIME 326 myr 5.0000 cells 384863 in_field 294558 mean_pc 85.69 largest_pc 301.34 split 335005 merged 177663 half_height 137.8 178.3 184.5 mass_change -4.88e-15
+FIELD 326 over 0 singular 0 opposite 0 long 0 failed_fits 0 analytic_peak_uG 9.99997971e-2 peak_uG 1.01466544e-1 pressure_ratio 1.023567e-2 vector_l1 2.750619e-1 energy_ratio 9.278547e-1 leakage 0.000000e0 gradient_l1 9.186889e-2 face_l1 8.597506e-2 width_h 8.8116 ring_cells 22515
+PASS 326 false
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 48 filtered out; finished in 445.23s
+
+COMPLETE 0
+Mon Dec 28 12:36:37 UTC 2026

@@ -83,6 +83,10 @@ impl<'a> Reader<'a> {
 impl System {
     /// The state as bytes.
     pub fn to_bytes(&self) -> Vec<u8> {
+        assert!(
+            self.finest.is_none(),
+            "the region of small cells is not saved"
+        );
         let mut out = Writer(Vec::new());
         let (s, l, gas) = (&self.settings, &self.ledger, &self.gas);
         let wind = self
@@ -106,6 +110,10 @@ impl System {
         out.put(&gas.floor);
         out.put(&gas.domain.width);
         out.count(u64::from(gas.domain.periodic == [true; 3]));
+        assert!(
+            matches!(gas.motion, Motion::Fixed | Motion::Flow),
+            "the test motion has no restart"
+        );
         out.count(u64::from(gas.motion == Motion::Flow));
         out.count(self.steps);
         out.count(self.next_name);

@@ -109,7 +109,23 @@ pub fn divergence(gas: &Gas, field: &[Vec3], i: usize) -> [f64; 2] {
     ]
 }
 
-fn reconstruct(gas: &Gas, samples: &[Potential], i: usize) -> Result<Vec3, &'static str> {
+/// Which cells enter a fit.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Choice {
+    /// Two rings of neighbours, up to four times the cube root of the volume away.
+    Rings,
+    /// For a flat cell also those up to 1.7 widths away along the layer and 2.5
+    /// thicknesses across it. A lattice of columns has its diagonal neighbours at
+    /// 1.41 widths. Without them the mixed derivative in the layer has no hold.
+    Wide,
+}
+
+fn reconstruct(
+    gas: &Gas,
+    samples: &[Potential],
+    i: usize,
+    choice: Choice,
+) -> Result<Vec3, &'static str> {
     let h = gas.mesh.shapes[i].volume.cbrt();
     let mut owners = Vec::with_capacity(256);
     let mut wall = false;
@@ -139,6 +155,9 @@ fn reconstruct(gas: &Gas, samples: &[Potential], i: usize) -> Result<Vec3, &'sta
     owners.sort_unstable();
     owners.dedup();
     owners.retain(|&j| norm(sub(gas.center(j), origin)) <= 4. * h);
+    if choice == Choice::Wide {
+        beside(gas, i, &mut owners);
+    }
     if owners.iter().all(|&j| samples[j].a == [0.; 3]) {
         return Ok([0.; 3]);
     }
@@ -154,6 +173,43 @@ fn reconstruct(gas: &Gas, samples: &[Potential], i: usize) -> Result<Vec3, &'sta
         .map(|&j| (sub(gas.center(j), origin), samples[j].a))
         .collect();
     interior_curl(&points, h)
+}
+
+/// Adds the cells of [`Choice::Wide`] around a flat cell. Four steps from cell to
+/// cell lead to the diagonal columns and two layers up or down.
+fn beside(gas: &Gas, i: usize, owners: &mut Vec<usize>) {
+    let (across, thickness, width) = gas.widths(i);
+    if thickness >= 0.5 * width {
+        return;
+    }
+    let origin = gas.center(i);
+    let inside = |j: usize| {
+        let offset = sub(gas.center(j), origin);
+        let normal: Vec3 = std::array::from_fn(|k| dot(across[k], offset));
+        norm(normal) <= 2.5 * thickness && norm(sub(offset, normal)) <= 1.7 * width
+    };
+    let mut found = vec![i];
+    let mut start = 0;
+    for _ in 0..4 {
+        let end = found.len();
+        for p in start..end {
+            let j = found[p];
+            for &index in gas.mesh.faces_of(j) {
+                let f = &gas.mesh.faces[index as usize];
+                if f.right != WALL {
+                    let [left, right] = [f.left, f.right].map(|cell| cell as usize);
+                    let other = if left == j { right } else { left };
+                    if !found.contains(&other) && inside(other) {
+                        found.push(other);
+                    }
+                }
+            }
+        }
+        start = end;
+    }
+    owners.extend(found);
+    owners.sort_unstable();
+    owners.dedup();
 }
 
 #[derive(Default, Debug)]
@@ -226,6 +282,16 @@ pub fn compare(
     seed: Toroidal,
     samples: &[Potential],
 ) -> Result<Comparison, &'static str> {
+    compare_with(system, seed, samples, Choice::Rings)
+}
+
+/// The same with a given choice of the cells in a fit.
+pub fn compare_with(
+    system: &System,
+    seed: Toroidal,
+    samples: &[Potential],
+    choice: Choice,
+) -> Result<Comparison, &'static str> {
     let gas = &system.gas;
     if system.time != 0.
         || system.steps != 0
@@ -247,7 +313,7 @@ pub fn compare(
         .collect();
     let fit: Vec<_> = (0..gas.len())
         .into_par_iter()
-        .map(|i| reconstruct(gas, samples, i))
+        .map(|i| reconstruct(gas, samples, i, choice))
         .collect();
     let mut failures = std::collections::BTreeMap::new();
     let fitted: Vec<_> = fit
@@ -289,4 +355,53 @@ pub fn compare(
         analytic,
         reconstructed,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::gas::{Motion, Primitive, TRACERS};
+    use crate::voronoi::Domain;
+    use galaxy_types::{CellId, EntityId};
+
+    /// Columns of cells 25 times as wide as thick. Four times the cube root of the
+    /// volume is 1.37 widths and ends before the diagonal neighbours.
+    #[test]
+    fn flat_cells_keep_their_diagonal_neighbours() {
+        let sites: Vec<Vec3> = (0..6 * 6 * 150)
+            .map(|i| {
+                let at = |k: usize, n: f64| (k as f64 + 0.5) / n;
+                [at(i % 6, 6.), at(i / 6 % 6, 6.), at(i / 36, 150.)]
+            })
+            .collect();
+        let gas = Gas::new(
+            Domain::cube(1., false),
+            5. / 3.,
+            Motion::Fixed,
+            sites,
+            |_| Primitive {
+                density: 1.,
+                velocity: [0.; 3],
+                pressure: 1.,
+                tracers: [0.; TRACERS],
+            },
+        )
+        .unwrap();
+        // a_z = x y + x² + z gives B = (x, -y - 2 x, 0).
+        let samples: Vec<_> = (0..gas.len())
+            .map(|i| {
+                let [x, y, z] = gas.center(i);
+                Potential {
+                    id: CellId::new(EntityId::new(1, i as u64)),
+                    a: [0., 0., x * y + x * x + z],
+                    phi: 0.,
+                }
+            })
+            .collect();
+        let i = 2 + 6 * 3 + 36 * 75;
+        let [x, y, _] = gas.center(i);
+        assert!(reconstruct(&gas, &samples, i, Choice::Rings).is_err());
+        let b = reconstruct(&gas, &samples, i, Choice::Wide).unwrap();
+        assert!(norm(sub(b, [x, -y - 2. * x, 0.])) < 1e-9, "{b:?}");
+    }
 }
