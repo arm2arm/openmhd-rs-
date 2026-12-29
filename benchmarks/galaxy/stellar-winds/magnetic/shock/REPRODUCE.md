@@ -15,9 +15,19 @@ are needed for the numbers. No job is submitted.
 
 ```sh
 d=benchmarks/galaxy/stellar-winds/magnetic/shock
+python3 -B "$d/report.py" --receipts
 python3 -B "$d/report.py"
 python3 -B "$d/report.py" --csv > /tmp/shock-profiles.csv
+python3 -B "$d/report.py" --check-archive
 ```
+
+**The final command exits 1 on the archived measurements.** It checks
+the prespecified ±0.00005 rule against all 18 values from the original
+N ≥ 192 runs. N = 96 retains its original Rust assertions. The default
+report prints the same archive verdict and all measured rows, including
+discrepancies. The receipt check is independent of these numerical
+comparisons. With Matplotlib 3.9.4, `python3 -B "$d/plot.py" /tmp/shock.png`
+plots the measured values without substituting archived ones.
 
 Each [row file](rows/) contains the workflow name with run number, the
 SHA-256 of its submitted script, the exact Rust test output, then the
@@ -36,7 +46,11 @@ columns are volume means of absolute relative errors. The last column
 is ⟨Bz⟩/(0.8 ⟨ρ⟩) − 1. `mass` and `energy` are signed fractional
 changes. `momentum` is the magnitude of the change in units of initial
 mass times inflow speed. The minima and both dimensionless divergence
-measures cover the entire box. `steps` counts outer intervals and
+measures cover the entire box. `steps` counts outer intervals.
+`gas_steps = 4` sets the target number of gas steps per outer interval.
+[The gas clock](../../../../../crates/galaxy-sim/src/system.rs)
+chooses the substeps adaptively within that interval.
+
 `linear` counts cumulative substitutions of linear fits in the evolution.
 `missed` counts failed magnetic reconstructions at the measurement.
 

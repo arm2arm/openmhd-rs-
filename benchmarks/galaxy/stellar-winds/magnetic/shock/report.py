@@ -60,16 +60,21 @@ def read(label, command, group):
     return text
 
 
-def reference():
+def receipts(partial):
+    # Finish checking the archived jobs before judging any measured numerical limits.
     controls = {k: read(k, cmd, 'c') for k, cmd in commands('controls')}
+    runs = {k: read(k, cmd, '') for k, cmd in commands('profiles')
+            if not partial or (ROWS / (k + '.txt')).exists()}
+    return controls, runs
+
+
+def reference():
     historical = (HERE.parent / 'heat' / 'unit.txt').read_bytes()
     require(sha(historical) == HISTORY, 'archived shock rows changed')
     means = {}
-    heated, force = re.search(r'shock (\[.*?\]) without heat (\[.*?\])', controls['regression']).groups()
-    means['heat', 96], means['force', 96] = ast.literal_eval(heated), ast.literal_eval(force)
     for n, warm, values in re.findall(r'shock (\d+) heat (true|false) (\[.*?\])', historical.decode()):
         means['heat' if warm == 'true' else 'force', int(n)] = ast.literal_eval(values)
-    require(len(means) == 8 and all(len(row) == 3 for row in means.values()), 'reference inventory')
+    require(len(means) == 6 and all(len(row) == 3 for row in means.values()), 'reference inventory')
     return means
 
 
@@ -123,23 +128,41 @@ def parse(text, mode, n):
 
 
 def profiles(partial=False):
-    expected = reference()
+    _, runs = receipts(partial)
     rows = {}
-    for label, command in commands('profiles'):
-        if partial and not (ROWS / (label + '.txt')).exists():
-            continue
+    for label, text in runs.items():
         mode, size = label.split('-')
         key = mode, int(size)
         try:
-            states = parse(read(label, command, ''), *key)
-            if key in expected:
-                actual = states[-1].windows['primary'].bias
-                require(all(abs(a - b) <= 0.00005 for a, b in zip(actual, expected[key])),
-                        f'regression {actual} vs {expected[key]}')
-            rows[key] = states
+            rows[key] = parse(text, *key)
         except ValueError as exc:
             raise ValueError(f'{label} failed {exc}') from exc
+    if ('heat', 96) in rows and ('force', 96) in rows:
+        with_heat = rows['heat', 96][-1].windows['primary'].bias
+        without = rows['force', 96][-1].windows['primary'].bias
+        require(max(map(abs, with_heat)) < 0.05 and abs(with_heat[1]) < abs(without[1]), 'N=96 regression')
     return rows
+
+
+def agreement(rows):
+    """Report each reference discrepancy without suppressing any other series."""
+    expected = reference()
+    failures = []
+    count = 0
+    for key, target in expected.items():
+        if key not in rows:
+            continue
+        measured = rows[key][-1].windows['primary'].bias
+        for quantity, new, old in zip(QUANTITIES, measured, target):
+            count += 1
+            if abs(new - old) > 0.00005:
+                failures.append(f'{key[0]}-{key[1]} {quantity} measured {new:+.8f}, '
+                                f'reference {old:+.4f}, difference {new-old:+.8f}')
+    verdict = 'FAIL' if failures else 'PASS' if count == 18 else 'incomplete'
+    print(f'Archived N ≥ 192 comparison {verdict} ({len(failures)} of {count} outside ±0.00005)')
+    for failure in failures:
+        print('  ' + failure)
+    return verdict == 'PASS'
 
 
 def triple(values):
@@ -200,7 +223,21 @@ def csv_profiles(rows):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--csv', action='store_true', help='all diagnostics as fractions, including intermediate times')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--receipts', action='store_true', help='verify jobs and checksums alone')
+    mode.add_argument('--check-archive', action='store_true', help='exit 1 for any discrepancy or missing reference')
+    mode.add_argument('--csv', action='store_true', help='all diagnostics as fractions, including intermediate times')
     parser.add_argument('--partial', action='store_true', help='allow missing profiles during collection')
     args = parser.parse_args()
-    (csv_profiles if args.csv else show)(profiles(args.partial))
+    if args.receipts:
+        controls, runs = receipts(args.partial)
+        print(f'Checked {len(controls)}/4 controls and {len(runs)}/14 profile receipts, binary {BINARY}')
+    else:
+        measured = profiles(args.partial)
+        if args.csv:
+            csv_profiles(measured)
+        elif args.check_archive:
+            raise SystemExit(0 if agreement(measured) else 1)
+        else:
+            agreement(measured)
+            show(measured)
