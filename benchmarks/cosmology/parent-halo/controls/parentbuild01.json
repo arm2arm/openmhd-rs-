@@ -1,0 +1,30 @@
+[
+  {
+    "args": [
+      "python3",
+      "-m",
+      "py_compile",
+      "parent_halo.py",
+      "test_parent_halo.py"
+    ],
+    "command_sha256": "cc422af9df684b0546cc67ba6212062c327ff33bcf36450295cfedc53f7e01f7",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:47:38 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "parent_halo.py": "31518a14084135acd2ab3d2a727ac58232d20dd4869ebd017d6fe151c6e5544d",
+      "test_parent_halo.py": "d298dc5e562a6166b6a1fe2417f9e3f5185c16ec482316e9d37d85c77ba7ff40"
+    },
+    "memory": "1Gi",
+    "name": "c1a30-parentbuild01-compile.1",
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Tue Dec 29 11:47:38 PM UTC 2026",
+    "threads": 1
+  }
+]

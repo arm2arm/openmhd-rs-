@@ -1,0 +1,6 @@
+test_incomplete_mapping (__main__.Parent.test_incomplete_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
