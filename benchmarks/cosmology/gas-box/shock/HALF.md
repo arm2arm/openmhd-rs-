@@ -6,7 +6,7 @@ Registered on 29 December 2026, after the failures of the [first](PROTOCOL.md) a
 
 Two remedies were tried with 64³ cells after the second failure. Both runs were trials and count for nothing.
 
-- A changed rule for sites that come close to each other, with the threshold of 0.1 as before: 729 of 268 steps repeated by a = 1.026. It was dropped.
+- A changed rule for sites that come close to each other, with the threshold of 0.1 as before: 729 repeats in 268 steps by a = 1.026. It was dropped.
 - The threshold at **0.5** of the mean mass, and no other change: no step repeated up to a = 1.45, where this was written, and 22% of the cells joined.
   Its total heat at a = 1.2 and 1.35 was seen, 5% and 3% above the reference. Its profiles were not looked at.
 

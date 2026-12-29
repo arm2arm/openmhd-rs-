@@ -1424,6 +1424,11 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   a = 0.461. The group to a = 0.625 failed: at a = 0.569 one of three
   runs needed more than 32 trials. The other two show a first front
   near a = 0.54 on 128 layers, which contradicts an ideal shock.
+  In 3D the [moving mesh of the galaxy program](../benchmarks/cosmology/gas-box/shock/PROTOCOL.md) follows the same kind of
+  collapse against an independent solution. With 64³ cells its heat before the fold is within 0.23% of pure compression,
+  on two clocks. After the fold two registered runs broke down, because
+  [sites ran into each other](../benchmarks/cosmology/gas-box/shock/MERGING.md#result-failed). A
+  [third registration](../benchmarks/cosmology/gas-box/shock/HALF.md) that joins light cells is running.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse
@@ -1561,7 +1566,8 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five
   registered limits at z = 0. Their gas temperatures have not converged.
   The separate [collapse of cold gas to a plane](../benchmarks/cosmology/gas-box/collapse/README.md) failed on Linux
-  until 29 December 2026. It passes with a new mesh motion, which the boxes do not use yet.
+  until 29 December 2026. It passes with a new mesh motion, which new boxes use after a [comparison](../benchmarks/cosmology/gas-box/motion/README.md)
+  at 32³ and 64³. [Cells of similar mass](../benchmarks/cosmology/gas-box/refinement/PROTOCOL.md) are registered as the next step.
 
 ### C3 — Galaxy formation in large-scale structure
 
