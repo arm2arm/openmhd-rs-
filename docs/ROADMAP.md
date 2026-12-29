@@ -338,6 +338,22 @@ at fixed transfers cannot prevent entropy loss in 220 of 256 steps.
 The other 36 admit a different split when considered individually.
 Adiabatic collapse and moving-face energy closure remain open.
 
+**Rotating cloud, [#492](../benchmarks/gravity/ISSUE_492.md), 28 December 2026.**
+The [measured torque split](../benchmarks/gravity/blob-surface/isolated/torque/RESULTS.md)
+attributes most of the field-induced reduction in spin gain to magnetic
+tension on the polar faces. At 16³ the guide case still gained 9.491%
+in specific spin with kinetic kicks. A separate
+[experimental closing kick](../benchmarks/gravity/blob-surface/isolated/projected/RESULTS.md)
+constrained the total work to the potential energy released by the mass
+flux. The magnetic cloud reached 2.566, 3.310 and 3.591 times the mean
+density on 8³, 16³ and 32³ at 64 steps. Entropy increased on all
+1,024 accepted steps across the 20 histories. The largest absolute total
+energy error was below 5.58 × 10⁻¹². The correction changed the sum of
+absolute impulses by 4.65% even at 32³. No outward polar mass was measured.
+Keep this rule experimental. The [boundary work deficit](../benchmarks/gravity/blob-surface/isolated/projected/BOUNDARY.md),
+force convergence, an independent reference, the paper's input choices
+and outflow remain open.
+
 Two unmerged experiments test unmagnetized gas on moving meshes.
 The left panel follows the same ten core owners on a 100-cell product
 mesh, with 25 snapshots per run. Density increased 24.56% from the
@@ -830,7 +846,10 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - Divide the state, the cell measures and the balance of the swept volumes between processes. This is a matter of memory: 256³ still fits on nodes with 512 GB or more by the estimate above, larger meshes do not. Run times depend mostly on the projection solve, which is divided already. The balance needs a different solver, whose sums will probably change the last bits, so it needs its own protocol and validation.
 
 On 26 December the [64³ timing campaign](../benchmarks/m2/shared-solve/README.md#measured-time-for-eight-steps)
-measured 476.1 s on one node and 157.5 s on eight with projection reuse. In 18 runs
+measured 476.1 s on one node and 157.5 s on eight with projection reuse. On 28 December
+the same interval took 376.1 s and 114.1 s, after the processes stopped repeating part of the mesh
+and sweep work and the solve took its directions in single precision. With four processes per
+node and an AVX2 build it takes [325.1 s and 90.4 s](../benchmarks/m2/shared-solve/README.md#fewer-processes-with-more-threads). In 29 runs
 the printed magnetic diagnostics matched across builds and profiles. Checkpoint
 equality holds within each build and profile. The swept-volume graph solve is
 faster but remains replicated, and this 64-plane test uses at most 64 ranks.

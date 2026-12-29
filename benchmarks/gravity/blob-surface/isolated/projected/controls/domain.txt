@@ -1,0 +1,6 @@
+test_domain (__main__.Projection.test_domain) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

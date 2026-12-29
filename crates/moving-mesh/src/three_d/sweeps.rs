@@ -4,6 +4,7 @@ mod distributed;
 mod exact;
 mod lattice;
 mod local;
+mod rows;
 mod sparse;
 use super::moments::Sum;
 use super::{
@@ -382,6 +383,196 @@ fn solve(factor: &[Vec<f64>], mut v: Vec<f64>) -> Result<Vec<f64>, SweepError3> 
     Ok(v)
 }
 
+/// The sum of the defects of connected cells, if it is only rounding.
+fn compatible(
+    anchor: CellId,
+    nodes: impl Iterator<Item = usize> + Clone,
+    defect: &[f64],
+    scales: &[f64],
+) -> Result<f64, SweepError3> {
+    let residual = sum(nodes.clone().map(|i| defect[i]));
+    let bound = (128.0 * f64::EPSILON) * sum(nodes.map(|i| scales[i]));
+    if !residual.is_finite() || !bound.is_finite() {
+        return Err(SweepError3::NonFinite);
+    }
+    if residual.abs() > bound {
+        return Err(SweepError3::IncompatibleComponent {
+            anchor,
+            residual,
+            bound,
+        });
+    }
+    Ok(residual)
+}
+
+/// Volumes of the cells at both ends of a step.
+struct Cells {
+    owners: Vec<CellId>,
+    /// End minus start.
+    change: Vec<f64>,
+    /// Sum of both.
+    scales: Vec<f64>,
+    largest: Vec<f64>,
+    smallest: Vec<f64>,
+}
+
+impl Cells {
+    fn new(start: &ValidatedGeometry3, end: &ValidatedGeometry3) -> Self {
+        let each = |of: fn(f64, f64) -> f64| {
+            let pairs = start.cells().iter().zip(end.cells());
+            pairs.map(|(a, b)| of(a.volume, b.volume)).collect()
+        };
+        Self {
+            owners: start.cells().iter().map(|c| c.generator.id).collect(),
+            change: each(|a, b| b - a),
+            scales: each(|a, b| a + b),
+            largest: each(f64::max),
+            smallest: each(f64::min),
+        }
+    }
+
+    /// Largest defect relative to the volume of its cell.
+    fn worst(&self, defect: &[f64]) -> f64 {
+        defect
+            .iter()
+            .zip(&self.largest)
+            .map(|(r, v)| r.abs() / v)
+            .fold(0.0, f64::max)
+    }
+
+    /// The largest relative remainder if no further solve is due. An error if
+    /// some cell stays open after the last one.
+    fn closed(
+        &self,
+        remainder: &[f64],
+        refine_above: f64,
+        refinements: usize,
+    ) -> Result<Option<f64>, SweepError3> {
+        let mut worst = 0.0_f64;
+        let mut open = None;
+        for (i, r) in remainder.iter().enumerate() {
+            let relative = r.abs() / self.largest[i];
+            if !relative.is_finite() || relative > CLOSURE {
+                open = open.or(Some(SweepError3::UnclosedCell {
+                    owner: self.owners[i],
+                    relative,
+                }));
+            }
+            worst = worst.max(relative);
+        }
+        // A face correction is a small difference of potentials that grow
+        // with the mesh, so the first solve leaves more on larger meshes.
+        // Solve again for the remainder and add it to the faces.
+        if (open.is_none() && worst <= refine_above)
+            || refinements == REFINEMENTS
+            || !worst.is_finite()
+        {
+            return open.map_or(Ok(Some(worst)), Err);
+        }
+        Ok(None)
+    }
+
+    /// Largest correction relative to the smaller volume of its two cells.
+    fn largest_correction(&self, edges: &[Edge], corrections: &[f64]) -> f64 {
+        let relative = |(e, correction): (&Edge, &f64)| {
+            correction.abs() / self.smallest[e.left].min(self.smallest[e.right])
+        };
+        edges
+            .iter()
+            .zip(corrections)
+            .map(relative)
+            .fold(0., f64::max)
+    }
+}
+
+/// Rounded cell volumes need not add up exactly. The grounded solve would
+/// leave the whole excess in one cell, so give each its share.
+fn spread(remainder: &mut [f64]) {
+    let share = sum(remainder.iter().copied()) / remainder.len() as f64;
+    for r in remainder {
+        *r -= share;
+    }
+}
+
+/// Corrections of some edges in their order, and measures of all.
+struct Balance {
+    corrections: Vec<f64>,
+    components: Vec<ComponentSweep3>,
+    max_raw_relative_defect: f64,
+    max_corrected_relative_defect: f64,
+    max_relative_face_correction: f64,
+}
+
+/// Correct all edges of a mesh.
+fn balance_alone<L: Layout>(
+    cells: &Cells,
+    edges: &[Edge],
+    execution: Option<(&Partition, &L)>,
+    refine_above: f64,
+    condition: bool,
+) -> Result<Balance, SweepError3> {
+    let n = cells.owners.len();
+    let mut flux = vec![Sum::default(); n];
+    let mut scales = cells.scales.clone();
+    for e in edges {
+        flux[e.left].add(e.raw);
+        flux[e.right].add(-e.raw);
+        scales[e.left] += e.raw.abs();
+        scales[e.right] += e.raw.abs();
+    }
+    let remaining = |flux: Vec<Sum>| -> Vec<f64> {
+        let pairs = cells.change.iter().zip(flux);
+        pairs.map(|(v, f)| v - f.get()).collect()
+    };
+    let defect = remaining(flux);
+    let max_raw_relative_defect = cells.worst(&defect);
+    let graph_rows = |lambda: &[f64]| {
+        face_rows(
+            edges.len(),
+            |i| edges[i].key.expect("edge of a complete mesh"),
+            execution,
+            |i| {
+                let e = &edges[i];
+                Ok([e.weight * (lambda[e.left] - lambda[e.right])])
+            },
+        )
+    };
+    let owners = &cells.owners;
+    let (lambda, components) = solve_components(owners, &defect, &scales, edges, condition)?;
+    let mut corrections = graph_rows(&lambda)?;
+    let mut refinements = 0;
+    let max_corrected_relative_defect = loop {
+        let mut corrected_flux = vec![Sum::default(); n];
+        for (e, [correction]) in edges.iter().zip(&corrections) {
+            let sweep = e.raw + correction;
+            corrected_flux[e.left].add(sweep);
+            corrected_flux[e.right].add(-sweep);
+        }
+        let mut remainder = remaining(corrected_flux);
+        if let Some(worst) = cells.closed(&remainder, refine_above, refinements)? {
+            break worst;
+        }
+        refinements += 1;
+        if let [_] = components.as_slice() {
+            spread(&mut remainder);
+        }
+        // Only the first solve can report the condition of the graph.
+        let (lambda, _) = solve_components(owners, &remainder, &scales, edges, false)?;
+        for ([total], [more]) in corrections.iter_mut().zip(graph_rows(&lambda)?) {
+            *total += more;
+        }
+    };
+    let corrections = corrections.into_flattened();
+    let max_relative_face_correction = cells.largest_correction(edges, &corrections);
+    Ok(Balance {
+        corrections,
+        components,
+        max_raw_relative_defect,
+        max_corrected_relative_defect,
+        max_relative_face_correction,
+    })
+}
+
 /// Potentials whose differences balance `defect`, and a report of each
 /// component. Its condition estimate needs one more solve and is NaN unless
 /// `condition` asks for it. Without it, cells on a lattice have a faster solve
@@ -431,18 +622,7 @@ fn solve_components(
             current += 1;
         }
         nodes.sort_unstable();
-        let residual = sum(nodes.iter().map(|&i| defect[i]));
-        let bound = (128.0 * f64::EPSILON) * sum(nodes.iter().map(|&i| scales[i]));
-        if !residual.is_finite() || !bound.is_finite() {
-            return Err(SweepError3::NonFinite);
-        }
-        if residual.abs() > bound {
-            return Err(SweepError3::IncompatibleComponent {
-                anchor: owners[anchor],
-                residual,
-                bound,
-            });
-        }
+        let residual = compatible(owners[anchor], nodes.iter().copied(), defect, scales)?;
         let mut cond = 1.0;
         if nodes.len() > 1 {
             // Row of every owner, for those of this component.
@@ -453,7 +633,7 @@ fn solve_components(
             let m = nodes.len() - 1;
             let b: Vec<_> = nodes[1..].iter().map(|&i| defect[i]).collect();
             let quick = match m + 1 == n && m > 127 && !condition {
-                true => lattice::solve(defect, edges)?,
+                true => lattice::solve_edges(defect, edges)?,
                 false => None,
             };
             let (x, norm, row_sums) = if let Some(x) = quick {
@@ -690,32 +870,13 @@ impl SharedSweeps3 {
             }
             Ok(())
         });
-        let owners: Vec<_> = start.cells().iter().map(|c| c.generator.id).collect();
-        let index: BTreeMap<_, _> = owners
+        let cells = Cells::new(start, end);
+        let index: BTreeMap<_, _> = cells
+            .owners
             .iter()
             .copied()
             .enumerate()
             .map(|(i, id)| (id, i))
-            .collect();
-        let n = owners.len();
-        let mut flux = vec![Sum::default(); n];
-        let mut scales: Vec<_> = start
-            .cells()
-            .iter()
-            .zip(end.cells())
-            .map(|(a, b)| a.volume + b.volume)
-            .collect();
-        let volumes: Vec<_> = start
-            .cells()
-            .iter()
-            .zip(end.cells())
-            .map(|(a, b)| b.volume - a.volume)
-            .collect();
-        let cell_scales: Vec<_> = start
-            .cells()
-            .iter()
-            .zip(end.cells())
-            .map(|(a, b)| a.volume.max(b.volume))
             .collect();
         // The edges and the position of each among the faces.
         let local = union.and_then(|faces| {
@@ -738,119 +899,40 @@ impl SharedSweeps3 {
             }
             Ok((faces, rows, edges, positions))
         });
-        let gathered = match (&own, &peers) {
+        let mine = local.as_ref().ok().map(|local| local.2.as_slice());
+        let shared = match (&own, &peers) {
             (Some(own), Some(peers)) => {
-                let edges = local.as_ref().ok().map(|local| local.2.as_slice());
-                Some(gather_edges(&**peers, own, edges))
+                let peers = &**peers;
+                match rows::balance(peers, own, &cells, mine, refine_above) {
+                    Ok(None) => Some(gather_edges(peers, own, mine).and_then(|all| {
+                        let (part, above) = (None::<(&Partition, &L)>, refine_above);
+                        let mut found = balance_alone(&cells, &all, part, above, condition)?;
+                        let corrections = all.iter().zip(found.corrections);
+                        found.corrections = corrections
+                            .filter(|(e, _)| own.contains(&e.left) || own.contains(&e.right))
+                            .map(|(_, correction)| correction)
+                            .collect();
+                        Ok(found)
+                    })),
+                    Ok(Some(found)) => Some(Ok(found)),
+                    Err(error) => Some(Err(error)),
+                }
             }
             _ => None,
         };
-        let (mut faces, rows, mut edges, positions) = local?;
-        if let Some(all) = gathered {
-            edges = all?;
-        }
-        for e in &edges {
-            flux[e.left].add(e.raw);
-            flux[e.right].add(-e.raw);
-            scales[e.left] += e.raw.abs();
-            scales[e.right] += e.raw.abs();
-        }
-        let defect: Vec<_> = volumes.iter().zip(flux).map(|(v, f)| v - f.get()).collect();
-        let max_raw_relative_defect = defect
-            .iter()
-            .zip(&cell_scales)
-            .map(|(r, v)| r.abs() / v)
-            .fold(0.0, f64::max);
-        let graph_rows = |lambda: &[f64]| {
-            face_rows(
-                edges.len(),
-                |i| edges[i].key.expect("edge of a complete mesh"),
-                execution,
-                |i| {
-                    let e = &edges[i];
-                    Ok([e.weight * (lambda[e.left] - lambda[e.right])])
-                },
-            )
+        let (mut faces, rows, edges, positions) = local?;
+        let balance = match shared {
+            Some(found) => found?,
+            None => balance_alone(&cells, &edges, execution, refine_above, condition)?,
         };
-        let (lambda, components) = solve_components(&owners, &defect, &scales, &edges, condition)?;
-        let mut corrections = graph_rows(&lambda)?;
-        let mut refinements = 0;
-        let max_corrected_relative_defect = loop {
-            let mut corrected_flux = vec![Sum::default(); n];
-            for (e, [correction]) in edges.iter().zip(&corrections) {
-                let sweep = e.raw + correction;
-                corrected_flux[e.left].add(sweep);
-                corrected_flux[e.right].add(-sweep);
-            }
-            let mut remainder: Vec<_> = volumes
-                .iter()
-                .zip(corrected_flux)
-                .map(|(v, f)| v - f.get())
-                .collect();
-            let mut worst = 0.0_f64;
-            let mut open = None;
-            for (i, r) in remainder.iter().enumerate() {
-                let relative = r.abs() / cell_scales[i];
-                if !relative.is_finite() || relative > CLOSURE {
-                    open = open.or(Some(SweepError3::UnclosedCell {
-                        owner: owners[i],
-                        relative,
-                    }));
-                }
-                worst = worst.max(relative);
-            }
-            // A face correction is a small difference of potentials that grow
-            // with the mesh, so the first solve leaves more on larger meshes.
-            // Solve again for the remainder and add it to the faces.
-            if (open.is_none() && worst <= refine_above)
-                || refinements == REFINEMENTS
-                || !worst.is_finite()
-            {
-                match open {
-                    Some(error) => return Err(error),
-                    None => break worst,
-                }
-            }
-            refinements += 1;
-            if let [component] = components.as_slice() {
-                // Rounded cell volumes need not add up exactly. The grounded
-                // solve would leave the whole excess in one cell.
-                let share = sum(remainder.iter().copied()) / component.count as f64;
-                for r in &mut remainder {
-                    *r -= share;
-                }
-            }
-            // Only the first solve can report the condition of the graph.
-            let (lambda, _) = solve_components(&owners, &remainder, &scales, &edges, false)?;
-            for ([total], [more]) in corrections.iter_mut().zip(graph_rows(&lambda)?) {
-                *total += more;
-            }
-        };
-        let mut max_relative_face_correction = 0.0_f64;
-        for (e, [correction]) in edges.iter().zip(&corrections) {
-            let volume = start.cells()[e.left]
-                .volume
-                .min(start.cells()[e.right].volume)
-                .min(end.cells()[e.left].volume)
-                .min(end.cells()[e.right].volume);
-            max_relative_face_correction =
-                max_relative_face_correction.max(correction.abs() / volume);
-        }
-        let mine = |e: &Edge| {
-            own.as_ref()
-                .is_none_or(|own| own.contains(&e.left) || own.contains(&e.right))
-        };
-        let kept = edges.iter().zip(corrections).filter(|(e, _)| mine(e));
-        let mut places = positions.into_iter();
-        for (_, [correction]) in kept {
-            let j = places.next().ok_or(SweepError3::ExchangeCatalog)?;
-            faces[j].sweep.correction = correction;
-        }
-        if places.next().is_some() {
+        if balance.corrections.len() != positions.len() {
             return Err(SweepError3::ExchangeCatalog);
         }
+        for (j, correction) in positions.into_iter().zip(balance.corrections) {
+            faces[j].sweep.correction = correction;
+        }
         let corrections = faces.iter().map(|f| f.sweep.correction).collect();
-        let incidence = Incidence::new(rows, corrections, n);
+        let incidence = Incidence::new(rows, corrections, cells.owners.len());
         let endpoint_faces = faces.iter().map(|f| f.sources).collect();
         let faces = faces.into_iter().map(|f| (f.key, f.sweep)).collect();
         Ok(Self {
@@ -858,14 +940,14 @@ impl SharedSweeps3 {
             end_epoch: end.epoch(),
             predictor: new.is_none(),
             faces,
-            owners,
+            owners: cells.owners,
             own,
             incidence,
             endpoint_faces,
-            components,
-            max_raw_relative_defect,
-            max_corrected_relative_defect,
-            max_relative_face_correction,
+            components: balance.components,
+            max_raw_relative_defect: balance.max_raw_relative_defect,
+            max_corrected_relative_defect: balance.max_corrected_relative_defect,
+            max_relative_face_correction: balance.max_relative_face_correction,
         })
     }
 

@@ -7,7 +7,7 @@ use stage::routing::Route;
 
 const COLUMN: u64 = 0x4d33434f4c000001;
 const COMPACT: u64 = 0x4d33434f4c000002;
-type Rows = Vec<BTreeMap<usize, Vec3>>;
+type Rows = Vec<Row<Vec3>>;
 
 /// Only a synchronized step retains the transpose beyond the drift.
 /// Keep the packet fingerprints until the motion exchange also finishes.
@@ -56,7 +56,7 @@ impl Exchange<'_> {
             if self.cells[i] != self.rank && !row.is_empty() {
                 return Err("foreign projection row".into());
             }
-            for (&j, v) in row {
+            for (&j, v) in row.iter() {
                 let &dest = self
                     .cells
                     .get(j)

@@ -1,5 +1,9 @@
 //! Periodic Stokes curl of a shared quadratic face-average potential (F1–F4).
-use super::{cross, sub};
+use super::{
+    cross,
+    row::{Row, union},
+    sub,
+};
 use moving_mesh::parallel::{
     self,
     halo::{FaceHalo, HaloPlan},
@@ -221,7 +225,41 @@ impl SharedFaceCurl3 {
     /// The real-owner interpolation row H, including both restored intercepts.
     /// This includes self-image polygons, whose curl exchanges cancel.
     pub fn face_weights(&self, face: usize) -> Result<BTreeMap<usize, f64>, FitError3> {
-        self.weights_for(face, None)
+        Ok(self.face_row(face)?.into_iter().collect())
+    }
+
+    /// [`Self::face_weights`] as a sorted row.
+    pub(crate) fn face_row(&self, face: usize) -> Result<Row<f64>, FitError3> {
+        if face >= self.mesh.face_count() {
+            return Err(FitError3::InvalidSample);
+        }
+        let sides = self.sides(face)?;
+        let fits = [self.fit(sides[0].0)?, self.fit(sides[1].0)?];
+        let (columns, places) = union(fits.map(|f| &f.owners[..]));
+        let mut sums = vec![0.; columns.len()];
+        let mut w = Vec::new();
+        for ((f, places), (_, basis)) in fits.iter().zip(&places).zip(sides) {
+            w.clear();
+            w.resize(places.len(), 0.);
+            for (r, b) in f.fit.coefficients().iter().zip(basis) {
+                for (w, r) in w.iter_mut().zip(r) {
+                    *w += r * b;
+                }
+            }
+            let base = places[0];
+            sums[base] += 0.5;
+            for (&place, w) in places.iter().zip(&w) {
+                if place != base {
+                    sums[place] += 0.5 * w;
+                    sums[base] -= 0.5 * w;
+                }
+            }
+        }
+        if sums.iter().all(|v| v.is_finite()) {
+            Ok(columns.into_iter().zip(sums).collect())
+        } else {
+            Err(FitError3::NonFinite)
+        }
     }
 
     /// Keep just the requested input columns. A retained intercept
@@ -230,25 +268,26 @@ impl SharedFaceCurl3 {
         &self,
         face: usize,
         columns: Option<&[bool]>,
-    ) -> Result<BTreeMap<usize, f64>, FitError3> {
-        if face >= self.mesh.face_count()
-            || columns.is_some_and(|c| c.len() != self.mesh.cell_count())
-        {
+    ) -> Result<Row<f64>, FitError3> {
+        let Some(columns) = columns else {
+            return self.face_row(face);
+        };
+        if face >= self.mesh.face_count() || columns.len() != self.mesh.cell_count() {
             return Err(FitError3::InvalidSample);
         }
         let mut weights = BTreeMap::<usize, f64>::new();
         for (owner, basis) in self.sides(face)? {
-            if columns.is_some_and(|c| !self.routing_owners(owner).any(|j| c[j])) {
+            if !self.routing_owners(owner).any(|j| columns[j]) {
                 continue;
             }
             let f = self.fit(owner)?;
             let base = f.owners[0];
-            let keep_base = columns.is_none_or(|c| c[base]);
+            let keep_base = columns[base];
             if keep_base {
                 *weights.entry(base).or_default() += 0.5;
             }
             for (j, &source) in f.owners.iter().enumerate() {
-                let keep_source = columns.is_none_or(|c| c[source]);
+                let keep_source = columns[source];
                 if source == base || !(keep_source || keep_base) {
                     continue;
                 }
@@ -268,7 +307,7 @@ impl SharedFaceCurl3 {
             }
         }
         if weights.values().all(|v| v.is_finite()) {
-            Ok(weights)
+            Ok(weights.into())
         } else {
             Err(FitError3::NonFinite)
         }

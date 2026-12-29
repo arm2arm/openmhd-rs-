@@ -1,0 +1,6 @@
+test_step_energy (__main__.Comparison.test_step_energy) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

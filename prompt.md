@@ -4379,8 +4379,74 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 
 ## 2026-12-28
 
+**07:25 UTC · Codex in Orca (user)**
+
+> Continue where you left off. Retry with the same models you were using, including for subagents.
+
+**07:34 UTC · Codex in Orca (user)**
+
+> ok now rerun both simulations with 5x more particles and make a side by side movie, 2x longer evolution
+
 **07:34 UTC · Claude in Orca (user)**
 
 > yes
 
 This answered the offer to open a small pull request with the second wall review.
+
+**07:36 UTC · Codex in Orca (user)**
+
+> do we have multi level adaptive  timesteps ?? use that
+
+**09:05 UTC · Codex in Orca (user)**
+
+> any results?
+
+**09:07 UTC · Codex in Orca (user)**
+
+> ok now publish the new movie and results to blog
+
+**11:37 UTC · Codex in Orca (user)**
+
+> ok now make a PR for the simulations and merge to main when all checks are green
+
+**12:22 UTC · Codex in Orca (user)**
+
+> ok now commit prompt.md to main and delete the merged branch
+
+**15:02 UTC · Claude in Orca (user)**
+
+> Continue where you left off. Retry with the same models you were using, including for subagents.
+
+**15:02 UTC · Codex in Orca (user)**
+
+> work in this issue: https://github.com/arm2arm/openmhd-rs-/issues/492
+
+**16:53 UTC · Codex in Orca (user)**
+
+> ok now make a PR and merge to main when all checks are green
+
+**22:05 UTC · Codex in Orca (user)**
+
+> ok now commit prompt.md to main and delete the merged branch
+
+**22:14 UTC · Codex in Orca (user)**
+
+> ok now which branches are left and can we delete more?
+
+**22:22 UTC · Codex in Orca (user)**
+
+> ok delete the 7 fully merged branches and commit prompt.md to main
+
+**23:19 UTC · Codex in Orca (user)**
+
+> ok now can we delete the other 5 branches that are preserved in other branches
+
+**23:58 UTC · Codex in Orca (user)**
+
+> ok now commit prompt.md to main
+
+## 2026-12-29
+
+**00:05 UTC · Claude in Orca (user)**
+
+> show the final scaling plot once the runs finish

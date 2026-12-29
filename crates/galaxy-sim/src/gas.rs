@@ -731,6 +731,17 @@ impl Gas {
         })
     }
 
+    /// Linear Euler prediction at a moving site using its prepared, limited slopes.
+    /// This excludes external forces. The caller must check positivity before use.
+    pub fn forecast(&self, prepared: &Prepared, cell: usize, dt: f64) -> Primitive {
+        self.predict(
+            &prepared.states[cell],
+            &prepared.slopes[cell],
+            prepared.velocities[cell],
+            dt,
+        )
+    }
+
     /// The state after `dt`, seen from the moving site.
     fn predict(
         &self,

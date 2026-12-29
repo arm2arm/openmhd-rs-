@@ -1,0 +1,83 @@
+{
+  "sph": {
+    "workflow": "isph28-45cbe056fullsph-adaptive.1",
+    "duration_myr": 288.0,
+    "elements": 32000,
+    "frame_count": 193,
+    "synchronizations": 768,
+    "max_relative_mass_drift": 0.0,
+    "angular_momentum_change": -1.154385367652111e-05,
+    "energy_change": 1.2032091531999356e-06,
+    "minimum_pressure": 9.725025256710692,
+    "minimum_mass": 29.514961795429137,
+    "final_mass_change_by_id": 0.0,
+    "final_rms_offset": 0.0,
+    "finest_ticks": 3072,
+    "local_updates": 57891416,
+    "owner_level_changes": 73077,
+    "windows_with_multiple_levels": 768,
+    "populated_windows_by_dt_myr": {
+      "0.375": 768,
+      "0.1875": 768,
+      "0.09375": 768
+    },
+    "average_population_by_dt_myr": {
+      "0.375": 14017.971354166666,
+      "0.1875": 5283.319010416667,
+      "0.09375": 12698.709635416666
+    },
+    "final_half_mass_radius_kpc": 5.438332164220925,
+    "final_ring_kms": 172.39587628517907,
+    "initial_ring_turns": 1.3526965119717604,
+    "total_edges": 0,
+    "min_edges": 0,
+    "max_edges": 0
+  },
+  "lloyd": {
+    "workflow": "isph28-45cbe056fulllloyd-adaptive.1",
+    "duration_myr": 288.0,
+    "elements": 32000,
+    "frame_count": 193,
+    "synchronizations": 768,
+    "max_relative_mass_drift": 2.7977620220553945e-14,
+    "angular_momentum_change": -8.44037934710773e-06,
+    "energy_change": -6.087711403379714e-05,
+    "minimum_pressure": 7.569968148085204,
+    "minimum_mass": 17.023779497010775,
+    "final_mass_change_by_id": 0.07527701019039057,
+    "final_rms_offset": 0.011420962471404193,
+    "finest_ticks": 3096,
+    "local_updates": 48374454,
+    "owner_level_changes": 149752,
+    "windows_with_multiple_levels": 768,
+    "populated_windows_by_dt_myr": {
+      "0.375": 768,
+      "0.1875": 768,
+      "0.09375": 768,
+      "0.046875": 6
+    },
+    "average_population_by_dt_myr": {
+      "0.375": 14447.546875,
+      "0.1875": 10834.920572916666,
+      "0.09375": 6717.51953125,
+      "0.046875": 0.013020833333333334
+    },
+    "final_half_mass_radius_kpc": 5.428147426199658,
+    "final_ring_kms": 172.55684609966826,
+    "initial_ring_turns": 1.3534771595550594,
+    "total_edges": 18391040,
+    "min_edges": 95279,
+    "max_edges": 95312,
+    "max_face_midpoint_distance_difference_kpc": 4.130996837214962e-06
+  },
+  "end": {
+    "annular_tv": 0.014936174742205181,
+    "max_enclosed_difference": 0.008975087788253587,
+    "id_rms_kpc": 0.7811494550874778,
+    "rotation_difference_kms": -0.16096981448919223
+  },
+  "at_144_myr": {
+    "annular_tv": 0.010073255619486401,
+    "max_enclosed_difference": 0.008201418337285861
+  }
+}
