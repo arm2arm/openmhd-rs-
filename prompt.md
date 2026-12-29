@@ -4760,3 +4760,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **22:47 UTC · Claude in Orca (user)**
 
 > look into the shock error once the heat PR is merged
+
+**22:47 UTC · Claude in Orca (user)**
+
+> show me the shock findings before you change the solver
