@@ -1,12 +1,14 @@
 //! A plane wave of cold gas and dark matter that collapses in an expanding box.
 //! See `benchmarks/cosmology/gas-box/shock/PROTOCOL.md`.
 //!
-//! `plane-collapse SIDE FINER RANKS FOLDER`
+//! `plane-collapse SIDE FINER RANKS FOLDER [SCATTER]`
 //!
 //! The box has `SIDE`³ cells and as many particles. All limits of the time step are
 //! divided by `FINER`. `RANKS` threads share the box as processes of a cluster would.
 //! `FOLDER/history.tsv` gets a row for each step. At each epoch `gas-A.tsv` gets the
 //! gas in groups of `SIDE`² / 4 cells along x, and `dark-A.tsv` the layers of particles.
+//! With `SCATTER` the sites of the cells begin at random places up to half that part of
+//! the spacing away from the lattice, along each axis. The gas is the same.
 
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
@@ -43,7 +45,7 @@ fn cold(density: f64) -> f64 {
 }
 
 /// x = q - a sin(2 pi q) / (2 pi) at the start.
-fn start(n: usize) -> Result<(Gas, Vec<Dark>)> {
+fn start(n: usize, scatter: f64) -> Result<(Gas, Vec<Dark>)> {
     let count = n * n * n;
     let lattice = |i: usize, offset: f64| {
         [i % n, i / n % n, i / (n * n)].map(|k| (k as f64 + offset) / n as f64)
@@ -51,17 +53,43 @@ fn start(n: usize) -> Result<(Gas, Vec<Dark>)> {
     let shift = |q: f64| -FIRST / TAU * (TAU * q).sin();
     let speed = |q: f64| FIRST.sqrt() * shift(q);
     let moved = |[x, y, z]: [f64; 3]| BOX.wrap([x + shift(x), y, z]);
-    let sites = (0..count).map(|i| moved(lattice(i, 0.25))).collect();
+    let mut state = 5_u64;
+    let mut away = || {
+        state = state
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        let random = (state >> 33) as f64 / (1_u64 << 31) as f64 - 0.5;
+        scatter * random / n as f64
+    };
+    let sites = (0..count).map(|i| {
+        let [x, y, z] = lattice(i, 0.25);
+        // On the lattice nothing is drawn, and x + 0 is x.
+        moved([x + away(), y + away(), z + away()])
+    });
+    let sites = sites.collect();
     let mut gas = Gas::new(BOX, GAMMA, Motion::Collapsing, sites, |_| Primitive {
         density: 1.0,
         velocity: [0.0; 3],
         pressure: 1.0,
         tracers: [0.0; TRACERS],
     })?;
-    for (i, cell) in gas.cells.iter_mut().enumerate() {
-        let q = lattice(i, 0.25)[0];
+    let density = |q: f64| 1.0 / (1.0 - FIRST * (TAU * q).cos());
+    // Off the lattice a cell holds the density at its centre times its volume.
+    let label = |i: usize| {
+        let x = gas.center(i)[0];
+        (0..60).fold(x, |q, _| x - shift(q))
+    };
+    let filled: Vec<(f64, f64)> = if scatter == 0.0 {
         let mass = PART / count as f64;
-        let heat = cold(1.0 / (1.0 - FIRST * (TAU * q).cos()));
+        (0..count).map(|i| (lattice(i, 0.25)[0], mass)).collect()
+    } else {
+        let row = |i: usize| (label(i), density(label(i)) * gas.mesh.shapes[i].volume);
+        let rows: Vec<_> = (0..count).map(row).collect();
+        let all: f64 = rows.iter().map(|row| row.1).sum();
+        rows.into_iter().map(|(q, m)| (q, m * PART / all)).collect()
+    };
+    for (cell, &(q, mass)) in gas.cells.iter_mut().zip(&filled) {
+        let heat = cold(density(q));
         *cell = Conserved {
             mass,
             momentum: [mass * speed(q), 0.0, 0.0],
@@ -80,7 +108,7 @@ fn start(n: usize) -> Result<(Gas, Vec<Dark>)> {
     Ok((gas, dark.collect()))
 }
 
-fn universe(n: usize, finer: f64) -> Result<Universe> {
+fn universe(n: usize, finer: f64, scatter: f64) -> Result<Universe> {
     let accuracy = Accuracy {
         mesh: (2 * n).max(32),
         softening: 0.04 / n as f64,
@@ -92,7 +120,7 @@ fn universe(n: usize, finer: f64) -> Result<Universe> {
         cool: 2e-4,
     };
     let background = FlatLambdaCdm::new(1.0, 1.0, GRAVITY)?;
-    let (gas, dark) = start(n)?;
+    let (gas, dark) = start(n, scatter)?;
     let Some(peers) = peers::current().filter(|peers| peers.size() > 1) else {
         return Ok(Universe::new(background, accuracy, FIRST, gas, dark)?);
     };
@@ -185,9 +213,10 @@ fn write_dark(path: &Path, mut dark: Vec<Particle>, n: usize) -> Result<()> {
 /// What the ranks put together at an epoch.
 type Shared = Mutex<(Vec<Cell>, Vec<Particle>)>;
 
-fn run(n: usize, finer: f64, folder: &Path, shared: &Shared) -> Result<()> {
+fn run([n, finer, scatter]: [f64; 3], folder: &Path, shared: &Shared) -> Result<()> {
+    let n = n as usize;
     let clock = Instant::now();
-    let mut universe = universe(n, finer)?;
+    let mut universe = universe(n, finer, scatter)?;
     let first = peers::current().is_none_or(|peers| peers.rank() == 0);
     let mut history: Box<dyn Write> = if first {
         Box::new(File::create(folder.join("history.tsv"))?)
@@ -253,14 +282,16 @@ fn run(n: usize, finer: f64, folder: &Path, shared: &Shared) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [side, finer, ranks, folder] = &args[..] else {
-        return Err("expected SIDE FINER RANKS FOLDER".into());
+    let [side, finer, ranks, folder, scatter @ ..] = &args[..] else {
+        return Err("expected SIDE FINER RANKS FOLDER [SCATTER]".into());
     };
-    let (side, finer, ranks) = (side.parse()?, finer.parse()?, ranks.parse()?);
+    let side = side.parse::<usize>()? as f64;
+    let scatter = scatter.first().map_or(Ok(0.0), |x| x.parse())?;
+    let (case, ranks) = ([side, finer.parse()?, scatter], ranks.parse()?);
     let folder = Path::new(folder);
     fs::create_dir_all(folder)?;
     let shared = Shared::default();
-    let work = |_| run(side, finer, folder, &shared).map_err(|error| error.to_string());
+    let work = |_| run(case, folder, &shared).map_err(|error| error.to_string());
     let done = match ranks {
         1 => vec![work(0)],
         _ => peers::local::run(ranks, work),
