@@ -24,6 +24,8 @@ use std::time::Instant;
 mod magnetic;
 #[path = "volume_expansion/measure.rs"]
 mod measure;
+#[path = "volume_expansion/power.rs"]
+mod power;
 #[path = "volume_expansion/sampling.rs"]
 mod sampling;
 #[path = "volume_expansion/sites.rs"]
@@ -177,15 +179,29 @@ impl State {
     // The initial periodic potential vanishes, so the entire initial field
     // is harmonic. The primitive conversion includes its energy exactly once.
     fn seed(setup: Setup, mean_field: Vec3) -> Result<(PeriodicMhd3, Vec<Point>)> {
+        Self::product_seed(setup, mean_field, 3, 0., 0.)
+    }
+
+    fn product_seed(
+        setup: Setup,
+        mean_field: Vec3,
+        nx: usize,
+        ax: f64,
+        phi: f64,
+    ) -> Result<(PeriodicMhd3, Vec<Point>)> {
         let mut sites = Vec::new();
         let mut points = Vec::new();
-        for i in 0..N {
-            let at = [i % 3, i / 3 % 3, i / 9];
+        let n = nx as f64;
+        for i in 0..9 * nx {
+            let at = [i % nx, i / nx % 3, i / (3 * nx)];
             sites.push(Generator3 {
                 id: CellId::new(EntityId::new(1, i as u64)),
-                position: at.map(|j| (j as f64 + 0.5) / 3.),
+                position: from_fn(|k| (at[k] as f64 + 0.5) / [n, 3., 3.][k]),
                 winding: Image3::ZERO,
             });
+        }
+        for i in 0..N {
+            let at = [i % 3, i / 3 % 3, i / 9];
             let mut x = at.map(|j| j as f64 / 3.);
             if setup.offset {
                 x[0] = wrapped(x[0] - 0.06 * (TAU * x[0] - 1.).sin() / TAU);
@@ -210,7 +226,7 @@ impl State {
             boundary: Boundary3::Periodic,
         };
         let s = if setup.offset {
-            (PI / 3.).sin() / (PI / 3.)
+            (PI / n).sin() / (PI / n)
         } else {
             0.
         };
@@ -226,8 +242,8 @@ impl State {
             };
             Ok(CellState3 {
                 conserved: eos.conservative(q)?.map(|x| x * cell.volume),
-                potential: [0.; 3],
-                phi: 0.,
+                potential: [if ax == 0. { 0. } else { ax * sin }, 0., 0.],
+                phi,
             })
         })?;
         Ok((gas, points))
@@ -565,6 +581,10 @@ fn peak_kib() -> Result<usize> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let fields = args.iter().map(String::as_str).collect::<Vec<_>>();
+    if let ["power", rest @ ..] = fields.as_slice() {
+        let case = power::Case::parse(rest)?;
+        return mhd_parallel::with_threads(1, || power::run(case))?;
+    }
     if let ["magnetic", rest @ ..] = fields.as_slice() {
         let case = magnetic::Case::parse(rest)?;
         return mhd_parallel::with_threads(1, || magnetic::run(case))?;
