@@ -1,5 +1,6 @@
 {
   "binaries": {
+    "volume-expansion": "869e26d6efa2a56e0104d5de21646fc40b8aae217b8214c3df3e0f0e39bb49c2",
     "volume-expansion-tests": "f0a162b9df0200c8b301a6fca7dcfe3dde39ecc28c904e29b7af8007636f9764"
   },
   "build_job": "local-cross-musl",
@@ -127,6 +128,74 @@
       "start": "Tue Dec 29 11:38:47 PM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 1
+    },
+    "long-uniform-3-2": {
+      "archived_sha256": "dba5bae1acda5388a8b0f17823f202e63783d2961f53975b0027d51281b49bd7",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "power",
+        "long",
+        "uniform",
+        "3",
+        "2"
+      ],
+      "command_sha256": "770012d0b5e69e74f264181f18d3ef9e399125e4b56e99b9358b99ea3245a826",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:40:39 PM UTC 2026",
+      "group": "powm1first",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "869e26d6efa2a56e0104d5de21646fc40b8aae217b8214c3df3e0f0e39bb49c2"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm1first-long-uniform-3-2.1",
+      "output_sha256": "dba5bae1acda5388a8b0f17823f202e63783d2961f53975b0027d51281b49bd7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:40:38 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "long-uniform-3-4": {
+      "archived_sha256": "b55b834387d79bee7abe9c3df7a1fdb60a06546ef8f33d2b91405bf17b7387bb",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "power",
+        "long",
+        "uniform",
+        "3",
+        "4"
+      ],
+      "command_sha256": "394404ccfc98ce17fcedc3e881c6d935d9a08322d5eb1a42766adf22e966c55d",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:40:48 PM UTC 2026",
+      "group": "powm1first",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "869e26d6efa2a56e0104d5de21646fc40b8aae217b8214c3df3e0f0e39bb49c2"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm1first-long-uniform-3-4.1",
+      "output_sha256": "b55b834387d79bee7abe9c3df7a1fdb60a06546ef8f33d2b91405bf17b7387bb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:40:48 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
     },
     "longitudinal_source": {
       "archived_sha256": "f8c8b56de01a3a1abfe344403e6dfad68fc051df6932b53accef3a90cfd08919",
@@ -487,6 +556,74 @@
       "start": "Tue Dec 29 11:39:10 PM UTC 2026",
       "threads": 1,
       "trailing_lfs_removed": 1
+    },
+    "tree-guide-3-2": {
+      "archived_sha256": "86371c152d429ecc98605bace6f6f168c97a5c209eb643a8f2c8921064fd6904",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "power",
+        "tree",
+        "guide",
+        "3",
+        "2"
+      ],
+      "command_sha256": "4f996f4878e92ad1feca7d3309e78717b06941f5bbdbd01fb8ec67fbcb4a7193",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:41:10 PM UTC 2026",
+      "group": "powm1first",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "869e26d6efa2a56e0104d5de21646fc40b8aae217b8214c3df3e0f0e39bb49c2"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm1first-tree-guide-3-2.1",
+      "output_sha256": "86371c152d429ecc98605bace6f6f168c97a5c209eb643a8f2c8921064fd6904",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:40:50 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "tree-guide-3-4": {
+      "archived_sha256": "66d184e3a228c2057ae82ace5487b16c28e03fb5874615bed403a63f2b1caa67",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "power",
+        "tree",
+        "guide",
+        "3",
+        "4"
+      ],
+      "command_sha256": "55063967a5ec7680496fddd591f202a81180abc525d597d718c81eb71281cc11",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:41:41 PM UTC 2026",
+      "group": "powm1first",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "869e26d6efa2a56e0104d5de21646fc40b8aae217b8214c3df3e0f0e39bb49c2"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm1first-tree-guide-3-4.1",
+      "output_sha256": "66d184e3a228c2057ae82ace5487b16c28e03fb5874615bed403a63f2b1caa67",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:40:43 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
     }
   },
   "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
