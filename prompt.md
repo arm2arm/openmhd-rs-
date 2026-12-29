@@ -4772,3 +4772,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **22:49 UTC · Claude in Orca (user)**
 
 > show me the final 48 pc split at 5 Myr
+
+**22:50 UTC · Claude in Orca (user)**
+
+> show me the heat PR once it's open
