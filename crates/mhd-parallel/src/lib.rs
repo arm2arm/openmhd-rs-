@@ -78,6 +78,28 @@ pub fn map_indexed<T: Send>(
     }
 }
 
+/// Both results, found at the same time by a team and one after the other without one.
+pub fn join<A: Send, B: Send>(
+    a: impl FnOnce() -> A + Send,
+    b: impl FnOnce() -> B + Send,
+) -> (A, B) {
+    if team_size() > 1 {
+        rayon::join(a, b)
+    } else {
+        (a(), b())
+    }
+}
+
+/// Whether `test` holds for every index.
+pub fn all(len: usize, test: impl Fn(usize) -> bool + Sync + Send) -> bool {
+    const PART: usize = 1024;
+    let one = std::num::NonZeroUsize::MIN;
+    let parts = map_indexed(len.div_ceil(PART), one, |part| {
+        (part * PART..len.min((part + 1) * PART)).all(&test)
+    });
+    parts.into_iter().all(|good| good)
+}
+
 /// Turn every value into its result, in input order.
 pub fn map_owned<A: Send, T: Send>(values: Vec<A>, work: impl Fn(A) -> T + Sync + Send) -> Vec<T> {
     if team_size() > 1 {

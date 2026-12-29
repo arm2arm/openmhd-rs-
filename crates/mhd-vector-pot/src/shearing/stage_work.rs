@@ -33,7 +33,8 @@ pub(super) struct StageTrace {
 }
 
 pub(super) struct StageSample<'a> {
-    pub work: &'a mut StageWork,
+    /// Costs a second Riemann solve on most faces.
+    pub work: Option<&'a mut StageWork>,
     pub stage: usize,
     pub trace: Option<&'a mut StageTrace>,
 }
@@ -138,6 +139,21 @@ impl ShearingBox {
         let result = self.observe_step(dt, AverageFlux::Contact, Some(&mut trace));
         *limits = trace.limits;
         result.map(|_| ())
+    }
+
+    /// One step as in [Self::step_trace_contact_dyadic], without its clock and
+    /// without the power accounting. The state is the same bit by bit. `limits` is
+    /// filled as in [Self::step_contact_with_limits]. An error leaves the box unchanged.
+    pub fn step_trace_contact_with_limits(
+        &mut self,
+        dt: f64,
+        limits: &mut [Option<StageLimit>; 3],
+    ) -> Result<(), String> {
+        *limits = [None; 3];
+        let mut trace = StageTrace::default();
+        let result = self.advance(dt, AverageFlux::TraceContact, None, Some(&mut trace));
+        *limits = trace.limits;
+        result
     }
 
     pub(super) fn observe_step(
