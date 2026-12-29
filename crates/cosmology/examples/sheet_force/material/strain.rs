@@ -7,14 +7,28 @@ pub(super) fn speeds(
     drift: f64,
     widths: impl Fn(usize) -> (f64, f64),
 ) -> Result<Vec<f64>> {
-    if n < 3 || !(drift > 0. && drift.is_finite()) {
+    if !(drift > 0. && drift.is_finite()) {
+        return Err("invalid strain stencil or drift".into());
+    }
+    from_velocity(n, |i| {
+        let (h0, h1) = widths(i);
+        (h0, h1, (h0 - h1) / drift)
+    })
+}
+
+/// Take the closing velocity of each layer as given. The quotient of a small
+/// width change and a short drift would amplify the rounding of the positions.
+pub(super) fn from_velocity(
+    n: usize,
+    layer: impl Fn(usize) -> (f64, f64, f64),
+) -> Result<Vec<f64>> {
+    if n < 3 {
         return Err("invalid strain stencil or drift".into());
     }
     let mut rates = Vec::with_capacity(n);
     for i in 0..n {
-        let (h0, h1) = widths(i);
+        let (h0, h1, velocity) = layer(i);
         let mean = 0.5 * (h0 + h1);
-        let velocity = (h0 - h1) / drift;
         let rate = velocity.max(0.) / mean;
         if !(h0 > 0. && h1 > 0. && mean.is_finite() && velocity.is_finite() && rate.is_finite()) {
             return Err("invalid strain interval".into());

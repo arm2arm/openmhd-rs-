@@ -75,3 +75,5 @@ still have local entropy losses and no supported jump measurement.
 The [pre-fold reference](../precursor/RESULTS.md) remains isentropic.
 The [separate strain law](strain/RESULTS.md) completed five cases
 and stopped at the iteration limit in the sixth.
+A [form with closing speeds from the velocities](strain/velocity/RESULTS.md)
+completed all six.

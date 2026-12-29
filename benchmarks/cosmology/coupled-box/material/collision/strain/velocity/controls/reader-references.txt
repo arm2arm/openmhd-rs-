@@ -1,0 +1,6 @@
+test_references (__main__.Velocity.test_references) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
