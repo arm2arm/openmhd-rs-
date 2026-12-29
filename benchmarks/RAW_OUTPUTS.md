@@ -38,6 +38,7 @@ pull request does not need them.
 | [`raw-discs-sheet-cooled.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-sheet-cooled.tar) | 30 | 12.6 |
 | [`raw-discs-sheet-onset.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-sheet-onset.tar) | 120 | 282.4 |
 | [`raw-discs-square-12.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-square-12.tar) | 12 | 49.9 |
+| [`raw-discs-square-18.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-square-18.tar) | 13 | 89.2 |
 | [`raw-discs-square-6.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-discs-square-6.tar) | 12 | 24.3 |
 | [`raw-gravity-blob-surface.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-gravity-blob-surface.tar) | 6 | 21.4 |
 | [`raw-gravity-collapse-radial.tar`](https://github.com/arm2arm/openmhd-rs-/releases/download/roadmap-evidence-2026-12-27/raw-gravity-collapse-radial.tar) | 50 | 51.0 |
