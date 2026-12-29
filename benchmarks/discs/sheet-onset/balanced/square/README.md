@@ -1,7 +1,7 @@
 # Full-width radial comparison
 
-**All twelve runs through Ωt = 6 pass every registered check**, at 16, 32 and 64 samples per unit ([result](#result-through-ωt--6)).
-The stage through 12 is running. The disc is still at the start of the instability. Saturated turbulence remains unmeasured.
+**All twelve runs through Ωt = 12 pass every registered check** ([result](#result-through-ωt--12)). The gas is still collecting into one
+ring. It is not turbulent, and stored energy still pays for the cooling. The last stage, through 18, was submitted on 29 December 2026.
 
 On 27 December 2026 at 10:56 UTC REANA accepted the [first twelve
 histories](launch-6.json) through Ωt = 6. The two gases, two starting
@@ -68,6 +68,36 @@ The table uses cap 1/1024. The stress is weighted by pressure, like the predicti
 - **Budgets.** The largest energy residual is 1.1 × 10⁻⁵ of cooling, against a limit of 0.1.
 - **Not a steady state.** Over [5,6] stored energy supplied 75% of cooling for γ = 2 and 86% for γ = 5/3. The stress is 25% and 14% of the value that balances cooling.
 - **Transverse modes** stay at rounding level, 4.1 × 10⁻¹³ or less, because the seed is axisymmetric.
+
+## Result through Ωt = 12
+
+Read on 29 December 2026 with `python3 -B square.py rows --through 12`. The [full record](through-12.json) has `passed: true` and no failed window at 16, 32
+or 64 samples per unit. Each run repeats its first six units byte for byte. The two 128² runs with cap 1/512 also repeat the earlier square.
+
+| Gas | Grid | Peak column density | Width at half contrast | In cells | Stress over [11,12] |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| γ = 2 | 128² | 3.1735 | 0.4740 | 7.6 | −0.02972 |
+| γ = 2 | 192² | 3.3163 | 0.4442 | 10.7 | −0.03013 |
+| γ = 2 | 256² | 3.3717 | 0.4341 | 13.9 | −0.03027 |
+| γ = 5/3 | 128² | 1.8985 | 0.7149 | 11.4 | −0.01151 |
+| γ = 5/3 | 192² | 1.9326 | 0.6904 | 16.6 | −0.01179 |
+| γ = 5/3 | 256² | 1.9452 | 0.6819 | 21.8 | −0.01189 |
+
+The table uses cap 1/1024.
+
+- **A contracting ring.** The peak rose from 1.03 to 3.4 for γ = 2 and from 1.02 to 1.9 for γ = 5/3. The
+  pressure-weighted stress turned negative after Ωt = 9 for γ = 2 and after Ωt = 10 for γ = 5/3.
+- **Far from a steady state.** Over [11,12] stored energy fell by 3.7 times the cooling for γ = 2 and by 1.6 times for γ = 5/3. A steady disc needs a
+  positive stress of 0.0111 and 0.0200, so the saturated state cannot be compared yet.
+- **Refinement matters now.** For γ = 2 the largest change of the binned density is 0.089 from 128² to 192² and 0.032 from 192² to 256². At Ωt = 6 it was below 1.4 × 10⁻⁴.
+  The change falls with refinement, but the ring is only 14 cells wide at 256².
+- **Time step.** The binned density differs by at most 1.32 × 10⁻⁷ between the two caps. One run, γ = 2 at 256² with cap 1/512, halved its step once near the end.
+- **Budgets.** The largest energy residual is 0.8% of cooling (128², γ = 2), against a limit of 10%. At 256² it is 0.2%.
+- **Transverse modes** grew from 4.1 × 10⁻¹³ to at most 1.9 × 10⁻¹¹. They start from rounding, because the seed is axisymmetric.
+
+On 29 December at 16:01 UTC the [twelve runs through 18](launch-18.json) were submitted with the same program. The protocol stops there.
+
+## Submission of the stage through 12
 
 On 29 December at 12:44 UTC the [twelve runs through 12](launch-12.json) were submitted with the same program. The raw histories are larger than
 100 kB and are not in Git. The [records](rows/provenance.json) hold their digests.

@@ -13,6 +13,10 @@
    "bytes": 1587200,
    "sha256": "05cff1d3b0eb33abdf0157667af8ae016a67150a08161eee6aef965bd4fd8df8"
   },
+  "raw-cosmology-strain-sheet.tar": {
+   "bytes": 73564160,
+   "sha256": "29194710c5ae0e31d2333e58354ced7024036197d250cf80e4d4db8f178645ca"
+  },
   "raw-cosmology-strain-velocity.tar": {
    "bytes": 4249600,
    "sha256": "c0c9401b2eda75206bd20aca83de64d5ab7d15c480b39da53db8ef1b3815e411"
@@ -36,6 +40,10 @@
   "raw-discs-sheet-onset.tar": {
    "bytes": 282449920,
    "sha256": "589f1975793b1e93e0f516e73c2730522b96bed4356377c769bd4e7683a857a3"
+  },
+  "raw-discs-square-12.tar": {
+   "bytes": 49920000,
+   "sha256": "fa338c26abb5fc4afa4a7e35f69173ddb220742e2e081df75f5e4241f212683d"
   },
   "raw-discs-square-6.tar": {
    "bytes": 24340480,
@@ -525,6 +533,61 @@
    "archive": "raw-cosmology-coupled-box.tar",
    "bytes": 2363197,
    "sha256": "2a288d0ea8fea96136c6c6e3ac82775672fdff35f88b72d4e23248f96fec86a1"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-128-384-128.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 6396465,
+   "sha256": "4aeaf15b316a85cec3eb2cad9099b0d0eab2d0279fcf604caa3e6e2beb5c1c38"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-128-384-192.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 8638107,
+   "sha256": "9aa02b3906bb7673524c1b6b544abf5f95f39a0c971435b88b3f39d390ee4d65"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-128-384-98.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 4891240,
+   "sha256": "f5810988de54d585b655238767276513603a5b9b432019eda5726fb08244380c"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-128-768-128.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 12781109,
+   "sha256": "a506c50ededb8bdff6fb630bb09760eb3c64f1e79c0801f081eba841711c9d41"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-128-768-192.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 19240791,
+   "sha256": "d0fb408675d2947b31dc3a9d69a2b350759fd4f081b3fb9565722b73da306e6d"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-128-768-98.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 9770688,
+   "sha256": "aaa64b0a50f62fb22cc0c5b92db110024a08e54d707930ec6e3eb47050af6d9d"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-16-384-98.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 586701,
+   "sha256": "43f00c0c9acdec90423f2d5be1e3a07e3eb3e6d5b0381287781b2444e87faf6f"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-32-384-98.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 1142352,
+   "sha256": "4ba96288c202f9628def4880c5e926760a8ebcb015accc32e9f528067ca82c56"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-64-384-128.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 3090152,
+   "sha256": "db822cc9996e06fedb7bb9ddcb19aa45cf0ebe5199064f6df7ec45061489852a"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-64-384-192.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 4651577,
+   "sha256": "fc94928c678b30a59009eb27eb6979f65d73c4521e0c8f637d34a00d26391dd4"
+  },
+  "benchmarks/cosmology/coupled-box/material/crossing/strain/rows/strain-64-384-98.txt.gz": {
+   "archive": "raw-cosmology-strain-sheet.tar",
+   "bytes": 2362878,
+   "sha256": "5213f1113650d3a05063db26314b87eba1bb95bc0342c72d7c53f74a3664c25d"
   },
   "benchmarks/cosmology/coupled-box/material/precursor/rows/precursor-16-192-48.txt.gz": {
    "archive": "raw-cosmology-coupled-box.tar",
@@ -1281,6 +1344,21 @@
    "bytes": 1585142,
    "sha256": "74f3253647ace7daef9952d27850fd1354d3d8fe9c02c105441c2de1059ca7d1"
   },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-1024-12-128.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 3388006,
+   "sha256": "5a9c8b0448f2043804e469cac5c959f6af90114d4a9230fe97c2a1ef6eb3068c"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-1024-12-192.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 4622184,
+   "sha256": "cbf0735e65648c8f8f5963f97da966670bacce3e3f1818fa39151026240d54f0"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-1024-12-256.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 6287338,
+   "sha256": "5065a235bbc86c3216906f67986bbe904bcb43531a56d56ce83a0b2f0526da01"
+  },
   "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-1024-6-128.txt.gz": {
    "archive": "raw-discs-square-6.tar",
    "bytes": 1661932,
@@ -1295,6 +1373,21 @@
    "archive": "raw-discs-square-6.tar",
    "bytes": 3049240,
    "sha256": "f9c0b8e6c234733c4c4bccba2c35be315d2383476efee5db1db433ff77a12178"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-512-12-128.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 2265707,
+   "sha256": "e5b83e272a51b848eae896e037f52df7724cb36556b6a20206bb859b55b15ddd"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-512-12-192.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 3455667,
+   "sha256": "bf246c957643de7e78bdb216de68d6e4327de3eaa9ec10c20af60bb4ea61594c"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-512-12-256.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 5099420,
+   "sha256": "cc77ae08ae5eef69c86efe2c9264633e0214ec6e48aee3fa65bffd84203578ca"
   },
   "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-512-6-128.txt.gz": {
    "archive": "raw-discs-square-6.tar",
@@ -1311,6 +1404,21 @@
    "bytes": 2444842,
    "sha256": "d97c738c33b034504c36fe9033220a7920e1d35d05495150ee659c246d69c272"
   },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-1024-12-128.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 3363686,
+   "sha256": "ad45c67900e3124d2421cdbdcbcf96ac047a0b0003ea751d6ed0aca9b2316db8"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-1024-12-192.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 4556181,
+   "sha256": "f778814fa88910d07136745e527d4acc4556719e23c887ebf825ceb632b24403"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-1024-12-256.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 6166257,
+   "sha256": "2ee6f17899b840fe6d6240faeb6911b76e550d0f03f66e58e990327e5c663a71"
+  },
   "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-1024-6-128.txt.gz": {
    "archive": "raw-discs-square-6.tar",
    "bytes": 1654045,
@@ -1325,6 +1433,21 @@
    "archive": "raw-discs-square-6.tar",
    "bytes": 3017121,
    "sha256": "97474972ec7f07ca0883c582a476b74c9c5a898200e613f9616e4ccafdd93ca6"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-512-12-128.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 2240916,
+   "sha256": "9d25b3df306f6f27679c5f32e903a32f6489bc47ea5e6c3d15b985d8b2ba5fb4"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-512-12-192.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 3427377,
+   "sha256": "bccd8429bcbe4d54577f6f9c18a3ecfeee2370106a9c08b42c929859c6ca4b62"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-512-12-256.txt.gz": {
+   "archive": "raw-discs-square-12.tar",
+   "bytes": 5036200,
+   "sha256": "4660a6418bfb90de431ee935c095938be42a4926ef32a869025eab3c61bcbf0a"
   },
   "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-512-6-128.txt.gz": {
    "archive": "raw-discs-square-6.tar",

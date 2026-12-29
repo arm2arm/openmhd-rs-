@@ -115,3 +115,5 @@ The [pressure response](iteration/RESULTS.md) grew near the stop.
 A [separate comparison](relaxed/RESULTS.md) reached the endpoint
 with smaller trial gas corrections. It retains the original
 failure here and finds no common entropy jump in the sampled ranges.
+With a [pressure that ignores shared compression](strain/RESULTS.md)
+almost all of the early heating disappears.
