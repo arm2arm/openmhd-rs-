@@ -1,0 +1,132 @@
+[
+  {
+    "args": [
+      "./solver",
+      "dust_flux::tests::dust_flux_is_a_final_opt_in",
+      "--exact",
+      "--nocapture"
+    ],
+    "command_sha256": "356c8303fe137522e6796446a44096cc295885ad6ac07c23affd92df7d744394",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:33:38 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "2d44320aa114a1ff073f2618349c6fa944f4d1ed72cf3e45b29874feeb95937f"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-rust-dust-flux-is-a-final-opt-in.1",
+    "output_sha256": "c626237e7590218847bc4c081a542ba92ce220eb62d5fc324b1c7dc3313d9b1f",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:33:38 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "./solver",
+      "dust_flux::tests::interfaces_and_walls_conserve_every_weight",
+      "--exact",
+      "--nocapture"
+    ],
+    "command_sha256": "ab200faba2c1f04d9f9b3cf6abc3d5a456ee6448f74d860bbc8815a185737fc3",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:33:12 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "2d44320aa114a1ff073f2618349c6fa944f4d1ed72cf3e45b29874feeb95937f"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-rust-interfaces-and-walls-conserve-every-weight.1",
+    "output_sha256": "6598d092e8bef484d0a73c8ae681dd10d9ebc51ab453bc0a2773d2658edb2a48",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:33:12 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "./solver",
+      "dust_flux::tests::invalid_data_and_metadata_leave_no_record",
+      "--exact",
+      "--nocapture"
+    ],
+    "command_sha256": "4711c0fd5f4eb43b233219a17e659f746805da373b17cdc9b47e756d6edc34c9",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:34:00 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "2d44320aa114a1ff073f2618349c6fa944f4d1ed72cf3e45b29874feeb95937f"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-rust-invalid-data-and-metadata-leave-no-record.1",
+    "output_sha256": "72e8ac8d750727065c83ea5be3469e1096229d96bd7fe5352548575bd987e8f0",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:34:00 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "./solver",
+      "dust_flux::tests::root_only_output_and_replay",
+      "--exact",
+      "--nocapture"
+    ],
+    "command_sha256": "720977e6d090fb2c895a04d051d235eff9dcfd8da7f13b992e8fd24c44a9c6d9",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:34:00 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "2d44320aa114a1ff073f2618349c6fa944f4d1ed72cf3e45b29874feeb95937f"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-rust-root-only-output-and-replay.1",
+    "output_sha256": "308b93ad97768e013d7643bc676dfc291d1824a8b0b5cfb9c6f8ce9e81874afd",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:34:00 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "./solver",
+      "dust_flux::tests::vertical_moments_use_grain_velocity",
+      "--exact",
+      "--nocapture"
+    ],
+    "command_sha256": "662774e4effb20d7217ca725880628aaaf8ddb14ae970126da10277a5686e51a",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:34:02 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "solver": "2d44320aa114a1ff073f2618349c6fa944f4d1ed72cf3e45b29874feeb95937f"
+    },
+    "memory": "2Gi",
+    "name": "dct29r1-rust-vertical-moments-use-grain-velocity.1",
+    "output_sha256": "76bbec7cfd1ef081335a0366e5f85a30565c8dfd9093cb53c28efe61d2699b01",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "2147483648"
+    ],
+    "start": "Tue Dec 29 11:34:02 PM UTC 2026",
+    "threads": 1
+  }
+]
