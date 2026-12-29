@@ -4,6 +4,7 @@ use crate::{
     gas::{Conserved, Gas, Motion},
     magnetic::{
         Potential, Toroidal,
+        carried::Carried,
         resolution::{
             Choice, compare, compare_with, locations,
             support::{Support, survey},
@@ -900,6 +901,119 @@ fn settled_restart() {
     drop(s);
     assert!(four(&mut read(&middle)) == last, "the restart differs");
     println!("SAME");
+}
+
+/// The refined galaxy of `settled` carries the field for 5 Myr without feeling it.
+///
+/// Reads refined.bin of a finished run of `settled`, and its last state as last.bin.
+/// Goes on from state.bin and field.bin if they are here. The limits are those of
+/// `benchmarks/galaxy/stellar-winds/magnetic/CARRIED.md`.
+fn carried(kinetic: bool) {
+    const MYR: f64 = 1. / 977.792;
+    let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
+    let wind = kinetic.then(|| Wind::new(0.25, 2.).unwrap());
+    let read = |data: &[u8]| {
+        let stars = Stars::with_wind(SEED, 0.5 / 100_000., wind).unwrap();
+        System::from_bytes(data, Some(stars)).unwrap()
+    };
+    let first = std::fs::read("refined.bin").unwrap();
+    println!("REFINED sha256 {:x}", Sha256::digest(&first));
+    let mut s = read(&first);
+    let start = s.time;
+    let mass = |s: &System| s.totals().gas + s.totals().bodies;
+    let before = mass(&s);
+    let seed = Toroidal::new(9., 0.6, 0.1).unwrap();
+    if let (Ok(state), Ok(field)) = (std::fs::read("state.bin"), std::fs::read("field.bin")) {
+        println!("CONTINUES sha256 {:x}", Sha256::digest(&state));
+        s = read(&state);
+        s.carried = Some(Carried::from_bytes(&field, &state).unwrap());
+    } else {
+        let potential = |x: Vec3| seed.at(x.map(|x| x - 250.)).0;
+        s.carried = Some(Carried::new(&s.gas, potential));
+    }
+    s.finest = Some(Finest {
+        radius: 9.,
+        height: 0.6,
+        volume: (1e-3 * size).powi(3),
+        growth: 0.25,
+    });
+    let clock = std::time::Instant::now();
+    let mut good = true;
+    loop {
+        let field = s.carried.as_ref().unwrap();
+        let sum = field.summary(&s.gas, [250.; 3]);
+        let (b, _) = field.field(&s.gas);
+        // Magnetic energy more than 0.6, 1 and 2 kpc from the plane, and beyond 9 kpc.
+        let part = |far: &dyn Fn(Vec3) -> bool| {
+            let cells = (0..b.len()).filter(|&i| far(s.gas.center(i).map(|x| x - 250.)));
+            let all = cells.map(|i| 0.5 * s.gas.mesh.shapes[i].volume * dot(b[i], b[i]));
+            all.sum::<f64>() / sum.energy
+        };
+        let high = [0.6, 1., 2.].map(|z| part(&|x| x[2].abs() > z));
+        let wide = part(&|x| x[0].hypot(x[1]) > 9.);
+        let change = mass(&s) / before - 1.;
+        println!(
+            "CARRIED {} myr {:.4} cells {} with_field {} energy_J {:.8e} toroidal {:.6} peak_uG {:.6e} \
+             ratio {:.4e} strong {:.4e} gradient_l1 {:.4e} face_l1 {:.4e} failed {} linear {} \
+             high {:.4e} {:.4e} {:.4e} wide {wide:.4e} mass_change {change:.2e} seconds {:.0}",
+            s.steps,
+            (s.time - start) / MYR,
+            s.gas.len(),
+            sum.cells,
+            sum.energy * crate::system::ENERGY,
+            sum.toroidal / sum.energy,
+            sum.peak * tesla() / 1e-10,
+            sum.ratio,
+            sum.strong / sum.energy,
+            sum.divergence[0],
+            sum.divergence[1],
+            sum.failed,
+            field.linear,
+            high[0],
+            high[1],
+            high[2],
+            clock.elapsed().as_secs_f64()
+        );
+        let pass = sum.failed == 0
+            && sum.divergence.iter().all(|d| *d <= 0.1)
+            && sum.strong <= 0.01 * sum.energy
+            && change.abs() < 1e-11;
+        println!("PASS {} {pass}", s.steps);
+        good &= pass;
+        let state = s.to_bytes();
+        for (name, bytes) in [("field", field.to_bytes(&state)), ("state", state)] {
+            std::fs::write(format!("{name}.new"), bytes).unwrap();
+        }
+        std::fs::rename("field.new", "field.bin").unwrap();
+        std::fs::rename("state.new", "state.bin").unwrap();
+        // Beyond this the gas would feel the field.
+        if s.time >= start + 5. * MYR || sum.strong > 0.01 * sum.energy {
+            break;
+        }
+        // As `settled`, which finishes its last four steps with length zero.
+        for _ in 0..4 {
+            s.step(start + 5. * MYR).unwrap();
+        }
+    }
+    // The gas has to end as in the run without a field: all but the version, the region
+    // of small cells, which the older files lack, and the checksum.
+    let (new, old) = (s.to_bytes(), std::fs::read("last.bin").unwrap());
+    let end = new.len() - 64;
+    let same = old.len() == new.len() - 32 && new[8..end] == old[8..end];
+    println!("GAS same {same} sha256 {:x}", Sha256::digest(&new));
+    assert!(good && same);
+}
+
+#[test]
+#[ignore = "carries a field in the thermal galaxy for 5 Myr"]
+fn carried_thermal() {
+    carried(false);
+}
+
+#[test]
+#[ignore = "carries a field in the kinetic galaxy for 5 Myr"]
+fn carried_kinetic() {
+    carried(true);
 }
 
 /// Where the field is lost in the saved states of `settled`. Takes no step. Saves

@@ -1,0 +1,413 @@
+//! A weak magnetic field that the gas carries along. There is no force on the gas.
+//!
+//! The field is the curl of a vector potential A, known at the centres of the cells.
+//! In ideal MHD, gas that is at x after a step and was at X(x) before it has
+//! B(x) = ∇ × (∇X · A(X)). The gradient of any function may be added to A. With
+//! the displacement ξ = X − x and the function −ξ · A(X), this becomes
+//!
+//! A'ᵢ(x) = Aᵢ(X) − Σ ξₖ ∂ₗAₖ(X) ∂ᵢXₗ,
+//!
+//! which is A − ξ × B to first order, the electric field v × B for a time dt. The
+//! plain form ∇X · A(X) multiplies errors of the velocity gradient by A itself, which
+//! is larger than the field times a cell by the size of the field in cells.
+//! Here only derivatives of A enter.
+//!
+//! A(X) comes from a quadratic fit around the centre of the same cell before the step.
+//! The gas moves less than a cell relative to it. Where a split or a merger moves a
+//! centre, the fit gives A at the new one.
+//!
+//! This is a scheme of this project and not the one of Springel, Mayer & Pakmor (2026).
+
+use super::resolution::{quadratic, rings};
+use crate::{
+    gas::{Gas, checked_gradients, sorted},
+    vector::{Vec3, add, dot, norm, scale, shift, sub},
+    voronoi::WALL,
+};
+use rayon::prelude::*;
+use sha2::{Digest, Sha256};
+
+/// Part of the range of a cell and its neighbours by which a value read between
+/// the centres may leave this range. It keeps smooth maxima.
+const SLACK: f64 = 0.05;
+
+/// A cell without a field gets none below this part of the largest potential. The fits
+/// would otherwise carry tiny values one cell farther in every step.
+const LEAST: f64 = 1e-8;
+
+/// Part of the largest potential that may come next to a cell at a wall. Those cells
+/// hold none.
+const WALLED: f64 = 1e-4;
+
+const MAGIC: &[u8; 8] = b"carryA01";
+
+/// The potential at the centre of every cell.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Carried {
+    pub potential: Vec<Vec3>,
+    /// How often a linear fit replaced a quadratic one.
+    pub linear: u64,
+}
+
+/// A around the centre of a cell.
+#[derive(Clone, Copy, Debug)]
+struct Fit {
+    value: Vec3,
+    /// `slopes[k][l]` is ∂ₗAₖ.
+    slopes: [Vec3; 3],
+    /// For each component xx, yy, zz, xy, xz and yz.
+    bends: [[f64; 6]; 3],
+    low: Vec3,
+    high: Vec3,
+    linear: bool,
+}
+
+/// What a step needs to know of the gas and the field before it.
+pub struct Before {
+    centers: Vec<Vec3>,
+    velocities: Vec<Vec3>,
+    /// Velocity gradients.
+    turns: Vec<[Vec3; 3]>,
+    fits: Vec<Option<Box<Fit>>>,
+    least: f64,
+}
+
+/// Sums over the field of all cells.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Summary {
+    pub cells: usize,
+    /// Σ V B² / 2.
+    pub energy: f64,
+    /// The part of `energy` in the component around the z axis.
+    pub toroidal: f64,
+    /// Σ V |B|.
+    pub magnitude: f64,
+    pub peak: f64,
+    /// Largest ratio of magnetic to thermal pressure.
+    pub ratio: f64,
+    /// The part of `energy` in cells whose ratio is above 1/10.
+    pub strong: f64,
+    /// Σ V h |∇·B| / Σ V |B| with a linear fit and with the fluxes through the faces.
+    pub divergence: [f64; 2],
+    /// Cells without a fit. Their field counts as zero.
+    pub failed: usize,
+}
+
+fn turn(gas: &Gas, i: usize) -> [Vec3; 3] {
+    let here = gas.cells[i].velocity();
+    checked_gradients(
+        &gas.mesh,
+        i,
+        here,
+        |j, _| gas.cells[j].velocity(),
+        |n| shift(here, -2.0 * dot(n, here), n),
+    )
+    .unwrap_or([[0.0; 3]; 3])
+}
+
+impl Fit {
+    /// None if the field is zero in the cell and in its neighbours, or at a wall.
+    fn new(gas: &Gas, a: &[Vec3], i: usize) -> Result<Option<Box<Self>>, &'static str> {
+        let (mut low, mut high) = (a[i], a[i]);
+        for &index in gas.mesh.faces_of(i) {
+            let face = &gas.mesh.faces[index as usize];
+            if face.right == WALL {
+                return Ok(None);
+            }
+            let other = if face.left as usize == i {
+                face.right
+            } else {
+                face.left
+            };
+            for k in 0..3 {
+                low[k] = low[k].min(a[other as usize][k]);
+                high[k] = high[k].max(a[other as usize][k]);
+            }
+        }
+        if low == [0.0; 3] && high == [0.0; 3] {
+            return Ok(None);
+        }
+        let h = gas.mesh.shapes[i].volume.cbrt();
+        let origin = gas.center(i);
+        let (owners, _) = rings(gas, i);
+        let place = |j: usize| gas.domain.nearest_image(sub(gas.center(j), origin));
+        let points: Vec<_> = owners.iter().map(|&j| (place(j), a[j])).collect();
+        let mut fit = Self {
+            value: a[i],
+            slopes: [[0.0; 3]; 3],
+            bends: [[0.0; 6]; 3],
+            low,
+            high,
+            linear: false,
+        };
+        let solution = quadratic(&points, h);
+        if let Ok(all) = solution
+            && all.as_flattened().iter().all(|x| x.is_finite())
+        {
+            for k in 0..3 {
+                fit.slopes[k] = std::array::from_fn(|l| all[1 + l][k] / h);
+                fit.bends[k] = std::array::from_fn(|l| all[4 + l][k] / (h * h));
+            }
+        } else {
+            fit.linear = true;
+            let none = |_: Vec3| a[i];
+            fit.slopes = checked_gradients(&gas.mesh, i, a[i], |j, _| a[j], none)
+                .ok_or("a cell has no gradient")?;
+        }
+        Ok(Some(Box::new(fit)))
+    }
+
+    /// The slopes at an offset from the centre.
+    fn slopes(&self, [x, y, z]: Vec3) -> [Vec3; 3] {
+        std::array::from_fn(|k| {
+            let [xx, yy, zz, xy, xz, yz] = self.bends[k];
+            let change = [
+                xx * x + xy * y + xz * z,
+                xy * x + yy * y + yz * z,
+                xz * x + yz * y + zz * z,
+            ];
+            add(self.slopes[k], change)
+        })
+    }
+
+    /// A at an offset from the centre.
+    fn at(&self, offset: Vec3) -> Vec3 {
+        let there = self.slopes(offset);
+        std::array::from_fn(|k| {
+            let mean = scale(0.5, add(self.slopes[k], there[k]));
+            let slack = SLACK * (self.high[k] - self.low[k]);
+            (self.value[k] + dot(mean, offset)).clamp(self.low[k] - slack, self.high[k] + slack)
+        })
+    }
+}
+
+impl Carried {
+    /// Takes A from its value at the centre of every cell.
+    pub fn new(gas: &Gas, potential: impl Fn(Vec3) -> Vec3 + Sync) -> Self {
+        let cells = (0..gas.len()).into_par_iter();
+        Self {
+            potential: cells.map(|i| potential(gas.center(i))).collect(),
+            linear: 0,
+        }
+    }
+
+    pub(crate) fn sort(&mut self, order: &[usize]) {
+        self.potential = sorted(order, &self.potential);
+    }
+
+    /// To be called before the gas moves.
+    pub fn before(&self, gas: &Gas) -> Result<Before, &'static str> {
+        let cells = || (0..gas.len()).into_par_iter();
+        let fits = cells().map(|i| Fit::new(gas, &self.potential, i));
+        let fits = fits.collect::<Result<Vec<_>, _>>()?;
+        let turns = cells().map(|i| match fits[i] {
+            Some(_) => turn(gas, i),
+            None => [[0.0; 3]; 3],
+        });
+        Ok(Before {
+            centers: cells().map(|i| gas.center(i)).collect(),
+            velocities: cells().map(|i| gas.cells[i].velocity()).collect(),
+            turns: turns.collect(),
+            fits,
+            least: LEAST * self.largest(),
+        })
+    }
+
+    /// Follows the same cells through a step of the gas that took the time `dt`.
+    pub fn advance(&mut self, before: &Before, gas: &Gas, dt: f64) -> Result<(), &'static str> {
+        if before.fits.len() != gas.len() || self.potential.len() != gas.len() {
+            return Err("the cells changed during a step");
+        }
+        let identity = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
+        // m n, and v m from the left.
+        let times = |m: &[Vec3; 3], n: &[Vec3; 3]| m.map(|row| left(row, n));
+        let next: Result<Vec<_>, &'static str> = (0..gas.len())
+            .into_par_iter()
+            .map(|i| {
+                let Some(fit) = &before.fits[i] else {
+                    return Ok([0.0; 3]);
+                };
+                let moved = sub(gas.center(i), before.centers[i]);
+                let moved = gas.domain.nearest_image(moved);
+                let (new, old) = (gas.cells[i].velocity(), before.velocities[i]);
+                let (late, early) = (turn(gas, i), &before.turns[i]);
+                // Heun's rule back in time, and its derivative.
+                let first = shift(moved, -dt, new);
+                let there = add(old, early.map(|row| dot(row, first)));
+                let origin = shift(moved, -0.5 * dt, add(new, there));
+                let back: [Vec3; 3] = std::array::from_fn(|k| shift(identity[k], -dt, late[k]));
+                let early = times(early, &back);
+                let map: [Vec3; 3] =
+                    std::array::from_fn(|k| shift(identity[k], -0.5 * dt, add(late[k], early[k])));
+                let way = sub(origin, moved);
+                let along = left(way, &fit.slopes(origin));
+                let a = sub(fit.at(origin), left(along, &map));
+                if !a.iter().all(|x| x.is_finite()) {
+                    return Err("it is not finite");
+                }
+                let faint = fit.value == [0.0; 3] && norm(a) < before.least;
+                Ok(if faint { [0.0; 3] } else { a })
+            })
+            .collect();
+        self.potential = next?;
+        self.count(&before.fits);
+        if self.touches_wall(gas) {
+            return Err("it reaches a wall");
+        }
+        Ok(())
+    }
+
+    fn count(&mut self, fits: &[Option<Box<Fit>>]) {
+        let linear = fits.par_iter().flatten().filter(|fit| fit.linear).count();
+        self.linear += linear as u64;
+    }
+
+    fn largest(&self) -> f64 {
+        let all = self.potential.par_iter().map(|a| norm(*a));
+        all.reduce(|| 0.0, f64::max)
+    }
+
+    fn touches_wall(&self, gas: &Gas) -> bool {
+        let most = WALLED * self.largest();
+        let strong = |cell: u32| norm(self.potential[cell as usize]) > most;
+        let mut walled = vec![false; gas.len()];
+        let faces = gas.mesh.faces.iter();
+        let walls = faces.filter(|face| face.right == WALL);
+        walls.for_each(|face| walled[face.left as usize] = true);
+        gas.mesh.faces.par_iter().any(|face| {
+            face.right != WALL
+                && (walled[face.left as usize] && strong(face.right)
+                    || walled[face.right as usize] && strong(face.left))
+        })
+    }
+
+    /// Reads A at new centres. Each place comes with the old cell that holds it.
+    pub(crate) fn remap(
+        &mut self,
+        gas: &Gas,
+        places: &[(usize, Vec3)],
+    ) -> Result<(), &'static str> {
+        let least = LEAST * self.largest();
+        let rows: Result<Vec<_>, &'static str> = places
+            .par_iter()
+            .map(|&(cell, center)| {
+                let offset = gas.domain.nearest_image(sub(center, gas.center(cell)));
+                if offset == [0.0; 3] {
+                    return Ok((self.potential[cell], false));
+                }
+                Ok(
+                    Fit::new(gas, &self.potential, cell)?.map_or(([0.0; 3], false), |fit| {
+                        let a = fit.at(offset);
+                        let faint = fit.value == [0.0; 3] && norm(a) < least;
+                        (if faint { [0.0; 3] } else { a }, fit.linear)
+                    }),
+                )
+            })
+            .collect();
+        let rows = rows?;
+        self.linear += rows.iter().filter(|row| row.1).count() as u64;
+        self.potential = rows.into_iter().map(|row| row.0).collect();
+        Ok(())
+    }
+
+    /// B in every cell from the same fits, and zero where there is none. Returns the
+    /// number of those cells too.
+    pub fn field(&self, gas: &Gas) -> (Vec<Vec3>, usize) {
+        let all: Vec<_> = (0..gas.len())
+            .into_par_iter()
+            .map(|i| match Fit::new(gas, &self.potential, i) {
+                Ok(None) => ([0.0; 3], false),
+                Ok(Some(fit)) if !fit.linear => {
+                    let [x, y, z] = fit.slopes;
+                    ([z[1] - y[2], x[2] - z[0], y[0] - x[1]], false)
+                }
+                _ => ([0.0; 3], true),
+            })
+            .collect();
+        let failed = all.iter().filter(|row| row.1).count();
+        (all.into_iter().map(|row| row.0).collect(), failed)
+    }
+
+    /// Sums over the field, with the axis through `middle`.
+    pub fn summary(&self, gas: &Gas, middle: Vec3) -> Summary {
+        let (b, failed) = self.field(gas);
+        let mut sum = Summary {
+            failed,
+            ..Summary::default()
+        };
+        let divergence: Vec<_> = (0..gas.len())
+            .into_par_iter()
+            .map(|i| super::resolution::divergence(gas, &b, i))
+            .collect();
+        for (i, (&b, divergence)) in b.iter().zip(divergence).enumerate() {
+            let volume = gas.mesh.shapes[i].volume;
+            for (sum, d) in sum.divergence.iter_mut().zip(divergence) {
+                *sum += volume * volume.cbrt() * d.abs();
+            }
+            if b == [0.0; 3] {
+                continue;
+            }
+            let [x, y, _] = sub(gas.center(i), middle);
+            let around = (x * b[1] - y * b[0]) / x.hypot(y).max(f64::MIN_POSITIVE);
+            let energy = 0.5 * volume * dot(b, b);
+            let ratio = 0.5 * dot(b, b) / gas.primitive(i).pressure;
+            sum.cells += 1;
+            sum.energy += energy;
+            sum.toroidal += 0.5 * volume * around * around;
+            sum.magnitude += volume * norm(b);
+            sum.peak = sum.peak.max(norm(b));
+            sum.ratio = sum.ratio.max(ratio);
+            sum.strong += if ratio > 0.1 { energy } else { 0.0 };
+        }
+        sum.divergence = sum.divergence.map(|d| d / sum.magnitude);
+        sum
+    }
+
+    /// The potential as bytes that belong to one restart file.
+    pub fn to_bytes(&self, state: &[u8]) -> Vec<u8> {
+        let mut out = MAGIC.to_vec();
+        out.extend(Sha256::digest(state));
+        out.extend(self.linear.to_le_bytes());
+        out.extend((self.potential.len() as u64).to_le_bytes());
+        let numbers = self.potential.as_flattened().iter();
+        out.extend(numbers.flat_map(|x| x.to_le_bytes()));
+        let digest = Sha256::digest(&out);
+        out.extend(digest);
+        out
+    }
+
+    /// Reads the potential that was saved with the restart file `state`.
+    pub fn from_bytes(bytes: &[u8], state: &[u8]) -> Result<Self, &'static str> {
+        let body = bytes.len().checked_sub(32).ok_or("the file is too short")?;
+        let (body, digest) = bytes.split_at(body);
+        if Sha256::digest(body).as_slice() != digest || body.len() < 56 || &body[..8] != MAGIC {
+            return Err("the file is damaged or of another kind");
+        }
+        if Sha256::digest(state).as_slice() != &body[8..40] {
+            return Err("the file belongs to another state");
+        }
+        let numbers = body[40..].as_chunks::<8>().0;
+        let count = u64::from_le_bytes(numbers[1]);
+        let values = numbers[2..].iter().map(|x| f64::from_le_bytes(*x));
+        let values: Vec<f64> = values.collect();
+        if body.len() % 8 != 0
+            || count.checked_mul(3) != Some(values.len() as u64)
+            || !values.iter().all(|x| x.is_finite())
+        {
+            return Err("the file has no valid potential");
+        }
+        Ok(Self {
+            potential: values.as_chunks().0.to_vec(),
+            linear: u64::from_le_bytes(numbers[0]),
+        })
+    }
+}
+
+/// v m: the sum over the rows of m times the components of v.
+fn left(v: Vec3, m: &[Vec3; 3]) -> Vec3 {
+    let first = shift(scale(v[0], m[0]), v[1], m[1]);
+    shift(first, v[2], m[2])
+}
+
+#[cfg(test)]
+mod tests;

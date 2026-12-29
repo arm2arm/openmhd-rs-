@@ -1,0 +1,37 @@
+nnew006.nnew
+Tue Dec 29 12:12:32 UTC 2026
+e16b979e811812e30c8a3b932869a1dfc75d99409e732c39568af8d0789040e6  disc
+
+running 1 test
+test models::graded::readiness::frame::carried_thermal ... REFINED sha256 35a1b7dd41237d21e6fa324ff3c91970dd0e8d0f8bd8fa50543ff3447a04d169
+CARRIED 306 myr 0.0000 cells 3308042 with_field 2509685 energy_J 6.76322768e43 toroidal 0.998321 peak_uG 9.962440e-2 ratio 2.2223e-4 strong 0.0000e0 gradient_l1 2.5777e-2 face_l1 2.7128e-2 failed 0 linear 0 high 6.0362e-5 0.0000e0 0.0000e0 wide 8.0299e-34 mass_change 0.00e0 seconds 8
+PASS 306 true
+CARRIED 310 myr 0.8822 cells 3349311 with_field 2805286 energy_J 6.87159582e43 toroidal 0.997713 peak_uG 1.024374e-1 ratio 1.5201e-3 strong 0.0000e0 gradient_l1 2.4484e-2 face_l1 2.5893e-2 failed 0 linear 0 high 6.9859e-5 3.1193e-9 1.1182e-15 wide 8.8501e-24 mass_change -3.55e-15 seconds 552
+PASS 310 true
+CARRIED 314 myr 1.6373 cells 3399778 with_field 2871276 energy_J 6.98820210e43 toroidal 0.995686 peak_uG 1.059366e-1 ratio 2.2717e-3 strong 0.0000e0 gradient_l1 2.5228e-2 face_l1 2.6761e-2 failed 0 linear 0 high 1.4381e-4 8.6728e-8 3.9157e-13 wide 4.9574e-22 mass_change -5.33e-15 seconds 1057
+PASS 314 true
+CARRIED 318 myr 2.1606 cells 3449266 with_field 2925890 energy_J 7.09146524e43 toroidal 0.993214 peak_uG 1.495942e-1 ratio 5.0424e-3 strong 0.0000e0 gradient_l1 2.6026e-2 face_l1 2.7638e-2 failed 0 linear 0 high 2.1579e-4 3.6682e-7 5.8199e-12 wide 4.2223e-21 mass_change -7.77e-15 seconds 1568
+PASS 318 true
+CARRIED 322 myr 2.6104 cells 3497221 with_field 2977340 energy_J 7.20065506e43 toroidal 0.990232 peak_uG 1.830996e-1 ratio 7.7263e-3 strong 0.0000e0 gradient_l1 2.6769e-2 face_l1 2.8415e-2 failed 0 linear 0 high 2.8890e-4 9.2687e-7 6.0174e-11 wide 2.1514e-20 mass_change -5.55e-15 seconds 2007
+PASS 322 true
+CARRIED 326 myr 3.0073 cells 3543193 with_field 3025549 energy_J 7.32029816e43 toroidal 0.986712 peak_uG 2.635609e-1 ratio 9.5657e-3 strong 0.0000e0 gradient_l1 2.7475e-2 face_l1 2.9145e-2 failed 0 linear 0 high 3.7825e-4 2.0022e-6 2.0016e-10 wide 7.6060e-20 mass_change -9.88e-15 seconds 2369
+PASS 326 true
+CARRIED 330 myr 3.3710 cells 3587001 with_field 3070864 energy_J 7.45369299e43 toroidal 0.982547 peak_uG 3.295401e-1 ratio 1.6091e-2 strong 0.0000e0 gradient_l1 2.8176e-2 face_l1 2.9859e-2 failed 0 linear 0 high 4.5183e-4 3.0959e-6 6.0249e-10 wide 2.1152e-19 mass_change -1.05e-14 seconds 2725
+PASS 330 true
+CARRIED 334 myr 3.7016 cells 3629014 with_field 3113516 energy_J 7.59669916e43 toroidal 0.977854 peak_uG 4.299801e-1 ratio 2.7092e-2 strong 0.0000e0 gradient_l1 2.8870e-2 face_l1 3.0594e-2 failed 0 linear 0 high 5.2348e-4 4.9123e-6 7.9689e-10 wide 4.8799e-19 mass_change -1.19e-14 seconds 3087
+PASS 334 true
+CARRIED 338 myr 4.0622 cells 3670743 with_field 3156492 energy_J 7.77374026e43 toroidal 0.971992 peak_uG 5.077994e-1 ratio 2.1414e-2 strong 0.0000e0 gradient_l1 2.9728e-2 face_l1 3.1497e-2 failed 0 linear 0 high 6.0203e-4 6.9550e-6 1.4354e-9 wide 1.1740e-18 mass_change -1.37e-14 seconds 3456
+PASS 338 true
+CARRIED 342 myr 4.4313 cells 3713304 with_field 3199502 energy_J 7.97639890e43 toroidal 0.965209 peak_uG 4.976132e-1 ratio 2.4577e-2 strong 0.0000e0 gradient_l1 3.0771e-2 face_l1 3.2521e-2 failed 0 linear 0 high 7.0398e-4 9.5936e-6 2.7834e-9 wide 2.6365e-18 mass_change -1.38e-14 seconds 3864
+PASS 342 true
+CARRIED 346 myr 4.7668 cells 3755349 with_field 3241906 energy_J 8.17490615e43 toroidal 0.958649 peak_uG 5.405370e-1 ratio 2.8442e-2 strong 0.0000e0 gradient_l1 3.1670e-2 face_l1 3.3537e-2 failed 0 linear 0 high 7.7308e-4 1.2407e-5 4.2902e-9 wide 5.1600e-18 mass_change -1.12e-14 seconds 4249
+PASS 346 true
+CARRIED 350 myr 5.0000 cells 3795397 with_field 3282060 energy_J 8.32201224e43 toroidal 0.953842 peak_uG 6.435180e-1 ratio 4.1962e-2 strong 0.0000e0 gradient_l1 3.2353e-2 face_l1 3.4229e-2 failed 0 linear 0 high 7.9802e-4 1.4693e-5 6.8939e-9 wide 8.2490e-18 mass_change -1.48e-14 seconds 4554
+PASS 350 true
+GAS same true sha256 68d2d01af203d15285af027052d534f9b36a17cd1daee887f43d206a20dc7c75
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 55 filtered out; finished in 4589.06s
+
+COMPLETE 0
+Tue Dec 29 13:29:02 UTC 2026

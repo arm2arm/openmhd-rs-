@@ -12,6 +12,7 @@ pub mod wind;
 use crate::{
     gas::{Conserved, ENTROPY, Gas, GasError, OWED, least, sorted},
     holes::{Holes, Meal},
+    magnetic::carried::Carried,
     vector::{Vec3, add, dot, norm, scale, shift, sub},
 };
 use cosmology::{Matter, isolated_own_pull};
@@ -225,6 +226,8 @@ pub enum SystemError {
     Box,
     /// Splitting did not come to an end.
     Refinement,
+    /// The carried magnetic field cannot be followed.
+    Field(&'static str),
 }
 
 impl std::fmt::Display for SystemError {
@@ -235,6 +238,7 @@ impl std::fmt::Display for SystemError {
             Self::Gravity(error) => write!(formatter, "gravity: {error}"),
             Self::Box => write!(formatter, "all sides must be of one kind"),
             Self::Refinement => write!(formatter, "cells keep splitting"),
+            Self::Field(error) => write!(formatter, "magnetic field: {error}"),
         }
     }
 }
@@ -285,6 +289,9 @@ pub struct System {
     pub gas: Gas,
     /// Used when cells split and merge. Restart files hold it.
     pub finest: Option<Finest>,
+    /// A magnetic field that the gas carries along without feeling it. Not part of the
+    /// restart file, see [`Carried::to_bytes`]. For one process.
+    pub carried: Option<Carried>,
     /// Identity of each gas cell.
     pub names: Vec<u64>,
     /// Read them with [`System::bodies`].
@@ -403,6 +410,7 @@ impl System {
             stars,
             gas,
             finest: None,
+            carried: None,
             names,
             bodies,
             time: 0.0,
@@ -701,6 +709,9 @@ impl System {
             wind.credits_j = sorted(&order, &wind.credits_j);
         }
         self.pull = sorted(&order, &self.pull);
+        if let Some(carried) = &mut self.carried {
+            carried.sort(&order);
+        }
         self.unite()?;
         if self.deal.end < self.bodies.len() {
             self.redeal()?;
@@ -712,6 +723,9 @@ impl System {
     fn flow(&mut self, whole: f64) -> Result<(), SystemError> {
         if current().is_none_or(|peers| peers.size() == 1) {
             return self.flow_here(whole);
+        }
+        if self.carried.is_some() {
+            return Err(SystemError::Field("it needs a single process"));
         }
         self.gas = noted("gas divide", || self.gas.divide())?;
         let done = self.flow_here(whole);
@@ -729,6 +743,8 @@ impl System {
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
+            let before = self.carried.as_ref().map(|field| field.before(&self.gas));
+            let before = before.transpose().map_err(SystemError::Field)?;
             let lags = match self.gas.step(&prepared, dt) {
                 Ok(moved) => moved.lags,
                 Err(error) => {
@@ -747,6 +763,10 @@ impl System {
                 cell.tracers[OWED] += dot(lags[place], pull[name]);
                 settle(floor, cell);
             });
+            if let (Some(field), Some(before)) = (&mut self.carried, &before) {
+                noted("magnetic field", || field.advance(before, &self.gas, dt))
+                    .map_err(SystemError::Field)?;
+            }
             left = if count == 1.0 { 0.0 } else { left - dt };
             part = 1.0;
         }
@@ -881,6 +901,9 @@ impl System {
 
     /// Moves all matter by `place` and changes its velocity by `speed`. The box stays.
     pub fn displace(&mut self, place: Vec3, speed: Vec3) -> Result<(), SystemError> {
+        if self.carried.is_some() {
+            return Err(SystemError::Field("displace the matter before it"));
+        }
         for site in &mut self.gas.sites {
             *site = add(*site, place);
         }
@@ -1145,6 +1168,17 @@ impl System {
         self.ledger.merged += gone.iter().filter(|gone| **gone).count() as u64;
         if let (Some(wind), Some(pending)) = (self.wind_mut(), pending) {
             wind.credits_j = pending;
+        }
+        if let Some(field) = &mut self.carried {
+            // The old cell from which each new one takes the potential.
+            let source = (0..count).filter(|&cell| !gone[cell]);
+            let source = source.chain(added.iter().map(|(cell, ..)| *cell));
+            let centers = kept.iter().zip(&next.shapes);
+            let centers = centers.map(|(site, shape)| add(*site, shape.center));
+            let places: Vec<_> = source.zip(centers).collect();
+            field
+                .remap(&self.gas, &places)
+                .map_err(SystemError::Field)?;
         }
         self.names = names;
         self.gas.sites = kept;

@@ -18,6 +18,18 @@ pub mod support;
 /// carry the RHSs through each Householder reflection. This diagnostic
 /// does not certify the interval QR or construct an adjoint for M2d.
 pub fn interior_curl(points: &[(Vec3, Vec3)], h: f64) -> Result<Vec3, &'static str> {
+    let solution = quadratic(points, h)?;
+    let [dx, dy, dz] = [solution[1], solution[2], solution[3]];
+    let curl = scale(1. / h, [dy[2] - dz[1], dz[0] - dx[2], dx[1] - dy[0]]);
+    curl.iter()
+        .all(|x| x.is_finite())
+        .then_some(curl)
+        .ok_or("nonfinite curl")
+}
+
+/// The fit itself, in units of `h`: the value, the three slopes, the second
+/// derivatives xx, yy and zz, and the mixed ones xy, xz and yz.
+pub(super) fn quadratic(points: &[(Vec3, Vec3)], h: f64) -> Result<[[f64; 3]; 10], &'static str> {
     if points.len() < 12 || !h.is_finite() || h <= 0.0 {
         return Err("insufficient quadratic support");
     }
@@ -74,12 +86,7 @@ pub fn interior_curl(points: &[(Vec3, Vec3)], h: f64) -> Result<Vec3, &'static s
             solution[k][j] = (m[k][10 + j] - tail) / m[k][k];
         }
     }
-    let [dx, dy, dz] = [solution[1], solution[2], solution[3]];
-    let curl = scale(1. / h, [dy[2] - dz[1], dz[0] - dx[2], dx[1] - dy[0]]);
-    curl.iter()
-        .all(|x| x.is_finite())
-        .then_some(curl)
-        .ok_or("nonfinite curl")
+    Ok(solution)
 }
 
 /// Independent spatial checks of B. The first is a fresh linear fit,
@@ -127,6 +134,32 @@ fn reconstruct(
     choice: Choice,
 ) -> Result<Vec3, &'static str> {
     let h = gas.mesh.shapes[i].volume.cbrt();
+    let origin = gas.center(i);
+    let (mut owners, wall) = rings(gas, i);
+    if choice == Choice::Wide {
+        beside(gas, i, &mut owners);
+    }
+    if owners.iter().all(|&j| samples[j].a == [0.; 3]) {
+        return Ok([0.; 3]);
+    }
+    if wall {
+        return Err("nonzero stencil reaches wall");
+    }
+    if owners.len() > 256 {
+        return Err("stencil exceeds capacity");
+    }
+    owners.sort_unstable_by_key(|&j| samples[j].id);
+    let points: Vec<_> = owners
+        .iter()
+        .map(|&j| (sub(gas.center(j), origin), samples[j].a))
+        .collect();
+    interior_curl(&points, h)
+}
+
+/// The cell and two rings of neighbours, up to four times the cube root of its volume
+/// away, in ascending order. Also whether the cell touches a wall.
+pub(super) fn rings(gas: &Gas, i: usize) -> (Vec<usize>, bool) {
+    let h = gas.mesh.shapes[i].volume.cbrt();
     let mut owners = Vec::with_capacity(256);
     let mut wall = false;
     owners.push(i);
@@ -154,25 +187,9 @@ fn reconstruct(
     let origin = gas.center(i);
     owners.sort_unstable();
     owners.dedup();
-    owners.retain(|&j| norm(sub(gas.center(j), origin)) <= 4. * h);
-    if choice == Choice::Wide {
-        beside(gas, i, &mut owners);
-    }
-    if owners.iter().all(|&j| samples[j].a == [0.; 3]) {
-        return Ok([0.; 3]);
-    }
-    if wall {
-        return Err("nonzero stencil reaches wall");
-    }
-    if owners.len() > 256 {
-        return Err("stencil exceeds capacity");
-    }
-    owners.sort_unstable_by_key(|&j| samples[j].id);
-    let points: Vec<_> = owners
-        .iter()
-        .map(|&j| (sub(gas.center(j), origin), samples[j].a))
-        .collect();
-    interior_curl(&points, h)
+    let away = |j: usize| gas.domain.nearest_image(sub(gas.center(j), origin));
+    owners.retain(|&j| norm(away(j)) <= 4. * h);
+    (owners, wall)
 }
 
 /// Adds the cells of [`Choice::Wide`] around a flat cell. Four steps from cell to
