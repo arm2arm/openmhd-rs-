@@ -15,7 +15,11 @@ fn a_run_keeps_its_mesh_motion() {
     // Runs from before the file existed used the older motion.
     assert!(keep("gas-flow", true));
     assert!(!keep("gas", true));
-    for (kind, other) in [("gas", "gas-flow"), ("gas-flow", "gas")] {
+    for (kind, other) in [
+        ("gas", "gas-flow"),
+        ("gas-flow", "gas"),
+        ("gas-angled", "gas"),
+    ] {
         assert!(keep(kind, false));
         assert!(keep(kind, true));
         assert!(!keep(other, true));

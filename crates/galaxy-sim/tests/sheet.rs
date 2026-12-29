@@ -124,25 +124,29 @@ fn collapse(start: Start, motion: Motion) -> Result<End, String> {
     })
 }
 
-fn check(start: Start, limit: f64) {
-    let end = collapse(start, Motion::Collapsing).unwrap();
+fn check(start: Start, motion: Motion, limit: f64) {
+    let end = collapse(start, motion).unwrap();
     let End { steps, refused, .. } = end;
     let error = end.heat / HEAT - 1.0;
-    println!("heat {error:+.1e}, {steps} steps, {refused} refused");
+    println!("{motion:?}: heat {error:+.1e}, {steps} steps, {refused} refused");
     assert!(error.abs() < limit, "heat {error:+.1e}");
     assert!(refused * 5 < steps, "{refused} of {steps} steps refused");
 }
 
 #[test]
 fn cold_gas_falls_onto_a_plane() {
-    check(LATTICE, 0.08);
+    for motion in [Motion::Collapsing, Motion::Angled] {
+        check(LATTICE, motion, 0.08);
+    }
 }
 
 #[test]
 #[cfg_attr(debug_assertions, ignore = "takes a minute: run with --release")]
 fn more_layers_give_a_better_heat() {
     let layers = 128;
-    check(Start { layers, ..LATTICE }, 0.02);
+    for motion in [Motion::Collapsing, Motion::Angled] {
+        check(Start { layers, ..LATTICE }, motion, 0.02);
+    }
 }
 
 /// Prints the table in the README there.
@@ -179,7 +183,7 @@ fn survey() {
     let fastest = 0.5 / TAU.powi(2);
     println!("layers wide noise sound first | motion: heat error, hottest, steps, refused");
     for start in cases {
-        for motion in [Motion::Flow, Motion::Collapsing] {
+        for motion in [Motion::Flow, Motion::Collapsing, Motion::Angled] {
             let end = match collapse(start, motion) {
                 Ok(end) => format!(
                     "{:+.1}% {:.1} {} {}",
