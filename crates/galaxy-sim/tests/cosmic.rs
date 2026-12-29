@@ -206,6 +206,9 @@ fn zeldovich_wave_collapses() {
         |q| speed(first, q),
         |q| density(first, q),
     );
+    // The cells become a hundred times wider than thick. With `Motion::Flow` this
+    // test runs into cells without mass, see benchmarks/cosmology/gas-box/collapse.
+    universe.gas.motion = Motion::Collapsing;
     let begin = universe.energy();
     let origin = |a: f64, x: f64| {
         let mut q = x;
@@ -254,6 +257,9 @@ fn zeldovich_wave_collapses() {
     assert!(dark <= 0.01 && gas <= 0.02 && mass <= 0.03);
     assert!(warm.abs() <= 0.1);
     assert!((open / now.kinetic).abs() <= 0.02 && drift <= 1e-6);
+    // From reference.py there, which solves the same in one dimension.
+    let heat = now.thermal / 1.051e-3 - 1.0;
+    assert!(heat.abs() <= 0.15, "heat {heat:.2e}");
 }
 
 #[test]

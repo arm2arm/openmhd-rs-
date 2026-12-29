@@ -25,6 +25,24 @@ fn sites(count: usize, domain: Domain) -> Vec<Vec3> {
     (0..count).map(&mut place).collect()
 }
 
+/// 10 x 10 columns of cells about six times as wide as thick, a little out of place.
+fn layers(count: usize, domain: Domain) -> Vec<Vec3> {
+    let noise = sites(count, domain);
+    let place = |(i, noise): (usize, &Vec3)| {
+        let at = |k: usize, n: usize, axis: usize| {
+            let moved = 0.2 * (noise[axis] / domain.width[axis] - 0.5);
+            domain.width[axis] * (k as f64 + 0.5 + moved) / n as f64
+        };
+        let high = count / 100;
+        [
+            at(i % 10, 10, 0),
+            at(i / 10 % 10, 10, 1),
+            at(i / 100, high, 2),
+        ]
+    };
+    noise.iter().enumerate().map(place).collect()
+}
+
 /// A blast into cold gas that moves fast, at the side of the clump.
 fn blast(domain: Domain) -> impl Fn(Vec3) -> Primitive + Sync + Clone {
     move |x: Vec3| {
@@ -42,13 +60,11 @@ fn blast(domain: Domain) -> impl Fn(Vec3) -> Primitive + Sync + Clone {
 fn compare(domain: Domain, motion: Motion, floor: [f64; 2], faint: f64) {
     let count = 6000;
     let begin = || {
-        let mut gas = Gas::new(
-            domain,
-            5.0 / 3.0,
-            motion,
-            sites(count, domain),
-            blast(domain),
-        );
+        let sites = match motion {
+            Motion::Collapsing => layers(count, domain),
+            _ => sites(count, domain),
+        };
+        let mut gas = Gas::new(domain, 5.0 / 3.0, motion, sites, blast(domain));
         let gas = gas.as_mut().unwrap();
         gas.floor = floor;
         if faint > 0.0 {
@@ -146,6 +162,11 @@ fn walls_and_a_floor() {
 #[test]
 fn cells_at_rest_and_entropy() {
     compare(Domain::cube(1.0, true), Motion::Fixed, [0.0; 2], 0.1);
+}
+
+#[test]
+fn flat_cells() {
+    compare(Domain::cube(1.0, true), Motion::Collapsing, [0.0; 2], 0.1);
 }
 
 #[test]
