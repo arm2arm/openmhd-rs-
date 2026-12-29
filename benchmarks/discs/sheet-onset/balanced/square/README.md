@@ -31,3 +31,12 @@ the exact checkpoint bytes.
 Differences use finer minus coarser for scalar measurements and
 absolute values in 64 equal profile bins. A numerical failure returns
 1. Invalid evidence returns 2. Either holds the next group.
+
+## Two histories submitted again
+
+On 29 December 2026 ten of the twelve histories had finished with status 0. The two at 256² with
+cap 1/512 never started. REANA still listed them as pending two days after submission. They were
+submitted again at 10:51 UTC with the same program, command, container and resources
+under [new names](resubmission-6.json). This was recorded before either replacement
+produced output and before the reader opened any of the other ten. The original launch record stays unchanged. The reader will accept
+these two replacement names and no others. All other checks and limits stay as registered.
