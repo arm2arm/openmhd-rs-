@@ -4752,3 +4752,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **22:20 UTC · Claude in Orca (user)**
 
 > open the heat PR once both 48 pc runs pass
+
+**22:22 UTC · Claude in Orca (user)**
+
+> merge the heat PR once its checks pass
