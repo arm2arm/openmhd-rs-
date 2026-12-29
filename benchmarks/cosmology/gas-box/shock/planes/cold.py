@@ -51,6 +51,8 @@ def measure(layers, n, budget):
 
 def audit(file, law, n, rate):
     raw = file.read_bytes()
+    job = json.loads((HERE / "provenance.json").read_bytes())["runs"][file.stem]
+    require(sha256(raw).hexdigest() == job["output_sha256"], "changed output " + file.stem)
     lines = iter(raw.decode().splitlines())
     require(next(lines) == f"PLANE_V1 {law} {n} {rate}", "identity")
     profiles, failures, budgets, before = {}, [], {}, {}
