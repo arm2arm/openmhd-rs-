@@ -36,6 +36,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > did you push implementation to GITHUB?
 
+
+
 ## 2026-11-04
 
 **07:09:39 · Codex CLI**
@@ -109,6 +111,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **14:22:36 · Codex CLI**
 
 > on what test or task are you working?
+
+
 
 ## 2026-11-05
 
@@ -192,6 +196,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > how long will take this run ?
 
+
+
 ## 2026-11-06
 
 **00:23:24 · Codex CLI**
@@ -205,6 +211,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **02:35:14 · Codex CLI**
 
 > any estimages on finishing?
+
+
 
 ## 2026-11-08
 
@@ -357,6 +365,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > ok make bug reports on steps  and continue  devs tomorrow
 
+
+
 ## 2026-11-09
 
 **06:23:39 · Codex CLI**
@@ -477,6 +487,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > continue untill M0 and M1 are finished, for tests and long runs use reana, keep going untill all gates for M1 and M0 are over and closed. we need the solution, think deep
 
+
+
 ## 2026-11-10
 
 **06:17:21 · Codex CLI**
@@ -523,6 +535,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > ok keep running, we will wait till tomorrow.
 
+
+
 ## 2026-11-11
 
 **11:44:27 · Codex CLI**
@@ -541,11 +555,15 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > ok
 
+
+
 ## 2026-11-12
 
 **11:25:02 · Claude Code**
 
 > pause implementation we will continue next week
+
+
 
 ## 2026-11-13
 
@@ -601,17 +619,23 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > go over full code make review looks like code is very slow it is not able to make tests N256 in reasonable time. speed up and optimize the code.
 
+
+
 ## 2026-11-14
 
 **03:36:00 · Claude Code**
 
 > /rate-limit-options
 
+
+
 ## 2026-11-16
 
 **16:43:30 · Claude Code**
 
 > continue
+
+
 
 ## 2026-11-17
 
@@ -639,6 +663,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > continue
 
+
+
 ## 2026-11-18
 
 **08:46:06 · Claude Code**
@@ -664,6 +690,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **18:20:33 · Claude Code**
 
 > check are failing?
+
+
 
 ## 2026-11-19
 
@@ -699,6 +727,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > resume campaign B;
 
+
+
 ## 2026-11-20
 
 **22:05:24 · Claude Code**
@@ -717,6 +747,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > /rate-limit-options
 
+
+
 ## 2026-11-21
 
 **01:52:24 · Orca**
@@ -734,6 +766,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:32:34 · Orca**
 
 > you can open as many agents as u can to solve the goal
+
+
 
 ## 2026-11-22
 
@@ -761,6 +795,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > there are so many agents working,  review
 
+
+
 ## 2026-11-23
 
 **00:30:41 · Orca**
@@ -786,6 +822,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **15:51:31 · Orca**
 
 > can we close this worktree?
+
+
 
 ## 2026-11-24
 
@@ -896,6 +934,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > ok go 1,2,3,4
 
+
+
 ## 2026-11-25
 
 **07:48:22 · Orca**
@@ -935,6 +975,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:08:24 · Orca**
 
 > what is the current status?
+
+
 
 ## 2026-11-26
 
@@ -983,6 +1025,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **17:11:19 · Orca**
 
 > ok go agead and do M2b , also any plots done show them
+
+
 
 ## 2026-11-27
 
@@ -1116,6 +1160,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > make it solution: https://github.com/arm2arm/openmhd-rs-/blob/main/docs/ROADMAP.md  Dynamic 3D tessellation and mesh point motion; ensure oriented shared-face consistency.
 
+
+
 ## 2026-11-28
 
 **00:22:02 · Orca**
@@ -1224,6 +1270,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > Yes, continue with MIT
 
+
+
 ## 2026-11-29
 
 **08:50:07 · Orca**
@@ -1275,6 +1323,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **22:40:18 · Orca**
 
 > hiw dar are u with goal?
+
+
 
 ## 2026-11-30
 
@@ -1347,6 +1397,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > The second AI finished its review of issue #9. It verified all five REANA continuations and 20 strict F01 passes, including all eight deforming-mesh comparisons. The four fixed or rigid Cartesian cases passed the separate roundoff diagnostic. Their largest centered divergence was 0.527% of the allowed bound. REANA evidence · Roundoff results
 > The reviewer recommends qualifying prescribed periodic F01 transport under the separate roundoff rule for those four cases. Their original strict-decrease failures remain on record. Before launching the 144 staged F02 cases, we need to record that qualification decision and confirm geometric conservation for the moving stages. Issue #9
 
+
+
 ## 2026-12-01
 
 **06:44:11 · Claude Code**
@@ -1370,6 +1422,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:30:21 · Orca (logged)**
 
 > #72 is merged
+
+
 
 ## 2026-12-02
 
@@ -1506,6 +1560,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > show status of all developments
 
+
+
 ## 2026-12-03
 
 **07:36:37 · Orca**
@@ -1543,6 +1599,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **21:21:53 · Orca (logged)**
 
 > can u parallize and prioritize speed up: Speed up Voronoi tessellation first.
+
+
 
 ## 2026-12-04
 
@@ -1730,6 +1788,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > pilot*       up 7-00:00:00      1   drng [internal compute node]
 > [administrator shell prompt redacted]
 
+
+
 ## 2026-12-05
 
 **17:45:55 · Orca (recorded)**
@@ -1751,6 +1811,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:56:06 · Orca (recorded)**
 
 > we have now [internal compute node] node aswell why jobs are not starting there?
+
+
 
 ## 2026-12-06
 
@@ -1790,6 +1852,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > resolution of gravity and simulation is degrading that the constant timesteping is involved,  we require adaptive multi timesteping,  is it still in planning to develop?
 
+
+
 ## 2026-12-07
 
 **21:15:00 · Orca (dispatched to Claude Code)**
@@ -1808,6 +1872,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:50:00 · Orca (owner decision relayed to Claude Code on the preconditioner study)**
 
 > The owner chose A. Close (d) with the study in PR #80, then move engineering to (b), the faster certified event path, once the jittered fixed reruns are launched. Do not start the GenEO track or change the curl operator.
+
+
 
 ## 2026-12-08
 
@@ -1973,6 +2039,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > Put the diagnosis in the final C03 report next to the failure; the verdict is unchanged. Rules as before: don't touch GitHub issues, and don't merge.
 
+
+
 ## 2026-12-09
 
 **12:44:41 · Orca (owner decision relayed to Claude Code; time recorded when filed)**
@@ -2009,6 +2077,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - No limit or threshold changes.
 > - Branch from current main.
 > - You own the PR until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report with the PR link and head commit.
+
+
 
 ## 2026-12-10
 
@@ -2359,6 +2429,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > can u wait for the Newton jobs and check both endpoints when they finish?
 
+
+
 ## 2026-12-11
 
 **00:41:15 · Codex (user, in this session)**
@@ -2681,6 +2753,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > So how is the full implementation progressing? Have we achieved our goals? if not go ahead with our best  plan
 
+
+
 ## 2026-12-13
 
 **00:02:21 · Codex (user, in this session, approximate UTC)**
@@ -2841,6 +2915,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > We have so many branches in the project. Do we need them, or can you reduce and remove most of them?
 
+
+
 ## 2026-12-14
 
 **00:03:00 · Codex (user, in this session, approximate UTC)**
@@ -2882,6 +2958,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:58:10 · Codex (user, in this session, approximate UTC)**
 
 > show full progress how much left to reach goal?
+
+
 
 ## 2026-12-15
 
@@ -2946,6 +3024,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > show progress of all devs
 
+
+
 ## 2026-12-16
 
 **11:39:44 · Codex (user decision, in this session, approximate UTC)**
@@ -2970,6 +3050,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > ## Knowledge graph and update my blog page ? [https://arm2arm.github.io/openmhd-rs/knowledge-graph/](https://arm2arm.github.io/openmhd-rs/knowledge-graph/)
 
+
+
 ## 2026-12-17
 
 **01:21:02 · Codex (user, in this session, approximate UTC)**
@@ -2980,11 +3062,15 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > ok keep going until M3 is green, optimize the repeated magnetic reconstruction and use REANA for tests until nnewl2 is back
 
+
+
 ## 2026-12-19
 
 **22:48:50 · Codex (user, in this session, approximate UTC)**
 
 > do not forget we have now new paper commits, analyze and develop them as well
+
+
 
 ## 2026-12-20
 
@@ -3157,6 +3243,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > can we run 128^3 box 50 Mpc/h dm only simulation on 780 mpi cores?
 
+
+
 ## 2026-12-21
 
 **00:08:05 · Codex (owner message, approximate UTC)**
@@ -3253,6 +3341,8 @@ Question 1 asked to push, open and merge the M2 curl guard and M3 owner-demand b
 **23:33:00 · Claude Code (user, in this session, approximate UTC)**
 
 > what is the progress of development?
+
+
 
 ## 2026-12-22
 
@@ -3412,6 +3502,8 @@ This answered the request to approve the 64³ C02 wave runs, about four nodes fo
 
 > /goal finalize milestones
 
+
+
 ## 2026-12-23
 
 **04:53:04 · Claude Code (Orca resume prompt, in this session)**
@@ -3453,6 +3545,8 @@ These answer three questions: merge PRs #371 and #373–#375, close F01 with its
 **22:35:00 · Claude Code (user, in this session, approximate UTC)**
 
 > what are you doing
+
+
 
 ## 2026-12-24
 
@@ -3695,6 +3789,8 @@ This answered three questions: merge PRs #392–#395, use the star formation thr
 **23:56:00 · Claude Code (user, in this session, approximate UTC)**
 
 > can u implement blackhole physics in code , with feedback and bondy-hoyle physics and same algorithms described  in https://arxiv.org/abs/0712.3289 and https://arxiv.org/abs/0907.1608, plan deep as mile stones then implemet in parallel
+
+
 
 ## 2026-12-25
 
@@ -4048,6 +4144,8 @@ This followed the first film of a barred galaxy without and with a black hole.
 
 > ok fix scalability from 1 to 96 mpi tasks
 
+
+
 ## 2026-12-26
 
 **08:52 UTC · Codex in Orca (user)**
@@ -4365,9 +4463,29 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 
 > show me the run without merging results
 
+**21:51 UTC · Claude in Orca (user)**
+
+> in parallel session  check the full status of the paper
+
+**21:54 UTC · Claude in Orca (user)**
+
+> yes, write v25 with the GADGET-4 result and new counts
+
 **22:02 UTC · Claude in Orca (user)**
 
 > show me which cells go wrong without merging
+
+**22:27 UTC · Claude in Orca (user)**
+
+> before continuing show last version of paper
+
+**22:31 UTC · Claude in Orca (user)**
+
+> i don't see bar orbiral analysis cgapter/section
+
+**22:34 UTC · Claude in Orca (user)**
+
+> A nice image with multiple panels, with and without BH runs, would be a good addition.
 
 **22:51 UTC · Claude in Orca (user)**
 
@@ -4393,13 +4511,65 @@ In answer to "Shall I build it?", about the version where whole columns move tog
 
 > yes
 
+**07:25 UTC · Codex in Orca (user)**
+
+> Continue where you left off. Retry with the same models you were using, including for subagents.
+
+**07:34 UTC · Codex in Orca (user)**
+
+> ok now rerun both simulations with 5x more particles and make a side by side movie, 2x longer evolution
+
+**07:34 UTC · Claude in Orca (user)**
+
+> yes
+
+This answered the offer to open a small pull request with the second wall review.
+
+**07:36 UTC · Codex in Orca (user)**
+
+> do we have multi level adaptive  timesteps ?? use that
+
 **07:43 UTC · Claude in Orca (user)**
 
 > show me the longer column run results
 
+**09:05 UTC · Codex in Orca (user)**
+
+> any results?
+
+**09:05 UTC · Claude in Orca (user)**
+
+About the leftover checkout and branch of the wall review:
+
+> good delete them
+
+**09:06 UTC · Claude in Orca (user)**
+
+> anything else to cleanup?
+
+**09:07 UTC · Codex in Orca (user)**
+
+> ok now publish the new movie and results to blog
+
+**09:07 UTC · Claude in Orca (user)**
+
+In answer to the offer to delete everything in the "Safe to delete" table:
+
+> yes
+
+**09:09 UTC · Claude in Orca (user)**
+
+In answer to the offer to push the isolated galaxy and Evrard work as backup branches, without merging:
+
+> yes
+
 **11:35 UTC · Claude in Orca (user)**
 
 > yes, let the gas settle first and rebuild the mesh
+
+**11:37 UTC · Codex in Orca (user)**
+
+> ok now make a PR for the simulations and merge to main when all checks are green
 
 **11:49 UTC · Claude in Orca (user)**
 
@@ -4413,6 +4583,82 @@ In answer to "Shall I build it?", about the version where whole columns move tog
 
 > show me the 48 pc thermal results after 5 million years
 
+**12:22 UTC · Codex in Orca (user)**
+
+> ok now commit prompt.md to main and delete the merged branch
+
 **15:00 UTC · Claude in Orca (user)**
 
 > show me the 48 pc results with the fix
+
+**15:02 UTC · Claude in Orca (user)**
+
+> Continue where you left off. Retry with the same models you were using, including for subagents.
+
+**15:02 UTC · Codex in Orca (user)**
+
+> work in this issue: https://github.com/arm2arm/openmhd-rs-/issues/492
+
+**16:53 UTC · Codex in Orca (user)**
+
+> ok now make a PR and merge to main when all checks are green
+
+**22:05 UTC · Codex in Orca (user)**
+
+> ok now commit prompt.md to main and delete the merged branch
+
+**22:05 UTC · Claude in Orca (user)**
+
+In answer to the offer to back up two more local branches the same way:
+
+> yes
+
+**22:08 UTC · Claude in Orca (user)**
+
+> yes, I deleted them in Orca
+
+**22:08 UTC · Claude in Orca (user)**
+
+> yes, back up the unsaved files
+
+**22:12 UTC · Claude in Orca (user)**
+
+> yes, push the two PDF reports too
+
+**22:12 UTC · Claude in Orca (user)**
+
+> delete the c03-driver-review and opus-disc checkouts
+
+**22:13 UTC · Claude in Orca (user)**
+
+> check gas-blob-movie results and delete the checkout
+
+**22:14 UTC · Codex in Orca (user)**
+
+> ok now which branches are left and can we delete more?
+
+**22:22 UTC · Codex in Orca (user)**
+
+> ok delete the 7 fully merged branches and commit prompt.md to main
+
+**23:19 UTC · Codex in Orca (user)**
+
+> ok now can we delete the other 5 branches that are preserved in other branches
+
+**23:58 UTC · Codex in Orca (user)**
+
+> ok now commit prompt.md to main
+
+## 2026-12-29
+
+**00:05 UTC · Claude in Orca (user)**
+
+> show the final scaling plot once the runs finish
+
+**11:31 UTC · Claude in Orca (user)**
+
+> what is the development now?
+
+**11:34 UTC · Claude in Orca (user)**
+
+> yes, record the 48 pc result and open the PR

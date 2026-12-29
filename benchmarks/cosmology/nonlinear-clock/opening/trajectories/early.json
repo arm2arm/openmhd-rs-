@@ -1,0 +1,139 @@
+{
+  "angles": {
+    "t000": "0",
+    "t015": "0.15",
+    "t030": "0.30",
+    "t050": "0.50",
+    "t070": "0.70"
+  },
+  "binary": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9",
+  "checks": {
+    "direct-s1_momentum": true,
+    "t000-s1_momentum": true,
+    "t015-s1_momentum": true,
+    "t030-s1_momentum": true,
+    "t050-s1_momentum": true,
+    "t070-s1_momentum": true
+  },
+  "controls_passed": true,
+  "drift": {
+    "direct-s1": 2.0304592061203602e-19,
+    "t000-s1": 2.0953831376071535e-19,
+    "t015-s1": 2.0953831376071535e-19,
+    "t030-s1": 2.0953831376071535e-19,
+    "t050-s1": 2.0953831376071535e-19,
+    "t070-s1": 2.0953831376071535e-19
+  },
+  "endpoints": {
+    "direct-s1": "6988a477d551a7b9a5dbee07367c321381abcec7831f4345e15128d001b22217",
+    "t000-s1": "d9b02aa57e2e58a1d03264e952c46e9bf825b34835a094644a4f4a687a85422b",
+    "t015-s1": "d9b02aa57e2e58a1d03264e952c46e9bf825b34835a094644a4f4a687a85422b",
+    "t030-s1": "d9b02aa57e2e58a1d03264e952c46e9bf825b34835a094644a4f4a687a85422b",
+    "t050-s1": "d9b02aa57e2e58a1d03264e952c46e9bf825b34835a094644a4f4a687a85422b",
+    "t070-s1": "d9b02aa57e2e58a1d03264e952c46e9bf825b34835a094644a4f4a687a85422b"
+  },
+  "finite_minus_open": {
+    "t015": {
+      "position": {
+        "changed": 0,
+        "maximum": 0.0,
+        "rms": 0.0,
+        "scaled": 0.0
+      },
+      "velocity": {
+        "changed": 0,
+        "maximum": 0.0,
+        "rms": 0.0,
+        "scaled": 0.0
+      }
+    },
+    "t030": {
+      "position": {
+        "changed": 0,
+        "maximum": 0.0,
+        "rms": 0.0,
+        "scaled": 0.0
+      },
+      "velocity": {
+        "changed": 0,
+        "maximum": 0.0,
+        "rms": 0.0,
+        "scaled": 0.0
+      }
+    },
+    "t050": {
+      "position": {
+        "changed": 0,
+        "maximum": 0.0,
+        "rms": 0.0,
+        "scaled": 0.0
+      },
+      "velocity": {
+        "changed": 0,
+        "maximum": 0.0,
+        "rms": 0.0,
+        "scaled": 0.0
+      }
+    },
+    "t070": {
+      "position": {
+        "changed": 0,
+        "maximum": 0.0,
+        "rms": 0.0,
+        "scaled": 0.0
+      },
+      "velocity": {
+        "changed": 0,
+        "maximum": 0.0,
+        "rms": 0.0,
+        "scaled": 0.0
+      }
+    }
+  },
+  "initial": "71350b163cbacd16bf781e880135b5d0ab139e1904e261db83fadb72fe8768d9",
+  "open_minus_direct": {
+    "position": {
+      "changed": 0,
+      "maximum": 0.0,
+      "rms": 0.0,
+      "scaled": 0.0
+    },
+    "velocity": {
+      "changed": 84,
+      "maximum": 1.4210854715202004e-14,
+      "rms": 4.5090597201583176e-17,
+      "scaled": 6.212919220115793e-19
+    }
+  },
+  "prerequisites": {
+    "controls": "55f0b1375e1af6f4ca5533ec50bbb31eb729c669a7c5732a69ae23ec99e9a823",
+    "static": "6c88295ac516202e9ed5a7972e9d006830e4fff7162da33c8b5e94cd69b3e21c",
+    "trajectories": "c8274ff842ded21ed73e3988a649f30f93b43275d819e008b41fc4d68785fc58"
+  },
+  "schema": "openmhd-c1-opening-trajectories-v1",
+  "stage": "early",
+  "trends": {
+    "order": [
+      "t070",
+      "t050",
+      "t030",
+      "t015"
+    ],
+    "position": {
+      "changes": [
+        "tie",
+        "tie",
+        "tie"
+      ],
+      "strictly_decreasing": false
+    },
+    "velocity": {
+      "changes": [
+        "tie",
+        "tie",
+        "tie"
+      ],
+      "strictly_decreasing": false
+    }
+  }
+}

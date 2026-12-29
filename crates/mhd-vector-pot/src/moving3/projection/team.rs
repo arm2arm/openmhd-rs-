@@ -9,7 +9,11 @@
 //! Results do not depend on the number of processes or threads. Rows are
 //! grouped in blocks that never cross a plane, block sums are added in block
 //! order, and each Fourier line is transformed alone.
+//!
+//! The directions use the product in single precision ([`light`]). The
+//! accepted residual comes from the complete product.
 use super::*;
+use light::{Light, Single, Triple};
 use one_pass::{Block, Private, block_rows};
 use parallel::peers::{self, Peers};
 use std::ops::Range;
@@ -68,11 +72,40 @@ fn within(list: &[u32], range: &Range<usize>) -> Range<usize> {
     at(range.start)..at(range.end)
 }
 
-#[derive(Default)]
-struct Workspace {
+struct Workspace<T> {
     /// All cells. Only owned and imported entries are current.
-    x: Vec<Vec3>,
-    private: Vec<Private>,
+    x: Vec<T>,
+    private: Vec<Private<T>>,
+}
+
+impl<T: Triple> Workspace<T> {
+    fn new(cells: usize, blocks: &[Block]) -> Mutex<Self> {
+        Mutex::new(Self {
+            x: vec![T::default(); cells],
+            private: blocks.iter().map(Block::private).collect(),
+        })
+    }
+}
+
+/// The owned blocks in single precision.
+struct LightBlocks {
+    unit: f64,
+    blocks: Vec<Light>,
+    workspace: Mutex<Workspace<Single>>,
+}
+
+impl LightBlocks {
+    /// `None` if the diagonal is out of range, for every process alike.
+    fn new(screen: &ScreenedCurl, blocks: &[Block]) -> Option<Self> {
+        let unit = Light::unit(screen)?;
+        Some(Self {
+            unit,
+            blocks: parallel::map_indexed(blocks.len(), NonZeroUsize::MIN, |k| {
+                Light::new(&blocks[k], &screen.volumes, unit)
+            }),
+            workspace: Workspace::new(screen.rows.len(), blocks),
+        })
+    }
 }
 
 pub(super) struct Share {
@@ -94,7 +127,8 @@ pub(super) struct Share {
     /// its message, or `size` plus an owned block and a slot.
     merge: Vec<(u32, u32)>,
     merge_ends: Vec<usize>,
-    workspace: Mutex<Workspace>,
+    workspace: Mutex<Workspace<Vec3>>,
+    light: Option<LightBlocks>,
     lattice: Option<lattice::Lattice>,
 }
 
@@ -200,10 +234,8 @@ impl Share {
             rank,
             size,
             owned: own.collect(),
-            workspace: Mutex::new(Workspace {
-                x: vec![[0.; 3]; count],
-                private: blocks.iter().map(Block::private).collect(),
-            }),
+            workspace: Workspace::new(count, &blocks),
+            light: LightBlocks::new(screen, &blocks),
             blocks,
             block_counts: (0..size).map(|r| owner_blocks(r).len()).collect(),
             exports,
@@ -290,6 +322,83 @@ impl<'a> Team<'a> {
         })
     }
 
+    /// Add the screen to the column sums of the own cell `k`.
+    fn screened(&self, p: &[Vec3], k: usize, sum: Vec3) -> Vec3 {
+        let cell = self.share.cells[self.share.rank].start + k;
+        self.screen.screened_value(p[k], cell, sum)
+    }
+
+    /// Cᵀ V C for the own cells. `start` gives the input of an own cell, `run`
+    /// the part of one block, and `finish` the output from the column sums.
+    fn normal<T: Triple>(
+        &self,
+        workspace: &Mutex<Workspace<T>>,
+        kernel: &'static str,
+        start: impl Fn(usize) -> T + Sync + Send,
+        run: impl Fn(usize, &[T], &mut Private<T>) + Sync + Send,
+        finish: impl Fn(usize, Vec3) -> Vec3 + Sync + Send,
+        out: &mut [Vec3],
+    ) -> Result<()> {
+        let share = &*self.share;
+        let own = share.cells[share.rank].clone();
+        // Every product overwrites the current values, also after a panic.
+        let mut guard = workspace.lock().unwrap_or_else(|e| e.into_inner());
+        let Workspace { x, private } = &mut *guard;
+        parallel::fill_indexed(&mut x[own.clone()], VECTOR_GRAIN, start);
+        if share.size > 1 {
+            let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
+                T::write(share.exports[r].iter().map(|&j| x[j as usize]))
+            });
+            let counts: Vec<_> = share.imports.iter().map(|l| T::words(l.len())).collect();
+            let found = self.swap(kernel, sent, &counts)?;
+            // The cells of the processes follow each other.
+            let (mut rest, mut parts) = (&mut x[..], Vec::with_capacity(share.size));
+            for (r, cells) in share.cells.iter().enumerate() {
+                let (part, more) = rest.split_at_mut(cells.len());
+                rest = more;
+                if !share.imports[r].is_empty() {
+                    parts.push((r, part));
+                }
+            }
+            parallel::update_indexed(&mut parts, NonZeroUsize::MIN, |_, (r, part)| {
+                for (at, &j) in share.imports[*r].iter().enumerate() {
+                    part[j as usize - share.cells[*r].start] = T::read(&found[*r], at);
+                }
+            });
+        }
+        let x: &[T] = x;
+        parallel::update_indexed(private, NonZeroUsize::MIN, |k, part| run(k, x, part));
+        let private: &[Private<T>] = private;
+        let returned = if share.size > 1 {
+            let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
+                let list = &share.foreign[r];
+                let mut sums = Vec::with_capacity(list.iter().map(|(_, s)| s.len()).sum());
+                for (k, slots) in list {
+                    sums.extend_from_slice(private[*k].sums(slots.clone()));
+                }
+                T::write(sums.into_iter())
+            });
+            let counts: Vec<_> = share.returned.iter().map(|&n| T::words(n)).collect();
+            self.swap(kernel, sent, &counts)?
+        } else {
+            Vec::new()
+        };
+        parallel::fill_indexed(out, CELL_GRAIN, |k| {
+            let begin = k.checked_sub(1).map_or(0, |i| share.merge_ends[i]);
+            let parts = &share.merge[begin..share.merge_ends[k]];
+            let sum = parts.iter().fold([0.; 3], |sum, &(source, place)| {
+                let (source, place) = (source as usize, place as usize);
+                let value = match source.checked_sub(share.size) {
+                    Some(block) => private[block].sum(place),
+                    None => T::read(&returned[source], place),
+                };
+                add(sum, value.wide())
+            });
+            finish(k, sum)
+        });
+        Ok(())
+    }
+
     fn swap(
         &self,
         kernel: &'static str,
@@ -369,82 +478,50 @@ impl Normal for Team<'_> {
         }))
     }
     fn apply_normal(&self, p: &[Vec3], _: &mut [Vec3], out: &mut [Vec3]) -> Result<()> {
-        let share = &*self.share;
-        let own = share.cells[share.rank].clone();
-        // Every product overwrites the current values, also after a panic.
-        let mut guard = share.workspace.lock().unwrap_or_else(|e| e.into_inner());
-        let Workspace { x, private } = &mut *guard;
-        parallel::fill_indexed(&mut x[own.clone()], VECTOR_GRAIN, |k| p[k]);
-        if share.size > 1 {
-            let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
-                let mut message = Vec::with_capacity(3 * share.exports[r].len());
-                for &j in &share.exports[r] {
-                    message.extend_from_slice(&x[j as usize]);
-                }
-                message
-            });
-            let counts: Vec<_> = share.imports.iter().map(|l| 3 * l.len()).collect();
-            let found = self.swap("halo", sent, &counts)?;
-            // The cells of the processes follow each other.
-            let (mut rest, mut parts) = (&mut x[..], Vec::with_capacity(share.size));
-            for (r, cells) in share.cells.iter().enumerate() {
-                let (part, more) = rest.split_at_mut(cells.len());
-                rest = more;
-                if !share.imports[r].is_empty() {
-                    parts.push((r, part));
-                }
-            }
-            parallel::update_indexed(&mut parts, NonZeroUsize::MIN, |_, (r, part)| {
-                let values = found[*r].as_chunks::<3>().0;
-                for (&j, v) in share.imports[*r].iter().zip(values) {
-                    part[j as usize - share.cells[*r].start] = *v;
-                }
-            });
-        }
-        let x: &[Vec3] = x;
-        parallel::update_indexed(private, NonZeroUsize::MIN, |k, part| {
-            share.blocks[k].apply(x, &self.screen.volumes, part);
-        });
-        let private: &[Private] = private;
-        let returned = if share.size > 1 {
-            let sent = parallel::map_indexed(share.size, NonZeroUsize::MIN, |r| {
-                let list = &share.foreign[r];
-                let length: usize = list.iter().map(|(_, slots)| slots.len()).sum();
-                let mut message = Vec::with_capacity(3 * length);
-                for (k, slots) in list {
-                    message.extend_from_slice(private[*k].sums(slots.clone()).as_flattened());
-                }
-                message
-            });
-            let counts: Vec<_> = share.returned.iter().map(|n| 3 * n).collect();
-            self.swap("halo", sent, &counts)?
-        } else {
-            Vec::new()
+        let (share, volumes) = (&*self.share, &self.screen.volumes);
+        let run = |k: usize, x: &[Vec3], private: &mut _| {
+            share.blocks[k].apply(x, volumes, private);
         };
-        parallel::fill_indexed(out, CELL_GRAIN, |k| {
-            let begin = k.checked_sub(1).map_or(0, |i| share.merge_ends[i]);
-            let parts = &share.merge[begin..share.merge_ends[k]];
-            let sum = parts.iter().fold([0.; 3], |sum, &(source, place)| {
-                let (source, place) = (source as usize, place as usize);
-                let value = match source.checked_sub(share.size) {
-                    Some(block) => private[block].sum(place),
-                    None => std::array::from_fn(|c| returned[source][3 * place + c]),
-                };
-                add(sum, value)
-            });
-            self.screen.screened(x, own.start + k, sum)
-        });
-        Ok(())
+        self.normal(
+            &share.workspace,
+            "halo",
+            |k| p[k],
+            run,
+            |k, sum| self.screened(p, k, sum),
+            out,
+        )
+    }
+    fn apply_light(&self, p: &[Vec3], size: f64, out: &mut [Vec3]) -> Result<bool> {
+        let share = &*self.share;
+        let Some(light) = &share.light else {
+            return Ok(false);
+        };
+        let Some((scale, back)) = light::scales(size, light.unit) else {
+            return Ok(false);
+        };
+        let run = |k: usize, x: &[Single], private: &mut _| {
+            light.blocks[k].apply(&share.blocks[k], x, private);
+        };
+        let start = |k: usize| light::narrow(p[k], scale);
+        self.normal(
+            &light.workspace,
+            "light halo",
+            start,
+            run,
+            |k, sum| self.screened(p, k, sum.map(|v| back * v)),
+            out,
+        )?;
+        Ok(true)
     }
     fn check(&self, valid: bool) -> Result<bool> {
         let all = self.collect(vec![f64::from(u8::from(valid))], &vec![1; self.share.size])?;
         Ok(all.into_iter().all(|v| v == 1.))
     }
-    fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) -> Result<()> {
+    fn precondition_into(&self, x: &[Vec3], size: f64, output: &mut [Vec3]) -> Result<()> {
         match &self.share.lattice {
             Some(lattice) => {
                 let peers = self.peers.as_deref();
-                peers::timed(peers, "fourier", || lattice.apply(peers, x, output))
+                peers::timed(peers, "fourier", || lattice.apply(peers, x, size, output))
             }
             None => {
                 self.scale_into(x, output);
@@ -514,6 +591,35 @@ mod tests {
     }
 
     /// One rejected defect stops every peer.
+    #[test]
+    fn single_precision_rounds_the_product_and_not_the_result() {
+        let op = lattice::tests::displaced(6);
+        let method = InductionCorrection3::MeshScaledResidualLattice;
+        let screen = ScreenedCurl::new(&op, method).unwrap();
+        let n = screen.rows.len();
+        let x: Vec<Vec3> = (0..n)
+            .map(|i| std::array::from_fn(|k| 1e-30 * ((3 * i + k) as f64).cos()))
+            .collect();
+        let size = inner(&x, &x).sqrt();
+        let (mut light, mut exact) = (vec![[0.; 3]; n], vec![[0.; 3]; n]);
+        let team = Team::new(&screen).unwrap();
+        assert!(team.apply_light(&x, size, &mut light).unwrap());
+        team.apply_normal(&x, &mut [], &mut exact).unwrap();
+        let norm = inner(&exact, &exact).sqrt();
+        for v in light.iter_mut().zip(&exact) {
+            *v.0 = sub(*v.0, *v.1);
+        }
+        let error = inner(&light, &light).sqrt() / norm;
+        assert!(error > 1e-9 && error < 1e-6, "{error}");
+        assert!(!team.apply_light(&x, 0., &mut light).unwrap());
+
+        let defect: Vec<Vec3> = (0..n)
+            .map(|i| std::array::from_fn(|k| ((5 * i + 2 * k) as f64).sin()))
+            .collect();
+        let (_, report) = screen.correction(&defect, 1.).unwrap();
+        assert!(report.true_residual <= SOLVE_TOLERANCE, "{report:?}");
+    }
+
     #[test]
     fn a_nonfinite_defect_is_rejected_by_all_peers() {
         let op = lattice::tests::displaced(6);

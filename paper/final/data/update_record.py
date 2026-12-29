@@ -54,10 +54,13 @@ def replace(text, key, body):
 
 
 def usage_rows():
-    path = GRAPH / "token_usage.csv"
-    require(path.read_bytes() == (PAPER / "data/token-usage.csv").read_bytes(),
-            "daily usage records differ")
-    info = json.loads((GRAPH / "usage.json").read_text())
+    path = PAPER / "data/token-usage.csv"
+    info = json.loads((PAPER / "data/usage.json").read_text())
+    # The knowledge graph stops earlier. Its complete days must agree with this record.
+    last = json.loads((GRAPH / "usage.json").read_text())["cutoff_utc"][:10]
+    complete = [[line for line in file.read_text().splitlines()[1:] if line[:10] < last]
+                for file in (GRAPH / "token_usage.csv", path)]
+    require(complete[0] == complete[1], "daily usage records differ")
     agents = {"Codex": Counter(), "Claude": Counter()}
     fields = [("Model responses", "responses"), ("Cached input", "cached"),
               ("Uncached input", "uncached"), ("Generated output", "output"),
@@ -105,20 +108,22 @@ def computing_rows():
 
 def milestone_rows(data):
     require(set(data["roadmap"]) == set(ROADMAP), "review the milestone list")
-    done = total = 0
+    later = json.loads((PAPER / "data/roadmap.json").read_text())["roadmap"]
+    require(set(later) == set(ROADMAP), "review the later milestone list")
+    before = done = total = 0
     for stage, name in ROADMAP.items():
-        counts = data["roadmap"][stage]
-        d, n = counts["done"], counts["total"]
-        require(0 <= d <= n, "invalid roadmap counts")
-        yield row(stage, name, d, n, n - d)
+        b, d, n = data["roadmap"][stage]["done"], later[stage]["done"], later[stage]["total"]
+        require(0 <= b <= d <= n == data["roadmap"][stage]["total"], "invalid roadmap counts")
+        yield row(stage, name, b, d, n, n - d)
+        before += b
         done += d
         total += n
         if stage == "M5":
             yield r"    \midrule"
-            yield row("", "Core and release subtotal", done, total, total - done)
+            yield row("", "Core and release subtotal", before, done, total, total - done)
             yield r"    \midrule"
     yield r"    \midrule"
-    yield row("", r"\textbf{Full roadmap}", done, total, total - done)
+    yield row("", r"\textbf{Full roadmap}", before, done, total, total - done)
 
 
 def components(data, keys):

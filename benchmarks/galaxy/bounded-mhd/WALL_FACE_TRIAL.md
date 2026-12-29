@@ -77,5 +77,11 @@ amount, with matching torque and work. Repeating the exchange, before or
 after publication, changed nothing. Flipping the sign of the support work
 after staging was caught before any total changed.
 
+A [second review](WALL_FACE_TRIAL_REVIEW.md) by Codex was committed on
+28 December, after these runs. It states that it used only the source and
+checksums, and it calls its outcomes predictions. It gives 1,693 bytes for the opening state, 3,032 after the
+exchange, and a change of byte 1012 alone in `late_work`. The raw
+witnesses match, and the replay now checks these numbers.
+
 This covers one prescribed contact on one face of one cell. A fitted wall
 field, moving stages, restart and the galaxy remain open.

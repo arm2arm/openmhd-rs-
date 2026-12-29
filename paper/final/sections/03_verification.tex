@@ -464,9 +464,49 @@ between layouts is a reproducibility statement, not an accuracy statement. Secon
 matched-box replay compares the force and growth against GADGET-4
 \citep{springel2021gadget4}: the archived power-spectrum and halo-count verdicts are
 reproduced, and the $32^3$ and $64^3$ dark-matter campaigns both retain their failed verdicts.
-In the separate matched-box comparison at $64^3$, only 6 of 12 power-spectrum bands passed, and
-just 1 of 12 passed the timestep comparison. These errors must be separated before structure
-growth in a coupled 3D box can be interpreted.
+In the matched-box comparison at $64^3$, only 6 of 12 power-spectrum bands passed, and
+just 1 of 12 passed the timestep comparison. In these runs all particles shared one time step.
+
+We repeated the $64^3$ history with adaptive steps, in which each particle follows the short-range
+force with steps set by its own acceleration. The initial particles, the $512^3$ force mesh, the softening of $0.01\,\mathrm{Mpc}/h$,
+the GADGET-4 reference and all limits stayed the same. The box has a side of $100\,\mathrm{Mpc}/h$
+and holds 262\,144 particles. Table~\ref{tab:gadget} shows the result. The deficit of up to $14.2\%$
+on small scales disappears. All 12 bands agree within $0.24\%$, with a coherence of at least $0.9999$,
+and both halo counts lie within their limits. The time step therefore caused the earlier gap.
+
+\begin{table}[tp]
+  \centering
+  \small
+  \caption{Dark matter in a $64^3$ box against GADGET-4. The first four columns give the power at $z=0$
+  relative to GADGET-4 in per cent, in bands of the mode number $n=kL/2\pi$. The next two cover all 12 bands at $a=0.354$, $0.595$ and 1.
+  The limit is $5\%$ per band. Halo columns give our count and that of GADGET-4 for two ranges of
+  particles per halo at $z=0$, with limits of about 11 and 7 haloes.}
+  \label{tab:gadget}
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    & \multicolumn{4}{c}{Power difference at $z=0$ (\%)} & \multicolumn{2}{c}{All 12 bands} & \multicolumn{2}{c}{Haloes} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+    Time steps & 2--4 & 4--8 & 8--12 & 12--16 & Largest (\%) & Passed & 128--255 & 256--511 \\
+    \midrule
+% begin gadget
+    Shared & $-1.27$ & $-4.95$ & $-9.21$ & $-14.22$ & 14.23 & 6/12 & 49 / 72 & 32 / 43 \\
+    Adaptive & $+0.07$ & $+0.15$ & $+0.24$ & $+0.16$ & 0.24 & 12/12 & 73 / 72 & 38 / 43 \\
+% end gadget
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Four further histories test the settings, in pairs that differ in one of them. Halving the largest step or dividing the accuracy
+parameter of the individual steps by four changes the power by at most $0.42\%$ (limit $1\%$). A $256^3$ force mesh, with a correspondingly
+longer range of the direct forces, changes it by at most $0.29\%$ (limit $3\%$). As a check, we also measured the power at $z=0$ from
+particle counts on a grid. The largest differences are then $0.20\%$ with adaptive and $14.17\%$ with shared steps.
+
+This comparison has a narrow scope. It covers one realisation, one softening length and few haloes. The two codes
+still assign some particles to different haloes, for which we set no limit. The histories
+sum the short-range forces directly. The tree used in the larger boxes was tested against such
+sums only over the last $0.5\%$ of the expansion, where an opening angle of $0.7$ changed no halo count. The runs
+that vary the softening over the full history are not complete. No gas is included.
 
 \subsection{Magnetic transport with disc gravity and cooling}
 \label{sec:coupledmri}
@@ -771,10 +811,12 @@ qualification (L2) is attached to a named configuration and a named problem.
     Stratified magnetic gas & L1 & Support, linear MRI and short cooling checks pass. Transverse energy agrees within $2.65\%$ at 96 and 144 planes. \\
     M4 magnetized slab & L2 & Collapse to $3.3$ times the mean density with splits and merges; errors $\le1.77\%$ at $32^3$.
     Stronger collapse fails. \\
-    Rank-owned TreePM & L1 & Same final file on 1--8 nodes, up to $512^3$ particles. No accepted comparison with a
-    reference code. \\
+    Rank-owned TreePM & L1 & Same final file on 1--8 nodes, up to $512^3$ particles. The comparison with
+    GADGET-4 used direct sums instead of this tree. \\
     Fixed-grid gas+DM control & L1 & $8^3$ box: conservation to $\sim10^{-15}$, cross-layout
     $\le1.82\times10^{-16}$; fixed grid, one clock. \\
+    $64^3$ dark matter box & L2 & All 12 power bands within $0.24\%$ of GADGET-4 and both halo counts within their limits, with
+    adaptive steps. Shared steps failed. Softening test open. \\
     $128^3$ dark matter box & L1 & Reached $z=0$, all registered limits passed. Growth to $z=7$ within $1.5\%$ of linear theory; two solvers
     agree to $0.142\%$ at $z=0.41$. No comparison with another code. \\
     Gas+DM box, moving mesh & L2 & Known solutions and boxes with $32^3$, $64^3$ and $128^3$ cells from $z=63$ to $0$: all registered limits

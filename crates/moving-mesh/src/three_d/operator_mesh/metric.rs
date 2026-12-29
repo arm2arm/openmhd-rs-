@@ -86,6 +86,22 @@ fn floor_ratio(value: &D, step: &D) -> Result<i64> {
     image_bound(value, step, false).map_err(fit_error)
 }
 
+/// Whether a point is certainly outside a radius of at most `upper`, by an
+/// error bound on the rounded displacement. `false` decides nothing.
+fn surely_outside(from: [f64; 3], to: [f64; 3], shift: [f64; 3], upper: f64) -> bool {
+    // Three roundings give |d - found| <= 3u (|to - from| + |shift|) to first
+    // order. Twice that bound also covers the rounding of the bound itself.
+    let square: f64 = (0..3)
+        .map(|k| {
+            let apart = to[k] - from[k];
+            let slack = 3. * f64::EPSILON * (apart.abs() + shift[k].abs());
+            ((apart + shift[k]).abs() - slack).max(0.).powi(2)
+        })
+        .sum();
+    let limit = upper * upper;
+    limit > 1e-290 && square > limit * (1. + 16. * f64::EPSILON)
+}
+
 fn cube(v: &D) -> Result<D> {
     v.mul(v).and_then(|sq| sq.mul(v)).map_err(fit_error)
 }
@@ -184,6 +200,7 @@ impl MetricIndex3 {
         {
             upper = f64::from_bits(upper.to_bits() + 1);
         }
+        let reach = upper;
         let upper = D::from_f64(upper);
         let mut ranges = [0..=0, 0..=0, 0..=0];
         for (k, range) in ranges.iter_mut().enumerate() {
@@ -216,6 +233,11 @@ impl MetricIndex3 {
                                 .ok_or(FitError3::ImageOverflow)
                         };
                         let wrapped = Image3([image_axis(0)?, image_axis(1)?, image_axis(2)?]);
+                        let shift = |k: usize| wrapped.0[k] as f64 * mesh.domain.width[k];
+                        let shift = [shift(0), shift(1), shift(2)];
+                        if surely_outside(center.centroid, c.centroid, shift, reach) {
+                            continue;
+                        }
                         let component = |k: usize| {
                             let d = self.points[peer][k]
                                 .sub(&self.points[owner][k])
@@ -373,6 +395,39 @@ mod tests {
             })
         });
         assert!(f.fit.samples().iter().map(|s| s.key.image).eq(expected));
+    }
+
+    #[test]
+    fn rounded_distances_reject_only_points_outside() {
+        let origin = [0.1, 0.7, 0.3];
+        let mut rejected = [0; 2];
+        for i in 0..4000_u32 {
+            let angle = f64::from(i);
+            let direction = [angle.sin(), angle.cos(), (0.7 * angle).sin()];
+            let length = direction.iter().map(|x| x * x).sum::<f64>().sqrt();
+            // Distances within a few units in the last place of the radius.
+            let radius = 0.05 * (1. + f64::from(i % 41) * 1e-17 * 20. - 4e-15);
+            let shift = [f64::from(i % 3) - 1., 0., 1.];
+            let to = std::array::from_fn(|k| origin[k] - shift[k] + radius * direction[k] / length);
+            let exact: Vec<_> = (0..3)
+                .map(|k| {
+                    let d = D::from_f64(to[k]).sub(&D::from_f64(origin[k])).unwrap();
+                    d.add(&D::from_f64(shift[k])).unwrap()
+                })
+                .collect();
+            let exact: [D; 3] = exact.try_into().unwrap();
+            let square = exact::dot(&exact, &exact).unwrap();
+            let limit = D::from_f64(0.05).mul(&D::from_f64(0.05)).unwrap();
+            let outside = square.cmp(&limit).unwrap() != Ordering::Less;
+            let found = surely_outside(origin, to, shift, 0.05);
+            assert!(outside || !found, "{i}");
+            rejected[usize::from(outside)] += usize::from(found);
+            let far = to.map(|x| x + 0.2);
+            assert!(surely_outside(origin, far, shift, 0.05));
+        }
+        assert_eq!(rejected[0], 0);
+        assert!(!surely_outside([0.; 3], [1e-200; 3], [0.; 3], 1e-201));
+        assert!(!surely_outside([0.; 3], [f64::NAN; 3], [0.; 3], 0.1));
     }
 
     #[test]

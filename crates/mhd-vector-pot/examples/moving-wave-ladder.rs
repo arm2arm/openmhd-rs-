@@ -159,7 +159,7 @@ fn parse(args: &[String]) -> Result<Case> {
     // The registered cases use at least 3. The half step of a flow-following
     // interval has to satisfy the CFL limit too, so its intervals are shorter.
     let least = if case.flow && case.sampled { 1 } else { 3 };
-    if !matches!(case.n, 8 | 16 | 32 | 64)
+    if !matches!(case.n, 8 | 16 | 32 | 64 | 128)
         || case.macros == 0
         || case.stop == 0
         || case.stop > case.macros

@@ -13,36 +13,35 @@ dataset is \path{docs/data/knowledge_graph/data.json}.
 Table~\ref{tab:roadmap-snapshot} counts roadmap items. A closed item may
 retain failed limits. Table~\ref{tab:gates} gives the numerical evidence
 and scope. All 24 open items at the snapshot belong to M6 or C.
-The checks of stratified gas in \S\ref{sec:maglayer} later raised M6b
-from four to six and reduced the total still open to 22.
+The later count uses the roadmap at \texttt{e5e1bb73} and leaves ten items open.
 
 \begin{table}[ht]
   \centering
   \small
-  \caption{Roadmap on 26 December 2026. The subtotal is included once
+  \caption{Roadmap at the snapshot of 26 December and on 27 December 2026. The subtotal is included once
   in the full total. Every checklist item has equal weight.}
   \label{tab:roadmap-snapshot}
-  \begin{tabular}{@{}llrrr@{}}
+  \begin{tabular}{@{}llrrrr@{}}
     \toprule
-    Stage & Scope & Checked & Total & Open \\
+    Stage & Scope & 26 Dec & 27 Dec & Total & Open \\
     \midrule
 % begin roadmap
-    M0 & Paper-to-code numerical specification & 7 & 7 & 0 \\
-    M1 & Serial numerical reference & 9 & 9 & 0 \\
-    M2 & Moving 3D Voronoi mesh and MHD & 39 & 39 & 0 \\
-    M3 & Hybrid MPI and Rayon & 16 & 16 & 0 \\
-    M4 & Mesh adaptation, clocks and gravity & 15 & 15 & 0 \\
-    M5 & Scientific source release and validation archive & 6 & 6 & 0 \\
+    M0 & Paper-to-code numerical specification & 7 & 7 & 7 & 0 \\
+    M1 & Serial numerical reference & 9 & 9 & 9 & 0 \\
+    M2 & Moving 3D Voronoi mesh and MHD & 39 & 39 & 39 & 0 \\
+    M3 & Hybrid MPI and Rayon & 16 & 16 & 16 & 0 \\
+    M4 & Mesh adaptation, clocks and gravity & 15 & 15 & 15 & 0 \\
+    M5 & Scientific source release and validation archive & 6 & 6 & 6 & 0 \\
     \midrule
-     & Core and release subtotal & 92 & 92 & 0 \\
+     & Core and release subtotal & 92 & 92 & 92 & 0 \\
     \midrule
-    M6a & 2D magnetised gravitoturbulence in a shearing sheet & 5 & 10 & 5 \\
-    M6b & Stratified self-gravitating gas and dust discs & 4 & 10 & 6 \\
-    C1 & Periodic dark-matter cosmology & 4 & 10 & 6 \\
-    C2 & Gas and magnetic fields in an expanding box & 13 & 18 & 5 \\
-    C3 & Galaxy formation in large-scale structure & 0 & 2 & 2 \\
+    M6a & 2D magnetised gravitoturbulence in a shearing sheet & 5 & 8 & 10 & 2 \\
+    M6b & Stratified self-gravitating gas and dust discs & 4 & 9 & 10 & 1 \\
+    C1 & Periodic dark-matter cosmology & 4 & 9 & 10 & 1 \\
+    C2 & Gas and magnetic fields in an expanding box & 13 & 14 & 18 & 4 \\
+    C3 & Galaxy formation in large-scale structure & 0 & 0 & 2 & 2 \\
     \midrule
-     & \textbf{Full roadmap} & 118 & 142 & 24 \\
+     & \textbf{Full roadmap} & 118 & 132 & 142 & 10 \\
 % end roadmap
     \bottomrule
   \end{tabular}

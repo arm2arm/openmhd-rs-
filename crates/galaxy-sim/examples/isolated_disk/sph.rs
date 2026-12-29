@@ -129,6 +129,70 @@ fn internal(group: &[Parcel], h: f64) -> (Vec<f64>, Vec<Rate>) {
 pub(super) fn densities(group: &[Parcel], h: f64) -> Vec<f64> {
     pairs(group, h).0
 }
+
+pub(super) fn neighbors(group: &[Parcel], h: f64) -> Vec<[usize; 2]> {
+    pairs(group, h)
+        .1
+        .into_iter()
+        .filter(|pair| pair.j.real)
+        .map(|pair| [pair.i, pair.j.id])
+        .collect()
+}
+
+/// Open each particle on its own block. Interactions sample all predicted
+/// particles at the same physical midpoint and accumulate into both registers.
+pub(super) fn window(group: &mut [Parcel], h: f64, plan: &clocks::Plan) -> Vec<f64> {
+    let dt = plan.dt;
+    let mut slopes = vec![Rate::default(); group.len()];
+    let mut pending = vec![Rate::default(); group.len()];
+    let mut sample = group.to_vec();
+    for tick in 0..plan.ticks {
+        for (i, &stride) in plan.stride.iter().enumerate() {
+            let age = tick % stride;
+            let p = group[i];
+            sample[i] = if age == 0 {
+                p
+            } else {
+                move_by(p, p.v, slopes[i], age as f64 * dt)
+            };
+        }
+        let rates = increments(&sample, h);
+        for (i, &stride) in plan.stride.iter().enumerate() {
+            let age = tick % stride;
+            if age == 0 {
+                slopes[i] = rates[i];
+            }
+            let p = group[i];
+            sample[i] = move_by(p, p.v, slopes[i], (age as f64 + 0.5) * dt);
+        }
+        let mid = increments(&sample, h);
+        for (i, &stride) in plan.stride.iter().enumerate() {
+            let p = group[i];
+            let mut accel = mid[i].a;
+            // Fold the impulse back into the opening particle's frame if
+            // its predictor reflected from a wall. Reflect the endpoint once.
+            let age = (tick % stride) as f64 + 0.5;
+            for (k, a) in accel.iter_mut().enumerate().take(2) {
+                if !(0.0..2. * HALF).contains(&(p.x[k] + age * dt * p.v[k])) {
+                    *a = -*a;
+                }
+            }
+            pending[i].a = shift(pending[i].a, 1., accel);
+            pending[i].du += mid[i].du;
+            if (tick + 1) % stride == 0 {
+                let block = dt * stride as f64;
+                let mut rate = std::mem::take(&mut pending[i]);
+                rate.a = scale(1. / stride as f64, rate.a);
+                rate.du /= stride as f64;
+                let velocity = shift(p.v, 0.5 * block, slopes[i].a);
+                group[i] = move_by(p, velocity, rate, block);
+            }
+        }
+    }
+    assert!(pending.iter().all(|r| r.a == [0.; 3] && r.du == 0.));
+    densities(group, h)
+}
+
 fn increments(group: &[Parcel], h: f64) -> Vec<Rate> {
     let mut rates = internal(group, h).1;
     for (p, r) in group.iter().zip(&mut rates) {

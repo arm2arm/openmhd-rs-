@@ -67,7 +67,9 @@ including failed tests. Outside its portable report, one grid replay on
 macOS required 73 iterations against 72 in the pinned Linux trace.
 The second snapshot leaves eleven disc and thirteen cosmology items
 open (Table~\ref{tab:roadmap-snapshot}). The later magnetic layer tests
-close two of the disc items. The counts weight each decision equally.
+close two of the disc items. By 27 December 132 items were checked.
+Three disc items and seven cosmology items remained open. The counts
+weight each decision equally.
 
 \begin{table}[tp]
   \centering
@@ -116,17 +118,17 @@ close two of the disc items. The counts weight each decision equally.
 \subsection{Tokens processed}
 \label{sec:tokens}
 
-From 3 November to 14:00 UTC on 26 December 2026 the two agents processed
-19.32 billion tokens in 110\,367 responses (Table~\ref{tab:tokens}).
+From 3 November to 21:00 UTC on 27 December 2026 the two agents processed
+21.37 billion tokens in 124\,482 responses (Table~\ref{tab:tokens}).
 Reusing context accounts for much of the volume. Cached reads supplied
-98.61\% of the input. Excluding them leaves 326.0 million tokens, of
-which the models generated 58.1 million. Figure~\ref{fig:usage} shows
+98.60\% of the input. Excluding them leaves 363.1 million tokens, of
+which the models generated 64.2 million. Figure~\ref{fig:usage} shows
 the daily counts and cumulative totals.
 
 \begin{table}[tp]
   \centering
   \small
-  \caption{Local usage counters through 14:00 UTC on 26 December.
+  \caption{Local usage counters through 21:00 UTC on 27 December.
   Uncached input includes cache creation for Claude. The daily values
   are in \texttt{data/token-usage.csv}.}
   \label{tab:tokens}
@@ -135,12 +137,12 @@ the daily counts and cumulative totals.
      & Codex & Claude & Both \\
     \midrule
 % begin usage
-    Model responses & 102\,014 & 8\,353 & 110\,367 \\
-    Cached input & 16\,870\,302\,521 & 2\,122\,157\,477 & 18\,992\,459\,998 \\
-    Uncached input & 224\,106\,129 & 43\,798\,513 & 267\,904\,642 \\
-    Generated output & 47\,494\,822 & 10\,627\,224 & 58\,122\,046 \\
+    Model responses & 115\,905 & 8\,577 & 124\,482 \\
+    Cached input & 18\,846\,345\,266 & 2\,164\,228\,499 & 21\,010\,573\,765 \\
+    Uncached input & 253\,916\,460 & 44\,980\,497 & 298\,896\,957 \\
+    Generated output & 53\,326\,655 & 10\,911\,032 & 64\,237\,687 \\
     \midrule
-    Total tokens & 17\,141\,903\,472 & 2\,176\,583\,214 & 19\,318\,486\,686 \\
+    Total tokens & 19\,153\,588\,381 & 2\,220\,120\,028 & 21\,373\,708\,409 \\
 % end usage
     \bottomrule
   \end{tabular}
@@ -162,9 +164,9 @@ on or after 14 December. This inventory excludes model inference.
 
 \begin{figure}[tp]
   \centering
-  \includegraphics[width=\linewidth]{figures/v21_usage.pdf}
+  \includegraphics[width=\linewidth]{figures/v25_usage.pdf}
   \caption{Computing time through the morning of 25 December (left) and
-  tokens through 14:00 UTC on 26 December (right), both starting on
+  tokens through 21:00 UTC on 27 December (right), both starting on
   3 November 2026. The last day of each series is partial. Undated Claude
   tokens enter the cumulative curve on 28 November and are absent from
   the daily bars.}

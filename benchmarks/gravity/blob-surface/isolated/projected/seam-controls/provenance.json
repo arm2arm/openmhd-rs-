@@ -1,0 +1,141 @@
+{
+  "revision": "dec57aeb09493b712e9ce6df4c8aea29a64780a6",
+  "runs": {
+    "interior_maximum": {
+      "archived_sha256": "1390526bbb3d909053ef3d0bebe904b87d9e3c5261da656b9a743faa1c3e9cd1",
+      "args": [
+        "python3",
+        "-B",
+        "test_seam.py",
+        "Seam.test_interior_maximum",
+        "-v"
+      ],
+      "command_sha256": "99470c92e45dfe9a58672504a5af90858f4c7e3b515867f9f3defc7c886f9f1d",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:28:29 PM UTC 2026",
+      "group": "cp28e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "test_seam.py": "1034567d6e6b0f026b92957a08c7264c9ca27b7d7dbc69925250656f2ff2b4b7",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28e-interior-maximum.1",
+      "output_sha256": "1390526bbb3d909053ef3d0bebe904b87d9e3c5261da656b9a743faa1c3e9cd1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:28:29 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "no_capacity": {
+      "archived_sha256": "2c5ba0b7735e40f779fa18a7fd9afe98cb3280d57307bc4ca770ab91d6c1bd1d",
+      "args": [
+        "python3",
+        "-B",
+        "test_seam.py",
+        "Seam.test_no_capacity",
+        "-v"
+      ],
+      "command_sha256": "3af7a359e6140e9b09a2a318f0b7dea8ef2947dc8d2c40af8a724e3521af5a33",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:28:26 PM UTC 2026",
+      "group": "cp28e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "test_seam.py": "1034567d6e6b0f026b92957a08c7264c9ca27b7d7dbc69925250656f2ff2b4b7",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28e-no-capacity.1",
+      "output_sha256": "2c5ba0b7735e40f779fa18a7fd9afe98cb3280d57307bc4ca770ab91d6c1bd1d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:28:26 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "orthogonal_edges": {
+      "archived_sha256": "791ef071ac709fd4120f6e123203221317450a93d3610d9d096d497dfba51e4d",
+      "args": [
+        "python3",
+        "-B",
+        "test_seam.py",
+        "Seam.test_orthogonal_edges",
+        "-v"
+      ],
+      "command_sha256": "3b096c4d42368eddd7ffc45ebfb71fc1a2b571024d9e1cf9f151ca027bf38d40",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:28:31 PM UTC 2026",
+      "group": "cp28e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "test_seam.py": "1034567d6e6b0f026b92957a08c7264c9ca27b7d7dbc69925250656f2ff2b4b7",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28e-orthogonal-edges.1",
+      "output_sha256": "791ef071ac709fd4120f6e123203221317450a93d3610d9d096d497dfba51e4d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:28:31 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "saturated": {
+      "archived_sha256": "8b9c942fe2ffe50aa4af353dc7ad7fd2b617306064a29761b53625c3f076a327",
+      "args": [
+        "python3",
+        "-B",
+        "test_seam.py",
+        "Seam.test_saturated",
+        "-v"
+      ],
+      "command_sha256": "33a3a4319f2d30835f3de0968facefa41efd3f8e66bccf4cbb7884304c663693",
+      "cpu": 1,
+      "end": "Mon Dec 28 03:28:33 PM UTC 2026",
+      "group": "cp28e",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "seam.py": "e02f4eaf7e2e75aa4d6fc96d8cc3996f549facedabe8bb8ff81a6dd31b41047a",
+        "test_seam.py": "1034567d6e6b0f026b92957a08c7264c9ca27b7d7dbc69925250656f2ff2b4b7",
+        "transport.py": "934a3730d7490f40f2bed5805184c847e519bf9d8c1bc1bcaec897f7965b6c79"
+      },
+      "memory": "1Gi",
+      "name": "om26-cp28e-saturated.1",
+      "output_sha256": "8b9c942fe2ffe50aa4af353dc7ad7fd2b617306064a29761b53625c3f076a327",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Mon Dec 28 03:28:33 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

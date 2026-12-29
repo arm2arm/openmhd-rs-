@@ -9,8 +9,8 @@ face exchange, changes of neighbours, individual gas clocks, refinement and grav
 Each test below has its own scope. No one experiment combines these features in
 a magnetized cosmological volume or a galaxy merger.
 
-**130 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
-separates the 92 closed core and release items from 12 open application
+**132 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
+separates the 92 closed core and release items from 10 open application
 items. [Roadmap measurements and replay](../benchmarks/roadmap-20261227/README.md) · [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
 · [Manuscript](../paper/final/main.pdf)
 
@@ -63,11 +63,12 @@ magnetized dust remain open.
 
 ## Where parallel performance stands
 
-The [eight-step magnetic benchmark](../benchmarks/m2/shared-solve/README.md#measured-time-for-eight-steps)
+The [eight-step magnetic benchmark](../benchmarks/m2/shared-solve/README.md#fewer-processes-with-more-threads)
 uses 64³ displaced, deforming cells. Starting the projection from earlier solutions
-reduces the iteration count from 19,232 to 9,910. With reuse it takes 476.1 s on
-one 48-core node, 202.7 s on four and 157.5 s on eight. This gives a 3.02× speedup
-from 8 to 64 MPI ranks. Within each build and profile the checkpoints match
+halves the iteration count. With reuse, four MPI ranks per node and an AVX2 build it takes 325.1 s on
+one 48-core node, 190.7 s on two, 123.0 s on four and 90.4 s on eight. This gives a 3.60× speedup
+from 1 to 8 nodes. At the start of 26 December one node took 525.8 s and eight took 210.4 s. With 128³ cells
+the same number of steps takes 1,901.5 s on two nodes and 769.6 s on eight, 2.47 times faster. Within each build and profile the checkpoints match
 across layouts. The short timings and the full-period accuracy runs use different builds.
 
 MPI ranks share the projection solve, mesh construction and much of the curl
@@ -93,7 +94,7 @@ difference fails (26.4% against 10%).
 
 ## Roadmap at a glance
 
-The [roadmap](ROADMAP.md) has **130 of 142 items checked**, including **92 of 92**
+The [roadmap](ROADMAP.md) has **132 of 142 items checked**, including **92 of 92**
 for M0–M5. A checked item may record a scoped decision with failed limits.
 The counts measure neither general scientific validity nor time remaining.
 
@@ -107,7 +108,7 @@ The counts measure neither general scientific validity nor time remaining.
 | M5 · release | 6/6 | 0 | [m5-science-v1](M5_RELEASE.md) reproduces the eleven core benchmark families. The release record preserves the Mac grid replay discrepancy. A binary distribution needs its own review. |
 | M6a · razor-thin discs | 8/10 | 2 | Linear gravitational modes and explicit transport pass. Saturated stress and quantitative magnetised run comparisons remain open. |
 | M6b · stratified gas and dust | 9/10 | 1 | [Joint vacuum gravity](../benchmarks/discs/joint-gravity/RESULTS.md) and [prescribed support](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint vertical profiles](../benchmarks/discs/joint-vertical/RESULTS.md) pass. Resolved turbulent settling remains open. |
-| C1 · dark matter | 7/10 | 3 | [Analytic tests and matched inputs](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) and [distributed dark matter](../benchmarks/cosmology/treepm/distributed/README.md) are in place. Nonlinear force and time convergence, power and halo statistics remain open. |
+| C1 · dark matter | 9/10 | 1 | [Analytic tests and matched inputs](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) and [distributed dark matter](../benchmarks/cosmology/treepm/distributed/README.md) are in place. With adaptive steps the 64³ history [matches GADGET-4](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) in power and halo counts. Full-history softening remains open. |
 | C2 · gas plus dark matter | 14/18 | 4 | Gas work and shock heating, magnetic expansion and a matched 3D box. |
 | C3 · galaxy formation | 0/2 | 2 | Check the single-process stellar and black hole sources in resolved haloes and measure convergence. |
 
@@ -133,8 +134,7 @@ matched-box and magnetic tests.
    [one-dimensional comparison](../benchmarks/discs/vertical-equilibrium/README.md)
    agrees with the published profile widths only after an exploratory
    change in normalization. The 3D box-width and resolution limits still fail.
-3. **Cosmology.** Revisit the C1 force and time integration comparison
-   alongside C2 gas work and shock heating. Demonstrate comoving magnetic
+3. **Cosmology.** Finish the C1 softening comparison alongside C2 gas work and shock heating. Demonstrate comoving magnetic
    expansion, then test a matched non-radiative volume before introducing
    C3 source terms. Keep the existing galaxy driver as the local control.
 
@@ -183,7 +183,8 @@ The [25 short controls](../benchmarks/cosmology/k08/README.md) include a dense s
   and [32³, 64³ and 128³ gas plus dark matter volumes](../benchmarks/cosmology/gas-box/README.md)
   at redshift zero. All three 50 Mpc/h gas boxes pass the five registered endpoint checks.
   The mass-weighted mean temperature still rises by 10% between the finest two grids.
-  The earlier 64³ comparison with GADGET-4 passed only six of twelve power bands.
+  The 64³ comparison with GADGET-4 passed only six of twelve power bands with shared steps and
+  [all twelve](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) with adaptive steps.
 - **C3** applies cooling, supernova heating and sampled births in physical units at
   the accepted epoch. Stars enter the periodic gravity solve and the restart.
   The optional black hole takes mass from gas and uses a stellar aperture to
@@ -494,7 +495,7 @@ solver as equal amounts of work.
 | M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [Peano–Hilbert weighting](M3_CURVE_COMPARISON.md) and the [adaptive 4 → 48 rank restart](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores) passed. The new [owner-local 4 → 96 restart](../benchmarks/m4/moving-bins/owners/README.md) reproduced all ticks with pending cell exchanges. [Routing face results and collecting checkpoints on one writer](../benchmarks/m4/moving-bins/owners/halo/README.md) cut measured traffic by 54.4% on the 48-rank wave. [Gas stencil exchange](../benchmarks/m4/moving-bins/owners/stencil/README.md) reduced it by a further 21.6% to 99.0 MiB. The 48-rank wall time increased from 10.72 to 11.01 s. A separate [owner-distributed induction solve](../benchmarks/m4/moving-bins/owners/projection/README.md) matched all 128 ticks. Repeated matrix exchanges increased 48-rank advance traffic by 7.83×. At [16³ on two nodes](../benchmarks/m4/moving-bins/owners/projection/relay/README.md) the distributed solve cut median time by 18.3% on 16 ranks. Forwarding reduced the inter-node vector payload by 48.0%. The [follow-up with threaded geometry and owner-local magnetic work](../benchmarks/m4/moving-bins/owners/projection/metric/README.md) matched all 18 MPI runs to serial. Four ranks of four workers took 25.70 s against 55.00 s in serial. The [distributed matrix and gas-fit comparison](../benchmarks/m4/moving-bins/owners/projection/assembly/README.md) reduced the matched four-rank median from 25.68 to 23.33 s. All 16 timed MPI trials matched serial with the same window-three change of owners. The [comparison including magnetic prediction work](../benchmarks/m4/moving-bins/owners/projection/assembly/work/README.md) kept all owners in place through the same switch. On four ranks the 16³ median fell from 23.38 to 22.12 s. Both 8³ controls slowed down. In a separate 4³ irregular gas trial the four-rank opening time fell from 73.60 to 16.10 s. | On the 16³ wave, geometry and operator construction took 9.99 s of the 16.84 s advance. Peak memory was 601 MiB per rank. Quadratic and linear fits can run locally on intermediate ticks. [Synchronized derivative ownership](../benchmarks/m4/moving-bins/owners/scaling/synchronized/README.md) reduced median advance by 2.58% at 16 ranks in a separate trial. [Owner-local rollback](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_ROLLBACK.md) stores up to 768 of 4,096 rows per rank in the eight-rank wave. [Opening geometry](../benchmarks/m4/moving-bins/owners/scaling/compact/WINDOW_GEOMETRY.md) can be released after the first drift. Distribute the next geometry and synchronized state, then repeat scaling. |
 | 🟢 Adaptive 3D cell splitting and merging · synchronized periodic MHD | [Seven comparisons](../benchmarks/m4/adaptation/RESULTS.md) checked changing the owner count, gas integrals, A and scalar transfer, curl, mean B, boosted motion, smaller spatial errors and exact restart. [Slice and volume shares](images/adaptive-remap-3d.png). | Limit divergence and mixing over longer runs. Replace global rebuilds with local geometry, migrate owners and test coupled collapse. |
 | M4 / G1–G2 · gravity | [63 static gates](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md), [seven force-gradient catalogs](galaxy/G1_FORCE_GRADIENT.md) [22 fixed gas checks](../benchmarks/gravity/gas-blob/MAGNETIC.md) and [seven moving-gas checks](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity). | The [3D two-component pilot](../benchmarks/cosmology/coupled-box/RESULTS.md) now measures reciprocal gravity, potential energy and work of mass transfer. Extend the short moving-volume test to equilibrium, resolved collapse and scalable force accuracy. |
-| C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. [Mutual TreePM](C1_TREEPM.md) passed small force, particle clock and restart controls. [64³ mixed particle clocks](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) passed a short nonlinear restart with eight PM intervals at all three tree openings. Matched power passed **0/12** bands at 32³ and **6/12** at 64³. The 64³ time-refinement comparison passed **1/12**. | Prioritize [time convergence](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first) at fixed force settings. Repeat matched power and resolved halo statistics. |
+| C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. [Mutual TreePM](C1_TREEPM.md) passed small force, particle clock and restart controls. [64³ mixed particle clocks](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) passed a short nonlinear restart with eight PM intervals at all three tree openings. With shared steps matched power passed **0/12** bands at 32³ and **6/12** at 64³. With [adaptive steps](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) it passed **12/12** at 64³. | Finish the full-history softening comparison. Repeat in a larger sample of haloes. |
 | C2 · fixed 3D gas and dark matter | [17 controls](../benchmarks/cosmology/coupled-box/RESULTS.md) and [3/3 fixed 64³ + 64³ growth tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) passed. [All three restarts](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid) were byte exact. The [8³ sheet](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) restarted on 96 ranks. [Rolling saves](../benchmarks/cosmology/coupled-box/RESULTS.md#rolling-mpi-restart) passed across 2 → 4 ranks. | Resolve the default energy error. The [face-work alternative](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity) failed four collapse runs and four additional smoothing diagnostics. |
 | C2 · gas heating during collapse | [Four 32³ plane-symmetric cases](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening) passed pressure, central heating and time refinement. Both 192-step restarts were exact. | Local entropy loss reached 15%. Both gas reconstructions lost pressure at 8³ and failed central heating at 16³. Resolve the [work and impulse mismatch](../benchmarks/cosmology/coupled-box/RESULTS.md#local-heat-loss-during-first-crossing). Keep 3D TreePM separate. |
 | C2 · adaptive 3D collapse | [Moving 3D gas and 64 live particles](../benchmarks/m4/adaptation/GRAVITY.md#measurements-at-fixed-scale-factor) passed short nonexpanding PM, kick-work and restart comparisons. The [planar pilot](../benchmarks/cosmology/planar-gas/README.md) includes expansion. | Force resolution and work through collapse, moving 64³ + 64³, gravity clocks during expansion, distributed storage and FFTs, magnetic expansion and matched 3D boxes. |

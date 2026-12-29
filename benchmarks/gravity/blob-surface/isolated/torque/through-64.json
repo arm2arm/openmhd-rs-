@@ -1,0 +1,4570 @@
+{
+  "binary": "bcfaa30bc60630fa41fc4953e202c289946aaf16458071f093fec0190499e106",
+  "clocks": {
+    "32": {
+      "cases": {
+        "guide-minus-16": {
+          "budget": {
+            "j0": -0.003603164614181365,
+            "j1": -0.0039451272134289625,
+            "measured": 0.09490618272107199,
+            "residual": 2.0816681711721685e-16,
+            "terms": {
+              "arm": -0.011519526975534815,
+              "body": -5.57222741478997e-05,
+              "face": 0.27966597734685467,
+              "mass": -0.17318454537609976
+            }
+          },
+          "digests": {
+            "momentum_sha256": "411b0a1e52787e2d767bcc040b4980ca0607805cc8eddef4b355bd0299ab4c39",
+            "sha256": "670a9f1a160b33d679964aaff1d63d2f7e1bd0107c92dc0c904327e4d4c443d6",
+            "stdout_sha256": "22706b5caaed762548d967b7b2d8e0cf2b689f492e381529539d329f0eef3224",
+            "work_sha256": "6e6db5949b0efbb266f8cc0fae97b13bd76a4a4c868637db016dd5dddc18682e"
+          },
+          "energy_defect": 0.004380940215222173,
+          "hydro": "828ee2fdfd370d5a0ecd57e840576f696a794be3eeaf27f403f0d9eaa06d31d4",
+          "initial": "9a4bf50fec3462ff533033e2aedff35777b0d483ba09322d01a6db102614fb15",
+          "metrics": {
+            "angular_ratio": 1.3242449407517671,
+            "inward": 0.007983441810418115,
+            "magnetic_ratio": 1.3434059085175456,
+            "mass_ratio": 1.209459734221922,
+            "outward": 5.661806101234912e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0949061827210722
+          },
+          "sampled": {
+            "analytic": 2.839934842249657e-05,
+            "error": -2.1475729833403653e-06,
+            "first": 1.0254599780920393e-07,
+            "initial": 0.0,
+            "midpoint": 2.703254605516975e-05,
+            "midpoint_error": -7.807706160135461e-07,
+            "pressure_slope": [
+              1.6292670404678168e-07,
+              1.6292670404678168e-07,
+              0.0
+            ],
+            "slope": 2.6251775439156205e-05,
+            "tension_slope": [
+              2.511939963666235e-10,
+              2.5119399636662417e-10,
+              2.592541964306991e-05
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 0.0,
+              "body": 8.553047533798306e-22,
+              "face": 0.0,
+              "total": 2.0328790734103208e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": 1.7660033243260491e-06,
+                "diffusion": 1.3399390239160233e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": -1.9313874440498992e-10
+              },
+              "polar": {
+                "advection": -8.031816055310937e-06,
+                "diffusion": 3.6248299309495245e-08,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 3.1475180148181733e-07
+              },
+              "side": {
+                "advection": -3.877917745016008e-05,
+                "diffusion": 7.345066071553498e-08,
+                "gas_pressure": 2.3774608896782958e-07,
+                "magnetic_pressure": 2.2674450108940494e-08,
+                "tension": 3.519414079589697e-09
+              }
+            },
+            "kicks": {
+              "closing": 4.764174216450639e-09,
+              "opening": 4.425561129643366e-09
+            },
+            "measured": 0.09490618272107199,
+            "residual": 2.7755575615628914e-16,
+            "scale": -0.00016492032112152283,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_double_l": 64613,
+                  "blend_double_r": 62385,
+                  "blend_star_l": 129231,
+                  "blend_star_r": 129113,
+                  "double_l": 1390,
+                  "double_r": 1260,
+                  "star_l": 2882,
+                  "star_r": 2342
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 8.823285894531443e-07,
+                    "diffusion": 6.3396635490494e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -8.947654557584953e-11
+                  },
+                  "polar": {
+                    "advection": -4.000211989160679e-06,
+                    "diffusion": 1.6998237948171104e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 1.5205837606499325e-07
+                  },
+                  "side": {
+                    "advection": -1.9309603752207572e-05,
+                    "diffusion": 3.3928544112475354e-08,
+                    "gas_pressure": 1.1777360438522585e-07,
+                    "magnetic_pressure": 1.1254901018476373e-08,
+                    "tension": 1.6279244370689835e-09
+                  }
+                },
+                "max_rate_error": 4.336808689942018e-19,
+                "omega": {
+                  "blend_double_l": [
+                    0.41343057679592526,
+                    0.9999999999999997
+                  ],
+                  "blend_double_r": [
+                    0.41343057679592526,
+                    0.9999999999999997
+                  ],
+                  "blend_star_l": [
+                    0.41343057679592526,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.41343057679592526,
+                    0.9999999999999997
+                  ],
+                  "double_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "double_r": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_double_l": 66448,
+                  "blend_double_r": 63936,
+                  "blend_star_l": 131416,
+                  "blend_star_r": 131416
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 8.83674734872905e-07,
+                    "diffusion": 7.059726690110833e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -1.0366219882914038e-10
+                  },
+                  "polar": {
+                    "advection": -4.031604066150258e-06,
+                    "diffusion": 1.925006136132414e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 1.6269342541682406e-07
+                  },
+                  "side": {
+                    "advection": -1.9469573697952506e-05,
+                    "diffusion": 3.952211660305963e-08,
+                    "gas_pressure": 1.1997248458260373e-07,
+                    "magnetic_pressure": 1.141954909046412e-08,
+                    "tension": 1.891489642520713e-09
+                  }
+                },
+                "max_rate_error": 6.505213034913027e-19,
+                "omega": {
+                  "blend_double_l": [
+                    0.395275263532267,
+                    0.9999569851281167
+                  ],
+                  "blend_double_r": [
+                    0.395275263532267,
+                    0.9999569851281167
+                  ],
+                  "blend_star_l": [
+                    0.395275263532267,
+                    0.9999768180566119
+                  ],
+                  "blend_star_r": [
+                    0.395275263532267,
+                    0.9999768180566119
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.273131836482135,
+              "body": -5.572227414790489e-05,
+              "diffusion": -0.001477639994631502,
+              "gas_pressure": -0.0014415815307116974,
+              "magnetic_pressure": -0.00013748730268498961,
+              "mass": -0.17318454537609976,
+              "tension": -0.0019286772827869024
+            }
+          }
+        },
+        "guide-minus-8": {
+          "budget": {
+            "j0": -0.0032823350694444445,
+            "j1": -0.0034799549683079876,
+            "measured": 0.06020710703888965,
+            "residual": 2.0816681711721685e-16,
+            "terms": {
+              "arm": -0.04718285588315531,
+              "body": -0.00021195471629553516,
+              "face": 0.2622045562387674,
+              "mass": -0.15460263860042667
+            }
+          },
+          "digests": {
+            "momentum_sha256": "aa8b7370720d8999526fbff6b85050ff12406f7438aec676c46ed1a45c6d80a6",
+            "sha256": "1af3e3a78a58477c39c733c98d257aa95a26f9148861b35570bcf78ec5a7bef8",
+            "stdout_sha256": "57461b844bdf599687d8f628e20dfc332a53abcdc3e3c29082f6930d2e7c443d",
+            "work_sha256": "b87d7f63ab511dab7046c463baa75f2b6789bee783e082ce69692d631bad6fb4"
+          },
+          "energy_defect": 0.009591219745922308,
+          "hydro": "bcc4d09a90ef1e9d9081054b6f5c0de339b9ff5e3e82c6f09378e6ebde545019",
+          "initial": "ac82020a76a9a428e383878a88bf16ad5a33fb969ee009616b99984d1d587867",
+          "metrics": {
+            "angular_ratio": 1.2540932293468425,
+            "inward": 0.006985762642138387,
+            "magnetic_ratio": 1.315263416219617,
+            "mass_ratio": 1.182875705152994,
+            "outward": 6.756091899381927e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0602071070388899
+          },
+          "sampled": {
+            "analytic": 2.839934842249657e-05,
+            "error": -3.0210782069247792e-06,
+            "first": 9.913386802957731e-08,
+            "initial": 0.0,
+            "midpoint": 2.2605613425925925e-05,
+            "midpoint_error": 2.7726567896458664e-06,
+            "pressure_slope": [
+              9.946753740767977e-07,
+              9.946753740767977e-07,
+              0.0
+            ],
+            "slope": 2.537827021557179e-05,
+            "tension_slope": [
+              2.4510541556968874e-10,
+              2.4510541556968615e-10,
+              2.3388429256587056e-05
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 0.0,
+              "body": 3.441071348220595e-22,
+              "face": 6.776263578034403e-21,
+              "total": 6.776263578034403e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": 6.109571566164783e-06,
+                "diffusion": 8.213041403705579e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": -7.125925327785425e-10
+              },
+              "polar": {
+                "advection": -6.6156236348572615e-06,
+                "diffusion": 5.176706147675191e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 5.387785854882268e-07
+              },
+              "side": {
+                "advection": -3.607063881905964e-05,
+                "diffusion": 1.569850398216008e-06,
+                "gas_pressure": 1.3993335019560765e-06,
+                "magnetic_pressure": 1.454330691869909e-07,
+                "tension": 2.895365738050213e-09
+              }
+            },
+            "kicks": {
+              "closing": 1.5887185973956978e-08,
+              "opening": 1.524447677125177e-08
+            },
+            "measured": 0.06020710703888965,
+            "residual": 2.498001805406602e-16,
+            "scale": -0.00014687883944890015,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_double_l": 9242,
+                  "blend_double_r": 7866,
+                  "blend_star_l": 15776,
+                  "blend_star_r": 15704,
+                  "double_l": 124,
+                  "double_r": 64,
+                  "fallback": 8,
+                  "star_l": 234,
+                  "star_r": 134
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 3.058390984946655e-06,
+                    "diffusion": 3.9304432974715194e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -3.3484161238920836e-10
+                  },
+                  "polar": {
+                    "advection": -3.296725532879172e-06,
+                    "diffusion": 2.435016960791196e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 2.6436434525861923e-07
+                  },
+                  "side": {
+                    "advection": -1.799601929897491e-05,
+                    "diffusion": 7.342251428611683e-07,
+                    "gas_pressure": 6.953320228519978e-07,
+                    "magnetic_pressure": 7.226055057482836e-08,
+                    "tension": 1.348564308045131e-09
+                  }
+                },
+                "max_rate_error": 1.734723475976807e-18,
+                "omega": {
+                  "blend_double_l": [
+                    0.5313533163278041,
+                    0.9999999999999997
+                  ],
+                  "blend_double_r": [
+                    0.5313533163278041,
+                    0.9999999999999997
+                  ],
+                  "blend_star_l": [
+                    0.5313533163278041,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.5313533163278041,
+                    0.9999999999999997
+                  ],
+                  "double_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "double_r": [
+                    1.0,
+                    1.0
+                  ],
+                  "fallback": [
+                    0.5686228480778487,
+                    0.5686228480778507
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_double_l": 9428,
+                  "blend_double_r": 8044,
+                  "blend_star_l": 15840,
+                  "blend_star_r": 15840
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 3.051180581218128e-06,
+                    "diffusion": 4.282598106234059e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -3.7775092038933414e-10
+                  },
+                  "polar": {
+                    "advection": -3.3188981019780896e-06,
+                    "diffusion": 2.7416891868839947e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 2.7441424022960756e-07
+                  },
+                  "side": {
+                    "advection": -1.807461952008473e-05,
+                    "diffusion": 8.356252553548399e-07,
+                    "gas_pressure": 7.040014791040788e-07,
+                    "magnetic_pressure": 7.317251861216256e-08,
+                    "tension": 1.546801430005082e-09
+                  }
+                },
+                "max_rate_error": 1.734723475976807e-18,
+                "omega": {
+                  "blend_double_l": [
+                    0.5132275348243457,
+                    0.9995916642662973
+                  ],
+                  "blend_double_r": [
+                    0.5132275348243457,
+                    0.9995916642662973
+                  ],
+                  "blend_star_l": [
+                    0.5132275348243457,
+                    0.9997070486844347
+                  ],
+                  "blend_star_r": [
+                    0.5132275348243457,
+                    0.9997070486844347
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.24902627924478749,
+              "body": -0.0002119547162955328,
+              "diffusion": -0.019804249300091177,
+              "gas_pressure": -0.009527127986621323,
+              "magnetic_pressure": -0.0009901567151038646,
+              "mass": -0.15460263860042667,
+              "tension": -0.003683044887359023
+            }
+          }
+        },
+        "guide-plus-16": {
+          "budget": {
+            "j0": 0.003603164614181365,
+            "j1": 0.003945127213428963,
+            "measured": 0.09490618272107221,
+            "residual": 2.3592239273284576e-16,
+            "terms": {
+              "arm": -0.011519526975534806,
+              "body": -5.572227414769226e-05,
+              "face": 0.27966597734685467,
+              "mass": -0.17318454537609973
+            }
+          },
+          "digests": {
+            "momentum_sha256": "dc03c11082204e038290231db785ef311f617188aa9b1c8e2cdce2cb7710a77d",
+            "sha256": "a0c1e4b13cdf07a4887b2a3388fffdc8c2ddc4b2967a5c1b8d460d9835263341",
+            "stdout_sha256": "53847ef46ed1aec8e479af7a9fe1c68fff453d5b97cf209d4fbc50ed632d1c49",
+            "work_sha256": "9a9baf772ed95d88290fc6f327d949594267c483f38b95681308a2da59d6eefc"
+          },
+          "energy_defect": 0.004380940215207296,
+          "hydro": "864e7d93086e4b7c6edae9a117492a3bdfb61553a155bf0f6ab085797c312cf3",
+          "initial": "9172e3d70d44798202af65fea28329d6ff952a9368bda800bd2f3e93e7f95248",
+          "metrics": {
+            "angular_ratio": 1.3242449407517674,
+            "inward": 0.007983441810418115,
+            "magnetic_ratio": 1.3434059085175456,
+            "mass_ratio": 1.209459734221922,
+            "outward": 5.6618061012349136e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0949061827210724
+          },
+          "sampled": {
+            "analytic": -2.839934842249657e-05,
+            "error": 2.147572983340372e-06,
+            "first": -1.025459978092039e-07,
+            "initial": 0.0,
+            "midpoint": -2.703254605516975e-05,
+            "midpoint_error": 7.807706160135529e-07,
+            "pressure_slope": [
+              -1.6292670404678168e-07,
+              -1.6292670404678168e-07,
+              0.0
+            ],
+            "slope": -2.6251775439156198e-05,
+            "tension_slope": [
+              -2.5119399636662335e-10,
+              -2.5119399636662955e-10,
+              -2.5925419643069903e-05
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 4.235164736271502e-22,
+              "body": 3.374896899216353e-22,
+              "face": 6.776263578034403e-21,
+              "total": 2.710505431213761e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": -1.7660033243260487e-06,
+                "diffusion": -1.339939023916016e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 1.9313874440498987e-10
+              },
+              "polar": {
+                "advection": 8.031816055310937e-06,
+                "diffusion": -3.624829930949551e-08,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": -3.147518014818172e-07
+              },
+              "side": {
+                "advection": 3.877917745016008e-05,
+                "diffusion": -7.345066071553632e-08,
+                "gas_pressure": -2.377460889678309e-07,
+                "magnetic_pressure": -2.2674450108941384e-08,
+                "tension": -3.5194140795896977e-09
+              }
+            },
+            "kicks": {
+              "closing": -4.764174216424283e-09,
+              "opening": -4.4255611296349905e-09
+            },
+            "measured": 0.09490618272107221,
+            "residual": 2.7755575615628914e-16,
+            "scale": 0.00016492032112152283,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_double_l": 64602,
+                  "blend_double_r": 62406,
+                  "blend_star_l": 129246,
+                  "blend_star_r": 129116,
+                  "double_l": 1382,
+                  "double_r": 1258,
+                  "star_l": 2867,
+                  "star_r": 2339
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -8.82328589453144e-07,
+                    "diffusion": -6.339663549049367e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 8.947654557584949e-11
+                  },
+                  "polar": {
+                    "advection": 4.000211989160679e-06,
+                    "diffusion": -1.699823794817124e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -1.5205837606499322e-07
+                  },
+                  "side": {
+                    "advection": 1.930960375220757e-05,
+                    "diffusion": -3.392854411247598e-08,
+                    "gas_pressure": -1.1777360438522611e-07,
+                    "magnetic_pressure": -1.1254901018476815e-08,
+                    "tension": -1.6279244370689844e-09
+                  }
+                },
+                "max_rate_error": 5.421010862427522e-19,
+                "omega": {
+                  "blend_double_l": [
+                    0.41343057679592526,
+                    0.9999999999999997
+                  ],
+                  "blend_double_r": [
+                    0.41343057679592504,
+                    0.9999999999999997
+                  ],
+                  "blend_star_l": [
+                    0.41343057679592504,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.41343057679592504,
+                    0.9999999999999997
+                  ],
+                  "double_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "double_r": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_double_l": 66397,
+                  "blend_double_r": 63987,
+                  "blend_star_l": 131416,
+                  "blend_star_r": 131416
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -8.836747348729046e-07,
+                    "diffusion": -7.059726690110796e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 1.0366219882914037e-10
+                  },
+                  "polar": {
+                    "advection": 4.031604066150258e-06,
+                    "diffusion": -1.9250061361324274e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -1.6269342541682403e-07
+                  },
+                  "side": {
+                    "advection": 1.9469573697952506e-05,
+                    "diffusion": -3.952211660306033e-08,
+                    "gas_pressure": -1.199724845826048e-07,
+                    "magnetic_pressure": -1.1419549090464569e-08,
+                    "tension": -1.8914896425207135e-09
+                  }
+                },
+                "max_rate_error": 5.421010862427522e-19,
+                "omega": {
+                  "blend_double_l": [
+                    0.39527526353226733,
+                    0.9999569851281167
+                  ],
+                  "blend_double_r": [
+                    0.3952752635322672,
+                    0.9999569851281167
+                  ],
+                  "blend_star_l": [
+                    0.3952752635322672,
+                    0.9999768180566119
+                  ],
+                  "blend_star_r": [
+                    0.3952752635322672,
+                    0.9999768180566119
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.273131836482135,
+              "body": -5.5722274147694305e-05,
+              "diffusion": -0.0014776399946315071,
+              "gas_pressure": -0.0014415815307117054,
+              "magnetic_pressure": -0.000137487302684995,
+              "mass": -0.17318454537609973,
+              "tension": -0.0019286772827869017
+            }
+          }
+        },
+        "guide-plus-8": {
+          "budget": {
+            "j0": 0.0032823350694444445,
+            "j1": 0.0034799549683079893,
+            "measured": 0.06020710703889032,
+            "residual": 3.0531133177191805e-16,
+            "terms": {
+              "arm": -0.047182855883155246,
+              "body": -0.00021195471629547244,
+              "face": 0.2622045562387674,
+              "mass": -0.15460263860042664
+            }
+          },
+          "digests": {
+            "momentum_sha256": "6c691c29baf6ed066fa3889d478ce6585c424297fa2efd9bdbf386c426b8aeee",
+            "sha256": "e512bd76dc54f0eae402271df4c6ebbd2cfe198dbeac8b312a05268673f16464",
+            "stdout_sha256": "7eaa699f82389fadbb5a1263e4c48c334a91cbdc7cbef423ca8a62be0e00223e",
+            "work_sha256": "a870fd53a49630e6b87022b64417015e7e6820d12647e8119c6b5c6e0298f739"
+          },
+          "energy_defect": 0.009591219745920532,
+          "hydro": "c402f8642d52499926839e71ba0ad4e7cfaed2dbed4a3c7573cb79e1beab274a",
+          "initial": "d5b28aee7fb7c005792b4bf786935ae6c3ff79556e3cbdcfd8adbd6818cf7c71",
+          "metrics": {
+            "angular_ratio": 1.254093229346843,
+            "inward": 0.006985762642138387,
+            "magnetic_ratio": 1.315263416219617,
+            "mass_ratio": 1.182875705152994,
+            "outward": 6.756091899381926e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.06020710703889
+          },
+          "sampled": {
+            "analytic": -2.839934842249657e-05,
+            "error": 3.02107820692461e-06,
+            "first": -9.913386802957797e-08,
+            "initial": 0.0,
+            "midpoint": -2.2605613425925925e-05,
+            "midpoint_error": -2.772656789646036e-06,
+            "pressure_slope": [
+              -9.946753740767977e-07,
+              -9.946753740767977e-07,
+              0.0
+            ],
+            "slope": -2.537827021557196e-05,
+            "tension_slope": [
+              -2.4510541556969205e-10,
+              -2.451054155696943e-10,
+              -2.3388429256587226e-05
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 8.470329472543003e-22,
+              "body": 2.2499312661442353e-22,
+              "face": 0.0,
+              "total": 1.4230153513872246e-19
+            },
+            "integrated": {
+              "arm": {
+                "advection": -6.109571566164776e-06,
+                "diffusion": -8.213041403705564e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 7.125925327785437e-10
+              },
+              "polar": {
+                "advection": 6.615623634857261e-06,
+                "diffusion": -5.176706147675191e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": -5.387785854882272e-07
+              },
+              "side": {
+                "advection": 3.6070638819059634e-05,
+                "diffusion": -1.5698503982160112e-06,
+                "gas_pressure": -1.3993335019560749e-06,
+                "magnetic_pressure": -1.4543306918699111e-07,
+                "tension": -2.8953657380502196e-09
+              }
+            },
+            "kicks": {
+              "closing": -1.588718597395327e-08,
+              "opening": -1.5244476771246832e-08
+            },
+            "measured": 0.06020710703889032,
+            "residual": 3.400058012914542e-16,
+            "scale": 0.00014687883944890015,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_double_l": 9255,
+                  "blend_double_r": 7853,
+                  "blend_star_l": 15776,
+                  "blend_star_r": 15704,
+                  "double_l": 124,
+                  "double_r": 64,
+                  "fallback": 8,
+                  "star_l": 234,
+                  "star_r": 134
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -3.058390984946652e-06,
+                    "diffusion": -3.930443297471514e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 3.3484161238920893e-10
+                  },
+                  "polar": {
+                    "advection": 3.2967255328791715e-06,
+                    "diffusion": -2.4350169607911964e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -2.6436434525861944e-07
+                  },
+                  "side": {
+                    "advection": 1.7996019298974906e-05,
+                    "diffusion": -7.342251428611699e-07,
+                    "gas_pressure": -6.953320228519964e-07,
+                    "magnetic_pressure": -7.226055057482837e-08,
+                    "tension": -1.348564308045134e-09
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_double_l": [
+                    0.531353316327805,
+                    0.9999999999999997
+                  ],
+                  "blend_double_r": [
+                    0.531353316327805,
+                    0.9999999999999997
+                  ],
+                  "blend_star_l": [
+                    0.5313533163278052,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.531353316327805,
+                    0.9999999999999997
+                  ],
+                  "double_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "double_r": [
+                    1.0,
+                    1.0
+                  ],
+                  "fallback": [
+                    0.568622848077849,
+                    0.56862284807785
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_double_l": 9447,
+                  "blend_double_r": 8025,
+                  "blend_star_l": 15840,
+                  "blend_star_r": 15840
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -3.0511805812181244e-06,
+                    "diffusion": -4.28259810623405e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 3.7775092038933476e-10
+                  },
+                  "polar": {
+                    "advection": 3.318898101978089e-06,
+                    "diffusion": -2.741689186883994e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -2.744142402296077e-07
+                  },
+                  "side": {
+                    "advection": 1.8074619520084725e-05,
+                    "diffusion": -8.356252553548414e-07,
+                    "gas_pressure": -7.040014791040785e-07,
+                    "magnetic_pressure": -7.317251861216273e-08,
+                    "tension": -1.5468014300050855e-09
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_double_l": [
+                    0.5132275348243468,
+                    0.9995916642662973
+                  ],
+                  "blend_double_r": [
+                    0.5132275348243468,
+                    0.9995916642662973
+                  ],
+                  "blend_star_l": [
+                    0.5132275348243468,
+                    0.9997070486844347
+                  ],
+                  "blend_star_r": [
+                    0.5132275348243468,
+                    0.9997070486844354
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.24902627924478749,
+              "body": -0.00021195471629547395,
+              "diffusion": -0.01980424930009119,
+              "gas_pressure": -0.00952712798662131,
+              "magnetic_pressure": -0.0009901567151038662,
+              "mass": -0.15460263860042664,
+              "tension": -0.003683044887359026
+            }
+          }
+        },
+        "zero-minus-16": {
+          "budget": {
+            "j0": -0.003603164614181365,
+            "j1": -0.003953721383160386,
+            "measured": 0.09729135538223721,
+            "residual": 4.718447854656915e-16,
+            "terms": {
+              "arm": -0.011512102759519393,
+              "body": -5.6577926648336884e-05,
+              "face": 0.2821476463738543,
+              "mass": -0.17328761030544984
+            }
+          },
+          "digests": {
+            "momentum_sha256": "68f507f98b6fd5c55417df5b2abf5f8a7bfcd3e45299f297697349d4c8c6cf55",
+            "sha256": "8410e57ebade58be008acacef91dc024e0a55fe77081aa08c83dccc9a78c02c3",
+            "stdout_sha256": "83e9f6134d254e8c1a1aacf674498e0c186ae114a8d7afffaffcd594005b9f6a",
+            "work_sha256": "ce063b7fa7c91c4106bdf7789f6eaf98ed815a412f458e04f9674b4d1ca9844e"
+          },
+          "energy_defect": 0.004411036811993813,
+          "hydro": "828ee2fdfd370d5a0ecd57e840576f696a794be3eeaf27f403f0d9eaa06d31d4",
+          "initial": "400098ce1dbc7d351afb2b6b3d067de014f932904c85d0b329309d50723725dd",
+          "metrics": {
+            "angular_ratio": 1.3272951622119262,
+            "inward": 0.007989155979726681,
+            "magnetic_ratio": null,
+            "mass_ratio": 1.209610515658868,
+            "outward": 5.6626036336691356e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0972913553822372
+          },
+          "sampled": {
+            "analytic": 0.0,
+            "error": 0.0,
+            "first": 0.0,
+            "initial": 0.0,
+            "midpoint": 0.0,
+            "midpoint_error": 0.0,
+            "pressure_slope": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "tension_slope": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 2.117582368135751e-22,
+              "body": 7.213014941462401e-22,
+              "face": 6.776263578034403e-21,
+              "total": 4.743384504624082e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": 1.7715293072468466e-06,
+                "diffusion": 1.2728706957093258e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "polar": {
+                "advection": -8.021317925329675e-06,
+                "diffusion": 3.5971197737988114e-08,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "side": {
+                "advection": -3.8870186840861426e-05,
+                "diffusion": 6.91716880692952e-08,
+                "gas_pressure": 2.4868038060259033e-07,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              }
+            },
+            "kicks": {
+              "closing": 4.839750782150495e-09,
+              "opening": 4.492262311409992e-09
+            },
+            "measured": 0.09729135538223721,
+            "residual": 3.885780586188048e-16,
+            "scale": -0.0001649408814777684,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_star_l": 192761,
+                  "blend_star_r": 191352,
+                  "star_l": 4968,
+                  "star_r": 4135
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 8.849482981170159e-07,
+                    "diffusion": 6.021320507383075e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": -3.9948040488147565e-06,
+                    "diffusion": 1.686976063136995e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": -1.935281126689668e-05,
+                    "diffusion": 3.1948287202767165e-08,
+                    "gas_pressure": 1.2319191281149423e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 4.336808689942018e-19,
+                "omega": {
+                  "blend_star_l": [
+                    0.4133538478903298,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.4133538478903298,
+                    0.9999999999999997
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_star_l": 197566,
+                  "blend_star_r": 195650
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 8.865810091298307e-07,
+                    "diffusion": 6.707386449710184e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": -4.026513876514919e-06,
+                    "diffusion": 1.9101437106618165e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": -1.9517375573964743e-05,
+                    "diffusion": 3.722340086652802e-08,
+                    "gas_pressure": 1.254884677910961e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 4.336808689942018e-19,
+                "omega": {
+                  "blend_star_l": [
+                    0.39519131327462376,
+                    0.9999758879225581
+                  ],
+                  "blend_star_r": [
+                    0.39519131327462376,
+                    0.9999758879225581
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.2735524089279574,
+              "body": -5.657792664833251e-05,
+              "diffusion": -0.001409171293955671,
+              "gas_pressure": -0.0015076940196667298,
+              "magnetic_pressure": -0.0,
+              "mass": -0.17328761030544984,
+              "tension": -0.0
+            }
+          }
+        },
+        "zero-minus-8": {
+          "budget": {
+            "j0": -0.0032823350694444445,
+            "j1": -0.003495790525924878,
+            "measured": 0.06503158634458428,
+            "residual": 4.3021142204224816e-16,
+            "terms": {
+              "arm": -0.04719778730997664,
+              "body": -0.00022656605073750658,
+              "face": 0.26738344479106124,
+              "mass": -0.15492750508576325
+            }
+          },
+          "digests": {
+            "momentum_sha256": "0b687efa4f39a13c4c8c6fdb8f338cabd34c3c7c98b9caf0e44229393d2e7214",
+            "sha256": "4ad62627b8000c9852dc04c7329fe422dbe7aea2fef6532e2c35773463526854",
+            "stdout_sha256": "49e4165bbe81f0c29d366fb4a2682fa7ff23a70b8fef62fef18ed94837101f84",
+            "work_sha256": "6d311e49aab88dec99d5033e1063ce9f1ac978041ef282e5bc605f16f89c6d1b"
+          },
+          "energy_defect": 0.009589312018493668,
+          "hydro": "bcc4d09a90ef1e9d9081054b6f5c0de339b9ff5e3e82c6f09378e6ebde545019",
+          "initial": "814170e55fdbb02f4fa6c02ee198f423bf85549208c0fffeb038507419d6f88f",
+          "metrics": {
+            "angular_ratio": 1.2602842865601376,
+            "inward": 0.0070029768828050835,
+            "magnetic_ratio": null,
+            "mass_ratio": 1.1833304314341533,
+            "outward": 6.75728301370364e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0650315863445843
+          },
+          "sampled": {
+            "analytic": 0.0,
+            "error": 0.0,
+            "first": 0.0,
+            "initial": 0.0,
+            "midpoint": 0.0,
+            "midpoint_error": 0.0,
+            "pressure_slope": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "tension_slope": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 0.0,
+              "body": 4.896909226313924e-22,
+              "face": 0.0,
+              "total": 6.098637220230962e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": 6.157117444009983e-06,
+                "diffusion": 7.779037475055338e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "polar": {
+                "advection": -6.4830448025787735e-06,
+                "diffusion": 5.182995972029037e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "side": {
+                "advection": -3.626774711465577e-05,
+                "diffusion": 1.477313192106645e-06,
+                "gas_pressure": 1.4671115812824803e-06,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              }
+            },
+            "kicks": {
+              "closing": 1.701272815641305e-08,
+              "opening": 1.627782321675447e-08
+            },
+            "measured": 0.06503158634458428,
+            "residual": 4.440892098500626e-16,
+            "scale": -0.0001469353032583711,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_star_l": 24668,
+                  "blend_star_r": 23388,
+                  "fallback": 24,
+                  "star_l": 670,
+                  "star_r": 402
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 3.0817356395539166e-06,
+                    "diffusion": 3.7194161976704416e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": -3.2305622758218965e-06,
+                    "diffusion": 2.436870594504928e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": -1.809226588835479e-05,
+                    "diffusion": 6.90672244286183e-07,
+                    "gas_pressure": 7.290400442557229e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_star_l": [
+                    0.5303972911628304,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.5303972911628304,
+                    0.9999999999999997
+                  ],
+                  "fallback": [
+                    0.5630972431049642,
+                    0.5810877595275469
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_star_l": 25273,
+                  "blend_star_r": 23867,
+                  "fallback": 12
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 3.0753818044560666e-06,
+                    "diffusion": 4.0596212773848965e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": -3.252482526756877e-06,
+                    "diffusion": 2.7461253775241094e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": -1.8175481226300976e-05,
+                    "diffusion": 7.866409478204622e-07,
+                    "gas_pressure": 7.380715370267573e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_star_l": [
+                    0.5122773018749112,
+                    0.9997041197362412
+                  ],
+                  "blend_star_r": [
+                    0.5122773018749112,
+                    0.9997041197362412
+                  ],
+                  "fallback": [
+                    0.5489092970502032,
+                    0.5524306232941301
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.24904616972054852,
+              "body": -0.0002265660507375099,
+              "diffusion": -0.01887576692129685,
+              "gas_pressure": -0.009984745318167076,
+              "magnetic_pressure": -0.0,
+              "mass": -0.15492750508576325,
+              "tension": -0.0
+            }
+          }
+        },
+        "zero-plus-16": {
+          "budget": {
+            "j0": 0.003603164614181365,
+            "j1": 0.003953721383160385,
+            "measured": 0.09729135538223699,
+            "residual": 3.0531133177191805e-16,
+            "terms": {
+              "arm": -0.011512102759519372,
+              "body": -5.6577926648326814e-05,
+              "face": 0.2821476463738542,
+              "mass": -0.1732876103054498
+            }
+          },
+          "digests": {
+            "momentum_sha256": "1f9c42178e3de7e91321433d8d8e39cdcdbb30508528c0e6a7674f2a9f2fd4a6",
+            "sha256": "266b9f0796f1fd36d7822144303f63ff67c73b381b6adce776c75b5b67646e7d",
+            "stdout_sha256": "c344af5fbaf6532a49c27bd1ba0497b699defd930f131ae361b5c96482f66d5f",
+            "work_sha256": "039d3453a1cda6e1d7701edd62e579a9ce576be341af5df9937fe045bedbaf44"
+          },
+          "energy_defect": 0.004411036812027341,
+          "hydro": "864e7d93086e4b7c6edae9a117492a3bdfb61553a155bf0f6ab085797c312cf3",
+          "initial": "7cf3ccbc997b623f5179b1bdbf3ca363e928d0e0fba354bad294d0773336067d",
+          "metrics": {
+            "angular_ratio": 1.3272951622119258,
+            "inward": 0.007989155979726681,
+            "magnetic_ratio": null,
+            "mass_ratio": 1.209610515658868,
+            "outward": 5.662603633669135e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.097291355382237
+          },
+          "sampled": {
+            "analytic": -0.0,
+            "error": 0.0,
+            "first": 0.0,
+            "initial": 0.0,
+            "midpoint": -0.0,
+            "midpoint_error": 0.0,
+            "pressure_slope": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "tension_slope": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 2.117582368135751e-22,
+              "body": 1.0257039595657543e-21,
+              "face": 0.0,
+              "total": 2.0328790734103208e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": -1.7715293072468438e-06,
+                "diffusion": -1.272870695709319e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "polar": {
+                "advection": 8.021317925329675e-06,
+                "diffusion": -3.5971197737988756e-08,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "side": {
+                "advection": 3.887018684086141e-05,
+                "diffusion": -6.917168806929658e-08,
+                "gas_pressure": -2.4868038060259875e-07,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              }
+            },
+            "kicks": {
+              "closing": -4.839750782143395e-09,
+              "opening": -4.492262311415127e-09
+            },
+            "measured": 0.09729135538223699,
+            "residual": 2.914335439641036e-16,
+            "scale": 0.0001649408814777684,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_star_l": 192879,
+                  "blend_star_r": 191269,
+                  "star_l": 4939,
+                  "star_r": 4129
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -8.849482981170143e-07,
+                    "diffusion": -6.021320507383044e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": 3.994804048814756e-06,
+                    "diffusion": -1.6869760631370257e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": 1.9352811266896672e-05,
+                    "diffusion": -3.194828720276784e-08,
+                    "gas_pressure": -1.2319191281149857e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 4.336808689942018e-19,
+                "omega": {
+                  "blend_star_l": [
+                    0.4133538478903293,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.4133538478903293,
+                    0.9999999999999997
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_star_l": 197644,
+                  "blend_star_r": 195572
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -8.865810091298296e-07,
+                    "diffusion": -6.707386449710147e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": 4.026513876514918e-06,
+                    "diffusion": -1.91014371066185e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": 1.9517375573964737e-05,
+                    "diffusion": -3.7223400866528744e-08,
+                    "gas_pressure": -1.2548846779110015e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 5.421010862427522e-19,
+                "omega": {
+                  "blend_star_l": [
+                    0.39519131327462315,
+                    0.9999758879225581
+                  ],
+                  "blend_star_r": [
+                    0.39519131327462315,
+                    0.9999758879225581
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.2735524089279573,
+              "body": -5.6577926648320594e-05,
+              "diffusion": -0.001409171293955679,
+              "gas_pressure": -0.001507694019666781,
+              "magnetic_pressure": 0.0,
+              "mass": -0.1732876103054498,
+              "tension": 0.0
+            }
+          }
+        },
+        "zero-plus-8": {
+          "budget": {
+            "j0": 0.0032823350694444445,
+            "j1": 0.003495790525924878,
+            "measured": 0.06503158634458428,
+            "residual": 4.163336342344337e-16,
+            "terms": {
+              "arm": -0.04719778730997657,
+              "body": -0.0002265660507375873,
+              "face": 0.2673834447910613,
+              "mass": -0.15492750508576328
+            }
+          },
+          "digests": {
+            "momentum_sha256": "d05935bc52f6c692d0c5bb4f3e6cfddd7ed8903533351aaff7cd8538290c8490",
+            "sha256": "77a82b48577a17d8fe5ceaa8fb29093e4d80cf79ea5f14866072df4b3503a125",
+            "stdout_sha256": "4477e95ed96b78129ef2242ce899f7bccaa760e3b95c15e8ffbe5a2f9adbfe1d",
+            "work_sha256": "77ce4e231a86d2d619fda0831d375fbc7eac0087c493de1e1b2aefcbe83d58fe"
+          },
+          "energy_defect": 0.009589312018485008,
+          "hydro": "c402f8642d52499926839e71ba0ad4e7cfaed2dbed4a3c7573cb79e1beab274a",
+          "initial": "17807a212f336c3623431ad4cc57d693fec51f4a8d49f81641bb620ef130fb9a",
+          "metrics": {
+            "angular_ratio": 1.2602842865601376,
+            "inward": 0.007002976882805084,
+            "magnetic_ratio": null,
+            "mass_ratio": 1.1833304314341533,
+            "outward": 6.757283013703638e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0650315863445843
+          },
+          "sampled": {
+            "analytic": -0.0,
+            "error": 0.0,
+            "first": 0.0,
+            "initial": 0.0,
+            "midpoint": -0.0,
+            "midpoint_error": 0.0,
+            "pressure_slope": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "tension_slope": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 8.470329472543003e-22,
+              "body": 8.867376166568457e-22,
+              "face": 0.0,
+              "total": 5.421010862427522e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": -6.157117444009979e-06,
+                "diffusion": -7.779037475055283e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "polar": {
+                "advection": 6.483044802578773e-06,
+                "diffusion": -5.182995972029028e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "side": {
+                "advection": 3.626774711465577e-05,
+                "diffusion": -1.477313192106644e-06,
+                "gas_pressure": -1.4671115812824735e-06,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              }
+            },
+            "kicks": {
+              "closing": -1.701272815641765e-08,
+              "opening": -1.627782321676035e-08
+            },
+            "measured": 0.06503158634458428,
+            "residual": 3.885780586188048e-16,
+            "scale": 0.0001469353032583711,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_star_l": 24667,
+                  "blend_star_r": 23389,
+                  "fallback": 24,
+                  "star_l": 670,
+                  "star_r": 402
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -3.0817356395539145e-06,
+                    "diffusion": -3.7194161976704146e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": 3.230562275821896e-06,
+                    "diffusion": -2.4368705945049236e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": 1.809226588835479e-05,
+                    "diffusion": -6.906722442861825e-07,
+                    "gas_pressure": -7.290400442557196e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_star_l": [
+                    0.5303972911628304,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.5303972911628304,
+                    0.9999999999999997
+                  ],
+                  "fallback": [
+                    0.5630972431049649,
+                    0.5810877595275472
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_star_l": 25279,
+                  "blend_star_r": 23861,
+                  "fallback": 12
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -3.0753818044560644e-06,
+                    "diffusion": -4.0596212773848684e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": 3.2524825267568766e-06,
+                    "diffusion": -2.7461253775241046e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": 1.8175481226300976e-05,
+                    "diffusion": -7.866409478204615e-07,
+                    "gas_pressure": -7.380715370267538e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_star_l": [
+                    0.5122773018749112,
+                    0.9997041197362412
+                  ],
+                  "blend_star_r": [
+                    0.5122773018749112,
+                    0.9997041197362418
+                  ],
+                  "fallback": [
+                    0.5489092970502035,
+                    0.5524306232941303
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.24904616972054858,
+              "body": -0.00022656605073758125,
+              "diffusion": -0.018875766921296798,
+              "gas_pressure": -0.009984745318167029,
+              "magnetic_pressure": 0.0,
+              "mass": -0.15492750508576328,
+              "tension": 0.0
+            }
+          }
+        }
+      },
+      "fine_minus_coarse": {
+        "guide-minus": {
+          "energy_defect": -0.005210279530700135,
+          "measured": 0.034699075682182334,
+          "terms": {
+            "advection": 0.02410555723734753,
+            "body": 0.0001562324421476279,
+            "diffusion": 0.018326609305459676,
+            "gas_pressure": 0.008085546455909625,
+            "magnetic_pressure": 0.000852669412418875,
+            "mass": -0.01858190677567309,
+            "tension": 0.0017543676045721206
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.030887774170545702,
+              "diffusion": 0.004779235200717138,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -3.6804636423429664e-06
+            },
+            "polar": {
+              "advection": 0.0036598245055735057,
+              "diffusion": 0.0033046809538322696,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.001759675542568936
+            },
+            "side": {
+              "advection": -0.010442041438771726,
+              "diffusion": 0.010242693150910268,
+              "gas_pressure": 0.008085546455909625,
+              "magnetic_pressure": 0.000852669412418875,
+              "tension": -1.6274743544722734e-06
+            }
+          }
+        },
+        "guide-plus": {
+          "energy_defect": -0.0052102795307132355,
+          "measured": 0.03469907568218189,
+          "terms": {
+            "advection": 0.02410555723734753,
+            "body": 0.00015623244214777964,
+            "diffusion": 0.018326609305459683,
+            "gas_pressure": 0.008085546455909604,
+            "magnetic_pressure": 0.0008526694124188711,
+            "mass": -0.01858190677567309,
+            "tension": 0.0017543676045721243
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.030887774170545654,
+              "diffusion": 0.004779235200717133,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -3.6804636423429753e-06
+            },
+            "polar": {
+              "advection": 0.0036598245055735126,
+              "diffusion": 0.003304680953832268,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0017596755425689393
+            },
+            "side": {
+              "advection": -0.010442041438771671,
+              "diffusion": 0.010242693150910281,
+              "gas_pressure": 0.008085546455909604,
+              "magnetic_pressure": 0.0008526694124188711,
+              "tension": -1.6274743544722327e-06
+            }
+          }
+        },
+        "zero-minus": {
+          "energy_defect": -0.005178275206499855,
+          "measured": 0.03225976903765293,
+          "terms": {
+            "advection": 0.02450623920740888,
+            "body": 0.0001699881240891774,
+            "diffusion": 0.01746659562734118,
+            "gas_pressure": 0.008477051298500345,
+            "magnetic_pressure": 0.0,
+            "mass": -0.01836010521968659,
+            "tension": 0.0
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.031163205560554443,
+              "diffusion": 0.0045224789899027985,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            },
+            "polar": {
+              "advection": 0.004509708203690475,
+              "diffusion": 0.0033093146600521725,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            },
+            "side": {
+              "advection": -0.011166674556836093,
+              "diffusion": 0.009634801977386207,
+              "gas_pressure": 0.008477051298500345,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            }
+          }
+        },
+        "zero-plus": {
+          "energy_defect": -0.0051782752064576665,
+          "measured": 0.03225976903765271,
+          "terms": {
+            "advection": 0.024506239207408714,
+            "body": 0.00016998812408926066,
+            "diffusion": 0.017466595627341118,
+            "gas_pressure": 0.008477051298500248,
+            "magnetic_pressure": 0.0,
+            "mass": -0.018360105219686534,
+            "tension": 0.0
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.031163205560554432,
+              "diffusion": 0.004522478989902764,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            },
+            "polar": {
+              "advection": 0.004509708203690475,
+              "diffusion": 0.003309314660052163,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            },
+            "side": {
+              "advection": -0.011166674556836176,
+              "diffusion": 0.009634801977386191,
+              "gas_pressure": 0.008477051298500248,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            }
+          }
+        }
+      },
+      "guide_minus_zero": {
+        "minus-16": {
+          "budget": {
+            "measured": -0.0023851726611652246,
+            "terms": {
+              "arm": -7.424216015421495e-06,
+              "body": 8.556525004371835e-07,
+              "face": -0.0024816690269996444,
+              "mass": 0.00010306492935008293
+            }
+          },
+          "energy_defect": -3.009659677163934e-05,
+          "measured": -0.0023851726611652246,
+          "metrics": {
+            "angular_ratio": -0.003050221460159097,
+            "inward": -5.714169308565845e-06,
+            "mass_ratio": -0.00015078143694591262,
+            "outward": -7.975324342233102e-09,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": -0.0023851726611650026
+          },
+          "terms": {
+            "advection": -0.00042057244582238695,
+            "body": 8.556525004276222e-07,
+            "diffusion": -6.846870067583086e-05,
+            "gas_pressure": 6.61124889550324e-05,
+            "magnetic_pressure": -0.00013748730268498961,
+            "mass": 0.00010306492935008293,
+            "tension": -0.0019286772827869024
+          },
+          "walls": {
+            "arm": {
+              "advection": 3.216799877007147e-05,
+              "diffusion": -4.076331815887585e-05,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 1.171103373384012e-06
+            },
+            "polar": {
+              "advection": 6.971857864680742e-05,
+              "diffusion": -1.7074032057504877e-06,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -0.0019085082986825498
+            },
+            "side": {
+              "advection": -0.0005224590232392468,
+              "diffusion": -2.599797931120433e-05,
+              "gas_pressure": 6.61124889550324e-05,
+              "magnetic_pressure": -0.00013748730268498961,
+              "tension": -2.134008747773653e-05
+            }
+          }
+        },
+        "minus-8": {
+          "budget": {
+            "measured": -0.004824479305694629,
+            "terms": {
+              "arm": 1.4931426821331029e-05,
+              "body": 1.4611334441971417e-05,
+              "face": -0.00517888855229387,
+              "mass": 0.00032486648533658347
+            }
+          },
+          "energy_defect": 1.9077274286405377e-06,
+          "measured": -0.004824479305694629,
+          "metrics": {
+            "angular_ratio": -0.006191057213295048,
+            "inward": -1.7214240666696412e-05,
+            "mass_ratio": -0.00045472628115938996,
+            "outward": -1.1911143217132789e-08,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": -0.004824479305694407
+          },
+          "terms": {
+            "advection": -1.9890475761036308e-05,
+            "body": 1.461133444197711e-05,
+            "diffusion": -0.0009284823787943271,
+            "gas_pressure": 0.0004576173315457531,
+            "magnetic_pressure": -0.0009901567151038646,
+            "mass": 0.00032486648533658347,
+            "tension": -0.003683044887359023
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.0003075993887788134,
+              "diffusion": -0.0002975195289732155,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 4.8515670157269785e-06
+            },
+            "polar": {
+              "advection": 0.0009196022767637771,
+              "diffusion": 2.9263030141522817e-06,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -0.0036681838412514858
+            },
+            "side": {
+              "advection": -0.001247092141303613,
+              "diffusion": -0.0006338891528352639,
+              "gas_pressure": 0.0004576173315457531,
+              "magnetic_pressure": -0.0009901567151038646,
+              "tension": -1.9712613123264257e-05
+            }
+          }
+        },
+        "plus-16": {
+          "budget": {
+            "measured": -0.0023851726611647805,
+            "terms": {
+              "arm": -7.424216015433638e-06,
+              "body": 8.556525006345558e-07,
+              "face": -0.0024816690269995334,
+              "mass": 0.00010306492935008293
+            }
+          },
+          "energy_defect": -3.0096596820045063e-05,
+          "measured": -0.0023851726611647805,
+          "metrics": {
+            "angular_ratio": -0.003050221460158431,
+            "inward": -5.714169308565845e-06,
+            "mass_ratio": -0.00015078143694591262,
+            "outward": -7.975324342212773e-09,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": -0.0023851726611645585
+          },
+          "terms": {
+            "advection": -0.00042057244582227593,
+            "body": 8.556525006262887e-07,
+            "diffusion": -6.846870067582804e-05,
+            "gas_pressure": 6.611248895507555e-05,
+            "magnetic_pressure": -0.000137487302684995,
+            "mass": 0.00010306492935008293,
+            "tension": -0.0019286772827869017
+          },
+          "walls": {
+            "arm": {
+              "advection": 3.216799877005759e-05,
+              "diffusion": -4.076331815887585e-05,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 1.1711033733840117e-06
+            },
+            "polar": {
+              "advection": 6.971857864680742e-05,
+              "diffusion": -1.707403205748238e-06,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -0.0019085082986825491
+            },
+            "side": {
+              "advection": -0.0005224590232391635,
+              "diffusion": -2.5997979311204004e-05,
+              "gas_pressure": 6.611248895507555e-05,
+              "magnetic_pressure": -0.000137487302684995,
+              "tension": -2.1340087477736537e-05
+            }
+          }
+        },
+        "plus-8": {
+          "budget": {
+            "measured": -0.004824479305693963,
+            "terms": {
+              "arm": 1.493142682132409e-05,
+              "body": 1.4611334442114857e-05,
+              "face": -0.005178888552293925,
+              "mass": 0.000324866485336639
+            }
+          },
+          "energy_defect": 1.9077274355239204e-06,
+          "measured": -0.004824479305693963,
+          "metrics": {
+            "angular_ratio": -0.006191057213294604,
+            "inward": -1.721424066669728e-05,
+            "mass_ratio": -0.00045472628115938996,
+            "outward": -1.1911143217119237e-08,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": -0.004824479305694185
+          },
+          "terms": {
+            "advection": -1.989047576109182e-05,
+            "body": 1.4611334442107295e-05,
+            "diffusion": -0.000928482378794393,
+            "gas_pressure": 0.0004576173315457184,
+            "magnetic_pressure": -0.0009901567151038662,
+            "mass": 0.000324866485336639,
+            "tension": -0.003683044887359026
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.0003075993887788342,
+              "diffusion": -0.0002975195289732441,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 4.851567015726987e-06
+            },
+            "polar": {
+              "advection": 0.0009196022767637702,
+              "diffusion": 2.926303014146644e-06,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -0.0036681838412514884
+            },
+            "side": {
+              "advection": -0.0012470921413036684,
+              "diffusion": -0.0006338891528352934,
+              "gas_pressure": 0.0004576173315457184,
+              "magnetic_pressure": -0.0009901567151038662,
+              "tension": -1.9712613123264304e-05
+            }
+          }
+        }
+      },
+      "manifest": "7b17c46b06b13618f5e204f42df69c4e665adb264256fa89669790cca101c008",
+      "passed": true,
+      "reflection": {
+        "guide-16": {
+          "components": {
+            "advection": 0.0,
+            "body": 2.1058594321457513e-16,
+            "diffusion": 5.204170427930421e-18,
+            "gas_pressure": 8.023096076392733e-18,
+            "magnetic_pressure": 5.3939058081153846e-18,
+            "mass": 2.7755575615628914e-17,
+            "tension": 6.505213034913027e-19
+          },
+          "errors": {
+            "angular_ratio": 2.220446049250313e-16,
+            "arm": 8.673617379884035e-18,
+            "body": 2.0744175691436717e-16,
+            "face": 0.0,
+            "inward": 0.0,
+            "magnetic_ratio": 0.0,
+            "mass": 2.7755575615628914e-17,
+            "mass_ratio": 0.0,
+            "outward": 1.3552527156068805e-20,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 2.220446049250313e-16
+          },
+          "passed": true
+        },
+        "guide-8": {
+          "components": {
+            "advection": 0.0,
+            "body": 5.884507291165075e-17,
+            "diffusion": 1.3877787807814457e-17,
+            "gas_pressure": 1.214306433183765e-17,
+            "magnetic_pressure": 1.5178830414797062e-18,
+            "mass": 2.7755575615628914e-17,
+            "tension": 3.0357660829594124e-18
+          },
+          "errors": {
+            "angular_ratio": 4.440892098500626e-16,
+            "arm": 6.245004513516506e-17,
+            "body": 6.272109567828643e-17,
+            "face": 0.0,
+            "inward": 0.0,
+            "magnetic_ratio": 0.0,
+            "mass": 2.7755575615628914e-17,
+            "mass_ratio": 0.0,
+            "outward": 1.3552527156068805e-20,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 2.220446049250313e-16
+          },
+          "passed": true
+        },
+        "zero-16": {
+          "components": {
+            "advection": 1.1102230246251565e-16,
+            "body": 1.1919447633762514e-17,
+            "diffusion": 8.023096076392733e-18,
+            "gas_pressure": 5.117434254131581e-17,
+            "magnetic_pressure": 0.0,
+            "mass": 2.7755575615628914e-17,
+            "tension": 0.0
+          },
+          "errors": {
+            "angular_ratio": 4.440892098500626e-16,
+            "arm": 2.0816681711721685e-17,
+            "body": 1.0069527676959122e-17,
+            "face": 1.1102230246251565e-16,
+            "inward": 0.0,
+            "mass": 2.7755575615628914e-17,
+            "mass_ratio": 0.0,
+            "outward": 6.776263578034403e-21,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 2.220446049250313e-16
+          },
+          "passed": true
+        },
+        "zero-8": {
+          "components": {
+            "advection": 5.551115123125783e-17,
+            "body": 7.134050294954619e-17,
+            "diffusion": 5.204170427930421e-17,
+            "gas_pressure": 4.683753385137379e-17,
+            "magnetic_pressure": 0.0,
+            "mass": 2.7755575615628914e-17,
+            "tension": 0.0
+          },
+          "errors": {
+            "angular_ratio": 0.0,
+            "arm": 6.938893903907228e-17,
+            "body": 8.07188517415458e-17,
+            "face": 5.551115123125783e-17,
+            "inward": 8.673617379884035e-19,
+            "mass": 2.7755575615628914e-17,
+            "mass_ratio": 0.0,
+            "outward": 2.710505431213761e-20,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 0.0
+          },
+          "passed": true
+        }
+      }
+    },
+    "64": {
+      "cases": {
+        "guide-minus-16": {
+          "budget": {
+            "j0": -0.003603164614181365,
+            "j1": -0.003945133116489553,
+            "measured": 0.09490782101996276,
+            "residual": 0.0,
+            "terms": {
+              "arm": -0.011519424543181217,
+              "body": -5.5467314002717175e-05,
+              "face": 0.27966804450501576,
+              "mass": -0.17318533162786906
+            }
+          },
+          "digests": {
+            "momentum_sha256": "92a7ca1eb9530f307b2d2660ea3fc5e900874af561361fb087665e44c03c79b0",
+            "sha256": "41f4b9dbcfe922e6bd1b016616fd3eadb41571f09eb0e236cb3cade5e69cf765",
+            "stdout_sha256": "5551dfcfff17312e33e43c25de317c37645391a0c9ef1d718a21400f4ebb0341",
+            "work_sha256": "8be7671788b6b28494c5abdef51ee1013e4dc3b7da8d1853821981f252b2aba5"
+          },
+          "energy_defect": 0.004380919173008091,
+          "hydro": "828ee2fdfd370d5a0ecd57e840576f696a794be3eeaf27f403f0d9eaa06d31d4",
+          "initial": "9a4bf50fec3462ff533033e2aedff35777b0d483ba09322d01a6db102614fb15",
+          "metrics": {
+            "angular_ratio": 1.3242481814886828,
+            "inward": 0.007983791243041518,
+            "magnetic_ratio": 1.343408586492065,
+            "mass_ratio": 1.2094608843464811,
+            "outward": 5.692396815958375e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0949078210199628
+          },
+          "sampled": {
+            "analytic": 2.839934842249657e-05,
+            "error": -2.1642992642342415e-06,
+            "first": 5.124033038723111e-08,
+            "initial": 0.0,
+            "midpoint": 2.703254605516975e-05,
+            "midpoint_error": -7.974968969074223e-07,
+            "pressure_slope": [
+              1.8302917119622855e-07,
+              1.8302917119622855e-07,
+              0.0
+            ],
+            "slope": 2.623504915826233e-05,
+            "tension_slope": [
+              6.275815147432185e-11,
+              6.275815147432215e-11,
+              2.5868865299566924e-05
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 2.117582368135751e-22,
+              "body": 4.235164736271502e-22,
+              "face": 6.776263578034403e-21,
+              "total": 2.0328790734103208e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": 1.7659582635561627e-06,
+                "diffusion": 1.340203433615933e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": -1.8960553607863857e-10
+              },
+              "polar": {
+                "advection": -8.031766373411175e-06,
+                "diffusion": 3.623390932068079e-08,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 3.1470432828212455e-07
+              },
+              "side": {
+                "advection": -3.8779199764352096e-05,
+                "diffusion": 7.33850867966424e-08,
+                "gas_pressure": 2.3749805363817948e-07,
+                "magnetic_pressure": 2.263997919377866e-08,
+                "tension": 3.517213149169502e-09
+              }
+            },
+            "kicks": {
+              "closing": 4.658347211191511e-09,
+              "opening": 4.489348724793177e-09
+            },
+            "measured": 0.09490782101996276,
+            "residual": 8.326672684688674e-17,
+            "scale": -0.00016492047795097837,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_double_l": 131627,
+                  "blend_double_r": 125638,
+                  "blend_star_l": 260595,
+                  "blend_star_r": 260514,
+                  "double_l": 1499,
+                  "double_r": 1204,
+                  "star_l": 3000,
+                  "star_r": 2355
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 8.82667592452455e-07,
+                    "diffusion": 6.519528420769799e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -9.126654165916515e-11
+                  },
+                  "polar": {
+                    "advection": -4.00806944430914e-06,
+                    "diffusion": 1.755047177287277e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 1.5468122673255447e-07
+                  },
+                  "side": {
+                    "advection": -1.9349775785128494e-05,
+                    "diffusion": 3.5282971402774536e-08,
+                    "gas_pressure": 1.1819470815071958e-07,
+                    "magnetic_pressure": 1.1278821346206765e-08,
+                    "tension": 1.6923380348435067e-09
+                  }
+                },
+                "max_rate_error": 5.421010862427522e-19,
+                "omega": {
+                  "blend_double_l": [
+                    0.40443788754798465,
+                    0.9999999999999997
+                  ],
+                  "blend_double_r": [
+                    0.40443788754798465,
+                    0.9999999999999997
+                  ],
+                  "blend_star_l": [
+                    0.40443788754798465,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.40443788754798465,
+                    0.9999999999999997
+                  ],
+                  "double_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "double_r": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_double_l": 133508,
+                  "blend_double_r": 127236,
+                  "blend_star_l": 262844,
+                  "blend_star_r": 262844
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 8.832906711037078e-07,
+                    "diffusion": 6.882505915389528e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -9.833899441947343e-11
+                  },
+                  "polar": {
+                    "advection": -4.023696929102036e-06,
+                    "diffusion": 1.8683437547808023e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 1.600231015495701e-07
+                  },
+                  "side": {
+                    "advection": -1.9429423979223603e-05,
+                    "diffusion": 3.8102115393867865e-08,
+                    "gas_pressure": 1.1930334548745992e-07,
+                    "magnetic_pressure": 1.1361157847571894e-08,
+                    "tension": 1.8248751143259951e-09
+                  }
+                },
+                "max_rate_error": 4.336808689942018e-19,
+                "omega": {
+                  "blend_double_l": [
+                    0.3954987916311306,
+                    0.9999880482785325
+                  ],
+                  "blend_double_r": [
+                    0.3954987916311306,
+                    0.9999880482785325
+                  ],
+                  "blend_star_l": [
+                    0.3954987916311306,
+                    0.9999879651534732
+                  ],
+                  "blend_star_r": [
+                    0.3954987916311306,
+                    0.9999879651534732
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.2731316840325704,
+              "body": -5.546731400271461e-05,
+              "diffusion": -0.0014773140516324286,
+              "gas_pressure": -0.0014400761905915308,
+              "magnetic_pressure": -0.00013727815657015168,
+              "mass": -0.17318533162786906,
+              "tension": -0.0019283956719416526
+            }
+          }
+        },
+        "guide-minus-8": {
+          "budget": {
+            "j0": -0.0032823350694444445,
+            "j1": -0.003479905497874024,
+            "measured": 0.06019203531923978,
+            "residual": 7.632783294297951e-17,
+            "terms": {
+              "arm": -0.0471850273084318,
+              "body": -0.00021245717495297592,
+              "face": 0.2621978125615411,
+              "mass": -0.1546082927589165
+            }
+          },
+          "digests": {
+            "momentum_sha256": "47022277177e17e0276fec48c84c6812b2d4589ee5f7a06d6d4662f3a2d155f1",
+            "sha256": "fe788e2804401318c57bfe7b6113584d0ed1bed1a45d009d63d66b2d466ec1ac",
+            "stdout_sha256": "459dbd4e4ff6c66b6c628d22d1c9a395810ad8c53b7405e96a884eaa3ccf0b6d",
+            "work_sha256": "430fb611a767660421f2fc90d1e815532aee1add3dc46348453b10907a9ee5a7"
+          },
+          "energy_defect": 0.009590710667876451,
+          "hydro": "bcc4d09a90ef1e9d9081054b6f5c0de339b9ff5e3e82c6f09378e6ebde545019",
+          "initial": "ac82020a76a9a428e383878a88bf16ad5a33fb969ee009616b99984d1d587867",
+          "metrics": {
+            "angular_ratio": 1.2540837888972818,
+            "inward": 0.006986043085345606,
+            "magnetic_ratio": 1.315250724376591,
+            "mass_ratio": 1.1828836164758192,
+            "outward": 6.754207626164825e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0601920353192398
+          },
+          "sampled": {
+            "analytic": 2.839934842249657e-05,
+            "error": -2.916199056930065e-06,
+            "first": 4.977177610462208e-08,
+            "initial": 0.0,
+            "midpoint": 2.2605613425925925e-05,
+            "midpoint_error": 2.8775359396405805e-06,
+            "pressure_slope": [
+              1.032907608240069e-06,
+              1.032907608240069e-06,
+              0.0
+            ],
+            "slope": 2.5483149365566505e-05,
+            "tension_slope": [
+              5.590316540432771e-11,
+              5.590316540432451e-11,
+              2.341722234275556e-05
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 0.0,
+              "body": 3.044024654195142e-22,
+              "face": 6.776263578034403e-21,
+              "total": 4.0657581468206416e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": 6.109678752751866e-06,
+                "diffusion": 8.215617374422934e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": -7.120872376908463e-10
+              },
+              "polar": {
+                "advection": -6.615493829089655e-06,
+                "diffusion": 5.175087428978455e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 5.384937072815792e-07
+              },
+              "side": {
+                "advection": -3.607188387838916e-05,
+                "diffusion": 1.5692580462492166e-06,
+                "gas_pressure": 1.4019130932009707e-06,
+                "magnetic_pressure": 1.4574280710903622e-07,
+                "tension": 2.893323873797544e-09
+              }
+            },
+            "kicks": {
+              "closing": 1.5764042544199562e-08,
+              "opening": 1.5441629454222395e-08
+            },
+            "measured": 0.06019203531923978,
+            "residual": 1.1102230246251565e-16,
+            "scale": -0.00014687982180563468,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_double_l": 18287,
+                  "blend_double_r": 15973,
+                  "blend_star_l": 31364,
+                  "blend_star_r": 31364,
+                  "double_l": 276,
+                  "double_r": 168,
+                  "fallback": 8,
+                  "star_l": 516,
+                  "star_r": 348
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 3.0565803205221567e-06,
+                    "diffusion": 4.0201636379356657e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -3.452812356697974e-10
+                  },
+                  "polar": {
+                    "advection": -3.3021784341853353e-06,
+                    "diffusion": 2.510212728735724e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 2.667306296398909e-07
+                  },
+                  "side": {
+                    "advection": -1.8016176763795548e-05,
+                    "diffusion": 7.590761843568128e-07,
+                    "gas_pressure": 6.987594128097478e-07,
+                    "magnetic_pressure": 7.26441198962259e-08,
+                    "tension": 1.3969807831730955e-09
+                  }
+                },
+                "max_rate_error": 2.168404344971009e-18,
+                "omega": {
+                  "blend_double_l": [
+                    0.5223412837420984,
+                    0.9999999999999997
+                  ],
+                  "blend_double_r": [
+                    0.5223412837420982,
+                    0.9999999999999997
+                  ],
+                  "blend_star_l": [
+                    0.5223412837420982,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.5223412837420982,
+                    0.9999999999999997
+                  ],
+                  "double_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "double_r": [
+                    1.0,
+                    1.0
+                  ],
+                  "fallback": [
+                    0.5617421795283635,
+                    0.5617421795283657
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_double_l": 18696,
+                  "blend_double_r": 16184,
+                  "blend_star_l": 31712,
+                  "blend_star_r": 31712
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 3.0530984322297097e-06,
+                    "diffusion": 4.1954537364872683e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -3.668060020210489e-10
+                  },
+                  "polar": {
+                    "advection": -3.3133153949043197e-06,
+                    "diffusion": 2.6648747002427314e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 2.717630776416883e-07
+                  },
+                  "side": {
+                    "advection": -1.8055707114593613e-05,
+                    "diffusion": 8.101818618924038e-07,
+                    "gas_pressure": 7.031536803912229e-07,
+                    "magnetic_pressure": 7.30986872128103e-08,
+                    "tension": 1.4963430906244485e-09
+                  }
+                },
+                "max_rate_error": 1.734723475976807e-18,
+                "omega": {
+                  "blend_double_l": [
+                    0.513389849456913,
+                    0.9998978980838875
+                  ],
+                  "blend_double_r": [
+                    0.513389849456913,
+                    0.9998978980838875
+                  ],
+                  "blend_star_l": [
+                    0.513389849456913,
+                    0.9999268511428133
+                  ],
+                  "blend_star_r": [
+                    0.513389849456913,
+                    0.9999268511428133
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.24903147692492458,
+              "body": -0.000212457174952978,
+              "diffusion": -0.019800735668361116,
+              "gas_pressure": -0.009544626865466348,
+              "magnetic_pressure": -0.0009922588774780579,
+              "mass": -0.1546082927589165,
+              "tension": -0.0036810702605096996
+            }
+          }
+        },
+        "guide-plus-16": {
+          "budget": {
+            "j0": 0.003603164614181365,
+            "j1": 0.003945133116489553,
+            "measured": 0.09490782101996276,
+            "residual": 1.1102230246251565e-16,
+            "terms": {
+              "arm": -0.01151942454318121,
+              "body": -5.546731400262119e-05,
+              "face": 0.27966804450501576,
+              "mass": -0.17318533162786906
+            }
+          },
+          "digests": {
+            "momentum_sha256": "f354aac4f61d165eace54e5f55a39a7536633e1e63aa4c67883f7c23569b3132",
+            "sha256": "d6b60503979338bc377144614bae76d39eb5850cfc704e30d2aafba7abe54be7",
+            "stdout_sha256": "72e5882355efaf5c6bc06058492479d3c4935d28bfe7b8db4bb59c56a2a31e8d",
+            "work_sha256": "f3112c56ed357be7d476df1ff7b72ca9daf7f3736b36cb75f4e5d51d7ce15d92"
+          },
+          "energy_defect": 0.004380919173025188,
+          "hydro": "864e7d93086e4b7c6edae9a117492a3bdfb61553a155bf0f6ab085797c312cf3",
+          "initial": "9172e3d70d44798202af65fea28329d6ff952a9368bda800bd2f3e93e7f95248",
+          "metrics": {
+            "angular_ratio": 1.3242481814886828,
+            "inward": 0.007983791243041518,
+            "magnetic_ratio": 1.343408586492065,
+            "mass_ratio": 1.2094608843464811,
+            "outward": 5.692396815958372e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0949078210199628
+          },
+          "sampled": {
+            "analytic": -2.839934842249657e-05,
+            "error": 2.1642992642342483e-06,
+            "first": -5.12403303872311e-08,
+            "initial": 0.0,
+            "midpoint": -2.703254605516975e-05,
+            "midpoint_error": 7.974968969074291e-07,
+            "pressure_slope": [
+              -1.8302917119622855e-07,
+              -1.8302917119622855e-07,
+              0.0
+            ],
+            "slope": -2.6235049158262322e-05,
+            "tension_slope": [
+              -6.275815147432232e-11,
+              -6.275815147432268e-11,
+              -2.5868865299566917e-05
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 4.235164736271502e-22,
+              "body": 4.632211430296955e-22,
+              "face": 6.776263578034403e-21,
+              "total": 3.3881317890172014e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": -1.7659582635561627e-06,
+                "diffusion": -1.3402034336159228e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 1.896055360786387e-10
+              },
+              "polar": {
+                "advection": 8.031766373411175e-06,
+                "diffusion": -3.6233909320680704e-08,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": -3.147043282821244e-07
+              },
+              "side": {
+                "advection": 3.8779199764352096e-05,
+                "diffusion": -7.338508679664257e-08,
+                "gas_pressure": -2.3749805363817803e-07,
+                "magnetic_pressure": -2.2639979193778566e-08,
+                "tension": -3.5172131491695035e-09
+              }
+            },
+            "kicks": {
+              "closing": -4.658347211180296e-09,
+              "opening": -4.48934872478945e-09
+            },
+            "measured": 0.09490782101996276,
+            "residual": 1.942890293094024e-16,
+            "scale": 0.00016492047795097837,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_double_l": 131223,
+                  "blend_double_r": 126044,
+                  "blend_star_l": 260596,
+                  "blend_star_r": 260516,
+                  "double_l": 1498,
+                  "double_r": 1203,
+                  "star_l": 2999,
+                  "star_r": 2353
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -8.826675924524549e-07,
+                    "diffusion": -6.519528420769751e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 9.12665416591652e-11
+                  },
+                  "polar": {
+                    "advection": 4.00806944430914e-06,
+                    "diffusion": -1.7550471772872727e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -1.5468122673255439e-07
+                  },
+                  "side": {
+                    "advection": 1.9349775785128494e-05,
+                    "diffusion": -3.5282971402774615e-08,
+                    "gas_pressure": -1.1819470815071904e-07,
+                    "magnetic_pressure": -1.1278821346206731e-08,
+                    "tension": -1.6923380348435074e-09
+                  }
+                },
+                "max_rate_error": 5.421010862427522e-19,
+                "omega": {
+                  "blend_double_l": [
+                    0.40443788754798426,
+                    0.9999999999999997
+                  ],
+                  "blend_double_r": [
+                    0.40443788754798426,
+                    0.9999999999999997
+                  ],
+                  "blend_star_l": [
+                    0.40443788754798426,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.40443788754798426,
+                    0.9999999999999997
+                  ],
+                  "double_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "double_r": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_double_l": 133034,
+                  "blend_double_r": 127710,
+                  "blend_star_l": 262844,
+                  "blend_star_r": 262844
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -8.832906711037077e-07,
+                    "diffusion": -6.882505915389477e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 9.833899441947349e-11
+                  },
+                  "polar": {
+                    "advection": 4.023696929102036e-06,
+                    "diffusion": -1.8683437547807977e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -1.6002310154957004e-07
+                  },
+                  "side": {
+                    "advection": 1.9429423979223603e-05,
+                    "diffusion": -3.810211539386795e-08,
+                    "gas_pressure": -1.19303345487459e-07,
+                    "magnetic_pressure": -1.1361157847571833e-08,
+                    "tension": -1.824875114325996e-09
+                  }
+                },
+                "max_rate_error": 4.336808689942018e-19,
+                "omega": {
+                  "blend_double_l": [
+                    0.3954987916311303,
+                    0.9999880482785325
+                  ],
+                  "blend_double_r": [
+                    0.3954987916311303,
+                    0.9999880482785325
+                  ],
+                  "blend_star_l": [
+                    0.3954987916311303,
+                    0.9999879651534732
+                  ],
+                  "blend_star_r": [
+                    0.3954987916311303,
+                    0.9999879651534732
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.2731316840325704,
+              "body": -5.5467314002623995e-05,
+              "diffusion": -0.0014773140516324231,
+              "gas_pressure": -0.001440076190591522,
+              "magnetic_pressure": -0.00013727815657015114,
+              "mass": -0.17318533162786906,
+              "tension": -0.0019283956719416517
+            }
+          }
+        },
+        "guide-plus-8": {
+          "budget": {
+            "j0": 0.0032823350694444445,
+            "j1": 0.0034799054978740247,
+            "measured": 0.06019203531924,
+            "residual": 2.1510571102112408e-16,
+            "terms": {
+              "arm": -0.04718502730843173,
+              "body": -0.00021245717495308803,
+              "face": 0.26219781256154107,
+              "mass": -0.15460829275891647
+            }
+          },
+          "digests": {
+            "momentum_sha256": "4b91067d37cf01554403c10589fa4b90bd342512d8cbd52cd4dd0f7a9d285a25",
+            "sha256": "43c7949fc5519f9a1cb968694293a8e0e1924ef1b4ffca4b03c6fa86df8d67a9",
+            "stdout_sha256": "9f33e9192769e30a49101118be76090fd201819b72aba6d2d9e7a4155e5fadab",
+            "work_sha256": "e17a68f3433b21568070849037ffe58ce4ecd2a09777b29748285ad9a051c22c"
+          },
+          "energy_defect": 0.009590710667878005,
+          "hydro": "c402f8642d52499926839e71ba0ad4e7cfaed2dbed4a3c7573cb79e1beab274a",
+          "initial": "d5b28aee7fb7c005792b4bf786935ae6c3ff79556e3cbdcfd8adbd6818cf7c71",
+          "metrics": {
+            "angular_ratio": 1.254083788897282,
+            "inward": 0.0069860430853456055,
+            "magnetic_ratio": 1.315250724376591,
+            "mass_ratio": 1.1828836164758192,
+            "outward": 6.754207626164825e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.06019203531924
+          },
+          "sampled": {
+            "analytic": -2.839934842249657e-05,
+            "error": 2.916199056930143e-06,
+            "first": -4.977177610462193e-08,
+            "initial": 0.0,
+            "midpoint": -2.2605613425925925e-05,
+            "midpoint_error": -2.8775359396405026e-06,
+            "pressure_slope": [
+              -1.032907608240069e-06,
+              -1.032907608240069e-06,
+              0.0
+            ],
+            "slope": -2.5483149365566427e-05,
+            "tension_slope": [
+              -5.5903165404325076e-11,
+              -5.5903165404326524e-11,
+              -2.341722234275548e-05
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 0.0,
+              "body": 1.5881867761018131e-21,
+              "face": 6.776263578034403e-21,
+              "total": 0.0
+            },
+            "integrated": {
+              "arm": {
+                "advection": -6.1096787527518605e-06,
+                "diffusion": -8.215617374422881e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 7.120872376908472e-10
+              },
+              "polar": {
+                "advection": 6.615493829089656e-06,
+                "diffusion": -5.175087428978461e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": -5.384937072815791e-07
+              },
+              "side": {
+                "advection": 3.6071883878389154e-05,
+                "diffusion": -1.5692580462492204e-06,
+                "gas_pressure": -1.4019130932009743e-06,
+                "magnetic_pressure": -1.457428071090358e-07,
+                "tension": -2.8933238737975467e-09
+              }
+            },
+            "kicks": {
+              "closing": -1.576404254420649e-08,
+              "opening": -1.5441629454230038e-08
+            },
+            "measured": 0.06019203531924,
+            "residual": 1.942890293094024e-16,
+            "scale": 0.00014687982180563468,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_double_l": 18266,
+                  "blend_double_r": 15994,
+                  "blend_star_l": 31364,
+                  "blend_star_r": 31364,
+                  "double_l": 276,
+                  "double_r": 168,
+                  "fallback": 8,
+                  "star_l": 516,
+                  "star_r": 348
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -3.0565803205221537e-06,
+                    "diffusion": -4.020163637935638e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 3.452812356697978e-10
+                  },
+                  "polar": {
+                    "advection": 3.3021784341853357e-06,
+                    "diffusion": -2.510212728735727e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -2.6673062963989084e-07
+                  },
+                  "side": {
+                    "advection": 1.8016176763795544e-05,
+                    "diffusion": -7.590761843568147e-07,
+                    "gas_pressure": -6.987594128097499e-07,
+                    "magnetic_pressure": -7.264411989622577e-08,
+                    "tension": -1.3969807831730967e-09
+                  }
+                },
+                "max_rate_error": 1.734723475976807e-18,
+                "omega": {
+                  "blend_double_l": [
+                    0.5223412837420981,
+                    0.9999999999999997
+                  ],
+                  "blend_double_r": [
+                    0.5223412837420982,
+                    0.9999999999999997
+                  ],
+                  "blend_star_l": [
+                    0.5223412837420981,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.5223412837420981,
+                    0.9999999999999997
+                  ],
+                  "double_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "double_r": [
+                    1.0,
+                    1.0
+                  ],
+                  "fallback": [
+                    0.5617421795283649,
+                    0.5617421795283656
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_double_l": 18682,
+                  "blend_double_r": 16198,
+                  "blend_star_l": 31712,
+                  "blend_star_r": 31712
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -3.0530984322297067e-06,
+                    "diffusion": -4.1954537364872434e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 3.668060020210494e-10
+                  },
+                  "polar": {
+                    "advection": 3.3133153949043206e-06,
+                    "diffusion": -2.6648747002427346e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": -2.717630776416883e-07
+                  },
+                  "side": {
+                    "advection": 1.8055707114593607e-05,
+                    "diffusion": -8.101818618924056e-07,
+                    "gas_pressure": -7.031536803912244e-07,
+                    "magnetic_pressure": -7.309868721281001e-08,
+                    "tension": -1.49634309062445e-09
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_double_l": [
+                    0.5133898494569128,
+                    0.9998978980838875
+                  ],
+                  "blend_double_r": [
+                    0.513389849456913,
+                    0.9998978980838875
+                  ],
+                  "blend_star_l": [
+                    0.5133898494569128,
+                    0.9999268511428133
+                  ],
+                  "blend_star_r": [
+                    0.5133898494569128,
+                    0.9999268511428133
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.24903147692492458,
+              "body": -0.00021245717495307721,
+              "diffusion": -0.01980073566836111,
+              "gas_pressure": -0.009544626865466373,
+              "magnetic_pressure": -0.0009922588774780548,
+              "mass": -0.15460829275891647,
+              "tension": -0.0036810702605096987
+            }
+          }
+        },
+        "zero-minus-16": {
+          "budget": {
+            "j0": -0.003603164614181365,
+            "j1": -0.003953727894382655,
+            "measured": 0.09729316246655517,
+            "residual": 6.106226635438361e-16,
+            "terms": {
+              "arm": -0.011512017355787491,
+              "body": -5.632617171516577e-05,
+              "face": 0.28214994495649626,
+              "mass": -0.17328843896243903
+            }
+          },
+          "digests": {
+            "momentum_sha256": "959483e81d355071026333768545bf5069636f401ad3590538c803d9b276d0bb",
+            "sha256": "17a3feda48dfb3c56e865f78b5f41c0be0efd6f6f2b9ce37df3a9571994d6833",
+            "stdout_sha256": "8d2c7d450da1d2d8a68ee77c5452813d1be4dd0a746ba23018576f5f57453c46",
+            "work_sha256": "a0fd0162200069b8f82b882871addc71397d0900f55b4131333db74b13a9e59a"
+          },
+          "energy_defect": 0.004411065967553862,
+          "hydro": "828ee2fdfd370d5a0ecd57e840576f696a794be3eeaf27f403f0d9eaa06d31d4",
+          "initial": "400098ce1dbc7d351afb2b6b3d067de014f932904c85d0b329309d50723725dd",
+          "metrics": {
+            "angular_ratio": 1.3272986785008811,
+            "inward": 0.00798950818846094,
+            "magnetic_ratio": null,
+            "mass_ratio": 1.2096117281158547,
+            "outward": 5.69323606775997e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0972931624665552
+          },
+          "sampled": {
+            "analytic": 0.0,
+            "error": 0.0,
+            "first": 0.0,
+            "initial": 0.0,
+            "midpoint": 0.0,
+            "midpoint_error": 0.0,
+            "pressure_slope": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "tension_slope": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 2.117582368135751e-22,
+              "body": 4.036641389258775e-22,
+              "face": 0.0,
+              "total": 1.0842021724855044e-19
+            },
+            "integrated": {
+              "arm": {
+                "advection": 1.771492359053634e-06,
+                "diffusion": 1.2731183446789976e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "polar": {
+                "advection": -8.021337289514898e-06,
+                "diffusion": 3.595649799615896e-08,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "side": {
+                "advection": -3.8870269844346126e-05,
+                "diffusion": 6.910753296833435e-08,
+                "gas_pressure": 2.484358252936117e-07,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              }
+            },
+            "kicks": {
+              "closing": 4.731983194034773e-09,
+              "opening": 4.558514531283322e-09
+            },
+            "measured": 0.09729316246655517,
+            "residual": 6.38378239159465e-16,
+            "scale": -0.00016494104680679088,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_star_l": 391095,
+                  "blend_star_r": 386610,
+                  "star_l": 4893,
+                  "star_r": 3834
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 8.853617696545956e-07,
+                    "diffusion": 6.192669597927539e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": -4.002773959691688e-06,
+                    "diffusion": 1.7416839290761772e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": -1.939413876709838e-05,
+                    "diffusion": 3.322460368328358e-08,
+                    "gas_pressure": 1.2363992241653332e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 4.336808689942018e-19,
+                "omega": {
+                  "blend_star_l": [
+                    0.4043574020061315,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.4043574020061315,
+                    0.9999999999999997
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_star_l": 395788,
+                  "blend_star_r": 390644
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 8.861305893990383e-07,
+                    "diffusion": 6.538513848862436e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": -4.018563329823209e-06,
+                    "diffusion": 1.8539658705397183e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": -1.947613107724775e-05,
+                    "diffusion": 3.588292928505076e-08,
+                    "gas_pressure": 1.247959028770784e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 4.336808689942018e-19,
+                "omega": {
+                  "blend_star_l": [
+                    0.39541445443468803,
+                    0.9999886099555093
+                  ],
+                  "blend_star_r": [
+                    0.39541445443468803,
+                    0.9999886099555093
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.273552979372444,
+              "body": -5.6326171715163324e-05,
+              "diffusion": -0.0014088419464476551,
+              "gas_pressure": -0.001506209825287608,
+              "magnetic_pressure": -0.0,
+              "mass": -0.17328843896243903,
+              "tension": -0.0
+            }
+          }
+        },
+        "zero-minus-8": {
+          "budget": {
+            "j0": -0.0032823350694444445,
+            "j1": -0.0034957431078804836,
+            "measured": 0.06501713990831526,
+            "residual": 1.429412144204889e-15,
+            "terms": {
+              "arm": -0.04720011335814215,
+              "body": -0.00022701145530485973,
+              "face": 0.26737802614724054,
+              "mass": -0.15493376142547685
+            }
+          },
+          "digests": {
+            "momentum_sha256": "d4b99dd2cc46fa23f35861f15f11c3b095ae93b04cd13dca12e86eb49eaea40c",
+            "sha256": "1bc0b1b34eb5557eecd2c9231bc0d56c42fa64ddde54e2c2858cd252e01af595",
+            "stdout_sha256": "c5805917c867f2155a46424b67047e4f1dfd4162398fe22e1c9489aed431ce55",
+            "work_sha256": "5e59a26463d81666da3d2ba0ec8731defed3c0b9953ee3c9b76505264459c89f"
+          },
+          "energy_defect": 0.00958879370655194,
+          "hydro": "bcc4d09a90ef1e9d9081054b6f5c0de339b9ff5e3e82c6f09378e6ebde545019",
+          "initial": "814170e55fdbb02f4fa6c02ee198f423bf85549208c0fffeb038507419d6f88f",
+          "metrics": {
+            "angular_ratio": 1.2602765218792915,
+            "inward": 0.007003289853726419,
+            "magnetic_ratio": null,
+            "mass_ratio": 1.183339192069515,
+            "outward": 6.755438556168989e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0650171399083153
+          },
+          "sampled": {
+            "analytic": 0.0,
+            "error": 0.0,
+            "first": 0.0,
+            "initial": 0.0,
+            "midpoint": 0.0,
+            "midpoint_error": 0.0,
+            "pressure_slope": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "tension_slope": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 0.0,
+              "body": 1.4558378780933287e-22,
+              "face": 0.0,
+              "total": 1.6263032587282567e-19
+            },
+            "integrated": {
+              "arm": {
+                "advection": 6.157325013907606e-06,
+                "diffusion": 7.780893012724037e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "polar": {
+                "advection": -6.483015483860061e-06,
+                "diffusion": 5.181303741285604e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "side": {
+                "advection": -3.626943152161754e-05,
+                "diffusion": 1.476729102325619e-06,
+                "gas_pressure": 1.4700253141699348e-06,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              }
+            },
+            "kicks": {
+              "closing": 1.6862355391248436e-08,
+              "opening": 1.6493888583949274e-08
+            },
+            "measured": 0.06501713990831526,
+            "residual": 1.4016565685892601e-15,
+            "scale": -0.00014693639107507845,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_star_l": 49913,
+                  "blend_star_r": 47035,
+                  "fallback": 48,
+                  "star_l": 792,
+                  "star_r": 516
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 3.08019617403323e-06,
+                    "diffusion": 3.8057657391684545e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": -3.2360026894151837e-06,
+                    "diffusion": 2.512660570977591e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": -1.8113816155665756e-05,
+                    "diffusion": 7.141635218710779e-07,
+                    "gas_pressure": 7.32700964487072e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_star_l": [
+                    0.5213858440746905,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.5213858440746905,
+                    0.9999999999999997
+                  ],
+                  "fallback": [
+                    0.5560108357325018,
+                    0.5809975158175282
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_star_l": 50601,
+                  "blend_star_r": 47667,
+                  "fallback": 36
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": 3.077128839874376e-06,
+                    "diffusion": 3.975127273555583e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": -3.2470127944448774e-06,
+                    "diffusion": 2.6686431703080123e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": -1.8155615365951783e-05,
+                    "diffusion": 7.625655804545413e-07,
+                    "gas_pressure": 7.373243496828629e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_star_l": [
+                    0.5124376856800449,
+                    0.99992574700068
+                  ],
+                  "blend_star_r": [
+                    0.5124376856800449,
+                    0.99992574700068
+                  ],
+                  "fallback": [
+                    0.5490594420252323,
+                    0.5665166518973646
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.24905417727914245,
+              "body": -0.0002270114553048607,
+              "diffusion": -0.018871763199286146,
+              "gas_pressure": -0.010004501290757932,
+              "magnetic_pressure": -0.0,
+              "mass": -0.15493376142547685,
+              "tension": -0.0
+            }
+          }
+        },
+        "zero-plus-16": {
+          "budget": {
+            "j0": 0.003603164614181365,
+            "j1": 0.0039537278943826545,
+            "measured": 0.09729316246655495,
+            "residual": 2.3592239273284576e-16,
+            "terms": {
+              "arm": -0.011512017355787472,
+              "body": -5.632617171509518e-05,
+              "face": 0.2821499449564963,
+              "mass": -0.17328843896243903
+            }
+          },
+          "digests": {
+            "momentum_sha256": "d80818eba6c4fd73f5ebe3fe2fff180d7d35c635912c55d42038e0b392551429",
+            "sha256": "50ec10b7ab9da23e4bdc5e58f218c49f82f724ac44956c2b7fcda69a395e75c2",
+            "stdout_sha256": "52bd2ef9f6e3902d545e892d143b6dc4d9f67f007efbdcfac2caf8ba88481135",
+            "work_sha256": "a771bdc92695844fd95c44add5acefebef5d8430186d2935ecff5731c9f115e2"
+          },
+          "energy_defect": 0.004411065967559413,
+          "hydro": "864e7d93086e4b7c6edae9a117492a3bdfb61553a155bf0f6ab085797c312cf3",
+          "initial": "7cf3ccbc997b623f5179b1bdbf3ca363e928d0e0fba354bad294d0773336067d",
+          "metrics": {
+            "angular_ratio": 1.327298678500881,
+            "inward": 0.00798950818846094,
+            "magnetic_ratio": null,
+            "mass_ratio": 1.2096117281158547,
+            "outward": 5.693236067759969e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.097293162466555
+          },
+          "sampled": {
+            "analytic": -0.0,
+            "error": 0.0,
+            "first": 0.0,
+            "initial": 0.0,
+            "midpoint": -0.0,
+            "midpoint_error": 0.0,
+            "pressure_slope": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "tension_slope": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 0.0,
+              "body": 3.6561383074843823e-22,
+              "face": 6.776263578034403e-21,
+              "total": 6.776263578034403e-20
+            },
+            "integrated": {
+              "arm": {
+                "advection": -1.7714923590536318e-06,
+                "diffusion": -1.273118344678986e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "polar": {
+                "advection": 8.021337289514898e-06,
+                "diffusion": -3.595649799615884e-08,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "side": {
+                "advection": 3.8870269844346126e-05,
+                "diffusion": -6.910753296833496e-08,
+                "gas_pressure": -2.484358252936088e-07,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              }
+            },
+            "kicks": {
+              "closing": -4.7319831940249024e-09,
+              "opening": -4.558514531282318e-09
+            },
+            "measured": 0.09729316246655495,
+            "residual": 3.3306690738754696e-16,
+            "scale": 0.00016494104680679088,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_star_l": 391842,
+                  "blend_star_r": 385866,
+                  "star_l": 4891,
+                  "star_r": 3833
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -8.853617696545946e-07,
+                    "diffusion": -6.192669597927483e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": 4.002773959691688e-06,
+                    "diffusion": -1.741683929076171e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": 1.939413876709838e-05,
+                    "diffusion": -3.322460368328386e-08,
+                    "gas_pressure": -1.2363992241653176e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 5.421010862427522e-19,
+                "omega": {
+                  "blend_star_l": [
+                    0.40435740200613135,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.40435740200613135,
+                    0.9999999999999997
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_star_l": 396580,
+                  "blend_star_r": 389852
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -8.861305893990373e-07,
+                    "diffusion": -6.538513848862376e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": 4.018563329823209e-06,
+                    "diffusion": -1.853965870539713e-08,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": 1.947613107724775e-05,
+                    "diffusion": -3.5882929285051096e-08,
+                    "gas_pressure": -1.2479590287707704e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 5.421010862427522e-19,
+                "omega": {
+                  "blend_star_l": [
+                    0.39541445443468803,
+                    0.9999886099555093
+                  ],
+                  "blend_star_r": [
+                    0.39541445443468803,
+                    0.9999886099555093
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.273552979372444,
+              "body": -5.63261717150974e-05,
+              "diffusion": -0.001408841946447651,
+              "gas_pressure": -0.0015062098252875905,
+              "magnetic_pressure": 0.0,
+              "mass": -0.17328843896243903,
+              "tension": 0.0
+            }
+          }
+        },
+        "zero-plus-8": {
+          "budget": {
+            "j0": 0.0032823350694444445,
+            "j1": 0.0034957431078804823,
+            "measured": 0.06501713990831481,
+            "residual": 1.790234627208065e-15,
+            "terms": {
+              "arm": -0.047200113358142115,
+              "body": -0.00022701145530481073,
+              "face": 0.2673780261472404,
+              "mass": -0.15493376142547685
+            }
+          },
+          "digests": {
+            "momentum_sha256": "1a0e84d38eed03e182f2133ab0cec0b840faf592ad40949d0638e9bfb6566bfe",
+            "sha256": "5bbd045ca7dd917eb72e4409d68ece016eb3e0557b64bf9b1b0b763a6de0c69f",
+            "stdout_sha256": "7d553da6325a249d0a27e60f81a8df4f8c367b5256d19239303559b12ac85e2b",
+            "work_sha256": "cda5123bb1b78e3e553e9880a7c8ce70e0a7dea6623962f2dc2f9714624d57a4"
+          },
+          "energy_defect": 0.009588793706555937,
+          "hydro": "c402f8642d52499926839e71ba0ad4e7cfaed2dbed4a3c7573cb79e1beab274a",
+          "initial": "17807a212f336c3623431ad4cc57d693fec51f4a8d49f81641bb620ef130fb9a",
+          "metrics": {
+            "angular_ratio": 1.260276521879291,
+            "inward": 0.007003289853726418,
+            "magnetic_ratio": null,
+            "mass_ratio": 1.183339192069515,
+            "outward": 6.75543855616899e-05,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 1.0650171399083148
+          },
+          "sampled": {
+            "analytic": -0.0,
+            "error": 0.0,
+            "first": 0.0,
+            "initial": 0.0,
+            "midpoint": -0.0,
+            "midpoint_error": 0.0,
+            "pressure_slope": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "tension_slope": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "split": {
+            "absolute_error": {
+              "arm": 0.0,
+              "body": 5.293955920339377e-23,
+              "face": 0.0,
+              "total": 2.1006417091906648e-19
+            },
+            "integrated": {
+              "arm": {
+                "advection": -6.157325013907603e-06,
+                "diffusion": -7.780893012724013e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "polar": {
+                "advection": 6.483015483860063e-06,
+                "diffusion": -5.181303741285604e-07,
+                "gas_pressure": 0.0,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              },
+              "side": {
+                "advection": 3.6269431521617526e-05,
+                "diffusion": -1.4767291023256212e-06,
+                "gas_pressure": -1.47002531416994e-06,
+                "magnetic_pressure": 0.0,
+                "tension": 0.0
+              }
+            },
+            "kicks": {
+              "closing": -1.6862355391245362e-08,
+              "opening": -1.6493888583945056e-08
+            },
+            "measured": 0.06501713990831481,
+            "residual": 1.8318679906315083e-15,
+            "scale": 0.00014693639107507845,
+            "stages": {
+              "old": {
+                "branches": {
+                  "blend_star_l": 49755,
+                  "blend_star_r": 47193,
+                  "fallback": 48,
+                  "star_l": 792,
+                  "star_r": 516
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -3.0801961740332283e-06,
+                    "diffusion": -3.8057657391684423e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": 3.236002689415184e-06,
+                    "diffusion": -2.5126605709775913e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": 1.811381615566575e-05,
+                    "diffusion": -7.141635218710789e-07,
+                    "gas_pressure": -7.327009644870745e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_star_l": [
+                    0.5213858440746907,
+                    0.9999999999999997
+                  ],
+                  "blend_star_r": [
+                    0.5213858440746907,
+                    0.9999999999999997
+                  ],
+                  "fallback": [
+                    0.5560108357325022,
+                    0.5809975158175282
+                  ],
+                  "star_l": [
+                    1.0,
+                    1.0
+                  ],
+                  "star_r": [
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "predictor": {
+                "branches": {
+                  "blend_star_l": 50498,
+                  "blend_star_r": 47770,
+                  "fallback": 36
+                },
+                "integrated": {
+                  "arm": {
+                    "advection": -3.077128839874374e-06,
+                    "diffusion": -3.9751272735555707e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "polar": {
+                    "advection": 3.2470127944448783e-06,
+                    "diffusion": -2.668643170308012e-07,
+                    "gas_pressure": 0.0,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  },
+                  "side": {
+                    "advection": 1.8155615365951776e-05,
+                    "diffusion": -7.625655804545422e-07,
+                    "gas_pressure": -7.373243496828655e-07,
+                    "magnetic_pressure": 0.0,
+                    "tension": 0.0
+                  }
+                },
+                "max_rate_error": 1.3010426069826053e-18,
+                "omega": {
+                  "blend_star_l": [
+                    0.5124376856800449,
+                    0.99992574700068
+                  ],
+                  "blend_star_r": [
+                    0.5124376856800449,
+                    0.99992574700068
+                  ],
+                  "fallback": [
+                    0.5490594420252325,
+                    0.5665166518973643
+                  ]
+                }
+              }
+            },
+            "terms": {
+              "advection": 0.24905417727914242,
+              "body": -0.00022701145530481108,
+              "diffusion": -0.018871763199286146,
+              "gas_pressure": -0.010004501290757969,
+              "magnetic_pressure": 0.0,
+              "mass": -0.15493376142547685,
+              "tension": 0.0
+            }
+          }
+        }
+      },
+      "fine_minus_coarse": {
+        "guide-minus": {
+          "energy_defect": -0.00520979149486836,
+          "measured": 0.03471578570072298,
+          "terms": {
+            "advection": 0.024100207107645794,
+            "body": 0.0001569898609502634,
+            "diffusion": 0.01832342161672869,
+            "gas_pressure": 0.008104550674874818,
+            "magnetic_pressure": 0.0008549807209079062,
+            "mass": -0.018577038868952567,
+            "tension": 0.001752674588568047
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.030888509136785407,
+              "diffusion": 0.004780792044288029,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -3.6984158228534323e-06
+            },
+            "polar": {
+              "advection": 0.0036606619451647476,
+              "diffusion": 0.0033036427745131583,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0017580011464874972
+            },
+            "side": {
+              "advection": -0.010448963974304393,
+              "diffusion": 0.0102389867979275,
+              "gas_pressure": 0.008104550674874818,
+              "magnetic_pressure": 0.0008549807209079062,
+              "tension": -1.6281420965964407e-06
+            }
+          }
+        },
+        "guide-plus": {
+          "energy_defect": -0.005209791494852817,
+          "measured": 0.03471578570072276,
+          "terms": {
+            "advection": 0.024100207107645794,
+            "body": 0.00015698986095045322,
+            "diffusion": 0.018323421616728685,
+            "gas_pressure": 0.00810455067487485,
+            "magnetic_pressure": 0.0008549807209079037,
+            "mass": -0.018577038868952594,
+            "tension": 0.001752674588568047
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.030888509136785366,
+              "diffusion": 0.0047807920442879985,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -3.6984158228534374e-06
+            },
+            "polar": {
+              "advection": 0.0036606619451647407,
+              "diffusion": 0.003303642774513163,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0017580011464874972
+            },
+            "side": {
+              "advection": -0.010448963974304337,
+              "diffusion": 0.010238986797927526,
+              "gas_pressure": 0.00810455067487485,
+              "magnetic_pressure": 0.0008549807209079037,
+              "tension": -1.628142096596434e-06
+            }
+          }
+        },
+        "zero-minus": {
+          "energy_defect": -0.005177727738998078,
+          "measured": 0.032276022558239914,
+          "terms": {
+            "advection": 0.024498802093301547,
+            "body": 0.0001706852835896974,
+            "diffusion": 0.017462921252838493,
+            "gas_pressure": 0.008498291465470324,
+            "magnetic_pressure": 0.0,
+            "mass": -0.018354677536962183,
+            "tension": 0.0
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.031164542760476602,
+              "diffusion": 0.004523553241878058,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            },
+            "polar": {
+              "advection": 0.004510303039292861,
+              "diffusion": 0.0033082262096534084,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            },
+            "side": {
+              "advection": -0.011176043706467909,
+              "diffusion": 0.009631141801307027,
+              "gas_pressure": 0.008498291465470324,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            }
+          }
+        },
+        "zero-plus": {
+          "energy_defect": -0.005177727738996524,
+          "measured": 0.032276022558240136,
+          "terms": {
+            "advection": 0.024498802093301575,
+            "body": 0.00017068528358971368,
+            "diffusion": 0.017462921252838496,
+            "gas_pressure": 0.008498291465470379,
+            "magnetic_pressure": 0.0,
+            "mass": -0.018354677536962183,
+            "tension": 0.0
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.031164542760476595,
+              "diffusion": 0.0045235532418780484,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            },
+            "polar": {
+              "advection": 0.004510303039292854,
+              "diffusion": 0.0033082262096534093,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            },
+            "side": {
+              "advection": -0.011176043706467825,
+              "diffusion": 0.009631141801307037,
+              "gas_pressure": 0.008498291465470379,
+              "magnetic_pressure": 0.0,
+              "tension": 0.0
+            }
+          }
+        }
+      },
+      "guide_minus_zero": {
+        "minus-16": {
+          "budget": {
+            "measured": -0.002385341446592415,
+            "terms": {
+              "arm": -7.407187393726478e-06,
+              "body": 8.588577124485957e-07,
+              "face": -0.002481900451480501,
+              "mass": 0.00010310733456997401
+            }
+          },
+          "energy_defect": -3.0146794545771183e-05,
+          "measured": -0.002385341446592415,
+          "metrics": {
+            "angular_ratio": -0.0030504970121982833,
+            "inward": -5.716945419422664e-06,
+            "mass_ratio": -0.00015084376937357646,
+            "outward": -8.392518015951284e-09,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": -0.002385341446592415
+          },
+          "terms": {
+            "advection": -0.00042129533987361745,
+            "body": 8.588577124487177e-07,
+            "diffusion": -6.847210518477341e-05,
+            "gas_pressure": 6.613363469607728e-05,
+            "magnetic_pressure": -0.00013727815657015168,
+            "mass": 0.00010310733456997401,
+            "tension": -0.0019283956719416526
+          },
+          "walls": {
+            "arm": {
+              "advection": 3.221663476882415e-05,
+              "diffusion": -4.077350071329637e-05,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 1.1496785507436965e-06
+            },
+            "polar": {
+              "advection": 6.930236435274961e-05,
+              "diffusion": -1.709279875414043e-06,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -0.0019082186287118846
+            },
+            "side": {
+              "advection": -0.0005228143389952311,
+              "diffusion": -2.5989324596063215e-05,
+              "gas_pressure": 6.613363469607728e-05,
+              "magnetic_pressure": -0.00013727815657015168,
+              "tension": -2.132672178051153e-05
+            }
+          }
+        },
+        "minus-8": {
+          "budget": {
+            "measured": -0.00482510458907548,
+            "terms": {
+              "arm": 1.5086049710351379e-05,
+              "body": 1.4554280351883808e-05,
+              "face": -0.0051802135856994225,
+              "mass": 0.0003254686665603579
+            }
+          },
+          "energy_defect": 1.916961324510691e-06,
+          "measured": -0.00482510458907548,
+          "metrics": {
+            "angular_ratio": -0.00619273298200973,
+            "inward": -1.7246768380812377e-05,
+            "mass_ratio": -0.0004555755936959116,
+            "outward": -1.230930004163266e-08,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": -0.00482510458907548
+          },
+          "terms": {
+            "advection": -2.2700354217863872e-05,
+            "body": 1.4554280351882697e-05,
+            "diffusion": -0.00092897246907497,
+            "gas_pressure": 0.00045987442529158394,
+            "magnetic_pressure": -0.0009922588774780579,
+            "mass": 0.0003254686665603579,
+            "tension": -0.0036810702605096996
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.00030825025846002024,
+              "diffusion": -0.0002980123031232672,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 4.848094373597129e-06
+            },
+            "polar": {
+              "advection": 0.0009189434584808628,
+              "diffusion": 2.8741552648360764e-06,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -0.0036662197751993818
+            },
+            "side": {
+              "advection": -0.001249894071158747,
+              "diffusion": -0.0006338343212165375,
+              "gas_pressure": 0.00045987442529158394,
+              "magnetic_pressure": -0.0009922588774780579,
+              "tension": -1.969857968391509e-05
+            }
+          }
+        },
+        "plus-16": {
+          "budget": {
+            "measured": -0.002385341446592193,
+            "terms": {
+              "arm": -7.407187393738621e-06,
+              "body": 8.588577124739931e-07,
+              "face": -0.0024819004514805565,
+              "mass": 0.00010310733456997401
+            }
+          },
+          "energy_defect": -3.0146794534224863e-05,
+          "measured": -0.002385341446592193,
+          "metrics": {
+            "angular_ratio": -0.0030504970121980612,
+            "inward": -5.716945419422664e-06,
+            "mass_ratio": -0.00015084376937357646,
+            "outward": -8.392518015964837e-09,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": -0.002385341446592193
+          },
+          "terms": {
+            "advection": -0.00042129533987361745,
+            "body": 8.588577124734036e-07,
+            "diffusion": -6.847210518477211e-05,
+            "gas_pressure": 6.613363469606861e-05,
+            "magnetic_pressure": -0.00013727815657015114,
+            "mass": 0.00010310733456997401,
+            "tension": -0.0019283956719416517
+          },
+          "walls": {
+            "arm": {
+              "advection": 3.221663476881201e-05,
+              "diffusion": -4.077350071329724e-05,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 1.1496785507436974e-06
+            },
+            "polar": {
+              "advection": 6.930236435274961e-05,
+              "diffusion": -1.7092798754142057e-06,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -0.0019082186287118837
+            },
+            "side": {
+              "advection": -0.0005228143389952311,
+              "diffusion": -2.598932459606056e-05,
+              "gas_pressure": 6.613363469606861e-05,
+              "magnetic_pressure": -0.00013727815657015114,
+              "tension": -2.132672178051154e-05
+            }
+          }
+        },
+        "plus-8": {
+          "budget": {
+            "measured": -0.004825104589074813,
+            "terms": {
+              "arm": 1.5086049710386074e-05,
+              "body": 1.4554280351722695e-05,
+              "face": -0.0051802135856993115,
+              "mass": 0.00032546866656038564
+            }
+          },
+          "energy_defect": 1.9169613220682002e-06,
+          "measured": -0.004825104589074813,
+          "metrics": {
+            "angular_ratio": -0.006192732982009064,
+            "inward": -1.7246768380812377e-05,
+            "mass_ratio": -0.0004555755936959116,
+            "outward": -1.2309300041646212e-08,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": -0.004825104589074813
+          },
+          "terms": {
+            "advection": -2.2700354217836116e-05,
+            "body": 1.4554280351733863e-05,
+            "diffusion": -0.000928972469074963,
+            "gas_pressure": 0.0004598744252915961,
+            "magnetic_pressure": -0.0009922588774780548,
+            "mass": 0.00032546866656038564,
+            "tension": -0.0036810702605096987
+          },
+          "walls": {
+            "arm": {
+              "advection": 0.00030825025846004106,
+              "diffusion": -0.00029801230312324727,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": 4.8480943735971345e-06
+            },
+            "polar": {
+              "advection": 0.0009189434584808628,
+              "diffusion": 2.8741552648317396e-06,
+              "gas_pressure": 0.0,
+              "magnetic_pressure": 0.0,
+              "tension": -0.003666219775199381
+            },
+            "side": {
+              "advection": -0.0012498940711587192,
+              "diffusion": -0.0006338343212165497,
+              "gas_pressure": 0.0004598744252915961,
+              "magnetic_pressure": -0.0009922588774780548,
+              "tension": -1.9698579683915107e-05
+            }
+          }
+        }
+      },
+      "manifest": "9b5e5ce5a00bd315b492e31cac78520848a2a1cd78f0608e9f977c8c023fddf0",
+      "passed": true,
+      "reflection": {
+        "guide-16": {
+          "components": {
+            "advection": 0.0,
+            "body": 9.061219656547603e-17,
+            "diffusion": 5.421010862427522e-18,
+            "gas_pressure": 8.890457814381136e-18,
+            "magnetic_pressure": 5.421010862427522e-19,
+            "mass": 0.0,
+            "tension": 8.673617379884035e-19
+          },
+          "errors": {
+            "angular_ratio": 0.0,
+            "arm": 6.938893903907228e-18,
+            "body": 9.598577358285731e-17,
+            "face": 0.0,
+            "inward": 0.0,
+            "magnetic_ratio": 0.0,
+            "mass": 0.0,
+            "mass_ratio": 0.0,
+            "outward": 2.710505431213761e-20,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 0.0
+          },
+          "passed": true
+        },
+        "guide-8": {
+          "components": {
+            "advection": 0.0,
+            "body": 9.920449878242366e-17,
+            "diffusion": 6.938893903907228e-18,
+            "gas_pressure": 2.42861286636753e-17,
+            "magnetic_pressure": 3.0357660829594124e-18,
+            "mass": 2.7755575615628914e-17,
+            "tension": 8.673617379884035e-19
+          },
+          "errors": {
+            "angular_ratio": 2.220446049250313e-16,
+            "arm": 6.938893903907228e-17,
+            "body": 1.1210650463500116e-16,
+            "face": 5.551115123125783e-17,
+            "inward": 8.673617379884035e-19,
+            "magnetic_ratio": 0.0,
+            "mass": 2.7755575615628914e-17,
+            "mass_ratio": 0.0,
+            "outward": 0.0,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 2.220446049250313e-16
+          },
+          "passed": true
+        },
+        "zero-16": {
+          "components": {
+            "advection": 0.0,
+            "body": 6.59262683506967e-17,
+            "diffusion": 4.119968255444917e-18,
+            "gas_pressure": 1.7564075194265172e-17,
+            "magnetic_pressure": 0.0,
+            "mass": 0.0,
+            "tension": 0.0
+          },
+          "errors": {
+            "angular_ratio": 2.220446049250313e-16,
+            "arm": 1.9081958235744878e-17,
+            "body": 7.058833769238437e-17,
+            "face": 5.551115123125783e-17,
+            "inward": 0.0,
+            "mass": 0.0,
+            "mass_ratio": 0.0,
+            "outward": 1.3552527156068805e-20,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 2.220446049250313e-16
+          },
+          "passed": true
+        },
+        "zero-8": {
+          "components": {
+            "advection": 2.7755575615628914e-17,
+            "body": 4.9629354445523965e-17,
+            "diffusion": 0.0,
+            "gas_pressure": 3.642919299551295e-17,
+            "magnetic_pressure": 0.0,
+            "mass": 0.0,
+            "tension": 0.0
+          },
+          "errors": {
+            "angular_ratio": 4.440892098500626e-16,
+            "arm": 3.469446951953614e-17,
+            "body": 4.90059381963448e-17,
+            "face": 1.6653345369377348e-16,
+            "inward": 8.673617379884035e-19,
+            "mass": 0.0,
+            "mass_ratio": 0.0,
+            "outward": 1.3552527156068805e-20,
+            "polar_outward": 0.0,
+            "specific_angular_ratio": 4.440892098500626e-16
+          },
+          "passed": true
+        }
+      }
+    }
+  },
+  "half_step_minus_full": {
+    "guide-minus-16": {
+      "energy_defect": -2.1042214082278576e-08,
+      "measured": 1.6382988907714946e-06,
+      "terms": {
+        "advection": -1.5244956463877912e-07,
+        "body": 2.549601451902841e-07,
+        "diffusion": 3.259429990733805e-07,
+        "gas_pressure": 1.5053401201665755e-06,
+        "magnetic_pressure": 2.0914611483793203e-07,
+        "mass": -7.862517693024706e-07,
+        "tension": 2.8161084524979535e-07
+      },
+      "walls": {
+        "arm": {
+          "advection": 2.8341013202752563e-07,
+          "diffusion": -1.595529557911913e-07,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": -2.1424822640315573e-08
+        },
+        "polar": {
+          "advection": -3.475595131627318e-07,
+          "diffusion": 8.746311542972749e-08,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 2.8966997066520554e-07
+        },
+        "side": {
+          "advection": -8.830018349836877e-08,
+          "diffusion": 3.9803283943449196e-07,
+          "gas_pressure": 1.5053401201665755e-06,
+          "magnetic_pressure": 2.0914611483793203e-07,
+          "tension": 1.336569722499919e-08
+        }
+      }
+    },
+    "guide-minus-8": {
+      "energy_defect": -5.090780458572031e-07,
+      "measured": -1.5071719649872861e-05,
+      "terms": {
+        "advection": 5.197680137097871e-06,
+        "body": -5.024586574452108e-07,
+        "diffusion": 3.513631730060751e-06,
+        "gas_pressure": -1.749887884502574e-05,
+        "magnetic_pressure": -2.102162374193221e-06,
+        "mass": -5.6541584898262e-06,
+        "tension": 1.9746268493233896e-06
+      },
+      "walls": {
+        "arm": {
+          "advection": -4.51556107679274e-07,
+          "diffusion": -1.716396526681846e-06,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": -3.472642129849852e-09
+        },
+        "polar": {
+          "advection": -1.1849991044046715e-06,
+          "diffusion": 1.1256424345411527e-06,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 1.964066052104023e-06
+        },
+        "side": {
+          "advection": 6.834235349167939e-06,
+          "diffusion": 4.104385822200143e-06,
+          "gas_pressure": -1.749887884502574e-05,
+          "magnetic_pressure": -2.102162374193221e-06,
+          "tension": 1.4033439349166524e-08
+        }
+      }
+    },
+    "guide-plus-16": {
+      "energy_defect": -2.1042182107855467e-08,
+      "measured": 1.63829889054945e-06,
+      "terms": {
+        "advection": -1.5244956463877912e-07,
+        "body": 2.5496014507031035e-07,
+        "diffusion": 3.259429990840057e-07,
+        "gas_pressure": 1.505340120183489e-06,
+        "magnetic_pressure": 2.0914611484386804e-07,
+        "mass": -7.862517693302262e-07,
+        "tension": 2.816108452500122e-07
+      },
+      "walls": {
+        "arm": {
+          "advection": 2.834101320240562e-07,
+          "diffusion": -1.5955295578923973e-07,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": -2.1424822640314303e-08
+        },
+        "polar": {
+          "advection": -3.475595131627318e-07,
+          "diffusion": 8.746311543189589e-08,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 2.896699706654224e-07
+        },
+        "side": {
+          "advection": -8.830018349836877e-08,
+          "diffusion": 3.980328394415935e-07,
+          "gas_pressure": 1.505340120183489e-06,
+          "magnetic_pressure": 2.0914611484386804e-07,
+          "tension": 1.3365697224995801e-08
+        }
+      }
+    },
+    "guide-plus-8": {
+      "energy_defect": -5.09078042526534e-07,
+      "measured": -1.507171965031695e-05,
+      "terms": {
+        "advection": 5.197680137097871e-06,
+        "body": -5.024586576032604e-07,
+        "diffusion": 3.513631730081568e-06,
+        "gas_pressure": -1.749887884506217e-05,
+        "magnetic_pressure": -2.1021623741886673e-06,
+        "mass": -5.6541584898262e-06,
+        "tension": 1.9746268493272927e-06
+      },
+      "walls": {
+        "arm": {
+          "advection": -4.515561076862129e-07,
+          "diffusion": -1.7163965266549577e-06,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": -3.4726421298523932e-09
+        },
+        "polar": {
+          "advection": -1.1849991043907937e-06,
+          "diffusion": 1.1256424345368159e-06,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 1.9640660521074924e-06
+        },
+        "side": {
+          "advection": 6.834235349167939e-06,
+          "diffusion": 4.104385822196674e-06,
+          "gas_pressure": -1.749887884506217e-05,
+          "magnetic_pressure": -2.1021623741886673e-06,
+          "tension": 1.4033439349197017e-08
+        }
+      }
+    },
+    "zero-minus-16": {
+      "energy_defect": 2.915556004956521e-08,
+      "measured": 1.8070843179618379e-06,
+      "terms": {
+        "advection": 5.704444865917147e-07,
+        "body": 2.5175493316918865e-07,
+        "diffusion": 3.293475080159373e-07,
+        "gas_pressure": 1.4841943791216866e-06,
+        "magnetic_pressure": 0.0,
+        "mass": -8.286569891935436e-07,
+        "tension": 0.0
+      },
+      "walls": {
+        "arm": {
+          "advection": 2.3477413327484264e-07,
+          "diffusion": -1.493704013706687e-07,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        },
+        "polar": {
+          "advection": 6.865478089507215e-08,
+          "diffusion": 8.933978509328283e-08,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        },
+        "side": {
+          "advection": 2.670155724859846e-07,
+          "diffusion": 3.8937812429337736e-07,
+          "gas_pressure": 1.4841943791216866e-06,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        }
+      }
+    },
+    "zero-minus-8": {
+      "energy_defect": -5.183119417273563e-07,
+      "measured": -1.44464362690222e-05,
+      "terms": {
+        "advection": 8.007558593925435e-06,
+        "body": -4.45404567350798e-07,
+        "diffusion": 4.0037220107036475e-06,
+        "gas_pressure": -1.9755972590856583e-05,
+        "magnetic_pressure": 0.0,
+        "mass": -6.256339713600623e-06,
+        "tension": 0.0
+      },
+      "walls": {
+        "arm": {
+          "advection": -1.102425788886141e-06,
+          "diffusion": -1.2236223766301166e-06,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        },
+        "polar": {
+          "advection": -5.261808214904184e-07,
+          "diffusion": 1.177790183857358e-06,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        },
+        "side": {
+          "advection": 9.636165204301994e-06,
+          "diffusion": 4.049554203473804e-06,
+          "gas_pressure": -1.9755972590856583e-05,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        }
+      }
+    },
+    "zero-plus-16": {
+      "energy_defect": 2.915553207194499e-08,
+      "measured": 1.8070843179618379e-06,
+      "terms": {
+        "advection": 5.70444486702737e-07,
+        "body": 2.5175493322319547e-07,
+        "diffusion": 3.2934750802808034e-07,
+        "gas_pressure": 1.484194379190425e-06,
+        "magnetic_pressure": 0.0,
+        "mass": -8.286569892212992e-07,
+        "tension": 0.0
+      },
+      "walls": {
+        "arm": {
+          "advection": 2.3477413326963847e-07,
+          "diffusion": -1.4937040136784978e-07,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        },
+        "polar": {
+          "advection": 6.865478089507215e-08,
+          "diffusion": 8.933978509786358e-08,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        },
+        "side": {
+          "advection": 2.6701557256925135e-07,
+          "diffusion": 3.8937812429814785e-07,
+          "gas_pressure": 1.484194379190425e-06,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        }
+      }
+    },
+    "zero-plus-8": {
+      "energy_defect": -5.183119290708138e-07,
+      "measured": -1.444643626946629e-05,
+      "terms": {
+        "advection": 8.007558593842168e-06,
+        "body": -4.4540456722982815e-07,
+        "diffusion": 4.003722010651606e-06,
+        "gas_pressure": -1.975597259093985e-05,
+        "magnetic_pressure": 0.0,
+        "mass": -6.256339713572867e-06,
+        "tension": 0.0
+      },
+      "walls": {
+        "arm": {
+          "advection": -1.10242578889308e-06,
+          "diffusion": -1.2236223766518006e-06,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        },
+        "polar": {
+          "advection": -5.261808214834796e-07,
+          "diffusion": 1.17779018385172e-06,
+          "gas_pressure": 0.0,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        },
+        "side": {
+          "advection": 9.636165204218727e-06,
+          "diffusion": 4.0495542034529874e-06,
+          "gas_pressure": -1.975597259093985e-05,
+          "magnetic_pressure": 0.0,
+          "tension": 0.0
+        }
+      }
+    }
+  },
+  "passed": true,
+  "prior_manifest": "60fd488c373be380c2e25a93243ba9135863649a0af130d11d070e61a95d2735",
+  "revision": "21c58125a49eabb6bfffe88e9973b402da421a49"
+}

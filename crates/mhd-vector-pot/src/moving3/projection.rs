@@ -1,6 +1,6 @@
 //! S10–S12. Cache the shared-face curl rows for both actions in each normal solve.
 use super::*;
-use crate::operators3::{read_row, write_row};
+use crate::operators3::{Row, read_row, write_row};
 use mhd_core::cross;
 use std::ops::Range;
 
@@ -9,6 +9,7 @@ mod divided;
 pub(super) use columns::ColumnExchange;
 mod distributed;
 mod lattice;
+mod light;
 mod one_pass;
 mod retained;
 pub(super) use retained::Retained;
@@ -27,7 +28,7 @@ pub(super) struct ScreenedCurl {
     restricted: Option<Vec<usize>>,
     // Before the caller thread exchanges off-rank coefficients, an owned
     // assembly cannot be used for either a dense or partitioned solve.
-    pending: Option<Vec<BTreeMap<usize, Vec3>>>,
+    pending: Option<Vec<Row<Vec3>>>,
     // Cells of this process if the peers divide the matrix. Other rows and
     // columns are empty then, but the diagonal is complete.
     divided: Option<Range<usize>>,
@@ -197,8 +198,8 @@ impl ScreenedCurl {
                     .collect::<Vec<_>>()
             });
         // Rows of the cells in `own`. The others stay empty.
-        let assemble = |own: Range<usize>| -> Result<Vec<BTreeMap<usize, Vec3>>> {
-            let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
+        let assemble = |own: Range<usize>| -> Result<Vec<Row<Vec3>>> {
+            let mut cell_rows = vec![Row::<Vec3>::default(); volumes.len()];
             // Evaluate each shared-face row once. Accumulate its two oriented
             // contributions in face order, including across batch boundaries.
             parallel::accumulate_ordered(
@@ -221,7 +222,7 @@ impl ScreenedCurl {
                         }
                         return Ok(Some((right, op.weights_for(j, Some(keep))?)));
                     }
-                    Ok(Some((right, op.face_weights(j)?)))
+                    Ok(Some((right, op.face_row(j)?)))
                 },
                 |slot, computed| {
                     let left = mesh.endpoints_at(op.moment_face(slot)).left;
@@ -234,18 +235,15 @@ impl ScreenedCurl {
                     };
                     let f = &mesh.face_at(op.moment_face(slot));
                     let oriented_area = if i == f.left { f.area } else { -f.area };
-                    for (&source, &weight) in weights {
-                        if mask
-                            .as_ref()
-                            .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
-                        {
-                            continue;
-                        }
-                        let g = row.entry(source).or_default();
+                    let foreign = mask.as_ref().filter(|keep| !keep[i]);
+                    let kept = weights.iter().filter(|(source, _)| {
+                        foreign.is_none_or(|keep| !op.owner_columns() && keep[**source])
+                    });
+                    row.merge(kept.map(|(&source, &w)| (source, w)), |g, weight| {
                         for (x, n) in g.iter_mut().zip(f.normal) {
                             *x += oriented_area * n * weight;
                         }
-                    }
+                    });
                     Ok(())
                 },
             )?;
@@ -326,16 +324,17 @@ impl ScreenedCurl {
 
     pub(super) fn from_rows(
         volumes: Vec<f64>,
-        cell_rows: Vec<BTreeMap<usize, Vec3>>,
+        cell_rows: Vec<impl Into<Row<Vec3>>>,
         method: InductionCorrection3,
         width: Vec3,
     ) -> Result<Self> {
+        let cell_rows = cell_rows.into_iter().map(Into::into).collect();
         Self::finish(volumes, cell_rows, method, None, width)
     }
 
     fn finish(
         volumes: Vec<f64>,
-        cell_rows: Vec<BTreeMap<usize, Vec3>>,
+        cell_rows: Vec<Row<Vec3>>,
         method: InductionCorrection3,
         keep: Option<&[bool]>,
         width: Vec3,
@@ -489,8 +488,12 @@ impl ScreenedCurl {
     }
     /// Add the screen to the column sums `y` of the normal product.
     fn screened(&self, x: &[Vec3], i: usize, y: Vec3) -> Vec3 {
+        self.screened_value(x[i], i, y)
+    }
+    /// As [`Self::screened`] for the value `x` of cell `i`.
+    fn screened_value(&self, x: Vec3, i: usize, y: Vec3) -> Vec3 {
         let scale = self.screen_scales.as_ref().map_or(1., |scales| scales[i]);
-        std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[i][k])
+        std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[k])
     }
     fn normal_into(&self, x: &[Vec3], weighted: &mut [Vec3], output: &mut [Vec3]) {
         parallel::fill_indexed(weighted, CELL_GRAIN, |i| {
@@ -682,6 +685,11 @@ pub(super) trait Normal {
     fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
     fn adjoint(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
     fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()>;
+    /// The normal product in single precision for `x` of about the norm
+    /// `size`, the same number for all processes. `false` if there is none.
+    fn apply_light(&self, _x: &[Vec3], _size: f64, _out: &mut [Vec3]) -> Result<bool> {
+        Ok(false)
+    }
     fn check(&self, valid: bool) -> Result<bool>;
     fn residual_norm(
         &self,
@@ -696,7 +704,8 @@ pub(super) trait Normal {
         }
         Ok(self.product(work, work)?.sqrt())
     }
-    fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) -> Result<()> {
+    /// `size` is about the norm of `x`, and the same for all processes.
+    fn precondition_into(&self, x: &[Vec3], _size: f64, output: &mut [Vec3]) -> Result<()> {
         self.scale_into(x, output);
         Ok(())
     }
@@ -878,10 +887,22 @@ pub(super) trait Normal {
         }
         let mut p = vec![[0.; 3]; b.len()];
         let mut z = vec![[0.; 3]; b.len()];
-        self.precondition_into(&r, &mut p)?;
+        // The norm of the last residual.
+        let mut size = if start.earlier.is_empty() {
+            norm
+        } else {
+            self.product(&r, &r)?.sqrt()
+        };
+        self.precondition_into(&r, size, &mut p)?;
         let mut rz = self.product(&r, &p)?;
+        // About the norm of p, and the last residual of the complete product.
+        let (mut length, mut measured) = (rz / size, size);
+        let mut light = true;
         for iterations in 1..=24 * self.screen().rows.len() {
-            self.apply_normal(&p, &mut weighted, &mut hp)?;
+            light = light && self.apply_light(&p, length, &mut hp)?;
+            if !light {
+                self.apply_normal(&p, &mut weighted, &mut hp)?;
+            }
             let curvature = self.product(&p, &hp)?;
             if !(curvature.is_finite() && curvature > 0. && rz.is_finite() && rz > 0.) {
                 return Err("invalid screened induction curvature".into());
@@ -889,19 +910,26 @@ pub(super) trait Normal {
             let alpha = rz / curvature;
             parallel::update_indexed(&mut x, VECTOR_GRAIN, |i, x| *x = axpy(*x, alpha, p[i]));
             parallel::update_indexed(&mut r, VECTOR_GRAIN, |i, r| *r = axpy(*r, -alpha, hp[i]));
-            self.precondition_into(&r, &mut z)?;
+            self.precondition_into(&r, size, &mut z)?;
             let [square, next] = self.products([(&r, &r), (&r, &z)])?;
-            if square.sqrt() <= SOLVE_TOLERANCE * scale {
+            size = square.sqrt();
+            let done = size <= SOLVE_TOLERANCE * scale;
+            if done || (light && size <= light::FALL * measured) {
                 let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / scale;
-                if !true_residual.is_finite() || true_residual > 1e-9 {
+                if !true_residual.is_finite() || (done && !light && true_residual > 1e-9) {
                     return Err("screened induction true residual exceeds tolerance".into());
                 }
-                if self.screen().require_true_residual && true_residual > SOLVE_TOLERANCE {
+                let strict = light || self.screen().require_true_residual;
+                if strict && true_residual > SOLVE_TOLERANCE {
                     // Recursive CG residuals can round below the target
                     // before the recomputed residual does. Restart from b-Hx.
                     r.copy_from_slice(&hp);
-                    self.precondition_into(&r, &mut p)?;
+                    // Without the expected fall single precision is no help.
+                    light = light && true_residual * scale <= 10. * size;
+                    size = true_residual * scale;
+                    self.precondition_into(&r, size, &mut p)?;
                     rz = self.product(&r, &p)?;
+                    (length, measured) = (rz / size, size);
                     continue;
                 }
                 return Ok((
@@ -914,6 +942,7 @@ pub(super) trait Normal {
                 ));
             }
             let ratio = next / rz;
+            length = next / size + ratio * length;
             parallel::update_indexed(&mut p, VECTOR_GRAIN, |i, p| *p = axpy(z[i], ratio, *p));
             rz = next;
         }

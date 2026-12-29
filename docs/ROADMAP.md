@@ -15,17 +15,17 @@ memory limitation remain on record. The [scientific release](M5_RELEASE.md)
 replays offline. This checklist covers engineering decisions.
 It does not establish a general solution for magnetized galaxies or discs.
 
-**Across all milestones, 130 of 142 items are checked (91.5%).** The
+**Across all milestones, 132 of 142 items are checked (93.0%).** The
 [25 December graph](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
 recorded 101. Eight core and release decisions, seventeen disc items,
-three dark matter items and one gas sampling measurement account for
-the increase. Three disc items and nine cosmology items remain open.
+five dark matter items and one gas sampling measurement account for
+the increase. Three disc items and seven cosmology items remain open.
 
 | Active milestone | Checked | Open | Next comparison |
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Measure saturated stress and mean Q, then compare the magnetised run series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
-| C1 · dark matter | 7/10 | 3 | Repeat force and clock convergence and the matched power and halo comparison. |
+| C1 · dark matter | 9/10 | 1 | Finish the full-history softening comparison. |
 | C2 · expanding gas and MHD | 14/18 | 4 | Reconcile gravitational work, resolve the shock, test comoving induction and flux freezing, then compare a matched box. |
 | C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
 
@@ -337,6 +337,22 @@ Across both fields and spin signs, [redistributing the same face work](../benchm
 at fixed transfers cannot prevent entropy loss in 220 of 256 steps.
 The other 36 admit a different split when considered individually.
 Adiabatic collapse and moving-face energy closure remain open.
+
+**Rotating cloud, [#492](../benchmarks/gravity/ISSUE_492.md), 28 December 2026.**
+The [measured torque split](../benchmarks/gravity/blob-surface/isolated/torque/RESULTS.md)
+attributes most of the field-induced reduction in spin gain to magnetic
+tension on the polar faces. At 16³ the guide case still gained 9.491%
+in specific spin with kinetic kicks. A separate
+[experimental closing kick](../benchmarks/gravity/blob-surface/isolated/projected/RESULTS.md)
+constrained the total work to the potential energy released by the mass
+flux. The magnetic cloud reached 2.566, 3.310 and 3.591 times the mean
+density on 8³, 16³ and 32³ at 64 steps. Entropy increased on all
+1,024 accepted steps across the 20 histories. The largest absolute total
+energy error was below 5.58 × 10⁻¹². The correction changed the sum of
+absolute impulses by 4.65% even at 32³. No outward polar mass was measured.
+Keep this rule experimental. The [boundary work deficit](../benchmarks/gravity/blob-surface/isolated/projected/BOUNDARY.md),
+force convergence, an independent reference, the paper's input choices
+and outflow remain open.
 
 Two unmerged experiments test unmagnetized gas on moving meshes.
 The left panel follows the same ten core owners on a 100-cell product
@@ -830,7 +846,10 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - Divide the state, the cell measures and the balance of the swept volumes between processes. This is a matter of memory: 256³ still fits on nodes with 512 GB or more by the estimate above, larger meshes do not. Run times depend mostly on the projection solve, which is divided already. The balance needs a different solver, whose sums will probably change the last bits, so it needs its own protocol and validation.
 
 On 26 December the [64³ timing campaign](../benchmarks/m2/shared-solve/README.md#measured-time-for-eight-steps)
-measured 476.1 s on one node and 157.5 s on eight with projection reuse. In 18 runs
+measured 476.1 s on one node and 157.5 s on eight with projection reuse. On 28 December
+the same interval took 376.1 s and 114.1 s, after the processes stopped repeating part of the mesh
+and sweep work and the solve took its directions in single precision. With four processes per
+node and an AVX2 build it takes [325.1 s and 90.4 s](../benchmarks/m2/shared-solve/README.md#fewer-processes-with-more-threads). In 29 runs
 the printed magnetic diagnostics matched across builds and profiles. Checkpoint
 equality holds within each build and profile. The swept-volume graph solve is
 faster but remains replicated, and this 64-plane test uses at most 64 ranks.
@@ -1187,7 +1206,8 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   evolved catalogues. At z = 63 no group was accepted. The opening
   and PM force measurements were static. A separate [trajectory
   comparison](../benchmarks/cosmology/nonlinear-clock/opening/trajectories/PROTOCOL.md)
-  varies θ with the time intervals held fixed.
+  varies θ with the time intervals held fixed. [It passed](../benchmarks/cosmology/nonlinear-clock/opening/trajectories/RESULTS.md)
+  over a = 1 to 1.0048. The full-history softening runs are still open.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
@@ -1201,8 +1221,10 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   quadrupole TreePM at θ = 0, 0.15 and 0.30. A 122-interval reference
   retained the decisions. Two PM intervals failed the position limit.
   Preserve these distinctions when selecting the common step.
-- [ ] Repeat convergence measurements at later times and through the
-  full history. Track halo membership as well as Fourier power. On
+- [x] Repeat convergence measurements at later times and through the
+  full history. All [five adaptive histories](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) agree in
+  time step and mesh within the registered limits at three epochs.
+  Earlier shared-step failures stay on record. Track halo membership as well as Fourier power. On
   this short window, the 0.005 shared step passed all four power bands
   yet changed 6,463 same-group pairs relative to the reference.
   [All 18 matched snapshots](../benchmarks/cosmology/nonlinear-clock/HISTORY.md)
@@ -1225,8 +1247,8 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   at a = 1 gave RMS displacements of 0.434 and 0.437 comoving Mpc/h
   from coarse when changing the PM cap and local η separately.
   Only 955 of the 2,622 largest displacements shared an ID across
-  the two changes. The five histories still need synchronized power
-  and halo comparisons.
+  the two changes. The synchronized power and halo comparisons
+  followed on 27 December.
   The [two outer force softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/SHORT.md)
   passed eight high-redshift starts and eight clustered restarts.
   The latter preserved all retained same-group particle pairs over
@@ -1236,11 +1258,12 @@ The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including
 block steps. The matched GADGET-4 power checks passed 0/12 bands at 32³ and
 6/12 at 64³. The independent 64³ timestep comparison passed only 1/12
-bands. Both matched campaigns remain failed under [#66](https://github.com/arm2arm/openmhd-rs-/issues/66).
+bands. Both shared-step campaigns remain failed. The adaptive histories
+[pass](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) under [#66](https://github.com/arm2arm/openmhd-rs-/issues/66).
 
 - [x] Evolve a small dark-matter-only box in an expanding ΛCDM universe. Specify the expansion history, scale-factor integration and comoving units. Read the same high-redshift particle initial conditions as a pinned GADGET-4 run, with explicit mass, position and velocity conventions. The [64³ matched histories](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) run from z = 63 to zero.
-- [x] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution. All [16 analytic and code controls](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md#analytic-control-replay-on-27-december-2026-utc) pass. The linear test refines particles and mesh together. The nonlinear comparisons below still fail.
-- [ ] Compare the matter power spectrum and halo mass function at matched redshifts using the same estimators and halo definition. Register tolerances and statistically resolved scales and mass bins before running. Archive the inputs, reference version, REANA outputs and measured differences. C1 passes when the analytic checks and matched-box comparisons meet those thresholds. [GitHub milestone](https://github.com/arm2arm/openmhd-rs-/milestone/1) · [Tracking issue #66](https://github.com/arm2arm/openmhd-rs-/issues/66)
+- [x] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution. All [16 analytic and code controls](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md#analytic-control-replay-on-27-december-2026-utc) pass. The linear test refines particles and mesh together. The nonlinear comparisons with shared steps failed.
+- [x] [Adaptive steps match GADGET-4](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) in 12 of 12 power bands, with differences up to 0.24%, and in both halo mass bins. Compare the matter power spectrum and halo mass function at matched redshifts using the same estimators and halo definition. Register tolerances and statistically resolved scales and mass bins before running. Archive the inputs, reference version, REANA outputs and measured differences. C1 passes when the analytic checks and matched-box comparisons meet those thresholds. [GitHub milestone](https://github.com/arm2arm/openmhd-rs-/milestone/1) · [Tracking issue #66](https://github.com/arm2arm/openmhd-rs-/issues/66)
 
 ### C2 — Gas and magnetic fields in an expanding box
 

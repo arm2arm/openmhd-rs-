@@ -67,8 +67,9 @@ the mass function of \citet{shethtormen1999} for the input spectrum (shape param
 \end{table}
 
 The power spectra compare two solvers of the same project. They do not show agreement with
-another code or convergence with resolution, softening or box size. An earlier comparison with GADGET-4 failed
-(\S\ref{sec:gravity-verification}).
+another code or convergence with resolution, softening or box size. The comparison with GADGET-4
+covers a separate box with $64^3$ particles (\S\ref{sec:gravity-verification}). It passes with adaptive steps.
+The $128^3$ box also shortens the steps where needed, but uses a tree and larger steps than that test.
 
 \subsection{Gas and dark matter on a moving mesh in three dimensions}
 \label{sec:gasbox}

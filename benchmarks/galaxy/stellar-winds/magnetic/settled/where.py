@@ -20,5 +20,5 @@ if __name__=='__main__':
     for a,b in zip([0,30,36,40,44,48,55,65,80,120],[30,36,40,44,48,55,65,80,120,900]): row(f'h {a}-{b} q<1',(t['h']>=a)&(t['h']<b)&(t['q']<1))
     for a,b in zip([0,.05,.1,.2,.3,.5],[.05,.1,.2,.3,.5,9]): row(f'offset {a}-{b} q<1',(t['offset']>=a)&(t['offset']<b)&(t['q']<1))
     o=t['support']>256; f=t['failed']>0
-    print('support>256',o.sum(),'failed',f.sum()); 
+    print('support>256',o.sum(),'failed',f.sum())
     for i in np.flatnonzero(f)[:40]: print('  r %.2f z %.3f q %.3f h %.0f supp %d vz %.0f off %.2f'%(t['r'][i],t['z'][i],t['q'][i],t['h'][i],t['support'][i],t['vz'][i],t['offset'][i]))

@@ -311,8 +311,8 @@ fn checked_inputs(domain: Domain3, input: &[Generator3], limit: usize) -> Result
     }
     let mut sorted = input.to_vec();
     sorted.sort_by_key(|g| g.id);
-    let mut occupied = BTreeMap::new();
-    for (i, generator) in sorted.iter().enumerate() {
+    let check = |i: usize| -> Result<()> {
+        let generator = &sorted[i];
         if i != 0 && sorted[i - 1].id == generator.id {
             return Err(GeometryError3::DuplicateId { id: generator.id });
         }
@@ -335,10 +335,23 @@ fn checked_inputs(domain: Domain3, input: &[Generator3], limit: usize) -> Result
                 return Err(GeometryError3::GeneratorOutside { id: generator.id });
             }
         }
-        let point = generator
-            .position
-            .map(|x| if x == 0.0 { 0 } else { x.to_bits() });
-        if let Some(first) = occupied.insert(point, generator.id) {
+        Ok(())
+    };
+    let point = |g: &Generator3| g.position.map(|x| if x == 0.0 { 0 } else { x.to_bits() });
+    let grain = std::num::NonZeroUsize::new(256).expect("positive");
+    let checks = crate::parallel::map_indexed(sorted.len(), grain, |i| check(i).is_ok());
+    if checks.into_iter().all(|fine| fine) {
+        let mut points: Vec<_> = sorted.iter().map(point).collect();
+        points.sort_unstable();
+        if points.windows(2).all(|pair| pair[0] != pair[1]) {
+            return Ok(sorted);
+        }
+    }
+    // Report the first error in the order of the identifiers.
+    let mut occupied = BTreeMap::new();
+    for (i, generator) in sorted.iter().enumerate() {
+        check(i)?;
+        if let Some(first) = occupied.insert(point(generator), generator.id) {
             return Err(GeometryError3::CoincidentGenerators {
                 first,
                 second: generator.id,

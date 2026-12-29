@@ -1,5 +1,9 @@
 //! Fixed-sample derivative of the shared-face cell-average curl (F5–F9).
-use super::{SharedFaceCurl3, cross, sub};
+use super::{
+    SharedFaceCurl3, cross,
+    row::{Row, union},
+    sub,
+};
 use moving_mesh::parallel::peers::{self, Words, noted};
 use moving_mesh::three_d::{
     CartesianDeparture3, DepartureSide3, GeometryEpoch3, PrescribedPolygonRates3,
@@ -52,14 +56,14 @@ fn centered_moment_rates(raw: &[Vec3; 10], c: Vec3) -> [Vec3; 10] {
 }
 
 /// A matrix row as words: its length, then source and weights.
-pub(crate) fn write_row(row: &BTreeMap<usize, Vec3>, out: &mut Vec<f64>) {
+pub(crate) fn write_row(row: &Row<Vec3>, out: &mut Vec<f64>) {
     out.push(row.len() as f64);
-    for (&source, &[x, y, z]) in row {
+    for (&source, &[x, y, z]) in row.iter() {
         out.extend([source as f64, x, y, z]);
     }
 }
 
-pub(crate) fn read_row(words: &mut Words<'_>) -> Option<BTreeMap<usize, Vec3>> {
+pub(crate) fn read_row(words: &mut Words<'_>) -> Option<Row<Vec3>> {
     let count = words.index()?;
     let entries = words.take(4 * count)?.as_chunks::<4>().0.iter();
     Some(
@@ -80,7 +84,7 @@ pub struct MovingSharedFaceCurl3 {
     epoch: GeometryEpoch3,
     trajectory: [u8; 32],
     field: Arc<SharedFaceCurl3>,
-    rows: Vec<BTreeMap<usize, Vec3>>,
+    rows: Vec<Row<Vec3>>,
     departure_side: Option<DepartureSide3>,
     targets: Option<Vec<usize>>,
     /// Among peers the rows are those of this range of cells.
@@ -254,16 +258,12 @@ impl MovingSharedFaceCurl3 {
                     continue;
                 };
                 let inverse = sign / g.cells()[i].volume;
-                for (&owner, weight) in &weights {
-                    for (v, w) in self.rows[local]
-                        .entry(owner)
-                        .or_default()
-                        .iter_mut()
-                        .zip(weight)
-                    {
+                let terms = weights.iter().map(|(&owner, weight)| (owner, weight));
+                self.rows[local].merge(terms, |sum, weight| {
+                    for (v, w) in sum.iter_mut().zip(weight) {
                         *v += inverse * w;
                     }
-                }
+                });
             }
         }
         if self
@@ -338,7 +338,7 @@ impl MovingSharedFaceCurl3 {
             let h = g.cell_ref(i).map_err(|_| FitError3::InvalidSample)?;
             rates.cell(h).map_err(|_| FitError3::MotionMismatch)
         };
-        let mut rows = vec![BTreeMap::<usize, Vec3>::new(); targets.map_or(count, <[usize]>::len)];
+        let mut rows = vec![Row::<Vec3>::default(); targets.map_or(count, <[usize]>::len)];
         // Limiter neighbours and remote flux traces can have static fits
         // without contributing a time derivative on this rank.
         let relative = |i: usize| -> Result<Vec<Vec3>, FitError3> {
@@ -454,11 +454,15 @@ impl MovingSharedFaceCurl3 {
                     let f = &mesh.face_at(j);
                     let h = g.face_ref(j).map_err(|_| FitError3::InvalidSample)?;
                     let rate = motion.face(h).map_err(|_| FitError3::MotionMismatch)?;
-                    let weights = field.face_weights(j)?;
-                    let mut wdot = BTreeMap::<usize, f64>::new();
-                    for ((i, b), center) in field
-                        .sides(j)?
+                    let weights = field.face_row(j)?;
+                    let sides = field.sides(j)?;
+                    // The weights and their rates have the same columns.
+                    let lists = [field.fit(sides[0].0)?, field.fit(sides[1].0)?];
+                    let (_, places) = union(lists.map(|f| &f.owners[..]));
+                    let mut wdot = vec![0.; weights.len()];
+                    for (((i, b), places), center) in sides
                         .into_iter()
+                        .zip(places)
                         .zip([mesh.cell_at(l).centroid, mesh.lifted(r, f.right_image)])
                     {
                         let fit = field.fit(i)?;
@@ -480,11 +484,11 @@ impl MovingSharedFaceCurl3 {
                                 db,
                             )?
                         };
-                        let base = fit.owners[0];
-                        for (&owner, v) in fit.owners.iter().zip(dw) {
-                            if base != owner {
-                                *wdot.entry(owner).or_default() += 0.5 * v;
-                                *wdot.entry(base).or_default() -= 0.5 * v;
+                        let base = places[0];
+                        for (place, v) in places.into_iter().zip(dw) {
+                            if base != place {
+                                wdot[place] += 0.5 * v;
+                                wdot[base] -= 0.5 * v;
                             }
                         }
                     }
@@ -508,15 +512,17 @@ impl MovingSharedFaceCurl3 {
                     };
                     let vol = mesh.cell_at(target).volume;
                     let dilation = cell(target)?.volume_rate / vol;
-                    for (&owner, w) in weights {
-                        let dw = wdot.get(&owner).copied().unwrap_or(0.);
-                        let sum = row.entry(owner).or_default();
-                        for (k, b) in sum.iter_mut().enumerate() {
-                            *b += sign / vol
-                                * (area_vector_rate[k] * w
-                                    + f.area * f.normal[k] * (dw - dilation * w));
-                        }
-                    }
+                    let terms = weights.iter().zip(wdot);
+                    row.merge(
+                        terms.map(|((&owner, w), dw)| (owner, (w, dw))),
+                        |sum, (w, dw)| {
+                            for (k, b) in sum.iter_mut().enumerate() {
+                                *b += sign / vol
+                                    * (area_vector_rate[k] * w
+                                        + f.area * f.normal[k] * (dw - dilation * w));
+                            }
+                        },
+                    );
                     Ok::<(), FitError3>(())
                 },
             )?;
@@ -643,7 +649,7 @@ impl MovingSharedFaceCurl3 {
         slots: Option<&[usize]>,
     ) -> Result<Vec3, FitError3> {
         let mut value = [0.; 3];
-        for (&j, &g) in &self.rows[i] {
+        for (&j, &g) in self.rows[i].iter() {
             let slot = slots.map_or(j, |s| s[j]);
             let sample = *input.get(slot).ok_or(FitError3::InvalidSample)?;
             for (sum, term) in value.iter_mut().zip(cross(g, sample)) {
