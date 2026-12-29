@@ -4444,3 +4444,9 @@ This answered the offer to open a small pull request with the second wall review
 **23:58 UTC · Codex in Orca (user)**
 
 > ok now commit prompt.md to main
+
+## 2026-12-29
+
+**00:05 UTC · Claude in Orca (user)**
+
+> show the final scaling plot once the runs finish
