@@ -68,7 +68,7 @@ uses 64³ displaced, deforming cells. Starting the projection from earlier solut
 halves the iteration count. With reuse, four MPI ranks per node and an AVX2 build it takes 325.1 s on
 one 48-core node, 190.7 s on two, 123.0 s on four and 90.4 s on eight. This gives a 3.60× speedup
 from 1 to 8 nodes. At the start of 26 December one node took 525.8 s and eight took 210.4 s. With 128³ cells
-the same number of steps takes 769.6 s on eight nodes. Within each build and profile the checkpoints match
+the same number of steps takes 1,901.5 s on two nodes and 769.6 s on eight, 2.47 times faster. Within each build and profile the checkpoints match
 across layouts. The short timings and the full-period accuracy runs use different builds.
 
 MPI ranks share the projection solve, mesh construction and much of the curl

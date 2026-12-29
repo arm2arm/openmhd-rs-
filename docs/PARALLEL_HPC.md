@@ -22,7 +22,7 @@ The magnetic solver is not ready for a thousand ranks. Its solve gives each rank
 the lattice, so at most N ranks can share it on N³ cells. Each rank also stores the whole state: on 64³
 cells the first rank needs 7.9 GB with 8 ranks and still 3.0 GB with 64. On 128³ cells
 it needs 23.3 GB with four ranks on each of eight nodes, about 93 GB per node. Eight steps on that mesh take
-[770 s on eight nodes](../benchmarks/m2/shared-solve/README.md#fewer-processes-with-more-threads).
+[1,901 s on two nodes, 1,180 s on four and 770 s on eight](../benchmarks/m2/shared-solve/README.md#the-larger-mesh-on-fewer-nodes).
 The recommended build uses `RUSTFLAGS="-C target-cpu=x86-64-v3"`. It was 3.5% faster on one node and gives the same state.
 
 ## The magnetic solver and older examples
