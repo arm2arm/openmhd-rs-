@@ -1,0 +1,141 @@
+{
+  "wind": {
+    "steps": 519,
+    "cells": 19101,
+    "refused": 14,
+    "split": 20998,
+    "merged": 49604,
+    "repeated": 0,
+    "threshold_kg_m3": 1.080066913079277e-22,
+    "expected_msun": 1448878002.3242116,
+    "drawn_msun": 1463363769.0559673,
+    "mean_sfr_msun_yr": 7.244390011621058,
+    "mean_drawn_msun_yr": 7.316818845279837,
+    "mean_sfr_per_50_myr": [
+      8.886938561237624,
+      7.38120486805558,
+      6.77707749366693,
+      5.932339123524098
+    ],
+    "final_sfr_msun_yr": 5.619112150840583,
+    "launched_msun": 507189177.301499,
+    "events": 1206,
+    "launch_loading": 0.3500565102706326,
+    "max_mass_drift": 2.0620133262307947e-16,
+    "max_corrected_energy_drift": 0.0001272246157505457,
+    "peak_outward_unbound_msun": 47217.069321219795,
+    "final_outward_unbound_msun": 0.0,
+    "shells": {
+      "20": {
+        "min_cells": 817,
+        "out_msun": 4658482.34432016,
+        "out_msun_yr": 0.023292411721600802,
+        "inward_msun": 16428449.778163232,
+        "inward_msun_yr": 0.08214224889081616,
+        "unbound_out_msun": 0.0,
+        "unbound_out_msun_yr": 0.0,
+        "peak_unbound_outside_msun": 0.0,
+        "end_unbound_outside_msun": 0.0,
+        "max_outward_speed_over_escape": 0.5199649114308393,
+        "crossing_count": 0,
+        "crossing_msun": 0.0
+      },
+      "200": {
+        "min_cells": 444,
+        "out_msun": 42195.721653263856,
+        "out_msun_yr": 0.00021097860826631927,
+        "inward_msun": 8417765.352083247,
+        "inward_msun_yr": 0.04208882676041623,
+        "unbound_out_msun": 0.0,
+        "unbound_out_msun_yr": 0.0,
+        "peak_unbound_outside_msun": 0.0,
+        "end_unbound_outside_msun": 0.0,
+        "max_outward_speed_over_escape": 0.018552126439622164,
+        "crossing_count": 0,
+        "crossing_msun": 0.0
+      }
+    },
+    "slab": {
+      "min_cells": 1412,
+      "out_msun": 14130720.981779521,
+      "out_msun_yr": 0.0706536049088976,
+      "inward_msun": 571975599.3957752,
+      "inward_msun_yr": 2.859877996978876,
+      "unbound_out_msun": 254930.611655442,
+      "unbound_out_msun_yr": 0.0012746530582772098
+    },
+    "first_sample_with_launch_myr": 25,
+    "spent_j": 2.948282327731663e+49,
+    "earned_j": 1.6844607891750536e+50,
+    "pending_j": 1.3896325564018875e+50,
+    "max_credit_error": 4.662612831022834e-14,
+    "max_carry_error": 1.282261168773756e-15,
+    "max_launch_cost_error": 8.809145449600094e-16
+  },
+  "control": {
+    "steps": 519,
+    "cells": 20672,
+    "refused": 1,
+    "split": 28677,
+    "merged": 55712,
+    "repeated": 0,
+    "threshold_kg_m3": 2.8673598055104375e-22,
+    "expected_msun": 1128898210.3507872,
+    "drawn_msun": 1135071467.5753138,
+    "mean_sfr_msun_yr": 5.644491051753936,
+    "mean_drawn_msun_yr": 5.675357337876569,
+    "mean_sfr_per_50_myr": [
+      6.434654715589763,
+      5.739240777521855,
+      5.438373993731539,
+      4.9656947201725865
+    ],
+    "final_sfr_msun_yr": 4.806915408763054,
+    "launched_msun": 0.0,
+    "events": 0,
+    "launch_loading": 0.0,
+    "max_mass_drift": 2.0620133262307947e-16,
+    "max_corrected_energy_drift": 0.0001583393315591031,
+    "peak_outward_unbound_msun": 0.0,
+    "final_outward_unbound_msun": 0.0,
+    "shells": {
+      "20": {
+        "min_cells": 827,
+        "out_msun": 4819975.54806331,
+        "out_msun_yr": 0.02409987774031655,
+        "inward_msun": 17331825.41447645,
+        "inward_msun_yr": 0.08665912707238226,
+        "unbound_out_msun": 0.0,
+        "unbound_out_msun_yr": 0.0,
+        "peak_unbound_outside_msun": 0.0,
+        "end_unbound_outside_msun": 0.0,
+        "max_outward_speed_over_escape": 0.516901889109167,
+        "crossing_count": 0,
+        "crossing_msun": 0.0
+      },
+      "200": {
+        "min_cells": 444,
+        "out_msun": 42084.344811760995,
+        "out_msun_yr": 0.000210421724058805,
+        "inward_msun": 8438873.332690878,
+        "inward_msun_yr": 0.04219436666345439,
+        "unbound_out_msun": 0.0,
+        "unbound_out_msun_yr": 0.0,
+        "peak_unbound_outside_msun": 0.0,
+        "end_unbound_outside_msun": 0.0,
+        "max_outward_speed_over_escape": 0.018598915381607406,
+        "crossing_count": 0,
+        "crossing_msun": 0.0
+      }
+    },
+    "slab": {
+      "min_cells": 1211,
+      "out_msun": 16635.43257703157,
+      "out_msun_yr": 8.317716288515786e-05,
+      "inward_msun": 403232829.58516246,
+      "inward_msun_yr": 2.0161641479258123,
+      "unbound_out_msun": 0.0,
+      "unbound_out_msun_yr": 0.0
+    }
+  }
+}
