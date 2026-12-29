@@ -86,7 +86,7 @@ fn seed(x: Vec3) -> (Vec3, Vec3) {
 const MIDDLE: Vec3 = [0.5; 3];
 
 /// Jittered lattice. The largest move is a fifth of a cell.
-fn lattice(n: usize) -> Vec<Vec3> {
+pub(super) fn lattice(n: usize) -> Vec<Vec3> {
     let mut state = 11_u64;
     let mut random = || {
         state = state

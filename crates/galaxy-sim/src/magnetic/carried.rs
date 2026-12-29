@@ -1,4 +1,5 @@
-//! A weak magnetic field that the gas carries along. There is no force on the gas.
+//! A weak magnetic field that the gas carries along. It acts on the gas only with
+//! [`Carried::force`], see [`force`].
 //!
 //! The field is the curl of a vector potential A, known at the centres of the cells.
 //! In ideal MHD, gas that is at x after a step and was at X(x) before it has
@@ -40,6 +41,8 @@ const LEAST: f64 = 1e-8;
 const WALLED: f64 = 1e-4;
 
 const MAGIC: &[u8; 8] = b"carryA01";
+/// With a force on the gas. The work follows the number of linear fits.
+const FORCED: &[u8; 8] = b"carryA02";
 
 /// The potential at the centre of every cell.
 #[derive(Clone, Debug, PartialEq)]
@@ -47,11 +50,15 @@ pub struct Carried {
     pub potential: Vec<Vec3>,
     /// How often a linear fit replaced a quadratic one.
     pub linear: u64,
+    /// Whether the field acts on the gas.
+    pub force: bool,
+    /// The kinetic energy that the gas got from the field.
+    pub work: f64,
 }
 
 /// A around the centre of a cell.
 #[derive(Clone, Copy, Debug)]
-struct Fit {
+pub(crate) struct Fit {
     value: Vec3,
     /// `slopes[k][l]` is ∂ₗAₖ.
     slopes: [Vec3; 3],
@@ -62,13 +69,16 @@ struct Fit {
     linear: bool,
 }
 
+/// The fit of every cell, or none where the field is zero.
+pub(crate) type Fits = Vec<Option<Box<Fit>>>;
+
 /// What a step needs to know of the gas and the field before it.
 pub struct Before {
     centers: Vec<Vec3>,
     velocities: Vec<Vec3>,
     /// Velocity gradients.
     turns: Vec<[Vec3; 3]>,
-    fits: Vec<Option<Box<Fit>>>,
+    fits: Fits,
     least: f64,
 }
 
@@ -170,6 +180,11 @@ impl Fit {
         })
     }
 
+    /// B at an offset from the centre.
+    fn field(&self, offset: Vec3) -> Vec3 {
+        curl(&self.slopes(offset))
+    }
+
     /// A at an offset from the centre.
     fn at(&self, offset: Vec3) -> Vec3 {
         let there = self.slopes(offset);
@@ -188,6 +203,8 @@ impl Carried {
         Self {
             potential: cells.map(|i| potential(gas.center(i))).collect(),
             linear: 0,
+            force: false,
+            work: 0.0,
         }
     }
 
@@ -197,20 +214,27 @@ impl Carried {
 
     /// To be called before the gas moves.
     pub fn before(&self, gas: &Gas) -> Result<Before, &'static str> {
+        Ok(self.before_with(gas, self.fits(gas)?))
+    }
+
+    pub(crate) fn fits(&self, gas: &Gas) -> Result<Fits, &'static str> {
+        let cells = (0..gas.len()).into_par_iter();
+        cells.map(|i| Fit::new(gas, &self.potential, i)).collect()
+    }
+
+    pub(crate) fn before_with(&self, gas: &Gas, fits: Fits) -> Before {
         let cells = || (0..gas.len()).into_par_iter();
-        let fits = cells().map(|i| Fit::new(gas, &self.potential, i));
-        let fits = fits.collect::<Result<Vec<_>, _>>()?;
         let turns = cells().map(|i| match fits[i] {
             Some(_) => turn(gas, i),
             None => [[0.0; 3]; 3],
         });
-        Ok(Before {
+        Before {
             centers: cells().map(|i| gas.center(i)).collect(),
             velocities: cells().map(|i| gas.cells[i].velocity()).collect(),
             turns: turns.collect(),
             fits,
             least: LEAST * self.largest(),
-        })
+        }
     }
 
     /// Follows the same cells through a step of the gas that took the time `dt`.
@@ -317,10 +341,7 @@ impl Carried {
             .into_par_iter()
             .map(|i| match Fit::new(gas, &self.potential, i) {
                 Ok(None) => ([0.0; 3], false),
-                Ok(Some(fit)) if !fit.linear => {
-                    let [x, y, z] = fit.slopes;
-                    ([z[1] - y[2], x[2] - z[0], y[0] - x[1]], false)
-                }
+                Ok(Some(fit)) if !fit.linear => (curl(&fit.slopes), false),
                 _ => ([0.0; 3], true),
             })
             .collect();
@@ -365,9 +386,12 @@ impl Carried {
 
     /// The potential as bytes that belong to one restart file.
     pub fn to_bytes(&self, state: &[u8]) -> Vec<u8> {
-        let mut out = MAGIC.to_vec();
+        let mut out = if self.force { FORCED } else { MAGIC }.to_vec();
         out.extend(Sha256::digest(state));
         out.extend(self.linear.to_le_bytes());
+        if self.force {
+            out.extend(self.work.to_le_bytes());
+        }
         out.extend((self.potential.len() as u64).to_le_bytes());
         let numbers = self.potential.as_flattened().iter();
         out.extend(numbers.flat_map(|x| x.to_le_bytes()));
@@ -380,25 +404,37 @@ impl Carried {
     pub fn from_bytes(bytes: &[u8], state: &[u8]) -> Result<Self, &'static str> {
         let body = bytes.len().checked_sub(32).ok_or("the file is too short")?;
         let (body, digest) = bytes.split_at(body);
-        if Sha256::digest(body).as_slice() != digest || body.len() < 56 || &body[..8] != MAGIC {
+        let force = body.starts_with(FORCED);
+        if Sha256::digest(body).as_slice() != digest
+            || body.len() < if force { 64 } else { 56 }
+            || !(force || body.starts_with(MAGIC))
+        {
             return Err("the file is damaged or of another kind");
         }
         if Sha256::digest(state).as_slice() != &body[8..40] {
             return Err("the file belongs to another state");
         }
         let numbers = body[40..].as_chunks::<8>().0;
+        let first = numbers[0];
+        let (work, numbers) = if force {
+            (f64::from_le_bytes(numbers[1]), &numbers[1..])
+        } else {
+            (0.0, numbers)
+        };
         let count = u64::from_le_bytes(numbers[1]);
         let values = numbers[2..].iter().map(|x| f64::from_le_bytes(*x));
         let values: Vec<f64> = values.collect();
         if body.len() % 8 != 0
             || count.checked_mul(3) != Some(values.len() as u64)
-            || !values.iter().all(|x| x.is_finite())
+            || !values.iter().chain([&work]).all(|x| x.is_finite())
         {
             return Err("the file has no valid potential");
         }
         Ok(Self {
             potential: values.as_chunks().0.to_vec(),
-            linear: u64::from_le_bytes(numbers[0]),
+            linear: u64::from_le_bytes(first),
+            force,
+            work,
         })
     }
 }
@@ -408,6 +444,13 @@ fn left(v: Vec3, m: &[Vec3; 3]) -> Vec3 {
     let first = shift(scale(v[0], m[0]), v[1], m[1]);
     shift(first, v[2], m[2])
 }
+
+fn curl([x, y, z]: &[Vec3; 3]) -> Vec3 {
+    [z[1] - y[2], x[2] - z[0], y[0] - x[1]]
+}
+
+mod force;
+pub(crate) use force::Pushes;
 
 #[cfg(test)]
 mod tests;
