@@ -4379,7 +4379,7 @@ The rest is Orca's standard hand-off text and the saved chat excerpt.
 
 **23:09 UTC · Claude in Orca (user)**
 
-> go on, show me which cells go wrong, but move all heavy runs out of mac to cluster or reana-p4n.aip.de
+> go on, show me which cells go wrong, but move all heavy runs out of mac to cluster or [private endpoint redacted]
 
 **23:17 UTC · Claude in Orca (user)**
 

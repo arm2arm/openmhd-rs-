@@ -22,6 +22,10 @@ The thinner field has less integrated energy. The current seed supplies
 A and a zero cleaning scalar. No magnetic force, magnetic heating or star
 formation has been applied.
 
+**Update, 29 December 2026.** After the gas has settled for 100 Myr, a mesh with cells of at most 48 pc
+[holds the 0.1 μG field for 5 Myr](SETTLED.md#cells-of-48-and-40-pc-with-the-graded-limit) in both galaxies.
+The field itself does not evolve there. The sections below describe the unsettled discs.
+
 ## Can the mesh represent the field?
 
 **The 125 pc seed fails on both 5× galaxies.** In the 1,556 disc cells

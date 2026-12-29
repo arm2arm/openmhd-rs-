@@ -1,5 +1,10 @@
 # The field in a settled disc
 
+**Result, 29 December 2026: a mesh with cells of at most 48 pc passes in both feedback models.**
+Every check up to 5 Myr passes once cells shrink before they fall into the field
+([table](#cells-of-48-and-40-pc-with-the-graded-limit)). The magnetic field does not evolve in
+these runs. The first attempt at 48 pc failed and stays on record below.
+
 **Registered 28 December 2026 before the first run on this mesh.** The owner decided
 to let the gas settle before the field is added and to rebuild the mesh for the settled disc.
 [The earlier mesh](MOVED.md) had 5 pc layers for a gas disc that swells within
@@ -184,3 +189,71 @@ The trial with 100 pc cells, again never meant to pass, at `5626b0726`
 
 The error no longer rises. Cells above the limit still arrive near the axis, so the change makes
 the problem smaller and does not remove it. It costs twice the cells at this size.
+
+## Cells of 48 and 40 pc with the graded limit
+
+All four runs at `5626b0726` reached 5 Myr on 28 December 2026. **Every check of every run passes, so
+both sizes pass in both models. By the rule set before the runs, 48 pc is used next.**
+
+<!-- replay: python3 settled/report.py --decision -->
+| Size (pc) | Model | Checks passed | Vector error, start → 5 Myr (largest) | Largest cell at any check (pc) | Cells, start → 5 Myr |
+| ---: | --- | ---: | --- | ---: | --- |
+| 48 | thermal | 12 of 12 | 7.1% → 7.2% (7.2%) | 141 | 3,308,042 → 3,795,397 |
+| 48 | kinetic | 12 of 12 | 7.1% → 6.2% (7.1%) | 119 | 3,313,934 → 3,730,642 |
+| 40 | thermal | 15 of 15 | 5.2% → 5.3% (5.4%) | 126 | 5,258,723 → 6,136,663 |
+| 40 | kinetic | 14 of 14 | 5.2% → 4.5% (5.2%) | 114 | 5,270,567 → 5,989,640 |
+
+The [reader](settled/report.py) computes each verdict again from the printed measurements and
+stops if it differs from the verdict of the run. It gives the same verdicts as the older runs too.
+
+No fit failed at any check, and no cell broke a limit on shape. The energy ratio stays between 0.962 and
+0.979, the divergence below 0.028, the magnetic pressure below 0.4% of the gas pressure, and
+the gas mass to 2·10⁻¹⁴.
+
+The 48 pc runs in full, [thermal](settled/thermal-48-graded.txt):
+
+<!-- replay: python3 settled/report.py thermal-48-graded -->
+| Time (Myr) | Cells | Mean / largest (pc) | Peak (μG) | Magnetic / gas pressure | Vector error | Failed fits | Pass |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0.00 | 3,308,042 | 44.7 / 48 | 0.0996 | 0.0002 | 7.1% | 0 | yes |
+| 0.88 | 3,349,311 | 44.2 / 64 | 0.0996 | 0.0015 | 6.8% | 0 | yes |
+| 1.64 | 3,399,778 | 43.6 / 81 | 0.0996 | 0.0019 | 6.7% | 0 | yes |
+| 2.16 | 3,449,266 | 43.2 / 96 | 0.0996 | 0.0019 | 6.8% | 0 | yes |
+| 2.61 | 3,497,221 | 42.8 / 101 | 0.0996 | 0.0015 | 6.8% | 0 | yes |
+| 3.01 | 3,543,193 | 42.4 / 108 | 0.0996 | 0.0017 | 6.9% | 0 | yes |
+| 3.37 | 3,587,001 | 42.1 / 120 | 0.0996 | 0.0018 | 6.9% | 0 | yes |
+| 3.70 | 3,629,014 | 41.8 / 123 | 0.0996 | 0.0024 | 7.0% | 0 | yes |
+| 4.06 | 3,670,743 | 41.5 / 135 | 0.0996 | 0.0026 | 7.0% | 0 | yes |
+| 4.43 | 3,713,304 | 41.1 / 133 | 0.0996 | 0.0036 | 7.1% | 0 | yes |
+| 4.77 | 3,755,349 | 40.9 / 141 | 0.0996 | 0.0028 | 7.2% | 0 | yes |
+| 5.00 | 3,795,397 | 40.7 / 136 | 0.0996 | 0.0036 | 7.2% | 0 | yes |
+
+[Kinetic](settled/kinetic-48-graded.txt):
+
+<!-- replay: python3 settled/report.py kinetic-48-graded -->
+| Time (Myr) | Cells | Mean / largest (pc) | Peak (μG) | Magnetic / gas pressure | Vector error | Failed fits | Pass |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 0.00 | 3,313,934 | 44.7 / 48 | 0.0996 | 0.0003 | 7.1% | 0 | yes |
+| 0.57 | 3,343,875 | 44.5 / 54 | 0.0996 | 0.0004 | 6.8% | 0 | yes |
+| 1.21 | 3,381,631 | 44.1 / 62 | 0.0997 | 0.0006 | 6.7% | 0 | yes |
+| 1.80 | 3,423,427 | 43.8 / 75 | 0.0997 | 0.0008 | 6.6% | 0 | yes |
+| 2.35 | 3,467,729 | 43.5 / 88 | 0.0997 | 0.0014 | 6.5% | 0 | yes |
+| 2.80 | 3,508,403 | 43.3 / 97 | 0.0997 | 0.0016 | 6.4% | 0 | yes |
+| 3.27 | 3,550,139 | 43.0 / 101 | 0.0997 | 0.0018 | 6.4% | 0 | yes |
+| 3.75 | 3,591,396 | 42.8 / 115 | 0.0997 | 0.0024 | 6.3% | 0 | yes |
+| 4.11 | 3,628,948 | 42.6 / 113 | 0.0997 | 0.0021 | 6.3% | 0 | yes |
+| 4.46 | 3,664,914 | 42.4 / 115 | 0.0997 | 0.0024 | 6.2% | 0 | yes |
+| 4.82 | 3,701,346 | 42.2 / 119 | 0.0997 | 0.0026 | 6.2% | 0 | yes |
+| 5.00 | 3,730,642 | 42.1 / 114 | 0.0997 | 0.0034 | 6.2% | 0 | yes |
+
+The logs of the 40 pc runs are [thermal-40-graded.txt](settled/thermal-40-graded.txt) and
+[kinetic-40-graded.txt](settled/kinetic-40-graded.txt).
+
+### What this does not show
+
+- **The field is not evolved.** The initial potential is put on the mesh again at every fourth step. There is
+  no magnetic force and no induction. A run with an evolving field comes next.
+- **Large cells still arrive.** At 5 Myr the largest cell in the region has 114–136 pc in the 48 pc
+  runs. In the thermal runs the vector error rises slowly after 1.6 Myr, at 48 pc from 6.7% to 7.2%. The limit is 10%.
+- **5 Myr is short** against a rotation, and the number of cells still grows, by 13–15% at 48 pc.
+- `System::finest` has no restart yet, so a longer run has to fit into one job.
