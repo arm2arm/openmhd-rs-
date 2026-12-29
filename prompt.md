@@ -4611,6 +4611,10 @@ The run needs a step that evolves the field, which did not exist. In answer to t
 
 > show me the 100 pc trial results once it finishes
 
+**12:10 UTC · Codex in Orca (user)**
+
+> ok now delete the merged branches and commit prompt.md to main
+
 **12:10 UTC · Claude in Orca (user)**
 
 > start both 48 pc runs once the trial passes
