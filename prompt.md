@@ -4756,3 +4756,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **22:22 UTC · Claude in Orca (user)**
 
 > merge the heat PR once its checks pass
+
+**22:47 UTC · Claude in Orca (user)**
+
+> look into the shock error once the heat PR is merged
