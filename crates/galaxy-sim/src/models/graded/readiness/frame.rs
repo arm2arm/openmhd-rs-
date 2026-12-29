@@ -907,8 +907,9 @@ fn settled_restart() {
 ///
 /// Reads refined.bin of a finished run of `settled`, and its last state as last.bin.
 /// Goes on from state.bin and field.bin if they are here. The limits are those of
-/// `benchmarks/galaxy/stellar-winds/magnetic/CARRIED.md`.
-fn carried(kinetic: bool) {
+/// `benchmarks/galaxy/stellar-winds/magnetic/CARRIED.md`. With `force` the gas feels the
+/// field, see `FORCE.md` there. Then its last state is compared with last.bin.
+fn carried(kinetic: bool, force: bool) {
     const MYR: f64 = 1. / 977.792;
     let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
     let wind = kinetic.then(|| Wind::new(0.25, 2.).unwrap());
@@ -929,8 +930,11 @@ fn carried(kinetic: bool) {
         s.carried = Some(Carried::from_bytes(&field, &state).unwrap());
     } else {
         let potential = |x: Vec3| seed.at(x.map(|x| x - 250.)).0;
-        s.carried = Some(Carried::new(&s.gas, potential));
+        let mut field = Carried::new(&s.gas, potential);
+        field.force = force;
+        s.carried = Some(field);
     }
+    assert_eq!(s.carried.as_ref().unwrap().force, force);
     s.finest = Some(Finest {
         radius: 9.,
         height: 0.6,
@@ -980,6 +984,13 @@ fn carried(kinetic: bool) {
             && change.abs() < 1e-11;
         println!("PASS {} {pass}", s.steps);
         good &= pass;
+        if force {
+            println!(
+                "WORK {} {:.8e}",
+                s.steps,
+                field.work * crate::system::ENERGY
+            );
+        }
         let state = s.to_bytes();
         for (name, bytes) in [("field", field.to_bytes(&state)), ("state", state)] {
             std::fs::write(format!("{name}.new"), bytes).unwrap();
@@ -998,22 +1009,74 @@ fn carried(kinetic: bool) {
     // The gas has to end as in the run without a field: all but the version, the region
     // of small cells, which the older files lack, and the checksum.
     let (new, old) = (s.to_bytes(), std::fs::read("last.bin").unwrap());
+    if force {
+        layer("with", &s);
+        layer("without", &read(&old));
+        assert!(good);
+        return;
+    }
     let end = new.len() - 64;
     let same = old.len() == new.len() - 32 && new[8..end] == old[8..end];
     println!("GAS same {same} sha256 {:x}", Sha256::digest(&new));
     assert!(good && same);
 }
 
+/// Sums over the gas in the region of the field.
+fn layer(name: &str, s: &System) {
+    let mut sum = [0.; 7];
+    for (i, q) in s.gas.cells.iter().enumerate() {
+        let x = s.gas.center(i).map(|x| x - 250.);
+        let r = x[0].hypot(x[1]);
+        if r > 9. || x[2].abs() > 1. {
+            continue;
+        }
+        let v = q.velocity();
+        let out = (x[0] * v[0] + x[1] * v[1]) / r;
+        let around = (x[0] * v[1] - x[1] * v[0]) / r;
+        let parts = [1., x[2].abs(), out * out, around, v[2] * v[2]];
+        for (sum, part) in sum.iter_mut().zip(parts) {
+            *sum += q.mass * part;
+        }
+        sum[5] += q.thermal();
+        sum[6] += q.energy - q.thermal();
+    }
+    let mass = sum[0];
+    println!(
+        "LAYER {name} cells {} gas {mass:.8e} height_kpc {:.6e} radial_rms {:.6e} around {:.8e} \
+         vertical_rms {:.6e} thermal_J {:.8e} kinetic_J {:.8e} bodies {:.8e}",
+        s.gas.len(),
+        sum[1] / mass,
+        (sum[2] / mass).sqrt(),
+        sum[3] / mass,
+        (sum[4] / mass).sqrt(),
+        sum[5] * crate::system::ENERGY,
+        sum[6] * crate::system::ENERGY,
+        s.totals().bodies,
+    );
+}
+
 #[test]
 #[ignore = "carries a field in the thermal galaxy for 5 Myr"]
 fn carried_thermal() {
-    carried(false);
+    carried(false, false);
 }
 
 #[test]
 #[ignore = "carries a field in the kinetic galaxy for 5 Myr"]
 fn carried_kinetic() {
-    carried(true);
+    carried(true, false);
+}
+
+#[test]
+#[ignore = "the field pushes the gas of the thermal galaxy for 5 Myr"]
+fn forced_thermal() {
+    carried(false, true);
+}
+
+#[test]
+#[ignore = "the field pushes the gas of the kinetic galaxy for 5 Myr"]
+fn forced_kinetic() {
+    carried(true, true);
 }
 
 /// Where the field is lost in the saved states of `settled`. Takes no step. Saves

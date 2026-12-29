@@ -12,7 +12,7 @@ pub mod wind;
 use crate::{
     gas::{Conserved, ENTROPY, Gas, GasError, OWED, least, sorted},
     holes::{Holes, Meal},
-    magnetic::carried::Carried,
+    magnetic::carried::{Carried, Fits, Pushes},
     vector::{Vec3, add, dot, norm, scale, shift, sub},
 };
 use cosmology::{Matter, isolated_own_pull};
@@ -736,18 +736,34 @@ impl System {
     /// Moves the gas for a time `whole` in steps that it can take safely.
     fn flow_here(&mut self, whole: f64) -> Result<(), SystemError> {
         let (mut left, mut part) = (whole, 1.0);
+        // The fits of the field and its force. They hold until the gas moves.
+        let mut known = None;
         while left > 0.0 {
-            let prepared = self.gas.prepare();
-            self.pace = prepared.courant;
-            let safe = part * self.settings.courant * prepared.courant;
+            let mut prepared = self.gas.prepare();
+            if known.is_none() {
+                known = self.magnetic()?;
+            }
+            let pushes = known.as_ref().and_then(|(_, pushes)| pushes.as_ref());
+            self.pace = pushes.map_or(prepared.courant, |p| p.courant.min(prepared.courant));
+            let safe = part * self.settings.courant * self.pace;
             // Equal steps to the end, up to 10% longer than wanted.
             let count = (left / (1.1 * safe)).ceil().max(1.0);
             let dt = left / count;
-            let before = self.carried.as_ref().map(|field| field.before(&self.gas));
-            let before = before.transpose().map_err(SystemError::Field)?;
+            let mut rest = None;
+            if let (Some(field), Some(pushes)) = (&mut self.carried, pushes) {
+                rest = Some((self.gas.cells.clone(), field.work));
+                field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
+                prepared = self.gas.prepare();
+            }
+            let before = self.carried.as_ref().zip(known.take());
+            let before = before.map(|(field, (fits, _))| field.before_with(&self.gas, fits));
             let lags = match self.gas.step(&prepared, dt) {
                 Ok(moved) => moved.lags,
                 Err(error) => {
+                    if let (Some(field), Some((cells, work))) = (&mut self.carried, rest) {
+                        self.gas.cells = cells;
+                        field.work = work;
+                    }
                     self.ledger.repeated += 1;
                     part *= 0.5;
                     if part < 1e-6 {
@@ -767,10 +783,26 @@ impl System {
                 noted("magnetic field", || field.advance(before, &self.gas, dt))
                     .map_err(SystemError::Field)?;
             }
+            if self.carried.as_ref().is_some_and(|field| field.force) {
+                known = self.magnetic()?;
+                if let (Some(field), Some((_, Some(pushes)))) = (&mut self.carried, &known) {
+                    field.push(&mut self.gas, &pushes.forces, 0.5 * dt);
+                }
+            }
             left = if count == 1.0 { 0.0 } else { left - dt };
             part = 1.0;
         }
         Ok(())
+    }
+
+    /// The fits of the carried field and, if it acts on the gas, its force.
+    fn magnetic(&self) -> Result<Option<(Fits, Option<Pushes>)>, SystemError> {
+        let Some(field) = &self.carried else {
+            return Ok(None);
+        };
+        let fits = field.fits(&self.gas).map_err(SystemError::Field)?;
+        let pushes = field.force.then(|| field.pushes(&self.gas, &fits));
+        Ok(Some((fits, pushes)))
     }
 
     /// Cooling, star formation and supernovae in every cell.
