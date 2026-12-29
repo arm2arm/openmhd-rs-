@@ -252,8 +252,25 @@ The logs of the 40 pc runs are [thermal-40-graded.txt](settled/thermal-40-graded
 ### What this does not show
 
 - **The field is not evolved.** The initial potential is put on the mesh again at every fourth step. There is
-  no magnetic force and no induction. A run with an evolving field comes next.
+  no magnetic force and no induction. The galaxy solver has no step that evolves a field yet,
+  so that has to be built and tested first.
 - **Large cells still arrive.** At 5 Myr the largest cell in the region has 114–136 pc in the 48 pc
   runs. In the thermal runs the vector error rises slowly after 1.6 Myr, at 48 pc from 6.7% to 7.2%. The limit is 10%.
 - **5 Myr is short** against a rotation, and the number of cells still grows, by 13–15% at 48 pc.
-- `System::finest` has no restart yet, so a longer run has to fit into one job.
+
+## Restart files keep the region of small cells
+
+The runs above saved their states without the region, and the program set it again by hand. Restart files now
+hold it. They have the version `galaxy08`, or `galaxy09` with the kinetic wind, and the four numbers of
+the region follow at the end. Files without a region keep their old versions and bytes.
+
+**Both galaxies go on from such a file to the last bit.** On 29 December 2026 `settled_restart` at `da3f86ebb`
+continued the last states of the 48 pc runs for eight steps, once without a stop and once from a file written
+after four steps ([thermal](settled/restart-thermal.txt), [kinetic](settled/restart-kinetic.txt)).
+
+| Model | Cells, start → end | Splits after the start of the check | Same bytes at the end | Time per step (s) |
+| --- | --- | ---: | --- | ---: |
+| Thermal | 3,795,397 → 3,880,107 | 94,184 | yes | 81 |
+| Kinetic | 3,730,642 → 3,802,591 | 72,019 | yes | 90 |
+
+Both jobs shared one node with 24 threads each.
