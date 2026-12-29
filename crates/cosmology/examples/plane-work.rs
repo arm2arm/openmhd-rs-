@@ -16,10 +16,29 @@ struct State {
     heat: Vec<f64>,
 }
 
+#[derive(Clone, Copy)]
+enum Law {
+    Local,
+    Strain,
+    Curvature,
+}
+
+impl Law {
+    /// Neighbours in the original, uniform mass coordinate.
+    fn excess(self, left: f64, here: f64, right: f64) -> f64 {
+        let common = match self {
+            Self::Local => 0.,
+            Self::Strain => here.min(right).min(left),
+            Self::Curvature => here.min(0.5 * (left + right)),
+        };
+        here - common
+    }
+}
+
 struct Sheet {
     n: usize,
     mass: Vec<f64>,
-    strain: bool,
+    law: Law,
 }
 
 fn width(x: &[f64], i: usize, n: usize) -> f64 {
@@ -38,7 +57,7 @@ struct Path {
 }
 
 impl Sheet {
-    fn new(n: usize, strain: bool) -> (Self, State) {
+    fn new(n: usize, law: Law) -> (Self, State) {
         use std::f64::consts::TAU;
         let mut x = Vec::new();
         let mut v = Vec::new();
@@ -55,7 +74,7 @@ impl Sheet {
         let heat = (0..n)
             .map(|i| mass[i] * COLD * (n as f64 * width(&x, i, n)).powf(1. - GAMMA))
             .collect();
-        (Self { n, mass, strain }, State { x, v, heat })
+        (Self { n, mass, law }, State { x, v, heat })
     }
 
     fn sum(&self, values: &[f64]) -> f64 {
@@ -169,12 +188,7 @@ impl Sheet {
         let mut heat = Vec::with_capacity(n);
         for i in 0..n {
             let j = (i + 1) % n;
-            let common = if self.strain {
-                rates[i].min(rates[j]).min(rates[(i + n - 1) % n])
-            } else {
-                0.
-            };
-            let speed = mean(i) * (rates[i] - common);
+            let speed = mean(i) * self.law.excess(rates[(i + n - 1) % n], rates[i], rates[j]);
             let dh = w(i) - h(i);
             assert!(w(i) > 0.);
             let log_r = (1. - GAMMA) * (dh / h(i)).ln_1p();
@@ -285,15 +299,18 @@ fn step(sheet: &Sheet, s: &State, d: f64, k: f64, a: f64, b: f64, audit: &mut Au
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [law, n, rate] = args.as_slice() else {
-        panic!("expected local|strain N RATE")
+        panic!("expected local|strain|curvature N RATE")
     };
     let n: usize = n.parse().unwrap();
     let rate: usize = rate.parse().unwrap();
-    assert!(
-        matches!(law.as_str(), "local" | "strain")
-            && matches!((n, rate), (32 | 64 | 128, 1) | (64, 2))
-    );
-    let (sheet, mut s) = Sheet::new(n, law == "strain");
+    let pressure = match law.as_str() {
+        "local" => Law::Local,
+        "strain" => Law::Strain,
+        "curvature" if n <= 64 => Law::Curvature,
+        _ => panic!("unregistered law or size"),
+    };
+    assert!(matches!((n, rate), (32 | 64 | 128, 1) | (64, 2)));
+    let (sheet, mut s) = Sheet::new(n, pressure);
     let mut audit = Audit {
         pressure_min: f64::INFINITY,
         width_min: f64::INFINITY,
@@ -358,8 +375,18 @@ fn main() -> io::Result<()> {
 mod tests {
     use super::*;
     #[test]
+    fn curvature_ignores_linear_compression() {
+        let law = Law::Curvature;
+        assert_eq!(law.excess(1., 2., 3.), 0.);
+        assert_eq!(law.excess(2., 2., 4.), 0.);
+        assert_eq!(law.excess(1., 4., 3.), 2.);
+        assert_eq!(law.excess(0., 2., 0.), 2.);
+        assert_eq!(law.excess(0., 0., 1.), 0.);
+    }
+
+    #[test]
     fn crossing_and_ties() {
-        let (sheet, s) = Sheet::new(8, true);
+        let (sheet, s) = Sheet::new(8, Law::Strain);
         let mut y = s.x.clone();
         y.swap(10, 12);
         y[9] = y[2];
@@ -375,7 +402,7 @@ mod tests {
 
     #[test]
     fn uniform_lattice_and_boost() {
-        let (sheet, mut s) = Sheet::new(32, true);
+        let (sheet, mut s) = Sheet::new(32, Law::Strain);
         for i in 0..64 {
             s.x[i] = ((i % 32) as f64 + if i >= 32 { 0.5 } else { 0. }) / 32.;
             s.v[i] = 0.1;
@@ -401,7 +428,7 @@ mod tests {
 
     #[test]
     fn compression_and_force() {
-        let (sheet, s) = Sheet::new(32, false);
+        let (sheet, s) = Sheet::new(32, Law::Local);
         let order = sheet.order(&s.x);
         let g = sheet.average(&s.x, &s.x, &order);
         for (&a, &v) in g.iter().zip(&s.v) {
