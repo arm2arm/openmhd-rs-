@@ -1,0 +1,41 @@
+hmemt1061.nnew
+Tue Dec 29 13:43:02 UTC 2026
+e16b979e811812e30c8a3b932869a1dfc75d99409e732c39568af8d0789040e6  disc
+
+running 1 test
+test models::graded::readiness::frame::carried_kinetic ... REFINED sha256 bd6fe3be8faf60ab9564be9b3ebfb0dc7bf34c78c5b6a152d2ea96f43d03d051
+CARRIED 314 myr 0.0000 cells 5270567 with_field 4261048 energy_J 6.83021355e43 toroidal 0.998969 peak_uG 9.973506e-2 ratio 2.7220e-4 strong 0.0000e0 gradient_l1 1.9166e-2 face_l1 2.0823e-2 failed 0 linear 0 high 1.7735e-5 0.0000e0 0.0000e0 wide 1.6934e-37 mass_change 0.00e0 seconds 14
+PASS 314 true
+CARRIED 318 myr 0.4439 cells 5311605 with_field 4632504 energy_J 6.92352384e43 toroidal 0.998979 peak_uG 1.029057e-1 ratio 4.2219e-4 strong 0.0000e0 gradient_l1 1.8052e-2 face_l1 1.9689e-2 failed 0 linear 0 high 1.8468e-5 1.0966e-12 0.0000e0 wide 1.8136e-27 mass_change -2.89e-15 seconds 900
+PASS 318 true
+CARRIED 322 myr 1.0355 cells 5367151 with_field 4721829 energy_J 7.05298043e43 toroidal 0.998722 peak_uG 1.087203e-1 ratio 5.3854e-4 strong 0.0000e0 gradient_l1 1.7965e-2 face_l1 1.9708e-2 failed 0 linear 0 high 3.7377e-5 1.3494e-10 8.5117e-18 wide 2.3537e-25 mass_change -2.00e-15 seconds 1761
+PASS 322 true
+CARRIED 326 myr 1.5209 cells 5426796 with_field 4797965 energy_J 7.16528905e43 toroidal 0.998339 peak_uG 1.139773e-1 ratio 2.1887e-3 strong 0.0000e0 gradient_l1 1.7956e-2 face_l1 1.9827e-2 failed 0 linear 0 high 6.3646e-5 1.1116e-9 1.2556e-15 wide 4.7925e-24 mass_change -1.33e-15 seconds 2446
+PASS 326 true
+CARRIED 330 myr 1.9760 cells 5488487 with_field 4870874 energy_J 7.27485672e43 toroidal 0.997839 peak_uG 1.192433e-1 ratio 7.2296e-3 strong 0.0000e0 gradient_l1 1.8007e-2 face_l1 1.9996e-2 failed 0 linear 0 high 1.0039e-4 5.0997e-9 3.5055e-14 wide 4.5435e-23 mass_change -4.33e-15 seconds 3141
+PASS 330 true
+CARRIED 334 myr 2.3622 cells 5547399 with_field 4938064 energy_J 7.37195600e43 toroidal 0.997278 peak_uG 1.246033e-1 ratio 1.2976e-2 strong 0.0000e0 gradient_l1 1.8048e-2 face_l1 2.0148e-2 failed 0 linear 0 high 1.4155e-4 1.7596e-8 1.6468e-13 wide 2.1508e-22 mass_change -4.55e-15 seconds 3804
+PASS 334 true
+CARRIED 338 myr 2.7946 cells 5609143 with_field 5005085 energy_J 7.48539587e43 toroidal 0.996441 peak_uG 1.621275e-1 ratio 2.3103e-2 strong 0.0000e0 gradient_l1 1.8154e-2 face_l1 2.0364e-2 failed 0 linear 0 high 2.0070e-4 6.1081e-8 5.3793e-13 wide 9.8229e-22 mass_change -4.22e-15 seconds 4510
+PASS 338 true
+CARRIED 342 myr 3.2019 cells 5670231 with_field 5070725 energy_J 7.59805192e43 toroidal 0.995382 peak_uG 2.089028e-1 ratio 2.2013e-2 strong 0.0000e0 gradient_l1 1.8298e-2 face_l1 2.0636e-2 failed 0 linear 0 high 2.7381e-4 1.6332e-7 1.7849e-12 wide 3.7995e-21 mass_change -1.02e-14 seconds 5221
+PASS 342 true
+CARRIED 346 myr 3.5497 cells 5728138 with_field 5131653 energy_J 7.69866533e43 toroidal 0.994270 peak_uG 2.493483e-1 ratio 2.0486e-2 strong 0.0000e0 gradient_l1 1.8458e-2 face_l1 2.0895e-2 failed 0 linear 0 high 3.3616e-4 2.6225e-7 7.1244e-12 wide 1.0624e-20 mass_change -9.77e-15 seconds 5867
+PASS 346 true
+CARRIED 350 myr 3.8817 cells 5783561 with_field 5189466 energy_J 7.79807779e43 toroidal 0.993011 peak_uG 3.392886e-1 ratio 2.5722e-2 strong 0.0000e0 gradient_l1 1.8638e-2 face_l1 2.1162e-2 failed 0 linear 0 high 3.9629e-4 4.4127e-7 1.8904e-11 wide 2.4638e-20 mass_change -9.77e-15 seconds 6571
+PASS 350 true
+CARRIED 354 myr 4.2217 cells 5838383 with_field 5246116 energy_J 7.90310313e43 toroidal 0.991511 peak_uG 4.099207e-1 ratio 2.5065e-2 strong 0.0000e0 gradient_l1 1.8872e-2 face_l1 2.1512e-2 failed 0 linear 0 high 4.5338e-4 6.4254e-7 6.0858e-11 wide 5.6812e-20 mass_change -5.22e-15 seconds 7211
+PASS 354 true
+CARRIED 358 myr 4.5731 cells 5894755 with_field 5303833 energy_J 8.01355862e43 toroidal 0.989839 peak_uG 4.660190e-1 ratio 3.2565e-2 strong 0.0000e0 gradient_l1 1.9184e-2 face_l1 2.1911e-2 failed 0 linear 0 high 5.3911e-4 1.0515e-6 1.3870e-10 wide 1.1687e-19 mass_change -1.27e-14 seconds 7909
+PASS 358 true
+CARRIED 362 myr 4.9052 cells 5949832 with_field 5360054 energy_J 8.11854572e43 toroidal 0.988172 peak_uG 4.583195e-1 ratio 3.8446e-2 strong 0.0000e0 gradient_l1 1.9420e-2 face_l1 2.2249e-2 failed 0 linear 0 high 6.0784e-4 1.3210e-6 2.1124e-10 wide 2.2482e-19 mass_change -1.07e-14 seconds 8593
+PASS 362 true
+CARRIED 366 myr 5.0000 cells 5989640 with_field 5400430 energy_J 8.14783062e43 toroidal 0.987730 peak_uG 4.849453e-1 ratio 3.1974e-2 strong 0.0000e0 gradient_l1 1.9484e-2 face_l1 2.2343e-2 failed 0 linear 0 high 5.8855e-4 1.2445e-6 1.8971e-10 wide 2.6754e-19 mass_change -8.77e-15 seconds 8937
+PASS 366 true
+GAS same true sha256 f3e0bd45003301547727354700c16aaaccd8bd5ec288445a96984963158c97d4
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 55 filtered out; finished in 8995.40s
+
+COMPLETE 0
+Tue Dec 29 16:12:58 UTC 2026

@@ -4712,3 +4712,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **16:02 UTC · Claude in Orca (user)**
 
 > yes, open a GitHub issue for the cosmology failure
+
+**16:09 UTC · Claude in Orca (user)**
+
+> show me the final 40 pc results at 5 Myr

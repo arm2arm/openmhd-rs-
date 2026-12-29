@@ -69,13 +69,14 @@ single cell and has no such rule.
 - **At the end the gas has the same bytes as in the settled run without a field.**
 
 The energy, the peak, the part of the energy around the axis and its spread away from the plane are results and have no
-limit. No exact answer is known for them. A run at 40 pc would have to show how far they depend on the cells.
+limit. No exact answer is known for them. The runs with 40 pc show how far they depend on the cells.
 
-## Results with cells of 100 and 48 pc
+## Results
 
-All runs are from `fda675976` on 29 December 2026. **Every check of all three passes, and at 5 Myr the gas has the same bytes
-as without a field.** Logs: [thermal, 100 pc](carried/thermal-100.txt), [thermal, 48 pc](carried/thermal-48.txt),
-[kinetic, 48 pc](carried/kinetic-48.txt). The [reader](carried/report.py) computes each verdict again from the printed
+All runs are from `fda675976` on 29 December 2026. **Every check of all five passes, and at 5 Myr the gas has the same bytes
+as without a field.** Logs: thermal with [100](carried/thermal-100.txt), [48](carried/thermal-48.txt) and
+[40 pc](carried/thermal-40.txt), kinetic with [48](carried/kinetic-48.txt) and [40 pc](carried/kinetic-40.txt).
+The [reader](carried/report.py) computes each verdict again from the printed
 measurements and stops if it differs from the one of the run.
 
 <!-- replay: python3 carried/report.py --growth -->
@@ -83,34 +84,68 @@ measurements and stops if it differs from the one of the run.
 | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
 | thermal | 100 | 6 of 6 | yes | +19.66% | 0.2668 | 96.69% | 0.0083 |
 | thermal | 48 | 12 of 12 | yes | +23.05% | 0.6435 | 95.38% | 0.0420 |
+| thermal | 40 | 15 of 15 | yes | +24.61% | 0.8139 | 94.78% | 0.1100 |
 | kinetic | 48 | 12 of 12 | yes | +19.26% | 0.4036 | 98.70% | 0.0520 |
+| kinetic | 40 | 14 of 14 | yes | +19.29% | 0.4849 | 98.77% | 0.0384 |
 
-- **The two sizes agree at first and then part.** Up to 3.4 Myr the thermal growths differ by at most 0.3 points, and at 5 Myr by 3.4.
-  The trial was known to be too coarse, so this does not say how good 48 pc is. The 40 pc runs have to.
-- **The peak depends on the cells.** At 5 Myr it is 2.4 times larger with 48 pc than with 100 pc.
-- **The field stays in the disc.** At 5 Myr less than 0.002% of the magnetic energy is more than 1 kpc from the plane with 48 pc.
-- **Its force could still be left out.** No cell at any check had a magnetic pressure above a tenth of the gas pressure. The largest
-  ratio rises, though, to 0.04 and 0.05, so a much longer run could reach the limit.
+**By the rule set before the runs the growth counts as settled in both galaxies:**
 
-Growth in the thermal galaxy. The values for 100 pc are interpolated between its checks:
+<!-- replay: python3 carried/report.py --sizes -->
+| Model | Growth, 48 pc | Growth, 40 pc | Difference (points) | At most 2 points |
+| --- | ---: | ---: | ---: | --- |
+| thermal | +23.05% | +24.61% | +1.56 | yes |
+| kinetic | +19.26% | +19.29% | +0.03 | yes |
+
+- **Kinetic: the growth does not depend on the cells here.** At every check the two sizes differ by at most 0.05 points.
+- **Thermal: it passes, but it has not converged.** The difference is below 0.15 points up to 3.7 Myr and then rises to 1.56.
+  At that pace it passes 2 points soon after 5 Myr. From 100 to 48 pc the growth rises by 3.4 points and from 48 to 40 pc,
+  a much smaller step, by another 1.6. An error that falls with the cell size would shrink faster. The true growth is
+  probably larger than 24.6%, and these runs do not say by how much.
+- **The peak depends on the cells** in both galaxies. In the thermal one it is 0.27, 0.64 and 0.81 μG with 100, 48 and 40 pc.
+- **The field stays in the disc.** At 5 Myr less than 0.002% of the magnetic energy is more than 1 kpc from the plane with 48 and 40 pc.
+- **Its force starts to matter in a few cells of the thermal galaxy.** With 40 pc the magnetic pressure reaches 0.11 of the gas
+  pressure at 5 Myr. Cells above a tenth hold 0.001% of the magnetic energy, and the limit is 1%. At all other checks of all runs
+  no cell is above a tenth. A longer thermal run needs the force of the field on the gas.
+
+Growth against time. The thermal galaxy, with the values for 100 and 40 pc interpolated between their checks:
 
 <!-- replay: python3 carried/report.py --history thermal -->
-| Time (Myr) | 100 pc | 48 pc |
+| Time (Myr) | 100 pc | 48 pc | 40 pc |
+| ---: | ---: | ---: | ---: |
+| 0.00 | +0.00% | +0.00% | +0.00% |
+| 0.88 | +1.60% | +1.60% | +1.68% |
+| 1.64 | +3.36% | +3.33% | +3.43% |
+| 2.16 | +4.99% | +4.85% | +4.93% |
+| 2.61 | +6.54% | +6.47% | +6.53% |
+| 3.01 | +8.31% | +8.24% | +8.29% |
+| 3.37 | +9.93% | +10.21% | +10.28% |
+| 3.70 | +11.69% | +12.32% | +12.46% |
+| 4.06 | +13.66% | +14.94% | +15.28% |
+| 4.43 | +15.85% | +17.94% | +18.66% |
+| 4.77 | +18.10% | +20.87% | +22.09% |
+| 5.00 | +19.66% | +23.05% | +24.61% |
+
+The kinetic galaxy, with the values for 40 pc interpolated:
+
+<!-- replay: python3 carried/report.py --history kinetic -->
+| Time (Myr) | 48 pc | 40 pc |
 | ---: | ---: | ---: |
 | 0.00 | +0.00% | +0.00% |
-| 0.88 | +1.60% | +1.60% |
-| 1.64 | +3.36% | +3.33% |
-| 2.16 | +4.99% | +4.85% |
-| 2.61 | +6.54% | +6.47% |
-| 3.01 | +8.31% | +8.24% |
-| 3.37 | +9.93% | +10.21% |
-| 3.70 | +11.69% | +12.32% |
-| 4.06 | +13.66% | +14.94% |
-| 4.43 | +15.85% | +17.94% |
-| 4.77 | +18.10% | +20.87% |
-| 5.00 | +19.66% | +23.05% |
+| 0.57 | +1.75% | +1.77% |
+| 1.21 | +3.81% | +3.84% |
+| 1.80 | +5.85% | +5.88% |
+| 2.35 | +7.88% | +7.89% |
+| 2.80 | +9.60% | +9.61% |
+| 3.27 | +11.53% | +11.55% |
+| 3.75 | +13.58% | +13.60% |
+| 4.11 | +15.15% | +15.19% |
+| 4.46 | +16.74% | +16.79% |
+| 4.82 | +18.42% | +18.47% |
+| 5.00 | +19.26% | +19.29% |
 
-The 48 pc runs in full, thermal:
+### All checks
+
+Thermal, 48 pc:
 
 <!-- replay: python3 carried/report.py thermal-48 -->
 | Time (Myr) | Cells | Energy (10⁴³ J) | Growth | Peak (μG) | Around the axis | Beyond 0.6 / 1 kpc from the plane | Magnetic / gas pressure | Divergence, fit / faces | Pass |
@@ -128,7 +163,28 @@ The 48 pc runs in full, thermal:
 | 4.77 | 3,755,349 | 8.1749 | +20.87% | 0.5405 | 95.86% | 0.0773% / 0.00124% | 0.0284 | 0.0317 / 0.0335 | yes |
 | 5.00 | 3,795,397 | 8.3220 | +23.05% | 0.6435 | 95.38% | 0.0798% / 0.00147% | 0.0420 | 0.0324 / 0.0342 | yes |
 
-Kinetic:
+Thermal, 40 pc:
+
+<!-- replay: python3 carried/report.py thermal-40 -->
+| Time (Myr) | Cells | Energy (10⁴³ J) | Growth | Peak (μG) | Around the axis | Beyond 0.6 / 1 kpc from the plane | Magnetic / gas pressure | Divergence, fit / faces | Pass |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- | --- |
+| 0.00 | 5,258,723 | 6.8305 | +0.00% | 0.0998 | 99.90% | 0.0017% / 0.00000% | 0.0002 | 0.0192 / 0.0208 | yes |
+| 0.71 | 5,317,989 | 6.9209 | +1.32% | 0.1020 | 99.86% | 0.0029% / 0.00000% | 0.0015 | 0.0182 / 0.0198 | yes |
+| 1.38 | 5,389,456 | 7.0184 | +2.75% | 0.1048 | 99.74% | 0.0061% / 0.00000% | 0.0019 | 0.0188 / 0.0205 | yes |
+| 1.89 | 5,463,502 | 7.1093 | +4.08% | 0.1175 | 99.57% | 0.0103% / 0.00001% | 0.0032 | 0.0195 / 0.0213 | yes |
+| 2.29 | 5,535,779 | 7.1948 | +5.33% | 0.1619 | 99.38% | 0.0147% / 0.00002% | 0.0069 | 0.0202 / 0.0221 | yes |
+| 2.65 | 5,604,609 | 7.2874 | +6.69% | 0.1995 | 99.13% | 0.0192% / 0.00004% | 0.0122 | 0.0209 / 0.0228 | yes |
+| 2.95 | 5,668,555 | 7.3771 | +8.00% | 0.2700 | 98.87% | 0.0234% / 0.00006% | 0.0155 | 0.0214 / 0.0233 | yes |
+| 3.24 | 5,729,632 | 7.4798 | +9.51% | 0.3312 | 98.54% | 0.0273% / 0.00010% | 0.0216 | 0.0220 / 0.0239 | yes |
+| 3.50 | 5,787,955 | 7.5863 | +11.07% | 0.4178 | 98.18% | 0.0302% / 0.00016% | 0.0262 | 0.0225 / 0.0245 | yes |
+| 3.78 | 5,845,944 | 7.7177 | +12.99% | 0.5337 | 97.71% | 0.0339% / 0.00021% | 0.0355 | 0.0231 / 0.0251 | yes |
+| 4.05 | 5,904,176 | 7.8653 | +15.15% | 0.5892 | 97.17% | 0.0374% / 0.00028% | 0.0354 | 0.0238 / 0.0259 | yes |
+| 4.33 | 5,963,229 | 8.0358 | +17.65% | 0.6212 | 96.55% | 0.0404% / 0.00035% | 0.0403 | 0.0247 / 0.0267 | yes |
+| 4.60 | 6,022,834 | 8.2152 | +20.27% | 0.6352 | 95.88% | 0.0425% / 0.00042% | 0.0464 | 0.0254 / 0.0276 | yes |
+| 4.87 | 6,082,835 | 8.4167 | +23.22% | 0.7562 | 95.13% | 0.0456% / 0.00055% | 0.0494 | 0.0264 / 0.0285 | yes |
+| 5.00 | 6,136,663 | 8.5115 | +24.61% | 0.8139 | 94.78% | 0.0452% / 0.00055% | 0.1100 | 0.0266 / 0.0288 | yes |
+
+Kinetic, 48 pc:
 
 <!-- replay: python3 carried/report.py kinetic-48 -->
 | Time (Myr) | Cells | Energy (10⁴³ J) | Growth | Peak (μG) | Around the axis | Beyond 0.6 / 1 kpc from the plane | Magnetic / gas pressure | Divergence, fit / faces | Pass |
@@ -146,4 +202,22 @@ Kinetic:
 | 4.82 | 3,701,346 | 8.0083 | +18.42% | 0.4151 | 98.80% | 0.1039% / 0.00022% | 0.0360 | 0.0252 / 0.0278 | yes |
 | 5.00 | 3,730,642 | 8.0651 | +19.26% | 0.4036 | 98.70% | 0.1077% / 0.00025% | 0.0520 | 0.0253 / 0.0281 | yes |
 
-**Both 40 pc runs started on 29 December 2026 at 13:43 UTC.** Until they end, how far the growth depends on the cells is open.
+Kinetic, 40 pc:
+
+<!-- replay: python3 carried/report.py kinetic-40 -->
+| Time (Myr) | Cells | Energy (10⁴³ J) | Growth | Peak (μG) | Around the axis | Beyond 0.6 / 1 kpc from the plane | Magnetic / gas pressure | Divergence, fit / faces | Pass |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- | --- |
+| 0.00 | 5,270,567 | 6.8302 | +0.00% | 0.0997 | 99.90% | 0.0018% / 0.00000% | 0.0003 | 0.0192 / 0.0208 | yes |
+| 0.44 | 5,311,605 | 6.9235 | +1.37% | 0.1029 | 99.90% | 0.0018% / 0.00000% | 0.0004 | 0.0181 / 0.0197 | yes |
+| 1.04 | 5,367,151 | 7.0530 | +3.26% | 0.1087 | 99.87% | 0.0037% / 0.00000% | 0.0005 | 0.0180 / 0.0197 | yes |
+| 1.52 | 5,426,796 | 7.1653 | +4.91% | 0.1140 | 99.83% | 0.0064% / 0.00000% | 0.0022 | 0.0180 / 0.0198 | yes |
+| 1.98 | 5,488,487 | 7.2749 | +6.51% | 0.1192 | 99.78% | 0.0100% / 0.00000% | 0.0072 | 0.0180 / 0.0200 | yes |
+| 2.36 | 5,547,399 | 7.3720 | +7.93% | 0.1246 | 99.73% | 0.0142% / 0.00000% | 0.0130 | 0.0180 / 0.0201 | yes |
+| 2.79 | 5,609,143 | 7.4854 | +9.59% | 0.1621 | 99.64% | 0.0201% / 0.00001% | 0.0231 | 0.0182 / 0.0204 | yes |
+| 3.20 | 5,670,231 | 7.5981 | +11.24% | 0.2089 | 99.54% | 0.0274% / 0.00002% | 0.0220 | 0.0183 / 0.0206 | yes |
+| 3.55 | 5,728,138 | 7.6987 | +12.71% | 0.2493 | 99.43% | 0.0336% / 0.00003% | 0.0205 | 0.0185 / 0.0209 | yes |
+| 3.88 | 5,783,561 | 7.7981 | +14.17% | 0.3393 | 99.30% | 0.0396% / 0.00004% | 0.0257 | 0.0186 / 0.0212 | yes |
+| 4.22 | 5,838,383 | 7.9031 | +15.71% | 0.4099 | 99.15% | 0.0453% / 0.00006% | 0.0251 | 0.0189 / 0.0215 | yes |
+| 4.57 | 5,894,755 | 8.0136 | +17.33% | 0.4660 | 98.98% | 0.0539% / 0.00011% | 0.0326 | 0.0192 / 0.0219 | yes |
+| 4.91 | 5,949,832 | 8.1185 | +18.86% | 0.4583 | 98.82% | 0.0608% / 0.00013% | 0.0384 | 0.0194 / 0.0222 | yes |
+| 5.00 | 5,989,640 | 8.1478 | +19.29% | 0.4849 | 98.77% | 0.0589% / 0.00012% | 0.0320 | 0.0195 / 0.0223 | yes |
