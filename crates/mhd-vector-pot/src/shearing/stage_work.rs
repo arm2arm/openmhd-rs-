@@ -144,6 +144,7 @@ impl ShearingBox {
     /// One step as in [Self::step_trace_contact_dyadic], without its clock and
     /// without the power accounting. The state is the same bit by bit. `limits` is
     /// filled as in [Self::step_contact_with_limits]. An error leaves the box unchanged.
+    /// Unlike the other contact steps this one also takes a gas with a magnetic field.
     pub fn step_trace_contact_with_limits(
         &mut self,
         dt: f64,

@@ -339,6 +339,50 @@ impl ShearingBox {
         Ok(())
     }
 
+    /// Adds a uniform field `mean` and the curl of `potential` to the present field.
+    /// Density, velocity and pressure stay. The energy that comes with the field counts
+    /// as if the box had begun with it, so that the budgets stay closed.
+    pub fn add_field(
+        &mut self,
+        mean: Vec3,
+        potential: impl Fn(Vec3) -> Vec3 + Sync,
+    ) -> Result<(), String> {
+        let gas = self.primitives()?;
+        let mut next = self.snapshot.copy();
+        // The uniform field winds up in the shear since t = 0.
+        let wound = next.config.shear() * next.time * mean[0];
+        next.config.mean = plus(next.config.mean, 1., plus(mean, wound, [0., 1., 0.]));
+        parallel::update_indexed(&mut next.state, GRAIN, |i, cell| {
+            cell.potential = plus(cell.potential, 1., potential(self.mesh.position(i)));
+        });
+        let now = next.config.mean_at(next.time);
+        let energies = parallel::map(gas.len(), |i| {
+            let [old, new] = [gas[i].magnetic, self.mesh.field(&next.state, now, i)];
+            0.5 * self.mesh.volume * (dot(new, new) - dot(old, old))
+        });
+        let mut added = Sum::default();
+        for (cell, energy) in next.state.iter_mut().zip(energies) {
+            cell.conserved[4] += energy;
+            added.add(energy);
+        }
+        next.initial[4] += added.total();
+        *self = Self::restore(next)?;
+        Ok(())
+    }
+
+    /// Changes the resistivity from now on. Once it has heated the gas it cannot
+    /// go back to zero.
+    pub fn set_resistivity(&mut self, resistivity: f64) -> Result<(), String> {
+        let transport = Transport {
+            resistivity,
+            ..self.snapshot.transport
+        };
+        transport.validate(self.snapshot.config)?;
+        transport.validate_heat(self.snapshot.exchange)?;
+        self.snapshot.transport = transport;
+        Ok(())
+    }
+
     pub fn snapshot(&self) -> &Snapshot {
         &self.snapshot
     }
@@ -836,7 +880,10 @@ impl Config {
             });
             let div = grad[0][0] + grad[1][1] + grad[2][2];
             let sound = (eos.gamma() * q[i].pressure / q[i].density).sqrt();
-            if dt > cleaning.bounds(sound, radius)?.diffusive {
+            // Without a divergence and a scalar there is nothing to clean. That is so
+            // in a gas without field, and in a sheet whose field lies in its plane.
+            let clean = div == 0. && cell.phi == 0.;
+            if !clean && dt > cleaning.bounds(sound, radius)?.diffusive {
                 return Err("step exceeds shearing cleaning bound".into());
             }
             // D_U A = u x B - (grad U)^T A + grad phi. The curl of
@@ -1020,13 +1067,24 @@ impl ShearingBox {
         if averages != AverageFlux::Rusanov
             && (!s.disc.regularize
                 || !matches!(s.disc.gravity, Gravity::Sheet(_))
-                || c.vertical_speed != 0.
-                || c.mean != [0.; 3]
-                || s.state
-                    .iter()
-                    .any(|cell| cell.potential != [0.; 3] || cell.phi != 0.))
+                || c.vertical_speed != 0.)
         {
-            return Err("contact blend requires a regularized nonmagnetic gravity sheet with zero vertical boost".into());
+            return Err(
+                "contact blend requires a regularized gravity sheet with zero vertical boost"
+                    .into(),
+            );
+        }
+        // Only the trace sensor has been tested with a field, and the power
+        // accounting leaves the magnetic terms out.
+        let nonmagnetic = averages != AverageFlux::Rusanov
+            && (averages != AverageFlux::TraceContact || work.is_some());
+        if nonmagnetic
+            && (c.mean != [0.; 3]
+                || !parallel::all(s.state.len(), |i| {
+                    s.state[i].potential == [0.; 3] && s.state[i].phi == 0.
+                }))
+        {
+            return Err("this contact blend requires a nonmagnetic sheet".into());
         }
         let end = s.time + dt;
         if !dt.is_finite()
