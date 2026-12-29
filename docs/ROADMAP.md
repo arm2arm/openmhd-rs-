@@ -1085,7 +1085,9 @@ Validation outline. Its gates are frozen before runs:
   rules out repeating a 128 × 4 strip at γ = 5/3. At 18, the square
   requires incompatible values in 246 and 289 groups at the two
   caps. The [full-width study](../benchmarks/discs/sheet-onset/balanced/square/README.md)
-  has 12 first-stage histories submitted on 128², 192² and 256².
+  passed all twelve histories through Ωt = 6 on 128², 192² and 256².
+  The profiles converge at second order there. The stage through 12
+  is running.
   At γ = 2 stored energy supplied
   about 65% of late cooling in the unshifted leading wave.
 

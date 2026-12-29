@@ -1,5 +1,8 @@
 # Full-width radial comparison
 
+**All twelve runs through Ωt = 6 pass every registered check**, at 16, 32 and 64 samples per unit ([result](#result-through-ωt--6)).
+The stage through 12 is running. The disc is still at the start of the instability. Saturated turbulence remains unmeasured.
+
 On 27 December 2026 at 10:56 UTC REANA accepted the [first twelve
 histories](launch-6.json) through Ωt = 6. The two gases, two starting
 caps and three square grids run independently. The [protocol](PROTOCOL.md)
@@ -41,3 +44,30 @@ under [new names](resubmission-6.json). This was recorded while both
 replacements were in their first minute, before any of their output was read and before the reader opened
 any of the other ten. The original launch record stays unchanged. The reader will accept
 these two replacement names and no others. All other checks and limits stay as registered.
+
+## Result through Ωt = 6
+
+Read on 29 December 2026 with `python3 -B square.py rows --through 6`. The [full record](through-6.json) has `passed: true` and no failed window at any
+sampling rate. The two 128² runs with cap 1/512 repeat every physical record of the [earlier square](../RESULTS.md). Only
+the hashes that depend on the executable differ.
+
+| Gas | Grid | Peak column density | Width at half contrast | In cells | Stress over [5,6] |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| γ = 2 | 128² | 1.030566 | 1.87790 | 30.0 | 0.0027902 |
+| γ = 2 | 192² | 1.030745 | 1.87537 | 45.0 | 0.0027898 |
+| γ = 2 | 256² | 1.030809 | 1.87515 | 60.0 | 0.0027896 |
+| γ = 5/3 | 128² | 1.019910 | 1.90387 | 30.5 | 0.0028992 |
+| γ = 5/3 | 192² | 1.020034 | 1.90232 | 45.7 | 0.0028990 |
+| γ = 5/3 | 256² | 1.020079 | 1.90155 | 60.8 | 0.0028989 |
+
+The table uses cap 1/1024. The stress is weighted by pressure, like the prediction for a steady disc.
+
+- **Refinement.** The largest change of the binned density is 1.37 × 10⁻⁴ from 128² to 192² and 4.80 × 10⁻⁵ from 192² to 256² for γ = 2.
+  The ratio of 2.86 is the one expected at second order. For γ = 5/3 the changes are 9.9 × 10⁻⁵ and 3.5 × 10⁻⁵.
+- **Time step.** The runs with cap 1/1024 took 6,144 steps and those with 1/512 took 3,072. They never shared a step, and the binned density differs by at most 1.3 × 10⁻⁹.
+- **Budgets.** The largest energy residual is 1.1 × 10⁻⁵ of cooling, against a limit of 0.1.
+- **Not a steady state.** Over [5,6] stored energy supplied 75% of cooling for γ = 2 and 86% for γ = 5/3. The stress is 25% and 14% of the value that balances cooling.
+- **Transverse modes** stay at rounding level, 4.1 × 10⁻¹³ or less, because the seed is axisymmetric.
+
+On 29 December at 12:44 UTC the [twelve runs through 12](launch-12.json) were submitted with the same program. The raw histories are larger than
+100 kB and are not in Git. The [records](rows/provenance.json) hold their digests.
