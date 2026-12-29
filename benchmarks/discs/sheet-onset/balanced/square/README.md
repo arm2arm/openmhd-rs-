@@ -37,6 +37,7 @@ absolute values in 64 equal profile bins. A numerical failure returns
 On 29 December 2026 ten of the twelve histories had finished with status 0. The two at 256² with
 cap 1/512 never started. REANA still listed them as pending two days after submission. They were
 submitted again at 10:51 UTC with the same program, command, container and resources
-under [new names](resubmission-6.json). This was recorded before either replacement
-produced output and before the reader opened any of the other ten. The original launch record stays unchanged. The reader will accept
+under [new names](resubmission-6.json). This was recorded while both
+replacements were in their first minute, before any of their output was read and before the reader opened
+any of the other ten. The original launch record stays unchanged. The reader will accept
 these two replacement names and no others. All other checks and limits stay as registered.
