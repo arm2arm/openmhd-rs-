@@ -21,6 +21,7 @@ enum Law {
     Local,
     Strain,
     Curvature,
+    Compact,
 }
 
 impl Law {
@@ -29,9 +30,14 @@ impl Law {
         let common = match self {
             Self::Local => 0.,
             Self::Strain => here.min(right).min(left),
-            Self::Curvature => here.min(0.5 * (left + right)),
+            Self::Curvature | Self::Compact => here.min(0.5 * (left + right)),
         };
-        here - common
+        let speed = here - common;
+        // Two-interval steady cold front scale. See sampling/COMPACT.md.
+        match self {
+            Self::Compact => speed * (2. * (GAMMA + 1.)).sqrt() / std::f64::consts::PI,
+            _ => speed,
+        }
     }
 }
 
@@ -299,7 +305,7 @@ fn step(sheet: &Sheet, s: &State, d: f64, k: f64, a: f64, b: f64, audit: &mut Au
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [law, n, rate] = args.as_slice() else {
-        panic!("expected local|strain|curvature N RATE")
+        panic!("expected local|strain|curvature|compact N RATE")
     };
     let n: usize = n.parse().unwrap();
     let rate: usize = rate.parse().unwrap();
@@ -307,6 +313,7 @@ fn main() -> io::Result<()> {
         "local" => Law::Local,
         "strain" => Law::Strain,
         "curvature" if n <= 64 => Law::Curvature,
+        "compact" if n <= 64 => Law::Compact,
         _ => panic!("unregistered law or size"),
     };
     assert!(matches!((n, rate), (32 | 64 | 128, 1) | (64, 2)));
@@ -382,6 +389,24 @@ mod tests {
         assert_eq!(law.excess(1., 4., 3.), 2.);
         assert_eq!(law.excess(0., 2., 0.), 2.);
         assert_eq!(law.excess(0., 0., 1.), 0.);
+    }
+
+    #[test]
+    fn compact_pressure_and_work() {
+        let c = Law::Compact.excess(0., 1., 0.).powi(2);
+        let length = std::f64::consts::PI * (2. * c / (GAMMA + 1.)).sqrt();
+        assert!((length - 2.).abs() < 1e-14);
+        assert_eq!(Law::Compact.excess(1., 2., 3.), 0.);
+        let (sheet, mut s) = Sheet::new(32, Law::Compact);
+        s.v[16] = 0.1;
+        let mut audit = Audit {
+            initial_momentum: sheet.sum(&s.v),
+            ..Audit::default()
+        };
+        let t = step(&sheet, &s, 1e-4, 1e-5, 0.1, 0.1, &mut audit);
+        let ratio = width(&s.x, 16, 32) / width(&t.x, 16, 32);
+        assert!(ratio > 1. && t.heat[16] > s.heat[16] * ratio.powf(GAMMA - 1.));
+        assert!(audit.mechanical < 1e-14 && audit.net < 1e-14);
     }
 
     #[test]
