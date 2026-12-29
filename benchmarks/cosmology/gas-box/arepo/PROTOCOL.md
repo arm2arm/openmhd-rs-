@@ -29,8 +29,9 @@ The physics is matched: Ωm = 0.308, ΩΛ = 0.692, Ωb = 0.0482, a box of 50 Mpc
 So are the comoving spline softening, 0.04 of the mean spacing for both kinds of matter, and the gravity mesh, twice as many
 cells along the box as particles.
 
-The accuracy settings of AREPO are those of its own cosmological example. They are in `Config.sh` and `param.txt`, here for `arepo-64`. At 32³ `PMGRID` is 64 and both softening
-lengths are 0.0625. The refined runs add `REFINEMENT_SPLIT_CELLS` and `REFINEMENT_MERGE_CELLS` to the first file, and to the second
+The accuracy settings of AREPO are those of its own cosmological example. They are in `Config.sh` and `param.txt`, here for `arepo-64`. At 32³ `PMGRID` is 64 and all softening
+lengths are 0.0625. (AREPO wants two softening types, so gas and dark matter have one each with the same length. The first
+build asked for this before any run.) The refined runs add `REFINEMENT_SPLIT_CELLS` and `REFINEMENT_MERGE_CELLS` to the first file, and to the second
 `ReferenceGasPartMass 0`, `TargetGasMassFactor 1`, `RefinementCriterion 1` and `DerefinementCriterion 1`. These things differ on purpose, because each code runs as its users run it:
 
 - AREPO gives every cell and particle its own time step.
