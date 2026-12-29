@@ -1,0 +1,6 @@
+test_physical_area (__main__.Material.test_physical_area) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

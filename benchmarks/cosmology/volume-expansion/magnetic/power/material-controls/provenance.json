@@ -1,0 +1,104 @@
+{
+  "revision": "d73dbfde17ff83bc2adcd0ce8cb12facdb2dc169",
+  "runs": {
+    "periodic_cover": {
+      "archived_sha256": "f3101a74ab16c4276c78d48d015141485cc8195e72fb872685d7c5b51b01dab1",
+      "args": [
+        "python3",
+        "-B",
+        "test_material.py",
+        "Material.test_periodic_cover",
+        "-v"
+      ],
+      "command_sha256": "4b9ea0f9de1513619b3318c6204389199f4ac1e86f077d59d248cba1e2101459",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:39:47 PM UTC 2026",
+      "group": "powd1mat",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "a77b11fe4375455d526d8a28bcd75f332a4bca2122d13c286be4ea505720c1b6",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "test_material.py": "2830c7b7483172d6e5df06fed509f9d669cd1fdfe9f78dbc8ce67963902106c1"
+      },
+      "memory": "1Gi",
+      "name": "c2d29-powd1mat-periodic-cover.1",
+      "output_sha256": "f3101a74ab16c4276c78d48d015141485cc8195e72fb872685d7c5b51b01dab1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:39:47 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "physical_area": {
+      "archived_sha256": "560473b4e8e89ad6ed11c1be52d12ed02b3cb4d68ca8b652c2543343ac99475c",
+      "args": [
+        "python3",
+        "-B",
+        "test_material.py",
+        "Material.test_physical_area",
+        "-v"
+      ],
+      "command_sha256": "5c3f502e3a47bd4b63777bb3e4e5d498e964884fd7755db6662ee943cb8c0b8f",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:39:45 PM UTC 2026",
+      "group": "powd1mat",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "a77b11fe4375455d526d8a28bcd75f332a4bca2122d13c286be4ea505720c1b6",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "test_material.py": "2830c7b7483172d6e5df06fed509f9d669cd1fdfe9f78dbc8ce67963902106c1"
+      },
+      "memory": "1Gi",
+      "name": "c2d29-powd1mat-physical-area.1",
+      "output_sha256": "560473b4e8e89ad6ed11c1be52d12ed02b3cb4d68ca8b652c2543343ac99475c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:39:45 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "uniform_null": {
+      "archived_sha256": "9e19ba4a000cef1626d0959c77aa33c0374cd664299bff9fec45df77581b399b",
+      "args": [
+        "python3",
+        "-B",
+        "test_material.py",
+        "Material.test_uniform_null",
+        "-v"
+      ],
+      "command_sha256": "3cb272d03543f1e837186ca6ed788f602b8aa7c7613f02f451b5b147eb3833a3",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:39:50 PM UTC 2026",
+      "group": "powd1mat",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "material.py": "a77b11fe4375455d526d8a28bcd75f332a4bca2122d13c286be4ea505720c1b6",
+        "power.py": "8df17b258a2132a0548e3f21517b17b9042be60dc9016f4d3922ce027c00f4c9",
+        "test_material.py": "2830c7b7483172d6e5df06fed509f9d669cd1fdfe9f78dbc8ce67963902106c1"
+      },
+      "memory": "1Gi",
+      "name": "c2d29-powd1mat-uniform-null.1",
+      "output_sha256": "9e19ba4a000cef1626d0959c77aa33c0374cd664299bff9fec45df77581b399b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:39:50 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}
