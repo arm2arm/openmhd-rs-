@@ -22,6 +22,9 @@ BASELINE = "abd4652a7b7771a2e78aedf037efa4fde55eb1425f6bdce1b6880cde82544b1d"
 RELEASE = "ca7c4f9d2086eb17f2ae765e0d1b8c802a6304a529b2a6904bc19bcbd9653c66"
 FIELDS = ("density", "pressure", "u", "v", "w")
 FIRST_LAUNCH = "2746ca9b1c84127eeec9a6fea09163ad6d643ca58f5d762455fe4705a403cb79"
+# Two workflows never started and were submitted again under new names.
+RESUBMISSION = "2ebe16ced929f934fa62d36f796b27d43846d598f91bd020e62dd0114e3e27b6"
+AGAIN = {"g2-axis-512-6-256": "sqf29r6", "g53-axis-512-6-256": "sqf29r6"}
 
 
 def label(gas, cap, end, n):
@@ -42,7 +45,7 @@ def command(gas, cap, end, n):
 
 def packet(directory, job, binary, gas, cap, end, n):
     key = label(gas, cap, end, n)
-    group = f"sqf27r{end}"
+    group = AGAIN.get(key, f"sqf27r{end}")
     require(job["group"] == group and job["name"] == f"om26-{group}-{key}.1"
             and all(type(job[k]) is int for k in ("return_code", "cpu", "threads", "trailing_lfs_removed")),
             "square identity or resources")
@@ -68,6 +71,23 @@ def baseline():
     require(saved["manifest_sha256"] == BASELINE and saved["passed"] is True
             and saved["binary"] == e.build(meta), "failed or unbound baseline")
     return meta
+
+
+def resubmitted(launch):
+    """Return the original submissions with the two registered replacement names."""
+    raw = (BASE/"square"/"resubmission-6.json").read_bytes()
+    require(sha256(raw).hexdigest() == RESUBMISSION, "changed resubmission")
+    record = json.loads(raw, object_pairs_hook=e.unique)
+    require(record["launch_sha256"] == FIRST_LAUNCH and record["runs"].keys() == AGAIN.keys(),
+            "resubmission inventory")
+    runs = dict(launch["runs"])
+    for key, new in record["runs"].items():
+        old = runs[key]
+        require(new["replaces"] == old["name"] and new["solver_sha256"] == old["inputs"]["solver"]
+                and all(new[k] == old[k] for k in ("args", "command_sha256", "image_sha256",
+                                                   "cpu", "threads", "memory")), key+" resubmission")
+        runs[key] = dict(old, name=new["name"])
+    return dict(launch, runs=runs)
 
 
 def bind(meta, launch, end):
@@ -221,7 +241,8 @@ def review(directory, through):
         if end <= through:
             raw = (BASE/"square"/f"launch-{end}.json").read_bytes()
             require(end != 6 or sha256(raw).hexdigest() == FIRST_LAUNCH, "changed first launch")
-            bind(meta, json.loads(raw, object_pairs_hook=e.unique), end)
+            launch = json.loads(raw, object_pairs_hook=e.unique)
+            bind(meta, resubmitted(launch) if end == 6 else launch, end)
     cases, clocks, changes = {}, {}, {}
     for key, (gas, cap, end, n) in selected.items():
         case, epochs = replay(directory, jobs, binary, old, gas, cap, end, n)
