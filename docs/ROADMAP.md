@@ -1085,10 +1085,12 @@ Validation outline. Its gates are frozen before runs:
   rules out repeating a 128 × 4 strip at γ = 5/3. At 18, the square
   requires incompatible values in 246 and 289 groups at the two
   caps. The [full-width study](../benchmarks/discs/sheet-onset/balanced/square/README.md)
-  passed all twelve histories through Ωt = 12 on 128², 192² and 256².
-  By then the gas had contracted into one ring, with a peak of 3.4 times
-  the mean for γ = 2 and 1.9 for γ = 5/3. Stored energy still paid for
-  the cooling. The last stage, through 18, is running.
+  passed all twelve histories through Ωt = 18 on 128², 192² and 256²,
+  where it ends. The gas contracted into one ring, 10 times as dense as
+  the mean for γ = 2 and 16 times for γ = 5/3. It is only 4 to 6 cells
+  wide, and stored energy still paid for the cooling. An axisymmetric
+  start gives no turbulence. The [runs from random seeds](../benchmarks/discs/sheet-turbulence/PROTOCOL.md)
+  through Ωt = 600 are under way.
   At γ = 2 stored energy supplied
   about 65% of late cooling in the unshifted leading wave.
 
