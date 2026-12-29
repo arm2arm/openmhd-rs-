@@ -40,3 +40,30 @@ limits on the profiles do that directly. The number is reported.
 ## What follows
 
 If every limit holds, the item can be closed for this program, with all three records. If one fails, the item stays open and no limit changes.
+
+## Result: failed
+
+Added on 29 December 2026, after `64-half`. Numbers: [64-half.json](rows/64-half.json), [history](rows/64-half-history.tsv).
+
+The run reached a = 1.5 in 401 steps, two of them repeated. 58 761 cells were joined, 22% of all. It failed in two ways.
+
+**The trial was not reproduced.** The heat has all printed digits of the trial up to a = 1. The histories part in the tenth digit at a = 1.0017, two steps after the first
+joined cells. The rewritten code adds in another order, so rounding differs. The heat differs by 0.7% at a = 1.05, 0.02% at 1.2 and 0.03% at 1.5.
+The registration asked for all digits, so this condition failed.
+
+**Three measures after the fold failed.** Before the fold every limit held. After it the total heat, the mass inside the front and its distance, the speed, the entropy and the jump kept theirs.
+
+| Measure | a = 1.2 | a = 1.35 | a = 1.5 | Limit |
+|---|---:|---:|---:|---:|
+| Total heat | 5.1% | 3.3% | 0.2% | 10% |
+| Density | 12.6% | **17.7%** | **17.9%** | 15% |
+| Heat | **25.7%** | **29.2%** | **20.03%** | 20% |
+| Distance of the fold | **24.7%** | **10.8%** | 6.5% | 10% |
+
+The largest differences are in the plane itself. There the reference is about 900 times as dense as the mean, and the cells reach 40 to 60 times. What is missing in density is too much in heat:
+the innermost sixteenth of the gas has 15 to 23 times the heat of the reference, which is still a small part of all heat.
+
+The errors of density, speed, heat and entropy are smaller than with 32³ cells at all three epochs. The heat error falls from 51%, 44% and 47% to the numbers above.
+
+**`128-half` was not run**, because a registration that has failed cannot be saved by a finer run. Whether the profiles go on converging is therefore not known.
+The item stays open and no limit changes.

@@ -1430,7 +1430,8 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   collapse against an independent solution. With 64³ cells its heat before the fold is within 0.23% of pure compression,
   on two clocks. After the fold two registered runs broke down, because
   [sites ran into each other](../benchmarks/cosmology/gas-box/shock/MERGING.md#result-failed). A
-  [third registration](../benchmarks/cosmology/gas-box/shock/HALF.md) that joins light cells is running.
+  [third registration](../benchmarks/cosmology/gas-box/shock/HALF.md) that joins light cells runs through. At a = 1.5 its total heat is
+  within 0.2% of the reference, but the profiles of density and heat miss their limits at 64³.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse
@@ -1561,15 +1562,18 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   gas cells and 27 particles. With a transverse guide field the
   expanding offset case retained a positive energy defect of
   1.304 × 10⁻¹⁰ in code units. Halving the time step changed that
-  defect by only 0.027%. General cosmological gauge cleaning, energy
-  convergence and the matched box remain open.
+  defect by only 0.027%. General cosmological gauge cleaning and energy
+  convergence remain open. The separate gas solver without a magnetic field has run the
+  [matched box against AREPO](../benchmarks/cosmology/gas-box/arepo/README.md). Two of its seven limits failed.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five
   registered limits at z = 0. Their gas temperatures have not converged.
   The separate [collapse of cold gas to a plane](../benchmarks/cosmology/gas-box/collapse/README.md) failed on Linux
   until 29 December 2026. It passes with a new mesh motion, which new boxes use after a [comparison](../benchmarks/cosmology/gas-box/motion/README.md)
-  at 32³ and 64³. [Cells of similar mass](../benchmarks/cosmology/gas-box/refinement/PROTOCOL.md) are registered as the next step.
+  at 32³ and 64³. [Joining and splitting cells](../benchmarks/cosmology/gas-box/refinement/README.md) halved the
+  temperature at 32³ and was withdrawn. At 64³ the box [compares with AREPO](../benchmarks/cosmology/gas-box/arepo/README.md) from the same first
+  state in five of seven registered measures. The mass and temperature of the largest halo differ by 7.7% and 12.9%, above their limits.
 
 ### C3 — Galaxy formation in large-scale structure
 
