@@ -58,6 +58,10 @@ def review(folder, baseline):
             raw, prefixes = read_case(folder, jobs, n, clock)
             item, new = s.audit(raw, n, clock, 192, scalar)
             item["prefix_sha256"] = prefixes
+            if (n, clock) == (128, 384):
+                line = next(row for row in raw.splitlines() if row.startswith(b"STEP 346 "))
+                item["previous_stop"] = dict(step=346, iterations=int(line.split()[7]),
+                                             undamped_change=float(line.split()[8]))
             results[f"{n}-{clock}"] = item
             if n == 64:
                 coarse = new

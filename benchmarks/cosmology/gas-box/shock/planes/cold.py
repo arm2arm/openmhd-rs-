@@ -97,14 +97,18 @@ def audit(file, law, n, rate):
 
 
 def compare(folder, law):
+    sizes = [(32, 1), (64, 1), (64, 2)]
+    if law != "curvature":
+        sizes.append((128, 1))
     cases = {f"{n}-{rate}": audit(folder/f"{law}-{n}-{rate}.txt", law, n, rate)
-             for n, rate in ((32, 1), (64, 1), (64, 2), (128, 1))}
+             for n, rate in sizes}
     failures, clock = [], {}
     for epoch in p.AFTER:
         a = f"{epoch:.2f}"
-        low, med, fine, high = [c["profiles"][a] for c in cases.values()]
+        grid = [cases[f"{n}-1"]["profiles"][a] for n, rate in sizes if rate == 1]
+        med, fine = grid[1], cases["64-2"]["profiles"][a]
         for k in p.PROFILES:
-            if not low["errors"][k] > med["errors"][k] > high["errors"][k]:
+            if any(lo["errors"][k] <= hi["errors"][k] for lo, hi in zip(grid, grid[1:])):
                 failures.append(a+" "+k+" refinement")
         clock[a] = dict(total=abs(fine["total"]/med["total"]-1),
                         mass=abs(fine["front_mass"]-med["front_mass"]))
@@ -114,6 +118,7 @@ def compare(folder, law):
 
 
 if __name__ == "__main__":
-    result = {k: compare(Path(sys.argv[1]), k) for k in ("local", "strain")}
+    laws = ("curvature",) if sys.argv[2:] == ["curvature"] else ("local", "strain")
+    result = {k: compare(Path(sys.argv[1]), k) for k in laws}
     result["reference_sha256"] = sha256(REFERENCE.read_bytes()).hexdigest()
     print(json.dumps(result, indent=1, allow_nan=False))
