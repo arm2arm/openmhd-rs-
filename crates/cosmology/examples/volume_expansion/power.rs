@@ -9,6 +9,7 @@ use mhd_vector_pot::operators3::independent_divergences;
 pub(super) struct Case {
     setup: Setup,
     nx: usize,
+    nd: usize,
     tree: bool,
     gauge: bool,
     zero: bool,
@@ -17,13 +18,13 @@ pub(super) struct Case {
 impl Case {
     pub(super) fn parse(args: &[&str]) -> Result<Self> {
         let [
-            law @ ("tree" | "long"),
+            law @ ("tree" | "long" | "dense"),
             seed @ ("guide" | "zero" | "uniform" | "gauge"),
             n @ ("3" | "6" | "12" | "24"),
             steps @ ("2" | "4"),
         ] = args
         else {
-            return Err("expected power tree|long uniform|zero|guide|gauge NX STEPS".into());
+            return Err("expected power tree|long|dense uniform|zero|guide|gauge NX STEPS".into());
         };
         let setup = Setup::parse(&[
             "expanding",
@@ -42,6 +43,8 @@ impl Case {
         check(
             if tree {
                 (nx <= 6 && *seed == "guide") || (nx == 3 && zero && setup.steps == 4)
+            } else if *law == "dense" {
+                *seed == "guide"
             } else {
                 !zero && (setup.offset || nx == 3)
             },
@@ -50,6 +53,7 @@ impl Case {
         Ok(Self {
             setup,
             nx,
+            nd: if *law == "dense" { 15 } else { 3 },
             tree,
             gauge,
             zero,
@@ -61,12 +65,20 @@ impl Case {
             self.nx, self.tree, self.gauge, self.zero
         )
     }
+    fn checkpoint_tag(self) -> String {
+        if self.nd == 3 {
+            self.tag()
+        } else {
+            format!("{}-dm{}", self.tag(), self.nd)
+        }
+    }
     fn seed(self) -> Result<(PeriodicMhd3, Vec<Point>)> {
         let b = if self.zero { 0. } else { 0.5 * guide() };
         State::product_seed(
             self.setup,
             [0., b, 0.],
             self.nx,
+            self.nd,
             if self.gauge { 5e-5 } else { 0. },
             if self.setup.offset { 0. } else { 1.25e-5 },
         )
@@ -356,7 +368,7 @@ impl Run {
 
     fn save(&self) -> Result<Vec<u8>> {
         self.gas.checkpoint_bytes(&State::metadata(
-            &self.case.tag(),
+            &self.case.checkpoint_tag(),
             self.case.setup,
             self.step,
             &self.points,
@@ -365,7 +377,13 @@ impl Run {
 
     fn restore(case: Case, bytes: &[u8]) -> Result<Self> {
         let (gas, data) = PeriodicMhd3::from_checkpoint(bytes)?;
-        let (step, points) = State::read_metadata(&case.tag(), case.setup, gas.time(), &data)?;
+        let (step, points) = State::read_inventory(
+            &case.checkpoint_tag(),
+            case.setup,
+            gas.time(),
+            &data,
+            9 * case.nd,
+        )?;
         let run = Self {
             case,
             gas,
@@ -393,7 +411,7 @@ impl Run {
         let d = &independent_divergences(gas.geometry(), &[gas.field()])?[0];
         let b0 = if case.zero { 0. } else { 1. };
         check(
-            gas.cells().len() == n && self.points.len() == N,
+            gas.cells().len() == n && self.points.len() == 9 * case.nd,
             "species counts",
         )?;
         for (i, c) in gas.geometry().cells().iter().enumerate() {
@@ -583,6 +601,14 @@ pub(super) fn run(case: Case) -> Result<()> {
     let mut run = Run::new(case)?;
     let mut initial = String::new();
     run.observe(&mut initial)?;
+    if case.nd != 3 {
+        println!(
+            "LOAD nx={} count={} mass={:.17e}",
+            case.nd,
+            run.points.len(),
+            run.points[0].mass()
+        );
+    }
     println!(
         "CASE tag={} steps={} offset={}",
         case.tag(),
@@ -623,6 +649,28 @@ pub(super) fn run(case: Case) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn particle_inventory() -> Result<()> {
+        let dense = Case::parse(&["dense", "guide", "3", "4"])?;
+        let base = Case::parse(&["long", "guide", "3", "4"])?;
+        let run = Run::new(dense)?;
+        let original = Run::new(base)?;
+        assert_eq!(run.points.len(), 135);
+        assert_eq!(
+            run.gas.checkpoint_bytes(b"")?,
+            original.gas.checkpoint_bytes(b"")?
+        );
+        for (i, p) in original.points.iter().enumerate() {
+            assert_eq!(p.position(), run.points[i * 5].position());
+            assert!((p.mass() - 5. * run.points[i * 5].mass()).abs() < 1e-17);
+        }
+        let bytes = run.save()?;
+        assert!(Run::restore(base, &bytes).is_err());
+        assert_eq!(Run::restore(dense, &bytes)?.points, run.points);
+        assert!(Case::parse(&["dense", "gauge", "12", "4"]).is_err());
+        Ok(())
+    }
 
     #[test]
     fn power_seed_identity() -> Result<()> {

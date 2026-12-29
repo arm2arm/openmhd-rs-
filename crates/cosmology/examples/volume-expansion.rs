@@ -179,13 +179,14 @@ impl State {
     // The initial periodic potential vanishes, so the entire initial field
     // is harmonic. The primitive conversion includes its energy exactly once.
     fn seed(setup: Setup, mean_field: Vec3) -> Result<(PeriodicMhd3, Vec<Point>)> {
-        Self::product_seed(setup, mean_field, 3, 0., 0.)
+        Self::product_seed(setup, mean_field, 3, 3, 0., 0.)
     }
 
     fn product_seed(
         setup: Setup,
         mean_field: Vec3,
         nx: usize,
+        nd: usize,
         ax: f64,
         phi: f64,
     ) -> Result<(PeriodicMhd3, Vec<Point>)> {
@@ -200,15 +201,15 @@ impl State {
                 winding: Image3::ZERO,
             });
         }
-        for i in 0..N {
-            let at = [i % 3, i / 3 % 3, i / 9];
-            let mut x = at.map(|j| j as f64 / 3.);
+        for i in 0..9 * nd {
+            let at = [i % nd, i / nd % 3, i / (3 * nd)];
+            let mut x = from_fn(|k| at[k] as f64 / [nd as f64, 3., 3.][k]);
             if setup.offset {
                 x[0] = wrapped(x[0] - 0.06 * (TAU * x[0] - 1.).sin() / TAU);
             }
             points.push(Point::from_canonical_momentum(
                 ParticleId::new(EntityId::new(2, i as u64)),
-                MD / N as f64,
+                MD / (9 * nd) as f64,
                 x,
                 [0.; 3],
             )?);
@@ -288,6 +289,16 @@ impl State {
         time: f64,
         metadata: &[u8],
     ) -> Result<(usize, Vec<Point>)> {
+        Self::read_inventory(tag, setup, time, metadata, N)
+    }
+
+    fn read_inventory(
+        tag: &str,
+        setup: Setup,
+        time: f64,
+        metadata: &[u8],
+        count: usize,
+    ) -> Result<(usize, Vec<Point>)> {
         let mut r = Decoder::new(metadata);
         check(
             r.string()? == tag
@@ -301,18 +312,18 @@ impl State {
         check(
             step <= setup.steps
                 && r.float()? == setup.a(step)
-                && r.usize()? == N
+                && r.usize()? == count
                 && time == setup.time(step)?,
             "wrong checkpoint clock or inventory",
         )?;
         let mut points = Vec::new();
-        for i in 0..N {
+        for i in 0..count {
             let id = EntityId::new(r.u64()?, r.u64()?);
             let m = r.float()?;
             let x = r.floats()?;
             check(
                 id == EntityId::new(2, i as u64)
-                    && m == MD / N as f64
+                    && m == MD / count as f64
                     && x.iter().all(|u| (0.0..1.0).contains(u)),
                 "wrong checkpoint particle",
             )?;
