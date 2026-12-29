@@ -1,5 +1,5 @@
 //! A weak magnetic field that the gas carries along. It acts on the gas only with
-//! [`Carried::force`], see [`force`].
+//! [`Carried::force`], see [`force`], and warms it only with [`Carried::warming`].
 //!
 //! The field is the curl of a vector potential A, known at the centres of the cells.
 //! In ideal MHD, gas that is at x after a step and was at X(x) before it has
@@ -43,6 +43,9 @@ const WALLED: f64 = 1e-4;
 const MAGIC: &[u8; 8] = b"carryA01";
 /// With a force on the gas. The work follows the number of linear fits.
 const FORCED: &[u8; 8] = b"carryA02";
+/// With heat too. The heat given and taken follows the work, and the energies of
+/// the cells follow the potential.
+const HEATED: &[u8; 8] = b"carryA03";
 
 /// The potential at the centre of every cell.
 #[derive(Clone, Debug, PartialEq)]
@@ -54,6 +57,8 @@ pub struct Carried {
     pub force: bool,
     /// The kinetic energy that the gas got from the field.
     pub work: f64,
+    /// Turns the energy that the field loses into heat, see [`heat`].
+    pub heat: Option<Heat>,
 }
 
 /// A around the centre of a cell.
@@ -77,8 +82,8 @@ pub struct Before {
     centers: Vec<Vec3>,
     velocities: Vec<Vec3>,
     /// Velocity gradients.
-    turns: Vec<[Vec3; 3]>,
-    fits: Fits,
+    pub(crate) turns: Vec<[Vec3; 3]>,
+    pub(crate) fits: Fits,
     least: f64,
 }
 
@@ -205,11 +210,15 @@ impl Carried {
             linear: 0,
             force: false,
             work: 0.0,
+            heat: None,
         }
     }
 
     pub(crate) fn sort(&mut self, order: &[usize]) {
         self.potential = sorted(order, &self.potential);
+        if let Some(heat) = &mut self.heat {
+            heat.energy = sorted(order, &heat.energy);
+        }
     }
 
     /// To be called before the gas moves.
@@ -386,15 +395,27 @@ impl Carried {
 
     /// The potential as bytes that belong to one restart file.
     pub fn to_bytes(&self, state: &[u8]) -> Vec<u8> {
-        let mut out = if self.force { FORCED } else { MAGIC }.to_vec();
+        let kind = match (&self.heat, self.force) {
+            (Some(_), _) => HEATED,
+            (None, true) => FORCED,
+            (None, false) => MAGIC,
+        };
+        let mut out = kind.to_vec();
         out.extend(Sha256::digest(state));
         out.extend(self.linear.to_le_bytes());
         if self.force {
             out.extend(self.work.to_le_bytes());
         }
+        if let Some(heat) = &self.heat {
+            out.extend(heat.given.to_le_bytes());
+            out.extend(heat.taken.to_le_bytes());
+        }
         out.extend((self.potential.len() as u64).to_le_bytes());
         let numbers = self.potential.as_flattened().iter();
         out.extend(numbers.flat_map(|x| x.to_le_bytes()));
+        if let Some(heat) = &self.heat {
+            out.extend(heat.energy.iter().flat_map(|x| x.to_le_bytes()));
+        }
         let digest = Sha256::digest(&out);
         out.extend(digest);
         out
@@ -404,9 +425,12 @@ impl Carried {
     pub fn from_bytes(bytes: &[u8], state: &[u8]) -> Result<Self, &'static str> {
         let body = bytes.len().checked_sub(32).ok_or("the file is too short")?;
         let (body, digest) = bytes.split_at(body);
-        let force = body.starts_with(FORCED);
+        let heated = body.starts_with(HEATED);
+        let force = heated || body.starts_with(FORCED);
+        // Numbers between the count of linear fits and that of the cells.
+        let sums = if heated { 3 } else { usize::from(force) };
         if Sha256::digest(body).as_slice() != digest
-            || body.len() < if force { 64 } else { 56 }
+            || body.len() < 56 + 8 * sums
             || !(force || body.starts_with(MAGIC))
         {
             return Err("the file is damaged or of another kind");
@@ -416,25 +440,29 @@ impl Carried {
         }
         let numbers = body[40..].as_chunks::<8>().0;
         let first = numbers[0];
-        let (work, numbers) = if force {
-            (f64::from_le_bytes(numbers[1]), &numbers[1..])
-        } else {
-            (0.0, numbers)
-        };
-        let count = u64::from_le_bytes(numbers[1]);
-        let values = numbers[2..].iter().map(|x| f64::from_le_bytes(*x));
-        let values: Vec<f64> = values.collect();
+        let (sums, numbers) = numbers[1..].split_at(sums);
+        let sums: Vec<f64> = sums.iter().map(|x| f64::from_le_bytes(*x)).collect();
+        let count = u64::from_le_bytes(numbers[0]);
+        let values = numbers[1..].iter().map(|x| f64::from_le_bytes(*x));
+        let mut values: Vec<f64> = values.collect();
+        let each = if heated { 4 } else { 3 };
         if body.len() % 8 != 0
-            || count.checked_mul(3) != Some(values.len() as u64)
-            || !values.iter().chain([&work]).all(|x| x.is_finite())
+            || count.checked_mul(each) != Some(values.len() as u64)
+            || !values.iter().chain(&sums).all(|x| x.is_finite())
         {
             return Err("the file has no valid potential");
         }
+        let energy = values.split_off(3 * count as usize);
         Ok(Self {
             potential: values.as_chunks().0.to_vec(),
             linear: u64::from_le_bytes(first),
+            heat: heated.then(|| Heat {
+                energy,
+                given: sums[1],
+                taken: sums[2],
+            }),
+            work: sums.first().copied().unwrap_or(0.0),
             force,
-            work,
         })
     }
 }
@@ -450,7 +478,9 @@ fn curl([x, y, z]: &[Vec3; 3]) -> Vec3 {
 }
 
 mod force;
+mod heat;
 pub(crate) use force::Pushes;
+pub use heat::Heat;
 
 #[cfg(test)]
 mod tests;
