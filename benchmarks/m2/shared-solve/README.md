@@ -438,3 +438,30 @@ Seconds of rank 0, initial solve included:
 | Sweeps | 8.7 | 4.4 | 2.0 |
 
 The solve takes the largest share on eight nodes and gains only a factor of 3.1, so it limits the scaling on this mesh.
+
+### The larger mesh on fewer nodes
+
+Written on 29 December 2026 before the runs. The build `33365ec2v3` runs the first interval with `reuse` on 128³ cells with four ranks per node on 2 and 4 nodes. The
+checkpoints must be those of the 128³ runs on 8 nodes, byte for byte. The time has no limit. One node is left out: eight times the 13.3 GB that rank 0 needs with 64³
+cells, for each of four ranks, is about 425 GB, and a node has 385 GB. By the same estimate two nodes need about 268 GB each.
+
+**The larger mesh scales better.** From two nodes to eight it becomes 2.47 times faster, against 2.11 times with 64³ cells. Both checkpoints are those of the runs on 8
+nodes, byte for byte, with 17,087 iterations in each run ([values](layouts.tsv)).
+
+| Eight steps, 4 ranks per node | 2 nodes | 4 nodes | 8 nodes | 2 to 8 nodes |
+| --- | ---: | ---: | ---: | ---: |
+| 128³ cells, seconds | 1,901.5 | 1,180.3 | 769.6 | 2.47 |
+| 64³ cells, seconds | 190.7 | 123.0 | 90.4 | 2.11 |
+| 128³ cells, largest printed memory of rank 0, GB | 59.1 | 35.7 | 23.3 | |
+
+Seconds of rank 0 with 128³ cells, initial solve included:
+
+| Part | 2 nodes | 4 nodes | 8 nodes | Speedup |
+| --- | ---: | ---: | ---: | ---: |
+| Solve | 1,247.1 | 798.9 | 510.9 | 2.4 |
+| Cells | 441.9 | 242.2 | 142.3 | 3.1 |
+| Operators | 301.6 | 175.8 | 116.1 | 2.6 |
+| Rates and updates | 160.6 | 108.2 | 79.7 | 2.0 |
+| Sweeps | 53.1 | 41.7 | 36.4 | 1.5 |
+
+Perfect scaling would be 4 times. The solve takes the most time at every size. The sweeps and the rates gain least.
