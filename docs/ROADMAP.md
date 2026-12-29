@@ -25,7 +25,7 @@ the increase. Three disc items and seven cosmology items remain open.
 | --- | ---: | ---: | --- |
 | M6a · magnetic sheet | 8/10 | 2 | Measure saturated stress and mean Q, then compare the magnetised run series. |
 | M6b · stratified disc | 9/10 | 1 | Compare stratified turbulence and dust scale heights with the published results. |
-| C1 · dark matter | 9/10 | 1 | Finish the full-history softening comparison. |
+| C1 · dark matter | 9/10 | 1 | Decide on the full-history softening comparison, which missed one of 24 halo counts. |
 | C2 · expanding gas and MHD | 14/18 | 4 | Reconcile gravitational work, resolve the shock, test comoving induction and flux freezing, then compare a matched box. |
 | C3 · galaxy formation | 0/2 | 2 | After C2, test cooling, star formation and feedback in an expanding volume. |
 
@@ -1210,7 +1210,10 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   and PM force measurements were static. A separate [trajectory
   comparison](../benchmarks/cosmology/nonlinear-clock/opening/trajectories/PROTOCOL.md)
   varies θ with the time intervals held fixed. [It passed](../benchmarks/cosmology/nonlinear-clock/opening/trajectories/RESULTS.md)
-  over a = 1 to 1.0048. The full-history softening runs are still open.
+  over a = 1 to 1.0048. The [full histories with three softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md)
+  passed all 144 power comparisons between clocks and 23 of 24 halo counts.
+  One count at the largest softening and coarsest clock missed its limit.
+  Doubling ε changed the power by at most 0.34%.
 
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
@@ -1255,7 +1258,7 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   The [two outer force softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/SHORT.md)
   passed eight high-redshift starts and eight clustered restarts.
   The latter preserved all retained same-group particle pairs over
-  the short interval. The full response remains unmeasured.
+  the short interval. The [full histories](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md) are of 29 December.
 
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including

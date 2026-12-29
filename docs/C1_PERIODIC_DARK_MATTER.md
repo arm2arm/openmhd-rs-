@@ -125,7 +125,8 @@ Both campaigns retain their failed verdicts. The 64³ GADGET-4 force and
 timestep comparisons passed all registered power bands, while the OpenMHD-RS
 timestep comparison passed one of twelve. Those campaigns used shared steps. On 27 December
 2026 the [adaptive histories](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) passed the same matched limits.
-Issue #66 remains open for the full-history softening runs.
+The [full histories with three softenings](../benchmarks/cosmology/nonlinear-clock/softening/histories/RESULTS.md) are of 29 December.
+They missed one of 24 halo counts, so issue #66 stays open.
 [32³ verification](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/3ebd072099/matched-box32/verification.json) ·
 [64³ verification](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/verification.json)
 
