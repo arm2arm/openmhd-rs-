@@ -323,3 +323,62 @@ fn shock_study() {
         carried.heat.as_ref().map(|x| (x.given, x.taken))
     );
 }
+
+/// Gas at rest in a field of constant strength that turns with x, B = b (0, sin kx, cos kx). It has no
+/// force, so nothing should happen. RATIO of magnetic to gas pressure, CELLS, STEPS per crossing time
+/// COURANT, JITTER, HEAT, and FOLLOW = 0 for a mesh that stays.
+#[test]
+#[ignore = "takes minutes: a study of gas at rest"]
+fn rest_study() {
+    let (n, ratio) = (chosen("CELLS", 16.0) as usize, chosen("RATIO", 0.5));
+    let (jitter, warm) = (chosen("JITTER", 0.4) / 0.4, chosen("HEAT", 0.0) > 0.0);
+    let k = std::f64::consts::TAU;
+    let b = (2.0 * ratio).sqrt();
+    let sites = lattice(n).into_iter().map(|x| {
+        x.map(|x| {
+            let cell = (n as f64 * x).floor() + 0.5;
+            (cell + jitter * (n as f64 * x - cell)) / n as f64
+        })
+    });
+    let mut system = boxed(
+        Domain::cube(1.0, true),
+        sites.collect(),
+        chosen("FORCE", 1.0) > 0.0,
+        |_| state(1.0, [0.0; 3], 1.0),
+        |x: Vec3| [0.0, b / k * (k * x[0]).sin(), b / k * (k * x[0]).cos()],
+    );
+    if chosen("FOLLOW", 1.0) == 0.0 {
+        system.gas.motion = crate::gas::Motion::Fixed;
+    }
+    system.settings.courant = chosen("COURANT", 0.3);
+    if warm {
+        system = warmed(system);
+    }
+    let before = system.gas.total().energy;
+    // Time in units of the cell size over the speed of sound.
+    let unit = 1.0 / n as f64 / GAMMA.sqrt();
+    for part in 0..=20 {
+        run(&mut system, part as f64 * chosen("SPAN", 5.0) * unit);
+        let (field, _) = system.carried.as_ref().unwrap().field(&system.gas);
+        let speed = (sum(&system, |i| {
+            let v = system.gas.primitive(i).velocity;
+            dot(v, v)
+        }) / GAMMA)
+            .sqrt();
+        let wrong = sum(&system, |i| {
+            let x = k * system.gas.center(i)[0];
+            let off = sub(field[i], [0.0, b * x.sin(), b * x.cos()]);
+            dot(off, off)
+        });
+        println!(
+            "REST crossings {:.0} steps {} speed {speed:.4e} field {:.4e} energy {:+.4e}",
+            system.time / unit,
+            system.steps,
+            wrong.sqrt() / b,
+            (system.gas.total().energy - before) * (GAMMA - 1.0)
+        );
+        if speed > 0.5 {
+            break;
+        }
+    }
+}
