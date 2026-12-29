@@ -112,6 +112,8 @@ enum Mode {
     Stream,
     Relaxed,
     Paired,
+    /// Only the compression beyond that of both neighbours dissipates.
+    Strain,
 }
 
 struct Model {
@@ -335,6 +337,26 @@ pub(super) fn refine(args: &[String]) -> Result<()> {
     evolve(128, clock, count, mode)
 }
 
+/// Grids and clocks that already have a reversible and a local reference.
+/// The two coarsest grids end before the cold fold.
+fn strain_schedule(args: &[String]) -> Result<(usize, usize, usize)> {
+    let [side, clock, end] = args else {
+        return Err("expected strain N CLOCK END".into());
+    };
+    let (n, clock, end) = (side.parse()?, clock.parse()?, end.parse()?);
+    match (n, clock, end) {
+        (16 | 32, 384, 98) | (64, 384, 98 | 128 | 192) | (128, 384 | 768, 98 | 128 | 192) => {
+            Ok((n, clock, end * (clock / 192)))
+        }
+        _ => Err("unregistered strain grid, clock or endpoint".into()),
+    }
+}
+
+pub(super) fn strained(args: &[String]) -> Result<()> {
+    let (n, clock, count) = strain_schedule(args)?;
+    evolve(n, clock, count, Mode::Strain)
+}
+
 fn evolve(n: usize, clock: usize, count: usize, mode: Mode) -> Result<()> {
     let mut out = BufWriter::new(stdout().lock());
     let k0 = SOUND.powi(2) / (GAMMA * RHO.powf(GAMMA - 1.));
@@ -342,6 +364,7 @@ fn evolve(n: usize, clock: usize, count: usize, mode: Mode) -> Result<()> {
         Mode::Smooth => "MATERIAL_V1",
         Mode::Stream | Mode::Relaxed => "STREAM_V1",
         Mode::Paired => "PAIRED_V1",
+        Mode::Strain => "STRAIN_V1",
     };
     writeln!(
         out,

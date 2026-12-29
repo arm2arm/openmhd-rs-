@@ -2,7 +2,7 @@
 //! factors. The force is averaged along the drift, and the pressure
 //! uses the adiabatic energy secant plus an optional compression stress.
 use super::gravity::{Field, Load, assemble};
-use super::{GAMMA, Mode, Model, Pair, Result, State, epoch, next, paired, width};
+use super::{GAMMA, Mode, Model, Pair, Result, State, epoch, next, paired, strain, width};
 use cosmology::FlatLambdaCdm;
 use std::io::Write;
 
@@ -127,8 +127,9 @@ pub(super) fn stress_with_speed(
 struct Path {
     x: Vec<Pair>,
     p: Vec<f64>,
-    // Only the paired law needs the sibling state to recover the heat.
-    paired_extra: Vec<f64>,
+    // Extra pressures of the paired law or closing speeds of the strain law.
+    // Both depend on neighbouring layers and are kept to recover the heat.
+    coupling: Vec<f64>,
     forces: Vec<Load>,
 }
 
@@ -158,7 +159,7 @@ pub(super) fn update_trial(mode: Mode, q: &mut [Pair], candidate: &[Pair]) -> Re
         delta = delta.max(residual.max_abs());
     }
     for (v, &new) in q.iter_mut().zip(candidate) {
-        if matches!(mode, Mode::Relaxed | Mode::Paired) && delta > 5e-13 {
+        if matches!(mode, Mode::Relaxed | Mode::Paired | Mode::Strain) && delta > 5e-13 {
             v.gas += 0.8 * (new.gas - v.gas);
             v.dm = new.dm;
         } else {
@@ -169,6 +170,23 @@ pub(super) fn update_trial(mode: Mode, q: &mut [Pair], candidate: &[Pair]) -> Re
 }
 
 impl Model {
+    /// The dissipative laws. The reversible run has no heat and never calls this.
+    fn stress(
+        &self,
+        i: usize,
+        d: f64,
+        e: f64,
+        (h0, h1): (f64, f64),
+        coupling: &[f64],
+    ) -> Result<Stress> {
+        let mass = self.mass[i].gas;
+        match self.mode {
+            Mode::Paired => paired::stress(e, h0, h1, coupling[i]),
+            Mode::Strain => stress_with_speed(mass, coupling[i], e, h0, h1),
+            _ => stress(mass, d, e, h0, h1),
+        }
+    }
+
     fn path(&self, old: &State, q: &[Pair], d: f64) -> Result<Path> {
         let x: Vec<_> = q
             .iter()
@@ -176,10 +194,14 @@ impl Model {
             .map(|(i, &v)| old.x[i].add_scaled(0.5 * d, v.add_scaled(1., old.q[i])))
             .collect();
         self.mode.validate(&x)?;
-        let paired_extra = if self.mode == Mode::Paired {
-            paired::pressures(&self.mass, &old.x, &x, d)?
-        } else {
-            Vec::new()
+        let coupling = match self.mode {
+            Mode::Paired => paired::pressures(&self.mass, &old.x, &x, d)?,
+            Mode::Strain => strain::closing_speeds(
+                q.len(),
+                |i| (width(&old.x, i).gas, width(&x, i).gas),
+                |i| q[i].gas + old.q[i].gas,
+            )?,
+            _ => Vec::new(),
         };
         let p = old
             .internal
@@ -189,10 +211,7 @@ impl Model {
                 let (h0, h1) = (width(&old.x, i).gas, width(&x, i).gas);
                 match self.mode {
                     Mode::Smooth => secant(e, h0, h1),
-                    Mode::Paired => Ok(paired::stress(e, h0, h1, paired_extra[i])?.pressure),
-                    Mode::Stream | Mode::Relaxed => {
-                        Ok(stress(self.mass[i].gas, d, e, h0, h1)?.pressure)
-                    }
+                    _ => Ok(self.stress(i, d, e, (h0, h1), &coupling)?.pressure),
                 }
             })
             .collect::<Result<Vec<_>>>()?;
@@ -200,7 +219,7 @@ impl Model {
         Ok(Path {
             x,
             p,
-            paired_extra,
+            coupling,
             forces,
         })
     }
@@ -208,6 +227,7 @@ impl Model {
     fn solve(&self, old: &State, d: f64, k: f64) -> Result<(Vec<Pair>, usize, f64)> {
         let mut q = old.q.clone();
         let n = q.len();
+        let mut trials = String::new();
         for iteration in 1..=32 {
             let path = self.path(old, &q, d)?;
             let impulse: Vec<_> = (0..n).map(|i| path.impulse(i, d, k)).collect();
@@ -222,8 +242,9 @@ impl Model {
             if delta <= 5e-13 {
                 return Ok((q, iteration, delta));
             }
+            trials += &format!("\nTRIAL {iteration} {delta:.17e}");
         }
-        Err("material Picard solve failed to converge in 32 iterations".into())
+        Err(format!("material Picard solve failed to converge in 32 iterations{trials}\n").into())
     }
 
     pub(super) fn advance(
@@ -279,11 +300,7 @@ impl Model {
             if self.mode != Mode::Smooth {
                 let (h0, h1) = (width(&old.x, i).gas, width(&path.x, i).gas);
                 let e0 = old.internal[i];
-                let s = if self.mode == Mode::Paired {
-                    paired::stress(e0, h0, h1, path.paired_extra[i])?
-                } else {
-                    stress(self.mass[i].gas, d, e0, h0, h1)?
-                };
+                let s = self.stress(i, d, e0, (h0, h1), &path.coupling)?;
                 let error = e - s.ratio * e0 - 2. * s.ratio * s.heat / (1. + s.ratio);
                 let measured = (e / e0) * (h1 / h0).powf(GAMMA - 1.);
                 let predicted = 1. + 2. * s.heat / ((1. + s.ratio) * e0);

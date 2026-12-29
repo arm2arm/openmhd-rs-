@@ -8,6 +8,114 @@
  "profile": "release",
  "revision": "6f0f95f079dc4059260809b0df35a5f36bc5c2e3",
  "runs": {
+  "g2-axis-1024-12-128": {
+   "archived_sha256": "5a9c8b0448f2043804e469cac5c959f6af90114d4a9230fe97c2a1ef6eb3068c",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g2",
+    "axis",
+    "1024",
+    "12",
+    "128"
+   ],
+   "command_sha256": "2eb3f2c463e111f6c85e64cac7553ef1a1ab123e624b08bbb755b72f2590e641",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 01:23:42 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g2-axis-1024-12-128.1",
+   "output_sha256": "9ceb8d7e3549c8a7bfa00a431f850c1d98f8aff5cdac3a163dac24ef01b20cff",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:44:21 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "g2-axis-1024-12-192": {
+   "archived_sha256": "cbf0735e65648c8f8f5963f97da966670bacce3e3f1818fa39151026240d54f0",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g2",
+    "axis",
+    "1024",
+    "12",
+    "192"
+   ],
+   "command_sha256": "052fb310d1f02c0f8c2cfcd70d92043b1dfc2b66e574888b12eb7a501160d881",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 02:13:31 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g2-axis-1024-12-192.1",
+   "output_sha256": "eb04d16dc633af884ca14c08072c61b3a86e5018e237fdabbc9f0ebe6ca643be",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:44:25 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "g2-axis-1024-12-256": {
+   "archived_sha256": "5065a235bbc86c3216906f67986bbe904bcb43531a56d56ce83a0b2f0526da01",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g2",
+    "axis",
+    "1024",
+    "12",
+    "256"
+   ],
+   "command_sha256": "dca5be87ca159ac1ad4cb61f7e3822214c821a97ee4a2b84d4fd71cc71ba9d96",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 03:23:03 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g2-axis-1024-12-256.1",
+   "output_sha256": "ca02c1fc5a252c775444a34239ceae3ca33e1927c91b9f73f83d5799c96ea558",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:44:29 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
   "g2-axis-1024-6-128": {
    "archived_sha256": "375d8e2c4e7556d3a4cf870512a89674f01918e31f7cefd49c014cabe18d82af",
    "args": [
@@ -113,6 +221,114 @@
    ],
    "return_code": 0,
    "start": "Sun Dec 27 11:07:18 AM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "g2-axis-512-12-128": {
+   "archived_sha256": "e5b83e272a51b848eae896e037f52df7724cb36556b6a20206bb859b55b15ddd",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g2",
+    "axis",
+    "512",
+    "12",
+    "128"
+   ],
+   "command_sha256": "fd08801730dca67deb09643ffda81f74d8d7fe943bc61bb8bf68caee0964e5e0",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 01:04:39 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g2-axis-512-12-128.1",
+   "output_sha256": "d85d8059397b6483cc9f358aad0e9acf44daa245c633e63b945a4e6df3595c21",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:44:33 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "g2-axis-512-12-192": {
+   "archived_sha256": "bf246c957643de7e78bdb216de68d6e4327de3eaa9ec10c20af60bb4ea61594c",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g2",
+    "axis",
+    "512",
+    "12",
+    "192"
+   ],
+   "command_sha256": "8f82a9beb811ccc47a71e9ac9155f0d34130d8108ced9ff9af25020b52181dc4",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 01:29:10 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g2-axis-512-12-192.1",
+   "output_sha256": "3cf2a175ae3c1625c50c799302f1207f71f11d3f540088f6d4f3013a5cc50af5",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:44:37 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "g2-axis-512-12-256": {
+   "archived_sha256": "cc77ae08ae5eef69c86efe2c9264633e0214ec6e48aee3fa65bffd84203578ca",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g2",
+    "axis",
+    "512",
+    "12",
+    "256"
+   ],
+   "command_sha256": "3160a18cec94bd9ac3004f42e507ed6c8df09c8d4bab4e4d4795e04017a7bdf3",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 02:05:18 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g2-axis-512-12-256.1",
+   "output_sha256": "7103ca313206b8d198a59b5ba984bb414217ce291161607655b7ac3e68628134",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:44:40 PM UTC 2026",
    "threads": 1,
    "trailing_lfs_removed": 0
   },
@@ -224,6 +440,114 @@
    "threads": 1,
    "trailing_lfs_removed": 0
   },
+  "g53-axis-1024-12-128": {
+   "archived_sha256": "ad45c67900e3124d2421cdbdcbcf96ac047a0b0003ea751d6ed0aca9b2316db8",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g53",
+    "axis",
+    "1024",
+    "12",
+    "128"
+   ],
+   "command_sha256": "f283f447974e5307d54fbeb687bc5524a16a522e5e35b812cef677391cbe1120",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 01:24:08 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g53-axis-1024-12-128.1",
+   "output_sha256": "f7bf3aeb35fcb6d68ab4c80dbe74c9b356ade7697a666f1d31d0ece82d7d69bf",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:44:47 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "g53-axis-1024-12-192": {
+   "archived_sha256": "f778814fa88910d07136745e527d4acc4556719e23c887ebf825ceb632b24403",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g53",
+    "axis",
+    "1024",
+    "12",
+    "192"
+   ],
+   "command_sha256": "43c4caf39e2b3e7baeadfc88da64d1e2850240ed4f3e4fb8e1768106b4f40a58",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 02:14:18 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g53-axis-1024-12-192.1",
+   "output_sha256": "873a9cb5b0fbed98ab5ffc965b71c009b90dee2d97c1f96a3fa04d153aa14ca5",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:44:52 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "g53-axis-1024-12-256": {
+   "archived_sha256": "2ee6f17899b840fe6d6240faeb6911b76e550d0f03f66e58e990327e5c663a71",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g53",
+    "axis",
+    "1024",
+    "12",
+    "256"
+   ],
+   "command_sha256": "c9056456ddb404a8bdc57875901035104efb4be3ab9302e23899b07bda97472e",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 03:24:08 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g53-axis-1024-12-256.1",
+   "output_sha256": "abe08871fe33a8c2bf8b63d11faf6810994b76b649e344f8694333dd3c615dfa",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:44:56 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
   "g53-axis-1024-6-128": {
    "archived_sha256": "fd08e74af1663be4eb7c49165125ea624d4507b7b28663cf8b37458483fd56aa",
    "args": [
@@ -329,6 +653,114 @@
    ],
    "return_code": 0,
    "start": "Sun Dec 27 10:56:27 AM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "g53-axis-512-12-128": {
+   "archived_sha256": "9d25b3df306f6f27679c5f32e903a32f6489bc47ea5e6c3d15b985d8b2ba5fb4",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g53",
+    "axis",
+    "512",
+    "12",
+    "128"
+   ],
+   "command_sha256": "bbc258fbf5cb66593b31b8138309c4c35d3a3d4a54631236ce972a4a57199c41",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 01:04:50 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g53-axis-512-12-128.1",
+   "output_sha256": "a60b93b880572e76ad7e78b35dda62d6a0b154492d32378dcb6fb1bd9ad27ca1",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:45:01 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "g53-axis-512-12-192": {
+   "archived_sha256": "bccd8429bcbe4d54577f6f9c18a3ecfeee2370106a9c08b42c929859c6ca4b62",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g53",
+    "axis",
+    "512",
+    "12",
+    "192"
+   ],
+   "command_sha256": "6ce7543c33503d1eca053a6c3269113ce0552c58873a19213033a12c7d8656a2",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 01:32:30 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g53-axis-512-12-192.1",
+   "output_sha256": "89dc0ae2072614fb579612e189c26a2eb2980f0383dd6f80cbba81626538adf4",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:45:04 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "g53-axis-512-12-256": {
+   "archived_sha256": "4660a6418bfb90de431ee935c095938be42a4926ef32a869025eab3c61bcbf0a",
+   "args": [
+    "timeout",
+    "28800",
+    "./solver",
+    "square",
+    "g53",
+    "axis",
+    "512",
+    "12",
+    "256"
+   ],
+   "command_sha256": "95f40600a574d85b71fdd48ea1d135944c8f4bccb34299ef908151619be7dfc8",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 02:04:57 PM UTC 2026",
+   "group": "sqf27r12",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "03a86345d5bfadb8ecc413f491eada56e87169405bc66be427eee2f7859025eb"
+   },
+   "memory": "4Gi",
+   "name": "om26-sqf27r12-g53-axis-512-12-256.1",
+   "output_sha256": "366d4058a953608df3e1ebdf78f29f06911c4e93b05899b1c3338b263bee6c35",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "4294967296"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 12:45:09 PM UTC 2026",
    "threads": 1,
    "trailing_lfs_removed": 0
   },

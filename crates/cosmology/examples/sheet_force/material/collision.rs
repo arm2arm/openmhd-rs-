@@ -95,14 +95,10 @@ impl Path {
         let speeds = match law {
             Law::Local => None,
             Law::Strain => Some(strain::speeds(q.len(), dt, widths)?),
-            Law::StrainVelocity => Some(strain::from_velocity(q.len(), |i| {
-                let (h0, h1) = widths(i);
-                let j = next(i, q.len());
-                let closing = 0.5 * ((q[i] + old.q[i]) - (q[j] + old.q[j]));
-                // Heat uses the stored widths, so a layer whose width did not
-                // shrink cannot carry a compression left by rounding.
-                (h0, h1, if h0 > h1 { closing } else { 0. })
-            })?),
+            Law::StrainVelocity => {
+                let sum = |i: usize| q[i] + old.q[i];
+                Some(strain::closing_speeds(q.len(), widths, sum)?)
+            }
         };
         let loads = old
             .internal

@@ -1,0 +1,389 @@
+{
+ "binaries": {
+  "sheet-force": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072",
+  "sheet-force-tests": "692801e0909719d3fd74719c56b6ab2b59a2c8d8d71ee29794e548f22ccfa97c"
+ },
+ "build_job": "613634",
+ "codegen_units": 16,
+ "lto": "off",
+ "profile": "release",
+ "revision": "65b347353172e751cc2678628d097124943084c8",
+ "runs": {
+  "strain-128-384-128": {
+   "archived_sha256": "4aeaf15b316a85cec3eb2cad9099b0d0eab2d0279fcf604caa3e6e2beb5c1c38",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "128",
+    "384",
+    "128"
+   ],
+   "command_sha256": "2c348d185e7dda24ba05190b0604ae645e4a08535d80b39be31bec992c9eee54",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 03:57:26 PM UTC 2026",
+   "group": "sst29r128",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r128-strain-128-384-128.1",
+   "output_sha256": "34d12a2074d6c31647f115c958ebdec08236e9337741c6396f252798ef6d5a4b",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 03:56:01 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "strain-128-384-192": {
+   "archived_sha256": "9aa02b3906bb7673524c1b6b544abf5f95f39a0c971435b88b3f39d390ee4d65",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "128",
+    "384",
+    "192"
+   ],
+   "command_sha256": "00fa8672444cc5203301e49b8823d4b91178595deac4b1ef798387194213c01e",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 04:02:21 PM UTC 2026",
+   "group": "sst29r192",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r192-strain-128-384-192.1",
+   "output_sha256": "78efd815f237e1565ed35910d0a913e3cb7a0d96d4ab629a99d011a60403014a",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 1,
+   "start": "Tue Dec 29 04:00:19 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "strain-128-384-98": {
+   "archived_sha256": "f5810988de54d585b655238767276513603a5b9b432019eda5726fb08244380c",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "128",
+    "384",
+    "98"
+   ],
+   "command_sha256": "934645fe844606abe922dd1d17150791f3293be741b4845dd2c05556ada0c37b",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 02:19:34 PM UTC 2026",
+   "group": "sst29r98",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r98-strain-128-384-98.1",
+   "output_sha256": "e4b7aa8ed0a4731a27ee2ebd461c8eec936a00d74f1a9e1c0aa4ee64ef75bd0e",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 02:18:29 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "strain-128-768-128": {
+   "archived_sha256": "a506c50ededb8bdff6fb630bb09760eb3c64f1e79c0801f081eba841711c9d41",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "128",
+    "768",
+    "128"
+   ],
+   "command_sha256": "22a1ca8e89132b9356f8a57c44b264e7bd0491a447bbff7eba31c083a001ef90",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 03:58:57 PM UTC 2026",
+   "group": "sst29r128",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r128-strain-128-768-128.1",
+   "output_sha256": "e37c8267e4e5cc4aaf22269b6151eb4f843df3845a29c696c3a9052907bb01fd",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 03:56:11 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "strain-128-768-192": {
+   "archived_sha256": "d0fb408675d2947b31dc3a9d69a2b350759fd4f081b3fb9565722b73da306e6d",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "128",
+    "768",
+    "192"
+   ],
+   "command_sha256": "f695ee2b8bce5452f421c282df304ccd202245babd643443f2dc5ebbbf2a9e29",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 04:04:44 PM UTC 2026",
+   "group": "sst29r192",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r192-strain-128-768-192.1",
+   "output_sha256": "88203c3f54da6d60a73418e041e17b8dfaec129988a11ce3a4b8d1fcc9049804",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 04:00:28 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "strain-128-768-98": {
+   "archived_sha256": "aaa64b0a50f62fb22cc0c5b92db110024a08e54d707930ec6e3eb47050af6d9d",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "128",
+    "768",
+    "98"
+   ],
+   "command_sha256": "e7257f727f402edbb140ad598630d84b820e9895e92495d56cb0b3dd0609150a",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 02:20:41 PM UTC 2026",
+   "group": "sst29r98",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r98-strain-128-768-98.1",
+   "output_sha256": "14df88fcc3ce4ca942b706f4e97c918e112c41dc7d1e6220ef62e0ef4d570434",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 02:18:35 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "strain-16-384-98": {
+   "archived_sha256": "43f00c0c9acdec90423f2d5be1e3a07e3eb3e6d5b0381287781b2444e87faf6f",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "16",
+    "384",
+    "98"
+   ],
+   "command_sha256": "2556df18c5b0f6c9ab61fecf3a7e57808b11563a337c91d151190129e48696c1",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 02:18:11 PM UTC 2026",
+   "group": "sst29r98",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r98-strain-16-384-98.1",
+   "output_sha256": "4e30396e4e9d99f169bba5632fb4b956f22c33bf502a48609baf38d008c6a04a",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 02:18:10 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "strain-32-384-98": {
+   "archived_sha256": "4ba96288c202f9628def4880c5e926760a8ebcb015accc32e9f528067ca82c56",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "32",
+    "384",
+    "98"
+   ],
+   "command_sha256": "e19c1e02f283a686f0b685204a3f80418002d21228fbebf722386d82b75358bf",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 02:18:21 PM UTC 2026",
+   "group": "sst29r98",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r98-strain-32-384-98.1",
+   "output_sha256": "d564f0334568164d6dda78549844cac1f30162c0c3d582f066c142294f69407f",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 02:18:17 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "strain-64-384-128": {
+   "archived_sha256": "db822cc9996e06fedb7bb9ddcb19aa45cf0ebe5199064f6df7ec45061489852a",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "64",
+    "384",
+    "128"
+   ],
+   "command_sha256": "7e3172148e8d6ad3bc4f7b75b02ffa31764354f1e4bf95a9b83acb1ff48db417",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 03:56:12 PM UTC 2026",
+   "group": "sst29r128",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r128-strain-64-384-128.1",
+   "output_sha256": "d7a2b9d5e72601302770605d784107030bb0b80c5bb88c25f6971f684baf8ed0",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 03:55:51 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "strain-64-384-192": {
+   "archived_sha256": "fc94928c678b30a59009eb27eb6979f65d73c4521e0c8f637d34a00d26391dd4",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "64",
+    "384",
+    "192"
+   ],
+   "command_sha256": "7b4495bc7cdddee5110c884cab35d03812baf61702a52eb1f39fdbd47ca1025d",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 04:00:41 PM UTC 2026",
+   "group": "sst29r192",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r192-strain-64-384-192.1",
+   "output_sha256": "dac28c10d2b4d7a6fd679837d74c17e5ce996e68f335d91c7f0d5c1f42b75193",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 04:00:08 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  },
+  "strain-64-384-98": {
+   "archived_sha256": "5213f1113650d3a05063db26314b87eba1bb95bc0342c72d7c53f74a3664c25d",
+   "args": [
+    "timeout",
+    "1800",
+    "./solver",
+    "strain",
+    "64",
+    "384",
+    "98"
+   ],
+   "command_sha256": "39f8d58426e3aaf6515be5e1bfba5b1dd2a22183a6391395e3dea64772e676f8",
+   "compression": "gzip",
+   "cpu": 1,
+   "end": "Tue Dec 29 02:18:39 PM UTC 2026",
+   "group": "sst29r98",
+   "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+   "inputs": {
+    "solver": "3169291ab16fbd6707bb883496fa3b33dfb8ba402b31e0edd18c5337b5080072"
+   },
+   "memory": "2Gi",
+   "name": "om26-sst29r98-strain-64-384-98.1",
+   "output_sha256": "e75479b2846056b29f903589e767494ee65c801bf5b35847b64c7cac1c5ea689",
+   "resources": [
+    "x86_64",
+    "1",
+    "max 100000",
+    "2147483648"
+   ],
+   "return_code": 0,
+   "start": "Tue Dec 29 02:18:23 PM UTC 2026",
+   "threads": 1,
+   "trailing_lfs_removed": 0
+  }
+ },
+ "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+ "source_tgz_sha256": "65deb1a62dde300cef16a5176e14c262202a76000be76ae35d1f71f33df1c6e7"
+}

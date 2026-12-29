@@ -626,3 +626,64 @@ fn paired_relaxed_trials_and_coupled_step() -> Result<()> {
     assert!(heated > 0 && heated < 64);
     Ok(())
 }
+
+#[test]
+fn strain_schedule_keeps_to_grids_with_references() -> Result<()> {
+    let mut accepted = 0;
+    for n in [8, 16, 32, 64, 128, 256] {
+        for clock in [192, 384, 768, 1536] {
+            for end in [48, 98, 128, 192, 256] {
+                let args = [n, clock, end].map(|v: usize| v.to_string());
+                if let Ok(run) = strain_schedule(&args) {
+                    assert_eq!(run, (n, clock, end * (clock / 192)));
+                    accepted += 1;
+                }
+            }
+        }
+    }
+    assert_eq!(accepted, 11);
+    for line in ["", "64 384", "64 384 98 extra", "64 384 -98"] {
+        let args: Vec<_> = line.split_whitespace().map(str::to_string).collect();
+        assert!(strain_schedule(&args).is_err(), "{line}");
+    }
+    Ok(())
+}
+
+#[test]
+fn strain_sheet_step_keeps_energy_and_heats_less() -> Result<()> {
+    let mut out = std::io::sink();
+    let mut previous = f64::INFINITY;
+    for n in [64, 128] {
+        let (mut model, state) = initial(n, &mut out)?;
+        let field = model.field(&state.x)?;
+        let before = state.totals(&model);
+        let mut heat = [0.; 2];
+        for (mode, heat) in [Mode::Relaxed, Mode::Strain].into_iter().zip(&mut heat) {
+            model.mode = mode;
+            let (new, close) = model.advance(&state, &field, 1, 384, &mut out)?;
+            let after = new.totals(&model);
+            let change = (after.gas - before.gas)
+                + (after.dm - before.dm)
+                + (after.internal - before.internal);
+            let work = (A0 * epoch(1, 384)).sqrt() * (close.binding - field.binding);
+            assert!((change + work).abs() < 1e-11);
+            assert!((after.momentum - before.momentum).abs() < 1e-12);
+            for i in 0..n {
+                let (h0, h1) = (width(&state.x, i).gas, width(&new.x, i).gas);
+                let gain = new.internal[i] / state.internal[i] * (h1 / h0).powf(GAMMA - 1.) - 1.;
+                assert!(gain > -1e-13);
+                assert!(h1 < h0 || gain < 1e-13);
+                *heat += state.internal[i] * gain.max(0.);
+            }
+        }
+        // The flow is smooth. The common strain of neighbours carries nearly
+        // all of the compression, and the rest falls faster on refinement.
+        let ratio = heat[1] / heat[0];
+        assert!(
+            ratio > 0. && ratio < 0.05 && ratio < 0.5 * previous,
+            "{ratio}"
+        );
+        previous = ratio;
+    }
+    Ok(())
+}
