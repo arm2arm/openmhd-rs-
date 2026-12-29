@@ -966,7 +966,41 @@ impl StageGeometry<'_> {
         active_faces: Option<&[usize]>,
         route: Option<routing::Route<'_>>,
         after_flux: Option<&mut Instant>,
+        observe: impl FnMut(RawPotentialRate3, Vec3),
+    ) -> Result<Rates> {
+        self.rates_recording::<KEYED, false>(
+            state,
+            closed,
+            model,
+            velocity,
+            induction_transport,
+            dual_energy,
+            ranks,
+            active_faces,
+            route,
+            after_flux,
+            observe,
+            &[],
+        )
+    }
+
+    // Replay the identical reconstruction for momentum attribution. Only that
+    // specialization stores samples, one per face even on a Rayon team.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn rates_recording<const KEYED: bool, const RECORD: bool>(
+        &self,
+        state: &[CellState3],
+        closed: &Closure,
+        model: &Model3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        induction_transport: InductionTransport3,
+        dual_energy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
+        ranks: Option<&dyn parallel::layout::Exchange>,
+        active_faces: Option<&[usize]>,
+        route: Option<routing::Route<'_>>,
+        after_flux: Option<&mut Instant>,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
+        records: &[OnceLock<(mhd_core::MomentumSplit, f64)>],
     ) -> Result<Rates> {
         let g = self.epoch.support.geometry();
         let motion = self.magnetic.rates.cells_and_faces();
@@ -1470,6 +1504,22 @@ impl StageGeometry<'_> {
                     delta,
                     hlld_weight,
                 )?
+            } else if RECORD {
+                let (flux, split) = mhd_core::riemann_with_momentum_split(
+                    model.eos,
+                    left,
+                    right,
+                    f.normal,
+                    face_velocity,
+                    FaceCompletion::SignalWeighted,
+                    hlld_weight,
+                )?;
+                records
+                    .get(j)
+                    .ok_or("missing momentum slot")?
+                    .set((split, hlld_weight))
+                    .map_err(|_| "duplicate momentum solve")?;
+                flux
             } else {
                 riemann_with_pressure_blend(
                     model.eos,

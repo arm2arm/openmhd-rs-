@@ -1,0 +1,6 @@
+test_layer_identities (__main__.Common.test_layer_identities) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK

@@ -1,0 +1,194 @@
+{
+  "binaries": {
+    "joint_gravity": "1ea5ca371c1976b21df5a02925d6c6fc9b9a2bd9dd7e5d51f745fbd71239b7c7"
+  },
+  "build_job": "612780",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "17bb85dd8fb1be152d6a8b02fdcdacaaa262dbe4",
+  "runs": {
+    "both_fluids_receive_the_same_acceleration": {
+      "archived_sha256": "d23f9fbf68fa379c16fd3eef38e6d80263edf7e012bf4e7246ece70bd80b7187",
+      "args": [
+        "./solver",
+        "both_fluids_receive_the_same_acceleration",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "05704254c2068ffe4f830d420dd2dc7a9cb147d7115c42a040296c1d262b9cc1",
+      "cpu": 2,
+      "end": "Sat Dec 26 11:47:16 PM UTC 2026",
+      "group": "joint17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1ea5ca371c1976b21df5a02925d6c6fc9b9a2bd9dd7e5d51f745fbd71239b7c7"
+      },
+      "memory": "4Gi",
+      "name": "om26-joint17bb-both-fluids-receive-the-same-acceleration.1",
+      "output_sha256": "e3902ce72cd4c6d4cf0c1d345dacd328975e2596381e726d8e4a3223dd0c4c9c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:47:15 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "centred_column": {
+      "archived_sha256": "03ebd49055ef97bb7cd9aac429d993fe60ce0140899e5005962aa924354f0f0c",
+      "args": [
+        "./solver",
+        "centred_column",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c1515e7d7f992c8381383d08c7ae7dc37d478f217f489c227b1f9219ec9c1ef3",
+      "cpu": 2,
+      "end": "Sat Dec 26 11:47:26 PM UTC 2026",
+      "group": "joint17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1ea5ca371c1976b21df5a02925d6c6fc9b9a2bd9dd7e5d51f745fbd71239b7c7"
+      },
+      "memory": "4Gi",
+      "name": "om26-joint17bb-centred-column.1",
+      "output_sha256": "608214847a8573a41d1f1d5641f836c0e507e51751158153da07cd06c144e35a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:47:26 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "displaced_column": {
+      "archived_sha256": "91cb05dfff8aec691150e62c99194e0d1de8a7c5f1307e1969aab2b475ec259c",
+      "args": [
+        "./solver",
+        "displaced_column",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "1cd468b98533f21c7b367ec47000f1bacd97add5a9e4649463baac9c0aa71263",
+      "cpu": 2,
+      "end": "Sat Dec 26 11:47:22 PM UTC 2026",
+      "group": "joint17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1ea5ca371c1976b21df5a02925d6c6fc9b9a2bd9dd7e5d51f745fbd71239b7c7"
+      },
+      "memory": "4Gi",
+      "name": "om26-joint17bb-displaced-column.1",
+      "output_sha256": "53f535bc2e49eb02239dcfb383a344680c863a9b4d9aeed4c52327f5fec8cb47",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:47:22 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "horizontal_product": {
+      "archived_sha256": "e2b75322f30d258682784d636a25d1ce9a9df4e9720fa067f31f81c1deff91ec",
+      "args": [
+        "./solver",
+        "horizontal_product",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "2ca08774ff551780a514a4ab6ae84435207f5ad7f8185c9c80c2e56bce02f99f",
+      "cpu": 2,
+      "end": "Sat Dec 26 11:51:19 PM UTC 2026",
+      "group": "joint17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1ea5ca371c1976b21df5a02925d6c6fc9b9a2bd9dd7e5d51f745fbd71239b7c7"
+      },
+      "memory": "4Gi",
+      "name": "om26-joint17bb-horizontal-product.1",
+      "output_sha256": "ff779a1286b07eca46630de58ee52faafe22cf6678eae40c739001215e1305eb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:51:19 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "invalid_deposits_are_rejected_on_every_peer": {
+      "archived_sha256": "83a342a2508ba0fb79ed423ced0f47715c61c742b0b3ad34eb9a24011fa5f09a",
+      "args": [
+        "./solver",
+        "invalid_deposits_are_rejected_on_every_peer",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "7ceaff2c7523033eafa69697f390aaaf5c2741864d5bac1afb5d21c156a8c921",
+      "cpu": 2,
+      "end": "Sat Dec 26 11:47:24 PM UTC 2026",
+      "group": "joint17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1ea5ca371c1976b21df5a02925d6c6fc9b9a2bd9dd7e5d51f745fbd71239b7c7"
+      },
+      "memory": "4Gi",
+      "name": "om26-joint17bb-invalid-deposits-are-rejected-on-every-peer.1",
+      "output_sha256": "b116ca308dfe1bd4b51f91eeb7f984564f525575c9ff42d7c82f4ea2c7b9f40d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:47:24 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "sheared_product": {
+      "archived_sha256": "2a310b287b723f905e457a8c41a768d7055d0a6a2599c638045edea2f040fe4c",
+      "args": [
+        "./solver",
+        "sheared_product",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "263721a7f02d468bd5a33b8612db69e9bf0aa3b1f777944ffb6b971aa72d73df",
+      "cpu": 2,
+      "end": "Sat Dec 26 11:47:18 PM UTC 2026",
+      "group": "joint17bb",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1ea5ca371c1976b21df5a02925d6c6fc9b9a2bd9dd7e5d51f745fbd71239b7c7"
+      },
+      "memory": "4Gi",
+      "name": "om26-joint17bb-sheared-product.1",
+      "output_sha256": "bce6455157105fbc10388716158bfbf95329fcd5e2a221fe27e33d6715a6d24f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:47:17 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "62fc182550697ed2f6d0b6ce320bd37c4fa332b3fe495204d4d5cd7df9f7b95b"
+}

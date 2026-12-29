@@ -1,0 +1,6 @@
+test_heterogeneous (__main__.Spectrum.test_heterogeneous) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

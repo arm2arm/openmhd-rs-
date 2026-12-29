@@ -1,0 +1,6 @@
+test_mass_reversal (__main__.Surface.test_mass_reversal) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

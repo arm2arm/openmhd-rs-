@@ -1,0 +1,6 @@
+test_mixed_stencil (__main__.Split.test_mixed_stencil) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

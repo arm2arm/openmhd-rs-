@@ -1,0 +1,277 @@
+{
+  "revision": "389a9d4808d59a029d9d259f835cedefae873f4c",
+  "runs": {
+    "clock": {
+      "archived_sha256": "7a2487893667febf93c7c92bba04189b6c0dd061bf09b4b725879885bec5bd45",
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_clock",
+        "-v"
+      ],
+      "command_sha256": "c7be2e289b93f1ca95e3d94c4323ea7880f3eb8785fe7af7dafa83f2ffe9c552",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:43:11 AM UTC 2026",
+      "group": "oat27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "test_opening.py": "a1fe1d42c3590c7ad803c655049b29c2f5bc0497d2ecd6c5e0303680125ed68b"
+      },
+      "memory": "1Gi",
+      "name": "om26-oat27p-clock.1",
+      "output_sha256": "7a2487893667febf93c7c92bba04189b6c0dd061bf09b4b725879885bec5bd45",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:43:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "force": {
+      "archived_sha256": "55a94922b63bb80c3ec7f6657eb2d507ffd9ef312a6ccc67177ade076b366c23",
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_force",
+        "-v"
+      ],
+      "command_sha256": "b2a5efb433219d9db30d7ad12746191e578b99cbec7f83d8c7af22cbaae8c9a4",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:43:03 AM UTC 2026",
+      "group": "oat27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "test_opening.py": "a1fe1d42c3590c7ad803c655049b29c2f5bc0497d2ecd6c5e0303680125ed68b"
+      },
+      "memory": "1Gi",
+      "name": "om26-oat27p-force.1",
+      "output_sha256": "55a94922b63bb80c3ec7f6657eb2d507ffd9ef312a6ccc67177ade076b366c23",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:43:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "inventory": {
+      "archived_sha256": "2126c78389f79520c166a78b4537b610e5e804913af55e4581beea961807a1fe",
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_inventory",
+        "-v"
+      ],
+      "command_sha256": "7a3177b5a6b8a7cb6057e4ad2eed88403656b06042a4e356a0c7601cf4c1cd82",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:43:05 AM UTC 2026",
+      "group": "oat27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "test_opening.py": "a1fe1d42c3590c7ad803c655049b29c2f5bc0497d2ecd6c5e0303680125ed68b"
+      },
+      "memory": "1Gi",
+      "name": "om26-oat27p-inventory.1",
+      "output_sha256": "2126c78389f79520c166a78b4537b610e5e804913af55e4581beea961807a1fe",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:43:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "packet": {
+      "archived_sha256": "aebb881fee94c9827dcc7cc5541397c44cec3ddc2f6dd894cd1bfac0f74e34e9",
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_packet",
+        "-v"
+      ],
+      "command_sha256": "fbc77f5b7863b3e58ddd866094245b249e2bd445d18af4d136d963e80a3cc8ad",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:43:11 AM UTC 2026",
+      "group": "oat27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "test_opening.py": "a1fe1d42c3590c7ad803c655049b29c2f5bc0497d2ecd6c5e0303680125ed68b"
+      },
+      "memory": "1Gi",
+      "name": "om26-oat27p-packet.1",
+      "output_sha256": "aebb881fee94c9827dcc7cc5541397c44cec3ddc2f6dd894cd1bfac0f74e34e9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:43:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "receipt_identity": {
+      "archived_sha256": "ffda278a61163f15443f14416484eca293a319e6a06fd655b2cb9af327e29838",
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_receipt_identity",
+        "-v"
+      ],
+      "command_sha256": "e246177fa065873ead0a839c1fd7d2d8627f0fddf853b2d7845d6072c7181eee",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:43:18 AM UTC 2026",
+      "group": "oat27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "test_opening.py": "a1fe1d42c3590c7ad803c655049b29c2f5bc0497d2ecd6c5e0303680125ed68b"
+      },
+      "memory": "1Gi",
+      "name": "om26-oat27p-receipt-identity.1",
+      "output_sha256": "ffda278a61163f15443f14416484eca293a319e6a06fd655b2cb9af327e29838",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:43:18 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "schema": {
+      "archived_sha256": "745fac20dba9caa10a6afa0825a3ce8085cd6dbfdca5b1b9f0088ca8806aaec9",
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_schema",
+        "-v"
+      ],
+      "command_sha256": "80b4543e859fe42aafb999bd65b79fa9ae2acda2ad48fbf96ec2365ff276a543",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:43:14 AM UTC 2026",
+      "group": "oat27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "test_opening.py": "a1fe1d42c3590c7ad803c655049b29c2f5bc0497d2ecd6c5e0303680125ed68b"
+      },
+      "memory": "1Gi",
+      "name": "om26-oat27p-schema.1",
+      "output_sha256": "745fac20dba9caa10a6afa0825a3ce8085cd6dbfdca5b1b9f0088ca8806aaec9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:43:14 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "shared_direct": {
+      "archived_sha256": "7cc411f124d0f05adc73321f84829044b067d3ae4be49ad9db41dc0027ac5254",
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_shared_direct",
+        "-v"
+      ],
+      "command_sha256": "c4d2f28b74070c78bd39cae8e4364950d08a4b0697deb7a8f9da956d6987f309",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:43:07 AM UTC 2026",
+      "group": "oat27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "test_opening.py": "a1fe1d42c3590c7ad803c655049b29c2f5bc0497d2ecd6c5e0303680125ed68b"
+      },
+      "memory": "1Gi",
+      "name": "om26-oat27p-shared-direct.1",
+      "output_sha256": "7cc411f124d0f05adc73321f84829044b067d3ae4be49ad9db41dc0027ac5254",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:43:07 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "synchronization": {
+      "archived_sha256": "a859d518fd7bcd2a9a82aba94d8cd9f628fba2d88540dd43c0d1fee3606a4fbf",
+      "args": [
+        "python3",
+        "-B",
+        "test_opening.py",
+        "Opening.test_synchronization",
+        "-v"
+      ],
+      "command_sha256": "52a5c95cbd042073192f8ae4bc1e41f314b2a042789ae4c6efa5685ff0544f5c",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:43:17 AM UTC 2026",
+      "group": "oat27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "test_opening.py": "a1fe1d42c3590c7ad803c655049b29c2f5bc0497d2ecd6c5e0303680125ed68b"
+      },
+      "memory": "1Gi",
+      "name": "om26-oat27p-synchronization.1",
+      "output_sha256": "a859d518fd7bcd2a9a82aba94d8cd9f628fba2d88540dd43c0d1fee3606a4fbf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:43:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

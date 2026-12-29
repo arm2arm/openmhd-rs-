@@ -1,0 +1,6 @@
+test_reject_incomplete_nonfinite_and_mislabelled_data (__main__.Surface.test_reject_incomplete_nonfinite_and_mislabelled_data) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

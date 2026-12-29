@@ -1,0 +1,6 @@
+test_thermal_excess (__main__.Refinement.test_thermal_excess) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

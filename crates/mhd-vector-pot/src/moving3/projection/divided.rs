@@ -11,7 +11,7 @@ use std::borrow::Cow;
 /// Numbers per sent entry: row, column and three weights.
 const ENTRY: usize = 5;
 
-type Row = Vec<(usize, Vec3)>;
+type Entries = Vec<(usize, Vec3)>;
 /// A held row, or the copy of a foreign one.
 pub(super) type RowView<'a> = Cow<'a, [(usize, Vec3)]>;
 
@@ -23,15 +23,16 @@ impl ScreenedCurl {
         peers: &dyn Peers,
         volumes: &[f64],
         own: Range<usize>,
-        mine: Option<Vec<BTreeMap<usize, Vec3>>>,
+        mine: Option<Vec<Row<Vec3>>>,
         method: InductionCorrection3,
+        width: Vec3,
     ) -> Result<Option<Self>> {
         let good = peers::agree(mine.is_some());
         let Some(mine) = mine.filter(|_| good) else {
             return Ok(None);
         };
         let (count, rank, size) = (volumes.len(), peers.rank(), peers.size());
-        let scaled = parallel::map_indexed(own.len(), CELL_GRAIN, |k| -> Row {
+        let scaled = parallel::map_indexed(own.len(), CELL_GRAIN, |k| -> Entries {
             let v = volumes[own.start + k];
             let row = mine[k].iter();
             row.map(|(&j, w)| (j, w.map(|x| x / v))).collect()
@@ -58,7 +59,7 @@ impl ScreenedCurl {
         })?;
         // Processes hold ascending ranges of rows, so that their entries
         // follow each other in the order of the ranks.
-        let place = |columns: &mut [Row], messages: &[Vec<f64>]| {
+        let place = |columns: &mut [Entries], messages: &[Vec<f64>]| {
             for entry in messages.iter().flat_map(|m| m.as_chunks::<ENTRY>().0) {
                 let weight = [entry[2], entry[3], entry[4]];
                 columns[entry[1] as usize].push((entry[0] as usize, weight));
@@ -89,7 +90,8 @@ impl ScreenedCurl {
         if diagonal.len() != count {
             return Err("incomplete diagonal of a divided matrix".into());
         }
-        let mut part = Self::with_screen(volumes.to_vec(), rows, transpose, diagonal, method)?;
+        let mut part =
+            Self::with_screen(volumes.to_vec(), rows, transpose, diagonal, method, width)?;
         part.divided = Some(own);
         Ok(Some(part))
     }

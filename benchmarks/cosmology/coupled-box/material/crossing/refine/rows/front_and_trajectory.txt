@@ -1,0 +1,6 @@
+test_front_and_trajectory (__main__.Refinement.test_front_and_trajectory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,229 @@
+{
+  "revision": "17e7edaec72fd57105753978ff26e1729138ad16",
+  "runs": {
+    "acceleration": {
+      "archived_sha256": "5961ec90bfd1363b8ab47e4ff4bb8a1cab60992134b94d54f7193c6449cc3dbf",
+      "args": [
+        "python3",
+        "-B",
+        "test_exchange.py",
+        "Exchange.test_acceleration",
+        "-v"
+      ],
+      "command_sha256": "e4577831a1adbe458813ec5e94328efcea84aa06dd5257a48fde8927a3c7e885",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:09:14 AM UTC 2026",
+      "group": "exc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "exchange.py": "a86b5b75a1e1222590270bdbd001d76b4e7103b11fb6b2d685500afa5f0070f8",
+        "test_exchange.py": "15764ef051f7b807c63752d411cb5381893d024e8b12e066381d601ef9a07549"
+      },
+      "memory": "1Gi",
+      "name": "om26-exc27p-acceleration.1",
+      "output_sha256": "5961ec90bfd1363b8ab47e4ff4bb8a1cab60992134b94d54f7193c6449cc3dbf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:09:14 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "compressive_heat": {
+      "archived_sha256": "3b8664cc6826a4e0d0fb2c5edf26b5d0c66c6bc57a2f7118d5ccebb2721d2800",
+      "args": [
+        "python3",
+        "-B",
+        "test_exchange.py",
+        "Exchange.test_compressive_heat",
+        "-v"
+      ],
+      "command_sha256": "d6fdbccba658f3c7727183a08ca5f561311e80aab6da0abf1970aed6c5767a87",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:09:02 AM UTC 2026",
+      "group": "exc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "exchange.py": "a86b5b75a1e1222590270bdbd001d76b4e7103b11fb6b2d685500afa5f0070f8",
+        "test_exchange.py": "15764ef051f7b807c63752d411cb5381893d024e8b12e066381d601ef9a07549"
+      },
+      "memory": "1Gi",
+      "name": "om26-exc27p-compressive-heat.1",
+      "output_sha256": "3b8664cc6826a4e0d0fb2c5edf26b5d0c66c6bc57a2f7118d5ccebb2721d2800",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:09:02 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "disconnected": {
+      "archived_sha256": "48bcdc1b1a18fb819ce4ea5f3d6f4755ecfb1214220551fe45acb5e0bb18e267",
+      "args": [
+        "python3",
+        "-B",
+        "test_exchange.py",
+        "Exchange.test_disconnected",
+        "-v"
+      ],
+      "command_sha256": "ba94222a5ce9e5418a1a8507893006fb2dc205504f73ac72a092d168cf7a4501",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:09:08 AM UTC 2026",
+      "group": "exc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "exchange.py": "a86b5b75a1e1222590270bdbd001d76b4e7103b11fb6b2d685500afa5f0070f8",
+        "test_exchange.py": "15764ef051f7b807c63752d411cb5381893d024e8b12e066381d601ef9a07549"
+      },
+      "memory": "1Gi",
+      "name": "om26-exc27p-disconnected.1",
+      "output_sha256": "48bcdc1b1a18fb819ce4ea5f3d6f4755ecfb1214220551fe45acb5e0bb18e267",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:09:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid_load_or_state": {
+      "archived_sha256": "0764de05648500516d1c188e9a5e68c8aa40f42b6f8d022b6dd39a76b59fc40a",
+      "args": [
+        "python3",
+        "-B",
+        "test_exchange.py",
+        "Exchange.test_invalid_load_or_state",
+        "-v"
+      ],
+      "command_sha256": "fb6dffff3eb733b2abd9481d14b1779561a79016e8bf8264c188f7bb54dad271",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:09:05 AM UTC 2026",
+      "group": "exc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "exchange.py": "a86b5b75a1e1222590270bdbd001d76b4e7103b11fb6b2d685500afa5f0070f8",
+        "test_exchange.py": "15764ef051f7b807c63752d411cb5381893d024e8b12e066381d601ef9a07549"
+      },
+      "memory": "1Gi",
+      "name": "om26-exc27p-invalid-load-or-state.1",
+      "output_sha256": "0764de05648500516d1c188e9a5e68c8aa40f42b6f8d022b6dd39a76b59fc40a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:09:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "material_traction": {
+      "archived_sha256": "ca035185b0d786598e2439cffc6d5c9a5cfcbf82e2f485ad0da8a36d6890e987",
+      "args": [
+        "python3",
+        "-B",
+        "test_exchange.py",
+        "Exchange.test_material_traction",
+        "-v"
+      ],
+      "command_sha256": "b4cf05c6b70c4c4a3977f5cf8cdd264c679a4fb9de16fd8aa609db284cb5b018",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:09:16 AM UTC 2026",
+      "group": "exc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "exchange.py": "a86b5b75a1e1222590270bdbd001d76b4e7103b11fb6b2d685500afa5f0070f8",
+        "test_exchange.py": "15764ef051f7b807c63752d411cb5381893d024e8b12e066381d601ef9a07549"
+      },
+      "memory": "1Gi",
+      "name": "om26-exc27p-material-traction.1",
+      "output_sha256": "ca035185b0d786598e2439cffc6d5c9a5cfcbf82e2f485ad0da8a36d6890e987",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:09:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reindex": {
+      "archived_sha256": "c13e64c2219168884f172009dba211a6c1e33eac9acfad9b6598b6de25b558e6",
+      "args": [
+        "python3",
+        "-B",
+        "test_exchange.py",
+        "Exchange.test_reindex",
+        "-v"
+      ],
+      "command_sha256": "f6d511b5051dca72badfd9d6abb36698db33298ec7075e0d4505927747aca553",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:09:11 AM UTC 2026",
+      "group": "exc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "exchange.py": "a86b5b75a1e1222590270bdbd001d76b4e7103b11fb6b2d685500afa5f0070f8",
+        "test_exchange.py": "15764ef051f7b807c63752d411cb5381893d024e8b12e066381d601ef9a07549"
+      },
+      "memory": "1Gi",
+      "name": "om26-exc27p-reindex.1",
+      "output_sha256": "c13e64c2219168884f172009dba211a6c1e33eac9acfad9b6598b6de25b558e6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:09:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "time_pool": {
+      "archived_sha256": "11aefd9dd2d61118afe2a169df7a2e70e62968b8cca37f8213ee52f0c46edda7",
+      "args": [
+        "python3",
+        "-B",
+        "test_exchange.py",
+        "Exchange.test_time_pool",
+        "-v"
+      ],
+      "command_sha256": "63c10ff4e506559f5be90de09dd5dc719eae09a30688e302478a7999ed99a5dd",
+      "cpu": 1,
+      "end": "Sun Dec 27 10:09:17 AM UTC 2026",
+      "group": "exc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "exchange.py": "a86b5b75a1e1222590270bdbd001d76b4e7103b11fb6b2d685500afa5f0070f8",
+        "test_exchange.py": "15764ef051f7b807c63752d411cb5381893d024e8b12e066381d601ef9a07549"
+      },
+      "memory": "1Gi",
+      "name": "om26-exc27p-time-pool.1",
+      "output_sha256": "11aefd9dd2d61118afe2a169df7a2e70e62968b8cca37f8213ee52f0c46edda7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 10:09:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "binaries": {
+    "cosmology-box": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+  },
+  "build_job": "612791",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "1d7e6b3b4644b535b36dd5622f53b03e8a318333",
+  "runs": {
+    "t000-s123": {
+      "archived_sha256": "23ae2dbef2527c9aa40d7c82ae0fcd88a3c9c98c36ee6c529c83b8dcb570c24f",
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t000-s123"
+      ],
+      "command_sha256": "06975e42b795ac7720c0ff718d9e27acf4c56ebbec3e269fe1bddb94c763b5e9",
+      "cpu": 8,
+      "end": "Sun Dec 27 03:18:40 PM UTC 2026",
+      "group": "oat27l",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t000-s123.1",
+      "output_sha256": "23ae2dbef2527c9aa40d7c82ae0fcd88a3c9c98c36ee6c529c83b8dcb570c24f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:52:28 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "t000-s62": {
+      "archived_sha256": "4bcb4fbdaa3b7e8283f1b6afd06920dff874f0714ad1edc7520dec92fe7ad605",
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t000-s62"
+      ],
+      "command_sha256": "bfd74f7366deb3fcf335d666ad511dc20fb20ccce4779cd225b026d344fb2afd",
+      "cpu": 8,
+      "end": "Sun Dec 27 03:34:28 PM UTC 2026",
+      "group": "oat27l",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t000-s62.1",
+      "output_sha256": "4bcb4fbdaa3b7e8283f1b6afd06920dff874f0714ad1edc7520dec92fe7ad605",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:21:25 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "t015-s123": {
+      "archived_sha256": "14857cb6d309b524ecadd1e64c32962046a71eed60aa9211e49b642b586ebaae",
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t015-s123"
+      ],
+      "command_sha256": "4b2a2088f1e6f8dd4b6e41f9f3313ffa7cbb7528e87b3ce4c6a5e0d6151984d2",
+      "cpu": 8,
+      "end": "Sun Dec 27 04:50:14 PM UTC 2026",
+      "group": "oat27l",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t015-s123.1",
+      "output_sha256": "14857cb6d309b524ecadd1e64c32962046a71eed60aa9211e49b642b586ebaae",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:24:33 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "t015-s62": {
+      "archived_sha256": "96c4382dbf2d1b1de5e13990a9f758f469120da13b6c34c06070e5e4e2b14280",
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t015-s62"
+      ],
+      "command_sha256": "ba20b8abf077f3c471b6195a83462019a1ffb3266a0e8fc6a57212a7f72e8783",
+      "cpu": 8,
+      "end": "Sun Dec 27 02:25:13 PM UTC 2026",
+      "group": "oat27l",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t015-s62.1",
+      "output_sha256": "96c4382dbf2d1b1de5e13990a9f758f469120da13b6c34c06070e5e4e2b14280",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:11:11 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "t030-s123": {
+      "archived_sha256": "8c5acfc43a4a9e96d802a25ff35cbb9e5b5d4c332937d8a0fe84f37f7d43428f",
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t030-s123"
+      ],
+      "command_sha256": "678d8cfc02858bb8c397a277cb6b11488696357efa8ec675c0a5234bfa9a5e0e",
+      "cpu": 8,
+      "end": "Sun Dec 27 02:52:23 PM UTC 2026",
+      "group": "oat27l",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t030-s123.1",
+      "output_sha256": "8c5acfc43a4a9e96d802a25ff35cbb9e5b5d4c332937d8a0fe84f37f7d43428f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:25:17 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "t030-s62": {
+      "archived_sha256": "45f0efebb8d28ec8ee9a54866dcb67674ea771b585affb995d5ca65ba6e83a86",
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t030-s62"
+      ],
+      "command_sha256": "7de4d15e659b0cf32f56650f493148b393b9c87874d3864ad0e97737bd3ed962",
+      "cpu": 8,
+      "end": "Sun Dec 27 03:47:21 PM UTC 2026",
+      "group": "oat27l",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t030-s62.1",
+      "output_sha256": "45f0efebb8d28ec8ee9a54866dcb67674ea771b585affb995d5ca65ba6e83a86",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:34:32 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "t050-s123": {
+      "archived_sha256": "9533aa9fff8645739b0c8017b2481c49b3cfb98cdab518ca3c450e4d3637e043",
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t050-s123"
+      ],
+      "command_sha256": "ec8e7ec05f1ee301fe441c47884f76877ed351cef44e6e0df17651ac92f65052",
+      "cpu": 8,
+      "end": "Sun Dec 27 04:12:03 PM UTC 2026",
+      "group": "oat27l",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t050-s123.1",
+      "output_sha256": "9533aa9fff8645739b0c8017b2481c49b3cfb98cdab518ca3c450e4d3637e043",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:47:25 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "t050-s62": {
+      "archived_sha256": "e269648b961bd993d1106a9408042842654eecf809f439a387882e1f9e2b99f0",
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t050-s62"
+      ],
+      "command_sha256": "b36ec19470d0a946ecc23297420663a5adce5314314fa3d7f91d48cd1bfaae2c",
+      "cpu": 8,
+      "end": "Sun Dec 27 04:24:29 PM UTC 2026",
+      "group": "oat27l",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t050-s62.1",
+      "output_sha256": "e269648b961bd993d1106a9408042842654eecf809f439a387882e1f9e2b99f0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:12:08 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "t070-s123": {
+      "archived_sha256": "f0a2be60ad8029ead1ffc8222b9241df0514cfcaaf790f244d7a5977fa2e803c",
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t070-s123"
+      ],
+      "command_sha256": "f24ac3d6eb434cb7d77a7fdcc076a6bb37d52113e6029d9240a6f1263da0884b",
+      "cpu": 8,
+      "end": "Sun Dec 27 01:57:11 PM UTC 2026",
+      "group": "oat27l",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t070-s123.1",
+      "output_sha256": "f0a2be60ad8029ead1ffc8222b9241df0514cfcaaf790f244d7a5977fa2e803c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:29:12 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "t070-s62": {
+      "archived_sha256": "b064bdb1364f1f8f7c348b71b3e0b0dc9f761deae6cff510dffc8e96989b0bdd",
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t070-s62"
+      ],
+      "command_sha256": "f1512d179f7344c2b9d23a18002ff014396e8bf48fdd58ddb163bfd91c000a02",
+      "cpu": 8,
+      "end": "Sun Dec 27 02:11:07 PM UTC 2026",
+      "group": "oat27l",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t070-s62.1",
+      "output_sha256": "b064bdb1364f1f8f7c348b71b3e0b0dc9f761deae6cff510dffc8e96989b0bdd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:57:15 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "e1e1403452b32b58d6cbbf1d4101f8504721ac2c510f009784f76f99d55324c4"
+}

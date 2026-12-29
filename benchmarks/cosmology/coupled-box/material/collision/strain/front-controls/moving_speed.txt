@@ -1,0 +1,6 @@
+test_moving_speed (__main__.Front.test_moving_speed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK

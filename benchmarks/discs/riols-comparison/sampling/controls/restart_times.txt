@@ -1,0 +1,6 @@
+test_restart_times (__main__.Sampling.test_restart_times) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

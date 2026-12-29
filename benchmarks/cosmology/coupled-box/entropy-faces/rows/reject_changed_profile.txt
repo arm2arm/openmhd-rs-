@@ -1,0 +1,6 @@
+test_reject_changed_profile (__main__.TestReader.test_reject_changed_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

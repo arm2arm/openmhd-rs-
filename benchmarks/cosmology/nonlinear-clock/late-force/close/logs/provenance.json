@@ -1,0 +1,536 @@
+{
+  "revision": "f894563bf862e96493bc47564950c6bf33116a44",
+  "runs": {
+    "a4-close-0": {
+      "archived_sha256": "928ce893f4eb5b2a41ab59a6fda60dd8ccc5546fc38d53d4a75a0095fb0539c6",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "4",
+        "close-0"
+      ],
+      "command_sha256": "cb3b8c0c985b7c9275d57758aaa953b66e570f8e306a54d64e05a4235e1afa83",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:16:47 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a4-close-0.1",
+      "output_sha256": "928ce893f4eb5b2a41ab59a6fda60dd8ccc5546fc38d53d4a75a0095fb0539c6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a4-close-1": {
+      "archived_sha256": "e7e3bcf479c1a7d90ee0688c81f8055291c4968a13bb90ba33640f3c304712df",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "4",
+        "close-1"
+      ],
+      "command_sha256": "0c102dffe9d71be96427ae81bc766f388415ac0ada95dbb76f6b0a5b1859a08d",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:16:30 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a4-close-1.1",
+      "output_sha256": "e7e3bcf479c1a7d90ee0688c81f8055291c4968a13bb90ba33640f3c304712df",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a4-close-2": {
+      "archived_sha256": "989ad7e9ffbced3a02492d4eeeee925860b4c1da47add4eb7f88f37e138c2152",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "4",
+        "close-2"
+      ],
+      "command_sha256": "548d35e8588e2b2849eea1be176feaf0343dda1687055500b5e5176518d01d7f",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:16:40 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a4-close-2.1",
+      "output_sha256": "989ad7e9ffbced3a02492d4eeeee925860b4c1da47add4eb7f88f37e138c2152",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:49 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a4-close-3": {
+      "archived_sha256": "2b48d80b9c719e8f82d2bee4a9d7a2c6c12d9b670573d51ea4232ae296ed0717",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "4",
+        "close-3"
+      ],
+      "command_sha256": "69cb6bb400e285e19ceb5a09b27de0041c73a096fa0aaeacecc6249459f1e1aa",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:16:36 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a4-close-3.1",
+      "output_sha256": "2b48d80b9c719e8f82d2bee4a9d7a2c6c12d9b670573d51ea4232ae296ed0717",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a4-close-4": {
+      "archived_sha256": "beb35d7243064281cbeadc83ba4a8186ede898bd6c25ec4c1b8f331e42937339",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "4",
+        "close-4"
+      ],
+      "command_sha256": "3a5704589c27a14929959123c20454c466bcb8246188044ce3025a9f347dc940",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:16:35 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a4-close-4.1",
+      "output_sha256": "beb35d7243064281cbeadc83ba4a8186ede898bd6c25ec4c1b8f331e42937339",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a4-dense-0": {
+      "archived_sha256": "7219282a723e939724ec65062314180667a1574d66bf6b05977a6e4728bfd804",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "4",
+        "dense-0"
+      ],
+      "command_sha256": "ff3870b68368fa58f72858ed4abb76b771100c631dddf079fa38b313728e23c6",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:15:06 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a4-dense-0.1",
+      "output_sha256": "7219282a723e939724ec65062314180667a1574d66bf6b05977a6e4728bfd804",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a6-close-0": {
+      "archived_sha256": "24846519715848214974fff761a759c535cc47d632404f3ab5d6518d3a9e3749",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "6",
+        "close-0"
+      ],
+      "command_sha256": "992ea4233c40b87a2854219e023b545d67699c1dd01fb8fe7fc89c36ab8468e9",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:16:28 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a6-close-0.1",
+      "output_sha256": "24846519715848214974fff761a759c535cc47d632404f3ab5d6518d3a9e3749",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a6-close-1": {
+      "archived_sha256": "ab26fcc4a7802de0293499ef3d6752b2e952ec389af34b4921cbbb0011f3fdb3",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "6",
+        "close-1"
+      ],
+      "command_sha256": "54fefaaa702719ccb7088d68c8970d6e54aafb81057b7b917bcca493749f8381",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:16:41 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a6-close-1.1",
+      "output_sha256": "ab26fcc4a7802de0293499ef3d6752b2e952ec389af34b4921cbbb0011f3fdb3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a6-close-2": {
+      "archived_sha256": "e8548a97b6f420e0e666019d3efa4922eec7fd86a245c21655c34cf198e49eb6",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "6",
+        "close-2"
+      ],
+      "command_sha256": "836356e0cd9c7c54823b3f0253421f0350148a42a388a06748fb4672e522826a",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:16:49 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a6-close-2.1",
+      "output_sha256": "e8548a97b6f420e0e666019d3efa4922eec7fd86a245c21655c34cf198e49eb6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:58 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a6-close-3": {
+      "archived_sha256": "2de7d8ce0ffca1728c44536aca3dc1666541aa416992c30ca234c5a45e880545",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "6",
+        "close-3"
+      ],
+      "command_sha256": "c33426bff25a951bc92b454bd60cb4ac76f5746a39b2e530002310c9f97ce918",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:16:37 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a6-close-3.1",
+      "output_sha256": "2de7d8ce0ffca1728c44536aca3dc1666541aa416992c30ca234c5a45e880545",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a6-close-4": {
+      "archived_sha256": "6563c1b37d73c704c9fd5d684a705e46a79cd67b81b6d77f6190bfb5617ae8fc",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "6",
+        "close-4"
+      ],
+      "command_sha256": "aee4544429353ccd7a686c80979493e4e8148b0837030e3d2149a066f7225642",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:16:45 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a6-close-4.1",
+      "output_sha256": "6563c1b37d73c704c9fd5d684a705e46a79cd67b81b6d77f6190bfb5617ae8fc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:55 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "a6-dense-0": {
+      "archived_sha256": "3c6ff8cf1bb6116416ba7c2ae86cc3d833eec9434f4a2626424b93881ff608b1",
+      "args": [
+        "timeout",
+        "900",
+        "python3",
+        "-B",
+        "close_force.py",
+        "6",
+        "dense-0"
+      ],
+      "command_sha256": "2aafe4a5476565ae42c2fa778d232122025eee36605374d210b7a7c380db2146",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:15:20 AM UTC 2026",
+      "group": "closer4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "targets.json": "224b754ecdb18a2842f5a4d421cbc18d337d093394bec74bf59530c7fb981c1a"
+      },
+      "memory": "4Gi",
+      "name": "om26-closer4a7d-a6-dense-0.1",
+      "output_sha256": "3c6ff8cf1bb6116416ba7c2ae86cc3d833eec9434f4a2626424b93881ff608b1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:14:49 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "dense_rank_and_multiple_contacts": {
+      "archived_sha256": "3f56cf529655c97d37bb84b36b5042a4f8c6a8a88a46ad1365a91a82c56cda31",
+      "args": [
+        "python3",
+        "-B",
+        "test_close.py",
+        "Selection.test_dense_rank_and_multiple_contacts",
+        "-v"
+      ],
+      "command_sha256": "052abd49a0b9adf4a6186de5907b4239f2284631b3b8b1bda990fdc178c4ad74",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:10:59 AM UTC 2026",
+      "group": "closeu4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "test_close.py": "800b8ae451475d6aa51fc28f36f0ec4c68ab486589b4f25088655e77453bf378"
+      },
+      "memory": "1Gi",
+      "name": "om26-closeu4a7d-dense-rank-and-multiple-contacts.1",
+      "output_sha256": "3f56cf529655c97d37bb84b36b5042a4f8c6a8a88a46ad1365a91a82c56cda31",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:10:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "split_inventory": {
+      "archived_sha256": "4b5c691c0eff4e5733b855cc6fa9febd8b17927bbe27a1f935473451244f9708",
+      "args": [
+        "python3",
+        "-B",
+        "test_close.py",
+        "Selection.test_split_inventory",
+        "-v"
+      ],
+      "command_sha256": "67dae539131628ff21918516e466dd22245e41cb9b5ae9cbdd9be5ba4f7b98d2",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:11:05 AM UTC 2026",
+      "group": "closeu4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "test_close.py": "800b8ae451475d6aa51fc28f36f0ec4c68ab486589b4f25088655e77453bf378"
+      },
+      "memory": "1Gi",
+      "name": "om26-closeu4a7d-split-inventory.1",
+      "output_sha256": "4b5c691c0eff4e5733b855cc6fa9febd8b17927bbe27a1f935473451244f9708",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:11:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "strict_seam_and_ties": {
+      "archived_sha256": "7524c3c99ebf53b80cab36bdb18dcd489507dd6affa7e9d2b4185d8f1d99553c",
+      "args": [
+        "python3",
+        "-B",
+        "test_close.py",
+        "Selection.test_strict_seam_and_ties",
+        "-v"
+      ],
+      "command_sha256": "22273d4a54d5ec293178a872d6e10c0add3868a8ad92940f30df0a6d292ba856",
+      "cpu": 1,
+      "end": "Sun Dec 27 01:11:02 AM UTC 2026",
+      "group": "closeu4a7d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "close_force.py": "80888362077d530c516ea50ebe74f7992103436f605355d34eb388393b76337d",
+        "ewald.py": "84272d1bfe1d8780fac26481203b71636adbb9204ef7caba63a69dde00960e72",
+        "test_close.py": "800b8ae451475d6aa51fc28f36f0ec4c68ab486589b4f25088655e77453bf378"
+      },
+      "memory": "1Gi",
+      "name": "om26-closeu4a7d-strict-seam-and-ties.1",
+      "output_sha256": "7524c3c99ebf53b80cab36bdb18dcd489507dd6affa7e9d2b4185d8f1d99553c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 01:11:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

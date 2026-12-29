@@ -1,0 +1,40 @@
+{
+  "source": "6916bf12b61fc3e927d682199c9dec8014e4959a",
+  "jobs": {
+    "om-wall-check-6916bf1-preflight.1": {
+      "packet": "6149814c49c2b48213116727eed0fa165bf803b920a32de6c86e37b164ed9f33",
+      "receipt": "Sun Dec 27 09:26:09 AM UTC 2026\nPython 3.11.6\nmax 100000\n2147483648\n98184299c0565aa09806f30ad1a0f8115538391c6a57da26dc5b6c6b4fc8e4c7  reduce.py\n3d70a471a2b9362e6368cc81e5b21a79c634649192bc9452a04ab8dbebe35c90  collect.py\n6c4c3c3540077bd10e4eabff1ad5ba8690c0357852ed48bdd12485ab9ae9fc1b  check_signals.py\n53a2e366ac6278fb57b97dffcd9a9e289146d9f18928a8a178452eb3c35b3a19  incidents.jsonl\n96c43c45438a8eaa8eeb258f81cb674043cd0463653df927520d5cb7e7587bf5  references.jsonl\n8cf4f3f52f2d5c76a5ad0a0fbd962a70348bc173cf3022dbaa56d281f805e406  policy.json\n61a7db9c6c7ba132aea8c6ee92fd56f9b00f5b977e79f29a1897ea860b4338d0  candidate.fields.json\n867d0e72ba0fb69f13e62de75e720b11dabaab7187a825e4e718ec186e427a56  progress\ncomplete\n",
+      "output": "verified preflight\n"
+    },
+    "om-wall-check-6916bf1-archive.1": {
+      "packet": "ff75cc677f93702872cf53118f06b137fdd9a25fe856ea1a7beff04e95ae1233",
+      "receipt": "Sun Dec 27 09:36:20 AM UTC 2026\nPython 3.11.6\nmax 100000\n2147483648\n98184299c0565aa09806f30ad1a0f8115538391c6a57da26dc5b6c6b4fc8e4c7  reduce.py\n3d70a471a2b9362e6368cc81e5b21a79c634649192bc9452a04ab8dbebe35c90  collect.py\n6c4c3c3540077bd10e4eabff1ad5ba8690c0357852ed48bdd12485ab9ae9fc1b  check_signals.py\n53a2e366ac6278fb57b97dffcd9a9e289146d9f18928a8a178452eb3c35b3a19  incidents.jsonl\n96c43c45438a8eaa8eeb258f81cb674043cd0463653df927520d5cb7e7587bf5  references.jsonl\n8cf4f3f52f2d5c76a5ad0a0fbd962a70348bc173cf3022dbaa56d281f805e406  policy.json\n61a7db9c6c7ba132aea8c6ee92fd56f9b00f5b977e79f29a1897ea860b4338d0  candidate.fields.json\ncdc0e59e4976c6a05daa65278212a30f0173749f3216687c3e92f475ac235b35  progress\ncomplete\n",
+      "output": "reference.delta 9.504009E-99\nreference.density 2.555666E-145\nreference.thermal 3.448843E-94\nreference.traction 3.448843E-94\nreference.vacuum 9.504009E-99\nreference.velocity 6.424226E-96\nverified archive\n"
+    },
+    "om-wall-check-6916bf1-small.1": {
+      "packet": "abc180b39cbaacdabb26b59fbce23cf419a2fea75b51ea75b47658b4c3ead719",
+      "receipt": "Sun Dec 27 09:36:31 AM UTC 2026\nPython 3.11.6\nmax 100000\n2147483648\n98184299c0565aa09806f30ad1a0f8115538391c6a57da26dc5b6c6b4fc8e4c7  reduce.py\n3d70a471a2b9362e6368cc81e5b21a79c634649192bc9452a04ab8dbebe35c90  collect.py\n6c4c3c3540077bd10e4eabff1ad5ba8690c0357852ed48bdd12485ab9ae9fc1b  check_signals.py\n53a2e366ac6278fb57b97dffcd9a9e289146d9f18928a8a178452eb3c35b3a19  incidents.jsonl\n96c43c45438a8eaa8eeb258f81cb674043cd0463653df927520d5cb7e7587bf5  references.jsonl\n8cf4f3f52f2d5c76a5ad0a0fbd962a70348bc173cf3022dbaa56d281f805e406  policy.json\n61a7db9c6c7ba132aea8c6ee92fd56f9b00f5b977e79f29a1897ea860b4338d0  candidate.fields.json\nb17d350617d31b4bc047104a4c6062ec3fa13a419f10c9055b06805b285e3302  progress\ncomplete\n",
+      "output": "verified small\n"
+    },
+    "om-wall-check-6916bf1-reversed.1": {
+      "packet": "9626750be8d9c91684fcc560d3624ac791c5b2cedd28bdbb17bb9041a6bd7d9a",
+      "receipt": "Sun Dec 27 09:36:22 AM UTC 2026\nPython 3.11.6\nmax 100000\n2147483648\n98184299c0565aa09806f30ad1a0f8115538391c6a57da26dc5b6c6b4fc8e4c7  reduce.py\n3d70a471a2b9362e6368cc81e5b21a79c634649192bc9452a04ab8dbebe35c90  collect.py\n6c4c3c3540077bd10e4eabff1ad5ba8690c0357852ed48bdd12485ab9ae9fc1b  check_signals.py\n53a2e366ac6278fb57b97dffcd9a9e289146d9f18928a8a178452eb3c35b3a19  incidents.jsonl\n96c43c45438a8eaa8eeb258f81cb674043cd0463653df927520d5cb7e7587bf5  references.jsonl\n8cf4f3f52f2d5c76a5ad0a0fbd962a70348bc173cf3022dbaa56d281f805e406  policy.json\n61a7db9c6c7ba132aea8c6ee92fd56f9b00f5b977e79f29a1897ea860b4338d0  candidate.fields.json\n30d50bfe68c1a179385734b1508f0a72fdee824832af548f97ccee57c5d57910  progress\ncomplete\n",
+      "output": "verified reversed\n"
+    },
+    "om-wall-check-6916bf1-nonzero.1": {
+      "packet": "d3c6290091d29211b65588ed47d6e0e191b9f588c3a3d835dcedf8e0c3d8aaeb",
+      "receipt": "Sun Dec 27 09:36:21 AM UTC 2026\nPython 3.11.6\nmax 100000\n2147483648\n98184299c0565aa09806f30ad1a0f8115538391c6a57da26dc5b6c6b4fc8e4c7  reduce.py\n3d70a471a2b9362e6368cc81e5b21a79c634649192bc9452a04ab8dbebe35c90  collect.py\n6c4c3c3540077bd10e4eabff1ad5ba8690c0357852ed48bdd12485ab9ae9fc1b  check_signals.py\n53a2e366ac6278fb57b97dffcd9a9e289146d9f18928a8a178452eb3c35b3a19  incidents.jsonl\n96c43c45438a8eaa8eeb258f81cb674043cd0463653df927520d5cb7e7587bf5  references.jsonl\n8cf4f3f52f2d5c76a5ad0a0fbd962a70348bc173cf3022dbaa56d281f805e406  policy.json\n61a7db9c6c7ba132aea8c6ee92fd56f9b00f5b977e79f29a1897ea860b4338d0  candidate.fields.json\n940b0b755a1039035cc7b0d76eb0439bf404cfd807bc688e277c90bd9e50f867  progress\ncomplete\n",
+      "output": "verified nonzero\n"
+    },
+    "om-wall-check-6916bf1-low-fan.1": {
+      "packet": "315cce7327a77290cb7d89fdb2f193379fdb0ceda07e65c9d290071b1e5e76ba",
+      "receipt": "Sun Dec 27 09:36:20 AM UTC 2026\nPython 3.11.6\nmax 100000\n2147483648\n98184299c0565aa09806f30ad1a0f8115538391c6a57da26dc5b6c6b4fc8e4c7  reduce.py\n3d70a471a2b9362e6368cc81e5b21a79c634649192bc9452a04ab8dbebe35c90  collect.py\n6c4c3c3540077bd10e4eabff1ad5ba8690c0357852ed48bdd12485ab9ae9fc1b  check_signals.py\n53a2e366ac6278fb57b97dffcd9a9e289146d9f18928a8a178452eb3c35b3a19  incidents.jsonl\n96c43c45438a8eaa8eeb258f81cb674043cd0463653df927520d5cb7e7587bf5  references.jsonl\n8cf4f3f52f2d5c76a5ad0a0fbd962a70348bc173cf3022dbaa56d281f805e406  policy.json\n61a7db9c6c7ba132aea8c6ee92fd56f9b00f5b977e79f29a1897ea860b4338d0  candidate.fields.json\n359830aab1478405d2ef7c1bf322bcc215b7669e5e3a448787d5f544e2ed4612  progress\ncomplete\n",
+      "output": "verified low-fan\n"
+    },
+    "om-wall-check-6916bf1-valid.1": {
+      "packet": "edb364aa3724bcdfafe4c62718c02570145cf80d280598def13ae64543c83163",
+      "receipt": "Sun Dec 27 09:36:24 AM UTC 2026\nPython 3.11.6\nmax 100000\n2147483648\n98184299c0565aa09806f30ad1a0f8115538391c6a57da26dc5b6c6b4fc8e4c7  reduce.py\n3d70a471a2b9362e6368cc81e5b21a79c634649192bc9452a04ab8dbebe35c90  collect.py\n6c4c3c3540077bd10e4eabff1ad5ba8690c0357852ed48bdd12485ab9ae9fc1b  check_signals.py\n53a2e366ac6278fb57b97dffcd9a9e289146d9f18928a8a178452eb3c35b3a19  incidents.jsonl\n96c43c45438a8eaa8eeb258f81cb674043cd0463653df927520d5cb7e7587bf5  references.jsonl\n8cf4f3f52f2d5c76a5ad0a0fbd962a70348bc173cf3022dbaa56d281f805e406  policy.json\n61a7db9c6c7ba132aea8c6ee92fd56f9b00f5b977e79f29a1897ea860b4338d0  candidate.fields.json\n55dec7f877ea4264b39904d9506dc88d47ec3cab28ce1bb284c1c36102b15799  progress\ncomplete\n",
+      "output": "verified valid\n"
+    }
+  }
+}

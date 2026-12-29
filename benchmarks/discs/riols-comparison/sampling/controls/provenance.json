@@ -1,0 +1,197 @@
+{
+  "revision": "fc33d5f1bd0c22d17a8b1c6ef7cfa3f8209c59cf",
+  "runs": {
+    "centroid_contrasts": {
+      "archived_sha256": "3bfaa8c865b9456837948c3672a3eba66f3fa8faa37c988d1534da72c7572c85",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_centroid_contrasts",
+        "-v"
+      ],
+      "command_sha256": "c91833d8e10a4d9e512d7f94bbb9a699d05d1b31a640f53ff072fc824970573f",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:17:52 AM UTC 2026",
+      "group": "smp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "577751d8db8e65fbcf8abb0bfc640e3d760ad962ae9f6f4dc5215d5c4402d2b4",
+        "test_sampling.py": "4d9c0e798f168c1dc1ac4dc00a63f5289e73b8ad1bb513fdb29673a19c24a4a9"
+      },
+      "memory": "1Gi",
+      "name": "om26-smp27p-centroid-contrasts.1",
+      "output_sha256": "3bfaa8c865b9456837948c3672a3eba66f3fa8faa37c988d1534da72c7572c85",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:17:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "map_contract": {
+      "archived_sha256": "93d6a75f677f302ef452e478e5be39f0a6c01fb5bbdff6c2b63bf14baa51ab46",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_map_contract",
+        "-v"
+      ],
+      "command_sha256": "f8c9d0e8f6056924c5064e6b7cd84c77575272fddde0482bd56c7323d360faa3",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:17:43 AM UTC 2026",
+      "group": "smp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "577751d8db8e65fbcf8abb0bfc640e3d760ad962ae9f6f4dc5215d5c4402d2b4",
+        "test_sampling.py": "4d9c0e798f168c1dc1ac4dc00a63f5289e73b8ad1bb513fdb29673a19c24a4a9"
+      },
+      "memory": "1Gi",
+      "name": "om26-smp27p-map-contract.1",
+      "output_sha256": "93d6a75f677f302ef452e478e5be39f0a6c01fb5bbdff6c2b63bf14baa51ab46",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:17:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "map_moments": {
+      "archived_sha256": "4b3947b1f21823f951b74b6679a11c29ff0a78fd21f288619a347c66e6fdee0e",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_map_moments",
+        "-v"
+      ],
+      "command_sha256": "c7b28600cfb4c1fb93a7f71d5f201d726b128651550a4419e72b5028cf1ebd4b",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:17:49 AM UTC 2026",
+      "group": "smp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "577751d8db8e65fbcf8abb0bfc640e3d760ad962ae9f6f4dc5215d5c4402d2b4",
+        "test_sampling.py": "4d9c0e798f168c1dc1ac4dc00a63f5289e73b8ad1bb513fdb29673a19c24a4a9"
+      },
+      "memory": "1Gi",
+      "name": "om26-smp27p-map-moments.1",
+      "output_sha256": "4b3947b1f21823f951b74b6679a11c29ff0a78fd21f288619a347c66e6fdee0e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:17:49 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "picture_times": {
+      "archived_sha256": "cf15d19c3293a6238706cf64fcb4bca6be3a59a5f1db9110ca18b186c45caad5",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_picture_times",
+        "-v"
+      ],
+      "command_sha256": "eb4131ac7295f036e85689c09faffad310e71dac6c148d88c25594f8074a2de6",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:17:45 AM UTC 2026",
+      "group": "smp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "577751d8db8e65fbcf8abb0bfc640e3d760ad962ae9f6f4dc5215d5c4402d2b4",
+        "test_sampling.py": "4d9c0e798f168c1dc1ac4dc00a63f5289e73b8ad1bb513fdb29673a19c24a4a9"
+      },
+      "memory": "1Gi",
+      "name": "om26-smp27p-picture-times.1",
+      "output_sha256": "cf15d19c3293a6238706cf64fcb4bca6be3a59a5f1db9110ca18b186c45caad5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:17:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "restart_times": {
+      "archived_sha256": "8eba01ed0f709556185922f31ffdd35e84bf2b8b3a6beb381bcf2ec49686d696",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_restart_times",
+        "-v"
+      ],
+      "command_sha256": "9e9f0a7c4c6ab54c9103805b16f39fe53ccf97d792e0c1ca4fbd8897a930f8fc",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:17:38 AM UTC 2026",
+      "group": "smp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "577751d8db8e65fbcf8abb0bfc640e3d760ad962ae9f6f4dc5215d5c4402d2b4",
+        "test_sampling.py": "4d9c0e798f168c1dc1ac4dc00a63f5289e73b8ad1bb513fdb29673a19c24a4a9"
+      },
+      "memory": "1Gi",
+      "name": "om26-smp27p-restart-times.1",
+      "output_sha256": "8eba01ed0f709556185922f31ffdd35e84bf2b8b3a6beb381bcf2ec49686d696",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:17:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "weighted_heights": {
+      "archived_sha256": "2d4cda13f486a5a7829cf2fac96ceab830739531d79989bf8abfdb4647683b9f",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_weighted_heights",
+        "-v"
+      ],
+      "command_sha256": "d760538cd7fd3b46c4bcd6a34883acf5ccea2c6fca2d8a6ebfe7b0ccd425d161",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:17:40 AM UTC 2026",
+      "group": "smp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "577751d8db8e65fbcf8abb0bfc640e3d760ad962ae9f6f4dc5215d5c4402d2b4",
+        "test_sampling.py": "4d9c0e798f168c1dc1ac4dc00a63f5289e73b8ad1bb513fdb29673a19c24a4a9"
+      },
+      "memory": "1Gi",
+      "name": "om26-smp27p-weighted-heights.1",
+      "output_sha256": "2d4cda13f486a5a7829cf2fac96ceab830739531d79989bf8abfdb4647683b9f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:17:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+test_corrector_only (__main__.Induction.test_corrector_only) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

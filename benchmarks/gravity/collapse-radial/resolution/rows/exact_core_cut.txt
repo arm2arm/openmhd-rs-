@@ -1,0 +1,6 @@
+test_exact_core_cut (__main__.Profiles.test_exact_core_cut) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

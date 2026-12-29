@@ -28,6 +28,8 @@ jobs:
       - run: python3 -m unittest discover -s .github/scripts
       - name: Regenerate published tables from committed rows
         run: python3 -B benchmarks/replay_tables.py
+      - name: Check the paired wind ledger and the change of rank count
+        run: python3 -B benchmarks/galaxy/wind-restart/check.py --evidence benchmarks/galaxy/wind-restart/evidence.json
       - name: Verify the development tables against the archived graph and usage counters
         run: python3 -B paper/final/data/update_record.py --check
       - name: Reject incomplete wave histories and mismatched checkpoints
@@ -295,6 +297,16 @@ jobs:
         run: |
           cd benchmarks/discs/magnetic-disc
           python3 -B audit.py
+          python3 -B heat.py
+          python3 -B modes.py
+          python3 -B tables.py paper | diff -u ../../../paper/final/data/mri-transport.tex -
+          python3 -B test_check.py
+      - name: Replay stratified gravity, walls, magnetic support, MRI and cooling
+        run: |
+          cd benchmarks/discs/stratified-magnetic
+          python3 -B refinement.py
+          python3 -B controls.py
+          python3 -B check.py
           python3 -B test_check.py
       - name: Replay the other archived evidence
         run: python3 -B benchmarks/replay_archives.py

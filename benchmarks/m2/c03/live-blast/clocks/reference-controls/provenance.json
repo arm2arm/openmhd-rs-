@@ -1,0 +1,197 @@
+{
+  "revision": "f7427d053059629e640f6d60bf2f31f700d88999",
+  "runs": {
+    "budget": {
+      "archived_sha256": "1dc918ca1768216c4e15e8a2772eb17c239034ae9ce04f99696eabb01fd0762f",
+      "args": [
+        "python3",
+        "-B",
+        "test_references.py",
+        "References.test_budget",
+        "-v"
+      ],
+      "command_sha256": "8f4d40b00b3db73220d3942650ebc49231d80ca92b4990a57202e8832a08cc57",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:41 AM UTC 2026",
+      "group": "hbl27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "references.py": "3653c3485138daa05f96ad4a4e708ecdf2cfc389ee80275281efd5d823f4ddc4",
+        "test_references.py": "ddd3dc080855d8c773609d16e6918c695fbca2eeaaff263ebbf9a3168e0ee589"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27c-budget.1",
+      "output_sha256": "1dc918ca1768216c4e15e8a2772eb17c239034ae9ce04f99696eabb01fd0762f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "inventory": {
+      "archived_sha256": "4e43740535b260c595a1fcac5034dd36c0f94bf9cdd32bef5de7618f82d39b38",
+      "args": [
+        "python3",
+        "-B",
+        "test_references.py",
+        "References.test_inventory",
+        "-v"
+      ],
+      "command_sha256": "63689ce8be3394cfa76ec0e96730fe3ae6ec43e13a099db8923e32509b164da0",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:43 AM UTC 2026",
+      "group": "hbl27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "references.py": "3653c3485138daa05f96ad4a4e708ecdf2cfc389ee80275281efd5d823f4ddc4",
+        "test_references.py": "ddd3dc080855d8c773609d16e6918c695fbca2eeaaff263ebbf9a3168e0ee589"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27c-inventory.1",
+      "output_sha256": "4e43740535b260c595a1fcac5034dd36c0f94bf9cdd32bef5de7618f82d39b38",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "members": {
+      "archived_sha256": "469a6d00e41f9629cb852e46f54b81740354864307f56e242422e541ff3728eb",
+      "args": [
+        "python3",
+        "-B",
+        "test_references.py",
+        "References.test_members",
+        "-v"
+      ],
+      "command_sha256": "66beb08e923827ebd219d051908724510afeeb88f2daf4b0cff9ec5a34169372",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:38 AM UTC 2026",
+      "group": "hbl27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "references.py": "3653c3485138daa05f96ad4a4e708ecdf2cfc389ee80275281efd5d823f4ddc4",
+        "test_references.py": "ddd3dc080855d8c773609d16e6918c695fbca2eeaaff263ebbf9a3168e0ee589"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27c-members.1",
+      "output_sha256": "469a6d00e41f9629cb852e46f54b81740354864307f56e242422e541ff3728eb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "motion": {
+      "archived_sha256": "0aa61ae2b3be7fa7a1e532e699dc21b5f5843e1e7906d42fdab75bd291d4d120",
+      "args": [
+        "python3",
+        "-B",
+        "test_references.py",
+        "References.test_motion",
+        "-v"
+      ],
+      "command_sha256": "4e9ce22cfd557406d9eb4014df596bbf6f2ab3d6043d36aa87b9c3d90ba089e5",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:06:01 AM UTC 2026",
+      "group": "hbl27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "references.py": "3653c3485138daa05f96ad4a4e708ecdf2cfc389ee80275281efd5d823f4ddc4",
+        "test_references.py": "ddd3dc080855d8c773609d16e6918c695fbca2eeaaff263ebbf9a3168e0ee589"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27c-motion.1",
+      "output_sha256": "0aa61ae2b3be7fa7a1e532e699dc21b5f5843e1e7906d42fdab75bd291d4d120",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:06:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "tables": {
+      "archived_sha256": "18d645a9edff9178a8e1b3e42d56771f8cc21f90c1ac936af40274889e20249f",
+      "args": [
+        "python3",
+        "-B",
+        "test_references.py",
+        "References.test_tables",
+        "-v"
+      ],
+      "command_sha256": "626c3084e8852282b729ab01c3bbd849b987bfe3a2f3b8921f10c3088bb8a959",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:44 AM UTC 2026",
+      "group": "hbl27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "references.py": "3653c3485138daa05f96ad4a4e708ecdf2cfc389ee80275281efd5d823f4ddc4",
+        "test_references.py": "ddd3dc080855d8c773609d16e6918c695fbca2eeaaff263ebbf9a3168e0ee589"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27c-tables.1",
+      "output_sha256": "18d645a9edff9178a8e1b3e42d56771f8cc21f90c1ac936af40274889e20249f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "triangle": {
+      "archived_sha256": "420420c950465781a856771c41ba715adce25b75696b4e56bbcd408382b02e15",
+      "args": [
+        "python3",
+        "-B",
+        "test_references.py",
+        "References.test_triangle",
+        "-v"
+      ],
+      "command_sha256": "bd7a6d4d97f001205d0e8ead887c0ff49b05502fda616d66c1957a193af0fc41",
+      "cpu": 1,
+      "end": "Sun Dec 27 11:05:39 AM UTC 2026",
+      "group": "hbl27c",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "references.py": "3653c3485138daa05f96ad4a4e708ecdf2cfc389ee80275281efd5d823f4ddc4",
+        "test_references.py": "ddd3dc080855d8c773609d16e6918c695fbca2eeaaff263ebbf9a3168e0ee589"
+      },
+      "memory": "1Gi",
+      "name": "om26-hbl27c-triangle.1",
+      "output_sha256": "420420c950465781a856771c41ba715adce25b75696b4e56bbcd408382b02e15",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 11:05:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

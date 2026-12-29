@@ -1,0 +1,6 @@
+test_ratio_comparison (__main__.Spin.test_ratio_comparison) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

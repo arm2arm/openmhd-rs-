@@ -1,0 +1,6 @@
+test_initial_bytes (__main__.Compare.test_initial_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

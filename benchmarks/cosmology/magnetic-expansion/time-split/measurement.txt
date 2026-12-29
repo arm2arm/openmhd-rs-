@@ -1,0 +1,255 @@
+{
+  "revision": "053358300297ab2c4a4fd7ad478c8bce1f32b3e9",
+  "original_ladder": [
+    true,
+    false
+  ],
+  "fixed_width_pairs": [
+    false,
+    true
+  ],
+  "waves": {
+    "alfven_8": {
+      "n": 8,
+      "side": 4,
+      "intervals": 16,
+      "max_interval_clock_error": 1.304512053934559e-15,
+      "measured_joint": 0.0003577241159727993,
+      "remaining_joint": 0.00042813232189630227,
+      "q": {
+        "measured": -0.00016029642967458293,
+        "freeze": 1.0142630436731191e-05,
+        "heun_increment": -1.020375926104428e-05,
+        "time": -6.112882431309006e-08,
+        "remaining": -0.00016023530085026983,
+        "quadrature": -2.2393799862533523e-10,
+        "outside": 6.447323249524105e-09,
+        "remaining_rms": 0.00016023530098013548,
+        "measured_rms": 0.00016029642980439906,
+        "cancellation_ratio": 1.0
+      },
+      "field": {
+        "measured": -0.00031979930822583505,
+        "freeze": 8.390077764851488e-08,
+        "heun_increment": 7.713307929381394e-05,
+        "time": 7.721698007146246e-05,
+        "remaining": -0.00039701628829729753,
+        "quadrature": -8.526429333642764e-10,
+        "outside": 1.4072472550591981e-08,
+        "remaining_rms": 0.0003970162885476166,
+        "measured_rms": 0.00031979930853659477,
+        "cancellation_ratio": 0.6743502186716299
+      }
+    },
+    "alfven_16": {
+      "n": 16,
+      "side": 4,
+      "intervals": 32,
+      "max_interval_clock_error": 1.0061396160665481e-15,
+      "measured_joint": 1.237031473060156e-06,
+      "remaining_joint": 1.9246038719351844e-05,
+      "q": {
+        "measured": 1.2347128776923364e-06,
+        "freeze": 2.5356180953190917e-06,
+        "heun_increment": -2.6090443652552765e-06,
+        "time": -7.342626993618497e-08,
+        "remaining": 1.3081391476285214e-06,
+        "quadrature": -9.249611556773575e-10,
+        "outside": 1.697987201249717e-08,
+        "remaining_rms": 1.3082496708063696e-06,
+        "measured_rms": 1.2348299728893815e-06,
+        "cancellation_ratio": 0.8937056921045202
+      },
+      "field": {
+        "measured": 4.742715103900676e-08,
+        "freeze": 2.0927150530998543e-08,
+        "heun_increment": 1.922793996517956e-05,
+        "time": 1.9248867115710556e-05,
+        "remaining": -1.9201439964671548e-05,
+        "quadrature": 3.85609600684506e-10,
+        "outside": 5.65006198633918e-08,
+        "remaining_rms": 1.9201523095463688e-05,
+        "measured_rms": 7.376858000116584e-08,
+        "cancellation_ratio": 0.0012334661187453758
+      }
+    },
+    "alfven_32": {
+      "n": 32,
+      "side": 4,
+      "intervals": 64,
+      "max_interval_clock_error": 9.992007221626409e-16,
+      "measured_joint": 1.7952189785350606e-05,
+      "remaining_joint": 2.2745412220411356e-05,
+      "q": {
+        "measured": 1.5202407128715126e-06,
+        "freeze": 6.339020531760981e-07,
+        "heun_increment": -6.594914680358333e-07,
+        "time": -2.558941485973516e-08,
+        "remaining": 1.5458301277312478e-06,
+        "quadrature": -2.664137921942379e-10,
+        "outside": 2.93648388651596e-08,
+        "remaining_rms": 1.5461090351393369e-06,
+        "measured_rms": 1.5205243141133817e-06,
+        "cancellation_ratio": 0.9674314666883385
+      },
+      "field": {
+        "measured": -1.7887517975085153e-05,
+        "freeze": 5.228783543664198e-09,
+        "heun_increment": 4.799928256394349e-06,
+        "time": 4.8051570399380135e-06,
+        "remaining": -2.2692675015023165e-05,
+        "quadrature": 2.535929676158155e-10,
+        "outside": 7.631858314218274e-08,
+        "remaining_rms": 2.2692803351016348e-05,
+        "measured_rms": 1.7887680785933e-05,
+        "cancellation_ratio": 0.6505064813594232
+      }
+    },
+    "alfven_16_half_step": {
+      "n": 16,
+      "side": 4,
+      "intervals": 64,
+      "max_interval_clock_error": 9.992007221626409e-16,
+      "measured_joint": 1.4447756761349719e-05,
+      "remaining_joint": 1.9240379562266402e-05,
+      "q": {
+        "measured": 1.2822099898494706e-06,
+        "freeze": 6.339020522065351e-07,
+        "heun_increment": -6.594914678308216e-07,
+        "time": -2.5589415624286475e-08,
+        "remaining": 1.307799405473757e-06,
+        "quadrature": -3.809310289843949e-10,
+        "outside": 2.007454410122646e-08,
+        "remaining_rms": 1.3079535226401714e-06,
+        "measured_rms": 1.2823671824010082e-06,
+        "cancellation_ratio": 0.961617473884004
+      },
+      "field": {
+        "measured": -1.4390655510072337e-05,
+        "freeze": 5.228783224869696e-09,
+        "heun_increment": 4.7999282565179145e-06,
+        "time": 4.805157039742784e-06,
+        "remaining": -1.919581254981512e-05,
+        "quadrature": 8.523271695367937e-11,
+        "outside": 4.736905938973174e-08,
+        "remaining_rms": 1.9195870995677477e-05,
+        "measured_rms": 1.4390733471391492e-05,
+        "cancellation_ratio": 0.5995864232223883
+      }
+    },
+    "alfven_32_wide": {
+      "n": 32,
+      "side": 8,
+      "intervals": 64,
+      "max_interval_clock_error": 9.992007221626409e-16,
+      "measured_joint": 9.058878536952145e-07,
+      "remaining_joint": 3.945401471910733e-06,
+      "q": {
+        "measured": 2.4390571628822365e-07,
+        "freeze": 6.339020531760981e-07,
+        "heun_increment": -6.594914680358333e-07,
+        "time": -2.558941485973516e-08,
+        "remaining": 2.694951311479588e-07,
+        "quadrature": -2.32308853884626e-10,
+        "outside": 2.9732231243823865e-08,
+        "remaining_rms": 2.7113038423348154e-07,
+        "measured_rms": 2.4571133058980254e-07,
+        "cancellation_ratio": 0.8265621483338003
+      },
+      "field": {
+        "measured": 8.695982009742167e-07,
+        "freeze": 5.228783543664198e-09,
+        "heun_increment": 4.799928256394349e-06,
+        "time": 4.8051570399380135e-06,
+        "remaining": -3.9355588389637965e-06,
+        "quadrature": 3.6772737344201046e-10,
+        "outside": 6.369912975304862e-08,
+        "remaining_rms": 3.936074324666746e-06,
+        "measured_rms": 8.719281767968685e-07,
+        "cancellation_ratio": 0.09948821275305812
+      }
+    },
+    "alfven_32_wide_half_step": {
+      "n": 32,
+      "side": 8,
+      "intervals": 128,
+      "max_interval_clock_error": 1.124100812432971e-15,
+      "measured_joint": 2.7475570697097134e-06,
+      "remaining_joint": 3.944502721603754e-06,
+      "q": {
+        "measured": 2.612499712368476e-07,
+        "freeze": 1.5847536165835104e-07,
+        "heun_increment": -1.657746237575988e-07,
+        "time": -7.2992620992477625e-09,
+        "remaining": 2.6854923333609534e-07,
+        "quadrature": -9.038150058699882e-11,
+        "outside": 2.258514062279914e-08,
+        "remaining_rms": 2.694972865747851e-07,
+        "measured_rms": 2.622244157530358e-07,
+        "cancellation_ratio": 0.9470777457913767
+      },
+      "field": {
+        "measured": -2.734596342813195e-06,
+        "freeze": 1.3070111177753412e-09,
+        "heun_increment": 1.1990911675773816e-06,
+        "time": 1.200398178695157e-06,
+        "remaining": -3.934994521508352e-06,
+        "quadrature": -1.438952434820923e-10,
+        "outside": 4.786468700059156e-08,
+        "remaining_rms": 3.9352856228320015e-06,
+        "measured_rms": 2.735015211492398e-06,
+        "cancellation_ratio": 0.5324999474148931
+      }
+    }
+  },
+  "signed_differences": {
+    "clock_16": {
+      "q": {
+        "measured": -4.749711215713422e-08,
+        "time": -4.78368543118985e-08,
+        "remaining": 3.3974215476433344e-10
+      },
+      "field": {
+        "measured": 1.4438082661111344e-05,
+        "time": 1.4443710075967772e-05,
+        "remaining": -5.627414856428363e-09
+      }
+    },
+    "clock_32_wide": {
+      "q": {
+        "measured": -1.7344254948623956e-08,
+        "time": -1.8290152760487398e-08,
+        "remaining": 9.45897811863462e-10
+      },
+      "field": {
+        "measured": 3.6041945437874115e-06,
+        "time": 3.6047588612428566e-06,
+        "remaining": -5.643174554442054e-10
+      }
+    },
+    "width_32": {
+      "q": {
+        "measured": 1.276334996583289e-06,
+        "time": 0.0,
+        "remaining": 1.276334996583289e-06
+      },
+      "field": {
+        "measured": -1.875711617605937e-05,
+        "time": 0.0,
+        "remaining": -1.875711617605937e-05
+      }
+    },
+    "resolution_at_64": {
+      "q": {
+        "measured": 1.038304273561247e-06,
+        "time": -7.645513140703999e-16,
+        "remaining": 1.0383042743257982e-06
+      },
+      "field": {
+        "measured": -1.5260253711046553e-05,
+        "time": -1.9522923588085467e-16,
+        "remaining": -1.5260253710851325e-05
+      }
+    }
+  }
+}

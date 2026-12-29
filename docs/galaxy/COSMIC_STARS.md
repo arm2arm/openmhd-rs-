@@ -1,0 +1,118 @@
+# Star formation in the expanding gas box
+
+This is an opt-in, nonmagnetic, single-process experiment on a shared gravity
+clock. Use the existing `gas` and `dark` modes for the source-free controls.
+The [G3 one-cell results](../../benchmarks/g3/one-zone/README.md) and
+[nonradiative boxes](../../benchmarks/cosmology/gas-box/README.md) have separate
+validation records. Neither establishes the accuracy of this coupling.
+
+## Running a case
+
+The following example is a short source test for a REANA job. The 4³ gas
+cells start with 60% of their mass in clouds, 0.1% passive metals and live,
+offset dark matter at a = 0.01. The mean mass matches the background. The
+prepared clouds at this epoch are artificial.
+
+```sh
+cargo run --release --locked -p galaxy-sim --example cosmic-box -- \
+  stars-zero-uv --dense 4 0.0100001 1 dense-out 0.678 1e-12 17
+```
+
+For the 128³ input catalogue, replace `--dense 4` by `START.csv GROUP` as
+in [the gas box](../../crates/galaxy-sim/examples/cosmic-box.rs). That path
+starts at a = 1/64 with no clouds or stars. A coarse box may form none.
+The remaining arguments are end scale factor (at most one), wall hours,
+output directory, dimensionless h, target particle mass in 10¹⁰ solar
+masses/h, and an unsigned 64-bit seed. Its little-endian bytes start the
+32-byte G3 key, with the remaining bytes zero. The tiny example target
+forces draws when the expected mass exceeds the target. It is not a
+recommended stellar mass resolution.
+
+To enable [kinetic feedback](KINETIC_WINDS.md), append both
+`--wind-fraction 0.25 --wind-loading 2` and use a separate output directory.
+These example settings reserve 25% of the smooth supernova energy. G3 uses
+the reduced thermal energy for cooling, pressure and the threshold. Only
+cells with a new positive smooth source can contribute their reserve to
+a pair at this step. Both neighbours continue to interact with the gas.
+
+To include one central black hole, append
+`--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H`. See [the K08 source and
+restart rules](COSMIC_BLACK_HOLE.md) before choosing the dark tracer and
+stellar aperture. The two options can be combined.
+
+## Source and clock
+
+The first-order split applies [G3's finite source and random star
+law](../../benchmarks/g3/one-zone/PROTOCOL.md#amendment-1-24-december-2026-star-particles-and-cold-gas)
+after the closing gravity kick. The fixed physical threshold uses G3's
+ionized 10⁴ K convention calibrated at z = 0. The primordial H/He rates use
+the endpoint microwave background at z = 1/a − 1 and **zero ultraviolet
+radiation at every redshift**. The cold extension to 0.01 K is enabled.
+Temperatures above 10⁸ K (10¹⁰ K with K08) or out-of-range metal fractions (outside 0–2%)
+can reject the step. There is no molecular or metal cooling, self-shielding,
+delayed return or magnetic field.
+
+For Mpc/h, 10¹⁰ solar masses/h and km/s, the SI conversion factors are
+L = 1000 × `system::LENGTH` / h, M = `system::MASS` / h and V = 1000.
+This uses the nominal solar GM and SI G of the galaxy solver while retaining
+the gas box's historical gravity constant in its own units. Each source sees
+the physical volume (aL)³ times the comoving volume, mass M times the stored
+mass, and thermal energy MV²/a² times the stored heat. Velocity u represents
+peculiar velocity Vu/a. Physical seconds elapsed since enabling sources
+accumulate from (L/V) ∫ d ln(a)/H(a) using eight-point Gauss–Legendre
+quadrature. The source duration excludes any rejected trials.
+
+The gas advects metal and cold masses. Smooth formation, immediate recycling,
+supernova heating and newly produced metals follow the integrated G3 solution.
+Only a sampled birth removes mass. It inherits the endpoint cell velocity and
+wrapped centroid, taking proportional metals and heat. The gas retains the
+deferred work tracer and resets entropy to its updated heat. The entire
+trial, including the refreshed TreePM field and hydro step limit, commits
+together. Stars participate in all subsequent kicks, drifts and gravity
+solves. Rebuilding the mesh for rollback and measuring binding energy before
+and after births make this a small-box implementation.
+
+## Records and restart
+
+- `sources.tsv` gives the expected **locked** SFR in solar masses per physical
+  year, expected and drawn masses per step and instantaneous gas inventories.
+  From `formed` on, the columns are cumulative. Mass is in box units, stellar
+  momentum is the sum of peculiar birth momenta in box mass × km/s and
+  energies are in box mass × (km/s)². The final two columns sum the signed
+  scaled changes a² (supernovae + heating − cooling − stellar heat) and
+  a (W after transfers − W before transfers). Subtract both when comparing
+  thermal + kinetic + deferred work + `released` with its initial value.
+  When enabled, also subtract `scaled_wind` from `winds.tsv` and
+  `scaled_exchange` from `holes.tsv`.
+- `births.tsv` gives each star's ID, parent, step, activation epoch, elapsed
+  seconds, mass, metal mass, removed heat, comoving position and velocity u.
+  Gas, dark matter and stars occupy consecutive disjoint ranges of namespace
+  zero. Each cell keeps its original index. Sorting, adaptation and distributed
+  layouts are unsupported. The accepted step number and cell ID key each draw.
+- `Universe::sources()` exposes both budgets and `expected_by_cell` in box
+  mass units, including cells that drew no particle. This is the mass used
+  for per-cell credit.
+- With winds, `winds.tsv` records the fraction, target loading, cumulative
+  earned and spent energy, current reserve in joules, event count and total
+  mass kicked in kg. Only spending changes the gas kinetic energy. For the
+  scaled energy check subtract `scaled_wind` as well as the two source
+  changes above. It accumulates a² times each debit divided by MV² at the
+  epoch of the kick, even if some energy was reserved at an earlier epoch.
+  An event mass is independent of whether the gas ever leaves a galaxy.
+- `restart.bin` and the epoch files use the versioned, SHA-256 checked
+  `C3star01` format for stars alone, `C3wind01` with winds or `C3k08v01`
+  with a BH and optional winds. Both wind modes preserve cell reserves and
+  cumulative debits. Repeat the command with the same settings and directory
+  to resume, optionally increasing the end epoch. The reader checks the
+  cosmology, accuracy, seed, units, target mass and calibration. It restores
+  the two budgets, per-cell expectations, counters, gas and both particle
+  catalogues, then rebuilds geometry and gravity at the common endpoint.
+  Legacy source-free files keep their own format. Histories append, so use
+  a fresh output directory for an independent run.
+
+The [integration tests](../../crates/galaxy-sim/tests/cosmic_stars.rs) cover
+the physical-unit reference, sampled and unsampled transfers, gravity,
+rollback, replay, unsupported inputs, driver output and work in physical
+units. The ten source cases passed separately on REANA at `9b90566a`.
+The dense fixture exercises the interface. A resolved galaxy-formation
+comparison still requires the [C1 and C2 checks](../ROADMAP.md#c3--galaxy-formation-in-large-scale-structure).

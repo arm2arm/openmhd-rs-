@@ -1,6 +1,6 @@
 //! A piece of a gas disc that cools and stirs itself with its own gravity.
 //!
-//! `disc CELLS WIDTH BETA END HOURS FOLDER [STOKES RATIO]`
+//! `disc CELLS WIDTH BETA END HOURS FOLDER [STOKES RATIO [--dust-flux]]`
 //!
 //! Units: the surface density, the first speed of sound and the angular velocity Ω are
 //! 1, and Q = 1 at the start. The box is `WIDTH` wide in x and y and 6 high, with closed
@@ -9,10 +9,16 @@
 //!
 //! With `STOKES`, dust of `RATIO` times the mass of the gas is mixed in. Its stopping
 //! time is `STOKES` / Ω in the middle plane at the start (Epstein drag).
+//! Append `--dust-flux` to record the vertical moments of the grains in
+//! `dust-NNNNNNNN.tsv` at each new history row. The volume-weighted
+//! velocity requires positive dust mass in every cell.
 //!
 //! The run goes on from `FOLDER/restart.bin` if that exists, and stops after `HOURS`.
 //! `FOLDER/history.tsv` gets a row every 0.1 / Ω, and `FOLDER/snap-NNNN.bin` holds the
 //! cells every 2 / Ω as 4-byte numbers.
+
+#[path = "disc/dust_flux.rs"]
+mod dust_flux;
 
 use galaxy_sim::{
     disc::{Cooling, DiscBox, Limits, Orbit, Physics, Profile, random},
@@ -125,11 +131,7 @@ fn start(
             (ratio * density, velocity)
         })
     });
-    let disc = DiscBox::new(ORBIT, limits, physics, gas)?;
-    Ok(match grains {
-        Some(grains) => disc.with_dust(grains)?,
-        None => disc,
-    })
+    Ok(DiscBox::from_fluids(ORBIT, limits, physics, gas, grains)?)
 }
 
 /// Means over the box.
@@ -260,12 +262,8 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
     let writes = peers::current().is_none_or(|peers| peers.rank() == 0);
     let ([cells, wide, beta, end, hours, folder], rest) = args
         .split_first_chunk()
-        .ok_or("usage: disc CELLS WIDTH BETA END HOURS FOLDER [STOKES RATIO]")?;
-    let dust = match rest {
-        [] => None,
-        [stokes, ratio] => Some((stokes.parse()?, ratio.parse()?)),
-        _ => return Err("the dust needs STOKES and RATIO".into()),
-    };
+        .ok_or("usage: disc CELLS WIDTH BETA END HOURS FOLDER [STOKES RATIO [--dust-flux]]")?;
+    let dust_flux::Options { dust, flux } = dust_flux::options(rest)?;
     let (end, hours): (f64, f64) = (end.parse()?, hours.parse()?);
     let clock = Instant::now();
     let folder = Path::new(folder);
@@ -301,6 +299,9 @@ pub fn run(args: &[String]) -> Result<(), Box<dyn Error>> {
         }
         disc.unite()?;
         if row > first || !resumed {
+            if flux {
+                dust_flux::record(&disc, folder, row)?;
+            }
             let m = means(&disc);
             writeln!(
                 rows,

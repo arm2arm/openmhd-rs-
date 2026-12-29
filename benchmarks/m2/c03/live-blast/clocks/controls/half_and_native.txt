@@ -1,0 +1,6 @@
+test_half_and_native (__main__.Clocks.test_half_and_native) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

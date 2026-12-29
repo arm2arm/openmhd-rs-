@@ -1,0 +1,448 @@
+//! Frame zero only. The test binary has no option to advance this state.
+use super::{GradedError, MAX_ATMOSPHERE, columns_then_fill, fill_with, volume_envelope};
+use crate::{
+    gas::{Conserved, Gas, Motion},
+    magnetic::{
+        Potential, Toroidal,
+        resolution::{
+            compare, locations,
+            support::{Support, survey},
+        },
+        tesla,
+    },
+    models::{Counts, Galaxy, assemble_with, layered_barred_disc},
+    system::{Body, Settings, Stars, System, wind::Wind},
+    vector::{Vec3, dot},
+    voronoi::{Domain, WALL},
+};
+use sha2::{Digest, Sha256};
+
+const SEED: [u8; 32] = *b"openmhd-rs galaxy 24 December 26";
+const DISC: usize = 2_181_464;
+const TOTAL: usize = DISC + 403_775;
+const BODIES: usize = 1_275_000;
+const CENTRED_BODIES: &str = "8d52ab3d96039b1982f536bf87d4eeedcc348fdbbc6b13b0c7c10cf336251867";
+const PLACED_BODIES: &str = "dd994e2e691df5f43c1553c71726c80355e0b361838e4f232a9f4771dc72e34f";
+const CENTRED_GAS: &str = "5e9a8dcef111a2ec266bf0e64b4317a837472c71d153d11844f4cf50377efdfd";
+const ATMOSPHERE: &str = "183fd8efadcd860228713e217ee22bdb84e451bb5f3a642e15fb327bc993d6b3";
+
+/// How the surroundings of the same gas disc are filled.
+#[derive(Clone, Copy, PartialEq)]
+enum Around {
+    /// The rejected start. The random fill begins at the surface of the gas.
+    Volume,
+    /// The gas columns go on through the atmosphere until their cells are cubic.
+    Columns,
+}
+
+fn values(hash: &mut Sha256, data: impl IntoIterator<Item = f64>) {
+    for x in data {
+        hash.update(x.to_le_bytes());
+    }
+}
+
+fn finish(hash: Sha256) -> String {
+    format!("{:x}", hash.finalize())
+}
+
+fn bodies_hash(bodies: &[Body]) -> String {
+    assert_eq!(bodies.len(), BODIES);
+    let mut sha = Sha256::new();
+    for b in bodies {
+        sha.update(b.id.to_le_bytes());
+        sha.update([b.kind as u8]);
+        values(
+            &mut sha,
+            [b.mass]
+                .into_iter()
+                .chain(b.position)
+                .chain(b.velocity)
+                .chain([b.metals, b.born]),
+        );
+    }
+    finish(sha)
+}
+
+fn cell(hash: &mut Sha256, q: Conserved) {
+    values(
+        hash,
+        [q.mass]
+            .into_iter()
+            .chain(q.momentum)
+            .chain([q.energy])
+            .chain(q.tracers),
+    );
+}
+
+fn positions(sites: &[Vec3]) -> String {
+    let mut h = Sha256::new();
+    for &p in sites {
+        values(&mut h, p);
+    }
+    finish(h)
+}
+
+fn original(kinetic: bool) -> (Settings, Stars) {
+    let (expected, wind) = if kinetic {
+        (
+            "330de79cdb9d975397e8a4833d0c9b526176bbf1d5cd1d0e6b60f62af72a8de4",
+            Some(Wind::new(0.25, 2.).unwrap()),
+        )
+    } else {
+        (
+            "f5dd7f742abca5a2f339a8bab38c66b38607c181af13e93f94365c4eb9ec689a",
+            None,
+        )
+    };
+    let mass = 0.5 / 100_000.;
+    let stars = || Stars::with_wind(SEED, mass, wind).unwrap();
+    let data = std::fs::read("frames/restart.bin").unwrap();
+    assert_eq!(format!("{:x}", Sha256::digest(&data)), expected);
+    let old = System::from_bytes(&data, Some(stars())).unwrap();
+    assert_eq!(old.to_bytes(), data);
+    assert_eq!(old.gas.len(), 227_521);
+    assert_eq!(old.settings.cell_mass, mass);
+    assert_eq!(old.time, 0.);
+    assert_eq!(old.steps, 0);
+    assert_eq!(bodies_hash(old.bodies()), PLACED_BODIES);
+    println!("original_sha256 {expected}");
+    (old.settings, stars())
+}
+
+fn build(kinetic: bool, around: Around) -> System {
+    let (settings, stars) = original(kinetic);
+    let counts = Counts {
+        halo: 750_000,
+        bulge: 125_000,
+        disk: 400_000,
+        gas: 100_000,
+    };
+    let mut matter = Galaxy::barred().sample(counts, 2);
+    layered_barred_disc(&mut matter).unwrap();
+    assert_eq!(matter.gas.len(), DISC);
+    assert_eq!(matter.metals, 0.01);
+    assert_eq!(bodies_hash(&matter.bodies), CENTRED_BODIES);
+    let (mut raw, mut placed, mut conserved) = (Sha256::new(), Sha256::new(), Sha256::new());
+    for &(p, v, m, u) in &matter.gas {
+        values(&mut raw, p.into_iter().chain(v).chain([m, u]));
+        values(&mut placed, p.map(|x| x + 250.));
+        cell(
+            &mut conserved,
+            Conserved {
+                mass: m,
+                momentum: v.map(|x| x * m),
+                energy: m * (u + 0.5 * dot(v, v)),
+                tracers: [m * 0.01, 0., 0., 0.],
+            },
+        );
+    }
+    assert_eq!(finish(raw), CENTRED_GAS);
+    println!("centred_bodies_sha256 {CENTRED_BODIES}\ncentred_gas_sha256 {CENTRED_GAS}");
+    matter.around.clear();
+    let mut on_columns = DISC;
+    let (mut gas, bodies) =
+        assemble_with::<GradedError>(vec![matter], 500., 1e-9, 2.1e4, |sites, extra| {
+            assert!(extra.is_empty());
+            assert_eq!(sites.len(), DISC);
+            assert_eq!(positions(sites), finish(placed));
+            if around == Around::Columns {
+                on_columns = columns_then_fill(sites)?;
+                println!("column_sites {on_columns}\ntotal_sites {}", sites.len());
+            } else {
+                let sizing = volume_envelope(sites)?;
+                fill_with(sites, 500., MAX_ATMOSPHERE, sizing)?;
+                assert_eq!(sites.len(), TOTAL);
+                assert_eq!(positions(&sites[DISC..]), ATMOSPHERE);
+            }
+            println!("atmosphere_sha256 {}", positions(&sites[DISC..]));
+            println!("sites_sha256 {}", positions(sites));
+            Ok(())
+        })
+        .unwrap();
+    assert_eq!(gas.domain, Domain::cube(500., false));
+    assert_eq!(gas.motion, Motion::Flow);
+    assert_eq!(gas.gamma, 5. / 3.);
+    if around == Around::Columns {
+        exposed(&gas, on_columns);
+    }
+    assert_eq!(bodies_hash(&bodies), PLACED_BODIES);
+    let mut actual = Sha256::new();
+    for &q in &gas.cells[..DISC] {
+        cell(&mut actual, q);
+    }
+    assert_eq!(finish(actual), finish(conserved));
+    println!("placed_bodies_sha256 {PLACED_BODIES}");
+    gas.floor = stars.floor();
+    let s = System::new(settings, Some(stars), gas, bodies).unwrap();
+    assert_eq!(bodies_hash(s.bodies()), PLACED_BODIES);
+    assert_eq!(s.wind_credits_j().is_some(), kinetic);
+    assert_eq!(s.settings, settings);
+    s
+}
+
+/// Gas cells that still touch the random fill, and the smallest cylindrical
+/// radius (kpc) at which that happens.
+fn exposed(gas: &Gas, on_columns: usize) {
+    let mut cells = std::collections::BTreeSet::new();
+    for f in &gas.mesh.faces {
+        let (a, b) = (f.left.min(f.right) as usize, f.left.max(f.right) as usize);
+        if f.right != WALL && a < DISC && b >= on_columns {
+            cells.insert(a);
+        }
+    }
+    let radius = |&i: &usize| (gas.sites[i][0] - 250.).hypot(gas.sites[i][1] - 250.);
+    println!(
+        "exposed_gas_cells {}\nexposed_from_kpc {:.6}",
+        cells.len(),
+        cells.iter().map(radius).fold(f64::INFINITY, f64::min)
+    );
+}
+
+fn geometry(s: &System, seed: Toroidal) {
+    let gas = &s.gas;
+    let mesh = &gas.mesh;
+    let mut smallest = vec![f64::INFINITY; gas.len()];
+    let (mut max_jump, mut wall, mut transition) = (0.0_f64, 0, 0);
+    for f in &mesh.faces {
+        if f.right == WALL {
+            wall += 1;
+            continue;
+        }
+        let (i, j) = (f.left as usize, f.right as usize);
+        let [a, b] = [i, j].map(|k| mesh.shapes[k].volume);
+        smallest[i] = smallest[i].min(b);
+        smallest[j] = smallest[j].min(a);
+        if (i < DISC) != (j < DISC) {
+            transition += 1;
+            max_jump = max_jump.max((a.max(b) / a.min(b)).cbrt());
+        }
+    }
+    assert!(wall > 0 && transition > 0 && max_jump.is_finite());
+    println!(
+        "wall_faces {wall}\ntransition_faces {transition}\nmax_transition_h_ratio {max_jump:.15e}"
+    );
+    let mut sums = [[0.; 7]; 2];
+    let mut counts = [[0usize; 2]; 2];
+    let (mut gas_hash, mut ids) = (Sha256::new(), Sha256::new());
+    let (mut volume, mut energy, mut affected, mut contaminated) = (0., 0., 0., 0);
+    assert_eq!(s.names.len(), gas.len());
+    for (i, &near) in smallest.iter().enumerate() {
+        let q = gas.cells[i];
+        let primitive = gas.primitive(i);
+        let v = mesh.shapes[i].volume;
+        assert!(
+            [
+                near,
+                v,
+                q.mass,
+                q.thermal(),
+                primitive.density,
+                primitive.pressure
+            ]
+            .iter()
+            .all(|x| x.is_finite() && *x > 0.)
+        );
+        assert_eq!(s.names[i], (BODIES + i) as u64);
+        ids.update(s.names[i].to_le_bytes());
+        cell(&mut gas_hash, q);
+        values(&mut gas_hash, [v]);
+        volume += v;
+        let phase = usize::from(i >= DISC);
+        let [px, py, pz] = q.momentum;
+        for (sum, x) in
+            sums[phase]
+                .iter_mut()
+                .zip([q.mass, q.tracers[0], px, py, pz, q.thermal(), q.energy])
+        {
+            *sum += x;
+        }
+        let b = seed.at(gas.center(i).map(|p| p - 250.)).1;
+        if phase == 1 {
+            assert_eq!(q.mass, 1e-9 * v);
+            assert_eq!(q.momentum, [0.; 3]);
+            assert_eq!(q.energy, q.mass * 2.1e4);
+            assert_eq!(q.tracers, [0.; 4]);
+            contaminated += usize::from(b != [0.; 3]);
+        }
+        let low =
+            q.mass < 0.5 * s.settings.cell_mass && v < s.settings.largest_volume && v < 4. * near;
+        let high = q.mass > 2. * s.settings.cell_mass || v > 10. * near;
+        counts[phase][0] += usize::from(low);
+        counts[phase][1] += usize::from(high);
+        let e = 0.5 * v * dot(b, b);
+        energy += e;
+        if low || high {
+            affected += e;
+        }
+    }
+    for (phase, name) in ["disc", "atmosphere"].into_iter().enumerate() {
+        for (k, x) in ["mass", "metal", "px", "py", "pz", "heat", "energy"]
+            .into_iter()
+            .zip(sums[phase])
+        {
+            assert!(x.is_finite());
+            println!("{name}_{k} {x:.15e}");
+        }
+        println!("{name}_merge_candidates {}", counts[phase][0]);
+        println!("{name}_split_candidates {}", counts[phase][1]);
+    }
+    assert!(energy.is_finite() && energy > 0.);
+    println!("adaptation_energy_share {:.15e}", affected / energy);
+    println!(
+        "gas_sha256 {}\nids_sha256 {}",
+        finish(gas_hash),
+        finish(ids)
+    );
+    let closure = (volume / 500.0_f64.powi(3) - 1.).abs();
+    println!("volume_relative_error {closure:.15e}\nanalytic_ambient_nonzero {contaminated}");
+    assert!(closure <= 1e-9);
+}
+
+fn initial(kinetic: bool, around: Around) -> (System, Toroidal, Vec<Potential>, f64, Vec<Support>) {
+    let s = build(kinetic, around);
+    let seed = Toroidal::new(9., 0.125, 0.1).unwrap();
+    geometry(&s, seed);
+    let (samples, stats) = seed.sample(&s).unwrap();
+    let mut field = Sha256::new();
+    for a in &samples {
+        field.update(a.id.entity().namespace().to_le_bytes());
+        field.update(a.id.entity().counter().to_le_bytes());
+        values(&mut field, a.a.into_iter().chain([a.phi]));
+    }
+    println!("field_sha256 {}", finish(field));
+    let rows = survey(&s.gas, &samples).unwrap();
+    assert_eq!(rows.len(), s.gas.len());
+    let mut support = Sha256::new();
+    for (i, row) in rows.iter().enumerate() {
+        assert_eq!(row.ambient, i >= DISC);
+        support.update(s.names[i].to_le_bytes());
+        support.update((row.count as u64).to_le_bytes());
+    }
+    println!("support_sha256 {}", finish(support));
+    (s, seed, samples, stats.peak, rows)
+}
+
+#[test]
+#[ignore = "locate errors on the already rejected thermal frame, without advancing it"]
+fn locate() {
+    let (s, seed, samples, _, rows) = initial(false, Around::Volume);
+    let (counts, [peak, ratio, error]) = locations::report(&s, seed, &samples, &rows);
+    assert_eq!(counts, [TOTAL, 849, 7]);
+    assert!((peak - 0.1439201065608593).abs() < 1e-13);
+    assert!((ratio - 1.323_998_352_905_98).abs() < 1e-12);
+    assert!((error - 0.1095733776755472).abs() < 1e-13);
+    assert!(s.time == 0. && s.steps == 0);
+    println!("DIAGNOSTIC ONLY, FRAME STILL REJECTED");
+}
+
+fn screen(kinetic: bool, around: Around) {
+    let (s, seed, samples, peak, rows) = initial(kinetic, around);
+    let mut fail = false;
+    for (name, part) in [("disc", &rows[..DISC]), ("atmosphere", &rows[DISC..])] {
+        let mut counts: Vec<_> = part.iter().map(|r| r.count).collect();
+        counts.sort_unstable();
+        let n = counts.len();
+        println!(
+            "{name}_cells {n}\n{name}_min {}\n{name}_max {}",
+            counts[0],
+            counts[n - 1]
+        );
+        println!(
+            "{name}_median {}",
+            (counts[n / 2] + counts[(n - 1) / 2]) as f64 / 2.
+        );
+        let over = counts.iter().filter(|&&c| c > 256).count();
+        println!("{name}_over {over}");
+        fail |= over > 0;
+    }
+    for (name, count) in [
+        (
+            "singular_gradient",
+            rows.iter().filter(|r| r.singular).count(),
+        ),
+        ("opposite", rows.iter().filter(|r| r.opposite).count()),
+        (
+            "diameter_failed",
+            rows.iter().filter(|r| r.reach_h > 8.).count(),
+        ),
+        (
+            "diameter_unresolved",
+            rows.iter()
+                .filter(|r| r.reach_h > 4. && r.reach_h <= 8.)
+                .count(),
+        ),
+    ] {
+        println!("{name} {count}");
+        fail |= count != 0;
+    }
+    let result = compare(&s, seed, &samples).unwrap();
+    println!("failed_fits {}", result.failures.values().sum::<usize>());
+    for (label, count) in &result.failures {
+        println!("REJECT {label} {count}");
+    }
+    let (a, b) = (&result.analytic, &result.reconstructed);
+    println!(
+        "ring_cells {}\nmedian_width_h {:.15e}",
+        result.ring_cells, result.widths
+    );
+    for (label, d) in [("analytic", a), ("fit", b)] {
+        println!("{label}_peak_uG {:.15e}", d.peak * tesla() / 1e-10);
+        println!("{label}_pressure_ratio {:.15e}", d.max_ratio);
+        println!("{label}_ambient_ratio {:.15e}", d.ambient_ratio);
+        for (i, op) in ["gradient", "face"].into_iter().enumerate() {
+            println!("{label}_{op}_l1 {:.15e}", d.divergence_l1[i]);
+            println!("{label}_{op}_max {:.15e}", d.divergence_max[i]);
+        }
+    }
+    let ratio = b.energy / a.energy;
+    let leakage = b.ambient_energy / a.energy;
+    println!(
+        "vector_l1 {:.15e}\nenergy_ratio {ratio:.15e}\nleakage {leakage:.15e}",
+        result.l1
+    );
+    let ambient_clear =
+        (DISC..s.gas.len()).all(|i| seed.at(s.gas.center(i).map(|p| p - 250.)).1 == [0.; 3]);
+    assert!(s.time == 0. && s.steps == 0);
+    if around == Around::Columns {
+        locations::report(&s, seed, &samples, &rows);
+    }
+    assert!(
+        !fail
+            && result.failures.is_empty()
+            && ambient_clear
+            && (peak * tesla() / 1e-11 - 1.).abs() <= 0.01
+            && (b.peak * tesla() / 1e-11 - 1.).abs() <= 0.01
+            && a.max_ratio < 1.
+            && b.max_ratio < 1.
+            && result.l1 <= 0.1
+            && (0.9..=1.1).contains(&ratio)
+            && leakage < 0.01
+            && b.divergence_l1.iter().all(|x| *x <= 0.1),
+        "rejected frame zero"
+    );
+    println!("FRAME ZERO ONLY");
+}
+
+#[test]
+#[ignore = "requires sealed thermal frame and layered construction preflight"]
+fn thermal() {
+    screen(false, Around::Volume);
+}
+
+#[test]
+#[ignore = "requires sealed kinetic frame and layered construction preflight"]
+fn kinetic() {
+    screen(true, Around::Volume);
+}
+
+#[test]
+#[ignore = "requires sealed thermal frame and reviewed column atmosphere"]
+fn columns_thermal() {
+    screen(false, Around::Columns);
+}
+
+#[test]
+#[ignore = "requires sealed kinetic frame and reviewed column atmosphere"]
+fn columns_kinetic() {
+    screen(true, Around::Columns);
+}

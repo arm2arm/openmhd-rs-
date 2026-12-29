@@ -1,0 +1,6 @@
+test_kick_bound (__main__.Sites.test_kick_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

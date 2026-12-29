@@ -1,0 +1,26 @@
+173e95ac7ec2d6a59db2e0dd9e060710415580997cbdef4b86c989630d4c526e  disc
+1808b01b2d0a69d1426feb697ded8cd4169859f994375d6bd171f3d300f21ae3  original
+max 100000
+17179869184
+ROW 0	0	0	227521	0	0	0	0	0.000000000000002516696504182048	0.0000000000000025998074335025	0	0	0	0	0	0	43.81290287178188	0.05880725758400152	-516716.6546798707	0.0000000643408959727429	0	0	0
+SAVED 0 18.452
+input_sha256 330de79cdb9d975397e8a4833d0c9b526176bbf1d5cd1d0e6b60f62af72a8de4
+ordered_counts_sha256 451a411610df360153c63b5305b49790456021568ff41188b5356317f0333c73
+disc_cells 100000
+disc_min 30
+disc_median 58
+disc_max 203
+disc_over 0
+ambient_cells 127521
+ambient_min 18
+ambient_median 70
+ambient_max 935
+ambient_over 180
+overfull 180
+active_overfull 104
+singular_gradient 0
+opposite 0
+diameter_failed 0
+diameter_unresolved 437
+Error: "FAIL necessary geometric conditions"
+frame unchanged

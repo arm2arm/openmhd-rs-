@@ -14,7 +14,15 @@ VERSIONS = {
     "v2": ("21f6e72d", "21f6e72d"),
     "v3": ("c2658bf0", None),
     "v4": ("8f65acc3", "8f65acc3"),
+    "v5": ("27344827", "27344827"),
+    "v6": ("be1451ec", "be1451ec"),
+    "v7": ("22cb6fc6", "22cb6fc6"),
+    "reference": ("2ba5de8c", "2ba5de8c"),
 }
+
+
+# These are measurements of the archived histories. Only check.py defines the limits.
+VERDICTS = {"v4": False, "v5": False, "v6": False, "v7": False, "reference": False}
 
 
 def sha(path):
@@ -53,6 +61,12 @@ def audit(root, name):
     gate, driver = VERSIONS[name]
     require(m["gate_revision"].startswith(gate), "incorrect preflight revision")
     expected = {"controls/" + c + ".txt" for c in CONTROLS[:4 if name == "v1" else 5]}
+    if name in ("v5", "v6", "v7", "reference"):
+        expected.update(["controls/history.txt", "controls/filter.txt"])
+    if name in ("v6", "v7", "reference"):
+        expected.add("controls/wall.txt")
+    if name in ("v7", "reference"):
+        expected.update(["controls/tangential.txt", "controls/upwind.txt"])
     failed = {"controls/moving.txt"} if name == "v3" else set()
     if driver:
         require(m["driver_revision"].startswith(driver), "incorrect driver revision")
@@ -60,7 +74,7 @@ def audit(root, name):
         for case, n, seed in PILOTS:
             key = ("m" if case == "turbulent" else "h") + f"{n}s{seed}.txt"
             expected.add("pilots/" + key)
-            if name == "v4":
+            if name in VERDICTS:
                 expected.add("extensions/" + key)
                 check_continuation(m["records"]["pilots/" + key], m["records"]["extensions/" + key])
             if name in ("v1", "v2") and case == "turbulent":
@@ -86,9 +100,9 @@ def audit(root, name):
         require(set(successful) == ({"h12s11"} if failed else {"h12s11", "m12s11", "m12s29",
                                                              "m16s11", "m16s29"}),
                 "wrong pilot outcomes")
-        if name == "v4":
-            require(saturation(folder / "extensions", successful) is False,
-                    "the recorded saturation failure changed")
+        if name in VERDICTS:
+            require(saturation(folder / "extensions", successful) == VERDICTS[name],
+                    "recorded saturation verdict changed")
     print(f"{name} verified {len(expected)} executions, including {len(failed)} failures")
 
 

@@ -408,18 +408,24 @@ impl System {
     /// per year. Use the actual cold mass above the thermal model's threshold,
     /// independently of the smooth step integral and random particle draws.
     pub fn sfr_msun_per_year(&self) -> f64 {
+        (0..self.gas.len())
+            .map(|i| self.cell_sfr_msun_per_year(i))
+            .sum()
+    }
+
+    /// Contribution of one cell to the instantaneous locked stellar mass rate.
+    pub fn cell_sfr_msun_per_year(&self, i: usize) -> f64 {
         let Some(stars) = &self.stars else {
             return 0.0;
         };
-        let mut rate = 0.0;
-        for (cell, shape) in self.gas.cells.iter().zip(&self.gas.mesh.shapes) {
-            let volume = shape.volume * LENGTH.powi(3);
-            let density = cell.mass * MASS / volume;
-            if density > stars.threshold() && cell.tracers[1] > 0.0 {
-                let cold = cell.tracers[1] / cell.mass;
-                rate += stars.closure.star_formation_rate(density, cold) * volume;
-            }
+        let cell = self.gas.cells[i];
+        let volume = self.gas.mesh.shapes[i].volume * LENGTH.powi(3);
+        let density = cell.mass * MASS / volume;
+        if density <= stars.threshold() || cell.tracers[1] <= 0.0 {
+            return 0.0;
         }
+        let cold = cell.tracers[1] / cell.mass;
+        let rate = stars.closure.star_formation_rate(density, cold) * volume;
         rate * (galaxy_ism::constants::GIGAYEAR / 1e9) / (MASS / 1e10)
     }
 

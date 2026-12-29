@@ -3,15 +3,24 @@
 //!
 //! `cosmic-box {gas|dark} START.csv GROUP END HOURS FOLDER`
 //!
+//! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
+//!
+//! For a small manufactured source fixture, replace `START.csv GROUP` with
+//! `--dense SIDE`. See `docs/galaxy/COSMIC_STARS.md`. Both source forms are
+//! single-process and use a separate checkpoint format.
+//!
 //! `START.csv` holds the 128³ dark matter particles at z = 63. `GROUP` joins that
 //! many neighbours along each axis. `END` is the last scale factor. The run
 //! goes on from `FOLDER/restart.bin` if that exists, and stops after `HOURS`.
 //! `FOLDER/history.tsv` gets a row and `FOLDER/a-N.NNNN.bin` the state at each
 //! of the epochs. Units: Mpc/h, 10^10 solar masses/h and km/s.
 
+#[path = "galaxy/options.rs"]
+mod options;
+
 use cosmology::FlatLambdaCdm;
 use galaxy_sim::{
-    cosmic::{Accuracy, Dark, FAINT, GAMMA, Universe, WEIGHED},
+    cosmic::{Accuracy, Dark, FAINT, GAMMA, K08Config, StarConfig, Universe, WEIGHED},
     gas::{Conserved, Gas, Motion, Primitive, TRACERS, bounds},
     vector::{Vec3, add, scale, shift, sub},
     voronoi::Domain,
@@ -30,6 +39,7 @@ const WIDTH: f64 = 50.0;
 const BOX: Domain = Domain::cube(WIDTH, true);
 const SIDE: usize = 128;
 const FIRST: f64 = 1.0 / 64.0;
+const DENSE_FIRST: f64 = 0.01;
 const MATTER: f64 = 0.308;
 const BARYONS: f64 = 0.0482;
 /// The gas follows the radiation until z = 137 and then cools as (1 + z)².
@@ -158,6 +168,35 @@ fn start(with_gas: bool, path: &Path, group: usize) -> Result<(Gas, Vec<Dark>)> 
 const GRAVITY: f64 = 43.018_708_368_144_7;
 const MATTER_DENSITY: f64 = 3.0 * MATTER * 100.0 * 100.0 / (8.0 * std::f64::consts::PI * GRAVITY);
 
+/// Short source control, with the box mean mass and deliberately prepared
+/// clouds at high redshift. This is not a sample of cosmological fluctuations.
+pub(crate) fn dense_box(side: usize) -> Result<(Gas, Vec<Dark>)> {
+    let count = side.pow(3);
+    let lattice = |i: usize, offset: f64| {
+        [i % side, i / side % side, i / (side * side)]
+            .map(|k| WIDTH * (k as f64 + offset) / side as f64)
+    };
+    let density = MATTER_DENSITY * BARYONS / MATTER;
+    let velocity = scale(DENSE_FIRST, [7.0, -3.0, 2.0]);
+    let heat = 1.5 * BOLTZMANN * (0.6 * 1000.0 + 0.4 * 40000.0) / NEUTRAL * DENSE_FIRST.powi(2);
+    let sites = (0..count).map(|i| lattice(i, 0.25)).collect();
+    let gas = Gas::new(BOX, GAMMA, Motion::Flow, sites, |_| Primitive {
+        density,
+        velocity,
+        pressure: (GAMMA - 1.0) * density * heat,
+        tracers: [0.001, 0.6, 0.0, 0.0],
+    })?;
+    let mass = (MATTER_DENSITY - density) * BOX.volume() / count as f64;
+    let dark = (0..count)
+        .map(|i| Dark {
+            mass,
+            position: lattice(i, 0.75),
+            velocity,
+        })
+        .collect();
+    Ok((gas, dark))
+}
+
 /// Numbers before the first cell, for each cell and for each particle.
 const HEAD: usize = 6;
 const CELL: usize = 16;
@@ -168,9 +207,17 @@ const PARTICLE: usize = 7;
 ///
 /// Processes that divide the box write their own parts.
 fn save(universe: &Universe, path: &Path) -> Result<()> {
+    let part = path.with_extension("part");
+    if universe.sources().is_some() {
+        let bytes = universe.stellar_checkpoint()?;
+        let mut file = File::create(&part)?;
+        file.write_all(&bytes)?;
+        file.sync_all()?;
+        fs::rename(part, path)?;
+        return Ok(());
+    }
     // The clock decides when to save, so this must not change the run.
     let released = universe.released_now()?;
-    let part = path.with_extension("part");
     let (gas, dark) = (&universe.gas, &universe.dark);
     let (cells, particles) = (gas.count(), universe.particles());
     if writes() {
@@ -263,6 +310,12 @@ fn load(path: &Path) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
     let head: [f64; HEAD] = read_at(&file, 0, HEAD)?
         .try_into()
         .map_err(|_| "short restart file")?;
+    if matches!(
+        head[0].to_le_bytes(),
+        Universe::STELLAR_MAGIC | Universe::WIND_MAGIC | Universe::K08_MAGIC
+    ) {
+        return Err("stellar checkpoint requires stars-zero-uv and its original settings".into());
+    }
     let (cells, particles) = (head[4] as usize, head[5] as usize);
     let shared = peers::current().filter(|peers| peers.size() > 1);
     let own = shared.as_ref().map_or(0..cells, |peers| {
@@ -318,22 +371,232 @@ fn writes() -> bool {
     peers::current().is_none_or(|peers| peers.rank() == 0)
 }
 
+struct SourceHistory {
+    steps: BufWriter<File>,
+    births: BufWriter<File>,
+    winds: Option<BufWriter<File>>,
+    holes: Option<BufWriter<File>>,
+}
+
+impl SourceHistory {
+    fn open(folder: &Path, with_winds: bool, with_hole: bool) -> Result<Self> {
+        let table = |name: &str, columns: &str| -> Result<_> {
+            let file = OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(folder.join(name))?;
+            let empty = file.metadata()?.len() == 0;
+            let mut out = BufWriter::new(file);
+            if empty {
+                writeln!(out, "{}", columns.replace(' ', "\t"))?;
+            }
+            Ok(out)
+        };
+        Ok(Self {
+            steps: table(
+                "sources.tsv",
+                "step a z dt_s expected_sfr_msun_yr expected_step drawn_step stars elapsed_s gas gas_metals formed returned expected drawn new_metals stellar_metals px py pz cooled heated supernovae stellar_thermal stellar_kinetic scaled_thermal scaled_binding",
+            )?,
+            births: table(
+                "births.tsv",
+                "step a elapsed_s id parent mass metals thermal x y z u v w",
+            )?,
+            winds: with_winds.then(|| table(
+                "winds.tsv",
+                "step a fraction loading earned_J pending_J spent_J events launched_kg scaled_wind",
+            )).transpose()?,
+            holes: with_hole.then(|| table(
+                "holes.tsv",
+                "step a host_stars mass metals x y z u v w active_since radius_kpc_h density_kg_m3 sound_m_s bondi_kg_s eddington_kg_s actual_kg_s seeded_step accreted_step heat_step swallowed_step seeded accreted heat swallowed scaled_exchange",
+            )).transpose()?,
+        })
+    }
+
+    fn record(&mut self, run: &Universe) -> Result<()> {
+        let s = run.sources().ok_or("missing source history")?;
+        let (last, b) = (s.last, s.total);
+        let gas = run.gas.total();
+        write!(
+            self.steps,
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
+            run.steps,
+            run.a,
+            run.a.recip() - 1.0,
+            last.seconds,
+            last.expected_sfr(s.config),
+            last.expected,
+            last.drawn,
+            s.stars.len()
+        )?;
+        let [px, py, pz] = b.stellar_momentum;
+        for value in [
+            b.seconds,
+            gas.mass,
+            gas.tracers[0],
+            b.formed,
+            b.returned,
+            b.expected,
+            b.drawn,
+            b.new_metals,
+            b.stellar_metals,
+            px,
+            py,
+            pz,
+            b.cooled,
+            b.heated,
+            b.supernovae,
+            b.stellar_thermal,
+            b.stellar_kinetic,
+            b.scaled_thermal,
+            b.scaled_binding,
+        ] {
+            write!(self.steps, "\t{value}")?;
+        }
+        writeln!(self.steps)?;
+        let first = s.stars.partition_point(|p| p.step < run.steps);
+        for p in &s.stars[first..] {
+            let ([x, y, z], [u, v, w]) = (p.position, p.velocity);
+            writeln!(
+                self.births,
+                "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{x}\t{y}\t{z}\t{u}\t{v}\t{w}",
+                p.step,
+                p.birth_a,
+                p.birth_seconds,
+                p.id.entity(),
+                p.parent.entity(),
+                p.mass,
+                p.metals,
+                p.thermal
+            )?;
+        }
+        self.steps.flush()?;
+        self.births.flush()?;
+        if let Some(out) = &mut self.holes {
+            let model = run.k08().ok_or("missing K08 history")?;
+            let (q, b, t) = (model.sample, model.last, model.total);
+            let hole = model.hole;
+            let [x, y, z] = hole.map_or([0.0; 3], |p| p.position);
+            let [u, v, w] = hole.map_or([0.0; 3], |p| p.velocity);
+            write!(out, "{}\t{}", run.steps, run.a)?;
+            for value in [
+                q.host_stars,
+                hole.map_or(0.0, |p| p.mass),
+                hole.map_or(0.0, |p| p.metals),
+                x,
+                y,
+                z,
+                u,
+                v,
+                w,
+                hole.and_then(|p| p.active_since).unwrap_or(0.0),
+                q.radius_kpc_h,
+                q.density_kg_m3,
+                q.sound_m_s,
+                q.bondi_kg_s,
+                q.eddington_kg_s,
+                b.accreted * s.config.mass_kg() / last.seconds,
+                b.seeded,
+                b.accreted,
+                b.heat,
+                b.swallowed,
+                t.seeded,
+                t.accreted,
+                t.heat,
+                t.swallowed,
+                t.scaled_exchange,
+            ] {
+                write!(out, "\t{value}")?;
+            }
+            writeln!(out)?;
+            out.flush()?;
+        }
+        if let Some(winds) = &mut self.winds {
+            let model = s.config.wind.ok_or("missing wind model")?;
+            let budget = s.wind_budget().ok_or("missing wind budget")?;
+            writeln!(
+                winds,
+                "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
+                run.steps,
+                run.a,
+                model.fraction(),
+                model.loading(),
+                budget.credited_j,
+                budget.pending_j,
+                budget.launched.spent_j,
+                budget.launched.events,
+                budget.launched.launched_kg,
+                b.scaled_wind,
+            )?;
+            winds.flush()?;
+        }
+        Ok(())
+    }
+}
+
 fn main() -> Result<()> {
     run(&std::env::args().skip(1).collect::<Vec<_>>())
 }
 
 pub fn run(args: &[String]) -> Result<()> {
-    let [kind, input, group, end, hours, folder] = args else {
-        return Err("expected {gas|dark} START.csv GROUP END HOURS FOLDER".into());
+    const USAGE: &str = "expected {gas|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
+    let [kind, input, group, end, hours, folder, extra @ ..] = args else {
+        return Err(USAGE.into());
+    };
+    let mut k08 = None;
+    let stars = match (kind.as_str(), extra) {
+        ("gas" | "dark", []) => None,
+        ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
+            let mut flags = flags.to_vec();
+            if let Some(i) = flags.iter().position(|f| f == "--k08-bh") {
+                let values = flags.get(i + 1..i + 4).ok_or(USAGE)?;
+                k08 = Some(K08Config {
+                    seed_a: values[0].parse()?,
+                    anchor: values[1].parse()?,
+                    radius_kpc_h: values[2].parse()?,
+                });
+                flags.drain(i..i + 4);
+            }
+            let options = options::parse(&flags)?;
+            if !options.positional.is_empty() || options.sfr {
+                return Err(USAGE.into());
+            }
+            if peers::current().is_some_and(|peers| peers.size() > 1) {
+                return Err("stars-zero-uv requires a single process".into());
+            }
+            let mut key = [0; 32];
+            key[..8].copy_from_slice(&seed.parse::<u64>()?.to_le_bytes());
+            Some(StarConfig {
+                h: h.parse()?,
+                target_mass: target.parse()?,
+                seed: key,
+                wind: options.wind,
+            })
+        }
+        _ => return Err(USAGE.into()),
     };
     let (group, end, hours): (usize, f64, f64) = (group.parse()?, end.parse()?, hours.parse()?);
+    let dense = stars.is_some() && input == "--dense";
+    let first = if dense { DENSE_FIRST } else { FIRST };
+    if stars.is_some() && !(end >= first && end <= 1.0) {
+        return Err("source run must end between its starting epoch and a = 1".into());
+    }
+    let side = if dense {
+        if !(4..=128).contains(&group) {
+            return Err("dense SIDE must be in 4..=128".into());
+        }
+        group
+    } else {
+        if group == 0 || !SIDE.is_multiple_of(group) {
+            return Err("GROUP must divide 128".into());
+        }
+        SIDE / group
+    };
     let folder = Path::new(folder);
     fs::create_dir_all(folder)?;
     let clock = Instant::now();
     let restart = folder.join("restart.bin");
-    let side = SIDE / group;
     let accuracy = Accuracy {
-        mesh: 2 * side,
+        mesh: if dense { (2 * side).max(32) } else { 2 * side },
         softening: 0.04 * WIDTH / side as f64,
         opening: 0.3,
         longest: 0.02,
@@ -345,22 +608,60 @@ pub fn run(args: &[String]) -> Result<()> {
     };
     let background = FlatLambdaCdm::new(100.0, MATTER, GRAVITY)?;
     let resumed = restart.exists();
-    let (head, gas, dark) = if resumed {
-        load(&restart)?
+    let mut universe = if let Some(config) = stars {
+        if resumed {
+            let run = Universe::from_source_checkpoint(
+                &fs::read(&restart)?,
+                background,
+                accuracy,
+                config,
+                k08,
+            )?;
+            if run.gas.domain != BOX
+                || run.gas.motion != Motion::Flow
+                || run.gas.len() != side.pow(3)
+                || run.dark.len() != side.pow(3)
+                || run.sources().is_none_or(|s| s.start_a != first)
+                || run.a > end
+            {
+                return Err("stellar checkpoint does not match the box or requested epoch".into());
+            }
+            run
+        } else {
+            let (gas, dark) = if dense {
+                dense_box(side)?
+            } else {
+                start(true, Path::new(input), group)?
+            };
+            let mut run = Universe::new(background, accuracy, first, gas, dark)?;
+            run.enable_stars(config)?;
+            if let Some(model) = k08 {
+                run.enable_k08(model)?;
+            }
+            run
+        }
     } else {
-        let (gas, dark) = start(kind == "gas", Path::new(input), group)?;
-        let head = [FIRST, 0.0, 0.0, 0.0, gas.len() as f64, dark.len() as f64];
-        let (gas, dark) = divide(gas, dark)?;
-        (head, gas, dark)
+        let (head, gas, dark) = if resumed {
+            load(&restart)?
+        } else {
+            let (gas, dark) = start(kind == "gas", Path::new(input), group)?;
+            let head = [FIRST, 0.0, 0.0, 0.0, gas.len() as f64, dark.len() as f64];
+            let (gas, dark) = divide(gas, dark)?;
+            (head, gas, dark)
+        };
+        let mut run = if gas.part().is_some() {
+            Universe::divided(background, accuracy, head[0], gas, dark, head[5] as usize)?
+        } else {
+            Universe::new(background, accuracy, head[0], gas, dark)?
+        };
+        run.steps = head[1] as u64;
+        run.repeated = head[2] as u64;
+        run.released = head[3];
+        run
     };
-    let mut universe = if gas.part().is_some() {
-        Universe::divided(background, accuracy, head[0], gas, dark, head[5] as usize)?
-    } else {
-        Universe::new(background, accuracy, head[0], gas, dark)?
-    };
-    universe.steps = head[1] as u64;
-    universe.repeated = head[2] as u64;
-    universe.released = head[3];
+    let mut sources = stars
+        .map(|s| SourceHistory::open(folder, s.wind.is_some(), k08.is_some()))
+        .transpose()?;
     let history = folder.join("history.tsv");
     let mut history: Box<dyn Write> = if writes() {
         Box::new(OpenOptions::new().create(true).append(true).open(history)?)
@@ -389,9 +690,16 @@ pub fn run(args: &[String]) -> Result<()> {
         history.flush()?;
         Ok(())
     };
+    let snapshot = |a: f64| {
+        if stars.is_some() {
+            folder.join(format!("a-{a}.bin"))
+        } else {
+            folder.join(format!("a-{a:.4}.bin"))
+        }
+    };
     if !resumed {
         write(&mut universe)?;
-        save(&universe, &folder.join("a-0.0156.bin"))?;
+        save(&universe, &snapshot(first))?;
     }
     let mut row = universe.a * WEIGHED;
     let mut saved = Instant::now();
@@ -403,7 +711,9 @@ pub fn run(args: &[String]) -> Result<()> {
             universe.step(epoch)?;
             // Matter moves away from its neighbours in memory. The rule depends on the
             // state alone, so that restarts and the number of processes do not matter.
-            if universe.steps % SORTED == 0 {
+            if let Some(history) = &mut sources {
+                history.record(&universe)?;
+            } else if universe.steps % SORTED == 0 {
                 universe.sort()?;
             }
             spent += begun.elapsed().as_secs_f64();
@@ -425,7 +735,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 }
             }
             if universe.a == epoch {
-                save(&universe, &folder.join(format!("a-{epoch:.4}.bin")))?;
+                save(&universe, &snapshot(epoch))?;
                 save(&universe, &restart)?;
             }
         }

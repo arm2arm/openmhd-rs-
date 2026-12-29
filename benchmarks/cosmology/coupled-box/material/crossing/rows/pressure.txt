@@ -1,0 +1,6 @@
+test_pressure (__main__.Stream.test_pressure) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

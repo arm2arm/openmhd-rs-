@@ -1,0 +1,6 @@
+test_knot_crossings (__main__.Shape.test_knot_crossings) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

@@ -9,6 +9,7 @@ mod reference;
 mod short;
 mod short_cross;
 mod short_gas;
+mod stream;
 use super::interlace::{Pair, Shift, Transfer};
 
 pub use adjoint::FaceMomentum;
@@ -19,6 +20,7 @@ pub use reference::{TreePmKick, TreePmKicks, VolumeTreePm};
 pub use short::VolumeShort;
 pub use short_cross::ShortCross;
 pub use short_gas::ShortGas;
+pub use stream::VolumeStreamWork;
 
 use super::{ComovingParticle, Error, ParticleMesh, Vec3, allocate, positive};
 use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};
@@ -137,12 +139,7 @@ impl ParticleMesh {
         self.volume_rows(geometry, [0.; 3], max_nodes)
     }
 
-    fn volume_rows(
-        &self,
-        geometry: &ValidatedGeometry3,
-        origin: Vec3,
-        max_nodes: usize,
-    ) -> Result<VolumeCic<'_>, Error> {
+    fn volume_offset(&self, geometry: &ValidatedGeometry3, origin: Vec3) -> Result<Vec3, Error> {
         let domain = geometry.domain();
         if self.planar
             || domain.boundary != Boundary3::Periodic
@@ -153,8 +150,21 @@ impl ParticleMesh {
                 "volume CIC requires matching periodic 3D PM",
             ));
         }
+        self.grid_offset(origin)
+    }
+
+    fn volume_point_stencil(&self, x: Vec3, offset: Vec3) -> [(usize, f64); 8] {
+        self.stencil(std::array::from_fn(|k| x[k] - offset[k]))
+    }
+
+    fn volume_rows(
+        &self,
+        geometry: &ValidatedGeometry3,
+        origin: Vec3,
+        max_nodes: usize,
+    ) -> Result<VolumeCic<'_>, Error> {
+        let offset = self.volume_offset(geometry, origin)?;
         let count = geometry.cells().len();
-        let offset = self.grid_offset(origin)?;
         let bounds = |i| integrate::Bounds::new(geometry, i, self.cell_width, offset);
         let boxes = mhd_parallel::map(count, bounds)
             .into_iter()
@@ -278,8 +288,7 @@ impl VolumeCic<'_> {
     }
 
     fn point_stencil(&self, x: Vec3) -> [(usize, f64); 8] {
-        self.mesh
-            .stencil(std::array::from_fn(|k| x[k] - self.offset[k]))
+        self.mesh.volume_point_stencil(x, self.offset)
     }
 
     pub fn rows(&self) -> &[Vec<(usize, f64)>] {

@@ -1,0 +1,736 @@
+{
+  "16": {
+    "history": [
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 0.0,
+          "quadratic": 0.0,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": 0.0,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 1.0,
+        "relative_vector_rms": 0.0,
+        "step": 0,
+        "time": 0.0,
+        "total": {
+          "linear": 0.0,
+          "net": 0.0,
+          "quadratic": 0.0,
+          "residual": 0.0
+        },
+        "translated_vector_l1_over_scale": 0.0,
+        "transverse": {
+          "linear": 0.0,
+          "net": 0.0,
+          "quadratic": 0.0,
+          "residual": 0.0
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 4.546228233838376e-07,
+          "quadratic": 4.546228233838376e-07,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 5.421010862427522e-20,
+          "net": 1.8366384801904445e-16,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.99978295081747,
+        "relative_vector_rms": 0.011578418862103607,
+        "step": 64,
+        "time": 0.0625,
+        "total": {
+          "linear": -0.000351108965876377,
+          "net": -0.00021704918253000113,
+          "quadratic": 0.0001340597833463166,
+          "residual": 5.930585883495709e-17
+        },
+        "translated_vector_l1_over_scale": 0.0051706587986444855,
+        "transverse": {
+          "linear": -0.0003511089658763771,
+          "net": -0.00021750380535356863,
+          "quadratic": 0.00013360516052293275,
+          "residual": -1.2430377907546308e-16
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 1.0464492703317975e-06,
+          "quadratic": 1.0464492703317975e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": 6.976840979944221e-17,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9995981406286168,
+        "relative_vector_rms": 0.014411913762754823,
+        "step": 128,
+        "time": 0.125,
+        "total": {
+          "linear": -0.0006095626296881502,
+          "net": -0.0004018593713831481,
+          "quadratic": 0.00020770325830508186,
+          "residual": -7.979727989493313e-17
+        },
+        "translated_vector_l1_over_scale": 0.006518732765751869,
+        "transverse": {
+          "linear": -0.0006095626296881502,
+          "net": -0.0004029058206535497,
+          "quadratic": 0.00020665680903475005,
+          "residual": -1.4956568969437534e-16
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 1.4662262467852529e-06,
+          "quadratic": 1.4662262467852529e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": 5.822165666247159e-17,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9994320146134386,
+        "relative_vector_rms": 0.015750311776437566,
+        "step": 192,
+        "time": 0.1875,
+        "total": {
+          "linear": -0.000816057707616528,
+          "net": -0.0005679853865614722,
+          "quadratic": 0.0002480723210549879,
+          "residual": 6.797947621484113e-17
+        },
+        "translated_vector_l1_over_scale": 0.00706460560572375,
+        "transverse": {
+          "linear": -0.000816057707616528,
+          "net": -0.0005694516128083157,
+          "quadratic": 0.00024660609480820265,
+          "residual": 9.64939933512099e-18
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 1.7347153675745514e-06,
+          "quadratic": 1.7347153675745514e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": -7.025630077706069e-17,
+          "quadratic": 2.710505431213761e-20
+        },
+        "energy_over_initial": 0.9992788247368484,
+        "relative_vector_rms": 0.01502332640929736,
+        "step": 256,
+        "time": 0.25,
+        "total": {
+          "linear": -0.0009468755995518167,
+          "net": -0.0007211752631516294,
+          "quadratic": 0.00022570033640029153,
+          "residual": -1.0419182877585698e-16
+        },
+        "translated_vector_l1_over_scale": 0.006555031085362668,
+        "transverse": {
+          "linear": -0.0009468755995518167,
+          "net": -0.0007229099785191337,
+          "quadratic": 0.00022396562103271697,
+          "residual": -3.382710778154774e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 1.90916647066524e-06,
+          "quadratic": 1.90916647066524e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 2.168404344971009e-19,
+          "net": -2.7538735181131813e-17,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9991355901259692,
+        "relative_vector_rms": 0.016797343901426592,
+        "step": 320,
+        "time": 0.3125,
+        "total": {
+          "linear": -0.0011465606361735251,
+          "net": -0.0008644098740308097,
+          "quadratic": 0.00028215076214279316,
+          "residual": -7.773729576721067e-17
+        },
+        "translated_vector_l1_over_scale": 0.007242888347950763,
+        "transverse": {
+          "linear": -0.0011465606361735253,
+          "net": -0.0008663190405014474,
+          "quadratic": 0.0002802415956721279,
+          "residual": -4.9981720151581754e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.032480738335848e-06,
+          "quadratic": 2.032480738335848e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 2.168404344971009e-19,
+          "net": -3.426078865054194e-17,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9990008015165459,
+        "relative_vector_rms": 0.019604162457309057,
+        "step": 384,
+        "time": 0.375,
+        "total": {
+          "linear": -0.001383521669106491,
+          "net": -0.0009991984834540357,
+          "quadratic": 0.0003843231856525659,
+          "residual": -1.1058862159352145e-16
+        },
+        "translated_vector_l1_over_scale": 0.008480820964263511,
+        "transverse": {
+          "linear": -0.0013835216691064913,
+          "net": -0.0010012309641923372,
+          "quadratic": 0.00038229070491423004,
+          "residual": -7.589415207398531e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.131042519114789e-06,
+          "quadratic": 2.131042519114789e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 2.168404344971009e-19,
+          "net": 4.7271214720367993e-17,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9988735355661561,
+        "relative_vector_rms": 0.022101163310124308,
+        "step": 448,
+        "time": 0.4375,
+        "total": {
+          "linear": -0.0016149258535047492,
+          "net": -0.0011264644338439063,
+          "quadratic": 0.0004884614196607849,
+          "residual": 5.811323644522304e-17
+        },
+        "translated_vector_l1_over_scale": 0.009559678343863173,
+        "transverse": {
+          "linear": -0.0016149258535047494,
+          "net": -0.0011285954763630684,
+          "quadratic": 0.0004863303771416701,
+          "residual": 1.0842021724855044e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.2195543522980026e-06,
+          "quadratic": 2.2195543522980026e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": -7.806255641895632e-17,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.99875304459239,
+        "relative_vector_rms": 0.022968655887541673,
+        "step": 512,
+        "time": 0.5,
+        "total": {
+          "linear": -0.0017745145608901592,
+          "net": -0.0012469554076099463,
+          "quadratic": 0.0005275591532803028,
+          "residual": -8.977193988179977e-17
+        },
+        "translated_vector_l1_over_scale": 0.009786464963324375,
+        "transverse": {
+          "linear": -0.0017745145608901592,
+          "net": -0.0012491749619621662,
+          "quadratic": 0.0005253395989280047,
+          "residual": -1.1709383462843448e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.3059546079155327e-06,
+          "quadratic": 2.3059546079155327e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": 6.136584296267955e-17,
+          "quadratic": -1.0842021724855044e-19
+        },
+        "energy_over_initial": 0.9986387444856638,
+        "relative_vector_rms": 0.023981963788129126,
+        "step": 576,
+        "time": 0.5625,
+        "total": {
+          "linear": -0.0019363901014713507,
+          "net": -0.0013612555143362258,
+          "quadratic": 0.0005751345871351368,
+          "residual": -1.1926223897340549e-17
+        },
+        "translated_vector_l1_over_scale": 0.010124340011119186,
+        "transverse": {
+          "linear": -0.0019363901014713507,
+          "net": -0.0013635614689442026,
+          "quadratic": 0.0005728286325272213,
+          "residual": -7.32920668600201e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.394387180629478e-06,
+          "quadratic": 2.394387180629478e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": -6.852157730108388e-17,
+          "quadratic": 1.0842021724855044e-19
+        },
+        "energy_over_initial": 0.9985301675608687,
+        "relative_vector_rms": 0.025369418354945373,
+        "step": 640,
+        "time": 0.625,
+        "total": {
+          "linear": -0.0021134398267994596,
+          "net": -0.0014698324391313215,
+          "quadratic": 0.0006436073876682392,
+          "residual": -1.0104764247564901e-16
+        },
+        "translated_vector_l1_over_scale": 0.010612801545053969,
+        "transverse": {
+          "linear": -0.0021134398267994596,
+          "net": -0.0014722268263118825,
+          "quadratic": 0.0006412130004876097,
+          "residual": -3.2742905609062234e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.4868553487304622e-06,
+          "quadratic": 2.4868553487304622e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 4.336808689942018e-19,
+          "net": 5.724587470723463e-17,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9984268194187726,
+        "relative_vector_rms": 0.027559473094826908,
+        "step": 704,
+        "time": 0.6875,
+        "total": {
+          "linear": -0.002332705138491742,
+          "net": -0.0015731805812273562,
+          "quadratic": 0.0007595245572644882,
+          "residual": -1.0234868508263162e-16
+        },
+        "translated_vector_l1_over_scale": 0.011590039609140337,
+        "transverse": {
+          "linear": -0.0023327051384917424,
+          "net": -0.001575667436576144,
+          "quadratic": 0.0007570377019157577,
+          "residual": -1.5916087892087205e-16
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.5840725760519367e-06,
+          "quadratic": 2.5840725760519367e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": -6.483528991463317e-17,
+          "quadratic": 1.0842021724855044e-19
+        },
+        "energy_over_initial": 0.9983282290323283,
+        "relative_vector_rms": 0.028993981388301376,
+        "step": 768,
+        "time": 0.75,
+        "total": {
+          "linear": -0.002512421924416789,
+          "net": -0.0016717709676717129,
+          "quadratic": 0.0008406509567451666,
+          "residual": -9.042246118529107e-17
+        },
+        "translated_vector_l1_over_scale": 0.012120812164253226,
+        "transverse": {
+          "linear": -0.002512421924416789,
+          "net": -0.0016743550402477,
+          "quadratic": 0.0008380668841691145,
+          "residual": -2.5153490401663703e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.6861687101843457e-06,
+          "quadratic": 2.6861687101843457e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 4.336808689942018e-19,
+          "net": -6.505213034913027e-19,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9982341110892812,
+        "relative_vector_rms": 0.030217120960637705,
+        "step": 832,
+        "time": 0.8125,
+        "total": {
+          "linear": -0.0026789633098685908,
+          "net": -0.0017658889107187855,
+          "quadratic": 0.0009130743991498106,
+          "residual": -5.421010862427522e-18
+        },
+        "translated_vector_l1_over_scale": 0.012585603451226774,
+        "transverse": {
+          "linear": -0.002678963309868591,
+          "net": -0.0017685750794289691,
+          "quadratic": 0.0009103882304396262,
+          "residual": -4.119968255444917e-18
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.792814488756779e-06,
+          "quadratic": 2.792814488756779e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 4.336808689942018e-19,
+          "net": 8.847089727481716e-17,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.998144338070483,
+        "relative_vector_rms": 0.031196656079762478,
+        "step": 896,
+        "time": 0.875,
+        "total": {
+          "linear": -0.0028288932800759584,
+          "net": -0.0018556619295170503,
+          "quadratic": 0.0009732313505589812,
+          "residual": -7.32920668600201e-17
+        },
+        "translated_vector_l1_over_scale": 0.012853848967341009,
+        "transverse": {
+          "linear": -0.002828893280075959,
+          "net": -0.0018584547440058956,
+          "quadratic": 0.0009704385360702245,
+          "residual": -1.6111244283134596e-16
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.903539722842646e-06,
+          "quadratic": 2.903539722842646e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 4.336808689942018e-19,
+          "net": 1.199127602768968e-16,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.998058678196545,
+        "relative_vector_rms": 0.032875962299686104,
+        "step": 960,
+        "time": 0.9375,
+        "total": {
+          "linear": -0.003022150700585393,
+          "net": -0.0019413218034549996,
+          "quadratic": 0.001080828897130382,
+          "residual": 1.1492543028346347e-17
+        },
+        "translated_vector_l1_over_scale": 0.013571255828173617,
+        "transverse": {
+          "linear": -0.0030221507005853934,
+          "net": -0.0019442253431779621,
+          "quadratic": 0.0010779253574075393,
+          "residual": -1.0798653637955624e-16
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 3.0177286596968555e-06,
+          "quadratic": 3.0177286596968555e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": 2.0469737016526324e-16,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9979767063471278,
+        "relative_vector_rms": 0.034395976588962526,
+        "step": 1024,
+        "time": 1.0,
+        "total": {
+          "linear": -0.0032063768583807774,
+          "net": -0.002023293652872271,
+          "quadratic": 0.0011830832055084583,
+          "residual": 4.85722573273506e-17
+        },
+        "translated_vector_l1_over_scale": 0.014172899222080378,
+        "transverse": {
+          "linear": -0.0032063768583807774,
+          "net": -0.0020263113815321724,
+          "quadratic": 0.0011800654768487613,
+          "residual": -1.5612511283791264e-16
+        }
+      }
+    ],
+    "max_abs_residual": 2.0469737016526324e-16,
+    "native_sha256": "3e5b9cf60ced5b8fd40959733da284badbde634a4832ece2ae0b3b492cedf49f",
+    "workflow": "om26-xrun7ea1-fixed.1"
+  },
+  "32": {
+    "history": [
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 0.0,
+          "quadratic": 0.0,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": 0.0,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 1.0,
+        "relative_vector_rms": 0.0,
+        "step": 0,
+        "time": 0.0,
+        "total": {
+          "linear": 0.0,
+          "net": 0.0,
+          "quadratic": 0.0,
+          "residual": 0.0
+        },
+        "translated_vector_l1_over_scale": 0.0,
+        "transverse": {
+          "linear": 0.0,
+          "net": 0.0,
+          "quadratic": 0.0,
+          "residual": 0.0
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.5270355565949854e-07,
+          "quadratic": 2.5270355565949854e-07,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": -5.421010862427522e-20,
+          "net": 6.974130474513007e-17,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9999226179314458,
+        "relative_vector_rms": 0.008883374262286406,
+        "step": 64,
+        "time": 0.03125,
+        "total": {
+          "linear": -0.00015629640683815984,
+          "net": -7.738206855428603e-05,
+          "quadratic": 7.891433828385253e-05,
+          "residual": 2.1277467635028025e-17
+        },
+        "translated_vector_l1_over_scale": 0.003514302666495708,
+        "transverse": {
+          "linear": -0.00015629640683815978,
+          "net": -7.763477211001527e-05,
+          "quadratic": 7.866163472819303e-05,
+          "residual": -4.8518047218726323e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 5.615604018259063e-07,
+          "quadratic": 5.615604018259063e-07,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": -5.421010862427522e-20,
+          "net": 1.1663304870512814e-16,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9998597481357898,
+        "relative_vector_rms": 0.009461061323229178,
+        "step": 128,
+        "time": 0.0625,
+        "total": {
+          "linear": -0.00022976354557215382,
+          "net": -0.00014025186421018552,
+          "quadratic": 8.951168136190305e-05,
+          "residual": 6.524186572931523e-17
+        },
+        "translated_vector_l1_over_scale": 0.0040970614702940744,
+        "transverse": {
+          "linear": -0.00022976354557215377,
+          "net": -0.00014081342461212806,
+          "quadratic": 8.895012096007714e-05,
+          "residual": -5.1445393084437185e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 1.2245144564078246e-06,
+          "quadratic": 1.2245144564078246e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": 1.769960046582586e-16,
+          "quadratic": 2.710505431213761e-20
+        },
+        "energy_over_initial": 0.9995870201994347,
+        "relative_vector_rms": 0.014345689390229304,
+        "step": 512,
+        "time": 0.25,
+        "total": {
+          "linear": -0.0006187786046463777,
+          "net": -0.0004129798005653285,
+          "quadratic": 0.0002057988040809376,
+          "residual": 1.1161861365738268e-16
+        },
+        "translated_vector_l1_over_scale": 0.006060246564503371,
+        "transverse": {
+          "linear": -0.0006187786046463777,
+          "net": -0.00041420431502191333,
+          "quadratic": 0.00020457428962452977,
+          "residual": -6.537739100087592e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 1.8617773339026002e-06,
+          "quadratic": 1.8617773339026002e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": -4.7379634937616544e-17,
+          "quadratic": 0.0
+        },
+        "energy_over_initial": 0.9993250926959509,
+        "relative_vector_rms": 0.018760975945243293,
+        "step": 1024,
+        "time": 0.5,
+        "total": {
+          "linear": -0.0010268815224670268,
+          "net": -0.0006749073040490591,
+          "quadratic": 0.00035197421841799746,
+          "residual": -2.981555974335137e-17
+        },
+        "translated_vector_l1_over_scale": 0.007909012864852719,
+        "transverse": {
+          "linear": -0.0010268815224670268,
+          "net": -0.0006767690813829143,
+          "quadratic": 0.00035011244108409484,
+          "residual": 1.7564075194265172e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.4409534188944467e-06,
+          "quadratic": 2.4409534188944467e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": 1.0202342443088597e-16,
+          "quadratic": 5.421010862427522e-20
+        },
+        "energy_over_initial": 0.9991152135866334,
+        "relative_vector_rms": 0.0219860846364116,
+        "step": 1536,
+        "time": 0.75,
+        "total": {
+          "linear": -0.0013681743310061598,
+          "net": -0.0008847864133666958,
+          "quadratic": 0.0004833879176394542,
+          "residual": 9.64939933512099e-18
+        },
+        "translated_vector_l1_over_scale": 0.009213108742696244,
+        "transverse": {
+          "linear": -0.0013681743310061598,
+          "net": -0.0008872273667856923,
+          "quadratic": 0.00048094696422055973,
+          "residual": -9.226560487851643e-17
+        }
+      },
+      {
+        "axial": {
+          "linear": 0.0,
+          "net": 2.899076537276326e-06,
+          "quadratic": 2.899076537276326e-06,
+          "residual": 0.0
+        },
+        "component_residual": {
+          "linear": 0.0,
+          "net": 7.806255641895632e-17,
+          "quadratic": 1.0842021724855044e-19
+        },
+        "energy_over_initial": 0.9989369195526908,
+        "relative_vector_rms": 0.02426956995974539,
+        "step": 2048,
+        "time": 1.0,
+        "total": {
+          "linear": -0.0016520924733402068,
+          "net": -0.0010630804473091649,
+          "quadratic": 0.0005890120260309757,
+          "residual": 6.613633252161577e-17
+        },
+        "translated_vector_l1_over_scale": 0.010135181631021598,
+        "transverse": {
+          "linear": -0.0016520924733402068,
+          "net": -0.0010659795238465192,
+          "quadratic": 0.0005861129494936993,
+          "residual": -1.1709383462843448e-17
+        }
+      }
+    ],
+    "max_abs_residual": 1.769960046582586e-16,
+    "native_sha256": "3d001c78ef90685d6913ef7074732831a7abb2f4dab52208e25ffffa116590a7",
+    "workflow": "om26-fct27f-fixed-32.1"
+  }
+}

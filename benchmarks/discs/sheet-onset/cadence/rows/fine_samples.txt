@@ -1,0 +1,6 @@
+test_fine_samples (__main__.Cadence.test_fine_samples) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

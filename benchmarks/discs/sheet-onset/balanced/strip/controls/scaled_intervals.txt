@@ -1,0 +1,6 @@
+test_scaled_intervals (__main__.Compatibility.test_scaled_intervals) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

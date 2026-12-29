@@ -1,0 +1,6 @@
+test_required_native_matches (__main__.TorqueComparison.test_required_native_matches) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenMHD-RS · Software architecture</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#142e40);font:15px/1.45 var(--font-sans,system-ui,sans-serif)}
+button,input,select{font:inherit;color:inherit;background:var(--background,#fff);border:1px solid var(--border,#ccd9df);border-radius:7px;padding:7px 11px;max-width:100%}
+button,select,summary,[data-key]{cursor:pointer}
+button:hover,summary:hover{background:var(--accent,#e8f4f3);color:var(--accent-foreground,#073432)}
+button[aria-pressed=true]{background:var(--primary,#143749);color:var(--primary-foreground,#fff);border-color:var(--primary,#143749)}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ring,#179b8a);outline-offset:2px}
+[hidden]{display:none!important}
+nav,.controls,.context,.tools,.pager,.chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav{padding:9px 0 11px}nav button{font-weight:550;font-size:14px}
+.context{justify-content:space-between;font-size:13px;color:var(--muted-foreground,#476274);margin:7px 0 3px}
+code,.mono,.chip{font-family:var(--font-mono,ui-monospace,monospace);overflow-wrap:anywhere}
+#area{overflow:auto;overscroll-behavior-x:contain}
+.plate svg{display:block;width:100%;height:auto;background:#f6f9fa}
+.plate g[data-key]:hover rect:first-of-type,.plate g[data-key]:focus rect:first-of-type{stroke:#137a9a;stroke-width:4}
+.plate g:focus{outline:0}
+#v5 .fade{opacity:.08}
+#v5 [data-side].fade{opacity:.35}
+#v5 .related rect:first-of-type{stroke:#137a9a;stroke-width:3}
+#v5 [data-source]{pointer-events:none}
+.tools{justify-content:space-between;color:var(--muted-foreground,#476274);font-size:13px;margin:9px 0 0}
+.pager button{font-size:14px;min-width:36px;padding:5px 10px}
+.controls{margin:6px 0 12px;gap:9px}.controls input[type=search]{flex:1;min-width:min(100%,210px)}
+.controls label{display:flex;gap:5px;align-items:center}
+.controls input[type=checkbox]{width:17px;height:17px}
+.panel{padding:16px;border:1px solid var(--border,#d6e0e5);background:var(--card,#fff);color:var(--card-foreground,#172e3b);border-radius:var(--radius,10px);margin:12px 0}
+h2,h3,p{margin:0}h2{font-size:20px}h3{font-size:16px}p+p{margin-top:5px}
+.hint,.src,small{font-size:13px;color:var(--muted-foreground,#4a6577)}
+.relations{display:grid;grid-template-columns:1fr minmax(150px,1fr) 1fr;gap:18px;margin:15px 0}
+.relations>div{min-width:0}.relations b{font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.relations .subject{background:var(--muted,#eef4f7);color:var(--foreground,#183d52);padding:16px;border-radius:var(--radius,10px);align-self:center;text-align:center}
+.chips{gap:4px;padding-top:5px}.chip{padding:4px 7px;font-size:13px}.dev{border-style:dashed}
+.note{padding:12px 0;border-top:1px solid var(--border,#d6e0e5);font-size:13px}
+#count{font-size:14px;font-weight:600;margin:9px 0 13px}
+.tree ul{margin:0 0 0 9px;padding:0 0 0 17px;border-left:1px solid var(--border,#cad9df);list-style:none}
+.tree{font-size:14px;overflow-wrap:anywhere}
+.tree>ul{padding:0;margin:0;border-left:0}
+.tree summary,.leaf{padding:5px 0}
+.tree .src{display:inline;margin-left:12px;overflow-wrap:anywhere}
+.tree details[open]>summary>code:first-child{font-weight:700}
+.tree summary::marker{color:var(--muted-foreground,#54748a)}
+.leaf{padding-left:17px}
+.tag{display:inline-block;font:12px var(--font-sans,system-ui,sans-serif);margin:0 6px;padding:2px 6px;border-radius:5px;background:var(--muted,#e9eff3);color:var(--muted-foreground,#436273)}
+.pack{border-top:1px solid var(--border,#d6e0e5);padding:9px 0 14px}
+.pack h3{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:7px}
+.pack h3 button{font-weight:700}
+.file{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;overflow-wrap:anywhere;padding:7px 0;border-bottom:1px solid var(--border,#dde7eb);font-size:14px}
+.empty{padding:24px 0}.stamp{font-size:12px;letter-spacing:.08em;font-weight:650}
+#about{color:var(--muted-foreground,#4b6879);font-size:13px;padding:14px 0}
+#about summary{font-weight:600}#about p{max-width:96ch;margin-top:8px}
+
+@media(max-width:680px){nav button{font-size:13px;padding:6px 8px}nav{gap:4px}.relations{display:flex;flex-direction:column;gap:9px}.relations .subject{order:-1;align-self:stretch}.tree .src{margin:3px 0 2px 15px;display:block;font-size:12px}.tree ul{padding-left:8px;margin-left:5px}.file{grid-template-columns:1fr;gap:4px}.context{font-size:12px}.controls input[type=search]{flex-basis:100%}}
+@media print{nav,.tools,#about,.context,.controls{display:none!important}.plate{width:100%!important}.pack{break-inside:avoid}#area{overflow:visible}}
+</style></head>
+<body>
+<div class="context"><span class="stamp">OPENMHD-RS &nbsp; / &nbsp; SOURCE MAP</span><code id="rev"></code></div>
+<nav aria-label="Architecture views" id="nav"></nav>
+<main>
+<div id="area">__PLATES__</div>
+<div class="tools" id="zoom"><span>Choose a package to inspect its modules and dependencies.</span>
+<div class="pager"><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Reset zoom">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<section id="explore" hidden>
+<div class="controls">
+<select id="choose" aria-label="Package"></select>
+<input type="search" id="query" aria-label="Search names and paths" placeholder="Find a module, target or file…">
+<label id="testOpt"><input type="checkbox" id="tests"> Test modules</label>
+<select id="kind" aria-label="Target type" hidden><option value="">All targets</option><option value="bin">Binaries</option><option value="lib">Libraries</option><option value="example">Examples</option><option value="test">Integration tests</option><option value="custom-build">Build scripts</option></select>
+<button id="clear">Reset</button></div>
+<div id="detail"></div>
+<div id="count" aria-live="polite"></div><div id="rows"></div>
+</section>
+</main>
+<details id="about"><summary>Scope and source coverage</summary>
+<p id="summary"></p>
+<p>The overview shows selected direct imports. Orange arrows identify example hosts and the research workflow. The matrix lists all direct internal links and external crates. Development links can be used by example programs and tests. The execution diagrams describe selected call paths.</p>
+<p>The explorer includes every tracked Rust file under the product packages’ <code>src/</code> directories. File modules point to their first line. Inline modules point to the declaration. Feature-gated declarations appear together. Generated code and macro expansions are outside this source view. Examples, integration tests and build scripts are indexed by Cargo target.</p>
+<p>Auxiliary Cargo roots live in <code>benchmarks/m2/backend</code>, <code>benchmarks/m3/gravity-threading</code> and <code>docs/galaxy/dependency_audit</code>. The frozen historical copy in <code>tests/reference/</code> is excluded. Scientific acceptance and known limitations are recorded in <code>docs/ROADMAP.md</code> and <code>docs/VALIDATION.md</code>.</p>
+</details>
+<script type="application/json" id="model">__INVENTORY__</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), model=JSON.parse($('model').textContent), db=model.packages, names=Object.keys(db);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const headings=['Overview','Dependencies','MHD','Gravity & discs','Execution','Connections','Modules','Targets'];
+let tab=0, scale=1;
+$('rev').textContent=model.label+'  ·  '+model.revision;
+const c=model.counts;
+$('summary').textContent=names.length+' product packages, '+c.normal+' regular and '+c.development+' development links. '+c.modules+' module entries across '+c.files+' source files, including '+c.test_modules+' test-only modules. Cargo reports '+c.bin+' binaries, '+c.lib+' libraries, '+c.example+' examples, '+c.test+' integration tests and '+c['custom-build']+' build script.';
+$('choose').innerHTML='<option value="">All packages</option>'+names.map(n=>'<option>'+esc(n)+'</option>').join('');
+$('nav').innerHTML=headings.map((n,i)=>'<button data-tab="'+i+'">'+esc(n)+'</button>').join('');
+function change(i) {
+  tab=i;
+  [...$('nav').children].forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+  [...$('area').children].forEach((el,j)=>el.hidden=j!==i);
+  $('area').hidden=$('zoom').hidden=i>=6;
+  $('explore').hidden=i<6;
+  $('kind').hidden=i!==7;
+  $('testOpt').hidden=i!==6;
+  if(i>=6) render(); else {
+    $('zoom').firstElementChild.textContent=i===5?'Point to a package or use Tab to trace its links. Select it to see its modules.':'Choose a package to inspect its modules and dependencies.';
+    resize(1);
+  }
+}
+function pick(k) {
+  $('query').value=''; $('kind').value=k==='examples'?'example':'';
+  $('choose').value=k==='examples'?'':k;
+  change(k==='examples'||tab===7?7:6);
+  $('choose').focus({preventScroll:true});
+  if($('nav').getBoundingClientRect().top<0) $('nav').scrollIntoView({block:'start'});
+}
+function chip(k, dev=false){return '<button class="chip'+(dev?' dev':'')+'" data-key="'+esc(k)+'">'+esc(k)+(dev?' · dev':'')+'</button>'}
+function links(k,incoming){
+  return ['deps','dev'].map(d=>names.filter(n=>incoming?db[n][d].includes(k):db[k][d].includes(n)).map(n=>chip(n,d==='dev')).join('')).join('') || '<small>No internal packages</small>';
+}
+function panel(k){
+  if(!k) return '';
+  const p=db[k], role=model.roles[k];
+  const features=Object.entries(p.features).map(([f,v])=>'<code>'+esc(f)+'</code>'+(v.length?' → '+esc(v.join(', ')):'')).join('<br>');
+  return '<div class="panel"><h2><code>'+esc(k)+'</code></h2><p>'+esc(role[1])+' · '+esc(role[2])+'</p>'+
+    '<div class="relations"><div><b>Used by →</b><div class="chips">'+links(k,true)+'</div></div>'+
+    '<div class="subject"><code>'+esc(p.dir)+'</code><br><small>'+p.modules.length+' entries including tests · '+p.targets.length+' targets</small></div>'+
+    '<div><b>→ Depends on</b><div class="chips">'+links(k,false)+'</div></div></div>'+
+    '<div class="note">External crates &nbsp; <code>'+esc(p.external.join('  ·  ')||'None')+'</code>'+
+    (features?'<details><summary>Feature flags</summary>'+features+'</details>':'')+'</div>'+
+    '<div class="chips"><button data-tab="'+(tab===6?7:6)+'">'+(tab===6?'See package targets':'See package modules')+'</button><button data-key="">All packages</button></div></div>';
+}
+function tree(list,k){
+  const roots=[], entries=new Map();
+  for(const row of list){
+    const name=row[0], parent=entries.get(name.split('::').slice(0,-1).join('::')), item={row,children:[]};
+    (parent?parent.children:roots).push(item);entries.set(name,item);
+  }
+  function show(nodes,d){
+    return '<ul>'+nodes.map(({row,children})=>{
+      const [full,path,line,test]=row;
+      const label='<code title="'+esc(full)+'">'+esc(full.split('::').pop())+'</code>'+(test?'<span class="tag">test</span>':'')+'<code class="src">'+esc(path.slice(db[k].dir.length+1))+':'+line+'</code>';
+      return children.length?'<li><details '+(d<1?'open':'')+'><summary>'+label+' <small>('+children.length+')</small></summary>'+show(children,d+1)+'</details></li>':'<li class="leaf">'+label+'</li>'
+    }).join('')+'</ul>';
+  }
+  return '<div class="tree">'+show(roots,0)+'</div>';
+}
+function render(){
+  const k=$('choose').value, q=$('query').value.trim().toLowerCase(), mod=tab===6;
+  $('detail').innerHTML=panel(k);
+  let rows='',total=0;
+  for(const name of k?[k]:names){
+    const list=(mod?db[name].modules:db[name].targets).filter(r=>
+      (mod?(!r[3]||$('tests').checked):(!$('kind').value||$('kind').value===r[0]))&&
+      (!q||r.join(' ').toLowerCase().includes(q)));
+    if(!list.length)continue;
+    total+=list.length;
+    rows+='<section class="pack"><h3>'+chip(name)+' <small>'+esc(db[name].dir)+' · '+list.length+'</small></h3>';
+    if(mod&&!q) rows+=tree(list,name);
+    else for(const row of list){
+      const [label,path,tag]=mod?[row[0],row[1]+':'+row[2],row[3]?'test':'']:[row[1],row[2],row[0]];
+      rows+='<div class="file"><div><code>'+esc(label)+'</code>'+(tag?'<span class="tag">'+esc(tag)+'</span>':'')+'</div><code class="src">'+esc(path)+'</code></div>';
+    }
+    rows+='</section>';
+  }
+  $('count').innerHTML=total+' '+(mod?'module entries':'Cargo targets')+(mod&&!q&&total?' &nbsp; <button id="expand">Expand all</button> <button id="collapse">Collapse all</button>':'');
+  $('rows').innerHTML=rows||'<p class="empty">No matches. Try all packages or change the filter.</p>';
+}
+function resize(v){
+  scale=Math.max(1,Math.min(3,v));
+  $('v'+tab).style.width=(scale*100)+'%';
+  $('fit').textContent=scale===1?'Fit':Math.round(scale*100)+'% · Fit';
+  $('minus').disabled=scale===1;$('plus').disabled=scale===3;
+  if(scale===1)$('area').scrollLeft=0;
+}
+document.addEventListener('click',e=>{
+  const n=e.target.closest('[data-key],[data-tab],button'); if(!n)return;
+  if(n.hasAttribute('data-key'))pick(n.dataset.key);
+  else if(n.hasAttribute('data-tab')){if(!n.closest('#nav')){$('kind').value='';$('query').value=''}change(+n.dataset.tab)}
+  else if(n.id==='clear'){$('tests').checked=false;pick('')}
+  else if(n.id==='expand'||n.id==='collapse')document.querySelectorAll('.tree details').forEach(t=>t.open=n.id==='expand');
+  else if(n.id==='plus'||n.id==='minus'||n.id==='fit')resize(n.id==='fit'?1:scale+(n.id==='plus'?0.5:-0.5));
+});
+document.addEventListener('keydown',e=>{if(e.target.matches('g[data-key]')&&['Enter',' '].includes(e.key)){e.preventDefault();pick(e.target.dataset.key)}});
+['choose','tests','kind'].forEach(id=>$(id).addEventListener('change',render));
+$('query').addEventListener('input',render);
+function trace(node){
+  const related=new Set();
+  for(const path of document.querySelectorAll('#v5 [data-source]')){
+    const match=node&&(node.dataset.side==='0'?path.dataset.source:path.dataset.dest)===node.dataset.pkg;
+    path.classList.toggle('fade',!!node&&!match);
+    if(match)related.add(node.dataset.side==='0'?path.dataset.dest:path.dataset.source);
+  }
+  for(const item of document.querySelectorAll('#v5 [data-side]')){
+    const match=node&&(item===node||(node.dataset.side!==item.dataset.side&&related.has(item.dataset.pkg)));
+    item.classList.toggle('fade',!!node&&!match);
+    item.classList.toggle('related',!!match);
+  }
+}
+for(const item of document.querySelectorAll('#v5 [data-side]')){
+  for(const event of ['pointerenter','focusin'])item.addEventListener(event,()=>trace(item));
+  for(const event of ['pointerleave','focusout'])item.addEventListener(event,()=>trace(null));
+}
+change(0);
+</script>
+</body></html>

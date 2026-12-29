@@ -51,7 +51,9 @@ jobs:
           # Four programs run for real: two processes with two threads each must
           # give the same state as one process with one thread.
           examples = ["moving-wave-mpi", "jeans-refinement-mpi", "magnetic-shear-mpi", "magnetic-disc-mpi"]
-          names = [word for name in examples for word in ("--example", name)]
+          # The wind restart experiment also has a separately recorded REANA run.
+          drivers = ["galaxy-mpi", "galaxy-steps-mpi", "cosmic-box-mpi", "galaxy-wind-check"]
+          names = [word for name in examples + drivers for word in ("--example", name)]
           large = ["--features", "large-geometry-budget"]
           subprocess.run(["cargo", "build", *manifest, "--release", *large, *names], env=env, check=True)
           folder = Path("apps/openmhd-mpi/target/release/examples")

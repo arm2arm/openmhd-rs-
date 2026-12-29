@@ -1,0 +1,6 @@
+test_transverse_contraction (__main__.Shape.test_transverse_contraction) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

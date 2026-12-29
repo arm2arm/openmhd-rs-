@@ -1,0 +1,6 @@
+test_exchange (__main__.Portable.test_exchange) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

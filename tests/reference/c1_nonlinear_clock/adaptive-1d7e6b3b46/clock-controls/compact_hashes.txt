@@ -1,0 +1,6 @@
+test_compact_hashes (__main__.AdaptiveClocks.test_compact_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

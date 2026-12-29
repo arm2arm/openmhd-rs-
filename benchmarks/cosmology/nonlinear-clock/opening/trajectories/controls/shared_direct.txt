@@ -1,0 +1,6 @@
+test_shared_direct (__main__.Opening.test_shared_direct) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

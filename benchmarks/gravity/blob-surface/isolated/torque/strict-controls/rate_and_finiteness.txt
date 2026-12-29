@@ -1,0 +1,6 @@
+test_rate_and_finiteness (__main__.Torque.test_rate_and_finiteness) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

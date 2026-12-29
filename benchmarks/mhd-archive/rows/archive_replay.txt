@@ -1,0 +1,6 @@
+test_archive_replay (test_reduce.Diagnostics.test_archive_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+OK

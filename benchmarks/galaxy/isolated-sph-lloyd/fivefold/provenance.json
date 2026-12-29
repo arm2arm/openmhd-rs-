@@ -1,0 +1,460 @@
+{
+  "revision": "45cbe0565b307529210dd4f9b846d7332cd33332",
+  "source_tgz_sha256": "3b5bf7b9fbdd4e19f38dc4bfdc0978f11873010483d31a6db1f0fa8b3eb7d4e8",
+  "linux_build": {
+    "job": 613165,
+    "cpu": 8,
+    "memory": "16Gi",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "solver_sha256": "40cf0282cf8b5c2c64d0b64616e3536c30c6082d0e86d78f1f1259ad6e20edd6",
+    "test_sha256": "e48b5e6006d188e11b8540966ea307c0f178017607cca813c9406269500e038b"
+  },
+  "workflows": {
+    "test": {
+      "mixed_clocks_conserve_and_change_trajectories": {
+        "name": "isph28-45cbe056test-mixed-clocks-conserve-and-change-trajectories.1",
+        "args": [
+          "./solver",
+          "clocks::mixed_clocks_conserve_and_change_trajectories",
+          "--exact",
+          "--nocapture"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "e48b5e6006d188e11b8540966ea307c0f178017607cca813c9406269500e038b"
+        },
+        "command_sha256": "94d03924a1315efb8a80972a238c09a8d6b773418c6a71070e8344c6847faf56",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "86acfc670ac3a473f48362cae682d9ad84832bbea9586c5c591fc55feb746724",
+        "start": "Mon Dec 28 07:42:59 AM UTC 2026",
+        "end": "Mon Dec 28 07:42:59 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ]
+      },
+      "predicted_lloyd_and_shared_fluxes": {
+        "name": "isph28-45cbe056test-predicted-lloyd-and-shared-fluxes.1",
+        "args": [
+          "./solver",
+          "predicted_lloyd_and_shared_fluxes",
+          "--exact",
+          "--nocapture"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "e48b5e6006d188e11b8540966ea307c0f178017607cca813c9406269500e038b"
+        },
+        "command_sha256": "5ad933d8da505d03f32541272dca68dfed9ba7ae1889d53524aa43e9ded85414",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "e6f329c7ce6eb90d544479e439c1ae2895d6ed5d21e2e988641e6a3faab94a49",
+        "start": "Mon Dec 28 07:42:55 AM UTC 2026",
+        "end": "Mon Dec 28 07:42:55 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ]
+      },
+      "pressure_pair_work_and_boost": {
+        "name": "isph28-45cbe056test-pressure-pair-work-and-boost.1",
+        "args": [
+          "./solver",
+          "sph::pressure_pair_work_and_boost",
+          "--exact",
+          "--nocapture"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "e48b5e6006d188e11b8540966ea307c0f178017607cca813c9406269500e038b"
+        },
+        "command_sha256": "40fc553c0f6ce2656151d2eff300456af3c88dd64680eeae8e1074bf5bb26ee2",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "21c4b2184a6265b0d5eb2e63ed9b394a9f106092eb8338575b3a1b5938592570",
+        "start": "Mon Dec 28 07:42:49 AM UTC 2026",
+        "end": "Mon Dec 28 07:42:49 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ]
+      },
+      "rectangular_disk_sampling": {
+        "name": "isph28-45cbe056test-rectangular-disk-sampling.1",
+        "args": [
+          "./solver",
+          "rectangular_disk_sampling",
+          "--exact",
+          "--nocapture"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "e48b5e6006d188e11b8540966ea307c0f178017607cca813c9406269500e038b"
+        },
+        "command_sha256": "5443699273bbc440df56bb1a26aae1c15361fb61167d053b8ca556d59cfb00b2",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "70c9a4a815e7afdb487a927ebe67ab4b09a41b4e257a458ab60c66412a36cf08",
+        "start": "Mon Dec 28 07:42:53 AM UTC 2026",
+        "end": "Mon Dec 28 07:42:53 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ]
+      },
+      "shared_disk_and_planar_geometry": {
+        "name": "isph28-45cbe056test-shared-disk-and-planar-geometry.1",
+        "args": [
+          "./solver",
+          "shared_disk_and_planar_geometry",
+          "--exact",
+          "--nocapture"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "e48b5e6006d188e11b8540966ea307c0f178017607cca813c9406269500e038b"
+        },
+        "command_sha256": "00416584438605042177b25cd5e1967d0e126c79e305c2ebe941d90b4759dd62",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "1fe31e688f4843a738cdfbed2f8b47a73a7eb1bd157e1fcd973059f0b8a9243e",
+        "start": "Mon Dec 28 07:42:51 AM UTC 2026",
+        "end": "Mon Dec 28 07:42:51 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ]
+      },
+      "single_clock_reproduces_both_integrators": {
+        "name": "isph28-45cbe056test-single-clock-reproduces-both-integrators.1",
+        "args": [
+          "./solver",
+          "clocks::single_clock_reproduces_both_integrators",
+          "--exact",
+          "--nocapture"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "2Gi",
+        "inputs": {
+          "solver": "e48b5e6006d188e11b8540966ea307c0f178017607cca813c9406269500e038b"
+        },
+        "command_sha256": "2b4f9459397fd8f0e5263852e0776698330efd5e53e2934730aa6d3268f2e9b0",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "acde832809cc78cb579aa5638a0e657ce0b07cf5f67328aeb335bfbc872eda21",
+        "start": "Mon Dec 28 07:42:57 AM UTC 2026",
+        "end": "Mon Dec 28 07:42:57 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "2147483648"
+        ]
+      }
+    },
+    "short": {
+      "lloyd/adaptive": {
+        "name": "isph28-45cbe056shortlloyd-adaptive.1",
+        "args": [
+          "./solver",
+          "lloyd",
+          "160x200",
+          "2",
+          "adaptive",
+          "snapshots"
+        ],
+        "threads": 8,
+        "cpu": 8,
+        "memory": "4Gi",
+        "inputs": {
+          "solver": "40cf0282cf8b5c2c64d0b64616e3536c30c6082d0e86d78f1f1259ad6e20edd6"
+        },
+        "command_sha256": "f1b2c3dd5f475810b731539a81b352589043837f3981984074548174c1d14421",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "1024553db197f274f1e995fc5ae7dd87264f5deb3fdfa2175c4776d7b2b9495d",
+        "start": "Mon Dec 28 07:43:35 AM UTC 2026",
+        "end": "Mon Dec 28 07:43:43 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "4294967296"
+        ],
+        "snapshots_sha256": "d720f1ea575db08289548864946780c96c984d62f2338ba3c4fafdc55e897595"
+      },
+      "lloyd/fixed": {
+        "name": "isph28-45cbe056shortlloyd-fixed.1",
+        "args": [
+          "./solver",
+          "lloyd",
+          "160x200",
+          "2",
+          "16",
+          "snapshots"
+        ],
+        "threads": 8,
+        "cpu": 8,
+        "memory": "4Gi",
+        "inputs": {
+          "solver": "40cf0282cf8b5c2c64d0b64616e3536c30c6082d0e86d78f1f1259ad6e20edd6"
+        },
+        "command_sha256": "6b969d7195ead57e1e029b878b258dde91eb2580b3ac90848e1f078c5f828083",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "fff2677f7f50d0862765125e364a77979a26bcbc425181696dc07b64b0189120",
+        "start": "Mon Dec 28 07:43:39 AM UTC 2026",
+        "end": "Mon Dec 28 07:43:47 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "4294967296"
+        ],
+        "snapshots_sha256": "4386f677fa85d1c303f240d7eb9aeeb551c0e952d1d207f27bfd74b554420c4e"
+      },
+      "lloyd/original": {
+        "name": "isph28-45cbe056shortlloyd-original.1",
+        "args": [
+          "./solver",
+          "lloyd",
+          "80",
+          "1",
+          "6",
+          "snapshots"
+        ],
+        "threads": 8,
+        "cpu": 8,
+        "memory": "4Gi",
+        "inputs": {
+          "solver": "40cf0282cf8b5c2c64d0b64616e3536c30c6082d0e86d78f1f1259ad6e20edd6"
+        },
+        "command_sha256": "0963b5015ff15464ffece6e71183648e72bd5dafb9f7cd8eecf1cfefb1e3a3c3",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "091a49955d8ceeb0ecc7becf7be409a9b5d38afe8358dc708e0fbf620c11e85b",
+        "start": "Mon Dec 28 07:43:37 AM UTC 2026",
+        "end": "Mon Dec 28 07:43:38 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "4294967296"
+        ],
+        "snapshots_sha256": "4b0f983cc51f0dfe1b8f442e31c7d0bbcf1a6ab82ee822e26f79228ab7008101"
+      },
+      "sph/adaptive": {
+        "name": "isph28-45cbe056shortsph-adaptive.1",
+        "args": [
+          "./solver",
+          "sph",
+          "160x200",
+          "2",
+          "adaptive",
+          "snapshots"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "4Gi",
+        "inputs": {
+          "solver": "40cf0282cf8b5c2c64d0b64616e3536c30c6082d0e86d78f1f1259ad6e20edd6"
+        },
+        "command_sha256": "636cffe34951ce926452f6475e61f9ffc79f46dda556f8958d5bcace126521b9",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "afc77e6222189c68ff2a31689e956cabcf65bccce4e14a9a538c6ef759cc24ff",
+        "start": "Mon Dec 28 07:43:33 AM UTC 2026",
+        "end": "Mon Dec 28 07:43:35 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "4294967296"
+        ],
+        "snapshots_sha256": "5f7bf551988c3493a99cc693eb625361d176db949f96ff2f1ca9b1564355a9e8"
+      },
+      "sph/fixed": {
+        "name": "isph28-45cbe056shortsph-fixed.1",
+        "args": [
+          "./solver",
+          "sph",
+          "160x200",
+          "2",
+          "16",
+          "snapshots"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "4Gi",
+        "inputs": {
+          "solver": "40cf0282cf8b5c2c64d0b64616e3536c30c6082d0e86d78f1f1259ad6e20edd6"
+        },
+        "command_sha256": "6d9fe84da0b6d8f6dc912a732813b06995d01b86de78c5c4dc5f723ac6feb41c",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "22d6d709cd4e1a99eb6faf97ba663283a2baa58715b27984ba0ef5e3891bb9b0",
+        "start": "Mon Dec 28 07:43:31 AM UTC 2026",
+        "end": "Mon Dec 28 07:43:34 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "4294967296"
+        ],
+        "snapshots_sha256": "95227738174f578772d01e409745805f01cf00b2e9cb701ef7dca3845307cb1d"
+      },
+      "sph/original": {
+        "name": "isph28-45cbe056shortsph-original.1",
+        "args": [
+          "./solver",
+          "sph",
+          "80",
+          "1",
+          "6",
+          "snapshots"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "4Gi",
+        "inputs": {
+          "solver": "40cf0282cf8b5c2c64d0b64616e3536c30c6082d0e86d78f1f1259ad6e20edd6"
+        },
+        "command_sha256": "313584930199797bdf3ee2f6772596c6537af56f3ecdd978987b8c699d1f1a1d",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "337313f86c2f33f9316edccfd2b27dac9b778668aad7ebb271cfe3bb815c855b",
+        "start": "Mon Dec 28 07:43:29 AM UTC 2026",
+        "end": "Mon Dec 28 07:43:29 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "4294967296"
+        ],
+        "snapshots_sha256": "bb0c330a2d39dca7ceffedd75186c1ee9e5e183f4ce62140c0c47964cb546646"
+      }
+    },
+    "full": {
+      "lloyd/adaptive": {
+        "name": "isph28-45cbe056fulllloyd-adaptive.1",
+        "args": [
+          "./solver",
+          "lloyd",
+          "160x200",
+          "192",
+          "adaptive",
+          "snapshots"
+        ],
+        "threads": 8,
+        "cpu": 8,
+        "memory": "4Gi",
+        "inputs": {
+          "solver": "40cf0282cf8b5c2c64d0b64616e3536c30c6082d0e86d78f1f1259ad6e20edd6"
+        },
+        "command_sha256": "b2ba914f5840f87d7385638b6a140fb153aa94bd0d809dce8f219af553eb72cc",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "7ab99aa0163b2a0f4ec648a76aed79e5a71e00456355327945a9bcb850dfa352",
+        "start": "Mon Dec 28 07:44:31 AM UTC 2026",
+        "end": "Mon Dec 28 07:59:14 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "4294967296"
+        ],
+        "snapshots_sha256": "da5ee89b3d2fa9517e8295192372a427046db9986072a6b5492eb910bc94310d"
+      },
+      "sph/adaptive": {
+        "name": "isph28-45cbe056fullsph-adaptive.1",
+        "args": [
+          "./solver",
+          "sph",
+          "160x200",
+          "192",
+          "adaptive",
+          "snapshots"
+        ],
+        "threads": 1,
+        "cpu": 1,
+        "memory": "4Gi",
+        "inputs": {
+          "solver": "40cf0282cf8b5c2c64d0b64616e3536c30c6082d0e86d78f1f1259ad6e20edd6"
+        },
+        "command_sha256": "28f2422b6169a3e801a0cec9e09e0f0155079976261798565fd117dd4874c9b5",
+        "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+        "output_sha256": "b981415be0204e71fc4d70538230d30a183a11235f0a7b60ea4872366dbe103d",
+        "start": "Mon Dec 28 07:44:33 AM UTC 2026",
+        "end": "Mon Dec 28 07:48:05 AM UTC 2026",
+        "resources": [
+          "x86_64",
+          "1",
+          "max 100000",
+          "4294967296"
+        ],
+        "snapshots_sha256": "a8c45de875088adf41caeedc7dfae58b58fedbf29c3bcdc1b69eda3be6397c9e"
+      }
+    }
+  },
+  "files": {
+    "data/controls.json": "9d18e772d4b91910b7917c4b2d9c5127ce9c1763bdd05faadf54e616f54d9e92",
+    "data/lloyd-clocks.csv": "0f0bb45265934db574bcad0049869bfdf461267bfd72d718d9769bd6fa42f52a",
+    "data/lloyd-frames.csv": "968f1fc221b8868b893ed862147b2b09e69fb7b099ad70255bf32f3c10470f7c",
+    "data/measurements.json": "35fa07cc27fd84ec02b0504a88bfffa6da5185eea529befbc6381039aab9e7a4",
+    "data/profiles.csv": "c1ae0b416d1edd948b272eb7ed01045b277bdd3afc92b0ac9e639acdfc1aae3e",
+    "data/sph-clocks.csv": "56622b6da69624b677121cc847d0d884a4634d8cd53b9b47503e720d25de3675",
+    "data/sph-frames.csv": "a1c255bac7848500e8b26944bee3546b0b723444e5fa2ec6c7195523aa1ad8f4",
+    "media/diagnostics.png": "6a1fa317c8b37cb283a10dc058a74b4290f17f864629f8f935adaa65616efcbb",
+    "media/disk-096.jpg": "89f6dabed2cd5ac7d33a8038070272acb1b9b1b8c0151d25c37731dd26fd31a5",
+    "media/isolated-disk-1080p.mp4": "1b4eb7f48b9e03135d068e07cc68249643a1ff2efe8abd4a5017000b72f0b5af",
+    "records/full/lloyd-adaptive.progress.xz": "98fad2674895d318b94d497f668338b4ad671a18a284e2b23bfa8746a78e58c3",
+    "records/full/lloyd-adaptive.receipt": "ef32674f9a5fc62e90baa47ac1e01bbde9d1a7026230133b134ecd3945d85d4e",
+    "records/full/sph-adaptive.progress.xz": "ff61c03af3d21ecf85fea549827d8fb12562139d549204389a20f8423f0d92a0",
+    "records/full/sph-adaptive.receipt": "b53856a853aa149ce89c39e1f24d941d493433e9d6dd856e6c3c2997d0e7a87a",
+    "records/short/lloyd-adaptive.progress.xz": "43507723a09970befb4520a02aac873cc5419d105d7b94ba81778dc539854785",
+    "records/short/lloyd-adaptive.receipt": "3e2849100d6e9d731bda5f5ffebd9eecffa8afdc1f4b4431456ef8a02189addf",
+    "records/short/lloyd-fixed.progress.xz": "009d8b4149fc41e349de115bce9ba12beea5cb49775a962a2be60952d27af71a",
+    "records/short/lloyd-fixed.receipt": "125307e902b78ca540725e9d1b5857e5f7f97d3afd683e65aa766a7da928d60b",
+    "records/short/lloyd-original.progress.xz": "692b21d6b42d5e8ce7dc8549d49c7b8b84fa121acc6004a584cb95896d1e730e",
+    "records/short/lloyd-original.receipt": "c7d3619382717fa82590766c299b19b3d501ae1701c0aa09593d49b0f7d393c9",
+    "records/short/sph-adaptive.progress.xz": "7618b5c9d9cecb64fbea65b67f86786f69750155a8a63835af28f6e5a9102d48",
+    "records/short/sph-adaptive.receipt": "38583528cb62fd0ec17f84310d1045fcf68bffd4e80b89dc77175e568618f84e",
+    "records/short/sph-fixed.progress.xz": "61b4a8249c994766c1a4772689d199466e03fab90bf26a710c968df9e480bbb1",
+    "records/short/sph-fixed.receipt": "36db64d07cdf41d8856a56db593e94f64215ef058f8a7c8ecc27f101e1449479",
+    "records/short/sph-original.progress.xz": "c84bd78f1571c4b549417ae0cd4306be035b183a88af64e5159061183d02ebc6",
+    "records/short/sph-original.receipt": "b96d1ad5422099fd131bfa4e97efc817ca2ab8094f732d7b8cf99766d52f390c",
+    "records/test/mixed_clocks_conserve_and_change_trajectories.progress.xz": "409706c519064ec3fd85e5eef62838a477c811a230d675b9b2f1b61259f25032",
+    "records/test/mixed_clocks_conserve_and_change_trajectories.receipt": "cae14f2b118d8e30e33a4fdb6683ac3ede582477f31def19d89d8ea7b1b11631",
+    "records/test/predicted_lloyd_and_shared_fluxes.progress.xz": "9632bd851716d1e0d7f5316b38e202cb28fc7a78c116e41e88fcacc7a6869873",
+    "records/test/predicted_lloyd_and_shared_fluxes.receipt": "c8d1b2881fc140636eb3d441050e8eb6774ffc122d58e56d3d26819266728b69",
+    "records/test/pressure_pair_work_and_boost.progress.xz": "4cccaf65d492405f9b3f94794c2daccb823b3aaecbf3d151674d17fbeadda773",
+    "records/test/pressure_pair_work_and_boost.receipt": "6682afa093cfa0ae6f13a596f41a4538f5ab73c5d82fba25d766784bcb67f315",
+    "records/test/rectangular_disk_sampling.progress.xz": "8cc69da52093871686cd07c170ed27b8c1c02f291ba74e07b6b9b8fe96bc6f5a",
+    "records/test/rectangular_disk_sampling.receipt": "51269089cec02c80ff87a2b2c618bb888de25189e83b61cb6588df8f9ec05c72",
+    "records/test/shared_disk_and_planar_geometry.progress.xz": "27dbe3d0ef15b8db456cc2a6fd3a89e6d9766f5fcb7d117ec28fb824ecee0f70",
+    "records/test/shared_disk_and_planar_geometry.receipt": "4d4bf366198221deb5772286a619bb406f23d597aafb6058010be07c27633815",
+    "records/test/single_clock_reproduces_both_integrators.progress.xz": "ba61513247f6bdafce3bd0d2c64b90b3a55fd20be800e33a574f5556b2b406a9",
+    "records/test/single_clock_reproduces_both_integrators.receipt": "bbd53e2b97b7147c61a59dd9fa5d88addc5450f00b06a4372f8d00a9a55e9c06"
+  },
+  "local_exports": {
+    "disk-000.png": "118c407ac0d095f70882bad04c3a02b314801a36da9954d5787de9798aac4bf3",
+    "disk-001.png": "82d52238167123d31a7772622bb1c83ac14f534fd5509eb3816a36fae7c04e78",
+    "disk-048.png": "2c4e7f46ac73a4fd70ae8ec696651fcca9562cea2a8a63f2e1339eb2b311c593",
+    "disk-096.png": "38de3710103ccaebb0fb196c57607bdf7c924460d2990b80ddc80a4928a21dca",
+    "disk-144.png": "fc47c121bd6c77f676c9886abe85f9442943262bdebc7ef8b77744bb1a9473c2",
+    "disk-192.png": "73028ff53a0fc523d66fd19d8a40af24bf7b56884ced401ef27219e12ba768aa",
+    "isolated-disk-1080p.mp4": "1b4eb7f48b9e03135d068e07cc68249643a1ff2efe8abd4a5017000b72f0b5af",
+    "isolated-disk-4k.mp4": "8064d895b9a08706c91da7db1bd7e603f65f3eff7ce1df2d69902c4a4bb1b360",
+    "snapshots/lloyd.xz": "d87c413165938475ccd85f6674f6bf4546549b6931db9418593c23b735204d7e",
+    "snapshots/sph.xz": "268a41f9c91577b2215b031807b255897c7c0012e69b4ad6fdc0b49dd7a00c9f"
+  }
+}

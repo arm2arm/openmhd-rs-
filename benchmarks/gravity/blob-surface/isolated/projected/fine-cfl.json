@@ -1,0 +1,186 @@
+{
+  "guide-minus-32": {
+    "error": "Error: \"isolated step 1: old-stage CFL exceeded\"\n",
+    "metadata": {
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 3600 ./solver --projected guide minus 32 32 --surface record.faces --work work.txt > solver.txt && timeout 3600 python3 -B fine.py guide minus solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "cce56646545a2e31b49811458f6645772a89aa5dc3a73692887aee46390df58d",
+      "cpu": 8,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "fine.py": "25a229a572d2566d9a458df1de4b3c6f17b8dc49d251b293d124a52ede1b889e",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "fbd0418fadd6938e7e48d22201fa9c75b25afe877d074d56013bd74bcd0373dd",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "16Gi",
+      "name": "om26-cp28d-guide-minus-32",
+      "threads": 8
+    },
+    "receipt": [
+      "Mon Dec 28 03:27:18 PM UTC 2026",
+      "x86_64",
+      "1",
+      "max 100000",
+      "17179869184",
+      "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py",
+      "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py",
+      "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py",
+      "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py",
+      "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py",
+      "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py",
+      "25a229a572d2566d9a458df1de4b3c6f17b8dc49d251b293d124a52ede1b889e  fine.py",
+      "fbd0418fadd6938e7e48d22201fa9c75b25afe877d074d56013bd74bcd0373dd  solver",
+      "Mon Dec 28 03:27:26 PM UTC 2026",
+      "status 1",
+      "bc0af4bf333d3c6556720530927ecf74f39c7ce4509b8544b9b93cb377b5cb9d  progress"
+    ],
+    "return_code": 1,
+    "workflow": "om26-cp28d-guide-minus-32.1"
+  },
+  "guide-plus-32": {
+    "error": "Error: \"isolated step 1: old-stage CFL exceeded\"\n",
+    "metadata": {
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 3600 ./solver --projected guide plus 32 32 --surface record.faces --work work.txt > solver.txt && timeout 3600 python3 -B fine.py guide plus solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "1fb44795b622483f6aa3f3a8d8588713988d0eaca149cf33c76a5471da2c2b08",
+      "cpu": 8,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "fine.py": "25a229a572d2566d9a458df1de4b3c6f17b8dc49d251b293d124a52ede1b889e",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "fbd0418fadd6938e7e48d22201fa9c75b25afe877d074d56013bd74bcd0373dd",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "16Gi",
+      "name": "om26-cp28d-guide-plus-32",
+      "threads": 8
+    },
+    "receipt": [
+      "Mon Dec 28 03:27:22 PM UTC 2026",
+      "x86_64",
+      "1",
+      "max 100000",
+      "17179869184",
+      "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py",
+      "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py",
+      "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py",
+      "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py",
+      "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py",
+      "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py",
+      "25a229a572d2566d9a458df1de4b3c6f17b8dc49d251b293d124a52ede1b889e  fine.py",
+      "fbd0418fadd6938e7e48d22201fa9c75b25afe877d074d56013bd74bcd0373dd  solver",
+      "Mon Dec 28 03:27:29 PM UTC 2026",
+      "status 1",
+      "bc0af4bf333d3c6556720530927ecf74f39c7ce4509b8544b9b93cb377b5cb9d  progress"
+    ],
+    "return_code": 1,
+    "workflow": "om26-cp28d-guide-plus-32.1"
+  },
+  "zero-minus-32": {
+    "error": "Error: \"isolated step 1: old-stage CFL exceeded\"\n",
+    "metadata": {
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 3600 ./solver --projected zero minus 32 32 --surface record.faces --work work.txt > solver.txt && timeout 3600 python3 -B fine.py zero minus solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "64b577028d8958c1793927752b58ac74f1c252169195ead9e22c0d899e7afed9",
+      "cpu": 8,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "fine.py": "25a229a572d2566d9a458df1de4b3c6f17b8dc49d251b293d124a52ede1b889e",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "fbd0418fadd6938e7e48d22201fa9c75b25afe877d074d56013bd74bcd0373dd",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "16Gi",
+      "name": "om26-cp28d-zero-minus-32",
+      "threads": 8
+    },
+    "receipt": [
+      "Mon Dec 28 03:27:20 PM UTC 2026",
+      "x86_64",
+      "1",
+      "max 100000",
+      "17179869184",
+      "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py",
+      "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py",
+      "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py",
+      "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py",
+      "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py",
+      "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py",
+      "25a229a572d2566d9a458df1de4b3c6f17b8dc49d251b293d124a52ede1b889e  fine.py",
+      "fbd0418fadd6938e7e48d22201fa9c75b25afe877d074d56013bd74bcd0373dd  solver",
+      "Mon Dec 28 03:27:28 PM UTC 2026",
+      "status 1",
+      "bc0af4bf333d3c6556720530927ecf74f39c7ce4509b8544b9b93cb377b5cb9d  progress"
+    ],
+    "return_code": 1,
+    "workflow": "om26-cp28d-zero-minus-32.1"
+  },
+  "zero-plus-32": {
+    "error": "Error: \"isolated step 1: old-stage CFL exceeded\"\n",
+    "metadata": {
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 3600 ./solver --projected zero plus 32 32 --surface record.faces --work work.txt > solver.txt && timeout 3600 python3 -B fine.py zero plus solver.txt record.faces work.txt"
+      ],
+      "command_sha256": "1d54c4ecd1dfdfd5be948b63ff6d8b6ad1cb56578d5e703e654993313997783d",
+      "cpu": 8,
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "audit.py": "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29",
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "fine.py": "25a229a572d2566d9a458df1de4b3c6f17b8dc49d251b293d124a52ede1b889e",
+        "isolated.py": "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214",
+        "solver": "fbd0418fadd6938e7e48d22201fa9c75b25afe877d074d56013bd74bcd0373dd",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "16Gi",
+      "name": "om26-cp28d-zero-plus-32",
+      "threads": 8
+    },
+    "receipt": [
+      "Mon Dec 28 03:27:24 PM UTC 2026",
+      "x86_64",
+      "1",
+      "max 100000",
+      "17179869184",
+      "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c  spin.py",
+      "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24  spin_grid.py",
+      "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846  check_surface.py",
+      "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97  field.py",
+      "3c9d8085a085d90f3fc4a3bb98e048ee06fd293a90830a996d0dc7b480ecf214  isolated.py",
+      "aecd68e8bb27ee35a5567c5ebf59b122de7a2bc23561705d01816d830db5ad29  audit.py",
+      "25a229a572d2566d9a458df1de4b3c6f17b8dc49d251b293d124a52ede1b889e  fine.py",
+      "fbd0418fadd6938e7e48d22201fa9c75b25afe877d074d56013bd74bcd0373dd  solver",
+      "Mon Dec 28 03:27:32 PM UTC 2026",
+      "status 1",
+      "bc0af4bf333d3c6556720530927ecf74f39c7ce4509b8544b9b93cb377b5cb9d  progress"
+    ],
+    "return_code": 1,
+    "workflow": "om26-cp28d-zero-plus-32.1"
+  }
+}

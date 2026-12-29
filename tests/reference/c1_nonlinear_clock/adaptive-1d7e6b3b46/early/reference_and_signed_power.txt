@@ -1,0 +1,6 @@
+test_reference_and_signed_power (__main__.AdaptiveComparison.test_reference_and_signed_power) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

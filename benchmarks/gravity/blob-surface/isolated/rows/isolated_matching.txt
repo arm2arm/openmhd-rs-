@@ -1,0 +1,6 @@
+test_isolated_matching (__main__.Pairs.test_isolated_matching) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

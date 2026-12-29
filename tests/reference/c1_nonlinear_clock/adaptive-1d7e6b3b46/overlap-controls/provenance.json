@@ -1,0 +1,197 @@
+{
+  "revision": "1cc7a5beedfcca91d906ac888be5a3b032bae7af",
+  "runs": {
+    "equal_halves": {
+      "archived_sha256": "ac35a1d003d9d3230009b49e0bc3b2c8e816c98ad7be31fdafab0f7424c3c329",
+      "args": [
+        "python3",
+        "-B",
+        "test_adaptive_overlap.py",
+        "AdaptiveOverlap.test_equal_halves",
+        "-v"
+      ],
+      "command_sha256": "2df00abd0de0f0118546430e212ae2c28d16227a007408495a443754d8b06733",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:51:08 AM UTC 2026",
+      "group": "ahp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_overlap.py": "0031322c127b0e24313376248c791fd0d638daaaf84fd82605d571e2659f364d",
+        "test_adaptive_overlap.py": "6ec4153d0a6b377e84559e3fd3c6ea19265e97acea2c8e04e3f039120431648a"
+      },
+      "memory": "1Gi",
+      "name": "om26-ahp27p-equal-halves.1",
+      "output_sha256": "ac35a1d003d9d3230009b49e0bc3b2c8e816c98ad7be31fdafab0f7424c3c329",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:51:08 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "identity_and_edges": {
+      "archived_sha256": "1c975532bd37caee4d0c06c9256b0f2f1bd11a68b7954cc2c7799c3a64bc27aa",
+      "args": [
+        "python3",
+        "-B",
+        "test_adaptive_overlap.py",
+        "AdaptiveOverlap.test_identity_and_edges",
+        "-v"
+      ],
+      "command_sha256": "b31683bfd97ef613b01a34326e21fdd924172508cd57473cff6b997fc5a997dd",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:51:06 AM UTC 2026",
+      "group": "ahp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_overlap.py": "0031322c127b0e24313376248c791fd0d638daaaf84fd82605d571e2659f364d",
+        "test_adaptive_overlap.py": "6ec4153d0a6b377e84559e3fd3c6ea19265e97acea2c8e04e3f039120431648a"
+      },
+      "memory": "1Gi",
+      "name": "om26-ahp27p-identity-and-edges.1",
+      "output_sha256": "1c975532bd37caee4d0c06c9256b0f2f1bd11a68b7954cc2c7799c3a64bc27aa",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:51:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "incomplete_or_corrupt_inventory": {
+      "archived_sha256": "f3c0fc8d8c09df9f925b4642d31a8897d61eb5e6531e299c0b179a1ad1d9a48d",
+      "args": [
+        "python3",
+        "-B",
+        "test_adaptive_overlap.py",
+        "AdaptiveOverlap.test_incomplete_or_corrupt_inventory",
+        "-v"
+      ],
+      "command_sha256": "527ba0b7bb47acfe2714ef192079875aa3a4353b7f6c219c01c7df6cc8d0de2c",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:51:03 AM UTC 2026",
+      "group": "ahp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_overlap.py": "0031322c127b0e24313376248c791fd0d638daaaf84fd82605d571e2659f364d",
+        "test_adaptive_overlap.py": "6ec4153d0a6b377e84559e3fd3c6ea19265e97acea2c8e04e3f039120431648a"
+      },
+      "memory": "1Gi",
+      "name": "om26-ahp27p-incomplete-or-corrupt-inventory.1",
+      "output_sha256": "f3c0fc8d8c09df9f925b4642d31a8897d61eb5e6531e299c0b179a1ad1d9a48d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:51:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "migration_and_underflow": {
+      "archived_sha256": "2439700b30635bc6d216120051f054465303d270d8ff877803e4215274adacbf",
+      "args": [
+        "python3",
+        "-B",
+        "test_adaptive_overlap.py",
+        "AdaptiveOverlap.test_migration_and_underflow",
+        "-v"
+      ],
+      "command_sha256": "9bf400574f212c6462d4d9e905a295599d5c4b33a7d44ef541be80841d0bd6c6",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:51:10 AM UTC 2026",
+      "group": "ahp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_overlap.py": "0031322c127b0e24313376248c791fd0d638daaaf84fd82605d571e2659f364d",
+        "test_adaptive_overlap.py": "6ec4153d0a6b377e84559e3fd3c6ea19265e97acea2c8e04e3f039120431648a"
+      },
+      "memory": "1Gi",
+      "name": "om26-ahp27p-migration-and-underflow.1",
+      "output_sha256": "2439700b30635bc6d216120051f054465303d270d8ff877803e4215274adacbf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:51:10 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "preserve_original_decision": {
+      "archived_sha256": "26cc0f24adb83b805930befcb4d68811032934dbd72a9dcab6d968a9b51faaa7",
+      "args": [
+        "python3",
+        "-B",
+        "test_adaptive_overlap.py",
+        "AdaptiveOverlap.test_preserve_original_decision",
+        "-v"
+      ],
+      "command_sha256": "d77b5c2fdefba4684f6d4457b900dd9fc9a1770643c406536287881490cc9222",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:51:00 AM UTC 2026",
+      "group": "ahp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_overlap.py": "0031322c127b0e24313376248c791fd0d638daaaf84fd82605d571e2659f364d",
+        "test_adaptive_overlap.py": "6ec4153d0a6b377e84559e3fd3c6ea19265e97acea2c8e04e3f039120431648a"
+      },
+      "memory": "1Gi",
+      "name": "om26-ahp27p-preserve-original-decision.1",
+      "output_sha256": "26cc0f24adb83b805930befcb4d68811032934dbd72a9dcab6d968a9b51faaa7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:51:00 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "split_and_merger": {
+      "archived_sha256": "52693cadf308816e925e30ec81c1fb193d6dcf124b53bc3a652a175d7883b47e",
+      "args": [
+        "python3",
+        "-B",
+        "test_adaptive_overlap.py",
+        "AdaptiveOverlap.test_split_and_merger",
+        "-v"
+      ],
+      "command_sha256": "4c922a1636ea0bb92136a5eb0ae4362f0d3af79fb579d067570905de23dafc12",
+      "cpu": 1,
+      "end": "Sun Dec 27 08:51:02 AM UTC 2026",
+      "group": "ahp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_overlap.py": "0031322c127b0e24313376248c791fd0d638daaaf84fd82605d571e2659f364d",
+        "test_adaptive_overlap.py": "6ec4153d0a6b377e84559e3fd3c6ea19265e97acea2c8e04e3f039120431648a"
+      },
+      "memory": "1Gi",
+      "name": "om26-ahp27p-split-and-merger.1",
+      "output_sha256": "52693cadf308816e925e30ec81c1fb193d6dcf124b53bc3a652a175d7883b47e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 08:51:02 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

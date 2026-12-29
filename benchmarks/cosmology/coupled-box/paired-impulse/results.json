@@ -1,0 +1,122 @@
+{
+  "drift-8-192": {
+    "minimum_k": 0.9997642898132906,
+    "central_k": 1.003863394629025,
+    "thermal_ratio": 1.0022815053167833,
+    "min_pressure": 1.6902464335263504e-06,
+    "impulse_fraction": 0.3563845959090095,
+    "original_heat_l1": 1.9819860123156393e-08,
+    "corrected_heat_l1": 5.716690449793723e-22,
+    "physical_pass": false
+  },
+  "drift-8-384": {
+    "minimum_k": 0.9998832962197073,
+    "central_k": 1.0019305737009474,
+    "thermal_ratio": 1.0011386508867668,
+    "min_pressure": 1.693081042908783e-06,
+    "impulse_fraction": 0.35656450247568583,
+    "original_heat_l1": 9.85564827815446e-09,
+    "corrected_heat_l1": 4.969723738438465e-22,
+    "physical_pass": false
+  },
+  "drift-16-192": {
+    "minimum_k": 0.9986745937738365,
+    "central_k": 1.0032309043834127,
+    "thermal_ratio": 1.0010537015274983,
+    "min_pressure": 1.6581969692077342e-06,
+    "impulse_fraction": 0.09198834626120382,
+    "original_heat_l1": 5.076601972797269e-09,
+    "corrected_heat_l1": 8.388016317813132e-22,
+    "physical_pass": false
+  },
+  "drift-16-384": {
+    "minimum_k": 0.9993384944137506,
+    "central_k": 1.0016160991910577,
+    "thermal_ratio": 1.0005252485614842,
+    "min_pressure": 1.660809868358906e-06,
+    "impulse_fraction": 0.09255499194091601,
+    "original_heat_l1": 2.5419812795559197e-09,
+    "corrected_heat_l1": 9.239594820442836e-22,
+    "physical_pass": false
+  },
+  "drift-32-192": {
+    "minimum_k": 0.999512501064917,
+    "central_k": 1.0014232449285614,
+    "thermal_ratio": 1.0002782931706926,
+    "min_pressure": 1.6504963887516798e-06,
+    "impulse_fraction": 0.03398413716344533,
+    "original_heat_l1": 1.6942322469305161e-09,
+    "corrected_heat_l1": 1.2212294647446856e-21,
+    "physical_pass": false
+  },
+  "drift-32-384": {
+    "minimum_k": 0.9997584729726453,
+    "central_k": 1.0007091894342206,
+    "thermal_ratio": 1.0001382027340213,
+    "min_pressure": 1.6530451058917526e-06,
+    "impulse_fraction": 0.03407773964162868,
+    "original_heat_l1": 8.434388507734626e-10,
+    "corrected_heat_l1": 4.6652490038937015e-22,
+    "physical_pass": false
+  },
+  "linear-8-192": {
+    "minimum_k": 0.9994757136569304,
+    "central_k": 1.0031948152908945,
+    "thermal_ratio": 1.0018682104232501,
+    "min_pressure": 1.6899722028546324e-06,
+    "impulse_fraction": 0.3447238898753709,
+    "original_heat_l1": 1.930102152950853e-08,
+    "corrected_heat_l1": 5.282743745630162e-22,
+    "physical_pass": false
+  },
+  "linear-8-384": {
+    "minimum_k": 0.9997388952258666,
+    "central_k": 1.0015928089855446,
+    "thermal_ratio": 1.0009301811779332,
+    "min_pressure": 1.6929437464836554e-06,
+    "impulse_fraction": 0.34484682173687803,
+    "original_heat_l1": 9.594893237892232e-09,
+    "corrected_heat_l1": 4.932613701972951e-22,
+    "physical_pass": false
+  },
+  "linear-16-192": {
+    "minimum_k": 0.9998503011929049,
+    "central_k": 1.002015206747568,
+    "thermal_ratio": 1.000811248665942,
+    "min_pressure": 1.6581133903965947e-06,
+    "impulse_fraction": 0.037313552437978,
+    "original_heat_l1": 1.7180515058783317e-09,
+    "corrected_heat_l1": 8.77977802242684e-22,
+    "physical_pass": false
+  },
+  "linear-16-384": {
+    "minimum_k": 0.9999254221653521,
+    "central_k": 1.0010062161237647,
+    "thermal_ratio": 1.0004033459774744,
+    "min_pressure": 1.6607682378859974e-06,
+    "impulse_fraction": 0.03702793116371043,
+    "original_heat_l1": 8.451594321802973e-10,
+    "corrected_heat_l1": 9.23821904702413e-22,
+    "physical_pass": false
+  },
+  "linear-32-192": {
+    "minimum_k": 0.9999610581239183,
+    "central_k": 1.000584333599119,
+    "thermal_ratio": 1.000168244655658,
+    "min_pressure": 1.6504745688463382e-06,
+    "impulse_fraction": 0.030425121807944933,
+    "original_heat_l1": 1.3173190604447753e-09,
+    "corrected_heat_l1": 1.2477032643815555e-21,
+    "physical_pass": false
+  },
+  "linear-32-384": {
+    "minimum_k": 0.999980596909106,
+    "central_k": 1.0002915444532543,
+    "thermal_ratio": 1.000083738490301,
+    "min_pressure": 1.6530342552864614e-06,
+    "impulse_fraction": 0.03054932932897807,
+    "original_heat_l1": 6.565206266284161e-10,
+    "corrected_heat_l1": 4.665318139663435e-22,
+    "physical_pass": false
+  }
+}

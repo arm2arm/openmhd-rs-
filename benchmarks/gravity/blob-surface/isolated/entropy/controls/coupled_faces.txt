@@ -1,0 +1,6 @@
+test_coupled_faces (__main__.Split.test_coupled_faces) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

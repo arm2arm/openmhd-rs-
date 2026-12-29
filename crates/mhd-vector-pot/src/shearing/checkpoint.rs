@@ -1,10 +1,13 @@
 //! Step-boundary persistence. The image phase and mesh are functions of
 //! the stored absolute time. Only the same source and executable can resume.
-use super::{CellState3, Config, Disc, Exchange, Gravity, OrbitalShear3, ShearingBox, Snapshot};
+use super::{
+    CellState3, Config, Disc, Exchange, Gravity, OrbitalShear3, ShearingBox, Snapshot, Transport,
+};
 use crate::general::{Simulation, checkpoint::executable_fingerprint};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 
 const FORMAT: u64 = 0x5348_4541_5200_0004;
+const TRANSPORT_FORMAT: u64 = 0x5348_4541_5200_0005;
 
 impl ShearingBox {
     pub fn checkpoint(&self) -> Result<Vec<u8>, String> {
@@ -29,6 +32,10 @@ impl ShearingBox {
                 w.usize(2);
                 w.float(g);
             }
+            Gravity::Stratified { g, nu } => {
+                w.usize(3);
+                w.floats(&[g, nu, s.exchange.wall]);
+            }
         }
         w.float(s.disc.beta.unwrap_or(0.));
         w.usize(usize::from(s.disc.regularize));
@@ -43,17 +50,33 @@ impl ShearingBox {
             s.exchange.shear_work,
             s.exchange.cooled,
         ]);
+        let format = if s.transport == Transport::default() {
+            FORMAT
+        } else {
+            w.floats(&[
+                s.transport.resistivity,
+                s.transport.viscosity,
+                s.transport.conductivity,
+                s.exchange.ohmic_heat,
+                s.exchange.viscous_heat,
+            ]);
+            TRANSPORT_FORMAT
+        };
         w.usize(s.state.len());
         for cell in &s.state {
             w.floats(&cell.conserved);
             w.floats(&cell.potential);
             w.float(cell.phi);
         }
-        Ok(seal(FORMAT, &w.finish()))
+        Ok(seal(format, &w.finish()))
     }
 
     pub fn restart(bytes: &[u8]) -> Result<Self, String> {
-        let mut r = Decoder::new(unseal(bytes, FORMAT)?);
+        let (data, has_transport) = match unseal(bytes, FORMAT) {
+            Ok(data) => (data, false),
+            Err(_) => (unseal(bytes, TRANSPORT_FORMAT)?, true),
+        };
+        let mut r = Decoder::new(data);
         if r.bytes()? != Simulation::restart_fingerprint()
             || r.bytes()? != executable_fingerprint()?
         {
@@ -70,10 +93,16 @@ impl ShearingBox {
             vertical_speed,
             mean: r.floats()?,
         };
+        let mut wall = 0.;
         let gravity = match r.usize()? {
             0 => Gravity::None,
             1 => Gravity::Sheet(r.float()?),
             2 => Gravity::Periodic(r.float()?),
+            3 => {
+                let [g, nu, impulse] = r.floats()?;
+                wall = impulse;
+                Gravity::Stratified { g, nu }
+            }
             _ => return Err("unknown disc gravity".into()),
         };
         let beta = r.float()?;
@@ -91,13 +120,31 @@ impl ShearingBox {
         let time = r.float()?;
         config.mesh(time)?;
         let initial = r.floats()?;
-        let exchange = Exchange {
+        let mut exchange = Exchange {
+            wall,
             seam: r.floats()?,
             orbit: r.floats()?,
             gravity: r.floats()?,
             background_work: r.float()?,
             shear_work: r.float()?,
             cooled: r.float()?,
+            ..Exchange::default()
+        };
+        let transport = if has_transport {
+            let [resistivity, viscosity, conductivity, ohmic, viscous] = r.floats()?;
+            exchange.ohmic_heat = ohmic;
+            exchange.viscous_heat = viscous;
+            let transport = Transport {
+                resistivity,
+                viscosity,
+                conductivity,
+            };
+            if transport == Transport::default() {
+                return Err("empty shearing transport extension".into());
+            }
+            transport
+        } else {
+            Transport::default()
         };
         let n = r.count(9 * 8)?;
         if n != cells.into_iter().product::<usize>() {
@@ -115,6 +162,7 @@ impl ShearingBox {
         Self::restore(Snapshot {
             config,
             disc,
+            transport,
             initial_potential,
             time,
             state,

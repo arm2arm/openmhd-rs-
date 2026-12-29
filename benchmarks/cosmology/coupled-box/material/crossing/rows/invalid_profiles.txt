@@ -1,0 +1,6 @@
+test_invalid_profiles (__main__.Profiles.test_invalid_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

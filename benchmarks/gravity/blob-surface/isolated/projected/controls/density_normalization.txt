@@ -1,0 +1,6 @@
+test_density_normalization (__main__.Projection.test_density_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

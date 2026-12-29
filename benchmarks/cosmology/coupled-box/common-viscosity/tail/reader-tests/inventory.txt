@@ -1,0 +1,6 @@
+test_inventory (__main__.TimeTail.test_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

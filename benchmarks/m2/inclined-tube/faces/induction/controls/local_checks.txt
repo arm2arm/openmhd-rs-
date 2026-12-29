@@ -1,0 +1,6 @@
+test_local_checks (__main__.Induction.test_local_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

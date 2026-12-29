@@ -1,0 +1,6 @@
+test_capture_identity (__main__.Softening.test_capture_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

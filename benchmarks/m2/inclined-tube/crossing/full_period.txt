@@ -1,0 +1,6 @@
+test_full_period (__main__.TubeControl.test_full_period) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK

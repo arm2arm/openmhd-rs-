@@ -1,0 +1,6 @@
+test_invalid_fan_transfer_and_drift (__main__.Sampling.test_invalid_fan_transfer_and_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+OK

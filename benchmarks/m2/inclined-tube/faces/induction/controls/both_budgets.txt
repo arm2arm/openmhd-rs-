@@ -1,0 +1,6 @@
+test_both_budgets (__main__.Induction.test_both_budgets) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

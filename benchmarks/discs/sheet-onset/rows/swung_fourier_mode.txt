@@ -1,0 +1,6 @@
+test_swung_fourier_mode (__main__.Onset.test_swung_fourier_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK

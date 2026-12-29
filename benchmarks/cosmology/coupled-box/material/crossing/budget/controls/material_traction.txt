@@ -1,0 +1,6 @@
+test_material_traction (__main__.Exchange.test_material_traction) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

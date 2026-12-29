@@ -9,6 +9,8 @@ use std::io::{self, Read};
 pub mod coupled;
 #[path = "sheet_force/infall.rs"]
 mod infall;
+#[path = "sheet_force/material/mod.rs"]
+mod material;
 #[path = "sheet_force/volumes.rs"]
 mod volumes;
 
@@ -146,6 +148,21 @@ fn read_record(text: &str) -> Result<Catalogue> {
 fn main() -> Result<()> {
     // One record per line: side, epsilon, n gas densities and n unwrapped DM positions.
     let args = std::env::args().skip(1).collect::<Vec<_>>();
+    if let [flag, rest @ ..] = args.as_slice() {
+        match flag.as_str() {
+            "material" => return material::run(rest),
+            "precursor" => return material::precursor(rest),
+            "stream" => return material::stream(rest),
+            "relaxed" => return material::relaxed(rest),
+            "refine" => return material::refine(rest),
+            "paired" => return material::paired::run(rest),
+            "collision" => return material::collision::run(rest, material::collision::Law::Local),
+            "strain-collision" => {
+                return material::collision::run(rest, material::collision::Law::Strain);
+            }
+            _ => {}
+        }
+    }
     if args.first().is_some_and(|flag| flag == "--infall") {
         return mhd_parallel::run_cli(&args[1..], infall::run).map_err(|e| e.to_string().into());
     }
@@ -154,7 +171,12 @@ fn main() -> Result<()> {
     match args.as_slice() {
         [flag] if flag == "--volumes" => return volumes::write(&text),
         [] => (),
-        _ => return Err("expected no arguments, --volumes or --infall".into()),
+        _ => {
+            return Err(
+                "expected no arguments, --volumes, --infall, material N CLOCK or precursor N CLOCK END"
+                    .into(),
+            );
+        }
     }
     let Catalogue { n, eps, x, mass } = read_record(&text)?;
     let h = 1. / n as f64;

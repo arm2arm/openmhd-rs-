@@ -1,0 +1,6 @@
+test_force_and_step_identity (__main__.Stream.test_force_and_step_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.024s
+
+OK

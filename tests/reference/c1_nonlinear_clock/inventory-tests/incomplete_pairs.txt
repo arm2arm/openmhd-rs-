@@ -1,0 +1,6 @@
+test_incomplete_pairs (test_review_inventory.ReviewInventory.test_incomplete_pairs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+OK

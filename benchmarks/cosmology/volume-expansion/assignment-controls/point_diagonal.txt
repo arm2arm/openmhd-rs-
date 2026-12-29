@@ -1,0 +1,6 @@
+test_point_diagonal (__main__.Assignment.test_point_diagonal) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

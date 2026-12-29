@@ -1,0 +1,6 @@
+test_pairing_and_gap (__main__.Widths.test_pairing_and_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

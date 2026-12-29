@@ -1,0 +1,203 @@
+{
+  "revision": "77e4f811f5775fdf48c4684f20cae5d982072d26",
+  "runs": {
+    "density_disjoint": {
+      "archived_sha256": "b1a20c6261a540c2d56d5af222c244a67fdb56ec79207c2e8bc1f14ebf463c3f",
+      "args": [
+        "python3",
+        "-B",
+        "test_entropy_jump.py",
+        "EntropyJump.test_density_disjoint",
+        "-v"
+      ],
+      "command_sha256": "e7fd037192d891233b31d5347ddb69fbf5f41ee8861a44fe2c8f16606475e949",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:20:13 AM UTC 2026",
+      "group": "ejp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_entropy_jump.py": "42c7bccaa1c74d373bd5c384271ef948b447456dd158b6615245a38d9f180f47"
+      },
+      "memory": "1Gi",
+      "name": "om26-ejp27p-density-disjoint.1",
+      "output_sha256": "b1a20c6261a540c2d56d5af222c244a67fdb56ec79207c2e8bc1f14ebf463c3f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:20:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "density_guard": {
+      "archived_sha256": "dcce37dd2e44ee339a830a2e78072ea3bfc8735f1ef6015bb14ab6ee4bbd47a1",
+      "args": [
+        "python3",
+        "-B",
+        "test_entropy_jump.py",
+        "EntropyJump.test_density_guard",
+        "-v"
+      ],
+      "command_sha256": "c0f38a9ce80b995e9524a3f0dbc929de7906cbd7546d82352d74ed97c80e19df",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:20:05 AM UTC 2026",
+      "group": "ejp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_entropy_jump.py": "42c7bccaa1c74d373bd5c384271ef948b447456dd158b6615245a38d9f180f47"
+      },
+      "memory": "1Gi",
+      "name": "om26-ejp27p-density-guard.1",
+      "output_sha256": "dcce37dd2e44ee339a830a2e78072ea3bfc8735f1ef6015bb14ab6ee4bbd47a1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:20:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "entropy_disjoint": {
+      "archived_sha256": "16c0ffa80d63cb975d08b3f5d0d0ac78a690f43c5f58bd759fd930343880d5db",
+      "args": [
+        "python3",
+        "-B",
+        "test_entropy_jump.py",
+        "EntropyJump.test_entropy_disjoint",
+        "-v"
+      ],
+      "command_sha256": "9b216fdd05a3ef8c174708bd8fcff47193c082e044be77f8f4d74124eb4d8084",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:20:11 AM UTC 2026",
+      "group": "ejp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_entropy_jump.py": "42c7bccaa1c74d373bd5c384271ef948b447456dd158b6615245a38d9f180f47"
+      },
+      "memory": "1Gi",
+      "name": "om26-ejp27p-entropy-disjoint.1",
+      "output_sha256": "16c0ffa80d63cb975d08b3f5d0d0ac78a690f43c5f58bd759fd930343880d5db",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:20:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "entropy_guard": {
+      "archived_sha256": "49ed95a7160dd4140d9689edfb5fd48f418939fd89d2722b110843b5546b2894",
+      "args": [
+        "python3",
+        "-B",
+        "test_entropy_jump.py",
+        "EntropyJump.test_entropy_guard",
+        "-v"
+      ],
+      "command_sha256": "02cfdfc387ca4f04cbda703111ada1e94ece5df53edebbc65df5f766072088d1",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:20:06 AM UTC 2026",
+      "group": "ejp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_entropy_jump.py": "42c7bccaa1c74d373bd5c384271ef948b447456dd158b6615245a38d9f180f47"
+      },
+      "memory": "1Gi",
+      "name": "om26-ejp27p-entropy-guard.1",
+      "output_sha256": "49ed95a7160dd4140d9689edfb5fd48f418939fd89d2722b110843b5546b2894",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:20:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "invalid": {
+      "archived_sha256": "dc991cb0a5bbf56bb6706e81274f6a8776a788057254a9538a74c1e2fd9a7b73",
+      "args": [
+        "python3",
+        "-B",
+        "test_entropy_jump.py",
+        "EntropyJump.test_invalid",
+        "-v"
+      ],
+      "command_sha256": "727a87f77d32e8fc17ea4ff0ff82331b0feaf5861899ab98bff71b758c2fef9f",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:20:09 AM UTC 2026",
+      "group": "ejp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_entropy_jump.py": "42c7bccaa1c74d373bd5c384271ef948b447456dd158b6615245a38d9f180f47"
+      },
+      "memory": "1Gi",
+      "name": "om26-ejp27p-invalid.1",
+      "output_sha256": "dc991cb0a5bbf56bb6706e81274f6a8776a788057254a9538a74c1e2fd9a7b73",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:20:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mach_two": {
+      "archived_sha256": "a6e82166ad10335bb7e0dac523ffde59c44f72e41607eaa0598e2667f1957bba",
+      "args": [
+        "python3",
+        "-B",
+        "test_entropy_jump.py",
+        "EntropyJump.test_mach_two",
+        "-v"
+      ],
+      "command_sha256": "728ad91f6e540b2088ce9c6ce2951bdd96538474a98a5acc0ef64329d8f52a6b",
+      "cpu": 1,
+      "end": "Sun Dec 27 06:20:02 AM UTC 2026",
+      "group": "ejp27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "entropy_jump.py": "6199fe409155134ed4d13a1a2342d2f5099d4b95e723fa0c61cb8a1343f8d029",
+        "front.py": "1493ac746b24fd42c9fb5c4b199e4073cb911ab770cf06942125c630cd9e6781",
+        "test_entropy_jump.py": "42c7bccaa1c74d373bd5c384271ef948b447456dd158b6615245a38d9f180f47"
+      },
+      "memory": "1Gi",
+      "name": "om26-ejp27p-mach-two.1",
+      "output_sha256": "a6e82166ad10335bb7e0dac523ffde59c44f72e41607eaa0598e2667f1957bba",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 06:20:02 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

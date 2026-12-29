@@ -81,6 +81,33 @@ impl GroundedGraph {
         })
     }
 
+    /// The graph of all cells from its rows, each with its entries in edge
+    /// order. No cell is grounded.
+    pub(super) fn from_rows(
+        ends: Vec<usize>,
+        entries: Vec<(u32, f64)>,
+    ) -> Result<Self, SweepError3> {
+        let size = |row: usize| {
+            let weights = entries[ends[row]..ends[row + 1]].iter().map(|e| e.1);
+            let valid = weights.clone().all(|w| w.is_finite() && w > 0.);
+            let size: f64 = weights.fold(0., |sum, w| sum + w);
+            (valid && size.is_finite() && size > 0.).then_some(size)
+        };
+        let diagonal = mhd_parallel::map_indexed(ends.len() - 1, ROW_GRAIN, size);
+        let diagonal: Option<Vec<_>> = diagonal.into_iter().collect();
+        let diagonal = diagonal.ok_or(SweepError3::SingularGraph)?;
+        let norm_inf = diagonal.iter().map(|d| d + d).fold(0., f64::max);
+        if !norm_inf.is_finite() {
+            return Err(SweepError3::NonFinite);
+        }
+        Ok(Self {
+            ends,
+            entries,
+            diagonal,
+            norm_inf,
+        })
+    }
+
     pub(super) fn solve(&self, rhs: &[f64]) -> Result<Vec<f64>, SweepError3> {
         pcg(self, &self.diagonal, self.norm_inf, rhs.len(), rhs)
     }

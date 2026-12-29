@@ -1,0 +1,18 @@
+{
+  "benchmarks/gravity/gas-blob/evidence/magnetic-20261211/magnetic-control.txt": "f12248d0b986c95e0fa138bfdc2929bac4110cd1f9d06a05bacd70f6d65f6ee0",
+  "benchmarks/gravity/gas-blob/evidence/magnetic-20261211/magnetic-gravity.txt": "8e9f59b74a3ced2eefa77aaae51dc2b2d98756b5a09cd1b59d28fbc2d12905fa",
+  "benchmarks/gravity/gas-blob-moving-100/evidence/20261211-one-tff/control/stdout.txt.gz": "4baaae78ffd863340fbf1de9dc8139a803e8afdede363f032b78c230fd139a21",
+  "benchmarks/gravity/gas-blob-moving-100/evidence/20261211-one-tff/gravity/stdout.txt.gz": "46913b804f6492ee548793d7295a579ed4e75df5800c302919ddda2c40cd5297",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-flow-adaptive-16-160-3.log": "700545f0a0777642a5287d03ac2ceec0ebf5fbd78c33dc54b812d41a7e8ee0f6",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-flow-adaptive-16-320-3.log": "1160e5b7fa41f2a55abdb10ac6f2a381b9cb29487d7dd3dedfc660e44bc91603",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-flow-adaptive-32-320-3.log": "6a0db809a5266fc0c5515b168c4b77b56bb1a0d1581c036d69dafc84f9522c70",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-flow-adaptive-8-80-3.log": "34a97124a5fd913ffc8e56d39f4d3a24b82dc59f5fa59e92dcea452b95a40d4d",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-flow-kept-16-160-3.log": "5f4442800df0e44b4b84e06d4a73c593ed99d1341c4580a190b8dc0d29fa0534",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-flow-kept-32-320-3.log": "4b6bdb3dfe62167d57f9c34e07c1a42e4a0dbd8a94c1840833038af9663b8445",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-flow-kept-8-80-3.log": "44b19d5f84cb7a90e425dc8317d5362c093bd76c43604f992fc35a07aa64510a",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-through-adaptive-16-160-3.log": "b102a8b74ec9d2ccbe141b4aef19f1cc7c7edd03c7b66e98f82ad80e6f251ada",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-through-adaptive-8-80-3.log": "e366460dfa3d0d549209272298228ff4c2e416417cd549e0f902bf84e8781609",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-through-kept-16-160-3.log": "304233ba9d46667bd0dd78a9d0df19e297e556797ef8376666a92dfdc63d2f6e",
+  "benchmarks/m4/magnetic-collapse/rows/collapse-through-kept-8-80-3.log": "586ccfdc9dc4549a4958156b50f8dc9bfdfd53dc85ed98d5cd4c8c4d098acdf5",
+  "docs/images/c03_recovery_20261212/drift/planes.npz": "201fd6890d6d38fac1c258bc1fb3bced0f630c52a69f0d7868eb396e05d93361"
+}

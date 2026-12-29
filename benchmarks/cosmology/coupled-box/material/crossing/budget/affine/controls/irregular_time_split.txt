@@ -1,0 +1,6 @@
+test_irregular_time_split (__main__.Affine.test_irregular_time_split) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

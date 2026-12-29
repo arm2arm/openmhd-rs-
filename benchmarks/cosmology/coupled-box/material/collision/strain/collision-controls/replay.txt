@@ -1,0 +1,6 @@
+test_replay (__main__.Collision.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

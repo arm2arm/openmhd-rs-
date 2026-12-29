@@ -1,0 +1,6 @@
+test_native_inventory_and_shift (__main__.Physical.test_native_inventory_and_shift) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+OK

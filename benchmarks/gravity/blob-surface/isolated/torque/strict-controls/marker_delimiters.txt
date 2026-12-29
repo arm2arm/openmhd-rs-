@@ -1,0 +1,6 @@
+test_marker_delimiters (__main__.Torque.test_marker_delimiters) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.018s
+
+OK

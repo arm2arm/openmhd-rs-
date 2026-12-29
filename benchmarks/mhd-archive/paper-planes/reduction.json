@@ -1,0 +1,343 @@
+{
+  "build": {
+    "binary_sha256": "63e9d56a7dbf096a6d861732912e1fdd1ec0e801035b128f0f86d9c4b3e6e126",
+    "parent": "94e079d2-62cc-4298-a6d3-07a4db0986ec",
+    "source": "bdeda42e1fe3b927bb801c13f9463e585b6014a8"
+  },
+  "cases": {
+    "blast": {
+      "ct128": {
+        "cycle": 2744,
+        "energy_closure_max_abs_grid64": 3.197442310920451e-14,
+        "prior_planes_max_abs": {
+          "Bcc1": 0.0,
+          "dens": 0.0,
+          "press": 0.0
+        },
+        "table": {
+          "bytes": 218395413,
+          "sha256": "274614015e4b7a1f13f6caad3853d8c85465333a7fc81789a63f7c94a60f6bfe"
+        }
+      },
+      "fixed": {
+        "coarse_max_abs": 4.263256414560601e-14,
+        "energy_closure_max_abs_grid64": 1.865174681370263e-14,
+        "files": {
+          "grid.npz": {
+            "bytes": 222834,
+            "sha256": "f6797aa66e422239e9b3913bd3de3ef84e8502d0643b51d5492cb8f5ef134883"
+          },
+          "initial.txt": {
+            "bytes": 90177834,
+            "sha256": "f9abbb9a22fcae4e38e4241e6001de1625cc68bc853466969be5c8e6f57684fa"
+          },
+          "remap.json": {
+            "bytes": 1254,
+            "sha256": "fd84e33dcb1bd06ccdcdd09b779a104a7f51278fba726978c1a386551e2c2c34"
+          },
+          "snapshot.txt": {
+            "bytes": 583060535,
+            "sha256": "32d06e845194622c390dfac45544ce535763632e9186bc8a840a59e38d6677df"
+          }
+        },
+        "frame_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "prior_planes_max_abs": {
+          "Bcc1": 0.0,
+          "dens": 0.0,
+          "press": 0.0
+        },
+        "registered_errors_reproduced": 12,
+        "report": {
+          "bytes": 7227,
+          "sha256": "b8465d2542bc83d946555f4b662477da7cafa6e5eb4727f28ef50d4926f6a69e"
+        }
+      },
+      "fixture": "periodic-blast-v1",
+      "rigid": {
+        "coarse_max_abs": 4.263256414560601e-14,
+        "energy_closure_max_abs_grid64": 2.1316282072803006e-14,
+        "files": {
+          "grid.npz": {
+            "bytes": 305405,
+            "sha256": "344ab0e3cbe2b368bee521cbe0282ee0a52cc3b743fe68cb8807d5d07d667a7e"
+          },
+          "initial.txt": {
+            "bytes": 90177839,
+            "sha256": "49d40f3476fda480b0ac953d3f3a5f918ba9d8b613d3508f8a8aa376d0be12cb"
+          },
+          "remap.json": {
+            "bytes": 1368,
+            "sha256": "98106a6a565d286e83ad357aae608a4918ca59bebf3d2d0b746999a3519608e4"
+          },
+          "snapshot.txt": {
+            "bytes": 583060535,
+            "sha256": "99e1e1cb9a4216167af839cf80294cd2ca2151d6c870657cc5ebfaaf6c9ef9a5"
+          }
+        },
+        "frame_velocity": [
+          0.5,
+          -0.25,
+          0.125
+        ],
+        "prior_planes_max_abs": {
+          "Bcc1": 0.0,
+          "dens": 0.0,
+          "press": 0.0
+        },
+        "registered_errors_reproduced": 12,
+        "report": {
+          "bytes": 7299,
+          "sha256": "ca0c1665ba961aecfcf4ca1b671669bbd2e18ddfb0421b56090778c5f3135db4"
+        }
+      },
+      "time": 0.02
+    },
+    "vortex": {
+      "ct128": {
+        "cycle": 1467,
+        "prior_planes_max_abs": {
+          "Bcc1": 0.0,
+          "dens": 0.0,
+          "mom1": 0.0
+        },
+        "table": {
+          "bytes": 236834132,
+          "sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+        }
+      },
+      "fixed": {
+        "coarse_max_abs": 3.885780586188048e-16,
+        "files": {
+          "grid.npz": {
+            "bytes": 306665,
+            "sha256": "c14851cca9c8083cb1a894cb635ba57171bc61ffc8f7c293f1694d0fb0658e7c"
+          },
+          "initial.txt": {
+            "bytes": 90177840,
+            "sha256": "68ce07bf06d4854eef9ea0739aa693d7258d73ca3db9f09595b97634f0f47696"
+          },
+          "remap.json": {
+            "bytes": 1295,
+            "sha256": "11267529a0c09d7230e82cde846341e0145fa7a995a7bbfcc4a9c9d0b84b46ce"
+          },
+          "snapshot.txt": {
+            "bytes": 583060535,
+            "sha256": "929baedca3c91025c846d9b3d9854b1d6bc84dbb357d678ce3df054880210f83"
+          }
+        },
+        "frame_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "prior_planes_max_abs": {
+          "Bcc1": 0.0,
+          "dens": 0.0,
+          "mom1": 0.0
+        },
+        "registered_errors_reproduced": 12,
+        "report": {
+          "bytes": 6751,
+          "sha256": "b94d42faa057a29b87cab0221f745a6c307159f3339502799c31af13cb4d53a2"
+        }
+      },
+      "fixture": "periodic-orszag-tang-v1",
+      "rigid": {
+        "coarse_max_abs": 3.3306690738754696e-16,
+        "files": {
+          "grid.npz": {
+            "bytes": 313919,
+            "sha256": "f8ef5d5f0edd15174599925fb7417bae358054130110e0538400e1334c34cd69"
+          },
+          "initial.txt": {
+            "bytes": 90177845,
+            "sha256": "c03ba16b3e538f1b1344958f7af3d9208de74cc9e7675939b816ff13b970c51c"
+          },
+          "remap.json": {
+            "bytes": 1312,
+            "sha256": "f49e1d2e028c16b74ee0f75a634e486eb1ef10b72346cd7b63277dd50a8c5f94"
+          },
+          "snapshot.txt": {
+            "bytes": 583060535,
+            "sha256": "e905c492d2e5ed33960e9603d788635bf636003e7a6a94193fd293cdc30df0c7"
+          }
+        },
+        "frame_velocity": [
+          0.5,
+          -0.25,
+          0.125
+        ],
+        "prior_planes_max_abs": {
+          "Bcc1": 0.0,
+          "dens": 0.0,
+          "mom1": 0.0
+        },
+        "registered_errors_reproduced": 12,
+        "report": {
+          "bytes": 6791,
+          "sha256": "46b4fdf727d9e2030a9791fc362aa95483272b00cc47b8db26894670100c10f7"
+        }
+      },
+      "time": 1.0
+    }
+  },
+  "fields": {
+    "blast_dens": {
+      "flat_sha256": "f240e6d621c3af054c8d28a22d92a60324741963054a7bd0551a09021017381c",
+      "maximum": [
+        1.802431727483739,
+        1.8959369187011763,
+        1.850240489497958
+      ],
+      "mean": [
+        0.9744079349228281,
+        0.9728542359388296,
+        0.9729461074696366
+      ],
+      "minimum": [
+        0.4128830793701379,
+        0.3933529443981202,
+        0.3945807590303731
+      ],
+      "relative_l1_over_ct": {
+        "fixed_ct": 0.007033585497271761,
+        "rigid_ct": 0.006210256249109225,
+        "rigid_fixed": 0.0017612424119517833
+      }
+    },
+    "blast_kinetic_energy": {
+      "flat_sha256": "361ec71d02be3d2e59d04433d553ec3d8fcb4fc47792faf140f5ec9a157f3d74",
+      "maximum": [
+        15.501882951399852,
+        18.56754089444012,
+        17.75089764276352
+      ],
+      "mean": [
+        0.6200611993369374,
+        0.6479524343733756,
+        0.646297851604255
+      ],
+      "minimum": [
+        3.897454317558031e-40,
+        2.322194922645282e-10,
+        1.095906593096177e-07
+      ],
+      "relative_l1_over_ct": {
+        "fixed_ct": 0.12103062899300689,
+        "rigid_ct": 0.10997970274943242,
+        "rigid_fixed": 0.02976919897674993
+      }
+    },
+    "blast_magnetic_energy": {
+      "flat_sha256": "40f13a27fcfce890bd641519e2f341b56d2f1e1ad18f9e7b15dba969397c56b9",
+      "maximum": [
+        60.62364891436496,
+        60.58295503624012,
+        60.508103720412834
+      ],
+      "mean": [
+        47.78679649547445,
+        47.75827439760384,
+        47.76582966396329
+      ],
+      "minimum": [
+        28.026593716484143,
+        27.581596937852666,
+        27.59242728207144
+      ],
+      "relative_l1_over_ct": {
+        "fixed_ct": 0.004650838092290601,
+        "rigid_ct": 0.004411379870029654,
+        "rigid_fixed": 0.0006410032628949192
+      }
+    },
+    "blast_press": {
+      "flat_sha256": "ccd609ee702c4871a2fec1ecc63e7ac3a741cac28050a9b78ea3d2b2b32d4928",
+      "maximum": [
+        24.701606571678628,
+        28.661867542175422,
+        28.56830123010631
+      ],
+      "mean": [
+        3.6879648875076896,
+        3.788195909489339,
+        3.779847469666085
+      ],
+      "minimum": [
+        0.8271790789113016,
+        0.7595873664260515,
+        0.7668246132460168
+      ],
+      "relative_l1_over_ct": {
+        "fixed_ct": 0.07747180286828745,
+        "rigid_ct": 0.07399075750197666,
+        "rigid_fixed": 0.006478423128296376
+      }
+    },
+    "vortex_dens": {
+      "flat_sha256": "4b2d9859372b6dffc88143eb3c79a19963cd67a54a63653a570f3b2486a922df",
+      "maximum": [
+        0.39115604663384596,
+        0.38939793134204215,
+        0.3969111784550195
+      ],
+      "mean": [
+        0.23847925962709488,
+        0.23897653071673033,
+        0.2393277134551103
+      ],
+      "minimum": [
+        0.07718864830463111,
+        0.06641704181616831,
+        0.058614509858848064
+      ],
+      "relative_l1_over_ct": {
+        "fixed_ct": 0.05073463654447976,
+        "rigid_ct": 0.062493122856438675,
+        "rigid_fixed": 0.03378808755484695
+      }
+    },
+    "vortex_magnetic_energy": {
+      "flat_sha256": "63339afa511f506468b205a8aa84f1dcb3addf4b6b0cad9dc2a01d83ddaf8955",
+      "maximum": [
+        0.27456183986484045,
+        0.2641460762980713,
+        0.27785026223660636
+      ],
+      "mean": [
+        0.06096835057478928,
+        0.059933400731156446,
+        0.05906722999785017
+      ],
+      "minimum": [
+        0.0012048896176273711,
+        0.0004485318051753418,
+        7.956900003585058e-05
+      ],
+      "relative_l1_over_ct": {
+        "fixed_ct": 0.1569865952072757,
+        "rigid_ct": 0.20471789573949326,
+        "rigid_fixed": 0.1106102431002392
+      }
+    }
+  },
+  "numpy": "2.5.5",
+  "order": [
+    "ct128",
+    "fixed",
+    "rigid"
+  ],
+  "planes": {
+    "bytes": 443143,
+    "sha256": "dfd07ab1e9d1849ea34b0e22c94920fe7922f848fd85ec24217f67aacde7e241"
+  },
+  "prior_planes": {
+    "bytes": 465879,
+    "sha256": "201fd6890d6d38fac1c258bc1fb3bced0f630c52a69f0d7868eb396e05d93361"
+  },
+  "python": "3.12.13"
+}

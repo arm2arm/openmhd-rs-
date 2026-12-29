@@ -1,0 +1,6 @@
+test_command_and_receipt (__main__.Radial.test_command_and_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

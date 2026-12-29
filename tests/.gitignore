@@ -1,0 +1,3 @@
+# Raw outputs kept in the release, see benchmarks/RAW_OUTPUTS.md
+/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clocks/fine/block_timesteps.csv.gz
+/reference/c1_nonlinear_clock/adaptive-1d7e6b3b46/clocks/mesh/block_timesteps.csv.gz

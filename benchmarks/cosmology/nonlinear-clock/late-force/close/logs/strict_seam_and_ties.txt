@@ -1,0 +1,6 @@
+test_strict_seam_and_ties (__main__.Selection.test_strict_seam_and_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

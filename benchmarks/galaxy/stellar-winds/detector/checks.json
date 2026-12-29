@@ -1,0 +1,319 @@
+{
+  "base": "18f7629f7dc274da0c47359c3bd996251033b063",
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "requested": {
+    "cpu": 1,
+    "memory": "2Gi",
+    "threads": 1
+  },
+  "observed": {
+    "cpu_max": "max 100000",
+    "memory_max": 2147483648,
+    "architecture": "x86_64",
+    "python": "3.11.6",
+    "numpy": "1.26.4",
+    "scipy": "1.11.3",
+    "astropy": "7.1.0"
+  },
+  "prepare_sha256": "172481ec4f233dc67d49db5543f27ceadbfcbdf48a0ec2bda93646b82f88dd56",
+  "preview_dependencies_sha256": {
+    "starlight.py": "4b022ae539d0cacc9645625cf13375d6c06bc797ac37a2d48e3678497b09545c",
+    "drawing.py": "56776e7b5041e73eb11f98cac7b9ad52946400b871b14c74da9713e717c474c2"
+  },
+  "platform_probe": "hstp1-58cae3-platform.1",
+  "runs": [
+    {
+      "source_tar_sha256": "6b766511abd87fa671fce421eebeaf0cbd4eb8fd7bba386eb9f116bc7f30ec53",
+      "source_sha256": {
+        "stellar-winds/detector/response.py": "d3e8a12314f544b8b7bf557510142707f4659b86d39e08e6c7f32134308dd80e",
+        "stellar-winds/detector/camera.py": "4776420b5931ed9e3b3da957a7739dd24bc14f0c8df74bb4037eae6bf7250b9b",
+        "stellar-winds/detector/observe.py": "750509ac63efffef4dae4532f28dc9f4e15e8933871428538003e9794d95747f",
+        "stellar-winds/detector/checks.py": "179c0bf908cb38e8b20d4ff3fd10309aa99721c94da1f99c4d4ff2ce7340f421",
+        "stellar-winds/light.py": "75c8cdda533773664819b73efaa530b82473bce640921dfa6219ecfe7a5562db",
+        "stellar-winds/measure.py": "9988a1135685fbac17873070115f8dbf6ba85789f669a686b220400cd9d0418b",
+        "bar/orbits.py": "3fd9b2643e5d88e45ec26d58630c7fdf5a6d29d30609eb0e6616f4b922dd3bf4"
+      },
+      "jobs": {
+        "preflight": {
+          "workflow": "hstp1-58cae3-r1-preflight.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:42:37",
+          "execute_sha256": "333fbb37e2c865986d57393f92e8de0dd722c0b8ae2bc70cf01605c3e8ec4bf2",
+          "receipt_sha256": "05527a8d9463a7c2ccf8d8e37da81cb834bfcd0405041b696246bada20784c82",
+          "finished_utc": "2026-12-26T23:43:13"
+        },
+        "photometry": {
+          "workflow": "hstp1-58cae3-r1-photometry.1",
+          "status": "failed",
+          "created_utc": "2026-12-26T23:43:29",
+          "execute_sha256": "77bd2da6d81c045470f9be68ee2d5b35264263f2fe310fda80f0992d4d822f2e",
+          "receipt_sha256": "d09758171b891caaf9c1e62f1d8bc21bbc3226d9082b7ed97f3ef7a3d4580bee",
+          "finished_utc": "2026-12-26T23:44:28",
+          "error": "1 microJy flat-spectrum count exceeded 2e-10 relative tolerance. Independent test used pi*120^2 instead of SYNPHOT HST area.",
+          "relative_difference": 1.14266674e-09
+        },
+        "noise": {
+          "workflow": "hstp1-58cae3-r1-noise.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:43:29",
+          "execute_sha256": "fff24c89f4de97de09c2d91104ddb539c783ac7f0e42ddd597ac347178140d5d",
+          "receipt_sha256": "d84b549c3dcf15eaa3c23c4314ee9bdfabbc342d24c3c9637c9c455006d40a8c",
+          "finished_utc": "2026-12-26T23:43:58",
+          "result": {
+            "0.0": {
+              "mean_error_sigma": -1.2608880214457978,
+              "variance_ratio": 1.0001222943349153
+            },
+            "0.1": {
+              "mean_error_sigma": -0.024784700672322295,
+              "variance_ratio": 0.9999430811532573
+            },
+            "10.0": {
+              "mean_error_sigma": 0.4802833667377107,
+              "variance_ratio": 0.999182669027456
+            }
+          }
+        },
+        "psf": {
+          "workflow": "hstp1-58cae3-r1-psf.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:43:29",
+          "execute_sha256": "f951df7b9b3e111cd1bea0a432c234ac996bec0e8520a8acab43a20f728d8d99",
+          "receipt_sha256": "c240ac467bc460d020767593134e8c02cf293cb01869ca25b9807171ea31a8c5",
+          "finished_utc": "2026-12-26T23:44:02",
+          "result": {
+            "f555w": {
+              "kernel_sum": 1.0,
+              "finite_pixel_flux_ratio": 1.0000000000000002,
+              "ee_max_error": 0.0015688165858254166,
+              "held_out_max_error": 0.0015688165858254166,
+              "ee_004_008_016_040_198_600": [
+                0.2757087791878433,
+                0.6016726846384366,
+                0.8274588165858254,
+                0.9131183660372234,
+                0.9826097497903097,
+                0.9999993124945007
+              ],
+              "r50_arcsec": 0.06752344257283452
+            },
+            "f438w": {
+              "kernel_sum": 0.9999999999999999,
+              "finite_pixel_flux_ratio": 0.9999999999999994,
+              "ee_max_error": 0.002013505481384681,
+              "held_out_max_error": 0.002013505481384681,
+              "ee_004_008_016_040_198_600": [
+                0.28306114446196073,
+                0.6128807528135195,
+                0.8240635054813846,
+                0.9088740402981381,
+                0.9865150823988831,
+                0.9999999790998699
+              ],
+              "r50_arcsec": 0.06631000098778864
+            },
+            "f336w": {
+              "kernel_sum": 0.9999999999999999,
+              "finite_pixel_flux_ratio": 1.0,
+              "ee_max_error": 0.0021618134781267173,
+              "held_out_max_error": 0.0009205529788622879,
+              "ee_004_008_016_040_198_600": [
+                0.2816800050430186,
+                0.61049011985916,
+                0.8116205529788623,
+                0.8945988413026753,
+                0.9906972095854266,
+                0.9999880745515173
+              ],
+              "r50_arcsec": 0.06655879306864486
+            }
+          }
+        },
+        "sampling": {
+          "workflow": "hstp1-58cae3-r1-sampling.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:43:29",
+          "execute_sha256": "76e320e75ed160044402b408709f0f42b70b7f7b4cdf0f9b7361e1981e5674ce",
+          "receipt_sha256": "107235bbd1c6e082419011fc8e2f8ebdc25d7887997943e85cc55d4bbf4559d5",
+          "finished_utc": "2026-12-26T23:44:00",
+          "result": {
+            "noninteger_flux_ratio": 1.0,
+            "partition_max_abs": 6.776263578034403e-21,
+            "cropped_fraction": 0.8596645148659183,
+            "constant_max_error": 3.552713678800501e-14
+          }
+        },
+        "products": {
+          "workflow": "hstp1-58cae3-r1-products.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:43:29",
+          "execute_sha256": "60399da81278400af0d71385e525b7efb249165438ddead76d9320c6c8d303c3",
+          "receipt_sha256": "588379713c3ea4481f551f8ad92929d02e9688e3ce23d55b5c839535502c3478",
+          "finished_utc": "2026-12-26T23:44:30",
+          "result": {
+            "f555w": "a5ff75693db2f68d891f8f724ffdb738ccbb16e615078dd9dab13533b1fda9a6",
+            "f438w": "f2c6b29a5b9b2930d41cdf4a5d9b9d0f5c75d1fa8cc3fe4e8fc2dc9901830649",
+            "f336w": "10a3103f1fa522ef85cf67e5c37ae961c22afc59005c7f70c3f9a6eabbea425e"
+          }
+        }
+      }
+    },
+    {
+      "source_tar_sha256": "7c8fb0a7902a54ef3d23b730509b3c3a337dbf6ef34f917e0d923272b957e898",
+      "source_sha256": {
+        "stellar-winds/detector/response.py": "d3e8a12314f544b8b7bf557510142707f4659b86d39e08e6c7f32134308dd80e",
+        "stellar-winds/detector/camera.py": "4776420b5931ed9e3b3da957a7739dd24bc14f0c8df74bb4037eae6bf7250b9b",
+        "stellar-winds/detector/observe.py": "750509ac63efffef4dae4532f28dc9f4e15e8933871428538003e9794d95747f",
+        "stellar-winds/detector/checks.py": "bc42e736f071d05514acfe06a02e264aff942c393783879863b18f610c3ee7c5",
+        "stellar-winds/light.py": "75c8cdda533773664819b73efaa530b82473bce640921dfa6219ecfe7a5562db",
+        "stellar-winds/measure.py": "9988a1135685fbac17873070115f8dbf6ba85789f669a686b220400cd9d0418b",
+        "bar/orbits.py": "3fd9b2643e5d88e45ec26d58630c7fdf5a6d29d30609eb0e6616f4b922dd3bf4"
+      },
+      "jobs": {
+        "preflight": {
+          "workflow": "hstp1-58cae3-r2-preflight.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:44:54",
+          "execute_sha256": "4b85baba70815e6f052b63a03a5342decb2cb791f1a6643bd501d9137fd895a0",
+          "receipt_sha256": "58e674e1fa6411ff6d4ff89cf93031a8010e167e2cff70e4cb1822f66b1ce3dd",
+          "finished_utc": "2026-12-26T23:45:16"
+        },
+        "photometry": {
+          "workflow": "hstp1-58cae3-r2-photometry.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:45:27",
+          "execute_sha256": "a150cb31c84756568d72d61dd1aeb270825e14abfc59fc962c7250af7df4ff68",
+          "receipt_sha256": "2e3deef508baed4f49c85704c74f292555df7a7ab13fddc62a11ddcfc5b25a62",
+          "finished_utc": "2026-12-26T23:47:53",
+          "result": {
+            "f555w": {
+              "pivot_A": 5307.912121461649,
+              "zp": 25.80054820517055,
+              "zp_delta": 0.0045482051705505455,
+              "rate_1uJy": 5.757305593143378,
+              "rate_ratio": 1.0
+            },
+            "f438w": {
+              "pivot_A": 4325.143203979978,
+              "zp": 24.83745055589204,
+              "zp_delta": 0.0034505558920407964,
+              "rate_1uJy": 2.371265716458312,
+              "rate_ratio": 0.9999999999999998
+            },
+            "f336w": {
+              "pivot_A": 3354.6557118136925,
+              "zp": 24.72311317398377,
+              "zp_delta": 0.0041131739837680925,
+              "rate_1uJy": 2.1342498992560213,
+              "rate_ratio": 1.0000000000000002
+            }
+          }
+        },
+        "noise": {
+          "workflow": "hstp1-58cae3-r2-noise.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:45:27",
+          "execute_sha256": "4bd67d0ab0ecac245463ac05ba69d17eba36f50b3c1858807bd46519d462a6d8",
+          "receipt_sha256": "8773ae3a9cf2393f859e66761291774eaa54af87a56d9d8efe93b000faabf1fa",
+          "finished_utc": "2026-12-26T23:46:20",
+          "result": {
+            "0.0": {
+              "mean_error_sigma": -1.2608880214457978,
+              "variance_ratio": 1.0001222943349153
+            },
+            "0.1": {
+              "mean_error_sigma": -0.024784700672322295,
+              "variance_ratio": 0.9999430811532573
+            },
+            "10.0": {
+              "mean_error_sigma": 0.4802833667377107,
+              "variance_ratio": 0.999182669027456
+            }
+          }
+        },
+        "psf": {
+          "workflow": "hstp1-58cae3-r2-psf.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:45:27",
+          "execute_sha256": "856f21b050c314fa920e90d30dbf2678f14f12672525580ac0993b4ea56f60d9",
+          "receipt_sha256": "91fcce2652ddaa4441b421e522c6869192f5823fc78486a3a5c981703ee14a05",
+          "finished_utc": "2026-12-26T23:46:52",
+          "result": {
+            "f555w": {
+              "kernel_sum": 1.0,
+              "finite_pixel_flux_ratio": 1.0000000000000002,
+              "ee_max_error": 0.0015688165858254166,
+              "held_out_max_error": 0.0015688165858254166,
+              "ee_004_008_016_040_198_600": [
+                0.2757087791878433,
+                0.6016726846384366,
+                0.8274588165858254,
+                0.9131183660372234,
+                0.9826097497903097,
+                0.9999993124945007
+              ],
+              "r50_arcsec": 0.06752344257283452
+            },
+            "f438w": {
+              "kernel_sum": 0.9999999999999999,
+              "finite_pixel_flux_ratio": 0.9999999999999994,
+              "ee_max_error": 0.002013505481384681,
+              "held_out_max_error": 0.002013505481384681,
+              "ee_004_008_016_040_198_600": [
+                0.28306114446196073,
+                0.6128807528135195,
+                0.8240635054813846,
+                0.9088740402981381,
+                0.9865150823988831,
+                0.9999999790998699
+              ],
+              "r50_arcsec": 0.06631000098778864
+            },
+            "f336w": {
+              "kernel_sum": 0.9999999999999999,
+              "finite_pixel_flux_ratio": 1.0,
+              "ee_max_error": 0.0021618134781267173,
+              "held_out_max_error": 0.0009205529788622879,
+              "ee_004_008_016_040_198_600": [
+                0.2816800050430186,
+                0.61049011985916,
+                0.8116205529788623,
+                0.8945988413026753,
+                0.9906972095854266,
+                0.9999880745515173
+              ],
+              "r50_arcsec": 0.06655879306864486
+            }
+          }
+        },
+        "sampling": {
+          "workflow": "hstp1-58cae3-r2-sampling.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:45:27",
+          "execute_sha256": "194d5531dc16cdc216a6c6864c75b770416255d885dfc6444be9c09a50349e56",
+          "receipt_sha256": "f0927f33b8b8afdbe6d8e07b6d38fafa9178f5c29d2e6078b687cd78d31e34eb",
+          "finished_utc": "2026-12-26T23:46:34",
+          "result": {
+            "noninteger_flux_ratio": 1.0,
+            "partition_max_abs": 6.776263578034403e-21,
+            "cropped_fraction": 0.8596645148659183,
+            "constant_max_error": 3.552713678800501e-14
+          }
+        },
+        "products": {
+          "workflow": "hstp1-58cae3-r2-products.1",
+          "status": "finished",
+          "created_utc": "2026-12-26T23:45:27",
+          "execute_sha256": "22d5d08b3735661cfc72626df2ec995eaddd6601f4ca625e350a05a02aff9cb7",
+          "receipt_sha256": "0f30a84aa2338799d5cf5229f3f113b3a669a2117364a10a252e24eae1fea8dc",
+          "finished_utc": "2026-12-26T23:51:40",
+          "result": {
+            "f555w": "a5ff75693db2f68d891f8f724ffdb738ccbb16e615078dd9dab13533b1fda9a6",
+            "f438w": "f2c6b29a5b9b2930d41cdf4a5d9b9d0f5c75d1fa8cc3fe4e8fc2dc9901830649",
+            "f336w": "10a3103f1fa522ef85cf67e5c37ae961c22afc59005c7f70c3f9a6eabbea425e"
+          }
+        }
+      }
+    }
+  ]
+}

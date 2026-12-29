@@ -1,0 +1,6 @@
+test_invalid_records (__main__.Profiles.test_invalid_records) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

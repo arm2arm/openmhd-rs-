@@ -1,0 +1,6 @@
+test_nulls_only (test_finer.FinerTests.test_nulls_only) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.046s
+
+OK

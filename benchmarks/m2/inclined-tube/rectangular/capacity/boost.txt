@@ -1,0 +1,6 @@
+test_boost (__main__.Rectangular.test_boost) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.105s
+
+OK

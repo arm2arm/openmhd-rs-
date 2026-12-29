@@ -1,0 +1,6 @@
+test_row_guards (__main__.Onset.test_row_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

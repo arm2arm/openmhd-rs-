@@ -1,0 +1,807 @@
+{
+  "binaries": {
+    "inclined-tube": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc",
+    "inclined-tube-tests": "a2c12c72dd2d70497a25b83ecf9c5b8eee313a7da392d371767276b798c2e323"
+  },
+  "build_job": "612866",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "52d8a50d8de30a3e1806231c83351766b3addb9b",
+  "runs": {
+    "cold-512": {
+      "archived_sha256": "5db1e5b2da14a3d1352f5e3c7a70e38d4379212fe5cc310489da4f079dc1020f",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "cold",
+        "512",
+        "4"
+      ],
+      "command_sha256": "5ab9350a015e9f95abd0a8f7158835848ba8f55b79ee39788a58eb3b656eab02",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:29:09 AM UTC 2026",
+      "group": "tfc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27r-cold-512.1",
+      "output_sha256": "b7f403a67b5abcb490ca994ceea3b3758fb73a1f1393c8e85824a87662d846d7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:05:11 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "cold-64": {
+      "archived_sha256": "80da122c8e92c811f855bddac795b073e2e17388f0280176e4d4581a3aa72497",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "cold",
+        "64",
+        "4"
+      ],
+      "command_sha256": "c0f55b28c76e87ea1c15f37adcb18786fb8df570a4d634ff2a54aa01fc1dbbcc",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:04:02 AM UTC 2026",
+      "group": "tfc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27s-cold-64.1",
+      "output_sha256": "f2c4daeb53628875ad7c420df2335da2744a56945e49852b34ee4011940d6988",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:00:51 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "compact-512": {
+      "archived_sha256": "102022b9e7b9efa73a0e8e34356da936b73c309619ac884538ce03c5ef9ad966",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "compact",
+        "512",
+        "4"
+      ],
+      "command_sha256": "6d7b35213d71339bf346e31e12be598a2413108346473b111e5698c67661a624",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:25:50 AM UTC 2026",
+      "group": "tfc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27r-compact-512.1",
+      "output_sha256": "e47e44bff6fe2f8679f7b1640fe86739a532bfa13245c84ae92d9bb5ed5bb08b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:05:03 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "compact-64": {
+      "archived_sha256": "fbe658cc5dd12643637cbc8274af05219dfdec9d72ef4eccc4770f3b7055a25d",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "compact",
+        "64",
+        "4"
+      ],
+      "command_sha256": "00f785023f5bec319a0a5a9f90982b064521f4e3e79b626936a88c8b64cd8d7c",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:03:46 AM UTC 2026",
+      "group": "tfc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27s-compact-64.1",
+      "output_sha256": "e525f3a458a60683d04a07c9525119b16b35b28c0a3ea952d3edeaa1fe13b370",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:00:48 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "cyclic": {
+      "archived_sha256": "9d5d63cb2fae4eb2410782ae35a04308016d7b767ceae25198aa4bcd6f72c49e",
+      "args": [
+        "python3",
+        "-B",
+        "test_faces.py",
+        "Faces.test_cyclic",
+        "-v"
+      ],
+      "command_sha256": "4f43b5fc126c0d1c031c965ac4f5aa1c6b0bbbbf0de1ea34f47743486e5bd9df",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:57:16 AM UTC 2026",
+      "group": "tfc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "faces.py": "2d3cb3f54c6ed5ae09ff281c4833027dc572b26174425fe43a41f03e7f91f55a",
+        "test_faces.py": "f59eec9d5cf4a1b38f47f0a766dcee55d241d9305769bc496e096ad7d2d3c3a5"
+      },
+      "memory": "1Gi",
+      "name": "om26-tfc27p-cyclic.1",
+      "output_sha256": "9d5d63cb2fae4eb2410782ae35a04308016d7b767ceae25198aa4bcd6f72c49e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:57:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "drift-512": {
+      "archived_sha256": "78b206807dd8ecec2c74ece4734c9b5cb6535ec753dc1df49d0df99f220beaf1",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "drift",
+        "512",
+        "4"
+      ],
+      "command_sha256": "f0d493250333549279f18ef58d63ad68eeeece6ee3baee2738c08f527d47fdc4",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:26:10 AM UTC 2026",
+      "group": "tfc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27r-drift-512.1",
+      "output_sha256": "ef75c4df7151aa2ae55f9113a299e375c945139d4a65d2be3b38086f4b41ecf6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:05:09 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "drift-64": {
+      "archived_sha256": "62da61a67e529693b2d551d6a1536d866e233f5c5767a9ce3f6d511c8eddb650",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "drift",
+        "64",
+        "4"
+      ],
+      "command_sha256": "14b4a9de385d9271770bc60c56d18b3c590fdf2b66ca1bc3936893d87e910fbb",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:04:01 AM UTC 2026",
+      "group": "tfc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27s-drift-64.1",
+      "output_sha256": "da2f209d635f4709dbd9db5de6dbd57bc7577a0111aedaeb643a7016a6b4a619",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:00:47 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "gates": {
+      "archived_sha256": "224118302c3c01642f8f4f3e298dba8966dae13d45e8f19948acf9776e3cd377",
+      "args": [
+        "python3",
+        "-B",
+        "test_faces.py",
+        "Faces.test_gates",
+        "-v"
+      ],
+      "command_sha256": "ecb2df348eb1a914e1ec76e3680b357eb31cbc99efc8cb1a8638c2c9f04c6709",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:57:22 AM UTC 2026",
+      "group": "tfc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "faces.py": "2d3cb3f54c6ed5ae09ff281c4833027dc572b26174425fe43a41f03e7f91f55a",
+        "test_faces.py": "f59eec9d5cf4a1b38f47f0a766dcee55d241d9305769bc496e096ad7d2d3c3a5"
+      },
+      "memory": "1Gi",
+      "name": "om26-tfc27p-gates.1",
+      "output_sha256": "224118302c3c01642f8f4f3e298dba8966dae13d45e8f19948acf9776e3cd377",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:57:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "isolated_methods_and_endpoints": {
+      "archived_sha256": "52feca7a5464d994e7ef4e142ef0e11fbda4ac7c53414829bc8c33baa67adf14",
+      "args": [
+        "./solver",
+        "faces::tests::isolated_methods_and_endpoints",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5417fdccd522eab57ef78c06ab5474ebf74eed28f7178589607930a20f26dd8f",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:59:42 AM UTC 2026",
+      "group": "tfc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a2c12c72dd2d70497a25b83ecf9c5b8eee313a7da392d371767276b798c2e323"
+      },
+      "memory": "2Gi",
+      "name": "om26-tfc27t-isolated-methods-and-endpoints.1",
+      "output_sha256": "d8f4c1df73f00dfe8ed98a2e7abfb0162c3ed0c5fd3c2cab2d4db8dc9100ab70",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:59:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "jump_records": {
+      "archived_sha256": "074cdef1655d5654fc1c7af3c8dbbb66db9dff26db148c51f91fca46dbd775c5",
+      "args": [
+        "python3",
+        "-B",
+        "test_faces.py",
+        "Faces.test_jump_records",
+        "-v"
+      ],
+      "command_sha256": "be06f0c9ca68f152c37472f9fc26cc227d8ea9c2ad65971e6db771fc9c11dc30",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:57:21 AM UTC 2026",
+      "group": "tfc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "faces.py": "2d3cb3f54c6ed5ae09ff281c4833027dc572b26174425fe43a41f03e7f91f55a",
+        "test_faces.py": "f59eec9d5cf4a1b38f47f0a766dcee55d241d9305769bc496e096ad7d2d3c3a5"
+      },
+      "memory": "1Gi",
+      "name": "om26-tfc27p-jump-records.1",
+      "output_sha256": "074cdef1655d5654fc1c7af3c8dbbb66db9dff26db148c51f91fca46dbd775c5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:57:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "jumps": {
+      "archived_sha256": "5e6b70c4344619675b7efc1dd4c4c73953e212d4695bac836483407daee948c4",
+      "args": [
+        "python3",
+        "-B",
+        "test_faces.py",
+        "Faces.test_jumps",
+        "-v"
+      ],
+      "command_sha256": "d14f1ce1fdce225899669755abb48e6f611b027ab7892787fe143abfc3df5f91",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:57:25 AM UTC 2026",
+      "group": "tfc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "faces.py": "2d3cb3f54c6ed5ae09ff281c4833027dc572b26174425fe43a41f03e7f91f55a",
+        "test_faces.py": "f59eec9d5cf4a1b38f47f0a766dcee55d241d9305769bc496e096ad7d2d3c3a5"
+      },
+      "memory": "1Gi",
+      "name": "om26-tfc27p-jumps.1",
+      "output_sha256": "5e6b70c4344619675b7efc1dd4c4c73953e212d4695bac836483407daee948c4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:57:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "linear-512": {
+      "archived_sha256": "a47e194757de4cba3855919cff459ff5cd6e97dd47435796daad9beb7ee233dd",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "linear",
+        "512",
+        "4"
+      ],
+      "command_sha256": "e5c4b95f395e75d5c0e1978aef01b463189b1e620e6045a6866c8eb93d9a7110",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:26:53 AM UTC 2026",
+      "group": "tfc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27r-linear-512.1",
+      "output_sha256": "97834e301b970941a0d1eb4fedd66467f57956ffcacd1234510b4ed6d4e09162",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:05:14 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "linear-64": {
+      "archived_sha256": "cedadf3b9767397287e374474b008a4d0ee78acb3e6405e8b638ac2356b13657",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "linear",
+        "64",
+        "4"
+      ],
+      "command_sha256": "44e6fc68722d25c32a0ec6ea8b33bc0c55448af4d44a868a79cdb2a2688ab158",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:04:00 AM UTC 2026",
+      "group": "tfc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27s-linear-64.1",
+      "output_sha256": "3721cad56258c79dc7773ddac63f4e5284c2c83139d3e07f432450ce417a65c8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:00:42 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "periodic_jump_counts_and_thresholds": {
+      "archived_sha256": "58ce17dee34b958693de32b249892a6d2b81298291daaf000e86afced91c18d4",
+      "args": [
+        "./solver",
+        "faces::tests::periodic_jump_counts_and_thresholds",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "2ab7fac28b0858982bf4c6c8ee1f54e3281a00c63a135eff66d73e0550c548a0",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:59:47 AM UTC 2026",
+      "group": "tfc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a2c12c72dd2d70497a25b83ecf9c5b8eee313a7da392d371767276b798c2e323"
+      },
+      "memory": "2Gi",
+      "name": "om26-tfc27t-periodic-jump-counts-and-thresholds.1",
+      "output_sha256": "599a859aaec72a8242883d71cc3f4b997e3eddb35cb53f57aaf057dea41a3667",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:59:47 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "prefix": {
+      "archived_sha256": "2a76d8dab01e1ac80c0c62d643cd66548c20ab9c554b6e11634b1049deb97f32",
+      "args": [
+        "python3",
+        "-B",
+        "test_faces.py",
+        "Faces.test_prefix",
+        "-v"
+      ],
+      "command_sha256": "ce936186622350bc9899354c0f5693e4800833b44e59e79169c8cb35a2ea7559",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:57:32 AM UTC 2026",
+      "group": "tfc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "faces.py": "2d3cb3f54c6ed5ae09ff281c4833027dc572b26174425fe43a41f03e7f91f55a",
+        "test_faces.py": "f59eec9d5cf4a1b38f47f0a766dcee55d241d9305769bc496e096ad7d2d3c3a5"
+      },
+      "memory": "1Gi",
+      "name": "om26-tfc27p-prefix.1",
+      "output_sha256": "2a76d8dab01e1ac80c0c62d643cd66548c20ab9c554b6e11634b1049deb97f32",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:57:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "readings": {
+      "archived_sha256": "bbe1a834007421e5bd177e8e694978385c64f0c8511b19842b8dcea3fa0adc00",
+      "args": [
+        "python3",
+        "-B",
+        "test_faces.py",
+        "Faces.test_readings",
+        "-v"
+      ],
+      "command_sha256": "af774a2100b7f38de84c6a2336a3174389b7f524a9120c2472e4cf6816b894d7",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:57:25 AM UTC 2026",
+      "group": "tfc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "faces.py": "2d3cb3f54c6ed5ae09ff281c4833027dc572b26174425fe43a41f03e7f91f55a",
+        "test_faces.py": "f59eec9d5cf4a1b38f47f0a766dcee55d241d9305769bc496e096ad7d2d3c3a5"
+      },
+      "memory": "1Gi",
+      "name": "om26-tfc27p-readings.1",
+      "output_sha256": "bbe1a834007421e5bd177e8e694978385c64f0c8511b19842b8dcea3fa0adc00",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:57:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "receipt": {
+      "archived_sha256": "37b22153bd1fd433bf9d80e4843e792dcf6cc4df4dede274f58d10105ac6b6bd",
+      "args": [
+        "python3",
+        "-B",
+        "test_faces.py",
+        "Faces.test_receipt",
+        "-v"
+      ],
+      "command_sha256": "f4b182f436ea7e89f7d0fa40510d0543f561e574524664ccfdda38b39a795813",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:57:18 AM UTC 2026",
+      "group": "tfc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "faces.py": "2d3cb3f54c6ed5ae09ff281c4833027dc572b26174425fe43a41f03e7f91f55a",
+        "test_faces.py": "f59eec9d5cf4a1b38f47f0a766dcee55d241d9305769bc496e096ad7d2d3c3a5"
+      },
+      "memory": "1Gi",
+      "name": "om26-tfc27p-receipt.1",
+      "output_sha256": "37b22153bd1fd433bf9d80e4843e792dcf6cc4df4dede274f58d10105ac6b6bd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:57:18 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "resolved-512": {
+      "archived_sha256": "f6b137e0a463321348518cbd0d4a229bf95b65db819923098f4b05d4e6938aa0",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "resolved",
+        "512",
+        "4"
+      ],
+      "command_sha256": "fb449d4debe9816e18460333f34187ec3658421e0adbf1ec244c192c9edabb39",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:26:18 AM UTC 2026",
+      "group": "tfc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27r-resolved-512.1",
+      "output_sha256": "adc99273bd4079cc4716e5d92b1f08b30c5e47c77a2964045ad63e529f1b974b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:05:04 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "resolved-64": {
+      "archived_sha256": "de7cf9456edd5eb14030e6d6f51d74ca2ac067d04102d9f88e64f07d8345dac1",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "resolved",
+        "64",
+        "4"
+      ],
+      "command_sha256": "8dad376edd525f485a4b6d596021211308efd0ee9740b86d62f17ffc5d452d87",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:03:43 AM UTC 2026",
+      "group": "tfc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27s-resolved-64.1",
+      "output_sha256": "d30fd8c4e4c37ebf00104c19c54f0f253d100bda3b8bfd7626ad15e93d2cfb30",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:00:44 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "screened-512": {
+      "archived_sha256": "a73967305fa71f173ec7d82ae0f60037bd3bacb4cc7d147e36f5034581d2bcf3",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "screened",
+        "512",
+        "4"
+      ],
+      "command_sha256": "ae5a55fe8d4b6eb0e360721cb9c36c4ecb1c56f32b945dac9ee2c2dfd091d880",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:08:35 AM UTC 2026",
+      "group": "tfc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27r-screened-512.1",
+      "output_sha256": "6f7a61020c7e80ad5172ac8025e3dccb4c871e3f3813540b563ab9b74250f638",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:05:07 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "screened-64": {
+      "archived_sha256": "6a38a14572e471ccd25d695b64b780242df6967aa444ca76e77db95616b289cd",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "faces",
+        "screened",
+        "64",
+        "4"
+      ],
+      "command_sha256": "c8c9ed5e3585cc4b1e3f3fc08a2b05d9de3e97a6833e11dd29b1482e86036dff",
+      "compression": "gzip",
+      "cpu": 4,
+      "end": "Sun Dec 27 05:01:10 AM UTC 2026",
+      "group": "tfc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "1a56d307b20d80dfa7aba063e071681e844fd4a63a77647f0365cb4b060c53dc"
+      },
+      "memory": "8Gi",
+      "name": "om26-tfc27s-screened-64.1",
+      "output_sha256": "75ddd8937037dc6a11e47c13b078246b5dc16ac07d4bfedd140fa784ac16eb22",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "8589934592"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:00:40 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 0
+    },
+    "stream": {
+      "archived_sha256": "8e9cabfb00bd97f4222347679eb10f57e0d4b97eb0ad1e6f518c910e357ed95a",
+      "args": [
+        "python3",
+        "-B",
+        "test_faces.py",
+        "Faces.test_stream",
+        "-v"
+      ],
+      "command_sha256": "f0b060403bca2a15029043e2bd3f8a24966baabc2af880f8640b46e6d40322d6",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:57:29 AM UTC 2026",
+      "group": "tfc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "6d97aad6110c9a8860c0d8b3767823fd24c02f113bc9232e0d21b2656127c741",
+        "faces.py": "2d3cb3f54c6ed5ae09ff281c4833027dc572b26174425fe43a41f03e7f91f55a",
+        "test_faces.py": "f59eec9d5cf4a1b38f47f0a766dcee55d241d9305769bc496e096ad7d2d3c3a5"
+      },
+      "memory": "1Gi",
+      "name": "om26-tfc27p-stream.1",
+      "output_sha256": "8e9cabfb00bd97f4222347679eb10f57e0d4b97eb0ad1e6f518c910e357ed95a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:57:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "tube_curl_has_azimuthal_orientation": {
+      "archived_sha256": "d770d5d0600caff3b9bcb1c2fa3ce80ba8079d38ab099aca001784c76b19ad12",
+      "args": [
+        "./solver",
+        "tests::tube_curl_has_azimuthal_orientation",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "421a0fed053a017208a9edf37469b98df4b6db64d8e513a7a2c93d05afdbd7b1",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:59:41 AM UTC 2026",
+      "group": "tfc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a2c12c72dd2d70497a25b83ecf9c5b8eee313a7da392d371767276b798c2e323"
+      },
+      "memory": "2Gi",
+      "name": "om26-tfc27t-tube-curl-has-azimuthal-orientation.1",
+      "output_sha256": "a9042f0b4ecb288b39abd5a2c1792130cd2ea5c4689a610ca3a8a59e5b68f461",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:59:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "tube_periods_axis_and_return": {
+      "archived_sha256": "99af0aaf9b931b7306a0a1d64ae9132d4be5b0332963a4ea7968f7353d8b6e4f",
+      "args": [
+        "./solver",
+        "tests::tube_periods_axis_and_return",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9b681fcb0bc91ff7d000197417cdda24f038cc17b764308ff499b194fc018a78",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:59:45 AM UTC 2026",
+      "group": "tfc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "a2c12c72dd2d70497a25b83ecf9c5b8eee313a7da392d371767276b798c2e323"
+      },
+      "memory": "2Gi",
+      "name": "om26-tfc27t-tube-periods-axis-and-return.1",
+      "output_sha256": "461114989263ac853ae6b7824e399f8d778d0bc5994f67cc6f9cf633e0aa85ee",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:59:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "293dd281d40d88c63c7bf7a508c9c0a88181c03ec9af387197ae261b8125b68d"
+}

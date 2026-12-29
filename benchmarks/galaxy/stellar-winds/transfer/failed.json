@@ -1,0 +1,66 @@
+{
+  "kinetic-main": {
+    "workflow": "wdt-p2a-261226-kinetic-main.1",
+    "started": "2026-12-26T23:43:55",
+    "ended": "2026-12-26T23:44:04",
+    "status": "failed",
+    "progress": [
+      "scene.bin: OK",
+      "worst column error 1.02999206386e-18 g/cm\u00b2",
+      "negative Voronoi chord"
+    ],
+    "sha256": {
+      "transport.c": "c1f5f26051acf9f338441c0302f8279106d31f3084a2e171f0e7d51f01c31cce",
+      "transport": "5612de994ff0b0602079c72537686d2ba3623d26972d7babc0c4b42f458114f4",
+      "scene.bin": "6e92ace79f1eb5ffec1240d7f463dbad3dfcb7ebf56ee7bbd5f674d5b491896c"
+    }
+  },
+  "kinetic-pilot": {
+    "workflow": "wdt-p2a-261226-kinetic-pilot.1",
+    "started": "2026-12-26T23:43:40",
+    "ended": "2026-12-26T23:43:49",
+    "status": "failed",
+    "progress": [
+      "scene.bin: OK",
+      "worst column error 1.02999206386e-18 g/cm\u00b2",
+      "negative Voronoi chord"
+    ],
+    "sha256": {
+      "transport.c": "c1f5f26051acf9f338441c0302f8279106d31f3084a2e171f0e7d51f01c31cce",
+      "transport": "5612de994ff0b0602079c72537686d2ba3623d26972d7babc0c4b42f458114f4",
+      "scene.bin": "6e92ace79f1eb5ffec1240d7f463dbad3dfcb7ebf56ee7bbd5f674d5b491896c"
+    }
+  },
+  "thermal-main": {
+    "workflow": "wdt-p2a-261226-thermal-main.1",
+    "started": "2026-12-26T23:43:46",
+    "ended": "2026-12-26T23:43:56",
+    "status": "failed",
+    "progress": [
+      "scene.bin: OK",
+      "worst column error 1.19262238973e-18 g/cm\u00b2",
+      "negative Voronoi chord"
+    ],
+    "sha256": {
+      "transport.c": "c1f5f26051acf9f338441c0302f8279106d31f3084a2e171f0e7d51f01c31cce",
+      "transport": "5612de994ff0b0602079c72537686d2ba3623d26972d7babc0c4b42f458114f4",
+      "scene.bin": "a76a0ecef02077b19ba4965ea84cc554ea85374350483140cb8d91af07dd1ffe"
+    }
+  },
+  "thermal-pilot": {
+    "workflow": "wdt-p2a-261226-thermal-pilot.1",
+    "started": "2026-12-26T23:43:57",
+    "ended": "2026-12-26T23:44:06",
+    "status": "failed",
+    "progress": [
+      "scene.bin: OK",
+      "worst column error 1.19262238973e-18 g/cm\u00b2",
+      "negative Voronoi chord"
+    ],
+    "sha256": {
+      "transport.c": "c1f5f26051acf9f338441c0302f8279106d31f3084a2e171f0e7d51f01c31cce",
+      "transport": "5612de994ff0b0602079c72537686d2ba3623d26972d7babc0c4b42f458114f4",
+      "scene.bin": "a76a0ecef02077b19ba4965ea84cc554ea85374350483140cb8d91af07dd1ffe"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+test_signed_spin (__main__.Comparison.test_signed_spin) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

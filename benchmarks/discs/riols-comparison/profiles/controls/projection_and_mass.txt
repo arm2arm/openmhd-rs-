@@ -1,0 +1,6 @@
+test_projection_and_mass (__main__.Profiles.test_projection_and_mass) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

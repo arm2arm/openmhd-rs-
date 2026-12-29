@@ -1,0 +1,229 @@
+{
+  "revision": "be8059b30b3d8f4f76080f2e94cc3fb158c44f55",
+  "runs": {
+    "cadence": {
+      "archived_sha256": "d6921900fc31be94582bc328c8e90fe3806aaf6387b99a14ce07b6ae57764ce8",
+      "args": [
+        "python3",
+        "-B",
+        "test_full.py",
+        "Full.test_cadence",
+        "-v"
+      ],
+      "command_sha256": "30186df08312ae3279fc78eb9c8378517b75e65277a022c07ece5c54b6533470",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:28:29 AM UTC 2026",
+      "group": "fct27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "full.py": "c0f1c0314a9ac004af8c64ea8847724262a55cc0b7c22e821b0cbe2e9783d051",
+        "test_full.py": "380a1aeb82384409b1881087a2a309c98c1efdf42162b6970b1e4228f2083883"
+      },
+      "memory": "1Gi",
+      "name": "om26-fct27p-cadence.1",
+      "output_sha256": "d6921900fc31be94582bc328c8e90fe3806aaf6387b99a14ce07b6ae57764ce8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:28:29 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "common_times": {
+      "archived_sha256": "fbb0eb3ce5406cdcb40f8141cc675cd12fc5400c99a686f2001abb2f7b999579",
+      "args": [
+        "python3",
+        "-B",
+        "test_full.py",
+        "Full.test_common_times",
+        "-v"
+      ],
+      "command_sha256": "a5c8cdb1e81bd20e4aefed927f7a8e6d51a1f95c639c139d778478b8f666d370",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:28:19 AM UTC 2026",
+      "group": "fct27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "full.py": "c0f1c0314a9ac004af8c64ea8847724262a55cc0b7c22e821b0cbe2e9783d051",
+        "test_full.py": "380a1aeb82384409b1881087a2a309c98c1efdf42162b6970b1e4228f2083883"
+      },
+      "memory": "1Gi",
+      "name": "om26-fct27p-common-times.1",
+      "output_sha256": "fbb0eb3ce5406cdcb40f8141cc675cd12fc5400c99a686f2001abb2f7b999579",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:28:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "prefix": {
+      "archived_sha256": "323253d89f252f2e973688440717b409541ec5aed4b6cf5659fa9b9aad19a1ba",
+      "args": [
+        "python3",
+        "-B",
+        "test_full.py",
+        "Full.test_prefix",
+        "-v"
+      ],
+      "command_sha256": "7d9abbdb2d312af02c3ff1e16578f9d401cb0c48cfaa73410e0dcd9872062892",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:28:23 AM UTC 2026",
+      "group": "fct27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "full.py": "c0f1c0314a9ac004af8c64ea8847724262a55cc0b7c22e821b0cbe2e9783d051",
+        "test_full.py": "380a1aeb82384409b1881087a2a309c98c1efdf42162b6970b1e4228f2083883"
+      },
+      "memory": "1Gi",
+      "name": "om26-fct27p-prefix.1",
+      "output_sha256": "323253d89f252f2e973688440717b409541ec5aed4b6cf5659fa9b9aad19a1ba",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:28:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "prefix_measurements": {
+      "archived_sha256": "5c689c14d434eb48694f299ebe49310d5bbff230b9de8d40e37ed1100b5ce226",
+      "args": [
+        "python3",
+        "-B",
+        "test_full.py",
+        "Full.test_prefix_measurements",
+        "-v"
+      ],
+      "command_sha256": "470cf1c2ef45b1f8083d124bc8abc56c2c1a78a262a9bbdc37985d0d82a54213",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:28:25 AM UTC 2026",
+      "group": "fct27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "full.py": "c0f1c0314a9ac004af8c64ea8847724262a55cc0b7c22e821b0cbe2e9783d051",
+        "test_full.py": "380a1aeb82384409b1881087a2a309c98c1efdf42162b6970b1e4228f2083883"
+      },
+      "memory": "1Gi",
+      "name": "om26-fct27p-prefix-measurements.1",
+      "output_sha256": "5c689c14d434eb48694f299ebe49310d5bbff230b9de8d40e37ed1100b5ce226",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:28:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "receipt": {
+      "archived_sha256": "82fd6c820f763ef2c5047b609f35a8769abbcae181fdbb7182e842b67cca58a2",
+      "args": [
+        "python3",
+        "-B",
+        "test_full.py",
+        "Full.test_receipt",
+        "-v"
+      ],
+      "command_sha256": "a5759ae395f959aaecdd969ffb2f03e2686002a0893bff22b25faf088222007b",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:28:27 AM UTC 2026",
+      "group": "fct27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "full.py": "c0f1c0314a9ac004af8c64ea8847724262a55cc0b7c22e821b0cbe2e9783d051",
+        "test_full.py": "380a1aeb82384409b1881087a2a309c98c1efdf42162b6970b1e4228f2083883"
+      },
+      "memory": "1Gi",
+      "name": "om26-fct27p-receipt.1",
+      "output_sha256": "82fd6c820f763ef2c5047b609f35a8769abbcae181fdbb7182e842b67cca58a2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:28:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "scoped_status": {
+      "archived_sha256": "df4e21ec657cc14ffc4d04305dd7a45caa53f976e14d9d6118e41edaaa792b22",
+      "args": [
+        "python3",
+        "-B",
+        "test_full.py",
+        "Full.test_scoped_status",
+        "-v"
+      ],
+      "command_sha256": "6d2895e79ba1471195b417c42b08f93dd6f57f59ebf2c73bc47c3d841d021eb5",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:28:21 AM UTC 2026",
+      "group": "fct27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "full.py": "c0f1c0314a9ac004af8c64ea8847724262a55cc0b7c22e821b0cbe2e9783d051",
+        "test_full.py": "380a1aeb82384409b1881087a2a309c98c1efdf42162b6970b1e4228f2083883"
+      },
+      "memory": "1Gi",
+      "name": "om26-fct27p-scoped-status.1",
+      "output_sha256": "df4e21ec657cc14ffc4d04305dd7a45caa53f976e14d9d6118e41edaaa792b22",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:28:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "strokes": {
+      "archived_sha256": "4f334394cbdfb170c70be0b1547c1857933147b439f5184ead9f5ffb796734f0",
+      "args": [
+        "python3",
+        "-B",
+        "test_full.py",
+        "Full.test_strokes",
+        "-v"
+      ],
+      "command_sha256": "fbd18a5d7192f445429dae0e5dbc964cd921c1817caa3888d2fcb100c949ddd3",
+      "cpu": 1,
+      "end": "Sun Dec 27 09:28:17 AM UTC 2026",
+      "group": "fct27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "full.py": "c0f1c0314a9ac004af8c64ea8847724262a55cc0b7c22e821b0cbe2e9783d051",
+        "test_full.py": "380a1aeb82384409b1881087a2a309c98c1efdf42162b6970b1e4228f2083883"
+      },
+      "memory": "1Gi",
+      "name": "om26-fct27p-strokes.1",
+      "output_sha256": "4f334394cbdfb170c70be0b1547c1857933147b439f5184ead9f5ffb796734f0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:28:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

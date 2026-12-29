@@ -1,0 +1,6 @@
+test_isentropic_compression_has_no_entropy_jump (__main__.TestProfileReplay.test_isentropic_compression_has_no_entropy_jump) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

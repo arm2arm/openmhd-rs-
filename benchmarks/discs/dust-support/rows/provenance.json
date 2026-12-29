@@ -1,0 +1,134 @@
+{
+  "binaries": {
+    "dust_support": "16b6fda9a918e2baba5a4f2769218b0361d041f54479e6bb4c656054cfb636ae"
+  },
+  "build_job": "612785",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "68ab4f11a8d45820a18c61f1e49ecd60581dd62e",
+  "runs": {
+    "constant_support": {
+      "archived_sha256": "a4797228ab7d50a1dc4ee236f516a30f2a98caf1ebf7b511e272b3ebee1cf692",
+      "args": [
+        "./solver",
+        "constant_support",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "438bf9e12e17943b1c537e1c65583739ea3c91b5a295b86806751a9b2946968e",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:52:53 PM UTC 2026",
+      "group": "dust68ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "16b6fda9a918e2baba5a4f2769218b0361d041f54479e6bb4c656054cfb636ae"
+      },
+      "memory": "2Gi",
+      "name": "om26-dust68ab-constant-support.1",
+      "output_sha256": "affd0ebf3dad4693a81c86f4ecc46a1167c65ff55b0d572e56da4f23f0fe8853",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:52:51 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "epstein_support": {
+      "archived_sha256": "bc2312af65bdd63a3f7a8f273b991851c990dfabb8b9ed5c20a63886aa485041",
+      "args": [
+        "./solver",
+        "epstein_support",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "1c8568dff7de08314549e5c7fd4023a7a0b4a1252c1ea7b1501e0e89d5d53fa3",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:52:39 PM UTC 2026",
+      "group": "dust68ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "16b6fda9a918e2baba5a4f2769218b0361d041f54479e6bb4c656054cfb636ae"
+      },
+      "memory": "2Gi",
+      "name": "om26-dust68ab-epstein-support.1",
+      "output_sha256": "715c94b88539a5ef2be793969c3b62646a433d34b14e47ba9f2cd319e389851c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:52:37 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "ratio_diffusion": {
+      "archived_sha256": "0f9bc9f737e09efb2418c53005534653030e7b7e2d1c3c215fb82071621ad1a8",
+      "args": [
+        "./solver",
+        "ratio_diffusion",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "85d35145037b93da1c7ef4605198bfcf606a51976dc3d8959008038947af8efe",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:52:55 PM UTC 2026",
+      "group": "dust68ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "16b6fda9a918e2baba5a4f2769218b0361d041f54479e6bb4c656054cfb636ae"
+      },
+      "memory": "2Gi",
+      "name": "om26-dust68ab-ratio-diffusion.1",
+      "output_sha256": "a3eff53e3ca57f646325da9f4a894a62ae1d1ee778b1f3f0e75a3802d38ec773",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:52:55 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "terminal_drift": {
+      "archived_sha256": "64a0885844a5148367df4d2e9bbf8af20e0666fd60047411be6c0afa7588cce5",
+      "args": [
+        "./solver",
+        "terminal_drift",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "df349204e1280dea87747ed1593f5466e872196c024dd051c3e11fa4921f99c3",
+      "cpu": 1,
+      "end": "Sat Dec 26 11:52:18 PM UTC 2026",
+      "group": "dust68ab",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "16b6fda9a918e2baba5a4f2769218b0361d041f54479e6bb4c656054cfb636ae"
+      },
+      "memory": "2Gi",
+      "name": "om26-dust68ab-terminal-drift.1",
+      "output_sha256": "386912b8388d528decc360d72a40e99d8f37742d65e4256a85d0b1553a0b22c9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sat Dec 26 11:52:18 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "53e839335e76061fbc892f49a33c8fdb7a8bbcacd03307489f678ebe5cf2a19f"
+}

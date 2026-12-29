@@ -1,0 +1,6 @@
+test_fixed_orientation (__main__.Widths.test_fixed_orientation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

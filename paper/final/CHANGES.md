@@ -1,3 +1,71 @@
+# Changes in version 25, 27 December 2026
+
+- §3.7 and the new Table 5 report the [adaptive histories](../../benchmarks/cosmology/nonlinear-clock/MATCHED.md)
+  of the 64³ dark matter box. All 12 power bands agree with GADGET-4 within 0.24%
+  and both halo counts are within their limits. The failed runs with shared steps
+  stay in the same table.
+- The abstract, findings, Table 7, §5.1, limitations, conclusions and provenance
+  now state this result and its scope: one box, one softening, few haloes, no gas.
+- §7.7 is a new section on the orbits of the stars in the bars, with the definition
+  of the classes, the tests of the program, all ten shares (Table 17) and their
+  change over time (Figure 38). Before, five sentences in §7.6 covered this.
+- Figure 37 shows the finer pair without and with a black hole at four times, and
+  Figure 39 maps the stars of four orbit types. `figures/make_bar_maps.py` draws both.
+- Corrected: no star follows an x2 orbit only after 2 Gyr. While the bars form,
+  up to 18% are classified as x2 in one galaxy. The bar report has the same change.
+- Later sections, tables and figures move up by one to three numbers.
+- The roadmap count is 132 of 142, up from 120. The table in Appendix E shows
+  the counts of 26 and 27 December side by side.
+- The token counters end at 21:00 UTC on 27 December: 21.37 billion tokens in
+  124,482 responses. Every complete earlier day is unchanged.
+- Not updated: core-hours (morning of 25 December) and the knowledge graph,
+  its catalogue and the timeline (26 December).
+
+# Changes in version 24, 27 December 2026
+
+- §7.7 and Table 16 add the [fivefold pair](../../benchmarks/galaxy/stellar-winds/fivefold/README.md).
+  The full mean outward rate in the kinetic model rises by a factor of 4.2.
+  The component above 50 km/s changes by less than 5%. An early expansion
+  precedes the first kick. Table 16 also reports the later 100–500 Myr window.
+- Both bars appear later at finer sampling. Their order reverses. The new
+  runs retain the same mass profiles and change both the particle sampling
+  and gravitational softening. §7.8 still describes the original images.
+
+# Changes in version 23, 27 December 2026
+
+- §5.5 reports 25 short [stellar and black hole controls](../../benchmarks/cosmology/k08/README.md)
+  in an expanding box. The earlier nonradiative volumes retain their original scope.
+- §7.7 compares feedback in two isolated discs over 500 Myr. The estimate
+  of outward flow rises about 24-fold. Inward motion dominates, and most
+  of the estimate comes from cells wider than the measurement layer.
+- §7.8 follows the light through the gas. It separates the direct-beam
+  movie from the revised populations, scattering, thermal emission and
+  [camera counts](../../benchmarks/galaxy/stellar-winds/detector/COMBINED.md).
+  The [comparison with NGC 3184](../../benchmarks/galaxy/stellar-winds/photometry/README.md)
+  uses matching Sloan filters. Both original dusty models are too red.
+- Two tables rebuild from archived rows. Figures 37–39 show the mock
+  detector, diffuse transfer and measured colour profiles. The dated
+  development inventory and existing failure records are unchanged.
+
+# Changes in version 22, 26 December 2026
+
+- §3.8, Table 5 and Figure 15 compare four periodic MRI methods over the
+  same four time blocks, two seeds and two grids. The heat correction
+  preserves the cells and reduces the worst original energy residual by
+  a factor of 65. The grid and time criteria never pass together.
+  The original discretisation with the corrected heat sum remains the
+  periodic reference. [Rebuild the table and compare the trials](../../benchmarks/discs/magnetic-disc/RECOVERY.md).
+- §3.9 and Figures 16–17 give the [stratified magnetic tests](../../benchmarks/discs/stratified-magnetic/README.md).
+  The finest linear growth rate is 0.74986 Ω. The short 3D response
+  agrees within 2.65% between the two finest meshes. The archive retains
+  the stopped channel and the coarse grid's incorrect sign of the change.
+- The two stratified gas checks bring the roadmap to 120 of 142.
+  Table 24 retains the earlier count of 118 at its stated cutoff.
+  M6a remains at five of ten. No saturated turbulence, dust coupling
+  or wind is inferred from the stratified magnetic gas tests.
+- The 81-page draft has 128 cited keys. The [editorial review](REVIEW.md)
+  still lists open author, contribution and funding questions.
+
 # Changes in version 21, 26 December 2026
 
 - §3.8 and Tables 5–6 separate the linear MRI result from the failed

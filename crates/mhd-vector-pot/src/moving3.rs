@@ -6,6 +6,7 @@ pub mod characteristic;
 mod checkpoint;
 pub use checkpoint::{ParentAssembly3, ParentWork3, StoredState3};
 pub mod event;
+mod expansion;
 mod fluid_motion;
 mod gauge_rates;
 pub use fluid_motion::MeshMotion3;
@@ -240,6 +241,13 @@ pub enum InductionCorrection3 {
     RefineResidual,
     /// Scale the normal-matrix screen by the squared cell-to-box length ratio.
     MeshScaledResidual,
+    /// Same two-pass equations and volume scale. Also try a direct Fourier
+    /// solve when the uniform lattice has different counts along its axes.
+    /// Each candidate must pass the full sparse residual check.
+    RectangularResidual,
+    /// Two residual passes, with (cell volume)^(2/3) divided by the square
+    /// of the longest periodic length. Opt in for rectangular domains.
+    LongestSideResidual,
     /// The same equations with one pass over the matrix in each iteration.
     /// Sums are grouped differently, so results agree up to rounding. Serial
     /// (one rank, any team) only.
@@ -254,6 +262,8 @@ impl InductionCorrection3 {
         matches!(
             self,
             Self::MeshScaledResidual
+                | Self::RectangularResidual
+                | Self::LongestSideResidual
                 | Self::MeshScaledResidualOnePass
                 | Self::MeshScaledResidualLattice
         )
@@ -435,7 +445,7 @@ impl PredictorState3 {
     fn capture(step: AcceptedStages<'_>) -> Result<Self> {
         Ok(Self {
             cells: step.predictor.to_vec(),
-            field: step.field.to_vec(),
+            field: step.predictor_closure.b.clone(),
             origin: step.origin,
             gauge_offset: step.gauge_offset,
         })
@@ -445,7 +455,9 @@ impl PredictorState3 {
 #[derive(Clone, Copy)]
 struct AcceptedStages<'a> {
     predictor: &'a [CellState3],
-    field: &'a [Vec3],
+    predictor_gas: &'a [mhd_core::Primitive],
+    corrector_gas: &'a [mhd_core::Primitive],
+    predictor_closure: &'a Closure,
     origin: AuxiliaryOrigin3,
     gauge_offset: Vec3,
     old: &'a PeriodicMhd3,
@@ -1900,6 +1912,18 @@ impl PeriodicMhd3 {
     pub fn induction_correction(&self) -> InductionCorrection3 {
         self.methods.correction
     }
+
+    /// Is a direct Fourier candidate available on the current accepted geometry?
+    /// A failed sparse residual check still falls back to conjugate gradients.
+    pub fn has_fourier_candidate(&self) -> bool {
+        self.epoch.screen.uses_fourier()
+    }
+
+    /// Multipliers applied to the normal diagonal on the accepted geometry,
+    /// in cell order. Unscaled correction schemes return None.
+    pub fn induction_screen_scales(&self) -> Option<&[f64]> {
+        self.epoch.screen.scales()
+    }
     /// Number of pairs that used limited linear traces at this accepted state.
     pub fn face_reconstruction_fallbacks(&self) -> usize {
         self.staged.face_reconstruction_fallbacks
@@ -2170,6 +2194,20 @@ impl PeriodicMhd3 {
         work: &[f64],
     ) -> Result<()> {
         self.require_unmagnetized_kick()?;
+        self.kick_fixed_mhd_with_work(acceleration, duration, work)
+    }
+
+    /// Apply a synchronized fixed-mesh impulse and an integrated total-energy
+    /// increment per cell. The supplied work replaces the kinetic-only increment.
+    /// Magnetic state and clock stay fixed. As for the ordinary kick, require
+    /// total-energy closure and rebuild the primitive state and staged rates
+    /// before committing any change, including the source budget.
+    pub fn kick_fixed_mhd_with_work(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        work: &[f64],
+    ) -> Result<()> {
         if work.len() != self.state.len() || work.iter().any(|w| !w.is_finite()) {
             return Err("invalid gas work or count".into());
         }
@@ -3102,7 +3140,9 @@ impl PeriodicMhd3 {
         }
         let observed = capture(AcceptedStages {
             predictor: &trial,
-            field: &closure_p.b,
+            predictor_gas: &closure_p.gas,
+            corrector_gas: &closure.gas,
+            predictor_closure: &closure_p,
             origin: op,
             gauge_offset: offset,
             old: self,
@@ -3705,6 +3745,15 @@ mod tests {
         );
     }
 
+    #[test]
+    fn longest_side_residual_preserves_the_compact_wave_restart() {
+        check_compact_wave_correction_restart(
+            InductionCorrection3::LongestSideResidual,
+            ObliqueWave3::Standing,
+            [1. / 256., -1. / 512., 1. / 1024.],
+        );
+    }
+
     fn check_compact_wave_correction_restart(
         correction: InductionCorrection3,
         wave: ObliqueWave3,
@@ -3802,6 +3851,66 @@ mod tests {
         } else {
             sim
         }
+    }
+
+    #[test]
+    fn fixed_mhd_supplied_work_updates_energy_and_restart() -> Result<()> {
+        let mut gas = dual_wave(ObliqueWave3::Travelling, false);
+        let old = gas.cells().to_vec();
+        let field = gas.field().to_vec();
+        let n = old.len();
+        let dt = 1. / 256.;
+        let acceleration = vec![[1., -0.5, 0.]; n];
+        let work: Vec<_> = (0..n).map(|i| (i as f64 - 28.) * 1e-8).collect();
+        gas.kick_fixed_mhd_with_work(&acceleration, dt, &work)?;
+        assert_eq!(gas.time(), 0.);
+        assert_eq!(gas.field(), field);
+        for (i, (a, b)) in old.iter().zip(gas.cells()).enumerate() {
+            assert_eq!(a.potential, b.potential);
+            assert_eq!(a.phi, b.phi);
+            let mut q = a.conserved;
+            for k in 0..3 {
+                q[k + 1] += q[0] * (dt * acceleration[i][k]);
+            }
+            q[4] += work[i];
+            assert_eq!(b.conserved, q);
+        }
+        let bytes = gas.checkpoint_bytes(b"work")?;
+        let (mut restored, _) = PeriodicMhd3::from_checkpoint(&bytes)?;
+        assert_eq!(bytes, restored.checkpoint_bytes(b"work")?);
+        gas.step(1. / 4096.)?;
+        restored.step(1. / 4096.)?;
+        assert_eq!(gas.checkpoint_bytes(&[])?, restored.checkpoint_bytes(&[])?);
+        Ok(())
+    }
+
+    #[test]
+    fn fixed_mhd_invalid_work_rolls_back() -> Result<()> {
+        let mut gas = dual_wave(ObliqueWave3::Travelling, false);
+        let saved = gas.checkpoint_bytes(&[])?;
+        let n = gas.cells().len();
+        let g = vec![[1., 0., 0.]; n];
+        let dt = 1. / 256.;
+        let mut work = vec![0.; n];
+        assert!(
+            gas.kick_fixed_unmagnetized_gas_with_work(&g, dt, &work)
+                .is_err()
+        );
+        assert!(gas.kick_fixed_mhd_with_work(&g, dt, &work[1..]).is_err());
+        assert!(gas.kick_fixed_mhd_with_work(&g[1..], dt, &work).is_err());
+        assert!(gas.kick_fixed_mhd_with_work(&g, 0., &work).is_err());
+        for bad in [
+            f64::NAN,
+            f64::INFINITY,
+            -2. * gas.cells()[n - 1].conserved[4],
+        ] {
+            work[n - 1] = bad;
+            assert!(gas.kick_fixed_mhd_with_work(&g, dt, &work).is_err());
+            assert_eq!(saved, gas.checkpoint_bytes(&[])?);
+        }
+        let mut dual = dual_wave(ObliqueWave3::Travelling, true);
+        assert!(dual.kick_fixed_mhd_with_work(&g, dt, &vec![0.; n]).is_err());
+        Ok(())
     }
 
     #[test]

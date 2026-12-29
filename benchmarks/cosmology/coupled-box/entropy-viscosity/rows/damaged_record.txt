@@ -1,0 +1,6 @@
+test_damaged_record (__main__.Viscosity.test_damaged_record) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

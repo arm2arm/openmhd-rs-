@@ -1,0 +1,6 @@
+test_measured_failures (__main__.Balanced.test_measured_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK

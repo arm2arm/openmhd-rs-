@@ -1,0 +1,6 @@
+test_changing_width (__main__.Fan.test_changing_width) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.019s
+
+OK

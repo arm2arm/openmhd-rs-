@@ -1,0 +1,175 @@
+{
+  "revision": "02d300edb0622391cdcd32141133687e770b9bcb",
+  "runs": {
+    "changes": {
+      "archived_sha256": "68d717e70db4e1cbc3e2c128c5c4894258344aa0e519394bdc6e395a4af1fb09",
+      "args": [
+        "python3",
+        "-B",
+        "test_time_tail.py",
+        "TimeTail.test_changes",
+        "-v"
+      ],
+      "command_sha256": "1c879e0f954dca03f724eae5308c9d6b658f2d805baebdda67c2a3ff219ea415",
+      "cpu": 1,
+      "end": "Sun Dec 27 02:42:15 AM UTC 2026",
+      "group": "ttqd04d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_common.py": "3cc466f52baca8f8885504a91d630e70a334c01de4dbb0189e9925e99107d1ed",
+        "refinement.py": "172e54a3ef42e474a4cb1c46fcff797bc78dd1053ca8409496a8273697261ca0",
+        "test_time_tail.py": "a46c4a9697565111df3dc635412a4795c8119231256a19fd6dfa96b70322938c",
+        "time_tail.py": "fb5857f2d6d217a55261912d156b0c4fb61668cbf1f9ef75c49813fae554d051"
+      },
+      "memory": "1Gi",
+      "name": "om26-ttqd04d-changes.1",
+      "output_sha256": "68d717e70db4e1cbc3e2c128c5c4894258344aa0e519394bdc6e395a4af1fb09",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:42:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "epochs": {
+      "archived_sha256": "925808f8a0db2ac49b7e7fadd4a3de3b33a51499998e820abdef53eacf7545c9",
+      "args": [
+        "python3",
+        "-B",
+        "test_time_tail.py",
+        "TimeTail.test_epochs",
+        "-v"
+      ],
+      "command_sha256": "f79a82934f1c4636ac2844abeae3d785fd33789db504ec1b3e9c0432e486e38c",
+      "cpu": 1,
+      "end": "Sun Dec 27 02:42:24 AM UTC 2026",
+      "group": "ttqd04d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_common.py": "3cc466f52baca8f8885504a91d630e70a334c01de4dbb0189e9925e99107d1ed",
+        "refinement.py": "172e54a3ef42e474a4cb1c46fcff797bc78dd1053ca8409496a8273697261ca0",
+        "test_time_tail.py": "a46c4a9697565111df3dc635412a4795c8119231256a19fd6dfa96b70322938c",
+        "time_tail.py": "fb5857f2d6d217a55261912d156b0c4fb61668cbf1f9ef75c49813fae554d051"
+      },
+      "memory": "1Gi",
+      "name": "om26-ttqd04d-epochs.1",
+      "output_sha256": "925808f8a0db2ac49b7e7fadd4a3de3b33a51499998e820abdef53eacf7545c9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:42:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "inventory": {
+      "archived_sha256": "614c5db86df728c76f92c7cb8b304adefdd1926f02740d781f5a7e4ca8f70338",
+      "args": [
+        "python3",
+        "-B",
+        "test_time_tail.py",
+        "TimeTail.test_inventory",
+        "-v"
+      ],
+      "command_sha256": "124a8e52746e0d9053935274ae2b8c1e786b6f0c038da3672ea2ba3752f398f2",
+      "cpu": 1,
+      "end": "Sun Dec 27 02:41:50 AM UTC 2026",
+      "group": "ttqd04d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_common.py": "3cc466f52baca8f8885504a91d630e70a334c01de4dbb0189e9925e99107d1ed",
+        "refinement.py": "172e54a3ef42e474a4cb1c46fcff797bc78dd1053ca8409496a8273697261ca0",
+        "test_time_tail.py": "a46c4a9697565111df3dc635412a4795c8119231256a19fd6dfa96b70322938c",
+        "time_tail.py": "fb5857f2d6d217a55261912d156b0c4fb61668cbf1f9ef75c49813fae554d051"
+      },
+      "memory": "1Gi",
+      "name": "om26-ttqd04d-inventory.1",
+      "output_sha256": "614c5db86df728c76f92c7cb8b304adefdd1926f02740d781f5a7e4ca8f70338",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:41:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "ladders": {
+      "archived_sha256": "183821b5f820ce1a0e1897c4446f261732ad28b38c10df4eed98e77d07ff7370",
+      "args": [
+        "python3",
+        "-B",
+        "test_time_tail.py",
+        "TimeTail.test_ladders",
+        "-v"
+      ],
+      "command_sha256": "2c44d75192eb410d447ec09d05119a1b2d300d52a3dcd1778e1deff978cb9c29",
+      "cpu": 1,
+      "end": "Sun Dec 27 02:42:17 AM UTC 2026",
+      "group": "ttqd04d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_common.py": "3cc466f52baca8f8885504a91d630e70a334c01de4dbb0189e9925e99107d1ed",
+        "refinement.py": "172e54a3ef42e474a4cb1c46fcff797bc78dd1053ca8409496a8273697261ca0",
+        "test_time_tail.py": "a46c4a9697565111df3dc635412a4795c8119231256a19fd6dfa96b70322938c",
+        "time_tail.py": "fb5857f2d6d217a55261912d156b0c4fb61668cbf1f9ef75c49813fae554d051"
+      },
+      "memory": "1Gi",
+      "name": "om26-ttqd04d-ladders.1",
+      "output_sha256": "183821b5f820ce1a0e1897c4446f261732ad28b38c10df4eed98e77d07ff7370",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:42:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "planes": {
+      "archived_sha256": "65a5fd6dca7645e3b91b8ce839ec73d7e59121a66b5645b10201b4b3cb80461f",
+      "args": [
+        "python3",
+        "-B",
+        "test_time_tail.py",
+        "TimeTail.test_planes",
+        "-v"
+      ],
+      "command_sha256": "5eaa9cce77695a24f09ab2bd3cfbf2aa074cc91c50277472c559f4d57b501962",
+      "cpu": 1,
+      "end": "Sun Dec 27 02:41:57 AM UTC 2026",
+      "group": "ttqd04d",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_common.py": "3cc466f52baca8f8885504a91d630e70a334c01de4dbb0189e9925e99107d1ed",
+        "refinement.py": "172e54a3ef42e474a4cb1c46fcff797bc78dd1053ca8409496a8273697261ca0",
+        "test_time_tail.py": "a46c4a9697565111df3dc635412a4795c8119231256a19fd6dfa96b70322938c",
+        "time_tail.py": "fb5857f2d6d217a55261912d156b0c4fb61668cbf1f9ef75c49813fae554d051"
+      },
+      "memory": "1Gi",
+      "name": "om26-ttqd04d-planes.1",
+      "output_sha256": "65a5fd6dca7645e3b91b8ce839ec73d7e59121a66b5645b10201b4b3cb80461f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:41:57 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

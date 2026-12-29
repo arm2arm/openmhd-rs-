@@ -1,0 +1,6 @@
+test_window_and_screen (__main__.Onset.test_window_and_screen) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

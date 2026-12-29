@@ -1,0 +1,6 @@
+test_record_identity (__main__.Contrast.test_record_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

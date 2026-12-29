@@ -1,0 +1,6 @@
+test_receipt_identity (__main__.Onset.test_receipt_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

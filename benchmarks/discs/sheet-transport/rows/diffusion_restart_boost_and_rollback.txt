@@ -1,0 +1,6 @@
+
+running 1 test
+test diffusion_restart_boost_and_rollback ... SHEET_MIXED 0.000004940703386143435 0.001160998385333191 0.004671046865584424 0.000000000000000013877787807814457 0.0024301291023587565
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.05s

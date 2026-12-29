@@ -1,0 +1,781 @@
+{
+  "binary": "3870af5cf737c82a7e2adb85a189fd0e26f1760ea038581ad08cb555294c7f6c",
+  "cases": {
+    "4": {
+      "change": 5.147046457286094e-08,
+      "method_difference_l1": 1.218525748399766e-07,
+      "residual_l1": {
+        "mean": 1.4039727800712083e-07,
+        "up": 6.665679271374522e-08
+      },
+      "steps": [
+        {
+          "absolute_gcl_transport": 1.351425588499973e-17,
+          "change": {
+            "absolute": 4.586620764530165e-08,
+            "maximum": 2.1623796208486423e-09,
+            "minimum": -1.800432567139812e-09,
+            "negative": 24,
+            "signed": 1.286809657460408e-08
+          },
+          "checkpoint": "ad1746e264a96b653589ff8de722d0d3659cc29dae5ab630639493f48e211dc8",
+          "closing": {
+            "absolute": 6.430467133320943e-17,
+            "maximum": 3.868093033496233e-18,
+            "minimum": -3.8555028484929285e-18,
+            "negative": 10,
+            "signed": 1.95134724609773e-17
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 1.0983112474341458e-16,
+            "maximum": 4.100676533464749e-18,
+            "minimum": -3.8555028484929285e-18,
+            "negative": 17,
+            "signed": 1.7634703702751484e-17
+          },
+          "max_cell_shift_error": 1.1894372480673582e-17,
+          "max_replay_error": 1.7003475557791167e-18,
+          "method_difference": {
+            "absolute": 3.046317523857023e-08,
+            "maximum": 1.3319216872609802e-09,
+            "minimum": -1.2102794920847219e-09,
+            "negative": 32,
+            "signed": -1.6802106192483375e-25
+          },
+          "opening": {
+            "absolute": 4.552645341020515e-17,
+            "maximum": 4.100676533464749e-18,
+            "minimum": -3.83963202456626e-18,
+            "negative": 7,
+            "signed": -1.8787687582258138e-18
+          },
+          "peak_volume_correction": 3.0712933627341716e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.509935612377389e-08,
+              "maximum": 1.3245933733502808e-09,
+              "minimum": -9.535692444672964e-10,
+              "negative": 28,
+              "signed": 1.286809657460408e-08
+            },
+            "up": {
+              "absolute": 1.6664621528963002e-08,
+              "maximum": 9.518328158723292e-10,
+              "minimum": -5.22838934509251e-10,
+              "negative": 10,
+              "signed": 1.286809657460408e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 1
+        },
+        {
+          "absolute_gcl_transport": 1.8242117226775165e-17,
+          "change": {
+            "absolute": 4.5866157865134686e-08,
+            "maximum": 2.1623670701242936e-09,
+            "minimum": -1.8004650202381803e-09,
+            "negative": 24,
+            "signed": 1.2867776071377257e-08
+          },
+          "checkpoint": "2197360ad25310321aec9377bacbb0c71dca2672340843893f639ac7aed3c995",
+          "closing": {
+            "absolute": 6.449803063378804e-17,
+            "maximum": 4.0623527778038845e-18,
+            "minimum": -5.177156649037309e-18,
+            "negative": 15,
+            "signed": -1.5974300061703027e-17
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 1.0056171375325318e-16,
+            "maximum": 4.0623527778038845e-18,
+            "minimum": -5.177156649037309e-18,
+            "negative": 22,
+            "signed": -2.218644804823593e-17
+          },
+          "max_cell_shift_error": 1.2044894329944703e-17,
+          "max_replay_error": 1.7212760007585325e-18,
+          "method_difference": {
+            "absolute": 3.046315401290549e-08,
+            "maximum": 1.3319372561946551e-09,
+            "minimum": -1.210273184270527e-09,
+            "negative": 32,
+            "signed": -1.1632227364026952e-25
+          },
+          "opening": {
+            "absolute": 3.606368311946513e-17,
+            "maximum": 3.865555567444182e-18,
+            "minimum": -3.91742514208698e-18,
+            "negative": 7,
+            "signed": -6.212147986532906e-18
+          },
+          "peak_volume_correction": 5.305503129147917e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.5099330367993075e-08,
+              "maximum": 1.3246001092416425e-09,
+              "minimum": -9.535725217081028e-10,
+              "negative": 28,
+              "signed": 1.2867776071377257e-08
+            },
+            "up": {
+              "absolute": 1.6664339109761913e-08,
+              "maximum": 9.518346228812367e-10,
+              "minimum": -5.228352701359748e-10,
+              "negative": 10,
+              "signed": 1.2867776071377257e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 2
+        },
+        {
+          "absolute_gcl_transport": 1.448501026340992e-17,
+          "change": {
+            "absolute": 4.5866107966356e-08,
+            "maximum": 2.162354532410371e-09,
+            "minimum": -1.8004974628197876e-09,
+            "negative": 24,
+            "signed": 1.2867455516921882e-08
+          },
+          "checkpoint": "c51f2f66bd9b312374d0b883371d368bd25d31e9a97b0f5228e10f6bb8f09215",
+          "closing": {
+            "absolute": 4.659833668860686e-17,
+            "maximum": 3.879643884106119e-18,
+            "minimum": -3.9433780737402685e-18,
+            "negative": 10,
+            "signed": -3.727393427748906e-18
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 1.0873819795281179e-16,
+            "maximum": 3.879643884106119e-18,
+            "minimum": -4.0623527778038845e-18,
+            "negative": 21,
+            "signed": -7.429329711646165e-18
+          },
+          "max_cell_shift_error": 1.1143321435796872e-17,
+          "max_replay_error": 1.6685359988779172e-18,
+          "method_difference": {
+            "absolute": 3.046313278680791e-08,
+            "maximum": 1.331952824389448e-09,
+            "minimum": -1.210266876683369e-09,
+            "negative": 32,
+            "signed": 1.8740810753154533e-25
+          },
+          "opening": {
+            "absolute": 6.213986126420493e-17,
+            "maximum": 3.8655554913521984e-18,
+            "minimum": -4.0623527778038845e-18,
+            "negative": 11,
+            "signed": -3.701936283897259e-18
+          },
+          "peak_volume_correction": 3.362076940315671e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.5099304455243317e-08,
+              "maximum": 1.3246068561425858e-09,
+              "minimum": -9.53575804418136e-10,
+              "negative": 28,
+              "signed": 1.2867455516921882e-08
+            },
+            "up": {
+              "absolute": 1.66640565749234e-08,
+              "maximum": 9.51836420184938e-10,
+              "minimum": -5.228316250093401e-10,
+              "negative": 10,
+              "signed": 1.2867455516921882e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 3
+        },
+        {
+          "absolute_gcl_transport": 1.3333053669143035e-17,
+          "change": {
+            "absolute": 4.586605949587815e-08,
+            "maximum": 2.1623457807304347e-09,
+            "minimum": -1.8005299057266555e-09,
+            "negative": 24,
+            "signed": 1.2867136409957722e-08
+          },
+          "checkpoint": "943dd04d328b20056697fc4649f39fcb361dbd78cac5dd028368acfd49c5538b",
+          "closing": {
+            "absolute": 7.215743243206202e-17,
+            "maximum": 4.446428167755531e-18,
+            "minimum": -4.414238963946836e-18,
+            "negative": 15,
+            "signed": -1.1052478936760874e-17
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 1.2436313693851103e-16,
+            "maximum": 4.446428167755531e-18,
+            "minimum": -4.414238963946836e-18,
+            "negative": 22,
+            "signed": -2.790273312505825e-18
+          },
+          "max_cell_shift_error": 1.0079748630800557e-17,
+          "max_replay_error": 1.6972662562985683e-18,
+          "method_difference": {
+            "absolute": 3.0463112801692957e-08,
+            "maximum": 1.3319683918453274e-09,
+            "minimum": -1.2102605693233081e-09,
+            "negative": 32,
+            "signed": -7.94868869875175e-25
+          },
+          "opening": {
+            "absolute": 5.2205704506449e-17,
+            "maximum": 4.2553542775692535e-18,
+            "minimum": -3.868094232037531e-18,
+            "negative": 7,
+            "signed": 8.26220562425505e-18
+          },
+          "peak_volume_correction": 1.5728342553407053e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.509928706011055e-08,
+              "maximum": 1.3246135925308208e-09,
+              "minimum": -9.535790833117282e-10,
+              "negative": 28,
+              "signed": 1.2867136409957722e-08
+            },
+            "up": {
+              "absolute": 1.666377550009691e-08,
+              "maximum": 9.518382310031367e-10,
+              "minimum": -5.228279659271008e-10,
+              "negative": 10,
+              "signed": 1.2867136409957722e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 4
+        }
+      ]
+    },
+    "8": {
+      "change": 5.146951635389991e-08,
+      "method_difference_l1": 1.218524923181427e-07,
+      "residual_l1": {
+        "mean": 1.4039696192700458e-07,
+        "up": 6.665602334360777e-08
+      },
+      "steps": [
+        {
+          "absolute_gcl_transport": 1.1483809632932265e-17,
+          "change": {
+            "absolute": 4.5866180756328834e-08,
+            "maximum": 2.1623812193963254e-09,
+            "minimum": -1.8004344847681944e-09,
+            "negative": 24,
+            "signed": 1.2868037333905796e-08
+          },
+          "checkpoint": "77a20c676a1dddad44620f6b602bb5c6b82d71b66173319490c59e8beea0f801",
+          "closing": {
+            "absolute": 6.726393911807268e-17,
+            "maximum": 3.943377584907069e-18,
+            "minimum": -3.464530621481889e-18,
+            "negative": 15,
+            "signed": -6.985744358013878e-18
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 1.2393851588542445e-16,
+            "maximum": 4.100676533464749e-18,
+            "minimum": -3.9174254264480925e-18,
+            "negative": 27,
+            "signed": -1.1515341778537048e-17
+          },
+          "max_cell_shift_error": 1.0053465070234261e-17,
+          "max_replay_error": 1.733552188229432e-18,
+          "method_difference": {
+            "absolute": 3.046317008114738e-08,
+            "maximum": 1.331921170954684e-09,
+            "minimum": -1.2102792194057548e-09,
+            "negative": 32,
+            "signed": 2.649562899583917e-25
+          },
+          "opening": {
+            "absolute": 5.667457676735178e-17,
+            "maximum": 4.100676533464749e-18,
+            "minimum": -3.9174254264480925e-18,
+            "negative": 12,
+            "signed": -4.5295974205231696e-18
+          },
+          "peak_volume_correction": 1.1414643106741405e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.509933637143951e-08,
+              "maximum": 1.3245910622463207e-09,
+              "minimum": -9.53570220489733e-10,
+              "negative": 28,
+              "signed": 1.2868037333905796e-08
+            },
+            "up": {
+              "absolute": 1.6664573442212023e-08,
+              "maximum": 9.5183133545293e-10,
+              "minimum": -5.228386711266415e-10,
+              "negative": 10,
+              "signed": 1.2868037333905796e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 1
+        },
+        {
+          "absolute_gcl_transport": 1.2724113390588932e-17,
+          "change": {
+            "absolute": 4.586607717891743e-08,
+            "maximum": 2.1623718978597273e-09,
+            "minimum": -1.8004707645581305e-09,
+            "negative": 24,
+            "signed": 1.2867598280760827e-08
+          },
+          "checkpoint": "5707cd4a60e01ff1a594d006ee60cae01dbc5e57f1484c826a0d92936d7cd192",
+          "closing": {
+            "absolute": 7.375174771458267e-17,
+            "maximum": 4.134639033599042e-18,
+            "minimum": -4.100672527642625e-18,
+            "negative": 11,
+            "signed": 1.2797628733129305e-17
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 1.5428126478463608e-16,
+            "maximum": 4.446430140662712e-18,
+            "minimum": -6.2019591839774075e-18,
+            "negative": 22,
+            "signed": 1.6744361960196734e-17
+          },
+          "max_cell_shift_error": 1.3663338752468247e-17,
+          "max_replay_error": 1.7258410037640595e-18,
+          "method_difference": {
+            "absolute": 3.046313854037866e-08,
+            "maximum": 1.3319357072115681e-09,
+            "minimum": -1.21027236625472e-09,
+            "negative": 32,
+            "signed": -2.972680326362443e-25
+          },
+          "opening": {
+            "absolute": 8.052951707005341e-17,
+            "maximum": 4.446430140662712e-18,
+            "minimum": -6.2019591839774075e-18,
+            "negative": 11,
+            "signed": 3.946733227067428e-18
+          },
+          "peak_volume_correction": 1.8607650273066994e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.509927105478994e-08,
+              "maximum": 1.3245932072305657e-09,
+              "minimum": -9.535754617088596e-10,
+              "negative": 28,
+              "signed": 1.2867598280760827e-08
+            },
+            "up": {
+              "absolute": 1.666419482660376e-08,
+              "maximum": 9.518301781540573e-10,
+              "minimum": -5.228345136169805e-10,
+              "negative": 10,
+              "signed": 1.2867598280760827e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 2
+        },
+        {
+          "absolute_gcl_transport": 1.4947404837820838e-17,
+          "change": {
+            "absolute": 4.586597350151548e-08,
+            "maximum": 2.1623625546390857e-09,
+            "minimum": -1.800507050528019e-09,
+            "negative": 24,
+            "signed": 1.2867159174896527e-08
+          },
+          "checkpoint": "2871c4ce4a3cd3f51b7d2d35916791b92e5a23147027dd0266bb8f7df40fe1e5",
+          "closing": {
+            "absolute": 5.438469014280172e-17,
+            "maximum": 3.943378073733291e-18,
+            "minimum": -4.134638611203576e-18,
+            "negative": 16,
+            "signed": -2.7345764178364502e-17
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 1.2750433514772849e-16,
+            "maximum": 3.943378073733291e-18,
+            "minimum": -6.827246882036435e-18,
+            "negative": 32,
+            "signed": -5.485342627815015e-17
+          },
+          "max_cell_shift_error": 1.330663076178486e-17,
+          "max_replay_error": 1.668778156002242e-18,
+          "method_difference": {
+            "absolute": 3.046310699881408e-08,
+            "maximum": 1.3319502425863522e-09,
+            "minimum": -1.2102655133654164e-09,
+            "negative": 32,
+            "signed": 3.2957977531409696e-25
+          },
+          "opening": {
+            "absolute": 7.311964500492676e-17,
+            "maximum": 3.879644120633251e-18,
+            "minimum": -6.827246882036435e-18,
+            "negative": 16,
+            "signed": -2.7507662099785648e-17
+          },
+          "peak_volume_correction": 2.363450310705577e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.509920563991039e-08,
+              "maximum": 1.3245953417788408e-09,
+              "minimum": -9.535806961582876e-10,
+              "negative": 28,
+              "signed": 1.2867159174896527e-08
+            },
+            "up": {
+              "absolute": 1.6663816145842818e-08,
+              "maximum": 9.518290069775552e-10,
+              "minimum": -5.228303473615179e-10,
+              "negative": 10,
+              "signed": 1.2867159174896527e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 3
+        },
+        {
+          "absolute_gcl_transport": 1.6095312519782057e-17,
+          "change": {
+            "absolute": 4.586587134543891e-08,
+            "maximum": 2.162357019136474e-09,
+            "minimum": -1.8005433298842743e-09,
+            "negative": 24,
+            "signed": 1.2866721564336759e-08
+          },
+          "checkpoint": "93a1871f933a421c5fa1d50f339987178eef391d901100dc49bda11cc7521d34",
+          "closing": {
+            "absolute": 5.2506449880088274e-17,
+            "maximum": 5.911166932994932e-18,
+            "minimum": -4.0623515996045506e-18,
+            "negative": 11,
+            "signed": -1.627632612782826e-17
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 1.0465214926374764e-16,
+            "maximum": 5.911166932994932e-18,
+            "minimum": -4.0623515996045506e-18,
+            "negative": 17,
+            "signed": -2.8143594494919575e-18
+          },
+          "max_cell_shift_error": 1.1811636221444803e-17,
+          "max_replay_error": 1.6580080059328602e-18,
+          "method_difference": {
+            "absolute": 3.046307669780257e-08,
+            "maximum": 1.3319647770790085e-09,
+            "minimum": -1.2102586607378928e-09,
+            "negative": 32,
+            "signed": 2.0679515313825692e-25
+          },
+          "opening": {
+            "absolute": 5.214569938365936e-17,
+            "maximum": 4.134638611203576e-18,
+            "minimum": -3.8555022621579336e-18,
+            "negative": 6,
+            "signed": 1.3461966678336303e-17
+          },
+          "peak_volume_correction": 2.65417024721239e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.509914886086475e-08,
+              "maximum": 1.3245974804912842e-09,
+              "minimum": -9.535859417651858e-10,
+              "negative": 28,
+              "signed": 1.2866721564336759e-08
+            },
+            "up": {
+              "absolute": 1.666343892894918e-08,
+              "maximum": 9.518278532497155e-10,
+              "minimum": -5.228261920964743e-10,
+              "negative": 10,
+              "signed": 1.2866721564336759e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 4
+        }
+      ]
+    },
+    "off": {
+      "change": 5.1472783306282356e-08,
+      "method_difference_l1": 1.218531975010506e-07,
+      "residual_l1": {
+        "mean": 1.4039816160411407e-07,
+        "up": 6.665868324063985e-08
+      },
+      "steps": [
+        {
+          "absolute_gcl_transport": 1.6900483184931316e-17,
+          "change": {
+            "absolute": 4.586630032832437e-08,
+            "maximum": 2.1623778852578046e-09,
+            "minimum": -1.800428807777199e-09,
+            "negative": 24,
+            "signed": 1.2868241563767984e-08
+          },
+          "checkpoint": "fcabca86854bb28931635523a6792c80031584bab8f934c36dd937b00a5cf040",
+          "closing": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "max_cell_shift_error": 1.3321879629582123e-17,
+          "max_replay_error": 1.6682280808948943e-18,
+          "method_difference": {
+            "absolute": 3.0463214154965056e-08,
+            "maximum": 1.3319208668804852e-09,
+            "minimum": -1.2102830486522792e-09,
+            "negative": 32,
+            "signed": 3.877409121342317e-26
+          },
+          "opening": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "peak_volume_correction": 3.948591107137858e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.509941139247325e-08,
+              "maximum": 1.3245972681001876e-09,
+              "minimum": -9.535684480724071e-10,
+              "negative": 28,
+              "signed": 1.2868241563767984e-08
+            },
+            "up": {
+              "absolute": 1.6664739739810216e-08,
+              "maximum": 9.518366542183885e-10,
+              "minimum": -5.228398937690536e-10,
+              "negative": 10,
+              "signed": 1.2868241563767984e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 1
+        },
+        {
+          "absolute_gcl_transport": 1.6927753955375696e-17,
+          "change": {
+            "absolute": 4.586643570313577e-08,
+            "maximum": 2.1623618728927596e-09,
+            "minimum": -1.8004537430177034e-09,
+            "negative": 24,
+            "signed": 1.286821083680079e-08
+          },
+          "checkpoint": "49f4319289653aa3db2963f0918b3b2ad66744fa7f29f74962cb21c613c46cee",
+          "closing": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "max_cell_shift_error": 1.1194422689486443e-17,
+          "max_replay_error": 1.7076304157835515e-18,
+          "method_difference": {
+            "absolute": 3.046327076185849e-08,
+            "maximum": 1.3319347951825415e-09,
+            "minimum": -1.210283853932398e-09,
+            "negative": 32,
+            "signed": 2.714186384939622e-25
+          },
+          "opening": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "peak_volume_correction": 3.919094655349973e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.509949596825425e-08,
+              "maximum": 1.3246118254460137e-09,
+              "minimum": -9.53570127047454e-10,
+              "negative": 28,
+              "signed": 1.286821083680079e-08
+            },
+            "up": {
+              "absolute": 1.6664693557620208e-08,
+              "maximum": 9.518461233797544e-10,
+              "minimum": -5.228381983855916e-10,
+              "negative": 10,
+              "signed": 1.286821083680079e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 2
+        },
+        {
+          "absolute_gcl_transport": 1.435819862525739e-17,
+          "change": {
+            "absolute": 4.586657116254205e-08,
+            "maximum": 2.1623458648645233e-09,
+            "minimum": -1.8004786720782553e-09,
+            "negative": 24,
+            "signed": 1.2868180107475456e-08
+          },
+          "checkpoint": "bfdd14bf95efdac7bc9afd310bcc0d6fff39ee65230e1376cfb96c7ff06c7aa8",
+          "closing": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "max_cell_shift_error": 1.1532247387556163e-17,
+          "max_replay_error": 1.7259338547878186e-18,
+          "method_difference": {
+            "absolute": 3.0463327368183756e-08,
+            "maximum": 1.3319487229885304e-09,
+            "minimum": -1.210284659375861e-09,
+            "negative": 32,
+            "signed": -3.554291694563791e-25
+          },
+          "opening": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "peak_volume_correction": 1.829931070964842e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.50995806341828e-08,
+              "maximum": 1.3246263760427965e-09,
+              "minimum": -9.535718149257986e-10,
+              "negative": 28,
+              "signed": 1.2868180107475456e-08
+            },
+            "up": {
+              "absolute": 1.6664647365938503e-08,
+              "maximum": 9.51855592264259e-10,
+              "minimum": -5.228364830032941e-10,
+              "negative": 10,
+              "signed": 1.2868180107475456e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 3
+        },
+        {
+          "absolute_gcl_transport": 1.3906617957105907e-17,
+          "change": {
+            "absolute": 4.586670792022622e-08,
+            "maximum": 2.162333650676529e-09,
+            "minimum": -1.8005035991872434e-09,
+            "negative": 24,
+            "signed": 1.2868150798238127e-08
+          },
+          "checkpoint": "e8ef8dc9375d1468838e9ade37f4882a6eccec6603ea9211eb60795f3df318f7",
+          "closing": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "distinct_estimates": 533,
+          "face_count": 537,
+          "kicks": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "max_cell_shift_error": 9.681090227050333e-18,
+          "max_replay_error": 1.655926664415312e-18,
+          "method_difference": {
+            "absolute": 3.046338521604332e-08,
+            "maximum": 1.3319626502983819e-09,
+            "minimum": -1.2102854649827276e-09,
+            "negative": 32,
+            "signed": 4.782137916322191e-25
+          },
+          "opening": {
+            "absolute": 0.0,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "negative": 0,
+            "signed": 0.0
+          },
+          "peak_volume_correction": 1.6518741595811876e-18,
+          "residual": {
+            "mean": {
+              "absolute": 3.509967360920377e-08,
+              "maximum": 1.3246409148887485e-09,
+              "minimum": -9.53573497350806e-10,
+              "negative": 28,
+              "signed": 1.2868150798238127e-08
+            },
+            "up": {
+              "absolute": 1.666460257727093e-08,
+              "maximum": 9.51865067353713e-10,
+              "minimum": -5.228347825420221e-10,
+              "negative": 10,
+              "signed": 1.2868150798238127e-08
+            }
+          },
+          "stage_sign_changes": 0,
+          "step": 4
+        }
+      ]
+    }
+  },
+  "passed": true,
+  "revision": "171c5e855b8ea0e716b27d058b680547ab2a02dc"
+}

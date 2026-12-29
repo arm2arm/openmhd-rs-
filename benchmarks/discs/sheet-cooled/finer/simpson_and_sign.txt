@@ -1,0 +1,6 @@
+test_simpson_and_sign (test_finer.FinerTests.test_simpson_and_sign) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.036s
+
+OK

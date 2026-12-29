@@ -1,3 +1,47 @@
+# Review of version 25, 27 December 2026
+
+The GADGET-4 comparison replaces item R8 on the matched box. The version 5 review
+below keeps its original wording. Three points stay open for this comparison: the
+softening runs over the full history, the differences in halo membership, for
+which no limit was registered, and any comparison with gas or more particles.
+
+Before submission the authors must still supply the author list and contributions,
+the BMFTR grant number, the ErUM-Data-Hub reference and a target journal. At 91 pages
+the draft probably needs shortening. The build and number checks are not peer review.
+
+# Review of version 24, 27 December 2026
+
+Table 16 uses the same slab definition for two matched pairs. The
+100–500 Myr window was added after the initial expansion was evident.
+The original full interval remains the primary measurement. Sampling,
+the random realisation and the force scale change together. Tracking
+individual trajectories and repeating the pairs with independent starts
+remain open. Neither pair establishes escape or numerical convergence.
+
+The [fivefold archive](../../benchmarks/galaxy/stellar-winds/fivefold/README.md)
+includes a separate direct-light movie. The revised populations, scattering
+and camera measurements in §7.8 still refer to the original pair.
+The editorial and scientific limitations below continue to apply.
+
+# Review of version 23, 27 December 2026
+
+The fivefold repeat is registered separately. All wind and light results
+here describe the original matched pair. The thickness of the measurement
+layers limits the flow estimate. The two feedback cases also differ in
+their thermal regulation. No escape measurement follows from this comparison.
+
+The Hubble integration checks, the remaining Johnson absolute offset, the
+incomplete nebular energy budget and the 250 pc packet maps are documented
+in §7.8. The comparison with a nearby spiral is an aperture measurement.
+Independent transfer validation, other spirals and convergence in spatial
+and wavelength resolution remain open. No source control in §5.5 qualifies
+a resolved cosmological galaxy. Version 22 supersedes the older note below
+about the unfinished fine gas disc. The roadmap inventory remains dated.
+
+The author list, contributions, grant number and journal format still
+need author review. These build and measurement checks do not constitute
+scientific peer review.
+
 # Review of version 20, 26 December 2026
 
 The new figures in §8 use a schematic and two saved states from the original

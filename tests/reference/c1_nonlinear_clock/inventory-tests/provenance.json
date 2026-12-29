@@ -1,0 +1,180 @@
+{
+  "revision": "7be3bd5b97add0bb47746b088cd5a5a32bf8fc66",
+  "runs": {
+    "archived_scopes": {
+      "archived_sha256": "57c41dc8baa71cc4f0cedca332f4ca81abb3e9c50a10883e9e76f8909d33f971",
+      "args": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_review_inventory.ReviewInventory.test_archived_scopes"
+      ],
+      "command_sha256": "a096405a89237a1d9aa553ddc995a6934f5f2d584ab0461bcb47d01020a5e917",
+      "cpu": 1,
+      "end": "Sun Dec 27 02:24:57 AM UTC 2026",
+      "group": "mriv26",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "matched-3dc41ea718.tar.gz": "d27a4a7219f2c0a544fcf755a1a8e99352037125a6c0cfe3ceb4537c267db587",
+        "matched_box_metrics.py": "5264b89427084285fd6f391b824c35a47b46d9242ae4aa35efbc0dae0ad09d5a",
+        "review_matched_box.py": "6e45006f9c1a0f915c37871d548bf6d3b34eb48b5b336012144467085b662b0a",
+        "test_review_inventory.py": "1a8fb5f35ffad15814c387b6997eb93ab76b0cb7e60cc7ab64cc4de5bf183430"
+      },
+      "memory": "1Gi",
+      "name": "om26-mriv26-archived-scopes.1",
+      "output_sha256": "57c41dc8baa71cc4f0cedca332f4ca81abb3e9c50a10883e9e76f8909d33f971",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:24:56 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "empty_verdicts": {
+      "archived_sha256": "ac19fe4b227f213754990ed2adc38c2825343f8324c4241cb0cb07d5d59568a0",
+      "args": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_review_inventory.ReviewInventory.test_empty_verdicts"
+      ],
+      "command_sha256": "857be843ed6534093f4ac99d4493591176993c88e170eed22451e177752869e5",
+      "cpu": 1,
+      "end": "Sun Dec 27 02:25:04 AM UTC 2026",
+      "group": "mriv26",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "matched-3dc41ea718.tar.gz": "d27a4a7219f2c0a544fcf755a1a8e99352037125a6c0cfe3ceb4537c267db587",
+        "matched_box_metrics.py": "5264b89427084285fd6f391b824c35a47b46d9242ae4aa35efbc0dae0ad09d5a",
+        "review_matched_box.py": "6e45006f9c1a0f915c37871d548bf6d3b34eb48b5b336012144467085b662b0a",
+        "test_review_inventory.py": "1a8fb5f35ffad15814c387b6997eb93ab76b0cb7e60cc7ab64cc4de5bf183430"
+      },
+      "memory": "1Gi",
+      "name": "om26-mriv26-empty-verdicts.1",
+      "output_sha256": "ac19fe4b227f213754990ed2adc38c2825343f8324c4241cb0cb07d5d59568a0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:25:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "incomplete_pairs": {
+      "archived_sha256": "b54a327a61baabc50b818d966340e49522201319703cbcb63a53d9b6a9123cc7",
+      "args": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_review_inventory.ReviewInventory.test_incomplete_pairs"
+      ],
+      "command_sha256": "a9d97a605b6473d30a6a3466a2a50ef2ebfbb0a890f864b88d8481487a48ba5f",
+      "cpu": 1,
+      "end": "Sun Dec 27 02:25:09 AM UTC 2026",
+      "group": "mriv26",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "matched-3dc41ea718.tar.gz": "d27a4a7219f2c0a544fcf755a1a8e99352037125a6c0cfe3ceb4537c267db587",
+        "matched_box_metrics.py": "5264b89427084285fd6f391b824c35a47b46d9242ae4aa35efbc0dae0ad09d5a",
+        "review_matched_box.py": "6e45006f9c1a0f915c37871d548bf6d3b34eb48b5b336012144467085b662b0a",
+        "test_review_inventory.py": "1a8fb5f35ffad15814c387b6997eb93ab76b0cb7e60cc7ab64cc4de5bf183430"
+      },
+      "memory": "1Gi",
+      "name": "om26-mriv26-incomplete-pairs.1",
+      "output_sha256": "b54a327a61baabc50b818d966340e49522201319703cbcb63a53d9b6a9123cc7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:25:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "manifest_pins": {
+      "archived_sha256": "4a6896a7b5fa700de996f70d17db9e8a35e89d3901832000336edec52f83def6",
+      "args": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_review_inventory.ReviewInventory.test_manifest_pins"
+      ],
+      "command_sha256": "835bd27fd3201102cf84e14dab3689dae5be2eba9565463f2b52041a253cd1d3",
+      "cpu": 1,
+      "end": "Sun Dec 27 02:25:02 AM UTC 2026",
+      "group": "mriv26",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "matched-3dc41ea718.tar.gz": "d27a4a7219f2c0a544fcf755a1a8e99352037125a6c0cfe3ceb4537c267db587",
+        "matched_box_metrics.py": "5264b89427084285fd6f391b824c35a47b46d9242ae4aa35efbc0dae0ad09d5a",
+        "review_matched_box.py": "6e45006f9c1a0f915c37871d548bf6d3b34eb48b5b336012144467085b662b0a",
+        "test_review_inventory.py": "1a8fb5f35ffad15814c387b6997eb93ab76b0cb7e60cc7ab64cc4de5bf183430"
+      },
+      "memory": "1Gi",
+      "name": "om26-mriv26-manifest-pins.1",
+      "output_sha256": "4a6896a7b5fa700de996f70d17db9e8a35e89d3901832000336edec52f83def6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:25:02 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "modes_bins_and_epochs": {
+      "archived_sha256": "8d6297fce2676f3b8bdce337b6187b3ddd5f8a7b587a0414033d8e47c62ba836",
+      "args": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_review_inventory.ReviewInventory.test_modes_bins_and_epochs"
+      ],
+      "command_sha256": "ff8589cc6c8756f61f90259a235c0bc7d7bcc2d6227ecaebc0bb4a47424514e1",
+      "cpu": 1,
+      "end": "Sun Dec 27 02:25:00 AM UTC 2026",
+      "group": "mriv26",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "matched-3dc41ea718.tar.gz": "d27a4a7219f2c0a544fcf755a1a8e99352037125a6c0cfe3ceb4537c267db587",
+        "matched_box_metrics.py": "5264b89427084285fd6f391b824c35a47b46d9242ae4aa35efbc0dae0ad09d5a",
+        "review_matched_box.py": "6e45006f9c1a0f915c37871d548bf6d3b34eb48b5b336012144467085b662b0a",
+        "test_review_inventory.py": "1a8fb5f35ffad15814c387b6997eb93ab76b0cb7e60cc7ab64cc4de5bf183430"
+      },
+      "memory": "1Gi",
+      "name": "om26-mriv26-modes-bins-and-epochs.1",
+      "output_sha256": "8d6297fce2676f3b8bdce337b6187b3ddd5f8a7b587a0414033d8e47c62ba836",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 02:25:00 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

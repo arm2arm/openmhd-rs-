@@ -1,0 +1,1391 @@
+{
+  "binaries": {
+    "mhd_vector_pot": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2",
+    "sheet-onset": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f",
+    "sheet-onset-tests": "dbdc15c103104d769eb1ff358270a5e6d5bbb2dd0359c216dae2dacdaa62f869"
+  },
+  "build_job": "612856",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "cf2a681b67abd9cd8878ff985525cd8bc43c6b08",
+  "runs": {
+    "archive": {
+      "archived_sha256": "ea174ad565e9c071cde635a6a69802c7742055157a32b488b9dbf901a888dddb",
+      "args": [
+        "python3",
+        "-B",
+        "test_dyadic.py",
+        "Dyadic.test_archive",
+        "-v"
+      ],
+      "command_sha256": "abe2c91ae8698b2040566fe964a80d020efe537d78fc196171f41a504dabaa5f",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:46:37 AM UTC 2026",
+      "group": "dya27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "dyadic.py": "a36f2c1ada33f09621119359d4267d2cca56be407fe1f62e578b23af05d3f774",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_dyadic.py": "5e7f18685fd0dcf33d59427709a69fb60ce84ad21180f1dd0aa8a331866de74e"
+      },
+      "memory": "1Gi",
+      "name": "om26-dya27p-archive.1",
+      "output_sha256": "ea174ad565e9c071cde635a6a69802c7742055157a32b488b9dbf901a888dddb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:46:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "blend_quadrature_and_checkpoint_identity": {
+      "archived_sha256": "a042d72211b304bbddf8231568a06470bbf8a8cefc5c9f58c7cafb5dd2ba9890",
+      "args": [
+        "./solver",
+        "tests::blend_quadrature_and_checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e2616ee53d4bf0b28a99c1e6261d51765fd1b247e90f8106d0f58f3c32d4341b",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:54:30 AM UTC 2026",
+      "group": "dya27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dbdc15c103104d769eb1ff358270a5e6d5bbb2dd0359c216dae2dacdaa62f869"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27s-blend-quadrature-and-checkpoint-identity.1",
+      "output_sha256": "001e97cddcdbb22df0c64d891903c56cdadfd026f336ea933708729156ff53d9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:54:30 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "clock": {
+      "archived_sha256": "387af7e5aa5523ee706034e91e7e1f7bad9a0ff523182ac9c755dfd12e8f6a03",
+      "args": [
+        "python3",
+        "-B",
+        "test_dyadic.py",
+        "Dyadic.test_clock",
+        "-v"
+      ],
+      "command_sha256": "2fdd9474ae23fd5ca6165a49fed90b835709248db093dcaf2ecb36c9169c2d1d",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:46:41 AM UTC 2026",
+      "group": "dya27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "dyadic.py": "a36f2c1ada33f09621119359d4267d2cca56be407fe1f62e578b23af05d3f774",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_dyadic.py": "5e7f18685fd0dcf33d59427709a69fb60ce84ad21180f1dd0aa8a331866de74e"
+      },
+      "memory": "1Gi",
+      "name": "om26-dya27p-clock.1",
+      "output_sha256": "387af7e5aa5523ee706034e91e7e1f7bad9a0ff523182ac9c755dfd12e8f6a03",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:46:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "dyadic_acceptance_matches_native_contact": {
+      "archived_sha256": "a4d715954444b92440576c69caa9a5f51b0cb740c6923c61357c4e9827602db5",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_acceptance_matches_native_contact",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "94832a7b658ca5a763d5a69be170d54c9e7248c235dffefd812257e011e5d91f",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:07 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-dyadic-acceptance-matches-native-contact.1",
+      "output_sha256": "e1b3372858cc05b6b96df9857395e585c65d1b1cb666d6da9e80baa99c007ccf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:07 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dyadic_never_retries_other_errors": {
+      "archived_sha256": "7d004294c8cdb3d7838ef23747d1c9dc881307c211e64055900f251965cd2235",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_never_retries_other_errors",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "810e4dbd73fca40abc3774394a73eab9f275ca22eebc6ea9c5dfe7046c4a9e24",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:14 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-dyadic-never-retries-other-errors.1",
+      "output_sha256": "f6f0348e7ab62b31a9c4b40b9146f138f488d6342acd1cacea1beffd9e3b0c5f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:14 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dyadic_records_every_transport_halving": {
+      "archived_sha256": "ec5819d8ff4ca70919bcd4eee9ba1ed409340c6bd792e5bdb847c739ac1e6d7b",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_records_every_transport_halving",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "58c29095ba6925f32cd23297b71ed00f8e1874f4427f13dca3d75b766f623c35",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:10 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-dyadic-records-every-transport-halving.1",
+      "output_sha256": "568bac74e9f0be472295a85c38f04518ee9381423b30dd9c0247b1bdcc4b0b06",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:10 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dyadic_rejects_invalid_or_exhausted_clock": {
+      "archived_sha256": "a6d053cfb5fc46f9e6e9023b206c387a804a8201dac89e2de710299f97e662ae",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_rejects_invalid_or_exhausted_clock",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d411b8c0b069b4dbc004f77af52f56d33f65584d294dd1a33704c52d9f6c3400",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:12 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-dyadic-rejects-invalid-or-exhausted-clock.1",
+      "output_sha256": "11cbb102c26a11e0ce02b8cdcbe55f8740d60e477bd3010cf7c047c6416aab26",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:12 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dyadic_retries_second_stage_face_failure": {
+      "archived_sha256": "00773dc202d3bf1578ad5f9706e4445a1bf97c17d0a8b4891e45f6de12d12942",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_retries_second_stage_face_failure",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "670eb9c5316d6872c7bf42146f9838e0eed07df4698d92a4bab7179633033e3e",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:04 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-dyadic-retries-second-stage-face-failure.1",
+      "output_sha256": "434051d62378a60d5ec1d12ddd7793f1bfe50948e15a840db197196dd37d77d1",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dyadic_terminal_attempts_reach_the_observer": {
+      "archived_sha256": "1be2da1aac6121758fdd1ec095cbc3fdce3de880aca36ebc75e109ccd04f0239",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_terminal_attempts_reach_the_observer",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "2a58cbcba53c0b7d16f20500aaad9cec7f34b2d96138d96983bb62405df95ea8",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:18 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-dyadic-terminal-attempts-reach-the-observer.1",
+      "output_sha256": "e8b673f58943b66aaa1612ea41a4c232d05518f7df94ac61f1cc7524cd23658f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:18 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "exact_boundaries_and_retained_halvings": {
+      "archived_sha256": "901d8d70cb50f9244303ee4f91d7bce1b9faa77686e85f650977d9f217ff9c18",
+      "args": [
+        "./solver",
+        "dyadic::tests::exact_boundaries_and_retained_halvings",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "83639d8f3747236ea8ee9555d109920400515a55edb7ecab009f52c0b9625e1f",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:54:27 AM UTC 2026",
+      "group": "dya27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dbdc15c103104d769eb1ff358270a5e6d5bbb2dd0359c216dae2dacdaa62f869"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27s-exact-boundaries-and-retained-halvings.1",
+      "output_sha256": "0dd70dd90e3f245ef3fb03d0f234a14244433b0084889acc49b7b6135adb8ace",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:54:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "fourier_symbols_and_heat_recovery": {
+      "archived_sha256": "061607adf0168fe464937d80abe2db51af45d0a6dcde9a18e0ce9969a44f6978",
+      "args": [
+        "./solver",
+        "shearing::transport::tests::fourier_symbols_and_heat_recovery",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3744e65d4ab635e06e509dc1ab64871c12cbbf095fd756921feea9df628c078a",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:17 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-fourier-symbols-and-heat-recovery.1",
+      "output_sha256": "7b80ede7f861f0170bcea6cf6eded171025af77925c8aa7de68904f12f8fb563",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "g2-axis-256-6": {
+      "archived_sha256": "0f3f62c0ea9838b1da4fd75935009b595152b2dc8cb6366ea2115da901ed6538",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g2",
+        "axis",
+        "256",
+        "6"
+      ],
+      "command_sha256": "2bcc9cbeea678d27e78c12f402306d4417af329bd031b39be47c1f08e717f2b5",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:02:51 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g2-axis-256-6.1",
+      "output_sha256": "b1bb335a3335af7d18fa79ba76b14515f2adb2232b6cb31530cf7aff44954264",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-axis-512-6": {
+      "archived_sha256": "3e2856ef11ac5ef123c95b067e19be0d27eacd84bb8a748847583952167d36c7",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g2",
+        "axis",
+        "512",
+        "6"
+      ],
+      "command_sha256": "49e5fbcc22d9c0c5c762eed1cbe9bb586020956501b55f5434df5de33dc2df69",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:07:45 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g2-axis-512-6.1",
+      "output_sha256": "255a48896fb1e8d796daa17e539f1b389b037d31876984c1902a97d2fbe74987",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:47 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-lead-256-6": {
+      "archived_sha256": "d0c13ff7bacc373ca1bb8508f51ae7c0e36604f97b489f9c283659cbabba55ec",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g2",
+        "lead",
+        "256",
+        "6"
+      ],
+      "command_sha256": "6aace569b7ec2a7ba8b0aab9ba44ae77e68b8664f0b2dbbc34f80450b98ed7b7",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:06:15 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g2-lead-256-6.1",
+      "output_sha256": "cf116e42a130e95f8833b0ebd219c8d65b95260edfb9180b9e9927da24a6de84",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-lead-512-6": {
+      "archived_sha256": "27702a129c1e15e0366e84602e8434bfddac241e7b1b57d76fe82accd8e22354",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g2",
+        "lead",
+        "512",
+        "6"
+      ],
+      "command_sha256": "336e8d92126ba76f2c9367a2a18c1a83c71613b0a276eacbcfbd69c655729eac",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:09:30 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g2-lead-512-6.1",
+      "output_sha256": "588c9cbe679a149a7e9150b9508eeb46b3d1fcb858b954fa53888ad42979edc9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-phase-256-6": {
+      "archived_sha256": "492f42dac3247b46dc6471a9e9eece677e20b5c4e290c78093eb1caf6b53337d",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g2",
+        "phase",
+        "256",
+        "6"
+      ],
+      "command_sha256": "6c9a2995ab5d2c7852c4d8f9660dd6aff24be186171caf1867f8d6f7be82fb17",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:06:06 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g2-phase-256-6.1",
+      "output_sha256": "3aeed940c7f853941dd2f68ab685a26137c840170d712caa2544758c009fde49",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-phase-512-6": {
+      "archived_sha256": "9d51acf3d207337aeee3b7f09b79df9c0ee4cfb9d1ce25293cd382c74f00f253",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g2",
+        "phase",
+        "512",
+        "6"
+      ],
+      "command_sha256": "0f8da868b13ac1f0a3aa94194ab96c5b350d34a3f606127814b88bbb05bcca66",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:09:53 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g2-phase-512-6.1",
+      "output_sha256": "b4d703b8b6283c52a7f2facf54282fb6d7b9c80613afe59983a26b644fcb1745",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-axis-256-6": {
+      "archived_sha256": "2f9f200e53dde4518dbf6cfaaf8cc6ef3bbd5f17628ede616fa1254d4efb2b9a",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g53",
+        "axis",
+        "256",
+        "6"
+      ],
+      "command_sha256": "bc37488372c563e2d6bd749183ddb49d735e2c06e5798e677af5db0a237f2230",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:02:40 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g53-axis-256-6.1",
+      "output_sha256": "0f5c0acda155d6b9fe1ba384e9c17c5d3e7727d37c76a4f93fa6fb62c7a418b6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-axis-512-6": {
+      "archived_sha256": "287bda0134ffc1da61b04b47b33572677bd28f2805ef845fe75599f2ae0340fa",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g53",
+        "axis",
+        "512",
+        "6"
+      ],
+      "command_sha256": "ba81ac882345ee0c1523e5b6851199735ce4657a5857732cf6972ab819de06ca",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:07:23 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g53-axis-512-6.1",
+      "output_sha256": "212d89c0cfd4fc93048a7bc964ea87e81a3159b78532ac405d94dca3d3040ad9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-lead-256-6": {
+      "archived_sha256": "4ddf6a75690f0115b274f2cda95eb5d587a09470cd13831b4191e257dd298451",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g53",
+        "lead",
+        "256",
+        "6"
+      ],
+      "command_sha256": "6e57c7275608f5df415a52da78730af1a1f1743650e18b9f221a10d1621bdf84",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:05:18 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g53-lead-256-6.1",
+      "output_sha256": "9a9cc8797f97f9f5a399a399cabca703a59b4c346ab27888a47e82f0f8de29ea",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-lead-512-6": {
+      "archived_sha256": "cf8a35034b0a677894373d334e3f92eb941383c31418e846bc79bca8f5dd548a",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g53",
+        "lead",
+        "512",
+        "6"
+      ],
+      "command_sha256": "d17cf5c27c2e3d5f20e1984d4bb48122513a6709f643db4af10b3b5eec69515e",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:09:29 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g53-lead-512-6.1",
+      "output_sha256": "a8cc4b328ce32f64a7a039d6bfbfe5eecf7d6ea1272035c87adc926134a49427",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-phase-256-6": {
+      "archived_sha256": "01adcd5b9f7bf20d3bba41f1f0319993695f244d7ef7bef8415e66fff0796cc1",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g53",
+        "phase",
+        "256",
+        "6"
+      ],
+      "command_sha256": "e818e6ec27a9f79075728dcdae0094d3c8046deae171320b1433256989550bc1",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:05:38 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g53-phase-256-6.1",
+      "output_sha256": "c7d58d50cc4aa44d6624be94048440d85ecca7d74d1e6bcc5fbb36ab20315aeb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:49 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-phase-512-6": {
+      "archived_sha256": "3dab41a9e9f755884748cb09e132e45c3c5693e2713c2d44cfe7f7180e3eaf63",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g53",
+        "phase",
+        "512",
+        "6"
+      ],
+      "command_sha256": "95b02faa1ad798decfa014f4292581ff41a3c03280ba97891602c9a60e4a405f",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:08:46 AM UTC 2026",
+      "group": "dya27r6",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "af720f4946a9b1835f9e53815eb98cbd6c1fef1284de69c79bfc9e27cd98170f"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27r6-g53-phase-512-6.1",
+      "output_sha256": "2be67ff4b7bd9fad183c56fc29346ff6852df0bfdfc8f28f2a109d70d3a9f914",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:57:29 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "inactive_blend_keeps_legacy_bytes": {
+      "archived_sha256": "7fb6aa2b84ec00f85b4ef64e4273d86fdc5371b512791a4c45a595b3cb56bab5",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::inactive_blend_keeps_legacy_bytes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "7a57a4f7056cfa08b937a6db4b41377fa95d3d7953fd363e6451a6988183b6dc",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:55:47 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-inactive-blend-keeps-legacy-bytes.1",
+      "output_sha256": "5714af1bb387f68153225c5decc4bc0a3f66d3f543fa1532dca5a5c9972e021a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:55:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "leading_modes_have_the_prescribed_energy_and_stress": {
+      "archived_sha256": "32e3d4144fe223281a914359f74ca27ca84654c0137dbf2f723282b652faed8b",
+      "args": [
+        "./solver",
+        "tests::leading_modes_have_the_prescribed_energy_and_stress",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "6237a394040b35482073fe192aeccf64dee13562da98393dc69e2ebd861ab1f9",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:54:07 AM UTC 2026",
+      "group": "dya27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dbdc15c103104d769eb1ff358270a5e6d5bbb2dd0359c216dae2dacdaa62f869"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27s-leading-modes-have-the-prescribed-energy-and-stress.1",
+      "output_sha256": "e3690250b64e6e8daef5f5996c1df5a0285732ea1e8e564f5dd9d02352aa4ebb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:54:07 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "limits_only_cover_the_failed_prefixes": {
+      "archived_sha256": "eec2f2ab3778ed1ff7109ab1f6283617e10c39c908ff08462efb95d475eeefd9",
+      "args": [
+        "./solver",
+        "limits::tests::limits_only_cover_the_failed_prefixes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "78158255be62b5c5518cdb5902f77eb3df728ed6512eb3f6dc8545ca93a9f5c7",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:53:46 AM UTC 2026",
+      "group": "dya27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dbdc15c103104d769eb1ff358270a5e6d5bbb2dd0359c216dae2dacdaa62f869"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27s-limits-only-cover-the-failed-prefixes.1",
+      "output_sha256": "d3cfaa55db162bd13e58b10906bbbaa549193d8abc089cf473b3336325539adb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:53:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "only_accepted_time_weights_blend_work": {
+      "archived_sha256": "0bada9b87cc6468ab407aebae6dd3a89b06d6a0f63caa900ecb8c6583d94dfc7",
+      "args": [
+        "./solver",
+        "dyadic::tests::only_accepted_time_weights_blend_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c2af6f5c5508ebe034f447b1d6f1558a56e9da351db2a897b42bf51f3f73fff6",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:54:34 AM UTC 2026",
+      "group": "dya27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dbdc15c103104d769eb1ff358270a5e6d5bbb2dd0359c216dae2dacdaa62f869"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27s-only-accepted-time-weights-blend-work.1",
+      "output_sha256": "5bc9785b51b3861d7f27a32e3d11dce01c974d8fe5a4ae6e88f55ea1eb20ffdd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:54:34 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "partial_blend_uses_cell_averages_and_the_original_sensor": {
+      "archived_sha256": "3de8e9f14dc76dde734e67b58ca3c9bded70118b723ae20162ff6b6e5190c4d0",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::partial_blend_uses_cell_averages_and_the_original_sensor",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9c9557c0b622a3128ca76614558b8819d3700f3832bf7e4b64ab43b5a596bf5c",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:55:38 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-partial-blend-uses-cell-averages-and-the-original-sensor.1",
+      "output_sha256": "0b75e2522596e4e3a79fb1fed438877b07e84528ee3711efff16bc3e25df6f8b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:55:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "physical_columns_exclude_blend_work": {
+      "archived_sha256": "b97127cc023c12f01d86c7ac8d6792b2f98d0cd15813946200320dc72a7ddbfa",
+      "args": [
+        "./solver",
+        "limits::tests::physical_columns_exclude_blend_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "0a7c6d75df6a90bfa5e7bc51b66dd06e5cb6d376b8e4a8f342c010212d7c4c4e",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:54:43 AM UTC 2026",
+      "group": "dya27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dbdc15c103104d769eb1ff358270a5e6d5bbb2dd0359c216dae2dacdaa62f869"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27s-physical-columns-exclude-blend-work.1",
+      "output_sha256": "471e207ecefe76b21f0e6d04c0972e06c6d47009e9620c475b48fb292aae19be",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:54:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rates": {
+      "archived_sha256": "7cedc1a61a05aca1d6d9778229b1494e9830af7063767da4b7b2e4add9536ca8",
+      "args": [
+        "python3",
+        "-B",
+        "test_dyadic.py",
+        "Dyadic.test_rates",
+        "-v"
+      ],
+      "command_sha256": "a6b32077d554e1be64217028bc74e6141ac5e129907791bf7d6596c3a0173a14",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:46:46 AM UTC 2026",
+      "group": "dya27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "dyadic.py": "a36f2c1ada33f09621119359d4267d2cca56be407fe1f62e578b23af05d3f774",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_dyadic.py": "5e7f18685fd0dcf33d59427709a69fb60ce84ad21180f1dd0aa8a331866de74e"
+      },
+      "memory": "1Gi",
+      "name": "om26-dya27p-rates.1",
+      "output_sha256": "7cedc1a61a05aca1d6d9778229b1494e9830af7063767da4b7b2e4add9536ca8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:46:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "registered_cases_and_invalid_arguments": {
+      "archived_sha256": "794aa1995a712f700cc0d9f6edc9800ebb82a4389e6073ad48c1e711ee86092b",
+      "args": [
+        "./solver",
+        "tests::registered_cases_and_invalid_arguments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f62fe66dc64b89b615063afbc5a8bb38c6593fb70f23309e362c6eee1f543a99",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:54:23 AM UTC 2026",
+      "group": "dya27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dbdc15c103104d769eb1ff358270a5e6d5bbb2dd0359c216dae2dacdaa62f869"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27s-registered-cases-and-invalid-arguments.1",
+      "output_sha256": "82620cb12f58e3cdbc78cb9eac30efd2108d5f7a187119c83a7a7466531b78e6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:54:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rejected_contact_steps_are_atomic": {
+      "archived_sha256": "c694c4e2024122b1544f6c38ca22d91083459ec298acaecdb4bfc0ae8ac3cf1d",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::rejected_contact_steps_are_atomic",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "790b9919328b9bfcc655dc750e9b2afcfdc04cc53472ce30914efd1ba136cc8a",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:54:49 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-rejected-contact-steps-are-atomic.1",
+      "output_sha256": "ccfb0e2924c30b422c0b43fa3905d31b31283091fb38bcedfef87531d7c2c2bf",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:54:49 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rollback": {
+      "archived_sha256": "a7afc7fa9c8c911a2143620825acae79c9dc6a74618f170e972b5a191828615b",
+      "args": [
+        "python3",
+        "-B",
+        "test_dyadic.py",
+        "Dyadic.test_rollback",
+        "-v"
+      ],
+      "command_sha256": "4c46ca6dc3e158c0c8c35dcb69fb03c96b694c700889dd87d9188b90d65085ea",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:46:44 AM UTC 2026",
+      "group": "dya27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "dyadic.py": "a36f2c1ada33f09621119359d4267d2cca56be407fe1f62e578b23af05d3f774",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_dyadic.py": "5e7f18685fd0dcf33d59427709a69fb60ce84ad21180f1dd0aa8a331866de74e"
+      },
+      "memory": "1Gi",
+      "name": "om26-dya27p-rollback.1",
+      "output_sha256": "a7afc7fa9c8c911a2143620825acae79c9dc6a74618f170e972b5a191828615b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:46:43 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "samples": {
+      "archived_sha256": "6535dbe193f3aa94e12d48ca2be181a63eb8ac8af400c55c011a546c02c799a5",
+      "args": [
+        "python3",
+        "-B",
+        "test_dyadic.py",
+        "Dyadic.test_samples",
+        "-v"
+      ],
+      "command_sha256": "ad3178d97e58639589171346d2f1399c3ed1cb38c23c74bacddf942bfc21d3c4",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:46:39 AM UTC 2026",
+      "group": "dya27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "dyadic.py": "a36f2c1ada33f09621119359d4267d2cca56be407fe1f62e578b23af05d3f774",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_dyadic.py": "5e7f18685fd0dcf33d59427709a69fb60ce84ad21180f1dd0aa8a331866de74e"
+      },
+      "memory": "1Gi",
+      "name": "om26-dya27p-samples.1",
+      "output_sha256": "6535dbe193f3aa94e12d48ca2be181a63eb8ac8af400c55c011a546c02c799a5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:46:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "sheet_attempts_and_native_restart_match": {
+      "archived_sha256": "fd3936a9e035a70bdbc23480094410d59cb7fa04fcf21f503860ff16e2462138",
+      "args": [
+        "./solver",
+        "dyadic::tests::sheet_attempts_and_native_restart_match",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "1d38d263fced6432d3ed2b0d30cb08259d31672ad91d45a0c375a4f79fc4e7e2",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:54:02 AM UTC 2026",
+      "group": "dya27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dbdc15c103104d769eb1ff358270a5e6d5bbb2dd0359c216dae2dacdaa62f869"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27s-sheet-attempts-and-native-restart-match.1",
+      "output_sha256": "970b64adbad515ececf64a4611340e642e435fc833303a0b64c1dc42c69609e2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:54:02 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "sliding_cell_heating_and_pair_balance": {
+      "archived_sha256": "98d1171564e9bfe23ba56a5635c7f25788e17fd470ee565034f300c06af04c8a",
+      "args": [
+        "./solver",
+        "shearing::transport::tests::sliding_cell_heating_and_pair_balance",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3d478650eb3c487f36e23226fb57e9908a08b67516024d3376a2f9c96ebccf01",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:40 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-sliding-cell-heating-and-pair-balance.1",
+      "output_sha256": "b0f308bec0fb7facef116d2b250dd0cf3177ac66065fd08d214cdf3535e01f77",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_limits_expose_combined_rejection_and_clear_stale_rows": {
+      "archived_sha256": "af9ae0e2e1a6d3c1758ca4ff1d14f4ddd3b553ef194d3c6553adc05edb7a072c",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_limits_expose_combined_rejection_and_clear_stale_rows",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "56f7cfb81007f4c7761d0cd64813f59c69d7280592dbfcd6d7a62cb5bff01824",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:06 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-stage-limits-expose-combined-rejection-and-clear-stale-rows.1",
+      "output_sha256": "776393685799601f2a0fbdb9b380f4d9cdbd2c2897e89a43e7e0de6604760b87",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_limits_match_uniform_rates": {
+      "archived_sha256": "685036d7ed6c2a14652981d9c2a1b5e9583624174ecf6a9457e0f4c649309d61",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_limits_match_uniform_rates",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "7393b750b29ac978413013025b3a43fb00e23da574cc301c4326bdc35f556cbf",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:55:06 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-stage-limits-match-uniform-rates.1",
+      "output_sha256": "4d9a87a0c210b0ed162a3ccfce7040b43614e2edff0e62ca0a5d6a0d3f958df4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:55:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_limits_preserve_contact_trajectory": {
+      "archived_sha256": "a2698429bc6a39f691c25fa646ca27169f77a0b71d15f5d60aad58a60f911868",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_limits_preserve_contact_trajectory",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "228f59011ad2178cfd11c7ba333ef09d0afaaf3a240c22509fa48a3b8f679a5f",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:56:02 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-stage-limits-preserve-contact-trajectory.1",
+      "output_sha256": "a83f05816345f3ee003df33e4616434ed614247e16613a8136e94b4cf5e3769d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:56:02 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_observation_and_restart_preserve_the_per_step_choice": {
+      "archived_sha256": "5237c53348f7737751fad3e483b4e1a61dc891284ec4a54b800d48555939c663",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_observation_and_restart_preserve_the_per_step_choice",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "124222faebf13bef533d51cd622f41fbc27214707abec36f861cec216049f734",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:55:55 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-stage-observation-and-restart-preserve-the-per-step-choice.1",
+      "output_sha256": "9ddb4cf32276709e8dc5a7e50150f94e04df6b851ea937ea268fb08abc1a66df",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:55:55 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stationary_contacts_keep_their_density": {
+      "archived_sha256": "e04fa9d39f180a9e83e664aba05d9ffcb73d07c9314336b86d1c4b0d87a7a060",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stationary_contacts_keep_their_density",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "633e173c1c749a362fe65fe3709b2a8e3657c24c12099150ee362a025b88704d",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:55:11 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-stationary-contacts-keep-their-density.1",
+      "output_sha256": "d3065f8bcac625adf23b1bb9a2fbe154f4e3b80152524a5ab7bb1c35f1391543",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:55:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "strong_expansion_keeps_the_two_wave_fallback": {
+      "archived_sha256": "0e455d2514bb2dfbb82ac737bd02b056826c75c415427d3825a22ab84d55b695",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::strong_expansion_keeps_the_two_wave_fallback",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3a8c92d935aced28db72c8d90c7cc572f77e2e0bb4ceffb0608d3e33666acb50",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:55:03 AM UTC 2026",
+      "group": "dya27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "5c38848cb0722803f969954f81b7b6b384c49a0c3b43837bc32fa0a6051878b2"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27t-strong-expansion-keeps-the-two-wave-fallback.1",
+      "output_sha256": "136659bb1360c0039fe784f01a20fba7ebca17a27cb239d89cf91bd7eded6522",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:55:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "variances_separate_axisymmetric_and_oblique_density": {
+      "archived_sha256": "c6b4d6c4f8a8706b1169029f69aa6d1bf0ddc617afe15dc50d8ab6cfc42d4531",
+      "args": [
+        "./solver",
+        "tests::variances_separate_axisymmetric_and_oblique_density",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b97ee1276bad1f7b46b6def9f0bdfbde51d331274c5236d627c8ca5ea9795930",
+      "cpu": 1,
+      "end": "Sun Dec 27 03:53:54 AM UTC 2026",
+      "group": "dya27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "dbdc15c103104d769eb1ff358270a5e6d5bbb2dd0359c216dae2dacdaa62f869"
+      },
+      "memory": "2Gi",
+      "name": "om26-dya27s-variances-separate-axisymmetric-and-oblique-density.1",
+      "output_sha256": "f742bcce661c3ebbb5ddfe05180f8e9aa39ebb8eee357865434bd21b5ca57b2a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 03:53:54 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "6ed834e92c7d325a717e1f42b17d69fb05053c038b6e21ac28b59de5e6265520"
+}

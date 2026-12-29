@@ -1,0 +1,152 @@
+[
+  {
+    "args": [
+      "bash",
+      "-ec",
+      "tar xf archive.tar && cd benchmarks/mhd-archive && python3 -B -m unittest -v test_reduce.Diagnostics.test_archive_replay"
+    ],
+    "command_sha256": "7a17db54eea638f92a905b7f5f0797528a48dfeb3d8a7415419d5ca868a80934",
+    "cpu": 1,
+    "end": "Sat Dec 26 11:48:24 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "archive.tar": "ae1d6fccae50f42590446e8c4023f2fb9da29bd26aa289d5bd49603e35bb627c"
+    },
+    "memory": "1Gi",
+    "name": "om26-mhda26-archive-replay.1",
+    "output_sha256": "9337704f6a5cbf10a8dd9c95a09f9e5ea9cb1d66045c88ea705c5c962ec37a21",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Sat Dec 26 11:48:23 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "bash",
+      "-ec",
+      "tar xf archive.tar && cd benchmarks/mhd-archive && python3 -B -m unittest -v test_reduce.Diagnostics.test_gaps_and_multiple_fronts_exclude_angular_comparison"
+    ],
+    "command_sha256": "1bc3d45fed9bb074f70d88301de8044ebf08ced36f58cdfb2810cd3612481da4",
+    "cpu": 1,
+    "end": "Sat Dec 26 11:48:30 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "archive.tar": "ae1d6fccae50f42590446e8c4023f2fb9da29bd26aa289d5bd49603e35bb627c"
+    },
+    "memory": "1Gi",
+    "name": "om26-mhda26-gaps-and-multiple-fronts-exclude.1",
+    "output_sha256": "bb186832046c70ed084aa947d7f5adb0e9392b1d7bc57240b850937afd43b13b",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Sat Dec 26 11:48:30 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "bash",
+      "-ec",
+      "tar xf archive.tar && cd benchmarks/mhd-archive && python3 -B -m unittest -v test_reduce.Diagnostics.test_guide_energy_bounds"
+    ],
+    "command_sha256": "76566fc1021dc89eb6a801d496a63cae3a52e4b57827fbf16997c8d68f456ee1",
+    "cpu": 1,
+    "end": "Sat Dec 26 11:48:19 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "archive.tar": "ae1d6fccae50f42590446e8c4023f2fb9da29bd26aa289d5bd49603e35bb627c"
+    },
+    "memory": "1Gi",
+    "name": "om26-mhda26-guide-energy-bounds.1",
+    "output_sha256": "5e738ce6743b88f970a30dd461755c33076e2244a106248b7f18c4f8a58f50c3",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Sat Dec 26 11:48:19 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "bash",
+      "-ec",
+      "tar xf archive.tar && cd benchmarks/mhd-archive && python3 -B -m unittest -v test_reduce.Diagnostics.test_linear_interpolation_and_field_axes"
+    ],
+    "command_sha256": "b91b298de38a7c98fa1e45e96a6d525ec3962f58970c3a4fe67b847d3402ae65",
+    "cpu": 1,
+    "end": "Sat Dec 26 11:48:22 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "archive.tar": "ae1d6fccae50f42590446e8c4023f2fb9da29bd26aa289d5bd49603e35bb627c"
+    },
+    "memory": "1Gi",
+    "name": "om26-mhda26-linear-interpolation-and-field-a.1",
+    "output_sha256": "15e8238e143939ec85363ff0d7edadf7c5951d1be94daba1397757bc4a95861e",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Sat Dec 26 11:48:21 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "bash",
+      "-ec",
+      "tar xf archive.tar && cd benchmarks/mhd-archive && python3 -B -m unittest -v test_reduce.Diagnostics.test_slab_budget_columns_and_incomplete_history"
+    ],
+    "command_sha256": "feda549928aa8a599b28c541edd2629494ba06789818e5d44e176339f3157d8b",
+    "cpu": 1,
+    "end": "Sat Dec 26 11:48:26 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "archive.tar": "ae1d6fccae50f42590446e8c4023f2fb9da29bd26aa289d5bd49603e35bb627c"
+    },
+    "memory": "1Gi",
+    "name": "om26-mhda26-slab-budget-columns-and-incomple.1",
+    "output_sha256": "6d4dbe876eb136a18575b3291b261f9198abd758ad8583f9edfe0bfb229c9e33",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Sat Dec 26 11:48:25 PM UTC 2026",
+    "threads": 1
+  },
+  {
+    "args": [
+      "bash",
+      "-ec",
+      "tar xf archive.tar && cd benchmarks/mhd-archive && python3 -B -m unittest -v test_reduce.Diagnostics.test_uniform_translation_and_angular_momentum"
+    ],
+    "command_sha256": "14cb9219bc60bb61cf288802e71738f3644b7eff2363eabbf0b67cbe701ea9a7",
+    "cpu": 1,
+    "end": "Sat Dec 26 11:48:28 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "archive.tar": "ae1d6fccae50f42590446e8c4023f2fb9da29bd26aa289d5bd49603e35bb627c"
+    },
+    "memory": "1Gi",
+    "name": "om26-mhda26-uniform-translation-and-angular-.1",
+    "output_sha256": "44040640f825477e90840dc042681bcea95d0f869e3e018379c52ff38afa34c5",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Sat Dec 26 11:48:27 PM UTC 2026",
+    "threads": 1
+  }
+]

@@ -1,0 +1,6 @@
+test_map_contract (__main__.Sampling.test_map_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

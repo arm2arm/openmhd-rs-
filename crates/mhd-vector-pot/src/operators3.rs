@@ -11,6 +11,7 @@ mod flux;
 pub use flux::conservative_rates_on;
 mod motion;
 mod quintic;
+mod row;
 pub use quintic::{QuinticCurl3, periodic_quintic_curl};
 mod scatter;
 mod shared_face;
@@ -20,6 +21,7 @@ use moving_mesh::three_d::{
     Tensor3, ValidatedGeometry3, Vec3,
     fit::{FitError3, FitOrder3, PointFit3, ScalarJet3},
 };
+pub(crate) use row::Row;
 pub use shared_face::SharedFaceCurl3;
 pub(crate) use shared_face::StencilKeys3;
 pub use shared_face_motion::MovingSharedFaceCurl3;

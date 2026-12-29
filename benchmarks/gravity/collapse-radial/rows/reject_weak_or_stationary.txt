@@ -1,0 +1,6 @@
+test_reject_weak_or_stationary (__main__.Profiles.test_reject_weak_or_stationary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

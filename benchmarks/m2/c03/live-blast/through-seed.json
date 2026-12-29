@@ -1,0 +1,214 @@
+{
+  "binary": "656c479db9a29f7280b821bae78552b2a317d6690ac985604bd209c16742d8cc",
+  "boost": {},
+  "cases": {
+    "seed-16": {
+      "archived_sha256": "d62c15e4edf71f3bc8687e9601e7f4a101de7cb5b847eceb7e300dda6d07ae24",
+      "checkpoints": {
+        "initial": "1306ec361e5513cd8e12c0f277d57910dc0e863671535f29aa9d82c9b0ba7ac6"
+      },
+      "failed": [],
+      "initial": {
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.0,
+          "face_limited": 0.0,
+          "face_mean": 0.0
+        },
+        "divergence_rms": {
+          "cell_ls": 0.0,
+          "face_limited": 0.0,
+          "face_mean": 0.0
+        },
+        "magnetic_energy": 49.99999999999999,
+        "max_analytic_error": 1.4210854715202004e-14,
+        "max_ct_difference": 0.0,
+        "max_geometry_error": 0.0,
+        "max_primitive_error": 0.0,
+        "mean": [
+          7.071067811865475,
+          0.0,
+          7.071067811865475
+        ],
+        "mean_error": 0.0,
+        "min_density": 1.0,
+        "min_pressure": 1.0,
+        "ordered": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          52.66015624999999
+        ],
+        "remap": {
+          "exact_source_and_target_volume": true,
+          "frame_translation": [
+            "0",
+            "0",
+            "0"
+          ],
+          "frame_velocity": [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          "input_conserved": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            52.66015624999999
+          ],
+          "max_native_volume_error": 0.0,
+          "normalized_conserved_error": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "positive_intersections": 4096,
+          "projected_conserved": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            52.66015624999999
+          ],
+          "source_cells": 4096,
+          "target_cells": 4096
+        },
+        "sha256": "93b5a3fce9c19d2cfe5ba90e6e3cdef71b9bc997a3053337153a89dc109eef30",
+        "totals": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          52.66015624999999
+        ],
+        "volume": 1.0
+      },
+      "output_sha256": "5311d25bbccfec315e4523445044e180a047bb9ca2ab85458257aa5b145ba9c4",
+      "steps": 0,
+      "workflow": "om26-lbl27s-seed-16.1"
+    },
+    "seed-8": {
+      "archived_sha256": "9f2f6a59a6b5c4269dd06754724e1381a435c395c453586f301a90de52035d33",
+      "checkpoints": {
+        "initial": "5652bf24f3d1e7fcb2c5f5667a6ba878540dfc6024fa1189953f7770b67dced8"
+      },
+      "failed": [],
+      "initial": {
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.0,
+          "face_limited": 0.0,
+          "face_mean": 0.0
+        },
+        "divergence_rms": {
+          "cell_ls": 0.0,
+          "face_limited": 0.0,
+          "face_mean": 0.0
+        },
+        "magnetic_energy": 49.99999999999999,
+        "max_analytic_error": 1.4210854715202004e-14,
+        "max_ct_difference": 0.0,
+        "max_geometry_error": 0.0,
+        "max_primitive_error": 0.0,
+        "mean": [
+          7.071067811865475,
+          0.0,
+          7.071067811865475
+        ],
+        "mean_error": 0.0,
+        "min_density": 1.0,
+        "min_pressure": 1.0,
+        "ordered": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          53.82031249999999
+        ],
+        "remap": {
+          "exact_source_and_target_volume": true,
+          "frame_translation": [
+            "0",
+            "0",
+            "0"
+          ],
+          "frame_velocity": [
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          "input_conserved": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            53.82031249999999
+          ],
+          "max_native_volume_error": 0.0,
+          "normalized_conserved_error": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "positive_intersections": 512,
+          "projected_conserved": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            53.82031249999999
+          ],
+          "source_cells": 512,
+          "target_cells": 512
+        },
+        "sha256": "7c397f0f2335a798884f08ed59ec8ea0f885ca3c72b7a7220603d1d7670de06f",
+        "totals": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          53.82031249999999
+        ],
+        "volume": 1.0
+      },
+      "output_sha256": "82853de0c1e0ab84f845a3523ea8f1d02d6fe6abdfb3e9d2114922c643a39287",
+      "steps": 0,
+      "workflow": "om26-lbl27s-seed-8.1"
+    }
+  },
+  "ct": {
+    "16": {
+      "initial": {
+        "cycle": 0,
+        "max_abs_staggered_divergence": 0.0,
+        "min_density": 1.0,
+        "min_pressure": 1.0,
+        "n": 16,
+        "staggered_divergence_rms": 0.0,
+        "table_sha256": "67041a0fd67068c2a44c26c2228f0cdce598bda91dbdfcb5aa3df730c3256c02"
+      }
+    },
+    "8": {
+      "initial": {
+        "cycle": 0,
+        "max_abs_staggered_divergence": 0.0,
+        "min_density": 1.0,
+        "min_pressure": 1.0,
+        "n": 8,
+        "staggered_divergence_rms": 0.0,
+        "table_sha256": "c942a9457cb76f84ad62091dc1d4dafdd115f03c43c6a56d964669c4e204d5f6"
+      }
+    }
+  },
+  "ct_archive_sha256": "b8b2d3b81710c148686b626055feefd67e20232c33d602f7ba9e07103ac8862d",
+  "failed": {},
+  "passed": true,
+  "relative_to_fixed_l1": {},
+  "revision": "eb1ad9b794aeb5e72454a9dab3b17a03d3e7c1ab",
+  "through": "seed"
+}

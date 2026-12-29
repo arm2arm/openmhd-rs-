@@ -1,0 +1,117 @@
+{
+  "base": "18f7629f7dc274da0c47359c3bd996251033b063",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "requested": {
+    "cpus": 1,
+    "memory": "2Gi",
+    "blas_threads": 1
+  },
+  "synphot_wheel_sha256": "170f0eb3fd127f3efc4af4be4d1987e39546833c6e82dfd706c93b7ecb560e0c",
+  "workflows": {
+    "import-v1": {
+      "name": "hst482ae0-import-v1.1",
+      "command": "python3 -B stellar-winds/photometry/common.py",
+      "state": "finished",
+      "started_utc": "2026-12-26T23:39:42",
+      "ended_utc": "2026-12-26T23:39:57",
+      "exit": 0,
+      "cpu_max": "max 100000",
+      "memory_max_bytes": 2147483648,
+      "receipt_sha256": "c90ab60dd37cbf61e8e2a4da3aba7e96f33c334fd20aa87ee9e3394fd538ac0f",
+      "progress_sha256": "37e813b99c9d3321e00acb1eafac3ca9ecdd8b7316454b2256b3f501061b84f8",
+      "driver_sha256": "42f73bcc063e689899c346f4baa4076e149709bd08e05b83ac25b541355cf7e5",
+      "result": "Imported the parent modules and synphot 1.3.0"
+    },
+    "audit-v1": {
+      "name": "hst482ae0-audit-v1.1",
+      "command": "python3 -B stellar-winds/photometry/audit.py inputs inputs/mw31.dat inputs/src.tgz output",
+      "state": "finished",
+      "started_utc": "2026-12-26T23:43:20",
+      "ended_utc": "2026-12-26T23:43:38",
+      "exit": 0,
+      "cpu_max": "max 100000",
+      "memory_max_bytes": 2147483648,
+      "receipt_sha256": "57c4d272d0ef61bd3639d26d8e8b14143ba0e559e19e36a88b9e89864cad044f",
+      "progress_sha256": "15ed3f15e689ae12209edc02a73501c38826b75032a96d4d40a749f2ba1eee93",
+      "driver_sha256": "59cd5c2a27a71128d833b9313c222067eac309bdc32026efd289ce4db68fcc60",
+      "result": "Native samples only. Superseded by the additional wavelength sampling in audit-v2."
+    },
+    "audit-v2": {
+      "name": "hst482ae0-audit-v2.1",
+      "command": "python3 -B stellar-winds/photometry/audit.py inputs inputs/mw31.dat inputs/src.tgz output",
+      "state": "finished",
+      "started_utc": "2026-12-26T23:49:01",
+      "ended_utc": "2026-12-26T23:49:25",
+      "exit": 0,
+      "cpu_max": "max 100000",
+      "memory_max_bytes": 2147483648,
+      "receipt_sha256": "f7d8fda2851e3fab1aadbe2365d9e0358052d5bdad755fc7b891834cdcd2ee77",
+      "progress_sha256": "8ddcf52347298f892aea05f236292ebd4ba1c7e1d02700493a8e421b285fdc8d",
+      "driver_sha256": "bd233743ffbd7eb392a3e0bc86b2b986c855d62ca6e7898b9c1d828c8820b080",
+      "result": "See audit.json"
+    },
+    "flux-v1": {
+      "name": "hst482ae0-flux-v1.1",
+      "command": "python3 -B stellar-winds/photometry/checks.py Checks.test_spectrum",
+      "state": "finished",
+      "started_utc": "2026-12-26T23:47:18",
+      "ended_utc": "2026-12-26T23:47:28",
+      "exit": 0,
+      "cpu_max": "max 100000",
+      "memory_max_bytes": 2147483648,
+      "receipt_sha256": "0305915b547e3d6786e84e9804360cecfd056508129480f07718e57d0e22e7e3",
+      "progress_sha256": "6b629f78c1635912cdc7b7aadd55ecbc4adeebd3613a1ef1c0a9216abebf4a56",
+      "driver_sha256": "bee33ae16ee2be9c526ba6ca8b78b5e3f6e687ef4b69146a01e95c0d6815306e",
+      "result": "max relative photon error 4.774467488033451e-10"
+    },
+    "incline-v1": {
+      "name": "hst482ae0-incline-v1.1",
+      "command": "python3 -B stellar-winds/photometry/checks.py Checks.test_rotation",
+      "state": "finished",
+      "started_utc": "2026-12-26T23:47:12",
+      "ended_utc": "2026-12-26T23:47:21",
+      "exit": 0,
+      "cpu_max": "max 100000",
+      "memory_max_bytes": 2147483648,
+      "receipt_sha256": "6c3f40f8840cf30e16e50499a427e8001776f4db5f82de40f9082117dc86825d",
+      "progress_sha256": "d79dc2c8e11881ea87bbbd678a4d6fe9a0a7514c9f813c559b25d9cc81535d1a",
+      "driver_sha256": "bee33ae16ee2be9c526ba6ca8b78b5e3f6e687ef4b69146a01e95c0d6815306e",
+      "result": "columns [3.75 6.75 0.   0.  ]"
+    },
+    "aperture-v1": {
+      "name": "hst482ae0-aperture-v1.1",
+      "command": "python3 -B stellar-winds/photometry/checks.py Checks.test_aperture",
+      "state": "finished",
+      "started_utc": "2026-12-26T23:47:04",
+      "ended_utc": "2026-12-26T23:47:13",
+      "exit": 0,
+      "cpu_max": "max 100000",
+      "memory_max_bytes": 2147483648,
+      "receipt_sha256": "f79cf6a786c454598d7e88c4d8adec954e2b32fb2f21ed05bacae8e9282e0c89",
+      "progress_sha256": "7f884521312c56b20a16b3edd70bcc604730bd140a8dca16d5dfec779ff42786",
+      "driver_sha256": "bee33ae16ee2be9c526ba6ca8b78b5e3f6e687ef4b69146a01e95c0d6815306e",
+      "result": "area 19.594113380439538"
+    },
+    "colour-v1": {
+      "name": "hst482ae0-colour-v1.1",
+      "command": "python3 -B stellar-winds/photometry/checks.py Checks.test_colours",
+      "state": "finished",
+      "started_utc": "2026-12-26T23:47:10",
+      "ended_utc": "2026-12-26T23:47:19",
+      "exit": 0,
+      "cpu_max": "max 100000",
+      "memory_max_bytes": 2147483648,
+      "receipt_sha256": "3d1cba0bfe7ca248d059a0e4be383e760f044b4e7b87d798a172e454f375abaf",
+      "progress_sha256": "e18c0b99cb4edabfa2289d5e9eb1f8040522cc28b1455257cc8df0b1a11c93b3",
+      "driver_sha256": "bee33ae16ee2be9c526ba6ca8b78b5e3f6e687ef4b69146a01e95c0d6815306e",
+      "result": "{'colours_mag': [0.7544551252317422, 0.45197850553792995], 'gradient_mag_kpc': [-0.049999999999999864, -0.010000000000000158], 'colour_error_mag': [0.0026887644378131453, 0.002658249245034773], 'gradient_error_mag_kpc': [0.001254707258570837, 0.001254707258570837]}"
+    }
+  },
+  "environment_check": {
+    "name": "hst482ae0-py-env.1",
+    "state": "finished",
+    "cpu_request": 1,
+    "memory": "1Gi",
+    "receipt_sha256": "2cfedf424c99869cca111c478e1ee0086ff18ae4683f40eac37f009d22f53191"
+  }
+}

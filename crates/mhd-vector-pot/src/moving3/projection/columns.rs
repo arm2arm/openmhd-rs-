@@ -7,7 +7,7 @@ use stage::routing::Route;
 
 const COLUMN: u64 = 0x4d33434f4c000001;
 const COMPACT: u64 = 0x4d33434f4c000002;
-type Rows = Vec<BTreeMap<usize, Vec3>>;
+type Rows = Vec<Row<Vec3>>;
 
 /// Only a synchronized step retains the transpose beyond the drift.
 /// Keep the packet fingerprints until the motion exchange also finishes.
@@ -56,7 +56,7 @@ impl Exchange<'_> {
             if self.cells[i] != self.rank && !row.is_empty() {
                 return Err("foreign projection row".into());
             }
-            for (&j, v) in row {
+            for (&j, v) in row.iter() {
                 let &dest = self
                     .cells
                     .get(j)
@@ -219,13 +219,20 @@ impl Exchange<'_> {
 }
 
 impl ScreenedCurl {
-    fn complete_columns(&mut self, rows: Rows, cells: &[usize], rank: usize) -> Result<Self> {
+    fn complete_columns(
+        &mut self,
+        rows: Rows,
+        cells: &[usize],
+        rank: usize,
+        width: Vec3,
+    ) -> Result<Self> {
         let mask: Vec<_> = cells.iter().map(|&r| r == rank).collect();
         let mut finished = Self::finish(
             std::mem::take(&mut self.volumes),
             rows,
             self.method,
             Some(&mask),
+            width,
         )?;
         finished.restricted = self.restricted.take();
         finished.require_true_residual = self.require_true_residual;
@@ -278,7 +285,10 @@ impl ScreenedCurl {
         let received_bytes = packets.iter().map(Vec::len).sum();
         let done = (|| -> Result<_> {
             let received = x.import(field, &packets, &mut rows)?;
-            Ok((self.complete_columns(rows, x.cells, x.rank)?, received))
+            Ok((
+                self.complete_columns(rows, x.cells, x.rank, field.mesh().domain().width)?,
+                received,
+            ))
         })();
         layout.agree_bytes(&[u8::from(done.is_ok())])?;
         let (completed, received) = done?;
@@ -452,7 +462,7 @@ mod tests {
                 }
             }
             count += x.import(&field, &packets, &mut rows)?;
-            let cut = screen.complete_columns(rows, &owners, rank)?;
+            let cut = screen.complete_columns(rows, &owners, rank, field.mesh().domain().width)?;
             assert_eq!(cut.restricted.as_deref(), Some(ids.as_slice()));
             for (i, &owner) in owners.iter().enumerate() {
                 if owner == rank {

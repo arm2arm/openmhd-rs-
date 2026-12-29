@@ -1,0 +1,6 @@
+test_uniform (__main__.Magnetic.test_uniform) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+OK

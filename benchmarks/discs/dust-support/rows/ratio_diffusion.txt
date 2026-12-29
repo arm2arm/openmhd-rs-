@@ -1,0 +1,9 @@
+
+running 1 test
+test ratio_diffusion ... ADVANCE 1 1.000000000000e-3 2.220446049250e-16 1.110223024625e-15
+RATIO 0 0.000000000000e0
+ADVANCE 1 1.000000000000e-3 2.220446049250e-16 6.661338147751e-16
+RATIO 0.1 2.220446049250e-16
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.01s

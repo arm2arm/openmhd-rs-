@@ -1,0 +1,6 @@
+test_crossing_support (__main__.Crossing.test_crossing_support) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

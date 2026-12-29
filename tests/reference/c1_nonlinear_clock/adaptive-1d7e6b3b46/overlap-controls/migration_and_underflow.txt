@@ -1,0 +1,6 @@
+test_migration_and_underflow (__main__.AdaptiveOverlap.test_migration_and_underflow) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

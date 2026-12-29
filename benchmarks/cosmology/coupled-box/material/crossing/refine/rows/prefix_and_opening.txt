@@ -1,0 +1,6 @@
+test_prefix_and_opening (__main__.Refinement.test_prefix_and_opening) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

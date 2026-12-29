@@ -1,0 +1,6 @@
+test_old_field (__main__.Induction.test_old_field) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

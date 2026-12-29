@@ -1,0 +1,6 @@
+test_normalizations (__main__.Profiles.test_normalizations) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

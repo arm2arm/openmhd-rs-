@@ -1,0 +1,5 @@
+
+running 1 test
+test infall::viscosity::common::tests::tail_clock_rejects_partial_or_resumed_runs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 36 filtered out; finished in 6.17s

@@ -1,0 +1,27 @@
+{
+  "cutoff_utc": "2026-12-27T21:00:00Z",
+  "agents": {
+    "Claude": {
+      "responses": 8577,
+      "cached": 2164228499,
+      "uncached": 44980497,
+      "output": 10911032,
+      "total": 2220120028
+    },
+    "Codex": {
+      "responses": 115905,
+      "cached": 18846345266,
+      "uncached": 253916460,
+      "output": 53326655,
+      "total": 19153588381
+    }
+  },
+  "combined": {
+    "responses": 124482,
+    "cached": 21010573765,
+    "uncached": 298896957,
+    "output": 64237687,
+    "total": 21373708409
+  },
+  "undated_tokens": 408701668
+}

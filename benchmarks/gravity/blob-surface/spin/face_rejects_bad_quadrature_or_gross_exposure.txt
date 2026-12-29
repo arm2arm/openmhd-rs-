@@ -1,0 +1,6 @@
+test_face_rejects_bad_quadrature_or_gross_exposure (__main__.Surface.test_face_rejects_bad_quadrature_or_gross_exposure) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

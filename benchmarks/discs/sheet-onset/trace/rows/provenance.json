@@ -1,0 +1,1755 @@
+{
+  "binaries": {
+    "mhd_vector_pot": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a",
+    "sheet-onset": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d",
+    "sheet-onset-tests": "54e7cf31a2de3d49fafe27fa6a7e2bb684221d8ca160daf7b9fefb9157ec40c4"
+  },
+  "build_job": "612861",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "2026a52cea4af70f9f42f7c39c5bc3725192e8c4",
+  "runs": {
+    "archive": {
+      "archived_sha256": "ea174ad565e9c071cde635a6a69802c7742055157a32b488b9dbf901a888dddb",
+      "args": [
+        "python3",
+        "-B",
+        "test_dyadic.py",
+        "Dyadic.test_archive",
+        "-v"
+      ],
+      "command_sha256": "4959da0c54cc89fa525c1d06e00b9edc27851d3d0d1999b291bbfff78656a97e",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:23:33 AM UTC 2026",
+      "group": "trc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_dyadic.py": "5e7f18685fd0dcf33d59427709a69fb60ce84ad21180f1dd0aa8a331866de74e"
+      },
+      "memory": "1Gi",
+      "name": "om26-trc27p-archive.1",
+      "output_sha256": "ea174ad565e9c071cde635a6a69802c7742055157a32b488b9dbf901a888dddb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:23:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "blend_quadrature_and_checkpoint_identity": {
+      "archived_sha256": "a042d72211b304bbddf8231568a06470bbf8a8cefc5c9f58c7cafb5dd2ba9890",
+      "args": [
+        "./solver",
+        "tests::blend_quadrature_and_checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "0caed92ed591302070b5dd54a70c19016024ea5045f8601c8fa2d356117b5586",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:28:37 AM UTC 2026",
+      "group": "trc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "54e7cf31a2de3d49fafe27fa6a7e2bb684221d8ca160daf7b9fefb9157ec40c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27s-blend-quadrature-and-checkpoint-identity.1",
+      "output_sha256": "001e97cddcdbb22df0c64d891903c56cdadfd026f336ea933708729156ff53d9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:28:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "clock": {
+      "archived_sha256": "387af7e5aa5523ee706034e91e7e1f7bad9a0ff523182ac9c755dfd12e8f6a03",
+      "args": [
+        "python3",
+        "-B",
+        "test_dyadic.py",
+        "Dyadic.test_clock",
+        "-v"
+      ],
+      "command_sha256": "9c168edb92fa5aae6030e24b6be2729870eb51bed16edbac6899d99a121e1f85",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:23:41 AM UTC 2026",
+      "group": "trc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_dyadic.py": "5e7f18685fd0dcf33d59427709a69fb60ce84ad21180f1dd0aa8a331866de74e"
+      },
+      "memory": "1Gi",
+      "name": "om26-trc27p-clock.1",
+      "output_sha256": "387af7e5aa5523ee706034e91e7e1f7bad9a0ff523182ac9c755dfd12e8f6a03",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:23:41 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "control-g2-lead-256-6": {
+      "archived_sha256": "7ee2b657a3091b1223b6b6b19d7b681f9032098e51bffb7f1d1003848a805f49",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g2",
+        "lead",
+        "256",
+        "6"
+      ],
+      "command_sha256": "148e19044c02ee588eee1f5623e8cdc19ee3555dde04e9aa0df8367678b24d8e",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:41:08 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-control-g2-lead-256-6.1",
+      "output_sha256": "6ed5abaa474c9f98c06b81a02d504e5f777e13aeb98094af675529bd16f9cd13",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:32:10 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "control-g53-lead-256-6": {
+      "archived_sha256": "75ad242fcf0f2f06e8a8a167e794a91c6fd96575a6a9ce659bfbd5ce8557440f",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "dyadic",
+        "g53",
+        "lead",
+        "256",
+        "6"
+      ],
+      "command_sha256": "d6189310a02fb1d3635d8887539929eb152fe8fcd2b38843c2bf9c7d1ea9d865",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:40:02 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-control-g53-lead-256-6.1",
+      "output_sha256": "782fb914a560cd16267a4e124bd1a06b4ed309c874443dd2b06678a412f6ebb5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:32:14 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "dyadic_acceptance_matches_native_contact": {
+      "archived_sha256": "1118351443e0a7658f2aaf865e4f2b30268e49fb8a28a757d8957274419292d7",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_acceptance_matches_native_contact",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5cc8996b5c1ad38bbcc8c0ecdfa2bddc236864bec278732870efaeb748fdbdcf",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:03 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-dyadic-acceptance-matches-native-contact.1",
+      "output_sha256": "b012eb51341bf70e99ef246bcd916571ec3886f70eac0bb21ef3ad16ca574ef9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dyadic_never_retries_other_errors": {
+      "archived_sha256": "fdf3bbf3a7ea065845f3e3967671fa888c1ace1937681cf8a2851a1198910f19",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_never_retries_other_errors",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "505871575cc1af0df6c585ff978a88bad3332c90a7d15826a7b0ffaa69533f2a",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:14 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-dyadic-never-retries-other-errors.1",
+      "output_sha256": "04adb48a25dc2332662fba15f5f85e36dba1c87daddc3d1ca18bab1c005a9a1d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:14 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dyadic_records_every_transport_halving": {
+      "archived_sha256": "b01395b4740b41f5ac50d05bea72f9d2f2ebe7c780ee449f1cb2b52be4520b1c",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_records_every_transport_halving",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "21b69842d5e8011f89f42a59cb6f75c500dd875f0866af2d34087c0fd3644023",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:09 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-dyadic-records-every-transport-halving.1",
+      "output_sha256": "feb4a3d569a134acb92c0bf27e368592d0e6ded3b33a931c40fdb966b74f2a8b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dyadic_rejects_invalid_or_exhausted_clock": {
+      "archived_sha256": "4684ac03c86e1e51a9d7d0dd9923588e2a19d4e985b4efe92f23345d3ba9fd16",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_rejects_invalid_or_exhausted_clock",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8329b8981f87325e1c888a8d82511d1c5e5780f5b47cc8902c290598b90e12a9",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:12 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-dyadic-rejects-invalid-or-exhausted-clock.1",
+      "output_sha256": "bd4f9d5405f7b1f12188cb0fbb79547606cbf8819c40d33dae2260bc42ac3435",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:12 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dyadic_retries_second_stage_face_failure": {
+      "archived_sha256": "6bae4372c38cfeea518b3a9289cc5fb75500b05e7be0d8560918c9c33d811a17",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_retries_second_stage_face_failure",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8b5f54ecc58aa23426e5ef7b881348f8246ca148e48fbc14b1699509f448bdfa",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:06 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-dyadic-retries-second-stage-face-failure.1",
+      "output_sha256": "bca2693189ed68ce3deaf405970041b478512962f277367274fe17d088a1c8fe",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "dyadic_terminal_attempts_reach_the_observer": {
+      "archived_sha256": "8b8854845accfc59e34357d1557cffc0bbee64f327101e5a87578dc0383090d0",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::dyadic_terminal_attempts_reach_the_observer",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "487e74ecc5262ed43bb47ada37973c0b05b92b3584d180fc0eb6d29638042fbf",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:18 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-dyadic-terminal-attempts-reach-the-observer.1",
+      "output_sha256": "5b0cacf40b40e40b39d1b8a5bf5b8e149d91828bd99c4a4765ab7af9e03f0c72",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:18 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "exact_boundaries_and_retained_halvings": {
+      "archived_sha256": "901d8d70cb50f9244303ee4f91d7bce1b9faa77686e85f650977d9f217ff9c18",
+      "args": [
+        "./solver",
+        "dyadic::tests::exact_boundaries_and_retained_halvings",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8fbd1a1aea487015d9feb9fad7ff3a0a6916dd4974aab6569210a2802602b545",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:28:28 AM UTC 2026",
+      "group": "trc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "54e7cf31a2de3d49fafe27fa6a7e2bb684221d8ca160daf7b9fefb9157ec40c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27s-exact-boundaries-and-retained-halvings.1",
+      "output_sha256": "0dd70dd90e3f245ef3fb03d0f234a14244433b0084889acc49b7b6135adb8ace",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:28:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "failed_baseline": {
+      "archived_sha256": "b4a9eff66442578b615527808ee7c9746bf21b5de7e1f85d9f67e4e34436b590",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "Compare.test_failed_baseline",
+        "-v"
+      ],
+      "command_sha256": "19d4a392c870136fca529fdf593ba99bf5345fa292e235b275104e6fdc46fe85",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:24:18 AM UTC 2026",
+      "group": "trc27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_compare.py": "06228639d4ac9d8a9bffc291d1eb050e6dc2732b57f36e30ca3d82c72a199616"
+      },
+      "memory": "1Gi",
+      "name": "om26-trc27q-failed-baseline.1",
+      "output_sha256": "b4a9eff66442578b615527808ee7c9746bf21b5de7e1f85d9f67e4e34436b590",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:24:18 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "fourier_symbols_and_heat_recovery": {
+      "archived_sha256": "f408f202acaebdbe1139c1791d90561d9e2e360dc753f1be3c5b261e09b72db6",
+      "args": [
+        "./solver",
+        "shearing::transport::tests::fourier_symbols_and_heat_recovery",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b72cc76c9b3b1e483e56cf74f3a61684eb0d8fd0b4dc6f96752cf3042f1410bc",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:28 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-fourier-symbols-and-heat-recovery.1",
+      "output_sha256": "30ae519e5aa078f87b88d45e74eaca0b6032768b3fcec053344ca08dc9911787",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "g2-axis-256-6": {
+      "archived_sha256": "8cc5d439f758b852cf11313039573bd9ad313caa7f79476a38e20d9e3f44802d",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g2",
+        "axis",
+        "256",
+        "6"
+      ],
+      "command_sha256": "3013618f33ac3b897958e3f6f2bef62d737151f5a89d9eceea6d74b621bd93ee",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:37:31 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g2-axis-256-6.1",
+      "output_sha256": "a8355bd02827e9061f80470907a94205c60f4a4200fc46d2d4498ded61de492e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:31:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-axis-512-6": {
+      "archived_sha256": "897a85e0e499f49ea5b9b2401c3002ff17e6f1735c875bbc1b7aeb16ec867f10",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g2",
+        "axis",
+        "512",
+        "6"
+      ],
+      "command_sha256": "b2e292d4a5021263ea794e1d561298cdeedcb0cea58bd8aa6a65cb10625bd270",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:42:24 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g2-axis-512-6.1",
+      "output_sha256": "7c6ba4a019221219c816b0b0c5050cc322bfc74cc7ad4c937300f70da22da211",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:31:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-lead-256-6": {
+      "archived_sha256": "f8b0f18f7c6cd4982619d6769c9c99684a735ae77fa3329789874f22c191d415",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g2",
+        "lead",
+        "256",
+        "6"
+      ],
+      "command_sha256": "3151064f96c16542251db8af8281ed9edb6df5ec39a939ee297f4e38af7c1a96",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:39:36 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g2-lead-256-6.1",
+      "output_sha256": "f91e2eaa73c316dd7b49410fd6ccd70923d5ae9bdf903913ea6969f5f9e5db93",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:31:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-lead-512-6": {
+      "archived_sha256": "39497b4f25f131e6167b4cd671803b542c4b0e6d48cce2bc497d8b581052cde4",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g2",
+        "lead",
+        "512",
+        "6"
+      ],
+      "command_sha256": "e8e93b43fcc8f23bde3d12dfb88238420f580cecefd1dd87dfd147ed95788c5a",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:42:58 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g2-lead-512-6.1",
+      "output_sha256": "3ffccde68e8157402761074f9fe11f4348bf426a300e35a3dd3bdabe651e5611",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:31:51 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-phase-256-6": {
+      "archived_sha256": "5f8a58aa70f7062a27a05860e1963be0d487512f4c841800cecc4c64df4a10d9",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g2",
+        "phase",
+        "256",
+        "6"
+      ],
+      "command_sha256": "5385aa0af74ccfac59102923909b46063efa86618f6bcd3744f9529e8f22d7d8",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:40:36 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g2-phase-256-6.1",
+      "output_sha256": "b929aa7f7a8eb18166a2f393c331aff8f24533d7d257e57d99791359579bf844",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:31:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g2-phase-512-6": {
+      "archived_sha256": "140b41d457368da95d3cf6bbfbee5cbbf678b1638e6f5ec5027dfdd0e95b035b",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g2",
+        "phase",
+        "512",
+        "6"
+      ],
+      "command_sha256": "4c6ebbbea7262509d0183402d5d7cc36b3abb274d41ac0a7233c643195a3ccae",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:44:17 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g2-phase-512-6.1",
+      "output_sha256": "9a5ee576c6959d770b9d0299fa1645aff553da5a69279d43e120d6dbe8d12780",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:32:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-axis-256-6": {
+      "archived_sha256": "9dc3470a22970c4b2cea2794df8965e13347f92cf484eb996e8ac644282cfb00",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g53",
+        "axis",
+        "256",
+        "6"
+      ],
+      "command_sha256": "8231a303808290a676b70d3caa8d6319eb11e1e830daf9cae35e86aca0411b34",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:37:20 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g53-axis-256-6.1",
+      "output_sha256": "728e014113ba28bab793c01ecfcf15ee389a054586086883d8210ff87bb4cf7e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:31:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-axis-512-6": {
+      "archived_sha256": "e5ca6a99e1b33babb3cc3f74419f79098650a96610556a551c70c0adc63ec880",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g53",
+        "axis",
+        "512",
+        "6"
+      ],
+      "command_sha256": "776789dfeffbdbfb5797cf1430c3864c2b85fd0f50d9ad7b1dc0df66dde9e351",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:42:40 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g53-axis-512-6.1",
+      "output_sha256": "b3f53e9246e86bf9305d3f7bf37265a4809a057f0b9131758bbe24eed1517d28",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:31:55 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-lead-256-6": {
+      "archived_sha256": "062f180aef0296574e4bdfd2ba029ae7b67a5179394800ce572935ee977d1765",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g53",
+        "lead",
+        "256",
+        "6"
+      ],
+      "command_sha256": "477338a2285477548ac4bace7ffb0262c7b681a977b1c1de6e2fb9af0d9f567b",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:39:51 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g53-lead-256-6.1",
+      "output_sha256": "5a785df43104c5a250d9fc6d2c43baf85726794c09d26abc19983577fa59f389",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:31:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-lead-512-6": {
+      "archived_sha256": "79b55442b975d986a3596e5ce9bd735d225354f7bbcb92e375ab0928a814dfef",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g53",
+        "lead",
+        "512",
+        "6"
+      ],
+      "command_sha256": "659bd6cfe615839c637e6767fcc6f93feacbd4eb4a76c3f81836dd2835f3bd01",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:43:47 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g53-lead-512-6.1",
+      "output_sha256": "cc6a3f6dd6855c04d6f6fa4c2d1463182df165ae880b4f0899def0fb74b1e561",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:32:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-phase-256-6": {
+      "archived_sha256": "03670e541632cec8e8c728ec4ce53b1fd7590b179583d74533c7ec55937242cd",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g53",
+        "phase",
+        "256",
+        "6"
+      ],
+      "command_sha256": "df6cdd54f9b3c6861187b7d66d47cb4861a308f4119f0bd6dc5921dffc7c7404",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:39:27 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g53-phase-256-6.1",
+      "output_sha256": "a86a0caeb6a6b98efe53c6cbb4c6bf33d1c9dd0b704f0c1c24275a830a222d34",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:31:57 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "g53-phase-512-6": {
+      "archived_sha256": "632cd12b1aae8b54f8ef4f4ae9e21c9ebc8bdd27544eca8a620832295f9b63cd",
+      "args": [
+        "timeout",
+        "5400",
+        "./solver",
+        "trace",
+        "g53",
+        "phase",
+        "512",
+        "6"
+      ],
+      "command_sha256": "ebe4e740740efa753004d5fe62f2afc63b046d03f7cabb8bbb4248a2dcca2f15",
+      "compression": "gzip",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:43:48 AM UTC 2026",
+      "group": "trc27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "2cc9ce3b76fe5ee954415c5d3c41f8cbaec31d6c9ba4f035a2be4b63a79a8a7d"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27r-g53-phase-512-6.1",
+      "output_sha256": "05f81a0aa54eb3e79ae6a00c765cdbc13ddc4bd7a9895374a74bf6ebf921a40a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:31:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "inactive_blend_keeps_legacy_bytes": {
+      "archived_sha256": "57a3b5da789156cbdd604afa87b2f1b2ad7a350f93ab817ec7d4513ab3018c63",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::inactive_blend_keeps_legacy_bytes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d6d3c957cea5bc830b27a489b5262764df6fbe5fdc944120aee1e318cb4eebe6",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:29:41 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-inactive-blend-keeps-legacy-bytes.1",
+      "output_sha256": "9ac6b1815a7864853a331a342cd386d079b63a43669a96a41ee49bc859de2c75",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:29:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "inventory": {
+      "archived_sha256": "2eea1107d6bccacc877a1ba16a60996d94075a11054e5452dc9a5f158a095c82",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "Compare.test_inventory",
+        "-v"
+      ],
+      "command_sha256": "19834746a457dfad0643d22c97cb70fc31158a2cf9f561e04ba3be08f7dac6b0",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:23:54 AM UTC 2026",
+      "group": "trc27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_compare.py": "06228639d4ac9d8a9bffc291d1eb050e6dc2732b57f36e30ca3d82c72a199616"
+      },
+      "memory": "1Gi",
+      "name": "om26-trc27q-inventory.1",
+      "output_sha256": "2eea1107d6bccacc877a1ba16a60996d94075a11054e5452dc9a5f158a095c82",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:23:54 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "leading_modes_have_the_prescribed_energy_and_stress": {
+      "archived_sha256": "32e3d4144fe223281a914359f74ca27ca84654c0137dbf2f723282b652faed8b",
+      "args": [
+        "./solver",
+        "tests::leading_modes_have_the_prescribed_energy_and_stress",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8a9df6b3705e114fc25943eb22db58d0710ee5183fcb108a296667b139edb2ec",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:29:06 AM UTC 2026",
+      "group": "trc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "54e7cf31a2de3d49fafe27fa6a7e2bb684221d8ca160daf7b9fefb9157ec40c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27s-leading-modes-have-the-prescribed-energy-and-stress.1",
+      "output_sha256": "e3690250b64e6e8daef5f5996c1df5a0285732ea1e8e564f5dd9d02352aa4ebb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:29:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "limits_only_cover_the_failed_prefixes": {
+      "archived_sha256": "eec2f2ab3778ed1ff7109ab1f6283617e10c39c908ff08462efb95d475eeefd9",
+      "args": [
+        "./solver",
+        "limits::tests::limits_only_cover_the_failed_prefixes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a2ef857d85ba1865b574f81132b3e211310f8b7b24482899c3e1a0916a13561f",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:29:09 AM UTC 2026",
+      "group": "trc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "54e7cf31a2de3d49fafe27fa6a7e2bb684221d8ca160daf7b9fefb9157ec40c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27s-limits-only-cover-the-failed-prefixes.1",
+      "output_sha256": "d3cfaa55db162bd13e58b10906bbbaa549193d8abc089cf473b3336325539adb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:29:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "only_accepted_time_weights_blend_work": {
+      "archived_sha256": "0bada9b87cc6468ab407aebae6dd3a89b06d6a0f63caa900ecb8c6583d94dfc7",
+      "args": [
+        "./solver",
+        "dyadic::tests::only_accepted_time_weights_blend_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "ab4fb46e25aa362cd46f874a59741f72929630c74921a21786e25b612612b9e5",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:28:12 AM UTC 2026",
+      "group": "trc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "54e7cf31a2de3d49fafe27fa6a7e2bb684221d8ca160daf7b9fefb9157ec40c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27s-only-accepted-time-weights-blend-work.1",
+      "output_sha256": "5bc9785b51b3861d7f27a32e3d11dce01c974d8fe5a4ae6e88f55ea1eb20ffdd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:28:12 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "partial_blend_uses_cell_averages_and_the_original_sensor": {
+      "archived_sha256": "e87860f94877bc4791cee996174fb72ab43776d5841a2db7431e967e69e69bd3",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::partial_blend_uses_cell_averages_and_the_original_sensor",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "7fe73a6c395664b00eb3209216fb57005a078b1cea7e0b656a761eadd05f9022",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:29:32 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-partial-blend-uses-cell-averages-and-the-original-sensor.1",
+      "output_sha256": "b7febd4563137692af7fef5a11ba009dcce18b818c795d2b53202249378a7b10",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:29:32 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "physical_columns_exclude_blend_work": {
+      "archived_sha256": "9c22d7d8e4104316c89ab23bde3d12438b80e3122fd6e50ad96d47b1be06e04b",
+      "args": [
+        "./solver",
+        "limits::tests::physical_columns_exclude_blend_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c23b6b7efed2505f93542ce19f2147d1453fa7392d5a9c9cf156a3c02242e42a",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:27:54 AM UTC 2026",
+      "group": "trc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "54e7cf31a2de3d49fafe27fa6a7e2bb684221d8ca160daf7b9fefb9157ec40c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27s-physical-columns-exclude-blend-work.1",
+      "output_sha256": "b13dd4b5b5ebef49fb38ee754336ee0e2403db0deb52ef8ef9b69a790999af8d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:27:54 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "physical_identity": {
+      "archived_sha256": "af377cf0177427045081e4d84f1c4fac7b669f861604c0a57ab00eaf65911369",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "Compare.test_physical_identity",
+        "-v"
+      ],
+      "command_sha256": "19ce3ee7e8871f96739b1a0d4a4f771bca65b58607f24a03dbc122579be4afbe",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:23:56 AM UTC 2026",
+      "group": "trc27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_compare.py": "06228639d4ac9d8a9bffc291d1eb050e6dc2732b57f36e30ca3d82c72a199616"
+      },
+      "memory": "1Gi",
+      "name": "om26-trc27q-physical-identity.1",
+      "output_sha256": "af377cf0177427045081e4d84f1c4fac7b669f861604c0a57ab00eaf65911369",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:23:56 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "rates": {
+      "archived_sha256": "7cedc1a61a05aca1d6d9778229b1494e9830af7063767da4b7b2e4add9536ca8",
+      "args": [
+        "python3",
+        "-B",
+        "test_dyadic.py",
+        "Dyadic.test_rates",
+        "-v"
+      ],
+      "command_sha256": "be27db6f222b85c26e9f4452ba572285d97fccdf70ecdb2627a75cdca5decfac",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:23:35 AM UTC 2026",
+      "group": "trc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_dyadic.py": "5e7f18685fd0dcf33d59427709a69fb60ce84ad21180f1dd0aa8a331866de74e"
+      },
+      "memory": "1Gi",
+      "name": "om26-trc27p-rates.1",
+      "output_sha256": "7cedc1a61a05aca1d6d9778229b1494e9830af7063767da4b7b2e4add9536ca8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:23:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "registered_cases_and_invalid_arguments": {
+      "archived_sha256": "794aa1995a712f700cc0d9f6edc9800ebb82a4389e6073ad48c1e711ee86092b",
+      "args": [
+        "./solver",
+        "tests::registered_cases_and_invalid_arguments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9a169943d83f705ccd0a49be60406edde283e71754c88e916b448713843893a4",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:28:52 AM UTC 2026",
+      "group": "trc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "54e7cf31a2de3d49fafe27fa6a7e2bb684221d8ca160daf7b9fefb9157ec40c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27s-registered-cases-and-invalid-arguments.1",
+      "output_sha256": "82620cb12f58e3cdbc78cb9eac30efd2108d5f7a187119c83a7a7466531b78e6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:28:52 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rejected_contact_steps_are_atomic": {
+      "archived_sha256": "0ab79883a120d13231678d14770f4f8bc8d1cb66b1e0a5d4092f70c40dcd87f3",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::rejected_contact_steps_are_atomic",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "09d3f39dac96ff0daad0be034c3a2ffe2d9d7656902171a861cac2e6491ae84d",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:29:22 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-rejected-contact-steps-are-atomic.1",
+      "output_sha256": "27e3cc3febad294c438bea83360b2f1e748e7b997a5101f0141c095b2b8747cd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:29:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "rollback": {
+      "archived_sha256": "a7afc7fa9c8c911a2143620825acae79c9dc6a74618f170e972b5a191828615b",
+      "args": [
+        "python3",
+        "-B",
+        "test_dyadic.py",
+        "Dyadic.test_rollback",
+        "-v"
+      ],
+      "command_sha256": "39ed21fd26a0455f4f98f9fa94dd39987134794e6d0c36c6e2feb6a1a69b30d5",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:23:37 AM UTC 2026",
+      "group": "trc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_dyadic.py": "5e7f18685fd0dcf33d59427709a69fb60ce84ad21180f1dd0aa8a331866de74e"
+      },
+      "memory": "1Gi",
+      "name": "om26-trc27p-rollback.1",
+      "output_sha256": "a7afc7fa9c8c911a2143620825acae79c9dc6a74618f170e972b5a191828615b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:23:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "samples": {
+      "archived_sha256": "6535dbe193f3aa94e12d48ca2be181a63eb8ac8af400c55c011a546c02c799a5",
+      "args": [
+        "python3",
+        "-B",
+        "test_dyadic.py",
+        "Dyadic.test_samples",
+        "-v"
+      ],
+      "command_sha256": "a79b9f52f8fc0abd0e8b7f65a873d5852244dd4016aff6f9cf459791202f6d85",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:23:39 AM UTC 2026",
+      "group": "trc27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_dyadic.py": "5e7f18685fd0dcf33d59427709a69fb60ce84ad21180f1dd0aa8a331866de74e"
+      },
+      "memory": "1Gi",
+      "name": "om26-trc27p-samples.1",
+      "output_sha256": "6535dbe193f3aa94e12d48ca2be181a63eb8ac8af400c55c011a546c02c799a5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:23:39 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "sheet_attempts_and_native_restart_match": {
+      "archived_sha256": "fd3936a9e035a70bdbc23480094410d59cb7fa04fcf21f503860ff16e2462138",
+      "args": [
+        "./solver",
+        "dyadic::tests::sheet_attempts_and_native_restart_match",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "ec96a9bb916d088d8773e6796827680ae39478cc7512411c41c189c9cc4e6d47",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:28:43 AM UTC 2026",
+      "group": "trc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "54e7cf31a2de3d49fafe27fa6a7e2bb684221d8ca160daf7b9fefb9157ec40c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27s-sheet-attempts-and-native-restart-match.1",
+      "output_sha256": "970b64adbad515ececf64a4611340e642e435fc833303a0b64c1dc42c69609e2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:28:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "signed_changes": {
+      "archived_sha256": "5db70354a6cc01e887ae9345d024d23222911f7545ed7eefd26ec7008dd00479",
+      "args": [
+        "python3",
+        "-B",
+        "test_compare.py",
+        "Compare.test_signed_changes",
+        "-v"
+      ],
+      "command_sha256": "51f426c234c6d43a564a6c545436a31dd571d5344e01e1d3aaaef2181594e569",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:23:59 AM UTC 2026",
+      "group": "trc27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check.py": "399300bbebdd25ba758d7907b608a3848cca46344eedcd84279b65c692e35b17",
+        "compare.py": "9feb1007b9782c8b1c4bf1bfa7d4e6d8c07dc8e1973432aea49cc77b802708a4",
+        "dyadic.py": "816f96c348f793f12444bf9683ad10b3c1fe8713d4a708f3547e9c51cde1f45c",
+        "limits.py": "3266032f1f1a400611b33c25e5cab672a156a5bb366ede07803b0e99cea8a84e",
+        "onset.py": "93bb644c1c2544d76ef62b5a460eba46ed2f768d8ba62f7f663814f4171de695",
+        "test_compare.py": "06228639d4ac9d8a9bffc291d1eb050e6dc2732b57f36e30ca3d82c72a199616"
+      },
+      "memory": "1Gi",
+      "name": "om26-trc27q-signed-changes.1",
+      "output_sha256": "5db70354a6cc01e887ae9345d024d23222911f7545ed7eefd26ec7008dd00479",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:23:58 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "sliding_cell_heating_and_pair_balance": {
+      "archived_sha256": "11e96a398991febf35ac4cb0cb51267efba557ab47e020cabec72fe9977bf85c",
+      "args": [
+        "./solver",
+        "shearing::transport::tests::sliding_cell_heating_and_pair_balance",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f74cf333d304fec31291bd8fa3d6c7c1c5183e5b5b8923667a3722836cbcd826",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:38 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-sliding-cell-heating-and-pair-balance.1",
+      "output_sha256": "a03e0dcd448c256115351e158d1cc9c09084dbe6bd5044cd9ad95421ec0fdfdc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_limits_expose_combined_rejection_and_clear_stale_rows": {
+      "archived_sha256": "f4dc1127e847d1e06c4836d4df92cf372922248c21ceb4cb0dedcb36737d3ea3",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_limits_expose_combined_rejection_and_clear_stale_rows",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a809803034c077695e5af04e93de19ee18cbb3d8d29d673963300e298c21da2c",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:00 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-stage-limits-expose-combined-rejection-and-clear-stale-rows.1",
+      "output_sha256": "8769e7bec21a5e967c67559d092d12c9905235e0d86478cba16b73eb4bff6171",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:29:59 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_limits_match_uniform_rates": {
+      "archived_sha256": "cdfc99ff5ac5aef5d8663a76e764bc5590bd30291b933ff299fa1bffa92b6457",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_limits_match_uniform_rates",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a7f27dbd128a849c6d91f73e64d1e34d1bafe5537b6abab9fa978e9d95b39cbd",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:29:56 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-stage-limits-match-uniform-rates.1",
+      "output_sha256": "50ac69cdf75f5901043f08711938f98fe3bdedac72126ed68dfa91ac6881a7fb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:29:55 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_limits_preserve_contact_trajectory": {
+      "archived_sha256": "c594092f5c1f1f8f70c5ab2d81cb4d2114a384fc8c113beac4b8230b4209433c",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_limits_preserve_contact_trajectory",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "afa846e93882721cb2266e5f29a27964925bba87131b39a389cc86bbb3994f9c",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:08 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-stage-limits-preserve-contact-trajectory.1",
+      "output_sha256": "d3205a76ed663822ae5cc56ba4916c5d441418448232f902a1d8fa801bb67d18",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:07 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stage_observation_and_restart_preserve_the_per_step_choice": {
+      "archived_sha256": "8c78b1dc73a03507d1ffbec2150e628183140118e857b59f341963118488d917",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stage_observation_and_restart_preserve_the_per_step_choice",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "4955bba299433ab299ed734682f0f572fe1c34e9e033e00f0132ef7299dec231",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:29:26 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-stage-observation-and-restart-preserve-the-per-step-choice.1",
+      "output_sha256": "69d59550e2541259387fff127431751952fa44a16702fc8481d560415ff84c94",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:29:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "stationary_contacts_keep_their_density": {
+      "archived_sha256": "9a645419f46a2c3b6c9d63e4a915a0d131aab0a4828b0673d4b795ef309bb833",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::stationary_contacts_keep_their_density",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "34b1fa0c7375dd672a65fa9e962da15231bf8b0bb222b7b42b2a70b4dd69f9c2",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:29:48 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-stationary-contacts-keep-their-density.1",
+      "output_sha256": "b3fe4401c742473eba6b784659465e8df8e317fe51c08cb1cc65285d5d76f48e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:29:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "strong_expansion_keeps_the_two_wave_fallback": {
+      "archived_sha256": "31e9f5352c6234e3857f01d36cf81f7f4ede20d0c2a7b482eebfb0948389a1ef",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::strong_expansion_keeps_the_two_wave_fallback",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "699c4d9ff3f68386079a58c59c09d4032d0a562000134d2f0242edbe07b7ad13",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:29:54 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-strong-expansion-keeps-the-two-wave-fallback.1",
+      "output_sha256": "b9484d6a1d639922f511b67295e2b49966e98c2da44febd0d799b88a89083381",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:29:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "trace_contact_advects_resolved_slope": {
+      "archived_sha256": "eea26cb35ef071d542bf89cf7bb07c7f6f2faadba89f777656b2569cf54be4c5",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::trace_contact_advects_resolved_slope",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b8e5ac5e3d26036dccfd112c631d6cf246c7cae21895d5a3ec817d5aed7f60f7",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:16 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-trace-contact-advects-resolved-slope.1",
+      "output_sha256": "8f008c5b6f89c42a5040d4a7d74b4d6d2ff5f7de01a3a61225031c39deec37d3",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "trace_contact_keeps_the_expansion_fallback": {
+      "archived_sha256": "ad5c1bfcb831ceab37c0dbb2fbf685bc80dd40eff8afaf464b76a9507ed9aec0",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::trace_contact_keeps_the_expansion_fallback",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a9a09b1d904bcc00f2164383a29cb07bf6066a90068c4c2bea5af8f4477c0857",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:20 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-trace-contact-keeps-the-expansion-fallback.1",
+      "output_sha256": "2fd59385307e11f9b9029f65dd89251d639825553c9bdeac9d38656a8e6da590",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "trace_contact_restart_on_sliding_faces": {
+      "archived_sha256": "4c0b4eedc46a20205ef9c9f24a1296d025c1af70c46bd5b6813765a9859c5325",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::trace_contact_restart_on_sliding_faces",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "34aa0df2b34e31c08fcff43e8dcce6f3cdd6e7d8e75d37db2845d163b6d37bac",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:26 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-trace-contact-restart-on-sliding-faces.1",
+      "output_sha256": "d5b1913d8a14b0454563f21f8ba13d5b0534b88c98fe8c2f925f4fbaab75f2bc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "trace_contact_rolls_back_and_rejects_magnetic_input": {
+      "archived_sha256": "04d9be1fed8a915a5c5410e7def3b2d202c00c75ee2a7e11130e083b4c43cafa",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::trace_contact_rolls_back_and_rejects_magnetic_input",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f77d9fae8ded7e3822cda5344e5854c26f6dc4dd22c349da9cfa8b87777c0074",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:24 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-trace-contact-rolls-back-and-rejects-magnetic-input.1",
+      "output_sha256": "4ff41adca8ad18bd533f68ee957117042c059c5e2fd5bb2f3a804e94f32fec11",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "trace_jump_preserves_plateaux_and_reverses": {
+      "archived_sha256": "033016b9f5e54da14f0752b1d69d763991cb1929bcf4fc5f1fffa8fc3af987e8",
+      "args": [
+        "./solver",
+        "shearing::contact_tests::trace_jump_preserves_plateaux_and_reverses",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "6e3cab9c122aba4500ca14d0f6901cdef5f93249af4b9ca513f7e7111bfd1f49",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:30:22 AM UTC 2026",
+      "group": "trc27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "466830c0d629a2d328e106f2c9bfd69482e4dd445f87217f7cd3253e6e2b304a"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27t-trace-jump-preserves-plateaux-and-reverses.1",
+      "output_sha256": "fc717a23d64100cf3083aebffe8c753a8159399fde020ba49eb68358f2b33c16",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:30:22 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "variances_separate_axisymmetric_and_oblique_density": {
+      "archived_sha256": "c6b4d6c4f8a8706b1169029f69aa6d1bf0ddc617afe15dc50d8ab6cfc42d4531",
+      "args": [
+        "./solver",
+        "tests::variances_separate_axisymmetric_and_oblique_density",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5e19097bec65d42088088830aa001a3b110b72b3aae8c41848e4b1e19fcb75c6",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:27:46 AM UTC 2026",
+      "group": "trc27s",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "54e7cf31a2de3d49fafe27fa6a7e2bb684221d8ca160daf7b9fefb9157ec40c4"
+      },
+      "memory": "2Gi",
+      "name": "om26-trc27s-variances-separate-axisymmetric-and-oblique-density.1",
+      "output_sha256": "f742bcce661c3ebbb5ddfe05180f8e9aa39ebb8eee357865434bd21b5ca57b2a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:27:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "6c600efc50e69652710120a3a7229aafc95100f1e28cc7d1a8fef4735c0a880c"
+}

@@ -1,0 +1,6 @@
+test_paired_release (__main__.Relaxed.test_paired_release) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

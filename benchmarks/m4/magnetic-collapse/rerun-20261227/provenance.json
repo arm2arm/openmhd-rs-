@@ -1,0 +1,50 @@
+{
+ "revision": "f6bf0baea562780ddeb06850e1f3cb4dfb43eb24",
+ "features": [
+  "large-geometry-budget"
+ ],
+ "lto": "off",
+ "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+ "source_sha256": "1350ce6b21eaef9766169a1f55807e55f97aef0eb30d82707e014c277bbbd542",
+ "binaries": {
+  "jeans-refinement": "6c39c63f9753fb76e15546a03f208ea9f93f835a4633c520a0ba7daaca77b571",
+  "jeans-refinement tests": "c7e2c59e0d93623cd70c729d6e78209f6c2b3b03d8ca022e6e3bfabff385bac0"
+ },
+ "runs": {
+  "oc3-slabpre27c-growth.1": {
+   "threads": 1,
+   "start": "Sun Dec 27 05:26:39 PM UTC 2026",
+   "end": "Sun Dec 27 05:26:40 PM UTC 2026",
+   "return_code": 0,
+   "output_sha256": "c22c0f20c675cb84389ea567c36c8efebd0d6a1466dfa0e04bfafd751ba6e450"
+  },
+  "oc3-slab27b-adaptive-8.1": {
+   "threads": 8,
+   "start": "Sun Dec 27 05:27:19 PM UTC 2026",
+   "end": "Sun Dec 27 05:32:29 PM UTC 2026",
+   "return_code": 0,
+   "output_sha256": "7cbba4ae3f5d464fc49ea2d9b8b467274aa87a38fa841869362ea43f0eea97da"
+  },
+  "oc3-slab27b-kept-8.1": {
+   "threads": 8,
+   "start": "Sun Dec 27 05:27:16 PM UTC 2026",
+   "end": "Sun Dec 27 05:30:44 PM UTC 2026",
+   "return_code": 0,
+   "output_sha256": "43e59ab462ca9f98ed2783b9b527ccfe516fea6a45f253b1bcf2aa8ef7a35524"
+  },
+  "oc3-slab27b-adaptive-16.1": {
+   "threads": 16,
+   "start": "Sun Dec 27 05:27:17 PM UTC 2026",
+   "end": "Sun Dec 27 05:50:45 PM UTC 2026",
+   "return_code": 0,
+   "output_sha256": "37896c949faa12de9d330fdd67df9e239d789f288417187144cba42430c50197"
+  },
+  "oc3-slab27b-kept-16.1": {
+   "threads": 16,
+   "start": "Sun Dec 27 05:27:22 PM UTC 2026",
+   "end": "Sun Dec 27 06:36:51 PM UTC 2026",
+   "return_code": 0,
+   "output_sha256": "ef79c725baa50f1bc783050c2f27f30cc253d544935a59a0a22fc5d5ce3bc88e"
+  }
+ }
+}

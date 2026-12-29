@@ -77,14 +77,35 @@ Run the command from the repository root.
 python3 benchmarks/cosmology/replay_matched_boxes.py
 ```
 
-The command uses Python's standard library and reads the original reduced
-epoch reports and frozen protocols from Git. If the archive revision is absent,
-fetch the historical branch with
-`git fetch origin arm2arm/c1-periodic-dark-matter`. The replay checks the
-recorded artifact hashes, recalculates power and halo decisions, and prints
-the failing bins with the checks each one missed. Pass `--json` for all
-recomputed bin metrics. Exit status zero means the archival verdicts were
-reproduced. Scientific failures are shown in the report.
+The command uses Python's standard library. It reads the original reports
+from Git at `3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af` when available.
+A shallow clone or a source distribution can use the [portable bundle](../tests/reference/c1_nonlinear_clock/matched-3dc41ea718.tar.gz)
+automatically. A digest mismatch stops replay. The reader recalculates
+power and halo decisions and prints the failing bins with the checks each
+one missed. Exit status zero means the archival verdicts were reproduced.
+Scientific failures are shown in the report.
+
+The bundle holds the five original 64³ JSON files and the 32³ verification
+receipt. Its `selected/` directory contains the original 32³ `validation.json`
+and three `outputs/review.json` files from `independent-epoch-results.tar.gz`.
+The reader checks the bundle SHA-256, exact inventory, original blob digests
+and each selected member's size and digest against the frozen receipt.
+The full 32³ workflow archive includes private workspace paths and is
+excluded. No native particle snapshots are needed for these reduced verdicts.
+
+To compare both sources in a checkout with the historical Git objects,
+run in a fresh output directory with `REPO` set to the repository root.
+
+```sh
+set -e
+reader="$REPO/benchmarks/cosmology/replay_matched_boxes.py"
+python3 -B "$reader" --source git --json > original.json
+python3 -B "$reader" --source bundle --json > bundled.json
+cmp original.json bundled.json
+```
+
+Each explicit source disables fallback. Git replay also verifies the
+complete original 32³ archive before reading its four members.
 
 The input spectra use direct, mass-weighted particle Fourier coefficients,
 with one wavevector per conjugate pair. The power bins are in units of the
@@ -102,7 +123,9 @@ particle counts as mass proxies in these equal-mass boxes.
 
 Both campaigns retain their failed verdicts. The 64³ GADGET-4 force and
 timestep comparisons passed all registered power bands, while the OpenMHD-RS
-timestep comparison passed one of twelve. Issue #66 remains open.
+timestep comparison passed one of twelve. Those campaigns used shared steps. On 27 December
+2026 the [adaptive histories](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) passed the same matched limits.
+Issue #66 remains open for the full-history softening runs.
 [32³ verification](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/3ebd072099/matched-box32/verification.json) ·
 [64³ verification](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/verification.json)
 

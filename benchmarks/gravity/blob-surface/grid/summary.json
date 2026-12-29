@@ -1,0 +1,480 @@
+{
+  "schema": "blob-spin-grid-comparison-v1",
+  "settings": [
+    [
+      8,
+      16
+    ],
+    [
+      8,
+      32
+    ],
+    [
+      16,
+      32
+    ]
+  ],
+  "binary": "8d5273283e2877477d18b3c08d8919e178d9f211aa3fa380bc083634f59ebea1",
+  "passed": true,
+  "failures": [],
+  "reflection": {
+    "8-16": {
+      "control": {
+        "angular_ratio": 1.1102230246251565e-16,
+        "inward": 1.0842021724855044e-19,
+        "magnetic_ratio": 0.0,
+        "mass_ratio": 0.0,
+        "outward": 0.0,
+        "polar_outward": 8.131516293641283e-20,
+        "specific_angular_ratio": 2.220446049250313e-16
+      },
+      "gravity": {
+        "angular_ratio": 0.0,
+        "inward": 4.336808689942018e-19,
+        "magnetic_ratio": 0.0,
+        "mass_ratio": 0.0,
+        "outward": 0.0,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 0.0
+      }
+    },
+    "8-32": {
+      "control": {
+        "angular_ratio": 0.0,
+        "inward": 0.0,
+        "magnetic_ratio": 0.0,
+        "mass_ratio": 0.0,
+        "outward": 0.0,
+        "polar_outward": 2.371692252312041e-20,
+        "specific_angular_ratio": 0.0
+      },
+      "gravity": {
+        "angular_ratio": 2.220446049250313e-16,
+        "inward": 0.0,
+        "magnetic_ratio": 0.0,
+        "mass_ratio": 0.0,
+        "outward": 0.0,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 1.1102230246251565e-16
+      }
+    },
+    "16-32": {
+      "control": {
+        "angular_ratio": 0.0,
+        "inward": 1.0842021724855044e-19,
+        "magnetic_ratio": 0.0,
+        "mass_ratio": 0.0,
+        "outward": 0.0,
+        "polar_outward": 7.701051502868688e-21,
+        "specific_angular_ratio": 0.0
+      },
+      "gravity": {
+        "angular_ratio": 2.220446049250313e-16,
+        "inward": 0.0,
+        "magnetic_ratio": 0.0,
+        "mass_ratio": 0.0,
+        "outward": 4.0657581468206416e-20,
+        "polar_outward": 0.0,
+        "specific_angular_ratio": 0.0
+      }
+    }
+  },
+  "changes": {
+    "plus-gravity": {
+      "values": [
+        {
+          "angular_ratio": 1.056116191150499,
+          "inward": 0.002422743139488896,
+          "magnetic_ratio": 1.10161964128961,
+          "mass_ratio": 1.05913230883142,
+          "outward": 0.00018576343511097864,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 0.997152274880323
+        },
+        {
+          "angular_ratio": 1.0561438575276119,
+          "inward": 0.00242340734878598,
+          "magnetic_ratio": 1.1016340496493882,
+          "mass_ratio": 1.0591520466116024,
+          "outward": 0.00018568096269461703,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 0.997159813745709
+        },
+        {
+          "angular_ratio": 1.1559894536396638,
+          "inward": 0.0041069916346587985,
+          "magnetic_ratio": 1.1651600435810325,
+          "mass_ratio": 1.105659387060238,
+          "outward": 0.00010840287578366421,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0455204081550329
+        }
+      ],
+      "clock": {
+        "mass_ratio": 1.9737780182493836e-05,
+        "angular_ratio": 2.7666377112822715e-05,
+        "specific_angular_ratio": 7.538865385958715e-06,
+        "magnetic_ratio": 1.4408359778173008e-05,
+        "inward": 6.642092970840507e-07,
+        "outward": -8.247241636160805e-08,
+        "polar_outward": 0.0
+      },
+      "grid": {
+        "mass_ratio": 0.04650734044863558,
+        "angular_ratio": 0.0998455961120519,
+        "specific_angular_ratio": 0.04836059440932394,
+        "magnetic_ratio": 0.06352599393164438,
+        "inward": 0.0016835842858728186,
+        "outward": -7.727808691095281e-05,
+        "polar_outward": 0.0
+      },
+      "final_minus_initial": {
+        "mass": [
+          0.002236979704377917,
+          0.0022377263860913557,
+          0.003998588758875141
+        ],
+        "lz": [
+          6.968002635079809e-06,
+          6.971437996330677e-06,
+          2.1270514476758794e-05
+        ],
+        "specific_lz": [
+          -9.347188028453746e-06,
+          -9.322442946213972e-06,
+          0.00016401752388730748
+        ],
+        "magnetic_energy": [
+          1.2404741368360594e-05,
+          1.2406500201341328e-05,
+          2.016113813245026e-05
+        ]
+      },
+      "direction": {
+        "mass": [
+          1,
+          1,
+          1
+        ],
+        "lz": [
+          1,
+          1,
+          1
+        ],
+        "specific_lz": [
+          -1,
+          -1,
+          1
+        ],
+        "magnetic_energy": [
+          1,
+          1,
+          1
+        ]
+      },
+      "same_direction": {
+        "mass": true,
+        "lz": true,
+        "specific_lz": false,
+        "magnetic_energy": true
+      }
+    },
+    "minus-gravity": {
+      "values": [
+        {
+          "angular_ratio": 1.056116191150499,
+          "inward": 0.0024227431394888955,
+          "magnetic_ratio": 1.10161964128961,
+          "mass_ratio": 1.05913230883142,
+          "outward": 0.00018576343511097864,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 0.997152274880323
+        },
+        {
+          "angular_ratio": 1.056143857527612,
+          "inward": 0.00242340734878598,
+          "magnetic_ratio": 1.1016340496493882,
+          "mass_ratio": 1.0591520466116024,
+          "outward": 0.00018568096269461703,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 0.9971598137457091
+        },
+        {
+          "angular_ratio": 1.1559894536396635,
+          "inward": 0.0041069916346587985,
+          "magnetic_ratio": 1.1651600435810325,
+          "mass_ratio": 1.105659387060238,
+          "outward": 0.00010840287578366425,
+          "polar_outward": 0.0,
+          "specific_angular_ratio": 1.0455204081550329
+        }
+      ],
+      "clock": {
+        "mass_ratio": 1.9737780182493836e-05,
+        "angular_ratio": 2.766637711304476e-05,
+        "specific_angular_ratio": 7.5388653860697374e-06,
+        "magnetic_ratio": 1.4408359778173008e-05,
+        "inward": 6.642092970844844e-07,
+        "outward": -8.247241636160805e-08,
+        "polar_outward": 0.0
+      },
+      "grid": {
+        "mass_ratio": 0.04650734044863558,
+        "angular_ratio": 0.09984559611205146,
+        "specific_angular_ratio": 0.04836059440932383,
+        "magnetic_ratio": 0.06352599393164438,
+        "inward": 0.0016835842858728186,
+        "outward": -7.727808691095277e-05,
+        "polar_outward": 0.0
+      },
+      "final_minus_initial": {
+        "mass": [
+          0.002236979704377917,
+          0.0022377263860913557,
+          0.003998588758875141
+        ],
+        "lz": [
+          -6.968002635079809e-06,
+          -6.971437996330704e-06,
+          -2.1270514476758766e-05
+        ],
+        "specific_lz": [
+          9.347188028453746e-06,
+          9.322442946213105e-06,
+          -0.0001640175238873066
+        ],
+        "magnetic_energy": [
+          1.2404741368360594e-05,
+          1.2406500201341328e-05,
+          2.016113813245026e-05
+        ]
+      },
+      "direction": {
+        "mass": [
+          1,
+          1,
+          1
+        ],
+        "lz": [
+          -1,
+          -1,
+          -1
+        ],
+        "specific_lz": [
+          1,
+          1,
+          -1
+        ],
+        "magnetic_energy": [
+          1,
+          1,
+          1
+        ]
+      },
+      "same_direction": {
+        "mass": true,
+        "lz": true,
+        "specific_lz": false,
+        "magnetic_energy": true
+      }
+    },
+    "plus-control": {
+      "values": [
+        {
+          "angular_ratio": 0.9550903429227084,
+          "inward": 0.0006080575896047693,
+          "magnetic_ratio": 0.9971418013725607,
+          "mass_ratio": 0.9922400269074085,
+          "outward": 0.0009016179571550059,
+          "polar_outward": 1.8593923349869986e-05,
+          "specific_angular_ratio": 0.9625597809226791
+        },
+        {
+          "angular_ratio": 0.955098632665826,
+          "inward": 0.0006080883056089567,
+          "magnetic_ratio": 0.9971429581478998,
+          "mass_ratio": 0.9922419780385544,
+          "outward": 0.0009015748617207408,
+          "polar_outward": 1.858319252908514e-05,
+          "specific_angular_ratio": 0.9625662427161641
+        },
+        {
+          "angular_ratio": 0.991918119144833,
+          "inward": 0.0006199526724761502,
+          "magnetic_ratio": 0.9965126319467624,
+          "mass_ratio": 0.9980364986269635,
+          "outward": 0.0006942596956068311,
+          "polar_outward": 4.909914949232805e-09,
+          "specific_angular_ratio": 0.9938695834365298
+        }
+      ],
+      "clock": {
+        "mass_ratio": 1.951131145871976e-06,
+        "angular_ratio": 8.289743117506632e-06,
+        "specific_angular_ratio": 6.4617934849575676e-06,
+        "magnetic_ratio": 1.1567753390728797e-06,
+        "inward": 3.071600418740224e-08,
+        "outward": -4.309543426511773e-08,
+        "polar_outward": -1.0730820784844795e-08
+      },
+      "grid": {
+        "mass_ratio": 0.005794520588409124,
+        "angular_ratio": 0.03681948647900701,
+        "specific_angular_ratio": 0.03130334072036567,
+        "magnetic_ratio": -0.0006303262011373434,
+        "inward": 1.1864366867193519e-05,
+        "outward": -0.00020731516611390975,
+        "polar_outward": -1.8578282614135908e-05
+      },
+      "final_minus_initial": {
+        "mass": [
+          -0.0002935603675502385,
+          -0.00029348655611178415,
+          -7.430702313068749e-05
+        ],
+        "lz": [
+          -5.576476279650622e-06,
+          -5.575446934096286e-06,
+          -1.1020345268108577e-06
+        ],
+        "specific_lz": [
+          -0.00012289134408517352,
+          -0.00012287013431380635,
+          -2.2088900031687602e-05
+        ],
+        "magnetic_energy": [
+          -3.4890119963858657e-07,
+          -3.4875999171145365e-07,
+          -4.25704108061227e-07
+        ]
+      },
+      "direction": {
+        "mass": [
+          -1,
+          -1,
+          -1
+        ],
+        "lz": [
+          -1,
+          -1,
+          -1
+        ],
+        "specific_lz": [
+          -1,
+          -1,
+          -1
+        ],
+        "magnetic_energy": [
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "same_direction": {
+        "mass": true,
+        "lz": true,
+        "specific_lz": true,
+        "magnetic_energy": true
+      }
+    },
+    "minus-control": {
+      "values": [
+        {
+          "angular_ratio": 0.9550903429227086,
+          "inward": 0.0006080575896047694,
+          "magnetic_ratio": 0.9971418013725607,
+          "mass_ratio": 0.9922400269074085,
+          "outward": 0.0009016179571550059,
+          "polar_outward": 1.8593923349869904e-05,
+          "specific_angular_ratio": 0.9625597809226794
+        },
+        {
+          "angular_ratio": 0.955098632665826,
+          "inward": 0.0006080883056089567,
+          "magnetic_ratio": 0.9971429581478998,
+          "mass_ratio": 0.9922419780385544,
+          "outward": 0.0009015748617207408,
+          "polar_outward": 1.8583192529085165e-05,
+          "specific_angular_ratio": 0.9625662427161641
+        },
+        {
+          "angular_ratio": 0.991918119144833,
+          "inward": 0.0006199526724761503,
+          "magnetic_ratio": 0.9965126319467624,
+          "mass_ratio": 0.9980364986269635,
+          "outward": 0.0006942596956068311,
+          "polar_outward": 4.909914949225104e-09,
+          "specific_angular_ratio": 0.9938695834365298
+        }
+      ],
+      "clock": {
+        "mass_ratio": 1.951131145871976e-06,
+        "angular_ratio": 8.28974311739561e-06,
+        "specific_angular_ratio": 6.461793484735523e-06,
+        "magnetic_ratio": 1.1567753390728797e-06,
+        "inward": 3.071600418729382e-08,
+        "outward": -4.309543426511773e-08,
+        "polar_outward": -1.0730820784739763e-08
+      },
+      "grid": {
+        "mass_ratio": 0.005794520588409124,
+        "angular_ratio": 0.03681948647900701,
+        "specific_angular_ratio": 0.03130334072036567,
+        "magnetic_ratio": -0.0006303262011373434,
+        "inward": 1.1864366867193627e-05,
+        "outward": -0.00020731516611390975,
+        "polar_outward": -1.8578282614135938e-05
+      },
+      "final_minus_initial": {
+        "mass": [
+          -0.0002935603675502385,
+          -0.00029348655611178415,
+          -7.430702313068749e-05
+        ],
+        "lz": [
+          5.5764762796506085e-06,
+          5.575446934096286e-06,
+          1.1020345268108577e-06
+        ],
+        "specific_lz": [
+          0.0001228913440851731,
+          0.00012287013431380635,
+          2.2088900031687602e-05
+        ],
+        "magnetic_energy": [
+          -3.4890119963858657e-07,
+          -3.4875999171145365e-07,
+          -4.25704108061227e-07
+        ]
+      },
+      "direction": {
+        "mass": [
+          -1,
+          -1,
+          -1
+        ],
+        "lz": [
+          1,
+          1,
+          1
+        ],
+        "specific_lz": [
+          1,
+          1,
+          1
+        ],
+        "magnetic_energy": [
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "same_direction": {
+        "mass": true,
+        "lz": true,
+        "specific_lz": true,
+        "magnetic_energy": true
+      }
+    }
+  }
+}

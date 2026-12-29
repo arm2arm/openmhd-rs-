@@ -1,0 +1,282 @@
+\subsection{Gas above a star-forming disc}
+\label{sec:stellarwind}
+
+How much gas moves away from the plane when supernovae can accelerate
+neighbouring cells? We start twice from the same barred-disc initial
+conditions of \S\ref{sec:bars}, without a central black hole. The disc has
+$5\times10^{10}\,M_\odot$ in 80\,000 old stellar particles and
+$5\times10^9\,M_\odot$ in 20\,000 initial gas sites. The live bulge and
+halo contain 25\,000 and 150\,000 particles. We use 150~pc gravitational
+softening, isolated gravity and reflecting gas boundaries in a 500~kpc
+cube. The initial display frames agree byte for byte.
+
+\paragraph{Spending the supernova energy.}
+Let $\Delta M_\star$ be the expected mass locked in stars over a step
+and $\epsilon$ the original supernova energy per unit locked mass.
+The thermal model uses all this energy. In the kinetic model we set aside
+$f=0.25$ of it before recomputing the two-phase equilibrium, pressure and
+density threshold. The credit added to a gas cell and the cost of a launch
+between two neighbours of masses $m_1,m_2$ are
+\begin{equation}
+ \Delta C=f\epsilon\Delta M_\star,\qquad
+ E_{\rm pair}=(m_1+m_2)f\epsilon/\eta,\qquad \eta=2 .
+\end{equation}
+A funded pair receives opposite impulses with this kinetic energy increment.
+The cells remain coupled to the gas. No direction relative to the disc is
+imposed. Unspent credit stays with the gas through mesh changes and restarts.
+The target loading $\eta$ describes the cost of kicks. The same gas can
+participate more than once. Both the thermal regulation and the motion
+change in this comparison.
+
+\begin{table}[tbp]
+\centering
+\caption{Two pairs of isolated discs. The first five rows give trapezoidal
+means over 500~Myr from 101 outputs in $M_\odot\,{\rm yr}^{-1}$, summing
+the two sides for the gas rates. The sixth uses only the last 400~Myr.
+Bar onset requires 200~Myr with aligned-ring amplitude $A_2\geq0.2$.}
+\label{tab:windflow}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Original sample} & \multicolumn{2}{c}{Fivefold sample} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Quantity & Kicks & Thermal & Kicks & Thermal \\
+\midrule
+% begin gas rows
+Star formation & 3.0844 & 2.4522 & 3.1277 & 2.7572 \\
+Outward & 0.2001 & 0.0084 & 0.8331 & 0.0016 \\
+Outward above $50\,\mathrm{km\,s^{-1}}$ & 0.0664 & 0.0000 & 0.0632 & 0.0000 \\
+Inward & 20.4716 & 25.4590 & 10.4783 & 4.8131 \\
+Net outward & -20.2716 & -25.4506 & -9.6452 & -4.8114 \\
+Outward, 100--500 Myr & 0.2483 & 0.0105 & 0.5655 & 0.0001 \\
+Kick pairs & 4180 & 0 & 19416 & 0 \\
+Bar onset (Myr) & 165 & 190 & 290 & 280 \\
+Final aligned $A_2$ & 0.370 & 0.376 & 0.295 & 0.342 \\
+% end gas rows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Flux through two layers.}
+We measure position and velocity relative to the bulge, with fixed axes.
+For $R<15$~kpc and $0.75\leq |z|/{\rm kpc}<1.25$ we sum
+$m_i\max(0,\mathrm{sgn}(z_i)v_{z,i})/(0.5\,{\rm kpc})$ over gas cell
+centres. Reversing the velocity gives the inward rate.
+In the original pair (Table~\ref{tab:windflow}), the outward estimate
+increases by a factor of about 24. Inward motion dominates. Cells wider
+than the layer account for $66.2\%$ of outward flow with kicks and
+$75.2\%$ without them. The diagnostic neither tracks repeated crossings
+nor establishes escape. The run with kicks spends $38.3\%$ of its credit.
+Its maximum relative imbalance in that account is $9.41\times10^{-15}$.
+The corrected total energy changes by up to $2.68\times10^{-4}$ with
+kicks and $1.54\times10^{-3}$ without. The source skips cooling in 36
+and five cell steps respectively.
+
+\paragraph{A fivefold increase in sampling.}
+The repeat starts with 1\,375\,000 particles and disc sites before
+adding the atmosphere. The gas target falls to $5\times10^4\,M_\odot$
+and softening to 87.72~pc. The two new runs share identical gas and
+particle data. Across resolutions, the same random key gives a different
+realisation of the same mass profiles.
+
+The finer kinetic model already gives an outward rate of
+$13.92\,M_\odot\,{\rm yr}^{-1}$ at 20~Myr. The first kick occurs
+between 55 and 60~Myr in each kinetic run. Thus direct kicks cannot
+explain the early peak. The first 55~Myr account for $43.0\%$ of
+the integrated outward rate of the finer kinetic run. The additional
+100--500~Myr mean separates this transient from later motion. We chose
+that interval after inspecting the early outputs.
+
+With kinetic feedback the full mean outward rate rises by a factor
+of 4.2 with finer sampling, while the component above
+$50\,{\rm km\,s^{-1}}$ changes by less than $5\%$. The share of the
+outward estimate from cells wider than the layer falls from $66.2\%$
+to $1.4\%$. Inward motion still dominates all four runs. The fine kinetic
+and thermal runs skip cooling in 198 and 7 cell steps. Their corrected
+energy changes by at most $1.64\times10^{-4}$ and $3.45\times10^{-4}$,
+respectively. Both bars
+appear later in the finer pair, and their order reverses. One realisation
+at each sampling cannot distinguish a systematic delay from scatter.
+
+\subsection{Stellar light through the gas and dust}
+\label{sec:mocklight}
+
+The light measurements in this subsection use the original pair.
+
+\paragraph{From stellar particles to three filters.}
+A particle represents a population with a distribution of stellar
+temperatures. Its mass, age and metal mass fraction $Z$ select the
+spectrum of \citet{bruzual2003} with Padova 1994 tracks and a Chabrier
+initial mass function. We divide the library spectrum by the surviving
+stellar mass before scaling to the particle's locked mass. New stars use
+their recorded birth times and abundances. The old disc and bulge have
+no recorded formation history. For the
+\href{https://arm2arm.github.io/blog/openmhd-rs-winds-hubble-dust-2026-12-27.html}{movie}
+we assign them ages of 5 and 10~Gyr at the start, both with $Z=0.01$.
+The movie uses 5~Myr outputs and interpolates positions and foreground
+columns at 1~Myr intervals. Birth times restrict when stars appear.
+
+We put $30\%$ of the metal mass into dust where the star formation
+rate is positive or the estimated gas temperature is below 8000~K
+\citep[gas selection after][]{camps2016}. The temperature estimate
+assumes a neutral primordial mixture outside the star-forming phase.
+We integrate the foreground column $\Sigma_{\rm d}$ from each population
+through the actual Voronoi cells, treating dust density as uniform inside
+each cell. For the direct beam the photon-weighted luminosity per Hz is
+\begin{equation}
+ \left\langle L_\nu\right\rangle_T =
+ \frac{\int L_\lambda\,\exp[-\kappa_\lambda\Sigma_{\rm d}]
+              T(\lambda)\lambda\,\dd\lambda}
+      {c\int T(\lambda)\,\dd\lambda/\lambda}.
+ \label{eq:bandlight}
+\end{equation}
+Here $\kappa_\lambda$ is the Milky Way extinction per dust mass for
+$R_V=3.1$ \citep{draine2003dust} and $T$ is the full
+\href{https://www.stsci.edu/hst/instrumentation/wfc3/performance/throughputs}{WFC3/UVIS2 throughput}.
+F555W, F438W and F336W have pivot wavelengths of 530.79, 432.51 and
+335.47~nm. The display maps them to red, green and blue with gains
+$1,1.20,1.85$ and a common inverse hyperbolic sine stretch.
+Photometry uses the linear maps before these operations.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.87\linewidth]{../../benchmarks/galaxy/stellar-winds/detector/sci.png}
+\caption{Mock WFC3/UVIS2 cutouts of the original direct beam at
+500~Myr. The two columns compare kinetic and thermal feedback from
+above and from the side. The assumed distance is 75~Mpc. Each band
+combines four 600~s exposures. Pixel averaging is for display.
+The simulation has no imposed spiral pattern.}
+\label{fig:mockcamera}
+\end{figure}
+
+\paragraph{Photometric checks.}
+Across 651 AB magnitudes the maximum absolute difference from
+\href{https://synphot.readthedocs.io/}{\texttt{synphot}} is
+0.000372~mag with native sampling and 0.002092~mag after wavelength
+refinement. The latter occurs in a highly obscured 20~Gyr library
+template, outside the ages of these discs. A separate comparison with
+660 Johnson/Vega templates gives colour differences below 0.000054~mag,
+but an absolute offset up to 0.00637~mag remains unexplained. These tests
+check the integration and its normalisation. They cannot determine the
+ages of the initial stars.
+
+\paragraph{Changing the incident spectra.}
+For a sensitivity test we draw the old ages and abundances once per
+particle using its identifier and initial radius. The initial disc age
+distribution is centred on 7.5~Gyr inside 2~kpc and decreases by
+0.5~Gyr per kpc out to 11~kpc. Its mean logarithmic abundance before
+truncation declines by 0.056~dex per kpc between 5 and 15~kpc, motivated
+by \citet{imig2023}. The bulge age distribution is centred on 9.5~Gyr.
+These are imposed distributions. The revised spectra interpolate linear
+luminosity in $\log t,\log Z$ on six abundance grids. The movie interpolates
+log band luminosity on three grids. At fixed ages and abundances this
+choice alone changes the intrinsic F336W totals by about one per cent.
+
+For populations younger than 10~Myr we convert ionizing photons to
+hydrogen Balmer and continuum emission under case B at $10^4$~K and
+$100\,{\rm cm}^{-3}$. About $68\%$ of absorbed ionizing power remains
+outside these channels. For the nonionizing light of these young stars
+and nebulae we add a local optical depth
+$0.7(\lambda/550\,{\rm nm})^{-1.3}$ \citep{dacunha2008}.
+The unresolved cloud column could overlap the host cell's column.
+In this experiment direct F336W decreases by $10.16\%$ and $8.35\%$
+face-on, but increases by $9.48\%$ and $8.88\%$ edge-on, with kicks and
+thermal feedback respectively. These shifts include all the changes
+to the incident spectra.
+
+\begin{table}[tbp]
+\centering
+\caption{Light reaching two observers at 500~Myr, in per cent of the
+incident F555W light in the same aperture. Total adds light scattered
+into the beam. The last column is a different measurement, the percentage
+of incident power absorbed by diffuse dust over all directions and
+stellar wavelengths from 912~\AA{} to $160\,\mu$m. Each source model
+has its own incident spectrum.}
+\label{tab:lighttransfer}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Face-on} & \multicolumn{2}{c}{Edge-on} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Sources & Feedback & Direct & Total & Direct & Total & Absorbed \\
+\midrule
+% begin transfer rows
+Original & Kicks & 74.12 & 96.05 & 28.24 & 35.30 & 24.67 \\
+Original & Thermal & 74.00 & 91.55 & 32.64 & 38.83 & 28.34 \\
+Revised & Kicks & 77.24 & 97.03 & 32.87 & 39.71 & 18.12 \\
+Revised & Thermal & 77.33 & 93.01 & 37.49 & 43.28 & 19.57 \\
+% end transfer rows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scattering and heating.}
+For each source model and disc, we follow $2.4\times10^6$ equal-power
+packets through a frozen three-dimensional mesh. We sample anisotropic
+multiple scattering with a Henyey--Greenstein phase function and trace
+a ray to each observer at scattering events. The deterministic direct
+image and these scattered contributions give the two views in
+Table~\ref{tab:lighttransfer}. In the original kinetic model, $74\%$
+of the visual light arrives directly face-on and another $22\%$ by
+scattering. The edge-on total is only $35\%$. Each viewing direction
+samples a different distribution of path lengths.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.93\linewidth]{../../benchmarks/galaxy/stellar-winds/transfer/figure.png}
+\caption{Diffuse transfer for the original sources. Each disc is seen
+along the rotation axis and through its plane. The first three columns
+use a common F555W scale. The last integrates thermal dust emission
+over frequency. Pixels span 250~pc. The smoothing and the packet noise
+preclude interpreting individual bright pixels as resolved clouds.}
+\label{fig:lighttransfer}
+\end{figure}
+
+We use a single equilibrium temperature for the dust mixture in each cell and include absorption
+of re-emitted infrared packets (Figure~\ref{fig:lighttransfer}).
+All packets are accounted for at escape. Counting absorbed and re-emitted
+energy twice would overestimate the luminosity. In the revised model
+the energy ledger starts \emph{after} nebular processing and birth-cloud
+extinction. It excludes the missing cooling channels and infrared light
+from the unresolved clouds. Raising the packet count from 300\,000 to
+2.4~million changes the revised aperture scattering fractions by at most
+0.89 percentage points. The summed absolute change in individual scattered
+pixels is still $48$--$116\%$ of the signal. Angular scattering in the
+ultraviolet, wavelength sampling and mesh convergence remain uncertain.
+
+\paragraph{Detector and field of view.}
+We project the central 25.13~kpc onto an idealised UVIS2 detector at
+0.04~arcsec per pixel, with a circular point-spread function fitted to
+encircled energy, source and background shot noise, dark current and read
+noise (Figure~\ref{fig:mockcamera}). A pixel spans 14.54~pc. The original
+maps smooth populations over 32--200~pc. With the revised spectra and
+diffuse transfer, the expected F555W source counts for the kinetic case
+are $3.70\times10^8$ face-on and $1.53\times10^8$ edge-on. The finer
+detector sampling adds no spatial detail to the 250~pc transfer maps.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\linewidth]{../../benchmarks/galaxy/stellar-winds/photometry/profiles.png}
+\caption{Sloan colours against semimajor axis. Photometry of NGC~3184
+from \citet{munoz2009}, accessed through VizieR at CDS, Strasbourg.
+The curves use the original stellar populations before and after direct
+extinction. We match the filters and aperture separately from the Hubble
+calculation.}
+\label{fig:ngc3184}
+\end{figure}
+
+\newpage
+\paragraph{A comparison with NGC~3184.}
+We integrate the spectra through the Sloan $g,r,i$ responses to match
+the elliptical profiles of \citet{munoz2009}. For the same $6$--$192$
+arcsec annulus (0.25--8.00~kpc at 8.6~Mpc), the measured $g-r$ is
+$0.499\pm0.005$~mag. The original direct beams give 0.610 and 0.613~mag
+with kicks and thermal feedback. Between 1 and 8~kpc the observed slope
+is $-0.0280\pm0.0042$~mag per kpc, compared with $-0.0185$ and
+$-0.0085$~mag per kpc (Figure~\ref{fig:ngc3184}). The uncertainties
+propagate tabulated errors assuming independent bands and radii. They
+exclude distance and calibration uncertainty. The offset from the observed
+spiral is much larger than the difference between the two feedback choices.
+One spiral, approximate seeing and a thin-disc inclination estimate do
+not suffice to select a feedback law.
+\newpage

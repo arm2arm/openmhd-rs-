@@ -1,0 +1,6 @@
+test_physical_bounds (__main__.SheetChecks.test_physical_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

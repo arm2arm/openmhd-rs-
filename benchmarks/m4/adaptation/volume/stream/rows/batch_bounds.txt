@@ -1,0 +1,6 @@
+test_batch_bounds (__main__.Stream.test_batch_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

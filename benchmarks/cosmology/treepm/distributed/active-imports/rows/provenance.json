@@ -1,0 +1,104 @@
+{
+  "binaries": {
+    "rank_owned_treepm": "11b790cae8e32549aae323662722063ed17b50e42bce86af627d1e2a65ab9550"
+  },
+  "build_job": "612810",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "5a51c6c803e21550b5d6525950226bfc6bd24c19",
+  "runs": {
+    "active_imports_collective_and_single_clock": {
+      "archived_sha256": "4d5402ecf4c61dccba3cc3cf8eadd387874f50b128471024ce4c805d6bfe1c28",
+      "args": [
+        "./solver",
+        "active_imports_collective_and_single_clock",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "542e211610cdc2266d0e67f18236f3aea9700d117b52950d2374ca1874a43dec",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:29:36 AM UTC 2026",
+      "group": "treer5a51",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "11b790cae8e32549aae323662722063ed17b50e42bce86af627d1e2a65ab9550"
+      },
+      "memory": "4Gi",
+      "name": "om26-treer5a51-active-imports-collective-and-single-clock.1",
+      "output_sha256": "6dcc283520f9ad29ae1d6cfca89b69730c57c6be37dba0fa6e276123bc7183ea",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:29:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "active_imports_mixed_clocks": {
+      "archived_sha256": "4341007576704acdb43fa5f3e0f42dfdefea6c84d67e5bdb66575b0afcf62785",
+      "args": [
+        "./solver",
+        "active_imports_mixed_clocks",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "734ff0906f0fc7c38fd0c19a25ad301175b58353db65c83daf5f8428c2725064",
+      "cpu": 8,
+      "end": "Sun Dec 27 12:29:42 AM UTC 2026",
+      "group": "treem5a51",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "11b790cae8e32549aae323662722063ed17b50e42bce86af627d1e2a65ab9550"
+      },
+      "memory": "4Gi",
+      "name": "om26-treem5a51-active-imports-mixed-clocks.1",
+      "output_sha256": "27de2f6017d1e6428311fcbbd11ff216694de4ec505886d526d0074daad9bd86",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:29:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "active_imports_restore_across_layouts": {
+      "archived_sha256": "54700d7fef0891c0449987ceb24c037a10719927a1b3a2e7604e31af16a65f5a",
+      "args": [
+        "./solver",
+        "active_imports_restore_across_layouts",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3954db13297926c6535d0f7096f7e0559720e3443fd0f05abe117a6c013b264e",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:29:42 AM UTC 2026",
+      "group": "treer5a51",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "11b790cae8e32549aae323662722063ed17b50e42bce86af627d1e2a65ab9550"
+      },
+      "memory": "4Gi",
+      "name": "om26-treer5a51-active-imports-restore-across-layouts.1",
+      "output_sha256": "77167258d9b87f34b5f8f6c7e5df4676f42cbbdb659f703e81ab13889fa6278f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "4294967296"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:29:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "52aab596d5890613635fb08dbf462a6ff3645a68bf6e186db08a08fb6da5caa2"
+}

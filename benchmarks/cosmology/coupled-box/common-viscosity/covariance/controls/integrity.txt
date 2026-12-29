@@ -1,0 +1,6 @@
+test_integrity (__main__.Covariance.test_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.041s
+
+OK

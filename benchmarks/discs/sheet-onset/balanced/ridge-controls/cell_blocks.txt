@@ -1,0 +1,6 @@
+test_cell_blocks (__main__.Ridges.test_cell_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

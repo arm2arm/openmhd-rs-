@@ -1,0 +1,364 @@
+{
+  "prerequisites": {
+    "controls": "55f0b1375e1af6f4ca5533ec50bbb31eb729c669a7c5732a69ae23ec99e9a823",
+    "static": "6c88295ac516202e9ed5a7972e9d006830e4fff7162da33c8b5e94cd69b3e21c",
+    "trajectories": "c8274ff842ded21ed73e3988a649f30f93b43275d819e008b41fc4d68785fc58"
+  },
+  "protocol": "3dacb2acb31ee6dff98ce8fa04834bfa118b2c8ca3f08d7c85892fc49ed303bd",
+  "revision": "1d7e6b3b4644b535b36dd5622f53b03e8a318333",
+  "runs": {
+    "direct-s1": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "direct-s1"
+      ],
+      "command_sha256": "fcf079276a9fdcff1cda031c8615d21bdc72ce5a2ae4706ffb2ab67ff1b4b7d8",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:51Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27e-direct-s1.1",
+      "threads": 8
+    },
+    "t000-s1": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t000-s1"
+      ],
+      "command_sha256": "db289a31442f4d1c84aec97e82f147c5307159322bb38b9dd6754c61549f40ed",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:51Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27e-t000-s1.1",
+      "threads": 8
+    },
+    "t000-s123": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t000-s123"
+      ],
+      "command_sha256": "06975e42b795ac7720c0ff718d9e27acf4c56ebbec3e269fe1bddb94c763b5e9",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:52Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t000-s123.1",
+      "threads": 8
+    },
+    "t000-s62": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t000-s62"
+      ],
+      "command_sha256": "bfd74f7366deb3fcf335d666ad511dc20fb20ccce4779cd225b026d344fb2afd",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:52Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t000-s62.1",
+      "threads": 8
+    },
+    "t015-s1": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t015-s1"
+      ],
+      "command_sha256": "b4e2cac06cca99fc4054131937a379644655ecc0fe65d4d9c2ba4fcfcd369efe",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:51Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27e-t015-s1.1",
+      "threads": 8
+    },
+    "t015-s123": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t015-s123"
+      ],
+      "command_sha256": "4b2a2088f1e6f8dd4b6e41f9f3313ffa7cbb7528e87b3ce4c6a5e0d6151984d2",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:52Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t015-s123.1",
+      "threads": 8
+    },
+    "t015-s62": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t015-s62"
+      ],
+      "command_sha256": "ba20b8abf077f3c471b6195a83462019a1ffb3266a0e8fc6a57212a7f72e8783",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:52Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t015-s62.1",
+      "threads": 8
+    },
+    "t030-s1": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t030-s1"
+      ],
+      "command_sha256": "2945603477431f126859812ba1a9c0f46ed91a306b4a8d0e70c53f7b71a3627f",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:51Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27e-t030-s1.1",
+      "threads": 8
+    },
+    "t030-s123": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t030-s123"
+      ],
+      "command_sha256": "678d8cfc02858bb8c397a277cb6b11488696357efa8ec675c0a5234bfa9a5e0e",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:52Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t030-s123.1",
+      "threads": 8
+    },
+    "t030-s62": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t030-s62"
+      ],
+      "command_sha256": "7de4d15e659b0cf32f56650f493148b393b9c87874d3864ad0e97737bd3ed962",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:52Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t030-s62.1",
+      "threads": 8
+    },
+    "t050-s1": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t050-s1"
+      ],
+      "command_sha256": "1a02053040544e94ed8594c07a076b2b460e07d211fc7a8a750e41e13a5ecab2",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:51Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27e-t050-s1.1",
+      "threads": 8
+    },
+    "t050-s123": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t050-s123"
+      ],
+      "command_sha256": "ec8e7ec05f1ee301fe441c47884f76877ed351cef44e6e0df17651ac92f65052",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:52Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t050-s123.1",
+      "threads": 8
+    },
+    "t050-s62": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t050-s62"
+      ],
+      "command_sha256": "b36ec19470d0a946ecc23297420663a5adce5314314fa3d7f91d48cd1bfaae2c",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:52Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t050-s62.1",
+      "threads": 8
+    },
+    "t070-s1": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t070-s1"
+      ],
+      "command_sha256": "30f863fe43ca539da2dc0d7356fb467c2476037fccd0658818e61fcc488dcee7",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:51Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27e-t070-s1.1",
+      "threads": 8
+    },
+    "t070-s123": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t070-s123"
+      ],
+      "command_sha256": "f24ac3d6eb434cb7d77a7fdcc076a6bb37d52113e6029d9240a6f1263da0884b",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:52Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t070-s123.1",
+      "threads": 8
+    },
+    "t070-s62": {
+      "args": [
+        "python3",
+        "-B",
+        "driver.py",
+        "t070-s62"
+      ],
+      "command_sha256": "f1512d179f7344c2b9d23a18002ff014396e8bf48fdd58ddb163bfd91c000a02",
+      "cpu": 8,
+      "created_utc": "2026-12-27T11:43:52Z",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "driver.py": "a90bb4316fcf5b0ecc3298719e06281c0206322bfd26a018f819cbe26739ff74",
+        "initial.csv": "01031636248e545b2330f3f7577eba82bfafeb94d5177d6a84e64066587cad5c",
+        "softening_case.py": "981bf32c63297058f98792a50062b21d189b44bbbe21df4e69ee8c877aed80fb",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-oat27l-t070-s62.1",
+      "threads": 8
+    }
+  },
+  "schema": "openmhd-c1-opening-launch-v1"
+}

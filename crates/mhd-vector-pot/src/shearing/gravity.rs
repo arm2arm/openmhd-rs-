@@ -14,6 +14,9 @@ pub enum Gravity {
     Sheet(f64),
     /// The periodic 3D density contrast with the given G.
     Periodic(f64),
+    /// Vertical tide −nu²(z − Lz/2), vacuum self-gravity and reflecting
+    /// vertical-field walls. Set either strength to zero for a control.
+    Stratified { g: f64, nu: f64 },
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -22,7 +25,7 @@ pub struct Disc {
     /// The thermal decay time is beta / Omega.
     pub beta: Option<f64>,
     /// Limit face states, blend towards first order at steep jumps and damp
-    /// grid-scale variations of A and phi with fourth differences.
+    /// grid-scale variations of A and phi.
     pub regularize: bool,
 }
 
@@ -33,6 +36,15 @@ impl Disc {
             Gravity::None => true,
             Gravity::Sheet(g) => nz == 1 && c.lengths[2] == 1. && g.is_finite() && g > 0.,
             Gravity::Periodic(g) => nz > 1 && g.is_finite() && g > 0.,
+            Gravity::Stratified { g, nu } => {
+                nz > 1
+                    && g.is_finite()
+                    && g >= 0.
+                    && nu >= 0.
+                    && (nu * nu).is_finite()
+                    && c.vertical_speed == 0.
+                    && c.mean[..2] == [0., 0.]
+            }
         };
         if !valid
             || self.beta.is_some_and(|b| {
@@ -49,7 +61,7 @@ impl Disc {
 pub struct Field {
     pub potential: Vec<f64>,
     pub acceleration: Vec<Vec3>,
-    /// Integral of rho Phi / 2.
+    /// Integral of rho times (self-potential / 2 + external potential).
     pub energy: f64,
     /// Partial derivative of energy at fixed row masses, from dk_x/dt.
     pub shear_power: f64,
@@ -119,6 +131,10 @@ impl Mesh {
             Gravity::None => return Ok(field),
             Gravity::Sheet(g) => (-2. * PI * g, 1.),
             Gravity::Periodic(g) => (-4. * PI * g, 2.),
+            Gravity::Stratified { g, nu } => {
+                self.layer(mass, g, nu, &mut field);
+                return field.checked();
+            }
         };
         let volume = self.volume * n as f64;
         let mean = mass.iter().sum::<f64>() / n as f64;
@@ -128,7 +144,7 @@ impl Mesh {
             .collect();
         let mut planner = FftPlanner::new();
         transform(&mut spectrum, c.cells, false, &mut planner);
-        let [lx, ly, lz] = c.lengths;
+        let lz = c.lengths[2];
         let mut xy = vec![C::default(); n];
         let mut zp = vec![C::default(); n];
         for (i, rho) in spectrum.into_iter().enumerate() {
@@ -137,24 +153,11 @@ impl Mesh {
             if i == 0 || 2 * iy == ny || 2 * iz == nz {
                 continue;
             }
-            let ky = TAU * signed(iy, ny) / ly;
+            let [kx, ky, dx] = self.wavevector(ix, iy);
             let kz = TAU * signed(iz, nz) / lz;
-            // Assign opposite signs to conjugates on the radial Nyquist
-            // plane, even when the shear offset rounds to a whole period.
-            let base = if 2 * ix == nx && ky < 0. {
-                -(ix as f64)
-            } else {
-                signed(ix, nx)
-            };
-            let label = base + c.shear() * self.time * signed(iy, ny) * lx / ly;
-            let count = nx as f64;
-            let radial = label - count * (label / count).round();
-            let kx = TAU * radial / lx;
             let k2 = kx * kx + ky * ky + kz * kz;
             let green = factor / if nz == 1 { k2.sqrt() } else { k2 };
             let phi = rho * green;
-            // A radial Nyquist cosine has no unique signed derivative.
-            let dx = if radial.abs() == 0.5 * count { 0. } else { kx };
             let energy = 0.5 * volume * green * rho.norm_sqr();
             field.shear_power -= power * energy * c.shear() * dx * ky / k2;
             // Pack two Hermitian spectra into one inverse transform.
@@ -168,12 +171,109 @@ impl Mesh {
             field.potential[i] = zp[i].im;
             field.energy += 0.5 * mass[i] * field.potential[i];
         }
-        if !field.energy.is_finite()
-            || !field.shear_power.is_finite()
-            || !field.acceleration.iter().flatten().all(|x| x.is_finite())
+        field.checked()
+    }
+
+    fn wavevector(&self, ix: usize, iy: usize) -> [f64; 3] {
+        let [nx, ny, _] = self.config.cells;
+        let [lx, ly, _] = self.config.lengths;
+        let ky = TAU * signed(iy, ny) / ly;
+        // Choose opposite signs for conjugates on the radial Nyquist plane.
+        let base = if 2 * ix == nx && ky < 0. {
+            -(ix as f64)
+        } else {
+            signed(ix, nx)
+        };
+        let label = base + self.config.shear() * self.time * signed(iy, ny) * lx / ly;
+        let count = nx as f64;
+        let radial = label - count * (label / count).round();
+        let kx = TAU * radial / lx;
+        // The signed derivative of a Nyquist cosine is ambiguous.
+        [kx, ky, if radial.abs() == 0.5 * count { 0. } else { kx }]
+    }
+
+    // Each plane deposits surface density. Two sweeps sum the vacuum
+    // Green function and its first distance moment in O(nz) per mode.
+    // No source ever wraps through z. The k=0 sheet remains gravitating.
+    fn layer(&self, mass: &[f64], g: f64, nu: f64, field: &mut Field) {
+        let [nx, ny, nz] = self.config.cells;
+        let [lx, ly, lz] = self.config.lengths;
+        let area = lx * ly;
+        let dz = self.spacing[2];
+        let plane = nx * ny;
+        if g > 0. {
+            let shape = [nx, ny, 1];
+            let mut planner = FftPlanner::new();
+            let mut sigma: Vec<_> = mass.iter().map(|m| C::new(m / area, 0.)).collect();
+            transform(&mut sigma, shape, false, &mut planner);
+            let mut xy = vec![C::default(); mass.len()];
+            let mut zp = vec![C::default(); mass.len()];
+            let mut below = vec![(C::default(), C::default()); nz];
+            for mode in 0..plane {
+                let iy = mode / nx;
+                if 2 * iy == ny {
+                    continue;
+                }
+                let [kx, ky, dx] = self.wavevector(mode % nx, iy);
+                let k = kx.hypot(ky);
+                let decay = (-k * dz).exp();
+                let advance = |(sum, moment): (C, C), local: C| {
+                    let next = (sum + local) * decay;
+                    (next, moment * decay + dz * next)
+                };
+                let mut lower = (C::default(), C::default());
+                for (j, slot) in below.iter_mut().enumerate() {
+                    *slot = lower;
+                    lower = advance(lower, sigma[mode + j * plane]);
+                }
+                let mut upper = (C::default(), C::default());
+                for (j, &(lo, moment)) in below.iter().enumerate().rev() {
+                    let i = mode + j * plane;
+                    let distance = moment + upper.1;
+                    let phi = if mode == 0 {
+                        TAU * g * distance
+                    } else {
+                        let sum = lo + sigma[i] + upper.0;
+                        let derivative = (TAU * g / k) * (distance + sum / k);
+                        let dk = self.config.shear() * dx * ky / k;
+                        field.shear_power += 0.5 * area * dk * (sigma[i].conj() * derivative).re;
+                        (-TAU * g / k) * sum
+                    };
+                    let gz = TAU * g * (upper.0 - lo);
+                    xy[i] = C::new(ky, -dx) * phi;
+                    zp[i] = gz + C::i() * phi;
+                    upper = advance(upper, sigma[i]);
+                }
+            }
+            transform(&mut xy, shape, true, &mut planner);
+            transform(&mut zp, shape, true, &mut planner);
+            for i in 0..mass.len() {
+                field.acceleration[i] = [xy[i].re, xy[i].im, zp[i].re];
+                field.potential[i] = zp[i].im;
+            }
+        }
+        for (i, &m) in mass.iter().enumerate() {
+            let z = (i / plane) as f64 * dz + 0.5 * (dz - lz);
+            let tide = nu * nu * z;
+            field.energy += 0.5 * m * (field.potential[i] + tide * z);
+            field.acceleration[i][2] -= tide;
+            field.potential[i] += 0.5 * tide * z;
+        }
+    }
+}
+
+impl Field {
+    fn checked(self) -> Result<Self, String> {
+        if !self.energy.is_finite()
+            || !self.shear_power.is_finite()
+            || !self
+                .potential
+                .iter()
+                .chain(self.acceleration.iter().flatten())
+                .all(|x| x.is_finite())
         {
             return Err("nonfinite disc gravity".into());
         }
-        Ok(field)
+        Ok(self)
     }
 }

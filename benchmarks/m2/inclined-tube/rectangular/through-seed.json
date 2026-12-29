@@ -1,0 +1,89 @@
+{
+  "binary": "f232ec5ae68d2392e2122ebdbd794295d38e89b172ef3d66d1d51027f71ae6fa",
+  "boost": {},
+  "cases": {
+    "seed-16": {
+      "archived_sha256": "2c1bbe28f4d3456b614172f1576f859c4779ba3a3ca1d370a9712dca40d333be",
+      "failed": [],
+      "history": [
+        {
+          "budget": 0.0,
+          "conserved": [
+            2.0,
+            2.0,
+            2.0,
+            4.0,
+            9.000000268548103
+          ],
+          "divergence_rms": [
+            0.0001004924361029528,
+            0.00010049243610295292,
+            0.000195514823983109
+          ],
+          "energy_over_initial": 1.0,
+          "mean_abs_axial_over_initial_rms": 0.0,
+          "mean_over_scale": 4.5824357374822344e-18,
+          "original": {
+            "divergence_rms": [
+              0.0001004924361029528,
+              0.00010049243610295292,
+              0.000195514823983109
+            ],
+            "max_a_over_scale": 0.0,
+            "max_b_over_scale": 0.0,
+            "max_conserved_per_volume": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "max_pressure": 0.0,
+            "passed": true
+          },
+          "step": 0,
+          "time": 0.0
+        }
+      ],
+      "initial_energy_over_continuum": 0.8495221343752625,
+      "initial_mean_b2": 2.685481021757026e-07,
+      "output_sha256": "a0a95abfb87cc5fec5d4c65aa27a69263222282d04ddc5e66992757f7f12546b",
+      "workflow": "om26-rct27s-seed-16.1"
+    },
+    "seed-32": {
+      "archived_sha256": "a2b8df3b29c2271933a746c7a8d44f2e6e33cd04817322073d80db97a428db5f",
+      "failed": [],
+      "history": [
+        {
+          "budget": 0.0,
+          "conserved": [
+            2.0,
+            2.0,
+            2.0,
+            4.0,
+            9.000000295840106
+          ],
+          "divergence_rms": [
+            0.00013846664684457447,
+            0.00013846664684457463,
+            0.0002774536964990684
+          ],
+          "energy_over_initial": 1.0,
+          "mean_abs_axial_over_initial_rms": 0.0,
+          "mean_over_scale": 4.0004991282306e-18,
+          "step": 0,
+          "time": 0.0
+        }
+      ],
+      "initial_energy_over_continuum": 0.9358573609387253,
+      "initial_mean_b2": 2.9584010588738644e-07,
+      "output_sha256": "d4fd4f42e06da9ecedc10c312d145fb2144124f341aa14c416f0f423bf735d05",
+      "workflow": "om26-rct27s-seed-32.1"
+    }
+  },
+  "failed": {},
+  "original_manifest_sha256": "9457cbccaa3d2c481579c5ac622767fbf506e77698e456887805b9496da723aa",
+  "passed": true,
+  "revision": "2dc7156a0ef4e43b7dd1b8c2c63c26630d03750e",
+  "through": "seed"
+}

@@ -1,0 +1,6 @@
+test_chain_and_opening (__main__.Paired.test_chain_and_opening) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

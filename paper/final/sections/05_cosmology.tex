@@ -1,8 +1,9 @@
 \section{Cosmological experiments}
 \label{sec:cosmo}
 
-This section shows three calculations: dark matter alone with $128^3$ particles, gas with dark matter on a moving mesh in three
+We follow dark matter alone with $128^3$ particles, gas with dark matter on a moving mesh in three
 dimensions, and an earlier planar run whose mesh also refines. The three-dimensional boxes with gas are small and coarse.
+We also test local stellar and black hole sources in a separate manufactured box (\S\ref{sec:boxsources}).
 
 \subsection{Dark matter with \texorpdfstring{$128^3$}{128³} particles}
 \label{sec:dm128}
@@ -66,15 +67,16 @@ the mass function of \citet{shethtormen1999} for the input spectrum (shape param
 \end{table}
 
 The power spectra compare two solvers of the same project. They do not show agreement with
-another code or convergence with resolution, softening or box size. An earlier comparison with GADGET-4 failed
-(\S\ref{sec:gravity-verification}).
+another code or convergence with resolution, softening or box size. The comparison with GADGET-4
+covers a separate box with $64^3$ particles (\S\ref{sec:gravity-verification}). It passes with adaptive steps.
+The $128^3$ box also shortens the steps where needed, but uses a tree and larger steps than that test.
 
 \subsection{Gas and dark matter on a moving mesh in three dimensions}
 \label{sec:gasbox}
 
 This box joins the gas solver of \S\ref{sec:sfgal} with the gravity solver of \S\ref{sec:treepm}. Gas cells follow the flow on a
-Voronoi mesh, and dark matter particles move with them in an expanding periodic cube. The gas is adiabatic. There is no cooling,
-star formation or magnetic field yet.
+Voronoi mesh, and dark matter particles move with them in an expanding periodic cube. These gas-box runs are adiabatic and omit cooling,
+star formation and magnetic fields.
 
 \paragraph{Expanding coordinates.}
 As in \S\ref{sec:cosmo-method}, positions $\bx$ are comoving, the velocity is $\mathbf q=a^2\,\dd\bx/\dd t$, and the clock is
@@ -255,3 +257,36 @@ For this parity problem the 96-rank driver wall time ($7.37$~s) is dominated by 
 overhead and exceeds the hybrid layout ($2.77$~s); the work per rank is exactly balanced and
 the short-range pair counts equal the serial covered-pair inventory (1\,084\,160).
 
+\subsection{Local stellar sources and one black hole in an expanding box}
+\label{sec:boxsources}
+
+A separate single-process mode converts comoving gas density, scaled
+thermal energy and step duration to physical units at each accepted
+epoch. It applies the two-phase source of \S\ref{sec:sfgal} with the
+evolving microwave background and zero ultraviolet background. New stars
+receive mass, metals and momentum from gas and join the periodic gravity
+solve. Paired stellar kicks (\S\ref{sec:stellarwind}) are optional.
+These terms were disabled in the volume calculations above.
+
+Following \citet{khalatyan2008}, the optional central source assembles
+a seed of $2\times10^7\,M_\odot/h$ from gas at a local potential minimum.
+It moves under gravity but remains inactive until the stellar mass inside
+a specified aperture reaches $1.2\times10^{10}\,M_\odot/h$. This aperture
+approximates host membership. Starting with the following interval, the
+rate uses a kernel over 40 gas neighbours, a Bondi factor of 300 without
+a relative-velocity term and an Eddington cap at radiative efficiency 0.1.
+At most half of a contributing cell's mass can be taken. The gas receives
+$0.005\,\Delta M c^2$ of heat based on the actual mass transferred during
+active growth. The smooth transfers differ from swallowing whole particles.
+
+In a replenished bath over 0.2 Eddington e-folding times, relative mass
+deficits of $2.4561\times10^{-3}$, $1.2389\times10^{-3}$ and
+$6.2221\times10^{-4}$ at 8, 16 and 32 steps show first-order convergence.
+In a dense $4^3$ fixture with a deliberately large $245$~physical
+$\mathrm{kpc}/h$ aperture, assembly at $a=0.010100$ produced no heat.
+The next interval accreted $1.15946\times10^{-7}$ in units of
+$10^{10}\,M_\odot/h$. Restarts before, at and after activation reproduced
+checkpoint bytes and forces. All 25 short source, coupling and regression
+tests passed. These controls leave galaxy formation in a resolved halo,
+radiation history, distributed sources and the feedback comparison of
+\citet{khalatyan2008} open.

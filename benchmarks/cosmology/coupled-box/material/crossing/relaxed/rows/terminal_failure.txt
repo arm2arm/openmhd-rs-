@@ -1,0 +1,6 @@
+test_terminal_failure (__main__.Compare.test_terminal_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK

@@ -1,0 +1,104 @@
+{
+  "binaries": {
+    "sheet-force-tests": "f00f81f02411f64c1d43176f15e34a95873e578e03caae302e0a7f6bd4285da7"
+  },
+  "build_job": "612818",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "1995f492e7f76bcebfbf667a4792739125659b74",
+  "runs": {
+    "checkpoint": {
+      "archived_sha256": "8fc8c0fbcf444b177118b76ef0f6e8e4c6774face0cfd12c54caacc338003232",
+      "args": [
+        "./solver",
+        "infall::face_audit::tests::audit_preserves_the_paired_trace_and_checkpoint",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "216ebc395c599143e7bd3527b2d7ca71c5596085ac4089463d18957d88d3ea18",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:59:07 AM UTC 2026",
+      "group": "regl1995",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f00f81f02411f64c1d43176f15e34a95873e578e03caae302e0a7f6bd4285da7"
+      },
+      "memory": "10Gi",
+      "name": "om26-regl1995-checkpoint.1",
+      "output_sha256": "8d0acbf57ca2a3a15ed8ff245cb0e79f90d76f1d00feed4fc62a64769a5081a8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:59:06 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "isolated": {
+      "archived_sha256": "c793d9779c9c1600ca538ff37a0ba8bf53d786ee98e73a4ebce1687a0c70c0ed",
+      "args": [
+        "./solver",
+        "infall::viscosity::tests::first_step_is_isolated_from_native_restarts",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f115d198abc68b6ad09c260584f1c4cad2f726737c4d7878c8aeda0c7845df7b",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:59:09 AM UTC 2026",
+      "group": "regl1995",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f00f81f02411f64c1d43176f15e34a95873e578e03caae302e0a7f6bd4285da7"
+      },
+      "memory": "10Gi",
+      "name": "om26-regl1995-isolated.1",
+      "output_sha256": "4e5004315283c95802711bc049228934412b4236e82c9218c571ebef4a423309",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:59:09 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    },
+    "paths": {
+      "archived_sha256": "745ab94006431e4f387fd849693cd2bbe39512da077485f9e20bc0b37ed57273",
+      "args": [
+        "./solver",
+        "infall::tests::trial_ledgers_reject_checkpoint_paths",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "076a474e3fe7650578f3eed93999b08ebf6379fa83c9afe02eaea820fc1d8660",
+      "cpu": 4,
+      "end": "Sun Dec 27 12:59:05 AM UTC 2026",
+      "group": "regl1995",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "f00f81f02411f64c1d43176f15e34a95873e578e03caae302e0a7f6bd4285da7"
+      },
+      "memory": "10Gi",
+      "name": "om26-regl1995-paths.1",
+      "output_sha256": "dec1de801c66f1eaa70295a04e6531a0b5f149ba387604214dd6c0a8d09e5610",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "10737418240"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 12:59:05 AM UTC 2026",
+      "threads": 4,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "ee2db4b2692193135fb970b035f4c932561ca5669632ebbf16814705b0860d22"
+}

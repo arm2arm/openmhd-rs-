@@ -187,9 +187,11 @@ planes limit a run to 64 ranks. Runs of one profile must end in the same checkpo
 
 ### Measured time for eight steps
 
-**The first interval now takes 157.5 s on eight nodes with projection reuse**, down from 210.4 s with the same
-profile. The speedup from one node to eight is 3.02× for `reuse` and 3.09× for `lattice`. From four nodes to eight,
-both gain about 1.3×. The complete state, cell measures and swept-volume graph still reside on each rank.
+The latest times are in [Fewer processes with more threads](#fewer-processes-with-more-threads): 325.1 s on one node and 90.4 s on eight.
+
+**With 8 ranks per node the first interval takes 114.1 s on eight nodes with projection reuse**, down from 210.4 s with the first
+revision and the same profile. One node takes 376.1 s, down from 525.8 s. The speedup from one node to eight is 3.29×. It was 3.59× one
+revision earlier, because the last change helps a single node more. `44a870d1v3` is `44a870d1` built for processors with AVX2. The complete state, cell measures and swept-volume graph still reside on each rank.
 The 16-node extension has no result. The partitions for this 48-core hardware allow at most ten nodes per job.
 
 Seconds for the first of 128 intervals of the standing wave on displaced, deforming 64³ cells. Each run uses
@@ -206,8 +208,12 @@ The iteration count includes the projections in the interval.
 | f59d86e0 | reuse | 9909 | 525.8 | 344.9 | 253.1 | 210.4 |
 | b623293e | lattice | 19232 | 670.5 | 412.1 | 282.0 | 217.0 |
 | b623293e | reuse | 9910 | 476.1 | 294.7 | 202.7 | 157.5 |
+| 46d5e717 | lattice | 19371 | – | – | – | 175.0 |
+| 46d5e717 | reuse | 9969 | 450.7 | 269.4 | 172.1 | 125.4 |
+| 44a870d1 | reuse | 10156 | 376.1 | 220.8 | 148.5 | 114.1 |
+| 44a870d1v3 | reuse | 10156 | 362.8 | – | – | 112.8 |
 
-18 runs. Checkpoints match within each revision and profile. Both STATE rows agree in all printed digits.
+29 runs. Checkpoints match within each revision and profile. Both STATE rows agree in all printed digits.
 
 The two state lines report the opening and end diagnostics, including magnetic error and all nine raw, exact
 and paired divergence norms. Agreement exceeds the required six digits. Different profiles and builds have
@@ -233,3 +239,229 @@ sha256sum state.bin
 
 These times measure one short interval. The [full-period qualification](../deforming-ladder/README.md)
 uses its original executable throughout.
+
+## Less repeated work per process
+
+Written on 28 December 2026 before the runs. On eight nodes a process spends about 40 of 187 s, initial solve included, on work that every other process
+repeats, and 21 s on the transposes of the Fourier preconditioner. Revision `46d5e717` changes three parts:
+
+- **Faces.** Each process received and decoded all faces of the box, and then dropped those away from its cells. Now it receives only the faces of
+  its cells and their neighbours. The table that finds neighbouring sites uses all threads.
+- **Sweeps.** Each process gathered all edges of the mesh and sorted them into a graph. Now each builds the rows of its own cells and shares them.
+- **Fourier preconditioner.** It only steers the iteration, so its transforms and messages now have single precision.
+
+`46d5e717` repeats the runs of `b623293e` with `reuse` on 1, 2, 4 and 8 nodes, and with `lattice` on 8 nodes. Runs of one profile must
+end in the same checkpoint, byte for byte. The `STATE` lines must agree with those of `b623293e` in the first six digits. The time has no limit.
+
+**Both checks passed.** The four checkpoints of `reuse` are equal, and all `STATE` lines agree in every printed digit. The times are in the
+[table above](#measured-time-for-eight-steps). Seconds of rank 0 with `reuse`, initial solve included. Indented parts belong to the part above them:
+
+| Part | 1 node, before | 1 node, now | 8 nodes, before | 8 nodes, now |
+| --- | ---: | ---: | ---: | ---: |
+| Solve | 266.9 | 253.6 | 84.3 | 70.2 |
+| – Fourier preconditioner | 37.4 | 27.2 | 29.1 | 19.3 |
+| – halo exchange | 28.7 | 22.8 | 17.9 | 11.7 |
+| – scalar products | 15.2 | 16.8 | 10.6 | 12.3 |
+| Cells | 116.8 | 104.3 | 37.4 | 20.5 |
+| Operators | 106.8 | 107.6 | 28.0 | 28.0 |
+| Sweeps | 12.9 | 7.8 | 10.9 | 5.5 |
+| Rates and updates | 39.1 | 39.3 | 15.4 | 15.5 |
+| Largest memory, GB | 8.3 | 7.9 | 3.3 | 3.0 |
+
+"Before" is `b623293e`, "now" is `46d5e717`. The preconditioner in single precision costs 59 more iterations in 9,910 and still saves a third of its time.
+
+### Eight times the cells on eight times the nodes
+
+Also written before the run. The geometry accepted at most 64³ cells, even with the feature `large-geometry-budget`. The feature now allows 128³. The first interval
+of the standing wave on 128³ displaced, deforming cells runs with `reuse` on 8 nodes, 8 ranks per node and 6 cores per rank. A rank then has as many own cells
+as with 64³ cells on one node. Recorded are the time, the iterations and the memory of rank 0. The run must keep all limits of the program. It has no limit on
+time and does not test the accuracy of the wave.
+
+**The run finished in 1,069.4 s for its eight steps and kept all limits of the program.** It is 2.4 times slower than 64³ on one node. The projections need
+16,699 iterations in place of 9,969, because the weak screen that holds the short waves falls as 1/N². Seconds and memory of rank 0, initial solve included:
+
+| Part | 64³, 1 node | 128³, 8 nodes |
+| --- | ---: | ---: |
+| Solve | 253.6 | 754.2 |
+| – Fourier preconditioner | 27.2 | 123.6 |
+| – halo exchange | 22.8 | 160.8 |
+| – scalar products | 16.8 | 97.6 |
+| – matrix and the rest | 186.8 | 372.2 |
+| Cells | 104.3 | 158.5 |
+| Operators | 107.6 | 182.6 |
+| Sweeps | 7.8 | 45.8 |
+| Rates and updates | 39.3 | 107.4 |
+| Largest memory, GB | 7.9 | 17.8 |
+
+Revision `23245408`, 64 ranks. The checkpoint has 738 MB and the SHA-256 `4a5e6b543d42eec0624ae936df0cbcc09a3085f2c2bee98ee9156a2916a7c7de`. A row of the
+matrix has about 220 entries and reaches three planes to each side. A rank now owns two planes in place of eight, so it imports three times as many cells as it
+owns and repeats more of the work on neighbouring cells. The matrix is still the largest single cost. With 28 bytes per entry, one iteration reads about 1.6 GB on
+every node.
+
+### Fewer iterations are hard to get
+
+One projection at 64³ takes about 600 iterations in each of its two solves. A 16³ system with the screen of a 64³ box takes as many (603), so
+other preconditioners were tried on it, in a prototype outside this repository:
+
+| Preconditioner | Iterations | Extra work per iteration |
+| --- | ---: | --- |
+| Diagonal | 1,893 | |
+| Fourier average, the present one | 603 | |
+| and a Fourier solve at the true cell positions, linear to quintic interpolation | 558–578 | one more Fourier solve |
+
+The same test on 12³ cells, where the present one takes 583:
+
+| Added to the Fourier average | Iterations | Extra work per iteration |
+| --- | ---: | --- |
+| Inverse blocks of 2³, 3³ or 4³ cells | 567, 512, 468 | small |
+| Sparse approximate inverse on 3³ or 5³ cells | 454, 322 | up to about one matrix product |
+| Exact solve in the space of discrete gradients | 541 | a second sparse solve |
+
+The curl of irregular cells almost annihilates one field per cell. These fields are short waves that follow the local shape of the mesh, and only the
+weak screen (1/64² of the diagonal) holds them. None of the additions saves more than it costs. Starting the second solve from the search directions of
+the first saves 22 of 587 iterations in one case and 3 of 416 in another.
+
+## Directions in single precision
+
+Written on 28 December 2026 before the runs. The matrix has about 220 entries per cell with 28 bytes each. It fits into no cache, so the memory limits the
+product. The conjugate directions now use a copy with 14 bytes per entry, and the messages of this product are half as long. The answer is still held to
+double precision: whenever the residual has fallen by 10⁴ and at the end, the complete product measures it, and the solve continues from there. It
+returns only when the measured residual is at most 10⁻¹¹. The values do not depend on the number of processes or threads.
+
+Two tests came first. One node of 48 cores with 40 threads forms the product for 64³ cells of a regular pattern with 203 entries per row:
+
+| Entries | Time per product |
+| --- | ---: |
+| Double precision, 28 bytes | 10.4 ms |
+| Single precision, 14 bytes | 6.4 ms |
+| Single precision, 16 bytes in one register | 7.3 ms |
+| Single precision, groups of eight entries | 9.8 ms |
+
+A prototype outside this repository solved a 16³ system with the screens of larger boxes, as [above](#fewer-iterations-are-hard-to-get):
+
+| Screen of a box with | Iterations, double | Iterations, single | Complete products |
+| --- | ---: | ---: | ---: |
+| 64³ cells | 606 | 617 | 4 |
+| 128³ cells | 1,120 | 1,134 | 4 |
+| 256³ cells | 2,078 | 2,139 | 5 |
+
+The new revision also merges the matrix rows as sorted lists, which changes no bits. It repeats the runs of `46d5e717` with `reuse` on 1, 2, 4 and 8 nodes, and the
+run with 128³ cells of `23245408` on 8 nodes. Runs with the same cells must end in the same checkpoint, byte for byte. The `STATE` lines must agree with those of the
+earlier revisions in the first six digits. A second build of the same source for processors with AVX2 (`-C target-cpu=x86-64-v3`) runs on 1 and 8 nodes.
+Rust does not fuse products and sums on its own, so its checkpoint must be the same too. The time has no limit.
+
+**Results.** The four runs of `44a870d1` with 64³ cells end in the same checkpoint, byte for byte. All `STATE` lines agree with those of the earlier revisions in
+every printed digit, also with 128³ cells.
+
+**The rule for the AVX2 build failed as written.** Its checkpoint is not the same file. A checkpoint also stores the fingerprints of its source and of its
+program with the compiler flags, so the rule could not be met by any second build. The two files differ in four fields of 32 bytes: these two fingerprints and two
+checksums that cover them. All other bytes of the 92,275,270 are equal, on one node and on eight.
+
+| Eight steps, seconds | 1 node | 2 nodes | 4 nodes | 8 nodes | 128³ cells, 8 nodes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `46d5e717`, and `23245408` for 128³ | 450.7 | 269.4 | 172.1 | 125.4 | 1,069.4 |
+| `44a870d1`, single precision | 376.1 | 220.8 | 148.5 | 114.1 | 904.5 |
+| `44a870d1v3`, built for AVX2 | 362.8 | – | – | 112.8 | – |
+
+With 128³ cells the projections take 17,087 iterations in place of 16,699. Seconds of rank 0, initial solve included:
+
+| Part | 64³, 1 node, before | now | 128³, 8 nodes, before | now |
+| --- | ---: | ---: | ---: | ---: |
+| Solve | 253.6 | 187.4 | 754.2 | 570.3 |
+| – matrix and the rest | 186.8 | 136.5 | 372.2 | 280.3 |
+| – halo exchange | 22.8 | 14.3 | 160.8 | 97.2 |
+| – Fourier preconditioner | 27.2 | 28.2 | 123.6 | 127.2 |
+| – scalar products | 16.8 | 8.4 | 97.6 | 65.6 |
+| Cells | 104.3 | 103.9 | 158.5 | 159.1 |
+| Operators | 107.6 | 85.0 | 182.6 | 158.3 |
+
+The operators gain from the sorted rows. The checkpoint with 128³ cells has the SHA-256 `05fe8715fa05020811acf43c68e0f86d959624ead60a17de5454c9c44d9b6b93`.
+
+## Fewer processes with more threads
+
+Written on 28 December 2026 before the runs. All runs above use 8 ranks per node with 5 threads and a core for messages each. A rank repeats the fits of the
+planes next to its own, and every rank goes through the whole cell list. With 128³ cells on 8 nodes a rank owns only two planes, and the repeated parts take
+about a quarter of the time. With fewer ranks per node each owns more planes and has more threads for the common work, but one core sends more messages.
+
+Revision `33365ec2` also rejects distant fit candidates before the exact distance test. Its AVX2 build runs the first interval with `reuse` on 8 nodes, with
+64³ and 128³ cells and three layouts per node: 8 ranks of 6 cores, 4 of 12 and 2 of 24. One core of each rank serves messages. Runs with the same cells must end in the
+same checkpoint, byte for byte. The `STATE` lines must agree with those of the earlier revisions in the first six digits. The time has no limit, and the fastest
+layout with 128³ cells becomes the recommended one.
+
+**Four ranks per node are the fastest with 128³ cells.** They take 12% less time than eight. With 64³ cells, four and two ranks take 18% less. The three runs with the same
+cells end in the same checkpoint, byte for byte, and all `STATE` lines agree with those of the earlier revisions in every printed digit ([values](layouts.tsv)).
+
+| Eight steps on 8 nodes | 8 ranks per node | 4 ranks per node | 2 ranks per node |
+| --- | ---: | ---: | ---: |
+| 64³ cells, seconds | 109.6 | 90.4 | 90.1 |
+| 128³ cells, seconds | 873.9 | 769.6 | 774.9 |
+| 128³ cells, memory of rank 0, GB | 17.7 | 23.3 | 37.8 |
+| 128³ cells, about this memory on a node, GB | 141 | 93 | 76 |
+
+Seconds of rank 0 with 128³ cells, initial solve included:
+
+| Part | 8 ranks per node | 4 ranks per node | 2 ranks per node |
+| --- | ---: | ---: | ---: |
+| Solve | 558.6 | 510.9 | 511.5 |
+| – Fourier preconditioner | 127.6 | 103.7 | 112.7 |
+| – halo exchange | 93.8 | 83.7 | 90.4 |
+| – scalar products | 65.9 | 46.3 | 27.1 |
+| Cells | 160.1 | 142.3 | 154.8 |
+| Operators | 136.1 | 116.1 | 115.2 |
+| Rates and updates | 104.0 | 79.7 | 71.2 |
+| Sweeps | 45.4 | 36.4 | 35.4 |
+
+A run on N³ cells can use at most N ranks. With four ranks per node of 48 cores, this limit is 32 nodes or 1,536 cores for 128³ cells. That size is not measured.
+
+The comparison with one node needs the same layout. Also written before the runs: the same build runs 64³ cells with four ranks per node on 1, 2 and 4 nodes. The
+checkpoints must be those of the run on 8 nodes, byte for byte.
+
+**With this layout eight nodes are 3.60 times faster than one.** All four checkpoints are the same file, and the solver needs 10,156 iterations in each run.
+
+| Eight steps, 64³ cells, 4 ranks per node | 1 node | 2 nodes | 4 nodes | 8 nodes |
+| --- | ---: | ---: | ---: | ---: |
+| Seconds | 325.1 | 190.7 | 123.0 | 90.4 |
+| Speedup over one node | 1.00 | 1.71 | 2.64 | 3.60 |
+| Fraction of perfect scaling | 100% | 85% | 66% | 45% |
+
+On 26 December, before the repeated work was divided, the same steps took 525.8 s on one node and 210.4 s on eight (`f59d86e0`, 8 ranks per node). They are now
+1.62 and 2.33 times faster. This compares the whole change: the code, the AVX2 build and the layout.
+
+Seconds of rank 0, initial solve included:
+
+| Part | 1 node | 8 nodes | Speedup |
+| --- | ---: | ---: | ---: |
+| Solve | 159.9 | 51.6 | 3.1 |
+| Cells | 99.3 | 17.7 | 5.6 |
+| Operators | 65.6 | 16.3 | 4.0 |
+| Rates and updates | 30.9 | 10.6 | 2.9 |
+| Sweeps | 8.7 | 4.4 | 2.0 |
+
+The solve takes the largest share on eight nodes and gains only a factor of 3.1, so it limits the scaling on this mesh.
+
+### The larger mesh on fewer nodes
+
+Written on 29 December 2026 before the runs. The build `33365ec2v3` runs the first interval with `reuse` on 128³ cells with four ranks per node on 2 and 4 nodes. The
+checkpoints must be those of the 128³ runs on 8 nodes, byte for byte. The time has no limit. One node is left out: eight times the 13.3 GB that rank 0 needs with 64³
+cells, for each of four ranks, is about 425 GB, and a node has 385 GB. By the same estimate two nodes need about 268 GB each.
+
+**The larger mesh scales better.** From two nodes to eight it becomes 2.47 times faster, against 2.11 times with 64³ cells. Both checkpoints are those of the runs on 8
+nodes, byte for byte, with 17,087 iterations in each run ([values](layouts.tsv)).
+
+| Eight steps, 4 ranks per node | 2 nodes | 4 nodes | 8 nodes | 2 to 8 nodes |
+| --- | ---: | ---: | ---: | ---: |
+| 128³ cells, seconds | 1,901.5 | 1,180.3 | 769.6 | 2.47 |
+| 64³ cells, seconds | 190.7 | 123.0 | 90.4 | 2.11 |
+| 128³ cells, largest printed memory of rank 0, GB | 59.1 | 35.7 | 23.3 | |
+
+Seconds of rank 0 with 128³ cells, initial solve included:
+
+| Part | 2 nodes | 4 nodes | 8 nodes | Speedup |
+| --- | ---: | ---: | ---: | ---: |
+| Solve | 1,247.1 | 798.9 | 510.9 | 2.4 |
+| Cells | 441.9 | 242.2 | 142.3 | 3.1 |
+| Operators | 301.6 | 175.8 | 116.1 | 2.6 |
+| Rates and updates | 160.6 | 108.2 | 79.7 | 2.0 |
+| Sweeps | 53.1 | 41.7 | 36.4 | 1.5 |
+
+Perfect scaling would be 4 times. The solve takes the most time at every size. The sweeps and the rates gain least.

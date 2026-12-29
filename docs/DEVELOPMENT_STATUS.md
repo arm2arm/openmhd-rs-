@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**26 December 2026 UTC · Milestones, disc results and cosmology**
+**27 December 2026 UTC · Milestones, disc results and cosmology**
 
 OpenMHD-RS evolves a cell-centred vector potential on a moving Voronoi mesh.
 Its strongest results are for periodic ideal MHD. The [2.5D reference](M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md)
@@ -9,9 +9,9 @@ face exchange, changes of neighbours, individual gas clocks, refinement and grav
 Each test below has its own scope. No one experiment combines these features in
 a magnetized cosmological volume or a galaxy merger.
 
-**118 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
-separates the 92 closed core and release items from 24 open application
-items. [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
+**132 of 142 items checked.** The [full breakdown](#roadmap-at-a-glance)
+separates the 92 closed core and release items from 10 open application
+items. [Roadmap measurements and replay](../benchmarks/roadmap-20261227/README.md) · [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md)
 · [Manuscript](../paper/final/main.pdf)
 
 ## Which magnetic solver runs
@@ -21,7 +21,7 @@ items. [Release evidence](M5_RELEASE.md) · [Knowledge graph](KNOWLEDGE_GRAPH.md
 | [Coupled 2.5D reference](../crates/mhd-vector-pot/src/general.rs) | Gas and a vector potential, with three vector components on a 2D grid | The [accepted profile](../tests/reference/m1_final_acceptance/acceptance.json) is periodic, fixed or rigidly moving. Acceptance applies to the named configuration. |
 | [Moving 3D solver](../crates/mhd-vector-pot/src/moving3.rs) | Five conservative gas integrals, a three-component potential A and a cleaning scalar φ at cell centroids | Rebuilds B from the periodic mean and a discrete curl of A. Checks divergence with cell least squares, arithmetic face averages and limited face reconstruction. |
 | [Constrained transport](../crates/mhd-vector-pot/src/ct.rs) | Magnetic fluxes on a fixed or rigid Voronoi mesh | Independent [2.5D comparator](M1_CT_COMPARATOR.md). It supplies no evidence for a deforming 3D calculation. |
-| [Ideal magnetic shearing box](../crates/mhd-vector-pot/src/shearing.rs) | Gas, a residual vector potential, cleaning scalar, winding mean field, sheared self-gravity and thermal cooling on regular sliding Voronoi rows | [Horizontal boundary controls](../benchmarks/discs/magnetic-shear/README.md) in 2.5D and 3D and [coupled MRI tests](../benchmarks/discs/magnetic-disc/README.md). Periodic in y and z, with prescribed motion and synchronized steps. |
+| [Magnetic shearing box](../crates/mhd-vector-pot/src/shearing.rs) | Gas, a residual vector potential, cleaning scalar, winding mean field, sheared self-gravity and thermal cooling on regular sliding Voronoi rows | [Horizontal boundary controls](../benchmarks/discs/magnetic-shear/README.md) in 2.5D and 3D and [coupled MRI tests](../benchmarks/discs/magnetic-disc/README.md). Periodic in y. In z use periodic boundaries or [reflecting vertical-field walls](../benchmarks/discs/stratified-magnetic/README.md) with vacuum gravity. Motion is prescribed and steps are synchronized. |
 
 The [moving-face solver](../crates/mhd-core/src/lib.rs) uses HLLD with HLL fallback.
 Each shared gas flux enters the two neighbouring cells with opposite signs.
@@ -51,13 +51,24 @@ lost positive pressure or density. The [gauge comparison](../benchmarks/m2/gauge
 missed the required order, and a [strong wave](../benchmarks/m2/flow-mesh/README.md)
 missed the local divergence limit in one cell. These failures stand.
 
+In the [stratified magnetic box](../benchmarks/discs/stratified-magnetic/README.md)
+the linear channel grows at 0.74986 Ω against 0.75 Ω. At 96 vertical planes
+the relative density errors in the three equilibrium tests are at most
+0.034%. The cooled layer at Ωt = 1 is 1.82% thinner than the uncooled
+one on the 48-plane grid. The transverse magnetic energy differs by a
+factor of 2.60 between 24 and 48 planes. The [finer comparisons](../benchmarks/discs/stratified-magnetic/README.md#three-dimensional-magnetic-refinement)
+meet the separate 5% limit at 96 and 144 planes, with differences of
+2.55% for cooled gas and 2.65% without cooling. Wind, turbulence and
+magnetized dust remain open.
+
 ## Where parallel performance stands
 
-The [eight-step magnetic benchmark](../benchmarks/m2/shared-solve/README.md#measured-time-for-eight-steps)
+The [eight-step magnetic benchmark](../benchmarks/m2/shared-solve/README.md#fewer-processes-with-more-threads)
 uses 64³ displaced, deforming cells. Starting the projection from earlier solutions
-reduces the iteration count from 19,232 to 9,910. With reuse it takes 476.1 s on
-one 48-core node, 202.7 s on four and 157.5 s on eight. This gives a 3.02× speedup
-from 8 to 64 MPI ranks. Within each build and profile the checkpoints match
+halves the iteration count. With reuse, four MPI ranks per node and an AVX2 build it takes 325.1 s on
+one 48-core node, 190.7 s on two, 123.0 s on four and 90.4 s on eight. This gives a 3.60× speedup
+from 1 to 8 nodes. At the start of 26 December one node took 525.8 s and eight took 210.4 s. With 128³ cells
+the same number of steps takes 1,901.5 s on two nodes and 769.6 s on eight, 2.47 times faster. Within each build and profile the checkpoints match
 across layouts. The short timings and the full-period accuracy runs use different builds.
 
 MPI ranks share the projection solve, mesh construction and much of the curl
@@ -83,7 +94,7 @@ difference fails (26.4% against 10%).
 
 ## Roadmap at a glance
 
-The [roadmap](ROADMAP.md) has **118 of 142 items checked**, including **92 of 92**
+The [roadmap](ROADMAP.md) has **132 of 142 items checked**, including **92 of 92**
 for M0–M5. A checked item may record a scoped decision with failed limits.
 The counts measure neither general scientific validity nor time remaining.
 
@@ -95,39 +106,41 @@ The counts measure neither general scientific validity nor time remaining.
 | M3 · MPI and Rayon | 16/16 | 0 | Closed by the owner on 25 December 2026 with a [limit](ROADMAP.md#later-work-on-distribution): every process still stores the state and the measures of all cells. In an earlier [memory measurement](../benchmarks/m3/near-faces/README.md) the largest rank used 5.9 GB on eight nodes. |
 | M4 · refinement, clocks and gravity | 15/15 | 0 | The linear MRI and adaptive slab checks now have their wave prerequisite. Stronger collapse and turbulent magnetic shear remain outside this scope. |
 | M5 · release | 6/6 | 0 | [m5-science-v1](M5_RELEASE.md) reproduces the eleven core benchmark families. The release record preserves the Mac grid replay discrepancy. A binary distribution needs its own review. |
-| M6a · razor-thin discs | 5/10 | 5 | Horizontal shear, sheet gravity and thermal cooling pass their controls on the affine magnetic lattice. Explicit transport coefficients, gravitational instability and saturated sheet comparisons remain open. |
-| M6b · stratified gas and dust | 4/10 | 6 | Drag, dust transport and the vacuum gravity control are tested. Vertical structure and turbulent settling need further checks. |
-| C1 · dark matter | 4/10 | 6 | 128³ reaches redshift zero. Matched initial conditions, force and time convergence, and independent power and halo statistics remain open. |
-| C2 · gas plus dark matter | 13/18 | 5 | Gas work and shock heating, sampling, magnetic expansion and a matched 3D box. |
-| C3 · galaxy formation | 0/2 | 2 | The expanding box needs galaxy physics and convergence across resolved halo masses. |
+| M6a · razor-thin discs | 8/10 | 2 | Linear gravitational modes and explicit transport pass. Saturated stress and quantitative magnetised run comparisons remain open. |
+| M6b · stratified gas and dust | 9/10 | 1 | [Joint vacuum gravity](../benchmarks/discs/joint-gravity/RESULTS.md) and [prescribed support](../benchmarks/discs/dust-support/RESULTS.md) pass. The [joint vertical profiles](../benchmarks/discs/joint-vertical/RESULTS.md) pass. Resolved turbulent settling remains open. |
+| C1 · dark matter | 9/10 | 1 | [Analytic tests and matched inputs](../benchmarks/cosmology/nonlinear-clock/FOUNDATION.md) and [distributed dark matter](../benchmarks/cosmology/treepm/distributed/README.md) are in place. With adaptive steps the 64³ history [matches GADGET-4](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) in power and halo counts. Full-history softening remains open. |
+| C2 · gas plus dark matter | 14/18 | 4 | Gas work and shock heating, magnetic expansion and a matched 3D box. |
+| C3 · galaxy formation | 0/2 | 2 | Check the single-process stellar and black hole sources in resolved haloes and measure convergence. |
 
 ## What changed since the 25 December snapshot?
 
 The [earlier inventory](https://github.com/arm2arm/openmhd-rs-/blob/cb8a0cadc1d5cf2c44f0b51c21d5b8f0089839a4/docs/ROADMAP.md)
-had 101 items checked. The increase of 17 comprises three in M2, one
-in M3, two in M4, two in M5, five in M6a and four in M6b. The three
-cosmology counts are unchanged even though the 128³ gas box reached
-redshift zero. Its five endpoint checks do not resolve the matched-box
-and magnetic tests.
+had 101 items checked. The increase of 29 comprises three in M2, one
+in M3, two in M4, two in M5, eight in M6a, nine in M6b, three in
+C1 and one in C2. The 128³ gas box reached
+redshift zero, but its five endpoint checks do not resolve the
+matched-box and magnetic tests.
 
 ### Recommended order of work
 
-1. **Magnetic discs.** Separate accumulation of energy residuals from
-   changes in the evolved state. Compare the same checks at finer
-   spacing and smaller time steps only after the conservation control
-   passes. Also measure gravitational growth in the sheet. Preserve the
-   failed nonlinear experiment and its original window.
-2. **Stratification and dust.** Test the isolated vertical gravity kernel,
-   the equilibrium and the dust diffusion prescription separately. The
+1. **Magnetic discs.** The [measured flux blend](../benchmarks/discs/sheet-balance/RESULTS.md)
+   accounts for 61% of the failed γ = 2 energy residual in the cooled
+   sheet. Check its resolution dependence before extending the stress
+   and Toomre Q comparison. Establish the contribution of numerical
+   dissipation to the stress in the 3D box. Keep the two seeds, the
+   original averaging window and the earlier failures in each comparison.
+2. **Stratification and dust.** Compare turbulent support and dust
+   diffusion with the [joint equilibrium controls](../benchmarks/discs/joint-vertical/RESULTS.md). The
    [one-dimensional comparison](../benchmarks/discs/vertical-equilibrium/README.md)
    agrees with the published profile widths only after an exploratory
    change in normalization. The 3D box-width and resolution limits still fail.
-3. **Cosmology.** Revisit the C1 force and time integration comparison
-   alongside C2 gas work and shock heating. Demonstrate comoving magnetic
+3. **Cosmology.** Finish the C1 softening comparison alongside C2 gas work and shock heating. Demonstrate comoving magnetic
    expansion, then test a matched non-radiative volume before introducing
    C3 source terms. Keep the existing galaxy driver as the local control.
 
-## What do the 13 checked C2 items cover?
+<a id="what-do-the-13-checked-c2-items-cover"></a>
+
+## What do the 14 checked C2 items cover?
 
 The [expanding gas and dark matter boxes](../benchmarks/cosmology/gas-box/README.md)
 use the nonmagnetic gas code. With 128³ cells and as many particles, the
@@ -139,19 +152,23 @@ to 0.48 million K between 64³ and 128³.
 Some checked items record completed diagnostics with failed physical
 tests. In the [separate collapse controls](../benchmarks/cosmology/coupled-box/RESULTS.md)
 a face-based work prescription lost pressure at all three tested softening
-lengths. The [five open items](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box)
-cover consistent gravity work and momentum, shock heating, moving-cell
-force sampling, magnetic evolution with expansion, and flux freezing
+lengths. The [gas sampling study](../benchmarks/cosmology/volume-expansion/sites/RESULTS.md)
+measured force errors and memory on 27 deforming cells at fixed scale
+and during expansion. It did not combine expansion with split and merge.
+The [four open items](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box)
+cover consistent gravity work and momentum, shock heating,
+magnetic evolution with expansion, and flux freezing
 followed by a matched AREPO comparison. The rotating disc tests below
 do not include cosmological expansion.
 
 ## Can we form stars in a cosmological volume?
 
-**No.** The [one-cell tests](../benchmarks/g3/one-zone/README.md) cover primordial cooling,
+**Yes, in a small single-process, nonmagnetic experiment.** The [one-cell tests](../benchmarks/g3/one-zone/README.md) cover primordial cooling,
 cold clouds in a hot medium, star formation, immediate recycling, supernova heating
 and cloud evaporation. Metals are a passive tracer. The [galaxy driver](../crates/galaxy-sim/src/system.rs)
-couples these terms to gas and star particles. The [expanding box](../crates/galaxy-sim/src/cosmic.rs)
-evolves gas and dark matter without those terms. These applications have no magnetic field.
+couples these terms to gas and star particles. The [expanding box](galaxy/COSMIC_STARS.md)
+enables them in the separate `stars-zero-uv` mode. Optional sources include paired stellar winds and [one central black hole](galaxy/COSMIC_BLACK_HOLE.md).
+The [25 short controls](../benchmarks/cosmology/k08/README.md) include a dense synthetic cloud.
 
 - **G1–G2** provide particle dynamics, gravity and gas coupling for the galaxy tests.
   **G3–G5** have a [nonmagnetic demonstration](../benchmarks/galaxy/merger-3d/README.md).
@@ -166,13 +183,22 @@ evolves gas and dark matter without those terms. These applications have no magn
   and [32³, 64³ and 128³ gas plus dark matter volumes](../benchmarks/cosmology/gas-box/README.md)
   at redshift zero. All three 50 Mpc/h gas boxes pass the five registered endpoint checks.
   The mass-weighted mean temperature still rises by 10% between the finest two grids.
-  The earlier 64³ comparison with GADGET-4 passed only six of twelve power bands.
-- **C3** needs the local source terms evaluated with physical density, energy, elapsed time
-  and radiation background at each redshift. For example, the box stores mass per comoving
-  volume and a thermal energy multiplied by the square of the scale factor. The calculation
-  needs conservative gas-to-star transfer, stellar gravity, feedback, restarts and
-  resolution checks in the expanding box. There is no cosmic star-formation-rate history
-  or stellar-to-halo mass relation yet.
+  The 64³ comparison with GADGET-4 passed only six of twelve power bands with shared steps and
+  [all twelve](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) with adaptive steps.
+- **C3** applies cooling, supernova heating and sampled births in physical units at
+  the accepted epoch. Stars enter the periodic gravity solve and the restart.
+  The optional black hole takes mass from gas and uses a stellar aperture to
+  estimate host membership. The ten stellar source checks passed on REANA.
+  The code uses an evolving microwave background and zero UV. A validated cosmic
+  star formation history, a stellar-to-halo mass relation and a resolved
+  cosmological black hole comparison remain open.
+- **Stellar winds** spend a configurable share of supernova energy on opposing
+  [impulses](galaxy/KINETIC_WINDS.md) to adjacent gas cells. An isolated
+  [MPI restart](../benchmarks/galaxy/wind-restart/README.md) keeps the balances
+  and reproduces the final bytes after a change of rank count. The
+  [disc experiment](../benchmarks/galaxy/stellar-winds/PROTOCOL.md) measures
+  gas moving away from and back toward the plane. Neither launch counts nor
+  an instantaneous outward flux establish escape.
 
 ## Which protoplanetary disc simulations can we run?
 
@@ -187,6 +213,26 @@ the boundary. At 32³ the larger field-component error in the winding
 wave is 1.27%. All three final MPI checkpoints match across one and
 two ranks and a restart between the two layouts. Each rank stores the full state.
 
+### M6a progress on the two-dimensional sheet
+
+The [M6a checklist](ROADMAP.md#m6a--2d-magnetised-gravitoturbulence-in-a-local-shearing-sheet)
+has eight of ten items complete. The gravitational instability of a thin
+sheet and the magnetorotational instability of a volume are different
+tests. The latter cannot close a sheet item.
+
+| Work in the sheet | Checked | Evidence or next measurement |
+| --- | ---: | --- |
+| Orbital forces and sliding boundaries | 1/1 | Steady flow and epicycles on the shearing lattice. |
+| Magnetic potential and gauge | 1/1 | Mean toroidal field, cleaning scalar, row offsets and boosts. |
+| Self-gravity and cooling | 2/2 | Sheared Fourier sheet, force, work and heat loss. |
+| Resistivity, viscosity and heat transport | 2/2 | [Six controls](../benchmarks/discs/sheet-transport/RESULTS.md) cover diffusion, conduction, heat and seam work. |
+| Wave and advection controls | 1/1 | Magnetic waves and a pattern crossing the radial boundary. |
+| Linear gravitational instability | 1/1 | [Twenty-one histories](../benchmarks/discs/sheet-instability/RESULTS.md) include four Toomre Q values and leading waves with and without a mean field. |
+| Saturated hydrodynamic stress | 0/1 | Compare stress against thermal balance for both adiabatic indices and measure mean Q. |
+| Magnetic comparisons | 0/1 | Imposed-field series, resistive runs and decay without net flux. |
+
+### Three-dimensional magnetic boxes
+
 The [coupled magnetic box](../benchmarks/discs/magnetic-disc/README.md)
 has both razor-thin and 3D periodic gravity, with thermal cooling. In the
 3D box the linear channel grows at 0.7480 Ω against 0.75 Ω at 32 cells per
@@ -196,13 +242,34 @@ All five [continuations](../benchmarks/discs/magnetic-disc/SATURATION.md) reache
 The channel breaks up and transports angular momentum, but the nonlinear test
 fails. Fine-to-coarse ratios of 2.065 for magnetic fluctuation energy and
 2.534 for stress over pressure exceed 2. Both fine runs miss the absolute
-energy budget. Eight earlier magnetic pilots and one source test also failed.
-The archive retains all nine.
+energy budget of the original solver. Eight earlier magnetic pilots and
+one source test also failed. The archive retains all nine.
+
+The [heat correction](../benchmarks/discs/magnetic-disc/RECOVERY.md)
+reduces the largest energy residual in the worst fine case from
+1.265 × 10⁻⁹ to 1.937 × 10⁻¹¹. The 241 physical samples and both
+cell arrays agree with the original calculation. Changes to magnetic
+diffusion then produced a decline in the coarse Maxwell stress in
+version 5 and a second burst in version 6. Version 6 meets both grid
+ratios, but three of its four magnetic cases miss a time limit.
+Fitting the electric field
+from tangential fluxes in version 7 gives late to early ratios of 3.67
+for energy and 5.61 for Maxwell stress on the coarse grid with seed 29.
+The periodic reference retains the original transport with corrected
+heat accounting. Saturation remains open.
+
+The [stratified gas](../benchmarks/discs/stratified-magnetic/README.md)
+passes the vertical support, linear MRI and short cooling checks.
+The measured growth at 96 planes is 0.74986 Ω. The transverse energy
+after one inverse orbital frequency differs by at most 2.65% between
+the 96- and 144-plane grids. The coarsest grid gets the sign of the
+change wrong. No sustained stratified turbulence, dust coupling or
+outflow has been established.
 
 | Target | Present scope | Work still needed |
 | --- | --- | --- |
-| [Rendon Restrepo et al. 2025](https://arxiv.org/abs/2503.13136) and [Rendon Restrepo & Gressel 2026](https://arxiv.org/abs/2510.10070) | Gas and dust settling experiments, a fitted height model and vacuum gravity controls in a local box | Resolve the thinner layers and establish independence of width and resolution. These tests are hydrodynamic. |
-| [Gressel & Ziegler horizontal shear](https://arxiv.org/pdf/astro-ph/0701903) | Ideal-MHD shear work, winding and radial transport, plus the coupled gravity, cooling and linear channel tests | Resolve the grid and energy residual failures before interpreting the nonlinear stress. Stratified simulations need a vertical magnetic boundary prescription and a vertically isolated gravity solve in this solver. |
+| [Rendon Restrepo et al. 2025](https://arxiv.org/abs/2503.13136) and [Rendon Restrepo & Gressel 2026](https://arxiv.org/abs/2510.10070) | Hydrodynamic settling experiments, a fitted height model and separate vacuum gravity controls with magnetic gas | Resolve the thinner dust layers and establish independence of width and resolution. Magnetic gas and dust still need to be tested together. |
+| [Gressel & Ziegler horizontal shear](https://arxiv.org/pdf/astro-ph/0701903) | Ideal-MHD shear work, winding and radial transport, plus the coupled gravity, cooling and linear channel tests | Test sustained magnetic transport in a stratified layer. The local solver now has reflecting vertical-field walls and vacuum self-gravity. It cannot launch a wind through the walls. |
 | [Gressel et al. 2015](https://arxiv.org/abs/1501.05431) and [2020](https://arxiv.org/abs/2005.03431) | No global disc wind simulation | Global wind geometry and boundaries, Ohmic and ambipolar diffusion with heating, and ionization chemistry. The later model also needs stellar irradiation, radiation transport and thermochemistry. |
 
 See the [disc method review](galaxy/M6_DISC_METHODS.md) for the distinction between local
@@ -211,7 +278,7 @@ from the isolated growing wave.
 
 ## Manuscript
 
-[Version 21](../paper/final/main.pdf) is a methods and verification draft.
+[Version 22](../paper/final/main.pdf) is a methods and verification draft.
 The [change log](../paper/final/CHANGES.md) lists its evidence. The final author and
 contribution list, BMFTR grant number and ErUM-Data-Hub reference still need confirmation
 before submission. See the [editorial review](../paper/final/REVIEW.md).
@@ -428,11 +495,11 @@ solver as equal amounts of work.
 | M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [Peano–Hilbert weighting](M3_CURVE_COMPARISON.md) and the [adaptive 4 → 48 rank restart](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores) passed. The new [owner-local 4 → 96 restart](../benchmarks/m4/moving-bins/owners/README.md) reproduced all ticks with pending cell exchanges. [Routing face results and collecting checkpoints on one writer](../benchmarks/m4/moving-bins/owners/halo/README.md) cut measured traffic by 54.4% on the 48-rank wave. [Gas stencil exchange](../benchmarks/m4/moving-bins/owners/stencil/README.md) reduced it by a further 21.6% to 99.0 MiB. The 48-rank wall time increased from 10.72 to 11.01 s. A separate [owner-distributed induction solve](../benchmarks/m4/moving-bins/owners/projection/README.md) matched all 128 ticks. Repeated matrix exchanges increased 48-rank advance traffic by 7.83×. At [16³ on two nodes](../benchmarks/m4/moving-bins/owners/projection/relay/README.md) the distributed solve cut median time by 18.3% on 16 ranks. Forwarding reduced the inter-node vector payload by 48.0%. The [follow-up with threaded geometry and owner-local magnetic work](../benchmarks/m4/moving-bins/owners/projection/metric/README.md) matched all 18 MPI runs to serial. Four ranks of four workers took 25.70 s against 55.00 s in serial. The [distributed matrix and gas-fit comparison](../benchmarks/m4/moving-bins/owners/projection/assembly/README.md) reduced the matched four-rank median from 25.68 to 23.33 s. All 16 timed MPI trials matched serial with the same window-three change of owners. The [comparison including magnetic prediction work](../benchmarks/m4/moving-bins/owners/projection/assembly/work/README.md) kept all owners in place through the same switch. On four ranks the 16³ median fell from 23.38 to 22.12 s. Both 8³ controls slowed down. In a separate 4³ irregular gas trial the four-rank opening time fell from 73.60 to 16.10 s. | On the 16³ wave, geometry and operator construction took 9.99 s of the 16.84 s advance. Peak memory was 601 MiB per rank. Quadratic and linear fits can run locally on intermediate ticks. [Synchronized derivative ownership](../benchmarks/m4/moving-bins/owners/scaling/synchronized/README.md) reduced median advance by 2.58% at 16 ranks in a separate trial. [Owner-local rollback](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_ROLLBACK.md) stores up to 768 of 4,096 rows per rank in the eight-rank wave. [Opening geometry](../benchmarks/m4/moving-bins/owners/scaling/compact/WINDOW_GEOMETRY.md) can be released after the first drift. Distribute the next geometry and synchronized state, then repeat scaling. |
 | 🟢 Adaptive 3D cell splitting and merging · synchronized periodic MHD | [Seven comparisons](../benchmarks/m4/adaptation/RESULTS.md) checked changing the owner count, gas integrals, A and scalar transfer, curl, mean B, boosted motion, smaller spatial errors and exact restart. [Slice and volume shares](images/adaptive-remap-3d.png). | Limit divergence and mixing over longer runs. Replace global rebuilds with local geometry, migrate owners and test coupled collapse. |
 | M4 / G1–G2 · gravity | [63 static gates](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md), [seven force-gradient catalogs](galaxy/G1_FORCE_GRADIENT.md) [22 fixed gas checks](../benchmarks/gravity/gas-blob/MAGNETIC.md) and [seven moving-gas checks](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity). | The [3D two-component pilot](../benchmarks/cosmology/coupled-box/RESULTS.md) now measures reciprocal gravity, potential energy and work of mass transfer. Extend the short moving-volume test to equilibrium, resolved collapse and scalable force accuracy. |
-| C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. [Mutual TreePM](C1_TREEPM.md) passed small force, particle clock and restart controls. [64³ mixed particle clocks](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) passed a short nonlinear restart with eight PM intervals at all three tree openings. Matched power passed **0/12** bands at 32³ and **6/12** at 64³. The 64³ time-refinement comparison passed **1/12**. | Prioritize [time convergence](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first) at fixed force settings. Repeat matched power and resolved halo statistics. |
+| C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. [Mutual TreePM](C1_TREEPM.md) passed small force, particle clock and restart controls. [64³ mixed particle clocks](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) passed a short nonlinear restart with eight PM intervals at all three tree openings. With shared steps matched power passed **0/12** bands at 32³ and **6/12** at 64³. With [adaptive steps](../benchmarks/cosmology/nonlinear-clock/MATCHED.md) it passed **12/12** at 64³. | Finish the full-history softening comparison. Repeat in a larger sample of haloes. |
 | C2 · fixed 3D gas and dark matter | [17 controls](../benchmarks/cosmology/coupled-box/RESULTS.md) and [3/3 fixed 64³ + 64³ growth tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) passed. [All three restarts](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid) were byte exact. The [8³ sheet](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) restarted on 96 ranks. [Rolling saves](../benchmarks/cosmology/coupled-box/RESULTS.md#rolling-mpi-restart) passed across 2 → 4 ranks. | Resolve the default energy error. The [face-work alternative](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity) failed four collapse runs and four additional smoothing diagnostics. |
 | C2 · gas heating during collapse | [Four 32³ plane-symmetric cases](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening) passed pressure, central heating and time refinement. Both 192-step restarts were exact. | Local entropy loss reached 15%. Both gas reconstructions lost pressure at 8³ and failed central heating at 16³. Resolve the [work and impulse mismatch](../benchmarks/cosmology/coupled-box/RESULTS.md#local-heat-loss-during-first-crossing). Keep 3D TreePM separate. |
 | C2 · adaptive 3D collapse | [Moving 3D gas and 64 live particles](../benchmarks/m4/adaptation/GRAVITY.md#measurements-at-fixed-scale-factor) passed short nonexpanding PM, kick-work and restart comparisons. The [planar pilot](../benchmarks/cosmology/planar-gas/README.md) includes expansion. | Force resolution and work through collapse, moving 64³ + 64³, gravity clocks during expansion, distributed storage and FFTs, magnetic expansion and matched 3D boxes. |
-| C3 · galaxy formation | [Scope defined](ROADMAP.md#c3--galaxy-formation-in-large-scale-structure). | Requires validated C2 and the isolated cooling, star formation and feedback models. |
+| C3 · galaxy formation | [Single-process stellar, wind and BH controls](../benchmarks/cosmology/k08/README.md) on synthetic data. | Validate C2, add a radiation history, test resolved haloes, and check convergence of the stellar and feedback observables. |
 | Isolated pair · side experiment | [Two disks and live halos](../benchmarks/galaxy/isolated-merger/README.md) with 10,000 gas cells and 10,000 halo particles each. Original centers stayed together through 10 Gyr. The strongest secondary aperture ended at 1.15% of gas. | The isolated gas disk contracted by 72% in radius over 7.70 Gyr. Stabilize the control and check resolution before interpreting central densities. Gas stays in the plane and there are no stars. |
 | G3–G5 · galaxy physics | [Cooling and interstellar-medium design](galaxy/ISM_STAR_FORMATION_SPEC.md) and [galaxy plan](GALAXY_MERGER_PLAN.md). | One-zone controls, star formation and feedback budgets, isolated galaxies, then a resolved merger. |
 | M5 · release | The [two-node wave results](M3_PARALLEL_RESULTS.md#moving-mhd-on-two-nodes) include phases, input hashes, resource use and a reproduced figure. Weak efficiency was 14.5–36.2%. | Unified release matrix, reproducible archives, scientific review and tag checks. |

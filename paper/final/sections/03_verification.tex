@@ -464,9 +464,49 @@ between layouts is a reproducibility statement, not an accuracy statement. Secon
 matched-box replay compares the force and growth against GADGET-4
 \citep{springel2021gadget4}: the archived power-spectrum and halo-count verdicts are
 reproduced, and the $32^3$ and $64^3$ dark-matter campaigns both retain their failed verdicts.
-In the separate matched-box comparison at $64^3$, only 6 of 12 power-spectrum bands passed, and
-just 1 of 12 passed the timestep comparison. These errors must be separated before structure
-growth in a coupled 3D box can be interpreted.
+In the matched-box comparison at $64^3$, only 6 of 12 power-spectrum bands passed, and
+just 1 of 12 passed the timestep comparison. In these runs all particles shared one time step.
+
+We repeated the $64^3$ history with adaptive steps, in which each particle follows the short-range
+force with steps set by its own acceleration. The initial particles, the $512^3$ force mesh, the softening of $0.01\,\mathrm{Mpc}/h$,
+the GADGET-4 reference and all limits stayed the same. The box has a side of $100\,\mathrm{Mpc}/h$
+and holds 262\,144 particles. Table~\ref{tab:gadget} shows the result. The deficit of up to $14.2\%$
+on small scales disappears. All 12 bands agree within $0.24\%$, with a coherence of at least $0.9999$,
+and both halo counts lie within their limits. The time step therefore caused the earlier gap.
+
+\begin{table}[tp]
+  \centering
+  \small
+  \caption{Dark matter in a $64^3$ box against GADGET-4. The first four columns give the power at $z=0$
+  relative to GADGET-4 in per cent, in bands of the mode number $n=kL/2\pi$. The next two cover all 12 bands at $a=0.354$, $0.595$ and 1.
+  The limit is $5\%$ per band. Halo columns give our count and that of GADGET-4 for two ranges of
+  particles per halo at $z=0$, with limits of about 11 and 7 haloes.}
+  \label{tab:gadget}
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    & \multicolumn{4}{c}{Power difference at $z=0$ (\%)} & \multicolumn{2}{c}{All 12 bands} & \multicolumn{2}{c}{Haloes} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+    Time steps & 2--4 & 4--8 & 8--12 & 12--16 & Largest (\%) & Passed & 128--255 & 256--511 \\
+    \midrule
+% begin gadget
+    Shared & $-1.27$ & $-4.95$ & $-9.21$ & $-14.22$ & 14.23 & 6/12 & 49 / 72 & 32 / 43 \\
+    Adaptive & $+0.07$ & $+0.15$ & $+0.24$ & $+0.16$ & 0.24 & 12/12 & 73 / 72 & 38 / 43 \\
+% end gadget
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Four further histories test the settings, in pairs that differ in one of them. Halving the largest step or dividing the accuracy
+parameter of the individual steps by four changes the power by at most $0.42\%$ (limit $1\%$). A $256^3$ force mesh, with a correspondingly
+longer range of the direct forces, changes it by at most $0.29\%$ (limit $3\%$). As a check, we also measured the power at $z=0$ from
+particle counts on a grid. The largest differences are then $0.20\%$ with adaptive and $14.17\%$ with shared steps.
+
+This comparison has a narrow scope. It covers one realisation, one softening length and few haloes. The two codes
+still assign some particles to different haloes, for which we set no limit. The histories
+sum the short-range forces directly. The tree used in the larger boxes was tested against such
+sums only over the last $0.5\%$ of the expansion, where an opening angle of $0.7$ changed no halo count. The runs
+that vary the softening over the full history are not complete. No gas is included.
 
 \subsection{Magnetic transport with disc gravity and cooling}
 \label{sec:coupledmri}
@@ -482,7 +522,7 @@ omitting the mean. Gravity work includes the explicit change of the
 kernel under shear. Two half steps cool the thermal energy on
 $10/\Omega$. We blend the face flux and electromotive term with their
 first-order forms at large jumps. Fourth differences smooth the potential
-and cleaning scalar. The resulting diffusion depends on the mesh.
+and cleaning scalar. This numerical diffusion depends on the mesh. The first measurements below use the fourth discretisation.
 
 \paragraph{Linear channel.}
 On $(N/2)^2\times N$ cells in a unit cube the projected velocities
@@ -496,21 +536,20 @@ depends only on height, so this test alone cannot measure saturation.
 \begin{table}[tp]
   \centering\small
   \caption{Transport in the $2\times2\times1$ magnetic box for
-  $20<\Omega t\leq60$. $E$ is the energy density in field fluctuations,
+  $20<\Omega t\leq60$. Each version uses $(2N)^2\times N$ cells
+  and two seeds. $E$ is the energy density in field fluctuations,
   $M=-\langle B_x B_y\rangle$ and $R$ is the Reynolds stress relative
   to the shear. The stress ratio uses the window means. $f_y$ is the
   fraction of fluctuation energy at nonzero azimuthal wavenumber.
   The last column gives the maximum absolute energy residual over the
   full run in units of $10^{-9}$, with a limit of one.}
   \label{tab:coupledmri}
-  \begin{tabular}{@{}lrrrrrr@{}}
+  \input{data/mri-transport.tex}
+  \begin{tabular}{@{}lrrrrrrr@{}}
     \toprule
-    Grid & Seed & $E$ & $M$ & $(M+R)/P$ & $f_y$ & Residual \\
+    Method & $N$ & Seed & $E$ & $M$ & $(M+R)/P$ & $f_y$ & Residual \\
     \midrule
-    $24^2\times12$ & 11 & 0.10858 & 0.03809 & 0.00547 & 66.1\% & 0.310 \\
-    $24^2\times12$ & 29 & 0.18057 & 0.05591 & 0.00849 & 73.7\% & 0.284 \\
-    $32^2\times16$ & 11 & 0.30567 & 0.21466 & 0.01747 & 50.9\% & \textbf{1.148} \\
-    $32^2\times16$ & 29 & 0.29152 & 0.20496 & 0.01790 & 53.2\% & \textbf{1.265} \\
+    \mriTransportRows
     \bottomrule
   \end{tabular}
 \end{table}
@@ -518,7 +557,7 @@ depends only on height, so this test alone cannot measure saturation.
 \paragraph{Three-dimensional perturbations.}
 We added two sets of velocity perturbations to a channel in a wider box.
 All four runs and a control without a field reached $\Omega t=60$.
-The channel breaks up after its first energy peak at $\Omega t=12.75$--13.50.
+In the fourth version the channel breaks up after its first energy peak at $\Omega t=12.75$--13.50.
 In each of four blocks of duration $10/\Omega$ per run both the Maxwell
 and total stresses are positive. The energy fraction varying along the
 orbit ranges from 45.2 to 78.1 per cent across the blocks. The maximum
@@ -527,12 +566,204 @@ The arithmetic-face divergence times that spacing reaches 0.320 locally.
 Its rms divided by the rms field peaks at 0.0257 in the averaging window,
 below the registered 0.1.
 
-\textbf{The saturation check fails.} From the coarse to the fine grid,
+\textbf{The fourth version fails the saturation check.}
+From the coarse to the fine grid,
 averaging over seeds, $E$ rises by a factor of 2.065 and the stress
 ratio by 2.534 (Table~\ref{tab:coupledmri}). Both exceed the upper
 limit of two. Both fine runs also fail the energy check. Pressure drops
 by a factor of four to five between the two halves of the window, so
 these data give no stationary, converged transport coefficient.
+
+\paragraph{Energy accounting.}
+The original diagnostic added each cell's heat loss to a running
+total. We now sum with compensation within a cooling half step and
+record its integral once. We also compensate the sums of conserved
+quantities. After eight cooling times in a uniform box with initial
+thermal energy 768, the error in the integrated loss falls from
+$1.51\times10^{-9}$ to $7.96\times10^{-13}$. Each cell has the same
+final energy with either sum.
+Repeating the worst nonlinear budget case ($N=16$, seed 29) with only
+this accounting change reduces the maximum absolute residual from
+$1.265\times10^{-9}$ to $1.937\times10^{-11}$. All 241 physical
+samples agree. The cell records at $\Omega t=10$ and 60 are identical
+byte for byte. The failed resolution comparison therefore cannot be
+attributed to the heat sum.
+
+\paragraph{Magnetic diffusion.}
+We applied the original fourth difference $L^2$ to the high-frequency
+residual of the vector potential and cleaning scalar. Here $L$ is the
+dimensionless graph Laplacian. The residual subtracts the product of
+three binomial averages with weights $(1,2,1)/4$. This fifth version
+reduces the damping rate of a smooth mode from order $h^3$ to $h^5$.
+The ratio of fine to coarse fluctuation energy falls to 0.755, but
+that of stress over pressure rises to 3.383. Both coarse runs lose
+Maxwell stress between the two halves of the window, with late to
+early ratios 0.195 and 0.405 against a lower limit of 0.5. At the end,
+$98.4\%$ and $87.3\%$ of their fluctuation energy is in the vertical
+mean field. The peak energy residual after sources falls to
+$1.59\times10^{-11}$. The separate gravity work residual reaches
+$3.07\times10^{-8}$ over the full interval.
+
+Writing $L=H+Z$ for the horizontal and vertical parts, we next used
+$H^2+Z^2$ in place of $L^2$. This gives the original damping on a
+purely vertical wave or a mode independent of height. In this sixth
+version a second burst on the coarse grid with seed 29 raises the late
+to early ratios to 2.54 for energy and 2.76 for Maxwell stress, both
+above two. On the finer grid the late to early Maxwell ratios are
+0.403 and 2.364. Both fail, in opposite directions. Yet averaging
+over both seeds gives fine to coarse ratios of 0.988 in energy and
+0.661 in stress over pressure, both within range.
+
+\paragraph{Electric field from induction fluxes.}
+A Riemann flux $\mathbf F_B$ across a face with unit normal $\mathbf n$
+determines the tangential part $\mathbf n\times\mathbf F_B$ of
+$\mathbf u\times\mathbf B$. In version 7 we fitted one vector per cell
+to these measurements. The earlier fit included a normal component
+from the intermediate state on each face. With face area $S$, generator
+separation $d$ and cell volume $V$, the weights are $w=Sd/(6V)$ in 3D.
+On this lattice the normals obey $\sum w\mathbf n\mathbf n^\mathsf{T}
+=\mathbf I/3$, so the fit gives
+\[
+  \frac{3}{2}\sum_{\rm faces} w\,\mathbf n\times\mathbf F_B .
+\]
+This test retains the corrected heat sum and uses the original $L^2$
+filter. The finest linear growth rate is $0.74797\,\Omega$. The
+four-component error decreases with order 2.37.
+For $N=12$ and seed 29 the late to early ratios reach 3.67 in
+energy and 5.61 in Maxwell stress. The fine to coarse ratio is 1.232
+for energy and 0.488 for stress over pressure, below the lower limit
+of 0.5 for the latter. The three trials each lost time
+stability for at least one seed (Fig.~\ref{fig:mricompare}).
+We therefore retain the original periodic update with the corrected
+heat sum.
+
+\paragraph{Sampling the initial perturbations.}
+The four initial velocity modes have horizontal indices $(1,1)$,
+$(1,-2)$, $(2,1)$ and $(0,1)$ in box units. If advected solely by
+the background shear, their radial index would be $m_x+1.5\Omega t\,m_y$.
+The magnitude reaches the radial Nyquist index $N$ for the last of
+these modes at $\Omega t=8$ and $10.67$ on the two grids, before the
+first magnetic peak. The phases can remain attached to the moving
+labels while the radial differences sample an alias. Nonlinear coupling
+changes the spectrum, so this observation alone cannot explain the
+late stresses. A finer comparison should track the modes through breakup.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v22_compare.pdf}
+  \caption{Time and resolution checks on nonlinear transport.
+  Left and centre compare $40<\Omega t\leq60$ with $20<\Omega t\leq40$.
+  Right compares the two grids after averaging over both seeds.
+  The four symbols in each row show versions 4 through 7 from top
+  to bottom. All ten ratios for a version must lie in the shaded band.}
+  \label{fig:mricompare}
+\end{figure}
+
+\subsection{Magnetic discs with vertical gravity}
+\label{sec:maglayer}
+
+We next replaced the periodic vertical boundary with two reflecting
+walls at $z=\pm3$, in units of the reference thickness. The gas cannot
+cross a wall. The walls exchange normal momentum with the gas but do
+no work. We reflect $v_z,B_x,B_y$ and $A_z$ with odd parity, the
+other velocity and field components and the cleaning scalar with even
+parity. This allows a net vertical field and excludes a wind. The
+horizontal boundaries retain the shear of \S\ref{sec:coupledmri}.
+The gas has no dust.
+
+\paragraph{Vertical forces.}
+In addition to a stellar tide $-\nu^2 z$, we include the gravity of
+the gas with vacuum above and below it. A plane at $z'$ with surface
+density coefficient $\Sigma_k$ contributes
+\[
+  \Phi_k(z)=2\pi G\Sigma_k
+  \begin{cases}
+     -\exp(-k|z-z'|)/k, & k>0,\\
+     |z-z'|, & k=0 ,
+  \end{cases}
+\]
+where $k$ is the magnitude of the sheared horizontal wavevector.
+The mean mode supplies the attraction of the whole column. We sum
+over planes by sweeping from each boundary. In the energy account
+the stellar potential enters in full and the gas potential with
+weight one half. For centred, displaced and modulated Gaussian layers
+\citep[eqs.~16 and 20]{restrepo2026}, the largest error in potential
+or force relative to its peak is $0.0671\%$ at 128 planes.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v22_layer.pdf}
+  \caption{Stratified magnetic gas. Left, horizontal means after
+  $\Omega t=2$ on the 96-plane grid (symbols) and analytic equilibria
+  (curves). The toroidal field supports part of the Gaussian layer.
+  Centre, relative error in the growing velocity amplitude. Right,
+  fractional change in rms height for a separate three-dimensional
+  disturbance. The two cooled curves nearly coincide.}
+  \label{fig:maglayer}
+\end{figure}
+
+\paragraph{Support and growth.}
+We evolved a Gaussian in the stellar tide, a self-gravitating
+$\mathrm{sech}^2 z$ slab and a Gaussian supported jointly by gas
+pressure and a toroidal field (Fig.~\ref{fig:maglayer}). The relative
+$L_1$ density errors decrease from 24 to 48 to 96 planes. The largest
+at 96 planes is $0.0340\%$ after $\Omega t=2$.
+For a separate linear MRI test we constructed an exact eigenmode.
+In units with $\Omega=\nu=1$, set $k=\pi/6$,
+$f=\sin(kz)+0.1\sin(3kz)$ and $\lambda=3.7k^2/1.3$. Choose the density
+by $f''=-\lambda\rho f$ with the continuous limit at zero, and integrate
+hydrostatic balance with $G=0.05$. Then $f'(\pm3)=0$ and
+$B_z^2=15/(16\lambda)$ gives the growing channel with both horizontal
+velocities proportional to $f\exp(3t/4)$. Its field perturbations are
+proportional to $(f',-f')$. A linear density trace at a wall caused
+the 24-plane run to stop on the Courant bound. Continuing log density
+to the wall kept the trace positive. Repeating the full series with the
+original steps gave growth rates of $0.748302$, $0.749501$ and
+$0.749861$ in order of increasing resolution.
+
+\paragraph{Cooling.}
+We perturbed a second $\mathrm{sech}^2 z$ layer in all three directions,
+with both sources of gravity and $B_z=0.1$. After $\Omega t=1$ on
+$16^2\times48$ cells, cooling with $\beta=10$ lowered the mean pressure
+by $8.44\%$ and the rms height by $1.82\%$ relative to the adiabatic
+control. Both quantities agree to $0.02\%$ or better with the
+$8^2\times24$ runs. Yet the transverse magnetic energy density in the
+cooled box rises from $9.12\times10^{-8}$ to $2.37\times10^{-7}$
+with refinement. The original test required only a measurable field
+response. We therefore specified a separate refinement test before
+adding three meshes and two half-step controls.
+
+Across all 17 runs the maximum energy residual after accounting for
+sources is $2.84\times10^{-14}$. The separate gravity work identity
+has a maximum residual of $2.24\times10^{-9}$. The maximum centred
+$h|\nabla\cdot\mathbf B|$ is $1.104\times10^{-16}$, with $h$ the
+smallest spacing. For arithmetic face fields the rms of the same
+quantity divided by the rms field peaks at $6.05\times10^{-4}$.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v22_response.pdf}
+  \caption{Energy in the two horizontal field components. Left,
+  evolution of the cooled disturbance on five grids. Right, final
+  values at $\Omega t=1$. The large rings mark the half-step controls.
+  At 24 planes the energy falls, whereas the four finer meshes show
+  net growth.}
+  \label{fig:magrefine}
+\end{figure}
+
+\paragraph{Spatial and temporal resolution.}
+The initial perturbation contains $\sin[\pi(x+y)]$. Advection by the
+background shear alone would reduce its radial wavelength to 0.8
+at $\Omega t=1$. This spans 3.2 cells at the lowest resolution and
+19.2 at the highest. We compared the final energy density
+$\langle B_x^2+B_y^2\rangle/2$ with the finer value as denominator
+(Fig.~\ref{fig:magrefine}). From 48 to 72 planes the difference is
+$11.74\%$ with cooling and $12.33\%$ without it. From 96 to 144 planes
+the same differences fall to $2.55\%$ and $2.65\%$, within the
+registered $5\%$ limit. Halving the time step at 96 planes changes
+both energies by less than one part in $10^8$. This comparison covers
+the weak, short-lived disturbance. It cannot determine the saturated
+stress of a stratified disc.
 
 \subsection{Summary of the evidence status}
 
@@ -545,7 +776,8 @@ qualification (L2) is attached to a named configuration and a named problem.
   \caption{Verification status of the principal OpenMHD-RS campaigns at the time of writing.
   ``Level'' follows the convention of \S\ref{sec:intro}.}
   \label{tab:gates}
-  \begin{tabular}{p{3.6cm}p{1.4cm}p{8.6cm}}
+  \renewcommand{\arraystretch}{0.94}
+  \begin{tabular}{@{}p{3.6cm}p{1.4cm}p{8.9cm}@{}}
     \toprule
     Campaign & Level & Scope and measured outcome \\
     \midrule
@@ -575,13 +807,16 @@ qualification (L2) is attached to a named configuration and a named problem.
     clocks; errors $\le1.51\%$ at $32^3$. Gas density up to $1.4$ times the mean. \\
     M4 orbital wave & L2 & Magnetorotational growth rate within $0.1\%$. Linear, no variation
     along the orbit. \\
-    Coupled magnetic disc & L1/open & Linear growth within $0.27\%$. Saturation fails both grid comparisons and the two finer energy budgets. \\
+    Coupled magnetic disc & L1/open & Linear growth within $0.27\%$. The heat sum is corrected. Nonlinear stress depends on grid and interval. \\
+    Stratified magnetic gas & L1 & Support, linear MRI and short cooling checks pass. Transverse energy agrees within $2.65\%$ at 96 and 144 planes. \\
     M4 magnetized slab & L2 & Collapse to $3.3$ times the mean density with splits and merges; errors $\le1.77\%$ at $32^3$.
     Stronger collapse fails. \\
-    Rank-owned TreePM & L1 & Same final file on 1--8 nodes, up to $512^3$ particles. No accepted comparison with a
-    reference code. \\
+    Rank-owned TreePM & L1 & Same final file on 1--8 nodes, up to $512^3$ particles. The comparison with
+    GADGET-4 used direct sums instead of this tree. \\
     Fixed-grid gas+DM control & L1 & $8^3$ box: conservation to $\sim10^{-15}$, cross-layout
     $\le1.82\times10^{-16}$; fixed grid, one clock. \\
+    $64^3$ dark matter box & L2 & All 12 power bands within $0.24\%$ of GADGET-4 and both halo counts within their limits, with
+    adaptive steps. Shared steps failed. Softening test open. \\
     $128^3$ dark matter box & L1 & Reached $z=0$, all registered limits passed. Growth to $z=7$ within $1.5\%$ of linear theory; two solvers
     agree to $0.142\%$ at $z=0.41$. No comparison with another code. \\
     Gas+DM box, moving mesh & L2 & Known solutions and boxes with $32^3$, $64^3$ and $128^3$ cells from $z=63$ to $0$: all registered limits

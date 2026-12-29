@@ -38,17 +38,25 @@ pub(super) struct Block {
 
 /// Private input and output of one block, in the order of its columns.
 #[derive(Clone, Default)]
-pub(super) struct Private {
-    input: Vec<Vec3>,
-    sums: Vec<Vec3>,
+pub(super) struct Private<T = Vec3> {
+    input: Vec<T>,
+    sums: Vec<T>,
 }
 
-impl Private {
-    pub(super) fn sum(&self, slot: usize) -> Vec3 {
+impl<T: Copy + Default> Private<T> {
+    pub(super) fn sum(&self, slot: usize) -> T {
         self.sums[slot]
     }
-    pub(super) fn sums(&self, slots: Range<usize>) -> &[Vec3] {
+    pub(super) fn sums(&self, slots: Range<usize>) -> &[T] {
         &self.sums[slots]
+    }
+    /// Gather the input of `block` and clear the sums.
+    pub(super) fn start(&mut self, block: &Block, x: &[T]) -> (&[T], &mut [T]) {
+        for (value, &j) in self.input.iter_mut().zip(&block.columns) {
+            *value = x[j as usize];
+        }
+        self.sums.fill(T::default());
+        (&self.input, &mut self.sums)
     }
 }
 
@@ -146,19 +154,32 @@ impl Block {
         self.first..self.first + self.ends.len()
     }
 
-    pub(super) fn private(&self) -> Private {
+    pub(super) fn private<T: Copy + Default>(&self) -> Private<T> {
         Private {
-            input: vec![[0.; 3]; self.columns.len()],
-            sums: vec![[0.; 3]; self.columns.len()],
+            input: vec![T::default(); self.columns.len()],
+            sums: vec![T::default(); self.columns.len()],
         }
     }
 
+    pub(super) fn slots(&self) -> &[u32] {
+        &self.slots
+    }
+    /// End of each row in the lists of entries.
+    pub(super) fn ends(&self) -> &[u32] {
+        &self.ends
+    }
+    /// Cell and weights of each row.
+    pub(super) fn weights(&self) -> impl Iterator<Item = (usize, &[Vec3])> {
+        let mut begin = 0;
+        self.ends.iter().enumerate().map(move |(k, &end)| {
+            let row = &self.weights[begin..end as usize];
+            begin = end as usize;
+            (self.first + k, row)
+        })
+    }
+
     pub(super) fn apply(&self, x: &[Vec3], volumes: &[f64], private: &mut Private) {
-        let Private { input, sums } = private;
-        for (value, &j) in input.iter_mut().zip(&self.columns) {
-            *value = x[j as usize];
-        }
-        sums.fill([0.; 3]);
+        let (input, sums) = private.start(self, x);
         let mut begin = 0;
         for (volume, &end) in volumes[self.first..].iter().zip(&self.ends) {
             let end = end as usize;
@@ -196,7 +217,13 @@ mod tests {
             })
             .collect();
         let volumes = (0..n).map(|i| 1. + 0.3 * (i as f64).cos()).collect();
-        ScreenedCurl::from_rows(volumes, rows, InductionCorrection3::MeshScaledResidual).unwrap()
+        ScreenedCurl::from_rows(
+            volumes,
+            rows,
+            InductionCorrection3::MeshScaledResidual,
+            [1.; 3],
+        )
+        .unwrap()
     }
 
     #[test]

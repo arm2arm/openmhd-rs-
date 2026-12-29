@@ -37,9 +37,10 @@ as neutral or ionized: we obtain $0.66$ or $0.13$ hydrogen nuclei per cm$^3$. We
 ionized value, which reproduces the $0.13\,\mathrm{cm}^{-3}$ of
 \citet{vogelsberger2013}.
 
-\paragraph{What is missing.}
-There are no galactic winds, no metal cooling, no ultraviolet background in these runs and
-no magnetic field. Only the galaxies of \S\ref{sec:bars} have black holes. Supernova energy acts only inside the star-forming gas.
+\paragraph{Scope.}
+The original isolated and merger runs use thermal feedback, with no metal cooling, ultraviolet background or magnetic field.
+Only the galaxies of \S\ref{sec:bars} have black holes in this section. The separate comparison in
+\S\ref{sec:stellarwind} reserves part of the supernova energy for paired gas impulses.
 
 \subsection{Tests}
 
@@ -241,17 +242,106 @@ heats the gas and opens a hollow around itself (Figure~\ref{fig:barfilm}), and t
 $37\%$ fewer new stars in 3~Gyr in the mean of the three pairs ($2.2$ instead of $3.4\times10^9\,M_\odot$). The pull of the black hole is too weak for such an effect, since it holds
 $0.02\%$ of the disc mass, so the influence must come through the gas. We have not shown how.
 
-\paragraph{Orbits.} We freeze the potential every $0.1$~Gyr, turn it with the bar and follow 20\,000 disc stars in it for 3~Gyr. Their
-frequencies give the type of the orbit, with a condition for bar orbits after \citet{portail2015}. The shares below are means over $2.1$ to $3.0$~Gyr. The share of $x_1$ orbits,
-which run along the bar, rises from $9.3\%$ to $15.7\%$ with a black hole, and that of box orbits falls from $12.4\%$ to $9.0\%$. The share of irregular orbits shows no influence ($27.6\%$ and $28.2\%$).
-No star follows an $x_2$ orbit across the bar. Eight of the ten classes meet the rule. They are not independent, because the shares add up to $100\%$ and a slower bar moves its
-corotation radius outward.
-
 \paragraph{A finer pair.} One pair ran with four times as many particles. After 3~Gyr the strength is $0.34$ without and $0.38$ with a black hole, and the pattern speed is
-$26.9$ and $21.8\,\mathrm{km\,s^{-1}\,kpc^{-1}}$. The share of x1 orbits rises from $6.8\%$ to $11.3\%$, and $41\%$ fewer stars form. The main changes
-therefore keep their direction. The strength changes by less than half as much as in the coarse pairs, and the share of box orbits by only
-$1.1$ instead of $3.5$ percentage points. One pair gives no measure of the scatter.
+$26.9$ and $21.8\,\mathrm{km\,s^{-1}\,kpc^{-1}}$. With the black hole, $41\%$ fewer stars form. The main changes
+therefore keep their direction. The strength changes by less than half as much as in the coarse pairs.
+One pair gives no measure of the scatter. Figure~\ref{fig:barmaps} shows this pair. The spiral arms of the stars fade
+after the first Gyr and leave the bar. Without a black hole, gas gathers in a dense centre. After 3~Gyr the inner 2~kpc hold $0.13\times10^9\,M_\odot$ of gas without and $0.02\times10^9\,M_\odot$ with a black hole,
+although the whole galaxy with the black hole keeps more gas, $4.1$ instead of $2.6\times10^9\,M_\odot$.
 
 \paragraph{Limits of this result.} The size of the changes has not converged. The runs have one mass of the black hole and one model of its heat. Films of a coarse pair and of the finer one are on the
 \href{https://arm2arm.github.io/blog/openmhd-rs-bar-black-hole-2026-12-25.html}{project blog}.
 
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v25_bar_maps.pdf}
+  \caption{The finer pair from above at four times, turned so that the inner bar is horizontal. The discs rotate counterclockwise. Upper rows: surface density of all stars.
+  Lower rows: surface density of the gas. White circles mark the black hole. All panels are 20~kpc wide, and both rows of a kind share one logarithmic scale. Particles and
+  gas cells are smoothed over the distance to their 16th neighbour, between 0.06 and 1~kpc.}
+  \label{fig:barmaps}
+\end{figure}
+
+\subsection{Orbital analysis of the bars}
+\label{sec:orbits}
+
+A bar consists of stars whose orbits stay aligned with it. We therefore ask which orbits the disc stars follow, and whether
+the black hole changes their shares. The galaxies are those of \S\ref{sec:bars}.
+
+\paragraph{Method.} Every $0.1$~Gyr we freeze the potential of all matter and let it turn with the measured pattern speed $\Omega_p$. We make it symmetric
+about the centre, the plane and the long axis of the bar and keep its even waves up to $m=8$. Without this step the noise of the particles scatters the stars.
+In this potential 20\,000 disc stars, drawn at random within 15~kpc, move for 3~Gyr. Spectra of their paths in the frame of the bar give the
+frequency $f_x$ along the bar, $f_R$ of the radius and the mean rate of rotation $f_\varphi$. Each star enters the first class whose condition it meets:
+\begin{enumerate}
+  \item \emph{Irregular:} the main line of $f_x$ or $f_R$ in one half of the time is missing in the other.
+  \item \emph{Bar:} $|f_R/f_x-2|\le0.1$ and a mean radius inside corotation, after \citet{portail2015}. A star that passes the centre on both sides,
+    $|f_\varphi|<0.9f_x$, is on a \emph{box} orbit. The others circle the centre once per swing. They are $x_4$ if they move against the rotation of the bar, $x_2$ if they
+    extend farther across the bar than along it, and $x_1$ if they extend along it.
+  \item \emph{Resonances:} $|f_\varphi/f_R-1/4|\le0.025$ (4:1), $|f_\varphi/f_R|\le0.025$ (corotation) and $|f_\varphi/f_R+1/2|\le0.05$ (outer Lindblad).
+  \item \emph{Disc:} all others, inside or outside corotation.
+\end{enumerate}
+
+\paragraph{Tests.} The program recognises known $x_1$, $x_2$, $x_4$, box and corotation orbits in a turning logarithmic bar. In a round disc it finds at most $0.24\%$ bar orbits
+(limit $5\%$) and $6.9\%$ irregular ones (limit $10\%$). It calls $7.0\%$ of the regular orbits of the logarithmic bar irregular (limit $10\%$) but finds only $59\%$ of its
+chaotic orbits. The irregular share is therefore a lower limit. The two limits on irregular orbits were set after their first values were known,
+and the classification was corrected on these tests before any barred galaxy was analysed.
+
+\begin{table}[tp]
+  \centering
+  \small
+  \caption{Orbits of the disc stars, in per cent, averaged over $2.1$--$3.0$~Gyr. The first columns give the mean of three galaxies without and with a black hole, their difference and the
+  standard deviation of the three galaxies without one. ``Influence'' applies the rule of \S\ref{sec:bars}. The last two columns show the finer pair, for which there is no rule.}
+  \label{tab:orbits}
+  \begin{tabular}{@{}lrrrrlrr@{}}
+    \toprule
+    & \multicolumn{5}{c}{Three pairs} & \multicolumn{2}{c}{Finer pair} \\
+    \cmidrule(lr){2-6}\cmidrule(l){7-8}
+    Orbit & Without & With & Change & Scatter & Influence & Without & With \\
+    \midrule
+% begin orbits
+    $x_1$, along the bar & 9.3 & 15.7 & $+6.4$ & 0.5 & yes & 6.8 & 11.3 \\
+    Box & 12.4 & 9.0 & $-3.4$ & 1.7 & yes & 13.3 & 12.2 \\
+    $x_2$, across the bar & 0.0 & 0.0 & 0 & 0.0 & no & 0.3 & 0.0 \\
+    $x_4$, against the bar & 0.3 & 0.1 & $-0.2$ & 0.1 & yes & 0.1 & 0.1 \\
+    4:1 resonance & 2.7 & 1.9 & $-0.8$ & 0.2 & yes & 1.9 & 2.4 \\
+    Corotation & 4.9 & 7.2 & $+2.2$ & 0.4 & yes & 4.3 & 5.3 \\
+    Outer Lindblad resonance & 4.9 & 3.4 & $-1.5$ & 0.9 & yes & 4.8 & 3.6 \\
+    Disc inside corotation & 20.3 & 23.8 & $+3.5$ & 0.8 & yes & 16.9 & 25.7 \\
+    Disc outside corotation & 17.5 & 10.8 & $-6.8$ & 2.5 & yes & 19.6 & 12.0 \\
+    Irregular & 27.6 & 28.2 & $+0.6$ & 1.8 & no & 31.9 & 27.4 \\
+% end orbits
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v25_orbits.pdf}
+  \caption{Share of four orbit types over time in the three pairs. Thin lines show single galaxies and thick lines their mean. The grey range is the one averaged in Table~\ref{tab:orbits}.
+  The vertical scales differ. The first $0.5$~Gyr, in which the bars form, are left out.}
+  \label{fig:orbits}
+\end{figure}
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/v25_orbit_maps.pdf}
+  \caption{Where the stars of four orbit types are, without (top) and with (bottom) a black hole. Each panel adds the starting places of the stars in all three galaxies at ten times
+  between $2.1$ and $3.0$~Gyr, scaled to a sample of 100\,000 disc stars. The bar is horizontal. Each star is mirrored at both axes of the bar, like the potential, and smoothed.
+  Dashed circles show the mean corotation radius, $6.7$ and $7.9$~kpc. The numbers are the shares of Table~\ref{tab:orbits}.}
+  \label{fig:orbitmaps}
+\end{figure}
+
+\paragraph{Result.} With a black hole more stars follow the bar. The share of $x_1$ orbits, the backbone of a bar, rises from $9.3\%$ to $15.7\%$, by eleven times the scatter
+(Table~\ref{tab:orbits}). The share of box orbits falls from $12.4\%$ to $9.0\%$, by twice the scatter. That of irregular orbits shows no influence. Eight of the ten classes meet the
+rule. They are not independent, because the shares add up to $100\%$, and a slower bar moves its corotation radius outward, which by itself puts more stars inside it.
+Figure~\ref{fig:orbitmaps} shows where these stars are. The box orbits fill the inner bar and the $x_1$ orbits reach farther out. With a black hole both extend farther along the bar in every pair. The mean over the
+galaxies of the rms distance along it is $3.0$ instead of $2.3$~kpc for $x_1$ and $1.2$ instead of $0.8$~kpc for box orbits. We measured this after the runs, and it is not a registered test.
+
+The $x_1$ share differs early (Figure~\ref{fig:orbits}). Between $0.5$ and $1.0$~Gyr it is $18\%$ with and $12$--$13\%$ without a black hole, although the bars have a similar strength until about
+$1.7$~Gyr. We noticed this after the runs, so it is an observation and not a registered test. After $2$~Gyr no star of the six galaxies follows an $x_2$ orbit across
+the bar. While the bars form, up to $18\%$ are classified as $x_2$ in one galaxy. The direction and speed of the bar are then least certain.
+
+In the finer pair the $x_1$ share also rises, from $6.8\%$ to $11.3\%$, and more of the disc lies inside corotation. The box share falls by only $1.1$ instead of $3.4$ percentage points,
+and the 4:1 share changes in the opposite direction.
+
+\paragraph{Limits of the orbital analysis.} The potential is frozen, so the classes describe a snapshot and not the history of a star. A share at one time is noisy, partly because it follows the pattern
+speed measured over $0.1$~Gyr. We have not shown how a black hole of $0.02\%$ of the disc mass changes the orbits.

@@ -1,0 +1,6 @@
+test_reversal (__main__.Profiles.test_reversal) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK

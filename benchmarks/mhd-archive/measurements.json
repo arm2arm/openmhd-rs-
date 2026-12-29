@@ -1,0 +1,246 @@
+{
+  "c03_drift": {
+    "blast_density_contours": {
+      "1.025": {
+        "ct128_restricted": {
+          "rays_with_unique_outer_crossing": 360,
+          "parallel": 0.29112405464057367,
+          "perpendicular": 0.3852609208203377,
+          "mean": 0.3450180746224182,
+          "max_opposite_gap": 1.1102230246251565e-15
+        },
+        "fixed": {
+          "rays_with_unique_outer_crossing": 360,
+          "parallel": 0.2922791192292859,
+          "perpendicular": 0.3883436253029272,
+          "mean": 0.34891852627884123,
+          "max_opposite_gap": 2.6834090505190034e-13,
+          "mean_abs_vs_ct": 0.00392288255704648,
+          "max_abs_vs_ct": 0.007736064627511974
+        },
+        "rigid": {
+          "rays_with_unique_outer_crossing": 360,
+          "parallel": 0.2937555417375992,
+          "perpendicular": 0.3884471701628279,
+          "mean": 0.34958024645493907,
+          "max_opposite_gap": 0.00297752022011194,
+          "mean_abs_vs_ct": 0.004568157104168162,
+          "max_abs_vs_ct": 0.009653311481962024
+        }
+      },
+      "1.05": {
+        "ct128_restricted": {
+          "rays_with_unique_outer_crossing": 360,
+          "parallel": 0.28839812538692156,
+          "perpendicular": 0.36808372179696686,
+          "mean": 0.32513719209625563,
+          "max_opposite_gap": 1.7763568394002505e-15
+        },
+        "fixed": {
+          "rays_with_unique_outer_crossing": 360,
+          "parallel": 0.28950285038392165,
+          "perpendicular": 0.36878738809159795,
+          "mean": 0.3270032803379668,
+          "max_opposite_gap": 2.2160051571518125e-13,
+          "mean_abs_vs_ct": 0.001935181257808028,
+          "max_abs_vs_ct": 0.0047080255937692606
+        },
+        "rigid": {
+          "rays_with_unique_outer_crossing": 360,
+          "parallel": 0.2909533173047977,
+          "perpendicular": 0.3688345568153103,
+          "mean": 0.3275007529319786,
+          "max_opposite_gap": 0.0028330761760055334,
+          "mean_abs_vs_ct": 0.002409862815270805,
+          "max_abs_vs_ct": 0.007520022920944891
+        }
+      },
+      "1.075": {
+        "ct128_restricted": {
+          "rays_with_unique_outer_crossing": 336
+        },
+        "fixed": {
+          "rays_with_unique_outer_crossing": 328
+        },
+        "rigid": {
+          "rays_with_unique_outer_crossing": 328
+        }
+      }
+    },
+    "vortex_plane_normalized_l1": {
+      "dens": {
+        "fixed_vs_ct": 0.050734636544479746,
+        "rigid_vs_ct": 0.062493122856438675,
+        "rigid_vs_fixed": 0.03378808755484694
+      },
+      "Bcc1": {
+        "fixed_vs_ct": 0.1615869214236567,
+        "rigid_vs_ct": 0.23612502845028221,
+        "rigid_vs_fixed": 0.12497525994800426
+      },
+      "mom1": {
+        "fixed_vs_ct": 0.23754326251929422,
+        "rigid_vs_ct": 0.3430848923760379,
+        "rigid_vs_fixed": 0.18218868151375425
+      }
+    }
+  },
+  "unmagnetized_cloud": {
+    "gravity": {
+      "final_angular_momentum": [
+        5.761927700632142e-18,
+        1.7401301179405275e-17,
+        6.7192930054099115e-18
+      ],
+      "max_angular_momentum_norm": 2.3895413309993014e-17,
+      "cubes": {
+        "0.5": {
+          "mass_change": -0.06731525887756495,
+          "sampled_mass_decreases": 0.06731525887756495,
+          "sampled_mass_increases": 0.0,
+          "integrated_inward": 0.22792852150836093,
+          "integrated_outward": 0.0,
+          "mass_balance_residual": -0.2952437803859259
+        },
+        "1.0": {
+          "mass_change": -0.19725781038425927,
+          "sampled_mass_decreases": 0.19725781038425927,
+          "sampled_mass_increases": 0.0,
+          "integrated_inward": 1.1615770816411772e-05,
+          "integrated_outward": 0.006875781617158651,
+          "mass_balance_residual": -0.19039364453791702
+        }
+      }
+    },
+    "control": {
+      "final_angular_momentum": [
+        -7.637258515616564e-19,
+        -5.0819166913718635e-18,
+        -1.7557026523888264e-18
+      ],
+      "max_angular_momentum_norm": 5.901070708519889e-18,
+      "cubes": {
+        "0.5": {
+          "mass_change": -0.21994725516253336,
+          "sampled_mass_decreases": 0.21994725516253336,
+          "sampled_mass_increases": 0.0,
+          "integrated_inward": 0.0,
+          "integrated_outward": 0.08808427932207832,
+          "mass_balance_residual": -0.13186297584045503
+        },
+        "1.0": {
+          "mass_change": -0.2635203926287908,
+          "sampled_mass_decreases": 0.2635203926287908,
+          "sampled_mass_increases": 0.0,
+          "integrated_inward": 0.0,
+          "integrated_outward": 0.02546510391939358,
+          "mass_balance_residual": -0.2380552887093972
+        }
+      }
+    }
+  },
+  "magnetized_fixed_blob": {
+    "gravity": {
+      "fractional_magnetic_energy_change_range": [
+        0.0001507435928607261,
+        0.00015074359287538104
+      ]
+    },
+    "control": {
+      "fractional_magnetic_energy_change_range": [
+        -1.9453494598477493e-34,
+        6.826285353187456e-34
+      ]
+    }
+  },
+  "magnetized_slab": {
+    "collapse-flow-adaptive-16-160-3": {
+      "max_relative_mass_drift": 4.552e-15,
+      "max_momentum_component_drift_over_mass": 4.441e-15,
+      "normalized_flux_freezing_defect_range": [
+        0.00012362729999999822,
+        0.1314603371
+      ]
+    },
+    "collapse-flow-adaptive-16-320-3": {
+      "max_relative_mass_drift": 6.106e-15,
+      "max_momentum_component_drift_over_mass": 5.773e-15,
+      "normalized_flux_freezing_defect_range": [
+        6.890099999999622e-05,
+        0.13149073020000002
+      ]
+    },
+    "collapse-flow-adaptive-32-320-3": {
+      "max_relative_mass_drift": 1.688e-14,
+      "max_momentum_component_drift_over_mass": 2.109e-14,
+      "normalized_flux_freezing_defect_range": [
+        0.0008353984999999991,
+        0.0255326259
+      ]
+    },
+    "collapse-flow-adaptive-8-80-3": {
+      "max_relative_mass_drift": 1.443e-15,
+      "max_momentum_component_drift_over_mass": 1.665e-15,
+      "normalized_flux_freezing_defect_range": [
+        0.006300365000000002,
+        0.49161035900000005
+      ]
+    },
+    "collapse-flow-kept-16-160-3": {
+      "max_relative_mass_drift": 4.996e-15,
+      "max_momentum_component_drift_over_mass": 5.107e-15,
+      "normalized_flux_freezing_defect_range": [
+        0.00032492369999999327,
+        0.13356146889999998
+      ]
+    },
+    "collapse-flow-kept-32-320-3": {
+      "max_relative_mass_drift": 1.954e-14,
+      "max_momentum_component_drift_over_mass": 1.987e-14,
+      "normalized_flux_freezing_defect_range": [
+        0.00039798459999999987,
+        0.025096187399999997
+      ]
+    },
+    "collapse-flow-kept-8-80-3": {
+      "max_relative_mass_drift": 1.443e-15,
+      "max_momentum_component_drift_over_mass": 1.443e-15,
+      "normalized_flux_freezing_defect_range": [
+        0.003060452999999963,
+        0.5145979629999999
+      ]
+    },
+    "collapse-through-adaptive-16-160-3": {
+      "max_relative_mass_drift": 3.442e-15,
+      "max_momentum_component_drift_over_mass": 5.773e-15,
+      "normalized_flux_freezing_defect_range": [
+        0.007074894999999998,
+        0.235970601
+      ]
+    },
+    "collapse-through-adaptive-8-80-3": {
+      "max_relative_mass_drift": 1.443e-15,
+      "max_momentum_component_drift_over_mass": 1.665e-15,
+      "normalized_flux_freezing_defect_range": [
+        0.015759831999999974,
+        0.745648412
+      ]
+    },
+    "collapse-through-kept-16-160-3": {
+      "max_relative_mass_drift": 5.662e-15,
+      "max_momentum_component_drift_over_mass": 4.663e-15,
+      "normalized_flux_freezing_defect_range": [
+        0.0034943080000000015,
+        0.3440307
+      ]
+    },
+    "collapse-through-kept-8-80-3": {
+      "max_relative_mass_drift": 1.443e-15,
+      "max_momentum_component_drift_over_mass": 1.443e-15,
+      "normalized_flux_freezing_defect_range": [
+        0.004912101000000002,
+        0.8268317249999999
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+test_crossings_and_brackets (__main__.Profiles.test_crossings_and_brackets) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

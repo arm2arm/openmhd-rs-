@@ -731,6 +731,17 @@ impl Gas {
         })
     }
 
+    /// Linear Euler prediction at a moving site using its prepared, limited slopes.
+    /// This excludes external forces. The caller must check positivity before use.
+    pub fn forecast(&self, prepared: &Prepared, cell: usize, dt: f64) -> Primitive {
+        self.predict(
+            &prepared.states[cell],
+            &prepared.slopes[cell],
+            prepared.velocities[cell],
+            dt,
+        )
+    }
+
     /// The state after `dt`, seen from the moving site.
     fn predict(
         &self,
@@ -894,6 +905,18 @@ pub(crate) fn gradients<const N: usize>(
     row: impl Fn(usize, f64) -> [f64; N],
     mirror: impl Fn(Vec3) -> [f64; N],
 ) -> [Vec3; N] {
+    checked_gradients(mesh, cell, here, row, mirror).unwrap_or([[0.0; 3]; N])
+}
+
+/// Expose a singular fit to diagnostic callers. The hydro routine above
+/// keeps its original constant reconstruction on those cells.
+pub(crate) fn checked_gradients<const N: usize>(
+    mesh: &Mesh,
+    cell: usize,
+    here: [f64; N],
+    row: impl Fn(usize, f64) -> [f64; N],
+    mirror: impl Fn(Vec3) -> [f64; N],
+) -> Option<[Vec3; N]> {
     let center = mesh.shapes[cell].center;
     let mut matrix = [[0.0; 3]; 3];
     let mut right = [[0.0; 3]; N];
@@ -925,10 +948,8 @@ pub(crate) fn gradients<const N: usize>(
             right[k] = shift(right[k], weight * (there[k] - here[k]), offset);
         }
     }
-    let Some(inverse) = invert(matrix) else {
-        return [[0.0; 3]; N];
-    };
-    right.map(|r| inverse.map(|line| dot(line, r)))
+    let inverse = invert(matrix)?;
+    Some(right.map(|r| inverse.map(|line| dot(line, r))))
 }
 
 /// Shrinks the gradients `all[cell]` so that no value at a face centre leaves the

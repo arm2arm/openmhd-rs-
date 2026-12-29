@@ -1,0 +1,6 @@
+test_normalization (__main__.SourceSplit.test_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

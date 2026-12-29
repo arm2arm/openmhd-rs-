@@ -8,16 +8,12 @@ import math
 from pathlib import Path
 import sys
 
-import h5py
-import numpy as np
-from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import connected_components
-from scipy.spatial import cKDTree
-
 from matched_box_metrics import compare_halo_bins, compare_power_statistics, independent_mode_groups, pin
 
 
 def csv_particles(body):
+    import numpy as np
+
     rows = csv.reader(io.StringIO(body.decode("ascii")))
     if next(rows)[:5] != ["id", "mass", "x", "y", "z"]:
         raise ValueError("unexpected C1 particle columns")
@@ -30,10 +26,14 @@ def csv_particles(body):
 
 
 def independent_modes(edges):
+    import numpy as np
+
     return [np.asarray(band, dtype=np.int64).reshape(-1, 3) for band in independent_mode_groups(edges)]
 
 
 def fourier(positions, masses, box, vectors):
+    import numpy as np
+
     result = np.empty(len(vectors), dtype=np.complex128)
     weights = masses / math.fsum(masses)
     angle = (-math.tau / box) * positions
@@ -45,6 +45,8 @@ def fourier(positions, masses, box, vectors):
 
 
 def compare_power(candidate, reference, box, poisson, policy, limits):
+    import numpy as np
+
     n = len(reference)
     if candidate.shape != reference.shape or n == 0:
         raise ValueError("Fourier comparison needs a shared nonempty mode list")
@@ -56,6 +58,11 @@ def compare_power(candidate, reference, box, poisson, policy, limits):
 
 
 def friends(positions, masses, identifiers, box, linking_ratio):
+    import numpy as np
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+
     linking = linking_ratio * box / len(positions) ** (1.0/3.0)
     pairs = cKDTree(positions, boxsize=box).query_pairs(linking, output_type="ndarray")
     graph = coo_matrix((np.ones(len(pairs), dtype=bool), (pairs[:, 0], pairs[:, 1])),
@@ -71,6 +78,8 @@ def friends(positions, masses, identifiers, box, linking_ratio):
 
 
 def halo_catalog(groups, linking, box, edges):
+    import numpy as np
+
     counts, _ = np.histogram([group["particles"] for group in groups], bins=edges)
     bins = {str(lo): dict(low=lo, high=hi, groups=int(count), density_per_log_mass=float(count)/(box**3*math.log(hi/lo)))
             for lo, hi, count in zip(edges, edges[1:], counts)}
@@ -81,6 +90,9 @@ def halo_catalog(groups, linking, box, edges):
 def particles_for_epoch(root, selection, protocol, epoch_index, expected):
     report = json.loads((root / (selection + ".json")).read_bytes())
     observed = report["record"]
+    if (type(epoch_index) is not int or not 1 <= epoch_index <= len(protocol["scale_factors"])
+            or len(observed["snapshots"]) != len(protocol["scale_factors"])):
+        raise ValueError("wrong matched snapshot inventory")
     row = observed["snapshots"][epoch_index - 1]
     body = (root / (selection + ".gz")).read_bytes()
     raw = gzip.decompress(body)
@@ -93,6 +105,9 @@ def particles_for_epoch(root, selection, protocol, epoch_index, expected):
         raise ValueError("wrong physical run or exact snapshot body")
     box = protocol["box_length_mpc_over_h"]
     if row["format"] == "gadget4-hdf5" and observed["selection"]["engine"] == "gadget":
+        import h5py
+        import numpy as np
+
         with h5py.File(io.BytesIO(raw), "r") as native:
             head = native["Header"].attrs
             commit = head["Git_commit"]
@@ -114,6 +129,8 @@ def particles_for_epoch(root, selection, protocol, epoch_index, expected):
 
 
 def ordered_positions(ids, masses, positions, box, expected):
+    import numpy as np
+
     order = np.argsort(ids)
     if (not np.array_equal(ids[order], expected[0]) or not np.array_equal(masses[order], expected[1])
             or positions.shape != (len(ids), 3) or not np.isfinite(positions).all()
@@ -128,9 +145,96 @@ def review_selection(protocol, scope):
         selections = {name: selection for name, selection in selections.items() if selection["engine"] == "rust"}
     elif scope != "matched":
         raise ValueError("unrecognized C1 reviewer scope")
-    comparisons = {name: pair for name, pair in protocol["power"]["comparisons"].items()
-                   if pair["candidate"] in selections and pair["reference"] in selections}
+    comparisons = {}
+    for name, pair in protocol["power"]["comparisons"].items():
+        a, b = pair["candidate"], pair["reference"]
+        if a == b or a not in protocol["selections"] or b not in protocol["selections"]:
+            raise ValueError("missing or identical endpoints for " + name)
+        if a in selections and b in selections:
+            comparisons[name] = pair
+    if not comparisons:
+        raise ValueError("empty comparison inventory")
     return selections, comparisons
+
+
+# The 32³ coarse ladder is diagnostic. All other registered pairs have gates.
+GATES = {"rust_time": (.01, .999), "rust_mesh": (.03, .99), "matched": (.05, .98),
+         "gadget_time": (.01, .999), "gadget_force": (.01, .999)}
+EPOCHS = [0.3535533905932738, 0.5946035575013605, 1.0]
+
+
+def review_inventory(protocol, manifest):
+    """Validate the directed roles and pins before opening any native snapshot."""
+    scope = manifest.get("scope", "matched")
+    selections, comparisons = review_selection(protocol, scope)
+    index = manifest["epoch_index"]
+    if type(index) is not int or not 1 <= index <= 3 or protocol["scale_factors"] != EPOCHS:
+        raise ValueError("wrong matched epoch inventory")
+    power, halo = protocol["power"], protocol["haloes"]
+    side = {"openmhd-c1-box32-validation-v1": 32,
+            "openmhd-c1-box64-matched-validation-v1": 64}.get(protocol.get("schema"))
+    if side is None or protocol["particles"] != side**3:
+        raise ValueError("unknown matched box inventory")
+    edges = [1, 2, 4, 6, 8] if side == 32 else [2, 4, 8, 12, 16]
+    if (power["mode_edges"] != edges or any(type(n) is not int for n in power["mode_edges"])
+            or power["min_independent_modes"] != 12 or power["min_reference_to_poisson_ratio"] != 4
+            or halo["comparison_scale_factor"] != EPOCHS[-1]
+            or halo["count_edges"] != [64, 128, 256, 512, 1024, 2048, 4096, side**3+1]
+            or halo["required_bin_lower_edges"] != [128, 256]
+            or halo["linking_length_over_spacing"] != .2 or halo["min_reference_groups_per_bin"] != 20
+            or halo["min_radius_in_fine_mesh_cells"] != 2 or halo["count_relative_tolerance"] != .15):
+        raise ValueError("wrong registered power shells or halo bins")
+
+    fine = halo.get("finest_rust_selection", "rust128-half")
+    if side == 32 and fine == "rust128-half":
+        rust = {"rust32": 32, "rust64": 64, "rust128": 128, fine: 128}
+        pairs = {"rust_coarse": ("rust32", "rust64"), "rust_mesh": ("rust64", "rust128"),
+                 "rust_time": ("rust128", fine)}
+    elif side == 64 and fine == "rust512-half":
+        rust = {"rust256": 256, "rust512": 512, fine: 512}
+        pairs = {"rust_mesh": ("rust256", "rust512"), "rust_time": ("rust512", fine)}
+    elif side == 64 and fine == "adaptive512-fine":
+        # The original adaptive template holds eta fixed across the mesh pair.
+        rust = {"adaptive256-fine": 256, "adaptive512": 512, fine: 512}
+        pairs = {"rust_mesh": ("adaptive256-fine", fine), "rust_time": ("adaptive512", fine)}
+    else:
+        raise ValueError("wrong finest Rust selection")
+    gadget = set()
+    if scope == "matched":
+        gadget = {"gadget-base", "gadget-time", "gadget-force"}
+        pairs.update(gadget_time=("gadget-base", "gadget-time"),
+                     gadget_force=("gadget-time", "gadget-force"), matched=(fine, "gadget-force"))
+    if (set(selections) != set(rust) | gadget or set(comparisons) != set(pairs)
+            or any(selections[k]["engine"] != "rust" or selections[k]["mesh"] != mesh
+                   for k, mesh in rust.items())
+            or any(selections[k]["engine"] != "gadget" for k in gadget)):
+        raise ValueError("wrong matched selections or comparisons")
+    for name, endpoints in pairs.items():
+        pair = comparisons[name]
+        limits = pair.get("relative_power_limit"), pair.get("coherence_min")
+        if (pair["candidate"], pair["reference"]) != endpoints or limits != GATES.get(name, (None, None)):
+            raise ValueError("wrong directed comparison or limits for " + name)
+    required = {"validation.json", "particles.csv.gz"}
+    required.update(k + suffix for k in selections for suffix in (".gz", ".json"))
+    inputs = manifest["inputs"]
+    if not isinstance(inputs, dict) or not required.issubset(inputs):
+        raise ValueError("missing protocol, initial catalogue or selected snapshot pins")
+    return selections, comparisons
+
+
+def review_decisions(scope, powers, halo_tests, final):
+    """Check each required shell and bin explicitly, even for Rust-only reviews."""
+    gated = set(GATES) if scope == "matched" else {"rust_mesh", "rust_time"}
+    if not gated.issubset(powers) or any(len(rows) != 4 for rows in powers.values()):
+        raise ValueError("incomplete power checks")
+    power_pass = all(row["passed"] is True for name in gated for row in powers[name])
+    if not final:
+        return power_pass, None
+    required = {"rust_time", "matched", "gadget_time"} if scope == "matched" else {"rust_time"}
+    if (not isinstance(halo_tests, dict) or set(halo_tests) != required
+            or any(set(rows) != {"128", "256"} for rows in halo_tests.values())):
+        raise ValueError("incomplete final halo checks")
+    return power_pass, all(row["passed"] is True for rows in halo_tests.values() for row in rows.values())
 
 
 def review(root, load_particles=particles_for_epoch):
@@ -138,10 +242,12 @@ def review(root, load_particles=particles_for_epoch):
     manifest = json.loads((root / "review-input.json").read_bytes())
     epoch_index = manifest["epoch_index"]
     scope = manifest.get("scope", "matched")
-    selections, comparisons = review_selection(protocol, scope)
+    selections, comparisons = review_inventory(protocol, manifest)
     for path, digest in manifest["inputs"].items():
         if pin((root / path).read_bytes())["sha256"] != digest:
             raise ValueError("wrong retained input " + path)
+    import numpy as np
+
     body = gzip.decompress((root / "particles.csv.gz").read_bytes())
     initial_ids, masses, _ = csv_particles(body)
     if (pin(body)["sha256"] != protocol["initial_csv_sha256"] or len(initial_ids) != protocol["particles"]
@@ -169,15 +275,14 @@ def review(root, load_particles=particles_for_epoch):
     powers = {label: [compare_power(c, r, box, poisson, power_policy, pair)
                       for c, r in zip(spectra[pair["candidate"]], spectra[pair["reference"]])]
               for label, pair in comparisons.items()}
-    power_pass = all(row["passed"] for name, pair in comparisons.items()
-                     if "relative_power_limit" in pair for row in powers[name])
     scale_factor = protocol["scale_factors"][epoch_index-1]
-    halo_tests, halo_pass = None, None
-    if scale_factor == halo_policy["comparison_scale_factor"]:
+    final = scale_factor == halo_policy["comparison_scale_factor"]
+    halo_tests = None
+    if final:
         halo_tests = {label: compare_halo_bins(haloes[comparisons[label]["candidate"]],
                                              haloes[comparisons[label]["reference"]], protocol)
                       for label in ("gadget_time", "rust_time", "matched") if label in comparisons}
-        halo_pass = all(row["passed"] for comparison in halo_tests.values() for row in comparison.values())
+    power_pass, halo_pass = review_decisions(scope, powers, halo_tests, final)
     return dict(schema="openmhd-c1-matched-epoch-review-v1", input=manifest, scale_factor=scale_factor,
                 receipts=receipts, poisson_power=float(poisson), powers=powers, haloes=haloes,
                 halo_tests=halo_tests, power_passed=power_pass, haloes_passed=halo_pass, scope=scope)

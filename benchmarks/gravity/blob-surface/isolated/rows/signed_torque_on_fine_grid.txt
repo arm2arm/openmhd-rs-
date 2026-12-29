@@ -1,0 +1,6 @@
+test_signed_torque_on_fine_grid (__main__.SpinGrid.test_signed_torque_on_fine_grid) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+OK

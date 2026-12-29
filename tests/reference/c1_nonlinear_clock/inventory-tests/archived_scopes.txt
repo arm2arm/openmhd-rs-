@@ -1,0 +1,6 @@
+test_archived_scopes (test_review_inventory.ReviewInventory.test_archived_scopes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+OK

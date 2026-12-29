@@ -1,0 +1,6 @@
+test_corrupt_exchange (__main__.Common.test_corrupt_exchange) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

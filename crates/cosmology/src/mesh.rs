@@ -3,7 +3,8 @@ mod interlace;
 mod slabs;
 mod volume;
 use crate::{
-    ComovingParticle, Error, Multipole, ShortForces, Vec3, finite_vector, positive,
+    ComovingParticle, ComovingSystem, Error, FlatLambdaCdm, Multipole, ShortForces, Vec3,
+    finite_vector, positive,
     split::{
         GaussianSplit, ShortRange,
         tree::{self, Opening},
@@ -19,7 +20,8 @@ use std::{f64::consts::PI, sync::Arc};
 pub use volume::{
     CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, RemapReport,
     ShortCross, ShortGas, SlabKicks, TreePmKick, TreePmKicks, VolumeCic, VolumeEnergy,
-    VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins, VolumeShort, VolumeTreePm,
+    VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins, VolumeShort, VolumeStreamWork,
+    VolumeTreePm,
 };
 
 // Transpose eight neighbouring lines at a time for contiguous grid access.
@@ -109,12 +111,37 @@ impl ParticleMesh {
     /// Use a Gaussian-filtered, CIC-compensated mesh with a periodic local
     /// correction. Softening is a comoving Plummer-equivalent spline length.
     pub fn gaussian_split(side: usize, box_length: f64, softening: f64) -> Result<Self, Error> {
-        Self::with_split(side, box_length, softening, Assignment::Cic)
+        Self::with_split(side, box_length, softening, Assignment::Cic, None)
     }
 
     /// Use the same Gaussian split with matched triangular-shaped-cloud weights.
     pub fn gaussian_split_tsc(side: usize, box_length: f64, softening: f64) -> Result<Self, Error> {
-        Self::with_split(side, box_length, softening, Assignment::Tsc)
+        Self::with_split(side, box_length, softening, Assignment::Tsc, None)
+    }
+
+    /// One instantaneous direct TSC force measurement with Gaussian filter
+    /// exp[-(k r_s)²]. The comoving r_s must span at least 1.5 cells. The
+    /// larger of 8 r_s and 2.8 softening must fit inside the periodic half-box.
+    /// Return the ID-sorted, wrapped catalogue with its matching accelerations.
+    /// The diagnostic mesh is never exposed for stepping or restart.
+    pub fn initial_tsc_forces(
+        side: usize,
+        box_length: f64,
+        softening: f64,
+        smoothing: f64,
+        background: FlatLambdaCdm,
+        scale_factor: f64,
+        particles: Vec<ComovingParticle>,
+    ) -> Result<(Vec<ComovingParticle>, Vec<Vec3>), Error> {
+        let mesh = Self::with_split(
+            side,
+            box_length,
+            softening,
+            Assignment::Tsc,
+            Some(smoothing),
+        )?;
+        let initial = ComovingSystem::new(background, mesh, scale_factor, particles)?;
+        Ok((initial.particles, initial.force))
     }
 
     fn with_split(
@@ -122,19 +149,19 @@ impl ParticleMesh {
         box_length: f64,
         softening: f64,
         assignment: Assignment,
+        smoothing: Option<f64>,
     ) -> Result<Self, Error> {
         let mut mesh = Self::new(side, box_length)?;
         let power = match assignment {
             Assignment::Cic => 4,
             Assignment::Tsc => 6,
         };
-        mesh.split = Some(GaussianSplit::new(
-            &mesh.wave_numbers,
-            mesh.cell_width,
-            box_length,
-            softening,
-            power,
-        )?);
+        let waves = &mesh.wave_numbers;
+        let dx = mesh.cell_width;
+        mesh.split = Some(match smoothing {
+            Some(r) => GaussianSplit::at_length(waves, dx, box_length, softening, power, r)?,
+            None => GaussianSplit::new(waves, dx, box_length, softening, power)?,
+        });
         mesh.assignment = assignment;
         Ok(mesh)
     }
@@ -321,6 +348,14 @@ impl ParticleMesh {
         )
     }
 
+    fn force_scale(&self, gravitational_constant: f64) -> Result<f64, Error> {
+        let volume = self.box_length.powi(3);
+        positive(
+            4.0 * PI * gravitational_constant / volume,
+            "Fourier force scale",
+        )
+    }
+
     // Both representations share the same transform and transpose gather.
     // Point-only calls keep their array stencils, with no per-point allocations.
     fn assigned_forces<S: AsRef<[(usize, f64)]> + Sync>(
@@ -330,11 +365,7 @@ impl ParticleMesh {
         gravitational_constant: f64,
         transfer: interlace::Transfer<'_>,
     ) -> Result<Vec<Vec3>, Error> {
-        let volume = self.box_length.powi(3);
-        let coefficient = positive(
-            4.0 * PI * gravitational_constant / volume,
-            "Fourier force scale",
-        )?;
+        let coefficient = self.force_scale(gravitational_constant)?;
         let zero = Complex64::new(0.0, 0.0);
         let mut mass = allocate(self.cells, zero)?;
         let extra = |i: usize| {
@@ -345,6 +376,38 @@ impl ParticleMesh {
         for (i, (m, stencil)) in masses.zip(stencils).enumerate() {
             interlace::deposit(&mut mass, m, stencil.as_ref(), extra(i));
         }
+        let mut long_range = allocate(stencils.len(), [0.0; 3])?;
+        self.deposited_force_axes(mass, coefficient, &transfer, |axis, work| {
+            let gather = |(i, (force, stencil)): (usize, (&mut Vec3, &S))| {
+                force[axis] = interlace::gather(work, stencil.as_ref(), extra(i));
+            };
+            if mhd_parallel::team_size() > 1 {
+                long_range
+                    .par_iter_mut()
+                    .zip(stencils)
+                    .enumerate()
+                    .for_each(gather);
+            } else {
+                long_range
+                    .iter_mut()
+                    .zip(stencils)
+                    .enumerate()
+                    .for_each(gather);
+            }
+            Ok(())
+        })?;
+        Ok(long_range)
+    }
+
+    // Consume each component before reusing the inverse transform buffer.
+    fn deposited_force_axes(
+        &self,
+        mut mass: Vec<Complex64>,
+        coefficient: f64,
+        transfer: &interlace::Transfer<'_>,
+        mut gather: impl FnMut(usize, &[Complex64]) -> Result<(), Error>,
+    ) -> Result<(), Error> {
+        let zero = Complex64::new(0.0, 0.0);
         if mass.iter().any(|m| !m.re.is_finite() || !m.im.is_finite()) {
             return Err(Error::Nonrepresentable("deposited mesh mass"));
         }
@@ -376,7 +439,6 @@ impl ParticleMesh {
         }
 
         let mut work = allocate(self.cells, zero)?;
-        let mut long_range = allocate(stencils.len(), [0.0; 3])?;
         let dimensions = if self.planar { 2 } else { 3 };
         for axis in 0..dimensions {
             self.spectral_force(&mass, &mut work, axis, coefficient);
@@ -391,27 +453,9 @@ impl ParticleMesh {
                 &mut scratch,
                 &mut tile,
             );
-            // Gather while this inverse transform is still in the work buffer.
-            // Every particle component sees its stencil in the same order.
-            let gather = |(i, (force, stencil)): (usize, (&mut Vec3, &S))| {
-                force[axis] = interlace::gather(&work, stencil.as_ref(), extra(i));
-            };
-            if mhd_parallel::team_size() > 1 {
-                long_range
-                    .par_iter_mut()
-                    .zip(stencils)
-                    .enumerate()
-                    .for_each(gather);
-            } else {
-                long_range
-                    .iter_mut()
-                    .zip(stencils)
-                    .enumerate()
-                    .for_each(gather);
-            }
+            gather(axis, &work)?;
         }
-
-        Ok(long_range)
+        Ok(())
     }
 
     pub(crate) fn short_range(

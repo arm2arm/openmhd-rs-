@@ -1,0 +1,6 @@
+test_mesh_halo_is_diagnostic (__main__.AdaptiveComparison.test_mesh_halo_is_diagnostic) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

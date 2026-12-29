@@ -1,0 +1,6 @@
+test_picture_times (__main__.Sampling.test_picture_times) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

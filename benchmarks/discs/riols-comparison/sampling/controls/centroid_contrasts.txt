@@ -1,0 +1,6 @@
+test_centroid_contrasts (__main__.Sampling.test_centroid_contrasts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

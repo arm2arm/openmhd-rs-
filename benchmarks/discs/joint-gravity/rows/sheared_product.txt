@@ -1,0 +1,7 @@
+
+running 1 test
+test sheared_product ... JOINT 0 0.25 true 16 2.304392854772e-2 3.526128360733e-2 3.348351045142e-2 4.365113858349e-2 6.001176733213e-16
+JOINT 0 0.25 true 32 5.988652202058e-3 9.252106934645e-3 8.791198388658e-3 1.136209061272e-2 6.242501211011e-16
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.87s

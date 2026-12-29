@@ -303,7 +303,7 @@ A general three-component 2D test no longer inherits the single-Az simplificatio
 
 **P, p. 17, Eqs. (93)-(95):** an optional initial-field inversion solves `laplacian(A)=-curl(B_star)` with matched discrete gradient/divergence operators using BiCGSTAB. The scalar in Helmholtz decomposition (93) is not automatically the evolved cleaning state. **D/U:** separate the periodic mean first, fix the periodic Poisson nullspace and specify residual tolerances; unstructured discrete curl/divergence compositions do not automatically reproduce continuum identities. **E:** start from analytic periodic A and explicit mean_B instead of implementing this solve.
 
-**P, pp. 36-37, Appendix A:** cosmological variables and (A1)-(A6) were read; they are outside M0/M1 implementation scope. They must receive a separate derivation/review before use, including their printed scale factors and pressure conventions. No cosmological factors enter this Newtonian specification.
+**P, pp. 36-37, Appendix A:** cosmological variables and (A1)-(A6) were read; they are outside M0/M1 implementation scope. The [C2 derivation and checks](../benchmarks/cosmology/magnetic-expansion/CONVENTIONS.md) compare the printed pressure, flux and source factors with the independently implemented convention. Nonzero cosmological cleaning and the authors’ precise implementation remain unresolved. No cosmological factors enter this Newtonian specification.
 
 ## Equation-to-code and operator-test map
 

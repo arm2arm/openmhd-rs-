@@ -1,0 +1,6 @@
+test_crossed_bias_paths (__main__.Screen.test_crossed_bias_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

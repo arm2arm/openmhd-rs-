@@ -1,0 +1,6 @@
+test_damaged_input (__main__.Profiles.test_damaged_input) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

@@ -1,0 +1,1717 @@
+{
+  "binaries": {
+    "gas-blob": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+    "gas-blob-tests": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+  },
+  "build_job": "612874",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "37f04ba34a9713877fd9e3a609aed356a75b8594",
+  "runs": {
+    "budget": {
+      "archived_sha256": "9ade32054e97685ef2096b9943209b425e5781f30f96ccd0e87918bcb6aef62d",
+      "args": [
+        "python3",
+        "-B",
+        "test_field.py",
+        "Field.test_budget",
+        "-v"
+      ],
+      "command_sha256": "13182918779e002e726f27d94cc48cb642206e292478ae5d0c4c259aa904d485",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:40 AM UTC 2026",
+      "group": "cld27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_field.py": "815393b6544b934834f5f9ff42c9d0839414e8053f0f958cdd558b287ddb152d"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27p-budget.1",
+      "output_sha256": "9ade32054e97685ef2096b9943209b425e5781f30f96ccd0e87918bcb6aef62d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "clock_and_kick_scaling": {
+      "archived_sha256": "a2e2b6937283d4e9ca8a4048634f468ae51f5df0fbac177d337ab758ed1ffead",
+      "args": [
+        "python3",
+        "-B",
+        "test_spin_grid.py",
+        "SpinGrid.test_clock_and_kick_scaling",
+        "-v"
+      ],
+      "command_sha256": "10e15393b2995302315d6c2f5f19d39fddfa92d67a82658643d314c55eccfc2d",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:13 AM UTC 2026",
+      "group": "cld27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_spin_grid.py": "f4772799f287aaad9d69e8847a4182e9fe067f36cfafd859e5ea090802d6ec22"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27w-clock-and-kick-scaling.1",
+      "output_sha256": "a2e2b6937283d4e9ca8a4048634f468ae51f5df0fbac177d337ab758ed1ffead",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:13 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "face_and_internal_lever_arm_are_both_needed": {
+      "archived_sha256": "62c5a1692db997c6b62b1fe5c91c98817e919f82889a15b38e2c1151dda2bb40",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_face_and_internal_lever_arm_are_both_needed",
+        "-v"
+      ],
+      "command_sha256": "ec6becb0d8be137c5c47f6d0c7c4b009902256f8c029c241d085401cf4d61988",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:18 AM UTC 2026",
+      "group": "cld27u",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27u-face-and-internal-lever-arm-are-both-needed.1",
+      "output_sha256": "62c5a1692db997c6b62b1fe5c91c98817e919f82889a15b38e2c1151dda2bb40",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:18 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "face_rejects_bad_quadrature_or_gross_exposure": {
+      "archived_sha256": "8a81d6c14329b9e8655f1f15dd632ea1e05e1dd1b8728129899ef2d02685feee",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_face_rejects_bad_quadrature_or_gross_exposure",
+        "-v"
+      ],
+      "command_sha256": "5e037837e16ca6556ddd081bb9cc78e248231a8f8582c265c264dbac1cf6ea66",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:25 AM UTC 2026",
+      "group": "cld27u",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27u-face-rejects-bad-quadrature-or-gross-exposure.1",
+      "output_sha256": "8a81d6c14329b9e8655f1f15dd632ea1e05e1dd1b8728129899ef2d02685feee",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:25 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "fixed_mhd_impulse_preserves_field_pressure_and_restart": {
+      "archived_sha256": "4c640aeed622c71d18f3c18c20c6f083e0d12b163987ff01cba3193438466f30",
+      "args": [
+        "./solver",
+        "tests::fixed_mhd_impulse_preserves_field_pressure_and_restart",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "8b267c56eab3ebdbcba5ca48336447093aee6f32f813d70aa3383ca94381ee44",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:44 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-fixed-mhd-impulse-preserves-field-pressure-and-restart.1",
+      "output_sha256": "7de17416e95368a145cbd8a95e327ed55b544727713bde2b684d689cba6dda28",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "fixed_volumes_and_sphere": {
+      "archived_sha256": "f915187f5be51d3b1eebd786c687bd06ae4bbec306c2176bba6e35846c5d1380",
+      "args": [
+        "python3",
+        "-B",
+        "test_spin_grid.py",
+        "SpinGrid.test_fixed_volumes_and_sphere",
+        "-v"
+      ],
+      "command_sha256": "226da103dac7b774804a7a116440b92f53e0a618d3c7df5819e621cf515a5d6b",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:33 AM UTC 2026",
+      "group": "cld27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_spin_grid.py": "f4772799f287aaad9d69e8847a4182e9fe067f36cfafd859e5ea090802d6ec22"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27w-fixed-volumes-and-sphere.1",
+      "output_sha256": "f915187f5be51d3b1eebd786c687bd06ae4bbec306c2176bba6e35846c5d1380",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "frames": {
+      "archived_sha256": "2f0a57ec2ca56d836fa5a33fde312097834f78ccc1e65897b03685c037853087",
+      "args": [
+        "python3",
+        "-B",
+        "test_field.py",
+        "Field.test_frames",
+        "-v"
+      ],
+      "command_sha256": "34238c19d205d81d2e88ae940228e2748aac3e83cb0f56596ae27ec6b3e019f3",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:48 AM UTC 2026",
+      "group": "cld27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_field.py": "815393b6544b934834f5f9ff42c9d0839414e8053f0f958cdd558b287ddb152d"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27p-frames.1",
+      "output_sha256": "2f0a57ec2ca56d836fa5a33fde312097834f78ccc1e65897b03685c037853087",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "gas_kick_is_atomic_and_preserves_thermal_state": {
+      "archived_sha256": "1e7c6ea82d2ed16ff51276e7beb7caee18fad0a7744515e0905133387e4d9952",
+      "args": [
+        "./solver",
+        "tests::gas_kick_is_atomic_and_preserves_thermal_state",
+        "--exact",
+        "--nocapture",
+        "--ignored"
+      ],
+      "command_sha256": "73c11061b79349d8a4ae1d712ddf683a581c7e5b36343b7444cb0280a3b262f3",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:55 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-gas-kick-is-atomic-and-preserves-thermal-state.1",
+      "output_sha256": "93bb3e2ffeb14765123aba4dd088f41dfd6e74f3aaaabe6d47ad8959e9c5a6c2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:54 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "grid_control_rejections": {
+      "archived_sha256": "138134d1d59a0ba7d38b7991fbbe74741e9a0af20004ac7a90ad4739eb2da271",
+      "args": [
+        "python3",
+        "-B",
+        "test_spin_grid.py",
+        "SpinGrid.test_grid_control_rejections",
+        "-v"
+      ],
+      "command_sha256": "b15562ddb499e8c06d71c59f45cdc78dfbf3c56ff0d18a8288def92e895ca111",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:15 AM UTC 2026",
+      "group": "cld27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_spin_grid.py": "f4772799f287aaad9d69e8847a4182e9fe067f36cfafd859e5ea090802d6ec22"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27w-grid-control-rejections.1",
+      "output_sha256": "138134d1d59a0ba7d38b7991fbbe74741e9a0af20004ac7a90ad4739eb2da271",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:15 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-16-minus-control": {
+      "archived_sha256": "910788929c2f5dc5a0b06b2abb779a2064c31e6ff0165bc9f42f0adf6f7e7b65",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-grid minus-control 16 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py --guide minus-control 16 32 solver.txt record.faces"
+      ],
+      "command_sha256": "969af579532ec92b9a75b8c517a260a2391446383f92e48b3aba5149daffebf5",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:29:22 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-guide-16-minus-control.1",
+      "output_sha256": "910788929c2f5dc5a0b06b2abb779a2064c31e6ff0165bc9f42f0adf6f7e7b65",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:29:07 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-16-minus-gravity": {
+      "archived_sha256": "467082c7906ebf0109fe367c6bf4a1d3738db9fed9e4ea4b649c762b718e5a1f",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-grid minus-gravity 16 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py --guide minus-gravity 16 32 solver.txt record.faces"
+      ],
+      "command_sha256": "b2d8273d67bfdc33bd499c8b926c595f1304489338db9355b85f72baff7ce56d",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:28:43 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-guide-16-minus-gravity.1",
+      "output_sha256": "467082c7906ebf0109fe367c6bf4a1d3738db9fed9e4ea4b649c762b718e5a1f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:28:24 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-16-plus-control": {
+      "archived_sha256": "1f617ba14ad3b00912146621262774c6824c1dd6f93b7f9248277f1bd27f3c8d",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-grid plus-control 16 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py --guide plus-control 16 32 solver.txt record.faces"
+      ],
+      "command_sha256": "e17cb1e3b5b1734505706ca2b7ae0227e2bff2cd0f9388e1f689ac4886e5ab0d",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:28:59 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-guide-16-plus-control.1",
+      "output_sha256": "1f617ba14ad3b00912146621262774c6824c1dd6f93b7f9248277f1bd27f3c8d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:28:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-16-plus-gravity": {
+      "archived_sha256": "18b958200bbd3397d7af5366f2f9d7e3b90eb1fe92e8ed469d805c05c4e3b9aa",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-grid plus-gravity 16 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py --guide plus-gravity 16 32 solver.txt record.faces"
+      ],
+      "command_sha256": "02d40a108a3ed9bbdb9903a69c229c48ce42d22a0d83673f788fc1bc9bac097c",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:28:53 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-guide-16-plus-gravity.1",
+      "output_sha256": "18b958200bbd3397d7af5366f2f9d7e3b90eb1fe92e8ed469d805c05c4e3b9aa",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:28:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-8-minus-control": {
+      "archived_sha256": "061d38f6ed8d7eec257a905096e11ac3f4e634f5e36eefb8e6040a0f21d4fddd",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-grid minus-control 8 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py --guide minus-control 8 32 solver.txt record.faces"
+      ],
+      "command_sha256": "615df3268aa4195cec8c981ede6ac217a7ca0b01da8d3fa4091371376a73f5e3",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:28:32 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-guide-8-minus-control.1",
+      "output_sha256": "061d38f6ed8d7eec257a905096e11ac3f4e634f5e36eefb8e6040a0f21d4fddd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:28:30 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-8-minus-gravity": {
+      "archived_sha256": "f03d4f355dc8c002080e90a41ae4ea425a06786cee9c8d0ed60f3758672e7b7a",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-grid minus-gravity 8 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py --guide minus-gravity 8 32 solver.txt record.faces"
+      ],
+      "command_sha256": "a450ff98c70008193d71041ae98302f80a49ad91c0baf9b2f0a1e9f67e67a4c9",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:29:11 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-guide-8-minus-gravity.1",
+      "output_sha256": "f03d4f355dc8c002080e90a41ae4ea425a06786cee9c8d0ed60f3758672e7b7a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:29:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-8-plus-control": {
+      "archived_sha256": "d035ccc4572a0ec12e70aba336460f3355a9c3a135c7c047dbd27fcf0ef05f7c",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-grid plus-control 8 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py --guide plus-control 8 32 solver.txt record.faces"
+      ],
+      "command_sha256": "1fcd5aa420e0b498d5223cefdc37661c8b9f0c539e6010e00159e9815c99f2c2",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:28:44 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-guide-8-plus-control.1",
+      "output_sha256": "d035ccc4572a0ec12e70aba336460f3355a9c3a135c7c047dbd27fcf0ef05f7c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:28:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-8-plus-gravity": {
+      "archived_sha256": "9a88d9239f92251596ad96444f1eb981869e51360e725bd1064aca11465a8ee4",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-grid plus-gravity 8 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py --guide plus-gravity 8 32 solver.txt record.faces"
+      ],
+      "command_sha256": "836e772505efb0f57851c515005a58cf1674ea82d984cb0eb912aa0bcdafdb21",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:28:34 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-guide-8-plus-gravity.1",
+      "output_sha256": "9a88d9239f92251596ad96444f1eb981869e51360e725bd1064aca11465a8ee4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:28:32 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "initial_frame_records_every_cell_and_its_density": {
+      "archived_sha256": "1b1f872d9cb57129529982f7fc25336b40fa6a5ef57f8eb242dea32b88260ef9",
+      "args": [
+        "./solver",
+        "tests::initial_frame_records_every_cell_and_its_density",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9c26295e9cdc85aae35d819c06780624a457cbcaeb25aee1de3787fa9353979a",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:36 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-initial-frame-records-every-cell-and-its-density.1",
+      "output_sha256": "4b1e72e7bd8c7e0b189f0a0250f00a41a94f8c1768d383908ca3abebb5fd4f36",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:36 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "inventory_and_masks": {
+      "archived_sha256": "0c1a2e01d4ad7c484bb938c35a7b26a5c17d714ea720c57e4e1623b3a2cdd2f9",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_inventory_and_masks",
+        "-v"
+      ],
+      "command_sha256": "41ca0832fdd0826a68c11b1e018058120d74cd005490224cea634edc675e3e17",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:38 AM UTC 2026",
+      "group": "cld27u",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27u-inventory-and-masks.1",
+      "output_sha256": "0c1a2e01d4ad7c484bb938c35a7b26a5c17d714ea720c57e4e1623b3a2cdd2f9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "ledger_preserves_the_kicked_magnetic_step": {
+      "archived_sha256": "e0c338cfab986c960c2c880533ad6479045d1694b979e2177e90c86fac4a7b6f",
+      "args": [
+        "./solver",
+        "surface::tests::ledger_preserves_the_kicked_magnetic_step",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3d4462844c9e8476bd639843b0a8ce70e6b1dfcc092358b1b80cad5b9db6f841",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:53 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-ledger-preserves-the-kicked-magnetic-step.1",
+      "output_sha256": "fe5f3b217b92733d61dc0351b2996a5d3f4d08d03c68050b6dd140696ba00280",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:53 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "legacy_default_geometry_and_seed": {
+      "archived_sha256": "c809dfa9bbeba2aa8cb294a357a29eb0fdc91f71739bb5d56db194b6cfecee62",
+      "args": [
+        "python3",
+        "-B",
+        "test_spin_grid.py",
+        "SpinGrid.test_legacy_default_geometry_and_seed",
+        "-v"
+      ],
+      "command_sha256": "5dc851e52e3e1d86640a52500f8f6f13ab8e8339278badc0f0e80de9e0d749c3",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:31 AM UTC 2026",
+      "group": "cld27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_spin_grid.py": "f4772799f287aaad9d69e8847a4182e9fe067f36cfafd859e5ea090802d6ec22"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27w-legacy-default-geometry-and-seed.1",
+      "output_sha256": "c809dfa9bbeba2aa8cb294a357a29eb0fdc91f71739bb5d56db194b6cfecee62",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "mass_reversal": {
+      "archived_sha256": "f4a3af8d12468b5e4a28f788aca751ccd7afed1faefd9418a27990fc26a7a159",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_mass_reversal",
+        "-v"
+      ],
+      "command_sha256": "98e1d3baa3aa274146effb2fa60b8b6705379b51cb49259d86fd50d70dff4a72",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:27 AM UTC 2026",
+      "group": "cld27u",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27u-mass-reversal.1",
+      "output_sha256": "f4a3af8d12468b5e4a28f788aca751ccd7afed1faefd9418a27990fc26a7a159",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:27 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "output": {
+      "archived_sha256": "6db1dbfea169d886d92fef03dcecb79f6b3edcb6e845d35a6fb1e776d1fd863d",
+      "args": [
+        "python3",
+        "-B",
+        "test_field.py",
+        "Field.test_output",
+        "-v"
+      ],
+      "command_sha256": "d73cf26002bc496e6ee7b50ed9be8c218e371365c2d6f4e245bae4c23dd3bab9",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:38 AM UTC 2026",
+      "group": "cld27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_field.py": "815393b6544b934834f5f9ff42c9d0839414e8053f0f958cdd558b287ddb152d"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27p-output.1",
+      "output_sha256": "6db1dbfea169d886d92fef03dcecb79f6b3edcb6e845d35a6fb1e776d1fd863d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:38 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "pair": {
+      "archived_sha256": "49046726c22814d77a8dd1fb9015d16f05421bf180371d5b34e31f9ad0948ba6",
+      "args": [
+        "python3",
+        "-B",
+        "test_field.py",
+        "Field.test_pair",
+        "-v"
+      ],
+      "command_sha256": "af088866601a3d05166e8c59307314a212444eba9c130b85a8e8cded82b47915",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:29 AM UTC 2026",
+      "group": "cld27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_field.py": "815393b6544b934834f5f9ff42c9d0839414e8053f0f958cdd558b287ddb152d"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27p-pair.1",
+      "output_sha256": "49046726c22814d77a8dd1fb9015d16f05421bf180371d5b34e31f9ad0948ba6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:28 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "ratio_comparison": {
+      "archived_sha256": "bb68206455d575602834bb60e831cb3f10407ba5ab6e40ebb5901ae93295c642",
+      "args": [
+        "python3",
+        "-B",
+        "test_spin.py",
+        "Spin.test_ratio_comparison",
+        "-v"
+      ],
+      "command_sha256": "c06099eb13adf256f04ff1d8acfb93c141ee935c998fa7345f84859f50a245c3",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:35 AM UTC 2026",
+      "group": "cld27v",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_spin.py": "10f1808def808b9dfa254b522c99310654ad51d1253af7acfc359ca03995ead2"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27v-ratio-comparison.1",
+      "output_sha256": "bb68206455d575602834bb60e831cb3f10407ba5ab6e40ebb5901ae93295c642",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:35 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "record_identity": {
+      "archived_sha256": "dd11a5c50a1b752e8ca2f5e74ecb4e697567f47105d36325fe54f95b88988ffb",
+      "args": [
+        "python3",
+        "-B",
+        "test_contrast.py",
+        "Contrast.test_record_identity",
+        "-v"
+      ],
+      "command_sha256": "c1f9f65a71568254e56125ec4ee97198463ddd67a33aa78bfdd0e0f29e47f240",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:05 AM UTC 2026",
+      "group": "cld27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "contrast.py": "d220bd2cfc6e854dd1372c0270baca5a161b6e6b357a461ba00e141c76f6a89a",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "test_contrast.py": "19e8f274e9cef2e664dad1c672fea2dc131ad4864e08541cf17842632ed188d2"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27q-record-identity.1",
+      "output_sha256": "dd11a5c50a1b752e8ca2f5e74ecb4e697567f47105d36325fe54f95b88988ffb",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reflection_limit": {
+      "archived_sha256": "5c02a2b01813b20a0a27ca1b7258554797f1aaf2d0517e71898805db237bff19",
+      "args": [
+        "python3",
+        "-B",
+        "test_contrast.py",
+        "Contrast.test_reflection_limit",
+        "-v"
+      ],
+      "command_sha256": "77d4ada6cb854c09334563c595bdf81df29e3972cd9f1251f261ef2fa48c0e4c",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:07 AM UTC 2026",
+      "group": "cld27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "contrast.py": "d220bd2cfc6e854dd1372c0270baca5a161b6e6b357a461ba00e141c76f6a89a",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "test_contrast.py": "19e8f274e9cef2e664dad1c672fea2dc131ad4864e08541cf17842632ed188d2"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27q-reflection-limit.1",
+      "output_sha256": "5c02a2b01813b20a0a27ca1b7258554797f1aaf2d0517e71898805db237bff19",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:07 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reject_crossed_pairs": {
+      "archived_sha256": "5a6f9a43c8f623a5d58852b15a6ea2167250421ab00da970a5004ddcd135aa9b",
+      "args": [
+        "python3",
+        "-B",
+        "test_contrast.py",
+        "Contrast.test_reject_crossed_pairs",
+        "-v"
+      ],
+      "command_sha256": "53a30b3e0f92d7c2521d7e1c80e750a0326271ddb1cb2075326fe1397b25ae11",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:09 AM UTC 2026",
+      "group": "cld27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "contrast.py": "d220bd2cfc6e854dd1372c0270baca5a161b6e6b357a461ba00e141c76f6a89a",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "test_contrast.py": "19e8f274e9cef2e664dad1c672fea2dc131ad4864e08541cf17842632ed188d2"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27q-reject-crossed-pairs.1",
+      "output_sha256": "5a6f9a43c8f623a5d58852b15a6ea2167250421ab00da970a5004ddcd135aa9b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:09 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "reject_incomplete_nonfinite_and_mislabelled_data": {
+      "archived_sha256": "55f36e329873579ed881367814638d9fde31b905f40d39dd61f18e7fae344876",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_reject_incomplete_nonfinite_and_mislabelled_data",
+        "-v"
+      ],
+      "command_sha256": "fc1082c2e2434fc35de6c60c920b4a6a4d8cc9cff534b414202198bc86337da1",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:45 AM UTC 2026",
+      "group": "cld27u",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27u-reject-incomplete-nonfinite-and-mislabelled-data.1",
+      "output_sha256": "55f36e329873579ed881367814638d9fde31b905f40d39dd61f18e7fae344876",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:45 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "seed": {
+      "archived_sha256": "f062335d43d3f4e6f1c5393a2671326a7e4d4c7695209aab6cd098e988515c19",
+      "args": [
+        "python3",
+        "-B",
+        "test_field.py",
+        "Field.test_seed",
+        "-v"
+      ],
+      "command_sha256": "76e43ee326506430c5e4f28db9dbc818ebfcfbb88e86e20ac562ae473fa11330",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:44 AM UTC 2026",
+      "group": "cld27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_field.py": "815393b6544b934834f5f9ff42c9d0839414e8053f0f958cdd558b287ddb152d"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27p-seed.1",
+      "output_sha256": "f062335d43d3f4e6f1c5393a2671326a7e4d4c7695209aab6cd098e988515c19",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:44 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_contrasts": {
+      "archived_sha256": "7c39b0477985a62eed2607304af33e780cd840829d3494632badb16750e58c80",
+      "args": [
+        "python3",
+        "-B",
+        "test_contrast.py",
+        "Contrast.test_signed_contrasts",
+        "-v"
+      ],
+      "command_sha256": "cc0f87fc8cb77bbdf02a071c5e74692b42df01548dfbc23d4e56c720465be113",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:23 AM UTC 2026",
+      "group": "cld27q",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "contrast.py": "d220bd2cfc6e854dd1372c0270baca5a161b6e6b357a461ba00e141c76f6a89a",
+        "specific.py": "0f3c80e7c445db7a496b1b7791ac4691e022b7a3e346cc76cacb584c89001790",
+        "test_contrast.py": "19e8f274e9cef2e664dad1c672fea2dc131ad4864e08541cf17842632ed188d2"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27q-signed-contrasts.1",
+      "output_sha256": "7c39b0477985a62eed2607304af33e780cd840829d3494632badb16750e58c80",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_core_and_quiescent_boundary": {
+      "archived_sha256": "cf3f093b2a38786047e2b68bca264f2e6a4e2070860abd865561270e5d73f084",
+      "args": [
+        "python3",
+        "-B",
+        "test_spin.py",
+        "Spin.test_signed_core_and_quiescent_boundary",
+        "-v"
+      ],
+      "command_sha256": "e451a6dc8bc85e385f4c145e9f7fc48bcd01db1501b30f063b151319f10e53ab",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:50 AM UTC 2026",
+      "group": "cld27v",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_spin.py": "10f1808def808b9dfa254b522c99310654ad51d1253af7acfc359ca03995ead2"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27v-signed-core-and-quiescent-boundary.1",
+      "output_sha256": "cf3f093b2a38786047e2b68bca264f2e6a4e2070860abd865561270e5d73f084",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "signed_torque_on_fine_grid": {
+      "archived_sha256": "41b16d9d3259a7def68264ddb1ed234ad77076a01cdb6d391404c33a1aba8c56",
+      "args": [
+        "python3",
+        "-B",
+        "test_spin_grid.py",
+        "SpinGrid.test_signed_torque_on_fine_grid",
+        "-v"
+      ],
+      "command_sha256": "ddf3f8651ea362ce51ef3a89333f4d3317098987dea55ff3b0e8bd25458a37e6",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:03 AM UTC 2026",
+      "group": "cld27w",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_spin_grid.py": "f4772799f287aaad9d69e8847a4182e9fe067f36cfafd859e5ea090802d6ec22"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27w-signed-torque-on-fine-grid.1",
+      "output_sha256": "41b16d9d3259a7def68264ddb1ed234ad77076a01cdb6d391404c33a1aba8c56",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "spin_grid_headers_follow_resolution_and_clock": {
+      "archived_sha256": "e6f9dd0f1dd2f0a521b098eadc89a6caf533db8f590edbc20a0cc70aac5e1045",
+      "args": [
+        "./solver",
+        "surface::tests::spin_grid_headers_follow_resolution_and_clock",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "80a72f8a757b94dd136ddd77779c5f34866f4d14929c367b0b256657d65dc06d",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:49 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-spin-grid-headers-follow-resolution-and-clock.1",
+      "output_sha256": "4ecc7306e97a52caefc7814ba3a2be72107d0f2698a1f5aa878f3980d2446708",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_grid_preserves_legacy_and_fixed_endpoint": {
+      "archived_sha256": "85f21a6330717ed1e474d5df3a5c4b82675a26b998e81d4894ae02b43062ec33",
+      "args": [
+        "./solver",
+        "tests::spin_grid_preserves_legacy_and_fixed_endpoint",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b8964a131619ac4f16dfac9fcdf4e97d122e760389720ce90d92ed6390c4b464",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:40 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-spin-grid-preserves-legacy-and-fixed-endpoint.1",
+      "output_sha256": "76905356bf2193b1c85f21fc3cc8097992924ea19ae136f8db20ca92d52aa58b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:40 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_grid_rejects_invalid_requests": {
+      "archived_sha256": "3e2d6ae5e99dcd24cc948c49a7a7a451b4756ed94951bef33de4367e8b2b52bc",
+      "args": [
+        "./solver",
+        "tests::spin_grid_rejects_invalid_requests",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "ab237d4db52788cddd3a72b5351fe28376b5c84b8eb4f592a0a5ee69c8bd5302",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:20 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-spin-grid-rejects-invalid-requests.1",
+      "output_sha256": "23a4e7e92196ef5cf0e5108f56afe3f87f86b0879a38ed74228dddf7d7f75cc2",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:20 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_headers_keep_legacy_baseline": {
+      "archived_sha256": "7dd1d0d33b32c894d22d9a40f347321aaec57d7750149f81c33896b01141cdf1",
+      "args": [
+        "./solver",
+        "surface::tests::spin_headers_keep_legacy_baseline",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "59d0711181a464d4c1fe96432b471363901f20971aca601354d3f4cecf968cc7",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:46 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-spin-headers-keep-legacy-baseline.1",
+      "output_sha256": "89f027e38329f3f1aacff33882a65036cedd75a39be1a555ee301ef52b07d66c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_pair_preserves_blob_density_pressure_and_guide": {
+      "archived_sha256": "233b43b14c075f45ae9ec6b9032d5d8ece9861f5053168509963ede30c0b2b94",
+      "args": [
+        "./solver",
+        "tests::spin_pair_preserves_blob_density_pressure_and_guide",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "f899d34272548c8f788a4a80a8b10204a4d0c25372e27f1e356133911f437c05",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:42 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-spin-pair-preserves-blob-density-pressure-and-guide.1",
+      "output_sha256": "bd95baac11ef61ae0788bd793a27345f3e3d03540379d68827c8ec4e0286c36b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:42 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_pair_reverses_angular_momentum_without_bulk_motion": {
+      "archived_sha256": "56413d81578fc1442e9ffd6103c625283c9c680d855821889490d8802a208e13",
+      "args": [
+        "./solver",
+        "tests::spin_pair_reverses_angular_momentum_without_bulk_motion",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "d3cb5fb9e75fb1f4a727563a450c197a47da1ac0250a5ac124f09d502eeb6824",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:31 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-spin-pair-reverses-angular-momentum-without-bulk-motion.1",
+      "output_sha256": "4d2ffc9ccba46b8863e7f80989ba6e99afcdeb324254b78b4d408914e46ef09e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:31 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_zero_headers_are_distinct": {
+      "archived_sha256": "60dad759742c759c6b3091dd77edac8fcb671073c20e3068e2c46709775cc1c9",
+      "args": [
+        "./solver",
+        "surface::tests::spin_zero_headers_are_distinct",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "0e1db5e4d7598c72bc978653b7a08287042c98c28afed97878539f8297f40213",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:50 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-spin-zero-headers-are-distinct.1",
+      "output_sha256": "319b4984a3afdecb917122ae69826138d684d054746ce717cfccdbdd8ab6c117",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:50 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_zero_matches_rotating_material": {
+      "archived_sha256": "b0403438a1986e9804ff6aa5347b70804341078d669357508b4cdeb72a42679e",
+      "args": [
+        "./solver",
+        "tests::spin_zero_matches_rotating_material",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "426e1fc5488a8877f3bd81390955c5da90090eac51147a785bb878b40cf4d825",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:27:07 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-spin-zero-matches-rotating-material.1",
+      "output_sha256": "1c9c94fb6cbf2bce826ab80a5db4e7431298347af7f12d3773b7be0c3ca5535d",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:27:06 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "spin_zero_restricts_grid_and_clock": {
+      "archived_sha256": "8e5777609f8418232eb2ab95955cdfadf40dbc3cfa776bd75c50f3b7cc735b19",
+      "args": [
+        "./solver",
+        "tests::spin_zero_restricts_grid_and_clock",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "281dcdb724b70ab3f4340d5015f1a276ee4aad5653e5bb12094edd7c398cd8bb",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:26:26 AM UTC 2026",
+      "group": "cld27t",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "599fe70770d22750b045cc744981ba2f8f9d036152e597d5db7c13fb3fe625ee"
+      },
+      "memory": "2Gi",
+      "name": "om26-cld27t-spin-zero-restricts-grid-and-clock.1",
+      "output_sha256": "4b4d72ed4ddf0f907ad5ba70c0fadaf86afd1fde1269c9fd7069d1ed11dfcdb9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:26:26 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "thermal_closure_and_reversed_seed": {
+      "archived_sha256": "c352d08886ac9852be36581c73906c5804889565f0adad743c77bfe199e41d29",
+      "args": [
+        "python3",
+        "-B",
+        "test_spin.py",
+        "Spin.test_thermal_closure_and_reversed_seed",
+        "-v"
+      ],
+      "command_sha256": "f842268b6f43cbb79148771f8a8c66de83c21fa553114a20e3ae43804864ac89",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:21 AM UTC 2026",
+      "group": "cld27v",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_spin.py": "10f1808def808b9dfa254b522c99310654ad51d1253af7acfc359ca03995ead2"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27v-thermal-closure-and-reversed-seed.1",
+      "output_sha256": "c352d08886ac9852be36581c73906c5804889565f0adad743c77bfe199e41d29",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "work_uses_exterior_velocity_on_each_half_kick": {
+      "archived_sha256": "30d77f7d41be77b1f91e391736eb6bd58f46c2b384c3d4352235f521315d01be",
+      "args": [
+        "python3",
+        "-B",
+        "test_surface.py",
+        "Surface.test_work_uses_exterior_velocity_on_each_half_kick",
+        "-v"
+      ],
+      "command_sha256": "a2241d07e7f4727ffc46b5b4fe80cc1e343e19bfaa1cf4a440ec053de2dc6589",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:24:12 AM UTC 2026",
+      "group": "cld27u",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24",
+        "test_surface.py": "7bd045110ca7f3a8223805ac0a84ed6c010d8beab978994f76df38c2d0eb4488"
+      },
+      "memory": "1Gi",
+      "name": "om26-cld27u-work-uses-exterior-velocity-on-each-half-kick.1",
+      "output_sha256": "30d77f7d41be77b1f91e391736eb6bd58f46c2b384c3d4352235f521315d01be",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:24:12 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-16-minus-control": {
+      "archived_sha256": "45d2c499b7fa4d873e951e13165681833f2903882a75cd6e4a0444e8a50ae493",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-zero minus-control 16 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py minus-control 16 32 solver.txt record.faces"
+      ],
+      "command_sha256": "270f444ab442c2e7ed0cf6f8b95a706c43ace8b239d07fea3222fc15186fe2f5",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:29:27 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-zero-16-minus-control.1",
+      "output_sha256": "45d2c499b7fa4d873e951e13165681833f2903882a75cd6e4a0444e8a50ae493",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:29:14 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-16-minus-gravity": {
+      "archived_sha256": "db8f799ded4472637517c689e7318493e0bc2767300de9e6f1ebf1e48cf8bf5c",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-zero minus-gravity 16 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py minus-gravity 16 32 solver.txt record.faces"
+      ],
+      "command_sha256": "57d9ebf2345a294b76da86eec1ef9e21d691475df742ec8b9bff488f5fccd2c4",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:29:32 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-zero-16-minus-gravity.1",
+      "output_sha256": "db8f799ded4472637517c689e7318493e0bc2767300de9e6f1ebf1e48cf8bf5c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:29:16 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-16-plus-control": {
+      "archived_sha256": "6c722f9beeebd49523444c65d67ed1487322802359748ea86e6d4125870686f8",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-zero plus-control 16 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py plus-control 16 32 solver.txt record.faces"
+      ],
+      "command_sha256": "8c293c94e1e669b5bdc78970597784a8c3ce67c77c735c9550d0c0ba43531030",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:29:24 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-zero-16-plus-control.1",
+      "output_sha256": "6c722f9beeebd49523444c65d67ed1487322802359748ea86e6d4125870686f8",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:29:11 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-16-plus-gravity": {
+      "archived_sha256": "12017845d4e3542b166a65c56ad94d177b488e10c840c49063cb2c8e27e884d0",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-zero plus-gravity 16 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py plus-gravity 16 32 solver.txt record.faces"
+      ],
+      "command_sha256": "e72295f5308a8a8dade22dc32d4a59316de7a8edc607cb9b75d43aa552691e4f",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:29:22 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-zero-16-plus-gravity.1",
+      "output_sha256": "12017845d4e3542b166a65c56ad94d177b488e10c840c49063cb2c8e27e884d0",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:29:05 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-8-minus-control": {
+      "archived_sha256": "e6a3d36147bd51ce93d794e3771d444cc6e6fdd0fc83ade1dc3730aeb83ecb4c",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-zero minus-control 8 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py minus-control 8 32 solver.txt record.faces"
+      ],
+      "command_sha256": "ed8d11cd810d502861d7d6240b31afb2207a5cc7b3073c04bb38c6dbc39f49d5",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:28:57 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-zero-8-minus-control.1",
+      "output_sha256": "e6a3d36147bd51ce93d794e3771d444cc6e6fdd0fc83ade1dc3730aeb83ecb4c",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:28:55 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-8-minus-gravity": {
+      "archived_sha256": "29e637db756a76dbdfbcee78cbb5fb506530294f32466acb7d521dd0bf7fc7ba",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-zero minus-gravity 8 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py minus-gravity 8 32 solver.txt record.faces"
+      ],
+      "command_sha256": "0ed2f80fd5e65b3390e59f29d40d243db592e9d4224aaae3ef133caadfa376b8",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:29:03 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-zero-8-minus-gravity.1",
+      "output_sha256": "29e637db756a76dbdfbcee78cbb5fb506530294f32466acb7d521dd0bf7fc7ba",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:29:01 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-8-plus-control": {
+      "archived_sha256": "d16175493238ffc5007822db0de861a42c8f9fa96af2aaccbcadf4b648479184",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-zero plus-control 8 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py plus-control 8 32 solver.txt record.faces"
+      ],
+      "command_sha256": "4c82b743798f4cab1233733ed0acdca9ce04c0ed8fd41ff676d7454d9e0af209",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:29:20 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-zero-8-plus-control.1",
+      "output_sha256": "d16175493238ffc5007822db0de861a42c8f9fa96af2aaccbcadf4b648479184",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:29:18 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-8-plus-gravity": {
+      "archived_sha256": "d594a2b6e042ac22c7e43368b0d4014fb6eb755b2348ff71c13a72139750c06e",
+      "args": [
+        "bash",
+        "-ec",
+        "timeout 900 ./solver --spin-zero plus-gravity 8 32 --surface record.faces > solver.txt && timeout 900 python3 -B field.py plus-gravity 8 32 solver.txt record.faces"
+      ],
+      "command_sha256": "6824ffd4bbdcf1b3eaaa982a9135f55666da1457374b545d7cb4ccfe123c125e",
+      "cpu": 1,
+      "end": "Sun Dec 27 05:29:06 AM UTC 2026",
+      "group": "cld27r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "check_surface.py": "d7ac1b99d10be7e2cca35d2fbfac0ec0f1ad37fbbc29a46322c0247228eb1846",
+        "field.py": "d4ecf2af1c506d0df55d13fe9d1ecf098ea3137fc8d8540a9ee5a22de1825c97",
+        "solver": "b9d2f2a92fef67bed38d0e08d624072d73e5a89d4fb3f876387437226c2da014",
+        "spin.py": "6577a7f8e69b69ac7f160f0def30a323758190790744299cd9a294802f81d62c",
+        "spin_grid.py": "92579ba9acec56660f19baea4886cee630402c32974fd8f34cc457b03a355d24"
+      },
+      "memory": "6Gi",
+      "name": "om26-cld27r-zero-8-plus-gravity.1",
+      "output_sha256": "d594a2b6e042ac22c7e43368b0d4014fb6eb755b2348ff71c13a72139750c06e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "6442450944"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 05:29:03 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "3c3d9fc5ae0e745c6006670fb34c88f1162c06616422dbfad476fee491d5e8e8"
+}

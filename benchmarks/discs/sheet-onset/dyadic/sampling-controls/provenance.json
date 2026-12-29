@@ -1,0 +1,133 @@
+{
+  "revision": "390f8a37de0fda938e16129849176d407caf334f",
+  "runs": {
+    "archived_decision": {
+      "archived_sha256": "255f6a9f6af74bef0ccddf11367ea1c3b1317a22bd171bd3af765d6ff7ed7ccc",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_archived_decision",
+        "-v"
+      ],
+      "command_sha256": "87bf3bbdf7660e532d8b63e8bf88a89079846a3ec82131a4cb07450d719212f8",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:13:21 AM UTC 2026",
+      "group": "dys27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "e4c35f30ff16dd86b3ea80f6f3d2077aaf8e3ec97876444a30fcb8bf68f882e4",
+        "test_sampling.py": "c988a249a35d1bbb8c003e27afa93324f75ec189a6cf7e10b122615e4c2c0bc9"
+      },
+      "memory": "1Gi",
+      "name": "om26-dys27p-archived-decision.1",
+      "output_sha256": "255f6a9f6af74bef0ccddf11367ea1c3b1317a22bd171bd3af765d6ff7ed7ccc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:13:21 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "polynomial": {
+      "archived_sha256": "14935528b8fee462a07ba6abd50fed54cb7c4522c3f52fd908cbe50bb00d7094",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_polynomial",
+        "-v"
+      ],
+      "command_sha256": "6647ca773e79b420873c6f7027fc386dc63c174bb77272e53b054c5f5f7dd534",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:13:17 AM UTC 2026",
+      "group": "dys27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "e4c35f30ff16dd86b3ea80f6f3d2077aaf8e3ec97876444a30fcb8bf68f882e4",
+        "test_sampling.py": "c988a249a35d1bbb8c003e27afa93324f75ec189a6cf7e10b122615e4c2c0bc9"
+      },
+      "memory": "1Gi",
+      "name": "om26-dys27p-polynomial.1",
+      "output_sha256": "14935528b8fee462a07ba6abd50fed54cb7c4522c3f52fd908cbe50bb00d7094",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:13:17 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "sampling_clock": {
+      "archived_sha256": "854148cfd5ed416d4aae14d4885b47eddfb6168cd169d34439fc07e5187af66f",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_sampling_clock",
+        "-v"
+      ],
+      "command_sha256": "7b0290c166a35f69476c24bb9b485f954d9fe8ba21c3e002717b1078be73d5ba",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:13:19 AM UTC 2026",
+      "group": "dys27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "e4c35f30ff16dd86b3ea80f6f3d2077aaf8e3ec97876444a30fcb8bf68f882e4",
+        "test_sampling.py": "c988a249a35d1bbb8c003e27afa93324f75ec189a6cf7e10b122615e4c2c0bc9"
+      },
+      "memory": "1Gi",
+      "name": "om26-dys27p-sampling-clock.1",
+      "output_sha256": "854148cfd5ed416d4aae14d4885b47eddfb6168cd169d34439fc07e5187af66f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:13:19 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "storage_and_blend": {
+      "archived_sha256": "b08ef74e643e1b8c594ab04789778b992c37ec1a3b1eed1a8059c0f754a0d544",
+      "args": [
+        "python3",
+        "-B",
+        "test_sampling.py",
+        "Sampling.test_storage_and_blend",
+        "-v"
+      ],
+      "command_sha256": "16eecd5d9e3a4ff877ccc3c53877f8682d792cf6dbe372b05ed4131b56a98512",
+      "cpu": 1,
+      "end": "Sun Dec 27 04:13:23 AM UTC 2026",
+      "group": "dys27p",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "sampling.py": "e4c35f30ff16dd86b3ea80f6f3d2077aaf8e3ec97876444a30fcb8bf68f882e4",
+        "test_sampling.py": "c988a249a35d1bbb8c003e27afa93324f75ec189a6cf7e10b122615e4c2c0bc9"
+      },
+      "memory": "1Gi",
+      "name": "om26-dys27p-storage-and-blend.1",
+      "output_sha256": "b08ef74e643e1b8c594ab04789778b992c37ec1a3b1eed1a8059c0f754a0d544",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "1073741824"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:13:23 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  }
+}

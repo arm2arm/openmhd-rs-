@@ -1,6 +1,7 @@
 """Reproduce the registered C1 verdicts from the original reduced epoch reports."""
 
 import argparse
+from functools import lru_cache, partial
 import io
 import json
 import math
@@ -20,17 +21,61 @@ VERIFICATION = "verification.json"
 BOX64_PROTOCOL = "resolved-protocol.json"
 
 
-def git_blob(path):
-    root = Path(__file__).resolve().parents[2]
-    result = subprocess.run(
-        ["git", "-C", str(root), "show", f"{ARCHIVE_REVISION}:{path}"],
-        capture_output=True,
-        check=False,
-    )
-    if result.returncode:
-        raise ValueError(f"Could not read {path} at {ARCHIVE_REVISION}. "
-                         "Fetch arm2arm/c1-periodic-dark-matter from origin.")
-    return result.stdout
+# Original blob identities at ARCHIVE_REVISION, including the two receipts
+# which anchor all downstream checks. No history-dependent path is accepted.
+ROOT = Path(__file__).resolve().parents[2]
+BUNDLE = ROOT / "tests/reference/c1_nonlinear_clock/matched-3dc41ea718.tar.gz"
+BUNDLE_SHA256 = "d27a4a7219f2c0a544fcf755a1a8e99352037125a6c0cfe3ceb4537c267db587"
+FULL32 = f"{BOX32}/{BOX32_ARCHIVE}"
+BLOB_SHA256 = {
+    f"{BOX32}/{VERIFICATION}": "7dabd9400601ed263b48b91b20f9c027b6d9cd26abfde17a86570a6af506fff7",
+    FULL32: "57a12b39407fb27156c79701e035a260793e0c717ae3a4787641cd7ff4091722",
+    f"{BOX64}/{VERIFICATION}": "6ad0a74557ac554f57347c0d34f95f4e18e493750a5ffff2cbbe7519c3f339a4",
+    f"{BOX64}/{BOX64_PROTOCOL}": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681",
+    f"{BOX64}/epoch-1.json": "931e7b6d2c6fa4b20dc42edd1076da106d049834ae63b2928fa6bc09a4a3d618",
+    f"{BOX64}/epoch-2.json": "ab3229882700bcad4e938c082b53569aa93f9b0b2d674d97a7ec108534d6272e",
+    f"{BOX64}/epoch-3.json": "c9b96cf37858f4859abe1b7f943c6e52e34d407bed76387d609c1a04af49c47c",
+}
+MEMBERS32 = ["validation.json", *(f"epoch-{i}/outputs/review.json" for i in range(1, 4))]
+
+
+class SelectedMembersOnly(FileNotFoundError):
+    """The portable bundle deliberately omits the original 32³ workflow archive."""
+
+
+@lru_cache(maxsize=1)
+def bundled_files():
+    raw = BUNDLE.read_bytes()
+    require(pin(raw)["sha256"] == BUNDLE_SHA256, "Matched-box bundle digest mismatch")
+    expected = (BLOB_SHA256.keys() - {FULL32}) | {f"{BOX32}/selected/{name}" for name in MEMBERS32}
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
+        require(sorted(archive.getnames()) == sorted(expected)
+                and all(member.isfile() for member in archive), "Unexpected matched-box bundle contents")
+        return {name: archive.extractfile(name).read() for name in expected}
+
+
+def git_blob(path, *, source="auto"):
+    """Read only the seven pinned Git paths. A missing object can use the local bundle."""
+    require(path in BLOB_SHA256 and source in ("auto", "git", "bundle"), "Unknown archive request")
+    data = None
+    if source != "bundle":
+        try:
+            result = subprocess.run(
+                ["git", "--no-replace-objects", "-C", str(ROOT), "show", f"{ARCHIVE_REVISION}:{path}"],
+                capture_output=True, check=False,
+            )
+        except FileNotFoundError:
+            result = None
+        if result is not None and result.returncode == 0:
+            data = result.stdout
+        elif source == "git":
+            raise ValueError(f"Could not read {path} at {ARCHIVE_REVISION} from Git")
+    if data is None:
+        if path == FULL32:
+            raise SelectedMembersOnly(path)
+        data = bundled_files()[path]
+    require(pin(data)["sha256"] == BLOB_SHA256[path], f"Wrong archived bytes for {path}")
+    return data
 
 
 def require(condition, message):
@@ -54,16 +99,22 @@ def tar_json(archive, name, receipts):
 def replay_box32(read_blob):
     summary = json.loads(read_blob(f"{BOX32}/{VERIFICATION}"))
     evidence = summary["evidence"]
-    data = read_blob(f"{BOX32}/{BOX32_ARCHIVE}")
-    require(evidence["name"] == BOX32_ARCHIVE
-            and pin(data) == {key: evidence[key] for key in ("bytes", "sha256")},
-            "The 32³ report archive does not match its receipt")
-    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
-        protocol = tar_json(archive, "validation.json", evidence["members"])
-        reports = [
-            tar_json(archive, f"epoch-{index}/outputs/review.json", evidence["members"])
-            for index in range(1, len(protocol["scale_factors"]) + 1)
-        ]
+    require(evidence["name"] == BOX32_ARCHIVE and evidence["sha256"] == BLOB_SHA256[FULL32],
+            "Unexpected 32³ archive receipt")
+    try:
+        data = read_blob(FULL32)
+    except SelectedMembersOnly:
+        # Keep the original member hashes. The reduced bundle is never passed
+        # off as a copy of the complete workflow archive.
+        files = bundled_files()
+        records = [verified_json(files[f"{BOX32}/selected/{name}"], evidence["members"][name], name)
+                   for name in MEMBERS32]
+    else:
+        require(pin(data) == {key: evidence[key] for key in ("bytes", "sha256")},
+                "The 32³ report archive does not match its receipt")
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+            records = [tar_json(archive, name, evidence["members"]) for name in MEMBERS32]
+    protocol, *reports = records
     require(reports == [epoch["verdict"] for epoch in summary["epochs"]],
             "The 32³ epoch reports disagree with the published verification")
     result = replay_campaign(protocol, reports, 32, summary["matched_gate_passed"])
@@ -216,9 +267,12 @@ def print_campaign(campaign):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="include all derived bin metrics as JSON")
+    parser.add_argument("--source", choices=("auto", "git", "bundle"), default="auto",
+                        help="read Git objects, bundled reports, or Git with a missing-object fallback")
     args = parser.parse_args()
+    read_blob = partial(git_blob, source=args.source)
     try:
-        campaigns = [replay_box32(git_blob), replay_box64(git_blob)]
+        campaigns = [replay_box32(read_blob), replay_box64(read_blob)]
     except (KeyError, OSError, TypeError, ValueError, tarfile.TarError) as error:
         parser.exit(1, f"C1 archive replay failed: {error}\n")
     if args.json:

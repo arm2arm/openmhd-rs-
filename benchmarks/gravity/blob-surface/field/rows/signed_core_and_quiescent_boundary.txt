@@ -1,0 +1,6 @@
+test_signed_core_and_quiescent_boundary (__main__.Spin.test_signed_core_and_quiescent_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK

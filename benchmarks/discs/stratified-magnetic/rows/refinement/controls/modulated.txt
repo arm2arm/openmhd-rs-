@@ -1,0 +1,7 @@
+running 1 test
+test modulated_gaussian ... COLUMN 0 true 32 8.334466528162e-3 8.334466528162e-3 8.334466528162e-3 1.069522477621e-2
+COLUMN 0 true 64 2.085288876101e-3 2.085288876101e-3 2.085288876101e-3 2.682125465092e-3
+COLUMN 0 true 128 5.214252333002e-4 5.214252332999e-4 5.214252332997e-4 6.706402736216e-4
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s

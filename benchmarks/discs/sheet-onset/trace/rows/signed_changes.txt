@@ -1,0 +1,6 @@
+test_signed_changes (__main__.Compare.test_signed_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

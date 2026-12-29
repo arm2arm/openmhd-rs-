@@ -1,0 +1,6 @@
+test_relaxed_command (__main__.Relaxed.test_relaxed_command) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
