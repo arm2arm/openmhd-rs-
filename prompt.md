@@ -4736,3 +4736,7 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 **19:29 UTC · Codex in Orca (user)**
 
 > Include the 40 pc comparison and GitHub CI
+
+**21:02 UTC · Codex in Orca (user)**
+
+> ok now delete the merged branches and commit prompt.md to main

@@ -45,6 +45,10 @@
    "bytes": 49920000,
    "sha256": "fa338c26abb5fc4afa4a7e35f69173ddb220742e2e081df75f5e4241f212683d"
   },
+  "raw-discs-square-18.tar": {
+   "bytes": 89241600,
+   "sha256": "3057774322aceeba18a475c2ff0f8883ac8dd3e9d0e0e8af10e34332b38c6851"
+  },
   "raw-discs-square-6.tar": {
    "bytes": 24340480,
    "sha256": "75e6001397cd77b1cf80e44ec2806bd9b3e5b8e8ec8b067aafc6d9d939658250"
@@ -1359,6 +1363,21 @@
    "bytes": 6287338,
    "sha256": "5065a235bbc86c3216906f67986bbe904bcb43531a56d56ce83a0b2f0526da01"
   },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-1024-18-128.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 5192450,
+   "sha256": "3ec0de5f7a9faf47f307759ed947d59c42f5a42eec89168e811d44b87b28226a"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-1024-18-192.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 7125087,
+   "sha256": "65e0990a5a8e70a683661902b15d47e719a288ca310a59bc4db890edb019dd58"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-1024-18-256.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 10509272,
+   "sha256": "0d459ce85a9041ec67a3c0c596cdaccada4754ee65b04f8ec6c03e93f4f5c988"
+  },
   "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-1024-6-128.txt.gz": {
    "archive": "raw-discs-square-6.tar",
    "bytes": 1661932,
@@ -1388,6 +1407,21 @@
    "archive": "raw-discs-square-12.tar",
    "bytes": 5099420,
    "sha256": "cc77ae08ae5eef69c86efe2c9264633e0214ec6e48aee3fa65bffd84203578ca"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-512-18-128.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 3489802,
+   "sha256": "b178c8bf017f3e25d7a8aa5455ab8313fc2084ddea3d99e9ddb94cea5f758d95"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-512-18-192.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 5823622,
+   "sha256": "5bfda87e85877fc957ce0b76ce0d0814899707f722e81796f56db8f296406878"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-512-18-256.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 9310595,
+   "sha256": "256b92115907e601f84b232f27e201b5a158908ae85de82654e28e4d7af8f84f"
   },
   "benchmarks/discs/sheet-onset/balanced/square/rows/g2-axis-512-6-128.txt.gz": {
    "archive": "raw-discs-square-6.tar",
@@ -1419,6 +1453,21 @@
    "bytes": 6166257,
    "sha256": "2ee6f17899b840fe6d6240faeb6911b76e550d0f03f66e58e990327e5c663a71"
   },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-1024-18-128.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 5201181,
+   "sha256": "7aadd6d9f80f26b9c51cbad508f57bbf41cae5f30def7712a061ea57c8da20d1"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-1024-18-192.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 7187551,
+   "sha256": "31e291647e856c26cba7d2953df3908175698ebcb4ca2f33b581a891abb74196"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-1024-18-256.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 10434055,
+   "sha256": "9ec7e85b96c7f2759424347823722eff45f5962f546e0f10fd0c04583515d577"
+  },
   "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-1024-6-128.txt.gz": {
    "archive": "raw-discs-square-6.tar",
    "bytes": 1654045,
@@ -1449,6 +1498,21 @@
    "bytes": 5036200,
    "sha256": "4660a6418bfb90de431ee935c095938be42a4926ef32a869025eab3c61bcbf0a"
   },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-512-18-128.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 3517353,
+   "sha256": "57ed96827d2b4480143ae6f01a24cdab1f1306e1973c7ceea3cf1f01e8c78a7e"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-512-18-192.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 5870219,
+   "sha256": "c8ae1a633504dbd0fd8311440a5fce39f0337b1c76fae687a1e5c2e9ca1a7627"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-512-18-256.txt.gz": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 9131231,
+   "sha256": "562091c6e1e0e7e4fec0b9ac5403ec50b8cdf9e7484d36b7f5bcccc1983a8012"
+  },
   "benchmarks/discs/sheet-onset/balanced/square/rows/g53-axis-512-6-128.txt.gz": {
    "archive": "raw-discs-square-6.tar",
    "bytes": 1100955,
@@ -1463,6 +1527,11 @@
    "archive": "raw-discs-square-6.tar",
    "bytes": 2448865,
    "sha256": "2ba72d5de297e19aa00ed046f73c9f8cc94dd3584f856a9aaa4a7eb78ee7323d"
+  },
+  "benchmarks/discs/sheet-onset/balanced/square/through-18.json": {
+   "archive": "raw-discs-square-18.tar",
+   "bytes": 6432736,
+   "sha256": "787850af07fdbd9b68834d9144b6139224f82783886274253c00ad1ab80f143c"
   },
   "benchmarks/discs/sheet-onset/cadence/rows/g2-axis-256-6.txt.gz": {
    "archive": "raw-discs-sheet-onset.tar",
