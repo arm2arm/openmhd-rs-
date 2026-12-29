@@ -28,6 +28,7 @@ use mhd_parallel::{
 use rayon::prelude::*;
 use std::num::NonZeroUsize;
 
+mod adapt;
 mod order;
 pub(crate) use order::hilbert;
 mod stars;
@@ -133,6 +134,17 @@ pub struct Universe {
     pub steps: u64,
     /// Steps of the gas that were refused and repeated with half the length.
     pub repeated: u64,
+    /// Cells with less mass than this are joined to their neighbours after a step.
+    /// Zero keeps all cells. Only for an undivided box without stars. Restart files
+    /// do not hold it.
+    pub lightest: f64,
+    /// Cells with more mass than this are split in two after a step, with the same
+    /// restrictions. It must be more than twice [`Universe::lightest`].
+    pub heaviest: f64,
+    /// Cells joined to their neighbours so far.
+    pub merged: u64,
+    /// Cells split so far.
+    pub split: u64,
     /// Integral of a dW, where W is the potential energy of the comoving box.
     /// With stars, also account for the scaled source and binding changes
     /// in [`SourceBudget`] and [`HoleBudget`].
@@ -238,6 +250,10 @@ impl Universe {
             a,
             steps: 0,
             repeated: 0,
+            lightest: 0.0,
+            heaviest: 0.0,
+            merged: 0,
+            split: 0,
             released: 0.0,
             pace,
             pull: Vec::new(),
@@ -733,9 +749,13 @@ impl Universe {
             .background
             .step_factors(self.a, next)
             .map_err(|error| CosmicError::Gravity(error.to_string()))?;
+        let adapting = self.adapts()?;
         self.gas.cool = self.accuracy.cool * self.a * self.a;
         self.kick(first);
         noted("gas", || self.flow(drift, (first + last) / drift))?;
+        if adapting {
+            noted("adapt", || self.adapt((first + last) / drift))?;
+        }
         let domain = self.gas.domain;
         self.dark
             .par_iter_mut()

@@ -1030,7 +1030,8 @@ impl System {
             if busy[cell] || near.iter().any(|&other| busy[other]) {
                 return;
             }
-            let away = self.halves(cell);
+            let name = self.names[cell] ^ self.steps.rotate_left(32);
+            let away = self.gas.halves(cell, name);
             let middle = add(self.gas.sites[cell], mesh.shapes[cell].center);
             let place = self.gas.domain.wrap(add(middle, away));
             let back = self.gas.domain.wrap(sub(middle, away));
@@ -1219,40 +1220,6 @@ impl System {
         Ok(())
     }
 
-    /// Where the two parts of a split cell go, from its centre: along the widest
-    /// of several directions, at most half of the way to the surface.
-    fn halves(&self, cell: usize) -> Vec3 {
-        let mesh = &self.gas.mesh;
-        let shape = &mesh.shapes[cell];
-        let reach = |along: Vec3| {
-            mesh.faces_of(cell)
-                .iter()
-                .map(|&index| {
-                    let face = &mesh.faces[index as usize];
-                    let on_face = if face.left as usize == cell {
-                        face.from_left
-                    } else {
-                        sub(face.from_left, face.offset)
-                    };
-                    let depth = dot(sub(on_face, shape.center), face.normal).abs();
-                    depth / dot(along, face.normal).abs().max(1e-12)
-                })
-                .fold(f64::INFINITY, f64::min)
-        };
-        let name = self.names[cell] ^ self.steps.rotate_left(32);
-        let (wide, along) = (0..8)
-            .map(|k| direction(name.wrapping_add(k << 48)))
-            .map(|along| (reach(along), along))
-            .fold(
-                (0.0, [0.0; 3]),
-                |best, next| {
-                    if next.0 > best.0 { next } else { best }
-                },
-            );
-        let away = (0.5 * wide).min(0.4 * crate::gas::radius(shape));
-        scale(away, along)
-    }
-
     /// Sums over all matter. The bodies must be united.
     pub fn totals(&self) -> Totals {
         let mut t = Totals {
@@ -1301,28 +1268,13 @@ pub(crate) fn part_of(q: &Conserved, part: f64) -> Conserved {
     }
 }
 
-fn join(q: &mut Conserved, other: &Conserved, sign: f64) {
+pub(crate) fn join(q: &mut Conserved, other: &Conserved, sign: f64) {
     q.mass += sign * other.mass;
     q.momentum = shift(q.momentum, sign, other.momentum);
     q.energy += sign * other.energy;
     for (tracer, change) in q.tracers.iter_mut().zip(other.tracers) {
         *tracer += sign * change;
     }
-}
-
-/// A repeatable direction, evenly spread over the sphere.
-fn direction(name: u64) -> Vec3 {
-    let mut state = name;
-    let mut next = || {
-        state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
-        let mut z = state;
-        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
-        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
-        ((z ^ (z >> 31)) >> 11) as f64 / (1_u64 << 53) as f64
-    };
-    let (height, angle) = (2.0 * next() - 1.0, std::f64::consts::TAU * next());
-    let flat = (1.0 - height * height).sqrt();
-    [flat * angle.cos(), flat * angle.sin(), height]
 }
 
 #[cfg(test)]

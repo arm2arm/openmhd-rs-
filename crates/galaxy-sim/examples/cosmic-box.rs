@@ -1,11 +1,14 @@
 //! A periodic box of gas and dark matter, or of dark matter alone, from a high
 //! redshift to today. See `benchmarks/cosmology/gas-box/PROTOCOL.md`.
 //!
-//! `cosmic-box {gas|gas-flow|dark} START.csv GROUP END HOURS FOLDER`
+//! `cosmic-box {gas|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER`
 //!
 //! `gas` moves the mesh with [`Motion::Collapsing`]. `gas-flow` is [`Motion::Flow`],
 //! which all boxes before 29 December 2026 used. `FOLDER/motion.txt` keeps the word,
-//! and a run does not go on with the other one. Without that file it was `gas-flow`.
+//! and a run does not go on with another one. Without that file it was `gas-flow`.
+//! `gas-refined` is `gas` with the cells held between half and twice the mean mass:
+//! lighter ones are joined to their neighbours, heavier ones split. It needs a single
+//! process, and `history.tsv` then ends with the number of cells.
 //!
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
@@ -131,7 +134,7 @@ type Vec3Index = [usize; 3];
 
 fn motion(kind: &str) -> Motion {
     match kind {
-        "gas" => Motion::Collapsing,
+        "gas" | "gas-refined" => Motion::Collapsing,
         _ => Motion::Flow,
     }
 }
@@ -568,13 +571,13 @@ fn main() -> Result<()> {
 }
 
 pub fn run(args: &[String]) -> Result<()> {
-    const USAGE: &str = "expected {gas|gas-flow|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
+    const USAGE: &str = "expected {gas|gas-refined|gas-flow|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
     let mut k08 = None;
     let stars = match (kind.as_str(), extra) {
-        ("gas" | "gas-flow" | "dark", []) => None,
+        ("gas" | "gas-refined" | "gas-flow" | "dark", []) => None,
         ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
             let mut flags = flags.to_vec();
             if let Some(i) = flags.iter().position(|f| f == "--k08-bh") {
@@ -690,6 +693,13 @@ pub fn run(args: &[String]) -> Result<()> {
         run.steps = head[1] as u64;
         run.repeated = head[2] as u64;
         run.released = head[3];
+        if kind == "gas-refined" {
+            if run.gas.part().is_some() {
+                return Err("gas-refined requires a single process".into());
+            }
+            let mean = run.gas.total().mass / side.pow(3) as f64;
+            (run.lightest, run.heaviest) = (0.5 * mean, 2.0 * mean);
+        }
         run
     };
     let mut sources = stars
@@ -706,7 +716,7 @@ pub fn run(args: &[String]) -> Result<()> {
         let (e, (sum, size)) = (u.energy(), u.momentum());
         let [least, most, mass] = u.cell_masses();
         let drift = sum.iter().map(|p| p.abs()).fold(0.0, f64::max) / size;
-        writeln!(
+        write!(
             history,
             "{:.6}\t{}\t{}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.10e}\t{:.12e}\t{drift:.3e}\t{least:.4e}\t{most:.4e}\t{:.1}",
             u.a,
@@ -720,6 +730,10 @@ pub fn run(args: &[String]) -> Result<()> {
             mass,
             clock.elapsed().as_secs_f64()
         )?;
+        if u.lightest > 0.0 {
+            write!(history, "\t{}", u.gas.len())?;
+        }
+        writeln!(history)?;
         history.flush()?;
         Ok(())
     };
