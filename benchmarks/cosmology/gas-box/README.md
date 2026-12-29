@@ -17,6 +17,9 @@ State of 26 December 2026: all three stages have passed.
 | Collapse, energy equation | 0.14% | 2% |
 | Collapse, momentum | 3e-17 | 1e-6 |
 
+The two rows for the collapse come from runs on macOS. The same program failed on Linux, and its heat was 27% too low.
+[The cause and the repeated test](collapse/README.md) with a new mesh motion are of 29 December 2026.
+
 **A failure on the way.** The first version failed the heat test: cold gas was 14% too cold. In fast, cold flow the heat is
 a small difference between two large energies. Each cell now also carries its entropy, which gives the heat where that difference
 cannot be trusted. The energy set aside in this way stays in the energy equation. A second version, which relied

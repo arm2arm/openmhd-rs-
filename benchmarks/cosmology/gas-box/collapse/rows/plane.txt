@@ -1,0 +1,8 @@
+running 3 tests
+test cold_gas_falls_onto_a_plane ... heat +4.9e-2, 213 steps, 0 refused
+ok
+test more_layers_give_a_better_heat ... heat -5.1e-4, 766 steps, 81 refused
+ok
+test survey ... ignored, a survey without limits: run with --release
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 15.47s
