@@ -252,8 +252,8 @@ The logs of the 40 pc runs are [thermal-40-graded.txt](settled/thermal-40-graded
 ### What this does not show
 
 - **The field is not evolved.** The initial potential is put on the mesh again at every fourth step. There is
-  no magnetic force and no induction. The galaxy solver has no step that evolves a field yet,
-  so that has to be built and tested first.
+  no magnetic force and no induction. The galaxy solver had no step that evolves a field
+  when these runs were made. Since then [the gas can carry one along](CARRIED.md), still without a magnetic force.
 - **Large cells still arrive.** At 5 Myr the largest cell in the region has 114–136 pc in the 48 pc
   runs. In the thermal runs the vector error rises slowly after 1.6 Myr, at 48 pc from 6.7% to 7.2%. The limit is 10%.
 - **5 Myr is short** against a rotation, and the number of cells still grows, by 13–15% at 48 pc.
