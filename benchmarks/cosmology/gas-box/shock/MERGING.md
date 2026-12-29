@@ -64,5 +64,8 @@ After the fold neither reached a = 1.2, and both were stopped by hand.
 
 At a = 1.05, after the first jump, the open part of the energy was 0.18% of the kinetic energy, as at a = 1. That check does not see this error, because the gas owes what it gained.
 
-Shrinking steps of this kind mean that two sites run into each other. The gas between them is squeezed without end, and its entropy turns that into heat. The mass of
-such a cell need not be small, so a rule that looks only at the mass does not find it. **The second registration has failed too, and `128-joined` was not run.**
+Shrinking steps of this kind mean that two sites run into each other. The gas between them is squeezed without end, and its entropy turns that into heat.
+A repeat of `64-joined` that wrote down the smallest cell of each step shows them: 0.10 to 0.3 of the mean mass, just too heavy to be joined, about 1/50 of the
+volume of the nearest cell, and a site 1e-5 to 7e-5 away from it, where the cells are 1e-3 wide.
+
+**The second registration has failed too, and `128-joined` was not run.** The [third](HALF.md) joins cells below half the mean mass.
