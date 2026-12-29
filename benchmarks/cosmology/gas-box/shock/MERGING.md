@@ -47,3 +47,22 @@ In addition at most 10% of the cells may be joined by a = 1.5.
 
 If every limit holds, the item can be closed for this program with both records: the plain lattice fails at 64³, and with merging it passes.
 If one fails, the item stays open and no limit changes.
+
+## Result: failed
+
+Added on 29 December 2026, after the two runs with 64³ cells.
+
+Before the fold both kept every limit. At a = 0.5, 0.8 and 0.9 the heat is above that of pure compression by 0.16%, 0.23% and 0.19%, with halved steps by
+0.13%, 0.13% and 0.11%. No gas has less than 90% of its first entropy.
+
+After the fold neither reached a = 1.2, and both were stopped by hand.
+
+- `64-joined` stood still at a = 1.046827 from step 421 to 443. Each step was about a quarter of the one before. In step 442 the heat
+  rose from 5e-5 to 4e-3 without any motion that could have made it, and what the gas is owed fell by as much. The epoch then moved on, but the same happened again. At a = 1.0638
+  the heat was 9.9, over a thousand times the kinetic energy of the gas before it began. By then 157 of 545 steps had been repeated.
+- `64-joined-finer` stood still in the same way at a = 1.029347 after 630 steps, 34 of them repeated.
+
+At a = 1.05, after the first jump, the open part of the energy was 0.18% of the kinetic energy, as at a = 1. That check does not see this error, because the gas owes what it gained.
+
+Shrinking steps of this kind mean that two sites run into each other. The gas between them is squeezed without end, and its entropy turns that into heat. The mass of
+such a cell need not be small, so a rule that looks only at the mass does not find it. **The second registration has failed too, and `128-joined` was not run.**
