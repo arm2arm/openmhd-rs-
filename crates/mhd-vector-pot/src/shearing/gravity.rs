@@ -1,9 +1,10 @@
 //! Poisson solve in the labels X = x, Y = y + St x, Z = z − Wt.
 //! Each generator is both a cell centre and a grid node. Deposit mass
 //! once at its own node, and gather with the identical weights.
-use super::{Config, Mesh, Vec3};
+use super::{Config, Mesh, Vec3, parallel};
 use rustfft::{FftPlanner, num_complex::Complex64 as C};
 use std::f64::consts::{PI, TAU};
+use std::num::NonZeroUsize;
 
 /// The sheet uses surface density. A periodic volume has no uniform force.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -78,24 +79,22 @@ fn transform(data: &mut [C], shape: [usize; 3], inverse: bool, planner: &mut Fft
         } else {
             planner.plan_fft_forward(n)
         };
-        let mut scratch = vec![C::default(); fft.get_inplace_scratch_len()];
-        if stride == 1 {
-            fft.process_with_scratch(data, &mut scratch);
-        } else {
-            let mut line = vec![C::default(); n];
-            for block in data.chunks_exact_mut(n * stride) {
-                for j in 0..stride {
-                    for (k, v) in line.iter_mut().enumerate() {
-                        *v = block[k * stride + j];
-                    }
-                    fft.process_with_scratch(&mut line, &mut scratch);
-                    for (k, v) in line.iter().enumerate() {
-                        block[k * stride + j] = *v;
-                    }
-                }
-            }
-        }
-        stride *= n;
+        // One line at a time, each on its own thread. A line's result does not
+        // depend on the other lines.
+        let grain = NonZeroUsize::new(8).unwrap();
+        let block = n * stride;
+        let lines = parallel::map_indexed(data.len() / n, grain, |id| {
+            let start = id / stride * block + id % stride;
+            let mut line: Vec<_> = (0..n).map(|k| data[start + k * stride]).collect();
+            fft.process(&mut line);
+            line
+        });
+        let grain = NonZeroUsize::new(1024).unwrap();
+        parallel::fill_indexed(data, grain, |i| {
+            let id = i / block * stride + i % stride;
+            lines[id][i % block / stride]
+        });
+        stride = block;
     }
 }
 
