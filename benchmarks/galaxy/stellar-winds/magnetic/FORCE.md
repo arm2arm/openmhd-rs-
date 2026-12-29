@@ -62,44 +62,72 @@ These are results without a limit: the difference of the growth from the run wit
 the gas within 9 kpc of the axis and 1 kpc of the plane the mass, the mean height, the motions and the heat, each next to the run
 without a field.
 
-## Results with cells of 100 and 48 pc
+## Results at 5 Myr
 
-All runs are from `a25af7221` on 29 December 2026. **Every check of all three passes, and the force hardly changes the galaxies.** Without
-a force the program still ends the trial with the bytes of `fda675976` ([log](force/off-100.txt)). Logs with it: thermal with
-[100](force/thermal-100.txt) and [48 pc](force/thermal-48.txt), kinetic with [48 pc](force/kinetic-48.txt). The [reader](force/report.py)
-computes each verdict again from the printed measurements.
+**Both galaxies pass the 48 to 40 pc comparison.** The thermal galaxy remains more sensitive to cell size.
+The difference in magnetic energy growth is 1.62 percentage points for the thermal galaxy and 0.06 for the
+kinetic galaxy. Both are within the registered limit of two points. Differences use the unrounded growth
+values. This check covers the first 5 Myr and does not establish convergence of the peak field.
+
+<!-- replay: python3 force/report.py --sizes -->
+| Model | Growth with a force, 48 pc | 40 pc | Difference (points) | At most 2 points |
+| --- | ---: | ---: | ---: | --- |
+| thermal | +23.02% | +24.65% | +1.62 | yes |
+| kinetic | +19.25% | +19.31% | +0.06 | yes |
+
+All five runs used `a25af7221` on 29 December 2026. Every checkpoint passed. The [trial without a force](force/off-100.txt)
+still ends with the bytes of `fda675976`. The [reader](force/report.py) recomputes the verdicts from the logged measurements.
+
+- Thermal galaxy at [100 pc](force/thermal-100.txt), [48 pc](force/thermal-48.txt) and [40 pc](force/thermal-40.txt).
+- Kinetic galaxy at [48 pc](force/kinetic-48.txt) and [40 pc](force/kinetic-40.txt).
+
+The 40 pc runs used the same executable as the 48 pc runs and the same initial states as the corresponding
+[40 pc runs without the force](CARRIED.md#results). The logs omit the compute node names for the two new runs.
+At 40 pc the force changes the growth by less than 0.05 percentage points in each galaxy. In the thermal galaxy
+the largest measured ratio of magnetic to gas pressure falls from 0.110 to 0.061.
 
 <!-- replay: python3 force/report.py --growth -->
 | Model | Size (pc) | Checks passed | Growth without a force | Growth with it | Difference (points) | Peak without / with (μG) | Largest magnetic / gas pressure without / with |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | thermal | 100 | 6 of 6 | +19.66% | +19.66% | +0.00 | 0.27 / 0.24 | 0.008 / 0.012 |
 | thermal | 48 | 12 of 12 | +23.05% | +23.02% | -0.02 | 0.64 / 0.69 | 0.042 / 0.032 |
+| thermal | 40 | 15 of 15 | +24.61% | +24.65% | +0.04 | 0.81 / 0.83 | 0.110 / 0.061 |
 | kinetic | 48 | 12 of 12 | +19.26% | +19.25% | -0.01 | 0.40 / 0.42 | 0.052 / 0.044 |
+| kinetic | 40 | 14 of 14 | +19.29% | +19.31% | +0.02 | 0.48 / 0.52 | 0.038 / 0.039 |
 
-**The energy.** The gas works against the field, and the field gains most of that work:
+**The energy.** At 40 pc the field gains 77% of the work done by the gas in the thermal galaxy and 98% in the kinetic galaxy.
 
 <!-- replay: python3 force/report.py --energy -->
 | Model | Size (pc) | Work of the gas (10⁴³ J) | Gain of the field (10⁴³ J) | Gain / work |
 | --- | ---: | ---: | ---: | ---: |
 | thermal | 100 | 1.376 | 1.229 | 89% |
 | thermal | 48 | 1.961 | 1.557 | 79% |
+| thermal | 40 | 2.183 | 1.683 | 77% |
 | kinetic | 48 | 1.317 | 1.302 | 99% |
+| kinetic | 40 | 1.347 | 1.319 | 98% |
 
 The rest is lost in the fits, which smooth the field. In a real gas it would turn into heat. Here it is missing. It is
 less than a millionth of the heat of the gas near the field.
 
-**The gas** within 9 kpc of the axis and 1 kpc of the plane at 5 Myr, against the run without a field:
+**The gas.** Within 9 kpc of the axis and 1 kpc of the plane, every quantity below differs by less than 0.07%
+from the run without a field at 5 Myr.
 
 <!-- replay: python3 force/report.py --gas -->
 | Model | Size (pc) | Mass | Mean height | Turning | Radial motion | Vertical motion | Heat | Kinetic energy |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | thermal | 100 | -0.0009% | +0.0002% | +0.0003% | -0.0031% | -0.0061% | -0.0020% | -0.0007% |
 | thermal | 48 | +0.0004% | -0.0020% | -0.0007% | -0.0027% | +0.0246% | +0.0059% | +0.0000% |
+| thermal | 40 | +0.0008% | +0.0004% | -0.0000% | -0.0028% | +0.0073% | -0.0006% | +0.0009% |
 | kinetic | 48 | -0.0016% | -0.0026% | +0.0004% | -0.0195% | +0.0241% | +0.0161% | -0.0008% |
+| kinetic | 40 | +0.0007% | +0.0044% | +0.0001% | -0.0662% | -0.0623% | +0.0113% | -0.0011% |
 
 Such small changes come from the force and from cells that split and merge at other moments. These runs do not tell the two apart.
 
-Growth against time in the thermal galaxy with cells of 48 pc, and in the kinetic one. The values without a force are interpolated to the times of the checks:
+### Growth over time at 48 pc
+
+The thermal galaxy comes first, followed by the kinetic galaxy. The values without a force are interpolated to
+the times of the checks. For the 40 pc histories run `python3 force/report.py --history thermal-40` and
+`python3 force/report.py --history kinetic-40` in this directory.
 
 <!-- replay: python3 force/report.py --history thermal-48 -->
 | Time (Myr) | Growth without a force | Growth with it | Difference (points) |
@@ -132,5 +160,3 @@ Growth against time in the thermal galaxy with cells of 48 pc, and in the kineti
 | 4.54 | +17.13% | +17.13% | -0.00 |
 | 4.94 | +18.99% | +18.99% | -0.00 |
 | 5.00 | +19.26% | +19.25% | -0.01 |
-
-**Both 40 pc runs started on 29 December 2026 at 18:17 UTC.** Until they end it is open whether the growth with the force counts as settled.
