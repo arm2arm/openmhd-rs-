@@ -1,7 +1,7 @@
 # Full-width radial comparison
 
-**All twelve runs through Ωt = 12 pass every registered check** ([result](#result-through-ωt--12)). The gas is still collecting into one
-ring. It is not turbulent, and stored energy still pays for the cooling. The last stage, through 18, was submitted on 29 December 2026.
+**All twelve runs through Ωt = 18, the end of this study, pass every registered check** ([result](#result-through-ωt--18)). The gas has collected into one
+narrow ring. It is not turbulent, and stored energy still pays for the cooling. The ring is only 4 to 6 cells wide, so its shape has not converged.
 
 On 27 December 2026 at 10:56 UTC REANA accepted the [first twelve
 histories](launch-6.json) through Ωt = 6. The two gases, two starting
@@ -96,6 +96,33 @@ The table uses cap 1/1024.
 - **Transverse modes** grew from 4.1 × 10⁻¹³ to at most 1.9 × 10⁻¹¹. They start from rounding, because the seed is axisymmetric.
 
 On 29 December at 16:01 UTC the [twelve runs through 18](launch-18.json) were submitted with the same program. The protocol stops there.
+
+## Result through Ωt = 18
+
+Read on 29 December 2026 with `python3 -B square.py rows --through 18`. The full record, `through-18.json` in the [archive of raw outputs](../../../../RAW_OUTPUTS.md), has `passed: true` and no failed window at 16, 32
+or 64 samples per unit.
+
+| Gas | Grid | Peak column density | Width at half contrast | In cells | Stress over [17,18] |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| γ = 2 | 128² | 8.838 | 0.2437 | 3.9 | −0.0003 |
+| γ = 2 | 192² | 9.835 | 0.1972 | 4.7 | 0.0002 |
+| γ = 2 | 256² | 10.358 | 0.1817 | 5.8 | 0.0004 |
+| γ = 5/3 | 128² | 12.127 | 0.2198 | 3.5 | −0.0109 |
+| γ = 5/3 | 192² | 14.891 | 0.1563 | 3.8 | −0.0045 |
+| γ = 5/3 | 256² | 16.305 | 0.1324 | 4.2 | −0.0041 |
+
+The table uses cap 1/1024. The peak is the highest column density over its mean.
+
+- **The ring went on contracting.** Between Ωt = 12 and 18 the peak rose from 3.4 to 10.4 for γ = 2 and from 1.9 to 16.3 for γ = 5/3.
+- **Not converged.** From 192² to 256² the peak still rises by 5% and 10%. The largest change of the binned density is 0.039 and 0.184. From 128² to 192² it was 0.173 and
+  0.452. The ring is too narrow for these grids.
+- **No steady state.** Over [17,18] stored energy fell by 0.97 and 1.21 times the cooling. The stress is 0.0004 and −0.0041, where balance needs 0.0111 and 0.0200.
+- **Time step.** The binned density differs by at most 6.7 × 10⁻⁷ between the two caps, although seven of the twelve runs halved their steps near the end.
+- **Budgets.** The largest energy residual in any unit is 6.5% of cooling (128², γ = 5/3), against a limit of 10%. At 256² it is 1.9%.
+- **Transverse modes** reached at most 1.5 × 10⁻⁶. They grow from rounding, because the seed is axisymmetric.
+
+The study ends here. An axisymmetric seed leads to one ring and not to turbulence, so it cannot give the saturated stress of the published figure. The
+[turbulent sheet](../../../sheet-turbulence/PROTOCOL.md) with random seeds is registered for that.
 
 ## Submission of the stage through 12
 

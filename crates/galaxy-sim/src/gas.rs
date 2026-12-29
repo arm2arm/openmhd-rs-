@@ -13,6 +13,7 @@ use mhd_parallel::peers::{Part, Peers, current, map_rows, noted, own_range, shar
 use rayon::prelude::*;
 use std::{num::NonZeroUsize, ops::Range, sync::Arc};
 
+mod adapt;
 mod divided;
 pub use divided::bounds;
 use divided::{Course, flat, folded};

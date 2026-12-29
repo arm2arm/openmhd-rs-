@@ -4737,6 +4737,10 @@ This approved merging PR #514 into the branch for #513, keeping both prompt hist
 
 > Include the 40 pc comparison and GitHub CI
 
+**21:02 UTC · Codex in Orca (user)**
+
+> ok now delete the merged branches and commit prompt.md to main
+
 **21:03 UTC · Claude in Orca (user)**
 
 > yes, turn the lost magnetic energy into heat

@@ -71,8 +71,11 @@ def sheet(n, t=0.1, end=1.5):
     print(f"{n:5d} layers, t = {t:.1f}: heat {heat(mass, v, energy):.4e}", flush=True)
 
 
-def expanding(n, part=0.16, a=0.1):
-    """dx = v ds, dv = a g ds and ds = da / a^1.5, for a mean density of 1 and H = 1 / a^1.5."""
+def expanding(n, part=0.16, a=0.1, epochs=(0.5, 1.0, 1.2, 1.5)):
+    """dx = v ds, dv = a g ds and ds = da / a^1.5, for a mean density of 1 and H = 1 / a^1.5.
+
+    Yields a, the edges, masses, velocities and energies of the layers, and the sheets.
+    """
     x, mass, v, energy = start(n, part, a, a**1.5)
     count = 4 * n
     q = (np.arange(count) + 0.5) / count
@@ -90,7 +93,7 @@ def expanding(n, part=0.16, a=0.1):
         here = np.interp(inside, sheets, steps) + np.interp(inside, edges, gas)
         return -1.5 * (turns + here - np.interp(0.0, edges, gas) - points)
 
-    for end in (0.5, 1.0, 1.2, 1.5):
+    for end in epochs:
         while a < end:
             p, u, step = between(x, mass, v, energy)
             later = min(1.002 * a, end)
@@ -109,10 +112,14 @@ def expanding(n, part=0.16, a=0.1):
             dark_v = dark_v + dark_kick
             dark, a = dark + ds / 2 * dark_v, later
         kinetic = (mass * v * v).sum() / 2 + (1 - part) * (dark_v**2).mean() / 2
-        print(f"{n:5d} layers, a = {a:.1f}: heat {heat(mass, v, energy):.4e}, "
-              f"kinetic {kinetic:.4e}", flush=True)
+        print(f"{n:5d} layers, a = {a:.2f}: heat {heat(mass, v, energy):.4e}, "
+              f"kinetic {kinetic:.4e}", file=sys.stderr, flush=True)
+        yield a, x, mass, v, energy, dark
 
 
 if __name__ == "__main__":
     for number in sys.argv[2:]:
-        {"sheet": sheet, "expanding": expanding}[sys.argv[1]](int(number))
+        if sys.argv[1] == "sheet":
+            sheet(int(number))
+        else:
+            list(expanding(int(number)))

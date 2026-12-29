@@ -1085,10 +1085,12 @@ Validation outline. Its gates are frozen before runs:
   rules out repeating a 128 × 4 strip at γ = 5/3. At 18, the square
   requires incompatible values in 246 and 289 groups at the two
   caps. The [full-width study](../benchmarks/discs/sheet-onset/balanced/square/README.md)
-  passed all twelve histories through Ωt = 12 on 128², 192² and 256².
-  By then the gas had contracted into one ring, with a peak of 3.4 times
-  the mean for γ = 2 and 1.9 for γ = 5/3. Stored energy still paid for
-  the cooling. The last stage, through 18, is running.
+  passed all twelve histories through Ωt = 18 on 128², 192² and 256²,
+  where it ends. The gas contracted into one ring, 10 times as dense as
+  the mean for γ = 2 and 16 times for γ = 5/3. It is only 4 to 6 cells
+  wide, and stored energy still paid for the cooling. An axisymmetric
+  start gives no turbulence. The [runs from random seeds](../benchmarks/discs/sheet-turbulence/PROTOCOL.md)
+  through Ωt = 600 are under way.
   At γ = 2 stored energy supplied
   about 65% of late cooling in the unshifted leading wave.
 
@@ -1424,6 +1426,12 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   a = 0.461. The group to a = 0.625 failed: at a = 0.569 one of three
   runs needed more than 32 trials. The other two show a first front
   near a = 0.54 on 128 layers, which contradicts an ideal shock.
+  In 3D the [moving mesh of the galaxy program](../benchmarks/cosmology/gas-box/shock/PROTOCOL.md) follows the same kind of
+  collapse against an independent solution. With 64³ cells its heat before the fold is within 0.23% of pure compression,
+  on two clocks. After the fold two registered runs broke down, because
+  [sites ran into each other](../benchmarks/cosmology/gas-box/shock/MERGING.md#result-failed). A
+  [third registration](../benchmarks/cosmology/gas-box/shock/HALF.md) that joins light cells runs through. At a = 1.5 its total heat is
+  within 0.2% of the reference, but the profiles of density and heat miss their limits at 64³.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse
@@ -1554,14 +1562,18 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   gas cells and 27 particles. With a transverse guide field the
   expanding offset case retained a positive energy defect of
   1.304 × 10⁻¹⁰ in code units. Halving the time step changed that
-  defect by only 0.027%. General cosmological gauge cleaning, energy
-  convergence and the matched box remain open.
+  defect by only 0.027%. General cosmological gauge cleaning and energy
+  convergence remain open. The separate gas solver without a magnetic field has run the
+  [matched box against AREPO](../benchmarks/cosmology/gas-box/arepo/README.md). Two of its seven limits failed.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five
   registered limits at z = 0. Their gas temperatures have not converged.
   The separate [collapse of cold gas to a plane](../benchmarks/cosmology/gas-box/collapse/README.md) failed on Linux
-  until 29 December 2026. It passes with a new mesh motion, which the boxes do not use yet.
+  until 29 December 2026. It passes with a new mesh motion, which new boxes use after a [comparison](../benchmarks/cosmology/gas-box/motion/README.md)
+  at 32³ and 64³. [Joining and splitting cells](../benchmarks/cosmology/gas-box/refinement/README.md) halved the
+  temperature at 32³ and was withdrawn. At 64³ the box [compares with AREPO](../benchmarks/cosmology/gas-box/arepo/README.md) from the same first
+  state in five of seven registered measures. The mass and temperature of the largest halo differ by 7.7% and 12.9%, above their limits.
 
 ### C3 — Galaxy formation in large-scale structure
 
