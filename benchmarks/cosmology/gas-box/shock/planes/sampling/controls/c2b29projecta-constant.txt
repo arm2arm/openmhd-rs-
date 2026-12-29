@@ -1,0 +1,6 @@
+test_constant (__main__.Restriction.test_constant) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+OK
