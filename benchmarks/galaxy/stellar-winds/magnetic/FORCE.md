@@ -61,3 +61,76 @@ most 0.02, as before.
 These are results without a limit: the difference of the growth from the run without a force, the work of the field, and for
 the gas within 9 kpc of the axis and 1 kpc of the plane the mass, the mean height, the motions and the heat, each next to the run
 without a field.
+
+## Results with cells of 100 and 48 pc
+
+All runs are from `a25af7221` on 29 December 2026. **Every check of all three passes, and the force hardly changes the galaxies.** Without
+a force the program still ends the trial with the bytes of `fda675976` ([log](force/off-100.txt)). Logs with it: thermal with
+[100](force/thermal-100.txt) and [48 pc](force/thermal-48.txt), kinetic with [48 pc](force/kinetic-48.txt). The [reader](force/report.py)
+computes each verdict again from the printed measurements.
+
+<!-- replay: python3 force/report.py --growth -->
+| Model | Size (pc) | Checks passed | Growth without a force | Growth with it | Difference (points) | Peak without / with (μG) | Largest magnetic / gas pressure without / with |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| thermal | 100 | 6 of 6 | +19.66% | +19.66% | +0.00 | 0.27 / 0.24 | 0.008 / 0.012 |
+| thermal | 48 | 12 of 12 | +23.05% | +23.02% | -0.02 | 0.64 / 0.69 | 0.042 / 0.032 |
+| kinetic | 48 | 12 of 12 | +19.26% | +19.25% | -0.01 | 0.40 / 0.42 | 0.052 / 0.044 |
+
+**The energy.** The gas works against the field, and the field gains most of that work:
+
+<!-- replay: python3 force/report.py --energy -->
+| Model | Size (pc) | Work of the gas (10⁴³ J) | Gain of the field (10⁴³ J) | Gain / work |
+| --- | ---: | ---: | ---: | ---: |
+| thermal | 100 | 1.376 | 1.229 | 89% |
+| thermal | 48 | 1.961 | 1.557 | 79% |
+| kinetic | 48 | 1.317 | 1.302 | 99% |
+
+The rest is lost in the fits, which smooth the field. In a real gas it would turn into heat. Here it is missing. It is
+less than a millionth of the heat of the gas near the field.
+
+**The gas** within 9 kpc of the axis and 1 kpc of the plane at 5 Myr, against the run without a field:
+
+<!-- replay: python3 force/report.py --gas -->
+| Model | Size (pc) | Mass | Mean height | Turning | Radial motion | Vertical motion | Heat | Kinetic energy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| thermal | 100 | -0.0009% | +0.0002% | +0.0003% | -0.0031% | -0.0061% | -0.0020% | -0.0007% |
+| thermal | 48 | +0.0004% | -0.0020% | -0.0007% | -0.0027% | +0.0246% | +0.0059% | +0.0000% |
+| kinetic | 48 | -0.0016% | -0.0026% | +0.0004% | -0.0195% | +0.0241% | +0.0161% | -0.0008% |
+
+Such small changes come from the force and from cells that split and merge at other moments. These runs do not tell the two apart.
+
+Growth against time in the thermal galaxy with cells of 48 pc, and in the kinetic one. The values without a force are interpolated to the times of the checks:
+
+<!-- replay: python3 force/report.py --history thermal-48 -->
+| Time (Myr) | Growth without a force | Growth with it | Difference (points) |
+| ---: | ---: | ---: | ---: |
+| 0.00 | +0.00% | +0.00% | +0.00 |
+| 0.88 | +1.60% | +1.60% | -0.00 |
+| 1.64 | +3.33% | +3.33% | -0.00 |
+| 2.16 | +4.85% | +4.85% | +0.00 |
+| 2.61 | +6.47% | +6.47% | +0.00 |
+| 3.01 | +8.24% | +8.24% | +0.00 |
+| 3.37 | +10.18% | +10.18% | -0.00 |
+| 3.70 | +12.31% | +12.31% | -0.01 |
+| 4.02 | +14.64% | +14.62% | -0.02 |
+| 4.37 | +17.44% | +17.40% | -0.03 |
+| 4.70 | +20.32% | +20.27% | -0.05 |
+| 5.00 | +23.05% | +23.02% | -0.02 |
+
+<!-- replay: python3 force/report.py --history kinetic-48 -->
+| Time (Myr) | Growth without a force | Growth with it | Difference (points) |
+| ---: | ---: | ---: | ---: |
+| 0.00 | +0.00% | +0.00% | +0.00 |
+| 0.57 | +1.75% | +1.75% | +0.00 |
+| 1.21 | +3.81% | +3.81% | -0.00 |
+| 1.80 | +5.85% | +5.85% | -0.00 |
+| 2.35 | +7.88% | +7.88% | -0.00 |
+| 2.80 | +9.60% | +9.60% | +0.00 |
+| 3.26 | +11.49% | +11.49% | +0.00 |
+| 3.72 | +13.43% | +13.43% | -0.00 |
+| 4.14 | +15.31% | +15.30% | -0.01 |
+| 4.54 | +17.13% | +17.13% | -0.00 |
+| 4.94 | +18.99% | +18.99% | -0.00 |
+| 5.00 | +19.26% | +19.25% | -0.01 |
+
+**Both 40 pc runs started on 29 December 2026 at 18:17 UTC.** Until they end it is open whether the growth with the force counts as settled.
