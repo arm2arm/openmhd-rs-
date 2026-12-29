@@ -74,3 +74,5 @@ spectra and periodic groups for every epoch. Exit 1 indicates a
 missed time limit on accuracy and 2 indicates invalid data.
 
     python3 -B full.py ROOT MIDDLE > full.json
+
+This was done on 29 December 2026, see [the results](RESULTS.md).

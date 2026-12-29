@@ -1,0 +1,286 @@
+{
+  "binaries": {
+    "cosmology-box": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+  },
+  "build_job": "612791",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "1d7e6b3b4644b535b36dd5622f53b03e8a318333",
+  "runs": {
+    "eps005-coarse": {
+      "archived_sha256": "981478c4af76487e231f1301e8e9f2eea0aec35ee44da30e5e34c6bb62b60a40",
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "full",
+        "eps005-coarse"
+      ],
+      "command_sha256": "200e0afead2524e478c8f371fa79bc13744bfd08035b6270284eb78712ee1e10",
+      "cpu": 8,
+      "end": "Sun Dec 27 09:32:02 PM UTC 2026",
+      "group": "sah27f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-sah27f-eps005-coarse.1",
+      "output_sha256": "981478c4af76487e231f1301e8e9f2eea0aec35ee44da30e5e34c6bb62b60a40",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 04:35:47 PM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "eps005-fine": {
+      "archived_sha256": "f492b6358885329c034384a2a43a0d63bc30fafea7416a8b952e8cb701c54248",
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "full",
+        "eps005-fine"
+      ],
+      "command_sha256": "872e5a66142109898d894339e520d24872a760ecec89de315b52fe97783a21b5",
+      "cpu": 8,
+      "end": "Sun Dec 27 09:17:20 PM UTC 2026",
+      "group": "sah27f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-sah27f-eps005-fine.1",
+      "output_sha256": "f492b6358885329c034384a2a43a0d63bc30fafea7416a8b952e8cb701c54248",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:36:41 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "eps005-joint": {
+      "archived_sha256": "3997c725a4af7d731fca93599e8be0776b9eb212b42f12cdfe14998910562be6",
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "full",
+        "eps005-joint"
+      ],
+      "command_sha256": "c643363f834ff2e518ab71d2fbdd8e962f44a05b39f8181f5dce8af41e21213a",
+      "cpu": 8,
+      "end": "Sun Dec 27 10:38:00 PM UTC 2026",
+      "group": "sah27f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-sah27f-eps005-joint.1",
+      "output_sha256": "3997c725a4af7d731fca93599e8be0776b9eb212b42f12cdfe14998910562be6",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:36:34 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "eps005-local": {
+      "archived_sha256": "c54f3677c3ed5b39ea2723dc287c9220887f6a0336c7b105caea1c41900084e9",
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "full",
+        "eps005-local"
+      ],
+      "command_sha256": "ff1751d687d665609432b64b22af11d8c722f2c9866f7c98d6719e3545454bf8",
+      "cpu": 8,
+      "end": "Sun Dec 27 06:06:45 PM UTC 2026",
+      "group": "sah27f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-sah27f-eps005-local.1",
+      "output_sha256": "c54f3677c3ed5b39ea2723dc287c9220887f6a0336c7b105caea1c41900084e9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:36:32 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "eps020-coarse": {
+      "archived_sha256": "222235800015327db1ec65d1c13b6f7fe3a091923586e7da7123510e9c7b19e7",
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "full",
+        "eps020-coarse"
+      ],
+      "command_sha256": "6f76b4a02a3c8e40d34a83b84205b00d95f2f2af67ea7d3028d0fc4d3b653b9d",
+      "cpu": 8,
+      "end": "Sun Dec 27 04:35:43 PM UTC 2026",
+      "group": "sah27f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-sah27f-eps020-coarse.1",
+      "output_sha256": "222235800015327db1ec65d1c13b6f7fe3a091923586e7da7123510e9c7b19e7",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:36:37 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "eps020-fine": {
+      "archived_sha256": "98b8b45ed5cbda8b65231c9283e1c59ddd8c033a879330aef0a708ff12fec9fa",
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "full",
+        "eps020-fine"
+      ],
+      "command_sha256": "5ce7ecc5555b01bf8b23cb4f6b0f029b7988828f363559ffcfd8f97f5c403432",
+      "cpu": 8,
+      "end": "Sun Dec 27 08:07:14 PM UTC 2026",
+      "group": "sah27f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-sah27f-eps020-fine.1",
+      "output_sha256": "98b8b45ed5cbda8b65231c9283e1c59ddd8c033a879330aef0a708ff12fec9fa",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:36:45 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "eps020-joint": {
+      "archived_sha256": "be9093e0969e3bb32e2ee887b481d42a3f501a5d45cf3fbbb795d143d389c804",
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "full",
+        "eps020-joint"
+      ],
+      "command_sha256": "2567dadd8b55aeb6ee7ce12dbaeca08e3ab78d1fefb1afff4a6399357dc00e30",
+      "cpu": 8,
+      "end": "Sun Dec 27 09:59:02 PM UTC 2026",
+      "group": "sah27f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-sah27f-eps020-joint.1",
+      "output_sha256": "be9093e0969e3bb32e2ee887b481d42a3f501a5d45cf3fbbb795d143d389c804",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:36:39 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    },
+    "eps020-local": {
+      "archived_sha256": "faf1043b3e3adcb1dce202991a637bc49da762f1444560a692ca72337b3b7fe9",
+      "args": [
+        "python3",
+        "-B",
+        "history.py",
+        "full",
+        "eps020-local"
+      ],
+      "command_sha256": "9bbf7ed3ff49cc11e0946f54878bfcb2a997dd6334a279028693b4335f2980ea",
+      "cpu": 8,
+      "end": "Sun Dec 27 05:49:17 PM UTC 2026",
+      "group": "sah27f",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "adaptive_run.py": "2122162ef485a5c54595c47ae26e63500ee7289d747dbffc4418f05794606ff9",
+        "history.py": "32a26c98d2bcd63e1f83760ed66e6f8edcb70d45850a4a5cf352903e71301aee",
+        "initial.csv": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+        "solver": "58a99bfebb103e970ad027705fd43fb08f2125a7c108b4aa394e99b9d18335d9"
+      },
+      "memory": "20Gi",
+      "name": "om26-sah27f-eps020-local.1",
+      "output_sha256": "faf1043b3e3adcb1dce202991a637bc49da762f1444560a692ca72337b3b7fe9",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "21474836480"
+      ],
+      "return_code": 0,
+      "start": "Sun Dec 27 09:36:48 AM UTC 2026",
+      "threads": 8,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "e1e1403452b32b58d6cbbf1d4101f8504721ac2c510f009784f76f99d55324c4"
+}
