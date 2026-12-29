@@ -92,6 +92,11 @@ the run, which are not in the repository either. `figures/make_balance.py` draws
 from `data/load-balance-8.npz`. `figures/make_usage.py` draws computing time and tokens per day from `data/`. `figures/make_disc.py` draws the disc of gas and dust; its maps need a snapshot of run D, which is not in the repository. `figures/make_finer_merger.py` and `figures/make_bar.py` draw the finer merger and the bars. The film stills come from `scripts/films/merger.py` and
 `benchmarks/galaxy/bar/wide.py`. A two-page summary for collaborators is in [`../overview`](../overview/overview.pdf).
 
+The [28 December internal review draft](../overview.pdf) covers the evidence,
+open problems and proposed priorities for manuscript v25. Its
+[LaTeX source](../overview.tex) records the scope of the review. For later
+MPI timings, see the [scaling measurements](../../benchmarks/m2/shared-solve/README.md#fewer-processes-with-more-threads).
+
 `REVIEW.md` ranks the major issues and marks each fixed or open (including the two
 `[TODO: ...]` items that need author input: author list/contributions and the BMFTR grant
 number). `CHANGES.md` logs every change of substance, before -> after, with its section.

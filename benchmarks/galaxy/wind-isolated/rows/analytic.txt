@@ -1,0 +1,6 @@
+test_outward_unbound_flux_and_crossing (__main__.Escape.test_outward_unbound_flux_and_crossing) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
