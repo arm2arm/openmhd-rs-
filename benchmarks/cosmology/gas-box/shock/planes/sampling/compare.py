@@ -35,11 +35,18 @@ def restricted(source, n, key, ref):
         check(all(largest[k] < 1e-8 for k in p.PROFILES if k != "speed" or name == "cell"),
               "bins changed")
         summary["max_bin_change"] = largest
+        summary["speed_change"] = [(a["speed"] - b["speed"]).tolist() for a, b in zip(rows, fine)]
+        both = {k: (rows[0][k]+rows[1][k])/2 for k in rows[0]}
+        # The gas projection does not sample the dark sheets. Only retain gas errors.
+        both.update(total=heat.sum(), fold=stored["fold"])
+        gas = p.errors(both, ref)
+        del gas["fold"]
+        summary["gas_errors"] = gas
         result[name] = summary
     return result
 
 
-def trajectories(file, n, info):
+def trajectories(file, n, info, variation=False):
     raw = gzip.decompress(file.read_bytes())
     check(sha256(raw).hexdigest() == info["sha256"], "cold SHA")
     lines = iter(raw.decode().splitlines()[1:])
@@ -60,6 +67,12 @@ def trajectories(file, n, info):
         check(abs(abs(summary["mean"]["signed"])-errors["front_place"]) <= 1e-10
               and abs(abs(summary["mean"]["mass_offset"])-errors["front_mass"]) <= 1e-10,
               "changed cold front")
+        if variation:
+            inward = -(v + np.roll(v, -1)) / 2
+            mask = (np.arange(n//2) + 0.5) * 2/n < WANTED[key]["front_mass"]
+            summary["velocity_variation"] = np.mean([
+                np.abs(np.diff(u[mask])).sum() / np.max(u)
+                for u in (inward[:n//2], -inward[n//2:][::-1])])
         yield key, summary
 
 

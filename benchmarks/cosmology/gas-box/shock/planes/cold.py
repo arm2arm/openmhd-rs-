@@ -49,9 +49,9 @@ def measure(layers, n, budget):
     return result
 
 
-def audit(file, law, n, rate):
+def audit(file, law, n, rate, manifest):
     raw = file.read_bytes()
-    job = json.loads((HERE / "provenance.json").read_bytes())["runs"][file.stem]
+    job = json.loads(manifest.read_bytes())["runs"][file.stem]
     require(sha256(raw).hexdigest() == job["output_sha256"], "changed output " + file.stem)
     lines = iter(raw.decode().splitlines())
     require(next(lines) == f"PLANE_V1 {law} {n} {rate}", "identity")
@@ -98,11 +98,11 @@ def audit(file, law, n, rate):
                 profiles=profiles, budgets=budgets)
 
 
-def compare(folder, law):
+def compare(folder, law, manifest=HERE / "provenance.json"):
     sizes = [(32, 1), (64, 1), (64, 2)]
-    if law != "curvature":
+    if law not in ("curvature", "compact"):
         sizes.append((128, 1))
-    cases = {f"{n}-{rate}": audit(folder/f"{law}-{n}-{rate}.txt", law, n, rate)
+    cases = {f"{n}-{rate}": audit(folder/f"{law}-{n}-{rate}.txt", law, n, rate, manifest)
              for n, rate in sizes}
     failures, clock = [], {}
     for epoch in p.AFTER:
