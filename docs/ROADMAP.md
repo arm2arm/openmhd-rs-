@@ -706,7 +706,11 @@ divergences increased. The [full N = 32 crossing](../benchmarks/m2/inclined-tube
 passed 23 preliminary checks. The [fixed-grid run](../benchmarks/m2/inclined-tube/rectangular/full/FIXED.md)
 retained 99.89% of its initial magnetic energy at t = 1 against
 92.08% in the printed curve. All ten measurements fell outside
-the stroke intervals. The moving controls and paper agreement remain open.
+the stroke intervals. The [three N = 32 runs](../benchmarks/m2/inclined-tube/rectangular/full/README.md)
+passed their engineering checks. The rigid comoving grid retained
+99.99991% of its initial magnetic energy. The joint boost changed the scaled
+magnetic field by 3.19 × 10⁻¹⁴ in mean vector norm. Agreement with
+Figure 15 remains open.
 
 The [gas-driven blast](../benchmarks/m2/c03/live-blast/RESULTS.md)
 passed all six runs through t = 0.02, including boosts and exact
