@@ -1,10 +1,11 @@
 //! A periodic box of gas and dark matter, or of dark matter alone, from a high
 //! redshift to today. See `benchmarks/cosmology/gas-box/PROTOCOL.md`.
 //!
-//! `cosmic-box {gas|gas-collapsing|dark} START.csv GROUP END HOURS FOLDER`
+//! `cosmic-box {gas|gas-flow|dark} START.csv GROUP END HOURS FOLDER`
 //!
-//! `gas-collapsing` moves the mesh with [`Motion::Collapsing`] instead of
-//! [`Motion::Flow`]. The restart file does not say which, so go on with the same word.
+//! `gas` moves the mesh with [`Motion::Collapsing`]. `gas-flow` is [`Motion::Flow`],
+//! which all boxes before 29 December 2026 used. `FOLDER/motion.txt` keeps the word,
+//! and a run does not go on with the other one. Without that file it was `gas-flow`.
 //!
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
@@ -130,9 +131,28 @@ type Vec3Index = [usize; 3];
 
 fn motion(kind: &str) -> Motion {
     match kind {
-        "gas-collapsing" => Motion::Collapsing,
+        "gas" => Motion::Collapsing,
         _ => Motion::Flow,
     }
+}
+
+/// Writes the word for the motion into the folder of a new run, and refuses to go on
+/// with another word.
+pub(crate) fn keep_motion(folder: &Path, kind: &str, resumed: bool) -> Result<()> {
+    let path = folder.join("motion.txt");
+    if resumed {
+        let before = fs::read_to_string(path).unwrap_or("gas-flow".into());
+        let before = before.trim();
+        if before != kind {
+            return Err(format!("this run began with {before}, not with {kind}").into());
+        }
+        return Ok(());
+    }
+    in_step(if writes() {
+        fs::write(path, format!("{kind}\n"))
+    } else {
+        Ok(())
+    })
 }
 
 fn start(kind: &str, path: &Path, group: usize) -> Result<(Gas, Vec<Dark>)> {
@@ -548,13 +568,13 @@ fn main() -> Result<()> {
 }
 
 pub fn run(args: &[String]) -> Result<()> {
-    const USAGE: &str = "expected {gas|gas-collapsing|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
+    const USAGE: &str = "expected {gas|gas-flow|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
     let mut k08 = None;
     let stars = match (kind.as_str(), extra) {
-        ("gas" | "gas-collapsing" | "dark", []) => None,
+        ("gas" | "gas-flow" | "dark", []) => None,
         ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
             let mut flags = flags.to_vec();
             if let Some(i) = flags.iter().position(|f| f == "--k08-bh") {
@@ -618,6 +638,9 @@ pub fn run(args: &[String]) -> Result<()> {
     };
     let background = FlatLambdaCdm::new(100.0, MATTER, GRAVITY)?;
     let resumed = restart.exists();
+    if kind.starts_with("gas") {
+        keep_motion(folder, kind, resumed)?;
+    }
     let mut universe = if let Some(config) = stars {
         if resumed {
             let run = Universe::from_source_checkpoint(
