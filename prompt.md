@@ -4690,3 +4690,11 @@ The run needs a step that evolves the field, which did not exist. In answer to t
 **12:37 UTC · Claude in Orca (user)**
 
 > show me the carried-field PR once it's open
+
+**13:54 UTC · Claude in Orca (user)**
+
+> show me the cosmology test results on main
+
+**16:02 UTC · Claude in Orca (user)**
+
+> yes, open a GitHub issue for the cosmology failure
