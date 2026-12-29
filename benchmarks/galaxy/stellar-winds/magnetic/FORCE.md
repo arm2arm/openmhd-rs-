@@ -33,11 +33,14 @@ after the first measurement. They guard the scheme against changes and are no in
 
 Errors of the velocity, relative to its mean size, or for the strings to the amplitude:
 
-| Test | 12³ | 16³ | 24³ | No force |
-| --- | ---: | ---: | ---: | ---: |
-| Strings | 20% | 11% | 6.1% | 83% |
-| Sheet | 88% | 49% | 19% | 100% |
-| Ring | 88% | 69% | 39% | 120% |
+| Test | 12³ | 16³ | 24³ | 36³ | 48³ | No force |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strings | 20% | 11% | 6.1% | 3.9% | | 83% |
+| Sheet | 88% | 49% | 19% | 7.9% | 4.2% | 100% |
+| Ring | 88% | 69% | 39% | 20% | 12% | 120% |
+
+The meshes with 36³ and 48³ cells ran once at `a25af7221` ([output](force/unit.txt)). Between the two finest meshes the order is 2.2 for the
+sheet, 1.8 for the ring and only 1.1 for the strings, whose exact solution leaves out the pressure of the wave.
 
 The total energy changes by 0.6% of the magnetic energy for the strings at 16³, and by 7% of the work of the field for the sheet.
 A run with splits goes on from its two files to the last bit.
