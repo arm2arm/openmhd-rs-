@@ -104,29 +104,59 @@ impl Transport {
         q: &[Primitive],
         slopes: &[[Values; 3]],
         rate: &mut Rate,
-        mut viscous_work: Option<&mut Sum>,
+        viscous_work: Option<&mut Sum>,
     ) -> Result<TransportLimit, String> {
         let c = mesh.config;
         let mut heat = [Sum::default(); 2];
         let mut low = f64::INFINITY;
         let mut high = 0.0_f64;
         let local = parallel::map(q.len(), |i| self.local(c.shear(), q[i], &slopes[i]));
-        let resistive = self.resistivity != 0.;
-        for ((p, item), cell) in q.iter().zip(&local).zip(&mut rate.cells) {
-            for &part in &item.heat[1..] {
-                heat[1].add(part);
-            }
-            low = low.min(p.density);
-            high = high.max(p.density);
-            if resistive {
+        // The heat is one long sum in a fixed order. Meanwhile the team does the rest.
+        let sum = || {
+            for (p, item) in q.iter().zip(&local) {
+                for &part in &item.heat[1..] {
+                    heat[1].add(part);
+                }
                 heat[0].add(item.heat[0]);
-                cell.potential = plus(cell.potential, 1., item.potential_rate);
+                low = low.min(p.density);
+                high = high.max(p.density);
             }
-        }
+        };
+        let transfer = || self.transfer(mesh, q, &local, rate, viscous_work);
+        let (_, conductance) = parallel::join(sum, transfer);
         rate.exchange.ohmic_heat = mesh.volume * heat[0].total();
         rate.exchange.viscous_heat = mesh.volume * heat[1].total();
         self.validate_heat(rate.exchange)?;
 
+        // Each centred gradient symbol is bounded by 1/h even when the
+        // radial difference interpolates two rows. The trace-free symmetric
+        // stress has operator norm 2 mu. Bound in the mass-weighted norm.
+        let k2 = mesh.spacing[0].recip().powi(2) + mesh.spacing[1].recip().powi(2);
+        let viscous = 2. * self.viscosity * high / low;
+        let thermal = (c.gamma - 1.) * conductance / (mesh.volume * low);
+        Ok(TransportLimit {
+            rate: k2 * (self.resistivity + viscous) + thermal,
+            low,
+            high,
+            conductance,
+        })
+    }
+
+    /// Adds the transfers through all faces and returns the conductance of a cell.
+    fn transfer(
+        self,
+        mesh: &Mesh,
+        q: &[Primitive],
+        local: &[Local],
+        rate: &mut Rate,
+        mut viscous_work: Option<&mut Sum>,
+    ) -> f64 {
+        let c = mesh.config;
+        if self.resistivity != 0. {
+            parallel::update_indexed(&mut rate.cells, GRAIN, |i, cell| {
+                cell.potential = plus(cell.potential, 1., local[i].potential_rate);
+            });
+        }
         let mut conductance = 0.;
         let mut seam_work = Sum::default();
         for &face in &mesh.faces {
@@ -189,19 +219,7 @@ impl Transport {
             });
         }
         rate.exchange.seam[4] += seam_work.total();
-
-        // Each centred gradient symbol is bounded by 1/h even when the
-        // radial difference interpolates two rows. The trace-free symmetric
-        // stress has operator norm 2 mu. Bound in the mass-weighted norm.
-        let k2 = mesh.spacing[0].recip().powi(2) + mesh.spacing[1].recip().powi(2);
-        let viscous = 2. * self.viscosity * high / low;
-        let thermal = (c.gamma - 1.) * conductance / (mesh.volume * low);
-        Ok(TransportLimit {
-            rate: k2 * (self.resistivity + viscous) + thermal,
-            low,
-            high,
-            conductance,
-        })
+        conductance
     }
 }
 

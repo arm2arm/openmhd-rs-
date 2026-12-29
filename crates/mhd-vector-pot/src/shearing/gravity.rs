@@ -127,7 +127,7 @@ impl Mesh {
         .validate(c)?;
         let [nx, ny, nz] = c.cells;
         let n = nx * ny * nz;
-        if mass.len() != n || !mass.iter().all(|m| m.is_finite() && *m >= 0.) {
+        if mass.len() != n || !parallel::all(n, |i| mass[i].is_finite() && mass[i] >= 0.) {
             return Err("invalid masses on the shearing lattice".into());
         }
         let mut field = Field {
@@ -170,10 +170,12 @@ impl Mesh {
             let zp = C::new(0., -kz) * phi + phi * C::i();
             (xy, zp, Some(sheared))
         });
-        for sheared in modes.iter().filter_map(|mode| mode.2) {
-            field.shear_power -= sheared;
-        }
-        let mut xy = parallel::map(n, |i| modes[i].0);
+        let sheared = || {
+            let parts = modes.iter().filter_map(|mode| mode.2);
+            parts.fold(0., |sum, part| sum - part)
+        };
+        let (power, mut xy) = parallel::join(sheared, || parallel::map(n, |i| modes[i].0));
+        field.shear_power = power;
         let mut zp = parallel::map(n, |i| modes[i].1);
         transform(&mut xy, c.cells, true);
         transform(&mut zp, c.cells, true);
@@ -276,11 +278,9 @@ impl Field {
     fn checked(self) -> Result<Self, String> {
         if !self.energy.is_finite()
             || !self.shear_power.is_finite()
-            || !self
-                .potential
-                .iter()
-                .chain(self.acceleration.iter().flatten())
-                .all(|x| x.is_finite())
+            || !parallel::all(self.potential.len(), |i| {
+                self.potential[i].is_finite() && self.acceleration[i].iter().all(|x| x.is_finite())
+            })
         {
             return Err("nonfinite disc gravity".into());
         }

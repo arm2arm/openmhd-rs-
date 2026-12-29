@@ -21,6 +21,7 @@ pub use mesh::Mesh;
 use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
 use moving_mesh::parallel::{self, peers};
 pub use stage_work::{StageLimit, StageWork};
+use std::num::NonZeroUsize;
 use std::sync::atomic::{AtomicBool, Ordering};
 pub use transport::Transport;
 
@@ -113,6 +114,14 @@ pub struct Snapshot {
     pub exchange: Exchange,
 }
 
+impl Snapshot {
+    /// A clone that a team makes together.
+    fn copy(&self) -> Self {
+        let state = parallel::map(self.state.len(), |i| self.state[i]);
+        Self { state, ..*self }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct ShearingBox {
     snapshot: Snapshot,
@@ -148,14 +157,21 @@ impl Sum {
     }
 }
 
+/// One task for each of several sums over all cells or faces. Every sum keeps its
+/// order and so its rounding.
+fn sums<T: Send>(count: usize, sum: impl Fn(usize) -> T + Sync + Send) -> Vec<T> {
+    parallel::map_indexed(count, NonZeroUsize::MIN, sum)
+}
+
 fn totals(state: &[CellState3]) -> Conservative {
-    let mut sums = [Sum::default(); 5];
-    for cell in state {
-        for (sum, component) in sums.iter_mut().zip(cell.conserved) {
-            sum.add(component);
+    let sums = sums(5, |k| {
+        let mut sum = Sum::default();
+        for cell in state {
+            sum.add(cell.conserved[k]);
         }
-    }
-    sums.map(Sum::total)
+        sum.total()
+    });
+    std::array::from_fn(|k| sums[k])
 }
 
 /// The state and oriented ALE flux have the same transformation. The
@@ -193,7 +209,7 @@ impl Mesh {
         if disc.gravity == Gravity::None {
             return Ok(None);
         }
-        let masses: Vec<_> = state.iter().map(|s| s.conserved[0]).collect();
+        let masses = parallel::map(state.len(), |i| state[i].conserved[0]);
         self.gravity(disc.gravity, &masses).map(Some)
     }
 
@@ -244,11 +260,14 @@ impl ShearingBox {
         // Only add one box loss to the history per half step. Adding
         // billions of small terms directly loses late-time heat.
         let mut heat = Sum::default();
-        for (cell, p) in s.state.iter_mut().zip(q) {
-            let loss = fraction * mesh.volume * p.pressure / (s.config.gamma - 1.);
-            cell.conserved[4] -= loss;
-            heat.add(loss);
-        }
+        let gamma = s.config.gamma;
+        let losses = parallel::map(q.len(), |i| {
+            fraction * mesh.volume * q[i].pressure / (gamma - 1.)
+        });
+        parallel::update_indexed(&mut s.state, GRAIN, |i, cell| {
+            cell.conserved[4] -= losses[i];
+        });
+        losses.into_iter().for_each(|loss| heat.add(loss));
         s.exchange.cooled += heat.total();
         Ok(())
     }
@@ -468,6 +487,8 @@ fn trace(q: Values, gradient: &[Values; 3], dx: Vec3, sign: f64) -> Primitive {
     }
 }
 
+const GRAIN: NonZeroUsize = NonZeroUsize::new(256).unwrap();
+
 struct Rate {
     cells: Vec<CellState3>,
     exchange: Exchange,
@@ -492,13 +513,18 @@ impl Mesh {
     }
 
     fn regularize(&self, state: &[CellState3], q: &[Primitive], rates: &mut [CellState3]) {
+        // Without a field there is nothing to damp.
+        if parallel::all(state.len(), |i| {
+            state[i].potential == [0.; 3] && state[i].phi == 0.
+        }) {
+            return;
+        }
         let h = self.spacing.into_iter().fold(f64::INFINITY, f64::min);
-        let speed = q
-            .iter()
-            .map(|p| {
-                ((self.config.gamma * p.pressure + dot(p.magnetic, p.magnetic)) / p.density).sqrt()
-            })
-            .fold(0., f64::max);
+        let speeds = parallel::map(q.len(), |i| {
+            let p = &q[i];
+            ((self.config.gamma * p.pressure + dot(p.magnetic, p.magnetic)) / p.density).sqrt()
+        });
+        let speed = speeds.into_iter().fold(0., f64::max);
         let scale = 0.01 * speed / h;
         let first = parallel::map(state.len(), |i| {
             self.laplace(i, |j| {
@@ -775,25 +801,34 @@ impl Config {
         };
         // Forces of the orbit and of gravity, the work of gravity on the background
         // flow, and the rates without the faces.
-        let own = parallel::try_map(n, |i| {
-            let cell = &state[i];
-            let [mass, mx, my, _, _] = cell.conserved;
+        let orbit = |i: usize| -> Conservative {
+            let [mass, mx, my, _, _] = state[i].conserved;
             let flow = mesh.auxiliary(x(i))[1];
             let twice = 2. * self.orbit.rate;
-            let orbit = [
+            [
                 0.,
                 twice * (my - mass * flow),
                 -twice * mx,
                 0.,
                 -twice * flow * mx,
-            ];
-            let (mut force, mut gravity) = (orbit, None);
+            ]
+        };
+        let pulled = |p: &Field, i: usize| -> Conservative {
+            let mass = state[i].conserved[0];
+            let flow = mesh.auxiliary(x(i))[1];
+            let [fx, fy, fz] = p.acceleration[i].map(|g| mass * g);
+            [0., fx, fy, fz, flow * fy + self.vertical_speed * fz]
+        };
+        let spare = CellState3 {
+            conserved: [0.; 5],
+            potential: [0.; 3],
+            phi: 0.,
+        };
+        let mut cells = each(n, spare, |i| {
+            let cell = &state[i];
+            let mut force = orbit(i);
             if let Some(p) = &pull {
-                let [fx, fy, fz] = p.acceleration[i].map(|g| mass * g);
-                let background = flow * fy + self.vertical_speed * fz;
-                let row = [0., fx, fy, fz, background];
-                force = plus(force, 1., row);
-                gravity = Some(row);
+                force = plus(force, 1., pulled(p, i));
             }
             let grad = mesh.gradient(i, POLAR, |j| {
                 let s = &state[j];
@@ -808,26 +843,26 @@ impl Config {
             // U x mean is accounted for by mean_at, never a periodic A.
             let mut potential = grad.map(|d| d[3]);
             potential[0] += self.shear() * cell.potential[1];
-            let rate = CellState3 {
+            Ok(CellState3 {
                 conserved: force,
                 potential,
                 phi: cleaning.rate(cell.phi, div, sound, radius)?,
-            };
-            Ok((orbit, gravity, rate))
+            })
         })?;
-        let mut cells = Vec::with_capacity(n);
-        for (orbit, gravity, rate) in own {
-            exchange.orbit = plus(exchange.orbit, 1., orbit);
-            if let Some(gravity) = gravity {
-                exchange.gravity = plus(exchange.gravity, 1., gravity);
-                exchange.background_work += gravity[4];
-            }
-            cells.push(rate);
-        }
         if disc.regularize {
             mesh.regularize(state, &q, &mut cells);
         }
-        // Per contact: the fluid flux on either side and the work of gravity.
+        // The exact mass flow through the moving face multiplies
+        // the potential drop. Half is assigned to each neighbour.
+        let works = pull.as_ref().map(|p| {
+            parallel::map(faces.len(), |id| {
+                let (i, f, neighbour) = mesh.contact(id);
+                neighbour.map_or(0., |j| {
+                    f.area * faces[id][0] * (p.potential[i] - p.potential[j])
+                })
+            })
+        });
+        // The fluid flux on either side of each contact.
         let rows = parallel::map(faces.len(), |id| {
             let row = &faces[id];
             let (i, f, neighbour) = mesh.contact(id);
@@ -841,20 +876,13 @@ impl Config {
             } else {
                 fluid
             };
-            // The exact mass flow through the moving face multiplies
-            // the potential drop. Half is assigned to each neighbour.
-            let work = match (&pull, neighbour) {
-                (Some(p), Some(j)) => Some(f.area * row[0] * (p.potential[i] - p.potential[j])),
-                _ => None,
-            };
-            (fluid, received, work)
+            (fluid, received)
         });
         // Every cell adds its contacts in their order, for the same rounding with any team.
-        let grain = std::num::NonZeroUsize::new(32).unwrap();
-        parallel::update_indexed(&mut cells, grain, |cell, out| {
+        parallel::update_indexed(&mut cells, GRAIN, |cell, out| {
             for (id, own) in mesh.contacts_of(cell) {
                 let (_, f, neighbour) = mesh.contact(id);
-                let (fluid, received, work) = &rows[id];
+                let (fluid, received) = &rows[id];
                 if neighbour.is_none() {
                     out.conserved[3] += -f.area * fluid[3];
                 } else if own {
@@ -862,8 +890,10 @@ impl Config {
                 } else {
                     out.conserved = plus(out.conserved, f.area, *received);
                 }
-                if let Some(work) = work {
-                    out.conserved[4] += 0.5 * work;
+                if let Some(works) = &works
+                    && neighbour.is_some()
+                {
+                    out.conserved[4] += 0.5 * works[id];
                 }
                 let emf = [faces[id][5], faces[id][6], faces[id][7]];
                 out.potential = plus(out.potential, f.weight, emf);
@@ -874,17 +904,40 @@ impl Config {
                 sum + mesh.contact(id).1.area * faces[id][8]
             })
         });
-        let count = mesh.faces.len();
-        for (id, (fluid, received, work)) in rows.iter().enumerate() {
-            let (i, k) = (id / count, id % count);
-            if id >= n * count || mesh.wall(i, mesh.faces[k].shift) {
-                exchange.wall += -mesh.contact(id).1.area * fluid[3];
-            } else if i % self.cells[0] == self.cells[0] - 1 && mesh.faces[k].shift[0] != 0 {
-                let change = plus(*received, -1., *fluid);
-                exchange.seam = plus(exchange.seam, mesh.faces[k].area, change);
+        // The five parts of the orbit's force, then those of gravity over the cells and,
+        // for the energy, over the cells and faces.
+        let forces = sums(10, |k| {
+            let part = k % 5;
+            if k < 5 {
+                let sum = (0..n).fold(0., |sum, i| sum + orbit(i)[part]);
+                return (sum, sum);
             }
-            if let Some(work) = work {
-                exchange.gravity[4] += work;
+            let Some(p) = &pull else { return (0., 0.) };
+            let cells = (0..n).fold(0., |sum, i| sum + pulled(p, i)[part]);
+            let faces = works.iter().flatten().filter(|_| part == 4);
+            (cells, faces.fold(cells, |sum, work| sum + work))
+        });
+        exchange.orbit = std::array::from_fn(|k| forces[k].0);
+        exchange.gravity = std::array::from_fn(|k| forces[5 + k].1);
+        exchange.background_work = forces[9].0;
+        let count = mesh.faces.len();
+        for i in (self.cells[0] - 1..n).step_by(self.cells[0]) {
+            for (k, f) in mesh
+                .faces
+                .iter()
+                .enumerate()
+                .filter(|(_, f)| f.shift[0] != 0)
+            {
+                let (fluid, received) = &rows[i * count + k];
+                exchange.seam = plus(exchange.seam, f.area, plus(*received, -1., *fluid));
+            }
+        }
+        if mesh.walls {
+            for (id, (fluid, _)) in rows.iter().enumerate() {
+                let (_, f, neighbour) = mesh.contact(id);
+                if neighbour.is_none() {
+                    exchange.wall += -f.area * fluid[3];
+                }
             }
         }
         let mut rate = Rate { cells, exchange };
@@ -988,13 +1041,13 @@ impl ShearingBox {
         // Keep both in private storage until every stage passes.
         let mut cooled;
         let s = if s.disc.beta.is_some() {
-            cooled = s.clone();
+            cooled = s.copy();
             Self::cool(&mut cooled, &self.mesh, self.eos, 0.5 * dt)?;
             &cooled
         } else {
             s
         };
-        let mut trial = s.clone();
+        let mut trial = s.copy();
         let mut mesh = self.mesh.clone();
         let stages = [(1., end), (0.25, s.time + 0.5 * dt), (2. / 3., end)];
         for (stage, (weight, time)) in stages.into_iter().enumerate() {
@@ -1004,8 +1057,7 @@ impl ShearingBox {
                 trace: trace.as_deref_mut(),
             });
             let rate = c.rates(&mesh, &trial, self.eos, dt, averages, sample)?;
-            let grain = std::num::NonZeroUsize::new(256).unwrap();
-            parallel::update_indexed(&mut trial.state, grain, |i, b| {
+            parallel::update_indexed(&mut trial.state, GRAIN, |i, b| {
                 let (a, d) = (&s.state[i], &rate.cells[i]);
                 b.conserved = average(a.conserved, b.conserved, d.conserved, dt, weight);
                 b.potential = average(a.potential, b.potential, d.potential, dt, weight);
