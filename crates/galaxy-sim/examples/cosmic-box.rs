@@ -1,7 +1,10 @@
 //! A periodic box of gas and dark matter, or of dark matter alone, from a high
 //! redshift to today. See `benchmarks/cosmology/gas-box/PROTOCOL.md`.
 //!
-//! `cosmic-box {gas|dark} START.csv GROUP END HOURS FOLDER`
+//! `cosmic-box {gas|gas-collapsing|dark} START.csv GROUP END HOURS FOLDER`
+//!
+//! `gas-collapsing` moves the mesh with [`Motion::Collapsing`] instead of
+//! [`Motion::Flow`]. The restart file does not say which, so go on with the same word.
 //!
 //! `cosmic-box stars-zero-uv START.csv GROUP END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]`
 //!
@@ -125,7 +128,14 @@ fn curve(position: Vec3) -> u64 {
 
 type Vec3Index = [usize; 3];
 
-fn start(with_gas: bool, path: &Path, group: usize) -> Result<(Gas, Vec<Dark>)> {
+fn motion(kind: &str) -> Motion {
+    match kind {
+        "gas-collapsing" => Motion::Collapsing,
+        _ => Motion::Flow,
+    }
+}
+
+fn start(kind: &str, path: &Path, group: usize) -> Result<(Gas, Vec<Dark>)> {
     let mut dark = read(path, group)?;
     let nothing = |_| Primitive {
         density: 1.0,
@@ -133,7 +143,7 @@ fn start(with_gas: bool, path: &Path, group: usize) -> Result<(Gas, Vec<Dark>)> 
         pressure: 1.0,
         tracers: [0.0; TRACERS],
     };
-    if !with_gas {
+    if kind == "dark" {
         return Ok((
             Gas::new(BOX, GAMMA, Motion::Flow, Vec::new(), nothing)?,
             dark,
@@ -145,7 +155,7 @@ fn start(with_gas: bool, path: &Path, group: usize) -> Result<(Gas, Vec<Dark>)> 
         .iter()
         .map(|p| BOX.wrap(add(p.position, [-0.5 * (1.0 - part) * spacing; 3])))
         .collect();
-    let mut gas = Gas::new(BOX, GAMMA, Motion::Flow, sites, nothing)?;
+    let mut gas = Gas::new(BOX, GAMMA, motion(kind), sites, nothing)?;
     let mean = MATTER_DENSITY * part;
     let heat = 1.5 * BOLTZMANN * KELVIN / NEUTRAL * FIRST * FIRST;
     for ((cell, shape), p) in gas.cells.iter_mut().zip(&gas.mesh.shapes).zip(&mut dark) {
@@ -305,7 +315,7 @@ fn own_particles(count: usize) -> Range<usize> {
 }
 
 /// The numbers at the start of a file, the gas and the own dark matter.
-fn load(path: &Path) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
+fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
     let file = File::open(path)?;
     let head: [f64; HEAD] = read_at(&file, 0, HEAD)?
         .try_into()
@@ -342,9 +352,9 @@ fn load(path: &Path) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
     });
     let mut gas = if shared.is_some() {
         let volumes: Vec<_> = rows.iter().map(|r| r[15]).collect();
-        Gas::divided(BOX, GAMMA, Motion::Flow, cells, (sites, contents), &volumes)?
+        Gas::divided(BOX, GAMMA, motion, cells, (sites, contents), &volumes)?
     } else {
-        Gas::restore(BOX, GAMMA, Motion::Flow, sites, contents)?
+        Gas::restore(BOX, GAMMA, motion, sites, contents)?
     };
     gas.faint = FAINT;
     Ok((head, gas, dark.collect()))
@@ -362,7 +372,7 @@ fn divide(gas: Gas, dark: Vec<Dark>) -> Result<(Gas, Vec<Dark>)> {
         .map(|s| s.volume)
         .collect();
     let cells = (gas.sites[own.clone()].to_vec(), gas.cells[own].to_vec());
-    let part = Gas::divided(BOX, GAMMA, Motion::Flow, gas.len(), cells, &volumes)?;
+    let part = Gas::divided(BOX, GAMMA, gas.motion, gas.len(), cells, &volumes)?;
     Ok((part, dark[own_particles(dark.len())].to_vec()))
 }
 
@@ -538,13 +548,13 @@ fn main() -> Result<()> {
 }
 
 pub fn run(args: &[String]) -> Result<()> {
-    const USAGE: &str = "expected {gas|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
+    const USAGE: &str = "expected {gas|gas-collapsing|dark} START.csv GROUP END HOURS FOLDER or stars-zero-uv {START.csv GROUP|--dense SIDE} END HOURS FOLDER H TARGET SEED [--k08-bh SEED_A DARK_INDEX RADIUS_KPC_H] [--wind-fraction F --wind-loading ETA]";
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
     let mut k08 = None;
     let stars = match (kind.as_str(), extra) {
-        ("gas" | "dark", []) => None,
+        ("gas" | "gas-collapsing" | "dark", []) => None,
         ("stars-zero-uv", [h, target, seed, flags @ ..]) => {
             let mut flags = flags.to_vec();
             if let Some(i) = flags.iter().position(|f| f == "--k08-bh") {
@@ -631,7 +641,7 @@ pub fn run(args: &[String]) -> Result<()> {
             let (gas, dark) = if dense {
                 dense_box(side)?
             } else {
-                start(true, Path::new(input), group)?
+                start(kind, Path::new(input), group)?
             };
             let mut run = Universe::new(background, accuracy, first, gas, dark)?;
             run.enable_stars(config)?;
@@ -642,9 +652,9 @@ pub fn run(args: &[String]) -> Result<()> {
         }
     } else {
         let (head, gas, dark) = if resumed {
-            load(&restart)?
+            load(&restart, motion(kind))?
         } else {
-            let (gas, dark) = start(kind == "gas", Path::new(input), group)?;
+            let (gas, dark) = start(kind, Path::new(input), group)?;
             let head = [FIRST, 0.0, 0.0, 0.0, gas.len() as f64, dark.len() as f64];
             let (gas, dark) = divide(gas, dark)?;
             (head, gas, dark)
