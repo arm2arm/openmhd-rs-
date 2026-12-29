@@ -91,7 +91,7 @@ computes each verdict again.
 Gain and net heat are shares of the work. The small rest waits in cells that split or merged after the last step. The heat of single
 cells is mostly energy that the fits move between neighbours: the net heat is a small difference of the two sums.
 
-**The heat hardly changes the galaxies.** It is about a millionth of the heat of the gas near the field.
+**The heat hardly changes the galaxies.** It is less than a millionth of the heat of the gas near the field.
 
 <!-- replay: python3 heat/report.py --growth -->
 | Model | Size (pc) | Checks passed | Growth, force alone | Growth with heat | Difference (points) | Peak, force alone / with heat (μG) | Largest magnetic / gas pressure |
