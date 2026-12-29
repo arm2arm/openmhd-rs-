@@ -1,0 +1,6 @@
+test_split_merge_unpaired (__main__.Ledger.test_split_merge_unpaired) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
