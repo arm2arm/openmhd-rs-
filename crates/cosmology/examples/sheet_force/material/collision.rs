@@ -13,6 +13,8 @@ const SPEED: f64 = 9. / 8.;
 pub(crate) enum Law {
     Local,
     Strain,
+    /// The strain law with closing speeds from the velocities of the trial.
+    StrainVelocity,
 }
 
 fn schedule(args: &[String]) -> Result<(usize, usize)> {
@@ -93,6 +95,14 @@ impl Path {
         let speeds = match law {
             Law::Local => None,
             Law::Strain => Some(strain::speeds(q.len(), dt, widths)?),
+            Law::StrainVelocity => Some(strain::from_velocity(q.len(), |i| {
+                let (h0, h1) = widths(i);
+                let j = next(i, q.len());
+                let closing = 0.5 * ((q[i] + old.q[i]) - (q[j] + old.q[j]));
+                // Heat uses the stored widths, so a layer whose width did not
+                // shrink cannot carry a compression left by rounding.
+                (h0, h1, if h0 > h1 { closing } else { 0. })
+            })?),
         };
         let loads = old
             .internal
@@ -138,24 +148,28 @@ impl Grid {
 
     fn solve(&self, old: &State) -> Result<(Vec<f64>, usize, f64)> {
         let mut q = old.q.clone();
+        let mut trials = String::new();
         for iteration in 1..=32 {
             let path = Path::new(old, &q, self.mass, self.dt, self.law)?;
             let impulse = (0..q.len()).map(|i| path.impulse(i, self.dt)).collect();
             let delta = self.inertia.solve(impulse);
-            let mut change = 0_f64;
+            let (mut change, mut node) = (0_f64, 0);
             for (i, v) in q.iter_mut().enumerate() {
                 let new = old.q[i] + delta[i];
                 if !new.is_finite() {
                     return Err("nonfinite collision velocity".into());
                 }
-                change = change.max((new - *v).abs());
+                if (new - *v).abs() > change {
+                    (change, node) = ((new - *v).abs(), i);
+                }
                 *v = new;
             }
             if change <= 5e-13 {
                 return Ok((q, iteration, change));
             }
+            trials += &format!("\nTRIAL {iteration} {change:.17e} {node}");
         }
-        Err("collision Picard iteration failed to converge".into())
+        Err(format!("collision Picard iteration failed to converge{trials}\n").into())
     }
 
     fn advance(&self, old: &State, step: usize, out: &mut impl Write) -> Result<State> {
@@ -242,6 +256,7 @@ fn evolve(n: usize, rate: usize, law: Law, out: &mut impl Write) -> Result<()> {
     let header = match law {
         Law::Local => "COLLISION_V1",
         Law::Strain => "STRAIN_COLLISION_V1",
+        Law::StrainVelocity => "STRAIN_VELOCITY_COLLISION_V1",
     };
     writeln!(out, "{header} {n} {rate} {steps}")?;
     state.frame(out, 0)?;
@@ -350,6 +365,40 @@ mod tests {
     #[test]
     fn strain_first_step_energy_and_boost() -> Result<()> {
         energy_and_boost(Law::Strain)
+    }
+
+    #[test]
+    fn strain_velocity_first_step_energy_and_boost() -> Result<()> {
+        energy_and_boost(Law::StrainVelocity)
+    }
+
+    #[test]
+    fn closing_velocities_do_not_amplify_position_rounding() -> Result<()> {
+        // Two late trials with velocities 1e-13 apart. Every second layer closes.
+        let (n, steps) = (256, 4096);
+        let mut s = State::new(n);
+        let grid = Grid::new(&s, steps, Law::StrainVelocity)?;
+        for (i, (x, q)) in s.x.iter_mut().zip(&mut s.q).enumerate() {
+            *x += 1e-4 * (i as f64).sin();
+            *q = if i % 2 == 0 { SPEED } else { -SPEED };
+        }
+        let nudged: Vec<_> = s.q.iter().map(|v| v * (1. + 1e-13)).collect();
+        let largest = |law| -> Result<f64> {
+            let a = Path::new(&s, &s.q, grid.mass, grid.dt, law)?;
+            let b = Path::new(&s, &nudged, grid.mass, grid.dt, law)?;
+            let pairs = a.loads.iter().zip(&b.loads);
+            Ok(pairs.fold(0., |m, (a, b)| f64::max(m, (a.pressure - b.pressure).abs())))
+        };
+        let (positions, velocities) = (largest(Law::Strain)?, largest(Law::StrainVelocity)?);
+        assert!(positions > 5e-12, "{positions:e}");
+        assert!(velocities < 1e-12, "{velocities:e}");
+        // Both forms agree except for that rounding.
+        let a = Path::new(&s, &s.q, grid.mass, grid.dt, Law::Strain)?;
+        let b = Path::new(&s, &s.q, grid.mass, grid.dt, Law::StrainVelocity)?;
+        for (a, b) in a.loads.iter().zip(&b.loads) {
+            assert!((a.pressure - b.pressure).abs() < 1e-10);
+        }
+        Ok(())
     }
 
     fn energy_and_boost(law: Law) -> Result<()> {
