@@ -36,7 +36,8 @@ fn isolate(m: &Mesh, q: &[Primitive], k: Transport) -> Rate {
                 phi: 0.
             };
             q.len()
-        ],
+        ]
+        .into(),
         exchange: Exchange::default(),
     };
     let bound = k.add_rates(m, q, &gradient, &mut rate, None).unwrap().rate;

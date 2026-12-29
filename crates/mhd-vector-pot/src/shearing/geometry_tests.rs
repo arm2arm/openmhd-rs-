@@ -1,4 +1,4 @@
-use super::Config;
+use super::{Config, mesh::BACK};
 use crate::moving3::OrbitalShear3;
 
 #[test]
@@ -25,8 +25,8 @@ fn faces_match_the_actual_images_and_integrate_a_linear_field() {
                     }
                 }
                 for i in 0..7 * 8 * nz {
-                    let j = m.adjacent(i, face.shift);
-                    assert_eq!(m.adjacent(j, face.shift.map(|v| -v)), i);
+                    let j = m.adjacent(i, face.way);
+                    assert_eq!(m.adjacent(j, face.way + BACK), i);
                     let wraps = i % 7 == 6 && face.shift[0] == 1;
                     let (p, _) = m.image(m.position(j), i32::from(wraps));
                     for (k, v) in p.into_iter().enumerate() {

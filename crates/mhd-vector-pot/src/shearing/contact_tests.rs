@@ -34,6 +34,22 @@ fn gas(density: f64) -> Initial {
     }
 }
 
+/// A cold gas on epicycles. The first stage raises the kinetic energy per mass by
+/// (2 rate v dt)^2 / 2, at the cost of a heat of 0.006. That is too much with a step
+/// of 1/16, and not with half of it.
+fn cold_box() -> ShearingBox {
+    let orbit = OrbitalShear3 {
+        rate: 4.,
+        shear: 0.,
+    };
+    ShearingBox::new_disc(Config { orbit, ..config() }, disc(), |_| Initial {
+        pressure: 0.012,
+        peculiar: [0.25, 0., 0.],
+        ..gas(2.)
+    })
+    .unwrap()
+}
+
 #[test]
 fn stationary_contacts_keep_their_density() {
     // Alternate y rows so the only density mode is the omitted azimuthal
@@ -378,10 +394,6 @@ fn stage_limits_expose_combined_rejection_and_clear_stale_rows() {
         panic!("expected only the first transport check");
     };
     assert_eq!(first.transport, 18.);
-    assert_eq!(
-        reject(law, 1. / 8., "step exceeds shearing cleaning bound"),
-        [None; 3]
-    );
     assert_eq!(reject(law, 0., "invalid shearing time step"), [None; 3]);
 }
 
@@ -565,15 +577,17 @@ fn dyadic_rejects_invalid_or_exhausted_clock() {
 
 #[test]
 fn dyadic_never_retries_other_errors() {
-    let mut sim = ShearingBox::new_disc(config(), disc(), |_| gas(2.)).unwrap();
+    let mut sim = cold_box();
     let before = sim.checkpoint().unwrap();
-    // First trial fails the cleaning bound before either retryable check.
-    // Halving would work, so a permissive retry would be observable.
-    sim.clone().step_contact_with_work(1. / 16.).unwrap();
-    assert_eq!(
-        sim.step_contact_dyadic(1. / 8., 4).unwrap_err(),
-        "step exceeds shearing cleaning bound"
+    // The first trial runs out of heat, which is no retryable check. Halving
+    // would work, so a permissive retry would be observable.
+    sim.clone().step_contact_with_work(1. / 32.).unwrap();
+    let expected = sim.clone().step_contact_with_work(1. / 16.).unwrap_err();
+    assert!(
+        expected.contains("positive density and pressure"),
+        "{expected}"
     );
+    assert_eq!(sim.step_contact_dyadic(1. / 16., 4).unwrap_err(), expected);
     assert_eq!(sim.checkpoint().unwrap(), before);
     let mut invalid = ShearingBox::new_disc(
         config(),
@@ -588,6 +602,17 @@ fn dyadic_never_retries_other_errors() {
     let expected = invalid.clone().step_contact_with_work(DT).unwrap_err();
     assert_eq!(invalid.step_contact_dyadic(DT, 4).unwrap_err(), expected);
     assert_eq!(invalid.checkpoint().unwrap(), before);
+}
+
+#[test]
+fn cleaning_limits_only_what_it_cleans() {
+    let step = |phi| {
+        let start = Initial { phi, ..gas(2.) };
+        let mut sim = ShearingBox::new_disc(config(), disc(), |_| start).unwrap();
+        sim.step(1. / 8.)
+    };
+    assert_eq!(step(0.), Ok(()));
+    assert!(step(1e-3).unwrap_err().contains("cleaning bound"));
 }
 
 #[test]
@@ -611,17 +636,21 @@ fn dyadic_terminal_attempts_reach_the_observer() {
     let error = sim.step_contact_dyadic_traced(1. / 16., 3, |_| Err("output failed".into()));
     assert_eq!(error.unwrap_err(), "output failed");
     assert_eq!(sim.checkpoint().unwrap(), before);
-    let mut sim = ShearingBox::new_disc(config(), disc(), |_| gas(2.)).unwrap();
+    let mut sim = cold_box();
     let before = sim.checkpoint().unwrap();
     rejected.clear();
-    let result = sim.step_contact_dyadic_traced(1. / 8., 4, |r| {
+    let result = sim.step_contact_dyadic_traced(1. / 16., 4, |r| {
         rejected.push(r.clone());
         Ok(())
     });
-    assert_eq!(result.unwrap_err(), "step exceeds shearing cleaning bound");
+    assert!(
+        result
+            .unwrap_err()
+            .contains("positive density and pressure")
+    );
     assert_eq!(rejected.len(), 1);
     assert_eq!(rejected[0].reason.as_str(), "error");
-    assert_eq!(rejected[0].limits, [None; 3]);
+    assert!(matches!(rejected[0].limits, [Some(_), None, None]));
     assert_eq!(sim.checkpoint().unwrap(), before);
 }
 

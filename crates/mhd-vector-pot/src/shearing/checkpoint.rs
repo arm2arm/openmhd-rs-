@@ -118,7 +118,7 @@ impl ShearingBox {
         };
         let initial_potential = r.float()?;
         let time = r.float()?;
-        config.mesh(time)?;
+        config.lattice(time)?;
         let initial = r.floats()?;
         let mut exchange = Exchange {
             wall,
