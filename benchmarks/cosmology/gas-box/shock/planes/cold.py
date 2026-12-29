@@ -68,7 +68,8 @@ def audit(file, law, n, rate):
         require(all(r[0] == "L" and len(r) == 8 for r in layers), "layer record")
         row = measure(np.array([r[1:] for r in layers], dtype=float), n, b)
         row["errors"] = p.errors(row, WANTED[label])
-        profiles[label] = p.plain(row)
+        profiles[label] = {**p.plain(row), "errors": row["errors"], "total": row["total"],
+                           "front_mass": row["front_mass"]}
         if epoch in p.BEFORE:
             delta = row["total"] - p.compressed(epoch)
             value = delta / (p.compressed(epoch) if epoch < 0.95 else WANTED["1.10"]["total"])
