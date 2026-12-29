@@ -60,3 +60,16 @@ particles and malformed values. Require exact categorical results and
 arithmetic agreement to relative 1e-10 (absolute 1e-12 in reported units
 near zero). Integrity checks are for serialization and accounting only.
 Keep all failures. The C1 count failure, C2 and C3 gates stand.
+
+## Native identity amendment, before a second preflight
+
+The first twelve controls passed at dafcb31e9 with manufactured integer
+IDs. Source review then found an interface error. The native driver writes
+EntityId via Display as 32 hexadecimal digits. Decimal fixtures can miss
+both rejection of letters and silent reinterpretation of digit-only hex.
+Keep those superseded receipts in controls/decimal. Require lossless
+32-hex strings, canonicalize case, enforce namespace zero on native birth
+and parent IDs and detect duplicates after normalization. Repeat the
+registered cases, adding full driver column order with hex IDs, nonzero
+namespace, malformed width, invalid digit and case-colliding duplicates.
+No measurement, selection, tolerance or physical comparison changes.

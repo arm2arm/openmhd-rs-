@@ -1,0 +1,6 @@
+test_budget (__main__.Observers.test_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

@@ -1,0 +1,6 @@
+test_overlap (__main__.Observers.test_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
