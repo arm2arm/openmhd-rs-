@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      "python3",
+      "-B",
+      "ledger.py"
+    ],
+    "command_sha256": "98e15cc99222ce13c2812f8adcded4903cbc970ab1aaee1a02fa12c9d3ef6990",
+    "cpu": 1,
+    "end": "Tue Dec 29 11:31:53 PM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "adaptive_overlap.py": "0031322c127b0e24313376248c791fd0d638daaaf84fd82605d571e2659f364d",
+      "coarse.bin": "03f150ffa77c6df784fe56831de1a577d130bbf2cc67a8013b98a6077b98b5b8",
+      "fine.bin": "b3d4fb26c98bea9273c60fa8701287e2c5f5261258964870d08f90fc43e91a6b",
+      "joint.bin": "d72cd5d0b68c50f3fa83c4ed3fb527c0d77b450ef5a49fe363b74c7cefca00a4",
+      "ledger.py": "420a86a94584910f733aeabc01bf55fca260a8e1c79c0809ef16794b08f7aacf",
+      "local.bin": "34533b597bcc6d76ca18cf51e60f2fb0e3bd33e710330683f1604f0e8a062abb"
+    },
+    "memory": "4Gi",
+    "name": "c1a30-square01-eps020.1",
+    "output_sha256": "2b28226198e7a5e09d7bd926d8e618277b5e52ca2e637312360fe49647b01927",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "4294967296"
+    ],
+    "start": "Tue Dec 29 11:31:39 PM UTC 2026",
+    "threads": 1
+  }
+]
