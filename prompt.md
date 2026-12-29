@@ -4306,6 +4306,10 @@ This followed the first film of a barred galaxy without and with a black hole.
 
 > can u render stars based on their color using hst mock UVB-> RGB  bands   images.
 
+**22:30 UTC · Codex in Orca (user)**
+
+> run a longer isolated galaxy simulation on REANA with realistic wind loading and measure SFR and escaping gas
+
 **22:37 UTC · Codex in Orca (user)**
 
 > we have soo many branches can we reduce them? and merge to main?
@@ -4654,6 +4658,16 @@ In answer to the offer to back up two more local branches the same way:
 **00:05 UTC · Claude in Orca (user)**
 
 > show the final scaling plot once the runs finish
+
+**00:09 UTC · Codex in Orca (user)**
+
+> ok now which branches are left and can we merge more to main?
+
+**11:31 UTC · Codex in Orca (user)**
+
+> ok
+
+This approved finishing PR #509 and merging the isolated wind results and the scientific overview through separate pull requests.
 
 **11:31 UTC · Claude in Orca (user)**
 

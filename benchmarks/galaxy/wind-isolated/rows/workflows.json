@@ -1,0 +1,49 @@
+{
+  "revision": "4d300313b949b54fffd1179b6463be5f12beebd7",
+  "build_workflow": "ogw-4d300313-build.1",
+  "build_receipt_sha256": "2a9c3e61120a82726c60349c1f8426709e4a94a7d37dd65b225b963ac2e7a1f8",
+  "executable": "runtime/target/release/examples/galaxy-mpi",
+  "executable_sha256": "5a629b1b60dc5ce1f43e131530144c5c4703f677772f7cceaf36082f78559901",
+  "protocol": "4b80de77268e116eb20cf1e4549aee61edc68336",
+  "cases": {
+    "wind": {
+      "workflow": "ogiso-4b80de77-wind.1",
+      "start_utc": "2026-12-26T22:34:02",
+      "end_utc": "2026-12-26T22:44:24",
+      "status": "finished",
+      "cpus": 8,
+      "memory": "8Gi",
+      "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "logged_ranks": [
+        0,
+        1
+      ],
+      "completion_messages": 82
+    },
+    "control": {
+      "workflow": "ogiso-4b80de77-control.1",
+      "start_utc": "2026-12-26T22:34:04",
+      "end_utc": "2026-12-26T22:44:03",
+      "status": "finished",
+      "cpus": 8,
+      "memory": "8Gi",
+      "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "logged_ranks": [
+        0,
+        1
+      ],
+      "completion_messages": 82
+    }
+  },
+  "analytic": {
+    "workflow": "ogiso-4b80de77-analytic.1",
+    "start_utc": "2026-12-26T22:35:43",
+    "end_utc": "2026-12-26T22:35:50",
+    "status": "finished",
+    "cpus": 1,
+    "memory": "1Gi",
+    "image": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "script_sha256": "4772f02dd4baa848942cfc056d4c72b97aad2c292466ef693d6c5906ed12e180",
+    "log_sha256": "4743678a5c3617d322c57695099e257cfe9717c8662733b38f8ee8c5ec2f231c"
+  }
+}
