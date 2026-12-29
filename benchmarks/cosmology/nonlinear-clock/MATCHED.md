@@ -43,8 +43,8 @@ GADGET-4:
 - **Few haloes.** The two tested bins hold 72 and 43 reference haloes. The
   count limits are about 11 and 7.
 - **One box, one softening.** This is one 100 Mpc/h realization with 64³
-  particles. The full-history [softening runs](softening/histories/PROTOCOL.md)
-  are not complete. The [opening angle](opening/trajectories/RESULTS.md) was
+  particles. The full-history [softening runs](softening/histories/RESULTS.md)
+  followed on 29 December and missed one halo count. The [opening angle](opening/trajectories/RESULTS.md) was
   tested over a short late window only.
 
 The receipts and unchanged reader output are in
