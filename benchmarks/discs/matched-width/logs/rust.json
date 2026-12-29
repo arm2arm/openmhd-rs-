@@ -1,5 +1,6 @@
 [
   {
+    "archived_sha256": "73945ce37688cde67d1bb5cb31fa034e8048995a226c73daa7fe22e08b788081",
     "args": [
       "./solver",
       "dust_flux::tests::dust_flux_is_a_final_opt_in",
@@ -26,6 +27,7 @@
     "threads": 1
   },
   {
+    "archived_sha256": "783c7cf3a99c5caeb338b6c5ac2e7f8aefdcc1ece8377922a9ea6835f3232b80",
     "args": [
       "./solver",
       "dust_flux::tests::interfaces_and_walls_conserve_every_weight",
@@ -52,6 +54,7 @@
     "threads": 1
   },
   {
+    "archived_sha256": "58ee6305ab479f95d818b865f01c57b043d8c4146f04c65470b0875f4981e17a",
     "args": [
       "./solver",
       "dust_flux::tests::invalid_data_and_metadata_leave_no_record",
@@ -78,6 +81,7 @@
     "threads": 1
   },
   {
+    "archived_sha256": "f880733712f46e2b2b040f71327c0139af98638cba1a73e0f691b7f41627ed3a",
     "args": [
       "./solver",
       "dust_flux::tests::root_only_output_and_replay",
@@ -104,6 +108,7 @@
     "threads": 1
   },
   {
+    "archived_sha256": "2ada59b8fdc3e06087e26d614d01bd40b97515c5529e08948356c4d15a58accc",
     "args": [
       "./solver",
       "dust_flux::tests::vertical_moments_use_grain_velocity",
