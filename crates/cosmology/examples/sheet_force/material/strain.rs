@@ -18,10 +18,7 @@ pub(super) fn speeds(
 
 /// Take the closing velocity of each layer as given. The quotient of a small
 /// width change and a short drift would amplify the rounding of the positions.
-pub(super) fn from_velocity(
-    n: usize,
-    layer: impl Fn(usize) -> (f64, f64, f64),
-) -> Result<Vec<f64>> {
+fn from_velocity(n: usize, layer: impl Fn(usize) -> (f64, f64, f64)) -> Result<Vec<f64>> {
     if n < 3 {
         return Err("invalid strain stencil or drift".into());
     }
@@ -48,6 +45,21 @@ pub(super) fn from_velocity(
             }
         })
         .collect())
+}
+
+/// Closing velocities from the sum of old and new velocities at each face.
+/// Heat uses the stored widths, so a layer whose width did not shrink
+/// cannot carry a compression left by rounding.
+pub(super) fn closing_speeds(
+    n: usize,
+    widths: impl Fn(usize) -> (f64, f64),
+    sum: impl Fn(usize) -> f64,
+) -> Result<Vec<f64>> {
+    from_velocity(n, |i| {
+        let (h0, h1) = widths(i);
+        let closing = 0.5 * (sum(i) - sum((i + 1) % n));
+        (h0, h1, if h0 > h1 { closing } else { 0. })
+    })
 }
 
 #[cfg(test)]
