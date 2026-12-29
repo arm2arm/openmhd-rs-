@@ -37,6 +37,9 @@ A step that fails is repeated with half the time.
 
 A run may stop and go on from its checkpoint. That does not change its table.
 
+30 December: the five runs with 512² cells start again from t = 0 with the [faster solver](../../../docs/PARALLEL_HPC.md#thin-disc-on-one-node) of commit 1705bdaec. A checkpoint only opens in the program that wrote it.
+The first runs had reached Ωt = 116 to 138 with commit 533b933fe. The new ones must repeat their rows, and only the new ones are judged. Totals over the box are now added in blocks, so their tenth and last printed digit can differ. Cases, measures and limits stay the same.
+
 ## Measures
 
 [judge.py](judge.py) computes all of them from the table with four rows per 1/Ω, for Ωt = 200 to 600 and for its four quarters.
