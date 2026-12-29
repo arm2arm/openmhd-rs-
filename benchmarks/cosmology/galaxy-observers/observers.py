@@ -5,6 +5,7 @@ import hashlib
 import itertools
 import json
 import math
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -36,6 +37,11 @@ def number(x):
     require(type(x) in (float, int) and math.isfinite(x) and x >= 0, f"invalid quantity {x}")
 
 
+def entity(value):
+    require(isinstance(value, str) and re.fullmatch(r"[a-fA-F0-9]{32}", value), "invalid EntityId")
+    return value.lower()
+
+
 def table(file, name):
     with file.open(newline="") as stream:
         reader = csv.DictReader(stream, delimiter="\t")
@@ -47,14 +53,18 @@ def table(file, name):
             require(None not in row and all(row.values()), f"{file}: incomplete row")
             parsed = {}
             for k, v in row.items():
-                if k in ("step", "stars", "events", "id", "parent"):
+                if k in ("id", "parent"):
+                    parsed[k] = entity(v)
+                    require(parsed[k].startswith("0" * 16), "nonzero G3 namespace")
+                elif k in ("step", "stars", "events"):
                     parsed[k] = int(v)
                     identifier(parsed[k])
                 else:
                     parsed[k] = float(v)
                     require(math.isfinite(parsed[k]), f"{file}: nonfinite {k}")
             for k in FIELDS[name].split():
-                number(parsed[k])
+                if k not in ("id", "parent"):
+                    number(parsed[k])
             step = parsed["step"]
             require(step >= 1 and (step > last or (name == "births" and step == last)),
                     f"{file}: repeated or unordered steps")
@@ -228,8 +238,7 @@ def apertures(box, halos, particles):
         groups = defaultdict(list)
         overlap = 0
         for p in items:
-            key, m, x = p["id"], p["mass"], p["xyz"]
-            identifier(key)
+            key, m, x = entity(p["id"]), p["mass"], p["xyz"]
             positive(m)
             coordinates(x, box)
             require(key not in seen, f"duplicate carrier {key}")
@@ -292,7 +301,7 @@ def observe(spec, base=Path(".")):
                 require(len(particles["stars"]) == epoch["stars"], "stellar census")
                 if births is not None:
                     for p in particles["stars"]:
-                        b = births.get(p["id"])
+                        b = births.get(entity(p["id"]))
                         require(b is not None and b["step"] <= step, "unknown star")
                         check(p["mass"], b["mass"], "retained mass")
         snapshots.append(dict(a=a, step=step, **result))

@@ -13,7 +13,7 @@ def halo(key, x, r=0.25):
 
 
 def particle(key, x, mass=10):
-    return dict(id=key, xyz=[x, 0, 0], mass=mass)
+    return dict(id=f"{key:032x}" if type(key) is int else key, xyz=[x, 0, 0], mass=mass)
 
 
 class Observers(unittest.TestCase):
@@ -28,7 +28,7 @@ class Observers(unittest.TestCase):
                 "step a dt_s expected_sfr_msun_yr expected_step drawn_step stars elapsed_s gas formed returned expected drawn",
                 "1 .2 31557600 8e10 4 0 0 31557600 99 5 1 4 0",
                 "2 .4 94672800 8e10 12 10 1 126230400 88.5 20 4 16 10"],
-            "births": ["step a elapsed_s id parent mass", "2 .4 126230400 257 1 10"],
+            "births": ["step a elapsed_s id parent mass", "2 .4 126230400 00000000000000000000000000000080 00000000000000000000000000000001 10"],
             "holes": ["step a host_stars mass seeded_step accreted_step seeded accreted",
                       "1 .2 0 1 1 0 1 0", "2 .4 10 1.5 0 .5 1 .5"],
             "winds": ["step a events launched_kg", "1 .2 4 3e42", "2 .4 9 6e42"],
@@ -53,6 +53,38 @@ class Observers(unittest.TestCase):
         (self.root / pp).write_text(json.dumps(dict(meta=meta, particles=dict(stars=stars))))
         return dict(a=a, step=step, halos=hp, particles=pp)
 
+    def test_driver(self):
+        headers = {
+            "sources": "step a z dt_s expected_sfr_msun_yr expected_step drawn_step stars elapsed_s gas gas_metals formed returned expected drawn new_metals stellar_metals px py pz cooled heated supernovae stellar_thermal stellar_kinetic scaled_thermal scaled_binding",
+            "births": "step a elapsed_s id parent mass metals thermal x y z u v w",
+            "winds": "step a fraction loading earned_J pending_J spent_J events launched_kg scaled_wind",
+            "holes": "step a host_stars mass metals x y z u v w active_since radius_kpc_h density_kg_m3 sound_m_s bondi_kg_s eddington_kg_s actual_kg_s seeded_step accreted_step heat_step swallowed_step seeded accreted heat swallowed scaled_exchange",
+        }
+        for kind, columns in headers.items():
+            short, *lines = self.tables[kind]
+            self.tables[kind] = [columns]
+            for line in lines:
+                row = dict(zip(short.split(), line.split()))
+                self.tables[kind].append(" ".join(row.get(k, "0") for k in columns.split()))
+        self.tables["births"][1] = self.tables["births"][1].replace("80 ", "ab ")
+        point = particle(171, .125)
+        point["id"] = point["id"].upper()
+        self.spec["snapshots"] = [self.snapshot(stars=[point])]
+        self.write("one")
+        out = observe(self.spec, self.root)
+        self.assertEqual(out["snapshots"][0]["pairs"][0]["stars"], 10)
+        self.assertEqual(out["source"]["epochs"][1]["residual_msun"], 0)
+
+    def test_entity(self):
+        row = self.tables["births"][1]
+        for bad in ("80", "1" * 32, "0" * 31 + "g"):
+            self.tables["births"][1] = row.replace("0" * 30 + "80", bad)
+            with self.assertRaises(ValueError):
+                self.run_source()
+        stars = [particle("0" * 30 + suffix, .5) for suffix in ("ab", "AB")]
+        with self.assertRaisesRegex(ValueError, "duplicate carrier"):
+            apertures(2, [halo(7, 0)], dict(stars=stars))
+
     def test_rates(self):
         out = self.run_source()
         self.assertEqual(out["volume_comoving_mpc3"], 64)
@@ -70,7 +102,7 @@ class Observers(unittest.TestCase):
         self.tables["sources"][1:] = ["1 .4 126230400 8e10 16 10 2 126230400 88.5 20 4 16 10"]
         self.tables["holes"][1:] = ["1 .4 10 1.5 1 .5 1 .5"]
         self.tables["winds"][1:] = ["1 .4 9 6e42"]
-        self.tables["births"][1:] = ["1 .4 126230400 513 7 3", "1 .4 126230400 514 8 7"]
+        self.tables["births"][1:] = ["1 .4 126230400 00000000000000000000000000000400 00000000000000000000000000000007 3", "1 .4 126230400 00000000000000000000000000000401 00000000000000000000000000000008 7"]
         self.write("two")
         b = observe(self.spec, self.root)["source"]
         self.assertEqual(a["mean_density"], b["mean_density"])
@@ -156,7 +188,7 @@ class Observers(unittest.TestCase):
         self.assertEqual(out, apertures(2, groups[::-1], dict(stars=points[::-1])))
 
     def test_coeval(self):
-        self.spec["snapshots"] = [self.snapshot(1, .2, []), self.snapshot(stars=[particle(257, 1.875)])]
+        self.spec["snapshots"] = [self.snapshot(1, .2, []), self.snapshot(stars=[particle(128, 1.875)])]
         self.write("one")
         results = observe(self.spec, self.root)["snapshots"]
         self.assertEqual([r["pairs"][0]["stars"] for r in results], [0, 10])
