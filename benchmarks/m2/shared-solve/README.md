@@ -187,7 +187,9 @@ planes limit a run to 64 ranks. Runs of one profile must end in the same checkpo
 
 ### Measured time for eight steps
 
-**The first interval now takes 114.1 s on eight nodes with projection reuse**, down from 210.4 s with the first
+The latest times are in [Fewer processes with more threads](#fewer-processes-with-more-threads): 325.1 s on one node and 90.4 s on eight.
+
+**With 8 ranks per node the first interval takes 114.1 s on eight nodes with projection reuse**, down from 210.4 s with the first
 revision and the same profile. One node takes 376.1 s, down from 525.8 s. The speedup from one node to eight is 3.29×. It was 3.59× one
 revision earlier, because the last change helps a single node more. `44a870d1v3` is `44a870d1` built for processors with AVX2. The complete state, cell measures and swept-volume graph still reside on each rank.
 The 16-node extension has no result. The partitions for this 48-core hardware allow at most ten nodes per job.
@@ -413,3 +415,26 @@ A run on N³ cells can use at most N ranks. With four ranks per node of 48 cores
 
 The comparison with one node needs the same layout. Also written before the runs: the same build runs 64³ cells with four ranks per node on 1, 2 and 4 nodes. The
 checkpoints must be those of the run on 8 nodes, byte for byte.
+
+**With this layout eight nodes are 3.60 times faster than one.** All four checkpoints are the same file, and the solver needs 10,156 iterations in each run.
+
+| Eight steps, 64³ cells, 4 ranks per node | 1 node | 2 nodes | 4 nodes | 8 nodes |
+| --- | ---: | ---: | ---: | ---: |
+| Seconds | 325.1 | 190.7 | 123.0 | 90.4 |
+| Speedup over one node | 1.00 | 1.71 | 2.64 | 3.60 |
+| Fraction of perfect scaling | 100% | 85% | 66% | 45% |
+
+On 26 December, before the repeated work was divided, the same steps took 525.8 s on one node and 210.4 s on eight (`f59d86e0`, 8 ranks per node). They are now
+1.62 and 2.33 times faster. This compares the whole change: the code, the AVX2 build and the layout.
+
+Seconds of rank 0, initial solve included:
+
+| Part | 1 node | 8 nodes | Speedup |
+| --- | ---: | ---: | ---: |
+| Solve | 159.9 | 51.6 | 3.1 |
+| Cells | 99.3 | 17.7 | 5.6 |
+| Operators | 65.6 | 16.3 | 4.0 |
+| Rates and updates | 30.9 | 10.6 | 2.9 |
+| Sweeps | 8.7 | 4.4 | 2.0 |
+
+The solve takes the largest share on eight nodes and gains only a factor of 3.1, so it limits the scaling on this mesh.
