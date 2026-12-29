@@ -1,0 +1,524 @@
+{
+  "binaries": {
+    "volume-expansion-tests": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+  },
+  "build_job": "local-cross-musl",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "a673ce157971644a3a3f46694a5fcb1f06210adb",
+  "runs": {
+    "checkpoint_identity": {
+      "archived_sha256": "1a34943c6eb5929873818de770800635e6780451e571ee4a21fef58fefaaa4ef",
+      "args": [
+        "./solver",
+        "tests::checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "1b38c0f7d1f07f43a6c041a29a8db1ddd1a329fa4f9fda10271d0bbe92d54bfa",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:01 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-checkpoint-identity.1",
+      "output_sha256": "95bd975c105ccaa809abc5a72e3da83be5888e4ef86a4dbcdc7daedfc28bdd16",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:01 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "eds_factors_and_impulses": {
+      "archived_sha256": "689e55e243dafb56e3292b78ee19ebcd7524b0cec42830f4aa25cd0a0b456939",
+      "args": [
+        "./solver",
+        "tests::eds_factors_and_impulses",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "9033eecf8c06efee5a8a58e23211fae314db1aeeb563dcd067389c0c05c79fd7",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:32 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-eds-factors-and-impulses.1",
+      "output_sha256": "e328919a6a0f5b45a0720875440218d6c243c0d0f0ea3618ea1955a0e67ed926",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:32 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "finite_volume_modes": {
+      "archived_sha256": "91711860fb809abe4926a525d8fe5a2b4db1fa6be2a673d42b5757fc02c18eaa",
+      "args": [
+        "./solver",
+        "tests::finite_volume_modes",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "42e2dca5c3c39edcd9bc770996b3a30c84cd047d73dd3ca095e620525bf951b1",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:28 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-finite-volume-modes.1",
+      "output_sha256": "9463e3bce8fdfc1a75f25a1f245cee163da974cf2d64450dfa1644499b4a856e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:28 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "late_rejection_rolls_back": {
+      "archived_sha256": "5d8e5c70dbcbfdc53339ec37acc88c64e819b47dbaadeaa114c0d4db42a29b7b",
+      "args": [
+        "./solver",
+        "tests::late_rejection_rolls_back",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "b5c3627f6d8b3faffc816b92bdeeb0170bc9e5833954c595674981b43b2aad6c",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:11 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-late-rejection-rolls-back.1",
+      "output_sha256": "4cdc3c32bfb06366ec69a985ebc6575b09403117719d4e9135205878adb8250f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:11 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "longitudinal_source": {
+      "archived_sha256": "ab4483c642405833e82031f8b5c16836c71a1bb517de2f1d4d5b556e221a35d6",
+      "args": [
+        "./solver",
+        "power::tests::longitudinal_source",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "c288db8fea16ccd0e75ee31b6678e78a87efa2d87a4f55b55bd78b3f79d06e61",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:48:01 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-longitudinal-source.1",
+      "output_sha256": "91315831cda7461dc0bd7295abaee6117243646ed71c63e6d3d548d2259e4d72",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:48:01 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "magnetic_checkpoint_identity": {
+      "archived_sha256": "3184fcc022d7df35f8653a95058e748f3042b45d3214ceb2572a9d25951fc380",
+      "args": [
+        "./solver",
+        "magnetic::tests::magnetic_checkpoint_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "75b2894b9aa1096fcb8a03109fd1b9d21a59cdf9afa0e7a6ce6a9e7c27c6f24b",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:57 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-magnetic-checkpoint-identity.1",
+      "output_sha256": "1a4af600fc7915ca8806d2a037c5dffbb8ccdc75dfb3c8443edb6be2d623b5a5",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:57 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "matched_long_force": {
+      "archived_sha256": "e3b86b649923a54d2240192c3da044fce7130c9e5bc8d8f83a76de3d3027ea65",
+      "args": [
+        "./solver",
+        "sites::tests::matched_long_force",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "a8aaa8c1df45a170bf17c7487fa541b1e8ce83bd47a8a4a9bc64bf929d80ea1b",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:44 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-matched-long-force.1",
+      "output_sha256": "79b79bbcbcaac9ef3a646501bfe6954df8174dcaf5f38267b54ef5d712c7c2fc",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:44 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "paired_material_and_harmonic_energy": {
+      "archived_sha256": "042b51c21fe538d8f5d8e003552d6d33b24c802d8d85395c2fcb9ae4490ad4e9",
+      "args": [
+        "./solver",
+        "magnetic::tests::paired_material_and_harmonic_energy",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "6574aa87adb5ecd3c7c8d88f05ef3ab0d6f7a8f69606dcc27365922fd2d687ce",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:51 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-paired-material-and-harmonic-energy.1",
+      "output_sha256": "668def25f1dcde9329b5296357af616236ed0910a8610e896dc2cbd9ee2902bd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:51 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "particle_inventory": {
+      "archived_sha256": "fe58cb4edc9511ed2358de67d6295afeda3005a69dea036c237e1a4e5fc6f404",
+      "args": [
+        "./solver",
+        "power::tests::particle_inventory",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "e56d46f2a1b622e13c81725b9da428e2fd707bb8780435933355337757d86553",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:55 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-particle-inventory.1",
+      "output_sha256": "449d55dd728714e9e78b805250e5669d412753e154f4f910d4edd7b3b7d84270",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:54 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "policy_matrix": {
+      "archived_sha256": "fa21151bd0b3f749f9275a48b050a5e364f32c2119e4a98fed355c56592267fe",
+      "args": [
+        "./solver",
+        "sampling::tests::policy_matrix",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "44f6640be26fd0f8b660729ba45553a366289ade701bb4625e344f6b8deb5bd9",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:46 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-policy-matrix.1",
+      "output_sha256": "1bf6019df31c06f1547724011eb6154e591488bb4660a55d9bb19a60caa0a16b",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:46 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "power_seed_identity": {
+      "archived_sha256": "10ae3d456cc58814fa2b3db226d554afff7c24d0457c3b5ffe70980bef5dad01",
+      "args": [
+        "./solver",
+        "power::tests::power_seed_identity",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "3eed8b6cf06356fc544e2ddc384db194ea71c3f8079e5b38499f96aa636323c6",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:59 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-power-seed-identity.1",
+      "output_sha256": "ac89dfcb076bc5a74c4abca59bae23368fc66145384ab1afc548bad9d4972699",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:59 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "registered_arguments": {
+      "archived_sha256": "05d1f471cdddc6e27b35d926edba5b854bf879603c4c1aeee13fa1173a3eb546",
+      "args": [
+        "./solver",
+        "tests::registered_arguments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "112f8a2d7902f7999630c2c4a2ef85c6ce0cdd2074cb01bb94568c88c723b247",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:05 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-registered-arguments.1",
+      "output_sha256": "124154b50b49c0b88d6001e82c40c87262c384b12a1be4b32891e3ad1b49c6f4",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:05 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "registered_cases": {
+      "archived_sha256": "ecb594eab6f4d7773c7c757b4af3f6ea80f02a84dc15d75fd779942b57349b94",
+      "args": [
+        "./solver",
+        "magnetic::tests::registered_cases",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5d20b72a1cc08f3754ad15b0a960fc55265f14c5b76b06874f6a7f904e581b89",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:48 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-registered-cases.1",
+      "output_sha256": "b597c14f124f10d18c7cc627bb38c014dc354d094b95c0e0f20753d19d4454ba",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:48 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "retained_shape_and_fresh_width": {
+      "archived_sha256": "15ac3212b225cc87c766b11f7416b12fc58002f716318366bccf364f46f6380f",
+      "args": [
+        "./solver",
+        "sites::tests::retained_shape_and_fresh_width",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "4f678e11f38381ffda236109b2c1a6a1ea7c99d57ada616b920db6d955d370d9",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:15 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-retained-shape-and-fresh-width.1",
+      "output_sha256": "ddd7cbf6bf5e835b050c24b6bee877d8ecfe009da54e78abcd19053e8b247f9e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:15 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "sampled_exchange_is_atomic": {
+      "archived_sha256": "10e2a51421cbe20af9d99e1d3bf5e28eb7bcfcf19db77b3d0bb326c329819b01",
+      "args": [
+        "./solver",
+        "sampling::tests::sampled_exchange_is_atomic",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "1a55b4e9a09e675c2c255e22b77b515b94810712e447f5c1c5d61732b30d45ed",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:41 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-sampled-exchange-is-atomic.1",
+      "output_sha256": "cb652e9018268ee0695fe82c8ae3cdfe025761a47af1fe49d22f468e5e18e434",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:41 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "source_order_and_kick_work": {
+      "archived_sha256": "da3787a264d9294d4c655599afb0a30734b54086926f8e71e1b0b245707494b3",
+      "args": [
+        "./solver",
+        "magnetic::tests::source_order_and_kick_work",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "5fce5045ff9b3779b9566b5ddcf4114257a07acbdb88edb5e323304e0f744e21",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:52 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-source-order-and-kick-work.1",
+      "output_sha256": "bc25bf65f5e6244de3cb1268e7f57cc7141ad4196f5b23a8efec838e222d2e2f",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:52 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    },
+    "tetrahedral_moments": {
+      "archived_sha256": "2d61e5a2b9518f0f07a892acd7736dddd7447d6176d6721292d6c3a1a383bcd6",
+      "args": [
+        "./solver",
+        "sites::tests::tetrahedral_moments",
+        "--exact",
+        "--nocapture"
+      ],
+      "command_sha256": "08f608ff613c92788f0ca297da60549e6a1cc86ff275ff8c4bcdaf3ff14ec7eb",
+      "cpu": 1,
+      "end": "Tue Dec 29 11:47:26 PM UTC 2026",
+      "group": "powm2r",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "d7c88b0a322d9c1358f7cd476eb6b1f7bbd4746e1918c3577771cc4d3a8c153f"
+      },
+      "memory": "2Gi",
+      "name": "c2d29-powm2r-tetrahedral-moments.1",
+      "output_sha256": "e2abe6ed34ce85404b25c66fbf0625de4057748e1738aa716f7ff82a9ce20554",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Tue Dec 29 11:47:25 PM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 1
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "5b94108eba58fe850b3afac0e00bf259b6ebb11f680c753faf824e2d6090c86f\n"
+}
