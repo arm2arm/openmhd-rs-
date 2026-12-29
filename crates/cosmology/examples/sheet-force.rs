@@ -160,6 +160,9 @@ fn main() -> Result<()> {
             "strain-collision" => {
                 return material::collision::run(rest, material::collision::Law::Strain);
             }
+            "strain-velocity-collision" => {
+                return material::collision::run(rest, material::collision::Law::StrainVelocity);
+            }
             _ => {}
         }
     }

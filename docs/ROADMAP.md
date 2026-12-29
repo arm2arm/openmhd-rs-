@@ -1371,8 +1371,12 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   [Subtracting common compression](../benchmarks/cosmology/coupled-box/material/collision/strain/RESULTS.md)
   reduced all three profile errors at 256 layers on the finer clock,
   but pressure variation grew with spatial refinement. On the coarser
-  clock the 256-layer iteration stopped at step 1,258. The experimental
-  pressure has no release for the expanding sheet.
+  clock the 256-layer iteration stopped at step 1,258, because rounding
+  of the positions kept it in a cycle. [Closing speeds taken from the
+  velocities](../benchmarks/cosmology/coupled-box/material/collision/strain/velocity/RESULTS.md)
+  removed the cycle. All six cases then passed, and the other results
+  changed by less than 1e-10. This pressure may now be registered for
+  the expanding sheet. The growing pressure variation stays open.
   In the [expanding sheet with live particles](../benchmarks/cosmology/coupled-box/material/crossing/RESULTS.md)
   the 64-layer gas already held 8.95% more heat than the reversible
   run before the cold fold on the finer clock. All 90 fine-grid

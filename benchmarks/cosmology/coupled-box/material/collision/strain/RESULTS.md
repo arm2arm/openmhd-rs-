@@ -6,6 +6,9 @@ The [six original collisions](../RESULTS.md) with local dissipation
 remain complete. The [strain law](PROTOCOL.md) stays experimental.
 There is no release for the expanding sheet.
 
+A [later form of the law](velocity/RESULTS.md) found that rounding caused
+the stop, and it completed all six cases. This page keeps the original failure.
+
 ## The incomplete history
 
 The last accepted boundary was at t = 0.038360595703125.
