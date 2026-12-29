@@ -163,6 +163,45 @@ are diagnostic. W already misses 5% before 50 and again during
 the measurements. No clean box-size inference is possible from
 these two histories.
 
+### A possible source of missing work
+
+The [driver](../../../crates/galaxy-sim/examples/disc.rs) sums
+gₓgᵧ/(4πG) over the gas cells. The [gravity solver](../../../crates/galaxy-sim/src/layer.rs)
+assumes a vacuum beyond the walls, where nonuniform modes still
+have a horizontal field. The [registered estimate](EXTERIOR.md)
+integrates that exterior field analytically from each archived
+mass distribution. Long modes decay slowly with distance from
+the wall. At wavelengths ≥20 the narrow box has only axis modes
+with zero cross stress, while the wide box has oblique modes.
+
+| 50–100, as percent of recorded cooling | D | W | W − D, points |
+|---|---:|---:|---:|
+| In-box gravitational work | 57.628 | 73.085 | +15.458 |
+| Reynolds work | 34.976 | 22.019 | −12.957 |
+| Registered residual on this window | 3.166 | 5.557 | +2.391 |
+| Exterior work, λ ≥ 20 | 0.000 | 1.607 | +1.607 |
+| Exterior work, λ ≥ 10 | 0.504 | 3.828 | +3.323 |
+| Exterior work, λ ≥ 5 | 0.801 | 4.462 | +3.661 |
+| Residual minus λ ≥ 5 estimate | 2.365 | 1.095 | −1.270 |
+
+The cuts are cumulative. The estimated exterior work at λ ≥ 5
+exceeds the W minus D residual difference in every ten-unit block.
+In W alone it accounts algebraically for 80% of the matched
+residual. [The interval estimates](exterior.json) suggest a
+specific measurement to request from the solver owner, simultaneous
+in-box and vacuum stresses at the full history cadence.
+
+At spacing 0.1, changing the stress integral to Simpson's rule
+moves either matched residual by less than 0.003 percentage points.
+On the original W interval 20–100 it gives 5.601% against 5.604%.
+Left and right sums still give 5.546% and 5.662%. But the exterior
+estimate has only [26 frames](modes.json). Using that same coarse
+spacing of 2 even for the known interior terms changes the matched
+residual to 5.987% and 6.561% for D and W. These errors are large.
+The exterior estimate also omits softening and shorter modes.
+It cannot establish that the budget closes or account for all
+changes in the simulated gas.
+
 ### What the grain velocities add
 
 At 100 the sealed native dust momenta and picture geometry recover
@@ -216,8 +255,8 @@ maximum mass drift 1.12×10⁻¹⁵, maximum per-area mass discrepancy
 recover total volume at printed precision. The reconstructed first
 endpoint volume errors are below 2.42×10⁻¹¹.
 
-**Next decision.** Diagnose the wide energy imbalance over matched
-epochs before authorizing a longer or finer campaign. Retain all
+**Next decision.** Measure the exterior stress at full cadence
+alongside the original budget before a longer or finer campaign. Retain all
 grain velocities at the common cadence and distinguish changes in
 the tail from changes of the fitted central width. The [earlier
 gas-only A/B sound-speed failure](../gravitoturbulence/README.md)

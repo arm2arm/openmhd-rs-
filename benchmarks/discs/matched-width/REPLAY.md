@@ -8,6 +8,7 @@ python3 -B recipes.py
 python3 -B sheet.py sheet | diff -u sheet.json -
 python3 -B vertical.py | diff -u results.json -
 python3 -B tails.py | diff -u tails.json -
+python3 -B exterior.py | diff -u exterior.json -
 python3 -B guard/compare.py | diff -u guard/comparison.json -
 ```
 
@@ -34,6 +35,8 @@ map audit embeds their individual digests in [map_q.json](map_q.json).
 
 ```sh
 python3 -B pictures.py "$RAW" "$SCRATCH/rebuilt-pictures.json.gz"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  python3 -B exterior.py "$RAW" > "$SCRATCH/modes.json"
 python3 -B map_q.py "$MAPS" sheet/533b933f/runs/53-50-256-1/history.tsv.gz | diff -u map_q.json -
 ```
 
@@ -130,7 +133,7 @@ per case, ready cases concurrent. For a rebuilt binary with a different
 digest issue a new launch record before use. Never edit the original
 receipts or overwrite the archives.
 
-* First run pre, rust, vertical, audit, maps and both guard decision
+* First run pre, rust, vertical, audit, maps, ext1 and both guard decision
   probes as independent controls. Inspect progress and receipt, checking
   exit status, exactly one named test where applicable, the three
   decision rows per guard and input and output hashes.
