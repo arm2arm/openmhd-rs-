@@ -50,6 +50,15 @@ starting field of the settled runs on them (R = 9 kpc, H = 0.6 kpc, peak 0.1 μG
    It has to reach 5 Myr with the same gas as before.
 2. Then the thermal and the kinetic galaxy with cells of 48 pc.
 
+**Added 29 December 2026, 12:19 UTC, when the 100 pc trial had passed and both 48 pc runs had shown only their start.**
+
+3. If every check of both 48 pc runs passes, both galaxies with cells of 40 pc, from the refined states of the 40 pc
+   runs at `5626b0726`, with the same program and limits.
+
+The growth of the magnetic energy is E/E₀ − 1, with the E₀ of the same run at its start. **It counts as settled for a galaxy if the
+values at 5 Myr for 48 and 40 pc differ by at most 0.02.** Otherwise it still depends on the cells. The peak is the value of a
+single cell and has no such rule.
+
 ## Limits, checked at the start and at every fourth step
 
 - Every cell in the field has a quadratic fit for B.
