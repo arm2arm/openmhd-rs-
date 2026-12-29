@@ -101,3 +101,16 @@ individually on REANA (1 CPU/thread, 2 GiB, single-threaded libraries).
 Verify input, executable and output hashes and exact test counts.
 The disc runs require successful observer and capture preflight. Other
 independent analysis has its own controls. An invalid archive is an error.
+
+## Executable amendment, 29 December 23:32 UTC
+
+Before any Rust test or evolution in this series, the new build was
+queued behind unrelated work. Use the existing verified dust-flux
+release from 1ffc5b2a5a (build 612821) for all six runs and repeat
+its exact test preflight. The source archive and both executable
+hashes match the build log and the [observer record](../dust-flux/logs/provenance.json).
+This makes the observer directly comparable to its restart study.
+The example, observer, disc, layer and dust sources match f9f670a61.
+Other gas and restart code differs. No cross-build equality is assumed.
+Build 613866 remains a static build only. No other change to the cases,
+resources, measurements or criteria.
