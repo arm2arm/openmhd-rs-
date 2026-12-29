@@ -21,6 +21,7 @@ pub use mesh::Mesh;
 use mhd_core::{Conservative, IdealGas, Primitive, Vec3, dot, riemann, riemann_rusanov};
 use moving_mesh::parallel::{self, peers};
 pub use stage_work::{StageLimit, StageWork};
+use std::sync::atomic::{AtomicBool, Ordering};
 pub use transport::Transport;
 
 // Odd components under z reflection. A is polar, B is axial, phi is even.
@@ -167,6 +168,26 @@ pub fn boost(mut q: Conservative, jump: Vec3) -> Conservative {
     q
 }
 
+/// All results in their order, or the first error. Only after an error does the
+/// work run again to find it, so that a good stage copies nothing.
+fn each<T: Copy + Send + Sync>(
+    len: usize,
+    spare: T,
+    work: impl Fn(usize) -> Result<T, String> + Sync + Send,
+) -> Result<Vec<T>, String> {
+    let failed = AtomicBool::new(false);
+    let out = parallel::map(len, |i| {
+        work(i).unwrap_or_else(|_| {
+            failed.store(true, Ordering::Relaxed);
+            spare
+        })
+    });
+    if failed.into_inner() {
+        return parallel::try_map(len, work);
+    }
+    Ok(out)
+}
+
 impl Mesh {
     fn pull(&self, disc: Disc, state: &[CellState3]) -> Result<Option<Field>, String> {
         if disc.gravity == Gravity::None {
@@ -187,7 +208,13 @@ impl Mesh {
         mean: Vec3,
         eos: IdealGas,
     ) -> Result<Vec<Primitive>, String> {
-        parallel::try_map(state.len(), |i| {
+        let spare = Primitive {
+            density: 0.,
+            velocity: [0.; 3],
+            pressure: 0.,
+            magnetic: [0.; 3],
+        };
+        each(state.len(), spare, |i| {
             let cell = &state[i];
             if !cell.phi.is_finite() || !cell.potential.into_iter().all(f64::is_finite) {
                 return Err("nonfinite shearing potential or cleaning scalar".into());
@@ -731,7 +758,7 @@ impl Config {
         };
         let faces = peers::try_own_shared(
             mesh.contact_count(),
-            |range| parallel::try_map(range.len(), |index| solve(index + range.start)),
+            |range| each(range.len(), [0.; 9], |index| solve(index + range.start)),
             |row, out| out.extend_from_slice(row),
             |words| words.floats(),
             String::from("a peer failed to solve a shearing face"),
@@ -847,12 +874,14 @@ impl Config {
                 sum + mesh.contact(id).1.area * faces[id][8]
             })
         });
+        let count = mesh.faces.len();
         for (id, (fluid, received, work)) in rows.iter().enumerate() {
-            let (i, f, neighbour) = mesh.contact(id);
-            if neighbour.is_none() {
-                exchange.wall += -f.area * fluid[3];
-            } else if f.shift[0] != 0 && i % self.cells[0] == self.cells[0] - 1 {
-                exchange.seam = plus(exchange.seam, f.area, plus(*received, -1., *fluid));
+            let (i, k) = (id / count, id % count);
+            if id >= n * count || mesh.wall(i, mesh.faces[k].shift) {
+                exchange.wall += -mesh.contact(id).1.area * fluid[3];
+            } else if i % self.cells[0] == self.cells[0] - 1 && mesh.faces[k].shift[0] != 0 {
+                let change = plus(*received, -1., *fluid);
+                exchange.seam = plus(exchange.seam, mesh.faces[k].area, change);
             }
             if let Some(work) = work {
                 exchange.gravity[4] += work;

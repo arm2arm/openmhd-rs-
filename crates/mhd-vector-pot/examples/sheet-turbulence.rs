@@ -30,8 +30,10 @@ type Result<T> = std::result::Result<T, Box<dyn Error>>;
 const USAGE: &str = "expected GAMMA BETA N SEED END HOURS THREADS FOLDER";
 const L: f64 = 40.0;
 const HEATED: f64 = 10.0;
-/// Longest step, a power of two.
+/// Longest step.
 const CAP: f64 = 1.0 / 64.0;
+/// Part of the largest stable step.
+const SAFE: f64 = 0.9;
 /// Steps without a longer one after a failure.
 const HOLD: u64 = 32;
 const ROW: f64 = 0.25;
@@ -183,13 +185,15 @@ fn map(sim: &ShearingBox, path: &Path) -> Result<()> {
     Ok(out.flush()?)
 }
 
-/// The longest step up to `most` that starts on its own grid of times and stays below `limit`.
-fn allowed(time: f64, most: f64, limit: f64) -> f64 {
-    let mut dt = most;
-    while dt > 0.9 * limit || time % dt != 0.0 {
-        dt *= 0.5;
+/// A step of at most `longest` that does not leave a much shorter one before the
+/// next row. Close to the row the difference of the times is exact.
+fn next_step(time: f64, longest: f64) -> f64 {
+    let left = (time / ROW).floor() * ROW + ROW - time;
+    if left <= longest {
+        left
+    } else {
+        longest.min(0.5 * left)
     }
-    dt
 }
 
 fn main() -> Result<()> {
@@ -217,7 +221,7 @@ fn run(case: &[String], folder: &Path) -> Result<()> {
     let (restart, table) = (folder.join("restart.bin"), folder.join("history.tsv"));
     let resumed = restart.exists();
     let mut sim = start(gamma, n, seed)?;
-    // Steps, halved trials, the next step and how long it may not grow.
+    // Steps, halved trials, the longest next step and how long it may not grow.
     let (mut counts, mut dt, mut held) = ([0, 0], CAP, 0);
     if resumed {
         let bytes = fs::read(&restart)?;
@@ -235,6 +239,7 @@ fn run(case: &[String], folder: &Path) -> Result<()> {
     }
     let mut saved = Instant::now();
     while sim.snapshot().time < end {
+        let mut trial = next_step(sim.snapshot().time, dt);
         if sim.snapshot().time == HEATED {
             sim.set_cooling(Some(beta))?;
         }
@@ -242,27 +247,28 @@ fn run(case: &[String], folder: &Path) -> Result<()> {
         // rest, and in these motions it soon empties a cold cell of its heat.
         // A failed step leaves the box as it was and is tried again with half the time.
         let mut limits = [None; 3];
-        while let Err(error) = sim.step_trace_contact_with_limits(dt, &mut limits) {
+        while let Err(error) = sim.step_trace_contact_with_limits(trial, &mut limits) {
             let short = [
                 "positive density",
                 "cleaning bound",
                 "face CFL",
                 "transport bound",
             ];
-            if dt < CAP / 4096.0 || !short.iter().any(|x| error.contains(x)) {
+            if trial < CAP / 4096.0 || !short.iter().any(|x| error.contains(x)) {
                 return Err(format!("t = {}: {error}", sim.snapshot().time).into());
             }
-            dt *= 0.5;
+            trial *= 0.5;
+            dt = trial;
             held = HOLD;
             counts[1] += 1;
         }
         counts[0] += 1;
         let speed = |s: &StageLimit| s.signal + s.transport;
-        let limit = 0.9 / limits.iter().flatten().map(speed).fold(0.0, f64::max);
+        let limit = SAFE * 0.9 / limits.iter().flatten().map(speed).fold(0.0, f64::max);
         let time = sim.snapshot().time;
         held = held.saturating_sub(1);
-        let most = if held > 0 { dt } else { 2.0 * dt };
-        dt = allowed(time, most.min(CAP), limit);
+        let most = if held > 0 { dt } else { 1.25 * dt };
+        dt = most.min(CAP).min(limit);
         if time % ROW == 0.0 {
             writeln!(history, "{}", row(&sim, counts, &clock)?)?;
         }

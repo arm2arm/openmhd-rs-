@@ -111,14 +111,17 @@ impl Transport {
         let mut low = f64::INFINITY;
         let mut high = 0.0_f64;
         let local = parallel::map(q.len(), |i| self.local(c.shear(), q[i], &slopes[i]));
+        let resistive = self.resistivity != 0.;
         for ((p, item), cell) in q.iter().zip(&local).zip(&mut rate.cells) {
-            heat[0].add(item.heat[0]);
             for &part in &item.heat[1..] {
                 heat[1].add(part);
             }
             low = low.min(p.density);
             high = high.max(p.density);
-            cell.potential = plus(cell.potential, 1., item.potential_rate);
+            if resistive {
+                heat[0].add(item.heat[0]);
+                cell.potential = plus(cell.potential, 1., item.potential_rate);
+            }
         }
         rate.exchange.ohmic_heat = mesh.volume * heat[0].total();
         rate.exchange.viscous_heat = mesh.volume * heat[1].total();
@@ -154,13 +157,18 @@ impl Transport {
                 // no mass flux, so only the linear work term survives.
                 (transfer, -jump * momentum[1])
             });
-            for (transfer, extra) in &transfers {
-                if let Some(sum) = &mut viscous_work {
+            if let Some(sum) = &mut viscous_work {
+                for (transfer, _) in &transfers {
                     // This transfer is added to i and subtracted from j.
                     // Subtracting the local affine velocity gives (U_j-U_i) Δp_y.
                     sum.add(-c.shear() * face.offset[0] * transfer[2]);
                 }
-                seam_work.add(*extra);
+            }
+            if axis == 0 {
+                // It is zero in the other columns.
+                for (_, extra) in transfers.iter().skip(c.cells[0] - 1).step_by(c.cells[0]) {
+                    seam_work.add(*extra);
+                }
             }
             // Add in the order of the transfers, for the same rounding with any team.
             let back = face.shift.map(|v| -v);

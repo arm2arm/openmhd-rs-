@@ -124,7 +124,7 @@ impl Mesh {
         Ok(mesh)
     }
 
-    fn wall(&self, cell: usize, shift: [isize; 3]) -> bool {
+    pub(super) fn wall(&self, cell: usize, shift: [isize; 3]) -> bool {
         if !self.walls || shift[2] == 0 {
             return false;
         }

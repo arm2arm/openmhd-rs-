@@ -2,9 +2,10 @@
 //! Each generator is both a cell centre and a grid node. Deposit mass
 //! once at its own node, and gather with the identical weights.
 use super::{Config, Mesh, Vec3, parallel};
-use rustfft::{FftPlanner, num_complex::Complex64 as C};
+use rustfft::{Fft, FftPlanner, num_complex::Complex64 as C};
 use std::f64::consts::{PI, TAU};
 use std::num::NonZeroUsize;
+use std::sync::{Arc, Mutex};
 
 /// The sheet uses surface density. A periodic volume has no uniform force.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -68,17 +69,26 @@ pub struct Field {
     pub shear_power: f64,
 }
 
-fn transform(data: &mut [C], shape: [usize; 3], inverse: bool, planner: &mut FftPlanner<f64>) {
+/// Plans are kept, because making one takes longer than using it on a small box.
+static PLANNER: Mutex<Option<FftPlanner<f64>>> = Mutex::new(None);
+
+fn plan(n: usize, inverse: bool) -> Arc<dyn Fft<f64>> {
+    let mut planner = PLANNER.lock().unwrap_or_else(|broken| broken.into_inner());
+    let planner = planner.get_or_insert_with(FftPlanner::new);
+    if inverse {
+        planner.plan_fft_inverse(n)
+    } else {
+        planner.plan_fft_forward(n)
+    }
+}
+
+fn transform(data: &mut [C], shape: [usize; 3], inverse: bool) {
     let mut stride = 1;
     for n in shape {
         if n == 1 {
             continue;
         }
-        let fft = if inverse {
-            planner.plan_fft_inverse(n)
-        } else {
-            planner.plan_fft_forward(n)
-        };
+        let fft = plan(n, inverse);
         // One line at a time, each on its own thread. A line's result does not
         // depend on the other lines.
         let grain = NonZeroUsize::new(8).unwrap();
@@ -137,38 +147,40 @@ impl Mesh {
         };
         let volume = self.volume * n as f64;
         let mean = mass.iter().sum::<f64>() / n as f64;
-        let mut spectrum: Vec<_> = mass
-            .iter()
-            .map(|m| C::new((m - mean) / volume, 0.))
-            .collect();
-        let mut planner = FftPlanner::new();
-        transform(&mut spectrum, c.cells, false, &mut planner);
+        let mut spectrum = parallel::map(n, |i| C::new((mass[i] - mean) / volume, 0.));
+        transform(&mut spectrum, c.cells, false);
         let lz = c.lengths[2];
-        let mut xy = vec![C::default(); n];
-        let mut zp = vec![C::default(); n];
-        for (i, rho) in spectrum.into_iter().enumerate() {
+        // Two packed spectra and the mode's part of the shear power.
+        let modes = parallel::map(n, |i| {
             let (ix, iy, iz) = (i % nx, i / nx % ny, i / nx / ny);
             // Drop modes with an ambiguous sign along the unsheared axes.
             if i == 0 || 2 * iy == ny || 2 * iz == nz {
-                continue;
+                return (C::default(), C::default(), None);
             }
+            let rho = spectrum[i];
             let [kx, ky, dx] = self.wavevector(ix, iy);
             let kz = TAU * signed(iz, nz) / lz;
             let k2 = kx * kx + ky * ky + kz * kz;
             let green = factor / if nz == 1 { k2.sqrt() } else { k2 };
             let phi = rho * green;
             let energy = 0.5 * volume * green * rho.norm_sqr();
-            field.shear_power -= power * energy * c.shear() * dx * ky / k2;
+            let sheared = power * energy * c.shear() * dx * ky / k2;
             // Pack two Hermitian spectra into one inverse transform.
-            xy[i] = C::new(ky, -dx) * phi;
-            zp[i] = C::new(0., -kz) * phi + phi * C::i();
+            let xy = C::new(ky, -dx) * phi;
+            let zp = C::new(0., -kz) * phi + phi * C::i();
+            (xy, zp, Some(sheared))
+        });
+        for sheared in modes.iter().filter_map(|mode| mode.2) {
+            field.shear_power -= sheared;
         }
-        transform(&mut xy, c.cells, true, &mut planner);
-        transform(&mut zp, c.cells, true, &mut planner);
-        for i in 0..n {
-            field.acceleration[i] = [xy[i].re, xy[i].im, zp[i].re];
-            field.potential[i] = zp[i].im;
-            field.energy += 0.5 * mass[i] * field.potential[i];
+        let mut xy = parallel::map(n, |i| modes[i].0);
+        let mut zp = parallel::map(n, |i| modes[i].1);
+        transform(&mut xy, c.cells, true);
+        transform(&mut zp, c.cells, true);
+        field.acceleration = parallel::map(n, |i| [xy[i].re, xy[i].im, zp[i].re]);
+        field.potential = parallel::map(n, |i| zp[i].im);
+        for (m, phi) in mass.iter().zip(&field.potential) {
+            field.energy += 0.5 * m * phi;
         }
         field.checked()
     }
@@ -202,9 +214,8 @@ impl Mesh {
         let plane = nx * ny;
         if g > 0. {
             let shape = [nx, ny, 1];
-            let mut planner = FftPlanner::new();
             let mut sigma: Vec<_> = mass.iter().map(|m| C::new(m / area, 0.)).collect();
-            transform(&mut sigma, shape, false, &mut planner);
+            transform(&mut sigma, shape, false);
             let mut xy = vec![C::default(); mass.len()];
             let mut zp = vec![C::default(); mass.len()];
             let mut below = vec![(C::default(), C::default()); nz];
@@ -244,8 +255,8 @@ impl Mesh {
                     upper = advance(upper, sigma[i]);
                 }
             }
-            transform(&mut xy, shape, true, &mut planner);
-            transform(&mut zp, shape, true, &mut planner);
+            transform(&mut xy, shape, true);
+            transform(&mut zp, shape, true);
             for i in 0..mass.len() {
                 field.acceleration[i] = [xy[i].re, xy[i].im, zp[i].re];
                 field.potential[i] = zp[i].im;
