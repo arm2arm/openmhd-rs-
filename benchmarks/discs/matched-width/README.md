@@ -138,6 +138,13 @@ just 5.92% of the added unbinned dust second moment and 0.66%
 for gas. Those fractions decrease at sides 2 and 5. Within-column
 spread dominates on all three scales.
 
+![Dust second moment by distance and the five signed energy intervals](width.png)
+
+The left panel folds the layer about the midplane and divides
+each bin's mass by the full dust mass before multiplying by z².
+At right, triangles show a separate estimate of gravity outside
+the walls. The circles retain the original in-box stress.
+
 ### Energy still fails in the wide box
 
 The stress/pressure ratio changes from 0.09262 to 0.09512

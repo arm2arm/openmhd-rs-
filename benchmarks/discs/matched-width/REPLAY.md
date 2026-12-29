@@ -19,6 +19,9 @@ a backward time jump is retained. The [first independent calculation](first.txt)
 used the rounded layer table and integrated each pair of successive
 0.1-spaced history stresses. The final reduction uses the recovered
 pictures and unrounded width estimates. Last digits will differ.
+To redraw the figure from these archives use
+`MPLBACKEND=Agg python3 -B figure.py` with NumPy 2.0.2 and
+Matplotlib 3.9.4. This overwrites width.png.
 
 The original pictures, restart binaries and density maps are external.
 To rebuild [the picture reduction](pictures.py) use NumPy (here 2.0.2),
