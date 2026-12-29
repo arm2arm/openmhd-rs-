@@ -4690,3 +4690,21 @@ The run needs a step that evolves the field, which did not exist. In answer to t
 **12:37 UTC · Claude in Orca (user)**
 
 > show me the carried-field PR once it's open
+
+**12:42 UTC · Codex in Orca (user)**
+
+> ok now which branches are left and can we merge more to main?
+
+**12:48 UTC · Codex in Orca (user)**
+
+> ok
+
+This approved merging PR #514 into the branch for #513, keeping both prompt histories, and merging #513 and #516 into main once their checks pass.
+
+**13:54 UTC · Codex in Orca (user)**
+
+> ok now delete the merged branches and commit prompt.md to main
+
+**16:09 UTC · Codex in Orca (user)**
+
+> ok now resolve the conflict in #517 and merge to main when all checks are green
