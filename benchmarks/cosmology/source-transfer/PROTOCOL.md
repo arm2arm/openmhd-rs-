@@ -1,0 +1,74 @@
+# Frozen source transfer control ST1
+
+Registered before running the measurements. This is an isolated source
+operator experiment for item 9. C1, C2 and the magnetic disc are open.
+No volume solver, hydro, induction, expansion, kicks or halo catalogue
+enters this experiment.
+
+Use [G3 amendment 1](../../g3/one-zone/PROTOCOL.md) and
+[the stochastic endpoint split](../../../docs/galaxy/COSMIC_STARS.md).
+Use the ionized z=0 physical threshold, primordial cold extension,
+zero UV, CMB at the stated epoch, gamma 5/3, default two-phase parameters,
+passive metals, prompt recycling, smooth thermal feedback and no winds or BH.
+Use binary64 SI. The Rust worker runs the existing RandomStars and
+Interstellar implementation. Key one draw per parent by namespace 1,
+index 0..11, accepted step 0..3, seed [17;32]. Record expected locked
+mass separately from particle mass. This is not the deterministic
+one-particle-per-subinterval model. Give sampled particles their parent's
+centroid and peculiar velocity, the outer formation interval and midpoint
+estimate and activate only at its end.
+
+Twelve fixed cubes in a 3 by 2 by 2 grid each start with 1e35 kg,
+60% clouds, 0.1% metals and density ten times the threshold. Hot specific
+energy is 0.01 times the returned-mass SN energy. Use unequal nonzero
+velocities. Add a fixed off-grid dark monopole of 5e35 kg. Isolated
+direct gravity uses G=6.67430e-11 and common physical Plummer softening
+one quarter of a cube side, with all distinct pairs including new-new
+pairs and no self terms. Run four physical 1 Myr transactions at fixed a.
+Compare these independent cases, each on one and four process owners.
+
+| case | a | target / initial cell mass | guide field | boost (km/s) |
+|---|---:|---:|---|---|
+| dense | 1 | 1e-8 | yes | none |
+| early | 0.25 | 0.002 | yes | none |
+| bare | 0.25 | 0.002 | no | none |
+| drift | 0.25 | 0.002 | yes | (300,-200,100) |
+
+The uniform rationalized physical field equals sqrt(initial density)
+times (30,-40,20) km/s. Store Bc=a² B, Vc=V/a³, a m v and
+E*=a²(U+K)+a Vc |Bc|²/2. Store heat independently. The fluctuation
+potential is zero, all flux is harmonic. Hold geometry, A, Bc and field
+energy exactly fixed during birth. Compare recovered heat from E* with
+stored heat. Physical raw energy includes gas, stellar kinetic and W.
+For F formed and L expected locked, predict prompt return 0.1 F,
+L=0.9 F, new metals 0.02 L and thermal change
+Q=0.1 F u_SN + heating - cooling - heat carried into stars.
+Check these per parent, including proportional heat and tracer removal.
+The independent potential jump is -G/epsilon sum dm (m_before - dm)
+over actual draws because every other monopole sees unchanged total
+co-located mass. Require raw energy change to agree with Q + jump
+and corrected drift after cumulative subtraction to close. Compare
+the pair sum and analytic jump separately. Do not remove the jump
+from reported raw histories.
+
+Use strict G-BIRTH-LEDGER scales for this subset. Normalize mass, tracer,
+momentum and angular errors by initial gas mass, initial metal mass,
+initial gas sum m|v| and sum m|r||v| respectively, using vector norms.
+Normalize thermal and total energy errors by initial thermal and initial
+U+K+magnetic+|W| respectively, jump residual by initial |W|. Local
+denominators are per parent. Require mass, L, momentum and metal errors
+<1e-12, angular <1e-11, energy and jump errors <1e-10. Require finite
+admissible states, nonzero radiation, evaporation, condensation and SN,
+all 48 births for dense and both draws and misses in early. Require
+exactly identical source histories for early/bare/drift, and identical
+canonical checkpoint and final state across owner counts and a fresh
+midpoint restart with changed ownership. Reject malformed or repeated
+proposals and a damaged checkpoint. Inject a late invalid proposal
+before retry and require no accepted-state change. Failures stay visible.
+
+Each test and case runs separately on REANA, concurrent within phase,
+1 CPU for preflight, one CPU per worker for measurements, 2 GiB,
+single-thread children. The coordinator waits for the children and joins
+by immutable ID. These are local OS processes with serialized exchange,
+not MPI, distributed gravity or an extension of production restart files.
+Only release measurements after build and test receipts are checked.
