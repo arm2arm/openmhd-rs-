@@ -374,30 +374,36 @@ mod tests {
 
     #[test]
     fn closing_velocities_do_not_amplify_position_rounding() -> Result<()> {
-        // Two late trials with velocities 1e-13 apart. Every second layer closes.
+        // Two late trials with velocities 1e-13 apart on 64 position patterns.
+        // Every second layer closes. A stored position that rounds the other way
+        // changes the quotient of width change and time step by 3.6e-12.
         let (n, steps) = (256, 4096);
         let mut s = State::new(n);
-        let grid = Grid::new(&s, steps, Law::StrainVelocity)?;
-        for (i, (x, q)) in s.x.iter_mut().zip(&mut s.q).enumerate() {
-            *x += 1e-4 * (i as f64).sin();
+        for (i, q) in s.q.iter_mut().enumerate() {
             *q = if i % 2 == 0 { SPEED } else { -SPEED };
         }
+        let grid = Grid::new(&s, steps, Law::StrainVelocity)?;
         let nudged: Vec<_> = s.q.iter().map(|v| v * (1. + 1e-13)).collect();
-        let largest = |law| -> Result<f64> {
-            let a = Path::new(&s, &s.q, grid.mass, grid.dt, law)?;
-            let b = Path::new(&s, &nudged, grid.mass, grid.dt, law)?;
+        let largest = |a: &Path, b: &Path| {
             let pairs = a.loads.iter().zip(&b.loads);
-            Ok(pairs.fold(0., |m, (a, b)| f64::max(m, (a.pressure - b.pressure).abs())))
+            pairs.fold(0., |m, (a, b)| f64::max(m, (a.pressure - b.pressure).abs()))
         };
-        let (positions, velocities) = (largest(Law::Strain)?, largest(Law::StrainVelocity)?);
-        assert!(positions > 5e-12, "{positions:e}");
+        let (mut positions, mut velocities, mut between) = (0_f64, 0_f64, 0_f64);
+        for pattern in 0..64 {
+            for (i, x) in s.x.iter_mut().enumerate() {
+                *x = i as f64 / n as f64 + 1e-4 * ((i + 7 * pattern) as f64).sin();
+            }
+            let path = |q: &[f64], law| Path::new(&s, q, grid.mass, grid.dt, law);
+            let old = path(&s.q, Law::Strain)?;
+            let new = path(&s.q, Law::StrainVelocity)?;
+            positions = positions.max(largest(&old, &path(&nudged, Law::Strain)?));
+            velocities = velocities.max(largest(&new, &path(&nudged, Law::StrainVelocity)?));
+            between = between.max(largest(&old, &new));
+        }
+        assert!(positions > 1e-11, "{positions:e}");
         assert!(velocities < 1e-12, "{velocities:e}");
         // Both forms agree except for that rounding.
-        let a = Path::new(&s, &s.q, grid.mass, grid.dt, Law::Strain)?;
-        let b = Path::new(&s, &s.q, grid.mass, grid.dt, Law::StrainVelocity)?;
-        for (a, b) in a.loads.iter().zip(&b.loads) {
-            assert!((a.pressure - b.pressure).abs() < 1e-10);
-        }
+        assert!(between < 1e-10, "{between:e}");
         Ok(())
     }
 
