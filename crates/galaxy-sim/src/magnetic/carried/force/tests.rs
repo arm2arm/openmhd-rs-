@@ -9,9 +9,13 @@ use crate::{
 };
 use std::f64::consts::TAU;
 
-const GAMMA: f64 = 5.0 / 3.0;
+pub(in crate::magnetic::carried) const GAMMA: f64 = 5.0 / 3.0;
 
-fn state(density: f64, velocity: Vec3, pressure: f64) -> Primitive {
+pub(in crate::magnetic::carried) fn state(
+    density: f64,
+    velocity: Vec3,
+    pressure: f64,
+) -> Primitive {
     Primitive {
         density,
         velocity,
@@ -21,15 +25,30 @@ fn state(density: f64, velocity: Vec3, pressure: f64) -> Primitive {
 }
 
 /// A unit box with a field and next to no gravity. The mesh follows the gas.
-fn system(
+pub(in crate::magnetic::carried) fn system(
     n: usize,
     periodic: bool,
     force: bool,
     start: impl Fn(Vec3) -> Primitive + Sync,
     potential: impl Fn(Vec3) -> Vec3 + Sync,
 ) -> System {
-    let domain = Domain::cube(1.0, periodic);
-    let gas = Gas::new(domain, GAMMA, Motion::Flow, lattice(n), start).unwrap();
+    boxed(
+        Domain::cube(1.0, periodic),
+        lattice(n),
+        force,
+        start,
+        potential,
+    )
+}
+
+pub(in crate::magnetic::carried) fn boxed(
+    domain: Domain,
+    sites: Vec<Vec3>,
+    force: bool,
+    start: impl Fn(Vec3) -> Primitive + Sync,
+    potential: impl Fn(Vec3) -> Vec3 + Sync,
+) -> System {
+    let gas = Gas::new(domain, GAMMA, Motion::Flow, sites, start).unwrap();
     let settings = Settings {
         gravity: 1e-12,
         softening: 0.1,
@@ -49,20 +68,20 @@ fn system(
     system
 }
 
-fn run(system: &mut System, end: f64) {
+pub(in crate::magnetic::carried) fn run(system: &mut System, end: f64) {
     while system.time < end {
         system.step(end).unwrap();
     }
 }
 
 /// Σ V |f| over all cells.
-fn sum(system: &System, f: impl Fn(usize) -> f64) -> f64 {
+pub(in crate::magnetic::carried) fn sum(system: &System, f: impl Fn(usize) -> f64) -> f64 {
     let shapes = system.gas.mesh.shapes.iter().enumerate();
     shapes.map(|(i, shape)| shape.volume * f(i).abs()).sum()
 }
 
 /// Energy of the gas and of the field.
-fn energies(system: &System) -> [f64; 2] {
+pub(in crate::magnetic::carried) fn energies(system: &System) -> [f64; 2] {
     let field = system.carried.as_ref().unwrap();
     [
         system.gas.total().energy,
@@ -71,7 +90,7 @@ fn energies(system: &System) -> [f64; 2] {
 }
 
 /// A = (0, B sin(kx) / k, 0), so that B points along z with the size B cos(kx).
-fn sheet(size: f64) -> impl Fn(Vec3) -> Vec3 + Sync {
+pub(in crate::magnetic::carried) fn sheet(size: f64) -> impl Fn(Vec3) -> Vec3 + Sync {
     move |x| [0.0, size / TAU * (TAU * x[0]).sin(), 0.0]
 }
 
@@ -82,7 +101,7 @@ fn a_uniform_field_has_no_force_and_no_field_moves_the_whole() {
     let b = [0.3, -0.7, 1.1];
     let size = dot(b, b) / 64.0;
     let most = |forces: &[Vec3]| forces.iter().map(|f| norm(*f)).fold(0.0, f64::max);
-    let uniform = forces(gas, |_| Some(b));
+    let uniform = forces(gas, &vec![b; gas.mesh.faces.len()]);
     assert!(most(&uniform) < 1e-13 * size, "{:e}", most(&uniform));
     let own = field.pushes(gas, &field.fits(gas).unwrap()).forces;
     let all = own.iter().fold([0.0; 3], |sum, f| add(sum, *f));
@@ -245,7 +264,7 @@ fn ring(x: Vec3) -> (Vec3, Vec3) {
 
 const SIZE: f64 = 0.12;
 
-fn turning(n: usize, force: bool) -> System {
+pub(in crate::magnetic::carried) fn turning(n: usize, force: bool) -> System {
     let start = |x: Vec3| {
         let b = ring(x).1;
         state(1.0, b, 2.0 - 0.5 * dot(b, b))

@@ -908,8 +908,9 @@ fn settled_restart() {
 /// Reads refined.bin of a finished run of `settled`, and its last state as last.bin.
 /// Goes on from state.bin and field.bin if they are here. The limits are those of
 /// `benchmarks/galaxy/stellar-winds/magnetic/CARRIED.md`. With `force` the gas feels the
-/// field, see `FORCE.md` there. Then its last state is compared with last.bin.
-fn carried(kinetic: bool, force: bool) {
+/// field, see `FORCE.md` there. With `heat` the energy that the field loses warms it, see
+/// `HEAT.md`. Its last state is then compared with last.bin.
+fn carried(kinetic: bool, force: bool, heat: bool) {
     const MYR: f64 = 1. / 977.792;
     let size: f64 = std::env::var("OPENMHD_CELL_PC").unwrap().parse().unwrap();
     let wind = kinetic.then(|| Wind::new(0.25, 2.).unwrap());
@@ -932,9 +933,13 @@ fn carried(kinetic: bool, force: bool) {
         let potential = |x: Vec3| seed.at(x.map(|x| x - 250.)).0;
         let mut field = Carried::new(&s.gas, potential);
         field.force = force;
+        if heat {
+            field = field.warming(&s.gas).unwrap();
+        }
         s.carried = Some(field);
     }
-    assert_eq!(s.carried.as_ref().unwrap().force, force);
+    let field = s.carried.as_ref().unwrap();
+    assert_eq!((field.force, field.heat.is_some()), (force, heat));
     s.finest = Some(Finest {
         radius: 9.,
         height: 0.6,
@@ -990,6 +995,13 @@ fn carried(kinetic: bool, force: bool) {
                 s.steps,
                 field.work * crate::system::ENERGY
             );
+        }
+        if let Some(heat) = &field.heat {
+            // The part that waits belongs to cells that split or merged after the last step.
+            let waiting = heat.energy.iter().sum::<f64>() - sum.energy;
+            let [given, taken, waiting] =
+                [heat.given, heat.taken, waiting].map(|x| x * crate::system::ENERGY);
+            println!("HEAT {} {given:.8e} {taken:.8e} {waiting:.8e}", s.steps);
         }
         let state = s.to_bytes();
         for (name, bytes) in [("field", field.to_bytes(&state)), ("state", state)] {
@@ -1058,25 +1070,37 @@ fn layer(name: &str, s: &System) {
 #[test]
 #[ignore = "carries a field in the thermal galaxy for 5 Myr"]
 fn carried_thermal() {
-    carried(false, false);
+    carried(false, false, false);
 }
 
 #[test]
 #[ignore = "carries a field in the kinetic galaxy for 5 Myr"]
 fn carried_kinetic() {
-    carried(true, false);
+    carried(true, false, false);
 }
 
 #[test]
 #[ignore = "the field pushes the gas of the thermal galaxy for 5 Myr"]
 fn forced_thermal() {
-    carried(false, true);
+    carried(false, true, false);
 }
 
 #[test]
 #[ignore = "the field pushes the gas of the kinetic galaxy for 5 Myr"]
 fn forced_kinetic() {
-    carried(true, true);
+    carried(true, true, false);
+}
+
+#[test]
+#[ignore = "the field pushes and warms the gas of the thermal galaxy for 5 Myr"]
+fn warmed_thermal() {
+    carried(false, true, true);
+}
+
+#[test]
+#[ignore = "the field pushes and warms the gas of the kinetic galaxy for 5 Myr"]
+fn warmed_kinetic() {
+    carried(true, true, true);
 }
 
 /// Where the field is lost in the saved states of `settled`. Takes no step. Saves
