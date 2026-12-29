@@ -74,8 +74,39 @@ scheme should be used where magnetic shocks matter.
 These are results without a limit: the heat given and taken, the growth of the magnetic energy against the run with the force
 alone, and the gas within 9 kpc of the axis and 1 kpc of the plane next to the run without a field.
 
-## Results with cells of 100 pc
+## Results
 
-The trial ran at `75c023ef7` on 29 December 2026 and passes every check ([log](heat/thermal-100.txt)). Without a force the program ends with the
-bytes of `fda675976` ([log](heat/off-100.txt)), and with the force alone it prints the numbers of `a25af7221`. The [reader](heat/report.py) computes
-each verdict again.
+All runs are from `75c023ef7` on 29 December 2026. **Every check passes, and the lost energy now arrives in the gas.** Without a force the
+program ends the trial with the bytes of `fda675976` ([log](heat/off-100.txt)), and with the force alone it prints the numbers of `a25af7221`. Logs
+with heat: thermal with [100](heat/thermal-100.txt) and [48 pc](heat/thermal-48.txt), kinetic with [48 pc](heat/kinetic-48.txt). The [reader](heat/report.py)
+computes each verdict again.
+
+<!-- replay: python3 heat/report.py --energy -->
+| Model | Size (pc) | Work of the gas (10⁴³ J) | Gain of the field | Net heat | Heat given / taken (10⁴³ J) | Largest error of the balance |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| thermal | 100 | 1.376 | 89.4% | 10.5% | 1.442 / 1.298 | 1e-09 |
+| thermal | 48 | 1.959 | 79.4% | 20.5% | 1.394 / 0.993 | 1e-09 |
+| kinetic | 48 | 1.316 | 98.9% | 1.1% | 0.508 / 0.493 | 1e-09 |
+
+Gain and net heat are shares of the work. The small rest waits in cells that split or merged after the last step. The heat of single
+cells is mostly energy that the fits move between neighbours: the net heat is a small difference of the two sums.
+
+**The heat hardly changes the galaxies.** It is about a millionth of the heat of the gas near the field.
+
+<!-- replay: python3 heat/report.py --growth -->
+| Model | Size (pc) | Checks passed | Growth, force alone | Growth with heat | Difference (points) | Peak, force alone / with heat (μG) | Largest magnetic / gas pressure |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| thermal | 100 | 6 of 6 | +19.66% | +19.67% | +0.01 | 0.24 / 0.24 | 0.012 / 0.009 |
+| thermal | 48 | 12 of 12 | +23.02% | +22.99% | -0.04 | 0.69 / 0.60 | 0.032 / 0.029 |
+| kinetic | 48 | 12 of 12 | +19.25% | +19.25% | -0.01 | 0.42 / 0.39 | 0.044 / 0.036 |
+
+**The gas** within 9 kpc of the axis and 1 kpc of the plane at 5 Myr, against the run without a field:
+
+<!-- replay: python3 heat/report.py --gas -->
+| Model | Size (pc) | Mass | Mean height | Turning | Radial motion | Vertical motion | Heat | Kinetic energy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| thermal | 100 | -0.0013% | +0.0003% | +0.0003% | -0.0029% | -0.0029% | -0.0021% | -0.0010% |
+| thermal | 48 | -0.0014% | -0.0031% | -0.0002% | -0.0008% | +0.0022% | +0.0069% | -0.0015% |
+| kinetic | 48 | +0.0004% | +0.0028% | -0.0000% | +0.0429% | +0.0188% | +0.0200% | +0.0008% |
+
+Such small changes also come from cells that split and merge at other moments. There are no runs with heat and cells of 40 pc.
