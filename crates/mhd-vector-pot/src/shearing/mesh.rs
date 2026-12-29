@@ -124,7 +124,7 @@ impl Mesh {
         Ok(mesh)
     }
 
-    fn wall(&self, cell: usize, shift: [isize; 3]) -> bool {
+    pub(super) fn wall(&self, cell: usize, shift: [isize; 3]) -> bool {
         if !self.walls || shift[2] == 0 {
             return false;
         }
@@ -172,17 +172,44 @@ impl Mesh {
         (i, f, j)
     }
 
+    /// Contacts of a cell in the order of their numbers. The flag is set if the
+    /// contact belongs to the cell and not to its neighbour.
+    pub(super) fn contacts_of(&self, cell: usize) -> impl Iterator<Item = (usize, bool)> {
+        let count = self.faces.len();
+        let mut all = [(usize::MAX, false); 9];
+        for (k, f) in self.faces.iter().enumerate() {
+            all[2 * k] = (cell * count + k, true);
+            let back = f.shift.map(|v| -v);
+            if !self.wall(cell, back) {
+                all[2 * k + 1] = (self.adjacent(cell, back) * count + k, false);
+            }
+        }
+        let [nx, ny, nz] = self.config.cells;
+        if self.walls && cell < nx * ny {
+            all[8] = (nx * ny * nz * count + cell, true);
+        }
+        // The cell itself comes first if it is its own neighbour.
+        all.sort_unstable_by_key(|&(id, own)| (id, !own));
+        all.into_iter().take_while(|c| c.0 != usize::MAX)
+    }
+
     pub fn volume(&self) -> f64 {
         self.volume
+    }
+
+    /// The first component of [`Self::position`].
+    pub(super) fn x(&self, cell: usize) -> f64 {
+        let a = self.spacing[0];
+        (cell % self.config.cells[0]) as f64 * a + 0.5 * (a - self.config.lengths[0])
     }
 
     /// Site in the primary box. x is centred, y and z start at zero.
     pub fn position(&self, cell: usize) -> Vec3 {
         let [nx, ny, nz] = self.config.cells;
         assert!(cell < nx * ny * nz);
-        let [a, b, c] = self.spacing;
-        let [lx, ly, lz] = self.config.lengths;
-        let x = (cell % nx) as f64 * a + 0.5 * (a - lx);
+        let [_, b, c] = self.spacing;
+        let [_, ly, lz] = self.config.lengths;
+        let x = self.x(cell);
         let y = ((cell / nx % ny) as f64 + 0.5) * b;
         let z = ((cell / (nx * ny)) as f64 + 0.5) * c;
         [
