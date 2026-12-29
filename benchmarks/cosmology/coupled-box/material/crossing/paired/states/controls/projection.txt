@@ -1,0 +1,6 @@
+test_projection (__main__.States.test_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

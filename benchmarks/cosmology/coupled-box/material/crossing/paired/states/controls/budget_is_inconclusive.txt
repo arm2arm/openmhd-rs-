@@ -1,0 +1,6 @@
+test_budget_is_inconclusive (__main__.States.test_budget_is_inconclusive) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

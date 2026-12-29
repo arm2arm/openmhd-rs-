@@ -1,6 +1,7 @@
 """Run one square reader control per workflow."""
 import gzip
 from hashlib import sha256
+import json
 import math
 from pathlib import Path
 import tempfile
@@ -9,15 +10,15 @@ import unittest
 import square as s
 
 
-def native(root, n=192, ny=192):
+def native(root, n=192, ny=192, key="g2-axis-512-6-192"):
     binary = "b"*64
-    key = "g2-axis-512-6-192"
+    group = "sqf29r6" if key in s.AGAIN else "sqf27r6"
     body = (f"SHEET_SQUARE_V1 g2 axis 512 6 {n} {ny} {binary}\n"
             f"COMPLETE {'0'*64}\n").encode()
     blob = gzip.compress(body, mtime=0)
     (root/(key+".txt.gz")).write_bytes(blob)
-    return dict(cpu=1, threads=1, memory="4Gi", return_code=0, group="sqf27r6",
-                name=f"om26-sqf27r6-{key}.1", args=s.command("g2", 512, 6, 192),
+    return dict(cpu=1, threads=1, memory="4Gi", return_code=0, group=group,
+                name=f"om26-{group}-{key}.1", args=s.command("g2", 512, 6, int(key[-3:])),
                 inputs={"solver": binary}, trailing_lfs_removed=0, compression="gzip",
                 archived_sha256=sha256(blob).hexdigest(), output_sha256=sha256(body).hexdigest())
 
@@ -85,6 +86,32 @@ class Square(unittest.TestCase):
             changed = dict(jobs)
             changed[key] = dict(jobs[key], **{k: "bad"})
             self.assertRaises(ValueError, s.bind, dict(meta, runs=changed), launch, 6)
+
+    def test_resubmission(self):
+        raw = (s.BASE/"square"/"launch-6.json").read_bytes()
+        self.assertEqual(sha256(raw).hexdigest(), s.FIRST_LAUNCH)
+        launch = json.loads(raw)
+        changed = s.resubmitted(launch)
+        self.assertEqual({k for k in launch["runs"] if changed["runs"][k] != launch["runs"][k]},
+                         set(s.AGAIN))
+        for key, group in s.AGAIN.items():
+            old, new = launch["runs"][key], changed["runs"][key]
+            self.assertEqual(new, dict(old, name=f"om26-{group}-{key}.1"))
+            for k in ("name", "args", "command_sha256", "image_sha256", "memory", "cpu"):
+                runs = dict(launch["runs"], **{key: dict(old, **{k: "bad"})})
+                self.assertRaises(ValueError, s.resubmitted, dict(launch, runs=runs))
+
+    def test_only_the_replacement_is_read(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            for n, group, other in ((256, "sqf29r6", "sqf27r6"), (192, "sqf27r6", "sqf29r6")):
+                key, binary = f"g2-axis-512-6-{n}", "b"*64
+                job = native(folder, n, n, key)
+                read = lambda j: list(s.packet(folder, j, binary, "g2", 512, 6, n))
+                self.assertEqual(job["group"], group)
+                self.assertEqual(len(read(job)), 2)
+                self.assertRaises(ValueError, read,
+                                  dict(job, group=other, name=f"om26-{other}-{key}.1"))
 
     def test_inventory(self):
         for end in (6, 12, 18):
