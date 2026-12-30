@@ -164,10 +164,13 @@ impl Universe {
         let magnetic = match (&self.carried, &self.field_ids) {
             (Some(field), Some(ids)) => {
                 let heat = field.heat.as_ref().expect("divided field has heat");
-                let rows = own.clone().map(|i| {
-                    let [x,y,z] = field.potential[i];
-                    [f64::from(ids[i-own.start]),x,y,z,heat.energy[i]]
-                }).collect();
+                let rows = own
+                    .clone()
+                    .map(|i| {
+                        let [x, y, z] = field.potential[i];
+                        [f64::from(ids[i - own.start]), x, y, z, heat.energy[i]]
+                    })
+                    .collect();
                 Some(sorted(peers, &keys, rows, ends[rank], &ends).map_err(CosmicError::Gravity)?)
             }
             _ => None,
@@ -243,15 +246,15 @@ impl Universe {
         (next.floor, next.added) = (gas.floor, gas.added);
         (next.faint, next.cool) = (gas.faint, gas.cool);
         // Publish the field only after every sort and the new mesh succeeded.
-        if let (Some(field),Some(rows)) = (&mut self.carried,magnetic) {
+        if let (Some(field), Some(rows)) = (&mut self.carried, magnetic) {
             let first = next.own().start;
             let data = next.rows(|i| {
-                let [_,x,y,z,e] = rows[i-first];
-                [x,y,z,e]
+                let [_, x, y, z, e] = rows[i - first];
+                [x, y, z, e]
             });
-            field.potential = data.iter().map(|r| [r[0],r[1],r[2]]).collect();
-            field.heat.as_mut().unwrap().energy = data.iter().map(|r|r[3]).collect();
-            self.field_ids = Some(rows.iter().map(|r|r[0] as u32).collect());
+            field.potential = data.iter().map(|r| [r[0], r[1], r[2]]).collect();
+            field.heat.as_mut().unwrap().energy = data.iter().map(|r| r[3]).collect();
+            self.field_ids = Some(rows.iter().map(|r| r[0] as u32).collect());
         } else if let (Some(field), Some(order)) = (&mut self.carried, serial) {
             field.sort(&order);
         }

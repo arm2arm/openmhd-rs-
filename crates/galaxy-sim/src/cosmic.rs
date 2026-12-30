@@ -1087,7 +1087,9 @@ impl Universe {
             };
             let own = gas.own();
             if gas.part().is_some() && field.heat.is_some() {
-                change = gas.rows(|i| [change[old_start + (i - own.start)]]).into_flattened();
+                change = gas
+                    .rows(|i| [change[old_start + (i - own.start)]])
+                    .into_flattened();
             }
             gas.cells[own.clone()]
                 .par_iter_mut()
