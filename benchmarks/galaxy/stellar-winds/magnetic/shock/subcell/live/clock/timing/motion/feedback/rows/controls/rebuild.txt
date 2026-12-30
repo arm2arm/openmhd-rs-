@@ -1,0 +1,18 @@
+om26-msf-c4ba968e8-rebuild.1
+aa3a34233a6d06719a3dc7f5527d8f47c52b99fb162af7a0e9b13c817beab615  execute.sh
+
+running 1 test
+test gas::planar::exchange::subcell::motion::polygon::rebuilt ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 144 filtered out; finished in 0.02s
+
+--- REANA receipt ---
+Wed Dec 30 12:55:26 PM UTC 2026
+x86_64
+1
+max 100000
+4294967296
+d47ea2eb3f9c01c53b4c280c9d82f8b8b05d6036c69330738f37e66744022a43  solver
+Wed Dec 30 12:55:26 PM UTC 2026
+status 0
+21d3403698d1afcfba52947eb994c03eb91734f92d8b759134eb34d28de1330a  progress

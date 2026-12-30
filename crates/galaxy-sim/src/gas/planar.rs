@@ -5,6 +5,7 @@ use std::cell::RefCell;
 
 mod budget;
 mod exchange;
+mod probe;
 use budget::{Sample, Terms, Transfer, accumulate, difference};
 pub(crate) use exchange::subcell::live::{Endpoints, tracked};
 
@@ -72,6 +73,8 @@ struct Trial {
     audit: bool,
     timing: bool,
     moving: bool,
+    interval: bool,
+    feed: bool,
     ids: Vec<(usize, u64)>,
     tracks: Vec<Track>,
     handoff: exchange::pressure::History,
@@ -93,6 +96,8 @@ impl Observer {
             audit: false,
             timing: false,
             moving: false,
+            interval: false,
+            feed: false,
             ids: Vec::new(),
             handoff: Default::default(),
             tracker: None,
@@ -228,6 +233,9 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
         let moving = trial
             .moving
             .then(|| exchange::subcell::motion::corrections(gas, &stage, &sections, trial));
+        if trial.interval {
+            probe::check(gas, &stage, &sections, trial);
+        }
         let mut summary = [[0.; 5]; 4];
         for &(i, name) in &trial.ids {
             let slot = (column(name) - 44) * 64 + (name as usize % 512) / 8;
