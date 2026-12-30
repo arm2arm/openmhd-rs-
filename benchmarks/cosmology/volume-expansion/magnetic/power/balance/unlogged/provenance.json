@@ -1,0 +1,184 @@
+{
+  "binaries": {
+    "volume-expansion": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+  },
+  "build_job": "local-cross-musl",
+  "codegen_units": 16,
+  "lto": "off",
+  "profile": "release",
+  "revision": "98340d096b818d2c06995f91af3d33407fcf3a83",
+  "runs": {
+    "guide-3-2": {
+      "archived_sha256": "8cea87aa757ae14aa0719fb31866a90b37017324698dba62fe506f25ce9a848a",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "power",
+        "tree",
+        "guide",
+        "3",
+        "2"
+      ],
+      "command_sha256": "4f4f192e4d41c839b8461818eb369201d93e73bfbb1739ac979789322235b3be",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:57:06 AM UTC 2026",
+      "group": "balpair1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-balpair1-guide-3-2.1",
+      "output_sha256": "8cea87aa757ae14aa0719fb31866a90b37017324698dba62fe506f25ce9a848a",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:56:48 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-3-4": {
+      "archived_sha256": "6a49f489e2ed952ee23bb4d03052df50d73dadaf09ea5018aaac41943d441acd",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "power",
+        "tree",
+        "guide",
+        "3",
+        "4"
+      ],
+      "command_sha256": "7c0a15079313c9cca8561ea110d9fae49f2f5fe33be9da1108eb4be4cd737af8",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:57:59 AM UTC 2026",
+      "group": "balpair1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-balpair1-guide-3-4.1",
+      "output_sha256": "6a49f489e2ed952ee23bb4d03052df50d73dadaf09ea5018aaac41943d441acd",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:57:04 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-6-2": {
+      "archived_sha256": "94c1c912f11aaf2e0f0be1517e3edc842a945f7993c8afe487d75bb470d7b336",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "power",
+        "tree",
+        "guide",
+        "6",
+        "2"
+      ],
+      "command_sha256": "997a442af06df5eb9421265c6739451b6050b7ed3dc8b5b3da3991a6267e212f",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:57:13 AM UTC 2026",
+      "group": "balpair1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-balpair1-guide-6-2.1",
+      "output_sha256": "94c1c912f11aaf2e0f0be1517e3edc842a945f7993c8afe487d75bb470d7b336",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:56:37 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "guide-6-4": {
+      "archived_sha256": "4938a37a03535c27df3e62388735dba6cd0c713c49bc2d60b73f669ae1752121",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "power",
+        "tree",
+        "guide",
+        "6",
+        "4"
+      ],
+      "command_sha256": "1e4d574a25e7f5f465b2fa09bb4d725418936525f7cfd32fde7fb085e07a7ea9",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:58:33 AM UTC 2026",
+      "group": "balpair1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-balpair1-guide-6-4.1",
+      "output_sha256": "4938a37a03535c27df3e62388735dba6cd0c713c49bc2d60b73f669ae1752121",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:56:46 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    },
+    "zero-3-4": {
+      "archived_sha256": "c37f1907d97021b8a288dccff69c135f575d5e02f1e9e6a85a0adaad6454134e",
+      "args": [
+        "timeout",
+        "900",
+        "./solver",
+        "power",
+        "tree",
+        "zero",
+        "3",
+        "4"
+      ],
+      "command_sha256": "70c3634988abdfdd25a158c9611f5e7fe094653991434d7da9c4a2e55db4ec1f",
+      "cpu": 1,
+      "end": "Wed Dec 30 08:57:28 AM UTC 2026",
+      "group": "balpair1",
+      "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+      "inputs": {
+        "solver": "aad06cb4ffd2a972cc38ed1594e176d31f8a9f5cda934240024d694af417a388"
+      },
+      "memory": "2Gi",
+      "name": "c2d30x-balpair1-zero-3-4.1",
+      "output_sha256": "c37f1907d97021b8a288dccff69c135f575d5e02f1e9e6a85a0adaad6454134e",
+      "resources": [
+        "x86_64",
+        "1",
+        "max 100000",
+        "2147483648"
+      ],
+      "return_code": 0,
+      "start": "Wed Dec 30 08:56:33 AM UTC 2026",
+      "threads": 1,
+      "trailing_lfs_removed": 0
+    }
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "source_tgz_sha256": "8f7f801e3c0036d6e06f4d0e1eebf9da8c66452c7b7061fd8c871a690f3cde6d"
+}
