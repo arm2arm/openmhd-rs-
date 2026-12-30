@@ -133,6 +133,36 @@ impl ParticleMesh {
         scale_factor: f64,
         particles: Vec<ComovingParticle>,
     ) -> Result<(Vec<ComovingParticle>, Vec<Vec3>), Error> {
+        Self::tsc_trajectory(
+            side,
+            box_length,
+            softening,
+            smoothing,
+            background,
+            &[scale_factor],
+            particles,
+        )
+    }
+
+    /// Direct TSC refinement diagnostic at a fixed comoving Gaussian length.
+    /// The first epoch labels the input. Each subsequent epoch is a shared
+    /// [`ComovingSystem::step_to`] boundary. Return the synchronized final
+    /// catalogue and force without exposing this split to other integrators.
+    pub fn tsc_trajectory(
+        side: usize,
+        box_length: f64,
+        softening: f64,
+        smoothing: f64,
+        background: FlatLambdaCdm,
+        epochs: &[f64],
+        particles: Vec<ComovingParticle>,
+    ) -> Result<(Vec<ComovingParticle>, Vec<Vec3>), Error> {
+        let Some((&start, steps)) = epochs.split_first() else {
+            return Err(Error::Invalid("missing initial epoch"));
+        };
+        if epochs.windows(2).any(|p| !p[1].is_finite() || p[1] <= p[0]) {
+            return Err(Error::Invalid("non-increasing or invalid trajectory epoch"));
+        }
         let mesh = Self::with_split(
             side,
             box_length,
@@ -140,8 +170,11 @@ impl ParticleMesh {
             Assignment::Tsc,
             Some(smoothing),
         )?;
-        let initial = ComovingSystem::new(background, mesh, scale_factor, particles)?;
-        Ok((initial.particles, initial.force))
+        let mut system = ComovingSystem::new(background, mesh, start, particles)?;
+        for &end in steps {
+            system.step_to(end)?;
+        }
+        Ok((system.particles, system.force))
     }
 
     fn with_split(
