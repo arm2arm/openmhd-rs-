@@ -1,7 +1,7 @@
 # The magnetic force is unstable in strong fields
 
 The [shock test](HEAT.md#tests-with-known-answers) gave errors that grow with smaller cells. This is a study of the reason, measured on 29 and
-30 December 2026. **Nothing in the solver has changed.**
+30 December 2026. It changed nothing in the solver. The remedy came after it: [damping between cells](DAMPING.md).
 
 **The shock is not the cause.** Gas at rest starts to move by itself in a field that has no force. A disturbance of the size of the cells
 grows, and faster in stronger fields. [Heat](HEAT.md) limits the energy that comes from nowhere, but not the motion.
@@ -32,7 +32,7 @@ sound, and speeds in units of the speed of sound. The table has the fastest grow
 - **Smaller cells do not help.** The growth for each crossing of a cell stays, and smaller cells are crossed faster.
 
 This leaves the way in which the force and the motion of the field are computed from the fits. They do not fit together exactly, and
-nothing damps the difference at the size of a cell. That is the likely cause. It is not proven: no run has tested a remedy.
+nothing damps the difference at the size of a cell. That is the likely cause. [Damping that difference](DAMPING.md) stops the fast growth.
 
 ## The shock
 

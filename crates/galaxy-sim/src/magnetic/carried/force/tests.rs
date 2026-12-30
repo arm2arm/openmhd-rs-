@@ -64,6 +64,8 @@ pub(in crate::magnetic::carried) fn boxed(
     let mut system = System::new(settings, None, gas, Vec::new()).unwrap();
     let mut field = Carried::new(&system.gas, potential);
     field.force = force;
+    // These tests are about the force as it is.
+    field.careful = false;
     system.carried = Some(field);
     system
 }
@@ -101,7 +103,9 @@ fn a_uniform_field_has_no_force_and_no_field_moves_the_whole() {
     let b = [0.3, -0.7, 1.1];
     let size = dot(b, b) / 64.0;
     let most = |forces: &[Vec3]| forces.iter().map(|f| norm(*f)).fold(0.0, f64::max);
-    let uniform = forces(gas, &vec![b; gas.mesh.faces.len()]);
+    let faces = gas.mesh.faces.iter();
+    let uniform: Vec<_> = faces.map(|face| stress(b, face.normal)).collect();
+    let uniform = forces(gas, &uniform);
     assert!(most(&uniform) < 1e-13 * size, "{:e}", most(&uniform));
     let own = field.pushes(gas, &field.fits(gas).unwrap()).forces;
     let all = own.iter().fold([0.0; 3], |sum, f| add(sum, *f));
@@ -337,5 +341,5 @@ fn a_pushed_gas_goes_on_from_its_files_to_the_last_bit() {
     let mut quiet = field.clone();
     quiet.force = false;
     assert_eq!(&quiet.to_bytes(&state)[..8], b"carryA01");
-    assert_eq!(&field.to_bytes(&state)[..8], b"carryA02");
+    assert_eq!(&field.to_bytes(&state)[..8], b"carryA04");
 }
