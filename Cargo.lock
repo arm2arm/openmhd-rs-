@@ -541,6 +541,7 @@ dependencies = [
  "mhd-parallel",
  "rayon",
  "rustfft",
+ "sha2",
 ]
 
 [[package]]

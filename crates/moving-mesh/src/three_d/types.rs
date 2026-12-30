@@ -717,3 +717,119 @@ impl std::fmt::Display for GeometryError3 {
 }
 
 impl std::error::Error for GeometryError3 {}
+
+/// Per-rank geometry counters for one successful build, including retries.
+/// Bytes are application payloads. Runtime and allocator overhead are separate.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct OwnedGeometryStats3 {
+    pub owned: usize,
+    pub ghosts: usize,
+    pub produced_faces: usize,
+    pub peak_sites: usize,
+    pub peak_measures: usize,
+    pub retained_bytes: usize,
+    /// Sum of component maxima, including the clip estimate. Excludes
+    /// runtime and transport copies. A live parent has separate counters.
+    pub temporary_bytes: usize,
+    pub peak_index_bytes: usize,
+    pub peak_exchange_bytes: usize,
+    /// Logical side payload estimate using the largest observed row sizes.
+    pub peak_clip_bytes: usize,
+    pub peak_staging_bytes: usize,
+    /// Sealed site, side, face and measure packets. Excludes control traffic.
+    pub sent_bytes: usize,
+    pub received_bytes: usize,
+    pub site_sent_bytes: usize,
+    pub site_received_bytes: usize,
+    pub rounds: usize,
+    /// Full-catalogue fallbacks. The strict owned builder refuses these.
+    pub fallbacks: usize,
+}
+
+/// A position in one rank's ID-sorted cell table. Periodic copies use the
+/// same slot. A fresh generation is required even for a rejected trial.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct OwnedSlot3 {
+    epoch: GeometryEpoch3,
+    pub generation: u64,
+    pub rank: usize,
+    pub index: usize,
+    pub image: Image3,
+}
+
+/// One rank's periodic geometry. Endpoints and vertex planes index `cells`.
+/// Only owned cells have incidence fans. Face keys use persistent identifiers
+/// and trajectory images, independent of the current rank and local order.
+pub struct OwnedGeometry3 {
+    pub(super) epoch: GeometryEpoch3,
+    pub(super) certificate: [u8; 32],
+    pub(super) domain: Domain3,
+    pub(super) rank: usize,
+    pub(super) generation: u64,
+    pub(super) owners: Vec<usize>,
+    pub(super) cells: Vec<CellGeometry3>,
+    pub(super) faces: Vec<SharedFace3>,
+    pub(super) support: Vec<FaceSupport3>,
+    pub(super) stats: OwnedGeometryStats3,
+}
+
+impl OwnedGeometry3 {
+    pub fn domain(&self) -> Domain3 {
+        self.domain
+    }
+    pub fn generation(&self) -> u64 {
+        self.generation
+    }
+    pub fn stats(&self) -> OwnedGeometryStats3 {
+        self.stats
+    }
+    pub fn cells(&self) -> &[CellGeometry3] {
+        &self.cells
+    }
+    pub fn owners(&self) -> &[usize] {
+        &self.owners
+    }
+    pub fn faces(&self) -> &[SharedFace3] {
+        &self.faces
+    }
+    pub fn owned_cells(&self) -> impl Iterator<Item = (usize, &CellGeometry3)> {
+        self.cells
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| self.owners[*i] == self.rank)
+    }
+    /// The lower-ID endpoint owns the shared face, including self-images.
+    pub fn produced_faces(&self) -> impl Iterator<Item = &SharedFace3> {
+        self.faces
+            .iter()
+            .filter(|f| self.owners[f.left as usize] == self.rank)
+    }
+    pub fn vertex_supports(&self, face: usize) -> Result<&[Vec<VertexPlane3>], GeometryError3> {
+        self.support
+            .get(face)
+            .map(|p| p.planes.as_slice())
+            .ok_or(GeometryError3::InvalidLocalIndex)
+    }
+    pub fn slot(&self, id: CellId, image: Image3) -> Option<OwnedSlot3> {
+        let index = self
+            .cells
+            .binary_search_by_key(&id, |c| c.generator.id)
+            .ok()?;
+        Some(OwnedSlot3 {
+            epoch: self.epoch,
+            generation: self.generation,
+            rank: self.rank,
+            index,
+            image,
+        })
+    }
+    pub fn cell(&self, slot: OwnedSlot3) -> Result<&CellGeometry3, GeometryError3> {
+        if slot.epoch != self.epoch || slot.generation != self.generation || slot.rank != self.rank
+        {
+            return Err(GeometryError3::EpochMismatch);
+        }
+        self.cells
+            .get(slot.index)
+            .ok_or(GeometryError3::InvalidLocalIndex)
+    }
+}
