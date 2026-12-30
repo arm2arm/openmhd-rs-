@@ -1,0 +1,73 @@
+{
+  "cpu": 1,
+  "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "launcher_revision": "01fee9b084824722ff29bbff676bbe88062d3f8c",
+  "memory": "2Gi",
+  "runs": {
+    "reject": {
+      "args": [
+        "python3",
+        "-B",
+        "check_jump.py",
+        "reject"
+      ],
+      "command_sha256": "541cf26ffc52327c35f5ef7a6733894e15d84c705ee4164284af72908861283f",
+      "ended": "2026-12-30T20:24:16",
+      "name": "om26-rj-01fee9b0-reject.1",
+      "output_sha256": "019efdc68ed4126d504b7857c46e27828347f2d7115bad51883516de7238254d",
+      "outputs": {},
+      "progress": "PASS reject\n",
+      "receipt": "Wed Dec 30 08:24:10 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n541cf26ffc52327c35f5ef7a6733894e15d84c705ee4164284af72908861283f  execute.sh\n7ac736aec71f8d4c9d02bd1281cabfa4d260b9ee39a79bf80c2f8ae808a2df13  packet.tar\nWed Dec 30 08:24:10 PM UTC 2026\nstatus 0\n019efdc68ed4126d504b7857c46e27828347f2d7115bad51883516de7238254d  progress\n",
+      "started": "2026-12-30T20:24:09"
+    },
+    "sharp": {
+      "args": [
+        "python3",
+        "-B",
+        "check_jump.py",
+        "sharp"
+      ],
+      "command_sha256": "acc84566a85bb09e46eb9dd7a2b915e30112e23f40fe92f9f7e86a4ea0944773",
+      "ended": "2026-12-30T20:24:11",
+      "name": "om26-rj-01fee9b0-sharp.1",
+      "output_sha256": "63d524460a060ecfd3217ff9ea3fa77d15be4303c43964d9d2ebe45a98a8ef81",
+      "outputs": {},
+      "progress": "PASS sharp (90, 38, 2.842170943040401e-14)\n",
+      "receipt": "Wed Dec 30 08:24:06 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nacc84566a85bb09e46eb9dd7a2b915e30112e23f40fe92f9f7e86a4ea0944773  execute.sh\n7ac736aec71f8d4c9d02bd1281cabfa4d260b9ee39a79bf80c2f8ae808a2df13  packet.tar\nWed Dec 30 08:24:06 PM UTC 2026\nstatus 0\n63d524460a060ecfd3217ff9ea3fa77d15be4303c43964d9d2ebe45a98a8ef81  progress\n",
+      "started": "2026-12-30T20:24:05"
+    },
+    "transfer": {
+      "args": [
+        "python3",
+        "-B",
+        "check_jump.py",
+        "transfer"
+      ],
+      "command_sha256": "d310b453309fca360c3c2ae12597bc7e6a23938787cd0c87cdb15e4720d6d6b4",
+      "ended": "2026-12-30T20:24:14",
+      "name": "om26-rj-01fee9b0-transfer.1",
+      "output_sha256": "582b0851559abcefb3a5b714180a2f46e52929c232928526d1d746d0097ddfaf",
+      "outputs": {},
+      "progress": "PASS transfer {'volume': 0.0, 'impulse': 0.0, 'power_error': 0.001953125}\n",
+      "receipt": "Wed Dec 30 08:24:08 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\nd310b453309fca360c3c2ae12597bc7e6a23938787cd0c87cdb15e4720d6d6b4  execute.sh\n7ac736aec71f8d4c9d02bd1281cabfa4d260b9ee39a79bf80c2f8ae808a2df13  packet.tar\nWed Dec 30 08:24:08 PM UTC 2026\nstatus 0\n582b0851559abcefb3a5b714180a2f46e52929c232928526d1d746d0097ddfaf  progress\n",
+      "started": "2026-12-30T20:24:07"
+    },
+    "translation": {
+      "args": [
+        "python3",
+        "-B",
+        "check_jump.py",
+        "translation"
+      ],
+      "command_sha256": "180ce4bfd3cd7a333f7cd0eacdd23f0863ca7249e0a3c2226c1e2c4838ca4a80",
+      "ended": "2026-12-30T20:24:10",
+      "name": "om26-rj-01fee9b0-translation.1",
+      "output_sha256": "d6c53b9f91527000eb5a2d70f63cfd38543546abb09c8ff39ed1a96fd4575786",
+      "outputs": {},
+      "progress": "PASS translation (90, 38, 2.842170943040401e-14) (90, 38, 2.842170943040401e-14)\n",
+      "receipt": "Wed Dec 30 08:24:04 PM UTC 2026\nx86_64\n1\nmax 100000\n2147483648\nPython 3.11.6\n180ce4bfd3cd7a333f7cd0eacdd23f0863ca7249e0a3c2226c1e2c4838ca4a80  execute.sh\n7ac736aec71f8d4c9d02bd1281cabfa4d260b9ee39a79bf80c2f8ae808a2df13  packet.tar\nWed Dec 30 08:24:04 PM UTC 2026\nstatus 0\nd6c53b9f91527000eb5a2d70f63cfd38543546abb09c8ff39ed1a96fd4575786  progress\n",
+      "started": "2026-12-30T20:24:03"
+    }
+  },
+  "threads": 1
+}
