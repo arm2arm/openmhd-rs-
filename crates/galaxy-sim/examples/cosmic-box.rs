@@ -21,6 +21,13 @@
 //! goes on from `FOLDER/restart.bin` if that exists, and stops after `HOURS`.
 //! `FOLDER/history.tsv` gets a row and `FOLDER/a-N.NNNN.bin` the state at each
 //! of the epochs. Units: Mpc/h, 10^10 solar masses/h and km/s.
+//!
+//! Add `--dark-ids` after FOLDER for unrefined `gas` only. Keep the
+//! initial snapshot and the .bin.ids companions when moving a run.
+
+#[path = "cosmic_box/dark_ids.rs"]
+pub(crate) mod dark_ids;
+use dark_ids::DarkIds;
 
 #[path = "galaxy/options.rs"]
 mod options;
@@ -239,7 +246,15 @@ const PARTICLE: usize = 7;
 /// site, contents, centre and volume; then mass, place and velocity of the dark matter.
 ///
 /// Processes that divide the box write their own parts.
-fn save(universe: &Universe, path: &Path) -> Result<()> {
+pub(crate) fn save(universe: &Universe, path: &Path, ids: &mut Option<DarkIds>) -> Result<()> {
+    save_native(universe, path)?;
+    if let Some(labels) = ids {
+        labels.write(universe, path)?;
+    }
+    Ok(())
+}
+
+fn save_native(universe: &Universe, path: &Path) -> Result<()> {
     let part = path.with_extension("part");
     if universe.sources().is_some() {
         let bytes = universe.stellar_checkpoint()?;
@@ -323,7 +338,7 @@ fn write_at(file: &File, first: usize, values: impl Iterator<Item = f64>) -> std
     file.flush()
 }
 
-fn read_at(file: &File, first: usize, count: usize) -> Result<Vec<f64>> {
+fn read_at(file: &File, first: usize, count: usize) -> std::io::Result<Vec<f64>> {
     let mut place = file;
     place.seek(SeekFrom::Start(8 * first as u64))?;
     let mut bytes = vec![0; 8 * count];
@@ -338,7 +353,7 @@ fn own_particles(count: usize) -> Range<usize> {
 }
 
 /// The numbers at the start of a file, the gas and the own dark matter.
-fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
+pub(crate) fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
     let file = File::open(path)?;
     let head: [f64; HEAD] = read_at(&file, 0, HEAD)?
         .try_into()
@@ -384,7 +399,7 @@ fn load(path: &Path, motion: Motion) -> Result<([f64; HEAD], Gas, Vec<Dark>)> {
 }
 
 /// Leaves each process its own part of a box that all have found.
-fn divide(gas: Gas, dark: Vec<Dark>) -> Result<(Gas, Vec<Dark>)> {
+pub(crate) fn divide(gas: Gas, dark: Vec<Dark>) -> Result<(Gas, Vec<Dark>)> {
     let Some(peers) = peers::current().filter(|peers| peers.size() > 1) else {
         return Ok((gas, dark));
     };
@@ -575,6 +590,8 @@ pub fn run(args: &[String]) -> Result<()> {
     let [kind, input, group, end, hours, folder, extra @ ..] = args else {
         return Err(USAGE.into());
     };
+    let tracked = kind == "gas" && matches!(extra, [flag] if flag == "--dark-ids");
+    let extra = if tracked { &extra[..0] } else { extra };
     let mut k08 = None;
     let stars = match (kind.as_str(), extra) {
         ("gas" | "gas-refined" | "gas-flow" | "dark", []) => None,
@@ -608,6 +625,9 @@ pub fn run(args: &[String]) -> Result<()> {
         _ => return Err(USAGE.into()),
     };
     let (group, end, hours): (usize, f64, f64) = (group.parse()?, end.parse()?, hours.parse()?);
+    if tracked && end > FIRST && format!("{end:.4}") == "0.0156" {
+        return Err("end would overwrite the dark ID origin snapshot".into());
+    }
     let dense = stars.is_some() && input == "--dense";
     let first = if dense { DENSE_FIRST } else { FIRST };
     if stars.is_some() && !(end >= first && end <= 1.0) {
@@ -644,6 +664,11 @@ pub fn run(args: &[String]) -> Result<()> {
     if kind.starts_with("gas") {
         keep_motion(folder, kind, resumed)?;
     }
+    let mut ids = if kind == "gas" {
+        DarkIds::begin(&restart, side.pow(3), resumed, tracked)?
+    } else {
+        None
+    };
     let mut universe = if let Some(config) = stars {
         if resumed {
             let run = Universe::from_source_checkpoint(
@@ -746,7 +771,7 @@ pub fn run(args: &[String]) -> Result<()> {
     };
     if !resumed {
         write(&mut universe)?;
-        save(&universe, &snapshot(first))?;
+        save(&universe, &snapshot(first), &mut ids)?;
     }
     let mut row = universe.a * WEIGHED;
     let mut saved = Instant::now();
@@ -761,7 +786,11 @@ pub fn run(args: &[String]) -> Result<()> {
             if let Some(history) = &mut sources {
                 history.record(&universe)?;
             } else if universe.steps % SORTED == 0 {
-                universe.sort()?;
+                if let Some(labels) = &mut ids {
+                    labels.sort(&mut universe)?;
+                } else {
+                    universe.sort()?;
+                }
             }
             spent += begun.elapsed().as_secs_f64();
             if universe.a >= row || universe.a >= epoch {
@@ -771,7 +800,7 @@ pub fn run(args: &[String]) -> Result<()> {
             // The clocks of the processes differ.
             let stop = !peers::agree(clock.elapsed().as_secs_f64() <= 3600.0 * hours);
             if stop || !peers::agree(saved.elapsed().as_secs() <= 900) {
-                save(&universe, &restart)?;
+                save(&universe, &restart, &mut ids)?;
                 saved = Instant::now();
                 if stop {
                     println!(
@@ -782,8 +811,8 @@ pub fn run(args: &[String]) -> Result<()> {
                 }
             }
             if universe.a == epoch {
-                save(&universe, &snapshot(epoch))?;
-                save(&universe, &restart)?;
+                save(&universe, &snapshot(epoch), &mut ids)?;
+                save(&universe, &restart, &mut ids)?;
             }
         }
     }
