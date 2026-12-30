@@ -60,6 +60,7 @@ struct Track {
     first: Option<Record>,
     two: Option<Record>,
     split: [Terms; 3],
+    changes: [Terms; 2],
 }
 
 struct Trial {
@@ -68,6 +69,7 @@ struct Trial {
     time: f64,
     count: usize,
     audit: bool,
+    timing: bool,
     ids: Vec<(usize, u64)>,
     tracks: Vec<Track>,
     handoff: exchange::pressure::History,
@@ -87,6 +89,7 @@ impl Observer {
             time: 0.,
             count: 0,
             audit: false,
+            timing: false,
             ids: Vec::new(),
             handoff: Default::default(),
             tracker: None,
@@ -108,6 +111,11 @@ impl Observer {
             assert_eq!(trial.count, 0);
             trial.audit = true;
         });
+    }
+
+    pub(crate) fn audit_crossings(&self) {
+        self.audit_integration();
+        ACTIVE.with_borrow_mut(|slot| slot.as_mut().unwrap().timing = true);
     }
 
     pub(crate) fn report(&self) {
@@ -206,6 +214,9 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
         let mut audit = trial
             .audit
             .then(|| budget::clock::Audit::new(gas, &stage, &trial.ids, reference, t));
+        let corrections = trial
+            .timing
+            .then(|| exchange::subcell::timing::corrections(gas, &stage, &sections, trial));
         let mut summary = [[0.; 5]; 4];
         for &(i, name) in &trial.ids {
             let slot = (column(name) - 44) * 64 + (name as usize % 512) / 8;
@@ -222,6 +233,18 @@ pub(crate) fn record(gas: &Gas, stage: Stage<'_>) {
                 if track.two.is_none() && reference.s * end >= 2. * H {
                     print!("QUAD {name}");
                     for v in track.split.into_iter().flatten() {
+                        print!(" {v:.16e}");
+                    }
+                    println!();
+                }
+            }
+            if let Some(changes) = &corrections {
+                for (sum, row) in track.changes.iter_mut().zip(changes[i]) {
+                    accumulate(sum, delta.reference_increment(row), 1.);
+                }
+                if track.two.is_none() && reference.s * end >= 2. * H {
+                    print!("SHIFT {name}");
+                    for v in track.changes.into_iter().flatten() {
                         print!(" {v:.16e}");
                     }
                     println!();

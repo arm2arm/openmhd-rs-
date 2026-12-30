@@ -95,6 +95,7 @@ fn oblique() {
     let p = Plane {
         axis,
         offset: 0.,
+        speed: 1.,
         spread: 0.1,
         states: [pair[0]; 3],
     };
