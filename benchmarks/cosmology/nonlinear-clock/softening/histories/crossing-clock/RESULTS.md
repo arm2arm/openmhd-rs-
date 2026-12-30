@@ -104,8 +104,8 @@ All four preserve IDs, masses and sparse impulse accounting. Maximum
 normalized net momentum drift is below 4.04 × 10⁻¹⁸ in the new runs.
 See the [archive and replay instructions](REPLAY.md).
 
-These two-step checks exercise one decision per history. The next
-useful test would compare repeated decisions and restart behaviour
-on an independent short window. No long trajectory, TreePM or MPI
-qualification follows from this work. The original halo discrepancy
-remains unresolved.
+These two-step checks exercise one decision per history. The
+[subsequent restart study](../crossing-restart/RESULTS.md) tests
+three consecutive decisions at each epoch with optional clock state.
+No long trajectory, TreePM or MPI qualification follows from either
+study. The original halo discrepancy remains unresolved.

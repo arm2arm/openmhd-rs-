@@ -44,9 +44,9 @@ is no drift. Opening widths in ln a are compared with a tolerance of
 64 binary64 machine epsilons times the larger of one and the current
 width. A different width, η, maximum bin, ordinary or global step
 breaks the comparison. A rejected step keeps the last successful
-opening. A restart from a particle CSV has no prior opening. Exact
-continuation of an uninterrupted run with this option would require
-saving opening history or replaying the previous interval.
+opening. A restart from a particle CSV has no prior opening. The
+[later checkpoint option](../crossing-restart/REPLAY.md) saves and
+restores that opening alongside a synchronized particle CSV.
 
 ## Inspect the archive
 
