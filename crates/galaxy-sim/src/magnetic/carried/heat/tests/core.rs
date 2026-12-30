@@ -37,9 +37,9 @@ fn guarded_damped_replay_preserves_both_restarts() {
     replay(&mut s, 0.02, 0., None);
 }
 
-fn start(n: usize, quiet: bool) -> System {
+fn start(n: usize, mode: &str) -> System {
     let rotate = |x: Vec3| precision::rotation(x[0] - 3., FIELD);
-    if !quiet {
+    if !matches!(mode, "quiet" | "inner" | "outer") {
         let mut s = collision(n, 6., false);
         s.carried = Some(Carried::new(&s.gas, rotate));
         return guard(s);
@@ -48,10 +48,16 @@ fn start(n: usize, quiet: bool) -> System {
     let block = lattice(8);
     let sites = (0..n / 8).flat_map(|k| {
         block.iter().map(move |x| {
-            let mut point = x.map(|v| {
-                let cell = (8. * v).floor() + 0.5;
-                (cell + 0.1 * (8. * v - cell)) / 8.
-            });
+            let origin = 8. * k as f64 + (8. * x[0]).floor() + 0.5;
+            let central = (origin - 0.5 * n as f64).abs() < 4.;
+            let mut point = if mode == "quiet" || (mode == "inner") == central {
+                x.map(|v| {
+                    let cell = (8. * v).floor() + 0.5;
+                    (cell + 0.1 * (8. * v - cell)) / 8.
+                })
+            } else {
+                *x
+            };
             point[0] += k as f64;
             point.map(|v| v * side)
         })
@@ -59,6 +65,27 @@ fn start(n: usize, quiet: bool) -> System {
     let domain = Domain::cube(1., true).with_width([6., side, side]);
     let init = |x: Vec3| state(1., [if x[0] < 3. { 1. } else { -1. }, 0., 0.], 0.6);
     guard(boxed(domain, sites.collect(), true, init, rotate))
+}
+
+#[test]
+fn the_two_site_groups_are_complementary() {
+    for n in [96, 144, 192] {
+        let [flow, quiet, inner, outer] =
+            ["flow", "quiet", "inner", "outer"].map(|mode| start(n, mode).gas.sites);
+        assert_eq!(flow.len(), n * 64);
+        let mut central = 0;
+        for i in 0..flow.len() {
+            assert_ne!(flow[i], quiet[i]);
+            if (flow[i][0] - 3.).abs() < 4. * 6. / n as f64 {
+                central += 1;
+                assert_eq!((inner[i], outer[i]), (quiet[i], flow[i]));
+            } else {
+                assert_eq!((inner[i], outer[i]), (flow[i], quiet[i]));
+            }
+        }
+        assert_eq!(central, 512);
+        println!("GROUPS {n} {central} {}", flow.len() - central);
+    }
 }
 
 fn hash(s: &System, name: &str) {
@@ -101,13 +128,13 @@ fn compare() {
     assert!(matches!(n, 96 | 144 | 192));
     use Motion::{Fixed, Flow};
     let (opening, later) = match mode.as_str() {
-        "flow" | "quiet" => (Flow, Flow),
+        "flow" | "quiet" | "inner" | "outer" => (Flow, Flow),
         "fixed" => (Fixed, Fixed),
         "hold" => (Fixed, Flow),
         "park" => (Flow, Fixed),
         _ => panic!("unregistered startup"),
     };
-    let mut s = start(n, mode == "quiet");
+    let mut s = start(n, &mode);
     let h = 6. / n as f64;
     let exact = behind(1., 0.6, FIELD);
     let initial = s.gas.total();
