@@ -43,12 +43,14 @@ impl Cut<'_> {
         dt: f64,
     ) -> Result<Balance> {
         let mut keys = Vec::new();
+        let mut produced = Vec::new();
         let mut needed = BTreeSet::new();
         for &key in sweep.faces().keys() {
             let [l, r] = ends(key)?;
             let (left, right) = (self.ordinal(l)?, self.ordinal(r)?);
             if self.own.contains(&left) {
                 needed.insert(right);
+                produced.push(key);
             }
             if self.own.contains(&left) || self.own.contains(&right) {
                 keys.push(key)
@@ -60,17 +62,14 @@ impl Cut<'_> {
             .transpose()?;
         let mut local = BTreeMap::new();
         let integrated = super::super::ledger::integrated_rows(
-            keys.iter(),
+            produced.iter(),
             &old.face_flux,
             new.map(|n| &n.face_flux),
             dt,
         );
-        for (&key, flux) in keys.iter().zip(integrated) {
+        for (key, flux) in produced.into_iter().zip(integrated) {
             let [l, r] = ends(key)?;
             let (i, j) = (self.ordinal(l)?, self.ordinal(r)?);
-            if !self.own.contains(&i) {
-                continue;
-            }
             let mut row = [0.; 16];
             row[..8].copy_from_slice(&flux);
             if i != j {

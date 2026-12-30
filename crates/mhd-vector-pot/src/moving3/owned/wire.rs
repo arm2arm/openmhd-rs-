@@ -252,14 +252,19 @@ impl Cut<'_> {
                     let mut samples = BTreeSet::new();
                     dependencies(i, &mut samples)?;
                     samples.retain(|j| !self.own.contains(j));
-                    if self.peers.size() > 1
-                        && self.own.len() + needed.len() + samples.difference(&needed).count()
-                            >= self.cells.len()
-                    {
-                        if i == start {
+                    // Keep the batch halo at most the size of one owner cut,
+                    // allowing one larger indivisible row on small cuts.
+                    let ghosts = needed.len() + samples.difference(&needed).count();
+                    if self.peers.size() > 1 {
+                        if i == start && self.own.len() + ghosts >= self.cells.len() {
                             return Err("one stencil covers full wave field".into());
                         }
-                        break;
+                        if i != start
+                            && (ghosts > self.own.len()
+                                || self.own.len() + ghosts >= self.cells.len())
+                        {
+                            break;
+                        }
                     }
                     needed.extend(samples);
                     end = i + 1;
