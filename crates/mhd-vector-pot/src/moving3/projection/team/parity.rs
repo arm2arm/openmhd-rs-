@@ -282,3 +282,63 @@ fn incomplete_nonordinal_duplicate_and_out_of_cut_subscriptions_fail() {
         assert!(!parse(bad));
     }
 }
+
+#[test]
+fn reshard_history_for_a_changed_stencil_and_force_double_directions() {
+    // Simulate the compact state handed to projection after a rank-changing
+    // restart. Native checkpoint I/O belongs to the integration comparison.
+    let mut defect = lattice::tests::values(COUNT);
+    let saved = peers::local::run(2, |rank| {
+        let own = own_cells(COUNT, METHOD, rank, 2).unwrap();
+        fixture(Stencil::Mixed)
+            .owned_parts(
+                cut(own.clone()),
+                &defect[own],
+                0.25,
+                Some(&Earlier::default()),
+            )
+            .unwrap()
+            .0
+    });
+    let full: Parts =
+        std::array::from_fn(|k| saved.iter().flat_map(|p| p[k].iter().copied()).collect());
+    let history = |range: Range<usize>| {
+        let mut earlier = Earlier::default();
+        earlier.add(Arc::new(std::array::from_fn(|k| {
+            full[k][range.clone()].to_vec()
+        })));
+        earlier
+    };
+    defect.rotate_left(5);
+    let old = history(0..COUNT);
+    let screen = fixture(Stencil::Across);
+    let serial = build(&screen, Schedule::Reference);
+    let (expected, report) = serial
+        .parts(&defect, 0.125, Some((&old, 0..COUNT)))
+        .unwrap();
+    let results = peers::local::run(3, |rank| {
+        let own = own_cells(COUNT, METHOD, rank, 3).unwrap();
+        let screen = fixture(Stencil::Across);
+        let mut stage = cut(own.clone());
+        stage.step += 1;
+        stage.generation += 1;
+        let old = history(own.clone());
+        let local = &defect[own.clone()];
+        let result = screen.owned_parts(stage, local, 0.125, Some(&old)).unwrap();
+        let mut double = build(&screen, Schedule::Overlap);
+        Arc::get_mut(&mut double.share).unwrap().light = None;
+        let (_, fallback) = double.correction(local, 0.125).unwrap();
+        (own, result, fallback)
+    });
+    for (own, (parts, found), fallback) in results {
+        assert_eq!(found.iterations, report.iterations);
+        assert_eq!(
+            found.true_residual.to_bits(),
+            report.true_residual.to_bits()
+        );
+        for k in 0..2 {
+            assert_eq!(bits(&parts[k]), bits(&expected[k][own.clone()]));
+        }
+        assert!(fallback.iterations > 0 && fallback.true_residual <= SOLVE_TOLERANCE);
+    }
+}
