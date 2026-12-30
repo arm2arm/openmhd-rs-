@@ -43,6 +43,10 @@ The dated sections below describe historical campaigns and resource limits.
 
 ### Linux builds on REANA
 
+The [first verified builds](../tests/reference/reana_linux/20261230/README.md)
+compiled 115 workspace test programs and the MPI cosmology example.
+All 13 packaging and download tests passed in separate workflows.
+
 [Stage a build](../scripts/prepare_linux_build.py) from a commit with
 Python 3.11 or newer. This command reads tracked Rust inputs and copies
 the original crates from the Cargo registry cache after checking their

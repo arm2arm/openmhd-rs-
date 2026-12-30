@@ -157,8 +157,9 @@ include documented owner decisions with failed limits. No single
 calculation yet combines validated moving 3D magnetic cosmology,
 star formation and black hole feedback at scale.
 
-The [REANA execution policy](REANA.md#linux-builds-on-reana) now covers
-compilation and large analysis work as well as simulations. The MPI
-Linux build passed formatting, Clippy, release compilation and dynamic
-linkage checks. All 13 individual tests of the packaging and download
-tools passed.
+Both [REANA build workflows](../tests/reference/reana_linux/20261230/README.md)
+passed formatting and Clippy. The Linux workspace job compiled
+115 test programs with `--no-run`. The MPI job built the release
+cosmology executable and verified its dynamic libraries. Thirteen
+individual tests of the packaging and download tools passed.
+The full Rust test suite was not executed.
