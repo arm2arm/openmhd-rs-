@@ -109,3 +109,7 @@ All 266 selected particle steps reconciled exactly. Normalized net
 momentum drift was at most 7.52 × 10⁻¹⁸. The [encounter registration](PAIR.md)
 and [replay instructions](REPLAY.md) identify the source, inputs, job
 settings, bin inventories and archived vector measurements.
+
+The [two-epoch geometric experiment](../approaches/RESULTS.md)
+subsequently tested a one-interval delay on 20 disjoint approaches
+and eight departures, with the original pair excluded from the sample.
