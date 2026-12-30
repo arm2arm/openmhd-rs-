@@ -31,6 +31,7 @@ By 11:30 UTC `50-256-2` and `50-256-3` had stopped in the same way at Ωt = 166.
 At 12:14 UTC the repeated `50-256-2` had stopped again, at Ωt = 166.89. One cell at the edge of a dense arm had kept 6e-6 of the mean density. That is more than nothing, so the first change did not act, but a viscous step has to be shorter the emptier the thinnest cell is. The program now also repeats a step that leaves a cell with less than a tenth of the density of its thinnest neighbour. With this the run goes on, and up to its first repaired step its table is the same as before.
 
 - `50-256-2` starts again with this program.
+- `50-256-1` stopped at Ωt = 809.1 a little later, with the first program, and starts again with this one too.
 - B uses this program too, after `10-256-1` has been repeated with it.
 - The other runs go on. One that stops starts again as well.
 
@@ -54,3 +55,41 @@ The mean over 100/Ω in B has an error of about 0.1, from the spread and memory 
 
 [long.py](long.py) computes the verdict. The failures of the first runs stay on record whatever comes out.
 If the third limit on Q holds, this disc has the paper's trend. If the grids agree and Q stays above 2.3, the cells are not the reason for the difference.
+
+## State on 30 December 2026: part A is complete, B broke down
+
+Written at 18:20 UTC. Part A fails one of its three limits on Q. All twelve runs reached Ωt = 1500 and keep their own limits.
+
+| Run | α/α₀ | Q | Stored | Gap | Repeated steps |
+|---|---:|---:|---:|---:|---:|
+| 10-256-1 | 0.979 | 2.53 | -0.2% | -1.9% | 0.001% |
+| 10-256-2 | 0.981 | 2.53 | +0.0% | -1.9% | 0.003% |
+| 10-256-3 | 0.981 | 2.61 | -0.1% | -1.8% | 0.003% |
+| 10-256-4 | 0.981 | 2.60 | -0.0% | -1.9% | 0.027% |
+| 20-256-1 | 0.982 | 2.84 | -0.1% | -1.6% | 0.001% |
+| 20-256-2 | 0.995 | 2.81 | +1.2% | -1.7% | 0.001% |
+| 20-256-3 | 0.984 | 3.10 | -0.1% | -1.5% | 0.001% |
+| 20-256-4 | 0.989 | 2.96 | +0.5% | -1.6% | 0.001% |
+| 50-256-1 | 1.015 | 3.48 | +2.9% | -1.4% | 0.011% |
+| 50-256-2 | 0.958 | 3.29 | -2.9% | -1.3% | 0.076% |
+| 50-256-3 | 1.015 | 3.50 | +2.9% | -1.4% | 0.012% |
+| 50-256-4 | 1.012 | 3.15 | +2.7% | -1.5% | 0.002% |
+
+| Measure | Result | Limit | Holds |
+|---|---:|---:|---|
+| Q at Ωτ = 10, mean of four starts | 2.57 ± 0.02 | 1.7 to 2.3 | **no** |
+| Q at Ωτ = 50, mean of four starts | 3.35 ± 0.08 | 2.55 to 3.45 | yes |
+| Q at 50 less Q at 10, in standard errors | 9.1 | more than 2 | yes |
+
+At Ωτ = 20 the mean is 2.93 ± 0.07. So Q rises with the cooling time, as in the paper. At Ωτ = 10 it is too high with 256² cells, and more time does not change that.
+Whether finer cells do is the question of part B, and that has no answer yet.
+
+**Part B has no result.** `fine-512` stopped at Ωt = 137.82 with the message "step exceeds shearing transport bound", before the end of its averages at 200.
+Its densest cell had reached 185 times the mean, against 12 to 18 in the runs of A at Ωτ = 10. Of its 1197 repaired steps 858 came between Ωt = 137.25 and 137.75.
+`fine-1024` needs the end of `fine-512` and could not start. The cause of the stop has not been looked for. Both limits of B are unmet and none changes.
+
+`10-256-1` was repeated with the newer program and ended at Ωt = 1500 after the same 190 927 steps, none of them repaired.
+Its history was compared up to Ωt = 1482. Every row is the same digit by digit, apart from the clock time.
+
+The table of `50-256-2` still had 20 rows of its stopped first start. They were taken out before the averages.
+Numbers: [long-a.json](rows/long-a.json). The full histories, 1.5 MB each, are not in the repository.

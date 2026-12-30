@@ -313,6 +313,23 @@ orbit. Refinement acts on the displayed mesh, with the gas evolved on a fixed gr
 [Methods, data and four snapshot times](docs/galaxy/ORSZAG_TANG_MESH_MOVIE.md) ·
 [Springel, Mayer & Pakmor, Figure 23](https://arxiv.org/pdf/2609.35989#page=31).
 
+### The Orszag–Tang vortex in 3D
+
+[![Cyan magnetic field lines thread amber current sheets beside a violet gas density slice at t = 0.833](docs/images/orszag_tang_vortex/Orszag-Tang-poster.jpg)](docs/images/orszag_tang_vortex/Orszag-Tang-4K.mp4?raw=true)
+
+**[Download the 4K movie](docs/images/orszag_tang_vortex/Orszag-Tang-4K.mp4?raw=true)** (MP4, 20 seconds, 49.8 MB) ·
+[C03 Drift run receipt](tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
+
+The camera orbits a fixed, periodic 64³ mesh from the C03 Drift run
+`bdeda42e1f`. Cyan arrows trace the magnetic field. Amber marks current
+sheets where |∇ × B| exceeds 11 in code units. The violet panel shows gas
+density at z = 0.5. The 4K resolution (3840 × 2160) describes the display.
+
+The timeline dots mark 13 saved snapshots from t = 0 to 1. Between them,
+the renderer linearly interpolates density and all three magnetic field
+components, then retraces the field lines and recomputes the current.
+Fast changes between snapshots may be lost.
+
 ### Actual Rust geometry in 3D
 
 ![Three camera views of the actual Rust-exported nonuniform periodic 64-cell Voronoi mesh](docs/images/geometry3_actual_20261123/case0156/mesh3d.png)

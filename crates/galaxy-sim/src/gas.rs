@@ -175,13 +175,16 @@ pub enum Motion {
     /// As `Collapsing`, but only cells with a face that is seen under a large angle
     /// are steered, as in Vogelsberger et al. (2012). See [`Gas::angle`].
     Angled,
+    /// As `Collapsing`, but the sites of a stack of flat cells move sideways
+    /// together as with `Columns`. Not for a divided mesh.
+    Stacked,
 }
 
 impl Motion {
     /// The time step ends before two sites or the gas of their cells can meet, and
     /// flat cells are steered as fast as their neighbours come nearer.
     fn meets(self) -> bool {
-        matches!(self, Self::Collapsing | Self::Angled)
+        matches!(self, Self::Collapsing | Self::Angled | Self::Stacked)
     }
 }
 
@@ -433,7 +436,7 @@ impl Gas {
             let shapes = self.mesh.shapes.par_iter();
             shapes.map(|shape| [radius(shape)]).collect()
         };
-        let columns = (self.motion == Motion::Columns).then(|| {
+        let columns = matches!(self.motion, Motion::Columns | Motion::Stacked).then(|| {
             let columns = self.columns();
             let sideways = self.sideways(&columns, &wanted);
             columns.align(&mut wanted, &sideways);
@@ -504,7 +507,7 @@ impl Gas {
         let round = self.steering(cell, slopes);
         if matches!(
             self.motion,
-            Motion::Layered | Motion::Columns | Motion::Collapsing
+            Motion::Layered | Motion::Columns | Motion::Collapsing | Motion::Stacked
         ) && let Some((flat, push)) = self.layered(cell, slopes)
         {
             let mixed = shift(scale(1.0 - flat, round), flat, push);
@@ -2059,7 +2062,16 @@ mod tests {
     /// sites of a column stay on top of each other, and columns keep their own motion.
     #[test]
     fn columns_move_together() {
-        let (mut gas, _) = stack(Motion::Layered, [0.0; 3]);
+        for (own, shared) in [
+            (Motion::Layered, Motion::Columns),
+            (Motion::Collapsing, Motion::Stacked),
+        ] {
+            slide(own, shared);
+        }
+    }
+
+    fn slide(own: Motion, shared: Motion) {
+        let (mut gas, _) = stack(own, [0.0; 3]);
         for (i, cell) in gas.cells.iter_mut().enumerate() {
             let (column, layer) = ((i % 36) as f64, (i / 36) as f64);
             let q = Primitive {
@@ -2087,12 +2099,12 @@ mod tests {
         let mut layered = Gas::restore(
             gas.domain,
             gas.gamma,
-            Motion::Layered,
+            own,
             gas.sites.clone(),
             gas.cells.clone(),
         )
         .unwrap();
-        gas.motion = Motion::Columns;
+        gas.motion = shared;
 
         let columns = gas.columns();
         assert_eq!(columns.axes.len(), 36);
@@ -2120,7 +2132,7 @@ mod tests {
             }
         }
         let (together, alone) = (slip(&gas), slip(&layered));
-        println!("{together:.2e} {alone:.2e}");
+        println!("{:?}: {together:.2e} {alone:.2e}", gas.motion);
         assert!(together < 1e-12 && alone > 1e-3, "{together} {alone}");
     }
 

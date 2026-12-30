@@ -7,6 +7,7 @@
 
 mod balanced;
 mod checkpoint;
+mod dust;
 mod dyadic;
 mod floor;
 mod gravity;
@@ -18,6 +19,7 @@ pub mod stress;
 mod transport;
 use crate::gauge::Cleaning;
 use crate::moving3::{CellState3, OrbitalShear3};
+pub use dust::{Air, Grains};
 pub use dyadic::{ContactRejection, ContactRejectionReason, ContactStep};
 pub use floor::Floor;
 pub use gravity::{Disc, Field, Gravity};
@@ -32,9 +34,9 @@ use store::{Kept, Store, in_blocks, sums};
 pub use transport::Transport;
 
 // Odd components under z reflection. A is polar, B is axial, phi is even.
-const POLAR: u8 = 0b100;
-const AXIAL: u8 = 0b011;
-const PRIMITIVE_ODD: u8 = 0b0110_1000; // vz, Bx, By in packed order
+const POLAR: u16 = 0b100;
+const AXIAL: u16 = 0b011;
+const PRIMITIVE_ODD: u16 = 0b0110_1000; // vz, Bx, By in packed order
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Config {
@@ -145,6 +147,18 @@ pub struct ShearingBox {
 
 fn plus<const N: usize>(left: [f64; N], scale: f64, right: [f64; N]) -> [f64; N] {
     std::array::from_fn(|i| left[i] + scale * right[i])
+}
+
+/// Weights of the cubic polynomial through the values at -1, 0, 1 and 2, for a place
+/// between 0 and 1.
+fn cubic(x: f64) -> [f64; 4] {
+    let [a, b, c] = [x + 1., x - 1., x - 2.];
+    [
+        -x * b * c / 6.,
+        a * b * c / 2.,
+        -a * x * c / 2.,
+        a * x * b / 6.,
+    ]
 }
 
 /// Neumaier summation. The correction stays local to a single reduction,
@@ -374,15 +388,16 @@ impl ShearingBox {
     }
 
     /// The same gas on a grid with twice the cells along both axes, at time zero. Every
-    /// cell passes its density, pressure and motion on to four. This needs a sheet without
-    /// a field, at a time when the shear has moved the box by whole widths past its image.
+    /// cell passes its density, pressure and motion on to four, and the potential of the
+    /// field is interpolated with cubic polynomials. This needs a sheet, at a time when the
+    /// shear has moved the box by whole widths past its image.
     pub fn finer(&self) -> Result<Self, String> {
         let s = &self.snapshot;
         let mut config = s.config;
         let [nx, ny, nz] = config.cells;
         let gas = self.primitives()?;
-        if nz != 1 || s.floor.is_some() || gas.iter().any(|q| q.magnetic != [0.; 3]) {
-            return Err("only a sheet without a field can go to a finer grid".into());
+        if nz != 1 || s.floor.is_some() {
+            return Err("only a sheet can go to a finer grid".into());
         }
         let turns = config.shear() * s.time * config.lengths[0] / config.lengths[1];
         if (turns - turns.round()).abs() > 1e-9 {
@@ -391,7 +406,23 @@ impl ShearingBox {
             ));
         }
         config.cells = [2 * nx, 2 * ny, 1];
+        config.mean = config.mean_at(s.time);
         let [dx, dy, _] = self.mesh.spacing;
+        // The potential at a place, first along the columns around it and then across.
+        // The shear has moved each column by its own way.
+        let potential = |x: f64, y: f64| {
+            let place = x / dx + 0.5 * (nx as f64 - 1.);
+            let mut sum = [0.; 3];
+            for (k, across) in (-1..).zip(cubic(place - place.floor())) {
+                let column = (place.floor() as i64 + k).rem_euclid(nx as i64) as usize;
+                let row = (y + config.shear() * s.time * self.mesh.x(column)) / dy - 0.5;
+                for (k, along) in (-1..).zip(cubic(row - row.floor())) {
+                    let row = (row.floor() as i64 + k).rem_euclid(ny as i64) as usize;
+                    sum = plus(sum, across * along, s.state[column + nx * row].potential);
+                }
+            }
+            sum
+        };
         let mut parts = vec![0; gas.len()];
         let fine = Self::new_with_transport(config, s.disc, s.transport, |[x, y, _]| {
             // The cell of this column around `y`. The shear has moved the column.
@@ -404,7 +435,7 @@ impl ShearingBox {
                 density: gas[i].density,
                 pressure: gas[i].pressure,
                 peculiar: plus(gas[i].velocity, -1., self.mesh.auxiliary(middle)),
-                potential: [0.; 3],
+                potential: potential(x, y),
                 phi: 0.,
             }
         })?;

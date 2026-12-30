@@ -148,6 +148,23 @@ impl Carried {
             .collect()
     }
 
+    /// Adds the energy that every cell gained while the scale factor of the box grew by
+    /// `ratio`, see [`Carried::grow`]. `fits` are those after the step, and the account still
+    /// holds the energies before it.
+    pub(crate) fn gain(&mut self, gas: &Gas, fits: &Fits, ratio: f64) {
+        let Some(heat) = &mut self.heat else {
+            return;
+        };
+        let now = energies(gas, fits);
+        let gains = heat.energy.par_iter_mut().zip(&now).map(|(old, new)| {
+            let gain = 0.5 * ((ratio - 1.0) * *old + (1.0 - 1.0 / ratio) * new);
+            *old += gain;
+            gain
+        });
+        let gains: Vec<f64> = gains.collect();
+        self.grown += gains.iter().sum::<f64>();
+    }
+
     /// Adds the changes to the account.
     pub(crate) fn book(&mut self, change: &[f64]) {
         if let Some(heat) = &mut self.heat {

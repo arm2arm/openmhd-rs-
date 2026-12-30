@@ -1,0 +1,347 @@
+{
+ "runs": [
+  {
+   "name": "10-256-1",
+   "tau": 10,
+   "end": 1500.0,
+   "steps": 190927,
+   "repeated": 5.237603900967385e-06,
+   "open": 5.27506927e-12,
+   "whole": {
+    "alpha": 0.021755692555939142,
+    "alpha_over_steady": 0.9790061650172613,
+    "q": 2.533258112224896,
+    "stored": -0.0018981516250126526,
+    "gap": -0.01909617593696218,
+    "gravity_over_reynolds": 0.896334941439282,
+    "kinetic": 0.3056257583406771,
+    "pressure": 1.5474747262332293,
+    "densest": 11.93517079
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "10-256-2",
+   "tau": 10,
+   "end": 1500.0,
+   "steps": 184752,
+   "repeated": 2.7063306486533298e-05,
+   "open": 7.748894859e-12,
+   "whole": {
+    "alpha": 0.021800644858988614,
+    "alpha_over_steady": 0.9810290186544876,
+    "q": 2.5315244427258334,
+    "stored": 0.0003294099859565256,
+    "gap": -0.01930493342808069,
+    "gravity_over_reynolds": 0.8982089558634044,
+    "kinetic": 0.3167969024749688,
+    "pressure": 1.541756884239042,
+    "densest": 12.14390381
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "10-256-3",
+   "tau": 10,
+   "end": 1500.0,
+   "steps": 190275,
+   "repeated": 3.1533307055577455e-05,
+   "open": 3.656168701e-12,
+   "whole": {
+    "alpha": 0.021798956586039742,
+    "alpha_over_steady": 0.9809530463717884,
+    "q": 2.6134555831612505,
+    "stored": -0.0006790935891553919,
+    "gap": -0.01836908719088905,
+    "gravity_over_reynolds": 0.8585644780117545,
+    "kinetic": 0.29132447162020836,
+    "pressure": 1.6351426633846875,
+    "densest": 17.87170734
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "10-256-4",
+   "tau": 10,
+   "end": 1500.0,
+   "steps": 194155,
+   "repeated": 0.00027297777548865597,
+   "open": 7.439666661e-12,
+   "whole": {
+    "alpha": 0.02180430793897734,
+    "alpha_over_steady": 0.9811938572539802,
+    "q": 2.6045544234196876,
+    "stored": -0.00011463885662709529,
+    "gap": -0.01868860753655633,
+    "gravity_over_reynolds": 0.8657197956514995,
+    "kinetic": 0.30282863419182293,
+    "pressure": 1.6253563625701042,
+    "densest": 14.6018983
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "20-256-1",
+   "tau": 20,
+   "end": 1500.0,
+   "steps": 170629,
+   "repeated": 5.860668467845443e-06,
+   "open": 2.182787284e-12,
+   "whole": {
+    "alpha": 0.010915727935543705,
+    "alpha_over_steady": 0.9824155141989335,
+    "q": 2.842221852483333,
+    "stored": -0.0012436531756305524,
+    "gap": -0.01633857049396539,
+    "gravity_over_reynolds": 0.7482532241976956,
+    "kinetic": 0.1806101602070729,
+    "pressure": 1.8055279647719795,
+    "densest": 8.103380202
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "20-256-2",
+   "tau": 20,
+   "end": 1500.0,
+   "steps": 168555,
+   "repeated": 5.932781584645961e-06,
+   "open": 2.219167072e-12,
+   "whole": {
+    "alpha": 0.011056886343747907,
+    "alpha_over_steady": 0.9951197709373116,
+    "q": 2.8079003293190627,
+    "stored": 0.011944302372189554,
+    "gap": -0.016823713363701455,
+    "gravity_over_reynolds": 0.756426624301123,
+    "kinetic": 0.19603241196887083,
+    "pressure": 1.751600706126875,
+    "densest": 9.463170516
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "20-256-3",
+   "tau": 20,
+   "end": 1500.0,
+   "steps": 193516,
+   "repeated": 5.1675313669153975e-06,
+   "open": 4.984030966e-12,
+   "whole": {
+    "alpha": 0.010933844673739519,
+    "alpha_over_steady": 0.9840460206365567,
+    "q": 3.09646668052625,
+    "stored": -0.0008828907382630064,
+    "gap": -0.015071410747519911,
+    "gravity_over_reynolds": 0.6726439456256151,
+    "kinetic": 0.24881074442269793,
+    "pressure": 2.079825956179583,
+    "densest": 10.11583774
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "20-256-4",
+   "tau": 20,
+   "end": 1500.0,
+   "steps": 182906,
+   "repeated": 5.46728920866456e-06,
+   "open": 4.32919478e-12,
+   "whole": {
+    "alpha": 0.010991772068490044,
+    "alpha_over_steady": 0.9892594861641039,
+    "q": 2.9564073056938542,
+    "stored": 0.005397325687807406,
+    "gap": -0.016138016470640868,
+    "gravity_over_reynolds": 0.6990470246021977,
+    "kinetic": 0.22448180806854792,
+    "pressure": 1.9606159956416664,
+    "densest": 9.459206927
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "50-256-1",
+   "tau": 50,
+   "end": 1500.0,
+   "steps": 170430,
+   "repeated": 0.00010561520859003696,
+   "open": 1.291482477e-12,
+   "whole": {
+    "alpha": 0.0045130580294725905,
+    "alpha_over_steady": 1.0154380566313328,
+    "q": 3.4750202089738544,
+    "stored": 0.02930649039364343,
+    "gap": -0.01386973133195903,
+    "gravity_over_reynolds": 0.5775847474309888,
+    "kinetic": 0.10818759450164374,
+    "pressure": 2.683025004637917,
+    "densest": 9.210204672
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "50-256-2",
+   "tau": 50,
+   "end": 1500.0,
+   "steps": 164087,
+   "repeated": 0.0007556966731063399,
+   "open": 1.273292582e-12,
+   "whole": {
+    "alpha": 0.004258445291088809,
+    "alpha_over_steady": 0.958150190494982,
+    "q": 3.293367609198229,
+    "stored": -0.029121607094903676,
+    "gap": -0.012726645482924862,
+    "gravity_over_reynolds": 0.5989602697012809,
+    "kinetic": 0.14102110431892603,
+    "pressure": 2.328730657226979,
+    "densest": 7.654010195
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "50-256-3",
+   "tau": 50,
+   "end": 1500.0,
+   "steps": 167684,
+   "repeated": 0.00011927196393215811,
+   "open": 1.273292582e-12,
+   "whole": {
+    "alpha": 0.004509763785903907,
+    "alpha_over_steady": 1.014696851828379,
+    "q": 3.5035347943658333,
+    "stored": 0.02851054674525809,
+    "gap": -0.013812931530117742,
+    "gravity_over_reynolds": 0.5702324900524098,
+    "kinetic": 0.11166937390384377,
+    "pressure": 2.7708515320511666,
+    "densest": 10.57544185
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  },
+  {
+   "name": "50-256-4",
+   "tau": 50,
+   "end": 1500.0,
+   "steps": 154268,
+   "repeated": 1.94466772110872e-05,
+   "open": 1.80079951e-12,
+   "whole": {
+    "alpha": 0.004498928701395794,
+    "alpha_over_steady": 1.0122589578140537,
+    "q": 3.1467443894490628,
+    "stored": 0.027304246062054244,
+    "gap": -0.015044448145670592,
+    "gravity_over_reynolds": 0.6619289449183968,
+    "kinetic": 0.10934519198952083,
+    "pressure": 2.228279875894271,
+    "densest": 7.24604752
+   },
+   "checks": {
+    "complete": true,
+    "open": true,
+    "repeated": true,
+    "gap": true,
+    "stored": true,
+    "alpha": true
+   }
+  }
+ ],
+ "means": {
+  "10": {
+   "q": 2.570698140382917,
+   "error": 0.02219380752712037
+  },
+  "20": {
+   "q": 2.9257490420056254,
+   "error": 0.06515977267827171
+  },
+  "50": {
+   "q": 3.354666750496745,
+   "error": 0.08348450075732033
+  }
+ },
+ "checks": {
+  "Q at 10, 256²": false,
+  "Q at 50, 256²": true,
+  "Q at 50 less Q at 10: 9.1 standard errors": true
+ }
+}

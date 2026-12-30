@@ -8,6 +8,10 @@
 //! as they are. Gravity pulls with du/dt = g / a, where g is the acceleration
 //! in the comoving box.
 //!
+//! [`Universe::carry`] adds a magnetic field. The comoving field a² B follows the gas on the
+//! clock s as it does without expansion. Its pressure in these units is a (a² B)² / 2, so the
+//! field that [`Carried`] holds here is √a times the comoving one, or a^2.5 B.
+//!
 //! [`Universe::enable_stars`] adds the opt-in single-process G3 source.
 //! [`Universe::enable_divided_stars`] adds thermal-only G3 to a divided box.
 //! [`Universe::enable_k08`] and [`Universe::enable_divided_k08`] add
@@ -16,6 +20,7 @@
 
 use crate::{
     gas::{Gas, GasError, OWED},
+    magnetic::carried::{Carried, Fits, Pushes},
     vector::{Vec3, dot, scale, shift},
 };
 use cosmology::{
@@ -140,6 +145,8 @@ pub enum CosmicError {
     },
     Wind(galaxy_ism::IsmError),
     BlackHole(&'static str),
+    /// The magnetic field cannot be followed.
+    Field(&'static str),
     /// The box is not a periodic cube, or γ is not 5/3.
     Setup(&'static str),
 }
@@ -153,6 +160,7 @@ impl std::fmt::Display for CosmicError {
             Self::Source { cell, error } => write!(formatter, "source in cell {cell}: {error}"),
             Self::Wind(error) => write!(formatter, "stellar wind: {error}"),
             Self::BlackHole(error) => write!(formatter, "black hole: {error}"),
+            Self::Field(error) => write!(formatter, "magnetic field: {error}"),
             Self::Setup(what) => write!(formatter, "setup: {what}"),
         }
     }
@@ -191,6 +199,8 @@ pub struct Universe {
     pub gas: Gas,
     pub dark: Vec<Dark>,
     sources: Option<Box<StellarSources>>,
+    /// A magnetic field in the units of this module, see [`Universe::carry`].
+    carried: Option<Carried>,
     /// Scale factor.
     pub a: f64,
     pub steps: u64,
@@ -310,6 +320,7 @@ impl Universe {
             gas,
             dark,
             sources,
+            carried: None,
             a,
             steps: 0,
             repeated: 0,
@@ -921,7 +932,17 @@ impl Universe {
         let adapting = self.adapts()?;
         self.gas.cool = self.accuracy.cool * self.a * self.a;
         self.kick(first, &drifted);
-        noted("gas", || self.flow(drift, (first + last) / drift))?;
+        let strength = (first + last) / drift;
+        if self.carried.is_some() {
+            if adapting {
+                return Err(CosmicError::Setup(
+                    "a magnetic field needs the same cells at all times",
+                ));
+            }
+            noted("gas", || self.flow_magnetic(drift, strength, next))?;
+        } else {
+            noted("gas", || self.flow(drift, strength))?;
+        }
         if adapting {
             noted("adapt", || self.adapt((first + last) / drift))?;
         }
@@ -949,6 +970,128 @@ impl Universe {
         self.kick(last, &Drift::Shared);
         self.steps += 1;
         Ok(seed_site)
+    }
+
+    /// Adds a magnetic field, which holds √a times the comoving field a² B. Only for an
+    /// undivided box that keeps its cells and has no stars.
+    pub fn carry(&mut self, field: Carried) -> Result<(), CosmicError> {
+        if self.divided.is_some() || current().is_some_and(|peers| peers.size() > 1) {
+            return Err(CosmicError::Setup(
+                "a magnetic field needs a single process",
+            ));
+        }
+        if self.sources.is_some() || self.adapts()? {
+            return Err(CosmicError::Setup(
+                "a magnetic field needs the same cells at all times",
+            ));
+        }
+        if field.potential.len() != self.gas.len() {
+            return Err(CosmicError::Setup("the magnetic field has other cells"));
+        }
+        self.carried = Some(field);
+        Ok(())
+    }
+
+    /// The magnetic field. √a times the comoving field a² B.
+    pub fn carried(&self) -> Option<&Carried> {
+        self.carried.as_ref()
+    }
+
+    /// The fits of the magnetic field and, if it acts on the gas, its force.
+    fn magnetic(&self) -> Result<(Fits, Option<Pushes>), CosmicError> {
+        let field = self.carried.as_ref().ok_or(CosmicError::Field("none"))?;
+        let fits = field.fits(&self.gas).map_err(CosmicError::Field)?;
+        let pushes = field.force.then(|| field.pushes(&self.gas, &fits));
+        Ok((fits, pushes))
+    }
+
+    /// As [`Universe::flow`], with the magnetic field. The steps are those of `system`. While
+    /// the scale factor goes to `next`, the field grows with its root.
+    fn flow_magnetic(&mut self, whole: f64, strength: f64, next: f64) -> Result<(), CosmicError> {
+        let (mut left, mut part) = (whole, 1.0);
+        // 1/√a is linear in s while matter dominates. The rest is of second order.
+        let ends = [self.a, next].map(|a| 1.0 / a.sqrt());
+        let scale_at = |left: f64| (ends[1] + left / whole * (ends[0] - ends[1])).powi(-2);
+        let mut known = None;
+        while left > 0.0 {
+            let mut prepared = self.gas.prepare();
+            let (fits, pushes) = match known.take() {
+                Some(known) => known,
+                None => self.magnetic()?,
+            };
+            let magnetic = pushes.as_ref().map_or(f64::INFINITY, |p| p.courant);
+            self.pace = prepared.courant.min(magnetic);
+            let safe = part * self.accuracy.courant * self.pace;
+            // Equal steps to the end, up to 10% longer than wanted.
+            let count = (left / (1.1 * safe)).ceil().max(1.0);
+            let ds = left / count;
+            let after = if count == 1.0 { 0.0 } else { left - ds };
+            let field = self.carried.as_mut().ok_or(CosmicError::Field("none"))?;
+            let gas = &mut self.gas;
+            let (mut rest, mut work) = (None, Vec::new());
+            if let Some(pushes) = &pushes {
+                rest = Some((gas.cells.clone(), field.work));
+                work = field.push(gas, &pushes.forces, 0.5 * ds);
+                prepared = gas.prepare();
+            }
+            let signs = pushes.as_ref().map(|pushes| pushes.signs);
+            let mut before = field.before_with(gas, fits);
+            let mut change = Vec::new();
+            if let Some(mut pushes) = pushes {
+                before.seep = std::mem::take(&mut pushes.seep);
+                let (now, turns) = ((&before.fits, &pushes), Some(&before.turns[..]));
+                let sites = &prepared.velocities;
+                change = field.exchange(gas, now, turns, (sites, &[]), &work, 0.5 * ds);
+            }
+            let moved = match gas.step(&prepared, ds) {
+                Ok(moved) => moved,
+                Err(error) => {
+                    if let Some((cells, work)) = rest {
+                        gas.cells = cells;
+                        field.work = work;
+                    }
+                    self.repeated += 1;
+                    part *= 0.5;
+                    if part < 1e-6 {
+                        return Err(error.into());
+                    }
+                    continue;
+                }
+            };
+            gas.cells
+                .par_iter_mut()
+                .zip(&moved.lags)
+                .zip(&self.pull)
+                .for_each(|((cell, lag), g)| {
+                    cell.tracers[OWED] += strength * dot(*lag, *g);
+                });
+            if let Some(signs) = signs {
+                field.watch(signs, ds).map_err(CosmicError::Field)?;
+            }
+            noted("magnetic field", || field.advance(&before, gas, ds))
+                .map_err(CosmicError::Field)?;
+            let ratio = scale_at(after) / scale_at(left);
+            field.grow(ratio);
+            if field.force {
+                let (fits, pushes) = self.magnetic()?;
+                let field = self.carried.as_mut().ok_or(CosmicError::Field("none"))?;
+                let gas = &mut self.gas;
+                if let Some(pushes) = &pushes {
+                    field.gain(gas, &fits, ratio);
+                    let work = field.push(gas, &pushes.forces, 0.5 * ds);
+                    field.book(&change);
+                    let (now, sites) = ((&fits, pushes), &moved.velocities[1]);
+                    let slips = &moved.slips;
+                    let change = field.exchange(gas, now, None, (sites, slips), &work, 0.5 * ds);
+                    field.book(&change);
+                    field.settle(gas, &fits);
+                }
+                known = Some((fits, pushes));
+            }
+            left = after;
+            part = 1.0;
+        }
+        Ok(())
     }
 
     /// Moves the gas for a time `whole` of its clock s. The pull times `strength`

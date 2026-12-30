@@ -1156,8 +1156,10 @@ Validation outline. Its gates are frozen before runs:
   within 4.4% of the energy balance over Ωt = 200 to 600, and the budget
   closes within 2.5%. The mean Q failed 6 of its 15 checks: it is 2.5 to 2.6
   at Ωτ = 10, where the paper has 2, and one window is too short for the
-  slow drift of Q at Ωτ = 50. A [longer study](../benchmarks/discs/sheet-turbulence/LONG.md)
-  with four starts per cooling time and a finer grid is under way.
+  slow drift of Q at Ωτ = 50. A [longer study](../benchmarks/discs/sheet-turbulence/LONG.md#state-on-30-december-2026-part-a-is-complete-b-broke-down)
+  has four starts per cooling time. Q rises from 2.57 ± 0.02 at Ωτ = 10 to
+  3.35 ± 0.08 at 50, as in the paper, but at 10 it misses its limit of 2.3 again.
+  The run with 512² cells stopped with an error, so finer grids have no result.
   At γ = 2 stored energy supplied
   about 65% of late cooling in the unshifted leading wave.
 
@@ -1222,7 +1224,9 @@ Validation outline. Its gates are frozen before runs:
   from dust outside half a gas scale height. Both changes in
   width exceeded the registered 15% limit.
   [Registered gas runs](../benchmarks/discs/layer-turbulence/PROTOCOL.md) in
-  the paper's box, with its start, grids and least density, are under way.
+  the paper's box, with its start, grids and least density, are not finished.
+  The two with 64² columns keep all their limits. A [comparison of dust heights](../benchmarks/discs/layer-dust/PROTOCOL.md)
+  is registered and has not run.
 
 **Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
 
@@ -1543,6 +1547,8 @@ bands. Both shared-step campaigns remain failed. The adaptive histories
   [sites ran into each other](../benchmarks/cosmology/gas-box/shock/MERGING.md#result-failed). A
   [third registration](../benchmarks/cosmology/gas-box/shock/HALF.md) that joins light cells runs through. At a = 1.5 its total heat is
   within 0.2% of the reference, but the profiles of density and heat miss their limits at 64³.
+  A [fourth registration](../benchmarks/cosmology/gas-box/shock/STACKS.md) with smoother gravity and cells that move in stacks
+  keeps every limit at 64³ on both clocks. Its run with 128³ cells is not finished, so the item stays open.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse
@@ -1706,6 +1712,8 @@ zero-field subset of steps 1 and 2. Register each extension before running.
   cells in the guide case lost log entropy. General cosmological gauge
   cleaning and energy convergence remain open. The separate gas solver without a magnetic field has run the
   [matched box against AREPO](../benchmarks/cosmology/gas-box/arepo/README.md). Two of its seven limits failed.
+  With a [magnetic field](../benchmarks/cosmology/gas-box/magnetic/README.md) the 64³ box keeps its own limits, but three of
+  thirteen against AREPO fail. In the thinnest gas the field is 1.6 to 1.7 times too strong.
 
 - [x] [Gas and dark matter in a box to today](../benchmarks/cosmology/gas-box/README.md) with the separate
   gas solver that has no magnetic field. The 32³, 64³ and 128³ boxes of 50 Mpc/h passed all five

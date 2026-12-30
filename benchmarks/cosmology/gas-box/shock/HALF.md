@@ -78,3 +78,5 @@ So the missing density is not an error of the time step. Numbers: [64-half-finer
 
 **`128-half` was not run**, because a registration that has failed cannot be saved by a finer run. Whether the profiles go on converging is therefore not known.
 The item stays open and no limit changes.
+
+The [fourth registration](STACKS.md) looks for the cause with 32³ cells and changes the softening and the motion of the mesh.
