@@ -6,6 +6,28 @@ small-box implementation of the accretion model in [Khalatyan et al. 2008,
 §2.3, pp. 6–9](https://arxiv.org/pdf/0712.3289#page=6) (K08). For isolated
 galaxies see [the separate model](BLACK_HOLES.md).
 
+## Distributed control
+
+An initial [rank-owned G3 box](COSMIC_STARS.md#rank-owned-thermal-source)
+can call `Universe::enable_divided_k08(config)` collectively before its first
+step. The original `enable_k08` remains single-process. The [site query](../../benchmarks/cosmology/seed-mpi/README.md)
+uses distributed mesh and tree potentials. The [gas source](../../benchmarks/cosmology/k08/mpi/README.md)
+selects the nearest 40 cells with the 41st distance defining the kernel
+radius. Rank zero contributes the sink once to gravity and the global
+sums. All ranks hold the same orbit and closing acceleration.
+
+[The small seed control](../../benchmarks/cosmology/live-k08-mpi/README.md)
+exercises assembly and drift. [A larger aperture](../../benchmarks/cosmology/active-k08-clocks/README.md)
+also exercises accretion and heat with dark substeps. Both use a
+manufactured lattice. There is no distributed stellar checkpoint
+format. These controls do not address a population of holes or mergers.
+
+The current opt-in K08 source sums nonnegative stellar masses in exact
+binary limbs and rounds once on both layouts. The earlier serial left
+fold could round below the activation boundary for the same stars.
+[Boundary and failed-transfer checks](../../benchmarks/cosmology/active-k08-clocks/SOURCE_CHECKS.md)
+document this numerical change. Older runs remain tied to their sources.
+
 ## Run a short control
 
 These are example arguments for separate REANA cases. Use a fresh output

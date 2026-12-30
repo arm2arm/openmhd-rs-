@@ -46,9 +46,11 @@ then `step(end)` on all ranks. The original source-free path and single-process
   The ranks communicate anew for load balancing and gravity.
 
 Use `sources().unwrap().star_count()` for the whole box. `stars()` returns
-only local stars. The new path excludes kinetic winds, K08, sorting, merging,
+only local stars. This G3-only comparison predates the [live K08
+control](../live-k08-mpi/README.md) and [short dark clocks](../stars-clocks/README.md).
+The divided source still excludes kinetic winds, sorting, merging,
 splitting, magnetic fields and distributed stellar checkpoint files.
-The common clock and the per-rank summaries are limitations for larger jobs.
+The per-rank summaries need assessment at larger process counts.
 
 ## Measured differences
 

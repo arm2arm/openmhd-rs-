@@ -1,7 +1,9 @@
 # Star formation in the expanding gas box
 
-This is an opt-in, nonmagnetic, single-process experiment on a shared gravity
-clock. Use the existing `gas` and `dark` modes for the source-free controls.
+Star formation is opt-in and nonmagnetic. The file-based experiment below
+uses a single process and a shared gravity clock. Distributed library
+controls also exercise short dark steps and an optional central sink.
+Use the existing `gas` and `dark` modes for the source-free controls.
 The [G3 one-cell results](../../benchmarks/g3/one-zone/README.md) and
 [nonradiative boxes](../../benchmarks/cosmology/gas-box/README.md) have separate
 validation records. Neither establishes the accuracy of this coupling.
@@ -16,9 +18,13 @@ cells. `expected_by_cell` holds just the owned cells in `Gas::own()` order.
 for the global count. Star IDs follow the same birth order as in the serial
 box. The nth star, counted from zero, belongs to rank n modulo the rank count.
 
-This experimental path couples cooling, sampled stellar births and subsequent
-TreePM gravity on the common gravity clock. It excludes divided stellar
-checkpoints, winds, K08, sorting, splitting, merging and magnetic fields.
+The original thermal control uses a common gravity clock. Subsequent
+controls add [one central black hole](../../benchmarks/cosmology/live-k08-mpi/README.md)
+with `enable_divided_k08` and [dark gravitational substeps](../../benchmarks/cosmology/stars-clocks/README.md)
+with `step_dark_blocks`. Stars and sources always advance on synchronized
+outer boundaries. The [active sink test](../../benchmarks/cosmology/active-k08-clocks/README.md)
+combines both options. Divided stellar checkpoints, winds, sorting,
+splitting, merging and magnetic fields remain unsupported in this path.
 The file-based driver and restart instructions below remain single-process.
 
 ## Running a case

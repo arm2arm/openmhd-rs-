@@ -43,10 +43,12 @@ The hole added no further mass and delivered no AGN heat.
 | K08 sample and budgets across layouts | 1.91 × 10⁻¹⁵ |
 | G3 budgets and SFR across layouts | 2.94 × 10⁻¹⁴ |
 
-The registered limit was 10⁻¹¹. The distributed stellar aperture sums
-positive masses before rounding once. The serial sum rounds in catalogue
-order. These give slightly different host inventories with identical
-particle records. The initial density, cloud fraction and random sampling
+The registered limit was 10⁻¹¹. At the measured source the distributed
+stellar aperture rounded once and the serial sum rounded in catalogue
+order. These gave slightly different host inventories with identical
+particle records. The [later active comparison](../active-k08-clocks/README.md)
+uses a common single rounding after its boundary control. The initial
+density, cloud fraction and random sampling
 mass are synthetic. This test covers seed assembly and gravity on the
 shared clock. Active AGN feedback, long-term evolution, restart and large
 MPI jobs require separate controls. Each container reported one available

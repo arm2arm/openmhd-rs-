@@ -56,7 +56,8 @@ def controls():
 def load(filename, expected):
     receipts = json.loads((HERE / filename).read_bytes())
     require(set(receipts) == expected, filename + " workflow set")
-    require(len({v["source"] for v in receipts.values()}) == 1, "multiple sources")
+    source = "3b82cb88c" if expected == BASE else "9503c795d"
+    require(all(v["source"].startswith(source) for v in receipts.values()), "source revision")
     require(len({v["inputs"]["solver"] for v in receipts.values()}) == 1, "multiple binaries")
     cases = {}
     for case, r in receipts.items():
@@ -160,7 +161,21 @@ def report():
             "no dark change")
     a, b = holes[0]["state"][3:6], other[0]["state"][3:6]
     separation = math.hypot(*(math.remainder(x-y, 50.) for x, y in zip(a, b)))
+    repeated = load("repeat.json", REPEAT)
+    changes = {}
+    for key, (new_boxes, new_holes, new_bins) in repeated.items():
+        old_boxes, old_holes, old_bins = cases[key]
+        require(new_boxes == old_boxes and new_bins == old_bins, key + " repeat")
+        changes[key] = []
+        for new, old in zip(new_holes, old_holes, strict=True):
+            require(new["sample"][1:] == old["sample"][1:] and
+                    all(new[k] == old[k] for k in ("hash", "state", "last", "total")),
+                    key + " changed sink")
+            changes[key].append(new["sample"][0] - old["sample"][0])
+    require(repeated["mixed1"][1] == repeated["mixed4"][1], "repeated sink values")
     return dict(max_relative=compare(cases, cases), tests=controls(),
+                repeated_max_relative=compare(repeated, repeated),
+                repeated_vs_original=compare(repeated, cases), host_changes=changes,
                 bins=bins, seed_separation_mpc_h=separation,
                 mixed_seed=a, shared_seed=b, stars=[r["stars"] for r in boxes[1:]],
                 host=[h["sample"][0] for h in holes], mass=holes[-1]["state"][0],

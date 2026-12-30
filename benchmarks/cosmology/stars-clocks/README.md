@@ -47,7 +47,8 @@ last gas cell on a single owner. The driver checks the live record
 fingerprints, budgets, scale factor and counters after each failure,
 restores the input and repeats the step.
 
-K08 sinks, winds and cell adaptation are excluded from this API path.
+This control predates [the active sink comparison](../active-k08-clocks/README.md).
+Winds and cell adaptation remain excluded from this block path.
 The ordinary shared clock remains the default. This comparison does
 not measure speed, distributed stellar checkpoint replay or convergence
 of a source population.
