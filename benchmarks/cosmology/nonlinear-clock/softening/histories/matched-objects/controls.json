@@ -1,0 +1,194 @@
+{
+  "aperture": {
+    "args": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_objects.Objects.test_aperture"
+    ],
+    "command_sha256": "364641c4702736fce21deb16cfe57864aa4635b1f5527a15c600f443c5fe3210",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:04:47 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "haloes.py": "ac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "test_objects.py": "9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6"
+    },
+    "memory": "1Gi",
+    "name": "om26-obj66f18eeab89t-aperture.1",
+    "output_sha256": "e27dc3dda497037545a2cb8f63011ab3395d41191bc6db5133e1a4b1863d7b23",
+    "progress": "test_aperture (test_objects.Objects.test_aperture) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 10:04:47 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077  haloes.py\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6  test_objects.py\nWed Dec 30 10:04:47 AM UTC 2026\nstatus 0\ne27dc3dda497037545a2cb8f63011ab3395d41191bc6db5133e1a4b1863d7b23  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 10:04:47 AM UTC 2026",
+    "threads": 1
+  },
+  "balance": {
+    "args": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_objects.Objects.test_balance"
+    ],
+    "command_sha256": "008f88530bdc08a040a955e090222acbe9d8bea09b23da6c001e1db4c9753b86",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:04:50 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "haloes.py": "ac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "test_objects.py": "9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6"
+    },
+    "memory": "1Gi",
+    "name": "om26-obj66f18eeab89t-balance.1",
+    "output_sha256": "d38639aa089b3a46692748a91300ea3f81130eeda5ffc3e984ebc287fcc70846",
+    "progress": "test_balance (test_objects.Objects.test_balance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 10:04:50 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077  haloes.py\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6  test_objects.py\nWed Dec 30 10:04:50 AM UTC 2026\nstatus 0\nd38639aa089b3a46692748a91300ea3f81130eeda5ffc3e984ebc287fcc70846  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 10:04:50 AM UTC 2026",
+    "threads": 1
+  },
+  "ids": {
+    "args": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_objects.Objects.test_ids"
+    ],
+    "command_sha256": "48c4ad7d6ed3217ffcc60a9c59e5af67454350245cc26a35751ce181f8114863",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:04:58 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "haloes.py": "ac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "test_objects.py": "9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6"
+    },
+    "memory": "1Gi",
+    "name": "om26-obj66f18eeab89t-ids.1",
+    "output_sha256": "4a4b8f6cfc2cc18d3df39b99cbaa40e944ed23a8cc3aa04e2d01a4b3970c8dd6",
+    "progress": "test_ids (test_objects.Objects.test_ids) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 10:04:58 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077  haloes.py\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6  test_objects.py\nWed Dec 30 10:04:58 AM UTC 2026\nstatus 0\n4a4b8f6cfc2cc18d3df39b99cbaa40e944ed23a8cc3aa04e2d01a4b3970c8dd6  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 10:04:58 AM UTC 2026",
+    "threads": 1
+  },
+  "periodic": {
+    "args": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_objects.Objects.test_periodic"
+    ],
+    "command_sha256": "a74db76864e5e0b1f72dafa27dfc2886279b229ecd70c2f2774c8450487bd052",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:04:54 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "haloes.py": "ac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "test_objects.py": "9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6"
+    },
+    "memory": "1Gi",
+    "name": "om26-obj66f18eeab89t-periodic.1",
+    "output_sha256": "7b79ae1782bafe50227648c175f45fc78e6eb56be8b0ef3627f01855e9adb08d",
+    "progress": "test_periodic (test_objects.Objects.test_periodic) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 10:04:54 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077  haloes.py\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6  test_objects.py\nWed Dec 30 10:04:54 AM UTC 2026\nstatus 0\n7b79ae1782bafe50227648c175f45fc78e6eb56be8b0ef3627f01855e9adb08d  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 10:04:54 AM UTC 2026",
+    "threads": 1
+  },
+  "reverse": {
+    "args": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_objects.Objects.test_reverse"
+    ],
+    "command_sha256": "7761f9623085f4dc32f11652bb2ba20757341dbeebe328525fc26dfdf961846a",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:04:51 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "haloes.py": "ac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "test_objects.py": "9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6"
+    },
+    "memory": "1Gi",
+    "name": "om26-obj66f18eeab89t-reverse.1",
+    "output_sha256": "662dba516b60fc569b04b8634b1b0ecee6e6dba2b6eb395f2f708d139f377b40",
+    "progress": "test_reverse (test_objects.Objects.test_reverse) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 10:04:51 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077  haloes.py\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6  test_objects.py\nWed Dec 30 10:04:51 AM UTC 2026\nstatus 0\n662dba516b60fc569b04b8634b1b0ecee6e6dba2b6eb395f2f708d139f377b40  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 10:04:51 AM UTC 2026",
+    "threads": 1
+  },
+  "ties": {
+    "args": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_objects.Objects.test_ties"
+    ],
+    "command_sha256": "0d9fcb0687f62eba72ebaf5d6b00f5a0bc17843a3e7a688d4452f6377461fea0",
+    "cpu": 1,
+    "end": "Wed Dec 30 10:04:56 AM UTC 2026",
+    "image_sha256": "aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "inputs": {
+      "haloes.py": "ac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077",
+      "spatial.py": "3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b",
+      "test_objects.py": "9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6"
+    },
+    "memory": "1Gi",
+    "name": "om26-obj66f18eeab89t-ties.1",
+    "output_sha256": "5be259022cb909b7c6e6d9847148e3844865fcbe335dc5c5da6bbfd9b1c6da27",
+    "progress": "test_ties (test_objects.Objects.test_ties) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+    "receipt": "Wed Dec 30 10:04:56 AM UTC 2026\nx86_64\n1\nmax 100000\n1073741824\nac4b930f3ea6811f1bf24639b36fe2732658bdf00ec358eba5f91e0b206c0077  haloes.py\n3ef8303f926e1fad3ce08b3fc74c63c9f5c2db0a5d7718d71a79185f8555175b  spatial.py\n9a82620e6f36c8fa0f14116689e5dbc1010c0670e29ffa2fa9cb8d4cf1ad5ad6  test_objects.py\nWed Dec 30 10:04:56 AM UTC 2026\nstatus 0\n5be259022cb909b7c6e6d9847148e3844865fcbe335dc5c5da6bbfd9b1c6da27  progress\n",
+    "resources": [
+      "x86_64",
+      "1",
+      "max 100000",
+      "1073741824"
+    ],
+    "start": "Wed Dec 30 10:04:56 AM UTC 2026",
+    "threads": 1
+  }
+}
