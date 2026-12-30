@@ -17,6 +17,7 @@
 //! adds per-stage momentum rates to the isolated kinetic run at 32 or 64 steps.
 //! `--projected SEED SPIN N STEPS --surface FILE --work FILE` tests a single
 //! work-constrained multiplier on the closing impulse in a collapsing flow.
+//! `--stencil-seam SEED SPIN N` uses the isolated potential on the periodic gas stencil.
 //! `--live-seam SEED SPIN` runs the 8³ opposing-impulse control for at most 32 steps.
 //! `--opening-reference SEED SPIN N` writes the face history and step parents.
 //! `--opening-probe SEED SPIN N` compares single steps from those parents.
@@ -632,6 +633,7 @@ fn main() -> Result<()> {
         {
             isolated::opening::run(options, arg == "--opening-reference")?
         }
+        [arg, options @ ..] if arg == "--stencil-seam" => isolated::stencil::run(options)?,
         [arg, options @ ..] if arg == "--live-seam" => isolated::live::run(options)?,
         [arg, options @ ..] if arg == "--isolated" => isolated::run(options)?,
         [arg, options @ ..] if arg == "--torque" => isolated::run_torque(options)?,

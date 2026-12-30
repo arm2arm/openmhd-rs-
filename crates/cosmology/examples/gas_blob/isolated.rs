@@ -15,6 +15,8 @@ pub(super) mod live;
 pub(super) mod opening;
 #[path = "isolated/projected.rs"]
 mod projected;
+#[path = "isolated/stencil.rs"]
+pub(super) mod stencil;
 #[path = "isolated/torque.rs"]
 mod torque;
 
@@ -28,6 +30,7 @@ enum Rule {
     Face,
     Projected,
     Live,
+    Stencil,
 }
 
 struct Options<'a> {
@@ -224,7 +227,10 @@ fn advance(
     }
     let mut opening = vec![0.; gas.cells().len()];
     let dt = budget.grid.dt();
-    if rule == Rule::Live {
+    if rule == Rule::Stencil {
+        let g = stencil::opening_force(gas.cells(), old, budget.grid)?;
+        budget.source(gas, &g, None, Some(&mut opening))?;
+    } else if rule == Rule::Live {
         let mass = gas
             .cells()
             .iter()
@@ -268,7 +274,10 @@ fn advance(
     });
     let mut closing = vec![0.; opening.len()];
     // Keep the true direct field for the next opening kick and the audit.
-    let projected = if rule == Rule::Live {
+    let projected = if rule == Rule::Stencil {
+        let target = face.iter().sum::<f64>() - opening.iter().sum::<f64>();
+        Some(stencil::closing(gas.cells(), &field, budget.grid, target)?)
+    } else if rule == Rule::Live {
         let target = face.iter().sum::<f64>() - opening.iter().sum::<f64>();
         Some(live::closing(
             gas.cells(),
@@ -360,8 +369,11 @@ fn evolve_inner(opts: Options<'_>, label: &str, momentum: Option<&str>, save: bo
     let mut trace = momentum
         .map(|path| torque::create(path, label, grid))
         .transpose()?;
-    let mut guard = (opts.rule == Rule::Live).then(|| live::Guard::new(&gas, old.energy));
-    let header = if opts.rule == Rule::Live {
+    let mut guard =
+        matches!(opts.rule, Rule::Live | Rule::Stencil).then(|| live::Guard::new(&gas, old.energy));
+    let header = if opts.rule == Rule::Stencil {
+        "STENCIL_SEAM_V1"
+    } else if opts.rule == Rule::Live {
         "LIVE_SEAM_V1"
     } else if opts.rule == Rule::Projected {
         "PROJECTED_V1"
